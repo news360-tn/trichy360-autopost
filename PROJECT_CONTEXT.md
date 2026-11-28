@@ -86,6 +86,8 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-11-28 | `bd34af9` | tests: the parrot layout test reads its numbers from the file itself (the test machine has no numpy, so the reel file cannot be imported there) |
+| 2026-11-28 | `d0b039e` | stories shared / Instagram pause |
 | 2026-11-28 | `4b966c5` | parrot rasipalan reel: the whole scene fits the area that is free on Instagram, Facebook and YouTube Shorts (owner 28 Nov) - the row of 12 cards the parrot picks from was at y 1650-1800, under the caption, and the page name under the top bar; the scene is drawn a little smaller and lower, positions unchanged |
 | 2026-11-28 | `0cb46fa` | stories shared / Instagram pause |
 | 2026-11-28 | `5e1bec5` | stories shared / Instagram pause |
@@ -114,6 +116,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-11-28 | `10039a2` | Backend Add news (owner 28 Nov): a news typed in the News360 Backend - content, extra details, follow-up, link, picture, note with instructions, format reel / post / carousel - is taken by the page job, written by the usual writer and posted through every usual check; only DASH_POSTERS logins may add |
 | 2026-11-28 | `f33c18d` | stories shared / Instagram pause |
 | 2026-11-28 | `f163523` | stories shared / Instagram pause |
-| 2026-11-28 | `3819992` | powercut: notices written |
-| 2026-11-28 | `c6f20f8` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
