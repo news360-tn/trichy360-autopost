@@ -85,34 +85,34 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-11-28 | `08616a7` | reel: one line in the job log for every reel - what the design additions and the news reader did ("news reader added: ...", "reel additions: ...", or why not), so a posting run shows it was really drawn |
-| 2026-11-28 | `a6c7e92` | stories shared / Instagram pause |
-| 2026-11-28 | `113dbf0` | stories shared / Instagram pause |
-| 2026-11-28 | `5899fbe` | pick: picked news saved |
-| 2026-11-28 | `089f764` | reel: the NEWS360-TN news reader in a round window on every news reel (owner 28 Nov) - the owner's own 9 drawings, the mouth chosen from the reel's voice (closed in every pause, open while the news is read); the place card sits beside it. Top 5 reel: headline clear of the buttons, the time chip above the caption area, the 5-4-3-2-1 row down the left side - one video for Instagram, Facebook and YouTube Shorts. Map opening off on this page: the reel opens with the news picture and headline, the place card shows the map |
-| 2026-11-28 | `5a503d7` | stories shared / Instagram pause |
-| 2026-11-28 | `f28d158` | pick: picked news saved |
-| 2026-11-28 | `c9a96ab` | pick: list sent |
-| 2026-11-28 | `ae93a83` | stories shared / Instagram pause |
-| 2026-11-28 | `a9e36ac` | stories shared / Instagram pause |
-| 2026-11-28 | `15e2286` | stories shared / Instagram pause |
-| 2026-11-28 | `e1377a9` | stories shared / Instagram pause |
-| 2026-11-28 | `9120b72` | stories shared / Instagram pause |
-| 2026-11-28 | `4eca879` | powercut: notices written |
-| 2026-11-28 | `ae3fe22` | stories shared / Instagram pause |
-| 2026-11-28 | `595122f` | facebook RN-204 |
-| 2026-11-28 | `91d6311` | posted RN-204 |
-| 2026-11-28 | `5c72790` | yt_hashtags: a page's tag lists are also found by the channel name (Tiruppur 360: page tirupur, tag #Tiruppur360) - no change for this page |
-| 2026-11-28 | `b32abe5` | stories shared / Instagram pause |
-| 2026-11-28 | `633f29e` | Hashtag fixes (owner 28 Nov): a source link's #part is no longer a hidden YouTube tag (district-section); a Facebook hashtag is never repeated and the top 5 reel gets topic + district + page tag |
-| 2026-11-28 | `35a5e06` | stories shared / Instagram pause |
-| 2026-11-28 | `7037cf8` | stories shared / Instagram pause |
-| 2026-11-28 | `b1e9b74` | stories shared / Instagram pause |
-| 2026-11-28 | `a3f35b1` | posting error noted RN-204 |
-| 2026-11-28 | `71d81f5` | stories shared / Instagram pause |
-| 2026-11-28 | `d3e1b82` | powercut: notices written |
-| 2026-11-28 | `fc90bc9` | stories shared / Instagram pause |
-| 2026-11-28 | `b46e3f0` | stories shared / Instagram pause |
-| 2026-11-28 | `8c43b4c` | reel: design A + improvements on every page (owner 28 Nov, the sample the owner chose) - with 2+ pictures they take turns every second cut, a BREAKING tag only on serious news, a place card with the district map and the town pin after the headline; no clock-hand line across the picture (soft dissolve). One layer over the finished page (reel/live360.py), inside the area that is free on Instagram, Facebook and YouTube Shorts; it never fails the reel. The place card is left out here (the reel already opens with the map); map intro: a named town wins over the city |
-| 2026-11-28 | `a1830d2` | stories shared / Instagram pause |
+| 2026-11-28 | `44bc3d8` | Facebook: a block with no stated time waits 24 hours again (owner 28 Nov) - with 2 hours five pages retried every 2 hours, were refused each time (368) and stayed blocked |
+| 2026-11-28 | `5cd1742` | stories shared / Instagram pause |
+| 2026-11-28 | `34f6c59` | stories shared / Instagram pause |
+| 2026-11-28 | `63e8034` | stories shared / Instagram pause |
+| 2026-11-28 | `19b3ae6` | stories shared / Instagram pause |
+| 2026-11-28 | `b20556c` | stories shared / Instagram pause |
+| 2026-11-28 | `b81093c` | stories shared / Instagram pause |
+| 2026-11-28 | `922b646` | stories shared / Instagram pause |
+| 2026-11-28 | `32e1b70` | stories shared / Instagram pause |
+| 2026-11-28 | `91fddf6` | stories shared / Instagram pause |
+| 2026-11-28 | `a2f8de5` | stories shared / Instagram pause |
+| 2026-11-28 | `352514b` | stories shared / Instagram pause |
+| 2026-11-28 | `5d4f9d1` | stories shared / Instagram pause |
+| 2026-11-28 | `d15f06b` | stories shared / Instagram pause |
+| 2026-11-28 | `d6ac3f6` | stories shared / Instagram pause |
+| 2026-11-28 | `fcb9868` | stories shared / Instagram pause |
+| 2026-11-28 | `6b3a933` | stories shared / Instagram pause |
+| 2026-11-28 | `397b602` | stories shared / Instagram pause |
+| 2026-11-28 | `b404032` | stories shared / Instagram pause |
+| 2026-11-28 | `7af2e63` | stories shared / Instagram pause |
+| 2026-11-28 | `a7d47fd` | stories shared / Instagram pause |
+| 2026-11-28 | `4fca92b` | stories shared / Instagram pause |
+| 2026-11-28 | `6adcad8` | stories shared / Instagram pause |
+| 2026-11-28 | `4b72232` | stories shared / Instagram pause |
+| 2026-11-28 | `4224225` | pick: written and posted |
+| 2026-11-28 | `096934c` | pick: list sent |
+| 2026-11-28 | `9db375a` | stories shared / Instagram pause |
+| 2026-11-28 | `c3fa5ca` | stories shared / Instagram pause |
+| 2026-11-28 | `ef173f2` | stories shared / Instagram pause |
+| 2026-11-28 | `4940477` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
