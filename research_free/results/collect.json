@@ -3,104 +3,109 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinamani.com/virudhunagar/2026/Nov/28/%E0%AE%AA%E0%AF%87%E0%AE%B0%E0%AE%BE%E0%AE%9A%E0%AE%BF%E0%AE%B0%E0%AE%BF%E0%AE%AF%E0%AE%B0%E0%AE%BF%E0%AE%9F%E0%AE%AE%E0%AF%8D-%E0%AE%B5%E0%AE%B4%E0%AE%BF%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%B1%E0%AE%BF-4-%E0%AE%AA%E0%AF%87%E0%AE%BE%E0%AF%8D-%E0%AE%A4%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%BF%E0%AE%AF%E0%AF%8B%E0%AE%9F%E0%AF%8D%E0%AE%9F%E0%AE%AE%E0%AF%8D",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Nov/28/மேக்கேதாட்டு-அணை-கட்டுவதற்கு-எதிராக-தமிழ்நாட்டு-மக்கள்-போராட-வேண்டும்-வைகோ",
   "candidate filter: collected=1",
   "to write: 1 Trichy district candidates (max 1 stories)",
   "round: top 1 of 1 candidates",
   "candidates waiting: 1 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.dinamani.com/virudhunagar/2026/Nov/28/%E0%AE%AA%",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
+  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})",
   "posting job started at once",
-  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 78 min",
+  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 77 min",
   "filed: 1 Trichy district stories (target 1), reels only",
   "queue: 0 news waiting to be written",
   "All News sheet: {\"ok\":true,\"added\":1,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
-  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
-  "dead for this round: gemini/gemini-3-flash-preview",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
-  "ok groq/qwen/qwen3.8-27b (3s)",
+  "ok gemini/gemini-3-flash-preview (12s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
+  "dead for this round: gemini/gemini-3-flash-preview",
+  "ok groq/openai/gpt-oss-120b (7s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "switching away from groq/openai/gpt-oss-120b for 10 min",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok groq/qwen/qwen3.8-27b (0s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok groq/qwen/qwen3.8-27b (5s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "ok groq/qwen/qwen3.8-27b (1s)",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "switching away from groq/qwen/qwen3.8-27b for 10 min",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
  ],
  "stories": [
   {
-   "tamil_headline": "பேராசிரியரிடம் வழிப்பறி: 4 பேர் தப்பியோட்டம்",
-   "english_headline": "Professor robbed in Sivakasi; 4 suspects flee, police search",
-   "category": "Crime & Safety",
-   "location": "Sivakasi, Virudhunagar district",
+   "tamil_headline": "மேக்கேதாட்டு அணைக்கு எதிராகப் போராட வேண்டும்: வைகோ",
+   "english_headline": "Vaiko urges Tamil Nadu people to protest against Mekedatu dam, says Centre indirectly helps it",
+   "category": "Government & Services",
+   "location": "Trichy, Trichy district",
    "importance": "Medium",
-   "scope": "local",
+   "scope": "",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "வழிப்பறி",
-    "loc": "சிவகாசி",
-    "hl1": "சிவகாசியில் பேராசிரியரிடம் வழிப்பறி",
-    "hl2": "4 பேர் தப்பியோட்டம்",
+    "cat": "அரசியல் செய்தி",
+    "loc": "திருச்சி",
+    "hl1": "திருச்சியில் மேக்கேதாட்டுக்கு எதிர்ப்பு",
+    "hl2": "மக்கள் போராட வேண்டும்",
     "slides": [
      {
-      "title": "என்ன நடந்தது?",
+      "title": "வைகோவின் கருத்து",
       "lines": [
-       "சமயபுரத்தைச் சேர்ந்த பேராசிரியர் விஜயகுமார் (51 வயது)",
-       "சிவகாசியில் தங்கச் சங்கிலி, மோதிரம் பறிக்கப்பட்டது",
-       "வழிப்பறி செய்த 4 பேர் தப்பியோடினர்"
+       "மேக்கேதாட்டு அணைக்கு எதிராக தமிழ்நாடு மக்கள் போராட வேண்டும்",
+       "திருச்சியில் செய்தியாளர்களிடம் வைகோ இதனைக் கூறினார்",
+       "மதிமுக பொதுச் செயலாளர் வைகோ சனிக்கிழமை பேசினார்"
       ]
      },
      {
-      "title": "எப்படி நடந்தது?",
+      "title": "மத்திய அரசு மீது",
       "lines": [
-       "சமூக வலைதளம் மூலம் பழகிய நபர் வண்டியில் அழைத்துச் சென்றார்",
-       "காட்டுப் பகுதிக்கு கொண்டு சென்று 3 நண்பர்களுடன் சேர்ந்து",
-       "விஜயகுமார் ரூ. 10,900 அனுப்பியிருந்தார்"
+       "மேக்கேதாட்டு அணை திட்டத்துக்கு மத்திய அரசு மறைமுகமாக",
+       "கர்நாடக முதல்வர் அணையைக் கட்டுவேன் எனக் கூறி வருகிறார்",
+       "தமிழ்நாட்டுக்கு மத்திய அரசு துரோகம் செய்வதாக வைகோ குற்றம்"
       ]
      },
      {
-      "title": "போலீஸ் நடவடிக்கை",
+      "title": "பிற கருத்துகள்",
       "lines": [
-       "திருத்தங்கல் போலீஸார் புகாரின் பேரில் வழக்குப் பதிவு",
-       "தப்பியோடிய 4 பேரை போலீஸார் தேடி வருகின்றனர்"
+       "தொகுதி மறுவரையறையில் உறுப்பினர் எண்ணிக்கையை உயர்த்தக்கூடாது",
+       "திருப்பரங்குன்றம் விவகாரத்தில் நீதிமன்றங்கள் எல்லை",
+       "உச்சநீதிமன்றத்தின் நடவடிக்கை நீதியும் நியாயமும் அல்ல என்றார்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "சிவகாசியில் கல்லூரி பேராசிரியரிடம் வழிப்பறி செய்த 4 பேர் தப்பியோடிவிட்டனர். திருச்சி மாவட்டம், சமயபுரத்தைச் சேர்ந்த பேராசிரியர் விஜயகுமார், 51 வயது. அவர் சிவகாசியில் உள்ள ஒரு நபருடன் சமூக வலைதளம் மூலம் நண்பராகப் பழகி வந்தார். அந்த நபரின் வங்கிக் கணக்குக்கு இணைய பரிவர்த்தனை மூலம் ரூ.10,900 அனுப்பியிருந்தார். பின்னர் தேர்வுத் தாள் திருத்தும் பணிக்காக சிவகாசியில் உள்ள ஒரு பொறியியல் கல்லூரிக்கு வெள்ளிக்கிழமை வந்தார். அப்போது சிவகாசி வந்தது குறித்த தகவலை அந்த நபருக்குத் தெரிவித்தார். அந்த நபர் இருசக்கர வாகனத்தில் வந்து, கல்லூரிக்குச் அழைத்துச் செல்வதாகக் கூறி காட்டுப் பகுதிக்கு அழைத்துச் சென்றார். அங்கு இருந்த தனது 3 நண்பர்களுடன் சேர்ந்து, விஜயகுமார் அணிந்திருந்த தங்கச் சங்கிலி, மோதிரத்தைப் பறித்துக்கொண்டு தப்பியோடினர். இதுகுறித்த புகாரின் பேரில் திருத்தங்கல் போலீஸார் வழக்குப் பதிவு செய்து, தப்பியோடிய 4 பேரைத் தேடி வருகின்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 சிவகாசியில் பேராசிரியரிடம் வழிப்பறி: 4 பேர் தப்பியோட்டம்\n\n📰 முழு விவரம்:\nதிருச்சி மாவட்டம், சமயபுரத்தைச் சேர்ந்த கல்லூரிப் பேராசிரியர் விஜயகுமார் (51 வயது), சிவகாசியில் தேர்வுத் தாள் திருத்தும் பணிக்காக வெள்ளிக்கிழமை வந்தார். சமூக வலைதளம் மூலம் பழகிய நபர் இருசக்கர வாகனத்தில் வந்து அவரை காட்டுப் பகுதிக்கு அழைத்துச் சென்றார். அங்கு தனது 3 நண்பர்களுடன் சேர்ந்து தங்கச் சங்கிலி, மோதிரத்தைப் பறித்துக்கொண்டு தப்பியோடினர். இதற்கு முன் விஜயகுமார் அந்த நபருக்கு இணைய பரிவர்த்தனை மூலம் ரூ.10,900 அனுப்பியிருந்தார்.\n👮 நடவடிக்கை: திருத்தங்கல் போலீஸார் புகாரின் பேரில் வழக்குப் பதிவு செய்து, தப்பியோடிய 4 பேரைத் தேடி வருகின்றனர்.\n\nSivakasi professor robbed, 4 suspects on the run | Trichy news\n📍 சிவகாசி, விருதுநகர் மாவட்டம் | 28 நவம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Sivakasi #TrichyNews #திருச்சி",
-   "prompts": "A two-wheeler motorcycle is parked on a dirt path in a dense, green forested area in Sivakasi, Virudhunagar district. The scene depicts the aftermath of a robbery where a professor was targeted. No people are visible in the immediate foreground, emphasizing the isolation of the location. The surrounding vegetation is thick with tall trees and undergrowth, typical of the outskirts of Sivakasi. The ground is uneven earth with scattered dry leaves. The lighting is natural daylight, casting dappled shadows through the canopy. The camera is positioned at eye level, 35 mm lens, capturing the width of the path and the encroaching forest on both sides. This wide shot establishes the remote and secluded nature of the crime scene where the suspects fled with the stolen gold chain and ring. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up shot of a gold chain and a gold ring lying on a rough, earthen surface in a forest clearing. The jewelry items are the central focus, representing the stolen goods from the professor. The background is blurred, showing out-of-focus green foliage and tree trunks, indicating the location is a wooded area in Sivakasi. The lighting is soft daylight, highlighting the metallic sheen of the gold against the dark soil. The camera is slightly high, looking down at the objects, using a 35 mm lens to keep the focus sharp on the jewelry while blurring the surroundings. This detail shot tells the story of the specific items seized or lost in the robbery incident involving the four suspects. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamani.com/virudhunagar/2026/Nov/28/%E0%AE%AA%E0%AF%87%E0%AE%B0%E0%AE%BE%E0%AE%9A%E0%AE%BF%E0%AE%B0%E0%AE%BF%E0%AE%AF%E0%AE%B0%E0%AE%BF%E0%AE%9F%E0%AE%AE%E0%AF%8D-%E0%AE%B5%E0%AE%B4%E0%AE%BF%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%B1%E0%AE%BF-4-%E0%AE%AA%E0%AF%87%E0%AE%BE%E0%AF%8D-%E0%AE%A4%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%BF%E0%AE%AF%E0%AF%8B%E0%AE%9F%E0%AF%8D%E0%AE%9F%E0%AE%AE%E0%AF%8D",
-   "published": "2026-11-28T19:33:40.753Z",
+   "reel_script": "திருச்சியில் மேக்கேதாட்டு அணைக்கு எதிராக மக்கள் போராட வேண்டும் என வைகோ கூறினார். ம தி மு க பொதுச் செயலாளர் வைகோ சனிக்கிழமை செய்தியாளர்களிடம் இதனைத் தெரிவித்தார். மேக்கேதாட்டு அணை திட்டத்துக்கு மத்திய அரசு மறைமுகமாக உதவுவதாக அவர் குற்றம் சாட்டினார். கர்நாடக முதல்வர் அணையைக் கட்டுவேன் எனக் கூறி வருவதாகவும் வைகோ குறிப்பிட்டார். இதனைத் தடுக்க தமிழ்நாட்டு மக்கள் போராட்டம் நடத்த வேண்டும் என்றார். தொகுதி மறுவரையறையில் உறுப்பினர் எண்ணிக்கையை உயர்த்தக்கூடாது என்றும் அவர் கூறினார். திருப்பரங்குன்றம் விவகாரத்தில் நீதிமன்றங்கள் தங்கள் எல்லைகளைத் தாண்டி செயல்படுவதாக வைகோ சுட்டிக்காட்டினார். உச்சநீதிமன்றத்தின் நடவடிக்கை நீதியும் நியாயமும் அல்ல என்றும் அவர் கூறினார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🗣️ திருச்சியில் வைகோ: மேக்கேதாட்டு அணைக்கு எதிராக மக்கள் போராட வேண்டும்\n\n📰 முழு விவரம்:\nமதிமுக பொதுச் செயலாளர் வைகோ திருச்சியில் செய்தியாளர்களிடம் சனிக்கிழமை பேசினார். மேக்கேதாட்டு அணை கட்டுவதற்கு எதிராக தமிழ்நாட்டு மக்கள் போராட வேண்டும் என அவர் கூறினார்.\nமேக்கேதாட்டு அணை திட்டத்துக்கு மத்திய அரசு மறைமுகமாக உதவுவதாக வைகோ குற்றம் சாட்டினார். கர்நாடக முதல்வர் அணையைக் கட்டுவேன் எனக் கூறி வருவதாகவும் அவர் குறிப்பிட்டார்.\nதொகுதி மறுவரையறையில் உறுப்பினர் எண்ணிக்கையை எந்தக் காரணத்தைக் கொண்டும் உயர்த்தக்கூடாது என்றும் அவர் கூறினார். திருப்பரங்குன்றம் விவகாரத்தில் நீதிமன்றங்கள் எல்லை தாண்டுவதாகவும், உச்சநீதிமன்றத்தின் நடவடிக்கை நீதியும் நியாயமும் அல்ல என்றும் வைகோ தெரிவித்தார்.\n\nVaiko Mekedatu dam protest call, Trichy | Trichy news\n📍 திருச்சி, திருச்சி மாவட்டம் | 28 நவம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி",
+   "prompts": "A press conference unfolds in a Trichy hall on a Saturday afternoon, with a middle-aged political leader in a white shirt and veshti speaking at a table draped in a plain cloth, microphones bunched in front of him. Seated around the table are local journalists from Tamil dailies and TV channels, holding notebooks and voice recorders, and a row of party cadres in white shirts and dhotis stands behind them against a plain wall. The room is a simple community hall in the city centre, with ceiling fans, plastic chairs and a few tube lights glowing in the daylight coming through open windows. Seen from behind the press row at eye level, the camera frames the speaker and the crowd of reporters together so the setting reads as a political press meet. Shot at 35 mm, wide enough to show the whole table and the room, with soft natural light and no readable text or signboards visible. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of a cluster of microphones and recorders bunched together on a press table in Trichy, their black heads and cables trailing over a white cloth, with a few hand-held notebooks and a pen resting nearby. Behind the table, slightly blurred, the outline of a seated speaker and cadres in white shirts can be seen from a distance, suggesting the press meet. The light is soft daytime window light falling across the table, and a faint view of the Cauvery river bank with dry sand is visible through an open window in the background. Shot at 35 mm, eye level, shallow depth of field, showing the microphones sharply in the foreground and the room softly behind, with no readable text or faces shown. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Nov/28/மேக்கேதாட்டு-அணை-கட்டுவதற்கு-எதிராக-தமிழ்நாட்டு-மக்கள்-போராட-வேண்டும்-வைகோ",
+   "published": "2026-11-28T21:37:00.675Z",
    "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 11 attempt(s), 0 validator problem(s)",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 0 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1795897907/trichy360/revyts1jqflfqxx6r40i.jpg",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1795897914/trichy360/f1jwkau5u4l6tpfw8pli.jpg"
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1795906985/trichy360/fdepz3afczoawjhjo7yo.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1795906988/trichy360/guwepiw5inj65nqve5s0.jpg"
    ]
   }
  ]
