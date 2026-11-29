@@ -68,5 +68,23 @@ class NoRepeatedFacebookTag(unittest.TestCase):
         self.assertEqual(self.tags(gold, "#Salem360"), ["#GoldRate", "#SilverRate", "#Salem360"])
 
 
+class FacebookNamesTheSource(unittest.TestCase):
+    """owner 29 Nov: every Facebook news caption ended with the stray heading "📰 முழு விவரம்:" and named no source (486 of 486 real captions) -
+    the short Facebook text took the first line that starts with 📰, which is the heading, not the "📰 Source" line"""
+    REAL = ("🏛️ ஓமலூரில் புதிய பஸ் நிலையம் திறப்பு\n\n📰 முழு விவரம்:\nவரி 1.\nவரி 2.\nவரி 3.\nவரி 4.\n\n📍 ஓமலூர், சேலம் மாவட்டம் | 28 நவம்பர் 2026\n\n"
+            "#Salem #Omalur #SalemNews #சேலம் #Salem360\n\n🔎 Omalur news, Salem news\n\n📰 Source: தினமலர் (28 நவம்பர் 2026): https://www.dinamalar.com/news/x")
+
+    def test_source_line_not_the_heading(self):
+        c = facebook.fb_caption(self.REAL, "#Salem360", short=True, tamil_tag="#சேலம்")
+        self.assertIn("📰 Source: தினமலர் (28 நவம்பர் 2026)", c)
+        self.assertNotIn("முழு விவரம்", c)
+        self.assertNotIn("https://", c)      # the link itself stays in the first comment (owner 24 Nov)
+        self.assertLess(c.index("📰 Source"), c.index("#Omalur"))      # above the hashtags
+
+    def test_a_news_without_a_source_gets_no_stray_line(self):
+        c = facebook.fb_caption(self.REAL.split("\n\n📰 Source")[0], "#Salem360", short=True, tamil_tag="#சேலம்")
+        self.assertNotIn("📰", c)
+
+
 if __name__ == "__main__":
     unittest.main()

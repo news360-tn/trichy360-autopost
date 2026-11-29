@@ -242,7 +242,7 @@ def _short(text):
     """owner 25 Nov: the Facebook news caption - the headline (place + key fact) first, then the first 3 lines of the news and the
     source line; the rest of the Instagram caption is left out (Facebook readers do not open long texts)"""
     lines = [l for l in text.split("\n")]
-    src = [l for l in lines if l.strip().startswith("📰")]
+    src = [l for l in lines if l.strip().startswith("📰") and not re.match(r"📰\s*முழு விவரம்", l.strip())]      # owner 29 Nov: the "📰 முழு விவரம்:" heading is not the source line - every Facebook news ended with that heading and named no source
     rest = [l for l in lines if l.strip() and not l.strip().startswith("📰")]
     out = rest[:1 + FB_SHORT_LINES]
     return "\n".join(out[:1] + ([""] if len(out) > 1 else []) + out[1:] + ([""] + src[:1] if src else []))
