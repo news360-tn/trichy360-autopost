@@ -299,6 +299,13 @@ class ThePostingJobHooks(unittest.TestCase):
         with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "x"}), mock.patch.dict(sys.modules, {"allnews": mock.Mock(article_any=mock.Mock(side_effect=AssertionError("not read")))}):
             self.assertEqual(factgate.check(row), [])
 
+    def test_owner_typed_news_needs_no_source_link(self):      # owner 29 Nov: Coimbatore RN-806 (typed in the backend, no link) was held
+        typed = {"source": "", "notes": "29 Nov manual BACKEND news BN-1 by siva; backend follow-up of RN-661; backend owner text | gemini"}
+        self.assertEqual(post.link_hold(typed), "")
+        self.assertIn("no source link", post.link_hold({"source": "", "notes": "free-model draft"}))      # every other news still needs its link
+        self.assertIn("no source link", post.link_hold({"source": "", "notes": "manual BACKEND news BN-2 by siva"}))      # a link-only request whose link is missing
+        self.assertEqual(post.link_hold({"source": "https://news.example/a", "notes": ""}), "")
+
     def test_format_decides_what_is_made(self):
         reel, poster, car = {"notes": "manual BACKEND news"}, {"notes": "x; backend format post"}, {"notes": "x; Backend Format Carousel | gemini"}
         self.assertEqual([post.backend_format(r) for r in (reel, poster, car, {}, None)], ["", "post", "carousel", "", ""])

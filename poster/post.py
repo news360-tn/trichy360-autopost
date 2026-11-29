@@ -1793,6 +1793,8 @@ def link_hold(row):
     source comment with the article link. '' = fine. The owner's own ready reels are posted as they are."""
     if is_ready_reel(row) or re.fullmatch(r"https?://\S+", str(row.get("source") or "").strip()):
         return ""
+    if "backend owner text" in str(row.get("notes") or "").lower():      # owner 29 Nov: a news the owner typed in the News360 Backend (no link needed - Coimbatore RN-806 was held)
+        return ""
     return "held: no source link (owner 21 Nov: only news with its source link is posted) - add the article link in the source column to post it"
 
 
