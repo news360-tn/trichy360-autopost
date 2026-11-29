@@ -3,141 +3,221 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://tamil.indianexpress.com/tamilnadu/trichy-sri-rangam-bel-employee-loses-93-lakhs-cbi-digital-arrest-12851512",
-  "manual link added: https://pukaarpetti.dailythanthi.com/sewage/news-68941",
+  "manual link added: https://tamil.samayam.com/tamil-nadu/tiruchirappalli/trichy-municipal-parks-improvement-of-facilities-for-the-people-through-new-projects/articleshow/136271350.cms",
+  "manual link added: https://tamil.abplive.com/news/tamil-nadu/cm-visit-to-trichy-govt-programs-280805",
   "candidate filter: collected=2",
   "to write: 2 Trichy district candidates (max 2 stories)",
   "round: top 2 of 2 candidates",
   "candidates waiting: 2 Trichy; time left 79 min",
-  "try (N) manual=True: https://pukaarpetti.dailythanthi.com/sewage/news-68941",
-  "try (N) manual=True: https://tamil.indianexpress.com/tamilnadu/trichy-sri-rangam-",
-  "NOT filed (N) தேங்கி நிற்கும் கழிவுநீர்: not Trichy district news (the story's first lines name another place and no Trichy place)",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})",
+  "try (N) manual=True: https://tamil.abplive.com/news/tamil-nadu/cm-visit-to-trichy",
+  "try (N) manual=True: https://tamil.samayam.com/tamil-nadu/tiruchirappalli/trichy-",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
   "posting job started at once",
-  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 1}, time left 74 min",
-  "filed: 1 Trichy district stories (target 2), reels only",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
+  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 72 min",
+  "filed: 2 Trichy district stories (target 2), reels only",
   "queue: 0 news waiting to be written",
   "All News sheet: {\"ok\":true,\"added\":2,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3.6-flash (15s)",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
+  "ok gemini/gemini-3-flash-preview (14s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3.6-flash (2s)",
+  "ok gemini/gemini-3.6-flash (26s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3.6-flash (11s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3.6-flash (5s)",
+  "ok gemini/gemini-3-flash-preview (12s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3.6-flash (4s)",
-  "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "poor answer - skipped for 30 min: gemini/gemini-3.6-flash",
-  "ok gemini/gemini-3.5-flash (18s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail gemini/gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "poor answer - skipped for 30 min: gemini/gemini-3.5-flash",
-  "ok gemini/gemini-3-flash-preview (18s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3-flash-preview (15s)",
+  "ok gemini/gemini-3-flash-preview (9s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok gemini/gemini-3-flash-preview (12s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3-flash-preview (26s)",
+  "ok gemini/gemini-3-flash-preview (24s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok gemini/gemini-3-flash-preview (10s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok gemini/gemini-3-flash-preview (10s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "ok gemini/gemini-3-flash-preview (11s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail gemini/gemini-3-flash-preview: Invalid \\escape: line 51 column 164 (char 3950)",
-  "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
+  "ok gemini/gemini-3-flash-preview (10s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok gemini/gemini-3-flash-preview (24s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
+  "dead for this round: gemini/gemini-3-flash-preview",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "ok anthropic/claude-haiku-5-5",
+  "ok gemini/gemini-3-flash-preview (32s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok anthropic/claude-haiku-5-5",
+  "ok groq/openai/gpt-oss-120b (4s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "switching away from groq/openai/gpt-oss-120b for 10 min",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok anthropic/claude-haiku-5-5",
+  "ok groq/openai/gpt-oss-120b (6s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok groq/qwen/qwen3.8-27b (2s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok groq/openai/gpt-oss-120b (5s)",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok groq/qwen/qwen3.8-27b (3s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok groq/openai/gpt-oss-120b (2s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "ok groq/qwen/qwen3.8-27b (2s)"
  ],
  "stories": [
   {
-   "tamil_headline": "டிஜிட்டல் அரெஸ்ட் மோசடி: ஸ்ரீரங்கம் பெல் ஓய்வு ஊழியரிடம் ரூ.93.95 லட்சம் பறிப்பு",
-   "english_headline": "Digital arrest scam: Srirangam retired BHEL employee loses Rs 93.95 lakh after fake CBI threats; cyber police probe",
-   "category": "Crime & Safety",
-   "location": "Srirangam, Trichy district",
+   "tamil_headline": "திருச்சி கிழக்கு இடைத்தேர்தல்: டிச.1 முதல்வர் விஜய் வருகை, நலத்திட்டங்கள் தொடக்கம்",
+   "english_headline": "CM Vijay to visit Trichy on 1 Dec to launch welfare schemes and hold a roadshow ahead of Trichy East by-poll",
+   "category": "Government & Services",
+   "location": "Trichy East constituency, Trichy district",
    "importance": "High",
    "scope": "",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "சைபர் மோசடி",
-    "loc": "ஸ்ரீரங்கம், திருச்சி",
-    "hl1": "ஸ்ரீரங்கத்தில் டிஜிட்டல் அரெஸ்ட் மோசடி",
-    "hl2": "ரூ.93.95 லட்சம் பறிப்பு",
+    "cat": "அரசு நிகழ்வு",
+    "loc": "திருச்சி கிழக்கு",
+    "hl1": "டிச.1 திருச்சியில் முதல்வர் விஜய்",
+    "hl2": "நலத்திட்டங்கள், ரோடுஷோ",
     "slides": [
-     {
-      "title": "என்ன நடந்தது?",
-      "lines": [
-       "ஸ்ரீரங்கம் ஓய்வு பெற்ற பெல் ஊழியர் <b>ரூ.93.95 லட்சம்</b> இழந்தார்",
-       "சி.பி.ஐ அதிகாரி போல பேசி மோசடி ஆசாமிகள் மிரட்டினர்",
-       "நாங்கள் சொல்லும் கணக்கில் பணம் செலுத்தச் சொன்னார்கள்"
-      ]
-     },
      {
       "title": "எப்போது?",
       "lines": [
-       "அக்டோபர் <b>7</b> ஆம் தேதி முதல் பணம் அனுப்பப்பட்டது",
-       "சில நாட்களாக தொடர்ந்து பணம் அனுப்பினார்",
-       "ஏமாற்றப்பட்டது பிறகுதான் தெரியவந்தது"
+       "டிசம்பர் <b>1</b> ஆம் தேதி முதல்வர் விஜய் திருச்சி செல்ல உள்ளார்",
+       "வளர்ச்சித் திட்டங்களைத் தொடங்கி வைக்கிறார்",
+       "முன்பு நவ. <b>20</b> மற்றும் <b>23</b> திட்டங்கள் ரத்தானது"
       ]
      },
      {
-      "title": "கருமண்டபம் சம்பவம்",
+      "title": "ஏன் ரத்து?",
       "lines": [
-       "கருமண்டபம் கட்டுமானத் தொழிலாளி ஒரு லிங்க் கிளிக் செய்தார்",
-       "ஓ.டி.பி. உள்ளிட்டு <b>ரூ.1,84,500</b> திருடப்பட்டது",
-       "இருவர் புகாரும் சைபர் கிரைம் போலீசில் பதிவு"
+       "நவ. 20 பயணம் கொளத்தூர் எம்.எல்.ஏ வி.எஸ்.பாபு உயிரிழந்ததால்",
+       "பின்னர் நவ. 23 பயணம் திட்டமிடப்பட்டது",
+       "அன்று கூட்டணி எம்.எல்.ஏக்களுடன் முதல்வர் ஆலோசனை"
       ]
      },
      {
-      "title": "போலீஸ் நடவடிக்கை",
+      "title": "இடைத்தேர்தல்",
       "lines": [
-       "சைபர் கிரைம் போலீசார் வழக்கு பதிவு செய்தனர்",
-       "மோசடி ஆசாமிகளை தேடி வருகின்றனர்",
-       "தெரியாத அழைப்பு, லிங்க், ஓ.டி.பி. யாருக்கும் தர வேண்டாம்"
+       "திருச்சி கிழக்கு தொகுதியில் இடைத்தேர்தல் நடைபெற உள்ளது",
+       "காலியான <b>7</b> தொகுதிகளில் இதுவரை <b>2</b> தொகுதிகளுக்கு இடைத்தேர்தல்",
+       "கொளத்தூர் தொகுதியும் காலியாக அறிவிக்கப்பட்டுள்ளது"
+      ]
+     },
+     {
+      "title": "பிற பயணங்கள்",
+      "lines": [
+       "நவ. <b>3</b> ஈரோடு பெருந்துறையில் நலத்திட்ட விழாவில் பங்கேற்றார்",
+       "நவ. <b>14</b> அம்பாசமுத்திரம் பள்ளி விழாவில் பங்கேற்க திட்டம்",
+       "டிச. <b>1</b> நலத்திட்டங்களுடன் ரோடுஷோ நடைபெறும்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "ஸ்ரீரங்கத்தில் ஓய்வு பெற்ற பெல் ஊழியரிடம் ரூ.93.95 லட்சம் மோசடி செய்யப்பட்டுள்ளது. சி பி ஐ அதிகாரி போல செல்போனில் பேசிய மோசடி ஆசாமிகள் அவரை மிரட்டியுள்ளனர். ஸ்ரீரங்கத்தைச் சேர்ந்த கஸ்தூரி ரங்கன் ஓய்வு பெற்ற பெல் ஊழியர். அக்டோபர் 7ஆம் தேதி அவருக்கு ஒரு செல்போன் அழைப்பு வந்தது. பெங்களூரு போலீஸ் நிலையக் காவல் உதவியாளர் என்று தன்னை அறிமுகம் செய்துகொண்ட மர்ம நபர், அவர் வங்கிக் கணக்கில் பணம் சேர்ந்துள்ளதாகவும், அவரும் கைது செய்யப்படலாம் என்றும் மிரட்டினார். பின்னர் சி பி ஐ அதிகாரி என்று கூறிய இன்னொருவரிடம் பேச வைத்தனர். நாங்கள் சொல்லும் வங்கிக் கணக்கில் பணம் செலுத்தினால்தான் வழக்கிலிருந்து விடுவிக்கப்படுவீர்கள் என்று கூறினர். பயந்துபோன கஸ்தூரி ரங்கன் சில நாட்களாகத் தொடர்ந்து பணம் அனுப்பினார். ஏமாற்றப்பட்டது பிறகுதான் தெரியவந்தது. இதுகுறித்து சைபர் கிரைம் போலீசில் புகார் அளித்தார். போலீசார் வழக்குப் பதிவு செய்து மோசடி ஆசாமிகளைத் தேடி வருகின்றனர். திருச்சி கருமண்டபத்தைச் சேர்ந்த கட்டுமானத் தொழிலாளி ஆரோக்கியராஜுக்கு ஒரு லிங்க் வந்தது. அதைக் கிளிக் செய்த பிறகு வந்த ஓ டி பி எண்ணைப் போட்டதும், அவர் வங்கிக் கணக்கிலிருந்து ரூ.1,84,500 திருடப்பட்டது. அவரும் சைபர் கிரைம் போலீசில் புகார் அளித்துள்ளார். தெரியாத அழைப்புகள், லிங்க், ஓ டி பி எண்ணை யாருக்கும் தர வேண்டாம். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 ஸ்ரீரங்கத்தில் டிஜிட்டல் அரெஸ்ட் மோசடி: ஓய்வு பெற்ற பெல் ஊழியரிடம் ரூ.93.95 லட்சம் பறிப்பு\n\n📰 முழு விவரம்:\nசி.பி.ஐ அதிகாரி போல செல்போனில் பேசி மிரட்டி, ஸ்ரீரங்கத்தைச் சேர்ந்த ஓய்வு பெற்ற பெல் ஊழியர் கஸ்தூரி ரங்கனிடம் ரூ.93.95 லட்சம் மோசடி செய்யப்பட்டுள்ளது.\nஅக்டோபர் 7ஆம் தேதி அழைப்பு வந்தது. தன்னை பெங்களூரு போலீஸ் நிலையக் காவல் உதவியாளர் என்று கூறிய மர்ம நபர், அவர் வங்கிக் கணக்கில் பணம் சேர்ந்துள்ளதாகவும், அவரும் கைது செய்யப்படலாம் என்றும் மிரட்டினார். பின்னர் ஒரு சி.பி.ஐ அதிகாரி போல பேசிய மற்றொருவர், வங்கிக் கணக்கில் பணம் செலுத்தினால்தான் விடுவிக்கப்படுவீர்கள் என்று கூறினார்.\nபயந்துபோன கஸ்தூரி ரங்கன் சில நாட்களாகத் தொடர்ந்து பணம் அனுப்பினார். பின்னர்தான் ஏமாற்றப்பட்டது தெரியவந்தது. சைபர் கிரைம் போலீசில் புகார் அளித்தார்.\n🔗 திருச்சி கருமண்டபத்தைச் சேர்ந்த கட்டுமானத் தொழிலாளி ஆரோக்கியராஜுக்கு வந்த லிங்கைக் கிளிக் செய்தார். சிறிது நேரத்தில் வந்த ஓ.டி.பி. எண்ணை உள்ளிட்டதும், அவர் வங்கிக் கணக்கிலிருந்து ரூ.1,84,500 திருடப்பட்டது. அவரும் சைபர் கிரைம் போலீசில் புகார் அளித்துள்ளார்.\n👮 நடவடிக்கை: இரு புகார்களின் பேரிலும் போலீசார் வழக்குப் பதிவு செய்து மோசடி ஆசாமிகளைத் தேடி வருகின்றனர்.\nℹ️ மக்கள் கவனத்திற்கு: தெரியாத அழைப்புகள், லிங்க், ஓ.டி.பி. எண்ணை யாருக்கும் பகிர வேண்டாம்.\n\nSrirangam digital arrest scam Rs 93.95 lakh | Trichy cyber fraud news\n📍 ஸ்ரீரங்கம், திருச்சி மாவட்டம் | 29 நவம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Srirangam #TrichyNews #திருச்சி",
-   "prompts": "A worried retired BHEL employee sits on a low wooden chair inside the courtyard of a typical Srirangam house, clutching a smartphone to his ear while staring at the ground. The scene is set in a residential neighbourhood of Srirangam, Trichy, with tiled roofs, a modest front wall and a small garden of potted plants. From behind, two Tamil Nadu cyber‑crime police officers in khaki stand near the house entrance, one holding a folded police file, the other gesturing as if taking a statement. A police jeep is parked at the side of the road. Daylight illuminates the courtyard, clear sky, no rain. Shot is at eye level with a 35 mm lens, framing the house façade and the officers in the background. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close‑up of a plain wooden table shows a neat stack of Indian rupee notes amounting to roughly Rs 93 lakh, the cash transferred after the fake CBI threat. The notes are fanned slightly, their edges visible but no serial numbers or text readable. Behind the cash, the blurred hands of two khaki‑clad police officers rest on the table, one holding a sealed envelope, the other a pen, indicating the police investigation. The background hints at the same Srirangam residence with a glimpse of a tiled floor and a wall. The lighting is soft daylight, casting gentle shadows. The camera is positioned slightly high, using a 35 mm lens to capture the cash as the focal detail. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://tamil.indianexpress.com/tamilnadu/trichy-sri-rangam-bel-employee-loses-93-lakhs-cbi-digital-arrest-12851512",
-   "published": "2026-11-29T18:46:30+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: numbers not found in the article: 184500; caption misses facts of the article (put every one in 📰 முழு விவரம்): கருமண்டபம் ('இதேபோன்று திருச்சி கருமண்டபம் பகுதியை சேர்ந்தவர் ஆரோக்கியராஜ'); 84 ('அந்த ஓ.டி.பி நம்பரை அவர் செல்போனில் போட்ட சிறிது நேரத்தில் அ'); 500 ('அந்த ஓ.டி.பி நம்பரை அவர் செல்போனில் போட்ட சிறிது நேரத்தில் அ')",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 11 attempt(s), 2 validator problem(s)",
+   "reel_script": "டிசம்பர் 1ஆம் தேதி முதல்வர் விஜய் திருச்சிக்கு வந்து வளர்ச்சித் திட்டங்களைத் தொடங்கி வைக்கிறார். திருச்சி கிழக்கு தொகுதி இடைத்தேர்தலை மையமாக வைத்து இந்த நிகழ்வு நடைபெற உள்ளதாகத் தகவல் வெளியாகியுள்ளது. அதே நாளில் நலத்திட்டங்களுடன் ரோடுஷோவும் நடைபெற உள்ளது. முன்னதாக நவம்பர் 20ஆம் தேதி திட்டமிடப்பட்ட பயணம், கொளத்தூர் சட்டமன்ற உறுப்பினர்வி.எஸ் பாபு உயிரிழந்ததால் ரத்து செய்யப்பட்டது. பின்னர் நவம்பர் 23ஆம் தேதி திட்டமிடப்பட்ட பயணமும் நடைபெறவில்லை. காலியான 7 தொகுதிகளில் இதுவரை இரண்டு தொகுதிகளுக்கு மட்டுமே இடைத்தேர்தல் நடைபெற்றுள்ளது. கொளத்தூர் தொகுதியும் காலியாக அறிவிக்கப்பட்டுள்ளது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 டிச.1 திருச்சியில் முதல்வர் விஜய்: நலத்திட்டங்கள், ரோடுஷோ\n\n📰 முழு விவரம்:\nடிசம்பர் 1ஆம் தேதி முதல்வர் விஜய் திருச்சிக்கு சென்று வளர்ச்சித் திட்டங்களைத் தொடங்கி வைக்க உள்ளதாகத் தகவல் வெளியாகியுள்ளது. இடைத்தேர்தல் நடைபெற உள்ள திருச்சி கிழக்கு தொகுதியை மையப்படுத்தி நலத்திட்டங்களைத் தொடங்கி வைத்து ரோடுஷோ மேற்கொள்ள உள்ளார்.\nநவம்பர் 20ஆம் தேதி திருச்சி பயணம் திட்டமிடப்பட்டிருந்தது. கொளத்தூர் தவெக எம்.எல்.ஏ வி.எஸ்.பாபு உயிரிழந்ததால் அந்தப் பயணம் ரத்து செய்யப்பட்டது. பின்னர் நவம்பர் 23ஆம் தேதி பயணம் திட்டமிடப்பட்டதாகத் தகவல் வெளியானது. அன்று கூட்டணி கட்சி எம்.எல்.ஏக்களுடன் முதல்வர் ஆலோசனை நடத்தினார்.\n2026 சட்டமன்றத் தேர்தலில் தவெக ஆட்சியமைத்தது. விஜய் பெரம்பூர், திருச்சி கிழக்கு ஆகிய இரு தொகுதிகளிலும் வெற்றி பெற்று, திருச்சி கிழக்கு எம்.எல்.ஏ பதவியை ராஜினாமா செய்தார். சில மாதங்களுக்கு முன் அதிமுகவைச் சேர்ந்த 6 எம்.எல்.ஏக்கள் ராஜினாமா செய்து தவெகவில் இணைந்தனர்.\nகாலியான 7 தொகுதிகளில் இதுவரை 2 தொகுதிகளுக்கு மட்டும் இடைத்தேர்தல் நடைபெற்றுள்ளது. மீதமுள்ள திருச்சி கிழக்கு, பெருந்துறை, அம்பாசமுத்திரம், கரூர், விராலிமலை தொகுதிகள் காலியாக உள்ளன. கொளத்தூர் எம்.எல்.ஏ உயிரிழந்ததால் அத்தொகுதியும் காலியாக அறிவிக்கப்பட்டுள்ளது.\nநவம்பர் 3ஆம் தேதி ஈரோடு மாவட்டம் பெருந்துறையில் நலத்திட்ட விழாவில் பங்கேற்று சாலைவலம் வந்தார். நவம்பர் 14ஆம் தேதி அம்பாசமுத்திரத்தில் பள்ளி விழாவில் பங்கேற்கத் திட்டமிட்டிருந்தார். மீதமுள்ள தொகுதிகளிலும் அவர் தீவிரக் கவனம் செலுத்தக்கூடும் என எதிர்பார்க்கப்படுகிறது.\n\nCM Vijay Trichy visit Dec 1 | Trichy news\n📍 திருச்சி கிழக்கு, திருச்சி மாவட்டம் | 29 நவம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Trichy",
+   "prompts": "A large crowd of local residents and party workers gathers on a wide city street in Trichy East, facing a stage area where a government official is preparing to launch welfare schemes. The street is lined with typical Trichy city buildings, including shops and residential structures, with a clear view of the urban layout. The crowd is seen from behind, densely packed, with men in shirts and trousers and women in sarees or salwar, all looking towards the event area. Several two-wheelers and autorickshaws are parked along the roadside, indicating the local transport mode. The atmosphere is anticipatory, with the focus on the upcoming roadshow. Daylight, clear weather, with natural light illuminating the scene. Camera at eye level, 35 mm lens, wide enough to capture the scale of the crowd and the street environment. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of a government notice board or a welfare scheme distribution point on the street in Trichy East, where officials are preparing materials for the Chief Minister's visit. The board is blank or has generic symbols, avoiding readable text, but the setup indicates an official government event. Nearby, a few corporation workers are arranging chairs and tables, with stacks of welfare items (unknown specific goods) visible. The background shows the blurred figures of the crowd and the street, maintaining the context of the roadshow. Daylight, clear weather, with natural light highlighting the objects. Camera slightly high, 35 mm lens, focused on the objects and the immediate setup, with the crowd in the background slightly out of focus. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://tamil.abplive.com/news/tamil-nadu/cm-visit-to-trichy-govt-programs-280805",
+   "published": "2026-11-29T20:55:14+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script has 69 words; need 100-160 (the key facts once each, in at most 90 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261129/7b06659e6812b7a3.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261129/53499d0aa5a88166.jpg"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261129/81fd60adca5f317e.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261129/c8a1491b2ee9ccbf.jpg"
+   ]
+  },
+  {
+   "tamil_headline": "திருச்சி மாநகராட்சி பூங்காக்களை மேம்படுத்தி வெளிமுகமை மூலம் பராமரிக்க திட்டம்",
+   "english_headline": "Trichy Corporation plans to upgrade parks and maintain them through outside agencies for better facilities for residents",
+   "category": "Civic Issues",
+   "location": "Trichy Corporation area, Trichy district",
+   "importance": "Medium",
+   "scope": "local",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "நகர மேம்பாடு",
+    "loc": "திருச்சி மாநகராட்சி",
+    "hl1": "திருச்சி பூங்கா மேம்பாடு திட்டம்",
+    "hl2": "வெளிமுகமை மூலம் பராமரிப்பு",
+    "slides": [
+     {
+      "title": "என்ன திட்டம்?",
+      "lines": [
+       "மாநகராட்சி பூங்காக்களை மேம்படுத்த திட்டம்",
+       "பராமரிப்பு வெளிமுகமை மூலம் மேற்கொள்ளப்படும்",
+       "நடைப்பயிற்சி, ஓய்வுக்காக சீரமைக்கப்படும்"
+      ]
+     },
+     {
+      "title": "பொதுமக்களுக்கு",
+      "lines": [
+       "மரங்கள், செடிகள், நடைபாதைகள் பராமரிக்கப்படும்",
+       "மின்விளக்கு, விளையாட்டு உபகரணங்கள் கண்காணிக்கப்படும்",
+       "தூய்மை, குடிநீர், கழிப்பறை வசதிகள் கண்காணிக்கப்படும்"
+      ]
+     },
+     {
+      "title": "எதிர்பார்ப்பு",
+      "lines": [
+       "கட்டணம், அனுமதி நேரங்கள் வெளிப்படையாக இருக்க வேண்டும்",
+       "பழமையான பூங்காக்களின் உள்கட்டமைப்பு வலுப்படுத்தப்படும்",
+       "மரங்கள் பராமரிப்பு நகர வெப்பத்தைக் குறைக்கும்"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "திருச்சி மாநகராட்சி பூங்காக்களை மேம்படுத்தி வெளிமுகமை மூலம் பராமரிக்க நிர்வாகம் திட்டமிட்டுள்ளது. இதன் மூலம் நகர்ப்புறப் பசுமைப் பரப்பை பாதுகாத்து, நடைப்பயிற்சி மற்றும் ஓய்வுக்கான இடங்களை சீரமைக்க நோக்கம் வகிக்கப்படுகிறது. மேலும், மரங்கள், செடிகள், நடைபாதைகள், மின்விளக்குகள் மற்றும் விளையாட்டு உபகரணங்கள் தொடர்ந்து பராமரிக்கப்படும். இதையடுத்து, பழமையான பூங்காக்களின் அடிப்படை உள்கட்டமைப்பு வலுப்படுத்தப்படும். மக்கள் எதிர்பார்ப்புப்படி, கட்டணம் மற்றும் அனுமதி நேரங்கள் வெளிப்படையாக இருக்க வேண்டும். தூய்மை, குடிநீர், கழிப்பறை, இருக்கைகள் மற்றும் பாதுகாப்பு விளக்குகள் தடையின்றி செயல்பட வேண்டும் என்பதும் முக்கியம். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🌳 திருச்சி மாநகராட்சிப் பூங்காக்கள் இனி மேம்படுத்தப்படுமா?\n\n📰 முழு விவரம்:\nதிருச்சி மாநகராட்சிக்கு உட்பட்ட பகுதிகளில் உள்ள பூங்காக்களை மேம்படுத்தவும், அவற்றின் பராமரிப்புப் பணிகளை வெளிமுகமை மூலம் மேற்கொள்ளவும் மாநகராட்சி நிர்வாகம் திட்டமிட்டு வருகிறது.\nநகர்ப்புறப் பசுமைப் பரப்பைப் பாதுகாத்தல், நடைப்பயிற்சி மற்றும் ஓய்வுக்கான இடங்களைச் சீரமைத்தல், தொடர்ச்சியான பராமரிப்பை உறுதி செய்தல் ஆகியவை நோக்கங்கள்.\nமரங்கள், செடிகள், நடைபாதைகள், மின்விளக்குகள், விளையாட்டு உபகரணங்கள் தொடர்ந்து பராமரிக்கப்படும் என்ற பார்வை முன்வைக்கப்படுகிறது.\nபழமையான அல்லது போதிய பராமரிப்பின்றி உள்ள பூங்காக்களின் அடிப்படை உள்கட்டமைப்பு வலுப்படுத்தப்படும்.\nநகர வெப்பத்தைக் குறைக்கவும், பல்லுயிர் பெருக்கத்தை ஆதரிக்கவும் மரங்கள் பராமரிப்பு முக்கியம் என்று கருதப்படுகிறது.\nபூங்காக்களின் தூய்மை, குடிநீர், கழிப்பறை, இருக்கைகள், பாதுகாப்பு விளக்குகள் தடையின்றிச் செயல்பட மாநகராட்சி தொடர்ந்து கண்காணிக்க வேண்டும் என்பது மக்களின் எதிர்பார்ப்பு.\n📍 இடம்: திருச்சி மாநகராட்சிப் பகுதிகள்\n🗓️ நாள்: 29 நவம்பர் 2026\nℹ️ மக்கள் கவனத்திற்கு: கட்டணம் மற்றும் அனுமதி நேரங்கள் வெளிப்படையாக அறிவிக்கப்பட வேண்டும் என மக்கள் எதிர்பார்க்கின்றனர்.\nஇந்தத் திட்டம் உங்கள் பகுதிப் பூங்காவுக்கும் பொருந்துமா? தேவைப்படுவோருக்கு Share செய்யுங்கள்.\n\nTrichy Corporation park upgrade plan | Trichy news\n📍 திருச்சி மாநகராட்சி, திருச்சி மாவட்டம் | 29 நவம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Trichy360",
+   "prompts": "A wide view of a typical Trichy city park showing the current state of greenery and infrastructure. The scene captures the essence of the civic space that is the subject of the upgrade plan. In the foreground, a paved walking path winds through manicured lawns, flanked by mature trees providing shade. Several benches are visible, some occupied by distant figures of elderly men in shirts and veshti, and women in sarees, seen from behind or far away. Playground equipment stands unused in the mid-ground. The park is enclosed by low walls or fencing, with glimpses of residential buildings in the background. The lighting suggests early morning or late afternoon, with soft natural light highlighting the green foliage. The atmosphere is calm, reflecting the park's role as a place for relaxation and exercise. No specific construction activity is visible, as this is a planning phase, but the focus is on the existing elements like trees, paths, and lights that require maintenance. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail shot of a park maintenance element, specifically a set of playground equipment or a row of benches, to signify the 'upgrade' and 'maintenance' aspect. The camera focuses on the metal structure of a swing set or the wooden slats of a bench, showing signs of wear or the need for repair, which justifies the corporation's plan. In the blurred background, the greenery of the park is visible, with a few distant figures of children or adults moving. The lighting is bright daylight, casting clear shadows on the ground. The composition emphasizes the physical objects that the outside agencies will be responsible for maintaining. The texture of the metal or wood is clear, contrasting with the soft focus of the surrounding trees and sky. This detail shot tells the story of the specific infrastructure that needs attention under the new municipal plan. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://tamil.samayam.com/tamil-nadu/tiruchirappalli/trichy-municipal-parks-improvement-of-facilities-for-the-people-through-new-projects/articleshow/136271350.cms",
+   "published": "2026-11-29T21:47:19+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b) - NOT CLEAN, held from posting - problems: reel_script has 66 words; need 100-160 (the key facts once each, in at most 90 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)",
+   "note": "free-model draft anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b, 12 attempt(s), 1 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261129/56db801681faf324.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261129/e203d100750ca4b7.jpg"
    ]
   }
  ]
