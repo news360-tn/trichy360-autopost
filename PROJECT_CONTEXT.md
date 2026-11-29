@@ -87,34 +87,34 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-11-29 | `f1b72cf` | Backend Campaigns (owner 28-29 Nov): a sponsor ad in the bottom space of news reels, added in the News360 Backend - pages, dates, every news or a number a day or in total, normal / priority / all news; a sample reel first, published only after Approve, Reject or Retry sample with points; the ad starts at the 5th second, never at the start of the video |
-| 2026-11-28 | `8131cec` | stories shared / Instagram pause |
-| 2026-11-28 | `b95ed46` | stories shared / Instagram pause |
-| 2026-11-28 | `6087f57` | stories shared / Instagram pause |
-| 2026-11-28 | `5bee0fa` | stories shared / Instagram pause |
-| 2026-11-28 | `947899b` | stories shared / Instagram pause |
-| 2026-11-28 | `beedea6` | stories shared / Instagram pause |
-| 2026-11-28 | `285cc5e` | stories shared / Instagram pause |
-| 2026-11-28 | `3523652` | stories shared / Instagram pause |
-| 2026-11-28 | `f426f61` | stories shared / Instagram pause |
-| 2026-11-28 | `bd34af9` | tests: the parrot layout test reads its numbers from the file itself (the test machine has no numpy, so the reel file cannot be imported there) |
-| 2026-11-28 | `d0b039e` | stories shared / Instagram pause |
-| 2026-11-28 | `4b966c5` | parrot rasipalan reel: the whole scene fits the area that is free on Instagram, Facebook and YouTube Shorts (owner 28 Nov) - the row of 12 cards the parrot picks from was at y 1650-1800, under the caption, and the page name under the top bar; the scene is drawn a little smaller and lower, positions unchanged |
-| 2026-11-28 | `0cb46fa` | stories shared / Instagram pause |
-| 2026-11-28 | `5e1bec5` | stories shared / Instagram pause |
-| 2026-11-28 | `75aac9a` | stories shared / Instagram pause |
-| 2026-11-28 | `a6879ca` | posting: one common posting day for every page (owner 28 Nov) - normal news 06:00-13:00 and 16:00-22:00 IST, the weakest hours 13:00-16:00 left out (time-sensitive and urgent news still post), the best news kept for 08:00-10:00 and 18:00-20:00, and the gap shrinks so every written news posts the same day; a news that waited 12 hours goes first; a news the owner starts by hand posts at once. YouTube also takes a news reel left from yesterday; the dashboard shows written / posted / waiting / not posting with the reason (the Facebook count stayed 0). Top 5: the watchdog starts it when GitHub does not (it ran on no page on its first evening). News reader: a small circle on 1 news in 4, after the headline, not on news about a death |
-| 2026-11-28 | `871c406` | stories shared / Instagram pause |
-| 2026-11-28 | `877da3d` | stories shared / Instagram pause |
-| 2026-11-28 | `b1e1148` | stories shared / Instagram pause |
-| 2026-11-28 | `961c84b` | stories shared / Instagram pause |
-| 2026-11-28 | `cfd0c7c` | stories shared / Instagram pause |
-| 2026-11-28 | `97e031a` | stories shared / Instagram pause |
-| 2026-11-28 | `2db2bab` | stories shared / Instagram pause |
-| 2026-11-28 | `230d491` | stories shared / Instagram pause |
-| 2026-11-28 | `6adafd8` | stories shared / Instagram pause |
-| 2026-11-28 | `9a9c05c` | stories shared / Instagram pause |
-| 2026-11-28 | `bca12c8` | stories shared / Instagram pause |
-| 2026-11-28 | `1836ef9` | stories shared / Instagram pause |
-| 2026-11-28 | `cb63a0c` | stories shared / Instagram pause |
+| 2026-11-29 | `f9717b6` | Backend Add news: a news the owner typed in the backend needs no source link (owner 29 Nov - Coimbatore RN-806, typed without a link, was held by the 21 Nov source-link rule) |
+| 2026-11-29 | `2e74830` | stories shared / Instagram pause |
+| 2026-11-29 | `610d22e` | goldrate posted |
+| 2026-11-29 | `fda2129` | stories shared / Instagram pause |
+| 2026-11-29 | `92f2759` | stories shared / Instagram pause |
+| 2026-11-29 | `a8cfbf0` | stories shared / Instagram pause |
+| 2026-11-29 | `71e4623` | stories shared / Instagram pause |
+| 2026-11-29 | `02317d0` | stories shared / Instagram pause |
+| 2026-11-29 | `6f81eed` | stories shared / Instagram pause |
+| 2026-11-29 | `2608d18` | stories shared / Instagram pause |
+| 2026-11-29 | `85fce2a` | autofix: corrected held news |
+| 2026-11-29 | `daa5144` | stories shared / Instagram pause |
+| 2026-11-29 | `6b5d813` | stories shared / Instagram pause |
+| 2026-11-29 | `1a6087a` | stories shared / Instagram pause |
+| 2026-11-29 | `00ba872` | stories shared / Instagram pause |
+| 2026-11-29 | `58970b9` | stories shared / Instagram pause |
+| 2026-11-29 | `edfa462` | stories shared / Instagram pause |
+| 2026-11-29 | `ec2774e` | stories shared / Instagram pause |
+| 2026-11-29 | `422b381` | stories shared / Instagram pause |
+| 2026-11-29 | `0e2b2c4` | stories shared / Instagram pause |
+| 2026-11-29 | `5c9cc39` | stories shared / Instagram pause |
+| 2026-11-29 | `6f6973b` | stories shared / Instagram pause |
+| 2026-11-29 | `8786db7` | stories shared / Instagram pause |
+| 2026-11-29 | `210fd94` | stories shared / Instagram pause |
+| 2026-11-29 | `40aeaf4` | stories shared / Instagram pause |
+| 2026-11-29 | `b076107` | stories shared / Instagram pause |
+| 2026-11-29 | `e10a4c9` | stories shared / Instagram pause |
+| 2026-11-29 | `50e1785` | stories shared / Instagram pause |
+| 2026-11-29 | `c4d95fe` | stories shared / Instagram pause |
+| 2026-11-29 | `d194c33` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
