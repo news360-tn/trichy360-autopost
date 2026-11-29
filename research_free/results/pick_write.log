@@ -1,119 +1,160 @@
-writing [N]: ஓய்வுபெற்ற பெல் ஊழியரிடம் ரூ.94 லட்சம் மோசடி: சைபர் கிரைம் ப
+writing [N]: பெண்களுக்கு எதிரான வன்முறை
+ஒழிப்பு விழிப்புணா்வுப் பேரணி
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+writing [N]: குண்டும், குழியுமான சாலை
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-poor answer - skipped for 30 min: gemini/gemini-3.6-flash
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
+ok gemini/gemini-3.5-flash (12s)
+attempt 1 gemini/gemini-3.5-flash: 1 problems
+  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.5-flash
-ok gemini/gemini-3-flash-preview (12s)
-attempt 1 gemini/gemini-3-flash-preview: 1 problems
-  numbers not found in the article: 1930, 9395000
+ok gemini/gemini-3.6-flash (14s)
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok gemini/gemini-3-flash-preview (17s)
+ok gemini/gemini-3-flash-preview (9s)
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, plea
 dead for this round: gemini/gemini-3-flash-preview
-ok groq/openai/gpt-oss-120b (5s)
-factcheck by groq/openai/gpt-oss-120b: 7 problems
-  Reel script gives wrong police rank (assistant investigator) instead of sub‑inspector
-  Reel script uses “காவல் நிலையம்” instead of “போலீஸ் நிலையம்”
-  Reel script omits victim’s name (கஸ்தூரி ரங்கன்) mentioned in article
-  Reel script omits fraudster’s name “சதகாத்கான்” mentioned in article
-  Slides spec first slide repeats wrong rank “காவல் உதவி ஆய்வாளர்”
-  Slide text “மர்ம நபர்கள் தலைமறைவு” is ungrammatical or unclear Tamil
-  Caption adds a complaint date (Nov 29) that is not in the article
-attempt 2 gemini/gemini-3-flash-preview: 7 problems
-  fact-check: Reel script gives wrong police rank (assistant investigator) instead of sub‑inspector
-  fact-check: Reel script uses “காவல் நிலையம்” instead of “போலீஸ் நிலையம்”
-  fact-check: Reel script omits victim’s name (கஸ்தூரி ரங்கன்) mentioned in article
-  fact-check: Reel script omits fraudster’s name “சதகாத்கான்” mentioned in article
-  fact-check: Slides spec first slide repeats wrong rank “காவல் உதவி ஆய்வாளர்”
-  fact-check: Slide text “மர்ம நபர்கள் தலைமறைவு” is ungrammatical or unclear Tamil
-  fact-check: Caption adds a complaint date (Nov 29) that is not in the article
+ok groq/openai/gpt-oss-120b (3s)
+factcheck by groq/openai/gpt-oss-120b: 6 problems
+  Headline says exactly 10 villages but article says more than 10 villages
+  Reel script first sentence claims 10 villages, contradicting article’s >10 villages
+  Reel script adds vehicle drivers as victims, which the article does not mention
+  Reel script is inconsistent: first says 10 villages, later says >10 villages
+  Reel script claims lack of streetlights causes accident risk, not stated in article
+  Slides_spec second slide lists exactly 10 villages, while article says >10 villages
+attempt 2 gemini/gemini-3-flash-preview: 6 problems
+  fact-check: Headline says exactly 10 villages but article says more than 10 villages
+  fact-check: Reel script first sentence claims 10 villages, contradicting article’s >10 villages
+  fact-check: Reel script adds vehicle drivers as victims, which the article does not mention
+  fact-check: Reel script is inconsistent: first says 10 villages, later says >10 villages
+  fact-check: Reel script claims lack of streetlights causes accident risk, not stated in article
+  fact-check: Slides_spec second slide lists exactly 10 villages, while article says >10 villages
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {"error":{"message":"Failed to generate JSON. Please adjust your prompt. See 'failed_gener
 fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
 free models unavailable: no free model answered: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` i
 ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok groq/openai/gpt-oss-120b (5s)
-factcheck by groq/openai/gpt-oss-120b: 4 problems
-  hl2 claims the fraudster posed as a CBI officer, which is not in the article (he claimed to be a Bangalore police Sub‑Inspector)
-  Slide 1 line "CBI அதிகாரி போல்" is an invented detail not present in the article
-  Caption starts with "CBI அதிகாரி போல்" – false claim, the article mentions a police Sub‑Inspector, not CBI
-  Caption also repeats "சி.பி.ஐ. அதிகாரி போல்" – another invented detail not supported by the article
-claude rewrite 1 anthropic/claude-haiku-5-5: 4 problems
-  fact-check: hl2 claims the fraudster posed as a CBI officer, which is not in the article (he claimed to be a Bangalore police Sub‑Inspector)
-  fact-check: Slide 1 line "CBI அதிகாரி போல்" is an invented detail not present in the article
-  fact-check: Caption starts with "CBI அதிகாரி போல்" – false claim, the article mentions a police Sub‑Inspector, not CBI
-  fact-check: Caption also repeats "சி.பி.ஐ. அதிகாரி போல்" – another invented detail not supported by the article
+claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
+  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
 ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok groq/openai/gpt-oss-120b (6s)
-factcheck by groq/openai/gpt-oss-120b: 1 problems
-  The reel_script and caption omit the article’s detail that the caller claimed a person named சதகாத்கான் was involved in the fraud, which is a specific ‘who did what’ fact mentioned in the article.
 claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
-  fact-check: The reel_script and caption omit the article’s detail that the caller claimed a person named சதகாத்கான் was involved in the fraud, which is a specific ‘who did what’ fact mentioned in the article.
+  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+poor answer - skipped for 30 min: gemini/gemini-3-flash-preview
 ok anthropic/claude-haiku-5-5
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
 ok groq/openai/gpt-oss-120b (6s)
-factcheck by groq/openai/gpt-oss-120b: 3 problems
-  Slide 1 line says “அக்டோபர் 7ஆம் தேதி முதல் அழைப்பு வந்தது” adding “முதல்” which isn’t in the article (the call was only on Oct 7)
-  Reel script contains a grammatical error “கைது ஆவதைத்” – correct form is “கைதுவதைத்”
-  Caption date line “🗓️ நாள்: அக்டோபர் 7 முதல்” implies a period starting Oct 7, which isn’t stated in the article (only a single call on Oct 7)
-claude rewrite 3 anthropic/claude-haiku-5-5: 3 problems
-  fact-check: Slide 1 line says “அக்டோபர் 7ஆம் தேதி முதல் அழைப்பு வந்தது” adding “முதல்” which isn’t in the article (the call was only on Oct 7)
-  fact-check: Reel script contains a grammatical error “கைது ஆவதைத்” – correct form is “கைதுவதைத்”
-  fact-check: Caption date line “🗓️ நாள்: அக்டோபர் 7 முதல்” implies a period starting Oct 7, which isn’t stated in the article (only a single call on Oct 7)
+factcheck by groq/openai/gpt-oss-120b: 4 problems
+  Police commissioner name is wrong – draft adds “மீனா” to ரூபேஷ் குமார் which is not in the article
+  Organization name misspelled as “இன்னர்வீல்” instead of “இன்னா்வீல்” in the draft
+  Caption includes an invented date “29 நவம்பர் 2026” which is not mentioned in the article
+  Slide 2 line repeats the incorrect police commissioner name “ரூபேஷ் குமார் மீனா”
+attempt 1 gemini/gemini-3.6-flash: 4 problems
+  fact-check: Police commissioner name is wrong – draft adds “மீனா” to ரூபேஷ் குமார் which is not in the article
+  fact-check: Organization name misspelled as “இன்னர்வீல்” instead of “இன்னா்வீல்” in the draft
+  fact-check: Caption includes an invented date “29 நவம்பர் 2026” which is not mentioned in the article
+  fact-check: Slide 2 line repeats the incorrect police commissioner name “ரூபேஷ் குமார் மீனா”
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
 fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
 switching away from groq/openai/gpt-oss-120b for 10 min
-ok groq/qwen/qwen3.8-27b (4s)
-proofread by groq/qwen/qwen3.8-27b: 0 problems
+ok groq/qwen/qwen3.8-27b (0s)
+factcheck by groq/qwen/qwen3.8-27b: 1 problems
+  Missing important fact: The reel_script omits the specific detail that the road serves more than 10 villages ('10க்கும் மேற்பட்ட கிராமங்களை'), which is present in the article and other parts of the draft.
+claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
+  fact-check: Missing important fact: The reel_script omits the specific detail that the road serves more than 10 villages ('10க்கும் மேற்பட்ட கிராமங்களை'), which is present in the article and other parts of the draft.
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok groq/qwen/qwen3.8-27b (2s)
+proofread rejected (4 problems)
+  slide 1 line 2 longer than 60 characters
+  slide 2 title longer than 18 characters
+  slide 2 line 1 longer than 60 characters
+  slide 2 line 2 longer than 60 characters
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
 fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
 switching away from groq/qwen/qwen3.8-27b for 10 min
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
+switching away from groq/qwen/qwen3.8-27b for 10 min
+free models unavailable: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` 
 ok anthropic/claude-haiku-5-5
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-real photo: vision check unavailable: 503 Server Error: Service Unavailable for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:
 real photo: vision check unavailable: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:ge
 real photo: vision check out of free quota
 image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-image match check unavailable: gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout
-images made: 2 for 'Retired BHEL employee in Srirangam defra'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261130-0225","first":"RN-220"}
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 3 problems
+  stray Tamil sign '்' after 'ா' in « இன்னா்வீல»
+  stray Tamil sign '்' after 'ா' in « இன்னா்வீல»
+  stray Tamil sign '்' after 'ா' in «
+இன்னா்வீல»
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+images made: 2 for 'Muthukulam road in Manikandam union badl'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261130-0432","first":"RN-221"}
 posting job started at once
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+free fact-check unavailable, using Claude: no free model answered: None
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 0 problems
+claude rewrite 2 anthropic/claude-haiku-5-5: 0 problems
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+proofread skipped: no free model answered: None
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok anthropic/claude-haiku-5-5
+real photo: vision check resting (free quota busy)
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+images made: 2 for 'Awareness rally against violence against'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261130-0432","first":"RN-222"}
 earlier stories still waiting for images: []
 instagram check: 50 recent posts read from the page
 pick round: only the picked links are written (research_free/pick.py)
-manual link added: https://www.dailythanthi.com/news/tamilnadu/retired-bell-employee-defrauded-of-rs-94-lakh-cybercrime-police-investigating
-candidate filter: collected=1
-to write: 1 Trichy district candidates (max 1 stories)
-round: top 1 of 1 candidates
-candidates waiting: 1 Trichy; time left 79 min
-try (N) manual=True: https://www.dailythanthi.com/news/tamilnadu/retired-bell-emp
+manual link added: https://pukaarpetti.dailythanthi.com/amp/road/news-69007
+manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Nov/29/பெண்களுக்கு-எதிரான-வன்முறைஒழிப்பு-விழிப்புணா்வுப்-பேரணி
+manual link added: https://www.dinamalar.com/news/tamil-nadu-district-news-trichirappalli/trisha-charitable-trust-inaugurated-in-trichy/4389646
+candidate filter: collected=3
+to write: 3 Trichy district candidates (max 3 stories)
+round: top 3 of 3 candidates
+candidates waiting: 3 Trichy; time left 79 min
+try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-district-news-tric
+try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
+try (N) manual=True: https://pukaarpetti.dailythanthi.com/amp/road/news-69007
+skip (N) could not open:  [https://www.dinamalar.com/news/tamil-nadu-district-news-tric] 404 Client Error: Not Found for url: https://www.dinamalar.com/news/tamil-nadu-d
 auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})
 posting job started at once
-candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 74 min
-filed: 1 Trichy district stories (target 1), reels only
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})
+candidate loop ended: left 0, tried={'N': 3}, done={'N': 2}, time left 77 min
+filed: 2 Trichy district stories (target 3), reels only
 queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":1,"updated":0} 
-stories: 1
+All News sheet: {"ok":true,"added":3,"updated":0} 
+stories: 2

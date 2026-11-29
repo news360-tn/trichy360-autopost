@@ -3,131 +3,204 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dailythanthi.com/news/tamilnadu/retired-bell-employee-defrauded-of-rs-94-lakh-cybercrime-police-investigating",
-  "candidate filter: collected=1",
-  "to write: 1 Trichy district candidates (max 1 stories)",
-  "round: top 1 of 1 candidates",
-  "candidates waiting: 1 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.dailythanthi.com/news/tamilnadu/retired-bell-emp",
+  "manual link added: https://pukaarpetti.dailythanthi.com/amp/road/news-69007",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Nov/29/பெண்களுக்கு-எதிரான-வன்முறைஒழிப்பு-விழிப்புணா்வுப்-பேரணி",
+  "manual link added: https://www.dinamalar.com/news/tamil-nadu-district-news-trichirappalli/trisha-charitable-trust-inaugurated-in-trichy/4389646",
+  "candidate filter: collected=3",
+  "to write: 3 Trichy district candidates (max 3 stories)",
+  "round: top 3 of 3 candidates",
+  "candidates waiting: 3 Trichy; time left 79 min",
+  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-district-news-tric",
+  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
+  "try (N) manual=True: https://pukaarpetti.dailythanthi.com/amp/road/news-69007",
+  "skip (N) could not open:  [https://www.dinamalar.com/news/tamil-nadu-district-news-tric] 404 Client Error: Not Found for url: https://www.dinamalar.com/news/tamil-nadu-d",
   "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
   "posting job started at once",
-  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 74 min",
-  "filed: 1 Trichy district stories (target 1), reels only",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
+  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 2}, time left 77 min",
+  "filed: 2 Trichy district stories (target 3), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":1,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":3,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "poor answer - skipped for 30 min: gemini/gemini-3.6-flash",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
+  "ok gemini/gemini-3.5-flash (12s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
-  "ok gemini/gemini-3-flash-preview (12s)",
+  "ok gemini/gemini-3.6-flash (14s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3-flash-preview (17s)",
+  "ok gemini/gemini-3-flash-preview (9s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
-  "ok groq/openai/gpt-oss-120b (5s)",
+  "ok groq/openai/gpt-oss-120b (3s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to generate JSON. Please adjust your prompt. See 'failed_gener",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok groq/openai/gpt-oss-120b (5s)",
   "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok groq/openai/gpt-oss-120b (6s)",
+  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "ok groq/openai/gpt-oss-120b (6s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "switching away from groq/openai/gpt-oss-120b for 10 min",
-  "ok groq/qwen/qwen3.8-27b (4s)",
+  "ok groq/qwen/qwen3.8-27b (0s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok groq/qwen/qwen3.8-27b (2s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "switching away from groq/qwen/qwen3.8-27b for 10 min",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
   "switching away from groq/qwen/qwen3.8-27b for 10 min",
   "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok anthropic/claude-haiku-5-5"
  ],
  "stories": [
   {
-   "tamil_headline": "ஓய்வுபெற்ற பெல் ஊழியரிடம் ரூ.94 லட்சம் மோசடி: சைபர் கிரைம் போலீசார் விசாரணை",
-   "english_headline": "Retired BHEL employee in Srirangam defrauded of Rs 94 lakh; cyber crime police investigating",
-   "category": "Crime & Safety",
-   "location": "Srirangam, Trichy district",
-   "importance": "High",
-   "scope": "",
+   "tamil_headline": "மணிகண்டம் முத்துக்குளம் சாலை குண்டும் குழியுமாக உள்ளது",
+   "english_headline": "Muthukulam road in Manikandam union badly damaged with potholes; villagers demand repair and street lights",
+   "category": "Roads & Transport",
+   "location": "Muthukulam, Manikandam union, Trichy district",
+   "importance": "Medium",
+   "scope": "local",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "சைபர் மோசடி",
-    "loc": "ஸ்ரீரங்கம், திருச்சி",
-    "hl1": "ஸ்ரீரங்கத்தில் ரூ.94 லட்சம் மோசடி",
-    "hl2": "பெங்களூரு போலீஸ் எனக் கூறி",
+    "cat": "சாலை சேதம்",
+    "loc": "முத்துக்குளம், மணிகண்டம்",
+    "hl1": "முத்துக்குளம் சாலை குண்டும் குழியுமாக",
+    "hl2": "சீரமைக்கக் கோரிக்கை",
     "slides": [
      {
-      "title": "என்ன நடந்தது?",
+      "title": "எந்த சாலை?",
       "lines": [
-       "ஓய்வுபெற்ற பெல் ஊழியரிடம் <b>ரூ.94 லட்சம்</b> மோசடி",
-       "ஸ்ரீரங்கம் பகுதியைச் சேர்ந்த கஸ்தூரி ரங்கன் ஏமாற்றப்பட்டார்",
-       "அக்டோபர் மாதம் <b>7ஆம் தேதி</b> அழைப்பு வந்தது"
+       "முத்துக்குளம் பகுதியில் திண்டுக்கல் சாலையில் இருந்து",
+       "பாகனூர்-முத்துக்குளம் குளத்துக்கரை சாலை",
+       "சாலை மிகவும் சேதமடைந்து குண்டும் குழியுமாக உள்ளது"
       ]
      },
      {
-      "title": "எப்படி ஏமாற்றினர்?",
+      "title": "யார்",
       "lines": [
-       "பெங்களூரு போலீஸ் சப்-இன்ஸ்பெக்டர் எனத் தன்னை",
-       "வங்கிக் கணக்கு மோசடியில் சிக்கியதாகக் கூறி பயமுறுத்தினார்",
-       "கைது செய்யாமல் இருக்க பணம் செலுத்தச் சொன்னார்"
+       "கீழபாகனூர், மேலபாகனூர், நடுபாகனூர், நாகமங்கலம் உள்ளிட்ட",
+       "பொதுமக்களும் மாணவ-மாணவிகளும் பயன்படுத்துகின்றனர்",
+       "மக்களுக்குப் பெரும் சிரமம்"
       ]
      },
      {
-      "title": "பணம் எவ்வளவு?",
+      "title": "என்ன கோரிக்கை?",
       "lines": [
-       "<b>ரூ.93 லட்சத்து 95 ஆயிரம்</b> அனுப்பப்பட்டது",
-       "பணம் பெற்றவுடன் அழைப்பைத் துண்டித்தனர்",
-       "திருச்சி மாநகர சைபர் கிரைம் போலீசில் புகார் அளிக்கப்பட்டது"
-      ]
-     },
-     {
-      "title": "போலீஸ் நடவடிக்கை",
-      "lines": [
-       "போலீசார் வழக்குப்பதிவு செய்தனர்",
-       "தீவிர விசாரணை நடைபெற்று வருகிறது",
-       "அறிமுகமில்லாத அழைப்புகளில் பணம் அனுப்ப வேண்டாம்"
+       "சேதமடைந்த சாலையைச் சீரமைக்க வேண்டும்",
+       "மின்விளக்குகள் அமைக்க வேண்டும்",
+       "சம்பந்தப்பட்ட அதிகாரிகள் நடவடிக்கை எடுக்க வேண்டும்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "ஸ்ரீரங்கத்தில் ஓய்வுபெற்ற பெல் ஊழியரிடம் ரூ.94 லட்சம் மோசடி நடந்தது. ஸ்ரீரங்கம் பகுதியைச் சேர்ந்த ஓய்வுபெற்ற பெல் ஊழியர் கஸ்தூரி ரங்கன் இந்த மோசடியில் ஏமாற்றப்பட்டார். அக்டோபர் மாதம் 7ஆம் தேதி அடையாளம் தெரியாத எண்ணிலிருந்து அவருக்கு அழைப்பு வந்தது. அழைத்தவர் தான் பெங்களூரு போலீஸ் நிலையத்தில் சப்-இன்ஸ்பெக்டராகப் பணியாற்றுவதாகக் கூறினார். மும்பையில் உள்ள ஒரு வங்கியில் போலி கணக்கு இருப்பதாகவும், அதிலிருந்து அவரது வங்கிக் கணக்கிற்குப் பெரிய தொகை அனுப்பப்பட்டிருப்பதாகவும் கூறினார். கைது செய்யப்படலாம் என்று மிரட்டினார். கைது செய்யாமல் இருக்க, அவர்கள் சொல்லும் வங்கிக் கணக்கில் பணம் செலுத்தச் சொன்னார். இதை நம்பிய கஸ்தூரி ரங்கன் ரூ.93 லட்சத்து 95 ஆயிரம் அனுப்பினார். பணம் பெற்றவுடன் அழைப்பைத் துண்டித்தனர். ஏமாற்றப்பட்டதை உணர்ந்த அவர் திருச்சி மாநகர சைபர் கிரைம் போலீஸ் நிலையத்தில் புகார் அளித்தார். போலீசார் வழக்குப்பதிவு செய்து தீவிர விசாரணை நடத்தி வருகின்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 ஸ்ரீரங்கத்தில் ஓய்வுபெற்ற பெல் ஊழியரிடம் ரூ.94 லட்சம் மோசடி\n\n📰 முழு விவரம்:\nஸ்ரீரங்கம் பகுதியைச் சேர்ந்த ஓய்வுபெற்ற பெல் ஊழியர் கஸ்தூரி ரங்கனிடம் அடையாளம் தெரியாத நபர்கள் ரூ.94 லட்சம் மோசடி செய்துள்ளனர். அக்டோபர் மாதம் 7ஆம் தேதி வந்த அழைப்பில், தான் பெங்களூரு போலீஸ் நிலையத்தில் சப்-இன்ஸ்பெக்டராகப் பணியாற்றுவதாக அழைத்தவர் கூறினார். வங்கிக் கணக்கு மோசடியில் சிக்கியதாக மிரட்டி, கைது செய்யாமல் இருக்கப் பணம் செலுத்தச் சொன்னார். ரூ.93 லட்சத்து 95 ஆயிரம் அனுப்பிய பின்னரே தாம் ஏமாற்றப்பட்டதை அவர் உணர்ந்தார். திருச்சி மாநகர சைபர் கிரைம் போலீசார் வழக்குப்பதிவு செய்து தீவிர விசாரணை நடத்தி வருகின்றனர்.\n📍 இடம்: ஸ்ரீரங்கம், திருச்சி\n🗓️ நாள்: அக்டோபர் 7 அழைப்பு\n👮 நடவடிக்கை: திருச்சி மாநகர சைபர் கிரைம் போலீசார் வழக்குப்பதிவு செய்து விசாரணை\nℹ️ மக்கள் கவனத்திற்கு: அறிமுகமில்லாத எண்ணிலிருந்து வரும் அழைப்புகளில் பணம் அனுப்ப வேண்டாம்.\nஇந்தத் தகவலைத் தேவைப்படுவோருக்கு Share செய்யுங்கள்.\n\nRetired BHEL employee defrauded of Rs 94 lakh in Srirangam | Trichy news\n📍 ஸ்ரீரங்கம், திருச்சி | 30 நவம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Srirangam #TrichyNews #திருச்சி",
-   "prompts": "A retired man in a white shirt and veshti sits on a plastic chair at the entrance of the Trichy city cyber crime police station in Srirangam, holding a mobile phone in one hand and a bundle of bank papers in the other, his head slightly bowed. Behind him, two police constables in khaki uniforms stand near the station's door, one writing in a register on a wooden table. The room is a plain government office with white walls, a ceiling fan, a tube light and grey steel almirahs stacked with files. Filing cabinets and an open ledger lie on the table, and a black landline phone rests beside a stack of papers. Through the window, a glimpse of the Srirangam street outside: a two-wheeler and an autorickshaw passing in morning daylight. Shot at eye level from a slight distance, 35 mm, wide enough to show the office and the man together, with the figures seen partly from behind and not clearly identifiable. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up on a wooden table inside a Tamil Nadu police station office: an open complaint register with handwritten pages, a bundle of printed bank statements tied with a rubber band, a black mobile phone lying face down beside them, and a steel tumbler of water. In the blurred background, the sleeve of a khaki police uniform rests on the table edge and a grey steel almirah stands behind. Soft daylight falls from a window on the left, casting gentle shadows across the papers. No readable text is visible on the pages. Shot slightly from above at about 45 degrees, 35 mm, shallow depth of field keeping the documents sharp and the background softly out of focus. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dailythanthi.com/news/tamilnadu/retired-bell-employee-defrauded-of-rs-94-lakh-cybercrime-police-investigating",
-   "published": "2026-11-29T19:12:00Z",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b) - fact-check: no problems found",
-   "note": "free-model draft anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b, 12 attempt(s), 0 validator problem(s)",
+   "reel_script": "முத்துக்குளம் பகுதியில் பாகனூர்-முத்துக்குளம் குளத்துக்கரை சாலை குண்டும் குழியுமாக மாறியுள்ளது. இந்தச் சாலை திண்டுக்கல் சாலையில் இருந்து பிரிந்து செல்கிறது. சாலை மிகவும் சேதமடைந்து உள்ளது. கீழபாகனூர், மேலபாகனூர், நடுபாகனூர், நாகமங்கலம் உள்ளிட்ட 10க்கும் மேற்பட்ட கிராமங்களைச் சேர்ந்த பொதுமக்களும் மாணவ-மாணவிகளும் இந்தச் சாலையைப் பயன்படுத்தி வருகின்றனர். சேதமடைந்த சாலையைச் சீரமைக்க வேண்டும் என்று பொதுமக்கள் கோரிக்கை விடுத்துள்ளனர். மின்விளக்குகள் அமைக்கவும் கோரிக்கை வைக்கப்பட்டுள்ளது. சம்பந்தப்பட்ட அதிகாரிகள் நடவடிக்கை எடுக்க வேண்டும் என்று கேட்டுக்கொள்ளப்பட்டுள்ளது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚧 முத்துக்குளம் சாலை குண்டும் குழியுமாக: சீரமைக்கக் கோரிக்கை\n\n📰 முழு விவரம்:\nமணிகண்டம் ஒன்றியம் முத்துக்குளம் பகுதியில் திண்டுக்கல் சாலையில் இருந்து பிரியும் பாகனூர்-முத்துக்குளம் குளத்துக்கரை சாலை மிகவும் சேதமடைந்து குண்டும் குழியுமாக உள்ளது.\nகீழபாகனூர், மேலபாகனூர், நடுபாகனூர், நாகமங்கலம் உள்ளிட்ட 10க்கும் மேற்பட்ட கிராமங்களைச் சேர்ந்த பொதுமக்களும் மாணவ-மாணவிகளும் இந்தச் சாலையைப் பயன்படுத்தி வருகின்றனர்.\nசேதமடைந்த சாலையைச் சீரமைத்து மின்விளக்குகள் அமைக்க சம்பந்தப்பட்ட அதிகாரிகள் நடவடிக்கை எடுக்க வேண்டும் என்று கோரிக்கை வைக்கப்பட்டுள்ளது.\n📍 இடம்: முத்துக்குளம், மணிகண்டம் ஒன்றியம், திருச்சி மாவட்டம்\n\nMuthukulam road damaged potholes Manikandam | Trichy news\n📍 முத்துக்குளம், திருச்சி மாவட்டம் | 29 நவம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Manikandam #TrichyNews #திருச்சி",
+   "prompts": "A row of villagers and school students in Tamil Nadu school uniform walk along a damaged village road in Muthukulam, Manikandam union, Trichy district, stepping carefully around deep potholes and craters filled with dirt and rainwater. Seen from behind at a distance, a few men in shirts with veshti and women in sarees carry cloth bags, and a cyclist rides past the holes. The narrow tar road is broken into uneven patches, with dry paddy fields and palm trees lining both sides and no street lights on the poles along the edge. Two-wheelers slowly weave between the potholes further up the road. Daylight, soft late-afternoon sun, dusty air. Camera at eye level, 35 mm lens, wide enough to show the full stretch of damaged road and the open village landscape. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up of a deep pothole in the middle of a cracked village road in Muthukulam, Manikandam union, Trichy district, filled with muddy rainwater and loose gravel, its broken tar edges crumbling around it. A pair of worn slippers and a bicycle wheel sit at the edge of the frame, showing that people and cyclists pass through here every day. Beyond the damaged surface, a bare concrete electric pole stands without any light fixture on it, and dry paddy stubble lies on the roadside. Daylight, bright midday sun, dusty texture on the road. Camera slightly high, 35 mm lens, close enough to show the cracks and water in the pothole while keeping the pole and roadside visible behind. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://pukaarpetti.dailythanthi.com/amp/road/news-69007",
+   "published": "2026-11-29T22:53:20+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: fact-check: Missing important fact: The reel_script omits the specific detail that the road serves more than 10 villages ('10க்கும் மேற்பட்ட கிராமங்களை'), which is present in the article and other parts of the draft.",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261129/62bbf7b233c038bd.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261129/04dbeff6e4e565d1.jpg"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261129/1ac64a87e8f92980.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261129/4f203e6ba333c93e.jpg"
+   ]
+  },
+  {
+   "tamil_headline": "திருச்சியில் பெண்கள் மீதான வன்முறை ஒழிப்பு விழிப்புணர்வுப் பேரணி",
+   "english_headline": "Awareness rally against violence against women and children held in Trichy",
+   "category": "Government & Services",
+   "location": "Trichy city, Trichy district",
+   "importance": "Medium",
+   "scope": "local",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "விழிப்புணர்வு",
+    "loc": "திருச்சி",
+    "hl1": "திருச்சியில் வன்முறை ஒழிப்புப் பேரணி",
+    "hl2": "கல்லூரி மாணவிகள் பங்கேற்பு",
+    "slides": [
+     {
+      "title": "எங்கே, எப்போது?",
+      "lines": [
+       "திருச்சியில் ஞாயிற்றுக்கிழமை பேரணி நடைபெற்றது",
+       "இன்னர்வீல் கிளப் திருச்சி மலைக்கோட்டை, கலைக்காவிரி",
+       "பெண்கள், குழந்தைகளுக்கு எதிரான வன்முறை ஒழிப்பு விழிப்புணர்வு"
+      ]
+     },
+     {
+      "title": "யார்",
+      "lines": [
+       "திருச்சி மாநகர காவல் ஆணையர் ரூபேஷ் குமார் மீனா",
+       "உதவி ஆட்சியர் ராகுல் ராகவன் கொடியசைத்துத் தொடங்கி வைத்தனர்",
+       "திரளான கல்லூரி மாணவிகள் பதாகைகளை ஏந்திப் பங்கேற்றனர்"
+      ]
+     },
+     {
+      "title": "நிகழ்ச்சிகள்",
+      "lines": [
+       "பேராசிரியர் கி. சதீஷ்குமார் எழுதிய விழிப்புணர்வுப் பாடல்",
+       "மாணவர்கள் விழிப்புணர்வு பரதநாட்டியம் நடத்தினர்",
+       "பேரணியில் பங்கேற்றோருக்குச் சான்றிதழ் வழங்கப்பட்டது"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "திருச்சியில் பெண்கள் மற்றும் குழந்தைகளுக்கு எதிரான வன்முறையை ஒழிப்பதற்கான விழிப்புணர்வுப் பேரணி நடைபெற்றது. இன்னர்வீல் கிளப் திருச்சி மலைக்கோட்டையும், திருச்சி கலைக்காவிரி நுண்கலைக் கல்லூரியும் இணைந்து இந்தப் பேரணியை நடத்தின. ஞாயிற்றுக்கிழமை நடைபெற்ற இந்தப் பேரணியைத் திருச்சி மாநகர காவல் ஆணையர் ரூபேஷ் குமார் மீனாவும், உதவி ஆட்சியர் ராகுல் ராகவனும் கொடியசைத்துத் தொடங்கி வைத்தனர். திரளான கல்லூரி மாணவிகள், வன்முறை ஒழிப்பு வாசகங்கள் அடங்கிய பதாகைகளை ஏந்திப் பங்கேற்றனர். பேராசிரியர் கி சதீஷ்குமார் எழுதிய விழிப்புணர்வுப் பாடலை மாணவர்கள் இசையுடன் பரதநாட்டிய நிகழ்ச்சியாக நடத்தினர். இன்னர்வீல் கிளப் திருச்சி மலைக்கோட்டைப் பிரிவின் தலைவர் மீனா சுரேஷ் தலைமை வகித்தார். கலைக்காவிரி கல்லூரிச் செயலர் லூயிஸ் பிரிட்டோ சிறப்பு விருந்தினராகப் பங்கேற்று, பேரணியில் பங்கேற்றோருக்குச் சான்றிதழ் வழங்கினார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 திருச்சியில் வன்முறை ஒழிப்பு விழிப்புணர்வுப் பேரணி: கல்லூரி மாணவிகள் திரளாகப் பங்கேற்பு\n\n📰 முழு விவரம்:\nபெண்கள் மற்றும் குழந்தைகளுக்கு எதிரான வன்முறை ஒழிப்பு விழிப்புணர்வுப் பேரணி திருச்சியில் ஞாயிற்றுக்கிழமை நடைபெற்றது. இன்னர்வீல் கிளப் திருச்சி மலைக்கோட்டை, திருச்சி கலைக்காவிரி நுண்கலைக் கல்லூரி இணைந்து இதை நடத்தின.\nதிருச்சி மாநகர காவல் ஆணையர் ரூபேஷ் குமார் மீனா, உதவி ஆட்சியர் ராகுல் ராகவன் ஆகியோர் கொடியசைத்துத் தொடங்கி வைத்தனர். திரளான கல்லூரி மாணவிகள் வன்முறை ஒழிப்பு வாசகப் பதாகைகளை ஏந்திப் பங்கேற்றனர்.\nபேராசிரியர் கி. சதீஷ்குமார் எழுதிய விழிப்புணர்வுப் பாடலை மாணவர்கள் இசையுடன் பரதநாட்டியமாக நிகழ்த்தினர்.\n📍 இடம்: திருச்சி\n🗓️ நாள்: ஞாயிற்றுக்கிழமை\n👥 தலைமை: இன்னர்வீல் கிளப் திருச்சி மலைக்கோட்டைத் தலைவர் மீனா சுரேஷ்; சிறப்பு விருந்தினர்: கலைக்காவிரி கல்லூரிச் செயலர் லூயிஸ் பிரிட்டோ\n\nTrichy anti violence against women awareness rally | Trichy news\n📍 திருச்சி மாவட்டம் | 29 நவம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Awareness",
+   "prompts": "A long line of college girls, women and children walks in an awareness rally down a wide city road in Trichy, many of them holding up placards with anti-violence slogans above their heads. The road is lined with shops and a few two-wheelers and a town bus waiting at the side. Seen from behind and slightly from the side, the crowd fills the frame, the students in salwar and sarees, a few children in school clothes walking beside their mothers. Ahead of them, two officials in police uniform and formal wear stand near a green flag-off banner stand, their backs turned. Daylight on a Sunday morning, bright and clear. Camera at eye level, 35 mm lens, wide enough to show the full procession and the city street around it. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of a raised placard held by a college student during the rally, its message painted in bold colours and the cloth held taut against the hand. In the background, out of focus, other placards and the shoulders of walking students in sarees and salwar can be seen, along with the edge of a town bus parked on the Trichy street. The placard surface is kept blank and abstract, with no readable letters. Soft daylight falls on the cloth and hands. Camera at chest height, 85 mm lens with a shallow depth of field so the crowd becomes a blurred background that still shows the city street. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Nov/29/பெண்களுக்கு-எதிரான-வன்முறைஒழிப்பு-விழிப்புணா்வுப்-பேரணி",
+   "published": "2026-11-29T20:27:13.310Z",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 0 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261129/2b324bda9c39a215.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261129/ee9aa87869feddda.jpg"
    ]
   }
  ]
