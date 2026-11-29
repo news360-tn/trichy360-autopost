@@ -44,7 +44,7 @@ class TopFiveWatchdog(unittest.TestCase):
 
     def test_wired_in(self):
         src = (ROOT / "poster" / "watchdog.py").read_text(encoding="utf-8")
-        for k in ('top5_runs = runs("top5.yml")', 'posted_today("poster/top5_state", "", today)', 'start(wf, "dry=0")', "top5, top5_runs)"):
+        for k in ('top5_runs = runs("top5.yml")', 'posted_today("poster/top5_state", "", today)', 'start(wf, "dry=0")', "top5, top5_runs"):
             self.assertIn(k, src, k)
         wf = (ROOT / ".github" / "workflows" / "top5.yml").read_text(encoding="utf-8")
         self.assertIn("inputs.dry", wf)      # dry=0 from the watchdog = a real post

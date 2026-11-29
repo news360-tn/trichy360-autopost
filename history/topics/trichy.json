@@ -1,0 +1,390 @@
+{
+ "page": "trichy",
+ "note": "owner 28 Nov: one history story a day for this page. Facts are only what the listed pages of the district's own Government website say; a number or date two pages disagree on, or that no page gives, is left out and named under \"avoid\". A topic is posted only with verified:true AND a source url AND at least 3 facts. More topics are added the same way.",
+ "topics": [
+  {
+   "id": "trichy-rockfort",
+   "verified": true,
+   "sources": [
+    {
+     "url": "https://tiruchirappalli.nic.in/tourist-place/rockfort-temple/",
+     "title": "District website (Government of Tamil Nadu) - RockFort Temple"
+    },
+    {
+     "url": "https://tiruchirappalli.nic.in/history/",
+     "title": "District website (Government of Tamil Nadu) - History"
+    }
+   ],
+   "title_ta": "திருச்சி மலைக்கோட்டை",
+   "town_ta": "திருச்சி",
+   "facts": [
+    {
+     "id": "f1",
+     "ta": "திருச்சி நகரின் நடுவில் உள்ள மலைக்கோட்டை, நகரின் மிகப் பிரபலமான அடையாளம்.",
+     "kind": "fact"
+    },
+    {
+     "id": "f2",
+     "ta": "பாறையில் செதுக்கப்பட்ட 437 படிகள் வழியாக உச்சிக்குச் செல்லலாம்.",
+     "kind": "fact"
+    },
+    {
+     "id": "f3",
+     "ta": "மலையின் பாதி வழியில் தாயுமானசுவாமி கோயில் உள்ளது; அங்கு நூறு தூண் மண்டபம் இருக்கிறது.",
+     "kind": "fact"
+    },
+    {
+     "id": "f4",
+     "ta": "உச்சியிலிருந்து ஸ்ரீரங்கம், காவிரி, கொள்ளிடம் ஆறுகளைக் காணலாம்.",
+     "kind": "fact"
+    },
+    {
+     "id": "f5",
+     "ta": "இன்றுள்ள தெப்பக்குளத்தையும் கோட்டையையும் விஸ்வநாத நாயக்கர் கட்டினார்.",
+     "kind": "fact"
+    }
+   ],
+   "avoid_regex": [
+    "\\d[\\d,]*\\s*(அடி|மீட்டர்)",
+    "\\d[\\d,]*\\s*(ஆண்டு|வருட)",
+    "நூற்றாண்டு"
+   ],
+   "avoid": [
+    "the rock's height",
+    "the age of the inscriptions (only 'said to')"
+   ],
+   "people": [],
+   "scene_hints": [
+    "an old stone fort on top of a rocky hill above a town, Tamil Nadu, wide view, painterly",
+    "stone ramparts and a steep stairway cut into rock, warm evening light, illustration",
+    "an old stone gateway of a hill fort with thick walls, no people, mural style",
+    "old cannon and battlements looking over a plain at sunset, no people, illustration",
+    "a town of tiled roofs at the foot of a fort hill at golden hour, illustration"
+   ],
+   "order": 1
+  },
+  {
+   "id": "srirangam-ranganathar",
+   "verified": true,
+   "sources": [
+    {
+     "url": "https://tiruchirappalli.nic.in/tourist-place/srirangam-temple/",
+     "title": "District website (Government of Tamil Nadu) - Srirangam Temple"
+    }
+   ],
+   "title_ta": "ஸ்ரீரங்கம் ரங்கநாதர் கோயில்",
+   "town_ta": "ஸ்ரீரங்கம்",
+   "facts": [
+    {
+     "id": "f1",
+     "ta": "காவிரி, கொள்ளிடம் ஆகிய இரு ஆறுகளுக்கு நடுவே உள்ள தீவில் ஸ்ரீரங்கம் கோயில் அமைந்துள்ளது.",
+     "kind": "fact"
+    },
+    {
+     "id": "f2",
+     "ta": "108 வைணவத் திருத்தலங்களில் முதன்மையானதாக இது போற்றப்படுகிறது.",
+     "kind": "fact"
+    },
+    {
+     "id": "f3",
+     "ta": "கோயில் வளாகம் 156 ஏக்கர் பரப்பில் அமைந்துள்ளது; 21 கோபுரங்கள் உள்ளன.",
+     "kind": "fact"
+    },
+    {
+     "id": "f4",
+     "ta": "பூலோக வைகுண்டம், பெரிய கோயில் என்றும் இது அழைக்கப்படுகிறது.",
+     "kind": "fact"
+    },
+    {
+     "id": "f5",
+     "ta": "சோழர், பாண்டியர், ஹொய்சாளர், விஜயநகர மன்னர்கள், மதுரை நாயக்கர்கள் காலங்களில் கோயில் விரிவடைந்தது.",
+     "kind": "fact"
+    }
+   ],
+   "avoid_regex": [
+    "\\d[\\d,]*\\s*(ஆண்டு|வருட)",
+    "நூற்றாண்டு"
+   ],
+   "avoid": [
+    "when it was first built (the page gives no date)"
+   ],
+   "people": [],
+   "scene_hints": [
+    "a great stone temple with tall towers inside a busy old Tamil Nadu town, wide view, painterly",
+    "a tall carved temple tower gopuram against the evening sky, illustration",
+    "a long pillared stone corridor of an old temple, soft light, no people, illustration",
+    "a temple tank with stone steps and a small pavilion in the middle, mural style",
+    "a temple festival street with flower garlands and lamps, people from behind, no faces, illustration"
+   ],
+   "order": 2
+  },
+  {
+   "id": "thiruvanaikaval-jambukeswarar",
+   "verified": true,
+   "sources": [
+    {
+     "url": "https://tiruchirappalli.nic.in/tourist-place/jambukeswarar-temple/",
+     "title": "District website (Government of Tamil Nadu) - Jambukeswarar Temple"
+    }
+   ],
+   "title_ta": "திருவானைக்காவல் ஜம்புகேஸ்வரர் கோயில்",
+   "town_ta": "திருவானைக்காவல்",
+   "facts": [
+    {
+     "id": "f1",
+     "ta": "ஸ்ரீரங்கத்திலிருந்து கிழக்கே 2 கிலோமீட்டர் தொலைவில் இந்தச் சிவன் கோயில் உள்ளது.",
+     "kind": "fact"
+    },
+    {
+     "id": "f2",
+     "ta": "கருவறையில் உள்ள லிங்கம் ஓரளவு நீரில் மூழ்கியிருக்கிறது; பஞ்சபூதங்களில் இது நீரைக் குறிக்கும் தலம்.",
+     "kind": "fact"
+    },
+    {
+     "id": "f3",
+     "ta": "ஒரு யானை இங்கு நாவல் மரத்தடியில் சிவனை வழிபட்டது என்பது நம்பிக்கை; அதனாலேயே இந்த ஊருக்கு இந்தப் பெயர் வந்தது என்று சொல்லப்படுகிறது.",
+     "kind": "tradition"
+    }
+   ],
+   "avoid_regex": [
+    "\\d[\\d,]*\\s*(ஆண்டு|வருட)",
+    "நூற்றாண்டு"
+   ],
+   "avoid": [
+    "who built it and when (not on the page)"
+   ],
+   "people": [],
+   "scene_hints": [
+    "a great stone temple with tall towers inside a busy old Tamil Nadu town, wide view, painterly",
+    "a tall carved temple tower gopuram against the evening sky, illustration",
+    "a long pillared stone corridor of an old temple, soft light, no people, illustration",
+    "a temple tank with stone steps and a small pavilion in the middle, mural style",
+    "a temple festival street with flower garlands and lamps, people from behind, no faces, illustration"
+   ],
+   "order": 3
+  },
+  {
+   "id": "mukkombu-upper-anicut",
+   "verified": true,
+   "sources": [
+    {
+     "url": "https://tiruchirappalli.nic.in/tourist-place/mukkombu-upper-anaicut/",
+     "title": "District website (Government of Tamil Nadu) - Mukkombu (Upper Anaicut)"
+    }
+   ],
+   "title_ta": "முக்கொம்பு மேலணை",
+   "town_ta": "முக்கொம்பு",
+   "facts": [
+    {
+     "id": "f1",
+     "ta": "திருச்சி - கரூர் சாலையில் முக்கொம்பு அமைந்துள்ளது.",
+     "kind": "fact"
+    },
+    {
+     "id": "f2",
+     "ta": "இங்கு காவிரி ஆறு காவிரி, கொள்ளிடம் என இரண்டாகப் பிரிகிறது.",
+     "kind": "fact"
+    },
+    {
+     "id": "f3",
+     "ta": "மரங்களும் புல்வெளிகளும் பூங்காக்களும் நிறைந்த இது ஒரு சுற்றுலாத் தலம்.",
+     "kind": "fact"
+    }
+   ],
+   "avoid_regex": [
+    "\\d[\\d,]*\\s*(ஆண்டு|வருட)",
+    "நூற்றாண்டு"
+   ],
+   "avoid": [
+    "who built the anicut and when (not on the page)"
+   ],
+   "people": [],
+   "scene_hints": [
+    "a long stone dam across a wide river with green hills behind, Tamil Nadu, painterly",
+    "water rushing through the gates of an old dam, spray in sunlight, illustration",
+    "workers building a great stone dam long ago, seen far away as small figures, no faces, mural style",
+    "green paddy fields and irrigation canals below a reservoir, wide view, illustration",
+    "a quiet reservoir at sunset with hills reflected in the water, illustration"
+   ],
+   "order": 4
+  },
+  {
+   "id": "samayapuram-mariamman",
+   "verified": true,
+   "sources": [
+    {
+     "url": "https://tiruchirappalli.nic.in/tourist-place/samayapuram/",
+     "title": "District website (Government of Tamil Nadu) - Samayapuram"
+    }
+   ],
+   "title_ta": "சமயபுரம் மாரியம்மன் கோயில்",
+   "town_ta": "சமயபுரம்",
+   "facts": [
+    {
+     "id": "f1",
+     "ta": "சமயபுரம், மாரியம்மனுக்குரிய புகழ்பெற்ற வழிபாட்டுத் தலம்.",
+     "kind": "fact"
+    },
+    {
+     "id": "f2",
+     "ta": "இந்தியாவில் உள்ள சக்தி தலங்களில் ஒன்றாக இது கருதப்படுகிறது.",
+     "kind": "fact"
+    },
+    {
+     "id": "f3",
+     "ta": "பூச்சொரிதல் விழாவும் பிரம்மோற்சவமும் இங்கு சிறப்பாக நடைபெறுகின்றன.",
+     "kind": "fact"
+    }
+   ],
+   "avoid_regex": [
+    "\\d[\\d,]*\\s*(ஆண்டு|வருட)",
+    "நூற்றாண்டு"
+   ],
+   "avoid": [],
+   "people": [],
+   "scene_hints": [
+    "a great stone temple with tall towers inside a busy old Tamil Nadu town, wide view, painterly",
+    "a tall carved temple tower gopuram against the evening sky, illustration",
+    "a long pillared stone corridor of an old temple, soft light, no people, illustration",
+    "a temple tank with stone steps and a small pavilion in the middle, mural style",
+    "a temple festival street with flower garlands and lamps, people from behind, no faces, illustration"
+   ],
+   "order": 5
+  },
+  {
+   "id": "uraiyur-chola-capital",
+   "verified": true,
+   "sources": [
+    {
+     "url": "https://tiruchirappalli.nic.in/history/",
+     "title": "District website (Government of Tamil Nadu) - History"
+    }
+   ],
+   "title_ta": "உறையூர் - சோழர்களின் பழைய தலைநகரம்",
+   "town_ta": "உறையூர்",
+   "facts": [
+    {
+     "id": "f1",
+     "ta": "இன்றைய திருச்சியின் ஒரு பகுதியான உறையூர், பழங்காலத்தில் சோழர்களின் தலைநகரமாக இருந்தது.",
+     "kind": "fact"
+    },
+    {
+     "id": "f2",
+     "ta": "பின்னர் பல்லவர், பாண்டியர், ஹொய்சாளர், விஜயநகர மன்னர்கள் இந்தப் பகுதியை ஆண்டனர்.",
+     "kind": "fact"
+    },
+    {
+     "id": "f3",
+     "ta": "நாயக்கர்களுக்குப் பிறகு ஆங்கிலேயர் கட்டுப்பாட்டில் வந்த இந்த மாவட்டம், விடுதலை வரை அவர்கள் ஆட்சியில் இருந்தது.",
+     "kind": "fact"
+    }
+   ],
+   "avoid_regex": [
+    "\\d[\\d,]*\\s*(ஆண்டு|வருட)",
+    "நூற்றாண்டு"
+   ],
+   "avoid": [
+    "the dates of each rule (the page is not consistent)"
+   ],
+   "people": [],
+   "scene_hints": [
+    "an old South Indian town on a river bank with temple towers, long ago, wide view, painterly",
+    "an ancient royal court hall with stone pillars and oil lamps, no people, mural style",
+    "old palm leaf manuscripts, copper plates and a brass lamp on a stone floor, no people, illustration",
+    "soldiers and horses far away outside an old fort wall, small figures, no faces, mural style",
+    "an old district town street with tiled houses and bullock carts, long ago, illustration"
+   ],
+   "order": 6
+  },
+  {
+   "id": "trichy-lourdes-church",
+   "verified": true,
+   "sources": [
+    {
+     "url": "https://tiruchirappalli.nic.in/tourist-place/st-lourdes-church/",
+     "title": "District website (Government of Tamil Nadu) - St Lourde's Church"
+    }
+   ],
+   "title_ta": "திருச்சி தூய லூர்து அன்னை ஆலயம்",
+   "town_ta": "திருச்சி",
+   "facts": [
+    {
+     "id": "f1",
+     "ta": "மலைக்கோட்டை தெப்பக்குளம் அருகே இந்த ஆலயம் உள்ளது.",
+     "kind": "fact"
+    },
+    {
+     "id": "f2",
+     "ta": "இது பிரெஞ்சு கட்டடக் கலையில் அமைந்தது.",
+     "kind": "fact"
+    },
+    {
+     "id": "f3",
+     "ta": "தென் பிரான்சில் உள்ள லூர்து பேராலயத்தின் மாதிரியாக இது கட்டப்பட்டது.",
+     "kind": "fact"
+    }
+   ],
+   "avoid_regex": [
+    "\\d[\\d,]*\\s*(ஆண்டு|வருட)",
+    "நூற்றாண்டு"
+   ],
+   "avoid": [
+    "the year it was built (not on the page)"
+   ],
+   "people": [],
+   "scene_hints": [
+    "a tall white church with pointed spires beside an old temple tank, Tamil Nadu, painterly",
+    "the inside of an old church with tall arches and coloured glass windows, no people, illustration",
+    "a church tower against the evening sky above tiled roofs, illustration",
+    "candles and flowers at a church doorway, no people, soft light, illustration",
+    "an old town square with a church and a rock hill behind, golden hour, illustration"
+   ],
+   "order": 7
+  },
+  {
+   "id": "trichy-nathar-shah-dargah",
+   "verified": true,
+   "sources": [
+    {
+     "url": "https://tiruchirappalli.nic.in/tourist-place/natharsha-dharga/",
+     "title": "District website (Government of Tamil Nadu) - Natharsha Dharga"
+    }
+   ],
+   "title_ta": "திருச்சி நத்தர்ஷா தர்கா",
+   "town_ta": "திருச்சி",
+   "facts": [
+    {
+     "id": "f1",
+     "ta": "நத்தர்ஷா தர்கா இஸ்லாமியர்களின் புனிதத் தலம்.",
+     "kind": "fact"
+    },
+    {
+     "id": "f2",
+     "ta": "ஆண்டுதோறும் இங்கு உர்ஸ் விழா நடைபெறுகிறது.",
+     "kind": "fact"
+    },
+    {
+     "id": "f3",
+     "ta": "தமிழ்நாடு முழுவதிலிருந்தும் பக்தர்கள் இங்கு வருகின்றனர்.",
+     "kind": "fact"
+    }
+   ],
+   "avoid_regex": [
+    "\\d[\\d,]*\\s*(ஆண்டு|வருட)",
+    "நூற்றாண்டு"
+   ],
+   "avoid": [
+    "its age ('1000 years' - no year on the page)"
+   ],
+   "people": [],
+   "scene_hints": [
+    "an old dargah with white domes and arches in a Tamil Nadu town, soft morning light, painterly",
+    "carved arches and a quiet courtyard of an old shrine, no people, illustration",
+    "rows of lamps and flowers at a shrine doorway at dusk, no people, illustration",
+    "a festival night street with lights and flags, people from behind, no faces, illustration",
+    "domes and a minaret against the evening sky above tiled roofs, illustration"
+   ],
+   "order": 8
+  }
+ ]
+}
