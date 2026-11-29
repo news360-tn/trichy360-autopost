@@ -311,6 +311,14 @@ class ThePostingJobHooks(unittest.TestCase):
         self.assertTrue(post.is_manual({"notes": "manual link added"}))
         self.assertFalse(post.is_manual({"notes": "free-model draft gemini, 1 attempt(s)"}))
 
+    def test_the_word_for_evidence_stays_only_the_source_label_goes(self):      # owner 29 Nov: Coimbatore RN-806 was posted as "குற்றச்சாட்டுக்கு  இல்லை"
+        row = {"caption": "🛕 குற்றச்சாட்டுக்கு ஆதாரம் இல்லை\n\nவிசாரணையில் ஆதாரம் இல்லை எனத் தெரியவந்தது.\nஆதாரம்: தினமலர்\n\n#Coimbatore360"}
+        post.clean_caption(row)
+        self.assertIn("குற்றச்சாட்டுக்கு ஆதாரம் இல்லை", row["caption"])
+        self.assertIn("விசாரணையில் ஆதாரம் இல்லை", row["caption"])
+        self.assertNotIn("ஆதாரம்:", row["caption"])      # as a source label it is still removed
+        self.assertNotIn("தினமலர்", row["caption"])      # and so is every outlet name
+
     def test_format_decides_what_is_made(self):
         reel, poster, car = {"notes": "manual BACKEND news"}, {"notes": "x; backend format post"}, {"notes": "x; Backend Format Carousel | gemini"}
         self.assertEqual([post.backend_format(r) for r in (reel, poster, car, {}, None)], ["", "post", "carousel", "", ""])

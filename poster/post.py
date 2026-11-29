@@ -688,6 +688,9 @@ def clean_caption(row):
     cap = re.sub(r"https?://\S+", "", cap)
     cap = cap.replace("\ufffd", "")
     for o in OUTLETS:
+        if o == "ஆதாரம்":      # owner 29 Nov (Coimbatore RN-806): the word also means EVIDENCE ("குற்றச்சாட்டுக்கு ஆதாரம் இல்லை") - only the source LABEL is removed
+            cap = re.sub(r"ஆதாரம்\s*[:\-\u2013\u2014]\s*", "", cap)
+            continue
         cap = cap.replace(o, "")
     lines = [l for l in cap.split("\n")]
     tags = [w for w in cap.split() if w.startswith("#")]
@@ -716,7 +719,7 @@ def check_text(row, spec):
     if "�" in cap:
         problems.append("broken characters in caption")
     low = all_text(row, spec).lower()
-    hits = [o for o in OUTLETS if o.lower() in low]
+    hits = [o for o in OUTLETS if (re.search(r"ஆதாரம்\s*[:\-\u2013\u2014]", low) if o == "ஆதாரம்" else o.lower() in low)]      # owner 29 Nov: "ஆதாரம்" as a source label only
     if hits:
         problems.append("a news source name appears in the post text: " + ", ".join(hits[:3]))
     if spec.get("v") != 3 or not spec.get("slides"):

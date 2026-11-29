@@ -465,7 +465,7 @@ def validate(d, article, today_digits=("2026",)):
     if d["post_to"] != PAGE:
         p.append(f"post_to must be '{PAGE}'")
     blob = json.dumps(d, ensure_ascii=False).lower()
-    hits = [o for o in OUTLETS if o.lower() in blob]
+    hits = [o for o in OUTLETS if (re.search(r"ஆதாரம்\s*[:\-\u2013\u2014]", blob) if o == "ஆதாரம்" else o.lower() in blob)]      # owner 29 Nov: "ஆதாரம்" also means EVIDENCE - only its use as a source label is a problem
     if hits:
         p.append("source/outlet name or link appears: " + ", ".join(hits[:3]))
     if re.search(r"AI (image|generated)|AI பிரதிநிதித்துவ", blob, re.I):
