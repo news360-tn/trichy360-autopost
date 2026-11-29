@@ -12,7 +12,8 @@
    "score": 12.25,
    "power_cut": false,
    "listed_at": "2026-11-29T20:30:15.233281+05:30",
-   "picked_at": "2026-11-29T20:33:38.486933+05:30"
+   "picked_at": "2026-11-29T20:33:38.486933+05:30",
+   "posted": true
   },
   "Cadfb1f8": {
    "id": "Cadfb1f8",
@@ -25,7 +26,8 @@
    "score": 9.0,
    "power_cut": false,
    "listed_at": "2026-11-29T20:30:15.233281+05:30",
-   "picked_at": "2026-11-29T20:33:38.486937+05:30"
+   "picked_at": "2026-11-29T20:33:38.486937+05:30",
+   "refused": "not filed: not Trichy district news (the story's first lines name another place and no Trichy place)"
   },
   "C62ad038": {
    "id": "C62ad038",
@@ -446,7 +448,10 @@
    "written": [
     "C57f7600",
     "Cadfb1f8"
-   ]
+   ],
+   "refused": {
+    "Cadfb1f8": "not filed: not Trichy district news (the story's first lines name another place and no Trichy place)"
+   }
   }
  },
  "retry": {
