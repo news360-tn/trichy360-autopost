@@ -87,6 +87,14 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-11-29 | `ab8c1d8` | Captions: the word for evidence is no longer deleted (owner 29 Nov - Coimbatore RN-806 went out as a broken line); only its use as a source label is removed or reported |
+| 2026-11-29 | `48ca5e8` | stories shared / Instagram pause |
+| 2026-11-29 | `848cb6e` | stories shared / Instagram pause |
+| 2026-11-29 | `1dda58a` | stories shared / Instagram pause |
+| 2026-11-29 | `b038b7f` | pick: written and posted |
+| 2026-11-29 | `b0ca49a` | pick: list sent |
+| 2026-11-29 | `8ac8f43` | stories shared / Instagram pause |
+| 2026-11-29 | `66e0475` | stories shared / Instagram pause |
 | 2026-11-29 | `911b32c` | Backend Add news: a news added in the backend is started by hand - it posts at once, no gap (owner 28 Nov rule for manual news; 29 Nov Coimbatore RN-806 waited in line) |
 | 2026-11-29 | `0b13873` | stories shared / Instagram pause |
 | 2026-11-29 | `f053965` | stories shared / Instagram pause |
@@ -109,12 +117,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-11-29 | `f9717b6` | Backend Add news: a news the owner typed in the backend needs no source link (owner 29 Nov - Coimbatore RN-806, typed without a link, was held by the 21 Nov source-link rule) |
 | 2026-11-29 | `2e74830` | stories shared / Instagram pause |
 | 2026-11-29 | `610d22e` | goldrate posted |
-| 2026-11-29 | `fda2129` | stories shared / Instagram pause |
-| 2026-11-29 | `92f2759` | stories shared / Instagram pause |
-| 2026-11-29 | `a8cfbf0` | stories shared / Instagram pause |
-| 2026-11-29 | `71e4623` | stories shared / Instagram pause |
-| 2026-11-29 | `02317d0` | stories shared / Instagram pause |
-| 2026-11-29 | `6f81eed` | stories shared / Instagram pause |
-| 2026-11-29 | `2608d18` | stories shared / Instagram pause |
-| 2026-11-29 | `85fce2a` | autofix: corrected held news |
 <!-- recent-changes:end -->
