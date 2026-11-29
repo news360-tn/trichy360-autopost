@@ -623,7 +623,8 @@ def is_manual(row):
     """owner 28 Nov ("manually trigger news only immediate create and post it"): a news the owner started by hand - the
     research_free.yml run with one article link; research_free/collect.py writes "manual link" into its note - is made and
     posted at once: no pause in the weak hours, no gap, at any hour. The automatic rounds are never marked."""
-    return "manual link" in " ".join(str(row.get(k) or "") for k in ("notes", "batch", "review")).lower()
+    t = " ".join(str(row.get(k) or "") for k in ("notes", "batch", "review")).lower()
+    return "manual link" in t or "manual backend news" in t      # owner 29 Nov: a news added in the News360 Backend is started by hand too (Coimbatore RN-806 waited in line)
 
 
 def is_priority_news(row):

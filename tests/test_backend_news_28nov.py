@@ -306,6 +306,11 @@ class ThePostingJobHooks(unittest.TestCase):
         self.assertIn("no source link", post.link_hold({"source": "", "notes": "manual BACKEND news BN-2 by siva"}))      # a link-only request whose link is missing
         self.assertEqual(post.link_hold({"source": "https://news.example/a", "notes": ""}), "")
 
+    def test_backend_news_posts_at_once_like_every_news_started_by_hand(self):      # owner 28 Nov rule; 29 Nov: Coimbatore RN-806 waited for the gap
+        self.assertTrue(post.is_manual({"notes": "29 Nov 09:31 manual BACKEND news BN-1 by siva; backend owner text | gemini"}))
+        self.assertTrue(post.is_manual({"notes": "manual link added"}))
+        self.assertFalse(post.is_manual({"notes": "free-model draft gemini, 1 attempt(s)"}))
+
     def test_format_decides_what_is_made(self):
         reel, poster, car = {"notes": "manual BACKEND news"}, {"notes": "x; backend format post"}, {"notes": "x; Backend Format Carousel | gemini"}
         self.assertEqual([post.backend_format(r) for r in (reel, poster, car, {}, None)], ["", "post", "carousel", "", ""])
