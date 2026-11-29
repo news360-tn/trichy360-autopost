@@ -11,7 +11,8 @@
    "category": "குற்றம்",
    "score": 12.25,
    "power_cut": false,
-   "listed_at": "2026-11-29T20:30:15.233281+05:30"
+   "listed_at": "2026-11-29T20:30:15.233281+05:30",
+   "picked_at": "2026-11-29T20:33:38.486933+05:30"
   },
   "Cadfb1f8": {
    "id": "Cadfb1f8",
@@ -23,7 +24,8 @@
    "category": "பொது",
    "score": 9.0,
    "power_cut": false,
-   "listed_at": "2026-11-29T20:30:15.233281+05:30"
+   "listed_at": "2026-11-29T20:30:15.233281+05:30",
+   "picked_at": "2026-11-29T20:33:38.486937+05:30"
   },
   "C62ad038": {
    "id": "C62ad038",
@@ -433,8 +435,18 @@
    ],
    "sent": false,
    "deadline": "2026-11-29T21:30:15.233281+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 2 of 5 by insights",
+    "ids": [
+     "C57f7600",
+     "Cadfb1f8"
+    ],
+    "at": "2026-11-29T20:33:38.486917+05:30"
+   },
+   "written": [
+    "C57f7600",
+    "Cadfb1f8"
+   ]
   }
  },
  "retry": {
