@@ -3,268 +3,105 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Nov/29/விவசாயி-கொலை-வழக்கு-ஒரே-குடும்பத்தைச்-சோ்ந்த-5-போ்-சரண்",
-  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Nov/28/வேலை-வாங்கித்-தருவதாக-ரூ-1223-லட்சம்-மோசடி-தில்லி-நபா்-கைது",
-  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Nov/28/துணை-ராணுவத்தை-கா்நாடகத்துக்கு-அனுப்பி-தண்ணீா்-திறக்கச்-செய்ய-வேண்டும்",
-  "candidate filter: collected=3",
-  "to write: 3 Trichy district candidates (max 3 stories)",
-  "round: top 3 of 3 candidates",
-  "candidates waiting: 3 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
-  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
-  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
+  "manual link added: https://www.dailythanthi.com/news/tamilnadu/memu-rail-maintenance-workshop-in-trichy-at-rs61-crore",
+  "candidate filter: collected=1",
+  "to write: 1 Trichy district candidates (max 1 stories)",
+  "round: top 1 of 1 candidates",
+  "candidates waiting: 1 Trichy; time left 79 min",
+  "try (N) manual=True: https://www.dailythanthi.com/news/tamilnadu/memu-rail-mainte",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})",
   "posting job started at once",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 5})",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 6})",
-  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 3}, time left 77 min",
-  "filed: 3 Trichy district stories (target 3), reels only",
+  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 74 min",
+  "filed: 1 Trichy district stories (target 1), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":3,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":1,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.6-flash",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.6-flash",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.6-flash",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.5-flash",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.5-flash",
-  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
-  "dead for this round: gemini/gemini-3-flash-preview",
-  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
-  "dead for this round: gemini/gemini-3-flash-preview",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "switching away from groq/openai/gpt-oss-120b for 10 min",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok groq/qwen/qwen3.8-27b (6s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "poor answer - skipped for 30 min: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
   "poor answer - skipped for 30 min: gemini/gemini-3.5-flash",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "ok groq/qwen/qwen3.8-27b (1s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "switching away from groq/qwen/qwen3.8-27b for 10 min",
+  "ok gemini/gemini-3-flash-preview (16s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok anthropic/claude-haiku-5-5",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "switching away from groq/qwen/qwen3.8-27b for 10 min",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
+  "ok gemini/gemini-3-flash-preview (12s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok gemini/gemini-3-flash-preview (6s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok gemini/gemini-3-flash-preview (11s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok anthropic/claude-haiku-5-5"
+  "ok gemini/gemini-3-flash-preview (7s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
  ],
  "stories": [
   {
-   "tamil_headline": "திருப்பரங்குன்ற தீப விவகாரம் போல துணை ராணுவத்தை கர்நாடகத்துக்கு அனுப்பி தண்ணீர் திறக்கச் செய்ய வேண்டும்",
-   "english_headline": "Farmers demand central forces be sent to Karnataka to release Cauvery water, like the Thiruparankundram deepam case",
-   "category": "Government & Services",
-   "location": "Trichy Chathiram bus stand area, Trichy district",
-   "importance": "High",
+   "tamil_headline": "திருச்சியில் ரூ.61 கோடியில் மெமு ரெயில் பணிமனை: ஜனவரியில் திறப்பு",
+   "english_headline": "New ₹61 crore MEMU train maintenance shed in Trichy's Manjathidal to open in January",
+   "category": "Roads & Transport",
+   "location": "Manjathidal, Trichy district",
+   "importance": "Medium",
    "scope": "district",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "காவிரி நீர்",
-    "loc": "திருச்சி சத்திரம்",
-    "hl1": "திருச்சி சத்திரம்: துணை அனுப்ப கோரிக்கை",
-    "hl2": "தண்ணீர் திறக்க வேண்டும்",
+    "cat": "ரயில்வே செய்தி",
+    "loc": "மஞ்சத்திடல், திருச்சி",
+    "hl1": "திருச்சியில் புதிய மெமு ரெயில் பணிமனை",
+    "hl2": "ரூ.61 கோடியில் தயார்",
     "slides": [
      {
-      "title": "எங்கே கூட்டம்?",
+      "title": "எங்கே? எவ்வளவு?",
       "lines": [
-       "திருச்சி சத்திரம் பேருந்து நிலையம் அருகே கூட்டம்",
-       "தமிழ்நாடு விவசாய சங்கங்களின் கூட்டு இயக்கம் சனிக்கிழமை",
-       "காவிரி தனபாலன் தலைமை வகித்தார்"
+       "மஞ்சத்திடல் ரெயில் நிலையம் அருகே கட்டுமானம்",
+       "<b>ரூ.61 கோடி</b> மதிப்பீட்டில் பணிகள்",
+       "தற்போது <b>95 சதவீதம்</b> பணிகள் நிறைவு"
       ]
      },
      {
-      "title": "என்ன கோரிக்கை?",
+      "title": "என்ன வசதிகள்?",
       "lines": [
-       "கர்நாடகத்துக்கு துணை ராணுவம் அனுப்ப வேண்டும்",
-       "தமிழகத்துக்கான தண்ணீரை திறக்கச் செய்ய வேண்டும்",
-       "திருப்பரங்குன்ற தீப விவகாரம் போல நடவடிக்கை"
+       "ஒரே நேரத்தில் <b>2 ரெயில்கள்</b> பராமரிப்பு",
+       "தலா 12 பெட்டிகள் கொண்ட ரெயில்கள் ஆய்வு",
+       "2 ரெயில்களைத் தூய்மைப்படுத்தும் வசதி"
       ]
      },
      {
-      "title": "அரசுக்கு கோரிக்கை",
+      "title": "என்ன மாற்றம்?",
       "lines": [
-       "மேட்டூர் அணையிலிருந்து <b>6 டிஎம்சி</b> தண்ணீர்",
-       "சம்பா பயிர்களைக் காப்பாற்ற வேண்டும்",
-       "180 நாள்களுக்கு பாசனத்துக்கு தண்ணீர் என அரசாணை வேண்டும்"
+       "டீசல் ரெயில்களுக்குப் பதில் மின்சார மெமு ரெயில்கள்",
+       "அதிவேக மெமு ரெயில்கள் அறிமுகம் செய்யப்படும்",
+       "பயணிகள் ரெயில்கள் மெமு-வாக மாற்றப்படும்"
       ]
      },
      {
-      "title": "அடுத்து என்ன?",
+      "title": "முக்கியத்துவம்",
       "lines": [
-       "கர்நாடக அரசு விநாடிக்கு <b>2,000 கனஅடி</b> திறக்கவில்லை",
-       "தில்லியில் ஆணைய அலுவலகம் முன் முற்றுகைப் போராட்டம்",
-       "அடுத்த வாரம் சென்னையில்"
+       "ஆவடி, தாம்பரம் வரிசையில் <b>5-வது</b> பணிமனை",
+       "அடுத்த ஆண்டு <b>ஜனவரி</b> முதல் பயன்பாடு",
+       "மின்கம்பங்கள் மாற்றும் பணி இந்த வாரம்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சி சத்திரம் பகுதியில் விவசாயிகள், கர்நாடகத்துக்கு துணை ராணுவத்தை அனுப்பி தமிழகத்துக்கான தண்ணீரைத் திறக்கச் செய்ய வேண்டும் என கோரிக்கை விடுத்துள்ளனர். திருச்சி சத்திரம் பேருந்து நிலையம் அருகே உள்ள தனியார் திருமண மண்டபத்தில் சனிக்கிழமை நடந்த ஆலோசனைக் கூட்டத்தில் இந்தக் கோரிக்கை எழுப்பப்பட்டது. தமிழ்நாடு விவசாய சங்கங்களின் கூட்டு இயக்கம் இந்தக் கூட்டத்தை நடத்தியது. ஒருங்கிணைப்பாளர் காவிரி தனபாலன் தலைமை வகித்தார். திருப்பரங்குன்ற தீப விவகாரம் போல, மத்திய அரசின் காவல் துறையைக் கொண்டு கர்நாடக அணைகளிலிருந்து தண்ணீர் திறக்க நடவடிக்கை எடுக்க வேண்டும் என்றனர். காவிரி மேலாண்மை ஆணையம் விநாடிக்கு 2,000 கனஅடி தண்ணீர் திறக்க உத்தரவிட்டும், கர்நாடக அரசு நான்காவது முறையாகத் தண்ணீர் திறக்கவில்லை. இதைக் கண்டித்து தில்லியில் உள்ள ஆணைய அலுவலகம் முன் முற்றுகைப் போராட்டம் நடத்தப்படவுள்ளது. மேட்டூர் அணையிலிருந்து 6 டிஎம்சி தண்ணீரை உடனடியாகத் திறந்து சம்பா பயிர்களைக் காப்பாற்ற தமிழக அரசு நடவடிக்கை எடுக்க வேண்டும் என விவசாயிகள் வலியுறுத்தினர். கூட்டத்தின் முடிவில், அடுத்த வாரம் சென்னையில் அனைத்துக் கட்சித் தலைவர்களை நேரில் சந்தித்து வலியுறுத்த விவசாயிகள் முடிவு செய்தனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 திருச்சி சத்திரம்: தண்ணீர் திறக்க துணை ராணுவம் அனுப்ப விவசாயிகள் கோரிக்கை\n\n📰 முழு விவரம்:\nதிருச்சி சத்திரம் பேருந்து நிலையம் அருகே உள்ள தனியார் திருமண மண்டபத்தில் சனிக்கிழமை தமிழ்நாடு விவசாய சங்கங்களின் கூட்டு இயக்க ஆலோசனைக் கூட்டம் நடைபெற்றது. ஒருங்கிணைப்பாளர் காவிரி தனபாலன் தலைமை வகித்தார்; தேசிய தென்னிந்திய நதிகள் இணைப்பு விவசாயிகள் சங்கத் தலைவர் பொ. அய்யாக்கண்ணு முன்னிலை வகித்தார்.\nகாவிரி தொழில்நுட்பக் குழுவின் பரிந்துரையின்படி விநாடிக்கு 2,000 கனஅடி தண்ணீர் திறக்க காவிரி மேலாண்மை ஆணையம் உத்தரவிட்டும், கர்நாடக அரசு நான்காவது முறையாகத் தண்ணீர் திறக்காமல் ஏமாற்றுவதாக விவசாயிகள் குற்றம் சாட்டினர்.\nஇதைக் கண்டித்து தில்லியில் உள்ள ஆணைய அலுவலகம் முன் முற்றுகைப் போராட்டம் நடத்தப்படவுள்ளது. அதற்கு முன்னோட்டமாக, தமிழ்நாட்டில் உள்ள 84 விவசாய சங்கங்களின் தலைவர்கள் அடுத்த வாரம் சென்னையில் அனைத்துக் கட்சித் தலைவர்களை நேரில் சந்தித்து வலியுறுத்தவுள்ளனர்.\nமேட்டூர் அணையிலிருந்து 6 டிஎம்சி தண்ணீரை உடனடியாகத் திறந்து சம்பா பயிர்களைக் காப்பாற்ற வேண்டும். காவிரி மேலாண்மை ஆணையத்தின் உத்தரவுகளைத் தாண்டி, மேட்டூர் அணையிலிருந்து 180 நாள்களுக்குப் பாசனத்துக்குத் தண்ணீர் வழங்கப்படும் என தமிழக அரசு அரசாணை வெளியிட வேண்டும்.\nஉச்ச நீதிமன்றம் மற்றும் காவிரி மேலாண்மை ஆணையத்தின் உத்தரவுகளை கர்நாடக அரசு தொடர்ந்து அவமதிப்பதாகவும் விவசாயிகள் கூறினர்.\n\nTrichy farmers demand central forces for Cauvery water | Trichy news\n📍 திருச்சி சத்திரம், திருச்சி மாவட்டம் | 28 நவம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Chathiram",
-   "prompts": "A group of farmer leaders sits at long tables inside a private wedding hall, engaged in a serious consultation meeting regarding Cauvery water rights. The location is a large, open-air or semi-open wedding mandapam situated near the Chathiram bus stand in Trichy, recognizable by the bustling bus stand environment visible through the entrance. Dozens of men, dressed in shirts and trousers or veshti, are seated in rows; some are taking notes, while others listen intently to a speaker at the head of the table. Journalists stand near the entrance, holding notebooks and recording devices, waiting for the press statement. The hall is furnished with simple wooden tables and plastic chairs, typical of local community events. Daylight streams in from the open sides, illuminating the faces of the attendees. The camera is positioned at eye level, 35 mm, capturing the width of the hall to show the scale of the gathering and the focused atmosphere of the political discussion. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up view of the head table in the wedding hall, focusing on the microphones and the hands of the farmer leaders resting on the table. The table is covered with a plain cloth, and several black microphones stand upright, indicating an ongoing or imminent press conference. In the background, slightly blurred, the presiding officer and other leaders are visible, their attention directed forward. The setting remains the private wedding hall near Chathiram bus stand, with the natural daylight highlighting the texture of the tablecloth and the equipment. No readable text or logos are visible on the microphones or the table. The camera is slightly high, 35 mm, emphasizing the tools of the meeting and the seriousness of the agricultural leaders' demand for central forces to ensure water release, without showing any specific faces clearly. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Nov/28/துணை-ராணுவத்தை-கா்நாடகத்துக்கு-அனுப்பி-தண்ணீா்-திறக்கச்-செய்ய-வேண்டும்",
-   "published": "2026-11-28T23:57:15.368Z",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: sentence 1 (one-line story) has 16 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 1 validator problem(s)",
+   "reel_script": "திருச்சி மஞ்சத்திடலில் ரூ.61 கோடி மதிப்பீட்டில் புதிய மெமு ரெயில் பராமரிப்பு பணிமனை அமையவுள்ளது. இந்த பணிமனை அடுத்த ஆண்டு ஜனவரி மாதம் பயன்பாட்டிற்கு வரும் என எதிர்பார்க்கப்படுகிறது. திருச்சி மஞ்சத்திடல் ரெயில் நிலையம் அருகே கட்டப்பட்டு வரும் இதன் கட்டுமான பணிகள் 95 சதவீதம் முடிந்துள்ளன. இங்கு தலா 12 பெட்டிகள் கொண்ட 2 மெமு ரெயில்களை ஒரே நேரத்தில் ஆய்வு செய்து பராமரிக்க முடியும். மேலும் 2 ரெயில்களை ஒரே நேரத்தில் தூய்மைப்படுத்தும் வசதியும் இதில் உள்ளது. இந்த பணிமனை பயன்பாட்டிற்கு வந்ததும் திருச்சி மற்றும் மதுரை கோட்டங்களில் அதிவேக மின்சார மெமு ரெயில்கள் அறிமுகப்படுத்தப்படும். தற்போது டீசல் மூலம் இயங்கும் மெமு ரெயில்களுக்கு மாற்றாக இவை இயக்கப்படும். குறுகிய தூர பயணிகள் ரெயில்கள் அனைத்தும் படிப்படியாக மெமு ரெயில்களாக மாற்றப்பட உள்ளன. ஆவடி, தாம்பரம், பாலக்காடு மற்றும் கொல்லத்திற்கு அடுத்தபடியாக 5-வது பணிமனையாக இது திருச்சியில் அமைகிறது. இதற்காக பழைய மின் கம்பங்கள் மற்றும் மின்மாற்றிகளை மாற்றும் பணிகள் இந்த வாரம் நடைபெற உள்ளன. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚆 திருச்சியில் ரூ.61 கோடியில் புதிய மெமு ரெயில் பணிமனை - ஜனவரியில் திறப்பு!\n\n📰 முழு விவரம்:\nதிருச்சி மஞ்சத்திடல் ரெயில் நிலையம் அருகே ரூ.61 கோடி மதிப்பீட்டில் மெமு ரெயில் பெட்டிகள் பராமரிப்பு பணிமனை கட்டப்பட்டு வருகிறது. இதன் கட்டுமான பணிகள் தற்போது 95 சதவீதம் முடிவடைந்துள்ளன. இந்த பணிமனை அடுத்த ஆண்டு ஜனவரி மாதம் பயன்பாட்டிற்கு வரும் என எதிர்பார்க்கப்படுகிறது.\n🛠️ வசதிகள்: தலா 12 பெட்டிகள் கொண்ட 2 மெமு ரெயில்களை ஒரே நேரத்தில் ஆய்வு செய்து பராமரிக்கலாம். மேலும் 2 ரெயில்களை ஒரே நேரத்தில் தூய்மைப்படுத்தவும் வசதி உள்ளது.\n⚡ மாற்றம்: தற்போது டீசல் மூலம் இயங்கும் மெமு ரெயில்களுக்குப் பதில் அதிவேக மின்சார மெமு ரெயில்கள் அறிமுகம் செய்யப்படும். குறுகிய தூர பயணிகள் ரெயில்கள் அனைத்தும் மெமு ரெயில்களாக மாற்றப்படும்.\n📍 முக்கியத்துவம்: ஆவடி, தாம்பரம், பாலக்காடு மற்றும் கொல்லம் ஆகிய 4 இடங்களுக்குப் பிறகு 5-வது பணிமனையாக இது திருச்சியில் அமைகிறது.\n🚧 பணிகள்: பழைய மின் கம்பங்கள் மற்றும் மின்மாற்றிகளை மாற்றும் பணிகள் இந்த வாரம் நடைபெற உள்ளன. மாநில அரசு அனுமதி அளித்ததைத் தொடர்ந்து மின்கம்பிகள் மாற்றப்படுகின்றன.\n\nTrichy Manjathidal MEMU train maintenance shed update | Trichy news\n📍 மஞ்சத்திடல், திருச்சி | 29 நவம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Manjathidal #Railway #திருச்சி",
+   "prompts": "A massive, newly constructed MEMU train maintenance shed stands nearly complete near the Manjathidal railway station in Trichy. The long industrial building features high corrugated metal roofs and multiple large bay openings where railway tracks lead inside. In the foreground, several sets of shiny new steel rails are laid on fresh concrete sleepers, converging toward the shed entrance. A few railway workers wearing reflective safety vests and helmets are seen from a distance, walking along the tracks near the building. Overhead, a network of new electrical catenary wires and poles is visible against the clear sky. The scene is captured at eye level during bright daylight, using a 35mm wide-angle lens to show the scale of the ₹61 crore facility. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA detailed wide shot shows the entrance of the Manjathidal maintenance shed where the railway tracks enter the facility. The focus is on the intricate overhead electrification system with thick copper wires and grey transformers mounted on concrete poles. Two railway technicians in blue uniforms are seen from behind, standing on a maintenance ladder near a pole, adjusting the electrical lines. In the background, the vast interior of the shed is visible through the open bays, showing the space designed to hold 12-coach MEMU trains. The ground is covered in grey gravel and ballast around the new tracks. The lighting is natural daylight, and the camera is positioned at a slightly high angle to capture the alignment of the tracks and the overhead infrastructure. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dailythanthi.com/news/tamilnadu/memu-rail-maintenance-workshop-in-trichy-at-rs61-crore",
+   "published": "2026-11-29T10:23:33Z",
+   "verification": "DRAFT (gemini/gemini-3-flash-preview) - fact-check: no problems found",
+   "note": "free-model draft gemini/gemini-3-flash-preview, 2 attempt(s), 0 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261129/874dcbe998a245ff.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261129/56e0ade221e3c36d.jpg"
-   ]
-  },
-  {
-   "tamil_headline": "குழுமணியில் விவசாயி கொலை: ஒரே குடும்பத்தைச் சேர்ந்த 5 பேர் சரண்",
-   "english_headline": "Farmer hacked to death in Kuzhumani near Trichy; 5 members of one family surrender at Manapparai police station",
-   "category": "Crime & Safety",
-   "location": "Kuzhumani, Trichy district",
-   "importance": "High",
-   "scope": "local",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "கொலை வழக்கு",
-    "loc": "குழுமணி, திருச்சி",
-    "hl1": "குழுமணியில் விவசாயி கொலை வழக்கு",
-    "hl2": "5 பேர் சரண், 3 பேர் தேடல்",
-    "slides": [
-     {
-      "title": "என்ன நடந்தது?",
-      "lines": [
-       "குழுமணி பேரூர் அக்ரஹாரம் பகுதியில் விவசாயி ஆனந்த்குமார்",
-       "வெள்ளிக்கிழமை மாலை கரூர் புறவழிச் சாலையில் சம்பவம்",
-       "கால்நடைகளை வீட்டுக்கு ஓட்டி வந்தபோது வழிமறித்து தாக்குதல்"
-      ]
-     },
-     {
-      "title": "ஏன் நடந்தது?",
-      "lines": [
-       "அருகிலுள்ள பிரபாகரன் வீட்டுக் கழிவுநீரால் அடிக்கடி பிரச்னை",
-       "கடந்த <b>22ஆம் தேதி</b> தகராறில் சரண்யா தாக்கப்பட்டார்",
-       "போலீசில் புகார் அளிக்கப்பட்டு இருதரப்பும் சமாதானம்"
-      ]
-     },
-     {
-      "title": "சரணும் தேடலும்",
-      "lines": [
-       "பிரபாகரன் உள்ளிட்ட <b>5 பேர்</b> மணப்பாறை காவல் நிலையத்தில் சரண்",
-       "ஜீயபுரம் போலீசார் கைது செய்து சிறையில் அடைத்தனர்",
-       "மேலும் <b>3 பேரை</b> போலீசார் தேடி வருகின்றனர்"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "குழுமணியில் விவசாயி ஆனந்த்குமார் வெட்டிக் கொலை செய்யப்பட்டார். திருச்சி அருகே குழுமணி பேரூர் அக்ரஹாரம் பகுதியைச் சேர்ந்த ஆனந்த்குமார், 45 வயது விவசாயி ஆவார். வெள்ளிக்கிழமை மாலை, அவரும் அவரது மனைவி முத்துலட்சுமியும் கால்நடைகளை வீட்டுக்கு ஓட்டி வந்தபோது, கரூர் புறவழிச் சாலையில் மர்ம நபர்கள் அவர்களை வழிமறித்தனர். ஆனந்த்குமாரை வெட்டிக் கொலை செய்துவிட்டு, மர்ம நபர்கள் தப்பியோடினர். அருகிலுள்ள பிரபாகரன் வீட்டிலிருந்து வெளியேற்றப்படும் கழிவுநீரால் நீண்ட நாட்களாகப் பிரச்னை இருந்தது. கடந்த 22ஆம் தேதி நடந்த தகராறில், ஆனந்த்குமாரின் சகோதரி சரண்யா தாக்கப்பட்டார். சரண்யா போலீசில் புகார் அளித்தார். போலீசார் இருதரப்பையும் சமாதானப்படுத்தி அனுப்பினர். முன்விரோதத்தில் இருந்த பிரபாகரன் குடும்பத்தினரே கொலை செய்தது தெரியவந்தது. பிரபாகரன், அவரது மனைவி சசிகலா, மகன்கள் அலெக்ஸ், திவாகர் மற்றும் திவாகரின் மனைவி கோபிகா ஆகிய 5 பேர் சனிக்கிழமை மணப்பாறை காவல் நிலையத்தில் சரணடைந்தனர். ஜீயபுரம் போலீசார் அவர்களைக் கைது செய்து, நீதிமன்றத்தில் ஆஜர்படுத்தி, சிறையில் அடைத்தனர். இந்த வழக்கில் தொடர்புடைய மேலும் 3 பேரை போலீசார் தேடி வருகின்றனர். கொலையானவரின் தங்கை அளித்த புகாரை சரியாகக் கையாளாத காவல் நிலைய எழுத்தர் சங்கர், ஆயுதப்படைக்கு பணியிட மாற்றம் செய்யப்பட்டார். திருச்சி மாவட்ட காவல் கண்காணிப்பாளர் டோங்க்ரே பிரவீன் உமேஷ் இந்த உத்தரவை பிறப்பித்தார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 குழுமணியில் விவசாயி வெட்டிக் கொலை: ஒரே குடும்பத்தைச் சேர்ந்த 5 பேர் சரண்\n\n📰 முழு விவரம்:\nதிருச்சி அருகே குழுமணி பேரூர் அக்ரஹாரம் பகுதியில் விவசாயி ஆனந்த்குமார் (45 வயது) வெட்டிக் கொலை செய்யப்பட்டார். வெள்ளிக்கிழமை மாலை, கால்நடைகளை வீட்டுக்கு ஓட்டி வந்தபோது கரூர் புறவழிச் சாலையில் மர்ம நபர்கள் வழிமறித்து வெட்டிவிட்டுத் தப்பினர்.\nஅருகிலுள்ள பிரபாகரன் வீட்டுக் கழிவுநீரால் நீண்ட நாட்களாக பிரச்னை இருந்தது. கடந்த 22ஆம் தேதி நடந்த தகராறில் ஆனந்த்குமாரின் சகோதரி சரண்யா தாக்கப்பட்டார்; அவர் போலீசில் புகார் அளித்தார். போலீசார் இருதரப்பையும் சமாதானப்படுத்தி அனுப்பினர்.\nமுன்விரோதத்தில் பிரபாகரன் குடும்பத்தினர் கொலை செய்தது தெரியவந்தது. பிரபாகரன் (52 வயது), மனைவி சசிகலா (50 வயது), மகன்கள் அலெக்ஸ் (28 வயது), திவாகர் (21 வயது), திவாகரின் மனைவி கோபிகா (19 வயது) ஆகிய 5 பேர் சனிக்கிழமை மணப்பாறை காவல் நிலையத்தில் சரணடைந்தனர். ஜீயபுரம் போலீசார் அவர்களைக் கைது செய்து, நீதிமன்றத்தில் ஆஜர்படுத்தி சிறையில் அடைத்தனர். மேலும் 3 பேரை போலீசார் தேடி வருகின்றனர்.\n👮 நடவடிக்கை: புகாரைச் சரியாகக் கையாளாத காவல் நிலைய எழுத்தர் சங்கர், ஆயுதப்படைக்கு பணியிட மாற்றம்; உத்தரவை திருச்சி மாவட்ட எஸ்.பி. டோங்க்ரே பிரவீன் உமேஷ் பிறப்பித்தார்.\n\nKuzhumani farmer murder, 5 surrender | Trichy crime news\n📍 குழுமணி, திருச்சி மாவட்டம் | 29 நவம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Kuzhumani",
-   "prompts": "A group of five people, two of them women, stands before the gate of a Tamil Nadu police station at Manapparai as a khaki-uniformed police constable stands at the entrance and receives them. The police station is a single-storey government building with a plain concrete facade, a flagpole and a low compound wall, set on a dusty road in a small Trichy district town. The five are seen from behind and at a distance: three men in shirts and veshti or trousers, two women in cotton sarees, all walking in quietly with their heads lowered. A police jeep is parked to one side and a couple of two-wheelers stand near the wall. The scene is Saturday afternoon in bright daylight, with a clear sky and warm sunlight falling on the road. Camera at eye level, 35 mm lens, wide enough to show the full building, the gate, the group and the parked police vehicle, with no readable signboard visible. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of a rural dirt road at the edge of Kuzhumani village in Trichy district, where a farmer's cattle are being led home along the roadside in the evening. Two or three brown and white cows with a rope tied to a wooden stick move slowly over the packed earth, with a drainage channel carrying dark sewage water running beside the road, the sewage problem at the heart of the dispute. Paddy fields and banana plants stretch behind a low mud wall, and a concrete electric pole stands at the edge of the frame. A man's back, in a plain shirt and veshti, is visible at a distance holding the cattle rope, with no face shown. The light is dusky evening, soft orange and grey, with a dry, quiet atmosphere. Camera at slightly high angle, 35 mm, close enough to show the cattle, the drain and the road surface clearly. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Nov/29/விவசாயி-கொலை-வழக்கு-ஒரே-குடும்பத்தைச்-சோ்ந்த-5-போ்-சரண்",
-   "published": "2026-11-29T00:01:31.106Z",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): 2 ('திருச்சி அருகே குழுமணியில் விவசாயி வெட்டிக் கொலை செய்யப்பட்ட')",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261129/122d4ecf2da61e5b.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261129/d427e6d733d99121.jpg"
-   ]
-  },
-  {
-   "tamil_headline": "வேலை வாங்கித் தருவதாக ரூ.12.23 லட்சம் மோசடி: தில்லி நபர் கைது",
-   "english_headline": "Delhi man arrested for cheating Trichy man of Rs 12.23 lakh with job promise",
-   "category": "Crime & Safety",
-   "location": "Thaalakkudi, Lalgudi, Trichy district",
-   "importance": "Medium",
-   "scope": "local",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "சைபர் மோசடி",
-    "loc": "லால்குடி",
-    "hl1": "வேலை மோசடி: தில்லி நபர் கைது",
-    "hl2": "ரூ.12.23 லட்சம் மோசடி",
-    "slides": [
-     {
-      "title": "என்ன நடந்தது?",
-      "lines": [
-       "வேலை வாங்கித் தருவதாகக் கூறி <b>ரூ.12.23 லட்சம்</b> மோசடி",
-       "லால்குடி தாளக்குடி அருண் நகர் நபரிடம் மோசடி",
-       "திருச்சி சைபர் கிரைம் போலீசார் நபரைக் கைது செய்தனர்"
-      ]
-     },
-     {
-      "title": "எப்படி",
-      "lines": [
-       "வாட்ஸ்அப்பில் தொடர்பு கொண்டு சீனியர் மேலாளர் பணி என்றார்",
-       "மகள் சிகிச்சைக்கு உதவி கேட்டு பணம் பெற்றார்",
-       "பணம் வந்ததும் தொடர்பு எண்ணைத் துண்டித்தார்"
-      ]
-     },
-     {
-      "title": "கைது, சிறை",
-      "lines": [
-       "தில்லி ஆசாத்பூரில் தங்கியிருந்த <b>49 வயது</b> நபர் கைது",
-       "28ஆம் தேதி திருச்சி நீதிமன்றத்தில் ஆஜர்",
-       "திருச்சி மத்திய சிறையில் அடைக்கப்பட்டார்"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "லால்குடியில் வேலை மோசடியில் ரூ.12.23 லட்சத்தை இழந்தவர் புகார் அளித்தார். வேலை வாங்கித் தருவதாகக் கூறி தில்லியைச் சேர்ந்த ஒருவர் அவரை ஏமாற்றினார். தாளக்குடி அருண் நகரைச் சேர்ந்த சதீஷ்குமார், வேலையின்றி இருந்த நிலையில் வாட்ஸ்அப்பில் தொடர்பு கொள்ளப்பட்டார். அமெரிக்காவில் பணியாற்றியதாகக் கூறிய கிரண் குமார், சீனியர் மேலாளர் பணிக்குச் சிபாரிசு செய்வதாகச் சொன்னார். பின்னர் தனது மகள் மருத்துவமனையில் இருப்பதாகக் கூறி பண உதவி கேட்டார். நம்பிய சதீஷ்குமார் ரூ.12,23,400 பணத்தை அவர் கொடுத்த வங்கிக் கணக்குக்கு அனுப்பினார். பணம் பெற்ற பின் அந்த நபர் தொடர்பு எண்ணைத் துண்டித்தார். திருச்சி மாவட்ட சைபர் கிரைம் போலீசார் வழக்குப் பதிந்து விசாரித்தனர். மோசடியாளர் தில்லியில் இருப்பது தெரியவந்தது. தனிப்படை போலீசார் ஆசாத்பூரில் தங்கியிருந்த 49 வயது ரோஹித் குமார் ஸ்ரீவஸ்தவாவைக் கைது செய்தனர். 28ஆம் தேதி அவரைத் திருச்சி நீதிமன்றத்தில் ஆஜர்படுத்தி, திருச்சி மத்திய சிறையில் அடைத்தனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 வேலை வாங்கித் தருவதாக ரூ.12.23 லட்சம் மோசடி: தில்லி நபர் கைது\n\n📰 முழு விவரம்:\nவேலை வாங்கித் தருவதாகக் கூறி லால்குடி தாளக்குடி அருண் நகரைச் சேர்ந்த அ. சதீஷ்குமாரிடம் ரூ.12.23 லட்சம் மோசடி செய்யப்பட்டது.\nவாட்ஸ்அப்பில் தொடர்பு கொண்ட கிரண் குமார், சீனியர் மேலாளர் பணிக்குச் சிபாரிசு செய்வதாகக் கூறினார்.\nபின்னர் மகள் மருத்துவமனையில் இருப்பதாகக் கூறி பண உதவி கேட்டார்; சதீஷ்குமார் ரூ.12,23,400 அனுப்பினார்.\nபணம் பெற்ற பின் அவர் தொடர்பு எண்ணைத் துண்டித்தார்.\nதிருச்சி மாவட்ட சைபர் கிரைம் போலீசார் விசாரித்து, தில்லி ஆசாத்பூரில் தங்கியிருந்த 49 வயது ரோஹித் குமார் ஸ்ரீவஸ்தவாவைக் கைது செய்தனர்.\n28ஆம் தேதி அவர் திருச்சி நீதிமன்றத்தில் ஆஜர்படுத்தப்பட்டு, திருச்சி மத்திய சிறையில் அடைக்கப்பட்டார்.\n\n👮 நடவடிக்கை: சைபர் கிரைம் போலீசார் கைது மற்றும் சிறையில் அடைப்பு\nℹ️ மக்கள் கவனத்திற்கு: வேலை வாய்ப்பு என்று வந்த தொடர்புகளில் பணம் கேட்டால் உறுதி செய்த பின்பே அனுப்புங்கள்.\n\nTrichy job fraud Rs 12.23 lakh, Delhi man arrested | Trichy news\n📍 லால்குடி, திருச்சி மாவட்டம் | 28 நவம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Lalgudi #TrichyNews #திருச்சி",
-   "prompts": "A Trichy cyber crime police inspector in khaki uniform stands beside a table in a police station room in Trichy city, where a laptop, a mobile phone and a stack of bank passbooks and printed bank transaction slips are laid out as evidence in the cheating case. Seen from slightly behind and to the side, the officer's back is towards the camera while a younger constable writes in a register at a wooden desk. Behind them a plain cream wall, a steel almirah and a ceiling fan with a tube light overhead. Tamil Nadu police officers in khaki, the room is ordinary and government-office in look, no visible text on the documents. Daylight comes through a barred window, late afternoon warm light. Camera at eye level, 35 mm, wide enough to show the desk and the room. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Nov/28/வேலை-வாங்கித்-தருவதாக-ரூ-1223-லட்சம்-மோசடி-தில்லி-நபா்-கைது",
-   "published": "2026-11-28T23:59:37.375Z",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: hl1 (the first headline on screen) must name the place 'லால்குடி', e.g. 'லால்குடி: ...' or 'லால்குடி-இல் ...' - viewers share news of their own area; caption misses facts of the article (put every one in 📰 முழு விவரம்): 4 ('இவா் ஏற்கெனவே தனியாா் மென்பொருள் நிறுவனத்தில் பணியாற்றி வந்த')",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 2 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261129/617e65dc6bc0e9c3.jpg"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261129/5bfc6918c2f848f2.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261129/12f0f96f400b5d38.jpg"
    ]
   }
  ]
