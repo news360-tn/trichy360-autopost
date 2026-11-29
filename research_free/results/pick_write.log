@@ -1,0 +1,127 @@
+writing [N]: டிஜிட்டல் அரெஸ்ட்: சி.பி.ஐ அதிகாரி போல பேசி ஸ்ரீரங்கம் பெல் 
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+writing [N]: தேங்கி நிற்கும் கழிவுநீர்
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok gemini/gemini-3.6-flash (15s)
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok gemini/gemini-3.6-flash (2s)
+factcheck by gemini/gemini-3.6-flash: 0 problems
+attempt 1 gemini/gemini-3.6-flash: 0 problems
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok gemini/gemini-3.6-flash (11s)
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok gemini/gemini-3.6-flash (5s)
+factcheck by gemini/gemini-3.6-flash: 1 problems
+  Draft claims that sewage is stagnant on the street ('வீதியில் தேங்கி'), whereas the article only states sewage is stagnant due to an uncleaned drainage canal without mentioning overflow onto the street
+proofread rejected (1 problems)
+  fact-check: Draft claims that sewage is stagnant on the street ('வீதியில் தேங்கி'), whereas the article only states sewage is stagnant due to an uncleaned drainage canal without mentioning overflow onto the street
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok gemini/gemini-3.6-flash (4s)
+fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+poor answer - skipped for 30 min: gemini/gemini-3.6-flash
+ok gemini/gemini-3.5-flash (18s)
+attempt 1 gemini/gemini-3.5-flash: 4 problems
+  reel_script has 99 words; need 100-160 (the key facts once each, in at most 90 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  numbers not found in the article: 184500
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 84 ('அந்த ஓ.டி.பி நம்பரை அவர் செல்போனில் போட்ட சிறிது நேரத்தில் அ'); 500 ('அந்த ஓ.டி.பி நம்பரை அவர் செல்போனில் போட்ட சிறிது நேரத்தில் அ')
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail gemini/gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+poor answer - skipped for 30 min: gemini/gemini-3.5-flash
+ok gemini/gemini-3-flash-preview (18s)
+attempt 2 gemini/gemini-3-flash-preview: 2 problems
+  numbers not found in the article: 184500, 94
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 84 ('அந்த ஓ.டி.பி நம்பரை அவர் செல்போனில் போட்ட சிறிது நேரத்தில் அ'); 500 ('அந்த ஓ.டி.பி நம்பரை அவர் செல்போனில் போட்ட சிறிது நேரத்தில் அ')
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok gemini/gemini-3-flash-preview (15s)
+attempt 3 gemini/gemini-3-flash-preview: 3 problems
+  sentence 1 (one-line story) has 16 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  numbers not found in the article: 184500
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 84 ('அந்த ஓ.டி.பி நம்பரை அவர் செல்போனில் போட்ட சிறிது நேரத்தில் அ'); 500 ('அந்த ஓ.டி.பி நம்பரை அவர் செல்போனில் போட்ட சிறிது நேரத்தில் அ')
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok gemini/gemini-3-flash-preview (12s)
+attempt 4 gemini/gemini-3-flash-preview: 2 problems
+  numbers not found in the article: 184500
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 84 ('அந்த ஓ.டி.பி நம்பரை அவர் செல்போனில் போட்ட சிறிது நேரத்தில் அ'); 500 ('அந்த ஓ.டி.பி நம்பரை அவர் செல்போனில் போட்ட சிறிது நேரத்தில் அ')
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok gemini/gemini-3-flash-preview (26s)
+attempt 5 gemini/gemini-3-flash-preview: 2 problems
+  sentence 1 (one-line story) has 19 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  numbers not found in the article: 184500
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok gemini/gemini-3-flash-preview (11s)
+attempt 6 gemini/gemini-3-flash-preview: 2 problems
+  numbers not found in the article: 184500, 94
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 84 ('அந்த ஓ.டி.பி நம்பரை அவர் செல்போனில் போட்ட சிறிது நேரத்தில் அ'); 500 ('அந்த ஓ.டி.பி நம்பரை அவர் செல்போனில் போட்ட சிறிது நேரத்தில் அ')
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail gemini/gemini-3-flash-preview: Invalid \escape: line 51 column 164 (char 3950)
+poor answer - skipped for 30 min: gemini/gemini-3-flash-preview
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_gener
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
+free models unavailable: no free model answered: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` i
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
+  numbers not found in the article: 184500
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): கருமண்டபம் ('இதேபோன்று திருச்சி கருமண்டபம் பகுதியை சேர்ந்தவர் ஆரோக்கியராஜ'); 84 ('அந்த ஓ.டி.பி நம்பரை அவர் செல்போனில் போட்ட சிறிது நேரத்தில் அ'); 500 ('அந்த ஓ.டி.பி நம்பரை அவர் செல்போனில் போட்ட சிறிது நேரத்தில் அ')
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 3 problems
+  hl1 is 45 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  reel_script has 195 words; need 100-160 (the key facts once each, in at most 90 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  numbers not found in the article: 184500
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 3 problems
+  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  numbers not found in the article: 184500
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): கருமண்டபம் ('இதேபோன்று திருச்சி கருமண்டபம் பகுதியை சேர்ந்தவர் ஆரோக்கியராஜ'); 84 ('அந்த ஓ.டி.பி நம்பரை அவர் செல்போனில் போட்ட சிறிது நேரத்தில் அ'); 500 ('அந்த ஓ.டி.பி நம்பரை அவர் செல்போனில் போட்ட சிறிது நேரத்தில் அ')
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok groq/openai/gpt-oss-120b (5s)
+proofread rejected (6 problems)
+  slide 1 line 1 longer than 60 characters
+  reel_script has 92 words; need 100-160 (the key facts once each, in at most 90 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption must contain the exact follow line
+  numbers not found in the article: 184500
+  caption has no "📰 முழு விவரம்:" block - put the whole story (every fact) in the caption
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): ஸ்ரீரங்கம் ('சி.பி.ஐ அதிகாரி போல செல்போனில் பேசி ஸ்ரீரங்கம் பெல் ஊழியரை ம'); ஸ்ரீரங்கம் ('திருச்சி ஸ்ரீரங்கம் பகுதியை சேர்ந்தவர் கஸ்தூரி ரங்கன் இவர் ஓ'); 84 ('அந்த ஓ.டி.பி நம்பரை அவர் செல்போனில் போட்ட சிறிது நேரத்தில் அ'); 500 ('அந்த ஓ.டி.பி நம்பரை அவர் செல்போனில் போட்ட சிறிது நேரத்தில் அ'); ஸ்ரீரங்கம் ('க.சண்முகவடிவேல் டிஜிட்டல் அரெஸ்ட்: சி.பி.ஐ அதிகாரி போல பேசி ')
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok groq/openai/gpt-oss-120b (2s)
+real photo skipped (photo uploaded 2024-10-28 (older than the news)): https://img-cdn.publive.online/fit-in/1200x675/indian-express-tamil/media/media_files/2024
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+image match: False The image is an AI-generated stock illustration of money and police uniforms, not an authentic photograph showing the ac
+image match: False The image shows a physical stack of cash and police officers, whereas a digital arrest scam involves online cyber fraud 
+images made: 2 for 'Digital arrest scam: Srirangam retired B'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261129-2039","first":"RN-216"}
+posting job started at once
+earlier stories still waiting for images: []
+instagram check: 50 recent posts read from the page
+pick round: only the picked links are written (research_free/pick.py)
+manual link added: https://tamil.indianexpress.com/tamilnadu/trichy-sri-rangam-bel-employee-loses-93-lakhs-cbi-digital-arrest-12851512
+manual link added: https://pukaarpetti.dailythanthi.com/sewage/news-68941
+candidate filter: collected=2
+to write: 2 Trichy district candidates (max 2 stories)
+round: top 2 of 2 candidates
+candidates waiting: 2 Trichy; time left 79 min
+try (N) manual=True: https://pukaarpetti.dailythanthi.com/sewage/news-68941
+try (N) manual=True: https://tamil.indianexpress.com/tamilnadu/trichy-sri-rangam-
+NOT filed (N) தேங்கி நிற்கும் கழிவுநீர்: not Trichy district news (the story's first lines name another place and no Trichy place)
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})
+posting job started at once
+candidate loop ended: left 0, tried={'N': 2}, done={'N': 1}, time left 74 min
+filed: 1 Trichy district stories (target 2), reels only
+queue: 0 news waiting to be written
+All News sheet: {"ok":true,"added":2,"updated":0} 
+stories: 1
