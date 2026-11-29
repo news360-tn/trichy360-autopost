@@ -1,32 +1,7 @@
 {
- "last_end": "2026-11-29T12:28:03.453211+05:30",
+ "last_end": "2026-11-29T14:28:30.305542+05:30",
  "pool": {},
  "rounds": {
-  "2026-11-28_00": {
-   "window": [
-    "2026-11-27T22:26:45.599874+05:30",
-    "2026-11-28T00:31:35.130581+05:30"
-   ],
-   "ids": [
-    "Cbf689cd",
-    "C509325e",
-    "Ce3747df"
-   ],
-   "sent": false,
-   "deadline": "2026-11-28T01:31:35.130581+05:30",
-   "decided": {
-    "how": "automatic: top 1 of 3 by insights + 1 power cut",
-    "ids": [
-     "Cbf689cd",
-     "C509325e"
-    ],
-    "at": "2026-11-28T00:37:03.332391+05:30"
-   },
-   "written": [
-    "C509325e",
-    "Cbf689cd"
-   ]
-  },
   "2026-11-28_02": {
    "window": [
     "2026-11-28T00:31:35.130581+05:30",
@@ -445,9 +420,34 @@
    "deadline": "2026-11-29T13:28:03.453211+05:30",
    "decided": null,
    "written": []
+  },
+  "2026-11-29_14": {
+   "window": [
+    "2026-11-29T12:28:03.453211+05:30",
+    "2026-11-29T14:28:30.305542+05:30"
+   ],
+   "ids": [],
+   "sent": false,
+   "deadline": "2026-11-29T15:28:30.305542+05:30",
+   "decided": null,
+   "written": []
   }
  },
- "retry": {},
+ "retry": {
+  "https://tamil.news18.com/elections/analytics-center": {
+   "it": {
+    "key": "https://tamil.news18.com/elections/analytics-center/",
+    "url": "https://tamil.news18.com/elections/analytics-center",
+    "title": "Swing Seats of West Bengal",
+    "source": "News18 தமிழ்நாடு",
+    "published": "2026-11-28T21:30:00+05:30",
+    "via": "bing",
+    "query": "மணப்பாறை",
+    "snippet": "The most powerful and comprehensive election analysis tool ever built. Explore the widest range of data on Lok Sabha and Assembly elections in Andhra Pradesh, Odisha, Arunachal Pradesh and Sikkim with ..."
+   },
+   "first": "2026-11-29T14:28:30.305542+05:30"
+  }
+ },
  "seen": {
   "Gf422bfac83": "2026-11-27T12:29 D",
   "G42d73969af": "2026-11-27T12:29 D",
@@ -2173,6 +2173,92 @@
   "C7718fe7": "2026-11-29T12:28 not Trichy district",
   "C4317f1d": "2026-11-29T12:28 not Trichy district",
   "Cc44d9ad": "2026-11-29T12:28 not Trichy district",
-  "Cd5363ea": "2026-11-29T12:28 not Trichy district"
+  "Cd5363ea": "2026-11-29T12:28 not Trichy district",
+  "G41320cfbc1": "2026-11-29T14:28 D",
+  "G3a788637cd": "2026-11-29T14:28 D",
+  "Gfc208e131b": "2026-11-29T14:28 D",
+  "G3482459026": "2026-11-29T14:28 D",
+  "Gefc7340009": "2026-11-29T14:28 D",
+  "G0abe7a39b8": "2026-11-29T14:28 D",
+  "G6868a371d0": "2026-11-29T14:28 D",
+  "G4c99da625e": "2026-11-29T14:28 D",
+  "G8b2406f618": "2026-11-29T14:28 D",
+  "G8dace9d2b4": "2026-11-29T14:28 D",
+  "G6df7b9b37e": "2026-11-29T14:28 D",
+  "G66681d6788": "2026-11-29T14:28 D",
+  "Gbbd2d55bf0": "2026-11-29T14:28 D",
+  "G8fa3916297": "2026-11-29T14:28 D",
+  "G53486540bc": "2026-11-29T14:28 D",
+  "G0908f86f05": "2026-11-29T14:28 D",
+  "G624f53176b": "2026-11-29T14:28 D",
+  "G883ba62272": "2026-11-29T14:28 D",
+  "G28371ef0ec": "2026-11-29T14:28 D",
+  "G1df8320cb6": "2026-11-29T14:28 D",
+  "Gf522f8dab2": "2026-11-29T14:28 D",
+  "G1fcf340f42": "2026-11-29T14:28 D",
+  "G65a705e0eb": "2026-11-29T14:28 D",
+  "G64013c0c24": "2026-11-29T14:28 D",
+  "G538ef150bd": "2026-11-29T14:28 D",
+  "G54cae4efa2": "2026-11-29T14:28 D",
+  "G323cf12532": "2026-11-29T14:28 D",
+  "G10686e6cfc": "2026-11-29T14:28 D",
+  "Gb3d527195d": "2026-11-29T14:28 D",
+  "Gaf30412f5e": "2026-11-29T14:28 D",
+  "G74487d0731": "2026-11-29T14:28 D",
+  "G3f7e60a71b": "2026-11-29T14:28 D",
+  "G9beec73aec": "2026-11-29T14:28 D",
+  "Gd95a3712b4": "2026-11-29T14:28 D",
+  "G070555842c": "2026-11-29T14:28 D",
+  "G0732c39e04": "2026-11-29T14:28 D",
+  "G9e6e91baf9": "2026-11-29T14:28 D",
+  "Gb6ac371c92": "2026-11-29T14:28 D",
+  "G56bd9ce9d6": "2026-11-29T14:28 D",
+  "Gd78f8b91d7": "2026-11-29T14:28 D",
+  "G2ba1a6b9e2": "2026-11-29T14:28 D",
+  "Gbfad08f2b9": "2026-11-29T14:28 D",
+  "G0549e656ff": "2026-11-29T14:28 D",
+  "G88137c3eb6": "2026-11-29T14:28 D",
+  "Gf28b9c7110": "2026-11-29T14:28 D",
+  "G820249f3ab": "2026-11-29T14:28 D",
+  "G48cd582e36": "2026-11-29T14:28 D",
+  "G047ffcd544": "2026-11-29T14:28 D",
+  "Ge2236526e0": "2026-11-29T14:28 D",
+  "G590db9ba0b": "2026-11-29T14:28 D",
+  "G1551f64d11": "2026-11-29T14:28 D",
+  "G7a5f3b85e3": "2026-11-29T14:28 D",
+  "G4a0170e26b": "2026-11-29T14:28 D",
+  "G8b83725076": "2026-11-29T14:28 D",
+  "C3797653": "2026-11-29T14:28 could not open (403 Client Error: Forbid",
+  "C623522e": "2026-11-29T14:28 not Trichy district",
+  "Cf6a020c": "2026-11-29T14:28 not Trichy district",
+  "Cea9b431": "2026-11-29T14:28 not Trichy district",
+  "Ccc40222": "2026-11-29T14:28 not Trichy district",
+  "C526733f": "2026-11-29T14:28 not Trichy district",
+  "C030cd1f": "2026-11-29T14:28 not Trichy district",
+  "Caea8ba2": "2026-11-29T14:28 not Trichy district",
+  "C6894f81": "2026-11-29T14:28 not Trichy district",
+  "Cf055136": "2026-11-29T14:28 not Trichy district",
+  "Cf9be8d7": "2026-11-29T14:28 not Trichy district",
+  "C5127bb3": "2026-11-29T14:28 not Trichy district",
+  "C8753e67": "2026-11-29T14:28 not Trichy district",
+  "C7b92061": "2026-11-29T14:28 not Trichy district",
+  "C9dbe009": "2026-11-29T14:28 not Trichy district",
+  "Cd002a1e": "2026-11-29T14:28 not Trichy district",
+  "Ce531f04": "2026-11-29T14:28 not Trichy district",
+  "C2f75a74": "2026-11-29T14:28 not Trichy district",
+  "C90cfb18": "2026-11-29T14:28 not Trichy district",
+  "Cc068de4": "2026-11-29T14:28 not Trichy district",
+  "Cfe2a346": "2026-11-29T14:28 not Trichy district",
+  "C7c65424": "2026-11-29T14:28 not Trichy district",
+  "Cf5ec132": "2026-11-29T14:28 not Trichy district",
+  "C6ebf3e8": "2026-11-29T14:28 not Trichy district",
+  "Ca53cef0": "2026-11-29T14:28 not Trichy district",
+  "C2e798af": "2026-11-29T14:28 not Trichy district",
+  "C27055f1": "2026-11-29T14:28 not Trichy district",
+  "C1e772f5": "2026-11-29T14:28 not Trichy district",
+  "C8844fcd": "2026-11-29T14:28 not Trichy district",
+  "C32bf831": "2026-11-29T14:28 not Trichy district",
+  "C52cc463": "2026-11-29T14:28 not Trichy district",
+  "C72c03ec": "2026-11-29T14:28 not Trichy district"
  }
 }
