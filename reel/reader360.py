@@ -79,6 +79,9 @@ window.renderAt=function(t){
 </script>"""
 
 
+SENSITIVE = re.compile("பாலியல்|போக்சோ|போக்ஸோ|பலாத்கார|வன்கொடுமை|கற்பழி|pocso", re.I)
+
+
 def on(cfg=None):
     cfg = live360.config() if cfg is None else cfg
     return os.environ.get("REEL_READER", "1") not in ("0", "false", "no") and cfg.get("reel_reader", True) is not False
@@ -160,6 +163,10 @@ def add(page_html, spec, work):
             return page_html
         if cfg.get("reel_reader_serious", False) is not True and live360.serious(spec or {}):      # owner 28 Nov evening: the reader smiles
             live360.say("news reader left out: news about a death (the reader smiles; reel_reader_serious: true shows him there too)")
+            return page_html
+        words = " ".join([str((spec or {}).get("mini") or ""), str((spec or {}).get("cat") or "")] + [str(x) for x in ((spec or {}).get("hook") or [])])
+        if SENSITIVE.search(words):      # owner 29 Nov: never the smiling reader on news about a sexual offence
+            live360.say("news reader left out: news about a sexual offence")
             return page_html
         n = every(cfg)
         if not turn(spec or {}, n):

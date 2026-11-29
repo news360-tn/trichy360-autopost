@@ -374,6 +374,11 @@ def validate(d, article, today_digits=("2026",)):
             p.append(f"missing key: {k}")
     if p:
         return p
+    try:      # owner 29 Nov: POCSO news names nobody and tells only the town (research_free/pocso.py) - a problem here is rewritten / held
+        import pocso
+        p += pocso.problems(d, article)
+    except Exception:
+        pass
     # 29 Oct (Namakkal RN-189, owner deleted it): the paper's page had no news, and the model wrote ABOUT the article ("the price is not
     # given in this article ... will be shared when known") and mixed in another story. A news reel never talks about "the article".
     for k in ("reel_script", "caption", "tamil_headline"):      # 29 Oct RN-20: 'ச監獄탈옥 ... பயிற்சি' - Chinese / Korean / Bengali letters in Tamil text
