@@ -14,7 +14,8 @@
    "alts": [
     "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Nov/29/%E0%AE%B5%E0%AE%BF%E0%AE%B5%E0%AE%9A%E0%AE%BE%E0%AE%AF%E0%AE%BF-%E0%AE%95%E0%AF%8A%E0%AE%B2%E0%AF%88-%E0%AE%B5%E0%AE%B4%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AF%81-%E0%AE%92%E0%AE%B0%E0%AF%87-%E0%AE%95%E0%AF%81%E0%AE%9F%E0%AF%81%E0%AE%AE%E0%AF%8D%E0%AE%AA%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AF%88%E0%AE%9A%E0%AF%8D-%E0%AE%9A%E0%AF%87%E0%AE%BE%E0%AF%8D%E0%AE%A8%E0%AF%8D%E0%AE%A4-5-%E0%AE%AA%E0%AF%87%E0%AE%BE%E0%AF%8D-%E0%AE%9A%E0%AE%B0%E0%AE%A3%E0%AF%8D"
    ],
-   "listed_at": "2026-11-29T06:31:06.695366+05:30"
+   "listed_at": "2026-11-29T06:31:06.695366+05:30",
+   "picked_at": "2026-11-29T06:43:21.104835+05:30"
   },
   "C7c14732": {
    "id": "C7c14732",
@@ -26,7 +27,8 @@
    "category": "குற்றம்",
    "score": 12.19,
    "power_cut": false,
-   "listed_at": "2026-11-29T06:31:06.695366+05:30"
+   "listed_at": "2026-11-29T06:31:06.695366+05:30",
+   "picked_at": "2026-11-29T06:43:21.104838+05:30"
   },
   "Cf646f01": {
    "id": "Cf646f01",
@@ -38,7 +40,8 @@
    "category": "பொது",
    "score": 5.0,
    "power_cut": false,
-   "listed_at": "2026-11-29T06:31:06.695366+05:30"
+   "listed_at": "2026-11-29T06:31:06.695366+05:30",
+   "picked_at": "2026-11-29T06:43:21.104840+05:30"
   }
  },
  "rounds": {
@@ -494,8 +497,20 @@
    ],
    "sent": false,
    "deadline": "2026-11-29T07:31:06.695366+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 3 of 3 by insights",
+    "ids": [
+     "C0f38e99",
+     "C7c14732",
+     "Cf646f01"
+    ],
+    "at": "2026-11-29T06:43:21.104824+05:30"
+   },
+   "written": [
+    "C0f38e99",
+    "C7c14732",
+    "Cf646f01"
+   ]
   }
  },
  "retry": {},
