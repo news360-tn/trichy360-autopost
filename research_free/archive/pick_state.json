@@ -61,7 +61,8 @@
    "category": "மாநகராட்சி",
    "score": 10.26,
    "power_cut": false,
-   "listed_at": "2026-11-29T22:27:56.482490+05:30"
+   "listed_at": "2026-11-29T22:27:56.482490+05:30",
+   "picked_at": "2026-11-29T22:31:05.331755+05:30"
   },
   "C25dfe44": {
    "id": "C25dfe44",
@@ -73,7 +74,8 @@
    "category": "பொது",
    "score": 8.690000000000001,
    "power_cut": false,
-   "listed_at": "2026-11-29T22:27:56.482490+05:30"
+   "listed_at": "2026-11-29T22:27:56.482490+05:30",
+   "picked_at": "2026-11-29T22:31:05.331759+05:30"
   },
   "C9658ce2": {
    "id": "C9658ce2",
@@ -473,8 +475,18 @@
    ],
    "sent": false,
    "deadline": "2026-11-29T23:27:56.482490+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 2 of 7 by insights",
+    "ids": [
+     "C22addbb",
+     "C25dfe44"
+    ],
+    "at": "2026-11-29T22:31:05.331745+05:30"
+   },
+   "written": [
+    "C22addbb",
+    "C25dfe44"
+   ]
   }
  },
  "retry": {
