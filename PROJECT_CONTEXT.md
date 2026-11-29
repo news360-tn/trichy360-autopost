@@ -87,34 +87,34 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-11-29 | `ab8c1d8` | Captions: the word for evidence is no longer deleted (owner 29 Nov - Coimbatore RN-806 went out as a broken line); only its use as a source label is removed or reported |
-| 2026-11-29 | `48ca5e8` | stories shared / Instagram pause |
-| 2026-11-29 | `848cb6e` | stories shared / Instagram pause |
-| 2026-11-29 | `1dda58a` | stories shared / Instagram pause |
-| 2026-11-29 | `b038b7f` | pick: written and posted |
-| 2026-11-29 | `b0ca49a` | pick: list sent |
-| 2026-11-29 | `8ac8f43` | stories shared / Instagram pause |
-| 2026-11-29 | `66e0475` | stories shared / Instagram pause |
-| 2026-11-29 | `911b32c` | Backend Add news: a news added in the backend is started by hand - it posts at once, no gap (owner 28 Nov rule for manual news; 29 Nov Coimbatore RN-806 waited in line) |
-| 2026-11-29 | `0b13873` | stories shared / Instagram pause |
-| 2026-11-29 | `f053965` | stories shared / Instagram pause |
-| 2026-11-29 | `7dcc24b` | stories shared / Instagram pause |
-| 2026-11-29 | `ac4376d` | history posted |
-| 2026-11-29 | `5d37086` | stories shared / Instagram pause |
-| 2026-11-29 | `4e1aef1` | stories shared / Instagram pause |
-| 2026-11-29 | `0c932e9` | stories shared / Instagram pause |
-| 2026-11-29 | `5028bf7` | history workflow: no Google voice key on this page (the page speaks with the free Valluvar voice only - the existing voice rule test) |
-| 2026-11-29 | `deac5ce` | stories shared / Instagram pause |
-| 2026-11-29 | `3458771` | history reel on this page (owner 29 Nov: "history reels as all pages") - one sourced story a day at 07:15 IST, made here because this repository holds the page's Instagram and Facebook access; the same job as on the Namakkal page (history/, lanes/), the news voice, no approval hold; the watchdog starts it when GitHub skips the schedule |
-| 2026-11-29 | `28d7e03` | stories shared / Instagram pause |
-| 2026-11-29 | `58915b6` | autofix: corrected held news |
-| 2026-11-29 | `68c91a1` | stories shared / Instagram pause |
-| 2026-11-29 | `4678097` | POCSO news names nobody and tells only the town (owner 29 Nov) - the writer rule (research_free/rules.md), a check that sends a story with a name, an age in brackets or a village / street / school back to be rewritten and holds it if it stays (research_free/pocso.py, validate.py); the news reader is never on news about a sexual offence |
-| 2026-11-29 | `b271a3b` | stories shared / Instagram pause |
-| 2026-11-29 | `ce9c40a` | stories shared / Instagram pause |
-| 2026-11-29 | `d1ec52a` | stories shared / Instagram pause |
-| 2026-11-29 | `3cce9e5` | stories shared / Instagram pause |
-| 2026-11-29 | `f9717b6` | Backend Add news: a news the owner typed in the backend needs no source link (owner 29 Nov - Coimbatore RN-806, typed without a link, was held by the 21 Nov source-link rule) |
-| 2026-11-29 | `2e74830` | stories shared / Instagram pause |
-| 2026-11-29 | `610d22e` | goldrate posted |
+| 2026-11-29 | `169babd` | Facebook news caption names its source (owner 29 Nov): it ended with the stray heading line and named no source on every news - the short text took the heading instead of the Source line |
+| 2026-11-29 | `c5cfcfc` | stories shared / Instagram pause |
+| 2026-11-29 | `1cd9f5e` | stories shared / Instagram pause |
+| 2026-11-29 | `a849286` | stories shared / Instagram pause |
+| 2026-11-29 | `f96e2e8` | pick: written and posted |
+| 2026-11-29 | `12e9f4e` | pick: list sent |
+| 2026-11-29 | `9a5af67` | stories shared / Instagram pause |
+| 2026-11-29 | `9120aaf` | stories shared / Instagram pause |
+| 2026-11-29 | `66cf449` | stories shared / Instagram pause |
+| 2026-11-29 | `3f2c07a` | stories shared / Instagram pause |
+| 2026-11-29 | `cfc8161` | stories shared / Instagram pause |
+| 2026-11-29 | `60e6fe5` | stories shared / Instagram pause |
+| 2026-11-29 | `5359aec` | stories shared / Instagram pause |
+| 2026-11-29 | `5800758` | stories shared / Instagram pause |
+| 2026-11-29 | `6e2349d` | stories shared / Instagram pause |
+| 2026-11-29 | `5dabcd8` | stories shared / Instagram pause |
+| 2026-11-29 | `0fcee8b` | stories shared / Instagram pause |
+| 2026-11-29 | `c5c0a87` | stories shared / Instagram pause |
+| 2026-11-29 | `f3a45b9` | stories shared / Instagram pause |
+| 2026-11-29 | `0ed35af` | stories shared / Instagram pause |
+| 2026-11-29 | `38ac15f` | stories shared / Instagram pause |
+| 2026-11-29 | `6fde379` | stories shared / Instagram pause |
+| 2026-11-29 | `90e797b` | stories shared / Instagram pause |
+| 2026-11-29 | `e960cb9` | stories shared / Instagram pause |
+| 2026-11-29 | `50ea8e6` | stories shared / Instagram pause |
+| 2026-11-29 | `0179463` | stories shared / Instagram pause |
+| 2026-11-29 | `2c12197` | stories shared / Instagram pause |
+| 2026-11-29 | `06d5cef` | stories shared / Instagram pause |
+| 2026-11-29 | `e01b3b2` | stories shared / Instagram pause |
+| 2026-11-29 | `6a717ac` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
