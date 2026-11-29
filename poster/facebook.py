@@ -44,6 +44,7 @@ FB_TAGS = 3              # Facebook: town + topic + page tag (many hashtags do n
 TOP_PER_DAY = int(os.environ.get("FB_TOP_PER_DAY", "25") or 25)      # owner 21 Nov: every news on Facebook too - up to 25 a day      # owner 20 Nov: 15-20 news a day per Facebook page (Facebook allows 30 API reels)
 TOP_ONLY = os.environ.get("FB_TOP_ONLY", "0") == "1"      # owner 20 Nov: every news goes (1 = only the top news, as from 11 Nov)
 GAP_MIN = int(os.environ.get("FB_GAP_MIN", "30") or 30)      # owner 21 Nov: 30 min (a news that comes sooner WAITS, it is not dropped)      # owner 20 Nov: 18 a day fit in the day with 45 min between posts
+URGENT_GAP_MIN = int(os.environ.get("FB_URGENT_GAP_MIN", "0") or 0)      # owner 29 Nov (safe first): urgent news passed the gap, so several went out minutes apart right after a block - on the pages Meta limited they now keep this many minutes too (0 = as before)
 MIN_WEIGHT = float(os.environ.get("FB_MIN_WEIGHT", "0.4") or 0.4)
 PAUSE_HOURS = 24      # owner 28 Nov: a Facebook block with no stated time waits 24 hours again - with 2 hours (27 Nov) five pages tried every 2 hours, were refused each time (368) and stayed blocked
 # owner 20 Nov (more Facebook views): the article link goes in the FIRST COMMENT, not the post text (Facebook shows posts with an outside
@@ -193,6 +194,8 @@ def gate(page, rank, always=False):
     last = _last_posted(page)
     if last and (_now() - last).total_seconds() < GAP_MIN * 60 and not (rank or {}).get("urgent"):
         return f"less than {GAP_MIN} min since the last Facebook post"
+    if last and URGENT_GAP_MIN and (_now() - last).total_seconds() < URGENT_GAP_MIN * 60:      # owner 29 Nov: urgent news is spaced too
+        return f"less than {URGENT_GAP_MIN} min since the last Facebook post (urgent news waits this long too)"
     return ""
 
 
@@ -208,7 +211,7 @@ def wait_reason(why):
 def priority(rank):
     """owner 22 Nov ("Facebook priority based"): urgent news first, then this page's best topics, then the topic weight"""
     r = rank or {}
-    return (bool(r.get("urgent")), bool(r.get("best")), float(r.get("weight") or 0))
+    return (bool(r.get("owner")), bool(r.get("urgent")), bool(r.get("best")), float(r.get("weight") or 0))      # owner 29 Nov: a news the owner added in the backend goes first
 
 
 def next_waiting(page):

@@ -29,7 +29,7 @@ TOKEN_URL = "https://oauth2.googleapis.com/token"
 UPLOAD_URL = "https://www.googleapis.com/upload/youtube/v3/videos"
 
 
-LIMIT_WAIT_H = 2      # owner 25 Nov: wait after a channel upload-limit refusal
+LIMIT_WAIT_H = 6      # owner 29 Nov (safe first): the wait after an upload-limit refusal when none of our uploads is in the last 24 hours (was 2 for every refusal - each refused try uses the API allowance); otherwise limit_until() below
 RETRY_WAIT_MIN = 10      # owner 25 Nov: a failed upload waits 10 minutes before the next try
 LAST_WAIT_MIN = 60       # owner 27 Nov: after 5 failed retries, one last try 1 hour later
 FAIL_TRIES = 7           # owner 27 Nov: first try + 5 retries + 1 last retry; then this reel is given up (the next reel goes on)
@@ -75,6 +75,12 @@ def due(page, s, now, daily=False):
     lim = st_.get("limit_until")
     if lim and now < datetime.fromisoformat(lim):
         return f"this channel's YouTube upload limit was reached - tried again after {datetime.fromisoformat(lim).astimezone(IST):%H:%M} IST"
+    cap = int(s.get("channel_cap_24h") or 0)      # owner 29 Nov (safe first): a new channel may upload about 10 videos in a rolling 24 hours (daily videos included) - never ask for more
+    if cap:
+        ats = _last_day(st_, now)
+        if len(ats) >= cap:
+            free = ats[len(ats) - cap] + timedelta(hours=24)
+            return f"{len(ats)} uploads in the last 24 hours - this channel's YouTube allowance ({cap}); the next one fits after {free.astimezone(IST):%H:%M} IST"
     ups = st_.get("uploads", [])
     day = ist.strftime("%Y-%m-%d")
     today = [u for u in ups if u.get("day") == day]
@@ -94,6 +100,31 @@ def due(page, s, now, daily=False):
     if last and (now - datetime.fromisoformat(last)).total_seconds() < s["gap_min"] * 60:
         return f"less than {s['gap_min']} min since the last upload"
     return ""
+
+
+def limit_until(st, now, stated=None):
+    """owner 29 Nov (safe first): YouTube refused for the channel's upload limit. That limit counts a ROLLING 24 hours, so the next
+    upload fits when the oldest upload of the last 24 hours is a day old (+10 minutes; never sooner than 1 hour) - trying earlier only
+    gets refused again and uses the API allowance. The wait YouTube itself states wins; LIMIT_WAIT_H when no upload of ours is in the window."""
+    if stated:
+        return now + timedelta(hours=stated)
+    ats = _last_day(st, now)
+    if ats:
+        return max(ats[0] + timedelta(hours=24, minutes=10), now + timedelta(hours=1))
+    return now + timedelta(hours=LIMIT_WAIT_H)
+
+
+def _last_day(st, now):
+    """the times of this channel's uploads of the last 24 hours, oldest first"""
+    out = []
+    for u in st.get("uploads", []):
+        try:
+            t = datetime.fromisoformat(u.get("at", ""))
+        except Exception:
+            continue
+        if u.get("youtube") and timedelta(0) <= now - t < timedelta(hours=24):
+            out.append(t)
+    return sorted(out)
 
 
 API = "https://www.googleapis.com/youtube/v3"
@@ -203,7 +234,12 @@ def channel_ok(page, tok, s, now=None):
             if not any(w in low for w in mine) or any(w in low for w in others):
                 why = f"the login is for the channel '{title}', not this page's channel - NOT uploaded (make the login again on the right channel)"
         elif r.status_code == 403:
-            why = "the channel cannot be confirmed - the login needs the extra permission (youtube.force-ssl); not uploaded until then"
+            body = str(getattr(r, "text", "") or "")      # owner 29 Nov: four channels were stopped a whole morning with the wrong reason - YouTube's own reason is kept
+            said = re.search(r'"reason"\s*:\s*"([^"]+)"', body)
+            if "quota" in body.lower():
+                why = "YouTube's daily API allowance for this channel is used up - uploads go on after it resets (13:30 IST)"
+            else:
+                why = "the channel cannot be confirmed - the login needs the extra permission (youtube.force-ssl); not uploaded until then" + (f" [YouTube says: {said.group(1)}]" if said else "")
         else:
             why = f"the channel could not be read ({r.status_code}) - not uploaded this hour"
     except Exception as e:
@@ -335,7 +371,7 @@ def catchup(post, now=None):
                 try:      # (new / unverified channels: a few Shorts per 24 h) - older uploads age out, so wait 2 hours, not the whole day
                     st = _state(page)
                     import blockwait      # owner 27 Nov: the wait YouTube states, else 2 hours
-                    st["limit_until"] = (now + timedelta(hours=blockwait.wait_hours(e, LIMIT_WAIT_H))).isoformat(timespec="seconds")
+                    st["limit_until"] = limit_until(st, now, blockwait.stated_hours(e)).isoformat(timespec="seconds")      # owner 29 Nov: when the rolling 24 hours free a place
                     _save(page, st)
                 except Exception:
                     pass

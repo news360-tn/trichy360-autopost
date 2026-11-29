@@ -49,8 +49,9 @@ class FacebookPriority(unittest.TestCase):
 
     def test_settings(self):
         wf = (ROOT / ".github" / "workflows" / "post.yml").read_text(encoding="utf-8")
-        self.assertIn('FB_GAP_MIN: "5"', wf)      # owner 23 Nov: 5 minutes, like Instagram
-        self.assertIn('FB_TOP_PER_DAY: "30"', wf)      # owner 27 Nov: 30 a day
+        gap, top = (int(__import__("re").search(k + r': "(\d+)"', wf).group(1)) for k in ("FB_GAP_MIN", "FB_TOP_PER_DAY"))
+        self.assertGreaterEqual(gap, 5)      # owner 23 Nov: 5 minutes, like Instagram; owner 29 Nov (safe first): 60 on the pages Meta limited
+        self.assertLessEqual(top, 30)      # owner 27 Nov: 30 a day; owner 29 Nov: 8 on the pages Meta limited, raised slowly
         self.assertEqual(wf.count("FB_TOP_PER_DAY"), 1)
 
 

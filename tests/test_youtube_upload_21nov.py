@@ -36,6 +36,7 @@ class YouTubeUpload(unittest.TestCase):
                   mock.patch.object(post, "ig", side_effect=lambda *a, **k: {"data": self.feed}),
                   mock.patch.object(post.localmedia, "download", return_value=str(self.f)),
                   mock.patch.object(ytupload, "access_token", return_value="AT"),
+                  mock.patch.object(post, "CONFIG", dict(post.CONFIG, youtube_upload=dict(post.CONFIG.get("youtube_upload") or {}, per_day=30, gap_min=5, channel_cap_24h=0))),      # owner 29 Nov: the test's own pace - the capped channels now run 8 a day, 60 minutes apart
                   mock.patch.object(ytupload, "channel_ok", return_value="")]      # owner 25 Nov: the channel check is tested in test_yt_channel_25nov
         for x in self.p:
             x.start()

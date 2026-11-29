@@ -2986,7 +2986,10 @@ def fb_rank(row):
         d = learned.load()
         ws = d.get("topic_weight") or {}
         best = set(d.get("best_topics") or sorted(ws, key=lambda k: -float(ws[k]))[:3])
-        return {"urgent": bool(is_urgent(row)), "topic": t, "weight": round(learned.boost(head), 2), "best": t in best}
+        rank = {"urgent": bool(is_urgent(row)), "topic": t, "weight": round(learned.boost(head), 2), "best": t in best}
+        if "manual backend news" in str(row.get("notes") or "").lower():      # owner 29 Nov: with 8 Facebook news a day the owner's own news (backend "Add news") must not lose its place
+            rank["owner"] = True
+        return rank
     except Exception as e:
         log("Facebook rank not read (treated as top news):", str(e)[:120])
         return None

@@ -199,8 +199,8 @@
   "ig_create_pause_hours": 2,
   "youtube_upload": {
     "enabled": true,
-    "per_day": 30,
-    "gap_min": 5,
+    "per_day": 8,
+    "gap_min": 60, "channel_cap_24h": 10,
     "hours": [
       6,
       22
@@ -208,6 +208,7 @@
     "privacy": "public",
     "verify_channel": true
   },
+  "youtube_safe_note": "owner 29 Nov (safe first): YouTube lets this new channel upload 10 videos in any 24 hours (27 and 28 Nov: 8 news + rasipalan + gold rate, then refused). channel_cap_24h 10 = never more than 10 in a rolling 24 hours, so YouTube has nothing to refuse; per_day 8 news + the daily videos; 60 minutes apart so the best news of the whole day go up (was 30 a day, 5 minutes apart: the first ones took every slot and the refused tries used the API allowance). After the channel is verified in YouTube Studio raise channel_cap_24h and per_day",
   "youtube_upload_note": "owner 21 Nov: the day's best news reels go to the page's YouTube channel as Shorts - only when its YT_CLIENT_ID_/YT_CLIENT_SECRET_/YT_REFRESH_TOKEN_<PAGE> secrets exist. One Google Cloud project per page (about 6 uploads a day each). privacy stays private until Google approves the YouTube API audit, then set public.",
   "ig_rate_pause_min": 120,
   "story_catchup_tries": 2,

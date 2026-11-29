@@ -27,9 +27,9 @@ class ThirtyNewsADay(unittest.TestCase):
     def test_settings(self):
         wf = (ROOT / ".github" / "workflows" / "post.yml").read_text(encoding="utf-8")
         self.assertIn('DAILY_CAP: "30"', wf)
-        self.assertIn('FB_TOP_PER_DAY: "30"', wf)
+        self.assertLessEqual(int(__import__("re").search(r'FB_TOP_PER_DAY: "(\d+)"', wf).group(1)), 30)      # owner 29 Nov (safe first): 8 on the pages Meta limited
         cfg = json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))
-        self.assertEqual(cfg["youtube_upload"]["per_day"], 30)
+        self.assertLessEqual(cfg["youtube_upload"]["per_day"], 30)      # owner 29 Nov (safe first): 8 on the channels YouTube caps at 10 a day
         self.assertEqual(cfg["youtube_upload"]["hours"], [6, 22])
 
     def test_news_today_counts_only_todays_news(self):
