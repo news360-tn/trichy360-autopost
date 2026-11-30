@@ -12,12 +12,18 @@ This directory is deliberately separate from the production poster/reel path.
 
 ## Inputs
 Put one story package in `experimental_i2v/input/`:
-- `story.json` — UTF-8 JSON with `headline_ta`, `location`, `district`, `news_date`, `source_name`, `source_url`, and optional `scene_prompts` (3–5 prompts).
+- `story.json` — UTF-8 JSON with `headline_ta`, `location`, `district`, `news_date`, `source_name`, `source_url`, `tamil_proofread: true`, `tamil_reviewed_by` (reviewer name/role), and optional `scene_prompts` (3–5 prompts).
 - `scene_01.png` ... `scene_05.png` — 3–5 distinct 9:16 scene images, numbered without gaps.
 - `voice.wav` or `voice.mp3` — narration exported by the existing Trichy 360 voice pipeline. Keep the same voice; do not regenerate it here.
 - `comfy_workflow_api.json` — ComfyUI API-format workflow exported from the Wan 2.1 I2V workflow. It must contain the placeholders `{{INPUT_IMAGE}}` and `{{OUTPUT_PREFIX}}` in the appropriate image-loader and output-prefix fields. Export via ComfyUI's **Save (API Format)**, not the regular workflow JSON.
 
 Set GitHub Actions secrets `TRICHY360_COMFYUI_URL` to the reachable ComfyUI server base URL (for example, your secured GPU server URL), and optionally `TRICHY360_COMFYUI_TOKEN`. GitHub-hosted runners do not include a GPU; Wan 2.1 runs on the remote ComfyUI GPU server.
+
+## Tamil spelling and language QA (mandatory)
+- Every Tamil headline, on-screen label, location name, date wording, voice script/subtitle, and disclosure must be checked for spelling, sandhi/word spacing, grammar, punctuation, and natural local-news phrasing before rendering.
+- A fluent Tamil human reviewer must proofread the complete script and captions against the original source; do not rely on AI spellcheck alone for final approval.
+- Record the sign-off in `story.json` with `tamil_proofread: true` and `tamil_reviewed_by: "<reviewer>"`. The preview validator blocks the build without this sign-off.
+- Confirm the spoken narration matches the approved Tamil script; correct any pronunciation or place-name mismatch before approval.
 
 ## Run
 1. Upload the input files to this branch under `experimental_i2v/input/`.
