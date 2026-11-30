@@ -31,10 +31,12 @@ def load_inputs():
     if not story_path.exists():
         fail("Missing experimental_i2v/input/story.json")
     story = json.loads(story_path.read_text(encoding="utf-8"))
-    required = ("headline_ta", "location", "district", "news_date", "source_name", "source_url")
+    required = ("headline_ta", "location", "district", "news_date", "source_name", "source_url", "tamil_proofread", "tamil_reviewed_by")
     missing = [key for key in required if not str(story.get(key, "")).strip()]
     if missing:
         fail("story.json missing required fields: " + ", ".join(missing))
+    if story.get("tamil_proofread") is not True:
+        fail("Tamil copy must be proofread and tamil_proofread must be true in story.json")
     if not re.match(r"^https?://", story["source_url"]):
         fail("source_url must be an http(s) URL")
     images = sorted(INPUT.glob("scene_*.png"))
@@ -63,6 +65,7 @@ def validate():
     if not URL:
         fail("Set TRICHY360_COMFYUI_URL to your reachable GPU ComfyUI server")
     print(f"Validated: {len(images)} scenes, same-pipeline narration={voice.name}, official logo present")
+    print("Tamil proofreading confirmed by: " + story["tamil_reviewed_by"])
     print(f"Story: {story['headline_ta']} | {story['location']}, {story['district']} | {story['news_date']} | {story['source_name']}")
     return story, images, voice, workflow
 
