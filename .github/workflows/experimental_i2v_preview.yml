@@ -1,0 +1,51 @@
+name: Experimental Trichy 360 I2V preview
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_preview:
+        description: "Type PREVIEW to build a local preview only (never publish)"
+        required: true
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: trichy360-i2v-preview
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    if: ${{ inputs.confirm_preview == 'PREVIEW' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: experiment/trichy360-i2v-preview
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install preview dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install --upgrade pip
+          pip install -r experimental_i2v/requirements.txt
+      - name: Validate preview inputs
+        run: python experimental_i2v/build_preview.py --validate-only
+      - name: Build I2V preview
+        env:
+          COMFYUI_URL: ${{ secrets.TRICHY360_COMFYUI_URL }}
+          COMFYUI_TOKEN: ${{ secrets.TRICHY360_COMFYUI_TOKEN }}
+        run: python experimental_i2v/build_preview.py
+      - name: Upload preview artifact
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: trichy360-i2v-preview
+          path: experimental_i2v/output/
+          if-no-files-found: error
+          retention-days: 2
