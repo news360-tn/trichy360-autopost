@@ -4,7 +4,7 @@ This is an isolated, preview-only workflow. It does not change or call the produ
 
 ## Cost and design
 
-No video-generation model, ComfyUI server, GPU, or video API is used. FFmpeg animates 3–5 existing still images with gentle pan/zoom motion and crossfades. The only optional external cost is whatever was spent creating the still images. The workflow itself uses free open-source tools.
+No video-generation model, ComfyUI server, GPU, or video API is used. FFmpeg animates 3–5 existing still images with gentle pan/zoom motion and clean cuts. The only optional external cost is whatever was spent creating the still images. The workflow itself uses free open-source tools.
 
 ## Inputs
 
