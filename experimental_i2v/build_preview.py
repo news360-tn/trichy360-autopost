@@ -149,7 +149,13 @@ def build() -> Path:
     voice_candidates = [INPUT / "voice.wav", INPUT / "voice.mp3", INPUT / "voice.m4a"]
     voice = next((p for p in voice_candidates if p.is_file()), None)
     if voice is None:
-        fail("Provide existing Valluvar narration as voice.wav, voice.mp3 or voice.m4a")
+        narration_text = story.get("narration_text")
+        if not isinstance(narration_text, str) or not narration_text.strip():
+            fail("Provide voice.wav/mp3/m4a or add reviewed narration_text to story.json for free Tamil TTS")
+        voice = INPUT / "generated_voice.mp3"
+        run([sys.executable, "-m", "edge_tts", "--voice", "ta-IN-ValluvarNeural",
+             "--rate", "+12%", "--pitch", "+4Hz", "--text", narration_text,
+             "--write-media", str(voice)])
     font_path = find_font()
     OUTPUT.mkdir(parents=True, exist_ok=True)
     final_path = OUTPUT / "trichy360_preview.mp4"
