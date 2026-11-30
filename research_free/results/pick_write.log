@@ -1,126 +1,84 @@
-writing [N]: முதியோர் காப்பீடுத் திட்டம்: திருச்சியில் நாளை தொடங்கி வைக்க
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-poor answer - skipped for 30 min: gemini/gemini-3.6-flash
-ok gemini/gemini-3.5-flash (25s)
-attempt 1 gemini/gemini-3.5-flash: 2 problems
-  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 38 ('தமிழ்நாடு முழுவதும் வசிக்கும் 70 வயது மற்றும் அதற்கு மேற்பட்')
+writing [N]: எட்டப்பர்கள் எட்டப்பர்கள் தான்.. திமுகவே நினைச்சாலும் மாத்த 
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
   "error": {
     "code": 503,
     "message": "This model is currently experiencing high d
-ok gemini/gemini-3.5-flash (22s)
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+switching away from gemini/gemini-3.6-flash for 10 min
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
+ok gemini/gemini-3-flash-preview (10s)
+attempt 1 gemini/gemini-3-flash-preview: 1 problems
+  sentence 1 (one-line story) has 17 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok gemini/gemini-3.5-flash (5s)
-factcheck by gemini/gemini-3.5-flash: 1 problems
-  The year '2026' in the caption's bullet point ('டிசம்பர் 1, 2026') is not mentioned in the article.
-attempt 2 gemini/gemini-3.5-flash: 1 problems
-  fact-check: The year '2026' in the caption's bullet point ('டிசம்பர் 1, 2026') is not mentioned in the article.
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok gemini/gemini-3.5-flash (21s)
-attempt 3 gemini/gemini-3.5-flash: 2 problems
-  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 20 ('ஜோசப் விஜய் கடந்த 20-ஆம் தேதி திருச்சிக்கு வருவதாக இருந்த நி')
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok gemini/gemini-3.5-flash (21s)
-attempt 4 gemini/gemini-3.5-flash: 1 problems
-  hl1 is 42 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok gemini/gemini-3.5-flash (19s)
-attempt 5 gemini/gemini-3.5-flash: 1 problems
-  sentence 1 (one-line story) has 16 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok gemini/gemini-3.5-flash (30s)
-attempt 6 gemini/gemini-3.5-flash: 2 problems
-  hl1 is 42 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 20 ('ஜோசப் விஜய் கடந்த 20-ஆம் தேதி திருச்சிக்கு வருவதாக இருந்த நி')
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok gemini/gemini-3.5-flash (25s)
-attempt 7 gemini/gemini-3.5-flash: 1 problems
-  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok gemini/gemini-3.5-flash (15s)
-attempt 8 gemini/gemini-3.5-flash: 1 problems
-  hl1 is 42 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok gemini/gemini-3.5-flash (24s)
-attempt 9 gemini/gemini-3.5-flash: 2 problems
-  sentence 1 (one-line story) has 16 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 20 ('ஜோசப் விஜய் கடந்த 20-ஆம் தேதி திருச்சிக்கு வருவதாக இருந்த நி')
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok gemini/gemini-3.5-flash (18s)
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail gemini/gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-poor answer - skipped for 30 min: gemini/gemini-3.5-flash
 fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
 poor answer - skipped for 30 min: gemini/gemini-3-flash-preview
-ok groq/openai/gpt-oss-120b (4s)
-factcheck by groq/openai/gpt-oss-120b: 3 problems
-  Caption adds month ‘நவம்பர்’ for the earlier planned visit, which is not mentioned in the article
-  Caption adds year ‘2026’ to the launch date, which is not specified in the article
-  Reel script omits the article’s note that the CM’s visit is significant because of the upcoming Tiruchirappalli East constituency by‑election
-attempt 10 gemini/gemini-3.5-flash: 3 problems
-  fact-check: Caption adds month ‘நவம்பர்’ for the earlier planned visit, which is not mentioned in the article
-  fact-check: Caption adds year ‘2026’ to the launch date, which is not specified in the article
-  fact-check: Reel script omits the article’s note that the CM’s visit is significant because of the upcoming Tiruchirappalli East constituency by‑election
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_gener
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
+free models unavailable: no free model answered: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` i
 ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 20 ('ஜோசப் விஜய் கடந்த 20-ஆம் தேதி திருச்சிக்கு வருவதாக இருந்த நி')
+claude rewrite 1 anthropic/claude-haiku-5-5: 3 problems
+  reel_script has 79 words; need 100-160 (the key facts once each, in at most 90 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  reel_script sentence 1 (heard in the first 3 seconds) must name the place 'திருச்சி' and the news itself, e.g. 'திருச்சி-இல் ... 3 பேர் கைது.' - viewers decide in 3 seconds whether the news is about their area
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 15 ('பாஜகவுக்கு 10 முதல் 15 சதவீதம் வாக்கு வங்கியும், திமுகவிடம் '); 25 ('பாஜகவுக்கு 10 முதல் 15 சதவீதம் வாக்கு வங்கியும், திமுகவிடம் '); 40 ('பாஜகவுக்கு 10 முதல் 15 சதவீதம் வாக்கு வங்கியும், திமுகவிடம் ')
 ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
-  hl1 is 44 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 20 ('ஜோசப் விஜய் கடந்த 20-ஆம் தேதி திருச்சிக்கு வருவதாக இருந்த நி')
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok groq/openai/gpt-oss-120b (5s)
-proofread rejected (4 problems)
-  reel_script has numbers without their meaning (1); write what each number is: '15 வயது', '30 பாட்டில்கள்', 'அக்டோபர் 26ஆம் தேதி'
-  caption must contain the exact follow line
-  caption has no "📰 முழு விவரம்:" block - put the whole story (every fact) in the caption
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 20 ('ஜோசப் விஜய் கடந்த 20-ஆம் தேதி திருச்சிக்கு வருவதாக இருந்த நி')
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_gener
+ok groq/qwen/qwen3.8-27b (0s)
+factcheck by groq/qwen/qwen3.8-27b: 2 problems
+  The reel_script is missing the important fact mentioned in the article that the DMK is facing legal issues and its leaders abroad are facing intensified Enforcement Directorate (ED) investigations, which Vaiko cited as a reason for their shift in stance.
+  The reel_script omits the specific detail that Vaiko mentioned the minority community's vote bank (approx 40% combined) is shifting towards Vijay (AIADMK), which is a key part of his argument in the article.
+claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
+  fact-check: The reel_script is missing the important fact mentioned in the article that the DMK is facing legal issues and its leaders abroad are facing intensified Enforcement Directorate (ED) investigations, which Vaiko cited as a reason for their shift in stance.
+  fact-check: The reel_script omits the specific detail that Vaiko mentioned the minority community's vote bank (approx 40% combined) is shifting towards Vijay (AIADMK), which is a key part of his argument in the article.
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
+  sentence 1 (one-line story) has 15 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 10 ('ஆனால் பொருளதாரத்தில் பின் தங்கிய வகுப்பினருக்கு 10 சதவீதம் இ'); 10 ('பாஜகவுக்கு 10 முதல் 15 சதவீதம் வாக்கு வங்கியும், திமுகவிடம் '); 15 ('பாஜகவுக்கு 10 முதல் 15 சதவீதம் வாக்கு வங்கியும், திமுகவிடம் '); 25 ('பாஜகவுக்கு 10 முதல் 15 சதவீதம் வாக்கு வங்கியும், திமுகவிடம் '); 40 ('பாஜகவுக்கு 10 முதல் 15 சதவீதம் வாக்கு வங்கியும், திமுகவிடம் ')
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok groq/qwen/qwen3.8-27b (3s)
+proofread rejected (2 problems)
+  reel_script has 81 words; need 100-160 (the key facts once each, in at most 90 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 10 ('பாஜகவுக்கு 10 முதல் 15 சதவீதம் வாக்கு வங்கியும், திமுகவிடம் '); 15 ('பாஜகவுக்கு 10 முதல் 15 சதவீதம் வாக்கு வங்கியும், திமுகவிடம் '); 25 ('பாஜகவுக்கு 10 முதல் 15 சதவீதம் வாக்கு வங்கியும், திமுகவிடம் '); 40 ('பாஜகவுக்கு 10 முதல் 15 சதவீதம் வாக்கு வங்கியும், திமுகவிடம் ')
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok groq/openai/gpt-oss-120b (5s)
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
+switching away from groq/qwen/qwen3.8-27b for 10 min
+ok groq/openai/gpt-oss-120b (2s)
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-real photo skipped (photo uploaded 2026-11-19 (older than the news)): https://media.dinamani.com/dinamani/2026-11-19/5s0viq6l/%E0%AE%AE%E0%AF%81%E0%AE%A4%E0%AE%
-real photo skipped (photo uploaded 2026-11-19 (older than the news)): https://media.dinamani.com/dinamani/2026-11-19/5s0viq6l/முதல்வர்-விஜய்.?w=1200&h=675&auto=
-real photo not this news (The photograph shows a different politician rather than CM Vijay or the describe): https://media.dinamani.com/dinamani/2026-11-30/le9k0vdi/mano-thangaraj-smile-tni
-image match: False The image is AI-generated, featuring garbled text on the building ('HEGPILL HSITALL', 'ELDERL HEALTOWERIMENT') rather th
+real photo: vision check unavailable: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:ge
+real photo: vision check out of free quota
 image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
 Cloudflare R2 refused (R2 daily safety limit reached for trichy360 (299 MB, 34 files today) - R2 is skipped until tomorrow (free tier protected)) - trying Cloudinary
 image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
 Cloudflare R2 refused (R2 daily safety limit reached for trichy360 (299 MB, 34 files today) - R2 is skipped until tomorrow (free tier protected)) - trying Cloudinary
-images made: 2 for 'CM Vijay to launch elderly health insura'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261130-1444","first":"RN-233"}
+images made: 2 for 'MDMK leader Durai Vaiko slams DMK over D'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261130-1634","first":"RN-234"}
 posting job started at once
 earlier stories still waiting for images: []
 instagram check: 50 recent posts read from the page
 pick round: only the picked links are written (research_free/pick.py)
-manual link added: https://www.dinamani.com/tamilnadu/2026/Nov/30/vijay-to-roll-out-cms-elderly-health-insurance-scheme-on-dec-1
+manual link added: https://tamil.oneindia.com/news/trichirappalli/ettappan-will-always-remain-ettappan-even-the-dmk-cannot-change-that-says-durai-vaiko-849617.html
 candidate filter: collected=1
 to write: 1 Trichy district candidates (max 1 stories)
 round: top 1 of 1 candidates
 candidates waiting: 1 Trichy; time left 79 min
-try (N) manual=True: https://www.dinamani.com/tamilnadu/2026/Nov/30/vijay-to-roll
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})
+try (N) manual=True: https://tamil.oneindia.com/news/trichirappalli/ettappan-will
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})
 posting job started at once
-candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 69 min
+candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 75 min
 filed: 1 Trichy district stories (target 1), reels only
 queue: 0 news waiting to be written
 All News sheet: {"ok":true,"added":1,"updated":0} 
