@@ -87,6 +87,8 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-01 | `699f644` | Auto-render experimental Trichy previews on input updates |
+| 2026-11-30 | `e7667f0` | stories shared / Instagram pause |
 | 2026-12-01 | `a1dd1e0` | Update preview workflow input guidance for free Tamil TTS |
 | 2026-12-01 | `8b7afc7` | Document free Tamil narration option |
 | 2026-12-01 | `ec15a62` | Document free Tamil TTS fallback |
@@ -115,6 +117,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-11-30 | `9d6e564` | stories shared / Instagram pause |
 | 2026-11-30 | `a527606` | stories shared / Instagram pause |
 | 2026-11-30 | `0c813aa` | stories shared / Instagram pause |
-| 2026-11-30 | `fddbcd5` | stories shared / Instagram pause |
-| 2026-11-30 | `1018603` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
