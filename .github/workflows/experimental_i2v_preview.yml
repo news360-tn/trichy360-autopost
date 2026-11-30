@@ -37,9 +37,14 @@ jobs:
         run: python -m pip install -r experimental_i2v/requirements.txt
       - name: Run tests
         run: python -m unittest discover -s experimental_i2v/tests -v
-      - name: Render preview
+      - name: Render preview when story inputs are present
+        if: hashFiles('experimental_i2v/input/story.json') != ''
         run: python experimental_i2v/build_preview.py
+      - name: Explain skipped render when inputs are absent
+        if: hashFiles('experimental_i2v/input/story.json') == ''
+        run: echo "Tests passed. Add story.json, 3-5 scene images and Valluvar voice audio under experimental_i2v/input/ to render a preview."
       - name: Upload preview artifact
+        if: hashFiles('experimental_i2v/output/trichy360_preview.mp4') != ''
         uses: actions/upload-artifact@v4
         with:
           name: trichy360-experimental-preview
