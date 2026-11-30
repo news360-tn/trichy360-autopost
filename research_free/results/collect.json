@@ -3,18 +3,18 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://tamil.abplive.com/news/trichy/landslides-continue-in-pachaimalai-hill-dwelling-communities-live-in-fear-for-their-lives-a-dire-situation-where-travel-is-impossible-even-at-night-tnn-280866",
-  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/utilization-charges-at-airports-go-up-by-25/4390243",
+  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/damage-to-temple-inscriptions-police-station-siege/4390417",
+  "manual link added: https://tamil.abplive.com/news/trichy/woman-assistant-and-her-husband-sentenced-to-3-years-in-prison-for-accepting-a-bribe-of-rs-10-000-trichy-special-court-delivers-a-stern-verdict-tnn-280865/amp",
   "candidate filter: collected=2",
   "to write: 2 Trichy district candidates (max 2 stories)",
   "round: top 2 of 2 candidates",
   "candidates waiting: 2 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/utilization-c",
-  "try (N) manual=True: https://tamil.abplive.com/news/trichy/landslides-continue-in",
+  "try (N) manual=True: https://tamil.abplive.com/news/trichy/woman-assistant-and-he",
+  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/damage-to-tem",
   "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
   "posting job started at once",
   "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
-  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 74 min",
+  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 77 min",
   "filed: 2 Trichy district stories (target 2), reels only",
   "queue: 0 news waiting to be written",
   "All News sheet: {\"ok\":true,\"added\":2,\"updated\":0}"
@@ -22,55 +22,47 @@
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
-  "ok gemini/gemini-3-flash-preview (10s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3-flash-preview (9s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3-flash-preview (11s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
-  "switching away from gemini/gemini-3.6-flash for 10 min",
-  "ok gemini/gemini-3-flash-preview (11s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3-flash-preview (13s)",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing ",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing ",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing ",
+  "switching away from gemini/gemini-3-flash-preview for 10 min",
+  "ok groq/openai/gpt-oss-120b (7s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3-flash-preview (9s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
-  "ok groq/openai/gpt-oss-120b (4s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "ok gemini/gemini-3-flash-preview (16s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok groq/openai/gpt-oss-120b (3s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "switching away from groq/openai/gpt-oss-120b for 10 min",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
+  "dead for this round: gemini/gemini-3-flash-preview",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok anthropic/claude-haiku-5-5",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok groq/qwen/qwen3.8-27b (0s)",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok groq/openai/gpt-oss-120b (3s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "switching away from groq/openai/gpt-oss-120b for 10 min",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "switching away from groq/openai/gpt-oss-120b for 10 min",
+  "ok groq/qwen/qwen3.8-27b (3s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
   "ok groq/qwen/qwen3.8-27b (4s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
@@ -78,121 +70,123 @@
   "ok groq/qwen/qwen3.8-27b (0s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok groq/qwen/qwen3.8-27b (2s)"
+  "ok groq/qwen/qwen3.8-27b (1s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok anthropic/claude-haiku-5-5"
  ],
  "stories": [
   {
-   "tamil_headline": "பச்சைமலையில் தொடரும் மண் சரிவு: 100-க்கும் மேற்பட்ட கிராம மக்கள் அச்சம்",
-   "english_headline": "Frequent landslides in Pachaimalai near Thuraiyur; 100+ villages affected by damaged forest roads",
-   "category": "Roads & Transport",
-   "location": "Pachaimalai near Thuraiyur, Trichy district",
-   "importance": "High",
+   "tamil_headline": "லால்குடி அருகே கோவில் கல்வெட்டுகள் சேதம்: போலீஸ் ஸ்டேஷன் முற்றுகை",
+   "english_headline": "Lalgudi temple iron door and inscriptions damaged; villagers besiege police station demanding arrest",
+   "category": "Crime & Safety",
+   "location": "L. Abishegapuram near Lalgudi, Trichy district",
+   "importance": "Medium",
    "scope": "local",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "சாலைப் பாதிப்பு",
-    "loc": "பச்சைமலை, துறையூர்",
-    "hl1": "பச்சைமலையில் தொடரும் மண் சரிவு",
-    "hl2": "100 கிராம மக்கள் அச்சம்",
+    "cat": "கோவில் சேதம்",
+    "loc": "லால்குடி",
+    "hl1": "லால்குடியில் கோவில் கல்வெட்டுகள் சேதம்",
+    "hl2": "போலீஸ் ஸ்டேஷன் முற்றுகை",
     "slides": [
      {
-      "title": "வனச்சாலை பாதிப்பு",
+      "title": "என்ன நடந்தது?",
       "lines": [
-       "துறையூர் அருகே <b>பச்சைமலையில்</b> தொடர் மண் சரிவு",
-       "பாறைகள் உருண்டு விழுவதால் மக்கள் அச்சம்",
-       "<b>100-க்கும்</b> மேற்பட்ட கிராமங்கள் பாதிப்பு"
+       "எல்.அபிஷேகபுரம் மகா கணபதி கோவில் இரும்பு கதவு உடைப்பு",
+       "மர்ம நபர்கள் பழமையான கல்வெட்டுகளை சேதப்படுத்தினர்",
+       "மூன்று நாட்களுக்கு முன் நள்ளிரவில் நடந்தது"
       ]
      },
      {
-      "title": "ஆபத்தான பயணம்",
+      "title": "மக்கள் போராட்டம்",
       "lines": [
-       "<b>7 கி.மீ</b> தூர வனச்சாலை குண்டும் குழியுமாக உள்ளது",
-       "பாதுகாப்புத் தடுப்புச்சுவர்கள் இல்லை",
-       "வாகனங்கள் ஒதுங்கிச் செல்ல இடமில்லை"
+       "புகார் செய்தும் நடவடிக்கை இல்லை என கிராம மக்கள்",
+       "லால்குடி போலீஸ் ஸ்டேஷனை கிராம மக்கள் முற்றுகையிட்டனர்",
+       "குற்றவாளிகளை கைது செய்ய வலியுறுத்தினர்"
       ]
      },
      {
-      "title": "மக்கள் கோரிக்கை",
+      "title": "போலீசார் உறுதி",
       "lines": [
-       "இரவு நேர மருத்துவப் பயணங்கள் கடும் சிக்கல்",
-       "அத்தியாவசியப் பொருட்கள் வாங்க முடியாமல் தவிப்பு",
-       "சாலையைச் சீரமைக்க அரசுக்குக் கோரிக்கை"
+       "சேதப்படுத்தியவர்கள் மீது உரிய நடவடிக்கை எடுக்கப்படும் என",
+       "உறுதி அளித்த பின் கிராம மக்கள் கலைந்து சென்றனர்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "துறையூர் அருகே பச்சைமலையில் தொடர் மண் சரிவால் 100 கிராம மக்கள் அச்சமடைந்துள்ளனர். பச்சைமலையில் உள்ள 100-க்கும் மேற்பட்ட கிராமங்களை இணைக்கும் வனச்சாலை மிகவும் மோசமான நிலையில் உள்ளது. துறையூர் அண்ணா பேருந்து நிலையத்தில் இருந்து மணலோடை வரை உள்ள 22.5 கிலோமீட்டர் சாலையில் பாதிப்பு ஏற்பட்டுள்ளது. குறிப்பாகப் பெருமாள் மலை அடிவாரத்தில் இருந்து 7 கிலோமீட்டர் தூர வனச்சாலை குண்டும் குழியுமாகக் காணப்படுகிறது. மழையினால் சாலையோரங்களில் மண் சரிந்து விழுவதுடன், பாறைகளும் உருண்டு விழுகின்றன. சாலையின் அகலம் குறைந்து வருவதால், எதிரே வரும் வாகனங்களுக்கு வழிவிட முடியாத ஆபத்தான நிலை உள்ளது. சாலையோரங்களில் பாதுகாப்புத் தடுப்புகள் மற்றும் பக்கவாட்டுத் தடுப்புச்சுவர்கள் இல்லாதது விபத்து அபாயத்தை அதிகரித்துள்ளது. இதனால் அத்தியாவசியத் தேவைகளுக்கும், நள்ளிரவு நேர மருத்துவ அவசரங்களுக்கும் மக்கள் செல்ல முடியாமல் தவிக்கின்றனர். தமிழக அரசு உடனடியாக இந்த வனச்சாலையைச் சீரமைத்துத் தடுப்புச்சுவர் அமைக்க வேண்டும் என மக்கள் கோரிக்கை விடுத்துள்ளனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 துறையூர் பச்சைமலையில் தொடர் மண் சரிவு - 100 கிராம மக்கள் அவதி\n\n📰 முழு விவரம்:\nதிருச்சி மாவட்டம் துறையூர் அருகே உள்ள பச்சைமலையில் 100-க்கும் மேற்பட்ட கிராமங்கள் உள்ளன. இந்த கிராமங்களை இணைக்கும் வனச்சாலை பல இடங்களில் மண் சரிவு மற்றும் பாறைகள் உருண்டு விழுவதால் ஆபத்தான நிலையில் உள்ளது. துறையூரில் உள்ள அண்ணா பேருந்து நிலையத்தில் இருந்து மணலோடை வரையிலான 22.5 கி.மீ சாலையில், குறிப்பாகப் பெருமாள் மலை அடிவாரத்தில் இருந்து 7 கி.மீ தூர வனச்சாலை குண்டும் குழியுமாக உள்ளது. சாலையோரங்களில் பாதுகாப்புத் தடுப்புகள் இல்லாததால் வாகன ஓட்டிகள் உயிரைப் பணயம் வைத்துப் பயணிக்கின்றனர். இதனால் இரவு நேரங்களில் மருத்துவ அவசரங்களுக்குக் கூட வெளியே செல்ல முடியாமல் மலைவாழ் மக்கள் தவிக்கின்றனர். சாலையைச் சீரமைத்துத் தடுப்புச்சுவர் அமைக்க அரசு நடவடிக்கை எடுக்க வேண்டும் என மக்கள் கோரிக்கை விடுத்துள்ளனர்.\n\n📍 இடம்: பச்சைமலை, துறையூர், திருச்சி மாவட்டம்\n🗓️ நாள்: 30 நவம்பர் 2026\nℹ️ மக்கள் கவனத்திற்கு: மண் சரிவு அபாயம் உள்ளதால் மலைப்பாதையில் வாகனங்களை மிகவும் கவனமாக ஓட்டுங்கள்.\n\nமலைவாழ் மக்களின் கோரிக்கை அரசுக்குச் சென்றடைய பகிருங்கள்.\n\nPachaimalai landslide road damage Thuraiyur | Trichy news\n📍 Pachaimalai, Thuraiyur, Trichy | 30 Nov 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Thuraiyur #Pachaimalai #திருச்சி",
-   "prompts": "A sudden landslide of soil and rocks pours onto a narrow forest road, further reducing its width as drivers struggle to keep their vehicles on the remaining strip. The scene is set on the winding vanachalai road in the Pachaimalai hills near Thuraiyur, flanked by dense trees and steep slopes typical of the region. From behind, a few drivers in simple shirts and caps grip handlebars or steering wheels, eyes fixed ahead. A two‑wheel scooter, a small car and a medium‑size truck are staggered on the road, each inching forward while avoiding the debris. Light rain falls under a grey sky, wetting the road surface, and daylight provides clear visibility. The shot is taken at eye level with a 35 mm lens, wide enough to show the road curve, the falling debris and the vehicles attempting to pass. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close‑up view captures a deep pothole on the same forest road, its sides crumbling and exposing raw earth. Jagged rocks and loose soil spill out of the pit, creating a hazardous obstacle. The surrounding road surface is slick with rain, and a thin film of water reflects the overcast sky. In the background, blurred silhouettes of two‑wheelers and a truck can be seen, their drivers’ backs turned as they navigate around the hole. No people are facing the camera; only the hazardous object dominates the frame. The image is shot slightly above ground level with a 35 mm lens, focusing on the pit and its immediate surroundings to highlight the dangerous condition of the road. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://tamil.abplive.com/news/trichy/landslides-continue-in-pachaimalai-hill-dwelling-communities-live-in-fear-for-their-lives-a-dire-situation-where-travel-is-impossible-even-at-night-tnn-280866",
-   "published": "2026-11-30T17:57:39+05:30",
-   "verification": "DRAFT (gemini/gemini-3-flash-preview) - fact-check: no problems found",
-   "note": "free-model draft gemini/gemini-3-flash-preview, 2 attempt(s), 0 validator problem(s)",
+   "reel_script": "லால்குடி அருகே எல்.அபிஷேகபுரத்தில் உள்ள நூற்றாண்டுகள் பழமையான மகா கணபதி கோவிலின் கல்வெட்டுகள் சேதப்படுத்தப்பட்டிருப்பது பெரும் அதிர்ச்சியை ஏற்படுத்தியுள்ளது. மூன்று நாட்களுக்கு முன் நள்ளிரவில் மர்ம நபர்கள் கோவிலின் இரும்பு கதவை உடைத்து உள்ளே நுழைந்துள்ளனர். இதையடுத்து, அவர்கள் கோவிலுக்குள் இருந்த பழமையான கல்வெட்டுகளை சேதப்படுத்தியுள்ளனர். இது குறித்து புகார் அளித்தும் எந்த நடவடிக்கையும் எடுக்கப்படவில்லை என்பதால், கிராம மக்கள் லால்குடி போலீஸ் ஸ்டேஷனை முற்றுகையிட்டு போராட்டத்தில் ஈடுபட்டனர். குற்றவாளிகளை கைது செய்ய வலியுறுத்தினர். சேதப்படுத்தியவர்கள் மீது உரிய நடவடிக்கை எடுக்கப்படும் என்று போலீசார் உறுதி அளித்த பின்னர், கிராம மக்கள் கலைந்து சென்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 லால்குடி அருகே கோவில் கல்வெட்டுகள் சேதம்: போலீஸ் ஸ்டேஷன் முற்றுகை\n\n📰 முழு விவரம்:\nலால்குடி அருகே எல்.அபிஷேகபுரத்தில் உள்ள நூற்றாண்டுகள் பழமையான மகா கணபதி கோவிலின் இரும்பு கதவை உடைத்த மர்ம நபர்கள், உள்ளே இருந்த பழமையான கல்வெட்டுகளை சேதப்படுத்தினர். மூன்று நாட்களுக்கு முன் நள்ளிரவில் இது நடந்தது.\nபுகார் அளித்தும் நடவடிக்கை எடுக்கப்படாததால் கிராம மக்கள் லால்குடி போலீஸ் ஸ்டேஷனை முற்றுகையிட்டு போராட்டத்தில் ஈடுபட்டனர். குற்றவாளிகளை கைது செய்ய வலியுறுத்தினர்.\nசேதப்படுத்தியவர்கள் மீது உரிய நடவடிக்கை எடுக்கப்படும் என்று போலீசார் உறுதி அளித்த பின் கிராம மக்கள் கலைந்து சென்றனர்.\n\n📍 இடம்: எல்.அபிஷேகபுரம், லால்குடி அருகே, திருச்சி மாவட்டம்\n🗓️ நாள்: மூன்று நாட்களுக்கு முன், நள்ளிரவு\n👮 நடவடிக்கை: குற்றவாளிகள் மீது உரிய நடவடிக்கை எடுக்கப்படும் என போலீசார் உறுதி\n\nLalgudi temple inscriptions damaged, villagers protest | Trichy news\n📍 லால்குடி, திருச்சி மாவட்டம் | 30 நவம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Lalgudi #TrichyNews #திருச்சி",
+   "prompts": "A large crowd of villagers stands in front of the Lalgudi police station gate, facing the building in a state of protest. The location is the police station near L. Abishegapuram in Trichy district, a standard government building with a concrete facade and a metal gate. The villagers, a mix of men and women, are seen from behind and at a distance, wearing casual local clothing such as shirts, trousers, and sarees. They are standing still, facing the police officers who are positioned near the gate. No specific vehicles are visible in the immediate foreground. The scene is set during daylight hours with clear visibility. The camera is positioned at eye level, using a 35 mm lens to capture the width of the crowd and the police station entrance, emphasizing the confrontation between the villagers and the law enforcement officers. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up view of the metal gate of the Lalgudi police station, which is the focal point of the villagers' protest. The gate is made of vertical iron bars, typical of government buildings in the region. Behind the gate, the uniformed khaki-clad police officers are visible, standing guard. The focus is on the barrier between the protesters and the police, symbolizing the demand for action. The concrete wall of the police station forms the background. The lighting is natural daylight, casting soft shadows on the metal bars. The camera is slightly high, looking down at the gate and the officers behind it, with a 35 mm lens to keep the details of the gate and the uniforms sharp while blurring the background slightly. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamalar.com/news/tamil-nadu-news/damage-to-temple-inscriptions-police-station-siege/4390417",
+   "published": "2026-11-30T19:14:22+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b) - fact-check: no problems found",
+   "note": "free-model draft anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b, 11 attempt(s), 0 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796044641/trichy360/o0ay5c7xsa0kqxgeimzr.jpg",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796044692/trichy360/cilhms7icmj2ujroyzhv.jpg"
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796051590/trichy360/rauqdlabpjrbtejs9u7v.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796051593/trichy360/cptzihbadtushsqzqlbq.jpg"
    ]
   },
   {
-   "tamil_headline": "திருச்சி உட்பட 13 விமான நிலையங்களில் கட்டணம் 25% உயர வாய்ப்பு",
-   "english_headline": "Airport user fee may rise up to 25% at 13 major airports including Trichy",
-   "category": "Roads & Transport",
-   "location": "Trichy International Airport, Trichy district",
+   "tamil_headline": "திருச்சியில் லஞ்சம் வாங்கிய ஆர்டிஓ உதவியாளருக்கு 3 ஆண்டு சிறை",
+   "english_headline": "Trichy RTO assistant and husband get 3 years jail for taking Rs 10,000 bribe",
+   "category": "Crime & Safety",
+   "location": "Trichy city, Trichy district",
    "importance": "Medium",
-   "scope": "",
+   "scope": "district",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "விமான நிலையம்",
-    "loc": "திருச்சி விமான நிலையம்",
-    "hl1": "திருச்சி விமானக் கட்டணம் உயர்கிறது",
-    "hl2": "25 சதவீதம் வரை உயர வாய்ப்பு",
+    "cat": "லஞ்சம் தீர்ப்பு",
+    "loc": "திருச்சி",
+    "hl1": "திருச்சியில் லஞ்சம்: 3 ஆண்டு சிறை",
+    "hl2": "ரூ.10 ஆயிரம் லஞ்சம் வழக்கு",
     "slides": [
      {
-      "title": "என்ன கட்டணம்?",
+      "title": "என்ன நடந்தது?",
       "lines": [
-       "யு.டி.எப். பயன்பாட்டு கட்டணம்",
-       "டிக்கெட் கட்டணத்துடன் சேர்த்து வசூலிக்கப்படுகிறது",
-       "13 முக்கிய விமான நிலையங்களில் உயர வாய்ப்பு"
+       "ஆர்.டி.ஓ. அலுவலக பெண் உதவியாளர் மற்றும் கணவருக்கு <b>3",
+       "ரூ.10 ஆயிரம் லஞ்சம் கேட்டுப் பெற்றதாக வழக்கு",
+       "இருவருக்கும் தலா <b>ரூ.10 ஆயிரம்</b> அபராதம்"
       ]
      },
      {
-      "title": "ஏன் உயர்வு?",
+      "title": "புகார் பின்னணி",
       "lines": [
-       "முனைய விரிவாக்கம், ஓடுபாதை பராமரிப்புக்காக",
-       "நவீன பாதுகாப்பு வசதிகளுக்காக",
-       "சென்னை, திருச்சியில் பெரும் முதலீடு செய்யப்பட்டுள்ளது"
+       "முன்னாள் கவுன்சிலர் வனிதா, சாலை ஆக்கிரமிப்பு குறித்து",
+       "புகார் மீது நடவடிக்கை எடுக்க லஞ்சம் கேட்கப்பட்டது",
+       "லஞ்ச ஒழிப்புத்துறையில் புகார் அளிக்கப்பட்டது"
       ]
      },
      {
-      "title": "எப்போது மாற்றம்?",
+      "title": "கைது மற்றும்",
       "lines": [
-       "தற்போதைய கட்டண ஒப்பந்தம் <b>மார்ச் 31</b> அடுத்த ஆண்டு முடிகிறது",
-       "புதிய கட்டண விகிதங்களை நிர்ணயிக்கும் பணி தொடக்கம்",
-       "அதிகபட்சமாக <b>25 சதவீதம்</b> வரை உயர வாய்ப்பு"
+       "லஞ்சம் பெற்றபோது இருவரும் கையும் களவுமாக கைது",
+       "திருச்சி ஊழல் தடுப்பு வழக்குகள் சிறப்பு நீதிமன்றம் தீர்ப்பு",
+       "நீதிபதி சண்முகப்பிரியா நேற்று முன்தினம் தீர்ப்பு வழங்கினார்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சி விமான நிலையம் உட்பட 13 முக்கிய விமான நிலையங்களில் பயணிகளிடம் வசூலிக்கப்படும் யு.டி.எப். பயன்பாட்டு கட்டணம் 25 சதவீதம் வரை உயர வாய்ப்புள்ளது. இந்தக் கட்டணம் டிக்கெட் கட்டணத்துடன் சேர்த்து வசூலிக்கப்படுகிறது. முனைய விரிவாக்கம், ஓடுபாதை பராமரிப்பு மற்றும் நவீன பாதுகாப்பு வசதிகளுக்காக இந்த நிதி பயன்படுத்தப்படுகிறது. விமான நிலைய பொருளாதார ஒழுங்குமுறை ஆணையத்தின் வழிகாட்டுதலின்படி இந்தக் கட்டணம் வசூலிக்கப்படுகிறது. தற்போதைய கட்டண ஒப்பந்தம் அடுத்த ஆண்டு மார்ச் 31ஆம் தேதியுடன் முடிவடைகிறது. இதையடுத்து, புதிய கட்டண விகிதங்களை நிர்ணயிக்கும் பணிகள் தொடங்கியுள்ளன. சென்னை, திருச்சி சர்வதேச விமான நிலையங்களில் பெருமளவு முதலீடுகள் செய்யப்பட்டுள்ளதால் கட்டணம் உயர்த்தப்படலாம் எனக் கூறப்படுகிறது. ஏற்கனவே விமான டிக்கெட் கட்டணம் உயர்ந்துள்ள நிலையில், வெளிநாடு செல்லும் தொழிலாளர்கள், மாணவர்கள் மற்றும் குடும்பத்துடன் பயணிப்போருக்கு இது சுமையாக இருக்கும். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "✈️ திருச்சி உட்பட 13 விமான நிலையங்களில் கட்டணம் 25% வரை உயர வாய்ப்பு\n\n📰 முழு விவரம்:\nசென்னை, திருச்சி உட்பட 13 முக்கிய விமான நிலையங்களில் பயணிகளிடம் வசூலிக்கப்படும் யு.டி.எப். பயன்பாட்டு கட்டணம் 25 சதவீதம் வரை உயர வாய்ப்புள்ளதாகத் தகவல் வெளியாகியுள்ளது.\nமுனைய விரிவாக்கம், ஓடுபாதை பராமரிப்பு, நவீன பாதுகாப்பு வசதிகளுக்காக இந்தக் கட்டணம் டிக்கெட் கட்டணத்துடன் சேர்த்து வசூலிக்கப்படுகிறது.\nதற்போதைய கட்டண ஒப்பந்தம் அடுத்த ஆண்டு மார்ச் 31ஆம் தேதியுடன் முடிகிறது; புதிய கட்டண விகிதங்களை நிர்ணயிக்கும் பணிகள் தொடங்கியுள்ளன.\nசென்னை, திருச்சி சர்வதேச விமான நிலையங்களில் பெருமளவு முதலீடு செய்யப்பட்டுள்ளதால் கட்டணம் உயர்த்தப்படலாம் எனக் கூறப்படுகிறது.\nவெளிநாடு செல்லும் தொழிலாளர்கள், மாணவர்கள், குடும்பத்துடன் பயணிப்போருக்கு இது சுமையாக இருக்கும்.\n\nTrichy airport user fee may rise 25% | Trichy news\n📍 திருச்சி விமான நிலையம், திருச்சி மாவட்டம் | 30 நவம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Airport",
-   "prompts": "A wide shot of the Trichy International Airport terminal exterior during the day. The main subject is the modern airport building with its distinct architecture, standing prominently against the sky. The place is the Trichy International Airport in Trichy district, featuring the terminal structure and the apron area. People are seen from a distance, walking towards the entrance; they are travelers in casual clothes, some carrying bags, moving in a steady flow. No specific vehicles are in the immediate foreground, but the tarmac of the apron is visible. The time is daylight with clear weather, casting soft shadows on the building facade. The camera is positioned at eye level, 35 mm lens, wide enough to capture the scale of the terminal and the open space in front, emphasizing the location as a major transport hub. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail shot of an airline ticket or a boarding pass held in a hand, or lying on a counter, symbolizing the fee hike. The object is the primary focus, representing the cost increase mentioned in the news. The background is blurred, showing the interior of the airport terminal with check-in counters and digital screens (unreadable). People are not clearly visible, only the hand holding the ticket or the counter surface. The lighting is bright, typical of an indoor airport environment. The camera is close-up, 50 mm lens, focusing sharply on the paper document to highlight the financial aspect of the travel. This scene visually represents the 'user fee' mentioned in the headline without showing any readable text or specific numbers. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamalar.com/news/tamil-nadu-news/utilization-charges-at-airports-go-up-by-25/4390243",
-   "published": "2026-11-30T18:12:28+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b) - fact-check: no problems found",
-   "note": "free-model draft anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b, 12 attempt(s), 0 validator problem(s)",
+   "reel_script": "திருச்சியில் லஞ்சம் வாங்கிய வருவாய் கோட்டாட்சியர் அலுவலக பெண் உதவியாளருக்கும் அவரது கணவருக்கும் 3 ஆண்டு சிறை. திருச்சி ஊழல் தடுப்பு வழக்குகள் சிறப்பு நீதிமன்றம் இந்தத் தீர்ப்பை வழங்கியது. இருவருக்கும் தலா ரூ.10 ஆயிரம் அபராதமும் விதிக்கப்பட்டது. உறையூர் 57-வது வார்டின் முன்னாள் அ தி மு க கவுன்சிலர் வனிதா, 2009-ம் ஆண்டு வருவாய் கோட்டாட்சியர் அலுவலகத்தில் புகார் அளித்தார். அண்ணாமலைநகர் தாஜ்மகால் சாலையில் மாநகராட்சிச் சாலை சட்டவிரோதமாக ஆக்கிரமிக்கப்பட்டதாக அவர் குறிப்பிட்டிருந்தார். புகார் மீது நடவடிக்கை எடுக்க ரோசிலின் மாலினியும் அவரது கணவர் கிருஷ்ணமூர்த்தியும் ரூ.10 ஆயிரம் லஞ்சம் கேட்டனர். லஞ்சம் கொடுக்க விரும்பாத வனிதா, லஞ்ச ஒழிப்புத்துறையில் புகார் அளித்தார். ரூ.10 ஆயிரம் லஞ்சம் பெற்றபோது இருவரும் கையும் களவுமாகக் கைது செய்யப்பட்டனர். பல ஆண்டுகள் நடைபெற்ற வழக்கில் நீதிபதி சண்முகப்பிரியா நேற்று முன்தினம் தீர்ப்பு வழங்கினார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 திருச்சியில் லஞ்சம் வாங்கிய ஆர்டிஓ பெண் உதவியாளருக்கு 3 ஆண்டு சிறை\n\n📰 முழு விவரம்:\nதிருச்சி ஆர்.டி.ஓ. அலுவலக பெண் உதவியாளர் ரோசிலின் மாலினி மற்றும் அவரது கணவர் கிருஷ்ணமூர்த்திக்கு தலா 3 ஆண்டுகள் சிறைத் தண்டனை விதித்து திருச்சி ஊழல் தடுப்பு வழக்குகள் சிறப்பு நீதிமன்றம் தீர்ப்பளித்துள்ளது. இருவருக்கும் தலா ரூ.10 ஆயிரம் அபராதமும் விதிக்கப்பட்டது.\nஉறையூர் 57-வது வார்டின் முன்னாள் அ.தி.மு.க. கவுன்சிலர் வனிதா, அண்ணாமலைநகர் தாஜ்மகால் சாலை ஆக்கிரமிப்பு குறித்து 2009-ம் ஆண்டு ஆர்.டி.ஓ. அலுவலகத்தில் புகார் அளித்திருந்தார்.\nஅந்தப் புகார் மீது நடவடிக்கை எடுக்க ரூ.10 ஆயிரம் லஞ்சம் கேட்கப்பட்டதால், வனிதா லஞ்ச ஒழிப்புத்துறையில் புகார் அளித்தார்.\nலஞ்சம் பெற்றபோது ரோசிலின் மாலினியும் கிருஷ்ணமூர்த்தியும் கையும் களவுமாகக் கைது செய்யப்பட்டனர்.\nநேற்று முன்தினம் நீதிபதி (பொறுப்பு) சண்முகப்பிரியா தீர்ப்பு வழங்கினார்.\n\nTrichy RTO assistant bribe case, 3 years jail | Trichy news\n📍 திருச்சி, திருச்சி மாவட்டம் | 30 நவம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Trichy",
+   "prompts": "A special anti-corruption court in Tiruchirappalli city delivers its verdict as a woman office assistant and her husband stand before the bench, sentenced to three years in jail each. The setting is a government court hall in the city, with wooden benches, a raised judge's desk, ceiling fans and tubelights, and a few lawyers in black coats seen from behind. The couple is shown from behind or far away, the woman in a saree and the man in a shirt and trousers, with Tamil Nadu police in khaki standing nearby. Papers and case files lie on the table in front. Daylight enters through tall windows, and the mood is solemn and formal. Taken at eye level with a 35 mm lens, wide enough to show the full hall, the government building, and the people from a distance. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up on a stack of case files and a bundle of cash notes placed on a wooden table in a government court office, the Rs 10,000 bribe and the complaint paperwork forming the focus. A pile of Indian rupee notes in bundles sits beside a folder of official papers tied with string, with a khaki-uniformed police officer's sleeve visible at the edge of the frame. The table is wooden and worn, lit by soft daylight from a window. No readable text or labels are visible. The background is blurred to show a government office room with a ceiling fan above. Taken at a slightly high angle with a 35 mm lens, shallow depth of field, focused on the money and papers. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://tamil.abplive.com/news/trichy/woman-assistant-and-her-husband-sentenced-to-3-years-in-prison-for-accepting-a-bribe-of-rs-10-000-trichy-special-court-delivers-a-stern-verdict-tnn-280865/amp",
+   "published": "2026-11-30T17:49:22+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796044705/trichy360/y97reluvfypxoyfzgisj.jpg",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796044724/trichy360/eq1wkqewuvquzhergrzg.jpg"
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796051604/trichy360/st6gzsohxaunb40ec0f3.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796051608/trichy360/eg8chhcqwp2o8d9yryvw.jpg"
    ]
   }
  ]
