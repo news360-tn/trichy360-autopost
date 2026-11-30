@@ -87,34 +87,34 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-11-29 | `ccbce8f` | Safe first: Facebook 8 news a day an hour apart on the six limited pages (urgent news spaced too, owner news first); YouTube never above 10 uploads in a rolling 24 hours on the capped channels, no wasted tries after a refusal, the real reason for a 403 |
-| 2026-11-29 | `d3c3499` | stories shared / Instagram pause |
-| 2026-11-29 | `2358c7b` | stories shared / Instagram pause |
-| 2026-11-29 | `bf5d0ae` | stories shared / Instagram pause |
-| 2026-11-29 | `6d692af` | stories shared / Instagram pause |
-| 2026-11-29 | `a881fb7` | stories shared / Instagram pause |
-| 2026-11-29 | `aa1370f` | stories shared / Instagram pause |
-| 2026-11-29 | `03ea98c` | stories shared / Instagram pause |
-| 2026-11-29 | `b81efb0` | stories shared / Instagram pause |
-| 2026-11-29 | `7d297e2` | stories shared / Instagram pause |
-| 2026-11-29 | `a4fbc27` | stories shared / Instagram pause |
-| 2026-11-29 | `a26b72d` | stories shared / Instagram pause |
-| 2026-11-29 | `169babd` | Facebook news caption names its source (owner 29 Nov): it ended with the stray heading line and named no source on every news - the short text took the heading instead of the Source line |
-| 2026-11-29 | `c5cfcfc` | stories shared / Instagram pause |
-| 2026-11-29 | `1cd9f5e` | stories shared / Instagram pause |
-| 2026-11-29 | `a849286` | stories shared / Instagram pause |
-| 2026-11-29 | `f96e2e8` | pick: written and posted |
-| 2026-11-29 | `12e9f4e` | pick: list sent |
-| 2026-11-29 | `9a5af67` | stories shared / Instagram pause |
-| 2026-11-29 | `9120aaf` | stories shared / Instagram pause |
-| 2026-11-29 | `66cf449` | stories shared / Instagram pause |
-| 2026-11-29 | `3f2c07a` | stories shared / Instagram pause |
-| 2026-11-29 | `cfc8161` | stories shared / Instagram pause |
-| 2026-11-29 | `60e6fe5` | stories shared / Instagram pause |
-| 2026-11-29 | `5359aec` | stories shared / Instagram pause |
-| 2026-11-29 | `5800758` | stories shared / Instagram pause |
-| 2026-11-29 | `6e2349d` | stories shared / Instagram pause |
-| 2026-11-29 | `5dabcd8` | stories shared / Instagram pause |
-| 2026-11-29 | `0fcee8b` | stories shared / Instagram pause |
-| 2026-11-29 | `c5c0a87` | stories shared / Instagram pause |
+| 2026-11-30 | `28a7601` | Add isolated FFmpeg reel preview scaffold |
+| 2026-11-30 | `6947296` | Add isolated FFmpeg reel preview scaffold |
+| 2026-11-30 | `fdb61f3` | Add isolated FFmpeg reel preview scaffold |
+| 2026-11-30 | `15e9714` | stories shared / Instagram pause |
+| 2026-11-30 | `912b65c` | stories shared / Instagram pause |
+| 2026-11-30 | `944a368` | stories shared / Instagram pause |
+| 2026-11-30 | `206cccc` | stories shared / Instagram pause |
+| 2026-11-30 | `afbad71` | stories shared / Instagram pause |
+| 2026-11-30 | `9d6e564` | stories shared / Instagram pause |
+| 2026-11-30 | `a527606` | stories shared / Instagram pause |
+| 2026-11-30 | `0c813aa` | stories shared / Instagram pause |
+| 2026-11-30 | `fddbcd5` | stories shared / Instagram pause |
+| 2026-11-30 | `1018603` | stories shared / Instagram pause |
+| 2026-11-30 | `6b6b0f3` | stories shared / Instagram pause |
+| 2026-11-30 | `038df7b` | stories shared / Instagram pause |
+| 2026-11-30 | `91f222a` | stories shared / Instagram pause |
+| 2026-11-30 | `d5da1cb` | stories shared / Instagram pause |
+| 2026-11-30 | `8cc4cda` | stories shared / Instagram pause |
+| 2026-11-30 | `78977ed` | stories shared / Instagram pause |
+| 2026-11-30 | `e6289ed` | stories shared / Instagram pause |
+| 2026-11-30 | `42d32a0` | stories shared / Instagram pause |
+| 2026-11-30 | `6a0c0e2` | stories shared / Instagram pause |
+| 2026-11-30 | `9fafca4` | stories shared / Instagram pause |
+| 2026-11-30 | `34fce3a` | stories shared / Instagram pause |
+| 2026-11-30 | `24561b1` | stories shared / Instagram pause |
+| 2026-11-30 | `cbca0a2` | stories shared / Instagram pause |
+| 2026-11-30 | `ae6e5c2` | autofix: corrected held news |
+| 2026-11-30 | `6428c44` | stories shared / Instagram pause |
+| 2026-11-30 | `b413d6a` | pick: written and posted |
+| 2026-11-30 | `068ee76` | pick: picked news saved |
 <!-- recent-changes:end -->
