@@ -188,7 +188,7 @@ def build() -> Path:
         # The original logo is used directly as an overlay; it is not modified or regenerated.
         run(["ffmpeg", "-y", "-i", str(joined), "-i", str(overlay_path), "-i", str(LOGO), "-i", str(voice),
              "-filter_complex",
-             "[0:v][1:v]overlay=0:0[tmp];[tmp][2:v]overlay=W-w-42:42:format=auto[v]",
+             "[0:v][1:v]overlay=0:0[tmp];[2:v]scale=220:-1[logo];[tmp][logo]overlay=W-w-42:42:format=auto[v]",
              "-map", "[v]", "-map", "3:a:0", "-t", f"{duration:.3f}",
              "-r", str(FPS), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
              "-c:a", "aac", "-b:a", "160k", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
