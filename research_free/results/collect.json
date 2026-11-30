@@ -3,190 +3,139 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dailythanthi.com/news/tamilnadu/following-nellai-a-trisha-welfare-club-has-been-launched-in-trichy",
-  "manual link added: https://www.maalaimalar.com/news/tamilnadu/chief-minister-vijay-to-visit-trichy-on-dec-1-to-participate-in-government-events",
+  "manual link added: https://www.maalaimalar.com/news/tamilnadu/cms-insurance-scheme-for-the-elderly-cm-vijay-to-launch-the-initiative-in-trichy-tomorrow",
+  "manual link added: https://tamil.oneindia.com/television/a-welfare-club-in-trichi-named-after-trisha-with-jayalalithaa-in-the-background-three-new-faces-eme-849529.html",
   "candidate filter: collected=2",
   "to write: 2 Trichy district candidates (max 2 stories)",
   "round: top 2 of 2 candidates",
   "candidates waiting: 2 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.maalaimalar.com/news/tamilnadu/chief-minister-vi",
-  "try (N) manual=True: https://www.dailythanthi.com/news/tamilnadu/following-nellai",
+  "try (N) manual=True: https://tamil.oneindia.com/television/a-welfare-club-in-tric",
+  "try (N) manual=True: https://www.maalaimalar.com/news/tamilnadu/cms-insurance-sch",
+  "NOT filed (N) திருச்சியில் திரிஷா பெயரில் நற்பணி மன்றம்.. பின்னண: duplicate after write",
   "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
   "posting job started at once",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
-  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 78 min",
-  "filed: 2 Trichy district stories (target 2), reels only",
+  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 1}, time left 77 min",
+  "filed: 1 Trichy district stories (target 2), reels only",
   "queue: 0 news waiting to be written",
   "All News sheet: {\"ok\":true,\"added\":2,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.6-flash",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
+  "ok groq/openai/gpt-oss-120b (7s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "switching away from groq/openai/gpt-oss-120b for 10 min",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok groq/qwen/qwen3.8-27b (0s)",
   "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok anthropic/claude-haiku-5-5",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "ok groq/qwen/qwen3.8-27b (3s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "ok anthropic/claude-haiku-5-5"
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "ok groq/qwen/qwen3.8-27b (1s)",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
  ],
  "stories": [
   {
-   "tamil_headline": "டிசம்பர் 2ஆம் தேதி திருச்சி வரும் முதலமைச்சர் விஜய்: அரசு நிகழ்ச்சிகளில் பங்கேற்பு",
-   "english_headline": "CM Vijay to visit Trichy on Dec 2 for government programmes; drone flying banned in the district",
+   "tamil_headline": "முதியோர் காப்பீட்டு திட்டம்: 70 வயதுக்கு மேற்பட்டோருக்கு கட்டணமின்றி சிகிச்சை",
+   "english_headline": "Elderly health insurance scheme for 70+ citizens launched in Trichy by Chief Minister Vijay",
    "category": "Government & Services",
    "location": "Trichy city, Trichy district",
    "importance": "High",
-   "scope": "district",
+   "scope": "",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "அரசு நிகழ்ச்சி",
-    "loc": "திருச்சி மாவட்டம்",
-    "hl1": "டிசம்பர் 2ல் திருச்சி வரும் முதலமைச்சர்",
-    "hl2": "ட்ரோன் பறக்கத் தடை",
+    "cat": "அரசுத் திட்டம்",
+    "loc": "திருச்சி",
+    "hl1": "திருச்சியில் முதியோர் காப்பீடு தொடக்கம்",
+    "hl2": "70 வயதுக்கு மேல் இலவச",
     "slides": [
      {
-      "title": "எப்போது வருகை?",
+      "title": "என்ன திட்டம்?",
       "lines": [
-       "முதலமைச்சர் விஜய் <b>டிசம்பர் 2</b> அன்று திருச்சிக்கு வருகிறார்",
-       "முன்பு திட்டமிட்ட பயணம் ஒத்திவைக்கப்பட்டிருந்தது",
-       "கொளத்தூர் எம்எல்ஏ வி.எஸ். பாபு மறைவால் ஒத்திவைப்பு"
+       "70 வயதுக்கு மேற்பட்ட முதியவர்களுக்கு கட்டணமின்றி சிகிச்சை",
+       "<b>2054</b> மருத்துவ சிகிச்சைகள் கிடைக்கும்",
+       "புற்றுநோய், இருதய அறுவை சிகிச்சையும் அடங்கும்"
       ]
      },
      {
-      "title": "என்ன நிகழ்ச்சி?",
+      "title": "யார் சேரலாம்?",
       "lines": [
-       "திருச்சியில் நடைபெறும் பல்வேறு அரசு நிகழ்ச்சிகளில் பங்கேற்பு",
-       "திட்டப் பணிகளைத் தொடங்கி வைக்கிறார்",
-       "புத்தூர் அரசு மருத்துவமனையில் புதிய மருத்துவக் கட்டடம்"
+       "வருமான உச்சவரம்பு தளர்த்தப்பட்டுள்ளது",
+       "அனைத்து முதியவர்களும் இணையலாம்",
+       "ஆண்டு வருமானம் <b>1.20 லட்சம்</b> என்ற விதி நீக்கம்"
       ]
      },
      {
-      "title": "பாதுகாப்பு",
+      "title": "எங்கே சிகிச்சை?",
       "lines": [
-       "டிசம்பர் <b>1</b> ஆம் தேதி திருச்சி மாவட்டத்தில் ட்ரோன்கள்",
-       "முதலமைச்சர் வருகையையொட்டி மாவட்ட ஆட்சியர் உத்தரவு",
-       "தடை உத்தரவு குறித்து அதிகாரப்பூர்வ விவரம் பின்பற்றுங்கள்"
+       "<b>2168</b> அரசு, தனியார் மருத்துவமனைகளில் சிகிச்சை",
+       "உடல் உறுப்பு மாற்று அறுவை சிகிச்சையும் உண்டு"
+      ]
+     },
+     {
+      "title": "எப்படி பதிவு?",
+      "lines": [
+       "மாவட்ட ஆட்சியர் அலுவலக பதிவு மையத்தில் பதியலாம்",
+       "இணையத்தின் மூலமாகவும் பதியலாம்",
+       "முதலமைச்சர் விஜய் நாளை திருச்சியில் தொடங்கி வைக்கிறார்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சி மாவட்டத்தில் டிசம்பர் 1ஆம் தேதி ட்ரோன்கள் பறக்கத் தடை விதிக்கப்பட்டுள்ளது. இதற்குக் காரணம், முதலமைச்சர் விஜய் டிசம்பர் 2ஆம் தேதி திருச்சிக்கு வருகை தர உள்ளது. அவர் இங்கு நடைபெற உள்ள பல்வேறு அரசு நிகழ்ச்சிகளில் பங்கேற்கிறார். மேலும், புதிய திட்டப் பணிகளையும் தொடங்கி வைக்க உள்ளார். இதையடுத்து, புத்தூர் அரசு மருத்துவமனை வளாகத்தில் கட்டப்பட்டுள்ள புதிய மருத்துவக் கட்டடத்தையும் அவர் திறந்து வைக்கத் திட்டமிடப்பட்டுள்ளது. அரசு நலத்திட்ட உதவிகளும் வழங்கப்பட உள்ளன. குறிப்பிடத்தக்கது, கொளத்தூர் சட்டமன்ற உறுப்பினர் வி.எஸ். பாபு மறைவைத் தொடர்ந்து, முன்பு திட்டமிடப்பட்ட இந்தத் திருச்சி பயணம் ஒத்திவைக்கப்பட்டிருந்தது. இந்நிலையில், முதலமைச்சரின் வருகையையொட்டி, திருச்சி மாவட்ட ஆட்சியர் ட்ரோன்கள் பறக்கத் தடை உத்தரவிட்டுள்ளார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 டிசம்பர் 2ல் திருச்சி வரும் முதலமைச்சர் விஜய்: அரசு நிகழ்ச்சிகளில் பங்கேற்பு\n\n📰 முழு விவரம்:\nமுதலமைச்சர் விஜய் திருச்சியில் நடைபெற உள்ள பல்வேறு அரசு நிகழ்ச்சிகளில் பங்கேற்பதற்காக டிசம்பர் 2ஆம் தேதி திருச்சி மாவட்டத்துக்கு வருகை தர உள்ளார். திட்டப் பணிகளைத் தொடங்கி வைக்கவும் உள்ளார்.\nமுன்னதாக, புத்தூர் அரசு மருத்துவமனை வளாகத்தில் கட்டப்பட்டுள்ள புதிய மருத்துவக் கட்டடத்தைத் திறந்து வைத்து அரசு நலத்திட்ட உதவிகள் வழங்கவும் திட்டமிடப்பட்டிருந்தது.\nகொளத்தூர் சட்டமன்ற உறுப்பினர் வி.எஸ். பாபு மறைவைத் தொடர்ந்து, முன்பு திட்டமிடப்பட்ட திருச்சி பயணம் ஒத்திவைக்கப்பட்டிருந்தது.\n🚫 முதலமைச்சரின் வருகையையொட்டி, டிசம்பர் 1ஆம் தேதி திருச்சி மாவட்டத்தில் ட்ரோன்கள் பறக்கத் தடை விதித்து மாவட்ட ஆட்சியர் உத்தரவிட்டுள்ளார்.\n📍 இடம்: திருச்சி மாவட்டம்\n🗓️ நாள்: டிசம்பர் 2, 2026 (வருகை)\n\nCM Vijay Trichy visit Dec 2 | Trichy news\n📍 திருச்சி மாவட்டம் | 30 நவம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி",
-   "prompts": "A row of Tamil Nadu police in khaki stand guard at a barricade outside the government hospital complex in Puthur, Trichy city, as preparations for an official visit begin. Seen from slightly behind and far away, the officers wear khaki uniforms and caps and stand alert while a few hospital staff in white coats walk past. Behind them rises the new multi-storey medical block, its windows bright, with a few two-wheelers and an autorickshaw parked along the compound road. Sunlight falls across the wide road and the hospital entrance, giving the scene a clear daytime look. The mood is one of security and readiness rather than panic. Shot at eye level with a 35 mm lens, wide enough to show the hospital building, the barricade line and the guarded entrance together. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of a police barricade and a wooden stand holding a printed notice that drones are banned in the district, placed at a roadside checkpoint near the Trichy city hospital complex. Only the edge of the official notice is visible, with no readable text, and it rests among white metal barricades and a khaki-uniformed police sleeve at the edge of the frame. Behind it, out of focus, a town bus and a few two-wheelers pass along the road in daylight. The focus is on the restriction itself, the barricade and the notice, to signal that drone flying is prohibited ahead of the visit. Shot at slightly high angle with a 35 mm lens, close enough to make the barricade and notice the clear subject. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.maalaimalar.com/news/tamilnadu/chief-minister-vijay-to-visit-trichy-on-dec-1-to-participate-in-government-events",
-   "published": "2026-11-29T14:59:11Z",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b) - NOT CLEAN, held from posting - problems: slides_spec.loc 'திருச்சி மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)",
-   "note": "free-model draft anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b, 12 attempt(s), 1 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796015138/trichy360/aqwxp3fcffh4ylp9fvi8.jpg",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796015143/trichy360/misnb482krqbwteagi0w.jpg"
-   ]
-  },
-  {
-   "tamil_headline": "திருச்சியில் திரிஷா நற்பணி மன்றம் தொடக்கம்",
-   "english_headline": "Trisha Narpani Mandram launched in Trichy after Nellai",
-   "category": "Government & Services",
-   "location": "Mudaliyar Chathiram area, Trichy city, Trichy district",
-   "importance": "Low",
-   "scope": "local",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "அரசியல் செய்தி",
-    "loc": "முதலியார் சத்திரம், திருச்சி",
-    "hl1": "திருச்சியில் திரிஷா மன்றம் தொடக்கம்",
-    "hl2": "நெல்லையை தொடர்ந்து",
-    "slides": [
-     {
-      "title": "எங்கே தொடக்கம்?",
-      "lines": [
-       "திருச்சி முதலியார் சத்திரம் பகுதியில் நிகழ்ச்சி",
-       "நேற்று மன்றம் தொடங்கப்பட்டது",
-       "மன்றத்தை தொடங்கியவர் மாநில தலைவர் செல்வம்"
-      ]
-     },
-     {
-      "title": "பின்னணி",
-      "lines": [
-       "நெல்லையில் <b>23</b>ஆம் தேதி பேரவை தொடங்கப்பட்டது",
-       "ராஜகேபால் பேரவையின் மாநில ஒருங்கிணைப்பாளர்",
-       "திரிஷா இரு கைக்கூப்பி நிற்கும் லோகோ வெளியீடு"
-      ]
-     },
-     {
-      "title": "நோக்கம்",
-      "lines": [
-       "திரிஷாவை பெண் ஆளுமையாக அரசியலில் கொண்டுவர திட்டம்",
-       "தமிழகத்தில் பல்வேறு நற்பணிகள் செய்ய திட்டம்",
-       "திருச்சி கிழக்கு இடைத்தேர்தல் போட்டி குறித்து முடிவு"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "திருச்சி முதலியார் சத்திரம் பகுதியில் திரிஷா நற்பணி மன்றம் நேற்று தொடங்கப்பட்டுள்ளது. நெல்லையில் கடந்த 23ஆம் தேதி இளைய புரட்சி தலைவி திரிஷா பேரவை தொடங்கப்பட்டது. அதன் மாநில ஒருங்கிணைப்பாளர் ராஜகேபால் பேரவையின் நோக்கம் மற்றும் கொள்கைகளை அறிவித்தார். அவர் திரிஷா பேரவையின் லோகோவையும் வெளியிட்டார். அதில் திரிஷா இரு கைக்கூப்பி வணக்கம் தெரிவிக்கும் படமும், 10 நட்சத்திரங்களும் இடம்பெற்றுள்ளன. இந்நிலையில் திருச்சியில் மன்றத்தை தொடங்கியதாக அதன் மாநில தலைவர் செல்வம் தெரிவித்துள்ளார். திரிஷாவின் மீதுள்ள பற்றால் அவர் பெயரில் நற்பணி மன்றம் தொடங்கப்பட்டதாக அவர் கூறினார். தமிழகத்தில் பல்வேறு நற்பணிகளைச் செய்ய திட்டமிட்டுள்ளதாகவும் அவர் தெரிவித்தார். தமிழகத்தில் போதிய பெண் ஆளுமை இல்லை என்றும், திரிஷாவை அரசியலில் பெண் ஆளுமையாக கொண்டுவரவே மன்றம் தொடங்கப்பட்டதாகவும் அவர் கூறினார். திருச்சி கிழக்கு இடைத்தேர்தலில் திரிஷா போட்டியிடுவாரா என்ற கேள்விக்கு, அது அவருடைய விருப்பத்தைப் பொறுத்தது என்று செல்வம் பதிலளித்தார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🎬 திருச்சியில் திரிஷா நற்பணி மன்றம் தொடக்கம்\n\n📰 முழு விவரம்:\nநெல்லையைத் தொடர்ந்து திருச்சி முதலியார் சத்திரம் பகுதியில் திரிஷா நற்பணி மன்றம் நேற்று தொடங்கப்பட்டது. நிகழ்ச்சியில் மன்றத்தின் மாநில தலைவர் செல்வம் இதனைத் தொடங்கி வைத்தார்.\nநெல்லையில் கடந்த 23ஆம் தேதி இளைய புரட்சி தலைவி திரிஷா பேரவை தொடங்கப்பட்டது. அதன் நிறுவனர் ராஜகேபால் பேரவையின் நோக்கத்தையும் கொள்கைகளையும் அறிவித்தார்.\nதமிழகத்தில் போதிய பெண் ஆளுமை இல்லை என்றும், திரிஷாவை அரசியலில் பெண் ஆளுமையாக கொண்டுவரவே மன்றம் தொடங்கப்பட்டதாகவும் செல்வம் கூறினார்.\n📍 இடம்: முதலியார் சத்திரம், திருச்சி\n🗓️ நாள்: நேற்று\n🗳️ திருச்சி கிழக்கு இடைத்தேர்தலில் போட்டி குறித்து அது திரிஷாவின் விருப்பத்தைப் பொறுத்தது என செல்வம் தெரிவித்தார்.\n\nTrisha Narpani Mandram launched in Trichy | Trichy news\n📍 திருச்சி மாவட்டம் | 30 நவம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Trisha",
-   "prompts": "A small crowd of men in shirts and veshti gathers on a stage set up on a street in the Mudaliyar Chathiram area of Trichy city, as a welcoming group launches a new welfare association. A ceremonial stage is decorated with a backdrop and a large banner board, while a few men stand near a table holding a printed sheet and microphone. Autorickshaws and two-wheelers line the edge of the road, and shops with shuttered fronts are visible behind the crowd. Supporters are seen from behind, some in white shirts and others in dhoti, standing close together and raising their hands in a welcoming gesture. Daylight, bright and warm. Camera at eye level, 35 mm, wide enough to show the stage, the crowd and the street. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of a printed logo board placed on an easel at the launch, showing a stylised figure with folded hands in greeting and a row of ten stars, with a Tamil-style slogan line along the bottom (no legible text in the frame). The board stands in front of a garland of flowers and a small table with a microphone. Blurred shoulders of two men in shirts and veshti stand at the edge of the frame, seen from behind. Autorickshaws and a town bus are faintly visible on the street beyond. Daylight, soft and even. Camera at slightly high angle, 35 mm, focused on the logo board with the stage and street softly out of focus behind it. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dailythanthi.com/news/tamilnadu/following-nellai-a-trisha-welfare-club-has-been-launched-in-trichy",
-   "published": "2026-11-30T04:04:05Z",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): 10 ('பேரவையின் மாநில ஒருங்கிணைப்பாளரான அவர், திரிஷா பேரவையின் 'லோ')",
+   "reel_script": "70 வயதுக்கு மேற்பட்ட முதியவர்கள் எந்தக் கட்டணமும் இன்றி சிகிச்சை பெறலாம். முதியோர் காப்பீட்டு திட்டத்தை முதலமைச்சர் விஜய் நாளை திருச்சியில் தொடங்கி வைக்கிறார். ஆண்டு வருமானம் 1.20 லட்சம் ரூபாய்க்கு குறைவாக இருந்தால் மட்டுமே இணைய முடியும் என்ற விதி தளர்த்தப்பட்டுள்ளது. இனி வருமான உச்சவரம்பின்றி அனைத்து முதியவர்களும் இத்திட்டத்தில் இணையலாம். புற்றுநோய், இருதய அறுவை சிகிச்சை, உடல் உறுப்பு மாற்று அறுவை சிகிச்சை உள்ளிட்ட 2054 மருத்துவ சிகிச்சைகள் இதில் அடங்கும். 2168 அரசு மற்றும் தனியார் மருத்துவமனைகளில் இந்தச் சிகிச்சைகளைப் பெறலாம். மாவட்ட ஆட்சியர் அலுவலகத்தில் உள்ள திட்டப் பதிவு மையங்களில் நேரில் பதிவு செய்யலாம். இணையத்தின் மூலமாகவும் பதிவு செய்து இணைந்து கொள்ளலாம் என அரசு அறிவித்துள்ளது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🏥 70 வயதுக்கு மேற்பட்டோருக்கு இலவச சிகிச்சை: முதியோர் காப்பீட்டு திட்டம் நாளை திருச்சியில் தொடக்கம்\n\n📰 முழு விவரம்:\n70 மற்றும் அதற்கு மேற்பட்ட வயதுடைய முதியவர்கள் எந்தக் கட்டணமும் இன்றி சிகிச்சை பெறும் வகையில் முதியோர் காப்பீட்டு திட்டத்தை முதலமைச்சர் விஜய் நாளை திருச்சியில் தொடங்கி வைக்கிறார்.\nஆண்டு வருமானம் 1.20 லட்சம் ரூபாய்க்கு குறைவாக இருந்தால் மட்டுமே இணைய முடியும் என்ற விதி தளர்த்தப்பட்டுள்ளது. வருமான உச்சவரம்பின்றி அனைத்து முதியவர்களும் இணையலாம்.\n🩺 புற்றுநோய், இருதய அறுவை சிகிச்சை, உடல் உறுப்பு மாற்று அறுவை சிகிச்சை உள்ளிட்ட 2054 மருத்துவ சிகிச்சைகள் கிடைக்கும்.\n🏥 2168 அரசு மற்றும் தனியார் மருத்துவமனைகளில் இச்சிகிச்சைகளைப் பெறலாம்.\n\n📍 இடம்: திருச்சி\n🕘 நாள்: நாளை (நவம்பர் 30, 2026 அன்று வெளியான செய்தியின்படி)\n📞 பதிவு: மாவட்ட ஆட்சியர் அலுவலகத்தில் உள்ள திட்டப் பதிவு மையம் அல்லது இணையதளம்\nℹ️ மக்கள் கவனத்திற்கு: 70 வயதுக்கு மேற்பட்ட முதியவர்கள் பதிவு செய்து பயன்பெறலாம்.\n\nElderly health insurance scheme 70+ Trichy | Trichy news\n📍 திருச்சி, திருச்சி மாவட்டம் | 30 நவம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #முதியோர்",
+   "prompts": "A government event hall in Trichy city is set up for the launch of an elderly health insurance scheme, with officials seated at a long table draped in cloth and a row of chairs filled with elderly citizens in simple cotton sarees and veshti-shirt clothing, shown from behind and at a distance. The place is an indoor public hall with pillars, ceiling fans and plain walls, typical of a Tamil Nadu government function in Trichy. A few old people wear white hair and walk with walking sticks, while uniformed Tamil Nadu police in khaki stand near the entrance. Stacks of registration forms sit on the table. Daylight comes through open windows, with a soft mid-morning glow. Camera at eye level, 35 mm, wide enough to show the whole hall and the seated crowd without any readable signs or faces. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of a table at a registration counter for the elderly health insurance scheme in Trichy, with a neat stack of blank application forms, a pen and a folder placed beside an old wooden desk. Behind it, the blurred figure of an elderly person with a walking stick waits in line, seen from behind. The setting suggests the District Collector's office enrolment centre, with plain whitewashed walls and a ceiling fan above. Soft daylight falls across the papers, giving a calm official feel. Camera slightly high, 50 mm close focus, shallow depth of field, with no readable text on any paper or signboard. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.maalaimalar.com/news/tamilnadu/cms-insurance-scheme-for-the-elderly-cm-vijay-to-launch-the-initiative-in-trichy-tomorrow",
+   "published": "2026-11-30T05:53:53Z",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script sentence 1 (heard in the first 3 seconds) must name the place 'திருச்சி' and the news itself, e.g. 'திருச்சி-இல் ... 3 பேர் கைது.' - viewers decide in 3 seconds whether the news is about their area",
    "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796015164/trichy360/juihbtt72qexvu9hbpfc.jpg",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796015168/trichy360/tgbdc51pgusqzal7t3w0.jpg"
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796022330/trichy360/txtakapfoep2j0pb94rm.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796022368/trichy360/urud1tlvykkdvb3idaua.jpg"
    ]
   }
  ]
