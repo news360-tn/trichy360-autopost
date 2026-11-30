@@ -3,108 +3,196 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://tamil.oneindia.com/news/trichirappalli/ettappan-will-always-remain-ettappan-even-the-dmk-cannot-change-that-says-durai-vaiko-849617.html",
-  "candidate filter: collected=1",
-  "to write: 1 Trichy district candidates (max 1 stories)",
-  "round: top 1 of 1 candidates",
-  "candidates waiting: 1 Trichy; time left 79 min",
-  "try (N) manual=True: https://tamil.oneindia.com/news/trichirappalli/ettappan-will",
+  "manual link added: https://tamil.abplive.com/news/trichy/landslides-continue-in-pachaimalai-hill-dwelling-communities-live-in-fear-for-their-lives-a-dire-situation-where-travel-is-impossible-even-at-night-tnn-280866",
+  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/utilization-charges-at-airports-go-up-by-25/4390243",
+  "candidate filter: collected=2",
+  "to write: 2 Trichy district candidates (max 2 stories)",
+  "round: top 2 of 2 candidates",
+  "candidates waiting: 2 Trichy; time left 79 min",
+  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/utilization-c",
+  "try (N) manual=True: https://tamil.abplive.com/news/trichy/landslides-continue-in",
   "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
   "posting job started at once",
-  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 75 min",
-  "filed: 1 Trichy district stories (target 1), reels only",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
+  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 74 min",
+  "filed: 2 Trichy district stories (target 2), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":1,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":2,\"updated\":0}"
  ],
  "llm": [
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
-  "switching away from gemini/gemini-3.6-flash for 10 min",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
   "ok gemini/gemini-3-flash-preview (10s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok gemini/gemini-3-flash-preview (9s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok gemini/gemini-3-flash-preview (11s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "switching away from gemini/gemini-3.6-flash for 10 min",
+  "ok gemini/gemini-3-flash-preview (11s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok gemini/gemini-3-flash-preview (13s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok gemini/gemini-3-flash-preview (9s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
   "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
+  "ok groq/openai/gpt-oss-120b (4s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "ok gemini/gemini-3-flash-preview (16s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok groq/openai/gpt-oss-120b (3s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "switching away from groq/openai/gpt-oss-120b for 10 min",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
   "ok groq/qwen/qwen3.8-27b (0s)",
-  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok groq/qwen/qwen3.8-27b (3s)",
+  "ok groq/qwen/qwen3.8-27b (4s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "ok groq/qwen/qwen3.8-27b (0s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "switching away from groq/qwen/qwen3.8-27b for 10 min",
-  "ok groq/openai/gpt-oss-120b (2s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
+  "ok groq/qwen/qwen3.8-27b (2s)"
  ],
  "stories": [
   {
-   "tamil_headline": "திருச்சியில் திமுகவை கடுமையாக விமர்சித்த துரை வைகோ: பரபரப்பு பேட்டி",
-   "english_headline": "MDMK leader Durai Vaiko slams DMK over Delimitation Bill support in Trichy press meet",
-   "category": "Politics",
-   "location": "Trichy city, Trichy district",
-   "importance": "Medium",
-   "scope": "district",
+   "tamil_headline": "பச்சைமலையில் தொடரும் மண் சரிவு: 100-க்கும் மேற்பட்ட கிராம மக்கள் அச்சம்",
+   "english_headline": "Frequent landslides in Pachaimalai near Thuraiyur; 100+ villages affected by damaged forest roads",
+   "category": "Roads & Transport",
+   "location": "Pachaimalai near Thuraiyur, Trichy district",
+   "importance": "High",
+   "scope": "local",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "அரசியல்",
-    "loc": "திருச்சி",
-    "hl1": "திருச்சியில் துரை வைகோ பரபரப்பு பேட்டி",
-    "hl2": "திமுகவை சாடிய மதிமுக",
+    "cat": "சாலைப் பாதிப்பு",
+    "loc": "பச்சைமலை, துறையூர்",
+    "hl1": "பச்சைமலையில் தொடரும் மண் சரிவு",
+    "hl2": "100 கிராம மக்கள் அச்சம்",
     "slides": [
      {
-      "title": "துரை வைகோ பேட்டி",
+      "title": "வனச்சாலை பாதிப்பு",
       "lines": [
-       "திருச்சியில் செய்தியாளர்களைச் சந்தித்தார் <b>துரை வைகோ</b>",
-       "தொகுதி மறுவரையறை மசோதா குறித்து கருத்து",
-       "திமுகவின் நிலைப்பாட்டை கடுமையாக விமர்சித்தார்"
+       "துறையூர் அருகே <b>பச்சைமலையில்</b> தொடர் மண் சரிவு",
+       "பாறைகள் உருண்டு விழுவதால் மக்கள் அச்சம்",
+       "<b>100-க்கும்</b> மேற்பட்ட கிராமங்கள் பாதிப்பு"
       ]
      },
      {
-      "title": "என்ன சொன்னார்?",
+      "title": "ஆபத்தான பயணம்",
       "lines": [
-       "தொகுதி மறுவரையறை ஜனநாயகத்திற்கு எதிரானது",
-       "இது சிறுபான்மை மக்களைப் பாதிக்கும்",
-       "திமுக தனது நிலைப்பாட்டை மாற்றியுள்ளது"
+       "<b>7 கி.மீ</b> தூர வனச்சாலை குண்டும் குழியுமாக உள்ளது",
+       "பாதுகாப்புத் தடுப்புச்சுவர்கள் இல்லை",
+       "வாகனங்கள் ஒதுங்கிச் செல்ல இடமில்லை"
       ]
      },
      {
-      "title": "அரசியல் விமர்சனம்",
+      "title": "மக்கள் கோரிக்கை",
       "lines": [
-       "எட்டப்பர்கள் எட்டப்பர்களாகவே இருப்பார்கள்",
-       "பாஜகவிடம் திமுக இணக்கமாகப் போகிறது",
-       "இளைஞர்கள் விஜயை நோக்கிச் செல்கின்றனர்"
+       "இரவு நேர மருத்துவப் பயணங்கள் கடும் சிக்கல்",
+       "அத்தியாவசியப் பொருட்கள் வாங்க முடியாமல் தவிப்பு",
+       "சாலையைச் சீரமைக்க அரசுக்குக் கோரிக்கை"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சியில் தி மு க வின் அரசியல் நிலைப்பாட்டை ம தி மு க முதன்மைச் செயலாளர் துரை வைகோ கடுமையாக விமர்சித்துள்ளார். மத்திய அரசின் தொகுதி மறுவரையறை மசோதாவை தி மு க ஆதரிப்பதாகக் கூறியுள்ள நிலையில் இந்த விமர்சனம் எழுந்துள்ளது. திருச்சியில் செய்தியாளர்களைச் சந்தித்த துரை வைகோ, தொகுதி மறுவரையறை என்பது ஜனநாயகத்திற்கு எதிரானது என்று தெரிவித்தார். இது சிறுபான்மை மக்களைப் பாதிக்கும் என்றும், முன்பு இதனை எதிர்த்த தி மு க இப்போது ஏன் ஆதரிக்கிறது என்றும் கேள்வி எழுப்பினார். எட்டப்பர்கள் எட்டப்பர்களாகவே இருப்பார்கள் என்றும், எட்டப்பர்களும் கட்டபொம்மனும் ஒன்று சேர முடியாது என்றும் அவர் கூறினார். அமலாக்கத்துறை விசாரணை போன்ற சட்டச் சிக்கல்கள் காரணமாகவே தி மு க பா ஜ க விடம் இணக்கமாகப் போவதாக அவர் குற்றம் சாட்டினார். மேலும், சிறுபான்மை மக்கள் மற்றும் இளைஞர்கள் இப்போது நடிகர் விஜயை நோக்கிச் செல்வதாகவும் துரை வைகோ தெரிவித்தார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 திருச்சியில் திமுகவை கடுமையாக விமர்சித்த துரை வைகோ - பரபரப்பு பேட்டி!\n\n📰 முழு விவரம்:\nதிருச்சியில் மதிமுக முதன்மைச் செயலாளர் துரை வைகோ செய்தியாளர்களைச் சந்தித்தார். மத்திய அரசின் தொகுதி மறுவரையறை மசோதாவை திமுக ஆதரிப்பதாகக் கூறியுள்ளதை அவர் கடுமையாகச் சாடினார். தொகுதி மறுவரையறை என்பது ஜனநாயகத்திற்கு எதிரானது என்றும், இது சிறுபான்மை மக்களைப் பாதிக்கும் என்றும் அவர் தெரிவித்தார். அமலாக்கத்துறை விசாரணை போன்ற சட்டச் சிக்கல்கள் காரணமாகவே திமுக பாஜகவிடம் இணக்கமாகச் செல்வதாக அவர் குற்றம் சாட்டினார். மேலும், இளைஞர்கள் மற்றும் சிறுபான்மையினர் இப்போது நடிகர் விஜயை நோக்கிச் செல்வதாகவும் அவர் குறிப்பிட்டார்.\n\n📍 இடம்: திருச்சி நகரம்\n🗓️ நாள்: 30 நவம்பர் 2026\n👮 நடவடிக்கை: அரசியல் விமர்சனம்\nℹ️ மக்கள் கவனத்திற்கு: தொகுதி மறுவரையறை மசோதா குறித்த அரசியல் விவாதம்.\n\nதேவைப்படுவோருக்கு Share செய்யுங்கள்\n\nDurai Vaiko slams DMK in Trichy press meet | Trichy politics\n📍 Trichy city, Trichy | 30 November 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Politics #DuraiVaiko #திருச்சி",
-   "prompts": "Durai Vaiko, the MDMK leader, stands at a podium delivering a fiery speech that criticises the DMK’s support for the Delimitation Bill, his hand gripping a microphone as journalists listen attentively. The scene is set inside a modest press‑conference hall in central Trichy, with plain concrete walls, rows of folding chairs and a simple backdrop of curtains. From behind the journalists, their notebooks and cameras are visible, while a few other politicians sit at the side, their backs to the camera, creating a sense of a formal media briefing. Daylight filters through high windows, casting even light across the room. The shot is taken at eye level with a 35 mm lens, wide enough to capture the podium, audience and hall ambience. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close‑up focuses on the podium’s wooden surface, highlighting the silver‑metal microphone and a stack of unlabelled papers placed beside it, indicating the press‑meet’s official nature. The camera captures the texture of the podium, the microphone’s grill, and the faint imprint of a name‑plate (blurred to avoid readable text), while a journalist’s hand reaches for a notepad in the foreground, emphasizing the media coverage. The background shows rows of empty chairs, reinforcing the venue’s setting. The lighting is soft, typical of indoor daylight, and the angle is slightly elevated to include both the microphone and the notepad, using a 35 mm lens to keep the detail crisp. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://tamil.oneindia.com/news/trichirappalli/ettappan-will-always-remain-ettappan-even-the-dmk-cannot-change-that-says-durai-vaiko-849617.html",
-   "published": "2026-11-30T14:49:21+05:30",
-   "verification": "DRAFT (gemini/gemini-3-flash-preview) - NOT CLEAN, held from posting - problems: sentence 1 (one-line story) has 17 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences",
-   "note": "free-model draft gemini/gemini-3-flash-preview, 1 attempt(s), 1 validator problem(s)",
+   "reel_script": "துறையூர் அருகே பச்சைமலையில் தொடர் மண் சரிவால் 100 கிராம மக்கள் அச்சமடைந்துள்ளனர். பச்சைமலையில் உள்ள 100-க்கும் மேற்பட்ட கிராமங்களை இணைக்கும் வனச்சாலை மிகவும் மோசமான நிலையில் உள்ளது. துறையூர் அண்ணா பேருந்து நிலையத்தில் இருந்து மணலோடை வரை உள்ள 22.5 கிலோமீட்டர் சாலையில் பாதிப்பு ஏற்பட்டுள்ளது. குறிப்பாகப் பெருமாள் மலை அடிவாரத்தில் இருந்து 7 கிலோமீட்டர் தூர வனச்சாலை குண்டும் குழியுமாகக் காணப்படுகிறது. மழையினால் சாலையோரங்களில் மண் சரிந்து விழுவதுடன், பாறைகளும் உருண்டு விழுகின்றன. சாலையின் அகலம் குறைந்து வருவதால், எதிரே வரும் வாகனங்களுக்கு வழிவிட முடியாத ஆபத்தான நிலை உள்ளது. சாலையோரங்களில் பாதுகாப்புத் தடுப்புகள் மற்றும் பக்கவாட்டுத் தடுப்புச்சுவர்கள் இல்லாதது விபத்து அபாயத்தை அதிகரித்துள்ளது. இதனால் அத்தியாவசியத் தேவைகளுக்கும், நள்ளிரவு நேர மருத்துவ அவசரங்களுக்கும் மக்கள் செல்ல முடியாமல் தவிக்கின்றனர். தமிழக அரசு உடனடியாக இந்த வனச்சாலையைச் சீரமைத்துத் தடுப்புச்சுவர் அமைக்க வேண்டும் என மக்கள் கோரிக்கை விடுத்துள்ளனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 துறையூர் பச்சைமலையில் தொடர் மண் சரிவு - 100 கிராம மக்கள் அவதி\n\n📰 முழு விவரம்:\nதிருச்சி மாவட்டம் துறையூர் அருகே உள்ள பச்சைமலையில் 100-க்கும் மேற்பட்ட கிராமங்கள் உள்ளன. இந்த கிராமங்களை இணைக்கும் வனச்சாலை பல இடங்களில் மண் சரிவு மற்றும் பாறைகள் உருண்டு விழுவதால் ஆபத்தான நிலையில் உள்ளது. துறையூரில் உள்ள அண்ணா பேருந்து நிலையத்தில் இருந்து மணலோடை வரையிலான 22.5 கி.மீ சாலையில், குறிப்பாகப் பெருமாள் மலை அடிவாரத்தில் இருந்து 7 கி.மீ தூர வனச்சாலை குண்டும் குழியுமாக உள்ளது. சாலையோரங்களில் பாதுகாப்புத் தடுப்புகள் இல்லாததால் வாகன ஓட்டிகள் உயிரைப் பணயம் வைத்துப் பயணிக்கின்றனர். இதனால் இரவு நேரங்களில் மருத்துவ அவசரங்களுக்குக் கூட வெளியே செல்ல முடியாமல் மலைவாழ் மக்கள் தவிக்கின்றனர். சாலையைச் சீரமைத்துத் தடுப்புச்சுவர் அமைக்க அரசு நடவடிக்கை எடுக்க வேண்டும் என மக்கள் கோரிக்கை விடுத்துள்ளனர்.\n\n📍 இடம்: பச்சைமலை, துறையூர், திருச்சி மாவட்டம்\n🗓️ நாள்: 30 நவம்பர் 2026\nℹ️ மக்கள் கவனத்திற்கு: மண் சரிவு அபாயம் உள்ளதால் மலைப்பாதையில் வாகனங்களை மிகவும் கவனமாக ஓட்டுங்கள்.\n\nமலைவாழ் மக்களின் கோரிக்கை அரசுக்குச் சென்றடைய பகிருங்கள்.\n\nPachaimalai landslide road damage Thuraiyur | Trichy news\n📍 Pachaimalai, Thuraiyur, Trichy | 30 Nov 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Thuraiyur #Pachaimalai #திருச்சி",
+   "prompts": "A sudden landslide of soil and rocks pours onto a narrow forest road, further reducing its width as drivers struggle to keep their vehicles on the remaining strip. The scene is set on the winding vanachalai road in the Pachaimalai hills near Thuraiyur, flanked by dense trees and steep slopes typical of the region. From behind, a few drivers in simple shirts and caps grip handlebars or steering wheels, eyes fixed ahead. A two‑wheel scooter, a small car and a medium‑size truck are staggered on the road, each inching forward while avoiding the debris. Light rain falls under a grey sky, wetting the road surface, and daylight provides clear visibility. The shot is taken at eye level with a 35 mm lens, wide enough to show the road curve, the falling debris and the vehicles attempting to pass. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close‑up view captures a deep pothole on the same forest road, its sides crumbling and exposing raw earth. Jagged rocks and loose soil spill out of the pit, creating a hazardous obstacle. The surrounding road surface is slick with rain, and a thin film of water reflects the overcast sky. In the background, blurred silhouettes of two‑wheelers and a truck can be seen, their drivers’ backs turned as they navigate around the hole. No people are facing the camera; only the hazardous object dominates the frame. The image is shot slightly above ground level with a 35 mm lens, focusing on the pit and its immediate surroundings to highlight the dangerous condition of the road. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://tamil.abplive.com/news/trichy/landslides-continue-in-pachaimalai-hill-dwelling-communities-live-in-fear-for-their-lives-a-dire-situation-where-travel-is-impossible-even-at-night-tnn-280866",
+   "published": "2026-11-30T17:57:39+05:30",
+   "verification": "DRAFT (gemini/gemini-3-flash-preview) - fact-check: no problems found",
+   "note": "free-model draft gemini/gemini-3-flash-preview, 2 attempt(s), 0 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796036635/trichy360/sfzoditbb8xvcjepsppm.jpg",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796036638/trichy360/l0wrgeaptbwqsbe99hld.jpg"
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796044641/trichy360/o0ay5c7xsa0kqxgeimzr.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796044692/trichy360/cilhms7icmj2ujroyzhv.jpg"
+   ]
+  },
+  {
+   "tamil_headline": "திருச்சி உட்பட 13 விமான நிலையங்களில் கட்டணம் 25% உயர வாய்ப்பு",
+   "english_headline": "Airport user fee may rise up to 25% at 13 major airports including Trichy",
+   "category": "Roads & Transport",
+   "location": "Trichy International Airport, Trichy district",
+   "importance": "Medium",
+   "scope": "",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "விமான நிலையம்",
+    "loc": "திருச்சி விமான நிலையம்",
+    "hl1": "திருச்சி விமானக் கட்டணம் உயர்கிறது",
+    "hl2": "25 சதவீதம் வரை உயர வாய்ப்பு",
+    "slides": [
+     {
+      "title": "என்ன கட்டணம்?",
+      "lines": [
+       "யு.டி.எப். பயன்பாட்டு கட்டணம்",
+       "டிக்கெட் கட்டணத்துடன் சேர்த்து வசூலிக்கப்படுகிறது",
+       "13 முக்கிய விமான நிலையங்களில் உயர வாய்ப்பு"
+      ]
+     },
+     {
+      "title": "ஏன் உயர்வு?",
+      "lines": [
+       "முனைய விரிவாக்கம், ஓடுபாதை பராமரிப்புக்காக",
+       "நவீன பாதுகாப்பு வசதிகளுக்காக",
+       "சென்னை, திருச்சியில் பெரும் முதலீடு செய்யப்பட்டுள்ளது"
+      ]
+     },
+     {
+      "title": "எப்போது மாற்றம்?",
+      "lines": [
+       "தற்போதைய கட்டண ஒப்பந்தம் <b>மார்ச் 31</b> அடுத்த ஆண்டு முடிகிறது",
+       "புதிய கட்டண விகிதங்களை நிர்ணயிக்கும் பணி தொடக்கம்",
+       "அதிகபட்சமாக <b>25 சதவீதம்</b> வரை உயர வாய்ப்பு"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "திருச்சி விமான நிலையம் உட்பட 13 முக்கிய விமான நிலையங்களில் பயணிகளிடம் வசூலிக்கப்படும் யு.டி.எப். பயன்பாட்டு கட்டணம் 25 சதவீதம் வரை உயர வாய்ப்புள்ளது. இந்தக் கட்டணம் டிக்கெட் கட்டணத்துடன் சேர்த்து வசூலிக்கப்படுகிறது. முனைய விரிவாக்கம், ஓடுபாதை பராமரிப்பு மற்றும் நவீன பாதுகாப்பு வசதிகளுக்காக இந்த நிதி பயன்படுத்தப்படுகிறது. விமான நிலைய பொருளாதார ஒழுங்குமுறை ஆணையத்தின் வழிகாட்டுதலின்படி இந்தக் கட்டணம் வசூலிக்கப்படுகிறது. தற்போதைய கட்டண ஒப்பந்தம் அடுத்த ஆண்டு மார்ச் 31ஆம் தேதியுடன் முடிவடைகிறது. இதையடுத்து, புதிய கட்டண விகிதங்களை நிர்ணயிக்கும் பணிகள் தொடங்கியுள்ளன. சென்னை, திருச்சி சர்வதேச விமான நிலையங்களில் பெருமளவு முதலீடுகள் செய்யப்பட்டுள்ளதால் கட்டணம் உயர்த்தப்படலாம் எனக் கூறப்படுகிறது. ஏற்கனவே விமான டிக்கெட் கட்டணம் உயர்ந்துள்ள நிலையில், வெளிநாடு செல்லும் தொழிலாளர்கள், மாணவர்கள் மற்றும் குடும்பத்துடன் பயணிப்போருக்கு இது சுமையாக இருக்கும். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "✈️ திருச்சி உட்பட 13 விமான நிலையங்களில் கட்டணம் 25% வரை உயர வாய்ப்பு\n\n📰 முழு விவரம்:\nசென்னை, திருச்சி உட்பட 13 முக்கிய விமான நிலையங்களில் பயணிகளிடம் வசூலிக்கப்படும் யு.டி.எப். பயன்பாட்டு கட்டணம் 25 சதவீதம் வரை உயர வாய்ப்புள்ளதாகத் தகவல் வெளியாகியுள்ளது.\nமுனைய விரிவாக்கம், ஓடுபாதை பராமரிப்பு, நவீன பாதுகாப்பு வசதிகளுக்காக இந்தக் கட்டணம் டிக்கெட் கட்டணத்துடன் சேர்த்து வசூலிக்கப்படுகிறது.\nதற்போதைய கட்டண ஒப்பந்தம் அடுத்த ஆண்டு மார்ச் 31ஆம் தேதியுடன் முடிகிறது; புதிய கட்டண விகிதங்களை நிர்ணயிக்கும் பணிகள் தொடங்கியுள்ளன.\nசென்னை, திருச்சி சர்வதேச விமான நிலையங்களில் பெருமளவு முதலீடு செய்யப்பட்டுள்ளதால் கட்டணம் உயர்த்தப்படலாம் எனக் கூறப்படுகிறது.\nவெளிநாடு செல்லும் தொழிலாளர்கள், மாணவர்கள், குடும்பத்துடன் பயணிப்போருக்கு இது சுமையாக இருக்கும்.\n\nTrichy airport user fee may rise 25% | Trichy news\n📍 திருச்சி விமான நிலையம், திருச்சி மாவட்டம் | 30 நவம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Airport",
+   "prompts": "A wide shot of the Trichy International Airport terminal exterior during the day. The main subject is the modern airport building with its distinct architecture, standing prominently against the sky. The place is the Trichy International Airport in Trichy district, featuring the terminal structure and the apron area. People are seen from a distance, walking towards the entrance; they are travelers in casual clothes, some carrying bags, moving in a steady flow. No specific vehicles are in the immediate foreground, but the tarmac of the apron is visible. The time is daylight with clear weather, casting soft shadows on the building facade. The camera is positioned at eye level, 35 mm lens, wide enough to capture the scale of the terminal and the open space in front, emphasizing the location as a major transport hub. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail shot of an airline ticket or a boarding pass held in a hand, or lying on a counter, symbolizing the fee hike. The object is the primary focus, representing the cost increase mentioned in the news. The background is blurred, showing the interior of the airport terminal with check-in counters and digital screens (unreadable). People are not clearly visible, only the hand holding the ticket or the counter surface. The lighting is bright, typical of an indoor airport environment. The camera is close-up, 50 mm lens, focusing sharply on the paper document to highlight the financial aspect of the travel. This scene visually represents the 'user fee' mentioned in the headline without showing any readable text or specific numbers. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamalar.com/news/tamil-nadu-news/utilization-charges-at-airports-go-up-by-25/4390243",
+   "published": "2026-11-30T18:12:28+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b) - fact-check: no problems found",
+   "note": "free-model draft anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b, 12 attempt(s), 0 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796044705/trichy360/y97reluvfypxoyfzgisj.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796044724/trichy360/eq1wkqewuvquzhergrzg.jpg"
    ]
   }
  ]
