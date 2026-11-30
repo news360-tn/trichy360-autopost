@@ -3,18 +3,18 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/damage-to-temple-inscriptions-police-station-siege/4390417",
-  "manual link added: https://tamil.abplive.com/news/trichy/woman-assistant-and-her-husband-sentenced-to-3-years-in-prison-for-accepting-a-bribe-of-rs-10-000-trichy-special-court-delivers-a-stern-verdict-tnn-280865/amp",
+  "manual link added: https://www.maalaimalar.com/news/puducherry/promising-to-secure-a-jipmer-canteen-contract-rs-44-lakhs-cheating",
+  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/dmk-clash-at-stalin-s-reception/4390507",
   "candidate filter: collected=2",
   "to write: 2 Trichy district candidates (max 2 stories)",
   "round: top 2 of 2 candidates",
   "candidates waiting: 2 Trichy; time left 79 min",
-  "try (N) manual=True: https://tamil.abplive.com/news/trichy/woman-assistant-and-he",
-  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/damage-to-tem",
+  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/dmk-clash-at-",
+  "try (N) manual=True: https://www.maalaimalar.com/news/puducherry/promising-to-sec",
   "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
   "posting job started at once",
   "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
-  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 77 min",
+  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 78 min",
   "filed: 2 Trichy district stories (target 2), reels only",
   "queue: 0 news waiting to be written",
   "All News sheet: {\"ok\":true,\"added\":2,\"updated\":0}"
@@ -26,167 +26,160 @@
   "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing ",
-  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing ",
-  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing ",
-  "switching away from gemini/gemini-3-flash-preview for 10 min",
-  "ok groq/openai/gpt-oss-120b (7s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "ok anthropic/claude-haiku-5-5",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok groq/openai/gpt-oss-120b (3s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "ok anthropic/claude-haiku-5-5",
+  "ok groq/openai/gpt-oss-120b (7s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "switching away from groq/openai/gpt-oss-120b for 10 min",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "switching away from groq/openai/gpt-oss-120b for 10 min",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok groq/qwen/qwen3.8-27b (3s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "ok groq/qwen/qwen3.8-27b (4s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "ok groq/qwen/qwen3.8-27b (0s)",
+  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
   "ok groq/qwen/qwen3.8-27b (1s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "switching away from groq/qwen/qwen3.8-27b for 10 min",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "ok anthropic/claude-haiku-5-5"
  ],
  "stories": [
   {
-   "tamil_headline": "லால்குடி அருகே கோவில் கல்வெட்டுகள் சேதம்: போலீஸ் ஸ்டேஷன் முற்றுகை",
-   "english_headline": "Lalgudi temple iron door and inscriptions damaged; villagers besiege police station demanding arrest",
+   "tamil_headline": "ஸ்டாலின் வரவேற்பில் தி.மு.க.வினர் மோதல்: அயலக அமைப்பாளர் காயம்",
+   "english_headline": "DMK clash at Trichy airport while welcoming Stalin; overseas wing organiser injured",
    "category": "Crime & Safety",
-   "location": "L. Abishegapuram near Lalgudi, Trichy district",
+   "location": "Trichy airport, Trichy district",
    "importance": "Medium",
-   "scope": "local",
+   "scope": "",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "கோவில் சேதம்",
-    "loc": "லால்குடி",
-    "hl1": "லால்குடியில் கோவில் கல்வெட்டுகள் சேதம்",
-    "hl2": "போலீஸ் ஸ்டேஷன் முற்றுகை",
+    "cat": "மோதல்",
+    "loc": "திருச்சி விமான நிலையம்",
+    "hl1": "திருச்சி விமான நிலையத்தில் மோதல்",
+    "hl2": "அயலக அமைப்பாளர் காயம்",
     "slides": [
      {
       "title": "என்ன நடந்தது?",
       "lines": [
-       "எல்.அபிஷேகபுரம் மகா கணபதி கோவில் இரும்பு கதவு உடைப்பு",
-       "மர்ம நபர்கள் பழமையான கல்வெட்டுகளை சேதப்படுத்தினர்",
-       "மூன்று நாட்களுக்கு முன் நள்ளிரவில் நடந்தது"
+       "ஸ்டாலினை வரவேற்க வந்த தி.மு.க.வினருக்குள் மோதல்",
+       "திருச்சி விமான நிலையத்தில் இன்று (நவ. 30) நடந்தது",
+       "முன்பகை காரணமாக வாக்குவாதம் ஏற்பட்டது"
       ]
      },
      {
-      "title": "மக்கள் போராட்டம்",
+      "title": "யார்? எப்படி?",
       "lines": [
-       "புகார் செய்தும் நடவடிக்கை இல்லை என கிராம மக்கள்",
-       "லால்குடி போலீஸ் ஸ்டேஷனை கிராம மக்கள் முற்றுகையிட்டனர்",
-       "குற்றவாளிகளை கைது செய்ய வலியுறுத்தினர்"
+       "உஸ்பெஸ்கிஸ்தான் தி.மு.க. அயலக அமைப்பாளர் டாக்டர் காதர் காயம்",
+       "விஜய் மற்றும் ஆதரவாளர்கள் தாக்கியதாக புகார்",
+       "முன்னாள் அமைச்சர் நேரு இரு தரப்பையும் சமாதானப்படுத்தினார்"
       ]
      },
      {
-      "title": "போலீசார் உறுதி",
+      "title": "அடுத்து என்ன?",
       "lines": [
-       "சேதப்படுத்தியவர்கள் மீது உரிய நடவடிக்கை எடுக்கப்படும் என",
-       "உறுதி அளித்த பின் கிராம மக்கள் கலைந்து சென்றனர்"
+       "டாக்டர் காதர் விமான நிலைய போலீசில் புகார் அளித்தார்",
+       "திருச்சி அரசு மருத்துவமனையில் சிகிச்சை பெறுகிறார்",
+       "ஸ்டாலின் தஞ்சை படத்திறப்பு விழாவுக்கு சென்றார்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "லால்குடி அருகே எல்.அபிஷேகபுரத்தில் உள்ள நூற்றாண்டுகள் பழமையான மகா கணபதி கோவிலின் கல்வெட்டுகள் சேதப்படுத்தப்பட்டிருப்பது பெரும் அதிர்ச்சியை ஏற்படுத்தியுள்ளது. மூன்று நாட்களுக்கு முன் நள்ளிரவில் மர்ம நபர்கள் கோவிலின் இரும்பு கதவை உடைத்து உள்ளே நுழைந்துள்ளனர். இதையடுத்து, அவர்கள் கோவிலுக்குள் இருந்த பழமையான கல்வெட்டுகளை சேதப்படுத்தியுள்ளனர். இது குறித்து புகார் அளித்தும் எந்த நடவடிக்கையும் எடுக்கப்படவில்லை என்பதால், கிராம மக்கள் லால்குடி போலீஸ் ஸ்டேஷனை முற்றுகையிட்டு போராட்டத்தில் ஈடுபட்டனர். குற்றவாளிகளை கைது செய்ய வலியுறுத்தினர். சேதப்படுத்தியவர்கள் மீது உரிய நடவடிக்கை எடுக்கப்படும் என்று போலீசார் உறுதி அளித்த பின்னர், கிராம மக்கள் கலைந்து சென்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 லால்குடி அருகே கோவில் கல்வெட்டுகள் சேதம்: போலீஸ் ஸ்டேஷன் முற்றுகை\n\n📰 முழு விவரம்:\nலால்குடி அருகே எல்.அபிஷேகபுரத்தில் உள்ள நூற்றாண்டுகள் பழமையான மகா கணபதி கோவிலின் இரும்பு கதவை உடைத்த மர்ம நபர்கள், உள்ளே இருந்த பழமையான கல்வெட்டுகளை சேதப்படுத்தினர். மூன்று நாட்களுக்கு முன் நள்ளிரவில் இது நடந்தது.\nபுகார் அளித்தும் நடவடிக்கை எடுக்கப்படாததால் கிராம மக்கள் லால்குடி போலீஸ் ஸ்டேஷனை முற்றுகையிட்டு போராட்டத்தில் ஈடுபட்டனர். குற்றவாளிகளை கைது செய்ய வலியுறுத்தினர்.\nசேதப்படுத்தியவர்கள் மீது உரிய நடவடிக்கை எடுக்கப்படும் என்று போலீசார் உறுதி அளித்த பின் கிராம மக்கள் கலைந்து சென்றனர்.\n\n📍 இடம்: எல்.அபிஷேகபுரம், லால்குடி அருகே, திருச்சி மாவட்டம்\n🗓️ நாள்: மூன்று நாட்களுக்கு முன், நள்ளிரவு\n👮 நடவடிக்கை: குற்றவாளிகள் மீது உரிய நடவடிக்கை எடுக்கப்படும் என போலீசார் உறுதி\n\nLalgudi temple inscriptions damaged, villagers protest | Trichy news\n📍 லால்குடி, திருச்சி மாவட்டம் | 30 நவம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Lalgudi #TrichyNews #திருச்சி",
-   "prompts": "A large crowd of villagers stands in front of the Lalgudi police station gate, facing the building in a state of protest. The location is the police station near L. Abishegapuram in Trichy district, a standard government building with a concrete facade and a metal gate. The villagers, a mix of men and women, are seen from behind and at a distance, wearing casual local clothing such as shirts, trousers, and sarees. They are standing still, facing the police officers who are positioned near the gate. No specific vehicles are visible in the immediate foreground. The scene is set during daylight hours with clear visibility. The camera is positioned at eye level, using a 35 mm lens to capture the width of the crowd and the police station entrance, emphasizing the confrontation between the villagers and the law enforcement officers. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up view of the metal gate of the Lalgudi police station, which is the focal point of the villagers' protest. The gate is made of vertical iron bars, typical of government buildings in the region. Behind the gate, the uniformed khaki-clad police officers are visible, standing guard. The focus is on the barrier between the protesters and the police, symbolizing the demand for action. The concrete wall of the police station forms the background. The lighting is natural daylight, casting soft shadows on the metal bars. The camera is slightly high, looking down at the gate and the officers behind it, with a 35 mm lens to keep the details of the gate and the uniforms sharp while blurring the background slightly. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamalar.com/news/tamil-nadu-news/damage-to-temple-inscriptions-police-station-siege/4390417",
-   "published": "2026-11-30T19:14:22+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b) - fact-check: no problems found",
-   "note": "free-model draft anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b, 11 attempt(s), 0 validator problem(s)",
+   "reel_script": "திருச்சி விமான நிலையத்தில் ஸ்டாலினை வரவேற்க வந்த தி.மு.க.வினருக்குள் மோதல் ஏற்பட்டது. இன்று நவம்பர் 30ஆம் தேதி, முன்பகை காரணமாக இரு தரப்புக்கும் இடையே வாக்குவாதம் ஏற்பட்டு, அது மோதலாக மாறியது. உஸ்பெஸ்கிஸ்தான் நாட்டின் தி.மு.க. அயலக அமைப்பாளர் டாக்டர் காதர் மற்றும் அவரது தந்தை, திருச்சி மாநகர நிர்வாகி துபேல் அகமது ஆகியோர் விமான நிலையம் வந்திருந்தனர். இதன்போது, விஜய் மற்றும் அவரது ஆதரவாளர்கள் தாக்கியதில் டாக்டர் காதர் காயமடைந்தார். இந்நிலையில், முன்னாள் அமைச்சர் நேரு இரு தரப்பையும் சமாதானப்படுத்தினார். பின்னர், டாக்டர் காதர் விமான நிலைய போலீசில் புகார் அளித்து, திருச்சி அரசு மருத்துவமனையில் சிகிச்சைக்கு சேர்ந்தார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 திருச்சி விமான நிலையத்தில் தி.மு.க.வினருக்குள் மோதல்: அயலக அமைப்பாளர் காயம்\n\n📰 முழு விவரம்:\nஸ்டாலினை வரவேற்க திருச்சி விமான நிலையம் வந்த தி.மு.க.வினருக்குள் இன்று (நவ. 30) மோதல் ஏற்பட்டது. முன்பகை காரணமாக இரு தரப்புக்கும் இடையே வாக்குவாதம் ஏற்பட்டது.\nஉஸ்பெஸ்கிஸ்தான் நாட்டின் தி.மு.க. அயலக அமைப்பாளர் டாக்டர் காதர் காயமடைந்தார். விஜய் மற்றும் ஆதரவாளர்கள் தாக்கியதாக அவர் குற்றம் சாட்டினார். முன்னாள் அமைச்சர் நேரு இரு தரப்பையும் சமாதானப்படுத்தினார்.\n📍 இடம்: திருச்சி விமான நிலையம்\n🗓️ நாள்: நவ. 30\n👮 நடவடிக்கை: டாக்டர் காதர் விமான நிலைய போலீசில் புகார் அளித்தார்\n🏥 டாக்டர் காதர் திருச்சி அரசு மருத்துவமனையில் சிகிச்சை பெறுகிறார்\nஸ்டாலின் தஞ்சையில் முன்னாள் எம்.எல்.ஏ. ராமச்சந்திரன் படத்திறப்பு விழாவில் பங்கேற்க சென்றார்.\n\nDMK clash Trichy airport, overseas wing injured | Trichy news\n📍 திருச்சி விமான நிலையம், திருச்சி மாவட்டம் | 30 நவம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #TrichyPolitics",
+   "prompts": "A tense confrontation unfolds inside the arrival hall of Trichy International Airport as two groups of political supporters face off. The main action is a physical shoving match between men in shirts and trousers, with a former minister in a white shirt stepping between them to mediate. The place is the modern airport terminal with high ceilings, glass walls, and check-in counters in the background. People include a cluster of about ten men in the center, some raising hands in argument, while Tamil Nadu police officers in khaki uniforms stand at the periphery, observing the situation from a distance. No specific vehicles are visible in this indoor shot, but luggage trolleys and airport seating are present. The time is daytime with bright artificial lighting from the ceiling. The camera is at eye level, 35 mm, capturing the width of the terminal to show the scale of the crowd and the police presence. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up view of the aftermath of the clash at the Trichy airport, focusing on the medical attention being given to the injured party member. The subject is a man in a white shirt sitting on a plastic chair, holding his arm, while a doctor in a white coat examines him. The place is the waiting area near the airport exit, with blurred background of travelers and airport staff. People include the injured man, the doctor, and a police officer in khaki standing nearby taking notes. Objects include a first-aid kit on a small table and a police notebook. The time is daytime with natural light coming from the airport windows. The camera is slightly high, 35 mm, focusing on the interaction between the doctor and the patient to highlight the injury resulting from the political dispute. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamalar.com/news/tamil-nadu-news/dmk-clash-at-stalin-s-reception/4390507",
+   "published": "2026-11-30T20:02:02+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): காஜாமலை ('முன்னதாக, முன்னாள் அமைச்சர் நேரு, கே.கே.நகர் பகுதி செயலரும்,')",
+   "note": "free-model draft anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b, 13 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796051590/trichy360/rauqdlabpjrbtejs9u7v.jpg",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796051593/trichy360/cptzihbadtushsqzqlbq.jpg"
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796055455/trichy360/fxd6zph9rgucnk88zi3x.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796055460/trichy360/wnx0ohs9mg5oyg0qvsdt.jpg"
    ]
   },
   {
-   "tamil_headline": "திருச்சியில் லஞ்சம் வாங்கிய ஆர்டிஓ உதவியாளருக்கு 3 ஆண்டு சிறை",
-   "english_headline": "Trichy RTO assistant and husband get 3 years jail for taking Rs 10,000 bribe",
+   "tamil_headline": "ஜிப்மர் கேண்டின் ஒப்பந்தம் பெயரில் ரூ.44 லட்சம் மோசடி: பெண் உட்பட 2 பேர் மீது வழக்கு",
+   "english_headline": "Two including a woman booked for cheating Thirupattinam man of Rs 44 lakh with false JIPMER canteen contract",
    "category": "Crime & Safety",
-   "location": "Trichy city, Trichy district",
+   "location": "Thirupattinam, Karaikal district (Puducherry state) - Trichy district links to Srirangam",
    "importance": "Medium",
-   "scope": "district",
+   "scope": "",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "லஞ்சம் தீர்ப்பு",
-    "loc": "திருச்சி",
-    "hl1": "திருச்சியில் லஞ்சம்: 3 ஆண்டு சிறை",
-    "hl2": "ரூ.10 ஆயிரம் லஞ்சம் வழக்கு",
+    "cat": "மோசடி வழக்கு",
+    "loc": "திருப்பட்டினம்",
+    "hl1": "திருப்பட்டினம்: ரூ.44 லட்சம் மோசடி",
+    "hl2": "ஜிப்மர் கேண்டின் ஒப்பந்தம்",
     "slides": [
      {
       "title": "என்ன நடந்தது?",
       "lines": [
-       "ஆர்.டி.ஓ. அலுவலக பெண் உதவியாளர் மற்றும் கணவருக்கு <b>3",
-       "ரூ.10 ஆயிரம் லஞ்சம் கேட்டுப் பெற்றதாக வழக்கு",
-       "இருவருக்கும் தலா <b>ரூ.10 ஆயிரம்</b> அபராதம்"
+       "திருப்பட்டினம் கணபதியிடம் ரூ.43,92,750 மோசடி",
+       "ஜிப்மரில் ஊழியர் கேண்டின் ஒப்பந்தம் வாங்கித் தருவதாகக் கூறி",
+       "போலி ஆவணங்களை இ-மெயிலில் அனுப்பி நம்ப வைத்தனர்"
       ]
      },
      {
-      "title": "புகார் பின்னணி",
+      "title": "யார் மீது வழக்கு?",
       "lines": [
-       "முன்னாள் கவுன்சிலர் வனிதா, சாலை ஆக்கிரமிப்பு குறித்து",
-       "புகார் மீது நடவடிக்கை எடுக்க லஞ்சம் கேட்கப்பட்டது",
-       "லஞ்ச ஒழிப்புத்துறையில் புகார் அளிக்கப்பட்டது"
+       "ஸ்ரீரங்கத்தைச் சேர்ந்த 2 பேர் மீது வழக்கு",
+       "திருப்பட்டினம் போலீசில் கணபதி புகார்",
+       "இருவரும் தலைமறைவாக உள்ளனர்"
       ]
      },
      {
-      "title": "கைது மற்றும்",
+      "title": "பணம் திரும்பியது?",
       "lines": [
-       "லஞ்சம் பெற்றபோது இருவரும் கையும் களவுமாக கைது",
-       "திருச்சி ஊழல் தடுப்பு வழக்குகள் சிறப்பு நீதிமன்றம் தீர்ப்பு",
-       "நீதிபதி சண்முகப்பிரியா நேற்று முன்தினம் தீர்ப்பு வழங்கினார்"
+       "ரூ.6,47,190 மட்டும் திருப்பிக் கொடுக்கப்பட்டது",
+       "மீதமுள்ள <b>ரூ.37,45,560</b> இன்னும் திருப்பித் தரப்படவில்லை",
+       "போலீசார் இருவரையும் தேடி வருகின்றனர்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சியில் லஞ்சம் வாங்கிய வருவாய் கோட்டாட்சியர் அலுவலக பெண் உதவியாளருக்கும் அவரது கணவருக்கும் 3 ஆண்டு சிறை. திருச்சி ஊழல் தடுப்பு வழக்குகள் சிறப்பு நீதிமன்றம் இந்தத் தீர்ப்பை வழங்கியது. இருவருக்கும் தலா ரூ.10 ஆயிரம் அபராதமும் விதிக்கப்பட்டது. உறையூர் 57-வது வார்டின் முன்னாள் அ தி மு க கவுன்சிலர் வனிதா, 2009-ம் ஆண்டு வருவாய் கோட்டாட்சியர் அலுவலகத்தில் புகார் அளித்தார். அண்ணாமலைநகர் தாஜ்மகால் சாலையில் மாநகராட்சிச் சாலை சட்டவிரோதமாக ஆக்கிரமிக்கப்பட்டதாக அவர் குறிப்பிட்டிருந்தார். புகார் மீது நடவடிக்கை எடுக்க ரோசிலின் மாலினியும் அவரது கணவர் கிருஷ்ணமூர்த்தியும் ரூ.10 ஆயிரம் லஞ்சம் கேட்டனர். லஞ்சம் கொடுக்க விரும்பாத வனிதா, லஞ்ச ஒழிப்புத்துறையில் புகார் அளித்தார். ரூ.10 ஆயிரம் லஞ்சம் பெற்றபோது இருவரும் கையும் களவுமாகக் கைது செய்யப்பட்டனர். பல ஆண்டுகள் நடைபெற்ற வழக்கில் நீதிபதி சண்முகப்பிரியா நேற்று முன்தினம் தீர்ப்பு வழங்கினார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 திருச்சியில் லஞ்சம் வாங்கிய ஆர்டிஓ பெண் உதவியாளருக்கு 3 ஆண்டு சிறை\n\n📰 முழு விவரம்:\nதிருச்சி ஆர்.டி.ஓ. அலுவலக பெண் உதவியாளர் ரோசிலின் மாலினி மற்றும் அவரது கணவர் கிருஷ்ணமூர்த்திக்கு தலா 3 ஆண்டுகள் சிறைத் தண்டனை விதித்து திருச்சி ஊழல் தடுப்பு வழக்குகள் சிறப்பு நீதிமன்றம் தீர்ப்பளித்துள்ளது. இருவருக்கும் தலா ரூ.10 ஆயிரம் அபராதமும் விதிக்கப்பட்டது.\nஉறையூர் 57-வது வார்டின் முன்னாள் அ.தி.மு.க. கவுன்சிலர் வனிதா, அண்ணாமலைநகர் தாஜ்மகால் சாலை ஆக்கிரமிப்பு குறித்து 2009-ம் ஆண்டு ஆர்.டி.ஓ. அலுவலகத்தில் புகார் அளித்திருந்தார்.\nஅந்தப் புகார் மீது நடவடிக்கை எடுக்க ரூ.10 ஆயிரம் லஞ்சம் கேட்கப்பட்டதால், வனிதா லஞ்ச ஒழிப்புத்துறையில் புகார் அளித்தார்.\nலஞ்சம் பெற்றபோது ரோசிலின் மாலினியும் கிருஷ்ணமூர்த்தியும் கையும் களவுமாகக் கைது செய்யப்பட்டனர்.\nநேற்று முன்தினம் நீதிபதி (பொறுப்பு) சண்முகப்பிரியா தீர்ப்பு வழங்கினார்.\n\nTrichy RTO assistant bribe case, 3 years jail | Trichy news\n📍 திருச்சி, திருச்சி மாவட்டம் | 30 நவம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Trichy",
-   "prompts": "A special anti-corruption court in Tiruchirappalli city delivers its verdict as a woman office assistant and her husband stand before the bench, sentenced to three years in jail each. The setting is a government court hall in the city, with wooden benches, a raised judge's desk, ceiling fans and tubelights, and a few lawyers in black coats seen from behind. The couple is shown from behind or far away, the woman in a saree and the man in a shirt and trousers, with Tamil Nadu police in khaki standing nearby. Papers and case files lie on the table in front. Daylight enters through tall windows, and the mood is solemn and formal. Taken at eye level with a 35 mm lens, wide enough to show the full hall, the government building, and the people from a distance. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up on a stack of case files and a bundle of cash notes placed on a wooden table in a government court office, the Rs 10,000 bribe and the complaint paperwork forming the focus. A pile of Indian rupee notes in bundles sits beside a folder of official papers tied with string, with a khaki-uniformed police officer's sleeve visible at the edge of the frame. The table is wooden and worn, lit by soft daylight from a window. No readable text or labels are visible. The background is blurred to show a government office room with a ceiling fan above. Taken at a slightly high angle with a 35 mm lens, shallow depth of field, focused on the money and papers. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://tamil.abplive.com/news/trichy/woman-assistant-and-her-husband-sentenced-to-3-years-in-prison-for-accepting-a-bribe-of-rs-10-000-trichy-special-court-delivers-a-stern-verdict-tnn-280865/amp",
-   "published": "2026-11-30T17:49:22+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
+   "reel_script": "திருப்பட்டினத்தைச் சேர்ந்த கணபதியிடம் ரூ.43 லட்சத்துக்கும் மேல் மோசடி நடந்துள்ளது. ஜிப்மரில் ஊழியர் கேண்டின் ஒப்பந்தம் வாங்கித் தருவதாகக் கூறி இந்த மோசடி நடந்துள்ளது. ஸ்ரீரங்கத்தைச் சேர்ந்த 2 பேர் இதில் ஈடுபட்டதாகப் புகார் கூறப்பட்டுள்ளது. போலி ஆவணங்களைத் தயாரித்து, அவற்றை உண்மை போல இ-மெயில் மூலம் அனுப்பி கணபதியை நம்ப வைத்தனர். அதை நம்பிய கணபதி பல கட்டமாக மொத்தம் ரூ.43,92,750 கொடுத்தார். ஆனால் கேண்டின் ஒப்பந்தம் கிடைக்கவில்லை. தான் ஏமாற்றப்பட்டதை உணர்ந்த கணபதி பணத்தைத் திரும்பக் கேட்டார். அவர்கள் ரூ.6,47,190 மட்டும் திருப்பிக் கொடுத்தனர். மீதமுள்ள ரூ.37,45,560 இன்னும் திருப்பித் தரப்படவில்லை. இதுகுறித்து கணபதி திருப்பட்டினம் போலீசில் புகார் செய்தார். போலீசார் வழக்குப் பதிவு செய்து, தலைமறைவாக உள்ள 2 பேரையும் தேடி வருகின்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 திருப்பட்டினம்: ஜிப்மர் கேண்டின் ஒப்பந்தம் பெயரில் ரூ.44 லட்சம் மோசடி\n\n📰 முழு விவரம்:\nபுதுவை மாநிலம் காரைக்கால் மாவட்டம் திருப்பட்டினம், காந்தி சாலையைச் சேர்ந்த கணபதி (38 வயது) என்பவரிடம், ஸ்ரீரங்கத்தைச் சேர்ந்த 2 பேர் ஜிப்மரில் ஊழியர் கேண்டின் ஒப்பந்தம் வாங்கித் தருவதாகக் கூறி மோசடி செய்துள்ளனர்.\nஅதற்காகப் போலி ஆவணங்களைத் தயாரித்து, அவற்றை உண்மை போல இ-மெயில் மூலம் அனுப்பி அவரை நம்ப வைத்தனர்.\nஅதை நம்பிய கணபதி பல கட்டமாக மொத்தம் ரூ.43,92,750 கொடுத்தார். ஆனால் ஒப்பந்தம் கிடைக்கவில்லை.\nபணத்தைத் திரும்பக் கேட்டபோது ரூ.6,47,190 மட்டும் திருப்பிக் கொடுக்கப்பட்டது. மீதமுள்ள ரூ.37,45,560 இன்னும் திருப்பித் தரப்படவில்லை.\nஇதுகுறித்து கணபதி திருப்பட்டினம் போலீசில் புகார் செய்தார். போலீசார் வழக்குப் பதிவு செய்து, தலைமறைவாக உள்ள 2 பேரைத் தேடி வருகின்றனர்.\n\n👮 நடவடிக்கை: வழக்குப் பதிவு; 2 பேர் தேடப்படுகின்றனர்\n🏢 புகார்: திருப்பட்டினம் போலீஸ்\nபணம் கொடுப்பதற்கு முன் ஒப்பந்தம் குறித்த ஆவணங்களை அதிகாரபூர்வமாகச் சரிபார்த்துக்கொள்ளுங்கள்.\n\nThirupattinam man cheated of Rs 44 lakh in JIPMER canteen contract fraud | Trichy news\n📍 திருப்பட்டினம், காரைக்கால் | 30 நவம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Thirupattinam #மோசடி #TrichyNews",
+   "prompts": "A Puducherry police sub-inspector in khaki stands with a complainant outside Thirupattinam police station in Karaikal district, as the case of a fake JIPMER canteen contract fraud is registered. The station is a single-storey government building with a verandah, a tiled roof and a few parked two-wheelers in front. Two men in shirts and veshti sit on a bench in the background, seen from behind and far away, while a woman in a cotton saree stands near the entrance, also from behind. A police jeep with its door open is parked at the gate. It is bright daylight with soft clouds. Camera at eye level, 35 mm, wide enough to show the station gate, the verandah and the road. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up on a table inside a small office in Thirupattinam police station: a stack of printed papers with official-style letterhead blank of any readable text, a laptop slightly open, and a bundle of rupee notes beside a plastic file folder. A police officer's khaki sleeve rests at the edge of the frame, and a blurred fan turns in the background. The papers show no legible words, names or numbers. Natural window light falls across the table during the day. Camera slightly above the table, 35 mm, shallow depth of field to keep the documents in focus while the background softens. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.maalaimalar.com/news/puducherry/promising-to-secure-a-jipmer-canteen-contract-rs-44-lakhs-cheating",
+   "published": "2026-11-30T15:08:39Z",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): திருச்சி ('இவரிடம் திருப்பட்டினம், திருச்சி ஸ்ரீரங்கத்தை சேர்ந்த 2 பேர்')",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796051604/trichy360/st6gzsohxaunb40ec0f3.jpg",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796051608/trichy360/eg8chhcqwp2o8d9yryvw.jpg"
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796055468/trichy360/r663mqljopmsmr9uvnmv.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796055471/trichy360/e2rrietves98wiasoref.jpg"
    ]
   }
  ]
