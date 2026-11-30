@@ -42,7 +42,7 @@ jobs:
         run: python experimental_i2v/build_preview.py
       - name: Explain skipped render when inputs are absent
         if: hashFiles('experimental_i2v/input/story.json') == ''
-        run: echo "Tests passed. Add story.json, 3-5 scene images and Valluvar voice audio under experimental_i2v/input/ to render a preview."
+        run: echo "Tests passed. Add story.json with reviewed narration_text (or voice audio) and 3-5 scene images under experimental_i2v/input/ to render a preview."
       - name: Upload preview artifact
         if: hashFiles('experimental_i2v/output/trichy360_preview.mp4') != ''
         uses: actions/upload-artifact@v4
