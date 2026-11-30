@@ -9,7 +9,7 @@
   "input_dir": "experimental_i2v/input",
   "output_dir": "experimental_i2v/output",
   "voice_required": true,
-  "voice_note": "Reuse existing ta-IN-ValluvarNeural narration audio; do not generate a new voice.",
+  "voice_note": "Use existing voice audio when supplied; otherwise generate free Tamil narration with Microsoft Edge TTS voice ta-IN-ValluvarNeural at +12% rate and +4Hz pitch from reviewed narration_text.",
   "source_url_destination": "caption_metadata_and_first_comment",
   "illustrative_disclosure_ta": "AI மூலம் உருவாக்கப்பட்ட பிரதிநிதித்துவக் காட்சிகள்",
   "publish_enabled": false
