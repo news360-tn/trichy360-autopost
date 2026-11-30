@@ -87,6 +87,7 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-11-30 | `3e4c585` | Allow validation-only preview workflow runs without private media |
 | 2026-11-30 | `03a2793` | Clarify still-image transition behavior |
 | 2026-11-30 | `47228cd` | Scale official logo for preview overlay |
 | 2026-11-30 | `d5dc3d5` | Add story validation unit tests |
@@ -116,5 +117,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-11-30 | `78977ed` | stories shared / Instagram pause |
 | 2026-11-30 | `e6289ed` | stories shared / Instagram pause |
 | 2026-11-30 | `42d32a0` | stories shared / Instagram pause |
-| 2026-11-30 | `6a0c0e2` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
