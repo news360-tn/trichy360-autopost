@@ -87,6 +87,11 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-01 | `8f32806` | Add free Edge TTS dependency for experimental preview |
+| 2026-12-01 | `84847f4` | Add free Tamil Edge TTS fallback to experimental preview |
+| 2026-11-30 | `fb103df` | stories shared / Instagram pause |
+| 2026-11-30 | `8f31e26` | stories shared / Instagram pause |
+| 2026-11-30 | `1ad04f2` | stories shared / Instagram pause |
 | 2026-11-30 | `3e4c585` | Allow validation-only preview workflow runs without private media |
 | 2026-11-30 | `03a2793` | Clarify still-image transition behavior |
 | 2026-11-30 | `47228cd` | Scale official logo for preview overlay |
@@ -112,9 +117,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-11-30 | `6b6b0f3` | stories shared / Instagram pause |
 | 2026-11-30 | `038df7b` | stories shared / Instagram pause |
 | 2026-11-30 | `91f222a` | stories shared / Instagram pause |
-| 2026-11-30 | `d5da1cb` | stories shared / Instagram pause |
-| 2026-11-30 | `8cc4cda` | stories shared / Instagram pause |
-| 2026-11-30 | `78977ed` | stories shared / Instagram pause |
-| 2026-11-30 | `e6289ed` | stories shared / Instagram pause |
-| 2026-11-30 | `42d32a0` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
