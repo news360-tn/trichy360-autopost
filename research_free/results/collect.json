@@ -3,195 +3,252 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinamalar.com/news/tamil-nadu-district-news-trichirappalli/trisha-charitable-trust-inaugurated-in-trichy/4389646",
-  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Nov/29/தொகுதி-மறுசீரமைப்பால்-நாடாளுமன்றம்-முக்கியத்துவமில்லாத-அமைப்பாக-மாறும்",
-  "manual link added: https://www.hindutamil.in/news/tamilnadu/cm-vijay-to-visit-trichy-tomorrow-2",
+  "manual link added: https://pukaarpetti.dailythanthi.com/transportation/news-69002",
+  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/does-the-dmk-have-a-place-in-the-bjp-cabinet-this-is-what-nainar-nagendran-said/4389654",
+  "manual link added: https://www.dailythanthi.com/news/tamilnadu/chief-minister-vijay-to-visit-trichy-on-dec-1-participate-in-government-programs",
   "candidate filter: collected=3",
   "to write: 3 Trichy district candidates (max 3 stories)",
   "round: top 3 of 3 candidates",
   "candidates waiting: 3 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.hindutamil.in/news/tamilnadu/cm-vijay-to-visit-t",
-  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
-  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-district-news-tric",
-  "skip (N) could not open:  [https://www.dinamalar.com/news/tamil-nadu-district-news-tric] 404 Client Error: Not Found for url: https://www.dinamalar.com/news/tamil-nadu-d",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})",
+  "try (N) manual=True: https://www.dailythanthi.com/news/tamilnadu/chief-minister-v",
+  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/does-the-dmk-",
+  "try (N) manual=True: https://pukaarpetti.dailythanthi.com/transportation/news-690",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
   "posting job started at once",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 5})",
-  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 2}, time left 77 min",
-  "filed: 2 Trichy district stories (target 3), reels only",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 6})",
+  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 3}, time left 78 min",
+  "filed: 3 Trichy district stories (target 3), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":2,\"updated\":1}"
+  "All News sheet: {\"ok\":true,\"added\":3,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.6-flash",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.6-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
-  "ok gemini/gemini-3-flash-preview (11s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to generate JSON. Please adjust your prompt. See 'failed_gener",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok groq/openai/gpt-oss-120b (5s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
+  "dead for this round: gemini/gemini-3-flash-preview",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "ok anthropic/claude-haiku-5-5",
-  "ok groq/openai/gpt-oss-120b (2s)",
-  "ok anthropic/claude-haiku-5-5",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
+  "ok groq/qwen/qwen3.8-27b (3s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "ok anthropic/claude-haiku-5-5",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "ok gemini/gemini-3.5-flash (16s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok groq/openai/gpt-oss-120b (6s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "switching away from groq/openai/gpt-oss-120b for 10 min",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "ok anthropic/claude-haiku-5-5",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "switching away from groq/qwen/qwen3.8-27b for 10 min",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "switching away from groq/openai/gpt-oss-120b for 10 min",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "ok anthropic/claude-haiku-5-5"
  ],
  "stories": [
   {
-   "tamil_headline": "தொகுதி மறுசீரமைப்பு: நாடாளுமன்றம் முக்கியத்துவம் இழக்கும் ஆபத்து",
-   "english_headline": "Delimitation may make Parliament a rubber stamp, warns MDMK's Durai Vaiko",
+   "tamil_headline": "திமுக ஆதரவுக்கு நயினார் நாகேந்திரன் நன்றி; திருப்பரங்குன்றத் தீபம் குறித்து விமர்சனம்",
+   "english_headline": "Nainar Nagendran thanks DMK for delimitation bill support; criticises Tamil Nadu govt on Thiruparankundram lamp verdict",
    "category": "Government & Services",
-   "location": "Trichy airport, Trichy district",
+   "location": "Trichy city, Trichy district",
    "importance": "Medium",
    "scope": "district",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "அரசியல் கருத்து",
-    "loc": "திருச்சி விமான நிலையம்",
-    "hl1": "திருச்சி விமான நாடாளுமன்றம் பாதிப்பு",
-    "hl2": "தொகுதி மறுசீரமைப்பு மசோதா",
+    "cat": "அரசியல் செய்தி",
+    "loc": "திருச்சி",
+    "hl1": "திருச்சி: திமுக ஆதரவுக்கு நயினார் நன்றி",
+    "hl2": "தொகுதி மறுவரையறை மசோதா",
     "slides": [
      {
-      "title": "துரை வைகோ கருத்து",
+      "title": "நன்றி தெரிவிப்பு",
       "lines": [
-       "மதிமுக முதன்மைச் செயலர், திருச்சி எம்.பி. துரை வைகோ கூறினார்",
-       "திருச்சி விமான நிலையத்தில் ஞாயிற்றுக்கிழமை பேட்டி அளித்தார்",
-       "நாடாளுமன்றம் <b>முக்கியத்துவம் இல்லாத</b> அமைப்பாக மாறும்"
+       "தொகுதி மறுவரையறை திருத்த மசோதாவுக்கு திமுக ஆதரவு",
+       "திருச்சியில் நயினார் நாகேந்திரன் நன்றி தெரிவித்தார்",
+       "இன்று மசோதாவை நிறைவேற்ற வேண்டும் என்றார்"
       ]
      },
      {
-      "title": "மசோதா நிலை",
+      "title": "அமைச்சரவை கேள்வி",
       "lines": [
-       "கடந்த <b>ஏப்ரலில்</b> தொகுதி மறுசீரமைப்பு மசோதா தோற்கடிக்கப்பட்டது",
-       "சட்டப்பேரவைத் தேர்தலுக்குப் பிறகு திமுக நிலைப்பாட்டை",
-       "தமிழகத்தின் <b>7.18 சதவீத</b> பிரதிநிதித்துவம் உறுதியானால் ஆதரவு"
+       "பாஜ அமைச்சரவையில் திமுகவினர் இடம்பெறுவார்களா?",
+       "இது குறித்து கருத்து சொல்ல முடியாது என்றார்",
+       "ஊழல் புகார் எல்லோர் மீதும் உள்ளது என்றார்"
       ]
      },
      {
-      "title": "எதிர்ப்புக்",
+      "title": "திருப்பரங்குன்றம்",
       "lines": [
-       "மக்களவை உறுப்பினர்களை <b>850</b> ஆக உயர்த்தும் திட்டம்",
-       "சிறுபான்மையினரின் வாக்கு வலிமை பாதிக்கப்படலாம்",
-       "தென் மாநிலங்களின் அரசியல் வலிமை குறையும் அபாயம்"
+       "திருப்பரங்குன்றத்தில் தீபம் ஏற்றுவது குறித்து விவகாரம்",
+       "உச்சநீதிமன்ற தெளிவான தீர்ப்பு நடைமுறைப்படுத்தப்படவில்லை",
+       "இது தமிழக அரசுக்கு விழுந்த சம்மட்டி அடி என்றார்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "நாடாளுமன்றம் முக்கியத்துவம் இழக்கும் அபாயம் உள்ளதாக துரை வைகோ எச்சரித்தார். ம தி மு க முதன்மைச் செயலரும் திருச்சி நாடாளுமன்ற உறுப்பினர்யுமான துரை வைகோ இந்தக் கருத்தை திருச்சி விமான நிலையத்தில் ஞாயிற்றுக்கிழமை தெரிவித்தார். கடந்த ஏப்ரலில் தொகுதி மறுசீரமைப்பு மசோதா தோற்கடிக்கப்பட்டது. சட்டப்பேரவைத் தேர்தலுக்குப் பிறகு தி மு க நிலைப்பாட்டை மாற்றியது. தமிழகத்தின் 7.18 சதவீத பிரதிநிதித்துவம் தக்கவைக்கப்பட்டால் மசோதாவை ஆதரிப்பதாக தி மு க தெரிவித்துள்ளது. மக்களவை உறுப்பினர்களின் எண்ணிக்கையை 850 ஆக உயர்த்தினால் நாடாளுமன்றம் ரப்பர் ஸ்டாம்ப் அமைப்பாக மாறும் என்றார். தொகுதிகளின் எல்லைகள் மாற்றி அமைக்கப்பட்டால் சிறுபான்மையினரின் வாக்கு வலிமை சிதையக்கூடும் என்றார். அதிக உறுப்பினர்கள் உள்ள மாநிலங்களுக்கே அதிக அரசியல் வலிமை கிடைக்கும். தமிழகம் உள்ளிட்ட தென் மாநிலங்களின் அரசியல் வலிமை கணிசமாகப் பாதிக்கப்படும் என்றார். ஜனநாயகம், மாநில உரிமைகள், சிறுபான்மையினர் பிரதிநிதித்துவம் ஆகியவற்றைக் கருத்தில் கொண்டு இந்த மசோதாவை எதிர்க்க வேண்டும் என்றார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🗳️ தொகுதி மறுசீரமைப்பால் நாடாளுமன்றம் முக்கியத்துவம் இழக்கும் என எச்சரிக்கை\n\n📰 முழு விவரம்:\nமதிமுக முதன்மைச் செயலரும் திருச்சி எம்.பி.யுமான துரை வைகோ, திருச்சி விமான நிலையத்தில் ஞாயிற்றுக்கிழமை இதுகுறித்துப் பேசினார். கடந்த ஏப்ரலில் தொகுதி மறுசீரமைப்பு மசோதா தோற்கடிக்கப்பட்டது. சட்டப்பேரவைத் தேர்தலுக்குப் பிறகு திமுக நிலைப்பாட்டை மாற்றி, தமிழகத்தின் 7.18 சதவீத பிரதிநிதித்துவம் தக்கவைக்கப்பட்டால் மசோதாவை ஆதரிப்பதாகத் தெரிவித்துள்ளது. மக்களவை உறுப்பினர்களின் எண்ணிக்கையை 850 ஆக உயர்த்தினால் நாடாளுமன்றம் ரப்பர் ஸ்டாம்ப் அமைப்பாக மாறும் ஆபத்து உள்ளது. தொகுதி எல்லைகள் மாற்றப்பட்டால் சிறுபான்மையினரின் வாக்கு வலிமை சிதையக்கூடும். அதிக உறுப்பினர்கள் உள்ள மாநிலங்களுக்கே அதிக அரசியல் வலிமை கிடைக்கும் என்பதால் தென் மாநிலங்களின் வலிமை பாதிக்கப்படும் என்றார்.\n📍 இடம்: திருச்சி விமான நிலையம்\n🗓️ நாள்: நவம்பர் 29, ஞாயிற்றுக்கிழமை\n👤 கருத்து தெரிவித்தவர்: துரை வைகோ, மதிமுக முதன்மைச் செயலர், திருச்சி எம்.பி.\n\nDelimitation may make Parliament a rubber stamp | Trichy news\n📍 திருச்சி விமான நிலையம், திருச்சி மாவட்டம் | 29 நவம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Parliament",
-   "prompts": "Durai Vaiko, the MDMK chief and MP, stands behind a microphone and delivers a statement on delimitation. The scene is set at Trichy airport, a busy regional air terminal with a glass‑walled departure hall, rows of seats, and a view of the runway beyond. From behind, Vaiko’s back and shoulders are visible as he leans slightly forward on a wooden podium; a small crowd of journalists and party workers are seen from behind, their heads turned toward him, some holding notebooks. A microphone on a stand and a simple nameplate sit on the podium, all under bright daylight with clear sky. The shot is taken at eye level with a 35 mm lens, wide enough to capture the terminal’s architecture and the speaker’s posture. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close‑up focuses on the microphone and nameplate on the podium used by Durai Vaiko at the airport press briefing. The microphone’s metallic grille and the sleek stand are sharply in focus, while the nameplate’s text is blurred to avoid legibility, hinting at an official statement. A few scattered papers lie beside the mic, their headings indistinct, suggesting a draft of the delimitation proposal. The background shows a smooth portion of the airport floor and a hint of the terminal’s tiled wall, bathed in natural daylight. The camera is positioned slightly above eye level with a 35 mm lens, isolating the objects that convey the political briefing. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Nov/29/தொகுதி-மறுசீரமைப்பால்-நாடாளுமன்றம்-முக்கியத்துவமில்லாத-அமைப்பாக-மாறும்",
-   "published": "2026-11-29T20:53:08.654Z",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script sentence 1 (heard in the first 3 seconds) must name the place 'திருச்சி விமான நிலையம்' and the news itself, e.g. 'திருச்சி விமான நிலையம்-இல் ... 3 பேர் கைது.' - viewers decide in 3 seconds whether the news is about their area",
+   "reel_script": "திருச்சியில் தமிழக பாஜ தலைவர் நயினார் நாகேந்திரன், தி மு க வுக்கு நன்றி தெரிவித்தார். தொகுதி மறுவரையறை திருத்த மசோதாவுக்கு தி மு க ஆதரவு தெரிவித்ததற்காக அவர் நன்றி கூறினார். இன்று அந்த மசோதாவை நிறைவேற்ற வேண்டும் என்று அவர் கூறினார். பாஜ அமைச்சரவையில் தி மு க வினர் இடம்பெறுவார்களா என்ற கேள்விக்கு கருத்து சொல்ல முடியாது என்று அவர் தெரிவித்தார். ஊழல் புகார் எல்லோர் மீதும் உள்ளது என்றும் அவர் கூறினார். திருப்பரங்குன்றத்தில் தீபம் ஏற்றுவது குறித்து உச்சநீதிமன்றம் தெளிவான தீர்ப்பை வெளியிட்டும், அது நடைமுறைப்படுத்தப்படவில்லை. இது தமிழக அரசுக்கு விழுந்த சம்மட்டி அடி என்று அவர் கூறினார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🏛️ திமுக ஆதரவுக்கு நயினார் நாகேந்திரன் நன்றி\n\n📰 முழு விவரம்:\nதொகுதி மறுவரையறை திருத்த மசோதாவுக்கு ஆதரவு தெரிவித்த திமுகவுக்கு, திருச்சியில் பாஜ மாநில தலைவர் நயினார் நாகேந்திரன் நன்றி தெரிவித்தார். இன்று அந்த மசோதாவை நிறைவேற்ற வேண்டும் என்றார். பாஜ அமைச்சரவையில் திமுகவினர் இடம்பெறுவார்களா என்பது குறித்து கருத்து சொல்ல முடியாது என்றார். ஊழல் புகார் எல்லோர் மீதும் உள்ளது என்றார்.\n🛕 திருப்பரங்குன்றத்தில் தீபம் ஏற்றுவது குறித்து உச்சநீதிமன்றம் தெளிவான தீர்ப்பை வெளியிட்டிருந்தும், அதனை நடைமுறைப்படுத்தவில்லை என்றும், இது தமிழக அரசுக்கு விழுந்த சம்மட்டி அடி என்றும் அவர் கூறினார்.\n\nNainar Nagendran thanks DMK on delimitation bill | Trichy news\n📍 திருச்சி, திருச்சி மாவட்டம் | 29 நவம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Tamil",
+   "prompts": "A press meet in a Trichy city hall where BJP state president Nainar Nagendran addresses the media at a wooden podium, a bank of microphones in front of him and a row of journalists with notebooks and cameras seen from behind. Behind the podium hangs a plain cream backdrop with a framed portrait of a leader left blurred and unreadable. Party workers in white shirts and veshti stand along the side wall, some in saffron-bordered scarves, all seen from behind or far away. The hall has ceiling fans, tube lights and tiled floors, typical of a Trichy city government-service hall. Daylight enters through tall windows on the left, suggesting a late morning session. The mood is formal and attentive. Camera: eye level, 35 mm, wide enough to show the podium, the microphones, the press row and the backdrop with no readable text. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail of the press microphones clustered on a wooden podium, with a stack of printed papers and a steel water glass placed beside them. The papers are blank from this angle, with no readable text. Behind, slightly out of focus, a bank of reporters' shoulders and notebooks shows a crowded Trichy press room. A ceiling fan and a tube light are visible at the top edge of the frame. The lighting is soft, natural daylight from a side window, with warm tones on the wood. The shot focuses on the tools of the press meet, conveying a statement being made about the delimitation bill and the court verdict. Camera: slightly high angle, 35 mm, shallow depth of field keeping the microphones sharp and the people blurred. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamalar.com/news/tamil-nadu-news/does-the-dmk-have-a-place-in-the-bjp-cabinet-this-is-what-nainar-nagendran-said/4389654",
+   "published": "2026-11-29T21:21:00+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences",
    "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261130/5b359b065f71f012.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261130/4289748bdfe49c4f.jpg"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261130/e78387d718ab824f.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261130/8fb5ca74cf96a4ff.jpg"
    ]
   },
   {
-   "tamil_headline": "திருச்சி அரசு மருத்துவமனையில் ரூ.134 கோடி புதிய கட்டிடம் நாளை திறப்பு",
-   "english_headline": "Rs 134 crore new building at Trichy Government Hospital to be opened tomorrow by Chief Minister Vijay",
-   "category": "Government & Services",
-   "location": "Trichy Government Hospital, Trichy city, Trichy district",
+   "tamil_headline": "திருச்சி தலைமை தபால் நிலையம் அருகே சாய்ந்த கேமரா கம்பம்: விபத்து அபாயம்",
+   "english_headline": "Tilted CCTV pole near Trichy Head Post Office signal at risk of falling on vehicles",
+   "category": "Civic Issues",
+   "location": "Trichy city, near Head Post Office signal, Trichy district",
    "importance": "High",
    "scope": "",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "அரசு அறிவிப்பு",
-    "loc": "திருச்சி",
-    "hl1": "திருச்சி மருத்துவமனையில் புதிய கட்டிடம்",
-    "hl2": "நாளை <b>டிச.1</b> திறப்பு",
+    "cat": "பொது அபாயம்",
+    "loc": "திருச்சி மாநகரம்",
+    "hl1": "தலைமை தபால் நிலையம் அருகே கம்பம் சாய்வு",
+    "hl2": "விழும் நிலையில் கேமரா கம்பம்",
     "slides": [
      {
-      "title": "எப்போது, எங்கே?",
+      "title": "எங்கே?",
       "lines": [
-       "நாளை <b>டிச.1</b> முதல்வர் விஜய் திறந்து வைக்கிறார்",
-       "திருச்சி மகாத்மா காந்தி நினைவு அரசு மருத்துவமனை",
-       "<b>ரூ.134 கோடி</b> மதிப்பில் <b>6 தளங்கள்</b> கொண்ட புதிய கட்டிடம்"
+       "திருச்சி மாநகரில் தலைமை தபால் நிலையம் அருகே உள்ள சிக்னல்",
+       "கண்காணிப்பு கேமரா பொருத்தப்பட்ட கம்பம் சாய்ந்துள்ளது",
+       "கம்பம் கீழே விழும் நிலையில் உள்ளது"
       ]
      },
      {
-      "title": "நலத் திட்டங்கள்",
+      "title": "ஏன் ஆபத்து?",
       "lines": [
-       "தாய்மாமன் தங்க மோதிரம் திட்டத்தில் குழந்தைகளுக்கு மோதிரம்",
-       "சுகாதாரம், குடும்ப நலத் துறை திட்டங்கள் தொடக்கம்",
-       "ரேஸ்கோர்ஸ் சாலை தமிழ்நாடு ஹோட்டலில் நிகழ்ச்சி"
+       "இந்த சிக்னல் வழியாக தினமும் ஏராளமான வாகனங்கள் செல்கின்றன",
+       "கம்பம் விழுந்தால் வாகன ஓட்டிகள் விபத்தில் சிக்கும் அபாயம்"
       ]
      },
      {
-      "title": "பிற நிகழ்ச்சிகள்",
+      "title": "என்ன தேவை?",
       "lines": [
-       "பள்ளிக் கல்வித் துறை உட்பட பல துறை கட்டிடங்கள் திறப்பு",
-       "<b>50,000</b>க்கும் மேற்பட்டோருக்கு நலத் திட்ட உதவிகள்",
-       "மாவட்ட அதிகாரிகளுடன் ஆலோசனைக் கூட்டம்"
-      ]
-     },
-     {
-      "title": "பாதுகாப்பு",
-      "lines": [
-       "முதல்வர் செல்லும் வழித்தடங்களில் தடுப்பு அமைப்பு",
-       "திருச்சியில் பலத்த பாதுகாப்பு ஏற்பாடுகள்",
-       "நவ.20 வருகை, எம்எல்ஏ மறைவால் தள்ளி வைக்கப்பட்டது"
+       "சாய்ந்துள்ள கம்பத்தைச் சீரமைக்க அல்லது அகற்ற வேண்டும்",
+       "சம்பந்தப்பட்ட அதிகாரிகள் நடவடிக்கை எடுக்க வேண்டும்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சி அரசு மருத்துவமனையில் ரூ.134 கோடியில் கட்டப்பட்ட 6 தளங்கள் கொண்ட புதிய கட்டிடம் நாளை திறக்கப்படுகிறது. முதல்வர் விஜய் டிசம்பர் 1ஆம் தேதி இந்தக் கட்டிடத்தைத் திறந்து வைக்கிறார். அவர் காலை 10 மணிக்கு சென்னையிலிருந்து தனி விமானத்தில் திருச்சி வருகிறார். திருச்சி மகாத்மா காந்தி நினைவு அரசு மருத்துவமனைக்குச் சென்று புதிய கட்டிடத்தைத் திறந்து வைக்கிறார். பின்னர் தாய்மாமன் தங்க மோதிரம் திட்டத்தின் கீழ், மகப்பேறு பிரிவில் பிறந்த குழந்தைகளுக்கு மோதிரம் வழங்குகிறார். இதையடுத்து, சுகாதாரம் மற்றும் குடும்ப நலத் துறை சார்ந்த பல்வேறு திட்டங்களைத் தொடங்கி வைக்கிறார். அங்கிருந்து ரேஸ்கோர்ஸ் சாலையில் உள்ள தமிழ்நாடு ஹோட்டலுக்குச் செல்கிறார். அங்கு பள்ளிக் கல்வித் துறை உட்பட பல்வேறு துறை கட்டிடங்களைத் திறந்து வைக்கிறார். 50,000க்கும் மேற்பட்ட பயனாளிகளுக்கு நலத் திட்ட உதவிகளை வழங்குகிறார். பின்னர் மாவட்ட நிர்வாக அதிகாரிகள், காவல் துறை அதிகாரிகளுடன் ஆலோசனைக் கூட்டத்தில் பங்கேற்கிறார். முதல்வர் வருகையை முன்னிட்டு திருச்சியில் பலத்த பாதுகாப்பு ஏற்பாடுகள் செய்யப்பட்டுள்ளன. அவர் செல்லும் வழித்தடங்களில் தடுப்பு அமைக்கும் பணிகள் நடைபெறுகின்றன. முதல்வர் நவம்பர் 20ஆம் தேதி திருச்சி வருவதாக அறிவிக்கப்பட்டிருந்தது. கொளத்தூர் தொகுதி எம்எல்ஏ வி எஸ் பாபு உயிரிழந்ததால் அந்த வருகை தள்ளி வைக்கப்பட்டது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🏥 திருச்சி அரசு மருத்துவமனையில் ரூ.134 கோடி புதிய கட்டிடம் நாளை திறப்பு\n\n📰 முழு விவரம்:\nதிருச்சி மகாத்மா காந்தி நினைவு அரசு மருத்துவமனையில் ரூ.134 கோடி மதிப்பில் கட்டப்பட்ட 6 தளங்கள் கொண்ட புதிய கட்டிடத்தை முதல்வர் விஜய் நாளை (டிச.1) திறந்து வைக்கிறார்.\n🕘 நேரம்: காலை 10 மணிக்கு சென்னையிலிருந்து தனி விமானத்தில் புறப்பட்டு திருச்சி வருகிறார்.\n🎁 தாய்மாமன் தங்க மோதிரம் திட்டத்தின் கீழ் மகப்பேறு பிரிவில் பிறந்த குழந்தைகளுக்கு மோதிரம் வழங்குகிறார்.\n🩺 சுகாதாரம் மற்றும் குடும்ப நலத் துறை சார்ந்த பல்வேறு திட்டங்களைத் தொடங்கி வைக்கிறார்.\n🏫 ரேஸ்கோர்ஸ் சாலை தமிழ்நாடு ஹோட்டலில் பள்ளிக் கல்வித் துறை உட்பட பல்வேறு துறை கட்டிடங்களைத் திறந்து வைத்து, 50,000க்கும் மேற்பட்ட பயனாளிகளுக்கு நலத் திட்ட உதவிகளை வழங்குகிறார்.\n🤝 மாவட்ட நிர்வாக அதிகாரிகள், காவல் துறை அதிகாரிகளுடன் ஆலோசனைக் கூட்டத்தில் பங்கேற்கிறார்.\n🚓 முதல்வர் வருகையை முன்னிட்டு திருச்சியில் பலத்த பாதுகாப்பு ஏற்பாடுகள் செய்யப்பட்டுள்ளன. அவர் செல்லும் வழித்தடங்களில் தடுப்பு அமைப்பது உள்ளிட்ட பணிகள் நடைபெறுகின்றன.\n📅 முதல்வர் நவ.20ஆம் தேதி திருச்சி வருவதாக அறிவிக்கப்பட்டிருந்தது. கொளத்தூர் தொகுதி எம்எல்ஏ வி.எஸ்.பாபு உயிரிழந்ததால் வருகை தள்ளி வைக்கப்பட்டது.\n\nTrichy Government Hospital new building opening tomorrow | Trichy news\n📍 திருச்சி மாவட்டம் | 30 நவம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Government",
-   "prompts": "A newly built six-storey government hospital block stands on the campus of the Mahatma Gandhi Memorial Government Hospital in Trichy city, freshly painted and waiting for its opening ceremony. Police in khaki stand in a line near metal barricades set up along the approach road, and hospital staff in white uniforms walk past the entrance. A few security personnel and officials stand at a distance, seen from behind. Cars and a parked white ambulance line the road in front of the building. It is a bright morning around 10 am, with clear daylight falling on the glass windows and concrete facade. Photographed at eye level from the road, about 35 mm wide, so the whole six-floor building and the barricaded gate are clearly visible. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of metal crowd-control barricades lined up along a hospital road in Trichy, with a few khaki-uniformed police constables standing behind them, seen from behind. Beside the barricades a freshly laid concrete footpath leads toward the new hospital block, with its clean glass windows and unpainted pillars just visible in the background. A small group of hospital staff in white stands near the entrance, far away and slightly blurred. It is a bright morning in daylight, the metal railings catching the sun. Shot at low to eye level with a 35 mm lens, focusing on the barricade line with the new building soft in the distance. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.hindutamil.in/news/tamilnadu/cm-vijay-to-visit-trichy-tomorrow-2",
-   "published": "2026-11-30T02:00:35Z",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): 50 ('இதையடுத்து, சுகாதா​ரம் மற்​றும் குடும்ப நலத் துறை சார்ந்த பல')",
+   "reel_script": "தலைமை தபால் நிலையம் அருகே கம்பம் விழும் ஆபத்து. திருச்சி மாநகரில் தலைமை தபால் நிலையம் அருகே உள்ள சிக்னலில் கண்காணிப்பு கேமரா பொருத்தப்பட்ட கம்பம் ஒன்று சாய்ந்து கீழே விழும் நிலையில் உள்ளது. இந்த சிக்னல் வழியாக தினமும் ஏராளமான வாகனங்கள் சென்று வருகின்றன. சாய்ந்துள்ள இந்த கம்பம் கீழே விழுந்தால் வாகன ஓட்டிகள் விபத்தில் சிக்கும் அபாயம் உள்ளது. எனவே சாய்ந்துள்ள இந்த கம்பத்தைச் சீரமைக்கவோ அல்லது அகற்றவோ சம்பந்தப்பட்ட அதிகாரிகள் நடவடிக்கை எடுக்க வேண்டும். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 திருச்சி தலைமை தபால் நிலையம் அருகே சாய்ந்த கேமரா கம்பம்: விழும் அபாயம்\n\n📰 முழு விவரம்:\nதிருச்சி மாநகரில் தலைமை தபால் நிலையம் அருகே உள்ள சிக்னலில் கண்காணிப்பு கேமரா பொருத்தப்பட்ட கம்பம் ஒன்று சாய்ந்து, கீழே விழும் நிலையில் உள்ளது.\nஇந்த சிக்னல் வழியாக தினமும் ஏராளமான வாகனங்கள் சென்று வருகின்றன.\nகம்பம் கீழே விழுந்தால் வாகன ஓட்டிகள் விபத்தில் சிக்கும் அபாயம் உள்ளது.\nசாய்ந்துள்ள கம்பத்தைச் சீரமைக்கவோ அல்லது அகற்றவோ சம்பந்தப்பட்ட அதிகாரிகள் நடவடிக்கை எடுக்க வேண்டும்.\n\nTiltedCCTV pole near Trichy Head Post Office signal | Trichy news\n📍 தலைமை தபால் நிலையம் அருகே, திருச்சி மாநகரம் | 29 நவம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Trichy\n\nஇந்த ஆபத்தான கம்பம் பற்றி தெரிந்தவர்களுக்கு Share செய்யுங்கள்.",
+   "prompts": "A tilted CCTV camera pole leans dangerously over a busy traffic signal in Trichy city, near the Head Post Office, as two-wheelers, an autorickshaw and a town bus pass beneath it on the road. The pole, fixed at the roadside, is visibly bent at an angle with its camera head hanging out over the lanes, looking ready to topple. The junction is a typical Trichy city crossing with a traffic signal post, zebra markings on the tarmac, and roadside shops with shuttered fronts behind the footpath. Commuters on two-wheelers and a few riders in shirts and trousers wait at the red light, seen from behind and far away, their faces not visible. Daylight, clear sky, with the sun casting short shadows on the road. Shot at eye level, 35 mm lens, wide enough to show the pole, the signal and the vehicles together. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of the base of a leaning CCTV pole at a Trichy city traffic signal, showing the cracked concrete footing and the metal bracket where the pole has tilted away from its vertical line. Loose soil and small debris surround the base on the footpath edge, and the pole's angle is clearly visible against the background of the roadside. Beyond it, slightly blurred, a two-wheeler and an autorickshaw wait at the signal, their riders seen only from behind. Daylight, clear weather, with harsh midday shadows on the pavement. Camera held low at roughly pole-base height, 35 mm, shallow focus on the pole with the road and vehicles softly out of focus behind. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://pukaarpetti.dailythanthi.com/transportation/news-69002",
+   "published": "2026-11-29T22:48:25+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: hl1 (the first headline on screen) must name the place 'திருச்சி மாநகரம்', e.g. 'திருச்சி மாநகரம்: ...' or 'திருச்சி மாநகரம்-இல் ...' - viewers share news of their own area",
    "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261130/acec506d92edd61f.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261130/deb0ab696d518bbb.jpg"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261130/b5c5ec1b3adba6f3.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261130/a2e46349ad53e6a5.jpg"
+   ]
+  },
+  {
+   "tamil_headline": "டிச. 1 திருச்சி வருகை: முதல்-அமைச்சர் விஜய் அரசு நிகழ்ச்சிகளில் பங்கேற்பு",
+   "english_headline": "Chief Minister Vijay to visit Trichy on Dec 1 for government events; drone flying banned",
+   "category": "Government & Services",
+   "location": "Trichy Putthur government hospital, Trichy district",
+   "importance": "High",
+   "scope": "district",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "அரசு நிகழ்ச்சி",
+    "loc": "புத்தூர், திருச்சி",
+    "hl1": "டிச. 1 திருச்சியில் முதல்-அமைச்சர் விஜய்",
+    "hl2": "ட்ரோன் பறக்கத் தடை",
+    "slides": [
+     {
+      "title": "எப்போது, எங்கே?",
+      "lines": [
+       "டிசம்பர் <b>1</b> ஆம் தேதி திருச்சி செல்லும் முதல்-அமைச்சர் விஜய்",
+       "புத்தூர் அரசு மருத்துவமனை வளாகத்தில் புதிய",
+       "அரசு நலத் திட்ட உதவிகளும் வழங்கப்படும்"
+      ]
+     },
+     {
+      "title": "மேலும்",
+      "lines": [
+       "புதிய பணிகளுக்கு அடிக்கல் நாட்டப்படும்",
+       "முடிவுற்ற வளர்ச்சித் திட்டப் பணிகள் தொடங்கி வைக்கப்படும்",
+       "சாலை வலம் மேற்கொள்ள திட்டம்"
+      ]
+     },
+     {
+      "title": "பாதுகாப்பு விதி",
+      "lines": [
+       "டிசம்பர் <b>1</b> ஆம் தேதி திருச்சி மாவட்டத்தில் ட்ரோன்கள்",
+       "தடையை மீறினால் சட்டப்படி நடவடிக்கை"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "டிசம்பர் 1ஆம் தேதி திருச்சி மாவட்டத்தில் ட்ரோன்கள் பறக்கத் தடை விதிக்கப்பட்டுள்ளது. முதல்-அமைச்சர் விஜய் அன்று திருச்சி செல்லவிருப்பதாகத் தகவல்கள் தெரிவிக்கின்றன. அவர் புத்தூர் அரசு மருத்துவமனை வளாகத்தில் கட்டப்பட்டுள்ள புதிய மருத்துவக் கட்டடத்தைத் திறந்து வைக்கவிருக்கிறார். அதே விழாவில் அரசு நலத் திட்ட உதவிகளும் வழங்கப்படவுள்ளன. அதற்கு முன்னதாக முடிவுற்ற வளர்ச்சித் திட்டப் பணிகளைத் தொடங்கி வைக்கவும், புதிய பணிகளுக்கு அடிக்கல் நாட்டவும் திட்டமிடப்பட்டுள்ளது. சாலை வலம் மேற்கொள்ளவும் திட்டம் உள்ளது. பாதுகாப்பு காரணங்களுக்காக இந்த நிகழ்ச்சிகள் நடைபெறும் நாளில் டிரோன்களை இயக்குவதற்குத் தடை விதிக்கப்பட்டுள்ளது. தடையை மீறுவோர் மீது சட்டப்படி நடவடிக்கை எடுக்கப்படும் என எச்சரிக்கப்பட்டுள்ளது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 டிச. 1 திருச்சியில் முதல்-அமைச்சர் விஜய்: ட்ரோன் பறக்கத் தடை\n\n📰 முழு விவரம்:\nசென்னை, திருச்சி மாவட்டத்தில் டிசம்பர் 1ஆம் தேதி நடைபெறவுள்ள பல்வேறு அரசு நிகழ்ச்சிகளில் முதல்-அமைச்சர் விஜய் கலந்து கொள்ளவிருப்பதாகத் தகவல்கள் தெரிவிக்கின்றன.\nபுத்தூர் அரசு மருத்துவமனை வளாகத்தில் கட்டப்பட்டுள்ள புதிய மருத்துவக் கட்டடத்தின் திறப்பு விழா மற்றும் அரசு நலத் திட்ட உதவிகள் வழங்கும் விழாவைத் தொடங்கி வைக்கவும் அவர் செல்லவிருக்கிறார்.\nமுன்னதாக முடிவுற்ற வளர்ச்சித் திட்டப் பணிகளைத் தொடங்கி வைக்கவும், புதிய பணிகளுக்கு அடிக்கல் நாட்டவும், சாலை வலம் மேற்கொள்ளவும் திட்டமிடப்பட்டுள்ளது.\nஇதற்கு முன்பு கடந்த 20ஆம் தேதி திருச்சி பயணம் அறிவிக்கப்பட்டிருந்தது. கொளத்தூர் தவெக எம்எல்ஏ வி.எஸ்.பாபு மறைவையடுத்து அந்தப் பயணம் ஒத்திவைக்கப்பட்டது.\nரத்து செய்யப்பட்ட நிகழ்ச்சிகள் நவம்பர் 23ஆம் தேதி நடத்தப்படும் என்றும், முதல்-அமைச்சர் கலந்து கொள்வார் என்றும் தகவல் வெளியானது. ஆனால் அன்று அவர் கூட்டணிக் கட்சி எம்.எல்.ஏ.க்களுடன் ஆலோசனை நடத்தினார்.\nபாதுகாப்பு காரணங்களுக்காக டிசம்பர் 1ஆம் தேதி திருச்சி மாவட்டத்தில் ட்ரோன்கள் பறக்கத் தடை. மீறுவோர் மீது சட்டப்படி நடவடிக்கை.\n\nTrichy Dec 1 CM Vijay visit, drone ban | Trichy news\n📍 திருச்சி மாவட்டம் | 1 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Putthur",
+   "prompts": "A row of Tamil Nadu police in khaki stand guard at the gate of the Trichy Putthur government hospital campus, with a newly built multi-storey hospital block rising behind them in the early morning light. Police barricades line the approach road, and a few hospital staff in white coats and patients' relatives in sarees and shirts wait at a distance, seen from behind. Government officials in shirts and trousers walk toward the entrance, reviewing the preparations for the upcoming Chief Minister's visit. Autorickshaws and a town bus are parked near the roadside outside the campus. The scene is daylight with a clear sky. Shot at eye level, 35 mm, wide enough to show the hospital building and the security setup, with no readable signboards or text. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of a white and blue hospital gate barrier with a row of police barricades and a 'no drone' style prohibition notice pinned to a metal post, with the blurred new hospital building behind. A khaki-uniformed policeman's hand rests on the barricade in the foreground, face out of frame. Nearby, a small stack of folded welfare aid bags and a table covered with a cloth awaits the event. Daylight, slightly overcast, shot at a slightly high angle with a 35 mm lens, focusing on the barricade and the security detail to show the restricted, guarded campus. No readable text or logos. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dailythanthi.com/news/tamilnadu/chief-minister-vijay-to-visit-trichy-on-dec-1-participate-in-government-programs",
+   "published": "2026-11-29T14:23:26Z",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script has 77 words; need 100-160 (the key facts once each, in at most 90 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 11 attempt(s), 1 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261130/63b731684f85e8cd.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261130/58585e1d98b8b28c.jpg"
    ]
   }
  ]
