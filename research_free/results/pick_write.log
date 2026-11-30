@@ -1,14 +1,19 @@
-writing [N]: முதல்வா் விஜய் நாளை திருச்சி வருகை! ரூ. 200 கோடியில் நலத்திட
+writing [N]: அரசு மருத்துவமனையில் ரூ.134 கோடி புதிய கட்டிட திறப்பு விழா: 
+writing [N]: தொகுதி மறுசீரமைப்பால் நாடாளுமன்றம் முக்கியத்துவமில்லாத அமைப்
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-writing [N]: டிசம்பர் 1-ல் திருச்சி செல்கிறார் முதல்வர் விஜய்..பாதுகாப்பு
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.6-flash
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
 fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
   "error": {
     "code": 429,
@@ -19,178 +24,107 @@ fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.5-flash
-fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, plea
-dead for this round: gemini/gemini-3-flash-preview
-fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, plea
-dead for this round: gemini/gemini-3-flash-preview
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
-writing [N]: நதிநீர் மேலாண்மை ஆணைய அலுவலகம் முற்றுகை: விவசாய சங்கங்கள் மு
+ok gemini/gemini-3-flash-preview (11s)
+attempt 1 gemini/gemini-3-flash-preview: 2 problems
+  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  hl1 (the first headline on screen) must name the place 'திருச்சி விமான நிலையம்', e.g. 'திருச்சி விமான நிலையம்: ...' or 'திருச்சி விமான நிலையம்-இல் ...' - viewers share news of their own area
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_gener
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
-free models unavailable: no free model answered: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` i
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
-switching away from groq/openai/gpt-oss-120b for 10 min
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
-free models unavailable: no free model answered: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` i
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
-switching away from groq/openai/gpt-oss-120b for 10 min
+fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, plea
+dead for this round: gemini/gemini-3-flash-preview
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {"error":{"message":"Failed to generate JSON. Please adjust your prompt. See 'failed_gener
 fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
 free models unavailable: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` i
 ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok groq/qwen/qwen3.8-27b (1s)
-factcheck by groq/qwen/qwen3.8-27b: 4 problems
-  Missing important fact: The article states the Chief Minister will inaugurate 600-bed modern treatment center building AND a 6-floor building (implied separate or part of the complex), but the draft conflates them or misses the specific detail that the 6-floor building is distinct from the 600-bed center in the article's structure (though this is minor, the bigger issue is below).
-  Invented/Incorrect detail: The draft states the Chief Minister will inaugurate the '600 bed modern treatment center building' (600 படுக்கைகள் கொண்ட புதிய நவீன சிகிச்சை மைய கட்டடத்தையும்). The article says he will inaugurate the 'new modern treatment center building' (புதிய நவீன சிகிச்சை மைய கட்டடத்தையும்) which HAS 600 beds, and ALSO a 6-floor building (6 தளங்களையும்). The draft omits the explicit mention of the '6-floor building' as a separate item to be inaugurated, or merges them incorrectly. More critically, the article says '6 தளங்களையும்... கட்டடத்தையும் திறந்துவைக்கிறார்' (inaugurates the 6 floors AND the building). The draft says '6 தளங்கள் கொண்ட கட்டடத்தையும்... திறந்து வைக்கிறார்' (inaugurates the building with 6 floors). This is a subtle difference but acceptable. However, looking closer at the article: 'ரூ. 134.59 கோடியில் கட்டப்பட்ட 6 தளங்களையும், 600 படுக்கைகளைக் கொண்ட புதிய நவீன சிகிச்சை மைய கட்டடத்தையும் திறந்துவைக்கிறார்.' This implies two things or a complex description. The draft says 'ரூ.134.59 கோடியில் கட்டப்பட்ட 6 தளங்கள் கொண்ட கட்டடத்தையும், 600 படுக்கைகள் கொண்ட புதிய நவீன சிகிச்சை மைய கட்டடத்தையும்'. This is actually a reasonable interpretation. Let's look for other errors.
-  Missing important fact: The article mentions the route details: 'வயா்லஸ் சாலை, தென்றல் நகா் சந்திப்பு, கே.கே.நகா் பேருந்து நிலையம், காஜாமலை வழியாக'. The draft omits these specific route landmarks, which is acceptable for a summary, but the prompt asks for 'important fact... missing'. The route is descriptive. The more critical missing fact is often the 'who did what' if it's a major event. Here the event is the visit. The draft covers the visit.
-  Grammar/Clarity Issue in Slides: In slides_spec, slide 3, line 1: 'புத்தூர் மகாத்மா காந்தி அரசு மருத்துவமனையில் <b>ரூ.134.59'. The text is cut off or incomplete inside the bold tag or the sentence is incomplete. It should likely be 'ரூ.134.59 கோடி' or similar. As written, it ends abruptly with a number and no unit or verb, making it ungrammatical/incomplete.
-claude rewrite 1 anthropic/claude-haiku-5-5: 4 problems
-  fact-check: Missing important fact: The article states the Chief Minister will inaugurate 600-bed modern treatment center building AND a 6-floor building (implied separate or part of the complex), but the draft conflates them or misses the specific detail that the 6-floor building is distinct from the 600-bed center in the article's structure (though this is minor, the bigger issue is below).
-  fact-check: Invented/Incorrect detail: The draft states the Chief Minister will inaugurate the '600 bed modern treatment center building' (600 படுக்கைகள் கொண்ட புதிய நவீன சிகிச்சை மைய கட்டடத்தையும்). The article says he will inaugurate the 'new modern treatment center building' (புதிய நவீன சிகிச்சை மைய கட்டடத்தையும்) which HAS 600 beds, and ALSO a 6-floor building (6 தளங்களையும்). The draft omits the explicit mention of the '6-floor building' as a separate item to be inaugurated, or merges them incorrectly. More critically, the article says '6 தளங்களையும்... கட்டடத்தையும் திறந்துவைக்கிறார்' (inaugurates the 6 floors AND the building). The draft says '6 தளங்கள் கொண்ட கட்டடத்தையும்... திறந்து வைக்கிறார்' (inaugurates the building with 6 floors). This is a subtle difference but acceptable. However, looking closer at the article: 'ரூ. 134.59 கோடியில் கட்டப்பட்ட 6 தளங்களையும், 600 படுக்கைகளைக் கொண்ட புதிய நவீன சிகிச்சை மைய கட்டடத்தையும் திறந்துவைக்கிறார்.' This implies two things or a complex description. The draft says 'ரூ.134.59 கோடியில் கட்டப்பட்ட 6 தளங்கள் கொண்ட கட்டடத்தையும், 600 படுக்கைகள் கொண்ட புதிய நவீன சிகிச்சை மைய கட்டடத்தையும்'. This is actually a reasonable interpretation. Let's look for other errors.
-  fact-check: Missing important fact: The article mentions the route details: 'வயா்லஸ் சாலை, தென்றல் நகா் சந்திப்பு, கே.கே.நகா் பேருந்து நிலையம், காஜாமலை வழியாக'. The draft omits these specific route landmarks, which is acceptable for a summary, but the prompt asks for 'important fact... missing'. The route is descriptive. The more critical missing fact is often the 'who did what' if it's a major event. Here the event is the visit. The draft covers the visit.
-  fact-check: Grammar/Clarity Issue in Slides: In slides_spec, slide 3, line 1: 'புத்தூர் மகாத்மா காந்தி அரசு மருத்துவமனையில் <b>ரூ.134.59'. The text is cut off or incomplete inside the bold tag or the sentence is incomplete. It should likely be 'ரூ.134.59 கோடி' or similar. As written, it ends abruptly with a number and no unit or verb, making it ungrammatical/incomplete.
-ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
-  sentence 1 (one-line story) has 14 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-ok anthropic/claude-haiku-5-5
 claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
-  caption needs 5 hashtags (Instagram max), has 10
-  slides_spec.loc 'திருச்சி மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)
+  hl1 is 48 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  reel_script sentence 1 (heard in the first 3 seconds) must name the place 'திருச்சி விமான நிலையம்' and the news itself, e.g. 'திருச்சி விமான நிலையம்-இல் ... 3 பேர் கைது.' - viewers decide in 3 seconds whether the news is about their area
 ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
-free fact-check unavailable, using Claude: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model 
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 5 problems
-  The reel_script says the chief minister 'travels from Chennai by private plane' and then the caption says the same; the article supports this, so no issue there — however the reel_script says the 'உயிருடன்' ... (no issue)
-  The reel_script states the CM will hand out aid to 50,000 beneficiaries 'tomorrow' and inaugurates the hospital building in the same context; the article does not say the hospital building is inaugurated before the welfare event in the way the script implies, but this is a sequencing detail and the article supports it.
-  The reel_script says the CM 'travels from the airport by road' to the hospital; the article's road route is described, but the script omits that the trip covers the Vairless road/K.K. Nagar route, which is acceptable as summary.
-  The reel_script states the CM 'inaugurates' the 24 school classroom buildings via video, which matches the article; no problem found there.
-  The slides_spec line 'சென்னையிலிருந்து தனி விமானத்தில் திருச்சி விமான நிலையம்' and the reel_script are consistent with the article; no problem found.
-claude rewrite 2 anthropic/claude-haiku-5-5: 5 problems
-  fact-check: The reel_script says the chief minister 'travels from Chennai by private plane' and then the caption says the same; the article supports this, so no issue there — however the reel_script says the 'உயிருடன்' ... (no issue)
-  fact-check: The reel_script states the CM will hand out aid to 50,000 beneficiaries 'tomorrow' and inaugurates the hospital building in the same context; the article does not say the hospital building is inaugurated before the welfare event in the way the script implies, but this is a sequencing detail and the article supports it.
-  fact-check: The reel_script says the CM 'travels from the airport by road' to the hospital; the article's road route is described, but the script omits that the trip covers the Vairless road/K.K. Nagar route, which is acceptable as summary.
-  fact-check: The reel_script states the CM 'inaugurates' the 24 school classroom buildings via video, which matches the article; no problem found there.
-  fact-check: The slides_spec line 'சென்னையிலிருந்து தனி விமானத்தில் திருச்சி விமான நிலையம்' and the reel_script are consistent with the article; no problem found.
-ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
-  reel_script sentence 1 (heard in the first 3 seconds) must name the place 'திருச்சி' and the news itself, e.g. 'திருச்சி-இல் ... 3 பேர் கைது.' - viewers decide in 3 seconds whether the news is about their area
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 84 ('முன்னதாக, தமிழகத்தில் உள்ள 84 விவசாய சங்கங்களின் தலைவர்கள், '); 180 ('காவிரி மேலாண்மை ஆணையத்தின் உத்தரவுகளை தாண்டி, மேட்டூர் அணையி')
-ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 20 ('இந்தத் தடையை மீறுபவர்கள் மீது உரிய நடவடிக்கை எடுக்கப்படும் எ'); 23 ('கடந்த ஒரு வாரமாக நடைபெற்ற முன்னேற்பாட்டுப் பணிகளை அமைச்சர்கள')
-ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
-  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-hl1 shortened at a natural break: 'டிசம்பர் 1-ல் திருச்சி வருகிறார் முதல்வர்' -> 'டிசம்பர் 1-ல் திருச்சி வருகிறார்'
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+claude rewrite 2 anthropic/claude-haiku-5-5: 3 problems
+  hl1 is 45 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  hl1 (the first headline on screen) must name the place 'திருச்சி விமான நிலையம்', e.g. 'திருச்சி விமான நிலையம்: ...' or 'திருச்சி விமான நிலையம்-இல் ...' - viewers share news of their own area
 ok anthropic/claude-haiku-5-5
 claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
-  sentence 1 (one-line story) has 14 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  hl1 (the first headline on screen) must name the place 'திருச்சி', e.g. 'திருச்சி: ...' or 'திருச்சி-இல் ...' - viewers share news of their own area
+  hl1 is 45 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  reel_script sentence 1 (heard in the first 3 seconds) must name the place 'திருச்சி விமான நிலையம்' and the news itself, e.g. 'திருச்சி விமான நிலையம்-இல் ... 3 பேர் கைது.' - viewers decide in 3 seconds whether the news is about their area
+hl1 shortened at a natural break: 'திருச்சி விமான நிலையம்: நாடாளுமன்றம் பாதிப்பு' -> 'திருச்சி விமான நாடாளுமன்றம் பாதிப்பு'
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
-ok groq/qwen/qwen3.8-27b (3s)
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
-ok groq/qwen/qwen3.8-27b (3s)
-proofread by groq/qwen/qwen3.8-27b: 1 problems
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
-free fact-check unavailable, using Claude: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model 
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
-free fact-check unavailable, using Claude: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model 
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 4 problems
-  The reel_script says the Chief Minister travels from the airport to the hospital and does not mention the 16 km road tour, which the article describes as a road procession (சாலை வலம்) between the airport, the hospital and the Tamilnadu Hotel.
-  The reel_script omits the article's stated reason that the visit is significant ahead of the Trichy East by-election (திருச்சி கிழக்குத் தொகுதி இடைத்தேர்தல்), which is an important fact of the article.
-  The caption says the Chief Minister travels from the airport to the hospital and from the hospital to the Tamilnadu Hotel, a road tour of about 16 km, which is correctly stated, but the caption's 'Share' sentence and bilingual line add no article claims; no issue there.
-  The caption's posting-date line is excluded from checks, but the caption and reel_script both state the visit is on 'டிசம்பர் 1' (Tuesday), which matches the article's date and is not a problem.
-claude rewrite 3 anthropic/claude-haiku-5-5: 4 problems
-  fact-check: The reel_script says the Chief Minister travels from the airport to the hospital and does not mention the 16 km road tour, which the article describes as a road procession (சாலை வலம்) between the airport, the hospital and the Tamilnadu Hotel.
-  fact-check: The reel_script omits the article's stated reason that the visit is significant ahead of the Trichy East by-election (திருச்சி கிழக்குத் தொகுதி இடைத்தேர்தல்), which is an important fact of the article.
-  fact-check: The caption says the Chief Minister travels from the airport to the hospital and from the hospital to the Tamilnadu Hotel, a road tour of about 16 km, which is correctly stated, but the caption's 'Share' sentence and bilingual line add no article claims; no issue there.
-  fact-check: The caption's posting-date line is excluded from checks, but the caption and reel_script both state the visit is on 'டிசம்பர் 1' (Tuesday), which matches the article's date and is not a problem.
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
-proofread skipped: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7a2whq2ef48ntxcv5v5635b` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1774. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}}
-
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
-switching away from groq/qwen/qwen3.8-27b for 10 min
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 3 problems
-  The reel_script and caption say the Chief Minister's Trichy visit was postponed after the death of MLA V.S. Babu, but the article only says the visit was postponed; the article links the postponement to his death, so this matches. However, the reel_script omits the article's key fact that the Nov 23 events were expected and the CM held a meeting with alliance MLAs instead, which is a missing important detail.
-  The caption says the Dec 1 visit is for 'அரசு நிகழ்ச்சிகளில் பங்கேற்பதற்காக', consistent with the article, but the caption states the CM 'will participate' in events while the article only says reports indicate he is expected to participate, an overstatement of certainty.
-  The reel_script says the Trichy visit was 'announced' for the 20th and that the visit 'was postponed', but the caption's sentence says the 20th announcement was made for travel without clarifying the postponement reason order; the claim that the CM 'held a meeting' on Nov 23 is absent from the reel_script, an important omitted fact.
+ok groq/openai/gpt-oss-120b (5s)
 proofread rejected (3 problems)
-  fact-check: The reel_script and caption say the Chief Minister's Trichy visit was postponed after the death of MLA V.S. Babu, but the article only says the visit was postponed; the article links the postponement to his death, so this matches. However, the reel_script omits the article's key fact that the Nov 23 events were expected and the CM held a meeting with alliance MLAs instead, which is a missing important detail.
-  fact-check: The caption says the Dec 1 visit is for 'அரசு நிகழ்ச்சிகளில் பங்கேற்பதற்காக', consistent with the article, but the caption states the CM 'will participate' in events while the article only says reports indicate he is expected to participate, an overstatement of certainty.
-  fact-check: The reel_script says the Trichy visit was 'announced' for the 20th and that the visit 'was postponed', but the caption's sentence says the 20th announcement was made for travel without clarifying the postponement reason order; the claim that the CM 'held a meeting' on Nov 23 is absent from the reel_script, an important omitted fact.
+  slide 2 line 2 longer than 60 characters
+  slide 2 line 3 longer than 60 characters
+  caption has no "📰 முழு விவரம்:" block - put the whole story (every fact) in the caption
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok anthropic/claude-haiku-5-5
-real photo skipped (photo uploaded 2026-11-12 (older than the news)): https://media.dinamani.com/dinamani/2026-11-12/jpqbk6c4/CM-joseph-vijay-office-edi.jpg
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-ok anthropic/claude-haiku-5-5
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
+fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+poor answer - skipped for 30 min: gemini/gemini-3-flash-preview
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
+free models unavailable: no free model answered: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` i
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 30 ('முதல்​வர் செல்​லும் வழித்​தடங்​களில் தடுப்பு அமைப்​பது உள்​ள')
+ok groq/openai/gpt-oss-120b (2s)
+real photo skipped (photo uploaded 2026-10-04 (older than the news)): https://media.dinamani.com/dinamani/2026-10-04/ys5t2muc/duraivaiko.jpg
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
+  hl1 is 58 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 50 ('இதையடுத்து, சுகாதா​ரம் மற்​றும் குடும்ப நலத் துறை சார்ந்த பல'); 30 ('முதல்​வர் செல்​லும் வழித்​தடங்​களில் தடுப்பு அமைப்​பது உள்​ள')
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
 ok anthropic/claude-haiku-5-5
-image match: False The photo shows a generic street view with metal barricades and traffic, not an event involving CM Vijay or a welfare ai
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-images made: 2 for 'CM Vijay visits Trichy tomorrow (1 Dec):'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261130-0637","first":"RN-223"}
+claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 50 ('இதையடுத்து, சுகாதா​ரம் மற்​றும் குடும்ப நலத் துறை சார்ந்த பல')
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok groq/openai/gpt-oss-120b (6s)
+proofread rejected (3 problems)
+  missing key: reel_script
+  missing key: caption
+  missing key: scenes
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
+image match: False The photo is an AI-generated illustrative graphic featuring a microphone and generic text, showing no real event or peop
+image match: False The image is an AI-generated illustration featuring garbled text on a nameplate ('Oufrail Valjo of Dellinitation...') an
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
+switching away from groq/openai/gpt-oss-120b for 10 min
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
+images made: 2 for 'Delimitation may make Parliament a rubbe'
+ok anthropic/claude-haiku-5-5
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261130-0831","first":"RN-225"}
 posting job started at once
 real photo: vision check unavailable: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:ge
 real photo: vision check out of free quota
 image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
 image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-images made: 2 for 'CM Vijay to visit Trichy on Dec 1; drone'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261130-0637","first":"RN-224"}
+images made: 2 for 'Rs 134 crore new building at Trichy Gove'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261130-0832","first":"RN-226"}
 earlier stories still waiting for images: []
 instagram check: 50 recent posts read from the page
 pick round: only the picked links are written (research_free/pick.py)
-manual link added: https://www.dinamalar.com/news/tamil-nadu-news/farmers-unions-lay-siege-to-river-water-management-authority-office/4389766
-manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Nov/29/chief-minister-vijay-to-visit-trichy-tomorrow-welfare-schemes-worth-rs-200-crore-to-be-launched
-manual link added: https://tamil.samayam.com/tamil-nadu/news/chief-minister-vijay-will-visit-trichy-on-december-1st-to-participate-in-government-events/articleshow/136269137.cms
+manual link added: https://www.dinamalar.com/news/tamil-nadu-district-news-trichirappalli/trisha-charitable-trust-inaugurated-in-trichy/4389646
+manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Nov/29/தொகுதி-மறுசீரமைப்பால்-நாடாளுமன்றம்-முக்கியத்துவமில்லாத-அமைப்பாக-மாறும்
+manual link added: https://www.hindutamil.in/news/tamilnadu/cm-vijay-to-visit-trichy-tomorrow-2
 candidate filter: collected=3
 to write: 3 Trichy district candidates (max 3 stories)
 round: top 3 of 3 candidates
 candidates waiting: 3 Trichy; time left 79 min
-try (N) manual=True: https://tamil.samayam.com/tamil-nadu/news/chief-minister-vij
+try (N) manual=True: https://www.hindutamil.in/news/tamilnadu/cm-vijay-to-visit-t
 try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
-try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/farmers-union
+try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-district-news-tric
+skip (N) could not open:  [https://www.dinamalar.com/news/tamil-nadu-district-news-tric] 404 Client Error: Not Found for url: https://www.dinamalar.com/news/tamil-nadu-d
 auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})
 posting job started at once
 auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 5})
-NOT filed (N) நதிநீர் மேலாண்மை ஆணைய அலுவலகம் முற்றுகை: விவசாய சங: not Trichy district news (the story's first lines name another place and no Trichy place)
 candidate loop ended: left 0, tried={'N': 3}, done={'N': 2}, time left 77 min
 filed: 2 Trichy district stories (target 3), reels only
 queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":3,"updated":0} 
+All News sheet: {"ok":true,"added":2,"updated":1} 
 stories: 2
