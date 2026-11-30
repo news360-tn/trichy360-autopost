@@ -7,6 +7,13 @@ on:
         description: Type PREVIEW to render a non-publishing test reel
         required: true
         type: string
+  push:
+    paths:
+      - 'experimental_i2v/input/**'
+      - 'experimental_i2v/build_preview.py'
+      - 'experimental_i2v/requirements.txt'
+      - 'experimental_i2v/tests/**'
+      - '.github/workflows/experimental_i2v_preview.yml'
 
 permissions:
   contents: read
@@ -17,7 +24,7 @@ concurrency:
 
 jobs:
   render-preview:
-    if: inputs.confirm == 'PREVIEW'
+    if: github.event_name == 'push' || inputs.confirm == 'PREVIEW'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
