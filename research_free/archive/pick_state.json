@@ -55,7 +55,8 @@
     "https://www.dinamani.com/tamilnadu/2026/Nov/30/vijay-to-roll-out-cms-elderly-health-insurance-scheme-on-dec-1"
    ],
    "listed_at": "2026-11-30T12:30:28.968544+05:30",
-   "picked_at": "2026-11-30T12:33:40.407754+05:30"
+   "picked_at": "2026-11-30T12:33:40.407754+05:30",
+   "posted": true
   },
   "Cef11cf1": {
    "id": "Cef11cf1",
@@ -68,7 +69,8 @@
    "score": 3.0,
    "power_cut": false,
    "listed_at": "2026-11-30T12:30:28.968544+05:30",
-   "picked_at": "2026-11-30T12:33:40.407757+05:30"
+   "picked_at": "2026-11-30T12:33:40.407757+05:30",
+   "refused": "not filed: duplicate after write"
   }
  },
  "rounds": {
@@ -539,7 +541,10 @@
    "written": [
     "Cdb832cb",
     "Cef11cf1"
-   ]
+   ],
+   "refused": {
+    "Cef11cf1": "not filed: duplicate after write"
+   }
   }
  },
  "retry": {
