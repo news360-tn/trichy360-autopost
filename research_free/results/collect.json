@@ -3,47 +3,97 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/chief-minister-vijay-will-launch-the-old-age-insurance-scheme-in-trichy-today/4390226",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Nov/30/திருச்சி-விமான-நிலையத்தில்திமுக-தவெக-தொண்டா்கள்கோஷங்களால்-பரபரப்பு",
   "candidate filter: collected=1",
   "to write: 1 Trichy district candidates (max 1 stories)",
   "round: top 1 of 1 candidates",
   "candidates waiting: 1 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/chief-ministe",
-  "NOT filed (N) முதியோர் காப்பீடு திட்டத்தை முதல்வர் விஜய் நாளை(டி: duplicate after write",
-  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 0}, time left 78 min",
-  "filed: 0 Trichy district stories (target 1), reels only",
+  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
+  "posting job started at once",
+  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 76 min",
+  "filed: 1 Trichy district stories (target 1), reels only",
   "queue: 0 news waiting to be written",
   "All News sheet: {\"ok\":true,\"added\":1,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.6-flash",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.5-flash",
-  "ok gemini/gemini-3-flash-preview (9s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "poor answer - skipped for 30 min: gemini/gemini-3.6-flash",
+  "fail gemini/gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "poor answer - skipped for 30 min: gemini/gemini-3.5-flash",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
-  "ok groq/openai/gpt-oss-120b (5s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "switching away from groq/openai/gpt-oss-120b for 10 min",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok groq/qwen/qwen3.8-27b (5s)",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok groq/openai/gpt-oss-120b (6s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "ok groq/qwen/qwen3.8-27b (1s)"
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok groq/openai/gpt-oss-120b (3s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
  ],
- "stories": []
+ "stories": [
+  {
+   "tamil_headline": "திருச்சி விமான நிலையத்தில் திமுக-தவெக தொண்டர்கள் கோஷம்: பரபரப்பு",
+   "english_headline": "DMK and TVK cadres raise slogans at Trichy airport, causing brief tension",
+   "category": "Civic Issues",
+   "location": "Trichy International Airport, Trichy district",
+   "importance": "Medium",
+   "scope": "",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "அரசியல் நிகழ்வு",
+    "loc": "திருச்சி விமான நிலையம்",
+    "hl1": "திருச்சி விமான நிலையத்தில் பரபரப்பு",
+    "hl2": "திமுக-தவெக தொண்டர்கள் கோஷம்",
+    "slides": [
+     {
+      "title": "என்ன நடந்தது?",
+      "lines": [
+       "திங்கள்கிழமை திமுக, தவெக தொண்டர்கள் ஒரே நேரத்தில் திரண்டனர்",
+       "இரு தரப்பும் வாழ்த்து முழக்கங்கள் எழுப்பினர்",
+       "சிறிது நேரம் அப்பகுதியில் பரபரப்பு ஏற்பட்டது"
+      ]
+     },
+     {
+      "title": "ஏன் திரண்டனர்?",
+      "lines": [
+       "மு.க. ஸ்டாலின் இரவு <b>7 மணிக்கு</b> விமான நிலையம் வந்தடைந்தார்",
+       "அவரை வழியனுப்ப திமுக தொண்டர்கள் திரண்டனர்",
+       "முதல்வர் ஜோசப் விஜய் வருகைக்காக தவெக-வினரும் திரண்டனர்"
+      ]
+     },
+     {
+      "title": "பாதுகாப்பு",
+      "lines": [
+       "அசம்பாவிதங்கள் ஏதும் நிகழவில்லை",
+       "காவல்துறையினர் பாதுகாப்புப் பணியில் ஈடுபட்டனர்"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "திருச்சி விமான நிலையத்தில் தி மு க, த வெ க தொண்டர்கள் ஒரே நேரத்தில் திரண்டதால் பரபரப்பு ஏற்பட்டது. திங்கள்கிழமை இரவு 7 மணிக்கு முன்னாள் முதல்வர் மு க ஸ்டாலின் திருச்சி விமான நிலையம் வந்தடைந்தார். அவரை வழியனுப்ப தி மு க நிர்வாகிகளும் தொண்டர்களும் திரண்டிருந்தனர். இதே நேரத்தில், முதல்வர் ஜோசப் விஜய் செவ்வாய்க்கிழமை திருச்சி வருவதையொட்டி, அமைச்சர்கள் கே ஏ செங்கோட்டையன், சீ ரமேஷ் ஆகியோரை வரவேற்க த வெ க -வினரும் விமான நிலையத்துக்கு வந்திருந்தனர். இரு தரப்பினரின் உற்சாக முழக்கங்களால் விமான நிலையப் பகுதி சிறிது நேரம் பரபரப்பாக இருந்தது. அசம்பாவிதங்கள் ஏதும் நிகழாமல் தடுக்க காவல்துறையினர் பாதுகாப்புப் பணியில் ஈடுபட்டனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 திருச்சி விமான நிலையத்தில் திமுக-தவெக தொண்டர்கள் கோஷம்: பரபரப்பு\n\n📰 முழு விவரம்:\nதிங்கள்கிழமை திருச்சி சர்வதேச விமான நிலையத்தில் திமுக, தவெக தொண்டர்கள் ஒரே நேரத்தில் திரண்டு வாழ்த்து முழக்கங்கள் எழுப்பினர். இதனால் சிறிது நேரம் அப்பகுதியில் பரபரப்பு ஏற்பட்டது.\nமு.க. ஸ்டாலின் தஞ்சாவூர் நிகழ்வை முடித்து இரவு 7 மணியளவில் விமான நிலையம் வந்தடைந்தார். அவரை வழியனுப்ப திமுக நிர்வாகிகளும் தொண்டர்களும் திரண்டிருந்தனர்.\nமுதல்வர் ஜோசப் விஜய் செவ்வாய்க்கிழமை திருச்சி வருகிறார். அதற்கான முன்னேற்பாடுகளைப் பார்வையிட அமைச்சர்கள் கே.ஏ. செங்கோட்டையன், சீ. ரமேஷ் வருவதாகத் தகவல் கிடைத்ததால் தவெக-வினரும் விமான நிலையத்தில் திரண்டனர்.\nஅசம்பாவிதங்கள் ஏதும் நிகழாமல் தடுக்க காவல்துறையினர் பாதுகாப்புப் பணியில் ஈடுபட்டனர்.\n\nDMK TVK cadres slogans Trichy airport | Trichy news\n📍 திருச்சி சர்வதேச விமான நிலையம், திருச்சி மாவட்டம் | 30 நவம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Politics",
+   "prompts": "A large crowd of political cadres chants loudly, their voices overlapping as DMK and TVK supporters raise slogans together, while police officers in khaki stand nearby to manage the brief commotion. The scene unfolds inside the open concourse of Trichy International Airport, the modern glass‑walled terminal with rows of seating and departure boards visible in the background. From behind, dozens of supporters in party‑colored shirts are seen in profile, arms raised, some holding small placards, while a line of police form a low barrier, their helmets catching the ambient light. The atmosphere is daytime‑evening, with soft natural light filtering through the terminal windows and a clear sky visible outside. Shot from eye level with a 35 mm lens, the frame is wide enough to capture the terminal’s architecture and the gathering crowd. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close‑up of a police officer’s khaki hand gripping a wooden baton, the baton resting against a low metal barricade that separates the airport concourse from the chanting crowd. The metal barrier bears the airport’s generic signage (blurred to avoid readable text) and the concrete floor shows faint footprints of many feet. In the background, the blurred silhouettes of two groups of supporters can be seen, their backs turned to the camera, indicating the source of the tension. The lighting is soft, typical of an indoor airport setting in the early evening, with muted shadows. The camera is positioned slightly above eye level, using a 35 mm lens to isolate the baton and barrier while still hinting at the larger scene. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Nov/30/திருச்சி-விமான-நிலையத்தில்திமுக-தவெக-தொண்டா்கள்கோஷங்களால்-பரபரப்பு",
+   "published": "2026-11-30T20:05:05.277Z",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: sentence 1 (one-line story) has 15 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796072631/trichy360/crlgzxkmujykkcuh7b1r.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796072635/trichy360/lbavwt1cotihyykundra.jpg"
+   ]
+  }
+ ]
 }
