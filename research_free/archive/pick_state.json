@@ -51,7 +51,8 @@
    "power_cut": false,
    "late_listed": true,
    "listed_at": "2026-11-30T22:28:45.060077+05:30",
-   "picked_at": "2026-12-01T00:31:47.662150+05:30"
+   "picked_at": "2026-12-01T00:31:47.662150+05:30",
+   "refused": "not filed: duplicate after write"
   },
   "Cb77cd3b": {
    "id": "Cb77cd3b",
@@ -595,7 +596,10 @@
    },
    "written": [
     "C1e3a4e0"
-   ]
+   ],
+   "refused": {
+    "C1e3a4e0": "not filed: duplicate after write"
+   }
   }
  },
  "retry": {
