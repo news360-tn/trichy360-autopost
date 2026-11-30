@@ -3,185 +3,47 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://tamil.oneindia.com/news/chennai/what-made-stalin-smile-dmk-workers-slogan-in-trichy-after-congress-rift-849677.html",
-  "manual link added: https://www.polimernews.com/politicsnews/dmk-cadres-clash-during-mk-stalins-reception-at-trichy-airport-12854095",
-  "candidate filter: collected=2",
-  "to write: 2 Trichy district candidates (max 2 stories)",
-  "round: top 2 of 2 candidates",
-  "candidates waiting: 2 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.polimernews.com/politicsnews/dmk-cadres-clash-du",
-  "try (N) manual=True: https://tamil.oneindia.com/news/chennai/what-made-stalin-smi",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
-  "posting job started at once",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
-  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 77 min",
-  "filed: 2 Trichy district stories (target 2), reels only",
+  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/chief-minister-vijay-will-launch-the-old-age-insurance-scheme-in-trichy-today/4390226",
+  "candidate filter: collected=1",
+  "to write: 1 Trichy district candidates (max 1 stories)",
+  "round: top 1 of 1 candidates",
+  "candidates waiting: 1 Trichy; time left 79 min",
+  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/chief-ministe",
+  "NOT filed (N) முதியோர் காப்பீடு திட்டத்தை முதல்வர் விஜய் நாளை(டி: duplicate after write",
+  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 0}, time left 78 min",
+  "filed: 0 Trichy district stories (target 1), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":2,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":1,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
-  "switching away from gemini/gemini-3.6-flash for 10 min",
-  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
-  "dead for this round: gemini/gemini-3-flash-preview",
-  "ok gemini/gemini-3-flash-preview (10s)",
+  "ok gemini/gemini-3-flash-preview (9s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
+  "dead for this round: gemini/gemini-3-flash-preview",
+  "ok groq/openai/gpt-oss-120b (5s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "ok anthropic/claude-haiku-5-5",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "switching away from groq/openai/gpt-oss-120b for 10 min",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok groq/qwen/qwen3.8-27b (0s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok groq/qwen/qwen3.8-27b (4s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "ok groq/qwen/qwen3.8-27b (4s)",
+  "ok groq/qwen/qwen3.8-27b (5s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "ok groq/qwen/qwen3.8-27b (2s)",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "switching away from groq/qwen/qwen3.8-27b for 10 min",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "ok anthropic/claude-haiku-5-5"
+  "ok groq/qwen/qwen3.8-27b (1s)"
  ],
- "stories": [
-  {
-   "tamil_headline": "திருச்சி விமான நிலையத்தில் ஸ்டாலின் வரவேற்பில் திமுகவினர் மோதல்",
-   "english_headline": "DMK cadres clash at Trichy airport during Stalin's welcome; Uzbekistan wing organiser Kadar attacked, taken to Trichy government hospital",
-   "category": "Civic Issues",
-   "location": "Trichy airport, Trichy district",
-   "importance": "Medium",
-   "scope": "local",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "அரசியல் மோதல்",
-    "loc": "திருச்சி விமான நிலையம்",
-    "hl1": "திருச்சி விமான நிலையத்தில் மோதல்",
-    "hl2": "திமுகவினர் இடையே தாக்குதல்",
-    "slides": [
-     {
-      "title": "என்ன நடந்தது?",
-      "lines": [
-       "முன்னாள் முதலமைச்சர் மு.க. ஸ்டாலின் வருகையின்போது மோதல்",
-       "திமுக நிர்வாகிகளுக்கு இடையே ஏற்பட்ட மோதல்",
-       "உஸ்பெக்கிஸ்தான் அயலக அணி அமைப்பாளர் காதர் தாக்கப்பட்டார்"
-      ]
-     },
-     {
-      "title": "யார் தாக்கியது?",
-      "lines": [
-       "காஜாமலை பகுதி செயலாளர் காஜாமலை விஜி",
-       "இரு தரப்பையும் முன்னாள் அமைச்சர் கே.என். நேரு சமாதானம்",
-       "காதர் புகார் அளித்தார்"
-      ]
-     },
-     {
-      "title": "அடுத்து என்ன?",
-      "lines": [
-       "காதர் சிகிச்சைக்காக திருச்சி அரசு மருத்துவமனைக்கு",
-       "காதர் அளித்த புகார் குறித்த விவரம் இதில் உள்ளது",
-       "மேலும் விவரங்களுக்கு கவனியுங்கள்"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "திருச்சி விமான நிலையத்தில் தி மு க வினர் இடையே மோதல் ஏற்பட்டது. முன்னாள் முதலமைச்சர் மு க ஸ்டாலின் வருகையின்போது இந்த மோதல் நடந்தது. உஸ்பெக்கிஸ்தான் அயலக அணி அமைப்பாளர் காதர் தாக்கப்பட்டார். காஜாமலை பகுதி செயலாளர் காஜாமலை விஜி, காதரைத் தாக்கியதாகக் கூறப்படுகிறது. இரு தரப்பையும் முன்னாள் அமைச்சர் கே என் நேரு சமாதானம் செய்து வைத்தார். இது குறித்து காதர் புகார் அளித்தார். சிகிச்சைக்காக காதர் திருச்சி அரசு மருத்துவமனைக்கு அழைத்துச் செல்லப்பட்டார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 திருச்சி விமான நிலையத்தில் ஸ்டாலின் வரவேற்பில் திமுகவினர் மோதல்\n\n📰 முழு விவரம்:\nதிருச்சி விமான நிலையத்தில் முன்னாள் முதலமைச்சர் மு.க. ஸ்டாலின் வருகையின்போது திமுக நிர்வாகிகளுக்கு இடையே மோதல் ஏற்பட்டது. இதில் உஸ்பெக்கிஸ்தான் அயலக அணி அமைப்பாளர் காதர் தாக்கப்பட்டார். காஜாமலை பகுதி செயலாளர் காஜாமலை விஜி, காதரைத் தாக்கியதாகக் கூறப்படுகிறது. இரு தரப்பையும் முன்னாள் அமைச்சர் கே.என். நேரு சமாதானம் செய்து வைத்தார். புகார் அளித்த காதர், சிகிச்சைக்காக திருச்சி அரசு மருத்துவமனைக்கு அழைத்துச் செல்லப்பட்டார்.\n\nDMK cadres clash at Trichy airport during Stalin visit | Trichy news\n📍 திருச்சி விமான நிலையம், திருச்சி மாவட்டம் | 30 நவம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Trichy\n",
-   "prompts": "A group of men in party attire are seen in a heated discussion near the arrival gate of Trichy Airport. The main subject is the tense gathering of political cadres, with one man appearing to be restrained by others. The place is the concrete forecourt of the airport terminal, with the modern building facade visible in the background. People include several men in shirts and trousers, representing the clashing factions, and one older man in a white shirt acting as a mediator, standing between the groups. No specific vehicles are clearly visible in the immediate foreground, though the airport apron is nearby. The time is daylight with clear visibility. The camera is at eye level, 35 mm, capturing the wide scene of the confrontation without focusing on individual faces, showing the crowd from a distance to maintain anonymity and context. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up view of the entrance to Trichy Government Hospital, where a man is being assisted into the building. The main subject is the act of seeking medical attention following the incident. The place is the hospital's main entrance, characterized by its institutional architecture and signage (though no readable text is shown). People include a few men in casual clothes, seen from behind or the side, guiding another man towards the doors. A white vehicle, likely an ambulance or private car, is parked near the entrance, partially visible. The time is daylight. The camera is slightly high, 35 mm, focusing on the movement of people entering the hospital, emphasizing the consequence of the earlier clash without showing any injuries or blood. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.polimernews.com/politicsnews/dmk-cadres-clash-during-mk-stalins-reception-at-trichy-airport-12854095",
-   "published": "2026-11-30T18:21:35+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 11 attempt(s), 0 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796058235/trichy360/qrfahelfcl50e0je17io.jpg",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796058239/trichy360/erqmjtbifib4ysffz51e.jpg"
-   ]
-  },
-  {
-   "tamil_headline": "திருச்சியில் திமுகவினர் வரவேற்பு: காங்கிரஸ் விமர்சனம் வைரல்",
-   "english_headline": "DMK cadres welcome Stalin at Trichy airport amid Congress criticism over delimitation",
-   "category": "Government & Services",
-   "location": "Trichy airport, Trichy district",
-   "importance": "Medium",
-   "scope": "district",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "அரசியல்",
-    "loc": "திருச்சி விமான நிலையம்",
-    "hl1": "திருச்சியில் ஸ்டாலினுக்கு வரவேற்பு",
-    "hl2": "காங்கிரஸ் விமர்சனம் வைரல்",
-    "slides": [
-     {
-      "title": "என்ன நடந்தது?",
-      "lines": [
-       "திமுக தலைவர் மு.க.ஸ்டாலின் திருச்சி விமான நிலையம் வந்தார்",
-       "தஞ்சாவூரில் ராமச்சந்திரனின் படத்திறப்பு விழாவில் பங்கேற்க",
-       "ஆயிரக்கணக்கான திமுகவினர் உற்சாக வரவேற்பு அளித்தனர்"
-      ]
-     },
-     {
-      "title": "முழக்கங்கள்",
-      "lines": [
-       "காங்கிரஸை ஓடவிட்ட தளபதி என முழக்கமிட்டனர்",
-       "இந்த வீடியோ இணையத்தில் வைரலாகி வருகிறது",
-       "வரவேற்புக்கு கே.என்.நேரு, ரகுபதி தலைமை தாங்கினர்"
-      ]
-     },
-     {
-      "title": "பின்னணி",
-      "lines": [
-       "தொகுதி மறுவரையறை விவகாரத்தில் திமுக முடிவு விவாதத்தில்",
-       "2 அமைச்சர் பதவிகளுக்காக காங்கிரஸ் வெளியேறியதாக விமர்சனம்",
-       "திமுக ஆதரவாளர்கள் காங்கிரஸ் துரோகம் செய்ததாகக் கூறுகின்றனர்"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "திருச்சி விமான நிலையத்தில் திமுக தலைவர் மு.க.ஸ்டாலினுக்கு ஆயிரக்கணக்கான திமுகவினர் உற்சாக வரவேற்பு அளித்தனர். தஞ்சாவூரில் சட்டமன்ற முன்னாள் உறுப்பினர் ராமச்சந்திரனின் படத்திறப்பு விழாவில் பங்கேற்பதற்காக இன்று ஸ்டாலின் திருச்சிக்கு வந்திருந்தார். முன்னாள் அமைச்சர்கள் கே.என்.நேரு, ரகுபதி, வைத்திலிங்கம், மெய்யநாதன் தலைமையில் இந்த வரவேற்பு நடைபெற்றது. அப்போது காங்கிரஸை ஓடவிட்ட தளபதி என்று திமுகவினர் முழக்கமிட்டனர். இந்த வீடியோ சமூக வலைதளங்களில் வைரலாகி வருகிறது. இதற்கிடையே, தொகுதி மறுவரையறை விவகாரத்தில் திமுக எடுத்த முடிவு தமிழக அரசியலில் புதிய விவாதத்தை ஏற்படுத்தியுள்ளது. 2 அமைச்சர் பதவிகளுக்காக காங்கிரஸ் திமுகவுக்குத் துரோகம் செய்ததாக விமர்சனம் எழுந்துள்ளது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🔥 திருச்சியில் ஸ்டாலினுக்கு திமுகவினர் உற்சாக வரவேற்பு\n\n📰 முழு விவரம்:\nதஞ்சாவூரில் சட்டமன்ற முன்னாள் உறுப்பினர் ராமச்சந்திரனின் படத்திறப்பு விழாவில் பங்கேற்பதற்காக திமுக தலைவர் மு.க.ஸ்டாலின் இன்று திருச்சி விமான நிலையம் வந்தார். முன்னாள் அமைச்சர்கள் கே.என்.நேரு, ரகுபதி, வைத்திலிங்கம், மெய்யநாதன் உள்ளிட்டோர் தலைமையில் ஆயிரக்கணக்கான திமுகவினர் வரவேற்பு அளித்தனர். அப்போது \"காங்கிரஸை ஓடவிட்ட தளபதி\", \"இந்தியாவின் தலைநகரம் தளபதி மு.க.ஸ்டாலின்\" என்று முழக்கமிட்டனர். இந்த வீடியோ இணையத்தில் வைரலாகி வருகிறது.\n🗳️ தொகுதி மறுவரையறை விவகாரத்தில் திமுக எடுத்த முடிவு தமிழக அரசியலில் விவாதத்தைக் கிளப்பியுள்ளது.\n⚖️ 2 அமைச்சர் பதவிகளுக்காக காங்கிரஸ் திமுகவுக்குத் துரோகம் செய்ததாக திமுக ஆதரவாளர்கள் விமர்சிக்கின்றனர். காங்கிரஸ் தரப்பில் இந்த முடிவை விமர்சித்து வருகின்றனர்.\n\nDMK cadres welcome Stalin at Trichy airport | Trichy news\n📍 திருச்சி விமான நிலையம், திருச்சி மாவட்டம் | 30 நவம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Politics",
-   "prompts": "A crowd of DMK party cadres gathers at the arrivals area of Trichy airport in Tiruchirappalli to welcome Chief Minister Stalin, with men in white shirts and veshti or trousers raising party flags and holding garlands. Seen from behind at a slight distance, the crowd presses against a metal barricade while Tamil Nadu police in khaki stand guard near the exit doors. The airport is a modern terminal with glass frontage, pillars and a covered forecourt, and taxis and private cars are parked at the kerb beyond the crowd. The scene is in daylight with a bright, clear sky. The camera sits at eye level, about 35 mm, wide enough to show the terminal entrance, the crowd and the police line together. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of a bundle of red and black DMK party flags held up above a crowd at Trichy airport, with a flower garland draped over a metal barricade in the foreground. Behind the flags, the blurred shoulders and backs of cadres in white shirts and veshti stand in the crowd, and a khaki-uniformed police officer is partly visible at the edge of the frame. The surface of the barricade and the glass of the terminal reflect the daylight, and no faces are shown. The camera is slightly high, at about 35 mm, focusing on the flags and garland with the airport crowd softly out of focus behind them. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://tamil.oneindia.com/news/chennai/what-made-stalin-smile-dmk-workers-slogan-in-trichy-after-congress-rift-849677.html",
-   "published": "2026-11-30T17:57:03+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b) - NOT CLEAN, held from posting - problems: reel_script has 74 words; need 100-160 (the key facts once each, in at most 90 seconds; every other detail goes in the caption's 📰 முழு விவரம் block); caption misses facts of the article (put every one in 📰 முழு விவரம்): 75 ('காங்கிரஸ் செய்த துரோகத்துக்குப் பதிலடி கொடுக்கும் வகையில் தி'); 25 ('காங்கிரஸ் செய்த துரோகத்துக்குப் பதிலடி கொடுக்கும் வகையில் தி')",
-   "note": "free-model draft anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b, 13 attempt(s), 2 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796058259/trichy360/acnl2m2wxqlvf7tef5nr.jpg",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796058264/trichy360/v7wm59hdycxwsnkvcjok.jpg"
-   ]
-  }
- ]
+ "stories": []
 }
