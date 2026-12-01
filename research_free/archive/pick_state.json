@@ -97,7 +97,8 @@
    "category": "கல்வி",
    "score": 6.5,
    "power_cut": false,
-   "listed_at": "2026-12-02T00:28:26.343822+05:30"
+   "listed_at": "2026-12-02T00:28:26.343822+05:30",
+   "picked_at": "2026-12-02T00:31:18.244707+05:30"
   },
   "C3df9d1a": {
    "id": "C3df9d1a",
@@ -666,8 +667,16 @@
    ],
    "sent": false,
    "deadline": "2026-12-02T01:28:26.343822+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 1 of 3 by insights",
+    "ids": [
+     "Cca15a4e"
+    ],
+    "at": "2026-12-02T00:31:18.244699+05:30"
+   },
+   "written": [
+    "Cca15a4e"
+   ]
   }
  },
  "retry": {
