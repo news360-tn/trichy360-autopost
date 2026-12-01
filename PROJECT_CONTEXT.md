@@ -87,6 +87,16 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-01 | `8ba2076` | Remove experimental Reel preview implementation |
+| 2026-12-01 | `5dfd830` | Remove experimental Reel preview implementation |
+| 2026-12-01 | `51f1a51` | Remove experimental Reel preview implementation |
+| 2026-12-01 | `13e089e` | Remove experimental Reel preview implementation |
+| 2026-12-01 | `9003ec0` | Remove experimental Reel preview implementation |
+| 2026-12-01 | `97e34ca` | Remove experimental Reel preview implementation |
+| 2026-12-01 | `494e157` | stories shared / Instagram pause |
+| 2026-12-01 | `8050779` | pick: written and posted |
+| 2026-12-01 | `a530c36` | stories shared / Instagram pause |
+| 2026-12-01 | `c3ab632` | stories shared / Instagram pause |
 | 2026-12-01 | `49e7110` | Refine footer spacing in poster-style preview |
 | 2026-12-01 | `5952dee` | Use Tamil-font-safe labels in poster artwork |
 | 2026-12-01 | `39073b9` | Document premium Tamil poster-style reel template |
@@ -107,14 +117,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-01 | `febd818` | pick: picked news saved |
 | 2026-12-01 | `ae885f8` | pick: picked news saved |
 | 2026-12-01 | `a081673` | pick: list sent |
-| 2026-12-01 | `3f13236` | stories shared / Instagram pause |
-| 2026-12-01 | `9fd43d5` | stories shared / Instagram pause |
-| 2026-12-01 | `a6f8fa5` | stories shared / Instagram pause |
-| 2026-12-01 | `e4f149f` | stories shared / Instagram pause |
-| 2026-12-01 | `211eb60` | stories shared / Instagram pause |
-| 2026-12-01 | `b668149` | stories shared / Instagram pause |
-| 2026-12-01 | `c442ecd` | stories shared / Instagram pause |
-| 2026-12-01 | `89bfcca` | stories shared / Instagram pause |
-| 2026-12-01 | `bdc46d2` | stories shared / Instagram pause |
-| 2026-12-01 | `abc193f` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
