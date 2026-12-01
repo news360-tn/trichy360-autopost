@@ -3,87 +3,91 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.maalaimalar.com/news/tamilnadu/welcome-for-cm-vijay-in-trichy",
-  "manual link added: https://www.thanthitv.com/news/breaking/cm-vijay-kicks-things-off-the-fort-city-trichy-reverberates-with-excitement",
-  "manual link added: https://www.dinakaran.com/news/trichy-the-old-age-insurance-scheme-launched-chief-minister-vijay",
+  "manual link added: https://www.thanthitv.com/news/breaking/trichy-in-a-festive-look",
+  "manual link added: https://www.thanthitv.com/news/breaking/cm-vijay-sets-off-trichy-gets-ready",
+  "manual link added: https://www.thanthitv.com/news/breaking/the-action-began-the-moment-cm-vijay-landed-in-trichy",
   "candidate filter: collected=3",
   "to write: 3 Trichy district candidates (max 3 stories)",
   "round: top 3 of 3 candidates",
   "candidates waiting: 3 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.dinakaran.com/news/trichy-the-old-age-insurance-",
-  "try (N) manual=True: https://www.thanthitv.com/news/breaking/cm-vijay-kicks-thing",
-  "try (N) manual=True: https://www.maalaimalar.com/news/tamilnadu/welcome-for-cm-vi",
+  "try (N) manual=True: https://www.thanthitv.com/news/breaking/the-action-began-the",
+  "try (N) manual=True: https://www.thanthitv.com/news/breaking/cm-vijay-sets-off-tr",
+  "try (N) manual=True: https://www.thanthitv.com/news/breaking/trichy-in-a-festive-",
   "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
   "posting job started at once",
   "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
-  "NOT filed (N) முதலமைச்சர் விஜய்க்கு திருச்சியில் உற்சாக வரவேற்பு: duplicate after write",
-  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 2}, time left 78 min",
-  "filed: 2 Trichy district stories (target 3), reels only",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 6})",
+  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 3}, time left 78 min",
+  "filed: 3 Trichy district stories (target 3), reels only",
   "queue: 0 news waiting to be written",
   "All News sheet: {\"ok\":true,\"added\":3,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
-  "ok groq/openai/gpt-oss-120b (7s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
+  "dead for this round: gemini/gemini-3-flash-preview",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "dead for this round: groq/openai/gpt-oss-120b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "ok gemini/gemini-3.5-flash (12s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3.6-flash (14s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "dead for this round: groq/openai/gpt-oss-120b",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "ok anthropic/claude-haiku-5-5",
-  "ok groq/qwen/qwen3.8-27b (4s)",
+  "ok groq/qwen/qwen3.8-27b (5s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "ok anthropic/claude-haiku-5-5",
+  "ok gemini/gemini-3-flash-preview (11s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
   "switching away from groq/qwen/qwen3.8-27b for 10 min",
+  "ok anthropic/claude-haiku-5-5",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
   "switching away from groq/qwen/qwen3.8-27b for 10 min",
   "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok groq/qwen/qwen3.8-27b (0s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
@@ -93,8 +97,110 @@
  ],
  "stories": [
   {
-   "tamil_headline": "திருச்சியில் CM விஜய் சாலைப் பயணம்: மக்கள் கூட்டம் சூழ்ந்தது",
-   "english_headline": "CM Vijay roadshow in Trichy draws massive crowd on the road",
+   "tamil_headline": "திருச்சிக்கு புறப்பட்டார் முதல்வர் விஜய்",
+   "english_headline": "CM Vijay leaves Chennai for Trichy; Trichy gears up for his arrival",
+   "category": "Government & Services",
+   "location": "Trichy, Trichy district",
+   "importance": "High",
+   "scope": "",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "முதல்வர் பயணம்",
+    "loc": "திருச்சி",
+    "hl1": "திருச்சிக்கு புறப்பட்டார் முதல்வர் விஜய்",
+    "hl2": "திருச்சி தயாராகிறது",
+    "slides": [
+     {
+      "title": "எங்கிருந்து?",
+      "lines": [
+       "சென்னையில் இருந்து திருச்சிக்கு புறப்பட்டார்",
+       "முதல்வர் விஜய் இன்று <b>1 டிசம்பர்</b>",
+       "திருச்சி மக்கள் உற்சாகத்தில் உள்ளனர்"
+      ]
+     },
+     {
+      "title": "திருச்சியில் என்ன?",
+      "lines": [
+       "முதல்வரின் வருகைக்காக திருச்சி தயாராகிறது",
+       "திருச்சி மக்கள் உற்சாகத்தில் உள்ளனர்"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "சென்னையில் இருந்து திருச்சிக்கு முதல்வர் விஜய் புறப்பட்டுள்ளார். முதல்வரின் வருகைக்காக திருச்சி நகரம் தயாராகி வருகிறது. திருச்சி மக்கள் உற்சாகத்தில் உள்ளனர். முதல்வர் விஜய் சென்னையில் இருந்து புறப்பட்டதாக செய்திகள் வெளியாகியுள்ளன. திருச்சியில் அவரது வருகைக்கான ஏற்பாடுகள் நடைபெற்று வருகின்றன. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 திருச்சிக்கு புறப்பட்டார் முதல்வர் விஜய்: திருச்சி தயாராகிறது\n\n📰 முழு விவரம்:\nசென்னையில் இருந்து திருச்சிக்கு முதல்வர் விஜய் புறப்பட்டுள்ளார். அவரது வருகைக்காக திருச்சி நகரம் தயாராகி வருகிறது. திருச்சி மக்கள் உற்சாகத்தில் உள்ளனர்.\n\nCM Vijay leaves Chennai for Trichy | Trichy news\n📍 திருச்சி, திருச்சி மாவட்டம் | 1 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி",
+   "prompts": "A line of police jeeps and a convoy of cars leaves a wide road as the Chief Minister's departure from Chennai toward Trichy begins, and Trichy streets nearby fill with excited residents getting ready for his arrival. The scene is a busy main road in Trichy city near the Central bus stand, with town buses, private buses, autorickshaws and two-wheelers moving in the traffic. Tamil Nadu police in khaki stand along the roadside holding back a crowd of men in shirts and veshti and women in sarees, all seen from behind or far away. Several people carry flags or garlands, and a row of festive banners hangs on the poles, though no text is readable. Morning daylight falls across the road with a clear sky. The camera is at eye level, 35 mm lens, wide enough to show the road, the buses and the gathered crowd. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of a garland of marigold flowers and a folded party flag resting on the barricade railing at a Trichy roadside, with a row of barricades and a police khaki sleeve visible in the soft background. Behind the railing, the corner of a Trichy street shows a town bus and two-wheelers waiting, blurred and far away. Early morning light gives warm tones to the flowers and the metal rail. No faces are shown, and no text or logos are visible. The camera is slightly high, 50 mm lens, shallow depth of field, focusing on the flowers and railing to show the preparations for the Chief Minister's arrival in Trichy. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.thanthitv.com/news/breaking/cm-vijay-sets-off-trichy-gets-ready",
+   "published": "",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: slides must have 3 or 4 items; reel_script has 36 words; need 60-160 (the key facts once each, in at most 90 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 2 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261201/91cdf02abab9a2b7.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261201/30c15fc411d0f8fd.jpg"
+   ]
+  },
+  {
+   "tamil_headline": "திருச்சியில் முதல்வர் விஜய்க்கு ஆரவார வரவேற்பு",
+   "english_headline": "Grand welcome for CM Vijay in Trichy during road show",
+   "category": "Government & Services",
+   "location": "Trichy city, Trichy district",
+   "importance": "Medium",
+   "scope": "district",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "முதல்வர் வருகை",
+    "loc": "திருச்சி",
+    "hl1": "திருச்சியில் முதல்வர் விஜய்க்கு வரவேற்பு",
+    "hl2": "மக்கள் ஆரவாரத்துடன் வரவேற்பு",
+    "slides": [
+     {
+      "title": "என்ன நடந்தது?",
+      "lines": [
+       "முதல்வர் விஜய்க்கு மக்கள் ஆரவாரத்துடன் வரவேற்பு அளித்தனர்",
+       "திருச்சியில் நடந்த சாலைப் பேரணியில் இந்த வரவேற்பு இருந்தது"
+      ]
+     },
+     {
+      "title": "எங்கே?",
+      "lines": [
+       "திருச்சி நகரம்",
+       "திருச்சி மாவட்டம்"
+      ]
+     },
+     {
+      "title": "மக்கள் கூட்டம்",
+      "lines": [
+       "திருவிழா கோலத்தில் திருச்சி காட்சியளித்தது",
+       "மக்கள் ஆரவாரத்துடன் முதல்வரை வரவேற்றனர்"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "திருச்சியில் முதல்வர் விஜய்க்கு மக்கள் ஆரவாரத்துடன் வரவேற்பு அளித்தனர். திருச்சி நகரில் நடந்த சாலைப் பேரணியின்போது இந்த வரவேற்பு இருந்தது. திருவிழா கோலத்தில் திருச்சி மாவட்டம் காட்சியளித்தது. மக்கள் பெரும் ஆரவாரத்துடன் முதல்வரை வரவேற்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🎉 திருச்சியில் முதல்வர் விஜய்க்கு ஆரவார வரவேற்பு\n\n📰 முழு விவரம்:\nதிருச்சியில் நடந்த சாலைப் பேரணியின்போது முதல்வர் விஜய்க்கு மக்கள் ஆரவாரத்துடன் வரவேற்பு அளித்தனர்.\nதிருவிழா கோலத்தில் திருச்சி காட்சியளித்தது.\n\nCM Vijay road show grand welcome in Trichy | Trichy news\n📍 திருச்சி, திருச்சி மாவட்டம் | 01 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #CMVijay",
+   "prompts": "A large crowd of cheering supporters lines a busy Trichy city road during a Chief Minister's road show, with people reaching out and raising their hands in an enthusiastic welcome. The setting is a wide city street in Tiruchirappalli with low shop fronts, two-wheelers and an autorickshaw parked at the edge, and a few town buses in the distance. Most people are men in shirts and trousers or veshti and women in sarees, seen from behind or far away, and some of them hold party flags above the crowd while the road in front stays partly clear for the procession. The mood is festive, like a festival, with bright daylight and a few flags fluttering. Taken at eye level or slightly high with a 35 mm lens, wide enough to show the crowd and the street together, with no faces clearly visible. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail of the festive welcome on a Trichy road: a bunch of small handheld party flags and a garland of marigold flowers held up by a few supporters at the roadside, with the blurred hands and arms of the crowd behind them. In the background the edge of a busy city street shows a parked two-wheeler and a shop shutter, softly out of focus. The flags and flowers are the main subject, captured in bright daylight with a festive colour mix of saffron, green and yellow. The people are shown only from the waist down or as blurred shapes, with no readable signboards or text. Camera is held close at about 1 metre, 35 mm, shallow depth of field, slightly above eye level. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.thanthitv.com/news/breaking/trichy-in-a-festive-look",
+   "published": "",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script has 32 words; need 60-160 (the key facts once each, in at most 90 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 11 attempt(s), 1 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261201/e6c00359c2b6d800.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261201/0bab4beceb8201a9.jpg"
+   ]
+  },
+  {
+   "tamil_headline": "திருச்சியில் தமிழக வெற்றிக் கழகத் தலைவர் விஜய் வருகை: வந்திறங்கியதுமே பரபரப்பு",
+   "english_headline": "TVK leader Vijay arrives in Trichy; chaos unfolds as soon as he lands in the city",
    "category": "Government & Services",
    "location": "Trichy city, Trichy district",
    "importance": "High",
@@ -102,103 +208,51 @@
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "CM விஜய் பயணம்",
+    "cat": "அரசியல்",
     "loc": "திருச்சி",
-    "hl1": "திருச்சியில் CM விஜய் சாலைப் பயணம்",
-    "hl2": "மக்கள் கூட்டம் சூழ்ந்தது",
+    "hl1": "திருச்சியில் விஜய் வருகையால் பரபரப்பு",
+    "hl2": "வந்திறங்கியதும் சம்பவங்கள்",
     "slides": [
+     {
+      "title": "விஜய் வருகை",
+      "lines": [
+       "தமிழக வெற்றிக் கழகத் தலைவர் <b>விஜய்</b> திருச்சி வருகை",
+       "திருச்சி வந்தடைந்தவுடன் பரபரப்புத் தொடக்கம்",
+       "அவர் வந்திறங்கியதுமே அடுத்தடுத்து சம்பவங்கள்"
+      ]
+     },
      {
       "title": "என்ன நடந்தது?",
       "lines": [
-       "திருச்சி மலைக்கோட்டையில் CM விஜய் பயணம்",
-       "சாலையில் பெரும் மக்கள் கூட்டம் சூழ்ந்தது",
-       "ரோட்ஷோவுக்கு பெரும் வரவேற்பு கிடைத்தது"
+       "திருச்சியில் அவர் இறங்கியதுமே பரபரப்பு நிலவியது",
+       "அவர் வருகையை முன்னிட்டு பாதுகாப்பு பலப்படுத்தப்பட்டது",
+       "அடுத்தடுத்து நிகழ்ந்த பரபரப்பான சம்பவங்கள்"
       ]
      },
      {
-      "title": "எங்கு?",
+      "title": "முக்கியத் தகவல்",
       "lines": [
-       "திருச்சி மலைக்கோட்டை மாநகரம்",
-       "சாலையில் மக்கள் கூட்டம் திரண்டது"
-      ]
-     },
-     {
-      "title": "மேலும் விவரம்",
-      "lines": [
-       "மேலும் விவரங்களுக்கு பக்கத்தைப் பாருங்கள்",
-       "அதிகாரப்பூர்வ தகவல் வெளியானால் பகிரப்படும்"
+       "தமிழக வெற்றிக் கழகத் தலைவராக திருச்சி வருகை",
+       "அவர் வந்திறங்கியது முதல் அங்கு பரபரப்பான சூழல்",
+       "தொண்டர்கள் மற்றும் பொதுமக்கள் மத்தியில் உற்சாகம்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சி மலைக்கோட்டை மாநகரத்தில் சி எம் விஜய்க்கு பெரும் வரவேற்பு கிடைத்தது. அவர் பயணித்த சாலையில் மக்கள் கூட்டம் சூழ்ந்தது. ரோட்ஷோவை காண ஏராளமானோர் சாலையில் திரண்டனர். திருச்சி மலைக்கோட்டை பகுதியில் இந்த நிகழ்வு நடைபெற்றது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 திருச்சியில் CM விஜய் சாலைப் பயணம்: மக்கள் கூட்டம் சூழ்ந்தது\n\n📰 முழு விவரம்:\nதிருச்சி மலைக்கோட்டை மாநகரத்தில் CM விஜய்க்கு பெரும் வரவேற்பு கிடைத்தது. அவர் பயணித்த சாலையில் மக்கள் கூட்டம் சூழ்ந்தது. ரோட்ஷோவை காண ஏராளமானோர் சாலையில் திரண்டனர்.\n📍 இடம்: திருச்சி மலைக்கோட்டை மாநகரம்\n\nCM Vijay roadshow Trichy crowd | Trichy news\n📍 திருச்சி மாவட்டம் | 01 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #TVK",
-   "prompts": "A dense crowd fills a wide main road in Trichy city as a Chief Minister's roadshow convoy moves slowly through it. Hundreds of people line both sides of the road and spill onto the carriageway, mostly men in shirts and veshti and women in sarees, many raising their hands. In the distance, an open decorated vehicle sits at the centre of the convoy, surrounded by Tamil Nadu police in khaki who form a line to hold the crowd back. Rows of shops with shutters and a few town buses stand along the roadside, and the dark outline of the Rockfort hill rises behind the buildings. It is bright daylight under a clear sky. Camera at eye level, 35 mm, wide enough to show the full crowd and the road. Faces are not visible; people are seen from behind or far away. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of the roadside barricade and police line at the edge of the roadshow route in Trichy city. Khaki-uniformed police stand shoulder to shoulder holding a row of metal barricades, while a tightly packed crowd of men and women in ordinary clothes presses against them from behind, arms raised. A decorated open vehicle is just visible beyond the police line, its top and flags catching the daylight. The asphalt road is partly covered with footwear and the crowd fills the frame. Shops with shutters and a dusty road edge show the local street look. Clear daylight. Camera at slightly high angle, 35 mm. Faces are blurred or turned away, and no readable text or signboards appear. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.thanthitv.com/news/breaking/cm-vijay-kicks-things-off-the-fort-city-trichy-reverberates-with-excitement",
+   "reel_script": "திருச்சியில் தமிழக வெற்றிக் கழகத் தலைவர் விஜய் வருகையால் பரபரப்பு ஏற்பட்டுள்ளது. அவர் திருச்சிக்கு வந்தடைந்தவுடன் பல்வேறு பரபரப்பான சம்பவங்கள் தொடங்கின. அவர் திருச்சியில் வந்து இறங்கியதுமே அங்கு ஒருவித பரபரப்பான சூழல் உருவானது. தமிழக வெற்றிக் கழகத்தின் தலைவராக அவர் திருச்சிக்கு வருகை தந்துள்ளார். அவர் வருகையை முன்னிட்டு அந்தப் பகுதியில் பாதுகாப்பு ஏற்பாடுகள் செய்யப்பட்டுள்ளன. அவர் வந்திறங்கியது முதல் அங்கு அடுத்தடுத்து பரபரப்பான நிகழ்வுகள் நடந்து வருகின்றன. திருச்சியில் அவர் கால் பதித்ததுமே அங்கு கூடியிருந்தவர்களிடையே பெரும் உற்சாகம் நிலவியது. அவர் வருகை குறித்த கூடுதல் தகவல்கள் தொடர்ந்து வெளியாகி வருகின்றன. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 திருச்சியில் தமிழக வெற்றிக் கழகத் தலைவர் விஜய் வருகை - வந்திறங்கியதுமே பரபரப்பு!\n\n📰 முழு விவரம்:\nதமிழக வெற்றிக் கழகத் தலைவர் விஜய் இன்று திருச்சிக்கு வருகை தந்துள்ளார். அவர் திருச்சி வந்தடைந்தவுடன் அங்கு பரபரப்பான சூழல் நிலவியது. அவர் வந்திறங்கியதுமே பல்வேறு சம்பவங்கள் தொடங்கின. அவர் வருகையை முன்னிட்டு அந்தப் பகுதியில் பலத்த பாதுகாப்பு ஏற்பாடுகள் செய்யப்பட்டுள்ளன. அவர் வந்திறங்கியது முதல் அங்கு அடுத்தடுத்து பரபரப்பான நிகழ்வுகள் நடந்து வருகின்றன.\n\n📍 இடம்: திருச்சி\n🗓️ நாள்: 1 டிசம்பர் 2026\n👮 நடவடிக்கை: பாதுகாப்பு பலப்படுத்தப்பட்டுள்ளது\nℹ️ மக்கள் கவனத்திற்கு: முக்கியப் பிரமுகர் வருகையால் அந்தப் பகுதியில் போக்குவரத்து மாற்றங்கள் இருக்கலாம்.\n\nTVK leader Vijay arrives in Trichy today | Trichy news\n📍 Trichy city, Trichy | 01 Dec 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TVK #Vijay #திருச்சி",
+   "prompts": "Along a busy Trichy city road near the Central bus stand area, a large crowd of supporters presses forward behind a line of Tamil Nadu police in khaki uniforms who hold back the surge as an arrival convoy comes through. Seen from behind and far away, men in shirts and veshti and women in sarees stand packed together on the pavement, with two-wheelers and an autorickshaw pushed to the roadside and a town bus stopped in the background. Party flags wave above the heads of the crowd, while police whistles and raised arms suggest the confusion of the moment. The scene is daylight with a bright, slightly hazy sky typical of Trichy. Shot at eye level on a 35 mm lens, wide enough to show the road, the buildings and the crowd together. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close detail of a barricade made of metal rails and bamboo poles set up across a Trichy road, with a police khaki sleeve and a baton held by an officer at the edge of the frame. Behind the barrier, the blurred backs of supporters stand pressed together, some holding up party flags on thin poles, seen far away and out of focus. The barricade lies beside a parked two-wheeler and a kerb with a roadside drain, giving the sense of a crowd control point at a city arrival spot. Daylight falls evenly across the street, and the image is taken at eye level on a 35 mm lens, close enough to show the barrier and the crowd pressure behind it. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.thanthitv.com/news/breaking/the-action-began-the-moment-cm-vijay-landed-in-trichy",
    "published": "",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script has 33 words; need 60-160 (the key facts once each, in at most 90 seconds; every other detail goes in the caption's 📰 முழு விவரம் block); not grounded: only 47% of the words come from the article (e.g. பெரும், வரவேற்பு, கிடைத்தது, அவர், பயணித்த); use the article's own words and facts",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 2 validator problem(s)",
+   "verification": "DRAFT (gemini/gemini-3-flash-preview) - NOT CLEAN, held from posting - problems: not grounded: only 27% of the words come from the article (e.g. தமிழக, வெற்றிக், கழகத், தலைவர், வருகையால்); use the article's own words and facts",
+   "note": "free-model draft gemini/gemini-3-flash-preview, 1 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261201/df20ad809e1b5c58.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261201/a9e1d2515de3808e.jpg"
-   ]
-  },
-  {
-   "tamil_headline": "திருச்சி அரசு மருத்துவமனையில் முதியோர் காப்பீடு திட்டம் தொடக்கம்: முதல்வர் விஜய் தொடங்கி வைத்தார்",
-   "english_headline": "Chief Minister Vijay launches senior citizen health insurance scheme at Trichy GH for people aged 70 and above",
-   "category": "Government & Services",
-   "location": "Trichy Government Hospital, Trichy district",
-   "importance": "High",
-   "scope": "district",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "சுகாதாரம்",
-    "loc": "திருச்சி",
-    "hl1": "திருச்சியில் முதியோர் காப்பீடு திட்டம்",
-    "hl2": "70 வயதுக்கு மேற்பட்டோருக்கு",
-    "slides": [
-     {
-      "title": "திட்டம் தொடக்கம்",
-      "lines": [
-       "திருச்சி அரசு மருத்துவமனையில் <b>முதியோர் காப்பீடு",
-       "முதல்வர் விஜய் திட்டத்தை தொடங்கி வைத்தார்"
-      ]
-     },
-     {
-      "title": "யார் பயனடையலாம்?",
-      "lines": [
-       "<b>70 வயதுக்கு மேற்பட்ட</b> முதியோர்கள் பயனடையலாம்",
-       "வருமான உச்ச வரம்பு எதுவுமில்லை"
-      ]
-     },
-     {
-      "title": "எப்படி பதிவு",
-      "lines": [
-       "<b>ஆதார் கார்டு</b> தேவை",
-       "<b>ரேசன் கார்டு</b>, <b>செல்போன் எண்</b> மூலம் பதிவு செய்யலாம்"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "திருச்சியில் 70 வயதுக்கு மேற்பட்ட முதியோர்களுக்கான சிறப்பு காப்பீட்டு திட்டத்தை முதல்வர் விஜய் தொடங்கி வைத்தார். திருச்சி அரசு மருத்துவமனையில் இந்த முதியோர் காப்பீட்டு திட்டம் முறைப்படி தொடங்கி வைக்கப்பட்டது. 70 வயதுக்கு மேற்பட்ட அனைத்து மூத்த குடிமக்களும் இந்த திட்டத்தின் மூலம் பயன்பெறலாம். இந்த காப்பீட்டு திட்டத்தில் சேர எந்தவிதமான வருமான உச்ச வரம்பும் கிடையாது. தகுதியுள்ள முதியோர்கள் தங்களது ஆதார் கார்டு, ரேசன் கார்டு மற்றும் செல்போன் எண் ஆகியவற்றை கொண்டு எளிதாக பதிவு செய்து கொள்ளலாம். தகுதியான முதியோர்கள் இந்த வாய்ப்பை பயன்படுத்தி காப்பீட்டு திட்டத்தில் சேர்ந்து கொள்ளுமாறு கேட்டுக்கொள்ளப்படுகிறார்கள். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🏥 திருச்சியில் 70 வயதுக்கு மேற்பட்டோருக்கு முதியோர் காப்பீட்டு திட்டம் தொடக்கம்!\n\n📰 முழு விவரம்:\nதிருச்சி அரசு மருத்துவமனையில் முதியோர் காப்பீட்டு திட்டத்தை முதல்வர் விஜய் தொடங்கி வைத்துள்ளார். 70 வயதுக்கு மேற்பட்ட அனைத்து முதியோர்களும் வருமான உச்ச வரம்பின்றி இந்த திட்டத்தில் பயனடையலாம்.\n\n📍 இடம்: திருச்சி அரசு மருத்துவமனை\n👴 தகுதி: 70 வயதுக்கு மேற்பட்ட முதியோர்கள் (வருமான வரம்பு இல்லை)\n📄 தேவைப்படும் சான்றுகள்: ஆதார் கார்டு, ரேசன் கார்டு, செல்போன் எண்\nℹ️ மக்கள் கவனத்திற்கு: தகுதியுடைய முதியோர்கள் தங்களது ஆவணங்களை கொண்டு உடனடியாக பதிவு செய்து பயன்பெறலாம்.\n\nதேவைப்படுவோருக்கு Share செய்யுங்கள்.\n\nSenior citizen health insurance scheme launched in Trichy GH | Trichy news\n📍 திருச்சி, திருச்சி மாவட்டம் | 01 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyGH #TrichyNews #திருச்சி",
-   "prompts": "A row of elderly citizens, aged 70 and above, sit on plastic chairs in the waiting area of Trichy Government Hospital while a hospital staff member in a white coat helps them at a registration desk for the new senior citizen health insurance scheme. Behind them stands the hospital's entrance corridor with pillars, tiled floor and wall fans, with a small group of officials in shirts and trousers gathered near a dais decorated with a garland and a microphone. The elderly people wear simple cotton sarees, white veshti and shirts, some holding folded documents in their hands, and a few hold mobile phones. The scene is set in the daytime under bright natural light coming through the front doors. The camera is at eye level, shot with a 35 mm lens, wide enough to show the hospital corridor, the registration desk and the crowd of waiting elderly citizens, with faces partly turned away or softly blurred. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail of a wooden registration desk inside Trichy Government Hospital, with an Aadhaar card, a ration card and a mobile phone laid side by side on the desk. Beside them is a stack of blank application forms and a ballpoint pen, and the hand of a hospital staff member in a white sleeve rests on the papers. Blurred in the background, an elderly woman in a cotton saree and an elderly man in a white shirt wait in line. The light is soft daylight from a nearby window. The camera is close, at eye level, using a 35 mm lens, with shallow depth of field focusing on the documents, while the people in the background are seen from behind and out of focus. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinakaran.com/news/trichy-the-old-age-insurance-scheme-launched-chief-minister-vijay",
-   "published": "2026-12-01T11:43:53+05:30",
-   "verification": "DRAFT (gemini/gemini-3.5-flash) - NOT CLEAN, held from posting - problems: sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences",
-   "note": "free-model draft gemini/gemini-3.5-flash, 1 attempt(s), 1 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261201/1674a6ca8789d4bf.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261201/73541e93672c1cd8.jpg"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261201/15292cf9494e9b57.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261201/40668f85e130d4ff.jpg"
    ]
   }
  ]
