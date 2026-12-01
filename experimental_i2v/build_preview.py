@@ -53,17 +53,22 @@ def poster(story,scene,imgpath,fp,out,i,total):
  d.text((38,1880),DISC,font=ft(fp,24),fill=(255,225,150)); d.text((38,1910),'ஆதாரம்: '+story['source_name'][:48],font=ft(fp,22),fill='white')
  im.save(out,quality=95)
 def probe(p): return json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(p)],text=True))
+def validate_story(s,today=None):
+ for k in ['headline','location','event_date','source_name','source_url']:
+  if not isinstance(s.get(k),str) or not s[k].strip(): raise ValueError(k+' must be a non-empty string')
+ try: dt=date.fromisoformat(s['event_date'])
+ except ValueError: raise ValueError('event_date must use YYYY-MM-DD')
+ if dt>(today or date.today()): raise ValueError('event_date cannot be in future')
+ u=urlparse(s['source_url'])
+ if u.scheme!='https' or not u.netloc: raise ValueError('source_url must be HTTPS')
+ if s.get('tamil_proofread') is not True: raise ValueError('Human Tamil proofreading is required')
+ if s.get('scenes') is not None and (not isinstance(s['scenes'],list) or not 3<=len(s['scenes'])<=5): raise ValueError('scenes must contain 3–5 scene objects')
 def build():
  for b in ['ffmpeg','ffprobe']:
   if not shutil.which(b): raise ValueError(b+' required')
  if not STORY.is_file() or not LOGO.is_file(): raise ValueError('story.json or official kit/logo_trichy.png missing')
  s=json.loads(STORY.read_text(encoding='utf-8'))
- for k in ['headline','location','event_date','source_name','source_url']:
-  if not isinstance(s.get(k),str) or not s[k].strip(): raise ValueError(k+' missing')
- dt=date.fromisoformat(s['event_date'])
- if dt>date.today(): raise ValueError('event_date cannot be in future')
- u=urlparse(s['source_url'])
- if u.scheme!='https' or not u.netloc or s.get('tamil_proofread') is not True: raise ValueError('HTTPS source and human Tamil proofreading approval required')
+ validate_story(s)
  imgs=sorted(p for p in IN.glob('scene_*') if p.suffix.lower() in ['.jpg','.jpeg','.png','.webp'])
  if not 3<=len(imgs)<=5: raise ValueError('Provide 3–5 scene_01.jpg etc.')
  scenes=s.get('scenes') or [{} for _ in imgs]
