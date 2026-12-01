@@ -87,6 +87,7 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-01 | `39073b9` | Document premium Tamil poster-style reel template |
 | 2026-12-01 | `d67aa68` | Preserve story validation tests in redesigned renderer |
 | 2026-12-01 | `b3e84b0` | Keep experimental reel preview manual-trigger only |
 | 2026-12-01 | `44c1434` | Redesign experimental reel with premium Tamil news poster layout |
@@ -116,5 +117,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-01 | `abc193f` | stories shared / Instagram pause |
 | 2026-12-01 | `94b7885` | stories shared / Instagram pause |
 | 2026-12-01 | `93e6dd3` | stories shared / Instagram pause |
-| 2026-12-01 | `a4567c6` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
