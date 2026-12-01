@@ -80,7 +80,8 @@
    "alts": [
     "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Nov/30/%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%9A%E0%AF%8D%E0%AE%9A%E0%AE%BF%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D-%E0%AE%AE%E0%AF%81%E0%AE%95-%E0%AE%B8%E0%AF%8D%E0%AE%9F%E0%AE%BE%E0%AE%B2%E0%AE%BF%E0%AE%A9%E0%AF%81%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AF%81-%E0%AE%89%E0%AE%B1%E0%AF%8D%E0%AE%9A%E0%AE%BE%E0%AE%95-%E0%AE%B5%E0%AE%B0%E0%AE%B5%E0%AF%87%E0%AE%B1%E0%AF%8D%E0%AE%AA%E0%AF%81"
    ],
-   "listed_at": "2026-12-01T02:28:09.150844+05:30"
+   "listed_at": "2026-12-01T02:28:09.150844+05:30",
+   "picked_at": "2026-12-01T06:31:48.388348+05:30"
   },
   "C4b3e141": {
    "id": "C4b3e141",
@@ -92,7 +93,8 @@
    "category": "பொது",
    "score": 2.92,
    "power_cut": false,
-   "listed_at": "2026-12-01T04:29:04.269891+05:30"
+   "listed_at": "2026-12-01T04:29:04.269891+05:30",
+   "picked_at": "2026-12-01T06:31:48.388351+05:30"
   },
   "C4858e0c": {
    "id": "C4858e0c",
@@ -104,7 +106,8 @@
    "category": "பொது",
    "score": 6.95,
    "power_cut": false,
-   "listed_at": "2026-12-01T06:28:56.824366+05:30"
+   "listed_at": "2026-12-01T06:28:56.824366+05:30",
+   "picked_at": "2026-12-01T06:31:48.388332+05:30"
   }
  },
  "rounds": {
@@ -672,8 +675,20 @@
    ],
    "sent": false,
    "deadline": "2026-12-01T07:28:56.824366+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 3 of 5 by insights",
+    "ids": [
+     "C4858e0c",
+     "Ccb39e29",
+     "C4b3e141"
+    ],
+    "at": "2026-12-01T06:31:48.388323+05:30"
+   },
+   "written": [
+    "C4858e0c",
+    "C4b3e141",
+    "Ccb39e29"
+   ]
   }
  },
  "retry": {
