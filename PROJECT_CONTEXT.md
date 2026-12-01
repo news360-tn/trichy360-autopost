@@ -87,6 +87,16 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-01 | `1b7e7a6` | chore: remove unused trial scripts and old test outputs |
+| 2026-12-01 | `61c4324` | chore: remove trial, test-only and sample workflows |
+| 2026-12-01 | `c9fe0d3` | stories shared / Instagram pause |
+| 2026-12-01 | `393c1dd` | stories shared / Instagram pause |
+| 2026-12-01 | `fc5bcc8` | autofix: corrected held news |
+| 2026-12-01 | `a17aeb1` | stories shared / Instagram pause |
+| 2026-12-01 | `816345a` | stories shared / Instagram pause |
+| 2026-12-01 | `8183029` | stories shared / Instagram pause |
+| 2026-12-01 | `2a52793` | stories shared / Instagram pause |
+| 2026-12-01 | `f121137` | stories shared / Instagram pause |
 | 2026-12-01 | `d2a9dbf` | Remove experimental Reel preview implementation |
 | 2026-12-01 | `2c61c45` | Remove experimental Reel preview implementation |
 | 2026-12-01 | `1a2b666` | Remove experimental Reel preview implementation |
@@ -107,14 +117,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-01 | `b3e84b0` | Keep experimental reel preview manual-trigger only |
 | 2026-12-01 | `44c1434` | Redesign experimental reel with premium Tamil news poster layout |
 | 2026-12-01 | `7a4d86a` | stories shared / Instagram pause |
-| 2026-12-01 | `f5ed1b8` | pick: picked news saved |
-| 2026-12-01 | `fe87a4c` | stories shared / Instagram pause |
-| 2026-12-01 | `02d8058` | pick: picked news saved |
-| 2026-12-01 | `32ab73c` | pick: list sent |
-| 2026-12-01 | `5fc7ff0` | stories shared / Instagram pause |
-| 2026-12-01 | `8fef192` | pick: written and posted |
-| 2026-12-01 | `ea15fd6` | stories shared / Instagram pause |
-| 2026-12-01 | `429fa77` | facebook RN-256 |
-| 2026-12-01 | `b8fc42d` | posted RN-256 |
-| 2026-12-01 | `5f97a14` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
