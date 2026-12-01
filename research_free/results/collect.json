@@ -3,353 +3,202 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Nov/30/திருட்டு-வழக்கில்-சிறாா்-உள்பட-இருவா்-கைது",
-  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Nov/30/இளம்பெண்ணுக்கு-பாலியல்-வன்கொடுமை-தொழிலாளிக்கு-11-ஆண்டுகள்-சிறை",
-  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Nov/30/தீ-விபத்தில்-பெண்-உயிரிழப்பு-3",
-  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Nov/30/பெண்-பயணி-வைத்திருந்த-5-பவுன்-நகைகள்-மாயம்",
-  "candidate filter: collected=4",
-  "to write: 4 Trichy district candidates (max 4 stories)",
-  "round: top 4 of 4 candidates",
-  "candidates waiting: 4 Trichy; time left 79 min",
+  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/chief-minister-to-launch-old-age-insurance-scheme-in-trichy-today-plans-to-hold-road-show/4390845",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Nov/30/திருச்சியில்-முக-ஸ்டாலினுக்கு-உற்சாக-வரவேற்பு",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Nov/30/அடுத்தடுத்து-திருச்சிக்குவரும்-கட்சி-தலைவா்கள்தொண்டா்கள்-உற்சாகம்",
+  "candidate filter: collected=3",
+  "to write: 3 Trichy district candidates (max 3 stories)",
+  "round: top 3 of 3 candidates",
+  "candidates waiting: 3 Trichy; time left 79 min",
   "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
   "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
-  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
+  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/chief-ministe",
+  "auto images: 1 of 1 stories ({'pollinations': 2})",
   "posting job started at once",
-  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 6})",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 8})",
-  "candidate loop ended: left 0, tried={'N': 4}, done={'N': 4}, time left 77 min",
-  "filed: 4 Trichy district stories (target 4), reels only",
+  "NOT filed (N) முதியோர் காப்பீடு திட்டத்தை இன்று திருச்சியில் தொட: duplicate after write",
+  "auto images: 1 of 1 stories ({'pollinations': 4})",
+  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 2}, time left 77 min",
+  "filed: 2 Trichy district stories (target 3), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":4,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":3,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
+  "dead for this round: gemini/gemini-3-flash-preview",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
+  "dead for this round: gemini/gemini-3-flash-preview",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.6-flash",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.6-flash",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.6-flash",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.5-flash",
-  "dead for this round: gemini/gemini-3.5-flash",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.5-flash",
-  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
-  "dead for this round: gemini/gemini-3-flash-preview",
-  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
-  "dead for this round: gemini/gemini-3-flash-preview",
-  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
-  "dead for this round: gemini/gemini-3-flash-preview",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "ok groq/openai/gpt-oss-120b (7s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to generate JSON. Please adjust your prompt. See 'failed_gener",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "switching away from groq/openai/gpt-oss-120b for 10 min",
+  "ok anthropic/claude-haiku-5-5",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "switching away from groq/openai/gpt-oss-120b for 10 min",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok groq/qwen/qwen3.8-27b (0s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "ok groq/qwen/qwen3.8-27b (3s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok groq/qwen/qwen3.8-27b (2s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "ok groq/qwen/qwen3.8-27b (0s)",
+  "ok groq/qwen/qwen3.8-27b (1s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "switching away from groq/qwen/qwen3.8-27b for 10 min",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
   "switching away from groq/qwen/qwen3.8-27b for 10 min",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "ok anthropic/claude-haiku-5-5",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5"
  ],
  "stories": [
   {
-   "tamil_headline": "திருச்சி அருகே தீ விபத்தில் பெண் உயிரிழப்பு",
-   "english_headline": "Woman dies after being burnt in lamp-lighting accident near Trichy",
-   "category": "Crime & Safety",
-   "location": "Somarasampettai, Trichy district",
+   "tamil_headline": "திருச்சி விமான நிலையத்தில் மு.க. ஸ்டாலினுக்கு உற்சாக வரவேற்பு",
+   "english_headline": "Warm welcome for M.K. Stalin at Trichy airport on his way to Thanjavur",
+   "category": "Government & Services",
+   "location": "Trichy airport, Trichy district",
    "importance": "Medium",
-   "scope": "local",
+   "scope": "district",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "தீ விபத்து",
-    "loc": "சோமரசம்பேட்டை",
-    "hl1": "சோமரசம்பேட்டையில் தீ விபத்தில் பெண் பலி",
-    "hl2": "சிகிச்சை பலனின்றி உயிரிழப்பு",
+    "cat": "அரசியல்",
+    "loc": "திருச்சி விமான நிலையம்",
+    "hl1": "ஸ்டாலினுக்கு திருச்சியில் உற்சாக வரவேற்பு",
+    "hl2": "தஞ்சாவூர் பயணம்",
     "slides": [
      {
-      "title": "என்ன நடந்தது?",
+      "title": "எங்கே, எப்போது?",
       "lines": [
-       "சோமரசம்பேட்டையைச் சேர்ந்த ரோசிதா சின்னராணி (55 வயது) தீ",
-       "நவ. 26ஆம் தேதி வீட்டில் தீபம் ஏற்றும்போது ஆடையில்",
-       "குடும்பத்தினர் அவரை திருச்சி அரசு மருத்துவமனையில்"
+       "திருச்சி விமான நிலையத்தில் வரவேற்பு",
+       "திங்கள்கிழமை திமுக தலைவர் வந்தார்",
+       "சென்னையில் இருந்து விமானம் மூலம் வந்தார்"
       ]
      },
      {
-      "title": "உயிரிழப்பு",
+      "title": "யார் வரவேற்றார்?",
       "lines": [
-       "தீவிர சிகிச்சைப் பிரிவில் சிகிச்சை பெற்று வந்தார்",
-       "ஞாயிற்றுக்கிழமை இரவு <b>சிகிச்சை பலனின்றி</b> உயிரிழந்தார்"
+       "கே.என். நேரு தலைமையில் உற்சாக வரவேற்பு",
+       "வைத்திலிங்கம், சி.வி. மெய்யநாதன் பங்கேற்பு",
+       "திருச்சி மாநகராட்சி மேயர் மு. அன்பழகன் பங்கேற்பு"
       ]
      },
      {
-      "title": "போலீஸ் விசாரணை",
+      "title": "ஏன் வந்தார்?",
       "lines": [
-       "சோமரசம்பேட்டை போலீசார் வழக்குப் பதிந்துள்ளனர்",
-       "போலீசார் விசாரணை நடத்தி வருகின்றனர்"
+       "தஞ்சாவூரில் ஒரத்தநாடு முன்னாள் எம்எல்ஏ படத்திறப்பு",
+       "நிகழ்வில் பங்கேற்பதற்காக வந்தார்",
+       "பின்னர் காரில் தஞ்சாவூருக்கு புறப்பட்டார்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "சோமரசம்பேட்டையில் தீ விபத்தில் காயமடைந்த 55 வயது பெண் உயிரிழந்தார். சோமரசம்பேட்டையைச் சேர்ந்த லூயிஸ் ரொசாரியோவின் மனைவி ரோசிதா சின்னராணி, நவம்பர் 26ஆம் தேதி வீட்டில் தீபம் ஏற்றும்போது ஆடையில் தீப்பற்றி விபத்துக்குள்ளானார். இதையடுத்து, காயமடைந்த அவரை குடும்பத்தினர் மீட்டு திருச்சி அரசு மருத்துவமனையில் அனுமதித்தனர். அங்கு தீவிர சிகிச்சைப் பிரிவில் சிகிச்சை பெற்று வந்த அவர், ஞாயிற்றுக்கிழமை இரவு சிகிச்சை பலனின்றி உயிரிழந்தார். இதுகுறித்து சோமரசம்பேட்டை போலீசார் வழக்குப் பதிந்து விசாரணை நடத்தி வருகின்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🔥 சோமரசம்பேட்டையில் தீ விபத்தில் காயமடைந்த பெண் உயிரிழப்பு\n\n📰 முழு விவரம்:\nசோமரசம்பேட்டையைச் சேர்ந்த லூயிஸ் ரொசாரியோவின் மனைவி ரோசிதா சின்னராணி (55 வயது), நவ. 26ஆம் தேதி வீட்டில் தீபம் ஏற்றும்போது ஆடையில் தீப்பற்றி விபத்துக்குள்ளானார்.\nகாயமடைந்த அவரை குடும்பத்தினர் மீட்டு திருச்சி அரசு மருத்துவமனையில் அனுமதித்தனர். தீவிர சிகிச்சைப் பிரிவில் சிகிச்சை பெற்று வந்த அவர், ஞாயிற்றுக்கிழமை இரவு சிகிச்சை பலனின்றி உயிரிழந்தார்.\n👮 நடவடிக்கை: சோமரசம்பேட்டை போலீசார் வழக்குப் பதிந்து விசாரணை நடத்தி வருகின்றனர்.\n\nTrichy fire accident woman dies | Trichy news\n📍 சோமரசம்பேட்டை, திருச்சி மாவட்டம் | 30 நவம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Somarasampettai",
-   "prompts": "A small group of Tamil Nadu police in khaki stand at the gate of a modest tiled-roof house in Somarasampettai village, near Trichy, while two family members in plain cotton clothes stand quietly in the courtyard, seen from behind at a distance. The house is a single-storey residential building with a low brick compound wall, a few clay pots and a tulsi plant near the entrance, and a two-wheeler parked outside. The street is a quiet village lane with dusty earth and a few neighbouring houses, with fields of paddy and banana beyond the rooftops, typical of the outskirts of Trichy city. The people are a few men and women in a sombre posture, one woman in a cotton saree with the end pulled over her head and one man in a shirt and veshti, all seen far away and from behind, with no faces visible. The scene is shown in soft early-evening light with the sky turning dim orange, as the lamps of the household are just beginning to glow in the windows. Shot at eye level, 35 mm lens, wide enough to show the house, the lane and the police jeep parked near the gate. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of a traditional brass oil lamp (deepam) with a cotton wick and a small flame, resting on the floor of a simple house verandah or the threshold of a doorway, with a steel plate of kumkum and a few marigold petals beside it. The lamp is slightly dimmed and a faint smoke trail rises from the wick, while the edge of a cotton saree hem lies out of focus in the background. The floor is a worn red oxide tile, and a few clay tiles and a broom lean against the wall behind. The light is warm and low, from a single bulb inside the house mixed with the last daylight at the door. The composition is a tight detail shot at a slightly high angle, 50 mm equivalent, focused on the lamp with the background softly blurred, showing the quiet domestic setting where the accident happened without any injury or blood visible. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Nov/30/தீ-விபத்தில்-பெண்-உயிரிழப்பு-3",
-   "published": "2026-11-30T21:26:58.798Z",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b) - fact-check: no problems found",
-   "note": "free-model draft anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b, 13 attempt(s), 0 validator problem(s)",
+   "reel_script": "திருச்சி விமான நிலையத்தில் திமுக தலைவர் மு.க. ஸ்டாலினுக்கு உற்சாக வரவேற்பு அளிக்கப்பட்டது. திங்கள்கிழமை சென்னையில் இருந்து விமானம் மூலம் அவர் திருச்சிக்கு வந்தார். இதற்கு முன்னதாக, தஞ்சாவூரில் நடைபெறும் ஒரத்தநாடு முன்னாள் எம்எல்ஏ எம். ராமச்சந்திரனின் படத்திறப்பு நிகழ்வில் பங்கேற்பதற்காகவே அவர் இந்தப் பயணத்தை மேற்கொண்டார். இந்நிலையில், முதன்மை செயலரும் முன்னாள் அமைச்சருமான கே.என். நேரு தலைமையில் வரவேற்பு நடைபெற்றது. வைத்திலிங்கம், சி.வி. மெய்யநாதன், திருச்சி மாநகராட்சி மேயர் மு. அன்பழகன், துணை மேயர் திவ்யா, மண்ணச்சநல்லூர் எம்எல்ஏ கதிரவன் உள்ளிட்ட திரளான திமுக நிர்வாகிகளும் தொண்டர்களும் இங்கு பங்கேற்றனர். வரவேற்பை ஏற்றுக்கொண்ட அவர், பின்னர் காரில் தஞ்சாவூருக்குப் புறப்பட்டுச் சென்றார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 திருச்சி விமான நிலையத்தில் மு.க. ஸ்டாலினுக்கு உற்சாக வரவேற்பு\n\n📰 முழு விவரம்:\nதஞ்சாவூரில் நடைபெறும் ஒரத்தநாடு முன்னாள் எம்எல்ஏ எம். ராமச்சந்திரனின் படத்திறப்பு நிகழ்வில் பங்கேற்பதற்காக, திமுக தலைவர் மு.க. ஸ்டாலின் திங்கள்கிழமை சென்னையில் இருந்து விமானம் மூலம் திருச்சி வந்தார்.\n\nதிருச்சி விமான நிலையத்தில் திமுக சார்பில் முதன்மை செயலரும் முன்னாள் அமைச்சருமான கே.என். நேரு தலைமையில் உற்சாக வரவேற்பு அளிக்கப்பட்டது.\n\nவைத்திலிங்கம், சி.வி. மெய்யநாதன், திருச்சி மாநகராட்சி மேயர் மு. அன்பழகன், துணை மேயர் திவ்யா, மண்ணச்சநல்லூர் எம்எல்ஏ கதிரவன் உள்ளிட்ட திரளான திமுக நிர்வாகிகளும் தொண்டர்களும் வரவேற்பு அளித்தனர்.\n\nவரவேற்பை ஏற்றுக்கொண்ட அவர், பின்னர் காரில் தஞ்சாவூருக்குப் புறப்பட்டுச் சென்றார்.\n\nM.K. Stalin welcomed at Trichy airport | Trichy news\n📍 திருச்சி விமான நிலையம், திருச்சி மாவட்டம் | 30 நவம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Trichy",
+   "prompts": "A group of political party workers in white shirts and trousers stand in a welcoming line at the arrival gate of Trichy airport. The main subject is the arrival of a political leader, seen from behind as he walks towards a waiting black car. The place is the exterior arrival area of Trichy airport, with the terminal building visible in the background. People include a large crowd of party cadres, mostly men in white shirts and some women in sarees, standing in an organized line. They are clapping and raising their hands in a gesture of welcome. A black sedan car is parked nearby, ready for departure. The time is daytime with bright natural light. The camera is at eye level, 35 mm, capturing the crowd and the car in a wide shot to show the scale of the welcome. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up view of a black sedan car parked at the airport arrival curb, with the rear door slightly open. The focus is on the vehicle as the primary mode of departure for the political leader. The place is the paved area outside Trichy airport terminal. People are visible in the background, slightly blurred, standing in a line of white shirts. No readable text or logos are visible on the car. The time is daytime with clear daylight. The camera is slightly high, 35 mm, focusing on the car and the immediate foreground to emphasize the departure aspect of the news event. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Nov/30/திருச்சியில்-முக-ஸ்டாலினுக்கு-உற்சாக-வரவேற்பு",
+   "published": "2026-11-30T19:51:58.501Z",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b) - NOT CLEAN, held from posting - problems: hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle",
+   "note": "free-model draft anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b, 12 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796079804/trichy360/urxk06yfisf6oly1k5ws.jpg",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796079808/trichy360/hjdcxcuav0brrr864gim.jpg"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261201/e37cb5c9bfb490f8.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261201/444b847ca73ef1e1.jpg"
    ]
   },
   {
-   "tamil_headline": "ஸ்ரீரங்கம் பேருந்தில் பெண் பயணியின் 5 பவுன் நகைகள் மாயம்",
-   "english_headline": "5 sovereigns of gold jewellery of a woman passenger go missing on a bus in Srirangam; police probe",
-   "category": "Crime & Safety",
-   "location": "Srirangam bus stand, Srirangam, Trichy district",
+   "tamil_headline": "திருச்சியில் கட்சித் தலைவர்கள் வருகை: தொண்டர்கள் உற்சாகம்",
+   "english_headline": "Party leaders visit Trichy one after another; cadres excited",
+   "category": "Government & Services",
+   "location": "Trichy, Thanjavur and Chennai, Trichy district",
    "importance": "Medium",
-   "scope": "local",
+   "scope": "district",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "திருட்டு விசாரணை",
-    "loc": "ஸ்ரீரங்கம்",
-    "hl1": "ஸ்ரீரங்கம் பேருந்தில் நகைகள் மாயம்",
-    "hl2": "5 பவுன் நகைகள் மாயம்",
+    "cat": "அரசியல் வருகை",
+    "loc": "திருச்சி",
+    "hl1": "திருச்சிக்கு தலைவர்கள் வருகை",
+    "hl2": "தொண்டர்கள் உற்சாகம்",
     "slides": [
      {
-      "title": "என்ன நடந்தது?",
+      "title": "யார் வருகிறார்கள்?",
       "lines": [
-       "ஸ்ரீரங்கம் பேருந்தில் பயணித்த பெண்ணின் <b>5 பவுன்</b> நகைகள் மாயம்",
-       "நகைகள் கைப்பையில் இருந்தவை",
-       "போலீஸார் வழக்குப் பதிந்து விசாரிக்கின்றனர்"
+       "முன்னாள் முதல்வர் மு.க.ஸ்டாலின் திருச்சி வந்தார்",
+       "தஞ்சாவூர் படத்திறப்பு நிகழ்வில் பங்கேற்றார்",
+       "சென்னையிலிருந்து விமானம் மூலம் வந்தார்"
       ]
      },
      {
-      "title": "யார்? எப்போது?",
+      "title": "அடுத்து யார்?",
       "lines": [
-       "சென்னை காட்டுப்பாக்கத்தைச் சேர்ந்த முத்து லெட்சுமி, <b>48</b> வயது",
-       "ஞாயிற்றுக்கிழமை மாலை சென்னையிலிருந்து திருச்சி வந்தார்",
-       "பஞ்சப்பூர் பேருந்து நிலையத்திலிருந்து ஸ்ரீரங்கம் பேருந்தில்"
+       "செவ்வாய்க்கிழமை முதல்வர் ச.ஜோசப் விஜய் வருகை",
+       "திருச்சியில் அரசு நிகழ்வுகளில் பங்கேற்கிறார்",
+       "புதன்கிழமை எடப்பாடி கே. பழனிசாமி வருகை"
       ]
      },
      {
-      "title": "நகைகள் விவரம்",
+      "title": "தொண்டர்கள் நிலை",
       "lines": [
-       "நாலரை பவுன் தங்கச் சங்கிலி",
-       "அரை பவுன் மோதிரம்",
-       "ஸ்ரீரங்கம் பேருந்து நிலையம் வந்ததும் நகைகள் மாயம்"
-      ]
-     },
-     {
-      "title": "புகார் நிலை",
-      "lines": [
-       "ஸ்ரீரங்கம் குற்றப்பிரிவு காவல் நிலையத்தில் புகார்",
-       "புகாரின் பேரில் போலீஸார் வழக்குப் பதிந்துள்ளனர்",
-       "போலீஸார் தொடர்ந்து விசாரிக்கின்றனர்"
+       "கட்சித் தொண்டர்கள் உற்சாகமடைந்துள்ளனர்",
+       "விமானநிலையத்தில் வரவேற்க திரண்டு வந்தனர்",
+       "அதிமுக ஆர்ப்பாட்டத்தில் பங்கேற்க வருகை"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "ஸ்ரீரங்கம் பேருந்தில் பயணித்த ஒரு பெண்ணின் 5 பவுன் மதிப்புள்ள நகைகள் மாயமாகியுள்ளன. சென்னை காட்டுப்பாக்கத்தைச் சேர்ந்த 48 வயது முத்து லெட்சுமி என்பவரே இவ்வாறு நகைகள் மாயமானவர். ஞாயிற்றுக்கிழமை மாலை சென்னையிலிருந்து திருச்சி வந்த அவர், பின்னர் பஞ்சப்பூர் பேருந்து நிலையத்திலிருந்து ஸ்ரீரங்கத்துக்கு பேருந்தில் பயணித்தார். ஸ்ரீரங்கம் பேருந்து நிலையம் வந்ததும், தனது கைப்பையில் இருந்த நாலரை பவுன் தங்கச் சங்கிலியும் அரை பவுன் மோதிரமும் மாயமானதைக் கண்டு அவர் அதிர்ச்சியடைந்தார். இதையடுத்து, ஸ்ரீரங்கம் குற்றப்பிரிவு காவல் நிலையத்தில் அவர் புகார் அளித்தார். இந்நிலையில், புகாரின் பேரில் போலீஸார் வழக்குப் பதிந்து விசாரிக்கின்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 ஸ்ரீரங்கம் பேருந்தில் பெண்ணின் 5 பவுன் நகைகள் மாயம்\n\n📰 முழு விவரம்:\nஞாயிற்றுக்கிழமை சென்னையிலிருந்து திருச்சி வந்த காட்டுப்பாக்கத்தைச் சேர்ந்த முத்து லெட்சுமி (48 வயது), பஞ்சப்பூர் பேருந்து நிலையத்திலிருந்து ஸ்ரீரங்கத்துக்கு பேருந்தில் பயணித்தார். ஸ்ரீரங்கம் பேருந்து நிலையம் வந்ததும் தனது கைப்பையில் இருந்த நாலரை பவுன் தங்கச் சங்கிலியும் அரை பவுன் மோதிரமும் என மொத்தம் 5 பவுன் நகைகள் மாயமானதைக் கண்டு அதிர்ச்சியடைந்தார். ஸ்ரீரங்கம் குற்றப்பிரிவு காவல் நிலையத்தில் புகார் அளித்தார். அதன்பேரில் போலீஸார் வழக்குப் பதிந்து விசாரிக்கின்றனர்.\n\n🕘 நாள்: ஞாயிற்றுக்கிழமை மாலை\n📍 இடம்: ஸ்ரீரங்கம் பேருந்து நிலையம்\n👮 நடவடிக்கை: ஸ்ரீரங்கம் குற்றப்பிரிவு காவல் நிலையத்தில் வழக்குப் பதிவு, போலீஸார் விசாரணை\n\nSrirangam bus theft 5 sovereigns gold | Trichy news\n📍 ஸ்ரீரங்கம், திருச்சி மாவட்டம் | 30 நவம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Srirangam #திருட்டு #TrichyNews",
-   "prompts": "A middle-aged woman passenger in a cotton saree stands beside a town bus at the Srirangam bus stand, holding an open handbag and looking inside it with a worried expression, while a Tamil Nadu police constable in khaki uniform stands nearby taking notes. The setting is a busy Tamil Nadu town bus stand in Srirangam, Trichy, with several town buses and passengers waiting in the background, the gopuram of the Srirangam temple faintly visible in the distance. Figures are seen from behind or at a distance, with no readable signboards or bus numbers. It is Sunday evening, with warm golden streetlight mixing with fading daylight. Shot at eye level on a 35 mm lens, wide enough to show the bus stand and the woman's hurried search through her bag. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up of an open handbag resting on the seat of a Tamil Nadu town bus, its zip pulled open and empty space where jewellery would have been, with a folded cotton cloth and a small purse visible inside. Beyond the bus window, the Srirangam bus stand is blurred with passengers and khaki-clad police in the background. Late Sunday evening light falls softly through the bus windows, and the bus interior is slightly worn with cloth seats. The camera is at close range, slightly above the bag, using a 35 mm lens so the open bag and the empty bus seat dominate the frame while the bus stand remains faintly recognisable behind. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Nov/30/பெண்-பயணி-வைத்திருந்த-5-பவுன்-நகைகள்-மாயம்",
-   "published": "2026-11-30T21:11:22.802Z",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b) - fact-check: no problems found",
-   "note": "free-model draft anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b, 11 attempt(s), 0 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796079816/trichy360/xsuyjmelufeeaat0ew5y.jpg",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796079819/trichy360/tp3f9vpneos1zih6tzzi.jpg"
-   ]
-  },
-  {
-   "tamil_headline": "லால்குடி அருகே இளம்பெண்ணுக்கு பாலியல் வன்கொடுமை: தொழிலாளிக்கு 11 ஆண்டுகள் சிறை",
-   "english_headline": "Worker gets 11 years in jail for sexually assaulting a young woman near Lalgudi, Trichy district court orders",
-   "category": "Crime & Safety",
-   "location": "Melarasur, Lalgudi taluk, Trichy district",
-   "importance": "High",
-   "scope": "local",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "தீர்ப்பு",
-    "loc": "லால்குடி",
-    "hl1": "லால்குடி அருகே 11 ஆண்டு சிறை",
-    "hl2": "இளம்பெண்ணுக்கு வன்கொடுமை",
-    "slides": [
-     {
-      "title": "தீர்ப்பு",
-      "lines": [
-       "லால்குடி அருகே தொழிலாளிக்கு <b>11 ஆண்டு</b> சிறை",
-       "திருச்சி மாவட்ட நீதிமன்றம் திங்கள்கிழமை உத்தரவு",
-       "குற்றவாளிக்கு <b>ரூ.5,500</b> அபராதமும் விதிப்பு"
-      ]
-     },
-     {
-      "title": "நடந்தது என்ன?",
-      "lines": [
-       "மேலரசூர் பகுதியைச் சேர்ந்த <b>19 வயது</b> இளம்பெண்",
-       "<b>03.11.2021</b> அன்று வீட்டுத் திண்ணையில் உறங்கியபோது சம்பவம்",
-       "கொலை மிரட்டல் விடுத்து கட்டாயப்படுத்தி வன்கொடுமை"
-      ]
-     },
-     {
-      "title": "வழக்கு",
-      "lines": [
-       "<b>8 மாத</b> கர்ப்பிணியாக இருப்பதாக லால்குடி மகளிர் காவல்",
-       "போலீசார் வழக்குப் பதிந்து <b>48 வயது</b> தொழிலாளியைக் கைது செய்தனர்",
-       "திருச்சி மகளிர் நீதிமன்ற நீதிபதி சண்முகப்பிரியா தீர்ப்பு"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "லால்குடி அருகே ஒரு இளம்பெண்ணுக்கு வன்கொடுமை செய்த தொழிலாளிக்கு 11 ஆண்டு சிறைத் தண்டனை வழங்கப்பட்டுள்ளது. திருச்சி மாவட்ட நீதிமன்றம் திங்கள்கிழமை இந்தத் தீர்ப்பை அறிவித்தது. லால்குடி வட்டம் மேலரசூர் பகுதியைச் சேர்ந்த 19 வயது இளம்பெண் 2021ஆம் ஆண்டு நவம்பர் 3ஆம் தேதி வீட்டுத் திண்ணையில் உறங்கிக் கொண்டிருந்தார். அப்போது அதே பகுதியைச் சேர்ந்த தொழிலாளி பி முத்து, 48 வயது, கொலை மிரட்டல் விடுத்து அந்தப் பெண்ணைக் கட்டாயப்படுத்தி வன்கொடுமை செய்தார். இதனால் அந்தப் பெண் 8 மாத கர்ப்பிணியாக இருப்பதாக 2022ஆம் ஆண்டு ஜூன் 3ஆம் தேதி லால்குடி அனைத்து மகளிர் காவல் நிலையத்தில் புகார் அளித்தார். போலீசார் பாலியல் துன்புறுத்தல் உள்ளிட்ட பிரிவுகளில் வழக்குப் பதிந்து முத்துவைக் கைது செய்து சிறையில் அடைத்தனர். திருச்சி மகளிர் நீதிமன்ற நீதிபதி சண்முகப்பிரியா முன்னிலையில் திங்கள்கிழமை விசாரணை நடைபெற்றது. விசாரணைக்குப் பிறகு குற்றவாளி முத்துவுக்கு 11 ஆண்டு சிறைத் தண்டனையும், 5,500 ரூபாய் அபராதமும் விதிக்கப்பட்டது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "⚖️ லால்குடி அருகே இளம்பெண்ணுக்கு வன்கொடுமை: தொழிலாளிக்கு 11 ஆண்டு சிறை\n\n📰 முழு விவரம்:\nலால்குடி வட்டம் மேலரசூர் பகுதியைச் சேர்ந்த 19 வயது இளம்பெண், கடந்த 03.11.2021 அன்று தனது வீட்டுத் திண்ணையில் உறங்கிக்கொண்டிருந்தபோது, அதே பகுதியைச் சேர்ந்த தொழிலாளி பி. முத்து (48 வயது) கொலை மிரட்டல் விடுத்து, கட்டாயப்படுத்தி பாலியல் வன்கொடுமை செய்தார்.\n8 மாத கர்ப்பிணியாக இருப்பதாக 03.06.2022 அன்று லால்குடி அனைத்து மகளிர் காவல் நிலையத்தில் பெண் புகார் அளித்தார். போலீசார் பாலியல் துன்புறுத்தல் உள்ளிட்ட பிரிவுகளின் கீழ் வழக்குப் பதிந்து முத்துவைக் கைது செய்தனர்.\nதிருச்சி மகளிர் நீதிமன்ற நீதிபதி சண்முகப்பிரியா முன்னிலையில் திங்கள்கிழமை விசாரணை நடந்தது. குற்றவாளி முத்துவுக்கு 11 ஆண்டு சிறைத் தண்டனையும், ரூ.5,500 அபராதமும் விதிக்கப்பட்டது.\n\nLalgudi sexual assault case, 11 years jail | Trichy news\n📍 லால்குடி, திருச்சி மாவட்டம் | 30 நவம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Lalgudi #TrichyNews #திருச்சி",
-   "prompts": "A Trichy district court hall in Tamil Nadu on a Monday, with a judge's bench at the front and a wooden table in the centre. Behind the bench is a row of dark wooden chairs and a tiled floor. The scene is seen from the back of the courtroom, with a few lawyers in black coats and white shirts standing far away and no one facing the camera. The court is sentencing an accused labourer to 11 years in jail for sexual assault, and the judge's bench and the empty dock show that the verdict has just been delivered. Place: a government court building in Tiruchirappalli city, with cream-painted walls, ceiling fans and tube lights. People: two or three lawyers and court clerks in formal clothes, seen from behind or far away, slightly blurred. Objects: a wooden judge's bench, a file of case papers on the table, a glass water jug. Time: a daytime session under white tube lights, with a little light from a barred window. Camera: eye level, 35 mm, wide enough to show the whole hall and the bench, no faces. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up of a rural house verandah in Melarasur village near Lalgudi, Trichy district, showing a raised concrete thinnai bench at the front of a small brick house with a tiled roof. On the bench lies a folded cotton bedsheet and a pillow, indicating a place where someone sleeps outdoors in the open air. Behind it is a dull painted wall and a doorway, with a wooden door slightly ajar. The surrounding village street is empty, with dry dusty ground and a few plants in clay pots. Place: a Tamil Nadu village house with a verandah, in a quiet residential lane. People: none in the frame. Objects: the bedsheet, pillow and thinnai bench. Time: early morning or evening, soft daylight with no visible sun. Camera: low angle at about 35 mm, close enough to show the bedding and the verandah edge, with the rest of the street softly blurred and no faces or readable text. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Nov/30/இளம்பெண்ணுக்கு-பாலியல்-வன்கொடுமை-தொழிலாளிக்கு-11-ஆண்டுகள்-சிறை",
-   "published": "2026-11-30T21:27:49.286Z",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script writes ages as newspaper shorthand (தண்டனையும், 5,); say it as a news reader: '12 வயது மகன் ராஜா', 'கவுசிக் (14 வயது)' -> '14 வயதான கவுசிக்'; sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 2 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796079840/trichy360/hysjbbs5grdz2ipvdt53.jpg",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796079855/trichy360/hzparj1s9stfrdt5stry.jpg"
-   ]
-  },
-  {
-   "tamil_headline": "திருச்சி நீதிமன்ற வளாகத்தில் தேநீரகத்தில் திருட்டு: இருவர் கைது",
-   "english_headline": "Two arrested, including a 17-year-old boy, for theft from a tea shop in Trichy court premises",
-   "category": "Crime & Safety",
-   "location": "Trichy court premises, Trichy district",
-   "importance": "Medium",
-   "scope": "local",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "திருட்டு வழக்கு",
-    "loc": "திருச்சி நீதிமன்ற வளாகம்",
-    "hl1": "திருச்சி நீதிமன்ற வளாகத்தில் இருவர் கைது",
-    "hl2": "ரூ.25 ஆயிரம் பொருட்கள்",
-    "slides": [
-     {
-      "title": "என்ன நடந்தது?",
-      "lines": [
-       "நீதிமன்ற வளாகத்தில் உள்ள தேநீரகத்தில் திருட்டு",
-       "கடையின் பூட்டை உடைத்து பொருட்கள் திருடப்பட்டன",
-       "திருட்டுப் போன பொருட்கள் <b>ரூ.25 ஆயிரம்</b> மதிப்புள்ளவை"
-      ]
-     },
-     {
-      "title": "எந்தெந்த",
-      "lines": [
-       "ஒரு பாய்லர் மற்றும் <b>4 பால் கேன்கள்</b>",
-       "நவ. 26 இரவு கடையை பூட்டிச் சென்றார் உரிமையாளர்",
-       "நவ. 27 காலை கடையில் திருட்டு தெரியவந்தது"
-      ]
-     },
-     {
-      "title": "கைது",
-      "lines": [
-       "போலீசார் வழக்குப் பதிந்து விசாரணை நடத்தினர்",
-       "மணிகண்டத்தைச் சேர்ந்த 52 வயது நபர் கைது",
-       "<b>17 வயது</b> சிறுவனும் கைது செய்யப்பட்டார்"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "திருச்சி நீதிமன்ற வளாகத்தில் தேநீரகத்தில் திருட்டு நடந்தது, இருவர் கைது செய்யப்பட்டனர். 17 வயது சிறுவன் உள்பட இருவரை போலீசார் ஞாயிற்றுக்கிழமை கைது செய்தனர். தென்னூரைச் சேர்ந்த 42 வயது ஷாஜகான் நீதிமன்ற வளாகத்தில் தேநீரகம் நடத்தி வருகிறார். நவம்பர் 26ஆம் தேதி இரவு கடையை பூட்டிவிட்டு அவர் வீட்டுக்குச் சென்றார். மறுநாள் நவம்பர் 27ஆம் தேதி காலை கடைக்கு வந்தபோது, கடையின் பூட்டு உடைக்கப்பட்டிருந்ததைக் கண்டார். ரூ.25 ஆயிரம் மதிப்புள்ள ஒரு பாய்லர் மற்றும் 4 பால் கேன்கள் திருடப்பட்டிருந்தன. நீதிமன்ற காவல் நிலையத்தில் ஷாஜகான் புகார் அளித்தார். போலீசார் வழக்குப் பதிந்து விசாரணை நடத்தினர். விசாரணையில், மணிகண்டத்தைச் சேர்ந்த 52 வயது எஸ் நைனா முகமது மற்றும் 17 வயது சிறுவன் திருடியது தெரியவந்தது. போலீசார் இருவரையும் கைது செய்து விசாரித்து வருகின்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 திருச்சி நீதிமன்ற வளாகத் தேநீரகத்தில் திருட்டு: இருவர் கைது\n\n📰 முழு விவரம்:\nதிருச்சி நீதிமன்ற வளாகத்தில் உள்ள தேநீரகத்தில் நவம்பர் 26ஆம் தேதி இரவு திருட்டு நடந்தது. தென்னூரைச் சேர்ந்த 42 வயது ஷாஜகான் கடையை பூட்டிச் சென்றார்; மறுநாள் காலை கடையின் பூட்டு உடைக்கப்பட்டிருந்தது.\nரூ.25 ஆயிரம் மதிப்புள்ள ஒரு பாய்லர் மற்றும் 4 பால் கேன்கள் திருடப்பட்டன.\nபுகாரின் பேரில் போலீசார் வழக்குப் பதிந்து விசாரணை நடத்தினர். மணிகண்டத்தைச் சேர்ந்த 52 வயது எஸ். நைனா முகமது மற்றும் 17 வயது சிறுவன் ஆகியோரை ஞாயிற்றுக்கிழமை போலீசார் கைது செய்தனர்.\n\n📍 இடம்: திருச்சி மாவட்ட நீதிமன்ற வளாகம்\n🗓️ நாள்: நவம்பர் 26–27 இரவு–காலை\n👮 நடவடிக்கை: இருவர் கைது, விசாரணை நடைபெறுகிறது\n\nTrichy court premises tea shop theft, two arrested | Trichy news\n📍 திருச்சி மாவட்டம் | 1 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Crime",
-   "prompts": "Tamil Nadu police in khaki stand beside a tea shop inside the Trichy district court premises, where a shuttered tea stall has its shutter pulled down and a broken padlock hangs on the shutter. Two men in khaki uniform and a man in a shirt and veshti stand in front of the stall, seen from behind and at a distance, with a few court staff in shirts and trousers passing by on the courtyard. The court premises show old colonial-style government buildings with arched verandahs, concrete pillars, and a paved courtyard with a few parked two-wheelers. The scene is bright daylight, mid-morning, with a flat, clear sky. A few steel milk cans and a large boiler are placed on the ground beside the stall as seized evidence. Shot at eye level, 35 mm lens, wide enough to show the court building and stall together. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up of the broken padlock and hasp on the shutter of a tea stall inside a court compound in Trichy. The padlock is twisted open and the metal hasp is bent, showing the forced break-in. Beside it on the paved floor, four stainless steel milk cans are stacked and a large stainless steel boiler (bailer) sits as seized property. A gloved hand of a police constable in khaki, seen only from the wrist down, rests near the cans. Background shows a worn concrete wall and a corner of a court verandah with pillars, in soft daylight. Camera slightly high, 35 mm, shallow depth of field focusing on the padlock and the cans. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Nov/30/திருட்டு-வழக்கில்-சிறாா்-உள்பட-இருவா்-கைது",
-   "published": "2026-11-30T21:26:21.975Z",
+   "reel_script": "திருச்சிக்கு அடுத்தடுத்து கட்சித் தலைவர்கள் வருகை தரவுள்ளனர். திங்கள்கிழமை மாலை தஞ்சாவூரில் நடந்த முன்னாள் எம்எல்ஏ படத்திறப்பு நிகழ்வுக்கு தி மு க தலைவர் மு க ஸ்டாலின் வந்திருந்தார். சென்னையிலிருந்து விமானம் மூலம் திருச்சி வந்து, தஞ்சாவூர் நிகழ்வை முடித்து மீண்டும் திருச்சியிலிருந்து சென்னை புறப்பட்டுச் சென்றார். அவரை வரவேற்கவும் வழியனுப்பவும் தி மு க -வினர் விமானநிலையத்தில் திரண்டனர். செவ்வாய்க்கிழமை திருச்சியில் நடைபெறும் பல்வேறு அரசு நிகழ்வுகளில் பங்கேற்க தமிழக முதல்வர் ச ஜோசப் விஜய் சென்னையிலிருந்து விமானத்தில் வரவுள்ளார். புதன்கிழமை திருச்சியில் நடைபெறும் அ தி மு க ஆர்ப்பாட்டத்தில் பங்கேற்க முன்னாள் முதல்வர் எடப்பாடி கே பழனிசாமியும் வருகை தரவுள்ளார். அடுத்தடுத்த நாள்களில் வரும் தலைவர்களால் கட்சியினர் உற்சாகமடைந்துள்ளனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🏛️ திருச்சிக்கு அடுத்தடுத்து கட்சித் தலைவர்கள் வருகை\n\n📰 முழு விவரம்:\nதிமுக தலைவரும் முன்னாள் முதல்வருமான மு.க.ஸ்டாலின் திங்கள்கிழமை மாலை தஞ்சாவூரில் நடந்த முன்னாள் எம்எல்ஏ படத்திறப்பு நிகழ்வில் பங்கேற்றார். சென்னையிலிருந்து விமானம் மூலம் திருச்சி வந்து, நிகழ்வை முடித்த பின் மீண்டும் திருச்சியிலிருந்து சென்னை புறப்பட்டார். திமுக-வினர் அவரை வரவேற்கவும் வழியனுப்பவும் விமானநிலையத்தில் திரண்டனர்.\n🗓️ செவ்வாய்க்கிழமை: தமிழக முதல்வர் ச.ஜோசப் விஜய் திருச்சியில் நடைபெறும் பல்வேறு அரசு நிகழ்வுகளில் பங்கேற்க சென்னையிலிருந்து விமானத்தில் வரவுள்ளார்.\n🗓️ புதன்கிழமை: திருச்சியில் நடைபெறும் அதிமுக ஆர்ப்பாட்டத்தில் பங்கேற்க முன்னாள் முதல்வர் எடப்பாடி கே. பழனிசாமி வருகை தரவுள்ளார்.\nஅடுத்தடுத்த நாள்களில் வரும் தலைவர்களால் கட்சியினர் உற்சாகமடைந்துள்ளனர்.\n\nParty leaders visiting Trichy this week | Trichy news\n📍 திருச்சி மாவட்டம் | 01 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி",
+   "prompts": "A crowd of party cadres gathers at the arrivals area of Trichy airport, waiting to welcome a visiting party leader. Most of the men wear white shirts and veshti, and a few women in cotton sarees stand near the barrier. Some hold garlands and party flags folded in their hands, and they lean forward, excited, toward the exit gate. The airport is a modern single-storey terminal with glass walls, polished floors and a pickup zone where a few cars and taxis are parked at the kerb. The scene is set in the early evening with warm artificial light inside the terminal and a faint orange sky through the glass. Shot at eye level from slightly behind the crowd, 35 mm lens, wide enough to show the terminal entrance, the crowd and the parked vehicles. Faces are not shown; people are seen from behind or far away. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of a bunch of fresh garlands and a stack of folded party flags resting on a metal barrier rail at the Trichy airport arrival area, with a few cadres' hands visible at the edge of the frame. The flags are plain fabric in bold party colours, with no readable text. Behind the barrier, blurred figures of the crowd are seen from behind, waiting in the early evening light. The background is the glass wall of the terminal reflecting warm light. Shot close, at eye level, 50 mm lens with shallow depth of field, so the garlands and flags are sharp and the crowd is soft and out of focus. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Nov/30/அடுத்தடுத்து-திருச்சிக்குவரும்-கட்சி-தலைவா்கள்தொண்டா்கள்-உற்சாகம்",
+   "published": "2026-11-30T21:26:02.324Z",
    "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 11 attempt(s), 0 validator problem(s)",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 0 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796079866/trichy360/rwdhmzt6zgvpazvo96mg.jpg",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796079883/trichy360/py0bhco4ca3ihc0gua3w.jpg"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261201/41a8b406740d5d74.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261201/36d1f3faac0dfd44.jpg"
    ]
   }
  ]
