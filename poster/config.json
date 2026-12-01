@@ -191,7 +191,9 @@
     "spacing_min": 5,
     "note": "owner 21 Nov: 5 minutes between news posts on a page (19 Nov's 0 = every ready news at once: Trichy posted 5 reels in 3 minutes and Instagram blocked it). Urgent news still goes first."
   },
-  "reel_look": "classic",
+  "reel_look": "news360t",
+  "reel_look_before_news360t": "classic",
+  "news360t_note": "owner 1 Dec: LOCAL TRIAL (not pushed). Trichy district-news templates T1-T10 in reel/news360t/ (renderer, photo library, icons, categories; fonts from goldrate/fonts; free edge-tts voice; reel/music.py). post.py runs it when reel_look is news360t and falls back to the classic reel4 design on any error. Set reel_look to classic to switch off.",
   "reel_look_note": "owner 20 Nov (final decision): ONE look on every page - the earlier, proven reel4 look (big hook, big captions, fact cards, FOLLOW end card) with '📅 date  📰 Source: paper' in the header and the 360 clock branding. \"handoff\" switches on the design team's look (reel/design360.py), kept in the code. (reel_design must stay \"v4\": it picks reel4.py.)",
   "posted_email": "combined",
   "posted_email_note": "owner 24 Nov: an e-mail for EVERY posted news again (each). owner 20 Nov: once the Promo Hub is set up (PROMO_URL), no e-mail per posted reel - the twice-a-day YouTube details e-mail per page lists them (Gmail's daily limit). \"each\" brings the per-reel e-mail back.",

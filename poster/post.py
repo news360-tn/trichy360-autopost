@@ -1246,8 +1246,49 @@ def reel_spec(row, spec, images):
     return {"v": 3, "story": row["story_id"], "date": spec["date"], "cat": (spec.get("cat") or "").strip(),
             "location": (spec.get("loc") or "திருச்சி")[:60], "voice": "male", "hook": hook,
             "mini": (row.get("headline_ta") or "").strip(), "source": source_credit(row)[0], "source_full": source_credit(row)[1],
+            "source_url": next(iter(re.findall(r"https?://\S+", str(row.get("source") or ""))), ""),      # news360t end card (shown, not spoken)
             "images": [str(p) for p in images], "sentences": sents, "outro": {"say": last},
             "scenes": [{"caption": x["caption"]} for x in sents] + [{"caption": last}]}
+
+
+def news360t_problem(mp4, qc_file=None):
+    """'' when a news360t reel is good to post, else the reason (owner 1 Dec: any problem -> the classic design is used):
+    missing / tiny file, not 1080x1920, duration outside 8-120 s, no audio, the voice not starting within 0.5 s, black frames,
+    or layout issues reported by the renderer's own QC (qc_file)."""
+    mp4 = Path(mp4)
+    if not mp4.exists() or mp4.stat().st_size < 100000:
+        return "no output file" if not mp4.exists() else "output file too small"
+    try:
+        pr = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,width,height:format=duration", "-of", "json",
+                                        str(mp4)], capture_output=True, text=True, timeout=60).stdout or "{}")
+    except Exception as e:
+        return "ffprobe failed: " + str(e)[:80]
+    st = pr.get("streams", [])
+    v = next((x for x in st if x.get("codec_type") == "video"), None)
+    if not v or (v.get("width"), v.get("height")) != (1080, 1920):
+        return "video size is not 1080x1920"
+    if not any(x.get("codec_type") == "audio" for x in st):
+        return "no audio"
+    dur = float(pr.get("format", {}).get("duration") or 0)
+    if not 8 <= dur <= 120:
+        return f"duration {dur:.1f}s outside 8-120 s"
+    sil = subprocess.run(["ffmpeg", "-hide_banner", "-t", "3", "-i", str(mp4), "-af", "silencedetect=noise=-35dB:d=0.3", "-vn", "-f", "null", "-"],
+                         capture_output=True, text=True, timeout=120).stderr
+    m = re.search(r"silence_start: (-?[\d.]+)", sil)
+    e = re.search(r"silence_end: ([\d.]+)", sil)
+    if m and float(m.group(1)) <= 0.05 and (not e or float(e.group(1)) > 0.5):
+        return "voice does not start within 0.5 s"
+    bl = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(mp4), "-vf", "blackdetect=d=0.1:pix_th=0.08", "-an", "-f", "null", "-"],
+                        capture_output=True, text=True, timeout=300).stderr
+    if "black_start" in bl:
+        return "black frames"
+    if qc_file and Path(qc_file).exists():
+        qc = json.loads(Path(qc_file).read_text())
+        if qc.get("issues"):
+            return "layout: " + "; ".join(qc["issues"])[:160]
+    elif qc_file:
+        return "renderer QC missing"
+    return ""
 
 
 def render_reel(row, spec, images, work, voice_file=None):
@@ -1266,7 +1307,32 @@ def render_reel(row, spec, images, work, voice_file=None):
             log("promotion not added to the reel:", str(e)[:150])
     mp4 = work / f"{row['story_id']}_reel.mp4"
     design = "reel4.py" if CONFIG.get("reel_design") == "v4" else "reel3.py"      # v4: full-detail design (safe zone, 5W cards, summary, send CTA)
-    subprocess.run([sys.executable, str(REEL / design), str(work / "reel.json"), str(mp4), PAGE], check=True, env=env)
+    made = False
+    if CONFIG.get("reel_look") == "news360t":      # owner 1 Dec (Trichy, LOCAL TRIAL): district-news templates T1-T10; ANY problem -> classic design below
+        why = ""
+        if PROMO_NOW or voice_file:
+            why = "sponsor promo / prepared voice need the classic design"
+        else:
+            try:
+                (work / "slides_spec.json").write_text(json.dumps(spec, ensure_ascii=False))
+                cmd = CONFIG.get("news360t_cmd") or [sys.executable, str(REEL / "news360t" / "render_t.py")]      # repo copy (reel/news360t/)
+                subprocess.run(cmd + ["--from-reel", str(work / "reel.json"), str(mp4), str(work / "slides_spec.json")], check=True, env=env,
+                               timeout=900, capture_output=True)
+                why = news360t_problem(mp4, mp4.with_suffix(".qc.json"))
+            except subprocess.TimeoutExpired:
+                why = "timeout (15 min)"
+            except subprocess.CalledProcessError as e:
+                why = "renderer error: " + ((e.stderr or b"")[-300:].decode("utf-8", "ignore").strip().splitlines() or ["exit %s" % e.returncode])[-1]
+            except Exception as e:
+                why = str(e)[:200]
+        if why:
+            log(f"news360t failed: {why} -> classic")
+            if mp4.exists():
+                mp4.unlink()
+        else:
+            made = True
+    if not made:
+        subprocess.run([sys.executable, str(REEL / design), str(work / "reel.json"), str(mp4), PAGE], check=True, env=env)
     if CONFIG.get("map_intro"):      # owner 28 Nov (Trichy only): the first 2.6 s zoom the district map to the news town (poster/mapintro.py)
         import mapintro
         mapintro.apply(mp4, spec.get("loc") or "", row.get("headline_ta") or "", work, log)
