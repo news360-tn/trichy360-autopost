@@ -3,7 +3,7 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/01/மாற்றுத்திறனாளிகள்காத்திருப்புப்-போராட்டம்",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/01/காலபைரவருக்கு-அஷ்டமி-பூஜை",
   "candidate filter: collected=1",
   "to write: 1 Trichy district candidates (max 1 stories)",
   "round: top 1 of 1 candidates",
@@ -11,7 +11,7 @@
   "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
   "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
   "posting job started at once",
-  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 78 min",
+  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 76 min",
   "filed: 1 Trichy district stories (target 1), reels only",
   "queue: 0 news waiting to be written",
   "All News sheet: {\"ok\":true,\"added\":1,\"updated\":0}"
@@ -19,85 +19,99 @@
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.6-flash",
+  "fail gemini/gemini-3.6-flash: Expecting property name enclosed in double quotes: line 42 column 2 (char 1163)",
+  "poor answer - skipped for 30 min: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
+  "ok gemini/gemini-3-flash-preview (9s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok groq/openai/gpt-oss-120b (4s)",
-  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "ok groq/openai/gpt-oss-120b (5s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok groq/openai/gpt-oss-120b (3s)",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "switching away from groq/openai/gpt-oss-120b for 10 min",
+  "ok groq/qwen/qwen3.8-27b (0s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok groq/qwen/qwen3.8-27b (2s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
  ],
  "stories": [
   {
-   "tamil_headline": "திருச்சியில் மாற்றுத்திறனாளிகள் தொடர் காத்திருப்புப் போராட்டம்",
-   "english_headline": "Differently abled persons begin continuous sit-in protest in Trichy demanding higher monthly aid",
-   "category": "Government & Services",
-   "location": "Near the district collectorate, Trichy, Trichy district",
-   "importance": "Medium",
-   "scope": "district",
+   "tamil_headline": "துவாக்குடி அருகே காலபைரவருக்கு அஷ்டமி பூஜை",
+   "english_headline": "Ashtami puja held for Kalabairavar at Thiruneedungalanathar temple near Thuvakudi",
+   "category": "Temples & Events",
+   "location": "Thiruneedungalam near Thuvakudi, Trichy district",
+   "importance": "Low",
+   "scope": "local",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "அரசு நலத்திட்டம்",
-    "loc": "திருச்சி",
-    "hl1": "திருச்சியில் போராட்டம்",
-    "hl2": "உதவித் தொகை ரூ.6,000",
+    "cat": "கோயில் நிகழ்வு",
+    "loc": "துவாக்குடி",
+    "hl1": "துவாக்குடி அருகே அஷ்டமி பூஜை",
+    "hl2": "காலபைரவருக்கு சிறப்பு",
     "slides": [
      {
-      "title": "எங்கே, எப்போது?",
+      "title": "எப்போது?",
       "lines": [
-       "மாவட்ட ஆட்சியரகம் அருகே செவ்வாய்க்கிழமை போராட்டம் தொடங்கியது",
-       "தொடர் காத்திருப்புப் போராட்டம்",
-       "100-க்கும் மேற்பட்டோர் கலந்துகொண்டனர்"
+       "செவ்வாய்க்கிழமை அஷ்டமி பூஜை நடைபெற்றது",
+       "காலபைரவரின் அஷ்டமியை முன்னிட்டு நடந்தது",
+       "திருநெடுங்குளம் திருக்கோயிலில் நடைபெற்றது"
       ]
      },
      {
-      "title": "ஏன் போராட்டம்?",
+      "title": "எங்கே?",
       "lines": [
-       "மாதாந்திர உதவித் தொகையை உயர்த்தக் கோரிக்கை",
-       "75 சதவீதத்துக்கு மேல் ஊனமுடையோருக்கு ரூ.2,000",
-       "அதற்குக் கீழ் ஊனமுடையோருக்கு ரூ.1,500"
+       "துவாக்குடி அருகே திருநெடுங்குளம்",
+       "புகழ்பெற்ற திருநெடுங்குளம் திருக்கோயில்",
+       "காலபைரவருக்கு பூஜை செய்யப்பட்டது"
       ]
      },
      {
-      "title": "கோரிக்கை",
+      "title": "என்ன நடந்தது?",
       "lines": [
-       "குறைந்தபட்சம் <b>ரூ.6,000</b> வழங்க வேண்டும்",
-       "பல மாநிலங்களைவிட இது மிகக் குறைவு",
-       "கோரிக்கை ஏற்கப்படும் வரை போராட்டம் தொடரும்"
+       "மாலையில் விநாயகர் வழிபாடு, கலச பூஜை",
+       "11 வகை அபிஷேகங்கள் செய்யப்பட்டன",
+       "வண்ண மலர் அலங்காரத்துடன் தீபாராதனை"
+      ]
+     },
+     {
+      "title": "பக்தர்கள்",
+      "lines": [
+       "திரளான பக்தர்கள் கலந்துகொண்டனர்",
+       "சுவாமி தரிசனம் செய்தனர்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சியில் மாற்றுத்திறனாளிகள் மாதாந்திர உதவித் தொகையை உயர்த்தக் கோரி தொடர் காத்திருப்புப் போராட்டத்தைத் தொடங்கியுள்ளனர். செவ்வாய்க்கிழமை மாவட்ட ஆட்சியரகம் அருகே இந்தப் போராட்டம் தொடங்கியது. தமிழ்நாடு அனைத்துவகை மாற்றுத்திறனாளிகள் மற்றும் பாதுகாப்போர் உரிமைகளுக்கான சங்கத்தின் திருச்சி மாநகர், புறநகர் கிளை சார்பில் இது நடத்தப்படுகிறது. போராட்டத்துக்கு மாநகர் மாவட்டத் தலைவர் எம் ரவிச்சந்திரன், புகர் மாவட்டத் தலைவர் ஏ ராஜேஸ் ஆகியோர் தலைமை வகித்தனர். தற்போது 75 சதவீதத்துக்கு மேல் ஊனமுடையோருக்கு மாற்றுத்திறனாளிகள் நலத்துறை மூலம் ரூ.2,000 வழங்கப்படுகிறது. அதற்குக் கீழ் ஊனமுடையோருக்கு வருவாய்த் துறை மூலம் ரூ.1,500 வழங்கப்படுகிறது. இது இந்தியாவின் பல மாநிலங்களைவிட மிகக் குறைவு என்று அவர்கள் கூறினர். மாதாந்திர உதவித் தொகையை குறைந்தபட்சம் ரூ.6,000 ஆக உயர்த்த வேண்டும் என்பது அவர்களின் கோரிக்கை. திருச்சி மாவட்டத்தின் பல பகுதிகளிலிருந்து 100-க்கும் மேற்பட்ட மாற்றுத்திறனாளிகள் இதில் கலந்துகொண்டனர். கோரிக்கைகள் ஏற்கப்படும் வரை போராட்டம் தொடரும் என்று அவர்கள் தெரிவித்தனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "♿ திருச்சியில் மாற்றுத்திறனாளிகள் உதவித் தொகை உயர்வு கோரி தொடர் போராட்டம்\n\n📰 முழு விவரம்:\nமாதாந்திர உதவித் தொகையை உயர்த்தி வழங்கக் கோரி, திருச்சியில் மாற்றுத்திறனாளிகள் தொடர் காத்திருப்புப் போராட்டத்தை செவ்வாய்க்கிழமை தொடங்கினர்.\nதமிழ்நாடு அனைத்துவகை மாற்றுத்திறனாளிகள் மற்றும் பாதுகாப்போர் உரிமைகளுக்கான சங்கத்தின் திருச்சி மாநகர், புறநகர் கிளை சார்பில், மாவட்ட ஆட்சியரகம் அருகே இந்தப் போராட்டம் நடைபெற்றது.\nமாநகர் மாவட்டத் தலைவர் எம். ரவிச்சந்திரன், புகர் மாவட்டத் தலைவர் ஏ. ராஜேஸ் ஆகியோர் தலைமை வகித்தனர்.\n75 சதவீதத்துக்கு மேல் ஊனமுடையோருக்கு நலத்துறை மூலம் ரூ.2,000, அதற்குக் கீழ் ஊனமுடையோருக்கு வருவாய்த் துறை மூலம் ரூ.1,500 வழங்கப்படுகிறது.\nஇது இந்தியாவின் பல மாநிலங்களைவிட மிகக் குறைவு என்றும், மாதாந்திர உதவித் தொகையை குறைந்தபட்சம் ரூ.6,000 ஆக உயர்த்த வேண்டும் என்றும் அவர்கள் கோரினர்.\nதிருச்சி மாவட்டத்தின் பல பகுதிகளிலிருந்து 100-க்கும் மேற்பட்ட மாற்றுத்திறனாளிகள் கலந்துகொண்டனர். கோரிக்கைகள் ஏற்கப்படும் வரை தொடர் போராட்டம் நடைபெறும் என்றும் தெரிவித்தனர்.\n\nDifferently abled protest in Trichy for higher monthly aid | Trichy news\n📍 மாவட்ட ஆட்சியரகம் அருகே, திருச்சி | 1 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி",
-   "prompts": "A continuous sit‑in protest is being held by differently abled persons near the District Collectorate in Trichy. The protest takes place on the paved forecourt of the collectorate, a low‑rise government building with a stone façade and a flagpole, just outside its main entrance. From behind, a line of more than one hundred participants—men and women in shirts, sarees, and trousers, many seated on wheelchairs, crutches, or the ground—remain motionless, while two senior leaders stand slightly ahead, gesturing calmly. A few cardboard placards with bold graphics are visible on the ground, but no readable text. The scene is in broad daylight on a Tuesday, clear sky, bright sunlight. The camera is positioned at eye level, using a 35 mm lens, framing the crowd and the collectorate entrance. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close‑up shows a large cardboard protest placard tied to the collectorate’s front railing. The placard features a stylised hand raising a rupee symbol, surrounded by simple red and white graphics that convey a demand for higher monthly aid. The background includes the smooth concrete of the government building’s steps and a glimpse of the collectorate’s stone pillars, but the text is out of focus. The placard is positioned at the edge of the protest area, near where the participants sit. The lighting is bright daylight, casting soft shadows on the cardboard. The shot is taken slightly above eye level with a 35 mm lens, focusing tightly on the graphic while keeping the building’s texture recognizable. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/01/மாற்றுத்திறனாளிகள்காத்திருப்புப்-போராட்டம்",
+   "reel_script": "துவாக்குடி அருகே திருநெடுங்குளத்தில் காலபைரவரின் அஷ்டமி பூஜை சிறப்பாக நடைபெற்றது. இதனை முன்னிட்டு செவ்வாய்க்கிழமை பைரவரின் அஷ்டமி விழா நடந்தது. மேலும் புகழ்பெற்ற திருநெடுங்குளம் திருக்கோயிலில் விநாயகர் வழிபாடு மற்றும் கலச பூஜை மாலையில் நடைபெற்றன. இதனால் மூல மந்திர ஜெபமும், வேத ஆகம மந்திரங்களும் முழங்கின. இதையடுத்து திருமுறை பாராயணத்துடன் 11 வகை அபிஷேகங்கள் (மஞ்சள் பொடி, பால், தயிர், பழ வகை, இளநீர், சந்தனம், கலசாபிஷேகம்) செய்யப்பட்டது. வண்ண மலர் அலங்காரத்துடன் தீபாராதனை காண்பிக்கப்பட்டது. இந்நிலையில் திரளான பக்தர்கள் கலந்துகொண்டு சுவாமி தரிசனம் செய்தனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🙏 துவாக்குடி அருகே காலபைரவருக்கு அஷ்டமி பூஜை\n\n📰 முழு விவரம்:\nபைரவரின் அஷ்டமியை முன்னிட்டு துவாக்குடி அருகே திருநெடுங்குளம் திருக்கோயிலில் செவ்வாய்க்கிழமை அஷ்டமி பூஜை நடைபெற்றது. மாலையில் விநாயகர் வழிபாடு, கலச பூஜை, மூல மந்திர ஜெபம், வேத ஆகம மந்திரங்கள், திருமுறை பாராயணம் ஆகியவை நடந்தன. 11 வகை அபிஷேகங்கள் (மஞ்சள் பொடி, பால், தயிர், பழ வகை, இளநீர், சந்தனம், கலசாபிஷேகம்) செய்யப்பட்டு, வண்ண மலர் அலங்காரம் மற்றும் தீபாராதனை நிறைவு பெற்றது. திரளான பக்தர்கள் சுவாமி தரிசனம் செய்தனர்.\n\nகாலபைரவர் அஷ்டமி பூஜை துவாக்குடி அருகே | திருச்சி செய்திகள்\n📍 துவாக்குடி, திருச்சி மாவட்டம் | 1 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Thuvakudi #கோயில் #TrichyNews",
+   "prompts": "A priest in traditional white dhoti performs abhishekam on the Kalabairavar deity inside the sanctum of the Thiruneedungalanathar temple. The scene is set in the evening at the temple near Thuvakudi, Trichy district, with warm artificial lighting from oil lamps illuminating the stone architecture. A large crowd of devotees, seen from behind and slightly blurred, stands in the temple courtyard and corridors, waiting for darshan. Men wear shirts and trousers or veshti; women wear sarees. In the foreground, a brass kalash is being poured with milk and turmeric water by the priest. The air is filled with the visual sense of ritual activity. The camera is at eye level, 35 mm, capturing the depth of the temple hall and the gathering crowd. The atmosphere is devotional and serene, with the focus on the ritualistic pouring of offerings. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up shot of the ritual offerings arranged on a brass tray in front of the deity. The tray contains distinct items: a coconut with its water, a bowl of milk, a bowl of curd, a pile of yellow turmeric powder, fresh fruits, and sandalwood paste. Colorful marigold and jasmine flowers are scattered around the tray and on the deity's pedestal. The lighting is soft and golden, highlighting the textures of the food items and the metallic sheen of the brass. The background is softly blurred, showing the dark stone wall of the temple sanctum and the faint glow of oil lamps. This detail shot emphasizes the specific 11 types of abhishekam mentioned in the article, such as milk, curd, and turmeric, without showing any faces or readable text. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/01/காலபைரவருக்கு-அஷ்டமி-பூஜை",
    "published": "2026-12-01T18:33:00.000Z",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 0 validator problem(s)",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5 + proofread groq/openai/gpt-oss-120b) - fact-check: no problems found",
+   "note": "free-model draft anthropic/claude-haiku-5-5 + proofread groq/openai/gpt-oss-120b, 11 attempt(s), 0 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796158984/trichy360/b2vxlxkr3tgejl0hwe8a.jpg",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796158988/trichy360/gw9w8ozwfwgihkpy5ebi.jpg"
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796166406/trichy360/oymsxxd4ouq1rryk5avy.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796166440/trichy360/ai5n99cighdvztsjplx0.jpg"
    ]
   }
  ]
