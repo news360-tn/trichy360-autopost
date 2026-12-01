@@ -21,7 +21,7 @@ class FacebookLimit(unittest.TestCase):
         self.assertTrue(ok, why)
         self.assertEqual(facebook.PAUSE_HOURS, 24)      # owner 28 Nov: a block with no stated time waits 24 hours again (2 hours kept five pages blocked)
 
-    def test_a_368_block_pauses_the_page_for_24_hours(self):      # owner 28 Nov: with 2 hours the page tried, and was refused, every 2 hours
+    def test_a_368_block_pauses_the_page_for_15_minutes_then_rechecks(self):      # owner 1 Dec: no fixed 24 h wait - re-check in 15 minutes
         import json
         import tempfile
         from unittest import mock
@@ -35,7 +35,7 @@ class FacebookLimit(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as d, mock.patch.object(facebook, "STATE", Path(d)):
             facebook._pause("salem", why)
-            self.assertAlmostEqual(hours_paused(d), 24, delta=0.05)
+            self.assertAlmostEqual(hours_paused(d), 0.25, delta=0.02)      # no stated time -> 15 minutes (FB_RECHECK_MIN)
             self.assertIn("paused until", facebook.paused("salem"))      # nothing is tried while the pause runs
             facebook._pause("salem", "You're temporarily blocked. Please try again in 3 hours.")
             self.assertAlmostEqual(hours_paused(d), 3, delta=0.05)      # a time Facebook itself states still wins

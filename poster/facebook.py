@@ -46,6 +46,7 @@ TOP_ONLY = os.environ.get("FB_TOP_ONLY", "0") == "1"      # owner 20 Nov: every 
 GAP_MIN = int(os.environ.get("FB_GAP_MIN", "30") or 30)      # owner 21 Nov: 30 min (a news that comes sooner WAITS, it is not dropped)      # owner 20 Nov: 18 a day fit in the day with 45 min between posts
 URGENT_GAP_MIN = int(os.environ.get("FB_URGENT_GAP_MIN", "0") or 0)      # owner 29 Nov (safe first): urgent news passed the gap, so several went out minutes apart right after a block - on the pages Meta limited they now keep this many minutes too (0 = as before)
 MIN_WEIGHT = float(os.environ.get("FB_MIN_WEIGHT", "0.4") or 0.4)
+RECHECK_MIN = int(os.environ.get("FB_RECHECK_MIN", "15") or 15)      # owner 1 Dec: no fixed wait - when Meta gives no time, look again in 15 minutes and post as soon as Facebook allows
 PAUSE_HOURS = 24      # owner 28 Nov: a Facebook block with no stated time waits 24 hours again - with 2 hours (27 Nov) five pages tried every 2 hours, were refused each time (368) and stayed blocked
 # owner 20 Nov (more Facebook views): the article link goes in the FIRST COMMENT, not the post text (Facebook shows posts with an outside
 # link to fewer people); if the comment is refused (no pages_manage_engagement yet) the link goes into the text as before.
@@ -121,7 +122,8 @@ def paused(page):
 
 def _pause(page, why):
     import blockwait      # owner 27 Nov: wait the time Facebook states for the block; owner 28 Nov: else 24 hours (PAUSE_HOURS)
-    hours = blockwait.wait_hours(why, PAUSE_HOURS)
+    stated = blockwait.stated_hours(why)      # owner 1 Dec: Meta's own time when it gives one, else the short re-check (no 24 h wait)
+    hours = stated if stated else RECHECK_MIN / 60
     STATE.mkdir(parents=True, exist_ok=True)
     until = (_now() + dt.timedelta(hours=hours)).isoformat(timespec="seconds")
     _pause_file(page).write_text(json.dumps({"until": until, "why": str(why)[:300]}, indent=1), encoding="utf-8")
@@ -461,7 +463,13 @@ def _attempt(page, sid, kind, media, caption, prev, story=True, link="", comment
             except Exception:
                 pass
             _pause(page, e)
-            _save(page, sid, kind, {"status": "skipped", "why": "Facebook limited the page: " + str(e)[:300], "media": media})
+            # owner 1 Dec: a blocked news is NOT dropped - it waits, and facebook_catchup() posts it as soon as Facebook allows again
+            # only a news with its Instagram video can be posted later (the catch-up reads the video back from Instagram)
+            _save(page, sid, kind, {"status": "waiting" if prev.get("ig_media") else "skipped",
+                                    "why": "Facebook limited the page - posted when it allows again: " + str(e)[:200],
+                                    "media": media, "caption": caption, "link": link, "comment": comment, "ig_media": prev.get("ig_media", ""),
+                                    "with_story": story, "waiting_since": prev.get("waiting_since") or _now().isoformat(timespec="seconds"),
+                                    "rank": prev.get("rank") or {}})
             return ""
         _save(page, sid, kind, {"status": "failed", "tries": tries, "error": str(e)[:400], "media": media, "caption": caption, "link": src, "comment": comment,
                                 "ig_media": prev.get("ig_media", ""),      # owner 22 Nov: for the share-from-Instagram e-mail

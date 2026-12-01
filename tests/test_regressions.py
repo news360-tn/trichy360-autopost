@@ -1265,11 +1265,11 @@ class FacebookTopNewsOnly11Nov(unittest.TestCase):
             raise RuntimeError("Facebook video_reels: 400 368/1390008 We limit how often you can post")
         self.fb.publish_reel = limited
         top = {"urgent": True, "topic": "power_cut", "weight": 1.5, "best": True}
-        self.assertEqual(self.share("RN-1", top), "")
+        self.assertEqual(self.share("RN-1", top, ig_media="ig-1"), "")      # it has its Instagram video, so it can be posted later
         self.assertTrue(self.fb.paused("t"))
-        self.assertEqual(self.fb.state("t", "RN-1", "reel")["status"], "skipped")
+        self.assertEqual(self.fb.state("t", "RN-1", "reel")["status"], "waiting")      # owner 1 Dec: a blocked news waits, it is not dropped
         self.fb.publish_reel = lambda *a: self.calls.append("x") or ("v", "l")
-        self.assertEqual(self.share("RN-2", top), "")      # paused 24 h - even urgent news stays Instagram-only
+        self.assertEqual(self.share("RN-2", top), "")      # paused 15 minutes - even urgent news stays Instagram-only while blocked
         self.assertEqual(self.share("RN-3", None, always=True), "")      # the pause holds for the rasipalan too
         self.assertEqual(self.fb.retry_failed(), 0)
         self.assertEqual(self.calls, [])
