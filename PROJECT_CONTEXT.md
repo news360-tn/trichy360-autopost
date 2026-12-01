@@ -87,34 +87,34 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-01 | `1b7e7a6` | chore: remove unused trial scripts and old test outputs |
-| 2026-12-01 | `61c4324` | chore: remove trial, test-only and sample workflows |
-| 2026-12-01 | `c9fe0d3` | stories shared / Instagram pause |
-| 2026-12-01 | `393c1dd` | stories shared / Instagram pause |
-| 2026-12-01 | `fc5bcc8` | autofix: corrected held news |
-| 2026-12-01 | `a17aeb1` | stories shared / Instagram pause |
-| 2026-12-01 | `816345a` | stories shared / Instagram pause |
-| 2026-12-01 | `8183029` | stories shared / Instagram pause |
-| 2026-12-01 | `2a52793` | stories shared / Instagram pause |
-| 2026-12-01 | `f121137` | stories shared / Instagram pause |
-| 2026-12-01 | `d2a9dbf` | Remove experimental Reel preview implementation |
-| 2026-12-01 | `2c61c45` | Remove experimental Reel preview implementation |
-| 2026-12-01 | `1a2b666` | Remove experimental Reel preview implementation |
-| 2026-12-01 | `8ba2076` | Remove experimental Reel preview implementation |
-| 2026-12-01 | `5dfd830` | Remove experimental Reel preview implementation |
-| 2026-12-01 | `51f1a51` | Remove experimental Reel preview implementation |
-| 2026-12-01 | `13e089e` | Remove experimental Reel preview implementation |
-| 2026-12-01 | `9003ec0` | Remove experimental Reel preview implementation |
-| 2026-12-01 | `97e34ca` | Remove experimental Reel preview implementation |
-| 2026-12-01 | `494e157` | stories shared / Instagram pause |
-| 2026-12-01 | `8050779` | pick: written and posted |
-| 2026-12-01 | `a530c36` | stories shared / Instagram pause |
-| 2026-12-01 | `c3ab632` | stories shared / Instagram pause |
-| 2026-12-01 | `49e7110` | Refine footer spacing in poster-style preview |
-| 2026-12-01 | `5952dee` | Use Tamil-font-safe labels in poster artwork |
-| 2026-12-01 | `39073b9` | Document premium Tamil poster-style reel template |
-| 2026-12-01 | `d67aa68` | Preserve story validation tests in redesigned renderer |
-| 2026-12-01 | `b3e84b0` | Keep experimental reel preview manual-trigger only |
-| 2026-12-01 | `44c1434` | Redesign experimental reel with premium Tamil news poster layout |
-| 2026-12-01 | `7a4d86a` | stories shared / Instagram pause |
+| 2026-12-01 | `b4fcbd4` | feat(trichy): news360t district-news reel templates with classic fallback |
+| 2026-12-01 | `c310337` | stories shared / Instagram pause |
+| 2026-12-01 | `db67ef4` | stories shared / Instagram pause |
+| 2026-12-01 | `77730f3` | stories shared / Instagram pause |
+| 2026-12-01 | `17d9f42` | stories shared / Instagram pause |
+| 2026-12-01 | `bd4ab2a` | stories shared / Instagram pause |
+| 2026-12-01 | `b40ca18` | stories shared / Instagram pause |
+| 2026-12-01 | `5fa8c23` | stories shared / Instagram pause |
+| 2026-12-01 | `4efae56` | stories shared / Instagram pause |
+| 2026-12-01 | `cf945bf` | stories shared / Instagram pause |
+| 2026-12-01 | `22cee96` | pick: written and posted |
+| 2026-12-01 | `c1a77b9` | pick: picked news saved |
+| 2026-12-01 | `0bddca5` | stories shared / Instagram pause |
+| 2026-12-01 | `9b3a93d` | pick: picked news saved |
+| 2026-12-01 | `73fd14b` | pick: list sent |
+| 2026-12-01 | `3492e16` | stories shared / Instagram pause |
+| 2026-12-01 | `d83e5a6` | stories shared / Instagram pause |
+| 2026-12-01 | `66ff96a` | stories shared / Instagram pause |
+| 2026-12-01 | `6dd4d1f` | stories shared / Instagram pause |
+| 2026-12-01 | `6b9f56f` | stories shared / Instagram pause |
+| 2026-12-01 | `d34b3d6` | powercut: notices written |
+| 2026-12-01 | `d2fa9d5` | stories shared / Instagram pause |
+| 2026-12-01 | `6c6375a` | stories shared / Instagram pause |
+| 2026-12-01 | `743d45c` | stories shared / Instagram pause |
+| 2026-12-01 | `444dfb4` | stories shared / Instagram pause |
+| 2026-12-01 | `bac9505` | stories shared / Instagram pause |
+| 2026-12-01 | `0faa37f` | stories shared / Instagram pause |
+| 2026-12-01 | `54fff92` | stories shared / Instagram pause |
+| 2026-12-01 | `28943a5` | stories shared / Instagram pause |
+| 2026-12-01 | `937d8d0` | powercut: notices written |
 <!-- recent-changes:end -->
