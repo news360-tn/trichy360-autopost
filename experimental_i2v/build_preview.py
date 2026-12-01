@@ -48,7 +48,7 @@ def poster(story,scene,imgpath,fp,out,i,total):
    for line in wrap(d,'➤ '+b,ft(fp,34),900)[:2]: d.text((72,y),line,font=ft(fp,34),fill=(20,10,10)); y+=48
    y+=7
  grad(d,(0,1770,W,H),(125,0,0),(55,0,0)); d.rectangle((0,1770,W,1782),fill=(255,220,0))
- d.text((35,1800),'INSTAGRAM  |  FACEBOOK  |  YOUTUBE',font=ft(fp,36),fill='white'); d.text((215,1808),HANDLE,font=ft(fp,32),fill='white')
+ d.text((42,1808),HANDLE,font=ft(fp,34),fill='white')
  d.rounded_rectangle((900,1795,1045,1865),radius=32,outline=(255,220,0),width=4); d.text((925,1808),f'{i}/{total}',font=ft(fp,32),fill='white')
  d.text((38,1880),DISC,font=ft(fp,24),fill=(255,225,150)); d.text((38,1910),'ஆதாரம்: '+story['source_name'][:48],font=ft(fp,22),fill='white')
  im.save(out,quality=95)
