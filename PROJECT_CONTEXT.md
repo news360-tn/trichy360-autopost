@@ -87,34 +87,34 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-01 | `699f644` | Auto-render experimental Trichy previews on input updates |
-| 2026-11-30 | `e7667f0` | stories shared / Instagram pause |
-| 2026-12-01 | `a1dd1e0` | Update preview workflow input guidance for free Tamil TTS |
-| 2026-12-01 | `8b7afc7` | Document free Tamil narration option |
-| 2026-12-01 | `ec15a62` | Document free Tamil TTS fallback |
-| 2026-12-01 | `8f32806` | Add free Edge TTS dependency for experimental preview |
-| 2026-12-01 | `84847f4` | Add free Tamil Edge TTS fallback to experimental preview |
-| 2026-11-30 | `fb103df` | stories shared / Instagram pause |
-| 2026-11-30 | `8f31e26` | stories shared / Instagram pause |
-| 2026-11-30 | `1ad04f2` | stories shared / Instagram pause |
-| 2026-11-30 | `3e4c585` | Allow validation-only preview workflow runs without private media |
-| 2026-11-30 | `03a2793` | Clarify still-image transition behavior |
-| 2026-11-30 | `47228cd` | Scale official logo for preview overlay |
-| 2026-11-30 | `d5dc3d5` | Add story validation unit tests |
-| 2026-11-30 | `f063989` | Add isolated manual preview workflow |
-| 2026-11-30 | `fd5d935` | Implement FFmpeg still-image reel preview renderer |
-| 2026-11-30 | `15230bb` | Add isolated FFmpeg reel preview scaffold |
-| 2026-11-30 | `2daeb47` | Add isolated FFmpeg reel preview scaffold |
-| 2026-11-30 | `59d5fae` | Add isolated FFmpeg reel preview scaffold |
-| 2026-11-30 | `28a7601` | Add isolated FFmpeg reel preview scaffold |
-| 2026-11-30 | `6947296` | Add isolated FFmpeg reel preview scaffold |
-| 2026-11-30 | `fdb61f3` | Add isolated FFmpeg reel preview scaffold |
-| 2026-11-30 | `15e9714` | stories shared / Instagram pause |
-| 2026-11-30 | `912b65c` | stories shared / Instagram pause |
-| 2026-11-30 | `944a368` | stories shared / Instagram pause |
-| 2026-11-30 | `206cccc` | stories shared / Instagram pause |
-| 2026-11-30 | `afbad71` | stories shared / Instagram pause |
-| 2026-11-30 | `9d6e564` | stories shared / Instagram pause |
-| 2026-11-30 | `a527606` | stories shared / Instagram pause |
-| 2026-11-30 | `0c813aa` | stories shared / Instagram pause |
+| 2026-12-01 | `b3e84b0` | Keep experimental reel preview manual-trigger only |
+| 2026-12-01 | `44c1434` | Redesign experimental reel with premium Tamil news poster layout |
+| 2026-12-01 | `7a4d86a` | stories shared / Instagram pause |
+| 2026-12-01 | `f5ed1b8` | pick: picked news saved |
+| 2026-12-01 | `fe87a4c` | stories shared / Instagram pause |
+| 2026-12-01 | `02d8058` | pick: picked news saved |
+| 2026-12-01 | `32ab73c` | pick: list sent |
+| 2026-12-01 | `5fc7ff0` | stories shared / Instagram pause |
+| 2026-12-01 | `8fef192` | pick: written and posted |
+| 2026-12-01 | `ea15fd6` | stories shared / Instagram pause |
+| 2026-12-01 | `429fa77` | facebook RN-256 |
+| 2026-12-01 | `b8fc42d` | posted RN-256 |
+| 2026-12-01 | `5f97a14` | stories shared / Instagram pause |
+| 2026-12-01 | `febd818` | pick: picked news saved |
+| 2026-12-01 | `ae885f8` | pick: picked news saved |
+| 2026-12-01 | `a081673` | pick: list sent |
+| 2026-12-01 | `3f13236` | stories shared / Instagram pause |
+| 2026-12-01 | `9fd43d5` | stories shared / Instagram pause |
+| 2026-12-01 | `a6f8fa5` | stories shared / Instagram pause |
+| 2026-12-01 | `e4f149f` | stories shared / Instagram pause |
+| 2026-12-01 | `211eb60` | stories shared / Instagram pause |
+| 2026-12-01 | `b668149` | stories shared / Instagram pause |
+| 2026-12-01 | `c442ecd` | stories shared / Instagram pause |
+| 2026-12-01 | `89bfcca` | stories shared / Instagram pause |
+| 2026-12-01 | `bdc46d2` | stories shared / Instagram pause |
+| 2026-12-01 | `abc193f` | stories shared / Instagram pause |
+| 2026-12-01 | `94b7885` | stories shared / Instagram pause |
+| 2026-12-01 | `93e6dd3` | stories shared / Instagram pause |
+| 2026-12-01 | `a4567c6` | stories shared / Instagram pause |
+| 2026-12-01 | `abe901e` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
