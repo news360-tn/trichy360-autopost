@@ -3,7 +3,7 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/01/%E0%AE%AA%E0%AE%BF%E0%AE%B7%E0%AE%AA%E0%AF%8D-%E0%AE%B9%E0%AF%80%E0%AE%AA%E0%AE%BE%E0%AF%8D-%E0%AE%95%E0%AE%B2%E0%AF%8D%E0%AE%B2%E0%AF%82%E0%AE%B0%E0%AE%BF-%E0%AE%9A%E0%AE%BE%E0%AE%BE%E0%AF%8D%E0%AE%AA%E0%AE%BF%E0%AE%B2%E0%AF%8D%E0%AE%8E%E0%AE%AF%E0%AF%8D%E0%AE%9F%E0%AF%8D%E0%AE%B8%E0%AF%8D-%E0%AE%A8%E0%AF%8B%E0%AE%AF%E0%AE%BE%E0%AE%B3%E0%AE%BE%E0%AF%8D%E0%AE%95%E0%AE%B3%E0%AF%81%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AF%81-%E0%AE%B5%E0%AE%BF%E0%AE%B4%E0%AE%BF%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AF%81%E0%AE%A3%E0%AE%BE%E0%AF%8D%E0%AE%B5%E0%AF%81",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/01/மாற்றுத்திறனாளிகள்காத்திருப்புப்-போராட்டம்",
   "candidate filter: collected=1",
   "to write: 1 Trichy district candidates (max 1 stories)",
   "round: top 1 of 1 candidates",
@@ -30,76 +30,74 @@
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok groq/openai/gpt-oss-120b (5s)",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok groq/openai/gpt-oss-120b (4s)",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "ok groq/openai/gpt-oss-120b (5s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "dead for this round: groq/openai/gpt-oss-120b",
-  "ok groq/qwen/qwen3.8-27b (1s)",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok groq/openai/gpt-oss-120b (3s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
  ],
  "stories": [
   {
-   "tamil_headline": "பிஷப் ஹீபர் கல்லூரி சார்பில் எய்ட்ஸ் நோயாளர்களுக்கு விழிப்புணர்வு",
-   "english_headline": "Bishop Heber College awareness programme on healthy food for HIV-affected people in Trichy",
-   "category": "Health",
-   "location": "ரெட்டைவாய்க்கால், திருச்சி நகரம், திருச்சி மாவட்டம்",
+   "tamil_headline": "திருச்சியில் மாற்றுத்திறனாளிகள் தொடர் காத்திருப்புப் போராட்டம்",
+   "english_headline": "Differently abled persons begin continuous sit-in protest in Trichy demanding higher monthly aid",
+   "category": "Government & Services",
+   "location": "Near the district collectorate, Trichy, Trichy district",
    "importance": "Medium",
-   "scope": "local",
+   "scope": "district",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "விழிப்புணர்வு",
-    "loc": "ரெட்டைவாய்க்கால், திருச்சி",
-    "hl1": "ரெட்டைவாய்க்காலில் எய்ட்ஸ் விழிப்புணர்வு விழா",
-    "hl2": "ஆரோக்கிய உணவு பற்றிய தகவல்",
+    "cat": "அரசு நலத்திட்டம்",
+    "loc": "திருச்சி",
+    "hl1": "திருச்சியில் போராட்டம்",
+    "hl2": "உதவித் தொகை ரூ.6,000",
     "slides": [
      {
       "title": "எங்கே, எப்போது?",
       "lines": [
-       "ரெட்டைவாய்க்கால் பகுதி தனியார் அறக்கட்டளையில் நிகழ்ச்சி",
-       "செவ்வாய்க்கிழமை உலக எய்ட்ஸ் தினத்தையொட்டி நடைபெற்றது",
-       "திருச்சி பிஷப் ஹீபர் கல்லூரி ஊட்டச்சத்துத் துறை ஏற்பாடு"
+       "மாவட்ட ஆட்சியரகம் அருகே செவ்வாய்க்கிழமை போராட்டம் தொடங்கியது",
+       "தொடர் காத்திருப்புப் போராட்டம்",
+       "100-க்கும் மேற்பட்டோர் கலந்துகொண்டனர்"
       ]
      },
      {
-      "title": "என்ன பேசப்பட்டது?",
+      "title": "ஏன் போராட்டம்?",
       "lines": [
-       "எச்‌ஐவி பாதிக்கப்பட்டவர்களுக்கு சத்தான உணவுகள் குறித்து",
-       "உணவுப் பழக்கவழக்கங்கள் குறித்து பேராசிரியர்கள் விளக்கினர்",
-       "கட்டாயம் எடுத்துக்கொள்ள வேண்டிய உணவுகள் பற்றியும் கூறினர்"
+       "மாதாந்திர உதவித் தொகையை உயர்த்தக் கோரிக்கை",
+       "75 சதவீதத்துக்கு மேல் ஊனமுடையோருக்கு ரூ.2,000",
+       "அதற்குக் கீழ் ஊனமுடையோருக்கு ரூ.1,500"
       ]
      },
      {
-      "title": "யார் பங்கேற்றனர்?",
+      "title": "கோரிக்கை",
       "lines": [
-       "பேராசிரியர்கள் கௌரி, சுவேதா, சாம்பவி, வானதி, ஹர்சினி",
-       "கல்லூரி மாணவர்கள் பலரும் கலந்துகொண்டனர்",
-       "மாணவர்களின் பல்வேறு கலை நிகழ்ச்சிகளும் நடைபெற்றன"
+       "குறைந்தபட்சம் <b>ரூ.6,000</b> வழங்க வேண்டும்",
+       "பல மாநிலங்களைவிட இது மிகக் குறைவு",
+       "கோரிக்கை ஏற்கப்படும் வரை போராட்டம் தொடரும்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "ரெட்டைவாய்க்கால் பகுதியில் எய்ட்ஸ் நோயாளர்களுக்கு சத்தான உணவு பற்றிய விழிப்புணர்வு நிகழ்ச்சி நடைபெற்றது, இது திருச்சி பிஷப் ஹீபர் கல்லூரி ஊட்டச்சத்துத் துறை சார்பாக செவ்வாய்க்கிழமை உலக எய்ட்ஸ் தினத்தை முன்னிட்டு ஏற்பாடு செய்யப்பட்டது. மேலும், இந்த நிகழ்ச்சி ரெட்டைவாய்க்கால் பகுதியில் உள்ள தனியார் அறக்கட்டளையில் நடைபெற்றது, அங்கு எச்‌ஐவி பாதிக்கப்பட்டவர்களை கவனித்து வருகின்றனர். இதனால், கல்லூரி பேராசிரியர்களும் மாணவர்களும் சேர்ந்து ஆரோக்கியமான உணவுகள், உணவுப் பழக்கவழக்கங்கள் மற்றும் கட்டாயம் எடுத்துக்கொள்ள வேண்டிய உணவுகள் பற்றிய தகவல்களை வழங்கினர். இறுதியில், மாணவர்கள் பல்வேறு கலை நிகழ்ச்சிகளையும் நடத்தினர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🩺 ரெட்டைவாய்க்கால்: எய்ட்ஸ் நோயாளர்களுக்கு ஆரோக்கிய உணவு விழிப்புணர்வு\n\n📰 முழு விவரம்:\nதிருச்சி பிஷப் ஹீபர் கல்லூரி ஊட்டச்சத்துத் துறை சார்பில், எய்ட்ஸ் நோயால் பாதிக்கப்பட்டவர்களுக்கு ஆரோக்கிய உணவு குறித்த விழிப்புணர்வு செவ்வாய்க்கிழமை நடைபெற்றது. ரெட்டைவாய்க்கால் பகுதியில் உள்ள எச்‌ஐவி பாதிக்கப்பட்டவர்களை கவனித்து வரும் தனியார் அறக்கட்டளையில் உலக எய்ட்ஸ் தினத்தையொட்டி இந்த நிகழ்ச்சி நடைபெற்றது. பேராசிரியர்களும் மாணவர்களும் சத்தான உணவுகள் பற்றி எடுத்துரைத்தனர். எச்‌ஐவி பாதிக்கப்பட்டவர்கள் பின்பற்ற வேண்டிய உணவுப் பழக்கவழக்கங்கள் மற்றும் கட்டாயம் எடுத்துக்கொள்ள வேண்டிய உணவுகள் குறித்தும் விளக்கப்பட்டன. நிகழ்ச்சியில் கல்லூரி மாணவர்களின் கலை நிகழ்ச்சிகளும் நடைபெற்றன.\n📍 இடம்: ரெட்டைவாய்க்கால், திருச்சி\n🗓️ நாள்: செவ்வாய்க்கிழமை (டிசம்பர் 1, 2026)\n\nTrichy HIV awareness healthy food Bishop Heber College | Trichy news\n📍 ரெட்டைவாய்க்கால், திருச்சி | 1 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Health",
-   "prompts": "A group of college students and professors stand in a semi-circle facing a seated audience inside a community hall. The professors, wearing formal shirts and trousers, gesture towards a table displaying healthy food items, explaining nutrition to the HIV-affected individuals. The students, in college uniforms, stand behind the professors, some holding art props for the upcoming performance. The room is a simple, well-lit hall with concrete walls and a tiled floor, typical of a local trust building in Trichy. The audience, seen from behind, consists of men and women in casual clothes, listening attentively. Daylight streams through open windows, casting soft shadows. The camera is at eye level, 35 mm, capturing the interaction between the educators and the patients without showing faces clearly. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up view of a long table covered with a white cloth, displaying various healthy food items arranged in bowls and plates. The items include fresh fruits, vegetables, and grains, representing the nutritious diet discussed in the programme. In the background, slightly blurred, the backs of the professors and students are visible as they continue their discussion. The table is positioned in the center of the room, with chairs arranged around it for the audience. The lighting is bright and natural, highlighting the colors of the food. The camera is slightly high, 50 mm, focusing on the food items as the key object that tells the story of the health awareness drive, ensuring no readable text or faces are visible. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/01/%E0%AE%AA%E0%AE%BF%E0%AE%B7%E0%AE%AA%E0%AF%8D-%E0%AE%B9%E0%AF%80%E0%AE%AA%E0%AE%BE%E0%AF%8D-%E0%AE%95%E0%AE%B2%E0%AF%8D%E0%AE%B2%E0%AF%82%E0%AE%B0%E0%AE%BF-%E0%AE%9A%E0%AE%BE%E0%AE%BE%E0%AF%8D%E0%AE%AA%E0%AE%BF%E0%AE%B2%E0%AF%8D%E0%AE%8E%E0%AE%AF%E0%AF%8D%E0%AE%9F%E0%AF%8D%E0%AE%B8%E0%AF%8D-%E0%AE%A8%E0%AF%8B%E0%AE%AF%E0%AE%BE%E0%AE%B3%E0%AE%BE%E0%AF%8D%E0%AE%95%E0%AE%B3%E0%AF%81%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AF%81-%E0%AE%B5%E0%AE%BF%E0%AE%B4%E0%AE%BF%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AF%81%E0%AE%A3%E0%AE%BE%E0%AF%8D%E0%AE%B5%E0%AF%81",
-   "published": "2026-12-01T18:32:00.000Z",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5 + proofread groq/openai/gpt-oss-120b) - NOT CLEAN, held from posting - problems: hl1 is 45 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle; sentence 1 (one-line story) has 25 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences",
-   "note": "free-model draft anthropic/claude-haiku-5-5 + proofread groq/openai/gpt-oss-120b, 12 attempt(s), 2 validator problem(s)",
+   "reel_script": "திருச்சியில் மாற்றுத்திறனாளிகள் மாதாந்திர உதவித் தொகையை உயர்த்தக் கோரி தொடர் காத்திருப்புப் போராட்டத்தைத் தொடங்கியுள்ளனர். செவ்வாய்க்கிழமை மாவட்ட ஆட்சியரகம் அருகே இந்தப் போராட்டம் தொடங்கியது. தமிழ்நாடு அனைத்துவகை மாற்றுத்திறனாளிகள் மற்றும் பாதுகாப்போர் உரிமைகளுக்கான சங்கத்தின் திருச்சி மாநகர், புறநகர் கிளை சார்பில் இது நடத்தப்படுகிறது. போராட்டத்துக்கு மாநகர் மாவட்டத் தலைவர் எம் ரவிச்சந்திரன், புகர் மாவட்டத் தலைவர் ஏ ராஜேஸ் ஆகியோர் தலைமை வகித்தனர். தற்போது 75 சதவீதத்துக்கு மேல் ஊனமுடையோருக்கு மாற்றுத்திறனாளிகள் நலத்துறை மூலம் ரூ.2,000 வழங்கப்படுகிறது. அதற்குக் கீழ் ஊனமுடையோருக்கு வருவாய்த் துறை மூலம் ரூ.1,500 வழங்கப்படுகிறது. இது இந்தியாவின் பல மாநிலங்களைவிட மிகக் குறைவு என்று அவர்கள் கூறினர். மாதாந்திர உதவித் தொகையை குறைந்தபட்சம் ரூ.6,000 ஆக உயர்த்த வேண்டும் என்பது அவர்களின் கோரிக்கை. திருச்சி மாவட்டத்தின் பல பகுதிகளிலிருந்து 100-க்கும் மேற்பட்ட மாற்றுத்திறனாளிகள் இதில் கலந்துகொண்டனர். கோரிக்கைகள் ஏற்கப்படும் வரை போராட்டம் தொடரும் என்று அவர்கள் தெரிவித்தனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "♿ திருச்சியில் மாற்றுத்திறனாளிகள் உதவித் தொகை உயர்வு கோரி தொடர் போராட்டம்\n\n📰 முழு விவரம்:\nமாதாந்திர உதவித் தொகையை உயர்த்தி வழங்கக் கோரி, திருச்சியில் மாற்றுத்திறனாளிகள் தொடர் காத்திருப்புப் போராட்டத்தை செவ்வாய்க்கிழமை தொடங்கினர்.\nதமிழ்நாடு அனைத்துவகை மாற்றுத்திறனாளிகள் மற்றும் பாதுகாப்போர் உரிமைகளுக்கான சங்கத்தின் திருச்சி மாநகர், புறநகர் கிளை சார்பில், மாவட்ட ஆட்சியரகம் அருகே இந்தப் போராட்டம் நடைபெற்றது.\nமாநகர் மாவட்டத் தலைவர் எம். ரவிச்சந்திரன், புகர் மாவட்டத் தலைவர் ஏ. ராஜேஸ் ஆகியோர் தலைமை வகித்தனர்.\n75 சதவீதத்துக்கு மேல் ஊனமுடையோருக்கு நலத்துறை மூலம் ரூ.2,000, அதற்குக் கீழ் ஊனமுடையோருக்கு வருவாய்த் துறை மூலம் ரூ.1,500 வழங்கப்படுகிறது.\nஇது இந்தியாவின் பல மாநிலங்களைவிட மிகக் குறைவு என்றும், மாதாந்திர உதவித் தொகையை குறைந்தபட்சம் ரூ.6,000 ஆக உயர்த்த வேண்டும் என்றும் அவர்கள் கோரினர்.\nதிருச்சி மாவட்டத்தின் பல பகுதிகளிலிருந்து 100-க்கும் மேற்பட்ட மாற்றுத்திறனாளிகள் கலந்துகொண்டனர். கோரிக்கைகள் ஏற்கப்படும் வரை தொடர் போராட்டம் நடைபெறும் என்றும் தெரிவித்தனர்.\n\nDifferently abled protest in Trichy for higher monthly aid | Trichy news\n📍 மாவட்ட ஆட்சியரகம் அருகே, திருச்சி | 1 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி",
+   "prompts": "A continuous sit‑in protest is being held by differently abled persons near the District Collectorate in Trichy. The protest takes place on the paved forecourt of the collectorate, a low‑rise government building with a stone façade and a flagpole, just outside its main entrance. From behind, a line of more than one hundred participants—men and women in shirts, sarees, and trousers, many seated on wheelchairs, crutches, or the ground—remain motionless, while two senior leaders stand slightly ahead, gesturing calmly. A few cardboard placards with bold graphics are visible on the ground, but no readable text. The scene is in broad daylight on a Tuesday, clear sky, bright sunlight. The camera is positioned at eye level, using a 35 mm lens, framing the crowd and the collectorate entrance. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close‑up shows a large cardboard protest placard tied to the collectorate’s front railing. The placard features a stylised hand raising a rupee symbol, surrounded by simple red and white graphics that convey a demand for higher monthly aid. The background includes the smooth concrete of the government building’s steps and a glimpse of the collectorate’s stone pillars, but the text is out of focus. The placard is positioned at the edge of the protest area, near where the participants sit. The lighting is bright daylight, casting soft shadows on the cardboard. The shot is taken slightly above eye level with a 35 mm lens, focusing tightly on the graphic while keeping the building’s texture recognizable. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/01/மாற்றுத்திறனாளிகள்காத்திருப்புப்-போராட்டம்",
+   "published": "2026-12-01T18:33:00.000Z",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 0 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796151752/trichy360/qhmv85h2xry09fzllbxi.jpg",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796151755/trichy360/bjofq6fquapyprtpi0md.jpg"
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796158984/trichy360/b2vxlxkr3tgejl0hwe8a.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796158988/trichy360/gw9w8ozwfwgihkpy5ebi.jpg"
    ]
   }
  ]
