@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-01T03:42:03+00:00",
+ "updated": "2026-12-01T03:46:52+00:00",
  "day": "2026-12-01",
- "ready": 4,
+ "ready": 6,
  "pages": {
   "trichy": {
    "label": "திருச்சி 360",
@@ -75,10 +75,15 @@
     "keys": true
    },
    "written_today": {
-    "written": 1,
+    "written": 4,
     "posted": 0,
-    "waiting": 1,
-    "not_posting": []
+    "waiting": 3,
+    "not_posting": [
+     {
+      "id": "RN-251",
+      "why": "held: fact-check problems - not grounded: only 43% of the words come from the article (e.g. முதல்வர், தருவது, குறித்து, செய்தி, வெளியாகியுள்ளது)"
+     }
+    ]
    }
   }
  }
