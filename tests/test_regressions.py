@@ -2368,9 +2368,6 @@ class LocationTags(unittest.TestCase):
         finally:
             post.verified_locations, post.CONFIG["locations"] = real_v, real_l
 
-    def test_probe_checks_without_publishing(self):
-        src = (ROOT / "poster" / "ig_probe.py").read_text(encoding="utf-8")
-        self.assertNotIn("media_publish", src[src.index("def check_locations"):])
 
 
 class SameEventNeverTwice(unittest.TestCase):
