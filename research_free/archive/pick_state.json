@@ -97,7 +97,8 @@
    "category": "பொது",
    "score": 3.0,
    "power_cut": false,
-   "listed_at": "2026-12-02T00:28:26.343822+05:30"
+   "listed_at": "2026-12-02T00:28:26.343822+05:30",
+   "picked_at": "2026-12-02T02:31:42.464163+05:30"
   },
   "Ca637e88": {
    "id": "Ca637e88",
@@ -648,8 +649,16 @@
    ],
    "sent": false,
    "deadline": "2026-12-02T03:29:00.031651+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 1 of 2 by insights",
+    "ids": [
+     "C3df9d1a"
+    ],
+    "at": "2026-12-02T02:31:42.464153+05:30"
+   },
+   "written": [
+    "C3df9d1a"
+   ]
   }
  },
  "retry": {
