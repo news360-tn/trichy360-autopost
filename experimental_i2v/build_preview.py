@@ -36,9 +36,9 @@ def poster(story,scene,imgpath,fp,out,i,total):
  im=Image.new('RGB',(W,H),'white'); photo=cover(Image.open(imgpath).convert('RGB'),(W,1120)); im.paste(photo,(0,230)); d=ImageDraw.Draw(im)
  grad(d,(0,0,W,230),(125,0,0),(220,12,0)); d.rectangle((0,0,W,14),fill=(255,220,0)); d.rectangle((0,214,W,230),fill=(255,220,0))
  d.rounded_rectangle((25,38,810,178),radius=34,fill=(125,0,0),outline=(255,220,0),width=6)
- for j,line in enumerate(wrap(d,'📍 '+story['location'],ft(fp,47),720)[:2]): d.text((55,55+j*58),line,font=ft(fp,47),fill='white',stroke_width=1,stroke_fill='black')
+ for j,line in enumerate(wrap(d,'இடம்: '+story['location'],ft(fp,47),720)[:2]): d.text((55,55+j*58),line,font=ft(fp,47),fill='white',stroke_width=1,stroke_fill='black')
  logo=Image.open(LOGO).convert('RGBA'); logo.thumbnail((205,205),Image.Resampling.LANCZOS); im.paste(logo,(W-logo.width-20,8),logo); d=ImageDraw.Draw(im)
- d.rounded_rectangle((28,250,365,315),radius=24,fill=(0,0,0),outline='white',width=2); d.text((48,265),'📷 பிரதிநிதித்துவக் காட்சி',font=ft(fp,26),fill='white')
+ d.rounded_rectangle((28,250,365,315),radius=24,fill=(0,0,0),outline='white',width=2); d.text((48,265),'கோப்புப் படம் | பிரதிநிதித்துவக் காட்சி',font=ft(fp,26),fill='white')
  d.rounded_rectangle((45,1110,1035,1228),radius=55,fill=(255,218,0),outline='white',width=7); centered(d,scene.get('strap',story.get('category','முக்கியச் செய்தி')),ft(fp,48),1135,900,(15,10,0))
  grad(d,(0,1240,W,1765),(190,0,0),(95,0,0)); centered(d,scene.get('headline',story['headline']),ft(fp,58),1260,930,'white',2)
  bullets=scene.get('bullets',[])
@@ -48,7 +48,7 @@ def poster(story,scene,imgpath,fp,out,i,total):
    for line in wrap(d,'➤ '+b,ft(fp,34),900)[:2]: d.text((72,y),line,font=ft(fp,34),fill=(20,10,10)); y+=48
    y+=7
  grad(d,(0,1770,W,H),(125,0,0),(55,0,0)); d.rectangle((0,1770,W,1782),fill=(255,220,0))
- d.text((35,1800),'◎  f  ▶',font=ft(fp,36),fill='white'); d.text((215,1808),HANDLE,font=ft(fp,32),fill='white')
+ d.text((35,1800),'INSTAGRAM  |  FACEBOOK  |  YOUTUBE',font=ft(fp,36),fill='white'); d.text((215,1808),HANDLE,font=ft(fp,32),fill='white')
  d.rounded_rectangle((900,1795,1045,1865),radius=32,outline=(255,220,0),width=4); d.text((925,1808),f'{i}/{total}',font=ft(fp,32),fill='white')
  d.text((38,1880),DISC,font=ft(fp,24),fill=(255,225,150)); d.text((38,1910),'ஆதாரம்: '+story['source_name'][:48],font=ft(fp,22),fill='white')
  im.save(out,quality=95)
