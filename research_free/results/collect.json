@@ -3,118 +3,184 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.thanthitv.com/amp/story/news/politics/may-you-be-well-cm-hands-something-over-elderly-woman-plants-a-kiss",
-  "manual link added: https://www.thanthitv.com/amp/story/news/tamilnadu/cm-vijay-takes-a-look-at-himself-interesting-moments-from-the-moment-he-stepped-in",
+  "manual link added: https://www.dinakaran.com/news/banner-news/medical-insurance-scheme-for-elderly-tamilisai-soundararajan-chief-minister-vijay/amp",
+  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/differently-abled-demand-hike-in-monthly-stipend/4391205",
   "candidate filter: collected=2",
   "to write: 2 Trichy district candidates (max 2 stories)",
   "round: top 2 of 2 candidates",
   "candidates waiting: 2 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.thanthitv.com/amp/story/news/tamilnadu/cm-vijay-",
-  "try (N) manual=True: https://www.thanthitv.com/amp/story/news/politics/may-you-be",
-  "NOT filed (N) CM Vijay Trichy தன்னை தானே பார்த்த CM விஜய் - காலட: duplicate after write",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})",
+  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/differently-a",
+  "try (N) manual=True: https://www.dinakaran.com/news/banner-news/medical-insurance",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
   "posting job started at once",
-  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 1}, time left 77 min",
-  "filed: 1 Trichy district stories (target 2), reels only",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
+  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 78 min",
+  "filed: 2 Trichy district stories (target 2), reels only",
   "queue: 0 news waiting to be written",
   "All News sheet: {\"ok\":true,\"added\":2,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
-  "ok gemini/gemini-3-flash-preview (9s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3-flash-preview (9s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
-  "ok gemini/gemini-3-flash-preview (12s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
-  "ok groq/openai/gpt-oss-120b (1s)",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok anthropic/claude-haiku-5-5",
+  "ok gemini/gemini-3-flash-preview (21s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok groq/openai/gpt-oss-120b (5s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.6-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "dead for this round: groq/openai/gpt-oss-120b",
-  "ok groq/openai/gpt-oss-120b (3s)",
-  "ok groq/qwen/qwen3.8-27b (3s)",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "switching away from groq/openai/gpt-oss-120b for 10 min",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok groq/openai/gpt-oss-120b (6s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok groq/qwen/qwen3.8-27b (2s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok groq/qwen/qwen3.8-27b (6s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "switching away from groq/qwen/qwen3.8-27b for 10 min",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
+  "ok groq/qwen/qwen3.8-27b (2s)"
  ],
  "stories": [
   {
-   "tamil_headline": "திருச்சியில் முதல்வர் விஜய்: முதியவர் பரிசு, அன்பு முத்தம்",
-   "english_headline": "CM Vijay in Trichy: elderly woman gives gift and a loving kiss",
+   "tamil_headline": "கலெக்டர் அலுவலகம் முன் மாற்றுத்திறனாளிகள் முற்றுகை",
+   "english_headline": "Differently-abled persons besiege Trichy Collectorate demanding higher monthly aid",
    "category": "Government & Services",
-   "location": "Trichy, Trichy district",
-   "importance": "Low",
-   "scope": "district",
+   "location": "Trichy Collectorate, Trichy district",
+   "importance": "Medium",
+   "scope": "",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "முதல்வர் வருகை",
+    "cat": "அரசு சேவை",
     "loc": "திருச்சி",
-    "hl1": "திருச்சியில் முதல்வர் விஜய்",
-    "hl2": "முதியவர் அன்பு முத்தம்",
+    "hl1": "திருச்சியில் மாற்றுத்திறனாளிகள் முற்றுகை",
+    "hl2": "மாதம் ரூ.6,000 கோரிக்கை",
     "slides": [
      {
       "title": "என்ன நடந்தது?",
       "lines": [
-       "திருச்சியில் முதல்வர் விஜய் வருகை தந்தார்",
-       "முதியவர் ஒருவர் முதல்வருக்குப் பரிசு வழங்கினார்",
-       "முதியவர் அன்பு முத்தம் கொடுத்தார்"
+       "நூற்றுக்கும் மேற்பட்ட மாற்றுத்திறனாளிகள்",
+       "திருச்சி கலெக்டர் அலுவலகம் முன் <b>டிச. 1</b> காலை",
+       "முதல்வர் வருகையின் போது நடந்த போராட்டம்"
       ]
      },
      {
-      "title": "அன்பின் தருணம்",
+      "title": "கோரிக்கை என்ன?",
       "lines": [
-       "\"நீங்க நல்லா இருக்கணும்\" என முதியவர் வாழ்த்தினார்",
-       "முதல்வர் பரிசைப் பெற்றுக்கொண்டார்",
-       "நிகழ்வு மக்களின் கவனத்தை ஈர்த்தது"
+       "மாதாந்திர உதவித் தொகையை <b>6,000 ரூபாயாக</b> உயர்த்த வேண்டும்",
+       "சங்கத்தின் சார்பில் இந்தக் கோரிக்கை வலியுறுத்தப்பட்டது",
+       "போலீசார் சங்க நிர்வாகிகளுடன் பேச்சுவார்த்தை நடத்தினர்"
+      ]
+     },
+     {
+      "title": "அடுத்து என்ன?",
+      "lines": [
+       "கோரிக்கை நிறைவேறும் வரை காத்திருப்புப் போராட்டம்",
+       "சங்கம் அறிவித்ததால் அப்பகுதியில் பரபரப்பு",
+       "போராட்ட நிலவரம் தொடர்ந்து கவனிக்கப்படும்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சியில் முதல்வர் விஜய் வருகை தந்தபோது ஒரு முதியவர் அன்பு முத்தம் கொடுத்தார். முதியவர் ஒருவர் முதல்வரின் கையில் பரிசு வழங்கினார். \"நீங்க நல்லா இருக்கணும்\" என்று அந்த மூதாட்டி வாழ்த்தினார். முதல்வர் அந்தப் பரிசைப் பெற்றுக்கொண்டார். இந்த அன்பான தருணம் அங்கிருந்தவர்களின் கவனத்தை ஈர்த்தது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🙏 திருச்சியில் முதல்வர் விஜய்க்கு முதியவரின் அன்பு முத்தம்\n\n📰 முழு விவரம்:\nதிருச்சியில் முதல்வர் விஜய் வருகை தந்தபோது, ஒரு முதியவர் அவருக்குப் பரிசு வழங்கினார்.\nஅந்த முதியவர் \"நீங்க நல்லா இருக்கணும்\" என்று வாழ்த்தி, அன்பு முத்தம் கொடுத்தார்.\nமுதல்வர் அந்தப் பரிசைப் பெற்றுக்கொண்டார்.\n\nCM Vijay Trichy visit, elderly woman gifts and kisses CM | Trichy news\n📍 திருச்சி, திருச்சி மாவட்டம்\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #திருச்சி #TrichyNews #திருச்சி",
-   "prompts": "A Tamil Nadu Chief Minister's visit in Trichy city: an elderly woman in a cotton saree stands in front of a government function stage in Trichy, where a man in a white shirt and veshti receives a gift wrapped in paper from her hands while a crowd of onlookers in shirts and sarees watches from behind a barricade. Tamil Nadu police in khaki stand alert at the edge of the frame, and a few officials sit on a low dais decorated with plain banners without any readable text. The venue looks like a hall or open ground typical of Trichy city, with concrete pillars and a row of potted plants, and the crowd is seen from behind or far away. The scene is daylight with soft sunlight, shot at eye level on a 35 mm lens wide enough to show the stage, the gathered people and the security cordon. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail of the gift being handed over: a neatly wrapped parcel held between an elderly woman's wrinkled hands and the sleeve of a white-shirted man, both seen from the side, with a garland of flowers and a folded shawl resting on a wooden table nearby. The background is softly blurred, showing the edge of a government stage and a few khaki-clad police shoulders at a distance. Warm daylight falls on the paper and fabric textures, and the shot is taken at slightly high eye level with a 35 mm lens focused on the gift and the hands, leaving the faces out of frame to keep the image free of any recognisable person. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.thanthitv.com/amp/story/news/politics/may-you-be-well-cm-hands-something-over-elderly-woman-plants-a-kiss",
-   "published": "",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: slides must have 3 or 4 items; reel_script has 40 words; need 60-160 (the key facts once each, in at most 90 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 11 attempt(s), 2 validator problem(s)",
+   "reel_script": "திருச்சியில் மாதாந்திர உதவித் தொகையை 6,000 ரூபாயாக உயர்த்தக் கோரி மாற்றுத்திறனாளிகள் முற்றுகைப் போராட்டம் நடத்தினர். இன்று டிசம்பர் 1ஆம் தேதி காலை திருச்சி கலெக்டர் அலுவலகம் முன்பு நூற்றுக்கும் மேற்பட்ட மாற்றுத்திறனாளிகள் கூடினர். அனைத்து வகை மாற்றுத்திறனாளிகள் மற்றும் பாதுகாப்போர் உரிமைகளுக்கான சங்கம் சார்பில் இந்தப் போராட்டம் நடைபெற்றது. முதல்வர் விஜய் நேற்று திருச்சி அரசு மருத்துவமனை விழாவில் பங்கேற்பதற்காக திருச்சி வந்திருந்தார். அந்த நேரத்தில் இந்தப் போராட்டம் நடைபெற்றது. போராட்டத்தில் ஈடுபட்டவர்களுடன் போலீசார் பேச்சுவார்த்தை நடத்தினர். கோரிக்கை நிறைவேறும் வரை காத்திருப்புப் போராட்டத்தில் ஈடுபடப் போவதாக சங்கம் அறிவித்தது. இதனால் அப்பகுதியில் பரபரப்பு ஏற்பட்டது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 திருச்சியில் மாதாந்திர உதவித் தொகை உயர்வு கோரி மாற்றுத்திறனாளிகள் முற்றுகை\n\n📰 முழு விவரம்:\nதிருச்சி கலெக்டர் அலுவலகம் முன் இன்று (டிச. 1) காலை நூற்றுக்கும் மேற்பட்ட மாற்றுத்திறனாளிகள் முற்றுகைப் போராட்டம் நடத்தினர். அனைத்து வகை மாற்றுத்திறனாளிகள் மற்றும் பாதுகாப்போர் உரிமைகளுக்கான சங்கம் சார்பில் மாதாந்திர உதவித் தொகையை 6,000 ரூபாயாக உயர்த்தி வழங்க வேண்டும் என வலியுறுத்தப்பட்டது.\nதமிழக முதல்வர் விஜய் நேற்று திருச்சி அரசு மருத்துவமனை விழாவில் பங்கேற்பதற்காக வந்திருந்த நிலையில் இந்தப் போராட்டம் நடைபெற்றது. போராட்டக்காரர்களுடன் போலீசார் பேச்சுவார்த்தை நடத்தினர்.\nகோரிக்கை நிறைவேறும் வரை காத்திருப்புப் போராட்டத்தில் ஈடுபடப் போவதாக சங்கம் அறிவித்ததால் பரபரப்பு ஏற்பட்டது.\n\n📍 இடம்: திருச்சி கலெக்டர் அலுவலகம் முன்\n🗓️ நாள்: டிசம்பர் 1\n🕘 நேரம்: காலை\n👮 நடவடிக்கை: போலீசார் சங்க நிர்வாகிகளுடன் பேச்சுவார்த்தை\n\nTrichy differently-abled protest at Collectorate | Trichy news\n📍 திருச்சி, திருச்சி மாவட்டம் | 1 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Trichy360",
+   "prompts": "A large group of over 100 differently-abled persons sits in a dense cluster on the paved ground directly in front of the Trichy Collectorate building, conducting a sit-in protest. The location is the main entrance plaza of the government office in Trichy city, featuring a large concrete structure with columns. The crowd consists of men and women in casual daily wear, many using wheelchairs, crutches, or walking sticks, all facing the building entrance. Several police officers in khaki uniforms stand at a respectful distance, engaging in discussion with a few association executives who are standing near the front. No vehicles are visible in the immediate protest zone. The scene is set in bright daylight with clear visibility. The camera is positioned at eye level, 35 mm lens, capturing the wide expanse of the crowd and the imposing government architecture behind them. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up view of a row of empty and occupied wheelchairs and crutches lined up on the concrete pavement in front of the Collectorate. The focus is on the metallic frames of the wheelchairs and the wooden handles of crutches, which are the primary tools for the protesters. In the slightly blurred background, the lower legs of standing police officers in khaki trousers and shoes are visible, along with the base of the government building's pillars. The ground is dry and dusty. The lighting is natural daylight, casting sharp shadows from the equipment. The camera is slightly high, looking down at the objects, 35 mm lens, emphasizing the scale of the gathering through the number of mobility aids present. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamalar.com/news/tamil-nadu-news/differently-abled-demand-hike-in-monthly-stipend/4391205",
+   "published": "2026-12-01T18:37:02+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796130181/trichy360/zf9ybyaccphtiw3wtugf.jpg",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796130184/trichy360/lonrkx9nqeimlym0f8o1.jpg"
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796137173/trichy360/mlc8cfdv1bckkmmcnn1n.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796137176/trichy360/czqhcnndfcfap7rgvvqx.jpg"
+   ]
+  },
+  {
+   "tamil_headline": "முதியோர் மருத்துவக் காப்பீடு புதிய திட்டமல்ல: தமிழிசை விளக்கம்",
+   "english_headline": "Senior citizens' health insurance is not a new scheme, says Tamilisai Soundararajan, citing government order",
+   "category": "Government & Services",
+   "location": "Trichy, Tamil Nadu (scheme launched by Chief Minister Vijay in Trichy); Chennai (statement issued)",
+   "importance": "Medium",
+   "scope": "district",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "அரசுத் திட்டம்",
+    "loc": "திருச்சி",
+    "hl1": "முதியோர் காப்பீடு புதிய திட்டமல்ல",
+    "hl2": "ஆயுஷ்மான்",
+    "slides": [
+     {
+      "title": "என்ன சொன்னார்?",
+      "lines": [
+       "திருச்சியில் முதல்வர் விஜய் தொடங்கிய திட்டம்",
+       "ஆயுஷ்மான் பாரத் திட்டத்தின் ஒருங்கிணைப்பு என்கிறார் தமிழிசை",
+       "புதிய திட்டம் அல்ல என்று கூறியுள்ளார்"
+      ]
+     },
+     {
+      "title": "அரசாணை என்ன",
+      "lines": [
+       "அரசாணை எண் <b>G.O. Ms. No. 426</b>, <b>16 நவம்பர் 2026</b>",
+       "70 வயதுக்கு மேற்பட்டோருக்கு ஆயுஷ்மான் பாரத் பலன்கள்",
+       "மத்திய அரசு ஒப்புதல் அளித்துள்ளது என்று"
+      ]
+     },
+     {
+      "title": "காலவரிசை",
+      "lines": [
+       "<b>11 செப்டம்பர் 2024</b> அன்று மத்திய அமைச்சரவை ஒப்புதல்",
+       "வருமான வரம்பின்றி 70 வயதுக்கு மேற்பட்டோருக்கு காப்பீடு",
+       "சுமார் <b>6 கோடி</b> மூத்த குடிமக்கள் பயன்பெறுவர் என எதிர்பார்ப்பு"
+      ]
+     },
+     {
+      "title": "தமிழிசையின்",
+      "lines": [
+       "மத்திய அரசின் பங்களிப்பு மறைக்கப்படக் கூடாது",
+       "பிரதமர் மோடிக்கு உரிய அங்கீகாரம் வழங்க வேண்டும்",
+       "தமிழ்நாடு அரசு நேரடியாக பதில் தரவில்லை"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "முதியோர் மருத்துவக் காப்பீட்டுத் திட்டம் புதியது அல்ல என்று தமிழிசை சௌந்தரராஜன் கூறியுள்ளார். திருச்சியில் முதல்வர் விஜய் தொடங்கி வைத்த மூத்த குடிமக்களுக்கான மருத்துவக் காப்பீட்டுத் திட்டம், மத்திய அரசின் ஆயுஷ்மான் பாரத் திட்டத்தின் ஒருங்கிணைப்பே என அவர் தெரிவித்துள்ளார். 70 வயதுக்கு மேற்பட்ட அனைவருக்கும் வருமான வரம்பின்றி மருத்துவக் காப்பீடு வழங்கும் திட்டத்துக்கு 11 செப்டம்பர் 2024 அன்றே மத்திய அமைச்சரவை ஒப்புதல் அளித்தது. தமிழ்நாடு சுகாதாரத் துறை 16 நவம்பர் 2026 அன்று வெளியிட்ட அரசாணை எண் 426, ஆயுஷ்மான் பாரத் பிரதம மந்திரி ஜன் ஆரோக்ய யோஜனா பலன்களை 70 வயதுக்கு மேற்பட்டோருக்கு விரிவுபடுத்த இந்திய அரசு ஒப்புதல் அளித்துள்ளது என்று குறிப்பிடுகிறது. இந்தத் திட்டம், ஏற்கெனவே உள்ள முதலமைச்சரின் விரிவான மருத்துவக் காப்பீட்டுத் திட்டம், பிரதம மந்திரி ஜன் ஆரோக்ய யோஜனா ஆகியவற்றை ஒருங்கிணைத்து செயல்படுத்தப்படும் என அரசாணை விளக்குகிறது. மாநில அரசு திட்டத்துக்குப் பெயர் சூட்டுவதிலோ விளம்பரம் செய்வதிலோ தவறில்லை, ஆனால் மத்திய அரசின் பங்களிப்பு மறைக்கப்படக் கூடாது என்பது தமிழிசையின் கருத்து. சுமார் 6 கோடி மூத்த குடிமக்கள் பயன்பெறுவார்கள் என எதிர்பார்க்கப்படுவதாகவும் அவர் குறிப்பிட்டுள்ளார். பிரதமர் நரேந்திர மோடிக்கு உரிய அங்கீகாரம் வழங்க வேண்டும் என்றும் அவர் வலியுறுத்தியுள்ளார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🏥 முதியோர் மருத்துவக் காப்பீடு புதிய திட்டமல்ல: தமிழிசை விளக்கம்\n\n📰 முழு விவரம்:\nதிருச்சியில் முதல்வர் விஜய் தொடங்கி வைத்த மூத்த குடிமக்களுக்கான மருத்துவக் காப்பீட்டுத் திட்டம், மத்திய அரசின் ஆயுஷ்மான் பாரத் திட்டத்தின் ஒருங்கிணைப்பே தவிர புதிய திட்டம் அல்ல என பாஜக மூத்த தலைவர் தமிழிசை சௌந்தரராஜன் கூறியுள்ளார்.\n70 வயதுக்கு மேற்பட்ட அனைவருக்கும் வருமான வரம்பின்றி மருத்துவக் காப்பீடு வழங்கும் திட்டத்துக்கு 11 செப்டம்பர் 2024 அன்றே மத்திய அமைச்சரவை ஒப்புதல் அளித்தது.\nதமிழ்நாடு சுகாதாரத் துறை 16 நவம்பர் 2026 அன்று வெளியிட்ட அரசாணை எண் G.O. Ms. No. 426, 70 வயதுக்கு மேற்பட்ட மூத்த குடிமக்களுக்கு ஆயுஷ்மான் பாரத் – பிரதம மந்திரி ஜன் ஆரோக்ய யோஜனா பலன்களை விரிவுபடுத்த இந்திய அரசு ஒப்புதல் அளித்துள்ளது என்று குறிப்பிடுகிறது.\nமுதலமைச்சரின் மூத்த குடிமக்கள் மருத்துவக் காப்பீட்டுத் திட்டம், ஏற்கெனவே உள்ள முதலமைச்சரின் விரிவான மருத்துவக் காப்பீட்டுத் திட்டம் மற்றும் பிரதம மந்திரி ஜன் ஆரோக்ய யோஜனா ஆகியவற்றை ஒருங்கிணைத்து கலப்பின முறையில் செயல்படுத்தப்படும் என அரசாணை விளக்குகிறது.\nஏற்கெனவே பயன்பெறுவோருக்கு உறுதிப்படுத்தப்பட்ட சிகிச்சை முறையிலும் (Assurance Mode), புதியவர்களுக்கு காப்பீட்டு முறையிலும் (Insurance Mode) இத்திட்டம் செயல்படுத்தப்படும்.\nஇந்த விரிவாக்கத்தால் நாடு முழுவதும் சுமார் 4.5 கோடி குடும்பங்களைச் சேர்ந்த 6 கோடி மூத்த குடிமக்கள் பயன்பெறுவார்கள் என எதிர்பார்க்கப்பட்டதாக தமிழிசை குறிப்பிட்டுள்ளார்.\nமாநில அரசு திட்டத்துக்குப் பெயர் சூட்டுவதிலோ விளம்பரப்படுத்துவதிலோ தவறில்லை; ஆனால் மத்திய அரசின் பங்களிப்பை மறைக்கக் கூடாது என்று அவர் வலியுறுத்தியுள்ளார். பிரதமர் நரேந்திர மோடிக்கு உரிய அங்கீகாரம் வழங்க வேண்டும் என்றும் கூறியுள்ளார்.\n\nSenior citizens health insurance not new, says Tamilisai | Trichy news\n📍 திருச்சி, தமிழ்நாடு | 1 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #அரசுத்திட்டம்",
+   "prompts": "A wide shot of a generic government office exterior in Trichy city, featuring a concrete building with a flagpole flying the Indian national flag. The scene is static and empty of specific event details. In the foreground, a paved road with a few parked two-wheelers is visible. The lighting is bright daylight, suggesting midday. The camera is positioned at eye level, 35 mm lens, capturing the facade of the building to represent the administrative context of the government order mentioned in the text. No people are present to avoid inventing specific individuals not described in the article. The atmosphere is calm and bureaucratic, reflecting the nature of the news which is about a policy document rather than a physical incident. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail shot of a generic official document lying on a wooden table. The document is a white sheet of paper with blurred, illegible text lines, representing the Government Order (G.O. Ms. No. 426) cited in the article. A fountain pen rests on the corner of the paper. The background is softly blurred, showing the interior of an office with a window letting in natural light. The camera is slightly high, looking down at the document. This scene focuses on the object of the news—the government order—without showing any readable text, names, or logos, adhering to the constraint of not displaying readable text or specific identities. The lighting is soft and even, highlighting the texture of the paper. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinakaran.com/news/banner-news/medical-insurance-scheme-for-elderly-tamilisai-soundararajan-chief-minister-vijay/amp",
+   "published": "2026-12-01T16:55:52+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script has numbers without their meaning (426); write what each number is: '15 வயது', '30 பாட்டில்கள்', 'அக்டோபர் 26ஆம் தேதி'; hl1 (the first headline on screen) must name the place 'திருச்சி', e.g. 'திருச்சி: ...' or 'திருச்சி-இல் ...' - viewers share news of their own area",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 2 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796137225/trichy360/kdollhgspfqwki7h8fei.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796137229/trichy360/wu2le84l8s0vsoyu65b6.jpg"
    ]
   }
  ]
