@@ -87,6 +87,14 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-01 | `dc34d10` | stories shared / Instagram pause |
+| 2026-12-01 | `08a5cfe` | Facebook: no fixed 24 h wait after a Meta block - Meta's own time, else re-check in 15 min; a blocked news waits and posts when Facebook allows again |
+| 2026-12-01 | `f8b8ab7` | stories shared / Instagram pause |
+| 2026-12-01 | `908da66` | stories shared / Instagram pause |
+| 2026-12-01 | `101ea84` | stories shared / Instagram pause |
+| 2026-12-01 | `ca110ea` | stories shared / Instagram pause |
+| 2026-12-01 | `ffbea7b` | stories shared / Instagram pause |
+| 2026-12-01 | `4c66034` | stories shared / Instagram pause |
 | 2026-12-01 | `b81a827` | Pause YouTube auto-upload (Google Cloud YouTube project restricted); Instagram and Facebook unchanged |
 | 2026-12-01 | `ce3472a` | stories shared / Instagram pause |
 | 2026-12-01 | `f0c7199` | stories shared / Instagram pause |
@@ -109,12 +117,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-01 | `4efae56` | stories shared / Instagram pause |
 | 2026-12-01 | `cf945bf` | stories shared / Instagram pause |
 | 2026-12-01 | `22cee96` | pick: written and posted |
-| 2026-12-01 | `c1a77b9` | pick: picked news saved |
-| 2026-12-01 | `0bddca5` | stories shared / Instagram pause |
-| 2026-12-01 | `9b3a93d` | pick: picked news saved |
-| 2026-12-01 | `73fd14b` | pick: list sent |
-| 2026-12-01 | `3492e16` | stories shared / Instagram pause |
-| 2026-12-01 | `d83e5a6` | stories shared / Instagram pause |
-| 2026-12-01 | `66ff96a` | stories shared / Instagram pause |
-| 2026-12-01 | `6dd4d1f` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
