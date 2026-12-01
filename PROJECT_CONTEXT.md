@@ -87,6 +87,9 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-01 | `d2a9dbf` | Remove experimental Reel preview implementation |
+| 2026-12-01 | `2c61c45` | Remove experimental Reel preview implementation |
+| 2026-12-01 | `1a2b666` | Remove experimental Reel preview implementation |
 | 2026-12-01 | `8ba2076` | Remove experimental Reel preview implementation |
 | 2026-12-01 | `5dfd830` | Remove experimental Reel preview implementation |
 | 2026-12-01 | `51f1a51` | Remove experimental Reel preview implementation |
@@ -114,7 +117,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-01 | `429fa77` | facebook RN-256 |
 | 2026-12-01 | `b8fc42d` | posted RN-256 |
 | 2026-12-01 | `5f97a14` | stories shared / Instagram pause |
-| 2026-12-01 | `febd818` | pick: picked news saved |
-| 2026-12-01 | `ae885f8` | pick: picked news saved |
-| 2026-12-01 | `a081673` | pick: list sent |
 <!-- recent-changes:end -->
