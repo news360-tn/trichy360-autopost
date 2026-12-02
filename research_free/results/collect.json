@@ -3,115 +3,283 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://tamil.oneindia.com/news/trichirappalli/why-tn-deputy-speaker-m-ravisankar-skipped-cm-vijays-trichy-event-amid-assault-case-850235.html",
-  "candidate filter: collected=1",
-  "to write: 1 Trichy district candidates (max 1 stories)",
-  "round: top 1 of 1 candidates",
-  "candidates waiting: 1 Trichy; time left 79 min",
-  "try (N) manual=True: https://tamil.oneindia.com/news/trichirappalli/why-tn-deputy",
-  "real photo from the source (Oneindia Tamil) for 'CM Vijay's Trichy roadshow: Deputy Speak'",
-  "auto images: 1 of 1 stories ({})",
+  "manual link added: https://tamil.abplive.com/news/tamil-nadu/ramanathapuram-news-mother-and-her-baby-died-after-giving-birth-at-home-near-paramakudi-281001/amp",
+  "manual link added: https://tamil.indianexpress.com/tamilnadu/trichy-mayor-councillors-civic-works-protest-corporation-meeting-12859829",
+  "manual link added: https://tamil.abplive.com/news/trichy/trichy-news-mother-requested-cm-vijay-to-provide-her-daughter-with-a-job-and-same-day-nurse-appointment-order-281021",
+  "candidate filter: collected=3",
+  "to write: 3 Trichy district candidates (max 3 stories)",
+  "round: top 3 of 3 candidates",
+  "candidates waiting: 3 Trichy; time left 79 min",
+  "try (N) manual=True: https://tamil.abplive.com/news/trichy/trichy-news-mother-req",
+  "try (N) manual=True: https://tamil.indianexpress.com/tamilnadu/trichy-mayor-counc",
+  "try (N) manual=True: https://tamil.abplive.com/news/tamil-nadu/ramanathapuram-new",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
   "posting job started at once",
-  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 72 min",
-  "filed: 1 Trichy district stories (target 1), reels only",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 6})",
+  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 3}, time left 72 min",
+  "filed: 3 Trichy district stories (target 3), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":1,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":3,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3.6-flash (48s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
   "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
   "poor answer - skipped for 30 min: gemini/gemini-3.6-flash",
-  "fail gemini/gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "poor answer - skipped for 30 min: gemini/gemini-3.5-flash",
-  "ok gemini/gemini-3-flash-preview (24s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "poor answer - skipped for 30 min: gemini/gemini-3.6-flash",
+  "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "poor answer - skipped for 30 min: gemini/gemini-3.6-flash",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
   "ok gemini/gemini-3-flash-preview (12s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok gemini/gemini-3-flash-preview (19s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok groq/openai/gpt-oss-120b (6s)",
+  "ok gemini/gemini-3-flash-preview (19s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "ok groq/openai/gpt-oss-120b (2s)",
+  "fail gemini/gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "poor answer - skipped for 30 min: gemini/gemini-3.5-flash",
+  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
+  "ok gemini/gemini-3-flash-preview (12s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "dead for this round: groq/openai/gpt-oss-120b",
-  "ok groq/qwen/qwen3.8-27b (1s)",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok groq/openai/gpt-oss-120b (7s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok groq/qwen/qwen3.8-27b (3s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "ok anthropic/claude-haiku-5-5",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "switching away from groq/qwen/qwen3.8-27b for 10 min",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
  ],
  "stories": [
   {
-   "tamil_headline": "திருச்சியில் முதல்வர் விஜய் ரோடு ஷோ: துணை சபாநாயகர் ரவிசங்கர் புறக்கணிப்பு",
-   "english_headline": "CM Vijay's Trichy roadshow: Deputy Speaker Ravi Sankar excluded following assault controversy",
-   "category": "Government & Services",
-   "location": "Trichy city, Trichy district",
+   "tamil_headline": "பரமக்குடி அருகே வீட்டுப் பிரசவத்தில் தாய், சேய் உயிரிழப்பு",
+   "english_headline": "Mother and newborn die after home delivery near Paramakudi; police probe",
+   "category": "Crime & Safety",
+   "location": "Paramakudi area, Ramanathapuram district",
    "importance": "High",
-   "scope": "district",
+   "scope": "local",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "அரசியல் பரபரப்பு",
-    "loc": "திருச்சி",
-    "hl1": "திருச்சியில் முதல்வர் விஜய் ரோடு ஷோ",
-    "hl2": "துணை சபாநாயகர் புறக்கணிப்பு",
+    "cat": "சோகம்",
+    "loc": "பரமக்குடி",
+    "hl1": "பரமக்குடி அருகே வீட்டுப் பிரசவம்",
+    "hl2": "தாய், சேய் உயிரிழப்பு",
     "slides": [
      {
-      "title": "முதல்வர் வருகை",
+      "title": "என்ன நடந்தது?",
       "lines": [
-       "திருச்சியில் முதல்வர் விஜய் நேற்று வருகை",
-       "<b>8 கிலோமீட்டர்</b> தூரம் பிரம்மாண்ட ரோடு ஷோ",
-       "பல்வேறு நலத்திட்டங்களைத் தொடங்கி வைத்தார்"
+       "வீட்டில் பிரசவம் பார்க்கப்பட்டதால் தாய், சேய் உயிரிழப்பு",
+       "பவித்ரா என்ற பெண்ணும் பெண் குழந்தையும் உயிரிழந்தனர்",
+       "காவல்துறையினர் விசாரணை நடத்துகின்றனர்"
       ]
      },
      {
-      "title": "யார் புறக்கணிப்பு?",
+      "title": "எப்படி நடந்தது?",
       "lines": [
-       "துணை சபாநாயகர் ரவிசங்கர் பங்கேற்கவில்லை",
-       "துறையூர் சட்டமன்ற உறுப்பினர் புறக்கணிப்பு",
-       "கட்சித் தலைமை உத்தரவிட்டதாகத் தகவல்"
+       "நேற்று மதியம் உறவினர்கள் வீடு திரும்பியபோது பிரசவம் நடந்தது",
+       "பாத்ரூமில் அதிக ரத்தப்போக்கு ஏற்பட்டது",
+       "108 மூலம் பரமக்குடி அரசு மருத்துவமனைக்குக் கொண்டு சென்றனர்"
       ]
      },
      {
-      "title": "என்ன காரணம்?",
+      "title": "மருத்துவர்கள்",
       "lines": [
-       "துறையூரைச் சேர்ந்த நபர் தாக்கப்பட்டதாகப் புகார்",
-       "நவம்பர் <b>8</b>-ல் நடந்ததாகக் கூறப்படும் சம்பவம்",
-       "சென்னை உயர் நீதிமன்றத்தில் வழக்கு நிலுவை"
+       "மருத்துவமனைக்கு வந்தபோதே இருவரும்",
+       "இருவரின் உடலிலும் ரத்தக் காயங்கள் இருந்ததாகத் தெரிவித்தனர்",
+       "வீட்டில் அறுவை சிகிச்சை முயற்சி நடந்ததா என போலீசார்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சியில் முதல்வர் விஜய் ரோடு ஷோவில் துணை சபாநாயகர் ரவிசங்கர் புறக்கணிப்பு. திருச்சி விமான நிலையம் முதல் அரசு மருத்துவமனை வரை 8 கிலோமீட்டர் தூரத்திற்கு முதல்வர் விஜய் நேற்று பிரம்மாண்ட ரோடு ஷோ நடத்தினார். இந்த விழாவில் 70 வயதுக்கு மேற்பட்ட முதியவர்களுக்கான மருத்துவக் காப்பீட்டுத் திட்டத்தை முதல்வர் தொடங்கி வைத்தார். மேலும் பிறந்த குழந்தைகளுக்குத் தாய்மாமன் தங்க மோதிரம் வழங்கும் திட்டத்தையும் முதல்வர் தொடங்கி வைத்தார். இந்த நிகழ்ச்சிகளில் மாவட்டத்தின் மற்ற சட்டமன்ற உறுப்பினர்கள் பங்கேற்ற நிலையில், துறையூர் சட்டமன்ற உறுப்பினர் ரவிசங்கர் எங்குமே காணப்படவில்லை. கடந்த நவம்பர் 8ஆம் தேதி துறையூரைச் சேர்ந்த நபர் ஒருவரைத் தாக்கியதாகத் துணை சபாநாயகர் ரவிசங்கர் மீது புகார் எழுந்தது. இது தொடர்பான வீடியோ சமூக வலைதளங்களில் வெளியாகிப் பரபரப்பை ஏற்படுத்தியது. பாதிக்கப்பட்ட நபர் மிரட்டப்பட்டுச் சமாதான வீடியோ எடுக்கப்பட்டதாகத் தற்போது சென்னை உயர் நீதிமன்றத்தில் வழக்குத் தொடரப்பட்டுள்ளது. இந்த வழக்கால் அரசுக்குத் தர்மசங்கடம் ஏற்படுவதைத் தவிர்க்கவே ரவிசங்கரை ஒதுங்கி இருக்குமாறு தமிழக வெற்றிக் கழகத் தலைமை அறிவுறுத்தியது. எதிர்க்கட்சிகளின் விமர்சனத்தைத் தவிர்க்கவே கட்சி மேலிடம் இந்த முடிவை எடுத்துள்ளதாக அரசியல் வட்டாரங்கள் தெரிவிக்கின்றன. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 திருச்சியில் முதல்வர் விஜய் ரோடு ஷோ: துணை சபாநாயகர் ரவிசங்கர் புறக்கணிப்பு\n\n📰 முழு விவரம்:\nதிருச்சி மாவட்டத்தில் முதலமைச்சர் விஜய் நேற்று பல்வேறு அரசு நலத்திட்டங்களைத் தொடங்கி வைத்தார். திருச்சி விமான நிலையத்தில் இருந்து அரசு மருத்துவமனை வரை சுமார் 8 கிலோமீட்டர் தூரத்திற்குப் பிரம்மாண்ட ரோடு ஷோ நடைபெற்றது. இதில் 70 வயதுக்கு மேற்பட்ட முதியவர்களுக்கான மருத்துவக் காப்பீட்டுத் திட்டம் மற்றும் குழந்தைகளுக்குத் தங்க மோதிரம் வழங்கும் திட்டங்கள் தொடங்கப்பட்டன. \n\nஆனால், துறையூர் சட்டமன்ற உறுப்பினர் மற்றும் துணை சபாநாயகருமான ரவிசங்கர் இந்த நிகழ்வுகளில் எங்குமே காணப்படவில்லை. கடந்த நவம்பர் 8-ஆம் தேதி, குடிநீர் தட்டுப்பாடு குறித்து முறையிட வந்த நபர் ஒருவரைத் தாக்கியதாக ரவிசங்கர் மீது புகார் உள்ளது. பாதிக்கப்பட்ட நபர் மிரட்டப்பட்டுச் சமாதான வீடியோ எடுக்கப்பட்டதாகக் கூறி சென்னை உயர் நீதிமன்றத்தில் வழக்குத் தொடரப்பட்டுள்ளது. இந்த வழக்கால் அரசுக்குத் தர்மசங்கடம் ஏற்படுவதைத் தவிர்க்கவே, ரவிசங்கரை விழாக்களில் பங்கேற்க வேண்டாம் எனத் தமிழக வெற்றிக் கழகத் தலைமை அறிவுறுத்தியதாகத் தகவல்கள் வெளியாகியுள்ளன.\n\n📍 இடம்: திருச்சி மாநகரம்\n🗓️ நாள்: 1 டிசம்பர் 2026\nℹ️ மக்கள் கவனத்திற்கு: முதியோர் காப்பீடு மற்றும் தங்க மோதிரம் வழங்கும் திட்டங்கள் தொடங்கப்பட்டுள்ளன.\n\nCM Vijay Trichy roadshow | Deputy Speaker Ravi Sankar controversy\n📍 Trichy city, Trichy | 02 December 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Thuraiyur #Vijay #திருச்சி",
-   "prompts": "A motorcade of official cars moves slowly along the wide, paved road connecting Trichy Airport to the Government Hospital. The Chief Minister stands in the open-top vehicle, waving to the crowd lining the 8-kilometer stretch. Local MLAs in white shirts and veshtis stand beside him, smiling and greeting the public. The road is lined with barriers and police officers in khaki uniforms directing traffic. The atmosphere is festive with flags and banners visible in the background, though no readable text is shown. The scene captures the scale of the government roadshow with the CM at the center, surrounded by supporters and officials, highlighting the public nature of the event where the Deputy Speaker is notably absent from the visible group of leaders. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up view of a table set up at the launch site, displaying small gold rings arranged neatly on a white cloth, representing the newborn scheme being launched. Behind the table, the blurred figures of officials in formal attire stand, with one person’s hand reaching out to gesture towards the rings. The background shows the edge of the motorcade and the busy road with two-wheelers and autorickshaws waiting. The focus remains on the gold rings as the key object of the scheme, with the bright daylight illuminating the metallic shine of the jewelry, emphasizing the specific government service being inaugurated during the roadshow. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://tamil.oneindia.com/news/trichirappalli/why-tn-deputy-speaker-m-ravisankar-skipped-cm-vijays-trichy-event-amid-assault-case-850235.html",
-   "published": "2026-12-02T14:22:12+05:30",
-   "verification": "DRAFT (gemini/gemini-3-flash-preview) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): மண்ணச்சநல்லூர் ('இது தொடர்பான வீடியோவும் சமூக வலைதளங்களில் வெளியாகி வைரலானது.'); 6 ('ஆனால், அடுத்த சில மணி நேரங்களிலேயே மீண்டும் வீடியோ வெளியிட்ட')",
-   "note": "free-model draft gemini/gemini-3-flash-preview, 2 attempt(s), 1 validator problem(s)",
+   "reel_script": "பரமக்குடி அருகே வீட்டில் பிரசவம் பார்க்கப்பட்டதால் தாயும், பெண் குழந்தையும் உயிரிழந்தனர். முதுகுளத்தூர் அருகே உள்ள திருவரங்கம் கிராமத்தைச் சேர்ந்த சுரேஷ்குமாரின் மனைவி பவித்ரா நிறைமாத கர்ப்பிணியாக இருந்தார். சுரேஷ்குமார் வெளிநாட்டில் வேலை பார்த்து வருகிறார். உறவினர்கள் அனைவரும் அறந்தாங்கியில் உள்ள உறவினர் வீட்டு விசேஷத்திற்குச் சென்று நேற்று மதியம் திரும்பி வந்தனர். அப்போது பாத்ரூமில் பவித்ராவுக்குப் பிரசவம் ஏற்பட்டு பெண் குழந்தை பிறந்தது. அதிக அளவில் ரத்தம் வெளியேறியது. பவித்ரா மற்றும் குழந்தை மயக்க நிலையில் இருப்பதாக நினைத்து, உடனடியாக 108 வாகனம் மூலம் பரமக்குடி அரசு மருத்துவமனைக்குக் கொண்டு சென்றனர். ஆனால், மருத்துவமனையில் இருவரும் உயிரிழந்ததாக மருத்துவர்கள் தெரிவித்தனர். உயிரிழந்த இருவரின் உடலிலும் ரத்தக் காயங்கள் இருந்ததாக மருத்துவர்கள் தரப்பில் தெரிவிக்கப்பட்டுள்ளது. வீட்டில் அறுவை சிகிச்சை மூலம் பிரசவம் பார்க்க முயற்சித்தார்களா என்பது உள்ளிட்ட பல கோணங்களில் போலீசார் விசாரித்து வருகின்றனர். சில நாட்களுக்கு முன்பு தென்காசியிலும் வீட்டுப் பிரசவத்தால் குழந்தை உயிரிழந்தது. வீட்டில் பிரசவம் பார்க்கக் கூடாது என அரசு அறிவுறுத்தி வந்தாலும், இத்தகைய சம்பவங்கள் தொடர்வது கவலை அளிக்கிறது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 பரமக்குடி அருகே வீட்டுப் பிரசவத்தில் தாய், சேய் உயிரிழப்பு\n\n📰 முழு விவரம்:\nபரமக்குடி அருகே வீட்டில் பிரசவம் பார்க்கப்பட்டதால் தாயும் சேயும் உயிரிழந்ததாகத் தகவல் வெளியாகியுள்ளது. முதுகுளத்தூர் அருகே உள்ள திருவரங்கம் கிராமத்தைச் சேர்ந்த சுரேஷ்குமாரின் மனைவி பவித்ரா நிறைமாத கர்ப்பிணியாக இருந்தார். வெளிநாட்டில் வேலை பார்க்கும் சுரேஷ்குமார் இல்லாத நிலையில், உறவினர்கள் அறந்தாங்கியில் ஒரு விசேஷத்திற்குச் சென்று நேற்று மதியம் திரும்பி வந்தனர். அப்போது பாத்ரூமில் பிரசவம் ஏற்பட்டு பெண் குழந்தை பிறந்தது; அதிக அளவில் ரத்தம் வெளியேறியது.\n🚑 மயக்க நிலையில் இருப்பதாக நினைத்து 108 வாகனம் மூலம் பரமக்குடி அரசு மருத்துவமனைக்குக் கொண்டு சென்றனர். அங்கு இருவரும் உயிரிழந்ததாக மருத்துவர்கள் தெரிவித்தனர்.\n🩸 உயிரிழந்த இருவரின் உடலிலும் ரத்தக் காயங்கள் இருந்ததாக மருத்துவர்கள் தரப்பில் தெரிவிக்கப்பட்டுள்ளது.\n👮 வீட்டில் அறுவை சிகிச்சை மூலம் பிரசவம் பார்க்க முயன்றார்களா என்பது உள்ளிட்ட பல கோணங்களில் போலீசார் விசாரித்து வருகின்றனர்.\n⚠️ வீட்டில் பிரசவம் பார்ப்பது தாய், சேய் இருவருக்கும் உயிருக்கு ஆபத்தாக முடியலாம். மருத்துவமனை வசதியுடன் பிரசவம் பார்க்குமாறு மருத்துவர்கள் அறிவுறுத்துகின்றனர்.\n\nParamakudi home delivery mother and newborn die | Trichy news\n📍 பரமக்குடி, ராமநாதபுரம் மாவட்டம் | 2 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Paramakudi #TrichyNews #திருச்சி",
+   "prompts": "A Tamil Nadu 108 ambulance stands with its rear doors open outside the entrance of a government hospital in Paramakudi, while two medical staff in white uniforms lift a stretcher covered with a white sheet, and a few relatives and a police constable in khaki stand at a distance near the gate. The setting is the hospital compound in a small Ramanathapuram district town, with a low government hospital building, a few two-wheelers parked along the road and a row of neem trees. Behind the ambulance a group of onlookers in shirts, sarees and salwar are seen from behind, quiet and standing still. It is early afternoon under bright daylight with a soft haze. Camera at eye level, 35 mm lens, wide enough to show the whole entrance and the people, the sheet and the ambulance kept sober and respectful, no faces visible. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close view of the floor of a modest village house bathroom in the Paramakudi area: a plain concrete floor with a bucket and a plastic mug beside a wall tap, and a folded white cloth lying on the wet tiles where the blood has been partly wiped away. A pair of women's slippers sits near the doorway, and a small Tamil Nadu police constable's khaki boot steps into the frame at the edge while an officer notes details on a clipboard. The light is afternoon daylight coming through a narrow ventilator window. Camera slightly high, close-up, 35 mm, shallow focus on the cloth and the floor, no readable text, no injuries or bodies visible. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://tamil.abplive.com/news/tamil-nadu/ramanathapuram-news-mother-and-her-baby-died-after-giving-birth-at-home-near-paramakudi-281001/amp",
+   "published": "2026-12-02T12:09:39+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: fact-check: Reel script and caption state that relatives returned 'yesterday noon' (நேற்று மதியம்), but the article says they returned 'yesterday noon' (நேற்று மதியம்) - wait, checking article: 'நேற்று மதியம் வந்த நிலையில்' (in the situation of coming yesterday noon). The draft says 'நேற்று மதியம் திரும்பி வந்தனர்' (returned yesterday noon). This matches. Let's look closer. Article: 'உறவினர்கள் அனைவரும் அறந்தாங்கியில் உள்ள உறவினர் வீட்டு விசேஷத்திற்கு சென்று திரும்பி நேற்று மதியம் வந்த நிலையில்'. Draft: 'உறவினர்கள் அனைவரும் அறந்தாங்கியில் உள்ள உறவினர் வீட்டு விசேஷத்திற்குச் சென்று நேற்று மதியம் திரும்பி வந்தனர்.' This is consistent. \nLet's check the 'blood injuries' claim. Article: 'உயிரிழந்த பவித்ரா மற்றும் பிறந்த பெண் குழந்தையின் உடலில் ரத்த காயங்கள் இருப்பதாக மருத்துவர்கள் தரப்பில் தெரிவிக்கப்பட்டுள்ளது.' Draft: 'உயிரிழந்த இருவரின் உடலிலும் ரத்தக் காயங்கள் இருந்ததாக மருத்துவர்கள் தரப்பில் தெரிவிக்கப்பட்டுள்ளது.' Consistent.\nLet's check the Tenkasi incident. Article: 'சில தினங்களுக்கு முன்பு தென்காசியில் வீட்டில் பிரசவம் பார்க்கப்பட்டதால் குழந்தை உயிரிழந்தது.' Draft: 'சில நாட்களுக்கு முன்பு தென்காசியிலும் வீட்டுப் பிரசவத்தால் குழந்தை உயிரிழந்தது.' Consistent.\nLet's check the location of the village. Article: 'முதுகுளத்தூர் அருகே உள்ள திருவரங்கம் கிராமம்'. Draft: 'முதுகுளத்தூர் அருகே உள்ள திருவரங்கம் கிராமம்'. Consistent.\nLet's check the hospital. Article: 'பரமக்குடி அரசு மருத்துவமனை'. Draft: 'பரமக்குடி அரசு மருத்துவமனை'. Consistent.\nLet's check the ambulance. Article: '108 வாகனம்'. Draft: '108 வாகனம்'. Consistent.\nLet's check the husband's name. Article: 'சுரேஷ்குமார்'. Draft: 'சுரேஷ்குமார்'. Consistent.\nLet's check the wife's name. Article: 'பவித்ரா'. Draft: 'பவித்ரா'. Consistent.\nLet's check the gender of the child. Article: 'பெண் குழந்தை'. Draft: 'பெண் குழந்தை'. Consistent.\nLet's check the cause of death in the headline. Headline: 'தாய், சேய் உயிரிழப்பு'. Article: 'தாய் சேய் உயிரிழந்ததாக'. Consistent.\nIs there any missing important fact? The article mentions 'ராமநாதபுரம் மாவட்டம்' (Ramanathapuram District). The draft mentions 'முதுகுளத்தூர்' which is in Ramanathapuram, but doesn't explicitly name the district in the reel script, though it's implied by the town. The caption also doesn't explicitly name the district. Is this a problem? Usually, specific town names are sufficient if they are unique or well-known in context. However, the prompt asks for 'an important fact... that is missing'. The district is a key identifier. But often local news reels focus on the town. Let's look for other errors.\nWait, look at the Slide 3 title 'மருத்துவர்கள்' (Doctors) and the lines. Line 1: 'மருத்துவமனைக்கு வந்தபோதே இருவரும்' (When they arrived at the hospital, both...). This sentence is incomplete/fragmented. It lacks a verb or predicate to complete the thought (e.g., 'died' or 'were found dead'). It just says 'When they arrived at the hospital, both...'. This is an ungrammatical or incomplete sentence in Tamil.\nAlso, Slide 3 Line 3: 'வீட்டில் அறுவை சிகிச்சை முயற்சி நடந்ததா என போலீசார்' (Whether surgical attempt happened at home, police...). This is also an incomplete sentence fragment. It lacks the main verb 'investigating' (விசாரித்து வருகின்றனர்) which is present in the reel script but cut off in the slide line.\nSo, the slides contain incomplete sentences.\n\nLet's re-read the prompt instructions: 'a sentence that is ungrammatical or has no clear meaning in Tamil'.\nSlide 3, Line 1: 'மருத்துவமனைக்கு வந்தபோதே இருவரும்' -> Incomplete.\nSlide 3, Line 3: 'வீட்டில் அறுவை சிகிச்சை முயற்சி நடந்ததா என போலீசார்' -> Incomplete.\n\nAre there any other issues?\nThe caption says 'மருத்துவமனை வசதியுடன் பிரசவம் பார்க்குமாறு மருத்துவர்கள் அறிவுறுத்துகின்றனர்' (Doctors advise to deliver with hospital facilities). The article says 'அரசு சார்பில் அறிவுறுத்தல்கள்' (Government side guidelines) and lists dangers. It doesn't explicitly quote doctors giving this specific advice in the narrative part, but it is a general medical fact implied by the list of dangers. However, the article attributes the warnings to the 'government side' (அரசு சார்பில்). The caption attributes it to 'doctors' (மருத்துவர்கள்). This is a slight attribution shift, but often acceptable in summary. However, the article explicitly says 'அரசு சார்பில் அறிவுறுத்தல்கள்'. The draft caption says 'மருத்துவர்கள் அறிவுறுத்துகின்றனர்'. This might be considered a minor inaccuracy in attribution, but the main issue is the incomplete sentences in the slides.\n\nLet's check the reel script again. 'சில நாட்களுக்கு முன்பு' vs Article 'சில தினங்களுக்கு முன்பு'. Same meaning.\n\nThe primary problems are the incomplete sentences in the slides_spec.\n\nProblem 1: Slide 3, Line 1 is an incomplete sentence fragment ('மருத்துவமனைக்கு வந்தபோதே இருவரும்').\nProblem 2: Slide 3, Line 3 is an incomplete sentence fragment ('வீட்டில் அறுவை சிகிச்சை முயற்சி நடந்ததா என போலீசார்').\n\nAre there any other problems?\nThe caption footer is ignored.\nThe closing sentence is ignored.\n\nLet's verify the 'blood injuries' again. Article: 'ரத்த காயங்கள்' (blood injuries/wounds). Draft: 'ரத்தக் காயங்கள்'. Correct.\n\nOne more check: The article says 'பரமக்குடி அருகே' (near Paramakudi). The village is 'திருவரங்கம்' near 'முதுகுளத்தூர்'. Is 'முதுகுளத்தூர்' near 'பரமக்குடி'? Yes, they are in the same district and relatively close. The headline says 'பரமக்குடி அருகே' which matches the article's headline style. The body specifies the village. This is consistent.\n\nSo the main issues are the broken sentences in the slides.",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261202/31907f8533f750f5.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261202/282a261495e764b3.jpg"
-   ],
-   "real_photo": "Oneindia Tamil"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261202/c2ee01548aaa9542.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261202/41b0464eebc5409b.jpg"
+   ]
+  },
+  {
+   "tamil_headline": "திருச்சி மாநகராட்சி கூட்டத்தில் கவுன்சிலர்கள் ஆதங்கம்: 8 மாதமாக மக்கள் பணி இல்லை",
+   "english_headline": "Trichy Corporation meeting: councillors say no public works for 8 months, ask to dissolve the corporation if work cannot be done",
+   "category": "Government & Services",
+   "location": "Trichy Corporation, Trichy district",
+   "importance": "Medium",
+   "scope": "",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "மாநகராட்சி",
+    "loc": "திருச்சி மாநகராட்சி",
+    "hl1": "திருச்சி மாமன்றத்தில் பணிகள் ஆதங்கம்",
+    "hl2": "8 மாதமாக பணி இல்லை",
+    "slides": [
+     {
+      "title": "என்ன நடந்தது?",
+      "lines": [
+       "திருச்சி மாநகராட்சி மாமன்ற சாதாரண கூட்டம் இன்று நடைபெற்றது",
+       "கடந்த <b>8 மாதமாக</b> வார்டுகளில் பணிகள் நடைபெறவில்லை என",
+       "மேயர் மு.அன்பழகன் தலைமையில் கூட்டம் நடந்தது"
+      ]
+     },
+     {
+      "title": "கவுன்சிலர்கள்",
+      "lines": [
+       "63-வது வார்டு உறுப்பினர் பொற்கொடி கருப்பு பேட்ஜ் அணிந்து",
+       "லீலா வேலு: பணி செய்ய முடியாவிட்டால் மாநகராட்சியை கலைத்து",
+       "பல தி.மு.க கவுன்சிலர்களும் தங்கள் வார்டில் பணி இல்லை என்றனர்"
+      ]
+     },
+     {
+      "title": "மேயர் பதில்",
+      "lines": [
+       "மேயர் அன்பழகன்: கடந்த 8 மாதமாக பணிகள் நடைபெறவில்லை",
+       "நிதி ஒதுக்கீட்டுக்கு ஆணையர் அரசிடம் எடுத்துக் கூற வேண்டும்",
+       "மு.க.ஸ்டாலினுக்கு நன்றி தெரிவிக்கும் தீர்மானம்"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "திருச்சி மாநகராட்சியில் 8 மாதமாக வார்டுகளில் பணிகள் நடைபெறவில்லை என கவுன்சிலர்கள் ஆதங்கம் தெரிவித்தனர். மாநகராட்சி மாமன்ற சாதாரண கூட்டம் மேயர் மு அன்பழகன் தலைமையில் இன்று நடைபெற்றது. கூட்டத்தில் 63-வது வார்டு மாமன்ற உறுப்பினர் பொற்கொடி, தனது வார்டின் அடிப்படை வசதிக்கு நிதி ஒதுக்கவில்லை என்று கூறி, கருப்பு பேட்ஜ் அணிந்து எதிர்ப்பு தெரிவித்தார். லீலா வேலு பேசுகையில், கடந்த 8 மாதமாக எந்தப் பணியும் நடைபெறவில்லை என்றும், பணி செய்ய முடியாவிட்டால் மாநகராட்சியை கலைத்து விடுங்கள் என்றும் கூறினார். மேயர் அன்பழகன், மக்கள் பணி செய்ய முடியவில்லை என்றால் மாநகராட்சியை கலைத்து விடுங்கள் என்று பேசினார். திட்டங்கள் மக்களுக்கு முழுமையாகச் சென்றடைய ஆணையர் அரசிடம் எடுத்துக் கூற வேண்டும் என்றும் கேட்டுக்கொண்டார். பல தி மு க கவுன்சிலர்களும் தங்கள் வார்டுகளிலும் பணி நடைபெறவில்லை என்று பேசினர். பின்னர் மு க ஸ்டாலினுக்கு நன்றி தெரிவித்து தீர்மானம் நிறைவேற்றப்பட்டது. அதற்கு கம்யூனிஸ்ட் கவுன்சிலர் சுரேஷ் எதிர்ப்பு தெரிவித்தார், இதனால் கூட்டத்தில் சிறிது நேரம் பரபரப்பு ஏற்பட்டது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🏛️ திருச்சி மாநகராட்சியில் 8 மாதமாக பணி இல்லை: கவுன்சிலர்கள் ஆதங்கம்\n\n📰 முழு விவரம்:\nதிருச்சி மாநகராட்சி மாமன்ற சாதாரண கூட்டம் மேயர் மு.அன்பழகன் தலைமையில் இன்று நடைபெற்றது. கடந்த 8 மாதமாக வார்டுகளில் பணிகள் நடைபெறவில்லை என்று கவுன்சிலர்கள் ஆதங்கம் தெரிவித்தனர்.\n63-வது வார்டு உறுப்பினர் பொற்கொடி, தனது வார்டின் அடிப்படை வசதிக்கு நிதி ஒதுக்கவில்லை என்று கூறி கருப்பு பேட்ஜ் அணிந்து எதிர்ப்பு தெரிவித்தார்.\nலீலா வேலு, பணி செய்ய முடியாவிட்டால் மாநகராட்சியை கலைத்து விடுங்கள் என்று கூறினார்.\nமேயர் அன்பழகன், மக்கள் பணிகளுக்கு ஆணையர் அரசிடம் எடுத்துக் கூறி நடவடிக்கை எடுக்க வேண்டும் என்று பேசினார்.\nபல தி.மு.க கவுன்சிலர்களும் தங்கள் வார்டுகளில் பணி நடைபெறவில்லை என்று கூறினர். பின்னர் மு.க.ஸ்டாலினுக்கு நன்றி தெரிவிக்கும் தீர்மானம் நிறைவேற்றப்பட்டது. கம்யூனிஸ்ட் கவுன்சிலர் சுரேஷ் எதிர்ப்பு தெரிவித்ததால் கூட்டத்தில் சிறிது நேரம் பரபரப்பு ஏற்பட்டது.\n\nTrichy Corporation council meeting, no work for 8 months | Trichy news\n📍 திருச்சி மாநகராட்சி, திருச்சி மாவட்டம் | 02 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #மாநகராட்சி",
+   "prompts": "A wide view inside the Tiruchirappalli Corporation council hall during a regular meeting, with the mayor seated at a raised central table and corporation officials and councillors seated at long wooden desks facing him. Several councillors, some in shirts and sarees, are standing and gesturing toward the middle of the hall, showing the heated argument over the eight months without public works. Among the seated councillors, one woman wears a small black badge pinned to her shirt as a protest. Corporation staff in plain shirts sit at the side with files and papers spread on the tables. Tamil Nadu style government hall with white walls, ceiling fans and tube lights, daylight coming in through tall windows. Seen from the back of the public gallery at eye level, shot as if with a 35 mm lens wide enough to show the whole room, with the people kept at a distance and slightly soft. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of the council desk in the Tiruchirappalli Corporation hall, showing a black protest badge pinned on the shirt of a seated councillor, her hands resting on a stack of meeting resolution papers and a microphone on the wooden table. In the blurred background, other councillors have their hands raised and a few are thumping the desk in support, showing the commotion. Indoor tube light and window daylight, 35 mm eye-level shot, shallow focus, no readable text on the papers. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://tamil.indianexpress.com/tamilnadu/trichy-mayor-councillors-civic-works-protest-corporation-meeting-12859829",
+   "published": "2026-12-02T15:48:01+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): 4 ('பெங்களூருவில் 4 புதிய வழித்தடங்களுக்கு திட்டம் கூட்டம் தொடங்')",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 1 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261202/7db617eaae1efda1.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261202/6ed0e8ed8aa62ad9.jpg"
+   ]
+  },
+  {
+   "tamil_headline": "திருச்சியில் தாயின் கோரிக்கை: மகளுக்கு உடனே செவிலியர் பணி; அமைச்சர் வீட்டில் ஆணை வழங்கினார்",
+   "english_headline": "Trichy: after a mother's request to CM Vijay, her daughter was given a temporary nursing job at Trichy government hospital the same day, with the order handed over at home",
+   "category": "Government & Services",
+   "location": "Trichy government hospital, Trichy district",
+   "importance": "Medium",
+   "scope": "local",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "அரசு வேலை",
+    "loc": "திருச்சி",
+    "hl1": "தாயின் கோரிக்கை: மகளுக்கு செவிலியர் பணி",
+    "hl2": "அதே நாளில் பணி ஆணை",
+    "slides": [
+     {
+      "title": "என்ன நடந்தது?",
+      "lines": [
+       "திருச்சியில் முதல்வர் விஜயிடம் ஒரு தாய் கோரிக்கை வைத்தார்",
+       "கணவரை இழந்த வளர்மதி, மகள் வேலை கேட்டார்",
+       "மகள் யோகலட்சுமி நர்சிங் படிப்பு முடித்து ஒன்றரை ஆண்டுகள்"
+      ]
+     },
+     {
+      "title": "பணி எங்கே?",
+      "lines": [
+       "திருச்சி அரசு மருத்துவமனையில் தற்காலிகச் செவிலியர் பணி",
+       "ஊதியம் <b>14000</b> ரூபாய்",
+       "அமைச்சர் ரமேஷ் அதே நாளில் வீட்டுக்கு நேரில் சென்று பணி"
+      ]
+     },
+     {
+      "title": "வேறு பணி நியமனம்",
+      "lines": [
+       "சென்னையில் மாற்றுத்திறனாளி இளைஞர் ஒருவருக்கு அரசு பணி",
+       "மறுநாளே அவருக்கான பணி நியமன ஆணை வழங்கப்பட்டது",
+       "முதியோர் காப்பீட்டுத் திட்டம் முதல்வரால் தொடங்கி"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "திருச்சியில் முதல்வர் விஜயிடம் கோரிக்கை வைத்த தாயின் மகளுக்கு அன்றே வேலை கிடைத்தது. கணவரை இழந்த வளர்மதி, தனது மகள் யோகலட்சுமிக்கு வேலை வேண்டும் என்று முதல்வரிடம் கேட்டார். மகள் நர்சிங் படிப்பு முடித்து ஒன்றரை ஆண்டுகள் ஆகின்றன. கனிவோடு கேட்ட முதல்வர் விஜய், உடனடியாக நடவடிக்கை எடுப்பதாக உறுதி அளித்தார். இதையடுத்து, திருச்சி அரசு மருத்துவமனையில் 14000 ரூபாய் ஊதியத்தில் தற்காலிகச் செவிலியர் பணி வழங்கப்பட்டது. அமைச்சர் ரமேஷ் அதே நாளில் அவர்களின் வீட்டுக்கே நேரில் சென்று பணி நியமன ஆணையை வழங்கினார். இதனால் குடும்பத்தினர் மகிழ்ச்சி அடைந்தனர். முதல்வர் விஜய் திருச்சியில் முதியோர் காப்பீட்டுத் திட்டத்தையும் தொடங்கி வைத்தார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🩺 திருச்சியில் தாயின் கோரிக்கை: மகளுக்கு அதே நாளில் செவிலியர் பணி ஆணை\n\n📰 முழு விவரம்:\nதிருச்சியில் நடந்த அரசு விழாவில் முதல்வர் விஜயிடம், கணவரை இழந்த ஸ்ரீரங்கம் தொகுதியைச் சேர்ந்த வளர்மதி தனது மகளுக்கு வேலை வழங்குமாறு கோரிக்கை வைத்தார். மகள் யோகலட்சுமி நர்சிங் படிப்பு முடித்து ஒன்றரை ஆண்டுகள் ஆகின்றன.\nஇதைக் கேட்ட முதல்வர் விஜய் உடனடியாக நடவடிக்கை எடுப்பதாக உறுதி அளித்தார்.\nஇதையடுத்து திருச்சி அரசு மருத்துவமனையில் 14000 ரூபாய் ஊதியத்தில் தற்காலிகச் செவிலியர் பணி வழங்கப்பட்டது.\nஅமைச்சர் ரமேஷ் அதே நாளில் குடும்பத்தினரின் வீட்டுக்கே சென்று பணி நியமன ஆணையை வழங்கினார்.\n🏥 இடம்: திருச்சி அரசு மருத்துவமனை\n💰 ஊதியம்: 14000 ரூபாய்\n🏛️ முதல்வர் விஜய் திருச்சியில் முதியோர் காப்பீட்டுத் திட்டத்தைத் தொடங்கி வைத்தார்.\n\nTrichy mother's request, daughter nursing job same day | Trichy news\n📍 திருச்சி மாவட்டம் | 2 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Srirangam #TrichyNews #திருச்சி",
+   "prompts": "A government minister in a light shirt and trousers stands at the doorway of a modest tiled-roof house in a Trichy residential lane, handing a folded appointment order to a young woman in a cotton saree, while an older woman in a faded saree stands beside her with folded hands. Behind them, a few family members and neighbours gather at the gate, some smiling. The house has a plain concrete wall, a small front verandah with a steel chair, and a bicycle parked nearby. The place is a quiet, ordinary street in Tiruchirappalli city with a few two-wheelers and a row of simple houses. It is daylight, soft and warm, with a clear sky. The people are seen from slightly behind and at a distance, with no readable text or signboards visible. Camera at eye level, 35 mm lens, wide enough to show the house, the doorway and the gathered family. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up of a formal government appointment order lying on a wooden table, with a pen placed beside it and a steel tumbler of water nearby. The paper shows only blurred, unreadable typed lines and a faint official seal in pale ink, with no legible words. Through an open window behind, the soft outline of a government hospital building in Trichy is visible, with a few people in white uniform walking far away. The light is natural daylight from the window, warm and even. The scene conveys a job being handed over at home. Camera slightly high, 35 mm lens, shallow depth of field keeping the document sharp and the background softly blurred. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://tamil.abplive.com/news/trichy/trichy-news-mother-requested-cm-vijay-to-provide-her-daughter-with-a-job-and-same-day-nurse-appointment-order-281021",
+   "published": "2026-12-02T15:34:41+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script has 79 words; need 80-160 (the key facts once each, in at most 90 seconds; every other detail goes in the caption's 📰 முழு விவரம் block); hl1 (the first headline on screen) must name the place 'திருச்சி', e.g. 'திருச்சி: ...' or 'திருச்சி-இல் ...' - viewers share news of their own area",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 2 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261202/e505618640e3840f.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261202/a6a6bd9c6fcfcfd1.jpg"
+   ]
   }
  ]
 }
