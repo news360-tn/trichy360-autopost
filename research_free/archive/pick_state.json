@@ -36,7 +36,8 @@
    "category": "மின்தடை",
    "score": 12.57,
    "power_cut": true,
-   "listed_at": "2026-12-03T04:26:55.857336+05:30"
+   "listed_at": "2026-12-03T04:26:55.857336+05:30",
+   "picked_at": "2026-12-03T04:29:15.590713+05:30"
   },
   "C306e26b": {
    "id": "C306e26b",
@@ -48,7 +49,8 @@
    "category": "குற்றம்",
    "score": 11.74,
    "power_cut": false,
-   "listed_at": "2026-12-03T04:26:55.857336+05:30"
+   "listed_at": "2026-12-03T04:26:55.857336+05:30",
+   "picked_at": "2026-12-03T04:29:15.590715+05:30"
   },
   "C71caffe": {
    "id": "C71caffe",
@@ -60,7 +62,8 @@
    "category": "குற்றம்",
    "score": 11.74,
    "power_cut": false,
-   "listed_at": "2026-12-03T04:26:55.857336+05:30"
+   "listed_at": "2026-12-03T04:26:55.857336+05:30",
+   "picked_at": "2026-12-03T04:29:15.590716+05:30"
   },
   "C1a242e3": {
    "id": "C1a242e3",
@@ -75,7 +78,8 @@
    "alts": [
     "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/02/%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%9A%E0%AF%8D%E0%AE%9A%E0%AE%BF-%E0%AE%90%E0%AE%AF%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%A9%E0%AF%8D-%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AE%BF%E0%AE%B2%E0%AF%8D-%E0%AE%AE%E0%AE%A3%E0%AF%8D%E0%AE%9F%E0%AE%B2-%E0%AE%AA%E0%AF%82%E0%AE%9C%E0%AF%88-%E0%AE%AE%E0%AE%95%E0%AE%BE-%E0%AE%85%E0%AE%A9%E0%AF%8D%E0%AE%A9%E0%AE%A4%E0%AE%BE%E0%AE%A9%E0%AE%AE%E0%AF%8D"
    ],
-   "listed_at": "2026-12-03T04:26:55.857336+05:30"
+   "listed_at": "2026-12-03T04:26:55.857336+05:30",
+   "picked_at": "2026-12-03T04:29:15.590717+05:30"
   },
   "C95eb6e9": {
    "id": "C95eb6e9",
@@ -573,8 +577,22 @@
    ],
    "sent": false,
    "deadline": "2026-12-03T05:26:55.857336+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 3 of 6 by insights + 1 power cut",
+    "ids": [
+     "C055a63c",
+     "C306e26b",
+     "C71caffe",
+     "C1a242e3"
+    ],
+    "at": "2026-12-03T04:29:15.590705+05:30"
+   },
+   "written": [
+    "C055a63c",
+    "C1a242e3",
+    "C306e26b",
+    "C71caffe"
+   ]
   }
  },
  "retry": {},
