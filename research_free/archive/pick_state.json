@@ -94,7 +94,8 @@
    "category": "விபத்து",
    "score": 10.87,
    "power_cut": false,
-   "listed_at": "2026-12-02T11:44:04.682773+05:30"
+   "listed_at": "2026-12-02T11:44:04.682773+05:30",
+   "picked_at": "2026-12-02T11:46:56.263144+05:30"
   },
   "Cd883bfa": {
    "id": "Cd883bfa",
@@ -107,7 +108,8 @@
    "score": 5.5,
    "power_cut": false,
    "late_listed": true,
-   "listed_at": "2026-12-02T11:44:04.682773+05:30"
+   "listed_at": "2026-12-02T11:44:04.682773+05:30",
+   "picked_at": "2026-12-02T11:46:56.263146+05:30"
   }
  },
  "rounds": {
@@ -641,8 +643,18 @@
    ],
    "sent": false,
    "deadline": "2026-12-02T12:44:04.682773+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 3 of 2 by insights",
+    "ids": [
+     "Ca87345d",
+     "Cd883bfa"
+    ],
+    "at": "2026-12-02T11:46:56.263135+05:30"
+   },
+   "written": [
+    "Ca87345d",
+    "Cd883bfa"
+   ]
   }
  },
  "retry": {
