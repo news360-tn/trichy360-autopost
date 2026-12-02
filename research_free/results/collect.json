@@ -3,115 +3,208 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/01/காலபைரவருக்கு-அஷ்டமி-பூஜை",
-  "candidate filter: collected=1",
-  "to write: 1 Trichy district candidates (max 1 stories)",
-  "round: top 1 of 1 candidates",
-  "candidates waiting: 1 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
+  "manual link added: https://www.dinakaran.com/district/trichy_021226_1",
+  "manual link added: https://www.dinakaran.com/district/trichy_021226_2",
+  "candidate filter: collected=2",
+  "to write: 2 Trichy district candidates (max 2 stories)",
+  "round: top 2 of 2 candidates",
+  "candidates waiting: 2 Trichy; time left 79 min",
+  "try (N) manual=True: https://www.dinakaran.com/district/trichy_021226_2",
+  "try (N) manual=True: https://www.dinakaran.com/district/trichy_021226_1",
   "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
   "posting job started at once",
-  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 76 min",
-  "filed: 1 Trichy district stories (target 1), reels only",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
+  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 78 min",
+  "filed: 2 Trichy district stories (target 2), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":1,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":2,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail gemini/gemini-3.6-flash: Expecting property name enclosed in double quotes: line 42 column 2 (char 1163)",
-  "poor answer - skipped for 30 min: gemini/gemini-3.6-flash",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.5-flash",
-  "ok gemini/gemini-3-flash-preview (9s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "ok anthropic/claude-haiku-5-5",
+  "ok gemini/gemini-3-flash-preview (8s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok groq/openai/gpt-oss-120b (4s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "ok groq/openai/gpt-oss-120b (5s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "switching away from groq/openai/gpt-oss-120b for 10 min",
-  "ok groq/qwen/qwen3.8-27b (0s)",
+  "dead for this round: groq/openai/gpt-oss-120b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "ok groq/qwen/qwen3.8-27b (2s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok groq/qwen/qwen3.8-27b (0s)",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok groq/qwen/qwen3.8-27b (0s)",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok groq/qwen/qwen3.8-27b (0s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "ok groq/qwen/qwen3.8-27b (3s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "switching away from groq/qwen/qwen3.8-27b for 10 min",
+  "ok groq/qwen/qwen3.8-27b (1s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok anthropic/claude-haiku-5-5"
  ],
  "stories": [
   {
-   "tamil_headline": "துவாக்குடி அருகே காலபைரவருக்கு அஷ்டமி பூஜை",
-   "english_headline": "Ashtami puja held for Kalabairavar at Thiruneedungalanathar temple near Thuvakudi",
+   "tamil_headline": "தா.பேட்டையில் பஞ்சமுக பைரவருக்கு தேய்பிறை அஷ்டமி வழிபாடு",
+   "english_headline": "Special worship for Panchamukha Bhairavar on Theipirai Ashtami at Kasi Viswanathar temple in Thaa.Pettai",
    "category": "Temples & Events",
-   "location": "Thiruneedungalam near Thuvakudi, Trichy district",
-   "importance": "Low",
+   "location": "Thaa.Pettai, Trichy district",
+   "importance": "Medium",
    "scope": "local",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "கோயில் நிகழ்வு",
-    "loc": "துவாக்குடி",
-    "hl1": "துவாக்குடி அருகே அஷ்டமி பூஜை",
-    "hl2": "காலபைரவருக்கு சிறப்பு",
+    "cat": "கோயில் வழிபாடு",
+    "loc": "தா.பேட்டை",
+    "hl1": "தா.பேட்டையில் சிறப்பு பைரவர் வழிபாடு",
+    "hl2": "தேய்பிறை அஷ்டமி வழிபாடு",
     "slides": [
      {
-      "title": "எப்போது?",
+      "title": "எங்கே, எப்போது?",
       "lines": [
-       "செவ்வாய்க்கிழமை அஷ்டமி பூஜை நடைபெற்றது",
-       "காலபைரவரின் அஷ்டமியை முன்னிட்டு நடந்தது",
-       "திருநெடுங்குளம் திருக்கோயிலில் நடைபெற்றது"
+       "தா.பேட்டை காசி விசாலாட்சி உடனமர் காசி விஸ்வநாதர் சிவாலயம்",
+       "தேய்பிறை அஷ்டமியை முன்னிட்டு நடைபெற்றது",
+       "அபிஷேகங்கள், ஹோமங்கள், வழிபாடுகள் நடைபெற்றன"
       ]
      },
      {
-      "title": "எங்கே?",
+      "title": "சிறப்பு பூஜைகள்",
       "lines": [
-       "துவாக்குடி அருகே திருநெடுங்குளம்",
-       "புகழ்பெற்ற திருநெடுங்குளம் திருக்கோயில்",
-       "காலபைரவருக்கு பூஜை செய்யப்பட்டது"
-      ]
-     },
-     {
-      "title": "என்ன நடந்தது?",
-      "lines": [
-       "மாலையில் விநாயகர் வழிபாடு, கலச பூஜை",
-       "11 வகை அபிஷேகங்கள் செய்யப்பட்டன",
-       "வண்ண மலர் அலங்காரத்துடன் தீபாராதனை"
+       "பால், சந்தனம், தயிர், தேன், இளநீர், பன்னீர் அபிஷேகம்",
+       "பஞ்சாமிர்தம், திருமஞ்சனம் உள்ளிட்ட அபிஷேகங்கள்",
+       "யாகவேள்வி பூஜைகள், தீபாராதனை நடைபெற்றன"
       ]
      },
      {
       "title": "பக்தர்கள்",
       "lines": [
-       "திரளான பக்தர்கள் கலந்துகொண்டனர்",
-       "சுவாமி தரிசனம் செய்தனர்"
+       "சிறப்பு மலர் அலங்காரத்தில் பஞ்சமுக பைரவர் அருள்பாலித்தார்",
+       "தா.பேட்டை, சுற்றுவட்டார பக்தர்கள் திரளாக பங்கேற்றனர்",
+       "திருமண தடை நீங்கவும், குழந்தை பாக்கியத்துக்கும் வழிபாடு"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "துவாக்குடி அருகே திருநெடுங்குளத்தில் காலபைரவரின் அஷ்டமி பூஜை சிறப்பாக நடைபெற்றது. இதனை முன்னிட்டு செவ்வாய்க்கிழமை பைரவரின் அஷ்டமி விழா நடந்தது. மேலும் புகழ்பெற்ற திருநெடுங்குளம் திருக்கோயிலில் விநாயகர் வழிபாடு மற்றும் கலச பூஜை மாலையில் நடைபெற்றன. இதனால் மூல மந்திர ஜெபமும், வேத ஆகம மந்திரங்களும் முழங்கின. இதையடுத்து திருமுறை பாராயணத்துடன் 11 வகை அபிஷேகங்கள் (மஞ்சள் பொடி, பால், தயிர், பழ வகை, இளநீர், சந்தனம், கலசாபிஷேகம்) செய்யப்பட்டது. வண்ண மலர் அலங்காரத்துடன் தீபாராதனை காண்பிக்கப்பட்டது. இந்நிலையில் திரளான பக்தர்கள் கலந்துகொண்டு சுவாமி தரிசனம் செய்தனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🙏 துவாக்குடி அருகே காலபைரவருக்கு அஷ்டமி பூஜை\n\n📰 முழு விவரம்:\nபைரவரின் அஷ்டமியை முன்னிட்டு துவாக்குடி அருகே திருநெடுங்குளம் திருக்கோயிலில் செவ்வாய்க்கிழமை அஷ்டமி பூஜை நடைபெற்றது. மாலையில் விநாயகர் வழிபாடு, கலச பூஜை, மூல மந்திர ஜெபம், வேத ஆகம மந்திரங்கள், திருமுறை பாராயணம் ஆகியவை நடந்தன. 11 வகை அபிஷேகங்கள் (மஞ்சள் பொடி, பால், தயிர், பழ வகை, இளநீர், சந்தனம், கலசாபிஷேகம்) செய்யப்பட்டு, வண்ண மலர் அலங்காரம் மற்றும் தீபாராதனை நிறைவு பெற்றது. திரளான பக்தர்கள் சுவாமி தரிசனம் செய்தனர்.\n\nகாலபைரவர் அஷ்டமி பூஜை துவாக்குடி அருகே | திருச்சி செய்திகள்\n📍 துவாக்குடி, திருச்சி மாவட்டம் | 1 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Thuvakudi #கோயில் #TrichyNews",
-   "prompts": "A priest in traditional white dhoti performs abhishekam on the Kalabairavar deity inside the sanctum of the Thiruneedungalanathar temple. The scene is set in the evening at the temple near Thuvakudi, Trichy district, with warm artificial lighting from oil lamps illuminating the stone architecture. A large crowd of devotees, seen from behind and slightly blurred, stands in the temple courtyard and corridors, waiting for darshan. Men wear shirts and trousers or veshti; women wear sarees. In the foreground, a brass kalash is being poured with milk and turmeric water by the priest. The air is filled with the visual sense of ritual activity. The camera is at eye level, 35 mm, capturing the depth of the temple hall and the gathering crowd. The atmosphere is devotional and serene, with the focus on the ritualistic pouring of offerings. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up shot of the ritual offerings arranged on a brass tray in front of the deity. The tray contains distinct items: a coconut with its water, a bowl of milk, a bowl of curd, a pile of yellow turmeric powder, fresh fruits, and sandalwood paste. Colorful marigold and jasmine flowers are scattered around the tray and on the deity's pedestal. The lighting is soft and golden, highlighting the textures of the food items and the metallic sheen of the brass. The background is softly blurred, showing the dark stone wall of the temple sanctum and the faint glow of oil lamps. This detail shot emphasizes the specific 11 types of abhishekam mentioned in the article, such as milk, curd, and turmeric, without showing any faces or readable text. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/01/காலபைரவருக்கு-அஷ்டமி-பூஜை",
-   "published": "2026-12-01T18:33:00.000Z",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5 + proofread groq/openai/gpt-oss-120b) - fact-check: no problems found",
-   "note": "free-model draft anthropic/claude-haiku-5-5 + proofread groq/openai/gpt-oss-120b, 11 attempt(s), 0 validator problem(s)",
+   "reel_script": "தா பேட்டையில் தேய்பிறை அஷ்டமியை முன்னிட்டு பஞ்சமுக பைரவருக்கு சிறப்பு வழிபாடு நடைபெற்றது. காசி விசாலாட்சி உடனமர் காசி விஸ்வநாதர் சிவாலயத்தில் இந்த வழிபாடுகள் நடைபெற்றன. பால், சந்தனம், தயிர், தேன், இளநீர், பன்னீர், பஞ்சாமிர்தம் உள்ளிட்ட பல்வேறு அபிஷேகங்கள் செய்யப்பட்டன. யாகவேள்வி பூஜைகளும் நடைபெற்றன. அதனைத் தொடர்ந்து தீபாராதனை காட்டப்பட்டது. சிறப்பு மலர் அலங்காரத்தில் பஞ்சமுக பைரவர் பக்தர்களுக்கு அருள்பாலித்தார். தா பேட்டை மற்றும் சுற்றுவட்டார பகுதிகளிலிருந்து பக்தர்கள் திரளாகப் பங்கேற்றனர். பக்தர்கள் விளக்கேற்றி, திருமண தடை நீங்கவும், குழந்தை பாக்கியம் வேண்டியும், மாணவ, மாணவிகள் கல்வியில் சிறந்து விளங்கவும் வழிபட்டனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🙏 தா.பேட்டையில் பஞ்சமுக பைரவருக்கு தேய்பிறை அஷ்டமி சிறப்பு வழிபாடு\n\n📰 முழு விவரம்:\nதா.பேட்டை காசி விசாலாட்சி உடனமர் காசி விஸ்வநாதர் சிவாலயத்தில் தேய்பிறை அஷ்டமியை முன்னிட்டு பஞ்சமுக பைரவருக்கு சிறப்பு அபிஷேகங்கள், ஹோமங்கள் மற்றும் வழிபாடுகள் நடைபெற்றன.\nபால், சந்தனம், தயிர், தேன், இளநீர், பன்னீர், பஞ்சாமிர்தம், திருமஞ்சனம் உள்ளிட்ட அபிஷேகங்களும் யாகவேள்வி பூஜைகளும் நடைபெற்றன. தீபாராதனைக்குப் பின் சிறப்பு மலர் அலங்காரத்தில் பஞ்சமுக பைரவர் அருள்பாலித்தார்.\nதா.பேட்டை மற்றும் சுற்றுவட்டார பகுதிகளிலிருந்து பக்தர்கள் திரளாகக் கலந்துகொண்டு விளக்கேற்றி வழிபட்டனர். திருமண தடை நீங்கவும், குழந்தை பாக்கியம் வேண்டியும், மாணவ, மாணவிகள் கல்வியில் சிறந்து விளங்கவும் வழிபாடு நடைபெற்றது.\n\nSpecial Bhairavar worship in Thaa.Pettai, Trichy | Trichy news\n📍 தா.பேட்டை, திருச்சி மாவட்டம் | 2 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #ThaaPettai #கோயில் #திருச்சி",
+   "prompts": "A large group of devotees stands in the temple courtyard, facing the inner sanctum where the Panchamukha Bhairavar deity is being worshipped. The scene is set in the Kasi Viswanathar temple in Thaa.Pettai, Trichy district, characterized by traditional temple architecture with stone pillars and a gopuram visible in the background. Dozens of men and women, seen from behind, are dressed in traditional Tamil attire; men wear shirts and veshti or trousers, while women wear sarees. They are holding lit oil lamps (vilakku) and offering them towards the deity. In the foreground, a priest in white dhoti performs the abhishekam, pouring milk and honey from brass vessels onto the five-faced Bhairavar idol. The atmosphere is solemn and devotional. Daylight illuminates the stone floor and the colorful flower garlands decorating the deity. The camera is at eye level, 35 mm, capturing the depth of the crowd and the temple structure. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up view of the Panchamukha Bhairavar deity adorned with fresh flower garlands and special decorations. The five-faced idol is the central subject, with visible details of the stone carving and the vibrant colors of the flowers. In the immediate foreground, brass vessels containing milk, honey, and panchamirtham are placed on a traditional altar, with steam rising from a small fire pit (homa kund) nearby, indicating the ongoing yagna rituals. The background is slightly blurred, showing the temple wall and the heads of devotees in the distance, emphasizing the focus on the divine object. The lighting is natural daylight, highlighting the textures of the stone and the sheen of the brass vessels. The camera is slightly high, 35 mm, focusing tightly on the deity and the ritual items to convey the specific worship event. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinakaran.com/district/trichy_021226_2",
+   "published": "2026-12-02T04:53:40+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 0 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796166406/trichy360/oymsxxd4ouq1rryk5avy.jpg",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796166440/trichy360/ai5n99cighdvztsjplx0.jpg"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261202/93f4689d02b610aa.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261202/1fc1e1396141c8dd.jpg"
+   ]
+  },
+  {
+   "tamil_headline": "போசம்பட்டி பள்ளியில் புத்தகம் இல்லா நாள் கொண்டாட்டம்",
+   "english_headline": "Book-free day celebrated at Bosampatti government school, Antanallur union, Trichy district",
+   "category": "Education",
+   "location": "Bosampatti, Antanallur union, Trichy district",
+   "importance": "Low",
+   "scope": "",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "பள்ளி நிகழ்ச்சி",
+    "loc": "போசம்பட்டி, அந்தநல்லூர்",
+    "hl1": "போசம்பட்டி பள்ளியில் நாள் கொண்டாட்டம்",
+    "hl2": "பரமபத, தாயம் விளையாட்டு",
+    "slides": [
+     {
+      "title": "எங்கே, எப்போது?",
+      "lines": [
+       "போசம்பட்டி அரசு உயர்நிலைப் பள்ளியில் நடைபெற்றது",
+       "நேற்று நடந்த புத்தகம் இல்லா நாள் கொண்டாட்டம்",
+       "அந்தநல்லூர் ஒன்றியம், திருச்சி மாவட்டம்"
+      ]
+     },
+     {
+      "title": "நிகழ்ச்சி",
+      "lines": [
+       "\"மகிழ்வோடு முன்னேறு\" என்ற தலைப்பில் நிகழ்ச்சிகள்",
+       "தலைமை ஆசிரியர் சற்குணன் தலைமையில் நடைபெற்றது",
+       "தொடக்கப் பள்ளியும் இதில் பங்கேற்றது"
+      ]
+     },
+     {
+      "title": "விளையாட்டு",
+      "lines": [
+       "தரையில் பரமபத விளையாட்டுப் பலகை பெரிய அளவில் வரையப்பட்டது",
+       "கல்வி ஏணிகளும், பிரீ பையர், போதை, சோம்பல் பாம்புகளும்",
+       "ஆசிரியர் தாயம் உருட்டி மாணவர்களை விளையாட வைத்தார்"
+      ]
+     },
+     {
+      "title": "மாணவர்கள்",
+      "lines": [
+       "மாணவ, மாணவிகள் கூடி நின்று விளையாடி மகிழ்ந்தனர்",
+       "தீய பழக்கங்களைத் தவிர்க்கும் கருத்து விளையாட்டில் உள்ளது",
+       "ஆசிரியர்கள் மாணவர்களுடன் இணைந்து பங்கேற்றனர்"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "போசம்பட்டி அரசு பள்ளியில் நேற்று புத்தகம் இல்லா நாள் கொண்டாட்டம் நடைபெற்றது. இது திருச்சி மாவட்டம் அந்தநல்லூர் ஒன்றியத்தில் உள்ள அரசு உயர்நிலைப் பள்ளி மற்றும் ஊராட்சி ஒன்றிய தொடக்கப் பள்ளியில் நடந்தது. தலைமை ஆசிரியர் சற்குணன் தலைமையில் இந்நிகழ்ச்சி நடைபெற்றது. \"மகிழ்வோடு முன்னேறு, எனது திறனுக்கும் மேடை உண்டு\" என்ற தலைப்பில் பல்வேறு நிகழ்ச்சிகள் நடைபெற்றன. பள்ளி மைதானத்தில் பரமபத விளையாட்டுப் பலகை பெரிய அளவில் தரையில் வரையப்பட்டது. அதில் கல்வியைக் குறிக்கும் ஏணிகளும், பிரீ பையர், போதை, களவு, சோம்பல், வன்சொல் ஆகியவற்றைக் குறிக்கும் பாம்புகளும் வரையப்பட்டிருந்தன. ஆசிரியர் தாயம் உருட்டி மாணவர்களை விளையாட வைத்தார். மாணவ, மாணவிகள் கூடி நின்று விளையாடி மகிழ்ந்தனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🎲 போசம்பட்டி அரசு பள்ளியில் புத்தகம் இல்லா நாள் கொண்டாட்டம்\n\n📰 முழு விவரம்:\nஅந்தநல்லூர் ஒன்றியம் போசம்பட்டி அரசு உயர்நிலைப் பள்ளி மற்றும் ஊராட்சி ஒன்றிய தொடக்கப் பள்ளியில் நேற்று புத்தகம் இல்லா நாள் கொண்டாட்ட நிகழ்ச்சி நடைபெற்றது. தலைமை ஆசிரியர் சற்குணன் தலைமையில் நடந்த இந்நிகழ்ச்சியில் \"மகிழ்வோடு முன்னேறு, எனது திறனுக்கும் மேடை உண்டு\" என்ற தலைப்பில் பல்வேறு நிகழ்ச்சிகள் நடைபெற்றன.\n🎲 இந்தியாவின் பாரம்பரிய விளையாட்டான பரமபத விளையாட்டுக்காகப் பெரிய அளவில் தரையில் வரையப்பட்ட ஏணிகளும் பாம்புகளும் இடம்பெற்றன. ஏணிகளில் கல்வி இடம்பெற்றது; பாம்புகளில் பிரீ பையர், போதை, களவு, சோம்பல், வன்சொல் ஆகியவை இடம்பெற்றன.\n🎯 ஆசிரியர் தாயம் உருட்டி மாணவர்களை விளையாட வைத்தார்.\n👫 மாணவ, மாணவிகள் கூடி நின்று விளையாடி மகிழ்ந்தனர்.\n\nBook-free day celebrated at Bosampatti government school | Trichy news\n📍 போசம்பட்டி, அந்தநல்லூர் ஒன்றியம், திருச்சி மாவட்டம் | 2 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Education",
+   "prompts": "A large painted Paramapadam snakes-and-ladders board covers the open ground of a government school campus in Bosampatti village, Antanallur union, Trichy district, with groups of school students in Tamil Nadu school uniform gathered around it. A teacher in a shirt and trousers crouches at the edge of the board, holding a dice cup and rolling the dice while the children watch and wait their turn. The board's ladders and snakes are drawn in bright chalk and paint, and the students, boys and girls, stand in clusters, some crouched and some leaning forward with excitement. Behind them are the single-storey school buildings with tiled roofs and a low compound wall. The scene is in daylight, with soft, even light and a calm, cheerful mood. Shot at eye level, 35 mm, wide enough to show the full board and the crowd of students from behind or the side, faces turned away or small in the frame. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of the painted ground board of a Paramapadam snakes-and-ladders game, drawn in large bright squares on the bare ground of a government school yard in Bosampatti village, Trichy district. Ladders climb through the squares with rungs marked in colourful paint, and snakes curl across the board in red and green, showing the game's painted pieces and a wooden dice cup resting at one edge. Bare feet and school shoes of students stand at the border of the board, seen from above and from behind, with the dusty ground and a small patch of grass visible. Daylight, soft shadows, a warm earthy palette. Shot from slightly high, 35 mm, focused on the drawn ladders and snakes with the students' feet and the school ground softly blurred around the edges. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinakaran.com/district/trichy_021226_1",
+   "published": "2026-12-02T04:53:18+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 0 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261202/9026023b72f6538c.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261202/37042c7f9590e81e.jpg"
    ]
   }
  ]

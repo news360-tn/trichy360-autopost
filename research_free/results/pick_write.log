@@ -1,18 +1,29 @@
-writing [N]: காலபைரவருக்கு அஷ்டமி பூஜை
+writing [N]: போசம்பட்டி அரசு பள்ளியில் புத்தகம் இல்லா நாள் கொண்டாட்டம் - 
+writing [N]: தா.பேட்டையில் பஞ்சமுக பைரவருக்கு தேய்பிறை அஷ்டமி வழிபாடு - D
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail gemini/gemini-3.6-flash: Expecting property name enclosed in double quotes: line 42 column 2 (char 1163)
-poor answer - skipped for 30 min: gemini/gemini-3.6-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
 fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.5-flash
-ok gemini/gemini-3-flash-preview (9s)
-attempt 1 gemini/gemini-3-flash-preview: 1 problems
-  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
 fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
   "error": {
     "code": 429,
@@ -21,48 +32,134 @@ dead for this round: gemini/gemini-3-flash-preview
 fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_gener
 fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
 free models unavailable: no free model answered: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` i
-ok anthropic/claude-haiku-5-5
+ok gemini/gemini-3-flash-preview (8s)
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 ok groq/openai/gpt-oss-120b (4s)
-factcheck by groq/openai/gpt-oss-120b: 0 problems
-claude rewrite 1 anthropic/claude-haiku-5-5: 0 problems
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
-ok groq/openai/gpt-oss-120b (5s)
+factcheck by groq/openai/gpt-oss-120b: 3 problems
+  Unclear/ungrammatical Tamil phrase "அருள்பாலித்தார்" appears in reel_script
+  Unclear/ungrammatical Tamil phrase "அருள்பாலித்தார்" appears in caption
+  Caption adds year "2026" and day "புதன்கிழமை" which are not mentioned in the article
+attempt 1 gemini/gemini-3-flash-preview: 3 problems
+  fact-check: Unclear/ungrammatical Tamil phrase "அருள்பாலித்தார்" appears in reel_script
+  fact-check: Unclear/ungrammatical Tamil phrase "அருள்பாலித்தார்" appears in caption
+  fact-check: Caption adds year "2026" and day "புதன்கிழமை" which are not mentioned in the article
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
-switching away from groq/openai/gpt-oss-120b for 10 min
-ok groq/qwen/qwen3.8-27b (0s)
-factcheck by groq/qwen/qwen3.8-27b: 0 problems
-proofread by groq/openai/gpt-oss-120b: 0 problems
+dead for this round: groq/openai/gpt-oss-120b
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
+free models unavailable: no free model answered: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` i
+ok anthropic/claude-haiku-5-5
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 ok groq/qwen/qwen3.8-27b (2s)
+factcheck by groq/qwen/qwen3.8-27b: 3 problems
+  The caption states the date as 'December 1, 2026', which is an invented future date not present in the article (which only mentions 'Dec 2' in the dateline and 'yesterday' in the text).
+  The reel_script and caption refer to the game as 'பரமபத' (Paramapad), whereas the article explicitly names it 'பரமபத' is a typo in my thought process, let's look closer: Article says 'பரமபத' (Paramapad) is NOT in the article. Article says 'பரமபத' is actually 'பரமபத'... wait, Article says 'பரமபத' is 'பரமபத'? No, Article says 'பரமபத' is 'பரமபத'. Let me re-read the article text provided: 'பரமபத விளையாட்டு'. The draft says 'பரமபத விளையாட்டு'. They match. Let me check the snake names. Article: 'பிரீ பையர், போதை களவு, சோம்பல், வன்சொல்'. Draft: 'பிரீ பையர், போதை, களவு, சோம்பல், வன்சொல்'. The draft splits 'போதை களவு' into two items 'போதை' and 'களவு'. The article lists them as a single phrase or list item 'போதை களவு'. This is a minor interpretation but likely acceptable. However, the date in the caption is definitely wrong. The article dateline is 'டிச.2' (Dec 2). The caption says 'டிசம்பர் 1, 2026'. The year 2026 is invented. The day 1 is inconsistent with the dateline Dec 2 (if the article was published on Dec 2, 'yesterday' would be Dec 1, so the date might be correct relative to the article date, but the year 2026 is definitely not in the article and is an invention).
+  The caption includes the year '2026' which is not mentioned in the article.
+claude rewrite 1 anthropic/claude-haiku-5-5: 3 problems
+  fact-check: The caption states the date as 'December 1, 2026', which is an invented future date not present in the article (which only mentions 'Dec 2' in the dateline and 'yesterday' in the text).
+  fact-check: The reel_script and caption refer to the game as 'பரமபத' (Paramapad), whereas the article explicitly names it 'பரமபத' is a typo in my thought process, let's look closer: Article says 'பரமபத' (Paramapad) is NOT in the article. Article says 'பரமபத' is actually 'பரமபத'... wait, Article says 'பரமபத' is 'பரமபத'? No, Article says 'பரமபத' is 'பரமபத'. Let me re-read the article text provided: 'பரமபத விளையாட்டு'. The draft says 'பரமபத விளையாட்டு'. They match. Let me check the snake names. Article: 'பிரீ பையர், போதை களவு, சோம்பல், வன்சொல்'. Draft: 'பிரீ பையர், போதை, களவு, சோம்பல், வன்சொல்'. The draft splits 'போதை களவு' into two items 'போதை' and 'களவு'. The article lists them as a single phrase or list item 'போதை களவு'. This is a minor interpretation but likely acceptable. However, the date in the caption is definitely wrong. The article dateline is 'டிச.2' (Dec 2). The caption says 'டிசம்பர் 1, 2026'. The year 2026 is invented. The day 1 is inconsistent with the dateline Dec 2 (if the article was published on Dec 2, 'yesterday' would be Dec 1, so the date might be correct relative to the article date, but the year 2026 is definitely not in the article and is an invention).
+  fact-check: The caption includes the year '2026' which is not mentioned in the article.
+ok anthropic/claude-haiku-5-5
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-image match check unavailable: gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout
-Cloudflare R2 refused (R2 daily safety limit reached for trichy360 (299 MB, 51 files today) - R2 is skipped until tomorrow (free tier protected)) - trying Cloudinary
-image match check unavailable: gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout
-Cloudflare R2 refused (R2 daily safety limit reached for trichy360 (299 MB, 51 files today) - R2 is skipped until tomorrow (free tier protected)) - trying Cloudinary
-images made: 2 for 'Ashtami puja held for Kalabairavar at Th'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261202-0437","first":"RN-270"}
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok groq/qwen/qwen3.8-27b (0s)
+factcheck by groq/qwen/qwen3.8-27b: 2 problems
+  Missing important fact: The reel_script omits the mention of 'Homas' (ஹோமங்கள்) which are explicitly listed in the article alongside abhishekams and poojas.
+  Missing important fact: The reel_script omits the specific purpose of the worship for students ('students excelling in education' / மாணவ, மாணவிகள் கல்வியில் சிறந்து விளங்கவும்), although it is present in the caption and slides.
+claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
+  fact-check: Missing important fact: The reel_script omits the mention of 'Homas' (ஹோமங்கள்) which are explicitly listed in the article alongside abhishekams and poojas.
+  fact-check: Missing important fact: The reel_script omits the specific purpose of the worship for students ('students excelling in education' / மாணவ, மாணவிகள் கல்வியில் சிறந்து விளங்கவும்), although it is present in the caption and slides.
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok groq/qwen/qwen3.8-27b (0s)
+factcheck by groq/qwen/qwen3.8-27b: 2 problems
+  reel_script: The phrase 'பரமபத விளையாட்டு பள்ளி தரையில் பெரிய அளவில் வரையப்பட்டது' is grammatically incorrect/awkward in Tamil (missing case marker for 'on the school ground').
+  slides_spec: The line 'கல்வியுடன் நல்ல பழக்கங்களை வலியுறுத்தும் நிகழ்ச்சி' in the 'மாணவர்கள்' slide is an invented interpretation/summary not explicitly stated in the article.
+claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
+  fact-check: reel_script: The phrase 'பரமபத விளையாட்டு பள்ளி தரையில் பெரிய அளவில் வரையப்பட்டது' is grammatically incorrect/awkward in Tamil (missing case marker for 'on the school ground').
+  fact-check: slides_spec: The line 'கல்வியுடன் நல்ல பழக்கங்களை வலியுறுத்தும் நிகழ்ச்சி' in the 'மாணவர்கள்' slide is an invented interpretation/summary not explicitly stated in the article.
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
+  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
+  hl1 is 44 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+hl1 shortened at a natural break: 'போசம்பட்டி பள்ளியில் புத்தக நாள் கொண்டாட்டம்' -> 'போசம்பட்டி பள்ளியில் நாள் கொண்டாட்டம்'
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok groq/qwen/qwen3.8-27b (0s)
+factcheck by groq/qwen/qwen3.8-27b: 0 problems
+claude rewrite 3 anthropic/claude-haiku-5-5: 0 problems
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
+ok groq/qwen/qwen3.8-27b (3s)
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
+proofread skipped: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7a2whq2ef48ntxcv5v5635b` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 2048. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}}
+
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
+switching away from groq/qwen/qwen3.8-27b for 10 min
+free fact-check unavailable, using Claude: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model
+ok groq/qwen/qwen3.8-27b (1s)
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+real photo: vision check unavailable: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:ge
+real photo: vision check out of free quota
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 6 problems
+  reel_script says the event was held in the 'பள்ளி மைதானத்தில்' (school ground) — the article does not mention the location within the school
+  slides_spec 'எங்கே, எப்போது?' says the event was held at 'போசம்பட்டி அரசு உயர்நிலைப் பள்ளி' only, while the article says both the government high school and the panchayat union primary school; the reel_script's 'இது ... அரசு உயர்நிலைப் பள்ளி மற்றும் ஊராட்சி ஒன்றிய தொடக்கப் பள்ளியில் நடந்தது' is consistent, but slides_spec's 'தொடக்கப் பள்ளியும் இதில் பங்கேற்றது' is an added claim about participation not stated in the article
+  slides_spec 'மாணவர்கள' slide claims 'தீய பழக்கங்களைத் தவிர்க்கும் கருத்து விளையாட்டில் உள்ளது' (the game carries the message of avoiding bad habits) — an interpretation not stated in the article
+  slides_spec 'மாணவர்கள' slide claims 'ஆசிரியர்கள் மாணவர்களுடன் இணைந்து பங்கேற்றனர்' (teachers participated along with students) — not stated in the article
+  slides_spec 'விளையாட்டு' slide omits 'களவு' and 'வன்சொல்' from the snakes list, which the article includes (a missing fact, though the slide lists only some items)
+  reel_script says the event was 'நேற்று' — the article is dated டிச.2 and says 'நேற்று நடந்தது', so the reel's timing is consistent, but the reel_script omits the 'தலைமை' context correctly; no issue there
+proofread rejected (6 problems)
+  fact-check: reel_script says the event was held in the 'பள்ளி மைதானத்தில்' (school ground) — the article does not mention the location within the school
+  fact-check: slides_spec 'எங்கே, எப்போது?' says the event was held at 'போசம்பட்டி அரசு உயர்நிலைப் பள்ளி' only, while the article says both the government high school and the panchayat union primary school; the reel_script's 'இது ... அரசு உயர்நிலைப் பள்ளி மற்றும் ஊராட்சி ஒன்றிய தொடக்கப் பள்ளியில் நடந்தது' is consistent, but slides_spec's 'தொடக்கப் பள்ளியும் இதில் பங்கேற்றது' is an added claim about participation not stated in the article
+  fact-check: slides_spec 'மாணவர்கள' slide claims 'தீய பழக்கங்களைத் தவிர்க்கும் கருத்து விளையாட்டில் உள்ளது' (the game carries the message of avoiding bad habits) — an interpretation not stated in the article
+  fact-check: slides_spec 'மாணவர்கள' slide claims 'ஆசிரியர்கள் மாணவர்களுடன் இணைந்து பங்கேற்றனர்' (teachers participated along with students) — not stated in the article
+  fact-check: slides_spec 'விளையாட்டு' slide omits 'களவு' and 'வன்சொல்' from the snakes list, which the article includes (a missing fact, though the slide lists only some items)
+  fact-check: reel_script says the event was 'நேற்று' — the article is dated டிச.2 and says 'நேற்று நடந்தது', so the reel's timing is consistent, but the reel_script omits the 'தலைமை' context correctly; no issue there
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+images made: 2 for 'Special worship for Panchamukha Bhairava'
+ok anthropic/claude-haiku-5-5
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261202-0630","first":"RN-271"}
 posting job started at once
+real photo: vision check resting (free quota busy)
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+images made: 2 for 'Book-free day celebrated at Bosampatti g'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261202-0630","first":"RN-272"}
 earlier stories still waiting for images: []
 instagram check: 50 recent posts read from the page
 pick round: only the picked links are written (research_free/pick.py)
-manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/01/காலபைரவருக்கு-அஷ்டமி-பூஜை
-candidate filter: collected=1
-to write: 1 Trichy district candidates (max 1 stories)
-round: top 1 of 1 candidates
-candidates waiting: 1 Trichy; time left 79 min
-try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
+manual link added: https://www.dinakaran.com/district/trichy_021226_1
+manual link added: https://www.dinakaran.com/district/trichy_021226_2
+candidate filter: collected=2
+to write: 2 Trichy district candidates (max 2 stories)
+round: top 2 of 2 candidates
+candidates waiting: 2 Trichy; time left 79 min
+try (N) manual=True: https://www.dinakaran.com/district/trichy_021226_2
+try (N) manual=True: https://www.dinakaran.com/district/trichy_021226_1
 auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})
 posting job started at once
-candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 76 min
-filed: 1 Trichy district stories (target 1), reels only
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})
+candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 78 min
+filed: 2 Trichy district stories (target 2), reels only
 queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":1,"updated":0} 
-stories: 1
+All News sheet: {"ok":true,"added":2,"updated":0} 
+stories: 2
