@@ -3,108 +3,375 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/mayor-frustrated-at-council-meeting-to-dissolve-corporation/4392367",
-  "candidate filter: collected=1",
-  "to write: 1 Trichy district candidates (max 1 stories)",
-  "round: top 1 of 1 candidates",
-  "candidates waiting: 1 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/mayor-frustra",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/02/power-outage-today-in-koppampatti-tu-renganathapuram-and-ta-murungapatti",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/02/6-sovereigns-of-gold-jewellery-stolen-from-a-farmers-house-near-lalgudi",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/02/cpi-stages-protest-in-srirangam-against-bjp-government-50-arrested",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/02/திருச்சி-ஐயப்பன்-கோயிலில்-மண்டல-பூஜை-மகா-அன்னதானம்",
+  "candidate filter: collected=4",
+  "to write: 4 Trichy district candidates (max 4 stories)",
+  "round: top 4 of 4 candidates",
+  "candidates waiting: 4 Trichy; time left 79 min",
+  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
+  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
+  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
   "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
   "posting job started at once",
-  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 77 min",
-  "filed: 1 Trichy district stories (target 1), reels only",
+  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 6})",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 8})",
+  "candidate loop ended: left 0, tried={'N': 4}, done={'N': 4}, time left 77 min",
+  "filed: 4 Trichy district stories (target 4), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":1,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":4,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
-  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
+  "ok gemini/gemini-3-flash-preview (10s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
+  "dead for this round: gemini/gemini-3-flash-preview",
+  "ok gemini/gemini-3-flash-preview (11s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "ok gemini/gemini-3-flash-preview (13s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "switching away from groq/openai/gpt-oss-120b for 10 min",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "ok anthropic/claude-haiku-5-5",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "switching away from groq/openai/gpt-oss-120b for 10 min",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok groq/openai/gpt-oss-120b (6s)",
+  "ok groq/qwen/qwen3.8-27b (0s)",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok groq/qwen/qwen3.8-27b (1s)",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "ok groq/qwen/qwen3.8-27b (3s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "switching away from groq/openai/gpt-oss-120b for 10 min",
-  "ok groq/qwen/qwen3.8-27b (1s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5"
  ],
  "stories": [
   {
-   "tamil_headline": "திருச்சி மாநகராட்சி கூட்டத்தில் மேயர் விரக்தி: கவுன்சிலைக் கலைத்து விடுங்கள் என்றார்",
-   "english_headline": "Trichy Corporation mayor Anbazhagan frustrated in council meeting, says dissolve the council as ward works have stalled",
+   "tamil_headline": "ஸ்ரீரங்கத்தில் பாஜக அரசை கண்டித்து மறியல்: 50 பேர் கைது",
+   "english_headline": "50 Communist Party members arrested in Srirangam for attempting a road blockade against the BJP government",
    "category": "Government & Services",
-   "location": "Trichy city, Trichy district",
+   "location": "Srirangam, Trichy district",
    "importance": "Medium",
    "scope": "local",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "மாநகராட்சி கூட்டம்",
-    "loc": "திருச்சி மாநகராட்சி",
-    "hl1": "மாநகராட்சியைக் கலைத்து மேயர் விரக்தி",
-    "hl2": "வார்டுகளில் பணிகள்",
+    "cat": "போராட்டம்",
+    "loc": "ஸ்ரீரங்கம்",
+    "hl1": "ஸ்ரீரங்கத்தில் மறியல்: 50 பேர் கைது",
+    "hl2": "இந்திய கம்யூ. கட்சியினர்",
     "slides": [
      {
       "title": "என்ன நடந்தது?",
       "lines": [
-       "திருச்சி மாநகராட்சி கவுன்சில் கூட்டம் நேற்று நடந்தது",
-       "மேயர் அன்பழகன் தலைமையில் கூட்டம் நடைபெற்றது",
-       "மேயர் விரக்தியுடன் பேசினார்"
+       "ஸ்ரீரங்கம் ரயில் நிலையம் முன் மறியல் போராட்டம்",
+       "இந்திய கம்யூனிஸ்ட் கட்சியினர் <b>50 பேர்</b> கைது",
+       "போலீசார் அவர்களை கைது செய்து திருமண மண்டபத்திற்கு"
       ]
      },
      {
-      "title": "கவுன்சிலர்கள்",
+      "title": "ஏன் போராட்டம்?",
       "lines": [
-       "வார்டுகளில் எந்தப் பணியும் நடக்கவில்லை",
-       "எந்தப் பணிக்கும் நிதி ஒதுக்கப்படவில்லை",
-       "குடிநீர், குப்பை அள்ளும் பணிகள் மட்டுமே நடக்கின்றன"
+       "பாஜக அரசை அகற்றி தேசத்தைப் பாதுகாக்க வேண்டும்",
+       "விலைவாசி உயர்வைக் கட்டுப்படுத்த வேண்டும்",
+       "தரைக்கடை வியாபாரிகளின் வாழ்வாதாரத்தைப் பாதுகாக்க வேண்டும்"
       ]
      },
      {
-      "title": "மேயரின் கருத்து",
+      "title": "கோயில் அடி மனை",
       "lines": [
-       "அதிகாரிகள் அடிப்படைப் பணிகளையும் செய்யவில்லை",
-       "ஆட்சி மாற்றமே காரணம் என மேயர் கூறினார்",
-       "மாநகராட்சியைக் கலைத்து விடுங்கள் என்றார்"
+       "ஸ்ரீரங்கம் கோயில் அடி மனை பிரச்னையை"
       ]
      },
      {
-      "title": "கூட்டத்தில்",
+      "title": "போராட்டம் எப்படி?",
       "lines": [
-       "தொகுதி மறுவரையறை குறித்து கருத்து கூறப்பட்டது",
-       "தி.மு.க. கவுன்சிலர்கள் கடும் எதிர்ப்பு தெரிவித்தனர்",
-       "எதிர்ப்பால் கவுன்சிலர் சுரேஷ் கூட்டத்தை விட்டு வெளியேறினார்"
+       "புதன்கிழமை காலை போராட்டம் நடத்த முயன்றனர்",
+       "போலீசார் தடுத்ததால் தள்ளுமுள்ளு ஏற்பட்டது",
+       "பகுதிச் செயலர் பார்வதி, கிழக்குப் பகுதி செயலர் அபுதாஹிர்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சி மாநகராட்சியைக் கலைத்து விடுங்கள் என்று மேயர் அன்பழகன் விரக்தியுடன் பேசினார். நேற்று நடந்த மாநகராட்சி கவுன்சில் கூட்டத்தில் இந்தக் கருத்தை அவர் தெரிவித்தார். கூட்டத்துக்கு மேயர் அன்பழகன் தலைமை தாங்கினார். தி மு க கவுன்சிலர்கள் லீலாவதி, நாகராஜ், பொற்கொடி, புஷ்பராஜ் ஆகியோர் வார்டுகளில் எந்தப் பணியும் நடக்கவில்லை என்று குற்றம் சாட்டினர். எந்தப் பணிக்கும் நிதி ஒதுக்கப்படவில்லை என்றும், குடிநீர் வினியோகம் மற்றும் குப்பை அள்ளும் பணிகள் மட்டுமே நடைபெறுவதாகவும் கூறினர். வி சி கவுன்சிலர் பிரபாகரனும் இதே கருத்தை முன்வைத்தார். அடிப்படைப் பணிகளையும் அதிகாரிகள் மேற்கொள்ளவில்லை என்று மேயர் கூறினார். ஆட்சி மாற்றம் ஏற்பட்டதால் அதிகாரிகள் இப்படி நடந்து கொள்வதாகவும் அவர் குற்றம் சாட்டினார். இந்திய கம்யூனிஸ்ட் கவுன்சிலர் சுரேஷ், தொகுதி மறுவரையறை விஷயத்தில் தி மு க வரலாற்றுப் பிழை செய்துவிட்டது என்றார். இதற்கு தி மு க கவுன்சிலர்கள் கடும் எதிர்ப்பு தெரிவித்ததால், சுரேஷ் கூட்டத்தில் இருந்து வெளியேறினார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🏛️ திருச்சி மாநகராட்சியைக் கலைத்து விடுங்கள்: மேயர் அன்பழகன் விரக்தி\n\n📰 முழு விவரம்:\nதிருச்சி மாநகராட்சி கவுன்சில் கூட்டம் நேற்று மேயர் அன்பழகன் தலைமையில் நடந்தது. கூட்டத்தில் தி.மு.க. கவுன்சிலர்கள் லீலாவதி, நாகராஜ், பொற்கொடி, புஷ்பராஜ் மற்றும் வி.சி. கவுன்சிலர் பிரபாகரன் ஆகியோர், வார்டுகளில் எந்தப் பணியும் நடக்கவில்லை என்றும், எந்தப் பணிக்கும் நிதி ஒதுக்கப்படவில்லை என்றும் குற்றம் சாட்டினர். குடிநீர் வினியோகம், குப்பை அள்ளும் பணிகள் மட்டுமே நடப்பதாகவும், வார்டு மக்கள் அவதிப்படுவதாகவும் கூறினர்.\n💬 மேயர் அன்பழகன், அதிகாரிகள் அடிப்படைப் பணிகளைக்கூட மேற்கொள்ளவில்லை என்றும், ஆட்சி மாற்றத்தால் அதிகாரிகள் இப்படி நடந்து கொள்வதாகவும் கூறி, \"மாநகராட்சி கவுன்சிலைக் கலைத்து விடுங்கள்\" என்று விரக்தியுடன் பேசினார்.\n⚠️ இந்திய கம்யூனிஸ்ட் கவுன்சிலர் சுரேஷ், தொகுதி மறுவரையறை விஷயத்தில் தி.மு.க. வரலாற்றுப் பிழை செய்துவிட்டது என்றார். தி.மு.க. கவுன்சிலர்கள் கடும் எதிர்ப்பு தெரிவித்து வெளியேற வேண்டும் என்று கூச்சலிட்டனர். உடனே சுரேஷ் கூட்டத்தில் இருந்து வெளியேறினார்.\n\nTrichy Corporation mayor frustrated, ward works stalled | Trichy news\n📍 திருச்சி மாநகராட்சி, திருச்சி மாவட்டம் | 2 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Trichy மாநகராட்சி",
-   "prompts": "A tense council meeting unfolds in a government hall in Trichy city, with the mayor speaking passionately from the presiding chair. The room is a standard municipal chamber with rows of wooden chairs facing a central podium, filled with officials. Several councillors, men in shirts and trousers and women in sarees, are seated in the front rows, some leaning forward and gesturing with their hands to emphasize their points. One councillor stands up abruptly, appearing to leave the room, while others shout in opposition. The atmosphere is charged with political disagreement. Daylight filters through the windows, illuminating the plain walls and the official setup. The camera is positioned at eye level, 35 mm, capturing the wide view of the hall to show the scale of the gathering and the dynamic interaction between the speakers and the audience. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up view of the council hall seating area shows the intensity of the debate. In the foreground, a microphone on a stand is visible, slightly out of focus, leading the eye to a group of councillors in the middle rows. One man in a shirt is seen from behind, standing and turning away, while others in the same row are seated, looking towards the exit or the speaker. The wooden chairs are arranged in neat rows, typical of a government meeting space. The lighting is bright and even, highlighting the formal attire of the participants. The focus is on the body language and the physical arrangement of the people, conveying the friction and the act of leaving the meeting without showing any readable text or identifiable faces clearly. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamalar.com/news/tamil-nadu-news/mayor-frustrated-at-council-meeting-to-dissolve-corporation/4392367",
-   "published": "2026-12-02T19:11:03+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 0 validator problem(s)",
+   "reel_script": "ஸ்ரீரங்கத்தில் மறியல் போராட்டம் நடத்த முயன்ற 50 பேர் போலீசாரால் கைது செய்யப்பட்டனர். புதன்கிழமை காலை ஸ்ரீரங்கம் ரயில் நிலையம் முன் இந்திய கம்யூனிஸ்ட் கட்சியினர் மறியல் போராட்டம் நடத்த முயன்றனர். பாஜக அரசை அகற்றி தேசத்தைப் பாதுகாக்க வேண்டும் என்று வலியுறுத்தி இந்தப் போராட்டம் நடத்தப்பட்டது. மேலும், விலைவாசி உயர்வைக் கட்டுப்படுத்தவும், தரைக்கடை வியாபாரிகளின் வாழ்வாதாரத்தைப் பாதுகாக்கவும் கோரிக்கை வைக்கப்பட்டது. ஸ்ரீரங்கம் கோயில் அடி மனை பிரச்னையை நிரந்தரமாகத் தீர்க்கவும் வலியுறுத்தப்பட்டது. பகுதிச் செயலர் பார்வதி, கிழக்குப் பகுதி செயலர் அபுதாஹிர் தலைமையில் மாநில, மாவட்ட நிர்வாகிகள் மறியல் செய்ய முயன்றனர். அங்கு ஏற்கெனவே குவிந்திருந்த போலீசார் அவர்களைத் தடுத்ததால் தள்ளுமுள்ளு ஏற்பட்டது. இதையடுத்து, போராட்டத்தில் ஈடுபட்ட 50 பேரையும் போலீசார் கைது செய்து அருகிலுள்ள திருமண மண்டபத்திற்கு அழைத்துச் சென்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 ஸ்ரீரங்கத்தில் மறியல் முயற்சி: இந்திய கம்யூ. கட்சியினர் 50 பேர் கைது\n\n📰 முழு விவரம்:\nபாஜக அரசை கண்டித்து, புதன்கிழமை காலை ஸ்ரீரங்கம் ரயில் நிலையம் முன் மறியல் போராட்டம் நடத்த முயன்ற இந்திய கம்யூனிஸ்ட் கட்சியினர் 50 பேரை போலீசார் கைது செய்தனர்.\nபாஜக ஆட்சியை அகற்றி தேசத்தைப் பாதுகாக்கவும், விலைவாசி உயர்வைக் கட்டுப்படுத்தவும், ஸ்ரீரங்கம் கோயில் அடி மனை பிரச்னையை நிரந்தரமாகத் தீர்க்கவும், தரைக்கடை வியாபாரிகளின் வாழ்வாதாரத்தைப் பாதுகாக்கவும் கோரிக்கைகள் வைக்கப்பட்டன.\nபகுதிச் செயலர் பார்வதி, கிழக்குப் பகுதி செயலர் அபுதாஹிர் தலைமையில் நிர்வாகிகள் மறியல் செய்ய முயன்றனர். அங்கு குவிந்திருந்த போலீசார் தடுத்ததால் தள்ளுமுள்ளு ஏற்பட்டது. பின்னர் 50 பேர் கைது செய்யப்பட்டு அருகிலுள்ள திருமண மண்டபத்திற்கு அழைத்துச் செல்லப்பட்டனர்.\n\nSrirangam protest 50 arrested | Trichy news\n📍 ஸ்ரீரங்கம், திருச்சி மாவட்டம் | 3 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Srirangam #TrichyNews #திருச்சி",
+   "prompts": "A group of about fifty Communist Party of India members, mostly men in shirts and veshti with a few women in cotton sarees, sits on the road in front of Srirangam railway station in the early Wednesday morning light, blocking the road as a protest. Khaki-uniformed Tamil Nadu police stand in a line at the edge of the crowd, some holding lathis, and a police jeep is parked on the side. Red party flags are held upright by some protesters, seen from behind and far away. The station approach has two-wheelers, autorickshaws and a town bus waiting at the curb, and small roadside tea stalls and shops lie along the street, their shutters partly up. The scene is bright daylight, with a soft morning sun. Shot at eye level on a 35 mm lens from the far side of the road, wide enough to show the railway station gate, the crowd, and the police line, with people seen from behind or slightly blurred and no readable signboards. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up of a police vehicle and a row of seized protest placards and red party flags lying on the roadside tarmac after the crowd was taken away, with a few khaki-clad police boots visible at the edge of the frame. Behind them, the blurred road outside Srirangam railway station shows parked two-wheelers and an autorickshaw in the early morning light. Shot at slightly high angle on a 35 mm lens, the flags and placards in sharp focus, the background softly out of focus, with no readable text, logos or faces. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/02/cpi-stages-protest-in-srirangam-against-bjp-government-50-arrested",
+   "published": "2026-12-02T22:47:53.429Z",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b) - NOT CLEAN, held from posting - problems: slide 3 must have 2-3 lines",
+   "note": "free-model draft anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b, 13 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261202/daf53558ea45988b.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261202/269f58aa77e3e0ec.jpg"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261202/4d6d0a651ca19044.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261202/2d400834f3066d00.jpg"
+   ]
+  },
+  {
+   "tamil_headline": "லால்குடி அருகே விவசாயி வீட்டில் 6 பவுன் நகை, ரூ.17,000 திருட்டு",
+   "english_headline": "6 sovereigns of gold and Rs.17,000 stolen from farmer's house near Lalgudi",
+   "category": "Crime & Safety",
+   "location": "Idangimangalam village, Lalgudi, Trichy district",
+   "importance": "Medium",
+   "scope": "",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "திருட்டு",
+    "loc": "லால்குடி",
+    "hl1": "லால்குடி அருகே வீட்டில் திருட்டு",
+    "hl2": "6 பவுன் நகை, ரூ.17,000",
+    "slides": [
+     {
+      "title": "என்ன நடந்தது?",
+      "lines": [
+       "லால்குடி அருகே இடங்கிமங்கலம் கிராமத்தில் திருட்டு",
+       "விவசாயி வினோத் வீட்டில் <b>6 பவுன்</b> நகை திருட்டு",
+       "பீரோவில் இருந்த <b>ரூ.17,000</b> பணமும் திருட்டு"
+      ]
+     },
+     {
+      "title": "எப்படி நடந்தது?",
+      "lines": [
+       "<b>29ஆம் தேதி</b> வினோத், மனைவி மகனைப் பார்க்க மருத்துவமனை சென்றனர்",
+       "தந்தையும் சகோதரி வீட்டுக்குச் சென்றுவிட்டார்",
+       "<b>செவ்வாய்க்கிழமை</b> வீடு திரும்பியபோது முன் கதவு"
+      ]
+     },
+     {
+      "title": "போலீஸ் நடவடிக்கை",
+      "lines": [
+       "மர்ம நபர்கள் நகை, பணத்தைத் திருடிச் சென்றனர்",
+       "புகாரின் பேரில் லால்குடி போலீசார் வழக்குப்பதிவு செய்தனர்",
+       "போலீசார் தொடர்ந்து விசாரிக்கின்றனர்"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "லால்குடி அருகே விவசாயி வீட்டில் 6 பவுன் நகையும் ரூ.17,000 பணமும் திருட்டுப்போனது. இடங்கிமங்கலம் கிராமத்தில் உள்ள வெள்ளனூர் வடக்குத் தெருவில் இந்தத் திருட்டு நடந்துள்ளது. வீட்டின் உரிமையாளர் ராஜேந்திரன் மகன் வினோத், 41 வயது விவசாயி. கடந்த 29ஆம் தேதி, உடல் நிலை சரியில்லாமல் சிகிச்சை பெற்று வந்த மகனைப் பார்ப்பதற்காக வினோத், அவரது மனைவி ஆகியோர் திருச்சி தனியார் மருத்துவமனைக்குச் சென்றனர். வினோத்தின் தந்தையும் சகோதரி வீட்டுக்குச் சென்றுவிட்டார். செவ்வாய்க்கிழமை தம்பதியினர் வீடு திரும்பியபோது, வீட்டின் முன் கதவு உடைக்கப்பட்டிருந்தது. பீரோவில் இருந்த 6 பவுன் நகையும் ரூ.17,000 பணமும் மர்ம நபர்கள் திருடிச் சென்றது தெரியவந்தது. புகாரின் பேரில் லால்குடி போலீசார் வழக்குப்பதிவு செய்து விசாரித்து வருகின்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 லால்குடி அருகே விவசாயி வீட்டில் 6 பவுன் நகை, ரூ.17,000 திருட்டு\n\n📰 முழு விவரம்:\nலால்குடி அருகே இடங்கிமங்கலம் கிராமத்தில் விவசாயி வினோத் (41 வயது) வீட்டில் 6 பவுன் நகையும் ரூ.17,000 பணமும் திருடு போயுள்ளது. கடந்த 29ஆம் தேதி, உடல் நிலை சரியில்லாமல் சிகிச்சை பெறும் மகனைப் பார்க்க வினோத், அவரது மனைவி திருச்சி தனியார் மருத்துவமனைக்குச் சென்றனர். வினோத்தின் தந்தையும் சகோதரி வீட்டுக்குச் சென்றுவிட்டார். செவ்வாய்க்கிழமை தம்பதியினர் வீடு திரும்பியபோது வீட்டின் முன் கதவு உடைக்கப்பட்டு, பீரோவில் இருந்த நகையும் பணமும் திருடப்பட்டிருப்பது தெரியவந்தது. புகாரின் பேரில் லால்குடி போலீசார் வழக்குப்பதிவு செய்து விசாரித்து வருகின்றனர்.\n📍 இடம்: இடங்கிமங்கலம் கிராமம், வெள்ளனூர் வடக்குத் தெரு, லால்குடி அருகே\n🗓️ நாள்: கடந்த 29ஆம் தேதி முதல் செவ்வாய்க்கிழமை வரை\n👮 நடவடிக்கை: லால்குடி போலீசார் வழக்குப்பதிவு செய்து விசாரணை\n\nLalgudi house theft 6 sovereigns gold, Rs.17,000 | Trichy news\n📍 லால்குடி, திருச்சி மாவட்டம் | 3 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Lalgudi #திருட்டு #TrichyNews",
+   "prompts": "A broken wooden front door of a village house in Idangimangalam, near Lalgudi in Trichy district, hangs open with its latch and lock forced, showing the entrance of a modest tiled-roof farmer's house. The narrow village street outside is lined with simple brick and plaster houses, a few bare trees, and a dusty mud-and-tar lane, with a low concrete compound wall and a small doorstep. Two Tamil Nadu police in khaki stand at a distance near the doorway, seen from behind, while a couple of neighbours in a lungi and a saree stand at the edge of the street, faces turned away. No vehicles are needed in frame beyond a single parked two-wheeler at the lane's edge. It is midday in bright daylight, with a clear sky and warm sun. Camera: eye level, 35 mm, wide enough to show the house front and the street. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up of an open steel almirah inside a village house in Lalgudi, its inner shelf emptied and its door hanging ajar, with a few folded clothes and a torn cloth bag left behind on the floor. A small pile of empty plastic and an old tin trunk sit beside it on a cement floor, and a single hanging bulb casts soft light into the dim room. A police officer in khaki stands at the edge of the frame, seen from behind, pointing at the open shelf while taking notes. It is daytime with light coming through a barred window. Camera: eye level, 35 mm, close enough to show the open almirah and the empty shelf as the key detail. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/02/6-sovereigns-of-gold-jewellery-stolen-from-a-farmers-house-near-lalgudi",
+   "published": "2026-12-02T22:42:51.969Z",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): 17 ('17 ஆயிரத்தை மா்ம நபா்கள் திருடிச் சென்றது தெரியவந்தது.')",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 1 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261202/14dc652e72637102.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261202/90211ae274347d06.jpg"
+   ]
+  },
+  {
+   "tamil_headline": "திருச்சி ஐயப்பன் கோயிலில் மகா அன்னதானம்: மழையிலும் காத்திருந்த பக்தர்கள்",
+   "english_headline": "Maha Annadanam at Trichy Ayyappan temple during Mandala Puja; devotees waited in line even in rain",
+   "category": "Temples & Events",
+   "location": "Major Chathiram? No - Major Saravanan Road, Trichy city, Trichy district",
+   "importance": "Medium",
+   "scope": "local",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "கோயில் நிகழ்வு",
+    "loc": "மேஜர் சரவணன் சாலை, திருச்சி",
+    "hl1": "திருச்சி ஐயப்பன் கோயிலில் மகா அன்னதானம்",
+    "hl2": "மழையிலும் காத்திருந்த",
+    "slides": [
+     {
+      "title": "என்ன நடந்தது?",
+      "lines": [
+       "மண்டல பூஜை விழாவை முன்னிட்டு மகா அன்னதானம்",
+       "திருச்சி ஐயப்ப சங்கம் சார்பில் நடைபெற்றது",
+       "ஆயிரக்கணக்கானோர் நீண்ட வரிசையில் உணவருந்தினர்"
+      ]
+     },
+     {
+      "title": "எங்கே, எப்போது?",
+      "lines": [
+       "மேஜர் சரவணன் சாலையில் உள்ள ஐயப்பன் கோயில்",
+       "புதன்கிழமை மகா அன்னதானம் நடைபெற்றது",
+       "டிச. 27 வரை 42ஆம் ஆண்டு மண்டல பூஜை"
+      ]
+     },
+     {
+      "title": "இனி என்ன?",
+      "lines": [
+       "டிச. 11 முதல் 18 வரை விசேஷ ஹோமங்கள்",
+       "டிச. 27 வரை மாலையில் ஆன்மிக இசை நிகழ்ச்சிகள்",
+       "தினமும் காலை 6.30 மணிக்கு பிரசாதம்"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "திருச்சி ஐயப்பன் கோயிலில் ஆயிரக்கணக்கான பக்தர்களுக்கு மகா அன்னதானம் வழங்கப்பட்டது. திருச்சி ஐயப்ப சங்கம் சார்பில் மண்டல பூஜை விழாவை முன்னிட்டு இந்த அன்னதானம் நடைபெற்றது. மேஜர் சரவணன் சாலையில் உள்ள இந்தக் கோயிலில் புதன்கிழமை நடைபெற்ற இந்நிகழ்வில் ஆயிரக்கணக்கானோர் நீண்ட வரிசையில் காத்திருந்து உணவருந்தினர். பிற்பகலில் மழை பெய்த போதும் பக்தர்கள் காத்திருந்து அன்னதானம் சாப்பிட்டனர். ஆண்டுக்கு ஒரு முறை மட்டும் திறக்கப்படும் கருப்பசாமி சந்நிதியில் புதன்கிழமை மாலை சிறப்பு பூஜைகள் நடைபெற்றன. ஏராளமான பக்தர்கள் வழிபட்டனர். வரும் சனிக்கிழமை காலை 8 மணிக்கு வலம்புரி சங்காபிஷேகம் நடைபெறும்; பூஜை முடிந்தவுடன் பக்தர்களுக்கு சங்குகள் கட்டணத்தில் வழங்கப்படும். டிசம்பர் 11 முதல் 18ஆம் தேதி வரை விசேஷ ஹோமங்கள் நடைபெறுகின்றன. டிசம்பர் 27 வரை மாலையில் ஆன்மிக இசை நிகழ்ச்சிகளும் நடைபெறும். மண்டல பூஜை நிறைவு பெறும் வரை தினமும் காலை முதல் இரவு வரை பூஜைகள், அபிஷேகம், லட்சார்ச்சனை, பக்திச் சொற்பொழிவு மற்றும் இன்னிசை நிகழ்வுகள் நடைபெறும். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🙏 திருச்சி ஐயப்பன் கோயிலில் மகா அன்னதானம்: மழையிலும் காத்திருந்த பக்தர்கள்\n\n📰 முழு விவரம்:\nதிருச்சி ஐயப்பன் கோயிலில் மண்டல பூஜை விழாவை முன்னிட்டு புதன்கிழமை மகா அன்னதானம் நடைபெற்றது. திருச்சி ஐயப்ப சங்கம் சார்பில் மேஜர் சரவணன் சாலையில் உள்ள இக்கோயிலில் டிசம்பர் 27 வரை 42ஆம் ஆண்டு மண்டல பூஜை நடைபெறுகிறது. ஆயிரக்கணக்கானோர் நீண்ட வரிசையில் காத்திருந்து உணவருந்தினர். பிற்பகலில் மழை பெய்த போதும் பக்தர்கள் காத்திருந்தனர்.\n📍 இடம்: மேஜர் சரவணன் சாலை, திருச்சி\n🗓️ நாள்: டிசம்பர் 2 (புதன்கிழமை)\n🙏 கருப்பசாமி சந்நிதியில் புதன்கிழமை மாலை சிறப்பு பூஜைகள்; வரும் சனிக்கிழமை காலை 8 மணிக்கு வலம்புரி சங்காபிஷேகம்\n🕕 தினமும் காலை 6.30 மணிக்கு பிரசாதம், மாலை 5.30 மணிக்கு கஞ்சி பிரசாதம்\n🎶 டிசம்பர் 11 முதல் 18 வரை விசேஷ ஹோமங்கள்; டிசம்பர் 27 வரை மாலையில் ஆன்மிக இசை நிகழ்ச்சிகள்\nமண்டல பூஜை நிறைவு வரை தினமும் பூஜைகள், அபிஷேகம், லட்சார்ச்சனை, பக்திச் சொற்பொழிவு, இன்னிசை நிகழ்வுகள் நடைபெறும்.\n\nTrichy Ayyappan temple Maha Annadanam | Trichy news\n📍 மேஜர் சரவணன் சாலை, திருச்சி | 2 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Trichy\n\n",
+   "prompts": "A long line of devotees, many in black or blue Ayyappan dhoti and veshti with dhoti-clad men, stands patiently in the rain outside the Ayyappan temple compound on Major Saravanan Road in Trichy city. Umbrellas and wet clothes show the afternoon rain, and the crowd stretches back past temple pillars and a tiled canopy. Volunteers in white shirts serve food from steel vessels at a covered serving area while the queue moves slowly forward. Some devotees wear sacred black and blue dhotis and carry plastic bags. Wet pavement reflects the grey overcast light. The temple gopuram with its painted tiers rises at the back of the scene. Shot at eye level, 35 mm, wide enough to show the full queue, the temple entrance and the rainy street. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of steel serving vessels and banana leaves piled with plain rice and sambar served at the Ayyappan temple annadanam counter, with a volunteer's hands in a white shirt ladling food. Wet, rain-speckled steel tumblers and leaf plates sit on a long table under a tarpaulin canopy. Devotees' bare feet and wet dhoti hems are visible at the bottom edge of the frame, standing in the queue. Behind them the damp concrete floor reflects grey afternoon light. Shot slightly from above at 35 mm, focused on the food and the hands serving it, with the rain and queue softly blurred in the background. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/02/திருச்சி-ஐயப்பன்-கோயிலில்-மண்டல-பூஜை-மகா-அன்னதானம்",
+   "published": "2026-12-02T22:36:51.773Z",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): 17 ('திருச்சியில் பிரசித்தி பெற்ற ஐயப்பன் கோயிலில் மண்டல பூஜை விழ')",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 1 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261202/6b47d51ee43d8f58.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261202/f2c920ca2d662dd7.jpg"
+   ]
+  },
+  {
+   "tamil_headline": "கொப்பம்பட்டியில் இன்று மின்தடை: காலை 10 முதல் மதியம் 3 மணி வரை",
+   "english_headline": "Power cut today 10 AM to 3 PM in Koppampatti, Thu Rengapuram and Thu Murugapatti areas (Thuraiyur)",
+   "category": "மின் தடை",
+   "location": "Koppampatti, Thu Rengapuram and Thu Murugapatti, Thuraiyur, Trichy district",
+   "importance": "High",
+   "scope": "local",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "மின் தடை",
+    "loc": "கொப்பம்பட்டி, த. முருங்கப்பட்டி",
+    "hl1": "கொப்பம்பட்டியில் இன்று மின்தடை",
+    "hl2": "காலை 10 – மதியம் 3 வரை",
+    "slides": [
+     {
+      "title": "எப்போது?",
+      "lines": [
+       "இன்று வியாழக்கிழமை",
+       "காலை <b>10 மணி</b> முதல் மதியம் <b>3 மணி</b> வரை",
+       "துணை மின் நிலைய பராமரிப்புப் பணி"
+      ]
+     },
+     {
+      "title": "எந்தப் பகுதிகள்?",
+      "lines": [
+       "து. ரெங்கநாதபுரம், கொப்பம்பட்டி",
+       "த. முருங்கப்பட்டி பகுதிகள்",
+       "துறையூர் மின் கோட்டத்துக்குள் உள்ள இடங்கள்"
+      ]
+     },
+     {
+      "title": "மற்ற பகுதிகள்",
+      "lines": [
+       "கிருஷ்ணாபுரம், நரசிங்கபுரம், கோவிந்தபுரம்",
+       "உப்பிலியபுரம், பச்சமலை, சோபனபுரம்",
+       "த. மங்கப்பட்டி, த.பாதர்பேட்டை உள்ளிட்ட இடங்கள்"
+      ]
+     },
+     {
+      "title": "தகவல்",
+      "lines": [
+       "துறையூர் மின் கோட்ட செயற்பொறியாளர் தெரிவித்தார்",
+       "பொன். ஆனந்தகுமார் இத்தகவலை வெளியிட்டார்",
+       "முன்கூட்டியே தேவையான பணிகளை முடித்துக்கொள்ளுங்கள்"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "துறையூரில் இன்று மதியம் 3 மணி வரை மின்தடை. இன்று வியாழக்கிழமை காலை 10 மணி முதல் மதியம் 3 மணி வரை மின்சாரம் இருக்காது. துறையூர் மின் கோட்டத்துக்கு உட்பட்ட து ரெங்கநாதபுரம், கொப்பம்பட்டி, த முருங்கப்பட்டி பகுதிகளில் மின்தடை இருக்கும். துணை மின் நிலையப் பராமரிப்புப் பணி நடைபெறுவதால் இந்த மின்தடை செய்யப்படுகிறது. கிருஷ்ணாபுரம், நரசிங்கபுரம், கோவிந்தபுரம், மருவத்தூர், செல்லிப்பாளையம், உப்பிலியபுரம், பச்சமலை, சோபனபுரம், த மங்கப்பட்டி, த பாதர்பேட்டை உள்ளிட்ட பல ஊர்களிலும் மின்சாரம் இருக்காது. இத்தகவலைத் துறையூர் மின் கோட்ட செயற்பொறியாளர் பொன். ஆனந்தகுமார் தெரிவித்தார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "⚡ கொப்பம்பட்டியில் இன்று மின்தடை: காலை 10 – மதியம் 3 மணி வரை\n\n📰 முழு விவரம்:\nதுறையூர் மின் கோட்டத்துக்கு உட்பட்ட து. ரெங்கநாதபுரம், கொப்பம்பட்டி, த. முருங்கப்பட்டி பகுதிகளில் இன்று (டிசம்பர் 3, வியாழக்கிழமை) மின்சாரம் இருக்காது.\nதுணை மின் நிலையப் பராமரிப்புப் பணியே காரணம்.\n🕘 நேரம்: காலை 10 மணி முதல் மதியம் 3 மணி வரை\n🏘️ பகுதிகள்: கிருஷ்ணாபுரம், நரசிங்கபுரம், கோவிந்தபுரம், து. ரெங்கநாதபுரம், மருவத்தூர், செல்லிப்பாளையம், செங்காட்டுப்பட்டி, வேங்கடத்தானூர், பெருமாள்பாளையம், பச்சமலை, கொப்பம்பட்டி, உப்பிலியபுரம், வைரிச்செட்டிப்பாளையம், பி. மேட்டூர், காஞ்சேரிமலை புதூர், சோபனபுரம், த. முருங்கப்பட்டி, த. மங்கப்பட்டி, த.பாதர்பேட்டை\n📞 தகவல்: துறையூர் மின் கோட்ட செயற்பொறியாளர் பொன். ஆனந்தகுமார்\n\nThuraiyur power cut today 10 AM to 3 PM | Trichy news\n📍 கொப்பம்பட்டி, துறையூர், திருச்சி மாவட்டம் | 3 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Thuraiyur #மின்தடை #TrichyNews",
+   "prompts": "A TNEB lineman in khaki uniform climbs a concrete pole beside a rural road in Thuraiyur, working on a transformer during a scheduled power shutdown. The place is a quiet village street in Koppampatti area of Trichy district, with single-storey brick houses with tiled roofs, a few shops with their shutters half open and no lights on, and a dry tree shading the lane. Two other TNEB workers stand below at the base of the pole, one holding a long insulated rod, seen from behind and at a distance. A two-wheeler is parked by the roadside and a few villagers stand in doorways, faces turned away from the camera. The power lines overhead are slack and disconnected. It is bright midday daylight with a clear sky, around 11 AM. Camera: eye level, 35 mm lens, wide enough to show the pole, the lane and the houses. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up of a TNEB substation transformer on a concrete base in a village outskirts setting near Thuraiyur, its metal casing and porcelain insulators dull in the midday sun, with a set of disconnected cables and a lineman's tool bag resting on the ground beside it. Behind the equipment, a grey concrete wall and a patch of dry grass show the rural edge of Koppampatti. A pair of insulated rubber gloves and a long wooden-handled tool lie on the ground, signalling active maintenance work. No people are in sharp focus; a worker's blurred khaki-clad figure stands far in the background. Bright daylight, clear sky, around noon, with harsh shadows under the transformer. Camera: slightly high angle, 50 mm lens, shallow depth of field to isolate the transformer and tools. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/02/power-outage-today-in-koppampatti-tu-renganathapuram-and-ta-murungapatti",
+   "published": "2026-12-02T22:42:12.752Z",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script sentence 1 (heard in the first 3 seconds) must name the place 'கொப்பம்பட்டி' and the news itself, e.g. 'கொப்பம்பட்டி-இல் ... 3 பேர் கைது.' - viewers decide in 3 seconds whether the news is about their area",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261202/83a083d256802b1c.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261202/42074e368723c45b.jpg"
    ]
   }
  ]
