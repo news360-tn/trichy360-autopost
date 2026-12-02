@@ -87,34 +87,34 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-01 | `dc34d10` | stories shared / Instagram pause |
-| 2026-12-01 | `08a5cfe` | Facebook: no fixed 24 h wait after a Meta block - Meta's own time, else re-check in 15 min; a blocked news waits and posts when Facebook allows again |
-| 2026-12-01 | `f8b8ab7` | stories shared / Instagram pause |
-| 2026-12-01 | `908da66` | stories shared / Instagram pause |
-| 2026-12-01 | `101ea84` | stories shared / Instagram pause |
-| 2026-12-01 | `ca110ea` | stories shared / Instagram pause |
-| 2026-12-01 | `ffbea7b` | stories shared / Instagram pause |
-| 2026-12-01 | `4c66034` | stories shared / Instagram pause |
-| 2026-12-01 | `b81a827` | Pause YouTube auto-upload (Google Cloud YouTube project restricted); Instagram and Facebook unchanged |
-| 2026-12-01 | `ce3472a` | stories shared / Instagram pause |
-| 2026-12-01 | `f0c7199` | stories shared / Instagram pause |
-| 2026-12-01 | `9352316` | stories shared / Instagram pause |
-| 2026-12-01 | `54120e5` | stories shared / Instagram pause |
-| 2026-12-01 | `2c86322` | stories shared / Instagram pause |
-| 2026-12-01 | `dadf590` | stories shared / Instagram pause |
-| 2026-12-01 | `becd38c` | stories shared / Instagram pause |
-| 2026-12-01 | `8473794` | stories shared / Instagram pause |
-| 2026-12-01 | `f1f948d` | stories shared / Instagram pause |
-| 2026-12-01 | `d38cadd` | stories shared / Instagram pause |
-| 2026-12-01 | `b4fcbd4` | feat(trichy): news360t district-news reel templates with classic fallback |
-| 2026-12-01 | `c310337` | stories shared / Instagram pause |
-| 2026-12-01 | `db67ef4` | stories shared / Instagram pause |
-| 2026-12-01 | `77730f3` | stories shared / Instagram pause |
-| 2026-12-01 | `17d9f42` | stories shared / Instagram pause |
-| 2026-12-01 | `bd4ab2a` | stories shared / Instagram pause |
-| 2026-12-01 | `b40ca18` | stories shared / Instagram pause |
-| 2026-12-01 | `5fa8c23` | stories shared / Instagram pause |
-| 2026-12-01 | `4efae56` | stories shared / Instagram pause |
-| 2026-12-01 | `cf945bf` | stories shared / Instagram pause |
-| 2026-12-01 | `22cee96` | pick: written and posted |
+| 2026-12-02 | `72131ba` | Remove the news360t Trichy district reel templates (T1-T10); back to the existing classic reel4 design |
+| 2026-12-02 | `fc26b6a` | stories shared / Instagram pause |
+| 2026-12-02 | `ed88142` | stories shared / Instagram pause |
+| 2026-12-02 | `54d1ea4` | history posted |
+| 2026-12-02 | `2c3344f` | stories shared / Instagram pause |
+| 2026-12-02 | `f01347c` | facebook RN-257 |
+| 2026-12-02 | `3fc0f20` | posted RN-257 |
+| 2026-12-02 | `0f346de` | stories shared / Instagram pause |
+| 2026-12-02 | `357d4d7` | facebook RN-267 |
+| 2026-12-02 | `a383f09` | posted RN-267 |
+| 2026-12-02 | `1324d95` | stories shared / Instagram pause |
+| 2026-12-02 | `775b988` | stories shared / Instagram pause |
+| 2026-12-02 | `e32acfe` | stories shared / Instagram pause |
+| 2026-12-02 | `fcfdfa0` | stories shared / Instagram pause |
+| 2026-12-02 | `feaaa40` | facebook RN-272 |
+| 2026-12-02 | `27af0a4` | posted RN-272 |
+| 2026-12-02 | `0751fcf` | stories shared / Instagram pause |
+| 2026-12-02 | `fd799ef` | stories shared / Instagram pause |
+| 2026-12-02 | `0306026` | posting error noted RN-272 |
+| 2026-12-02 | `6522058` | stories shared / Instagram pause |
+| 2026-12-02 | `4d5c016` | stories shared / Instagram pause |
+| 2026-12-02 | `41aa290` | stories shared / Instagram pause |
+| 2026-12-02 | `c36e43e` | stories shared / Instagram pause |
+| 2026-12-02 | `6c5614f` | stories shared / Instagram pause |
+| 2026-12-02 | `2daa900` | rasipalan posted |
+| 2026-12-02 | `bbd710b` | pick: picked news saved |
+| 2026-12-02 | `698d34f` | pick: picked news saved |
+| 2026-12-02 | `5f9623e` | pick: list sent |
+| 2026-12-02 | `7db45d2` | stories shared / Instagram pause |
+| 2026-12-02 | `efebe25` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
