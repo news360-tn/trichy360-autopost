@@ -87,34 +87,34 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-02 | `72131ba` | Remove the news360t Trichy district reel templates (T1-T10); back to the existing classic reel4 design |
-| 2026-12-02 | `fc26b6a` | stories shared / Instagram pause |
-| 2026-12-02 | `ed88142` | stories shared / Instagram pause |
-| 2026-12-02 | `54d1ea4` | history posted |
-| 2026-12-02 | `2c3344f` | stories shared / Instagram pause |
-| 2026-12-02 | `f01347c` | facebook RN-257 |
-| 2026-12-02 | `3fc0f20` | posted RN-257 |
-| 2026-12-02 | `0f346de` | stories shared / Instagram pause |
-| 2026-12-02 | `357d4d7` | facebook RN-267 |
-| 2026-12-02 | `a383f09` | posted RN-267 |
-| 2026-12-02 | `1324d95` | stories shared / Instagram pause |
-| 2026-12-02 | `775b988` | stories shared / Instagram pause |
-| 2026-12-02 | `e32acfe` | stories shared / Instagram pause |
-| 2026-12-02 | `fcfdfa0` | stories shared / Instagram pause |
-| 2026-12-02 | `feaaa40` | facebook RN-272 |
-| 2026-12-02 | `27af0a4` | posted RN-272 |
-| 2026-12-02 | `0751fcf` | stories shared / Instagram pause |
-| 2026-12-02 | `fd799ef` | stories shared / Instagram pause |
-| 2026-12-02 | `0306026` | posting error noted RN-272 |
-| 2026-12-02 | `6522058` | stories shared / Instagram pause |
-| 2026-12-02 | `4d5c016` | stories shared / Instagram pause |
-| 2026-12-02 | `41aa290` | stories shared / Instagram pause |
-| 2026-12-02 | `c36e43e` | stories shared / Instagram pause |
-| 2026-12-02 | `6c5614f` | stories shared / Instagram pause |
-| 2026-12-02 | `2daa900` | rasipalan posted |
-| 2026-12-02 | `bbd710b` | pick: picked news saved |
-| 2026-12-02 | `698d34f` | pick: picked news saved |
-| 2026-12-02 | `5f9623e` | pick: list sent |
-| 2026-12-02 | `7db45d2` | stories shared / Instagram pause |
-| 2026-12-02 | `efebe25` | stories shared / Instagram pause |
+| 2026-12-02 | `9c9b6f7` | chore: remove unused torchaudio stub and stale copied docs |
+| 2026-12-02 | `f2e98c7` | stories shared / Instagram pause |
+| 2026-12-02 | `82c942c` | stories shared / Instagram pause |
+| 2026-12-02 | `b90e4b4` | stories shared / Instagram pause |
+| 2026-12-02 | `3d4fae3` | stories shared / Instagram pause |
+| 2026-12-02 | `b91f588` | facebook RN-270 |
+| 2026-12-02 | `a371941` | posted RN-270 |
+| 2026-12-02 | `e5c3147` | stories shared / Instagram pause |
+| 2026-12-02 | `ea662cf` | stories shared / Instagram pause |
+| 2026-12-02 | `5dc5d4b` | stories shared / Instagram pause |
+| 2026-12-02 | `67031ee` | stories shared / Instagram pause |
+| 2026-12-02 | `393dc32` | goldrate posted |
+| 2026-12-02 | `9b3c189` | stories shared / Instagram pause |
+| 2026-12-02 | `f180b6b` | stories shared / Instagram pause |
+| 2026-12-02 | `b8e4af0` | stories shared / Instagram pause |
+| 2026-12-02 | `3935811` | pick: written and posted |
+| 2026-12-02 | `621ba83` | facebook RN-273 |
+| 2026-12-02 | `99ec440` | posted RN-273 |
+| 2026-12-02 | `230600b` | stories shared / Instagram pause |
+| 2026-12-02 | `54cb388` | pick: picked news saved |
+| 2026-12-02 | `8c3ce7f` | stories shared / Instagram pause |
+| 2026-12-02 | `3b654f3` | pick: picked news saved |
+| 2026-12-02 | `389a395` | pick: list sent |
+| 2026-12-02 | `8588602` | stories shared / Instagram pause |
+| 2026-12-02 | `996323e` | pick: written and posted |
+| 2026-12-02 | `f202121` | stories shared / Instagram pause |
+| 2026-12-02 | `4697692` | facebook RN-271 |
+| 2026-12-02 | `d74b5ce` | posted RN-271 |
+| 2026-12-02 | `4c27335` | stories shared / Instagram pause |
+| 2026-12-02 | `e70f8d1` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
