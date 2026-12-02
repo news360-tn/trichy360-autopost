@@ -95,7 +95,8 @@
    "category": "கல்வி",
    "score": 6.5,
    "power_cut": false,
-   "listed_at": "2026-12-02T06:26:47.034606+05:30"
+   "listed_at": "2026-12-02T06:26:47.034606+05:30",
+   "picked_at": "2026-12-02T06:28:57.049568+05:30"
   },
   "Cc56bff0": {
    "id": "Cc56bff0",
@@ -107,7 +108,8 @@
    "category": "பொது",
    "score": 2.63,
    "power_cut": false,
-   "listed_at": "2026-12-02T06:26:47.034606+05:30"
+   "listed_at": "2026-12-02T06:26:47.034606+05:30",
+   "picked_at": "2026-12-02T06:28:57.049570+05:30"
   }
  },
  "rounds": {
@@ -646,8 +648,18 @@
    ],
    "sent": false,
    "deadline": "2026-12-02T07:26:47.034606+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 3 of 2 by insights",
+    "ids": [
+     "C1ba734c",
+     "Cc56bff0"
+    ],
+    "at": "2026-12-02T06:28:57.049557+05:30"
+   },
+   "written": [
+    "C1ba734c",
+    "Cc56bff0"
+   ]
   }
  },
  "retry": {
