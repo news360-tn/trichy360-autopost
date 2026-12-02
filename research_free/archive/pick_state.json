@@ -108,7 +108,8 @@
    "category": "ரயில்",
    "score": 6.16,
    "power_cut": false,
-   "listed_at": "2026-12-02T09:07:35.399466+05:30"
+   "listed_at": "2026-12-02T09:07:35.399466+05:30",
+   "picked_at": "2026-12-02T09:11:24.382765+05:30"
   }
  },
  "rounds": {
@@ -647,8 +648,16 @@
    ],
    "sent": false,
    "deadline": "2026-12-02T10:07:35.399466+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 3 of 1 by insights",
+    "ids": [
+     "C543fd67"
+    ],
+    "at": "2026-12-02T09:11:24.382757+05:30"
+   },
+   "written": [
+    "C543fd67"
+   ]
   }
  },
  "retry": {
