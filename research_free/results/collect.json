@@ -3,102 +3,115 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://tamil.oneindia.com/news/trichirappalli/vijays-emotional-gesture-helps-mother-get-temporary-job-for-daughter-in-trichy-850187.html",
+  "manual link added: https://tamil.oneindia.com/news/trichirappalli/why-tn-deputy-speaker-m-ravisankar-skipped-cm-vijays-trichy-event-amid-assault-case-850235.html",
   "candidate filter: collected=1",
   "to write: 1 Trichy district candidates (max 1 stories)",
   "round: top 1 of 1 candidates",
   "candidates waiting: 1 Trichy; time left 79 min",
-  "try (N) manual=True: https://tamil.oneindia.com/news/trichirappalli/vijays-emotio",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
+  "try (N) manual=True: https://tamil.oneindia.com/news/trichirappalli/why-tn-deputy",
+  "real photo from the source (Oneindia Tamil) for 'CM Vijay's Trichy roadshow: Deputy Speak'",
+  "auto images: 1 of 1 stories ({})",
   "posting job started at once",
-  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 78 min",
+  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 72 min",
   "filed: 1 Trichy district stories (target 1), reels only",
   "queue: 0 news waiting to be written",
   "All News sheet: {\"ok\":true,\"added\":1,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok gemini/gemini-3.6-flash (48s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.6-flash",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.5-flash",
-  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
-  "dead for this round: gemini/gemini-3-flash-preview",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "dead for this round: groq/openai/gpt-oss-120b",
+  "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "poor answer - skipped for 30 min: gemini/gemini-3.6-flash",
+  "fail gemini/gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "poor answer - skipped for 30 min: gemini/gemini-3.5-flash",
+  "ok gemini/gemini-3-flash-preview (24s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok gemini/gemini-3-flash-preview (12s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok groq/qwen/qwen3.8-27b (3s)",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok groq/openai/gpt-oss-120b (6s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "switching away from groq/qwen/qwen3.8-27b for 10 min",
-  "ok anthropic/claude-haiku-5-5",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "ok groq/openai/gpt-oss-120b (2s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "dead for this round: groq/openai/gpt-oss-120b",
+  "ok groq/qwen/qwen3.8-27b (1s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
  ],
  "stories": [
   {
-   "tamil_headline": "திருச்சியில் மகளுக்கு அரசு வேலை கோரிக்கை: முதல்வர் விஜய் உடனடி உத்தரவு",
-   "english_headline": "Trichy mother asks govt job for daughter; CM Vijay orders immediate temporary posting at Trichy Government Hospital",
+   "tamil_headline": "திருச்சியில் முதல்வர் விஜய் ரோடு ஷோ: துணை சபாநாயகர் ரவிசங்கர் புறக்கணிப்பு",
+   "english_headline": "CM Vijay's Trichy roadshow: Deputy Speaker Ravi Sankar excluded following assault controversy",
    "category": "Government & Services",
-   "location": "Trichy city and Antharanallur area, Trichy district",
+   "location": "Trichy city, Trichy district",
    "importance": "High",
-   "scope": "",
+   "scope": "district",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "அரசு வேலை உதவி",
-    "loc": "அந்தநல்லூர், திருச்சி",
-    "hl1": "மகளுக்கு அரசு வேலை: முதல்வர் உத்தரவு",
-    "hl2": "தற்காலிகப் பணி வழங்கப்பட்டது",
+    "cat": "அரசியல் பரபரப்பு",
+    "loc": "திருச்சி",
+    "hl1": "திருச்சியில் முதல்வர் விஜய் ரோடு ஷோ",
+    "hl2": "துணை சபாநாயகர் புறக்கணிப்பு",
     "slides": [
      {
-      "title": "என்ன நடந்தது?",
+      "title": "முதல்வர் வருகை",
       "lines": [
-       "திருச்சி அரசு நிகழ்ச்சியில் வளர்மதி கோரிக்கை வைத்தார்",
-       "கணவர் தனசேகர் மின்சாரம் தாக்கி உயிரிழந்தார்",
-       "நர்சிங் படித்த மகள் யோகலட்சுமிக்கு வேலை கேட்டார்"
+       "திருச்சியில் முதல்வர் விஜய் நேற்று வருகை",
+       "<b>8 கிலோமீட்டர்</b> தூரம் பிரம்மாண்ட ரோடு ஷோ",
+       "பல்வேறு நலத்திட்டங்களைத் தொடங்கி வைத்தார்"
       ]
      },
      {
-      "title": "உடனடி உதவி",
+      "title": "யார் புறக்கணிப்பு?",
       "lines": [
-       "தொழிலாளர் நலவாரியம் மூலம் <b>ரூ.5 லட்சம்</b> இழப்பீடு",
-       "முதல்வர் விஜய் உரிய நடவடிக்கை எடுப்பதாக உறுதி",
-       "அதிகாரிகளுக்கு உடனடி அறிவுறுத்தல்கள் வழங்கினார்"
+       "துணை சபாநாயகர் ரவிசங்கர் பங்கேற்கவில்லை",
+       "துறையூர் சட்டமன்ற உறுப்பினர் புறக்கணிப்பு",
+       "கட்சித் தலைமை உத்தரவிட்டதாகத் தகவல்"
       ]
      },
      {
-      "title": "பணி நியமனம்",
+      "title": "என்ன காரணம்?",
       "lines": [
-       "திருச்சி அரசு மருத்துவமனையில் தற்காலிகப் பணி",
-       "பணி நியமன ஆணையை அமைச்சர் ரமேஷ் வழங்கினார்",
-       "குடும்பத்துக்கு வருமானம் கிடைக்க வழி ஏற்பட்டது"
+       "துறையூரைச் சேர்ந்த நபர் தாக்கப்பட்டதாகப் புகார்",
+       "நவம்பர் <b>8</b>-ல் நடந்ததாகக் கூறப்படும் சம்பவம்",
+       "சென்னை உயர் நீதிமன்றத்தில் வழக்கு நிலுவை"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சியில் கணவரை இழந்த தாய்க்கு முதல்வர் விஜய் உடனடி உதவி அறிவித்தார். அந்தநல்லூர் அருகே போச்சம்பட்டியைச் சேர்ந்த 42 வயது வளர்மதியின் கணவர் தனசேகர், தச்சுத் தொழிலாளியாக வேலை செய்தபோது மின்சாரம் தாக்கி உயிரிழந்தார். வாதநோயால் பாதிக்கப்பட்டுள்ளதால், அவரால் தொடர்ந்து வேலைக்குச் செல்ல முடியவில்லை. இதையடுத்து, திருச்சியில் நடந்த அரசு நலத்திட்ட நிகழ்ச்சியில், தொழிலாளர் நலவாரியம் மூலம் ரூ.5 லட்சம் இழப்பீட்டை முதல்வர் விஜய் வழங்கினார். அப்போது, நர்சிங் படித்த தனது மகள் யோகலட்சுமிக்கு அரசு வேலை கேட்டார். கோரிக்கையைக் கேட்டதும், உரிய நடவடிக்கை எடுப்பதாக முதல்வர் உறுதியளித்து, அதிகாரிகளுக்கு அங்கேயே அறிவுறுத்தல்களையும் வழங்கினார். இதனால், யோகலட்சுமிக்கு திருச்சி அரசு மருத்துவமனையில் தற்காலிகப் பணி வழங்கப்பட்டது. பணி நியமன ஆணையை அமைச்சர் ரமேஷ் நேரில் சென்று வழங்கினார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🏛️ கணவரை இழந்த தாயின் கோரிக்கைக்கு முதல்வர் விஜய் உடனடி நடவடிக்கை\n\n📰 முழு விவரம்:\nதிருச்சியில் நடந்த அரசு நலத்திட்ட நிகழ்ச்சியில் அந்தநல்லூர் அருகே போச்சம்பட்டியைச் சேர்ந்த வளர்மதி (42 வயது) கோரிக்கை வைத்தார். அவரது கணவர் தனசேகர், தச்சுத் தொழிலாளியாக வேலை செய்தபோது மின்சாரம் தாக்கி உயிரிழந்தார். வாதநோயால் பாதிக்கப்பட்டுள்ள வளர்மதியால் தொடர்ந்து வேலைக்குச் செல்ல முடியவில்லை.\n💰 தொழிலாளர் நலவாரியம் மூலம் ரூ.5 லட்சம் இழப்பீடு முதல்வர் விஜய் வழங்கினார்.\n🎓 நர்சிங் படிப்பை முடித்த மகள் யோகலட்சுமிக்கு அரசு வேலை கேட்டார். உரிய நடவடிக்கை எடுப்பதாக முதல்வர் உறுதியளித்து, அதிகாரிகளுக்கு அங்கேயே அறிவுறுத்தல்கள் வழங்கினார்.\n🏥 யோகலட்சுமிக்கு திருச்சி அரசு மருத்துவமனையில் தற்காலிகப் பணி வழங்கப்பட்டது. பணி நியமன ஆணையை அமைச்சர் ரமேஷ் நேரில் சென்று வழங்கினார்.\n🛣️ அதே நாளில், அரசு மருத்துவமனை நிகழ்ச்சிக்குப் பின் முதல்வர் விஜய் ரோடு ஷோவாகப் புறப்பட்டார். மாருதி மருத்துவமனை அருகே சாலைத் தடுப்பு சரிந்து சிலர் கீழே விழுந்தனர். வேனிலிருந்து இதைக் கவனித்த முதல்வர் வாகனத்தை நிறுத்தச் சொல்லி, கீழே இறங்கி விழுந்தவர்களிடம் அடிபட்டுள்ளதா என்று விசாரித்தார். அதன்பிறகு மீண்டும் வேனில் ஏறி தனது பயணத்தைத் தொடர்ந்தார்.\n\nTrichy mother seeks govt job for daughter, CM Vijay orders action | Trichy news\n📍 திருச்சி மாவட்டம் | 2 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Antharanallur",
-   "prompts": "A middle-aged Tamil woman in a cotton saree and a young nursing graduate in a plain salwar stand before a government official at a table in a government office hall of Trichy Government Hospital, where a formal appointment order is being handed over. Seen from behind and slightly to the side, the mother's hand rests on her daughter's shoulder as a uniformed official, seated behind a wooden desk with files and a steel water jug, extends a folded paper. Along the back wall, a few men in shirts and veshtis and a khaki-uniformed police constable stand near a tall window with daylight coming in. The hospital hall has plain white walls, ceiling fans and a row of plastic chairs. Daylight from the window, a normal indoor government office look, shot at eye level with a 35 mm lens wide enough to show the whole room and the desk. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up of a road barrier of steel and wood on a Trichy city road near the government hospital, one section bent and tipped over onto the tarmac. Scattered on the road beside it are a few plastic chappals and a dropped cloth bag, with a Trichy town bus and a few two-wheelers parked at the kerb behind. In the far background, blurred figures of men in shirts and trousers stand back at a distance while a khaki-uniformed police constable steadies the remaining barriers. Daylight, dusty tarmac, a little roadside dust, plain concrete footpath edge. Shot at knee height with a 35 mm lens so the toppled barrier fills the frame and the people appear small and out of focus. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://tamil.oneindia.com/news/trichirappalli/vijays-emotional-gesture-helps-mother-get-temporary-job-for-daughter-in-trichy-850187.html",
-   "published": "2026-12-02T12:26:30+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b) - NOT CLEAN, held from posting - problems: reel_script has 90 words; need 100-160 (the key facts once each, in at most 90 seconds; every other detail goes in the caption's 📰 முழு விவரம் block); hl1 (the first headline on screen) must name the place 'அந்தநல்லூர்', e.g. 'அந்தநல்லூர்: ...' or 'அந்தநல்லூர்-இல் ...' - viewers share news of their own area",
-   "note": "free-model draft anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b, 13 attempt(s), 2 validator problem(s)",
+   "reel_script": "திருச்சியில் முதல்வர் விஜய் ரோடு ஷோவில் துணை சபாநாயகர் ரவிசங்கர் புறக்கணிப்பு. திருச்சி விமான நிலையம் முதல் அரசு மருத்துவமனை வரை 8 கிலோமீட்டர் தூரத்திற்கு முதல்வர் விஜய் நேற்று பிரம்மாண்ட ரோடு ஷோ நடத்தினார். இந்த விழாவில் 70 வயதுக்கு மேற்பட்ட முதியவர்களுக்கான மருத்துவக் காப்பீட்டுத் திட்டத்தை முதல்வர் தொடங்கி வைத்தார். மேலும் பிறந்த குழந்தைகளுக்குத் தாய்மாமன் தங்க மோதிரம் வழங்கும் திட்டத்தையும் முதல்வர் தொடங்கி வைத்தார். இந்த நிகழ்ச்சிகளில் மாவட்டத்தின் மற்ற சட்டமன்ற உறுப்பினர்கள் பங்கேற்ற நிலையில், துறையூர் சட்டமன்ற உறுப்பினர் ரவிசங்கர் எங்குமே காணப்படவில்லை. கடந்த நவம்பர் 8ஆம் தேதி துறையூரைச் சேர்ந்த நபர் ஒருவரைத் தாக்கியதாகத் துணை சபாநாயகர் ரவிசங்கர் மீது புகார் எழுந்தது. இது தொடர்பான வீடியோ சமூக வலைதளங்களில் வெளியாகிப் பரபரப்பை ஏற்படுத்தியது. பாதிக்கப்பட்ட நபர் மிரட்டப்பட்டுச் சமாதான வீடியோ எடுக்கப்பட்டதாகத் தற்போது சென்னை உயர் நீதிமன்றத்தில் வழக்குத் தொடரப்பட்டுள்ளது. இந்த வழக்கால் அரசுக்குத் தர்மசங்கடம் ஏற்படுவதைத் தவிர்க்கவே ரவிசங்கரை ஒதுங்கி இருக்குமாறு தமிழக வெற்றிக் கழகத் தலைமை அறிவுறுத்தியது. எதிர்க்கட்சிகளின் விமர்சனத்தைத் தவிர்க்கவே கட்சி மேலிடம் இந்த முடிவை எடுத்துள்ளதாக அரசியல் வட்டாரங்கள் தெரிவிக்கின்றன. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 திருச்சியில் முதல்வர் விஜய் ரோடு ஷோ: துணை சபாநாயகர் ரவிசங்கர் புறக்கணிப்பு\n\n📰 முழு விவரம்:\nதிருச்சி மாவட்டத்தில் முதலமைச்சர் விஜய் நேற்று பல்வேறு அரசு நலத்திட்டங்களைத் தொடங்கி வைத்தார். திருச்சி விமான நிலையத்தில் இருந்து அரசு மருத்துவமனை வரை சுமார் 8 கிலோமீட்டர் தூரத்திற்குப் பிரம்மாண்ட ரோடு ஷோ நடைபெற்றது. இதில் 70 வயதுக்கு மேற்பட்ட முதியவர்களுக்கான மருத்துவக் காப்பீட்டுத் திட்டம் மற்றும் குழந்தைகளுக்குத் தங்க மோதிரம் வழங்கும் திட்டங்கள் தொடங்கப்பட்டன. \n\nஆனால், துறையூர் சட்டமன்ற உறுப்பினர் மற்றும் துணை சபாநாயகருமான ரவிசங்கர் இந்த நிகழ்வுகளில் எங்குமே காணப்படவில்லை. கடந்த நவம்பர் 8-ஆம் தேதி, குடிநீர் தட்டுப்பாடு குறித்து முறையிட வந்த நபர் ஒருவரைத் தாக்கியதாக ரவிசங்கர் மீது புகார் உள்ளது. பாதிக்கப்பட்ட நபர் மிரட்டப்பட்டுச் சமாதான வீடியோ எடுக்கப்பட்டதாகக் கூறி சென்னை உயர் நீதிமன்றத்தில் வழக்குத் தொடரப்பட்டுள்ளது. இந்த வழக்கால் அரசுக்குத் தர்மசங்கடம் ஏற்படுவதைத் தவிர்க்கவே, ரவிசங்கரை விழாக்களில் பங்கேற்க வேண்டாம் எனத் தமிழக வெற்றிக் கழகத் தலைமை அறிவுறுத்தியதாகத் தகவல்கள் வெளியாகியுள்ளன.\n\n📍 இடம்: திருச்சி மாநகரம்\n🗓️ நாள்: 1 டிசம்பர் 2026\nℹ️ மக்கள் கவனத்திற்கு: முதியோர் காப்பீடு மற்றும் தங்க மோதிரம் வழங்கும் திட்டங்கள் தொடங்கப்பட்டுள்ளன.\n\nCM Vijay Trichy roadshow | Deputy Speaker Ravi Sankar controversy\n📍 Trichy city, Trichy | 02 December 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Thuraiyur #Vijay #திருச்சி",
+   "prompts": "A motorcade of official cars moves slowly along the wide, paved road connecting Trichy Airport to the Government Hospital. The Chief Minister stands in the open-top vehicle, waving to the crowd lining the 8-kilometer stretch. Local MLAs in white shirts and veshtis stand beside him, smiling and greeting the public. The road is lined with barriers and police officers in khaki uniforms directing traffic. The atmosphere is festive with flags and banners visible in the background, though no readable text is shown. The scene captures the scale of the government roadshow with the CM at the center, surrounded by supporters and officials, highlighting the public nature of the event where the Deputy Speaker is notably absent from the visible group of leaders. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up view of a table set up at the launch site, displaying small gold rings arranged neatly on a white cloth, representing the newborn scheme being launched. Behind the table, the blurred figures of officials in formal attire stand, with one person’s hand reaching out to gesture towards the rings. The background shows the edge of the motorcade and the busy road with two-wheelers and autorickshaws waiting. The focus remains on the gold rings as the key object of the scheme, with the bright daylight illuminating the metallic shine of the jewelry, emphasizing the specific government service being inaugurated during the roadshow. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://tamil.oneindia.com/news/trichirappalli/why-tn-deputy-speaker-m-ravisankar-skipped-cm-vijays-trichy-event-amid-assault-case-850235.html",
+   "published": "2026-12-02T14:22:12+05:30",
+   "verification": "DRAFT (gemini/gemini-3-flash-preview) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): மண்ணச்சநல்லூர் ('இது தொடர்பான வீடியோவும் சமூக வலைதளங்களில் வெளியாகி வைரலானது.'); 6 ('ஆனால், அடுத்த சில மணி நேரங்களிலேயே மீண்டும் வீடியோ வெளியிட்ட')",
+   "note": "free-model draft gemini/gemini-3-flash-preview, 2 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261202/68b20348cb5b22fe.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261202/923f7bf26ed86588.jpg"
-   ]
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261202/31907f8533f750f5.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261202/282a261495e764b3.jpg"
+   ],
+   "real_photo": "Oneindia Tamil"
   }
  ]
 }
