@@ -1,44 +1,36 @@
-00:29:41 round 2026-12-03_00: news published 02 Dec 22:28 -> 03 Dec 00:29 (ஒன்இந்தியா, தினமலர், தினமணி, தினகரன், தினத்தந்தி, மாலைமலர், இந்து தமிழ், பாலிமர், விகடன், ஏபிபி நாடு, நியூஸ்18 தமிழ், இந்தியன் எக்ஸ்பிரஸ் தமிழ், புதிய தலைமுறை, தந்தி டிவி, சமயம் தமிழ் - Trichy)
-00:29:41    + news published since 02 Dec 00:29 that no earlier round found (listed / indexed late) - never one already listed or posted
-00:29:41 insights 2026-12-03T00:29+05:30 (284 reels): topic weights {'accident': 0.92, 'crime': 0.74, 'power_cut': 0.57, 'civic': -0.37, 'education': -0.5, 'politics': 0.03, 'weather': -0.5, 'temple': -0.38, 'poultry_agri': -0.5}; best openings ['🚨 திருச்சி அருகே போதாவூரில் விவசாயி வெட்டிக் கொலை', '🚨 குழுமணியில் விவசாயி வெட்டிக் கொலை: ஒரே குடும்பத்தைச் சேர்ந்த 5 பேர் சரண்']
-00:40:59 from_google dinamalar.com 'திருச்சி' failed: 503 Server Error: Service Unavailable for url: https://news.google.com/rss/searc
-00:40:59 from_google dinamani.com 'திருச்சி' failed: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?
-00:40:59 from_google dinamalar.com 'திருச்சிராப்பள்ளி' failed: 503 Server Error: Service Unavailable for url: https://news.google.com/rss/searc
-00:40:59 from_google dinamani.com 'திருச்சிராப்பள்ளி' failed: 503 Server Error: Service Unavailable for url: https://news.google.com/rss/searc
-00:40:59 from_google dinamalar.com 'மணப்பாறை' failed: 503 Server Error: Service Unavailable for url: https://news.google.com/rss/searc
-00:40:59 from_google dinamani.com 'மணப்பாறை' failed: 503 Server Error: Service Unavailable for url: https://news.google.com/rss/searc
-00:40:59 from_google dinamalar.com 'ஸ்ரீரங்கம்' failed: 503 Server Error: Service Unavailable for url: https://news.google.com/rss/searc
-00:40:59 from_google dinamani.com 'ஸ்ரீரங்கம்' failed: 503 Server Error: Service Unavailable for url: https://news.google.com/rss/searc
-00:40:59 from_google tamil.oneindia.com 'திருச்சி' failed: 503 Server Error: Service Unavailable for url: https://news.google.com/rss/searc
-00:40:59 from_google dinakaran.com 'திருச்சி' failed: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?
-00:40:59 from_google dailythanthi.com 'திருச்சி' failed: 503 Server Error: Service Unavailable for url: https://news.google.com/rss/searc
-00:40:59 from_google maalaimalar.com 'திருச்சி' failed: 503 Server Error: Service Unavailable for url: https://news.google.com/rss/searc
-00:40:59 from_google hindutamil.in 'திருச்சி' failed: 503 Server Error: Service Unavailable for url: https://news.google.com/rss/searc
-00:40:59 from_google polimernews.com 'திருச்சி' failed: 503 Server Error: Service Unavailable for url: https://news.google.com/rss/searc
-00:40:59 open search from_google 'திருச்சி' failed: 503 Server Error: Service Unavailable for url: https://news.google.com/rss/searc
-00:40:59 open search 'திருச்சி' (from_bing): 6 links from our outlets
-00:40:59 town search from_google 'ஸ்ரீரங்கம்' failed: 503 Server Error: Service Unavailable for url: https://news.google.com/rss/searc
-00:40:59 town search from_google 'லால்குடி' failed: 503 Server Error: Service Unavailable for url: https://news.google.com/rss/searc
-00:40:59 town searches (மணப்பாறை, ஸ்ரீரங்கம் (+Google), லால்குடி (+Google), முசிறி, துறையூர், திருவெறும்பூர், மண்ணச்சநல்லூர்): 5 links from our outlets
-00:40:59 search links: 0 Google links decoded, 0 not decoded, 0 known from an earlier round, 0 left for the next round, 11 of another district by their headline (not opened)
-00:40:59 75 links on the two papers' Trichy pages
-00:42:03 skipped: already posted=23, published before this window=19, checked in an earlier round=15, not Trichy district=9, same event already posted=4, state-wide / other district=2, only a headline=2
-00:42:03    drop [state-wide / other district] கைம்பெண்ணின் கோரிக்கையை நிறைவேற்றிய முதல்வர் விஜய் | dinamalar.com/news/tamil-nad...-vijay-accepts-bride-s-request/4392453
-00:42:03    drop [same event already posted] மாநகராட்சியை கலைத்து விடுங்கள் கவுன்சில் கூட்டத்தில் மேயர் வ | dinamalar.com/news/tamil-nad...eeting-to-dissolve-corporation/4392367
-00:42:03    drop [already posted] அரசு மருத்துவமனையில் ரூ.134 கோடி புதிய கட்டிட திறப்பு விழா:  | hindutamil.in/news/tamilnadu/cm-vijay-to-visit-trichy-tomorrow-2
-00:42:03    drop [not Trichy district] ரூ.14.59 லட்சம் கோடி சொத்தை தானம் கொடுத்த வாரன் பஃபெட்.. 3 ப | tamil.oneindia.com/videos/wa...id-his-3-children-receive-4330938.html
-00:42:03    drop [state-wide / other district] மகளுக்கு அரசு வேலை கேட்ட பெண்... கோரிக்கையை நிறைவேற்றிய முதல | dailythanthi.com/news/tamiln...ef-minister-vijay-fulfills-the-request
-00:42:03    drop [not Trichy district] இரட்டை சதமடித்த ஒரு கிலோ சின்ன வெங்காயம் - மதுரையில் விலை உய | hindutamil.in/news/business/...nions-hits-a-double-century-in-madurai
-00:42:03    drop [already posted] மாநகராட்சியை கலைத்து விடுங்கள் கவுன்சில் கூட்டத்தில் மேயர் வ | dinamalar.com/news/tamil-nad...eeting-to-dissolve-corporation/4392367
-00:42:03    drop [not Trichy district] திமுகவின் வரலாற்று பிழை: தொகுதி மறுவரையறை பார்ப்பனிய சூழ்ச்ச | tamil.samayam.com/tamil-nadu...itation-bill/articleshow/136377072.cms
-00:42:03 list: 0 new + 2 earlier news not posted yet
-00:42:03    1. [பொது] திருச்சி தேசிய கராத்தே போட்டியில் பதக்கம் வென்றவர்களுக்கு வரவேற்பு - D (தினகரன்) (earlier)
-00:42:03    2. [பொது] திருச்சி தேசிய கராத்தே போட்டியில் பதக்கம் வென்றவர்களுக்கு வரவேற்பு (தினகரன்) (earlier)
-00:42:03 automatic pick (owner 2 Nov): no e-mail - the top 4 are written at once
-ROUND=2026-12-03_00
-00:42:05    not picked automatically (ceremony / award / awareness event (low views)): திருச்சி தேசிய கராத்தே போட்டியில் பதக்கம் வென்றவர்களுக்கு வரவேற்பு - D
-00:42:05    not picked automatically (ceremony / award / awareness event (low views)): திருச்சி தேசிய கராத்தே போட்டியில் பதக்கம் வென்றவர்களுக்கு வரவேற்பு
-00:42:05 round 2026-12-03_00 (at least 1, up to 3 more of well-watched topics): 0 news to choose from (0 from earlier rounds), ranked by this page's insights
-00:42:05 decided: automatic: top 1 of 0 by insights -> 0 news to write and post
-PICK_URLS=
-00:42:12 verify 2026-12-03_00: 0 of 0 picked news posted, 0 skipped on purpose, 0 waiting for their posting start
+02:28:05 round 2026-12-03_02: news published 03 Dec 00:29 -> 03 Dec 02:28 (ஒன்இந்தியா, தினமலர், தினமணி, தினகரன், தினத்தந்தி, மாலைமலர், இந்து தமிழ், பாலிமர், விகடன், ஏபிபி நாடு, நியூஸ்18 தமிழ், இந்தியன் எக்ஸ்பிரஸ் தமிழ், புதிய தலைமுறை, தந்தி டிவி, சமயம் தமிழ் - Trichy)
+02:28:05    + news published since 02 Dec 02:28 that no earlier round found (listed / indexed late) - never one already listed or posted
+02:28:05 insights 2026-12-03T02:28+05:30 (284 reels): topic weights {'accident': 0.92, 'crime': 0.74, 'power_cut': 0.57, 'civic': -0.37, 'education': -0.5, 'politics': 0.03, 'weather': -0.5, 'temple': -0.38, 'poultry_agri': -0.5}; best openings ['🚨 திருச்சி அருகே போதாவூரில் விவசாயி வெட்டிக் கொலை', '🚨 குழுமணியில் விவசாயி வெட்டிக் கொலை: ஒரே குடும்பத்தைச் சேர்ந்த 5 பேர் சரண்']
+02:29:24 open search 'திருச்சி' (from_google): 27 links from our outlets
+02:29:24 town searches (மணப்பாறை, ஸ்ரீரங்கம், லால்குடி, முசிறி (+Google), துறையூர் (+Google), திருவெறும்பூர், மண்ணச்சநல்லூர்): 5 links from our outlets
+02:29:24 search links: 28 Google links decoded, 0 not decoded, 127 known from an earlier round, 0 left for the next round, 24 of another district by their headline (not opened)
+02:29:24 85 links on the two papers' Trichy pages
+02:30:51 skipped: not Trichy district=29, already posted=22, published before this window=19, checked in an earlier round=7, same event already posted=4, only a headline=2, state-wide / other district=1
+02:30:51    drop [not Trichy district] நீட்டிக்கப்பட்ட காலத்தில் 5.63 லட்சம் விவசாயிகள் பயிா்க் காப | dinamani.com/tamilnadu/2026/...g-extended-period-agriculture-minister
+02:30:51    drop [not Trichy district] தினம் ஒரு பங்கு | dinamalar.com/news/business-thousand-doubts/one-share-a-day/4392658
+02:30:51    drop [not Trichy district] இ.கம்யூ., கட்சியினர் மறியல் | dinamalar.com/news/tamil-nad...-dharmapuri/cpi-stages-protest/4392654
+02:30:51    drop [not Trichy district] மாற்றுத்திறனாளிகள் போராட்டம் | dinamalar.com/news/tamil-nad...giri/disabled-peoples-struggle/4392639
+02:30:51    drop [not Trichy district] எம்.சாண்ட் கடத்திய 6 லாரி பறிமுதல் | dinamalar.com/news/tamil-nad...giri/-abducted-6-trucks-seized/4392635
+02:30:51    drop [not Trichy district] வழிகாட்டி மதிப்பு, முத்திரைத்தாள் கட்டண உயர்வால் நெருக்கடி:  | dinakaran.com/news/guideline_value_stamp_paper_fee_real_estate
+02:30:51    drop [not Trichy district] கோகுலம் ஸ்பெஷாலிட்டியில் நாளை ஏ.ஐ., கேத் லேப் அறிமுக விழா | dinamalar.com/news/tamil-nad...ceremony-at-gokulam-speciality/4392615
+02:30:51    drop [not Trichy district] ரயிலில் கடத்திய புகையிலை பறிமுதல் | dinamalar.com/news/tamil-nad...o-smuggled-on-the-train-seized/4392614
+02:30:51    drop [not Trichy district] மாநில வாலிபால் போட்டி | dinamalar.com/news/tamil-nad.../state-volleyball-championship/4392334
+02:30:51    drop [not Trichy district] 247 கர்ப்பிணிக்கு சமுதாய வளைகாப்பு விழா | dinamalar.com/news/tamil-nad...ng-ceremony-for-pregnant-women/4392613
+02:30:51    drop [not Trichy district] பட்டப்பகலில் ரூ.70,000 பறிப்பு | dinamalar.com/news/tamil-nad...70000-looted-in-broad-daylight/4392622
+02:30:51    drop [not Trichy district] பழைய பஸ் ஸ்டாண்டில் வணிக வளாகம் கட்ட எதிர்ப்பு அடிப்படை வசதி | dinamalar.com/news/tamil-nad...lities-urged-to-be-implemented/4392612
+02:30:51    drop [not Trichy district] பூச்சி மேலாண்மை விழிப்புணர்வு | dinamalar.com/news/tamil-nad...igul/pest-management-awareness/4392599
+02:30:51    drop [not Trichy district] Nvidia: என்விடியா சிப் விவகாரத்தில் பெரிய ட்விஸ்ட்! சீனாவுக் | tamil.oneindia.com/news/wash...had-been-diverted-to-china-850347.html
+02:30:51    drop [not Trichy district] பிஸ்கட், டீ ரெடியா இருக்கு.. உ.பி-ஸ் தாராளமாக வரலாம்.. முற்ற | tamil.oneindia.com/news/chen...yamurthy-bhavan-in-chennai-850343.html
+02:30:51    drop [not Trichy district] மருத்துவ ஆராய்ச்சிக்கு உடல் தானம் | dinamalar.com/news/tamil-nad...ing-a-body-to-medical-research/4392594
+02:30:51    drop [not Trichy district] பாஜக உடன் கூட்டணி இல்லை.. காங்கிரஸ் உடன் என்றைக்கும் கூட்டணி | tamil.oneindia.com/news/chen...vows-to-protect-minorities-850341.html
+02:30:51    drop [not Trichy district] பாஜகவுடன் கூட்டணி இல்லை; காங்., உடன் என்றைக்கும் இல்லை: உதயந | dinakaran.com/news/no_alliance_bjp_udhayanidhistalin
+02:30:51    drop [not Trichy district] “அரசியலில் ‘எட்டப்பர்’ வைகோ தான்” - பாஜக ராம.சீனிவாசன் கருத் | hindutamil.in/news/tamilnadu...-of-politics-says-bjp-rama-sreenivasan
+02:30:51    drop [not Trichy district] Spotify: இந்த வருசம் நீங்க அதிகம் கேட்ட பாடல் எதுன்னு பார்க் | tamil.oneindia.com/news/chen...c-lovers-with-wrapped-2026-850339.html
+02:30:51    drop [not Trichy district] 13 பந்தில் அரைசதம் அடித்த சர்பராஸ் கான்.. தரமான சம்பவம் செய் | tamil.oneindia.com/news/spor...e-3rd-fastest-in-smat-hist-850337.html
+02:30:51    drop [not Trichy district] நிலப் பிரச்சினையில் ராணுவ வீரரை கத்தியால் வெட்டிய நபருக்கு ப | polimernews.com/districtnews...h-a-machete-over-land-dispute-12860103
+02:30:51    drop [not Trichy district] பூம்பாறை கிராமம் அருகே சாலையோர தடுப்பில் கார் மோதி விபத்து.! | polimernews.com/districtnews...arrier-near-poombarai-village-12860019
+02:30:51 list: 0 new + 2 earlier news not posted yet
+02:30:51    1. [பொது] திருச்சி தேசிய கராத்தே போட்டியில் பதக்கம் வென்றவர்களுக்கு வரவேற்பு - D (தினகரன்) (earlier)
+02:30:51    2. [பொது] திருச்சி தேசிய கராத்தே போட்டியில் பதக்கம் வென்றவர்களுக்கு வரவேற்பு (தினகரன்) (earlier)
+02:30:51 automatic pick (owner 2 Nov): no e-mail - the top 4 are written at once
+ROUND=2026-12-03_02
