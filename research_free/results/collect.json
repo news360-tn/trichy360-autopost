@@ -3,108 +3,276 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinamani.com/tamilnadu/2026/Dec/02/change-in-numbers-for-13-passenger-trains",
-  "candidate filter: collected=1",
-  "to write: 1 Trichy district candidates (max 1 stories)",
-  "round: top 1 of 1 candidates",
-  "candidates waiting: 1 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.dinamani.com/tamilnadu/2026/Dec/02/change-in-num",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})",
+  "manual link added: https://tamil.abplive.com/news/tamil-nadu/end-of-a-116-year-old-history-ancient-water-tank-removed-at-manapparai-railway-station-tnn-280988",
+  "manual link added: https://tamil.abplive.com/news/trichy/beware-beware-pythons-on-the-prowl-residents-alarmed-as-3-are-caught-within-5-days-tnn-280981",
+  "manual link added: https://tamil.abplive.com/agriculture/target-was-1-24-lakh-acres-but-samba-cultivation-has-covered-less-than-10-000-acres-trichy-farmers-express-distress-tnn-280986",
+  "candidate filter: collected=3",
+  "to write: 3 Trichy district candidates (max 3 stories)",
+  "round: top 3 of 3 candidates",
+  "candidates waiting: 3 Trichy; time left 79 min",
+  "try (N) manual=True: https://tamil.abplive.com/agriculture/target-was-1-24-lakh-a",
+  "try (N) manual=True: https://tamil.abplive.com/news/trichy/beware-beware-pythons-",
+  "try (N) manual=True: https://tamil.abplive.com/news/tamil-nadu/end-of-a-116-year-",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
   "posting job started at once",
-  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 76 min",
-  "filed: 1 Trichy district stories (target 1), reels only",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 6})",
+  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 3}, time left 78 min",
+  "filed: 3 Trichy district stories (target 3), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":1,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":3,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3.6-flash (37s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
-  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
+  "dead for this round: gemini/gemini-3-flash-preview",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok gemini/gemini-3-flash-preview (11s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "dead for this round: groq/openai/gpt-oss-120b",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok gemini/gemini-3-flash-preview (13s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok groq/qwen/qwen3.8-27b (1s)",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok groq/qwen/qwen3.8-27b (0s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok groq/qwen/qwen3.8-27b (4s)",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "ok groq/qwen/qwen3.8-27b (5s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "ok groq/qwen/qwen3.8-27b (1s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "switching away from groq/qwen/qwen3.8-27b for 10 min",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok anthropic/claude-haiku-5-5"
  ],
  "stories": [
   {
-   "tamil_headline": "தெற்கு ரயில்வே: 13 பயணிகள் ரயில்களுக்கு புதிய எண்கள்",
-   "english_headline": "Southern Railway gives new numbers to 13 passenger trains, including Trichy-Viluppuram and Trichy-Karur routes",
-   "category": "Roads & Transport",
-   "location": "Southern Railway zone, Trichy district",
+   "tamil_headline": "மணப்பாறை ரயில் நிலையத்தில் 116 ஆண்டுகள் பழமையான தண்ணீர் தொட்டி அகற்றம்",
+   "english_headline": "116-year-old water tank at Manapparai railway station being removed; locals demand it be preserved as heritage",
+   "category": "Temples & Events",
+   "location": "Manapparai railway station, Manapparai, Trichy district",
    "importance": "Medium",
-   "scope": "district",
+   "scope": "local",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "ரயில் அறிவிப்பு",
-    "loc": "தெற்கு ரயில்வே மண்டலம்",
-    "hl1": "13 ரயில்களுக்கு புதிய எண்கள்",
-    "hl2": "திருச்சி வழித்தடங்களும்",
+    "cat": "வரலாறு",
+    "loc": "மணப்பாறை ரயில் நிலையம்",
+    "hl1": "மணப்பாறையில் பழமையான தொட்டி அகற்றம்",
+    "hl2": "<b>116</b> ஆண்டு வரலாறு",
     "slides": [
      {
-      "title": "என்ன மாற்றம்?",
+      "title": "என்ன நடக்கிறது?",
       "lines": [
-       "தெற்கு ரயில்வேயில் 13 பயணிகள் ரயில்களின் எண்கள்",
-       "பழைய எண்களுக்குப் பதில் புதிய எண்கள் அறிவிக்கப்பட்டுள்ளன",
-       "தெற்கு ரயில்வே செய்திக்குறிப்பில் தகவல்"
+       "மணப்பாறை ரயில் நிலையத்தில் <b>116</b> ஆண்டு பழமையான தண்ணீர்",
+       "தெற்கு ரயில்வே நிர்வாகம் பழைய இரும்புத் தொட்டியை அகற்றுகிறது",
+       "இதுவரை <b>50 சதவீதத்துக்கும்</b> மேல் அகற்றப்பட்டுள்ளது"
       ]
      },
      {
-      "title": "திருச்சி வழித்தடம்",
+      "title": "வரலாறு",
       "lines": [
-       "விழுப்புரம் - திருச்சி: <b>66071</b> (பழையது 5611)",
-       "திருச்சி - விழுப்புரம்: <b>66072</b> (பழையது 56112)",
-       "திருச்சி - கரூர்: <b>66837</b> (பழையது 76809)"
+       "ஆங்கிலேயர் காலத்தில் சுமார் <b>1908</b>-ஆம் ஆண்டு தொட்டி",
+       "நீராவி என்ஜின்களுக்கு தண்ணீர் வழங்கப்பட்டது",
+       "<b>1946</b> பிப்ரவரியில் மகாத்மா காந்தியும் இங்கு தங்கிச் சென்றார்"
       ]
      },
      {
-      "title": "பிற வழித்தடங்கள்",
+      "title": "மக்கள் கோரிக்கை",
       "lines": [
-       "மயிலாடுதுறை - காரைக்கால்: <b>66073</b> (பழையது 56009)",
-       "காரைக்கால் - மயிலாடுதுறை: <b>66074</b> (பழையது 56010)",
-       "எர்ணாகுளம் - ஆழப்புழா: <b>56321</b> (பழையது 66313)"
+       "தொட்டியை முழுமையாக அகற்றாமல்",
+       "ரயில்வே அதிகாரிகள்: இரும்புத் தொட்டி மட்டுமே அகற்றப்படுகிறது",
+       "கல் கட்டமைப்பு பாதிக்கப்படாது; தகவல் பலகை அமைப்பது"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "தெற்கு ரயில்வே மண்டலத்தில் 13 பயணிகள் ரயில்களுக்கு புதிய எண்கள் வழங்கப்பட்டுள்ளன. இதையடுத்து, விழுப்புரம் - திருச்சி ரயில் இனி 66071 என்ற எண்ணில் இயங்கும். மேலும், திருச்சி - விழுப்புரம் ரயிலுக்கு 66072, திருச்சி - கரூர் ரயிலுக்கு 66837, கரூர் - திருச்சி ரயிலுக்கு 56838 என்ற புதிய எண்கள் அறிவிக்கப்பட்டுள்ளன. இதனால், மயிலாடுதுறை - காரைக்கால் ரயில் 66073, காரைக்கால் - மயிலாடுதுறை ரயில் 66074, மயிலாடுதுறை - வேளாங்கண்ணி ரயில் 66075, வேளாங்கண்ணி - மயிலாடுதுறை ரயில் 66076 என்ற எண்களில் இயங்கும். இந்நிலையில், எர்ணாகுளம் - ஆழப்புழா ரயிலின் புதிய எண் 56321 ஆகும். எனவே, பயணிகள் தங்கள் டிக்கெட் மற்றும் அறிவிப்புப் பலகைகளில் புதிய எண்களைச் சரிபார்த்துக்கொள்ளுங்கள். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚆 தெற்கு ரயில்வேயில் 13 பயணிகள் ரயில்களுக்கு புதிய எண்கள்\n\n📰 முழு விவரம்:\nதெற்கு ரயில்வே மண்டலத்தில் இயக்கப்படும் 13 பயணிகள் ரயில்களின் எண்கள் மாற்றப்பட்டுள்ளன. ஏற்கெனவே வழங்கப்பட்டிருந்த எண்களில் மாற்றம் செய்து புதிய எண்கள் அறிவிக்கப்பட்டுள்ளதாக தெற்கு ரயில்வே செய்திக்குறிப்பில் தெரிவித்துள்ளது.\n🔁 விழுப்புரம் - திருச்சி (பழைய எண் 5611) இனி 66071\n🔁 திருச்சி - விழுப்புரம் (பழைய எண் 56112) இனி 66072\n🔁 மயிலாடுதுறை - காரைக்கால் (பழைய எண் 56009) இனி 66073\n🔁 காரைக்கால் - மயிலாடுதுறை (பழைய எண் 56010) இனி 66074\n🔁 மயிலாடுதுறை - வேளாங்கண்ணி (பழைய எண் 56007) இனி 66075\n🔁 வேளாங்கண்ணி - மயிலாடுதுறை (பழைய எண் 56008) இனி 66076\n🔁 திருச்சி - கரூர் (பழைய எண் 76809) இனி 66837\n🔁 கரூர் - திருச்சி (பழைய எண் 76810) இனி 56838\n🔁 சேலம் - கரூர் (பழைய எண் 76821) இனி 56839\n🔁 சேலம் - கரூர் (பழைய எண் 76823) இனி 56841\n🔁 கரூர் - சேலம் (பழைய எண் 76824) இனி 56842\n🔁 எர்ணாகுளம் - ஆழப்புழா (பழைய எண் 66313) இனி 56321\n\n📞 பயணிகள் டிக்கெட் மற்றும் அறிவிப்புப் பலகைகளில் புதிய எண்களைச் சரிபார்த்துக்கொள்ளுங்கள்.\n\nSouthern Railway new train numbers 13 passenger trains | Trichy news\n📍 தெற்கு ரயில்வே மண்டலம், திருச்சி மாவட்டம் | 02 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Railway",
-   "prompts": "A white Indian Railways passenger train stands stationary on the tracks at Trichy Junction railway station. The train consists of several coaches with blue and white livery, typical of Southern Railway zone services. The platform is visible in the foreground, with yellow safety lines painted on the edge. In the background, the station building and signal masts are visible against a clear sky. The scene captures the routine operation of the railway network where these new numbers have been assigned. The train is positioned parallel to the platform, ready for departure or having just arrived. The atmosphere is calm, with the focus on the rolling stock itself rather than any specific human activity. The lighting is bright daylight, casting sharp shadows from the train onto the platform. The camera is positioned at eye level, capturing the length of the train and the station infrastructure. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up view of a train coach side at Trichy Junction, focusing on the destination board area. The board displays the route name 'Trichy - Viluppuram' in Tamil and English, though the specific numbers are not readable as text per constraints, the physical presence of the board is highlighted. The coach is painted in the standard Southern Railway blue and white color scheme. The metal surface of the coach shows slight reflections of the surrounding station environment. In the blurred background, the platform edge and a few distant figures of commuters can be seen, but no faces are visible. The focus remains strictly on the train's exterior and the signage area that would carry the new identification numbers. The lighting is natural daylight, emphasizing the texture of the paint and the metal structure of the train. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamani.com/tamilnadu/2026/Dec/02/change-in-numbers-for-13-passenger-trains",
-   "published": "2026-12-02T00:57:00.000Z",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b) - fact-check: no problems found",
-   "note": "free-model draft anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b, 13 attempt(s), 0 validator problem(s)",
+   "reel_script": "மணப்பாறை ரயில் நிலையத்தில் 116 ஆண்டுகள் பழமையான தண்ணீர் தொட்டி அகற்றப்படுகிறது. ஆங்கிலேயர் காலத்தில் சுமார் 1908ஆம் ஆண்டு இந்தத் தொட்டி அமைக்கப்பட்டது. அந்தக் காலத்தில் நீராவி என்ஜின்களுக்கு இங்கிருந்துதான் தண்ணீர் வழங்கப்பட்டது. முதல் நடைமேடையில் கற்தூணின் மீது இரும்புத் தொட்டி அமைக்கப்பட்டிருந்தது. 1946ஆம் ஆண்டு பிப்ரவரி மாதம் மகாத்மா காந்தியும் இந்த ரயில் நிலையத்தில் தங்கிச் சென்றார். தற்போது தெற்கு ரயில்வே நிர்வாகம் பழைய இரும்புத் தொட்டியை அகற்றும் பணியில் ஈடுபட்டுள்ளது. இதுவரை 50 சதவீதத்துக்கும் அதிகமான பகுதி அகற்றப்பட்டுள்ளதாகத் தெரிவிக்கப்பட்டுள்ளது. தொட்டியை முழுமையாக அகற்றாமல் பாரம்பரியச் சின்னமாகப் பாதுகாக்க வேண்டும் என்று பொதுமக்களும் சமூக ஆர்வலர்களும் கோரிக்கை விடுத்துள்ளனர். இரும்புத் தொட்டி மட்டுமே அகற்றப்படுவதாகவும், அதைத் தாங்கும் கல் கட்டமைப்பு பாதிக்கப்படாது என்றும் ரயில்வே அதிகாரிகள் தெரிவித்துள்ளனர். வரலாற்றை விளக்கும் தகவல் பலகை அமைப்பது குறித்தும் பரிசீலிக்கப்படும் என அதிகாரிகள் கூறியுள்ளனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚂 மணப்பாறையில் 116 ஆண்டு பழமையான தண்ணீர் தொட்டி அகற்றம்\n\n📰 முழு விவரம்:\nமணப்பாறை ரயில் நிலையத்தில் சுமார் 116 ஆண்டுகள் பழமையான ஆங்கிலேயர் காலத்துத் தண்ணீர் தொட்டி அகற்றப்பட்டு வருகிறது. நீராவி என்ஜின்களுக்கு தண்ணீர் வழங்கிய இந்தத் தொட்டி சுமார் 1908ஆம் ஆண்டு அமைக்கப்பட்டதாக வரலாற்றுத் தகவல்கள் தெரிவிக்கின்றன. 1946ஆம் ஆண்டு பிப்ரவரி மாதம் மகாத்மா காந்தியும் இங்கு தங்கிச் சென்றுள்ளார். தெற்கு ரயில்வே நிர்வாகம் பழைய இரும்புத் தொட்டியை அகற்றி வருகிறது; இதுவரை 50 சதவீதத்துக்கும் அதிகமான பகுதி அகற்றப்பட்டுள்ளது. தொட்டியை முழுமையாக அகற்றாமல் பாதுகாக்க வேண்டும் என்று பொதுமக்களும் சமூக ஆர்வலர்களும் கோரிக்கை விடுத்துள்ளனர்.\n📍 இடம்: மணப்பாறை ரயில் நிலையம், திருச்சி - மதுரை வழித்தடம்\n🗓️ நாள்: 2 டிசம்பர் 2026\n👮 ரயில்வே அதிகாரிகள்: இரும்புத் தொட்டி மட்டுமே அகற்றப்படுகிறது; கல் கட்டமைப்பு பாதிக்கப்படாது. வரலாற்றை விளக்கும் தகவல் பலகை அமைப்பது பரிசீலிக்கப்படும் என்றும் தெரிவித்துள்ளனர்.\nℹ️ மக்கள் கவனத்திற்கு: தொட்டியைப் பாரம்பரியச் சின்னமாகப் பாதுகாக்க வேண்டும் என்ற கோரிக்கை எழுந்துள்ளது.\nவரலாற்றுச் சின்னம் முழுமையாகப் பாதுகாக்கப்படுமா என்பதை அனைவரும் கவனித்து வருகின்றனர். தேவைப்படுவோருக்கு Share செய்யுங்கள்.\n\nManapparai railway station 116-year-old water tank removal | Trichy news\n📍 மணப்பாறை, திருச்சி மாவட்டம் | 2 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Manapparai #TrichyNews #திருச்சி",
+   "prompts": "Railway workers in work clothes stand on the first platform of Manapparai railway station, Trichy district, beside a tall old stone pillar that still holds a partly dismantled iron water tank. The tank, once used to fill the water of British-era steam engines about 116 years ago, is visibly cut away on one side, with pieces of rusted iron lying on the platform and a few pieces hanging from the structure. Behind the workers a small group of local residents, seen from behind, watches quietly, with a few men in shirts and veshti and women in sarees standing a little apart, showing their concern. The platform is a plain concrete surface with a railway track alongside it, and a few passengers' bags rest on the bench at the edge. Daylight falls evenly over the scene, suggesting a clear midday, with no visible weather. The camera is at eye level, a 35 mm lens, wide enough to show the full stone pillar, the tank, the workers and the platform edge. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up of the old iron water tank at Manapparai railway station, Trichy district, showing its heavy rusted riveted iron plates and the old stone pillar beneath it. One side of the tank has been cut and removed, leaving jagged edges of the metal exposed, while the remaining part still sits firmly on the masonry. Dust, rust flakes and small metal shavings lie on the stone platform and the surface of the pillar. Part of a railway worker's gloved hand and a gas cutting tool rest near the cut edge, seen only partially and without any readable text. In the soft background a glimpse of the station platform and a railway track is visible in daylight. The lighting is natural daylight, slightly warm, with clear shadows on the stone. The camera is at a low-to-eye level, 35 mm, focused on the contrast between the old stone base and the partly dismantled iron tank. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://tamil.abplive.com/news/tamil-nadu/end-of-a-116-year-old-history-ancient-water-tank-removed-at-manapparai-railway-station-tnn-280988",
+   "published": "2026-12-02T09:12:28+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): 1920 ('1920-களில் நீராவி ரயில்கள் மணப்பாறை ரயில் நிலையத்தில் தண்ணீர')",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261202/22532610355fa894.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261202/0e2d048f5c772cee.jpg"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261202/56a73a5b1c020e0f.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261202/146b8c7f97d9e15f.jpg"
+   ]
+  },
+  {
+   "tamil_headline": "திருச்சியில் சம்பா சாகுபடி இலக்கு 1.24 லட்சம் ஏக்கர், ஆனால் 10 ஆயிரம் ஏக்கருக்கும் குறைவு",
+   "english_headline": "Trichy farmers say Samba cultivation covers under 10,000 acres against a target of 1.24 lakh acres",
+   "category": "Weather & Agriculture",
+   "location": "Trichy city, Trichy district",
+   "importance": "High",
+   "scope": "district",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "விவசாயம்",
+    "loc": "திருச்சி நகரம்",
+    "hl1": "திருச்சியில் சம்பா சாகுபடி மிகக் குறைவு",
+    "hl2": "10 ஆயிரம் ஏக்கருக்கும்",
+    "slides": [
+     {
+      "title": "சாகுபடி நிலை",
+      "lines": [
+       "சம்பாவுக்கு <b>1.24 லட்சம் ஏக்கர்</b> இலக்கு நிர்ணயிக்கப்பட்டது",
+       "சாகுபடி <b>10 ஆயிரம் ஏக்கருக்கும்</b> குறைவு என விவசாயிகள்",
+       "காவிரி நீர் கிடைக்காததால் பாதிப்பு"
+      ]
+     },
+     {
+      "title": "நெல் கொள்முதல்",
+      "lines": [
+       "கடந்த ஆண்டு குறுவையில் <b>35,135 டன்</b> நெல் கொள்முதல்",
+       "இந்த ஆண்டு இதுவரை <b>7,364 டன்</b> மட்டுமே",
+       "கரும்பு, எண்ணெய் வித்து விவசாயிகளும் பாதிப்பு"
+      ]
+     },
+     {
+      "title": "விவசாயிகள்",
+      "lines": [
+       "மாவட்டத்தை வறட்சிப் பாதித்த பகுதியாக அறிவிக்க வேண்டும்",
+       "உரிய இழப்பீடு வழங்க வேண்டும்",
+       "மின் இணைப்பு தாமதமின்றி வழங்க வேண்டும்"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "திருச்சி மாவட்டத்தில் சம்பா சாகுபடி இலக்கான 1.24 லட்சம் ஏக்கரில் 10 ஆயிரம் ஏக்கருக்கும் குறைவாகவே சாகுபடி நடந்துள்ளது. காவிரி பாசனத்தை நம்பியுள்ள விவசாயிகள் இந்த ஆண்டு கடுமையான நெருக்கடியைச் சந்தித்துள்ளனர். போதிய தண்ணீர் கிடைக்காததும், மழைப்பொழிவு எதிர்பார்த்த அளவில் இல்லாததும் பாதிப்புக்குக் காரணம் என விவசாயிகள் தெரிவித்தனர். கலெக்டர் அலுவலகத்தில் நடந்த கூட்டத்தில் தமிழ்நாடு விவசாயிகள் சங்கத்தின் மாவட்டச் செயலாளர் அயிலை சிவசூரியன் இந்த விவரங்களைத் தெரிவித்தார். கடந்த ஆண்டு குறுவைப் பருவத்தில் 35,135 டன் நெல் கொள்முதல் செய்யப்பட்டது. இந்த ஆண்டு இதுவரை 7,364 டன் மட்டுமே கொள்முதல் செய்யப்பட்டுள்ளது. நெல் விவசாயிகள் மட்டுமின்றி கரும்பு, எண்ணெய் வித்துப் பயிர் விவசாயிகளும் பாதிக்கப்பட்டுள்ளனர். மாவட்டத்தை வறட்சிப் பாதித்த பகுதியாக அறிவிக்க வேண்டும் என விவசாயிகள் கோரிக்கை விடுத்தனர். உரிய இழப்பீடும், மின் இணைப்பும் தாமதமின்றி வழங்க வேண்டும் என்றும் வலியுறுத்தினர். உய்யக்கொண்டான் வாய்க்காலில் மாநகராட்சிக் கழிவுநீர் கலப்பதைத் தடுக்கவும் கோரிக்கை வைக்கப்பட்டது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🌾 திருச்சியில் சம்பா சாகுபடி இலக்கு 1.24 லட்சம் ஏக்கர், ஆனால் 10 ஆயிரம் ஏக்கருக்கும் குறைவு\n\n📰 முழு விவரம்:\nகாவிரி பாசனத்தை நம்பியுள்ள திருச்சி மாவட்ட விவசாயிகள் இந்த ஆண்டு கடுமையான சாகுபடி நெருக்கடியைச் சந்தித்துள்ளனர். சம்பா சாகுபடிக்கு 1.24 லட்சம் ஏக்கர் இலக்கு நிர்ணயிக்கப்பட்டிருந்த நிலையில், 10 ஆயிரம் ஏக்கருக்கும் குறைவான பரப்பிலேயே சாகுபடி நடைபெற்றுள்ளதாக விவசாயிகள் தெரிவித்தனர். போதிய தண்ணீர் கிடைக்காததும், மழைப்பொழிவு எதிர்பார்த்த அளவில் இல்லாததும் பாதிப்புக்குக் காரணம். கலெக்டர் அலுவலகத்தில் நடந்த கூட்டத்தில் தமிழ்நாடு விவசாயிகள் சங்கத்தின் மாவட்டச் செயலாளர் அயிலை சிவசூரியன் கடந்த ஆண்டு குறுவையில் 35,135 டன் நெல் கொள்முதல் செய்யப்பட்டதாகத் தெரிவித்தார். இந்த ஆண்டு இதுவரை 7,364 டன் மட்டுமே கொள்முதல் செய்யப்பட்டுள்ளது.\n🌾 நெல், கரும்பு, எண்ணெய் வித்துப் பயிர் விவசாயிகள் அனைவரும் பாதிக்கப்பட்டுள்ளனர்.\n📋 விவசாயிகளின் கோரிக்கைகள்:\n• மாவட்டத்தை வறட்சிப் பாதித்த பகுதியாக அறிவிக்க வேண்டும்\n• உரிய இழப்பீடு வழங்க வேண்டும்\n• மின் இணைப்புக்குக் காத்திருக்கும் விவசாயிகளுக்கு தாமதமின்றி இணைப்பு வழங்க வேண்டும்\n• உய்யக்கொண்டான் வாய்க்காலில் மாநகராட்சிக் கழிவுநீர் கலப்பதைத் தடுக்க வேண்டும்\n\nTrichy farmers say Samba cultivation far below target | Trichy news\n📍 திருச்சி நகரம், திருச்சி மாவட்டம் | 2 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #விவசாயம்",
+   "prompts": "Wide shot at a dry, cracked paddy field on the banks of the Cauvery near Trichy city, with a thin, dried-out Samba paddy crop stretching to the horizon and a half-empty irrigation canal running alongside. Two farmers in white shirts and veshti stand at the edge of the field, seen from behind and far away, looking over the withered stalks. A concrete TNEB electricity pole with its lines runs along the bund in the background, a reminder of the pending power connections. Banana and palm trees line the far bank of the river under a hazy daylight sky. The land looks parched, with patches of bare soil between the sparse, yellowing plants. Shot at eye level on a 35 mm lens, wide enough to show the whole field, the canal and the pole in one frame, with the empty green-brown plain conveying drought and low cultivation. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up of a shallow irrigation canal bank in the paddy fields, showing the nearly dry channel with only a thin trickle of murky water and cracked mud at its edges. Beside it, a few sacks of harvested paddy are stacked on the dry earth, hinting at the falling purchase volume, and a farmer's bare feet and the hem of a veshti are visible at the frame's edge, seen from behind. Dry, brittle paddy stalks lean into the foreground, and a stretch of concrete canal wall shows dirt and dried algae. The light is harsh daytime sunlight from above, casting sharp shadows on the cracked soil. The camera is low and close, about 35 mm, focusing on the parched canal and the sacks to tell the story of the failing Samba season and lack of Cauvery water. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://tamil.abplive.com/agriculture/target-was-1-24-lakh-acres-but-samba-cultivation-has-covered-less-than-10-000-acres-trichy-farmers-express-distress-tnn-280986",
+   "published": "2026-12-02T09:03:57+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 11 attempt(s), 0 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261202/1b01bc0ed95a8b80.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261202/99937c74e2b41f49.jpg"
+   ]
+  },
+  {
+   "tamil_headline": "துவரங்குறிச்சியில் 5 நாட்களில் 3 மலைப்பாம்புகள் மீட்பு: மக்கள் அச்சம்",
+   "english_headline": "Three Indian rock pythons rescued in five days around Thuvarankurichi; residents fearful as snakes enter homes and farms",
+   "category": "Weather & Agriculture",
+   "location": "Thuvarankurichi and Marungapuri, Trichy district",
+   "importance": "Medium",
+   "scope": "local",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "வனவிலங்கு",
+    "loc": "துவரங்குறிச்சி",
+    "hl1": "துவரங்குறிச்சியில் 3 மலைப்பாம்புகள்",
+    "hl2": "5 நாட்களில் 3 மீட்பு",
+    "slides": [
+     {
+      "title": "எங்கே, எப்போது?",
+      "lines": [
+       "ஆத்துப்பட்டியில் நவம்பர் <b>27</b> அன்று <b>15 அடி</b> பாம்பு பிடிபட்டது",
+       "மலம்பட்டியில் வியாழக்கிழமை மாலை <b>10 அடி</b> பாம்பு",
+       "பிதிராப்பட்டி விவசாய நிலத்தில் திங்கள்கிழமை மூன்றாவது"
+      ]
+     },
+     {
+      "title": "யார் மீட்டனர்?",
+      "lines": [
+       "தீயணைப்புத் துறையினர் மற்றும் வனத்துறையினர் மீட்டனர்",
+       "மலம்பட்டியில் குடியிருப்பு மக்கள் பாதுகாப்பாக",
+       "பிடிபட்ட பாம்புகள் துவரங்குறிச்சி வனச்சரக அலுவலகத்தில்"
+      ]
+     },
+     {
+      "title": "என்ன நடந்தது?",
+      "lines": [
+       "மூன்று பாம்புகளும் தச்சமலை காப்புக்காட்டில் விடப்பட்டன",
+       "இரை தேடி பாம்புகள் குடியிருப்புக்கு வருவதாக வனத்துறை",
+       "இந்திய மலைப்பாம்பு பாதுகாக்கப்பட வேண்டிய உயிரினம்"
+      ]
+     },
+     {
+      "title": "என்ன செய்ய",
+      "lines": [
+       "பாம்பைத் தாங்களாகப் பிடிக்கவோ தாக்கவோ முயல வேண்டாம்",
+       "பாம்பு தென்பட்டால் தீயணைப்பு அல்லது வனத்துறைக்குத் தகவல்",
+       "குழந்தைகள், விவசாயப் பெண்கள் புதர், வயல்களில் கவனமாக"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "துவரங்குறிச்சி, மருங்காபுரி பகுதிகளில் 5 நாட்களில் 3 மலைப்பாம்புகள் மீட்கப்பட்டுள்ளன. நவம்பர் 27ஆம் தேதி ஆத்துப்பட்டியில் சுமார் 15 அடி நீள மலைப்பாம்பு பிடிபட்டது. தீயணைப்புத் துறையினர் பாதுகாப்பான முறையில் பாம்பைப் பிடித்து மீட்டனர். அதற்கு முந்தைய நாள் வியாழக்கிழமை மாலை மலம்பட்டி குடியிருப்புக்குள் சுமார் 10 அடி நீள மலைப்பாம்பு புகுந்தது. தீயணைப்புத் துறையினர் அப்பகுதி மக்களை பாதுகாப்பாக வெளியேற்றி, சிறப்புக் கருவிகளால் பாம்பைப் பிடித்தனர். இரண்டு பாம்புகளும் துவரங்குறிச்சி வனச்சரக அலுவலகத்தில் வனத்துறையினரிடம் ஒப்படைக்கப்பட்டன. மூன்றாவது பாம்பு திங்கள்கிழமை பிதிராப்பட்டி விவசாய நிலத்தில் வனத்துறையினரால் மீட்கப்பட்டது. மூன்று பாம்புகளும் வனச்சரக அலுவலர் ஆர் சரவணகுமாரின் அறிவுறுத்தலின்படி தச்சமலை காப்புக்காட்டில் விடப்பட்டன. இரை தேடியே பாம்புகள் குடியிருப்புக்கு வருவதாக வனத்துறை கருதுகிறது. பாம்பு தென்பட்டால் பொதுமக்கள் அதைத் தாங்களாகப் பிடிக்கவோ தாக்கவோ முயல வேண்டாம்; உடனே தீயணைப்புத் துறை அல்லது வனத்துறைக்குத் தகவல் தெரிவியுங்கள். குழந்தைகள், விவசாயப் பெண்கள் கவனமாக இருக்க வேண்டும். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🐍 துவரங்குறிச்சியில் 5 நாட்களில் 3 மலைப்பாம்புகள் மீட்பு\n\n📰 முழு விவரம்:\nதுவரங்குறிச்சி, மருங்காபுரி சுற்றுவட்டாரத்தில் குடியிருப்பு மற்றும் விவசாய நிலங்களுக்குள் மலைப்பாம்புகள் புகுவதால் மக்கள் அச்சமடைந்துள்ளனர். கடந்த 5 நாட்களில் மட்டும் 3 இந்திய மலைப்பாம்புகள் தீயணைப்புத் துறை மற்றும் வனத்துறையினரால் மீட்கப்பட்டு வனப்பகுதியில் விடப்பட்டுள்ளன.\n📍 இடங்கள்: ஆத்துப்பட்டி (நவ. 27), மலம்பட்டி (வியாழக்கிழமை மாலை), பிதிராப்பட்டி (திங்கள்கிழமை)\n📏 நீளம்: ஆத்துப்பட்டியில் 15 அடி, மலம்பட்டியில் 10 அடி\n👮 நடவடிக்கை: தீயணைப்புத் துறையினர் மலம்பட்டியில் மக்களை வெளியேற்றி பாம்பைப் பிடித்தனர். இரண்டு பாம்புகள் துவரங்குறிச்சி வனச்சரக அலுவலகத்தில் ஒப்படைக்கப்பட்டன. மூன்று பாம்புகளும் தச்சமலை காப்புக்காட்டில் விடப்பட்டன.\nℹ️ மக்கள் கவனத்திற்கு: பாம்பைத் தாங்களாகப் பிடிக்கவோ தாக்கவோ வேண்டாம். குழந்தைகள் விளையாடும் இடங்கள், வீட்டைச் சுற்றியுள்ள புதர்கள், விவசாய நிலங்கள், கால்நடைகள் கட்டும் பகுதிகளில் கவனமாக இருங்கள். பாம்பு தென்பட்டால் உடனே தீயணைப்புத் துறை அல்லது வனத்துறைக்குத் தகவல் தெரிவியுங்கள். விவசாயப் பெண் தொழிலாளர்கள் மிகுந்த பாதுகாப்புடன் செல்ல வேண்டும்.\n\nThuvarankurichi Indian rock python rescues, 3 snakes in 5 days | Trichy news\n📍 துவரங்குறிச்சி, திருச்சி மாவட்டம் | 2 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Thuvarankurichi",
+   "prompts": "Fire and forest department staff in uniform carefully lift a large Indian rock python from the edge of a village house yard in a Trichy district village near Thuvarankurichi, the snake's thick patterned body held securely in a long rescue hook and cloth. Behind them, a few villagers stand at a distance, seen from behind, while residents of the village houses, with tiled and concrete roofs and low compound walls, watch from doorways. Surrounding the house are dry bushes and a green paddy field stretching to the horizon under a hazy daytime sky. Two fire service staff in khaki uniforms guide the rescue with rope and tools while a forest department officer in green uniform watches closely. Daylight, mild late-November weather. Camera at eye level, 35 mm, wide enough to show the house, the people, the snake and the open farmland around the village. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up of a rescued Indian rock python being gently placed into a sturdy gunny sack or cloth bag held by a forest department staff member's gloved hands, with the snake's dark brown and cream patterned scales clearly visible. The background shows the edge of a farm field with paddy stalks and bushes, and part of a fire service rescue tool with a long metal hook resting on the ground. The scene is outdoors in natural daylight, with soft light on the snake's coils. Only the hands and the lower body of the uniformed staff are visible, seen from behind or to the side. Camera at slightly high angle, 35 mm, focused on the python and the hands carrying it. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://tamil.abplive.com/news/trichy/beware-beware-pythons-on-the-prowl-residents-alarmed-as-3-are-caught-within-5-days-tnn-280981",
+   "published": "2026-12-02T08:29:44+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 0 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261202/c98d639c691f4820.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261202/604c3ae221740aec.jpg"
    ]
   }
  ]

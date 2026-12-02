@@ -1,12 +1,22 @@
-writing [N]: 13 பயணிகள் ரயில்களின் எண்கள் மாற்றம்
+writing [N]: 116 ஆண்டுகால வரலாற்றுக்கு முடிவு... மணப்பாறை ரயில் நிலையத்தி
+writing [N]: இலக்கு 1.24 லட்சம் ஏக்கர் – சம்பா சாகுபடி நடந்துள்ளதோ 10 ஆயி
+writing [N]: உஷார்... உஷார்... உலா வரும் மலைப்பாம்புகள்: 5 நாட்களில் 3 எண
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok gemini/gemini-3.6-flash (37s)
-attempt 1 gemini/gemini-3.6-flash: 2 problems
-  hl1 (the first headline on screen) must name the place 'திருச்சி', e.g. 'திருச்சி: ...' or 'திருச்சி-இல் ...' - viewers share news of their own area
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 5611 ('அவற்றில் 13 பயணிகள் ரயில்களுக்கான எண்கள் மாற்றப்பட்டு புதிய '); 56112 ('அவற்றில் 13 பயணிகள் ரயில்களுக்கான எண்கள் மாற்றப்பட்டு புதிய '); 56009 ('அவற்றில் 13 பயணிகள் ரயில்களுக்கான எண்கள் மாற்றப்பட்டு புதிய '); 56010 ('அவற்றில் 13 பயணிகள் ரயில்களுக்கான எண்கள் மாற்றப்பட்டு புதிய '); 56007 ('அவற்றில் 13 பயணிகள் ரயில்களுக்கான எண்கள் மாற்றப்பட்டு புதிய '); 56008 ('அவற்றில் 13 பயணிகள் ரயில்களுக்கான எண்கள் மாற்றப்பட்டு புதிய ')
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
   "error": {
     "code": 429,
@@ -17,63 +27,175 @@ fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.5-flash
-fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-poor answer - skipped for 30 min: gemini/gemini-3-flash-preview
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
+fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, plea
+dead for this round: gemini/gemini-3-flash-preview
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_gener
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
+free models unavailable: no free model answered: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` i
+ok gemini/gemini-3-flash-preview (11s)
+attempt 1 gemini/gemini-3-flash-preview: 2 problems
+  caption needs 5 hashtags (Instagram max), has 6
+  slides_spec.loc 'திருச்சி மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
 dead for this round: groq/openai/gpt-oss-120b
 fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
 free models unavailable: no free model answered: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` i
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok groq/qwen/qwen3.8-27b (1s)
-factcheck by groq/qwen/qwen3.8-27b: 2 problems
-  Missing fact: The reel_script omits the train number change for the Salem - Karur route (76821 to 56839) and Salem - Karur route (76823 to 56841), listing only the Karur - Salem return (76824 to 56842).
-  Missing fact: The slides_spec omits the train number changes for the Salem - Karur routes (76821 to 56839 and 76823 to 56841) and the Karur - Salem route (76824 to 56842), listing only the Ernakulam - Azhappuzha route on the final slide.
-claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
-  fact-check: Missing fact: The reel_script omits the train number change for the Salem - Karur route (76821 to 56839) and Salem - Karur route (76823 to 56841), listing only the Karur - Salem return (76824 to 56842).
-  fact-check: Missing fact: The slides_spec omits the train number changes for the Salem - Karur routes (76821 to 56839 and 76823 to 56841) and the Karur - Salem route (76824 to 56842), listing only the Ernakulam - Azhappuzha route on the final slide.
-ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
-  slides_spec.loc 'திருச்சி மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 56009 ('அவற்றில் 13 பயணிகள் ரயில்களுக்கான எண்கள் மாற்றப்பட்டு புதிய '); 56010 ('அவற்றில் 13 பயணிகள் ரயில்களுக்கான எண்கள் மாற்றப்பட்டு புதிய '); 56007 ('அவற்றில் 13 பயணிகள் ரயில்களுக்கான எண்கள் மாற்றப்பட்டு புதிய '); 56008 ('அவற்றில் 13 பயணிகள் ரயில்களுக்கான எண்கள் மாற்றப்பட்டு புதிய '); 66313 ('அவற்றில் 13 பயணிகள் ரயில்களுக்கான எண்கள் மாற்றப்பட்டு புதிய ')
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok groq/qwen/qwen3.8-27b (0s)
-factcheck by groq/qwen/qwen3.8-27b: 1 problems
-  Missing important fact: The reel_script omits the Salem-Karur train number changes (56839, 56841, 56842) which are part of the 13 trains mentioned in the article.
-claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
-  fact-check: Missing important fact: The reel_script omits the Salem-Karur train number changes (56839, 56841, 56842) which are part of the 13 trains mentioned in the article.
+ok gemini/gemini-3-flash-preview (13s)
+attempt 1 gemini/gemini-3-flash-preview: 1 problems
+  hl1 is 42 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok groq/qwen/qwen3.8-27b (4s)
-proofread by groq/qwen/qwen3.8-27b: 0 problems
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
+free models unavailable: no free model answered: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` i
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
+  hl1 is 43 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok groq/qwen/qwen3.8-27b (0s)
+factcheck by groq/qwen/qwen3.8-27b: 0 problems
+claude rewrite 1 anthropic/claude-haiku-5-5: 0 problems
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
+ok groq/qwen/qwen3.8-27b (5s)
+proofread rejected (2 problems)
+  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  hl2 longer than 28 characters
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
-ok groq/qwen/qwen3.8-27b (1s)
-real photo skipped (photo uploaded 2026-11-09 (older than the news)): https://media.dinamani.com/dinamani/2026-11-09/u7slr01s/ANI_20261109091355.jpg
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1920 ('1920-களில் நீராவி ரயில்கள் மணப்பாறை ரயில் நிலையத்தில் தண்ணீர')
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
+  hl1 is 45 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
+proofread skipped: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7a2whq2ef48ntxcv5v5635b` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1912. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}}
+
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
+switching away from groq/qwen/qwen3.8-27b for 10 min
+free fact-check unavailable, using Claude: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 10 problems
+  reel_script says the 10-foot Malampatti snake was caught by the fire department, but the article says the fire department caught it; this part is consistent, however the caption and script attribute the Malampatti snake's capture to 'தீயணைப்புத் துறையினர்' which matches — no issue there; instead: the script says 'பாம்பு பிடிபட்டது' for Athupatti without saying who caught it, which is fine.
+  reel_script omits the fact that the Malampatti snake entered a residential area in the evening (மாலை) on Thursday and that residents were evacuated before capture — script includes evacuation, so no issue; however the reel_script states 'அதற்கு முந்தைய நாள் வியாழக்கிழமை' — the article says Athupatti was Nov 27 and Malampatti was the day before Thursday, i.e. the draft wrongly places the Malampatti event as the day before Athupatti's date without a clear date link.
+  caption states 'மருங்காபுரி' as a location for the 3 snakes and 'துவரங்குறிச்சி, மருங்காபுரி' in the headline-adjacent text — consistent with article.
+  caption says 'நவம்பர் 27 (ஆத்துப்பட்டி)' as the 'நாள்' but the caption's 'நீளம்' line gives 15 அடி for ஆத்துப்பட்டி and 10 அடி for மலம்பட்டி — consistent.
+  Slides spec 'எங்கே, எப்போது?' line 'பிதிராப்பட்டி விவசாய நிலத்தில் மூன்றாவது பாம்பு மீட்பு' omits that it was caught on Monday, a time detail the article gives; not strictly wrong but reel_script says 'திங்கள்கிழமை' correctly.
+  reel_script says the three snakes were released in Thachamalai reserve forest, but the article states this was per the instruction of the forest range officer R. Saravanakumar — consistent, no problem.
+  Caption claims 'இரண்டு பாம்புகள் துவரங்குறிச்சி வனச்சரக அலுவலகத்தில் வனத்துறையினரிடம் ஒப்படைக்கப்பட்டன' — matches article.
+  reel_script says 'சிறப்புக் கருவிகளைப் பயன்படுத்தி தீயணைப்புத் துறையினர் அதைப் பிடித்தனர்' — matches article.
+  reel_script says 'தென்பட்டால் உடனே தீயணைப்புத் துறை அல்லது வனத்துறைக்குத் தகவல் தெரிவியுங்கள்' — matches article.
+  Caption 'பெண் தொழிலாளர்கள் விவசாயப் பணிக்குச் செல்லும்போது மிகுந்த பாதுகாப்புடன் செல்ல வேண்டும்' — matches article.
+claude rewrite 1 anthropic/claude-haiku-5-5: 10 problems
+  fact-check: reel_script says the 10-foot Malampatti snake was caught by the fire department, but the article says the fire department caught it; this part is consistent, however the caption and script attribute the Malampatti snake's capture to 'தீயணைப்புத் துறையினர்' which matches — no issue there; instead: the script says 'பாம்பு பிடிபட்டது' for Athupatti without saying who caught it, which is fine.
+  fact-check: reel_script omits the fact that the Malampatti snake entered a residential area in the evening (மாலை) on Thursday and that residents were evacuated before capture — script includes evacuation, so no issue; however the reel_script states 'அதற்கு முந்தைய நாள் வியாழக்கிழமை' — the article says Athupatti was Nov 27 and Malampatti was the day before Thursday, i.e. the draft wrongly places the Malampatti event as the day before Athupatti's date without a clear date link.
+  fact-check: caption states 'மருங்காபுரி' as a location for the 3 snakes and 'துவரங்குறிச்சி, மருங்காபுரி' in the headline-adjacent text — consistent with article.
+  fact-check: caption says 'நவம்பர் 27 (ஆத்துப்பட்டி)' as the 'நாள்' but the caption's 'நீளம்' line gives 15 அடி for ஆத்துப்பட்டி and 10 அடி for மலம்பட்டி — consistent.
+  fact-check: Slides spec 'எங்கே, எப்போது?' line 'பிதிராப்பட்டி விவசாய நிலத்தில் மூன்றாவது பாம்பு மீட்பு' omits that it was caught on Monday, a time detail the article gives; not strictly wrong but reel_script says 'திங்கள்கிழமை' correctly.
+  fact-check: reel_script says the three snakes were released in Thachamalai reserve forest, but the article states this was per the instruction of the forest range officer R. Saravanakumar — consistent, no problem.
+  fact-check: Caption claims 'இரண்டு பாம்புகள் துவரங்குறிச்சி வனச்சரக அலுவலகத்தில் வனத்துறையினரிடம் ஒப்படைக்கப்பட்டன' — matches article.
+  fact-check: reel_script says 'சிறப்புக் கருவிகளைப் பயன்படுத்தி தீயணைப்புத் துறையினர் அதைப் பிடித்தனர்' — matches article.
+  fact-check: reel_script says 'தென்பட்டால் உடனே தீயணைப்புத் துறை அல்லது வனத்துறைக்குத் தகவல் தெரிவியுங்கள்' — matches article.
+  fact-check: Caption 'பெண் தொழிலாளர்கள் விவசாயப் பணிக்குச் செல்லும்போது மிகுந்த பாதுகாப்புடன் செல்ல வேண்டும்' — matches article.
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+real photo: vision check unavailable: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:ge
+real photo: vision check out of free quota
+ok anthropic/claude-haiku-5-5
 image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-image match: False The image only shows a close-up of a train sign board with garbled text ('Trilyil') and does not depict the renumbering 
-image match check unavailable: gemini-3.5-flash: 503 Server Error: Service Unavailable for url: https://generativelanguage.googleapis.com/v1beta/models
-images made: 2 for 'Southern Railway gives new numbers to 13'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261202-0914","first":"RN-273"}
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
+  hl1 is 42 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+images made: 2 for '116-year-old water tank at Manapparai ra'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261202-1030","first":"RN-274"}
 posting job started at once
+real photo: vision check resting (free quota busy)
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free fact-check unavailable, using Claude: no free model answered: None
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 7 problems
+  reel_script says the 3 snakes were rescued from 'Thuvarankurichi, Marungapuri areas' — fine, but reel_script and slides say the Thachamalai reserve forest release was done; article says released in Thachamalai reserve forest — this matches, so no issue there
+  reel_script says the Mal ampatti snake entered a residence 'on the day before Thursday evening' — article says the Thursday evening incident; the draft's phrase 'அதற்கு முந்தைய நாள் வியாழக்கிழமை' (the day before, Thursday) misplaces the date relative to the Nov 27 event, which is unclear and inconsistent with the article's 'இதற்கு முந்தைய நாள்' referring to the Nov 27 Athupatti event being the day after Thursday
+  reel_script says the Mal ampatti snake was caught by the fire department after people were evacuated; the article says the fire department evacuated residents and caught it, so this matches, but the draft's sentence mixes it with the 'two snakes handed to forest department' fact without separating them clearly
+  reel_script says the Pidirapatti snake was rescued by the forest department on Monday; article says it was rescued by forest department on Monday — matches; however the article says 'திங்கள்கிழமை' is the day before the 3rd snake event, fine
+  caption and slides say the Nov 27 Athupatti snake was 'rescued' by fire department in the reel and 'மீட்கப்பட்டது' — article confirms rescue, no issue
+  reel_script omits the forest department's instruction that snakes should be handed to officials and not harmed, and the fact that women farm workers and children should take care — partially covered, but the important point that residents should not catch or attack snakes is present
+  Caption states the 3 snakes were 'இந்திய மலைப்பாம்புகள்' and the reel says 'மலைப்பாம்புகள்' — acceptable
+claude rewrite 3 anthropic/claude-haiku-5-5: 7 problems
+  fact-check: reel_script says the 3 snakes were rescued from 'Thuvarankurichi, Marungapuri areas' — fine, but reel_script and slides say the Thachamalai reserve forest release was done; article says released in Thachamalai reserve forest — this matches, so no issue there
+  fact-check: reel_script says the Mal ampatti snake entered a residence 'on the day before Thursday evening' — article says the Thursday evening incident; the draft's phrase 'அதற்கு முந்தைய நாள் வியாழக்கிழமை' (the day before, Thursday) misplaces the date relative to the Nov 27 event, which is unclear and inconsistent with the article's 'இதற்கு முந்தைய நாள்' referring to the Nov 27 Athupatti event being the day after Thursday
+  fact-check: reel_script says the Mal ampatti snake was caught by the fire department after people were evacuated; the article says the fire department evacuated residents and caught it, so this matches, but the draft's sentence mixes it with the 'two snakes handed to forest department' fact without separating them clearly
+  fact-check: reel_script says the Pidirapatti snake was rescued by the forest department on Monday; article says it was rescued by forest department on Monday — matches; however the article says 'திங்கள்கிழமை' is the day before the 3rd snake event, fine
+  fact-check: caption and slides say the Nov 27 Athupatti snake was 'rescued' by fire department in the reel and 'மீட்கப்பட்டது' — article confirms rescue, no issue
+  fact-check: reel_script omits the forest department's instruction that snakes should be handed to officials and not harmed, and the fact that women farm workers and children should take care — partially covered, but the important point that residents should not catch or attack snakes is present
+  fact-check: Caption states the 3 snakes were 'இந்திய மலைப்பாம்புகள்' and the reel says 'மலைப்பாம்புகள்' — acceptable
+hl1 shortened at a natural break: 'துவரங்குறிச்சியில் 3 மலைப்பாம்புகள் மீட்பு' -> 'துவரங்குறிச்சியில் 3 மலைப்பாம்புகள்'
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+proofread skipped: no free model answered: None
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+images made: 2 for 'Trichy farmers say Samba cultivation cov'
+ok anthropic/claude-haiku-5-5
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261202-1030","first":"RN-275"}
+real photo: vision check resting (free quota busy)
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+images made: 2 for 'Three Indian rock pythons rescued in fiv'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261202-1031","first":"RN-276"}
 earlier stories still waiting for images: []
 instagram check: 50 recent posts read from the page
 pick round: only the picked links are written (research_free/pick.py)
-manual link added: https://www.dinamani.com/tamilnadu/2026/Dec/02/change-in-numbers-for-13-passenger-trains
-candidate filter: collected=1
-to write: 1 Trichy district candidates (max 1 stories)
-round: top 1 of 1 candidates
-candidates waiting: 1 Trichy; time left 79 min
-try (N) manual=True: https://www.dinamani.com/tamilnadu/2026/Dec/02/change-in-num
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})
+manual link added: https://tamil.abplive.com/news/tamil-nadu/end-of-a-116-year-old-history-ancient-water-tank-removed-at-manapparai-railway-station-tnn-280988
+manual link added: https://tamil.abplive.com/news/trichy/beware-beware-pythons-on-the-prowl-residents-alarmed-as-3-are-caught-within-5-days-tnn-280981
+manual link added: https://tamil.abplive.com/agriculture/target-was-1-24-lakh-acres-but-samba-cultivation-has-covered-less-than-10-000-acres-trichy-farmers-express-distress-tnn-280986
+candidate filter: collected=3
+to write: 3 Trichy district candidates (max 3 stories)
+round: top 3 of 3 candidates
+candidates waiting: 3 Trichy; time left 79 min
+try (N) manual=True: https://tamil.abplive.com/agriculture/target-was-1-24-lakh-a
+try (N) manual=True: https://tamil.abplive.com/news/trichy/beware-beware-pythons-
+try (N) manual=True: https://tamil.abplive.com/news/tamil-nadu/end-of-a-116-year-
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})
 posting job started at once
-candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 76 min
-filed: 1 Trichy district stories (target 1), reels only
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 6})
+candidate loop ended: left 0, tried={'N': 3}, done={'N': 3}, time left 78 min
+filed: 3 Trichy district stories (target 3), reels only
 queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":1,"updated":0} 
-stories: 1
+All News sheet: {"ok":true,"added":3,"updated":0} 
+stories: 3
