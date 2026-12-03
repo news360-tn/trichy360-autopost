@@ -3,7 +3,8 @@ Intro: picture in the top 60 %, one big red hook box across the picture edge (wh
 the spoken word lights up). Then one scene per news line: picture on top, red box = the fact of that line (heading),
 white box = the spoken line, each word highlighted in step with the Valluvar voice (word times from the voice's own clock).
 End card: logo, follow line, social icons, Like / Comment / Share / Follow. Thin animated footer (icons + handle) on every scene.
-Top-left: date, category, place in bold text with own icons (no boxes), size fitted to the length of the place name.
+Top-left (owner 3 Dec): the earlier design's pattern - page name, category + date, Source, place pill; under Instagram's top overlay.
+Red box: the hook in the intro, then ONE steady headline box from the 2nd scene until the end card.
 Uses the same voice, music, captions and timings reel4.py already made - only the page is different.
 page(...) returns the HTML (window.renderAt(t) + fitAll()), or raises; reel4.py then falls back to the earlier design."""
 import html as _h
@@ -23,6 +24,8 @@ SVG_TAG = ("<svg class='ic' viewBox='0 0 24 24'><path fill='#FFC928' d='M2 4a2 2
            "0L2.6 12.6A2 2 0 0 1 2 11.2V4zm5.5 1.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4z'/></svg>")
 SVG_PIN = ("<svg class='ic pin' viewBox='0 0 24 24'><path fill='#E3151B' stroke='#fff' stroke-width='1.6' d='M12 1.8a7.4 7.4 0 0 0-7.4 7.4c0 5.4 7.4 13 7.4 13s7.4-7.6 "
            "7.4-13A7.4 7.4 0 0 0 12 1.8z'/><circle cx='12' cy='9.2' r='2.8' fill='#fff'/></svg>")
+SVG_SRC = ("<svg class='ic' viewBox='0 0 24 24'><path fill='#FFC928' d='M4 3h13a1 1 0 0 1 1 1v3h2a1 1 0 0 1 1 1v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V4a1 1 0 0 1 "
+           "1-1zm14 6v10a1 1 0 0 0 2 0V9h-2zM6 6v4h5V6H6zm7 0v1.5h3V6h-3zm0 3v1h3V9h-3zm-7 3v1.5h10V12H6zm0 3v1.5h10V15H6z'/></svg>")
 ACT = {"Like": "M2 21h4V9H2v12zm20-11a2 2 0 0 0-2-2h-6.3l1-4.6v-.3c0-.4-.2-.8-.4-1.1L13.2 1 6.6 7.6C6.2 8 6 8.5 6 9v10a2 2 0 0 0 2 2h9c.8 0 1.5-.5 1.8-1.2l3-7.1c.1-.2.2-.5.2-.7v-2z",
        "Comment": "M21 4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12l4 4V4z",
        "Share": "M2 21l21-9L2 3v7l15 2-15 2z",
@@ -67,10 +70,13 @@ def page(spec, shots, sents, caps, hook_end, end_t, total, pg, card_for=None):
         return str(t or spec.get("cat") or "")
 
     words = lambda ws, base=0: " ".join(f'<span class="w" data-k="{base + j}">{E(w)}</span>' for j, w in enumerate(ws))
-    hdr = (f'<div class="hdr2"><div class="glow"></div><div class="acc"></div>'
-           f'<div class="r rd">{SVG_CAL}<span data-fit="27,18">{E(spec.get("date"))}</span></div>'
-           f'<div class="r rc">{SVG_TAG}<span data-fit="28,18" data-wrap="22">{E(spec.get("cat"))}</span></div>'
-           f'<div class="r rl">{SVG_PIN}<span data-fit="38,22" data-wrap="28">{E(spec.get("location"))}</span></div></div>')
+    src = str(spec.get("source") or "")
+    hdr = (f'<div class="hdr2"><div class="glow"></div>'
+           f'<div class="nm">{E(pg.get("name"))}</div>'
+           f'<div class="sub"><span class="tag" data-fit="27,18">{E(spec.get("cat"))}</span><span class="dt">{SVG_CAL}{E(spec.get("date"))}</span></div>'
+           + (f'<div class="src">{SVG_SRC}<span data-fit="25,16">Source: {E(src)}</span></div>' if src else '')
+           + f'<div class="loc">{SVG_PIN}<span data-fit="34,20">{E(spec.get("location"))}</span></div></div>')
+    mini = str(spec.get("mini") or " ".join(x for x in hook if x) or spec.get("headline") or "")
     logo_ring = f'<div class="logo"><div class="in"><img src="{logo}"></div><img class="fr" src="{U(A / "logo_frame.png")}"></div>'
     spark = '<div class="spark"></div><div class="spark s2"></div>'
 
@@ -86,8 +92,6 @@ def page(spec, shots, sents, caps, hook_end, end_t, total, pg, card_for=None):
         line = sents[s["i"]]
         ws = [w[0] for w in s["words"]] or str(line.get("caption") or line.get("say") or "").split()
         html.append(f'<div class="scene" id="s{k}"><img class="bg" src="{U(A / "main_bg.jpg")}">{photo(k, imgs[k % len(imgs)])}{hdr}{logo_ring}'
-                    f'<div class="red" id="s{k}r" style="top:1040px"><img src="{U(A / "red_panel.png")}">{spark}'
-                    f'<div class="txt hl" data-fit="58,36" style="left:130px;right:110px;top:62px;bottom:62px"><div>{E(heading(line))}</div></div></div>'
                     f'<div class="wht" id="s{k}w" data-sl="0" style="top:1366px;left:50px;width:980px;height:420px"><img style="width:980px;height:420px" src="{U(A / "white_panel.png")}">{spark}'
                     f'<div class="txt ds" data-fit="44,28" style="left:62px;right:62px;top:46px;bottom:54px"><div>{words(ws)}</div></div></div></div>')
     n = len(sc) + 1
@@ -100,6 +104,9 @@ def page(spec, shots, sents, caps, hook_end, end_t, total, pg, card_for=None):
                 f'<div class="txt hl" data-fit="56,40" style="left:120px;right:104px;top:60px;bottom:60px"><div>மேலும் செய்திகளுக்கு தொடர்ந்து இணைந்திருங்கள்</div></div></div>'
                 f'<div class="abs" id="eic" style="left:310px;top:1095px;width:460px"><img class="fill" src="{U(A / "social_icons.png")}"></div>'
                 f'<div class="act" id="eact" style="top:1330px;left:130px;width:820px">{acts}</div></div>')
+    if sc:      # owner 3 Dec: the headline only, steady from the 2nd scene until the end card (as the earlier design's headline)
+        html.append(f'<div class="red" id="hred" style="top:1040px;z-index:40;opacity:0"><img src="{U(A / "red_panel.png")}">{spark}'
+                    f'<div class="txt hl" data-fit="58,34" style="left:130px;right:110px;top:62px;bottom:62px"><div>{E(mini)}</div></div></div>')
     html.append(f'<img class="wipe" id="wipe" src="{U(A / "red_gold_bg.jpg")}">')
     html.append(f'<div class="gfoot" id="gfoot"><img class="bar" src="{U(A / "footer_bar.png")}"><div class="frow"><img class="fic" id="gic" src="{U(A / "social_icons.png")}">'
                 f'<div class="fsep"></div><div class="fh">{E(handle)}</div></div><div class="shine" id="gsh"></div><div class="run" id="grun"></div></div>')
@@ -133,17 +140,22 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
 .photo .main{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform-origin:50% 60%}
 .photo:after{content:'';position:absolute;left:0;right:0;bottom:0;height:160px;background:linear-gradient(transparent,rgba(238,240,246,1))}
 .ribbons{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none}
-.hdr2{position:absolute;left:30px;top:225px;width:600px}
-.hdr2 .glow{position:absolute;left:-60px;top:-50px;width:640px;height:330px;background:radial-gradient(ellipse at 25% 40%,rgba(0,0,0,.42),rgba(0,0,0,0) 68%)}
-.hdr2 .acc{position:absolute;left:0;top:6px;bottom:6px;width:6px;border-radius:3px;background:linear-gradient(#FFE27A,#E3A400)}
-.hdr2 .r{position:relative;display:flex;align-items:center;gap:12px;margin-left:22px;max-width:560px}
-.hdr2 .r+.r{margin-top:6px}
-.hdr2 .ic{flex:0 0 auto;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
-.hdr2 span{display:flex;align-items:center;flex:1;min-width:0;overflow:hidden;white-space:nowrap;line-height:1.25;padding:2px 4px;
-  paint-order:stroke fill;-webkit-text-stroke:5px rgba(20,6,6,.55);text-shadow:0 3px 8px rgba(0,0,0,.55)}
-.hdr2 .rd .ic{width:34px;height:34px}.hdr2 .rd span{height:44px;color:#fff;font:800 27px 'NST','CT'}
-.hdr2 .rc .ic{width:34px;height:34px}.hdr2 .rc span{height:44px;color:#FFD54A;font:900 28px 'NST'}
-.hdr2 .rl .ic{width:46px;height:46px}.hdr2 .rl span{height:58px;color:#fff;font:900 38px 'NST'}
+.hdr2{position:absolute;left:36px;top:225px;width:880px;display:flex;flex-direction:column;align-items:flex-start}
+.hdr2 .glow{position:absolute;left:-70px;top:-60px;width:760px;height:380px;background:radial-gradient(ellipse at 25% 40%,rgba(0,0,0,.45),rgba(0,0,0,0) 68%)}
+.hdr2>*:not(.glow){position:relative}
+.hdr2 .ic{width:1em;height:1em;flex:none;display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+.hdr2 .nm{font:900 48px/1.1 'CT','NST';color:#fff;paint-order:stroke fill;-webkit-text-stroke:5px rgba(20,6,6,.5);text-shadow:0 3px 10px rgba(0,0,0,.6)}
+.hdr2 .sub{display:flex;align-items:center;gap:14px;margin-top:8px}
+.hdr2 .tag{display:block;max-width:520px;white-space:nowrap;overflow:hidden;background:linear-gradient(180deg,#E3151B,#8E0009);color:#fff;border:2px solid #FFC928;
+  border-radius:9px;padding:4px 16px 1px;font:800 27px 'NST','CT';box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.hdr2 .dt{display:inline-flex;align-items:center;gap:8px;font:800 27px 'NST','CT';color:#fff;white-space:nowrap;text-shadow:0 2px 8px rgba(0,0,0,.85)}
+.hdr2 .src{display:inline-flex;align-items:center;gap:8px;margin-top:8px;background:rgba(10,10,20,.55);border-radius:9px;padding:4px 14px 1px 10px;
+  color:#fff;font:800 25px 'NST','CT'}
+.hdr2 .src span{display:block;max-width:760px;white-space:nowrap;overflow:hidden}
+.hdr2 .loc{display:inline-flex;align-items:center;gap:10px;margin-top:10px;background:rgba(255,255,255,.96);border-radius:999px;padding:8px 26px 4px 14px;
+  color:#17243B;font:900 34px/1.2 'NST','CT';box-shadow:0 8px 22px rgba(0,0,0,.45)}
+.hdr2 .loc .ic{width:40px;height:40px;margin-top:-4px}
+.hdr2 .loc span{display:block;max-width:780px;white-space:nowrap;overflow:hidden}
 .logo{position:absolute;left:894px;top:40px;width:168px;height:168px}
 .logo .in{position:absolute;border-radius:50%;overflow:hidden;background:#0B1B33;left:25.7px;top:25.7px;width:116.6px;height:116.6px}
 .logo .in img{width:100%;height:100%;object-fit:cover}
@@ -158,6 +170,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
 .hook .h2 .w{color:#FFD54A;background:linear-gradient(180deg,#FFF6C4 0%,#FFD54A 45%,#F2A800 100%);-webkit-background-clip:text;background-clip:text;
   -webkit-text-fill-color:transparent;-webkit-text-stroke:2px #5A0006;padding:0 6px}
 .w{display:inline-block;border-radius:10px;padding:0 5px;margin:0 2px}
+.hook .w{margin:0 7px}
 .ds .w{color:#8A93A6}
 .spark{position:absolute;width:130px;height:130px;margin:-65px 0 0 -65px;border-radius:50%;pointer-events:none;mix-blend-mode:screen;
   background:radial-gradient(circle,rgba(255,255,235,1) 0%,rgba(255,226,120,.85) 18%,rgba(255,190,40,.35) 42%,rgba(255,170,0,0) 70%)}
@@ -204,12 +217,12 @@ window.renderAt=function(t){
     if(hd){const u=i?1:ez(lt/0.5);hd.style.transform='translateX('+(-60*(1-u))+'px)';hd.style.opacity=u;}
     if(lg){const u=i?1:ez((lt-0.1)/0.5);lg.style.transform='scale('+(0.8+0.2*u)+')';lg.style.opacity=u;}
     if(s.kind!=='end'){
-      const r=$('s'+i+'r'),w=$('s'+i+'w')||{style:{}},out=i===N-2?0:ez((t-(end-0.3))/0.25);
+      const r=$('s'+i+'r')||$('hred'),w=$('s'+i+'w')||{style:{}},out=i===N-2?0:ez((t-(end-0.3))/0.25);
       const ri=ez((lt+(i?0.25:-0.05))/0.35),wi=ez((lt+(i?0.1:-0.25))/0.35);
-      r.style.transform='translateY('+(60*(1-ri)+40*out)+'px)';r.style.opacity=ri*(1-out);
+      if(i===0){r.style.transform='translateY('+(60*(1-ri)+40*out)+'px)';r.style.opacity=ri*(1-out);}
       const g=0.5+0.5*Math.sin(Math.max(0,lt-0.6)*2.2);r.style.filter='drop-shadow(0 0 '+(6+10*g*cl((lt-0.6)/0.5))+'px rgba(255,201,40,.55))';
       w.style.transform='translateY('+(40*(1-wi)+40*out)+'px)';w.style.opacity=wi*(1-out);
-      sparks(r,lt,ri);if(w.querySelector)sparks(w,lt+1.6,wi);
+      if(i===0)sparks(r,lt,ri);if(w.querySelector)sparks(w,lt+1.6,wi);
       wordsAt(el,s,t,i===0?'hook':'desc');
       if(i===0){const hb=el.querySelector('.hook'),z=ez((lt-0.1)/0.6);hb.style.transform='scale('+((0.82+0.18*z)*(1+0.03*Math.sin(Math.max(0,lt-0.7)*2.6)))+')';}
       const p=$('p'+i);if(p){const u=cl((lt+0.4)/(s.dur+0.4)),m=i%6;      // a different camera move per scene (as the earlier design)
@@ -221,6 +234,9 @@ window.renderAt=function(t){
       $('eic').style.opacity=ez((lt-0.7)/0.4);$('eic').style.transform='scale('+(0.9+0.1*ez((lt-0.7)/0.4))+')';
       document.querySelectorAll('#eact .a').forEach((a,k)=>{const u=ez((lt-1.1-k*0.15)/0.35);a.style.opacity=u;a.style.transform='translateY('+(30*(1-u))+'px)'});
     }});
+  const hr=$('hred');if(hr&&N>2){const a=D.scenes[1].start,e2=D.scenes[N-1].start,lt=t-a,ri=ez((lt+0.25)/0.35),on=t>=a-0.25&&t<e2;
+    hr.style.opacity=on?ri:0;hr.style.transform='translateY('+(60*(1-ri))+'px)';
+    hr.style.filter='drop-shadow(0 0 '+(6+10*(0.5+0.5*Math.sin(Math.max(0,lt-0.6)*2.2))*cl((lt-0.6)/0.5))+'px rgba(255,201,40,.55))';if(on)sparks(hr,lt,ri);}
   const gf=$('gfoot'),up=ez((t-0.3)/0.6);gf.style.transform='translateY('+(100*(1-up))+'px)';
   const ph=((t-1.0)%3.0+3.0)%3.0;$('gsh').style.left=(t<1?-200:(-200+ph/1.1*1400))+'px';$('grun').style.left=(((t*260)%1300)-110)+'px';
   $('gic').style.transform='translateY('+(-6*Math.max(0,Math.sin(t*3.0)))+'px) scale('+(1+0.06*Math.max(0,Math.sin(t*3.0)))+')';
