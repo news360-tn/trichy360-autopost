@@ -95,7 +95,8 @@
    "category": "பொது",
    "score": 10.02,
    "power_cut": false,
-   "listed_at": "2026-12-03T22:35:16.131867+05:30"
+   "listed_at": "2026-12-03T22:35:16.131867+05:30",
+   "picked_at": "2026-12-04T00:30:58.556075+05:30"
   },
   "C651875a": {
    "id": "C651875a",
@@ -135,7 +136,8 @@
    "alts": [
     "https://www.dinamalar.com/news/tamil-nadu-news/8-sovereign-chain-women-handed-over-to-police/4393968"
    ],
-   "listed_at": "2026-12-04T00:28:26.407217+05:30"
+   "listed_at": "2026-12-04T00:28:26.407217+05:30",
+   "picked_at": "2026-12-04T00:30:58.556077+05:30"
   }
  },
  "rounds": {
@@ -606,8 +608,18 @@
    ],
    "sent": false,
    "deadline": "2026-12-04T01:28:26.407217+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 1 of 4 by insights + 1 more well-watched",
+    "ids": [
+     "C135a81b",
+     "C36597bb"
+    ],
+    "at": "2026-12-04T00:30:58.556065+05:30"
+   },
+   "written": [
+    "C135a81b",
+    "C36597bb"
+   ]
   }
  },
  "retry": {},
