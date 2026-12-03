@@ -87,6 +87,16 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-03 | `8841ad2` | reel design B: move date, category, location below Instagram's top overlay |
+| 2026-12-03 | `cda885b` | stories shared / Instagram pause |
+| 2026-12-03 | `5dc56f4` | stories shared / Instagram pause |
+| 2026-12-03 | `de9073d` | stories shared / Instagram pause |
+| 2026-12-03 | `1d266ae` | pick: written and posted |
+| 2026-12-03 | `21e308a` | pick: picked news saved |
+| 2026-12-03 | `302ff09` | pick: list sent |
+| 2026-12-03 | `cf791de` | stories shared / Instagram pause |
+| 2026-12-03 | `80c728b` | stories shared / Instagram pause |
+| 2026-12-03 | `074b0c9` | stories shared / Instagram pause |
 | 2026-12-03 | `ce4b9ad` | News: drop News18 (not working); normal posts also 13:00-16:00 IST; Facebook news cap 8 -> 12 on the six pages |
 | 2026-12-03 | `77b96a4` | stories shared / Instagram pause |
 | 2026-12-03 | `9ea2faf` | facebook RN-292 |
@@ -107,14 +117,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-03 | `6dc9806` | stories shared / Instagram pause |
 | 2026-12-03 | `3ef0feb` | stories shared / Instagram pause |
 | 2026-12-03 | `a6c7a14` | stories shared / Instagram pause |
-| 2026-12-03 | `0cb19c3` | stories shared / Instagram pause |
-| 2026-12-03 | `3f33bb4` | stories shared / Instagram pause |
-| 2026-12-03 | `1a5e1f3` | stories shared / Instagram pause |
-| 2026-12-03 | `0701318` | reels: review fixes - sponsored reels keep the existing design, config switches shown |
-| 2026-12-03 | `4d4b9b9` | stories shared / Instagram pause |
-| 2026-12-03 | `8c93533` | reels: 3-design rotation (existing / new template / combined) and music by news tone |
-| 2026-12-03 | `0e27c4b` | stories shared / Instagram pause |
-| 2026-12-03 | `36413f4` | stories shared / Instagram pause |
-| 2026-12-03 | `908c9b0` | stories shared / Instagram pause |
-| 2026-12-03 | `3876af8` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
