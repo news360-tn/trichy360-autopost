@@ -436,6 +436,8 @@ def collect(log):
     before = len(items)
     items = [it for it in items if tamil_outlet(it)]      # owner 29 Oct: Tamil Nadu Tamil-language outlets only
     log.append(f"Tamil outlets only: kept {len(items)} of {before} items")
+    # owner 3 Dec: News18 Tamil is not working (its pages answer 403 Forbidden) - its items are dropped, never opened or retried
+    items = [it for it in items if "news18.com" not in str(it.get("url") or "")]
     # merge: same URL or very similar headline = one story reported by several outlets
     merged = []
     for it in items:

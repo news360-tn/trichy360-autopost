@@ -25,7 +25,7 @@ def at(hm, day=28):
 class CommonPostingDay(unittest.TestCase):
     def test_settings(self):
         pt = CFG["prime_time"]
-        self.assertEqual(pt["windows"], [["06:00", "13:00"], ["16:00", "22:00"]])
+        self.assertEqual(pt["windows"], [["06:00", "22:00"]])      # owner 3 Dec: one window
         self.assertEqual(pt["immediate"], "priority")
         p = pt["pace"]
         self.assertTrue(p["enabled"])
@@ -40,8 +40,8 @@ class CommonPostingDay(unittest.TestCase):
         with mock.patch.object(post, "CONFIG", CFG), mock.patch.object(post, "is_priority_news", lambda r: False):
             for hm in ("06:00", "09:30", "12:59", "16:00", "19:00", "21:59"):
                 self.assertEqual(post.prime_wait(row, at(hm)), "", hm)
-            for hm in ("13:00", "14:30", "15:59"):
-                self.assertTrue(post.prime_wait(row, at(hm)).startswith("pause: "), hm)
+            for hm in ("13:00", "14:30", "15:59"):      # owner 3 Dec: 13:00-16:00 are normal posting hours
+                self.assertEqual(post.prime_wait(row, at(hm)), "", hm)
             for hm in ("22:00", "23:30", "02:00", "05:59"):
                 self.assertTrue(post.prime_wait(row, at(hm)).startswith("night: "), hm)
         with mock.patch.object(post, "CONFIG", CFG), mock.patch.object(post, "is_priority_news", lambda r: True):
@@ -56,9 +56,9 @@ class CommonPostingDay(unittest.TestCase):
         self.assertEqual(pacing.gap(at("20:00"), 1, CFG), 26)
 
     def test_gap_shrinks_so_that_every_waiting_news_posts_today(self):
-        self.assertEqual(pacing.minutes_left(at("06:00"), CFG["prime_time"]["windows"]), 13 * 60)
-        self.assertEqual(pacing.minutes_left(at("12:00"), CFG["prime_time"]["windows"]), 60 + 360)      # the pause is not counted
-        self.assertEqual(pacing.minutes_left(at("14:00"), CFG["prime_time"]["windows"]), 360)
+        self.assertEqual(pacing.minutes_left(at("06:00"), CFG["prime_time"]["windows"]), 16 * 60)
+        self.assertEqual(pacing.minutes_left(at("12:00"), CFG["prime_time"]["windows"]), 600)      # owner 3 Dec: no pause window
+        self.assertEqual(pacing.minutes_left(at("14:00"), CFG["prime_time"]["windows"]), 480)
         self.assertEqual(pacing.minutes_left(at("21:00"), CFG["prime_time"]["windows"]), 60)
         self.assertEqual(pacing.minutes_left(at("22:30"), CFG["prime_time"]["windows"]), 0)
         self.assertEqual(pacing.gap(at("21:00"), 2, CFG), 26)      # 2 news, an hour left: no hurry
@@ -123,7 +123,7 @@ class StartedByHand(unittest.TestCase):      # owner 28 Nov: "manually trigger n
         with mock.patch.object(post, "CONFIG", CFG), mock.patch.object(post, "is_priority_news", lambda r: False):
             for hm in ("14:00", "23:30", "03:00", "09:00"):
                 self.assertEqual(post.prime_wait(hand, at(hm)), "", hm)
-            self.assertTrue(post.prime_wait(auto, at("14:00")).startswith("pause: "))
+            self.assertEqual(post.prime_wait(auto, at("14:00")), "")      # owner 3 Dec: 13:00-16:00 are normal posting hours now
         self.assertIn("if busy and not (is_urgent(r) or is_manual(r)):", SRC)      # no gap either
         self.assertEqual(pacing.order(["best", "hand", "weak"], at("07:00"), CFG, lambda r: r == "hand"), ["hand", "weak", "best"])      # always in front
 

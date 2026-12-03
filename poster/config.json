@@ -41,16 +41,7 @@
     "max_wait_hours": 18,
     "immediate": "priority",
     "note": "owner 27 Nov: 06:00-22:00 IST every news reel posts as soon as it is ready (no best-time waiting). 22:00-06:00 only urgent news posts: an upcoming power cut or a topic whose reels often pass 10,000 views (post.py is_priority_news); other news waits for 06:00.",
-    "windows": [
-      [
-        "06:00",
-        "13:00"
-      ],
-      [
-        "16:00",
-        "22:00"
-      ]
-    ],
+    "windows": [["06:00", "22:00"]],
     "pace": {
       "enabled": true,
       "gap_min": 26,

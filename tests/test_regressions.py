@@ -494,14 +494,14 @@ class PrimeTime(unittest.TestCase):
     def test_windows_switched_on(self):      # owner 27 Nov: 06:00-22:00 every news at once; at night only urgent news
         pt = json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))["prime_time"]
         self.assertTrue(pt["enabled"])
-        self.assertEqual(pt["windows"], [["06:00", "13:00"], ["16:00", "22:00"]])      # owner 28 Nov: the weakest hours 13:00-16:00 are left out
+        self.assertEqual(pt["windows"], [["06:00", "22:00"]])      # owner 3 Dec: one window 06:00-22:00
         self.assertEqual(pt["quiet_ist"], [])
         self.assertEqual(pt["immediate"], "priority")
         self.assertFalse(pt["starts"])
 
     def test_inside_a_window_at_once_outside_waits(self):
         news = "கோவில் கும்பாபிஷேக விழா"
-        for now, expect in (((3, 30), "night"), ((5, 59), "night"), ((6, 0), ""), ((9, 30), ""), ((14, 30), "pause"), ((16, 0), ""), ((21, 59), ""),
+        for now, expect in (((3, 30), "night"), ((5, 59), "night"), ((6, 0), ""), ((9, 30), ""), ((14, 30), ""), ((16, 0), ""), ((21, 59), ""),
                             ((22, 0), "night"), ((23, 59), "night"), ((0, 0), "night")):
             got = self.wait(self.row(news, 0, 30), self.at(*now))
             if expect:

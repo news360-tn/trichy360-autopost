@@ -63,7 +63,7 @@ env:
   DIRECT_UPLOAD: "auto"      # owner 21 Nov ("do not use Cloudinary"): reels and stories go to Instagram / Facebook as FILES once the page's Facebook token (FB_PAGE_ID_* / FB_TOKEN_*, with instagram_basic + instagram_content_publish) is set - until then the Cloudinary link as before. "0" switches it off.
   FB_GAP_MIN: "60"      # owner 29 Nov (safe first): 60 minutes between Facebook news - with 5 minutes and 20-30 reels a day Meta limited six pages (error 368)
   FB_URGENT_GAP_MIN: "30"      # owner 29 Nov (safe first): urgent news also keeps 30 minutes on Facebook (it used to pass the gap - a burst right after a block)
-  FB_TOP_PER_DAY: "8"      # owner 29 Nov (safe first): 8 Facebook news a day, best by views first (was 30); raise slowly, 2 a week, while Meta does not limit the page
+  FB_TOP_PER_DAY: "12"      # owner 29 Nov (safe first): 8 Facebook news a day, best by views first (was 30); raise slowly, 2 a week, while Meta does not limit the page
 
 jobs:
   check:

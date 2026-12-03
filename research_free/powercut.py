@@ -24,7 +24,7 @@ DISTRICT_URL = ("district-news-trichirappalli", "edition-trichy/trichy")      # 
 # ----
 # owner 13 Nov: the daily STATE-WIDE lists name every district's areas - a cut is often printed only there. Only OUR district's part
 # is used (allnews.district_section); a list without a Trichy part is refused as 'not this district'.
-STATE_SITES = ("tamil.news18.com", "tamil.abplive.com", "tamil.samayam.com")
+STATE_SITES = ("tamil.abplive.com", "tamil.samayam.com")      # owner 3 Dec: News18 removed (not working)
 STATE_QUERIES = ["தமிழகத்தில் நாளை மின்தடை", "தமிழ்நாட்டில் நாளை மின்தடை பகுதிகள்"]
 
 STATE = HERE / "archive" / "powercut_state.json"
