@@ -27,6 +27,13 @@ class Rotation(unittest.TestCase):
         finally:
             del os.environ["REEL_LOOK_FORCE"]
 
+    def test_sponsored_reel_keeps_existing_design(self):
+        os.environ["PROMO_JSON"] = "/tmp/promo.json"
+        try:
+            self.assertEqual(reel4.pick_look({"story": "RN-301"}), "A")
+        finally:
+            del os.environ["PROMO_JSON"]
+
     def test_falls_back_to_existing_design(self):
         src = (ROOT / "reel" / "reel4.py").read_text(encoding="utf-8")
         self.assertIn('design B not made, the existing design is used', src)

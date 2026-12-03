@@ -106,7 +106,6 @@ def page(spec, shots, sents, caps, hook_end, end_t, total, pg, card_for=None):
 
     # word times: intro = the hook words spread over the spoken first line (the hook is not read word for word),
     # story scenes = the voice's own word clock
-    hw = h1.split() + [""] * 0
     nh = len(h1.split()) + len(h2.split())
     t0, t1 = float(sents[0]["a"]), min(hook_end - 0.2, float(sents[0]["b"]))
     hook_t = {}

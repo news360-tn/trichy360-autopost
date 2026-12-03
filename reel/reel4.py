@@ -994,6 +994,8 @@ def pick_look(spec):
     force = (os.environ.get("REEL_LOOK_FORCE") or "").strip().upper()
     if force in LOOKS:
         return force
+    if os.environ.get("PROMO_JSON"):      # a sponsored reel keeps the existing design: the approved ad box sits where B / C put their text and footer
+        return "A"
     try:
         cfg = json.loads((Path(__file__).resolve().parent.parent / "poster" / "config.json").read_text(encoding="utf-8"))
     except Exception:
