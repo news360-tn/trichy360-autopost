@@ -41,7 +41,7 @@ WAIT_READY_S = int(os.environ.get("FB_WAIT_S", "300") or 300)
 FB_TAGS = 3              # Facebook: town + topic + page tag (many hashtags do not help there)
 # owner 11 Nov: from 7 Nov Facebook refused most reels (error 368 "we limit how often you can post") - new pages, 13-17 API reels a day.
 # Facebook now gets only the TOP news (urgent, or a topic the page's insights rank best), few a day, spaced; a 368 pauses the page 24 h.
-TOP_PER_DAY = int(os.environ.get("FB_TOP_PER_DAY", "25") or 25)      # owner 21 Nov: every news on Facebook too - up to 25 a day      # owner 20 Nov: 15-20 news a day per Facebook page (Facebook allows 30 API reels)
+TOP_PER_DAY = int(os.environ.get("FB_TOP_PER_DAY", "20") or 20)      # owner 21 Nov: every news on Facebook too - up to 25 a day      # owner 20 Nov: 15-20 news a day per Facebook page (Facebook allows 30 API reels)
 TOP_ONLY = os.environ.get("FB_TOP_ONLY", "0") == "1"      # owner 20 Nov: every news goes (1 = only the top news, as from 11 Nov)
 GAP_MIN = int(os.environ.get("FB_GAP_MIN", "30") or 30)      # owner 21 Nov: 30 min (a news that comes sooner WAITS, it is not dropped)      # owner 20 Nov: 18 a day fit in the day with 45 min between posts
 URGENT_GAP_MIN = int(os.environ.get("FB_URGENT_GAP_MIN", "0") or 0)      # owner 29 Nov (safe first): urgent news passed the gap, so several went out minutes apart right after a block - on the pages Meta limited they now keep this many minutes too (0 = as before)
@@ -191,7 +191,7 @@ def gate(page, rank, always=False):
     ok, why = top_news(rank)
     if not ok:
         return why
-    if day_full(page):      # owner 22 Nov: the day's 15 are a hard limit (urgent news too) - the rest goes to the owner's e-mail
+    if day_full(page) and not (rank or {}).get("urgent"):      # owner 3 Dec: the day's limit stops normal news only; urgent news still posts - the rest goes to the owner's e-mail
         return f"Facebook top-news limit {TOP_PER_DAY} a day reached"
     last = _last_posted(page)
     if last and (_now() - last).total_seconds() < GAP_MIN * 60 and not (rank or {}).get("urgent"):
@@ -213,13 +213,13 @@ def wait_reason(why):
 def priority(rank):
     """owner 22 Nov ("Facebook priority based"): urgent news first, then this page's best topics, then the topic weight"""
     r = rank or {}
-    return (bool(r.get("owner")), bool(r.get("urgent")), bool(r.get("best")), float(r.get("weight") or 0))      # owner 29 Nov: a news the owner added in the backend goes first
+    return (bool(r.get("owner")), bool(r.get("urgent")), bool(r.get("best")))      # owner 29 Nov: a news the owner added in the backend goes first; owner 3 Dec: topic weight no longer decides - ties go to the OLDEST waiting news
 
 
 def next_waiting(page):
     """the MOST IMPORTANT news waiting for this page's Facebook (owner 22 Nov: priority, then the oldest);
-    waiting news older than WAIT_HOURS are given up"""
-    best, cut = None, _now() - dt.timedelta(hours=WAIT_HOURS)
+    (owner 3 Dec: nothing is given up by age any more)"""
+    best = None      # owner 3 Dec: a waiting news is NOT given up after 24 h - it waits its turn in the priority order
     for f in sorted(STATE.glob(f"{page}-*.json")) if STATE.exists() else []:
         try:
             d = json.loads(f.read_text(encoding="utf-8"))
@@ -228,8 +228,8 @@ def next_waiting(page):
             since = dt.datetime.fromisoformat(d.get("waiting_since") or d.get("updated"))
         except Exception:
             continue
-        if since < cut or int(d.get("tries", 0)) >= MAX_TRIES:
-            d.update(status="skipped", why="waited too long for Facebook (more than 24 h or 3 tries)")
+        if int(d.get("tries", 0)) >= MAX_TRIES:
+            d.update(status="skipped", why=f"Facebook failed {MAX_TRIES} times - not tried again")
             f.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
             continue
         key = (priority(d.get("rank")), -since.timestamp())
@@ -527,7 +527,7 @@ def share(page, sid, kind, media, caption, page_tag, dry=False, tags=None, story
             return ""
         if not why and not dry and not always and kind == "reel" and ig_media and not (rank or {}).get("urgent"):
             w = next_waiting(page)      # owner 22 Nov: a more important news is waiting - it goes first, this one waits its turn
-            if w and priority(w.get("rank")) > priority(rank):
+            if w and w.get("story") != sid and priority(w.get("rank")) >= priority(rank):      # owner 3 Dec: same priority -> the older waiting news goes first
                 _save(page, sid, kind, {"status": "waiting", "why": f"a more important news ({w.get('story')}) goes to Facebook first",
                                         "ig_media": ig_media, "caption": cap, "link": src, "comment": comment, "with_story": story,
                                         "waiting_since": _now().isoformat(timespec="seconds"), "rank": rank})

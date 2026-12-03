@@ -31,7 +31,7 @@ class Queue(unittest.TestCase):
         return json.loads((self.d / f"x-{sid}-reel.json").read_text(encoding="utf-8")) if (self.d / f"x-{sid}-reel.json").exists() else kw
 
     def test_settings(self):
-        self.assertEqual((facebook.GAP_MIN, facebook.TOP_PER_DAY), (30, 25))
+        self.assertEqual((facebook.GAP_MIN, facebook.TOP_PER_DAY), (30, 20))
 
     def test_a_news_within_the_gap_waits(self):
         facebook._save("x", "RN-1", "reel", {"status": "posted", "posted_at": datetime.now(timezone.utc).isoformat()})
@@ -42,12 +42,12 @@ class Queue(unittest.TestCase):
         self.assertEqual((r["status"], r["ig_media"]), ("waiting", "M2"))
         self.assertIn("less than 30 min", r["why"])
 
-    def test_the_oldest_waiting_news_goes_first_and_too_old_ones_are_dropped(self):
-        now = datetime.now(timezone.utc)
+    def test_the_oldest_waiting_news_goes_first_and_nothing_is_dropped_by_age(self):
+        now = datetime.now(timezone.utc)      # owner 3 Dec: same priority -> the oldest first; a 30 h old news is NOT skipped
         for sid, h in (("RN-1", 30), ("RN-2", 3), ("RN-3", 1)):
             facebook._save("x", sid, "reel", {"status": "waiting", "ig_media": "M" + sid, "waiting_since": (now - timedelta(hours=h)).isoformat()})
-        self.assertEqual(facebook.next_waiting("x")["story"], "RN-2")
-        self.assertEqual(self.rec("RN-1")["status"], "skipped")      # more than 24 h old
+        self.assertEqual(facebook.next_waiting("x")["story"], "RN-1")
+        self.assertEqual(self.rec("RN-1")["status"], "waiting")
 
     def test_catch_up_sends_the_instagram_video_when_the_gap_is_over(self):
         facebook._save("x", "RN-5", "reel", {"status": "waiting", "ig_media": "M5", "caption": "cap", "link": "https://a/1",

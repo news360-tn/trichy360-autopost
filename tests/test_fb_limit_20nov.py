@@ -13,7 +13,7 @@ class FacebookLimit(unittest.TestCase):
     def test_settings(self):
         import facebook
         importlib.reload(facebook)
-        self.assertEqual(facebook.TOP_PER_DAY, 25)      # owner 21 Nov: every news on Facebook too
+        self.assertEqual(facebook.TOP_PER_DAY, 20)      # owner 3 Dec: 20 a day; owner 21 Nov: every news on Facebook too
         self.assertEqual(facebook.GAP_MIN, 30)      # owner 21 Nov: a sooner news waits
         self.assertFalse(facebook.TOP_ONLY)
         self.assertLess(facebook.TOP_PER_DAY, facebook.REEL_CAP)      # under Facebook's 30 API reels a day
