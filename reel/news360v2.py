@@ -133,7 +133,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
 .photo .main{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform-origin:50% 60%}
 .photo:after{content:'';position:absolute;left:0;right:0;bottom:0;height:160px;background:linear-gradient(transparent,rgba(238,240,246,1))}
 .ribbons{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none}
-.hdr2{position:absolute;left:30px;top:40px;width:600px}
+.hdr2{position:absolute;left:30px;top:225px;width:600px}
 .hdr2 .glow{position:absolute;left:-60px;top:-50px;width:640px;height:330px;background:radial-gradient(ellipse at 25% 40%,rgba(0,0,0,.42),rgba(0,0,0,0) 68%)}
 .hdr2 .acc{position:absolute;left:0;top:6px;bottom:6px;width:6px;border-radius:3px;background:linear-gradient(#FFE27A,#E3A400)}
 .hdr2 .r{position:relative;display:flex;align-items:center;gap:12px;margin-left:22px;max-width:560px}
