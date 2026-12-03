@@ -3,189 +3,49 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/case-filed-against-dmk-majhi-mma-for-contesting-against-cm-vijay/4393922",
-  "manual link added: https://www.dinamalar.com/news/tamil-nadu-district-news-trichirappalli/8-sovereign-chain-women-handed-over-to-police/4393968",
-  "candidate filter: collected=2",
-  "to write: 2 Trichy district candidates (max 2 stories)",
-  "round: top 2 of 2 candidates",
-  "candidates waiting: 2 Trichy; time left 79 min",
+  "manual link added: https://www.dinamalar.com/news/tamil-nadu-district-news-trichirappalli/200-kg-ganja-smuggled-from-odisha-seized/4393920",
+  "candidate filter: collected=1",
+  "to write: 1 Trichy district candidates (max 1 stories)",
+  "round: top 1 of 1 candidates",
+  "candidates waiting: 1 Trichy; time left 79 min",
   "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-district-news-tric",
-  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/case-filed-ag",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})",
-  "posting job started at once",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 6})",
-  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 77 min",
-  "filed: 2 Trichy district stories (target 2), reels only",
+  "NOT filed (N) ஒடிசாவிலிருந்து கடத்தி வந்த 200 கிலோ கஞ்சா பறிமுதல: not Trichy district news (the story's first lines name another place and no Trichy place)",
+  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 0}, time left 77 min",
+  "filed: 0 Trichy district stories (target 1), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":2,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":1,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "switching away from gemini/gemini-3.5-flash for 10 min",
+  "ok gemini/gemini-3-flash-preview (21s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing ",
+  "ok gemini/gemini-3-flash-preview (17s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.5-flash",
+  "ok gemini/gemini-3-flash-preview (12s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.5-flash",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "ok groq/openai/gpt-oss-120b (7s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "switching away from groq/openai/gpt-oss-120b for 10 min",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "switching away from groq/openai/gpt-oss-120b for 10 min",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok groq/qwen/qwen3.8-27b (5s)",
+  "ok groq/openai/gpt-oss-120b (5s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "ok groq/qwen/qwen3.8-27b (2s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "ok groq/qwen/qwen3.8-27b (4s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "switching away from groq/qwen/qwen3.8-27b for 10 min",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok anthropic/claude-haiku-5-5"
+  "ok groq/openai/gpt-oss-120b (2s)"
  ],
- "stories": [
-  {
-   "tamil_headline": "சித்ரதுர்காவில் தவறான ₹1.5 லட்சத்தை ஒப்படைத்த பழ வியாபாரி",
-   "english_headline": "Fruit seller in Chitradurga returns ₹1.5 lakh credited to his account by mistake",
-   "category": "Government & Services",
-   "location": "Chitradurga city, Chitradurga district",
-   "importance": "Medium",
-   "scope": "local",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "நேர்மை",
-    "loc": "சித்ரதுர்கா",
-    "hl1": "சித்ரதுர்கா: பழ வியாபாரி நேர்மை",
-    "hl2": "₹1.5 லட்சம் ஒப்படைப்பு",
-    "slides": [
-     {
-      "title": "என்ன நடந்தது?",
-      "lines": [
-       "கணக்கில் தவறுதலாக வந்த <b>ஒன்றரை லட்சம் ரூபாய்</b>",
-       "வங்கிக் கணக்கில் எதிர்பாராமல் வந்தது",
-       "பணத்தை பயன்படுத்த விரும்பவில்லை"
-      ]
-     },
-     {
-      "title": "யார் இவர்?",
-      "lines": [
-       "ஆசாத் நகரில் வசிக்கும் ஹயாத் பாஷா, <b>58</b>",
-       "சிறிய அளவில் பழ வியாபாரம் செய்கிறார்",
-       "வறுமையிலும் நேர்மையாக நடந்தார்"
-      ]
-     },
-     {
-      "title": "ஒப்படைப்பு",
-      "lines": [
-       "ஜனசேவா சங்கத் தலைவர் முகமதுவுடன் கலெக்டர் அலுவலகம்",
-       "டிமாண்ட் டிராப்ட் மூலம் கலெக்டர் ரம்யாவிடம் ஒப்படைத்தார்",
-       "கலெக்டர் பாராட்டி சால்வை அணிவித்து கவுரவித்தார்"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "சித்ரதுர்காவில் ஒரு பழ வியாபாரி, தன் கணக்கில் தவறுதலாக வந்த ஒன்றரை லட்சம் ரூபாயைத் திருப்பிக் கொடுத்துள்ளார். ஆசாத் நகரில் வசிக்கும் ஹயாத் பாஷா, 58 வயது, சிறிய அளவில் பழ வியாபாரம் செய்கிறார். சில நாட்களுக்கு முன், இவரது வங்கிக் கணக்கில் எதிர்பாராமல் ஒன்றரை லட்சம் ரூபாய் வந்தது. அவர் அந்தப் பணத்தைப் பயன்படுத்த விரும்பவில்லை. சம்பந்தப்பட்டவர்களிடம் ஒப்படைக்க முடிவு செய்தார். கர்நாடக ஜனசேவா சங்கத்தின் தலைவர் முகமதுவுடன், நேற்று சித்ரதுர்கா மாவட்ட கலெக்டர் அலுவலகத்துக்குச் சென்றார். டிமாண்ட் டிராப்ட் மூலம் அந்தப் பணத்தை மாவட்ட கலெக்டர் ரம்யாவிடம் ஒப்படைத்தார். அவரது நேர்மையைப் பாராட்டிய கலெக்டர், மாலை அணிவித்து சால்வை போர்த்தி கவுரவித்தார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "💰 வறுமையிலும் நேர்மை: தவறாக வந்த ₹1.5 லட்சத்தை ஒப்படைத்த பழ வியாபாரி\n\n📰 முழு விவரம்:\nசித்ரதுர்கா நகரின் ஆசாத் நகரில் வசிக்கும் ஹயாத் பாஷா (58 வயது), சிறிய அளவில் பழ வியாபாரம் செய்கிறார். சில நாட்களுக்கு முன், இவரது வங்கிக் கணக்கில் எதிர்பாராமல் ஒன்றரை லட்சம் ரூபாய் வந்தது. அந்தப் பணத்தைப் பயன்படுத்த அவர் விரும்பவில்லை.\nகர்நாடக ஜனசேவா சங்கத் தலைவர் முகமதுவுடன் நேற்று மாவட்ட கலெக்டர் அலுவலகத்துக்குச் சென்று, டிமாண்ட் டிராப்ட் மூலம் அந்தப் பணத்தை மாவட்ட கலெக்டர் ரம்யாவிடம் ஒப்படைத்தார். கலெக்டர் அவரது நேர்மையைப் பாராட்டி மாலை அணிவித்து சால்வை போர்த்தி கவுரவித்தார்.\n📍 இடம்: சித்ரதுர்கா நகரின் ஆசாத் நகர், சித்ரதுர்கா மாவட்டம்\n🗓️ நாள்: நேற்று (டிசம்பர் 3)\n👏 கவுரவம்: மாவட்ட கலெக்டர் ரம்யா பாராட்டி கவுரவித்தார்\n\nChitradurga fruit seller returns ₹1.5 lakh by mistake | Trichy news\n📍 சித்ரதுர்கா, கர்நாடகா | 04 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #நேர்மை",
-   "prompts": "A fruit seller in a simple shirt stands at a government office desk, handing over a demand draft to a female district collector. The scene is inside a formal government hall with wooden furniture and official decor. The fruit seller, an older man, is seen from the side, his posture respectful. The collector, a woman in professional attire, receives the document. The interaction is calm and dignified. The room is well-lit with natural light coming from large windows. The mood is one of integrity and civic duty. The camera is at eye level, capturing the exchange clearly. The background shows other officials and staff, slightly blurred. The focus is on the hands exchanging the document, symbolizing the return of the mistaken funds. The colors are natural, with the beige walls and wooden tones of the office. The lighting is bright and even, highlighting the seriousness of the moment. The frame is clean, with no distractions, emphasizing the act of honesty. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.\n---\nA close-up of a demand draft held in the hands of the fruit seller, showing the amount of ₹1.5 lakh. The document is crisp and clear, with the figures prominently displayed. The background is the wooden desk of the government office, with a pen and a file folder visible. The lighting is soft, highlighting the texture of the paper and the details of the document. The mood is one of precision and importance. The camera is focused tightly on the document, blurring the surroundings. The colors are neutral, with the white of the paper contrasting against the brown of the desk. The scene emphasizes the specific object that tells the story of the returned funds. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.\n---\nA wide shot of the government office hall, showing the fruit seller and the collector at the desk, with other officials and staff in the background. The room is spacious, with high ceilings and large windows. The furniture is arranged in a formal manner, with desks and chairs. The people are seen from a distance, their actions clear but not overly detailed. The lighting is bright, with natural light streaming in from the windows. The mood is one of order and professionalism. The camera is positioned to capture the entire scene, providing context to the event. The colors are natural, with the beige walls and wooden furniture creating a calm atmosphere. The frame is balanced, with the main subjects in the center and the background elements providing depth. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.",
-   "source": "https://www.dinamalar.com/news/tamil-nadu-district-news-trichirappalli/8-sovereign-chain-women-handed-over-to-police/4393968",
-   "published": "2026-12-03T22:29:02+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b) - NOT CLEAN, held from posting - problems: sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences",
-   "note": "free-model draft anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b, 13 attempt(s), 1 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796324540/trichy360/bh3sks7zwkv4oksbeftu.jpg",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796324545/trichy360/ahhqcuoastn37t2keut2.jpg",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796324548/trichy360/fpsemy1xbqvdovg3tdhw.jpg"
-   ]
-  },
-  {
-   "tamil_headline": "திருச்சியில் வேலை வாங்கித் தருவதாக ரூ.20 லட்சம் வாங்கி தாக்குதல்: முன்னாள் எம்.எல்.ஏ. மீது வழக்கு",
-   "english_headline": "Trichy: former DMK MLA and 14 others booked for assaulting man who sought return of Rs 20 lakh taken for job promise",
-   "category": "Crime & Safety",
-   "location": "Trichy city, Trichy district",
-   "importance": "High",
-   "scope": "",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "வழக்கு பதிவு",
-    "loc": "திருச்சி",
-    "hl1": "திருச்சியில் முன்னாள் மீது வழக்கு",
-    "hl2": "ரூ.20 லட்சம் வேலை மோசடி",
-    "slides": [
-     {
-      "title": "என்ன நடந்தது?",
-      "lines": [
-       "வேலை வாங்கித் தருவதாக <b>ரூ.20 லட்சம்</b>",
-       "முன்னாள் தி.மு.க. எம்.எல்.ஏ. இனிகோ இருதயராஜ் உட்பட <b>15",
-       "போலீசார் ஆறு பிரிவுகளில் வழக்குப் பதிவு செய்தனர்"
-      ]
-     },
-     {
-      "title": "பின்னணி",
-      "lines": [
-       "நாகமங்கலத்தைச் சேர்ந்த அலெக்சாண்டரின் மனைவிக்கு கல்லூரி",
-       "பணி நியமனத்துக்கு முன் தி.மு.க. ஆட்சி முடிந்ததால்",
-       "கடந்த செப்டம்பர் மாதம் பணம் கேட்டுச் சென்றபோது தாக்கி கொலை"
-      ]
-     },
-     {
-      "title": "அரசியல் தொடர்பு",
-      "lines": [
-       "இனிகோ இருதயராஜ் கடந்த தி.மு.க. ஆட்சியில் திருச்சி கிழக்கு",
-       "கடந்த சட்டசபை தேர்தலில் முதல்வர் விஜய்யை",
-       "போலீசார் பெயர் குறிப்பிடப்பட்ட அனைவர் மீதும்"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "திருச்சியில் வேலை வாங்கித் தருவதாகக் கூறி பெற்ற ரூ.20 லட்சம் பணத்தைத் திருப்பிக் கேட்டவரைத் தாக்கிய புகாரில் வழக்குப் பதிவு. முன்னாள் தி மு க சட்டமன்ற உறுப்பினர் இனிகோ இருதயராஜ் உட்பட 15 பேர் மீது போலீசார் வழக்குப் பதிந்துள்ளனர். திருச்சி மாவட்டம், நாகமங்கலத்தைச் சேர்ந்த அலெக்சாண்டரின் மனைவிக்கு கல்லூரி உதவி பேராசிரியர் பணி வாங்கித் தருவதாக இனிகோ இருதயராஜ் ரூ.20 லட்சம் பெற்றதாகப் புகார் கூறப்பட்டுள்ளது. அவர் கடந்த தி மு க ஆட்சியில் திருச்சி கிழக்கு தொகுதி சட்டமன்ற உறுப்பினர்வாக இருந்தவர். பணி நியமனத்துக்கு முன் தி மு க ஆட்சி முடிந்ததால் அலெக்சாண்டர் பணத்தைத் திருப்பிக் கேட்டார். கடந்த செப்டம்பர் மாதம் பணம் கேட்டுச் சென்றபோது, இனிகோ இருதயராஜ் உதவியாளர்கள் உட்பட 15 பேருடன் சேர்ந்து அவரைத் தாக்கி கொலை மிரட்டல் விடுத்ததாகப் புகார். கண்டோன்மென்ட் போலீசார் ஆறு பிரிவுகளில் வழக்குப் பதிவு செய்துள்ளனர். கடந்த சட்டசபை தேர்தலில் இனிகோ இருதயராஜ் திருச்சி கிழக்கு தொகுதியில் முதல்வர் விஜய்யை எதிர்த்துப் போட்டியிட்டவர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 திருச்சியில் வேலை மோசடி புகாரில் முன்னாள் எம்.எல்.ஏ. உட்பட 15 பேர் மீது வழக்கு\n\n📰 முழு விவரம்:\nதிருச்சியில் வேலை வாங்கித் தருவதாகக் கூறி ரூ.20 லட்சம் பெற்றவரைத் தாக்கியதாகப் புகார் எழுந்துள்ளது. முன்னாள் தி.மு.க. எம்.எல்.ஏ. இனிகோ இருதயராஜ் உட்பட 15 பேர் மீது கண்டோன்மென்ட் போலீசார் ஆறு பிரிவுகளில் வழக்குப் பதிவு செய்துள்ளனர்.\nநாகமங்கலத்தைச் சேர்ந்த அலெக்சாண்டரின் மனைவிக்கு கல்லூரி உதவி பேராசிரியர் பணி வாங்கித் தருவதாக ரூ.20 லட்சம் பெறப்பட்டதாகக் கூறப்படுகிறது. பணி நியமனத்துக்கு முன் தி.மு.க. ஆட்சி முடிந்ததால் பணத்தைத் திருப்பிக் கேட்டார். கடந்த செப்டம்பர் மாதம் பணம் கேட்டுச் சென்றபோது தாக்கி கொலை மிரட்டல் விடுத்ததாக அலெக்சாண்டர் புகார் அளித்துள்ளார்.\n📍 இடம்: திருச்சி, கண்டோன்மென்ட் போலீஸ் நிலைய எல்லை\n🗓️ புகார் குறித்த சம்பவம்: கடந்த செப்டம்பர் மாதம்\n👮 நடவடிக்கை: 15 பேர் மீது ஆறு பிரிவுகளில் வழக்குப் பதிவு\nஇனிகோ இருதயராஜ் கடந்த சட்டசபை தேர்தலில் திருச்சி கிழக்கு தொகுதியில் முதல்வர் விஜய்யை எதிர்த்துப் போட்டியிட்டவர்.\n\nTrichy former MLA booked in job fraud case | Trichy news\n📍 திருச்சி மாவட்டம் | 4 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Trichy360News",
-   "prompts": "Cover: In the Cantonment area of Tiruchirappalli, a khaki-uniformed Tamil Nadu police officer stands at the gate of a police station building, seen from behind at a distance, and a small group of men in shirts and trousers are gathered near the entrance, one holding a folder of case papers. The surrounding street has shops with painted walls, two-wheelers parked along the road and a few autorickshaws, with a town bus passing in the background. It is bright morning sun with a clear deep-blue sky and a few clouds, bringing out vivid colours in the green signboard-free walls, the red-and-yellow bus and the blue uniform. The mood is serious but calm. Shot on a professional DSLR, 35 mm, eye level, the police station gate large and central, with a clean simple foreground of the road. No readable text, no faces, no injuries. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.\n---\nDetail: A close-up of a neatly stacked file of case papers and a folded stack of documents resting on a wooden table in a police station room, with a khaki police cap placed beside them and a faint wall in the background. Warm natural light falls from a window, creating strong light and shadow, with rich colours in the brown table, the white papers and the khaki cloth. The objects are sharp and crisp, with a softly blurred background of a government office. The mood is muted and respectful, showing the paperwork of a case. Shot on a professional DSLR, 35 mm, slightly high angle, the file large and in the centre, a clean simple foreground. No readable text, no faces, no weapons. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.",
-   "source": "https://www.dinamalar.com/news/tamil-nadu-news/case-filed-against-dmk-majhi-mma-for-contesting-against-cm-vijay/4393922",
-   "published": "2026-12-03T21:43:26+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: numbers not found in the article: 14",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 1 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796324591/trichy360/cvbhvww5jwzvcwtwz2dl.jpg",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796324595/trichy360/vptpzfhhx7otsqabsrfu.jpg"
-   ]
-  }
- ]
+ "stories": []
 }
