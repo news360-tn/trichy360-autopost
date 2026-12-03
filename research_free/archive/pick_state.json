@@ -42,7 +42,8 @@
    "alts": [
     "https://www.dailythanthi.com/amp/story/news/tamilnadu/trichy-young-women-handed-over-the-8-sword-talisman-chain-lying-on-the-ground-to-its-rightful-owner"
    ],
-   "listed_at": "2026-12-03T12:26:08.214601+05:30"
+   "listed_at": "2026-12-03T12:26:08.214601+05:30",
+   "picked_at": "2026-12-03T12:28:49.264193+05:30"
   },
   "Cb9bb8cd": {
    "id": "Cb9bb8cd",
@@ -54,7 +55,8 @@
    "category": "பொது",
    "score": 3.0,
    "power_cut": false,
-   "listed_at": "2026-12-03T12:26:08.214601+05:30"
+   "listed_at": "2026-12-03T12:26:08.214601+05:30",
+   "picked_at": "2026-12-03T12:28:49.264195+05:30"
   },
   "C1b83b8e": {
    "id": "C1b83b8e",
@@ -523,8 +525,18 @@
    ],
    "sent": false,
    "deadline": "2026-12-03T13:26:08.214601+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 3 of 2 by insights",
+    "ids": [
+     "C75ae592",
+     "Cb9bb8cd"
+    ],
+    "at": "2026-12-03T12:28:49.264184+05:30"
+   },
+   "written": [
+    "C75ae592",
+    "Cb9bb8cd"
+   ]
   }
  },
  "retry": {},
