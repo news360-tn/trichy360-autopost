@@ -1929,8 +1929,8 @@ class FreePicturesFirst30Oct(unittest.TestCase):
             for k, v in old.items():
                 os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
 
-    def test_two_pictures_per_reel(self):      # owner 13 Nov: 2 pictures per reel on the new pages (article photos first)
-        n = 3 if json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8")).get("views_test", {}).get("enabled") else 2      # owner 26 Nov views test: 3
+    def test_two_pictures_per_reel(self):      # owner 13 Nov: 2 pictures per reel; owner 3 Dec: 3 pictures per news on every design
+        n = 3
         self.assertEqual(n, collect.pictures_per_reel())
         self.assertEqual(n, json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))["free_images"]["pictures_per_reel"])
 

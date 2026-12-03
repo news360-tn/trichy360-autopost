@@ -126,15 +126,27 @@ def matches(data, headline):
 
 
 def to_story_size(data):
-    """FLUX answers a 1024x1024 square: cut the centre 9:16 column and enlarge it to 1152x2048 (the poster crops/enhances again later)"""
+    """owner 3 Dec: a square answer (FLUX schnell) is KEPT square (1536x1536) - the new designs show the whole square and the full-screen
+    design crops its 9:16 column at render time (object-fit: cover); a tall answer is made 1152x2048 as before. Every picture gets a light
+    colour polish (the AI pictures looked dull): auto contrast, a little more colour, contrast and sharpness."""
     from io import BytesIO
-    from PIL import Image
+    from PIL import Image, ImageEnhance, ImageOps
     im = Image.open(BytesIO(data)).convert("RGB")
     w, h = im.size
-    if w / h > 0.5625:
-        nw = round(h * 9 / 16)
-        im = im.crop(((w - nw) // 2, 0, (w - nw) // 2 + nw, h))
-    im = im.resize((1152, 2048), Image.LANCZOS)
+    if 0.9 <= w / h <= 1.1:
+        im = im.resize((1536, 1536), Image.LANCZOS)
+    else:
+        if w / h > 0.5625:
+            nw = round(h * 9 / 16)
+            im = im.crop(((w - nw) // 2, 0, (w - nw) // 2 + nw, h))
+        im = im.resize((1152, 2048), Image.LANCZOS)
+    try:
+        im = ImageOps.autocontrast(im, cutoff=0.6)
+        im = ImageEnhance.Color(im).enhance(1.18)
+        im = ImageEnhance.Contrast(im).enhance(1.07)
+        im = ImageEnhance.Sharpness(im).enhance(1.25)
+    except Exception:
+        pass
     out = BytesIO()
     im.save(out, "JPEG", quality=95, subsampling=0)
     return out.getvalue()

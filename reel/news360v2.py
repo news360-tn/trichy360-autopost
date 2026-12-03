@@ -212,7 +212,9 @@ window.renderAt=function(t){
       sparks(r,lt,ri);if(w.querySelector)sparks(w,lt+1.6,wi);
       wordsAt(el,s,t,i===0?'hook':'desc');
       if(i===0){const hb=el.querySelector('.hook'),z=ez((lt-0.1)/0.6);hb.style.transform='scale('+((0.82+0.18*z)*(1+0.03*Math.sin(Math.max(0,lt-0.7)*2.6)))+')';}
-      const p=$('p'+i);if(p)p.style.transform='scale('+(1+0.06*cl((lt+0.4)/(s.dur+0.4)))+')';
+      const p=$('p'+i);if(p){const u=cl((lt+0.4)/(s.dur+0.4)),m=i%6;      // a different camera move per scene (as the earlier design)
+        const M=[[1+0.08*u,0,'50% 55%'],[1.09-0.08*u,0,'50% 50%'],[1.1,-40+80*u,'50% 50%'],[1.1,40-80*u,'50% 50%'],[1+0.1*u,0,'30% 40%'],[1+0.1*u,0,'70% 40%']][m];
+        p.style.transformOrigin=M[2];p.style.transform='translateX('+M[1]+'px) scale('+M[0]+')';}
     }else{
       $('elogo').style.transform='scale('+(0.85+0.15*ez(lt/0.6))+')';$('elogo').style.opacity=ez(lt/0.5);
       $('er').style.transform='translateY('+(60*(1-ez((lt-0.3)/0.5)))+'px)';$('er').style.opacity=ez((lt-0.3)/0.4);
