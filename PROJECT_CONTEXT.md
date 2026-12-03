@@ -87,6 +87,19 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-03 | `ce4b9ad` | News: drop News18 (not working); normal posts also 13:00-16:00 IST; Facebook news cap 8 -> 12 on the six pages |
+| 2026-12-03 | `77b96a4` | stories shared / Instagram pause |
+| 2026-12-03 | `9ea2faf` | facebook RN-292 |
+| 2026-12-03 | `6c52eeb` | posted RN-292 |
+| 2026-12-03 | `f195afa` | stories shared / Instagram pause |
+| 2026-12-03 | `dffcb51` | stories shared / Instagram pause |
+| 2026-12-03 | `9affd7c` | stories shared / Instagram pause |
+| 2026-12-03 | `69297b1` | stories shared / Instagram pause |
+| 2026-12-03 | `3b6d554` | stories shared / Instagram pause |
+| 2026-12-03 | `8c08519` | stories shared / Instagram pause |
+| 2026-12-03 | `5f8c444` | stories shared / Instagram pause |
+| 2026-12-03 | `c1964a1` | stories shared / Instagram pause |
+| 2026-12-03 | `5ec30d4` | stories shared / Instagram pause |
 | 2026-12-03 | `f690509` | stories shared / Instagram pause |
 | 2026-12-03 | `e8d32cd` | pictures: 3 per news, colourful square pictures for every design, camera moves on design B |
 | 2026-12-03 | `c0ae102` | stories shared / Instagram pause |
@@ -104,17 +117,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-03 | `36413f4` | stories shared / Instagram pause |
 | 2026-12-03 | `908c9b0` | stories shared / Instagram pause |
 | 2026-12-03 | `3876af8` | stories shared / Instagram pause |
-| 2026-12-03 | `6d6dac4` | stories shared / Instagram pause |
-| 2026-12-03 | `7761e3e` | stories shared / Instagram pause |
-| 2026-12-03 | `cec4ef5` | stories shared / Instagram pause |
-| 2026-12-03 | `b7cfa8c` | stories shared / Instagram pause |
-| 2026-12-03 | `e96c897` | stories shared / Instagram pause |
-| 2026-12-03 | `fa96827` | stories shared / Instagram pause |
-| 2026-12-03 | `d896676` | stories shared / Instagram pause |
-| 2026-12-03 | `e06ff51` | pick: written and posted |
-| 2026-12-03 | `c29d5d7` | pick: picked news saved |
-| 2026-12-03 | `bf14ce1` | pick: list sent |
-| 2026-12-03 | `5849a37` | stories shared / Instagram pause |
-| 2026-12-03 | `cd1263e` | stories shared / Instagram pause |
-| 2026-12-03 | `4cf78a3` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
