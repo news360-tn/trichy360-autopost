@@ -156,7 +156,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
   color:#17243B;font:900 34px/1.2 'NST','CT';box-shadow:0 8px 22px rgba(0,0,0,.45)}
 .hdr2 .loc .ic{width:40px;height:40px;margin-top:-4px}
 .hdr2 .loc span{display:block;max-width:780px;white-space:nowrap;overflow:hidden}
-.logo{position:absolute;left:894px;top:40px;width:168px;height:168px}
+.logo{position:absolute;left:894px;top:215px;width:168px;height:168px}
 .logo .in{position:absolute;border-radius:50%;overflow:hidden;background:#0B1B33;left:25.7px;top:25.7px;width:116.6px;height:116.6px}
 .logo .in img{width:100%;height:100%;object-fit:cover}
 .logo .fr{position:absolute;inset:0;width:100%;height:100%}
