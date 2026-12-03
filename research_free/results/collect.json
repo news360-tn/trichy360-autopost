@@ -3,106 +3,207 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.maalaimalar.com/news/tamilnadu/edappadi-palaniswami-says-demand-three-times-bribe-only-after-cm-name-is-mentioned",
-  "candidate filter: collected=1",
-  "to write: 1 Trichy district candidates (max 1 stories)",
-  "round: top 1 of 1 candidates",
-  "candidates waiting: 1 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.maalaimalar.com/news/tamilnadu/edappadi-palanisw",
+  "manual link added: https://tamil.abplive.com/news/politics/case-filed-aganst-trichy-east-dmk-ex-mla-inigo-irudayaraj-over-20-lakh-scam-for-govt-job-who-contest-against-cm-vijay-tn-politics-281080/amp",
+  "manual link added: https://www.thanthitv.com/news/breaking/breaking-case-filed-against-former-mla-of-trichy-east-constituency",
+  "manual link added: https://tamil.indianexpress.com/tamilnadu/crocodile-enters-residential-area-in-trichy-rescue-operation-12863099",
+  "candidate filter: collected=3",
+  "to write: 3 Trichy district candidates (max 3 stories)",
+  "round: top 3 of 3 candidates",
+  "candidates waiting: 3 Trichy; time left 79 min",
+  "try (N) manual=True: https://tamil.indianexpress.com/tamilnadu/crocodile-enters-r",
+  "try (N) manual=True: https://www.thanthitv.com/news/breaking/breaking-case-filed-",
+  "try (N) manual=True: https://tamil.abplive.com/news/politics/case-filed-aganst-tr",
   "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
   "posting job started at once",
-  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 74 min",
-  "filed: 1 Trichy district stories (target 1), reels only",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
+  "NOT filed (N) CM விஜயின் போட்டியாளர் மீது வழக்குப்பதிவு..! வேலை : duplicate after write",
+  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 2}, time left 76 min",
+  "filed: 2 Trichy district stories (target 3), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":1,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":3,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "switching away from gemini/gemini-3.6-flash for 10 min",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "switching away from gemini/gemini-3.5-flash for 10 min",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
   "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
   "poor answer - skipped for 30 min: gemini/gemini-3.6-flash",
-  "fail gemini/gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "poor answer - skipped for 30 min: gemini/gemini-3.5-flash",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing ",
-  "fail gemini/gemini-3-flash-preview: Expecting ',' delimiter: line 47 column 2 (char 4193)",
+  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
   "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
+  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
-  "ok groq/qwen/qwen3.8-27b (5s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "ok groq/qwen/qwen3.8-27b (1s)",
+  "ok groq/qwen/qwen3.8-27b (4s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "switching away from groq/openai/gpt-oss-120b for 10 min",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok gemini/gemini-3-flash-preview (52s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "ok groq/openai/gpt-oss-120b (4s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "switching away from groq/qwen/qwen3.8-27b for 10 min",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5"
  ],
  "stories": [
   {
-   "tamil_headline": "முதலமைச்சர் பெயரைக் கூறினால் 3 மடங்கு லஞ்சம்: இ.பி.எஸ். குற்றச்சாட்டு",
-   "english_headline": "EPS alleges bribes triple when officials invoke the Chief Minister's name, at Trichy protest against TVK government",
-   "category": "Government & Services",
-   "location": "Trichy, Trichy district",
+   "tamil_headline": "திருச்சி கிழக்கு முன்னாள் எம்.எல்.ஏ. மீது வழக்கு",
+   "english_headline": "Case filed against former Trichy East MLA",
+   "category": "Crime & Safety",
+   "location": "Trichy city, Trichy district",
    "importance": "High",
-   "scope": "district",
+   "scope": "local",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "அரசியல் ஆர்ப்பாட்டம்",
-    "loc": "திருச்சி",
-    "hl1": "முதல்வர் பெயர் கூறினால் 3 மடங்கு லஞ்சம்",
-    "hl2": "இ.பி.எஸ். குற்றச்சாட்டு",
+    "cat": "சட்ட நடவடிக்கை",
+    "loc": "திருச்சி கிழக்கு",
+    "hl1": "திருச்சி கிழக்கு முன்னாள் மீது வழக்கு",
+    "hl2": "சட்ட நடவடிக்கையில் பரபரப்பு",
     "slides": [
      {
-      "title": "என்ன சொன்னார்?",
+      "title": "சம்பவம்",
       "lines": [
-       "முதலமைச்சர் பெயரைக் கூறினால் <b>3 மடங்கு</b> அதிக லஞ்சம்",
-       "யாராவது லஞ்சம் கேட்டால் முதலமைச்சர் பெயரைக் கூறுமாறு விஜய்",
-       "சோலார் மின் திட்டத்தில் மெகாவாட்டுக்கு <b>ரூ.10 லட்சம்</b> லஞ்சம்"
+       "திருச்சி கிழக்கு தொகுதி முன்னாள் எம்.எல்.ஏ. மீது வழக்கு",
+       "இந்த சட்ட நடவடிக்கை பரபரப்பை ஏற்படுத்தியுள்ளது"
       ]
      },
      {
-      "title": "எங்கு, யார்?",
+      "title": "விவரம்",
       "lines": [
-       "திருச்சியில் தவெக ஆட்சியைக் கண்டித்து நடந்த",
-       "அதிமுக பொதுச்செயலாளர் எடப்பாடி பழனிசாமி பேசினார்",
-       "போதைப்பொருள், சட்டம் ஒழுங்கு குறித்தும் குற்றச்சாட்டு"
+       "திருச்சி கிழக்கு தொகுதியைச் சேர்ந்த முன்னாள் சட்டமன்ற",
+       "அதிகாரிகள் சட்ட நடவடிக்கை மேற்கொண்டனர்"
       ]
      },
      {
-      "title": "விலைவாசி நிலவரம்",
+      "title": "நடவடிக்கை",
       "lines": [
-       "55 ரூபாய் அரிசி இப்போது 100 ரூபாய்க்கு விற்பனை",
-       "அதிமுக ஆட்சியில் விலைவாசி கட்டுப்பாட்டில் இருந்தது",
-       "அதிமுக ஆட்சியில் சட்டம் ஒழுங்கு சிறப்பாக இருந்தது"
+       "வழக்கு பதிவு செய்து சட்ட நடவடிக்கை தொடங்கியது",
+       "மக்கள் இந்த விவகாரத்தை கவனமாகப் பார்த்து வருகின்றனர்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சியில் நடந்த ஆர்ப்பாட்டத்தில், முதலமைச்சர் பெயரைக் கூறினால் 3 மடங்கு அதிக லஞ்சம் கேட்கப்படுவதாக இ.பி.எஸ். குற்றம்சாட்டினார். தவெக ஆட்சியைக் கண்டித்து நடந்த இந்த ஆர்ப்பாட்டத்தில், அதிமுக பொதுச்செயலாளர் எடப்பாடி பழனிசாமி இவ்வாறு பேசினார். மேலும், யாராவது லஞ்சம் கேட்டால் முதலமைச்சர் பெயரைக் கூறுமாறு விஜய் சொல்வதாகவும் அவர் குற்றம்சாட்டினார். இதனால், சோலார் மின் திட்டத்தில் ஒரு மெகாவாட்டுக்கு ரூ.10 லட்சம் லஞ்சம் வாங்கப்படுவதாக அவர் தெரிவித்தார். நாள்தோறும் ஏதாவது ஒரு திட்டத்தைத் தொடங்கி வைப்பது போன்ற நாடகத்தை முதல்வர் விஜய் அரங்கேற்றுவதாகவும் அவர் விமர்சித்தார். 4 மாதத்துக்கு முன்னரே தலைமைச் செயலாளரிடம் கலெக்டர் புகார் அளித்துவிட்டதாகவும் அவர் கூறினார். தமிழ்நாட்டில் சந்துபொந்துகளில் எல்லாம் போதைப்பொருள் கிடைப்பதாகவும், தவெக ஆட்சியில் தமிழ்நாட்டிலேயே போதைப்பொருள் தயாரிக்கப்படுவதாகவும் அவர் குற்றம்சாட்டினார். அதிமுக ஆட்சியில் சட்டம் ஒழுங்கு சிறப்பாக இருந்ததாகவும், விலைவாசி கட்டுப்பாட்டில் இருந்ததாகவும் அவர் தெரிவித்தார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🗣️ முதல்வர் பெயரைக் கூறினால் 3 மடங்கு லஞ்சம்: இ.பி.எஸ். குற்றச்சாட்டு\n\n📰 முழு விவரம்:\nதிருச்சியில் தவெக ஆட்சியைக் கண்டித்து நடந்த ஆர்ப்பாட்டத்தில் அதிமுக பொதுச்செயலாளர் எடப்பாடி பழனிசாமி பேசினார். முதலமைச்சர் பெயரைக் கூறினால்தான் 3 மடங்கு அதிக லஞ்சம் வாங்குவதாகவும், யாராவது லஞ்சம் கேட்டால் முதலமைச்சர் பெயரைக் கூறுமாறு விஜய் சொல்வதாகவும் அவர் குற்றம்சாட்டினார்.\n⚡ சோலார் மின் திட்டத்தில் ஒரு மெகாவாட்டுக்கு ரூ.10 லட்சம் லஞ்சம் வாங்கப்படுவதாகக் கூறினார்.\n🚨 கசாப்புக் கடையில் ஆட்டை வெட்டுவது போல மனிதர்களை வெட்டிக் கொண்டிருப்பதாகவும், தமிழ்நாட்டில் காவல்துறை தூங்கிக்கொண்டிருப்பதாகவும் விமர்சித்தார்.\n🎭 நாள்தோறும் ஏதாவது ஒரு திட்டத்தைத் தொடங்கி வைப்பது போன்ற நாடகத்தை முதலமைச்சர் விஜய் அரங்கேற்றுவதாகக் கூறினார்.\n📝 4 மாதத்துக்கு முன்னரே தலைமைச் செயலாளரிடம் கலெக்டர் புகார் அளித்துவிட்டதாகத் தெரிவித்தார்.\n💊 தமிழ்நாட்டில் சந்துபொந்துகளில் போதைப்பொருள் கிடைப்பதாகவும், தவெக ஆட்சியில் போதைப்பொருள் தயாரிக்கப்படுவதாகவும் குற்றம்சாட்டினார். போதைப்பொருளை மத்திய வருவாய் புலனாய்வு அமைப்புதான் கண்டுபிடிப்பதாகவும் கூறினார்.\n🛡️ முதலமைச்சருக்குப் பாதுகாப்பு கொடுப்பதைத் தவிர தமிழக போலீசாருக்கு வேறு வேலை இல்லை என விமர்சித்தார்.\n🛒 55 ரூபாய்க்கு விற்ற அரிசி தற்போது 100 ரூபாய்க்கு விற்கப்படுவதாகக் கூறினார்.\n✅ அதிமுக ஆட்சியில் சட்டம் ஒழுங்கும் விலைவாசியும் கட்டுப்பாட்டில் இருந்ததாக அவர் தெரிவித்தார்.\n\nEPS alleges triple bribes in Trichy protest | Trichy news\n📍 திருச்சி, திருச்சி மாவட்டம் | 3 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி",
-   "prompts": "A large crowd of protesters gathers in a wide open space in Trichy city, facing a raised stage where a podium stands. The main subject is the back view of the dense audience, with men in white shirts and trousers and women in colorful sarees standing shoulder to shoulder. The crowd is focused on the stage, creating a sea of heads and shoulders. In the foreground, the backs of several men are visible, some holding mobile phones up to record the event. The stage is simple, with a microphone stand visible against the backdrop of the crowd. The atmosphere is tense and attentive, typical of a political rally. The location appears to be a public ground or a wide street in Trichy, with buildings visible in the distant background. The light is bright daylight, casting sharp shadows. The camera is positioned at eye level, slightly high to capture the scale of the crowd and the stage setup. No readable text or logos are visible on the flags or placards held by the crowd. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up view of the podium at the protest rally in Trichy, focusing on the microphone and the edge of the stage. The microphone is black, mounted on a stand, positioned centrally. Behind the microphone, the lower part of the speaker's torso is visible, wearing a white shirt, but the face is not shown. The podium surface is plain, with no visible logos or text. In the immediate background, the blurred heads of the crowd are visible, indicating the proximity of the audience to the stage. The lighting is natural daylight, highlighting the texture of the microphone and the fabric of the shirt. The camera is at eye level, providing a clear view of the speaking setup without showing the speaker's face or any readable signs. The scene emphasizes the act of public speaking during the protest against the government. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.maalaimalar.com/news/tamilnadu/edappadi-palaniswami-says-demand-three-times-bribe-only-after-cm-name-is-mentioned",
-   "published": "2026-12-03T07:27:23Z",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b) - NOT CLEAN, held from posting - problems: sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences; hl1 (the first headline on screen) must name the place 'திருச்சி', e.g. 'திருச்சி: ...' or 'திருச்சி-இல் ...' - viewers share news of their own area",
-   "note": "free-model draft anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b, 12 attempt(s), 2 validator problem(s)",
+   "reel_script": "திருச்சி கிழக்கு தொகுதி முன்னாள் சட்டமன்ற உறுப்பினர் மீது வழக்கு பதிவு செய்யப்பட்டது. இந்த சட்ட நடவடிக்கை பரபரப்பை ஏற்படுத்தியுள்ளது. திருச்சி கிழக்கு தொகுதியைச் சேர்ந்த முன்னாள் சட்டமன்ற உறுப்பினர் மீதே இந்த வழக்கு. அதிகாரிகள் சட்ட நடவடிக்கை மேற்கொண்டனர். வழக்கு பதிவு செய்து சட்ட நடவடிக்கை தொடங்கியது. மக்கள் இந்த விவகாரத்தை கவனமாகப் பார்த்து வருகின்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 திருச்சி கிழக்கு முன்னாள் எம்.எல்.ஏ. மீது வழக்கு - சட்ட நடவடிக்கையில் பரபரப்பு\n\n📰 முழு விவரம்:\nதிருச்சி கிழக்கு தொகுதி முன்னாள் எம்.எல்.ஏ. மீது வழக்கு பதிவு செய்யப்பட்டது. இந்த சட்ட நடவடிக்கை பரபரப்பை ஏற்படுத்தியுள்ளது. திருச்சி கிழக்கு தொகுதியைச் சேர்ந்த முன்னாள் சட்டமன்ற உறுப்பினர் மீதே இந்த வழக்கு. அதிகாரிகள் சட்ட நடவடிக்கை மேற்கொண்டனர். வழக்கு பதிவு செய்து சட்ட நடவடிக்கை தொடங்கியது.\n\n📍 இடம்: திருச்சி கிழக்கு\n👮 நடவடிக்கை: வழக்கு பதிவு\nℹ️ மக்கள் கவனத்திற்கு: சட்ட நடவடிக்கை தொடர்ந்து நடக்கிறது\n\nFormer Trichy East MLA case filed | Trichy news\n📍 Trichy city, Trichy | 03 Dec 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #TrichyEast",
+   "prompts": "A Tamil Nadu police officer in khaki uniform stands beside a dark-wood table in a government office in Trichy city, with a stack of case files and a thick bound register laid open on it; a folded file cover sits in the centre of the table. Behind the table a plain cream wall and a framed portrait-free notice board give the room a plain look, and bright morning sun slants through a window, casting warm light and clean shadows across the papers. The officer is seen from behind and slightly to the side, in a crisp khaki shirt and cap, and the table and documents are the large central subject. The colours are rich and natural: warm wood, cream walls, khaki green and white paper, a clear deep-blue sky visible through the window. The mood is serious and respectful, softer daylight with muted tones but still sharp and clear. Camera: professional DSLR, 35 mm, eye level, the case files large and centred with a clean simple foreground of the table edge. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.\n---\nA wide shot of the Trichy city court complex entrance on a busy road, with the building's pale colonial-style facade, arched doorways and a few tall trees along the pavement. Two police personnel in khaki walk near the gate, seen from behind and far away, while a couple of lawyers in black coats and white shirts stand in small groups on the steps. A row of two-wheelers and an autorickshaw are parked at the kerb, and a red-and-yellow town bus passes on the road in the background. It is bright late-morning light under a clear deep-blue sky with a few clouds, giving strong light and shadow and vivid, natural colours. The mood is calm and sober, muted but crisp. Camera: professional DSLR, 35 mm, eye level, the court building large and in the centre with a clean foreground of pavement. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.",
+   "source": "https://www.thanthitv.com/news/breaking/breaking-case-filed-against-former-mla-of-trichy-east-constituency",
+   "published": "",
+   "verification": "DRAFT (groq/qwen/qwen3.8-27b) - NOT CLEAN, held from posting - problems: reel_script has 48 words; need 60-160 (the key facts once each, in at most 90 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)",
+   "note": "free-model draft groq/qwen/qwen3.8-27b, 1 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261203/68738df5e9e81329.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261203/1372efe67997b0bf.jpg"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261203/a423e86fb095d963.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261203/f5fec4cc1e8f1dcd.jpg"
+   ]
+  },
+  {
+   "tamil_headline": "கருமண்டபத்தில் குடியிருப்புப் பகுதிக்குள் முதலை: தீயணைப்புத் துறையினர் தீவிர முயற்சி",
+   "english_headline": "Crocodile enters residential area in Karumandapam, Trichy; fire service personnel make intensive efforts to capture it",
+   "category": "Crime & Safety",
+   "location": "Karumandapam, Trichy city, Trichy district",
+   "importance": "High",
+   "scope": "local",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "பொது பாதுகாப்பு",
+    "loc": "கருமண்டபம், திருச்சி",
+    "hl1": "கருமண்டபத்தில் குடியிருப்புக்குள் முதலை",
+    "hl2": "தீயணைப்புத் துறையினர் தீவிர",
+    "slides": [
+     {
+      "title": "என்ன நடந்தது?",
+      "lines": [
+       "திருச்சி கருமண்டபம் தீரன் நகர் விஸ்தரிப்பு பகுதியில் முதலை",
+       "காவிரி கார்டன் குடியிருப்புப் பகுதியில் முதலை நுழைந்துள்ளது",
+       "பொதுமக்களிடையே பெரும் அதிர்ச்சியும் அச்சமும் ஏற்பட்டுள்ளது"
+      ]
+     },
+     {
+      "title": "தீயணைப்புத் துறை",
+      "lines": [
+       "பொதுமக்கள் உடனடியாக தீயணைப்புத் துறையினருக்கு தகவல்",
+       "சம்பவ இடத்துக்கு விரைந்த தீயணைப்பு வீரர்கள்",
+       "முதலை இரண்டு மரங்களுக்கு இடையே புகுந்து போக்கு காட்டுகிறது"
+      ]
+     },
+     {
+      "title": "மக்களின் கோரிக்கை",
+      "lines": [
+       "பொதுமக்களின் பாதுகாப்பைக் கருத்தில் கொண்டு முதலையை விரைந்து",
+       "அப்பகுதி மக்கள் இதற்காகக் கோரிக்கை விடுத்துள்ளனர்",
+       "திருச்சி காவிரி ஆறு, குடமுருட்டி ஆறு போன்ற நீர்நிலைகளில்"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "கருமண்டபத்தில் குடியிருப்புக்குள் முதலை புகுந்தது. திருச்சி கருமண்டபம் தீரன் நகர் விஸ்தரிப்பு பகுதியில் உள்ள காவிரி கார்டன் குடியிருப்புப் பகுதியில் இந்தச் சம்பவம் நடந்துள்ளது. முதலை குடியிருப்புப் பகுதிக்குள் புகுந்ததைக் கண்டு அப்பகுதி மக்கள் பெரும் அதிர்ச்சியும் அச்சமும் அடைந்தனர். உடனடியாக பொதுமக்கள் தீயணைப்புத் துறையினருக்கு தகவல் தெரிவித்தனர். சம்பவ இடத்துக்கு விரைந்து வந்த தீயணைப்புத் துறையினர் முதலையைப் பிடிக்கத் தொடர்ந்து போராடி வருகின்றனர். முதலை இரண்டு மரங்களுக்கு இடையே புகுந்து போக்கு காட்டி வருகிறது. திருச்சி காவிரி ஆறு, குடமுருட்டி ஆறு உள்ளிட்ட பல்வேறு நீர்நிலைகளில் முதலைகளின் நடமாட்டம் இருந்து வருகிறது. பொதுமக்களின் பாதுகாப்பைக் கருத்தில் கொண்டு முதலையை விரைந்து பிடிக்க வேண்டும் என அப்பகுதி மக்கள் கோரிக்கை விடுத்துள்ளனர். மக்கள் மிகுந்த அச்சத்தில் இருப்பதால், முதலை பிடிபடும் வரை எச்சரிக்கையாக இருங்கள். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 கருமண்டபத்தில் குடியிருப்புப் பகுதிக்குள் புகுந்த முதலை\n\n📰 முழு விவரம்:\nதிருச்சி கருமண்டபம் தீரன் நகர் விஸ்தரிப்புப் பகுதியில் உள்ள காவிரி கார்டன் குடியிருப்புப் பகுதிக்குள் முதலை ஒன்று புகுந்தது. இதனால் அப்பகுதி மக்கள் பெரும் அதிர்ச்சியும் அச்சமும் அடைந்துள்ளனர். பொதுமக்கள் உடனடியாக தீயணைப்புத் துறையினருக்கு தகவல் தெரிவித்தனர். சம்பவ இடத்துக்கு விரைந்த தீயணைப்புத் துறையினர் முதலையைப் பிடிக்கத் தீவிரமாகப் போராடி வருகின்றனர். முதலை இரண்டு மரங்களுக்கு இடையே உள்ளே புகுந்து போக்கு காட்டி வருகிறது.\n🐊 திருச்சி காவிரி ஆறு, குடமுருட்டி ஆறு உள்ளிட்ட நீர்நிலைகளில் முதலைகளின் நடமாட்டம் இருந்து வரும் நிலையில் இந்தச் சம்பவம் நடந்துள்ளது.\n🙏 பொதுமக்களின் பாதுகாப்பைக் கருத்தில் கொண்டு முதலையை விரைந்து பிடிக்க வேண்டும் என அப்பகுதி மக்கள் கோரிக்கை விடுத்துள்ளனர்.\n\nCrocodile in Karumandapam residential area, Trichy | Trichy news\n📍 கருமண்டபம், திருச்சி | 03 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Karumandapam #TrichyNews #திருச்சி",
+   "prompts": "A crocodile slips between two tall trees in a residential lane of Karumandapam, Trichy, while uniformed fire service personnel in navy-blue uniforms and red helmets cautiously close in with long poles and nets. The scene is a quiet residential colony with low tiled-roof houses, concrete compound walls painted in cream and pastel colours, and a few leafy neighbourhood trees casting dappled shadows on the ground. The crocodile is the main subject, large and in the centre of the frame, its dark scaly body and long tail visible between the trunks. Two firefighters stand slightly blurred from behind at the edges, and a few residents in a lungi and a sari watch from far away near a gate. Bright morning sun with warm golden light and a clear deep-blue sky with a few clouds; vivid natural greens of the leaves and the earthy tones of the road, strong light and shadow with crisp detail, a calm but tense mood. Shot on a professional DSLR with a 35 mm lens at eye level, the crocodile large and centred against a clean simple foreground of wet earth. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.\n---\nA close-up detail of a long rope net and a bamboo catching pole held by a firefighter in navy-blue uniform, lying on the dusty ground beside the base of a tree where a crocodile's scaly tail is just visible between the roots. The place is a residential lane in Karumandapam, Trichy, with a cream-painted boundary wall and a green potted plant in the background. Bright warm morning sunlight casts crisp shadows across the textured mud and dry leaves, with a clear deep-blue sky above. Rich natural colours: the red of a helmet, the green of the leaves, the earthy brown of the soil. The mood is focused and alert. Shot on a professional DSLR with a 35 mm lens at a low eye-level angle, the net and pole in sharp foreground focus and the crocodile tail softly visible in the centre. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.",
+   "source": "https://tamil.indianexpress.com/tamilnadu/crocodile-enters-residential-area-in-trichy-rescue-operation-12863099",
+   "published": "",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script has 95 words; need 100-160 (the key facts once each, in at most 90 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261203/d7971d41f27422a3.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261203/76c7b4d332787dd0.jpg"
    ]
   }
  ]
