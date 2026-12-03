@@ -66,7 +66,8 @@
    "category": "குற்றம்",
    "score": 11.72,
    "power_cut": false,
-   "listed_at": "2026-12-03T20:32:18.983159+05:30"
+   "listed_at": "2026-12-03T20:32:18.983159+05:30",
+   "picked_at": "2026-12-03T20:35:06.124167+05:30"
   },
   "Cbb30292": {
    "id": "Cbb30292",
@@ -78,7 +79,8 @@
    "category": "பொது",
    "score": 2.66,
    "power_cut": false,
-   "listed_at": "2026-12-03T20:32:18.983159+05:30"
+   "listed_at": "2026-12-03T20:32:18.983159+05:30",
+   "picked_at": "2026-12-03T20:35:06.124169+05:30"
   }
  },
  "rounds": {
@@ -533,8 +535,18 @@
    ],
    "sent": false,
    "deadline": "2026-12-03T21:32:18.983159+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 2 of 2 by insights",
+    "ids": [
+     "C4cce5cb",
+     "Cbb30292"
+    ],
+    "at": "2026-12-03T20:35:06.124157+05:30"
+   },
+   "written": [
+    "C4cce5cb",
+    "Cbb30292"
+   ]
   }
  },
  "retry": {},
