@@ -40,17 +40,21 @@ STEP 1 - "facts": read the article and list ONLY what a camera could see, copied
  what happened (the event itself), the exact place and its type, the people by role and their number, vehicles (exact type and colour if given),
  objects (seized goods, damaged things, tools), animals, buildings, weather, time of day. Write "unknown" for anything the article does not say. Never invent.
 
-STEP 2 - "scenes": exactly TWO photographs of THIS news (owner 30 Oct: 2 pictures per reel): scene 1 = the COVER - the main event itself;
+STEP 2 - "scenes": exactly THREE photographs of THIS news (owner 3 Dec: 3 pictures per reel): scene 1 = the COVER - the main event itself;
  scene 2 = a DETAIL close-up of the one object or sign that tells the story (seized goods, the damaged vehicle, the transformer, the garbage
- heap, water on the road, the documents) or, if there is no such object, a WIDE shot of the place with the event in it. Each scene
- 100-150 words of plain English, written in THIS order:
+ heap, water on the road, the documents) or, if there is no such object, a WIDE shot of the place with the event in it; scene 3 = a WIDE shot of the place with the event in it, from a
+ different angle than the cover (if scene 2 is already wide: a medium shot of the people or officials of the news). Each scene 100-150 words of plain English, written in THIS order:
  1. SUBJECT + ACTION: the main thing of THIS news happening, in the first sentence (e.g. "A TNEB lineman on a ladder repairs a transformer ...").
  2. PLACE: the real place type in Trichy city with its look (see CITY LOOK), named area if the article gives it.
  3. PEOPLE: by role, number, clothes, what each group is doing; seen from behind or far away.
  4. VEHICLES / OBJECTS: exact types from the article (two-wheeler, autorickshaw, town bus, lorry, car; seized ganja packets, liquor bottles,
     gold jewellery laid on a table; garbage heap; pothole; overflowing drain; water pots).
- 5. TIME + LIGHT + WEATHER: from the article, else daylight.
- 6. CAMERA: eye level or slightly high, 35 mm, wide enough to show the place.
+ 5. TIME + LIGHT + WEATHER: from the article, else bright morning sun or warm golden-hour light, clear deep-blue sky with a few clouds.
+ 6. COLOUR + MOOD (owner 3 Dec: the pictures looked dull): vivid, rich, colourful but natural colours - saree and shirt colours, green trees,
+    painted walls, red-and-yellow buses; strong light and shadow, high dynamic range, crisp detail. Sad news (death, accident, crime):
+    calm, respectful, softer daylight and muted tones, still sharp and clear.
+ 7. CAMERA + FRAME: professional DSLR, 35 mm, eye level or slightly high; the main subject LARGE and in the CENTRE (the picture is shown
+    both as a square and as a tall 9:16 crop), a clean simple foreground.
  It MUST contain at least THREE concrete facts from STEP 1 (place type, action, objects, numbers) - never a generic scene.
 CITY LOOK: Tiruchirappalli (Trichy) city, Tamil Nadu: the Central and Chathiram bus stands with town buses and TNSTC buses, the Rockfort hill temple, the Srirangam temple gopurams, the Cauvery river and its bridges, Thillai Nagar shops, Trichy Junction railway station, the BHEL township, banana and paddy fields along the river;
  TNEB substations and transformers on concrete poles; two-wheelers, autorickshaws, private and TNSTC buses; men in shirts with veshti or
@@ -68,10 +72,13 @@ Return ONLY JSON: {"facts": "...", "scenes": ["cover scene", "detail scene"]}"""
 
 # owner 29 Oct: the news scene comes FIRST (some image models read only the start of a long prompt), the photo style after it
 IMG_TEMPLATE = ("{scene} "
-                "Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), "
-                "tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, "
-                "true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, "
-                "no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).")
+                "Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, "
+                "no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band "
+                "(the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear "
+                "light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. "
+                "No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, "
+                "no recognisable faces.")      # owner 3 Dec: was 9:16 'natural light, true-to-life colours, documentary' - the pictures looked dull
+
 
 _STOP = {"the", "a", "an", "of", "in", "on", "at", "to", "for", "and", "with", "near", "by", "from", "as", "is", "are", "was", "were", "after",
          "over", "into", "trichy", "city", "trichy", "tamil", "nadu", "district", "news", "says", "said", "held", "two", "three", "four"}
