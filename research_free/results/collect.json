@@ -3,287 +3,75 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/03/dissolve-the-tiruchirappalli-city-corporation-as-it-is-unable-to-serve-the-public-city-council-members-urge",
-  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/02/vaikuntha-ekadashi-removal-of-encroachments-in-srirangam",
-  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/03/footwear-not-provided-for-6-months-government-school-students-disappointed",
-  "candidate filter: collected=3",
-  "to write: 3 Trichy district candidates (max 3 stories)",
-  "round: top 3 of 3 candidates",
-  "candidates waiting: 3 Trichy; time left 79 min",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/03/barcode-scanning-facility-introduced-at-trichy-airport-for-checking-travel-passes",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/02/case-filed-against-young-woman-for-cheating-on-young-man",
+  "candidate filter: collected=2",
+  "to write: 2 Trichy district candidates (max 2 stories)",
+  "round: top 2 of 2 candidates",
+  "candidates waiting: 2 Trichy; time left 79 min",
   "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
   "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
-  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
-  "posting job started at once",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 6})",
-  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 3}, time left 78 min",
-  "filed: 3 Trichy district stories (target 3), reels only",
+  "NOT filed (N) திருச்சி விமான நிலையத்தில் பயண அனுமதி சீட்டை பரிசோ: bad draft: 'scenes'",
+  "NOT filed (N) இளைஞரை ஏமாற்றியதாக இளம்பெண் மீது வழக்கு: not Trichy district news (the story's first lines name another place and no Trichy place)",
+  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 0}, time left 78 min",
+  "filed: 0 Trichy district stories (target 2), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":3,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":2,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.5-flash",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "ok groq/openai/gpt-oss-120b (7s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "fail gemini/gemini-3-flash-preview: Expecting ',' delimiter: line 55 column 2 (char 4715)",
-  "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "switching away from gemini/gemini-3.5-flash for 10 min",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "switching away from groq/openai/gpt-oss-120b for 10 min",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok groq/qwen/qwen3.8-27b (0s)",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "switching away from groq/openai/gpt-oss-120b for 10 min",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok groq/qwen/qwen3.8-27b (0s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok groq/qwen/qwen3.8-27b (2s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "ok anthropic/claude-haiku-5-5",
-  "ok groq/qwen/qwen3.8-27b (4s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "switching away from groq/qwen/qwen3.8-27b for 10 min",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "ok anthropic/claude-haiku-5-5",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "switching away from groq/qwen/qwen3.8-27b for 10 min",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok groq/qwen/qwen3.8-27b (1s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok anthropic/claude-haiku-5-5"
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok groq/qwen/qwen3.8-27b (1s)"
  ],
- "stories": [
-  {
-   "tamil_headline": "6 மாதங்களாக காலணிகள் வழங்கப்படவில்லை: அரசுப் பள்ளி மாணவர்கள் ஏமாற்றம்",
-   "english_headline": "Govt school students in Trichy still await shoes 6 months after reopening; measurement survey delays supply",
-   "category": "Education",
-   "location": "Trichy district",
-   "importance": "High",
-   "scope": "",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "பள்ளி மாணவர்கள்",
-    "loc": "திருச்சி மாவட்டம்",
-    "hl1": "6 மாதமாக காலணி இல்லை",
-    "hl2": "அரசுப் பள்ளி மாணவர்கள்",
-    "slides": [
-     {
-      "title": "என்ன நடந்தது?",
-      "lines": [
-       "திருச்சியில் பள்ளிகள் திறந்து 6 மாதங்கள் ஆகியும்",
-       "ஜூன் 4ஆம் தேதி புத்தகம், சீருடை, பை வழங்கப்பட்டது",
-       "ஆனால் காலணிகள் மட்டும் இதுவரை வழங்கப்படவில்லை"
-      ]
-     },
-     {
-      "title": "ஏன் தாமதம்?",
-      "lines": [
-       "கடந்த ஆண்டு வழங்கிய காலணிகள் பெரும்பாலான",
-       "மாணவர்களுக்குப் பொருந்தவில்லை. இதனால் ஒவ்வொரு",
-       "வகுப்பு மாணவர்களின் கால் அளவு எடுக்க அரசு முடிவு"
-      ]
-     },
-     {
-      "title": "அடுத்து என்ன?",
-      "lines": [
-       "ஒவ்வொரு வட்டாரத்திலும் ஒரு பள்ளியில் கால் அளவு",
-       "எடுக்கப்படுகிறது. இந்த முடிவுகள் சென்னைக்கு அனுப்பப்படும்",
-       "கூடிய விரைவில் காலணிகள் வழங்கப்படும் என எதிர்பார்ப்பு"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "திருச்சியில் அரசுப் பள்ளி மாணவர்களுக்கு 6 மாதங்களாகியும் காலணிகள் வழங்கப்படவில்லை. பள்ளிகள் திறக்கப்பட்ட ஜூன் 4ஆம் தேதி புத்தகங்கள், சீருடைகள், புத்தகப் பை ஆகியவை வழங்கப்பட்டன. ஆனால் காலணிகள் மட்டும் இதுவரை வழங்கப்படவில்லை. தனியார் பள்ளி மாணவர்களுக்கு இணையாக அரசுப் பள்ளி மாணவர்களும் காலணி அணிந்து செல்ல விரும்புகின்றனர். கடந்த ஆண்டு வழங்கப்பட்ட காலணிகள் பெரும்பாலான மாணவர்களுக்குப் பொருந்தாத அளவில் இருந்தன. அதனால் அவற்றைப் பயன்படுத்த முடியவில்லை. இந்தக் குறையைத் தவிர்க்க, ஒவ்வொரு வகுப்பு மாணவர்களின் கால் அளவு எடுத்து காலணிகள் தயாரிக்க அரசு முடிவு செய்துள்ளது. இதனால்தான் இந்த ஆண்டு காலணி வழங்குவதில் தாமதம் ஏற்பட்டுள்ளது. ஒவ்வொரு வட்டாரத்திலும் ஒரு பள்ளி தேர்வு செய்யப்பட்டு, மாணவர்களின் கால் அளவீட்டுக் கணக்கெடுப்பு நடைபெறுகிறது. இந்தக் கணக்கெடுப்பு முடிவுகள் சென்னைக்கு அனுப்பப்படும். கூடிய விரைவில் காலணிகள் வழங்கப்படும் என எதிர்பார்ப்பதாக அதிகாரிகள் தெரிவித்தனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "👟 6 மாதங்களாகியும் அரசுப் பள்ளி மாணவர்களுக்கு காலணி இல்லை\n\n📰 முழு விவரம்:\nதிருச்சியில் பள்ளிகள் திறந்து 6 மாதங்களாகியும் காலணிகள் வழங்கப்படவில்லை. ஜூன் 4ஆம் தேதி புத்தகங்கள், சீருடைகள், புத்தகப் பை வழங்கப்பட்டன.\nகடந்த ஆண்டு வழங்கிய காலணிகள் பெரும்பாலான மாணவர்களுக்குப் பொருந்தாத அளவில் இருந்ததால் பயன்படுத்த முடியவில்லை. இதைத் தவிர்க்க ஒவ்வொரு வகுப்பு மாணவர்களின் கால் அளவு எடுத்து காலணிகள் தயாரிக்க அரசு முடிவு செய்துள்ளது.\n🦶 ஒவ்வொரு வட்டாரத்திலும் ஒரு பள்ளி தேர்வு செய்யப்பட்டு கால் அளவீட்டுக் கணக்கெடுப்பு நடைபெறுகிறது.\n📤 கணக்கெடுப்பு முடிவுகள் சென்னைக்கு அனுப்பப்படும்.\n👟 கூடிய விரைவில் அரசுப் பள்ளி மாணவர்களுக்கு காலணிகள் வழங்கப்படும் என எதிர்பார்ப்பு.\n\nTrichy govt school students still await shoes after 6 months | Trichy news\n📍 திருச்சி மாவட்டம் | 3 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #அரசுப்பள்ளி",
-   "prompts": "A row of government school students in Tamil Nadu school uniform stands barefoot or in worn-out sandals on the cement floor of a school verandah in Trichy district, while a teacher kneels with a measuring tape to take the foot size of a child. The school is a simple government school building with a tin or concrete roof, a few classrooms behind them and a rough school ground. Several other students wait in a line behind, seen from behind and slightly blurred, some holding their school bags and carrying textbooks. The students wear white shirts and dark trousers or skirts, and the teacher wears a cotton sari or salwar with a dupatta. The scene is in daylight, with soft morning sun falling across the verandah. The camera is at eye level, about 35 mm, wide enough to show the school building, the line of students and the measuring action, so the viewer understands this is the foot-measurement survey for school shoes. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail of a pair of worn-out rubber sandals and bare feet of a school student standing on a cement school floor, with a yellow measuring tape stretched beside the foot and a paper survey sheet with a pencil resting nearby on the ground. Next to the feet, a black school shoe-size measuring device or a folded tape lies on the floor, with a corner of a dark school uniform skirt or trouser cuff visible at the edge. The surface is dusty cement with a faint shadow of a school bench. The light is natural daylight from one side. The camera is close, about 35 mm, slightly high, focused on the feet and the measuring tape, so the story of students waiting for shoes is clear. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/03/footwear-not-provided-for-6-months-government-school-students-disappointed",
-   "published": "2026-12-03T00:56:01.632Z",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b) - NOT CLEAN, held from posting - problems: slides_spec.loc 'திருச்சி மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)",
-   "note": "free-model draft anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b, 13 attempt(s), 1 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261203/a93d6836ff8cfe78.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261203/8df446f4cb68d9b4.jpg"
-   ]
-  },
-  {
-   "tamil_headline": "ஸ்ரீரங்கத்தில் வைகுந்த ஏகாதசிக்கு முன் ஆக்கிரமிப்பு அகற்றம்",
-   "english_headline": "Encroachments removed in Srirangam ahead of Vaikunda Ekadasi festival",
-   "category": "Civic Issues",
-   "location": "Srirangam, Trichy district",
-   "importance": "High",
-   "scope": "",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "நகராட்சி நடவடிக்கை",
-    "loc": "ஸ்ரீரங்கம்",
-    "hl1": "ஸ்ரீரங்கத்தில் ஆக்கிரமிப்பு அகற்றம்",
-    "hl2": "வைகுந்த ஏகாதசி விழாவுக்கு",
-    "slides": [
-     {
-      "title": "எதற்காக?",
-      "lines": [
-       "வைகுந்த ஏகாதசி பெருவிழா <b>9ஆம் தேதி</b> தொடங்குகிறது",
-       "லட்சக்கணக்கான பக்தர்கள் ஸ்ரீரங்கம் வருவார்கள்",
-       "கோயிலைச் சுற்றியுள்ள ஆக்கிரமிப்புகள் அகற்றப்படுகின்றன"
-      ]
-     },
-     {
-      "title": "எங்கே?",
-      "lines": [
-       "ராஜகோபுரம் தொடங்கி நெல்சன் ரோடு, காந்தி ரோடு வரை",
-       "இருபுறமும் உள்ள ஆக்கிரமிப்புக் கடைகள் அகற்றம்",
-       "பொக்லைன் இயந்திரம் மூலம் இடிக்கப்பட்டன"
-      ]
-     },
-     {
-      "title": "என்ன நடந்தது?",
-      "lines": [
-       "பலத்த போலீஸ் பாதுகாப்புடன் பணி நடைபெற்றது",
-       "சில இடங்களில் ஆக்கிரமிப்பாளர்களுடன் மோதல் ஏற்பட்டது",
-       "முன்கூட்டியே தகவல் தரப்படவில்லை என அவர்கள் குற்றச்சாட்டு"
-      ]
-     },
-     {
-      "title": "அடுத்தது?",
-      "lines": [
-       "வியாழக்கிழமை தெற்குவாசல், வடக்குவாசல் பகுதிகளில் பணி",
-       "ஆக்கிரமிப்பு அகற்றும் பணி தொடரும்"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "ஸ்ரீரங்கத்தில் ஆக்கிரமிப்புக் கடைகள் பொக்லைன் மூலம் இடித்து அகற்றப்பட்டன. வைகுந்த ஏகாதசி பெருவிழா வரும் 9ஆம் தேதி தொடங்குவதை முன்னிட்டு இந்த நடவடிக்கை எடுக்கப்பட்டுள்ளது. ஸ்ரீரங்கம் கோயிலைச் சுற்றியுள்ள பகுதிகளில் மாநகராட்சி நிர்வாகத்தினர் புதன்கிழமை இப்பணியில் ஈடுபட்டனர். ராஜகோபுரம் தொடங்கி நெல்சன் ரோடு, காந்தி ரோடு வரை இருபுறமும் உள்ள ஆக்கிரமிப்புக் கடைகள் அகற்றப்பட்டன. பலத்த போலீஸ் பாதுகாப்புடன் பணி நடைபெற்றது. சில இடங்களில் ஆக்கிரமிப்பாளர்களுக்கும் மாநகராட்சி அதிகாரிகளுக்கும் இடையே மோதல் ஏற்பட்டது. தங்களுக்கு முன்கூட்டியே தகவல் தெரிவிக்கப்படவில்லை என்று ஆக்கிரமிப்பாளர்கள் குற்றம் சாட்டினர். வியாழக்கிழமை தெற்குவாசல், வடக்குவாசல் உள்ளிட்ட பகுதிகளிலும் ஆக்கிரமிப்பு அகற்றும் பணி நடைபெறவுள்ளது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚧 ஸ்ரீரங்கத்தில் வைகுந்த ஏகாதசிக்கு முன் ஆக்கிரமிப்புகள் அகற்றம்\n\n📰 முழு விவரம்:\nஸ்ரீரங்கம் கோயிலில் வைகுந்த ஏகாதசி பெருவிழா வரும் 9ஆம் தேதி தொடங்குகிறது. இதையொட்டி, கோயிலைச் சுற்றியுள்ள பகுதிகளில் இருந்த ஆக்கிரமிப்புகளை மாநகராட்சி நிர்வாகத்தினர் புதன்கிழமை அகற்றினர்.\nராஜகோபுரம் தொடங்கி நெல்சன் ரோடு, காந்தி ரோடு வரை இருபுறமும் உள்ள ஆக்கிரமிப்புக் கடைகள் பொக்லைன் இயந்திரம் மூலம் இடித்து அகற்றப்பட்டன.\nபலத்த போலீஸ் பாதுகாப்புடன் நடந்த இப்பணியில், சில இடங்களில் ஆக்கிரமிப்பாளர்களுக்கும் மாநகராட்சி நிர்வாகத்தினருக்கும் மோதல் ஏற்பட்டது. முன்கூட்டியே தகவல் தரவில்லை என ஆக்கிரமிப்பாளர்கள் குற்றம் சாட்டினர்.\n📍 இடம்: ஸ்ரீரங்கம், ராஜகோபுரம் முதல் நெல்சன் ரோடு, காந்தி ரோடு வரை\n🗓️ நாள்: புதன்கிழமை\n👮 அடுத்து: வியாழக்கிழமை தெற்குவாசல், வடக்குவாசல் உள்ளிட்ட பகுதிகளில் அகற்றும் பணி நடைபெறவுள்ளது\n\nSrirangam encroachments removed before Vaikunda Ekadasi | Trichy news\n📍 ஸ்ரீரங்கம், திருச்சி மாவட்டம் | 3 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Srirangam #TrichyNews #திருச்சி",
-   "prompts": "A yellow JCB excavator demolishes the front of an encroaching roadside shop on the road leading to the Srirangam temple Rajagopuram, while corporation workers in shirts stand back and khaki-uniformed Tamil Nadu police keep watch along the road. Behind them rises the massive gopuram of the Srirangam temple, its tiered stone tower and painted sculptures catching the daylight. The street is lined with small shops, some still standing, with concrete slabs and broken bricks, rubble and dust scattered on the tarmac. A few shopkeepers in shirts and veshti stand at a distance, seen from behind, watching their stalls being broken. Two-wheelers and an autorickshaw are parked at the roadside, pushed back by the police barricade. It is a bright Wednesday daytime with hazy sunlight and dust in the air. Camera: eye level, slightly high, 35 mm, wide enough to show the temple tower, the excavator and the road. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up of the excavator's steel arm and bucket biting into the concrete wall and tin roof of a demolished roadside shop near the temple, with broken bricks, twisted iron rods and piles of rubble spilling onto the road. Beside it, a corporation worker in a plain shirt and a khaki-uniformed police constable stand at the edge of the frame, seen from behind, with a few shopkeepers' belongings such as plastic chairs and gunny sacks pulled out onto the pavement. Dust rises in the warm daylight. A low police barricade and the base of a stone pillar of the temple wall appear at the edge of the frame. Camera: eye level, 35 mm, tight but showing the machine, rubble and temple wall. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/02/vaikuntha-ekadashi-removal-of-encroachments-in-srirangam",
-   "published": "2026-12-02T22:46:57.438Z",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 0 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261203/55a5b7346cfb27a6.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261203/946eec9fc3319a83.jpg"
-   ]
-  },
-  {
-   "tamil_headline": "திருச்சி மாநகராட்சியைக் கலைக்கக் கோரிக்கை: மாமன்ற உறுப்பினர்கள் வலியுறுத்தல்",
-   "english_headline": "Trichy Corporation councillors demand dissolution of the body for failing to carry out basic works in 8 months",
-   "category": "Civic Issues",
-   "location": "Trichy Corporation, Trichy district",
-   "importance": "High",
-   "scope": "",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "மாநகராட்சி",
-    "loc": "திருச்சி மாநகராட்சி",
-    "hl1": "திருச்சி கலைக்கக் கோரிக்கை",
-    "hl2": "8 மாதங்களாக பணிகள் இல்லை",
-    "slides": [
-     {
-      "title": "என்ன நடந்தது?",
-      "lines": [
-       "புதன்கிழமை மாமன்றக் கூட்டத்தில் கடும் விவாதம்",
-       "மக்கள் பணி செய்ய முடியாத மாநகராட்சியைக் கலைக்கக் கோரிக்கை",
-       "மாமன்ற உறுப்பினர்கள் பலர் இதை வலியுறுத்தினர்"
-      ]
-     },
-     {
-      "title": "பிரச்னைகள் என்ன?",
-      "lines": [
-       "குடிநீர் பிரச்னை தலைவிரித்தாடுவதாக மேயர் தெரிவித்தார்",
-       "ஒப்பந்ததாரர்களுக்கு நிலுவைத் தொகை கொடுக்க முடியவில்லை",
-       "கழிவுநீர் கால்வாய், மின்விளக்கு, குப்பை அகற்றல் பணிகளும்"
-      ]
-     },
-     {
-      "title": "அரசிடம் கோரிக்கை",
-      "lines": [
-       "அடிப்படை வசதிகளுக்காக <b>ரூ. 500 கோடி</b> கேட்கப்பட்டது",
-       "ஒவ்வொரு வார்டுக்கும் ஆண்டுக்கு <b>ரூ. 1 லட்சம்</b> வழங்க",
-       "கூட்டத்தில் <b>126 தீர்மானங்கள்</b> நிறைவேற்றப்பட்டன"
-      ]
-     },
-     {
-      "title": "கூட்டத்தில்",
-      "lines": [
-       "இந்திய கம்யூனிஸ்ட் கட்சி உறுப்பினர் சுரேஷ் வெளிநடப்பு",
-       "அவர் பேசிய வாசகம் அவைக் குறிப்பிலிருந்து நீக்கப்பட்டது",
-       "மேயர் மு. அன்பழகன் தலைமை வகித்தார்"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "திருச்சி மாநகராட்சியை கலைத்துவிடுங்கள் என்று மாமன்ற உறுப்பினர்கள் வலியுறுத்தியுள்ளனர். புதன்கிழமை நடைபெற்ற மாமன்றக் கூட்டத்தில் இந்தக் கோரிக்கை எழுந்தது. கடந்த 8 மாதங்களாக திருச்சி மாநகராட்சியில் முக்கியப் பணிகள் எதுவும் நடக்கவில்லை என்று மேயர் மு அன்பழகன் கூறினார். குடிநீர்ப் பிரச்னை தீவிரமாக உள்ளது. கடந்த ஆட்சியில் செய்த பணிகளின் நிலுவைத் தொகையை ஒப்பந்ததாரர்களுக்கு கொடுக்க முடியவில்லை. இதற்காகவும், அடிப்படை வசதிகளுக்காகவும் ரூ. 500 கோடியைத் தமிழக அரசிடம் இருந்து பெற்றுத் தர வேண்டும் என்று ஆணையரிடம் மேயர் கேட்டுக்கொண்டார். கவுன்சிலர் லீலா வேலு, அடிப்படை வசதிகளை நிறைவேற்ற முடியாவிட்டால் மாமன்றத்தைக் கலைத்துவிடுங்கள் என்றார். ரேஸ்கோர்ஸ் சாலையில் ரூ. 7 கோடியில் கட்டப்பட்ட நடைபாதையை ஆக்கிரமித்து உணவு வீதி அமைக்கப்பட்டுள்ளது என்று முத்துச்செல்வம் குற்றம் சாட்டினார். மாவட்ட ஆட்சியரின் நேரடி அறிவுறுத்தலின்பேரில் உணவு வீதி தொடங்கப்பட்டதாக மேயர் விளக்கினார். மேரிஸ் மேம்பாலப் பணியை விரைந்து முடிக்கவும், ஓயாமரி மயானப் பணியை 10 நாள்களில் முடிக்கவும் ரெக்ஸ் வலியுறுத்தினார். கூட்டத்தில் ஒன்றைத் தவிர 126 தீர்மானங்கள் நிறைவேற்றப்பட்டன. ஒரு கட்டத்தில் கம்யூனிஸ்ட் கட்சி உறுப்பினர் சுரேஷ் வெளிநடப்பு செய்தார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🏛️ திருச்சி மாநகராட்சியைக் கலைக்கக் கோரிக்கை: கடந்த 8 மாதங்களாக பணிகள் இல்லை என மாமன்ற உறுப்பினர்கள் குற்றச்சாட்டு\n\n📰 முழு விவரம்:\nதிருச்சி மாநகராட்சி மைய அலுவலகத்தில் புதன்கிழமை நடைபெற்ற மாமன்றக் கூட்டத்தில், மக்கள் பணி செய்ய முடியாத மாநகராட்சியைக் கலைத்துவிடுங்கள் என்று உறுப்பினர்கள் வலியுறுத்தினர். மேயர் மு. அன்பழகன் தலைமையில் நடைபெற்ற கூட்டத்தில் ஆணையர் நே. பொன்மணி, துணை மேயர் ஜி. திவ்யா ஆகியோர் முன்னிலை வகித்தனர். குடிநீர்ப் பிரச்னை தீவிரமாக உள்ளதாக மேயர் தெரிவித்தார். ஒப்பந்ததாரர்களுக்கு நிலுவைத் தொகை கொடுக்க முடியவில்லை. அடிப்படை வசதிகளுக்காக ரூ. 500 கோடியைத் தமிழக அரசிடம் இருந்து பெற்றுத் தர ஆணையரிடம் கேட்கப்பட்டது. ரேஸ்கோர்ஸ் சாலையில் ரூ. 7 கோடியில் போடப்பட்ட நடைபாதையை ஆக்கிரமித்து உணவு வீதி அமைக்கப்பட்டுள்ளதாக முத்துச்செல்வம் குற்றம் சாட்டினார். கழிவுநீர் கால்வாய், குடிநீர், மின்விளக்கு, குப்பை அகற்றல், நிலவேம்பு குடிநீர் வழங்கல் போன்ற பணிகளும் நடக்கவில்லை என உறுப்பினர்கள் புகார் தெரிவித்தனர். கூட்டத்தில் 126 தீர்மானங்கள் நிறைவேற்றப்பட்டன.\n\n👥 கூட்டத்தில் சலசலப்பு: இந்திய கம்யூனிஸ்ட் கட்சி உறுப்பினர் சுரேஷ் பேசிய வாசகம் அவைக் குறிப்பிலிருந்து நீக்கப்பட்டது. அவர் பேச அனுமதி இல்லை என மேயர் தெரிவித்ததையடுத்து சுரேஷ் வெளிநடப்பு செய்தார்.\n\nTrichy Corporation councillors demand dissolution | Trichy news\n📍 திருச்சி மாநகராட்சி, திருச்சி மாவட்டம் | 3 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Corporation",
-   "prompts": "A group of Tamil councillors in shirts and veshti sit on plastic chairs in the packed hall of the Tiruchirappalli Corporation central office, one standing councillor raising his arm mid-speech as others sit behind him, the Mayor's raised table with a microphone at the front of the room. A Tamil Nadu corporation official with a file stands near the dais and a tall ceiling fan turns above. The room has white walls, a long mounted wall clock and a row of tube lights, with the people seen from behind or from a distance so no faces are clear. Several councillors hold papers and folders on their laps, and some are clearly shouting in protest with fists raised. It is a daytime indoor scene with the bright, even light from the windows and tube lights. Camera at eye level, 35 mm, wide enough to show the whole hall and the dais. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up of a damaged, dry-looking concrete drain cover and clogged, muddy drain water on a Trichy street beside a heap of loose garbage and plastic bags, with a wet footpath edge and a corporation water pot stand nearby. Behind it, a neglected street light pole without a bulb rises against a grey daytime sky. Such a detail shows the pending civic work from the article. No readable signs or text. Shot at a low angle, 35 mm, focused on the drain and the garbage, with the blurred edge of an empty road behind. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/03/dissolve-the-tiruchirappalli-city-corporation-as-it-is-unable-to-serve-the-public-city-council-members-urge",
-   "published": "2026-12-03T00:57:29.360Z",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): 10 ('ஓயாமரி மயானப் பணியை 10 நாள்களில் முடித்து, பயன்பாட்டுக்குக் ')",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 11 attempt(s), 1 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261203/374fcdc383e599fd.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261203/0ec9ec8c2b2a8f25.jpg"
-   ]
-  }
- ]
+ "stories": []
 }
