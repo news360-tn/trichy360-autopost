@@ -3,18 +3,19 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/03/barcode-scanning-facility-introduced-at-trichy-airport-for-checking-travel-passes",
-  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/02/case-filed-against-young-woman-for-cheating-on-young-man",
+  "manual link added: https://www.dailythanthi.com/news/tamilnadu/trichy-young-women-handed-over-the-8-sword-talisman-chain-lying-on-the-ground-to-its-rightful-owner",
+  "manual link added: https://www.dinakaran.com/news/trichy-aiadmk-general-secretary-edappadi-palaniswami-protest",
   "candidate filter: collected=2",
   "to write: 2 Trichy district candidates (max 2 stories)",
   "round: top 2 of 2 candidates",
   "candidates waiting: 2 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
-  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
-  "NOT filed (N) திருச்சி விமான நிலையத்தில் பயண அனுமதி சீட்டை பரிசோ: bad draft: 'scenes'",
-  "NOT filed (N) இளைஞரை ஏமாற்றியதாக இளம்பெண் மீது வழக்கு: not Trichy district news (the story's first lines name another place and no Trichy place)",
-  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 0}, time left 78 min",
-  "filed: 0 Trichy district stories (target 2), reels only",
+  "try (N) manual=True: https://www.dinakaran.com/news/trichy-aiadmk-general-secreta",
+  "try (N) manual=True: https://www.dailythanthi.com/news/tamilnadu/trichy-young-wom",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
+  "posting job started at once",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
+  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 78 min",
+  "filed: 2 Trichy district stories (target 2), reels only",
   "queue: 0 news waiting to be written",
   "All News sheet: {\"ok\":true,\"added\":2,\"updated\":0}"
  ],
@@ -22,56 +23,173 @@
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
-  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
-  "dead for this round: gemini/gemini-3-flash-preview",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
-  "ok groq/openai/gpt-oss-120b (7s)",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok gemini/gemini-3-flash-preview (10s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
+  "dead for this round: gemini/gemini-3-flash-preview",
+  "ok gemini/gemini-3-flash-preview (15s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
-  "switching away from gemini/gemini-3.5-flash for 10 min",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "switching away from groq/openai/gpt-oss-120b for 10 min",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "ok anthropic/claude-haiku-5-5",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "switching away from groq/openai/gpt-oss-120b for 10 min",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "ok anthropic/claude-haiku-5-5",
+  "ok groq/qwen/qwen3.8-27b (3s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok groq/qwen/qwen3.8-27b (1s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "ok groq/qwen/qwen3.8-27b (0s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "ok anthropic/claude-haiku-5-5",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "switching away from groq/qwen/qwen3.8-27b for 10 min",
+  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok groq/qwen/qwen3.8-27b (1s)"
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok anthropic/claude-haiku-5-5"
  ],
- "stories": []
+ "stories": [
+  {
+   "tamil_headline": "முசிறியில் கிடந்த 8 சவரன் தாலிச் செயின் உரியவரிடம் ஒப்படைப்பு",
+   "english_headline": "Two young women return an 8-sovereign gold chain found on a Musiri road to its owner",
+   "category": "Crime & Safety",
+   "location": "Musiri, Trichy district",
+   "importance": "Medium",
+   "scope": "local",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "நேர்மை",
+    "loc": "முசிறி",
+    "hl1": "முசிறியில் கிடந்த செயின் ஒப்படைப்பு",
+    "hl2": "8 சவரன் நகை மீண்டும்",
+    "slides": [
+     {
+      "title": "என்ன நடந்தது?",
+      "lines": [
+       "சாலையில் கிடந்த <b>8 சவரன்</b> தாலிச் செயின் கிடைத்தது",
+       "இளம்பெண்கள் ஸ்வேதா, பவித்ரா இருவரும் கண்டெடுத்தனர்",
+       "நகையைத் தங்களிடம் வைக்காமல் காவல் நிலையத்தில் ஒப்படைத்தனர்"
+      ]
+     },
+     {
+      "title": "உரியவரிடம்",
+      "lines": [
+       "போலீசார் விசாரணையில் நகை தேவிகாவுக்குச் சொந்தமானது உறுதி",
+       "காவல் நிலையத்துக்கு வரவழைக்கப்பட்ட தேவிகாவிடம் நகை",
+       "தேவிகா இருவரையும் கட்டியணைத்து நன்றி தெரிவித்தார்"
+      ]
+     },
+     {
+      "title": "பாராட்டு",
+      "lines": [
+       "காவல் நிலைய ஆய்வாளர் சிவக்குமார் பாராட்டினார்",
+       "ஸ்வேதா, பவித்ரா ஆகியோருக்குப் பொன்னாடை போர்த்தினார்",
+       "இளம்பெண்களின் நேர்மையான செயல் பாராட்டப்பட்டது"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "முசிறியில் 8 சவரன் தங்கச் செயின் நேர்மையாக ஒப்படைக்கப்பட்டது. முசிறி பகுதியைச் சேர்ந்த தேவிகா இன்று வியாழக்கிழமை தனது தாலிச் செயினைத் தவறவிட்டார். அவ்வழியாகச் சென்ற ஸ்வேதா, பவித்ரா ஆகிய 2 இளம்பெண்கள் அந்த நகையைக் கண்டெடுத்தனர். பல லட்சம் ரூபாய் மதிப்புள்ள அந்த நகையைத் தங்களிடம் வைத்துக்கொள்ளாமல் காவல் நிலையத்தில் ஒப்படைத்தனர். போலீசாரின் விசாரணையில் அந்த நகை தேவிகாவுக்குச் சொந்தமானது என உறுதி செய்யப்பட்டது. காவல் நிலையத்துக்கு வரவழைக்கப்பட்ட தேவிகாவிடம் நகை ஒப்படைக்கப்பட்டது. மகிழ்ச்சியில் தேவிகா இருவரையும் கட்டியணைத்து நன்றி தெரிவித்தார். இளம்பெண்களின் நேர்மையைப் பாராட்டி, காவல் நிலைய ஆய்வாளர் சிவக்குமார் அவர்களுக்குப் பொன்னாடை போர்த்தி வாழ்த்தினார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🌟 முசிறியில் கிடந்த 8 சவரன் தங்கச் செயின் நேர்மையாக ஒப்படைப்பு\n\n📰 முழு விவரம்:\nமுசிறி பகுதியைச் சேர்ந்த தேவிகா இன்று (வியாழக்கிழமை) தனது 8 சவரன் தாலிச் செயினைத் தவறவிட்டார். அவ்வழியாகச் சென்ற ஸ்வேதா, பவித்ரா ஆகிய 2 இளம்பெண்கள் கீழே கிடந்த நகையைக் கண்டெடுத்தனர். பல லட்சம் ரூபாய் மதிப்புள்ள அந்த நகையைத் தங்களிடம் வைத்துக்கொள்ளாமல் உடனடியாகக் காவல் நிலையத்தில் ஒப்படைத்தனர். போலீசார் விசாரணையில் நகை தேவிகாவுக்குச் சொந்தமானது என உறுதி செய்யப்பட்டது. பின்னர் தேவிகாவிடம் நகை ஒப்படைக்கப்பட்டது.\n📍 இடம்: முசிறி, திருச்சி மாவட்டம்\n🗓️ நாள்: 03 டிசம்பர் 2026\n👮 நடவடிக்கை: காவல் நிலைய ஆய்வாளர் சிவக்குமார் இளம்பெண்களைப் பாராட்டினார்\n\nMusiri gold chain returned honestly | Trichy news\n📍 முசிறி, திருச்சி மாவட்டம் | 03 டிசம்பர் 2026\n\nஇதுபோன்ற நேர்மையான செயல்களை Share செய்யுங்கள்\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Musiri #TrichyNews #திருச்சி",
+   "prompts": "Two young women in sarees, seen from behind, stand inside a Tamil Nadu police station in Musiri, Trichy district, as a police inspector in khaki uniform drapes a white-and-red ponnadai shawl over one of them while a second officer stands nearby. A wooden desk and a few plastic chairs fill the office, with a ceiling fan turning overhead. In the background an older woman in a cotton saree stands with her hands together, seen from a distance and slightly blurred. The light is bright daylight coming through a window, and the room looks plain and government-office simple. Camera at eye level, 35 mm, wide enough to show the whole office and the people in it, with no readable text or signboards visible. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up of a gold thali chain of about 8 sovereigns, its links glinting, resting on a wooden police station table beside a steel tumbler and a stack of files. Two slim hands in bangles, seen only at the edge of the frame, are placed near the chain, one fingertip just touching it. Soft daylight from a window falls across the gold, creating warm highlights on the links and pendant. The background is a blurred khaki uniform sleeve and a plain wall. Camera shot from slightly above the table at about 45 degrees, 35 mm lens with shallow depth of field, showing the chain sharply and the surroundings softly, with no readable text, logos or faces. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dailythanthi.com/news/tamilnadu/trichy-young-women-handed-over-the-8-sword-talisman-chain-lying-on-the-ground-to-its-rightful-owner",
+   "published": "2026-12-03T04:58:46Z",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 11 attempt(s), 0 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261203/981d24878d03e587.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261203/cd59aea8af9fb6ca.jpg"
+   ]
+  },
+  {
+   "tamil_headline": "திருச்சியில் அதிமுக பொதுச்செயலாளர் எடப்பாடி பழனிசாமி ஆர்ப்பாட்டம்",
+   "english_headline": "EPS protest in Trichy: says no safety in Tamil Nadu since TVK government; questions govt on missing girl from Senji not found in 50 days",
+   "category": "Government & Services",
+   "location": "Trichy city, Trichy district",
+   "importance": "High",
+   "scope": "district",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "அரசியல் ஆர்ப்பாட்டம்",
+    "loc": "திருச்சி",
+    "hl1": "திருச்சியில் பழனிசாமி ஆர்ப்பாட்டம்",
+    "hl2": "பாதுகாப்பு இல்லை என",
+    "slides": [
+     {
+      "title": "என்ன நடந்தது?",
+      "lines": [
+       "திருச்சியில் அதிமுக ஆர்ப்பாட்டம் நடைபெற்றது",
+       "அதிமுக பொதுச்செயலாளர் எடப்பாடி பழனிசாமி பேசினார",
+       "தவெக ஆட்சி அமைந்தது முதல் பாதுகாப்பு இல்லை"
+      ]
+     },
+     {
+      "title": "அவர் சொன்னது",
+      "lines": [
+       "அதிமுக ஆட்சியில் குற்றங்கள் குறைக்கப்பட்டன",
+       "குற்றவாளிகளும் அச்சப்படும் நிலை இருந்தது",
+       "செஞ்சியில் மாயமான சிறுமி கண்டுபிடிக்கப்படவில்லை"
+      ]
+     },
+     {
+      "title": "கேள்வி",
+      "lines": [
+       "<b>50 நாட்கள்</b> ஆகியும் சிறுமி கிடைக்கவில்லை",
+       "அரசுக்கு கேள்வி எழுப்பினார்",
+       "அரசு என்ன நடவடிக்கை எடுக்கும்?"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "திருச்சியில் அ தி மு க பொதுச்செயலாளர் எடப்பாடி பழனிசாமி தலைமையில் ஆர்ப்பாட்டம் நடைபெற்றது. த வெ க ஆட்சி அமைந்தது முதல் தமிழகத்தில் யாருக்கும் பாதுகாப்பு இல்லை என்று அவர் குற்றம் சாட்டினார். அ தி மு க ஆட்சியில் குற்றங்கள் குறைக்கப்பட்டதாகவும், குற்றவாளிகளும் அச்சப்படும் நிலை இருந்ததாகவும் அவர் பேசினார். செஞ்சியில் மாயமான சிறுமியை 50 நாட்கள் ஆகியும் கண்டுபிடிக்க முடியவில்லை என்று அரசுக்குக் கேள்வி எழுப்பினார். இந்தச் சம்பவம் மக்களிடையே கவலையை ஏற்படுத்தியுள்ளது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 திருச்சியில் எடப்பாடி பழனிசாமி ஆர்ப்பாட்டம்: தமிழகத்தில் பாதுகாப்பு இல்லை என குற்றச்சாட்டு\n\n📰 முழு விவரம்:\nதிருச்சியில் அதிமுக பொதுச்செயலாளர் எடப்பாடி பழனிசாமி தலைமையில் ஆர்ப்பாட்டம் நடைபெற்றது.\nதவெக ஆட்சி அமைந்தது முதல் தமிழகத்தில் யாருக்கும் பாதுகாப்பு இல்லை என்று அவர் குற்றம் சாட்டினார்.\nஅதிமுக ஆட்சியில் குற்றங்கள் குறைக்கப்பட்டதுடன், குற்றவாளிகளும் அச்சப்படும் நிலை இருந்தது என்று அவர் பேசினார்.\nசெஞ்சியில் மாயமான சிறுமியை 50 நாட்கள் ஆகியும் கண்டுபிடிக்க முடியவில்லை என அரசுக்குக் கேள்வி எழுப்பினார்.\n\nEPS protest in Trichy, no safety claim | Trichy news\n📍 திருச்சி, திருச்சி மாவட்டம் | 03 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #TamilNadu",
+   "prompts": "A large crowd of AIADMK cadres and supporters gathers on a wide road in Trichy city for a protest against the TVK government's law and order, with party flags raised above the heads of men in white shirts and veshti and women in cotton sarees. Seen from behind at eye level, a makeshift stage with a microphone stand stands at the far end of the road, and a row of parked two-wheelers and a town bus line the roadside near a row of shops with shuttered fronts. Several police personnel in khaki stand at the edge of the crowd keeping an eye on the gathering. The scene is daylight with soft overcast light and a warm tone. Camera: eye level, 35 mm lens, wide enough to show the full crowd, the stage, the flags, the police and the street. No readable text or signboards visible. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of a hand-held party flag and a microphone on a simple stand at a protest stage in Trichy, with the blurred shoulders of supporters in white shirts in the foreground and the pale backdrop of a roadside building. Dozens of AIADMK-style flags on bamboo poles sway above the crowd, and the mic stand is placed at the front of a low wooden platform with a plain cloth draped over the edge. Behind the stage, a few police in khaki stand far off near the roadside, and a row of two-wheelers is parked near the shops. The light is daytime and diffused. Camera: slightly high angle, 50 mm lens, shallow depth of field so the flags and mic are sharp while the faces in the crowd stay blurred and unrecognisable. Photorealistic press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinakaran.com/news/trichy-aiadmk-general-secretary-edappadi-palaniswami-protest",
+   "published": "2026-12-03T11:38:39+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 0 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261203/88fe20a2139ea1d7.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261203/ef3a141f1449c3c7.jpg"
+   ]
+  }
+ ]
 }
