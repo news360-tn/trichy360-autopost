@@ -121,7 +121,8 @@
    "power_cut": false,
    "late_listed": true,
    "listed_at": "2026-12-04T02:28:33.165444+05:30",
-   "picked_at": "2026-12-04T02:31:08.182927+05:30"
+   "picked_at": "2026-12-04T02:31:08.182927+05:30",
+   "refused": "not filed: not Trichy district news (the story's first lines name another place and no Trichy place)"
   }
  },
  "rounds": {
@@ -604,7 +605,10 @@
    },
    "written": [
     "Cad80e95"
-   ]
+   ],
+   "refused": {
+    "Cad80e95": "not filed: not Trichy district news (the story's first lines name another place and no Trichy place)"
+   }
   }
  },
  "retry": {},
