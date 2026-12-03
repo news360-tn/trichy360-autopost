@@ -12,7 +12,8 @@
    "score": 3.0,
    "power_cut": false,
    "listed_at": "2026-12-03T04:26:55.857336+05:30",
-   "picked_at": "2026-12-03T08:29:58.169438+05:30"
+   "picked_at": "2026-12-03T08:29:58.169438+05:30",
+   "refused": "not filed: not Trichy district news (the story's first lines name another place and no Trichy place)"
   },
   "C8a06714": {
    "id": "C8a06714",
@@ -25,7 +26,8 @@
    "score": 3.0,
    "power_cut": false,
    "listed_at": "2026-12-03T06:32:32.612012+05:30",
-   "picked_at": "2026-12-03T08:29:58.169433+05:30"
+   "picked_at": "2026-12-03T08:29:58.169433+05:30",
+   "refused": "not filed: bad draft: 'scenes'"
   }
  },
  "rounds": {
@@ -505,7 +507,11 @@
    "written": [
     "C5f6dae0",
     "C8a06714"
-   ]
+   ],
+   "refused": {
+    "C5f6dae0": "not filed: not Trichy district news (the story's first lines name another place and no Trichy place)",
+    "C8a06714": "not filed: bad draft: 'scenes'"
+   }
   }
  },
  "retry": {},
