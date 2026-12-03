@@ -156,10 +156,17 @@ POWER = re.compile(r"மின்\s*தடை|மின்\s*நிறுத்�
 POWER_ANY = re.compile(r"(?:" + POWER.pattern + r"|மின்\s*வெட்டு|மின்\s*விநியோகம்\s*(?:நிறுத்த|தடை))(?!க்கும்|யால்)", re.I)      # not a bare 'shutdown' (TASMAC / shop shutdown); 31 Oct: not 'மின் தடைக்கும்' (a remark) / 'மின் தடையால்' (a complaint)
 
 
+# owner 3 Dec: not a district power cut - a person trapped in a power-cut lift, or a Puducherry cut (Erode notice list)
+NOT_A_CUT = re.compile(r"லிப்ட்|லிஃப்ட்|லிப்டில்|லிஃப்டில்|\blift\b|elevator|புதுச்சேரி|puducherry", re.I)
+
+
 def is_power_cut(*texts):
     """owner 30 Oct (Trichy): the ONE test for 'this is a power-cut notice' - such a reel may run to 90 s, is judged by the day of
     the cut (power_cut_ahead) and is never held back by a daily cap"""
-    return bool(POWER_ANY.search(" ".join(str(t or "") for t in texts)))
+    text = " ".join(str(t or "") for t in texts)
+    if NOT_A_CUT.search(text):
+        return False
+    return bool(POWER_ANY.search(text))
 
 
 NUM_DATE = re.compile(r"(?<![\d.])(\d{1,2})[./-](\d{1,2})[./-](20\d\d|\d\d)(?![\d.])")

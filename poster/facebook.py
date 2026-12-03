@@ -201,6 +201,7 @@ def gate(page, rank, always=False):
     return ""
 
 
+MAX_WAIT_HOURS = 48      # owner 3 Dec: a waiting news older than this is given up - the queue never posts news from days ago
 WAIT_HOURS = 24      # owner 21 Nov: a news waits for Facebook at most 24 hours (older news is not worth posting)
 
 
@@ -228,8 +229,10 @@ def next_waiting(page):
             since = dt.datetime.fromisoformat(d.get("waiting_since") or d.get("updated"))
         except Exception:
             continue
-        if int(d.get("tries", 0)) >= MAX_TRIES:
-            d.update(status="skipped", why=f"Facebook failed {MAX_TRIES} times - not tried again")
+        if int(d.get("tries", 0)) >= MAX_TRIES or since < _now() - dt.timedelta(hours=MAX_WAIT_HOURS):
+            why = (f"Facebook failed {MAX_TRIES} times - not tried again" if int(d.get("tries", 0)) >= MAX_TRIES
+                   else f"waited more than {MAX_WAIT_HOURS} h for Facebook - too old to post")
+            d.update(status="skipped", why=why)
             f.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
             continue
         key = (priority(d.get("rank")), -since.timestamp())
