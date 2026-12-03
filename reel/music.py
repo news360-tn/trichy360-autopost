@@ -21,7 +21,10 @@ def tone(f, n, kind="pad"):
 MOODS = {"soft": {"roots": [220.0, 196.0, 233.08, 207.65], "scale": [1, 6 / 5, 4 / 3, 3 / 2, 9 / 5, 2], "bpm": 84, "prog": [0, 3, 4, 3],
                   "pluck": 0.72, "kicks": 1, "fade_in": 0.8, "hats": False},      # A3 / G3 / Bb3 / Ab3, minor pentatonic, i - iv - v - iv
          "bright": {"roots": [261.63, 293.66, 246.94, 277.18], "scale": [1, 9 / 8, 5 / 4, 3 / 2, 5 / 3, 2], "bpm": 116,
-                    "prog": [0, 3, 4, 2], "pluck": 0.88, "kicks": 4, "fade_in": 0.03, "hats": True}}      # C4 / D4 / B3 / C#4, major
+                    "prog": [0, 3, 4, 2], "pluck": 0.88, "kicks": 4, "fade_in": 0.03, "hats": True},      # C4 / D4 / B3 / C#4, major
+         # owner 3 Dec: a slow, quiet pad for sad news (death, accident) - almost no plucks, no beat
+         "sad": {"roots": [196.0, 174.61, 207.65, 185.0], "scale": [1, 6 / 5, 4 / 3, 3 / 2, 8 / 5, 2], "bpm": 62, "prog": [0, 3, 4, 3],
+                 "pluck": 0.22, "kicks": 0, "fade_in": 1.6, "hats": False}}      # G3 / F3 / Ab3 / F#3, natural minor
 
 
 def make(seconds, seed=0, mood="soft"):

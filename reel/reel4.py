@@ -26,6 +26,8 @@ import clock360      # owner 20 Nov: the 360 clock branding layer over every new
 import live360      # owner 28 Nov: design A + improvements - pictures take turns, BREAKING tag, place card (never fails the reel)
 import reader360      # owner 28 Nov: the NEWS360-TN news reader in a round window, mouth moving with the voice (never fails the reel)
 import design360      # owner 20 Nov: the design team's reel look (off; poster/config.json reel_look: handoff switches it on)
+import news360v2      # owner 3 Dec: design B of the 3-design rotation (new red/gold/white template)
+import brand360      # owner 3 Dec: design C of the 3-design rotation (existing design + new background corners, ring logo, footer)
 from digits import to_digits
 
 def E(s):
@@ -982,6 +984,50 @@ def head_icon(name):
         return ""
 
 
+LOOKS = ("A", "B", "C")      # A = existing design, B = new template (news360v2), C = existing + new brand pieces (brand360)
+
+
+def pick_look(spec):
+    """owner 3 Dec: one design per news, the next news the next design (A -> B -> C -> A ...). The story number decides
+    (RN-293 -> 293 % 3), so stories posted in parallel still differ and a re-made reel keeps its design.
+    poster/config.json "design_rotation": false switches it off (always A); env REEL_LOOK_FORCE=A|B|C forces one."""
+    force = (os.environ.get("REEL_LOOK_FORCE") or "").strip().upper()
+    if force in LOOKS:
+        return force
+    try:
+        cfg = json.loads((Path(__file__).resolve().parent.parent / "poster" / "config.json").read_text(encoding="utf-8"))
+    except Exception:
+        cfg = {}
+    if cfg.get("design_rotation", True) is False:
+        return "A"
+    m = re.search(r"(\d+)", str(spec.get("story") or spec.get("story_id") or ""))
+    n = int(m.group(1)) if m else sum(map(ord, str(spec.get("mini") or spec.get("hook") or "")))
+    return LOOKS[n % 3]
+
+
+SAD_WORDS = ("உயிரிழ", "பலி", "இறப்பு", "இறந்த", "மரண", "சடலம்", "கொலை", "தற்கொலை", "விபத்து", "மூழ்கி", "துயர", "இரங்கல்", "சோகம்", "கருகி", "மாயம்")
+BRIGHT_WORDS = ("திருவிழா", "விழா", "திறப்பு", "திறந்து", "தொடக்க", "வெற்றி", "சாதனை", "பரிசு", "விருது", "பதக்கம்", "கொண்டாட்ட",
+                "பொங்கல்", "தீபாவளி", "மகிழ்ச்சி", "கும்பாபிஷேக", "தேரோட்ட", "பட்டமளிப்பு")
+
+
+def news_mood(spec):
+    """owner 3 Dec: background music by the tone of the news - sad (death / accident), bright (festival / opening / award), else soft.
+    poster/config.json "music_by_mood": false switches the music off again (the earlier voice-only reels)."""
+    try:
+        cfg = json.loads((Path(__file__).resolve().parent.parent / "poster" / "config.json").read_text(encoding="utf-8"))
+    except Exception:
+        cfg = {}
+    if cfg.get("music_by_mood", True) is False:
+        return ""
+    txt = " ".join([str(spec.get("cat") or ""), str(spec.get("mini") or ""), " ".join(spec.get("hook") or [])]
+                   + [str(x.get("say") or "") for x in (spec.get("sentences") or [])[:3]])
+    if any(w in txt for w in SAD_WORDS):
+        return "sad"
+    if any(w in txt for w in BRIGHT_WORDS):
+        return "bright"
+    return "soft"
+
+
 def build_html(spec, shots, sents, caps, hook_end, end_t, total, page):
     logo = f"file://{R.KIT.resolve() / page['logo']}"
     foot = f"file://{(Path(__file__).resolve().parent / 'assets' / page.get('footer', 'footer_trichy.png')).as_posix()}"
@@ -1302,6 +1348,8 @@ def main(spec_path, out_mp4, page_key="trichy"):
             hook_end = max(2.2, min(hm, hook_end))
     except (TypeError, ValueError):
         pass
+    V3.MUSIC_MOOD = news_mood(spec)
+    print("background music:", V3.MUSIC_MOOD or "off")
     V3.build_audio(work, starts, shots, [dict(s, fact="") for s in sents], total)
     page = work / "reel4.html"
     new_page = None
@@ -1311,7 +1359,22 @@ def main(spec_path, out_mp4, page_key="trichy"):
                                       {"a": starts[-1], "b": ends[-1], "text": outro.get("say", "")})
         except Exception as e:
             print("new design not made, the earlier design is used:", str(e)[:200])
-    page.write_text(reader360.add(live360.add(clock360.add(new_page or build_html(spec, shots, sents, caps, hook_end, end_t, total, R.PAGE)), spec), spec, work))
+    look = pick_look(spec)
+    page_html = None
+    if look == "B" and not new_page:      # the new template is a full page of its own (no clock / BREAKING / reader layers on it)
+        try:
+            page_html = news360v2.page(spec, shots, sents, caps, hook_end, end_t, total, R.PAGE, card_for=card_for)
+        except Exception as e:
+            print("design B not made, the existing design is used:", str(e)[:200]); look = "A"
+    if page_html is None:
+        page_html = reader360.add(live360.add(clock360.add(new_page or build_html(spec, shots, sents, caps, hook_end, end_t, total, R.PAGE)), spec), spec, work)
+        if look == "C":
+            try:
+                page_html = brand360.add(page_html, "@" + str(R.PAGE.get("handle", "")).lstrip("@"))
+            except Exception as e:
+                print("design C pieces not added, the existing design is used:", str(e)[:200]); look = "A"
+    print("reel design:", look)
+    page.write_text(page_html)
     if os.environ.get("PROMO_JSON"):      # owner 20 Nov: the approved sponsor ad (poster/promo.py chose it; never stops the reel)
         try:
             import promo360
@@ -1351,7 +1414,7 @@ def main(spec_path, out_mp4, page_key="trichy"):
     try:      # owner 26 Nov: the voice and length of this reel, kept with the post for the views test (poster/insights)
         Path(out_mp4).with_suffix(".meta.json").write_text(json.dumps({"voice": (locals().get("vs") or {}).get("voice", "recorded"),
                                                                    "secs": round(total, 1), "words": sum(len(str(x["say"]).split()) for x in sents),
-                                                                   "design": reel_style(spec), "pictures": len(spec.get("images") or [])}))
+                                                                   "design": reel_style(spec), "look": locals().get("look", "A"), "music": V3.MUSIC_MOOD, "pictures": len(spec.get("images") or [])}))
     except Exception as e:
         print("reel meta not saved:", str(e)[:100])
 

@@ -396,10 +396,14 @@ def build_audio(work, starts, shots, sents, total):
     add_music(work, total)
 
 
+MUSIC_MOOD = ""      # owner 3 Dec: "sad" / "soft" / "bright" - set by reel4.py from the words of the news; "" = no music (as before)
+MUSIC_VOL = {"sad": 0.26, "soft": 0.34, "bright": 0.38}
+
+
 def add_music(work, total):
     """quiet background bed under the voice (ducks while the voice speaks). Own tracks in reel/music/ are used if present, otherwise an
     original generated bed. Any failure keeps the reel without music."""
-    if os.environ.get("REEL_MUSIC") != "1":      # owner (23 Oct): no background music at all (set REEL_MUSIC=1 to bring it back)
+    if os.environ.get("REEL_MUSIC") != "1" and not MUSIC_MOOD:      # owner (23 Oct): no music; owner 3 Dec: music by the tone of the news (reel4 sets MUSIC_MOOD)
         print("background music off")
         return
     try:
@@ -407,13 +411,13 @@ def add_music(work, total):
         here = Path(__file__).resolve().parent
         tracks = sorted([p for p in (here / "music").glob("*") if p.suffix.lower() in (".mp3", ".wav", ".m4a")])
         bed = work / "bed_music.wav"
-        if tracks:
+        if tracks and not MUSIC_MOOD:      # own tracks only for the old REEL_MUSIC switch; the mood bed is generated
             src = tracks[sum(map(ord, work.name)) % len(tracks)]
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-stream_loop", "-1", "-i", str(src), "-t", f"{total:.2f}", "-ac", "1", "-ar", "44100", str(bed)], check=True)
         else:
-            subprocess.run([sys.executable, str(here / "music.py"), str(bed), f"{total:.2f}", str(sum(map(ord, work.name)) % 4)], check=True)
+            subprocess.run([sys.executable, str(here / "music.py"), str(bed), f"{total:.2f}", str(sum(map(ord, work.name)) % 4), MUSIC_MOOD or "soft"], check=True)
         out = work / "mix_music.wav"
-        fx = ("[1:a]volume=0.4,afade=t=out:st=%.2f:d=1.2[mu];[0:a]asplit=2[vo][sc];"
+        fx = ("[1:a]volume=" + str(MUSIC_VOL.get(MUSIC_MOOD, 0.4)) + ",afade=t=out:st=%.2f:d=1.2[mu];[0:a]asplit=2[vo][sc];"
               "[mu][sc]sidechaincompress=threshold=0.02:ratio=10:attack=15:release=350[duck];"
               "[vo][duck]amix=inputs=2:normalize=0,alimiter=limit=0.9:level=0[m]") % max(0.5, total - 1.3)
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(mix), "-i", str(bed), "-filter_complex", fx, "-map", "[m]", "-ar", "44100", str(out)], check=True)
