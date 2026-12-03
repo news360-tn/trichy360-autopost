@@ -87,34 +87,34 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-02 | `9c9b6f7` | chore: remove unused torchaudio stub and stale copied docs |
-| 2026-12-02 | `f2e98c7` | stories shared / Instagram pause |
-| 2026-12-02 | `82c942c` | stories shared / Instagram pause |
-| 2026-12-02 | `b90e4b4` | stories shared / Instagram pause |
-| 2026-12-02 | `3d4fae3` | stories shared / Instagram pause |
-| 2026-12-02 | `b91f588` | facebook RN-270 |
-| 2026-12-02 | `a371941` | posted RN-270 |
-| 2026-12-02 | `e5c3147` | stories shared / Instagram pause |
-| 2026-12-02 | `ea662cf` | stories shared / Instagram pause |
-| 2026-12-02 | `5dc5d4b` | stories shared / Instagram pause |
-| 2026-12-02 | `67031ee` | stories shared / Instagram pause |
-| 2026-12-02 | `393dc32` | goldrate posted |
-| 2026-12-02 | `9b3c189` | stories shared / Instagram pause |
-| 2026-12-02 | `f180b6b` | stories shared / Instagram pause |
-| 2026-12-02 | `b8e4af0` | stories shared / Instagram pause |
-| 2026-12-02 | `3935811` | pick: written and posted |
-| 2026-12-02 | `621ba83` | facebook RN-273 |
-| 2026-12-02 | `99ec440` | posted RN-273 |
-| 2026-12-02 | `230600b` | stories shared / Instagram pause |
-| 2026-12-02 | `54cb388` | pick: picked news saved |
-| 2026-12-02 | `8c3ce7f` | stories shared / Instagram pause |
-| 2026-12-02 | `3b654f3` | pick: picked news saved |
-| 2026-12-02 | `389a395` | pick: list sent |
-| 2026-12-02 | `8588602` | stories shared / Instagram pause |
-| 2026-12-02 | `996323e` | pick: written and posted |
-| 2026-12-02 | `f202121` | stories shared / Instagram pause |
-| 2026-12-02 | `4697692` | facebook RN-271 |
-| 2026-12-02 | `d74b5ce` | posted RN-271 |
-| 2026-12-02 | `4c27335` | stories shared / Instagram pause |
-| 2026-12-02 | `e70f8d1` | stories shared / Instagram pause |
+| 2026-12-03 | `f690509` | stories shared / Instagram pause |
+| 2026-12-03 | `e8d32cd` | pictures: 3 per news, colourful square pictures for every design, camera moves on design B |
+| 2026-12-03 | `c0ae102` | stories shared / Instagram pause |
+| 2026-12-03 | `9420fd1` | stories shared / Instagram pause |
+| 2026-12-03 | `6dc9806` | stories shared / Instagram pause |
+| 2026-12-03 | `3ef0feb` | stories shared / Instagram pause |
+| 2026-12-03 | `a6c7a14` | stories shared / Instagram pause |
+| 2026-12-03 | `0cb19c3` | stories shared / Instagram pause |
+| 2026-12-03 | `3f33bb4` | stories shared / Instagram pause |
+| 2026-12-03 | `1a5e1f3` | stories shared / Instagram pause |
+| 2026-12-03 | `0701318` | reels: review fixes - sponsored reels keep the existing design, config switches shown |
+| 2026-12-03 | `4d4b9b9` | stories shared / Instagram pause |
+| 2026-12-03 | `8c93533` | reels: 3-design rotation (existing / new template / combined) and music by news tone |
+| 2026-12-03 | `0e27c4b` | stories shared / Instagram pause |
+| 2026-12-03 | `36413f4` | stories shared / Instagram pause |
+| 2026-12-03 | `908c9b0` | stories shared / Instagram pause |
+| 2026-12-03 | `3876af8` | stories shared / Instagram pause |
+| 2026-12-03 | `6d6dac4` | stories shared / Instagram pause |
+| 2026-12-03 | `7761e3e` | stories shared / Instagram pause |
+| 2026-12-03 | `cec4ef5` | stories shared / Instagram pause |
+| 2026-12-03 | `b7cfa8c` | stories shared / Instagram pause |
+| 2026-12-03 | `e96c897` | stories shared / Instagram pause |
+| 2026-12-03 | `fa96827` | stories shared / Instagram pause |
+| 2026-12-03 | `d896676` | stories shared / Instagram pause |
+| 2026-12-03 | `e06ff51` | pick: written and posted |
+| 2026-12-03 | `c29d5d7` | pick: picked news saved |
+| 2026-12-03 | `bf14ce1` | pick: list sent |
+| 2026-12-03 | `5849a37` | stories shared / Instagram pause |
+| 2026-12-03 | `cd1263e` | stories shared / Instagram pause |
+| 2026-12-03 | `4cf78a3` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
