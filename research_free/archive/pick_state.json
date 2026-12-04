@@ -165,7 +165,8 @@
     "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/04/%E0%AE%B5%E0%AF%86%E0%AE%B1%E0%AF%8D%E0%AE%B1%E0%AE%BF-%E0%AE%87%E0%AE%B2%E0%AF%8D%E0%AE%B2%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%B0%E0%AE%9A%E0%AE%BF-%E0%AE%B5%E0%AF%80%E0%AE%9F%E0%AF%8D%E0%AE%9F%E0%AF%81%E0%AE%A4%E0%AF%8D-%E0%AE%A4%E0%AF%8B%E0%AE%9F%E0%AF%8D%E0%AE%9F%E0%AE%AE%E0%AF%8D-%E0%AE%B5%E0%AE%BF%E0%AE%A3%E0%AF%8D%E0%AE%A3%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%BF%E0%AE%95%E0%AF%8D%E0%AE%95-%E0%AE%85%E0%AE%B4%E0%AF%88%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AF%81"
    ],
    "listed_at": "2026-12-05T02:28:41.996189+05:30",
-   "picked_at": "2026-12-05T04:39:09.147026+05:30"
+   "picked_at": "2026-12-05T04:39:09.147026+05:30",
+   "refused": "not filed: all free models failed: no usable answer from the models"
   },
   "C038da64": {
    "id": "C038da64",
@@ -178,7 +179,8 @@
    "score": 5.71,
    "power_cut": false,
    "listed_at": "2026-12-05T02:28:41.996189+05:30",
-   "picked_at": "2026-12-05T04:39:09.147028+05:30"
+   "picked_at": "2026-12-05T04:39:09.147028+05:30",
+   "refused": "not filed: all free models failed: no usable answer from the models"
   },
   "C4224859": {
    "id": "C4224859",
@@ -191,7 +193,8 @@
    "score": 5.71,
    "power_cut": false,
    "listed_at": "2026-12-05T02:28:41.996189+05:30",
-   "picked_at": "2026-12-05T04:39:09.147029+05:30"
+   "picked_at": "2026-12-05T04:39:09.147029+05:30",
+   "refused": "not filed: all free models failed: no usable answer from the models"
   }
  },
  "rounds": {
@@ -868,7 +871,12 @@
     "C038da64",
     "C2fdd905",
     "C4224859"
-   ]
+   ],
+   "refused": {
+    "C4224859": "not filed: all free models failed: no usable answer from the models",
+    "C038da64": "not filed: all free models failed: no usable answer from the models",
+    "C2fdd905": "not filed: all free models failed: no usable answer from the models"
+   }
   }
  },
  "retry": {},
