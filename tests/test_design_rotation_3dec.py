@@ -4,6 +4,7 @@ import os
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "reel"))
@@ -16,8 +17,21 @@ import reel as R  # noqa: E402
 
 class Rotation(unittest.TestCase):
     def test_next_story_next_design(self):
-        looks = [reel4.pick_look({"story": f"RN-{n}"}) for n in (300, 301, 302, 303)]
+        real = Path.read_text
+
+        def config(rotation):
+            def fake(self, *a, **k):
+                if self.name == "config.json":
+                    return json.dumps({"design_rotation": rotation})
+                return real(self, *a, **k)
+            return fake
+
+        with mock.patch.object(Path, "read_text", config(True)):
+            looks = [reel4.pick_look({"story": f"RN-{n}"}) for n in (300, 301, 302, 303)]
         self.assertEqual(looks, ["A", "B", "C", "A"])
+        with mock.patch.object(Path, "read_text", config(False)):      # owner 4 Dec: one design (A) on every page
+            looks = [reel4.pick_look({"story": f"RN-{n}"}) for n in (300, 301, 302, 303)]
+        self.assertEqual(looks, ["A", "A", "A", "A"])
 
     def test_force_and_same_story_same_design(self):
         self.assertEqual(reel4.pick_look({"story": "RN-77"}), reel4.pick_look({"story": "RN-77"}))

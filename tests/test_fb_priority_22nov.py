@@ -45,7 +45,8 @@ class FacebookPriority(unittest.TestCase):
                 mock.patch.object(facebook, "TOP_PER_DAY", 15), mock.patch.object(facebook, "paused", return_value=""), \
                 mock.patch.object(facebook, "top_news", return_value=(True, "")):
             self.assertTrue(facebook.day_full("x"))
-            self.assertIn("limit", facebook.gate("x", {"urgent": True}))
+            self.assertNotIn("limit", facebook.gate("x", {"urgent": True}))      # owner 3 Dec: urgent news posts after the limit
+            self.assertIn("limit", facebook.gate("x", {"urgent": False}))
 
     def test_settings(self):
         wf = (ROOT / ".github" / "workflows" / "post.yml").read_text(encoding="utf-8")
