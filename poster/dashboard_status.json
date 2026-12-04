@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-04T04:56:41+00:00",
+ "updated": "2026-12-04T05:04:35+00:00",
  "day": "2026-12-04",
- "ready": 0,
+ "ready": 1,
  "pages": {
   "trichy": {
    "label": "திருச்சி 360",
@@ -110,13 +110,17 @@
     "keys": true
    },
    "written_today": {
-    "written": 1,
+    "written": 3,
     "posted": 0,
-    "waiting": 0,
+    "waiting": 1,
     "not_posting": [
      {
       "id": "RN-303",
       "why": "held: fact-check problems - numbers not found in the article: 14"
+     },
+     {
+      "id": "RN-311",
+      "why": "held: fact-check problems - numbers not found in the article: 23; not grounded: location 'மன்னார்புரம்' is not in the article"
      }
     ]
    }
