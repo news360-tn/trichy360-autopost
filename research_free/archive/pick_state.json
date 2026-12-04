@@ -130,7 +130,8 @@
    "score": 3.0,
    "power_cut": false,
    "listed_at": "2026-12-04T06:35:37.560033+05:30",
-   "picked_at": "2026-12-04T14:30:40.384116+05:30"
+   "picked_at": "2026-12-04T14:30:40.384116+05:30",
+   "posted": true
   },
   "Cd6ab747": {
    "id": "Cd6ab747",
@@ -211,7 +212,8 @@
    "late_listed": true,
    "listed_at": "2026-12-04T10:27:01.546310+05:30",
    "writer_retries": 1,
-   "picked_at": "2026-12-04T14:30:40.384111+05:30"
+   "picked_at": "2026-12-04T14:30:40.384111+05:30",
+   "posted": true
   },
   "C7b1afc7": {
    "id": "C7b1afc7",
@@ -226,7 +228,8 @@
    "late_listed": true,
    "listed_at": "2026-12-04T10:27:01.546310+05:30",
    "writer_retries": 1,
-   "picked_at": "2026-12-04T14:30:40.384113+05:30"
+   "picked_at": "2026-12-04T14:30:40.384113+05:30",
+   "posted": true
   },
   "C00731b9": {
    "id": "C00731b9",
@@ -240,7 +243,8 @@
    "power_cut": true,
    "listed_at": "2026-12-04T12:23:56.044508+05:30",
    "writer_retries": 1,
-   "picked_at": "2026-12-04T14:30:40.384109+05:30"
+   "picked_at": "2026-12-04T14:30:40.384109+05:30",
+   "refused": "not filed: duplicate after write"
   },
   "C8f56db0": {
    "id": "C8f56db0",
@@ -254,7 +258,8 @@
    "power_cut": true,
    "late_listed": true,
    "listed_at": "2026-12-04T14:28:26.281704+05:30",
-   "picked_at": "2026-12-04T14:30:40.384106+05:30"
+   "picked_at": "2026-12-04T14:30:40.384106+05:30",
+   "refused": "not filed: all free models failed: no usable answer from the models"
   }
  },
  "rounds": {
@@ -852,7 +857,11 @@
     "C7b1afc7",
     "C8f56db0",
     "C9dfdadd"
-   ]
+   ],
+   "refused": {
+    "C00731b9": "not filed: duplicate after write",
+    "C8f56db0": "not filed: all free models failed: no usable answer from the models"
+   }
   }
  },
  "retry": {},
