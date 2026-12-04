@@ -26,7 +26,8 @@
    "score": 3.0,
    "power_cut": false,
    "listed_at": "2026-12-04T06:35:37.560033+05:30",
-   "picked_at": "2026-12-04T22:47:55.834472+05:30"
+   "picked_at": "2026-12-04T22:47:55.834472+05:30",
+   "refused": "not filed: all free models failed: no usable answer from the models"
   },
   "C41db0a1": {
    "id": "C41db0a1",
@@ -39,7 +40,8 @@
    "score": 3.0,
    "power_cut": false,
    "listed_at": "2026-12-04T06:35:37.560033+05:30",
-   "picked_at": "2026-12-04T22:47:55.834481+05:30"
+   "picked_at": "2026-12-04T22:47:55.834481+05:30",
+   "refused": "not filed: all free models failed: no usable answer from the models"
   },
   "Ce0ffc1e": {
    "id": "Ce0ffc1e",
@@ -802,7 +804,11 @@
    "written": [
     "C41db0a1",
     "C95ad045"
-   ]
+   ],
+   "refused": {
+    "C41db0a1": "not filed: all free models failed: no usable answer from the models",
+    "C95ad045": "not filed: all free models failed: no usable answer from the models"
+   }
   }
  },
  "retry": {},
