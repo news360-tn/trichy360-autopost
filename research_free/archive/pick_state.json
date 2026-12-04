@@ -232,7 +232,8 @@
    "power_cut": false,
    "late_listed": true,
    "listed_at": "2026-12-04T20:26:38.396263+05:30",
-   "picked_at": "2026-12-04T20:29:47.822319+05:30"
+   "picked_at": "2026-12-04T20:29:47.822319+05:30",
+   "refused": "not filed: all free models failed: no usable answer from the models"
   },
   "Ca7094a3": {
    "id": "Ca7094a3",
@@ -245,7 +246,8 @@
    "score": 5.6,
    "power_cut": false,
    "listed_at": "2026-12-04T20:26:38.396263+05:30",
-   "picked_at": "2026-12-04T20:29:47.822322+05:30"
+   "picked_at": "2026-12-04T20:29:47.822322+05:30",
+   "refused": "not filed: all free models failed: no usable answer from the models"
   }
  },
  "rounds": {
@@ -880,7 +882,11 @@
    "written": [
     "Ca7094a3",
     "Cc1ec191"
-   ]
+   ],
+   "refused": {
+    "Ca7094a3": "not filed: all free models failed: no usable answer from the models",
+    "Cc1ec191": "not filed: all free models failed: no usable answer from the models"
+   }
   }
  },
  "retry": {},
