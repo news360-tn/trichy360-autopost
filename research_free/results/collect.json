@@ -3,219 +3,43 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://tamil.abplive.com/news/trichy/trichy-power-cut-05-12-2026-know-timings-areas-affected-by-power-shutdown-281170/amp",
-  "manual link added: https://www.maalaimalar.com/news/tamilnadu/chief-ministers-medical-insurance-scheme-for-the-elderly-registration-facilitated-through-special-camps-and-door-to-door-visits",
-  "manual link added: https://www.dinamalar.com/news/business-general-news/udangudi-port-to-come-into-operation/4394425",
-  "manual link added: https://tamil.oneindia.com/television/siragadikka-aasai-serial-manoj-character-sri-deva-interview-about-i-m-a-trichy-boy-the-hardships-i-850827.html",
-  "candidate filter: collected=4",
-  "to write: 4 Trichy district candidates (max 4 stories)",
-  "round: top 4 of 4 candidates",
-  "candidates waiting: 4 Trichy; time left 79 min",
-  "try (N) manual=True: https://tamil.oneindia.com/television/siragadikka-aasai-seri",
-  "try (N) manual=True: https://www.dinamalar.com/news/business-general-news/udangud",
-  "try (N) manual=True: https://www.maalaimalar.com/news/tamilnadu/chief-ministers-m",
-  "NOT filed (N) ‘உடன்குடி துறைமுகம் செயல்பாட்டுக்கு வரும்’: not Trichy district news (the story's first lines name another place and no Trichy place)",
-  "try (N) manual=True: https://tamil.abplive.com/news/trichy/trichy-power-cut-05-12",
-  "NOT filed (N) Trichy Power Cut: திருச்சி மக்களே நாளை (05-12-2026: all free models failed: no usable answer from the models",
-  "auto images: 1 of 1 stories ({'pollinations': 2})",
-  "posting job started at once",
-  "auto images: 1 of 1 stories ({'pollinations': 4})",
-  "candidate loop ended: left 0, tried={'N': 4}, done={'N': 2}, time left 77 min",
-  "filed: 2 Trichy district stories (target 4), reels only",
+  "manual link added: https://tamil.abplive.com/news/tamil-nadu/tiruchirappalli-madurai-salem-thiruvananthapuram-maintenance-work-train-changes-281196/amp",
+  "manual link added: https://tamil.abplive.com/news/trichy/srirangam-vaikunta-ekadasi-8-express-trains-temporary-stop-281212",
+  "candidate filter: collected=2",
+  "to write: 2 Trichy district candidates (max 2 stories)",
+  "round: top 2 of 2 candidates",
+  "candidates waiting: 2 Trichy; time left 79 min",
+  "try (N) manual=True: https://tamil.abplive.com/news/trichy/srirangam-vaikunta-eka",
+  "try (N) manual=True: https://tamil.abplive.com/news/tamil-nadu/tiruchirappalli-ma",
+  "NOT filed (N) வைகுண்ட ஏகாதசி ஸ்பெஷல்! ஸ்ரீரங்கத்தில் நின்று செல்: all free models failed: no usable answer from the models",
+  "NOT filed (N) திருச்சி கோட்ட ரயில்வே அறிவிப்பு: முக்கிய ரயில் நே: all free models failed: no usable answer from the models",
+  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 0}, time left 78 min",
+  "filed: 0 Trichy district stories (target 2), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":2,\"updated\":2}"
+  "All News sheet: {\"ok\":true,\"added\":2,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
-  "ok gemini/gemini-3-flash-preview (9s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3.6-flash (16s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3.5-flash (17s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3-flash-preview (10s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3-flash-preview (13s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3-flash-preview (17s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
-  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
-  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "ok groq/openai/gpt-oss-120b (7s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "switching away from groq/openai/gpt-oss-120b for 10 min",
+  "dead for this round: gemini/gemini-3-flash-preview",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "ok groq/qwen/qwen3.8-27b (3s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "switching away from groq/qwen/qwen3.8-27b for 10 min",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
   "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b"
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "dead for this round: groq/openai/gpt-oss-120b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7"
  ],
- "stories": [
-  {
-   "tamil_headline": "திருச்சியில் லோக்கல் சேனல் ஆங்கர் டு சீரியல் ஹீரோ: சிறகடிக்க ஆசை மனோஜ் நடிகரின் உத்வேகப் பயணம்",
-   "english_headline": "Siragadikka Aasai actor Sri Deva reveals Trichy roots and journey from local anchor to popular serial star",
-   "category": "Temples & Events",
-   "location": "Trichy city, Trichy district",
-   "importance": "Medium",
-   "scope": "local",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "சாதனைப் பயணம்",
-    "loc": "திருச்சி",
-    "hl1": "திருச்சி பையன் சிறகடிக்க ஆசை மனோஜ்",
-    "hl2": "லோக்கல் ஆங்கர் டு ஸ்டார்",
-    "slides": [
-     {
-      "title": "திருச்சி சொந்த ஊர்",
-      "lines": [
-       "சிறகடிக்க ஆசை தொடரில் மனோஜ் பாத்திரத்தில் நடிக்கும் <b>ஸ்ரீ",
-       "தனது சொந்த ஊர் <b>திருச்சி</b> என நேர்காணலில் தெரிவித்துள்ளார்"
-      ]
-     },
-     {
-      "title": "ஆரம்ப பயணம்",
-      "lines": [
-       "திருச்சியில் உள்ள லோக்கல் சேனலில் தொகுப்பாளராகப் பயணம்",
-       "குறும்படங்களில் நடித்து விருது வாங்க சென்னை வந்தார்"
-      ]
-     },
-     {
-      "title": "சின்னத்திரை வெற்றி",
-      "lines": [
-       "வேந்தர் டிவி, விகடன் தளங்களில் பணிபுரிந்து குறும்படங்களில்",
-       "குறும்பட அனுபவம் மூலம் <b>சிறகடிக்க ஆசை</b> வாய்ப்பு கிடைத்தது"
-      ]
-     },
-     {
-      "title": "தற்போதைய வளர்ச்சி",
-      "lines": [
-       "தற்போது திரைப்படங்களிலும் கதாநாயகன், குணச்சித்திர",
-       "வெளியே செல்லும் இடங்களில் மக்கள் மனோஜ் என்றே அழைக்கின்றனர்"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "திருச்சியைச் சேர்ந்த விஜய் டிவி சீரியல் நடிகர் ஸ்ரீ தேவா தனது திரைப்பயணக் கஷ்டங்களைப் பகிர்ந்துள்ளார். விஜய் டிவியின் சிறகடிக்க ஆசை தொடரில் மனோஜ் என்ற கதாபாத்திரத்தில் இவர் நடித்து வருகிறார். சமீபத்திய யூடியூப் நேர்காணலில் தனது சொந்த ஊர் திருச்சி என்று அவர் தெரிவித்துள்ளார். திருச்சியில் உள்ள உள்ளூர் தொலைக்காட்சியில் தொகுப்பாளராகத் தனது பயணத்தை அவர் தொடங்கினார். குறும்பட விருது வாங்குவதற்காக சென்னை வந்த இவர், அங்கு வேந்தர் டிவியில் தொகுப்பாளராகப் பணியாற்றினார். பின்னர் விகடன் யூடியூப் சேனல் மற்றும் பல்வேறு குறும்படங்களில் நடித்த அனுபவத்தால் சீரியல் வாய்ப்பு கிடைத்தது. தற்போது சீரியலைத் தாண்டி திரைப்படங்களில் கதாநாயகனாகவும் குணச்சித்திர வேடங்களிலும் நடித்து வருகிறார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🎭 திருச்சியைச் சேர்ந்த சிறகடிக்க ஆசை சீரியல் நடிகர் ஸ்ரீ தேவாவின் நெகிழ்ச்சியான பயணம்\n\n📰 முழு விவரம்:\nவிஜய் டிவியின் பிரபல சீரியலான சிறகடிக்க ஆசை தொடரில் மனோஜ் கதாபாத்திரத்தில் நடித்து வரும் நடிகர் ஸ்ரீ தேவா, யூடியூப் நேர்காணல் ஒன்றில் தனது ஆரம்ப கால கஷ்டங்களைப் பகிர்ந்துள்ளார். திருச்சியில் லோக்கல் சேனலில் ஆங்கராகத் தனது பயணத்தைத் தொடங்கிய இவர், குறும்பட விருதுக்காகச் சென்னை சென்று சினிமா வாய்ப்புகளைத் தேடினார். வேந்தர் டிவி தொகுப்பாளர் மற்றும் குறும்பட நடிப்பு அனுபவம் மூலம் சீரியல் வாய்ப்பைப் பெற்றார். தற்போது திரைப்படங்களிலும் நடித்து வருகிறார்.\n\n📍 இடம்: திருச்சி நகரம்\n🗓️ நாள்: 04 டிசம்பர் 2026\n🎭 சாதனை: லோக்கல் டிவி ஆங்கர் முதல் விஜய் டிவி சீரியல் நட்சந்திரம் வரை\n\nதிருச்சியைச் சேர்ந்த திறமையாளர்களை ஊக்குவிக்க Share செய்யுங்கள்\n\nSiragadikka Aasai serial Manoj actor Sri Deva native place Trichy | Trichy news\n📍 திருச்சி நகரம், திருச்சி மாவட்டம் | 04 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #VijayTV #திருச்சி",
-   "prompts": "A television production set in Chennai with warm stage lights, a broadcast camera on a tripod facing a male actor in smart casual attire during an interview, behind-the-scenes atmosphere, studio equipment, soft ambient backdrop, vibrant daytime interior lighting, wide angle shot. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.\n---\nA busy street corner in Trichy city near landmark buildings in late afternoon sun, local people walking, two-wheelers and autorickshaws passing by, realistic cityscape of Trichy, natural lighting, medium eye-level shot. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.",
-   "source": "https://tamil.oneindia.com/television/siragadikka-aasai-serial-manoj-character-sri-deva-interview-about-i-m-a-trichy-boy-the-hardships-i-850827.html",
-   "published": "2026-12-04T16:47:57+05:30",
-   "verification": "DRAFT (gemini/gemini-3.6-flash) - NOT CLEAN, held from posting - problems: reel_script has 81 words; need 100-160 (the key facts once each, in at most 90 seconds; every other detail goes in the caption's 📰 முழு விவரம் block); sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences; source/outlet name or link appears: விகடன்",
-   "note": "free-model draft gemini/gemini-3.6-flash, 1 attempt(s), 3 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796389213/trichy360/hl7omerje3zqcgl0sgyy.jpg",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796389227/trichy360/d0uvv0fokfejqzh6sxhp.jpg"
-   ]
-  },
-  {
-   "tamil_headline": "70 வயது முதியவர்களுக்கு இலவச மருத்துவக் காப்பீடு: திருச்சியில் பதிவு தீவிரம்",
-   "english_headline": "Free health insurance for seniors aged 70+: Registration begins via camps and door-to-door visits for the scheme launched in Trichy",
-   "category": "Government & Services",
-   "location": "Trichy city, Trichy district",
-   "importance": "High",
-   "scope": "district",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "அரசுத் திட்டம்",
-    "loc": "திருச்சி",
-    "hl1": "முதியோருக்கு இலவச மருத்துவக் காப்பீடு",
-    "hl2": "70 வயதுக்கு மேற்பட்டோர்",
-    "slides": [
-     {
-      "title": "யாருக்குப் பயன்?",
-      "lines": [
-       "<b>70 வயது</b> மற்றும் அதற்கு மேற்பட்ட அனைவருக்கும் காப்பீடு",
-       "வருமான உச்சவரம்பு கிடையாது",
-       "திருச்சியில் டிசம்பர் 1ஆம் தேதி தொடங்கப்பட்டது"
-      ]
-     },
-     {
-      "title": "என்ன பலன்கள்?",
-      "lines": [
-       "<b>2,168</b> அரசு மற்றும் தனியார் மருத்துவமனைகளில் சிகிச்சை",
-       "<b>2,054</b> வகையான மருத்துவச் சிகிச்சைகள் இலவசம்",
-       "புற்றுநோய், இருதய அறுவை சிகிச்சை இதில் அடங்கும்"
-      ]
-     },
-     {
-      "title": "பதிவு செய்வது",
-      "lines": [
-       "சிறப்பு முகாம்கள் மற்றும் வீடுகளுக்கே வந்து பதிவு",
-       "<b>22 இலக்க</b> மருத்துவக் காப்பீட்டு அட்டை வழங்கப்படும்",
-       "உதவி எண்: <b>1800 425 3993</b>"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "திருச்சியில் 70 வயது முதியவர்களுக்கான இலவச மருத்துவக் காப்பீடு பதிவு தீவிரம். முதலமைச்சரின் முதியோர் மருத்துவக் காப்பீட்டுத் திட்டம் கடந்த டிசம்பர் 1ஆம் தேதி திருச்சியில் தொடங்கி வைக்கப்பட்டது. 70 வயது மற்றும் அதற்கு மேற்பட்ட முதியவர்கள் அனைவரும் வருமான உச்சவரம்பு இன்றி இதில் சேர்ந்து பயன்பெறலாம். அங்கீகரிக்கப்பட்ட 2,168 அரசு மற்றும் தனியார் மருத்துவமனைகளில் 2,054 வகையான சிகிச்சைகளை இலவசமாகப் பெற முடியும். புற்றுநோய் சிகிச்சை, நவீன இருதய அறுவை சிகிச்சை மற்றும் உறுப்பு மாற்று அறுவை சிகிச்சை உள்ளிட்ட உயர்தர சிகிச்சைகள் இதில் வழங்கப்படுகின்றன. தற்போது சிறப்பு முகாம்கள் மூலமும், வீடுகளுக்கே நேரில் சென்றும் காப்பீடு பதிவு செய்யும் பணிகள் நடைபெறுகின்றன. பதிவு செய்தவர்களுக்கு மின்னணு முறையில் கே ஒய் சி சரிபார்க்கப்பட்டு 22 இலக்க காப்பீட்டு அட்டை வழங்கப்படுகிறது. முகாமிற்கு வர இயலாத முதியவர்களின் இல்லங்களுக்கே அதிகாரிகள் நேரில் சென்று பதிவு செய்கின்றனர். சந்தேகங்களுக்கு 1800 425 3993 என்ற கட்டணமில்லா உதவி எண்ணைத் தொடர்பு கொள்ளலாம். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🏥 70 வயது முதியவர்களுக்கு இலவச மருத்துவக் காப்பீடு - திருச்சியில் பதிவு தீவிரம்!\n\n📰 முழு விவரம்:\nமுதலமைச்சரின் முதியோர் மருத்துவக் காப்பீட்டுத் திட்டத்தின் கீழ் 70 வயது மற்றும் அதற்கு மேற்பட்ட முதியவர்களுக்குக் காப்பீடு பதிவு செய்யும் பணிகள் நடைபெற்று வருகின்றன. இத்திட்டம் கடந்த டிசம்பர் 1ஆம் தேதி திருச்சியில் தொடங்கி வைக்கப்பட்டது.\n✅ தகுதி: 70 வயது மற்றும் அதற்கு மேற்பட்ட அனைவரும் (வருமான உச்சவரம்பு இல்லை).\n🏥 பலன்கள்: 2,168 அரசு மற்றும் தனியார் மருத்துவமனைகளில் 2,054 வகையான சிகிச்சைகள் கட்டணமின்றி வழங்கப்படுகின்றன.\n🩺 சிகிச்சைகள்: புற்றுநோய், நவீன இருதய அறுவை சிகிச்சை, உறுப்பு மாற்று அறுவை சிகிச்சை, கண்புரை அறுவை சிகிச்சை போன்றவை இதில் அடங்கும்.\n📝 பதிவு: சிறப்பு முகாம்கள் மற்றும் வீடுகளுக்கே நேரில் வந்து பதிவு செய்யப்படுகிறது. மின்னணு முறையில் KYC சரிபார்க்கப்பட்டு 22 இலக்க மருத்துவக் காப்பீட்டு அட்டை வழங்கப்படும்.\n📞 உதவி எண்: இத்திட்டம் தொடர்பான சந்தேகங்களுக்கு 1800 425 3993 என்ற 24 மணி நேரக் கட்டணமில்லா எண்ணைத் தொடர்பு கொள்ளலாம்.\n\nTrichy senior citizens free health insurance scheme registration | Trichy news\n📍 திருச்சி | 04 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #MedicalInsurance #திருச்சி",
-   "prompts": "A bright government health camp in a community hall in Trichy city, elderly men and women aged 70 plus sitting on chairs, a government official with a laptop and a biometric scanner performing KYC verification, a banner in Tamil about the Chief Minister's Health Insurance Scheme in the background, soft morning light, realistic Tamil Nadu setting, wide view. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.\n---\nA government health worker in a formal saree visiting an elderly couple at their home in a Trichy residential area, showing them a 22-digit electronic health insurance card on a tablet, the couple looking happy, coconut trees visible through the window, warm indoor daylight, 50mm lens, sharp detail, no text, no logos, no faces. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.",
-   "source": "https://www.maalaimalar.com/news/tamilnadu/chief-ministers-medical-insurance-scheme-for-the-elderly-registration-facilitated-through-special-camps-and-door-to-door-visits",
-   "published": "2026-12-04T08:38:07Z",
-   "verification": "DRAFT (gemini/gemini-3-flash-preview) - NOT CLEAN, held from posting - problems: hl1 (the first headline on screen) must name the place 'திருச்சி', e.g. 'திருச்சி: ...' or 'திருச்சி-இல் ...' - viewers share news of their own area; caption misses facts of the article (put every one in 📰 முழு விவரம்): 141 ('.விழிப்புணர்வுஇத்திட்டம் குறித்த விழிப்புணர்வை ஏற்படுத்தி, த')",
-   "note": "free-model draft gemini/gemini-3-flash-preview, 3 attempt(s), 2 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796389243/trichy360/u1na5ktrug1hgyqv1glq.jpg",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796389253/trichy360/io8cow9d7milopc0nblb.jpg"
-   ]
-  }
- ]
+ "stories": []
 }
