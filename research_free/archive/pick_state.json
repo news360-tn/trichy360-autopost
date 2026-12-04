@@ -25,7 +25,8 @@
    "category": "நீதிமன்றம்",
    "score": 3.0,
    "power_cut": false,
-   "listed_at": "2026-12-04T06:35:37.560033+05:30"
+   "listed_at": "2026-12-04T06:35:37.560033+05:30",
+   "picked_at": "2026-12-04T22:47:55.834472+05:30"
   },
   "C41db0a1": {
    "id": "C41db0a1",
@@ -37,7 +38,8 @@
    "category": "பொது",
    "score": 3.0,
    "power_cut": false,
-   "listed_at": "2026-12-04T06:35:37.560033+05:30"
+   "listed_at": "2026-12-04T06:35:37.560033+05:30",
+   "picked_at": "2026-12-04T22:47:55.834481+05:30"
   },
   "Ce0ffc1e": {
    "id": "Ce0ffc1e",
@@ -789,8 +791,18 @@
    ],
    "sent": false,
    "deadline": "2026-12-04T23:46:27.653443+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 2 of 6 by insights",
+    "ids": [
+     "C95ad045",
+     "C41db0a1"
+    ],
+    "at": "2026-12-04T22:47:55.834463+05:30"
+   },
+   "written": [
+    "C41db0a1",
+    "C95ad045"
+   ]
   }
  },
  "retry": {},
