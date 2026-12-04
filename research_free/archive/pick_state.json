@@ -231,7 +231,8 @@
    "score": 6.6,
    "power_cut": false,
    "late_listed": true,
-   "listed_at": "2026-12-04T20:26:38.396263+05:30"
+   "listed_at": "2026-12-04T20:26:38.396263+05:30",
+   "picked_at": "2026-12-04T20:29:47.822319+05:30"
   },
   "Ca7094a3": {
    "id": "Ca7094a3",
@@ -243,7 +244,8 @@
    "category": "ரயில்",
    "score": 5.6,
    "power_cut": false,
-   "listed_at": "2026-12-04T20:26:38.396263+05:30"
+   "listed_at": "2026-12-04T20:26:38.396263+05:30",
+   "picked_at": "2026-12-04T20:29:47.822322+05:30"
   }
  },
  "rounds": {
@@ -867,8 +869,18 @@
    ],
    "sent": false,
    "deadline": "2026-12-04T21:26:38.396263+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 2 of 9 by insights",
+    "ids": [
+     "Cc1ec191",
+     "Ca7094a3"
+    ],
+    "at": "2026-12-04T20:29:47.822310+05:30"
+   },
+   "written": [
+    "Ca7094a3",
+    "Cc1ec191"
+   ]
   }
  },
  "retry": {},
