@@ -26,7 +26,8 @@
    "score": 3.0,
    "power_cut": false,
    "listed_at": "2026-12-04T06:35:37.560033+05:30",
-   "writer_retries": 1
+   "writer_retries": 1,
+   "picked_at": "2026-12-05T00:30:29.457284+05:30"
   },
   "C41db0a1": {
    "id": "C41db0a1",
@@ -812,8 +813,16 @@
    ],
    "sent": false,
    "deadline": "2026-12-05T01:28:19.009361+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 1 of 6 by insights",
+    "ids": [
+     "C95ad045"
+    ],
+    "at": "2026-12-05T00:30:29.457275+05:30"
+   },
+   "written": [
+    "C95ad045"
+   ]
   }
  },
  "retry": {},
