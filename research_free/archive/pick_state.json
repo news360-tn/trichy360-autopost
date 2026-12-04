@@ -27,7 +27,8 @@
    "power_cut": false,
    "listed_at": "2026-12-04T06:35:37.560033+05:30",
    "writer_retries": 1,
-   "picked_at": "2026-12-05T00:30:29.457284+05:30"
+   "picked_at": "2026-12-05T00:30:29.457284+05:30",
+   "refused": "not filed: all free models failed: no usable answer from the models"
   },
   "C41db0a1": {
    "id": "C41db0a1",
@@ -822,7 +823,10 @@
    },
    "written": [
     "C95ad045"
-   ]
+   ],
+   "refused": {
+    "C95ad045": "not filed: all free models failed: no usable answer from the models"
+   }
   }
  },
  "retry": {},
