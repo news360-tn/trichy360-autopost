@@ -3,99 +3,56 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/04/நடந்து-சென்ற-முதியவா்-பைக்-மோதி-உயிரிழப்பு-2",
-  "candidate filter: collected=1",
-  "to write: 1 Trichy district candidates (max 1 stories)",
-  "round: top 1 of 1 candidates",
-  "candidates waiting: 1 Trichy; time left 79 min",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/04/வெற்றி-இல்லத்தரசி-வீட்டுத்-தோட்டம்-விண்ணப்பிக்க-அழைப்பு",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/04/vaikuntha-ekadashi-festival-details-of-trains-halting-at-srirangam",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/04/partial-cancellation-of-trains-tofrom-karaikal",
+  "candidate filter: collected=3",
+  "to write: 3 Trichy district candidates (max 3 stories)",
+  "round: top 3 of 3 candidates",
+  "candidates waiting: 3 Trichy; time left 79 min",
   "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
-  "posting job started at once",
-  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 78 min",
-  "filed: 1 Trichy district stories (target 1), reels only",
+  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
+  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
+  "NOT filed (N) வைகுந்த ஏகாதசி விழா: ஸ்ரீரங்கத்தில் நின்று செல்லும: all free models failed: no usable answer from the models",
+  "NOT filed (N) வெற்றி இல்லத்தரசி வீட்டுத் தோட்டம்: விண்ணப்பிக்க அ: all free models failed: no usable answer from the models",
+  "NOT filed (N) காரைக்கால் ரயில் பகுதியாக ரத்து: all free models failed: no usable answer from the models",
+  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 0}, time left 79 min",
+  "filed: 0 Trichy district stories (target 3), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":1,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":3,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
-  "ok gemini/gemini-3-flash-preview (10s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok groq/openai/gpt-oss-120b (6s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
+  "dead for this round: gemini/gemini-3-flash-preview",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "ok groq/openai/gpt-oss-120b (3s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
+  "dead for this round: groq/openai/gpt-oss-120b",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
+  "dead for this round: gemini/gemini-3-flash-preview",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "dead for this round: groq/openai/gpt-oss-120b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7"
  ],
- "stories": [
-  {
-   "tamil_headline": "திருவெள்ளறை அருகே பைக் மோதி முதியவர் உயிரிழப்பு: துறையூர் சாலையில் விபத்து",
-   "english_headline": "64-year-old man walking on Thuraiyur road near Thiruvellarai died after being hit by a bike",
-   "category": "Crime & Safety",
-   "location": "Thiruvellarai, Trichy district",
-   "importance": "Medium",
-   "scope": "local",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "விபத்து",
-    "loc": "திருவெள்ளறை",
-    "hl1": "திருவெள்ளறையில் பைக் மோதி முதியவர் பலி",
-    "hl2": "துறையூர் சாலையில் விபத்து",
-    "slides": [
-     {
-      "title": "என்ன நடந்தது?",
-      "lines": [
-       "திருவெள்ளறை அருகே பைக் மோதி <b>64 வயது</b> முதியவர் உயிரிழப்பு",
-       "வெள்ளிக்கிழமை துறையூர் சாலையில் விபத்து",
-       "மண்ணச்சநல்லூர் போலீசார் விசாரணை"
-      ]
-     },
-     {
-      "title": "யார் அவர்?",
-      "lines": [
-       "உயிரிழந்தவர் கரூர் மாவட்டத்தைச் சேர்ந்தவர்",
-       "திருவெள்ளறை கோயிலில் தங்கி வந்துள்ளார்",
-       "சாலையில் நடந்து சென்றபோது விபத்து"
-      ]
-     },
-     {
-      "title": "விபத்து விவரம்",
-      "lines": [
-       "பின்னால் வந்த பைக் முதியவர் மீது மோதியது",
-       "பைக் ஓட்டியவர் தனியார் கேஸ் நிறுவன ஊழியர்",
-       "சடலம் ஸ்ரீரங்கம் அரசு மருத்துவமனைக்கு அனுப்பி வைப்பு"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "திருவெள்ளறை அருகே துறையூர் சாலையில் பைக் மோதிய விபத்தில் முதியவர் ஒருவர் உயிரிழந்தார். கரூர் மாவட்டம் பெரியாண்டவர் கோவில் பகுதியைச் சேர்ந்த 64 வயது முதியவர் ஒருவர் திருவெள்ளறை கோயிலில் தங்கி வந்துள்ளார். இவர் டிசம்பர் 4ஆம் தேதி வெள்ளிக்கிழமை அன்று துறையூர் சாலையில் திருவெள்ளறை நோக்கி நடந்து சென்று கொண்டிருந்தார். அப்போது தீராம்பாளையம் வடக்குத் தெருவைச் சேர்ந்த 31 வயது இளைஞர் ஓட்டி வந்த பைக், முதியவர் மீது பின்னால் இருந்து மோதியது. பைக் ஓட்டியவர் தனியார் கேஸ் நிறுவனத்தில் டெலிவரி ஊழியராகப் பணியாற்றி வருகிறார். இந்த விபத்தில் முதியவர் சம்பவ இடத்திலேயே உயிரிழந்தார். தகவலறிந்து வந்த மண்ணச்சநல்லூர் போலீசார் முதியவரின் சடலத்தை மீட்டனர். பின்னர் பிரேதப் பரிசோதனைக்காக ஸ்ரீரங்கம் அரசு மருத்துவமனைக்குச் சடலம் அனுப்பி வைக்கப்பட்டது. இந்த விபத்து குறித்து மண்ணச்சநல்லூர் போலீசார் வழக்குப் பதிவு செய்து விசாரணை நடத்தி வருகின்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 திருவெள்ளறை அருகே பைக் மோதி முதியவர் உயிரிழப்பு - துறையூர் சாலையில் விபத்து\n\n📰 முழு விவரம்:\nதிருவெள்ளறை அருகே துறையூர் சாலையில் நடந்து சென்ற முதியவர் மீது பைக் மோதியதில் அவர் உயிரிழந்தார். கரூர் மாவட்டத்தைச் சேர்ந்த 64 வயது முதியவர் திருவெள்ளறை கோயிலில் தங்கி வந்துள்ளார். அவர் வெள்ளிக்கிழமை அன்று துறையூர் சாலையில் நடந்து சென்றபோது, பின்னால் வந்த பைக் மோதி விபத்து ஏற்பட்டது. பைக் ஓட்டியவர் தீராம்பாளையம் பகுதியைச் சேர்ந்த 31 வயது தனியார் நிறுவன ஊழியர் ஆவார்.\n📍 இடம்: திருவெள்ளறை, துறையூர் சாலை, திருச்சி மாவட்டம்.\n🗓️ நாள்: 4 டிசம்பர் 2026 (வெள்ளிக்கிழமை)\n👮 நடவடிக்கை: மண்ணச்சநல்லூர் போலீசார் சடலத்தை மீட்டு ஸ்ரீரங்கம் அரசு மருத்துவமனைக்கு அனுப்பி வைத்தனர். போலீசார் வழக்குப் பதிவு செய்து விசாரணை நடத்தி வருகின்றனர்.\nℹ️ மக்கள் கவனத்திற்கு: சாலைகளில் நடந்து செல்லும்போது வாகனங்கள் வருவதைக் கவனித்து எச்சரிக்கையுடன் செல்லவும்.\n\nThiruvellarai accident old man died bike hit | Trichy news\n📍 Thiruvellarai, Trichy | 05 December 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Thiruvellarai #விபத்து #TrichyNews #திருச்சி",
-   "prompts": "A motorcyclist on a two‑wheel bike collides with an elderly man walking along Thuraiyur road, the impact throwing the man onto the asphalt and the bike skidding to a halt. PLACE: The scene is on a typical Trichy district road near Thiruvellarai, bordered by low concrete walls, a few mango trees and modest houses with painted facades. PEOPLE: From behind, the 64‑year‑old pedestrian in a white shirt and dhoti is seen falling, while the 31‑year‑old rider in a khaki delivery uniform leans forward on the bike, both blurred by motion. VEHICLES/OBJECTS: A standard motorcycle with a visible front wheel and broken headlamp lies on the road, scattered dust and a small puddle of water mark the impact point. TIME+LIGHT+WEATHER: Mid‑day on a clear Friday, bright sunlight casts sharp shadows on the road. COLOUR+MOOD: Vivid natural colours – blue sky, green foliage, red‑and‑yellow bike – but the mood is somber, the scene frozen at the moment of tragedy. CAMERA+FRAME: DSLR, 35 mm lens, eye‑level view; the motorcycle and fallen figure dominate the centre, with the road stretching forward as a clean foreground. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.\n---\nA close‑up captures the damaged front wheel of the motorcycle and the skid marks on the black‑tarred Thuraiyur road, the rubber tread flattened and a faint smear of dust indicating the sudden brake. PLACE: The same Trichy road, the camera positioned low near the curb, showing the cracked pavement, a nearby street‑light pole and a glimpse of a white‑washed house wall. PEOPLE: Only the blurred silhouette of the rider’s leg is visible, his foot still on the brake, while the elderly man’s hand is out of frame, emphasizing the impact. VEHICLES/OBJECTS: The motorcycle’s front fork is bent, the headlamp cracked, and a small metal bottle (perhaps a delivery parcel) lies beside the wheel. TIME+LIGHT+WEATHER: Late morning sun creates a strong side light, highlighting the metal’s sheen against the dark road. COLOUR+MOOD: Rich contrast of metallic silver, dark asphalt and dust‑brown, conveying a stark, investigative mood. CAMERA+FRAME: DSLR, 50 mm macro lens, slightly low angle; the wheel occupies the majority of the frame, with the surrounding road and debris forming a simple, focused foreground. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.",
-   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/04/நடந்து-சென்ற-முதியவா்-பைக்-மோதி-உயிரிழப்பு-2",
-   "published": "2026-12-04T19:40:05.153Z",
-   "verification": "DRAFT (gemini/gemini-3-flash-preview) - NOT CLEAN, held from posting - problems: caption needs 5 hashtags (Instagram max), has 6",
-   "note": "free-model draft gemini/gemini-3-flash-preview, 1 attempt(s), 1 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796418135/trichy360/pjkhpq2eb7wbmokp9o82.jpg",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796418139/trichy360/tbslmyphnllwgzqwlvdv.jpg"
-   ]
-  }
- ]
+ "stories": []
 }
