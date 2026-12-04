@@ -11,35 +11,186 @@
   "candidates waiting: 2 Trichy; time left 79 min",
   "try (N) manual=True: https://tamil.abplive.com/news/trichy/srirangam-vaikunta-eka",
   "try (N) manual=True: https://tamil.abplive.com/news/tamil-nadu/tiruchirappalli-ma",
-  "NOT filed (N) வைகுண்ட ஏகாதசி ஸ்பெஷல்! ஸ்ரீரங்கத்தில் நின்று செல்: all free models failed: no usable answer from the models",
-  "NOT filed (N) திருச்சி கோட்ட ரயில்வே அறிவிப்பு: முக்கிய ரயில் நே: all free models failed: no usable answer from the models",
-  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 0}, time left 78 min",
-  "filed: 0 Trichy district stories (target 2), reels only",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})",
+  "posting job started at once",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 6})",
+  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 78 min",
+  "filed: 2 Trichy district stories (target 2), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":2,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":0,\"updated\":2}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.6-flash",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
+  "ok gemini/gemini-3-flash-preview (12s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok gemini/gemini-3-flash-preview (13s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "dead for this round: groq/openai/gpt-oss-120b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7"
+  "ok groq/openai/gpt-oss-120b (6s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "ok gemini/gemini-3-flash-preview (35s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "switching away from groq/openai/gpt-oss-120b for 10 min",
+  "ok groq/qwen/qwen3.8-27b (4s)",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "switching away from groq/openai/gpt-oss-120b for 10 min",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "ok groq/qwen/qwen3.8-27b (13s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "switching away from groq/qwen/qwen3.8-27b for 10 min",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b"
  ],
- "stories": []
+ "stories": [
+  {
+   "tamil_headline": "ஸ்ரீரங்கத்தில் 8 எக்ஸ்பிரஸ் ரயில்கள் நின்று செல்லும்: வைகுண்ட ஏகாதசி சிறப்பு ஏற்பாடு",
+   "english_headline": "8 express trains to stop at Srirangam for Vaikunda Ekadasi festival from December 18 to 21",
+   "category": "Roads & Transport",
+   "location": "Srirangam railway station, Srirangam, Trichy district",
+   "importance": "High",
+   "scope": "district",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "ரயில் அறிவிப்பு",
+    "loc": "ஸ்ரீரங்கம்",
+    "hl1": "ஸ்ரீரங்கத்தில் 8 ரயில்கள் நின்று",
+    "hl2": "வைகுண்ட ஏகாதசி சிறப்பு வசதி",
+    "slides": [
+     {
+      "title": "எப்போது?",
+      "lines": [
+       "டிசம்பர் <b>18 முதல் 21</b> வரை தற்காலிக நிறுத்தம்",
+       "<b>8 முக்கிய எக்ஸ்பிரஸ்</b> ரயில்கள் நின்று செல்லும்",
+       "திருச்சி ரயில்வே கோட்டம் அறிவிப்பு"
+      ]
+     },
+     {
+      "title": "எவ்வளவு நேரம்?",
+      "lines": [
+       "ஒவ்வொரு ரயிலும் தலா <b>2 நிமிடங்கள்</b> நிற்கும்",
+       "வைகுண்ட ஏகாதசி பக்தர்களுக்காக ஏற்பாடு",
+       "ஸ்ரீரங்கம் ரயில் நிலையத்தில் மட்டும் இந்த வசதி"
+      ]
+     },
+     {
+      "title": "முக்கிய ரயில்கள்",
+      "lines": [
+       "கன்னியாகுமரி, கொல்லம் எக்ஸ்பிரஸ் ரயில்கள்",
+       "தூத்துக்குடி, மதுரை எக்ஸ்பிரஸ் ரயில்கள்",
+       "சென்னை எழும்பூர் செல்லும் ரயில்களும் நிற்கும்"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "ஸ்ரீரங்கம் ரயில் நிலையத்தில் வைகுண்ட ஏகாதசி திருவிழாவை முன்னிட்டு 8 முக்கிய எக்ஸ்பிரஸ் ரயில்கள் தற்காலிகமாக நின்று செல்லும். ஸ்ரீரங்கம் அருள்மிகு அரங்கநாத சுவாமி திருக்கோயில் திருவிழாவிற்கு வரும் பக்தர்களின் வசதிக்காகத் திருச்சி கோட்ட ரயில்வே இந்த அறிவிப்பை வெளியிட்டுள்ளது. வரும் டிசம்பர் 18ஆம் தேதி முதல் 21ஆம் தேதி வரை இந்தச் சிறப்பு நிறுத்த வசதி அமலில் இருக்கும். சென்னை எழும்பூர் - கன்னியாகுமரி, கன்னியாகுமரி - சென்னை எழும்பூர், கொல்லம் - சென்னை எழும்பூர் மற்றும் சென்னை எழும்பூர் - கொல்லம் ஆகிய ரயில்கள் ஸ்ரீரங்கத்தில் நிற்கும். மேலும் சென்னை எழும்பூர் - தூத்துக்குடி, தூத்துக்குடி - சென்னை எழும்பூர், சென்னை எழும்பூர் - மதுரை மற்றும் மதுரை - சென்னை எழும்பூர் எக்ஸ்பிரஸ் ரயில்களும் தற்காலிகமாக நிறுத்தப்படும். இந்த 8 ரயில்களும் ஸ்ரீரங்கம் நிலையத்தில் தலா 2 நிமிடங்கள் மட்டும் நின்று செல்லும். தமிழகத்தின் பல்வேறு மாவட்டங்களில் இருந்து வரும் ஆயிரக்கணக்கான பக்தர்களுக்கு இந்த வசதி பயனுள்ளதாக இருக்கும். பயண நேரங்களை முன்கூட்டியே சரிபார்த்துத் திட்டமிடுங்கள். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚆 ஸ்ரீரங்கத்தில் 8 எக்ஸ்பிரஸ் ரயில்கள் நின்று செல்லும் - வைகுண்ட ஏகாதசி சிறப்பு ஏற்பாடு!\n\n📰 முழு விவரம்:\nஸ்ரீரங்கம் அருள்மிகு அரங்கநாத சுவாமி திருக்கோயில் வைகுண்ட ஏகாதசி திருவிழாவை முன்னிட்டு, பக்தர்களின் வசதிக்காக 8 முக்கிய விரைவு ரயில்கள் ஸ்ரீரங்கம் ரயில் நிலையத்தில் தற்காலிகமாக நிறுத்தப்படும் எனத் திருச்சி கோட்ட ரயில்வே அறிவித்துள்ளது.\n🗓️ நாள்: டிசம்பர் 18 முதல் 21 வரை தொடங்கும் பயணங்களுக்கு இந்த வசதி பொருந்தும்.\n🕘 நேரம்: ஒவ்வொரு ரயிலும் தலா 2 நிமிடங்கள் ஸ்ரீரங்கத்தில் நின்று செல்லும்.\n🚆 ரயில்கள்: சென்னை எழும்பூர் - கன்னியாகுமரி, கொல்லம், தூத்துக்குடி, மதுரை எக்ஸ்பிரஸ் ரயில்கள் மற்றும் மறுமார்க்கமாக வரும் ரயில்கள் ஸ்ரீரங்கத்தில் நிறுத்தப்படும்.\nℹ️ மக்கள் கவனத்திற்கு: வெளியூர்களில் இருந்து வரும் பக்தர்கள் இந்த வசதியைப் பயன்படுத்திக் கொள்ளலாம். ரயில் நேரங்களை முன்கூட்டியே சரிபார்த்துத் திட்டமிடுங்கள்.\n\nதேவைப்படுவோருக்கு Share செய்யுங்கள்.\n\nSrirangam railway station special train stops Vaikunda Ekadasi | Trichy news\n📍 ஸ்ரீரங்கம், திருச்சி மாவட்டம் | 04 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Srirangam #VaikundaEkadasi #TrichyNews #திருச்சி",
+   "prompts": "A white and blue Indian Railways express train halts at the Srirangam railway station platform during the night. The train is stationary at the platform edge, with its headlights illuminating the tracks. The station platform is visible with yellow safety lines and concrete pillars. In the background, the dark silhouette of the Srirangam temple gopurams is faintly visible against the night sky. A few railway staff members in khaki uniforms stand near the train doors, managing the brief stop. The scene is quiet and orderly, reflecting the temporary nature of the halt. The lighting is artificial, coming from the station lights and train headlights, creating a cool, blue-toned atmosphere. The camera is positioned at eye level, capturing the length of the train and the platform. The focus is sharp on the train and the immediate platform area, with the background slightly blurred. The mood is calm and functional, emphasizing the service to the devotees. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.\n---\nA close-up of the railway platform edge at Srirangam station, showing the yellow safety line and the concrete platform surface. A few railway staff members in khaki uniforms are seen from behind, standing near the edge, waiting for the train to depart. The platform is illuminated by bright white station lights, casting strong shadows. In the background, the tracks and the dark silhouette of the train are visible. The scene is detailed, showing the texture of the concrete and the crispness of the safety line. The lighting is high contrast, with the bright platform and the dark tracks creating a strong visual separation. The camera is slightly high, looking down at the platform edge. The mood is focused and attentive, capturing the moment of the temporary stop. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.\n---\nA wide shot of the Srirangam railway station platform at night, with an express train stopped at the platform. The train is long, with multiple carriages visible, and its headlights are on. The platform is crowded with a few devotees and passengers, seen from behind, waiting to board or alight. The railway staff in khaki uniforms are managing the crowd. In the background, the Srirangam temple gopurams are illuminated with warm yellow lights, standing out against the dark night sky. The scene is vibrant, with the contrast between the cool blue of the train and the warm yellow of the temple lights. The camera is positioned at a distance, capturing the entire platform and the train. The focus is sharp on the train and the temple, with the crowd slightly blurred. The mood is festive and busy, reflecting the influx of devotees for the Vaikunda Ekadasi festival. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.",
+   "source": "https://tamil.abplive.com/news/trichy/srirangam-vaikunta-ekadasi-8-express-trains-temporary-stop-281212",
+   "published": "2026-12-04T19:06:23+05:30",
+   "verification": "DRAFT (gemini/gemini-3-flash-preview) - NOT CLEAN, held from posting - problems: sentence 1 (one-line story) has 14 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences; caption needs 5 hashtags (Instagram max), has 6; caption misses facts of the article (put every one in 📰 முழு விவரம்): 12633 ('தற்காலிகமாக நிறுத்தப்படும் ரயில்கள் மற்றும் நேரங்கள் சென்னை '); 19, ('தற்காலிகமாக நிறுத்தப்படும் ரயில்கள் மற்றும் நேரங்கள் சென்னை '); 20, ('தற்காலிகமாக நிறுத்தப்படும் ரயில்கள் மற்றும் நேரங்கள் சென்னை '); 9 ('தற்காலிகமாக நிறுத்தப்படும் ரயில்கள் மற்றும் நேரங்கள் சென்னை '); 52 ('தற்காலிகமாக நிறுத்தப்படும் ரயில்கள் மற்றும் நேரங்கள் சென்னை '); 54 ('தற்காலிகமாக நிறுத்தப்படும் ரயில்கள் மற்றும் நேரங்கள் சென்னை ')",
+   "note": "free-model draft gemini/gemini-3-flash-preview, 1 attempt(s), 3 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796403603/trichy360/ij4me9soybbu6krhffch.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796403605/trichy360/lorberfbriviykwznnmo.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796403610/trichy360/lxjd2gvrtjz8z1wps9z0.jpg"
+   ]
+  },
+  {
+   "tamil_headline": "திருச்சி கோட்ட ரயில்வே அறிவிப்பு: டிசம்பர் 8 வரை ரயில் சேவைகளில் மாற்றம்",
+   "english_headline": "Trichy Railway Division announces changes in train services until Dec 8 due to maintenance work",
+   "category": "Roads & Transport",
+   "location": "Trichy Railway Junction, Trichy district",
+   "importance": "High",
+   "scope": "district",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "ரயில்வே அறிவிப்பு",
+    "loc": "திருச்சி கோட்டம்",
+    "hl1": "திருச்சியில் ரயில் சேவைகள் மாற்றம்",
+    "hl2": "டிசம்பர் 8 வரை மாற்றம்",
+    "slides": [
+     {
+      "title": "ரயில் மாற்றம்",
+      "lines": [
+       "டிசம்பர் <b>4</b> முதல் <b>8</b> வரை பராமரிப்புப் பணிகள்",
+       "திருச்சி, மதுரை, சேலம் கோட்டங்களில் மாற்றம்",
+       "ரயில்கள் ரத்து மற்றும் வழித்தடம் மாற்றம்"
+      ]
+     },
+     {
+      "title": "ரத்து விவரம்",
+      "lines": [
+       "திருச்சி - காரைக்கால் டெமு திருவாரூர் வரை மட்டும்",
+       "தாம்பரம் - விழுப்புரம் மெமு முண்டியம்பாக்கம் வரை",
+       "பாலக்காடு - திருச்சி ரயில் கொடுமுடி வரை மட்டும்"
+      ]
+     },
+     {
+      "title": "பாதை & நேரம்",
+      "lines": [
+       "குருவாயூர் - சென்னை ரயில் மாற்றுப் பாதையில் செல்லும்",
+       "சென்னை - குருவாயூர் ரயில் புறப்படும் நேரம் மாற்றம்",
+       "வைகை, ஹம்சஃபர் ரயில்கள் வழியில் நிறுத்தம்"
+      ]
+     },
+     {
+      "title": "பயணிகள்",
+      "lines": [
+       "ரயில் நேரத்தைச் சரிபார்த்துப் பயணிக்கவும்",
+       "கூடுதல் விவரங்களுக்கு ரயில்வே இணையதளத்தைப் பார்க்கவும்"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "திருச்சியில் டிசம்பர் 8ஆம் தேதி வரை ரயில் சேவைகளில் மாற்றம். திருச்சி, மதுரை, சேலம் கோட்டங்களில் பராமரிப்புப் பணிகள் நடப்பதால் ரயில்வே வாரியம் இந்த மாற்றங்களை அறிவித்துள்ளது. டிசம்பர் 5, 6, 7 ஆகிய தேதிகளில் திருச்சி - காரைக்கால் டெமு ரயில் 76820 திருவாரூர் வரை மட்டுமே இயங்கும். காரைக்கால் - திருச்சி டெமு ரயில் 76819 திருவாரூரிலிருந்து மாலை 4.15 மணிக்குப் புறப்படும். டிசம்பர் 5 அன்று தாம்பரம் - விழுப்புரம் மெமு ரயில் 66045 முண்டியம்பாக்கம் வரை மட்டுமே செல்லும். விழுப்புரம் - சென்னை கடற்கரை மெமு ரயில் 66046 முண்டியம்பாக்கத்திலிருந்தும், விழுப்புரம் - மயிலாடுதுறை மெமு ரயில் 66019 சேர்ந்தனூரிலிருந்தும் புறப்படும். பாலக்காடு - திருச்சி எக்ஸ்பிரஸ் 16844 டிசம்பர் 5, 7 ஆகிய தேதிகளில் கொடுமுடி வரை மட்டுமே இயங்கும். குருவாயூர் - சென்னை எக்ஸ்பிரஸ் 16128 டிசம்பர் 7, 8 தேதிகளில் விருதுநகர், காரைக்குடி வழியாகச் செல்லும். சென்னை - குருவாயூர் 16127 மற்றும் புதுச்சேரி - காக்கிநாடா 17656 ரயில்களின் புறப்படும் நேரமும் மாற்றப்பட்டுள்ளது. வைகை, ஹம்சஃபர் உள்ளிட்ட ரயில்களை 15 முதல் 110 நிமிடங்கள் வரை அதிகாரிகள் வழியில் நிறுத்தி வைப்பார்கள். பயணிகள் ரயில் நேரத்தைச் சரிபார்த்துப் பயணத்தைத் திட்டமிடுங்கள். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚆 திருச்சியில் டிசம்பர் 8 வரை ரயில் சேவைகளில் மாற்றம் - முழு விவரம் இதோ!\n\n📰 முழு விவரம்:\nதிருச்சி, மதுரை, சேலம் மற்றும் திருவனந்தபுரம் கோட்டங்களில் பராமரிப்புப் பணிகள் நடைபெறுகின்றன. இதனால் டிசம்பர் 4 முதல் 8 வரை ரயில் சேவைகளில் மாற்றங்கள் செய்யப்பட்டுள்ளன. திருச்சி - காரைக்கால் டெமு ரயில் (76820) டிசம்பர் 5, 6, 7 தேதிகளில் திருவாரூர் வரை மட்டுமே இயங்கும். தாம்பரம் - விழுப்புரம் மெமு ரயில் (66045) டிசம்பர் 5 அன்று முண்டியம்பாக்கம் வரை மட்டுமே செல்லும். விழுப்புரம் - சென்னை கடற்கரை மெமு (66046) முண்டியம்பாக்கத்திலிருந்தும், விழுப்புரம் - மயிலாடுதுறை மெமு (66019) சேர்ந்தனூரிலிருந்தும் புறப்படும். பாலக்காடு - திருச்சி எக்ஸ்பிரஸ் (16844) டிசம்பர் 5, 7 தேதிகளில் கொடுமுடி வரை மட்டுமே இயங்கும்; அங்கிருந்து திருச்சிக்குச் சிறப்பு ரயிலாகச் செல்லும். குருவாயூர் - சென்னை எக்ஸ்பிரஸ் (16128) டிசம்பர் 7, 8 தேதிகளில் விருதுநகர், காரைக்குடி வழியாக இயக்கப்படும்; சில நிலையங்களில் கூடுதல் நிறுத்தங்கள் வழங்கப்பட்டுள்ளன. சென்னை - குருவாயூர் (16127), புதுச்சேரி - காக்கிநாடா (17656) ரயில்களின் புறப்படும் நேரம் மாற்றப்பட்டுள்ளது. வைகை சூப்பர்ஃபாஸ்ட் (12635), ஹம்சஃபர் (20498), ஜோத்பூர் - மன்னார்குடி (22673), காரைக்கால் - தஞ்சாவூர் (56817) ரயில்கள் 15 முதல் 110 நிமிடங்கள் வரை வழியில் நிறுத்தி வைக்கப்படும்.\n\n📍 இடம்: திருச்சி ரயில் நிலையம்\n🗓️ நாள்: டிசம்பர் 4 முதல் 8 வரை\n🕘 நேரம்: ரயில் வாரியாக மாறுபடும்\nℹ️ மக்கள் கவனத்திற்கு: பயணத்திற்கு முன் ரயில் நேரத்தைச் சரிபார்க்கவும்.\n\nதேவைப்படுவோருக்கு Share செய்யுங்கள்.\n\nTrichy railway train changes December 2026 | Trichy news\n📍 Trichy Railway Junction, Trichy | 04 December 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyRailway #TrichyNews #திருச்சி",
+   "prompts": "A wide-angle photo of the busy Trichy Railway Junction in Tamil Nadu during a clear December afternoon. A blue and white express train is stationed at a platform. Passengers with luggage are walking on the platform. The scene includes the iconic station architecture, overhead electrical lines, and a clear blue sky. Realistic cinematic lighting, 8k resolution, no text. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.\n---\nA group of Indian railway maintenance workers in bright orange safety vests working on a section of railway tracks near Trichy. They are using manual tools to adjust the track ballast. In the background, a signal post and green trees are visible under the bright sun. Photo-realistic style, focusing on the technical work, no faces visible, wide shot. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.",
+   "source": "https://tamil.abplive.com/news/tamil-nadu/tiruchirappalli-madurai-salem-thiruvananthapuram-maintenance-work-train-changes-281196/amp",
+   "published": "2026-12-04T16:25:40+05:30",
+   "verification": "DRAFT (gemini/gemini-3-flash-preview) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): 76819 ('திருச்சி கோட்டம் டிசம்பர் 5, 6, 7 ஆகிய தேதிகளில் திருச்சி - ')",
+   "note": "free-model draft gemini/gemini-3-flash-preview, 2 attempt(s), 1 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796403638/trichy360/gpabos5gxbfix4gjfoyk.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796403641/trichy360/ob6puueygid2ktlubi3k.jpg"
+   ]
+  }
+ ]
 }
