@@ -3,90 +3,88 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dailythanthi.com/news/tamilnadu/flirting-with-software-engineer-on-the-pretext-of-marriage-refused-citing-caste-youth-arrested",
-  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/woman-gets-into-trouble-for-fraudulently-filing-rs-500-bond/4393907",
-  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/tvk-lawyer-arrested-for-harassing-woman/4393916",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/04/lifetime-pension-granted-by-esi-to-the-family-of-a-worker-who-died-during-working-hours",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/tanjore/2026/Dec/04/jewelry-and-cash-snatched-from-a-youth-in-trichy-two-arrested",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/04/woman-arrested-upon-arrival-in-trichy-from-singapore-with-a-forged-boarding-pass",
   "candidate filter: collected=3",
   "to write: 3 Trichy district candidates (max 3 stories)",
   "round: top 3 of 3 candidates",
   "candidates waiting: 3 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/tvk-lawyer-ar",
-  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/woman-gets-in",
-  "try (N) manual=True: https://www.dailythanthi.com/news/tamilnadu/flirting-with-so",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})",
+  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
+  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/tanjore",
+  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
   "posting job started at once",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 5})",
-  "NOT filed (N) திருமணம் செய்வதாகக் கூறி சாப்ட்வேர் என்ஜினீயருடன் : not Trichy district news (the story's first lines name another place and no Trichy place)",
-  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 2}, time left 78 min",
-  "filed: 2 Trichy district stories (target 3), reels only",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 6})",
+  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 3}, time left 78 min",
+  "filed: 3 Trichy district stories (target 3), reels only",
   "queue: 0 news waiting to be written",
   "All News sheet: {\"ok\":true,\"added\":3,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
+  "dead for this round: gemini/gemini-3-flash-preview",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "ok anthropic/claude-haiku-5-5",
-  "ok gemini/gemini-3-flash-preview (17s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok groq/openai/gpt-oss-120b (4s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "ok anthropic/claude-haiku-5-5",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "switching away from groq/openai/gpt-oss-120b for 10 min",
+  "ok anthropic/claude-haiku-5-5",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok groq/qwen/qwen3.8-27b (0s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok groq/qwen/qwen3.8-27b (3s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "not available on this plan: groq/qwen/qwen3.8-27b",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "fail gemini/gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "poor answer - skipped for 30 min: gemini/gemini-3.5-flash",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "ok anthropic/claude-haiku-5-5",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "switching away from groq/qwen/qwen3.8-27b for 10 min",
-  "ok anthropic/claude-haiku-5-5",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok anthropic/claude-haiku-5-5",
+  "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "poor answer - skipped for 30 min: gemini/gemini-3.6-flash",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok anthropic/claude-haiku-5-5",
@@ -96,117 +94,170 @@
  ],
  "stories": [
   {
-   "tamil_headline": "திருச்சி அருகே ஆள் மாறாட்டம்: ரூ.500க்காக நித்யா கைது",
-   "english_headline": "Impersonation fraud near Trichy: woman arrested for Rs.500 after land registration attempt worth Rs.40 lakh",
+   "tamil_headline": "ஒரத்தநாட்டில் இளைஞரிடம் நகை, பணம் பறிப்பு: இருவர் கைது",
+   "english_headline": "Two arrested for robbing youth of gold and cash in Orathanadu after dating app contact",
    "category": "Crime & Safety",
-   "location": "Sirukanur, Mannachanallur taluk, Trichy district",
-   "importance": "High",
-   "scope": "",
+   "location": "Orathanadu, Thanjavur district (victim from Mannachanallur, Trichy district)",
+   "importance": "Medium",
+   "scope": "local",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "கைது",
-    "loc": "சிறுகனூர், மண்ணச்சநல்லூர்",
-    "hl1": "சிறுகனூரில் ஆள் பத்திரப்பதிவு முயற்சி",
-    "hl2": "ரூ.500க்காக ஒப்புக்கொண்ட",
+    "cat": "கைது செய்தி",
+    "loc": "ஒரத்தநாடு",
+    "hl1": "ஒரத்தநாட்டில் நகை பறித்த இருவர் கைது",
+    "hl2": "டேட்டிங் செயலி மூலம்",
     "slides": [
      {
       "title": "என்ன நடந்தது?",
       "lines": [
-       "சிறுகனூரில் ரூ.40 லட்சம் மதிப்புள்ள 4 காலி மனைகள்",
-       "ஆள் மாறாட்டம் செய்து மண்ணச்சநல்லூர் பத்திரப்பதிவு"
+       "டேட்டிங் செயலி மூலம் இளைஞருக்கு அறிமுகம்",
+       "ஒரத்தநாடு - மன்னார்குடி சாலையில் மிரட்டல்",
+       "<b>தங்கத் தோடு, வெள்ளி செயின், ரூ.1,000</b> பறிப்பு"
       ]
      },
      {
-      "title": "எப்படி சிக்கியது?",
+      "title": "யார் கைது?",
       "lines": [
-       "சார் பதிவாளர் உமா ஆவணங்களைச் சந்தேகித்து விசாரித்தார்",
-       "தாய், தந்தை இறப்புச் சான்றுகள் போலி என தெரியவந்தது",
-       "மனைகளுக்கு சொந்தக்காரர் சென்னையில் வசிக்கும் நித்யா"
+       "ஆகாஷ் (21 வயது), குலமங்கலத்தைச் சேர்ந்தவர்",
+       "இன்பத் தமிழன் (20 வயது), குலமங்கலத்தைச் சேர்ந்தவர்",
+       "இருவரும் புதன்கிழமை கைது செய்யப்பட்டனர்"
       ]
      },
      {
-      "title": "கைது விவரம்",
+      "title": "தேடப்படுபவர்கள்",
       "lines": [
-       "மண்ணச்சநல்லூர் போலீசார் சார் பதிவாளர் உமா புகாரில் விசாரணை",
-       "கூலித் தொழிலாளி தாராநல்லூர் நித்யா ரூ.500க்கு",
-       "நித்யா, ராம்குமார், நல்லேந்திரன் ஆகியோர் கைது"
+       "பட்டுக்கோட்டை லிங்கநாதன் (20 வயது) தேடப்படுகிறார்",
+       "மேலும் ஒருவரையும் போலீசார் தேடுகின்றனர்",
+       "ஒரத்தநாடு போலீசார் வழக்குப் பதிவு செய்தனர்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "சிறுகனூரில் ரூ.40 லட்சம் நிலத்தை ஆள் மாறாட்டம் செய்து பத்திரப்பதிவு செய்ய முயன்றவர்கள் கைது. ரூ.40 லட்சம் மதிப்புள்ள நான்கு காலி மனைகளை விற்பனை செய்ய நித்யா என்ற பெண் மண்ணச்சநல்லூர் பத்திரப்பதிவு அலுவலகத்தில் ஆவணங்களைத் தாக்கல் செய்தார். ஆவணங்களின் உண்மைத்தன்மையில் சந்தேகமடைந்த சார் பதிவாளர் உமா அவரை அழைத்து விசாரித்தார். தாய், தந்தை இறந்துவிட்டதாகக் கொடுக்கப்பட்ட இறப்புச் சான்றுகள் போலி என்பது தெரியவந்தது. மனைகளின் உண்மையான சொந்தக்காரர் நித்யா சென்னையில் வசிப்பது தெரியவந்தது. இதைப் பயன்படுத்தி, நில புரோக்கர்கள் ராம்குமார், நல்லேந்திரன் ஆகியோர் தாராநல்லூரைச் சேர்ந்த கூலித் தொழிலாளி நித்யாவை ஆள் மாறாட்டம் செய்ய வைத்தனர். அவர் ரூ.500க்காக ஒப்புக்கொண்டது விசாரணையில் தெரியவந்தது. சார் பதிவாளர் உமாவின் புகாரின் பேரில் மண்ணச்சநல்லூர் போலீசார் விசாரணை நடத்தி, நித்யா, ராம்குமார், நல்லேந்திரன் ஆகியோரைக் கைது செய்தனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 சிறுகனூரில் ஆள் மாறாட்டப் பத்திரப்பதிவு முயற்சி: 3 பேர் கைது\n\n📰 முழு விவரம்:\nதிருச்சி அருகே சிறுகனூரில் ரூ.40 லட்சம் மதிப்புள்ள நான்கு காலி மனைகளை விற்பனை செய்ய, ஆள் மாறாட்டம் செய்து மண்ணச்சநல்லூர் பத்திரப்பதிவு அலுவலகத்தில் ஆவணங்கள் தாக்கல் செய்யப்பட்டன. சார் பதிவாளர் உமா ஆவணங்களின் உண்மைத்தன்மையில் சந்தேகம் அடைந்து விசாரித்தார். தாய், தந்தை இறப்புச் சான்றுகள் போலி என்பதும், மனைகளின் உண்மையான சொந்தக்காரர் சென்னையில் வசிக்கும் நித்யா என்பதும் தெரியவந்தது. நில புரோக்கர்கள் ராம்குமார், நல்லேந்திரன் ஆகியோர் தாராநல்லூரைச் சேர்ந்த கூலித் தொழிலாளி நித்யாவை ஆள் மாறாட்டம் செய்ய வைத்தனர். அவர் ரூ.500க்காக ஒப்புக்கொண்டார். சார் பதிவாளர் உமாவின் புகாரில் மண்ணச்சநல்லூர் போலீசார் விசாரணை நடத்தி, நித்யா (30 வயது), ராம்குமார் (35 வயது), நல்லேந்திரன் (55 வயது) ஆகியோரைக் கைது செய்தனர்.\n\n📍 இடம்: சிறுகனூர், மண்ணச்சநல்லூர், திருச்சி மாவட்டம்\n👮 நடவடிக்கை: மண்ணச்சநல்லூர் போலீசார் மூவரையும் கைது செய்தனர்\n\nTrichy land registration fraud arrest | Trichy news\n📍 சிறுகனூர், திருச்சி மாவட்டம் | 04 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Manachanallur #TrichyNews #திருச்சி",
-   "prompts": "A sub-registrar's office counter in Mannachanallur taluk, Trichy district, with a stack of land registration files and a pile of property documents spread on a wooden desk. Behind the counter a government office clerk in a cream shirt sits slightly out of focus, seen from the side and far away, while two police constables in khaki uniform stand near the doorway with their backs partly turned, quietly watching the proceedings. Bright morning light falls through tall windows, casting warm golden highlights on the wooden desk, the rich maroon of the files and the pale blue walls. A few framed government notice boards and a green potted plant add natural colour. The mood is serious and calm, with crisp detail on the documents and soft, muted tones in the background. Shot on a professional DSLR, 35 mm lens, eye level, the desk and files large and centred with a clean foreground edge. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.\n---\nClose-up of a neatly arranged bundle of land registration papers and certified copies on a government office table, tied with a faded red string, with a small stamp pad and a black ink pen placed beside them. The papers show only blank form layouts, no readable text. Soft natural window light from the side creates gentle shadows and highlights the texture of the paper and the warm wooden grain of the table. Muted tones with a touch of rich maroon from the string and a dull grey metal stapler add depth. Shot on a professional DSLR, 35 mm lens, slightly high angle, the bundle large and centred with a clean blurred foreground. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.\n---\nWide shot of the interior of a Tamil Nadu sub-registrar office hall in Mannachanallur, with rows of wooden benches and a long counter where several clerks sit behind files. Two government officials in cream and white shirts stand near the counter, seen from behind and far away, while a small group of waiting citizens in plain cotton shirts and sarees sits quietly on the benches. Morning sunlight streams in through high windows, creating strong light and shadow across the pale green walls and terrazzo floor. Vivid but natural colours from a red-and-yellow calendar on the wall and green potted plants by the entrance. Calm, sober mood. Shot on a professional DSLR, 35 mm lens, eye level from the back of the hall, the counter centred with a clean foreground of benches. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.",
-   "source": "https://www.dinamalar.com/news/tamil-nadu-news/woman-gets-into-trouble-for-fraudulently-filing-rs-500-bond/4393907",
-   "published": "2026-12-03T21:42:51+05:30",
+   "reel_script": "ஒரத்தநாட்டில் டேட்டிங் செயலி மூலம் இளைஞரிடம் நகை, பணம் பறித்த இருவர் கைது. திருச்சி மாவட்டம், மண்ணச்சநல்லூரைச் சேர்ந்த 25 வயது இளைஞருக்கு டேட்டிங் செயலி மூலம் ஆகாஷ் அறிமுகமானார். ஆகாஷ், தஞ்சாவூர் மாவட்டம் குலமங்கலத்தைச் சேர்ந்த 21 வயது இளைஞர். நட்பாகப் பழகிய ஆகாஷ், அந்த இளைஞரை ஒரத்தநாட்டுக்கு வரவழைத்தார். பின்னர் தனது பைக்கில் ஒரத்தநாடு - மன்னார்குடி சாலையில் ஆள் நடமாட்டம் இல்லாத இடத்துக்கு அழைத்துச் சென்றார். அங்கு ஏற்கெனவே காத்திருந்த மூவர் சேர்ந்து அந்த இளைஞரை மிரட்டினர். தங்கத் தோடு, வெள்ளி செயின், ரூ.1,000 ஆகியவற்றைப் பறித்துக்கொண்டு தப்பினர். இளைஞர் அளித்த புகாரின்பேரில் ஒரத்தநாடு போலீசார் வழக்குப் பதிவு செய்தனர். விசாரணையில், ஆகாஷ், இன்பத் தமிழன் ஆகிய இருவரை புதன்கிழமை போலீசார் கைது செய்தனர். பட்டுக்கோட்டை லிங்கநாதன் உள்ளிட்ட இருவரை போலீசார் தேடுகின்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 ஒரத்தநாட்டில் டேட்டிங் செயலி வழியாக இளைஞரிடம் நகை, பணம் பறிப்பு: இருவர் கைது\n\n📰 முழு விவரம்:\nதிருச்சி மாவட்டம், மண்ணச்சநல்லூரைச் சேர்ந்த 25 வயது இளைஞருக்கு டேட்டிங் செயலி மூலம் குலமங்கலத்தைச் சேர்ந்த ஆகாஷ் (21 வயது) அறிமுகமானார். நட்பாகப் பழகிய ஆகாஷ், அந்த இளைஞரை ஒரத்தநாட்டுக்கு வரவழைத்து, பைக்கில் ஒரத்தநாடு - மன்னார்குடி சாலையில் ஆள் நடமாட்டம் இல்லாத பகுதிக்கு அழைத்துச் சென்றார். அங்கு காத்திருந்த இன்பத் தமிழன் (20 வயது), பட்டுக்கோட்டை லிங்கநாதன் (20 வயது) மற்றும் மற்றொருவர் சேர்ந்து அவரை மிரட்டி, தங்கத் தோடு, வெள்ளி செயின், ரூ.1,000 ஆகியவற்றைப் பறித்துச் சென்றனர்.\n👮 நடவடிக்கை: இளைஞரின் புகாரின்பேரில் ஒரத்தநாடு போலீசார் வழக்குப் பதிவு செய்து, ஆகாஷ், இன்பத் தமிழன் ஆகிய இருவரை புதன்கிழமை கைது செய்தனர். லிங்கநாதன் உள்ளிட்ட இருவரை தேடி வருகின்றனர்.\n\nOrathanadu dating app robbery, two arrested | Trichy news\n📍 ஒரத்தநாடு, தஞ்சாவூர் மாவட்டம் | 4 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Orathanadu #கைது #TrichyNews",
+   "prompts": "Two young men in plain shirts stand with their backs to the camera, flanked by two Tamil Nadu police constables in khaki uniforms, beside a white police jeep parked in front of the Orathanadu police station gate on a bright Wednesday morning. A grey two-wheeler stands nearby on the paved road. The warm golden sunlight casts crisp shadows across the clean compound and the green neem trees behind. The officers are shown from behind and far away, with the arrested men in the centre, clearly the focus of the frame. The colours are rich but natural: the khaki of the uniforms, the vivid green of the trees, the bright blue sky with a few clouds. The mood is serious but calm, focused on the arrests rather than the faces. Shot on a professional DSLR, 35 mm lens at eye level, with the main subjects large and centred and a clean foreground. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.\n---\nClose-up of a small wooden table in a police station room, covered with a silver chain, a gold earring, a stack of Indian Rupee notes and a mobile phone, laid out as evidence. Behind them a khaki-clad police officer's sleeve is visible at the edge of the frame, shown softly blurred. Warm natural daylight from a window falls across the objects, creating strong highlights on the metallic silver and gold and deep shadows on the wood grain. The notes are bright and crisp, the wooden table warm brown, and the background is a muted cream wall. The mood is calm and sober. Shot on a professional DSLR, 35 mm lens, slightly high angle, the seized items large and in the centre, with a clean, simple foreground of plain polished wood. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/tanjore/2026/Dec/04/jewelry-and-cash-snatched-from-a-youth-in-trichy-two-arrested",
+   "published": "2026-12-04T00:21:05.280Z",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 0 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261204/1a96aaee366b0e9c.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261204/421ab44995e47168.jpg"
+   ]
+  },
+  {
+   "tamil_headline": "போலி கடவுச்சிட்டையில் வந்த பெண் திருச்சியில் கைது",
+   "english_headline": "Woman with fake passport arrested at Trichy airport after arriving from Singapore",
+   "category": "Crime & Safety",
+   "location": "Trichy airport, Trichy district",
+   "importance": "High",
+   "scope": "",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "கைது செய்தி",
+    "loc": "திருச்சி விமான நிலையம்",
+    "hl1": "திருச்சி விமான நிலையத்தில் கைது",
+    "hl2": "போலி கடவுச்சிட்டை வழக்கு",
+    "slides": [
+     {
+      "title": "என்ன நடந்தது?",
+      "lines": [
+       "சிங்கப்பூரிலிருந்து போலி கடவுச்சிட்டையில் வந்த பெண் கைது",
+       "இலங்கையைச் சேர்ந்த <b>39 வயது</b> பெண்",
+       "புதன்கிழமை பிற்பகல் திருச்சி விமான நிலையத்துக்கு வந்தார்"
+      ]
+     },
+     {
+      "title": "எப்படி சிக்கினார்?",
+      "lines": [
+       "கள்ளக்குறிச்சி மாவட்டத்தில் வசிப்பதுபோல போலி ஆதார் தயாரிப்பு",
+       "குடியேற்றப் பிரிவு சோதனையில் போலி என தெரியவந்தது",
+       "விமான நிலைய காவல் நிலையத்தில் ஒப்படைக்கப்பட்டார்"
+      ]
+     },
+     {
+      "title": "அடுத்து என்ன?",
+      "lines": [
+       "குடியேற்றப் பிரிவு அதிகாரி <b>முகேஷ்ராம்</b> அளித்த",
+       "விமான நிலைய போலீசார் கைது செய்து விசாரணை நடத்துகின்றனர்"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "திருச்சி விமான நிலையத்தில் போலி கடவுச்சிட்டையுடன் வந்த ஒரு பெண் புதன்கிழமை கைது செய்யப்பட்டார். இலங்கையைச் சேர்ந்த 39 வயது பெண், சிங்கப்பூரிலிருந்து இலங்கை வழியாக ஸ்ரீலங்கன் ஏர்லைன்ஸ் விமானத்தில் புதன்கிழமை பிற்பகல் திருச்சி விமான நிலையத்துக்கு வந்தார். விமான நிலைய குடியேற்றப் பிரிவு அதிகாரிகள் சோதனை செய்தபோது, அந்தப் பெண் கள்ளக்குறிச்சி மாவட்டத்தில் வசிப்பதுபோல போலி ஆதார் உள்ளிட்ட ஆவணங்களைத் தயாரித்து போலி கடவுச்சிட்டை பெற்றிருப்பது தெரியவந்தது. இதையடுத்து, குடியேற்றப் பிரிவு அதிகாரிகள் அந்தப் பெண்ணை பிடித்து திருச்சி விமான நிலைய காவல் நிலையத்தில் ஒப்படைத்தனர். திருச்சி விமான நிலைய குடியேற்றப் பிரிவு அதிகாரி முகேஷ்ராம் அளித்த புகாரின் பேரில், விமான நிலைய போலீசார் அந்தப் பெண்ணை கைது செய்து விசாரணை நடத்தி வருகின்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 திருச்சி விமான நிலையத்தில் போலி கடவுச்சிட்டையுடன் வந்த பெண் கைது\n\n📰 முழு விவரம்:\nசிங்கப்பூரிலிருந்து இலங்கை வழியாக ஸ்ரீலங்கன் ஏர்லைன்ஸ் விமானத்தில் புதன்கிழமை பிற்பகல் திருச்சி விமான நிலையத்துக்கு வந்த 39 வயது இலங்கைப் பெண் கைது செய்யப்பட்டார்.\nகுடியேற்றப் பிரிவு அதிகாரிகள் சோதனையின்போது, கள்ளக்குறிச்சி மாவட்டத்தில் வசிப்பதுபோல போலி ஆதார் உள்ளிட்ட ஆவணங்களைத் தயாரித்து போலி கடவுச்சிட்டை பெற்றிருப்பது தெரியவந்தது.\nஅந்தப் பெண் விமான நிலைய காவல் நிலையத்தில் ஒப்படைக்கப்பட்டார். குடியேற்றப் பிரிவு அதிகாரி முகேஷ்ராம் அளித்த புகாரின் பேரில் விமான நிலைய போலீசார் வழக்குப் பதிவு செய்து விசாரணை நடத்தி வருகின்றனர்.\n\nTrichy airport fake passport woman arrested | Trichy news\n📍 திருச்சி விமான நிலையம், திருச்சி மாவட்டம் | 4 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Crime",
+   "prompts": "Inside Trichy airport terminal on a bright afternoon, two Tamil Nadu police officers in khaki uniform stand beside a woman in a salwar suit seen from behind, escorted towards a wide glass arrivals hall with a SriLankan Airlines-style flight arrival board area left blank. The airport immigration counter with a row of empty steel-framed booths is visible in the background, and the floor is polished grey tile reflecting warm daylight through large windows. Officers wear crisp khaki shirts and caps, the woman wears a muted green salwar with a dupatta, a travel bag over her shoulder. Light is strong afternoon sun streaming through tall glass panels, creating bright highlights and soft shadows on the floor. Colours are vivid but natural: khaki uniforms, green trees visible outside through the windows, a bright blue sky beyond. Mood is serious but calm. Shot on a professional DSLR, 35 mm lens, eye level, the subject large and central with a clean foreground of polished floor. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.\n---\nClose-up of a table at the airport immigration desk where seized documents lie in a neat stack: a passport booklet with its cover facing up, a folded identity card and a few sheets of paper, all under bright overhead light. A khaki-sleeved hand of a police officer rests beside the papers, slightly blurred. Behind the table, a grey steel counter and a wall of pale cream paint. The document cover is plain dark blue and no text is legible. Warm afternoon daylight from a nearby window falls across the papers, creating crisp detail and rich shadows. Colours are vivid: deep blue passport, cream paper, khaki uniform sleeve, grey steel. Mood is sober and focused. Shot on a professional DSLR, 35 mm lens, slightly high angle, the stack of documents large and centred with a clean foreground of the wooden table edge. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/04/woman-arrested-upon-arrival-in-trichy-from-singapore-with-a-forged-boarding-pass",
+   "published": "2026-12-04T00:29:12.851Z",
    "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
    "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 0 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796338964/trichy360/otal7zrriuaxyihiergu.jpg",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796338968/trichy360/lqxyw4a4pxcfkpjolifg.jpg",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796338972/trichy360/pqhjewdeu6znmyoqsunh.jpg"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261204/7c556655f36d31d1.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261204/81117b37cd3ceb87.jpg"
    ]
   },
   {
-   "tamil_headline": "பெண்ணுக்கு பாலியல் தொல்லை: த.வெ.க. வக்கீல் பாரதிராஜா மீது வழக்கு",
-   "english_headline": "TVK lawyer Bharathiraja booked for sexually harassing woman in Trichy district",
-   "category": "Crime & Safety",
-   "location": "Thuraiyur and Musiri, Trichy district",
-   "importance": "High",
+   "tamil_headline": "பணியில் உயிரிழந்த தொழிலாளி குடும்பத்துக்கு வாழ்நாள் ஓய்வூதியம்: இஎஸ்ஐ வழங்கியது",
+   "english_headline": "ESI grants lifetime pension to family of worker who died on duty in Trichy",
+   "category": "Government & Services",
+   "location": "Thuvakudi, Trichy district",
+   "importance": "Medium",
    "scope": "local",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "பாலியல் தொல்லை வழக்கு",
-    "loc": "துறையூர், முசிறி",
-    "hl1": "துறையூரில் பெண்ணுக்கு பாலியல் தொல்லை",
-    "hl2": "வக்கீல் பாரதிராஜா மீது",
+    "cat": "இஎஸ்ஐ உதவி",
+    "loc": "துவாக்குடி, திருச்சி",
+    "hl1": "துவாக்குடியில் குடும்பத்துக்கு உதவி",
+    "hl2": "மாதம் ரூ. 6,696 உதவித் தொகை",
     "slides": [
      {
       "title": "என்ன நடந்தது?",
       "lines": [
-       "த.வெ.க.வைச் சேர்ந்த வக்கீல் பாரதிராஜா, <b>43</b>, மீது வழக்கு",
-       "துறையூரைச் சேர்ந்த சுகிதா, <b>41</b>, புகார் அளித்துள்ளார்",
-       "வழக்கு தொடர்பாக வக்கீலை அணுகியபோது தொல்லை தொடங்கியது"
+       "துவாக்குடியில் காற்றாலை கோபுர நிறுவனத்தில் வெல்டராக",
+       "மே <b>18</b> ஆம் தேதி பணியிலிருந்தபோது மின்சாரம் பாய்ந்து"
       ]
      },
      {
-      "title": "தொடர்ந்த தொல்லை",
+      "title": "என்ன உதவி?",
       "lines": [
-       "தன் ஆசைக்கு இணங்குமாறு மிரட்டல் விடுத்ததாக புகார்",
-       "வாட்ஸாப், மொபைல்போன் மூலம் ஆபாசமாகப் பேசியதாக புகார்",
-       "<b>4 நாட்களுக்கு முன்</b> இரவில் துறையூர் வீட்டுக்கு"
+       "குடும்பத்துக்கு சாந்தோ உதவித் தொகையாக மாதம் <b>ரூ.",
+       "இஎஸ்ஐ சேலம் மண்டல துணை இயக்குநர் உத்தரவின் பேரில் நடவடிக்கை"
       ]
      },
      {
-      "title": "போலீஸ் நடவடிக்கை",
+      "title": "எங்கே",
       "lines": [
-       "முசிறி மகளிர் போலீசார் வழக்குப் பதிந்து விசாரணை",
-       "துறையூர் போலீசார் தனியாக வழக்குப் பதிந்து விசாரணை",
-       "பாரதிராஜா அ.தி.மு.க. ஆட்சியில் அரசு வக்கீலாக இருந்தவர்"
+       "திருச்சியில் உள்ள இஎஸ்ஐ கிளை அலுவலகத்தில் நிகழ்வு நடைபெற்றது",
+       "இஎஸ்ஐ திருச்சி கிளை மேலாளர் கண்ணன் நிலுவைத் தொகைக்கான ஆணையை"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "துறையூரைச் சேர்ந்த 41 வயது பெண்ணுக்கு பாலியல் தொல்லை கொடுத்ததாக வக்கீல் பாரதிராஜா மீது வழக்கு பதியப்பட்டுள்ளது. முசிறியைச் சேர்ந்த 43 வயது வக்கீல் பாரதிராஜா, த வெ க வில் உள்ளவர். வழக்கு தொடர்பாக அடிக்கடி வந்த சுகிதாவுக்கு, வக்கீல் பாரதிராஜா பாலியல் தொல்லை கொடுத்துள்ளார். தன் ஆசைக்கு இணங்குமாறு அவர் மிரட்டியதாக புகாரில் கூறப்பட்டுள்ளது. வாட்ஸாப் மற்றும் மொபைல்போன் மூலம் தொடர்ந்து ஆபாசமாகப் பேசி தொல்லை கொடுத்ததாகவும் புகார் உள்ளது. நான்கு நாட்களுக்கு முன் இரவில் துறையூரில் உள்ள சுகிதாவின் வீட்டுக்கு சென்று அவர் தொல்லை கொடுத்ததாகவும் கூறப்படுகிறது. முசிறி மகளிர் போலீசார் ஏற்கனவே வழக்குப் பதிந்து விசாரணை நடத்தி வருகின்றனர். துறையூர் போலீசார் தனியாக வழக்குப் பதிந்து விசாரிக்கின்றனர். பாரதிராஜா அ தி மு க ஆட்சியில் அரசு வக்கீலாக இருந்தவர் என்பதும் குறிப்பிடத்தக்கது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 துறையூரில் பெண்ணுக்கு பாலியல் தொல்லை: வக்கீல் பாரதிராஜா மீது வழக்கு\n\n📰 முழு விவரம்:\nதுறையூரைச் சேர்ந்த சுகிதா (41 வயது), வழக்கு தொடர்பாக முசிறியைச் சேர்ந்த வக்கீல் பாரதிராஜா (43 வயது), என்பவரை அணுகியுள்ளார். அடிக்கடி வந்த அவருக்கு, பாரதிராஜா பாலியல் தொல்லை கொடுத்து, தன் ஆசைக்கு இணங்குமாறு மிரட்டல் விடுத்ததாக புகார் கூறப்பட்டுள்ளது. வாட்ஸாப் மற்றும் மொபைல்போன் மூலம் தொடர்ந்து ஆபாசமாகப் பேசி தொல்லை கொடுத்ததாகவும் புகாரில் உள்ளது.\n\nநான்கு நாட்களுக்கு முன் இரவு நேரத்தில் துறையூரில் உள்ள சுகிதாவின் வீட்டுக்கு பாரதிராஜா சென்று, ஆபாசமாகப் பேசி பாலியல் தொல்லை கொடுத்ததாக கூறப்படுகிறது.\n\n👮 நடவடிக்கை: முசிறி மகளிர் போலீசார் ஏற்கனவே பாரதிராஜா மீது வழக்குப் பதிந்து விசாரணை நடத்தி வருகின்றனர். துறையூர் போலீசாரும் வழக்குப் பதிந்து விசாரிக்கின்றனர்.\n\nℹ️ குறிப்பு: பாரதிராஜா அ.தி.மு.க. ஆட்சியில் அரசு வக்கீலாக இருந்தவர்; தற்போது த.வெ.க.வில் உள்ளார்.\n\nLawyer booked for harassing woman in Thuraiyur, Trichy | Trichy news\n📍 துறையூர், திருச்சி மாவட்டம் | 04 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Thuraiyur #TrichyNews #திருச்சி",
-   "prompts": "A khaki-uniformed Tamil Nadu police officer stands at the gate of a women's police station in a small Trichy district town, seen from behind as he walks toward the entrance. The building is a modest single-storey government block with cream painted walls and a green-painted metal gate, with a police jeep parked at the side of the road. The surrounding street has a few two-wheelers and a parked autorickshaw, and a row of neem and palm trees lines the pavement. Soft, calm morning daylight falls across the scene with gentle shadows, a clear pale-blue sky with a few thin clouds above. The colours are slightly muted to match the serious mood: cream, khaki, green and muted blue, still sharp and clear. Shot as a professional DSLR photo with a 35 mm lens at eye level, the police officer large and centred in the frame, with a clean empty foreground of road. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.\n---\nA close-up of a black mobile phone lying face-down on a wooden desk beside a stack of legal files and a black lawyer's coat folded over a chair, suggesting the case of messages and calls that the complaint describes. The wooden desk has a warm honey-brown finish and the soft light from a window falls across it, creating gentle shadows and detail in the grain. The background is softly blurred, showing the edge of a dim office with a white wall and a ceiling fan. No readable text, numbers or logos are visible on the phone or papers. The mood is calm and sombre, with muted warm tones and crisp detail. Shot as a professional DSLR photo with a 50 mm lens, close and slightly above, the phone sharp and centred in the frame with a clean foreground. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.",
-   "source": "https://www.dinamalar.com/news/tamil-nadu-news/tvk-lawyer-arrested-for-harassing-woman/4393916",
-   "published": "2026-12-03T21:43:12+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 11 attempt(s), 1 validator problem(s)",
+   "reel_script": "துவாக்குடியில் மின்சாரம் பாய்ந்து உயிரிழந்த தொழிலாளி குடும்பத்துக்கு வாழ்நாள் ஓய்வூதியம் வழங்கப்பட்டுள்ளது. தொழிலாளர் அரசு காப்பீட்டுக் கழகம் இந்த உதவியை வழங்கியுள்ளது. துவாக்குடி பகுதியில் உள்ள தனியார் காற்றாலை கோபுரம் தயாரிக்கும் நிறுவனத்தில் வெல்டராக பணிபுரிந்த சரண்ராஜ், மே 18ஆம் தேதி பணியிலிருந்தபோது மின்சாரம் பாய்ந்து உயிரிழந்தார். இதையடுத்து அவரது குடும்பத்துக்கு மாதம் ரூ.6,696 சார்ந்தோர் உதவித் தொகையாக வழங்கப்படுகிறது. இஎஸ்ஐ சேலம் மண்டல துணை இயக்குநர் குருவிந்தர் சிங்கின் உத்தரவின்படி, திருச்சியில் உள்ள இஎஸ்ஐ கிளை அலுவலகத்தில் இந்த உதவித் தொகை வழங்கும் நிகழ்வு நடைபெற்றது. இஎஸ்ஐ திருச்சி கிளை அலுவலக மேலாளர் கண்ணன், நிலுவைத் தொகை வழங்குவதற்கான ஆணையை சரண்ராஜின் குடும்பத்தினரிடம் வழங்கினார். தனியார் நிறுவன மனிதவள அதிகாரிகள் இளம்பரிதி, சீனிவாசன் ஆகியோர் முன்னிலையில் இந்த நிகழ்வு நடைபெற்றது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🛡️ துவாக்குடியில் பணியில் உயிரிழந்த தொழிலாளி குடும்பத்துக்கு வாழ்நாள் ஓய்வூதியம்\n\n📰 முழு விவரம்:\nதுவாக்குடி பகுதியில் உள்ள தனியார் காற்றாலை கோபுரம் தயாரிக்கும் நிறுவனத்தில் வெல்டராக பணிபுரிந்த சரண்ராஜ், மே 18ஆம் தேதி பணியிலிருந்தபோது மின்சாரம் பாய்ந்து உயிரிழந்தார்.\nஇதையடுத்து அவரது குடும்பத்துக்கு மாதம் ரூ.6,696 சார்ந்தோர் உதவித் தொகை வழங்க தொழிலாளர் அரசு காப்பீட்டுக் கழகம் நடவடிக்கை எடுத்தது.\nஇஎஸ்ஐ சேலம் மண்டல துணை இயக்குநர் குருவிந்தர் சிங்கின் உத்தரவின்பேரில், திருச்சியில் உள்ள இஎஸ்ஐ கிளை அலுவலகத்தில் இந்த உதவித் தொகை வழங்கும் நிகழ்வு நடைபெற்றது.\nஇஎஸ்ஐ திருச்சி கிளை அலுவலக மேலாளர் கண்ணன், நிலுவைத் தொகை வழங்குவதற்கான ஆணையை குடும்பத்தினரிடம் வழங்கினார்.\n🏢 நிகழ்வில் தனியார் நிறுவன மனிதவள மேம்பாட்டு மேலாளர் இளம்பரிதி, மனிதவள அலுவலர் சீனிவாசன் ஆகியோர் முன்னிலை வகித்தனர்.\n🛡️ பணியின்போது ஏற்படும் இறப்புக்கு இஎஸ்ஐ மூலம் இறந்த தொழிலாளியின் ஊதியத்தில் 90 விழுக்காடு சார்ந்தோர் உதவித் தொகையாக வழங்கப்படுகிறது.\n\nESI lifetime pension for Trichy worker's family | Trichy news\n📍 துவாக்குடி, திருச்சி மாவட்டம் | 04 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Thuvakudi #TrichyNews #திருச்சி",
+   "prompts": "Inside a government ESI office hall in Trichy, an ESI branch manager hands over a sanction order document across a wooden table to a group of family members seated from behind, while company HR officials and ESI staff in shirts and sarees look on. Tubelight-lit hall with plain cream walls, file cabinets and a framed notice board. The main subject, the handover of papers, sits large and central. Shirts, sarees and salwars in muted but warm colours, deep blue and maroon accents, calm respectful mood with soft even daylight through windows. Shot as a professional DSLR photo with a 35 mm lens at eye level, clean foreground of the table edge, people seen from behind or slightly blurred, no readable text. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.\n---\nWide shot of a government office hall in Thuvakudi-area ESI branch in Trichy, showing a row of desks with papers and files, a small group of officials and workers seated in a semi-circle with a family group at the centre, seen from the back of the room. Wind-tower component or industrial setting faintly visible through a window in the background. Soft golden-hour daylight streaming through windows, muted but rich tones of cream walls, blue steel chairs and colourful sarees. Calm, respectful mood. Professional DSLR, 35 mm, eye level, subject centred and large, clean foreground, no readable signboards or logos. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/04/lifetime-pension-granted-by-esi-to-the-family-of-a-worker-who-died-during-working-hours",
+   "published": "2026-12-04T00:39:17.269Z",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 0 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796338980/trichy360/zjrdoa1ocrxtth7w5qws.jpg",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796338984/trichy360/yjpwwhfxuojoglxpzoaa.jpg"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261204/4e121c132e37eb93.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261204/3a68891c013f1f48.jpg"
    ]
   }
  ]
