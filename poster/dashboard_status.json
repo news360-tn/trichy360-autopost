@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-05T23:01:10+00:00",
+ "updated": "2026-12-05T23:04:34+00:00",
  "day": "2026-12-06",
- "ready": 2,
+ "ready": 4,
  "pages": {
   "trichy": {
    "label": "திருச்சி 360",
@@ -12,7 +12,7 @@
    },
    "facebook": {
     "posted": 0,
-    "waiting": 11,
+    "waiting": 9,
     "share": [],
     "paused": "Facebook limited this page - paused until 2026-12-05T23:12 UTC"
    },
@@ -32,10 +32,15 @@
     "keys": true
    },
    "written_today": {
-    "written": 1,
+    "written": 4,
     "posted": 0,
-    "waiting": 1,
-    "not_posting": []
+    "waiting": 3,
+    "not_posting": [
+     {
+      "id": "RN-332",
+      "why": "held: location is only the district - the town from the article is missing"
+     }
+    ]
    }
   }
  }
