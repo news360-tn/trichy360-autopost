@@ -87,6 +87,23 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-05 | `6505cd9` | Power cut news is never dropped by age; e-mail alert when a power cut is not posted 1 hour after filing |
+| 2026-12-05 | `277bced` | stories shared / Instagram pause |
+| 2026-12-05 | `49543f9` | stories shared / Instagram pause |
+| 2026-12-05 | `c786d43` | stories shared / Instagram pause |
+| 2026-12-05 | `9753df8` | stories shared / Instagram pause |
+| 2026-12-05 | `5ac20e3` | stories shared / Instagram pause |
+| 2026-12-05 | `4b66ba1` | stories shared / Instagram pause |
+| 2026-12-05 | `9256cab` | stories shared / Instagram pause |
+| 2026-12-05 | `ecb41a7` | stories shared / Instagram pause |
+| 2026-12-05 | `84fc153` | stories shared / Instagram pause |
+| 2026-12-05 | `f779414` | stories shared / Instagram pause |
+| 2026-12-05 | `8e4db15` | stories shared / Instagram pause |
+| 2026-12-05 | `c6b773a` | stories shared / Instagram pause |
+| 2026-12-05 | `f5619a0` | collect switch: start |
+| 2026-12-05 | `ec810f4` | stories shared / Instagram pause |
+| 2026-12-05 | `5fe4be0` | stories shared / Instagram pause |
+| 2026-12-05 | `fe3f910` | stories shared / Instagram pause |
 | 2026-12-05 | `8c2beca` | stories shared / Instagram pause |
 | 2026-12-05 | `782e6d7` | Old news is never posted: filed more than 24 h ago is expired on Instagram, Facebook and YouTube |
 | 2026-12-05 | `22f8bcb` | stories shared / Instagram pause |
@@ -100,21 +117,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-05 | `3376875` | stories shared / Instagram pause |
 | 2026-12-05 | `5ca5f74` | stories shared / Instagram pause |
 | 2026-12-05 | `357b0ae` | stories shared / Instagram pause |
-| 2026-12-05 | `ac769a0` | powercut: notices written |
-| 2026-12-05 | `a67e5ec` | stories shared / Instagram pause |
-| 2026-12-05 | `eac121e` | stories shared / Instagram pause |
-| 2026-12-05 | `68da378` | stories shared / Instagram pause |
-| 2026-12-05 | `7651d78` | pick: written and posted |
-| 2026-12-05 | `1ec1606` | pick: picked news saved |
-| 2026-12-05 | `f5a0463` | pick: picked news saved |
-| 2026-12-05 | `27b7e54` | pick: list sent |
-| 2026-12-05 | `16367b9` | stories shared / Instagram pause |
-| 2026-12-05 | `d0550c3` | stories shared / Instagram pause |
-| 2026-12-05 | `44fe535` | Remove the B and C reel designs; every page uses design A |
-| 2026-12-05 | `9fa7db5` | stories shared / Instagram pause |
-| 2026-12-05 | `67805ae` | stories shared / Instagram pause |
-| 2026-12-05 | `2ac5560` | stories shared / Instagram pause |
-| 2026-12-05 | `bf37b20` | stories shared / Instagram pause |
-| 2026-12-05 | `35e2f02` | stories shared / Instagram pause |
-| 2026-12-05 | `609e1b4` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
