@@ -26,8 +26,6 @@ import clock360      # owner 20 Nov: the 360 clock branding layer over every new
 import live360      # owner 28 Nov: design A + improvements - pictures take turns, BREAKING tag, place card (never fails the reel)
 import reader360      # owner 28 Nov: the NEWS360-TN news reader in a round window, mouth moving with the voice (never fails the reel)
 import design360      # owner 20 Nov: the design team's reel look (off; poster/config.json reel_look: handoff switches it on)
-import news360v2      # owner 3 Dec: design B of the 3-design rotation (new red/gold/white template)
-import brand360      # owner 3 Dec: design C of the 3-design rotation (existing design + new background corners, ring logo, footer)
 from digits import to_digits
 
 def E(s):
@@ -107,7 +105,7 @@ body{font-family:'NST','CT',sans-serif;color:#fff;position:relative}
 #end .pl{font:800 44px 'NST','CT';color:var(--yellow)}
 """
 
-# three looks for the same layout and timing (REEL_STYLE=A|B|C, or config "reel_style"); A = the original v4 look
+# one look for the same layout and timing (REEL_STYLE, or config "reel_style"); A = the original v4 look
 STYLES = {
     "A": "",
     # B - TV broadcast: red headline band, yellow tags, dark cards, captions on a black bar
@@ -984,29 +982,6 @@ def head_icon(name):
         return ""
 
 
-LOOKS = ("A", "B", "C")      # A = existing design, B = new template (news360v2), C = existing + new brand pieces (brand360)
-
-
-def pick_look(spec):
-    """owner 3 Dec: one design per news, the next news the next design (A -> B -> C -> A ...). The story number decides
-    (RN-293 -> 293 % 3), so stories posted in parallel still differ and a re-made reel keeps its design.
-    poster/config.json "design_rotation": false switches it off (always A); env REEL_LOOK_FORCE=A|B|C forces one."""
-    force = (os.environ.get("REEL_LOOK_FORCE") or "").strip().upper()
-    if force in LOOKS:
-        return force
-    if os.environ.get("PROMO_JSON"):      # a sponsored reel keeps the existing design: the approved ad box sits where B / C put their text and footer
-        return "A"
-    try:
-        cfg = json.loads((Path(__file__).resolve().parent.parent / "poster" / "config.json").read_text(encoding="utf-8"))
-    except Exception:
-        cfg = {}
-    if cfg.get("design_rotation", True) is False:
-        return "A"
-    m = re.search(r"(\d+)", str(spec.get("story") or spec.get("story_id") or ""))
-    n = int(m.group(1)) if m else sum(map(ord, str(spec.get("mini") or spec.get("hook") or "")))
-    return LOOKS[n % 3]
-
-
 SAD_WORDS = ("உயிரிழ", "பலி", "இறப்பு", "இறந்த", "மரண", "சடலம்", "கொலை", "தற்கொலை", "விபத்து", "மூழ்கி", "துயர", "இரங்கல்", "சோகம்", "கருகி", "மாயம்")
 BRIGHT_WORDS = ("திருவிழா", "விழா", "திறப்பு", "திறந்து", "தொடக்க", "வெற்றி", "சாதனை", "பரிசு", "விருது", "பதக்கம்", "கொண்டாட்ட",
                 "பொங்கல்", "தீபாவளி", "மகிழ்ச்சி", "கும்பாபிஷேக", "தேரோட்ட", "பட்டமளிப்பு")
@@ -1361,21 +1336,8 @@ def main(spec_path, out_mp4, page_key="trichy"):
                                       {"a": starts[-1], "b": ends[-1], "text": outro.get("say", "")})
         except Exception as e:
             print("new design not made, the earlier design is used:", str(e)[:200])
-    look = pick_look(spec)
-    page_html = None
-    if look == "B" and not new_page:      # the new template is a full page of its own (no clock / BREAKING / reader layers on it)
-        try:
-            page_html = news360v2.page(spec, shots, sents, caps, hook_end, end_t, total, R.PAGE, card_for=card_for)
-        except Exception as e:
-            print("design B not made, the existing design is used:", str(e)[:200]); look = "A"
-    if page_html is None:
-        page_html = reader360.add(live360.add(clock360.add(new_page or build_html(spec, shots, sents, caps, hook_end, end_t, total, R.PAGE)), spec), spec, work)
-        if look == "C":
-            try:
-                page_html = brand360.add(page_html, "@" + str(R.PAGE.get("handle", "")).lstrip("@"))
-            except Exception as e:
-                print("design C pieces not added, the existing design is used:", str(e)[:200]); look = "A"
-    print("reel design:", look)
+    page_html = reader360.add(live360.add(clock360.add(new_page or build_html(spec, shots, sents, caps, hook_end, end_t, total, R.PAGE)), spec), spec, work)
+    print("reel design: A")
     page.write_text(page_html)
     if os.environ.get("PROMO_JSON"):      # owner 20 Nov: the approved sponsor ad (poster/promo.py chose it; never stops the reel)
         try:
