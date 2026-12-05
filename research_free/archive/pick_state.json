@@ -73,7 +73,8 @@
    ],
    "listed_at": "2026-12-05T02:28:41.996189+05:30",
    "writer_retries": 1,
-   "picked_at": "2026-12-05T06:30:04.607456+05:30"
+   "picked_at": "2026-12-05T06:30:04.607456+05:30",
+   "refused": "not filed: all free models failed: no usable answer from the models"
   },
   "C038da64": {
    "id": "C038da64",
@@ -87,7 +88,8 @@
    "power_cut": false,
    "listed_at": "2026-12-05T02:28:41.996189+05:30",
    "writer_retries": 1,
-   "picked_at": "2026-12-05T06:30:04.607459+05:30"
+   "picked_at": "2026-12-05T06:30:04.607459+05:30",
+   "refused": "not filed: all free models failed: no usable answer from the models"
   },
   "C4224859": {
    "id": "C4224859",
@@ -101,7 +103,8 @@
    "power_cut": false,
    "listed_at": "2026-12-05T02:28:41.996189+05:30",
    "writer_retries": 1,
-   "picked_at": "2026-12-05T06:30:04.607461+05:30"
+   "picked_at": "2026-12-05T06:30:04.607461+05:30",
+   "refused": "not filed: all free models failed: no usable answer from the models"
   }
  },
  "rounds": {
@@ -794,7 +797,12 @@
     "C038da64",
     "C2fdd905",
     "C4224859"
-   ]
+   ],
+   "refused": {
+    "C4224859": "not filed: all free models failed: no usable answer from the models",
+    "C038da64": "not filed: all free models failed: no usable answer from the models",
+    "C2fdd905": "not filed: all free models failed: no usable answer from the models"
+   }
   }
  },
  "retry": {},
