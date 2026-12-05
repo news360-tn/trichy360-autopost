@@ -245,7 +245,9 @@ def next_waiting(page):
             since = dt.datetime.fromisoformat(d.get("waiting_since") or d.get("updated"))
         except Exception:
             continue
-        old = too_old(d.get("filed")) or since < _now() - dt.timedelta(hours=MAX_WAIT_HOURS)
+        import expired      # owner 5 Dec: power cut news (incl. cancellation / postponement) is never dropped for age
+        keep = expired.power_cut(d.get("caption"))
+        old = not keep and (too_old(d.get("filed")) or since < _now() - dt.timedelta(hours=MAX_WAIT_HOURS))
         if int(d.get("tries", 0)) >= MAX_TRIES or old:
             tried_out = int(d.get("tries", 0)) >= MAX_TRIES
             why = (f"Facebook failed {MAX_TRIES} times - not tried again" if int(d.get("tries", 0)) >= MAX_TRIES
@@ -534,6 +536,9 @@ def share(page, sid, kind, media, caption, page_tag, dry=False, tags=None, story
         if prev.get("status") == "posted":
             log(f"already on Facebook ({page} {sid} {kind}) - not posted again:", prev.get("link"))
             return prev.get("link", "")
+        import expired      # owner 5 Dec: a power cut (or its cancellation / postponement) is never expired by age
+        if expired.power_cut(caption):
+            filed = None
         filed_s = filed.isoformat(timespec="seconds") if hasattr(filed, "isoformat") else str(filed or "")
         if filed_s:
             prev = dict(prev, filed=filed_s)

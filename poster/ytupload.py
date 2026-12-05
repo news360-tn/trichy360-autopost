@@ -323,6 +323,8 @@ def catchup(post, now=None):
             news = [m for m in todays if not youtube.SKIP.search(m.get("caption") or "")]
             import expired      # owner 5 Dec: news older than 24 h is never uploaded - marked expired
             def _fresh(x):
+                if expired.power_cut(x.get("caption")):      # owner 5 Dec: power cut news is never dropped for age
+                    return True
                 return (now - youtube.when(x["timestamp"])).total_seconds() <= 24 * 3600
             for x in [x for x in news + late if not _fresh(x)]:
                 expired.mark("youtube", page, x.get("id"), "Instagram post older than 24 h - not uploaded")
