@@ -61,7 +61,8 @@
    "power_cut": false,
    "late_listed": true,
    "listed_at": "2026-12-05T18:31:22.414833+05:30",
-   "picked_at": "2026-12-05T18:33:45.334342+05:30"
+   "picked_at": "2026-12-05T18:33:45.334342+05:30",
+   "posted": true
   },
   "C30036d3": {
    "id": "C30036d3",
@@ -74,7 +75,8 @@
    "score": 5.6899999999999995,
    "power_cut": false,
    "listed_at": "2026-12-05T18:31:22.414833+05:30",
-   "picked_at": "2026-12-05T18:33:45.334344+05:30"
+   "picked_at": "2026-12-05T18:33:45.334344+05:30",
+   "posted": true
   },
   "Cb716904": {
    "id": "Cb716904",
@@ -87,7 +89,8 @@
    "score": 3.0,
    "power_cut": false,
    "listed_at": "2026-12-05T18:31:22.414833+05:30",
-   "picked_at": "2026-12-05T18:33:45.334347+05:30"
+   "picked_at": "2026-12-05T18:33:45.334347+05:30",
+   "refused": "not filed: not Trichy district news (the story's first lines name another place and no Trichy place)"
   }
  },
  "rounds": {
@@ -708,7 +711,10 @@
     "C30036d3",
     "C3960dd1",
     "Cb716904"
-   ]
+   ],
+   "refused": {
+    "Cb716904": "not filed: not Trichy district news (the story's first lines name another place and no Trichy place)"
+   }
   }
  },
  "retry": {},
