@@ -51,7 +51,8 @@
    "category": "குற்றம்",
    "score": 11.71,
    "power_cut": false,
-   "listed_at": "2026-12-06T02:18:16.476352+05:30"
+   "listed_at": "2026-12-06T02:18:16.476352+05:30",
+   "picked_at": "2026-12-06T02:20:57.582245+05:30"
   },
   "C79557c8": {
    "id": "C79557c8",
@@ -593,8 +594,16 @@
    ],
    "sent": false,
    "deadline": "2026-12-06T03:18:16.476352+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 1 of 3 by insights",
+    "ids": [
+     "C7b2767f"
+    ],
+    "at": "2026-12-06T02:20:57.582232+05:30"
+   },
+   "written": [
+    "C7b2767f"
+   ]
   }
  },
  "retry": {},
