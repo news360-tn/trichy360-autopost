@@ -517,8 +517,31 @@ def published_before_today(row, now=None):
     return d < (now or datetime.now(IST)).astimezone(IST).date() - timedelta(days=1)
 
 
+def stale_24h(row):
+    """owner 5 Dec: a news filed more than 24 hours ago is never posted - on any page, to Instagram or Facebook.
+    An upcoming power cut (its cut day is still ahead) is not old news. Unknown filing time: not old."""
+    f = filed_at(row)
+    if not f or (datetime.now(IST) - f).total_seconds() <= 24 * 3600:
+        return False
+    try:
+        import freshness
+        nd = freshness.news_date(row.get("published"), row.get("source"), f)
+        if nd and freshness.power_cut_ahead(f"{row.get('headline_ta') or ''} {row.get('headline_en') or ''}", nd.isoformat()):
+            return False
+    except Exception:
+        pass
+    return True
+
+
 def ready(row):
     if (row.get("review") or "").strip().lower() == "hold":
+        return False
+    if stale_24h(row):      # owner 5 Dec: old news is never posted (any page, Instagram or Facebook) - it is marked skipped
+        if row.get("story_id") not in _SKIPPED:
+            _SKIPPED.add(row.get("story_id"))
+            log("SKIP", row.get("story_id"), "filed more than 24 h ago - not posted to any page or platform")
+            import expired
+            expired.mark("instagram", "+".join(pages_of(row)), row.get("story_id"), "filed more than 24 h ago - not posted")
         return False
     if not row.get("images") or not row.get("slides_spec"):
         return False
@@ -3205,7 +3228,8 @@ def share_facebook(sid, kind, media, caption, dry=False, row=None, ig_media=""):
         src = str((row or {}).get("source") or "").strip()
         com = source_comment(row) if row and CONFIG.get("first_comment", False) else ""      # owner 20 Nov: the Instagram first comment
         return facebook.share(PAGE, sid, kind, media, caption, TAG, dry=dry, rank=fb_rank(row) if row else None,
-                              source_link=src if src.startswith("http") else "", comment=com, ig_media=ig_media)
+                              source_link=src if src.startswith("http") else "", comment=com, ig_media=ig_media,
+                              filed=filed_at(row) if row else None)
     except Exception as e:
         log("Facebook step skipped:", str(e)[:150])
         return ""
