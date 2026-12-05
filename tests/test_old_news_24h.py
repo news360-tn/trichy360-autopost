@@ -54,6 +54,16 @@ class OldNews24h(unittest.TestCase):
             f = tmp / "expired" / "instagram-karur-RN-7.json"
             self.assertEqual(json.loads(f.read_text(encoding="utf-8"))["status"], "expired")
 
+    def test_power_cut_and_cancellation_are_never_dropped_by_age(self):
+        import expired
+        self.assertTrue(expired.power_cut("நாளை மின்தடை: காலை 9 முதல் மதியம் 3 மணி வரை"))
+        self.assertTrue(expired.power_cut("மின்தடை ரத்து செய்யப்பட்டது"))
+        self.assertTrue(expired.power_cut("power cut postponed to Monday"))
+        self.assertFalse(expired.power_cut("உள்ளாட்சி தேர்தல் பணி தொடக்கம்"))
+        old = filed_text(30)
+        self.assertFalse(post.stale_24h({"researched": old, "headline_ta": "நாளை மின்தடை", "headline_en": ""}))
+        self.assertTrue(post.stale_24h({"researched": old, "headline_ta": "உள்ளாட்சி தேர்தல் பணி", "headline_en": ""}))
+
 
 if __name__ == "__main__":
     unittest.main()

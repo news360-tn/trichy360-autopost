@@ -523,6 +523,9 @@ def stale_24h(row):
     f = filed_at(row)
     if not f or (datetime.now(IST) - f).total_seconds() <= 24 * 3600:
         return False
+    import expired      # owner 5 Dec: power cut / cancellation / postponement news is never dropped for age
+    if expired.power_cut(f"{row.get('headline_ta') or ''} {row.get('headline_en') or ''}") or is_power_cut(row):
+        return False
     try:
         import freshness
         nd = freshness.news_date(row.get("published"), row.get("source"), f)
@@ -3345,6 +3348,82 @@ def plain_background(work, n, row=None):
     return [newsbg.make(row, work / "plain_bg.jpg")] * n
 
 
+def powercut_alert(rows, now=None):
+    """owner 5 Dec: a power cut is the 1st priority. A power-cut news filed 1 hour or more ago that is still NOT posted to
+    Instagram (and within the last 24 hours) is e-mailed to the owner once, with the full posting details (caption, video link,
+    picture link, source) so it can be posted by hand. Never raises."""
+    try:
+        import facebook
+        import promo
+    except Exception:
+        return
+    now = now or datetime.now(IST)
+    pk_dir = Path(__file__).resolve().parent / "prebuilt"
+    due = []
+    for row in rows or []:
+        try:
+            if not is_power_cut(row):
+                continue
+            f = filed_at(row)
+            if not f or not (3600 <= (now - f).total_seconds() <= 24 * 3600):
+                continue
+            sid = row.get("story_id")
+            if not sid or any(page_done(row, p) for p in pages_of(row)):
+                continue
+            mark = facebook.STATE / f"_powercut_alert_{sid}.json"
+            if mark.exists():
+                continue
+            try:
+                why = skip_reason(row) or news_hold(row) or "waiting its turn (not yet picked)"
+            except Exception as e:
+                why = f"could not read the reason: {str(e)[:80]}"
+            caption, video, image = "", "", ""
+            for c in sorted(pk_dir.glob(f"{sid}_*.json")) + sorted(pk_dir.glob(f"{sid}.json")):
+                try:
+                    d = json.loads(c.read_text(encoding="utf-8"))
+                except Exception:
+                    continue
+                caption = caption or str(d.get("caption") or "")
+                v = str(d.get("reel") or "")
+                video = video or (re.search(r"https?://\S+", v).group(0) if re.search(r"https?://\S+", v) else "")
+            video = video or str(row.get("reel_link") or "")
+            m_img = re.search(r"https?://\S+", str(row.get("images") or ""))
+            image = m_img.group(0) if m_img else ""
+            head = str(row.get("headline_ta") or row.get("headline_en") or "")[:160]
+            due.append((sid, head, f, why, mark, {"caption": caption, "video": video, "image": image,
+                                                   "source": str(row.get("source") or ""), "published": str(row.get("published") or "")}))
+        except Exception:
+            continue
+    if not due:
+        return
+    parts = []
+    for i, (sid, head, f, why, _m, det) in enumerate(due, 1):
+        parts.append(
+            f"{i}. {sid} - filed {f:%d %b %H:%M} IST\n"
+            f"HEADLINE: {head}\n"
+            f"WHY NOT POSTED: {why}\n"
+            f"SOURCE: {det['source'] or '-'}  (published: {det['published'] or '-'})\n"
+            f"VIDEO (download): {det['video'] or 'not made yet - the run will build it; check again later'}\n"
+            f"PICTURE: {det['image'] or '-'}\n"
+            f"CAPTION (post text, copy as is):\n{det['caption'] or '-'}\n")
+    text = ("POWER CUT news filed 1 hour or more ago is still NOT posted on Instagram. Power cut is the first priority.\n\n"
+            "To post by hand: download the VIDEO link, open Instagram, post the reel, paste the CAPTION, add the source comment.\n\n"
+            + "\n".join(parts) + "\nThese are e-mailed once per story.")
+    import html as _h
+    try:
+        promo.hub_post("digest", {"subject": f"[POWERCUT ALERT] {len(due)} power cut news not posted after 1 hour", "text": text,
+                                  "html": "<pre style='white-space:pre-wrap;font-family:Arial,sans-serif;font-size:14px'>" + _h.escape(text) + "</pre>"})
+    except Exception as e:
+        log("power cut alert e-mail not sent:", str(e)[:200])
+        return
+    for sid, head, f, why, mark, det in due:
+        try:
+            mark.write_text(json.dumps({"story": sid, "alerted": now.isoformat(timespec="seconds"), "why": why}, ensure_ascii=False), encoding="utf-8")
+        except Exception:
+            pass
+    log(f"POWER CUT alert e-mailed: {len(due)} news not posted after 1 hour")
+
+
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "run"
     if missing_setup() or not live_allowed():
@@ -3369,6 +3448,7 @@ def main():
         facebook_catchup()      # owner 21 Nov: every news that is on Instagram also goes to Facebook
         if CONFIG.get("owner_emails", True):      # owner 27 Nov: no manual work - config.json owner_emails false = no Facebook-share e-mail
             facebook_share_email()      # owner 22 Nov: still not on Facebook after 3 h - the Instagram link to the owner
+        powercut_alert(rows)      # owner 5 Dec: power cut first - a power cut not posted 1 hour after filing is e-mailed
         try:      # owner 21 Nov: the day's best news reels also go to the page's YouTube channel (only with its YT_* keys)
             import ytupload
             ytupload.catchup(sys.modules[__name__])
