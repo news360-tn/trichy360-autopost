@@ -87,6 +87,11 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-05 | `a176c4e` | Improve image prompts with city look and named places |
+| 2026-12-05 | `7bcb959` | stories shared / Instagram pause |
+| 2026-12-05 | `80d3691` | stories shared / Instagram pause |
+| 2026-12-05 | `ca5a70b` | stories shared / Instagram pause |
+| 2026-12-05 | `5e2a0d5` | stories shared / Instagram pause |
 | 2026-12-05 | `ba4a2c7` | Sheet status Expired for news older than 24 h (Apps Script expire action) |
 | 2026-12-05 | `1edf0f8` | stories shared / Instagram pause |
 | 2026-12-05 | `5940a90` | stories shared / Instagram pause |
@@ -112,9 +117,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-05 | `22f8bcb` | stories shared / Instagram pause |
 | 2026-12-05 | `64285e0` | stories shared / Instagram pause |
 | 2026-12-05 | `9e588bc` | stories shared / Instagram pause |
-| 2026-12-05 | `ef1b286` | stories shared / Instagram pause |
-| 2026-12-05 | `87d8118` | stories shared / Instagram pause |
-| 2026-12-05 | `88d89fd` | powercut: notices written |
-| 2026-12-05 | `b3b186b` | stories shared / Instagram pause |
-| 2026-12-05 | `dbcb716` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
