@@ -73,7 +73,8 @@
    "category": "பொது",
    "score": 10.0,
    "power_cut": false,
-   "listed_at": "2026-12-06T00:27:02.987688+05:30"
+   "listed_at": "2026-12-06T00:27:02.987688+05:30",
+   "picked_at": "2026-12-06T00:29:17.337978+05:30"
   },
   "Cb37a011": {
    "id": "Cb37a011",
@@ -635,8 +636,16 @@
    ],
    "sent": false,
    "deadline": "2026-12-06T01:27:02.987688+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 1 of 2 by insights",
+    "ids": [
+     "C340058b"
+    ],
+    "at": "2026-12-06T00:29:17.337963+05:30"
+   },
+   "written": [
+    "C340058b"
+   ]
   }
  },
  "retry": {},
