@@ -73,7 +73,8 @@
    "category": "குற்றம்",
    "score": 11.68,
    "power_cut": false,
-   "listed_at": "2026-12-05T17:03:42.249496+05:30"
+   "listed_at": "2026-12-05T17:03:42.249496+05:30",
+   "picked_at": "2026-12-05T17:05:29.083175+05:30"
   }
  },
  "rounds": {
@@ -689,8 +690,16 @@
    ],
    "sent": false,
    "deadline": "2026-12-05T18:03:42.249496+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 3 of 1 by insights",
+    "ids": [
+     "Ceba51cf"
+    ],
+    "at": "2026-12-05T17:05:29.083166+05:30"
+   },
+   "written": [
+    "Ceba51cf"
+   ]
   }
  },
  "retry": {},
