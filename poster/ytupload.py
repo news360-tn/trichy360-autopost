@@ -321,6 +321,13 @@ def catchup(post, now=None):
                     and not youtube.SKIP.search(m.get("caption") or "") and not LATE_SKIP.search(m.get("caption") or "")]
             daily = [m for m in todays if youtube.SKIP.search(m.get("caption") or "")]      # owner 25 Nov: rasipalan / gold rate on YouTube too, first
             news = [m for m in todays if not youtube.SKIP.search(m.get("caption") or "")]
+            import expired      # owner 5 Dec: news older than 24 h is never uploaded - marked expired
+            def _fresh(x):
+                return (now - youtube.when(x["timestamp"])).total_seconds() <= 24 * 3600
+            for x in [x for x in news + late if not _fresh(x)]:
+                expired.mark("youtube", page, x.get("id"), "Instagram post older than 24 h - not uploaded")
+            news = [x for x in news if _fresh(x)]
+            late = [x for x in late if _fresh(x)]
             best = daily[:1] or ([] if daily_only else (youtube.pick(news, 1) or youtube.pick(late, 1)))
             if not best:
                 log(f"{page}: no new news reel to upload")

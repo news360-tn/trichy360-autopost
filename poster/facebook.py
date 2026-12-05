@@ -201,8 +201,24 @@ def gate(page, rank, always=False):
     return ""
 
 
-MAX_WAIT_HOURS = 48      # owner 3 Dec: a waiting news older than this is given up - the queue never posts news from days ago
+MAX_WAIT_HOURS = 24      # owner 3 Dec: a waiting news older than this is given up - the queue never posts news from days ago
 WAIT_HOURS = 24      # owner 21 Nov: a news waits for Facebook at most 24 hours (older news is not worth posting)
+
+FRESH_HOURS = 24      # owner 5 Dec: a news filed more than 24 hours ago is never posted - on any page, to Instagram or Facebook
+
+
+def too_old(filed):
+    """True when the news was filed more than FRESH_HOURS ago. filed: datetime, ISO text, or empty (unknown -> not old)."""
+    if not filed:
+        return False
+    if isinstance(filed, str):
+        try:
+            filed = dt.datetime.fromisoformat(filed)
+        except ValueError:
+            return False
+    if filed.tzinfo is None:
+        filed = filed.replace(tzinfo=dt.timezone.utc)
+    return (_now() - filed).total_seconds() > FRESH_HOURS * 3600
 
 
 def wait_reason(why):
@@ -229,10 +245,12 @@ def next_waiting(page):
             since = dt.datetime.fromisoformat(d.get("waiting_since") or d.get("updated"))
         except Exception:
             continue
-        if int(d.get("tries", 0)) >= MAX_TRIES or since < _now() - dt.timedelta(hours=MAX_WAIT_HOURS):
+        old = too_old(d.get("filed")) or since < _now() - dt.timedelta(hours=MAX_WAIT_HOURS)
+        if int(d.get("tries", 0)) >= MAX_TRIES or old:
+            tried_out = int(d.get("tries", 0)) >= MAX_TRIES
             why = (f"Facebook failed {MAX_TRIES} times - not tried again" if int(d.get("tries", 0)) >= MAX_TRIES
-                   else f"waited more than {MAX_WAIT_HOURS} h for Facebook - too old to post")
-            d.update(status="skipped", why=why)
+                   else f"filed more than {FRESH_HOURS} h ago - too old to post")
+            d.update(status="skipped" if tried_out else "expired", why=why)
             f.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
             continue
         key = (priority(d.get("rank")), -since.timestamp())
@@ -471,7 +489,7 @@ def _attempt(page, sid, kind, media, caption, prev, story=True, link="", comment
             _save(page, sid, kind, {"status": "waiting" if prev.get("ig_media") else "skipped",
                                     "why": "Facebook limited the page - posted when it allows again: " + str(e)[:200],
                                     "media": media, "caption": caption, "link": link, "comment": comment, "ig_media": prev.get("ig_media", ""),
-                                    "with_story": story, "waiting_since": prev.get("waiting_since") or _now().isoformat(timespec="seconds"),
+                                    "with_story": story, "filed": prev.get("filed", ""), "waiting_since": prev.get("waiting_since") or _now().isoformat(timespec="seconds"),
                                     "rank": prev.get("rank") or {}})
             return ""
         _save(page, sid, kind, {"status": "failed", "tries": tries, "error": str(e)[:400], "media": media, "caption": caption, "link": src, "comment": comment,
@@ -502,7 +520,7 @@ def _attempt(page, sid, kind, media, caption, prev, story=True, link="", comment
 
 
 def share(page, sid, kind, media, caption, page_tag, dry=False, tags=None, story=True, rank=None, always=False, source_link="", comment="",
-          ig_media=""):
+          ig_media="", filed=None):
     """kind 'reel' (media = [video url]) or 'photos' (media = image urls). Called right after the Instagram post is published.
     Never raises. Returns the Facebook link or ''."""
     try:
@@ -516,6 +534,14 @@ def share(page, sid, kind, media, caption, page_tag, dry=False, tags=None, story
         if prev.get("status") == "posted":
             log(f"already on Facebook ({page} {sid} {kind}) - not posted again:", prev.get("link"))
             return prev.get("link", "")
+        filed_s = filed.isoformat(timespec="seconds") if hasattr(filed, "isoformat") else str(filed or "")
+        if filed_s:
+            prev = dict(prev, filed=filed_s)
+        if too_old(filed_s):      # owner 5 Dec: old news is not posted to Facebook either
+            if not dry:
+                _save(page, sid, kind, {"status": "expired", "why": f"filed more than {FRESH_HOURS} h ago - not posted", "media": media, "filed": filed_s})
+            log(f"Facebook: {sid} is older than {FRESH_HOURS} h - not posted")
+            return ""
         news = str(sid).startswith("RN-")      # owner 25 Nov: news gets the short text + Tamil tag; rasipalan / gold stay as they are
         cap = fb_caption(caption, page_tag, tags, short=news, tamil_tag=TAMIL_TAG.get(page, "") if news else "")
         src = source_link if source_link and source_link not in cap else ""      # owner 11 Nov: the article, so readers can check the news
@@ -525,14 +551,14 @@ def share(page, sid, kind, media, caption, page_tag, dry=False, tags=None, story
         if why and not dry and kind == "reel" and ig_media and wait_reason(why):
             # owner 21 Nov: every news goes to Facebook too - it waits and post.py's facebook_catchup() posts it when the gap allows
             _save(page, sid, kind, {"status": "waiting", "why": why, "ig_media": ig_media, "caption": cap, "link": src, "comment": comment,
-                                    "with_story": story, "waiting_since": _now().isoformat(timespec="seconds"), "rank": rank})
+                                    "with_story": story, "filed": filed_s, "waiting_since": _now().isoformat(timespec="seconds"), "rank": rank})
             log(f"Facebook: {sid} waits ({why}) - posted when the gap allows")
             return ""
         if not why and not dry and not always and kind == "reel" and ig_media and not (rank or {}).get("urgent"):
             w = next_waiting(page)      # owner 22 Nov: a more important news is waiting - it goes first, this one waits its turn
             if w and w.get("story") != sid and priority(w.get("rank")) >= priority(rank):      # owner 3 Dec: same priority -> the older waiting news goes first
                 _save(page, sid, kind, {"status": "waiting", "why": f"a more important news ({w.get('story')}) goes to Facebook first",
-                                        "ig_media": ig_media, "caption": cap, "link": src, "comment": comment, "with_story": story,
+                                        "ig_media": ig_media, "caption": cap, "link": src, "comment": comment, "with_story": story, "filed": filed_s,
                                         "waiting_since": _now().isoformat(timespec="seconds"), "rank": rank})
                 log(f"Facebook: {sid} waits - the more important {w.get('story')} goes first")
                 return ""
@@ -547,7 +573,7 @@ def share(page, sid, kind, media, caption, page_tag, dry=False, tags=None, story
         if kind == "reel" and posted_last_day(page, "reel") >= REEL_CAP:
             if ig_media:      # owner 24 Nov (Coimbatore: 9 news silently skipped): it waits - posted when the 24 h limit allows, else e-mailed
                 _save(page, sid, kind, {"status": "waiting", "why": f"Facebook 24-hour reel limit {REEL_CAP} reached", "ig_media": ig_media,
-                                        "caption": cap, "link": src, "comment": comment, "with_story": story,
+                                        "caption": cap, "link": src, "comment": comment, "with_story": story, "filed": filed_s,
                                         "waiting_since": _now().isoformat(timespec="seconds"), "rank": rank})
                 log(f"Facebook 24-hour reel limit {REEL_CAP} reached for {page} - {sid} waits (posted later, or e-mailed to the owner)")
                 return ""
