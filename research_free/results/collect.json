@@ -3,114 +3,204 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://tamil.indianexpress.com/tamilnadu/trichy-woman-murder-case-accused-arrested-after-150-days-12869155",
-  "candidate filter: collected=1",
-  "to write: 1 Trichy district candidates (max 1 stories)",
-  "round: top 1 of 1 candidates",
-  "candidates waiting: 1 Trichy; time left 79 min",
-  "try (N) manual=True: https://tamil.indianexpress.com/tamilnadu/trichy-woman-murde",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 6})",
+  "manual link added: https://tamil.abplive.com/news/trichy/crackdown-on-banned-plastics-in-trichy-fines-imposed-on-shops-tnn-281264",
+  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/mp-durai-vaiko-accused-of-beating-mp-kanimozhi-to-death/4395399",
+  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/delivering-3000-songs-for-the-benefit-of-the-people/4395398",
+  "candidate filter: collected=3",
+  "to write: 3 Trichy district candidates (max 3 stories)",
+  "round: top 3 of 3 candidates",
+  "candidates waiting: 3 Trichy; time left 79 min",
+  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/delivering-30",
+  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/mp-durai-vaik",
+  "try (N) manual=True: https://tamil.abplive.com/news/trichy/crackdown-on-banned-pl",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})",
   "posting job started at once",
-  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 73 min",
-  "filed: 1 Trichy district stories (target 1), reels only",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 7})",
+  "NOT filed (N) ‘மக்கள் பிறவிப்பயன் அடைய 3,000 பாடல்கள் வழங்கல்’: not Trichy district news (the story's first lines name another place and no Trichy place)",
+  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 2}, time left 77 min",
+  "filed: 2 Trichy district stories (target 3), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":1,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":3,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3.6-flash (16s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "poor answer - skipped for 30 min: gemini/gemini-3.6-flash",
-  "ok gemini/gemini-3.5-flash (24s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
+  "ok gemini/gemini-3.6-flash (18s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
   "ok gemini/gemini-3.5-flash (19s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail gemini/gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "poor answer - skipped for 30 min: gemini/gemini-3.5-flash",
+  "ok gemini/gemini-3.6-flash (20s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok gemini/gemini-3-flash-preview (14s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok gemini/gemini-3-flash-preview (20s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "ok gemini/gemini-3-flash-preview (11s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok gemini/gemini-3-flash-preview (17s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok gemini/gemini-3-flash-preview (29s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok gemini/gemini-3-flash-preview (11s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
   "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
+  "ok gemini/gemini-3-flash-preview (11s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "ok groq/openai/gpt-oss-120b (6s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "switching away from groq/openai/gpt-oss-120b for 10 min",
-  "ok groq/qwen/qwen3.8-27b (2s)",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok groq/qwen/qwen3.8-27b (4s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok groq/qwen/qwen3.8-27b (1s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "ok groq/openai/gpt-oss-120b (5s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok groq/qwen/qwen3.8-27b (2s)",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "switching away from groq/qwen/qwen3.8-27b for 10 min"
  ],
  "stories": [
   {
-   "tamil_headline": "லால்குடி அருகே இளம்பெண் கொலை: 150 நாட்களுக்குப் பின் இளைஞர் கைது",
-   "english_headline": "Lalgudi murder case: Youth arrested 150 days after woman's death and father's suicide",
-   "category": "Crime & Safety",
-   "location": "Sirukalappur near Lalgudi, Trichy district",
-   "importance": "High",
-   "scope": "local",
+   "tamil_headline": "திருச்சியில் பிளாஸ்டிக் வேட்டை: கடைகளுக்கு அபராதம்",
+   "english_headline": "Plastic ban enforcement in Trichy: 3 kg seized and fines imposed in Thillai Nagar",
+   "category": "Government & Services",
+   "location": "Thillai Nagar, Trichy city",
+   "importance": "Medium",
+   "scope": "district",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "கொலை வழக்கு",
-    "loc": "சிறுகளப்பூர், லால்குடி",
-    "hl1": "லால்குடியில் இளம்பெண் கொலை: இளைஞர் கைது",
-    "hl2": "150 நாட்களுக்குப் பின்",
+    "cat": "பிளாஸ்டிக் தடை",
+    "loc": "தில்லை நகர், திருச்சி",
+    "hl1": "தில்லை நகரில் பிளாஸ்டிக் வேட்டை",
+    "hl2": "3 கிலோ பறிமுதல், அபராதம்",
     "slides": [
      {
-      "title": "என்ன நடந்தது?",
+      "title": "அதிரடி சோதனை",
       "lines": [
-       "சிறுகளப்பூரைச் சேர்ந்த <b>32 வயது</b> பெண் கொலை",
-       "கடந்த ஜூன் 30-ம் தேதி நடந்த கொடூரம்",
-       "கை, கால்கள் கட்டப்பட்ட நிலையில் சடலம் மீட்பு"
+       "திருச்சி <b>தில்லை நகரில்</b> திடீர் சோதனை",
+       "<b>3 கிலோ</b> தடை செய்யப்பட்ட பிளாஸ்டிக் பறிமுதல்",
+       "கடைகளுக்கு <b>4,000 ரூபாய்</b> அபராதம்"
       ]
      },
      {
-      "title": "தந்தை தற்கொலை",
+      "title": "5 மண்டலங்கள்",
       "lines": [
-       "குற்றவாளிகள் பிடிபடாததால் தந்தை மன உளைச்சல்",
-       "ஆகஸ்ட் 31-ம் தேதி தந்தை தற்கொலை",
-       "<b>1,000</b>-க்கும் மேற்பட்ட மக்கள் சாலை மறியல்"
+       "மாநகராட்சியின் <b>5 மண்டலங்களிலும்</b> ஆய்வு",
+       "உணவகங்கள், தேநீர் கடைகளில் கண்காணிப்பு",
+       "விதிமீறினால் கடும் நடவடிக்கை என எச்சரிக்கை"
       ]
      },
      {
-      "title": "கைது நடவடிக்கை",
+      "title": "ஆக்கிரமிப்பு",
       "lines": [
-       "150 நாட்களுக்குப் பின் அதே ஊர் இளைஞர் கைது",
-       "மதுபோதையில் அத்துமீற முயன்று கொலை",
-       "தனிப்படை போலீசார் தீவிர விசாரணை"
+       "சாலை ஆக்கிரமிப்புகளும் அகற்றப்பட்டன",
+       "ஆணையர் <b>என். பொன்மணி</b> தலைமையில் அதிரடி",
+       "பிளாஸ்டிக் தவிர்த்து துணிப்பைகளை பயன்படுத்துங்கள்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "லால்குடி அருகே இளம்பெண் கொலை வழக்கில் 150 நாட்களுக்குப் பின் இளைஞர் கைது. திருச்சி மாவட்டம் லால்குடி அருகேயுள்ள சிறுகளப்பூரைச் சேர்ந்த 32 வயது பெண் கடந்த ஜூன் 30-ம் தேதி இரவு 8.30 மணியளவில் மாயமானார். மறுநாள் மதியம் அப்பகுதியில் உள்ள பெரிய ஏரி மணல் திட்டில் கை, கால்கள் கட்டப்பட்ட நிலையில் அவர் சடலமாக மீட்கப்பட்டார். இந்தக் கொலை தொடர்பாகத் தனிப்படை போலீசார் கடந்த 150 நாட்களாகத் தீவிர விசாரணை நடத்தி வந்தனர். குற்றவாளிகள் உடனடியாகப் பிடிபடாததால் மன உளைச்சலில் இருந்த அந்தப் பெண்ணின் தந்தை கடந்த ஆகஸ்ட் 31-ம் தேதி தற்கொலை செய்து கொண்டார். குற்றவாளிகளைக் கைது செய்யக் கோரி அய்யாக்கண்ணு தலைமையில் 1,000-க்கும் மேற்பட்ட மக்கள் திருச்சி - சென்னை தேசிய நெடுஞ்சாலையில் மறியலில் ஈடுபட்டனர். தற்போது அதே ஊரைச் சேர்ந்த இளைஞரை போலீசார் கைது செய்துள்ளனர். சம்பவத்தன்று மதுபோதையில் இருந்த அவர், அந்தப் பெண்ணிடம் அத்துமீற முயன்றபோது அவர் தடுத்ததால் கொலை செய்ததாக ஒப்புக்கொண்டுள்ளார். இந்தச் சம்பவத்தில் வேறு யாருக்கும் தொடர்பு உள்ளதா என போலீசார் தொடர்ந்து விசாரணை நடத்தி வருகின்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 லால்குடியில் இளம்பெண் கொலை: 150 நாட்களுக்குப் பின் இளைஞர் கைது\n\n📰 முழு விவரம்:\nதிருச்சி மாவட்டம் லால்குடி அருகே சிறுகளப்பூரைச் சேர்ந்த 32 வயது பெண் கடந்த ஜூன் 30-ம் தேதி இரவு 8.30 மணியளவில் மாயமானார். மறுநாள் மதியம் அப்பகுதியில் உள்ள பெரிய ஏரி மணல் திட்டில் கை, கால்கள் கட்டப்பட்ட நிலையில் காயங்களுடன் அவர் சடலமாக மீட்கப்பட்டார். குற்றவாளிகள் பிடிபடாததால் ஏற்பட்ட மன உளைச்சலில் அந்தப் பெண்ணின் தந்தை கடந்த ஆகஸ்ட் 31-ம் தேதி தற்கொலை செய்து கொண்டார். \n\nஇதையடுத்து அய்யாக்கண்ணு தலைமையில் 1,000-க்கும் மேற்பட்ட மக்கள் சாலை மறியலில் ஈடுபட்டனர். இந்நிலையில் 150 நாட்களுக்குப் பிறகு அதே ஊரைச் சேர்ந்த இளைஞரை போலீசார் கைது செய்துள்ளனர். மதுபோதையில் அத்துமீற முயன்றபோது அந்தப் பெண் எதிர்த்ததால் கொலை செய்ததாக அவர் வாக்குமூலம் அளித்துள்ளார்.\n\n📍 இடம்: சிறுகளப்பூர், லால்குடி\n🗓️ சம்பவம்: ஜூன் 30, 2024\n👮 நடவடிக்கை: இளைஞர் கைது, விசாரணை தீவிரம்\n\nLalgudi woman murder case arrest after 150 days | Trichy news\n📍 Lalgudi, Trichy | 05 December 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Lalgudi #CrimeNews #திருச்சி",
-   "prompts": "A young man in a simple shirt and trousers stands with his hands cuffed behind his back, flanked by two Tamil Nadu police officers in khaki uniforms. The police officers stand slightly behind him, one holding a notebook, creating a sense of authority and finality. The background shows the rural outskirts of Sirukalappur near Lalgudi, with dry grass and a few scattered trees under a bright sky. The focus is on the arrest, the culmination of a 150-day investigation. The lighting is harsh midday sun, casting sharp shadows on the dusty ground. The colors are natural but vivid: the khaki of the police, the earthy tones of the rural landscape, and the suspect’s plain clothing. The camera is at eye level, capturing the subject from the front but keeping his face slightly blurred to respect privacy, while the police badges and uniforms are crisp. The mood is serious and somber, reflecting the gravity of the crime and the long wait for justice. The frame is centered on the trio, with a clean, uncluttered foreground of dry soil. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.\n---\nA close-up shot of a pair of handcuffs clamped around the wrists of the suspect, who is standing still. The metal of the handcuffs gleams under the bright sunlight, contrasting with the rough texture of the suspect’s shirt sleeve. In the soft-focus background, the blurred figures of police officers in khaki can be seen, along with the dry, cracked earth of the rural area near the pond where the victim was found. The image emphasizes the legal consequence and the end of the suspect’s freedom. The lighting is high-contrast, highlighting the details of the handcuffs and the fabric of the clothing. The colors are muted earth tones with the metallic silver of the handcuffs as the focal point. The camera is close, using a shallow depth of field to isolate the handcuffs from the background. The mood is tense and definitive, symbolizing the capture of the perpetrator after a long investigation. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.\n---\nA wide shot of the Trichy-Chennai National Highway near Sirukalappur, showing a large crowd of villagers gathered on the road. The crowd, consisting of men in shirts and veshti and women in colorful sarees, is seen from behind, holding placards and banners (unreadable) to demand justice. The road stretches into the distance, with a few vehicles stopped or moving slowly in the background. The scene captures the public outcry and the scale of the community’s involvement in the case. The lighting is bright daylight, with the sun casting long shadows from the people and trees lining the road. The colors are vibrant, with the reds, yellows, and blues of the sarees and shirts standing out against the grey asphalt and green trees. The camera is positioned at a distance, providing a panoramic view of the protest. The mood is one of collective grief and determination, reflecting the impact of the tragedy on the local community. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.",
-   "source": "https://tamil.indianexpress.com/tamilnadu/trichy-woman-murder-case-accused-arrested-after-150-days-12869155",
-   "published": "2026-12-05T16:52:50+05:30",
-   "verification": "DRAFT (gemini/gemini-3-flash-preview) - NOT CLEAN, held from posting - problems: numbers not found in the article: 1000, 2024",
-   "note": "free-model draft gemini/gemini-3-flash-preview, 4 attempt(s), 1 validator problem(s)",
+   "reel_script": "திருச்சியில் பிளாஸ்டிக் பயன்படுத்திய கடைகளுக்கு அபராதம் விதிக்கப்பட்டது. திருச்சி மாநகராட்சி அதிகாரிகள் தில்லை நகர் பகுதியில் இன்று அதிரடி சோதனை நடத்தினர். இந்தச் சோதனையில் சுமார் 3 கிலோ தடை செய்யப்பட்ட பிளாஸ்டிக் பொருட்கள் பறிமுதல் செய்யப்பட்டன. விதிமீறலில் ஈடுபட்ட கடைகளுக்கு மொத்தம் 4,000 ரூபாய் அபராதம் விதிக்கப்பட்டது. மாநகராட்சியின் 5 மண்டலங்களிலும் இந்த கண்காணிப்புப் பணிகள் தீவிரமாக நடைபெற்று வருகின்றன. வணிக நிறுவனங்கள், உணவகங்கள் மற்றும் தேநீர் கடைகளில் அதிகாரிகள் திடீர் ஆய்வு மேற்கொள்கின்றனர். பிளாஸ்டிக் கழிவுகள் வடிகால்களில் அடைப்பை ஏற்படுத்தி மழைநீர் தேங்கக் காரணமாகின்றன. இதற்கிடையில் தில்லை நகர் பிரதான சாலையில் இருந்த ஆக்கிரமிப்புகளும் அகற்றப்பட்டன. போக்குவரத்திற்கு இடையூறாக இருந்த பொருட்களை அகற்ற அதிகாரிகள் நடவடிக்கை எடுத்தனர். மாநகராட்சி ஆணையர் என் பொன்மணி தலைமையில் இந்த ஆய்வுகள் வரும் வாரங்களிலும் தொடரும். வியாபாரிகள் மற்றும் பொதுமக்கள் பிளாஸ்டிக் பயன்பாட்டைத் தவிர்க்குமாறு அதிகாரிகள் கேட்டுக்கொண்டுள்ளனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚫 திருச்சியில் பிளாஸ்டிக் வேட்டை: தில்லை நகர் கடைகளுக்கு அபராதம்\n\n📰 முழு விவரம்:\nதிருச்சி மாநகராட்சி பகுதிகளில் தடை செய்யப்பட்ட பிளாஸ்டிக் பயன்பாட்டைத் தடுக்க அதிகாரிகள் தீவிர நடவடிக்கை எடுத்து வருகின்றனர். இதன் ஒரு பகுதியாக தில்லை நகர் பகுதியில் இன்று திடீர் சோதனை நடத்தப்பட்டது. \n📍 இடம்: தில்லை நகர் பிரதான சாலை மற்றும் வணிகப் பகுதிகள்.\n📦 பறிமுதல்: சுமார் 3 கிலோ தடை செய்யப்பட்ட பிளாஸ்டிக் பைகள் மற்றும் பொருட்கள் பறிமுதல் செய்யப்பட்டன.\n💰 அபராதம்: விதிமீறலில் ஈடுபட்ட கடைகளுக்கு மொத்தம் 4,000 ரூபாய் அபராதம் விதிக்கப்பட்டது.\n🚧 ஆக்கிரமிப்பு அகற்றம்: சோதனையின் போது போக்குவரத்திற்கு இடையூறாக இருந்த சாலை ஆக்கிரமிப்புகளும் அகற்றப்பட்டன.\n👤 மாநகராட்சி ஆணையர் என். பொன்மணி தலைமையில் இந்த ஆய்வுகள் வரும் வாரங்களிலும் 5 மண்டலங்களிலும் தொடரும் என தெரிவிக்கப்பட்டுள்ளது. மழைக்காலங்களில் பிளாஸ்டிக் கழிவுகள் வடிகால்களில் அடைப்பை ஏற்படுத்துவதால், பொதுமக்கள் துணிப்பைகளை பயன்படுத்த அறிவுறுத்தப்பட்டுள்ளது.\n\nTrichy plastic ban raid in Thillai Nagar | Trichy news\n📍 Thillai Nagar, Trichy | 05 December 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #ThillaiNagar #TrichyNews #திருச்சி",
+   "prompts": "Trichy Corporation officials in formal shirts and khaki trousers are inspecting a roadside tea stall in Thillai Nagar, seen from behind as they pull out bundles of thin, colorful plastic bags from behind a counter. The stall is part of a busy commercial row with painted walls and green trees overhead. A few shop workers stand at a distance. The scene is bathed in bright morning sun, creating strong light and shadow on the pavement. The mood is serious and official, with vivid colors from the shop displays and the officials' attire. Professional DSLR, 35mm, eye level, main subject centered. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.\n---\nA detailed close-up shot of the seized items: a heap of approximately 3 kg of thin, crinkled single-use plastic bags in various colors like pink, blue, and yellow, along with transparent plastic cups, piled on a grey stone sidewalk in Thillai Nagar. Beside the pile, an official's hand is visible holding a yellow fine receipt book. The focus is sharp on the texture of the banned plastics, while the background shows the blurred legs of officials and the wheels of a parked two-wheeler. The lighting is crisp daylight, highlighting the vibrant but problematic plastic waste. High dynamic range, 35mm, slightly high angle. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.\n---\nA wide shot of Thillai Nagar main road showing the enforcement drive in progress. In the center, a group of corporation officials are moving between a row of shops and restaurants, while a white government jeep is parked nearby on the roadside. The street is busy with parked two-wheelers and a yellow autorickshaw passing in the background. The architecture shows typical Trichy commercial buildings with colorful facades. The sky is a clear deep blue with a few clouds. The mood is active and orderly, capturing the scale of the civic action. Professional DSLR, 35mm, high angle from across the street. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.",
+   "source": "https://tamil.abplive.com/news/trichy/crackdown-on-banned-plastics-in-trichy-fines-imposed-on-shops-tnn-281264",
+   "published": "2026-12-05T16:43:24+05:30",
+   "verification": "DRAFT (gemini/gemini-3-flash-preview) - fact-check: no problems found",
+   "note": "free-model draft gemini/gemini-3-flash-preview, 2 attempt(s), 0 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261205/b9fa2db5e2236dc0.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261205/86b6fb271a7c915c.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261205/56fc000f32b8ba9f.jpg"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261205/550f74480145aee0.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261205/e35bd48e9412bcba.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261205/a5ad05222143c835.jpg"
+   ]
+  },
+  {
+   "tamil_headline": "திருவெறும்பூர் சோழமாதேவியில் ரூ.4 கோடியில் புதிய பாலம்: திருச்சி எம்.பி. துரை வைகோ ஆய்வு",
+   "english_headline": "Trichy MP Durai Vaiko inspects bridge widening project in Cholemadhevi near Thiruverumbur; criticises DMK on delimitation issue",
+   "category": "Civic Issues",
+   "location": "Cholemadhevi near Thiruverumbur, Trichy district",
+   "importance": "Medium",
+   "scope": "district",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "புதிய பாலம்",
+    "loc": "திருவெறும்பூர், திருச்சி",
+    "hl1": "திருவெறும்பூரில் ரூ.4 கோடியில் புதிய",
+    "hl2": "10 மீட்டர் அகலப் பாலம்",
+    "slides": [
+     {
+      "title": "புதிய பாலம்",
+      "lines": [
+       "சோழமாதேவியில் உய்யக்கொண்டான் வாய்க்கால் பாலம்",
+       "நபார்டு உதவியுடன் <b>ரூ.4 கோடி</b> மதிப்பில் பணி நடைபெறும்",
+       "தற்போதுள்ள 4 மீட்டர் பாலம் <b>10 மீட்டராக</b> மாற்றப்படும்"
+      ]
+     },
+     {
+      "title": "நேரில் ஆய்வு",
+      "lines": [
+       "திருச்சி எம்.பி. <b>துரை வைகோ</b> அதிகாரிகளுடன் ஆய்வு",
+       "நெடுஞ்சாலைத் துறை அதிகாரிகளுடன் நேரில் பார்வையிட்டார்",
+       "பழைய குறுகிய பாலத்தை அகற்றுவது குறித்து ஆலோசனை"
+      ]
+     },
+     {
+      "title": "தொகுதி மறுவரையறை",
+      "lines": [
+       "தொகுதி மறுவரையறை விவகாரத்தில் தி.மு.க.வை விமர்சித்தார்",
+       "எம்.பி. கனிமொழி தனது நிலையை மாற்றிவிட்டார்",
+       "அதிகாரிகளிடம் நாகரிகமாக நடந்துகொள்ள வலியுறுத்தல்"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "திருச்சி திருவெறும்பூர் அருகே சோழமாதேவியில் ரூ.4 கோடி மதிப்பில் புதிய பாலம் கட்டப்பட உள்ளது. உய்யக்கொண்டான் வாய்க்கால் ஆற்றின் குறுக்கே உள்ள 4 மீட்டர் அகலம் கொண்ட பழைய குறுகிய பாலம் அகற்றப்படும். நபார்டு நிதி உதவியுடன் 10 மீட்டர் அகலம் உள்ள புதிய பாலமாக இது மாற்றியமைக்கப்பட உள்ளது. திருச்சி நாடாளுமன்ற உறுப்பினர் துரை வைகோ, நெடுஞ்சாலைத் துறை அதிகாரிகளுடன் நேரில் சென்று ஆய்வு மேற்கொண்டார். தொடர்ந்து செய்தியாளர்களிடம் பேசிய அவர், தொகுதி மறுவரையறை விவகாரத்தில் நாடாளுமன்ற உறுப்பினர் கனிமொழி தனது நிலையை மாற்றிவிட்டார் என்று குற்றம்சாட்டினார். நாடாளுமன்ற நாடாளுமன்ற உறுப்பினர்க்கள் எண்ணிக்கை 850 ஆக உயரும்போது சர்வாதிகார போக்கு ஏற்படும் என்றார். மேலும், அரசு அதிகாரிகளிடம் சட்டமன்ற உறுப்பினர்க்கள் மற்றும் நாடாளுமன்ற உறுப்பினர்க்கள் நாகரிகமான முறையில் நடந்துகொள்ள வேண்டும் என்றும் கேட்டுக்கொண்டார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🌉 திருவெறும்பூர் அருகே ரூ.4 கோடியில் புதிய பாலம்: திருச்சி எம்.பி. துரை வைகோ ஆய்வு\n\n📰 முழு விவரம்:\nதிருச்சி மாவட்டம் திருவெறும்பூர் அருகே சோழமாதேவி பகுதியில் உய்யக்கொண்டான் வாய்க்கால் ஆற்றின் குறுக்கே அமைந்துள்ள 4 மீட்டர் அகலம் கொண்ட பழமையான பாலத்தை அகலப்படுத்தும் பணி நடைபெறவுள்ளது. நபார்டு உதவியுடன் ரூ.4 கோடி மதிப்பில் 10 மீட்டர் அகலம் கொண்ட புதிய பாலமாக இது மாற்றியமைக்கப்பட உள்ளது. திருச்சி எம்.பி. துரை வைகோ நெடுஞ்சாலைத் துறை அதிகாரிகளுடன் நேரில் சென்று ஆய்வு செய்தார். பின்னர் செய்தியாளர்களிடம் பேசிய அவர், தொகுதி மறுவரையறை விவகாரத்தில் எம்.பி. கனிமொழி தனது நிலையை மாற்றிவிட்டார் எனக் குற்றம்சாட்டினார். மேலும் அரசு அதிகாரிகளை நாகரிகமற்ற முறையில் பேசுவதை தவிர்க்க வேண்டும் என்றும் வலியுறுத்தினார்.\n\n📍 இடம்: சோழமாதேவி, திருவெறும்பூர் அருகே, திருச்சி மாவட்டம்\n💰 திட்ட மதிப்பு: ரூ.4 கோடி (10 மீட்டர் அகலப் பாலம்)\n👷 நடவடிக்கை: நெடுஞ்சாலைத் துறை அதிகாரிகளுடன் எம்.பி. ஆய்வு\n\nNew bridge across Uyyakondan canal at Cholemadhevi near Thiruverumbur | Trichy news\n📍 சோழமாதேவி, திருச்சி மாவட்டம் | 5 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Thiruverumbur #TrichyNews #திருச்சி",
+   "prompts": "A group of officials, led by a man in a formal shirt, stands on the edge of a concrete bridge under construction, pointing towards the span. The location is Cholemadhevi near Thiruverumbur, a semi-rural area in Trichy district with green paddy fields visible in the distance. The main subject is the inspection activity, with the MP and NHAI officials seen from behind or the side, discussing the structure. The bridge is a concrete structure over the Uyyakkondan canal, currently under renovation to widen from 4 meters to 10 meters. Construction materials like cement bags and rebar are visible on the side. The lighting is bright mid-day sun, casting sharp shadows on the concrete. The colors are vivid: the grey of the concrete, the green of the surrounding vegetation, and the blue of the canal water. The camera is a professional DSLR at 35mm, eye-level, framing the officials and the bridge span centrally to show the scale of the project. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.\n---\nA close-up view of the old, narrow 4-meter wide concrete bridge deck, showing the texture of the weathered surface and the edge where widening work is planned. The focus is on the structural details of the bridge over the Uyyakkondan canal. In the background, slightly blurred, the green banks of the canal and the rural landscape of Cholemadhevi are visible. The scene highlights the 'old' aspect mentioned in the article before the NHAI-funded widening. The light is bright and clear, emphasizing the rough texture of the concrete and the vibrant green of the nearby trees. No people are in the immediate foreground, keeping the focus on the infrastructure object itself. The camera angle is slightly high, looking down at the bridge surface to show its narrow width relative to the canal below. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.\n---\nA wide shot of the Uyyakkondan canal at Cholemadhevi, showing the full span of the bridge under inspection. The bridge stretches across the water, with the green paddy fields and trees of the Trichy countryside on either side. A few officials are seen as small figures on the bridge, emphasizing the scale of the infrastructure. The canal water is calm and reflects the bright blue sky. The scene captures the rural setting near Thiruverumbur. The lighting is warm, suggesting late morning or early afternoon, with strong contrast between the sunlit bridge and the shaded water. The colors are rich and natural, with deep greens and clear blues. The camera is positioned at a distance, providing a comprehensive view of the location and the bridge's context within the landscape. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.",
+   "source": "https://www.dinamalar.com/news/tamil-nadu-news/mp-durai-vaiko-accused-of-beating-mp-kanimozhi-to-death/4395399",
+   "published": "2026-12-05T18:14:30+05:30",
+   "verification": "DRAFT (gemini/gemini-3.5-flash) - NOT CLEAN, held from posting - problems: reel_script has 95 words; need 100-160 (the key facts once each, in at most 90 seconds; every other detail goes in the caption's 📰 முழு விவரம் block); caption misses facts of the article (put every one in 📰 முழு விவரம்): 850 ('இந்நிலையில், எம்.பி.,க்கள் எண்ணிக்கை 850 ஆக மாறும் போது, அங்'); 543 ('எம்.பி., கனிமொழி, கடந்த முறை, 543 தொகுதி எண்ணிக்கையை, 850 ஆக'); 850 ('எம்.பி., கனிமொழி, கடந்த முறை, 543 தொகுதி எண்ணிக்கையை, 850 ஆக'); known issue repeated_words: word said twice in a row ('நாடாளுமன்ற') - rewrite so it does not happen again",
+   "note": "free-model draft gemini/gemini-3.5-flash, 1 attempt(s), 3 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261205/193b8aa2539d846c.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261205/7f8a9679c54f8524.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261205/40435635edfd92d6.jpg"
    ]
   }
  ]
