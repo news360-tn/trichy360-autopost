@@ -3,192 +3,105 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/05/லால்குடிஒருங்கிணைந்த-நீதிமன்றத்தில்-நடமாடும்-இ-சேவை-வாகனம்-தொடக்கம்",
-  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/05/உரிமம்-இல்லாது-இயங்கும்குழந்தைகள்-இல்லம்-மூடல்-ஆட்சியா்-எச்சரிக்கை",
-  "candidate filter: collected=2",
-  "to write: 2 Trichy district candidates (max 2 stories)",
-  "round: top 2 of 2 candidates",
-  "candidates waiting: 2 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
-  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})",
+  "manual link added: https://tamil.abplive.com/news/trichy/risk-of-drinking-water-shortage-in-trichy-25-new-deep-borewells-to-be-sunk-in-the-cauvery-and-kollidam-rivers-tnn-281254",
+  "candidate filter: collected=1",
+  "to write: 1 Trichy district candidates (max 1 stories)",
+  "round: top 1 of 1 candidates",
+  "candidates waiting: 1 Trichy; time left 79 min",
+  "try (N) manual=True: https://tamil.abplive.com/news/trichy/risk-of-drinking-water",
+  "real photo from the source (ABP Nadu) for 'To counter summer water scarcity, Trichy'",
+  "auto images: 1 of 1 stories ({})",
   "posting job started at once",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 6})",
-  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 77 min",
-  "filed: 2 Trichy district stories (target 2), reels only",
+  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 77 min",
+  "filed: 1 Trichy district stories (target 1), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":2,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":1,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.6-flash",
-  "ok gemini/gemini-3.5-flash (12s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.5-flash",
-  "ok gemini/gemini-3-flash-preview (16s)",
+  "ok gemini/gemini-3.6-flash (16s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "ok gemini/gemini-3.6-flash (30s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3-flash-preview (11s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
-  "dead for this round: gemini/gemini-3-flash-preview",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok groq/openai/gpt-oss-120b (6s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "ok gemini/gemini-3-flash-preview (35s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "dead for this round: groq/openai/gpt-oss-120b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok gemini/gemini-3.6-flash (3s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok gemini/gemini-3.6-flash (10s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok groq/qwen/qwen3.8-27b (1s)",
-  "ok groq/openai/gpt-oss-120b (3s)",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok gemini/gemini-3.6-flash (6s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
  ],
  "stories": [
   {
-   "tamil_headline": "லால்குடி நீதிமன்றத்தில் நடமாடும் இ-சேவை வாகனம்: பொதுமக்கள் பயன்பாட்டிற்குத் தொடக்கம்",
-   "english_headline": "Mobile E-Seva vehicle launched at Lalgudi Integrated Court for Lok Adalat and E-filing services",
-   "category": "Government & Services",
-   "location": "Lalgudi Integrated Court, Lalgudi, Trichy district",
-   "importance": "Medium",
-   "scope": "local",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "புதிய சேவை",
-    "loc": "லால்குடி",
-    "hl1": "லால்குடியில் நடமாடும் இ-சேவை வாகனம்",
-    "hl2": "நீதிமன்றத்தில் தொடக்கம்",
-    "slides": [
-     {
-      "title": "என்ன சேவை?",
-      "lines": [
-       "லால்குடி ஒருங்கிணைந்த நீதிமன்றத்தில் <b>நடமாடும் இ-சேவை வாகனம்</b>",
-       "திருச்சி மாவட்ட முதன்மை நீதிபதி தொடங்கி வைத்தார்",
-       "பொதுமக்கள் எளிதாகப் பயன்படுத்தலாம்"
-      ]
-     },
-     {
-      "title": "என்ன பயன்?",
-      "lines": [
-       "லோக் அதாலத் வழக்குகளுக்குத் தீர்வு",
-       "ரேஷன் கார்டு தொடர்பான சேவைகள்",
-       "மின்னணு முறையில் வழக்கு தாக்கல் (E-filing)"
-      ]
-     },
-     {
-      "title": "யார் பங்கேற்பு?",
-      "lines": [
-       "திருச்சி மற்றும் லால்குடி நீதிமன்ற நீதிபதிகள்",
-       "வழக்கறிஞர்கள் சங்க நிர்வாகிகள்",
-       "நீதிமன்ற ஊழியர்கள் பங்கேற்றனர்"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "லால்குடி நீதிமன்றத்தில் நடமாடும் இ-சேவை வாகன வசதி தொடங்கப்பட்டுள்ளது. திருச்சி மாவட்டம் லால்குடி ஒருங்கிணைந்த நீதிமன்ற வளாகத்தில் இந்த வாகனத்தைத் திருச்சி முதன்மை மாவட்ட நீதிபதி கிறிஸ்டோபர் தொடங்கி வைத்தார். இந்த நிகழ்வில் திருச்சி தலைமை குற்றவியல் நீதிபதி செந்தில் முரளி மற்றும் சிறப்பு சார்பு நீதிபதி ராமதாஸ் ஆகியோர் சிறப்புரை ஆற்றினர். லால்குடி சார்பு நீதிபதி மோகனா மற்றும் வட்ட சட்டப்பணிகள் ஆணைக்குழுவின் செயலாளர் பிரபு ஆகியோர் முன்னிலை வகித்தனர். இந்த நடமாடும் வாகனம் மூலம் பொதுமக்கள் பல்வேறு சேவைகளை எளிதாகப் பெற முடியும். குறிப்பாக லோக் அதாலத் எனப்படும் மக்கள் நீதிமன்ற வழக்குகள் மற்றும் குடும்ப அட்டை தொடர்பான பிரச்சனைகளுக்குத் தீர்வு காணலாம். மேலும் மின்னணு முறையில் வழக்கு தாக்கல் செய்யும் இ-பைலிங் வசதியும் இந்த வாகனத்தில் உள்ளது. லால்குடி முதன்மை மாவட்ட உரிமையியல் நீதிபதி பிரகதீஸ்வரன் மற்றும் நீதிமன்ற ஊழியர்கள் இதில் கலந்து கொண்டனர். வழக்கறிஞர்கள் சங்கச் செயலாளர் சேவியர் மற்றும் மூத்த வழக்கறிஞர்கள் இந்தத் தொடக்க விழாவில் பங்கேற்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "⚖️ லால்குடி நீதிமன்றத்தில் நடமாடும் இ-சேவை வாகனம் தொடக்கம் - பொதுமக்கள் பயன்பாட்டிற்கு வந்தது\n\n📰 முழு விவரம்:\nதிருச்சி மாவட்டம் லால்குடி ஒருங்கிணைந்த நீதிமன்றத்தில் நடமாடும் இ-சேவை வாகனத்தைத் திருச்சி முதன்மை மாவட்ட நீதிபதி எம். கிறிஸ்டோபர் தொடங்கி வைத்தார். இந்த வாகனம் மூலம் லோக் அதாலத் வழக்குகள், குடும்ப அட்டை தொடர்பான சிக்கல்கள் மற்றும் மின்னணு முறையில் வழக்கு தாக்கல் (E-filing) போன்ற சேவைகளுக்குத் தீர்வு காணப்பட்டது. இந்த நிகழ்வில் திருச்சி தலைமை குற்றவியல் நீதிபதி செந்தில் முரளி, சிறப்பு சார்பு நீதிபதி ராமதாஸ், லால்குடி சார்பு நீதிபதி மோகனா உள்ளிட்ட பல நீதிபதிகள் கலந்து கொண்டனர். லால்குடி வட்ட சட்டப்பணிகள் குழு மற்றும் வழக்கறிஞர்கள் சங்கத்தினர் இதற்கான ஏற்பாடுகளைச் செய்திருந்தனர்.\n\n📍 இடம்: ஒருங்கிணைந்த நீதிமன்றம், லால்குடி\n🗓️ நாள்: டிசம்பர் 4, வெள்ளிக்கிழமை\nℹ️ மக்கள் கவனத்திற்கு: லோக் அதாலத் வழக்குகள் மற்றும் ரேஷன் கார்டு சேவைகளுக்கு இந்த வாகனத்தைப் பயன்படுத்திக் கொள்ளலாம்.\n\nதேவைப்படுவோருக்கு Share செய்யுங்கள்\n\nLalgudi mobile E-Seva vehicle launch | Trichy news\n📍 Lalgudi, Trichy | 05 December 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Lalgudi #Eseva #திருச்சி",
-   "prompts": "A white mobile E-Seva vehicle is parked prominently in the center of the Lalgudi Integrated Court compound, its side doors open to reveal computer screens and service counters. The vehicle is the main subject, positioned large in the frame. The place is the Lalgudi Integrated Court, a government building with a formal facade, surrounded by a paved courtyard. A group of officials and lawyers, seen from behind or at a distance, stand near the vehicle; men wear shirts and trousers or veshti, while women wear sarees. They are gathered for the launch ceremony. No other vehicles are visible in the immediate foreground. The scene is bathed in bright morning sunlight, casting sharp shadows on the pavement, with a clear deep-blue sky. The colors are vivid and natural, with the white of the vehicle contrasting against the green trees and the grey concrete of the court. The mood is formal and civic. The camera is a professional DSLR at 35mm, eye-level, capturing the vehicle centrally with a clean, uncluttered foreground. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.\n---\nA close-up detail shot focuses on the open side of the mobile E-Seva vehicle, showing the interior setup with computer monitors and filing desks, representing the e-filing and Lok Adalat services. The vehicle's exterior is white, with the side panel fully extended. In the background, slightly blurred, are the legs and lower bodies of officials and lawyers standing near the vehicle, indicating their presence without showing faces. The place is the Lalgudi Integrated Court compound, with the paved ground and the edge of the government building visible. The lighting is bright daylight, highlighting the details of the equipment inside the vehicle. The colors are crisp, with the white of the vehicle and the neutral tones of the pavement. The mood is informative and focused on the service provided. The camera is a professional DSLR at 35mm, slightly high angle, focusing on the vehicle's service area with a shallow depth of field to blur the background. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.\n---\nA wide shot of the Lalgudi Integrated Court compound shows the mobile E-Seva vehicle parked in the center, with a larger group of officials, judges, and lawyers gathered around it. The people are seen from a distance, standing in a semi-circle or group, with men in formal attire and women in sarees. The court building forms the backdrop, with its formal architecture and entrance visible. The place is the Lalgudi Integrated Court, a government facility in Trichy district. The vehicle is the central object, with the crowd surrounding it. The lighting is bright midday sun, creating strong contrasts and clear visibility. The colors are natural and vivid, with the varied clothing of the attendees adding splashes of color against the neutral court environment. The mood is communal and official. The camera is a professional DSLR at 35mm, eye-level, capturing the entire scene with the vehicle and crowd in the center, providing context to the launch event. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.",
-   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/05/லால்குடிஒருங்கிணைந்த-நீதிமன்றத்தில்-நடமாடும்-இ-சேவை-வாகனம்-தொடக்கம்",
-   "published": "2026-12-05T01:59:28.880Z",
-   "verification": "DRAFT (gemini/gemini-3-flash-preview) - NOT CLEAN, held from posting - problems: fact-check: The date 'December 4' is not mentioned in the article; it only states 'Friday'.; fact-check: The reel script incorrectly roles Judge Mohana and Secretary Prabhu as 'presiding' (முன்னிலை) instead of their actual roles (special address and welcome address).; fact-check: The caption's claim that the Legal Services Committee and Bar Association made the arrangements is an invented detail not found in the article.",
-   "note": "free-model draft gemini/gemini-3-flash-preview, 2 attempt(s), 3 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261205/bcaecb20383b1d8a.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261205/be91e86d9a8be5a6.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261205/959cacd8821e5aec.jpg"
-   ]
-  },
-  {
-   "tamil_headline": "திருச்சியில் உரிமம் இல்லாத குழந்தைகள் இல்லங்கள் மூடல்: கலெக்டர் எச்சரிக்கை",
-   "english_headline": "Unlicensed children's homes in Trichy to be closed; Collector warns of jail and fine",
-   "category": "Government & Services",
-   "location": "Cantonment, Trichy district",
+   "tamil_headline": "திருச்சியில் குடிநீர் தட்டுப்பாடு அபாயம்: காவிரி, கொள்ளிடத்தில் 25 புதிய ஆழ்துளைக் கிணறுகள் அமைக்க ரூ.4.50 கோடி நிதி",
+   "english_headline": "To counter summer water scarcity, Trichy Corporation gets ₹4.50 crore fund for 25 new borewells in Cauvery and Kollidam riverbeds",
+   "category": "Civic Issues",
+   "location": "Trichy city, Trichy district",
    "importance": "High",
    "scope": "district",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "கலெக்டர் எச்சரிக்கை",
-    "loc": "திருச்சி மாவட்டம்",
-    "hl1": "திருச்சியில் குழந்தைகள் இல்லங்கள் மூடல்",
-    "hl2": "உரிமம் இல்லாவிட்டால்",
+    "cat": "குடிநீர் திட்டம்",
+    "loc": "திருச்சி",
+    "hl1": "திருச்சியில் 25 புதிய ஆழ்துளைக் கிணறுகள்",
+    "hl2": "ரூ.4.50 கோடியில் பணி",
     "slides": [
      {
-      "title": "கலெக்டர்",
+      "title": "புதிய திட்டம்",
       "lines": [
-       "உரிமம் இன்றி இயங்கும் குழந்தைகள் இல்லங்கள் மூடல்",
-       "திருச்சி மாவட்ட கலெக்டர் பிரத்திக் தாயள் அறிவிப்பு",
-       "சட்டவிரோத நிறுவனங்கள் மீது கடும் நடவடிக்கை"
+       "கோடை குடிநீர் தேவையைச் சமாளிக்க <b>ரூ.4.50 கோடி</b> நிதி",
+       "கொள்ளிடம், காவிரியில் <b>25</b> புதிய ஆழ்துளைக் கிணறுகள்",
+       "<b>3 மாதங்களுக்குள்</b> பணிகளை முடிக்கத் திட்டம்"
       ]
      },
      {
-      "title": "என்ன தண்டனை?",
+      "title": "எங்கு அமைப்பு?",
       "lines": [
-       "பதிவு செய்யாத நிறுவனங்களுக்கு <b>1 ஆண்டு</b> சிறை",
-       "குறைந்தது <b>ரூ.1 லட்சம்</b> அபராதம் விதிக்கப்படும்",
-       "இளைஞர் நீதிச் சட்டத்தின் கீழ் நடவடிக்கை பாயும்"
+       "கொள்ளிடம் ஆற்றுப்படுகையில் <b>20</b> கிணறுகள்",
+       "காவிரி ஆற்றின் கரைப்பகுதியில் <b>5</b> கிணறுகள்",
+       "ஒரு கிணற்றில் தினமும் <b>1 - 1.5</b> மில்லியன் லிட்டர் நீர்"
       ]
      },
      {
-      "title": "என்ன செய்ய",
+      "title": "தற்போதைய நிலை",
       "lines": [
-       "<b>30 நாட்களுக்குள்</b> உரிய சட்டப்பிரிவில் பதிவு செய்யணும்",
-       "பெண்கள், குழந்தைகள் இல்லங்கள் கட்டாயம் பதிய வேண்டும்",
-       "பதிவு செய்யாதவை உடனடியாக மூடப்படும்"
+       "தினசரி தேவை <b>165 - 170</b> மில்லியன் லிட்டர்",
+       "தற்போது தினமும் <b>10</b> மில்லியன் லிட்டர் பற்றாக்குறை",
+       "கொள்ளிடம் மூலம் <b>60%</b>, காவிரி மூலம் <b>40%</b> குடிநீர் பெறல்"
       ]
      },
      {
-      "title": "தகவல் அளிக்க",
+      "title": "கூடுதல் நீர்",
       "lines": [
-       "மாவட்ட குழந்தைகள் பாதுகாப்பு அலகு, கண்டோன்மெண்ட்",
-       "தொலைபேசி: <b>0431-2413055</b>",
-       "பொதுமக்கள் புகார் அளிக்கலாம்"
+       "தினமும் கூடுதலாக <b>15</b> மில்லியன் லிட்டர் தண்ணீர் கிடைக்கும்",
+       "மழை <b>16%</b> குறைவால் நிலத்தடி நீர்மட்டம் சரிவு",
+       "ஸ்ரீரங்கம், சங்கிலியாண்டபுரம் கவுன்சிலர்கள் கவலை"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சியில் உரிமம் இல்லாமல் இயங்கும் குழந்தைகள் இல்லங்கள் உடனடியாக மூடப்படும். திருச்சி மாவட்டத்தில் உரிய பதிவு மற்றும் உரிமம் பெறாமல் செயல்படும் குழந்தைகள் இல்லங்கள் மற்றும் விடுதிகள் மீது கடும் நடவடிக்கை எடுக்கப்படும் என்று மாவட்ட கலெக்டர் பிரத்திக் தாயள் எச்சரித்துள்ளார். இளைஞர் நீதிச் சட்டத்தின் கீழ் பதிவு செய்யாமல் குழந்தைகளை பராமரிக்கும் நிறுவனங்கள் மீது குற்றவியல் நடவடிக்கை எடுக்கப்படும். இதன்படி, சம்பந்தப்பட்ட நிறுவன நிர்வாகிகளுக்கு 1 ஆண்டு வரை சிறை தண்டனை அல்லது 1 லட்சம் ரூபாய்க்கு குறையாத அபராதம் விதிக்கப்படும். சில நேரங்களில் இந்த இரண்டு தண்டனைகளும் சேர்த்து விதிக்கப்படலாம். குழந்தைகளை தற்காலிகமாக தங்கி பராமரிக்கும் நிறுவனங்கள் 30 நாட்களுக்குள் உரிய சட்டப்பிரிவின் கீழ் பதிவு செய்ய வேண்டும். பதிவு செய்யப்படாத நிறுவனங்கள் குறித்து பொதுமக்கள் தகவல் தெரிவிக்கலாம். திருச்சி கண்டோன்மெண்ட் மெக்டொனால்டு சாலையில் உள்ள மாவட்ட குழந்தைகள் பாதுகாப்பு அலுவலகத்திற்கு நேரில் சென்றோ அல்லது 0431-2413055 என்ற எண்ணிலோ புகார் அளிக்கலாம். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚫 திருச்சியில் உரிமம் இல்லாத குழந்தைகள் இல்லங்கள் மூடல் - கலெக்டர் கடும் எச்சரிக்கை\n\n📰 முழு விவரம்:\nதிருச்சி மாவட்டத்தில் உரிய பதிவு மற்றும் உரிமம் இல்லாமல் இயங்கும் குழந்தைகள் இல்லங்கள் மற்றும் விடுதிகள் உடனடியாக மூடப்படும் என மாவட்ட கலெக்டர் பிரத்திக் தாயள் தெரிவித்துள்ளார். இளைஞர் நீதிச் சட்டத்தின் கீழ் பதிவு செய்யாமல் குழந்தைகளை பராமரிக்கும் நிறுவனங்கள் மீது கடும் குற்றவியல் நடவடிக்கை எடுக்கப்படும்.\n⚖️ தண்டனை: 1 ஆண்டு வரை சிறை தண்டனை அல்லது ரூ.1 லட்சம் அபராதம் விதிக்கப்படும்.\n🕘 காலக்கெடு: குழந்தைகளை பராமரிக்கும் நிறுவனங்கள் 30 நாட்களுக்குள் உரிய சட்டப்பிரிவின் கீழ் பதிவு செய்ய வேண்டும்.\n📞 தொடர்புக்கு: 0431-2413055\nℹ️ மக்கள் கவனத்திற்கு: பதிவு செய்யப்படாத இல்லங்கள் குறித்து கண்டோன்மெண்ட் பகுதியில் உள்ள மாவட்ட குழந்தைகள் பாதுகாப்பு அலுவலகத்தில் புகார் அளிக்கலாம்.\n\nTrichy unlicensed children homes closure news | Trichy district collector warning\n📍 திருச்சி மாவட்டம் | 05 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Cantonment #TrichyNews #திருச்சி",
-   "prompts": "District collector issuing warning: The collector, seen from behind in a white shirt and khaki trousers, holds a sealed envelope and gestures toward a government office building as he announces the closure of illegal children’s homes. Place: A typical Cantonment street in Trichy with low-rise office blocks, palm trees lining the sidewalk, and a metal gate marked \"Collector Office\". People: The collector alone, a few other officials in khaki standing a short distance away, all viewed from behind or blurred. Vehicles/Objects: A sealed white envelope in the collector’s hand, a metal bench, and a parked police jeep with flashing lights off. Time/Light/Weather: Mid‑morning bright sun, clear blue sky, sharp shadows. Colour/Mood: Vivid natural colours – white shirt, khaki, green trees, red‑brick walls; serious but calm mood. Camera/Frame: DSLR, 35 mm, eye‑level, collector centred, clean foreground of the office steps. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.\n---\nClose‑up of official notice: A tight shot of a sealed white envelope and a stack of official folders lying on a wooden desk, the top folder bearing a red stamp (blurred so text is unreadable) indicating a legal warning. Place: Inside the collector’s office in Cantonment, with a tiled floor and a wall of filing cabinets. People: Only a pair of gloved hands (blurred) adjusting the envelope, no faces visible. Vehicles/Objects: Sealed envelope, red‑stamped folder, a brass nameplate (blurred), a small potted plant. Time/Light/Weather: Late morning light streaming through a window, soft shadows, indoor ambient light. Colour/Mood: Rich natural tones – white envelope, red stamp, dark wood, green plant; formal and authoritative mood. Camera/Frame: DSLR, 50 mm macro, slightly high angle, envelope centred, shallow depth of field. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.\n---\nWide view of Cantonment office area: A broad perspective of the Cantonment street showing the collector’s office building with its modest façade, a police jeep parked nearby, and a few pedestrians walking away from the scene. Place: Main road of Cantonment, Trichy, lined with trees and street lamps, the office building identifiable by its government signage (blurred). People: Several officials in khaki standing near the jeep, viewed from behind; a few civilians in sarees and shirts walking away, all slightly out of focus. Vehicles/Objects: Police jeep (white with blue lights), a parked autorickshaw, a street lamp, a municipal waste bin. Time/Light/Weather: Early afternoon, bright sunlight, clear sky, long shadows on the pavement. Colour/Mood: Bright, colourful palette – white jeep, khaki uniforms, colourful sarees, green trees; calm, official atmosphere. Camera/Frame: DSLR, 24 mm wide‑angle, eye‑level, office building centred with foreground street leading into the frame. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.",
-   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/05/உரிமம்-இல்லாது-இயங்கும்குழந்தைகள்-இல்லம்-மூடல்-ஆட்சியா்-எச்சரிக்கை",
-   "published": "2026-12-05T01:59:05.924Z",
-   "verification": "DRAFT (gemini/gemini-3-flash-preview) - NOT CLEAN, held from posting - problems: slides_spec.loc 'திருச்சி மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)",
-   "note": "free-model draft gemini/gemini-3-flash-preview, 2 attempt(s), 1 validator problem(s)",
+   "reel_script": "திருச்சியில் கோடைகால குடிநீர் தட்டுப்பாட்டைத் தடுக்க 25 புதிய ஆழ்துளைக் கிணறுகள் அமைக்கப்படுகின்றன. இதற்காக தமிழக அரசிடம் இருந்து ரூ.4.50 கோடி சிறப்பு நிதி பெறப்பட்டுள்ளது. இதன் மூலம் தினமும் கூடுதலாக 15 மில்லியன் லிட்டர் குடிநீர் பெற திட்டமிடப்பட்டுள்ளது. கொள்ளிடம் ஆற்றுப்படுகையில் 20 கிணறுகளும், காவிரி ஆற்றின் கரைப்பகுதியில் 5 கிணறுகளும் அமைக்கப்பட உள்ளன. இந்த 25 கிணறுகளும் 3 மாதங்களுக்குள் அமைக்கப்பட உள்ளன. ஒரு கிணறு மூலம் தினமும் 1 முதல் 1.5 மில்லியன் லிட்டர் வரை தண்ணீர் கிடைக்கும். திருச்சி மாநகரில் தினமும் 165 முதல் 170 மில்லியன் லிட்டர் குடிநீர் தேவைப்படுகிறது. தற்போது தினமும் 10 மில்லியன் லிட்டர் பற்றாக்குறை நிலவுகிறது. நகருக்கு தேவையான குடிநீரில் 60 சதவீதம் கொள்ளிடம் மூலமும், 40 சதவீதம் காவிரி மூலமும் பெறப்படுகிறது. வடகிழக்கு பருவமழை 16 சதவீதம் குறைவாக பெய்ததால் நிலத்தடி நீர்மட்டம் குறைந்துள்ளது. மாநகராட்சிக் கூட்டத்தில் சங்கிலியாண்டபுரம், ஸ்ரீரங்கம் பகுதி கவுன்சிலர்கள் குடிநீர் பிரச்சனை குறித்து கவலை தெரிவித்தனர். பணிகள் விரைவில் முடிக்கப்பட்டு குடிநீர் விநியோகம் சீராகும் என எதிர்பார்க்கப்படுகிறது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "💧 திருச்சியில் குடிநீர் தட்டுப்பாடு அபாயம்: 25 புதிய ஆழ்துளைக் கிணறுகள் அமைக்க ரூ.4.50 கோடி நிதி!\n\n📰 முழு விவரம்:\nதிருச்சி மாநகரில் அடுத்த ஆண்டு கோடைக்காலத்தில் குடிநீர் தட்டுப்பாடு ஏற்படுவதைத் தடுக்க மாநகராட்சி நிர்வாகம் 25 புதிய ஆழ்துளைக் கிணறுகளை அமைக்க திட்டமிட்டுள்ளது. இதற்காக தமிழக அரசிடம் இருந்து ரூ.4.50 கோடி சிறப்பு நிதி பெறப்பட்டுள்ளது.\nகொள்ளிடம் ஆற்றுப்படுகையில் 20 கிணறுகளும், காவிரி கரைப்பகுதியில் 5 கிணறுகளும் என மொத்தம் 25 ஆழ்துளைக் கிணறுகள் 3 மாதங்களுக்குள் அமைக்கப்பட உள்ளன. ஒவ்வொரு ஆழ்துளைக் கிணற்றின் மூலமும் தினமும் சுமார் 1 முதல் 1.5 மில்லியன் லிட்டர் தண்ணீர் வீதம், மொத்தம் கூடுதலாக 15 மில்லியன் லிட்டர் குடிநீர் பெற திட்டமிடப்பட்டுள்ளது.\nதிருச்சி மாநகரின் தினசரி குடிநீர் தேவை 165 முதல் 170 மில்லியன் லிட்டர் ஆக உள்ளது. இதில் 60 சதவீதம் கொள்ளிடம் ஆற்றுப்படுகை மூலமும், 40 சதவீதம் காவிரி ஆற்றுப்படுகை மூலமும் பெறப்படுகிறது. தற்போது மாநகரில் தினமும் 10 மில்லியன் லிட்டர் குடிநீர் பற்றாக்குறை உள்ளது. வடகிழக்கு பருவமழை 16 சதவீதம் குறைவாக பெய்துள்ளதாலும், மேட்டூர் நீர்வருத்து குறைவாலும் நிலத்தடி நீர்மட்டம் சரிந்துள்ளது. மாநகராட்சிக் கூட்டத்தில் சங்கிலியாண்டபுரம், ஸ்ரீரங்கம் உள்ளிட்ட பகுதி கவுன்சிலர்கள் குடிநீர் பிரச்சனை குறித்து கவலை தெரிவித்துள்ளனர்.\n\n💰 திட்ட நிதி: ரூ.4.50 கோடி\n🚰 புதிய கிணறுகள்: கொள்ளிடத்தில் 20, காவிரியில் 5 (மொத்தம் 25)\n⏱️ காலக்கெடு: 3 மாதங்களுக்குள்\n📊 கூடுதல் நீர்: தினமும் 15 மில்லியன் லிட்டர் (ஒரு கிணற்றுக்கு 1 முதல் 1.5 மில்லியன் லிட்டர்)\n\nதகவலை மற்றவர்களுடன் Share செய்யுங்கள்!\n\nTrichy drinking water supply 25 new borewells Kollidam Cauvery | Trichy news\n📍 Trichy city, Trichy | 05 December 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Srirangam #TrichyNews #திருச்சி",
+   "prompts": "A team of Trichy Corporation engineers in yellow safety helmets inspects a borewell drilling site on the vast sandy bed of the Kollidam river. Tiruchirappalli city riverbed landscape near Srirangam, featuring exposed dry sand stretches, lush green riverbanks, and a concrete bridge spanning across the background. Three municipal workers and officials stand gathered near heavy drilling rig equipment, viewed from behind as they point toward the riverbed. A heavy blue utility lorry and stacked concrete well rings sit on the dry ground nearby. Bright morning sun lights up the scene under a clear blue sky with light clouds. Vivid natural colors of golden sand, deep blue sky, green palm foliage, and high dynamic range. Professional DSLR, 35mm lens, eye-level wide framing with the engineers and riverbed prominently in the center. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.\n---\nA detailed close-up shot of large blue water supply pipes and heavy concrete borewell rings stacked on the sandy bed of the Cauvery river in Trichy. The riverbed texture shows fine golden sand and dry silt around the massive industrial pipes ready for installation. A municipal worker in khaki shirt stands far in the background blurred out. Bright daylight creates strong highlights and sharp textures on the pipe surfaces and concrete rings. Rich vibrant tones of cobalt blue, dusty grey concrete, and warm yellow sand with clean focus and fine crisp detail. Professional DSLR, 50mm close-up lens, slightly high angle centered on the stacked pipes and well rings filling the frame. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.\n---\nA wide-angle landscape shot of the wide Cauvery riverbed in Trichy during low water flow, showing existing pump house structures and riverbank vegetation. The Srirangam temple gopuram is visible in the distant horizon across the green riverbank foliage. Two municipal workers in high-visibility vests walk along the river edge carrying survey tape, seen from a distance from behind. A parked white government utility jeep stands near the river access embankment. Warm golden morning light bathes the entire panoramic river landscape with soft shadows. Rich, colorful hues of bright green palm trees, dusty river sand, light blue water stream, and vivid sky. Professional DSLR, 24mm wide-angle, eye level with a clean foreground of dry river sand. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.",
+   "source": "https://tamil.abplive.com/news/trichy/risk-of-drinking-water-shortage-in-trichy-25-new-deep-borewells-to-be-sunk-in-the-cauvery-and-kollidam-rivers-tnn-281254",
+   "published": "2026-12-05T15:24:26+05:30",
+   "verification": "DRAFT (gemini/gemini-3.6-flash) - fact-check: no problems found",
+   "note": "free-model draft gemini/gemini-3.6-flash, 2 attempt(s), 0 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261205/227e77a22faddfe6.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261205/0d1605179f52931e.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261205/d5515345b6393f35.jpg"
-   ]
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261205/faa1588e0a7b0e7e.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261205/03c95a760bb4b9e5.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261205/8e8419ab18db406d.jpg"
+   ],
+   "real_photo": "ABP Nadu"
   }
  ]
 }
