@@ -73,7 +73,8 @@
    "category": "குடிநீர்",
    "score": 8.809999999999999,
    "power_cut": false,
-   "listed_at": "2026-12-05T16:27:28.192883+05:30"
+   "listed_at": "2026-12-05T16:27:28.192883+05:30",
+   "picked_at": "2026-12-05T16:29:36.094385+05:30"
   }
  },
  "rounds": {
@@ -695,8 +696,16 @@
    ],
    "sent": false,
    "deadline": "2026-12-05T17:27:28.192883+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 3 of 1 by insights",
+    "ids": [
+     "C9670172"
+    ],
+    "at": "2026-12-05T16:29:36.094376+05:30"
+   },
+   "written": [
+    "C9670172"
+   ]
   }
  },
  "retry": {},
