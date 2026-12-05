@@ -1,47 +1,84 @@
-writing [N]: திருச்சியில் குடிநீர் தட்டுப்பாடு அபாயம்! காவிரி, கொள்ளிடத்த
+writing [N]: தந்தையின் உயிரைப் பறித்த மகள் கொலை வழக்கு: 150 நாட்களுக்குப்
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 ok gemini/gemini-3.6-flash (16s)
-attempt 1 gemini/gemini-3.6-flash: 2 problems
-  reel_script has 98 words; need 100-160 (the key facts once each, in at most 90 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1 ('ஒவ்வொரு ஆழ்துளைக் கிணற்றின் மூலமும் தினமும் சுமார் 1 முதல் 1'); 60 ('இதில் சுமார் 60 சதவீத தண்ணீர் கொள்ளிடம் ஆற்றுப்படுகையில் அமை'); 40 ('இதில் சுமார் 60 சதவீத தண்ணீர் கொள்ளிடம் ஆற்றுப்படுகையில் அமை'); ஸ்ரீரங்கம் ('மாநகராட்சிக் கூட்டத்தில் சங்கிலியாண்டபுரம், ஸ்ரீரங்கம் உள்ளி')
+attempt 1 gemini/gemini-3.6-flash: 5 problems
+  POCSO news: the place is told in detail (village / street / colony / school / hostel) - tell ONLY the town or city (or the police station's town), also in "location"
+  reel_script writes ages as newspaper shorthand (கோரி, 1,); say it as a news reader: '12 வயது மகன் ராஜா', 'கவுசிக் (14 வயது)' -> '14 வயதான கவுசிக்'
+  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  numbers not found in the article: 1000
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 8 ('கடந்த ஜூன் 30-ம் தேதி இரவு சுமார் 8.30 மணியளவில், ஆட்டுப்பட்')
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok gemini/gemini-3.6-flash (30s)
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok gemini/gemini-3.6-flash (3s)
-factcheck by gemini/gemini-3.6-flash: 0 problems
-attempt 2 gemini/gemini-3.6-flash: 0 problems
+fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+poor answer - skipped for 30 min: gemini/gemini-3.6-flash
+ok gemini/gemini-3.5-flash (24s)
+attempt 2 gemini/gemini-3.5-flash: 2 problems
+  POCSO news: the place is told in detail (village / street / colony / school / hostel) - tell ONLY the town or city (or the police station's town), also in "location"
+  numbers not found in the article: 1000
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok gemini/gemini-3.6-flash (10s)
-proofread rejected (1 problems)
-  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+ok gemini/gemini-3.5-flash (19s)
+attempt 3 gemini/gemini-3.5-flash: 4 problems
+  POCSO news: the place is told in detail (village / street / colony / school / hostel) - tell ONLY the town or city (or the police station's town), also in "location"
+  sentence 1 (one-line story) has 14 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  numbers not found in the article: 1000
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 8 ('கடந்த ஜூன் 30-ம் தேதி இரவு சுமார் 8.30 மணியளவில், ஆட்டுப்பட்')
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok gemini/gemini-3.6-flash (6s)
+fail gemini/gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+poor answer - skipped for 30 min: gemini/gemini-3.5-flash
+ok gemini/gemini-3-flash-preview (11s)
+attempt 4 gemini/gemini-3-flash-preview: 1 problems
+  numbers not found in the article: 1000, 2024
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-real photo used (1152x645, sharpness 56.1, The photograph shows the dry Cauvery riverbed in Trichy, whi): https://feeds.abplive.com/onecms/images/uploaded-images/2026/12/05/66e0d05dff73b28aa14e979
-real photo skipped (photo uploaded 2026-11-19 (older than the news)): https://cdn.abplive.com/onecms/images/uploaded-images/2026/11/19/1784c0ca0d5e42caba5b21178
-real photo skipped (photo uploaded 2025-05-04 (older than the news)): https://feeds.abplive.com/onecms/images/uploaded-images/2025/05/04/baa3c4bb9c7d9c63868779a
-real photo skipped (photo uploaded 2024-06-01 (older than the news)): https://feeds.abplive.com/onecms/images/uploaded-images/2024/06/01/30bb4f4955010c9438f31b5
-real photos used for 'To counter summer water scarcity, Trichy' (ABP Nadu)
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261205-1631","first":"RN-325"}
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+poor answer - skipped for 30 min: gemini/gemini-3-flash-preview
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_gener
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
+free models unavailable: no free model answered: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` i
+claude rewrite failed: anthropic 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
+ok groq/openai/gpt-oss-120b (6s)
+proofread rejected (3 problems)
+  missing key: reel_script
+  missing key: caption
+  missing key: scenes
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
+switching away from groq/openai/gpt-oss-120b for 10 min
+ok groq/qwen/qwen3.8-27b (2s)
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok groq/qwen/qwen3.8-27b (1s)
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+real photo not this news (The image is a collage featuring a portrait of the victim alongside a generic st): https://img-cdn.publive.online/fit-in/1200x675/indian-express-tamil/media/media_
+image match: False The image is an AI-generated graphic showing a boy surrounded by police officers in a field, not an authentic photograph
+image match: False The image is an AI-generated depiction of uniformed men in an outdoor field and is not an authentic news photograph rela
+image match: False The image is a generic, AI-generated illustration of an arrest/handcuffs and does not depict the actual people, real loc
+image match: False The image is a generic AI-generated stock illustration showing handcuffs and police officers, not an authentic photo fro
+image match: False The photo shows a large human chain or rally along a highway, which does not depict a crime scene, police arrest, or ind
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+images made: 3 for 'Lalgudi murder case: Youth arrested 150 '
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261205-1711","first":"RN-326"}
 posting job started at once
 earlier stories still waiting for images: []
 instagram check: 50 recent posts read from the page
 pick round: only the picked links are written (research_free/pick.py)
-manual link added: https://tamil.abplive.com/news/trichy/risk-of-drinking-water-shortage-in-trichy-25-new-deep-borewells-to-be-sunk-in-the-cauvery-and-kollidam-rivers-tnn-281254
+manual link added: https://tamil.indianexpress.com/tamilnadu/trichy-woman-murder-case-accused-arrested-after-150-days-12869155
 candidate filter: collected=1
 to write: 1 Trichy district candidates (max 1 stories)
 round: top 1 of 1 candidates
 candidates waiting: 1 Trichy; time left 79 min
-try (N) manual=True: https://tamil.abplive.com/news/trichy/risk-of-drinking-water
-real photo from the source (ABP Nadu) for 'To counter summer water scarcity, Trichy'
-auto images: 1 of 1 stories ({})
+try (N) manual=True: https://tamil.indianexpress.com/tamilnadu/trichy-woman-murde
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 6})
 posting job started at once
-candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 77 min
+candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 73 min
 filed: 1 Trichy district stories (target 1), reels only
 queue: 0 news waiting to be written
 All News sheet: {"ok":true,"added":1,"updated":0} 

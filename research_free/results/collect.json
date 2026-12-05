@@ -3,16 +3,15 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://tamil.abplive.com/news/trichy/risk-of-drinking-water-shortage-in-trichy-25-new-deep-borewells-to-be-sunk-in-the-cauvery-and-kollidam-rivers-tnn-281254",
+  "manual link added: https://tamil.indianexpress.com/tamilnadu/trichy-woman-murder-case-accused-arrested-after-150-days-12869155",
   "candidate filter: collected=1",
   "to write: 1 Trichy district candidates (max 1 stories)",
   "round: top 1 of 1 candidates",
   "candidates waiting: 1 Trichy; time left 79 min",
-  "try (N) manual=True: https://tamil.abplive.com/news/trichy/risk-of-drinking-water",
-  "real photo from the source (ABP Nadu) for 'To counter summer water scarcity, Trichy'",
-  "auto images: 1 of 1 stories ({})",
+  "try (N) manual=True: https://tamil.indianexpress.com/tamilnadu/trichy-woman-murde",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 6})",
   "posting job started at once",
-  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 77 min",
+  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 73 min",
   "filed: 1 Trichy district stories (target 1), reels only",
   "queue: 0 news waiting to be written",
   "All News sheet: {\"ok\":true,\"added\":1,\"updated\":0}"
@@ -23,85 +22,96 @@
   "ok gemini/gemini-3.6-flash (16s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3.6-flash (30s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3.6-flash (3s)",
+  "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "poor answer - skipped for 30 min: gemini/gemini-3.6-flash",
+  "ok gemini/gemini-3.5-flash (24s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3.6-flash (10s)",
+  "ok gemini/gemini-3.5-flash (19s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3.6-flash (6s)",
+  "fail gemini/gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "poor answer - skipped for 30 min: gemini/gemini-3.5-flash",
+  "ok gemini/gemini-3-flash-preview (11s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "ok groq/openai/gpt-oss-120b (6s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "switching away from groq/openai/gpt-oss-120b for 10 min",
+  "ok groq/qwen/qwen3.8-27b (2s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok groq/qwen/qwen3.8-27b (1s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
  ],
  "stories": [
   {
-   "tamil_headline": "திருச்சியில் குடிநீர் தட்டுப்பாடு அபாயம்: காவிரி, கொள்ளிடத்தில் 25 புதிய ஆழ்துளைக் கிணறுகள் அமைக்க ரூ.4.50 கோடி நிதி",
-   "english_headline": "To counter summer water scarcity, Trichy Corporation gets ₹4.50 crore fund for 25 new borewells in Cauvery and Kollidam riverbeds",
-   "category": "Civic Issues",
-   "location": "Trichy city, Trichy district",
+   "tamil_headline": "லால்குடி அருகே இளம்பெண் கொலை: 150 நாட்களுக்குப் பின் இளைஞர் கைது",
+   "english_headline": "Lalgudi murder case: Youth arrested 150 days after woman's death and father's suicide",
+   "category": "Crime & Safety",
+   "location": "Sirukalappur near Lalgudi, Trichy district",
    "importance": "High",
-   "scope": "district",
+   "scope": "local",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "குடிநீர் திட்டம்",
-    "loc": "திருச்சி",
-    "hl1": "திருச்சியில் 25 புதிய ஆழ்துளைக் கிணறுகள்",
-    "hl2": "ரூ.4.50 கோடியில் பணி",
+    "cat": "கொலை வழக்கு",
+    "loc": "சிறுகளப்பூர், லால்குடி",
+    "hl1": "லால்குடியில் இளம்பெண் கொலை: இளைஞர் கைது",
+    "hl2": "150 நாட்களுக்குப் பின்",
     "slides": [
      {
-      "title": "புதிய திட்டம்",
+      "title": "என்ன நடந்தது?",
       "lines": [
-       "கோடை குடிநீர் தேவையைச் சமாளிக்க <b>ரூ.4.50 கோடி</b> நிதி",
-       "கொள்ளிடம், காவிரியில் <b>25</b> புதிய ஆழ்துளைக் கிணறுகள்",
-       "<b>3 மாதங்களுக்குள்</b> பணிகளை முடிக்கத் திட்டம்"
+       "சிறுகளப்பூரைச் சேர்ந்த <b>32 வயது</b> பெண் கொலை",
+       "கடந்த ஜூன் 30-ம் தேதி நடந்த கொடூரம்",
+       "கை, கால்கள் கட்டப்பட்ட நிலையில் சடலம் மீட்பு"
       ]
      },
      {
-      "title": "எங்கு அமைப்பு?",
+      "title": "தந்தை தற்கொலை",
       "lines": [
-       "கொள்ளிடம் ஆற்றுப்படுகையில் <b>20</b> கிணறுகள்",
-       "காவிரி ஆற்றின் கரைப்பகுதியில் <b>5</b> கிணறுகள்",
-       "ஒரு கிணற்றில் தினமும் <b>1 - 1.5</b> மில்லியன் லிட்டர் நீர்"
+       "குற்றவாளிகள் பிடிபடாததால் தந்தை மன உளைச்சல்",
+       "ஆகஸ்ட் 31-ம் தேதி தந்தை தற்கொலை",
+       "<b>1,000</b>-க்கும் மேற்பட்ட மக்கள் சாலை மறியல்"
       ]
      },
      {
-      "title": "தற்போதைய நிலை",
+      "title": "கைது நடவடிக்கை",
       "lines": [
-       "தினசரி தேவை <b>165 - 170</b> மில்லியன் லிட்டர்",
-       "தற்போது தினமும் <b>10</b> மில்லியன் லிட்டர் பற்றாக்குறை",
-       "கொள்ளிடம் மூலம் <b>60%</b>, காவிரி மூலம் <b>40%</b> குடிநீர் பெறல்"
-      ]
-     },
-     {
-      "title": "கூடுதல் நீர்",
-      "lines": [
-       "தினமும் கூடுதலாக <b>15</b> மில்லியன் லிட்டர் தண்ணீர் கிடைக்கும்",
-       "மழை <b>16%</b> குறைவால் நிலத்தடி நீர்மட்டம் சரிவு",
-       "ஸ்ரீரங்கம், சங்கிலியாண்டபுரம் கவுன்சிலர்கள் கவலை"
+       "150 நாட்களுக்குப் பின் அதே ஊர் இளைஞர் கைது",
+       "மதுபோதையில் அத்துமீற முயன்று கொலை",
+       "தனிப்படை போலீசார் தீவிர விசாரணை"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சியில் கோடைகால குடிநீர் தட்டுப்பாட்டைத் தடுக்க 25 புதிய ஆழ்துளைக் கிணறுகள் அமைக்கப்படுகின்றன. இதற்காக தமிழக அரசிடம் இருந்து ரூ.4.50 கோடி சிறப்பு நிதி பெறப்பட்டுள்ளது. இதன் மூலம் தினமும் கூடுதலாக 15 மில்லியன் லிட்டர் குடிநீர் பெற திட்டமிடப்பட்டுள்ளது. கொள்ளிடம் ஆற்றுப்படுகையில் 20 கிணறுகளும், காவிரி ஆற்றின் கரைப்பகுதியில் 5 கிணறுகளும் அமைக்கப்பட உள்ளன. இந்த 25 கிணறுகளும் 3 மாதங்களுக்குள் அமைக்கப்பட உள்ளன. ஒரு கிணறு மூலம் தினமும் 1 முதல் 1.5 மில்லியன் லிட்டர் வரை தண்ணீர் கிடைக்கும். திருச்சி மாநகரில் தினமும் 165 முதல் 170 மில்லியன் லிட்டர் குடிநீர் தேவைப்படுகிறது. தற்போது தினமும் 10 மில்லியன் லிட்டர் பற்றாக்குறை நிலவுகிறது. நகருக்கு தேவையான குடிநீரில் 60 சதவீதம் கொள்ளிடம் மூலமும், 40 சதவீதம் காவிரி மூலமும் பெறப்படுகிறது. வடகிழக்கு பருவமழை 16 சதவீதம் குறைவாக பெய்ததால் நிலத்தடி நீர்மட்டம் குறைந்துள்ளது. மாநகராட்சிக் கூட்டத்தில் சங்கிலியாண்டபுரம், ஸ்ரீரங்கம் பகுதி கவுன்சிலர்கள் குடிநீர் பிரச்சனை குறித்து கவலை தெரிவித்தனர். பணிகள் விரைவில் முடிக்கப்பட்டு குடிநீர் விநியோகம் சீராகும் என எதிர்பார்க்கப்படுகிறது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "💧 திருச்சியில் குடிநீர் தட்டுப்பாடு அபாயம்: 25 புதிய ஆழ்துளைக் கிணறுகள் அமைக்க ரூ.4.50 கோடி நிதி!\n\n📰 முழு விவரம்:\nதிருச்சி மாநகரில் அடுத்த ஆண்டு கோடைக்காலத்தில் குடிநீர் தட்டுப்பாடு ஏற்படுவதைத் தடுக்க மாநகராட்சி நிர்வாகம் 25 புதிய ஆழ்துளைக் கிணறுகளை அமைக்க திட்டமிட்டுள்ளது. இதற்காக தமிழக அரசிடம் இருந்து ரூ.4.50 கோடி சிறப்பு நிதி பெறப்பட்டுள்ளது.\nகொள்ளிடம் ஆற்றுப்படுகையில் 20 கிணறுகளும், காவிரி கரைப்பகுதியில் 5 கிணறுகளும் என மொத்தம் 25 ஆழ்துளைக் கிணறுகள் 3 மாதங்களுக்குள் அமைக்கப்பட உள்ளன. ஒவ்வொரு ஆழ்துளைக் கிணற்றின் மூலமும் தினமும் சுமார் 1 முதல் 1.5 மில்லியன் லிட்டர் தண்ணீர் வீதம், மொத்தம் கூடுதலாக 15 மில்லியன் லிட்டர் குடிநீர் பெற திட்டமிடப்பட்டுள்ளது.\nதிருச்சி மாநகரின் தினசரி குடிநீர் தேவை 165 முதல் 170 மில்லியன் லிட்டர் ஆக உள்ளது. இதில் 60 சதவீதம் கொள்ளிடம் ஆற்றுப்படுகை மூலமும், 40 சதவீதம் காவிரி ஆற்றுப்படுகை மூலமும் பெறப்படுகிறது. தற்போது மாநகரில் தினமும் 10 மில்லியன் லிட்டர் குடிநீர் பற்றாக்குறை உள்ளது. வடகிழக்கு பருவமழை 16 சதவீதம் குறைவாக பெய்துள்ளதாலும், மேட்டூர் நீர்வருத்து குறைவாலும் நிலத்தடி நீர்மட்டம் சரிந்துள்ளது. மாநகராட்சிக் கூட்டத்தில் சங்கிலியாண்டபுரம், ஸ்ரீரங்கம் உள்ளிட்ட பகுதி கவுன்சிலர்கள் குடிநீர் பிரச்சனை குறித்து கவலை தெரிவித்துள்ளனர்.\n\n💰 திட்ட நிதி: ரூ.4.50 கோடி\n🚰 புதிய கிணறுகள்: கொள்ளிடத்தில் 20, காவிரியில் 5 (மொத்தம் 25)\n⏱️ காலக்கெடு: 3 மாதங்களுக்குள்\n📊 கூடுதல் நீர்: தினமும் 15 மில்லியன் லிட்டர் (ஒரு கிணற்றுக்கு 1 முதல் 1.5 மில்லியன் லிட்டர்)\n\nதகவலை மற்றவர்களுடன் Share செய்யுங்கள்!\n\nTrichy drinking water supply 25 new borewells Kollidam Cauvery | Trichy news\n📍 Trichy city, Trichy | 05 December 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Srirangam #TrichyNews #திருச்சி",
-   "prompts": "A team of Trichy Corporation engineers in yellow safety helmets inspects a borewell drilling site on the vast sandy bed of the Kollidam river. Tiruchirappalli city riverbed landscape near Srirangam, featuring exposed dry sand stretches, lush green riverbanks, and a concrete bridge spanning across the background. Three municipal workers and officials stand gathered near heavy drilling rig equipment, viewed from behind as they point toward the riverbed. A heavy blue utility lorry and stacked concrete well rings sit on the dry ground nearby. Bright morning sun lights up the scene under a clear blue sky with light clouds. Vivid natural colors of golden sand, deep blue sky, green palm foliage, and high dynamic range. Professional DSLR, 35mm lens, eye-level wide framing with the engineers and riverbed prominently in the center. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.\n---\nA detailed close-up shot of large blue water supply pipes and heavy concrete borewell rings stacked on the sandy bed of the Cauvery river in Trichy. The riverbed texture shows fine golden sand and dry silt around the massive industrial pipes ready for installation. A municipal worker in khaki shirt stands far in the background blurred out. Bright daylight creates strong highlights and sharp textures on the pipe surfaces and concrete rings. Rich vibrant tones of cobalt blue, dusty grey concrete, and warm yellow sand with clean focus and fine crisp detail. Professional DSLR, 50mm close-up lens, slightly high angle centered on the stacked pipes and well rings filling the frame. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.\n---\nA wide-angle landscape shot of the wide Cauvery riverbed in Trichy during low water flow, showing existing pump house structures and riverbank vegetation. The Srirangam temple gopuram is visible in the distant horizon across the green riverbank foliage. Two municipal workers in high-visibility vests walk along the river edge carrying survey tape, seen from a distance from behind. A parked white government utility jeep stands near the river access embankment. Warm golden morning light bathes the entire panoramic river landscape with soft shadows. Rich, colorful hues of bright green palm trees, dusty river sand, light blue water stream, and vivid sky. Professional DSLR, 24mm wide-angle, eye level with a clean foreground of dry river sand. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.",
-   "source": "https://tamil.abplive.com/news/trichy/risk-of-drinking-water-shortage-in-trichy-25-new-deep-borewells-to-be-sunk-in-the-cauvery-and-kollidam-rivers-tnn-281254",
-   "published": "2026-12-05T15:24:26+05:30",
-   "verification": "DRAFT (gemini/gemini-3.6-flash) - fact-check: no problems found",
-   "note": "free-model draft gemini/gemini-3.6-flash, 2 attempt(s), 0 validator problem(s)",
+   "reel_script": "லால்குடி அருகே இளம்பெண் கொலை வழக்கில் 150 நாட்களுக்குப் பின் இளைஞர் கைது. திருச்சி மாவட்டம் லால்குடி அருகேயுள்ள சிறுகளப்பூரைச் சேர்ந்த 32 வயது பெண் கடந்த ஜூன் 30-ம் தேதி இரவு 8.30 மணியளவில் மாயமானார். மறுநாள் மதியம் அப்பகுதியில் உள்ள பெரிய ஏரி மணல் திட்டில் கை, கால்கள் கட்டப்பட்ட நிலையில் அவர் சடலமாக மீட்கப்பட்டார். இந்தக் கொலை தொடர்பாகத் தனிப்படை போலீசார் கடந்த 150 நாட்களாகத் தீவிர விசாரணை நடத்தி வந்தனர். குற்றவாளிகள் உடனடியாகப் பிடிபடாததால் மன உளைச்சலில் இருந்த அந்தப் பெண்ணின் தந்தை கடந்த ஆகஸ்ட் 31-ம் தேதி தற்கொலை செய்து கொண்டார். குற்றவாளிகளைக் கைது செய்யக் கோரி அய்யாக்கண்ணு தலைமையில் 1,000-க்கும் மேற்பட்ட மக்கள் திருச்சி - சென்னை தேசிய நெடுஞ்சாலையில் மறியலில் ஈடுபட்டனர். தற்போது அதே ஊரைச் சேர்ந்த இளைஞரை போலீசார் கைது செய்துள்ளனர். சம்பவத்தன்று மதுபோதையில் இருந்த அவர், அந்தப் பெண்ணிடம் அத்துமீற முயன்றபோது அவர் தடுத்ததால் கொலை செய்ததாக ஒப்புக்கொண்டுள்ளார். இந்தச் சம்பவத்தில் வேறு யாருக்கும் தொடர்பு உள்ளதா என போலீசார் தொடர்ந்து விசாரணை நடத்தி வருகின்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 லால்குடியில் இளம்பெண் கொலை: 150 நாட்களுக்குப் பின் இளைஞர் கைது\n\n📰 முழு விவரம்:\nதிருச்சி மாவட்டம் லால்குடி அருகே சிறுகளப்பூரைச் சேர்ந்த 32 வயது பெண் கடந்த ஜூன் 30-ம் தேதி இரவு 8.30 மணியளவில் மாயமானார். மறுநாள் மதியம் அப்பகுதியில் உள்ள பெரிய ஏரி மணல் திட்டில் கை, கால்கள் கட்டப்பட்ட நிலையில் காயங்களுடன் அவர் சடலமாக மீட்கப்பட்டார். குற்றவாளிகள் பிடிபடாததால் ஏற்பட்ட மன உளைச்சலில் அந்தப் பெண்ணின் தந்தை கடந்த ஆகஸ்ட் 31-ம் தேதி தற்கொலை செய்து கொண்டார். \n\nஇதையடுத்து அய்யாக்கண்ணு தலைமையில் 1,000-க்கும் மேற்பட்ட மக்கள் சாலை மறியலில் ஈடுபட்டனர். இந்நிலையில் 150 நாட்களுக்குப் பிறகு அதே ஊரைச் சேர்ந்த இளைஞரை போலீசார் கைது செய்துள்ளனர். மதுபோதையில் அத்துமீற முயன்றபோது அந்தப் பெண் எதிர்த்ததால் கொலை செய்ததாக அவர் வாக்குமூலம் அளித்துள்ளார்.\n\n📍 இடம்: சிறுகளப்பூர், லால்குடி\n🗓️ சம்பவம்: ஜூன் 30, 2024\n👮 நடவடிக்கை: இளைஞர் கைது, விசாரணை தீவிரம்\n\nLalgudi woman murder case arrest after 150 days | Trichy news\n📍 Lalgudi, Trichy | 05 December 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Lalgudi #CrimeNews #திருச்சி",
+   "prompts": "A young man in a simple shirt and trousers stands with his hands cuffed behind his back, flanked by two Tamil Nadu police officers in khaki uniforms. The police officers stand slightly behind him, one holding a notebook, creating a sense of authority and finality. The background shows the rural outskirts of Sirukalappur near Lalgudi, with dry grass and a few scattered trees under a bright sky. The focus is on the arrest, the culmination of a 150-day investigation. The lighting is harsh midday sun, casting sharp shadows on the dusty ground. The colors are natural but vivid: the khaki of the police, the earthy tones of the rural landscape, and the suspect’s plain clothing. The camera is at eye level, capturing the subject from the front but keeping his face slightly blurred to respect privacy, while the police badges and uniforms are crisp. The mood is serious and somber, reflecting the gravity of the crime and the long wait for justice. The frame is centered on the trio, with a clean, uncluttered foreground of dry soil. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.\n---\nA close-up shot of a pair of handcuffs clamped around the wrists of the suspect, who is standing still. The metal of the handcuffs gleams under the bright sunlight, contrasting with the rough texture of the suspect’s shirt sleeve. In the soft-focus background, the blurred figures of police officers in khaki can be seen, along with the dry, cracked earth of the rural area near the pond where the victim was found. The image emphasizes the legal consequence and the end of the suspect’s freedom. The lighting is high-contrast, highlighting the details of the handcuffs and the fabric of the clothing. The colors are muted earth tones with the metallic silver of the handcuffs as the focal point. The camera is close, using a shallow depth of field to isolate the handcuffs from the background. The mood is tense and definitive, symbolizing the capture of the perpetrator after a long investigation. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.\n---\nA wide shot of the Trichy-Chennai National Highway near Sirukalappur, showing a large crowd of villagers gathered on the road. The crowd, consisting of men in shirts and veshti and women in colorful sarees, is seen from behind, holding placards and banners (unreadable) to demand justice. The road stretches into the distance, with a few vehicles stopped or moving slowly in the background. The scene captures the public outcry and the scale of the community’s involvement in the case. The lighting is bright daylight, with the sun casting long shadows from the people and trees lining the road. The colors are vibrant, with the reds, yellows, and blues of the sarees and shirts standing out against the grey asphalt and green trees. The camera is positioned at a distance, providing a panoramic view of the protest. The mood is one of collective grief and determination, reflecting the impact of the tragedy on the local community. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.",
+   "source": "https://tamil.indianexpress.com/tamilnadu/trichy-woman-murder-case-accused-arrested-after-150-days-12869155",
+   "published": "2026-12-05T16:52:50+05:30",
+   "verification": "DRAFT (gemini/gemini-3-flash-preview) - NOT CLEAN, held from posting - problems: numbers not found in the article: 1000, 2024",
+   "note": "free-model draft gemini/gemini-3-flash-preview, 4 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261205/faa1588e0a7b0e7e.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261205/03c95a760bb4b9e5.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261205/8e8419ab18db406d.jpg"
-   ],
-   "real_photo": "ABP Nadu"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261205/b9fa2db5e2236dc0.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261205/86b6fb271a7c915c.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261205/56fc000f32b8ba9f.jpg"
+   ]
   }
  ]
 }
