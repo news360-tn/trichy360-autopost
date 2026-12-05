@@ -3,45 +3,120 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/05/drought-relief-to-follow-survey-minister-r-vinoth",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/05/ரேஷன்-அரிசி-கடத்தியவா்-குண்டா்-தடுப்புச்-சட்டத்தில்-கைது",
   "candidate filter: collected=1",
   "to write: 1 Trichy district candidates (max 1 stories)",
   "round: top 1 of 1 candidates",
   "candidates waiting: 1 Trichy; time left 79 min",
   "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
-  "NOT filed (N) கணக்கெடுப்புக்குப் பின்னா் வறட்சி நிவாரணம்: அமைச்ச: not Trichy district news (the story's first lines name another place and no Trichy place)",
-  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 0}, time left 76 min",
-  "filed: 0 Trichy district stories (target 1), reels only",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
+  "posting job started at once",
+  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 75 min",
+  "filed: 1 Trichy district stories (target 1), reels only",
   "queue: 0 news waiting to be written",
   "All News sheet: {\"ok\":true,\"added\":1,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3.6-flash (43s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
-  "ok gemini/gemini-3.5-flash (41s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
-  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok gemini/gemini-3-flash-preview (12s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "ok groq/openai/gpt-oss-120b (6s)",
+  "ok gemini/gemini-3-flash-preview (14s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing ",
+  "ok gemini/gemini-3-flash-preview (42s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok gemini/gemini-3-flash-preview (18s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok gemini/gemini-3-flash-preview (12s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
+  "ok groq/openai/gpt-oss-120b (4s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "ok groq/openai/gpt-oss-120b (6s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "switching away from groq/openai/gpt-oss-120b for 10 min",
-  "ok groq/qwen/qwen3.8-27b (1s)"
+  "ok groq/qwen/qwen3.8-27b (1s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
  ],
- "stories": []
+ "stories": [
+  {
+   "tamil_headline": "திருச்சியில் ரேஷன் அரிசி கடத்தியவர் குண்டர் சட்டத்தில் கைது: 3,000 கிலோ அரிசி பறிமுதல்",
+   "english_headline": "Ration rice smuggler Anwar Basha arrested under Goondas Act in Trichy; 3,000 kg rice seized",
+   "category": "Crime & Safety",
+   "location": "Ponmalai Vivekananda Nagar, Trichy district",
+   "importance": "Medium",
+   "scope": "district",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "குண்டர் சட்டம்",
+    "loc": "பொன்மலை, திருச்சி",
+    "hl1": "திருச்சியில் ரேஷன் அரிசி கடத்தியவர் கைது",
+    "hl2": "குண்டர் சட்டத்தில் அதிரடி",
+    "slides": [
+     {
+      "title": "யார் அவர்?",
+      "lines": [
+       "திருச்சி பொன்மலையில் வசிக்கும் <b>அன்வர் பாஷா</b>",
+       "தருமபுரி மாவட்டத்தைச் சேர்ந்த 42 வயது நபர்",
+       "ரேஷன் அரிசி கடத்திய வழக்கில் கைது"
+      ]
+     },
+     {
+      "title": "என்ன நடந்தது?",
+      "lines": [
+       "கடந்த நவம்பர் 11-ல் <b>3,000 கிலோ</b> அரிசி கடத்தல்",
+       "இவர் மீது ஏற்கனவே 5 வழக்குகள் நிலுவையில் உள்ளன",
+       "தொடர் குற்றச்செயல்களில் ஈடுபட்டதால் நடவடிக்கை"
+      ]
+     },
+     {
+      "title": "காவல்துறை அதிரடி",
+      "lines": [
+       "காவல் ஆணையர் ரூபேஷ்குமார் மீனா உத்தரவு",
+       "கள்ளச்சந்தை தடுப்புச் சட்டத்தின் கீழ் கைது",
+       "திருச்சியில் இதுவரை 5 பேர் மீது நடவடிக்கை"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "திருச்சியில் 3,000 கிலோ ரேஷன் அரிசி கடத்திய வழக்கில் அன்வர் பாஷா என்பவர் குண்டர் தடுப்புச் சட்டத்தின் கீழ் கைது செய்யப்பட்டார். தருமபுரி மாவட்டத்தைச் சேர்ந்த 42 வயது அன்வர் பாஷா, திருச்சி பொன்மலை விவேகானந்தர் நகரில் வசித்து வந்தார். இவர் கடந்த நவம்பர் 11ஆம் தேதி 3,000 கிலோ ரேஷன் அரிசியைக் கடத்தியதாகக் குடிமைப்பொருள் வழங்கல் குற்றப்புலனாய்வுத் துறை போலீசாரால் கைது செய்யப்பட்டார். அன்வர் பாஷா மீது ஏற்கனவே ரேஷன் அரிசி கடத்தல் தொடர்பாக 5 வழக்குகள் நிலுவையில் உள்ளன. இவர் தொடர்ந்து குற்றச்செயல்களில் ஈடுபட்டு வந்ததால், இவரைத் தடுப்புக் காவலில் வைக்க காவல் துணை கண்காணிப்பாளர் வின்சென்ட் மற்றும் ஆய்வாளர் அரங்கன் ஆகியோர் பரிந்துரை செய்தனர். இதன்படி, திருச்சி மாநகர காவல் ஆணையர் ரூபேஷ்குமார் மீனா, அன்வர் பாஷாவை கள்ளச்சந்தை தடுப்புச் சட்டத்தின் கீழ் கைது செய்ய சனிக்கிழமை உத்தரவிட்டார். திருச்சி மாவட்டத்தில் இதுவரை ரேஷன் அரிசி கடத்திய 5 பேர் மீது கள்ளச்சந்தை தடுப்புச் சட்டத்தின் கீழ் நடவடிக்கை எடுக்கப்பட்டுள்ளது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 திருச்சியில் 3,000 கிலோ ரேஷன் அரிசி கடத்தியவர் குண்டர் சட்டத்தில் கைது!\n\n📰 முழு விவரம்:\nதிருச்சியில் ரேஷன் அரிசி கடத்தலில் ஈடுபட்ட அன்வர் பாஷா என்பவர் குண்டர் தடுப்புச் சட்டத்தின் கீழ் சனிக்கிழமை கைது செய்யப்பட்டார். தருமபுரி மாவட்டத்தைச் சேர்ந்த 42 வயது அன்வர் பாஷா, திருச்சி பொன்மலை விவேகானந்தர் நகரில் வசித்து வந்தார். இவர் கடந்த நவம்பர் 11ஆம் தேதி 3,000 கிலோ ரேஷன் அரிசியைக் கடத்திய வழக்கில் ஏற்கனவே கைது செய்யப்பட்டிருந்தார். இவர் மீது ஏற்கனவே 5 அரிசி கடத்தல் வழக்குகள் நிலுவையில் உள்ளன. தொடர்ந்து குற்றங்களில் ஈடுபட்டு வந்ததால், காவல் ஆணையர் ரூபேஷ்குமார் மீனா இவரை கள்ளச்சந்தை தடுப்புச் சட்டத்தின் கீழ் கைது செய்ய உத்தரவிட்டார்.\n\n📍 இடம்: பொன்மலை விவேகானந்தர் நகர், திருச்சி\n🗓️ நாள்: 5 டிசம்பர் 2026\n👮 நடவடிக்கை: குண்டர் சட்டத்தில் கைது\nℹ️ மக்கள் கவனத்திற்கு: ரேஷன் அரிசி கடத்தல் தொடர்பான புகார்களை அதிகாரிகளுக்குத் தெரிவிக்கலாம்.\n\nTrichy ration rice smuggling arrest Anwar Basha | Trichy news\n📍 Ponmalai, Trichy | 06 December 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Ponmalai #CrimeNews #திருச்சி",
+   "prompts": "A large pile of white rice sacks, totaling 3,000 kg, sits on the ground in the foreground, representing the seized ration rice. Behind the sacks, a group of Tamil Nadu police officers in khaki uniforms stand with their backs to the camera, overseeing the scene. The setting is the exterior of a government office in Ponmalai Vivekananda Nagar, Trichy, with a plain concrete building facade visible in the background. The police officers are arranged in a line, facing the rice pile, indicating an official seizure operation. No vehicles are present in the immediate frame. The lighting is bright morning sun, casting sharp shadows from the sacks and officers onto the paved ground. The colors are vivid, with the bright white of the rice contrasting against the khaki uniforms and the grey concrete of the building. The mood is serious and official. The camera is a professional DSLR at 35 mm, positioned at eye level, capturing the full height of the rice pile and the officers in a central composition. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.\n---\nA close-up shot focuses on the texture of the white rice spilling from an open sack, highlighting the quantity and nature of the seized goods. The sack is placed on a simple wooden table or the ground, with the rough burlap texture clearly visible. In the blurred background, the khaki uniform of a police officer is partially visible, suggesting supervision. The location is the same government office exterior in Ponmalai Vivekananda Nagar. The lighting is warm golden-hour light, enhancing the natural colors of the rice and the sack. The mood is calm and factual. The camera is a professional DSLR at 35 mm, using a shallow depth of field to keep the rice in sharp focus while blurring the background. The frame is centered on the rice, emphasizing the scale of the smuggling case. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.\n---\nA wide shot shows the exterior of the Trichy Civil Supplies Crime Investigation Department office in Ponmalai Vivekananda Nagar. The building is a two-storey government structure with a simple architectural style. In the courtyard, a large group of police officers in khaki uniforms stands in formation, facing a pile of rice sacks. The police Commissioner and other officials are visible among the group, though their faces are not distinct. The scene captures the aftermath of the arrest and seizure. The lighting is bright midday sun, creating a clear and sharp image. The colors are natural, with the green of nearby trees adding contrast to the grey building and khaki uniforms. The mood is orderly and administrative. The camera is a professional DSLR at 35 mm, positioned slightly high to capture the entire courtyard and the building facade in a balanced composition. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/05/ரேஷன்-அரிசி-கடத்தியவா்-குண்டா்-தடுப்புச்-சட்டத்தில்-கைது",
+   "published": "2026-12-05T20:40:30.819Z",
+   "verification": "DRAFT (gemini/gemini-3-flash-preview) - NOT CLEAN, held from posting - problems: sentence 1 (one-line story) has 16 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences",
+   "note": "free-model draft gemini/gemini-3-flash-preview, 3 attempt(s), 1 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796504121/trichy360/bw6pgvqbdyb7rcfsj6nm.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796504125/trichy360/b0ccs3ojqtfmuspiyrfg.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796504128/trichy360/vrkeu9hxyopgcmxqkzeu.jpg"
+   ]
+  }
+ ]
 }
