@@ -545,6 +545,10 @@ def ready(row):
             log("SKIP", row.get("story_id"), "filed more than 24 h ago - not posted to any page or platform")
             import expired
             expired.mark("instagram", "+".join(pages_of(row)), row.get("story_id"), "filed more than 24 h ago - not posted")
+            try:      # owner 5 Dec: the Sheet row shows 'Expired' (queue_ no longer lists it, so this is sent once per story)
+                bridge_post("expire", {"row": row["row"], "story_id": row.get("story_id")})
+            except Exception as e:
+                log("Sheet status not set to Expired:", str(e)[:120])
         return False
     if not row.get("images") or not row.get("slides_spec"):
         return False

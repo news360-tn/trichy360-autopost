@@ -86,6 +86,7 @@ function doPost(e) {
     if (body.action === 'commentNew') return json_(commentNew_(body));
     if (body.action === 'posted') return json_(posted_(body));
     if (body.action === 'error') return json_(error_(body));
+    if (body.action === 'expire') return json_(expire_(body));      // owner 5 Dec: old news (filed more than 24 h ago) is Expired in the Sheet
     if (body.action === 'addStories') return json_(addStories_(body));
     if (body.action === 'archiveNews') return json_(archiveNews_(body));
     if (body.action === 'reoffer') return json_(reoffer_(body));
@@ -294,6 +295,16 @@ function emailBody_(r, b, label, kindLabel, time, test) {
 
 function appendNote_(sh, row, oldNotes, text) {
   sh.getRange(row, C.notes).setValue((oldNotes ? oldNotes + '\n' : '') + text);
+}
+
+function expire_(b) {      // owner 5 Dec: a news filed more than 24 h ago is not posted - its Sheet row says 'Expired'
+  var sh = sheet_();
+  var sid = String(sh.getRange(b.row, C.story_id).getValue() || '');
+  if (sid !== String(b.story_id || '')) return { ok: false, error: 'row moved (found ' + sid + ')' };
+  var cur = String(sh.getRange(b.row, C.post_status).getValue() || '').trim().toLowerCase();
+  if (/^(posted|partly posted|skipped|expired)/.test(cur)) return { ok: true, skipped: cur };      // already done - nothing to change
+  sh.getRange(b.row, C.post_status).setValue('Expired (older than 24 h - not posted)');
+  return { ok: true };
 }
 
 function error_(b) {
