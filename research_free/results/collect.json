@@ -3,193 +3,45 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/wage-labourer-in-female-murder-case-arrested/4395673",
-  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/fire-breaks-out-at-private-hospital-in-trichy/4395665",
-  "candidate filter: collected=2",
-  "to write: 2 Trichy district candidates (max 2 stories)",
-  "round: top 2 of 2 candidates",
-  "candidates waiting: 2 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/fire-breaks-o",
-  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/wage-labourer",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})",
-  "posting job started at once",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4, 'pollinations': 1})",
-  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 76 min",
-  "filed: 2 Trichy district stories (target 2), reels only",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/05/drought-relief-to-follow-survey-minister-r-vinoth",
+  "candidate filter: collected=1",
+  "to write: 1 Trichy district candidates (max 1 stories)",
+  "round: top 1 of 1 candidates",
+  "candidates waiting: 1 Trichy; time left 79 min",
+  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
+  "NOT filed (N) கணக்கெடுப்புக்குப் பின்னா் வறட்சி நிவாரணம்: அமைச்ச: not Trichy district news (the story's first lines name another place and no Trichy place)",
+  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 0}, time left 76 min",
+  "filed: 0 Trichy district stories (target 1), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":2,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":1,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok gemini/gemini-3.6-flash (43s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
-  "fail gemini/gemini-3.6-flash: Expecting ',' delimiter: line 1 column 1203 (char 1202)",
-  "poor answer - skipped for 30 min: gemini/gemini-3.6-flash",
-  "fail gemini/gemini-3.5-flash: Expecting ',' delimiter: line 39 column 3 (char 1187)",
-  "poor answer - skipped for 30 min: gemini/gemini-3.5-flash",
-  "ok gemini/gemini-3-flash-preview (10s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail gemini/gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "poor answer - skipped for 30 min: gemini/gemini-3.5-flash",
-  "ok gemini/gemini-3-flash-preview (13s)",
+  "ok gemini/gemini-3.5-flash (41s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3-flash-preview (11s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3-flash-preview (11s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3-flash-preview (7s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
   "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
   "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
-  "ok groq/openai/gpt-oss-120b (3s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok groq/openai/gpt-oss-120b (5s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "ok groq/openai/gpt-oss-120b (2s)",
-  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "ok groq/openai/gpt-oss-120b (5s)",
+  "ok groq/openai/gpt-oss-120b (6s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "switching away from groq/openai/gpt-oss-120b for 10 min",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7"
+  "ok groq/qwen/qwen3.8-27b (1s)"
  ],
- "stories": [
-  {
-   "tamil_headline": "திருச்சியில் தனியார் மருத்துவமனையில் தீ விபத்து: 13 நோயாளிகள் பத்திரமாக மீட்பு",
-   "english_headline": "Fire accident at private hospital in Trichy Thennoor; 13 patients rescued safely",
-   "category": "Crime & Safety",
-   "location": "Thennoor, Trichy district",
-   "importance": "High",
-   "scope": "local",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "தீ விபத்து",
-    "loc": "தென்னூர், திருச்சி",
-    "hl1": "திருச்சியில் மருத்துவமனையில் தீ விபத்து",
-    "hl2": "13 நோயாளிகள் மீட்பு",
-    "slides": [
-     {
-      "title": "என்ன நடந்தது?",
-      "lines": [
-       "தென்னூர் <b>க்யூமெட்</b> தனியார் மருத்துவமனையில் தீ விபத்து",
-       "இன்று காலை <b>6 மணி</b> அளவில் விபத்து நிகழ்ந்தது",
-       "மின் ஒயர்களில் ஏற்பட்ட மின்கசிவு காரணமாகத் தீப்பிடித்தது"
-      ]
-     },
-     {
-      "title": "பரவிய தீ",
-      "lines": [
-       "தரைதளத்தில் தொடங்கிய தீ மற்ற தளங்களுக்குப் பரவியது",
-       "1, 2 மற்றும் 3-ம் தளங்களுக்குத் தீ வேகமாகப் பரவியது",
-       "நோயாளிகள் மற்றும் ஊழியர்களுக்கு மூச்சுத்திணறல் ஏற்பட்டது"
-      ]
-     },
-     {
-      "title": "மீட்பு நடவடிக்கை",
-      "lines": [
-       "தீயணைப்பு வீரர்கள் <b>13 நோயாளிகளை</b> பத்திரமாக மீட்டனர்",
-       "உறவினர்கள் மற்றும் ஊழியர்களும் மீட்கப்பட்டனர்",
-       "இந்த விபத்தில் யாருக்கும் காயம் ஏற்படவில்லை"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "திருச்சி தென்னூர் மருத்துவமனையில் தீ விபத்து: 13 நோயாளிகள் பத்திரமாக மீட்கப்பட்டனர். திருச்சி தென்னூர் பகுதியில் உள்ள க்யூமெட் தனியார் மருத்துவமனையில் இன்று டிசம்பர் 5ஆம் தேதி காலை 6 மணி அளவில் இந்த விபத்து நிகழ்ந்தது. மருத்துவமனையின் தரைதளத்தில் இருந்த மின் ஒயர்களில் ஏற்பட்ட மின்கசிவு காரணமாகத் தீப்பிடித்தது. இந்தத் தீ வேகமாக முதல், இரண்டு மற்றும் மூன்றாம் தளங்களுக்குப் பரவியது. இதனால் அங்கு சிகிச்சை பெற்று வந்த 13 நோயாளிகள் மற்றும் ஊழியர்களுக்கு மூச்சுத்திணறல் ஏற்பட்டது. தகவலறிந்து சம்பவ இடத்திற்கு வந்த கண்டோன்மென்ட் தீயணைப்பு வீரர்கள் அனைவரையும் பத்திரமாக மீட்டனர். இந்தத் தீ விபத்தில் யாருக்கும் காயம் ஏற்படவில்லை. தில்லைநகர் போலீசார் இது குறித்து விசாரணை நடத்தி வருகின்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 திருச்சியில் தனியார் மருத்துவமனையில் தீ விபத்து: 13 நோயாளிகள் பத்திரமாக மீட்பு\n\n📰 முழு விவரம்:\nதிருச்சி தென்னூர் பகுதியில் உள்ள க்யூமெட் தனியார் மருத்துவமனையில் இன்று (டிச. 5) காலை 6 மணி அளவில் தீ விபத்து ஏற்பட்டது. தரைதளத்தில் ஏற்பட்ட மின்கசிவு காரணமாகத் தீப்பிடித்து, மற்ற தளங்களுக்கும் வேகமாகப் பரவியது. இதனால் நோயாளிகள் மற்றும் ஊழியர்களுக்கு மூச்சுத்திணறல் ஏற்பட்டது. கண்டோன்மென்ட் தீயணைப்பு வீரர்கள் விரைந்து வந்து 13 நோயாளிகள் மற்றும் ஊழியர்களைப் பத்திரமாக மீட்டனர். இந்த விபத்தில் யாருக்கும் காயம் ஏற்படவில்லை. தில்லைநகர் போலீசார் விசாரணை நடத்தி வருகின்றனர்.\n\n📍 இடம்: தென்னூர், திருச்சி\n🗓️ நாள்: 05 டிசம்பர் 2026\n🕘 நேரம்: காலை 6 மணி\n👮 நடவடிக்கை: தீயணைப்பு வீரர்கள் மீட்புப் பணியில் ஈடுபட்டனர்; போலீசார் விசாரணை.\n\nTrichy Thennoor hospital fire accident today | Trichy news\n📍 Thennoor, Trichy | 05 Dec 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Thennoor #FireAccident #திருச்சி",
-   "prompts": "A raging fire engulfs the three‑storey Qumet private hospital in Thennoor as thick black smoke billows upward. The blaze is seen licking the ground‑floor roof and climbing toward the second and third floors, clearly showing the source of the emergency. PLACE: The hospital is a modest concrete building on a busy street of Thennoor, with a small parking area in front and a few palm trees lining the sidewalk. PEOPLE: Firefighters in khaki uniforms, seen from behind, rush toward the entrance, hoses in hand; a few blurred figures of hospital staff and relatives stand at a safe distance, heads lowered. VEHICLES/OBJECTS: A red fire engine is parked beside the building, its ladder extended toward the roof; flames illuminate the electrical wires sparking on the façade. TIME+LIGHT+WEATHER: Early morning, soft golden light of 6 am, clear sky, the fire’s orange glow contrasts with the pale daylight. COLOUR+MOOD: Vivid oranges and reds of the fire against the muted grey of the hospital, a tense but controlled atmosphere. CAMERA+FRAME: DSLR, 35 mm, eye‑level shot, the burning hospital dominates the centre of the frame with the fire engine and firefighters positioned to the left, creating a balanced composition. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.\n---\nA close‑up view of a firefighter’s gloved hand holding a rescued patient’s wrist as the patient, wrapped in a white hospital sheet, is guided toward the fire engine. PLACE: The foreground shows the concrete steps of the hospital’s ground floor, with the building’s burnt façade blurred in the background. PEOPLE: Only the firefighter’s back and the patient’s upper body are visible; other rescuers and relatives are out of focus in the distance, ensuring anonymity. VEHICLES/OBJECTS: The red fire engine’s open rear door is visible, with a stretcher inside; a charred electrical cable hangs from the wall, hinting at the cause. TIME+LIGHT+WEATHER: Morning light creates strong shadows, highlighting the steam rising from the patient’s breath. COLOUR+MOOD: Warm reds of the fire engine contrast with the cool white of the sheet and the soot‑blackened wall, conveying urgency yet calm rescue. CAMERA+FRAME: DSLR, 35 mm, slightly low angle, the rescued patient occupies the centre, the firefighter’s arm leading the eye toward the fire engine, with a clean foreground of the hospital steps. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.",
-   "source": "https://www.dinamalar.com/news/tamil-nadu-news/fire-breaks-out-at-private-hospital-in-trichy/4395665",
-   "published": "2026-12-05T21:02:02+05:30",
-   "verification": "DRAFT (gemini/gemini-3-flash-preview) - fact-check: no problems found",
-   "note": "free-model draft gemini/gemini-3-flash-preview, 2 attempt(s), 0 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261205/5a61c26c1ee5ad59.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261205/50663b01df7a4f82.jpg"
-   ]
-  },
-  {
-   "tamil_headline": "சிறுகனூர் அருகே பெண் கொலை: 150 நாட்களுக்குப் பின் கூலித் தொழிலாளி கைது",
-   "english_headline": "Laborer arrested 150 days after woman's murder near Siruganur in Trichy district",
-   "category": "Crime & Safety",
-   "location": "Sirukalappur near Siruganur, Trichy district",
-   "importance": "Medium",
-   "scope": "local",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "கொலை வழக்கு",
-    "loc": "சிறுகனூர், திருச்சி",
-    "hl1": "சிறுகனூரில் பெண் கொலை: வாலிபர் கைது",
-    "hl2": "150 நாட்களுக்குப் பின்",
-    "slides": [
-     {
-      "title": "என்ன நடந்தது?",
-      "lines": [
-       "சிறுகனூர் அருகே <b>32 வயது</b> பெண் கொலை",
-       "கடந்த ஜூன் 30ஆம் தேதி நடந்த சம்பவம்",
-       "150 நாட்களுக்குப் பின் குற்றவாளி கைது"
-      ]
-     },
-     {
-      "title": "பின்னணி",
-      "lines": [
-       "சிறுகளப்பூரைச் சேர்ந்த பெண் ஜூன் 30ல் மாயம்",
-       "இரவு 10 மணிக்கு ஆட்டுப்பட்டிக்குச் சென்றார்",
-       "ஏரிக்கரையில் சடலமாக மீட்கப்பட்டார்"
-      ]
-     },
-     {
-      "title": "போலீஸ் நடவடிக்கை",
-      "lines": [
-       "காணக்கிளியநல்லூர் போலீசார் தீவிர விசாரணை",
-       "அதே ஊரைச் சேர்ந்த <b>22 வயது</b> வாலிபர் கைது",
-       "கஞ்சா போதையில் கொலை செய்ததாக வாக்குமூலம்"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "சிறுகனூர் அருகே பெண் கொலை வழக்கில் 150 நாட்களுக்குப் பின் வாலிபர் கைது. திருச்சி மாவட்டம் சிறுகனூர் அருகே சிறுகளப்பூரைச் சேர்ந்த 32 வயது பெண் கடந்த ஜூன் மாதம் கொலை செய்யப்பட்டார். ஜூன் 30ஆம் தேதி இரவு 10 மணி அளவில் ஆட்டுப்பட்டிக்குச் சென்ற அவர் வீடு திரும்பவில்லை. இரண்டு நாட்களுக்குப் பின் அதே பகுதியில் உள்ள ஏரிக்கரையில் அவர் சடலமாக மீட்கப்பட்டார். காணக்கிளியநல்லூர் போலீசார் இந்த வழக்கை 150 நாட்களாகத் தீவிரமாக விசாரித்து வந்தனர். இந்நிலையில் அதே ஊரில் பன்றி வளர்க்கும் கூலித் தொழிலாளியான 22 வயது இளைஞரை போலீசார் நேற்று முன்தினம் கைது செய்தனர். சம்பவத்தன்று கஞ்சா போதையில் இருந்த அந்த இளைஞர், பெண்ணை வழிமறித்துப் பாலியல் வன்கொடுமை செய்து கொலை செய்ததாகப் போலீசார் தெரிவித்தனர். நீண்ட நாட்களுக்குப் பின் குற்றவாளி பிடிபட்டது அந்தப் பகுதியில் பரபரப்பை ஏற்படுத்தியுள்ளது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 சிறுகனூர் அருகே பெண் கொலை: 150 நாட்களுக்குப் பின் கூலித் தொழிலாளி கைது\n\n📰 முழு விவரம்:\nதிருச்சி மாவட்டம் சிறுகனூர் அருகே சிறுகளப்பூரைச் சேர்ந்த 32 வயது பெண் கடந்த ஜூன் 30ஆம் தேதி இரவு 10 மணி அளவில் ஆட்டுப்பட்டிக்குச் சென்றபோது மாயமானார். இரண்டு நாட்களுக்குப் பின் ஏரிக்கரையில் அவர் சடலமாக மீட்கப்பட்டார். காணக்கிளியநல்லூர் போலீசார் 150 நாட்களாக விசாரணை நடத்தி வந்த நிலையில், தற்போது அதே ஊரைச் சேர்ந்த 22 வயது கூலித் தொழிலாளியைக் கைது செய்துள்ளனர். கஞ்சா போதையில் இருந்த அவர், பெண்ணைப் பாலியல் வன்கொடுமை செய்து கொலை செய்ததாகப் போலீசார் தெரிவித்துள்ளனர்.\n\n📍 இடம்: சிறுகளப்பூர், சிறுகனூர் அருகே, திருச்சி.\n🗓️ சம்பவம்: ஜூன் 30, 2026 இரவு 10 மணி.\n👮 நடவடிக்கை: 150 நாட்களுக்குப் பின் 22 வயது வாலிபர் கைது.\n\nதேவைப்படுவோருக்கு Share செய்யுங்கள்\n\nSiruganur woman murder case arrest | Trichy crime news\n📍 Sirukalappur, Trichy | 05 December 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Siruganur #CrimeNews #திருச்சி",
-   "prompts": "A quiet, rural lake bank near Sirukalappur village in Trichy district at dusk, dry scrub vegetation and thorny bushes, a narrow dirt path leading to the water, a white police jeep with blue and red lights parked in the distance, two police officers in khaki uniforms seen from behind investigating the area, overcast sky, somber atmosphere, wide cinematic view. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.\n---\nClose-up of a police station entrance in Trichy district at night, the yellow light from the station porch illuminating a parked police motorcycle, a pair of handcuffs resting on a wooden table inside the station visible through a window, blurred village road in the background, realistic textures, moody lighting, no faces, no text. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.",
-   "source": "https://www.dinamalar.com/news/tamil-nadu-news/wage-labourer-in-female-murder-case-arrested/4395673",
-   "published": "2026-12-05T21:00:51+05:30",
-   "verification": "DRAFT (gemini/gemini-3-flash-preview) - NOT CLEAN, held from posting - problems: fact-check: The caption incorrectly states the year as 2026, which is not in the article and is a future date",
-   "note": "free-model draft gemini/gemini-3-flash-preview, 2 attempt(s), 1 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796490321/trichy360/nwtlslonaedsszulpoai.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261205/e8d8ce4c55d2d9e5.jpg"
-   ]
-  }
- ]
+ "stories": []
 }
