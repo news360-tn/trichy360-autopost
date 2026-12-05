@@ -52,7 +52,8 @@
    "score": 10.0,
    "power_cut": false,
    "listed_at": "2026-12-06T02:18:16.476352+05:30",
-   "picked_at": "2026-12-06T04:30:20.548355+05:30"
+   "picked_at": "2026-12-06T04:30:20.548355+05:30",
+   "posted": true
   },
   "C7e6c070": {
    "id": "C7e6c070",
@@ -65,7 +66,8 @@
    "score": 13.58,
    "power_cut": true,
    "listed_at": "2026-12-06T04:27:41.779378+05:30",
-   "picked_at": "2026-12-06T04:30:20.548345+05:30"
+   "picked_at": "2026-12-06T04:30:20.548345+05:30",
+   "refused": "not filed: all free models failed: no usable answer from the models"
   },
   "C8d06392": {
    "id": "C8d06392",
@@ -78,7 +80,8 @@
    "score": 10.95,
    "power_cut": false,
    "listed_at": "2026-12-06T04:27:41.779378+05:30",
-   "picked_at": "2026-12-06T04:30:20.548349+05:30"
+   "picked_at": "2026-12-06T04:30:20.548349+05:30",
+   "posted": true
   },
   "Cf1141b9": {
    "id": "Cf1141b9",
@@ -91,7 +94,8 @@
    "score": 10.95,
    "power_cut": false,
    "listed_at": "2026-12-06T04:27:41.779378+05:30",
-   "picked_at": "2026-12-06T04:30:20.548352+05:30"
+   "picked_at": "2026-12-06T04:30:20.548352+05:30",
+   "posted": true
   },
   "C4b4be2f": {
    "id": "C4b4be2f",
@@ -654,7 +658,10 @@
     "C7e6c070",
     "C8d06392",
     "Cf1141b9"
-   ]
+   ],
+   "refused": {
+    "C7e6c070": "not filed: all free models failed: no usable answer from the models"
+   }
   }
  },
  "retry": {},
