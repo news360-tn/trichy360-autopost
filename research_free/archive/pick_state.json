@@ -97,7 +97,8 @@
    "score": 10.04,
    "power_cut": false,
    "late_listed": true,
-   "listed_at": "2026-12-07T00:26:12.599343+05:30"
+   "listed_at": "2026-12-07T00:26:12.599343+05:30",
+   "picked_at": "2026-12-07T00:29:46.467233+05:30"
   },
   "C803c0d6": {
    "id": "C803c0d6",
@@ -597,8 +598,16 @@
    ],
    "sent": false,
    "deadline": "2026-12-07T01:26:12.599343+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 1 of 3 by insights",
+    "ids": [
+     "Ce4e50b7"
+    ],
+    "at": "2026-12-07T00:29:46.467217+05:30"
+   },
+   "written": [
+    "Ce4e50b7"
+   ]
   }
  },
  "retry": {},
