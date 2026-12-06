@@ -3,40 +3,42 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/06/துறையூா்-பகுதிகளில்-இன்று-மின்-தடை-4",
-  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/06/துவரங்குறிச்சியில்-நாளை-மின்-தடை",
-  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/tvk-aiadmk-criticises-palaniswami-for-only-reels-record/4396567",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/06/சிறுகனூா்-பகுதிகளில்-இன்று-மின்-தடை",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/06/திருச்சியில்-23-ஆயிரம்-மாணவா்களுக்கு-விலையில்லா-சைக்கிள்கள்-வழங்க-ஏற்பாடு",
+  "manual link added: https://pukaarpetti.dailythanthi.com/transportation/news-69072",
   "candidate filter: collected=3",
   "to write: 3 Trichy district candidates (max 3 stories)",
   "round: top 3 of 3 candidates",
   "candidates waiting: 3 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/tvk-aiadmk-cr",
+  "try (N) manual=True: https://pukaarpetti.dailythanthi.com/transportation/news-690",
   "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
   "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
+  "NOT filed (N) சிறுகனூா் பகுதிகளில் இன்று மின் தடை: duplicate after write",
   "auto images: 1 of 1 stories ({'pollinations': 3})",
   "posting job started at once",
-  "auto images: 1 of 1 stories ({'pollinations': 6})",
-  "auto images: 1 of 1 stories ({'pollinations': 8})",
-  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 3}, time left 77 min",
-  "filed: 3 Trichy district stories (target 3), reels only",
+  "auto images: 1 of 1 stories ({'pollinations': 5})",
+  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 2}, time left 78 min",
+  "filed: 2 Trichy district stories (target 3), reels only",
   "queue: 0 news waiting to be written",
   "All News sheet: {\"ok\":true,\"added\":3,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.5-flash",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
+  "dead for this round: gemini/gemini-3-flash-preview",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "dead for this round: groq/openai/gpt-oss-120b",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
@@ -44,222 +46,163 @@
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok groq/qwen/qwen3.8-27b (4s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "ok groq/qwen/qwen3.8-27b (0s)",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok groq/qwen/qwen3.8-27b (0s)",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
   "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "ok anthropic/claude-haiku-5-5",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "ok groq/qwen/qwen3.8-27b (7s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "ok groq/qwen/qwen3.8-27b (5s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
   "switching away from groq/qwen/qwen3.8-27b for 10 min",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "switching away from groq/qwen/qwen3.8-27b for 10 min",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok groq/qwen/qwen3.8-27b (4s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok groq/qwen/qwen3.8-27b (1s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5"
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
  ],
  "stories": [
   {
-   "tamil_headline": "துவரங்குறிச்சியில் நாளை காலை 10 முதல் மாலை 3 மணி வரை மின் தடை",
-   "english_headline": "Power cut in Thuvarankurichi area of Manapparai tomorrow (Tuesday) from 10 AM to 3 PM for substation maintenance",
-   "category": "மின் தடை",
-   "location": "Thuvarankurichi substation area, Manapparai, Trichy district",
+   "tamil_headline": "திருச்சியில் 23 ஆயிரம் மாணவர்களுக்கு விலையில்லா சைக்கிள்கள்",
+   "english_headline": "Free cycles for 23,000 Plus One students in Trichy district; scheme launched by the Chief Minister on 23 December",
+   "category": "Education",
+   "location": "Trichy district",
    "importance": "High",
-   "scope": "local",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "மின் தடை",
-    "loc": "துவரங்குறிச்சி, மணப்பாறை",
-    "hl1": "துவரங்குறிச்சியில் நாளை மின் தடை",
-    "hl2": "காலை 10 – மாலை 3 மணி",
-    "slides": [
-     {
-      "title": "எப்போது?",
-      "lines": [
-       "நாளை <b>செவ்வாய்க்கிழமை</b>",
-       "காலை <b>10 மணி</b> முதல் மாலை <b>3 மணி</b> வரை",
-       "துவரங்குறிச்சி துணை மின் நிலைய பராமரிப்புப் பணி"
-      ]
-     },
-     {
-      "title": "எந்தப் பகுதிகள்?",
-      "lines": [
-       "துவரங்குறிச்சி, அழகாபுரி, அக்கியம்பட்டி",
-       "நாட்டார்பட்டி, அதிகாரம், சடவேலாம்பட்டி",
-       "பழையபாளயம் உட்பட மொத்தம் <b>30</b> ஊர்கள்"
-      ]
-     },
-     {
-      "title": "மின்வாரியம்",
-      "lines": [
-       "மணப்பாறை மின்வாரிய செயற்பொறியாளர் ஏ. செந்தில்குமார் தகவல்",
-       "மின்சாரம் இல்லாத நேரத்தில் அவசர வேலைகளை முன்கூட்டியே",
-       "தேவையான குடிநீர், மொபைல் சார்ஜ் ஏற்பாடுகளைச் செய்யுங்கள்"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "துவரங்குறிச்சி பகுதியில் நாளை 5 மணி நேரம் மின்சாரம் இல்லாமல் இருக்கும். நாளை செவ்வாய்க்கிழமை காலை 10 மணி முதல் மாலை 3 மணி வரை மின்விநியோகம் நிறுத்தப்படும். இதற்குக் காரணம், மணப்பாறை அருகே உள்ள துவரங்குறிச்சி துணை மின் நிலையத்தில் பராமரிப்புப் பணி நடத்தப்படுவது. இதனால் துவரங்குறிச்சி, அழகாபுரி, அக்கியம்பட்டி, நாட்டார்பட்டி, அதிகாரம் உள்ளிட்ட பகுதிகளில் மின்சாரம் இருக்காது. மேலும் சடவேலாம்பட்டி, உசிலம்பட்டி, ஆலம்பட்டி, செவந்தாம்பட்டி, தெத்தூர், செவல்பட்டி ஆகிய பகுதிகளும் பாதிக்கப்படும். இதையடுத்து பிடாரப்பட்டி, வெங்கட்நாயக்கன்பட்டி, அடைக்கம்பட்டி, நல்லூர், கல்லுப்பட்டி, அயன்பொருவாய் ஆகிய ஊர்களிலும் மின்தடை இருக்கும். வேளக்குறிச்சி, மருங்காபுரி, காரைப்பட்டி, கரடிப்பட்டி, கஞ்சநாயக்கன்பட்டி ஆகிய பகுதிகளிலும் மின்சாரம் இருக்காது. கள்ளக்காம்பட்டி, சிங்கிலிப்பட்டி, எம் இடையப்பட்டி, பழையபாளயம் ஆகிய பகுதிகளிலும் இதே நேரத்தில் மின்தடை ஏற்படும். இத்தகவலை மணப்பாறை மின்வாரிய செயற்பொறியாளர் ஏ. செந்தில்குமார் தெரிவித்தார். மின்தடை நேரத்தில் தேவையான குடிநீர் மற்றும் மொபைல் சார்ஜ் ஏற்பாடுகளை முன்கூட்டியே செய்துகொள்ளுங்கள். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "⚡ துவரங்குறிச்சியில் நாளை மின் தடை: காலை 10 – மாலை 3 மணி வரை\n\n📰 முழு விவரம்:\nமணப்பாறையை அடுத்த துவரங்குறிச்சி துணை மின் நிலைய பராமரிப்புப் பணியால் நாளை செவ்வாய்க்கிழமை மின்சாரம் இருக்காது.\n🕘 நேரம்: காலை 10 மணி முதல் மாலை 3 மணி வரை\n🏘️ பகுதிகள்: துவரங்குறிச்சி, அழகாபுரி, அக்கியம்பட்டி, நாட்டார்பட்டி, அதிகாரம், சடவேலாம்பட்டி, உசிலம்பட்டி, ஆலம்பட்டி, இக்கரைக்கோசிக்குறிச்சி, செவந்தாம்பட்டி, தெத்தூர், செவல்பட்டி, பிடாரப்பட்டி, வெங்கட்நாயக்கன்பட்டி, அடைக்கம்பட்டி, நல்லூர், பில்லுப்பட்டி, கல்லுப்பட்டி, அயன்பொருவாய், வேளக்குறிச்சி, மருங்காபுரி, காரைப்பட்டி, கரடிப்பட்டி, கஞ்சநாயக்கன்பட்டி, கள்ளக்காம்பட்டி, சிங்கிலிப்பட்டி, எம். இடையப்பட்டி, பழையபாளயம்\n📞 தகவல்: மணப்பாறை மின்வாரிய செயற்பொறியாளர் ஏ. செந்தில்குமார்\n🔋 மொபைல் சார்ஜ், குடிநீர் போன்றவற்றை முன்கூட்டியே தயார் செய்துகொள்ளுங்கள்.\n\nThuvarankurichi power cut tomorrow 10 AM to 3 PM | Trichy news\n📍 துவரங்குறிச்சி, மணப்பாறை, திருச்சி மாவட்டம் | நாளை செவ்வாய்க்கிழமை\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Manapparai #மின்தடை #TrichyNews",
-   "prompts": "A TNEB lineman in khaki uniform and safety helmet stands on a ladder, working on a high-voltage transformer at the Thuvarankurichi substation. The location is the industrial-looking substation compound in Manapparai, Trichy district, surrounded by concrete fencing and electrical infrastructure. Several other TNEB technicians in khaki uniforms stand nearby, observing the work or holding tools, seen from behind or at a distance. The scene includes large grey transformers, thick black cables, and metal poles. The time is bright mid-morning, with strong sunlight casting sharp shadows on the concrete ground. The colors are vivid: the khaki of the uniforms, the grey of the concrete and metal, and the deep blue of the clear sky. The mood is professional and focused. The camera is a professional DSLR, 35 mm lens, eye level, with the lineman and transformer large and centered in the frame, ensuring the maintenance activity is the clear focal point. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail shot of a large, grey electrical transformer at the Thuvarankurichi substation, showing its cooling fins and connection points. The transformer is part of the substation maintenance work in Manapparai. In the blurred background, a TNEB lineman in khaki is visible working on a pole. The lighting is bright morning sun, highlighting the texture of the metal and the dust on the equipment. The colors are natural and crisp: metallic grey, khaki, and the blue sky. The mood is technical and precise. The camera is a professional DSLR, 35 mm lens, slightly high angle, focusing tightly on the transformer to emphasize the specific object being maintained, with a clean foreground of concrete ground. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of the Thuvarankurichi substation area in Manapparai, showing the entire compound with its concrete walls and electrical equipment. Several TNEB linemen in khaki uniforms are scattered around the site, some near poles, others near transformers, all engaged in maintenance tasks. The scene is set in the bright afternoon light, with long shadows stretching across the ground. The colors are vivid: the khaki uniforms, the grey concrete, the green of any nearby trees, and the clear blue sky. The mood is one of organized activity. The camera is a professional DSLR, 35 mm lens, slightly high angle, capturing the full scope of the substation and the workers, providing context to the power cut announcement. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/06/துவரங்குறிச்சியில்-நாளை-மின்-தடை",
-   "published": "2026-12-06T21:36:44.914Z",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b) - NOT CLEAN, held from posting - problems: numbers not found in the article: 30",
-   "note": "free-model draft anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b, 13 attempt(s), 1 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796594657/trichy360/ny3jpecryzsns74ntsy0.jpg",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796594664/trichy360/kwp89rwmz2optihj7nim.jpg",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796594673/trichy360/lf0wr5zjesa1cmov8nkf.jpg"
-   ]
-  },
-  {
-   "tamil_headline": "துறையூரில் இன்று மின்தடை: காலை 10 முதல் மதியம் 3 மணி வரை",
-   "english_headline": "Power cut today in Thuraiyur area from 10 AM to 3 PM for substation maintenance",
-   "category": "மின் தடை",
-   "location": "Thuraiyur, Trichy district",
-   "importance": "High",
-   "scope": "local",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "மின் தடை",
-    "loc": "துறையூர்",
-    "hl1": "துறையூரில் இன்று மின்தடை",
-    "hl2": "காலை 10 – மதியம் 3 மணி",
-    "slides": [
-     {
-      "title": "எப்போது?",
-      "lines": [
-       "திங்கள்கிழமை <b>07 டிசம்பர்</b>",
-       "காலை <b>10 மணி</b> முதல் மதியம் <b>3 மணி</b> வரை",
-       "துணை மின்நிலையப் பராமரிப்புப் பணி"
-      ]
-     },
-     {
-      "title": "எந்தப் பகுதிகள்?",
-      "lines": [
-       "துறையூர், முருகூர், கோணப்பாதை, சிறுநத்தம்",
-       "ஒக்கரை, கீரம்பூர், சொரத்தூர், நாகலாபுரம்",
-       "எரகுடி, வெங்கடேசபுரம், கலிங்கமுடையான்பட்டி உட்படப் பல"
-      ]
-     },
-     {
-      "title": "தகவல் யார்?",
-      "lines": [
-       "துறையூர் கோட்ட மின் செயற்பொறியாளர் பொன். ஆனந்தகுமார்",
-       "மின் விநியோகம் இருக்காது",
-       "மின்சாரம் தேவையான வேலைகளை முன்கூட்டியே முடியுங்கள்"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "துறையூர் மற்றும் சுற்றுப்பகுதிகளில் இன்று மின்தடை அமையும். திங்கள்கிழமை 07 டிசம்பர் அன்று காலை 10 மணி முதல் மதியம் 3 மணி வரை மின்விநியோகம் நிறுத்தப்படும். இதற்குக் காரணம் துணை மின்நிலையப் பராமரிப்புப் பணி. துறையூர், முருகூர், கோணப்பாதை, சிறுநத்தம், ஒக்கரை, கீரம்பூர், சொரத்தூர், நாகலாபுரம், எரகுடி, வெங்கடேசபுரம் உள்ளிட்ட பல பகுதிகள் இதில் சேர்க்கப்பட்டுள்ளன. இத்தகவலைத் துறையூர் கோட்ட மின் செயற்பொறியாளர் பொன். ஆனந்தகுமார் தெரிவித்தார். மின்சாரம் தேவைப்படும் வேலைகளை முன்கூட்டியே முடித்துக்கொள்ளுங்கள். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "⚡ துறையூரில் இன்று மின்தடை: காலை 10 – மதியம் 3 மணி வரை\n\n📰 முழு விவரம்:\nதுறையூர் கோட்டத்தில் துணை மின்நிலையப் பராமரிப்புப் பணி நடைபெறுவதால் திங்கள்கிழமை (07 டிசம்பர்) மின்சாரம் இருக்காது.\n🕘 நேரம்: காலை 10 மணி முதல் மதியம் 3 மணி வரை\n🏘️ பகுதிகள்: துறையூர், முருகூர், கோணப்பாதை, சிறுநத்தம், சிக்கத்தம்பூர், ஒக்கரை, கீரம்பூர், சொரத்தூர், நாகலாபுரம், காளியாம்பட்டி, அம்மாபட்டி, கரட்டாம்பட்டி, எரகுடி, வெங்கடேசபுரம், கலிங்கமுடையான்பட்டி உள்ளிட்ட பகுதிகள்\n📞 தகவல்: துறையூர் கோட்ட மின் செயற்பொறியாளர் பொன். ஆனந்தகுமார்\nℹ️ மின்சாரம் தேவையான பணிகளை முன்கூட்டியே முடித்துக்கொள்ளுங்கள்.\n\nThuraiyur power cut today 10 AM to 3 PM | Trichy news\n📍 துறையூர், திருச்சி மாவட்டம் | 07 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Thuraiyur #மின்தடை #TrichyNews",
-   "prompts": "A TNEB lineman in a khaki uniform and safety helmet stands on a metal ladder beside a steel electricity transformer at a substation in Thuraiyur, Trichy district, adjusting wires with a tool. The substation is fenced with grey concrete posts and a tall lattice tower rises behind him against a clear deep-blue sky with a few white clouds. Bright morning sun falls across the scene, creating strong light and shadow on the metal equipment and the green leaves of a tree at the edge of the frame. Vivid, natural colours: the khaki uniform, the rich green foliage, and the bright yellow and red warning signs on the equipment. Calm, professional mood. Photographed with a professional DSLR, 35 mm lens, eye level, the lineman large and in the centre of the frame, with a clean simple foreground of gravel and a metal fence post. He is seen from behind or in profile, far enough that his face is not clearly visible. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of the substation's maintenance notice board fixed to a green metal fence near the transformers, with the electrical equipment and grey steel framework blurred in the background. Bright morning sunlight lights the metal surfaces with crisp highlights and deep shadows. Colours are vivid: the green fence, the yellow and red hazard stripes on the transformer, and the white board. Clear blue sky visible above. Photographed with a professional DSLR, 35 mm lens, eye level, the notice board large and in the centre of the frame with a clean foreground of dry earth. No readable text on the board except the single named board required by the brief; the board is blank or shown with only abstract markings. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of a busy Thuraiyur town street lined with small shops, houses with painted walls in cream and pale blue, and a few two-wheelers parked at the roadside, with an autorickshaw passing at a distance. Shopkeepers and residents stand at the shop fronts, seen from behind and far away, some carrying water pots, showing the daily life affected by the planned power cut. Bright morning sun and a clear deep-blue sky with a few clouds, warm light and rich natural colours in the painted walls, green trees and the red of a parked vehicle. Calm, ordinary mood. Photographed with a professional DSLR, 35 mm lens, slightly high angle, the street and shop fronts running through the centre of the frame with a clean foreground of road edge. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/06/துறையூா்-பகுதிகளில்-இன்று-மின்-தடை-4",
-   "published": "2026-12-06T21:35:55.093Z",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b) - fact-check: no problems found",
-   "note": "free-model draft anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b, 13 attempt(s), 0 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796594684/trichy360/wik7d68nznwwazchsmvj.jpg",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796594692/trichy360/nim7jltuglsppphq9tva.jpg",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796594699/trichy360/emcwx0nqyitqbv3x9u47.jpg"
-   ]
-  },
-  {
-   "tamil_headline": "‘ரீல்ஸ்’ போடுவதை மட்டுமே சாதனையாக பார்க்கின்றனர்: பழனிசாமி விமர்சனம்",
-   "english_headline": "Palaniswami says the TVK government sees only making reels as achievement; criticises law and order and prices in Trichy",
-   "category": "Government & Services",
-   "location": "Trichy city, Trichy district",
-   "importance": "Medium",
    "scope": "district",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "அரசியல்",
-    "loc": "திருச்சி",
-    "hl1": "ரீல்ஸ் போடுவதே சாதனையா? பழனிசாமி கேள்வி",
-    "hl2": "டிச. 6 திருச்சி பேட்டி",
+    "cat": "கல்வி",
+    "loc": "திருச்சி மாவட்டம்",
+    "hl1": "திருச்சியில் 23 ஆயிரம் மாணவர்களுக்கு",
+    "hl2": "டிசம்பர் 23 முதல்",
     "slides": [
      {
-      "title": "என்ன சொன்னார்?",
+      "title": "எப்போது?",
       "lines": [
-       "த.வெ.க. ஆட்சியில் ரீல்ஸ் போடுவதை மட்டுமே சாதனையாக",
-       "அ.தி.மு.க. பொதுச்செயலர் பழனிசாமி திருச்சியில் பேட்டி",
-       "நேற்று (<b>டிச. 6</b>) பேட்டி வெளியானது"
+       "டிசம்பர் <b>23</b> ஆம் தேதி திட்டம் தொடக்கம்",
+       "முதல்வர் இத்திட்டத்தைத் தொடங்கி வைக்கிறார்",
+       "முதல்கட்டமாக <b>500</b> மாணவர்களுக்கு சைக்கிள்"
       ]
      },
      {
-      "title": "அவர்",
+      "title": "யாருக்கு?",
       "lines": [
-       "புதிய திட்டங்கள் எதுவும் செயல்படுத்தவில்லை",
-       "தொழில்கள் அண்டை மாநிலத்திற்கு சென்றுவிட்டன",
-       "போதைப்பொருள் புழக்கம், விலைவாசி உயர்வு அதிகரித்துள்ளது"
+       "பிளஸ் 1 படிக்கும் <b>23 ஆயிரம்</b> மாணவர்கள்",
+       "<b>108</b> அரசுப் பள்ளிகள், <b>74</b> அரசு உதவி பெறும் பள்ளிகள்",
+       "திருச்சி மாவட்டத்தில் உள்ள அனைத்துப் பள்ளிகளிலும்"
       ]
      },
      {
-      "title": "முதல்வர் மீது",
+      "title": "பழுது ஏற்பட்டால்?",
       "lines": [
-       "முதல்வர் விஜய்க்கு மக்கள் பிரச்னையில் அக்கறை இல்லை என",
-       "அ.தி.மு.க. ஆட்சியில் கொரோனா, புயல் காலங்களிலும் சிறப்பாக"
+       "சைக்கிளில் பழுது ஏற்பட்டால் சரி செய்யப்படும்",
+       "பள்ளிக் கல்வித் துறை அதிகாரிகள் தெரிவித்தனர்",
+       "விவரங்களுக்கு உங்கள் பள்ளியை அணுகுங்கள்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "ரீல்ஸ் போடுவதை மட்டுமே சாதனையாகப் பார்ப்பதாக பழனிசாமி விமர்சித்துள்ளார். திருச்சியில் டிசம்பர் 6ஆம் தேதி அவர் அளித்த பேட்டியில் இதைத் தெரிவித்தார். அ தி மு க ஆட்சியில் அனைத்துத் துறைகளும் சிறப்பாகச் செயல்பட்டதாக அவர் கூறினார். கொரோனா, புயல் போன்ற கடினமான காலங்களிலும் நல்லாட்சி வழங்கியதாகத் தெரிவித்தார். தற்போதைய த வெ க ஆட்சியில் புதிய திட்டங்கள் எதுவும் செயல்படுத்தப்படவில்லை என்று அவர் குற்றம்சாட்டினார். தொழில்கள் அண்டை மாநிலத்திற்கு சென்றுவிட்டதாகவும், போதைப்பொருள் புழக்கம் அதிகரித்துள்ளதாகவும் கூறினார். விலைவாசி கடுமையாக உயர்ந்துள்ளதாகவும் அவர் விமர்சித்தார். முதல்வர் விஜய்க்கு மக்கள் பிரச்னையில் அக்கறை இல்லை என்றும் கூறினார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🗣️ ரீல்ஸ் போடுவதை மட்டுமே சாதனையாக பார்ப்பதாக பழனிசாமி விமர்சனம்\n\n📰 முழு விவரம்:\nதிருச்சியில் டிசம்பர் 6ஆம் தேதி அ.தி.மு.க. பொதுச்செயலர் பழனிசாமி அளித்த பேட்டியில், த.வெ.க. ஆட்சியில் ரீல்ஸ் போடுவதை மட்டுமே சாதனையாக பார்ப்பதாக விமர்சித்தார்.\nஅ.தி.மு.க. ஆட்சியில் அனைத்துத் துறைகளும் சிறப்பாகச் செயல்பட்டதாகவும், கொரோனா, புயல் போன்ற காலங்களிலும் நல்லாட்சி வழங்கியதாகவும் அவர் கூறினார்.\n🏗️ புதிய திட்டங்கள் எதுவும் செயல்படுத்தப்படவில்லை என்றும், தொழில்கள் அண்டை மாநிலத்திற்கு சென்றுவிட்டதாகவும் குற்றம்சாட்டினார்.\n🚫 போதைப்பொருள் புழக்கம் அதிகரித்துள்ளதாகவும், விலைவாசி கடுமையாக உயர்ந்துள்ளதாகவும் விமர்சித்தார்.\n🎬 முதல்வர் விஜய்க்கு மக்கள் பிரச்னையில் அக்கறை இல்லை என்றும் கூறினார்.\n\nPalaniswami criticises TVK govt reels remark | Trichy news\n📍 திருச்சி மாவட்டம் | 6 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Politics",
-   "prompts": "A press meet is underway in Trichy city as a political leader speaks into a cluster of microphones on a stand, seen from behind and far away, with reporters in front of him holding recorders and notepads. The setting is a government-style hall or open pavilion in the centre of Trichy town, with a plain cream wall and a row of white plastic chairs. Several party workers in white veshti and shirts stand along the sides, and a few red-and-yellow party flags hang from bamboo poles at the back. Bright midday sunlight streams in from the open side, creating strong light and shadow on the floor. The sky visible above is clear deep blue with a few clouds. Colours are vivid but natural: the white clothes, the red and yellow flags, and the green potted plants at the entrance. The mood is focused and serious. Shot on a professional DSLR, 35mm, eye level, with the central microphone cluster large in the centre of the frame and a clean foreground of chairs. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of the same press meet venue in Trichy city, taken from the far end of the hall. Rows of white chairs face a small raised platform with a microphone stand, and a crowd of reporters and cameramen stands at the front with their backs to the camera. Party workers in white dhoti and shirts line the back wall, and tall red-and-yellow flags stand near the entrance. Warm golden-hour light falls across the floor from an open doorway, with a green tree visible outside. The sky is clear and deep blue. The colours are rich and natural: white clothes against green foliage and the bright flags. The mood is calm and attentive. Shot on a professional DSLR, 35mm, slightly high angle, with the platform and microphones large in the centre and a clean foreground of empty chairs. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamalar.com/news/tamil-nadu-news/tvk-aiadmk-criticises-palaniswami-for-only-reels-record/4396567",
-   "published": "2026-12-06T23:17:02+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script sentence 1 (heard in the first 3 seconds) must name the place 'திருச்சி' and the news itself, e.g. 'திருச்சி-இல் ... 3 பேர் கைது.' - viewers decide in 3 seconds whether the news is about their area",
+   "reel_script": "திருச்சி மாவட்டத்தில் 23 ஆயிரம் பிளஸ் 1 மாணவர்களுக்கு விலையில்லா சைக்கிள்கள் வழங்கப்படுகின்றன. இத்திட்டத்தை முதல்வர் டிசம்பர் 23ஆம் தேதி தொடங்கி வைக்கிறார். திருச்சி மாவட்டத்தில் நடைபெறும் நிகழ்ச்சியில் இந்துசமய அறநிலையத் துறை அமைச்சர் பங்கேற்கிறார். முதல்கட்டமாக 500 மாணவர்களுக்கு சைக்கிள்கள் வழங்கப்படும். இதைத் தொடர்ந்து அனைத்துப் பள்ளிகளிலும் மாணவர்களுக்கு சைக்கிள்கள் வழங்கப்படும். மாவட்டத்தில் 108 அரசுப் பள்ளிகள் மற்றும் 74 அரசு உதவி பெறும் பள்ளிகளில் மாணவர்கள் பயன்பெறுவர். சைக்கிளில் பழுது ஏற்பட்டால் சரி செய்வதற்கான நடவடிக்கையும் மேற்கொள்ளப்படும் என்று பள்ளிக் கல்வித் துறை அதிகாரிகள் தெரிவித்தனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚲 திருச்சியில் 23 ஆயிரம் மாணவர்களுக்கு விலையில்லா சைக்கிள்கள்\n\n📰 முழு விவரம்:\nதிருச்சி மாவட்டத்தில் 108 அரசுப் பள்ளிகள், 74 அரசு உதவி பெறும் பள்ளிகளில் பிளஸ் 1 படிக்கும் 23 ஆயிரம் மாணவர்களுக்கு அரசின் விலையில்லா சைக்கிள்கள் வழங்கப்பட உள்ளன.\nஇத்திட்டத்தை முதல்வர் டிசம்பர் 23ஆம் தேதி தொடங்கி வைக்கிறார். திருச்சி மாவட்டத்தில் நடைபெறும் நிகழ்ச்சியில் இந்துசமய அறநிலையத் துறை அமைச்சர் பங்கேற்று, முதல்கட்டமாக 500 மாணவர்களுக்கு சைக்கிள்களை வழங்குவார்.\nஇதைத் தொடர்ந்து அனைத்துப் பள்ளிகளிலும் மாணவர்களுக்கு சைக்கிள்கள் வழங்கப்படும். சைக்கிளில் பழுது ஏற்பட்டால் சரி செய்யும் நடவடிக்கையும் மேற்கொள்ளப்படும் என்று பள்ளிக் கல்வித் துறை அதிகாரிகள் தெரிவித்தனர்.\n\nFree cycles for 23000 Plus One students Trichy | Trichy news\n📍 திருச்சி மாவட்டம் | 07 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Students",
+   "prompts": "A row of brand-new black-and-silver bicycles stands parked on the wide front courtyard of a Tamil Nadu government higher secondary school in Trichy, with a two-storey school block painted in cream and green behind them. A few Plus One students in white shirts and navy-blue skirts or trousers, seen from behind and far away, stand near the bicycles, waiting for the distribution. Bright morning sun falls across the courtyard, casting crisp shadows, and the sky is a clear deep blue with a few soft clouds. The tree leaves are a rich green and the school walls are warm and vivid, giving a lively, hopeful mood. Shot on a professional DSLR with a 35 mm lens at eye level, the bicycles are large and centred in the frame with a clean, simple foreground of paved ground. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail of a new bicycle's handlebar and front wheel, neatly parked in a line, with a school student's hand resting lightly on the grip, seen from behind. Behind it, a bright cream school wall and green painted pillars of a Trichy government school gate. Warm, clear morning light with strong highlights on the chrome and the glossy black frame, deep shadows beneath, and a rich blue sky visible at the top of the frame. The colours are vivid but natural, with green plants and the cream-and-green walls adding life. Taken on a professional DSLR, 35 mm lens, slightly high angle, the handlebar large and in the centre with a clean foreground of swept courtyard ground. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of a government school premises in Trichy in the late morning, showing the school block with its two storeys, a row of tall green trees, and a tidy open courtyard. Several bicycles are lined up in front of the block and a small group of officials in white shirts and dark trousers stand near a folding table, seen from behind and at a distance. A few Plus One students in school uniform wait nearby. Bright sunlight with crisp shadows, a clear deep-blue sky with a few clouds, and rich colours of green trees and cream painted walls. Shot on a professional DSLR, 35 mm lens, eye level from a different side of the courtyard than the cover, the school block centred and large in the frame. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/06/திருச்சியில்-23-ஆயிரம்-மாணவா்களுக்கு-விலையில்லா-சைக்கிள்கள்-வழங்க-ஏற்பாடு",
+   "published": "2026-12-06T21:39:13.670Z",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: slides_spec.loc 'திருச்சி மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)",
    "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796594713/trichy360/wtey54terg9occziwusn.jpg",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796594720/trichy360/uyhty7sreoojp4hjfxqh.jpg"
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796598108/trichy360/ibt8p2dn43rcuqjmnmsr.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796598116/trichy360/ouhxg04tnrz2rocwcehx.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796598126/trichy360/ihunpulls1kri5byy8w4.jpg"
+   ]
+  },
+  {
+   "tamil_headline": "மணப்பாறையில் வேலூருக்கு நேரடி பஸ் இல்லை",
+   "english_headline": "No direct bus service from Manapparai to Vellore",
+   "category": "Roads & Transport",
+   "location": "Manapparai town, Trichy district",
+   "importance": "Medium",
+   "scope": "local",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "போக்குவரத்து",
+    "loc": "மணப்பாறை",
+    "hl1": "மணப்பாறையில் வேலூருக்கு நேரடி பஸ் இல்லை",
+    "hl2": "பயணிகள் பல பஸ் மாற வேண்டும்",
+    "slides": [
+     {
+      "title": "பஸ் இல்லாமை",
+      "lines": [
+       "மணப்பாறையில் இருந்து வேலூருக்கு நேரடி பஸ் இல்லை",
+       "குளித்தலை, முசிறி, துறையூர் வழியாக செல்ல வேண்டும்",
+       "தம்மம்பட்டி, ஆத்தூர், கள்ளக்குறிச்சி வழியாக செல்கிறது"
+      ]
+     },
+     {
+      "title": "பயணி சிரமம்",
+      "lines": [
+       "திருவண்ணாமலை, திருப்பதி செல்லும் பயணிகள் பல பஸ் மாற வேண்டும்",
+       "இதனால் பயணிகளுக்கு கால விரயம் ஏற்படுகிறது",
+       "பண விரயமும் அதிகரிக்கிறது"
+      ]
+     },
+     {
+      "title": "கோரிக்கை",
+      "lines": [
+       "பயணிகள் நலனுக்கு நேரடி பஸ் இயக்க வேண்டும்",
+       "போக்குவரத்துத் துறை அதிகாரிகள் நடவடிக்கை எடுக்க வேண்டும்"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "மணப்பாறையில் இருந்து வேலூருக்கு நேரடி பஸ் இல்லை. இதனால் பயணிகள் பல பஸ்கள் மாறிச் செல்ல வேண்டியுள்ளது. குளித்தலை, முசிறி, துறையூர், தம்மம்பட்டி, ஆத்தூர், கள்ளக்குறிச்சி வழியாகவே செல்ல வேண்டும். திருவண்ணாமலை மற்றும் திருப்பதி செல்லும் பயணிகள் பெரும் சிரமம் அனுபவிக்கின்றனர். இதனால் பயணிகளுக்கு கால விரயமும் பண விரயமும் ஏற்படுகிறது. பயணிகளின் நலன் கருதி மணப்பாறையில் இருந்து வேலூருக்கு நேரடி பஸ் இயக்க வேண்டும். சம்பந்தப்பட்ட போக்குவரத்துத் துறை அதிகாரிகள் நடவடிக்கை எடுக்க வேண்டும். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚌 மணப்பாறையில் இருந்து வேலூருக்கு நேரடி பஸ் இல்லை - பயணிகள் பல பஸ் மாற வேண்டும்\n\n📰 முழு விவரம்:\nமணப்பாறையில் இருந்து குளித்தலை, முசிறி, துறையூர், தம்மம்பட்டி, ஆத்தூர், கள்ளக்குறிச்சி வழியாக வேலூருக்கு நேரடி பஸ் வசதி இல்லை. இதனால் திருவண்ணாமலை மற்றும் திருப்பதி உள்ளிட்ட பகுதிகளுக்குச் செல்லும் பயணிகள் பல பஸ்கள் மாறிச் செல்ல வேண்டியுள்ளது. இதனால் பயணிகளுக்கு கால விரயமும் பண விரயமும் ஏற்படுகிறது. பயணிகளின் நலன் கருதி மணப்பாறையில் இருந்து வேலூருக்கு நேரடி பஸ் இயக்க வேண்டும். சம்பந்தப்பட்ட போக்குவரத்துத் துறை அதிகாரிகள் நடவடிக்கை எடுக்க வேண்டும்.\n\n📍 இடம்: மணப்பாறை\nℹ️ கோரிக்கை: நேரடி பஸ் இயக்கம்\n\nதேவைப்படுவோருக்கு Share செய்யுங்கள்\n\nManapparai to Vellore no direct bus | Trichy news\n📍 Manapparai, Trichy | 07 Dec 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n#Trichy360 #Trichy #Manapparai #TrichyNews #திருச்சி",
+   "prompts": "Passengers with bags wait at the Manapparai bus stand platform beside a TNSTC mofussil bus, a bright red-and-white bus with its door open. Behind them stands a low bus shelter with a tiled roof and a row of green-painted pillars, and beyond it the road leads toward the town. Several commuters stand in a loose group, a woman in a bright magenta saree holding a cloth bundle, a man in a white shirt and dark trousers carrying a shoulder bag, and a schoolgirl in a Tamil Nadu school uniform with a green dupatta, seen from behind and at a distance. The morning sun is warm and golden, the sky is a clear deep blue with a few soft clouds, and the colours are rich and vivid: the red bus, the green pillars and the saree stand out sharply. The camera is a professional DSLR with a 35 mm lens at eye level, the bus and the waiting crowd large and placed centrally, with a clean simple foreground of paved concrete. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide view of the Manapparai bus stand from the road side, showing the bus bay with two TNSTC buses parked side by side, one red-and-white and one blue-and-white, their windows reflecting the bright morning light. Commuters with luggage cross the open paved area toward the bus shelter, a man in a checked lungi carrying a bag on his shoulder and two women in colourful sarees walking together, all seen from behind. Painted yellow and cream shop buildings line the edge of the stand, with a row of tall palm trees and green bushes behind them. Strong sunlight casts crisp shadows across the concrete, the sky is a vivid clear blue, and the scene feels calm and ordinary. The camera is a professional DSLR with a 35 mm lens placed slightly high on the far side of the bus bay, with the buses large and centred in the frame and a clean foreground of painted kerb stones. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://pukaarpetti.dailythanthi.com/transportation/news-69072",
+   "published": "2026-12-06T17:09:54+05:30",
+   "verification": "DRAFT (groq/qwen/qwen3.8-27b) - fact-check: no problems found",
+   "note": "free-model draft groq/qwen/qwen3.8-27b, 1 attempt(s), 0 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796598146/trichy360/x33ns6lsvf3wseypajsm.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796598154/trichy360/bskkbekeuoarulbvjyui.jpg"
    ]
   }
  ]
