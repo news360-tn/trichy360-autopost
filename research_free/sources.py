@@ -30,21 +30,87 @@ def candidate_links(limit=15):
     return links[:limit]
 
 
+def news_id(url):
+    """Dinamalar's number for a news item: the last number of its link ('.../call-to-apply-for-a-home-garden/4395880' -> '4395880')"""
+    m = re.search(r"/(\d{6,})/?(?:[?#].*)?$", url or "")
+    return m.group(1) if m else ""
+
+
+def own_body(h):
+    """owner 6 Dec: the article's OWN text - every 'allow-copy' text block of the page's main column (id="detleft"), up to the
+    related-news heading / comment box. An article page also carries the NEXT stories in its page data ("newsdescription"):
+    Namakkal RN-1061 was written from a Kolar story and RN-1052 from a Pakistan story, while their link was the page's own
+    home-garden / organ-donation news."""
+    i = h.find('id="detleft"')
+    if i < 0:
+        return ""
+    ends = [x for x in (h.find('id="commentbox"', i), RELATED.search(h, i).start() if RELATED.search(h, i) else -1) if x > i]
+    region = h[i:min(ends) if ends else i + 60000]
+    out = []
+    for m in re.finditer(r'<div[^>]+class="[^"]*\ballow-copy\b[^"]*"[^>]*>', region):
+        seg, depth = region[m.end():], 1
+        for t in re.finditer(r"<(/?)div\b[^>]*>", seg):
+            depth += -1 if t.group(1) else 1
+            if depth == 0:
+                seg = seg[:t.start()]
+                break
+        txt = clean_body(re.sub(r"<(style|script|noscript|svg)[^>]*>.*?</\1>", " ", seg, flags=re.S | re.I))
+        if txt and txt not in out:
+            out.append(txt)
+    return "\n".join(out)
+
+
+def own_field(h, key, nid, least=40):
+    """a page-data field only when it belongs to THIS news: the "newsid" nearest to it is the page's own number"""
+    if not nid:
+        return ""
+    for m in re.finditer(r'"%s"\s*:\s*"((?:[^"\\]|\\.){%d,})"' % (key, least), h):
+        lo = max(0, m.start() - 6000)
+        ids = [(abs(lo + x.start() - m.start()), x.group(1)) for x in re.finditer(r'"newsid"\s*:\s*"?(\d{6,})', h[lo:m.start() + 6000])]
+        if ids and min(ids)[1] == nid:
+            try:
+                v = json.loads('"' + m.group(1) + '"')
+            except ValueError:
+                continue
+            return clean_body(v) if least else html.unescape(v).strip()
+    return ""
+
+
+def _stems(s):
+    return {w[:4] for w in re.findall(r"[஀-௿]{4,}", s or "")}
+
+
+def same_story(text, title, desc):
+    """True when the text tells THIS page's news: it shares words with the page's own headline and summary"""
+    ref = _stems(title + " " + desc)
+    if not ref:
+        return True
+    return len(ref & _stems(text[:2000])) >= min(3, len(ref))
+
+
 def article(url):
-    """returns dict(title, published, text) parsed from the page"""
+    """returns dict(title, published, text) parsed from the page - only THIS news, never the next stories the page also carries"""
     h = _get(url)
     def g(pat):
         m = re.search(pat, h)
         return html.unescape(m.group(1)).strip() if m else ""
-    title = g(r'"newstitle"\s*:\s*"([^"]+)"') or g(r"<title>([^<]+)</title>")
-    pub = g(r'"publisheddate"\s*:\s*"([^"]+)"')
-    # owner 31 Oct (Namakkal RN-241): the WHOLE article. Dinamalar keeps it in "newsdescription"; the old page-line reading kept only lines over
-    # 60 letters, and Dinamalar breaks its text into short lines - 26-59% of many articles was lost (RN-241 lost the town, the date and the end)
-    text = max((json_field(h, k) for k in ("newsdescription", "articleBody")), key=len)
+    nid = news_id(url)
+    title = (g(r'property="og:title"\s+content="([^"]+)"') or g(r"<title>([^<]+)</title>")
+             or own_field(h, "newstitle", nid, 0) or g(r'"newstitle"\s*:\s*"([^"]+)"'))
+    desc = g(r'property="og:description"\s+content="([^"]+)"') or g(r'name="description"\s+content="([^"]+)"')
+    pub = own_field(h, "publisheddate", nid, 0) or g(r'"publisheddate"\s*:\s*"([^"]+)"')
+    # owner 31 Oct (Namakkal RN-241): the WHOLE article, not only its long lines. owner 6 Dec: and only THIS article - its own text block or
+    # its own page-data field; any other text is used only when it shares words with this page's headline and summary
+    text = ""
+    for cand in (own_body(h), own_field(h, "newsdescription", nid), own_field(h, "articleBody", nid)):
+        if len(cand) > len(text) and same_story(cand, title, desc):
+            text = cand
     if len(text) < 200:
-        text = max(text, article_paragraphs(h), key=len)
-    if len(text) < 200:
-        text = max(text, long_lines(h), key=len)
+        for cand in (article_paragraphs(h), long_lines(h)):
+            if len(cand) > len(text) and len(cand) < 20000 and same_story(cand, title, desc):
+                text = cand
+    if not text:
+        text = desc      # only the summary: the writer drops it as 'no text beyond its headline' - better no story than another story
     return {"url": url, "title": title, "published": pub, "text": text.strip()}
 
 
