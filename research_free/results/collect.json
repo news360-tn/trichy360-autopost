@@ -14,31 +14,36 @@
   "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
   "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
   "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
-  "NOT filed (N) சிங்கப் பெண் அதிரடிப்படையில் இ-சான்றிதழ் கற்றல் வக: all free models failed: no usable answer from the models",
+  "NOT filed (N) பாபா் மசூதி இடிப்பு தினம்: ரயில், விமான நிலையங்களி: all free models failed: no usable answer from the models",
   "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
   "NOT filed (N) கோரையாறு மேம்பாலம் கட்டும் பணிகள் தீவிரம்!: all free models failed: no usable answer from the models",
   "NOT filed (N) சத்திரம் பேருந்து நிலையம், \nஜீயபுரம் பகுதிகளில் டி: all free models failed: no usable answer from the models",
-  "NOT filed (N) பாபா் மசூதி இடிப்பு தினம்: ரயில், விமான நிலையங்களி: all free models failed: no usable answer from the models",
-  "candidate loop ended: left 0, tried={'N': 4}, done={'N': 0}, time left 78 min",
-  "filed: 0 Trichy district stories (target 4), reels only",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})",
+  "posting job started at once",
+  "candidate loop ended: left 0, tried={'N': 4}, done={'N': 1}, time left 77 min",
+  "filed: 1 Trichy district stories (target 4), reels only",
   "queue: 0 news waiting to be written",
   "All News sheet: {\"ok\":true,\"added\":0,\"updated\":4}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.6-flash",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
@@ -49,15 +54,91 @@
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "ok gemini/gemini-3-flash-preview (11s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "switching away from groq/openai/gpt-oss-120b for 10 min",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "switching away from groq/openai/gpt-oss-120b for 10 min",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "fail gemini/gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "poor answer - skipped for 30 min: gemini/gemini-3.5-flash",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7"
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok groq/qwen/qwen3.8-27b (3s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok groq/qwen/qwen3.8-27b (1s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
  ],
- "stories": []
+ "stories": [
+  {
+   "tamil_headline": "சிங்கப் பெண் அதிரடிப்படை: மாணவர்களுக்கு இலவச இ-சான்றிதழ் பயிற்சி - ஐஜி பவானீஸ்வரி அழைப்பு",
+   "english_headline": "IG Bhavaneeswari invites students to join Singappenn Athiradipadi e-learning portal for safety awareness and certificates",
+   "category": "Education",
+   "location": "Samayapuram, Trichy district",
+   "importance": "Medium",
+   "scope": "district",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "கல்வி",
+    "loc": "சமயபுரம், திருச்சி",
+    "hl1": "மாணவர்களுக்கு இ-சான்றிதழ் பயிற்சி",
+    "hl2": "சிங்கப் பெண் அதிரடிப்படை",
+    "slides": [
+     {
+      "title": "என்ன பயிற்சி?",
+      "lines": [
+       "சிங்கப் பெண் அதிரடிப்படை <b>இ-லேர்னிங்</b> வகுப்பு அறிமுகம்",
+       "பெண்கள் மற்றும் குழந்தைகளின் பாதுகாப்பு குறித்த பயிற்சி",
+       "மாணவ, மாணவிகள் ஆன்லைனில் இணைந்து பயிலலாம்"
+      ]
+     },
+     {
+      "title": "சான்றிதழ் உண்டு",
+      "lines": [
+       "பயிற்சியை முடிப்பவர்களுக்கு <b>இ-சான்றிதழ்</b> வழங்கப்படும்",
+       "சமயபுரம் பள்ளியில் ஐஜி பவானீஸ்வரி தகவல்",
+       "பாதுகாப்பு விழிப்புணர்வை ஏற்படுத்த அரசு முயற்சி"
+      ]
+     },
+     {
+      "title": "உதவி எண்கள்",
+      "lines": [
+       "சிங்கப் பெண் உதவி எண்: <b>1091</b>",
+       "காவல் உதவி எண்: <b>100</b>",
+       "அவசர உதவி எண்: <b>112</b>"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "திருச்சி சமயபுரத்தில் மாணவர்களுக்கான சிங்கப் பெண் அதிரடிப்படை இ-சான்றிதழ் பயிற்சி வகுப்பை ஐஜி பவானீஸ்வரி அறிமுகப்படுத்தினார். சமயபுரம் எஸ் ஆர் வி பள்ளியின் ஆண்டு விழாவில் பங்கேற்ற அவர், தமிழக காவல்துறையின் இந்த புதிய இணையவழி கற்றல் தளம் குறித்து விளக்கினார். சிங்கப் பெண் அதிரடிப்படை இ-லேர்னிங் போர்டல் என்பது பெண்கள் மற்றும் குழந்தைகளின் பாதுகாப்புக்காக உருவாக்கப்பட்ட ஆன்லைன் தளமாகும். இதில் பொதுமக்கள் மற்றும் மாணவர்கள் இணைந்து பாதுகாப்பு குறித்து கற்றுக்கொள்ளலாம். பயிற்சியை நிறைவு செய்யும் மாணவர்களுக்கு இணையவழியில் சான்றிதழும் வழங்கப்படுகிறது. ஆபத்து காலங்களில் பெண்கள் உடனடியாக புகார் அளிக்க 1091, 100 மற்றும் 112 ஆகிய உதவி எண்களைப் பயன்படுத்த வேண்டும் என்று ஐஜி அறிவுறுத்தினார். பாடத்திட்டக் கல்வியுடன் பகுத்தறிவு சார்ந்த கல்வியும் அவசியம் என்றும் அவர் குறிப்பிட்டார். நேர்மையும் நற்பண்புகளுமே ஒருவரை உயர்ந்த இடத்திற்கு கொண்டு செல்லும் என்று மாணவர்களுக்கு அவர் ஊக்கமளித்தார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🎓 திருச்சியில் மாணவர்களுக்கு சிங்கப் பெண் அதிரடிப்படை இ-சான்றிதழ் பயிற்சி - ஐஜி பவானீஸ்வரி தகவல்\n\n📰 முழு விவரம்:\nதிருச்சி சமயபுரம் எஸ்.ஆர்.வி. பள்ளியின் ஆண்டு விழாவில் பங்கேற்ற மத்திய மண்டல ஐஜி பவானீஸ்வரி, தமிழக காவல்துறையின் 'சிங்கப் பெண் அதிரடிப்படை' இ-லேர்னிங் பயிற்சி குறித்து அறிவித்தார்.\n🛡️ இது பெண்கள் மற்றும் குழந்தைகளின் பாதுகாப்பு குறித்து பொதுமக்கள் மற்றும் சமூகப் பங்களிப்பாளர்கள் கற்றுக்கொள்வதற்கான ஆன்லைன் தளமாகும்.\n📜 இதில் இணைந்து பயிலும் மாணவ, மாணவிகளுக்கு இணையவழியில் இ-சான்றிதழ் வழங்கப்படும்.\n🚨 ஆபத்து காலங்களில் புகாரளிக்க 1091 (சிங்கப் பெண்), 100 (காவல் உதவி) மற்றும் 112 (அவசர உதவி) ஆகிய எண்களைப் பயன்படுத்த ஐஜி அறிவுறுத்தினார்.\n✨ நற்பண்புகளும், நேர்மையும் ஒருவரை வாழ்வில் உயர்ந்த இடத்திற்கு கொண்டு செல்லும் என்றும் அவர் மாணவர்களிடம் உரையாற்றினார்.\n\nSingappenn Athiradipadi e-learning portal for students | Trichy news\n📍 சமயபுரம், திருச்சி | 06 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Samayapuram #Education #திருச்சி",
+   "prompts": "A female high-ranking police officer in a crisp khaki uniform speaking at a podium during a school annual day function in Samayapuram, Trichy. The stage is decorated with flowers and a banner in the background. Hundreds of school students in blue uniforms are sitting in the audience, listening attentively. Bright morning sunlight filters through the open-air auditorium, creating a professional and inspiring atmosphere. Wide-angle view from the back of the hall. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.\n---\nA close-up shot of a laptop screen displaying the 'Singappenn Athiradipadi' e-learning portal with a digital certificate template visible. A student's hand is seen using the trackpad. In the background, a classroom setting with posters about safety and education is softly blurred. Natural daylight from a nearby window illuminates the desk, emphasizing the modern digital learning theme. Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band (the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces.",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/05/singa-penn-task-force-e-certificate-training-program-ig-k-bhavaneeswari-extends-an-invitation-to-students",
+   "published": "2026-12-05T22:25:00.000Z",
+   "verification": "DRAFT (gemini/gemini-3-flash-preview + proofread groq/qwen/qwen3.8-27b) - NOT CLEAN, held from posting - problems: sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences; hl1 (the first headline on screen) must name the place 'சமயபுரம்', e.g. 'சமயபுரம்: ...' or 'சமயபுரம்-இல் ...' - viewers share news of their own area",
+   "note": "free-model draft gemini/gemini-3-flash-preview + proofread groq/qwen/qwen3.8-27b, 1 attempt(s), 2 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261206/0109473367b54e37.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261206/793e7b882381432f.jpg"
+   ]
+  }
+ ]
 }
