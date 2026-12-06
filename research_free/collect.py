@@ -71,12 +71,14 @@ Return ONLY JSON: {"facts": "...", "scenes": ["cover scene", "detail scene"]}"""
 
 # owner 29 Oct: the news scene comes FIRST (some image models read only the start of a long prompt), the photo style after it
 IMG_TEMPLATE = ("{scene} "
-                "Photorealistic high-end editorial news photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, "
-                "no panels). Square frame with the main subject large and in the centre, every important detail inside the middle vertical band "
-                "(the picture is also shown as a tall 9:16 crop), clean simple foreground. Vivid, rich, colourful yet natural colours, bright clear "
-                "light, high dynamic range, strong contrast, crisp sharp detail, professional DSLR 35 mm, slight depth of field on the subject. "
-                "No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, "
-                "no recognisable faces.")      # owner 3 Dec: was 9:16 'natural light, true-to-life colours, documentary' - the pictures looked dull
+                "Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. "
+                "Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, "
+                "Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, "
+                "warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, "
+                "the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board "
+                "(English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, "
+                "no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple "
+                "(road, wall, ground, sky).")      # owner 6 Dec: more colour, district and local-area realism in every picture
 
 
 _STOP = {"the", "a", "an", "of", "in", "on", "at", "to", "for", "and", "with", "near", "by", "from", "as", "is", "are", "was", "were", "after",
