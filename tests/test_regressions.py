@@ -2566,13 +2566,14 @@ class StateLeadersReactionIsNotLocal(unittest.TestCase):
 
 
 class OwnerHashtagRule(unittest.TestCase):
-    """owner 4 Dec: every Instagram caption ends with 5 tags - the district, #News, #BreakingNews, #Trending, #Viral"""
+    """owner 6 Dec: every Instagram caption ends with 5 tags - district EN + Tamil, district news, #TamilNadu, topic"""
 
     def test_five_owner_tags(self):
         row = {"headline_ta": "திருச்சியில் லாரி மோதி இருவர் பலி", "headline_en": "Lorry accident in Trichy", "location": "",
                "caption": "திருச்சியில் லாரி மோதி இருவர் பலி\n\n📍 திருச்சி | 4 டிசம்பர் 2026\n\n#Trichy360 #Accident"}
         last = [l for l in post.final_caption(row).strip().split("\n") if l.startswith("#")][-1].split()
-        self.assertEqual(last, [post.CONFIG["reach"]["district_tag"], "#News", "#BreakingNews", "#Trending", "#Viral"])
+        hs = post.CONFIG["reach"]["hashtag_set"]
+        self.assertEqual(last, [hs["en"], hs["ta"], hs["news"], hs["extra"], "#TamilNews"])
 
 
 _LEGACY_PATCHES = []
