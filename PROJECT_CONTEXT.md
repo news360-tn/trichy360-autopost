@@ -87,34 +87,34 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-05 | `a176c4e` | Improve image prompts with city look and named places |
-| 2026-12-05 | `7bcb959` | stories shared / Instagram pause |
-| 2026-12-05 | `80d3691` | stories shared / Instagram pause |
-| 2026-12-05 | `ca5a70b` | stories shared / Instagram pause |
-| 2026-12-05 | `5e2a0d5` | stories shared / Instagram pause |
-| 2026-12-05 | `ba4a2c7` | Sheet status Expired for news older than 24 h (Apps Script expire action) |
-| 2026-12-05 | `1edf0f8` | stories shared / Instagram pause |
-| 2026-12-05 | `5940a90` | stories shared / Instagram pause |
-| 2026-12-05 | `6505cd9` | Power cut news is never dropped by age; e-mail alert when a power cut is not posted 1 hour after filing |
-| 2026-12-05 | `277bced` | stories shared / Instagram pause |
-| 2026-12-05 | `49543f9` | stories shared / Instagram pause |
-| 2026-12-05 | `c786d43` | stories shared / Instagram pause |
-| 2026-12-05 | `9753df8` | stories shared / Instagram pause |
-| 2026-12-05 | `5ac20e3` | stories shared / Instagram pause |
-| 2026-12-05 | `4b66ba1` | stories shared / Instagram pause |
-| 2026-12-05 | `9256cab` | stories shared / Instagram pause |
-| 2026-12-05 | `ecb41a7` | stories shared / Instagram pause |
-| 2026-12-05 | `84fc153` | stories shared / Instagram pause |
-| 2026-12-05 | `f779414` | stories shared / Instagram pause |
-| 2026-12-05 | `8e4db15` | stories shared / Instagram pause |
-| 2026-12-05 | `c6b773a` | stories shared / Instagram pause |
-| 2026-12-05 | `f5619a0` | collect switch: start |
-| 2026-12-05 | `ec810f4` | stories shared / Instagram pause |
-| 2026-12-05 | `5fe4be0` | stories shared / Instagram pause |
-| 2026-12-05 | `fe3f910` | stories shared / Instagram pause |
-| 2026-12-05 | `8c2beca` | stories shared / Instagram pause |
-| 2026-12-05 | `782e6d7` | Old news is never posted: filed more than 24 h ago is expired on Instagram, Facebook and YouTube |
-| 2026-12-05 | `22f8bcb` | stories shared / Instagram pause |
-| 2026-12-05 | `64285e0` | stories shared / Instagram pause |
-| 2026-12-05 | `9e588bc` | stories shared / Instagram pause |
+| 2026-12-06 | `75c5f5a` | Use one hashtag rule on Instagram, Facebook and YouTube |
+| 2026-12-06 | `e3049e7` | stories shared / Instagram pause |
+| 2026-12-06 | `3296296` | stories shared / Instagram pause |
+| 2026-12-06 | `a21f6c9` | stories shared / Instagram pause |
+| 2026-12-06 | `37a0aab` | goldrate posted |
+| 2026-12-06 | `f64f429` | autofix: corrected held news |
+| 2026-12-06 | `49f7fc4` | stories shared / Instagram pause |
+| 2026-12-06 | `4e960c8` | stories shared / Instagram pause |
+| 2026-12-06 | `f0bf8dc` | stories shared / Instagram pause |
+| 2026-12-06 | `262d49e` | stories shared / Instagram pause |
+| 2026-12-06 | `47fde95` | pick: written and posted |
+| 2026-12-06 | `a102342` | facebook RN-336 |
+| 2026-12-06 | `3af4a9d` | posted RN-336 |
+| 2026-12-06 | `a22c7ac` | stories shared / Instagram pause |
+| 2026-12-06 | `35a050e` | pick: picked news saved |
+| 2026-12-06 | `645a775` | pick: picked news saved |
+| 2026-12-06 | `7c4190f` | pick: list sent |
+| 2026-12-06 | `5fc5da8` | stories shared / Instagram pause |
+| 2026-12-06 | `db261a6` | pick: written and posted |
+| 2026-12-06 | `03be23d` | stories shared / Instagram pause |
+| 2026-12-06 | `e76abd8` | facebook RN-335 |
+| 2026-12-06 | `6f8ffbd` | posted RN-335 |
+| 2026-12-06 | `818d468` | stories shared / Instagram pause |
+| 2026-12-06 | `4a2105c` | pick: picked news saved |
+| 2026-12-06 | `78dd832` | pick: picked news saved |
+| 2026-12-06 | `eaf8b45` | pick: list sent |
+| 2026-12-06 | `1f60307` | stories shared / Instagram pause |
+| 2026-12-06 | `2f21ca4` | stories shared / Instagram pause |
+| 2026-12-06 | `3a15754` | stories shared / Instagram pause |
+| 2026-12-06 | `e4f6fd3` | facebook RN-333 |
 <!-- recent-changes:end -->
