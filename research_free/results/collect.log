@@ -1,478 +1,267 @@
-writing [N]: முதியவரை தாக்கியவர் கைது - Dinakaran
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-writing [N]: வெளிநாட்டில் வேலை வாங்கி தருவதாக ரூ.16 லட்சம் மோசடி
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-writing [N]: முதியவரை தாக்கியவர் கைது - Dinakaran
+writing [N]: சத்திரம் பேருந்து நிலையம், 
+ஜீயபுரம் பகுதிகளில் டிச. 8-இல் ம
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok gemini/gemini-3.6-flash (35s)
-attempt 1 gemini/gemini-3.6-flash: 1 problems
-  sentence 1 (one-line story) has 15 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok gemini/gemini-3.6-flash (23s)
-attempt 1 gemini/gemini-3.6-flash: 1 problems
-  sentence 1 (one-line story) has 19 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok gemini/gemini-3.6-flash (26s)
-attempt 1 gemini/gemini-3.6-flash: 1 problems
-  sentence 1 (one-line story) has 15 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok gemini/gemini-3.6-flash (31s)
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok gemini/gemini-3.6-flash (41s)
-attempt 2 gemini/gemini-3.6-flash: 1 problems
-  reel_script sentence 1 (heard in the first 3 seconds) must name the place 'பொன்மலை' and the news itself, e.g. 'பொன்மலை-இல் ... 3 பேர் கைது.' - viewers decide in 3 seconds whether the news is about their area
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok gemini/gemini-3.6-flash (5s)
-factcheck by gemini/gemini-3.6-flash: 1 problems
-  Caption states the arrest date was November 27, which is not mentioned in the article (November 27 is only the news dateline).
-attempt 2 gemini/gemini-3.6-flash: 1 problems
-  fact-check: Caption states the arrest date was November 27, which is not mentioned in the article (November 27 is only the news dateline).
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-poor answer - skipped for 30 min: gemini/gemini-3.6-flash
-ok gemini/gemini-3.6-flash (18s)
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok gemini/gemini-3.6-flash (21s)
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
 fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.5-flash
-ok gemini/gemini-3.5-flash (8s)
-factcheck by gemini/gemini-3.5-flash: 0 problems
-attempt 3 gemini/gemini-3.6-flash: 0 problems
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok gemini/gemini-3-flash-preview (3s)
-factcheck by gemini/gemini-3-flash-preview: 1 problems
-  The caption incorrectly lists the incident year as 2026, which is not in the article and is a future date.
-attempt 3 gemini/gemini-3.6-flash: 1 problems
-  fact-check: The caption incorrectly lists the incident year as 2026, which is not in the article and is a future date.
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok gemini/gemini-3.5-flash (20s)
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok gemini/gemini-3-flash-preview (8s)
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok gemini/gemini-3-flash-preview (5s)
-factcheck by gemini/gemini-3-flash-preview: 0 problems
-attempt 2 gemini/gemini-3.5-flash: 0 problems
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok gemini/gemini-3-flash-preview (6s)
-factcheck by gemini/gemini-3-flash-preview: 0 problems
-proofread by gemini/gemini-3-flash-preview: 0 problems
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok gemini/gemini-3-flash-preview (6s)
-ok gemini/gemini-3-flash-preview (12s)
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, plea
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-ok gemini/gemini-3-flash-preview (30s)
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, plea
-real photo: vision check unavailable: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:ge
-real photo not this news (It is a generic stock photo of Indian rupee currency notes used to represent mon): https://cf-images.assettype.com/maalai-malar%2F2026-11-27%2F40akg19t%2Fmoneyy.jp
-real photo: vision check out of free quota
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, plea
-switching away from gemini/gemini-3-flash-preview for 10 min
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-ok groq/openai/gpt-oss-120b (4s)
-factcheck by groq/openai/gpt-oss-120b: 4 problems
-  Reel script claims the old man hit the attacker ('முதியவர் தட்டிக்கேட்டதால்') which contradicts the article
-  Slide 2 repeats the false claim that the old man hit the attacker
-  Slide 3 states the old man filed the complaint at the police station, a detail not mentioned in the article
-  Reel script omits the victim's name (தனசேகர்) and his occupation as a banana‑leaf trader, an important fact from the article
-proofread rejected (4 problems)
-  fact-check: Reel script claims the old man hit the attacker ('முதியவர் தட்டிக்கேட்டதால்') which contradicts the article
-  fact-check: Slide 2 repeats the false claim that the old man hit the attacker
-  fact-check: Slide 3 states the old man filed the complaint at the police station, a detail not mentioned in the article
-  fact-check: Reel script omits the victim's name (தனசேகர்) and his occupation as a banana‑leaf trader, an important fact from the article
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, plea
-switching away from gemini/gemini-3-flash-preview for 10 min
-ok groq/openai/gpt-oss-120b (3s)
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-images made: 3 for 'Case registered against 4 members of a T'
-ok groq/openai/gpt-oss-120b (5s)
-factcheck by groq/openai/gpt-oss-120b: 3 problems
-  Reel script omits the name of the arrested suspect (Manikandan) that is given in the article
-  Slide 2 contains an ungrammatical/unclear Tamil sentence: "டூவீலரில் மோதுவது போல் வந்ததை தட்டிக்கேட்டார்"
-  Slide 2 sentence mixes two facts (arrival on two‑wheeler and hitting) into one unclear statement
-attempt 4 gemini/gemini-3-flash-preview: 3 problems
-  fact-check: Reel script omits the name of the arrested suspect (Manikandan) that is given in the article
-  fact-check: Slide 2 contains an ungrammatical/unclear Tamil sentence: "டூவீலரில் மோதுவது போல் வந்ததை தட்டிக்கேட்டார்"
-  fact-check: Slide 2 sentence mixes two facts (arrival on two‑wheeler and hitting) into one unclear statement
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261127-1904","first":"RN-179"}
-posting job started at once
-real photo: vision check resting (free quota busy)
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-images made: 3 for 'Youth arrested in Trichy for assaulting '
-ok groq/qwen/qwen3.8-27b (3s)
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261127-1904","first":"RN-180"}
-writing [N]: Road Accident | TN Police | கால்வாயில் கவிழ்ந்த லோடு வேன் - 
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
-free models unavailable: no free model answered: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-1
-ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
-  slides must have 3 or 4 items
-  hl1 is 42 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
-ok groq/openai/gpt-oss-120b (2s)
-factcheck by groq/openai/gpt-oss-120b: 1 problems
-  Caption includes a year (2026) for the November 22 date, which is not mentioned in the article
-attempt 5 groq/qwen/qwen3.8-27b: 1 problems
-  fact-check: Caption includes a year (2026) for the November 22 date, which is not mentioned in the article
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok groq/openai/gpt-oss-120b (3s)
-factcheck by groq/openai/gpt-oss-120b: 2 problems
-  Slide2 third line incorrectly says the driver argued with police, but the article states the vehicle owner argued with police for compensation
-  Slide3 third line is an incomplete/question fragment in Tamil and lacks clear meaning
-claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
-  fact-check: Slide2 third line incorrectly says the driver argued with police, but the article states the vehicle owner argued with police for compensation
-  fact-check: Slide3 third line is an incomplete/question fragment in Tamil and lacks clear meaning
-ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 3 problems
-  hl1 is 42 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  reel_script has 33 words; need 35-75 (the key facts once each, in at most 50 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  known issue meta_article: cards talks about the article instead of the news ('விவரம் வெளியாகவில்லை') - rewrite so it does not happen again
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
-free models unavailable: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` i
-ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
-  slides must have 3 or 4 items
-  sentence 1 (one-line story) has 14 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
-ok groq/openai/gpt-oss-120b (6s)
-proofread rejected (3 problems)
-  missing key: reel_script
-  missing key: caption
-  missing key: scenes
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
-switching away from groq/openai/gpt-oss-120b for 10 min
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
-free fact-check unavailable, using Claude: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model 
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 2 problems
-  The draft's caption includes an English line ('Trichy man arrested for assaulting elderly vendor | Trichy news') that is not part of the article and is not a permitted footer element.
-  The reel_script says the 'அவர்' (the attacker) was arrested alongside a description, but the article does not mention a 'Trichy' location for the attacker beyond the Shanghai-area residence; this is consistent. However, the slides_spec 'hl2' says 'நவ. 22 சம்பவம்' which matches the article; no issue there.
-claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
-  fact-check: The draft's caption includes an English line ('Trichy man arrested for assaulting elderly vendor | Trichy news') that is not part of the article and is not a permitted footer element.
-  fact-check: The reel_script says the 'அவர்' (the attacker) was arrested alongside a description, but the article does not mention a 'Trichy' location for the attacker beyond the Shanghai-area residence; this is consistent. However, the slides_spec 'hl2' says 'நவ. 22 சம்பவம்' which matches the article; no issue there.
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
-switching away from groq/openai/gpt-oss-120b for 10 min
-ok groq/qwen/qwen3.8-27b (1s)
-real photo: no picture on the source page -> AI pictures
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
-  slides must have 3 or 4 items
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
-proofread skipped: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7a2whq2ef48ntxcv5v5635b` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1647. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}}
-
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok groq/qwen/qwen3.8-27b (1s)
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-images made: 3 for 'Musiri: cargo van of drunk-driving suspe'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261127-1906","first":"RN-181"}
+dead for this round: gemini/gemini-3-flash-preview
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_gener
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
+free models unavailable: no free model answered: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` i
+claude rewrite failed: anthropic 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go
 earlier stories still waiting for images: []
 instagram check: 50 recent posts read from the page
 source dinamalar list: 15 items
-source google 'திருச்சி': 52 items
+source google 'திருச்சி': 68 items
 source bing 'திருச்சி': 12 items
-source google 'திருச்சிராப்பள்ளி': 12 items
+source google 'திருச்சிராப்பள்ளி': 5 items
 source bing 'திருச்சிராப்பள்ளி': 12 items
-source google 'ஸ்ரீரங்கம்': 2 items
+source google 'ஸ்ரீரங்கம்': 6 items
 source bing 'ஸ்ரீரங்கம்': 12 items
 source google 'திருவெறும்பூர்': 3 items
-source bing 'திருவெறும்பூர்': 11 items
-source google 'லால்குடி': 4 items
+source bing 'திருவெறும்பூர்': 12 items
+source google 'லால்குடி': 6 items
 source bing 'லால்குடி': 12 items
-source google 'மணப்பாறை': 7 items
+source google 'மணப்பாறை': 4 items
 source bing 'மணப்பாறை': 12 items
-source google 'முசிறி': 2 items
+source google 'முசிறி': 3 items
 source bing 'முசிறி': 12 items
 source google 'தொட்டியம்': 0 items
-source bing 'தொட்டியம்': 5 items
-source google 'துறையூர்': 6 items
+source bing 'தொட்டியம்': 7 items
+source google 'துறையூர்': 1 items
 source bing 'துறையூர்': 12 items
-source google 'மண்ணச்சநல்லூர்': 5 items
+source google 'மண்ணச்சநல்லூர்': 1 items
 source bing 'மண்ணச்சநல்லூர்': 12 items
 source google 'உப்பிலியபுரம்': 0 items
-source bing 'உப்பிலியபுரம்': 5 items
-source google 'மருங்காபுரி': 1 items
-source bing 'மருங்காபுரி': 2 items
+source bing 'உப்பிலியபுரம்': 4 items
+source google 'மருங்காபுரி': 0 items
+source bing 'மருங்காபுரி': 6 items
 source google 'சமயபுரம்': 5 items
 source bing 'சமயபுரம்': 12 items
 source google 'திருவானைக்காவல்': 0 items
-source bing 'திருவானைக்காவல்': 8 items
+source bing 'திருவானைக்காவல்': 7 items
 source google 'துவாக்குடி': 1 items
 source bing 'துவாக்குடி': 5 items
 source google 'நவல்பட்டு': 1 items
-source bing 'நவல்பட்டு': 5 items
-source google 'சோமரசம்பேட்டை': 1 items
-source bing 'சோமரசம்பேட்டை': 9 items
-source google 'புள்ளம்பாடி': 1 items
-source bing 'புள்ளம்பாடி': 9 items
-source google 'திருச்சி மாவட்டம்': 21 items
-source bing 'திருச்சி மாவட்டம்': 11 items
-source google 'திருச்சி மின்தடை': 9 items
-source bing 'திருச்சி மின்தடை': 10 items
-source google 'திருச்சிராப்பள்ளி மின்தடை': 1 items
+source bing 'நவல்பட்டு': 3 items
+source google 'சோமரசம்பேட்டை': 0 items
+source bing 'சோமரசம்பேட்டை': 7 items
+source google 'புள்ளம்பாடி': 0 items
+source bing 'புள்ளம்பாடி': 8 items
+source google 'திருச்சி மாவட்டம்': 57 items
+source bing 'திருச்சி மாவட்டம்': 12 items
+source google 'திருச்சி மின்தடை': 8 items
+source bing 'திருச்சி மின்தடை': 12 items
+source google 'திருச்சிராப்பள்ளி மின்தடை': 4 items
 source bing 'திருச்சிராப்பள்ளி மின்தடை': 3 items
 source google 'மணப்பாறை மின்தடை': 0 items
 source bing 'மணப்பாறை மின்தடை': 4 items
 source google 'ஸ்ரீரங்கம் மின்தடை': 0 items
 source bing 'ஸ்ரீரங்கம் மின்தடை': 7 items
-source google 'லால்குடி மின்தடை': 1 items
-source bing 'லால்குடி மின்தடை': 3 items
-source google 'திருச்சி ஆட்சியர் அறிவிப்பு': 5 items
-source bing 'திருச்சி ஆட்சியர் அறிவிப்பு': 12 items
-source google 'திருச்சி மாவட்ட நிர்வாகம்': 4 items
+source google 'லால்குடி மின்தடை': 0 items
+source bing 'லால்குடி மின்தடை': 5 items
+source google 'திருச்சி ஆட்சியர் அறிவிப்பு': 1 items
+source bing 'திருச்சி ஆட்சியர் அறிவிப்பு': 11 items
+source google 'திருச்சி மாவட்ட நிர்வாகம்': 3 items
 source bing 'திருச்சி மாவட்ட நிர்வாகம்': 11 items
-source google 'திருச்சி வேலைவாய்ப்பு முகாம்': 0 items
+source google 'திருச்சி வேலைவாய்ப்பு முகாம்': 2 items
 source bing 'திருச்சி வேலைவாய்ப்பு முகாம்': 1 items
-source google 'திருச்சி ஆட்சேர்ப்பு': 20 items
-source bing 'திருச்சி ஆட்சேர்ப்பு': 2 items
-source google 'திருச்சி சிறப்பு முகாம்': 4 items
-source bing 'திருச்சி சிறப்பு முகாம்': 8 items
-source google 'திருச்சி குறைதீர் கூட்டம்': 1 items
+source google 'திருச்சி ஆட்சேர்ப்பு': 11 items
+source bing 'திருச்சி ஆட்சேர்ப்பு': 1 items
+source google 'திருச்சி சிறப்பு முகாம்': 7 items
+source bing 'திருச்சி சிறப்பு முகாம்': 7 items
+source google 'திருச்சி குறைதீர் கூட்டம்': 0 items
 source bing 'திருச்சி குறைதீர் கூட்டம்': 3 items
-source google 'தில்லை நகர்': 2 items
-source bing 'தில்லை நகர்': 4 items
+source google 'தில்லை நகர்': 3 items
+source bing 'தில்லை நகர்': 9 items
 source google 'உறையூர்': 0 items
-source bing 'உறையூர்': 9 items
-source google 'பாலக்கரை': 2 items
-source bing 'பாலக்கரை': 6 items
-source google 'தென்னூர்': 1 items
-source bing 'தென்னூர்': 3 items
-source google 'காஜாமலை': 1 items
-source bing 'காஜாமலை': 8 items
-source google 'மலைக்கோட்டை': 0 items
-source bing 'மலைக்கோட்டை': 12 items
-source google 'திருவெறும்பூர் மின்தடை': 0 items
-source bing 'திருவெறும்பூர் மின்தடை': 0 items
-source google 'முசிறி மின்தடை': 0 items
-source bing 'முசிறி மின்தடை': 4 items
+source bing 'உறையூர்': 7 items
+source google 'பாலக்கரை': 3 items
+source bing 'பாலக்கரை': 7 items
+source google 'தென்னூர்': 0 items
+source bing 'தென்னூர்': 1 items
+source google 'காஜாமலை': 0 items
+source bing 'காஜாமலை': 6 items
+source google 'மலைக்கோட்டை': 2 items
+source bing 'மலைக்கோட்டை': 8 items
+source google 'திருவெறும்பூர் மின்தடை': 2 items
+source bing 'திருவெறும்பூர் மின்தடை': 3 items
+source google 'முசிறி மின்தடை': 1 items
+source bing 'முசிறி மின்தடை': 3 items
 source google 'தொட்டியம் மின்தடை': 0 items
 source bing 'தொட்டியம் மின்தடை': 1 items
-source google 'துறையூர் மின்தடை': 0 items
+source google 'துறையூர் மின்தடை': 3 items
 source bing 'துறையூர் மின்தடை': 7 items
-source google 'மண்ணச்சநல்லூர் மின்தடை': 0 items
-source bing 'மண்ணச்சநல்லூர் மின்தடை': 2 items
+source google 'மண்ணச்சநல்லூர் மின்தடை': 1 items
+source bing 'மண்ணச்சநல்லூர் மின்தடை': 3 items
 source google 'உப்பிலியபுரம் மின்தடை': 0 items
-source bing 'உப்பிலியபுரம் மின்தடை': 0 items
+source bing 'உப்பிலியபுரம் மின்தடை': 2 items
 source google 'மருங்காபுரி மின்தடை': 0 items
-source bing 'மருங்காபுரி மின்தடை': 0 items
-source google 'சமயபுரம் மின்தடை': 1 items
-source bing 'சமயபுரம் மின்தடை': 3 items
+source bing 'மருங்காபுரி மின்தடை': 1 items
+source google 'சமயபுரம் மின்தடை': 0 items
+source bing 'சமயபுரம் மின்தடை': 4 items
 source google 'திருவானைக்காவல் மின்தடை': 0 items
 source bing 'திருவானைக்காவல் மின்தடை': 0 items
 source google 'துவாக்குடி மின்தடை': 0 items
-source bing 'துவாக்குடி மின்தடை': 0 items
+source bing 'துவாக்குடி மின்தடை': 1 items
 source google 'நவல்பட்டு மின்தடை': 0 items
 source bing 'நவல்பட்டு மின்தடை': 0 items
-source google 'திருச்சி மின்தடை நாளை': 12 items
-source bing 'திருச்சி மின்தடை நாளை': 11 items
+source google 'திருச்சி மின்தடை நாளை': 8 items
+source bing 'திருச்சி மின்தடை நாளை': 12 items
 source google 'திருச்சி மின்தடை பகுதிகள்': 9 items
-source bing 'திருச்சி மின்தடை பகுதிகள்': 11 items
-source google 'திருச்சி மின் நிறுத்தம்': 3 items
+source bing 'திருச்சி மின்தடை பகுதிகள்': 12 items
+source google 'திருச்சி மின் நிறுத்தம்': 2 items
 source bing 'திருச்சி மின் நிறுத்தம்': 6 items
 source google தினமலர் 'திருச்சி': 100 items
 source bing தினமலர் 'திருச்சி': 12 items
-source google தினமலர் 'திருச்சிராப்பள்ளி': 10 items
-source bing தினமலர் 'திருச்சிராப்பள்ளி': 3 items
-source google தினமலர் 'மணப்பாறை': 3 items
+source google தினமலர் 'திருச்சிராப்பள்ளி': 4 items
+source bing தினமலர் 'திருச்சிராப்பள்ளி': 1 items
+source google தினமலர் 'மணப்பாறை': 5 items
 source bing தினமலர் 'மணப்பாறை': 12 items
 source google தினமணி 'திருச்சி': 100 items
 source bing தினமணி 'திருச்சி': 12 items
-source google தினமணி 'திருச்சிராப்பள்ளி': 4 items
+source google தினமணி 'திருச்சிராப்பள்ளி': 7 items
 source bing தினமணி 'திருச்சிராப்பள்ளி': 12 items
-source google தினமணி 'மணப்பாறை': 9 items
+source google தினமணி 'மணப்பாறை': 5 items
 source bing தினமணி 'மணப்பாறை': 12 items
 source google தினகரன் 'திருச்சி': 100 items
 source bing தினகரன் 'திருச்சி': 12 items
 source google தினகரன் 'திருச்சிராப்பள்ளி': 0 items
-source bing தினகரன் 'திருச்சிராப்பள்ளி': 8 items
-source google தினகரன் 'மணப்பாறை': 0 items
-source bing தினகரன் 'மணப்பாறை': 1 items
+source bing தினகரன் 'திருச்சிராப்பள்ளி': 9 items
+source google தினகரன் 'மணப்பாறை': 1 items
+source bing தினகரன் 'மணப்பாறை': 0 items
 source google ஒன்இந்தியா 'திருச்சி': 100 items
 source bing ஒன்இந்தியா 'திருச்சி': 12 items
 source google ஒன்இந்தியா 'திருச்சிராப்பள்ளி': 100 items
 source bing ஒன்இந்தியா 'திருச்சிராப்பள்ளி': 12 items
-source google ஒன்இந்தியா 'மணப்பாறை': 1 items
-source bing ஒன்இந்தியா 'மணப்பாறை': 10 items
-source google தினத்தந்தி 'திருச்சி': 44 items
+source google ஒன்இந்தியா 'மணப்பாறை': 0 items
+source bing ஒன்இந்தியா 'மணப்பாறை': 9 items
+source google தினத்தந்தி 'திருச்சி': 25 items
 source bing தினத்தந்தி 'திருச்சி': 12 items
-source google தினத்தந்தி 'திருச்சிராப்பள்ளி': 7 items
+source google தினத்தந்தி 'திருச்சிராப்பள்ளி': 0 items
 source bing தினத்தந்தி 'திருச்சிராப்பள்ளி': 11 items
 source google தினத்தந்தி 'மணப்பாறை': 0 items
-source bing தினத்தந்தி 'மணப்பாறை': 2 items
-source google மாலைமலர் 'திருச்சி': 17 items
+source bing தினத்தந்தி 'மணப்பாறை': 0 items
+source google மாலைமலர் 'திருச்சி': 9 items
 source bing மாலைமலர் 'திருச்சி': 12 items
-source google மாலைமலர் 'திருச்சிராப்பள்ளி': 3 items
-source bing மாலைமலர் 'திருச்சிராப்பள்ளி': 7 items
+source google மாலைமலர் 'திருச்சிராப்பள்ளி': 1 items
+source bing மாலைமலர் 'திருச்சிராப்பள்ளி': 9 items
 source google மாலைமலர் 'மணப்பாறை': 0 items
-source bing மாலைமலர் 'மணப்பாறை': 1 items
-source google தந்தி டிவி 'திருச்சி': 5 items
-source bing தந்தி டிவி 'திருச்சி': 4 items
+source bing மாலைமலர் 'மணப்பாறை': 0 items
+source google தந்தி டிவி 'திருச்சி': 3 items
+source bing தந்தி டிவி 'திருச்சி': 12 items
 source google தந்தி டிவி 'திருச்சிராப்பள்ளி': 0 items
 source bing தந்தி டிவி 'திருச்சிராப்பள்ளி': 0 items
 source google தந்தி டிவி 'மணப்பாறை': 0 items
 source bing தந்தி டிவி 'மணப்பாறை': 1 items
-source google இந்து தமிழ் 'திருச்சி': 14 items
+source google இந்து தமிழ் 'திருச்சி': 4 items
 source bing இந்து தமிழ் 'திருச்சி': 12 items
 source google இந்து தமிழ் 'திருச்சிராப்பள்ளி': 0 items
 source bing இந்து தமிழ் 'திருச்சிராப்பள்ளி': 1 items
 source google இந்து தமிழ் 'மணப்பாறை': 0 items
 source bing இந்து தமிழ் 'மணப்பாறை': 0 items
-source google பாலிமர் 'திருச்சி': 6 items
-source bing பாலிமர் 'திருச்சி': 5 items
+source google பாலிமர் 'திருச்சி': 3 items
+source bing பாலிமர் 'திருச்சி': 10 items
 source google பாலிமர் 'திருச்சிராப்பள்ளி': 0 items
 source bing பாலிமர் 'திருச்சிராப்பள்ளி': 0 items
 source google பாலிமர் 'மணப்பாறை': 0 items
 source bing பாலிமர் 'மணப்பாறை': 0 items
-source google மாலை முரசு 'திருச்சி': 3 items
-source bing மாலை முரசு 'திருச்சி': 2 items
+source google மாலை முரசு 'திருச்சி': 1 items
+source bing மாலை முரசு 'திருச்சி': 3 items
 source google மாலை முரசு 'திருச்சிராப்பள்ளி': 1 items
 source bing மாலை முரசு 'திருச்சிராப்பள்ளி': 0 items
 source google மாலை முரசு 'மணப்பாறை': 0 items
 source bing மாலை முரசு 'மணப்பாறை': 0 items
 source google நியூஸ்18 தமிழ் 'திருச்சி': 100 items
-source bing நியூஸ்18 தமிழ் 'திருச்சி': 11 items
-source google நியூஸ்18 தமிழ் 'திருச்சிராப்பள்ளி': 2 items
-source bing நியூஸ்18 தமிழ் 'திருச்சிராப்பள்ளி': 8 items
+source bing நியூஸ்18 தமிழ் 'திருச்சி': 12 items
+source google நியூஸ்18 தமிழ் 'திருச்சிராப்பள்ளி': 1 items
+source bing நியூஸ்18 தமிழ் 'திருச்சிராப்பள்ளி': 11 items
 source google நியூஸ்18 தமிழ் 'மணப்பாறை': 0 items
-source bing நியூஸ்18 தமிழ் 'மணப்பாறை': 5 items
-source google இந்தியன் எக்ஸ்பிரஸ் தமிழ் 'திருச்சி': 9 items
+source bing நியூஸ்18 தமிழ் 'மணப்பாறை': 2 items
+source google இந்தியன் எக்ஸ்பிரஸ் தமிழ் 'திருச்சி': 12 items
 source bing இந்தியன் எக்ஸ்பிரஸ் தமிழ் 'திருச்சி': 12 items
-source google இந்தியன் எக்ஸ்பிரஸ் தமிழ் 'திருச்சிராப்பள்ளி': 0 items
-source bing இந்தியன் எக்ஸ்பிரஸ் தமிழ் 'திருச்சிராப்பள்ளி': 2 items
-source google இந்தியன் எக்ஸ்பிரஸ் தமிழ் 'மணப்பாறை': 2 items
-source bing இந்தியன் எக்ஸ்பிரஸ் தமிழ் 'மணப்பாறை': 1 items
+source google இந்தியன் எக்ஸ்பிரஸ் தமிழ் 'திருச்சிராப்பள்ளி': 1 items
+source bing இந்தியன் எக்ஸ்பிரஸ் தமிழ் 'திருச்சிராப்பள்ளி': 3 items
+source google இந்தியன் எக்ஸ்பிரஸ் தமிழ் 'மணப்பாறை': 1 items
+source bing இந்தியன் எக்ஸ்பிரஸ் தமிழ் 'மணப்பாறை': 0 items
 source தினமணி திருச்சி: 5 items
-source தினகரன் திருச்சி: 7 items
-source இந்து தமிழ் திருச்சி: 9 items
+source தினகரன் திருச்சி: 6 items
+source இந்து தமிழ் திருச்சி: 8 items
 source விகடன் திருச்சி: 14 items
-source பாலிமர் திருச்சி: 6 items
+source பாலிமர் திருச்சி: 4 items
 source தினத்தந்தி திருச்சி: 0 items
 source மாலைமலர் திருச்சி: 2 items
 source மாலைமலர் திருச்சி (TN): 0 items
-Tamil outlets only: kept 1307 of 1554 items
-all sources: 1307 items -> 807 different news
-manual link added: https://www.dinakaran.com/district/trichy-271126-1
-candidate filter: not written=403, not Trichy district news (state-wide / o=277, already filed=58, old=24, collected=17, not written=14, checked earlier=10, checked earlier=4, checked earlier=1
-to write: 17 Trichy district candidates (max 3 stories)
-round: top 3 of 17 candidates + 2 power cut(s)
-candidates waiting: 17 Trichy; time left 52 min
-try (N) manual=True: https://www.dinakaran.com/district/trichy-271126-1
-try (N) manual=False: நாளைய மின்தடை: ரேஸ்கோா்ஸ்
-try (N) manual=False: பராமரிப்புப் பணி எதிரொலி: வெள்ளிக் கிழமை மின்தடை ஏற்படும் பக
-skip (N) too old (2026-11-21T19:39:55.027Z): நாளைய மின்தடை: 
-கவுண்டம்பாளையம்
-try (N) manual=False: 720 பக்க சார்ஜ்ஷீட்.. சிறுமி பாலியல் வழக்கிலிருந்து விடுவிக்
-skip (N) no Trichy place in article: பராமரிப்புப் பணி எதிரொலி: வெள்ளிக் கிழமை மின்தடை ஏ
-try (N) manual=False: வெளிநாட்டில் வேலை வாங்கி தருவதாக ரூ.16 லட்சம் மோசடி
-skip (N) no Trichy place in article: 720 பக்க சார்ஜ்ஷீட்.. சிறுமி பாலியல் வழக்கிலிருந்த
-try (N) manual=False: திருச்சி மாநகர், புறநகர் பகுதிகளில் வெளுத்து வாங்கிய கனமழை
-skip (N) already filed: திருச்சி மாநகர், புறநகர் பகுதிகளில் வெளுத்து வாங்க
-try (N) manual=False: முதியவரை தாக்கியவர் கைது
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})
-posting job started at once
-try (N) manual=False: மாற்றுத்திறனாளி இளைஞா் கொலை: சகோதரா் உள்பட 5 போ் கைது
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 6})
-try (N) manual=False: பெண் தற்கொலை வழக்கில் கணவா், மாமியாா் கைது
-skip (N) no Trichy place in article: மாற்றுத்திறனாளி இளைஞா் கொலை: சகோதரா் உள்பட 5 போ் 
-try (N) manual=False: இணையவழியில் தொழிலாளியிடம் ரூ. 2.41 லட்சம் மோசடி
-skip (N) too old (2026-11-25T21:12:24.722Z): பெண் தற்கொலை வழக்கில் கணவா், மாமியாா் கைது
-try (N) manual=False: மது பாட்டில் விற்றவர் கைது
-skip (N) no Trichy place in article: இணையவழியில் தொழிலாளியிடம் ரூ. 2.41 லட்சம் மோசடி
-try (N) manual=False: கூரியரில் வந்த போதை பொருட்கள்! மாறுவேடத்தில் சென்று மடக்கி ப
-skip (N) no Trichy place in article: கூரியரில் வந்த போதை பொருட்கள்! மாறுவேடத்தில் சென்ற
-try (N) manual=False: சாலை விபத்தில்
-கல்லூரி மாணவா் உயிரிழப்பு
-skip (N) no Trichy place in article: மது பாட்டில் விற்றவர் கைது
-try (N) manual=False: கார் மோதி விவசாயி பலி
-skip (N) no Trichy place in article: கார் மோதி விவசாயி பலி - Dinakaran
-try (N) manual=False: Road Accident | TN Police | கால்வாயில் கவிழ்ந்த லோடு வேன் - 
-skip (N) too old (2026-11-05T22:21:02+05:30): சாலை விபத்தில் தாய், மகன் உயிரிழப்பு
+Tamil outlets only: kept 1289 of 1544 items
+all sources: 1239 items -> 787 different news
+candidate filter: not written=398, not Trichy district news (state-wide / o=246, old=58, already filed=54, collected=20, not written=10, not written=1
+to write: 20 Trichy district candidates (max 3 stories)
+round: top 3 of 20 candidates + 3 power cut(s)
+candidates waiting: 20 Trichy; time left 53 min
+try (N) manual=False: சத்திரம் பேருந்து நிலையம்,
+ஜீயபுரம் பகுதிகளில் டிச. 8-இல் மி
+try (N) manual=False: திருப்பனந்தாள் பகுதிகளில் நாளை மின்தடை
+try (N) manual=False: வரி கட்டாததால் வாகனம் பறிமுதல்
+skip (N) too old (2026-12-04T00:22:39.492Z): திருப்பனந்தாள் பகுதிகளில் நாளை மின்தடை
+try (N) manual=False: திருச்சிற்றம்பலம் அருகே நகை, பணம் திருட்டு
+NOT filed (N) சத்திரம் பேருந்து நிலையம், 
+ஜீயபுரம் பகுதிகளில் டி: all free models failed: no usable answer from the models
+try (N) manual=False: வங்கியை சூறையாடி போலீஸ் அதிகாரியை தாக்கிய பிரபல பெண் யூடியூப
+skip (N) no Trichy place in article: வங்கியை சூறையாடி போலீஸ் அதிகாரியை தாக்கிய பிரபல பெ
+try (N) manual=False: நாளைய மின்தடை: குடியாத்தம்
+skip (N) no Trichy place in article: திருச்சிற்றம்பலம் அருகே நகை, பணம் திருட்டு
+try (N) manual=False: விபத்தில் காயமடைந்த மேலும் ஒரு தொழிலாளி உயிரிழப்பு
+skip (N) too old (2026-11-27T21:16:08.188Z): விபத்தில் காயமடைந்த மேலும்
+ஒரு தொழிலாளி உயிரிழப்பு
+try (N) manual=False: சரக்கு வாகனம் மோதி முதியவர் உயிரிழப்பு
+skip (N) too old (2026-11-26T20:03:00.000Z): இன்றைய மின்தடை
+try (N) manual=False: ரூ.500 கோடி வரை சுருட்டிய மோசடி மன்னன் மீண்டும் கைது
+skip (N) no Trichy place in article: வரி கட்டாததால் வாகனம் பறிமுதல்
+try (N) manual=False: விவசாயி கொலை வழக்கில் 10 பேர் கைது
+skip (N) too old (2026-12-05T06:03:00+05:30): சரக்கு வாகனம் மோதி முதியவர் உயிரிழப்பு
+try (N) manual=False: வீட்டில் ஒயர் திருடிய எலக்ட்ரீஷியன் கைது
+skip (N) too old (2025-09-13T02:10:00+05:30): ரூ.500 கோடி வரை சுருட்டிய மோசடி மன்னன் மீண்டும் கை
+try (N) manual=False: பேருந்தில் பெண்ணிடம் 4 பவுன் நகை திருட்டு: ஆந்திரத்தைச் சோ்ந
+skip (N) too old (2026-12-01T20:46:37.152Z): பேருந்தில் பெண்ணிடம் 4 பவுன் நகை திருட்டு: ஆந்திரத
+try (N) manual=False: வீட்டின் பூட்டை உடைத்து திருட்டு; நான்கு பேர் கைது
+skip (N) too old (2026-11-17T23:22:29+05:30): விவசாயி கொலை வழக்கில் 10 பேர் கைது
+try (N) manual=False: மணப்பாறை அருகே 323 கிலோ குட்கா பறிமுதல்! ஒருவர் கைது
+skip (N) too old (2026-11-14T07:51:06.449Z): மணப்பாறை அருகே 323 கிலோ குட்கா பறிமுதல்! ஒருவர் கை
+try (N) manual=False: காா் கவிழ்ந்து விபத்து ஐயப்ப பக்தா்கள் 4 போ் காயம்
+skip (N) too old (2026-11-26T21:22:22.979Z): காா் கவிழ்ந்து விபத்து
+ஐயப்ப பக்தா்கள் 4 போ் காயம
+try (N) manual=False: திருச்சி மாவட்டத்தில் 2-ஆவது நாளாக மழை
+skip (N) too old (2026-11-30T06:16:00+05:30): வீட்டில் ஒயர் திருடிய எலக்ட்ரீஷியன் கைது
+try (N) manual=False: அரசு பள்ளி மாணவனை தாக்கிய தலைமை ஆசிரியருக்கு 'மெமொ'
+skip (N) too old (2026-11-26T21:18:24.713Z): திருச்சி மாவட்டத்தில் 2-ஆவது நாளாக மழை
+try (N) manual=False: பள்ளி மாணவியை தலைமை ஆசிரியை தாக்கியதாகப் புகாா்
+skip (N) too old (2026-11-30T19:50:25+05:30): வீட்டின் பூட்டை உடைத்து திருட்டு; நான்கு பேர் கைது
 try (N) manual=False: கோவில் உண்டியலை உடைத்து நகை திருடிய வாலிபர் சிக்கினார்
+skip (N) too old (2026-11-25T21:06:18.129Z): பள்ளி மாணவியை தலைமை ஆசிரியை தாக்கியதாகப் புகாா்
+try (N) manual=False: 2ம் உலகப்போருக்கு பிறகு.. அமெரிக்காவில் இப்படி மரண தண்டனை கொ
+skip (N) no Trichy place in article: 2ம் உலகப்போருக்கு பிறகு.. அமெரிக்காவில் இப்படி மரண
+skip (N) too old (2026-12-03 14:56:58): அரசு பள்ளி மாணவனை தாக்கிய தலைமை ஆசிரியருக்கு மெமொ
 skip (N) too old (2026-11-25T17:05:02+05:30): கோவில் உண்டியலை உடைத்து நகை திருடி சிக்கிய வாலிபர்
-try (N) manual=False: நாடு தழுவிய சிறை நிரப்பும் போராட்டம்: இந்திய கம்யூனிஸ்ட் கட்
-skip (N) no Trichy place in article: நாடு தழுவிய சிறை நிரப்பும் போராட்டம்: இந்திய கம்யூ
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 9})
-NOT filed (N) முதியவரை தாக்கியவர் கைது - Dinakaran: duplicate after write
-candidate loop ended: left 0, tried={'N': 17}, done={'N': 3}, time left 48 min
-filed: 3 Trichy district stories (target 3), reels only
+candidate loop ended: left 0, tried={'N': 20}, done={'N': 0}, time left 52 min
+filed: 0 Trichy district stories (target 3), reels only
 queue: 1 news waiting to be written
-All News sheet: {"ok":true,"added":14,"updated":46}
-All News sheet: {"ok":true,"added":42,"updated":18}
+All News sheet: {"ok":true,"added":44,"updated":16}
 All News sheet: {"ok":true,"added":51,"updated":9}
-All News sheet: {"ok":true,"added":45,"updated":15}
-All News sheet: {"ok":true,"added":39,"updated":21}
-All News sheet: {"ok":true,"added":33,"updated":27}
-All News sheet: {"ok":true,"added":22,"updated":38}
-All News sheet: {"ok":true,"added":1,"updated":0} 
-stories: 3
+All News sheet: {"ok":true,"added":52,"updated":8}
+All News sheet: {"ok":true,"added":60,"updated":0}
+All News sheet: {"ok":true,"added":52,"updated":8}
+All News sheet: {"ok":true,"added":56,"updated":4}
+All News sheet: {"ok":true,"added":33,"updated":17} 
+stories: 0
