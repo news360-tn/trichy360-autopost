@@ -968,9 +968,11 @@ def final_caption(row):
             seen.add(k); tags.append(t.rstrip(".,!"))
     tags = [TAG] + [t for t in tags if t != TAG][:4]
     reach = CONFIG.get("reach") or {}
-    rule_set = reach.get("hashtag_rule") == "district_news_viral"      # owner: 5 tags only - district, #News, #BreakingNews, #Trending, #Viral
+    import hashtag_set      # owner 6 Dec: the 5 tags per page (district EN, district Tamil, district news, #TamilNadu, topic)
+    own5 = hashtag_set.owner_set(reach, cap)
+    rule_set = own5 is not None
     if rule_set:
-        tags = [reach.get("district_tag") or TAG, "#News", "#BreakingNews", "#Trending", "#Viral"]
+        tags = own5
     prof = None if rule_set else (reach.get("hashtag_profiles") or {}).get(TAG.lower())
     if prof:      # owner 2 Nov: 5 tags from fixed lists only - page + area + town + local topic + Tamil place
         try:
