@@ -87,7 +87,8 @@
    "alts": [
     "https://www.maalaimalar.com/news/tamilnadu/mountain-train-engine-undergoes-trial-run-in-coonoor-following-overhauling-at-ponmalai-trichy"
    ],
-   "listed_at": "2026-12-06T10:33:16.254760+05:30"
+   "listed_at": "2026-12-06T10:33:16.254760+05:30",
+   "picked_at": "2026-12-06T10:35:15.348620+05:30"
   },
   "Cce858d2": {
    "id": "Cce858d2",
@@ -99,7 +100,8 @@
    "category": "பொது",
    "score": 3.0,
    "power_cut": false,
-   "listed_at": "2026-12-06T10:33:16.254760+05:30"
+   "listed_at": "2026-12-06T10:33:16.254760+05:30",
+   "picked_at": "2026-12-06T10:35:15.348623+05:30"
   }
  },
  "rounds": {
@@ -592,8 +594,18 @@
    ],
    "sent": false,
    "deadline": "2026-12-06T11:33:16.254760+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 3 of 2 by insights",
+    "ids": [
+     "Cea0d3a1",
+     "Cce858d2"
+    ],
+    "at": "2026-12-06T10:35:15.348606+05:30"
+   },
+   "written": [
+    "Cce858d2",
+    "Cea0d3a1"
+   ]
   }
  },
  "retry": {},
