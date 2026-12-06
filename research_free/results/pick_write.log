@@ -1,6 +1,6 @@
-writing [N]: தொகுதி மறுவரையறை விவகாரம்... எதிர்க்கட்சியினரை விமர்சித்த அம
+writing [N]: திருச்சியை சேர்ந்த திருநங்கை ரெஜினா பிரபஞ்ச இளவரசியாக தேர்வு
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
   "error": {
     "code": 429,
@@ -11,64 +11,203 @@ fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.5-flash
-ok gemini/gemini-3-flash-preview (10s)
-attempt 1 gemini/gemini-3-flash-preview: 1 problems
-  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+writing [N]: கனரக வாகன ஓட்டிகள் அவதி
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+writing [N]: குண்டும், குழியுமான சாலைகள்
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok gemini/gemini-3-flash-preview (10s)
-attempt 2 gemini/gemini-3-flash-preview: 1 problems
-  hl1 (the first headline on screen) must name the place 'திருச்சி', e.g. 'திருச்சி: ...' or 'திருச்சி-இல் ...' - viewers share news of their own area
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok gemini/gemini-3-flash-preview (10s)
-attempt 3 gemini/gemini-3-flash-preview: 1 problems
-  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok gemini/gemini-3-flash-preview (11s)
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok gemini/gemini-3-flash-preview (4s)
-factcheck by gemini/gemini-3-flash-preview: 0 problems
-attempt 4 gemini/gemini-3-flash-preview: 0 problems
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok gemini/gemini-3-flash-preview (10s)
-proofread rejected (2 problems)
-  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+ok gemini/gemini-3-flash-preview (9s)
+attempt 1 gemini/gemini-3-flash-preview: 2 problems
+  hl1 is 47 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
   sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok gemini/gemini-3-flash-preview (12s)
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, plea
-ok gemini/gemini-3-flash-preview (8s)
+dead for this round: gemini/gemini-3-flash-preview
+ok gemini/gemini-3-flash-preview (14s)
+attempt 1 gemini/gemini-3-flash-preview: 1 problems
+  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
+ok groq/openai/gpt-oss-120b (4s)
+factcheck by groq/openai/gpt-oss-120b: 4 problems
+  Headline incorrectly states Regina is from Tiruvellai instead of the village Sinna Kaattukkulam near Tiruvellai (location error)
+  First sentence of reel_script repeats the same inaccurate location and is grammatically awkward ('திருச்சி திருவெள்ளரை திருநங்கை...')
+  Slides_spec 'loc' and 'hl1' also use the wrong place name Tiruvellai instead of the correct village Sinna Kaattukkulam (location error)
+  Slide 2 line 'திருவெள்ளரை சின்ன காட்டுக்குளம் கிராமம்' is unclear and misrepresents the village’s relation to Tiruvellai (grammatical/meaning issue)
+attempt 1 gemini/gemini-3-flash-preview: 4 problems
+  fact-check: Headline incorrectly states Regina is from Tiruvellai instead of the village Sinna Kaattukkulam near Tiruvellai (location error)
+  fact-check: First sentence of reel_script repeats the same inaccurate location and is grammatically awkward ('திருச்சி திருவெள்ளரை திருநங்கை...')
+  fact-check: Slides_spec 'loc' and 'hl1' also use the wrong place name Tiruvellai instead of the correct village Sinna Kaattukkulam (location error)
+  fact-check: Slide 2 line 'திருவெள்ளரை சின்ன காட்டுக்குளம் கிராமம்' is unclear and misrepresents the village’s relation to Tiruvellai (grammatical/meaning issue)
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
+ok gemini/gemini-3-flash-preview (10s)
+attempt 2 gemini/gemini-3-flash-preview: 1 problems
+  hl1 is 44 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
+free models unavailable: no free model answered: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` i
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
+  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
+switching away from groq/openai/gpt-oss-120b for 10 min
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
+free models unavailable: no free model answered: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` i
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_gener
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
+ok groq/qwen/qwen3.8-27b (0s)
+factcheck by groq/qwen/qwen3.8-27b: 2 problems
+  Slide 1 line 2 claims the road is narrow ('சாலை குறுகலாக இருப்பதால்'), which is not stated in the article; the article only says it is a two-way road.
+  Slide 3 line 1 contains a grammatical error ('சாலையாக' should be 'சாலையாக' or similar, but 'வழிச் சாலையாக' is split incorrectly as 'வழிச் சாலையாக' in the text provided 'வழிச் சாலையாக' vs 'வழிச்சாலையாக' - actually looking closely at the draft: 'நான்கு வழிச் சாலையாக' is acceptable, but the draft has 'நான்கு வழிச் சாலையாக' in slide 3 line 1? No, draft says 'நான்கு வழிச் சாலையாக'. Wait, let me re-read the draft slide 3 line 1: 'சாலையை <b>நான்கு வழிச் சாலையாக</b> மாற்ற கோரிக்கை'. This is grammatically okay. Let's look for other issues. The article says 'நான்கு வழிச்சாலையாக'. The draft uses 'நான்கு வழிச் சாலையாக'. This is a minor orthographic variation, usually acceptable. Let's look at the 'narrow' claim again. The article does NOT say the road is narrow. It says it is a two-way road and heavy vehicles have difficulty overtaking. Saying it is 'narrow' is an invented detail/cause not in the text.
+claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
+  fact-check: Slide 1 line 2 claims the road is narrow ('சாலை குறுகலாக இருப்பதால்'), which is not stated in the article; the article only says it is a two-way road.
+  fact-check: Slide 3 line 1 contains a grammatical error ('சாலையாக' should be 'சாலையாக' or similar, but 'வழிச் சாலையாக' is split incorrectly as 'வழிச் சாலையாக' in the text provided 'வழிச் சாலையாக' vs 'வழிச்சாலையாக' - actually looking closely at the draft: 'நான்கு வழிச் சாலையாக' is acceptable, but the draft has 'நான்கு வழிச் சாலையாக' in slide 3 line 1? No, draft says 'நான்கு வழிச் சாலையாக'. Wait, let me re-read the draft slide 3 line 1: 'சாலையை <b>நான்கு வழிச் சாலையாக</b> மாற்ற கோரிக்கை'. This is grammatically okay. Let's look for other issues. The article says 'நான்கு வழிச்சாலையாக'. The draft uses 'நான்கு வழிச் சாலையாக'. This is a minor orthographic variation, usually acceptable. Let's look at the 'narrow' claim again. The article does NOT say the road is narrow. It says it is a two-way road and heavy vehicles have difficulty overtaking. Saying it is 'narrow' is an invented detail/cause not in the text.
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
+  sentence 1 (one-line story) has 16 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
+  hl1 (the first headline on screen) must name the place 'மண்ணச்சநல்லூர்', e.g. 'மண்ணச்சநல்லூர்: ...' or 'மண்ணச்சநல்லூர்-இல் ...' - viewers share news of their own area
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok groq/qwen/qwen3.8-27b (2s)
+proofread by groq/qwen/qwen3.8-27b: 1 problems
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
+switching away from groq/qwen/qwen3.8-27b for 10 min
+free models unavailable: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` 
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+free fact-check unavailable, using Claude: no free model answered: None
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 0 problems
+claude rewrite 1 anthropic/claude-haiku-5-5: 0 problems
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+proofread skipped: no free model answered: None
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
+switching away from groq/qwen/qwen3.8-27b for 10 min
+free fact-check unavailable, using Claude: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model
+ok anthropic/claude-haiku-5-5
+ok groq/qwen/qwen3.8-27b (3s)
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 4 problems
+  The reel_script says Regina Ganesan won the 'Princess Universe' title, but the article does not name the title as just that; it names 'பிரபஞ்ச இளவரசி' (Princess Universe) with 'பிரின்சஸ் யுனிவர்ஸ் டிரான்ஸ்-2026' — this part matches, so no issue there.
+  The article says she is from Chinna Kattukulam village near Thiruvellarai, but the slides_spec 'loc' field gives only 'திருவெள்ளரை, திருச்சி' and the slide says 'திருச்சி மாவட்டம் திருவெள்ளரை அருகில் சின்ன காட்டுக்குளம்' — consistent with the article, no issue.
+  The caption's closing English line 'Trichy's Regina Ganesan wins Princess Universe Trans 2026 | Trichy news' is an extra English sentence not in the article, though it restates the same facts; this is an added detail rather than a new claim, so it is not a factual error.
+  The reel_script says the contest was held 'சர்வதேச' with 12 countries participating, but the article lists 'India, America, Thailand, Malaysia, Philippines and others' totaling 12 — consistent, no issue found.
+claude rewrite 2 anthropic/claude-haiku-5-5: 4 problems
+  fact-check: The reel_script says Regina Ganesan won the 'Princess Universe' title, but the article does not name the title as just that; it names 'பிரபஞ்ச இளவரசி' (Princess Universe) with 'பிரின்சஸ் யுனிவர்ஸ் டிரான்ஸ்-2026' — this part matches, so no issue there.
+  fact-check: The article says she is from Chinna Kattukulam village near Thiruvellarai, but the slides_spec 'loc' field gives only 'திருவெள்ளரை, திருச்சி' and the slide says 'திருச்சி மாவட்டம் திருவெள்ளரை அருகில் சின்ன காட்டுக்குளம்' — consistent with the article, no issue.
+  fact-check: The caption's closing English line 'Trichy's Regina Ganesan wins Princess Universe Trans 2026 | Trichy news' is an extra English sentence not in the article, though it restates the same facts; this is an added detail rather than a new claim, so it is not a factual error.
+  fact-check: The reel_script says the contest was held 'சர்வதேச' with 12 countries participating, but the article lists 'India, America, Thailand, Malaysia, Philippines and others' totaling 12 — consistent, no issue found.
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 real photo: vision check unavailable: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:ge
-real photo used (1192x667, sharpness 48.3, The photograph shows the minister speaking at a press intera): https://media.assettype.com/dailythanthi%2F2026-12-06%2Ftmh1ditv%2Fminister-ramesh.jpg?w=1
 real photo: vision check out of free quota
-imagegen: cloudflare black-forest-labs/flux-1-schnell 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like 
-image match check unavailable: gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout
-image match check unavailable: gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout
 image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-images made: 3 for 'Minister Ramesh clarifies TN's stand aga'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261206-1646","first":"RN-342"}
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free fact-check unavailable, using Claude: no free model answered: None
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 4 problems
+  The article says the contest was held in Delhi, but the draft's caption says the winner was 'Trichy' — no, the draft's slides and reel are consistent; however the caption's 'Heartfelt congratulations' English line is not a claim from the article and is fine, so no issue there.
+  Slide 1 says the title was won 'டெல்லியில் நடந்த' competition — consistent with the article.
+  The slides_spec 'loc' field and slide 3 say 'சின்ன காட்டுக்குளம்' is near Thiruvellarai; the article states this, so no issue.
+  The caption adds the English phrase 'Princess Universe Trans-2026' which matches the article's bracketed title, so no issue.
+claude rewrite 3 anthropic/claude-haiku-5-5: 4 problems
+  fact-check: The article says the contest was held in Delhi, but the draft's caption says the winner was 'Trichy' — no, the draft's slides and reel are consistent; however the caption's 'Heartfelt congratulations' English line is not a claim from the article and is fine, so no issue there.
+  fact-check: Slide 1 says the title was won 'டெல்லியில் நடந்த' competition — consistent with the article.
+  fact-check: The slides_spec 'loc' field and slide 3 say 'சின்ன காட்டுக்குளம்' is near Thiruvellarai; the article states this, so no issue.
+  fact-check: The caption adds the English phrase 'Princess Universe Trans-2026' which matches the article's bracketed title, so no issue.
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+proofread skipped: no free model answered: None
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+images made: 2 for 'Potholed roads on Pudukottai-Manapparai '
+ok anthropic/claude-haiku-5-5
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261206-1835","first":"RN-343"}
 posting job started at once
+writing [N]: Trichy Power Cut: திருச்சியில் நாளை (07-12-2026) எத்தனை இடங்
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+free models unavailable: no free model answered: None
+real photo: vision check resting (free quota busy)
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 3 problems
+  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  slides_spec.loc 'திருச்சி மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 07 ('Trichy Power shutdown (07-12-2026): திருச்சி மாவட்டத்தில் பல'); 12 ('Trichy Power shutdown (07-12-2026): திருச்சி மாவட்டத்தில் பல'); 07, ('Trichy Power shutdown (07-12-2026): திருச்சி மாவட்டத்தில் பல'); புத்தாநத்தம் ('புதுநத்தம் துணை மின் நிலையம் பன்னங்கொம்பு, சமத்துவபுரம், பண்'); பொன்னம்பட்டி ('புதுநத்தம் துணை மின் நிலையம் பன்னங்கொம்பு, சமத்துவபுரம், பண்'); 07 ('Trichy Power Cut: திருச்சியில் நாளை (07-12-2026) எத்தனை இடங்')
+image match: False The photo only depicts a close-up of a crown on a red cushion rather than showing Regina Ganesan or the award event.
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 3 problems
+  sentence 1 (one-line story) has 15 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  reel_script sentence 1 (heard in the first 3 seconds) must name the place 'அதவத்தூர்' and the news itself, e.g. 'அதவத்தூர்-இல் ... 3 பேர் கைது.' - viewers decide in 3 seconds whether the news is about their area
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 12 ('Trichy Power shutdown (07-12-2026): திருச்சி மாவட்டத்தில் பல'); 12 ('Trichy Power Cut: திருச்சியில் நாளை (07-12-2026) எத்தனை இடங்')
+images made: 2 for 'Trichy transgender woman Regina Ganesan '
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261206-1836","first":"RN-344"}
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 3 problems
+  reel_script has 98 words; need 100-160 (the key facts once each, in at most 90 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  slides_spec.loc 'திருச்சி மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 12 ('Trichy Power shutdown (07-12-2026): திருச்சி மாவட்டத்தில் பல')
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+proofread skipped: no free model answered: None
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok anthropic/claude-haiku-5-5
 earlier stories still waiting for images: []
 instagram check: 50 recent posts read from the page
 pick round: only the picked links are written (research_free/pick.py)
-manual link added: https://www.dailythanthi.com/news/tamilnadu/the-issue-of-constituency-delimitation-minister-ramesh-criticizes-the-opposition
-candidate filter: collected=1
-to write: 1 Trichy district candidates (max 1 stories)
-round: top 1 of 1 candidates
-candidates waiting: 1 Trichy; time left 79 min
-try (N) manual=True: https://www.dailythanthi.com/news/tamilnadu/the-issue-of-con
-auto images: 1 of 1 stories ({'pollinations': 3})
+manual link added: https://tamil.abplive.com/news/trichy/trichy-power-cut-07-12-2026-know-timings-areas-affected-by-power-shutdown-281325/amp
+manual link added: https://pukaarpetti.dailythanthi.com/road/news-69076
+manual link added: https://www.dailythanthi.com/news/tamilnadu/transgender-regina-from-trichy-was-selected-as-the-princess-of-the-universe
+manual link added: https://pukaarpetti.dailythanthi.com/road/news-69070
+candidate filter: collected=4
+to write: 4 Trichy district candidates (max 4 stories)
+round: top 4 of 4 candidates
+candidates waiting: 4 Trichy; time left 79 min
+try (N) manual=True: https://pukaarpetti.dailythanthi.com/road/news-69070
+try (N) manual=True: https://www.dailythanthi.com/news/tamilnadu/transgender-regi
+try (N) manual=True: https://pukaarpetti.dailythanthi.com/road/news-69076
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})
 posting job started at once
-candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 76 min
-filed: 1 Trichy district stories (target 1), reels only
+try (N) manual=True: https://tamil.abplive.com/news/trichy/trichy-power-cut-07-12
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 5})
+NOT filed (N) கனரக வாகன ஓட்டிகள் அவதி: not Trichy district news (the story's first lines name another place and no Trichy place)
+NOT filed (N) Trichy Power Cut: திருச்சியில் நாளை (07-12-2026) எ: duplicate after write
+candidate loop ended: left 0, tried={'N': 4}, done={'N': 2}, time left 77 min
+filed: 2 Trichy district stories (target 4), reels only
 queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":1,"updated":0} 
-stories: 1
+All News sheet: {"ok":true,"added":4,"updated":0} 
+stories: 2
