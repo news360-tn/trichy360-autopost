@@ -3,211 +3,105 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinamani.com/tamilnadu/2026/Dec/06/steps-being-taken-to-renovate-srirangam-government-hospital-at-a-cost-of-rs-43-crore-minister-ramesh",
-  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/leader-of-the-opposition-karanga-was-sleeping-in-the-assembly-minister-ramesh-responded-to-the-rebuke-of-the-chief-minister/4395961",
-  "candidate filter: collected=2",
-  "to write: 2 Trichy district candidates (max 2 stories)",
-  "round: top 2 of 2 candidates",
-  "candidates waiting: 2 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/leader-of-the",
-  "try (N) manual=True: https://www.dinamani.com/tamilnadu/2026/Dec/06/steps-being-t",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 5})",
+  "manual link added: https://www.dailythanthi.com/news/tamilnadu/the-issue-of-constituency-delimitation-minister-ramesh-criticizes-the-opposition",
+  "candidate filter: collected=1",
+  "to write: 1 Trichy district candidates (max 1 stories)",
+  "round: top 1 of 1 candidates",
+  "candidates waiting: 1 Trichy; time left 79 min",
+  "try (N) manual=True: https://www.dailythanthi.com/news/tamilnadu/the-issue-of-con",
+  "auto images: 1 of 1 stories ({'pollinations': 3})",
   "posting job started at once",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 10})",
-  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 75 min",
-  "filed: 2 Trichy district stories (target 2), reels only",
+  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 76 min",
+  "filed: 1 Trichy district stories (target 1), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":2,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":1,\"updated\":0}"
  ],
  "llm": [
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3.6-flash (12s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3.6-flash (19s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3.6-flash (17s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
-  "ok gemini/gemini-3.6-flash (20s)",
+  "ok gemini/gemini-3-flash-preview (10s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok gemini/gemini-3-flash-preview (10s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok gemini/gemini-3-flash-preview (10s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok gemini/gemini-3-flash-preview (11s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3-flash-preview (11s)",
+  "ok gemini/gemini-3-flash-preview (4s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok gemini/gemini-3-flash-preview (10s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "ok gemini/gemini-3-flash-preview (8s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3-flash-preview (12s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3-flash-preview (17s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
-  "ok groq/openai/gpt-oss-120b (3s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
-  "ok groq/openai/gpt-oss-120b (4s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "switching away from groq/openai/gpt-oss-120b for 10 min",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok groq/qwen/qwen3.8-27b (7s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "ok groq/qwen/qwen3.8-27b (2s)",
-  "ok groq/qwen/qwen3.8-27b (4s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "ok groq/qwen/qwen3.8-27b (1s)"
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
  ],
  "stories": [
   {
-   "tamil_headline": "திருச்சியில் 3 கோவில்களில் அன்னதான கூடங்கள் திறப்பு; விரிவாக்க நடவடிக்கை",
-   "english_headline": "Three Trichy temples open annadhanam halls today; minister says steps being taken to expand free meals at more temples",
-   "category": "Temples & Events",
+   "tamil_headline": "தொகுதி மறுவரையறைக்கு எதிராகத் தீர்மானம்: எதிர்க்கட்சியினரை விமர்சித்த அமைச்சர் ரமேஷ்",
+   "english_headline": "Minister Ramesh clarifies TN's stand against constituency delimitation in Trichy; criticizes opposition's lack of awareness",
+   "category": "Government & Services",
    "location": "Trichy city, Trichy district",
    "importance": "Medium",
    "scope": "district",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "கோவில் அன்னதானம்",
+    "cat": "அரசியல்",
     "loc": "திருச்சி",
-    "hl1": "3 கோவில்களில் அன்னதான கூடம் திறப்பு",
-    "hl2": "விரிவாக்க நடவடிக்கை",
+    "hl1": "தொகுதி மறுவரையறை: அமைச்சர் விளக்கம்",
+    "hl2": "திருச்சியில் அமைச்சர் ரமேஷ்",
     "slides": [
      {
-      "title": "என்ன மாற்றம்?",
+      "title": "அமைச்சர் பேச்சு",
       "lines": [
-       "திருச்சியில் இன்று 3 கோவில்களில் அன்னதான கூடங்கள் திறப்பு",
-       "மக்கள் பயன்பாட்டுக்குக் கொண்டு வரப்பட்டன",
-       "பல கோவில்களில் அன்னதானத்தை விரிவாக்க நடவடிக்கை"
+       "திருச்சியில் அமைச்சர் <b>ரமேஷ்</b> பேட்டி",
+       "தொகுதி மறுவரையறை குறித்து விளக்கம்",
+       "தமிழக அரசின் நிலைப்பாட்டைத் தெளிவுபடுத்தினார்"
       ]
      },
      {
-      "title": "யார் சொன்னார்?",
+      "title": "அரசின் நிலைப்பாடு",
       "lines": [
-       "அமைச்சர் ரமேஷ் செய்தியாளர்களிடம் தெரிவித்தார்",
-       "திருப்பரங்குன்றத்தில் பிரதமர் மோடி வருகை ஏற்பாடுகளை கோவில்"
+       "மறுவரையறைக்கு எதிராக ஏற்கனவே தீர்மானம்",
+       "சட்டமன்றத்தில் <b>முதல்வர் விஜய்</b> நிறைவேற்றினார்",
+       "தமிழகத்தின் நிலைப்பாடு இதில் தெளிவு"
       ]
      },
      {
-      "title": "தொகுதி மறுவரை",
+      "title": "விமர்சனம்",
       "lines": [
-       "தொகுதி மறுவரையறை குறித்து முதல்வர் விஜய்",
-       "எதிர்க்கட்சியினர் சட்டசபையில் தூங்கினார்கள் என அமைச்சர்"
+       "எதிர்க்கட்சியினருக்கு இது தெரியவில்லை",
+       "சட்டமன்றத்தில் தூங்குவதால் தெரியவில்லை",
+       "அமைச்சர் ரமேஷ் காட்டமான விமர்சனம்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சியில் இன்று 3 கோவில்களில் அன்னதான கூடங்கள் திறக்கப்பட்டு மக்கள் பயன்பாட்டுக்குக் கொண்டு வரப்பட்டுள்ளன. இதையடுத்து, பல கோவில்களில் அன்னதான வழங்குவதை விரிவாக்க நடவடிக்கை எடுத்து வருவதாக அமைச்சர் ரமேஷ் தெரிவித்தார். மேலும், திருப்பரங்குன்றத்தில் பிரதமர் மோடி வருகைக்கான ஏற்பாடுகளை வழக்கம் போல் கோவில் நிர்வாகம் பார்த்துக்கொள்ளும் என்றும் அவர் கூறினார். இதனால், தொகுதி மறுவரையறை விவகாரத்தில் முதல்வர் விஜய் தனது கருத்தை பதிவு செய்யவில்லை என்ற குற்றச்சாட்டுக்கும் அமைச்சர் பதிலளித்தார். முதல்வர் விஜய் தனது நிலைப்பாட்டைச் சட்டசபையில் தீர்மானம் நிறைவேற்றி ஏற்கெனவே தெளிவுபடுத்தியுள்ளதாக அமைச்சர் கூறினார். எதிர்க்கட்சியினர் சட்டசபையில் தூங்கிக்கொண்டிருந்ததால் என்ன தீர்மானம் நிறைவேற்றப்பட்டது என்பது அவர்களுக்குத் தெரியாது என்றும் அவர் சாடினார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🛕 திருச்சியில் 3 கோவில்களில் அன்னதான கூடங்கள் இன்று திறப்பு\n\n📰 முழு விவரம்:\nதிருச்சியில் இன்று 3 கோவில்களில் அன்னதான கூடங்கள் திறக்கப்பட்டு மக்கள் பயன்பாட்டுக்குக் கொண்டு வரப்பட்டன. பல கோவில்களில் அன்னதான வழங்குவதை விரிவாக்கவும் நடவடிக்கை எடுத்து வருவதாக அமைச்சர் ரமேஷ் தெரிவித்தார்.\nதிருப்பரங்குன்றத்தில் பிரதமர் மோடி வருகைக்கான ஏற்பாடுகளை வழக்கம் போல் கோவில் நிர்வாகம் பார்த்துக்கொள்ளும் என அமைச்சர் கூறினார்.\nதொகுதி மறுவரையறை விவகாரத்தில் முதல்வர் விஜய் நிலைப்பாட்டைச் சட்டசபையில் தீர்மானம் நிறைவேற்றி ஏற்கெனவே தெளிவுபடுத்தியுள்ளதாக அமைச்சர் தெரிவித்தார். எதிர்க்கட்சியினர் சட்டசபையில் தூங்கிக்கொண்டிருந்ததால் அவர்களுக்கு அந்தத் தீர்மானம் தெரியவில்லை என அமைச்சர் சாடினார்.\n📍 இடம்: திருச்சி, திருப்பரங்குன்றம்\n🗓️ நாள்: டிசம்பர் 6, 2026\n\nTrichy temples open annadhanam halls | Trichy news\n📍 திருச்சி மாவட்டம் | 6 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #திருச்சி #TrichyNews",
-   "prompts": "A bustling temple annadhanam hall in Trichy serves free meals to devotees. The scene is set inside a large, airy temple complex with traditional Tamil architecture, featuring carved pillars and a high ceiling. In the center, temple staff in white dhotis and shirts serve hot rice and sambar from large brass vessels into steel plates. Devotees, mostly men in white and women in colorful sarees, stand in orderly lines or sit on mats to eat. The atmosphere is one of community and charity. Bright natural light streams through large windows, illuminating the steam rising from the food. The colors are warm and inviting, with the gold of the brass pots contrasting against the white clothes and the earthy tones of the temple interior. The camera is at eye level, capturing the flow of people and the act of serving, with the main subject—the food distribution—large and central. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail shot focuses on a large brass vessel filled with steaming rice and sambar, placed on a wooden table in the annadhanam hall. The steam rises visibly, indicating the food is hot and fresh. In the blurred background, the hands of a temple worker in a white shirt are seen ladling food into a steel plate held by a devotee. The focus is sharp on the texture of the rice and the rich color of the sambar. The lighting is soft and warm, highlighting the steam and the metallic sheen of the brass. This shot emphasizes the generosity and the tangible aspect of the free meal service. The composition is tight, isolating the food and the act of serving from the busy surroundings, making the story of the annadhanam clear and immediate. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot from a slightly elevated angle shows the entire annadhanam hall within the temple complex. The hall is filled with rows of people sitting on mats, eating their meals. Temple staff move between the rows, serving more food. The architecture of the temple is visible, with its distinctive gopuram or tower in the background, establishing the location as a major Trichy temple. The scene is lively but orderly, with a sense of communal harmony. The lighting is bright and even, suggesting a clear day. The colors are vibrant, with the mix of saree colors and the white of the temple staff creating a dynamic visual. The camera captures the scale of the event, showing the number of people being served and the organized nature of the distribution. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamalar.com/news/tamil-nadu-news/leader-of-the-opposition-karanga-was-sleeping-in-the-assembly-minister-ramesh-responded-to-the-rebuke-of-the-chief-minister/4395961",
-   "published": "2026-12-06T12:50:00+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b) - NOT CLEAN, held from posting - problems: hl1 (the first headline on screen) must name the place 'திருச்சி', e.g. 'திருச்சி: ...' or 'திருச்சி-இல் ...' - viewers share news of their own area",
-   "note": "free-model draft anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b, 13 attempt(s), 1 validator problem(s)",
+   "reel_script": "திருச்சியில் தொகுதி மறுவரையறை விவகாரம் குறித்து அமைச்சர் ரமேஷ் விளக்கம் அளித்தார். தொகுதி மறுவரையறைக்கு எதிராகத் தமிழக அரசு ஏற்கனவே தீர்மானம் நிறைவேற்றியுள்ளதாக அவர் தெரிவித்தார். திருச்சியில் செய்தியாளர்களிடம் பேசிய இந்து சமய அறநிலையத்துறை அமைச்சர் ரமேஷ், முதல்வர் விஜய் தனது நிலைப்பாட்டைச் சட்டமன்றத்தில் தெளிவுபடுத்திவிட்டதாகக் கூறினார். நாடாளுமன்றத்தில் பெண்கள் இடஒதுக்கீடு மற்றும் தொகுதி மறுவரையறை தொடர்பான 3 மசோதாக்கள் நிறைவேற்றப்பட்டுள்ளன. இந்த மசோதாக்களுக்கு 50 சதவீத மாநில சட்டமன்றங்களின் ஒப்புதல் கிடைத்த பிறகே ஜனாதிபதியின் ஒப்புதலுக்கு அனுப்ப முடியும். தற்போது இந்த மசோதாக்கள் மாநில சட்டமன்றங்களின் ஒப்புதலுக்காக அனுப்பி வைக்கப்பட்டு வருகின்றன. தமிழக அரசின் நிலைப்பாடு குறித்துக் கேட்டபோது, எதிர்க்கட்சியினரை அமைச்சர் கடுமையாக விமர்சித்தார். சட்டமன்றத்திற்கு வந்து ஒரு மணி நேரம் தூங்குபவர்களுக்குத் தீர்மானம் நிறைவேற்றியது எப்படித் தெரியும் என்று அவர் கேள்வி எழுப்பினார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🏛️ திருச்சியில் தொகுதி மறுவரையறை குறித்து அமைச்சர் ரமேஷ் விளக்கம்: எதிர்க்கட்சியினருக்குக் கடும் கண்டனம்\n\n📰 முழு விவரம்:\nதிருச்சியில் இன்று செய்தியாளர்களைச் சந்தித்த இந்து சமய அறநிலையத்துறை அமைச்சர் ரமேஷ், தொகுதி மறுவரையறை விவகாரத்தில் தமிழக அரசின் நிலைப்பாட்டை விளக்கினார். தொகுதி மறுவரையறைக்கு எதிராக முதல்வர் விஜய் ஏற்கனவே சட்டமன்றத்தில் தீர்மானம் நிறைவேற்றியுள்ளதாக அவர் கூறினார். நாடாளுமன்றத்தில் நிறைவேற்றப்பட்ட 3 மசோதாக்களுக்கு 50 சதவீத மாநிலங்களின் ஒப்புதல் தேவை என்பதால், அவை சட்டமன்றங்களுக்கு அனுப்பப்பட்டு வருகின்றன. சட்டமன்றத்தில் தூங்குபவர்களுக்கு அரசின் நடவடிக்கைகள் தெரியாது என எதிர்க்கட்சியினரை அவர் விமர்சித்தார்.\n\n📍 இடம்: திருச்சி\n🗓️ நாள்: 06 டிசம்பர் 2026\n👤 தகவல்: அமைச்சர் ரமேஷ்\n\nMinister Ramesh Trichy speech on constituency delimitation | Trichy news\n📍 Trichy city, Trichy district | 06 December 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyCity #Politics #திருச்சி",
+   "prompts": "Minister Ramesh, dressed in a crisp white shirt and dhoti, addresses a group of reporters during a press meet in Trichy. The event takes place in the open courtyard of a government building, with the reporters seen from behind as they hold out microphones and recording devices toward the minister. In the background, a clear blue board with white text reads 'TRICHY DISTRICT COLLECTORATE'. The scene is bathed in bright morning sunlight, creating sharp shadows and highlighting the vivid green leaves of nearby neem trees. The mood is professional and serious, captured with a professional DSLR at eye level, keeping the minister and the cluster of microphones as the central focus in a high-dynamic-range shot. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA detailed close-up shot focuses on a cluster of microphones bundled together on a stand, representing the media presence at the minister's briefing in Trichy. The background is softly blurred, showing the white fabric of the minister's shirt and the khaki uniform of a police officer standing guard. The sunlight glints off the metallic mesh of the microphones and the plastic recording devices held by invisible hands. The colors are natural and rich, with the bright white of the government building's pillars providing a clean backdrop. This 35mm shot uses a shallow depth of field to emphasize the tools of communication that carry the news of the delimitation resolution. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle shot captures the entire press conference setup in front of the Trichy District Collectorate. The minister is positioned in the center, surrounded by a semi-circle of journalists and camera operators seen from a distance. To the side, a white government car with a small flag on the hood is parked neatly. The architecture of the government building, with its characteristic wide arches and yellow-painted walls, is prominent. In the far distance, the silhouette of the Rockfort Ucchi Pillayar temple is visible against a clear, deep-blue sky. The lighting is the warm, golden-hour light of late afternoon, casting long shadows across the paved ground, creating a calm and respectful atmosphere. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dailythanthi.com/news/tamilnadu/the-issue-of-constituency-delimitation-minister-ramesh-criticizes-the-opposition",
+   "published": "2026-12-06T09:53:24Z",
+   "verification": "DRAFT (gemini/gemini-3-flash-preview) - fact-check: no problems found",
+   "note": "free-model draft gemini/gemini-3-flash-preview, 4 attempt(s), 0 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261206/d48f8e54944c56ff.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261206/90e39100c5be38d7.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261206/4711ec198d50c425.jpg"
-   ]
-  },
-  {
-   "tamil_headline": "ஸ்ரீரங்கம் அரசு மருத்துவமனை ரூ. 43 கோடியில் சீரமைப்பு: அமைச்சர் ரமேஷ் தகவல்",
-   "english_headline": "Srirangam Government Hospital to be renovated at Rs. 43 crore; new Annadhanam halls opened in Trichy temples",
-   "category": "Government & Services",
-   "location": "Srirangam and Trichy city, Trichy district",
-   "importance": "High",
-   "scope": "district",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "அரசு அறிவிப்பு",
-    "loc": "ஸ்ரீரங்கம், திருச்சி",
-    "hl1": "ஸ்ரீரங்கம் அரசு மருத்துவமனை சீரமைப்பு",
-    "hl2": "ரூ. 43 கோடியில் புதிய",
-    "slides": [
-     {
-      "title": "மருத்துவமனை",
-      "lines": [
-       "ஸ்ரீரங்கம் அரசு மருத்துவமனை <b>ரூ. 43 கோடியில்</b> சீரமைப்பு",
-       "பழைய கட்டடங்கள் அகற்றப்பட்டு புதிய கட்டடம் அமைகிறது",
-       "நவீன வசதிகளுடன் கட்டப்பட அமைச்சர் ரமேஷ் தகவல்"
-      ]
-     },
-     {
-      "title": "நிதி விவரம்",
-      "lines": [
-       "சுகாதாரத்துறை பட்ஜெட்டில் <b>ரூ. 12 கோடி</b> ஒதுக்கீடு",
-       "கூடுதலாக <b>ரூ. 31 கோடி</b> நிதி கோரப்பட்டுள்ளது",
-       "தொழில்நுட்ப ஆய்வுகள் முடிந்ததும் பணிகள் தொடங்கும்"
-      ]
-     },
-     {
-      "title": "அன்னதானத் திட்டம்",
-      "lines": [
-       "சத்திரம் காமாட்சி அம்மன் கோயிலில் அன்னதானக் கூடம் திறப்பு",
-       "தினசரி <b>50 பேருக்கு</b> மதிய உணவு வழங்கப்படும்",
-       "மணப்பாறை மாரியம்மன் கோயிலிலும் அன்னதானம் தொடக்கம்"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "ஸ்ரீரங்கம் அரசு மருத்துவமனை 43 கோடி ரூபாய் மதிப்பீட்டில் நவீன வசதிகளுடன் சீரமைக்கப்பட உள்ளது. ஸ்ரீரங்கத்தில் உள்ள பழைய மருத்துவமனைக் கட்டடங்களை அகற்றிவிட்டு, புதிய நவீன கட்டடம் கட்ட நடவடிக்கை எடுக்கப்பட்டு வருவதாக அமைச்சர் ரமேஷ் தெரிவித்தார். இதற்காகச் சுகாதாரத்துறை பட்ஜெட்டில் முதற்கட்டமாக 12 கோடி ரூபாய் ஒதுக்கப்பட்டுள்ளது. மேலும் 31 கோடி ரூபாய் நிதி கோரப்பட்டு, மொத்தம் 43 கோடி ரூபாயில் பணிகள் நடைபெறவுள்ளன. தற்போது கட்டட அனுமதி மற்றும் தொழில்நுட்ப ஆய்வுகள் நடந்து வருகின்றன. ஆய்வுகள் முடிந்ததும் கட்டுமானப் பணிகள் குறித்த அறிவிப்பு வெளியாகும். இதற்கிடையே, திருச்சி சத்திரம் பேருந்து நிலையம் அருகே உள்ள காமாட்சி அம்மன் கோயிலில் புதிய அன்னதானக் கூடத்தை அமைச்சர் திறந்து வைத்தார். இங்குத் தினசரி 50 பேருக்கு மதிய உணவு வழங்கப்படும். இதேபோல் மணப்பாறை நல்லாண்டவர் கோயில் மற்றும் மாரியம்மன் கோயிலிலும் அன்னதானத் திட்டம் தொடங்கப்பட்டுள்ளது. மாரியம்மன் கோயிலில் நாள்தோறும் 50 பேருக்கு உணவு வழங்க ஏற்பாடு செய்யப்பட்டுள்ளது. வயலூர் முருகன் கோயிலிலும் அன்னதானத் திட்டம் விரிவுபடுத்தப்பட்டுள்ளது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🏥 ஸ்ரீரங்கம் அரசு மருத்துவமனை ரூ. 43 கோடியில் சீரமைப்பு - அமைச்சர் ரமேஷ் தகவல்\n\n📰 முழு விவரம்:\nஸ்ரீரங்கம் அரசு மருத்துவமனையில் உள்ள பழைய கட்டடங்களை அகற்றிவிட்டு, ரூ. 43 கோடி மதிப்பீட்டில் நவீன வசதிகளுடன் புதிய கட்டடம் கட்டப்பட உள்ளது. இதற்காகச் சுகாதாரத்துறை பட்ஜெட்டில் ரூ. 12 கோடி ஒதுக்கப்பட்டுள்ளது. கூடுதலாக ரூ. 31 கோடி நிதி கோரப்பட்டு, மொத்தம் ரூ. 43 கோடியில் பணிகள் மேற்கொள்ளப்பட உள்ளன. தற்போது தொழில்நுட்ப ஆய்வுகள் நடைபெற்று வருகின்றன. மேலும், திருச்சி சத்திரம் பேருந்து நிலையம் அருகே உள்ள காமாட்சி அம்மன் கோயிலில் புதிய அன்னதானக் கூடத்தை அமைச்சர் ரமேஷ் திறந்து வைத்தார். இங்குத் தினசரி 50 பேருக்கு மதிய உணவு வழங்கப்படும். மணப்பாறை நல்லாண்டவர் கோயில் மற்றும் மாரியம்மன் கோயிலிலும் அன்னதானத் திட்டம் தொடங்கப்பட்டுள்ளது. மாரியம்மன் கோயிலில் நாள்தோறும் 50 பேருக்கு உணவு வழங்க ஏற்பாடு செய்யப்பட்டுள்ளது. வயலூர் முருகன் கோயிலிலும் அன்னதானத் திட்டம் விரிவுபடுத்தப்பட்டுள்ளது.\n\n📍 இடம்: ஸ்ரீரங்கம் மற்றும் திருச்சி மாநகரம்\n🗓️ நாள்: 6 டிசம்பர் 2026\n🏥 திட்டம்: அரசு மருத்துவமனை சீரமைப்பு\n💰 நிதி: ரூ. 43 கோடி மதிப்பீடு\n🍽️ அன்னதானம்: காமாட்சி அம்மன், மணப்பாறை மாரியம்மன் கோயில்களில் தலா 50 பேருக்கு உணவு\n\nதேவைப்படுவோருக்கு Share செய்யுங்கள்\n\nSrirangam Government Hospital renovation Rs 43 crore | Trichy news\n📍 ஸ்ரீரங்கம், திருச்சி | 06 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Srirangam #Manapparai #திருச்சி",
-   "prompts": "A minister in a white shirt and dark trousers stands at the entrance of a newly constructed Annadhanam hall, cutting a ribbon or holding a ceremonial item, facing a group of officials and journalists. The hall is a simple, clean structure attached to the temple complex, with a signboard above the door. In the background, the massive, multi-tiered gopuram of the Kamaakshi Amman Temple rises against a clear blue sky, its vibrant orange and yellow paint contrasting with the white walls of the new hall. The scene is bright with midday sun, casting sharp shadows on the paved courtyard. The mood is formal and celebratory, with the focus on the new facility. The camera is at eye level, capturing the minister in the center, with the temple tower dominating the upper frame, emphasizing the religious context of the government service. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up view of the interior of the new Annadhanam hall, showing a long stainless steel table where hot meals are being served in metal plates. Steam rises from the food, indicating it is fresh and hot. In the background, blurred figures of devotees in colorful sarees and shirts are seated on benches, waiting to receive their meals. The walls of the hall are painted in light, clean colors, and a simple board with the temple name is visible on the wall. The lighting is bright and natural, coming from large windows, highlighting the cleanliness and order of the space. The focus is on the act of serving food, a key detail of the news, with the background slightly out of focus to draw attention to the meal and the recipients. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of the Srirangam Government Hospital exterior, showing the old, weathered building with its distinctive architecture. In the foreground, a group of officials and engineers are standing near a construction site or a designated area for the new building, looking at plans or discussing the renovation. The hospital building is large and institutional, with multiple windows and a flat roof. The sky is clear, and the sun is bright, casting strong shadows on the ground. The scene conveys the scale of the renovation project, with the old building serving as a backdrop to the new development. The camera is positioned at a distance, capturing the entire facade of the hospital and the surrounding area, providing context for the Rs. 43 crore renovation announcement. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamani.com/tamilnadu/2026/Dec/06/steps-being-taken-to-renovate-srirangam-government-hospital-at-a-cost-of-rs-43-crore-minister-ramesh",
-   "published": "2026-12-06T08:48:41.000Z",
-   "verification": "DRAFT (gemini/gemini-3-flash-preview) - NOT CLEAN, held from posting - problems: fact-check: Slide 3 line mixes two separate temples (Manapparai Nallanandavar and Mariamman) into one statement, conflating distinct facts",
-   "note": "free-model draft gemini/gemini-3-flash-preview, 4 attempt(s), 1 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261206/87ce53d231a1f71b.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261206/10cca2e4b2c53dfc.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261206/20168aeb872e82f0.jpg"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261206/9abdb02a428069a8.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261206/bfabf9ca3226987b.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261206/7880beacc4dcc90a.jpg"
    ]
   }
  ]
