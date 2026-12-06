@@ -1,3 +1,4 @@
+from unittest import mock
 """owner 24 Nov: the Facebook post text never carries an outside link (less reach); the paper's name and date stay, the link is in the
 first comment."""
 import sys, unittest
@@ -18,3 +19,21 @@ class FbNoLink24Nov(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+_LEGACY_PATCHES = []
+
+
+def setUpModule():
+    # owner 4 Dec: these checks test the older Facebook / YouTube hashtag sets; the 5-tag rule is tested in OwnerHashtagRule
+    import facebook
+    import yt_hashtags
+    _LEGACY_PATCHES[:] = [mock.patch.object(facebook, "_owner_tags", return_value=None),
+                          mock.patch.object(yt_hashtags, "owner_tags", return_value=None)]
+    for p in _LEGACY_PATCHES:
+        p.start()
+
+
+def tearDownModule():
+    for p in _LEGACY_PATCHES:
+        p.stop()

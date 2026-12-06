@@ -120,7 +120,16 @@ def details(m, page, uname):
         more = yt_hashtags.lines(cap, page, name, head) or more
     except Exception as e:
         log("the 40 hashtags were skipped (the old two are used):", str(e)[:120])
-    desc = "\n".join([f"#{name} #TamilNews #Shorts", "", head, ""] + body[:12] + ["", src or "", f"📅 {date}", "",      # owner 25 Nov: YouTube shows the first 3 hashtags above the title
+    own = None
+    try:
+        import yt_hashtags
+        own = yt_hashtags.owner_tags()
+    except Exception as e:
+        log("owner hashtag rule skipped:", str(e)[:120])
+    if own:      # owner 4 Dec: the 5 owner tags replace the 40 and the first line
+        more = []
+    top_line = " ".join(own) if own else f"#{name} #TamilNews #Shorts"
+    desc = "\n".join([top_line, "", head, ""] + body[:12] + ["", src or "", f"📅 {date}", "",      # owner 25 Nov: YouTube shows the first 3 hashtags above the title
                       f"🔔 Subscribe for daily {name} news"] + more + (["", kw_line] if kw_line else [])).strip()      # owner 25 Nov: keep viewers on YouTube
     for extra in (f"{name} news", "Tamil news", f"{name} 360", "Shorts"):
         if extra not in tags:

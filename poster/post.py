@@ -968,14 +968,17 @@ def final_caption(row):
             seen.add(k); tags.append(t.rstrip(".,!"))
     tags = [TAG] + [t for t in tags if t != TAG][:4]
     reach = CONFIG.get("reach") or {}
-    prof = (reach.get("hashtag_profiles") or {}).get(TAG.lower())
+    rule_set = reach.get("hashtag_rule") == "district_news_viral"      # owner: 5 tags only - district, #News, #BreakingNews, #Trending, #Viral
+    if rule_set:
+        tags = [reach.get("district_tag") or TAG, "#News", "#BreakingNews", "#Trending", "#Viral"]
+    prof = None if rule_set else (reach.get("hashtag_profiles") or {}).get(TAG.lower())
     if prof:      # owner 2 Nov: 5 tags from fixed lists only - page + area + town + local topic + Tamil place
         try:
             tags = hashtags_for(row, cap, reach, prof)
         except Exception as e:
             log("hashtag profile skipped (old pattern used):", e)
             prof = None
-    if not prof and reach.get("hashtag_pattern"):      # owner 29 Oct: page + district + town/area + topic + broad tag (no junk tags)
+    if not prof and not rule_set and reach.get("hashtag_pattern"):      # owner 29 Oct: page + district + town/area + topic + broad tag (no junk tags)
         try:
             sys.path.insert(0, str(ROOT / "research_free"))
             import learned
@@ -1007,7 +1010,8 @@ def final_caption(row):
         bl[k:k] = [share]
         body = "\n".join(bl)
     body = re.sub(r"\n{3,}", "\n\n", body)
-    cap = body + "\n\n" + " ".join(tags[1:] + [TAG])
+    tail = tags if rule_set else tags[1:] + [TAG]
+    cap = body + "\n\n" + " ".join(tail)
     if CONFIG.get("ai_label", True) and "AI" not in cap.split("#")[0][-300:]:
         lines = cap.split("\n")
         idx = max([i for i, l in enumerate(lines) if l.strip().startswith("#")] or [len(lines)])

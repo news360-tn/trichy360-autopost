@@ -1,3 +1,4 @@
+from unittest import mock
 """owner 28 Nov: 40 hashtags on every YouTube Short - 25 for the video, 5 for the page, 5 for the district, 5 for the area
 (poster/yt_hashtags.py). Only the YouTube description changes: the first line, the title and the hidden Tags stay as they were."""
 import json
@@ -181,3 +182,21 @@ class YouTubeDescription(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+_LEGACY_PATCHES = []
+
+
+def setUpModule():
+    # owner 4 Dec: these checks test the older Facebook / YouTube hashtag sets; the 5-tag rule is tested in OwnerHashtagRule
+    import facebook
+    import yt_hashtags
+    _LEGACY_PATCHES[:] = [mock.patch.object(facebook, "_owner_tags", return_value=None),
+                          mock.patch.object(yt_hashtags, "owner_tags", return_value=None)]
+    for p in _LEGACY_PATCHES:
+        p.start()
+
+
+def tearDownModule():
+    for p in _LEGACY_PATCHES:
+        p.stop()
