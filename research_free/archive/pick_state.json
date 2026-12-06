@@ -71,7 +71,8 @@
    "score": 5.68,
    "power_cut": false,
    "late_listed": true,
-   "listed_at": "2026-12-06T18:29:41.657660+05:30"
+   "listed_at": "2026-12-06T18:29:41.657660+05:30",
+   "picked_at": "2026-12-06T22:35:50.566326+05:30"
   },
   "Caeb7bbe": {
    "id": "Caeb7bbe",
@@ -123,7 +124,8 @@
    "category": "பொது",
    "score": 5.0,
    "power_cut": false,
-   "listed_at": "2026-12-06T22:32:07.020352+05:30"
+   "listed_at": "2026-12-06T22:32:07.020352+05:30",
+   "picked_at": "2026-12-06T22:35:50.566320+05:30"
   }
  },
  "rounds": {
@@ -597,8 +599,18 @@
    ],
    "sent": false,
    "deadline": "2026-12-06T23:32:07.020352+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 2 of 3 by insights",
+    "ids": [
+     "Ce784750",
+     "C3c058d9"
+    ],
+    "at": "2026-12-06T22:35:50.566300+05:30"
+   },
+   "written": [
+    "C3c058d9",
+    "Ce784750"
+   ]
   }
  },
  "retry": {},
