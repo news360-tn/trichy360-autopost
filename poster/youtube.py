@@ -123,7 +123,7 @@ def details(m, page, uname):
     own = None
     try:
         import yt_hashtags
-        own = yt_hashtags.owner_tags()
+        own = yt_hashtags.owner_tags(cap=cap)
     except Exception as e:
         log("owner hashtag rule skipped:", str(e)[:120])
     if own:      # owner 4 Dec: the 5 owner tags replace the 40 and the first line

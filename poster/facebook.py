@@ -276,24 +276,21 @@ def _short(text):
     return "\n".join(out[:1] + ([""] if len(out) > 1 else []) + out[1:] + ([""] + src[:1] if src else []))
 
 
-def _owner_tags():
-    """owner 4 Dec: the district + #News + #BreakingNews + #Trending + #Viral rule (config.json reach.hashtag_rule); None when off"""
+def _owner_tags(cap=""):
+    """owner 6 Dec: the same 5 tags as Instagram (hashtag_set.py); None when the rule is off"""
     try:
         cfg = json.loads((Path(__file__).resolve().parent / "config.json").read_text(encoding="utf-8"))
     except Exception:
         return None
-    reach = cfg.get("reach") or {}
-    d = reach.get("district_tag")
-    if reach.get("hashtag_rule") != "district_news_viral" or not d:
-        return None
-    return [d, "#News", "#BreakingNews", "#Trending", "#Viral"]
+    import hashtag_set
+    return hashtag_set.owner_set(cfg.get("reach") or {}, cap)
 
 
 def fb_caption(cap, page_tag, tags=None, short=False, tamil_tag=""):
     """the Instagram caption (location line first, full news) with only 3 hashtags at the end.
     Instagram's tag line is: area, town, topic, Tamil place, page -> Facebook keeps town + topic + page tag.
     owner 25 Nov: news (short=True) gets the short Facebook text and the page's Tamil district tag as well."""
-    own = _owner_tags()
+    own = _owner_tags(cap)
     found, body, kw_line = [], [], ""
     for l in (cap or "").split("\n"):
         if l.strip().startswith("🔎"):      # owner 26 Nov: the keyword line stays LAST, after the hashtags

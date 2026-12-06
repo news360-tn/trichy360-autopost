@@ -236,11 +236,8 @@ def lines(cap, page, name, head="", cfg=None):
     out = [" ".join(t for t in g[k] if t.lower() not in top) for k in ("district", "page", "area", "video")]
     return [x for x in out if x]
 
-def owner_tags(cfg=None):
-    """owner 4 Dec: the district + #News + #BreakingNews + #Trending + #Viral rule (config.json reach.hashtag_rule); None when off"""
+def owner_tags(cfg=None, cap=""):
+    """owner 6 Dec: the same 5 tags as Instagram and Facebook (hashtag_set.py); None when the rule is off"""
     cfg = config() if cfg is None else cfg
-    reach = cfg.get("reach") or {}
-    d = reach.get("district_tag")
-    if reach.get("hashtag_rule") != "district_news_viral" or not d:
-        return None
-    return [d, "#News", "#BreakingNews", "#Trending", "#Viral"]
+    import hashtag_set
+    return hashtag_set.owner_set(cfg.get("reach") or {}, cap)
