@@ -1,3 +1,4 @@
+from unittest import mock
 """owner 25 Nov: platform-specific text - Facebook short news caption + Tamil tag; YouTube short title with an English search word,
 3 hashtags first, Subscribe line, Tamil language."""
 import sys, unittest
@@ -40,3 +41,21 @@ class PlatformText(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+_LEGACY_PATCHES = []
+
+
+def setUpModule():
+    # owner 4 Dec: these checks test the older Facebook / YouTube hashtag sets; the 5-tag rule is tested in OwnerHashtagRule
+    import facebook
+    import yt_hashtags
+    _LEGACY_PATCHES[:] = [mock.patch.object(facebook, "_owner_tags", return_value=None),
+                          mock.patch.object(yt_hashtags, "owner_tags", return_value=None)]
+    for p in _LEGACY_PATCHES:
+        p.start()
+
+
+def tearDownModule():
+    for p in _LEGACY_PATCHES:
+        p.stop()

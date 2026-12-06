@@ -88,3 +88,21 @@ class AfterFifteenToEmail(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+_RULE_PATCH = []
+_OWN_PATCH = []
+
+
+def setUpModule():
+    # owner 4 Dec: these checks test the older Namakkal Facebook tag set; the 5-tag rule is tested in OwnerHashtagRule
+    import post
+    _RULE_PATCH[:] = [mock.patch.dict(post.CONFIG["reach"], {"hashtag_rule": None})]
+    _RULE_PATCH[0].start()
+    _OWN_PATCH.append(__import__('unittest').mock.patch.object(__import__('facebook'), '_owner_tags', return_value=None))
+    _OWN_PATCH[0].start()
+
+
+def tearDownModule():
+    for p in _RULE_PATCH + _OWN_PATCH:
+        p.stop()
