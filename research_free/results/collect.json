@@ -3,130 +3,193 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dailythanthi.com/news/tamilnadu/case-of-brutal-murder-of-young-woman-worker-caught-police-are-investigating-intensively",
-  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/escaped-tiger-shot-dead-mp-s-son-in-law-status/4396363",
+  "manual link added: https://www.dinamalar.com/news/tamil-nadu-district-news-coimbatore/signature-movement-for-renovation-of-trichy-road/4396513",
+  "manual link added: https://tamil.indianexpress.com/tamilnadu/southern-railway-announced-guruvayur-and-coimbatore-train-rote-change-update-12870964",
   "candidate filter: collected=2",
   "to write: 2 Trichy district candidates (max 2 stories)",
   "round: top 2 of 2 candidates",
   "candidates waiting: 2 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/escaped-tiger",
-  "try (N) manual=True: https://www.dailythanthi.com/news/tamilnadu/case-of-brutal-m",
-  "NOT filed (N) தப்பிய புலி சுட்டு இறப்பு? எம்.பி., மருமகன் ‘ஸ்டேட: not Trichy district news (the story's first lines name another place and no Trichy place)",
-  "auto images: 1 of 1 stories ({'pollinations': 3})",
+  "try (N) manual=True: https://tamil.indianexpress.com/tamilnadu/southern-railway-a",
+  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-district-news-coim",
+  "auto images: 1 of 1 stories ({'pollinations': 4})",
   "posting job started at once",
-  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 1}, time left 77 min",
-  "filed: 1 Trichy district stories (target 2), reels only",
+  "auto images: 1 of 1 stories ({'pollinations': 6})",
+  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 78 min",
+  "filed: 2 Trichy district stories (target 2), reels only",
   "queue: 0 news waiting to be written",
   "All News sheet: {\"ok\":true,\"added\":2,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
-  "ok gemini/gemini-3.6-flash (20s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
-  "ok gemini/gemini-3-flash-preview (14s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
-  "ok gemini/gemini-3.5-flash (37s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok groq/openai/gpt-oss-120b (4s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "dead for this round: groq/openai/gpt-oss-120b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "ok groq/openai/gpt-oss-120b (4s)",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok groq/openai/gpt-oss-120b (6s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok groq/qwen/qwen3.8-27b (0s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok groq/qwen/qwen3.8-27b (3s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok groq/qwen/qwen3.8-27b (0s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok groq/qwen/qwen3.8-27b (1s)",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "ok groq/qwen/qwen3.8-27b (2s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "switching away from groq/qwen/qwen3.8-27b for 10 min",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5"
  ],
  "stories": [
   {
-   "tamil_headline": "இளம்பெண் கொலை வழக்கு: 150 நாட்களுக்கு பிறகு தொழிலாளி சிக்கினார்",
-   "english_headline": "Young woman murder case: worker arrested after 150 days, police probe underway",
-   "category": "Crime & Safety",
-   "location": "Sirugani, Trichy district",
-   "importance": "High",
+   "tamil_headline": "சூலூர் திருச்சி ரோட்டைச் சீரமைக்கக் கோரி கையெழுத்து இயக்கம்",
+   "english_headline": "Signature campaign in Sulur demands repair of the Trichy Road",
+   "category": "Civic Issues",
+   "location": "Sulur, Coimbatore district",
+   "importance": "Medium",
    "scope": "local",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "குற்றம் & பாதுகாப்பு",
-    "loc": "சிறுகனூர், திருச்சி",
-    "hl1": "சிறுகனூரில் இளம்பெண் கொலை: தொழிலாளி கைது",
-    "hl2": "150 நாட்களுக்கு பிறகு",
+    "cat": "சாலை பிரச்னை",
+    "loc": "சூலூர்",
+    "hl1": "சூலூர் திருச்சி ரோட்டில் குழிகள்",
+    "hl2": "சீரமைக்கக் கோரி கையெழுத்து",
     "slides": [
      {
-      "title": "என்ன நடந்தது?",
+      "title": "என்ன பிரச்னை?",
       "lines": [
-       "சிறுகனூர் அருகே சிறுகளப்பூரில் இளம்பெண் கொலை",
-       "செந்தமிழ்செல்வி (<b>32 வயது</b>) கொடூரமாக கொல்லப்பட்டார்",
-       "ஏரியின் நடுவே மணல்திட்டில் உடல் கிடந்தது"
+       "சூலூர் நகரப் பகுதியில் பல இடங்களில் குழிகள்",
+       "வாகன ஓட்டிகள் அவதிக்கு உள்ளாகின்றனர்",
+       "இந்த ரோடு தேசிய நெடுஞ்சாலைத் துறை கட்டுப்பாட்டில் உள்ளது"
       ]
      },
      {
-      "title": "புகார் & தேடுதல்",
+      "title": "கையெழுத்து இயக்கம்",
       "lines": [
-       "<b>ஜூன் 30</b> இரவு ஆட்டுப்பட்டிக்கு செல்வதாக சென்றார்",
-       "வீடு திரும்பவில்லை; கணவர் நந்தகுமார் புகார் அளித்தார்",
-       "காணக்கிளியநல்லூர் போலீசார் தேடினர்"
+       "'வீ த லீடர்ஸ்' அமைப்பு சார்பில் நடத்தப்பட்டது",
+       "பொதுமக்கள், வாகன ஓட்டிகள், கடை உரிமையாளர்களிடம் கையெழுத்து",
+       "சூலூர் சட்டசபை தொகுதி அமைப்பு"
       ]
      },
      {
-      "title": "கைது",
+      "title": "அடுத்து என்ன?",
       "lines": [
-       "கூலித்தொழிலாளி கலையரசன் கைது செய்யப்பட்டார்",
-       "மது போதையில் அவர் தாக்கி, பாலியல் வன்கொடுமைக்கு முயன்றார்",
-       "எதிர்த்ததால் ஆத்திரத்தில் கொலை செய்ததாக தெரிந்தது"
+       "பராமரிப்புப் பணி கோரி மனு அளிக்க உள்ளனர்",
+       "கையெழுத்துகளை மனுவுடன் இணைத்து அளிப்பர்",
+       "அதிகாரிகளிடம் மனு வழங்கப்பட உள்ளது"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சி அருகே இளம்பெண் கொலை வழக்கில் 150 நாட்களுக்கு பிறகு கூலித்தொழிலாளி ஒருவர் சிக்கியுள்ளார். சிறுகனூர் அருகே உள்ள சிறுகளப்பூரைச் சேர்ந்த செந்தமிழ்செல்வி (32 வயது) கடந்த ஜூன் மாதம் 30ஆம் தேதி இரவு ஆட்டுப்பட்டிக்கு செல்வதாகக் கூறிச் சென்றார். அதன்பிறகு வீடு திரும்பவில்லை. அவரது கணவர் நந்தகுமார் காணக்கிளியநல்லூர் போலீஸ் நிலையத்தில் புகார் அளித்தார். போலீசார் அவரைத் தேடி வந்தனர். இரண்டு நாட்களுக்குப் பிறகு, அதே பகுதியில் உள்ள ஏரியின் நடுவே இருந்த மணல்திட்டில் அவரது உடல் கை, கால்கள் கட்டப்பட்ட நிலையில் கிடந்தது. கூடுதல் போலீஸ் சூப்பிரண்டு தலைமையில் தனிப்படை அமைக்கப்பட்டு விசாரணை நடத்தப்பட்டது. சுமார் 150 நாட்களாகியும் எந்த துப்பும் கிடைக்கவில்லை. இந்நிலையில் அதே பகுதியைச் சேர்ந்த கூலித்தொழிலாளி கலையரசன் மீது சந்தேகம் ஏற்பட்டு, அவர் கைது செய்யப்பட்டார். விசாரணையில், சம்பவத்தன்று இரவு மது போதையில் தனியாகச் சென்ற செந்தமிழ்செல்வியை அவர் தாக்கி கீழே தள்ளி பாலியல் வன்கொடுமைக்கு முயன்றது தெரியவந்தது. அவர் கடுமையாக எதிர்த்ததால் ஆத்திரத்தில் கொலை செய்ததாக போலீசார் தெரிவித்தனர். போலீசார் அவரிடம் தொடர்ந்து விசாரணை நடத்தி வருகின்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 சிறுகனூரில் இளம்பெண் கொலை வழக்கில் 150 நாட்களுக்கு பிறகு தொழிலாளி சிக்கினார்\n\n📰 முழு விவரம்:\nதிருச்சி மாவட்டம் சிறுகனூர் அருகே சிறுகளப்பூரைச் சேர்ந்த செந்தமிழ்செல்வி (32 வயது) ஜூன் 30ஆம் தேதி இரவு ஆட்டுப்பட்டிக்கு செல்வதாகக் கூறிச் சென்றார். வீடு திரும்பாததால் கணவர் நந்தகுமார் காணக்கிளியநல்லூர் போலீஸ் நிலையத்தில் புகார் அளித்தார். போலீசார் அவரைத் தேடி வந்தனர்.\nஇரண்டு நாட்களுக்குப் பிறகு, அதே பகுதியில் உள்ள ஏரியின் நடுவே மணல்திட்டில் கை, கால்கள் கட்டப்பட்ட நிலையில் அவரது உடல் கிடந்தது. கூடுதல் போலீஸ் சூப்பிரண்டு தலைமையில் தனிப்படை அமைக்கப்பட்டது.\nசுமார் 150 நாட்களுக்குப் பிறகு கூலித்தொழிலாளி கலையரசன் கைது செய்யப்பட்டார். மது போதையில் தாக்கி, பாலியல் வன்கொடுமைக்கு முயன்றதும், அவர் எதிர்த்ததால் ஆத்திரத்தில் கொலை செய்ததும் விசாரணையில் தெரியவந்தது.\n👮 நடவடிக்கை: போலீசார் அவரிடம் தொடர்ந்து தீவிர விசாரணை நடத்தி வருகின்றனர்.\n\nTrichy young woman murder case, worker arrested after 150 days | Trichy news\n📍 சிறுகனூர், திருச்சி மாவட்டம் | 06 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Sirugani #TrichyNews #திருச்சி",
-   "prompts": "A group of Tamil Nadu police officers in khaki uniforms stands near the edge of a rural pond in Siruganapoori, Trichy district, marking the site of a recent arrest. The officers are seen from behind, looking towards the water, with one officer holding a notebook, indicating an ongoing investigation. The location is a quiet village area with a small sandbar visible in the middle of the pond, where the victim was found. The atmosphere is serious and focused. The police jeep is parked on the dirt road beside the pond, its lights off, blending into the rural setting. The sky is a clear deep blue with a few clouds, suggesting late afternoon or early evening light. The colors are natural but vivid, with the green of the surrounding trees and the brown of the earth contrasting with the khaki uniforms. The camera is positioned at eye level, capturing the police team as the central subject, large in the frame, with the pond and sandbar in the background. The mood is calm but tense, reflecting the gravity of the crime and the police probe. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up view of the sandbar in the middle of the pond in Siruganapoori, Trichy district, where the victim was found. The sandbar is a small patch of dry land surrounded by still water, with a few scattered stones and dried leaves. The water reflects the sky, creating a mirror-like surface. In the foreground, a police officer's hand is seen placing a small marker or flag on the sandbar, indicating the exact spot of the incident. The officer is wearing a khaki uniform, and only the arm and hand are visible, keeping the focus on the location. The background shows the distant bank of the pond with green vegetation. The light is bright morning sun, casting sharp shadows on the sand. The colors are rich, with the blue of the water, the brown of the sand, and the green of the trees. The camera is slightly high, looking down at the sandbar, making it the central subject. The mood is somber and respectful, highlighting the significance of the location in the murder case. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of the Kanakkilnallur Police Station in Trichy district, where the investigation is being conducted. The police station is a two-storey government building with a white facade and a blue board with the name 'KANAKKILNALLUR POLICE' in English capitals at the gate. Several police officers in khaki uniforms are seen standing near the entrance, talking to each other. A police jeep is parked in front of the station, with its door open. The area around the station is paved, with a few trees providing shade. The sky is clear and blue, with bright sunlight illuminating the building. The colors are vivid, with the white of the building, the blue of the board, and the khaki of the uniforms. The camera is positioned at eye level, capturing the police station as the central subject, large in the frame. The mood is official and serious, reflecting the ongoing police probe into the murder case. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dailythanthi.com/news/tamilnadu/case-of-brutal-murder-of-young-woman-worker-caught-police-are-investigating-intensively",
-   "published": "2026-12-06T13:53:48Z",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): 2 ('அதன்பேரில் போலீசார் அவரை தேடி வந்தனர்..கொடூர கொலைஇதனை தொடர்ந')",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
+   "reel_script": "சூலூர் திருச்சி ரோட்டில் பல இடங்களில் குழிகள் ஏற்பட்டுள்ளதால் வாகன ஓட்டிகள் அவதிப்படுகின்றனர். இந்நிலையில், ரோட்டைச் சீரமைக்கக் கோரி கையெழுத்து இயக்கம் நடத்தப்பட்டது. சூலூர் சட்டசபை தொகுதியைச் சேர்ந்த 'வீ த லீடர்ஸ்' அமைப்பு சார்பில் இந்த இயக்கம் நடைபெற்றது. பொதுமக்கள், வாகன ஓட்டிகள் மற்றும் கடை உரிமையாளர்களிடம் கையெழுத்து பெறப்பட்டது. கரூரில் இருந்து பல்லடம், சூலூர் வழியாக கோவை செல்லும் இந்த ரோடு தேசிய நெடுஞ்சாலைத் துறை கட்டுப்பாட்டில் உள்ளது. பராமரிப்புப் பணிகள் செய்யக் கோரி அதிகாரிகளிடம் மனு அளிக்கப் போவதாக நிர்வாகிகள் பழனிசாமி, ரவிக்குமார் தெரிவித்தனர். பெற்ற கையெழுத்துகளையும் மனுவுடன் இணைத்து வழங்க உள்ளனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🛣️ சூலூரில் திருச்சி ரோட்டில் குழிகள்: சீரமைக்கக் கோரி கையெழுத்து இயக்கம்\n\n📰 முழு விவரம்:\nகரூரில் இருந்து பல்லடம், சூலூர் வழியாகக் கோவை செல்லும் திருச்சி ரோட்டில் சூலூர் நகரப் பகுதியில் பல இடங்களில் குழிகள் ஏற்பட்டுள்ளன. இதனால் வாகன ஓட்டிகள் அவதிக்கு உள்ளாகின்றனர்.\nஇந்த ரோட்டைச் சீரமைக்க வலியுறுத்தி 'வீ த லீடர்ஸ்' அமைப்பு சார்பில் கையெழுத்து இயக்கம் நடத்தப்பட்டது. பொதுமக்கள், வாகன ஓட்டிகள், கடை உரிமையாளர்களிடம் கையெழுத்து பெறப்பட்டது.\nபராமரிப்புப் பணிகள் செய்யக் கோரி தேசிய நெடுஞ்சாலைத் துறை அதிகாரிகளிடம் மனு அளிக்கப்பட உள்ளது. பெற்ற கையெழுத்துகள் மனுவுடன் இணைக்கப்படும் என நிர்வாகிகள் பழனிசாமி, ரவிக்குமார் தெரிவித்தனர்.\n\nSulur Trichy Road potholes signature campaign | Coimbatore news\n📍 சூலூர், கோயம்புத்தூர் மாவட்டம் | 06 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Coimbatore #Sulur #TrichyNews #திருச்சி",
+   "prompts": "A group of local leaders stands on the side of a dusty National Highway in Sulur, holding large sheets of paper to collect signatures. The road surface is visibly damaged with several deep potholes filled with rainwater, illustrating the civic issue. Behind them, a line of two-wheelers and cars waits or moves slowly due to the bad road condition. The leaders, dressed in simple shirts and trousers, are seen from behind or at a distance, actively engaging with passersby. The scene is set in a semi-urban stretch of Sulur with small shops and trees lining the highway. Bright morning sunlight casts strong shadows, highlighting the texture of the broken asphalt and the vibrant colors of the vehicles. The mood is serious and focused on civic duty. Professional DSLR, 35mm lens, eye-level shot, with the signature collection activity large and centered in the frame. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up shot of a large white paper sheet held by a hand, showing numerous handwritten signatures and names in black ink. The paper is slightly crumpled, indicating active use. In the blurred background, the rough texture of the potholed road is visible, with a distinct deep pit filled with muddy water. A pair of shoes belonging to a signer is visible at the bottom edge. The focus is sharp on the signatures, emphasizing the collective demand. The lighting is natural daylight, creating high contrast between the white paper and the dark ink. The colors are natural, with the grey of the road and the white of the paper dominating. Professional DSLR, macro or close-up lens, slightly high angle to capture the detail of the signatures and the road damage simultaneously. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle view of the National Highway in Sulur, showing the extent of the road damage with multiple potholes stretching into the distance. On the side of the road, a small group of people, including shop owners and drivers, are gathered around the organizers who are holding the petition sheets. The scene captures the interaction between the public and the campaign leaders. The highway is lined with green trees and small commercial buildings with colorful shop signs (unreadable). Vehicles, including autorickshaws and cars, are seen navigating around the potholes. The sky is clear blue with a few clouds, and the sun is bright, creating a vivid and realistic atmosphere. Professional DSLR, 35mm lens, wide shot to include both the people and the damaged road context. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamalar.com/news/tamil-nadu-district-news-coimbatore/signature-movement-for-renovation-of-trichy-road/4396513",
+   "published": "2026-12-06T22:04:32+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b) - fact-check: no problems found",
+   "note": "free-model draft anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b, 11 attempt(s), 0 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796571405/trichy360/pb76vjmfumiqngk1kcim.jpg",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796571416/trichy360/duiibbt1di3bckwtuod7.jpg",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796571424/trichy360/jfx0d2dig86ljagmq55z.jpg"
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796576802/trichy360/xaclreiqbgluvqsbiyoh.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796576811/trichy360/jwss3wpn376eglc2hxsb.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796576837/trichy360/mp2l18w2l1ecxhelwche.jpg"
+   ]
+  },
+  {
+   "tamil_headline": "மதுரை, திருச்சி கோட்டத்தில் பராமரிப்புப் பணி: குருவாயூர், நாகர்கோவில் ரயில்கள் மாற்று வழியில்",
+   "english_headline": "Maintenance work in Madurai and Trichy division: Guruvayur and Nagercoil-Coimbatore trains diverted via Trichy on selected dates",
+   "category": "Roads & Transport",
+   "location": "Trichy division - Madurai and Trichy railway division, Trichy district",
+   "importance": "High",
+   "scope": "",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "ரயில் மாற்றம்",
+    "loc": "திருச்சி கோட்டம்",
+    "hl1": "திருச்சி கோட்டத்தில் வழித்தட மாற்றம்",
+    "hl2": "டிசம்பர் தேதிகளில் மாற்று",
+    "slides": [
+     {
+      "title": "என்ன மாற்றம்?",
+      "lines": [
+       "மதுரை, திருச்சி கோட்டத்தில் பராமரிப்புப் பணி",
+       "குருவாயூர் எக்ஸ்பிரஸ் (16128) திருச்சி வழியாகச் செல்லும்",
+       "நாகர்கோவில் - கோவை எக்ஸ்பிரஸ் (16321) கரூர்"
+      ]
+     },
+     {
+      "title": "குருவாயூர் ரயில்",
+      "lines": [
+       "இரவு <b>11.15 மணிக்கு</b> குருவாயூரில் புறப்படும்",
+       "மதுரை, திண்டுக்கல், மணப்பாறை வழி மாறுகிறது",
+       "விருதுநகர், மானாமதுரை, காரைக்குடி, திருச்சி வழி"
+      ]
+     },
+     {
+      "title": "நாகர்கோவில் ரயில்",
+      "lines": [
+       "காலை <b>8 மணிக்கு</b> நாகர்கோவிலில் புறப்படும்",
+       "திண்டுக்கல், ஈரோடு, பாளையம் வழி மாறுகிறது",
+       "விருதுநகர், மானாமதுரை, காரைக்குடி, திருச்சி, கரூர் வழி"
+      ]
+     },
+     {
+      "title": "எந்த தேதிகள்?",
+      "lines": [
+       "குருவாயூர் ரயில்: <b>டிசம்பர் 7, 8, 10, 13</b> என பல தேதிகள்",
+       "நாகர்கோவில் ரயில்: <b>டிசம்பர் 8, 9, 11, 14</b> என பல தேதிகள்",
+       "கூடுதல் நிறுத்தங்களும் அறிவிக்கப்பட்டுள்ளன"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "திருச்சி கோட்டத்தில் சில ரயில்கள் டிசம்பர் மாதத்தில் மாற்று வழியில் இயக்கப்படுகின்றன. மதுரை மற்றும் திருச்சி கோட்டத்தில் பராமரிப்புப் பணிகள் நடைபெறுவதால் இந்த மாற்றம் செய்யப்பட்டுள்ளது. குருவாயூரில் இருந்து இரவு 11.15 மணிக்குப் புறப்படும் குருவாயூர் எக்ஸ்பிரஸ், வழக்கமான மதுரை, திண்டுக்கல், மணப்பாறை வழித்தடத்துக்குப் பதிலாக, விருதுநகர், மானாமதுரை, காரைக்குடி, திருச்சி வழியாகச் சென்னை செல்லும். நாகர்கோவிலில் இருந்து காலை 8 மணிக்குப் புறப்படும் எக்ஸ்பிரஸ், வழக்கமான மதுரை, திண்டுக்கல், ஈரோடு வழித்தடத்துக்குப் பதிலாக, விருதுநகர், மானாமதுரை, காரைக்குடி, திருச்சி, கரூர் வழியாகக் கோவை செல்லும். இந்த ரயில்கள் அருப்புக்கோட்டை, மானாமதுரை, சிவகங்கை, காரைக்குடி, புதுக்கோட்டை, திருச்சி ஆகிய நிலையங்களில் கூடுதலாக நின்று செல்லும். குருவாயூர் ரயில் டிசம்பர் 7, 8, 10, 13 உள்ளிட்ட தேதிகளிலும், நாகர்கோவில் ரயில் டிசம்பர் 8, 9, 11, 14 உள்ளிட்ட தேதிகளிலும் மாற்றப்படும். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚆 திருச்சி கோட்டத்தில் ரயில் வழித்தடம் மாற்றம்: குருவாயூர், நாகர்கோவில் ரயில்கள் திருச்சி வழியாக\n\n📰 முழு விவரம்:\nமதுரை மற்றும் திருச்சி கோட்டத்தில் பராமரிப்புப் பணிகள் நடைபெறுவதால், சில எக்ஸ்பிரஸ் ரயில்களின் வழித்தடம் மாற்றப்பட்டுள்ளது.\n🚆 குருவாயூர் எக்ஸ்பிரஸ் (16128): இரவு 11.15 மணிக்குக் குருவாயூரில் புறப்படும். வழக்கமான மதுரை, சோழவந்தான், கொடைக்கானல் ரோடு, திண்டுக்கல், மணப்பாறை வழிக்குப் பதிலாக விருதுநகர், மானாமதுரை, காரைக்குடி, திருச்சி வழியாகச் சென்னை செல்லும்.\n🚆 நாகர்கோவில் - கோவை எக்ஸ்பிரஸ் (16321): காலை 8 மணிக்கு நாகர்கோவிலில் புறப்படும். வழக்கமான திருமங்கலம், திருப்பரங்குன்றம், மதுரை, சோழவந்தான், கொடைக்கானல் ரோடு, அம்பாத்துறை, திண்டுக்கல், ஈரோடு, பாளையம் வழிக்குப் பதிலாக விருதுநகர், மானாமதுரை, காரைக்குடி, திருச்சி, கரூர் வழியாகக் கோவை செல்லும்.\n📅 குருவாயூர் ரயில் மாற்றம்: டிசம்பர் 7, 8, 10, 13, 14, 15, 17, 20, 21, 22, 27, 28, 29, 30, 4, 5, 7 ஆகிய தேதிகள்\n📅 நாகர்கோவில் ரயில் மாற்றம்: டிசம்பர் 8, 9, 11, 14, 15, 16, 18, 21, 22, 23, 28, 29, 30, 4, 5, 6, 8 ஆகிய தேதிகள்\n🚉 கூடுதல் நிறுத்தங்கள்: அருப்புக்கோட்டை, மானாமதுரை, சிவகங்கை, காரைக்குடி, புதுக்கோட்டை, திருச்சி\n\nTrichy train route diverted Guruvayur Nagercoil Coimbatore | Trichy news\n📍 திருச்சி கோட்டம் | 6 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Railway",
+   "prompts": "A long passenger express train pulls into Trichy Junction railway station platform in the early morning as passengers with suitcases and bags wait along the platform, seen from behind and far away. The platform is a busy railway station in Trichy city with its covered shed, pillars and tracks stretching into the distance, and the train's carriages are painted in bright railway colours. A few railway staff in uniform stand near the track edge, seen from the back. The scene is lit by bright morning sun with a clear deep-blue sky and a few clouds, giving strong light and shadow, rich natural colours on the carriages, saree and shirt colours, and crisp detail. The mood is calm and informative. Shot on a professional DSLR, 35 mm, at eye level, with the train large and central and a clean simple foreground of the platform edge. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail of the railway track and platform edge at Trichy Junction, showing steel rails running into the distance, wooden sleepers, and a yellow platform edge line, with the train's wheels and a section of carriage visible at the frame's edge. Morning sunlight falls across the rails, creating crisp highlights and deep shadows on the gravel bed. A railway staff member in uniform stands at a distance, seen from behind, checking the track. The sky is clear deep blue with a few clouds. The colours are vivid and natural: the grey steel rails, the warm brown sleepers, the bright yellow platform line. Shot on a professional DSLR, 35 mm, at eye level, with the rail track large and central and a clean foreground of the platform edge. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://tamil.indianexpress.com/tamilnadu/southern-railway-announced-guruvayur-and-coimbatore-train-rote-change-update-12870964",
+   "published": "2026-12-06T15:20:46+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 0 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796576856/trichy360/fvkhd8lglqqrhlh0an8e.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796576868/trichy360/f9t6vinjj5ac7jeeyd57.jpg"
    ]
   }
  ]
