@@ -87,6 +87,13 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-07 | `2e254d1` | pick: written and posted |
+| 2026-12-07 | `cd66db7` | pick: list sent |
+| 2026-12-07 | `562094a` | YouTube check: manual 'youtube_now' run uploads the top news now, also outside upload hours |
+| 2026-12-07 | `f0b190b` | stories shared / Instagram pause |
+| 2026-12-07 | `cb4d80d` | stories shared / Instagram pause |
+| 2026-12-07 | `845cae8` | stories shared / Instagram pause |
+| 2026-12-07 | `d2ded80` | stories shared / Instagram pause |
 | 2026-12-07 | `7846e8e` | YouTube: on again - 7 a day (5 news + rasipalan + gold rate), power cut always |
 | 2026-12-07 | `c18d355` | stories shared / Instagram pause |
 | 2026-12-07 | `6a21e35` | stories shared / Instagram pause |
@@ -110,11 +117,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-07 | `ff0c737` | stories shared / Instagram pause |
 | 2026-12-07 | `2cb312c` | stories shared / Instagram pause |
 | 2026-12-07 | `e4972b8` | stories shared / Instagram pause |
-| 2026-12-07 | `6784bff` | stories shared / Instagram pause |
-| 2026-12-07 | `e281ac5` | stories shared / Instagram pause |
-| 2026-12-07 | `445b9dc` | stories shared / Instagram pause |
-| 2026-12-07 | `7eb9a1d` | stories shared / Instagram pause |
-| 2026-12-07 | `7f5bd3a` | stories shared / Instagram pause |
-| 2026-12-07 | `e0aa758` | stories shared / Instagram pause |
-| 2026-12-07 | `a77908e` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
