@@ -1935,3 +1935,249 @@ filed: 1 Trichy district stories (target 1), reels only
 queue: 0 news waiting to be written
 All News sheet: {"ok":true,"added":0,"updated":1} 
 stories: 1
+writing [N]: திருவானைக்காவல் பகுதியில் நாளை மின் தடை
+writing [N]: திருவானைக்காவல் பகுதியில் நாளை மின் தடை
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing 
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+switching away from gemini/gemini-3.6-flash for 10 min
+fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, plea
+dead for this round: gemini/gemini-3-flash-preview
+fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing 
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_gener
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
+free models unavailable: no free model answered: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` i
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, plea
+dead for this round: gemini/gemini-3-flash-preview
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_gener
+ok groq/qwen/qwen3.8-27b (1s)
+factcheck by groq/qwen/qwen3.8-27b: 4 problems
+  reel_script claims the power cut is for '5 hours' (5 மணி நேரம்), but the article states it is from 10 AM to 3 PM, which is 5 hours, so this is actually correct. Wait, 10 to 3 is 5 hours. Let me re-read. 10, 11, 12, 1, 2, 3. Yes, 5 hours. Okay, no error there.
+  reel_script states 'ஸ்ரீரங்கம் கோட்ட செயற்பொறியாளர் செய்திக் குறிப்பில் தெரிவித்துள்ளார்' (Srirangam District Executive Engineer stated in a press note). The article says 'செயற்பொறியாளர் விடுத்துள்ள செய்தி குறிப்பில்' (in the press note issued by the Executive Engineer) but does not explicitly specify 'Srirangam District' for the Executive Engineer's title, only that the sub-station is under Srirangam district. However, usually, the Executive Engineer of the district issues it. Let's look closer. The article says 'ஸ்ரீரங்கம் கோட்டத்துக்குள்பட்ட... துணை மின் நிலையத்தில்... செயற்பொறியாளர் விடுத்துள்ள செய்தி குறிப்பில்'. It implies the EE of that area. The draft adds 'Srirangam District' to the EE's title. This is a minor inference but likely acceptable. Let's look for other errors.
+  reel_script mentions 'மொபைல் சார்ஜ், குடிநீரை முன்கூட்டியே தயார் செய்துகொள்ளுங்கள்' (Prepare mobile charge and drinking water in advance). This advice is NOT in the article. The article only lists the areas and times. This is an invented detail/advice not present in the source text.
+  slides_spec slide 4 line 2: 'முன்கூட்டியே மொபைல் சார்ஜ், குடிநீரைத் தயார் செய்யுங்கள்' (Prepare mobile charge and drinking water in advance). This is also not in the article.
+claude rewrite 1 anthropic/claude-haiku-5-5: 4 problems
+  fact-check: reel_script claims the power cut is for '5 hours' (5 மணி நேரம்), but the article states it is from 10 AM to 3 PM, which is 5 hours, so this is actually correct. Wait, 10 to 3 is 5 hours. Let me re-read. 10, 11, 12, 1, 2, 3. Yes, 5 hours. Okay, no error there.
+  fact-check: reel_script states 'ஸ்ரீரங்கம் கோட்ட செயற்பொறியாளர் செய்திக் குறிப்பில் தெரிவித்துள்ளார்' (Srirangam District Executive Engineer stated in a press note). The article says 'செயற்பொறியாளர் விடுத்துள்ள செய்தி குறிப்பில்' (in the press note issued by the Executive Engineer) but does not explicitly specify 'Srirangam District' for the Executive Engineer's title, only that the sub-station is under Srirangam district. However, usually, the Executive Engineer of the district issues it. Let's look closer. The article says 'ஸ்ரீரங்கம் கோட்டத்துக்குள்பட்ட... துணை மின் நிலையத்தில்... செயற்பொறியாளர் விடுத்துள்ள செய்தி குறிப்பில்'. It implies the EE of that area. The draft adds 'Srirangam District' to the EE's title. This is a minor inference but likely acceptable. Let's look for other errors.
+  fact-check: reel_script mentions 'மொபைல் சார்ஜ், குடிநீரை முன்கூட்டியே தயார் செய்துகொள்ளுங்கள்' (Prepare mobile charge and drinking water in advance). This advice is NOT in the article. The article only lists the areas and times. This is an invented detail/advice not present in the source text.
+  fact-check: slides_spec slide 4 line 2: 'முன்கூட்டியே மொபைல் சார்ஜ், குடிநீரைத் தயார் செய்யுங்கள்' (Prepare mobile charge and drinking water in advance). This is also not in the article.
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
+switching away from groq/openai/gpt-oss-120b for 10 min
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
+free models unavailable: no free model answered: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` i
+ok groq/qwen/qwen3.8-27b (1s)
+factcheck by groq/qwen/qwen3.8-27b: 4 problems
+  reel_script claims the power cut is for '5 மணி நேரம்' (5 hours), but the article states it is from 10 AM to 3 PM, which is 5 hours, so this is technically correct, BUT the article says 'காலை 10 மணி முதல் பிற்பகல் 3 மணி வரை' (10 AM to 3 PM). 10 to 3 is 5 hours. Wait, let me re-read carefully. 10 AM to 3 PM is 5 hours. The draft says '5 மணி நேரம்'. This is correct. Let me check other details.
+  reel_script mentions 'உத்தமர் கோவில்' (Uthamar Kovil) as a location. The article lists 'உத்தமாசீலி' (Uthamasheeli) and 'பிச்சாண்டார் கோவில்' (Pichandhar Kovil). It does NOT list 'உத்தமர் கோவில்'. This is an invented or incorrect place name.
+  caption lists 'உத்தமர்சீலி' (Uthamarsheeli) which is a typo/variation of 'உத்தமாசீலி' (Uthamasheeli) in the article, but more importantly, the caption omits several areas listed in the article such as 'அருள்முருகன் கார்டன்', 'ஏயுடீ நகர்', 'ராகவேந்திரா கார்டன்', 'மேலக்கொண்டையம் பேட்டை', 'கீழக்கொண்டையம் பேட்டை', 'நடுக்கொண்டையம் பேட்டை', 'ஜெம்புகேஸ்வரர் நகர்', 'அகிலாண்டேஸ்வரி நகர்', 'வெங்கடேஸ்வரர் நகர்', 'தாகூர் தெரு', 'திருவெண்ணை நல்லூர்', 'பொன்னுரங்கபுரம்', 'திருவளர்சோலை', 'பனையபுரம்', 'கிளிக்கூடு' (wait, Kilkudu is there), 'தாளக்குடி', 'சங்கர் நகர்', 'மாருதி நகர்', 'எஸ்.எஸ்.நகர்', 'எம்.ஆர்.நகர்', 'நெ.1 டோல் கேட்'. The caption uses 'உள்ளிட்ட' (including), so omission is acceptable. However, the reel_script is a summary. The main issue is the incorrect place name 'உத்தமர் கோவில்' in the reel_script and slides_spec.
+  slides_spec slide 3 lists 'உத்தமர் கோவில்'. The article lists 'உத்தமாசீலி' and 'பிச்சாண்டார் கோவில்'. 'உத்தமர் கோவில்' is not in the article.
+claude rewrite 2 anthropic/claude-haiku-5-5: 4 problems
+  fact-check: reel_script claims the power cut is for '5 மணி நேரம்' (5 hours), but the article states it is from 10 AM to 3 PM, which is 5 hours, so this is technically correct, BUT the article says 'காலை 10 மணி முதல் பிற்பகல் 3 மணி வரை' (10 AM to 3 PM). 10 to 3 is 5 hours. Wait, let me re-read carefully. 10 AM to 3 PM is 5 hours. The draft says '5 மணி நேரம்'. This is correct. Let me check other details.
+  fact-check: reel_script mentions 'உத்தமர் கோவில்' (Uthamar Kovil) as a location. The article lists 'உத்தமாசீலி' (Uthamasheeli) and 'பிச்சாண்டார் கோவில்' (Pichandhar Kovil). It does NOT list 'உத்தமர் கோவில்'. This is an invented or incorrect place name.
+  fact-check: caption lists 'உத்தமர்சீலி' (Uthamarsheeli) which is a typo/variation of 'உத்தமாசீலி' (Uthamasheeli) in the article, but more importantly, the caption omits several areas listed in the article such as 'அருள்முருகன் கார்டன்', 'ஏயுடீ நகர்', 'ராகவேந்திரா கார்டன்', 'மேலக்கொண்டையம் பேட்டை', 'கீழக்கொண்டையம் பேட்டை', 'நடுக்கொண்டையம் பேட்டை', 'ஜெம்புகேஸ்வரர் நகர்', 'அகிலாண்டேஸ்வரி நகர்', 'வெங்கடேஸ்வரர் நகர்', 'தாகூர் தெரு', 'திருவெண்ணை நல்லூர்', 'பொன்னுரங்கபுரம்', 'திருவளர்சோலை', 'பனையபுரம்', 'கிளிக்கூடு' (wait, Kilkudu is there), 'தாளக்குடி', 'சங்கர் நகர்', 'மாருதி நகர்', 'எஸ்.எஸ்.நகர்', 'எம்.ஆர்.நகர்', 'நெ.1 டோல் கேட்'. The caption uses 'உள்ளிட்ட' (including), so omission is acceptable. However, the reel_script is a summary. The main issue is the incorrect place name 'உத்தமர் கோவில்' in the reel_script and slides_spec.
+  fact-check: slides_spec slide 3 lists 'உத்தமர் கோவில்'. The article lists 'உத்தமாசீலி' and 'பிச்சாண்டார் கோவில்'. 'உத்தமர் கோவில்' is not in the article.
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
+  sentence 1 (one-line story) has 14 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1 ('ஸ்ரீரங்கம் கோட்டத்துக்குள்பட்ட திருவானைக்காவல் துணை மின் நில')
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
+switching away from groq/qwen/qwen3.8-27b for 10 min
+free fact-check unavailable, using Claude: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 6 problems
+  reel_script says 'மின் தடை 5 மணி நேரம்' (5-hour outage) but the article gives 10 AM to 3 PM, which is 5 hours; this is consistent, so not a problem. Problem: reel_script states 'டிசம்பர் 9ஆம் தேதி' whereas article says 'டிச.9' — consistent, not a problem. Real problem: reel_script says 'நெல்சன் ரோடு' is fine, but 'அம்பேத்கர் நகர்' is written as 'அம்பேத்கர் நகர்' correctly; however 'உத்தமாசீலி' is written as 'உத்தமாசீலி' in article spelled 'உத்தமா்சீலி' — consistent.
+  reel_script says 'மின் தடைக்கு முன்பே மொபைல் சார்ஜ் செய்து தண்ணீரை சேமித்துக்கொள்ளுங்கள்' — the advice to save water is an invented detail not present in the article.
+  caption advice 'குடிநீரை சேமித்துக்கொள்ளுங்கள்' is an invented detail not in the article.
+  caption lists 'நெ.1 டோல் கேட், உத்தமர்கோவில்' under பிச்சாண்டார் கோவில் பிரிவு, which matches the article, but caption lists 'வடக்கு உள்வீதி, தெற்கு உள்வீதி, பஞ்சக்கரை ரோடு, கல்லனை ரோடு, திருவளர்சோலை, பனையபுரம், கிளிக்கூடு' — consistent with article.
+  slides_spec 'கும்பகோணம் சாலை, பஞ்சக்கரை ரோடு' and caption areas are consistent with the article; no conflict found there.
+  reel_script omits the sentence-level cause clarity issue: 'இந்த மின் தடை' follows a list without a verb, making the sentence 'ஸ்ரீரங்கம்... மேற்கொள்ளப்படுவதால் இந்த மின் தடை.' ungrammatical as a sentence fragment.
+claude rewrite 3 anthropic/claude-haiku-5-5: 6 problems
+  fact-check: reel_script says 'மின் தடை 5 மணி நேரம்' (5-hour outage) but the article gives 10 AM to 3 PM, which is 5 hours; this is consistent, so not a problem. Problem: reel_script states 'டிசம்பர் 9ஆம் தேதி' whereas article says 'டிச.9' — consistent, not a problem. Real problem: reel_script says 'நெல்சன் ரோடு' is fine, but 'அம்பேத்கர் நகர்' is written as 'அம்பேத்கர் நகர்' correctly; however 'உத்தமாசீலி' is written as 'உத்தமாசீலி' in article spelled 'உத்தமா்சீலி' — consistent.
+  fact-check: reel_script says 'மின் தடைக்கு முன்பே மொபைல் சார்ஜ் செய்து தண்ணீரை சேமித்துக்கொள்ளுங்கள்' — the advice to save water is an invented detail not present in the article.
+  fact-check: caption advice 'குடிநீரை சேமித்துக்கொள்ளுங்கள்' is an invented detail not in the article.
+  fact-check: caption lists 'நெ.1 டோல் கேட், உத்தமர்கோவில்' under பிச்சாண்டார் கோவில் பிரிவு, which matches the article, but caption lists 'வடக்கு உள்வீதி, தெற்கு உள்வீதி, பஞ்சக்கரை ரோடு, கல்லனை ரோடு, திருவளர்சோலை, பனையபுரம், கிளிக்கூடு' — consistent with article.
+  fact-check: slides_spec 'கும்பகோணம் சாலை, பஞ்சக்கரை ரோடு' and caption areas are consistent with the article; no conflict found there.
+  fact-check: reel_script omits the sentence-level cause clarity issue: 'இந்த மின் தடை' follows a list without a verb, making the sentence 'ஸ்ரீரங்கம்... மேற்கொள்ளப்படுவதால் இந்த மின் தடை.' ungrammatical as a sentence fragment.
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+proofread skipped: no free model answered: None
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
+switching away from groq/qwen/qwen3.8-27b for 10 min
+free fact-check unavailable, using Claude: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 3 problems
+  reel_script says the power cut lasts 5 hours, but the article gives 10 AM to 3 PM, which is 5 hours, so this is correct; however the slides_spec 'ஏயுடீ நகர்' and reel_script's 'ஏயுடீ' are fine, but slides_spec lists 'உத்தமர்சீலி, கிளிக்கூடு' under 'பிச்சாண்டார் கோவில் பகுதிகள' which in the article belong to the Thiruvanaikoil list, not the Pichandar Koil office list, so the area grouping is misattributed
+  reel_script says 'ஸ்ரீரங்கம் கோட்டத்துக்கு உட்பட்ட' which matches the article, but the reel_script's 'ஸ்ரீரங்கம் செயற்பொறியாளர் வெளியிட்ட' is accurate; the slides_spec says 'ஸ்ரீரங்கம் மின் வாரியத்தை அணுகுங்கள்' which is an invented instruction not stated in the article
+  reel_script omits the important fact that the article lists the full set of areas in a press release from the executive engineer as the source, instead stating only 'ஸ்ரீரங்கம் செயற்பொறியாளர்', which is fine, but the reel_script says 'மொபைல் சார்ஜ், குடிநீரை முன்கூட்டியே தயார் செய்துகொள்ளுங்கள்' which is advice not present in the article (invented detail)
+claude rewrite 2 anthropic/claude-haiku-5-5: 3 problems
+  fact-check: reel_script says the power cut lasts 5 hours, but the article gives 10 AM to 3 PM, which is 5 hours, so this is correct; however the slides_spec 'ஏயுடீ நகர்' and reel_script's 'ஏயுடீ' are fine, but slides_spec lists 'உத்தமர்சீலி, கிளிக்கூடு' under 'பிச்சாண்டார் கோவில் பகுதிகள' which in the article belong to the Thiruvanaikoil list, not the Pichandar Koil office list, so the area grouping is misattributed
+  fact-check: reel_script says 'ஸ்ரீரங்கம் கோட்டத்துக்கு உட்பட்ட' which matches the article, but the reel_script's 'ஸ்ரீரங்கம் செயற்பொறியாளர் வெளியிட்ட' is accurate; the slides_spec says 'ஸ்ரீரங்கம் மின் வாரியத்தை அணுகுங்கள்' which is an invented instruction not stated in the article
+  fact-check: reel_script omits the important fact that the article lists the full set of areas in a press release from the executive engineer as the source, instead stating only 'ஸ்ரீரங்கம் செயற்பொறியாளர்', which is fine, but the reel_script says 'மொபைல் சார்ஜ், குடிநீரை முன்கூட்டியே தயார் செய்துகொள்ளுங்கள்' which is advice not present in the article (invented detail)
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+real photo: vision check unavailable: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:ge
+real photo: vision check out of free quota
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1 ('ஸ்ரீரங்கம் கோட்டத்துக்குள்பட்ட திருவானைக்காவல் துணை மின் நில')
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+proofread skipped: no free model answered: None
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+images made: 2 for 'Power cut tomorrow in Thiruvanaikoil are'
+ok anthropic/claude-haiku-5-5
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261208-0436","first":"RN-367"}
+posting job started at once
+writing [N]: காந்திமாா்க்கெட்டில் நாளை மின்தடை
+writing [N]: மணிகண்டம், பேட்டவாய்த்தலையில் இன்று மின்தடை
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free models unavailable: no free model answered: None
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free models unavailable: no free model answered: None
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
+  sentence 1 (one-line story) has 18 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+free fact-check unavailable, using Claude: no free model answered: None
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 5 problems
+  reel_script says the power cut is 'இன்று' (today) and the posting-date framing aside, the article only gives the day as செவ்வாய்க்கிழமை (டிச.8); the draft's 'இன்று' is consistent with the caption but the reel_script omits the detail that this is a planned maintenance notice from the Trichy district electricity office
+  reel_script claims 'பேட்டவாய்த்தலை, குளித்தலை, நங்கவரம், நச்சலூர், சோழவந்தான்தோப்பு' are affected, but the reel_script lists 'சோழவந்தான்தோப்பு' among areas while slides_spec lists 'குளித்தலை, நங்கவரம், நச்சலூர்' only as an extra group, creating inconsistent area groupings between reel_script and slides_spec
+  slides_spec states 'முழுப் பகுதிப் பட்டியலை மின்வாரிய அலுவலகத்தில் பார்க்கலாம்' (the full list can be seen at the electricity office), which is not stated in the article and is an invented detail
+  caption lists 'இன்று' as the day of the cut while the article does not say the notice was issued today, so the caption's '(டிச. 8, செவ்வாய்க்கிழமை)' combined with 'இன்று' conflates the posting date with the cut date
+  reel_script says 'மேலும் பல கிராமங்களின் பெயர்கள் அறிவிப்பில் உள்ளன' which is vague and not clearly meaningful as a fact, and the reel_script omits key areas such as காமநாயக்கன்பாளையம், சிறுகமணி, பெருகமணி and எலமனூர் which the article lists among affected places
+claude rewrite 1 anthropic/claude-haiku-5-5: 5 problems
+  fact-check: reel_script says the power cut is 'இன்று' (today) and the posting-date framing aside, the article only gives the day as செவ்வாய்க்கிழமை (டிச.8); the draft's 'இன்று' is consistent with the caption but the reel_script omits the detail that this is a planned maintenance notice from the Trichy district electricity office
+  fact-check: reel_script claims 'பேட்டவாய்த்தலை, குளித்தலை, நங்கவரம், நச்சலூர், சோழவந்தான்தோப்பு' are affected, but the reel_script lists 'சோழவந்தான்தோப்பு' among areas while slides_spec lists 'குளித்தலை, நங்கவரம், நச்சலூர்' only as an extra group, creating inconsistent area groupings between reel_script and slides_spec
+  fact-check: slides_spec states 'முழுப் பகுதிப் பட்டியலை மின்வாரிய அலுவலகத்தில் பார்க்கலாம்' (the full list can be seen at the electricity office), which is not stated in the article and is an invented detail
+  fact-check: caption lists 'இன்று' as the day of the cut while the article does not say the notice was issued today, so the caption's '(டிச. 8, செவ்வாய்க்கிழமை)' combined with 'இன்று' conflates the posting date with the cut date
+  fact-check: reel_script says 'மேலும் பல கிராமங்களின் பெயர்கள் அறிவிப்பில் உள்ளன' which is vague and not clearly meaningful as a fact, and the reel_script omits key areas such as காமநாயக்கன்பாளையம், சிறுகமணி, பெருகமணி and எலமனூர் which the article lists among affected places
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+free fact-check unavailable, using Claude: no free model answered: None
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 3 problems
+  reel_script says the power cut is for 'the Gandhi Market area' in a general sense and that the cut is '3 hours' long; the article gives the time window 10 AM to 3 PM but does not state a duration, and the 'காந்தி மார்க்கெட் பகுதியில் 3 மணி நேரம்' framing adds a detail not in the article
+  slides_spec 'என்ன செய்ய' slide advises 'வியாபாரிகள் முன்கூட்டியே திட்டமிடுங்கள்' (traders should plan ahead) and 'தேவையான தண்ணீரை முன்பே பிடித்து வையுங்கள்' (store water in advance); the article contains no such advice, so these are invented recommendations, though the caption's mobile-charging/water tip also goes beyond the article
+  slides_spec 'எந்தப் பகுதிகள்?' slide lists 'மதுரம் மைதானம்' and presents the list as the affected areas, but the reel_script omits several listed areas and the slide's ending 'உள்ளிட்ட பகுதிகள்' is fine; however the reel_script says 'பல பகுதிகளில்' without the full list, which is acceptable, so no issue there beyond the invented advice above
+claude rewrite 2 anthropic/claude-haiku-5-5: 3 problems
+  fact-check: reel_script says the power cut is for 'the Gandhi Market area' in a general sense and that the cut is '3 hours' long; the article gives the time window 10 AM to 3 PM but does not state a duration, and the 'காந்தி மார்க்கெட் பகுதியில் 3 மணி நேரம்' framing adds a detail not in the article
+  fact-check: slides_spec 'என்ன செய்ய' slide advises 'வியாபாரிகள் முன்கூட்டியே திட்டமிடுங்கள்' (traders should plan ahead) and 'தேவையான தண்ணீரை முன்பே பிடித்து வையுங்கள்' (store water in advance); the article contains no such advice, so these are invented recommendations, though the caption's mobile-charging/water tip also goes beyond the article
+  fact-check: slides_spec 'எந்தப் பகுதிகள்?' slide lists 'மதுரம் மைதானம்' and presents the list as the affected areas, but the reel_script omits several listed areas and the slide's ending 'உள்ளிட்ட பகுதிகள்' is fine; however the reel_script says 'பல பகுதிகளில்' without the full list, which is acceptable, so no issue there beyond the invented advice above
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
+  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
+  sentence 1 (one-line story) has 15 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  known issue meta_article: cards talks about the article instead of the news ('கட்டுரை') - rewrite so it does not happen again
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+proofread skipped: no free model answered: None
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+free fact-check unavailable, using Claude: no free model answered: None
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 3 problems
+  reel_script says 'நாளை' (tomorrow) but the article states the outage is on செவ்வாய்க்கிழமை (டிச.8) and the draft's own headline/caption say இன்று (today); the day reference is inconsistent with the article's date
+  reel_script omits some areas listed in the article such as எலமனூர், கொடியாலம், காவல்காரப்பாளையம, பாதிவயல்காடு etc. but the caption includes எலமனூர் and கொடியாலம் which are in the article; the caption's list is fine, but the reel_script's area list is incomplete relative to the article's main points only in a non-critical way
+  caption lists 'அம்மன்குடி' and 'எலமனூர்' and 'கொடியாலம்' which are in the article; no invented areas found, but caption headline 'இன்று' conflicts with the article's day wording as used in reel_script ('நாளை')
+claude rewrite 3 anthropic/claude-haiku-5-5: 3 problems
+  fact-check: reel_script says 'நாளை' (tomorrow) but the article states the outage is on செவ்வாய்க்கிழமை (டிச.8) and the draft's own headline/caption say இன்று (today); the day reference is inconsistent with the article's date
+  fact-check: reel_script omits some areas listed in the article such as எலமனூர், கொடியாலம், காவல்காரப்பாளையம, பாதிவயல்காடு etc. but the caption includes எலமனூர் and கொடியாலம் which are in the article; the caption's list is fine, but the reel_script's area list is incomplete relative to the article's main points only in a non-critical way
+  fact-check: caption lists 'அம்மன்குடி' and 'எலமனூர்' and 'கொடியாலம்' which are in the article; no invented areas found, but caption headline 'இன்று' conflicts with the article's day wording as used in reel_script ('நாளை')
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+proofread skipped: no free model answered: None
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok anthropic/claude-haiku-5-5
+ok anthropic/claude-haiku-5-5
+earlier stories still waiting for images: []
+instagram check: 50 recent posts read from the page
+pick round: only the picked links are written (research_free/pick.py)
+manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/07/மணிகண்டம்-பேட்டவாய்த்தலையில்-இன்று-மின்தடை
+manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/07/%E0%AE%95%E0%AE%BE%E0%AE%A8%E0%AF%8D%E0%AE%A4%E0%AE%BF%E0%AE%AE%E0%AE%BE%E0%AE%BE%E0%AF%8D%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AF%86%E0%AE%9F%E0%AF%8D%E0%AE%9F%E0%AE%BF%E0%AE%B2%E0%AF%8D-%E0%AE%A8%E0%AE%BE%E0%AE%B3%E0%AF%88-%E0%AE%AE%E0%AE%BF%E0%AE%A9%E0%AF%8D%E0%AE%A4%E0%AE%9F%E0%AF%88
+manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/07/%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%B5%E0%AE%BE%E0%AE%A9%E0%AF%88%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%BE%E0%AE%B5%E0%AE%B2%E0%AF%8D-%E0%AE%AA%E0%AE%95%E0%AF%81%E0%AE%A4%E0%AE%BF%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D-%E0%AE%A8%E0%AE%BE%E0%AE%B3%E0%AF%88-%E0%AE%AE%E0%AE%BF%E0%AE%A9%E0%AF%8D-%E0%AE%A4%E0%AE%9F%E0%AF%88
+manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/07/திருவானைக்காவல்-பகுதியில்-நாளை-மின்-தடை
+candidate filter: collected=4
+to write: 4 Trichy district candidates (max 4 stories)
+round: top 4 of 4 candidates
+candidates waiting: 4 Trichy; time left 39 min
+try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
+try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})
+posting job started at once
+try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
+NOT filed (N) திருவானைக்காவல் பகுதியில் நாளை மின் தடை: duplicate after write
+try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
+NOT filed (N) காந்திமாா்க்கெட்டில் நாளை மின்தடை: duplicate after write
+NOT filed (N) மணிகண்டம், பேட்டவாய்த்தலையில் இன்று மின்தடை: duplicate after write
+candidate loop ended: left 0, tried={'N': 4}, done={'N': 1}, time left 37 min
+filed: 1 Trichy district stories (target 4), reels only
+queue: 0 news waiting to be written
+All News sheet: {"ok":true,"added":4,"updated":0} 
+stories: 1
