@@ -3,24 +3,21 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/06/சிறுகனூா்-பகுதிகளில்-இன்று-மின்-தடை",
-  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/06/திருச்சியில்-23-ஆயிரம்-மாணவா்களுக்கு-விலையில்லா-சைக்கிள்கள்-வழங்க-ஏற்பாடு",
-  "manual link added: https://pukaarpetti.dailythanthi.com/transportation/news-69072",
-  "candidate filter: collected=3",
-  "to write: 3 Trichy district candidates (max 3 stories)",
-  "round: top 3 of 3 candidates",
-  "candidates waiting: 3 Trichy; time left 79 min",
-  "try (N) manual=True: https://pukaarpetti.dailythanthi.com/transportation/news-690",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/06/%E0%AE%A4%E0%AF%81%E0%AE%B1%E0%AF%88%E0%AE%AF%E0%AF%82%E0%AE%BE%E0%AF%8D-%E0%AE%AA%E0%AE%95%E0%AF%81%E0%AE%A4%E0%AE%BF%E0%AE%95%E0%AE%B3%E0%AE%BF%E0%AE%B2%E0%AF%8D-%E0%AE%87%E0%AE%A9%E0%AF%8D%E0%AE%B1%E0%AF%81-%E0%AE%AE%E0%AE%BF%E0%AE%A9%E0%AF%8D-%E0%AE%A4%E0%AE%9F%E0%AF%88-4",
+  "manual link added: https://tamil.abplive.com/news/tamil-nadu/ramanathapuram-pregnant-woman-newborn-death-relatives-protest-paramakudi-hospital-tnn-281350/amp",
+  "candidate filter: collected=2",
+  "to write: 2 Trichy district candidates (max 2 stories)",
+  "round: top 2 of 2 candidates",
+  "candidates waiting: 2 Trichy; time left 79 min",
+  "try (N) manual=True: https://tamil.abplive.com/news/tamil-nadu/ramanathapuram-pre",
   "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
-  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
-  "NOT filed (N) சிறுகனூா் பகுதிகளில் இன்று மின் தடை: duplicate after write",
-  "auto images: 1 of 1 stories ({'pollinations': 3})",
+  "NOT filed (N) துறையூா் பகுதிகளில் இன்று மின் தடை: duplicate after write",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})",
   "posting job started at once",
-  "auto images: 1 of 1 stories ({'pollinations': 5})",
-  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 2}, time left 78 min",
-  "filed: 2 Trichy district stories (target 3), reels only",
+  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 1}, time left 78 min",
+  "filed: 1 Trichy district stories (target 2), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":3,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":2,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
@@ -40,169 +37,91 @@
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "dead for this round: groq/openai/gpt-oss-120b",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "dead for this round: groq/openai/gpt-oss-120b",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok groq/qwen/qwen3.8-27b (4s)",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok groq/qwen/qwen3.8-27b (3s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok groq/qwen/qwen3.8-27b (0s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "ok anthropic/claude-haiku-5-5",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok anthropic/claude-haiku-5-5",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "switching away from groq/qwen/qwen3.8-27b for 10 min",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "switching away from groq/qwen/qwen3.8-27b for 10 min",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok groq/qwen/qwen3.8-27b (4s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok anthropic/claude-haiku-5-5",
+  "ok groq/qwen/qwen3.8-27b (1s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
  ],
  "stories": [
   {
-   "tamil_headline": "திருச்சியில் 23 ஆயிரம் மாணவர்களுக்கு விலையில்லா சைக்கிள்கள்",
-   "english_headline": "Free cycles for 23,000 Plus One students in Trichy district; scheme launched by the Chief Minister on 23 December",
-   "category": "Education",
-   "location": "Trichy district",
+   "tamil_headline": "முதுகுளத்தூர் அருகே பிரசவத்தில் தாய், சிசு உயிரிழப்பு; உடலில் வெட்டுக்காயங்கள்",
+   "english_headline": "Mother and newborn die after delivery in bathroom near Mudukulathur; cut injuries on bodies, relatives allege murder",
+   "category": "Crime & Safety",
+   "location": "Thiruvarangam village near Mudukulathur, Ramanathapuram district",
    "importance": "High",
-   "scope": "district",
+   "scope": "",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "கல்வி",
-    "loc": "திருச்சி மாவட்டம்",
-    "hl1": "திருச்சியில் 23 ஆயிரம் மாணவர்களுக்கு",
-    "hl2": "டிசம்பர் 23 முதல்",
+    "cat": "குற்றம்",
+    "loc": "முதுகுளத்தூர் அருகே",
+    "hl1": "முதுகுளத்தூர் பிரசவத்தில் உயிரிழப்பு",
+    "hl2": "உடலில் வெட்டுக்காயங்கள்",
     "slides": [
      {
-      "title": "எப்போது?",
+      "title": "என்ன நடந்தது?",
       "lines": [
-       "டிசம்பர் <b>23</b> ஆம் தேதி திட்டம் தொடக்கம்",
-       "முதல்வர் இத்திட்டத்தைத் தொடங்கி வைக்கிறார்",
-       "முதல்கட்டமாக <b>500</b> மாணவர்களுக்கு சைக்கிள்"
+       "திருவரங்கம் கிராமத்தில் பவித்ரா பாத்ரூமில் பிரசவித்தார்",
+       "அதிக ரத்தம் வெளியேறிய நிலையில் கிடந்தார்",
+       "பெண் குழந்தையும் பிறந்தது"
       ]
      },
      {
-      "title": "யாருக்கு?",
+      "title": "மருத்துவமனையில்",
       "lines": [
-       "பிளஸ் 1 படிக்கும் <b>23 ஆயிரம்</b> மாணவர்கள்",
-       "<b>108</b> அரசுப் பள்ளிகள், <b>74</b> அரசு உதவி பெறும் பள்ளிகள்",
-       "திருச்சி மாவட்டத்தில் உள்ள அனைத்துப் பள்ளிகளிலும்"
+       "108 வாகனத்தில் பரமக்குடி அரசு மருத்துவமனைக்கு",
+       "மருத்துவர்கள் தாய், குழந்தை இருவரும்",
+       "வயிறு கிழிக்கப்பட்டிருந்ததாக உறவினர்கள் கூறினர்"
       ]
      },
      {
-      "title": "பழுது ஏற்பட்டால்?",
+      "title": "உறவினர்களின்",
       "lines": [
-       "சைக்கிளில் பழுது ஏற்பட்டால் சரி செய்யப்படும்",
-       "பள்ளிக் கல்வித் துறை அதிகாரிகள் தெரிவித்தனர்",
-       "விவரங்களுக்கு உங்கள் பள்ளியை அணுகுங்கள்"
+       "கொலை செய்யப்பட்டதாக உறவினர்கள் குற்றம் சாட்டினர்",
+       "காவல் துறையும் மருத்துவர்களும் மூடி மறைப்பதாகக் கூறினர்",
+       "உடல்களை வாங்க மறுத்து மருத்துவமனையில் ஆர்ப்பாட்டம்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சி மாவட்டத்தில் 23 ஆயிரம் பிளஸ் 1 மாணவர்களுக்கு விலையில்லா சைக்கிள்கள் வழங்கப்படுகின்றன. இத்திட்டத்தை முதல்வர் டிசம்பர் 23ஆம் தேதி தொடங்கி வைக்கிறார். திருச்சி மாவட்டத்தில் நடைபெறும் நிகழ்ச்சியில் இந்துசமய அறநிலையத் துறை அமைச்சர் பங்கேற்கிறார். முதல்கட்டமாக 500 மாணவர்களுக்கு சைக்கிள்கள் வழங்கப்படும். இதைத் தொடர்ந்து அனைத்துப் பள்ளிகளிலும் மாணவர்களுக்கு சைக்கிள்கள் வழங்கப்படும். மாவட்டத்தில் 108 அரசுப் பள்ளிகள் மற்றும் 74 அரசு உதவி பெறும் பள்ளிகளில் மாணவர்கள் பயன்பெறுவர். சைக்கிளில் பழுது ஏற்பட்டால் சரி செய்வதற்கான நடவடிக்கையும் மேற்கொள்ளப்படும் என்று பள்ளிக் கல்வித் துறை அதிகாரிகள் தெரிவித்தனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚲 திருச்சியில் 23 ஆயிரம் மாணவர்களுக்கு விலையில்லா சைக்கிள்கள்\n\n📰 முழு விவரம்:\nதிருச்சி மாவட்டத்தில் 108 அரசுப் பள்ளிகள், 74 அரசு உதவி பெறும் பள்ளிகளில் பிளஸ் 1 படிக்கும் 23 ஆயிரம் மாணவர்களுக்கு அரசின் விலையில்லா சைக்கிள்கள் வழங்கப்பட உள்ளன.\nஇத்திட்டத்தை முதல்வர் டிசம்பர் 23ஆம் தேதி தொடங்கி வைக்கிறார். திருச்சி மாவட்டத்தில் நடைபெறும் நிகழ்ச்சியில் இந்துசமய அறநிலையத் துறை அமைச்சர் பங்கேற்று, முதல்கட்டமாக 500 மாணவர்களுக்கு சைக்கிள்களை வழங்குவார்.\nஇதைத் தொடர்ந்து அனைத்துப் பள்ளிகளிலும் மாணவர்களுக்கு சைக்கிள்கள் வழங்கப்படும். சைக்கிளில் பழுது ஏற்பட்டால் சரி செய்யும் நடவடிக்கையும் மேற்கொள்ளப்படும் என்று பள்ளிக் கல்வித் துறை அதிகாரிகள் தெரிவித்தனர்.\n\nFree cycles for 23000 Plus One students Trichy | Trichy news\n📍 திருச்சி மாவட்டம் | 07 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Students",
-   "prompts": "A row of brand-new black-and-silver bicycles stands parked on the wide front courtyard of a Tamil Nadu government higher secondary school in Trichy, with a two-storey school block painted in cream and green behind them. A few Plus One students in white shirts and navy-blue skirts or trousers, seen from behind and far away, stand near the bicycles, waiting for the distribution. Bright morning sun falls across the courtyard, casting crisp shadows, and the sky is a clear deep blue with a few soft clouds. The tree leaves are a rich green and the school walls are warm and vivid, giving a lively, hopeful mood. Shot on a professional DSLR with a 35 mm lens at eye level, the bicycles are large and centred in the frame with a clean, simple foreground of paved ground. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail of a new bicycle's handlebar and front wheel, neatly parked in a line, with a school student's hand resting lightly on the grip, seen from behind. Behind it, a bright cream school wall and green painted pillars of a Trichy government school gate. Warm, clear morning light with strong highlights on the chrome and the glossy black frame, deep shadows beneath, and a rich blue sky visible at the top of the frame. The colours are vivid but natural, with green plants and the cream-and-green walls adding life. Taken on a professional DSLR, 35 mm lens, slightly high angle, the handlebar large and in the centre with a clean foreground of swept courtyard ground. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of a government school premises in Trichy in the late morning, showing the school block with its two storeys, a row of tall green trees, and a tidy open courtyard. Several bicycles are lined up in front of the block and a small group of officials in white shirts and dark trousers stand near a folding table, seen from behind and at a distance. A few Plus One students in school uniform wait nearby. Bright sunlight with crisp shadows, a clear deep-blue sky with a few clouds, and rich colours of green trees and cream painted walls. Shot on a professional DSLR, 35 mm lens, eye level from a different side of the courtyard than the cover, the school block centred and large in the frame. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/06/திருச்சியில்-23-ஆயிரம்-மாணவா்களுக்கு-விலையில்லா-சைக்கிள்கள்-வழங்க-ஏற்பாடு",
-   "published": "2026-12-06T21:39:13.670Z",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: slides_spec.loc 'திருச்சி மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
+   "reel_script": "முதுகுளத்தூர் அருகே பிரசவத்தில் தாயும் சிசுவும் உயிரிழந்தனர். ராமநாதபுரம் மாவட்டம் திருவரங்கம் கிராமத்தைச் சேர்ந்த பவித்ரா, 27 வயது. அவரது கணவர் சுரேஷ் குமார் வெளிநாட்டில் வேலை பார்க்கிறார். பவித்ராவுக்கு நான்கு வயதில் ஒரு ஆண் குழந்தை உள்ளது. அறந்தாங்கியில் ஒரு துக்க நிகழ்வுக்கு உறவினர்கள் வெளியூர் சென்றிருந்தனர். அவர்கள் திரும்பி வந்தபோது, பாத்ரூமில் பவித்ரா ரத்தம் அதிகம் வெளியேறிய நிலையில் கிடந்தார். அங்கு பெண் குழந்தையும் பிறந்திருந்தது. இருவரும் மயக்க நிலையில் இருப்பதாக நினைத்து, 108 வாகனம் மூலம் பரமக்குடி அரசு மருத்துவமனைக்கு அழைத்துச் சென்றனர். மருத்துவர்கள் பரிசோதனை செய்தபோது, தாயும் குழந்தையும் ஏற்கனவே உயிரிழந்துவிட்டதாகத் தெரிவித்தனர். பவித்ராவின் வயிறு கிழிக்கப்பட்டு குழந்தை வெளியே எடுக்கப்பட்டதாக உறவினர்கள் கூறினர். குழந்தையின் வயிறு மற்றும் கால் பகுதிகளில் வெட்டுக்காயங்கள் இருந்ததாகவும் அவர்கள் தெரிவித்தனர். பரமக்குடி அரசு மாவட்ட தலைமை மருத்துவமனையில் பிரேத பரிசோதனை நடைபெற்றது. பவித்ரா கொலை செய்யப்பட்டதாகவும், அதை காவல் துறையும் மருத்துவர்களும் மூடி மறைப்பதாகவும் உறவினர்கள் குற்றம் சாட்டினர். உண்மையான குற்றவாளிகளைக் கண்டுபிடிக்கக் கோரி, அவர்கள் உடல்களை வாங்க மறுத்து மருத்துவமனை வளாகத்தில் ஆர்ப்பாட்டம் நடத்தினர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 முதுகுளத்தூர் அருகே பிரசவத்தில் தாய், சிசு உயிரிழப்பு\n\n📰 முழு விவரம்:\nராமநாதபுரம் மாவட்டம் முதுகுளத்தூர் அருகே திருவரங்கம் கிராமத்தைச் சேர்ந்த பவித்ரா (27 வயது) பாத்ரூமில் பிரசவித்தார். அதிக ரத்தம் வெளியேறிய நிலையில் கிடந்த அவரையும் பெண் குழந்தையையும் 108 வாகனம் மூலம் பரமக்குடி அரசு மருத்துவமனைக்கு அழைத்துச் சென்றனர். மருத்துவர்கள் இருவரும் ஏற்கனவே உயிரிழந்ததாகத் தெரிவித்தனர்.\nஉறவினர்கள், பவித்ராவின் வயிறு கிழிக்கப்பட்டு குழந்தை வெளியே எடுக்கப்பட்டதாகவும், குழந்தையின் வயிறு, கால் பகுதிகளில் வெட்டுக்காயங்கள் இருந்ததாகவும் கூறினர். பரமக்குடி அரசு மாவட்ட தலைமை மருத்துவமனையில் பிரேத பரிசோதனை நடைபெற்றது.\nகொலை செய்யப்பட்டதாகவும், அதை காவல் துறையும் மருத்துவர்களும் மூடி மறைப்பதாகவும் உறவினர்கள் குற்றம் சாட்டினர். உண்மையான குற்றவாளிகளைக் கண்டுபிடிக்கக் கோரி, உடல்களை வாங்க மறுத்து மருத்துவமனை வளாகத்தில் ஆர்ப்பாட்டம் நடத்தினர்.\n📍 இடம்: திருவரங்கம் கிராமம், முதுகுளத்தூர் அருகே, ராமநாதபுரம் மாவட்டம்\n\nMother and newborn die after delivery near Mudukulathur, relatives allege murder | Ramanathapuram news\n📍 முதுகுளத்தூர், ராமநாதபுரம் மாவட்டம் | 06 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Mudukulathur #Ramanathapuram #TrichyNews",
+   "prompts": "A group of grieving relatives sits on the concrete ground in front of the Paramakudi Government District Hospital, protesting against the alleged murder of a mother and newborn. The hospital is a large, multi-story government building with a prominent entrance gate and a board displaying the hospital name in English capitals. The relatives, a mix of men and women in simple cotton clothes, are seated in a semi-circle, facing the hospital entrance, their backs to the camera. They appear somber and distressed, some with hands on their heads. In the background, several Tamil Nadu police officers in khaki uniforms stand in a line, maintaining order and observing the crowd. The scene is set in the hospital's front courtyard, which is paved with grey tiles. The atmosphere is tense and solemn. The light is bright midday sun, casting sharp shadows, but the mood is heavy and respectful. The camera is at eye level, capturing the full width of the protest group and the imposing hospital facade behind them, emphasizing the scale of the tragedy and the public outcry. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up view of the main entrance gate of the Paramakudi Government District Hospital, showing the official name board in English capitals. The gate is made of metal bars, slightly rusted, with a small security booth visible to the side. The focus is on the institutional nature of the location where the post-mortem took place and the protest is happening. The background shows the upper floors of the hospital building, with windows and air-conditioning units. The light is bright and direct, highlighting the texture of the metal gate and the painted walls of the building. The mood is stark and official, contrasting with the human tragedy associated with this place. The camera is slightly low, looking up at the gate and the building, giving a sense of authority and permanence to the institution involved in the case. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of the hospital courtyard from a slightly elevated angle, showing the relatives sitting on the ground in the foreground and the police line in the mid-ground. The hospital building dominates the background, its white and grey facade stretching across the frame. The relatives are seen from behind, their colorful but muted clothes (sarees and shirts) standing out against the grey concrete. The police officers in khaki are standing at attention, creating a barrier between the protesters and the hospital entrance. The scene is bathed in bright daylight, with clear skies and a few clouds. The composition emphasizes the separation between the grieving family and the authorities, highlighting the conflict and the demand for justice. The image is sharp and detailed, capturing the tension of the moment without showing any faces clearly, maintaining respect for the victims and the privacy of the individuals involved. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://tamil.abplive.com/news/tamil-nadu/ramanathapuram-pregnant-woman-newborn-death-relatives-protest-paramakudi-hospital-tnn-281350/amp",
+   "published": "2026-12-06T22:43:49+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 0 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796598108/trichy360/ibt8p2dn43rcuqjmnmsr.jpg",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796598116/trichy360/ouhxg04tnrz2rocwcehx.jpg",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796598126/trichy360/ihunpulls1kri5byy8w4.jpg"
-   ]
-  },
-  {
-   "tamil_headline": "மணப்பாறையில் வேலூருக்கு நேரடி பஸ் இல்லை",
-   "english_headline": "No direct bus service from Manapparai to Vellore",
-   "category": "Roads & Transport",
-   "location": "Manapparai town, Trichy district",
-   "importance": "Medium",
-   "scope": "local",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "போக்குவரத்து",
-    "loc": "மணப்பாறை",
-    "hl1": "மணப்பாறையில் வேலூருக்கு நேரடி பஸ் இல்லை",
-    "hl2": "பயணிகள் பல பஸ் மாற வேண்டும்",
-    "slides": [
-     {
-      "title": "பஸ் இல்லாமை",
-      "lines": [
-       "மணப்பாறையில் இருந்து வேலூருக்கு நேரடி பஸ் இல்லை",
-       "குளித்தலை, முசிறி, துறையூர் வழியாக செல்ல வேண்டும்",
-       "தம்மம்பட்டி, ஆத்தூர், கள்ளக்குறிச்சி வழியாக செல்கிறது"
-      ]
-     },
-     {
-      "title": "பயணி சிரமம்",
-      "lines": [
-       "திருவண்ணாமலை, திருப்பதி செல்லும் பயணிகள் பல பஸ் மாற வேண்டும்",
-       "இதனால் பயணிகளுக்கு கால விரயம் ஏற்படுகிறது",
-       "பண விரயமும் அதிகரிக்கிறது"
-      ]
-     },
-     {
-      "title": "கோரிக்கை",
-      "lines": [
-       "பயணிகள் நலனுக்கு நேரடி பஸ் இயக்க வேண்டும்",
-       "போக்குவரத்துத் துறை அதிகாரிகள் நடவடிக்கை எடுக்க வேண்டும்"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "மணப்பாறையில் இருந்து வேலூருக்கு நேரடி பஸ் இல்லை. இதனால் பயணிகள் பல பஸ்கள் மாறிச் செல்ல வேண்டியுள்ளது. குளித்தலை, முசிறி, துறையூர், தம்மம்பட்டி, ஆத்தூர், கள்ளக்குறிச்சி வழியாகவே செல்ல வேண்டும். திருவண்ணாமலை மற்றும் திருப்பதி செல்லும் பயணிகள் பெரும் சிரமம் அனுபவிக்கின்றனர். இதனால் பயணிகளுக்கு கால விரயமும் பண விரயமும் ஏற்படுகிறது. பயணிகளின் நலன் கருதி மணப்பாறையில் இருந்து வேலூருக்கு நேரடி பஸ் இயக்க வேண்டும். சம்பந்தப்பட்ட போக்குவரத்துத் துறை அதிகாரிகள் நடவடிக்கை எடுக்க வேண்டும். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚌 மணப்பாறையில் இருந்து வேலூருக்கு நேரடி பஸ் இல்லை - பயணிகள் பல பஸ் மாற வேண்டும்\n\n📰 முழு விவரம்:\nமணப்பாறையில் இருந்து குளித்தலை, முசிறி, துறையூர், தம்மம்பட்டி, ஆத்தூர், கள்ளக்குறிச்சி வழியாக வேலூருக்கு நேரடி பஸ் வசதி இல்லை. இதனால் திருவண்ணாமலை மற்றும் திருப்பதி உள்ளிட்ட பகுதிகளுக்குச் செல்லும் பயணிகள் பல பஸ்கள் மாறிச் செல்ல வேண்டியுள்ளது. இதனால் பயணிகளுக்கு கால விரயமும் பண விரயமும் ஏற்படுகிறது. பயணிகளின் நலன் கருதி மணப்பாறையில் இருந்து வேலூருக்கு நேரடி பஸ் இயக்க வேண்டும். சம்பந்தப்பட்ட போக்குவரத்துத் துறை அதிகாரிகள் நடவடிக்கை எடுக்க வேண்டும்.\n\n📍 இடம்: மணப்பாறை\nℹ️ கோரிக்கை: நேரடி பஸ் இயக்கம்\n\nதேவைப்படுவோருக்கு Share செய்யுங்கள்\n\nManapparai to Vellore no direct bus | Trichy news\n📍 Manapparai, Trichy | 07 Dec 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n#Trichy360 #Trichy #Manapparai #TrichyNews #திருச்சி",
-   "prompts": "Passengers with bags wait at the Manapparai bus stand platform beside a TNSTC mofussil bus, a bright red-and-white bus with its door open. Behind them stands a low bus shelter with a tiled roof and a row of green-painted pillars, and beyond it the road leads toward the town. Several commuters stand in a loose group, a woman in a bright magenta saree holding a cloth bundle, a man in a white shirt and dark trousers carrying a shoulder bag, and a schoolgirl in a Tamil Nadu school uniform with a green dupatta, seen from behind and at a distance. The morning sun is warm and golden, the sky is a clear deep blue with a few soft clouds, and the colours are rich and vivid: the red bus, the green pillars and the saree stand out sharply. The camera is a professional DSLR with a 35 mm lens at eye level, the bus and the waiting crowd large and placed centrally, with a clean simple foreground of paved concrete. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide view of the Manapparai bus stand from the road side, showing the bus bay with two TNSTC buses parked side by side, one red-and-white and one blue-and-white, their windows reflecting the bright morning light. Commuters with luggage cross the open paved area toward the bus shelter, a man in a checked lungi carrying a bag on his shoulder and two women in colourful sarees walking together, all seen from behind. Painted yellow and cream shop buildings line the edge of the stand, with a row of tall palm trees and green bushes behind them. Strong sunlight casts crisp shadows across the concrete, the sky is a vivid clear blue, and the scene feels calm and ordinary. The camera is a professional DSLR with a 35 mm lens placed slightly high on the far side of the bus bay, with the buses large and centred in the frame and a clean foreground of painted kerb stones. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://pukaarpetti.dailythanthi.com/transportation/news-69072",
-   "published": "2026-12-06T17:09:54+05:30",
-   "verification": "DRAFT (groq/qwen/qwen3.8-27b) - fact-check: no problems found",
-   "note": "free-model draft groq/qwen/qwen3.8-27b, 1 attempt(s), 0 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796598146/trichy360/x33ns6lsvf3wseypajsm.jpg",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796598154/trichy360/bskkbekeuoarulbvjyui.jpg"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261207/6f7e6f0ccfab6342.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261207/f76e85468805f757.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261207/ecb5babe7f66d18e.jpg"
    ]
   }
  ]

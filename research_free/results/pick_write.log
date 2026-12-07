@@ -1,5 +1,5 @@
-writing [N]: சிறுகனூா் பகுதிகளில் இன்று மின் தடை
-writing [N]: திருச்சியில் 23 ஆயிரம் மாணவா்களுக்கு விலையில்லா சைக்கிள்கள் 
+writing [N]: பாத்ரூமில் பிரசவம் !! தாய், சிசு உயிரிழப்பு !! உடலில் வெட்டு
+writing [N]: துறையூா் பகுதிகளில் இன்று மின் தடை
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
@@ -35,194 +35,76 @@ fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
     "message": "You exceeded your current quota, plea
 dead for this round: gemini/gemini-3-flash-preview
 fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
-dead for this round: groq/openai/gpt-oss-120b
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_gener
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
+free models unavailable: no free model answered: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` i
 fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
 dead for this round: groq/openai/gpt-oss-120b
-writing [N]: நேரடி பஸ் இயக்கப்படுமா?
 fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
 free models unavailable: no free model answered: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` i
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
-free models unavailable: no free model answered: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` i
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
+  known issue meta_article: cards talks about the article instead of the news ('கட்டுரை') - rewrite so it does not happen again
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
+  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
+  hl1 is 43 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
+  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok groq/qwen/qwen3.8-27b (3s)
+proofread by groq/qwen/qwen3.8-27b: 1 problems
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok groq/qwen/qwen3.8-27b (4s)
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
-ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 3 problems
-  sentence 1 (one-line story) has 14 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  stray Tamil sign 'ா' after 'ூ' in «ிறுகனூா் ப»
-  stray Tamil sign '்' after 'ா' in «றுகனூா் பக»
-ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
-  hl1 is 45 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  slides_spec.loc 'திருச்சி மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
-free fact-check unavailable, using Claude: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model 
 ok anthropic/claude-haiku-5-5
 claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
-  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  slides_spec.loc 'திருச்சி மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 5 problems
-  The reel_script adds an invented advice line: 'மின் தடைக்கு முன்பே மொபைல் சார்ஜ் செய்துகொள்ளுங்கள்' (charge your mobile before the outage) is not in the article.
-  The slides_spec and caption give the date as 'டிசம்பர் 7' (07 December / December 7), which is not stated in the article; the article only says Monday (திங்கள்கிழமை).
-  The caption adds an invented advice line about preparing drinking water (குடிநீரை முன்கூட்டியே தயார் செய்துகொள்ளுங்கள்), which is not in the article.
-  The reel_script's 'மின் விநியோகம் நிறுத்தப்படும்' and the headline's 'இன்று' (today) timing are consistent with the article's Monday framing, but the article itself does not say 'today' explicitly; this is a minor unsupported time reference.
-  The reel_script states the outage is 'இன்று மின்சாரம் இருக்காது' while the article only says it will not be available on Monday; the word 'இன்று' is an added assumption tied to the posting date rather than the article.
-claude rewrite 2 anthropic/claude-haiku-5-5: 5 problems
-  fact-check: The reel_script adds an invented advice line: 'மின் தடைக்கு முன்பே மொபைல் சார்ஜ் செய்துகொள்ளுங்கள்' (charge your mobile before the outage) is not in the article.
-  fact-check: The slides_spec and caption give the date as 'டிசம்பர் 7' (07 December / December 7), which is not stated in the article; the article only says Monday (திங்கள்கிழமை).
-  fact-check: The caption adds an invented advice line about preparing drinking water (குடிநீரை முன்கூட்டியே தயார் செய்துகொள்ளுங்கள்), which is not in the article.
-  fact-check: The reel_script's 'மின் விநியோகம் நிறுத்தப்படும்' and the headline's 'இன்று' (today) timing are consistent with the article's Monday framing, but the article itself does not say 'today' explicitly; this is a minor unsupported time reference.
-  fact-check: The reel_script states the outage is 'இன்று மின்சாரம் இருக்காது' while the article only says it will not be available on Monday; the word 'இன்று' is an added assumption tied to the posting date rather than the article.
-ok groq/qwen/qwen3.8-27b (0s)
-factcheck by groq/qwen/qwen3.8-27b: 0 problems
-attempt 1 groq/qwen/qwen3.8-27b: 0 problems
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
-ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 59 problems
   sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  stray Tamil sign 'ா' after 'ூ' in «ிறுகனூா் ப»
-  stray Tamil sign '்' after 'ா' in «றுகனூா் பக»
-  stray Tamil sign 'ா' after 'ூ' in «ிறுகனூா் ப»
-  stray Tamil sign '்' after 'ா' in «றுகனூா் பக»
-  stray Tamil sign 'ா' after 'ூ' in «ிறுகனூா் த»
-  stray Tamil sign '்' after 'ா' in «றுகனூா் து»
-  stray Tamil sign 'ா' after 'ூ' in «ிறுகனூா், »
-  stray Tamil sign '்' after 'ா' in «றுகனூா், ஆ»
-  stray Tamil sign 'ா' after 'ூ' in «்பட்டூா், »
-  stray Tamil sign '்' after 'ா' in «பட்டூா், எ»
-  stray Tamil sign 'ா' after 'ஆ' in « எம் ஆா். »
-  stray Tamil sign '்' after 'ா' in «எம் ஆா். ப»
-  stray Tamil sign 'ா' after 'ஆ' in «, சி ஆா்.ப»
-  stray Tamil sign '்' after 'ா' in « சி ஆா்.பா»
-  stray Tamil sign 'ா' after 'ூ' in «வாழையூா், »
-  stray Tamil sign '்' after 'ா' in «ாழையூா், ச»
-  stray Tamil sign 'ா' after 'ூ' in «டுங்கூா், »
-  stray Tamil sign '்' after 'ா' in «ுங்கூா், ந»
-  stray Tamil sign 'ா' after 'ூ' in «்டத்தூா், »
-  stray Tamil sign '்' after 'ா' in «டத்தூா், ஜ»
-  stray Tamil sign 'ா' after 'ா' in « கே பாா்க்»
-  stray Tamil sign '்' after 'ா' in «கே பாா்க்,»
-  stray Tamil sign 'ா' after 'ூ' in «குமுளூா் ம»
-  stray Tamil sign '்' after 'ா' in «ுமுளூா் மற»
-  stray Tamil sign '்' after 'ா' in «றியாளா் ஆா»
-  stray Tamil sign 'ா' after 'ஆ' in «ாளா் ஆா். »
-  stray Tamil sign '்' after 'ா' in «ளா் ஆா். ச»
-  stray Tamil sign 'ா' after 'ா' in «வித்தாா். »
-  stray Tamil sign '்' after 'ா' in «ித்தாா். ம»
-  stray Tamil sign 'ா' after 'ூ' in «ிறுகனூா் ப»
-  stray Tamil sign '்' after 'ா' in «றுகனூா் பக»
-  stray Tamil sign 'ா' after 'ூ' in «ிறுகனூா் த»
-  stray Tamil sign '்' after 'ா' in «றுகனூா் து»
-  stray Tamil sign 'ா' after 'ூ' in «ிறுகனூா், »
-  stray Tamil sign '்' after 'ா' in «றுகனூா், ஆ»
-  stray Tamil sign 'ா' after 'ூ' in «்பட்டூா், »
-  stray Tamil sign '்' after 'ா' in «பட்டூா், எ»
-  stray Tamil sign 'ா' after 'ஆ' in « எம்.ஆா். »
-  stray Tamil sign '்' after 'ா' in «எம்.ஆா். ப»
-  stray Tamil sign 'ா' after 'ஆ' in «, சி.ஆா்.ப»
-  stray Tamil sign '்' after 'ா' in « சி.ஆா்.பா»
-  stray Tamil sign 'ா' after 'ூ' in «வாழையூா், »
-  stray Tamil sign '்' after 'ா' in «ாழையூா், ச»
-  stray Tamil sign 'ா' after 'ூ' in «டுங்கூா், »
-  stray Tamil sign '்' after 'ா' in «ுங்கூா், ந»
-  stray Tamil sign 'ா' after 'ூ' in «்டத்தூா், »
-  stray Tamil sign '்' after 'ா' in «டத்தூா், ஜ»
-  stray Tamil sign 'ா' after 'ா' in «கே. பாா்க்»
-  stray Tamil sign '்' after 'ா' in «ே. பாா்க்,»
-  stray Tamil sign 'ா' after 'ூ' in «குமுளூா் ம»
-  stray Tamil sign '்' after 'ா' in «ுமுளூா் மற»
-  stray Tamil sign '்' after 'ா' in «றியாளா் ஆா»
-  stray Tamil sign 'ா' after 'ஆ' in «ாளா் ஆா். »
-  stray Tamil sign '்' after 'ா' in «ளா் ஆா். ச»
-  stray Tamil sign 'ா' after 'ா' in «வித்தாா்.
-»
-  stray Tamil sign '்' after 'ா' in «ித்தாா்.
+  hl1 (the first headline on screen) must name the place 'முதுகுளத்தூர் அருகே', e.g. 'முதுகுளத்தூர் அருகே: ...' or 'முதுகுளத்தூர் அருகே-இல் ...' - viewers share news of their own area
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
+  hl1 is 43 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+hl1 shortened at a natural break: 'முதுகுளத்தூர் அருகே: பிரசவத்தில் உயிரிழப்பு' -> 'முதுகுளத்தூர் பிரசவத்தில் உயிரிழப்பு'
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
+ok anthropic/claude-haiku-5-5
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
+proofread skipped: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7a2whq2ef48ntxcv5v5635b` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1634. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}}
 
-»
-  stray Tamil sign 'ா' after 'ூ' in «ிறுகனூா், »
-  stray Tamil sign '்' after 'ா' in «றுகனூா், த»
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
-  hl1 is 45 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  slides_spec.loc 'திருச்சி மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)
-hl1 shortened at a natural break: 'திருச்சியில் 23 ஆயிரம் மாணவர்களுக்கு சைக்கிள்' -> 'திருச்சியில் 23 ஆயிரம் மாணவர்களுக்கு'
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
+ok groq/qwen/qwen3.8-27b (1s)
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
-switching away from groq/qwen/qwen3.8-27b for 10 min
-proofread skipped: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m7a2whq2ef48ntxcv5v5635b` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6273, Requested 2354. Please try again in 4.7025s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}}
-
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
-switching away from groq/qwen/qwen3.8-27b for 10 min
-proofread skipped: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m7a2whq2ef48ntxcv5v5635b` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6222, Requested 2084. Please try again in 2.295s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}}
-
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok groq/qwen/qwen3.8-27b (4s)
-proofread rejected (1 problems)
-  hl1 is 45 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok anthropic/claude-haiku-5-5
-ok anthropic/claude-haiku-5-5
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-real photo skipped (photo uploaded 2024-10-23 (older than the news)): https://media.dinamani.com/dinamani/2024-10-23/e0o64380/img_20241023_wa0016_2310chn_30_4.j
-imagegen: cloudflare black-forest-labs/flux-1-schnell 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like 
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-Cloudflare R2 refused (R2 daily safety limit reached for trichy360 (299 MB, 59 files today) - R2 is skipped until tomorrow (free tier protected)) - trying Cloudinary
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-Cloudflare R2 refused (R2 daily safety limit reached for trichy360 (299 MB, 59 files today) - R2 is skipped until tomorrow (free tier protected)) - trying Cloudinary
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-Cloudflare R2 refused (R2 daily safety limit reached for trichy360 (299 MB, 59 files today) - R2 is skipped until tomorrow (free tier protected)) - trying Cloudinary
-images made: 3 for 'Free cycles for 23,000 Plus One students'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261207-0432","first":"RN-358"}
-posting job started at once
 real photo: vision check unavailable: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:ge
 real photo: vision check out of free quota
 image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-Cloudflare R2 refused (R2 daily safety limit reached for trichy360 (299 MB, 59 files today) - R2 is skipped until tomorrow (free tier protected)) - trying Cloudinary
 image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-Cloudflare R2 refused (R2 daily safety limit reached for trichy360 (299 MB, 59 files today) - R2 is skipped until tomorrow (free tier protected)) - trying Cloudinary
-images made: 2 for 'No direct bus service from Manapparai to'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261207-0432","first":"RN-359"}
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+images made: 3 for 'Mother and newborn die after delivery in'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261207-0631","first":"RN-360"}
+posting job started at once
 earlier stories still waiting for images: []
 instagram check: 50 recent posts read from the page
 pick round: only the picked links are written (research_free/pick.py)
-manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/06/சிறுகனூா்-பகுதிகளில்-இன்று-மின்-தடை
-manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/06/திருச்சியில்-23-ஆயிரம்-மாணவா்களுக்கு-விலையில்லா-சைக்கிள்கள்-வழங்க-ஏற்பாடு
-manual link added: https://pukaarpetti.dailythanthi.com/transportation/news-69072
-candidate filter: collected=3
-to write: 3 Trichy district candidates (max 3 stories)
-round: top 3 of 3 candidates
-candidates waiting: 3 Trichy; time left 79 min
-try (N) manual=True: https://pukaarpetti.dailythanthi.com/transportation/news-690
+manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/06/%E0%AE%A4%E0%AF%81%E0%AE%B1%E0%AF%88%E0%AE%AF%E0%AF%82%E0%AE%BE%E0%AF%8D-%E0%AE%AA%E0%AE%95%E0%AF%81%E0%AE%A4%E0%AE%BF%E0%AE%95%E0%AE%B3%E0%AE%BF%E0%AE%B2%E0%AF%8D-%E0%AE%87%E0%AE%A9%E0%AF%8D%E0%AE%B1%E0%AF%81-%E0%AE%AE%E0%AE%BF%E0%AE%A9%E0%AF%8D-%E0%AE%A4%E0%AE%9F%E0%AF%88-4
+manual link added: https://tamil.abplive.com/news/tamil-nadu/ramanathapuram-pregnant-woman-newborn-death-relatives-protest-paramakudi-hospital-tnn-281350/amp
+candidate filter: collected=2
+to write: 2 Trichy district candidates (max 2 stories)
+round: top 2 of 2 candidates
+candidates waiting: 2 Trichy; time left 79 min
+try (N) manual=True: https://tamil.abplive.com/news/tamil-nadu/ramanathapuram-pre
 try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
-try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
-NOT filed (N) சிறுகனூா் பகுதிகளில் இன்று மின் தடை: duplicate after write
-auto images: 1 of 1 stories ({'pollinations': 3})
+NOT filed (N) துறையூா் பகுதிகளில் இன்று மின் தடை: duplicate after write
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})
 posting job started at once
-auto images: 1 of 1 stories ({'pollinations': 5})
-candidate loop ended: left 0, tried={'N': 3}, done={'N': 2}, time left 78 min
-filed: 2 Trichy district stories (target 3), reels only
+candidate loop ended: left 0, tried={'N': 2}, done={'N': 1}, time left 78 min
+filed: 1 Trichy district stories (target 2), reels only
 queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":3,"updated":0} 
-stories: 2
+All News sheet: {"ok":true,"added":2,"updated":0} 
+stories: 1
