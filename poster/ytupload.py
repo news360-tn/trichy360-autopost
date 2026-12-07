@@ -32,6 +32,7 @@ UPLOAD_URL = "https://www.googleapis.com/upload/youtube/v3/videos"
 LIMIT_WAIT_H = 6      # owner 29 Nov (safe first): the wait after an upload-limit refusal when none of our uploads is in the last 24 hours (was 2 for every refusal - each refused try uses the API allowance); otherwise limit_until() below
 RETRY_WAIT_MIN = 10      # owner 25 Nov: a failed upload waits 10 minutes before the next try
 LAST_WAIT_MIN = 60       # owner 27 Nov: after 5 failed retries, one last try 1 hour later
+POWER_GAP_MIN = 15      # owner 7 Dec: power cut news must go to YouTube - it waits at most 15 min after the last upload
 FAIL_TRIES = 7           # owner 27 Nov: first try + 5 retries + 1 last retry; then this reel is given up (the next reel goes on)
 
 
@@ -65,7 +66,7 @@ def _save(page, d):
     (STATE / f"{page}.json").write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
-def due(page, s, now, daily=False):
+def due(page, s, now, daily=False, gap=None):
     """'' when this channel may upload now, else why not. owner 25 Nov: the daily rasipalan / gold rate (daily=True) never count
     for the day's news limit and still go when it is reached - but not after YouTube itself refused (quota / upload limit)"""
     ist = now.astimezone(IST)
@@ -97,8 +98,9 @@ def due(page, s, now, daily=False):
     if err and (now - datetime.fromisoformat(err)).total_seconds() < wait * 60:
         return f"an upload error less than {wait} min ago - tried again after {wait} minutes"
     last = max((u.get("at", "") for u in ups), default="")
-    if last and (now - datetime.fromisoformat(last)).total_seconds() < s["gap_min"] * 60:
-        return f"less than {s['gap_min']} min since the last upload"
+    g = s["gap_min"] if gap is None else gap
+    if last and (now - datetime.fromisoformat(last)).total_seconds() < g * 60:
+        return f"less than {g} min since the last upload"
     return ""
 
 
@@ -281,6 +283,21 @@ def upload(token, path, title, description, tags, privacy):
 LATE_SKIP = re.compile(r"மின்\s*தடை|மின்தடை|மின்\s*நிறுத்த|டாப்\s*5|power\s*(cut|shut)", re.I)      # a day later these are over
 
 
+def choose(news, late, daily, s, daily_only=False, power_only=False):
+    """owner 7 Dec: the reel to upload now - the day's most important news (power cut first), at most per_day (5) a day; power cut
+    news always goes, even after the 5 (power_only / daily_only); rasipalan / gold rate only when "daily_videos" is on"""
+    import youtube
+    import expired
+    if not s.get("daily_videos", True):
+        daily = []
+    power = [x for x in news if expired.power_cut(x.get("caption"))] if s.get("power_cut_always") else []
+    if power_only:
+        return youtube.pick(power, 1)
+    if daily_only:
+        return daily[:1] or youtube.pick(power, 1)
+    return daily[:1] or youtube.pick(news, 1) or youtube.pick(late, 1)
+
+
 def catchup(post, now=None):
     """one upload per page per run, for every page with its YouTube keys"""
     import localmedia
@@ -298,6 +315,9 @@ def catchup(post, now=None):
             daily_only = False
             if "the day's limit" in why:      # owner 25 Nov: the news limit is reached - the rasipalan / gold rate may still go
                 why, daily_only = due(page, s, now, daily=True), True
+            power_only = False
+            if why and s.get("power_cut_always") and due(page, s, now, daily=True, gap=POWER_GAP_MIN) == "":
+                waited, why, power_only = why, "", True      # owner 7 Dec: only a power cut reel may go now (after the 5 / before the gap)
             if why:
                 log(f"{page}: waits ({why})")
                 continue
@@ -330,9 +350,9 @@ def catchup(post, now=None):
                 expired.mark("youtube", page, x.get("id"), "Instagram post older than 24 h - not uploaded")
             news = [x for x in news if _fresh(x)]
             late = [x for x in late if _fresh(x)]
-            best = daily[:1] or ([] if daily_only else (youtube.pick(news, 1) or youtube.pick(late, 1)))
+            best = choose(news, late, daily, s, daily_only, power_only)
             if not best:
-                log(f"{page}: no new news reel to upload")
+                log(f"{page}: " + (f"waits ({waited})" if power_only else "no new news reel to upload"))
                 continue
             m = best[0]
             path = localmedia.download(m.get("media_url") or "", "youtube.mp4") if m.get("media_url") else None
