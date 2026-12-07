@@ -3,13 +3,13 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.hindutamil.in/news/tamilnadu/minister-ramesh-says-cm-has-expressed-his-stance-against-constituency-delimitation-bill",
+  "manual link added: https://www.vikatan.com/amp/story/spiritual/temples/srirangam-vaikunta-ekadasi-2026-dec-20",
   "candidate filter: collected=1",
   "to write: 1 Trichy district candidates (max 1 stories)",
   "round: top 1 of 1 candidates",
   "candidates waiting: 1 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.hindutamil.in/news/tamilnadu/minister-ramesh-say",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
+  "try (N) manual=True: https://www.vikatan.com/amp/story/spiritual/temples/sriranga",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})",
   "posting job started at once",
   "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 78 min",
   "filed: 1 Trichy district stories (target 1), reels only",
@@ -25,7 +25,7 @@
   "dead for this round: gemini/gemini-3.5-flash",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
@@ -36,67 +36,66 @@
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "dead for this round: groq/openai/gpt-oss-120b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "ok anthropic/claude-haiku-5-5",
+  "ok groq/openai/gpt-oss-120b (3s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
  ],
  "stories": [
   {
-   "tamil_headline": "தொகுதி மறுவரையறைக்கு எதிர்ப்பு: முதல்வர் நிலைப்பாட்டை அமைச்சர் ரமேஷ் தெரிவித்தார்",
-   "english_headline": "Minister Ramesh says CM Vijay has already made his stand against the delimitation bill clear through an Assembly resolution",
-   "category": "Government & Services",
-   "location": "Trichy city, Trichy district",
-   "importance": "Medium",
+   "tamil_headline": "ஸ்ரீரங்கத்தில் வைகுண்ட ஏகாதசி: டிசம்பர் 20 அதிகாலை சொர்க்கவாசல் திறப்பு",
+   "english_headline": "Srirangam Vaikunta Ekadasi: Sorgavasal opens early on 20 December, utsavam begins 9 December",
+   "category": "Temples & Events",
+   "location": "Srirangam, Trichy district",
+   "importance": "High",
    "scope": "",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "அரசியல்",
-    "loc": "திருச்சி, சத்திரம்",
-    "hl1": "திருச்சி: முதல்வர் நிலைப்பாடு தெளிவானது",
-    "hl2": "தொகுதி மறுவரையறைக்கு",
+    "cat": "கோயில் விழா",
+    "loc": "ஸ்ரீரங்கம்",
+    "hl1": "ஸ்ரீரங்கத்தில் சொர்க்கவாசல் திறப்பு",
+    "hl2": "டிசம்பர் 20 அதிகாலை",
     "slides": [
      {
-      "title": "என்ன நிலைப்பாடு?",
+      "title": "எப்போது?",
       "lines": [
-       "தொகுதி மறுவரையறை மசோதாவுக்கு எதிர்ப்பு",
-       "சட்டப்பேரவையில் தீர்மானம் நிறைவேற்றப்பட்டது",
-       "முதல்வர் விஜய் நிலைப்பாட்டைத் தெளிவாகத் தெரிவித்துள்ளார்"
+       "உற்சவம் <b>டிசம்பர் 9</b> திருநெடுந்தாண்டகத்துடன் தொடக்கம்",
+       "<b>டிசம்பர் 20</b> அதிகாலை சொர்க்கவாசல் திறப்பு",
+       "<b>டிசம்பர் 30</b> நம்மாழ்வார் மோட்சம்"
       ]
      },
      {
-      "title": "அமைச்சர் என்ன",
+      "title": "முக்கிய நாள்கள்",
       "lines": [
-       "அமைச்சர் ரமேஷ் செய்தியாளர்களிடம் பேசினார்",
-       "எதிர்க்கட்சியினர் சட்டப்பேரவையில் தூங்குவதாக விமர்சித்தார்",
-       "அவர்களுக்கு இது குறித்து எப்படித் தெரியும் என்று கேட்டார்"
+       "<b>டிசம்பர் 19</b> காலை மோகினி அலங்காரம்",
+       "<b>டிசம்பர் 27</b> வேடுபறி",
+       "<b>டிசம்பர் 10 முதல் 29</b> வரை மூலவர் முத்தங்கி சேவை"
       ]
      },
      {
-      "title": "கோயில் அன்னதானம்",
+      "title": "சிறப்பு",
       "lines": [
-       "சத்திரம் காமாட்சி அம்மன் கோயிலில் அன்னதானக் கூடம் திறப்பு",
-       "இந்து சமய அறநிலையத் துறை சார்பில் கட்டப்பட்டது",
-       "தமிழகக் கோயில்களில் அன்னதானத் திட்டம் விரிவாக்கம்"
+       "ஸ்ரீரங்கம் 108 வைணவத் தலங்களில் முதன்மையானது",
+       "ஆழ்வார்கள் <b>11 பேர்</b> பாடிய ஒரே வைணவத் தலம்",
+       "இந்த நாள்களில் தரிசனம் மிகச் சிறப்பு"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "தொகுதி மறுவரையறை மசோதாவுக்கு முதல்வர் விஜய் ஏற்கெனவே எதிர்ப்பு தெரிவித்துவிட்டார். சட்டப்பேரவையில் தீர்மானம் நிறைவேற்றி தனது நிலைப்பாட்டைத் தெளிவாகத் தெரிவித்துள்ளார் என்று அமைச்சர் ரமேஷ் கூறினார். திருச்சி சத்திரம் பேருந்து நிலையம் அருகே உள்ள காமாட்சி அம்மன் கோயிலில், இந்து சமய அறநிலையத் துறை சார்பில் புதிதாகக் கட்டப்பட்ட அன்னதானக் கூடத்தை அமைச்சர் நேற்று திறந்து வைத்தார். அன்னதானத் திட்டத்தையும் அவர் தொடங்கி வைத்தார். தமிழகத்தில் உள்ள அனைத்துக் கோயில்களிலும் இந்த அன்னதானத் திட்டத்தை விரிவாக்கம் செய்யும் பணிகள் நடைபெறுவதாக அவர் தெரிவித்தார். எதிர்க்கட்சியினர் சட்டப்பேரவைக்கு வந்து ஒரு மணி நேரம் தூங்குவதும், பின்னர் எழுந்து ஓடுவதுமாக இருந்தால், அவர்களுக்கு இது குறித்து எப்படித் தெரியும் என்று அமைச்சர் கேள்வி எழுப்பினார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🏛️ தொகுதி மறுவரையறைக்கு எதிர்ப்பு: முதல்வர் நிலைப்பாட்டை அமைச்சர் ரமேஷ் தெரிவித்தார்\n\n📰 முழு விவரம்:\nதொகுதி மறுவரையறை மசோதாவுக்கு எதிராக சட்டப்பேரவையில் தீர்மானம் நிறைவேற்றி, முதல்வர் விஜய் தனது நிலைப்பாட்டைத் தெரிவித்துவிட்டதாக இந்து சமய அறநிலையத் துறை அமைச்சர் ரமேஷ் கூறினார். திருச்சி சத்திரம் பேருந்து நிலையம் அருகே உள்ள காமாட்சி அம்மன் கோயிலில் புதிதாகக் கட்டப்பட்ட அன்னதானக் கூடத்தை நேற்று திறந்து வைத்த அவர், அன்னதானத் திட்டத்தையும் தொடங்கி வைத்தார். தமிழகக் கோயில்கள் அனைத்திலும் இத்திட்டத்தை விரிவாக்கும் பணிகள் நடைபெறுவதாகத் தெரிவித்தார். எதிர்க்கட்சியினர் சட்டப்பேரவையில் தூங்குவதாக விமர்சித்த அவர், அவர்களுக்கு இது குறித்து எப்படித் தெரியும் என்று கேள்வி எழுப்பினார்.\n📍 இடம்: திருச்சி சத்திரம் பேருந்து நிலையம் அருகே காமாட்சி அம்மன் கோயில்\n🏛️ துறை: இந்து சமய அறநிலையத் துறை\n\nTrichy minister Ramesh on delimitation bill | Trichy news\n📍 திருச்சி, சத்திரம் | 07 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Chathiram #TrichyNews #திருச்சி",
-   "prompts": "A Tamil Nadu state minister in a crisp white dhoti and cream shirt stands at the entrance of a newly built annadanam hall at the Kamatchi Amman temple in Trichy, speaking to a small group of reporters whose microphones are held up to him. The place is a bright, clean temple hall with cream-painted pillars, a freshly painted entrance arch and a tiled floor, set in a busy Trichy city lane near the Chathiram bus stand, with a gopuram and a red-and-yellow TNSTC bus partly visible in the background. The reporters, seen from behind, wear shirts and sarees in blue, green and maroon; a few temple volunteers in white stand nearby. The scene is lit by warm golden-hour morning sun with a clear deep-blue sky and a few clouds. Vivid, natural colours, strong light and shadow and crisp detail. Shot on a professional DSLR, 35 mm, eye level, the minister large and centred in the frame, with a clean simple foreground and no readable text. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up detail of long rows of stainless steel plates and steel vessels laid out neatly on a polished stone floor inside the new annadanam hall at the Kamatchi Amman temple in Trichy, ready for the free meal scheme. Behind the plates, cream-painted pillars and a stack of clean white cloth mats catch soft golden sunlight streaming through an open doorway. A few sets of bare feet of devotees and a volunteer in white are visible at the edge of the frame, seen from above. The colours are rich and natural: bright steel reflections, warm cream walls, green tulasi leaves in a brass pot. Crisp detail and strong light and shadow. Shot on a professional DSLR, 35 mm, slightly high angle, the plates large and central in the frame with a clean simple foreground and no readable text. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.hindutamil.in/news/tamilnadu/minister-ramesh-says-cm-has-expressed-his-stance-against-constituency-delimitation-bill",
-   "published": "2026-12-07T03:04:08Z",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: not grounded: location 'சத்திரம்' is not in the article; reel_script sentence 1 (heard in the first 3 seconds) must name the place 'திருச்சி' and the news itself, e.g. 'திருச்சி-இல் ... 3 பேர் கைது.' - viewers decide in 3 seconds whether the news is about their area",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 2 validator problem(s)",
+   "reel_script": "ஸ்ரீரங்கத்தில் டிசம்பர் 20ஆம் தேதி அதிகாலை சொர்க்கவாசல் திறக்கப்படுகிறது. இந்த ஆண்டு உற்சவம் டிசம்பர் 9ஆம் தேதி திருநெடுந்தாண்டகத்துடன் தொடங்குகிறது. நாள்தோறும் உற்சவர் எழுந்தருளி அருள்பாலிப்பார். டிசம்பர் 19ஆம் தேதி காலை மோகினி அலங்காரம் நடைபெறும். டிசம்பர் 27ஆம் தேதி வேடுபறி நடைபெறும். டிசம்பர் 10ஆம் தேதி முதல் 29ஆம் தேதி வரை மூலவர் முத்தங்கி சேவையில் காட்சி தருவார். நிறைவாக டிசம்பர் 30ஆம் தேதி நம்மாழ்வார் மோட்சம் நடைபெறும். ஸ்ரீரங்கம் 108 வைணவத் தலங்களில் முதன்மையானது. ஆழ்வார்கள் 11 பேரால் பாடப்பெற்ற ஒரே வைணவத் தலம் இது. இந்த நாள்களில் ஸ்ரீரங்கத்துக்குச் சென்று தரிசனம் செய்வது மிகவும் சிறப்பு. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🛕 ஸ்ரீரங்கத்தில் டிசம்பர் 20 அதிகாலை சொர்க்கவாசல் திறப்பு\n\n📰 முழு விவரம்:\nபூலோக வைகுண்டம் எனப் போற்றப்படும் ஸ்ரீரங்கம் 108 வைணவத் தலங்களுள் முதன்மையானது. ஆழ்வார்கள் 11 பேரால் பாடப்பெற்ற ஒரே வைணவத் தலம் இதுவாகும்.\nஇந்த ஆண்டு பரமபத வாசல் திறப்பு உற்சவம் டிசம்பர் 9ஆம் தேதி திருநெடுந்தாண்டகத்துடன் தொடங்குகிறது. நாள்தோறும் உற்சவர் எழுந்தருளி அருள்பாலிப்பார்.\nடிசம்பர் 19ஆம் தேதி காலை மோகினி அலங்காரமும், டிசம்பர் 20ஆம் தேதி அதிகாலை சொர்க்கவாசல் திறப்பு வைபவமும் நடைபெறும். டிசம்பர் 27ஆம் தேதி வேடுபறி நடைபெறும்.\nடிசம்பர் 10 முதல் 29 வரை மூலவர் முத்தங்கி சேவையில் காட்சி தருவார். நிறைவாக டிசம்பர் 30ஆம் தேதி நம்மாழ்வார் மோட்சம் நடைபெறும்.\n📍 இடம்: ஸ்ரீரங்கம், திருச்சி மாவட்டம்\n🕘 நேரம்: டிசம்பர் 20 அதிகாலை\nஇந்த நாள்களில் ஸ்ரீரங்கத்துக்குச் சென்று தரிசனம் செய்வது மிகவும் சிறப்பு. இயலாதவர்கள் மனதில் நினைத்து வழிபட்டாலும் அருள் கிடைக்கும்.\n\nSrirangam Vaikunta Ekadasi Sorgavasal 20 Dec | Trichy news\n📍 ஸ்ரீரங்கம், திருச்சி மாவட்டம் | 7 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Srirangam #TrichyNews #திருச்சி",
+   "prompts": "A priest in white dhoti and orange shawl pulls a ceremonial rope as the massive bronze Sorgavasal gate swings open, revealing the inner sanctum of the temple. The scene is set at the Srirangam Ranganathaswamy Temple, its towering gopuram and stone steps framing the entrance. Behind the priest, a sea of devotees in colourful sarees, shirts and dhotis stand shoulder‑to‑shoulder, seen from behind, waiting to enter. The ornate gate, rope, incense burners and stone pillars dominate the frame. Early morning soft golden light bathes the stone, a clear blue sky above. Vivid saffron, gold and earthy tones give a celebratory mood. Captured with a DSLR, 35 mm lens, eye‑level, the gate is centred, foreground stone steps clean and simple. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose‑up of the Sorgavasal gate’s intricate bronze carvings as a priest’s gloved hand pulls the red ceremonial rope; a small brass plate with fresh red hibiscus flowers rests at the base. The location is the same temple entrance, the massive gate dominating the frame. Only the priest’s hands and the rope are in focus; blurred devotees in traditional attire form a soft backdrop. The bronze surface gleams under the morning light, shadows accentuating the detailed motifs, while the red flowers add a pop of colour. The mood is reverent and solemn. Shot with an 85 mm lens, shallow depth of field, the gate’s carvings fill the frame. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide view of the temple courtyard shows the Sorgavasal gate fully opened, leading into the sacred precinct. The towering gopuram of Srirangam Ranganathaswamy Temple rises behind, its colourful façade visible against a clear sky. Dozens of devotees, seen from behind, walk forward in orderly rows, some holding oil lamps that flicker softly. Priests in white and orange move ahead, guiding the crowd. The open gate, stone steps and surrounding pillars frame the scene. Bright daylight casts crisp shadows, highlighting the rich reds, yellows and golds of the crowd’s clothing and temple architecture. The atmosphere is festive yet calm. Captured with a 24 mm lens from a slightly elevated angle, the composition includes the gate off‑centre and the expansive courtyard. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.vikatan.com/amp/story/spiritual/temples/srirangam-vaikunta-ekadasi-2026-dec-20",
+   "published": "2026-12-07T01:36:58Z",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script has 78 words; need 100-160 (the key facts once each, in at most 90 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261207/622a9e5754094673.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261207/a24b99524d12e1d1.jpg"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261207/1a82c1e8df6401eb.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261207/74a22c5ac9dede7c.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261207/1ddf83cd76ca2725.jpg"
    ]
   }
  ]
