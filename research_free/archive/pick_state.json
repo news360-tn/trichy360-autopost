@@ -74,7 +74,8 @@
    "power_cut": true,
    "late_listed": true,
    "listed_at": "2026-12-07T06:28:16.543498+05:30",
-   "picked_at": "2026-12-07T06:30:14.135552+05:30"
+   "picked_at": "2026-12-07T06:30:14.135552+05:30",
+   "refused": "not filed: duplicate after write"
   },
   "C92d3020": {
    "id": "C92d3020",
@@ -88,7 +89,8 @@
    "power_cut": false,
    "late_listed": true,
    "listed_at": "2026-12-07T06:28:16.543498+05:30",
-   "picked_at": "2026-12-07T06:30:14.135554+05:30"
+   "picked_at": "2026-12-07T06:30:14.135554+05:30",
+   "posted": true
   }
  },
  "rounds": {
@@ -611,7 +613,10 @@
    "written": [
     "C92d3020",
     "Ccdf1e10"
-   ]
+   ],
+   "refused": {
+    "Ccdf1e10": "not filed: duplicate after write"
+   }
   }
  },
  "retry": {},
