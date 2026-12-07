@@ -66,11 +66,16 @@ def _save(page, d):
     (STATE / f"{page}.json").write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+def now_test():
+    """owner 7 Dec: a manual 'youtube_now' run - one top news per page now, also outside the upload hours (every other limit stays)"""
+    return os.environ.get("YT_NOW", "") in ("1", "true", "yes")
+
+
 def due(page, s, now, daily=False, gap=None):
     """'' when this channel may upload now, else why not. owner 25 Nov: the daily rasipalan / gold rate (daily=True) never count
     for the day's news limit and still go when it is reached - but not after YouTube itself refused (quota / upload limit)"""
     ist = now.astimezone(IST)
-    if not (s["hours"][0] <= ist.hour < s["hours"][1]):
+    if not (s["hours"][0] <= ist.hour < s["hours"][1]) and not now_test():
         return "outside the upload hours"
     st_ = _state(page)
     lim = st_.get("limit_until")
@@ -295,6 +300,8 @@ def choose(news, late, daily, s, daily_only=False, power_only=False):
         return youtube.pick(power, 1)
     if daily_only:
         return daily[:1] or youtube.pick(power, 1)
+    if now_test():      # owner 7 Dec: the manual check uploads the top NEWS (power cut first), not the rasipalan / gold rate
+        return youtube.pick(power, 1) or youtube.pick(news, 1) or youtube.pick(late, 1) or daily[:1]
     return daily[:1] or youtube.pick(news, 1) or youtube.pick(late, 1)
 
 

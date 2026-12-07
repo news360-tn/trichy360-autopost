@@ -14,6 +14,10 @@ on:
         description: "Prebuild only: make every waiting carousel + reel now and keep them ready; nothing is posted (set dry_run to false). The next posting run publishes them at once."
         type: boolean
         default: false
+      youtube_now:
+        description: "YouTube check: upload the top news of every page now, also outside the upload hours (set dry_run to false)"
+        type: boolean
+        default: false
 
 concurrency:
   group: news360-post
@@ -59,6 +63,7 @@ env:
   POST_MAX_AGE_DAYS: "1"      # owner 13 Nov: today's and yesterday's news - the night's news waits for 08:00 and is never skipped
   DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '' }}
   PREBUILD: ${{ github.event_name == 'workflow_dispatch' && inputs.prebuild && '1' || '' }}
+  YT_NOW: ${{ github.event_name == 'workflow_dispatch' && inputs.youtube_now && '1' || '' }}
   PAUSED: ${{ vars.PAUSED }}
   DIRECT_UPLOAD: "auto"      # owner 21 Nov ("do not use Cloudinary"): reels and stories go to Instagram / Facebook as FILES once the page's Facebook token (FB_PAGE_ID_* / FB_TOKEN_*, with instagram_basic + instagram_content_publish) is set - until then the Cloudinary link as before. "0" switches it off.
   FB_GAP_MIN: "60"      # owner 29 Nov (safe first): 60 minutes between Facebook news - with 5 minutes and 20-30 reels a day Meta limited six pages (error 368)
