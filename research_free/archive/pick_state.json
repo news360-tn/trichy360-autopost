@@ -40,7 +40,8 @@
    "category": "குற்றம்",
    "score": 11.7,
    "power_cut": false,
-   "listed_at": "2026-12-07T20:33:15.912905+05:30"
+   "listed_at": "2026-12-07T20:33:15.912905+05:30",
+   "picked_at": "2026-12-07T20:35:59.010152+05:30"
   },
   "C38d754b": {
    "id": "C38d754b",
@@ -53,7 +54,8 @@
    "score": 5.0,
    "power_cut": false,
    "late_listed": true,
-   "listed_at": "2026-12-07T20:33:15.912905+05:30"
+   "listed_at": "2026-12-07T20:33:15.912905+05:30",
+   "picked_at": "2026-12-07T20:35:59.010154+05:30"
   }
  },
  "rounds": {
@@ -496,8 +498,18 @@
    ],
    "sent": false,
    "deadline": "2026-12-07T21:33:15.912905+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 2 of 2 by insights",
+    "ids": [
+     "C468d6e4",
+     "C38d754b"
+    ],
+    "at": "2026-12-07T20:35:59.010138+05:30"
+   },
+   "written": [
+    "C38d754b",
+    "C468d6e4"
+   ]
   }
  },
  "retry": {},
