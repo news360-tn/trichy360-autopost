@@ -71,10 +71,30 @@ def now_test():
     return os.environ.get("YT_NOW", "") in ("1", "true", "yes")
 
 
+BROKEN_LOGIN = re.compile(r"disabled_client|invalid_client|unauthorized_client|invalid_grant|deleted_client")
+
+
+def key_mark(page):
+    """a short fingerprint of the page's YouTube keys (never the keys) - new keys clear a 'login broken' switch-off"""
+    import hashlib
+    k = keys(page) or ["", "", ""]
+    return hashlib.sha256("|".join(k).encode()).hexdigest()[:12]
+
+
+def login_off(page, st_=None):
+    """owner 7 Dec ("not working do not retry again, disable it"): the Google login of this channel was refused for good
+    (client disabled / token revoked) - no more tries until new YouTube keys are saved"""
+    off = (st_ if st_ is not None else _state(page)).get("login_broken") or {}
+    return off if off and off.get("keys") == key_mark(page) else None
+
+
 def due(page, s, now, daily=False, gap=None):
     """'' when this channel may upload now, else why not. owner 25 Nov: the daily rasipalan / gold rate (daily=True) never count
     for the day's news limit and still go when it is reached - but not after YouTube itself refused (quota / upload limit)"""
     ist = now.astimezone(IST)
+    off = login_off(page)
+    if off:
+        return f"switched off - the channel's Google login was refused ({off.get('why', '')}); set new YouTube keys to turn it back on"
     if not (s["hours"][0] <= ist.hour < s["hours"][1]) and not now_test():
         return "outside the upload hours"
     st_ = _state(page)
@@ -393,6 +413,11 @@ def catchup(post, now=None):
                 mid = (m or {}).get("id", "")
                 if re.search(r"exceeded the number of videos|uploadLimitExceeded|quotaExceeded", str(e)):
                     mid = ""      # a channel limit / day quota is a block (its own wait below), not this reel's fault - never gives it up
+                bad = BROKEN_LOGIN.search(str(e))
+                if bad and "login refused" in str(e):      # owner 7 Dec: a disabled / revoked login is never retried
+                    st["login_broken"] = {"at": now.isoformat(timespec="seconds"), "why": bad.group(0), "keys": key_mark(page)}
+                    log(f"{page}: YouTube switched off for this page - the Google login says '{bad.group(0)}'; set new YouTube keys to turn it back on")
+                    mid = ""
                 st["fail_n"] = int(st.get("fail_n", 0)) + 1 if mid and st.get("fail_ig") == mid else 1
                 st["fail_ig"] = mid
                 if mid and st["fail_n"] >= FAIL_TRIES:
