@@ -54,7 +54,8 @@
    "score": 13.43,
    "power_cut": true,
    "listed_at": "2026-12-08T14:33:13.260449+05:30",
-   "picked_at": "2026-12-08T14:35:15.639631+05:30"
+   "picked_at": "2026-12-08T14:35:15.639631+05:30",
+   "refused": "not filed: duplicate after write"
   },
   "C819e505": {
    "id": "C819e505",
@@ -67,7 +68,8 @@
    "score": 3.0,
    "power_cut": false,
    "listed_at": "2026-12-08T14:33:13.260449+05:30",
-   "picked_at": "2026-12-08T14:35:15.639632+05:30"
+   "picked_at": "2026-12-08T14:35:15.639632+05:30",
+   "posted": true
   }
  },
  "rounds": {
@@ -472,7 +474,10 @@
    "written": [
     "C027db1f",
     "C819e505"
-   ]
+   ],
+   "refused": {
+    "C027db1f": "not filed: duplicate after write"
+   }
   }
  },
  "retry": {},
