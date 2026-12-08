@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-08T23:00:28+00:00",
+ "updated": "2026-12-08T23:04:17+00:00",
  "day": "2026-12-09",
- "ready": 4,
+ "ready": 6,
  "pages": {
   "trichy": {
    "label": "திருச்சி 360",
@@ -32,10 +32,15 @@
     "keys": true
    },
    "written_today": {
-    "written": 4,
+    "written": 7,
     "posted": 0,
-    "waiting": 4,
-    "not_posting": []
+    "waiting": 6,
+    "not_posting": [
+     {
+      "id": "RN-385",
+      "why": "held: location is only the district - the town from the article is missing"
+     }
+    ]
    }
   }
  }
