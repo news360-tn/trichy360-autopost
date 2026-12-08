@@ -3,111 +3,274 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/08/போதை-மாத்திரைகள்-விற்பனைஇரு-பெண்கள்-உள்பட-4-போ்-கைது",
-  "candidate filter: collected=1",
-  "to write: 1 Trichy district candidates (max 1 stories)",
-  "round: top 1 of 1 candidates",
-  "candidates waiting: 1 Trichy; time left 79 min",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/08/மாநகராட்சியின்-விழிப்புணா்வு-பேரணி",
+  "manual link added: https://www.dinamalar.com/news/tamil-nadu-district-news-sivagangai/the-danger-of-an-unmaintained-tank/4398227",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/08/சிறுதானிய-விவசாயிகளுக்கு-மானியம்",
+  "candidate filter: collected=3",
+  "to write: 3 Trichy district candidates (max 3 stories)",
+  "round: top 3 of 3 candidates",
+  "candidates waiting: 3 Trichy; time left 79 min",
+  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
+  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-district-news-siva",
   "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
   "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
   "posting job started at once",
-  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 76 min",
-  "filed: 1 Trichy district stories (target 1), reels only",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 6})",
+  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 3}, time left 78 min",
+  "filed: 3 Trichy district stories (target 3), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":1,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":3,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
-  "ok gemini/gemini-3.5-flash (14s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3.5-flash (22s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3.5-flash (15s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3.5-flash (14s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
-  "ok gemini/gemini-3-flash-preview (11s)",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
+  "dead for this round: gemini/gemini-3-flash-preview",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok gemini/gemini-3-flash-preview (10s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "ok anthropic/claude-haiku-5-5",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "switching away from groq/openai/gpt-oss-120b for 10 min",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "switching away from groq/openai/gpt-oss-120b for 10 min",
+  "ok anthropic/claude-haiku-5-5",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok groq/qwen/qwen3.8-27b (4s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok groq/openai/gpt-oss-120b (6s)",
+  "ok groq/qwen/qwen3.8-27b (3s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "switching away from groq/qwen/qwen3.8-27b for 10 min",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok groq/openai/gpt-oss-120b (3s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "ok anthropic/claude-haiku-5-5",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok anthropic/claude-haiku-5-5"
  ],
  "stories": [
   {
-   "tamil_headline": "திருச்சியில் போதை மாத்திரை விற்ற 4 பேர் கைது",
-   "english_headline": "4 arrested for selling drug tablets in Trichy, including 2 women",
-   "category": "Crime & Safety",
-   "location": "Ariyamangalam and Thiruverumbur (Kattur), Trichy",
-   "importance": "High",
+   "tamil_headline": "திருச்சி கே.கே. நகரில் மழைநீர், டெங்கு, குப்பை தரம் பிரிப்பு விழிப்புணர்வுப் பேரணி",
+   "english_headline": "Trichy Corporation awareness rally on rainwater harvesting, dengue prevention and waste segregation in K.K. Nagar",
+   "category": "Civic Issues",
+   "location": "K.K. Nagar, Trichy, Trichy district",
+   "importance": "Medium",
    "scope": "local",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "போதை கைது",
-    "loc": "அரியமங்கலம், திருச்சி",
-    "hl1": "அரியமங்கலத்தில் போதை மாத்திரை விற்பனை",
-    "hl2": "இருவர் உள்பட 4 பேர் கைது",
+    "cat": "விழிப்புணர்வு",
+    "loc": "கே.கே. நகர், திருச்சி",
+    "hl1": "கே.கே. நகரில் விழிப்புணர்வுப் பேரணி",
+    "hl2": "மழைநீர், டெங்கு, குப்பை",
     "slides": [
      {
-      "title": "அரியமங்கலம் சோதனை",
+      "title": "எங்கே, எப்போது?",
       "lines": [
-       "அரியமங்கலத்தில் போதை மாத்திரை விற்பனை தகவலின் பேரில் போலீஸ்",
-       "தெற்கு உக்கடை பெருமாள் காலனியில் இரு பெண்கள் கைது",
-       "<b>290</b> போதை மாத்திரைகள், போதை ஊசிகள் பறிமுதல்"
+       "திருச்சி கே.கே. நகரில் செவ்வாய்க்கிழமை பேரணி நடைபெற்றது",
+       "கே.கே. நகர் உழவர் சந்தை பகுதியில் தொடங்கியது",
+       "உதவி ஆணையர் பாலமுருகன் தொடங்கி வைத்தார்"
       ]
      },
      {
-      "title": "காட்டூரில் கைது",
+      "title": "எது பற்றியது?",
       "lines": [
-       "திருவெறும்பூர் காட்டூர் பகுதியில் இருவர் கைது",
-       "போதை மாத்திரை விற்றதாக கோபால், தமிழரசன் கைது",
-       "<b>270</b> போதை மாத்திரைகள், <b>ரூ.1000</b> ரொக்கம் பறிமுதல்"
+       "மழைநீர் சேகரிப்பு",
+       "டெங்கு தடுப்பு",
+       "மக்கும், மக்காத குப்பை தரம் பிரித்தல்"
       ]
      },
      {
-      "title": "தேடப்படும் நபர்",
+      "title": "யார் பங்கேற்றனர்?",
       "lines": [
-       "தப்பியோடிய சஞ்சய் (22 வயது) என்பவரை போலீஸ் தேடுகிறது",
-       "அரியமங்கலம் போலீஸ் வழக்குப் பதிவு செய்துள்ளது"
+       "தனியார் கல்லூரி மாணவிகள், பொதுமக்கள்",
+       "மாநகராட்சி அலுவலர்கள், பணியாளர்கள்",
+       "விழிப்புணர்வுப் பதாகைகளை ஏந்திச் சென்றனர்"
+      ]
+     },
+     {
+      "title": "பேரணி வழித்தடம்",
+      "lines": [
+       "கே.கே. நகர் உழவர் சந்தை, மங்கம்மாள் சாலை வழியாக",
+       "சுந்தர் நகர் வழியாகச் சென்றது",
+       "சாத்தனூர் சாலையில் பேரணி முடிந்தது"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சியில் போதை மாத்திரை விற்ற 4 பேர் போலீசாரிடம் கைது செய்யப்பட்டனர். அரியமங்கலம் காவல் நிலைய எல்லையில் போதை மாத்திரை விற்கப்படுவதாக திங்கள்கிழமை பிற்பகல் போலீசாருக்குத் தகவல் கிடைத்தது. காவல் ஆய்வாளர் வெற்றிவேல் தலைமையிலான போலீசார் சோதனை நடத்தினர். தெற்கு உக்கடை பெருமாள் காலனியில் சந்தேகப்படும்படி நின்றிருந்த இரு பெண்கள் உள்பட மூவரை போலீசார் சுற்றிவளைத்தனர். அப்போது ஓர் இளைஞர் தப்பியோடினார். பிடிபட்ட அரியமங்கலம் தீப்பெட்டி கம்பெனி வீதியைச் சேர்ந்த எஸ் ரம்ஜான் பேகம் (30 வயது), உக்கடை மாரியம்மன் கோயில் வீதியைச் சேர்ந்த பா உமா (55 வயது) ஆகியோர் போதை மாத்திரைகள் விற்றது தெரியவந்தது. இருவரிடமிருந்தும் 290 போதை மாத்திரைகள், போதை ஊசிகள், 4 பாட்டில் திரவ போதை மருந்துகள், இரண்டு கைப்பேசிகள் பறிமுதல் செய்யப்பட்டன. தப்பியோடிய அரியமங்கலத்தைச் சேர்ந்த வெ சஞ்சய் (22 வயது) என்பவரை போலீசார் தேடுகின்றனர். இதேபோல் திருவெறும்பூர் காட்டூர் பகுதியில் ரோந்து சென்ற உதவி ஆய்வாளர்கள் செவ்வாய்க்கிழமை பிற்பகல் போதை மாத்திரை விற்ற எம் கோபால் (30 வயது), தமிழரசன் (42 வயது) ஆகிய இருவரை கைது செய்தனர். அவர்களிடமிருந்து 270 போதை மாத்திரைகள், ரூ.1000 ரொக்கம் பறிமுதல் செய்யப்பட்டன. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 திருச்சியில் போதை மாத்திரை விற்ற 4 பேர் கைது\n\n📰 முழு விவரம்:\nஅரியமங்கலம் எல்லையில் போதை மாத்திரை விற்பனை நடப்பதாகத் தகவல் கிடைத்ததையடுத்து போலீசார் சோதனை நடத்தினர். தெற்கு உக்கடை பெருமாள் காலனியில் இரு பெண்கள் உள்பட மூவர் சுற்றிவளைக்கப்பட்டனர்; ஓர் இளைஞர் தப்பியோடினார். பிடிபட்ட இரு பெண்கள் போதை மாத்திரை விற்றது தெரியவந்தது. அவர்களிடமிருந்து 290 போதை மாத்திரைகள், போதை ஊசிகள், 4 பாட்டில் திரவ போதை மருந்துகள், இரண்டு கைப்பேசிகள் பறிமுதல் செய்யப்பட்டன.\n👮 நடவடிக்கை: அரியமங்கலம் போலீசார் வழக்குப் பதிவு செய்து, தப்பியோடிய வெ. சஞ்சய் (22 வயது) என்பவரைத் தேடுகின்றனர்.\n📍 காட்டூரில்: செவ்வாய்க்கிழமை பிற்பகல் ரோந்துப் பணியில் இருந்த உதவி ஆய்வாளர்கள் எம். கோபால் (30 வயது), தமிழரசன் (42 வயது) ஆகியோரை போதை மாத்திரை விற்றதற்காகக் கைது செய்தனர். 270 போதை மாத்திரைகள், ரூ.1000 ரொக்கம் பறிமுதல்.\n\nTrichy drug tablet sale, 4 arrested | Trichy news\n📍 அரியமங்கலம், திருச்சி | 8 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Ariyamangalam #TrichyNews #திருச்சி",
-   "prompts": "A police team in khaki cordons a small street corner as they handcuff four suspects – two women and two men – after a drug‑tablet bust. The scene is set on Ariyamangalam Thippetti Company Road, a narrow residential lane lined with modest houses and a visible police‑station gate in the background. From a slight distance the officers stand shoulder‑to‑shoulder, three on the left, one on the right, their uniforms crisp; the arrested people are shown from behind, heads lowered, hands bound. No vehicles are present. The afternoon sun casts warm light, shadows deepening the pavement, sky clear. Colours are vivid – navy khaki, white shirts, the earthy reds of the road walls – giving a serious but orderly mood. Shot with a DSLR, 35 mm, eye‑level, the police circle dominates the centre, the street stretching into the frame as a clean foreground. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close‑up of the evidence table inside the Ariyamangalam police station shows the seized contraband laid out on a plain wooden slab: piles of white tablet packets, a handful of thin syringes, four transparent bottles of liquid drug, and two black mobile phones. A police officer’s gloved hand rests on the edge, keeping the items steady. The background includes a simple board reading \"ARIYAMANGALAM POLICE STATION\" in capital English letters, confirming the location. The lighting is bright, natural afternoon light filtered through a window, highlighting the stark white of the tablets against the dark wood. Colours are sharp and natural, conveying a clinical, investigative mood. Captured with a DSLR, 35 mm, slightly high angle, the table fills the centre of the frame, with a shallow depth of field that blurs the wall behind, keeping focus on the seized items. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/08/போதை-மாத்திரைகள்-விற்பனைஇரு-பெண்கள்-உள்பட-4-போ்-கைது",
-   "published": "2026-12-08T20:40:00.000Z",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): 55 ('உமா (55) என்பதும், போதை மாத்திரைகள் விற்றதும் தெரியவந்தது..இ')",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 11 attempt(s), 1 validator problem(s)",
+   "reel_script": "கே.கே. நகரில் மழைநீர் சேகரிப்பு, டெங்கு தடுப்பு மற்றும் குப்பை தரம் பிரிப்பு குறித்த முக்கிய விழிப்புணர்வுப் பேரணி நடைபெற்றது. திருச்சி மாநகராட்சி மண்டலம் 4 சார்பில் இந்தப் பேரணி செவ்வாய்க்கிழமை நடைபெற்றது. இதனை கே.கே. நகர் உழவர் சந்தை பகுதியில் உதவி ஆணையர் பாலமுருகன் தொடங்கி வைத்தார். மேலும், தனியார் கல்லூரி மாணவிகள், பொதுமக்கள் மற்றும் மாநகராட்சி அலுவலர்கள், பணியாளர்கள் திரளாகப் பங்கேற்றனர். அவர்கள் மழைநீர் சேகரிப்பு, டெங்கு தடுப்பு, மக்கும் மற்றும் மக்காத குப்பைகளைத் தரம் பிரித்தல் குறித்த பதாகைகளை ஏந்திச் சென்றனர். இதனால் அப்பகுதி மக்களிடம் விழிப்புணர்வு ஏற்படுத்தப்பட்டது. இந்நிலையில், பேரணி கே.கே. நகர் உழவர் சந்தை, மங்கம்மாள் சாலை, சுந்தர் நகர் வழியாகச் சென்று சாத்தனூர் சாலையில் முடிந்தது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "📢 கே.கே. நகரில் மழைநீர், டெங்கு, குப்பை தரம் பிரிப்பு விழிப்புணர்வுப் பேரணி\n\n📰 முழு விவரம்:\nதிருச்சி மாநகராட்சி சார்பில் மழைநீர் சேகரிப்பு, டெங்கு தடுப்பு, குப்பைகளைத் தரம் பிரித்து வழங்குதல் குறித்த விழிப்புணர்வுப் பேரணி செவ்வாய்க்கிழமை நடைபெற்றது.\nமண்டலம் 4 சார்பில் கே.கே. நகர் உழவர் சந்தை பகுதியில் உதவி ஆணையர் பாலமுருகன் பேரணியைத் தொடங்கி வைத்தார்.\nதனியார் கல்லூரி மாணவிகள், பொதுமக்கள், மாநகராட்சி அலுவலர்கள், பணியாளர்கள் திரளாகப் பங்கேற்றனர்.\nமக்கும், மக்காத குப்பை தரம் பிரித்தல் குறித்த பதாகைகளை ஏந்தி அப்பகுதி மக்களுக்கு விழிப்புணர்வு ஏற்படுத்தினர்.\nபேரணி கே.கே. நகர் உழவர் சந்தை, மங்கம்மாள் சாலை, சுந்தர் நகர் வழியாகச் சென்று சாத்தனூர் சாலையில் முடிந்தது.\n\nTrichy corporation dengue awareness rally | Trichy news\n📍 கே.கே. நகர், திருச்சி | 8 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #KKNagar #TrichyNews #திருச்சி",
+   "prompts": "A crowd of young women college students in colourful salwar kameez and sarees, plus Corporation officials and workers, walks down a busy tree-lined street in K.K. Nagar, Trichy, holding up placards and banners on rainwater harvesting, dengue prevention and waste segregation. The street is lined with small shops, painted walls and a few two-wheelers and autorickshaws parked along the kerb. Bright morning sun casts crisp shadows, the sky is clear deep blue with a few clouds, and the saree and dupatta colours - pink, yellow, green, and blue - stand out vividly against the grey road. The scene feels upbeat and community-focused. Shot with a professional DSLR, 35 mm lens, at eye level. The large marching crowd fills the centre of the frame, with the back of the placards clearly visible and the people seen from behind and at a distance. A clean simple foreground of road. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail of a hand-held awareness placard carried by a college student at the front of the rally, the sign's painted illustrations of a water drum, a mosquito and a green-and-blue waste bin standing out clearly. Behind it, students in bright salwar kameez walk along a K.K. Nagar roadside with a row of parked two-wheelers and a painted shop wall in warm morning light. Vivid, colourful but natural tones, strong light and shadow, crisp detail. Shot with a professional DSLR, 35 mm, eye level, the placard large and in the centre of the frame, a clean out-of-focus foreground. No readable text on the placard; only pictures are visible. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/08/மாநகராட்சியின்-விழிப்புணா்வு-பேரணி",
+   "published": "2026-12-08T18:59:00.000Z",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b) - NOT CLEAN, held from posting - problems: hl1 (the first headline on screen) must name the place 'கே.கே. நகர்', e.g. 'கே.கே. நகர்: ...' or 'கே.கே. நகர்-இல் ...' - viewers share news of their own area",
+   "note": "free-model draft anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b, 13 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796763989/trichy360/ik8p61won5n9qneflqrp.jpg",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796763993/trichy360/rl2vrxg46hm6ke2yu6bk.jpg"
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796770809/trichy360/zlatlxnurtkdullkisc7.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796770813/trichy360/v6g2ebq99mw5o6lmj19v.jpg"
+   ]
+  },
+  {
+   "tamil_headline": "திருச்சியில் சிறுதானிய விவசாயிகளுக்கு 50% மானியம்: ஏக்கருக்கு ரூ.1,250",
+   "english_headline": "Trichy farmers growing millets get 50% subsidy, up to Rs.1,250 per acre under the Tamil Nadu Millet Mission",
+   "category": "Weather & Agriculture",
+   "location": "Trichy district",
+   "importance": "Medium",
+   "scope": "district",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "வேளாண் மானியம்",
+    "loc": "திருச்சி மாவட்டம்",
+    "hl1": "சிறுதானிய விவசாயிகளுக்கு மானியம்",
+    "hl2": "ஏக்கருக்கு ரூ.1,250 வரை",
+    "slides": [
+     {
+      "title": "யாருக்கு மானியம்?",
+      "lines": [
+       "அதிக நீர் தேவைப்படும் பயிர்களிலிருந்து மாறும் விவசாயிகளுக்கு",
+       "<b>50 சதவீத</b> மானியம் வழங்கப்படும்",
+       "அனைத்து விவசாயிகளும் பயன்பெறலாம்"
+      ]
+     },
+     {
+      "title": "எவ்வளவு மானியம்?",
+      "lines": [
+       "ஒரு ஏக்கருக்கு அதிகபட்சம் <b>ரூ.1,250</b>",
+       "ஒரு விவசாயிக்கு அதிகபட்ச மானியம் இதுவே",
+       "கம்பு, சோளம், கேழ்வரகு சாகுபடிக்கு ஊக்கம்"
+      ]
+     },
+     {
+      "title": "முன்னுரிமை",
+      "lines": [
+       "ஆதிதிராவிடர், பழங்குடியினர் விவசாயிகளுக்கு",
+       "பெண் விவசாயிகளுக்கும் முன்னுரிமை",
+       "திட்டம் 2026-27 ஆம் ஆண்டில் அமல்"
+      ]
+     },
+     {
+      "title": "எங்கே",
+      "lines": [
+       "தங்கள் பகுதி வேளாண்மை உதவி இயக்குநர் அலுவலகத்தை அணுகுங்கள்",
+       "தமிழ்நாடு சிறுதானிய இயக்கத்தில் பயன்பெறலாம்",
+       "மேலும் விவரங்களுக்கு வேளாண் அலுவலகத்தை அணுகுங்கள்"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "திருச்சி மாவட்டத்தில் சிறுதானிய விவசாயிகளுக்கு 50 சதவீத மானியம் வழங்கப்படுகிறது. அதிக நீர் தேவைப்படும் பயிர்களிலிருந்து சிறுதானிய சாகுபடிக்கு மாறும் விவசாயிகள் இதில் பயன்பெறலாம். ஒரு ஏக்கருக்கு அதிகபட்சம் ரூ.1,250 மானியமாக வழங்கப்படும். ஒரு விவசாயிக்கு அதிகபட்ச மானியம் இதுவே. அனைத்து விவசாயிகளும் இத்திட்டத்தில் பயன்பெறலாம். ஆதிதிராவிடர், பழங்குடியினர் மற்றும் பெண் விவசாயிகளுக்கு முன்னுரிமை அளிக்கப்படும். இத்திட்டம் 2026-27 ஆம் ஆண்டில் செயல்படுத்தப்படுகிறது. கம்பு, சோளம், கேழ்வரகு உள்ளிட்ட சிறுதானியங்களின் சாகுபடியை ஊக்குவிப்பதே நோக்கம். மேலும் விவரங்களுக்கு விவசாயிகள் தங்கள் பகுதி வேளாண்மை உதவி இயக்குநர் அலுவலகத்தை அணுகலாம். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🌾 திருச்சியில் சிறுதானிய விவசாயிகளுக்கு 50% மானியம் – ஏக்கருக்கு ரூ.1,250\n\n📰 முழு விவரம்:\nதிருச்சி மாவட்டத்தில் சிறுதானிய பயிர் சாகுபடி செய்யும் விவசாயிகள் அரசின் மானியத்தைப் பெற்று பயன்பெற மாவட்ட நிர்வாகம் அழைப்பு விடுத்துள்ளது.\nதமிழ்நாடு சிறுதானிய இயக்கத்தின் கீழ் 2026-27 ஆம் ஆண்டில் சிறுதானிய சாகுபடி பரப்பு மற்றும் உற்பத்தித் திறனை அதிகரிக்க இத்திட்டம் செயல்படுத்தப்படுகிறது.\nஅதிக நீர் தேவைப்படும் பயிர்களிலிருந்து சிறுதானிய சாகுபடிக்கு மாறும் விவசாயிகளுக்கு 50 சதவீத மானியம் வழங்கப்படும்.\nஒரு விவசாயிக்கு அதிகபட்சமாக ஒரு ஏக்கருக்கு ரூ.1,250 மானியம் வழங்கப்படும்.\nஅனைத்து விவசாயிகளும் பயன்பெறலாம்; ஆதிதிராவிடர், பழங்குடியினர் மற்றும் பெண் விவசாயிகளுக்கு முன்னுரிமை அளிக்கப்படும்.\n🌾 பயிர்கள்: கம்பு, சோளம், கேழ்வரகு உள்ளிட்ட சிறுதானியங்கள்\n📞 தொடர்புக்கு: தங்கள் பகுதி வேளாண்மை உதவி இயக்குநர் அலுவலகம்\n\nTrichy millet farmers 50% subsidy | Trichy news\n📍 திருச்சி மாவட்டம் | 9 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Agriculture",
+   "prompts": "A group of Tamil Nadu farmers in cotton saris and dhotis stands in a green millet field on the outskirts of Trichy, tall golden-green kambu and cholam stalks with ripening grain heads swaying around them. In the middle distance a farmer in a bright yellow shirt holds a bundle of harvested millet stalks, while two women in red and magenta sarees bend to inspect the crop, all seen from behind or far away. The field stretches toward a line of palm trees and a low village house with a terracotta roof under a clear deep-blue sky with a few white clouds. Bright morning sun gives strong light and crisp shadows across the rows of crops. Colours are vivid and natural: golden grain, deep green leaves, red and yellow clothing. The mood is hopeful and calm. Shot on a professional DSLR, 35 mm lens at eye level, the bundled millet stalks large and centred in the frame with a clean foreground of soil rows. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up detail of freshly harvested millet grain heads, golden kambu and ragi spikes piled on a woven mat in a Trichy farm yard, with a few loose grains scattered on the earth. Behind the pile, a neat heap of gunny sacks and a wooden cart wheel are slightly out of focus, and a farmer's bare feet in worn sandals are visible at the edge of the frame. Warm golden-hour sunlight rakes across the grain, revealing rich texture and highlights on each husk. Colours are vivid: amber and gold grain against a deep brown mat and green leaves. The mood is calm and prosperous. Shot on a professional DSLR, 35 mm lens, slightly high angle, the grain pile large and centred with a clean simple foreground. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/08/சிறுதானிய-விவசாயிகளுக்கு-மானியம்",
+   "published": "2026-12-08T18:33:00.000Z",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: slides_spec.loc 'திருச்சி மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796770823/trichy360/eci3rvauxauulrqwi1zq.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796770825/trichy360/sqkitf6feunvuwwyao6c.jpg"
+   ]
+  },
+  {
+   "tamil_headline": "திருப்பாச்சேத்தி அருகே பராமரிப்பில்லாத குடிநீர் தொட்டியால் அச்சம்",
+   "english_headline": "Poorly maintained water tank near Thiruppachethi poses risk; residents demand new tank",
+   "category": "Civic Issues",
+   "location": "Mazhavarayanendal colony, Thiruppachethi, Sivaganga district",
+   "importance": "Medium",
+   "scope": "local",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "பொதுமக்கள் அச்சம்",
+    "loc": "திருப்பாச்சேத்தி",
+    "hl1": "திருப்பாச்சேத்தியில் குடிநீர் தொட்டி",
+    "hl2": "புதிய தொட்டி கோரிக்கை",
+    "slides": [
+     {
+      "title": "என்ன பிரச்சனை?",
+      "lines": [
+       "மழவராயனேந்தல் காலனி அருகே நீர்தேக்கத் தொட்டி",
+       "60 ஆயிரம் லிட்டர் கொள்ளளவு கொண்ட தொட்டி",
+       "நான்கு தூண்களிலும் அரிப்பு, துருப்பிடித்த இரும்புக் கம்பி"
+      ]
+     },
+     {
+      "title": "ஏன் ஆபத்து?",
+      "lines": [
+       "தொட்டி முறையாகப் பராமரிக்கப்படவில்லை",
+       "சிமென்ட் பூச்சு பெயர்ந்து உதிர்ந்துவிட்டது",
+       "சுத்தம் செய்யாமலேயே குடிநீர் விநியோகம் நடைபெறுகிறது"
+      ]
+     },
+     {
+      "title": "அதிகாரிகள்",
+      "lines": [
+       "தினமலர் நாளிதழ் செய்தியை தொடர்ந்து அதிகாரிகள் ஆய்வு",
+       "தூண்களில் சிமென்ட் பூசி சரி செய்யுமாறு அதிகாரிகள் கூறினர்",
+       "பொதுமக்கள் புதிய தொட்டி அமைக்க கோருகின்றனர்"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "திருப்பாச்சேத்தி அருகே பராமரிப்பில்லாத குடிநீர் தொட்டியால் அச்சம் நிலவுகிறது. மழவராயனேந்தல் காலனி அருகே 60 ஆயிரம் லிட்டர் கொள்ளளவு கொண்ட நீர்தேக்கத் தொட்டி உள்ளது. இந்தத் தொட்டி முறையாகப் பராமரிக்கப்படாததால் நான்கு தூண்களிலும் அரிப்பு ஏற்பட்டுள்ளது. சிமென்ட் பூச்சு பெயர்ந்து இரும்புக் கம்பிகள் துருப்பிடித்துக் காட்சியளிக்கின்றன. தொட்டி சேதமடைந்திருந்தாலும் சுத்தம் செய்யாமலேயே குடிநீர் விநியோகம் நடைபெறுகிறது. தொட்டியை அகற்றிவிட்டு புதிய தொட்டி அமைத்துத் தர வேண்டும் என்று பொதுமக்கள் கோரினர். தினமலர் நாளிதழில் செய்தி வெளியானதைத் தொடர்ந்து அதிகாரிகள் ஆய்வு செய்தனர். தூண்களில் சிமென்ட் பூசிச் சரி செய்யுமாறு அதிகாரிகள் கூறியுள்ளனர். மழவராயனேந்தல் தர்மராஜ் கூறுகையில், புதிய தொட்டி அமைக்க முயற்சி எடுக்காமல் சிமென்ட் பூசச் சொல்கின்றனர் என்றார். விபத்து நேர்ந்து உயிரிழப்பு ஏற்பட்டால் யார் பொறுப்பேற்பது என்றும் அவர் கேள்வி எழுப்பினார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 திருப்பாச்சேத்தி அருகே ஆபத்தான குடிநீர் தொட்டி\n\n📰 முழு விவரம்:\nதிருப்பாச்சேத்தி அருகே மழவராயனேந்தல் காலனி அருகே 60 ஆயிரம் லிட்டர் கொள்ளளவு கொண்ட நீர்தேக்கத் தொட்டி பராமரிக்கப்படாததால் சேதமடைந்துள்ளது. நான்கு தூண்களிலும் அரிப்பு ஏற்பட்டு, சிமென்ட் பூச்சு பெயர்ந்து இரும்புக் கம்பி துருப்பிடித்துக் காட்சியளிக்கிறது. சேதமடைந்த நிலையிலும் சுத்தம் செய்யாமலேயே குடிநீர் விநியோகம் நடைபெறுவதாகப் பொதுமக்கள் குற்றம் சாட்டுகின்றனர். தொட்டியை அகற்றிவிட்டு புதிய தொட்டி அமைத்துத் தர வேண்டும் என்று கோரிக்கை எழுந்துள்ளது. தினமலர் நாளிதழில் செய்தி வெளியானதைத் தொடர்ந்து அதிகாரிகள் ஆய்வு செய்து, தூண்களில் சிமென்ட் பூசிச் சரி செய்ய கூறியுள்ளனர்.\n🏗️ கோரிக்கை: பழைய தொட்டியை அகற்றி புதிய தொட்டி அமைக்க வேண்டும்\n⚠️ எச்சரிக்கை: விபத்து ஏற்பட்டால் யார் பொறுப்பு என்று மழவராயனேந்தல் தர்மராஜ் கேள்வி எழுப்பியுள்ளார்.\n\nDangerous water tank Thiruppachethi, residents demand new tank | Trichy 360\n📍 மழவராயனேந்தல், திருப்பாச்சேத்தி | 8 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Thiruppachethi",
+   "prompts": "A large 60,000-litre overhead water storage tank stands on four weathered concrete pillars at the edge of a rural village colony in Thiruppachethi, Sivaganga district. The cement plaster on the pillars has peeled away and eroded, showing rust-red exposed iron rods underneath, and the tank looks worn and neglected. Two or three villagers stand at a distance seen from behind, one wearing a white veshti and a bright cotton shirt, another in a yellow saree with a red border, near the base of the tank. A dusty mud road runs past, with a few green palm and neem trees and low tiled houses in the background. The tank is shown in the centre of the frame, large and clear, with a clean simple foreground of dry earth. Bright morning sun with warm golden light and a clear deep-blue sky with a few clouds. The colours are rich and natural: rust orange, green foliage, colourful saree. Shot on a professional DSLR, 35 mm, at eye level, the tank filling the centre of the frame. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail of one of the four concrete pillars supporting the water tank in Mazhavarayanendal colony. The cement coating has crumbled and flaked off in large patches, revealing corroded rust-brown iron rods inside, with rough grey concrete texture visible around the damage. Water stains and cracks run down the pillar base onto a dusty ground with dry grass and small stones. Warm late-afternoon golden light falls across the pillar, casting strong shadows that bring out the texture and damage. Behind it, slightly blurred, a faded blue-green wall of a village house and a bright green tree. The pillar is placed large in the centre of the frame with a clean simple foreground. Shot on a professional DSLR, 35 mm, eye level, crisp detail, natural colours. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamalar.com/news/tamil-nadu-district-news-sivagangai/the-danger-of-an-unmaintained-tank/4398227",
+   "published": "2026-12-08T23:30:46+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: source/outlet name or link appears: தினமலர்",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796770835/trichy360/yfnikuo1olwssuo86dhj.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796770838/trichy360/epgcznoiegmdh1xecixq.jpg"
    ]
   }
  ]
