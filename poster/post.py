@@ -1480,15 +1480,41 @@ def collab_user():
     return CONFIG.get("collab_username", "")
 
 
+AI_LABEL_REFUSED = [False]
+
+
+def ai_label_on():
+    """owner 8 Dec: every automatic Instagram / Facebook post carries Meta's "AI info" label (the pictures are AI-made) -
+    config.json "ai_label": false switches it off"""
+    return bool(CONFIG.get("ai_label", True)) and not AI_LABEL_REFUSED[0]
+
+
+def with_ai_label(params):
+    """the post's container with the AI label (Instagram API is_ai_generated; never on carousel children or stories)"""
+    p = dict(params)
+    if ai_label_on() and p.get("media_type") != "STORIES" and not p.get("is_carousel_item"):
+        p["is_ai_generated"] = "true"
+    return p
+
+
 def create_with_collab(uid, token, params, collab):
     """Create the media container with the location tag and the collaborator invite; if either is refused, retry without it (and say so)."""
+    params = with_ai_label(params)
     base = dict(params)
     if LOC_ID:
         base["location_id"] = LOC_ID
 
     def attempt(extra, p):
         try:
-            r = ig("POST", f"{uid}/media", token, **extra, **p)
+            try:
+                r = ig("POST", f"{uid}/media", token, **extra, **p)
+            except RuntimeError as e:
+                if not p.get("is_ai_generated") or ig_limit_kind(e) or "is_ai_generated" not in str(e):
+                    raise
+                log("Instagram refused the AI label - posting without it:", str(e)[:200])      # owner 8 Dec: the label never stops a post
+                AI_LABEL_REFUSED[0] = True
+                p.pop("is_ai_generated", None)
+                r = ig("POST", f"{uid}/media", token, **extra, **p)
             LAST_CONTAINER.clear()
             LAST_CONTAINER.update(r)
             return r["id"]
