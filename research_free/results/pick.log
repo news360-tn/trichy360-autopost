@@ -1,73 +1,44 @@
-04:50:20 round 2026-12-08_04: news published 08 Dec 00:31 -> 08 Dec 04:50 (ஒன்இந்தியா, தினமலர், தினமணி, தினகரன், தினத்தந்தி, மாலைமலர், இந்து தமிழ், பாலிமர், விகடன், ஏபிபி நாடு, நியூஸ்18 தமிழ், இந்தியன் எக்ஸ்பிரஸ் தமிழ், புதிய தலைமுறை, தந்தி டிவி, சமயம் தமிழ் - Trichy)
-04:50:20    + news published since 07 Dec 04:50 that no earlier round found (listed / indexed late) - never one already listed or posted
-04:50:20 insights 2026-12-08T04:50+05:30 (382 reels): topic weights {'accident': 0.94, 'crime': 0.67, 'power_cut': 1.4, 'civic': -0.24, 'education': -0.5, 'sports_culture': -0.02, 'politics': 0.02, 'weather': -0.5, 'temple': -0.27, 'poultry_agri': -0.5, 'jobs': -0.5}; best openings ['🚨 குழுமணியில் விவசாயி வெட்டிக் கொலை: ஒரே குடும்பத்தைச் சேர்ந்த 5 பேர் சரண்', '🚨 திருச்சி அருகே போதாவூரில் விவசாயி வெட்டிக் கொலை']
-04:52:18 open search 'திருச்சி' (from_google): 13 links from our outlets
-04:52:18 town searches (மணப்பாறை, ஸ்ரீரங்கம் (+Google), லால்குடி (+Google), முசிறி, துறையூர், திருவெறும்பூர், மண்ணச்சநல்லூர்): 11 links from our outlets
-04:52:18 search links: 40 Google links decoded, 0 not decoded, 54 known from an earlier round, 14 left for the next round, 27 of another district by their headline (not opened)
-04:52:18 101 links on the two papers' Trichy pages
-04:53:51 skipped: not Trichy district=37, published before this window=20, already posted=14, same event already posted=10, checked in an earlier round=5, power cut - posted automatically=3, only a headline=2, state-wide / other district=1, no title=1
-04:53:51    drop [same event already posted] பெண் கொலை வழக்கில் 5 மாதங்களுக்குப் பிறகு குற்றவாளி கைது | dinamani.com/all-editions/ed...-5-மாதங்களுக்குப்-பிறகு-குற்றவாளி-கைது
-04:53:51    drop [not Trichy district] ஆந்திர பச்சை மிளகாய் வரத்து அதிகரிப்பு | dinamalar.com/news/tamil-nad...een-chillies-arrival-increases/4397486
-04:53:51    drop [not Trichy district] மாணவிக்கு பாலியல் தொந்தரவு இளைஞருக்கு 20 ஆண்டுகள் சிறை | dinamani.com/all-editions/ed...ல்-தொந்தரவுஇளைஞருக்கு-20-ஆண்டுகள்-சிறை
-04:53:51    drop [same event already posted] காரைக்கால் ரயில் பகுதியாக ரத்து | dinamani.com/all-editions/ed...c/07/காரைக்கால்-ரயில்-பகுதியாக-ரத்து-4
-04:53:51    drop [not Trichy district] காணாமல் போன 95 கைப்பேசிகள் மீட்பு | dinamani.com/virudhunagar/20...c/07/காணாமல்-போன-95-கைப்பேசிகள்-மீட்பு
-04:53:51    drop [not Trichy district] நிர்ணயிக்கப்பட்ட இலக்கை விட கூடுதலாக கொடிநாள் நிதி வசூலித்து | dinakaran.com/district/perambalur/perambalur-081226-2
-04:53:51    drop [not Trichy district] கீழப்பழுவூரில் இன்று மின் விநியோகம் நிறுத்தம் | dinakaran.com/district/ariyalur/ariyalur-081226-3/amp
-04:53:51    drop [not Trichy district] கீழப்பழுவூா் பகுதிகளில் இன்று மின்தடை | dinamani.com/all-editions/ed...%E0%AF%8D%E0%AE%A4%E0%AE%9F%E0%AF%88-2
-04:53:51    drop [not Trichy district] புகையிலைப் பொருள்களை விற்ற பெண் கைது | dinamani.com/all-editions/ed...%E0%AE%95%E0%AF%88%E0%AE%A4%E0%AF%81-3
-04:53:51    drop [not Trichy district] குடிநீர் பற்றாக்குறை அபாயம்: அதிகாரிகளுக்கு முதல்வர் அறிவுரை | dinamalar.com/news/tamil-nad...ty-threat-cm-advises-officials/4397526
-04:53:51    drop [not Trichy district] அரசு பள்ளியில் உதயநிதி ஸ்டாலின் பிறந்த நாள் கொண்டாட்டம்: ஆசி | dinamani.com/all-editions/ed...95%E0%AF%8D%E0%AE%95%E0%AE%AE%E0%AF%8D
-04:53:51    drop [not Trichy district] கேரள தொழிலாளியை தாக்கிய இருவா் கைது | dinamani.com/all-editions/ed...D-%E0%AE%95%E0%AF%88%E0%AE%A4%E0%AF%81
-04:53:51    drop [not Trichy district] அனல் மின் திட்டங்கள், மின் கொள்முதலில் முறைகேடு மின்வாரியத்த | dinakaran.com/news/chief-secretary-inquiry-electricity-procurement
-04:53:51    drop [not Trichy district] பயிர்க்கடன் தள்ளுபடி சலுகைகளை பெற நாளை மறுநாள் கடைசி நாள் -  | dinakaran.com/news/tamilnadu_news/tomorrow-last-day-crop-loan
-04:53:51    drop [not Trichy district] வீட்டில் பிரசவத்தில் குழந்தையுடன் பெண் பலி இரு ஏ.டி.எஸ்.பி., | dinamalar.com/news/tamil-nad...ot-recovered-even-after-a-week/4397238
-04:53:51    drop [not Trichy district] தொடக்க கல்வித்துறை சார்பில் மாவட்டத்தில் சிறந்த 3 பள்ளிகளுக் | dinakaran.com/district/salem-081226-2/amp
-04:53:51    drop [not Trichy district] மக்கள் குறைதீர் முகாமில் 526 மனுக்கள் குவிந்தன - Dinakaran | dinakaran.com/district/namakkal-081226-3
-04:53:51    drop [not Trichy district] பொங்கல் பரிசு தொகுப்பில் மீண்டும் வெல்லம்; ஜவாஹிருல்லா கோரிக | dinakaran.com/news/jawahirullah-request-jaggery-pongal-gift/amp
-04:53:51    drop [not Trichy district] பள்ளி, கல்லூரி மாணவர்களுக்கு கவிதை, கட்டுரை, பேச்சு போட்டி - | dinakaran.com/district/namakkal-081226-2
-04:53:51    drop [not Trichy district] பனியின் தாக்கம் அதிகரிப்பால் கொள்ளு விளைச்சல் அமோகம் - Dinak | dinakaran.com/district/krishnagiri-081226-3
-04:53:51    drop [not Trichy district] பொதுப்பாதை ஆக்கிரமிப்புகளை அகற்றக்கோரி பொதுமக்கள் மனு | dinakaran.com/district/krishnagiri-081226-2/amp
-04:53:51    drop [not Trichy district] கொடிநாள் நிதியாக ரூ.1.16 கோடி வசூல் | dinakaran.com/district/dharmapuri-081226-3/amp
-04:53:51    drop [not Trichy district] மூளைச்சாவு அடைந்தவரின் உடல் உறுப்புகள் தானம் | dinamani.com/all-editions/ed...%E0%AE%BE%E0%AE%A9%E0%AE%AE%E0%AF%8D-5
-04:53:51    drop [not Trichy district] ராகுல்காந்தியை விமா்சிக்க திமுகவுக்கு தகுதியில்லை! - செ. ஜோத | dinamani.com/all-editions/ed...8E%E0%AE%AE%E0%AF%8D%E0%AE%AA%E0%AE%BF
-04:53:51    drop [not Trichy district] ஜனவரியில் ஸ்டிரைக் அரசு பணியாளர் சங்க பிரதிநிதிகளிடம் பேசி த | dinakaran.com/news/january-g...mployees-strike-union-veerapandian/amp
-04:53:51    drop [not Trichy district] ‘கொடை’ ஏரியில் பழுதான ‘ஏரோட்டர்’ இயந்திரம் | dinamalar.com/news/tamil-nad...r-engine-damaged-in-ghodi-lake/4397501
-04:53:51    drop [same event already posted] பட்டா பெயா் மாற்றத்துக்கு ரூ. 2 ஆயிரம் லஞ்சம்: விஏஓ கைது | dinamani.com/all-editions/ed...3-%E0%AE%95%E0%AF%88%E0%AE%A4%E0%AF%81
-04:53:51    drop [not Trichy district] சிற்றாறு அரசு ரப்பா் கழகக் குடியிருப்பில் தொழிலாளி சடலம்: போ | dinamani.com/all-editions/ed...9A%E0%AE%BE%E0%AE%B0%E0%AE%A3%E0%AF%88
-04:53:51    drop [not Trichy district] செங்கத்தில் தெருநாய்கள், குரங்குகள் தொல்லையால் பொதுமக்கள் அவ | dinamani.com/all-editions/ed...D-%E0%AE%85%E0%AE%B5%E0%AE%A4%E0%AE%BF
-04:53:51    drop [not Trichy district] பெரும்பாலான தனியாா் இடங்களில் உள்ள சீமைக் கருவேல மரங்கள் அகற | dinamani.com/all-editions/ed...B2%E0%AF%8D%E0%AE%B5%E0%AE%AE%E0%AF%8D
-04:53:51    drop [not Trichy district] கடையநல்லூர் அருகே 11ம் தேதி முன்னோடி மனுக்கள் பெறும் முகாம் | dinakaran.com/district/tirunelveli-081226-2/amp
-04:53:51    drop [same event already posted] ஆளும் கட்சி எம்.எல்.ஏ., என்றால் வழக்கு பதிவு செய்ய முடியாதா? | dinamalar.com/news/tamil-nad...g-party-is-an-mla-hc-to-police/4397517
-04:53:51    drop [not Trichy district] பி.எஸ்.ஆர்.பொறியியல் கல்லூரியில் சர்வதேச கருத்தரங்கம் | dinakaran.com/district/viruthunagar_081226_3/amp
-04:53:51    drop [not Trichy district] முன்னாள் படை வீரர்களுக்கு நலத்திட்ட உதவிகள் வழங்கல் | dinakaran.com/district/theni-081226-3/amp
-04:53:51    drop [not Trichy district] உரம் பயன்பாட்டு திறன் அதிகரிப்பு வழிமுறைகள் - Dinakaran | dinakaran.com/district/theni-081226-1
-04:53:51    drop [not Trichy district] ஹைமாஸ் விளக்கை சீரமைக்க கோரிக்கை - Dinakaran | dinakaran.com/district/ramanathapuram-081226-1
-04:53:51    drop [not Trichy district] மகாமக கலையரங்கத்தை சீரமைக்க நடவடிக்கை! அமைச்சா் வினோத் தகவல் | dinamani.com/all-editions/ed...A4%E0%AE%95%E0%AE%B5%E0%AE%B2%E0%AF%8D
-04:53:51 list: 6 new + 0 earlier news not posted yet
-04:53:51    1. [மின்தடை] மணிகண்டம், பேட்டவாய்த்தலையில் இன்று மின்தடை (தினமணி)
-04:53:51    2. [விபத்து] ரயிலில் அடிபட்டு அடையாளம் தெரியாத நபா் உயிரிழப்பு (தினமணி)
-04:53:51    3. [குற்றம்] திருச்சி மத்திய சிறை கைதி உயிரிழப்பு (தினமணி)
-04:53:51    4. [பொது] 80 ஆண்டுகளாக வசிக்கும் வீடுகளை அகற்ற எதிா்ப்பு! ஆட்சியரகம் அருகே இந்தி (தினமணி)
-04:53:51    5. [பொது] நம் வாழ்வு மலர வரம் தருவார் பரிமள ரங்கர்! - மனதுக்கு நிம்மதி தரும் மால (விகடன்)
-04:53:51    6. [பொது] திருச்சி- காரைக்கால் டெமு ரெயில் சேவையில் மாற்றம் (தினத்தந்தி)
-04:53:51 automatic pick (owner 2 Nov): no e-mail - the top 4 are written at once
-ROUND=2026-12-08_04
-04:53:53 a round time was skipped by GitHub since the last round - this round writes 4 (its own 3 + the skipped round's)
-04:53:53 round 2026-12-08_04 (at least 4, up to 3 more of well-watched topics): 6 news to choose from (0 from earlier rounds), ranked by this page's insights
-04:53:53   PICK   1.  17.6 [power_cut +1.40 page] மணிகண்டம், பேட்டவாய்த்தலையில் இன்று மின்தடை
-04:53:53   PICK   2.  14.8 [accident +0.94 page] ரயிலில் அடிபட்டு அடையாளம் தெரியாத நபா் உயிரிழப்பு
-04:53:53   PICK   3.  13.7 [crime +0.67 page] திருச்சி மத்திய சிறை கைதி உயிரிழப்பு
-04:53:53   PICK   4.   8.1 [politics +0.02 page] 80 ஆண்டுகளாக வசிக்கும் வீடுகளை அகற்ற எதிா்ப்பு! ஆட்சியரகம் அ
-04:53:53   PICK   5.   4.0 [other +0.00 pattern] நம் வாழ்வு மலர வரம் தருவார் பரிமள ரங்கர்! - மனதுக்கு நிம்மதி
-04:53:53          6.   3.0 [other +0.00 pattern] திருச்சி- காரைக்கால் டெமு ரெயில் சேவையில் மாற்றம்
-04:53:53 decided: automatic: top 4 of 6 by insights + 1 power cut -> 5 news to write and post
-PICK_URLS=https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/07/%E0%AE%AE%E0%AE%A3%E0%AE%BF%E0%AE%95%E0%AE%A3%E0%AF%8D%E0%AE%9F%E0%AE%AE%E0%AF%8D-%E0%AE%AA%E0%AF%87%E0%AE%9F%E0%AF%8D%E0%AE%9F%E0%AE%B5%E0%AE%BE%E0%AE%AF%E0%AF%8D%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%B2%E0%AF%88%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D-%E0%AE%87%E0%AE%A9%E0%AF%8D%E0%AE%B1%E0%AF%81-%E0%AE%AE%E0%AE%BF%E0%AE%A9%E0%AF%8D%E0%AE%A4%E0%AE%9F%E0%AF%88 https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/07/ரயிலில்-அடிபட்டு-அடையாளம்-தெரியாத-நபா்-உயிரிழப்பு https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/07/திருச்சி-மத்திய-சிறை-கைதி-உயிரிழப்பு-4 https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/07/80-ஆண்டுகளாக-வசிக்கும்-வீடுகளை-அகற்ற-எதிா்ப்புஆட்சியரகம்-அருகே-இந்திய-கம்யூ-கட்சியினா்-குடியேறும்-போராட்டம் https://www.vikatan.com/spiritual/parimala-ranganathar-temple-tiruindaloor
-04:57:56 2 picked news refused by the writer - not offered again
-04:57:56 3 listed news now in the Sheet
-04:58:06 instagram duplicate check trichy: 50 recent posts read
-04:58:06 verify 2026-12-08_04: 0 of 5 picked news posted, 2 skipped on purpose, 3 waiting for their posting start
-04:58:06    WAITING C7e50376: waiting RN-368: night: only urgent news posts outside 06:00-22:00 IST (owner 27 Nov) - 80 ஆண்டுகளாக வசிக்கும் வீடுகளை அகற்ற எதிா்ப்பு! ஆட்சியரகம் அ
-04:58:06    WAITING Cd76cace: waiting RN-370: night: only urgent news posts outside 06:00-22:00 IST (owner 27 Nov) - ரயிலில் அடிபட்டு அடையாளம் தெரியாத நபா் உயிரிழப்பு
-04:58:06    WAITING Ced919e0: waiting RN-369: night: only urgent news posts outside 06:00-22:00 IST (owner 27 Nov) - திருச்சி மத்திய சிறை கைதி உயிரிழப்பு
-04:58:06    SKIPPED C9865853: skipped: the writer refused it - not filed: not Trichy district news (the story's first lines name another place and no Trichy place) - நம் வாழ்வு மலர வரம் தருவார் பரிமள ரங்கர்! - மனதுக்கு நிம்மதி
-04:58:06    SKIPPED Cc9ccc70: skipped: the writer refused it - not filed: duplicate after write - மணிகண்டம், பேட்டவாய்த்தலையில் இன்று மின்தடை
+06:31:57 round 2026-12-08_06: news published 08 Dec 04:50 -> 08 Dec 06:31 (ஒன்இந்தியா, தினமலர், தினமணி, தினகரன், தினத்தந்தி, மாலைமலர், இந்து தமிழ், பாலிமர், விகடன், ஏபிபி நாடு, நியூஸ்18 தமிழ், இந்தியன் எக்ஸ்பிரஸ் தமிழ், புதிய தலைமுறை, தந்தி டிவி, சமயம் தமிழ் - Trichy)
+06:31:57    + news published since 07 Dec 06:31 that no earlier round found (listed / indexed late) - never one already listed or posted
+06:31:57 insights 2026-12-08T06:31+05:30 (383 reels): topic weights {'accident': 0.92, 'crime': 0.66, 'power_cut': 1.23, 'civic': -0.25, 'education': -0.5, 'sports_culture': -0.03, 'politics': 0.01, 'weather': -0.5, 'temple': -0.27, 'poultry_agri': -0.5, 'jobs': -0.5}; best openings ['🚨 குழுமணியில் விவசாயி வெட்டிக் கொலை: ஒரே குடும்பத்தைச் சேர்ந்த 5 பேர் சரண்', '🚨 திருச்சி அருகே போதாவூரில் விவசாயி வெட்டிக் கொலை']
+06:33:59 open search 'திருச்சி' (from_google): 14 links from our outlets
+06:33:59 town searches (மணப்பாறை, ஸ்ரீரங்கம், லால்குடி, முசிறி (+Google), துறையூர் (+Google), திருவெறும்பூர், மண்ணச்சநல்லூர்): 14 links from our outlets
+06:33:59 search links: 30 Google links decoded, 0 not decoded, 90 known from an earlier round, 0 left for the next round, 17 of another district by their headline (not opened)
+06:33:59 98 links on the two papers' Trichy pages
+06:35:20 skipped: not Trichy district=33, published before this window=20, already posted=14, same event already posted=8, checked in an earlier round=8, power cut - posted automatically=3, only a headline=2, state-wide / other district=1, no title=1
+06:35:20    drop [not Trichy district] ஈச்சவாரி கிராமத்திற்கு மினி பஸ் கேட்டு மனு | dinamalar.com/news/tamil-nad...r-mini-bus-to-ichavari-village/4397586
+06:35:20    drop [not Trichy district] ஸ்கூட்டர் டிக்கியை உடைத்து ரூ.50,000 திருடிய 2 பேர் கைது | dinamalar.com/news/tamil-nad...ki-and-steal-rs-50000-arrested/4397580
+06:35:20    drop [not Trichy district] குடிநீர் குழாய் சரி செய்யப்படுமா? | dinamalar.com/news/tamil-nad...ill-the-water-pipe-be-repaired/4397535
+06:35:20    drop [not Trichy district] 8.12.1976: தமிழ்நாட்டுக்கு தேங்காய் எண்ணை, கொப்பரை அனுப்ப கே | dinamani.com/half-century-ag...of-coconut-oil-and-copra-to-tamil-nadu
+06:35:20    drop [same event already posted] ஆளுங்கட்சி எம்எல்ஏக்களுக்கு எதிரான புகாா்கள் மீதும் நடவடிக்க | dinamani.com/tamilnadu/2026/...s-against-ruling-party-mlas-high-court
+06:35:20    drop [not Trichy district] இன்றைய ராசி பலன் 8 டிசம்பர் 2026 : அமாவாசை நாளில் 12 ராசிகளு | tamil.samayam.com/astrology/...zodiac-signs/articleshow/136533826.cms
+06:35:20    drop [not Trichy district] அடுத்த 2.5 ஆண்டுகளில் யமுனை ஆற்றின் 26 கி.மீ. நீளப் பகுதி தூ | dinamani.com/newdelhi/2026/D...e-next-25-years-minister-parvesh-verma
+06:35:20    drop [not Trichy district] பொது நிகழ்ச்சிகளில் இனி பங்கேற்பதில்லை: நீதிபதி ஜி.ஆா்.சுவாம | dinamani.com/tamilnadu/2026/...n-public-events-justice-gr-swaminathan
+06:35:20    drop [not Trichy district] படைவீரர் கொடி நாள் நிதி - Dinakaran | dinakaran.com/district/thanjavur-081226-1
+06:35:20    drop [not Trichy district] கருகிய பயிரில் இரைதேடும் மாடுகள் மெளண்ட் சீயோன் பள்ளியில் மக | dinakaran.com/district/pudukottai/pudukkottai-081226-1
+06:35:20    drop [not Trichy district] காணாமல் போன 95 கைப்பேசிகள் மீட்பு | dinamani.com/virudhunagar/20...80%E0%AE%9F%E0%AF%8D%E0%AE%AA%E0%AF%81
+06:35:20    drop [not Trichy district] குழித்துறையில் இன்று மின் நிறுத்தம் | dinamani.com/all-editions/ed...A4%E0%AF%8D%E0%AE%A4%E0%AE%AE%E0%AF%8D
+06:35:20    drop [not Trichy district] நடுவக்குறிச்சியில் இன்று மின் நிறுத்தம் | dinamani.com/tenkasi/2026/De...A4%E0%AF%8D%E0%AE%A4%E0%AE%AE%E0%AF%8D
+06:35:20    drop [not Trichy district] டிஎன்பிஎஸ்சி தோ்வில் வெற்றி பெற்றவா்களுக்கு பணிநியமன ஆணை: ஆ | dinamani.com/all-editions/ed...BF%E0%AE%A9%E0%AE%BE%E0%AE%BE%E0%AF%8D
+06:35:20    drop [not Trichy district] ‛ஆமைக்கறி உண்டேன் என புஹஹா சிரிப்புடன் பேசும் சீமானை அணுக மற | dinamalar.com/news/tamil-nad...ers-approaching-seeman-answers/4397528
+06:35:20    drop [not Trichy district] மாணவிக்கு பாலியல் தொந்தரவு இளைஞருக்கு 20 ஆண்டுகள் சிறை | dinamani.com/all-editions/ed...D-%E0%AE%9A%E0%AE%BF%E0%AE%B1%E0%AF%88
+06:35:20    drop [not Trichy district] நாளைய மின்தடை: திருநின்றவூா் | dinamani.com/thiruvallur/202...%E0%AE%B5%E0%AF%82%E0%AE%BE%E0%AF%8D-2
+06:35:20    drop [not Trichy district] காவல் கட்டுப்பாட்டு அறைக்கு போலி மிரட்டல் அழைப்பு: முன்னாள்  | dinamani.com/all-editions/ed...D-%E0%AE%95%E0%AF%88%E0%AE%A4%E0%AF%81
+06:35:20    drop [not Trichy district] செம்பட்டியில் நாளை மின் தடை | dinamani.com/all-editions/ed...9%E0%AF%8D-%E0%AE%A4%E0%AE%9F%E0%AF%88
+06:35:20    drop [not Trichy district] சூளை உரிமையாளரிடம் பணம் பறித்த 2 பேர் கைது - Dinakaran | dinakaran.com/district/salem-081226-1
+06:35:20    drop [not Trichy district] பொதுப்பாதை ஆக்கிரமிப்புகளை அகற்றக்கோரி பொதுமக்கள் மனு - Dina | dinakaran.com/district/krishnagiri-081226-2
+06:35:20    drop [not Trichy district] மாவட்டத்தில் கடந்த ஆண்டு கொடி நாள் வசூல் ரூ.1.28 கோடி - Dina | dinakaran.com/district/krishnagiri-081226-1
+06:35:20    drop [not Trichy district] ஜனவரியில் ஸ்டிரைக் அரசு பணியாளர் சங்க பிரதிநிதிகளிடம் பேசி த | dinakaran.com/news/january-g...nt-employees-strike-union-veerapandian
+06:35:20    drop [not Trichy district] முன்னாள் படை வீரர்களுக்கு நலத்திட்ட உதவிகள் வழங்கல் - Dinaka | dinakaran.com/district/theni-081226-3
+06:35:20    drop [not Trichy district] தோல்வியிலும் துளிர்த்த ‘லேசர்’ தொழில்நுட்பம்: ‘நோபல்’ பரிசு  | dinamalar.com/news/tamil-nad...ize-winning-scientist-is-proud/4397389
+06:35:20    drop [not Trichy district] மாயமான விமானத்தை மீண்டும் தேடத் தொடங்கிய மலேசியா! 12 ஆண்டுகள | tamil.oneindia.com/news/inte...-went-missing-12-years-ago-851651.html
+06:35:20    drop [not Trichy district] தந்தை மாயம் மகன் புகார் | dinamalar.com/news/tamil-nad...s-disappearance-sons-complaint/4397277
+06:35:20    drop [not Trichy district] ஸ்ரீமுஷ்ணம் தாலுகா அலுவலகத்தில் சிவனடியார்கள் உள்ளிருப்பு போ | dinamalar.com/news/tamil-nad...est-at-srimushnam-taluk-office/4397245
+06:35:20    drop [not Trichy district] இஸ்லாமிய மதம் குறித்து சர்ச்சை போஸ்ட்.. சவுதியில் மரண தண்டனை | tamil.oneindia.com/news/inte...ily-gave-her-grand-welcome-851641.html
+06:35:20    drop [not Trichy district] பட்டா இல்லாததால் 10 ஆண்டுகளாக மின் இணைப்பு பெற முடியவில்லை!  | dinamani.com/all-editions/ed...81%E0%AE%95%E0%AE%BE%E0%AE%BE%E0%AF%8D
+06:35:20 list: 2 new + 1 earlier news not posted yet
+06:35:20    1. [பொது] பூங்காவில் கழிவுநீர் உந்து நிலையம் அமைக்க எதிர்ப்பு கொட்டப்பட்டு 46வது (தினகரன்) (published 08 Dec 04:37, found only now)
+06:35:20    2. [பொது] கலெக்டர் அலுவலகத்தில் முன்னாள் படைவீரர் தேநீர் உபசரிப்பு நிகழ்ச்சி - D (தினகரன்) (published 08 Dec 04:36, found only now)
+06:35:20    3. [பொது] திருச்சி- காரைக்கால் டெமு ரெயில் சேவையில் மாற்றம் (தினத்தந்தி) (earlier)
+06:35:20 automatic pick (owner 2 Nov): no e-mail - the top 4 are written at once
+ROUND=2026-12-08_06
