@@ -54,7 +54,36 @@ def bridge_get(action, **params):
     return d
 
 
+AI_LABEL = [None]      # owner 8 Dec: Meta's "AI info" label on every post, set at posting time only (None = read config.json)
+
+
+def _ai_label_on():
+    if AI_LABEL[0] is None:
+        try:
+            AI_LABEL[0] = bool(json.loads((Path(__file__).resolve().parent.parent / "poster" / "config.json").read_text(encoding="utf-8")).get("meta_ai_label", True))
+        except Exception:
+            AI_LABEL[0] = True
+    return AI_LABEL[0]
+
+
 def ig(method, path, token, **params):
+    """the post's container gets is_ai_generated (never a carousel picture or a story); refused -> the same post once more without it"""
+    if (method == "POST" and path.endswith("/media") and params.get("media_type") != "STORIES" and not params.get("is_carousel_item")
+            and "is_ai_generated" not in params and _ai_label_on()):
+        try:
+            return _ig_raw(method, path, token, is_ai_generated="true", **params)
+        except RuntimeError as e:
+            low = str(e).lower()
+            if not ("is_ai_generated" in low or "invalid parameter" in low or "(#100)" in low or "'code': 100" in low):
+                raise      # only a refused parameter is tried again without the label - every other error as before
+            d = _ig_raw(method, path, token, **params)
+            AI_LABEL[0] = False
+            print("Instagram refused the AI label - posted without it:", str(e)[:200], flush=True)
+            return d
+    return _ig_raw(method, path, token, **params)
+
+
+def _ig_raw(method, path, token, **params):
     params["access_token"] = token
     for attempt in range(6):
         r = requests.request(method, f"{IG}/{path}", params=params if method == "GET" else None, data=params if method == "POST" else None, timeout=120)

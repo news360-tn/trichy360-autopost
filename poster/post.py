@@ -1480,13 +1480,21 @@ def collab_user():
     return CONFIG.get("collab_username", "")
 
 
+def label_refused(e):
+    """owner 8 Dec: Meta refused a parameter (error 100 / 'Invalid parameter' / names is_ai_generated) - only then the same post is
+    sent once more without the AI label; every other error is handled exactly as before (never a second try)"""
+    low = str(e).lower()
+    return "is_ai_generated" in low or "invalid parameter" in low or "(#100)" in low or "'code': 100" in low or '"code": 100' in low
+
+
 AI_LABEL_REFUSED = [False]
 
 
 def ai_label_on():
-    """owner 8 Dec: every automatic Instagram / Facebook post carries Meta's "AI info" label (the pictures are AI-made) -
-    config.json "ai_label": false switches it off"""
-    return bool(CONFIG.get("ai_label", True)) and not AI_LABEL_REFUSED[0]
+    """owner 8 Dec: every automatic Instagram / Facebook post carries Meta's "AI info" label (the pictures are AI-made), set at posting
+    time only - config.json "meta_ai_label": false switches it off. ("ai_label" is the older, separate switch for the visible AI line in
+    the caption / stamp on the picture - the owner keeps that one off.)"""
+    return bool(CONFIG.get("meta_ai_label", True)) and not AI_LABEL_REFUSED[0]
 
 
 def with_ai_label(params):
@@ -1509,12 +1517,12 @@ def create_with_collab(uid, token, params, collab):
             try:
                 r = ig("POST", f"{uid}/media", token, **extra, **p)
             except RuntimeError as e:
-                if not p.get("is_ai_generated") or ig_limit_kind(e) or "is_ai_generated" not in str(e):
+                if not p.get("is_ai_generated") or ig_limit_kind(e) or not label_refused(e):
                     raise
-                log("Instagram refused the AI label - posting without it:", str(e)[:200])      # owner 8 Dec: the label never stops a post
-                AI_LABEL_REFUSED[0] = True
-                p.pop("is_ai_generated", None)
+                p.pop("is_ai_generated", None)      # owner 8 Dec: the label never stops a post - the same post once more without it
                 r = ig("POST", f"{uid}/media", token, **extra, **p)
+                AI_LABEL_REFUSED[0] = True      # it worked without the label: no label for the rest of this run
+                log("Instagram refused the AI label - posted without it:", str(e)[:200])
             LAST_CONTAINER.clear()
             LAST_CONTAINER.update(r)
             return r["id"]

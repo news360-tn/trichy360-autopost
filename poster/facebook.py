@@ -402,17 +402,18 @@ def publish_reel(page_id, token, video_url, caption):
         raise RuntimeError(f"Facebook reel start: no video id ({str(st)[:150]})")
     _hosted_upload(token, vid, video_url, st.get("upload_url", ""))
     fin = dict(upload_phase="finish", video_id=vid, video_state="PUBLISHED", description=caption[:2200])
-    try:      # owner 8 Dec: Meta's "AI info" label, set at posting time only (config.json "ai_label": false switches it off)
-        label = bool(json.loads((Path(__file__).resolve().parent / "config.json").read_text(encoding="utf-8")).get("ai_label", True))
+    try:      # owner 8 Dec: Meta's "AI info" label, set at posting time only (config.json "meta_ai_label": false switches it off)
+        label = bool(json.loads((Path(__file__).resolve().parent / "config.json").read_text(encoding="utf-8")).get("meta_ai_label", True))
     except Exception:
         label = True
     try:
         _call("POST", f"{page_id}/video_reels", token, **(dict(fin, is_ai_generated="true") if label else fin))
     except Exception as e:
-        if not label or "is_ai_generated" not in str(e):
+        low = str(e).lower()
+        if not label or not ("is_ai_generated" in low or "invalid parameter" in low or "(#100)" in low or "'code': 100" in low):
             raise
+        _call("POST", f"{page_id}/video_reels", token, **fin)      # the label never stops a reel
         log("Facebook refused the AI label - reel published without it:", str(e)[:200])
-        _call("POST", f"{page_id}/video_reels", token, **fin)
     end = time.time() + WAIT_READY_S
     last = {}
     while time.time() < end:
