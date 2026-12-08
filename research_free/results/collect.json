@@ -3,79 +3,233 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.thanthitv.com/%E0%AE%9A%E0%AE%AE%E0%AF%80%E0%AE%AA%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%BF%E0%AE%AF-%E0%AE%9A%E0%AF%86%E0%AE%AF%E0%AF%8D%E0%AE%A4%E0%AE%BF%E0%AE%95%E0%AE%B3%E0%AF%8D/trichy-get-out-first-man-heavily-intoxicated-refuses-to-step-out-and-drives-the-car-instead-video-goes-viral",
-  "candidate filter: collected=1",
-  "to write: 1 Trichy district candidates (max 1 stories)",
-  "round: top 1 of 1 candidates",
-  "candidates waiting: 1 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.thanthitv.com/%E0%AE%9A%E0%AE%AE%E0%AF%80%E0%AE%",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/08/பைக்கில்-சென்றவா்-சாலையோரகால்வாயில்-விழுந்து-உயிரிழப்பு",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/08/தனியாா்-நிறுவனப்-பேருந்து-மீதுஇருசக்கர-வாகனம்-மோதல்முதியவா்-உயிரிழப்பு",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/08/ஸ்ரீரங்கம்-வைகுந்த-ஏகாதசி-விழாவுக்கு-3-ஆயிரம்-போலீஸாா்-பாதுகாப்பு-மாநகரக்-காவல்-ஆணையா்-தகவல்",
+  "candidate filter: collected=3",
+  "to write: 3 Trichy district candidates (max 3 stories)",
+  "round: top 3 of 3 candidates",
+  "candidates waiting: 3 Trichy; time left 79 min",
+  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
+  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
+  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})",
   "posting job started at once",
-  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 76 min",
-  "filed: 1 Trichy district stories (target 1), reels only",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 5})",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 8})",
+  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 3}, time left 77 min",
+  "filed: 3 Trichy district stories (target 3), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":1,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":3,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
-  "ok gemini/gemini-3-flash-preview (10s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3-flash-preview (10s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing ",
-  "ok gemini/gemini-3-flash-preview (8s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3-flash-preview (10s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3-flash-preview (12s)",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "ok gemini/gemini-3-flash-preview (9s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing ",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
-  "ok groq/openai/gpt-oss-120b (7s)",
+  "ok gemini/gemini-3-flash-preview (11s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
-  "ok groq/qwen/qwen3.8-27b (3s)",
+  "ok groq/openai/gpt-oss-120b (4s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok anthropic/claude-haiku-5-5",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "switching away from groq/openai/gpt-oss-120b for 10 min",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "ok anthropic/claude-haiku-5-5",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok groq/qwen/qwen3.8-27b (0s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok groq/qwen/qwen3.8-27b (4s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "ok anthropic/claude-haiku-5-5",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok groq/qwen/qwen3.8-27b (5s)",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok groq/qwen/qwen3.8-27b (0s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "ok anthropic/claude-haiku-5-5",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok groq/qwen/qwen3.8-27b (0s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "ok anthropic/claude-haiku-5-5",
+  "ok groq/qwen/qwen3.8-27b (6s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "switching away from groq/qwen/qwen3.8-27b for 10 min",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "switching away from groq/qwen/qwen3.8-27b for 10 min",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
+  "ok anthropic/claude-haiku-5-5"
  ],
  "stories": [
   {
-   "tamil_headline": "திருச்சியில் போதையில் கார் ஓட்டிய நபர்: \"நீ இறங்கு முதல்ல\" என வாக்குவாதம் செய்த வீடியோ வைரல்",
-   "english_headline": "Viral video: Drunk man drives car in Trichy, refuses to get down after verbal spat",
+   "tamil_headline": "திருச்சியில் பேருந்து மீது பைக் மோதல்: முதியவர் உயிரிழப்பு",
+   "english_headline": "Trichy: elderly man dies after two-wheeler hits parked private bus on Trichy-Karur highway",
+   "category": "Crime & Safety",
+   "location": "Trichy - Karur highway near a private hospital, Trichy district",
+   "importance": "Medium",
+   "scope": "local",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "சாலை விபத்து",
+    "loc": "திருச்சி",
+    "hl1": "பைக் மோதலில் முதியவர் உயிரிழப்பு",
+    "hl2": "திருச்சி–கரூர் சாலை",
+    "slides": [
+     {
+      "title": "என்ன நடந்தது?",
+      "lines": [
+       "திருச்சி–கரூர் நெடுஞ்சாலையில் விபத்து",
+       "சாலையோரம் நின்ற தனியார் பேருந்து மீது இருசக்கர வாகனம்",
+       "இதில் <b>முதியவர்</b> பலத்த காயமடைந்தார்"
+      ]
+     },
+     {
+      "title": "யார்? எப்போது?",
+      "lines": [
+       "உறையூர் பாத்திமா நகரைச் சேர்ந்த கலைவேந்தன் (58 வயது)",
+       "திங்கள்கிழமை இரவு <b>10 மணியளவில்</b>",
+       "தனியார் மருத்துவமனை அருகே நடந்தது"
+      ]
+     },
+     {
+      "title": "என்ன ஆனது?",
+      "lines": [
+       "மீட்டு திருச்சி அரசு மருத்துவமனைக்கு அனுப்பப்பட்டார்",
+       "மருத்துவர்கள் அவர் உயிரிழந்ததாகத் தெரிவித்தனர்",
+       "திருச்சி வடக்குப் போக்குவரத்துப் புலனாய்வுப் பிரிவு"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "திருச்சி–கரூர் நெடுஞ்சாலையில் பைக் மோதியதில் ஒரு முதியவர் உயிரிழந்தார். திங்கள்கிழமை இரவு சுமார் 10 மணியளவில் இந்த விபத்து நடந்தது. உறையூர் பாத்திமா நகரைச் சேர்ந்த 58 வயது கலைவேந்தன், தனியார் மருத்துவமனை அருகே இருசக்கர வாகனத்தில் சென்றார். அப்போது திடீரென கட்டுப்பாட்டை இழந்த அவரது வாகனம், சாலையோரம் நிறுத்தப்பட்டிருந்த தனியார் நிறுவனப் பேருந்து மீது மோதியது. பலத்த காயமடைந்த அவரை அருகிலிருந்தவர்கள் மீட்டு திருச்சி அரசு மருத்துவமனைக்கு அனுப்பினர். அங்கு மருத்துவர்கள் அவர் ஏற்கெனவே உயிரிழந்துவிட்டதாகத் தெரிவித்தனர். இதுகுறித்து திருச்சி வடக்குப் போக்குவரத்துப் புலனாய்வுப் பிரிவு போலீசார் வழக்குப் பதிந்து விசாரிக்கின்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 திருச்சி–கரூர் சாலையில் பேருந்து மீது பைக் மோதல்: முதியவர் உயிரிழப்பு\n\n📰 முழு விவரம்:\nதிருச்சி–கரூர் நெடுஞ்சாலையில் திங்கள்கிழமை இரவு சுமார் 10 மணியளவில் விபத்து நடந்தது.\nஉறையூர் பாத்திமா நகரைச் சேர்ந்த என். கலைவேந்தன் (58 வயது) இருசக்கர வாகனத்தில் தனியார் மருத்துவமனை அருகே சென்றார்.\nதிடீரென கட்டுப்பாட்டை இழந்த அவரது வாகனம், சாலையோரம் நிறுத்தப்பட்டிருந்த தனியார் நிறுவனப் பேருந்து மீது மோதியது.\nபலத்த காயமடைந்த அவரை மீட்டு திருச்சி அரசு மருத்துவமனைக்கு அனுப்பினர். அங்கு அவர் ஏற்கெனவே உயிரிழந்துவிட்டதாக மருத்துவர்கள் தெரிவித்தனர்.\n👮 நடவடிக்கை: திருச்சி வடக்குப் போக்குவரத்துப் புலனாய்வுப் பிரிவு போலீசார் வழக்குப் பதிந்து விசாரிக்கின்றனர்.\n\nTrichy-Karur highway bike crash elderly man dies | Trichy news\n📍 திருச்சி–கரூர் நெடுஞ்சாலை, திருச்சி மாவட்டம் | 8 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Accident",
+   "prompts": "A damaged two-wheeler lies crumpled against the rear bumper of a large, stationary private bus on the Trichy-Karur highway. The scene is illuminated by the harsh white glow of streetlights and police vehicle headlights, cutting through the darkness of a Monday night. The highway is a wide, multi-lane road with faded yellow lane markings, bordered by the low walls of a private hospital complex visible in the background. Several onlookers stand at a respectful distance, their silhouettes blurred against the bright lights, while two Tamil Nadu police officers in khaki uniforms stand near the front of the bus, examining the scene. The air feels tense and still. The colors are high-contrast: the deep black of the night, the bright white of the lights, the dull grey of the asphalt, and the muted blue of the bus. The camera is positioned at eye level, capturing the full extent of the collision with the damaged motorcycle in the center foreground and the bus occupying the mid-ground. The focus is sharp on the twisted metal of the two-wheeler, emphasizing the severity of the impact without showing any human injury or blood. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up shot focuses on the twisted metal frame and shattered headlight of the two-wheeler, which is wedged under the rear wheel of the private bus. The details of the damage are crisp and clear, showing the bent handlebars and broken plastic parts scattered on the asphalt. In the blurred background, the side of the bus is visible, painted in a standard commercial livery, with its rear lights glowing red. A police officer’s khaki-clad leg is partially visible at the edge of the frame, indicating the presence of law enforcement. The lighting is dramatic, with strong shadows cast by the streetlights, highlighting the texture of the road and the metallic sheen of the wrecked vehicle. The mood is somber and static, capturing the aftermath of the accident. The camera angle is slightly low, looking up at the point of impact, making the damage appear significant. No text or logos are visible on the vehicles, keeping the focus strictly on the physical evidence of the crash. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle view of the Trichy-Karur highway at night, showing the private bus parked on the shoulder with its hazard lights flashing. The damaged two-wheeler is visible in the lower left corner, small in the frame but distinct. The highway stretches into the distance, with the lights of oncoming traffic creating streaks of red and white. On the right side of the road, the illuminated signboard of the private hospital is visible, though the text is not readable, establishing the location. A group of police officers in khaki uniforms stands near the center of the road, directing traffic away from the accident site. The sky is dark and clear, with a few distant stars visible. The overall color palette is cool, dominated by blues and greys, with warm yellow accents from the streetlights. The scene conveys a sense of order and investigation, with the police managing the aftermath of the fatal accident. The camera is positioned high, providing a comprehensive view of the location and the response efforts. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/08/தனியாா்-நிறுவனப்-பேருந்து-மீதுஇருசக்கர-வாகனம்-மோதல்முதியவா்-உயிரிழப்பு",
+   "published": "2026-12-08T18:36:00.000Z",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b) - fact-check: no problems found",
+   "note": "free-model draft anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b, 13 attempt(s), 0 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261208/b94791c19917d9c8.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261208/f57a599df6a57b5b.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796756539/trichy360/z4xoqkzcifq7dhzu6jpp.jpg"
+   ]
+  },
+  {
+   "tamil_headline": "ஸ்ரீரங்கம் வைகுந்த ஏகாதசி விழாவுக்கு 3 ஆயிரம் போலீஸார் பாதுகாப்பு",
+   "english_headline": "3,000 police deployed for Srirangam Vaikunta Ekadasi festival, 2.5 lakh devotees expected",
+   "category": "Temples & Events",
+   "location": "Srirangam, Trichy district",
+   "importance": "High",
+   "scope": "",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "கோயில் விழா",
+    "loc": "ஸ்ரீரங்கம்",
+    "hl1": "ஸ்ரீரங்கத்தில் வைகுந்த ஏகாதசி பாதுகாப்பு",
+    "hl2": "3,000 போலீஸார் பணியில்",
+    "slides": [
+     {
+      "title": "பாதுகாப்பு ஏற்பாடு",
+      "lines": [
+       "ஸ்ரீரங்கம் வைகுந்த ஏகாதசி விழாவுக்கு <b>3,000 போலீஸார்</b>",
+       "மாநகரக் காவல் ஆணையர் ரூபேஷ் குமார் மீனா தகவல்",
+       "ரங்கவிலாஸ் மண்டபம் அருகே தற்காலிக புறக்காவல் நிலையம்"
+      ]
+     },
+     {
+      "title": "பக்தர்கள்",
+      "lines": [
+       "கடந்த ஆண்டு <b>2 லட்சம்</b> பக்தர்கள் வந்தனர்",
+       "இந்த ஆண்டு <b>2.5 லட்சம்</b> பக்தர்கள் வரலாம் என எதிர்பார்ப்பு"
+      ]
+     },
+     {
+      "title": "கண்காணிப்பு",
+      "lines": [
+       "கோயிலில் மொத்தம் <b>240 கண்காணிப்பு கேமராக்கள்</b>",
+       "உட்புறம் 120, வெளிப்புறம் 110, வாகன நிறுத்துமிடம் 10",
+       "24 மணி நேரமும் காவலர்கள் தீவிர கண்காணிப்பு"
+      ]
+     },
+     {
+      "title": "வாகன நிறுத்தம்",
+      "lines": [
+       "கொள்ளிடக்கரை, மூலத்தோப்பு, தெப்பக்குளம் உள்ளிட்ட இடங்களில்",
+       "முக்கியப் பிரமுகர்கள் சித்திரை வீதிகளில் நிறுத்த வேண்டும்"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "ஸ்ரீரங்கம் வைகுந்த ஏகாதசி விழாவுக்கு 3,000 போலீஸார் பாதுகாப்புப் பணியில் ஈடுபடுத்தப்படுவர். மாநகரக் காவல் ஆணையர் ரூபேஷ் குமார் மீனா இதைத் தெரிவித்தார். ரங்கவிலாஸ் மண்டபம் அருகே தற்காலிக புறக்காவல் நிலையத்தை அவர் திறந்து வைத்தார். கடந்த ஆண்டு இந்த விழாவுக்கு 2 லட்சம் பக்தர்கள் வந்தனர். இந்த ஆண்டு 2.5 லட்சம் பக்தர்கள் வரலாம் என எதிர்பார்க்கப்படுகிறது. பக்தர்களின் பாதுகாப்புக்காக கோயிலில் மொத்தம் 240 கண்காணிப்பு கேமராக்கள் பொருத்தப்பட்டுள்ளன. அவை புறக்காவல் நிலையத்தில் இருந்து கண்காணிக்கப்படும். பரமபதவாசல் திறப்பின்போது போக்குவரத்து நெரிசலைத் தவிர்க்க போதிய காவலர்கள் நியமிக்கப்பட்டுள்ளனர். இரண்டு மற்றும் நான்கு சக்கர வாகனங்களுக்கு கொள்ளிடக்கரை, மூலத்தோப்பு, தெப்பக்குளம் உள்ளிட்ட இடங்களில் வாகன நிறுத்தம் ஏற்பாடு செய்யப்பட்டுள்ளது. முக்கியப் பிரமுகர்களும் கார் அனுமதிச் சீட்டு பெற்றவர்களும் சித்திரை வீதிகளில் ஒதுக்கப்பட்ட இடங்களில் வாகனங்களை நிறுத்த வேண்டும். விழாவில் 24 மணி நேரமும் காவலர்கள் தீவிர கண்காணிப்பில் ஈடுபடுவர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🙏 ஸ்ரீரங்கத்தில் வைகுந்த ஏகாதசி: 3,000 போலீஸார் பாதுகாப்பு\n\n📰 முழு விவரம்:\nஸ்ரீரங்கம் வைகுந்த ஏகாதசி விழாவுக்கு உள்ளூர் மற்றும் வெளியூர் காவல் அதிகாரிகள், காவலர்கள் என 3,000 பேர் சுழற்சி முறையில் பணியமர்த்தப்படுவர் என மாநகரக் காவல் ஆணையர் ரூபேஷ் குமார் மீனா தெரிவித்தார். ரங்கவிலாஸ் மண்டபம் அருகே தற்காலிக புறக்காவல் நிலையத்தை அவர் திறந்து வைத்தார்.\n👥 கடந்த ஆண்டு 2 லட்சம் பக்தர்கள் வந்தனர்; இந்த ஆண்டு 2.5 லட்சம் பக்தர்கள் வரலாம் என எதிர்பார்ப்பு.\n📹 பக்தர்களின் பாதுகாப்புக்காக கோயிலின் உட்புறம் 120, வெளிப்புறம் 110, வாகன நிறுத்துமிடங்களில் 10 என மொத்தம் 240 கண்காணிப்பு கேமராக்கள் பொருத்தப்பட்டு, புறக்காவல் நிலையத்தில் இருந்து கண்காணிக்கப்படும்.\n🔭 முக்கிய வீதி சந்திப்புகளில் கண்காணிப்பு உயர்கோபுரங்கள் அமைக்கப்பட்டு, காவலர்களுக்கு பைனாக்குலர் வழங்கப்படும். ஒலிபெருக்கி மூலம் பக்தர்களுக்கு அவ்வப்போது தகவல் தெரிவிக்கப்படும்.\n🚦 பரமபதவாசல் திறப்பின்போது போக்குவரத்தை ஒழுங்குபடுத்த போதிய காவலர்கள் நியமிக்கப்பட்டுள்ளனர்.\n🅿️ இரண்டு மற்றும் நான்கு சக்கர வாகனங்களை கொள்ளிடக்கரை, மூலத்தோப்பு, சிங்கப்பெருமாள் கோயில் மைதானம், ஸ்ரீமத் ஆண்டவர் கல்லூரி மைதானம், தெப்பக்குளம், நெடுந்தெரு மந்தை ஆகிய இடங்களில் நிறுத்தலாம். யாத்ரி நிவாஸ் எதிரில் உள்ள இடங்கள் என்றும் அறிவிக்கப்பட்டுள்ளது.\n⚠️ முக்கியப் பிரமுகர்கள் மற்றும் கார் அனுமதிச் சீட்டு பெற்றவர்கள் தென்மேற்கு, தென்கிழக்கு, வடமேற்கு சித்திரை வீதிகளில் ஒதுக்கப்பட்ட இடங்களில் வாகனங்களை நிறுத்த வேண்டும்.\n👮 விழாவில் 24 மணி நேரமும் காவலர்கள் நியமிக்கப்பட்டு தீவிர கண்காணிப்பு மேற்கொள்ளப்படும்.\n\nSrirangam Vaikunta Ekadasi 3,000 police security | Trichy news\n📍 ஸ்ரீரங்கம், திருச்சி மாவட்டம் | 9 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Srirangam #TrichyNews #திருச்சி",
+   "prompts": "Cover scene: A temporary police outpost tent with a neatly lined row of khaki-uniformed Tamil Nadu police constables standing at the entrance of the Srirangam Ranganathaswamy temple's Rengavilas mandapam, its tall gopuram rising behind in the centre of the frame. A portable tent-style outpost with a folded white banner and a row of CCTV-monitor-like steel frames, plus a couple of police officers in khaki with caps seen from behind, giving the place a dignified, ready look. Devotees in colourful cotton sarees and dhotis walk in the distance on the temple's stone pavement. The temple stone walls are warm sandstone and the gopuram is painted in bright red, yellow and white stucco. Bright morning sun gives strong light and shadow, clear deep-blue sky with a few clouds, vivid natural colours, crisp detail. Professional DSLR, 35 mm, eye level, main subject large and centred, clean foreground. No readable text. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nDetail scene: A close-up of a black CCTV camera mounted high on a steel pole at the temple's outer wall, with a pair of police-issue binoculars resting on a wooden table of the temporary police outpost in the foreground, sunlight catching the lens. Behind, a blurred view of the Ranganathaswamy temple gopuram painted in red and yellow. The camera points toward the temple, suggesting the 240-camera surveillance network. Bright morning light, rich warm tones of wood and sandstone, clear blue sky, crisp detail. Professional DSLR, 35 mm, slightly high angle, main object large and centred, clean simple foreground. No readable text. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/08/ஸ்ரீரங்கம்-வைகுந்த-ஏகாதசி-விழாவுக்கு-3-ஆயிரம்-போலீஸாா்-பாதுகாப்பு-மாநகரக்-காவல்-ஆணையா்-தகவல்",
+   "published": "2026-12-08T18:34:00.000Z",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script must tell how the story ENDED, as the article's last lines say ('ஸ்ரீரங்கம் வைகுந்த ஏகாதசி விழாவுக்கு 3 ஆயிரம் போலீஸாா் பாதுகாப்பு: மாநகரக் காவல் ஆணையா் தகவல்') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown; caption misses facts of the article (put every one in 📰 முழு விவரம்): 3 ('ஸ்ரீரங்கம் வைகுந்த ஏகாதசி விழா பாதுகாப்புப் பணியில் சுழற்சி '); 3 ('இந்த ஆண்டு 2.5 லட்சம் பக்தா்கள் வருவா் என எதிா்பாா்க்கப்படுக'); 3 ('ஸ்ரீரங்கம் வைகுந்த ஏகாதசி விழாவுக்கு 3 ஆயிரம் போலீஸாா் பாதுக')",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 2 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796756547/trichy360/rjdvhbwz4ytaissnasv6.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261208/91056283fdf2980b.jpg"
+   ]
+  },
+  {
+   "tamil_headline": "திருச்சியில் பைக்கில் சென்றவர் கால்வாயில் விழுந்து உயிரிழப்பு",
+   "english_headline": "Medical representative dies after falling into roadside drain in Trichy on bike",
    "category": "Crime & Safety",
    "location": "Trichy city, Trichy district",
    "importance": "Medium",
@@ -83,51 +237,51 @@
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "வைரல் வீடியோ",
+    "cat": "விபத்து",
     "loc": "திருச்சி",
-    "hl1": "திருச்சியில் போதையில் கார் ஓட்டிய நபர்",
-    "hl2": "\"நீ இறங்கு முதல்ல\" வீடியோ",
+    "hl1": "திருச்சியில் பைக்கில் சென்றவர் மறைவு",
+    "hl2": "நெஞ்சுவலியால் கால்வாயில்",
     "slides": [
      {
       "title": "என்ன நடந்தது?",
       "lines": [
-       "திருச்சியில் போதையில் கார் ஓட்டிய நபர்",
-       "இறங்கச் சொல்லியும் கேட்காமல் வாக்குவாதம்",
-       "சமூக வலைதளங்களில் வீடியோ வைரல்"
+       "திருச்சி குண்டூர் பகுதியைச் சேர்ந்த ஜோசப் அருண் ஜெரின் (<b>40</b>)",
+       "மருத்துவப் பிரதிநிதியாக பணியாற்றினார்",
+       "செவ்வாய்க்கிழமை காலை பைக்கில் சென்றபோது நெஞ்சுவலி ஏற்பட்டது"
       ]
      },
      {
-      "title": "வைரல் வீடியோ",
+      "title": "எங்கே விழுந்தார்?",
       "lines": [
-       "\"நீ இறங்கு முதல்ல\" என போதையில் பேச்சு",
-       "சொல்லச் சொல்லக் கேட்காமல் காரை ஓட்டினார்",
-       "பொதுமக்கள் மத்தியில் பரபரப்பு"
+       "ஒத்தக்கடை போக்குவரத்து சிக்னல் அருகே பைக்கை நிறுத்த",
+       "சாலையோரக் கழிவுநீர் கால்வாயில் தவறி விழுந்து மயங்கினார்",
+       "அங்கிருந்தவர்கள் மீட்டு தனியார் மருத்துவமனைக்கு கொண்டு"
       ]
      },
      {
-      "title": "பாதுகாப்பு",
+      "title": "போலீஸ் நடவடிக்கை",
       "lines": [
-       "போதையில் வாகனம் ஓட்டுவது ஆபத்தானது",
-       "விதிமீறுவோர் மீது போலீசார் நடவடிக்கை",
-       "பாதுகாப்பாக வாகனங்களை ஓட்டுங்கள்"
+       "மருத்துவமனையில் ஏற்கெனவே உயிரிழந்தது தெரியவந்தது",
+       "கண்டோன்மென்ட் போலீஸார் வழக்குப் பதிந்து விசாரிக்கின்றனர்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சியில் மது போதையில் கார் ஓட்டிய நபரின் வீடியோ சமூக வலைதளங்களில் வைரலாகி வருகிறது. இந்நிலையில், அந்த நபர் முழு போதையில் காரை ஓட்டிச் சென்றுள்ளார். அங்கிருந்தவர்கள் அவரை காரில் இருந்து இறங்குமாறு கூறியுள்ளனர். ஆனால் அவர் \"நீ இறங்கு முதல்ல\" என்று கூறி இறங்க மறுத்து வாக்குவாதம் செய்துள்ளார். மேலும், சொல்லச் சொல்லக் கேட்காமல் அந்த நபர் போதையிலேயே காரை ஓட்டிச் சென்றுள்ளார். இதனால் அந்தப் பகுதியில் பரபரப்பு ஏற்பட்டுள்ளது. மது போதையில் வாகனம் ஓட்டுவது மற்றவர்களின் உயிருக்கும் ஆபத்தானது என்று சமூக ஆர்வலர்கள் கூறுகின்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 திருச்சியில் போதையில் கார் ஓட்டிய நபர்: \"நீ இறங்கு முதல்ல\" என வாக்குவாதம் செய்த வீடியோ வைரல்\n\n📰 முழு விவரம்:\nதிருச்சியில் மது போதையில் கார் ஓட்டிய நபர் ஒருவர், மற்றவர்களுடன் \"நீ இறங்கு முதல்ல\" என வாக்குவாதம் செய்த வீடியோ சமூக வலைதளங்களில் வைரலாகி வருகிறது. அந்த நபர் முழு போதையில் காரை ஓட்டிச் சென்றுள்ளார். அங்கிருந்தவர்கள் அவரை காரில் இருந்து இறங்குமாறு சொல்லியும் கேட்காமல், அவர் தொடர்ந்து வாக்குவாதத்தில் ஈடுபட்டுள்ளார். பின்னர் போதையிலேயே காரை ஓட்டிச் சென்றுள்ளார். இந்தச் சம்பவம் அந்தப் பகுதியில் பெரும் பரபரப்பை ஏற்படுத்தியுள்ளது.\n\n📍 இடம்: திருச்சி\n🗓️ நாள்: 08 டிசம்பர் 2026\n👮 நடவடிக்கை: வீடியோ அடிப்படையில் விசாரணை\nℹ️ மக்கள் கவனத்திற்கு: மது போதையில் வாகனம் ஓட்டுவது சட்டப்படி குற்றம் மற்றும் உயிருக்கு ஆபத்தானது.\n\nதேவைப்படுவோருக்கு Share செய்யுங்கள்\n\nTrichy drunk driving viral video | Trichy news\n📍 Trichy city, Trichy district | 08 December 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyCity #ViralVideo #திருச்சி",
-   "prompts": "A Trichy city road in bright morning sun shows a silver-grey hatchback car stopped at the kerb, its driver's door half open and the driver still seated behind the wheel, seen from behind through the windscreen. In the foreground a two-wheeler and an autorickshaw wait at a junction lined with low shops and a green-painted wall. Two men in shirts, one in a bright blue shirt and one in a white shirt, stand a few steps away from the car, seen from behind and slightly far, looking at the car and arguing with their hands raised. Behind them a red-and-yellow TNSTC town bus passes on the road. The sky is clear deep blue with a few clouds, and the light is strong with crisp shadows on the tarmac. Colours are vivid but natural: the car's silver paint, the blue shirt, the red bus. Camera: professional DSLR, 35 mm, eye level, the car large and in the centre, a clean simple foreground of tarmac. No readable text. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide view of a Trichy city street at golden hour, with warm soft light across the road and a clear sky. A grey car sits stopped in the middle of the lane, its engine apparently idling, with its driver visible only as a dark silhouette at the wheel. On the pavement, a few onlookers in colourful sarees and shirts stand at a distance, seen from the side and slightly blurred. A police constable in khaki uniform walks toward the car from the left, far away. Shops with painted walls and a tall tree frame the scene, and a two-wheeler is parked on the kerb. The mood is tense but calm, with rich colours and clear detail. Camera: professional DSLR, 35 mm, slightly high angle, the car large in the centre, clean foreground of road. No readable text. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.thanthitv.com/%E0%AE%9A%E0%AE%AE%E0%AF%80%E0%AE%AA%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%BF%E0%AE%AF-%E0%AE%9A%E0%AF%86%E0%AE%AF%E0%AF%8D%E0%AE%A4%E0%AE%BF%E0%AE%95%E0%AE%B3%E0%AF%8D/trichy-get-out-first-man-heavily-intoxicated-refuses-to-step-out-and-drives-the-car-instead-video-goes-viral",
-   "published": "",
-   "verification": "DRAFT (gemini/gemini-3-flash-preview + proofread groq/qwen/qwen3.8-27b) - NOT CLEAN, held from posting - problems: not grounded: only 44% of the words come from the article (e.g. கார், நபரின், சமூக, வலைதளங்களில், வருகிறது); use the article's own words and facts",
-   "note": "free-model draft gemini/gemini-3-flash-preview + proofread groq/qwen/qwen3.8-27b, 4 attempt(s), 1 validator problem(s)",
+   "reel_script": "திருச்சியில் பைக்கில் சென்ற மருத்துவப் பிரதிநிதி ஜோசப் அருண் ஜெரின் கால்வாயில் விழுந்து உயிரிழந்தார். குண்டூர் பகுதியைச் சேர்ந்த 40 வயது ஜோசப் அருண் ஜெரின் செவ்வாய்க்கிழமை காலை பைக்கில் சென்றுகொண்டிருந்தார். குண்டூரில் இருந்து கண்டோன்மென்ட் நோக்கி அவர் ஒத்தக்கடை போக்குவரத்து சிக்னலுக்கு வந்தபோது திடீரென நெஞ்சுவலி ஏற்பட்டது. முன்னால் சென்ற வாகனங்களுக்கு எச்சரிக்கை கொடுத்துவிட்டு, பைக்கை ஓரமாக நிறுத்த முயன்றார். அப்போது சாலையோரக் கழிவுநீர் கால்வாயில் தவறி விழுந்து மயங்கினார். அங்கிருந்தவர்கள் அவரை மீட்டு அருகிலுள்ள தனியார் மருத்துவமனைக்கு கொண்டு சென்றனர். ஆனால் அதற்குள் அவர் உயிரிழந்துவிட்டது மருத்துவமனையில் தெரியவந்தது. இதுகுறித்து கண்டோன்மென்ட் போலீஸார் வழக்குப் பதிந்து விசாரிக்கின்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 திருச்சியில் நெஞ்சுவலியால் பைக்கில் சென்றவர் கால்வாயில் விழுந்து உயிரிழப்பு\n\n📰 முழு விவரம்:\nதிருச்சி குண்டூர் பகுதியைச் சேர்ந்த மருத்துவப் பிரதிநிதி ஜோசப் அருண் ஜெரின் (40 வயது) செவ்வாய்க்கிழமை காலை பைக்கில் சென்றபோது திடீரென நெஞ்சுவலி ஏற்பட்டது.\nஒத்தக்கடை போக்குவரத்து சிக்னல் அருகே பைக்கை ஓரமாக நிறுத்த முயன்றபோது சாலையோரக் கழிவுநீர் கால்வாயில் தவறி விழுந்து மயங்கினார்.\nஅங்கிருந்தவர்கள் அவரை மீட்டு அருகிலுள்ள தனியார் மருத்துவமனைக்கு கொண்டு சென்றனர். ஆனால் அவர் ஏற்கெனவே உயிரிழந்தது தெரியவந்தது.\n📍 இடம்: ஒத்தக்கடை போக்குவரத்து சிக்னல், திருச்சி\n🗓️ நாள்: செவ்வாய்க்கிழமை\n👮 நடவடிக்கை: கண்டோன்மென்ட் போலீஸார் வழக்குப் பதிந்து விசாரிக்கின்றனர்.\n\nTrichy medical rep dies after falling into drain | Trichy news\n📍 திருச்சி, திருச்சி மாவட்டம் | 8 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Ottakadai",
+   "prompts": "A Tamil Nadu traffic police constable in khaki uniform stands beside a parked red-and-black two-wheeler on a busy Trichy city road near a traffic signal at bright morning sunlight, a stone-lined roadside drain running beside the pavement with fresh grey concrete edges, a row of green trees and a yellow-and-white TNSTC town bus blurred in the background, a few autorickshaws and two-wheelers passing in the distance, the rider's helmet resting on the bike seat, calm and respectful mood with softer daylight and muted but natural tones, clear deep-blue sky with a few clouds, shot as a professional DSLR 35 mm at eye level with the bike large and central in frame, clean simple foreground, no visible text, people seen from behind and far away. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up of a motorcycle's front wheel and handlebar parked on the edge of a concrete roadside sewage drain in Trichy city, the drain's grey stone walls and dark water flow visible below, a kerb painted white and a small traffic signal pole in the background, soft morning light with strong shadows across the road surface, muted, respectful tones with natural colours of the green roadside plants, crisp detail on the metal and concrete, shot as a professional DSLR 35 mm from a low angle with the bike handlebar large in the centre, clean simple foreground, no readable text, no people in focus. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nWide shot of a busy Trichy city junction with a traffic signal post, a roadside open drain running along the footpath, a few two-wheelers and an autorickshaw stopped at a distance, a row of shops with painted walls, green trees and a clear blue sky above, seen from a different angle across the road, calm and respectful mood with soft golden-hour daylight, vivid yet natural colours of the street scene, shot as a professional DSLR 35 mm at eye level with the drain and road centred, people only far away and seen from behind, no readable text. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/08/பைக்கில்-சென்றவா்-சாலையோரகால்வாயில்-விழுந்து-உயிரிழப்பு",
+   "published": "2026-12-08T18:34:00.000Z",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 0 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261208/7a8de36c132a5de3.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261208/b5034b195c044fcc.jpg"
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796756587/trichy360/bdgolht0htgsqy5e6v0w.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796756594/trichy360/bpal9m3vwbstluly6zll.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796756599/trichy360/d98wljgqzbg1n4jz3mcu.jpg"
    ]
   }
  ]
