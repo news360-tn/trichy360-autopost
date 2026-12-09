@@ -3,12 +3,12 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://tamil.indianexpress.com/tamilnadu/trichy-corporation-seals-3-shops-chatram-bus-stand-rent-arrears-14-50-lakhs-12881667",
+  "manual link added: https://www.dinamalar.com/news/tamil-nadu-district-news-trichirappalli/tvk-executive-s-closet-faces-public-outcry/4399191",
   "candidate filter: collected=1",
   "to write: 1 Trichy district candidates (max 1 stories)",
   "round: top 1 of 1 candidates",
   "candidates waiting: 1 Trichy; time left 79 min",
-  "try (N) manual=True: https://tamil.indianexpress.com/tamilnadu/trichy-corporation",
+  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-district-news-tric",
   "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})",
   "posting job started at once",
   "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 76 min",
@@ -19,88 +19,95 @@
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3.6-flash (16s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3.6-flash (33s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3.6-flash (23s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
-  "ok gemini/gemini-3.5-flash (24s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
-  "ok gemini/gemini-3-flash-preview (4s)",
+  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3-flash-preview (10s)",
+  "ok groq/openai/gpt-oss-120b (6s)",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "ok groq/openai/gpt-oss-120b (6s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3-flash-preview (7s)",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "switching away from groq/openai/gpt-oss-120b for 10 min",
+  "ok groq/qwen/qwen3.8-27b (1s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "switching away from groq/qwen/qwen3.8-27b for 10 min",
+  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
  ],
  "stories": [
   {
-   "tamil_headline": "திருச்சியில் ரூ.14.50 லட்சம் வாடகை பாக்கி: சத்திரம் பேருந்து நிலைய 3 கடைகளுக்கு சீல்",
-   "english_headline": "Trichy Corporation seals 3 shops in Chathiram bus stand complex over Rs 14.50 lakh rent default",
+   "tamil_headline": "த.வெ.க. நிர்வாகியின் பிறந்தநாள் அலப்பறை: பொதுமக்கள் அதிருப்தி",
+   "english_headline": "TVK functionary's birthday celebrations in Trichy anger residents",
    "category": "Civic Issues",
-   "location": "Chathiram bus stand, Trichy district",
+   "location": "Trichy city, Trichy district",
    "importance": "Medium",
-   "scope": "local",
+   "scope": "",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "மாநகராட்சி நடவடிக்கை",
-    "loc": "சத்திரம் பேருந்து நிலையம்",
-    "hl1": "சத்திரத்தில் 3 கடைகளுக்கு சீல்",
-    "hl2": "ரூ.14.50 லட்சம் வாடகை பாக்கி",
+    "cat": "பொதுமக்கள் அதிருப்தி",
+    "loc": "திருச்சி",
+    "hl1": "திருச்சியில் த.வெ.க. நிர்வாகி அலப்பறை",
+    "hl2": "பொதுமக்கள் கடும் அதிருப்தி",
     "slides": [
      {
       "title": "என்ன நடந்தது?",
       "lines": [
-       "சத்திரம் பேருந்து நிலைய வணிக வளாகத்தில் <b>3 கடைகளுக்கு சீல்</b>",
-       "ரூ.<b>14.50 லட்சம்</b> வாடகை பாக்கி நிலுவை",
-       "மாநகராட்சி அதிகாரிகள் அதிரடி நடவடிக்கை"
+       "த.வெ.க. நிர்வாகி செந்தில் (37 வயது), பிறந்தநாள் கொண்டாடினார்",
+       "ராகேவந்திரா கோவிலில் <b>தங்கத்தேர்</b> இழுத்து வழிபாடு",
+       "வயலூர் சாலையில் த.வெ.க.வினர் திரண்டனர்"
       ]
      },
      {
-      "title": "ஏன் நடவடிக்கை?",
+      "title": "சாலைகளில் அலப்பறை",
       "lines": [
-       "வணிக வளாகத்தில் <b>30-க்கும் மேற்பட்ட</b> கடைகள் உள்ளன",
-       "3 கடைகளின் உரிமையாளர்கள் பல மாதங்களாக வாடகை கட்டவில்லை",
-       "மாநகராட்சி நோட்டீஸ் அனுப்பியும் தொகை செலுத்தவில்லை"
+       "அரசு மருத்துவமனை சாலையில் சிவப்பு கம்பளம் விரிப்பு",
+       "மகளிர் அணியினர் மலர் தூவி, பட்டாசு வெடித்து வரவேற்பு",
+       "போக்குவரத்து நெரிசல் ஏற்பட்டது"
       ]
      },
      {
-      "title": "யார் பூட்டினர்?",
+      "title": "போஸ்டர் அலங்கோலம்",
       "lines": [
-       "மண்டலம் 1 <b>ஸ்ரீரங்கம் கோட்ட</b> அதிகாரிகள் சீல் வைத்தனர்",
-       "உதவி வருவாய் அலுவலர், வருவாய் உதவியாளர்கள் பங்கேற்பு",
-       "முறையாக வாடகை செலுத்துமாறு ஆணையர் அறிவுறுத்தல்"
+       "திருச்சி மாநகர் முழுவதும் <b>மெகா சைஸ்</b> போஸ்டர்கள்",
+       "தொடர்ந்து <b>மூன்று நாட்கள்</b> கொண்டாட்டம்",
+       "பொதுமக்கள் கடும் அதிருப்தி அடைந்தனர்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சி சத்திரம் பேருந்து நிலைய வணிக வளாகத்தில் ரூ.14.50 லட்சம் வாடகை பாக்கி வைத்திருந்த 3 கடைகளுக்கு மாநகராட்சி அதிகாரிகள் சீல் வைத்தனர். சத்திரம் பேருந்து நிலைய வளாகத்தில் திருச்சி மாநகராட்சிக்கு சொந்தமான இடத்தில் வணிக வளாகம் இயங்கி வருகிறது. இந்த வணிக வளாகத்தில் 30-க்கும் மேற்பட்ட கடைகள் உள்ளன. இங்குள்ள கடைகளுக்கு மாநகராட்சி சார்பில் ஒவ்வொரு மாதமும் வாடகை வசூல் செய்யப்படுகிறது. இந்நிலையில், அங்குள்ள 3 கடை உரிமையாளர்கள் கடந்த சில மாதங்களாகத் தொடர்ந்து வாடகை செலுத்தாமல் இருந்து வந்தனர். இதையடுத்து திருச்சிராப்பள்ளி மாநகராட்சி அதிகாரிகள் சம்பந்தப்பட்ட கடை உரிமையாளர்களுக்கு முறையாக நோட்டீஸ் அனுப்பினர். இருப்பினும் வாடகைத் தொகையைச் செலுத்தாததால், மண்டலம் 1 ஸ்ரீரங்கம் கோட்ட உதவி வருவாய் அலுவலர் மற்றும் வருவாய் உதவியாளர்கள் நேரில் சென்று 3 கடைகளையும் பூட்டி சீல் வைத்தனர். மாநகராட்சி கடை வாடகைதாரர்கள் முறையாக வாடகை தொகையைச் செலுத்தி இது போன்ற நடவடிக்கைகளைத் தவிர்க்க வேண்டும் என்று மாநகராட்சி ஆணையர் நே பொன்மணி கேட்டுக்கொண்டார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🏢 திருச்சியில் ரூ.14.50 லட்சம் வாடகை பாக்கி: 3 கடைகளுக்கு மாநகராட்சி அதிகாரிகள் சீல்\n\n📰 முழு விவரம்:\nதிருச்சி சத்திரம் பேருந்து நிலைய வணிக வளாகத்தில் உள்ள 30-க்கும் மேற்பட்ட கடைகளில், 3 கடை உரிமையாளர்கள் கடந்த சில மாதங்களாக வாடகை செலுத்தாமல் இருந்து வந்தனர். திருச்சிராப்பள்ளி மாநகராட்சி சார்பில் சம்பந்தப்பட்ட கடை வாடகைதாரர்களுக்கு நோட்டீஸ் அனுப்பப்பட்டும் வாடகைத் தொகை செலுத்தப்படவில்லை. இதையடுத்து, மண்டலம் 1 ஸ்ரீரங்கம் கோட்ட உதவி வருவாய் அலுவலர் மற்றும் வருவாய் உதவியாளர்கள் நேரில் சென்று ரூ.14.50 லட்சம் வாடகை பாக்கி வைத்திருந்த 3 கடைகளுக்கு பூட்டி சீல் வைத்தனர். மாநகராட்சி கடை வாடகைதாரர்கள் முறையாக வாடகை செலுத்தி இதுபோன்ற நடவடிக்கைகளைத் தவிர்க்க வேண்டும் என்று மாநகராட்சி ஆணையர் நே.பொன்மணி தெரிவித்துள்ளார்.\n\n📍 இடம்: சத்திரம் பேருந்து நிலையம், திருச்சி\n💰 வாடகை பாக்கி: ரூ.14.50 லட்சம் (3 கடைகள்)\n👮 நடவடிக்கை: மண்டலம் 1 ஸ்ரீரங்கம் கோட்ட அதிகாரிகள் பூட்டி சீல் வைத்தனர்\nℹ️ மக்கள் கவனத்திற்கு: மாநகராட்சி கடை வாடகைதாரர்கள் உரிய நேரத்தில் வாடகை செலுத்த அறிவுறுத்தல்\n\nவியாபாரிகள் மற்றும் பொதுமக்களுக்கு Share செய்யுங்கள்.\n\nTrichy Chathiram bus stand commercial complex shops sealed for rent default | Trichy news\n📍 சத்திரம் பேருந்து நிலையம், திருச்சி | 9 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Chathiram #TrichyNews #திருச்சி",
-   "prompts": "A group of four Trichy Corporation officials in formal shirts are seen from behind as they seal a shop in the Chathiram bus stand commercial complex. One official is pressing a white paper notice onto the blue metal rolling shutter of a closed shop, while another holds a heavy padlock. The modern concrete architecture of the bus stand complex is visible, with other shops in the row still open. The scene is captured in the bright morning sun, casting sharp shadows on the tiled walkway. The mood is serious and professional, with vivid colours from the blue shutters and the officials' shirts against the grey building. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA sharp, close-up detail shot of a heavy brass padlock secured on the handle of a blue metal rolling shutter. A white paper seal with an official purple rubber stamp is pasted across the meeting point of the shutter and the frame, indicating the shop is legally closed. A wooden board above the shop entrance clearly reads 'CHATHIRAM BUS STAND COMPLEX' in bold English capitals. The lighting is crisp, highlighting the texture of the weathered metal and the official document. The background is slightly blurred, showing the busy atmosphere of the bus stand. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle shot of the Chathiram bus stand commercial complex showing a row of shops under a long concrete awning. In the centre, three consecutive shops have their metal shutters pulled down and sealed, contrasting with the busy open shops further down the line. In the foreground, a few commuters and passengers are walking away from the camera toward the bus bays where a red-and-yellow TNSTC bus is parked. In the far distance, the iconic Rockfort rock and the Ucchi Pillayar temple gopuram are visible against a clear deep-blue sky. The image is bright and colourful, capturing the daily bustle of Trichy with high dynamic range. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://tamil.indianexpress.com/tamilnadu/trichy-corporation-seals-3-shops-chatram-bus-stand-rent-arrears-14-50-lakhs-12881667",
-   "published": "2026-12-09T22:00:53+05:30",
-   "verification": "DRAFT (gemini/gemini-3.5-flash) - fact-check: no problems found",
-   "note": "free-model draft gemini/gemini-3.5-flash, 4 attempt(s), 0 validator problem(s)",
+   "reel_script": "திருச்சியில் த வெ க நிர்வாகி செந்தில் தன் பிறந்தநாளுக்கு தங்கத்தேர் இழுத்தது பொதுமக்களிடையே அதிருப்தியை ஏற்படுத்தியுள்ளது. த வெ க வடக்கு மாவட்டச் செயலர் சந்திராவின் மகனான செந்தில் (37 வயது), நேற்று முன்தினம் ராகேவந்திரா கோவிலில் தங்கத்தேர் இழுத்து வழிபாடு நடத்தினார். அதே நாளில் வயலூர் சாலையில் த வெ க வினர் திரண்டதால் போக்குவரத்து நெரிசல் ஏற்பட்டது. நேற்று அரசு மருத்துவமனை சாலையில் சிவப்பு கம்பளம் விரிக்கப்பட்டது. அதில் நடந்து வந்த செந்திலுக்கு மகளிர் அணியினர் மலர் தூவி, பட்டாசு வெடித்து வரவேற்பு அளித்தனர். திருச்சி மாநகர் முழுவதும் மெகா சைஸ் போஸ்டர்கள் ஒட்டப்பட்டன. தொடர்ந்து மூன்று நாட்கள் இந்தக் கொண்டாட்டம் நடைபெற்றதால் அப்பகுதி மக்கள் கடும் அதிருப்தி அடைந்தனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 திருச்சியில் த.வெ.க. நிர்வாகியின் பிறந்தநாள் அலப்பறை: பொதுமக்கள் அதிருப்தி\n\n📰 முழு விவரம்:\nத.வெ.க. வடக்கு மாவட்டச் செயலர் சந்திராவின் மகனும், அக்கட்சி நிர்வாகியுமான செந்தில் (37 வயது), தனது பிறந்தநாளுக்குத் தங்கத்தேர் இழுத்து வழிபாடு நடத்தினார். நேற்று முன்தினம் ராகேவந்திரா கோவிலில் இது நடைபெற்றது.\nவயலூர் சாலையில் பிறந்தநாள் கொண்டாட்டத்தில் த.வெ.க.வினர் திரண்டதால் போக்குவரத்து நெரிசல் ஏற்பட்டது.\nநேற்று அரசு மருத்துவமனை சாலையில் சிவப்பு கம்பளம் விரித்து, மகளிர் அணியினர் மலர் தூவி, பட்டாசு வெடித்து செந்திலை வரவேற்றனர்.\nதிருச்சி மாநகர் முழுவதும் மெகா சைஸ் போஸ்டர்கள் ஒட்டப்பட்டு பகுதி அலங்கோலமானது.\nதொடர்ந்து மூன்று நாட்கள் நடைபெற்ற இக்கொண்டாட்டங்களால் அப்பகுதி மக்கள் கடும் அதிருப்தி அடைந்தனர்.\n\nTrichy TVK functionary birthday celebrations anger residents | Trichy news\n📍 திருச்சி மாநகர், திருச்சி மாவட்டம் | 10 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி",
+   "prompts": "A golden chariot is being pulled by a group of men along a city street, with a long red carpet spread out on the asphalt road in front of it. The scene is set on Government Hospital Road in Trichy, a busy urban street lined with trees and buildings. In the center, a man in formal attire walks confidently on the red carpet, while a group of women in colorful sarees stands on either side of the road, actively throwing flower petals into the air. The atmosphere is festive but crowded, with a dense crowd of onlookers and party members visible in the background, creating a sense of traffic congestion. Bright midday sunlight casts sharp shadows, highlighting the vivid red of the carpet and the gold of the chariot against the grey road. The camera captures the scene from a slightly elevated eye level, ensuring the red carpet leads the eye directly to the central figure, with the golden chariot prominent in the mid-ground. The colors are rich and saturated, emphasizing the contrast between the traditional celebration and the modern urban setting. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up view of the red carpet spread across the asphalt road, covered with scattered flower petals and small firecracker remnants. The texture of the red fabric is clearly visible, contrasting with the rough grey surface of the street. In the background, slightly blurred, the legs of the people walking on the carpet and the wheels of the golden chariot are visible, indicating the movement of the procession. The focus is sharp on the flowers and the carpet, capturing the details of the celebration's impact on the public road. Bright daylight illuminates the scene, making the red and the colors of the flowers pop vividly. The camera angle is low, almost at ground level, emphasizing the scale of the carpet relative to the street. The mood is one of organized festivity, with the visual evidence of the 'alappurai' (show-off) mentioned in the news. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of Government Hospital Road in Trichy, showing the full extent of the birthday celebration. The red carpet stretches down the center of the road, flanked by large crowds of people on both sides. The golden chariot is visible in the middle distance, being pulled by several men. The street is lined with typical Trichy urban architecture, including trees and building facades. The crowd is dense, with many people holding flags or standing close to the road, causing a visible traffic jam with two-wheelers and cars stopped in the background. The sky is clear blue with bright sunlight, casting strong shadows from the trees and buildings. The camera is positioned at a distance to capture the scale of the event and the disruption to the road, showing the contrast between the festive procession and the everyday city life. The colors are vibrant, with the red carpet and colorful clothing of the crowd standing out against the neutral tones of the road and buildings. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamalar.com/news/tamil-nadu-district-news-trichirappalli/tvk-executive-s-closet-faces-public-outcry/4399191",
+   "published": "2026-12-10T00:14:46+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences; caption misses facts of the article (put every one in 📰 முழு விவரம்): 59 ('திருச்சியில், த.வெ.க., வடக்கு மாவட்ட செயலர் சந்திரா, 59.')",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 2 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796836046/trichy360/ydrguhk6cwkikt2p4wis.jpg",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796836069/trichy360/ofenkokctpvxnddk4ifl.jpg",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796836081/trichy360/gbwko6brhi64oswe2mwc.jpg"
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796843055/trichy360/ztnc0yh3onbpiddze7yy.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796843059/trichy360/vh42orkya0dyyh4wjhs1.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796843062/trichy360/oyhxuxzi6xg79br4auag.jpg"
    ]
   }
  ]
