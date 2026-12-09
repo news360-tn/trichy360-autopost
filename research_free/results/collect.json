@@ -3,111 +3,381 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinamalar.com/news/tamil-nadu-district-news-trichirappalli/tvk-executive-s-closet-faces-public-outcry/4399191",
-  "candidate filter: collected=1",
-  "to write: 1 Trichy district candidates (max 1 stories)",
-  "round: top 1 of 1 candidates",
-  "candidates waiting: 1 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-district-news-tric",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/09/power-outage-in-mettupatti-areas-tomorrow",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/09/1300-kg-of-ration-rice-seized-youth-arrested",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/09/மணப்பாறை-அருகே-மணல்-அள்ளியவா்-கைது",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/09/unidentified-male-body-recovered-6",
+  "candidate filter: collected=4",
+  "to write: 4 Trichy district candidates (max 4 stories)",
+  "round: top 4 of 4 candidates",
+  "candidates waiting: 4 Trichy; time left 79 min",
+  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
+  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
+  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
   "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})",
   "posting job started at once",
-  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 76 min",
-  "filed: 1 Trichy district stories (target 1), reels only",
+  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 5})",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 7})",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 9})",
+  "candidate loop ended: left 0, tried={'N': 4}, done={'N': 4}, time left 75 min",
+  "filed: 4 Trichy district stories (target 4), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":1,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":4,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
+  "ok gemini/gemini-3-flash-preview (10s)",
+  "ok gemini/gemini-3-flash-preview (10s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "ok gemini/gemini-3-flash-preview (11s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
+  "ok gemini/gemini-3-flash-preview (19s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok gemini/gemini-3-flash-preview (11s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
+  "ok gemini/gemini-3-flash-preview (20s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
+  "ok gemini/gemini-3-flash-preview (19s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
   "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "ok groq/openai/gpt-oss-120b (3s)",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok groq/openai/gpt-oss-120b (6s)",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
+  "ok groq/qwen/qwen3.8-27b (3s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
+  "ok anthropic/claude-haiku-5-5",
+  "ok groq/openai/gpt-oss-120b (4s)",
+  "ok anthropic/claude-haiku-5-5",
+  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "ok groq/openai/gpt-oss-120b (6s)",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok anthropic/claude-haiku-5-5",
+  "ok groq/openai/gpt-oss-120b (5s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "switching away from groq/openai/gpt-oss-120b for 10 min",
-  "ok groq/qwen/qwen3.8-27b (1s)",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "switching away from groq/openai/gpt-oss-120b for 10 min",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "ok groq/qwen/qwen3.8-27b (4s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
   "switching away from groq/qwen/qwen3.8-27b for 10 min",
   "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "switching away from groq/qwen/qwen3.8-27b for 10 min",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok anthropic/claude-haiku-5-5"
  ],
  "stories": [
   {
-   "tamil_headline": "த.வெ.க. நிர்வாகியின் பிறந்தநாள் அலப்பறை: பொதுமக்கள் அதிருப்தி",
-   "english_headline": "TVK functionary's birthday celebrations in Trichy anger residents",
-   "category": "Civic Issues",
-   "location": "Trichy city, Trichy district",
+   "tamil_headline": "திருச்சி சந்திப்பு ரயில் நிலையத்தில் அடையாளம் தெரியாத ஆண் சடலம் மீட்பு",
+   "english_headline": "Unidentified male body recovered at Trichy Junction railway station complex",
+   "category": "Crime & Safety",
+   "location": "Trichy Junction railway station complex, Trichy district",
    "importance": "Medium",
-   "scope": "",
+   "scope": "local",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "பொதுமக்கள் அதிருப்தி",
-    "loc": "திருச்சி",
-    "hl1": "திருச்சியில் த.வெ.க. நிர்வாகி அலப்பறை",
-    "hl2": "பொதுமக்கள் கடும் அதிருப்தி",
+    "cat": "சடலம் மீட்பு",
+    "loc": "திருச்சி சந்திப்பு",
+    "hl1": "திருச்சி சந்திப்பு நிலையத்தில் சடலம்",
+    "hl2": "அடையாளம் தெரியவில்லை",
     "slides": [
      {
       "title": "என்ன நடந்தது?",
       "lines": [
-       "த.வெ.க. நிர்வாகி செந்தில் (37 வயது), பிறந்தநாள் கொண்டாடினார்",
-       "ராகேவந்திரா கோவிலில் <b>தங்கத்தேர்</b> இழுத்து வழிபாடு",
-       "வயலூர் சாலையில் த.வெ.க.வினர் திரண்டனர்"
+       "திருச்சி சந்திப்பு ரயில் நிலைய வளாகத்தில் ஆண் ஒருவர்",
+       "இது குறித்து தகவல் கிடைத்தது",
+       "கோ-அபிஷேகபுரம் விஏஓ சரவணன் ஆய்வு செய்தார்"
       ]
      },
      {
-      "title": "சாலைகளில் அலப்பறை",
+      "title": "போலீசார் நடவடிக்கை",
       "lines": [
-       "அரசு மருத்துவமனை சாலையில் சிவப்பு கம்பளம் விரிப்பு",
-       "மகளிர் அணியினர் மலர் தூவி, பட்டாசு வெடித்து வரவேற்பு",
-       "போக்குவரத்து நெரிசல் ஏற்பட்டது"
+       "கண்டோன்மென்ட் காவல் துறைக்குத் தகவல் அளிக்கப்பட்டது",
+       "போலீசார் சடலத்தை மீட்டனர்",
+       "திருச்சி அரசு மருத்துவமனைக்கு அனுப்பி வைத்தனர்"
       ]
      },
      {
-      "title": "போஸ்டர் அலங்கோலம்",
+      "title": "தற்போதைய நிலை",
       "lines": [
-       "திருச்சி மாநகர் முழுவதும் <b>மெகா சைஸ்</b> போஸ்டர்கள்",
-       "தொடர்ந்து <b>மூன்று நாட்கள்</b> கொண்டாட்டம்",
-       "பொதுமக்கள் கடும் அதிருப்தி அடைந்தனர்"
+       "வழக்குப் பதிவு செய்யப்பட்டது",
+       "அவர் யார் என போலீசார் விசாரிக்கின்றனர்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சியில் த வெ க நிர்வாகி செந்தில் தன் பிறந்தநாளுக்கு தங்கத்தேர் இழுத்தது பொதுமக்களிடையே அதிருப்தியை ஏற்படுத்தியுள்ளது. த வெ க வடக்கு மாவட்டச் செயலர் சந்திராவின் மகனான செந்தில் (37 வயது), நேற்று முன்தினம் ராகேவந்திரா கோவிலில் தங்கத்தேர் இழுத்து வழிபாடு நடத்தினார். அதே நாளில் வயலூர் சாலையில் த வெ க வினர் திரண்டதால் போக்குவரத்து நெரிசல் ஏற்பட்டது. நேற்று அரசு மருத்துவமனை சாலையில் சிவப்பு கம்பளம் விரிக்கப்பட்டது. அதில் நடந்து வந்த செந்திலுக்கு மகளிர் அணியினர் மலர் தூவி, பட்டாசு வெடித்து வரவேற்பு அளித்தனர். திருச்சி மாநகர் முழுவதும் மெகா சைஸ் போஸ்டர்கள் ஒட்டப்பட்டன. தொடர்ந்து மூன்று நாட்கள் இந்தக் கொண்டாட்டம் நடைபெற்றதால் அப்பகுதி மக்கள் கடும் அதிருப்தி அடைந்தனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 திருச்சியில் த.வெ.க. நிர்வாகியின் பிறந்தநாள் அலப்பறை: பொதுமக்கள் அதிருப்தி\n\n📰 முழு விவரம்:\nத.வெ.க. வடக்கு மாவட்டச் செயலர் சந்திராவின் மகனும், அக்கட்சி நிர்வாகியுமான செந்தில் (37 வயது), தனது பிறந்தநாளுக்குத் தங்கத்தேர் இழுத்து வழிபாடு நடத்தினார். நேற்று முன்தினம் ராகேவந்திரா கோவிலில் இது நடைபெற்றது.\nவயலூர் சாலையில் பிறந்தநாள் கொண்டாட்டத்தில் த.வெ.க.வினர் திரண்டதால் போக்குவரத்து நெரிசல் ஏற்பட்டது.\nநேற்று அரசு மருத்துவமனை சாலையில் சிவப்பு கம்பளம் விரித்து, மகளிர் அணியினர் மலர் தூவி, பட்டாசு வெடித்து செந்திலை வரவேற்றனர்.\nதிருச்சி மாநகர் முழுவதும் மெகா சைஸ் போஸ்டர்கள் ஒட்டப்பட்டு பகுதி அலங்கோலமானது.\nதொடர்ந்து மூன்று நாட்கள் நடைபெற்ற இக்கொண்டாட்டங்களால் அப்பகுதி மக்கள் கடும் அதிருப்தி அடைந்தனர்.\n\nTrichy TVK functionary birthday celebrations anger residents | Trichy news\n📍 திருச்சி மாநகர், திருச்சி மாவட்டம் | 10 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி",
-   "prompts": "A golden chariot is being pulled by a group of men along a city street, with a long red carpet spread out on the asphalt road in front of it. The scene is set on Government Hospital Road in Trichy, a busy urban street lined with trees and buildings. In the center, a man in formal attire walks confidently on the red carpet, while a group of women in colorful sarees stands on either side of the road, actively throwing flower petals into the air. The atmosphere is festive but crowded, with a dense crowd of onlookers and party members visible in the background, creating a sense of traffic congestion. Bright midday sunlight casts sharp shadows, highlighting the vivid red of the carpet and the gold of the chariot against the grey road. The camera captures the scene from a slightly elevated eye level, ensuring the red carpet leads the eye directly to the central figure, with the golden chariot prominent in the mid-ground. The colors are rich and saturated, emphasizing the contrast between the traditional celebration and the modern urban setting. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up view of the red carpet spread across the asphalt road, covered with scattered flower petals and small firecracker remnants. The texture of the red fabric is clearly visible, contrasting with the rough grey surface of the street. In the background, slightly blurred, the legs of the people walking on the carpet and the wheels of the golden chariot are visible, indicating the movement of the procession. The focus is sharp on the flowers and the carpet, capturing the details of the celebration's impact on the public road. Bright daylight illuminates the scene, making the red and the colors of the flowers pop vividly. The camera angle is low, almost at ground level, emphasizing the scale of the carpet relative to the street. The mood is one of organized festivity, with the visual evidence of the 'alappurai' (show-off) mentioned in the news. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of Government Hospital Road in Trichy, showing the full extent of the birthday celebration. The red carpet stretches down the center of the road, flanked by large crowds of people on both sides. The golden chariot is visible in the middle distance, being pulled by several men. The street is lined with typical Trichy urban architecture, including trees and building facades. The crowd is dense, with many people holding flags or standing close to the road, causing a visible traffic jam with two-wheelers and cars stopped in the background. The sky is clear blue with bright sunlight, casting strong shadows from the trees and buildings. The camera is positioned at a distance to capture the scale of the event and the disruption to the road, showing the contrast between the festive procession and the everyday city life. The colors are vibrant, with the red carpet and colorful clothing of the crowd standing out against the neutral tones of the road and buildings. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamalar.com/news/tamil-nadu-district-news-trichirappalli/tvk-executive-s-closet-faces-public-outcry/4399191",
-   "published": "2026-12-10T00:14:46+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences; caption misses facts of the article (put every one in 📰 முழு விவரம்): 59 ('திருச்சியில், த.வெ.க., வடக்கு மாவட்ட செயலர் சந்திரா, 59.')",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 2 validator problem(s)",
+   "reel_script": "திருச்சி சந்திப்பு ரயில் நிலைய வளாகத்தில் ஆண் ஒருவர் உயிரிழந்து கிடந்தார். இது குறித்த தகவலையடுத்து கோ-அபிஷேகபுரம் விஏஓ சரவணன் ஆய்வு செய்தார். அவர் கண்டோன்மென்ட் காவல் துறைக்குத் தகவல் அளித்தார். போலீசார் வந்து அந்த சடலத்தை மீட்டனர். பின்னர் அது திருச்சி அரசு மருத்துவமனைக்கு அனுப்பி வைக்கப்பட்டது. வழக்குப் பதிவு செய்யப்பட்டுள்ளது. அந்த நபர் யார் என்பது குறித்து போலீசார் தொடர்ந்து விசாரித்து வருகின்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 திருச்சி சந்திப்பு ரயில் நிலையத்தில் அடையாளம் தெரியாத ஆண் சடலம் மீட்பு\n\n📰 முழு விவரம்:\nதிருச்சி சந்திப்பு ரயில் நிலைய வளாகத்தில் ஆண் ஒருவர் உயிரிழந்து கிடப்பதாக தகவல் வந்தது. கோ-அபிஷேகபுரம் விஏஓ சரவணன் ஆய்வு செய்து கண்டோன்மென்ட் காவல் துறைக்குத் தகவல் அளித்தார். போலீசார் சடலத்தை மீட்டு திருச்சி அரசு மருத்துவமனைக்கு அனுப்பி வைத்தனர். வழக்குப் பதிவு செய்யப்பட்டு, அவர் யார் என போலீசார் விசாரிக்கின்றனர்.\n📍 இடம்: திருச்சி சந்திப்பு ரயில் நிலைய வளாகம்\n👮 நடவடிக்கை: கண்டோன்மென்ட் காவல் துறை வழக்குப் பதிவு செய்து விசாரணை\n\nUnidentified body found at Trichy Junction railway station | Trichy news\n📍 திருச்சி மாவட்டம் | 10 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Crime",
+   "prompts": "A police cordon tape stretches across a quiet, paved area within the Trichy Junction railway station complex, marking the scene where an unidentified male body was recovered. The main subject is the secured perimeter, emphasizing the gravity of the incident without showing the deceased directly. The location is the expansive, tiled forecourt of the railway station, with the large, white-and-red painted station building visible in the background, its clock tower standing tall. Several police officers in khaki uniforms stand at a distance, facing away from the camera, maintaining the cordon and observing the area. No vehicles are immediately in the foreground, but the edge of a police jeep is visible in the mid-ground, parked near the station entrance. The time is early morning, with soft, diffused daylight casting long, gentle shadows across the clean tiles. The mood is somber and respectful, with muted tones of grey, khaki, and white dominating the scene. The camera is a professional DSLR, 35 mm lens, positioned at eye level, capturing the width of the cordon and the station architecture in the background, ensuring the focus remains on the secured area and the official response. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up view of the police cordon tape and the feet of a police officer in khaki boots, standing on the clean, tiled floor of the Trichy Junction railway station complex. The tape is bright yellow with black text, though the text is not readable, serving as a clear boundary marker. The officer's stance is firm and still, representing the authority and seriousness of the investigation. In the blurred background, the white pillars and red accents of the railway station building are visible, providing context to the location. The lighting is natural morning light, creating a sharp contrast between the dark boots and the light tiles. The mood is tense yet orderly, focusing on the procedural aspect of the crime scene management. The camera is a professional DSLR, 35 mm lens, slightly low angle to emphasize the presence of the law enforcement and the boundary of the incident area, with a shallow depth of field to keep the focus on the tape and the officer's feet. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of the Trichy Junction railway station complex, showing the main entrance and the surrounding paved area where the incident occurred. The large, iconic station building with its distinctive architecture and clock tower dominates the background. A small group of police officers in khaki uniforms are seen from behind, standing near the entrance, coordinating the scene. A police jeep is parked nearby, its blue lights off, indicating the immediate emergency phase has passed. The area is quiet, with no crowds, emphasizing the isolation of the incident. The time is late morning, with bright sunlight illuminating the white and red facade of the station. The mood is calm but serious, reflecting the ongoing investigation. The camera is a professional DSLR, 35 mm lens, positioned at a distance to capture the entire scene, including the station building, the police presence, and the open space of the complex, providing a comprehensive view of the location and the official response. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/09/unidentified-male-body-recovered-6",
+   "published": "2026-12-10T02:40:19+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script has 54 words; need 60-160 (the key facts once each, in at most 90 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796843055/trichy360/ztnc0yh3onbpiddze7yy.jpg",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796843059/trichy360/vh42orkya0dyyh4wjhs1.jpg",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796843062/trichy360/oyhxuxzi6xg79br4auag.jpg"
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796852261/trichy360/rv3w6mgmvys7tbgupybb.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796852265/trichy360/oopdgj66zs9bmifo9gye.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796852269/trichy360/zwvg24dekgbulhnxriji.jpg"
+   ]
+  },
+  {
+   "tamil_headline": "மணப்பாறை அருகே சட்டவிரோத மணல் அள்ளியவர் கைது",
+   "english_headline": "Man arrested for illegal sand mining near Manapparai; tipper lorry and 2 units of sand seized",
+   "category": "Crime & Safety",
+   "location": "Venkaikurichi, Manapparai, Trichy district",
+   "importance": "Medium",
+   "scope": "",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "கைது",
+    "loc": "வேங்கைக்குறிச்சி, மணப்பாறை",
+    "hl1": "மணப்பாறை அருகே மணல் அள்ளியவர் கைது",
+    "hl2": "லாரியும் மணலும் பறிமுதல்",
+    "slides": [
+     {
+      "title": "என்ன நடந்தது?",
+      "lines": [
+       "வேங்கைக்குறிச்சி அருகே ஆற்றுப்படுகையில் சட்டவிரோத மணல்",
+       "புதன்கிழமை போலீசார் தணிக்கையில் ஈடுபட்டனர்",
+       "மனோகர் (29 வயது) கைது செய்யப்பட்டார்"
+      ]
+     },
+     {
+      "title": "எப்படி பிடித்தனர்?",
+      "lines": [
+       "மணப்பாறை காவல் நிலைய எல்லையில் அனுமதியின்றி மணல் எடுப்பதாக",
+       "உதவி ஆய்வாளர் தர்மராஜ் தலைமையில் போலீசார் சோதனை நடத்தினர்",
+       "மற்றவர்கள் தப்பி ஓடினர்"
+      ]
+     },
+     {
+      "title": "பறிமுதல்",
+      "lines": [
+       "<b>2 யூனிட்</b> மணலுடன் டிப்பர் லாரி பறிமுதல்",
+       "வழக்குப் பதிந்து போலீசார் விசாரிக்கின்றனர்"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "மணப்பாறை அருகே சட்டவிரோதமாக மணல் அள்ளியவர் கைது செய்யப்பட்டார். வேங்கைக்குறிச்சி அருகே ஆற்றுப்படுகையில் அரசு அனுமதியின்றி மணல் அள்ளப்பட்டது. மணப்பாறை காவல் நிலைய எல்லையில் மணல் எடுப்பதாக போலீசாருக்கு ரகசியத் தகவல் கிடைத்தது. இதையடுத்து உதவி ஆய்வாளர் தர்மராஜ் தலைமையிலான போலீசார் புதன்கிழமை தணிக்கையில் ஈடுபட்டனர். அப்போது வேங்கைக்குறிச்சி மாமுண்டி ஆற்றுப்படுகையில் மாராச்சிரெட்டியப்பட்டியைச் சேர்ந்த பாலசுப்பிரமணி மகன் மனோகர், 29 வயது, மணல் எடுத்துக் கொண்டிருந்தார். மற்றவர்கள் தப்பி ஓடினர். மனோகரைக் கைது செய்த போலீசார், 2 யூனிட் மணலுடன் டிப்பர் லாரியையும் பறிமுதல் செய்தனர். இந்த வழக்கில் போலீசார் விசாரணை நடத்தி வருகின்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 மணப்பாறை அருகே சட்டவிரோத மணல் அள்ளியவர் கைது\n\n📰 முழு விவரம்:\nவேங்கைக்குறிச்சி அருகே ஆற்றுப்படுகையில் அரசு அனுமதியின்றி மணல் அள்ளிய மனோகர் (29 வயது) புதன்கிழமை கைது செய்யப்பட்டார்.\nமணப்பாறை காவல் நிலைய எல்லையில் மணல் எடுப்பதாக ரகசியத் தகவல் கிடைத்ததையடுத்து, உதவி ஆய்வாளர் தர்மராஜ் தலைமையிலான போலீசார் தணிக்கை நடத்தினர்.\nவேங்கைக்குறிச்சி மாமுண்டி ஆற்றுப்படுகையில் மனோகர் மணல் எடுத்துக் கொண்டிருந்தபோது பிடிபட்டார். மற்றவர்கள் தப்பி ஓடினர்.\n2 யூனிட் மணலுடன் டிப்பர் லாரியும் பறிமுதல் செய்யப்பட்டது. போலீசார் வழக்குப் பதிந்து விசாரிக்கின்றனர்.\n\nManapparai illegal sand mining, man arrested | Trichy news\n📍 வேங்கைக்குறிச்சி, மணப்பாறை, திருச்சி மாவட்டம் | 9 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Manapparai #TrichyNews #திருச்சி",
+   "prompts": "A tipper lorry, parked at the edge of a dry sandy riverbed in Venkaikurichi near Manapparai, is loaded with two heaps of grey-yellow river sand as a Tamil Nadu police officer in khaki uniform and a sub-inspector stand beside it, seen from behind and far away. The place is a wide, open riverbed of Trichy district: pale sand banks, scattered dry grass, a few green palm trees and a line of distant tamarind trees under a bright morning sun. Two police constables in khaki stand near the lorry, one holding a notebook, and a man in a plain white shirt and lungi is seated on the sand with his hands on his knees, seen from behind and at a distance. The tipper lorry is a red-and-white heavy truck with its rear tipping bed raised slightly, holding two visible units of sand piled high. Warm golden daylight, clear deep-blue sky with a few clouds, vivid natural colours: the khaki of the police, the bright red lorry, green palms and the warm ochre of the sand. Calm, factual mood. Taken with a professional DSLR, 35 mm lens at eye level, the lorry large and centred in a clean foreground of sand ripples. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA tipper lorry seized over illegal sand mining sits on the bank of a riverbed near Manapparai, its tipping body loaded with sand, a khaki-clad police officer leaning against its side. Close view on the sand piles and the lorry's rear body and tyres, with the riverbed sand textured in the foreground. The surroundings show a dry sandy riverbed, a few shrubs and a line of palm trees in soft distance. Two police constables in khaki stand behind, one of them writing on a clipboard, seen from behind; a few onlookers sit far away on the bank. Morning sun with long soft shadows, clear blue sky, rich warm colours: red truck, khaki uniforms, golden sand and green palms. Calm and respectful tone. Taken with a professional DSLR, 35 mm lens from a slightly high angle, the central lorry prominent against a simple sandy foreground. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/09/மணப்பாறை-அருகே-மணல்-அள்ளியவா்-கைது",
+   "published": "2026-12-10T02:49:09+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: fact-check: Reel script contains the garbled phrase \"மாராச்சிரெட்டியப்பட்டியைச் சேர்ந்த\" which is ungrammatical and not present in the article",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 11 attempt(s), 1 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796852282/trichy360/vypesddulrhdrbwl7n2w.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796852285/trichy360/wjubmcvz7xevy6d7txlr.jpg"
+   ]
+  },
+  {
+   "tamil_headline": "துவாக்குடியில் 1,300 கிலோ ரேஷன் அரிசி பறிமுதல்: இளைஞர் கைது",
+   "english_headline": "1,300 kg ration rice seized near Thuvakudi, youth arrested",
+   "category": "Crime & Safety",
+   "location": "Thuvakudi, Trichy district",
+   "importance": "Medium",
+   "scope": "local",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "கைது",
+    "loc": "துவாக்குடி, திருச்சி",
+    "hl1": "துவாக்குடியில் ரேஷன் அரிசி கடத்தல் கைது",
+    "hl2": "<b>1,300 கிலோ</b> பறிமுதல்",
+    "slides": [
+     {
+      "title": "என்ன நடந்தது?",
+      "lines": [
+       "துவாக்குடி அண்ணா வளைவு அருகே ரேஷன் அரிசி பறிமுதல்",
+       "சுமார் <b>1,300 கிலோ</b> ரேஷன் அரிசி கடத்தி பதுக்கப்பட்டிருந்தது",
+       "குடிமைப்பொருள் வழங்கல் குற்றப்புலனாய்வுத்துறை சோதனை"
+      ]
+     },
+     {
+      "title": "எப்படி நடந்தது?",
+      "lines": [
+       "ராஜீவ்காந்தி நகரில் ரேஷன் அரிசி கடத்துவதாக ரகசியத் தகவல்",
+       "புதன்கிழமை டிஎஸ்பி வின்சென்ட் தலைமையில் போலீஸார் சோதனை",
+       "அரியமங்கலத்தைச் சேர்ந்த <b>22 வயது</b> இளைஞர் சாலமன் ரிக்கி கைது"
+      ]
+     },
+     {
+      "title": "அடுத்து என்ன?",
+      "lines": [
+       "சாலமன் ரிக்கி நீதிமன்றத்தில் ஆஜர்படுத்தப்பட்டார்",
+       "திருச்சி மத்திய சிறையில் அடைக்கப்பட்டார்",
+       "ரேஷன் அரிசி பறிமுதல் செய்யப்பட்டது"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "துவாக்குடியில் 1,300 கிலோ ரேஷன் அரிசி பறிமுதல் செய்யப்பட்டது. குடிமைப்பொருள் வழங்கல் குற்றப்புலனாய்வுத்துறைக்கு கிடைத்த ரகசியத் தகவலின் அடிப்படையில் இந்தச் சோதனை நடைபெற்றது. துவாக்குடி அண்ணா வளைவு பகுதியில் உள்ள ராஜீவ்காந்தி நகரில் ரேஷன் அரிசி கடத்தப்படுவதாகத் தகவல் கிடைத்தது. டிஎஸ்பி வின்சென்ட், ஆய்வாளர் அரங்கன் தலைமையிலான போலீஸார் புதன்கிழமை அங்கு சோதனை செய்தனர். அப்போது அரியமங்கலம் காமராஜர் நகர் வேலாயுதம் நகரைச் சேர்ந்த 22 வயது சாலமன் ரிக்கி சுமார் 1,300 கிலோ ரேஷன் அரிசியைக் கடத்திப் பதுக்கி வைத்திருந்தது கண்டறியப்பட்டது. ரேஷன் அரிசியைப் பறிமுதல் செய்த போலீஸார், சாலமன் ரிக்கியைக் கைது செய்தனர். பின்னர் அவரை நீதிமன்றத்தில் ஆஜர்படுத்தி, திருச்சி மத்திய சிறையில் அடைத்தனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 துவாக்குடியில் 1,300 கிலோ ரேஷன் அரிசி பறிமுதல்: இளைஞர் கைது\n\n📰 முழு விவரம்:\nதுவாக்குடி அண்ணா வளைவு அருகே ராஜீவ்காந்தி நகரில் ரேஷன் அரிசி கடத்தப்படுவதாக கிடைத்த ரகசியத் தகவலின் பேரில் சோதனை நடைபெற்றது. புதன்கிழமை நடந்த சோதனையில் சுமார் 1,300 கிலோ ரேஷன் அரிசி பதுக்கி வைக்கப்பட்டிருந்தது கண்டறியப்பட்டது. அரியமங்கலத்தைச் சேர்ந்த 22 வயது சாலமன் ரிக்கி கைது செய்யப்பட்டார். அரிசி பறிமுதல் செய்யப்பட்டது. சாலமன் ரிக்கி நீதிமன்றத்தில் ஆஜர்படுத்தப்பட்டு திருச்சி மத்திய சிறையில் அடைக்கப்பட்டார்.\n\n📍 இடம்: துவாக்குடி அண்ணா வளைவு அருகே ராஜீவ்காந்தி நகர், திருச்சி மாவட்டம்\n🗓️ நாள்: புதன்கிழமை\n👮 நடவடிக்கை: குடிமைப்பொருள் வழங்கல் குற்றப்புலனாய்வுத்துறை போலீஸார் சோதனை; இளைஞர் கைது; ரேஷன் அரிசி பறிமுதல்\n\nThuvakudi ration rice seized, youth arrested | Trichy news\n📍 துவாக்குடி, திருச்சி மாவட்டம் | 10 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Thuvakudi #TrichyNews #திருச்சி",
+   "prompts": "A row of white and cream gunny sacks stacked high inside a dim storeroom of a small brick house in a Trichy residential colony, filled with ration rice and tied with string. Several Tamil Nadu police officers in khaki uniforms stand at the doorway from behind and far away, inspecting the stock while a senior officer points toward the sacks. Outside the open doorway, warm bright morning sunlight spills across a pale painted concrete floor and a green-painted wooden door frame. The sacks of rice are the main subject, large and centred in the frame, with their rough woven texture and the white grains spilling slightly from a torn corner. The scene is calm and serious in tone, with softer daylight and muted tones, still sharp and clear. Shot on a professional DSLR with a 35 mm lens at eye level, clean simple foreground of the concrete floor, the rice sacks in the centre. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide view of a quiet residential lane in Rajiv Gandhi Nagar, Thuvakudi, Trichy, with modest two-storey brick houses, painted compound walls and a few small trees along the road. Near the gate of one house, a white police jeep is parked and a group of khaki-uniformed police officers stands in a line from behind, looking toward the storeroom entrance. A few residents watch from a distance near a doorway, slightly blurred. Clear deep-blue sky with a few clouds and bright morning sun casting crisp shadows on the road. The colours are natural and vivid: green trees, pale yellow and cream house walls, the khaki of the uniforms. Shot from a slightly elevated angle with a 35 mm lens, the house gate and police jeep prominent in the centre of the frame, with a clean empty road in the foreground. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/09/1300-kg-of-ration-rice-seized-youth-arrested",
+   "published": "2026-12-10T02:37:46+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): அரியமங்கலம் ('அப்போது அரியமங்கலம் காமராஜா் நகா் வேலாயுதம் நகரைச் சோ்ந்த ச')",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796852293/trichy360/v5d1wt7fqyktm0jkix1m.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796852296/trichy360/ivfo0vdgezbo5youwcns.jpg"
+   ]
+  },
+  {
+   "tamil_headline": "மணப்பாறை அருகே நாளை மேட்டுப்பட்டி பகுதிகளில் மின்தடை",
+   "english_headline": "Power cut in Mettupatti area near Manapparai on Friday, 10am to 3pm",
+   "category": "மின் தடை",
+   "location": "Mettupatti substation area, Manapparai taluk, Trichy district",
+   "importance": "High",
+   "scope": "",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "மின் தடை",
+    "loc": "மேட்டுப்பட்டி, மணப்பாறை",
+    "hl1": "மேட்டுப்பட்டியில் நாளை மின்தடை",
+    "hl2": "காலை 10 முதல் மாலை 3 வரை",
+    "slides": [
+     {
+      "title": "எப்போது?",
+      "lines": [
+       "நாளை <b>வெள்ளிக்கிழமை</b> காலை <b>10 மணி</b> முதல் மாலை <b>3 மணி</b> வரை",
+       "மேட்டுப்பட்டி துணை மின் நிலைய பராமரிப்புப் பணி காரணம்",
+       "மின்சாரம் இருக்காது"
+      ]
+     },
+     {
+      "title": "எந்தப் பகுதிகள்?",
+      "lines": [
+       "மேட்டுப்பட்டி, ராசப்பட்டி, கவுண்டம்பட்டி உட்படப் பல ஊர்கள்",
+       "கோவில்பட்டி, வளநாடு, பளுவஞ்சி, தாதனூர் உள்ளிட்ட ஊர்கள்",
+       "முழு ஊர்ப் பட்டியல் கேப்ஷனில் உள்ளது"
+      ]
+     },
+     {
+      "title": "மக்கள் கவனத்திற்கு",
+      "lines": [
+       "மணப்பாறை அடுத்த பகுதிகளில் வசிப்போர் கவனத்துடன் இருங்கள்",
+       "மின்சாரம் தேவைப்படும் பணிகளை நேரத்துக்கு முன் திட்டமிடுங்கள்",
+       "மேலும் விவரங்களுக்கு மின் வாரியத்தைத் தொடர்புகொள்ளுங்கள்"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "மணப்பாறை அருகே நாளை வெள்ளிக்கிழமை காலை 10 மணி முதல் மாலை 3 மணி வரை மின்சாரம் இருக்காது. மேட்டுப்பட்டி துணை மின் நிலையத்தில் பராமரிப்புப் பணி நடைபெறுவதால் இந்த மின்தடை ஏற்படுகிறது. மேட்டுப்பட்டி, ராசப்பட்டி, கவுண்டம்பட்டி உள்ளிட்ட பல ஊர்கள் இதில் அடங்கும். கோவில்பட்டி, மினிக்கியூர், பிராம்பட்டி, தொட்டியப்பட்டி, வளநாடு, பளுவஞ்சி, தாதனூர் போன்ற கிராமங்களிலும் மின்தடை இருக்கும். முழுப் பட்டியல் கேப்ஷனில் உள்ளது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "⚡ மணப்பாறை அருகே நாளை மேட்டுப்பட்டி பகுதிகளில் மின்தடை: காலை 10 முதல் மாலை 3 மணி வரை\n\n📰 முழு விவரம்:\nமணப்பாறை அடுத்த மேட்டுப்பட்டி துணை மின் நிலைய பராமரிப்புப் பணியால் நாளை (வெள்ளிக்கிழமை) மின்சாரம் இருக்காது.\n🕘 நேரம்: காலை 10 மணி முதல் மாலை 3 மணி வரை\n🏘️ பகுதிகள்: கோவில்பட்டி, மினிக்கியூர், பிராம்பட்டி, தொட்டியப்பட்டி, கசவனூர், மீனவேலி, இரட்டியப்பட்டி, தாதனூர், பாலக்குறிச்சி, தேனூர், வளநாடு, வளநாடு கைகாட்டி, கல்லுப்பட்டி, பளுவஞ்சி கிழக்கு, பளுவஞ்சி மேற்கு, மேலப்பளுவஞ்சி, கீழப்பளுவஞ்சி, வலசுப்பட்டி, சோமன்பட்டி, கல்லாமேடு, வெள்ளையக்கோன்பட்டி, தில்லம்பட்டி, கலர்பட்டி, வி.இடையப்பட்டி, தாதகவுண்டம்பட்டி, குப்பாப்பட்டி, இச்சடிப்பட்டி, மேட்டுப்பட்டி, ராசப்பட்டி, கவுண்டம்பட்டி, கொடம்பறை, மதுக்காரம்பட்டி, காரணிப்பட்டி, இலஞ்சமேடு, மாகாளிப்பட்டி, பெத்தநாயக்கன்பட்டி, வரதக்கோன்பட்டி, டி. பொருவாய், ஒலியமங்கலம், இ. சாத்தம்பட்டி, சொரியம்பட்டி, வகுத்தாழ்வார்பட்டி, முத்தாழ்வார்பட்டி, அகரப்பட்டி, மீனவேலி, அன்னதானப்பட்டி, வெள்ளையக்கவுண்டம்பட்டி, செல்லம்பட்டி, எம். கல்லுப்பட்டி, ஆதனப்பாறை, மட்டக்குறிச்சி, ஆண்டியப்பட்டி, பாப்பாப்பட்டி, மலுகப்பட்டி, அலங்கம்பட்டி, அயன்பொருவாய், ராக்கம்பட்டி, அக்குலம்பட்டி, குப்பன்னப்பட்டி, சொக்கம்பட்டி, கொடும்பப்பட்டி, போலம்பட்டி, துளுக்கம்பட்டி\n\nManapparai power cut Mettupatti Friday 10 am to 3 pm | Trichy news\n📍 மணப்பாறை, திருச்சி மாவட்டம் | 10 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Manapparai #மின்தடை #TrichyNews",
+   "prompts": "A TNEB lineman in a uniform stands on a ladder beside a tall transformer at the Mettupatti substation, repairing the high-tension wires as part of the Friday maintenance work that will cut power to many villages near Manapparai. The substation yard is a rural, open area in Manapparai taluk of Trichy district, with a concrete boundary wall, steel lattice towers and thick overhead cables stretching across a clear blue sky. A second worker in a khaki-green shirt stands on the ground below, holding a tool bag, seen from behind and at a distance. A small TNEB maintenance van is parked by the gate, and dry green fields and palm trees surround the yard. It is bright morning sunlight with warm golden tones, a clear deep-blue sky with a few white clouds. The colours are vivid but natural: green trees, the yellow of the transformer's paint, the rusty red of the steel towers. Shot on a professional DSLR, 35 mm, at eye level, with the lineman large in the centre of the frame and a clean foreground of dry grass. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of the transformer at the Mettupatti substation, showing its metal casing, porcelain insulators, thick copper cables and a steel-tipped switch, all of which are being serviced during the Friday power cut in villages near Manapparai, Trichy district. A pair of TNEB workers' gloves and a metal toolbox rest on the concrete base in the foreground. Behind the equipment, a blurred rural backdrop of green palm trees and dry fields catches the warm morning light. The sky is clear and deep blue. The colours are rich: the grey and silver of the metal, the dark red of the insulators, the vivid green of the trees behind. Strong light and shadow, crisp detail, high dynamic range. Shot on a professional DSLR, 35 mm, slightly high angle, with the transformer large in the centre of the frame and a clean foreground of concrete. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/09/power-outage-in-mettupatti-areas-tomorrow",
+   "published": "2026-12-10T02:48:49+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script has 54 words; need 60-160 (the key facts once each, in at most 90 seconds; every other detail goes in the caption's 📰 முழு விவரம் block); sentence 1 (one-line story) has 14 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 2 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796852320/trichy360/sv2ryv73c2zsshfaouts.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796852324/trichy360/oijdtjzkcbhs5pvswg6d.jpg"
    ]
   }
  ]
