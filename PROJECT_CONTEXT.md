@@ -87,6 +87,22 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-09 | `c68c66e` | Rasipalan: one reel per group on Instagram (1 page + 3 collaborators) |
+| 2026-12-09 | `40b8da1` | stories shared / Instagram pause |
+| 2026-12-09 | `7424d7a` | stories shared / Instagram pause |
+| 2026-12-09 | `cda7f82` | stories shared / Instagram pause |
+| 2026-12-09 | `4eea193` | stories shared / Instagram pause |
+| 2026-12-09 | `80073f5` | stories shared / Instagram pause |
+| 2026-12-09 | `645dc03` | stories shared / Instagram pause |
+| 2026-12-09 | `cdadf65` | pick: written and posted |
+| 2026-12-09 | `ec14df1` | pick: picked news saved |
+| 2026-12-09 | `04dc907` | pick: picked news saved |
+| 2026-12-09 | `c10c496` | pick: list sent |
+| 2026-12-09 | `6ec41dc` | stories shared / Instagram pause |
+| 2026-12-09 | `68152dc` | Remove the temporary history-reel check job (owner: do not delete the old reels) |
+| 2026-12-09 | `f05b057` | stories shared / Instagram pause |
+| 2026-12-09 | `7496026` | temporary: check the old history reels before deleting them (branch only, never merged) |
+| 2026-12-09 | `f0c661f` | stories shared / Instagram pause |
 | 2026-12-09 | `22d6e15` | Remove the history reel (நம்ம ஊர் வரலாறு) completely |
 | 2026-12-09 | `ccbe211` | stories shared / Instagram pause |
 | 2026-12-09 | `64a37e1` | stories shared / Instagram pause |
@@ -101,20 +117,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-09 | `dd40379` | stories shared / Instagram pause |
 | 2026-12-09 | `e18479f` | stories shared / Instagram pause |
 | 2026-12-09 | `4623a4f` | stories shared / Instagram pause |
-| 2026-12-09 | `cb22c4c` | stories shared / Instagram pause |
-| 2026-12-09 | `4a45921` | stories shared / Instagram pause |
-| 2026-12-09 | `a8c585f` | pick: written and posted |
-| 2026-12-09 | `3aa3604` | pick: list sent |
-| 2026-12-09 | `8746ace` | stories shared / Instagram pause |
-| 2026-12-09 | `fca3910` | stories shared / Instagram pause |
-| 2026-12-09 | `af2c84d` | stories shared / Instagram pause |
-| 2026-12-09 | `6e5e482` | stories shared / Instagram pause |
-| 2026-12-09 | `6a46e85` | stories shared / Instagram pause |
-| 2026-12-09 | `81bbe30` | stories shared / Instagram pause |
-| 2026-12-09 | `417dde3` | stories shared / Instagram pause |
-| 2026-12-09 | `6e69551` | stories shared / Instagram pause |
-| 2026-12-09 | `ddf94e5` | stories shared / Instagram pause |
-| 2026-12-09 | `4ec06b4` | stories shared / Instagram pause |
-| 2026-12-09 | `dea5a29` | stories shared / Instagram pause |
-| 2026-12-09 | `48d64d2` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
