@@ -282,6 +282,7 @@ def spec_has_carousel(row):
 
 
 _SKIPPED = set()
+_EXPIRE_OFF = []      # owner 9 Dec: the bridge does not know 'expire' yet - not asked again in this run
 
 
 _EVENT_DF = None
@@ -542,13 +543,18 @@ def ready(row):
     if stale_24h(row):      # owner 5 Dec: old news is never posted (any page, Instagram or Facebook) - it is marked skipped
         if row.get("story_id") not in _SKIPPED:
             _SKIPPED.add(row.get("story_id"))
-            log("SKIP", row.get("story_id"), "filed more than 24 h ago - not posted to any page or platform")
             import expired
-            expired.mark("instagram", "+".join(pages_of(row)), row.get("story_id"), "filed more than 24 h ago - not posted")
-            try:      # owner 5 Dec: the Sheet row shows 'Expired' (queue_ no longer lists it, so this is sent once per story)
-                bridge_post("expire", {"row": row["row"], "story_id": row.get("story_id")})
-            except Exception as e:
-                log("Sheet status not set to Expired:", str(e)[:120])
+            # owner 9 Dec: the marker is saved between runs, so each old story is logged and sent to the Sheet ONCE (it was every run,
+            # every 4 minutes); after the bridge refuses 'expire' (Apps Script not redeployed yet) it is not asked again in this run
+            if expired.mark("instagram", "+".join(pages_of(row)), row.get("story_id"), "filed more than 24 h ago - not posted"):
+                log("SKIP", row.get("story_id"), "filed more than 24 h ago - not posted to any page or platform")
+                if not _EXPIRE_OFF:
+                    try:      # owner 5 Dec: the Sheet row shows 'Expired' (queue_ no longer lists it, so this is sent once per story)
+                        bridge_post("expire", {"row": row["row"], "story_id": row.get("story_id")})
+                    except Exception as e:
+                        log("Sheet status not set to Expired:", str(e)[:120])
+                        if "unknown action" in str(e):
+                            _EXPIRE_OFF.append(1)
         return False
     if not row.get("images") or not row.get("slides_spec"):
         return False
@@ -3564,6 +3570,8 @@ def main():
                             left[p] = left.get(p, 99) - per_story
                         if len(ids) >= 12:
                             break
+                    if n and not ids and not waiting:      # owner 9 Dec: the workflow then waits the normal 7 minutes, not 2 (Trichy ran every 4 minutes)
+                        log("nothing new to post now - the ready news is already on Instagram or waits for a limit")
                     inc = [{"story": i, "slot": sl, "prebuild": ""} for i, sl in ids]
                     try:      # owner 22 Nov: news a page cannot post go to the owner's e-mail, one by one, for a manual post
                         inc += [{"story": s, "slot": 0, "prebuild": "", "manual": "1", "page": p}

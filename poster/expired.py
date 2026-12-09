@@ -9,16 +9,18 @@ DIR = Path(__file__).resolve().parent / "expired"
 
 
 def mark(platform, page, key, why):
+    """True when the story is marked now, False when it was marked before (owner 9 Dec: the Sheet is told once)"""
     try:
         DIR.mkdir(parents=True, exist_ok=True)
         f = DIR / f"{platform}-{page}-{key}.json"
         if f.exists():
-            return
+            return False
         f.write_text(json.dumps({"status": "expired", "platform": platform, "page": page, "story": key, "why": why,
                                  "at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}, ensure_ascii=False, indent=1),
                      encoding="utf-8")
+        return True
     except Exception:
-        pass
+        return False
 
 
 POWER_CUT = re.compile(r"மின்\s*தடை|மின்\s*நிறுத்த|மின்\s*வெட்டு|power\s*(cut|shut)|ரத்து|ரத்தா|ஒத்தி\s*வை|நிறுத்தி\s*வைப்பு|"
