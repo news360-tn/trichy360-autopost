@@ -157,6 +157,99 @@ HANDLES = {"trichy": "trichy360.official", "namakkal": "namakkal360.official", "
            "coimbatore": "coimbatore360.official", "erode": "erode360.official", "salem": "salem360.official",      # usernames when Instagram
            "karur": "karur360.official", "tirupur": "tiruppur360.official"}      # does not answer (never a made-up Tamil name)
 
+# owner 9 Dec: ONE rasipalan reel per group on Instagram. The owner page posts it with 3 collaborators (the most the API allows)
+# and each collaborator page ACCEPTS the invite instead of posting its own, so the same reel shows on all 4 pages and the views
+# add up on one reel. A collaborator page that sees no invite by COLLAB_WAIT_UNTIL (or cannot read its invites) posts its own as
+# before - a day is never missed. Facebook is unchanged (each page still shares its own reel there). RASI_COLLAB=0 switches it off.
+COLLAB_GROUPS = {"namakkal": ["rasipuram", "salem", "karur"], "coimbatore": ["erode", "tirupur", "trichy"]}
+COLLAB_OWNER = {c: o for o, cs in COLLAB_GROUPS.items() for c in cs}
+COLLAB_ON = os.environ.get("RASI_COLLAB", "1") == "1"
+COLLAB_WAIT_UNTIL = os.environ.get("COLLAB_WAIT_UNTIL", "08:30")
+ACCEPT_HERE = {"namakkal": ["rasipuram"], "rasipuram": ["namakkal"]}      # pages whose login this job has (same repository)
+_JOINED = [False]      # the wait for an invite happens once per run
+
+
+def collab_for(cfg):
+    """the collaborators the post invites: the group's 3 pages for an owner page, else the page's own setting"""
+    if COLLAB_ON and PAGE in COLLAB_GROUPS:
+        return [HANDLES[c] for c in COLLAB_GROUPS[PAGE]]
+    return cfg.get("collab") or ""
+
+
+def _invites(page, method, **params):
+    """GET / POST <ig-user>/collaboration_invites for page. Meta serves it only with the Facebook login (graph.facebook.com
+    and the page's Facebook token); the Instagram login is tried too in case it is added there later."""
+    errs = []
+    k = page.upper()
+    pid, tok = os.environ.get("FB_PAGE_ID_" + k, "").strip(), os.environ.get("FB_TOKEN_" + k, "").strip()
+    if pid and tok:
+        try:
+            g = "https://graph.facebook.com/" + os.environ.get("FB_GRAPH_VER", "v26.0")
+            r = requests.get(f"{g}/{pid}", params={"fields": "instagram_business_account", "access_token": tok}, timeout=60).json()
+            igid = ((r or {}).get("instagram_business_account") or {}).get("id")
+            if not igid:
+                raise RuntimeError("the Facebook page has no Instagram account linked: " + str(r.get("error", r))[:150])
+            q = dict(params, access_token=tok)
+            r = requests.request(method, f"{g}/{igid}/collaboration_invites", params=q if method == "GET" else None,
+                                 data=q if method == "POST" else None, timeout=60).json()
+            if "error" in r:
+                raise RuntimeError(str(r["error"].get("message", r["error"]))[:200])
+            return r
+        except Exception as e:
+            errs.append("facebook login: " + str(e)[:200])
+    try:
+        itok = bridge_get("token", page=page)["token"]
+        uid = ig("GET", "me", itok, fields="user_id")["user_id"]
+        return ig(method, f"{uid}/collaboration_invites", itok, **params)
+    except Exception as e:
+        errs.append("instagram login: " + str(e)[:200])
+    raise RuntimeError("; ".join(errs))
+
+
+def _todays_invite(invites, p, owner_handle):
+    """the invite of today's rasipalan from the group's owner page: (media_id, permalink) or None"""
+    mark = f"இன்றைய ராசி பலன் | {p['date_ta']},"
+    for inv in invites or []:
+        mid = str(inv.get("media_id") or inv.get("id") or "")
+        who = str(inv.get("media_owner_username") or inv.get("owner_username") or inv.get("username") or "")
+        cap = inv.get("caption") or inv.get("media_caption")
+        if not mid or (who and who.lower() != owner_handle.lower()):
+            continue
+        if cap is None or mark in cap:
+            return mid, str(inv.get("permalink") or inv.get("media_url") or "")
+    return None
+
+
+def join_collab(day, p, token=None, sleep=None, now=None):
+    """collaborator page: accept today's rasipalan invite from the group's owner page instead of posting its own.
+    (media_id, link) when accepted; None -> post its own as before (no invite by COLLAB_WAIT_UNTIL, or invites cannot be read)"""
+    owner = COLLAB_OWNER.get(PAGE)
+    if DRY or not COLLAB_ON or not owner or _JOINED[0]:
+        return None
+    _JOINED[0] = True
+    sleep, now = sleep or time.sleep, now or (lambda: datetime.now(P.IST))
+    oh = HANDLES[owner]
+    until = clock(COLLAB_WAIT_UNTIL, day)
+    while True:
+        try:
+            hit = _todays_invite(_invites(PAGE, "GET").get("data"), p, oh)
+        except Exception as e:
+            log(f"collaboration invites cannot be read ({str(e)[:250]}) - this page posts its own rasipalan as before")
+            return None
+        if hit:
+            try:
+                _invites(PAGE, "POST", media_id=hit[0], accept="true")
+            except Exception as e:
+                log(f"{oh}'s rasipalan invite not accepted ({str(e)[:250]}) - this page posts its own rasipalan as before")
+                return None
+            log(f"accepted {oh}'s rasipalan as collaborator - the same reel shows on this page (nothing posted separately)")
+            return hit
+        if now() >= until:
+            log(f"no rasipalan invite from {oh} by {COLLAB_WAIT_UNTIL} - this page posts its own rasipalan as before")
+            return None
+        log(f"waiting for {oh}'s rasipalan invite (until {COLLAB_WAIT_UNTIL}) - checking again in 2 minutes")
+        sleep(120)
+
 
 def reel_cfg(cfg, token):
     """the reel's page settings: town, name (without " 360"), the page's real Instagram username, the logo"""
@@ -181,7 +274,7 @@ def publish_reel(token, url, cap, collab):
     collab_ok = False
     if collab:
         try:
-            cid = ig("POST", f"{uid}/media", token, collaborators=json.dumps([collab]), **prm)["id"]
+            cid = ig("POST", f"{uid}/media", token, collaborators=json.dumps(collab if isinstance(collab, list) else [collab]), **prm)["id"]
             collab_ok = True
         except RuntimeError as e:
             log("collaborator refused, posting without it:", str(e)[:200])
@@ -260,7 +353,7 @@ def publish(token, urls, cap, collab):
     collab_ok = False
     if collab:
         try:
-            cid = ig("POST", f"{uid}/media", token, collaborators=json.dumps([collab]), **prm)["id"]
+            cid = ig("POST", f"{uid}/media", token, collaborators=json.dumps(collab if isinstance(collab, list) else [collab]), **prm)["id"]
             collab_ok = True
         except RuntimeError as e:
             log("collaborator refused, posting without it:", str(e)[:200])
@@ -274,14 +367,14 @@ def publish(token, urls, cap, collab):
 
 
 def accept_collab(mid):
-    """best effort: the Namakkal 360 account accepts the invite itself so the post shows on both pages"""
-    try:
-        tok = bridge_get("token", page="namakkal")["token"]
-        uid = ig("GET", "me", tok, fields="user_id")["user_id"]
-        ig("POST", f"{uid}/collaboration_invites", tok, media_id=mid, accept="true")
-        log("Namakkal 360 accepted the collaboration")
-    except Exception as e:
-        log("collaboration not accepted automatically (accept it in the Namakkal 360 app):", str(e)[:200])
+    """best effort: the collaborator pages whose login this job has accept at once (Namakkal 360 posts -> Rasipuram 360 accepts);
+    the other pages of the group accept in their own rasipalan job (join_collab)"""
+    for pg in ACCEPT_HERE.get(PAGE, []):
+        try:
+            _invites(pg, "POST", media_id=mid, accept="true")
+            log(f"{pg} accepted the collaboration")
+        except Exception as e:
+            log(f"collaboration not accepted automatically for {pg} (accept it in the app):", str(e)[:250])
 
 
 def ig_paused_page(pg):
@@ -408,7 +501,11 @@ def main():
                 log("already posted meanwhile - stop")
                 return 0
             vurl = upload_video(mp4)
-            mid, link, collab_ok = publish_reel(token, vurl, rcap, cfg["collab"])
+            joined = join_collab(day, p, token)      # owner 9 Dec: a collaborator page accepts the group's reel instead of its own
+            if joined:
+                (mid, link), collab_ok, parrot = joined, False, False
+            else:
+                mid, link, collab_ok = publish_reel(token, vurl, rcap, collab_for(cfg))
             reel = (vurl, rcap)
             if parrot:
                 try:      # owner 28 Nov: the first comment asks for the viewer's rasi (Instagram's API cannot pin a comment)
@@ -426,7 +523,11 @@ def main():
             log("already posted meanwhile - stop")
             return 0
         urls = [upload(j) for j in jpgs]
-        mid, link, collab_ok = publish(token, urls, cap, cfg["collab"])
+        joined = join_collab(day, p, token)
+        if joined:
+            (mid, link), collab_ok = joined, False
+        else:
+            mid, link, collab_ok = publish(token, urls, cap, collab_for(cfg))
     log(f"POSTED {link} (collaborator {'invited' if collab_ok else 'none'})")
     STATE.parent.mkdir(parents=True, exist_ok=True)
     STATE.write_text(json.dumps({"date": day.isoformat(), "media_id": mid, "permalink": link, "posted_at": datetime.now(P.IST).isoformat(),
