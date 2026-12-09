@@ -3,204 +3,107 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/08/ஸ்ரீரங்கம்-யாத்ரி-நிவாஸில்-கட்டுப்பாட்டு-மையம்-ஆட்சியா்-ஆய்வு",
-  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/08/பண்ணைத்-தொழிலாளா்-சங்கம்-ஆா்ப்பாட்டம்",
-  "candidate filter: collected=2",
-  "to write: 2 Trichy district candidates (max 2 stories)",
-  "round: top 2 of 2 candidates",
-  "candidates waiting: 2 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
-  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
+  "manual link added: https://tamil.abplive.com/news/trichy/a-breakthrough-for-the-uyyakondan-canal-at-a-cost-of-rs-1-5-crore-city-corporation-launches-decisive-plan-to-prevent-sewage-inflow-tnn-281504/amp",
+  "candidate filter: collected=1",
+  "to write: 1 Trichy district candidates (max 1 stories)",
+  "round: top 1 of 1 candidates",
+  "candidates waiting: 1 Trichy; time left 79 min",
+  "try (N) manual=True: https://tamil.abplive.com/news/trichy/a-breakthrough-for-the",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})",
   "posting job started at once",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 5})",
-  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 78 min",
-  "filed: 2 Trichy district stories (target 2), reels only",
+  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 78 min",
+  "filed: 1 Trichy district stories (target 1), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":2,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":1,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.6-flash",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.5-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "ok gemini/gemini-3-flash-preview (12s)",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok groq/openai/gpt-oss-120b (6s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok groq/openai/gpt-oss-120b (5s)",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "switching away from groq/openai/gpt-oss-120b for 10 min",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 400: {\"error\":{\"message\":\"Failed to generate JSON. Please adjust your prompt. See 'failed_generati",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok groq/qwen/qwen3.8-27b (0s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok groq/qwen/qwen3.8-27b (0s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "switching away from groq/qwen/qwen3.8-27b for 10 min",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok groq/qwen/qwen3.8-27b (4s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "ok anthropic/claude-haiku-5-5"
+  "ok groq/openai/gpt-oss-120b (3s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
  ],
  "stories": [
   {
-   "tamil_headline": "திருச்சி மன்னார்புரத்தில் பண்ணைத் தொழிலாளர் சங்கம் ஆர்ப்பாட்டம்",
-   "english_headline": "Farm workers' union protests at Mannarpuram, Trichy, demanding 8-hour work and Sunday weekly off",
-   "category": "Government & Services",
-   "location": "Mannarpuram, Trichy",
-   "importance": "Medium",
-   "scope": "local",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "தொழிலாளர் உரிமை",
-    "loc": "மன்னார்புரம், திருச்சி",
-    "hl1": "மன்னார்புரத்தில் தொழிலாளர் ஆர்ப்பாட்டம்",
-    "hl2": "8 மணி நேர வேலை கோரிக்கை",
-    "slides": [
-     {
-      "title": "எங்கே, எப்போது?",
-      "lines": [
-       "மன்னார்புரத்தில் உள்ள தோட்டக்கலைத் துறை துணை இயக்குநர்",
-       "செவ்வாய்க்கிழமை ஆர்ப்பாட்டம் நடைபெற்றது",
-       "வேளாண் பல்கலைக்கழக பண்ணைத் தொழிலாளர் சங்கம் (ஏஐடியுசி)"
-      ]
-     },
-     {
-      "title": "முக்கிய",
-      "lines": [
-       "8 மணி நேர வேலையை உறுதிப்படுத்த வேண்டும்",
-       "ஞாயிற்றுக்கிழமை வார விடுமுறை அளிக்க வேண்டும்",
-       "தொரக்குடி பண்ணையில் முறையாகப் பணி வழங்க வேண்டும்"
-      ]
-     },
-     {
-      "title": "பிற கோரிக்கைகள்",
-      "lines": [
-       "தொழிற்சங்க நடவடிக்கையில் பழிவாங்கலைக் கைவிட வேண்டும்",
-       "தொழிலாளர் சட்டத்தை அமல்படுத்த வேண்டும்",
-       "சங்கச் செயலர் நீக்கத்தைக் கண்டித்து கோஷங்கள்"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "திருச்சி மன்னார்புரத்தில் பண்ணைத் தொழிலாளர் சங்கத்தினர் ஆர்ப்பாட்டம் நடத்தினர். செவ்வாய்க்கிழமை நடைபெற்ற இந்த ஆர்ப்பாட்டத்தை வேளாண் பல்கலைக்கழக பண்ணைத் தொழிலாளர் சங்கத்தின் திருச்சி கிளை (ஏஐடியுசி) ஏற்பாடு செய்தது. மன்னார்புரத்தில் உள்ள தோட்டக்கலைத் துறை துணை இயக்குநர் அலுவலகம் முன் இந்த ஆர்ப்பாட்டம் நடைபெற்றது. மாநிலத் தலைவர் சந்திரகுமார் தலைமை வகித்தார். தொழிலாளர்களின் 8 மணி நேர வேலையை உறுதிப்படுத்த வேண்டும் என வலியுறுத்தினர். ஞாயிற்றுக்கிழமை வார விடுமுறை அளிக்க வேண்டும் என்றும் கோரினர். தொழிற்சங்க நடவடிக்கையில் ஈடுபட்டோர் மீதான பழிவாங்கலைக் கைவிட வேண்டும் என்றனர். தொரக்குடி பண்ணையில் தொழிலாளர்களுக்கு முறையாகப் பணி வழங்க வேண்டும் என்றும் கோரினர். தொழிலாளர் சட்டத்தை அமல்படுத்த வேண்டும் என்றும் கோஷங்கள் எழுப்பினர். தொரக்குடி பண்ணையில் சங்கச் செயலரை நீக்கியதைக் கண்டித்தும் முழக்கமிட்டனர். கௌரவத் தலைவர் பிரான்சிஸ், ஏஐடியுசி மாவட்டப் பொதுச் செயலர் சுரேஷ், இந்திய கம்யூனிஸ்ட் மாநகர் மாவட்டச் செயலர் சிவா உள்ளிட்டோர் கலந்துகொண்டனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "✊ மன்னார்புரத்தில் பண்ணைத் தொழிலாளர்கள் ஆர்ப்பாட்டம்: 8 மணி நேர வேலை கோரிக்கை\n\n📰 முழு விவரம்:\nவேளாண் பல்கலைக்கழக பண்ணைத் தொழிலாளர் சங்கத்தின் திருச்சி கிளை (ஏஐடியுசி) சார்பில், செவ்வாய்க்கிழமை மன்னார்புரத்தில் உள்ள தோட்டக்கலைத் துறை துணை இயக்குநர் அலுவலகம் முன் ஆர்ப்பாட்டம் நடைபெற்றது. மாநிலத் தலைவர் சந்திரகுமார் தலைமை வகித்தார்.\nதொழிலாளர்களின் 8 மணி நேர வேலையை உறுதிப்படுத்தவும், ஞாயிற்றுக்கிழமை வார விடுமுறை அளிக்கவும் வலியுறுத்தப்பட்டது.\nதொழிற்சங்க நடவடிக்கையில் ஈடுபட்டோர் மீதான பழிவாங்கலைக் கைவிடவும், தொரக்குடி பண்ணையில் தொழிலாளர்களுக்கு முறையாகப் பணி வழங்கவும் கோரிக்கை வைக்கப்பட்டது.\nதொழிலாளர் சட்டத்தை அமல்படுத்தவும், தொரக்குடி பண்ணையில் சங்கச் செயலரை நீக்கியதைக் கண்டித்தும் கோஷங்கள் எழுப்பப்பட்டன.\nகௌரவத் தலைவர் பிரான்சிஸ், ஏஐடியுசி மாவட்டப் பொதுச் செயலர் சுரேஷ், இந்திய கம்யூனிஸ்ட் மாநகர் மாவட்டச் செயலர் சிவா உள்ளிட்டோர் கலந்துகொண்டனர்.\n\nFarm workers protest at Mannarpuram, Trichy | Trichy news\n📍 மன்னார்புரம், திருச்சி | 8 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Mannarpuram #TrichyNews #திருச்சி",
-   "prompts": "A crowd of farm workers in cotton saris and shirts holds red AITUC union flags and placards in front of the Horticulture Department Deputy Director's office in Mannarpuram, Trichy, shot from behind at eye level so the protesters face the office gate. The main subject sits large and central: a raised red flag with a yellow hammer-and-sickle-free plain red field fluttering against a deep-blue sky. The government office is a single-storey whitewashed building with a dark green gate and a flat concrete roof, typical of a Tamil Nadu government office in Trichy. Workers stand on the road in bright morning sun, shadows crisp on the tarmac, a few green neem trees behind the compound wall. Vivid saree colours - magenta, yellow, teal - stand out against the cream walls, and the mood is determined but calm, with strong light and clear detail. Shot with a professional DSLR, 35 mm, eye level, a clean foreground of the road and the workers' backs. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of a raised union placard and a red AITUC flag held by farm workers in front of a whitewashed government office gate in Mannarpuram, Trichy. The placard is blank-faced from this angle so no readable letters show, and the hands gripping the wooden pole are shown in sharp focus with saree borders in bright red and green. Behind, the office's dark green gate and the upper edge of a cream wall with a neem tree crown fill the soft background. Bright morning sunlight casts strong shadows across the road, and the colours are rich and natural. Shot with a professional DSLR, 35 mm lens, shallow depth of field, the flag and placard pole large and central in the frame. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/08/பண்ணைத்-தொழிலாளா்-சங்கம்-ஆா்ப்பாட்டம்",
-   "published": "2026-12-08T18:34:00.000Z",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: fact-check: Reel script omits the Tamil Nadu government's involvement in organizing the protest, which is stated in the article",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 11 attempt(s), 1 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261209/962ae6b5f07c62b3.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261209/61866c7afff42553.jpg"
-   ]
-  },
-  {
-   "tamil_headline": "ஸ்ரீரங்கத்தில் வைகுந்த ஏகாதசி ஏற்பாடுகள்: ஆட்சியர் ஆய்வு",
-   "english_headline": "Srirangam Vaikunta Ekadasi preparations: Collector inspects control room at Yathri Nivas",
-   "category": "Temples & Events",
-   "location": "Srirangam, Trichy district",
+   "tamil_headline": "உய்யக்கொண்டான் வாய்க்காலில் கழிவுநீர் கலப்பைத் தடுக்க ரூ.1.5 கோடி திட்டம்",
+   "english_headline": "Rs 1.5 crore plan to stop sewage entering Uyyakondan channel in Trichy",
+   "category": "Civic Issues",
+   "location": "Trichy city, Trichy district",
    "importance": "High",
    "scope": "",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "கோயில் விழா",
-    "loc": "ஸ்ரீரங்கம்",
-    "hl1": "ஸ்ரீரங்கத்தில் வைகுந்த ஏகாதசி ஏற்பாடுகள்",
-    "hl2": "24 மணி நேரமும் தகவல் சேவை",
+    "cat": "சுற்றுச்சூழல்",
+    "loc": "திருச்சி மாநகரம்",
+    "hl1": "திருச்சி மாநகரம் தடுக்க திட்டம்",
+    "hl2": "ரூ.1.5 கோடியில் வாய்க்கால்",
     "slides": [
      {
-      "title": "கட்டுப்பாட்டு",
+      "title": "என்ன திட்டம்?",
       "lines": [
-       "ஸ்ரீரங்கம் யாத்ரி நிவாஸில் கட்டுப்பாட்டு மையம்",
-       "பக்தர்களுக்கு <b>24 மணி நேரமும்</b> தகவல் வழங்கப்படும்",
-       "ஆட்சியர் பிரத்திக் தாயள் ஆய்வு செய்தார்"
+       "உய்யக்கொண்டான் வாய்க்காலில் கழிவுநீர் கலப்பதைத் தடுக்க",
+       "திருச்சி மாநகராட்சி இத்திட்டத்தை முன்னெடுத்துள்ளது",
+       "சோழர் காலத்து வரலாற்றுச் சிறப்புமிக்க வாய்க்கால்"
       ]
      },
      {
-      "title": "பக்தர்களுக்கான",
+      "title": "எங்கிருந்து",
       "lines": [
-       "குடிநீர், தற்காலிக கழிப்பறைகள் ஏற்படுத்தப்படும்",
-       "பக்தர்கள் வரிசையாகச் செல்ல வழித்தடங்கள் ஒழுங்குபடுத்தப்படும்",
-       "போக்குவரத்து நெரிசலைக் கட்டுப்படுத்த வாகன நிறுத்துமிடங்கள்"
+       "<b>16,439</b> குடியிருப்பு, வணிக நிறுவனங்களின் கழிவுநீர் கலக்கிறது",
+       "<b>36</b> இடங்கள் வழியாக வாய்க்காலில் கலப்பு",
+       "10 வார்டுகளில் உள்ள நிறுவனங்கள்"
       ]
      },
      {
-      "title": "கோயில் பணிகள்",
+      "title": "என்ன நடவடிக்கை?",
       "lines": [
-       "கோயில் சுற்றிலும் கண்காணிப்புக் கேமராக்கள் அமைப்பு",
-       "வெளிப் பிரகாரம், கோபுரங்களில் வண்ண மின்விளக்குகள்",
-       "நடைபாதைப் பகுதிகள் சீரமைப்பு பணி விரைவாக முடிக்கப்படும்"
+       "36 இடங்களில் கழிவுநீர் வெளியேற்றத்தைத் தடுக்க திட்டம்",
+       "கட்டிடக் கழிவுநீரை பாதாள சாக்கடையுடன் இணைக்க ஏற்பாடு",
+       "கழிவுநீர் சுத்திகரிப்புக்கு அனுப்பப்படும்"
       ]
      },
      {
-      "title": "அதிகாரிகள்",
+      "title": "ஏன் முக்கியம்?",
       "lines": [
-       "பரமபதவாசல் திறப்பு நாளில் விழிப்புடன் பணியாற்ற அறிவுறுத்தல்",
-       "மாநகராட்சி ஆணையர் நே. பொன்மணியுடன் ஆலோசனை",
-       "வருவாய்க் கோட்டாட்சியர், வட்டாட்சியர் உடனிருந்தனர்"
+       "<b>32,700</b> ஏக்கர் விவசாய நிலங்களுக்கு நீராதாரம்",
+       "மேட்டூர் அணையின் நீர்மட்டம் <b>63</b> அடிக்கும் கீழே சரிவு",
+       "திட்டத்தை குறித்த காலத்தில் முழுமையாக செயல்படுத்த வேண்டும்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "ஸ்ரீரங்கத்தில் பக்தர்களுக்கு 24 மணி நேரமும் தகவல் வழங்க கட்டுப்பாட்டு மையம் அமைக்கப்பட்டுள்ளது. வைகுந்த ஏகாதசி பெருவிழாவை முன்னிட்டு, ஆட்சியர் பிரத்திக் தாயள் செவ்வாய்க்கிழமை ஸ்ரீரங்கம் யாத்ரி நிவாஸ் வளாகத்தில் உள்ள கட்டுப்பாட்டு மையத்தை ஆய்வு செய்தார். பரமபதவாசல் திறப்பு நாளில் அலுவலர்கள் விழிப்புடன் பணியாற்ற அவர் அறிவுறுத்தினார். உள்ளூர், வெளியூர் பக்தர்கள் அதிக அளவில் வருவார்கள் என்பதால், மாநகராட்சி ஆணையர் நே பொன்மணியுடன் ஆலோசனை நடத்தினார். பக்தர்கள் எவ்வித சிரமமும் இன்றி சுவாமி தரிசனம் செய்ய குடிநீர், தற்காலிக கழிப்பறைகள், சுகாதாரப் பராமரிப்பு ஆகியவற்றை ஏற்படுத்த வேண்டும் என்று கூறினார். வரிசை வழித்தடங்களை ஒழுங்குபடுத்தவும், போக்குவரத்து நெரிசலைக் கட்டுப்படுத்தவும், வாகன நிறுத்துமிடங்களைத் தேர்வு செய்யவும் கவனம் செலுத்த அறிவுறுத்தினார். கோயிலைச் சுற்றிலும் கண்காணிப்புக் கேமராக்கள் அமைக்கும் பணியையும், வண்ண மின்விளக்குகள் அமைக்கும் பணியையும் அவர் பார்வையிட்டார். நடைபாதைப் பகுதிகளைச் சீரமைக்கும் பணிகளை விரைவாக முடிக்குமாறு அதிகாரிகளுக்கு உத்தரவிட்டார். ஆய்வின்போது வருவாய்க் கோட்டாட்சியர் தமிழ்மணி, வட்டாட்சியர் தனலட்சுமி உள்ளிட்ட அலுவலர்களும், அறநிலையத் துறையினரும் உடனிருந்தனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🙏 ஸ்ரீரங்கத்தில் வைகுந்த ஏகாதசி ஏற்பாடுகள்: ஆட்சியர் ஆய்வு\n\n📰 முழு விவரம்:\nவைகுந்த ஏகாதசி பெருவிழாவை முன்னிட்டு, ஸ்ரீரங்கம் யாத்ரி நிவாஸ் வளாகத்தில் அமைக்கப்பட்டுள்ள கட்டுப்பாட்டு மையத்தை ஆட்சியர் பிரத்திக் தாயள் செவ்வாய்க்கிழமை ஆய்வு செய்தார்.\nபக்தர்களுக்குத் தேவையான தகவல்களை 24 மணி நேரமும் தொய்வின்றி வழங்க அலுவலர்களுக்கு அறிவுறுத்தினார்.\nபரமபதவாசல் திறப்பு நாளில் விழிப்புடன் பணியாற்றவும் அறிவுறுத்தினார்.\nஉள்ளூர், வெளியூர் பக்தர்கள் அதிக அளவில் வரவுள்ளதால் மாநகராட்சி ஆணையர் நே. பொன்மணியுடன் ஆலோசனை நடத்தினார்.\nகுடிநீர், தற்காலிக கழிப்பறைகள், சுகாதாரப் பராமரிப்பு, போக்குவரத்து நெரிசல் கட்டுப்பாடு, வாகன நிறுத்துமிடத் தேர்வு ஆகியவற்றில் கவனம் செலுத்த அறிவுறுத்தப்பட்டது.\nகோயிலைச் சுற்றிலும் கண்காணிப்புக் கேமராக்கள், வெளிப் பிரகாரம் மற்றும் கோபுரங்களில் வண்ண மின்விளக்குகள், நடைபாதை சீரமைப்பு ஆகிய பணிகளையும் பார்வையிட்டு விரைவாக முடிக்க உத்தரவிடப்பட்டது.\nஆய்வின்போது வருவாய்க் கோட்டாட்சியர் தமிழ்மணி, வட்டாட்சியர் தனலட்சுமி, அறநிலையத் துறையினர் உடனிருந்தனர்.\n\nSrirangam Vaikunta Ekadasi preparations, Collector inspects control room | Trichy news\n📍 ஸ்ரீரங்கம், திருச்சி மாவட்டம் | 09 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Srirangam #Temple #திருச்சி",
-   "prompts": "Inside a government control room at Yathri Nivas in Srirangam, a district Collector in a crisp white shirt stands with officials in formal dress beside a row of desks with telephones and a large wall screen. Behind them, Srirangam is visible through the open window with the tall, ornate gopuram of the Ranganathaswamy temple rising under a clear deep-blue sky. The room is bright with warm daylight from the windows, with cream walls, green plants and a clean wooden table. The officials are seen from behind and slightly to the side, far enough to stay anonymous. A simple foreground of the table with papers and a water bottle. Mood: calm, focused and organised. Shot as a professional DSLR, 35 mm, eye level, with the main subject large and in the centre of the frame. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail of a clean government desk in a temple-town control room in Srirangam. A stack of printed plans and a bundle of bright maps lie beside a black landline telephone, a steel tumbler of water and a neat row of pens. Through the window behind, the colourful painted gopuram of the Srirangam temple is softly visible in warm morning sunlight. Soft golden light falls across the papers, creating crisp shadows. Vivid natural colours: the green of potted plants, the saffron-yellow of the gopuram paint. Shot with a professional DSLR, 35 mm, slightly high angle, with the main objects large and in the centre of the frame. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of the outer prakaram path of the Ranganathaswamy temple in Srirangam during the festival preparations. Workers in shirts and lungis repair the paved footpath, and a row of colourful temple lights is being fixed along the high stone wall. The massive, painted gopuram rises in the background against a clear blue sky with a few clouds. Devotee-style barricade rails are arranged in neat lines for queue routes, and a few people walk in the distance, seen from behind. Bright morning sun, vivid colours of saffron, red and yellow on the gopuram, rich stone tones on the walls. Shot as a professional DSLR, 35 mm, eye level, with the gopuram large and central in the frame. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/08/ஸ்ரீரங்கம்-யாத்ரி-நிவாஸில்-கட்டுப்பாட்டு-மையம்-ஆட்சியா்-ஆய்வு",
-   "published": "2026-12-08T18:34:00.000Z",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 0 validator problem(s)",
+   "reel_script": "திருச்சி மாநகரம் உய்யக்கொண்டான் வாய்க்காலில் கழிவுநீர் கலப்பதைத் தடுக்க ரூ.1.5 கோடியில் திட்டம் தொடங்கப்பட்டுள்ளது. இந்தத் திட்டத்தை திருச்சி மாநகராட்சி முன்னெடுத்துள்ளது. சோழர் காலத்தில் உருவாக்கப்பட்ட இந்த வாய்க்கால் இன்று கழிவுநீர் கலக்கும் இடமாக மாறி வருகிறது. மாநகராட்சியின் ஆய்வில், 10 வார்டுகளில் உள்ள 16,439 குடியிருப்பு மற்றும் வணிக நிறுவனங்களின் கழிவுநீர் 36 இடங்கள் வழியாக வாய்க்காலில் கலப்பது கண்டறியப்பட்டுள்ளது. இதனால் வாய்க்காலின் நீரோட்டம் பாதிக்கப்பட்டு, நீரின் தரமும் சீரழிந்து வருகிறது. அடையாளம் காணப்பட்ட 36 இடங்களில் கழிவுநீர் வெளியேற்றத்தைத் தடுக்க மாநகராட்சி திட்டமிட்டுள்ளது. சம்பந்தப்பட்ட கட்டிடங்களின் கழிவுநீரை மாநகராட்சியின் பாதாள சாக்கடை கட்டமைப்புடன் இணைக்க நடவடிக்கை எடுக்கப்பட உள்ளது. இதன் மூலம் கழிவுநீர் முறையாகச் சேகரிக்கப்பட்டு சுத்திகரிப்பு கட்டமைப்புக்கு அனுப்பப்படும் என எதிர்பார்க்கப்படுகிறது. பெட்டவாய்த்தலையில் தொடங்கும் இந்த வாய்க்கால், திருச்சி மற்றும் தஞ்சாவூர் மாவட்டங்களில் சுமார் 32,700 ஏக்கர் விவசாய நிலங்களுக்கு முக்கிய நீராதாரமாக உள்ளது. மேட்டூர் அணையின் நீர்மட்டம் 63 அடிக்கும் கீழே சரிந்துள்ளதுடன், நீர் இருப்பு 27 டி எம் சி அளவுக்குக் குறைந்துள்ளது. திட்டம் அறிவிப்போடு நின்றுவிடாமல் குறிப்பிட்ட காலத்திற்குள் முழுமையாகச் செயல்படுத்தப்பட வேண்டும் என்பதே பொதுமக்கள் மற்றும் விவசாயிகளின் எதிர்பார்ப்பு. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 திருச்சி மாநகரம்: உய்யக்கொண்டான் வாய்க்காலில் கழிவுநீர் கலப்பைத் தடுக்க ரூ.1.5 கோடி திட்டம்\n\n📰 முழு விவரம்:\nஉய்யக்கொண்டான் வாய்க்காலில் கழிவுநீர் கலப்பதைத் தடுக்க திருச்சி மாநகராட்சி ரூ.1.5 கோடி மதிப்பீட்டில் சீரமைப்புத் திட்டத்தை முன்னெடுத்துள்ளது.\nசோழர் காலத்தில் உருவாக்கப்பட்ட இந்த வாய்க்கால் இன்று கழிவுநீர் கலக்கும் இடமாக மாறி வருகிறது.\n10 வார்டுகளில் அமைந்துள்ள 16,439 குடியிருப்பு மற்றும் வணிக நிறுவனங்களிலிருந்து வெளியேறும் கழிவுநீர், 36 இடங்கள் வழியாக வாய்க்காலில் கலப்பது கண்டறியப்பட்டுள்ளது.\nஇதனால் வாய்க்காலின் இயற்கை நீரோட்டம் பாதிக்கப்பட்டு, நீரின் தரம் தொடர்ந்து சீரழிகிறது.\nஅடையாளம் காணப்பட்ட 36 இடங்களில் கழிவுநீர் வெளியேற்றத்தைத் தடுத்து, கட்டிடங்களின் கழிவுநீரை பாதாள சாக்கடையுடன் இணைக்க நடவடிக்கை எடுக்கப்பட உள்ளது.\nஇதனால் கழிவுநீர் முறையாகச் சேகரிக்கப்பட்டு சுத்திகரிப்புக்கு அனுப்பப்படும் என எதிர்பார்க்கப்படுகிறது.\nபெட்டவாய்த்தலையில் தொடங்கும் இந்த வாய்க்கால், திருச்சி மற்றும் தஞ்சாவூர் மாவட்டங்களில் சுமார் 32,700 ஏக்கர் விவசாய நிலங்களுக்கு முக்கிய நீராதாரமாகும்.\nமேட்டூர் அணையின் நீர்மட்டம் 63 அடிக்கும் கீழே சரிந்துள்ளதுடன், நீர் இருப்பு 27 டி.எம்.சி. அளவுக்குக் குறைந்துள்ளது. காவிரி நீர்வரத்து வினாடிக்கு 1,003 கனஅடியாகக் குறைந்துள்ளது.\nதேசிய பசுமைத் தீர்ப்பாயமும் இந்த வாய்க்கால் மாசுபாடு குறித்து சம்பந்தப்பட்ட துறைகளிடம் பலமுறை கேள்வி எழுப்பியுள்ளது.\n\nUyyakondan channel Trichy sewage Rs 1.5 crore plan | Trichy news\n📍 திருச்சி மாநகரம், திருச்சி மாவட்டம் | 9 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Uyyakondan",
+   "prompts": "A team of municipal corporation workers in khaki uniforms begins laying a new underground sewer pipe along the bank of the Uyyakondan channel, clearly marking the start of the Rs 1.5 crore anti‑sewage project. PLACE: The historic Uyyakondan channel runs beside a low stone embankment with old brick arches, typical of Trichy’s ancient irrigation works, visible in the background. PEOPLE: Two foremen and three laborers are seen from behind, each holding a shovel or pipe, their backs to the camera, focused on the trench. VEHICLES/OBJECTS: A small orange municipal jeep is parked nearby; a concrete manhole cover and a length of grey PVC pipe lie on the ground, indicating the connection point for the 36 identified sewage outlets. TIME+LIGHT+WEATHER: Bright midday sun casts sharp shadows, clear blue sky. COLOUR+MOOD: Vivid natural colours – green trees, red‑orange jeep, khaki uniforms – convey a constructive, hopeful mood. CAMERA+FRAME: DSLR, 35 mm, eye‑level; the workers and pipe are centred, occupying the lower half, with the channel stretching into the background, suitable for both square and 9:16 crops. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close‑up of a sealed sewage outlet on the Uyyakondan channel bank: a concrete manhole lid is being tightened by a worker’s gloved hand, with a new grey pipe emerging from the side, symbolising the stoppage of waste flow. PLACE: The historic channel’s stone wall, textured and moss‑dotted, forms the backdrop, recognizable as part of Trichy’s heritage waterway. PEOPLE: Only the worker’s hands and forearms are visible, wearing a khaki shirt; the rest of the body is out of frame, keeping focus on the object. VEHICLES/OBJECTS: The manhole cover, new pipe, and a small metal wrench are sharply in focus; a faint municipal badge on the worker’s sleeve is visible. TIME+LIGHT+WEATHER: Late morning light creates soft highlights on the concrete, with a gentle shadow under the hand. COLOUR+MOOD: Natural greys and earth tones dominate, conveying a calm, methodical effort to clean the channel. CAMERA+FRAME: Macro lens effect, tight framing on the hand and pipe, background blurred, suitable for both square and vertical crops. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide aerial‑like view of the Uyyakondan channel showing its full length winding through Trichy, with several construction zones marked by orange cones and municipal trucks parked along the banks. PLACE: The historic channel, flanked by low stone embankments, passes under a small arched bridge and runs beside residential houses and a few commercial shops, typical of the city’s mixed‑use areas. PEOPLE: From a distance, groups of municipal workers in khaki are seen moving along the banks, their backs to the camera, coordinating the work at multiple points. VEHICLES/OBJECTS: Two orange municipal trucks, several orange safety cones, and scattered piles of sand and pipe sections are visible, indicating the scale of the Rs 1.5 crore effort to block 36 sewage discharge points. TIME+LIGHT+WEATHER: Warm late‑afternoon sun casts long shadows, sky clear with a few wispy clouds. COLOUR+MOOD: Rich, saturated colours – teal water, brown stone, orange equipment, green foliage – give a vibrant yet purposeful atmosphere. CAMERA+FRAME: DSLR, 35 mm, slightly elevated angle; the channel snakes through the frame centre, with construction activity highlighted on both banks, providing a balanced composition for square and tall formats. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://tamil.abplive.com/news/trichy/a-breakthrough-for-the-uyyakondan-canal-at-a-cost-of-rs-1-5-crore-city-corporation-launches-decisive-plan-to-prevent-sewage-inflow-tnn-281504/amp",
+   "published": "2026-12-09T07:43:09+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): 16 ('16 ஆயிரத்துக்கும் மேற்பட்ட கட்டிடங்கள் திருச்சி மாநகராட்சியி')",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261209/283bf17d6362b92b.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261209/1b4183392af1d640.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261209/2568dd2d57f3b00d.jpg"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261209/86aeec9a4a9ac5a7.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261209/cd36bc5d95ec03da.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261209/15851f779902a135.jpg"
    ]
   }
  ]
