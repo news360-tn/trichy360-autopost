@@ -369,7 +369,9 @@ def for_story(url, headline, n=2, published=None, page=None, fetch=None, log=pri
     """up to n 9:16 JPEG pictures (bytes) made from the source article's own relevant photos, and the credit; ([], "") when none fits.
     Never raises: the caller falls back to AI pictures."""
     NEEDS_RETRY[0] = False      # owner 2 Nov (review): never a stale flag from the story before
-    if os.environ.get("REAL_PHOTOS", "1") != "1" or not url or not url.startswith("http"):
+    # owner 9 Dec: the source article's photos are NOT used any more (copyright) - every story gets AI pictures only.
+    # REAL_PHOTOS=1 turns the old step back on.
+    if os.environ.get("REAL_PHOTOS", "0") != "1" or not url or not url.startswith("http"):
         return [], ""
     t0 = time.time()
     try:
