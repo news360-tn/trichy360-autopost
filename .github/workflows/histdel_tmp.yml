@@ -1,0 +1,21 @@
+name: delete history reels (temporary)
+# owner 9 Dec: one-time removal of the old history reels from Instagram / Facebook. Branch only, removed after the run.
+on:
+  push:
+    branches: [claude/repo-audit-review-nuin14]
+    paths: [.github/workflows/histdel_tmp.yml]
+permissions:
+  contents: read
+env:
+  MODE: check
+  FB_TOKEN_TRICHY: ${{ secrets.FB_TOKEN_TRICHY }}
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q requests
+      - run: python .github/sample_tmp/histdel.py
