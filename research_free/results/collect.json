@@ -3,15 +3,15 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/08/மாநகராட்சியின்-விழிப்புணா்வு-பேரணி",
-  "manual link added: https://www.dinamalar.com/news/tamil-nadu-district-news-sivagangai/the-danger-of-an-unmaintained-tank/4398227",
-  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/08/சிறுதானிய-விவசாயிகளுக்கு-மானியம்",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/09/sesame-oil-prices-surge-rapidly",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/08/சாலைகளில்-திரிந்த-மாடுகளின்-உரிமையாளா்களுக்கு-அபராதம்",
+  "manual link added: https://www.hindutamil.in/news/spirituals/vaikuntha-ekadashi-festival-begins-today-in-srirangam",
   "candidate filter: collected=3",
   "to write: 3 Trichy district candidates (max 3 stories)",
   "round: top 3 of 3 candidates",
   "candidates waiting: 3 Trichy; time left 79 min",
+  "try (N) manual=True: https://www.hindutamil.in/news/spirituals/vaikuntha-ekadashi",
   "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
-  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-district-news-siva",
   "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
   "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
   "posting job started at once",
@@ -24,32 +24,33 @@
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.6-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
+  "dead for this round: gemini/gemini-3-flash-preview",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "ok gemini/gemini-3-flash-preview (10s)",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok gemini/gemini-3-flash-preview (11s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "ok anthropic/claude-haiku-5-5",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "switching away from groq/openai/gpt-oss-120b for 10 min",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok anthropic/claude-haiku-5-5",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "switching away from groq/openai/gpt-oss-120b for 10 min",
   "ok anthropic/claude-haiku-5-5",
@@ -59,218 +60,227 @@
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok groq/qwen/qwen3.8-27b (4s)",
+  "ok groq/qwen/qwen3.8-27b (0s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "ok anthropic/claude-haiku-5-5",
+  "ok groq/qwen/qwen3.8-27b (0s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok groq/qwen/qwen3.8-27b (3s)",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "ok groq/qwen/qwen3.8-27b (4s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
   "switching away from groq/qwen/qwen3.8-27b for 10 min",
-  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "switching away from groq/qwen/qwen3.8-27b for 10 min",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "switching away from groq/qwen/qwen3.8-27b for 10 min",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "ok anthropic/claude-haiku-5-5",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "ok anthropic/claude-haiku-5-5"
  ],
  "stories": [
   {
-   "tamil_headline": "திருச்சி கே.கே. நகரில் மழைநீர், டெங்கு, குப்பை தரம் பிரிப்பு விழிப்புணர்வுப் பேரணி",
-   "english_headline": "Trichy Corporation awareness rally on rainwater harvesting, dengue prevention and waste segregation in K.K. Nagar",
-   "category": "Civic Issues",
-   "location": "K.K. Nagar, Trichy, Trichy district",
-   "importance": "Medium",
-   "scope": "local",
+   "tamil_headline": "நல்லெண்ணெய் விலை வேகமாக உயர்வு: லிட்டருக்கு ரூ.390",
+   "english_headline": "Sesame oil prices rising fast in Tamil Nadu; litre now Rs.390 as supply falls",
+   "category": "Business & Prices",
+   "location": "Trichy city, Trichy district",
+   "importance": "High",
+   "scope": "",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "விழிப்புணர்வு",
-    "loc": "கே.கே. நகர், திருச்சி",
-    "hl1": "கே.கே. நகரில் விழிப்புணர்வுப் பேரணி",
-    "hl2": "மழைநீர், டெங்கு, குப்பை",
+    "cat": "விலை உயர்வு",
+    "loc": "திருச்சி",
+    "hl1": "திருச்சியில் நல்லெண்ணெய் விலை உயர்வு",
+    "hl2": "லிட்டர் ரூ.390 வரை",
     "slides": [
      {
-      "title": "எங்கே, எப்போது?",
+      "title": "விலை எவ்வளவு?",
       "lines": [
-       "திருச்சி கே.கே. நகரில் செவ்வாய்க்கிழமை பேரணி நடைபெற்றது",
-       "கே.கே. நகர் உழவர் சந்தை பகுதியில் தொடங்கியது",
-       "உதவி ஆணையர் பாலமுருகன் தொடங்கி வைத்தார்"
+       "ஒரு லிட்டர் நல்லெண்ணெய் <b>ரூ.390</b> க்கு விற்கிறது",
+       "கடந்த <b>3 மாதங்களில் ரூ.40</b> வரை உயர்வு",
+       "வரத்துக் குறைவே முக்கிய காரணம்"
       ]
      },
      {
-      "title": "எது பற்றியது?",
+      "title": "ஏன் உயர்வு?",
       "lines": [
-       "மழைநீர் சேகரிப்பு",
-       "டெங்கு தடுப்பு",
-       "மக்கும், மக்காத குப்பை தரம் பிரித்தல்"
+       "தமிழகத்தில் வடகிழக்கு பருவமழை சரிவர பொழியவில்லை",
+       "மேட்டூரிலிருந்து நீர் வரத்து இல்லை",
+       "எள் விளைச்சல் குறைந்ததால் வரத்து போதவில்லை"
       ]
      },
      {
-      "title": "யார் பங்கேற்றனர்?",
+      "title": "எள் விலை நிலவரம்",
       "lines": [
-       "தனியார் கல்லூரி மாணவிகள், பொதுமக்கள்",
-       "மாநகராட்சி அலுவலர்கள், பணியாளர்கள்",
-       "விழிப்புணர்வுப் பதாகைகளை ஏந்திச் சென்றனர்"
+       "கடந்தாண்டு <b>75 கிலோ</b> எள் மூட்டை <b>ரூ.8,500</b>",
+       "தற்போது <b>ரூ.12,000 முதல் ரூ.13,000</b> வரை",
+       "வரத்து அதிகரித்தால் ஏப்ரல்-ஜூன் மாதங்களில் விலை குறையலாம்"
       ]
      },
      {
-      "title": "பேரணி வழித்தடம்",
+      "title": "பிற பொருட்கள்",
       "lines": [
-       "கே.கே. நகர் உழவர் சந்தை, மங்கம்மாள் சாலை வழியாக",
-       "சுந்தர் நகர் வழியாகச் சென்றது",
-       "சாத்தனூர் சாலையில் பேரணி முடிந்தது"
+       "சாதாரண அரிசி <b>ரூ.50</b> இலிருந்து <b>ரூ.80</b> வரை உயர்வு",
+       "சன்ன ரக அரிசி <b>ரூ.60</b> இலிருந்து <b>ரூ.100</b> ஆக உயர்வு",
+       "வியாபாரிகள்: மாற்று எண்ணெய் நோக்கி மக்கள் செல்கின்றனர்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "கே.கே. நகரில் மழைநீர் சேகரிப்பு, டெங்கு தடுப்பு மற்றும் குப்பை தரம் பிரிப்பு குறித்த முக்கிய விழிப்புணர்வுப் பேரணி நடைபெற்றது. திருச்சி மாநகராட்சி மண்டலம் 4 சார்பில் இந்தப் பேரணி செவ்வாய்க்கிழமை நடைபெற்றது. இதனை கே.கே. நகர் உழவர் சந்தை பகுதியில் உதவி ஆணையர் பாலமுருகன் தொடங்கி வைத்தார். மேலும், தனியார் கல்லூரி மாணவிகள், பொதுமக்கள் மற்றும் மாநகராட்சி அலுவலர்கள், பணியாளர்கள் திரளாகப் பங்கேற்றனர். அவர்கள் மழைநீர் சேகரிப்பு, டெங்கு தடுப்பு, மக்கும் மற்றும் மக்காத குப்பைகளைத் தரம் பிரித்தல் குறித்த பதாகைகளை ஏந்திச் சென்றனர். இதனால் அப்பகுதி மக்களிடம் விழிப்புணர்வு ஏற்படுத்தப்பட்டது. இந்நிலையில், பேரணி கே.கே. நகர் உழவர் சந்தை, மங்கம்மாள் சாலை, சுந்தர் நகர் வழியாகச் சென்று சாத்தனூர் சாலையில் முடிந்தது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "📢 கே.கே. நகரில் மழைநீர், டெங்கு, குப்பை தரம் பிரிப்பு விழிப்புணர்வுப் பேரணி\n\n📰 முழு விவரம்:\nதிருச்சி மாநகராட்சி சார்பில் மழைநீர் சேகரிப்பு, டெங்கு தடுப்பு, குப்பைகளைத் தரம் பிரித்து வழங்குதல் குறித்த விழிப்புணர்வுப் பேரணி செவ்வாய்க்கிழமை நடைபெற்றது.\nமண்டலம் 4 சார்பில் கே.கே. நகர் உழவர் சந்தை பகுதியில் உதவி ஆணையர் பாலமுருகன் பேரணியைத் தொடங்கி வைத்தார்.\nதனியார் கல்லூரி மாணவிகள், பொதுமக்கள், மாநகராட்சி அலுவலர்கள், பணியாளர்கள் திரளாகப் பங்கேற்றனர்.\nமக்கும், மக்காத குப்பை தரம் பிரித்தல் குறித்த பதாகைகளை ஏந்தி அப்பகுதி மக்களுக்கு விழிப்புணர்வு ஏற்படுத்தினர்.\nபேரணி கே.கே. நகர் உழவர் சந்தை, மங்கம்மாள் சாலை, சுந்தர் நகர் வழியாகச் சென்று சாத்தனூர் சாலையில் முடிந்தது.\n\nTrichy corporation dengue awareness rally | Trichy news\n📍 கே.கே. நகர், திருச்சி | 8 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #KKNagar #TrichyNews #திருச்சி",
-   "prompts": "A crowd of young women college students in colourful salwar kameez and sarees, plus Corporation officials and workers, walks down a busy tree-lined street in K.K. Nagar, Trichy, holding up placards and banners on rainwater harvesting, dengue prevention and waste segregation. The street is lined with small shops, painted walls and a few two-wheelers and autorickshaws parked along the kerb. Bright morning sun casts crisp shadows, the sky is clear deep blue with a few clouds, and the saree and dupatta colours - pink, yellow, green, and blue - stand out vividly against the grey road. The scene feels upbeat and community-focused. Shot with a professional DSLR, 35 mm lens, at eye level. The large marching crowd fills the centre of the frame, with the back of the placards clearly visible and the people seen from behind and at a distance. A clean simple foreground of road. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail of a hand-held awareness placard carried by a college student at the front of the rally, the sign's painted illustrations of a water drum, a mosquito and a green-and-blue waste bin standing out clearly. Behind it, students in bright salwar kameez walk along a K.K. Nagar roadside with a row of parked two-wheelers and a painted shop wall in warm morning light. Vivid, colourful but natural tones, strong light and shadow, crisp detail. Shot with a professional DSLR, 35 mm, eye level, the placard large and in the centre of the frame, a clean out-of-focus foreground. No readable text on the placard; only pictures are visible. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/08/மாநகராட்சியின்-விழிப்புணா்வு-பேரணி",
-   "published": "2026-12-08T18:59:00.000Z",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b) - NOT CLEAN, held from posting - problems: hl1 (the first headline on screen) must name the place 'கே.கே. நகர்', e.g. 'கே.கே. நகர்: ...' or 'கே.கே. நகர்-இல் ...' - viewers share news of their own area",
-   "note": "free-model draft anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b, 13 attempt(s), 1 validator problem(s)",
+   "reel_script": "திருச்சி மாவட்டத்தில் நல்லெண்ணெய் விலை மூன்று மாதங்களில் ரூ.40 உயர்ந்து, லிட்டர் ரூ.390 ஆக விற்கிறது. வடகிழக்கு பருவமழை சரிவர பொழியாததாலும், மேட்டூரிலிருந்து நீர் வரத்து இல்லாததாலும் வரத்துக் குறைந்துள்ளது. ஆந்திரம், கர்நாடகத்தில் எள் விளைச்சல் குறைந்ததால் எள் வரத்து போதவில்லை. கடந்தாண்டு 75 கிலோ எள் மூட்டை ரூ.8,500க்கு விற்றது. தற்போது ரூ.12,000 முதல் ரூ.13,000 வரை விற்கிறது. அரிசி, காய்கறிகளின் விலையும் உயர்ந்துள்ளது. சாதாரண அரிசி ரூ.50இலிருந்து ரூ.80 வரை உயர்ந்துள்ளது. சன்ன ரக அரிசி ரூ.60இலிருந்து ரூ.100 ஆக அதிகரித்துள்ளது. அரசு கூட்டுறவுச் சங்கங்களில் ரூ.30க்கு சன்ன ரக அரிசி விற்கப்பட்டாலும், அது அனைவருக்கும் கிடைக்கவில்லை. விலை உயர்வால் இல்லத்தரசிகள் மலிவான மாற்று எண்ணெயை நோக்கிச் செல்கின்றனர். கடைகளில் நல்லெண்ணெய் விற்பனை மந்தமாகியுள்ளது என வியாபாரிகள் தெரிவித்தனர். எள் வரத்து அதிகரிக்கும் வரை தற்போதைய விலையே நீடிக்கும் என வியாபாரிகள் கூறினர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🛢️ திருச்சியில் நல்லெண்ணெய் விலை உயர்வு: லிட்டர் ரூ.390\n\n📰 முழு விவரம்:\nகடந்த 3 மாதங்களாக நல்லெண்ணெய் விலை வேகமாக உயர்ந்து வருகிறது. வடகிழக்கு பருவமழை சரிவர பொழியாததாலும், மேட்டூரிலிருந்து நீர் வரத்து இல்லாததாலும் கடைமடை வரை தண்ணீர் செல்லவில்லை.\nஇதனால் அரிசி, காய்கறிகள் உள்ளிட்ட அத்தியாவசியப் பொருட்களின் விலையும் உயர்ந்துள்ளது. சாதாரண அரிசி ரூ.50 க்கு விற்றது தற்போது ரூ.80 வரை உயர்ந்துள்ளது. சன்ன ரக அரிசி ரூ.60 லிருந்து ரூ.100 ஆக அதிகரித்துள்ளது.\nஅரசு கூட்டுறவுச் சங்கங்கள் வழியாக சன்ன ரக அரிசி ரூ.30 க்கு விற்கப்பட்டாலும், அது அனைவருக்கும் சென்று சேரவில்லை; சந்தையிலும் தாக்கம் ஏற்படுத்தவில்லை.\nநல்லெண்ணெய் மருத்துவப் பயன்பாடு, குழம்புக்கு தாளித்தல், சனிக்கிழமை எண்ணெய் நீராடல் போன்றவற்றுக்கு பயன்படுத்தப்படுகிறது. விலை உயர்வால் இல்லத்தரசிகள் மலிவான மாற்று எண்ணெயை நோக்கிச் செல்லத் தொடங்கியுள்ளனர்.\nஆந்திரம், கர்நாடகத்திலிருந்து வரும் எள் வரத்து குறைந்ததால் கடந்தாண்டு ரூ.8,500 க்கு விற்ற 75 கிலோ எள் மூட்டை தற்போது ரூ.12,000 முதல் ரூ.13,000 வரை விற்கிறது.\nநெல் அறுவடைக்குப் பிறகு எள் விதைக்கப்படுவதால், போதிய தண்ணீர் கிடைத்தால் ஏப்ரல், மே, ஜூன் மாதங்களில் வரத்து அதிகரித்து விலை குறையும். அதுவரை தற்போதைய விலையே நீடிக்கும் என வியாபாரிகள் தெரிவித்தனர்.\n\nSesame oil price rising Trichy | Trichy news\n📍 திருச்சி மாவட்டம் | 9 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #விலை\n\nதேவைப்படுவோருக்கு Share செய்யுங்கள்",
+   "prompts": "A shop owner in a white shirt and dhoti stands behind a wooden counter in a small Trichy oil shop, arranging rows of golden-amber gingelly (nalla ennai) bottles and steel tins on the shelves, with a bright Rs.390 price slip, shown from behind and slightly to the side. Behind him, tall gunny sacks of sesame seed are stacked against the wall. Two housewives in colourful cotton sarees, one green and one magenta, stand at the counter from behind, looking at the bottles, and a few other traders sit at the back. The shop is a traditional ground-floor store with a faded painted wall in warm cream and a wooden shutter half-raised. Bright morning sunlight falls through the front opening, creating strong shadows and rich golden glow on the oil bottles. Colours are vivid and natural: amber oil, green sarees, red-and-yellow shelves. The mood is calm and concerned, not panicked. Shot as a professional DSLR photo, 35 mm lens at eye level, the shop counter and oil bottles large and centred, a clean simple foreground of the counter edge. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of a row of golden gingelly oil bottles and steel tins lined up on a wooden shelf in a Trichy oil shop, with a sack of sesame seeds spilling its small cream-brown seeds onto the floor in the foreground. The bottles catch warm sunlight with rich amber reflections and crisp detail, a small hand-written price tag in the corner. Behind, a blurred trader in a white shirt looks out from the back. Colours are vibrant: deep amber oil, cream and brown sesame, a painted red-and-green shelf edge. The mood is calm and natural. Shot as a professional DSLR photo, 35 mm lens, slightly low eye level, the oil bottles large and in the centre, a clean simple foreground of the sesame seeds. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/09/sesame-oil-prices-surge-rapidly",
+   "published": "2026-12-09T00:33:01.367Z",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: numbers not found in the article: 8500; caption misses facts of the article (put every one in 📰 முழு விவரம்): 40 ('40 வரை உயா்வு: வரத்துக் குறைவால் கடந்தாண்டு 75 கிலோ எள் மூட்')",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 2 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796770809/trichy360/zlatlxnurtkdullkisc7.jpg",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796770813/trichy360/v6g2ebq99mw5o6lmj19v.jpg"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261209/dc994b722bf5b9ef.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261209/1bd2a521ac2fb34c.jpg"
    ]
   },
   {
-   "tamil_headline": "திருச்சியில் சிறுதானிய விவசாயிகளுக்கு 50% மானியம்: ஏக்கருக்கு ரூ.1,250",
-   "english_headline": "Trichy farmers growing millets get 50% subsidy, up to Rs.1,250 per acre under the Tamil Nadu Millet Mission",
-   "category": "Weather & Agriculture",
-   "location": "Trichy district",
+   "tamil_headline": "திருச்சியில் சுற்றித்திரிந்த 9 மாடுகள் பிடிப்பு: உரிமையாளர்களுக்கு ரூ.22,500 அபராதம்",
+   "english_headline": "9 stray cattle caught on Trichy city roads; owners fined Rs 22,500",
+   "category": "Civic Issues",
+   "location": "Edamalaipattipudur, Mannarpuram, Thiruverumbur, Balaji Nagar, Sanjeevi Nagar and Chennai Bypass areas, Trichy city, Trichy district",
    "importance": "Medium",
+   "scope": "local",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "மாநகராட்சி நடவடிக்கை",
+    "loc": "திருச்சி மாநகராட்சி",
+    "hl1": "திருச்சியில் 9 மாடுகள் பிடிப்பு",
+    "hl2": "ரூ.22,500 அபராதம்",
+    "slides": [
+     {
+      "title": "என்ன நடந்தது?",
+      "lines": [
+       "சாலைகளில் சுற்றித்திரிந்த <b>9 மாடுகள்</b> பிடிக்கப்பட்டன",
+       "மாநகராட்சி கொட்டகையில் அடைக்கப்பட்டு பராமரிக்கப்படுகின்றன",
+       "மாடுகளின் உரிமையாளர்களுக்கு அபராதம் விதிக்கப்பட்டது"
+      ]
+     },
+     {
+      "title": "எங்கே, எப்போது?",
+      "lines": [
+       "எடமலைப்பட்டிபுதூர், மன்னார்புரம், திருவெறும்பூர் பகுதிகள்",
+       "சுற்றுலா மாளிகை, பாலாஜி நகர், சஞ்சீவி நகர், சென்னை",
+       "திங்கள்கிழமை இரவு <b>மாடுகள்</b> பிடிக்கப்பட்டன"
+      ]
+     },
+     {
+      "title": "அபராதம் எவ்வளவு?",
+      "lines": [
+       "மொத்த அபராதத் தொகை <b>ரூ.22,500</b>",
+       "மாநகராட்சி ஆணையர் நே. பொன்மணி தெரிவித்தார்",
+       "65 வார்டுகளிலும் மாடுகள் சுற்றித்திரிய தடை"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "திருச்சியில் 9 மாடுகள் பிடிக்கப்பட்டு, உரிமையாளர்களுக்கு ரூ.22,500 அபராதம் விதிக்கப்பட்டுள்ளது. திங்கள்கிழமை இரவு எடமலைப்பட்டிபுதூர், மன்னார்புரம், சுற்றுலா மாளிகை, திருவெறும்பூர், பாலாஜி நகர், சஞ்சீவி நகர் மற்றும் சென்னை புறவழிச்சாலை பகுதிகளில் சுற்றித்திரிந்த மாடுகள் பிடிக்கப்பட்டன. திருச்சி மாநகராட்சிக்குள்பட்ட 65 வார்டுகளிலும் தெருக்களில் மாடுகள் உள்ளிட்ட கால்நடைகள் சுற்றித்திரிய தடை விதிக்கப்பட்டுள்ளது. போக்குவரத்துக்கும் பொதுமக்களுக்கும் இடையூறாகச் சுற்றித்திரியும் மாடுகள் பிடிக்கப்பட்டு கொட்டகையில் அடைக்கப்பட்டு பராமரிக்கப்படுகின்றன. மாடுகளின் உரிமையாளர்களுக்கு அபராதமும் விதிக்கப்படுகிறது. கேட்பாரற்ற மாடுகள் ஏலம் விடப்படுகின்றன என மாநகராட்சி ஆணையர் நே பொன்மணி தெரிவித்தார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 திருச்சியில் சாலைகளில் திரிந்த 9 மாடுகள் பிடிப்பு: ரூ.22,500 அபராதம்\n\n📰 முழு விவரம்:\nதிருச்சி மாநகராட்சிக்குள்பட்ட சாலைகளில் சுற்றித்திரிந்த 9 மாடுகள் பிடிக்கப்பட்டு, ரூ.22,500 அபராதம் விதிக்கப்பட்டுள்ளது.\nஎடமலைப்பட்டிபுதூர், மன்னார்புரம், சுற்றுலா மாளிகை, திருவெறும்பூர், பாலாஜி நகர், சஞ்சீவி நகர் மற்றும் சென்னை புறவழிச்சாலை பகுதிகளில் திங்கள்கிழமை இரவு மாடுகள் பிடிக்கப்பட்டன.\nமாடுகள் பிடிக்கப்பட்டு கொட்டகையில் அடைக்கப்பட்டு பராமரிக்கப்படுகின்றன. கேட்பாரற்ற மாடுகள் ஏலம் விடப்படுகின்றன.\nமாநகராட்சியின் 65 வார்டுகளிலும் தெருக்களில் மாடுகள் சுற்றித்திரிய தடை விதிக்கப்பட்டுள்ளது.\nமாநகராட்சி ஆணையர் நே. பொன்மணி இந்தத் தகவலைத் தெரிவித்தார்.\n\n📍 இடம்: திருச்சி மாநகராட்சி பகுதிகள்\n👮 நடவடிக்கை: மாடுகள் பிடிப்பு, உரிமையாளர்களுக்கு அபராதம்\nℹ️ மக்கள் கவனத்திற்கு: மாடுகளைச் சாலையில் திறந்து விடாமல் பாதுகாப்பாக வையுங்கள்.\n\nTrichy stray cattle fined Rs 22,500 | Trichy news\n📍 திருச்சி மாநகராட்சி, திருச்சி மாவட்டம் | 08 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Thiruverumbur",
+   "prompts": "Corporation workers in khaki uniforms guide a group of stray cows and bulls with long ropes along a wide tarred road at night, leading them towards a waiting open-sided cattle shed. The road is the Chennai Bypass in Trichy city, lined with low shops, a few two-wheelers parked at the side and a yellow-and-white corporation tipper vehicle stopped nearby. The workers, seen from behind and far away, wear khaki shirts and trousers, and one holds a long wooden stick. Warm sodium street lamps glow orange against the deep night-blue sky, with bright reflections on the wet tar road. The cows are brown, black and white, their horns and hides catching the light. Colours are rich: the orange lamplight, the yellow vehicle, the green roadside trees. The mood is calm and orderly. Shot on a professional DSLR, 35 mm lens, eye level, with the cattle and workers large in the centre and a clean foreground of road. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of a cattle pound shed at the edge of a Trichy city road in the evening, with nine stray cattle tied in a row under a tin roof while a corporation worker in khaki stands at the gate with a notebook, seen from the side and far away. Behind the shed, rows of green neem trees and a few low concrete houses of Mannarpuram-style neighbourhoods line the road, and two parked two-wheelers sit on the pavement. A street lamp glows warm yellow over the scene, and the sky is a clear deep blue with a few soft clouds turning pink at the horizon. The cattle's brown and white coats and the bright red and green of a painted wall give the frame vivid colour. The mood is orderly and matter-of-fact. Shot on a professional DSLR, 35 mm lens, slightly high angle, the shed and cattle in the centre of the frame with a clean dirt foreground. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/08/சாலைகளில்-திரிந்த-மாடுகளின்-உரிமையாளா்களுக்கு-அபராதம்",
+   "published": "2026-12-08T18:33:00.000Z",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 11 attempt(s), 0 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261209/b2a9bbfdd80685e2.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261209/7d787fe6276d8d0c.jpg"
+   ]
+  },
+  {
+   "tamil_headline": "ஸ்ரீரங்கத்தில் வைகுண்ட ஏகாதசி பெருவிழா இன்று தொடக்கம்",
+   "english_headline": "Vaikunta Ekadasi festival begins today at Srirangam Ranganathar temple",
+   "category": "Temples & Events",
+   "location": "Srirangam, Trichy district",
+   "importance": "High",
    "scope": "district",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "வேளாண் மானியம்",
-    "loc": "திருச்சி மாவட்டம்",
-    "hl1": "சிறுதானிய விவசாயிகளுக்கு மானியம்",
-    "hl2": "ஏக்கருக்கு ரூ.1,250 வரை",
+    "cat": "கோயில் விழா",
+    "loc": "ஸ்ரீரங்கம்",
+    "hl1": "ஸ்ரீரங்கத்தில் ஏகாதசி விழா இன்று",
+    "hl2": "இரவு 7 மணிக்குத் தொடக்கம்",
     "slides": [
      {
-      "title": "யாருக்கு மானியம்?",
+      "title": "எப்போது தொடக்கம்?",
       "lines": [
-       "அதிக நீர் தேவைப்படும் பயிர்களிலிருந்து மாறும் விவசாயிகளுக்கு",
-       "<b>50 சதவீத</b> மானியம் வழங்கப்படும்",
-       "அனைத்து விவசாயிகளும் பயன்பெறலாம்"
+       "இன்று <b>டிசம்பர் 9</b> இரவு <b>7 மணிக்கு</b> தொடக்கம்",
+       "திருநெடுந்தாண்டகம் நிகழ்வுடன் விழா தொடங்கும்",
+       "ஸ்ரீரங்கம் ரங்கநாதர் கோயிலில் பெருவிழா"
       ]
      },
      {
-      "title": "எவ்வளவு மானியம்?",
+      "title": "பகல்பத்து",
       "lines": [
-       "ஒரு ஏக்கருக்கு அதிகபட்சம் <b>ரூ.1,250</b>",
-       "ஒரு விவசாயிக்கு அதிகபட்ச மானியம் இதுவே",
-       "கம்பு, சோளம், கேழ்வரகு சாகுபடிக்கு ஊக்கம்"
+       "நாளை <b>டிசம்பர் 10</b> பகல்பத்து தொடங்கும்",
+       "10 நாட்கள் திருமொழி திருநாள் நடைபெறும்",
+       "அர்ஜுன மண்டபத்தில் நம்பெருமாள் பக்தர்களுக்கு சேவை"
       ]
      },
      {
-      "title": "முன்னுரிமை",
+      "title": "முக்கிய நாள்கள்",
       "lines": [
-       "ஆதிதிராவிடர், பழங்குடியினர் விவசாயிகளுக்கு",
-       "பெண் விவசாயிகளுக்கும் முன்னுரிமை",
-       "திட்டம் 2026-27 ஆம் ஆண்டில் அமல்"
+       "<b>டிசம்பர் 10</b>: நாச்சியார் திருக்கோலம் மோகினி அலங்காரம்",
+       "<b>டிசம்பர் 20</b>: ராப்பத்து தொடக்கம்",
+       "<b>டிசம்பர் 30</b>: நம்மாழ்வார் மோட்சத்துடன் விழா நிறைவு"
       ]
      },
      {
-      "title": "எங்கே",
+      "title": "சொர்க்க வாசல்",
       "lines": [
-       "தங்கள் பகுதி வேளாண்மை உதவி இயக்குநர் அலுவலகத்தை அணுகுங்கள்",
-       "தமிழ்நாடு சிறுதானிய இயக்கத்தில் பயன்பெறலாம்",
-       "மேலும் விவரங்களுக்கு வேளாண் அலுவலகத்தை அணுகுங்கள்"
+       "<b>டிசம்பர் 20</b> அதிகாலை <b>5.15 மணிக்கு</b> பரமபதவாசல் திறப்பு",
+       "உற்சவர் நம்பெருமாள் ரத்தினங்கி சேவையில் காட்சி",
+       "மூலவர் ரங்கநாதர் முத்தங்கி சேவையில் காட்சி"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சி மாவட்டத்தில் சிறுதானிய விவசாயிகளுக்கு 50 சதவீத மானியம் வழங்கப்படுகிறது. அதிக நீர் தேவைப்படும் பயிர்களிலிருந்து சிறுதானிய சாகுபடிக்கு மாறும் விவசாயிகள் இதில் பயன்பெறலாம். ஒரு ஏக்கருக்கு அதிகபட்சம் ரூ.1,250 மானியமாக வழங்கப்படும். ஒரு விவசாயிக்கு அதிகபட்ச மானியம் இதுவே. அனைத்து விவசாயிகளும் இத்திட்டத்தில் பயன்பெறலாம். ஆதிதிராவிடர், பழங்குடியினர் மற்றும் பெண் விவசாயிகளுக்கு முன்னுரிமை அளிக்கப்படும். இத்திட்டம் 2026-27 ஆம் ஆண்டில் செயல்படுத்தப்படுகிறது. கம்பு, சோளம், கேழ்வரகு உள்ளிட்ட சிறுதானியங்களின் சாகுபடியை ஊக்குவிப்பதே நோக்கம். மேலும் விவரங்களுக்கு விவசாயிகள் தங்கள் பகுதி வேளாண்மை உதவி இயக்குநர் அலுவலகத்தை அணுகலாம். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🌾 திருச்சியில் சிறுதானிய விவசாயிகளுக்கு 50% மானியம் – ஏக்கருக்கு ரூ.1,250\n\n📰 முழு விவரம்:\nதிருச்சி மாவட்டத்தில் சிறுதானிய பயிர் சாகுபடி செய்யும் விவசாயிகள் அரசின் மானியத்தைப் பெற்று பயன்பெற மாவட்ட நிர்வாகம் அழைப்பு விடுத்துள்ளது.\nதமிழ்நாடு சிறுதானிய இயக்கத்தின் கீழ் 2026-27 ஆம் ஆண்டில் சிறுதானிய சாகுபடி பரப்பு மற்றும் உற்பத்தித் திறனை அதிகரிக்க இத்திட்டம் செயல்படுத்தப்படுகிறது.\nஅதிக நீர் தேவைப்படும் பயிர்களிலிருந்து சிறுதானிய சாகுபடிக்கு மாறும் விவசாயிகளுக்கு 50 சதவீத மானியம் வழங்கப்படும்.\nஒரு விவசாயிக்கு அதிகபட்சமாக ஒரு ஏக்கருக்கு ரூ.1,250 மானியம் வழங்கப்படும்.\nஅனைத்து விவசாயிகளும் பயன்பெறலாம்; ஆதிதிராவிடர், பழங்குடியினர் மற்றும் பெண் விவசாயிகளுக்கு முன்னுரிமை அளிக்கப்படும்.\n🌾 பயிர்கள்: கம்பு, சோளம், கேழ்வரகு உள்ளிட்ட சிறுதானியங்கள்\n📞 தொடர்புக்கு: தங்கள் பகுதி வேளாண்மை உதவி இயக்குநர் அலுவலகம்\n\nTrichy millet farmers 50% subsidy | Trichy news\n📍 திருச்சி மாவட்டம் | 9 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Agriculture",
-   "prompts": "A group of Tamil Nadu farmers in cotton saris and dhotis stands in a green millet field on the outskirts of Trichy, tall golden-green kambu and cholam stalks with ripening grain heads swaying around them. In the middle distance a farmer in a bright yellow shirt holds a bundle of harvested millet stalks, while two women in red and magenta sarees bend to inspect the crop, all seen from behind or far away. The field stretches toward a line of palm trees and a low village house with a terracotta roof under a clear deep-blue sky with a few white clouds. Bright morning sun gives strong light and crisp shadows across the rows of crops. Colours are vivid and natural: golden grain, deep green leaves, red and yellow clothing. The mood is hopeful and calm. Shot on a professional DSLR, 35 mm lens at eye level, the bundled millet stalks large and centred in the frame with a clean foreground of soil rows. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up detail of freshly harvested millet grain heads, golden kambu and ragi spikes piled on a woven mat in a Trichy farm yard, with a few loose grains scattered on the earth. Behind the pile, a neat heap of gunny sacks and a wooden cart wheel are slightly out of focus, and a farmer's bare feet in worn sandals are visible at the edge of the frame. Warm golden-hour sunlight rakes across the grain, revealing rich texture and highlights on each husk. Colours are vivid: amber and gold grain against a deep brown mat and green leaves. The mood is calm and prosperous. Shot on a professional DSLR, 35 mm lens, slightly high angle, the grain pile large and centred with a clean simple foreground. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/08/சிறுதானிய-விவசாயிகளுக்கு-மானியம்",
-   "published": "2026-12-08T18:33:00.000Z",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: slides_spec.loc 'திருச்சி மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
+   "reel_script": "ஸ்ரீரங்கம் ரங்கநாதர் கோயில் வைகுண்ட ஏகாதசி பெருவிழா இன்று இரவு 7 மணிக்குத் தொடங்குகிறது. திருநெடுந்தாண்டகம் நிகழ்வுடன் விழா தொடங்கும். பூலோக வைகுண்டம் என்று போற்றப்படும் ஸ்ரீரங்கம் கோயிலில் ஆண்டுதோறும் இந்த விழா நடைபெறும். நாளை டிசம்பர் 10ஆம் தேதி பகல்பத்து திருமொழி திருநாள் தொடங்கி 10 நாட்கள் நடைபெறும். இந்த நாட்களில் நம்பெருமாள் பல்வேறு அலங்காரங்களில் புறப்பாடு கண்டருளி, அர்ஜுன மண்டபத்தில் பக்தர்களுக்கு சேவை சாதிப்பார். டிசம்பர் 10ஆம் தேதி நாச்சியார் திருக்கோலம் எனும் மோகினி அலங்காரத்தில் நம்பெருமாள் எழுந்தருள்வார். டிசம்பர் 20ஆம் தேதி ராப்பத்து திருவாய்மொழி திருநாள் தொடங்கும். அன்று அதிகாலை 5.15 மணிக்கு பரமபதவாசல் திறப்பு நடைபெறும். டிசம்பர் 30ஆம் தேதி நம்மாழ்வார் மோட்சத்துடன் விழா நிறைவடையும். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🛕 ஸ்ரீரங்கத்தில் வைகுண்ட ஏகாதசி விழா இன்று இரவு 7 மணிக்குத் தொடக்கம்\n\n📰 முழு விவரம்:\nஸ்ரீரங்கம் ரங்கநாதர் கோயில் வைகுண்ட ஏகாதசி பெருவிழா இன்று (டிசம்பர் 9) இரவு 7 மணிக்கு திருநெடுந்தாண்டகம் நிகழ்வுடன் தொடங்குகிறது.\nநாளை (டிசம்பர் 10) பகல்பத்து திருமொழி திருநாள் 10 நாட்கள் நடைபெறும். இந்த நாட்களில் நம்பெருமாள் அர்ஜுன மண்டபத்தில் எழுந்தருளி பக்தர்களுக்கு சேவை சாதிப்பார்.\nடிசம்பர் 10ஆம் தேதி நாச்சியார் திருக்கோலம் எனும் மோகினி அலங்காரத்தில் நம்பெருமாள் எழுந்தருள்வார்.\nடிசம்பர் 20ஆம் தேதி ராப்பத்து திருவாய்மொழி திருநாள் தொடங்கும். அன்று அதிகாலை 5.15 மணிக்கு பரமபதவாசல் திறப்பு நடைபெறும். அப்போது உற்சவர் நம்பெருமாள் ரத்தினங்கி சேவையிலும், மூலவர் ரங்கநாதர் முத்தங்கி சேவையிலும் காட்சி தருவர்.\nராப்பத்து நாட்களில் நம்பெருமாள் திருமாமணி மண்டபம் எனப்படும் ஆயிரங்கால் மண்டபத்தில் எழுந்தருளி அருள்பாலிப்பார்.\nடிசம்பர் 30ஆம் தேதி நம்மாழ்வார் மோட்சம் நிகழ்வுடன் வைகுண்ட ஏகாதசி பெருவிழா நிறைவடையும்.\n\nSrirangam Vaikunta Ekadasi festival begins today | Trichy news\n📍 ஸ்ரீரங்கம், திருச்சி மாவட்டம் | 9 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Srirangam #Trichy #திருச்சி",
+   "prompts": "A large crowd of devotees in colourful sarees and dhotis stands with folded hands in front of the tall gopuram of the Srirangam Ranganathaswamy temple as the Vaikunta Ekadasi festival begins. Seen from behind at a slightly high eye level, the many devotees fill the foreground, while the massive stone gopuram rises in the centre, its carved tiers painted in warm ochre, white and red. Priests in traditional white dhotis stand near the temple entrance. Strings of marigold garlands hang on the pillars and oil lamps glow along the steps. It is early evening around 7 pm with warm golden light falling on the gopuram and a clear deep-blue sky above with a few soft clouds. Vivid, rich colours - saffron, magenta and green saris, bright yellow flowers, warm stone tones - with strong light and shadow and crisp detail. Professional DSLR, 35 mm, eye level, the gopuram large and central, clean simple foreground, no text. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide view of the inner corridor of the Srirangam Ranganathaswamy temple, with long rows of tall stone pillars carved with figures and lit by hanging oil lamps. At the far end, a decorated processional palanquin for the deity Namperumal is covered with bright flowers and gold-tinted canopy, surrounded by devotees seen from behind, many with folded hands. Flower garlands decorate the pillars, and the floor reflects the warm lamplight. Evening time, soft warm light mixed with the glow of the lamps, rich saturated colours - deep red pillars, golden decorations, green garlands. Professional DSLR, 35 mm, slightly high angle, the deity palanquin large and central, clean foreground of the stone floor, no text. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.hindutamil.in/news/spirituals/vaikuntha-ekadashi-festival-begins-today-in-srirangam",
+   "published": "2026-12-08T22:50:00Z",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b) - NOT CLEAN, held from posting - problems: reel_script has 86 words; need 100-160 (the key facts once each, in at most 90 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)",
+   "note": "free-model draft anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b, 12 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796770823/trichy360/eci3rvauxauulrqwi1zq.jpg",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796770825/trichy360/sqkitf6feunvuwwyao6c.jpg"
-   ]
-  },
-  {
-   "tamil_headline": "திருப்பாச்சேத்தி அருகே பராமரிப்பில்லாத குடிநீர் தொட்டியால் அச்சம்",
-   "english_headline": "Poorly maintained water tank near Thiruppachethi poses risk; residents demand new tank",
-   "category": "Civic Issues",
-   "location": "Mazhavarayanendal colony, Thiruppachethi, Sivaganga district",
-   "importance": "Medium",
-   "scope": "local",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "பொதுமக்கள் அச்சம்",
-    "loc": "திருப்பாச்சேத்தி",
-    "hl1": "திருப்பாச்சேத்தியில் குடிநீர் தொட்டி",
-    "hl2": "புதிய தொட்டி கோரிக்கை",
-    "slides": [
-     {
-      "title": "என்ன பிரச்சனை?",
-      "lines": [
-       "மழவராயனேந்தல் காலனி அருகே நீர்தேக்கத் தொட்டி",
-       "60 ஆயிரம் லிட்டர் கொள்ளளவு கொண்ட தொட்டி",
-       "நான்கு தூண்களிலும் அரிப்பு, துருப்பிடித்த இரும்புக் கம்பி"
-      ]
-     },
-     {
-      "title": "ஏன் ஆபத்து?",
-      "lines": [
-       "தொட்டி முறையாகப் பராமரிக்கப்படவில்லை",
-       "சிமென்ட் பூச்சு பெயர்ந்து உதிர்ந்துவிட்டது",
-       "சுத்தம் செய்யாமலேயே குடிநீர் விநியோகம் நடைபெறுகிறது"
-      ]
-     },
-     {
-      "title": "அதிகாரிகள்",
-      "lines": [
-       "தினமலர் நாளிதழ் செய்தியை தொடர்ந்து அதிகாரிகள் ஆய்வு",
-       "தூண்களில் சிமென்ட் பூசி சரி செய்யுமாறு அதிகாரிகள் கூறினர்",
-       "பொதுமக்கள் புதிய தொட்டி அமைக்க கோருகின்றனர்"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "திருப்பாச்சேத்தி அருகே பராமரிப்பில்லாத குடிநீர் தொட்டியால் அச்சம் நிலவுகிறது. மழவராயனேந்தல் காலனி அருகே 60 ஆயிரம் லிட்டர் கொள்ளளவு கொண்ட நீர்தேக்கத் தொட்டி உள்ளது. இந்தத் தொட்டி முறையாகப் பராமரிக்கப்படாததால் நான்கு தூண்களிலும் அரிப்பு ஏற்பட்டுள்ளது. சிமென்ட் பூச்சு பெயர்ந்து இரும்புக் கம்பிகள் துருப்பிடித்துக் காட்சியளிக்கின்றன. தொட்டி சேதமடைந்திருந்தாலும் சுத்தம் செய்யாமலேயே குடிநீர் விநியோகம் நடைபெறுகிறது. தொட்டியை அகற்றிவிட்டு புதிய தொட்டி அமைத்துத் தர வேண்டும் என்று பொதுமக்கள் கோரினர். தினமலர் நாளிதழில் செய்தி வெளியானதைத் தொடர்ந்து அதிகாரிகள் ஆய்வு செய்தனர். தூண்களில் சிமென்ட் பூசிச் சரி செய்யுமாறு அதிகாரிகள் கூறியுள்ளனர். மழவராயனேந்தல் தர்மராஜ் கூறுகையில், புதிய தொட்டி அமைக்க முயற்சி எடுக்காமல் சிமென்ட் பூசச் சொல்கின்றனர் என்றார். விபத்து நேர்ந்து உயிரிழப்பு ஏற்பட்டால் யார் பொறுப்பேற்பது என்றும் அவர் கேள்வி எழுப்பினார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 திருப்பாச்சேத்தி அருகே ஆபத்தான குடிநீர் தொட்டி\n\n📰 முழு விவரம்:\nதிருப்பாச்சேத்தி அருகே மழவராயனேந்தல் காலனி அருகே 60 ஆயிரம் லிட்டர் கொள்ளளவு கொண்ட நீர்தேக்கத் தொட்டி பராமரிக்கப்படாததால் சேதமடைந்துள்ளது. நான்கு தூண்களிலும் அரிப்பு ஏற்பட்டு, சிமென்ட் பூச்சு பெயர்ந்து இரும்புக் கம்பி துருப்பிடித்துக் காட்சியளிக்கிறது. சேதமடைந்த நிலையிலும் சுத்தம் செய்யாமலேயே குடிநீர் விநியோகம் நடைபெறுவதாகப் பொதுமக்கள் குற்றம் சாட்டுகின்றனர். தொட்டியை அகற்றிவிட்டு புதிய தொட்டி அமைத்துத் தர வேண்டும் என்று கோரிக்கை எழுந்துள்ளது. தினமலர் நாளிதழில் செய்தி வெளியானதைத் தொடர்ந்து அதிகாரிகள் ஆய்வு செய்து, தூண்களில் சிமென்ட் பூசிச் சரி செய்ய கூறியுள்ளனர்.\n🏗️ கோரிக்கை: பழைய தொட்டியை அகற்றி புதிய தொட்டி அமைக்க வேண்டும்\n⚠️ எச்சரிக்கை: விபத்து ஏற்பட்டால் யார் பொறுப்பு என்று மழவராயனேந்தல் தர்மராஜ் கேள்வி எழுப்பியுள்ளார்.\n\nDangerous water tank Thiruppachethi, residents demand new tank | Trichy 360\n📍 மழவராயனேந்தல், திருப்பாச்சேத்தி | 8 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Thiruppachethi",
-   "prompts": "A large 60,000-litre overhead water storage tank stands on four weathered concrete pillars at the edge of a rural village colony in Thiruppachethi, Sivaganga district. The cement plaster on the pillars has peeled away and eroded, showing rust-red exposed iron rods underneath, and the tank looks worn and neglected. Two or three villagers stand at a distance seen from behind, one wearing a white veshti and a bright cotton shirt, another in a yellow saree with a red border, near the base of the tank. A dusty mud road runs past, with a few green palm and neem trees and low tiled houses in the background. The tank is shown in the centre of the frame, large and clear, with a clean simple foreground of dry earth. Bright morning sun with warm golden light and a clear deep-blue sky with a few clouds. The colours are rich and natural: rust orange, green foliage, colourful saree. Shot on a professional DSLR, 35 mm, at eye level, the tank filling the centre of the frame. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail of one of the four concrete pillars supporting the water tank in Mazhavarayanendal colony. The cement coating has crumbled and flaked off in large patches, revealing corroded rust-brown iron rods inside, with rough grey concrete texture visible around the damage. Water stains and cracks run down the pillar base onto a dusty ground with dry grass and small stones. Warm late-afternoon golden light falls across the pillar, casting strong shadows that bring out the texture and damage. Behind it, slightly blurred, a faded blue-green wall of a village house and a bright green tree. The pillar is placed large in the centre of the frame with a clean simple foreground. Shot on a professional DSLR, 35 mm, eye level, crisp detail, natural colours. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamalar.com/news/tamil-nadu-district-news-sivagangai/the-danger-of-an-unmaintained-tank/4398227",
-   "published": "2026-12-08T23:30:46+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: source/outlet name or link appears: தினமலர்",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796770835/trichy360/yfnikuo1olwssuo86dhj.jpg",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796770838/trichy360/epgcznoiegmdh1xecixq.jpg"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261209/b80f24c2f0e66cbd.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261209/ff0313862d122348.jpg"
    ]
   }
  ]
