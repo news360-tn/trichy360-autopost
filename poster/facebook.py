@@ -634,6 +634,8 @@ def retry_failed(limit=2):
             if d.get("updated") and _now() - dt.datetime.fromisoformat(d["updated"]) < dt.timedelta(minutes=retry_wait_min(d.get("tries", 0))):
                 continue      # owner 27 Nov: after an error wait 10 minutes (5 times), then 1 hour before the last try
             page, sid, kind = d["page"], d["story"], d.get("kind", "reel")
+            if str(sid).startswith(("rasipalan", "goldrate")) and os.environ.get("DAILY_FB", "0") != "1":
+                continue      # owner 9 Dec: rasipalan + gold no longer go to Facebook - an old failed one is not tried again
             if any(localmedia.is_ref(x) for x in d.get("media") or []):      # owner 21 Nov: it went as a file - no copy is left to try again
                 d.update(status="skipped", why="sent as a file (no Cloudinary copy) - not tried again")
                 f.write_text(json.dumps(d, indent=1, ensure_ascii=False), encoding="utf-8")
