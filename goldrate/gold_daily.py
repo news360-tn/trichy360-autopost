@@ -52,6 +52,20 @@ MONTH_SHORT = ["ஜன", "பிப்", "மார்", "ஏப்", "மே", 
 def log(*a):
     print(datetime.now(IST).strftime("%H:%M:%S"), *a, flush=True)
 
+DAILY_FB = os.environ.get("DAILY_FB", "0") == "1"      # owner 9 Dec: rasipalan + gold no longer go to Facebook
+
+
+def fb_share(*a, **k):
+    """owner 9 Dec ("Rasipalan and gold rate do not post facebook now stop that"): no Facebook share for the daily rasipalan /
+    gold rate. DAILY_FB=1 turns it back on (no workflow sets it). Instagram, YouTube and the collab are not touched."""
+    if not DAILY_FB:
+        log("Facebook: rasipalan / gold rate no longer go to Facebook (owner 9 Dec) - not shared")
+        return None
+    sys.path.insert(0, str(ROOT / "poster"))
+    import facebook
+    return facebook.share(*a, **k)
+
+
 
 def clock(hhmm, day):
     h, m = map(int, hhmm.split(":"))
@@ -265,9 +279,7 @@ def post_reel(pg, p, r, jpgs, cap, out, token, day, pm=False):
                                                  "posted_at": datetime.now(IST).isoformat()}, ensure_ascii=False), encoding="utf-8")
         if not CAROUSEL:      # reels only: the reel goes to the page's Facebook page too (when it is set up)
             try:
-                sys.path.insert(0, str(ROOT / "poster"))
-                import facebook
-                facebook.share(pg, f"goldrate-{'pm-' if pm else ''}reel-{day.isoformat()}", "reel", [url], cap, p.get("tag", ""),
+                fb_share(pg, f"goldrate-{'pm-' if pm else ''}reel-{day.isoformat()}", "reel", [url], cap, p.get("tag", ""),
                                always=True, story=False)
             except Exception as e:
                 log("Facebook step skipped:", str(e)[:150])
@@ -513,9 +525,7 @@ def pm_main(pages, day):
             pm_path(pg).write_text(json.dumps({"date": day.isoformat(), "changed": True, "media_id": mid, "permalink": link,
                                                "posted_at": datetime.now(IST).isoformat()}, ensure_ascii=False), encoding="utf-8")
             try:
-                sys.path.insert(0, str(ROOT / "poster"))
-                import facebook
-                facebook.share(pg, f"goldrate-pm-{day.isoformat()}", "photos", urls, cap, p["tag"], always=True, story=False)
+                fb_share(pg, f"goldrate-pm-{day.isoformat()}", "photos", urls, cap, p["tag"], always=True, story=False)
             except Exception as e:
                 log("Facebook step skipped:", str(e)[:150])
         except Exception as e:
@@ -621,9 +631,7 @@ def main():
             state_path(pg).write_text(json.dumps({"date": day.isoformat(), "media_id": mid, "permalink": link,
                                                   "posted_at": datetime.now(IST).isoformat()}, ensure_ascii=False), encoding="utf-8")
             try:      # same carousel to the page's Facebook page when it is set up (never touches the Instagram post)
-                sys.path.insert(0, str(ROOT / "poster"))
-                import facebook
-                facebook.share(pg, f"goldrate-{day.isoformat()}", "photos", urls, cap, p["tag"], always=True, story=False)
+                fb_share(pg, f"goldrate-{day.isoformat()}", "photos", urls, cap, p["tag"], always=True, story=False)
             except Exception as e:
                 log("Facebook step skipped:", str(e)[:150])
         except Exception as e:

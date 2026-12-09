@@ -44,6 +44,20 @@ IG = "https://graph.instagram.com"
 def log(*a):
     print(datetime.now(P.IST).strftime("%H:%M:%S"), *a, flush=True)
 
+DAILY_FB = os.environ.get("DAILY_FB", "0") == "1"      # owner 9 Dec: rasipalan + gold no longer go to Facebook
+
+
+def fb_share(*a, **k):
+    """owner 9 Dec ("Rasipalan and gold rate do not post facebook now stop that"): no Facebook share for the daily rasipalan /
+    gold rate. DAILY_FB=1 turns it back on (no workflow sets it). Instagram, YouTube and the collab are not touched."""
+    if not DAILY_FB:
+        log("Facebook: rasipalan / gold rate no longer go to Facebook (owner 9 Dec) - not shared")
+        return None
+    sys.path.insert(0, str(ROOT / "poster"))
+    import facebook
+    return facebook.share(*a, **k)
+
+
 
 def bridge_get(action, **params):
     r = requests.get(os.environ["BRIDGE_URL"], params={"action": action, "key": os.environ["BRIDGE_KEY"], **params}, timeout=120)
@@ -535,12 +549,10 @@ def main():
     if collab_ok:
         accept_collab(mid)
     try:      # owner 2 Nov: the same carousel + a story also go to the page's Facebook page (never touches the Instagram post)
-        sys.path.insert(0, str(ROOT / "poster"))
-        import facebook
         if reel:      # owner 20 Nov: the reel goes to Facebook as a reel
-            facebook.share(PAGE, f"rasipalan-{day.isoformat()}", "reel", [reel[0]], reel[1], cfg["tags"][-1], tags=cfg["tags"][:2], always=True)      # owner 11 Nov: the daily rasipalan always goes to Facebook
+            fb_share(PAGE, f"rasipalan-{day.isoformat()}", "reel", [reel[0]], reel[1], cfg["tags"][-1], tags=cfg["tags"][:2], always=True)      # owner 11 Nov: the daily rasipalan always goes to Facebook
         else:
-            facebook.share(PAGE, f"rasipalan-{day.isoformat()}", "photos", urls, cap, cfg["tags"][-1], tags=cfg["tags"][:2], always=True)      # owner 11 Nov: the daily rasipalan always goes to Facebook
+            fb_share(PAGE, f"rasipalan-{day.isoformat()}", "photos", urls, cap, cfg["tags"][-1], tags=cfg["tags"][:2], always=True)      # owner 11 Nov: the daily rasipalan always goes to Facebook
     except Exception as e:
         log("Facebook step skipped:", str(e)[:150])
     return 0
