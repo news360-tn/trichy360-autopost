@@ -11,7 +11,8 @@
    "category": "மாநகராட்சி",
    "score": 9.65,
    "power_cut": false,
-   "listed_at": "2026-12-09T22:31:17.297789+05:30"
+   "listed_at": "2026-12-09T22:31:17.297789+05:30",
+   "picked_at": "2026-12-09T22:35:05.090492+05:30"
   }
  },
  "rounds": {
@@ -392,8 +393,16 @@
    ],
    "sent": false,
    "deadline": "2026-12-09T23:31:17.297789+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 2 of 1 by insights",
+    "ids": [
+     "C8ad6697"
+    ],
+    "at": "2026-12-09T22:35:05.090477+05:30"
+   },
+   "written": [
+    "C8ad6697"
+   ]
   }
  },
  "retry": {
