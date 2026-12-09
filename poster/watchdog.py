@@ -72,24 +72,6 @@ def posted_today(folder, prefix, today):
     return True
 
 
-def history_posted(today):
-    """True when every enabled page has today's history story, False when one is missing, None when not known / not switched on"""
-    try:
-        pages = json.loads(raw("history/config.json") or "{}").get("enabled_pages") or []
-    except ValueError:
-        return None
-    if not pages:
-        return None
-    for pg in pages:
-        try:
-            rows = json.loads(raw(f"history/state/posted_{pg}.json") or "[]")
-        except ValueError:
-            return None
-        if not any(isinstance(r, dict) and r.get("date") == today for r in rows):
-            return False
-    return True
-
-
 def start(wf, *inputs):
     args = ["workflow", "run", wf, "-R", REPO]
     for i in inputs:
@@ -170,12 +152,11 @@ def clean_due(now, clean_runs, minutes=390):
     return clean_runs is not None and not busy(clean_runs, now, minutes)
 
 
-HIST_FROM, HIST_TO = 7 * 60 + 20, 9 * 60      # owner 29 Nov: the history reel (history.yml, 07:15 IST): started here when GitHub did not
 TOP5_FROM, TOP5_TO = 21 * 60 + 5, 21 * 60 + 50      # owner 28 Nov: the Top 5 reel (top5.yml, 21:00 IST): started here when GitHub did not
 
 
 def decide(now, rasi, gold, rasi_runs, gold_runs, round_wf, round_runs, pm=None, yt_runs=None, clean_runs=None, paused=False, rep_runs=None,
-           top5=None, top5_runs=None, hist=None, hist_runs=None):
+           top5=None, top5_runs=None):
     """pure decision (tested): which jobs to start now. rasi / gold / pm: posted_today() result; *_runs: runs()"""
     ist = now.astimezone(IST)
     hm = ist.hour * 60 + ist.minute
@@ -192,8 +173,6 @@ def decide(now, rasi, gold, rasi_runs, gold_runs, round_wf, round_runs, pm=None,
     # no Top 5 run in the last 45 minutes -> start it (it posts once a day: poster/top5.py keeps the date)
     if top5 is False and TOP5_FROM <= hm < TOP5_TO and not busy(top5_runs, now, 45):
         todo.append("top5.yml")
-    if hist is False and HIST_FROM <= hm < HIST_TO and not busy(hist_runs, now, 45):      # not paused-bound: each page checks its own pause
-        todo.append("history.yml")
     if round_wf and round_runs and round_overdue(now, round_runs):
         todo.append(round_wf)
     slot = yt_due(now, yt_runs)
@@ -213,14 +192,12 @@ def main():
     gold = posted_today("goldrate/state", "posted_", today)
     pm = posted_today("goldrate/state", "pmcheck_", today)
     round_wf = "pick.yml" if runs("pick.yml") is not None else ("research_free.yml" if names("research_free/ENABLED") is not None or raw("research_free/ENABLED") is not None else "")
-    hist_runs = runs("history.yml")      # None: this repo has no history job
-    hist = history_posted(today) if hist_runs is not None else None
     top5_runs = runs("top5.yml")      # None: this repo has no Top 5 job
     top5 = posted_today("poster/top5_state", "", today)
     if top5 is None and top5_runs is not None:
         top5 = False      # no record yet: it was never posted
     todo = decide(now, rasi, gold, runs("rasipalan.yml"), runs("goldrate.yml"), round_wf, runs(round_wf) if round_wf else None, pm,
-                  runs("youtube.yml"), runs("cloudclean.yml"), all_paused(now), runs("posted_report.yml"), top5, top5_runs, hist, hist_runs)
+                  runs("youtube.yml"), runs("cloudclean.yml"), all_paused(now), runs("posted_report.yml"), top5, top5_runs)
     print(f"watchdog {now.astimezone(IST):%H:%M} IST: rasipalan posted={rasi} gold posted={gold} afternoon check={pm} round={round_wf}"
           f" -> {todo or 'nothing due'}")
     for wf in todo:
@@ -242,8 +219,6 @@ def main():
             start(wf)
         elif wf == "top5.yml":
             start(wf, "dry=0")
-        elif wf == "history.yml":
-            start(wf, "dry=0", "pages=")      # pages empty = every enabled page
 
 
 if __name__ == "__main__":
