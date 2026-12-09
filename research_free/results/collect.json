@@ -3,107 +3,275 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://tamil.abplive.com/news/trichy/a-breakthrough-for-the-uyyakondan-canal-at-a-cost-of-rs-1-5-crore-city-corporation-launches-decisive-plan-to-prevent-sewage-inflow-tnn-281504/amp",
-  "candidate filter: collected=1",
-  "to write: 1 Trichy district candidates (max 1 stories)",
-  "round: top 1 of 1 candidates",
-  "candidates waiting: 1 Trichy; time left 79 min",
-  "try (N) manual=True: https://tamil.abplive.com/news/trichy/a-breakthrough-for-the",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})",
+  "manual link added: https://tamil.indianexpress.com/tamilnadu/trichy-roundabout-beautification-road-median-painting-panjappur-bus-stand-12879682",
+  "manual link added: https://tamil.oneindia.com/news/trichirappalli/kn-nehru-begins-tirchy-east-by-poll-work-early-while-factionalism-grips-tvk-without-a-candidate-851967.html",
+  "manual link added: https://www.vikatan.com/government-and-politics/trichy-east-byelection-work-who-is-in-lead",
+  "candidate filter: collected=3",
+  "to write: 3 Trichy district candidates (max 3 stories)",
+  "round: top 3 of 3 candidates",
+  "candidates waiting: 3 Trichy; time left 79 min",
+  "try (N) manual=True: https://www.vikatan.com/government-and-politics/trichy-east-",
+  "try (N) manual=True: https://tamil.oneindia.com/news/trichirappalli/kn-nehru-begi",
+  "try (N) manual=True: https://tamil.indianexpress.com/tamilnadu/trichy-roundabout-",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
   "posting job started at once",
-  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 78 min",
-  "filed: 1 Trichy district stories (target 1), reels only",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 6})",
+  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 3}, time left 77 min",
+  "filed: 3 Trichy district stories (target 3), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":1,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":3,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
+  "dead for this round: gemini/gemini-3-flash-preview",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
+  "dead for this round: gemini/gemini-3-flash-preview",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "ok anthropic/claude-haiku-5-5",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "switching away from groq/openai/gpt-oss-120b for 10 min",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok groq/qwen/qwen3.8-27b (1s)",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok groq/openai/gpt-oss-120b (6s)",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "ok groq/openai/gpt-oss-120b (3s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
+  "ok groq/qwen/qwen3.8-27b (1s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "ok groq/qwen/qwen3.8-27b (9s)",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "switching away from groq/qwen/qwen3.8-27b for 10 min",
+  "ok anthropic/claude-haiku-5-5",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "switching away from groq/qwen/qwen3.8-27b for 10 min",
+  "ok groq/qwen/qwen3.8-27b (3s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5"
  ],
  "stories": [
   {
-   "tamil_headline": "உய்யக்கொண்டான் வாய்க்காலில் கழிவுநீர் கலப்பைத் தடுக்க ரூ.1.5 கோடி திட்டம்",
-   "english_headline": "Rs 1.5 crore plan to stop sewage entering Uyyakondan channel in Trichy",
+   "tamil_headline": "திருச்சியில் 15 சாலைகள், 10 ரவுண்டானாக்கள் அழகுபடுத்தப்படும்",
+   "english_headline": "Trichy corporation asks advertisers to beautify 15 main roads and 10 roundabouts",
    "category": "Civic Issues",
-   "location": "Trichy city, Trichy district",
-   "importance": "High",
-   "scope": "",
+   "location": "Trichy Corporation area, Trichy district",
+   "importance": "Medium",
+   "scope": "local",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "சுற்றுச்சூழல்",
-    "loc": "திருச்சி மாநகரம்",
-    "hl1": "திருச்சி மாநகரம் தடுக்க திட்டம்",
-    "hl2": "ரூ.1.5 கோடியில் வாய்க்கால்",
+    "cat": "நகர அழகுபடுத்தல்",
+    "loc": "திருச்சி மாநகராட்சி",
+    "hl1": "திருச்சியில் 15 சாலைகள் அழகாகும்",
+    "hl2": "விளம்பரதாரர்களுக்கு",
     "slides": [
      {
-      "title": "என்ன திட்டம்?",
+      "title": "என்ன பணி?",
       "lines": [
-       "உய்யக்கொண்டான் வாய்க்காலில் கழிவுநீர் கலப்பதைத் தடுக்க",
-       "திருச்சி மாநகராட்சி இத்திட்டத்தை முன்னெடுத்துள்ளது",
-       "சோழர் காலத்து வரலாற்றுச் சிறப்புமிக்க வாய்க்கால்"
+       "தடுப்புச் சுவர்களில் வண்ணம் தீட்டுதல்",
+       "ரவுண்டானாக்களில் செடிகள் நடுதல்",
+       "அலங்கார விளக்குகள் பொருத்துதல்"
       ]
      },
      {
-      "title": "எங்கிருந்து",
+      "title": "எந்த இடங்கள்?",
       "lines": [
-       "<b>16,439</b> குடியிருப்பு, வணிக நிறுவனங்களின் கழிவுநீர் கலக்கிறது",
-       "<b>36</b> இடங்கள் வழியாக வாய்க்காலில் கலப்பு",
-       "10 வார்டுகளில் உள்ள நிறுவனங்கள்"
+       "15-க்கும் மேற்பட்ட முக்கியச் சாலைகள்",
+       "<b>10</b>-க்கும் மேற்பட்ட ரவுண்டானாக்கள்",
+       "ஸ்ரீரங்கம் காந்தி ரோடு பாலம் உட்பட"
       ]
      },
      {
-      "title": "என்ன நடவடிக்கை?",
+      "title": "யார் செய்வார்கள்?",
       "lines": [
-       "36 இடங்களில் கழிவுநீர் வெளியேற்றத்தைத் தடுக்க திட்டம்",
-       "கட்டிடக் கழிவுநீரை பாதாள சாக்கடையுடன் இணைக்க ஏற்பாடு",
-       "கழிவுநீர் சுத்திகரிப்புக்கு அனுப்பப்படும்"
-      ]
-     },
-     {
-      "title": "ஏன் முக்கியம்?",
-      "lines": [
-       "<b>32,700</b> ஏக்கர் விவசாய நிலங்களுக்கு நீராதாரம்",
-       "மேட்டூர் அணையின் நீர்மட்டம் <b>63</b> அடிக்கும் கீழே சரிவு",
-       "திட்டத்தை குறித்த காலத்தில் முழுமையாக செயல்படுத்த வேண்டும்"
+       "விளம்பர நிறுவனங்கள், விளம்பரதாரர்கள்",
+       "தாங்களாக முன்வந்து பணிகளைச் செய்ய வேண்டும்",
+       "விரைந்து செயல்படுத்த அறிவுறுத்தல்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சி மாநகரம் உய்யக்கொண்டான் வாய்க்காலில் கழிவுநீர் கலப்பதைத் தடுக்க ரூ.1.5 கோடியில் திட்டம் தொடங்கப்பட்டுள்ளது. இந்தத் திட்டத்தை திருச்சி மாநகராட்சி முன்னெடுத்துள்ளது. சோழர் காலத்தில் உருவாக்கப்பட்ட இந்த வாய்க்கால் இன்று கழிவுநீர் கலக்கும் இடமாக மாறி வருகிறது. மாநகராட்சியின் ஆய்வில், 10 வார்டுகளில் உள்ள 16,439 குடியிருப்பு மற்றும் வணிக நிறுவனங்களின் கழிவுநீர் 36 இடங்கள் வழியாக வாய்க்காலில் கலப்பது கண்டறியப்பட்டுள்ளது. இதனால் வாய்க்காலின் நீரோட்டம் பாதிக்கப்பட்டு, நீரின் தரமும் சீரழிந்து வருகிறது. அடையாளம் காணப்பட்ட 36 இடங்களில் கழிவுநீர் வெளியேற்றத்தைத் தடுக்க மாநகராட்சி திட்டமிட்டுள்ளது. சம்பந்தப்பட்ட கட்டிடங்களின் கழிவுநீரை மாநகராட்சியின் பாதாள சாக்கடை கட்டமைப்புடன் இணைக்க நடவடிக்கை எடுக்கப்பட உள்ளது. இதன் மூலம் கழிவுநீர் முறையாகச் சேகரிக்கப்பட்டு சுத்திகரிப்பு கட்டமைப்புக்கு அனுப்பப்படும் என எதிர்பார்க்கப்படுகிறது. பெட்டவாய்த்தலையில் தொடங்கும் இந்த வாய்க்கால், திருச்சி மற்றும் தஞ்சாவூர் மாவட்டங்களில் சுமார் 32,700 ஏக்கர் விவசாய நிலங்களுக்கு முக்கிய நீராதாரமாக உள்ளது. மேட்டூர் அணையின் நீர்மட்டம் 63 அடிக்கும் கீழே சரிந்துள்ளதுடன், நீர் இருப்பு 27 டி எம் சி அளவுக்குக் குறைந்துள்ளது. திட்டம் அறிவிப்போடு நின்றுவிடாமல் குறிப்பிட்ட காலத்திற்குள் முழுமையாகச் செயல்படுத்தப்பட வேண்டும் என்பதே பொதுமக்கள் மற்றும் விவசாயிகளின் எதிர்பார்ப்பு. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 திருச்சி மாநகரம்: உய்யக்கொண்டான் வாய்க்காலில் கழிவுநீர் கலப்பைத் தடுக்க ரூ.1.5 கோடி திட்டம்\n\n📰 முழு விவரம்:\nஉய்யக்கொண்டான் வாய்க்காலில் கழிவுநீர் கலப்பதைத் தடுக்க திருச்சி மாநகராட்சி ரூ.1.5 கோடி மதிப்பீட்டில் சீரமைப்புத் திட்டத்தை முன்னெடுத்துள்ளது.\nசோழர் காலத்தில் உருவாக்கப்பட்ட இந்த வாய்க்கால் இன்று கழிவுநீர் கலக்கும் இடமாக மாறி வருகிறது.\n10 வார்டுகளில் அமைந்துள்ள 16,439 குடியிருப்பு மற்றும் வணிக நிறுவனங்களிலிருந்து வெளியேறும் கழிவுநீர், 36 இடங்கள் வழியாக வாய்க்காலில் கலப்பது கண்டறியப்பட்டுள்ளது.\nஇதனால் வாய்க்காலின் இயற்கை நீரோட்டம் பாதிக்கப்பட்டு, நீரின் தரம் தொடர்ந்து சீரழிகிறது.\nஅடையாளம் காணப்பட்ட 36 இடங்களில் கழிவுநீர் வெளியேற்றத்தைத் தடுத்து, கட்டிடங்களின் கழிவுநீரை பாதாள சாக்கடையுடன் இணைக்க நடவடிக்கை எடுக்கப்பட உள்ளது.\nஇதனால் கழிவுநீர் முறையாகச் சேகரிக்கப்பட்டு சுத்திகரிப்புக்கு அனுப்பப்படும் என எதிர்பார்க்கப்படுகிறது.\nபெட்டவாய்த்தலையில் தொடங்கும் இந்த வாய்க்கால், திருச்சி மற்றும் தஞ்சாவூர் மாவட்டங்களில் சுமார் 32,700 ஏக்கர் விவசாய நிலங்களுக்கு முக்கிய நீராதாரமாகும்.\nமேட்டூர் அணையின் நீர்மட்டம் 63 அடிக்கும் கீழே சரிந்துள்ளதுடன், நீர் இருப்பு 27 டி.எம்.சி. அளவுக்குக் குறைந்துள்ளது. காவிரி நீர்வரத்து வினாடிக்கு 1,003 கனஅடியாகக் குறைந்துள்ளது.\nதேசிய பசுமைத் தீர்ப்பாயமும் இந்த வாய்க்கால் மாசுபாடு குறித்து சம்பந்தப்பட்ட துறைகளிடம் பலமுறை கேள்வி எழுப்பியுள்ளது.\n\nUyyakondan channel Trichy sewage Rs 1.5 crore plan | Trichy news\n📍 திருச்சி மாநகரம், திருச்சி மாவட்டம் | 9 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Uyyakondan",
-   "prompts": "A team of municipal corporation workers in khaki uniforms begins laying a new underground sewer pipe along the bank of the Uyyakondan channel, clearly marking the start of the Rs 1.5 crore anti‑sewage project. PLACE: The historic Uyyakondan channel runs beside a low stone embankment with old brick arches, typical of Trichy’s ancient irrigation works, visible in the background. PEOPLE: Two foremen and three laborers are seen from behind, each holding a shovel or pipe, their backs to the camera, focused on the trench. VEHICLES/OBJECTS: A small orange municipal jeep is parked nearby; a concrete manhole cover and a length of grey PVC pipe lie on the ground, indicating the connection point for the 36 identified sewage outlets. TIME+LIGHT+WEATHER: Bright midday sun casts sharp shadows, clear blue sky. COLOUR+MOOD: Vivid natural colours – green trees, red‑orange jeep, khaki uniforms – convey a constructive, hopeful mood. CAMERA+FRAME: DSLR, 35 mm, eye‑level; the workers and pipe are centred, occupying the lower half, with the channel stretching into the background, suitable for both square and 9:16 crops. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close‑up of a sealed sewage outlet on the Uyyakondan channel bank: a concrete manhole lid is being tightened by a worker’s gloved hand, with a new grey pipe emerging from the side, symbolising the stoppage of waste flow. PLACE: The historic channel’s stone wall, textured and moss‑dotted, forms the backdrop, recognizable as part of Trichy’s heritage waterway. PEOPLE: Only the worker’s hands and forearms are visible, wearing a khaki shirt; the rest of the body is out of frame, keeping focus on the object. VEHICLES/OBJECTS: The manhole cover, new pipe, and a small metal wrench are sharply in focus; a faint municipal badge on the worker’s sleeve is visible. TIME+LIGHT+WEATHER: Late morning light creates soft highlights on the concrete, with a gentle shadow under the hand. COLOUR+MOOD: Natural greys and earth tones dominate, conveying a calm, methodical effort to clean the channel. CAMERA+FRAME: Macro lens effect, tight framing on the hand and pipe, background blurred, suitable for both square and vertical crops. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide aerial‑like view of the Uyyakondan channel showing its full length winding through Trichy, with several construction zones marked by orange cones and municipal trucks parked along the banks. PLACE: The historic channel, flanked by low stone embankments, passes under a small arched bridge and runs beside residential houses and a few commercial shops, typical of the city’s mixed‑use areas. PEOPLE: From a distance, groups of municipal workers in khaki are seen moving along the banks, their backs to the camera, coordinating the work at multiple points. VEHICLES/OBJECTS: Two orange municipal trucks, several orange safety cones, and scattered piles of sand and pipe sections are visible, indicating the scale of the Rs 1.5 crore effort to block 36 sewage discharge points. TIME+LIGHT+WEATHER: Warm late‑afternoon sun casts long shadows, sky clear with a few wispy clouds. COLOUR+MOOD: Rich, saturated colours – teal water, brown stone, orange equipment, green foliage – give a vibrant yet purposeful atmosphere. CAMERA+FRAME: DSLR, 35 mm, slightly elevated angle; the channel snakes through the frame centre, with construction activity highlighted on both banks, providing a balanced composition for square and tall formats. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://tamil.abplive.com/news/trichy/a-breakthrough-for-the-uyyakondan-canal-at-a-cost-of-rs-1-5-crore-city-corporation-launches-decisive-plan-to-prevent-sewage-inflow-tnn-281504/amp",
-   "published": "2026-12-09T07:43:09+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): 16 ('16 ஆயிரத்துக்கும் மேற்பட்ட கட்டிடங்கள் திருச்சி மாநகராட்சியி')",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 1 validator problem(s)",
+   "reel_script": "திருச்சி மாநகராட்சியில் 15-க்கும் மேற்பட்ட முக்கியச் சாலைகளும் 10-க்கும் மேற்பட்ட ரவுண்டானாக்களும் அழகுபடுத்தப்பட உள்ளன. மாநகராட்சி ஆணையர் பொன்மணி, விளம்பரதாரர்களுக்கு இந்தப் பணிகளை விரைந்து மேற்கொள்ள அறிவுறுத்தியுள்ளார். சாலைத் தடுப்புச் சுவர்களில் வண்ணம் தீட்டுதல், சிலைகள் உள்ள ரவுண்டானாக்களில் செடிகள் நடுதல் மற்றும் அலங்கார விளக்குகள் பொருத்துதல் ஆகிய பணிகள் நடைபெறுகின்றன. ஸ்ரீரங்கம் காந்தி ரோடு பாலம், சத்திரம் பேருந்து நிலையம், பாலக்கரை காந்தி மார்க்கெட், விமான நிலையம் எதிர்புறம், பஞ்சப்பூர் பேருந்து நிலையம் ஆகிய பகுதிகளிலும் பணிகள் நடைபெறும். விளம்பர நிறுவனங்களும் விளம்பரதாரர்களும் தாங்களாக முன்வந்து இந்தப் பகுதிகளை அழகுபடுத்த வேண்டும். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🏙️ திருச்சியில் 15 முக்கியச் சாலைகள், 10 ரவுண்டானாக்கள் அழகுபடுத்தப்படும்\n\n📰 முழு விவரம்:\nதிருச்சி மாநகராட்சிப் பகுதியில் உள்ள முக்கியச் சாலைகளின் தடுப்புச் சுவர்கள் மற்றும் சிலைகள் உள்ள ரவுண்டானாக்களை அழகுபடுத்தும் பணிகள் தீவிரமாக நடைபெறுகின்றன.\nமாநகராட்சி ஆணையர் பொன்மணி, விளம்பரதாரர்களுடன் ஆலோசனைக் கூட்டம் நடத்தி இந்தப் பணிகளை விரைந்து மேற்கொள்ள அறிவுறுத்தியுள்ளார்.\n15-க்கும் மேற்பட்ட முக்கியச் சாலைகள், 10-க்கும் மேற்பட்ட ரவுண்டானாக்கள் மற்றும் பொதுமக்கள் அதிகம் கூடும் இடங்களில் வண்ணம் தீட்டுதல், செடிகள் நடுதல், அலங்கார விளக்குகள் பொருத்துதல் ஆகிய பணிகள் செய்யப்பட உள்ளன.\n\n📍 இடம்: ஸ்ரீரங்கம் காந்தி ரோடு பாலம், சத்திரம் பேருந்து நிலையம், பாலக்கரை காந்தி மார்க்கெட், விமான நிலையம் எதிர்புறம், பஞ்சப்பூர் பேருந்து நிலையம்\n👥 செய்பவர்கள்: விளம்பர நிறுவனங்கள் மற்றும் விளம்பரதாரர்கள்\n\nTrichy roads and roundabouts beautification | Trichy news\n📍 திருச்சி மாநகராட்சி, திருச்சி மாவட்டம் | 09 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Chathiram",
+   "prompts": "A Trichy Corporation worker in a green uniform paints a freshly whitened road divider wall beside a bright statue roundabout on a main road in Trichy city, while a town bus in red and yellow passes behind. The place is a wide Trichy main road lined with tall shade trees and low concrete divider walls, with a few two-wheelers and an autorickshaw in the distance. Two other workers with paint buckets stand near the roundabout, seen from behind and slightly blurred. Bright morning sun casts crisp shadows across the road, and the sky is clear deep blue with a few white clouds. Colours are vivid and natural: the green of the shrubs, the saffron-coloured statue plinth, the yellow paint. The mood is cheerful and civic. Shot on a professional DSLR, 35 mm lens, at eye level, with the worker and the roundabout large and centred and a clean foreground of road. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA freshly painted road divider wall with newly planted shrubs and a small decorative lamp fixed on top, set in a roundabout around a statue on a Trichy main road near the Chathiram bus stand. Red and yellow TNSTC town buses are parked at the edge of the road, and an autorickshaw passes. In the foreground, a neat row of green shrubs fills a raised planter, and two workers in plain shirts are visible far off at the bus stand edge, seen from behind. Golden late-afternoon light falls warmly on the pale walls, creating strong highlights and soft shadows, with a clear blue sky above. The colours are rich: deep green leaves, bright yellow buses, pastel blue wall paint. The atmosphere is calm and optimistic. Shot on a professional DSLR, 35 mm, slightly high angle, with the roundabout and the decorated divider wall centred and large. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://tamil.indianexpress.com/tamilnadu/trichy-roundabout-beautification-road-median-painting-panjappur-bus-stand-12879682",
+   "published": "2026-12-09T12:03:33+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script has 73 words; need 75-160 (the key facts once each, in at most 90 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 11 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261209/86aeec9a4a9ac5a7.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261209/cd36bc5d95ec03da.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261209/15851f779902a135.jpg"
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796799632/trichy360/tacijfwuttcmogqx9ids.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796799637/trichy360/zdpvkn9hlt6cunvmg6ia.jpg"
+   ]
+  },
+  {
+   "tamil_headline": "திருச்சி கிழக்கு இடைத்தேர்தல்: திமுக முன்னதாகவே பணிகளை தொடங்கியது",
+   "english_headline": "Trichy East by-election: DMK started work early as TVK faces internal rifts",
+   "category": "Government & Services",
+   "location": "Trichy East constituency, Trichy district",
+   "importance": "Medium",
+   "scope": "local",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "தேர்தல் செய்தி",
+    "loc": "திருச்சி கிழக்கு",
+    "hl1": "திருச்சி கிழக்கு இடைத்தேர்தல் களம் சூடு",
+    "hl2": "திமுக முன்னதாகவே பணி",
+    "slides": [
+     {
+      "title": "திமுக பணிகள்",
+      "lines": [
+       "கே.என்.நேரு 2 மாதங்களுக்கு முன்பே பணிகளைத் தொடங்கினார்",
+       "பூத் கமிட்டி உறுப்பினர்களுடன் கூட்டம் நடத்தினார்",
+       "அதிருப்தியில் இருந்த நிர்வாகிகளை சமாதானப்படுத்தினார்"
+      ]
+     },
+     {
+      "title": "தவெக நிலை",
+      "lines": [
+       "தவெகவில் மாவட்டச் செயலாளர் இன்னும் நியமிக்கப்படவில்லை",
+       "முன்னாள் மேயர் உட்பட பலர் தங்களை மாவட்டச் செயலாளர்",
+       "தேர்தல் வேலைகளை விட பேனர் வைப்பதில் போட்டி"
+      ]
+     },
+     {
+      "title": "வேட்பாளர் யார்?",
+      "lines": [
+       "திமுக வேட்பாளராக இனிகோ இருதயராஜ் வாய்ப்பு பெறலாம்",
+       "தவெக வேட்பாளராக ஜான் ஆரோக்கியசாமி பெயர் அடிபடுகிறது",
+       "அவர் நேரடி அரசியலுக்கு வர விரும்பவில்லை என்கின்றனர்"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "திருச்சி கிழக்கு இடைத்தேர்தல் களம் எதிர்பார்த்ததை விட சூடு பிடித்துள்ளது. தி மு க முன்னாள் அமைச்சர் கே என் நேரு இரண்டு மாதங்களுக்கு முன்பே தேர்தல் பணிகளைத் தொடங்கிவிட்டார். பூத் கமிட்டி உறுப்பினர்களை அழைத்து கூட்டம் நடத்தியுள்ளார். அதிருப்தியில் இருந்த ஒவ்வொரு நிர்வாகியையும் அழைத்துப் பேசி சமாதானப்படுத்தியுள்ளார். தி மு க சார்பில் மீண்டும் இனிகோ இருதயராஜுக்கு வாய்ப்பு அளிக்கப்பட உள்ளது. இந்தத் தொகுதியில் வெள்ளாளர் கிறிஸ்தவர்கள் பெரும்பான்மையாக உள்ளனர். த வெ க வில் இன்னும் மாவட்டச் செயலாளர் நியமிக்கப்படவில்லை. முன்னாள் மேயர் சீனிவாசன் உள்ளிட்ட பலர் தங்களை மாவட்டச் செயலாளர் என்று கூறி வருகின்றனர். அவர்களுக்கு இடையே பேனர் வைப்பதில்தான் போட்டி உள்ளது. த வெ க வேட்பாளராக ஜான் ஆரோக்கியசாமி பெயர் அடிபடுகிறது. ஆனால் அவர் நேரடி அரசியலுக்கு வர விரும்பவில்லை என்கின்றனர். இதனால் தி மு க களத்தில் முந்தத் தொடங்கியுள்ளது. இடைத்தேர்தல் அறிவிக்கப்பட்ட பின் விஜய் மீண்டும் ரோடு ஷோ நடத்துவார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🗳️ திருச்சி கிழக்கு இடைத்தேர்தல்: திமுக முன்னதாகவே பணிகளைத் தொடங்கியது\n\n📰 முழு விவரம்:\nதிருச்சி கிழக்கு தொகுதி இடைத்தேர்தல் பணிகளை திமுக முன்னாள் அமைச்சர் கே.என்.நேரு இரண்டு மாதங்களுக்கு முன்பே தொடங்கி தீவிரமாக மேற்கொண்டு வருகிறார். பூத் கமிட்டி உறுப்பினர்களுடன் கூட்டம் நடத்தி, அதிருப்தி நிர்வாகிகளை சமாதானப்படுத்தியுள்ளார்.\nதவெகவில் இன்னும் மாவட்டச் செயலாளர் நியமிக்கப்படாததால் கோஷ்டி பூசல் உள்ளது. முன்னாள் மேயர் சீனிவாசன், வெல்லமண்டி நடராஜன், குப கிருஷ்ணன் உள்ளிட்டோர் தங்களை மாவட்டச் செயலாளர் என்று கூறி வருகின்றனர். தேர்தல் வேலையை விட பேனர் வைப்பதில்தான் போட்டி உள்ளது.\n📍 இடம்: திருச்சி கிழக்கு தொகுதி, திருச்சி மாவட்டம்\n🗳️ திமுக வேட்பாளராக இனிகோ இருதயராஜ் வாய்ப்பு பெறலாம் என்று கூறப்படுகிறது.\n🗳️ தவெக வேட்பாளராக ஜான் ஆரோக்கியசாமி பெயர் அடிபடுகிறது; ஆனால் அவர் நேரடி அரசியலுக்கு வர விரும்பவில்லை என்கின்றனர்.\n\nTrichy East by-election DMK TVK | Trichy news\n📍 திருச்சி கிழக்கு, திருச்சி மாவட்டம் | 9 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Election",
+   "prompts": "A group of DMK party workers sits in rows on white plastic chairs inside a plain meeting hall in Trichy East, listening to a speaker at the front, with a DMK flag in red and black hanging on the wall behind them and several large party banners stacked against a pillar. Trichy's warm morning light falls through open windows, casting soft shadows across the tiled floor, and the people in white shirts and dhotis or cotton sarees are seen from behind, far from the camera. The walls are painted in cream and the colours of the red and black flags stand out sharply against them. The mood is focused and organised, with energetic posture but calm faces hidden from view. Professional DSLR, 35 mm, eye level, the main group large and centred, a clean empty foreground. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA row of freshly printed party banners in red, black and white is tied along a roadside wall and pole in Trichy East, with two-wheelers parked in front and a TNSTC town bus passing slowly at the edge of the frame. Bright golden-hour sunlight and a clear deep-blue sky with a few clouds give rich colour to the banners, while the shadows of the poles fall across the pavement. A man on a motorcycle is seen from behind at a distance, and a few pedestrians walk past blurred. The scene reads as a competitive political season, with the banners dense and vivid. Professional DSLR, 35 mm, slightly high angle, the banner wall large and centred, clean road in the foreground. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://tamil.oneindia.com/news/trichirappalli/kn-nehru-begins-tirchy-east-by-poll-work-early-while-factionalism-grips-tvk-without-a-candidate-851967.html",
+   "published": "2026-12-09T12:17:16+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): 2 ('திருச்சி: திருச்சி கிழக்கு தொகுதிக்கான இடைத்தேர்தல் பணிகளை த'); 2 ('இதனால் 2 மாதங்களுக்கு முன்பே திருச்சி கிழக்கு தொகுதி பூத் கம')",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 11 attempt(s), 1 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796799653/trichy360/ndrskulsbox4kowjrjqq.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796799658/trichy360/legc5gnsswj6jvvo2a3v.jpg"
+   ]
+  },
+  {
+   "tamil_headline": "திருச்சி கிழக்கு: இனிகோ இருதயராஜ் மீது ஆசிரியர் வேலை மோசடி வழக்கு பதிவு",
+   "english_headline": "Trichy East: case registered against Inigo Irudhayaraj over alleged Rs 20 lakh teacher-job fraud complaint",
+   "category": "Government & Services",
+   "location": "Cantonment police station area, Trichy city, Trichy district",
+   "importance": "High",
+   "scope": "district",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "அரசியல் வழக்கு",
+    "loc": "திருச்சி கிழக்கு",
+    "hl1": "திருச்சி கிழக்கு: இனிகோ மீது வழக்கு",
+    "hl2": "ரூ.20 லட்சம் மோசடி புகார்",
+    "slides": [
+     {
+      "title": "என்ன வழக்கு?",
+      "lines": [
+       "ஆசிரியர் வேலை வாங்கித் தருவதாக <b>ரூ.20 லட்சம்</b>",
+       "அலெக்சாண்டர் என்பவர் அளித்த புகாரில் வழக்கு",
+       "கன்டோண்மென்ட் காவல் நிலையத்தில் வழக்கு பதிவு"
+      ]
+     },
+     {
+      "title": "யார் மீது?",
+      "lines": [
+       "முன்னாள் எம்.எல்.ஏ. இனிகோ இருதயராஜ் உள்ளிட்ட <b>15க்கும்",
+       "2026 தேர்தலில் திருச்சி கிழக்கில் தி.மு.க. வேட்பாளர்",
+       "புகார்தாரரைத் தாக்கியதாகவும் புகாரில் குறிப்பு"
+      ]
+     },
+     {
+      "title": "அரசியல் பின்னணி",
+      "lines": [
+       "இனிகோ தரப்பு: பொய் வழக்கு என மறுப்பு",
+       "த.வெ.க. நிர்வாகிகள்: சட்டப்படி நடவடிக்கை என விளக்கம்",
+       "திருச்சி கிழக்கு இடைத்தேர்தல் நடைபெறுமா என்ற விவாதம்"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "திருச்சி கிழக்கு தொகுதியின் முன்னாள் சட்டமன்ற உறுப்பினர் இனிகோ இருதயராஜ் மீது வழக்கு பதிவாகியுள்ளது. ஆசிரியர் வேலை வாங்கித் தருவதாக ரூ.20 லட்சம் பெற்றதாக அலெக்சாண்டர் என்பவர் புகார் அளித்துள்ளார். கன்டோண்மென்ட் காவல் நிலையத்தில் இனிகோ இருதயராஜ் உள்ளிட்ட 15க்கும் மேற்பட்டோர் மீது வழக்கு பதிவு செய்யப்பட்டுள்ளது. புகார்தாரர் பணத்தைத் திருப்பிக் கேட்டதால் தாக்கப்பட்டதாகவும் புகாரில் கூறப்பட்டுள்ளது. இனிகோ இருதயராஜ் தரப்பு, ஆளும் த வெ க அரசு இடைத்தேர்தலுக்காகப் பொய் வழக்கு போட்டு மிரட்டுவதாகக் குற்றம் சாட்டியுள்ளது. த வெ க நிர்வாகிகள், யார் தவறு செய்தாலும் சட்டப்படி நடவடிக்கை பாயும் என்று கூறியுள்ளனர். 2026 சட்டமன்றத் தேர்தலில் திருச்சி கிழக்கில் ஜோசப் விஜயை எதிர்த்து இனிகோ தி மு க சார்பில் போட்டியிட்டார். தேர்தல் வழக்கு உயர் நீதிமன்றத்தில் விசாரணையில் உள்ளது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 திருச்சி கிழக்கு: இனிகோ இருதயராஜ் மீது ரூ.20 லட்சம் மோசடி வழக்கு\n\n📰 முழு விவரம்:\nஆசிரியர் வேலை வாங்கித் தருவதாக ரூ.20 லட்சம் பெற்றதாக அலெக்சாண்டர் அளித்த புகாரில், முன்னாள் எம்.எல்.ஏ. இனிகோ இருதயராஜ் உள்ளிட்ட 15க்கும் மேற்பட்டோர் மீது கன்டோண்மென்ட் காவல் நிலையத்தில் வழக்கு பதிவாகியுள்ளது.\nபுகார்தாரர் பணத்தைத் திருப்பிக் கேட்டதால் தாக்கியதாகவும் புகாரில் உள்ளது.\nஇனிகோ தரப்பு, பொய் வழக்கு போட்டு இடைத்தேர்தலுக்காக மிரட்டுவதாகக் குற்றம் சாட்டுகிறது. த.வெ.க. நிர்வாகிகள், யார் தவறு செய்தாலும் சட்டப்படி நடவடிக்கை பாயும் என்கின்றனர்.\n\n📍 இடம்: கன்டோண்மென்ட் காவல் நிலையம், திருச்சி\n👮 நடவடிக்கை: 15க்கும் மேற்பட்டோர் மீது வழக்கு பதிவு\nℹ️ இனிகோ இருதயராஜ் தொடர்ந்த தேர்தல் வழக்கு உயர் நீதிமன்றத்தில் விசாரணையில் உள்ளது.\n\nTrichy East case against Inigo Irudhayaraj | Trichy news\n📍 கன்டோண்மென்ட், திருச்சி | 9 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Cantonment #TrichyNews #திருச்சி",
+   "prompts": "A Tamil Nadu police officer in khaki uniform stands at the entrance of the Cantonment police station in Trichy city, a tall two-storey government building with a dark-red tiled roof, painted cream walls and a green-painted gate. In the centre, a uniformed constable in a crisp khaki shirt and dark trousers stands near the open gate, seen from behind and far away, as a few people in ordinary cotton shirts and sarees wait on the pavement in front. Two red-and-yellow Tamil Nadu police jeeps are parked at the roadside, and a row of tall green neem trees lines the street. The time is bright morning sun, with warm light falling across the building front and a clear deep-blue sky with a few white clouds. Colours are vivid but natural: the cream walls, the khaki uniform, green trees and red roof tiles stand out sharply. The mood is calm and serious, with softer daylight and muted tones, shot with a professional DSLR at 35 mm from eye level, the building large and centred in a clean frame. A single clear board at the gate reads CANTONMENT POLICE STATION in English capitals. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of a wooden government office table inside a police station room in Trichy city, with a stack of official papers and a complaint file folder placed beside a steel-framed desk lamp. In the centre, a thick bundle of white documents is tied with a red cloth tape, with a black ballpoint pen resting across the top sheet. Behind the table, a khaki-uniformed officer's arm is visible, seen from behind and slightly blurred, while a green-painted wall and a tall wooden almirah with glass shelves fill the background. Morning light enters through a window on the left, casting soft shadows across the paper and the desk surface. The colours are rich and natural: the white paper, the deep red tape, the green wall and the warm brown wood contrast clearly. The mood is calm, respectful and serious, with muted tones and crisp detail, shot with a professional DSLR at 35 mm from slightly high eye level, the documents large and centred in a clean, simple frame. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.vikatan.com/government-and-politics/trichy-east-byelection-work-who-is-in-lead",
+   "published": "2026-12-09T05:34:21Z",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script has 95 words; need 100-160 (the key facts once each, in at most 90 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 11 attempt(s), 1 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796799666/trichy360/codu2msqef4lqv5twptx.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796799670/trichy360/irb8qt61kzhaoh1wyd1y.jpg"
    ]
   }
  ]
