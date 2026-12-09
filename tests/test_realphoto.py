@@ -121,7 +121,7 @@ class NeverBreaksTheStory(unittest.TestCase):
         try:
             self.assertEqual(([], ""), R.for_story("https://www.dinamalar.com/x", "h", page="<img src='a.jpg'>", log=lambda *a: None))
         finally:
-            os.environ.pop("REAL_PHOTOS")
+            os.environ["REAL_PHOTOS"] = "1"
 
 
 class WiredInBothSteps(unittest.TestCase):
@@ -191,3 +191,19 @@ class VisionQuotaIsSpared(unittest.TestCase):
             R.requests.post, R.download = old_post, old_dl
             os.environ.pop("GEMINI_API_KEY", None)
             R.VISION_DOWN[0] = 0.0
+
+
+_OLD_SWITCH = [None]
+
+
+def setUpModule():
+    """these tests check the photo step itself, so it is switched on here (owner 9 Dec: it is off in the live jobs)"""
+    _OLD_SWITCH[0] = os.environ.get("REAL_PHOTOS")
+    os.environ["REAL_PHOTOS"] = "1"
+
+
+def tearDownModule():
+    if _OLD_SWITCH[0] is None:
+        os.environ.pop("REAL_PHOTOS", None)
+    else:
+        os.environ["REAL_PHOTOS"] = _OLD_SWITCH[0]
