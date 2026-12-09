@@ -87,34 +87,34 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-09 | `aa18080` | Use AI pictures only: the source article's photo step is off |
+| 2026-12-09 | `baa257d` | stories shared / Instagram pause |
+| 2026-12-09 | `574bf83` | autofix: corrected held news |
+| 2026-12-09 | `a6d97d3` | top5 posted |
+| 2026-12-09 | `dd40379` | stories shared / Instagram pause |
+| 2026-12-09 | `e18479f` | stories shared / Instagram pause |
+| 2026-12-09 | `4623a4f` | stories shared / Instagram pause |
+| 2026-12-09 | `cb22c4c` | stories shared / Instagram pause |
+| 2026-12-09 | `4a45921` | stories shared / Instagram pause |
+| 2026-12-09 | `a8c585f` | pick: written and posted |
+| 2026-12-09 | `3aa3604` | pick: list sent |
+| 2026-12-09 | `8746ace` | stories shared / Instagram pause |
+| 2026-12-09 | `fca3910` | stories shared / Instagram pause |
+| 2026-12-09 | `af2c84d` | stories shared / Instagram pause |
+| 2026-12-09 | `6e5e482` | stories shared / Instagram pause |
+| 2026-12-09 | `6a46e85` | stories shared / Instagram pause |
+| 2026-12-09 | `81bbe30` | stories shared / Instagram pause |
+| 2026-12-09 | `417dde3` | stories shared / Instagram pause |
+| 2026-12-09 | `6e69551` | stories shared / Instagram pause |
+| 2026-12-09 | `ddf94e5` | stories shared / Instagram pause |
+| 2026-12-09 | `4ec06b4` | stories shared / Instagram pause |
+| 2026-12-09 | `dea5a29` | stories shared / Instagram pause |
+| 2026-12-09 | `48d64d2` | stories shared / Instagram pause |
+| 2026-12-09 | `9413d59` | stories shared / Instagram pause |
+| 2026-12-09 | `e633733` | Re-send old news to the Sheet once now that the Apps Script knows 'expire' |
+| 2026-12-09 | `f95bd00` | stories shared / Instagram pause |
 | 2026-12-09 | `b5712b9` | stories shared / Instagram pause |
 | 2026-12-09 | `fc76fe7` | Facebook limit: 6-hour pause; old news sent to the Sheet once |
 | 2026-12-09 | `2e9e0ea` | pick: written and posted |
 | 2026-12-09 | `4c018a2` | pick: picked news saved |
-| 2026-12-09 | `a0d7141` | stories shared / Instagram pause |
-| 2026-12-09 | `4c19239` | stories shared / Instagram pause |
-| 2026-12-09 | `f269086` | pick: picked news saved |
-| 2026-12-09 | `52f6ff0` | pick: list sent |
-| 2026-12-09 | `71dc3ec` | stories shared / Instagram pause |
-| 2026-12-09 | `ad878d1` | stories shared / Instagram pause |
-| 2026-12-09 | `e1e34df` | stories shared / Instagram pause |
-| 2026-12-09 | `032d633` | stories shared / Instagram pause |
-| 2026-12-09 | `4d7b66e` | stories shared / Instagram pause |
-| 2026-12-09 | `6047e26` | stories shared / Instagram pause |
-| 2026-12-09 | `fdafb48` | stories shared / Instagram pause |
-| 2026-12-09 | `befc7a8` | stories shared / Instagram pause |
-| 2026-12-09 | `3d99763` | stories shared / Instagram pause |
-| 2026-12-09 | `ff79aeb` | stories shared / Instagram pause |
-| 2026-12-09 | `9c164bd` | stories shared / Instagram pause |
-| 2026-12-09 | `45fd267` | stories shared / Instagram pause |
-| 2026-12-09 | `e855ec6` | stories shared / Instagram pause |
-| 2026-12-09 | `e249368` | stories shared / Instagram pause |
-| 2026-12-09 | `837bca9` | powercut: notices written |
-| 2026-12-09 | `18d9e0d` | stories shared / Instagram pause |
-| 2026-12-09 | `050458a` | stories shared / Instagram pause |
-| 2026-12-09 | `5b9e60a` | stories shared / Instagram pause |
-| 2026-12-09 | `1226265` | stories shared / Instagram pause |
-| 2026-12-09 | `a9ab39b` | stories shared / Instagram pause |
-| 2026-12-09 | `d575187` | powercut: notices written |
-| 2026-12-09 | `b332ac3` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
