@@ -47,6 +47,7 @@ GAP_MIN = int(os.environ.get("FB_GAP_MIN", "30") or 30)      # owner 21 Nov: 30 
 URGENT_GAP_MIN = int(os.environ.get("FB_URGENT_GAP_MIN", "0") or 0)      # owner 29 Nov (safe first): urgent news passed the gap, so several went out minutes apart right after a block - on the pages Meta limited they now keep this many minutes too (0 = as before)
 MIN_WEIGHT = float(os.environ.get("FB_MIN_WEIGHT", "0.4") or 0.4)
 RECHECK_MIN = int(os.environ.get("FB_RECHECK_MIN", "15") or 15)      # owner 1 Dec: no fixed wait - when Meta gives no time, look again in 15 minutes and post as soon as Facebook allows
+BLOCK_PAUSE_H = float(os.environ.get("FB_BLOCK_PAUSE_H", "6") or 6)      # owner 9 Dec: a Facebook limit (368) with no stated time pauses the page 6 hours - the 15-minute re-check tried again every 15-20 minutes and kept Erode, Karur, Tirupur and Trichy limited all day
 PAUSE_HOURS = 24      # owner 28 Nov: a Facebook block with no stated time waits 24 hours again - with 2 hours (27 Nov) five pages tried every 2 hours, were refused each time (368) and stayed blocked
 # owner 20 Nov (more Facebook views): the article link goes in the FIRST COMMENT, not the post text (Facebook shows posts with an outside
 # link to fewer people); if the comment is refused (no pages_manage_engagement yet) the link goes into the text as before.
@@ -123,7 +124,7 @@ def paused(page):
 def _pause(page, why):
     import blockwait      # owner 27 Nov: wait the time Facebook states for the block; owner 28 Nov: else 24 hours (PAUSE_HOURS)
     stated = blockwait.stated_hours(why)      # owner 1 Dec: Meta's own time when it gives one, else the short re-check (no 24 h wait)
-    hours = stated if stated else RECHECK_MIN / 60
+    hours = stated if stated else BLOCK_PAUSE_H      # owner 9 Dec: 6 hours (was RECHECK_MIN / 60 = 15 minutes)
     STATE.mkdir(parents=True, exist_ok=True)
     until = (_now() + dt.timedelta(hours=hours)).isoformat(timespec="seconds")
     _pause_file(page).write_text(json.dumps({"until": until, "why": str(why)[:300]}, indent=1), encoding="utf-8")

@@ -35,7 +35,7 @@ class FacebookLimit(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as d, mock.patch.object(facebook, "STATE", Path(d)):
             facebook._pause("salem", why)
-            self.assertAlmostEqual(hours_paused(d), 0.25, delta=0.02)      # no stated time -> 15 minutes (FB_RECHECK_MIN)
+            self.assertAlmostEqual(hours_paused(d), 6, delta=0.05)      # owner 9 Dec: no stated time -> 6 hours (was 15 minutes)
             self.assertIn("paused until", facebook.paused("salem"))      # nothing is tried while the pause runs
             facebook._pause("salem", "You're temporarily blocked. Please try again in 3 hours.")
             self.assertAlmostEqual(hours_paused(d), 3, delta=0.05)      # a time Facebook itself states still wins
