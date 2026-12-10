@@ -3,16 +3,16 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/09/வையம்பட்டியில்-வேளாண்-இணை-இயக்குநா்-ஆய்வு",
-  "manual link added: https://www.dinakaran.com/district/trichy-101226-1",
-  "manual link added: https://www.dinakaran.com/district/trichy-101226-2",
+  "manual link added: https://www.dinamani.com/religion/article611053.ece",
+  "manual link added: https://www.dailythanthi.com/news/tamilnadu/%E0%AE%B5%E0%AE%BF%E0%AE%AE%E0%AE%BE%E0%AE%A9",
+  "manual link added: https://www.thanthitv.com/news/tamilnadu/om-namo-narayanaya-sri-rangan-enters-in-a-golden-palanquin-devotees-filled-with-ecstasy",
   "candidate filter: collected=3",
   "to write: 3 Trichy district candidates (max 3 stories)",
   "round: top 3 of 3 candidates",
   "candidates waiting: 3 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.dinakaran.com/district/trichy-101226-2",
-  "try (N) manual=True: https://www.dinakaran.com/district/trichy-101226-1",
-  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
+  "try (N) manual=True: https://www.thanthitv.com/news/tamilnadu/om-namo-narayanaya-",
+  "try (N) manual=True: https://www.dailythanthi.com/news/tamilnadu/%E0%AE%B5%E0%AE%",
+  "try (N) manual=True: https://www.dinamani.com/religion/article611053.ece",
   "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})",
   "posting job started at once",
   "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 5})",
@@ -24,239 +24,257 @@
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
-  "dead for this round: gemini/gemini-3-flash-preview",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
   "ok gemini/gemini-3-flash-preview (10s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
+  "dead for this round: gemini/gemini-3-flash-preview",
   "ok gemini/gemini-3-flash-preview (13s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "fail gemini/gemini-3.5-flash: Expecting ',' delimiter: line 1 column 1145 (char 1144)",
+  "poor answer - skipped for 30 min: gemini/gemini-3.5-flash",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "switching away from groq/openai/gpt-oss-120b for 10 min",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "switching away from groq/openai/gpt-oss-120b for 10 min",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
+  "ok groq/qwen/qwen3.8-27b (8s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok groq/qwen/qwen3.8-27b (2s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
   "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "ok groq/qwen/qwen3.8-27b (1s)",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
   "switching away from groq/qwen/qwen3.8-27b for 10 min",
-  "ok groq/qwen/qwen3.8-27b (3s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "ok anthropic/claude-haiku-5-5"
  ],
  "stories": [
   {
-   "tamil_headline": "ஆன்லைன் செயலி மூலம் பழகி பணம், செல்போன் பறித்த 7 பேர் மீது வழக்கு",
-   "english_headline": "7 people booked for luring two youths through an online app and robbing cash, watch and phone in Trichy",
-   "category": "Crime & Safety",
-   "location": "Trichy city (Cantonment and Palakkarai areas), Trichy district",
-   "importance": "High",
-   "scope": "",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "குற்றச் செய்தி",
-    "loc": "திருச்சி நகரம்",
-    "hl1": "ஆன்லைன் செயலி மூலம் பறிப்பு",
-    "hl2": "7 பேர் மீது வழக்கு",
-    "slides": [
-     {
-      "title": "என்ன நடந்தது?",
-      "lines": [
-       "ஆன்லைன் செயலி மூலம் பழகி இளைஞர்களை வரவழைத்தனர்",
-       "கண்டோன்மென்ட் பகுதியில் <b>ரூ.500</b> பணம், வாட்ச் பறிப்பு",
-       "பாலக்கரை காஜாபேட்டையில் <b>ரூ.800</b> பணம், செல்போன் பறிப்பு"
-      ]
-     },
-     {
-      "title": "யார் மீது வழக்கு?",
-      "lines": [
-       "அஜ்மல், கவுதம், ஆகாஷ், லோகு, கிருஷ்ணா உட்பட <b>7 பேர்</b>",
-       "ஜேம்ஸ் ஆல்வின் மெண்டோன்சா, ஆடம் பால் மீதும் வழக்கு",
-       "செஷன்ஸ் கோர்ட் போலீசார் வழக்குப் பதிந்து தேடி வருகின்றனர்"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "திருச்சியில் ஆன்லைன் செயலி மூலம் பழகி இளைஞர்களைப் பறித்த கும்பல் மீது வழக்கு. டிசம்பர் 8ஆம் தேதி, திருச்சி வயலூர் ரோடு சீனிவாசன்நகரைச் சேர்ந்த 29 வயது பாலாஜி சரவணனை, அஜ்மல் என்பவர் கண்டோன்மென்ட் பகுதிக்கு வரவழைத்தார். அஜ்மல் கண்டோன்மென்ட் யூனியன் கிளப் ரோடு கிராம நிர்வாக அலுவலர் அலுவலகம் பழைய கட்டிடப் பகுதிக்கு அழைத்துச் சென்றார். அங்கு ஏற்கனவே இருந்த மேலும் 3 பேருடன் சேர்ந்து, பாலாஜி சரவணனை மிரட்டி அவரிடமிருந்த ரூ.500 பணம், வாட்ச் ஆகியவற்றைப் பறித்துச் சென்றனர். இதேபோல், பாலக்கரை காஜாபேட்டையைச் சேர்ந்த 23 வயது சந்துருவையும் அஜ்மல் கும்பல் அதே பகுதிக்கு வரவழைத்தது. அங்கு மிரட்டி ரூ.800 பணம், ஒரு செல்போனைப் பறித்துச் சென்றனர். இதுகுறித்த புகாரின் பேரில், பெரிய மிளகுபாறையைச் சேர்ந்த 19 வயது ஜேம்ஸ் ஆல்வின் மெண்டோன்சா, பீமநகர் மார்சிங்பேட்டையைச் சேர்ந்த 19 வயது ஆடம் பால் மற்றும் அஜ்மல், கவுதம், ஆகாஷ், லோகு, கிருஷ்ணா ஆகியோர் மீது செஷன்ஸ் கோர்ட் போலீசார் வழக்குப் பதிந்து தேடி வருகின்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 ஆன்லைன் செயலி மூலம் பழகி பறிப்பு: திருச்சியில் 7 பேர் மீது வழக்கு\n\n📰 முழு விவரம்:\nடிசம்பர் 8ஆம் தேதி, திருச்சி வயலூர் ரோடு சீனிவாசன்நகரைச் சேர்ந்த 29 வயது பாலாஜி சரவணனை, ஆன்லைன் செயலி (கிரிண்டர் ஆப்) மூலம் பழகிய அஜ்மல் கண்டோன்மென்ட் பகுதிக்கு வரவழைத்தார். அஜ்மல் அவரை கண்டோன்மென்ட் யூனியன் கிளப் ரோடு வி.ஏ.ஓ. அலுவலகம் பழைய கட்டிடப் பகுதிக்கு அழைத்துச் சென்றார். அங்கு ஏற்கனவே இருந்த மேலும் 3 பேருடன் சேர்ந்து பாலாஜி சரவணனை மிரட்டி, அவரிடமிருந்த ரூ.500 பணம், வாட்ச் ஆகியவற்றைப் பறித்துச் சென்றனர்.\n💸 பாலக்கரை காஜாபேட்டையைச் சேர்ந்த 23 வயது சந்துருவையும் அஜ்மல் கும்பல் ஆன்லைன் செயலி மூலம் பழகி அதே பகுதிக்கு வரவழைத்தது. மிரட்டி ரூ.800 பணம், 1 செல்போன் பறித்துச் சென்றனர்.\n👮 இதுகுறித்த புகாரின் பேரில், பெரிய மிளகுபாறையைச் சேர்ந்த 19 வயது ஜேம்ஸ் ஆல்வின் மெண்டோன்சா, பீமநகர் மார்சிங்பேட்டையைச் சேர்ந்த 19 வயது ஆடம் பால், அஜ்மல், கவுதம், ஆகாஷ், லோகு, கிருஷ்ணா ஆகியோர் மீது செஷன்ஸ் கோர்ட் போலீசார் வழக்குப் பதிந்து தேடி வருகின்றனர்.\n\nTrichy online app robbery, 7 booked | Trichy news\n📍 திருச்சி நகரம், திருச்சி மாவட்டம் | 10 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Cantonment #TrichyNews #திருச்சி",
-   "prompts": "A group of seven men in casual shirts and trousers stand in a semi-circle around two young men who are looking down at the ground, in a tense confrontation scene. The location is the old building area near the V.A.O. office on Cantonment Union Club Road in Trichy, characterized by weathered concrete walls and a narrow lane. The seven accused are seen from behind or at a distance, their postures suggesting intimidation, while the two victims appear isolated. On the ground between them lie a small pile of cash notes, a wristwatch, and a mobile phone, representing the stolen items. The scene is lit by bright midday sun, casting sharp shadows on the dusty ground. The colors are natural but slightly muted to reflect the serious nature of the crime, with the grey of the concrete contrasting against the darker clothes of the men. The camera is a professional DSLR at 35mm, eye-level, framing the group centrally to emphasize the power dynamic and the specific location of the robbery. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up shot focuses on a plain wooden table where the seized items from the robbery are laid out for documentation. On the table, there is a small stack of Indian currency notes (representing Rs. 500 and Rs. 800), a single wristwatch with a dark strap, and one mobile phone. Behind the table, two Tamil Nadu police officers in khaki uniforms stand with their backs to the camera, observing the items. The background is blurred but shows the interior of a police station or a neutral office space with plain white walls. The lighting is bright and even, highlighting the details of the cash and the watch. The colors are realistic, with the green and blue of the currency notes and the khaki of the uniforms standing out. The camera is a DSLR at 50mm, slightly high angle, ensuring the objects are the clear focal point, conveying the evidence of the crime without showing any faces or violent elements. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of the old building area near the V.A.O. office on Cantonment Union Club Road in Trichy, showing the exterior of the weathered concrete structure where the robbery took place. The building has a simple, institutional look with barred windows and a faded facade. In the foreground, a police jeep is parked on the narrow road, with two officers in khaki standing near the vehicle, looking towards the building. The street is quiet, with no other people visible, emphasizing the isolation of the incident. The time is late afternoon, with warm golden-hour light hitting the side of the building, creating long shadows. The sky is a clear deep blue with a few wispy clouds. The colors are warm and natural, with the beige of the building and the khaki of the police uniforms blending into the sunset tones. The camera is a DSLR at 35mm, eye-level, capturing the full context of the location and the police presence, providing a sense of place and official response. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinakaran.com/district/trichy-101226-2",
-   "published": "2026-12-10T04:46:52+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: slides must have 3 or 4 items; hl1 (the first headline on screen) must name the place 'திருச்சி நகரம்', e.g. 'திருச்சி நகரம்: ...' or 'திருச்சி நகரம்-இல் ...' - viewers share news of their own area",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 2 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261210/ca9954d5df8cba92.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261210/402829df4a0634d3.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261210/b1345e5480e824a6.jpg"
-   ]
-  },
-  {
-   "tamil_headline": "திருச்சியில் சிறப்பு டெங்கு கட்டுப்பாட்டு இயக்கம் தொடக்கம்: டிச. 9 முதல் 15 வரை",
-   "english_headline": "One-week special dengue control drive launched in Trichy by the district collector, running 9-15 December",
-   "category": "Health",
-   "location": "Trichy district collectorate, Trichy district",
+   "tamil_headline": "ஸ்ரீரங்கம் கோயிலில் வைகுந்த ஏகாதசி விழா இன்று தொடக்கம்: திருநெடுந்தாண்டகத்துடன் ஆரம்பம்",
+   "english_headline": "Srirangam Vaikunda Ekadasi festival begins today with Thirunedunthandagam ceremony",
+   "category": "Temples & Events",
+   "location": "Srirangam Ranganathaswamy Temple, Trichy district",
    "importance": "High",
    "scope": "district",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "டெங்கு கட்டுப்பாடு",
-    "loc": "திருச்சி மாவட்ட கலெக்டர் அலுவலகம்",
-    "hl1": "திருச்சியில் ஒரு வார தடுப்பு இயக்கம்",
-    "hl2": "டிச. 9 முதல் டிச. 15 வரை",
+    "cat": "ஆன்மிகம்",
+    "loc": "ஸ்ரீரங்கம்",
+    "hl1": "ஸ்ரீரங்கம் வைகுந்த ஏகாதசி விழா தொடக்கம்",
+    "hl2": "திருநெடுந்தாண்டகத்துடன்",
     "slides": [
      {
-      "title": "எப்போது, எங்கே?",
+      "title": "இன்று தொடக்கம்",
       "lines": [
-       "டிச. <b>9</b> முதல் டிச. <b>15</b> வரை ஒரு வாரம்",
-       "திருச்சி மாவட்ட கலெக்டர் அலுவலகத்தில் துவக்கம்",
-       "தமிழ்நாடு முழுவதும் அரசு உத்தரவின்படி நடைபெறுகிறது"
+       "ஸ்ரீரங்கம் ரங்கநாதர் கோயிலில் <b>வைகுந்த ஏகாதசி</b> விழா",
+       "இன்று <b>10 டிசம்பர்</b> 2026 வியாழக்கிழமை",
+       "<b>திருநெடுந்தாண்டகம்</b> நிகழ்ச்சியுடன் விழா ஆரம்பம்"
       ]
      },
      {
-      "title": "யார்",
+      "title": "முக்கிய நிகழ்வு",
       "lines": [
-       "மாவட்டம் முழுவதும் <b>1080</b> டெங்கு கொசுப்புழு",
-       "மாநகராட்சி, நகராட்சி, பேரூராட்சிப் பகுதிகளில் பணி",
-       "தினமும் கொசுப்புழு உற்பத்தி இடங்களை அழிக்கின்றனர்"
+       "பூலோக வைகுண்டம் ஸ்ரீரங்கத்தில் 21 நாட்கள் பெருவிழா",
+       "பகல் பத்து மற்றும் ராப்பத்து உற்சவங்கள் நடைபெறும்",
+       "பக்தர்கள் வருகைக்காகச் சிறப்பு ஏற்பாடுகள்"
       ]
      },
      {
-      "title": "மக்கள் செய்ய",
+      "title": "பக்தர்கள்",
       "lines": [
-       "சிமெண்ட் தொட்டிகளை வாரம் ஒரு முறை ப்ளீச்சிங் பவுடரால்",
-       "தண்ணீர் தேங்கவிடாதீர்கள்; தேவையற்ற பொருட்களை அகற்றுங்கள்",
-       "காய்ச்சல் இருந்தால் அரசு மருத்துவமனையில் ரத்தப் பரிசோதனை"
+       "கூட்ட நெரிசலைத் தவிர்க்கப் பாதுகாப்புப் பணிகள் தீவிரம்",
+       "தரிசன நேரங்களை முன்கூட்டியே சரிபார்க்கவும்",
+       "கோயில் நிர்வாகத்தின் வழிகாட்டுதல்களைப் பின்பற்றவும்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சியில் டெங்கு காய்ச்சலைக் கட்டுப்படுத்த ஒரு வார சிறப்பு இயக்கம் தொடங்கியுள்ளது. டிசம்பர் 9ஆம் தேதி முதல் டிசம்பர் 15ஆம் தேதி வரை இந்த இயக்கம் நடைபெறும். திருச்சி மாவட்ட கலெக்டர் பிரத்திக் தாயள் மாவட்ட கலெக்டர் அலுவலகத்தில் இதைத் துவக்கி வைத்தார். தமிழ்நாடு முழுவதும் இந்த இயக்கத்தை நடத்த அரசு உத்தரவிட்டுள்ளது. மாவட்டம் முழுவதும் 1080 டெங்கு கொசுப்புழு ஒழிப்புப் பணியாளர்கள் மாநகராட்சி, நகராட்சி, பேரூராட்சிப் பகுதிகளில் பணியாற்றுகின்றனர். அவர்கள் கொசுப்புழுக்கள் உற்பத்தியாகும் இடங்களை அழிக்கின்றனர். கொசு புகை மருந்து அடிக்கின்றனர், குடிநீரில் குளோரினேஷன் செய்கின்றனர். பொதுமக்களிடம் விழிப்புணர்வையும் ஏற்படுத்துகின்றனர். வீட்டைச் சுற்றித் தண்ணீர் தேங்கவிடாமல் பார்த்துக்கொள்ளுங்கள். சிமெண்ட் தொட்டிகளை வாரம் ஒரு முறை ப்ளீச்சிங் பவுடரால் சுத்தம் செய்யுங்கள். யாருக்கேனும் காய்ச்சல் வந்தால் அருகிலுள்ள அரசு மருத்துவமனை அல்லது ஆரம்ப சுகாதார நிலையத்தில் ஆலோசனை பெறுங்கள். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🦟 திருச்சியில் டிச. 9 முதல் 15 வரை சிறப்பு டெங்கு தடுப்பு இயக்கம்\n\n📰 முழு விவரம்:\nதிருச்சி மாவட்ட கலெக்டர் அலுவலகத்தில் மாவட்ட கலெக்டர் பிரத்திக் தாயள் ஒரு வார சிறப்பு டெங்கு கட்டுப்பாட்டு இயக்கத்தைத் துவக்கி வைத்தார். டிசம்பர் 9 முதல் 15 வரை தமிழ்நாடு முழுவதும் இந்த இயக்கம் நடைபெறுகிறது.\nமாவட்டம் முழுவதும் 1080 டெங்கு கொசுப்புழு ஒழிப்புப் பணியாளர்கள் மாநகராட்சி, நகராட்சி, பேரூராட்சிப் பகுதிகளில் பணியாற்றுகின்றனர். கொசுப்புழு உற்பத்தி இடங்களை அழித்தல், கொசு புகை மருந்து அடித்தல், திடக்கழிவு மேலாண்மை, குடிநீர் குளோரினேஷன், விழிப்புணர்வு ஆகிய பணிகளை மேற்கொள்கின்றனர்.\n🏠 வீட்டைச் சுற்றித் தண்ணீர் தேங்காமல் பார்த்துக்கொள்ளுங்கள்; தேவையற்ற பொருட்களை அப்புறப்படுத்துங்கள்.\n🧴 சிமெண்ட் தொட்டிகளை வாரம் ஒரு முறை ப்ளீச்சிங் பவுடரால் சுத்தம் செய்யுங்கள்.\n🩸 காய்ச்சல் இருந்தால் அருகிலுள்ள அரசு மருத்துவமனை அல்லது ஆரம்ப சுகாதார நிலையத்தில் ரத்தப் பரிசோதனை செய்து சிகிச்சை பெறுங்கள்.\n\nTrichy one-week dengue prevention drive Dec 9-15 | Trichy news\n📍 திருச்சி மாவட்ட கலெக்டர் அலுவலகம், திருச்சி மாவட்டம் | 10 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #TrichyNews",
-   "prompts": "A group of Tamil Nadu government health officials in formal wear stands in front of the Trichy district collectorate building, a cream-and-white government office with columns and a wide entrance, as a dengue control drive is inaugurated. Seen from slightly behind and at a distance, the district collector and joint director (health) stand at a small ceremonial table with a lamp and a bouquet, with a few other officials in sarees and shirts around them. Above the entrance is a single clear board reading \"DISTRICT COLLECTORATE\" in English capitals. In front, a neat row of workers in green-and-white uniforms holds cleaning brooms and fogging equipment, while a tall smoke fogging machine rests on a tricycle near the steps. The morning sun is bright and warm, lighting the pale walls and throwing crisp shadows across the clean paved forecourt, with a clear deep-blue sky and a few white clouds. Colours are vivid but natural: the officials' saree and shirt colours, green uniforms, green potted plants by the steps. The mood is energetic and purposeful. Shot as a professional DSLR photo, 35 mm lens, eye level, the main group large and central, clean simple foreground. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of a grey cement water storage tank in a Trichy residential courtyard, its lid slightly open, with a cup of white bleaching powder placed on the rim beside a scrub brush and a bucket of clean water. The tank is clean and free of stagnant water, with bright sunlight glinting on its wet surface, and a few green leaves in the foreground softly blurred. Behind it, a painted wall in warm yellow and a blue door show the local house exterior of a Tamil Nadu city street. The light is bright morning sun with soft shadows, a clear deep-blue sky visible at the top of the frame. Colours are rich and natural: the yellow wall, green leaves, blue door and the white powder standing out clearly. The mood is calm and clean, conveying weekly tank cleaning as a dengue prevention step. Shot as a professional DSLR photo, 35 mm lens, eye level, the tank large and in the centre, crisp detail on the powder and water. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinakaran.com/district/trichy-101226-1",
-   "published": "2026-12-10T04:46:10+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 0 validator problem(s)",
+   "reel_script": "ஸ்ரீரங்கம் ரங்கநாதர் கோயிலில் வைகுந்த ஏகாதசி பெருவிழா இன்று திருநெடுந்தாண்டகத்துடன் தொடங்குகிறது. இன்று 10 டிசம்பர் 2026 வியாழக்கிழமை இந்த முக்கியத் திருவிழா ஆரம்பமாகிறது. பூலோக வைகுண்டம் என்று போற்றப்படும் ஸ்ரீரங்கம் கோயிலில் வைகுந்த ஏகாதசி விழா மிகவும் பிரசித்தி பெற்றது. இதையடுத்து, வைகுந்த ஏகாதசி விழாவையொட்டி ஸ்ரீரங்கம் கோயிலில் 21 நாட்கள் பல்வேறு உற்சவங்கள் நடைபெறும். பகல் பத்து மற்றும் ராப்பத்து என இரண்டு பகுதிகளாக இந்தத் திருவிழா கொண்டாடப்படும். மேலும், விழாவைக் காண தமிழகம் முழுவதிலும் இருந்து ஆயிரக்கணக்கான பக்தர்கள் ஸ்ரீரங்கத்திற்கு வருகை தருவார்கள். இதனால், பக்தர்களின் வசதிக்காகக் கோயிலில் சிறப்பு வரிசைகள் மற்றும் பாதுகாப்பு ஏற்பாடுகள் செய்யப்பட்டுள்ளன. இந்நிலையில், தரிசனத்திற்கு வரும் பக்தர்கள் கோயில் நிர்வாகத்தின் வழிகாட்டுதல்களைப் பின்பற்றுமாறு கேட்டுக்கொள்ளப்படுகிறார்கள். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🪔 ஸ்ரீரங்கம் கோயிலில் வைகுந்த ஏகாதசி விழா இன்று தொடக்கம்!\n\n📰 முழு விவரம்:\nஸ்ரீரங்கம் ரங்கநாதர் கோயிலில் வைகுந்த ஏகாதசி பெருவிழா இன்று (10 டிசம்பர்) திருநெடுந்தாண்டகத்துடன் தொடங்குகிறது. பூலோக வைகுண்டம் என்று அழைக்கப்படும் ஸ்ரீரங்கத்தில் 21 நாட்கள் இந்தத் திருவிழா நடைபெறும். இதில் பகல் பத்து மற்றும் ராப்பத்து உற்சவங்கள் மிகச் சிறப்பாகக் கொண்டாடப்படும். விழாவையொட்டி ஆயிரக்கணக்கான பக்தர்கள் வருகை தருவார்கள் என்பதால் கோயிலில் சிறப்பு வரிசைகள் மற்றும் பாதுகாப்பு ஏற்பாடுகள் செய்யப்பட்டுள்ளன.\n\n📍 இடம்: ஸ்ரீரங்கம் ரங்கநாதர் கோயில், திருச்சி\n🗓️ நாள்: இன்று (10 டிசம்பர் 2026)\n✨ நிகழ்வு: திருநெடுந்தாண்டகம்\nℹ️ மக்கள் கவனத்திற்கு: தரிசனத்திற்கு வரும் பக்தர்கள் கோயில் நிர்வாகத்தின் வழிகாட்டுதல்களைப் பின்பற்றி ஒத்துழைப்பு வழங்கக் கேட்டுக்கொள்ளப்படுகிறார்கள்.\n\nதேவைப்படுவோருக்கு Share செய்யுங்கள்\n\nSrirangam Vaikunda Ekadasi festival 2026 starts today | Trichy temple news\n📍 ஸ்ரீரங்கம், திருச்சி | 10 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Srirangam #VaikundaEkadasi #திருச்சி",
+   "prompts": "A grand Vaikunda Ekadasi festival begins at the Srirangam Ranganathaswamy Temple, with the Thirunedunthandagam ceremony marking the start. The scene is set against the massive, towering gopurams of the temple complex, which dominate the skyline with their intricate stone carvings and vibrant colors. Devotees, seen from behind in a dense crowd, fill the temple courtyard, dressed in traditional white and saffron attire, creating a sea of color. The air is filled with the atmosphere of a major religious event, with the focus on the ceremonial beginning of the festival. Bright morning sun illuminates the temple structures, casting long shadows and highlighting the detailed architecture. The mood is one of reverence and celebration, with the rich colors of the temple and the crowd creating a vivid, high-contrast image. A professional DSLR shot at 35mm captures the scale of the temple and the crowd, with the main gopuram large and centered in the frame, ensuring the iconic landmark is clearly recognizable. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail shot focuses on the ornate stone carvings and vibrant colors of the Srirangam Ranganathaswamy Temple gopuram, which is the central symbol of the Vaikunda Ekadasi festival. The camera highlights the intricate details of the temple architecture, showing the rich hues of the painted stucco figures and the weathered stone base. The light is bright and clear, emphasizing the textures and colors of the temple structure. This shot serves as a visual anchor for the news, immediately identifying the location as the Srirangam temple. The background is slightly blurred to keep the focus on the architectural details, which are sharp and crisp. The mood is one of grandeur and spiritual significance, with the vivid colors of the temple standing out against the clear sky. The frame is tight on the gopuram, ensuring it is the dominant element in the image. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of the Srirangam Ranganathaswamy Temple complex shows the full scale of the festival preparations, with the massive gopurams rising above the temple walls. The courtyard is filled with a large crowd of devotees, seen from a distance, creating a sense of the massive turnout for the Vaikunda Ekadasi festival. The temple structures are bathed in warm golden-hour light, which enhances the rich colors of the buildings and the traditional clothing of the devotees. The sky is a clear deep blue with a few clouds, adding to the serene and festive atmosphere. The camera is positioned at a slightly high angle, providing a comprehensive view of the temple layout and the crowd. The image is sharp and detailed, capturing the essence of the event and the iconic location. The mood is one of communal celebration and spiritual devotion, with the vibrant colors and strong light creating a dynamic and engaging visual. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamani.com/religion/article611053.ece",
+   "published": "",
+   "verification": "DRAFT (gemini/gemini-3-flash-preview + proofread groq/qwen/qwen3.8-27b) - NOT CLEAN, held from posting - problems: numbers not found in the article: 21; not grounded: only 33% of the words come from the article (e.g. ரங்கநாதர், டிசம்பர், வியாழக்கிழமை, இந்த, முக்கியத்); use the article's own words and facts",
+   "note": "free-model draft gemini/gemini-3-flash-preview + proofread groq/qwen/qwen3.8-27b, 1 attempt(s), 2 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261210/d1c79283fe43cc56.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261210/43797f4a52fd368d.jpg"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261210/f0105ef366daf069.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261210/2aa44431b7ba25ce.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261210/785438563adf6542.jpg"
    ]
   },
   {
-   "tamil_headline": "வையம்பட்டியில் காட்டுப் பன்றி விரட்டி கருவி ஆய்வு",
-   "english_headline": "Vaiyampatti: joint director of agriculture inspects wild boar repellent device demonstration",
-   "category": "Weather & Agriculture",
-   "location": "Chekkanam village, Vaiyampatti, Manapparai taluk, Trichy district",
+   "tamil_headline": "திருச்சி விமான நிலையத்தில் 4 மாதங்களில் 92 டன் உள்நாட்டு சரக்கு கையாள்தல்",
+   "english_headline": "Trichy airport handles 92 tonnes of domestic cargo in 4 months since August 25 launch",
+   "category": "Roads & Transport",
+   "location": "Trichy International Airport, Trichy district",
    "importance": "Medium",
-   "scope": "local",
+   "scope": "district",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "வேளாண் திட்டம்",
-    "loc": "வையம்பட்டி, மணப்பாறை",
-    "hl1": "வையம்பட்டியில் காட்டுப் விரட்டி கருவி",
-    "hl2": "விவசாயிக்கு பயிர் சேதம்",
+    "cat": "விமான சரக்கு",
+    "loc": "திருச்சி விமான நிலையம்",
+    "hl1": "திருச்சி விமான நிலையத்தில் 92 டன் சரக்கு",
+    "hl2": "4 மாதங்களில் சாதனை",
     "slides": [
      {
-      "title": "என்ன நடந்தது?",
+      "title": "என்ன சாதனை?",
       "lines": [
-       "வேளாண்மை இணை இயக்குநர் ஜெயராணி ஆய்வு செய்தார்",
-       "அட்மா திட்ட செயல்விளக்கம் குறித்து ஆய்வு நடந்தது",
-       "புதன்கிழமை நடந்த ஆய்வு"
+       "கடந்த 4 மாதங்களில் <b>92 டன்</b> உள்நாட்டு சரக்குகள் கையாளப்பட்டன",
+       "திருச்சி சர்வதேச விமான நிலையத்தில் இந்தச் சேவை நடைபெறுகிறது",
+       "சேவை <b>ஆகஸ்ட் 25</b> அன்று தொடங்கப்பட்டது"
       ]
      },
      {
-      "title": "எங்கே?",
+      "title": "மாதவாரி விவரம்",
       "lines": [
-       "வையம்பட்டி வட்டாரம், செக்கணம் கிராமம்",
-       "மணப்பாறையை அடுத்த வையம்பட்டி வட்டாரம்",
-       "அட்மா திட்டத்தின் கீழ் செயல்விளக்கம்"
+       "ஆகஸ்டில் <b>11 டன்</b> சரக்குகள் அனுப்பப்பட்டன",
+       "செப்டம்பரில் <b>23.8 டன்</b>, அக்டோபரில் <b>58 டன்</b>",
+       "நவம்பரில் <b>92 டன்</b> ஆக அதிகரித்துள்ளது"
       ]
      },
      {
-      "title": "விவசாயி அனுபவம்",
+      "title": "எவை",
       "lines": [
-       "ஆரோக்கியசாமி நெல் பயிர் பயிரிட்டுள்ளார்",
-       "காட்டு விலங்குகள் தொந்தரவு அதிகமாக இருந்தது",
-       "கருவியால் காட்டு விலங்குகள் வருகை முற்றிலும் குறைந்தது"
+       "வேளாண் விளைபொருட்கள், காய்கறிகள், மலர்கள்",
+       "வாகன உதிரிபாகங்கள், ஆவணங்கள், மருத்துவப் பொருட்கள்",
+       "சென்னை, புதுடெல்லி நகரங்களுக்கு சரக்கு செல்கிறது"
       ]
      },
      {
-      "title": "கருவியின் பலன்",
+      "title": "அடுத்தது என்ன?",
       "lines": [
-       "பயிர் சேதம் இல்லாமல் முழு மகசூல் கிடைத்தது",
-       "வேளாண்மை துணை இயக்குநர் ராஜசேகரன் பங்கேற்பு",
-       "உதவி இயக்குநர் கவின், தொழில்நுட்ப மேலாளர்கள் கலந்துகொண்டனர்"
+       "கூடுதல் சரக்குகளைக் கையாள வசதிகளை மேம்படுத்த கோரிக்கை",
+       "சுற்றுவட்டார விளைபொருட்களை விரைந்து ஏற்றுமதி செய்ய உதவும்",
+       "ஏற்றுமதியாளர்கள் இந்தக் கோரிக்கையை வைத்துள்ளனர்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "வையம்பட்டியில் காட்டுப் பன்றி விரட்டி கருவி மூலம் விவசாயிக்கு பயிர் சேதம் குறைந்தது. மணப்பாறையை அடுத்த வையம்பட்டி வட்டாரத்தில் வேளாண்மை இணை இயக்குநர் ஜெயராணி ஆய்வு செய்தார். அட்மா திட்டத்தின் கீழ் செக்கணம் கிராமத்தில் காட்டுப் பன்றி விரட்டி கருவி குறித்து செயல்விளக்கம் அளிக்கப்பட்டது. இந்தக் கருவி ஆரோக்கியசாமி என்ற விவசாயிக்கு வழங்கப்பட்டது. அவர் நெல் பயிர் பயிரிட்டு வருகிறார். காட்டு விலங்குகள் தொந்தரவு அதிகமாக இருந்ததாக அவர் கூறினார். அட்மா திட்ட அலுவலர்களை அணுகி தனது சிரமத்தைத் தெரிவித்தார். கருவி அமைக்கப்பட்ட பிறகு, காட்டு விலங்குகள் தோட்டத்திற்கு வருவது முற்றிலுமாகக் குறைந்துவிட்டது. இதனால் பயிர் சேதம் இல்லாமல் முழு மகசூல் கிடைத்ததாக அவர் தெரிவித்தார். நிகழ்ச்சியில் உழவர் பயிற்சி நிலைய வேளாண்மை துணை இயக்குநர் ராஜசேகரன், வேளாண் உதவி இயக்குநர் கவின் உள்ளிட்ட அதிகாரிகள் கலந்துகொண்டனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🌾 வையம்பட்டியில் காட்டுப் பன்றி விரட்டி கருவி: விவசாயிக்கு முழு மகசூல்\n\n📰 முழு விவரம்:\nமணப்பாறையை அடுத்த வையம்பட்டி வட்டாரத்தில் அட்மா திட்ட செயல்விளக்கம் குறித்து வேளாண்மை இணை இயக்குநர் ஜெயராணி புதன்கிழமை ஆய்வு செய்தார்.\nசெக்கணம் கிராமத்தில் காட்டுப் பன்றி விரட்டி கருவி குறித்து ஆரோக்கியசாமி என்ற விவசாயிக்கு செயல்விளக்கம் அளிக்கப்பட்டது.\nகருவி அமைத்த பின் காட்டு விலங்குகள் தோட்டத்திற்கு வருவது முற்றிலுமாகக் குறைந்ததாக அவர் தெரிவித்தார். பயிர் சேதம் இல்லாமல் முழு மகசூல் பெற்றதாகக் கூறினார்.\n\n📍 இடம்: செக்கணம் கிராமம், வையம்பட்டி வட்டாரம், மணப்பாறை, திருச்சி மாவட்டம்\n🗓️ நாள்: டிசம்பர் 10, வியாழக்கிழமை (செய்தி புதன்கிழமை ஆய்வைக் குறிக்கிறது)\n👨‍🌾 பங்கேற்றவர்கள்: வேளாண்மை துணை இயக்குநர் ராஜசேகரன், உதவி இயக்குநர் (பொ) கவின், அட்மா வட்டார தொழில்நுட்ப மேலாளர் அருணச்சாலம்\n\nVaiyampatti wild boar repellent device demo | Trichy news\n📍 வையம்பட்டி, மணப்பாறை, திருச்சி மாவட்டம் | 10 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Manapparai #வேளாண் #TrichyNews",
-   "prompts": "A group of Tamil Nadu agriculture officials and a farmer stand in a lush green paddy field in Chekkanam village, Vaiyampatti, Trichy district, as the joint director inspects a wild boar repelling device set up on a bamboo post at the field edge. The scene is a village paddy field in full green growth, with rows of young rice plants stretching into the distance and a raised mud bund running across the frame. Several men in pale shirts and dhotis or trousers stand together, seen from behind and far away, one in a crisp white shirt gesturing toward the device. The device is a simple metal and wire contraption on a wooden stake, with a small solar panel and a red-and-yellow bracket, and a few plastic pipes lying near the bund. It is bright morning sunlight with a clear deep-blue sky and a few soft clouds; the paddy leaves glow emerald green and the earth bund is warm brown. Vivid, rich and natural colours with strong light and shadow, crisp detail and a cheerful, hopeful mood. Professional DSLR, 35 mm, eye level, the device and officials large and centred, a clean simple foreground of green paddy. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail of a wild boar repelling device, a metal frame with a solar panel and a speaker horn, fixed on a wooden post in the middle of a lush green paddy field in Chekkanam village, Trichy district. The device is the main subject, sharp and centred, its metal parts catching the bright morning sunlight, with rows of healthy green paddy plants softly blurred behind and beneath it. A raised earthen bund and a few dried stalks sit at the bottom edge of the frame. No people are visible in this close shot, only a hint of a farmer's blue shirt sleeve at the edge. Clear deep-blue sky with a few clouds above the field edge, golden-tinted morning light, vivid greens and warm earth browns, high dynamic range and crisp detail, a calm, positive mood. Professional DSLR, 35 mm, slightly low eye level, shallow depth of field, the device large in the centre. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/09/வையம்பட்டியில்-வேளாண்-இணை-இயக்குநா்-ஆய்வு",
-   "published": "2026-12-10T02:49:28+05:30",
+   "reel_script": "திருச்சி விமான நிலையத்தில் 4 மாதங்களில் 92 டன் உள்நாட்டு சரக்குகள் கையாளப்பட்டுள்ளன. திருச்சி சர்வதேச விமான நிலையத்தில் உள்நாட்டு சரக்கு சேவை ஆகஸ்ட் 25ஆம் தேதி தொடங்கப்பட்டது. தொடக்க மாதமான ஆகஸ்டில் 11 டன் சரக்குகள் அனுப்பப்பட்டன. செப்டம்பரில் 23.8 டன், அக்டோபரில் 58 டன் சரக்குகள் அனுப்பப்பட்டன. நவம்பர் மாதத்தில் இந்த அளவு 92 டன்களாக உயர்ந்துள்ளது. வேளாண் விளைபொருட்கள், காய்கறிகள், மலர்கள், வாகன உதிரிபாகங்கள், ஆவணங்கள் மற்றும் மருத்துவப் பொருட்கள் விமானம் மூலம் அனுப்பப்படுகின்றன. சென்னை, புதுடெல்லி உள்ளிட்ட நகரங்களுக்கு சரக்குகள் அனுப்பப்படுகின்றன. இந்தச் சேவைக்கு தொடக்கத்திலிருந்தே நல்ல வரவேற்பு கிடைத்து வருகிறது. கூடுதல் சரக்குகளைக் கையாளும் வசதிகளை மேம்படுத்த வேண்டும் என ஏற்றுமதியாளர்கள் கோரிக்கை விடுத்துள்ளனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "✈️ திருச்சி விமான நிலையத்தில் 4 மாதங்களில் 92 டன் சரக்கு சாதனை\n\n📰 முழு விவரம்:\nதிருச்சி சர்வதேச விமான நிலையத்தில் உள்நாட்டு சரக்கு சேவை ஆகஸ்ட் 25ஆம் தேதி தொடங்கப்பட்டது. கடந்த 4 மாதங்களில் 92 டன் உள்நாட்டு சரக்குகள் கையாளப்பட்டுள்ளன.\n📦 ஆகஸ்டில் 11 டன், செப்டம்பரில் 23.8 டன், அக்டோபரில் 58 டன், நவம்பரில் 92 டன் சரக்குகள் அனுப்பப்பட்டன.\n🌾 வேளாண் விளைபொருட்கள், காய்கறிகள், மலர்கள், வாகன உதிரிபாகங்கள், ஆவணங்கள் விமானம் மூலம் அனுப்பப்படுகின்றன.\n🛫 சென்னை, புதுடெல்லி உள்ளிட்ட நகரங்களுக்கு சரக்கு ஏற்றுமதி நடைபெறுகிறது.\n📈 கூடுதல் சரக்குகளைக் கையாள வசதிகளை மேம்படுத்த ஏற்றுமதியாளர்கள் கோரிக்கை விடுத்துள்ளனர்.\n\nTrichy airport 92 tonnes domestic cargo in 4 months | Trichy news\n📍 திருச்சி விமான நிலையம், திருச்சி மாவட்டம் | 9 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Airport",
+   "prompts": "A row of white cargo boxes and pallets stacked on a trolley at the cargo terminal of Trichy International Airport, with a passenger aircraft parked on the apron behind in bright morning sun under a clear deep-blue sky with a few clouds. Several cargo workers in blue uniforms stand far away, seen from behind, loading a sack of vegetables and a crate of flowers onto the trolley. The terminal is a modern concrete building with large glass windows and yellow ground-service vehicles nearby. Colours are vivid: the green and orange of the vegetables, the bright marigold flowers and the red of the crates against the clean white aircraft. Taken with a professional DSLR, 35 mm lens at eye level, the stacked cargo large and in the centre of the frame with a clean simple foreground, crisp detail and strong light and shadow. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of crates of fresh vegetables, bundles of green leaves, marigold flowers and boxed auto spare parts packed tightly on a cargo pallet at Trichy International Airport, lit by warm golden-hour light. The pallet is wrapped in clear plastic and tied with straps, with a few sacks of agricultural produce beside it on the concrete apron. In the soft background, a cargo worker in a blue uniform is seen from behind, far away, and an aircraft's wing is faintly visible. The colours are rich and natural: deep green leaves, bright orange and yellow flowers, brown sacks and blue plastic wrap. Taken with a professional DSLR, 35 mm lens slightly high, the main pallet large and in the centre with a clean foreground, high dynamic range, crisp detail and no readable text. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dailythanthi.com/news/tamilnadu/%E0%AE%B5%E0%AE%BF%E0%AE%AE%E0%AE%BE%E0%AE%A9",
+   "published": "2026-12-09T21:30:01Z",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script has 86 words; need 100-160 (the key facts once each, in at most 90 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261210/3dfff647f0b12b0d.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261210/83f2705abd1edd0c.jpg"
+   ]
+  },
+  {
+   "tamil_headline": "ஸ்ரீரங்கத்தில் வைகுண்ட ஏகாதசி பெருவிழா தொடக்கம்: நம்பெருமாள் தங்கப் பல்லக்கில் வலம்",
+   "english_headline": "Vaikunta Ekadashi festival begins at Srirangam temple; Namperumal takes golden palanquin procession, thousands of devotees have darshan",
+   "category": "Temples & Events",
+   "location": "Srirangam temple, Srirangam, Trichy district",
+   "importance": "High",
+   "scope": "",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "கோவில் விழா",
+    "loc": "ஸ்ரீரங்கம்",
+    "hl1": "ஸ்ரீரங்கத்தில் வைகுண்ட விழா தொடக்கம்",
+    "hl2": "டிசம்பர் 20 சொர்க்கவாசல்",
+    "slides": [
+     {
+      "title": "இன்றைய விழா",
+      "lines": [
+       "ஸ்ரீரங்கம் அரங்கநாதர் கோவிலில் வைகுண்ட ஏகாதசி பெருவிழா",
+       "பகல்பத்து உற்சவத்துடன் விழா இன்று தொடங்கியது",
+       "முதல் நாளில் நம்பெருமாள் நீல நிறப் பட்டில் அருள்பாலித்தார்"
+      ]
+     },
+     {
+      "title": "தங்கப் பல்லக்கு",
+      "lines": [
+       "மூலஸ்தானத்தில் இருந்து தங்கப் பல்லக்கில் நம்பெருமாள்",
+       "பிரகாரங்களை வலம் வந்து அர்ஜுன மண்டபத்தில் எழுந்தருளினார்",
+       "ஆபரணங்கள்: முத்து கொண்டை, ரத்தின அபயஹஸ்தம், முத்து சரம்"
+      ]
+     },
+     {
+      "title": "பக்தர்கள் தரிசனம்",
+      "lines": [
+       "பல்லாயிரக்கணக்கான பக்தர்கள் நீண்ட வரிசையில் காத்திருந்தனர்",
+       "ஓம் நமோ நாராயணா என முழக்கமிட்டு நம்பெருமாளை தரிசித்தனர்",
+       "சொர்க்கவாசல் திறப்பு டிசம்பர் 20 அதிகாலை 5.15 மணிக்கு"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "ஸ்ரீரங்கம் கோவிலில் வைகுண்ட ஏகாதசி பெருவிழா இன்று தொடங்கியது. பகல்பத்து உற்சவத்துடன் விழா தொடங்கியது. முதல் நாளான இன்று நம்பெருமாள் நீல நிற பட்டுடுத்தி அருள்பாலித்தார். முத்து கொண்டை, ரத்தின அபயஹஸ்தம், முத்து சரம் உள்ளிட்ட பல்வேறு ஆபரணங்கள் அணிந்திருந்தார். மூலஸ்தானத்தில் இருந்து தங்கப் பல்லக்கில் புறப்பட்ட நம்பெருமாள், பிரகாரங்களை வலம் வந்து அர்ஜுன மண்டபத்தில் எழுந்தருளினார். பல்லாயிரக்கணக்கான பக்தர்கள் நீண்ட வரிசையில் காத்திருந்து, ஓம் நமோ நாராயணா என முழக்கமிட்டு நம்பெருமாளை தரிசனம் செய்தனர். வைகுண்ட ஏகாதசி பெருவிழாவின் முக்கிய நிகழ்வான சொர்க்கவாசல் திறப்பு டிசம்பர் 20ஆம் தேதி அதிகாலை 5.15 மணிக்கு நடைபெற உள்ளது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🙏 ஸ்ரீரங்கத்தில் வைகுண்ட ஏகாதசி விழா தொடக்கம்: நம்பெருமாள் தங்கப் பல்லக்கில் வலம்\n\n📰 முழு விவரம்:\nஸ்ரீரங்கம் அரங்கநாதர் கோவிலில் வைகுண்ட ஏகாதசி பெருவிழா பகல்பத்து உற்சவத்துடன் இன்று தொடங்கியது.\nமுதல் நாளில் நம்பெருமாள் முத்து கொண்டை, ரத்தின அபயஹஸ்தம், முத்து சரம் உள்ளிட்ட ஆபரணங்கள் அணிந்து, நீல நிறப் பட்டுடுத்தி அருள்பாலித்தார்.\nமூலஸ்தானத்தில் இருந்து தங்கப் பல்லக்கில் புறப்பட்ட நம்பெருமாள், பிரகாரங்களை வலம் வந்து அர்ஜுன மண்டபத்தில் எழுந்தருளினார்.\nபல்லாயிரக்கணக்கான பக்தர்கள் நீண்ட வரிசையில் காத்திருந்து, ஓம் நமோ நாராயணா என முழக்கமிட்டு நம்பெருமாளை தரிசனம் செய்தனர்.\n\n📅 சொர்க்கவாசல் திறப்பு: டிசம்பர் 20 அதிகாலை 5.15 மணி\n\nSrirangam Vaikunta Ekadashi festival begins, golden palanquin procession | Trichy news\n📍 ஸ்ரீரங்கம், திருச்சி மாவட்டம் | 10 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Srirangam #ஏகாதசி #TrichyNews",
+   "prompts": "A golden palanquin carrying the decorated deity Namperumal in blue silk and pearl jewellery is carried through the stone-paved corridor of the Srirangam Ranganathaswamy temple, while thousands of devotees in colourful sarees and white dhotis line the pillared prakaram on both sides. The place is the large temple complex of Srirangam, Trichy, with tall gopuram towers visible above the rooftops, carved granite pillars, and a clear view down the long corridor. Devotees stand far off in the crowd, seen from behind and slightly small in the frame, some with folded hands. The palanquin is a bright gold structure with rich ornaments, bearing the deity at the centre. Morning bright sun falls on the gold palanquin, with warm golden tones on the stone and clear deep-blue sky with a few clouds above the gopuram. Colours are vivid and rich: golden palanquin, deep blue silk, red and yellow sarees, green flower garlands, painted temple walls. Strong light and shadow, crisp detail. Taken with a professional DSLR, 35 mm lens, eye level, the golden palanquin large and in the centre, a clean stone pillar in the foreground. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of the ornate golden palanquin of Namperumal, showing the carved gold canopy, the deity's decorated face in blue silk, pearl headgear and ratna abhaya hastham, with lit brass lamps and flower garlands around the frame. Behind it, the stone-pillared corridor of the Srirangam temple fades softly into the crowd of devotees with folded hands, seen from behind. The setting is the inner prakaram of the Srirangam Ranganathaswamy temple, Trichy, with granite pillars and carved stone details. Morning bright sun gives rich highlights on the gold and jewels, warm golden light, clear sky visible through a gap above. Colours are vivid: gold, deep blue silk, green garlands, red lamp flames, painted pillars. Taken with a professional DSLR, 35 mm lens, slightly high angle, the palanquin large and centred, a clean foreground of brass lamp. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.thanthitv.com/news/tamilnadu/om-namo-narayanaya-sri-rangan-enters-in-a-golden-palanquin-devotees-filled-with-ecstasy",
+   "published": "",
    "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
    "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 0 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261210/df517945fa59d3e6.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261210/71da4eb06e42a3fd.jpg"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261210/32cf974f4a2b16d2.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261210/8f8d4eba907388b5.jpg"
    ]
   }
  ]
