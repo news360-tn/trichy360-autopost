@@ -334,6 +334,10 @@ def hook(rs):
     return "இன்று அதிர்ஷ்டம்: " + ", ".join(best) if best else "12 ராசிகளுக்கும் இன்றைய பலன்"
 
 
+CAROUSEL_BRAND = "360 ராசிபலன்"      # owner 10 Dec: no page name
+RASI_TAGS = ["#ராசிபலன்", "#RasiPalan", "#இன்றையராசிபலன்", "#கிளிஜோசியம்", "#DailyHoroscope"]
+
+
 def caption(cfg, p, fest, notes, rs):
     L = [f"🔆 {date_line(p)}"]
     if fest:
@@ -349,7 +353,7 @@ def caption(cfg, p, fest, notes, rs):
           f"🕘 ராகு காலம் {p['rahu']} | எமகண்டம் {p['emagandam']} | குளிகை {p['kuligai']}",
           "👉 ஸ்வைப் செய்து உங்கள் ராசியின் முழு பலனைப் பாருங்கள். குடும்பத்தினருடன் பகிருங்கள்.",
           f"Today Rasi Palan in Tamil | {datetime.fromisoformat(p['date']).strftime('%d %B %Y')} | Daily Horoscope", ""]
-    tags = list(cfg["tags"])
+    tags = list(RASI_TAGS)      # owner 10 Dec: one post for all pages (collab) - no page name tag
     if fest and FEST_TAG.get(fest["theme"]):
         tags = tags[:2] + [FEST_TAG[fest["theme"]]] + tags[3:]      # Instagram: at most 5 tags (owner rule); page tag stays last
     L.append(" ".join(tags[:5]))
@@ -488,8 +492,10 @@ def main():
                 old.unlink()
     except Exception as e:
         log("rasipalan text not kept:", str(e)[:120])
-    ctx = {"p": p, "fest": fest, "rasis": rs, "logo": f"file://{ROOT / 'kit' / cfg['logo']}", "brand": cfg["brand"], "hook": hook(rs),
-           "prows": render.panchang_rows(p, cfg["town"])}
+    # owner 10 Dec: no page name on the rasipalan - the carousel (used only when the reel cannot be made) shows the 360 logo + "360"
+    logo360 = ROOT / "kit" / "logo_360_round.png"
+    ctx = {"p": p, "fest": fest, "rasis": rs, "logo": f"file://{logo360 if logo360.exists() else ROOT / 'kit' / cfg['logo']}",
+           "brand": CAROUSEL_BRAND, "hook": hook(rs), "prows": render.panchang_rows(p, "தமிழ்நாடு")}
     jpgs = render.render(cfg["design"], ctx, OUT)
     cap = caption(cfg, p, fest, notes, rs)
     (OUT / "caption.txt").write_text(cap, encoding="utf-8")

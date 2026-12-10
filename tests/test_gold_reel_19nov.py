@@ -237,4 +237,5 @@ def test_at_most_five_hashtags():      # owner 19 Nov: max 5 hashtags on every p
     r = rates()
     for cap in (G.caption(G.PAGES["salem"], DAY, r), G.pm_caption(G.PAGES["salem"], DAY, r)):
         tags = [w for w in cap.split() if w.startswith("#")]
-        assert len(tags) == 5 and tags[-1] == "#Salem360", tags
+        assert len(tags) == 5 and not any("360" in t or "Salem" in t or "சேலம்" in t for t in tags), tags      # owner 10 Dec: no page tag
+        assert "@" not in cap and "Follow" not in cap, cap      # owner 10 Dec: one collab post for all pages - no handle / follow line
