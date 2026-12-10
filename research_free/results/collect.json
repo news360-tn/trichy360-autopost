@@ -3,207 +3,106 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/investment-of-173-lakh-crore-in-7-months-2-lakh-jobs-listed-by-minister-keerthana/4399412",
-  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/09/prison-security-at-tiruchirappalli-central-prison-high-level-committee-conducts-inspection",
-  "candidate filter: collected=2",
-  "to write: 2 Trichy district candidates (max 2 stories)",
-  "round: top 2 of 2 candidates",
-  "candidates waiting: 2 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
-  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/investment-of",
+  "manual link added: https://www.dinamalar.com/news/tamil-nadu-district-news-trichirappalli/--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------/4400124",
+  "candidate filter: collected=1",
+  "to write: 1 Trichy district candidates (max 1 stories)",
+  "round: top 1 of 1 candidates",
+  "candidates waiting: 1 Trichy; time left 79 min",
+  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-district-news-tric",
   "auto images: 1 of 1 stories ({'pollinations': 3})",
   "posting job started at once",
-  "auto images: 1 of 1 stories ({'pollinations': 6})",
-  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 76 min",
-  "filed: 2 Trichy district stories (target 2), reels only",
+  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 78 min",
+  "filed: 1 Trichy district stories (target 1), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":2,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":1,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing ",
-  "ok gemini/gemini-3-flash-preview (15s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing ",
-  "switching away from gemini/gemini-3-flash-preview for 10 min",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
+  "dead for this round: gemini/gemini-3-flash-preview",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "ok gemini/gemini-3-flash-preview (17s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok groq/openai/gpt-oss-120b (10s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "ok groq/openai/gpt-oss-120b (3s)",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok groq/openai/gpt-oss-120b (2s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "switching away from groq/openai/gpt-oss-120b for 10 min",
-  "ok groq/qwen/qwen3.8-27b (3s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "switching away from groq/qwen/qwen3.8-27b for 10 min",
-  "ok groq/openai/gpt-oss-120b (6s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
  ],
  "stories": [
   {
-   "tamil_headline": "மணப்பாறையில் ரூ.18,600 கோடி முதலீடு: 7 மாதங்களில் 2 லட்சம் வேலைவாய்ப்புகள் - அமைச்சர் தகவல்",
-   "english_headline": "₹1.73 lakh crore investment and 2 lakh jobs in 7 months; Manapparai SIPCOT gets major projects: Minister Keerthana",
-   "category": "Government & Services",
-   "location": "Manapparai town, Trichy district",
+   "tamil_headline": "திருச்சி–கரூர் சாலை விரிவாக்கத்துக்கு ரூ.37 கோடி ஒதுக்கீடு",
+   "english_headline": "₹37.07 crore allocated to widen Trichy–Karur road from Kudamurutti check post to Andanallur",
+   "category": "Roads & Transport",
+   "location": "Kudamurutti check post to Andanallur, Trichy district",
    "importance": "High",
    "scope": "district",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "வேலைவாய்ப்பு",
-    "loc": "மணப்பாறை, திருச்சி",
-    "hl1": "மணப்பாறையில் ரூ.18,600 கோடி முதலீடு",
-    "hl2": "2 லட்சம் வேலைவாய்ப்புகள்",
+    "cat": "சாலை மேம்பாடு",
+    "loc": "குடமுருட்டி – அந்தநல்லூர்",
+    "hl1": "குடமுருட்டி சாலை விரிவாக்கம்",
+    "hl2": "<b>ரூ.37.07 கோடி</b>",
     "slides": [
      {
-      "title": "7 மாத சாதனை",
+      "title": "என்ன நடக்கிறது?",
       "lines": [
-       "190 புரிந்துணர்வு ஒப்பந்தங்கள் கையெழுத்து",
-       "ரூ.<b>1.73 லட்சம் கோடி</b> முதலீடு ஈர்ப்பு",
-       "<b>2 லட்சம்</b> புதிய வேலைவாய்ப்புகள் உருவாக்கம்"
+       "திருச்சி – கரூர் சாலை அகலப்படுத்தப்படுகிறது",
+       "<b>37 கோடியே 7 லட்சத்து 85 ஆயிரம்</b> ரூபாய் நிதி ஒதுக்கீடு",
+       "மாநில நெடுஞ்சாலைத் துறை நிதி ஒதுக்கியது"
       ]
      },
      {
-      "title": "மணப்பாறை சிப்காட்",
+      "title": "எந்த சாலை?",
       "lines": [
-       "1,097 ஏக்கர் பரப்பளவில் புதிய திட்டங்கள்",
-       "எல்&டி நிறுவனம் ரூ.<b>18,600 கோடி</b> முதலீடு",
-       "8,200 பேருக்கு வேலைவாய்ப்பு உறுதி"
+       "சத்திரம் பஸ் ஸ்டாண்டிலிருந்து கரூர் செல்லும் சாலை",
+       "குடமுருட்டி செக் போஸ்ட் முதல் அந்தநல்லூர் வரை",
+       "முதற்கட்டமாக <b>10 கி.மீ.</b> தூரம்"
       ]
      },
      {
-      "title": "பெப்சிகோ ஆலை",
+      "title": "ஏன் தேவை?",
       "lines": [
-       "ரூ.<b>868 கோடி</b> மதிப்பில் புதிய ஆலைக்கு அடிக்கல்",
-       "650 பேருக்கு வேலைவாய்ப்பு கிடைக்கும்",
-       "மணப்பாறையில் தொழில் வளர்ச்சி வேகம்"
+       "சாலை மிகவும் குறுகலாகவும் தரமற்றதாகவும் உள்ளது",
+       "வாகன போக்குவரத்து அதிகரித்துள்ளது",
+       "அடிக்கடி விபத்துகளும் உயிரிழப்புகளும் நேர்கின்றன"
       ]
      },
      {
-      "title": "பிற திட்டங்கள்",
+      "title": "அடுத்தது என்ன?",
       "lines": [
-       "பெண் தொழில்முனைவோருக்கு ரூ.<b>500 கோடி</b> கடன்",
-       "உப்புத் தொழிலாளர் நிவாரணம் ரூ.<b>7,000</b> உயர்வு",
-       "2036-க்குள் 1.5 டிரில்லியன் டாலர் இலக்கு"
+       "விரைவில் சாலை மேம்பாட்டுப் பணிகள் தொடங்கும்",
+       "அதிகாரிகள் தகவல் தெரிவித்துள்ளனர்",
+       "பொதுமக்கள் பொறுமையுடன் ஒத்துழையுங்கள்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "மணப்பாறை சிப்காட் வளாகத்தில் 18,600 கோடி ரூபாய் முதலீட்டில் புதிய திட்டங்கள் வரவுள்ளன. கடந்த 7 மாதங்களில் தமிழகத்தில் 1.73 லட்சம் கோடி ரூபாய் முதலீடு ஈர்க்கப்பட்டுள்ளதாக அமைச்சர் கீர்த்தனா தெரிவித்துள்ளார். இதன் மூலம் மாநிலம் முழுவதும் 2 லட்சம் பேருக்கு வேலைவாய்ப்புகள் உருவாகியுள்ளன. திருச்சி மாவட்டம் மணப்பாறை சிப்காட் பூங்காவில் 1,097 ஏக்கர் பரப்பளவில் தொழில் வளர்ச்சி பணிகள் நடக்கின்றன. இங்கு எல்&டி நிறுவனம் 18,600 கோடி ரூபாய் முதலீடு செய்து 8,200 பேருக்கு வேலை வழங்க உறுதி அளித்துள்ளது. மேலும் பெப்சிகோ நிறுவனம் 868 கோடி ரூபாய் மதிப்பில் புதிய ஆலைக்கு அடிக்கல் நாட்டியுள்ளது. இதன் மூலம் 650 பேருக்கு வேலை கிடைக்கும். பெண் தொழில்முனைவோருக்கு 500 கோடி ரூபாய் கடன் வழங்கவும், உப்புத் தொழிலாளர் நிவாரணத்தை 7,000 ரூபாயாக உயர்த்தவும் நடவடிக்கை எடுக்கப்பட்டுள்ளது. 2036ஆம் ஆண்டுக்குள் தமிழகத்தின் பொருளாதாரத்தை 1.5 டிரில்லியன் டாலராக உயர்த்த இலக்கு நிர்ணயிக்கப்பட்டுள்ளது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "💼 மணப்பாறையில் ரூ.18,600 கோடி முதலீடு: 7 மாதங்களில் 2 லட்சம் பேருக்கு வேலைவாய்ப்பு!\n\n📰 முழு விவரம்:\nதமிழகத்தில் கடந்த 7 மாதங்களில் 190 புரிந்துணர்வு ஒப்பந்தங்கள் மூலம் 1.73 லட்சம் கோடி ரூபாய் முதலீடு ஈர்க்கப்பட்டுள்ளதாக அமைச்சர் கீர்த்தனா தெரிவித்துள்ளார். இதன் மூலம் மாநிலம் முழுவதும் 2 லட்சம் வேலைவாய்ப்புகள் உருவாகியுள்ளன. குறிப்பாக திருச்சி மாவட்டம் மணப்பாறை சிப்காட் வளாகத்தில் 1,097 ஏக்கர் பரப்பளவில் பெரும் முதலீடுகள் வரவுள்ளன. எல்&டி நிறுவனம் 18,600 கோடி ரூபாய் முதலீடு செய்து 8,200 பேருக்கு வேலைவாய்ப்பு வழங்க உறுதி அளித்துள்ளது. மேலும் பெப்சிகோ நிறுவனம் 868 கோடி ரூபாய் மதிப்பில் புதிய ஆலைக்கு அடிக்கல் நாட்டியுள்ளது.\n\n📍 இடம்: மணப்பாறை சிப்காட், திருச்சி மாவட்டம்\n💰 முதலீடு: ரூ.1.73 லட்சம் கோடி (7 மாதங்களில்)\n👷 வேலைவாய்ப்பு: 2 லட்சம் பேருக்கு\n👩‍💼 மகளிர் நலம்: பெண் தொழில்முனைவோருக்கு ரூ.500 கோடி கடன்\nℹ️ இலக்கு: 2036-க்குள் 1.5 டிரில்லியன் டாலர் பொருளாதாரம்\n\nவேலை தேடும் இளைஞர்களுக்கு Share செய்யுங்கள்!\n\nManapparai SIPCOT investment and jobs news | Trichy news\n📍 Manapparai, Trichy | 10 December 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Manapparai #TrichyNews #திருச்சி",
-   "prompts": "A Tamil Nadu government minister in a white shirt and dhoti, seen from behind, lays a foundation stone with a ceremonial ribbon at the SIPCOT industrial park in Manapparai, Trichy district. Beside her, officials in formal shirts and a few workers in lungis and checked shirts stand near a freshly laid granite foundation plinth and a small red-and-yellow pandal with white plastic chairs. Behind them, open land of the 1,097-acre park stretches under bright morning sun and a clear deep-blue sky with a few clouds. Garlands in marigold orange and green garland the stone, and the warm light gives crisp shadows and rich colours, while the scene feels proud and celebratory. Shot with a professional DSLR, 35 mm lens, at eye level, the minister and the stone large and centred, a clean foreground of fresh earth, and no readable text. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of a freshly set granite foundation stone at a construction site in the SIPCOT park at Manapparai, with a bright orange-and-green garland draped over it and a few marigold petals scattered on the grey concrete base. Beside it, stacked steel reinforcement rods, a pile of red bricks and a bag of cement show the start of a new factory build. Soft golden-hour light falls across the textures of stone, rust-coloured steel and dusty soil, with a blurred background of a row of workers' hands and white shirts and a clear blue sky. Colours are vivid but natural, the mood hopeful. Shot with a professional DSLR, 35 mm lens, slightly high angle, the stone large and centred, a clean simple foreground, and no readable text. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamalar.com/news/tamil-nadu-news/investment-of-173-lakh-crore-in-7-months-2-lakh-jobs-listed-by-minister-keerthana/4399412",
-   "published": "2026-12-10T15:20:00+05:30",
-   "verification": "DRAFT (gemini/gemini-3-flash-preview) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): 40 ('40 நாட்களுக்குள், சென்னையில் உயரமான கட்டடங்களுக்கான திட்ட அன'); 1,000 ('40 நாட்களுக்குள், சென்னையில் உயரமான கட்டடங்களுக்கான திட்ட அன'); 15,037 ('விக்ரம் சோலார், கங்கைகொண்டானில் ஒரு பேட்டரி சேமிப்பு ஆலைக்கா'); 3,200 ('தொழில் ரீதியாகப் பின்தங்கிய மாவட்டங்களில் புதிய சிப்காட் பூங'); 97 ('வெற்றி தமிழ்நாடு முதலீட்டு மாநாட்டில், 97 நிறுவனங்கள் ரூ.67,'); 67,452 ('வெற்றி தமிழ்நாடு முதலீட்டு மாநாட்டில், 97 நிறுவனங்கள் ரூ.67,')",
-   "note": "free-model draft gemini/gemini-3-flash-preview, 1 attempt(s), 1 validator problem(s)",
+   "reel_script": "குடமுருட்டி – அந்தநல்லூர் சாலைக்கு ரூ.37.07 கோடி நிதி ஒதுக்கப்பட்டுள்ளது. திருச்சி சத்திரம் பஸ் ஸ்டாண்டிலிருந்து கரூர் செல்லும் முக்கியச் சாலை இது. குடமுருட்டி செக் போஸ்ட் முதல் பெட்டவாய்த்தலை வரையிலான சாலை மிகவும் குறுகலாகவும், தரமற்றதாகவும் உள்ளது. வாகனப் போக்குவரத்து அதிகரித்து வரும் நிலையில், சாலையின் அகலம் போதவில்லை. இதனால் இந்தச் சாலையில் அடிக்கடி விபத்துகள் ஏற்பட்டு உயிரிழப்புகள் நேர்கின்றன. சாலையை விரிவுபடுத்தித் தரமான சாலையாக மேம்படுத்த வேண்டும் என பொதுமக்களும் சமூக ஆர்வலர்களும் கோரிக்கை விடுத்தனர். இதையடுத்து, முதற்கட்டமாக குடமுருட்டி செக் போஸ்ட் முதல் அந்தநல்லூர் வரையிலான 10 கிலோமீட்டர் சாலையை மேம்படுத்த மாநில நெடுஞ்சாலைத் துறை நிதி ஒதுக்கியுள்ளது. விரைவில் சாலை மேம்பாட்டுப் பணிகள் தொடங்கப்படும் என அதிகாரிகள் தெரிவித்துள்ளனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚧 குடமுருட்டி – அந்தநல்லூர் சாலைக்கு ரூ.37 கோடி ஒதுக்கீடு\n\n📰 முழு விவரம்:\nதிருச்சி – கரூர் சாலையில் குடமுருட்டி செக் போஸ்ட் முதல் அந்தநல்லூர் வரையிலான 10 கிலோமீட்டர் சாலையை அகலப்படுத்தி மேம்படுத்த ரூ.37 கோடியே 7 லட்சத்து 85 ஆயிரம் நிதி மாநில நெடுஞ்சாலைத் துறையால் ஒதுக்கப்பட்டுள்ளது.\nசத்திரம் பஸ் ஸ்டாண்டிலிருந்து கரூர் செல்லும் இந்தச் சாலை மிகவும் குறுகலாகவும் தரமற்றதாகவும் உள்ளது. வாகனப் போக்குவரத்து அதிகரித்ததால் அடிக்கடி விபத்துகள் நேர்ந்து உயிரிழப்புகள் ஏற்படுகின்றன.\nபொதுமக்களும் சமூக ஆர்வலர்களும் சாலையை விரிவுபடுத்த வேண்டும் என கோரிக்கை விடுத்திருந்தனர்.\n📍 இடம்: குடமுருட்டி செக் போஸ்ட் – அந்தநல்லூர், திருச்சி – கரூர் சாலை\n📏 தூரம்: 10 கிலோமீட்டர் (முதற்கட்டம்)\n💰 நிதி: ரூ.37 கோடியே 7 லட்சத்து 85 ஆயிரம்\n🏛️ ஒதுக்கியது: மாநில நெடுஞ்சாலைத் துறை\n🔜 விரைவில் சாலை மேம்பாட்டுப் பணிகள் தொடங்கும் என அதிகாரிகள் தெரிவித்துள்ளனர்.\n\nTrichy Karur road widening Rs 37 crore | Trichy news\n📍 குடமுருட்டி – அந்தநல்லூர், திருச்சி மாவட்டம் | 10 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Andanallur",
+   "prompts": "A narrow, cracked two‑lane road stretches between Kudamurutti check post and Andanallur, its shoulders littered with potholes and a lone two‑wheeler struggling to pass. The camera captures the road centre‑line, emphasizing the insufficient width that causes frequent accidents. PLACE: The scene is set on the state highway just outside the modest brick‑faced Kudamurutti check post, identifiable by its wooden gate and a small sign reading “KUDAMURUTTI CHECK POST”. PEOPLE: In the background, a state highway officer in khaki stands beside a local resident in a white shirt, both seen from behind, looking down the road. VEHICLES/OBJECTS: A blue two‑wheel scooter and a red small truck occupy the cramped lane. TIME+LIGHT+WEATHER: Bright mid‑morning sun casts sharp shadows, clear blue sky. COLOUR+MOOD: Vivid reds, blues and earthy browns, a serious yet hopeful mood reflecting the upcoming upgrade. CAMERA+FRAME: DSLR, 35 mm, eye‑level, the narrow road dominates the centre, foreground clean with a few grass tufts, suitable for both square and 9:16 crops. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close‑up of the road surface reveals deep cracks, exposed aggregate and a small puddle of rainwater pooling in a low spot, clearly showing the deteriorated condition that prompted the widening plan. PLACE: The shot is taken on the same stretch of the Trichy‑Karur highway between Kudamurutti check post and Andanallur, the pavement’s texture and the faint outline of the check post’s concrete footing visible at the edge. PEOPLE: No people are in frame, keeping focus on the material condition. VEHICLES/OBJECTS: The cracked asphalt, broken stone pieces and the water puddle are the only objects, highlighting the need for reconstruction. TIME+LIGHT+WEATHER: Late morning light creates strong contrast, emphasizing the fissures; sky is clear. COLOUR+MOOD: Rich greys and browns of the road, muted blue of the water, a sober yet urgent atmosphere. CAMERA+FRAME: DSLR, macro lens, low angle, the cracked patch fills the centre, shallow depth of field blurs the distant road, suitable for square and vertical crops. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide aerial‑style view captures the entire 10 km stretch from Kudamurutti check post toward Andanallur, showing the narrow ribbon of road winding between green fields and scattered village houses. PLACE: The road runs alongside the Kaveri‑adjacent lowlands, with the check post gate on the left and the distant Andanallur signboard faintly visible on the horizon. PEOPLE: A handful of pedestrians in white shirts and khaki uniforms walk along the shoulder, seen from behind; a state highway official in khaki stands near the check post, gesturing toward the road. VEHICLES/OBJECTS: Several two‑wheelers, a yellow town bus and a small lorry occupy the lane, underscoring traffic density. TIME+LIGHT+WEATHER: Warm golden‑hour light bathes the scene, casting long shadows; sky is clear with a few wispy clouds. COLOUR+MOOD: Warm oranges, greens of the fields, bright reds of the bus, conveying a hopeful mood about the upcoming improvement. CAMERA+FRAME: DSLR, 35 mm, slightly elevated eye‑level, the road runs diagonally across the frame, centred, with a clean foreground of grass, suitable for both square and 9:16 formats. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamalar.com/news/tamil-nadu-district-news-trichirappalli/--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------/4400124",
+   "published": "2026-12-10T23:44:24+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): 07 ('திருச்சி: திருச்சி – -கரூர் சாலையை அகலப்படுத்துவதற்கு, 37.07'); பெட்டவாய்த்தலை ('திருச்சி, சத்திரம் பஸ் ஸ்டாண்டில் இருந்து கரூர் செல்லும் முக')",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261210/7e129e66a9e13655.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261210/b787184712d68704.jpg"
-   ]
-  },
-  {
-   "tamil_headline": "திருச்சி மத்திய சிறையில் பாதுகாப்பு ஆய்வு: உயர்மட்டக் குழு நேரில் ஆய்வு",
-   "english_headline": "High-level committee inspects Trichy central prison and women's prison security",
-   "category": "Crime & Safety",
-   "location": "Trichy central prison and women's prison near Gandhi Market, Trichy district",
-   "importance": "High",
-   "scope": "district",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "சிறை பாதுகாப்பு",
-    "loc": "திருச்சி மத்திய சிறை",
-    "hl1": "திருச்சி சிறையில் உயர்மட்டக் குழு ஆய்வு",
-    "hl2": "தேக்கம்பட்டி தப்பிய சம்பவம்",
-    "slides": [
-     {
-      "title": "யார் ஆய்வு?",
-      "lines": [
-       "தமிழக சிறை பாதுகாப்பு உயர்மட்டக் குழு",
-       "தலைவர் முன்னாள் டிஜிபி ஜே.கே. திரிபாதி தலைமையில்",
-       "ஏடிஜிபி கே. சங்கர், ஐஜி கனகராஜ் உடன் வந்தனர்"
-      ]
-     },
-     {
-      "title": "எங்கே ஆய்வு?",
-      "lines": [
-       "திருச்சி மத்திய சிறையில் ஆய்வு செய்தனர்",
-       "காந்திசந்தை அருகிலுள்ள மகளிர் சிறை வளாகத்தையும்",
-       "பாதுகாப்பு நடைமுறைகளை அதிகாரிகளிடம் கேட்டறிந்தனர்"
-      ]
-     },
-     {
-      "title": "ஏன் ஆய்வு?",
-      "lines": [
-       "தேக்கம்பட்டி சிறையிலிருந்து <b>17 கைதிகள்</b> தப்பினர்",
-       "அக். <b>26</b> ஆம் தேதி வார்டர்களைத் தாக்கிவிட்டுத் தப்பினர்",
-       "மாநில சிறைகளின் பாதுகாப்பை வலுப்படுத்த அரசு குழு அமைத்தது"
-      ]
-     },
-     {
-      "title": "அடுத்து என்ன?",
-      "lines": [
-       "ஆய்வு முடிவுகளை அறிக்கையாக அரசுக்கு வழங்கும்",
-       "அதன் அடிப்படையில் அடுத்தகட்ட நடவடிக்கை இருக்கும்"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "திருச்சி மத்திய சிறையில் பாதுகாப்பு குறித்து உயர்மட்டக் குழு நேரில் ஆய்வு செய்தது. தேனி மாவட்டம் தேக்கம்பட்டி சிறையிலிருந்து அக்டோபர் 26ஆம் தேதி 17 கைதிகள் தப்பிய சம்பவம் மாநிலம் முழுவதும் பரபரப்பை ஏற்படுத்தியது. இதையடுத்து, மாநிலச் சிறைகளின் பாதுகாப்பை வலுப்படுத்த தமிழக அரசு உயர்மட்டக் குழுவை அமைத்தது. அந்தக் குழு தமிழகம் முழுவதும் பல்வேறு சிறைகளை ஆய்வு செய்து வருகிறது. புதன்கிழமை திருச்சி வந்த குழுவுக்கு முன்னாள் டிஜிபி ஜே கே திரிபாதி தலைமை தாங்கினார். சிறைத்துறை ஏடிஜிபி கே சங்கர், ஐஜி கனகராஜ் ஆகியோரும் உடன் வந்தனர். அவர்கள் திருச்சி மத்திய சிறையில் ஆய்வு செய்தனர். பின்னர், காந்திசந்தை அருகிலுள்ள மகளிர் சிறை வளாகத்தையும் பார்வையிட்டனர். அங்குள்ள சிறை அதிகாரிகளிடம் பாதுகாப்பு நடைமுறைகளைக் கேட்டறிந்தனர். ஆய்வின் முடிவுகளை அறிக்கையாகத் தயாரித்து அரசுக்கு வழங்குவார்கள். அதன் அடிப்படையில் அடுத்தகட்ட நடவடிக்கை இருக்கும் என்று சிறைத்துறை அதிகாரிகள் தெரிவித்தனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 திருச்சி மத்திய சிறையில் உயர்மட்டக் குழு பாதுகாப்பு ஆய்வு\n\n📰 முழு விவரம்:\nதமிழக சிறை பாதுகாப்பு உயர்மட்டக் குழுவினர் புதன்கிழமை திருச்சி மத்திய சிறை, மகளிர் சிறை ஆகியவற்றில் ஆய்வு செய்தனர். தேனி மாவட்டம் தேக்கம்பட்டி சிறையிலிருந்து அக். 26ஆம் தேதி 17 கைதிகள் வார்டர்களைத் தாக்கிவிட்டுத் தப்பியதைத் தொடர்ந்து அரசு இந்தக் குழுவை அமைத்தது. குழுவின் தலைவர் முன்னாள் டிஜிபி ஜே.கே. திரிபாதி, ஏடிஜிபி கே. சங்கர், ஐஜி கனகராஜ் ஆகியோர் ஆய்வில் ஈடுபட்டனர். காந்திசந்தை அருகிலுள்ள மகளிர் சிறை வளாகத்தில் பாதுகாப்பு நடைமுறைகள் குறித்து அதிகாரிகளிடம் கேட்டறிந்தனர். ஆய்வு முடிவுகள் அறிக்கையாக அரசுக்கு வழங்கப்படும்; அதன் அடிப்படையில் அடுத்தகட்ட நடவடிக்கை இருக்கும் என சிறைத்துறை அதிகாரிகள் தெரிவித்தனர்.\n\nTrichy central prison security review | Trichy news\n📍 திருச்சி மாவட்டம் | 10 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Gandhimarket",
-   "prompts": "A group of senior Tamil Nadu prison officials in khaki and formal uniform walk through the main gate of the Trichy central prison, led by a senior officer in front, while a prison guard in khaki salutes at the gate. The setting is the Trichy central prison complex: a tall whitewashed perimeter wall, a heavy steel gate with a small guard post, and a watchtower rising behind them against a clear deep-blue sky with a few soft clouds. The officials are shown from behind and at a distance, their backs to the camera, the central figures large and placed in the centre of the frame. Two government vehicles with dark windows are parked along the road just outside the gate, and a few guards in khaki stand alert near the post. Bright late-morning sun casts crisp shadows on the wall and the road, giving strong light and shadow and rich, natural colours: the khaki uniforms, the cream-painted wall, green neem trees beyond it. The mood is serious and orderly but clear and sharp. Shot on a professional DSLR, 35 mm lens, at eye level, with a clean simple foreground of the paved road. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up detail of the heavy steel security gate and locking mechanism of the Trichy central prison, with a prison guard's hand resting on the bars and a bunch of large iron keys hanging from his belt in the foreground, sharp and in focus. Behind the gate, a short section of the high whitewashed perimeter wall and a coiled barbed-wire line along its top are visible. Two officials in khaki uniform stand softly blurred in the background, seen from behind, reviewing the gate. The setting is the entrance of a Tamil Nadu central prison in Trichy, with a worn but clean concrete threshold and a green painted gate frame. Warm golden-hour light falls across the metal, bringing out the texture of the rust-free steel and the red-brown dust on the ground, with a clear blue sky above. Colours are vivid but natural: the green gate, the khaki uniforms, the cream wall. The mood is calm, focused and respectful. Shot on a professional DSLR, 35 mm, slightly high angle, the gate large and centred in the frame, a clean simple foreground of the paved path. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/09/prison-security-at-tiruchirappalli-central-prison-high-level-committee-conducts-inspection",
-   "published": "2026-12-10T02:43:05+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 0 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261210/ecaa2f301a4cc760.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261210/da25fb497cda52d8.jpg"
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796929280/trichy360/k3l62es68h5cblel4zd0.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796929293/trichy360/o9shcx0qylfsnikogaxh.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796929312/trichy360/hfmp6q9yqt3xvo1dpp3o.jpg"
    ]
   }
  ]
