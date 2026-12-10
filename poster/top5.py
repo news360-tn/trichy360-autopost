@@ -49,6 +49,31 @@ def ff(*args):
     subprocess.run([gold_reel.ffmpeg(), "-y", "-loglevel", "error", *map(str, args)], check=True)
 
 
+def prebuilt_cover(story):
+    """the reel cover saved when the reel went through Cloudinary - poster/prebuilt/<story>.json (the repo's main page) or
+    <story>_<page>.json (post.cache_path). '' when there is none"""
+    for name in (f"{story}.json", f"{story}_{PAGE}.json"):
+        try:
+            c = json.loads((ROOT / "poster" / "prebuilt" / name).read_text(encoding="utf-8")).get("cover")
+            if c:
+                return str(c)
+        except Exception:
+            pass
+    return ""
+
+
+def ig_cover(media_id, token):
+    """owner 10 Dec ("top 5 fix it all pages"): since 24 Nov the reels go to Instagram as files (no Cloudinary), so no cover is saved -
+    the top 5 found "0 news" on every page but Trichy and never posted. The reel's own cover picture is read from Instagram instead.
+    '' when Instagram does not give it (never raises)."""
+    try:
+        r = D.ig("GET", str(media_id), token, fields="thumbnail_url")
+        return str(r.get("thumbnail_url") or "")
+    except Exception as e:
+        log(f"cover of {media_id} not read from Instagram: {str(e)[:120]}")
+        return ""
+
+
 def todays_posts(token, day):
     """today's news reels of this page: headline, cover, time and Instagram views (read now; the insights file when not readable)"""
     try:
@@ -62,10 +87,12 @@ def todays_posts(token, day):
             at = datetime.fromisoformat(d["at"]).astimezone(IST)
             if at.date() != day or re.search(r"rasipalan|gold", str(d.get("story")), re.I):
                 continue
-            pre = json.loads((ROOT / "poster" / "prebuilt" / f"{d['story']}.json").read_text(encoding="utf-8"))
         except Exception:
             continue
-        if not pre.get("cover") or not d.get("media_id"):
+        if not d.get("media_id"):
+            continue
+        cover = prebuilt_cover(d["story"]) or (ig_cover(d["media_id"], token) if token else "")
+        if not cover:
             continue
         views = int((hist.get(str(d["media_id"])) or {}).get("views") or 0)
         if token:
@@ -76,7 +103,7 @@ def todays_posts(token, day):
                 pass
         head = re.sub(r"^[^஀-௿A-Za-z0-9]+", "", str(d.get("headline") or "")).strip()
         if head:
-            out.append({"story": d["story"], "head": head, "at": at, "cover": pre["cover"], "views": views})
+            out.append({"story": d["story"], "head": head, "at": at, "cover": cover, "views": views})
     return out
 
 
