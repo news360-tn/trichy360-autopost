@@ -494,7 +494,7 @@ class PrimeTime(unittest.TestCase):
     def test_windows_switched_on(self):      # owner 27 Nov: 06:00-22:00 every news at once; at night only urgent news
         pt = json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))["prime_time"]
         self.assertTrue(pt["enabled"])
-        self.assertEqual(pt["windows"], [["06:00", "22:00"]])      # owner 3 Dec: one window 06:00-22:00
+        self.assertEqual(pt["windows"], [["06:00", "12:00"], ["14:00", "22:00"]])      # owner 10 Dec: 12:00-14:00 urgent news only (per-page time study)
         self.assertEqual(pt["quiet_ist"], [])
         self.assertEqual(pt["immediate"], "priority")
         self.assertFalse(pt["starts"])

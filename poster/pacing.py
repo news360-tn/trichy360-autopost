@@ -1,9 +1,9 @@
 """owner 28 Nov ("i needed the common for all best time only, very worst time only ignore" / "creating all the video must post"):
 ONE posting day for every page, and every news that is written is posted.
 
-  06:00-13:00 and 16:00-22:00 IST   normal news posts (poster/config.json prime_time.windows)
-  13:00-16:00                       the weakest hours of the pages' own views: only urgent news posts; the others are made ready
-  08:00-10:00 and 18:00-20:00       the best hours (prime_time.pace.best): news goes out closer together, the best news first
+  06:00-12:00 and 14:00-22:00 IST   normal news posts (poster/config.json prime_time.windows; owner 10 Dec)
+  12:00-14:00                       the weakest hours of the pages' own views: only urgent news posts; the others are made ready
+  per page (prime_time.pace.best)  the best hours of that page: news goes out closer together, the best news first
 
 Nothing waits for "a best time" and can then be missed. A news reel is posted at every turn; only two things change with the clock:
   * the gap between two normal news reels (gap): wide in the ordinary hours, closer in the best hours - and never wider than what
