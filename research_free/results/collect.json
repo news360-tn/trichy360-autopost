@@ -3,106 +3,207 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.maalaimalar.com/news/tamilnadu/tiruchi-veluchamy-criticizes-dmk-on-delimitation-bill",
-  "candidate filter: collected=1",
-  "to write: 1 Trichy district candidates (max 1 stories)",
-  "round: top 1 of 1 candidates",
-  "candidates waiting: 1 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.maalaimalar.com/news/tamilnadu/tiruchi-veluchamy",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
+  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/investment-of-173-lakh-crore-in-7-months-2-lakh-jobs-listed-by-minister-keerthana/4399412",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/09/prison-security-at-tiruchirappalli-central-prison-high-level-committee-conducts-inspection",
+  "candidate filter: collected=2",
+  "to write: 2 Trichy district candidates (max 2 stories)",
+  "round: top 2 of 2 candidates",
+  "candidates waiting: 2 Trichy; time left 79 min",
+  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
+  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/investment-of",
+  "auto images: 1 of 1 stories ({'pollinations': 3})",
   "posting job started at once",
-  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 75 min",
-  "filed: 1 Trichy district stories (target 1), reels only",
+  "auto images: 1 of 1 stories ({'pollinations': 6})",
+  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 76 min",
+  "filed: 2 Trichy district stories (target 2), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":1,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":2,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "poor answer - skipped for 30 min: gemini/gemini-3.6-flash",
-  "ok gemini/gemini-3.5-flash (32s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3.5-flash (17s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
-  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
-  "ok groq/openai/gpt-oss-120b (4s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing ",
+  "ok gemini/gemini-3-flash-preview (15s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing ",
+  "switching away from gemini/gemini-3-flash-preview for 10 min",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
-  "ok groq/qwen/qwen3.8-27b (4s)",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok gemini/gemini-3-flash-preview (17s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "ok groq/openai/gpt-oss-120b (4s)",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok groq/openai/gpt-oss-120b (3s)",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok groq/openai/gpt-oss-120b (2s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "ok groq/openai/gpt-oss-120b (3s)",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "switching away from groq/openai/gpt-oss-120b for 10 min",
+  "ok groq/qwen/qwen3.8-27b (3s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "switching away from groq/qwen/qwen3.8-27b for 10 min",
+  "ok groq/openai/gpt-oss-120b (6s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
  ],
  "stories": [
   {
-   "tamil_headline": "திருச்சி பீமநகரில் காங்கிரஸ் கூட்டம்: தொகுதி மறுவரையறை குறித்து திருச்சி வேலுச்சாமி பேச்சு",
-   "english_headline": "Congress street corner meeting at Bhima Nagar in Trichy: Trichy Velusamy speaks on delimitation issue",
+   "tamil_headline": "மணப்பாறையில் ரூ.18,600 கோடி முதலீடு: 7 மாதங்களில் 2 லட்சம் வேலைவாய்ப்புகள் - அமைச்சர் தகவல்",
+   "english_headline": "₹1.73 lakh crore investment and 2 lakh jobs in 7 months; Manapparai SIPCOT gets major projects: Minister Keerthana",
    "category": "Government & Services",
-   "location": "Bhima Nagar, Trichy district",
-   "importance": "Medium",
-   "scope": "local",
+   "location": "Manapparai town, Trichy district",
+   "importance": "High",
+   "scope": "district",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "அரசியல் கூட்டம்",
-    "loc": "பீமநகர், திருச்சி",
-    "hl1": "பீமநகரில் காங்கிரஸ் தெருமுனைக் கூட்டம்",
-    "hl2": "திருச்சி வேலுச்சாமி பேச்சு",
+    "cat": "வேலைவாய்ப்பு",
+    "loc": "மணப்பாறை, திருச்சி",
+    "hl1": "மணப்பாறையில் ரூ.18,600 கோடி முதலீடு",
+    "hl2": "2 லட்சம் வேலைவாய்ப்புகள்",
     "slides": [
      {
-      "title": "எங்கு நடந்தது?",
+      "title": "7 மாத சாதனை",
       "lines": [
-       "திருச்சி ஜங்ஷன் பகுதி காங்கிரஸ் கூட்டம்",
-       "பீமநகரில் அரசியல் விளக்க தெருமுனைக் கூட்டம்",
-       "காங்கிரஸ் செய்தி தொடர்பாளர் வேலுச்சாமி பங்கேற்பு"
+       "190 புரிந்துணர்வு ஒப்பந்தங்கள் கையெழுத்து",
+       "ரூ.<b>1.73 லட்சம் கோடி</b> முதலீடு ஈர்ப்பு",
+       "<b>2 லட்சம்</b> புதிய வேலைவாய்ப்புகள் உருவாக்கம்"
       ]
      },
      {
-      "title": "வேலுச்சாமி பேச்சு",
+      "title": "மணப்பாறை சிப்காட்",
       "lines": [
-       "தொகுதி மறுவரையறை விவகாரத்தில் திமுக ஆதரவு",
-       "திகார் சிறைக்கு பயந்து திமுக ஆதரித்துள்ளது",
-       "சுயலாபத்திற்காக திமுக செயல்படுகிறது"
+       "1,097 ஏக்கர் பரப்பளவில் புதிய திட்டங்கள்",
+       "எல்&டி நிறுவனம் ரூ.<b>18,600 கோடி</b> முதலீடு",
+       "8,200 பேருக்கு வேலைவாய்ப்பு உறுதி"
       ]
      },
      {
-      "title": "கூடுதல் தகவல்",
+      "title": "பெப்சிகோ ஆலை",
       "lines": [
-       "காங்கிரஸ் இல்லாவிட்டால் இந்தியா துண்டாடப்பட்டிருக்கும்",
-       "நாட்டின் பன்முகத்தன்மையை காங்கிரஸ் பாதுகாத்தது",
-       "சிறுபான்மை மக்கள் அச்சப்பட்டுள்ளனர்"
+       "ரூ.<b>868 கோடி</b> மதிப்பில் புதிய ஆலைக்கு அடிக்கல்",
+       "650 பேருக்கு வேலைவாய்ப்பு கிடைக்கும்",
+       "மணப்பாறையில் தொழில் வளர்ச்சி வேகம்"
+      ]
+     },
+     {
+      "title": "பிற திட்டங்கள்",
+      "lines": [
+       "பெண் தொழில்முனைவோருக்கு ரூ.<b>500 கோடி</b> கடன்",
+       "உப்புத் தொழிலாளர் நிவாரணம் ரூ.<b>7,000</b> உயர்வு",
+       "2036-க்குள் 1.5 டிரில்லியன் டாலர் இலக்கு"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சி பீமநகரில் காங்கிரஸ் தெருமுனைப் பிரச்சாரக் கூட்டம் நடந்தது. திருச்சி ஜங்ஷன் பகுதி காங்கிரஸ் கமிட்டி சார்பில் இந்த கூட்டம் நடத்தப்பட்டது. இதில் காங்கிரஸ் செய்தி தொடர்பாளர் திருச்சி வேலுச்சாமி கலந்து கொண்டு பேசினார். தொகுதி மறுவரையறை விவகாரத்தில் தி மு க முதலில் எதிர்ப்பு தெரிவித்தது என்றார். ஆனால் தற்போது திகார் சிறைக்கு பயந்து தி மு க அதை ஆதரிப்பதாக அவர் குற்றம்சாட்டினார். சுயலாபத்திற்காக தி மு க இந்த முடிவை எடுத்ததால் சிறுபான்மை மக்கள் அச்சத்தில் உள்ளதாக தெரிவித்தார். காங்கிரஸ் இயக்கம் இல்லாமல் இருந்திருந்தால் இந்தியா ரஷியா போல துண்டாடப்பட்டிருக்கும் என்றும் பேசினார். இந்தியாவின் பன்முகத் தன்மையை காங்கிரஸ் மட்டுமே பாதுகாத்தது என்று அவர் கூறினார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🎙️ திருச்சி பீமநகரில் காங்கிரஸ் தெருமுனைக் கூட்டம்: தொகுதி மறுவரையறை குறித்து திருச்சி வேலுச்சாமி பேச்சு\n\n📰 முழு விவரம்:\nதிருச்சி ஜங்ஷன் பகுதி காங்கிரஸ் கமிட்டி சார்பில் பீமநகரில் அரசியல் விளக்க தெருமுனை கூட்டம் நடைபெற்றது. இதில் காங்கிரஸ் செய்தி தொடர்பாளர் திருச்சி வேலுச்சாமி கலந்துகொண்டு பேசினார். தொகுதி மறுவரையறை விவகாரத்தில் முதலில் எதிர்ப்பு தெரிவித்த திமுக, தற்போது திகார் சிறைக்கு பயந்து சுயலாபத்திற்காக ஆதரித்துள்ளதாக அவர் குற்றம்சாட்டினார். இதனால் சிறுபான்மை மக்கள் அச்சப்பட்டுள்ளனர் என்றும் அவர் தெரிவித்தார். காங்கிரஸ் இயக்கம் இல்லையென்றால் இந்தியா துண்டாடப்பட்டிருக்கும் என்றும், காங்கிரஸ் மட்டுமே நாட்டின் பன்முகத் தன்மையை பாதுகாத்தது என்றும் அவர் கூறினார்.\n\n📍 இடம்: பீமநகர், திருச்சி ஜங்ஷன் பகுதி, திருச்சி மாவட்டம்\n🗣️ பேசுபவர்: காங்கிரஸ் செய்தி தொடர்பாளர் திருச்சி வேலுச்சாமி\n📢 கூட்டத்தின் நோக்கம்: அரசியல் விளக்க தெருமுனை கூட்டம்\n\nமுக்கியமான இந்தச் செய்தியை பிறருக்கும் Share செய்யுங்கள்.\n\nCongress public meeting in Bhima Nagar Trichy | Trichy Velusamy speech\n📍 பீமநகர், திருச்சி மாவட்டம் | 10 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #BhimaNagar #TrichyNews #திருச்சி",
-   "prompts": "Trichy Velusamy, a Congress spokesperson, addresses a gathering at a street‑corner political meeting. The scene is set at the Bhima Nagar street corner in Trichy, a typical city road lined with low shops and a modest canopy, identifiable by its concrete pavement and street‑light pole. From behind, Velusamy stands on a small raised platform, a few Congress volunteers flank him, while a crowd of attendees in casual shirts and sarees faces him, all seen from a slight distance. No vehicles are visible. The time is not stated, so bright morning sunlight is assumed, casting clear shadows under a clear blue sky. Colours are vivid – red‑and‑white Congress scarves, blue sky, earthy pavement – giving a lively, hopeful mood. Shot with a professional DSLR, 35 mm lens, eye‑level, Velusamy centred, with a clean foreground of the pavement, suitable for both square and 9:16 crops. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA medium‑shot captures the Bhima Nagar street corner bustling with the political meeting, focusing on the crowd and the makeshift podium. The location is the same urban street corner, recognizable by its shop fronts and a modest overhead shelter. From behind, the audience of Congress supporters and local residents forms a semi‑circle, their backs to the camera, while two volunteers hold a simple microphone stand. No vehicles appear in the frame. The assumed time is late morning, with warm golden light and a few wispy clouds. Colours are rich – saffron scarves, white shirts, brown shop walls – conveying a calm yet engaged atmosphere. Captured with a DSLR, 35 mm lens, slightly elevated eye level, the crowd fills the centre, leaving a tidy foreground of the street pavement. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide‑angle view shows the Bhima Nagar street corner from the opposite side, encompassing the entire gathering and surrounding urban setting. The street corner features typical Trichy architecture: a low‑rise shop row, a concrete footpath, and a street‑light pole. In the centre, Trichy Velusamy stands on a modest platform, flanked by two Congress volunteers, while a larger crowd of attendees spreads along the footpath, all seen from behind. No vehicles are present. The assumed time is mid‑day, with bright, even sunlight and a clear sky. Colours are natural and vivid – red‑and‑white scarves, pastel shop walls, green trees in the background – giving a respectful, civic mood. Shot with a professional DSLR, 35 mm lens, eye‑level, the scene frames the crowd and the street corner symmetrically, suitable for both square and tall crops. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.maalaimalar.com/news/tamilnadu/tiruchi-veluchamy-criticizes-dmk-on-delimitation-bill",
-   "published": "2026-12-10T09:46:44Z",
-   "verification": "DRAFT (gemini/gemini-3.5-flash) - fact-check: no problems found",
-   "note": "free-model draft gemini/gemini-3.5-flash, 2 attempt(s), 0 validator problem(s)",
+   "reel_script": "மணப்பாறை சிப்காட் வளாகத்தில் 18,600 கோடி ரூபாய் முதலீட்டில் புதிய திட்டங்கள் வரவுள்ளன. கடந்த 7 மாதங்களில் தமிழகத்தில் 1.73 லட்சம் கோடி ரூபாய் முதலீடு ஈர்க்கப்பட்டுள்ளதாக அமைச்சர் கீர்த்தனா தெரிவித்துள்ளார். இதன் மூலம் மாநிலம் முழுவதும் 2 லட்சம் பேருக்கு வேலைவாய்ப்புகள் உருவாகியுள்ளன. திருச்சி மாவட்டம் மணப்பாறை சிப்காட் பூங்காவில் 1,097 ஏக்கர் பரப்பளவில் தொழில் வளர்ச்சி பணிகள் நடக்கின்றன. இங்கு எல்&டி நிறுவனம் 18,600 கோடி ரூபாய் முதலீடு செய்து 8,200 பேருக்கு வேலை வழங்க உறுதி அளித்துள்ளது. மேலும் பெப்சிகோ நிறுவனம் 868 கோடி ரூபாய் மதிப்பில் புதிய ஆலைக்கு அடிக்கல் நாட்டியுள்ளது. இதன் மூலம் 650 பேருக்கு வேலை கிடைக்கும். பெண் தொழில்முனைவோருக்கு 500 கோடி ரூபாய் கடன் வழங்கவும், உப்புத் தொழிலாளர் நிவாரணத்தை 7,000 ரூபாயாக உயர்த்தவும் நடவடிக்கை எடுக்கப்பட்டுள்ளது. 2036ஆம் ஆண்டுக்குள் தமிழகத்தின் பொருளாதாரத்தை 1.5 டிரில்லியன் டாலராக உயர்த்த இலக்கு நிர்ணயிக்கப்பட்டுள்ளது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "💼 மணப்பாறையில் ரூ.18,600 கோடி முதலீடு: 7 மாதங்களில் 2 லட்சம் பேருக்கு வேலைவாய்ப்பு!\n\n📰 முழு விவரம்:\nதமிழகத்தில் கடந்த 7 மாதங்களில் 190 புரிந்துணர்வு ஒப்பந்தங்கள் மூலம் 1.73 லட்சம் கோடி ரூபாய் முதலீடு ஈர்க்கப்பட்டுள்ளதாக அமைச்சர் கீர்த்தனா தெரிவித்துள்ளார். இதன் மூலம் மாநிலம் முழுவதும் 2 லட்சம் வேலைவாய்ப்புகள் உருவாகியுள்ளன. குறிப்பாக திருச்சி மாவட்டம் மணப்பாறை சிப்காட் வளாகத்தில் 1,097 ஏக்கர் பரப்பளவில் பெரும் முதலீடுகள் வரவுள்ளன. எல்&டி நிறுவனம் 18,600 கோடி ரூபாய் முதலீடு செய்து 8,200 பேருக்கு வேலைவாய்ப்பு வழங்க உறுதி அளித்துள்ளது. மேலும் பெப்சிகோ நிறுவனம் 868 கோடி ரூபாய் மதிப்பில் புதிய ஆலைக்கு அடிக்கல் நாட்டியுள்ளது.\n\n📍 இடம்: மணப்பாறை சிப்காட், திருச்சி மாவட்டம்\n💰 முதலீடு: ரூ.1.73 லட்சம் கோடி (7 மாதங்களில்)\n👷 வேலைவாய்ப்பு: 2 லட்சம் பேருக்கு\n👩‍💼 மகளிர் நலம்: பெண் தொழில்முனைவோருக்கு ரூ.500 கோடி கடன்\nℹ️ இலக்கு: 2036-க்குள் 1.5 டிரில்லியன் டாலர் பொருளாதாரம்\n\nவேலை தேடும் இளைஞர்களுக்கு Share செய்யுங்கள்!\n\nManapparai SIPCOT investment and jobs news | Trichy news\n📍 Manapparai, Trichy | 10 December 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Manapparai #TrichyNews #திருச்சி",
+   "prompts": "A Tamil Nadu government minister in a white shirt and dhoti, seen from behind, lays a foundation stone with a ceremonial ribbon at the SIPCOT industrial park in Manapparai, Trichy district. Beside her, officials in formal shirts and a few workers in lungis and checked shirts stand near a freshly laid granite foundation plinth and a small red-and-yellow pandal with white plastic chairs. Behind them, open land of the 1,097-acre park stretches under bright morning sun and a clear deep-blue sky with a few clouds. Garlands in marigold orange and green garland the stone, and the warm light gives crisp shadows and rich colours, while the scene feels proud and celebratory. Shot with a professional DSLR, 35 mm lens, at eye level, the minister and the stone large and centred, a clean foreground of fresh earth, and no readable text. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of a freshly set granite foundation stone at a construction site in the SIPCOT park at Manapparai, with a bright orange-and-green garland draped over it and a few marigold petals scattered on the grey concrete base. Beside it, stacked steel reinforcement rods, a pile of red bricks and a bag of cement show the start of a new factory build. Soft golden-hour light falls across the textures of stone, rust-coloured steel and dusty soil, with a blurred background of a row of workers' hands and white shirts and a clear blue sky. Colours are vivid but natural, the mood hopeful. Shot with a professional DSLR, 35 mm lens, slightly high angle, the stone large and centred, a clean simple foreground, and no readable text. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamalar.com/news/tamil-nadu-news/investment-of-173-lakh-crore-in-7-months-2-lakh-jobs-listed-by-minister-keerthana/4399412",
+   "published": "2026-12-10T15:20:00+05:30",
+   "verification": "DRAFT (gemini/gemini-3-flash-preview) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): 40 ('40 நாட்களுக்குள், சென்னையில் உயரமான கட்டடங்களுக்கான திட்ட அன'); 1,000 ('40 நாட்களுக்குள், சென்னையில் உயரமான கட்டடங்களுக்கான திட்ட அன'); 15,037 ('விக்ரம் சோலார், கங்கைகொண்டானில் ஒரு பேட்டரி சேமிப்பு ஆலைக்கா'); 3,200 ('தொழில் ரீதியாகப் பின்தங்கிய மாவட்டங்களில் புதிய சிப்காட் பூங'); 97 ('வெற்றி தமிழ்நாடு முதலீட்டு மாநாட்டில், 97 நிறுவனங்கள் ரூ.67,'); 67,452 ('வெற்றி தமிழ்நாடு முதலீட்டு மாநாட்டில், 97 நிறுவனங்கள் ரூ.67,')",
+   "note": "free-model draft gemini/gemini-3-flash-preview, 1 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261210/65ac69a82aafb3d6.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261210/5f9213236c97693a.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261210/2bbe95ea7ad5ff79.jpg"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261210/7e129e66a9e13655.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261210/b787184712d68704.jpg"
+   ]
+  },
+  {
+   "tamil_headline": "திருச்சி மத்திய சிறையில் பாதுகாப்பு ஆய்வு: உயர்மட்டக் குழு நேரில் ஆய்வு",
+   "english_headline": "High-level committee inspects Trichy central prison and women's prison security",
+   "category": "Crime & Safety",
+   "location": "Trichy central prison and women's prison near Gandhi Market, Trichy district",
+   "importance": "High",
+   "scope": "district",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "சிறை பாதுகாப்பு",
+    "loc": "திருச்சி மத்திய சிறை",
+    "hl1": "திருச்சி சிறையில் உயர்மட்டக் குழு ஆய்வு",
+    "hl2": "தேக்கம்பட்டி தப்பிய சம்பவம்",
+    "slides": [
+     {
+      "title": "யார் ஆய்வு?",
+      "lines": [
+       "தமிழக சிறை பாதுகாப்பு உயர்மட்டக் குழு",
+       "தலைவர் முன்னாள் டிஜிபி ஜே.கே. திரிபாதி தலைமையில்",
+       "ஏடிஜிபி கே. சங்கர், ஐஜி கனகராஜ் உடன் வந்தனர்"
+      ]
+     },
+     {
+      "title": "எங்கே ஆய்வு?",
+      "lines": [
+       "திருச்சி மத்திய சிறையில் ஆய்வு செய்தனர்",
+       "காந்திசந்தை அருகிலுள்ள மகளிர் சிறை வளாகத்தையும்",
+       "பாதுகாப்பு நடைமுறைகளை அதிகாரிகளிடம் கேட்டறிந்தனர்"
+      ]
+     },
+     {
+      "title": "ஏன் ஆய்வு?",
+      "lines": [
+       "தேக்கம்பட்டி சிறையிலிருந்து <b>17 கைதிகள்</b> தப்பினர்",
+       "அக். <b>26</b> ஆம் தேதி வார்டர்களைத் தாக்கிவிட்டுத் தப்பினர்",
+       "மாநில சிறைகளின் பாதுகாப்பை வலுப்படுத்த அரசு குழு அமைத்தது"
+      ]
+     },
+     {
+      "title": "அடுத்து என்ன?",
+      "lines": [
+       "ஆய்வு முடிவுகளை அறிக்கையாக அரசுக்கு வழங்கும்",
+       "அதன் அடிப்படையில் அடுத்தகட்ட நடவடிக்கை இருக்கும்"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "திருச்சி மத்திய சிறையில் பாதுகாப்பு குறித்து உயர்மட்டக் குழு நேரில் ஆய்வு செய்தது. தேனி மாவட்டம் தேக்கம்பட்டி சிறையிலிருந்து அக்டோபர் 26ஆம் தேதி 17 கைதிகள் தப்பிய சம்பவம் மாநிலம் முழுவதும் பரபரப்பை ஏற்படுத்தியது. இதையடுத்து, மாநிலச் சிறைகளின் பாதுகாப்பை வலுப்படுத்த தமிழக அரசு உயர்மட்டக் குழுவை அமைத்தது. அந்தக் குழு தமிழகம் முழுவதும் பல்வேறு சிறைகளை ஆய்வு செய்து வருகிறது. புதன்கிழமை திருச்சி வந்த குழுவுக்கு முன்னாள் டிஜிபி ஜே கே திரிபாதி தலைமை தாங்கினார். சிறைத்துறை ஏடிஜிபி கே சங்கர், ஐஜி கனகராஜ் ஆகியோரும் உடன் வந்தனர். அவர்கள் திருச்சி மத்திய சிறையில் ஆய்வு செய்தனர். பின்னர், காந்திசந்தை அருகிலுள்ள மகளிர் சிறை வளாகத்தையும் பார்வையிட்டனர். அங்குள்ள சிறை அதிகாரிகளிடம் பாதுகாப்பு நடைமுறைகளைக் கேட்டறிந்தனர். ஆய்வின் முடிவுகளை அறிக்கையாகத் தயாரித்து அரசுக்கு வழங்குவார்கள். அதன் அடிப்படையில் அடுத்தகட்ட நடவடிக்கை இருக்கும் என்று சிறைத்துறை அதிகாரிகள் தெரிவித்தனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 திருச்சி மத்திய சிறையில் உயர்மட்டக் குழு பாதுகாப்பு ஆய்வு\n\n📰 முழு விவரம்:\nதமிழக சிறை பாதுகாப்பு உயர்மட்டக் குழுவினர் புதன்கிழமை திருச்சி மத்திய சிறை, மகளிர் சிறை ஆகியவற்றில் ஆய்வு செய்தனர். தேனி மாவட்டம் தேக்கம்பட்டி சிறையிலிருந்து அக். 26ஆம் தேதி 17 கைதிகள் வார்டர்களைத் தாக்கிவிட்டுத் தப்பியதைத் தொடர்ந்து அரசு இந்தக் குழுவை அமைத்தது. குழுவின் தலைவர் முன்னாள் டிஜிபி ஜே.கே. திரிபாதி, ஏடிஜிபி கே. சங்கர், ஐஜி கனகராஜ் ஆகியோர் ஆய்வில் ஈடுபட்டனர். காந்திசந்தை அருகிலுள்ள மகளிர் சிறை வளாகத்தில் பாதுகாப்பு நடைமுறைகள் குறித்து அதிகாரிகளிடம் கேட்டறிந்தனர். ஆய்வு முடிவுகள் அறிக்கையாக அரசுக்கு வழங்கப்படும்; அதன் அடிப்படையில் அடுத்தகட்ட நடவடிக்கை இருக்கும் என சிறைத்துறை அதிகாரிகள் தெரிவித்தனர்.\n\nTrichy central prison security review | Trichy news\n📍 திருச்சி மாவட்டம் | 10 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Gandhimarket",
+   "prompts": "A group of senior Tamil Nadu prison officials in khaki and formal uniform walk through the main gate of the Trichy central prison, led by a senior officer in front, while a prison guard in khaki salutes at the gate. The setting is the Trichy central prison complex: a tall whitewashed perimeter wall, a heavy steel gate with a small guard post, and a watchtower rising behind them against a clear deep-blue sky with a few soft clouds. The officials are shown from behind and at a distance, their backs to the camera, the central figures large and placed in the centre of the frame. Two government vehicles with dark windows are parked along the road just outside the gate, and a few guards in khaki stand alert near the post. Bright late-morning sun casts crisp shadows on the wall and the road, giving strong light and shadow and rich, natural colours: the khaki uniforms, the cream-painted wall, green neem trees beyond it. The mood is serious and orderly but clear and sharp. Shot on a professional DSLR, 35 mm lens, at eye level, with a clean simple foreground of the paved road. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up detail of the heavy steel security gate and locking mechanism of the Trichy central prison, with a prison guard's hand resting on the bars and a bunch of large iron keys hanging from his belt in the foreground, sharp and in focus. Behind the gate, a short section of the high whitewashed perimeter wall and a coiled barbed-wire line along its top are visible. Two officials in khaki uniform stand softly blurred in the background, seen from behind, reviewing the gate. The setting is the entrance of a Tamil Nadu central prison in Trichy, with a worn but clean concrete threshold and a green painted gate frame. Warm golden-hour light falls across the metal, bringing out the texture of the rust-free steel and the red-brown dust on the ground, with a clear blue sky above. Colours are vivid but natural: the green gate, the khaki uniforms, the cream wall. The mood is calm, focused and respectful. Shot on a professional DSLR, 35 mm, slightly high angle, the gate large and centred in the frame, a clean simple foreground of the paved path. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/09/prison-security-at-tiruchirappalli-central-prison-high-level-committee-conducts-inspection",
+   "published": "2026-12-10T02:43:05+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 0 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261210/ecaa2f301a4cc760.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261210/da25fb497cda52d8.jpg"
    ]
   }
  ]
