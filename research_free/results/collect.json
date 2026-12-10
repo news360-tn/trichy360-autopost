@@ -3,46 +3,115 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinakaran.com/news/judge_verdict_mobile_phone_film_arrest",
-  "candidate filter: collected=1",
-  "to write: 1 Trichy district candidates (max 1 stories)",
-  "round: top 1 of 1 candidates",
-  "candidates waiting: 1 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.dinakaran.com/news/judge_verdict_mobile_phone_fi",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/10/power-outage-in-valanadu-area-today",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/10/வீட்டின்-பூட்டை-உடைத்துதங்க-நகைகள்-வெள்ளிப்-பொருள்கள்-திருட்டு",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/10/person-arrested-for-recording-court-proceedings-on-mobile-phone",
+  "manual link added: https://www.dailythanthi.com/devotional/vaikunta-ekadashi-festival-lord-namperumal-graces-devotees-in-special-attire",
+  "candidate filter: collected=4",
+  "to write: 4 Trichy district candidates (max 4 stories)",
+  "round: top 4 of 4 candidates",
+  "candidates waiting: 4 Trichy; time left 79 min",
+  "try (N) manual=True: https://www.dailythanthi.com/devotional/vaikunta-ekadashi-fe",
+  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
+  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})",
   "posting job started at once",
-  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 77 min",
-  "filed: 1 Trichy district stories (target 1), reels only",
+  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 5})",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 8})",
+  "NOT filed (N) வளநாடு பகுதியில் இன்று மின்தடை: duplicate after write",
+  "candidate loop ended: left 0, tried={'N': 4}, done={'N': 3}, time left 78 min",
+  "filed: 3 Trichy district stories (target 4), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":1,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":4,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
-  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
+  "dead for this round: gemini/gemini-3-flash-preview",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
+  "dead for this round: gemini/gemini-3-flash-preview",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
+  "dead for this round: gemini/gemini-3-flash-preview",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "ok groq/openai/gpt-oss-120b (7s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "switching away from groq/openai/gpt-oss-120b for 10 min",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok groq/openai/gpt-oss-120b (6s)",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "ok groq/openai/gpt-oss-120b (3s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok groq/qwen/qwen3.8-27b (2s)",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "switching away from groq/qwen/qwen3.8-27b for 10 min",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok anthropic/claude-haiku-5-5"
  ],
  "stories": [
   {
-   "tamil_headline": "மணப்பாறையில் தீர்ப்பை படம் பிடித்தவர் கைது",
-   "english_headline": "Man arrested in Manapparai for filming a judge's verdict on his phone",
+   "tamil_headline": "நீதிமன்றத்தில் தீர்ப்பை வீடியோ எடுத்த இளைஞர் கைது",
+   "english_headline": "Youth arrested for filming judge's verdict in Manapparai court",
    "category": "Crime & Safety",
    "location": "Manapparai, Trichy district",
    "importance": "Medium",
@@ -52,50 +121,173 @@
     "v": 3,
     "cat": "கைது",
     "loc": "மணப்பாறை",
-    "hl1": "மணப்பாறையில் தீர்ப்பை பிடித்தவர் கைது",
-    "hl2": "நீதிமன்ற கண்ணியம் பாதிப்பு",
+    "hl1": "மணப்பாறையில் வீடியோ எடுத்தவர் கைது",
+    "hl2": "நீதிமன்ற தீர்ப்பு நேரத்தில்",
     "slides": [
      {
       "title": "என்ன நடந்தது?",
       "lines": [
-       "நீதிபதி அசோக்குமார் தீர்ப்பு அறிவித்தார்",
-       "அதை வினோத்லாரன்ஸ் (29 வயது) செல்போனில் பதிவு செய்தார்",
-       "நீதிமன்றக் கண்ணியத்தைப் பாதிக்கும் செயல் என வழக்குப்பதிவு"
+       "மணப்பாறை நீதிமன்றத்தில் தீர்ப்பை வீடியோ எடுத்தார்",
+       "சமூக வலைதளத்தில் பதிவிடும் நோக்கம் என தெரிகிறது",
+       "புதன்கிழமை மாலை நடந்தது"
       ]
      },
      {
-      "title": "எங்கே, எப்போது?",
+      "title": "யார்? எப்படி?",
       "lines": [
-       "மணப்பாறை அடுத்த ஒருங்கிணைந்த நீதிமன்ற வளாகம்",
-       "நேற்று முன்தினம் மாலை தீர்ப்பு அறிவிக்கப்பட்டது",
-       "நீதித்துறை நடுவர் நீதிமன்றத்தில் நடந்த வழக்கு"
+       "வினோத் லாரன்ஸ் (<b>29</b> வயது) என்ற இளைஞர்",
+       "அலுவலக உதவியாளர் சண்முகம் பிடித்து ஒப்படைத்தார்",
+       "நீதிபதி முன் ஆஜர்படுத்தப்பட்டார்"
       ]
      },
      {
-      "title": "நடவடிக்கை",
+      "title": "போலீஸ் நடவடிக்கை",
       "lines": [
-       "வினோத்லாரன்ஸ் கைது செய்யப்பட்டு சிறையிலடைக்கப்பட்டார்",
-       "வழக்கின் 2-ம் எதிரி விஜயனின் மகன் விஜிந்திரனின் நண்பர்",
-       "நீதிமன்ற நடவடிக்கையைப் பதிவு செய்வது குற்றம்"
+       "தலைமை எழுத்தர் புகாரின் பேரில் வழக்குப் பதிவு",
+       "கைப்பேசி பறிமுதல் செய்யப்பட்டது",
+       "நீதிமன்றத்தில் ஆஜர்படுத்தி சிறையில் அடைக்கப்பட்டார்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "மணப்பாறையில் நீதிமன்ற தீர்ப்பை செல்போனில் படம் பிடித்த ஒருவர் கைது செய்யப்பட்டார். மணப்பாறை அடுத்த ஒருங்கிணைந்த நீதிமன்ற வளாகத்தில் உள்ள நீதித்துறை நடுவர் நீதிமன்றத்தில் நேற்று முன்தினம் மாலை இந்த தீர்ப்பு அறிவிக்கப்பட்டது. நீதிபதி அசோக்குமார் ஒரு வழக்கில் தீர்ப்பு வழங்கினார். அப்போது, வழக்கின் 2-ம் எதிரி விஜயனின் மகன் விஜிந்திரனின் நண்பரான அந்தோணிசாமியின் மகன் வினோத்லாரன்ஸ் (29 வயது), தீர்ப்பை தனது செல்போனில் காணொளியாகப் பதிவு செய்ததாகத் தெரிகிறது. நீதிமன்ற நடவடிக்கையைப் பதிவு செய்து நீதிமன்றத்தின் கண்ணியத்திற்குக் குந்தகம் விளைவித்ததாக வழக்குப்பதிவு செய்யப்பட்டது. வினோத்லாரன்ஸ் கைது செய்யப்பட்டு சிறையில் அடைக்கப்பட்டார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 மணப்பாறையில் தீர்ப்பை செல்போனில் படம் பிடித்தவர் கைது\n\n📰 முழு விவரம்:\nமணப்பாறை அடுத்த ஒருங்கிணைந்த நீதிமன்ற வளாகத்தில் நீதித்துறை நடுவர் நீதிமன்றத்தில் நேற்று முன்தினம் மாலை ஒரு வழக்கில் நீதிபதி அசோக்குமார் தீர்ப்பு அறிவித்தார்.\nஅப்போது, வழக்கின் 2-ம் எதிரி விஜயனின் மகன் விஜிந்திரனின் நண்பர் அந்தோணிசாமியின் மகன் வினோத்லாரன்ஸ் (29 வயது), தீர்ப்பை செல்போனில் காணொளியாகப் பதிவு செய்ததாகத் தெரிகிறது.\nநீதிமன்ற நடவடிக்கையைப் பதிவு செய்து நீதிமன்றத்தின் கண்ணியத்திற்குக் குந்தகம் விளைவித்ததாக வழக்குப்பதிவு செய்யப்பட்டது.\n👮 நடவடிக்கை: வினோத்லாரன்ஸ் கைது செய்யப்பட்டு சிறையில் அடைக்கப்பட்டார்.\n\nManapparai man arrested for filming court verdict | Trichy news\n📍 மணப்பாறை, திருச்சி மாவட்டம் | 11 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Manapparai #TrichyNews #திருச்சி",
-   "prompts": "A police officer in khaki grips the arm of a suspect and slides handcuffs onto his wrists as the man clutches a mobile phone that is still recording. The arrest happens inside the modest Manapparai district court, a low‑rise government building with a simple portico and steps leading to the entrance. From behind, the suspect’s back is visible, his shirt plain, while two other officers stand nearby, their uniforms crisp. The courtroom interior is lit by warm artificial light, casting soft shadows on the wooden benches. The mood is tense yet orderly, colours muted – navy khaki, pale shirt, brown wood. Shot with a DSLR, 35 mm lens at eye level, the officer‑suspect interaction dominates the centre of the frame, suitable for both square and 9:16 crops. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close‑up shows the suspect’s hand holding a black smartphone, the screen tilted upward as the camera app records. The phone’s glossy surface reflects the dim courtroom lighting, and a police officer’s gloved hand is just about to press the power button, emphasizing the act of filming. Only the phone, the officer’s hand, and the faint outline of a handcuff chain are in focus; the background blurs into the wooden paneling of the court’s interior. The scene is captured in the evening with warm indoor lighting, giving the metal and glass a subtle sheen. The colour palette is muted – dark phone, silver chain, soft amber light – conveying a serious, investigative mood. Shot on a DSLR, 35 mm, slightly low angle to highlight the phone, the image is framed tightly on the device and hand, suitable for both square and vertical crops. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide view captures the façade of the Manapparai integrated court at dusk, its simple brick walls and a modest signboard indicating “COURT” in English (the only allowed text). In front of the entrance, a police jeep with flashing lights is parked, and two officers in khaki stand near the steps, their backs to the camera, while a small crowd of onlookers watches from a distance, their silhouettes outlined against the fading light. The sky is a deepening blue with a few scattered clouds, and the street lamps cast a soft glow on the pavement. The mood is calm but attentive, colours rich – brick red, khaki, dark blue sky. Captured with a DSLR, 35 mm, eye‑level, the court building occupies the centre, with the police presence and crowd framing the scene, ready for both square and 9:16 presentation. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinakaran.com/news/judge_verdict_mobile_phone_film_arrest",
-   "published": "2026-12-11T01:46:29+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 0 validator problem(s)",
+   "reel_script": "மணப்பாறையில் நீதிமன்ற தீர்ப்பை கைப்பேசியில் வீடியோ எடுத்த இளைஞர் கைது செய்யப்பட்டார். மணப்பாறையை அடுத்த ஒருங்கிணைந்த நீதிமன்ற வளாகத்தில் புதன்கிழமை மாலை இச்சம்பவம் நடந்தது. நீதிபதி ஆர் அசோக்குமார் ஒரு வழக்கில் தீர்ப்பு வழங்கிக்கொண்டிருந்தபோது இது நடந்தது. அந்த வழக்கின் இரண்டாம் எதிரியான வி விஜிந்திரனின் நண்பரான அ வினோத் லாரன்ஸ், 29 வயது, தீர்ப்பை சமூக வலைதளங்களில் பதிவிடும் நோக்கில் வீடியோ எடுத்ததாகத் தெரிகிறது. இதைப் பார்த்த அலுவலக உதவியாளர் சண்முகம், அவரைக் கைப்பேசியுடன் பிடித்து நீதிபதி முன் ஆஜர்படுத்தினார். அப்போது வினோத் லாரன்ஸ் சண்முகத்தை ஆபாசமாகத் திட்டியதாகவும் புகார் உள்ளது. நீதித்துறை நடுவர் நீதிமன்ற தலைமை எழுத்தர் ஜோதி இசபெல்லா, 42 வயது, அளித்த புகாரின் பேரில் போலீசார் வழக்குப் பதிவு செய்தனர். கைப்பேசியைப் பறிமுதல் செய்த போலீசார், வினோத் லாரன்ஸைக் கைது செய்து நீதிமன்றத்தில் ஆஜர்படுத்தி சிறையில் அடைத்தனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 மணப்பாறை நீதிமன்றத்தில் தீர்ப்பை வீடியோ எடுத்த இளைஞர் கைது\n\n📰 முழு விவரம்:\nமணப்பாறை நீதிமன்ற வளாகத்தில் புதன்கிழமை மாலை நீதிபதி ஆர். அசோக்குமார் தீர்ப்பு வழங்கிக்கொண்டிருந்தபோது, அ. வினோத் லாரன்ஸ் (29 வயது) அதை கைப்பேசியில் வீடியோ எடுத்ததாகத் தெரிகிறது. சமூக வலைதளங்களில் பதிவிடும் நோக்கம் எனக் கூறப்படுகிறது.\nஅலுவலக உதவியாளர் சண்முகம் அவரைப் பிடித்து நீதிபதி முன் ஆஜர்படுத்தினார். அப்போது சண்முகத்தை ஆபாசமாகத் திட்டியதாகவும் புகார் உள்ளது.\n👮 நடவடிக்கை: தலைமை எழுத்தர் ஜோதி இசபெல்லா (42 வயது) அளித்த புகாரின் பேரில் மணப்பாறை போலீசார் வழக்குப் பதிவு செய்தனர். கைப்பேசி பறிமுதல் செய்யப்பட்டு, வினோத் லாரன்ஸ் கைது செய்யப்பட்டு சிறையில் அடைக்கப்பட்டார்.\n\nManapparai court filming arrest | Trichy news\n📍 மணப்பாறை, திருச்சி மாவட்டம் | 11 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Manapparai #TrichyNews #திருச்சி",
+   "prompts": "A young man in a casual shirt stands in the foreground of a government court hall, his hands cuffed or held by a police officer in khaki uniform, while a judge in black robes sits at a high bench in the background. The setting is the Integrated Judicial Complex in Manapparai, featuring a formal wooden bench, a desk with files, and a plain white wall with a framed portrait. The police officer, seen from the side, firmly holds the youth's arm, while the office assistant stands nearby observing. The mobile phone, the object of the arrest, is visible in the officer's hand or on the desk. The lighting is bright, artificial indoor light mixed with daylight from windows, creating a serious, formal atmosphere. The colors are muted: the khaki of the police, the black of the judge's robe, and the beige of the walls. The camera is at eye level, 35mm lens, capturing the tension of the arrest within the judicial space, with the youth's face slightly blurred to maintain privacy, focusing on the action of the arrest and the presence of the judge. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up shot focuses on a black mobile phone lying on a polished wooden court desk, next to a stack of legal files and a pen. The phone screen is off, reflecting the overhead fluorescent lights. In the blurred background, the lower half of a judge's black robe and the wooden bench are visible, establishing the location as the Judicial Authority Court in Manapparai. The desk surface is clean and organized, typical of a government office. The lighting is crisp and even, highlighting the texture of the wood and the sleek surface of the phone. The mood is static and evidentiary, emphasizing the seized item that led to the arrest. The camera is slightly high, looking down at the desk, with a shallow depth of field to keep the phone sharp and the background soft. The colors are natural: dark wood, black phone, white paper, and the hint of khaki from a police uniform in the far corner. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of the court hall interior, showing the layout of the Judicial Authority Court in Manapparai. The judge's bench is at the far end, with the judge seated, while the police officer and the arrested youth stand in the center of the room, near the clerk's desk. The office assistant stands to the side. The room has high ceilings, white walls, and large windows letting in natural light. The floor is tiled. The composition shows the hierarchy of the space, with the judge elevated and the arrest taking place in the open area. The lighting is bright and clear, casting soft shadows. The colors are institutional: white, beige, khaki, and black. The camera is positioned at the entrance or side of the room, capturing the entire scene of the arrest and the judicial proceedings in a single frame, providing context to the event. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/10/person-arrested-for-recording-court-proceedings-on-mobile-phone",
+   "published": "2026-12-11T03:30:58+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): 2 ('அசோக்குமாா் வழக்கொன்றில் தீா்ப்பு வழங்கி கொண்டிருந்தாா்..அப்')",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796936654/trichy360/kiaw55vtr4smskwlqpt7.jpg",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796936658/trichy360/slfagpkfkjrn8zfvw4ck.jpg",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796936662/trichy360/vucovjyntmm4frols2pc.jpg"
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796943632/trichy360/gthlengkbh1p8bjt4ieo.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796943639/trichy360/cecmsbddnm4kfjl2y026.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796943644/trichy360/eluu4rz9a4lwppl5zk0j.jpg"
+   ]
+  },
+  {
+   "tamil_headline": "லால்குடி அருகே வீட்டில் நகை, வெள்ளி, பணம் திருட்டு",
+   "english_headline": "Gold, silver and cash stolen after house lock broken near Lalgudi; police case registered",
+   "category": "Crime & Safety",
+   "location": "Poovaloor Pudukkudi, Lalgudi, Trichy district",
+   "importance": "Medium",
+   "scope": "local",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "திருட்டு வழக்கு",
+    "loc": "லால்குடி",
+    "hl1": "லால்குடி அருகே வீட்டில் திருட்டு",
+    "hl2": "2 பவுன் நகை, ரூ.50 ஆயிரம்",
+    "slides": [
+     {
+      "title": "என்ன நடந்தது?",
+      "lines": [
+       "பூவாளூர் புதுக்குடியில் வீட்டின் பூட்டு உடைக்கப்பட்டது",
+       "<b>2 பவுன்</b> தங்க நகைகள் திருடப்பட்டன",
+       "<b>ரூ.1 லட்சம்</b> மதிப்புள்ள வெள்ளிப் பொருள்கள் திருட்டு"
+      ]
+     },
+     {
+      "title": "பணம் திருட்டு",
+      "lines": [
+       "<b>ரூ.50 ஆயிரம்</b> ரொக்கப் பணமும் திருடு போனது",
+       "வீட்டின் உரிமையாளர் நாகராஜன், 67 வயது",
+       "அவர் <b>டிசம்பர் 3</b> அன்று வீட்டைப் பூட்டி சென்னை சென்றார்"
+      ]
+     },
+     {
+      "title": "எப்போது தெரிந்தது?",
+      "lines": [
+       "<b>டிசம்பர் 8</b> அன்று கண்ணன் வீட்டைப் பார்த்தபோது கேட்",
+       "நாகராஜன் சென்னையிலிருந்து திரும்பி வந்து பார்த்தார்",
+       "பீரோவில் இருந்த நகை, பணம் திருடப்பட்டது தெரியவந்தது"
+      ]
+     },
+     {
+      "title": "போலீஸ் நடவடிக்கை",
+      "lines": [
+       "நாகராஜன் அளித்த புகாரின்பேரில் லால்குடி போலீசார்",
+       "<b>புதன்கிழமை</b> வழக்குப் பதிந்து விசாரணை நடைபெறுகிறது",
+       "வீட்டைப் பூட்டிச் செல்லும்போது கவனமாக இருங்கள்"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "லால்குடி அருகே வீட்டின் பூட்டை உடைத்து 2 பவுன் தங்க நகைகளும், ரூ.1 லட்சம் மதிப்புள்ள வெள்ளிப் பொருள்களும் திருடப்பட்டன. பூவாளூர் புதுக்குடி பகுதியைச் சேர்ந்தவர் நாகராஜன், 67 வயது. இவர் ஓய்வு பெற்ற நெய்வேலி என்எல்சி ஊழியர். டிசம்பர் 3ஆம் தேதி வீட்டைப் பூட்டிவிட்டு சென்னைக்குச் சென்றார். டிசம்பர் 8ஆம் தேதி, புதுக்குடியில் வசிக்கும் கண்ணன் அண்ணன் வீட்டுக்குச் சென்றபோது வீட்டின் முன் இரும்பு கேட் உடைக்கப்பட்டிருந்தது. இதையடுத்து நாகராஜன் சென்னையிலிருந்து வீடு திரும்பினார். வீட்டுக்குள் சென்று பார்த்தபோது, பீரோவில் வைத்திருந்த நகைகள், வெள்ளிப் பொருள்கள், ரூ.50 ஆயிரம் ரொக்கம் ஆகியவை திருடுபோனது தெரியவந்தது. இது குறித்து அவர் அளித்த புகாரின்பேரில் லால்குடி போலீசார் புதன்கிழமை வழக்குப் பதிந்து விசாரிக்கின்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 லால்குடி அருகே வீட்டின் பூட்டை உடைத்து நகை, வெள்ளி, பணம் திருட்டு\n\n📰 முழு விவரம்:\nலால்குடி அருகே பூவாளூர் புதுக்குடி பகுதியில் வீட்டின் பூட்டை உடைத்து 2 பவுன் தங்க நகைகள், ரூ.1 லட்சம் மதிப்புள்ள வெள்ளிப் பொருள்கள் மற்றும் ரூ.50 ஆயிரம் ரொக்கம் திருடப்பட்டன.\nவீட்டின் உரிமையாளர் நாகராஜன் (67 வயது), ஓய்வு பெற்ற நெய்வேலி என்எல்சி ஊழியர், டிசம்பர் 3ஆம் தேதி வீட்டைப் பூட்டிவிட்டு சென்னைக்குச் சென்றார்.\nடிசம்பர் 8ஆம் தேதி கண்ணன் வீட்டைப் பார்த்தபோது முன்பக்க இரும்பு கேட் உடைக்கப்பட்டிருந்தது.\nதகவல் அறிந்து சென்னையிலிருந்து திரும்பிய நாகராஜன், பீரோவில் இருந்த நகை, வெள்ளி, பணம் திருடுபோனதைக் கண்டறிந்தார்.\nஅவர் அளித்த புகாரின்பேரில் லால்குடி போலீசார் புதன்கிழமை வழக்குப் பதிந்து விசாரிக்கின்றனர்.\n\nLalgudi house theft gold silver cash | Trichy news\n📍 லால்குடி, திருச்சி மாவட்டம் | 11 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Lalgudi #TrichyNews #திருச்சி",
+   "prompts": "A Tamil Nadu police constable in khaki uniform stands at the broken iron front gate of a single-storey village house in Poovaloor Pudukkudi, Lalgudi, Trichy district, examining the forced lock. The gate's iron bars are bent and the latch is visibly broken open, the main subject placed large and central in the frame. The house is a modest brick-and-plaster home with a tiled roof and a painted cream wall, a green potted plant beside the gate, and a narrow dirt-and-concrete path leading to the front door. Seen from slightly behind and at a distance, a second officer in khaki and an elderly man in a white shirt and dhoti stand near the gate, their faces not visible. The scene is bright late-morning sun with a clear deep-blue sky and a few soft clouds, strong light and shadow giving crisp detail and rich natural colours - the khaki, the cream wall, the green leaves and the rusty iron. The mood is calm and sober, with softer muted tones on the people. Shot with a professional DSLR, 35 mm lens, at eye level, the clean foreground of the path keeping the frame simple. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up detail of an old wooden almirah (beerо) with its door open in a village house interior, showing the disturbed interior: an empty compartment, a few folded cotton sarees pushed aside, and a small open steel box lying empty on a shelf. Light comes in from a window at the side, warm and natural, picking out the polished wood grain and the faded blue lining of the shelf. Dust and a small brass lamp sit on the top of the almirah. No people visible, no text, no labels. The colours are vivid but natural - the deep brown of the wood, the pale blue lining, the warm yellow of the sarees. The mood is quiet and sober. Professional DSLR, 35 mm lens, eye level, the almirah large and centred in the frame with a clean simple foreground. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/10/வீட்டின்-பூட்டை-உடைத்துதங்க-நகைகள்-வெள்ளிப்-பொருள்கள்-திருட்டு",
+   "published": "2026-12-11T03:30:12+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 0 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796943653/trichy360/tdpbmzxhu47o1hesm8bu.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796943657/trichy360/opxhacyal9ttiw3uijql.jpg"
+   ]
+  },
+  {
+   "tamil_headline": "ஸ்ரீரங்கம் நம்பெருமாள் முத்து கிருஷ்ணர் கொண்டையில் அருள்பாலிப்பு",
+   "english_headline": "Vaikunta Ekadasi festival: Nampperumal gives darshan in special decoration at Srirangam",
+   "category": "Temples & Events",
+   "location": "Srirangam, Trichy district",
+   "importance": "Medium",
+   "scope": "local",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "வைகுண்ட ஏகாதசி",
+    "loc": "ஸ்ரீரங்கம்",
+    "hl1": "ஸ்ரீரங்கத்தில் வைகுண்ட விழா தொடக்கம்",
+    "hl2": "நம்பெருமாள் சிறப்பு",
+    "slides": [
+     {
+      "title": "விழா தொடக்கம்",
+      "lines": [
+       "ஸ்ரீரங்கம் ரங்கநாதர் கோயில் வைகுண்ட ஏகாதசி விழா",
+       "நேற்று முன் தினம் இரவு <b>7 மணிக்கு</b> திருநெடுந்தாண்டகம் தொடக்கம்",
+       "பகல் பத்து, ராப் பத்து என <b>21 நாட்கள்</b> விழா"
+      ]
+     },
+     {
+      "title": "சிறப்பு அலங்காரம்",
+      "lines": [
+       "பகல் பத்து முதல் நாள் நிகழ்ச்சி நேற்று நடைபெற்றது",
+       "நம்பெருமாள் முத்து கிருஷ்ணர் கொண்டை அணிந்தார்",
+       "நீல நிற பட்டு உடுத்தி சேவை சாதித்தார்"
+      ]
+     },
+     {
+      "title": "அலங்காரச் சிறப்பு",
+      "lines": [
+       "பங்குனி உத்திர பதக்கம், மகரி சந்திர ஹாரம் அணிவிப்பு",
+       "<b>16</b> வட முத்து சரம், நெல்லிக்காய் மாலை",
+       "தங்க பூண் பவழ மாலை, ரத்தின அபய ஹஸ்தம்"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "ஸ்ரீரங்கம் ரங்கநாதர் கோயிலில் வைகுண்ட ஏகாதசி பெருவிழா தொடங்கியுள்ளது. நேற்று முன் தினம் இரவு 7 மணிக்கு கோயில் மூலஸ்தானத்தில் திருநெடுந்தாண்டகம் தொடங்கியது. பகல் பத்து, ராப் பத்து என மொத்தம் 21 நாட்கள் இந்த விழா நடைபெறும். விழாவின் திருமொழித் திருநாள் பகல் பத்து முதல் நாள் நிகழ்ச்சி நேற்று நடைபெற்றது. அன்று நம்பெருமாள் சிறப்பு அலங்காரத்தில் பக்தர்களுக்கு அருள்பாலித்தார். வழக்கமான நேர் கிரீடத்துக்கு மாறாக, பெரியாழ்வாரின் கிருஷ்ணானுபவ பாசுரங்களுக்காக முத்து கிருஷ்ணர் கொண்டை அணிந்திருந்தார். பங்குனி உத்திர பதக்கம், மகரி சந்திர ஹாரம், 16 வட முத்து சரம், நெல்லிக்காய் மாலை, தங்க பூண் பவழ மாலை ஆகியவை சாற்றப்பட்டன. நீல நிற பட்டு உடுத்தி நம்பெருமாள் சேவை சாதித்தார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🙏 ஸ்ரீரங்கத்தில் வைகுண்ட ஏகாதசி விழா: நம்பெருமாள் முத்து கிருஷ்ணர் கொண்டை அலங்காரத்தில் அருள்பாலிப்பு\n\n📰 முழு விவரம்:\nஸ்ரீரங்கம் ரங்கநாதர் கோயிலில் மார்கழி மாதத்தில் நடைபெறும் திருஅத்யயன உற்சவம் எனப்படும் வைகுண்ட ஏகாதசி பெருவிழா தொடங்கியுள்ளது. நேற்று முன் தினம் இரவு 7 மணிக்கு கோயில் மூலஸ்தானத்தில் திருநெடுந்தாண்டகம் தொடங்கியது. பகல் பத்து, ராப் பத்து என 21 நாட்கள் விழா நடைபெறும்.\nவிழாவின் திருமொழித் திருநாள் (பகல் பத்து) முதல் நாள் நிகழ்ச்சி நேற்று நடைபெற்றது. அன்று நம்பெருமாள் சிறப்பு அலங்காரத்தில் பக்தர்களுக்கு அருள்பாலித்தார்.\n🪔 பெரியாழ்வாரின் கிருஷ்ணானுபவ பாசுரங்களுக்காக முத்து கிருஷ்ணர் கொண்டை அணிந்தார்.\n💎 பங்குனி உத்திர பதக்கம், மகரி சந்திர ஹாரம், சூர்ய சந்திர அம்சமாக அடுக்கு பதக்கங்கள், 16 வட முத்து சரம், நெல்லிக்காய் மாலை, தங்க பூண் பவழ மாலை, ரத்தின அபய ஹஸ்தம் ஆகியவை சாற்றப்பட்டன.\n👘 நீல நிற பட்டு உடுத்தி சேவை சாதித்தார்.\n\nVaikunta Ekadasi festival Srirangam | Trichy news\n📍 ஸ்ரீரங்கம், திருச்சி மாவட்டம் | 11 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Srirangam #வைகுண்டஏகாதசி #TrichyNews",
+   "prompts": "A Ranganathaswamy temple priest in white dhoti stands before the lit inner sanctum of Srirangam temple, with the idol of Nampperumal visible in a golden-lit alcove, dressed in a blue silk garment and layers of gold and pearl necklaces during the Vaikunta Ekadasi festival. The place is the famous Srirangam Ranganathaswamy temple, with carved stone pillars, tall painted walls and a gopuram glimpsed through an arched doorway. Devotees in vibrant silk sarees and dhotis stand far back with folded hands, seen from behind. Lit brass lamps and marigold garlands decorate the entrance. Time is evening during the festive Margazhi month, with warm golden lamplight, deep orange glow and rich saffron and marigold tones against the cool blue-grey stone shadows. Mood is devotional, calm and respectful, with crisp detail. Taken with a professional DSLR, 35 mm lens at eye level, the main idol large and centred, with a clean foreground of brass lamps. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close detail of gold and pearl jewellery, including a pearl necklace, a gold medallion and a gemstone pendant, laid on a deep red silk cloth in the temple sanctum, with a soft blurred glow of brass oil lamps behind. The temple's carved stone wall and marigold garlands frame the shot. Morning or evening light is warm and golden, with rich red, gold and green colours, strong highlights and soft shadows, crisp detail and a sacred, respectful mood. Taken with a professional DSLR, 35 mm lens, shot slightly high, the jewellery large and centred with a clean foreground. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of the Srirangam Ranganathaswamy temple hall during Vaikunta Ekadasi, with a row of stone pillars, brass lamps and hanging lights stretching into the distance, and devotees in colourful sarees and dhotis seen from behind, sitting in quiet rows on the stone floor. The temple's painted ceilings and carved columns glow in warm golden light, with green garlands and red and yellow decorations adding vivid colour. Evening light is soft and warm with rich shadows and high clarity. The mood is devotional and calm. Taken with a professional DSLR, 35 mm lens from a different angle at eye level, the central aisle leading to the sanctum as the main line of the frame. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dailythanthi.com/devotional/vaikunta-ekadashi-festival-lord-namperumal-graces-devotees-in-special-attire",
+   "published": "2026-12-10T20:29:21Z",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 11 attempt(s), 0 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796943665/trichy360/rul1k9dwocgtvsiwhj12.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796943668/trichy360/bkqha8padsllotzhakpz.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796943672/trichy360/nngkrfa0ifvwiaitqpjm.jpg"
    ]
   }
  ]
