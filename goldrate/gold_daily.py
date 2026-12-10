@@ -298,6 +298,9 @@ def publish_reel(token, url, cap, collab=None):
     return mid, ig("GET", mid, token, fields="permalink").get("permalink", "")
 
 
+GOLD_TAGS = "#தங்கம்விலை #GoldRate #SilverRate #தங்கம்வெள்ளிவிலை #ChennaiGoldRate"      # owner 10 Dec: no page name
+
+
 def page_cfg(pg, token=None):
     """the page's slide / reel settings (PAGES + its logo). owner 19 Nov: the "Follow @..." line shows the page's REAL Instagram
     username when its token can read it - PAGES holds placeholder handles for the new pages. Never raises."""
@@ -451,8 +454,7 @@ def caption(p, day, r):
     if r.get("silver"):
         lines.append(f"⚪ வெள்ளி (1 கிராம்): ₹{render.inr(r['silver'])} ({change_text(r['silver'] - r['silver_prev'], '')})")
     lines += ["", "சென்னை சந்தை விலை (தமிழ்நாடு). ஜிஎஸ்டி, செய்கூலி, சேதாரம் தனி; கடைகளுக்கு ஏற்ப விலை சற்று மாறலாம்.", "",
-              f"தினமும் காலை தங்கம், வெள்ளி விலை அறிய Follow செய்யுங்கள் 🙏 @{p['handle']}", "",
-              f"#தங்கம்விலை #GoldRate #SilverRate #{p['town']} {p['tag']}"]      # owner 19 Nov: at most 5 hashtags
+              GOLD_TAGS]      # owner 10 Dec: one post for all pages (collab) - no page name, handle or page tag
     return "\n".join(lines)
 
 
@@ -496,8 +498,7 @@ def pm_caption(p, day, r):
     if r.get("silver"):
         lines.append(f"⚪ வெள்ளி (1 கிராம்): ₹{render.inr(r['silver'])} (காலை விலையைவிட {change_text(r['silver'] - r['silver_prev'], '')})")
     lines += ["", "சென்னை சந்தை விலை (தமிழ்நாடு) - மதியம் 3:30 மணி நிலவரம். ஜிஎஸ்டி, செய்கூலி, சேதாரம் தனி.", "",
-              f"தினமும் தங்கம், வெள்ளி விலை அறிய Follow செய்யுங்கள் 🙏 @{p['handle']}", "",
-              f"#தங்கம்விலை #GoldRate #SilverRate #{p['town']} {p['tag']}"]      # owner 19 Nov: at most 5 hashtags
+              GOLD_TAGS]      # owner 10 Dec: one post for all pages (collab) - no page name, handle or page tag
     return "\n".join(lines)
 
 

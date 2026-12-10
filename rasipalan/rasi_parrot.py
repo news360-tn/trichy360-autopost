@@ -243,7 +243,7 @@ def caption_text(p, P, best, rasis, segs):
     return (f"🦜 கிளி ஜோசியம் | {P['date_ta']}, {P['weekday_full']}\n"
             + (f"✨ இன்று அதிர்ஷ்டம்: {luck}\n" if luck else "") +
             f"\n⏱ உங்கள் ராசி எந்த நேரத்தில்:\n{rows}\n\n📿 {pan}\n\n"
-            f"தினமும் காலை கிளி ஜோசியம் பார்க்க @{p['handle']} Follow செய்யுங்கள்.\n\n#ராசிபலன் #RasiPalan #கிளிஜோசியம் #{p['name1']}360")
+            "#ராசிபலன் #RasiPalan #கிளிஜோசியம் #இன்றையராசிபலன் #DailyHoroscope")      # owner 10 Dec: no page name / handle (one collab post)
 
 
 PINNED_COMMENT = "உங்கள் ராசி என்ன? கமெண்டில் சொல்லுங்க 👇 கிளி உங்களுக்கு என்ன சொன்னது?"
