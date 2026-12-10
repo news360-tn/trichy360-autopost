@@ -7,7 +7,7 @@ field. Screens:
   2-13. the 12 rasis, one each: the rasi medallion (its symbol on a gold coin with the clock dial; the ring sweeps a full turn), the
         name, today's stars, the four lines (தொழில் / பணம் / குடும்பம் / உடல்நலம்), lucky number + colour, the remedy; the rasi of
         today's சந்திராஷ்டமம் carries a gentle "கவனம்" badge; the base band shows all 12 symbols with today's one lit
-  14. the follow card
+  (owner 9 Dec: no follow card at the end - the last rasi stays a little longer)
 reel_page(p, ctx) -> html   p = the page (town, name1, handle, logo - goldrate gold_daily.page_cfg); ctx = {"p": panchangam,
                             "rasis": rasi_writer.write(...)}. window.DUR, window.seek(t), window.COVER_T as in the gold reel."""
 import json
@@ -106,8 +106,9 @@ def anim(s0, steps, first=False):
 
 
 def top(p, date, a):
-    return (f'<div class="top"><div class="deco">{G.dial()}</div><img src="file://{Path(p["logo"]).resolve()}"{a("logo")}>'
-            f'<div class="brand"{a("brand")}><b>{G.brand_html(p)}</b><small>இன்றைய ராசிபலன்</small></div>'
+    """owner 9 Dec: the one 360° badge - no page logo or name (one collab reel for the group's 4 pages)"""
+    return (f'<div class="top"><div class="deco">{G.dial()}</div><div{a("logo")}>{G.logo360(98, p)}</div>'
+            f'<div class="brand"{a("brand")}><b>இன்றைய ராசிபலன்</b><small>DAILY RASI PALAN</small></div>'
             f'<div class="date"{a("date")}>{E(date)}</div></div>')
 
 
@@ -182,8 +183,7 @@ def timeline():
     win = [(0.0, OPEN)] + [(round(OPEN + k * SCENE, 2), round(OPEN + (k + 1) * SCENE, 2)) for k in range(12)]
     if grid_on():      # the panchangam screen after the 12 rasis
         win.append((win[-1][1], round(win[-1][1] + OPEN, 2)))
-    e0 = win[-1][1]
-    win.append((e0, round(e0 + END, 2)))
+    win[-1] = (win[-1][0], round(win[-1][1] + END, 2))      # owner 9 Dec: no follow end card - the last screen is read longer
     return win, win[-1][1]
 
 
@@ -197,12 +197,6 @@ def reel_page(p, ctx):
     scenes += [rasi_scene(p, P, i, r, anim(win[i + 1][0], R_STEPS)) for i, r in enumerate(rasis)]
     if grid:
         scenes.append(panch_scene(p, P, anim(win[13][0], P_STEPS), "நண்பர்களுக்கு Share செய்யுங்கள்"))
-    a = anim(win[-1][0], G.END_STEPS)
-    scenes.append(f'<div class="scene end"><div class="deco">{G.dial()}</div>'
-                  f'<svg class="lring" viewBox="0 0 {int(G.LOGO_R * 2 + 24)} {int(G.LOGO_R * 2 + 24)}"><circle cx="{G.LOGO_R + 12}" '
-                  f'cy="{G.LOGO_R + 12}" r="{G.LOGO_R}"/></svg><img src="file://{Path(p["logo"]).resolve()}"{a("elogo")}>'
-                  f'<div class="nm"{a("ename")}>{G.brand_html(p)}</div><div class="sub"{a("esub")}>தினமும் ராசிபலன் • பஞ்சாங்கம்</div>'
-                  f'<div class="fw"><span{a("efollow")}>Follow @{p["handle"]}</span></div></div>')
     fit = ("function fitAll(){document.querySelectorAll('.fit').forEach(e=>{let s=parseFloat(getComputedStyle(e).fontSize);"
            "while(e.scrollWidth>e.clientWidth+1&&s>16){s-=1;e.style.fontSize=s+'px'}})}"
            "const _seek0=window.seek;let _fitted=0;window.seek=t=>{if(!_fitted&&document.fonts.status==='loaded'){fitAll();_fitted=1}_seek0(t)};")
@@ -210,4 +204,4 @@ def reel_page(p, ctx):
           f'ARC_C={G.ARC_C},LRC={round(2 * 3.14159265 * G.LOGO_R, 1)};' + G.REEL_JS.replace(".emb .ring circle", ".emb .ring circle,.med .ring circle") + fit)      # long lines shrink to fit their box
     return G.themed(f'<!doctype html><html><head><meta charset="utf-8"><style>{G.css()}{font_zod()}{G.REEL_CSS}{CSS}</style></head>'
                     f'<body class="reel rp">{"".join(scenes)}<div class="hand"></div><div class="pivot"></div><script>{js}</script></body></html>',
-                    p, rasi=True)      # owner 27 Nov: the page's own colours (gold360_render.THEMES)
+                    p, rasi=True, group=True)      # owner 9 Dec: the group's two colours (gold360_render.GROUP_THEMES)

@@ -4,9 +4,9 @@ rasi_daily.py makes this reel first; when it cannot be made the usual rasipalan 
 A green parrot sits on its cage; 12 rasi cards stand on a red mat. For each rasi the parrot hops to the card, picks it with its beak,
 the card flies up and opens into the big fortune card (stars, the four lines, lucky number + colour, remedy) while the parrot reads
 the rasi's work and money line in the Valluvar voice - its beak moves with the voice. Opens with today's lucky rasis (the hook, from
-the first frame = the cover) and ends with the follow card. Our own music bed stays low under the voice.
+the first frame = the cover) and ends with the last rasi (owner 9 Dec: no follow card, no spoken follow line). Our own music bed stays low under the voice.
 
-make(p, ctx, outdir, log) -> mp4 path     p: town, name1, handle, logo     ctx: {"p": panchangam, "rasis": the 12 written rasis}
+make(p, ctx, outdir, log) -> mp4 path     p: town, name1 (picks the group colours), handle (caption only)     ctx: {"p": panchangam, "rasis": the 12 written rasis}
 Same frame-by-frame recording as rasi_reel.py (window.DUR, window.seek(t)), so it can replace that reel later without other changes."""
 import json
 import re
@@ -34,7 +34,8 @@ MUSIC_VOL = 0.18
 MAROON, MAROON2, GOLD = G.MAROON, G.MAROON2, G.GOLD
 
 # geometry (px)
-CARD_TOP, CARD_H = 250, 830                   # the big fortune card
+CARD_TOP, CARD_H = 370, 710                   # the big fortune card (owner 9 Dec: starts below the band, which moved down)
+SAFE_TOP = 250                                # owner 9 Dec: Instagram's top bar covers the top of the video - no words above y 250
 # owner 28 Nov ("parrot josiyam design also verify"): one video for Instagram, Facebook and YouTube Shorts. The row of 12 cards the
 # parrot picks from sat at y 1650-1800, under the caption on all three, and the page name sat under the top bar. The whole scene is
 # drawn a little smaller (FIT) and lower (FIT_Y px): the page name starts at y 80 and the card row ends at y 1634. Every position
@@ -76,9 +77,10 @@ CSS = f"""
 .pr{{position:absolute;inset:0;overflow:hidden;background:none!important;transform:translateY({FIT_Y}px) scale({FIT});transform-origin:50% 0}}
 .pr>.metal{{display:none}}
 .prbg{{position:absolute;inset:0;overflow:hidden}}      /* the same background, band and table at full size behind the smaller scene */
-.band{{position:absolute;left:0;right:0;top:0;height:220px;display:flex;align-items:center;gap:26px;padding:0 44px;
- background:linear-gradient(180deg,{MAROON2},{MAROON});box-shadow:0 10px 26px rgba(58,7,11,.35)}}
-.band img{{width:150px;height:150px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px {GOLD}}}
+.band{{position:absolute;left:0;right:0;top:0;overflow:hidden;background:linear-gradient(180deg,{MAROON},{MAROON2});
+ box-shadow:0 10px 26px rgba(58,7,11,.35)}}
+.band .deco{{position:absolute;right:-80px;top:-150px;width:460px;color:{GOLD};opacity:.14}}
+.band .in{{position:absolute;left:0;right:0;top:{SAFE_TOP + 2}px;height:104px;display:flex;align-items:center;gap:24px;padding:0 44px}}
 .band .bn{{flex:1;min-width:0;color:#fff;font-size:60px;font-weight:900;line-height:1.15;white-space:nowrap}}
 .band .bn i{{font-style:normal;color:{GOLD};font-family:'Catamaran'}}
 .band .bn small{{display:block;font-size:34px;font-weight:800;color:#F6E3A6}}
@@ -86,21 +88,21 @@ CSS = f"""
 .fc{{position:absolute;left:46px;width:988px;top:{CARD_TOP}px;height:{CARD_H}px;border-radius:44px;overflow:hidden;
  background:linear-gradient(165deg,#FFFBEA 0%,#FCEBB8 100%);box-shadow:0 22px 44px rgba(58,7,11,.35),inset 0 0 0 6px {GOLD},inset 0 0 0 14px #FFF6D8;
  opacity:0;backface-visibility:hidden}}
-.fcin{{position:absolute;left:40px;top:34px;width:1135px;transform:scale(.8);transform-origin:0 0}}
-.fc .rhead{{margin-top:0}} .fc .rlines{{margin-top:26px}} .fc .rl{{min-height:122px}} .fc .luck{{margin-top:26px}} .fc .rem{{margin-top:24px}}
+.fcin{{position:absolute;left:50px;top:24px;width:1260px;transform:scale(.7);transform-origin:0 0}}
+.fc .rhead{{margin-top:0}} .fc .rlines{{margin-top:18px}} .fc .rl{{min-height:100px}} .fc .luck{{margin-top:20px}} .fc .rem{{margin-top:16px}}
 .fc .kick{{font-size:38px;font-weight:800;color:{MAROON};opacity:.8;margin-bottom:6px}}
-.hk{{text-align:center;padding-top:92px}}
-.fc .ptitle{{font-size:66px}} .fc .ptable{{padding:4px 34px}} .fc .prow{{min-height:116px}} .fc .prow .v{{font-size:42px}}
+.hk{{text-align:center;padding-top:44px}}
+.fc .ptitle{{font-size:66px}} .fc .ptable{{padding:4px 34px}} .fc .prow{{min-height:104px}} .fc .prow .v{{font-size:42px}}
 .hk .t1{{font-size:98px;font-weight:900;color:{MAROON};line-height:1.2;white-space:nowrap}}
 .hk .t2{{margin-top:6px;font-size:42px;font-weight:800;color:{MAROON};opacity:.85}}
-.hk .t3{{display:inline-block;margin-top:34px;background:{MAROON};color:{GOLD};border-radius:40px;padding:10px 40px;font-size:46px;font-weight:900}}
-.hk .best{{display:flex;justify-content:center;gap:26px;margin-top:34px}}
+.hk .t3{{display:inline-block;margin-top:26px;background:{MAROON};color:{GOLD};border-radius:40px;padding:10px 40px;font-size:46px;font-weight:900}}
+.hk .best{{display:flex;justify-content:center;gap:26px;margin-top:28px}}
 .hk .best>div{{width:290px;background:linear-gradient(160deg,{MAROON2},{MAROON});border-radius:30px;padding:16px 8px 20px;color:#fff;
  box-shadow:0 14px 28px rgba(58,7,11,.3),inset 0 0 0 4px {GOLD}}}
 .hk .best .g{{font-family:'Zod';font-size:86px;line-height:1.1;color:{GOLD}}}
 .hk .best .n{{font-size:50px;font-weight:900;line-height:1.3;white-space:nowrap}}
 .hk .best .s{{font-size:34px;color:{GOLD};letter-spacing:2px}}
-.hk .w{{margin-top:34px;font-size:40px;font-weight:800;color:#C62828}}
+.hk .w{{margin-top:26px;font-size:40px;font-weight:800;color:#C62828}}
 .en{{text-align:center;padding-top:90px}}
 .en img{{width:300px;height:300px;border-radius:50%;background:#fff;box-shadow:0 0 0 10px {GOLD},0 20px 40px rgba(58,7,11,.35)}}
 .en .n{{margin-top:40px;font-size:96px;font-weight:900;color:{MAROON}}} .en .n i{{font-style:normal;color:{GOLD};font-family:'Catamaran'}}
@@ -108,8 +110,8 @@ CSS = f"""
 .en .f{{display:inline-block;margin-top:46px;background:{MAROON};color:{GOLD};border-radius:50px;padding:16px 50px;font-size:52px;font-weight:900;
  font-family:'Catamaran'}}
 .table{{position:absolute;left:0;right:0;top:1560px;bottom:0;background:linear-gradient(180deg,#9C6435 0%,#6E4220 100%)}}
-.mat{{position:absolute;left:292px;right:18px;top:1606px;height:270px;border-radius:18px;background:#B71C1C;
- box-shadow:inset 0 0 0 8px {GOLD},inset 0 0 0 14px #B71C1C,inset 0 0 0 17px {GOLD},0 10px 20px rgba(0,0,0,.35)}}
+.mat{{position:absolute;left:292px;right:18px;top:1606px;height:270px;border-radius:18px;background:{MAROON2};
+ box-shadow:inset 0 0 0 8px {GOLD},inset 0 0 0 14px {MAROON2},inset 0 0 0 17px {GOLD},0 10px 20px rgba(0,0,0,.35)}}
 .sc{{position:absolute;top:{SMALL_Y}px;width:{SMALL_W}px;height:{SMALL_H}px;border-radius:8px;background:linear-gradient(180deg,#FFF8E1,#F3D98B);
  box-shadow:0 6px 10px rgba(0,0,0,.35),inset 0 0 0 3px {MAROON};text-align:center;transform-origin:50% 50%}}
 .sc b{{display:block;margin-top:10px;font-family:'Zod';font-size:34px;line-height:1;color:{MAROON}}}
@@ -144,7 +146,8 @@ def say(text, work, n, log=print):
 
 
 def lines(p, P, rasis):
-    """what the parrot says: the hook (today's lucky rasis), each rasi's work + money line, the follow line"""
+    """what the parrot says: the hook (today's lucky rasis), each rasi's work + money line. owner 9 Dec: no follow line at the end
+    (end is "" - kept in the return for the callers)"""
     stars = [int(r.get("stars") or 3) for r in rasis]
     best = sorted(range(12), key=lambda i: -stars[i])[:3] if len(set(stars)) > 1 else []
     hook = ("கிளி ஜோசியம்! இன்று " + ", ".join(rasis[i]["rasi"] for i in best) + " ராசிக்கு அதிர்ஷ்ட நாள்."
@@ -155,7 +158,7 @@ def lines(p, P, rasis):
         if r.get("rasi") == P.get("chandrashtamam"):
             t += " இன்று சந்திராஷ்டமம், கவனம் தேவை."
         say_r.append(t)
-    end = f'தினமும் கிளி ஜோசியம் கேட்க, {p["name1"]} த்ரீ சிக்ஸ்டி பக்கத்தை ஃபாலோ பண்ணுங்க.'
+    end = ""
     parts = []      # owner 28 Nov: the parrot also reads today's good time and rahu kalam (the old reel's panchangam screen)
     if P.get("nalla_morning"):
         parts.append(f'நல்ல நேரம் காலை {spoken_span(P["nalla_morning"])}')
@@ -247,7 +250,8 @@ PINNED_COMMENT = "உங்கள் ராசி என்ன? கமெண்�
 
 
 def timeline(voices):
-    """voices: [hook, panchangam, 12 rasis, end] sample arrays -> scenes [{kind, i, t0, t1, v0}] and the whole length"""
+    """voices: [hook, panchangam, 12 rasis(, end)] sample arrays -> scenes [{kind, i, t0, t1, v0}] and the whole length.
+    owner 9 Dec: no end (follow) part - the last rasi's card then stays 0.8 s longer"""
     segs, t = [], 0.0
     d = len(voices[0]) / SR
     segs.append({"kind": "hook", "i": -1, "t0": 0.0, "v0": 0.3, "t1": round(max(3.2, 0.3 + d + 0.5), 2)})
@@ -260,8 +264,11 @@ def timeline(voices):
         t1 = round(t + max(3.8, VOICE_AT + d + 0.3), 2)
         segs.append({"kind": "rasi", "i": i, "t0": round(t, 2), "v0": round(t + VOICE_AT, 2), "t1": t1})
         t = t1
-    d = len(voices[14]) / SR
-    segs.append({"kind": "end", "i": -1, "t0": round(t, 2), "v0": round(t + 0.4, 2), "t1": round(t + 0.4 + d + 0.9, 2)})
+    if len(voices) > 14 and len(voices[14]):
+        d = len(voices[14]) / SR
+        segs.append({"kind": "end", "i": -1, "t0": round(t, 2), "v0": round(t + 0.4, 2), "t1": round(t + 0.4 + d + 0.9, 2)})
+    else:
+        segs[-1]["t1"] = round(segs[-1]["t1"] + 0.8, 2)
     return segs, segs[-1]["t1"]
 
 
@@ -314,7 +321,6 @@ def fortune(p, P, i, r):
 
 def page(p, ctx, segs, dur, env, best):
     P, rasis = ctx["p"], ctx["rasis"]
-    logo = f"file://{Path(p['logo']).resolve()}"
     day = f'{P["weekday_full"]} • {P["tamil_month"]} {P["tamil_day"]}'
     stars = [int(r.get("stars") or 3) for r in rasis]
     cells = "".join(f'<div><div class="g">{GLYPH[i]}&#xFE0E;</div><div class="n">{E(rasis[i]["rasi"])}</div>'
@@ -322,16 +328,16 @@ def page(p, ctx, segs, dur, env, best):
     warn = f'<div class="w">சந்திராஷ்டமம்: {E(P.get("chandrashtamam") or "")} • கவனம்</div>' if P.get("chandrashtamam") else ""
     hook = (f'<div class="fc"><div class="hk"><div class="t1">கிளி ஜோசியம்</div><div class="t2">{E(P["date_ta"])} • {E(P["weekday_full"])}</div>'
             f'<div class="t3">இன்று அதிர்ஷ்டம்</div><div class="best">{cells}</div>{warn}</div></div>')
-    end = (f'<div class="fc"><div class="en"><img src="{logo}"><div class="n">{G.brand_html(p)}</div>'
-           f'<div class="s">தினமும் காலை கிளி ஜோசியம்</div><div class="f">Follow @{E(p["handle"])}</div></div></div>')
     prow = "".join(f'<div class="prow {c}"><div class="k">{k}</div><div class="v"><div class="fit">{E(str(v))}</div>'
                    f'{f"<small>{E(str(s))}</small>" if s else ""}</div></div>' for k, v, s, c in panch_rows(P))
     panch = (f'<div class="fc"><div class="fcin"><div class="kick">{E(day)}</div><div class="ptitle fit">இன்றைய பஞ்சாங்கம்</div>'
              f'<div class="ptable">{prow}</div></div></div>')
-    cards = hook + panch + "".join(fortune(p, P, i, r) for i, r in enumerate(rasis)) + end
+    cards = hook + panch + "".join(fortune(p, P, i, r) for i, r in enumerate(rasis))      # owner 9 Dec: no follow end card
     small = "".join(f'<div class="sc" style="left:{card_x(i)}px"><b>{GLYPH[i]}&#xFE0E;</b><i></i></div>' for i in range(12))
-    band = (f'<div class="band"><img src="{logo}"><div class="bn">{G.brand_html(p)}<small>கிளி ஜோசியம் • இன்றைய ராசிபலன்</small></div>'
-            f'</div>')
+    # owner 9 Dec: the band at full size behind the scene - the one 360° badge (no page logo / name: one collab reel for 4 pages),
+    # its words below Instagram's top bar (SAFE_TOP); it ends just above the fortune card
+    band = (f'<div class="band" style="height:{FIT_Y + (CARD_TOP - 14) * FIT:.0f}px"><div class="deco">{G.dial()}</div><div class="in">'
+            f'{G.logo360(118, p)}<div class="bn">இன்றைய ராசிபலன்<small>கிளி ஜோசியம் • {E(P["date_ta"])}</small></div></div></div>')
     js = ("const SEG=" + json.dumps(segs) + ",ENV=" + json.dumps(env) + f",FPS={FPS},HOME={list(HOME)},BIG={list(BIG_C)},"
           f"CX={json.dumps([card_x(i) for i in range(12)])},SY={SMALL_Y},SW={SMALL_W},SH={SMALL_H},PY={PARROT_Y_AT_CARD},"
           f"BIGP=1.3,HOP={HOP_S},PECK={PECK_S},BACK={BACK_S},VAT={VOICE_AT};window.DUR={dur};window.COVER_T=0.5;" + """
@@ -369,11 +375,11 @@ window.seek=function(t){
 window.seek(0);""")
     html = (f'<!doctype html><html><head><meta charset="utf-8"><style>{G.css()}{R.font_zod()}{R.CSS}{CSS}</style></head>'
             f'<body class="reel rp" style="height:{H}px"><div class="scene gold prbg"><div class="metal"></div>'
-            f'<div class="band" style="height:{FIT_Y + 220 * FIT:.0f}px"></div><div class="table" style="top:{FIT_Y + 1560 * FIT:.0f}px"></div></div>'
-            f'<div class="scene gold pr"><div class="metal"></div>{band}{cards}'
+            f'{band}<div class="table" style="top:{FIT_Y + 1560 * FIT:.0f}px"></div></div>'
+            f'<div class="scene gold pr"><div class="metal"></div>{cards}'
             f'<div class="table"></div><div class="mat"></div>{CAGE}{small}<div id="parrot">{PARROT}</div></div>'
             f'<script>{js}</script></body></html>')
-    return G.themed(html, p, rasi=True)
+    return G.themed(html, p, rasi=True, group=True)      # owner 9 Dec: the group's two colours
 
 
 def make(p, ctx, outdir, log=print, stills=(0.5,)):
@@ -386,7 +392,7 @@ def make(p, ctx, outdir, log=print, stills=(0.5,)):
     if len(rasis) != 12:
         raise ValueError("parrot reel: 12 rasis needed")
     best, hook, panch, say_r, end = lines(p, P, rasis)
-    texts = [hook, panch] + say_r + [end]
+    texts = [hook, panch] + say_r + ([end] if end else [])
     (outdir / "script.txt").write_text("\n".join(texts), encoding="utf-8")
     voices = [say(t, work, n, log) for n, t in enumerate(texts)]
     segs, dur = timeline(voices)

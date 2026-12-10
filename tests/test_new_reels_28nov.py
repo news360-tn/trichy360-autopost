@@ -62,7 +62,9 @@ class ParrotInsideTheSharedArea(unittest.TestCase):      # owner 28 Nov: "parrot
         small_w, small_h, small_y = const("SMALL_W, SMALL_H, SMALL_Y, SMALL_X0, SMALL_GAP")[:3]
         y = lambda v: fit_y + v * fit      # noqa: E731  (a scene position -> where it is in the video)
         self.assertLessEqual(y(small_y + small_h), 1640)      # the 12 cards the parrot picks from (they were at 1650-1800, under the caption)
-        self.assertGreaterEqual(y(35), 75)      # the page logo starts below the top bar
+        safe = const("SAFE_TOP")[0]
+        self.assertGreaterEqual(safe, 250)      # owner 9 Dec: no words under Instagram's top bar
+        self.assertGreaterEqual(y(card_top), safe + 110)      # the fortune card starts below the band's words
         self.assertLessEqual(y(card_top + card_h), 1005)      # the fortune card ends above the buttons on the right
         self.assertGreaterEqual(fit, 0.85)      # the words stay readable
         for k in ("transform:translateY({FIT_Y}px) scale({FIT})", 'class="scene gold prbg"', ".pr>.metal{{display:none}}"):

@@ -25,12 +25,14 @@ class RasiReel(unittest.TestCase):
         RR, pan, html = self.page()
         grid = RR.grid_on()      # owner 27 Nov: the 12-rasi grid opens the reel, the panchangam follows the rasis
         self.assertEqual(html.count('class="scene gold"'), 14 if grid else 13)      # (grid +) panchangam + 12 rasis
-        self.assertEqual(html.count('class="scene end"'), 1)
+        self.assertEqual(html.count('class="scene end"'), 0)      # owner 9 Dec: no follow end card
         for r in RASI:
             self.assertIn(r, html)
         self.assertIn("இன்றைய பஞ்சாங்கம்", html)
         self.assertIn("சந்திராஷ்டமம் • கவனம்", html)      # the badge on today's சந்திராஷ்டமம் rasi
-        self.assertIn("Follow @salem360.official", html)
+        self.assertNotIn("Follow", html)
+        self.assertIn("logo_360_round.png", html)      # owner 10 Dec: only the 360 logo
+        self.assertNotIn("logo_salem.png", html)
         self.assertIn("fitAll", html)      # long lines shrink to fit
         self.assertNotIn("voice", html.lower())
         _, dur = RR.timeline()

@@ -187,6 +187,55 @@ CAROUSEL = os.environ.get("GOLD_CAROUSEL", "0") in ("1", "true", "yes")      # o
 REEL_UNTIL = os.environ.get("GOLD_REEL_UNTIL", "15:15")      # a late catch-up never shows the morning rate after the 3:30 PM change
 
 
+# owner 10 Dec ("gold news also same"): ONE gold reel per group on Instagram, like the rasipalan. The owner page (Namakkal 360 /
+# Coimbatore 360) posts it with its 3 collaborators (poster/collab.py GROUPS); a collaborator page accepts that invite instead of
+# posting, and posts its own as before when no invite comes within GOLD_COLLAB_WAIT_MIN minutes. GOLD_COLLAB=0: every page on its own.
+GOLD_COLLAB = os.environ.get("GOLD_COLLAB", "1") == "1"
+GOLD_COLLAB_WAIT_MIN = int(os.environ.get("GOLD_COLLAB_WAIT_MIN", "45") or 45)
+ACCEPT_HERE = {"namakkal": ["rasipuram"]}      # pages whose login this job has (Rasipuram 360 posts no gold of its own)
+_INVITED = [False]      # the last publish_reel sent the collaborators (and Instagram took them)
+
+
+def _collab():
+    sys.path.insert(0, str(ROOT / "poster"))
+    import collab
+    return collab
+
+
+def _ig_token(pg):
+    return bridge_get("token", page=pg)["token"]
+
+
+def gold_mark(day, pm=False):
+    """the words the day's gold reel caption has (the collaborator finds the owner's invite by them)"""
+    return f"மாலை விலை மாற்றம் | {date_ta(day)}" if pm else f"தங்கம், வெள்ளி விலை | {date_ta(day)}"
+
+
+def collab_users(pg):
+    """an owner page invites its group's 3 pages; every other page none"""
+    return _collab().collaborators(pg) if GOLD_COLLAB else []
+
+
+def join_gold(pg, day, pm=False, **kw):
+    """a collaborator page: accept the owner's gold reel -> (media id, permalink); None -> post its own as before"""
+    if DRY or not GOLD_COLLAB:
+        return None
+    c = _collab()
+    if pg not in c.OWNER:
+        return None
+    return c.join(pg, gold_mark(day, pm), GOLD_COLLAB_WAIT_MIN * 60, ig_token=_ig_token, log=log, **kw)
+
+
+def accept_here(pg, mid):
+    """best effort: the invited pages whose login this job has accept at once (never raises)"""
+    for c in ACCEPT_HERE.get(pg, []) if GOLD_COLLAB else []:
+        try:
+            _collab().accept(c, mid, ig_token=_ig_token)
+            log(f"{c} accepted the gold reel collaboration")
+        except Exception as e:
+            log(f"gold reel collaboration not accepted automatically for {c} (accept it in the app):", str(e)[:250])
+
+
 def reel_path(page):
     return STATE_DIR / f"reel_{page}.json"
 
@@ -229,11 +278,21 @@ def _upload_video_cloudinary(path):
     return r.json()["secure_url"]
 
 
-def publish_reel(token, url, cap):
+def publish_reel(token, url, cap, collab=None):
+    """collab: usernames invited as collaborators (owner 10 Dec); refused -> the reel goes out without them (and says so)"""
     uid = ig("GET", "me", token, fields="user_id")["user_id"]
     import gold_reel      # the cover: the gold screen fully built (not the first frame)
-    cid = ig("POST", f"{uid}/media", token, media_type="REELS", video_url=url, caption=cap, share_to_feed="true",
-             thumb_offset=str(gold_reel.COVER_MS))["id"]
+    prm = dict(media_type="REELS", video_url=url, caption=cap, share_to_feed="true", thumb_offset=str(gold_reel.COVER_MS))
+    _INVITED[0] = False
+    if collab:
+        try:
+            cid = ig("POST", f"{uid}/media", token, collaborators=json.dumps(list(collab)), **prm)["id"]
+            _INVITED[0] = True
+        except RuntimeError as e:
+            log("collaborators refused, posting without them:", str(e)[:200])
+            cid = ig("POST", f"{uid}/media", token, **prm)["id"]
+    else:
+        cid = ig("POST", f"{uid}/media", token, **prm)["id"]
     wait_ready(cid, token, 15)
     mid = ig("POST", f"{uid}/media_publish", token, creation_id=cid)["id"]
     return mid, ig("GET", mid, token, fields="permalink").get("permalink", "")
@@ -271,13 +330,20 @@ def post_reel(pg, p, r, jpgs, cap, out, token, day, pm=False):
         if not pm and reel_done(pg, day, token):
             log(f"{pg}: reel already posted today")
             return None
-        url = upload_video(mp4)
-        mid, link = publish_reel(token, url, reel_caption(cap))
-        log(f"{pg}: {'AFTERNOON ' if pm else ''}REEL POSTED {link}")
+        joined = join_gold(pg, day, pm)      # owner 10 Dec: a collaborator page accepts the group's reel instead of its own
+        url = upload_video(mp4) if (not joined or DAILY_FB) else ""
+        if joined:
+            mid, link = joined
+            log(f"{pg}: {'AFTERNOON ' if pm else ''}REEL - the group's reel accepted as collaborator {link}")
+        else:
+            mid, link = publish_reel(token, url, reel_caption(cap), collab_users(pg))
+            log(f"{pg}: {'AFTERNOON ' if pm else ''}REEL POSTED {link}" + (" (group pages invited as collaborators)" if _INVITED[0] else ""))
+            if _INVITED[0]:
+                accept_here(pg, mid)
         if not pm:
             reel_path(pg).write_text(json.dumps({"date": day.isoformat(), "media_id": mid, "permalink": link,
                                                  "posted_at": datetime.now(IST).isoformat()}, ensure_ascii=False), encoding="utf-8")
-        if not CAROUSEL:      # reels only: the reel goes to the page's Facebook page too (when it is set up)
+        if not CAROUSEL and url:      # reels only: the reel goes to the page's Facebook page too (when it is set up)
             try:
                 fb_share(pg, f"goldrate-{'pm-' if pm else ''}reel-{day.isoformat()}", "reel", [url], cap, p.get("tag", ""),
                                always=True, story=False)

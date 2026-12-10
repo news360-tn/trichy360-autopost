@@ -67,9 +67,10 @@ def test_reel_posted_saves_state(tmp_path, monkeypatch):
     monkeypatch.setattr(G, "reel_done", lambda *a, **k: "")
     monkeypatch.setattr(G, "upload_video", lambda p: "https://v")
     got = {}
-    monkeypatch.setattr(G, "publish_reel", lambda tok, url, cap: got.update(url=url, cap=cap) or ("m1", "link1"))
+    monkeypatch.setattr(G, "publish_reel", lambda tok, url, cap, collab=None: got.update(url=url, cap=cap, collab=collab) or ("m1", "link1"))
     G.post_reel("namakkal", {}, {}, [], "cap", tmp_path, "tok", DAY)
-    assert got == {"url": "https://v", "cap": "🎬 cap"}
+    assert got == {"url": "https://v", "cap": "🎬 cap",      # owner 10 Dec: the group owner invites its 3 pages
+                   "collab": ["rasipuram360.official", "salem360.official", "karur360.official"]}
     assert json.loads(G.reel_path("namakkal").read_text())["permalink"] == "link1"
 
 
@@ -107,8 +108,9 @@ def page(pg="salem"):
 
 def test_reel_is_our_brand_not_theirs():
     html = D.reel_page(page(), rates())
-    assert "சேலம்<i>360</i>" in html and "logo_salem.png" in html and "Follow @salem360.official" in html
-    assert D.THEMES["சேலம்"][0] in html and "#FFD233" in html      # the page's own colour (owner 27 Nov: one theme per page) + the 360 gold
+    # owner 9-10 Dec: one collab reel per group - only the 360 logo (no page logo / name / handle), the group's red + gold theme
+    assert "logo_360_round.png" in html and "logo_salem.png" not in html and "சேலம்" not in html and "Follow" not in html
+    assert D.GROUP_THEMES["சேலம்"][0] in html and "#FFD233" in html
     for theirs in ("Minnal", "minnal", "மின்னல்", "bolt", "#06142E"):
         assert theirs not in html
 
@@ -117,9 +119,9 @@ def test_clock_360_degree_style():
     """owner 19 Nov: "use the clock 360 degree style, because all my pages use 360" """
     html = D.reel_page(page(), rates())
     assert html.count('<span class="e3">360°</span>') == 2      # a 360° clock dial on the gold coin and on the silver coin
-    assert html.count('class="ring"') == 2 and 'class="lring"' in html      # rings that sweep a full turn / close round the logo
+    assert html.count('class="ring"') == 2 and 'class="lring"' not in html      # rings that sweep a full turn (owner 9 Dec: no follow card)
     assert "conic-gradient(from 0deg" in html and 'class="hand"' in html      # the clockwise clock-hand wipe between screens
-    assert html.count('<svg class="dial"') >= 7      # the clock bezels (60 ticks) in the bands and behind the logo
+    assert html.count('<svg class="dial"') >= 6      # the clock bezels (60 ticks) in the bands and on the coins
     assert "M12 0C5.37" not in html      # no map pin any more
 
 
@@ -133,10 +135,10 @@ def test_every_number_from_the_confirmed_rate():
 
 
 def test_ten_seconds_and_the_cover():
-    assert D.reel_timeline(rates())[2] == 10.0      # gold 4.3 + silver 4.3 + follow 1.4
+    assert D.reel_timeline(rates())[2] == 10.0      # gold 4.3 + silver 4.3 + 1.4 more on the last screen (owner 9 Dec: no follow card)
     assert D.reel_timeline(rates(silver=False))[2] == 5.7
     html = D.reel_page(page(), rates(silver=False))
-    assert "வெள்ளி விலை" not in html and "தினமும் தங்கம் விலை நிலவரம்" in html
+    assert "வெள்ளி விலை" not in html and 'class="scene end"' not in html and "Follow" not in html
     assert gold_reel.COVER_MS == int(D.COVER * 1000) == 3400
 
 
@@ -150,7 +152,7 @@ def test_first_frame_already_shows_the_price():
 def test_afternoon_update_says_so():
     r = G.pm_rates(HIST, DAY, {"g22": 11610, "g24": 12666, "silver": 172}, {"g22": 11570, "g24": 12622}, None)
     html = D.reel_page(page(), r)
-    assert "சேலம் • மாலை நிலவரம்" in html and "காலை விலையைவிட" in html
+    assert "மாலை நிலவரம்" in html and "காலை விலையைவிட" in html and "சேலம்" not in html
 
 
 def test_follow_line_uses_the_real_username(monkeypatch):
@@ -224,7 +226,8 @@ def test_afternoon_reel_not_blocked_by_the_morning_reel(tmp_path, monkeypatch):
     monkeypatch.setattr(gold_reel, "make", lambda *a, **k: (tmp_path / "r.mp4", []))
     monkeypatch.setattr(G, "reel_done", lambda *a, **k: "the morning reel")
     monkeypatch.setattr(G, "upload_video", lambda p: "https://v")
-    monkeypatch.setattr(G, "publish_reel", lambda tok, url, cap: ("m2", "pm-link"))
+    monkeypatch.setattr(G, "publish_reel", lambda tok, url, cap, collab=None: ("m2", "pm-link"))
+    monkeypatch.setattr(G, "join_gold", lambda *a, **k: None)      # Salem is a collaborator page: no invite came
     assert G.post_reel("salem", {}, {}, [], "cap", tmp_path, "tok", DAY, pm=True) == ("m2", "pm-link")
     assert not G.reel_path("salem").exists()      # the morning reel's record is not touched
     assert G.post_reel("salem", {}, {}, [], "cap", tmp_path, "tok", DAY) is None      # a second morning reel: never
