@@ -3,28 +3,28 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinamalar.com/news/tamil-nadu-district-news-trichirappalli/--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------/4400124",
+  "manual link added: https://www.dinakaran.com/news/judge_verdict_mobile_phone_film_arrest",
   "candidate filter: collected=1",
   "to write: 1 Trichy district candidates (max 1 stories)",
   "round: top 1 of 1 candidates",
   "candidates waiting: 1 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-district-news-tric",
-  "auto images: 1 of 1 stories ({'pollinations': 3})",
+  "try (N) manual=True: https://www.dinakaran.com/news/judge_verdict_mobile_phone_fi",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
   "posting job started at once",
-  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 78 min",
+  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 77 min",
   "filed: 1 Trichy district stories (target 1), reels only",
   "queue: 0 news waiting to be written",
   "All News sheet: {\"ok\":true,\"added\":1,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
-  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
-  "dead for this round: gemini/gemini-3-flash-preview",
+  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "ok anthropic/claude-haiku-5-5",
@@ -32,77 +32,70 @@
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok groq/openai/gpt-oss-120b (10s)",
+  "ok groq/openai/gpt-oss-120b (6s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "ok groq/openai/gpt-oss-120b (3s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
  ],
  "stories": [
   {
-   "tamil_headline": "திருச்சி–கரூர் சாலை விரிவாக்கத்துக்கு ரூ.37 கோடி ஒதுக்கீடு",
-   "english_headline": "₹37.07 crore allocated to widen Trichy–Karur road from Kudamurutti check post to Andanallur",
-   "category": "Roads & Transport",
-   "location": "Kudamurutti check post to Andanallur, Trichy district",
-   "importance": "High",
-   "scope": "district",
+   "tamil_headline": "மணப்பாறையில் தீர்ப்பை படம் பிடித்தவர் கைது",
+   "english_headline": "Man arrested in Manapparai for filming a judge's verdict on his phone",
+   "category": "Crime & Safety",
+   "location": "Manapparai, Trichy district",
+   "importance": "Medium",
+   "scope": "local",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "சாலை மேம்பாடு",
-    "loc": "குடமுருட்டி – அந்தநல்லூர்",
-    "hl1": "குடமுருட்டி சாலை விரிவாக்கம்",
-    "hl2": "<b>ரூ.37.07 கோடி</b>",
+    "cat": "கைது",
+    "loc": "மணப்பாறை",
+    "hl1": "மணப்பாறையில் தீர்ப்பை பிடித்தவர் கைது",
+    "hl2": "நீதிமன்ற கண்ணியம் பாதிப்பு",
     "slides": [
      {
-      "title": "என்ன நடக்கிறது?",
+      "title": "என்ன நடந்தது?",
       "lines": [
-       "திருச்சி – கரூர் சாலை அகலப்படுத்தப்படுகிறது",
-       "<b>37 கோடியே 7 லட்சத்து 85 ஆயிரம்</b> ரூபாய் நிதி ஒதுக்கீடு",
-       "மாநில நெடுஞ்சாலைத் துறை நிதி ஒதுக்கியது"
+       "நீதிபதி அசோக்குமார் தீர்ப்பு அறிவித்தார்",
+       "அதை வினோத்லாரன்ஸ் (29 வயது) செல்போனில் பதிவு செய்தார்",
+       "நீதிமன்றக் கண்ணியத்தைப் பாதிக்கும் செயல் என வழக்குப்பதிவு"
       ]
      },
      {
-      "title": "எந்த சாலை?",
+      "title": "எங்கே, எப்போது?",
       "lines": [
-       "சத்திரம் பஸ் ஸ்டாண்டிலிருந்து கரூர் செல்லும் சாலை",
-       "குடமுருட்டி செக் போஸ்ட் முதல் அந்தநல்லூர் வரை",
-       "முதற்கட்டமாக <b>10 கி.மீ.</b> தூரம்"
+       "மணப்பாறை அடுத்த ஒருங்கிணைந்த நீதிமன்ற வளாகம்",
+       "நேற்று முன்தினம் மாலை தீர்ப்பு அறிவிக்கப்பட்டது",
+       "நீதித்துறை நடுவர் நீதிமன்றத்தில் நடந்த வழக்கு"
       ]
      },
      {
-      "title": "ஏன் தேவை?",
+      "title": "நடவடிக்கை",
       "lines": [
-       "சாலை மிகவும் குறுகலாகவும் தரமற்றதாகவும் உள்ளது",
-       "வாகன போக்குவரத்து அதிகரித்துள்ளது",
-       "அடிக்கடி விபத்துகளும் உயிரிழப்புகளும் நேர்கின்றன"
-      ]
-     },
-     {
-      "title": "அடுத்தது என்ன?",
-      "lines": [
-       "விரைவில் சாலை மேம்பாட்டுப் பணிகள் தொடங்கும்",
-       "அதிகாரிகள் தகவல் தெரிவித்துள்ளனர்",
-       "பொதுமக்கள் பொறுமையுடன் ஒத்துழையுங்கள்"
+       "வினோத்லாரன்ஸ் கைது செய்யப்பட்டு சிறையிலடைக்கப்பட்டார்",
+       "வழக்கின் 2-ம் எதிரி விஜயனின் மகன் விஜிந்திரனின் நண்பர்",
+       "நீதிமன்ற நடவடிக்கையைப் பதிவு செய்வது குற்றம்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "குடமுருட்டி – அந்தநல்லூர் சாலைக்கு ரூ.37.07 கோடி நிதி ஒதுக்கப்பட்டுள்ளது. திருச்சி சத்திரம் பஸ் ஸ்டாண்டிலிருந்து கரூர் செல்லும் முக்கியச் சாலை இது. குடமுருட்டி செக் போஸ்ட் முதல் பெட்டவாய்த்தலை வரையிலான சாலை மிகவும் குறுகலாகவும், தரமற்றதாகவும் உள்ளது. வாகனப் போக்குவரத்து அதிகரித்து வரும் நிலையில், சாலையின் அகலம் போதவில்லை. இதனால் இந்தச் சாலையில் அடிக்கடி விபத்துகள் ஏற்பட்டு உயிரிழப்புகள் நேர்கின்றன. சாலையை விரிவுபடுத்தித் தரமான சாலையாக மேம்படுத்த வேண்டும் என பொதுமக்களும் சமூக ஆர்வலர்களும் கோரிக்கை விடுத்தனர். இதையடுத்து, முதற்கட்டமாக குடமுருட்டி செக் போஸ்ட் முதல் அந்தநல்லூர் வரையிலான 10 கிலோமீட்டர் சாலையை மேம்படுத்த மாநில நெடுஞ்சாலைத் துறை நிதி ஒதுக்கியுள்ளது. விரைவில் சாலை மேம்பாட்டுப் பணிகள் தொடங்கப்படும் என அதிகாரிகள் தெரிவித்துள்ளனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚧 குடமுருட்டி – அந்தநல்லூர் சாலைக்கு ரூ.37 கோடி ஒதுக்கீடு\n\n📰 முழு விவரம்:\nதிருச்சி – கரூர் சாலையில் குடமுருட்டி செக் போஸ்ட் முதல் அந்தநல்லூர் வரையிலான 10 கிலோமீட்டர் சாலையை அகலப்படுத்தி மேம்படுத்த ரூ.37 கோடியே 7 லட்சத்து 85 ஆயிரம் நிதி மாநில நெடுஞ்சாலைத் துறையால் ஒதுக்கப்பட்டுள்ளது.\nசத்திரம் பஸ் ஸ்டாண்டிலிருந்து கரூர் செல்லும் இந்தச் சாலை மிகவும் குறுகலாகவும் தரமற்றதாகவும் உள்ளது. வாகனப் போக்குவரத்து அதிகரித்ததால் அடிக்கடி விபத்துகள் நேர்ந்து உயிரிழப்புகள் ஏற்படுகின்றன.\nபொதுமக்களும் சமூக ஆர்வலர்களும் சாலையை விரிவுபடுத்த வேண்டும் என கோரிக்கை விடுத்திருந்தனர்.\n📍 இடம்: குடமுருட்டி செக் போஸ்ட் – அந்தநல்லூர், திருச்சி – கரூர் சாலை\n📏 தூரம்: 10 கிலோமீட்டர் (முதற்கட்டம்)\n💰 நிதி: ரூ.37 கோடியே 7 லட்சத்து 85 ஆயிரம்\n🏛️ ஒதுக்கியது: மாநில நெடுஞ்சாலைத் துறை\n🔜 விரைவில் சாலை மேம்பாட்டுப் பணிகள் தொடங்கும் என அதிகாரிகள் தெரிவித்துள்ளனர்.\n\nTrichy Karur road widening Rs 37 crore | Trichy news\n📍 குடமுருட்டி – அந்தநல்லூர், திருச்சி மாவட்டம் | 10 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Andanallur",
-   "prompts": "A narrow, cracked two‑lane road stretches between Kudamurutti check post and Andanallur, its shoulders littered with potholes and a lone two‑wheeler struggling to pass. The camera captures the road centre‑line, emphasizing the insufficient width that causes frequent accidents. PLACE: The scene is set on the state highway just outside the modest brick‑faced Kudamurutti check post, identifiable by its wooden gate and a small sign reading “KUDAMURUTTI CHECK POST”. PEOPLE: In the background, a state highway officer in khaki stands beside a local resident in a white shirt, both seen from behind, looking down the road. VEHICLES/OBJECTS: A blue two‑wheel scooter and a red small truck occupy the cramped lane. TIME+LIGHT+WEATHER: Bright mid‑morning sun casts sharp shadows, clear blue sky. COLOUR+MOOD: Vivid reds, blues and earthy browns, a serious yet hopeful mood reflecting the upcoming upgrade. CAMERA+FRAME: DSLR, 35 mm, eye‑level, the narrow road dominates the centre, foreground clean with a few grass tufts, suitable for both square and 9:16 crops. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close‑up of the road surface reveals deep cracks, exposed aggregate and a small puddle of rainwater pooling in a low spot, clearly showing the deteriorated condition that prompted the widening plan. PLACE: The shot is taken on the same stretch of the Trichy‑Karur highway between Kudamurutti check post and Andanallur, the pavement’s texture and the faint outline of the check post’s concrete footing visible at the edge. PEOPLE: No people are in frame, keeping focus on the material condition. VEHICLES/OBJECTS: The cracked asphalt, broken stone pieces and the water puddle are the only objects, highlighting the need for reconstruction. TIME+LIGHT+WEATHER: Late morning light creates strong contrast, emphasizing the fissures; sky is clear. COLOUR+MOOD: Rich greys and browns of the road, muted blue of the water, a sober yet urgent atmosphere. CAMERA+FRAME: DSLR, macro lens, low angle, the cracked patch fills the centre, shallow depth of field blurs the distant road, suitable for square and vertical crops. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide aerial‑style view captures the entire 10 km stretch from Kudamurutti check post toward Andanallur, showing the narrow ribbon of road winding between green fields and scattered village houses. PLACE: The road runs alongside the Kaveri‑adjacent lowlands, with the check post gate on the left and the distant Andanallur signboard faintly visible on the horizon. PEOPLE: A handful of pedestrians in white shirts and khaki uniforms walk along the shoulder, seen from behind; a state highway official in khaki stands near the check post, gesturing toward the road. VEHICLES/OBJECTS: Several two‑wheelers, a yellow town bus and a small lorry occupy the lane, underscoring traffic density. TIME+LIGHT+WEATHER: Warm golden‑hour light bathes the scene, casting long shadows; sky is clear with a few wispy clouds. COLOUR+MOOD: Warm oranges, greens of the fields, bright reds of the bus, conveying a hopeful mood about the upcoming improvement. CAMERA+FRAME: DSLR, 35 mm, slightly elevated eye‑level, the road runs diagonally across the frame, centred, with a clean foreground of grass, suitable for both square and 9:16 formats. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamalar.com/news/tamil-nadu-district-news-trichirappalli/--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------/4400124",
-   "published": "2026-12-10T23:44:24+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): 07 ('திருச்சி: திருச்சி – -கரூர் சாலையை அகலப்படுத்துவதற்கு, 37.07'); பெட்டவாய்த்தலை ('திருச்சி, சத்திரம் பஸ் ஸ்டாண்டில் இருந்து கரூர் செல்லும் முக')",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
+   "reel_script": "மணப்பாறையில் நீதிமன்ற தீர்ப்பை செல்போனில் படம் பிடித்த ஒருவர் கைது செய்யப்பட்டார். மணப்பாறை அடுத்த ஒருங்கிணைந்த நீதிமன்ற வளாகத்தில் உள்ள நீதித்துறை நடுவர் நீதிமன்றத்தில் நேற்று முன்தினம் மாலை இந்த தீர்ப்பு அறிவிக்கப்பட்டது. நீதிபதி அசோக்குமார் ஒரு வழக்கில் தீர்ப்பு வழங்கினார். அப்போது, வழக்கின் 2-ம் எதிரி விஜயனின் மகன் விஜிந்திரனின் நண்பரான அந்தோணிசாமியின் மகன் வினோத்லாரன்ஸ் (29 வயது), தீர்ப்பை தனது செல்போனில் காணொளியாகப் பதிவு செய்ததாகத் தெரிகிறது. நீதிமன்ற நடவடிக்கையைப் பதிவு செய்து நீதிமன்றத்தின் கண்ணியத்திற்குக் குந்தகம் விளைவித்ததாக வழக்குப்பதிவு செய்யப்பட்டது. வினோத்லாரன்ஸ் கைது செய்யப்பட்டு சிறையில் அடைக்கப்பட்டார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 மணப்பாறையில் தீர்ப்பை செல்போனில் படம் பிடித்தவர் கைது\n\n📰 முழு விவரம்:\nமணப்பாறை அடுத்த ஒருங்கிணைந்த நீதிமன்ற வளாகத்தில் நீதித்துறை நடுவர் நீதிமன்றத்தில் நேற்று முன்தினம் மாலை ஒரு வழக்கில் நீதிபதி அசோக்குமார் தீர்ப்பு அறிவித்தார்.\nஅப்போது, வழக்கின் 2-ம் எதிரி விஜயனின் மகன் விஜிந்திரனின் நண்பர் அந்தோணிசாமியின் மகன் வினோத்லாரன்ஸ் (29 வயது), தீர்ப்பை செல்போனில் காணொளியாகப் பதிவு செய்ததாகத் தெரிகிறது.\nநீதிமன்ற நடவடிக்கையைப் பதிவு செய்து நீதிமன்றத்தின் கண்ணியத்திற்குக் குந்தகம் விளைவித்ததாக வழக்குப்பதிவு செய்யப்பட்டது.\n👮 நடவடிக்கை: வினோத்லாரன்ஸ் கைது செய்யப்பட்டு சிறையில் அடைக்கப்பட்டார்.\n\nManapparai man arrested for filming court verdict | Trichy news\n📍 மணப்பாறை, திருச்சி மாவட்டம் | 11 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Manapparai #TrichyNews #திருச்சி",
+   "prompts": "A police officer in khaki grips the arm of a suspect and slides handcuffs onto his wrists as the man clutches a mobile phone that is still recording. The arrest happens inside the modest Manapparai district court, a low‑rise government building with a simple portico and steps leading to the entrance. From behind, the suspect’s back is visible, his shirt plain, while two other officers stand nearby, their uniforms crisp. The courtroom interior is lit by warm artificial light, casting soft shadows on the wooden benches. The mood is tense yet orderly, colours muted – navy khaki, pale shirt, brown wood. Shot with a DSLR, 35 mm lens at eye level, the officer‑suspect interaction dominates the centre of the frame, suitable for both square and 9:16 crops. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close‑up shows the suspect’s hand holding a black smartphone, the screen tilted upward as the camera app records. The phone’s glossy surface reflects the dim courtroom lighting, and a police officer’s gloved hand is just about to press the power button, emphasizing the act of filming. Only the phone, the officer’s hand, and the faint outline of a handcuff chain are in focus; the background blurs into the wooden paneling of the court’s interior. The scene is captured in the evening with warm indoor lighting, giving the metal and glass a subtle sheen. The colour palette is muted – dark phone, silver chain, soft amber light – conveying a serious, investigative mood. Shot on a DSLR, 35 mm, slightly low angle to highlight the phone, the image is framed tightly on the device and hand, suitable for both square and vertical crops. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide view captures the façade of the Manapparai integrated court at dusk, its simple brick walls and a modest signboard indicating “COURT” in English (the only allowed text). In front of the entrance, a police jeep with flashing lights is parked, and two officers in khaki stand near the steps, their backs to the camera, while a small crowd of onlookers watches from a distance, their silhouettes outlined against the fading light. The sky is a deepening blue with a few scattered clouds, and the street lamps cast a soft glow on the pavement. The mood is calm but attentive, colours rich – brick red, khaki, dark blue sky. Captured with a DSLR, 35 mm, eye‑level, the court building occupies the centre, with the police presence and crowd framing the scene, ready for both square and 9:16 presentation. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinakaran.com/news/judge_verdict_mobile_phone_film_arrest",
+   "published": "2026-12-11T01:46:29+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 0 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796929280/trichy360/k3l62es68h5cblel4zd0.jpg",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796929293/trichy360/o9shcx0qylfsnikogaxh.jpg",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796929312/trichy360/hfmp6q9yqt3xvo1dpp3o.jpg"
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796936654/trichy360/kiaw55vtr4smskwlqpt7.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796936658/trichy360/slfagpkfkjrn8zfvw4ck.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796936662/trichy360/vucovjyntmm4frols2pc.jpg"
    ]
   }
  ]
