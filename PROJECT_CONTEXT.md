@@ -87,6 +87,11 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-10 | `3dcd61c` | Top 5: never post before 20:30 IST (a late GitHub schedule does nothing) |
+| 2026-12-10 | `551c391` | stories shared / Instagram pause |
+| 2026-12-10 | `d15f898` | stories shared / Instagram pause |
+| 2026-12-10 | `7852fe1` | stories shared / Instagram pause |
+| 2026-12-10 | `163098f` | stories shared / Instagram pause |
 | 2026-12-10 | `0d2f553` | Posting hours from the per-page time study: 12:00-14:00 urgent only, per-page best blocks |
 | 2026-12-10 | `f09b096` | stories shared / Instagram pause |
 | 2026-12-10 | `e209b4d` | stories shared / Instagram pause |
@@ -112,9 +117,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-10 | `1d41f8b` | stories shared / Instagram pause |
 | 2026-12-10 | `8c36e15` | stories shared / Instagram pause |
 | 2026-12-10 | `0b0527a` | stories shared / Instagram pause |
-| 2026-12-10 | `45a5a1b` | pick: written and posted |
-| 2026-12-10 | `1d6be1f` | facebook RN-418 |
-| 2026-12-10 | `176b66f` | posted RN-418 |
-| 2026-12-10 | `786b07d` | facebook RN-419 |
-| 2026-12-10 | `e22756f` | posted RN-419 |
 <!-- recent-changes:end -->
