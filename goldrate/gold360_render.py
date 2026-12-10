@@ -88,6 +88,11 @@ body{{width:1080px;overflow:hidden;font-family:'Noto Sans Tamil',sans-serif;colo
 .brand b i{{font-family:'Catamaran';font-style:italic;font-weight:900;color:{GOLD};margin-left:6px}}
 .brand small{{display:block;font-family:'Catamaran';font-weight:800;font-size:23px;letter-spacing:6px;color:{GOLD};white-space:nowrap}}
 .top .deco{{position:absolute;right:120px;top:-70px;width:250px;color:{GOLD};opacity:.16}}
+.l360{{position:relative;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;
+ background:radial-gradient(circle at 34% 28%,#FFF8D6,#F4C847 48%,#B47C14 100%);box-shadow:0 0 0 4px {GOLD},0 8px 18px rgba(0,0,0,.35)}}
+.l360i{{flex:none;display:block;border-radius:50%;filter:drop-shadow(0 6px 12px rgba(0,0,0,.35))}}
+.l360 .dial{{position:absolute;left:7%;top:7%;width:86%;height:86%;color:rgba(58,7,11,.65)}}
+.l360 span{{position:relative;font-family:'Catamaran';font-style:italic;font-weight:900;line-height:1;letter-spacing:-1px;color:{MAROON}}}
 .date{{background:{MAROON};color:{GOLD};border-radius:40px;padding:8px 24px;font-size:26px;font-weight:800;white-space:nowrap;line-height:1.45}}
 .col{{position:relative;display:flex;flex-direction:column;padding:0 48px}}
 .kickrow{{display:flex;align-items:center;justify-content:space-between}}
@@ -168,15 +173,23 @@ THEMES = {      # name1: (dark, light-dark, text on dark, soft text on dark, ras
 }
 THEMES["கோயம்புத்தூர்"] = THEMES["கோவை"]      # the rasipalan names the Coimbatore page in full
 _BASE = ("#3A070B", "#8E1218", "#F0DADB", "#E3C9CB")
+# owner 9 Dec ("two colours theme for rasipalan ... gold news also same"): the rasipalan and gold reels are ONE collab post per group
+# (1 page + 3 collaborators), so they carry the group's theme, two colours only: red + gold (Namakkal group), blue + gold (Coimbatore
+# group). The gold metal stays the background on both. The news top 5 still uses THEMES (one per page).
+RED_GOLD = _BASE + ("",)
+BLUE_GOLD = ("#071A3C", "#1A4594", "#D8E4F7", "#C2D3EF", "")
+GROUP_THEMES = {n: RED_GOLD for n in ("நாமக்கல்", "இராசிபுரம்", "சேலம்", "கரூர்")}
+GROUP_THEMES.update({n: BLUE_GOLD for n in ("கோவை", "கோயம்புத்தூர்", "ஈரோடு", "திருப்பூர்", "திருச்சி")})
 
 
 def _rgb(h):
     return ",".join(str(int(h[i:i + 2], 16)) for i in (1, 3, 5))
 
 
-def themed(html, p, rasi=False):
-    """the page's own colours in a finished reel page (gold360 / rasi360): only colours change, never a word or a number"""
-    t = THEMES.get(str((p or {}).get("name1") or "").strip())
+def themed(html, p, rasi=False, group=False):
+    """the page's own colours in a finished reel page (gold360 / rasi360): only colours change, never a word or a number.
+    group: the group's two-colour theme (GROUP_THEMES) - the gold and rasipalan reels"""
+    t = (GROUP_THEMES if group else THEMES).get(str((p or {}).get("name1") or "").strip())
     if not t or t[:4] == _BASE:
         return html
     for old, new in zip(_BASE, t[:4]):
@@ -187,6 +200,20 @@ def themed(html, p, rasi=False):
     return html
 
 
+# owner 10 Dec: the owner's own 360 logo, cropped round, on every page and both themes - THE place to swap it
+LOGO360 = "kit/logo_360_round.png"
+
+
+def logo360(size=96, p=None):
+    """owner 9 Dec ("logo do not mention anything, only 360 degree logo"): the 360 logo (LOGO360) - no page logo, no page name,
+    no handle (the reel is one collab post for 4 pages). p is not used (kept for the callers). A missing file -> a drawn badge."""
+    f = Path(__file__).resolve().parent.parent / LOGO360
+    if f.exists():
+        return f'<img class="l360i" src="file://{f}" style="width:{size}px;height:{size}px">'
+    return (f'<div class="l360" style="width:{size}px;height:{size}px;font-size:{round(size * 0.3)}px">{dial()}'
+            f'<span>360°</span></div>')
+
+
 def brand_html(p):
     """"<town> 360" with the gold 360 - the name on the page's own logo"""
     return f'{p["name1"]}<i>360</i>'
@@ -195,11 +222,11 @@ def brand_html(p):
 def blocks(p, r, kind, a=lambda k: ""):
     """the pieces of one metal's screen; a(key) -> the reel's animation attribute"""
     src = r.get("source" if kind == "gold" else "source_silver") or ""
-    b = {"top": (f'<div class="top"><div class="deco">{dial()}</div><img src="file://{Path(p["logo"]).resolve()}"{a("logo")}>'
-                 f'<div class="brand"{a("brand")}><b>{brand_html(p)}</b><small>GOLD &amp; SILVER RATE</small></div>%s</div>'),
+    b = {"top": (f'<div class="top"><div class="deco">{dial()}</div><div{a("logo")}>{logo360(98, p)}</div>'
+                 f'<div class="brand"{a("brand")}><b>இன்றைய நிலவரம்</b><small>GOLD &amp; SILVER RATE</small></div>%s</div>'),
          "date": f'<div class="date"{a("date")}>{r["date"]}</div>',
-         "kick": f'<div class="kick"{a("kick")}>{p["town"]} • {r.get("kick") or "காலை நிலவரம்"}</div>',
-         "market": f'{p["town"]} நிலவரம்{" • " + src if src else ""}'}
+         "kick": f'<div class="kick"{a("kick")}>{r.get("kick") or "காலை நிலவரம்"}</div>',
+         "market": f'சென்னை சந்தை விலை{" • " + src if src else ""}'}
     if kind == "gold":
         sov, sov_prev = r["g22"] * 8, r["g22_prev"] * 8
         title, lbl, val, prev = "தங்கம் விலை", "22 காரட் • 1 சவரன் (8 கிராம்)", sov, sov_prev
@@ -255,7 +282,7 @@ REEL_CSS = f"""
 body.reel{{height:1920px}}
 .scene{{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;visibility:hidden}}
 .reel .metal{{left:-60px;right:-60px}}
-.reel .top{{height:352px;align-items:flex-start;padding-top:228px}}
+.reel .top{{height:352px;align-items:flex-start;padding-top:250px}}      /* owner 9 Dec: nothing under Instagram's top bar */
 .reel .top .deco{{right:-40px;top:-60px;width:400px}}
 .reel .top .date{{margin-left:auto;margin-top:24px;background:{GOLD};color:{MAROON}}}
 .reel .col{{position:absolute;left:0;right:0;top:352px;padding-top:12px}}
@@ -311,7 +338,7 @@ window.seek=t=>{
   if(wip){const a=360*eo(u/WIPE), m='conic-gradient(from 0deg at 50% 50%,#000 0deg '+a.toFixed(1)+'deg,transparent '+a.toFixed(1)+'deg 360deg)';
    s.style.webkitMaskImage=m; s.style.maskImage=m; hv=1; ha=a;}      // the clock hand sweeps the next screen in, clockwise
   else {s.style.webkitMaskImage='none'; s.style.maskImage='none';}
-  s.querySelectorAll('.deco .dial,.base .dial,.end .deco .dial').forEach(d=>d.style.transform='rotate('+(t*14).toFixed(2)+'deg)');
+  s.querySelectorAll('.deco .dial,.base .dial,.end .deco .dial,.l360 .dial').forEach(d=>d.style.transform='rotate('+(t*14).toFixed(2)+'deg)');
   const rg=s.querySelector('.emb .ring circle'); if(rg){const q=eo(cl((u-SWEEP[0])/SWEEP[1]));      // the emblem ring: one full turn
    rg.style.strokeDashoffset=(ARC_C*(1-q)).toFixed(2);}
   const lr=s.querySelector('.lring circle'); if(lr){const q=eo(cl((u-0.30)/0.75));      // the 360° ring closes round the logo
@@ -340,8 +367,7 @@ def reel_timeline(r):
     """-> (kinds, scene windows [(start, end)], DUR, COVER_T) for today's rates (no silver screen when silver is not confirmed)"""
     kinds = ["gold"] + (["silver"] if r.get("silver") else [])
     win = [(round(i * SCENE, 2), round((i + 1) * SCENE, 2)) for i in range(len(kinds))]
-    end0 = win[-1][1]
-    win.append((end0, round(end0 + END, 2)))
+    win[-1] = (win[-1][0], round(win[-1][1] + END, 2))      # owner 9 Dec: no follow end card - the last screen is read longer
     return kinds, win, win[-1][1], COVER
 
 
@@ -380,15 +406,8 @@ def reel_page(p, r):
                       f'<div class="kickrow">{b["kick"]}</div>{b["title"]}{b["hero"]}{b["rows"]}'
                       f'<div class="low">{b["week"]}{b["tip"]}<div class="src"{a("src")}>{b["market"]}</div></div></div>'
                       f'<div class="base">{dial()}</div></div>')
-    a = anim(win[-1][0], END_STEPS)
-    both = "தங்கம், வெள்ளி" if len(kinds) > 1 else "தங்கம்"
-    scenes.append(f'<div class="scene end"><div class="deco">{dial()}</div>'
-                  f'<svg class="lring" viewBox="0 0 {int(LOGO_R * 2 + 24)} {int(LOGO_R * 2 + 24)}"><circle cx="{LOGO_R + 12}" cy="{LOGO_R + 12}" '
-                  f'r="{LOGO_R}"/></svg><img src="file://{Path(p["logo"]).resolve()}"{a("elogo")}>'
-                  f'<div class="nm"{a("ename")}>{brand_html(p)}</div><div class="sub"{a("esub")}>தினமும் {both} விலை நிலவரம்</div>'
-                  f'<div class="fw"><span{a("efollow")}>Follow @{p["handle"]}</span></div></div>')
     js = (f'window.DUR={dur};window.COVER_T={cover};const SC={json.dumps(win)},WIPE={WIPE},SWEEP={json.dumps(SWEEP)},'
           f'ARC_C={ARC_C},LRC={round(2 * 3.14159265 * LOGO_R, 1)};' + REEL_JS)
     bigcss = ".reel .hero .chg{font-size:44px;padding:8px 28px}" if big else ""
     return themed(f'<!doctype html><html><head><meta charset="utf-8"><style>{css()}{REEL_CSS}{bigcss}</style></head><body class="reel">'
-                  f'{"".join(scenes)}<div class="hand"></div><div class="pivot"></div><script>{js}</script></body></html>', p)
+                  f'{"".join(scenes)}<div class="hand"></div><div class="pivot"></div><script>{js}</script></body></html>', p, group=True)

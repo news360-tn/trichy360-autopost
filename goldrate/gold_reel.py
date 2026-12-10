@@ -2,7 +2,7 @@
 Minnal page refer ... use that design ... update logo branding all are used in my page").
 
 gold360_render.reel_page(p, r) is the design: a 1080x1920 page in OUR 360 brand whose every frame is set by window.seek(t) - the
-numbers land on the confirmed rate, nothing estimated. 10 s (gold 4.3 s + silver 4.3 s + follow card 1.4 s), it opens already
+numbers land on the confirmed rate, nothing estimated. 10 s (gold 4.3 s + silver 4.3 s, the last screen 1.4 s longer - owner 9 Dec: no follow card), it opens already
 showing today's price, music only (our own reel/music.py, the bright bed), no voice. Here: frames at FPS -> H.264 + the music.
 Posted AFTER the carousel, separately (gold_daily.post_reel): a reel problem never touches the carousel or the news posts.
 
