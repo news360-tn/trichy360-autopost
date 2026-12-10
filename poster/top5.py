@@ -31,6 +31,7 @@ PAGE = D.PAGE
 OUT = ROOT / "out" / "top5" / PAGE
 STATE = ROOT / "poster" / "top5_state" / f"{PAGE}.json"
 DRY = D.DRY
+EARLIEST = "20:30"      # owner 10 Dec: the top 5 never posts before 20:30 IST
 MAROON, MAROON2, GOLD = G.MAROON, G.MAROON2, G.GOLD
 NUM = ["ஐந்து", "நான்கு", "மூன்று", "இரண்டு", "ஒன்று"]
 IN_TOWN = {"திருச்சி": "திருச்சியில்", "நாமக்கல்": "நாமக்கல்லில்", "இராசிபுரம்": "இராசிபுரத்தில்", "சேலம்": "சேலத்தில்", "ஈரோடு": "ஈரோட்டில்",
@@ -243,9 +244,19 @@ def make(p, top, out):
     return mp4
 
 
+def too_early(now=None):
+    """owner 10 Dec: GitHub sometimes starts the 21:00 schedule many hours late (Trichy 8 and 10 Dec: the next morning). Such a run
+    must not post a morning "today's top 5" from a few news and block the evening one - before EARLIEST IST a real run does nothing."""
+    now = now or datetime.now(IST)
+    return now.astimezone(IST).strftime("%H:%M") < EARLIEST
+
+
 def main():
     cfg = D.PAGES[PAGE]
     day = datetime.now(IST).date()
+    if not DRY and too_early():
+        log(f"too early for today's top 5 ({datetime.now(IST):%H:%M} IST) - it posts from {EARLIEST} IST; a late schedule does nothing")
+        return 0
     try:
         st = json.loads(STATE.read_text(encoding="utf-8"))
     except Exception:
