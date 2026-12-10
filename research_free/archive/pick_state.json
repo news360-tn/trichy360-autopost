@@ -12,7 +12,8 @@
    "score": 7.5,
    "power_cut": false,
    "late_listed": true,
-   "listed_at": "2026-12-10T18:28:25.437874+05:30"
+   "listed_at": "2026-12-10T18:28:25.437874+05:30",
+   "picked_at": "2026-12-10T18:31:50.526750+05:30"
   },
   "Cb2da761": {
    "id": "Cb2da761",
@@ -25,7 +26,8 @@
    "score": 2.8,
    "power_cut": false,
    "late_listed": true,
-   "listed_at": "2026-12-10T18:28:25.437874+05:30"
+   "listed_at": "2026-12-10T18:28:25.437874+05:30",
+   "picked_at": "2026-12-10T18:31:50.526752+05:30"
   }
  },
  "rounds": {
@@ -445,8 +447,18 @@
    ],
    "sent": false,
    "deadline": "2026-12-10T19:28:25.437874+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 3 of 2 by insights",
+    "ids": [
+     "C9cc3875",
+     "Cb2da761"
+    ],
+    "at": "2026-12-10T18:31:50.526741+05:30"
+   },
+   "written": [
+    "C9cc3875",
+    "Cb2da761"
+   ]
   }
  },
  "retry": {},
