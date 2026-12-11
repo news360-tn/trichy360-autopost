@@ -336,6 +336,34 @@ def owner_picked(row):
     return any("C" + hashlib.sha1(x.encode()).hexdigest()[:7] in _PICKED for x in forms)
 
 
+_TICKED = None
+
+
+def owner_ticked(row):
+    """owner 10 Dec: a news the OWNER ticked by hand (a round decided "owner ticked ..", or a tick after the automatic pick - written
+    but not in the round's decision). The automatic top-N of a pick round is not a tick: owner_picked() counts those too."""
+    global _TICKED
+    if _TICKED is None:
+        _TICKED = set()
+        try:
+            st = json.loads((ROOT / "research_free" / "archive" / "pick_state.json").read_text(encoding="utf-8"))
+            for r in (st.get("rounds") or {}).values():
+                d = r.get("decided") or {}
+                ids = set(d.get("ids") or [])
+                if str(d.get("how") or "").startswith("owner ticked"):
+                    _TICKED |= ids
+                _TICKED |= set(r.get("written") or []) - ids
+        except Exception:
+            pass
+    u = str(row.get("source") or "").strip()
+    if not u or not _TICKED:
+        return False
+    import hashlib
+    forms = {u, u.replace("://www.dinamalar", "://l-www.dinamalar"), u.replace("://l-www.dinamalar", "://www.dinamalar"),
+             u.replace("/amp/story/", "/"), u.rstrip("/")}
+    return any("C" + hashlib.sha1(x.encode()).hexdigest()[:7] in _TICKED for x in forms)
+
+
 def picked_wrong_district(row):
     """owner 23 Nov: a picked news (the automatic round pick or the owner's tick) skips the freshness / duplicate checks, but NEVER the
     district check - news of another district picked before a filter fix went out (Rasipuram and Kallakurichi news on Salem 360)"""
@@ -686,10 +714,42 @@ def news_today(page, now=None):
     return sum(1 for f in POSTED_DIR.glob(f"*-{page}-*.json") if f.name[:15] >= start and not re.search(r"rasipalan|gold", f.name, re.I))
 
 
+def carousel_type(row):
+    """owner 10 Dec: the low-interest news type of this news ('' = a normal reel) - poster/lowinterest.py with this page's types
+    (config.json lowcar). Urgent, priority, power-cut, hand-started, owner-ticked, backend, ready-made and collaborator news never go in (the
+    automatic pick of a round is not a tick - nearly every news is picked that way on the pick-flow pages)."""
+    cfg = CONFIG.get("lowcar") or {}
+    if not cfg.get("on"):
+        return ""
+    try:
+        if (is_urgent(row) or is_priority_news(row) or is_power_cut(row) or is_manual(row) or owner_ticked(row)
+                or backend_format(row) or is_ready_reel(row) or any(collab_page(row, p) for p in pages_of(row))):
+            return ""      # a news that invites a collaborator page (Rasipuram 360) keeps its own reel: the carousel has no collaborator
+        import lowinterest
+        keys = []
+        for p in pages_of(row):
+            keys += [k for k in lowinterest.keys_for(cfg, p) if k not in keys]
+        return lowinterest.group(row.get("headline_ta"), keys)
+    except Exception as e:
+        log("carousel type not read (a normal reel):", str(e)[:120])
+        return ""
+
+
+def carousel_hold(row, now=None):
+    """owner 10 Dec ("low-view news in one carousel post"; 23:40 "morning one time, evening the remaining news"): a low-interest
+    news waits for the next carousel of its day (poster/lowcar.py, lowcar.at) instead of a reel; 90 minutes after that time it is
+    released (a failed carousel never loses news). News filed after the day's last carousel is a normal reel."""
+    if not carousel_type(row):
+        return False
+    import lowinterest
+    return lowinterest.waits(filed_at(row), CONFIG.get("lowcar"), now)
+
+
 def pick_all(rows):
     """every ready story whose set has started (urgent ones always). owner 25 Nov order: power cut / shutdown news first, then
-    High news, then the topic this page's insights rank best (most views), then Medium before Low, then the oldest first"""
-    c = [r for r in rows if ready(r) and (set_started(r) or is_urgent(r))]
+    High news, then the topic this page's insights rank best (most views), then Medium before Low, then the oldest first.
+    owner 10 Dec: low-interest news waiting for its carousel is left out (carousel_hold)"""
+    c = [r for r in rows if ready(r) and (set_started(r) or is_urgent(r)) and not carousel_hold(r)]
     c.sort(key=lambda r: (0 if is_power_cut(r) else 1, 0 if (r.get("importance") or "").strip() == "High" else 1,
                           -insight_weight(r), IMPORTANCE.get((r.get("importance") or "").strip(), 1), -age_hours(r)))
     return c
@@ -3305,6 +3365,14 @@ def missing_setup():
     return False
 
 
+def wide_news(r, full=None):
+    """owner 10 Dec: True when a story still without pictures waits for a news carousel (carousel_hold on its full queue row)"""
+    try:
+        return carousel_hold(dict(r, **{k: v for k, v in ((full or {}).get(r.get("story_id")) or {}).items() if v not in (None, "")}))
+    except Exception:
+        return False
+
+
 def auto_images():
     """stories without a picture: exactly ONE new AI picture per story (free first - Cloudflare, NVIDIA - then FAL, inside
     imagegen.generate; earlier pictures are never reused); if no model works, the reel is made without pictures (setImages with NOIMAGE).
@@ -3325,6 +3393,12 @@ def auto_images():
     import imagegen
     cap = int(os.environ.get("IMG_MAX_PER_RUN", "40"))
     made_total = 0
+    full = {}
+    if (CONFIG.get("lowcar") or {}).get("on"):      # the carousel check needs the row's importance and notes (not in autoPending)
+        try:
+            full = {x.get("story_id"): x for x in bridge_get("queue").get("rows", [])}
+        except Exception as e:
+            log("queue rows for the carousel check not read:", str(e)[:120])
     for r in pend:
         prompts = [p.strip() for p in str(r.get("prompts", "")).split("\n---\n") if p.strip()][:int((CONFIG.get("free_images") or {}).get("pictures_per_reel", 1))]      # owner 30 Oct: 2 per reel
         if not prompts:
@@ -3354,6 +3428,24 @@ def auto_images():
                 continue      # owner 2 Nov (review): one Gemini 429 used to replace the real photo with AI art for good
         except Exception as e:
             log("real photo step skipped:", r.get("story_id"), str(e)[:120])
+        if wide_news(r, full):      # owner 10 Dec: a carousel news gets ONE wide carousel picture, not the reel's tall picture
+            try:
+                pr = imagegen.wide_prompt(prompts[0])
+                data = imagegen.generate_wide(pr, seed=11)
+                if not imagegen.matches(data, r.get("headline_en") or ""):
+                    try:
+                        again = imagegen.generate_wide(pr, seed=29, free_only=True)
+                        data = again if imagegen.matches(again, r.get("headline_en") or "") else data
+                    except Exception as e:
+                        log("second wide try not made:", str(e)[:120])
+                f = work / "wide_1.jpg"
+                f.write_bytes(data)
+                made_total += 1
+                bridge_post("setImages", {"row": r["row"], "story_id": r["story_id"], "images": [upload(f, "image")]})
+                log("carousel news: wide picture queued:", r["story_id"])
+                continue
+            except Exception as e:
+                log("wide picture not made for", r["story_id"], str(e)[:160], "- the normal picture is tried")
         try:
             urls = []
             for k, pr in enumerate(prompts, 1):
@@ -3510,6 +3602,9 @@ def main():
         except Exception as e:
             log("combined posted e-mail skipped:", str(e)[:150])
         log(f"{len(rows)} stories in the queue, ready to post: {n}")
+        held = [r.get("story_id") for r in rows if carousel_hold(r) and ready(r)]
+        if held:      # owner 10 Dec: low-interest news waits for its carousel (12:30 or 19:30) (poster/lowcar.py)
+            log("waiting for the news carousel (low-interest news):", held)
         dashboard_status(n, rows)      # owner 22 Nov: the owner's private dashboard reads poster/dashboard_status.json
         if rows:
             log("  keys:", sorted(rows[0].keys()))
@@ -3581,7 +3676,7 @@ def main():
                     ids = [i for i, _ in ids]
                     # stories whose set has not started yet: make the carousel/reel ahead, so they go out the moment it starts
                     urgent = set(ids)
-                    pre = [r["story_id"] for r in rows if ready(r) and r["story_id"] not in urgent and (not set_started(r) or r["story_id"] in waiting) and not all(cache_path(r["story_id"], p).exists() for p in pages_of(r) if not page_done(r, p)) and not all(igdirect.cached_ok(p) for p in pages_of(r) if not page_done(r, p))][:12]      # waiting reels are made ahead, so they go out the minute prime time starts
+                    pre = [r["story_id"] for r in rows if ready(r) and not carousel_hold(r) and r["story_id"] not in urgent and (not set_started(r) or r["story_id"] in waiting) and not all(cache_path(r["story_id"], p).exists() for p in pages_of(r) if not page_done(r, p)) and not all(igdirect.cached_ok(p) for p in pages_of(r) if not page_done(r, p))][:12]      # waiting reels are made ahead, so they go out the minute prime time starts
                     inc += [{"story": i, "slot": 0, "prebuild": "1"} for i in pre]
                     if pre:
                         log("prebuilding ahead of the set start:", pre)

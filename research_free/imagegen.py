@@ -2,7 +2,7 @@
 Cloudflare Workers AI FLUX schnell (free daily allowance) -> NVIDIA NIM FLUX (free credits) -> only if both fail: FAL flux/schnell (cheapest paid)
 -> FAL flux/dev. generate(prompt, seed) -> JPEG bytes, or raises. A model that answers 401/403/404 (not in the plan / bad key) is skipped for the
 rest of the run, 402/429 (credits / rate limit) switches to the next model."""
-import base64, json, os, sys, time, requests
+import base64, json, os, re, sys, time, requests
 
 GEN = "https://ai.api.nvidia.com/v1/genai/"
 # (model path, request body builder). FLUX only accepts sizes that are multiples of 64 inside 768..1344 -> 768x1344 is 9:16.
@@ -308,6 +308,115 @@ def _generate(prompt, seed=0, key=None, cheap=False, free_only=False):
                         break
                     time.sleep(3)
     raise RuntimeError(f"all image models failed: {last or 'no image service configured'}")
+
+
+# ---- owner 10 Dec: the news carousel (poster/lowcar.py, 12:30 and 19:30) - ONE clear picture per news in the WIDE shape of the owner's
+# templates (news slide photo box 1050x326, cover boxes about 965x410). The same free-first order; every service is asked for its
+# widest size and the picture is cut to 5:2 (1600x640) around the centre, so the prompt keeps the subject in the middle band.
+WIDE_W, WIDE_H = 1600, 640
+WIDE_SIZES = {"pollinations": (1536, 640), "nvidia": (1344, 768), "fal": (1344, 576)}
+
+
+def to_wide_size(data):
+    """any picture -> the centre 5:2 band, 1600x640 JPEG"""
+    from io import BytesIO
+    from PIL import Image
+    im = Image.open(BytesIO(data)).convert("RGB")
+    w, h = im.size
+    r = WIDE_W / WIDE_H
+    if w / h > r:
+        nw = round(h * r)
+        im = im.crop(((w - nw) // 2, 0, (w - nw) // 2 + nw, h))
+    else:
+        nh = round(w / r)
+        top = max(0, round((h - nh) * 0.45))      # a touch above the centre: heads and boards are rarely at the very bottom
+        im = im.crop((0, top, w, top + nh))
+    im = im.resize((WIDE_W, WIDE_H), Image.LANCZOS)
+    out = BytesIO()
+    im.save(out, "JPEG", quality=93)
+    return out.getvalue()
+
+
+def wide_prompt(prompt):
+    """the story's reel picture prompt (research_free/collect.py IMG_TEMPLATE: tall 9:16) rewritten for the carousel's wide photo box:
+    the same news scene, a wide 5:2 banner with the whole subject in the middle band (the top and bottom edges are cut off)."""
+    p = str(prompt or "")
+    p = re.sub(r"tall vertical 9:16 composition", "wide horizontal panoramic 5:2 banner composition", p)
+    p = re.sub(r"Keep the lower third visually simple[^.]*\.", "The whole subject inside the middle band of the frame, nothing important "
+               "near the top or bottom edge; clear, uncluttered and instantly readable at a small size.", p)
+    if "panoramic" not in p:
+        p = p.rstrip(". ") + ". Wide horizontal panoramic 5:2 banner composition, the whole subject inside the middle band of the frame."
+    return p[:1800]
+
+
+def generate_wide(prompt, seed=0, free_only=False):
+    """ONE wide news picture for the carousel (free first: Cloudflare -> Pollinations -> NVIDIA; paid FAL only when every free one
+    fails and free_only is False). Returns 1600x640 JPEG bytes or raises."""
+    if "No text" not in prompt:
+        prompt = prompt.rstrip(". ") + "." + CLEAN
+    last = None
+    tok, acct = os.environ.get("CLOUDFLARE_API_TOKEN"), os.environ.get("CLOUDFLARE_ACCOUNT_ID")
+    if tok and acct:
+        for model, build in CF_MODELS:      # Cloudflare's FLUX answers a square - its middle band is used
+            if model in DEAD:
+                continue
+            try:
+                img = _cf(model, build(prompt, seed), tok, acct)
+                USED[model] = USED.get(model, 0) + 1
+                return to_wide_size(img)
+            except Exception as e:
+                last = e
+                m = str(e)
+                print("imagegen (wide):", m[:220], file=sys.stderr)
+                if any(c in m for c in (" 401", " 403", " 404", " 400", " 422", "no image", "daily free allocation")) or "Timeout" in type(e).__name__:
+                    DEAD.add(model)
+    pkey = os.environ.get("POLLINATIONS_API_KEY")
+    if pkey and "pollinations" not in DEAD:
+        try:
+            import urllib.parse
+            w, h = WIDE_SIZES["pollinations"]
+            r = requests.get("https://gen.pollinations.ai/image/" + urllib.parse.quote(prompt[:1500]), timeout=90,
+                             params={"width": w, "height": h, "seed": seed, "model": os.environ.get("POLLINATIONS_MODEL", "flux"), "nologo": "true"},
+                             headers={"Authorization": "Bearer " + pkey})
+            if r.status_code != 200 or not r.headers.get("content-type", "").startswith("image/"):
+                raise RuntimeError(f"pollinations {r.status_code}")
+            USED["pollinations"] = USED.get("pollinations", 0) + 1
+            return to_wide_size(r.content)
+        except Exception as e:
+            last = e
+            print("imagegen (wide):", str(e)[:220], file=sys.stderr)
+    nkey = os.environ.get("NVIDIA_API_KEY")
+    if nkey:
+        w, h = WIDE_SIZES["nvidia"]
+        for model, _ in MODELS:
+            if model in DEAD:
+                continue
+            try:
+                body = {"prompt": prompt, "width": w, "height": h, "steps": 4} if "schnell" in model else \
+                       {"prompt": prompt, "mode": "base", "cfg_scale": 3.5, "width": w, "height": h, "steps": 28}
+                img = _one(model, body, nkey)
+                USED[model] = USED.get(model, 0) + 1
+                return to_wide_size(img)
+            except Exception as e:
+                last = e
+                print("imagegen (wide):", str(e)[:220], file=sys.stderr)
+    fkey = os.environ.get("FAL_KEY")
+    if fkey and not free_only and os.environ.get("FAL_ENABLE", "1") == "1" and FAL_SCENE_MODEL not in DEAD:
+        try:
+            w, h = WIDE_SIZES["fal"]      # 0.77 MP: billed as 1 MP (about Rs 0.26 with FLUX schnell)
+            r = requests.post(FAL_URL + FAL_SCENE_MODEL, timeout=120, headers={"Authorization": "Key " + fkey, "Content-Type": "application/json"},
+                              json={"prompt": prompt, "image_size": {"width": w, "height": h}, "num_images": 1, "seed": seed,
+                                    "enable_safety_checker": True, "num_inference_steps": 4})
+            if r.status_code != 200:
+                raise RuntimeError(f"fal {r.status_code}: {r.text[:200]}")
+            d = requests.get(r.json()["images"][0]["url"], timeout=120)
+            d.raise_for_status()
+            USED[FAL_SCENE_MODEL] = USED.get(FAL_SCENE_MODEL, 0) + 1
+            return to_wide_size(d.content)
+        except Exception as e:
+            last = e
+            print("imagegen (wide):", str(e)[:220], file=sys.stderr)
+    raise RuntimeError(f"no wide picture made: {last or 'no image service configured'}")
 
 
 def generate_nvidia(prompt, seed=0, key=None):

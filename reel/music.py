@@ -24,7 +24,13 @@ MOODS = {"soft": {"roots": [220.0, 196.0, 233.08, 207.65], "scale": [1, 6 / 5, 4
                     "prog": [0, 3, 4, 2], "pluck": 0.88, "kicks": 4, "fade_in": 0.03, "hats": True},      # C4 / D4 / B3 / C#4, major
          # owner 3 Dec: a slow, quiet pad for sad news (death, accident) - almost no plucks, no beat
          "sad": {"roots": [196.0, 174.61, 207.65, 185.0], "scale": [1, 6 / 5, 4 / 3, 3 / 2, 8 / 5, 2], "bpm": 62, "prog": [0, 3, 4, 3],
-                 "pluck": 0.22, "kicks": 0, "fade_in": 1.6, "hats": False}}      # G3 / F3 / Ab3 / F#3, natural minor
+                 "pluck": 0.22, "kicks": 0, "fade_in": 1.6, "hats": False},      # G3 / F3 / Ab3 / F#3, natural minor
+         # owner 10 Dec: the news carousel ("choose any music - different different"): two more beds, the carousel takes
+         # one of bright / uplift / pulse by the day and a new melody (seed) each day; reels and the other jobs are unchanged
+         "uplift": {"roots": [196.0, 220.0, 174.61, 207.65], "scale": [1, 9 / 8, 5 / 4, 3 / 2, 5 / 3, 2], "bpm": 100,
+                    "prog": [0, 4, 3, 4], "pluck": 0.8, "kicks": 2, "fade_in": 0.3, "hats": True},      # G3 / A3 / F3 / Ab3, major, calm-happy
+         "pulse": {"roots": [233.08, 246.94, 220.0, 261.63], "scale": [1, 9 / 8, 5 / 4, 3 / 2, 5 / 3, 2], "bpm": 124,
+                   "prog": [0, 2, 3, 4], "pluck": 0.92, "kicks": 4, "fade_in": 0.05, "hats": True}}      # Bb3 / B3 / A3 / C4, news-desk drive
 
 
 def make(seconds, seed=0, mood="soft"):
