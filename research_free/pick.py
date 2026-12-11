@@ -902,7 +902,14 @@ def _waits(row):
     try:
         sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "poster"))
         import post
-        return post.prime_wait(row)
+        why = post.prime_wait(row)
+        if why:
+            return why
+        # owner 11 Dec (Salem pick run 48816708951 red: RN-701 waited because the page's 30 news of the day were out) - the daily cap
+        # is a wait on purpose, the same rule post.py's planner uses
+        if not post.is_priority_news(row) and post.news_today("trichy") >= post.SOFT_CAP:
+            return f"the page's {post.SOFT_CAP} news of today are out (daily cap) - it posts when the cap allows"
+        return ""
     except Exception as e:
         log("verify: posting start not checked:", str(e)[:120])
         return ""
