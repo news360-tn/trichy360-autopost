@@ -3,117 +3,39 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinamalar.com/news/tamil-nadu-district-news-coimbatore/trichy-mercenary-gets-involved-in-accident-pregnant-woman-s-murder/4401028",
+  "manual link added: https://www.dinamalar.com/news/tamil-nadu-district-news-tiruppur/drainage-canal-poses-danger-to-pap-outlets/4400981",
   "candidate filter: collected=1",
   "to write: 1 Trichy district candidates (max 1 stories)",
   "round: top 1 of 1 candidates",
   "candidates waiting: 1 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-district-news-coim",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
-  "posting job started at once",
-  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 77 min",
-  "filed: 1 Trichy district stories (target 1), reels only",
+  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-district-news-tiru",
+  "NOT filed (N) குப்பைத்தொட்டியாக வாய்க்கால் பி.ஏ.பி. கடைமடைக்கு ஆ: not Trichy district news (the story's first lines name another place and no Trichy place)",
+  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 0}, time left 78 min",
+  "filed: 0 Trichy district stories (target 1), reels only",
   "queue: 0 news waiting to be written",
   "All News sheet: {\"ok\":true,\"added\":1,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3.6-flash (39s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to generate JSON. Please adjust your prompt. See 'failed_gener",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "ok groq/openai/gpt-oss-120b (5s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "ok groq/openai/gpt-oss-120b (3s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "switching away from groq/openai/gpt-oss-120b for 10 min",
-  "ok groq/qwen/qwen3.8-27b (1s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
+  "ok groq/openai/gpt-oss-120b (3s)"
  ],
- "stories": [
-  {
-   "tamil_headline": "கோவையில் கர்ப்பிணி கொலை: திருச்சி கூலிப்படைக்கு தொடர்பு",
-   "english_headline": "Pregnant woman murdered in Coimbatore in staged accident; Trichy hired killer linked to the case",
-   "category": "Crime & Safety",
-   "location": "Coimbatore city, Ukkadam, with Trichy link, Trichy district",
-   "importance": "High",
-   "scope": "",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "குற்றச் செய்தி",
-    "loc": "கோவை, உக்கடம்",
-    "hl1": "கோவையில் விபத்து நாடகமாடி கொலை",
-    "hl2": "திருச்சி கூலிப்படைக்கு",
-    "slides": [
-     {
-      "title": "என்ன நடந்தது?",
-      "lines": [
-       "கோவை உக்கடம் மேம்பாலத்தில் விபத்து நாடகம்",
-       "நிறைமாத கர்ப்பிணி தப்சுன் பானு <b>5</b>ஆம் தேதி கொல்லப்பட்டார்",
-       "மூச்சு திணறவைத்து கொலை செய்யப்பட்டதாக போலீசார் தெரிவிப்பு"
-      ]
-     },
-     {
-      "title": "யார் யார்?",
-      "lines": [
-       "கணவர் முகமது ஆஷிக், <b>35</b> வயது, ஆம்புலன்ஸ் டிரைவர்",
-       "பெண் போலீஸ் தீபா, <b>29</b> வயது, கைது",
-       "சூர்யகுமார், ரூபன் ஆகியோரும் கைது"
-      ]
-     },
-     {
-      "title": "திருச்சி தொடர்பு",
-      "lines": [
-       "முகமது ஆஷிக் <b>3</b> முறை முயன்று தோல்வி அடைந்தார்",
-       "திருச்சி கூலிப்படையை நாடியதாக கூறப்படுகிறது",
-       "திருச்சியில் கூலிப்படை ஆசாமி பிடிபட்டு விசாரணை"
-      ]
-     },
-     {
-      "title": "அடுத்து என்ன?",
-      "lines": [
-       "முகமது ஆஷிக் போலீசுக்கு தெரிந்ததும் தற்கொலை செய்தார்",
-       "அனைவரையும் கைது செய்த பின் போலீஸ் காவல் எடுக்கத் திட்டம்",
-       "வழக்கு விசாரணை தொடர்கிறது"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "கோவையில் விபத்து நாடகமாடி கர்ப்பிணி கொலை. அக்டோபர் 5ஆம் தேதி கோவை உக்கடம் மேம்பாலத்தில் நிறைமாத கர்ப்பிணி தப்சுன் பானு கொல்லப்பட்டார். கணவர் முகமது ஆஷிக், 35 வயது ஆம்புலன்ஸ் டிரைவர், பெண் போலீஸ் தீபாவுடன் தகாத உறவில் இருந்தார். மனைவி இடையூறாக இருந்ததால் இருவரும் சேர்ந்து திட்டமிட்டனர். பைக்கில் அழைத்துச் சென்று விபத்து ஏற்படுத்தி, மயங்கிய தப்சுன் பானுவைக் காரில் தூக்கிச் சென்று மூச்சு திணறவைத்துக் கொன்றனர். போலீசுக்கு உண்மை தெரிந்ததும் முகமது ஆஷிக் தற்கொலை செய்துகொண்டார். பெண் போலீஸ் தீபா உள்பட மூவர் கைது செய்யப்பட்டனர். மூன்று முறை முயன்று தோல்வியடைந்ததால், திருச்சியைச் சேர்ந்த கூலிப்படையை அவர் நாடியதாகக் கூறப்படுகிறது. அந்த ஆசாமியைத் திருச்சியில் தனிப்படை போலீசார் பிடித்து விசாரிக்கின்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 கோவையில் விபத்து நாடகமாடி கர்ப்பிணி கொலை: திருச்சி கூலிப்படைக்கு தொடர்பு\n\n📰 முழு விவரம்:\nகோவை தெற்கு உக்கடம், பிலால் எஸ்டேட் பகுதியில் வசித்த ஆம்புலன்ஸ் டிரைவர் முகமது ஆஷிக் (35 வயது), தனது நிறைமாத கர்ப்பிணி மனைவி வக்கீல் தப்சுன் பானு (30 வயது), அவர்களைக் கொன்ற வழக்கில் திருச்சி கூலிப்படைக்கு தொடர்பு இருப்பது தெரியவந்துள்ளது.\nகணவன் பிரிந்து வாழ்ந்த பெண் போலீஸ் தீபா (29 வயது), உடன் முகமது ஆஷிக்கிற்கு தகாத உறவு இருந்தது. மனைவிக்குத் தெரியாமல் தீபாவுடன் குடும்பம் நடத்தினார். நிரந்தரமாகத் தன்னுடன் தங்குமாறு தீபா வற்புறுத்தியதால், தப்சுன் பானுவைக் கொல்ல இருவரும் திட்டமிட்டனர்.\nகடந்த 5ஆம் தேதி உக்கடம் மேம்பாலத்தில் பைக்கில் அழைத்துச் சென்று விபத்து ஏற்படுத்தினார். மயங்கிய தப்சுன் பானுவைத் தயாராக இருந்த காரில் தூக்கிச் சென்று, முகத்தை அமுக்கி மூச்சு திணறவைத்துக் கொன்றனர். ஆம்புலன்ஸ் டிரைவர்கள் சுந்தராபுரம் சூர்யகுமார் (27 வயது), திருப்பூர் ரூபன் (30 வயது), ஆகியோரும் உடந்தையாக இருந்தனர்.\nஉக்கடம் போலீசார் விசாரித்து வழக்குப் பதிந்தனர். போலீசுக்கு உண்மை தெரிந்ததும் முகமது ஆஷிக் தற்கொலை செய்தார். பெண் போலீஸ் தீபா, சூர்யகுமார், ரூபன் ஆகியோர் கைது செய்யப்பட்டு சிறையில் அடைக்கப்பட்டனர்.\nமூன்று முறை முயன்று தோல்வியடைந்ததால், திருச்சியைச் சேர்ந்த கூலிப்படையை முகமது ஆஷிக் நாடியதாகக் கூறப்படுகிறது. அந்தக் கூலிப்படை ஆசாமியைத் திருச்சியில் தனிப்படை போலீசார் பிடித்து விசாரித்து வருகின்றனர். அனைவரையும் கைது செய்த பின் போலீஸ் காவல் எடுக்கத் திட்டமிட்டுள்ளனர்.\n\nCoimbatore pregnant woman murder staged accident, Trichy hitman link | Trichy news\n📍 கோவை, திருச்சி | 11 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Crime",
-   "prompts": "A Tamil Nadu police officer in khaki uniform stands guard at the entrance of the Ukkadam Overbridge in Coimbatore, where a staged accident occurred. The bridge structure is visible in the background with its concrete pillars and railings. The officer is seen from behind, looking towards the road below. A black two-wheeler bike is parked on the side of the road, representing the vehicle used in the crime. The scene is set during bright morning sun with clear deep-blue sky and a few clouds. The colors are vivid with the khaki uniform contrasting against the grey concrete and green trees nearby. The camera is a professional DSLR at 35mm, eye level, with the officer and bike large and centered in the frame. The mood is serious and investigative, reflecting the gravity of the crime. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of a police jeep parked on the roadside near the Ukkadam Overbridge in Coimbatore. The jeep is white with blue and red lights on top, and the word 'POLICE' is not visible to avoid text issues. The focus is on the vehicle's front grille and headlights, showing signs of recent use. In the background, blurred figures of police officers in khaki uniforms are seen moving towards the bridge. The lighting is warm golden-hour light, casting long shadows on the asphalt. The colors are rich with the white of the jeep and the khaki of the uniforms standing out against the green foliage. The camera is a professional DSLR at 35mm, slightly high angle, with the jeep large and centered. The mood is tense and focused, highlighting the police presence at the crime scene. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of the Ukkadam Overbridge in Coimbatore from a different angle, showing the full span of the bridge and the road below. Several police vehicles, including a jeep and a sedan, are parked on the side of the road, with officers in khaki uniforms standing around them. The bridge's concrete structure and railings are clearly visible, with green trees and buildings in the background. The time is bright morning sun with a clear deep-blue sky. The colors are vivid and natural, with the khaki uniforms, white police vehicles, and green trees creating a balanced palette. The camera is a professional DSLR at 35mm, eye level, with the bridge and police vehicles large and centered. The mood is calm but serious, reflecting the ongoing investigation. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamalar.com/news/tamil-nadu-district-news-coimbatore/trichy-mercenary-gets-involved-in-accident-pregnant-woman-s-murder/4401028",
-   "published": "2026-12-11T21:24:32+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script has 87 words; need 100-160 (the key facts once each, in at most 90 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 1 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797016228/trichy360/qde9citviv38elz0fhej.jpg#ai",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797016231/trichy360/pmmiho5crodhdpdcxsgz.jpg#ai",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797016234/trichy360/z0momjzyk1wq4iopnhfn.jpg#ai"
-   ]
-  }
- ]
+ "stories": []
 }
