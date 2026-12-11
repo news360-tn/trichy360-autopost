@@ -49,9 +49,11 @@ def tdate(d):
 
 def page_info():
     """brand, town and logo of this page (rasipalan/rasi_daily.py PAGES - the same settings the rasipalan and top 5 use)"""
-    sys.path.insert(0, str(ROOT / "rasipalan"))
-    import rasi_daily as D
-    c = D.PAGES[PAGE]
+    import ast      # read the settings without importing the rasipalan code (it needs the astrology library)
+    tree = ast.parse((ROOT / "rasipalan" / "rasi_daily.py").read_text(encoding="utf-8"))
+    pages = next(ast.literal_eval(n.value) for n in tree.body
+                 if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "PAGES")
+    c = pages[PAGE]
     return {"brand": c["brand"], "town": c["town"], "logo": str(ROOT / "kit" / c["logo"])}
 
 
