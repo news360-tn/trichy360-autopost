@@ -1149,6 +1149,34 @@ def fit_caption(cap, limit=CAPTION_LIMIT):
 
 
 # ---------------------------------------------------------------- images
+AI_MARK = "#ai"      # owner 11 Dec: a picture the AI made carries "#ai" at the end of its link (research_free/collect.py, auto_images)
+
+
+def ai_link(url):
+    """the link of a picture the AI made, marked (real photos, the owner's pictures and NOIMAGE are never marked)"""
+    url = str(url)
+    return url if url.endswith(AI_MARK) or not url.startswith("http") else url + AI_MARK
+
+
+def bare_link(url):
+    """the picture's real address (the "#ai" mark removed) - what is downloaded or sent anywhere"""
+    return str(url).split("#", 1)[0]
+
+
+def ai_pictures(row, images):
+    """owner 11 Dec: True when the reel really shows a picture the AI made - a downloaded img<i>.jpg whose row link carries "#ai";
+    never for real photos, the owner's pictures or the designed plain background (then the reel has no "AI Illustration" label)"""
+    try:
+        urls = json.loads(row.get("images") or "[]")
+    except Exception:
+        return False
+    for p in images or []:
+        m = re.fullmatch(r"img(\d+)\.jpg", Path(str(p)).name)
+        if m and 0 < int(m.group(1)) <= len(urls) and str(urls[int(m.group(1)) - 1]).endswith(AI_MARK):
+            return True
+    return False
+
+
 def fetch_images(row, work):
     """Trichy 360: ONE picture per reel (the reel makes its scenes from different moves / crops of it)"""
     urls = json.loads(row["images"])[:int((CONFIG.get("free_images") or {}).get("pictures_per_reel", 1))]      # owner 30 Oct: 2 per reel
@@ -1158,7 +1186,7 @@ def fetch_images(row, work):
     out = []
     for i, u in enumerate(urls, 1):
         try:
-            r = requests.get(u, timeout=120)
+            r = requests.get(bare_link(u), timeout=120)
             r.raise_for_status()
         except requests.HTTPError as e:      # owner 21 Nov (Coimbatore RN-502: a picture on the old, disabled Cloudinary account blocked the page)
             code = e.response.status_code if e.response is not None else 0
@@ -1356,6 +1384,7 @@ def reel_spec(row, spec, images):
 
 def render_reel(row, spec, images, work, voice_file=None):
     rs = reel_spec(row, spec, images)
+    rs["ai_pics"] = ai_pictures(row, images)      # owner 11 Dec: the small "AI Illustration" label (reel/reel4.py) on AI pictures only
     (work / "reel.json").write_text(json.dumps(rs, ensure_ascii=False))
     env = dict(os.environ)
     if voice_file:
@@ -2736,7 +2765,7 @@ def run_ready_reel(row, page):
     if LABEL[page] in (row.get("reel_link") or ""):
         return []
     try:
-        url = json.loads(row["images"])[0]
+        url = bare_link(json.loads(row["images"])[0])
         # owner reels are posted as they are (owner decision, 24 Oct): no technical checks
         caption = (row.get("caption") or "").strip()     # the .md caption exactly as the owner wrote it
         if DRY:
@@ -3454,7 +3483,7 @@ def auto_images():
                 f = work / "wide_1.jpg"
                 f.write_bytes(data)
                 made_total += 1
-                bridge_post("setImages", {"row": r["row"], "story_id": r["story_id"], "images": [upload(f, "image")]})
+                bridge_post("setImages", {"row": r["row"], "story_id": r["story_id"], "images": [ai_link(upload(f, "image"))]})
                 log("carousel news: wide picture queued:", r["story_id"])
                 continue
             except Exception as e:
@@ -3483,7 +3512,7 @@ def auto_images():
                     raise RuntimeError(str(last_err))
                 f = work / f"auto_{k}.jpg"
                 f.write_bytes(data)
-                urls.append(upload(f, "image"))
+                urls.append(ai_link(upload(f, "image")))
             made_total += len(prompts)
             bridge_post("setImages", {"row": r["row"], "story_id": r["story_id"], "images": urls})
             log("automatic images queued:", r["story_id"], len(urls))
@@ -3542,7 +3571,7 @@ def powercut_alert(rows, now=None):
                 v = str(d.get("reel") or "")
                 video = video or (re.search(r"https?://\S+", v).group(0) if re.search(r"https?://\S+", v) else "")
             video = video or str(row.get("reel_link") or "")
-            m_img = re.search(r"https?://\S+", str(row.get("images") or ""))
+            m_img = re.search(r"https?://[^\s\"'#\],]+", str(row.get("images") or ""))
             image = m_img.group(0) if m_img else ""
             head = str(row.get("headline_ta") or row.get("headline_en") or "")[:160]
             due.append((sid, head, f, why, mark, {"caption": caption, "video": video, "image": image,

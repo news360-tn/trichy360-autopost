@@ -1005,6 +1005,25 @@ def news_mood(spec):
     return "soft"
 
 
+AI_TAG_CSS = ("#ailbl{position:absolute;right:38px;top:284px;z-index:31;display:flex;align-items:center;gap:7px;padding:7px 15px 5px 11px;"
+              "border-radius:999px;background:rgba(7,20,51,.58);border:1.5px solid rgba(255,255,255,.5);color:#fff;"
+              "font:700 21px/1 'CT','NST',sans-serif;letter-spacing:.4px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.35);pointer-events:none}"
+              "#ailbl svg{flex:none;margin-top:-2px}#pin{max-width:790px}#pin span{max-width:710px}")
+AI_TAG_HTML = ('<div id="ailbl"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="#FFD233" d="M12 1.5l2.2 6.3 6.3 2.2-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-2.2z"/>'
+               '<path fill="#FFD233" d="M19 15l.9 2.6 2.6.9-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9z"/></svg><span>AI Illustration</span></div>')
+
+
+def ai_tag_on(spec):
+    """owner 11 Dec: a small "AI Illustration" label under the logo while the news plays - only when the reel shows a picture the AI
+    made (spec "ai_pics", set by poster/post.py from the "#ai" mark on the picture's link); config.json "reel_ai_tag": false switches it off"""
+    if not (spec or {}).get("ai_pics"):
+        return False
+    try:
+        return json.loads((Path(__file__).resolve().parent.parent / "poster" / "config.json").read_text()).get("reel_ai_tag", True) is not False
+    except Exception:
+        return True
+
+
 def build_html(spec, shots, sents, caps, hook_end, end_t, total, page):
     logo = f"file://{R.KIT.resolve() / page['logo']}"
     foot = f"file://{(Path(__file__).resolve().parent / 'assets' / page.get('footer', 'footer_trichy.png')).as_posix()}"
@@ -1044,10 +1063,11 @@ def build_html(spec, shots, sents, caps, hook_end, end_t, total, page):
                        "cycle": bool(views_test_cfg().get("cycle_pictures")),
                        "sum_a": (sents[-2]["a"] if len(sents) > 5 else sents[-1]["a"]) if len(sents) > 3 else end_t, "rows": len(rows) if summary else 0})
     style = reel_style(spec)
+    tag = ai_tag_on(spec)
     low = "#hook{top:900px}#hook .h1{font-size:88px}" if views_test_cfg().get("hook_low") and style != "P" else ""      # owner 27 Nov: headline under the picture's subject, not on it
-    html_ = f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}{STYLES.get(style, "")}{low}</style></head><body style="--acc:{acc}">
+    html_ = f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}{STYLES.get(style, "")}{low}{AI_TAG_CSS if tag else ""}</style></head><body style="--acc:{acc}">
 <div id="stage">{imgs}</div><div id="shade"></div><div id="flash"></div>
-<img id="plogo" src="{logo}">
+<img id="plogo" src="{logo}">{AI_TAG_HTML if tag else ""}
 <div id="hdr"><div><div class="nm">{page['name']}</div>
 <div class="sub"><span class="tag">{E(spec.get('cat', ''))}</span><span class="dt">{head_icon('calendar-days')}{E(spec['date'])}</span></div>{('<div class="src">' + head_icon('newspaper') + 'Source: ' + E(spec['source']) + '</div>') if spec.get('source') else ''}</div></div>
 <img id="foot" src="{foot}">
@@ -1086,6 +1106,7 @@ window.renderAt=function(t){{
   // pin + header always (until the end card)
   const live=t<D.end_t?1:0;
   ['pin','hdr','plogo'].forEach(id=>document.getElementById(id).style.opacity=live);
+  const al_=document.getElementById('ailbl'); if(al_)al_.style.opacity=live;      // owner 11 Dec: "AI Illustration" - with the news, not on the end card
   document.getElementById('pin').style.transform='scale('+(0.9+0.1*back(cl(t/0.35)))+')';
   // 5W cards: with the sentence they belong to (not during the hook)
   D.sents.forEach((s,i)=>{{

@@ -42,7 +42,7 @@ def images_of(row):
         imgs = json.loads(row.get("images") or "[]")
     except Exception:
         imgs = []
-    return [u for u in imgs if isinstance(u, str) and u.startswith("https://") and "NOIMAGE" not in u][:6]
+    return [u.split("#", 1)[0] for u in imgs if isinstance(u, str) and u.startswith("https://") and "NOIMAGE" not in u][:6]      # owner 11 Dec: without the "#ai" mark
 
 
 def english(row):
