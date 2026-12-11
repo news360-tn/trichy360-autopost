@@ -7,6 +7,8 @@ The posting job keeps itself running all day (a live run starts the next one), s
   YouTube details e-mail (owner 21 Nov: GitHub skipped every one - no "posted" e-mail came) from 12:30 / 21:30 IST when that
     e-mail did not run since 12:05 / 21:05
   Cloudinary clean-up when it has not run for 6 h 30 min (GitHub skipped 3 of its 4 runs a day)
+  power-cut check (owner 11 Dec) every 50 min, 05:45-22:15 IST: since 16 Nov GitHub started the hourly powercut.yml only 2-6 times a
+    day (it should run ~34), so our power-cut reels went out 6-15 h after the notice and the same cut on another page took the views
 It never posts anything itself, and never starts a job that is queued, running, or was started in the last 40-45 minutes.
 python poster/watchdog.py   (needs GH_TOKEN and GITHUB_REPOSITORY; DRY=1 prints what it would start)"""
 import datetime as d
@@ -152,11 +154,23 @@ def clean_due(now, clean_runs, minutes=390):
     return clean_runs is not None and not busy(clean_runs, now, minutes)
 
 
+PC_FROM, PC_TO, PC_EVERY = 5 * 60 + 45, 22 * 60 + 15, 50      # owner 11 Dec: power-cut notice check window (IST) and gap (minutes)
+
+
+def powercut_due(now, pc_runs):
+    """True inside 05:45-22:15 IST when no power-cut check is queued / running or started in the last PC_EVERY minutes"""
+    if pc_runs is None:
+        return False
+    ist = now.astimezone(IST)
+    hm = ist.hour * 60 + ist.minute
+    return PC_FROM <= hm < PC_TO and not busy(pc_runs, now, PC_EVERY)
+
+
 TOP5_FROM, TOP5_TO = 21 * 60 + 5, 21 * 60 + 50      # owner 28 Nov: the Top 5 reel (top5.yml, 21:00 IST): started here when GitHub did not
 
 
 def decide(now, rasi, gold, rasi_runs, gold_runs, round_wf, round_runs, pm=None, yt_runs=None, clean_runs=None, paused=False, rep_runs=None,
-           top5=None, top5_runs=None):
+           top5=None, top5_runs=None, pc_runs=None):
     """pure decision (tested): which jobs to start now. rasi / gold / pm: posted_today() result; *_runs: runs()"""
     ist = now.astimezone(IST)
     hm = ist.hour * 60 + ist.minute
@@ -182,6 +196,8 @@ def decide(now, rasi, gold, rasi_runs, gold_runs, round_wf, round_runs, pm=None,
         todo.append("cloudclean.yml")
     if report_due(now, rep_runs):
         todo.append("posted_report.yml")
+    if powercut_due(now, pc_runs):      # owner 11 Dec: the power-cut check no longer waits for GitHub's timer
+        todo.append("powercut.yml")
     return todo
 
 
@@ -197,7 +213,7 @@ def main():
     if top5 is None and top5_runs is not None:
         top5 = False      # no record yet: it was never posted
     todo = decide(now, rasi, gold, runs("rasipalan.yml"), runs("goldrate.yml"), round_wf, runs(round_wf) if round_wf else None, pm,
-                  runs("youtube.yml"), runs("cloudclean.yml"), all_paused(now), runs("posted_report.yml"), top5, top5_runs)
+                  runs("youtube.yml"), runs("cloudclean.yml"), all_paused(now), runs("posted_report.yml"), top5, top5_runs, runs("powercut.yml"))
     print(f"watchdog {now.astimezone(IST):%H:%M} IST: rasipalan posted={rasi} gold posted={gold} afternoon check={pm} round={round_wf}"
           f" -> {todo or 'nothing due'}")
     for wf in todo:
@@ -218,6 +234,8 @@ def main():
         elif wf == "posted_report.yml":
             start(wf)
         elif wf == "top5.yml":
+            start(wf, "dry=0")
+        elif wf == "powercut.yml":
             start(wf, "dry=0")
 
 
