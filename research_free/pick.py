@@ -952,6 +952,15 @@ def cmd_verify():
     if not rid or not rnd.get("decided"):
         log("verify: no decided round")
         return 0
+    min_age = int(os.environ.get("VERIFY_MIN_AGE_MIN", "0") or 0)      # owner 11 Dec: the next round checks the last one (posting timer on)
+    if min_age:
+        try:
+            age = (now() - datetime.datetime.fromisoformat(rnd["decided"]["at"])).total_seconds() / 60
+        except Exception:
+            age = min_age
+        if age < min_age:
+            log(f"verify {rid}: decided {int(age)} min ago - too new to judge (needs {min_age} min)")
+            return 0
     rows = []
     for a in ("queue", "recent"):
         try:

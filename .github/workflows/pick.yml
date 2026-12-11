@@ -67,6 +67,13 @@ jobs:
         run: |
           pip install -q requests googlenewsdecoder==0.2.2 pillow
           pip install -q opencv-contrib-python-headless==4.10.0.84 pillow-avif-plugin==1.4.6 || echo 'photo tools not installed'
+      - name: Did the last round post every picked news? (owner 11 Dec - with the posting timer on a round no longer waits 2.5 h on a GitHub machine, it is checked here by the next round)
+        if: env.PICK_DRY != '1'
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          mkdir -p research_free/results
+          VERIFY_MIN_AGE_MIN=100 python -u research_free/pick.py verify 2>&1 | tee -a research_free/results/pick.log || { echo "PREV_UNPOSTED=1" >> "$GITHUB_ENV"; echo "::warning::the last round has picked news still not posted - see NOT POSTED lines"; }
       - name: Read the latest Instagram insights (this round's news follow what viewers watch and share now)
         if: github.event_name != 'workflow_dispatch' || inputs.resume != '1'
         timeout-minutes: 8
@@ -143,6 +150,8 @@ jobs:
         if: env.PICK_DRY != '1'
         run: |
           set -o pipefail      # the verify exit code must pass through tee
+          TIMER_ON=0; since=$(date -u -d "-20 min" +%Y-%m-%dT%H:%M:%SZ); n=$(gh api "repos/$GH_REPO/actions/workflows/post.yml/runs?event=workflow_dispatch&per_page=30" --jq "[.workflow_runs[] | select(.display_title == \"Post (timer)\" and .created_at >= \"$since\")] | length" 2>/dev/null || echo 0); [ "${n:-0}" -gt 0 ] && TIMER_ON=1      # owner 11 Dec: the Apps Script posting timer is on
+          if [ "$TIMER_ON" = "1" ]; then python -u research_free/pick.py verify 2>&1 | tee -a research_free/results/pick.log && exit 0; echo "timer is on - its posting runs post the rest; the next round checks this one (no 2.5-hour wait on a GitHub machine)"; exit 0; fi
           for i in $(seq 1 30); do      # owner 2 Nov: posts are 12+ minutes apart - 2.5 hours for 8 news (was 1 hour)
             python -u research_free/pick.py verify 2>&1 | tee -a research_free/results/pick.log && exit 0
             gh api -X POST "repos/$GH_REPO/actions/workflows/post.yml/dispatches" -f ref=main -f "inputs[dry_run]=false" -f "inputs[prebuild]=false" >/dev/null 2>&1 || true      # post now, do not wait for GitHub's schedule
@@ -161,3 +170,4 @@ jobs:
         if: env.PICK_DRY != '1'
         run: |
           if grep -q "Traceback" research_free/results/pick.log research_free/results/pick_write.log 2>/dev/null; then echo "crash - see the logs"; exit 1; fi
+          if [ "${PREV_UNPOSTED:-}" = "1" ]; then echo "::error::the last round's picked news is still not posted (100+ minutes) - see 'NOT POSTED' lines in the first check"; exit 1; fi      # owner 11 Dec: fail loudly, as the 2.5-hour wait did
