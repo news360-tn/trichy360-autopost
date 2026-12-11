@@ -3,224 +3,108 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinakaran.com/district/trichy-111226-1",
-  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/10/peoples-court-to-be-held-tomorrow-in-trichy-district",
-  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/10/call-for-applications-from-lawyers-to-handle-atrocity-cases",
-  "candidate filter: collected=3",
-  "to write: 3 Trichy district candidates (max 3 stories)",
-  "round: top 3 of 3 candidates",
-  "candidates waiting: 3 Trichy; time left 79 min",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/11/unregulated-entry-of-heavy-vehicles-into-the-city-rise-in-accidents",
+  "candidate filter: collected=1",
+  "to write: 1 Trichy district candidates (max 1 stories)",
+  "round: top 1 of 1 candidates",
+  "candidates waiting: 1 Trichy; time left 79 min",
   "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
-  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
-  "try (N) manual=True: https://www.dinakaran.com/district/trichy-111226-1",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})",
   "posting job started at once",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
-  "NOT filed (N) திருச்சி மாவட்டத்தில் \nநாளை மக்கள் நீதிமன்றம்: duplicate after write",
-  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 2}, time left 78 min",
-  "filed: 2 Trichy district stories (target 3), reels only",
+  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 78 min",
+  "filed: 1 Trichy district stories (target 1), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":3,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":1,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.5-flash",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
-  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
-  "dead for this round: gemini/gemini-3-flash-preview",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok groq/openai/gpt-oss-120b (6s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "dead for this round: groq/openai/gpt-oss-120b",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "dead for this round: groq/openai/gpt-oss-120b",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok groq/qwen/qwen3.8-27b (1s)",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok groq/qwen/qwen3.8-27b (4s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "ok groq/qwen/qwen3.8-27b (4s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "switching away from groq/qwen/qwen3.8-27b for 10 min",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "ok anthropic/claude-haiku-5-5"
+  "ok groq/qwen/qwen3.8-27b (2s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
  ],
  "stories": [
   {
-   "tamil_headline": "திருச்சி மாவட்டக் கோர்ட்டுகளில் நாளை தேசிய மக்கள் நீதிமன்றம்: வழக்குகளுக்கு சமரச தீர்வு",
-   "english_headline": "National People's Court tomorrow (12 Dec) in Trichy district courts, including Manapparai, Thuraiyur, Lalgudi, Musiri, Srirangam and Thottiyam taluks",
-   "category": "Government & Services",
-   "location": "Trichy district court complex, Manapparai, Thuraiyur, Lalgudi, Musiri, Srirangam and Thottiyam taluk courts, Trichy district",
+   "tamil_headline": "திருச்சி நகருக்குள் கனரக வாகனங்களால் விபத்துகள் அதிகரிப்பு",
+   "english_headline": "Heavy vehicles entering Trichy city without control; accidents rising",
+   "category": "Crime & Safety",
+   "location": "Trichy city, Trichy district",
    "importance": "High",
-   "scope": "district",
+   "scope": "local",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "நீதிமன்றம்",
-    "loc": "திருச்சி மாவட்டம்",
-    "hl1": "நாளை தேசிய மக்கள் நீதிமன்றம்",
-    "hl2": "டிச. 12 - சமரசத்தில் தீர்வு",
+    "cat": "சாலை விபத்து",
+    "loc": "திருச்சி நகரம்",
+    "hl1": "திருச்சி விபத்துகள் அதிகரிப்பு",
+    "hl2": "லாரி விபத்துகள் 14%",
     "slides": [
      {
-      "title": "எப்போது, எங்கே?",
+      "title": "என்ன நடக்கிறது?",
       "lines": [
-       "நாளை <b>12 டிசம்பர்</b> தேசிய மக்கள் நீதிமன்றம்",
-       "திருச்சி மாவட்ட கோர்ட் வளாகம் உட்பட",
-       "மணப்பாறை, துறையூர், லால்குடி, முசிறி, ரங்கம், தொட்டியம்"
+       "லாரிகள் சம்பந்தப்பட்ட அபாயகர விபத்துகள் அதிகரிப்பு",
+       "2026 அக்டோபர் வரை <b>137</b> அபாயகர விபத்துகள்",
+       "2024இல் <b>159</b>, 2025இல் <b>175</b> விபத்துகள் பதிவு"
       ]
      },
      {
-      "title": "எந்த வழக்குகள்?",
+      "title": "லாரிகளால் அதிக",
       "lines": [
-       "உரிமையியல், விவாகரத்து தவிர பிற குடும்பநல வழக்குகள்",
-       "சமரசம் செய்யக்கூடிய குற்றவியல் வழக்குகள்",
-       "விபத்து இழப்பீடு, காசோலை மோசடி, வங்கிக் கடன், தொழிலாளர்"
+       "லாரிகள் சம்பந்தப்பட்ட விபத்துகள் <b>14%</b> ஆக உயர்வு",
+       "கடந்த 3 ஆண்டுகளில் முதல் முறை இரட்டை இலக்கம்",
+       "4 விபத்துகளில் ஓட்டுநர், நடத்துநர் உயிரிழப்பு"
       ]
      },
      {
-      "title": "எப்படி",
+      "title": "தடை இருந்தும்",
       "lines": [
-       "வழக்காடிகள் வக்கீல்கள் மூலம் சம்மந்தப்பட்ட கோர்ட்டில்",
-       "<b>டிச. 1 முதல் 11 வரை</b> அமர்வுகள் அமைக்கப்பட்டுள்ளன",
-       "இருதரப்பும் பேசி சுமூகத் தீர்வு காணலாம்"
+       "காலை 7 முதல் இரவு 9 மணி வரை நகருக்குள் லாரி தடை",
+       "இந்தக் கட்டுப்பாடு பின்பற்றப்படவில்லை",
+       "பகல் நேரத்திலும் லாரிகள் நகருக்குள் வருகின்றன"
       ]
      },
      {
-      "title": "முக்கியத் தகவல்",
+      "title": "பாதுகாப்புக்கு",
       "lines": [
-       "மக்கள் நீதிமன்ற முடிவுக்கு மேல்முறையீடு இல்லை",
-       "செலுத்திய கோர்ட் கட்டணம் முழுமையாகத் திரும்பப் பெறலாம்",
-       "சந்தேகம்: <b>0431-2460125</b> (மாவட்ட சட்டப்பணிகள் ஆணைக்குழு)"
+       "போக்குவரத்து போலீசார் நகர எல்லைகளைக் கண்காணிக்க வேண்டும்",
+       "வேகத்தடை, ஒளிரும் விளக்கு, எச்சரிக்கை பலகைகள் அவசியம்",
+       "காலை 9-12, மாலை 6-9 மணியில் கவனமாக ஓட்டுங்கள்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "நாளை டிசம்பர் 12ஆம் தேதி திருச்சி மாவட்டக் கோர்ட்டுகளில் தேசிய மக்கள் நீதிமன்றம் நடைபெறுகிறது. திருச்சி மாவட்ட கோர்ட் வளாகத்திலும், மணப்பாறை, துறையூர், லால்குடி, முசிறி, ரங்கம், தொட்டியம் தாலுகா கோர்ட்டுகளிலும் இந்த நீதிமன்றம் நடைபெறும். மாவட்ட முதன்மை அமர்வு நீதிபதி கிறிஸ்டோபர் இதைத் தெரிவித்துள்ளார். உரிமையியல் வழக்குகள், விவாகரத்து தவிர பிற குடும்பநல வழக்குகள், சமரசம் செய்யக்கூடிய குற்றவியல் வழக்குகள் ஆகியவை எடுத்துக்கொள்ளப்படும். மோட்டார் வாகன விபத்து இழப்பீடு, காசோலை மோசடி, வங்கிக் கடன், தொழிலாளர் நல, நுகர்வோர் வழக்குகளும் விசாரிக்கப்பட்டு சமரசமாக முடிக்கப்படும். வழக்காடிகள் தங்கள் வக்கீல்கள் மூலம் சம்மந்தப்பட்ட கோர்ட்டில் வழக்கை இந்த அமருக்கு அனுப்பக் கோரலாம். டிசம்பர் 1ஆம் தேதி முதல் 11ஆம் தேதி வரை இதற்காக அமர்வுகள் அமைக்கப்பட்டுள்ளன. மக்கள் நீதிமன்ற முடிவுக்கு மேல்முறையீடு கிடையாது. முடிக்கப்படும் வழக்குகளுக்குச் செலுத்திய கோர்ட் கட்டணம் முழுமையாகத் திரும்பப் பெறலாம். சந்தேகங்களுக்கு 0431-2460125 என்ற எண்ணில் மாவட்ட சட்டப்பணிகள் ஆணைக்குழுவைத் தொடர்பு கொள்ளலாம். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "⚖️ நாளை தேசிய மக்கள் நீதிமன்றம்: திருச்சி மாவட்டக் கோர்ட்டுகளில் சமரசத் தீர்வு\n\n📰 முழு விவரம்:\nதிருச்சி மாவட்ட கோர்ட் வளாகம் மற்றும் மணப்பாறை, துறையூர், லால்குடி, முசிறி, ரங்கம், தொட்டியம் தாலுகா கோர்ட்டுகளில் நாளை (டிச. 12) தேசிய மக்கள் நீதிமன்றம் நடைபெறுகிறது. மாவட்ட முதன்மை அமர்வு நீதிபதி கிறிஸ்டோபர் இதைத் தெரிவித்துள்ளார்.\nஉரிமையியல் வழக்குகள், விவாகரத்து தவிர பிற குடும்பநல வழக்குகள், சமரசம் செய்யக்கூடிய குற்றவியல் வழக்குகள், மோட்டார் வாகன விபத்து இழப்பீடு, காசோலை மோசடி, வங்கிக் கடன், தொழிலாளர் நல, நுகர்வோர் வழக்குகள் எடுத்துக்கொள்ளப்பட்டு சமரசமாக முடிக்கப்படும்.\nவழக்காடிகள் தங்கள் வக்கீல்கள் மூலம் சம்மந்தப்பட்ட கோர்ட்டில் வழக்கை இந்த அமர்வுக்கு அனுப்பக் கோரலாம். இதற்காக டிசம்பர் 1 முதல் 11 வரை நீதிபதிகள் அமர்வுகள் அமைக்கப்பட்டுள்ளன.\n\n📍 இடம்: திருச்சி மாவட்ட கோர்ட் வளாகம், மணப்பாறை, துறையூர், லால்குடி, முசிறி, ரங்கம், தொட்டியம் கோர்ட்டுகள்\n🗓️ நாள்: டிசம்பர் 12, 2026\n📞 தொடர்புக்கு: 0431-2460125 (திருச்சி மாவட்ட சட்டப்பணிகள் ஆணைக்குழு)\nℹ️ மக்கள் கவனத்திற்கு: மக்கள் நீதிமன்ற முடிவுக்கு மேல்முறையீடு இல்லை. முடிக்கப்பட்ட வழக்குகளின் கோர்ட் கட்டணம் முழுமையாகத் திரும்பப் பெறலாம்.\n\nTrichy National People's Court tomorrow 12 Dec | Trichy news\n📍 திருச்சி மாவட்டம் | 12 டிசம்பர் 2026\n\nதேவைப்படுவோருக்கு Share செய்யுங்கள்\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Manapparai",
-   "prompts": "A row of litigants and lawyers in black coats and white shirts walks up the steps of the Trichy district court complex, carrying case files and bundles of papers under bright morning sunlight. The courthouse is a large cream-and-ochre government building with tall columns, arched doorways and a flagpole above the entrance, set against a clear deep-blue sky with a few soft clouds. The people are seen from behind and far away: women in colourful cotton sarees in red, green and yellow, men in white shirts and black coats, some holding files in their arms. A clean wide stone plaza fills the foreground, with a few potted green plants at the steps and a neat row of parked two-wheelers at the side. The main subject, the group climbing toward the courtroom doors, sits large and central in the frame. Warm golden daylight, rich natural colours, crisp detail, professional DSLR look at 35 mm, eye level, a single clear board at the gate reading DISTRICT COURT COMPLEX. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up of a wooden table inside a government courtroom, covered with neatly stacked case files tied with red and yellow tape, reading glasses and a steel water tumbler beside them. Behind the table a row of empty chairs, a slow ceiling fan above, and cream-painted walls with a tall wooden door in soft morning light through high windows. In the blurred background two figures in formal dress, a lawyer in black coat and a court clerk in a white shirt, sit at a distance, seen from behind. The colours are vivid but natural: deep brown wood, golden-yellow file tapes, green potted plant on the sill. Strong light and shadow, high dynamic range, crisp detail, professional DSLR at 35 mm, eye level, the stack of files large in the centre of the frame. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinakaran.com/district/trichy-111226-1",
-   "published": "2026-12-11T05:03:33+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: slides_spec.loc 'திருச்சி மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 11 attempt(s), 1 validator problem(s)",
+   "reel_script": "திருச்சி நகருக்குள் லாரிகளால் விபத்துகள் அதிகரித்து வருகின்றன. 2026 அக்டோபர் வரை லாரிகள் சம்பந்தப்பட்ட அபாயகர விபத்துகள் 14 சதவீதமாக உயர்ந்துள்ளன. கடந்த மூன்று ஆண்டுகளில் முதல் முறையாக இந்த எண்ணிக்கை இரட்டை இலக்கத்தைத் தாண்டியுள்ளது. ஒட்டுமொத்த அபாயகர விபத்துகள் ஓரளவு குறைந்திருந்தாலும், நகரில் லாரி விபத்துகள் கூடியுள்ளன. 2024இல் 159, 2025இல் 175 அபாயகர விபத்துகள் பதிவாகின. 2026 அக்டோபர் வரை 137 விபத்துகள் பதிவாகியுள்ளன. லாரிகள் சம்பந்தப்பட்ட நான்கு அபாயகர விபத்துகளில் வாகன ஓட்டிகளும் நடத்துநர்களும் உயிரிழந்துள்ளனர். காலை 7 மணி முதல் இரவு 9 மணி வரை லாரிகள் நகருக்குள் நுழையத் தடை உள்ளது. ஆனால் இந்தக் கட்டுப்பாடு பின்பற்றப்படவில்லை என்று சாலைப் பயனீட்டாளர்கள் கூறுகின்றனர். போக்குவரத்து போலீசார் நகர எல்லைகளைக் கண்காணித்து, பகல் நேரத்தில் கனரக வாகனங்கள் நகருக்குள் வருவதைத் தடுக்க வேண்டும் என அவர்கள் கோருகின்றனர். வேகத்தடை, ஒளிரும் விளக்கு, எச்சரிக்கைப் பலகைகள் இருந்தால் விபத்துகளைக் குறைக்க முடியும். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚛 திருச்சி நகருக்குள் லாரி விபத்துகள் அதிகரிப்பு: 14% ஆக உயர்வு\n\n📰 முழு விவரம்:\nகட்டுப்பாடின்றி, விதிகளை மீறி பகல் நேரத்தில் நகருக்குள் வரும் கனரக வாகனங்களால் விபத்துகள் அதிகரித்துள்ளன. 2026 அக்டோபர் நிலவரப்படி ஒட்டுமொத்த அபாயகர விபத்துகள் ஓரளவு குறைந்திருந்தாலும், திருச்சி நகரில் லாரிகள் சம்பந்தப்பட்ட அபாயகர விபத்துகள் அதிகரித்துள்ளன.\n2024இல் 159, 2025இல் 175 அபாயகர விபத்துகள் பதிவாயின. 2026 அக்டோபர் வரை 137 விபத்துகள் பதிவாகியுள்ளன. கடந்த 2 ஆண்டுகளில் மாதத்துக்கு 14-14.5 ஆக இருந்த சராசரி விபத்துகள் தற்போது மாதத்துக்கு 13 ஆகக் குறைந்துள்ளது.\nபேருந்து, ஆட்டோ, இருசக்கர வாகனங்களின் பங்களிப்பு ஒரே மாதிரியாக இருந்தாலும், லாரி சம்பந்தப்பட்ட அபாயகர விபத்துகள் கடந்த 2 ஆண்டுகளில் 8-9 சதவீதத்திலிருந்து 2026இல் 14 சதவீதமாக உயர்ந்துள்ளன. கனரக வாகனங்கள் சம்பந்தப்பட்ட நான்கு அபாயகர விபத்துகளில் வாகன ஓட்டிகள், நடத்துநர்களும் உயிரிழந்துள்ளனர்.\nகட்டுமானத் தளங்கள், மொத்த விற்பனைக் கடைகளுக்குச் செல்லும் லாரிகள் 24 மணி நேரமும் நகர சாலைகளைப் பயன்படுத்துகின்றன. காலை 7 முதல் இரவு 9 மணி வரை லாரிகள் நகருக்குள் நுழையத் தடை இருந்தும் அது பின்பற்றப்படவில்லை.\nவயலூர் சாலை, திருச்சி-திண்டுக்கல் தேசிய நெடுஞ்சாலை, தென்னூர் நெடுஞ்சாலை, சாஸ்திரி சாலையில் பீக் ஹவர்ஸில் லாரிகள் அதிகம் செல்கின்றன. அண்மையில் கருமண்டபத்தில் இரண்டு லாரி விபத்துகளும், தில்லைநகர் பிரதான சாலையில் ஒரு விபத்தும் பதிவாகின. காலை 9-12, மாலை 6-9 மணி நேரங்களில் விபத்துகள் அதிகம்.\nகடந்த 2 ஆண்டுகளில் தேசிய, மாநில நெடுஞ்சாலைகளில் மொத்த அபாயகர விபத்துகள் 46 சதவீதமாகவும், நகரச் சாலைகளில் 41 சதவீதமாகவும் பதிவாகியுள்ளன.\nகவனக்குறைவு, கவனிக்கப்படாத சாலைகள், சாலை விதி மீறல் ஆகியவையே விபத்துகளுக்கு முக்கியக் காரணங்கள் என சாலைப் பயனீட்டாளர் நலக்குழு ஒருங்கிணைப்பாளர் அய்யாரப்பன் கூறினார். போக்குவரத்து போலீசார் நகர எல்லைகளைக் கண்காணிக்க வேண்டும் என அவர் வலியுறுத்துகிறார்.\nவேகத்தடை, ஒளிரும் விளக்கு, எச்சரிக்கைப் பலகை, இரும்புத் தடுப்புகள் இருந்தால் விபத்துகளைக் குறைக்க முடியும். சாலைகள் பராமரிப்பின்றி இருப்பதும், இரவில் போதிய வெளிச்சம் இல்லாததும் பல விபத்துகளுக்குக் காரணம்.\n\nTrichy heavy vehicle accidents rising in city | Trichy news\n📍 திருச்சி நகரம், திருச்சி மாவட்டம் | 11 டிசம்பர் 2026\n\nநண்பர்களுடன் Share செய்யுங்கள் 🙏\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Trichy",
+   "prompts": "A large heavy lorry dominates the center of a congested Trichy city street, moving slowly amidst traffic. The scene is set on a busy urban road, likely near Karumandapam or Thillainagar, with typical Trichy architecture including shopfronts and overhead wires. Several two-wheelers and autorickshaws are squeezed around the lorry, highlighting the lack of space. A few pedestrians stand on the narrow footpath, watching the traffic. The lorry is loaded with goods, possibly for a construction site or wholesale shop. Bright midday sun casts sharp shadows, emphasizing the dust and heat. Colors are vivid: the lorry’s body is a mix of faded red and yellow, contrasting with the blue and white of nearby buses and autos. The mood is tense and chaotic, reflecting the rising accidents. Professional DSLR, 35 mm lens, eye-level shot, capturing the lorry’s size and the tight traffic conditions. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of a damaged lorry bumper and a scattered cargo item on the asphalt, indicating a recent minor collision. The background shows a blurred view of a busy Trichy street with moving two-wheelers and a distant police jeep. The focus is on the dented metal and the debris, symbolizing the rising lorry-related accidents. The light is bright, highlighting the scratches and dust on the vehicle. Colors are muted in the damaged area but vibrant in the background traffic. The scene conveys the physical impact of uncontrolled heavy vehicles. Professional DSLR, macro lens, low angle, focusing on the details of the damage while keeping the context of the city street visible. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of a congested intersection in Trichy, possibly near the Trichy-Tindukal National Highway, with multiple lorries and buses navigating the tight space. The road is lined with shops and trees, typical of Trichy’s urban landscape. Traffic is dense, with two-wheelers weaving through the gaps. A few pedestrians are visible on the sidewalks. The sky is clear blue with a few clouds, and the sun is high, creating strong contrasts. The scene captures the scale of the problem: heavy vehicles dominating the city roads during peak hours. Colors are rich and natural, with the green of trees and the varied hues of vehicles. The mood is busy and slightly stressful, reflecting the daily reality for Trichy residents. Professional DSLR, 35 mm lens, slightly high angle, providing a comprehensive view of the traffic congestion. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/11/unregulated-entry-of-heavy-vehicles-into-the-city-rise-in-accidents",
+   "published": "2026-12-11T09:00:00+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script has numbers without their meaning (159); write what each number is: '15 வயது', '30 பாட்டில்கள்', 'அக்டோபர் 26ஆம் தேதி'",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261211/91e5edcf39517553.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261211/c646fb1bac1ce6e4.jpg"
-   ]
-  },
-  {
-   "tamil_headline": "திருச்சியில் வன்கொடுமை வழக்குகளை நடத்த வழக்குரைஞர்களுக்கு அழைப்பு",
-   "english_headline": "Trichy district invites lawyers to apply for panel to conduct SC/ST Act cases; last date 31st",
-   "category": "Government & Services",
-   "location": "Trichy district collectorate, Trichy district",
-   "importance": "High",
-   "scope": "",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "அரசு அறிவிப்பு",
-    "loc": "திருச்சி மாவட்ட ஆட்சியர் அலுவலகம்",
-    "hl1": "திருச்சி மாவட்ட வழக்குரைஞர் விண்ணப்பம்",
-    "hl2": "<b>31-ஆம் தேதி</b> மாலை",
-    "slides": [
-     {
-      "title": "என்ன அறிவிப்பு?",
-      "lines": [
-       "வன்கொடுமை வழக்குகளை நடத்த 5 மூத்த வழக்குரைஞர்கள் குழு",
-       "அரசாணை <b>எண் 31</b>, 22.01.2026 அன்று வெளியிடப்பட்டது",
-       "பட்டியல் இனத்தவர், பழங்குடியினர் வன்கொடுமைகள்"
-      ]
-     },
-     {
-      "title": "தகுதிகள்",
-      "lines": [
-       "குறைந்தபட்சம் <b>7 ஆண்டுகள்</b> தொடர்ச்சியான வழக்குரைஞர் அனுபவம்",
-       "குற்றவியல் வழக்குகளில், குறிப்பாக இச்சட்ட வழக்குகளில் போதிய",
-       "வயது <b>60-க்குள்</b> இருக்க வேண்டும்"
-      ]
-     },
-     {
-      "title": "எப்படி",
-      "lines": [
-       "விருப்பக் கடிதத்துடன் விவரங்களை நிரப்பிய படிவங்களை",
-       "படிவங்கள் <b>6 பிரதிகள்</b>; பாஸ்போர்ட் அளவு புகைப்படம் <b>2</b>",
-       "சமர்ப்பிக்க வேண்டிய இடம்: ஆட்சியர் அலுவலகம் (டி-பிரிவு)"
-      ]
-     },
-     {
-      "title": "கடைசி நாள்",
-      "lines": [
-       "கடைசி நாள்: <b>31-ஆம் தேதி</b> மாலை <b>5.45 மணி</b>",
-       "மேலும் விவரங்களுக்கு ஆட்சியர் அலுவலகம் (டி-பிரிவு) அணுகவும்",
-       "மாவட்ட ஆட்சியர் பிரத்திக் தாயள் தெரிவித்துள்ளார்"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "திருச்சி மாவட்டத்தில் வன்கொடுமை வழக்குகளை நடத்த வழக்குரைஞர்கள் விண்ணப்பிக்க அழைப்பு விடுக்கப்பட்டுள்ளது. 31ஆம் தேதி மாலை 5.45 மணிக்குள் விண்ணப்பங்களைச் சமர்ப்பிக்க வேண்டும். தமிழக அரசு 22.01.2026 அன்று வெளியிட்ட அரசாணை எண் 31-இன் கீழ் இந்தக் குழு அமைக்கப்பட உள்ளது. பட்டியல் இனத்தவர், பழங்குடியினர் வன்கொடுமைகள் தடுப்புச் சட்டம், 1989 தொடர்பான குற்றவியல் வழக்குகளை நடத்த 5 மூத்த வழக்குரைஞர்கள் கொண்ட குழு அமைக்கப்படுகிறது. விண்ணப்பிக்க குறைந்தபட்சம் 7 ஆண்டுகள் தொடர்ச்சியான வழக்குரைஞர் அனுபவம் தேவை. குற்றவியல் வழக்குகளில், குறிப்பாக இச்சட்டத்தின் கீழ் பதிவு செய்யப்பட்ட வழக்குகளில் போதிய அனுபவமும் இருக்க வேண்டும். வயது 60-க்குள் இருக்க வேண்டும். தமிழ்நாடு மாநில நீதிமன்றங்களில் வழக்குரைஞர் தொழில் புரியும் வழக்குரைஞர்கள் விண்ணப்பிக்கலாம். விருப்பக் கடிதத்துடன் உரிய விவரங்களை நிரப்பிய படிவங்களை 6 பிரதிகளாகவும், இரண்டு பாஸ்போர்ட் அளவு புகைப்படங்களுடனும் ஆட்சியர் அலுவலகத்தில் (டி-பிரிவு) சமர்ப்பிக்க வேண்டும். மேலும் விவரங்களுக்கு ஆட்சியர் அலுவலகத்தை (டி-பிரிவு) அணுகுமாறு மாவட்ட ஆட்சியர் பிரத்திக் தாயள் தெரிவித்துள்ளார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "📢 திருச்சியில் வன்கொடுமை வழக்குகளை நடத்த வழக்குரைஞர்களுக்கு அழைப்பு: டிசம்பர் 31 கடைசி நாள்\n\n📰 முழு விவரம்:\nதிருச்சி மாவட்டத்தில் பட்டியல் இனத்தவர், பழங்குடியினர் (வன்கொடுமைகள் தடுப்புச்) சட்டம், 1989 தொடர்பான குற்றவியல் வழக்குகளை நடத்த 5 சிறந்த மூத்த வழக்குரைஞர்கள் கொண்ட குழு அமைக்கப்பட உள்ளது. தமிழக அரசு 22.01.2026 அன்று வெளியிட்ட அரசாணை எண் 31-இன் கீழ் இந்தக் குழு அமைகிறது.\nவிண்ணப்பிக்க குறைந்தபட்சம் 7 ஆண்டுகள் தொடர்ச்சியான வழக்குரைஞர் அனுபவமும், குற்றவியல் வழக்குகளில், குறிப்பாக இச்சட்டத்தின் கீழ் வழக்குகளை நடத்திய போதிய அனுபவமும் இருக்க வேண்டும். வயது 60-க்குள் இருக்க வேண்டும்.\nதமிழ்நாடு மாநில நீதிமன்றங்களில் வழக்குரைஞர் தொழில் புரியும் விருப்பமுள்ள வழக்குரைஞர்கள் விண்ணப்பிக்கலாம். விருப்பக் கடிதத்துடன் உரிய விவரங்களைப் பூர்த்தி செய்த படிவங்களை 6 பிரதிகளாகவும், இரண்டு பாஸ்போர்ட் அளவு புகைப்படங்களுடனும் ஆட்சியர் அலுவலகத்தில் (டி-பிரிவு) சமர்ப்பிக்க வேண்டும்.\n📅 கடைசி நாள்: 31ஆம் தேதி மாலை 5.45 மணி\n🏢 சமர்ப்பிக்கும் இடம்: திருச்சி மாவட்ட ஆட்சியர் அலுவலகம் (டி-பிரிவு)\n📞 மேலும் விவரங்களுக்கு ஆட்சியர் அலுவலகத்தை (டி-பிரிவு) அணுகவும்.\nமாவட்ட ஆட்சியர் பிரத்திக் தாயள் தெரிவித்துள்ளார்.\n\nTrichy lawyers invited to apply for SC/ST Act case panel | Trichy news\n📍 திருச்சி மாவட்டம் | 11 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Trichy",
-   "prompts": "A group of lawyers in black coats and white shirts stands in a queue at the entrance of the Trichy district collectorate office, a government building with a wide front verandah, tall pillars and a row of arched windows. Several applicants hold brown files and envelopes of application forms against their chests, and one of them is holding a small bundle of passport photos. They are seen from behind and slightly to the side, far enough to keep them anonymous. Above the gate a clear board reads COLLECTORATE OFFICE TRICHY, and a few parked two-wheelers sit at the edge of the compound. It is bright late-morning sun with a clear deep-blue sky and a few white clouds, strong light and shadow on the pale yellow building walls, and the mood is calm, official and orderly. Shot on a professional DSLR at 35 mm, eye level, with the main building and the lawyers large and centred and a clean paved foreground. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail of a stack of application forms and passport-size photos resting on a wooden counter at the reception desk of the Trichy district collectorate, with a green-bordered government form on top and a steel tray beside it. Blurred in the background, a khaki-uniformed government clerk sits at a desk with a ledger open, and a sunlit window with cream curtains lets in soft warm daylight. The form paper is crisp white, the wood is rich brown, and there are no readable letters apart from the official board in the background. Calm, respectful mood with natural, slightly muted tones. Shot on a professional DSLR at 35 mm, eye level, with the stack of forms large and centred and a clean wooden foreground. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/10/call-for-applications-from-lawyers-to-handle-atrocity-cases",
-   "published": "2026-12-11T03:29:30+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 0 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261211/d4361f791dd0bce2.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261211/e0c9c9520cea31bd.jpg"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261211/863e44b86daa4b99.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261211/ad09e69ad2ed9893.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261211/5c1c7e17228f32f9.jpg"
    ]
   }
  ]
