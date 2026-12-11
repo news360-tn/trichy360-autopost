@@ -3,76 +3,200 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.maalaimalar.com/news/tamilnadu/gold-being-transported-on-a-government-bus-without-proper-documentation-has-been-seized",
-  "candidate filter: collected=1",
-  "to write: 1 Trichy district candidates (max 1 stories)",
-  "round: top 1 of 1 candidates",
-  "candidates waiting: 1 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.maalaimalar.com/news/tamilnadu/gold-being-transp",
-  "NOT filed (N) அரசு பஸ்சில் உரிய ஆவணமின்றி கொண்டு செல்லப்பட்ட ½ க: not Trichy district news (the story's first lines name another place and no Trichy place)",
-  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 0}, time left 75 min",
-  "filed: 0 Trichy district stories (target 1), reels only",
+  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/guntur-tirupati-express-train-to-trichy-neet-tipu/4400631",
+  "manual link added: https://www.dinakaran.com/news/committee-inspection-temples",
+  "candidate filter: collected=2",
+  "to write: 2 Trichy district candidates (max 2 stories)",
+  "round: top 2 of 2 candidates",
+  "candidates waiting: 2 Trichy; time left 79 min",
+  "try (N) manual=True: https://www.dinakaran.com/news/committee-inspection-temples",
+  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/guntur-tirupa",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})",
+  "posting job started at once",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 5})",
+  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 77 min",
+  "filed: 2 Trichy district stories (target 2), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":1,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":2,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "poor answer - skipped for 30 min: gemini/gemini-3.6-flash",
-  "ok gemini/gemini-3.5-flash (18s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3.5-flash (14s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3.5-flash (17s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
-  "ok gemini/gemini-3-flash-preview (16s)",
+  "ok gemini/gemini-3-flash-preview (9s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok gemini/gemini-3.6-flash (21s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok gemini/gemini-3-flash-preview (13s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3-flash-preview (14s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3-flash-preview (17s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok gemini/gemini-3-flash-preview (10s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
-  "ok groq/openai/gpt-oss-120b (5s)",
+  "ok gemini/gemini-3-flash-preview (10s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok anthropic/claude-haiku-5-5",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "switching away from groq/openai/gpt-oss-120b for 10 min",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok groq/qwen/qwen3.8-27b (0s)",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok groq/qwen/qwen3.8-27b (0s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok groq/qwen/qwen3.8-27b (5s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok groq/qwen/qwen3.8-27b (2s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "ok groq/qwen/qwen3.8-27b (0s)",
+  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok groq/qwen/qwen3.8-27b (1s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "switching away from groq/qwen/qwen3.8-27b for 10 min",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok anthropic/claude-haiku-5-5"
  ],
- "stories": []
+ "stories": [
+  {
+   "tamil_headline": "குண்டூர் – திருப்பதி விரைவு ரயில் திருச்சி வரை நீட்டிப்பு",
+   "english_headline": "Guntur-Tirupati express train extended to Trichy from the 16th",
+   "category": "Roads & Transport",
+   "location": "Trichy, Trichy district",
+   "importance": "Medium",
+   "scope": "district",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "ரயில் சேவை",
+    "loc": "திருச்சி",
+    "hl1": "திருச்சி வரை ரயில் நீட்டிப்பு",
+    "hl2": "16ம் தேதி முதல்",
+    "slides": [
+     {
+      "title": "எப்போது?",
+      "lines": [
+       "குண்டூர் – திருப்பதி விரைவு ரயில், <b>16ம் தேதி</b> முதல்",
+       "<b>17ம் தேதி</b> முதல் திருச்சியில் இருந்து குண்டூருக்கு இயக்கம்",
+       "தெற்கு ரயில்வே பயனாளர் ஆலோசனைக் குழு தகவல்"
+      ]
+     },
+     {
+      "title": "ஏன் நீட்டிப்பு?",
+      "lines": [
+       "பயணியரின் தேவை அதிகரித்துள்ளது",
+       "பயணியர் கோரிக்கைக்கு ரயில்வே அமைச்சகம் ஒப்புதல்",
+       "ரயில்வே வாரியத்தின் ஒப்புதலுக்குப் பின் அறிவிப்பு"
+      ]
+     },
+     {
+      "title": "வழித்தடம்",
+      "lines": [
+       "காட்பாடி, வேலூர் கன்டோன்மென்ட், ஆரணி ரோடு",
+       "போளூர், திருவண்ணாமலை, திருக்கோவிலூர்",
+       "விழுப்புரம், விருத்தாசலம், அரியலூர், ஸ்ரீரங்கம் வழியாக"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "குண்டூர் – திருப்பதி விரைவு ரயில் திருச்சி வரை நீட்டிக்கப்படுகிறது. 16ம் தேதி முதல் இந்த ரயில் திருச்சி வரை இயக்கப்படும். மேலும், 17ம் தேதி முதல் திருச்சியில் இருந்து திருப்பதி வழியாக குண்டூருக்கும் இயக்கப்படும். பயணியரின் தேவை அதிகரித்ததால், இந்த நீட்டிப்புக்கு ரயில்வே அமைச்சகம் கடந்த சில மாதங்களுக்கு முன் ஒப்புதல் அளித்தது. இதையடுத்து, ரயில்வே வாரியத்தின் ஒப்புதலைத் தொடர்ந்து இந்த முடிவு அறிவிக்கப்பட்டதாக தெற்கு ரயில்வே பயனாளர் ஆலோசனைக் குழு உறுப்பினர் ஜாபர் அலி தெரிவித்தார். இந்த ரயில் தமிழகத்தில் காட்பாடி, வேலூர் கன்டோன்மென்ட், ஆரணி ரோடு, போளூர், திருவண்ணாமலை, திருக்கோவிலூர், விழுப்புரம், விருத்தாசலம், அரியலூர், ஸ்ரீரங்கம் வழியாக திருச்சி செல்லும். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚆 குண்டூர் – திருப்பதி விரைவு ரயில் திருச்சி வரை நீட்டிப்பு\n\n📰 முழு விவரம்:\nகுண்டூர் – திருப்பதி இடையே இயக்கப்படும் தினசரி விரைவு ரயில், 16ம் தேதி முதல் திருச்சி வரை நீட்டித்து இயக்கப்படுகிறது.\n17ம் தேதி முதல் திருச்சியில் இருந்து திருப்பதி வழியாக குண்டூருக்கும் இயக்கப்படும்.\nபயணியரின் தேவை அதிகரித்ததால், நீட்டிப்புக் கோரிக்கைக்கு ரயில்வே அமைச்சகம் ஒப்புதல் அளித்தது.\n🛤️ வழித்தடம்: காட்பாடி, வேலூர் கன்டோன்மென்ட், ஆரணி ரோடு, போளூர், திருவண்ணாமலை, திருக்கோவிலூர், விழுப்புரம், விருத்தாசலம், அரியலூர், ஸ்ரீரங்கம் வழியாக திருச்சி.\n\nGuntur-Tirupati express extended to Trichy | Trichy news\n📍 திருச்சி, திருச்சி மாவட்டம்\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Srirangam #TrichyNews #திருச்சி",
+   "prompts": "A long, multi-carriage express train moves along the railway tracks, its front carriage prominent in the frame. The train is traveling through the outskirts of Trichy, with the distinct silhouette of the Rockfort hill visible in the distant background under a clear sky. Passengers are seen standing on the platform, waiting or watching the train pass, dressed in casual daily wear. The train carriages are standard Indian Railways coaches, painted in the typical blue and white livery, moving smoothly on the steel rails. The scene is bathed in bright morning sunlight, casting long shadows from the platform pillars. The colours are vivid, with the blue of the train contrasting against the green of the surrounding trees and the grey of the concrete platform. The camera is positioned at eye level, capturing the train's length and the sense of motion, with the Rockfort providing a recognizable local landmark in the background. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up view of the railway tracks and the side of a moving train carriage, focusing on the wheels and the coupling mechanism. The perspective is low, emphasizing the speed and the industrial nature of the railway infrastructure. The tracks are clean and well-maintained, with gravel ballast visible between the rails. The train carriage is painted in the standard blue and white colours, with the windows reflecting the bright sunlight. The background is slightly blurred to convey motion, showing the passing landscape of Trichy's outskirts. The lighting is bright and direct, highlighting the metallic sheen of the train and the texture of the tracks. The mood is dynamic and energetic, capturing the essence of the extended train service. The camera is steady, focusing on the mechanical details of the train as it moves along the line. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of the Trichy railway station platform, showing the extended train stopped at the platform. The platform is crowded with passengers, seen from behind, waiting to board or disembark. The station building is visible in the background, with its characteristic architecture and signage (though no readable text is shown). The train is fully visible, stretching along the platform, with its blue and white carriages clearly distinguishable. The sky is a deep blue with a few scattered clouds, indicating a clear day. The lighting is warm, suggesting late afternoon or early evening, casting a golden hue over the scene. The colours are rich and vibrant, with the mix of clothing colours of the passengers adding to the visual texture. The camera is positioned at a slightly elevated angle, providing a comprehensive view of the platform, the train, and the station environment. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamalar.com/news/tamil-nadu-news/guntur-tirupati-express-train-to-trichy-neet-tipu/4400631",
+   "published": "2026-12-11T18:18:24+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b) - fact-check: no problems found",
+   "note": "free-model draft anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b, 12 attempt(s), 0 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796994099/trichy360/cpdoslmampqsyxxp3duq.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796994133/trichy360/ru95vjxd9v2cww58przv.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796994167/trichy360/hr40swmkrh0rlogezogw.jpg"
+   ]
+  },
+  {
+   "tamil_headline": "7 முக்கிய கோயில்களின் தணிக்கை: ஆய்வுக் குழு அமைப்பு",
+   "english_headline": "Probe panels formed on audit lapses at 7 major temples including Tiruchendur, Rameswaram and Samayapuram",
+   "category": "Temples & Events",
+   "location": "Samayapuram, Trichy district (temple named in the article) and six other temples across Tamil Nadu",
+   "importance": "Medium",
+   "scope": "district",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "கோயில் தணிக்கை",
+    "loc": "சமயபுரம், திருச்சி மாவட்டம்",
+    "hl1": "7 கோயில்களின் தணிக்கை குறைகள் ஆய்வு",
+    "hl2": "ஜன. 10க்குள் அறிக்கை",
+    "slides": [
+     {
+      "title": "என்ன நடந்தது?",
+      "lines": [
+       "7 முக்கிய கோயில்களில் சிறப்புத் தணிக்கை நடத்தப்பட்டது",
+       "சமயபுரம் மாரியம்மன் கோயிலும் இதில் அடங்கும்",
+       "நிலம், ஆக்கிரமிப்பு, நகைகள் தொடர்பான குறைகள்"
+      ]
+     },
+     {
+      "title": "யார் ஆய்வு",
+      "lines": [
+       "ஒவ்வொரு கோயிலுக்கும் தனி மூவர் குழு அமைக்கப்பட்டுள்ளது",
+       "கூடுதல் ஆணையர் தலைமையில் மாவட்ட வருவாய் அலுவலர்",
+       "உடனடியாக ஆய்வுப் பணிகளைத் தொடங்க அறிவுறுத்தப்பட்டுள்ளது"
+      ]
+     },
+     {
+      "title": "அடுத்தது என்ன?",
+      "lines": [
+       "அனைத்துக் குழுக்களும் <b>2027 ஜன. 10</b>க்குள் அறிக்கை",
+       "அறிக்கை இந்து சமய அறநிலையத்துறை ஆணையர் அலுவலகத்தில்",
+       "விரிவான விவரங்கள் வெளிவரும் என எதிர்பார்ப்பு"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "சமயபுரம் மாரியம்மன் உட்பட 7 முக்கிய கோயில்களில் நடந்த சிறப்புத் தணிக்கையில் குறைகள் சுட்டிக்காட்டப்பட்டுள்ளன. திருச்செந்தூர், ராமேஸ்வரம், திருவண்ணாமலை, திருவேற்காடு, திருத்தணி, மேல்மலையனூர் கோயில்களும் இதில் அடங்கும். நிலங்கள், ஆக்கிரமிப்புகள், வருவாய், நகைகள், விலைமதிப்புள்ள பொருட்கள், கட்டுமானப் பணிகள் ஆகியவை ஆய்வு செய்யப்பட்டன. இந்து சமய அறநிலையத்துறை இந்தத் தணிக்கைத் தடைகளை ஆய்வு செய்ய சிறப்புக் குழுக்களை அமைத்துள்ளது. ஒவ்வொரு கோயிலுக்கும் கூடுதல் ஆணையர் தலைமையில் மாவட்ட வருவாய் அலுவலர், வட்டாட்சியர் அடங்கிய மூவர் குழு நியமிக்கப்பட்டுள்ளது. இக்குழுக்கள் ஆவணங்களையும் பதிவேடுகளையும் ஆய்வு செய்து, செயல் அலுவலர்களின் விளக்கங்களை ஆதார ஆவணங்களுடன் ஒப்பிட்டுச் சரிபார்க்கும். அனைத்துக் குழுக்களும் தங்கள் அறிக்கைகளை 2027 ஜன.10ஆம் தேதிக்குள் இந்து சமய அறநிலையத்துறை ஆணையர் அலுவலகத்தில் சமர்ப்பிக்க வேண்டும். இந்த ஆய்வின் மூலம் விரிவான விவரங்கள் வெளிவரும் என எதிர்பார்க்கப்படுகிறது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🛕 சமயபுரம் மாரியம்மன் உட்பட 7 கோயில்களில் தணிக்கைக் குறைகளை ஆய்வு செய்ய குழுக்கள்\n\n📰 முழு விவரம்:\nதமிழகத்தின் 7 முக்கிய கோயில்களில் சிறப்புத் தணிக்கை நடத்தப்பட்டது. திருச்செந்தூர் சுப்பிரமணிய சுவாமி, ராமேஸ்வரம் ராமநாதசுவாமி, திருவண்ணாமலை அருணாசலேஸ்வரர், சமயபுரம் மாரியம்மன், திருவேற்காடு கருமாரியம்மன், திருத்தணி சுப்பிரமணிய சுவாமி, மேல்மலையனூர் அங்காளம்மன் கோயில்கள் இதில் அடங்கும்.\nநிலங்கள், ஆக்கிரமிப்புகள், வருவாய், நகைகள், விலைமதிப்புள்ள பொருட்கள், கட்டுமானப் பணிகள் தொடர்பாகத் தணிக்கையில் குறைகள் சுட்டிக்காட்டப்பட்டுள்ளன.\nஇந்து சமய அறநிலையத்துறை ஒவ்வொரு கோயிலுக்கும் கூடுதல் ஆணையர் தலைமையில் மூவர் குழுவை அமைத்துள்ளது. இக்குழுக்கள் உடனடியாக ஆய்வைத் தொடங்கி முழுமையான விசாரணை நடத்த வேண்டும்.\n📍 இடம்: சமயபுரம், திருச்சி மாவட்டம் (உட்பட 7 கோயில்கள்)\n🗓️ அறிக்கை சமர்ப்பிக்கும் நாள்: 2027 ஜன. 10\n📞 அறிக்கை: இந்து சமய அறநிலையத்துறை ஆணையர் அலுவலகம்\n\nSamayapuram temple audit probe panels | Trichy news\n📍 சமயபுரம், திருச்சி மாவட்டம் | 11 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Samayapuram #கோயில் #TrichyNews",
+   "prompts": "A row of tall temple gopuram at the Samayapuram Mariamman temple in Trichy district rises above the temple precinct in bright morning sun, with a clear deep-blue sky and a few clouds. The colourful painted gopuram with layered sculpted figures in red, yellow and green stands large and centred in the frame, its tiers catching strong light and shadow. In the foreground a stone-paved courtyard leads to the entrance, with a few devotees in traditional clothes, a woman in a bright cotton saree and a man in white dhoti, seen from behind and far away, walking toward the shrine. Green neem trees frame the sides and a few flower garlands and brass lamps are visible near the steps. Vivid, rich natural colours and crisp detail convey a calm, devout mood. The photograph is taken with a professional DSLR, 35 mm lens, at eye level, the gopuram large in the centre and a clean simple foreground, suitable for a tall 9:16 crop as well as a square. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA government office hall in Trichy with a wooden table covered by a cream cloth, on which stacks of thick audit files, bound ledgers and registers are neatly arranged in the foreground, sharp and detailed. Behind the table, a few officials in formal shirts and trousers sit in a row, seen from behind and slightly blurred, reviewing papers and a tall ceiling fan overhead. Light falls through tall windows in warm golden-hour tones, creating strong light and shadow across the wooden desk and files. Rich, natural colours with a blue-painted wall and brown wooden furniture give a serious, focused mood. Professional DSLR, 35 mm, eye level, the stack of ledgers large and centred with a clean simple foreground, suitable for a 9:16 crop. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinakaran.com/news/committee-inspection-temples",
+   "published": "2026-12-11T16:35:31+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: hl1 (the first headline on screen) must name the place 'சமயபுரம்', e.g. 'சமயபுரம்: ...' or 'சமயபுரம்-இல் ...' - viewers share news of their own area",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796994177/trichy360/gxvlwaaaqpbmnli1ggrf.jpg",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1796994181/trichy360/jdacplqj8jg5jzgebccz.jpg"
+   ]
+  }
+ ]
 }
