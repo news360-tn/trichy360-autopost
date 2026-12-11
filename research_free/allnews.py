@@ -579,10 +579,106 @@ def district_section(url, names=None):
     return dict(art, url=url, title=new_title[:200], text=body)
 
 
+# owner 11 Dec: News18 Tamil prints power cuts as PHOTO GALLERIES (tamil.news18.com/photogallery/<district>/...) - the notice is in the
+# photo captions, often the same caption twice. The text is the captions in order, each once.
+CAPTION_KEY = re.compile(r"caption|description", re.I)
+
+
+def _plain(s):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", str(s or "")))).strip()
+
+
+def _tamil_len(s):
+    return len(re.findall(r"[஀-௿]", s or ""))
+
+
+def _caption_lists(o, out):
+    """every list of 2+ dicts that carry a caption - the gallery's photos (a list of related stories has headlines, not captions)"""
+    if isinstance(o, dict):
+        for v in o.values():
+            _caption_lists(v, out)
+    elif isinstance(o, list):
+        caps = [next((_plain(d[k]) for k in d if CAPTION_KEY.search(str(k)) and isinstance(d[k], str) and _tamil_len(_plain(d[k])) >= 15), "")
+                for d in o if isinstance(d, dict)]
+        caps = [c for c in caps if c]
+        if len(caps) >= 2:
+            out.append(caps)
+        for v in o:
+            _caption_lists(v, out)
+
+
+def unique_lines(lines):
+    """each caption once: an exact repeat, or a caption already inside a longer one, is dropped (order kept)"""
+    out = []
+    for c in lines:
+        k = re.sub(r"[^\w\u0B80-\u0BFF]+", "", c)
+        if not k or any(k in re.sub(r"[^\w\u0B80-\u0BFF]+", "", o) for o in out):
+            continue
+        inside = [j for j, o in enumerate(out) if re.sub(r"[^\w\u0B80-\u0BFF]+", "", o) in k]
+        if inside:      # a longer caption that holds an earlier one takes its place
+            out[inside[0]] = c
+            out = [o for j, o in enumerate(out) if j not in inside[1:]]
+        else:
+            out.append(c)
+    return out
+
+
+def gallery_captions(h):
+    """the photo captions of a gallery page: JSON-LD ImageObject captions, else the page data's caption list, else <figcaption>"""
+    found = []
+    for blk in re.findall(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', h, flags=re.S):
+        try:
+            data = json.loads(blk)
+        except Exception:
+            continue
+        caps = []
+
+        def walk(o):
+            if isinstance(o, dict):
+                if "ImageObject" in str(o.get("@type", "")):
+                    c = _plain(o.get("caption") or o.get("description") or "")
+                    if _tamil_len(c) >= 15:
+                        caps.append(c)
+                for v in o.values():
+                    walk(v)
+            elif isinstance(o, list):
+                for v in o:
+                    walk(v)
+        walk(data)
+        if len(caps) >= 2:
+            found = caps
+            break
+    if not found:
+        m = re.search(r'<script[^>]+id="__NEXT_DATA__"[^>]*>(.*?)</script>', h, flags=re.S)
+        lists = []
+        if m:
+            try:
+                _caption_lists(json.loads(m.group(1)), lists)
+            except Exception:
+                pass
+        if lists:
+            found = max(lists, key=lambda x: sum(map(len, x)))
+    if not found:
+        found = [c for c in (_plain(x) for x in re.findall(r"<figcaption[^>]*>(.*?)</figcaption>", h, flags=re.S)) if _tamil_len(c) >= 15]
+    return [c if re.search(r"[.!?]$", c) else c + "." for c in unique_lines(found)]
+
+
+def news18_gallery(url):
+    """a News18 Tamil photo gallery as an article: its title, date and the captions (each once) as the text"""
+    h = _get(url, timeout=40).text
+    m = re.search(r'property="og:title"\s+content="([^"]+)"', h) or re.search(r"<title>([^<]+)</title>", h)
+    title = html.unescape(m.group(1)).strip() if m else ""
+    m = (re.search(r'property="article:published_time"\s+content="([^"]+)"', h) or re.search(r'"datePublished"\s*:\s*"([^"]+)"', h))
+    pub = m.group(1) if m else ""
+    text = "\n".join(gallery_captions(h))
+    return {"url": url, "title": title, "published": pub, "text": text}
+
 def article_any(url):
     """title / published / text from any outlet's article page (JSON-LD first, then page paragraphs)."""
     if SECTION_MARK in url:
         return district_section(url)
+    if "news18.com/photogallery/" in url:      # owner 11 Dec: a News18 photo gallery - the captions are the notice
+        return news18_gallery(url)
     if "dinamalar.com" in url:
         return dinamalar.article(url)
     h = _get(url, timeout=40).text
