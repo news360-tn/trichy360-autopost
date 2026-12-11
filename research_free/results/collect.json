@@ -3,18 +3,21 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinamalar.com/news/tamil-nadu-district-news-trichirappalli/youth-held-with-3-passports/4400621",
-  "candidate filter: collected=1",
-  "to write: 1 Trichy district candidates (max 1 stories)",
-  "round: top 1 of 1 candidates",
-  "candidates waiting: 1 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-district-news-tric",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
+  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/37-sovereign-snatched-from-businessman-pretending-to-be-a-cop-one-arrested/4400961",
+  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/up-youth-attempts-to-fraud-money-in-collector-s-name-arrested/4401096",
+  "candidate filter: collected=2",
+  "to write: 2 Trichy district candidates (max 2 stories)",
+  "round: top 2 of 2 candidates",
+  "candidates waiting: 2 Trichy; time left 77 min",
+  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/up-youth-atte",
+  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/37-sovereign-",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
   "posting job started at once",
-  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 78 min",
-  "filed: 1 Trichy district stories (target 1), reels only",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 6})",
+  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 75 min",
+  "filed: 2 Trichy district stories (target 2), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":1,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":2,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
@@ -23,36 +26,108 @@
   "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
-  "ok groq/openai/gpt-oss-120b (7s)",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok groq/openai/gpt-oss-120b (6s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
   "switching away from groq/openai/gpt-oss-120b for 10 min",
+  "ok groq/qwen/qwen3.8-27b (4s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok groq/qwen/qwen3.8-27b (1s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok groq/qwen/qwen3.8-27b (0s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok groq/qwen/qwen3.8-27b (3s)",
+  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "ok groq/qwen/qwen3.8-27b (0s)",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "switching away from groq/qwen/qwen3.8-27b for 10 min",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5"
  ],
  "stories": [
   {
-   "tamil_headline": "திருச்சி விமான நிலையத்தில் 3 பாஸ்போர்ட்களுடன் வாலிபர் கைது",
-   "english_headline": "Man held at Trichy airport for carrying three passports, arrived from Malaysia",
+   "tamil_headline": "கலெக்டர் பெயரில் பண மோசடி: உ.பி. இளைஞர் கைது",
+   "english_headline": "Uttar Pradesh youth arrested for trying to extort Rs 50,000 using Trichy Collector's photo",
+   "category": "Crime & Safety",
+   "location": "Trichy city, Trichy district",
+   "importance": "Medium",
+   "scope": "district",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "சைபர் குற்றம்",
+    "loc": "திருச்சி",
+    "hl1": "கலெக்டர் பெயரில் பண மோசடி, கைது",
+    "hl2": "ரூ.50 ஆயிரம் கேட்டு மெசேஜ்",
+    "slides": [
+     {
+      "title": "என்ன நடந்தது?",
+      "lines": [
+       "கலெக்டர் போட்டோவை வைத்து வாட்ஸ்அப் மெசேஜ்",
+       "<b>50 ஆயிரம் ரூபாய்</b> கேட்டு மோசடி முயற்சி",
+       "கலெக்டர் அலுவலக அதிகாரிகளுக்கு மெசேஜ் வந்தது"
+      ]
+     },
+     {
+      "title": "யார் கைது?",
+      "lines": [
+       "உத்தரபிரதேசத்தைச் சேர்ந்த சிவ்சங்கர், <b>19 வயது</b>",
+       "பெங்களூருவில் இரும்பு தொழிற்சாலையில் வேலை பார்த்தவர்",
+       "சைபர் க்ரைம் போலீசார் பெங்களூரு சென்று கைது செய்தனர்"
+      ]
+     },
+     {
+      "title": "புகார், நடவடிக்கை",
+      "lines": [
+       "கலெக்டரின் நேர்முக உதவியாளர் இலக்கியா புகார் அளித்தார்",
+       "மொபைல் எண்ணை வைத்து போலீசார் விசாரணை நடத்தினர்",
+       "திருச்சி நீதிமன்றத்தில் ஆஜர்படுத்தி மத்திய சிறையில் அடைப்பு"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "கலெக்டர் பெயரில் பண மோசடிக்கு முயன்ற இளைஞர் கைது செய்யப்பட்டார். திருச்சி மாவட்ட கலெக்டர் பிரதிக் தயாள் போட்டோவை வைத்து, வாட்ஸ்அப் மூலம் 50 ஆயிரம் ரூபாய் கேட்டு மெசேஜ் அனுப்பப்பட்டது. கலெக்டர் அலுவலகத்தில் பணியாற்றும் அதிகாரிகளுக்கு இந்த மெசேஜ் வந்தது. கலெக்டரின் நேர்முக உதவியாளர் இலக்கியா திருச்சி மாவட்ட சைபர் க்ரைம் போலீசில் புகார் அளித்தார். பணம் கேட்ட மொபைல் போன் எண்ணை வைத்து போலீசார் விசாரணை நடத்தினர். உத்தரபிரதேசத்தைச் சேர்ந்த சிவ்சங்கர், 19 வயது இளைஞர் இந்த மோசடியில் ஈடுபட்டது தெரியவந்தது. அவர் பெங்களூருவில் உள்ள இரும்பு தொழிற்சாலையில் வேலை பார்த்து வந்தார். சைபர் க்ரைம் போலீசார் பெங்களூரு சென்று அவரை நேற்று முன்தினம் கைது செய்தனர். பின்னர் திருச்சி நீதிமன்றத்தில் ஆஜர்படுத்தி, மத்திய சிறையில் அடைத்தனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 திருச்சியில் கலெக்டர் பெயரில் பண மோசடி முயற்சி: உ.பி. இளைஞர் கைது\n\n📰 முழு விவரம்:\nதிருச்சி மாவட்ட கலெக்டர் பிரதிக் தயாள் போட்டோவை வைத்து, வாட்ஸ்அப் மூலம் 50 ஆயிரம் ரூபாய் கேட்டு மெசேஜ் அனுப்பப்பட்டது. கலெக்டர் அலுவலக அதிகாரிகளுக்கு இந்த மெசேஜ் வந்தது.\nகலெக்டரின் நேர்முக உதவியாளர் இலக்கியா திருச்சி மாவட்ட சைபர் க்ரைம் போலீசில் புகார் அளித்தார்.\nபணம் கேட்ட மொபைல் போன் எண்ணை வைத்து விசாரணை நடத்திய போலீசார், உத்தரபிரதேசத்தைச் சேர்ந்த சிவ்சங்கர், 19 வயது இளைஞர் மோசடியில் ஈடுபட்டதைக் கண்டறிந்தனர். அவர் பெங்களூருவில் உள்ள இரும்பு தொழிற்சாலையில் வேலை பார்த்து வந்தார்.\nபெங்களூரு சென்று சிவ்சங்கரை நேற்று முன்தினம் கைது செய்த சைபர் க்ரைம் போலீசார், திருச்சி நீதிமன்றத்தில் ஆஜர்படுத்தி மத்திய சிறையில் அடைத்தனர்.\n\nTrichy Collector name fraud, UP youth arrested | Trichy news\n📍 திருச்சி மாவட்டம் | 11 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Cybercrime",
+   "prompts": "A group of Tamil Nadu police officers in khaki uniforms stands near a white police jeep parked outside a government building in Trichy city. The officers are seen from behind, looking towards the entrance of the building, suggesting a recent arrest or official procedure. The scene is set in the Trichy district area, with the architecture of a typical government office visible in the background, featuring a plain facade and a gated entrance. The police jeep is prominent in the foreground, with its blue and white livery clearly visible, though no readable text or logos are shown. The officers appear to be securing the area or preparing to transport a suspect, although the suspect is not visible in this frame to maintain privacy and focus on the law enforcement aspect. The lighting is bright morning sun, casting sharp shadows on the paved ground, indicating a clear day. The colors are vivid, with the khaki of the uniforms contrasting against the white of the jeep and the grey of the building. The mood is serious and official, reflecting the gravity of the cyber crime investigation. The camera is positioned at eye level, capturing the full height of the officers and the jeep, with a clean, uncluttered foreground that emphasizes the police presence. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up shot of a mobile phone lying on a wooden table inside a police office, with the screen displaying a blurred WhatsApp chat interface. The phone is the central object, symbolizing the digital nature of the crime. In the background, slightly out of focus, a police officer in khaki is seen from behind, standing near a desk with files, indicating an ongoing investigation. The table surface is plain wood, and the phone is a standard black smartphone. The lighting is indoor fluorescent, creating a neutral and clinical atmosphere typical of a police station. The colors are muted, with the black of the phone and the khaki of the uniform dominating the frame. The mood is tense and focused, highlighting the evidence of the cyber fraud. The camera is slightly high, looking down at the phone, ensuring the device is the main subject. The frame is tight, excluding any readable text or personal details, maintaining the anonymity of the individuals involved while clearly depicting the tool of the crime. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of the Trichy District Cyber Crime Police station exterior, showing the main gate and the building facade. The building is a two-storey government structure with a simple, functional design, typical of police stations in Tamil Nadu. In the foreground, a police jeep is parked, and a few officers in khaki are seen standing near the gate, facing away from the camera. The street in front of the station is quiet, with a few two-wheelers parked along the curb. The sky is clear and blue, with bright sunlight illuminating the scene, casting distinct shadows. The colors are natural and vivid, with the khaki uniforms, the white and blue of the jeep, and the grey of the building creating a balanced palette. The mood is calm but authoritative, representing the hub of the investigation into the collector photo scam. The camera is positioned at a distance, capturing the entire frontage of the station and the immediate surroundings, providing context to the location of the arrest and investigation. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamalar.com/news/tamil-nadu-news/up-youth-attempts-to-fraud-money-in-collector-s-name-arrested/4401096",
+   "published": "2026-12-11T22:00:27+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: hl1 (the first headline on screen) must name the place 'திருச்சி', e.g. 'திருச்சி: ...' or 'திருச்சி-இல் ...' - viewers share news of their own area",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797008770/trichy360/n4hibejqsohunmiaalre.jpg#ai",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797008773/trichy360/ekndkoh072f07uxby9rj.jpg#ai",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797008776/trichy360/xqh9h0sbz5l6oru85vh6.jpg#ai"
+   ]
+  },
+  {
+   "tamil_headline": "விமான நிலையத்தில் போலீசார் போல் நடித்து வியாபாரியிடம் 37 சவரன் பறிப்பு: ஒருவர் கைது",
+   "english_headline": "Man posing as police robs Trichy airport trader of 37 sovereigns of gold; one arrested",
    "category": "Crime & Safety",
    "location": "Trichy airport, Trichy district",
    "importance": "Medium",
@@ -60,51 +135,51 @@
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "குற்றச் செய்தி",
+    "cat": "கைது",
     "loc": "திருச்சி விமான நிலையம்",
-    "hl1": "3 பாஸ்போர்ட்களுடன் வாலிபர் கைது",
-    "hl2": "திருச்சி விமான நிலையம்",
+    "hl1": "திருச்சி விமான 37 சவரன் பறிப்பு",
+    "hl2": "ஒருவர் கைது",
     "slides": [
      {
       "title": "என்ன நடந்தது?",
       "lines": [
-       "மலேஷியாவிலிருந்து வந்த வாலிபரை இமிகிரேஷன் சோதனையில் கைது",
-       "அவரிடம் <b>3 பாஸ்போர்ட்கள்</b> இருப்பது கண்டறியப்பட்டது",
-       "இரண்டு இந்திய, ஒன்று இலங்கை பாஸ்போர்ட்"
+       "போலீசார் போல் நடித்து வியாபாரியிடம் நகை பறிப்பு",
+       "வியாபாரி முகமது ரபீக், <b>34</b> வயது",
+       "<b>37 சவரன்</b> நகைகள் மற்றும் <b>6</b> மொபைல்போன்கள் பறிப்பு"
       ]
      },
      {
-      "title": "யார்?",
+      "title": "எப்படி நடந்தது?",
       "lines": [
-       "ராமநாதபுரம் மாவட்டம் மண்டபம் பகுதியைச் சேர்ந்தவர்",
-       "முகமது பர்வேஸ், <b>31 வயது</b>",
-       "டிசம்பர் <b>10</b> இரவு ஸ்கூட் ஏர்லைன்ஸ் விமானத்தில் வந்தார்"
+       "சிங்கப்பூரில் இருந்து வந்த பயணியிடம் நகை வாங்கி பார்க்கிங்",
+       "<b>5 பேர்</b> கொண்ட கும்பல் தங்களைப் போலீசார் என அறிமுகம் செய்தது",
+       "நகை, மொபைல்போன்களை பறித்துச் சென்றனர்"
       ]
      },
      {
-      "title": "அடுத்து என்ன?",
+      "title": "கைது",
       "lines": [
-       "இமிகிரேஷன் அதிகாரிகள் விமான நிலைய போலீசாரிடம் ஒப்படைத்தனர்",
-       "புகாரின்படி போலீசார் அவரைக் கைது செய்தனர்",
-       "தற்போது போலீசார் விசாரித்து வருகின்றனர்"
+       "விமான நிலைய போலீசில் ரபீக் புகார் அளித்தார்",
+       "கும்பகோணத்தைச் சேர்ந்த முகமது அசாருதீன், <b>30</b> வயது, கைது",
+       "மற்ற <b>4 பேரை</b> போலீசார் தேடி வருகின்றனர்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சி விமான நிலையத்தில் 3 பாஸ்போர்ட்கள் வைத்திருந்த வாலிபர் கைது செய்யப்பட்டார். ராமநாதபுரம் மாவட்டம் மண்டபம் பகுதியைச் சேர்ந்த முகமது பர்வேஸ், 31 வயது. அவர் டிசம்பர் 10ஆம் தேதி இரவு ஸ்கூட் ஏர்லைன்ஸ் விமானத்தில் மலேஷியாவில் இருந்து திருச்சி வந்தார். இமிகிரேஷன் அதிகாரிகள் அவருடைய பாஸ்போர்ட்டை சோதனை செய்தனர். அப்போது அவரிடம் இரண்டு இந்திய பாஸ்போர்ட்களும், ஒரு இலங்கை பாஸ்போர்ட்டும் இருந்தது தெரியவந்தது. இதையடுத்து, இமிகிரேஷன் அதிகாரிகள் அவரை விமான நிலைய போலீசாரிடம் ஒப்படைத்தனர். அவர்கள் அளித்த புகாரின்படி முகமது பர்வேசை போலீசார் கைது செய்தனர். தற்போது அவரிடம் போலீசார் விசாரித்து வருகின்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 திருச்சி விமான நிலையத்தில் 3 பாஸ்போர்ட்களுடன் வாலிபர் கைது\n\n📰 முழு விவரம்:\nமலேஷியாவில் இருந்து திருச்சிக்கு விமானத்தில் வந்த வாலிபர் மூன்று பாஸ்போர்ட்கள் வைத்திருந்ததால் கைது செய்யப்பட்டார். ராமநாதபுரம் மாவட்டம் மண்டபம் பகுதியைச் சேர்ந்த முகமது பர்வேஸ், 31 வயது, டிசம்பர் 10 இரவு ஸ்கூட் ஏர்லைன்ஸ் மூலம் மலேஷியாவில் இருந்து திருச்சி விமான நிலையம் வந்தார். அவரது பாஸ்போர்ட்டை இமிகிரேஷன் அதிகாரிகள் சோதனையிட்டபோது, இந்திய பாஸ்போர்ட்கள் இரண்டும், இலங்கை பாஸ்போர்ட் ஒன்றும் இருந்தது தெரியவந்தது. இமிகிரேஷன் அதிகாரிகள் அவரை விமான நிலைய போலீசாரிடம் ஒப்படைத்தனர். அவர்கள் அளித்த புகாரின்படி போலீசார் அவரைக் கைது செய்து விசாரித்து வருகின்றனர்.\n\n🗓️ நாள்: டிசம்பர் 10 இரவு\n📍 இடம்: திருச்சி விமான நிலையம்\n👮 நடவடிக்கை: விமான நிலைய போலீசார் கைது செய்து விசாரணை\n\nTrichy airport man held with three passports | Trichy news\n📍 திருச்சி விமான நிலையம், திருச்சி மாவட்டம் | 11 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Trichy\n",
-   "prompts": "A Tamil Nadu airport police officer in khaki uniform stands beside an immigration counter at Trichy airport while a young man in a plain shirt waits to one side, seen from behind. The setting is the arrivals hall of Trichy airport, with its clean white tiled floor, glass partitions, and a row of immigration counters with uniformed immigration officers behind them. On the counter lie three passports, their dark-red and navy covers standing out against the pale surface. The officers wear neat uniforms and the suspect has a dark bag over his shoulder. Warm, even interior light falls from overhead lamps, with a clear, sharp, high-contrast look and crisp detail; the mood is serious and calm, with muted but natural tones. Shot on a professional DSLR, 35 mm, at eye level, with the main subject large and centred and a clean foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of three passports fanned out on a grey immigration counter at Trichy airport, with the blurred uniformed sleeve of an immigration officer at the edge of the frame. The passports are the dominant detail, their covers in deep red and navy, sharply in focus, while the background of the arrivals hall fades softly into a warm, bokeh-like glow of overhead lights. Clean, crisp light with rich colours and natural shadows, calm and serious in mood. Shot on a professional DSLR, 35 mm, slightly high angle, with the passports large and centred and a simple foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamalar.com/news/tamil-nadu-district-news-trichirappalli/youth-held-with-3-passports/4400621",
-   "published": "2026-12-11T18:17:02+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b) - fact-check: no problems found",
-   "note": "free-model draft anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b, 11 attempt(s), 0 validator problem(s)",
+   "reel_script": "திருச்சி விமான நிலையத்தில் போலீசார் போல் நடித்து வியாபாரியிடம் 37 சவரன் நகைகள் பறிக்கப்பட்டன. வியாபாரி முகமது ரபீக், 34 வயது, திருச்சி சுப்பிரமணியபுரத்தைச் சேர்ந்தவர். அவர் சத்திரம் பஸ் ஸ்டாண்ட் பகுதியில் மொபைல்போன் கடை வைத்துள்ளார். வெளிநாட்டில் இருந்து விமான நிலையத்துக்கு வரும் பயணிகளிடம் மொபைல்போன், நகைகள் வாங்கி விற்பதும் அவரது தொழில். சில நாட்களுக்கு முன், சிங்கப்பூரில் இருந்து வந்த பயணியிடம் 6 மொபைல்போன்கள், 37 சவரன் நகைகளை வாங்கிக்கொண்டு, அவர் விமான நிலைய பார்க்கிங் பகுதிக்குச் சென்றார். அங்கு வந்த 5 பேர் கொண்ட கும்பல் தங்களைப் போலீசார் என அறிமுகம் செய்து, அவரிடமிருந்த நகைகள், மொபைல்போன்களைப் பறித்துச் சென்றது. விமான நிலைய போலீசில் ரபீக் புகார் அளித்தார். விசாரணையில், கும்பகோணத்தைச் சேர்ந்த முகமது அசாருதீன், 30 வயது, தன் நண்பர்களுடன் போலீசார் போல் வேடமிட்டு வழிப்பறியில் ஈடுபட்டது தெரியவந்தது. நேற்று முன்தினம் அசாருதீன் கைது செய்யப்பட்டார். மற்ற நால்வரை போலீசார் தேடி வருகின்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 திருச்சி விமான நிலையத்தில் போலீசார் போல் நடித்து 37 சவரன் பறிப்பு: ஒருவர் கைது\n\n📰 முழு விவரம்:\nதிருச்சி விமான நிலையத்தில் வியாபாரி முகமது ரபீக் (34 வயது), சிங்கப்பூரில் இருந்து வந்த பயணியிடம் வாங்கிய 37 சவரன் நகைகள், 6 மொபைல்போன்களுடன் பார்க்கிங் பகுதிக்குச் சென்றார். அங்கு வந்த 5 பேர் கொண்ட கும்பல் தங்களைப் போலீசார் என அறிமுகம் செய்து அவற்றைப் பறித்துச் சென்றது.\nவிமான நிலைய போலீசில் ரபீக் அளித்த புகாரின்படி விசாரணை நடத்தப்பட்டது. கும்பகோணத்தைச் சேர்ந்த முகமது அசாருதீன் (30 வயது), போலீசார் போல் வேடமிட்டு வழிப்பறியில் ஈடுபட்டது தெரியவந்தது. அவர் நேற்று முன்தினம் கைது செய்யப்பட்டார்.\n📍 இடம்: திருச்சி விமான நிலைய பார்க்கிங் பகுதி\n👮 நடவடிக்கை: ஒருவர் கைது; மற்ற நால்வரை போலீசார் தேடி வருகின்றனர்\n\nTrichy airport gold robbery, man posing as police arrested | Trichy news\n📍 திருச்சி விமான நிலையம், திருச்சி மாவட்டம் | 11 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Airport",
+   "prompts": "A Tamil Nadu police jeep in khaki-and-white paint stands in the parking area of Trichy airport on a bright morning, with two uniformed policemen in khaki standing beside it, seen from behind and at a distance. Behind them is the airport's low modern terminal building with pale cream walls and a tall glass facade, a few parked cars and two-wheelers on the tarmac, and a clear deep-blue sky with a few white clouds. The warm morning sun casts sharp shadows across the open parking lot, giving the scene crisp, high-contrast detail and rich colours. The main subject, the police jeep with its officers, sits large and central in the frame, with a clean grey concrete foreground. The mood is calm and serious, with soft but clear daylight and slightly muted tones suited to a crime story. Shot as a professional DSLR photo with a 35 mm lens at eye level, the image is sharp and clear. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nOn a clean table in a Trichy police station room, a neat arrangement of gold jewellery, a pile of gold chains and bangles, and several mobile phones lie in the warm light from a window. A khaki-uniformed police officer's sleeve and hand rest at the edge of the frame, seen from behind and slightly blurred. The gold pieces catch the sunlight with bright highlights and rich yellow tones, while the mobile phones show dark glossy screens with no visible text. The background is a plain cream wall and a wooden desk, with soft natural daylight and strong shadows adding depth. The mood is calm and factual, with muted but sharp colours. Shot as a professional DSLR photo with a 35 mm lens, close and slightly high, the seized goods fill the centre of the frame against a clean foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamalar.com/news/tamil-nadu-news/37-sovereign-snatched-from-businessman-pretending-to-be-a-cop-one-arrested/4400961",
+   "published": "2026-12-11T20:26:39+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 0 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797001434/trichy360/boy6flmbamqg8dkhj5gy.jpg#ai",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797001437/trichy360/doowgjwuo4jg1h2ggz52.jpg#ai"
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797008787/trichy360/cycymdjairvekssbsqvg.jpg#ai",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797008790/trichy360/wpuxv970nqdy4hdxtgqs.jpg#ai"
    ]
   }
  ]
