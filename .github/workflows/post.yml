@@ -1,4 +1,5 @@
 name: Post stories (carousel + reel)
+run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.timer == '1' && inputs.dry_run == false && inputs.prebuild == false && 'Post (timer)' || 'Post stories' }}      # owner 11 Dec: live timer runs are found by this name (a test run never counts)
 # Trichy 360 (திருச்சி 360): one page, reel only, Valluvar voice only, website off. Scheduled posting runs only while the LIVE file exists.
 
 on:
@@ -10,6 +11,10 @@ on:
         description: "Test only (build + upload, do not post to Instagram)"
         type: boolean
         default: true
+      timer:
+        description: "1 = started by the Apps Script timer (owner 11 Dec, GitHub safety): this run does not wait on GitHub or start the next run"
+        type: string
+        default: ""
       prebuild:
         description: "Prebuild only: make every waiting carousel + reel now and keep them ready; nothing is posted (set dry_run to false). The next posting run publishes them at once."
         type: boolean
@@ -171,6 +176,9 @@ jobs:
     steps:
       - name: Wait for the gap (config posting.spacing_min, 5 min), then start the next posting run
         run: |
+          TIMER_ON=0      # owner 11 Dec (GitHub safety): the Apps Script timer starts a posting run every 5 minutes - then no run waits on a GitHub machine
+          if [ "${{ inputs.timer }}" = "1" ]; then TIMER_ON=1; else since=$(date -u -d "-20 min" +%Y-%m-%dT%H:%M:%SZ); n=$(gh api "repos/${{ github.repository }}/actions/workflows/post.yml/runs?event=workflow_dispatch&per_page=30" --jq "[.workflow_runs[] | select(.display_title == \"Post (timer)\" and .created_at >= \"$since\")] | length" 2>/dev/null || echo 0); [ "${n:-0}" -gt 0 ] && TIMER_ON=1; fi      # no live timer run in 20 minutes (timer off / broken) = the old chain below, as before (it restarts with the next run GitHub itself starts)
+          if [ "$TIMER_ON" = "1" ]; then echo "timer is on - its next tick posts the waiting story"; exit 0; fi
           echo "${{ needs.check.outputs.waiting }} stories wait only for the gap"
           sleep 240      # owner 21 Nov: 5-minute gap (the check itself takes about a minute)
           for i in 1 2 3; do gh workflow run post.yml -R "$GITHUB_REPOSITORY" -f dry_run=false -f prebuild=false && { echo "next posting run started"; break; }; [ $i = 3 ] && echo "::warning::next run not started after 3 tries"; sleep $((i*20)); done      # owner 20 Nov: 3 tries
@@ -295,6 +303,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          TIMER_ON=0      # owner 11 Dec (GitHub safety): the Apps Script timer starts a posting run every 5 minutes - then no run waits on a GitHub machine
+          if [ "${{ inputs.timer }}" = "1" ]; then TIMER_ON=1; else since=$(date -u -d "-20 min" +%Y-%m-%dT%H:%M:%SZ); n=$(gh api "repos/${{ github.repository }}/actions/workflows/post.yml/runs?event=workflow_dispatch&per_page=30" --jq "[.workflow_runs[] | select(.display_title == \"Post (timer)\" and .created_at >= \"$since\")] | length" 2>/dev/null || echo 0); [ "${n:-0}" -gt 0 ] && TIMER_ON=1; fi      # no live timer run in 20 minutes (timer off / broken) = the old chain below, as before (it restarts with the next run GitHub itself starts)
+          if [ "$TIMER_ON" = "1" ]; then python3 poster/watchdog.py || echo "watchdog failed (posting goes on)"; echo "timer is on - no wait, the timer starts the next run"; exit 0; fi
           if [ "${{ needs.check.outputs.more }}" = "1" ]; then sleep 120; else sleep 420; fi      # owner 23 Nov: more news ready - the next one about 5 minutes after this post (the 5-minute gap is kept by the check)
           python3 poster/watchdog.py || echo "watchdog failed (posting goes on)"
           # owner 20 Nov: tried 3 times - one GitHub error (HTTP 500, Trichy 20 Nov 14:09) must not stop the posting loop
