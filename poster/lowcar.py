@@ -303,6 +303,11 @@ def post_one(rows, info, now, slot, part, st):
 
 def main():
     now = datetime.now(IST)
+    at = os.environ.get("LOWCAR_AT", "").strip()
+    if DRY and re.fullmatch(r"\d{1,2}:\d{2}", at):      # a dry run only: make today's slides as if it were this time
+        h, m = map(int, at.split(":"))
+        now = now.replace(hour=h, minute=m, second=0, microsecond=0)
+        log(f"dry run as if at {now:%H:%M} IST")
     if not CFG.get("on"):
         log("the news carousel is switched off (config.json lowcar.on)")
         return 0

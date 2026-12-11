@@ -13,6 +13,9 @@ on:
       dry:
         description: "1 = make the slides only, do not post"
         default: "1"
+      at:
+        description: "dry run only: make today's slides as if it were this IST time, e.g. 12:35"
+        default: ""
 permissions:
   contents: write
 concurrency:
@@ -27,6 +30,7 @@ jobs:
     env:
       PAGE: trichy
       DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry || '' }}
+      LOWCAR_AT: ${{ github.event_name == 'workflow_dispatch' && inputs.at || '' }}
       BRIDGE_URL: ${{ secrets.BRIDGE_URL }}
       BRIDGE_KEY: ${{ secrets.BRIDGE_KEY }}
       CLOUDINARY_CLOUD: ${{ secrets.CLOUDINARY_CLOUD }}
