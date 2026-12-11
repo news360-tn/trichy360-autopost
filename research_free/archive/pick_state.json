@@ -26,7 +26,8 @@
    "score": 10.84,
    "power_cut": false,
    "late_listed": true,
-   "listed_at": "2026-12-11T14:27:12.839765+05:30"
+   "listed_at": "2026-12-11T14:27:12.839765+05:30",
+   "picked_at": "2026-12-11T14:30:16.881199+05:30"
   },
   "C4d222fd": {
    "id": "C4d222fd",
@@ -41,7 +42,8 @@
    "alts": [
     "https://www.vikatan.com/amp/story/agriculture%2Fpasumai-vikatan-agri-expo-2026-in-trichy-with-sathyam-agro-clinic"
    ],
-   "listed_at": "2026-12-11T14:27:12.839765+05:30"
+   "listed_at": "2026-12-11T14:27:12.839765+05:30",
+   "picked_at": "2026-12-11T14:30:16.881201+05:30"
   }
  },
  "rounds": {
@@ -499,8 +501,18 @@
    ],
    "sent": false,
    "deadline": "2026-12-11T15:27:12.839765+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 3 of 2 by insights",
+    "ids": [
+     "C2d2d5e2",
+     "C4d222fd"
+    ],
+    "at": "2026-12-11T14:30:16.881185+05:30"
+   },
+   "written": [
+    "C2d2d5e2",
+    "C4d222fd"
+   ]
   }
  },
  "retry": {},
