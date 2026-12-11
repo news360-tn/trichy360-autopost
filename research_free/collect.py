@@ -642,6 +642,26 @@ def reuse_images(st, need):
     return list(best[:need]) if best else []
 
 
+def carousel_story(st, now=None):
+    """owner 10 Dec ("first decide: carousel post or news reel - then make the pictures"): True when this new story is a low-interest
+    news (poster/lowinterest.py, this page's types in config.json lowcar) that goes into today's 12:30 or 19:30 news carousel - it
+    then gets ONE wide carousel picture (imagegen.generate_wide) instead of the reel's tall picture. Never raises."""
+    try:
+        sys.path.insert(0, str(HERE.parent / "poster"))
+        import post
+        import lowinterest
+        now = now or datetime.datetime.now(IST)
+        row = {"headline_ta": st.get("tamil_headline", ""), "headline_en": st.get("english_headline", ""),
+               "importance": st.get("importance", ""), "source": st.get("source", ""), "notes": st.get("note", ""),
+               "category": st.get("category", ""), "slides_spec": st.get("slides_spec", "")}
+        if isinstance(row["slides_spec"], (dict, list)):
+            row["slides_spec"] = json.dumps(row["slides_spec"], ensure_ascii=False)
+        return bool(post.carousel_type(row)) and lowinterest.slot_for(now, post.CONFIG.get("lowcar")) is not None
+    except Exception as e:
+        print("carousel decision not made (a normal reel):", str(e)[:120])
+        return False
+
+
 def make_images(group, log=None):
     """AUTO images: the story's ONE image prompt -> free image API first (Cloudflare, NVIDIA; FAL only when both fail) -> Cloudinary.
     A story gets story["images"] (one URL) when its picture was made; the bridge then queues it for posting at once. Any failure ->
@@ -695,6 +715,25 @@ def make_images(group, log=None):
                 continue
         except Exception as e:
             print(f"real photo step skipped for '{sid}': {str(e)[:120]}")
+        if carousel_story(st):      # owner 10 Dec: decided BEFORE any picture is made - ONE wide, clearly relevant carousel picture
+            try:
+                pr = imagegen.wide_prompt(STYLE + prompts[0])
+                data = imagegen.generate_wide(pr, seed=random.randint(1, 10**6))
+                if not imagegen.matches(data, st.get("english_headline", "")):
+                    try:
+                        again = imagegen.generate_wide(pr, seed=random.randint(1, 10**6), free_only=True)
+                        data = again if imagegen.matches(again, st.get("english_headline", "")) else data
+                    except Exception as e:
+                        print(f"second wide try not made for '{sid}' (the first one is used): {str(e)[:120]}")
+                st["images"] = [_upload_image(data)]
+                st["note"] = "carousel news - " + str(st.get("note", ""))
+                print(f"carousel news: one wide picture made for '{sid}'")
+                if log is not None:
+                    log.append(f"carousel news (low-interest): wide picture for '{sid}'")
+            except Exception as e:
+                print(f"wide picture NOT made for '{sid}': {str(e)[:200]} -> posting job retries")
+                st["auto_images"] = True
+            continue
         reused = reuse_images(st, len(prompts))
         if reused:
             st["images"] = reused

@@ -1,0 +1,76 @@
+name: lowcar
+# owner 10 Dec ("morning one time, evening the remaining news - two times a day"): the NEWS CAROUSEL (poster/lowcar.py). The day's
+# low-interest news is held from reels and posted together at 12:30 and 19:30 IST; the later schedules are backups (a run stops at once
+# when that carousel is already posted - poster/lowcar_state). After 90 minutes the held news is posted as reels by post.yml.
+on:
+  schedule:
+    - cron: "0 7 * * *"        # 12:30 IST
+    - cron: "25 7 * * *"       # 12:55 IST backup
+    - cron: "0 14 * * *"       # 19:30 IST
+    - cron: "25 14 * * *"      # 19:55 IST backup
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: "1 = make the slides only, do not post"
+        default: "1"
+permissions:
+  contents: write
+concurrency:
+  group: lowcar-trichy
+  cancel-in-progress: false
+env:
+  GH_MEDIA_TOKEN: ${{ github.token }}
+jobs:
+  post:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      PAGE: trichy
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry || '' }}
+      BRIDGE_URL: ${{ secrets.BRIDGE_URL }}
+      BRIDGE_KEY: ${{ secrets.BRIDGE_KEY }}
+      CLOUDINARY_CLOUD: ${{ secrets.CLOUDINARY_CLOUD }}
+      CLOUDINARY_PRESET: ${{ secrets.CLOUDINARY_PRESET }}
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_BUCKET: news360-media
+      R2_PUBLIC_URL: https://pub-ec316fa6a94f404c993596355ad19128.r2.dev
+      FB_PAGE_ID_TRICHY: ${{ secrets.FB_PAGE_ID_TRICHY }}
+      FB_TOKEN_TRICHY: ${{ secrets.FB_TOKEN_TRICHY }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Browser (cached)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-rasipalan-1.56.0
+      - name: Install
+        timeout-minutes: 15
+        run: |
+          pip install -q requests==2.32.5 pillow==11.3.0 playwright==1.56.0 imageio-ffmpeg==0.6.0 numpy
+          python -m playwright install chromium
+          python -c "from playwright.sync_api import sync_playwright as s; p=s().start(); p.chromium.launch().close(); p.stop()" ||
+            sudo "$(command -v python)" -m playwright install-deps chromium
+      - name: Make and post the news carousel
+        run: python -u poster/lowcar.py
+      - name: The slides for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lowcar-trichy
+          path: |
+            out/lowcar/trichy/*/slide_*.jpg
+            out/lowcar/trichy/*/caption.txt
+          if-no-files-found: ignore
+      - name: Remember the posted carousel
+        if: always()
+        run: |
+          [ -n "$(git status --porcelain poster/lowcar_state poster/posted poster/fb_posted)" ] || exit 0
+          git config user.name "news360-bot"; git config user.email "news360-bot@users.noreply.github.com"
+          for d in poster/lowcar_state poster/posted poster/fb_posted; do if [ -d "$d" ]; then git add -f "$d"; fi; done
+          git commit -qm "news carousel posted"
+          for i in 1 2 3 4 5; do git pull -q --rebase -X theirs && git push -q && break; git rebase --abort 2>/dev/null || true; sleep 5; done
