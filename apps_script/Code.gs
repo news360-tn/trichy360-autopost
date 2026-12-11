@@ -882,7 +882,7 @@ function recent_() {
   var data = sh.getRange(from, 1, last - from + 1, NCOLS).getValues();
   return data.map(function (v, i) {
     var r = rowObj_(v, from + i);
-    return { story_id: r.story_id, researched: r.researched, headline_ta: r.headline_ta, headline_en: r.headline_en, source: r.source, post_status: r.post_status, images: r.images, category: r.category, location: r.location, post_to: r.post_to };
+    return { row: r.row, story_id: r.story_id, researched: r.researched, headline_ta: r.headline_ta, headline_en: r.headline_en, source: r.source, post_status: r.post_status, images: r.images, category: r.category, location: r.location, post_to: r.post_to };
   });
 }
 

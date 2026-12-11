@@ -573,6 +573,33 @@ def stale_24h(row):
     return True
 
 
+def expire_stuck(rows):
+    """owner 11 Dec (Erode RN-668, Tirupur RN-707 stayed 'Awaiting images' all day): a news still waiting for pictures 24 h after
+    filing is never posted - its Sheet row is set to Expired ONCE (the marker is saved between runs), so it stops showing as waiting.
+    Needs the row number in the bridge's 'recent' list (apps_script/Code.gs recent_ - after the owner redeploys)."""
+    n = 0
+    for r in rows or []:
+        if str(r.get("post_status") or "").strip() != "Awaiting images" or not str(r.get("row") or "").strip() or not stale_24h(r):
+            continue
+        try:
+            import expired
+            if not expired.mark("instagram", "+".join(pages_of(r)), r.get("story_id"), "still waiting for pictures 24 h after filing"):
+                continue
+        except Exception:
+            continue
+        log("EXPIRE", r.get("story_id"), "still 'Awaiting images' 24 h after filing - the Sheet row is set to Expired")
+        if _EXPIRE_OFF:
+            continue
+        try:
+            bridge_post("expire", {"row": r["row"], "story_id": r.get("story_id")})
+            n += 1
+        except Exception as e:
+            log("Sheet status not set to Expired:", str(e)[:120])
+            if "unknown action" in str(e):
+                _EXPIRE_OFF.append(1)
+    return n
+
+
 def ready(row):
     if (row.get("review") or "").strip().lower() == "hold":
         return False
@@ -3671,6 +3698,11 @@ def main():
             ALL_ROWS += [r for r in bridge_get("recent").get("rows", []) if r.get("story_id") not in {x.get("story_id") for x in rows}]
         except Exception as e:
             log("recent rows not available (duplicate check uses the queue only):", e)
+        if mode == "check" and not DRY:
+            try:
+                expire_stuck(ALL_ROWS)
+            except Exception as e:
+                log("stuck news not expired:", str(e)[:120])
         n = len(pick_all(rows))
     if mode == "check":
         story_catchup()      # owner 1 Nov: no post without its story
