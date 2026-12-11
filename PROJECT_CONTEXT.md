@@ -87,6 +87,16 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-11 | `0ca2428` | GitHub safety: with the posting timer on, a pick round no longer waits up to 2.5 h on a GitHub machine (the next round checks it and fails loudly); backup timer role |
+| 2026-12-11 | `b3b6ccb` | stories shared / Instagram pause |
+| 2026-12-11 | `f97be92` | powercut: notices written |
+| 2026-12-11 | `f3b00f7` | stories shared / Instagram pause |
+| 2026-12-11 | `14ce67b` | stories shared / Instagram pause |
+| 2026-12-11 | `dd68d12` | stories shared / Instagram pause |
+| 2026-12-11 | `b60b57d` | pick: written and posted |
+| 2026-12-11 | `455bde0` | stories shared / Instagram pause |
+| 2026-12-11 | `5630adc` | facebook RN-434 |
+| 2026-12-11 | `ec7fccd` | posted RN-434 |
 | 2026-12-11 | `3c87821` | Timer test: read post.yml as text (the GitHub test machine has no yaml module) |
 | 2026-12-11 | `95d2cda` | stories shared / Instagram pause |
 | 2026-12-11 | `f3b268d` | stories shared / Instagram pause |
@@ -107,14 +117,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-11 | `aa2c691` | stories shared / Instagram pause |
 | 2026-12-11 | `4c417a4` | autofix: corrected held news |
 | 2026-12-11 | `8a8010a` | stories shared / Instagram pause |
-| 2026-12-11 | `456dc96` | stories shared / Instagram pause |
-| 2026-12-11 | `eeb11d1` | stories shared / Instagram pause |
-| 2026-12-11 | `135ad69` | stories shared / Instagram pause |
-| 2026-12-11 | `d70e77e` | autofix: corrected held news |
-| 2026-12-11 | `92a4583` | stories shared / Instagram pause |
-| 2026-12-11 | `d893645` | powercut: notices written |
-| 2026-12-11 | `8e5f181` | stories shared / Instagram pause |
-| 2026-12-11 | `3614150` | stories shared / Instagram pause |
-| 2026-12-11 | `380192e` | stories shared / Instagram pause |
-| 2026-12-11 | `6729a78` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
