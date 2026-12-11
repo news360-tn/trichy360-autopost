@@ -3,39 +3,280 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinamalar.com/news/tamil-nadu-district-news-tiruppur/drainage-canal-poses-danger-to-pap-outlets/4400981",
-  "candidate filter: collected=1",
-  "to write: 1 Trichy district candidates (max 1 stories)",
-  "round: top 1 of 1 candidates",
-  "candidates waiting: 1 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-district-news-tiru",
-  "NOT filed (N) குப்பைத்தொட்டியாக வாய்க்கால் பி.ஏ.பி. கடைமடைக்கு ஆ: not Trichy district news (the story's first lines name another place and no Trichy place)",
-  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 0}, time left 78 min",
-  "filed: 0 Trichy district stories (target 1), reels only",
+  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/dog-bites-baby/4401068",
+  "manual link added: https://tamil.indianexpress.com/tamilnadu/tamilnadu-trichy-girl-death-in-kerala-update-in-tamil-12900490",
+  "manual link added: https://tamil.indianexpress.com/tamilnadu/sewage-pumping-station-planned-on-land-meant-for-a-park-cpm-condemns-move-12898639",
+  "candidate filter: collected=3",
+  "to write: 3 Trichy district candidates (max 3 stories)",
+  "round: top 3 of 3 candidates",
+  "candidates waiting: 3 Trichy; time left 79 min",
+  "try (N) manual=True: https://tamil.indianexpress.com/tamilnadu/sewage-pumping-sta",
+  "try (N) manual=True: https://tamil.indianexpress.com/tamilnadu/tamilnadu-trichy-g",
+  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/dog-bites-bab",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})",
+  "posting job started at once",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 5})",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 9})",
+  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 3}, time left 77 min",
+  "filed: 3 Trichy district stories (target 3), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":1,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":3,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok gemini/gemini-3-flash-preview (11s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to generate JSON. Please adjust your prompt. See 'failed_gener",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok gemini/gemini-3-flash-preview (13s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok gemini/gemini-3.6-flash (19s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "ok groq/openai/gpt-oss-120b (7s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "ok anthropic/claude-haiku-5-5",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "switching away from groq/openai/gpt-oss-120b for 10 min",
+  "ok anthropic/claude-haiku-5-5",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "switching away from groq/openai/gpt-oss-120b for 10 min",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok groq/qwen/qwen3.8-27b (1s)",
+  "ok groq/qwen/qwen3.8-27b (4s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok groq/openai/gpt-oss-120b (5s)",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "ok groq/qwen/qwen3.8-27b (4s)",
+  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "ok groq/openai/gpt-oss-120b (3s)"
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "switching away from groq/qwen/qwen3.8-27b for 10 min",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok anthropic/claude-haiku-5-5",
+  "ok groq/qwen/qwen3.8-27b (2s)"
  ],
- "stories": []
+ "stories": [
+  {
+   "tamil_headline": "திருச்சி மாநகராட்சி வார்டு 46: பூங்கா இடத்தில் பாதாள சாக்கடை உந்து நிலையம், போராட்டம் கைது",
+   "english_headline": "Trichy Corporation Ward 46: sewage pumping station on park land at Aishwarya Garden; CPI(M) condemns arrests",
+   "category": "Civic Issues",
+   "location": "Aishwarya Garden, Ward 46, Trichy Corporation, Trichy district",
+   "importance": "Medium",
+   "scope": "",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "மாநகராட்சி பிரச்சனை",
+    "loc": "ஐஸ்வர்யா கார்டன், திருச்சி",
+    "hl1": "ஐஸ்வர்யா கார்டனில் சாக்கடை நிலையம்",
+    "hl2": "மக்கள் எதிர்ப்பு, கைது",
+    "slides": [
+     {
+      "title": "எந்த இடம்?",
+      "lines": [
+       "திருச்சி மாநகராட்சி 46-வது வார்டு, ஐஸ்வர்யா கார்டன்",
+       "பூங்கா அமைக்க ஒதுக்கிய பொது இடத்தில் பணி",
+       "எல் அண்ட் டி ஒப்பந்த நிறுவனம் மூலம் அமைக்கப்படுகிறது"
+      ]
+     },
+     {
+      "title": "மக்களின் அச்சம்",
+      "lines": [
+       "பொது இடம் பறிபோகும் என மக்கள் அச்சம்",
+       "கழிவுநீர் துர்நாற்றம், நிலத்தடி நீர் மாசு ஏற்படலாம்",
+       "மூன்று ஆண்டுகளாக மக்கள் தொடர்ந்து போராடுகின்றனர்"
+      ]
+     },
+     {
+      "title": "போராட்டம், கைது",
+      "lines": [
+       "காத்திருப்புப் போராட்டத்தின்போது பலர் கைது செய்யப்பட்டனர்",
+       "வயதானவர்களும் கைதானதாக கட்சியினர் கூறுகின்றனர்",
+       "பணிகள் மக்கள் எதிர்ப்பையும் மீறித் தொடர்கின்றன"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "திருச்சி ஐஸ்வர்யா கார்டனில் பூங்காவுக்கான இடத்தில் பாதாள சாக்கடை உந்து நிலையம் அமைக்கப்படுகிறது. திருச்சி மாநகராட்சி 46-வது வார்டுக்கு உட்பட்ட இப்பகுதியில் இந்தப் பணி நடைபெறுகிறது. இந்தப் பணியை மாநகராட்சி நிர்வாகம் சார்பில் எல் அண்ட் டி ஒப்பந்த நிறுவனம் செய்கிறது. பொதுமக்களின் பயன்பாட்டுக்கான இடம் பறிபோகும் என்று அப்பகுதி மக்கள் அச்சம் தெரிவிக்கின்றனர். கழிவுநீர் துர்நாற்றம், நிலத்தடி நீர் மாசுபாடு போன்ற பாதிப்புகளும் ஏற்படலாம் என மக்கள் கவலைப்படுகின்றனர். இதற்கு எதிராக மக்கள் மூன்று ஆண்டுகளாகத் தொடர்ந்து போராடி வருகின்றனர். மார்க்சிஸ்ட் கம்யூனிஸ்ட் கட்சியினருடன் இணைந்து மக்கள் காத்திருப்புப் போராட்டம் அறிவித்தனர். போராட்டத்தின்போது பலர் கைது செய்யப்பட்டு மண்டபத்தில் அடைக்கப்பட்டனர். மக்களின் எதிர்ப்பையும் மீறிப் பணிகள் தொடர்கின்றன. மக்களிடம் மாவட்ட நிர்வாகம் உடனடியாகப் பேச்சுவார்த்தை நடத்த வேண்டும் என கட்சி வலியுறுத்துகிறது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🏗️ திருச்சி ஐஸ்வர்யா கார்டனில் பூங்கா இடத்தில் சாக்கடை நிலையம்: மக்கள் எதிர்ப்பு\n\n📰 முழு விவரம்:\nதிருச்சி மாநகராட்சியின் 46-வது வார்டுக்கு உட்பட்ட ஐஸ்வர்யா கார்டன் பகுதியில், பூங்கா அமைக்க ஒதுக்கிய பொது இடத்தில் பாதாள சாக்கடை உந்து நிலையம் அமைக்கும் பணி நடைபெறுகிறது. மாநகராட்சி சார்பில் எல் அண்ட் டி ஒப்பந்த நிறுவனம் இப்பணியைச் செய்கிறது.\nஇதனால் பொது இடம் பறிபோவதுடன், கழிவுநீர் துர்நாற்றம், நிலத்தடி நீர் மாசுபாடு ஏற்படும் என மக்கள் அச்சப்படுகின்றனர். மூன்று ஆண்டுகளாக மக்கள் இதற்கு எதிராகப் போராடி வருகின்றனர்.\nமார்க்சிஸ்ட் கம்யூனிஸ்ட் கட்சியினருடன் இணைந்து மக்கள் காத்திருப்புப் போராட்டம் அறிவித்தனர். அப்போது காவல்துறையினர் பலரைக் கைது செய்து மண்டபத்தில் அடைத்ததாகக் கட்சியினர் குற்றம்சாட்டினர்.\n🏗️ மக்களின் எதிர்ப்பையும் மீறி பாதாள சாக்கடை உந்து நிலையப் பணிகள் தொடர்கின்றன.\n🤝 மக்களிடம் மாவட்ட நிர்வாகம் உடனடியாகப் பேச்சுவார்த்தை நடத்த வேண்டும் என கட்சி வலியுறுத்துகிறது.\n\nTrichy Aishwarya Garden sewage pumping station on park land | Trichy news\n📍 ஐஸ்வர்யா கார்டன், திருச்சி மாநகராட்சி 46-வது வார்டு | 12 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Trichy\n",
+   "prompts": "A large group of protesters stands in a tight cluster on a patch of open, dusty ground, facing a line of uniformed police officers. The police, dressed in standard khaki uniforms, are seen from behind and the side, forming a barrier. In the background, the distinct structure of a sewage pumping station under construction is visible, with concrete pipes and heavy machinery. The ground is uneven, with patches of dry grass and dirt. The atmosphere is tense but orderly. Bright morning sunlight casts sharp shadows of the crowd onto the ground. The colors are vivid: the khaki of the police, the varied bright colors of the protesters' clothing, and the grey concrete of the construction site. The camera is positioned at eye level, capturing the scale of the crowd and the police line. The main subject is the confrontation between the people and the authorities, centered in the frame. The foreground is clean, showing only the dusty ground and the feet of the participants. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up view of the construction site where the sewage pumping station is being built. Heavy concrete pipes and metal grates are visible, partially buried in the excavated earth. The ground is disturbed, with fresh dirt and construction debris. In the background, slightly out of focus, a few police officers in khaki stand guard near the perimeter. The lighting is bright, highlighting the texture of the concrete and the soil. The colors are natural: the grey of the concrete, the brown of the earth, and the khaki of the uniforms. The camera is low, emphasizing the scale of the construction equipment. The main subject is the physical infrastructure of the pumping station, which is the source of the dispute. The frame is tight, focusing on the details of the construction work and the immediate surroundings. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of the Aishwarya Garden area, showing the open plot of land where the protest is taking place. The crowd of protesters is seen from a distance, gathered in the center of the frame. The police line is visible on one side, and the construction site of the sewage pumping station is on the other. The surrounding area includes residential buildings and trees, typical of a Trichy neighborhood. The sky is clear and blue. The lighting is bright daylight, creating a high-contrast scene. The colors are vibrant, with the green of the trees, the grey of the buildings, and the khaki of the police. The camera is positioned slightly high, providing a comprehensive view of the event and its location. The main subject is the entire scene of the protest and the construction site, capturing the context of the civic issue. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://tamil.indianexpress.com/tamilnadu/sewage-pumping-station-planned-on-land-meant-for-a-park-cpm-condemns-move-12898639",
+   "published": "2026-12-11T13:58:21+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script has 94 words; need 100-160 (the key facts once each, in at most 90 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 1 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797030475/trichy360/enu1mdqlmqteaoke4tnu.jpg#ai",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797030479/trichy360/awqgd1iowfepnqu9i8wk.jpg#ai",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797030487/trichy360/u34pcjuin8piwwakzcg9.jpg#ai"
+   ]
+  },
+  {
+   "tamil_headline": "துறையூர் அருகே பச்சிளம் குழந்தையை கடித்துக் குதறிய நாய்கள்: புதரில் வீசப்பட்ட சோகம்",
+   "english_headline": "Newborn baby boy thrown in bush mutilated by dogs near Thuraiyur in Trichy district; police investigating",
+   "category": "Crime & Safety",
+   "location": "Thuraiyur Nagammal Colony, Trichy district",
+   "importance": "High",
+   "scope": "local",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "அதிர்ச்சி சம்பவம்",
+    "loc": "துறையூர், திருச்சி",
+    "hl1": "துறையூரில் பச்சிளம் குழந்தை பலி",
+    "hl2": "நாய்கள் கடித்துக் குதறின",
+    "slides": [
+     {
+      "title": "என்ன நடந்தது?",
+      "lines": [
+       "துறையூர் நாகம்மாள் காலனி அருகே சோகம்",
+       "புதரில் வீசப்பட்ட பச்சிளம் ஆண் குழந்தை",
+       "நாய்கள் கடித்துக் குதறியதில் உயிரிழப்பு"
+      ]
+     },
+     {
+      "title": "நடந்தது என்ன?",
+      "lines": [
+       "பையில் வைத்து புதருக்குள் வீசப்பட்ட குழந்தை",
+       "பையை இழுத்து வந்து சாலையில் போட்ட நாய்கள்",
+       "குழந்தையின் முகம் சிதைந்த நிலையில் மீட்பு"
+      ]
+     },
+     {
+      "title": "போலீஸ் விசாரணை",
+      "lines": [
+       "துறையூர் போலீசார் தீவிர விசாரணை",
+       "சடலம் அரசு மருத்துவமனைக்கு அனுப்பி வைப்பு",
+       "குழந்தையை வீசிச் சென்றவர்கள் குறித்து தேடல்"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "துறையூர் அருகே புதரில் வீசப்பட்ட பச்சிளம் ஆண் குழந்தையை நாய்கள் கடித்துக் குதறிய சம்பவம் பெரும் அதிர்ச்சியை ஏற்படுத்தியுள்ளது. திருச்சி மாவட்டம் துறையூர் நாகம்மாள் காலனி அருகே டிசம்பர் 11ஆம் தேதி மாலை இந்தச் சம்பவம் நடந்துள்ளது. தொப்புள் கொடியுடன் முகம் சிதைந்த நிலையில் ஆண் குழந்தை ஒன்று சாலை நடுவே கிடப்பதாகப் பொதுமக்கள் போலீசாருக்குத் தகவல் அளித்தனர். துறையூர் போலீசார் சம்பவ இடத்திற்கு வந்து தீவிர விசாரணை நடத்தினார்கள். குழந்தையைப் பையில் வைத்து யாரோ புதருக்குள் வீசிச் சென்றது விசாரணையில் தெரிய வந்துள்ளது. அந்தப் பையை நாய்கள் இழுத்து வந்து சாலையின் நடுவில் போட்டு குழந்தையைக் கடித்துக் குதறியுள்ளன. இறந்த குழந்தையின் சடலத்தைத் துறையூர் போலீசார் மீட்டனர். பின்னர் பிரேதப் பரிசோதனைக்காகத் துறையூர் அரசு மருத்துவமனைக்குச் சடலம் அனுப்பி வைக்கப்பட்டது. குழந்தையை வீசிச் சென்றவர்கள் யார் என்பது குறித்து போலீசார் தொடர்ந்து விசாரணை நடத்தி வருகின்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 துறையூரில் பச்சிளம் குழந்தையை கடித்துக் குதறிய நாய்கள்: புதரில் வீசப்பட்ட சோகம்\n\n📰 முழு விவரம்:\nதிருச்சி மாவட்டம் துறையூர் நாகம்மாள் காலனி அருகே பச்சிளம் ஆண் குழந்தை ஒன்று நாய்களால் கடித்துக் குதறப்பட்ட நிலையில் மீட்கப்பட்டுள்ளது. டிசம்பர் 11ஆம் தேதி மாலை, தொப்புள் கொடியுடன் முகம் சிதைந்த நிலையில் குழந்தை சாலையின் நடுவே கிடப்பதைப் பார்த்த பொதுமக்கள் போலீசாருக்குத் தகவல் தெரிவித்தனர்.\n\nயாரோ ஒரு நபர் குழந்தையைப் பையில் வைத்து புதருக்குள் வீசிச் சென்றுள்ளார். அந்தப் பையை நாய்கள் இழுத்து வந்து சாலையின் நடுவில் போட்டு குழந்தையைக் கடித்துக் குதறியது விசாரணையில் தெரிய வந்துள்ளது.\n\nதுறையூர் போலீசார் குழந்தையின் சடலத்தை மீட்டு பிரேதப் பரிசோதனைக்காகத் துறையூர் அரசு மருத்துவமனைக்கு அனுப்பி வைத்தனர். குழந்தையை வீசிச் சென்றவர்கள் குறித்து போலீசார் தீவிரமாக விசாரித்து வருகின்றனர்.\n\n📍 இடம்: நாகம்மாள் காலனி, துறையூர்\n🗓️ நாள்: 11 டிசம்பர் 2026\n👮 நடவடிக்கை: போலீசார் விசாரணை நடத்தி வருகின்றனர்\n\nThuraiyur newborn baby death news | Trichy news\n📍 Thuraiyur, Trichy | 12 December 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Thuraiyur #துறையூர் #TrichyNews",
+   "prompts": "A Tamil Nadu police officer in khaki uniform stands beside a narrow village road at the edge of Nagammal Colony in Thuraiyur, Trichy district, looking down at the roadside bushes while two local residents stand back at a respectful distance. A few stray dogs are visible far off on the dusty road, and a low thorny bush and dry scrub line the edge of the tarmac. The officer's back and profile are shown, his face turned away from the camera, and the residents are seen from behind. A small cloth bag lies in the grass at the far edge of the frame, its details not shown clearly. The scene is set in the calm, muted light of early evening, with soft golden-hour sunlight falling across the road and a pale sky with a few clouds. Colours are subdued and respectful: the khaki of the uniform, the grey-brown tarmac, green-brown scrub. The mood is solemn and sad, not sensational. Shot as a professional DSLR photo, 35 mm, at eye level, the officer large and in the centre of the frame, a clean simple foreground of road, no text or signboards visible. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide view of a quiet residential edge of Nagammal Colony in Thuraiyur, Trichy district, in the soft evening light. A narrow tarmac road runs through the frame between modest single-storey houses with tiled roofs and low compound walls, with a patch of roadside bush and dry grass beside the road where the incident occurred. A government ambulance is parked at the far side of the road, its back doors closed, and two police vehicles are visible further down the street with officers standing near them, seen from a distance and from behind. A few residents stand in small groups at the roadside, their backs to the camera. The lighting is warm and gentle, late-afternoon sun with long soft shadows, a pale blue sky with a few scattered clouds. Colours are muted but natural: the white ambulance, the faded pink and cream house walls, green bushes, brown earth. The mood is sombre and respectful. Shot as a professional DSLR photo, 35 mm, slightly high angle, the central road and bushes as the main subject, a clean foreground of road, no readable text or number plates visible. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamalar.com/news/tamil-nadu-news/dog-bites-baby/4401068",
+   "published": "2026-12-11T21:44:02+05:30",
+   "verification": "DRAFT (gemini/gemini-3-flash-preview) - NOT CLEAN, held from posting - problems: sentence 1 (one-line story) has 14 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences",
+   "note": "free-model draft gemini/gemini-3-flash-preview, 1 attempt(s), 1 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797030495/trichy360/qlbwmmo4p9fwfcple986.jpg#ai",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797030499/trichy360/nesetowox3bmg76idl0q.jpg#ai"
+   ]
+  },
+  {
+   "tamil_headline": "கேரளாவில் மருத்துவ சிகிச்சையில் 17 வயது பெண் உயிரிழப்பு; பெற்றோர் புகார்",
+   "english_headline": "17-year-old Trichy woman dies after treatment at a Kerala government hospital; parents file complaint with Trichy SP office",
+   "category": "Crime & Safety",
+   "location": "Poolangudi, Thiruverumbur, Trichy district (death at Thiruppoonithurai, Kerala)",
+   "importance": "High",
+   "scope": "",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "புகார்",
+    "loc": "பூலாங்குடி, திருச்சி",
+    "hl1": "கேரளாவில் சிகிச்சையில் பெண் உயிரிழப்பு",
+    "hl2": "எஸ்.பி அலுவலகத்தில்",
+    "slides": [
+     {
+      "title": "என்ன நடந்தது?",
+      "lines": [
+       "கேரளா திருப்பூணித்துறை அரசு மருத்துவமனையில் சிகிச்சை பெற்ற",
+       "பாசிமணி வியாபாரத்துக்காக நவம்பர் 28 அன்று கேரளா",
+       "காய்ச்சல் காரணமாக டிசம்பர் 1 அன்று மருத்துவமனையில்"
+      ]
+     },
+     {
+      "title": "சிகிச்சையில் என்ன?",
+      "lines": [
+       "மருந்து, மாத்திரை எடுத்தும் காய்ச்சல் குறையவில்லை",
+       "வாந்தி, பேதி, மயக்கம் ஏற்பட்டது",
+       "டிசம்பர் 2, 3 தேதிகளிலும் மீண்டும் சிகிச்சை பெற்றார்"
+      ]
+     },
+     {
+      "title": "உயிரிழப்பு",
+      "lines": [
+       "டிசம்பர் 4 அன்று உடல்நிலை மோசமானதால் வேறு மருத்துவமனைக்கு",
+       "செல்லும் வழியிலேயே உயிரிழந்தார்",
+       "உடல் டிசம்பர் 6 அன்று பூலாங்குடி கொண்டு வரப்பட்டது"
+      ]
+     },
+     {
+      "title": "பெற்றோர் புகார்",
+      "lines": [
+       "தவறான சிகிச்சை, காலாவதியான அல்லது வீரியமான மருந்தால்",
+       "கேரளா திருப்பூணித்துறை காவல் நிலையத்தில் ஏற்கனவே புகார்",
+       "இன்று திருச்சி எஸ்.பி அலுவலகத்தில் தந்தை சந்திரன் புகார் மனு"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "கேரளாவில் மருத்துவ சிகிச்சையில் திருச்சி 17 வயது பெண் உயிரிழந்தார். திருச்சி பூலாங்குடி நரிக்குறவர் காலனியைச் சேர்ந்த சசி, பாசிமணி வியாபாரத்துக்காக நவம்பர் 28ஆம் தேதி தனது பெற்றோருடன் கேரளா திருப்பூணித்துறை சென்றிருந்தார். அங்குள்ள தட்பவெப்ப நிலை ஒத்துக்கொள்ளாததால் அவருக்குக் காய்ச்சல் ஏற்பட்டது. டிசம்பர் 1ஆம் தேதி திருப்பூணித்துறை அரசு மருத்துவமனையில் அவர் சிகிச்சைக்காகச் சேர்க்கப்பட்டார். மருந்து, மாத்திரைகளை எடுத்தும் காய்ச்சல் குறையவில்லை. வாந்தி, பேதி, மயக்கம் ஏற்பட்டு உடல்நிலை மோசமானது. டிசம்பர் 2, 3 தேதிகளிலும் அதே மருத்துவமனையில் சிகிச்சை பெற்றார். டிசம்பர் 4ஆம் தேதி உடல்நிலை மிகவும் கவலைக்கிடமானதால் ஆம்புலன்ஸ் மூலம் வேறு மருத்துவமனைக்கு அனுப்பப்பட்டார். ஆனால் செல்லும் வழியிலேயே அவர் உயிரிழந்தார். டிசம்பர் 6ஆம் தேதி அவரது உடல் பூலாங்குடிக்குக் கொண்டு வரப்பட்டது. மருத்துவமனை ஊழியர்களின் அலட்சியம் மற்றும் காலாவதியான அல்லது அதிக வீரியமுள்ள மருந்துகளால் உயிரிழப்பு ஏற்பட்டதாகப் பெற்றோர் குற்றம் சாட்டியுள்ளனர். கேரளா திருப்பூணித்துறை காவல் நிலையத்தில் ஏற்கனவே புகார் அளிக்கப்பட்டது. இன்று சிறுமியின் தந்தை சந்திரன் உள்ளிட்ட உறவினர்கள் திருச்சி மாவட்ட காவல் கண்காணிப்பாளர் அலுவலகத்தில் புகார் மனு அளித்தனர். நீதியும் நிவாரணத் தொகையும் பெற்றுத் தர தமிழ்நாடு அரசு தலையிட வேண்டும் என உறவினர்கள் கோரியுள்ளனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 கேரளாவில் சிகிச்சையில் திருச்சி 17 வயது பெண் உயிரிழப்பு; பெற்றோர் எஸ்.பி அலுவலகத்தில் புகார்\n\n📰 முழு விவரம்:\nதிருச்சி பூலாங்குடி நரிக்குறவர் காலனியைச் சேர்ந்த சந்திரன் - ஸ்ரீதேவி தம்பதியினரின் 17 வயது மகள் சசி, பாசிமணி வியாபாரத்துக்காக நவம்பர் 28ஆம் தேதி கேரளா திருப்பூணித்துறை சென்றிருந்தார். அங்குள்ள தட்பவெப்ப நிலை ஒத்துக்கொள்ளாததால் அவருக்குக் காய்ச்சல் ஏற்பட்டது.\nடிசம்பர் 1ஆம் தேதி திருப்பூணித்துறை அரசு மருத்துவமனையில் சேர்க்கப்பட்டார். மருந்து, மாத்திரைகளை எடுத்தும் காய்ச்சல் குறையாமல், வாந்தி, பேதி, மயக்கம் ஏற்பட்டு உடல்நிலை மோசமடைந்தது. இதனால் டிசம்பர் 2, 3 தேதிகளிலும் மீண்டும் அதே மருத்துவமனையில் சிகிச்சை பெற்றார்.\nடிசம்பர் 4ஆம் தேதி உடல்நிலை மிகவும் கவலைக்கிடமானதால், மேல் சிகிச்சைக்காக ஆம்புலன்ஸ் மூலம் வேறு மருத்துவமனைக்கு அனுப்பப்பட்டார். செல்லும் வழியிலேயே உயிரிழந்தார். உடல் டிசம்பர் 6ஆம் தேதி ஆம்புலன்ஸ் மூலம் பூலாங்குடிக்குக் கொண்டு வரப்பட்டது.\nமருத்துவமனை ஊழியர்களின் அலட்சியம், காலாவதியான அல்லது அதிக வீரியமுள்ள மருந்துகள் கொடுக்கப்பட்டதே உயிரிழப்புக்குக் காரணம் என பெற்றோர் குற்றம் சாட்டியுள்ளனர். கேரளா திருப்பூணித்துறை காவல் நிலையத்தில் ஏற்கனவே புகார் அளிக்கப்பட்டது.\nஇதன் தொடர்ச்சியாக, சிறுமியின் தந்தை சந்திரன் உள்ளிட்ட உறவினர்கள் இன்று திருச்சி மாவட்ட காவல் கண்காணிப்பாளர் அலுவலகத்தில் புகார் மனு அளித்தனர். ஏழை பழங்குடியின மக்களின் வாழ்வாதாரம் கருதி, உரிய நீதியும் நிவாரணத் தொகையும் பெற்றுத் தர தமிழ்நாடு அரசு தலையிட வேண்டும் என உறவினர்கள் கோரியுள்ளனர்.\n\nTrichy girl dies in Kerala hospital, parents file complaint | Trichy news\n📍 பூலாங்குடி, திருவெறும்பூர், திருச்சி மாவட்டம் | 11 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Thiruverumbur",
+   "prompts": "A group of grieving relatives, including the father and mother, stand in a line outside the Trichy District SP office, holding white paper documents in their hands, preparing to file a formal complaint. The scene is set in front of the two-storey government building with its distinct colonial-style architecture and concrete pillars, located in the city center. The father, a middle-aged man in a simple shirt, stands at the front, looking solemn, while the mother and other relatives stand behind him, their faces turned away from the camera. The group is seen from a medium distance, emphasizing their collective presence. In their hands are the written complaint manuscripts, which are the central objects of the story. The lighting is bright morning sun, casting sharp shadows on the paved ground, with a clear deep-blue sky above. The colors are natural and vivid, with the white of the papers contrasting against the earthy tones of their clothes and the grey of the building. The mood is serious and respectful, reflecting the gravity of the situation. The camera is a professional DSLR at 35mm, eye-level, capturing the group large and centered in the frame, with a clean foreground of the office steps. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up shot of the hands of the father holding a stack of white paper documents, the complaint manuscripts, against the backdrop of the SP office gate. The focus is sharp on the papers and the hands, showing the texture of the paper and the grip of the fingers, while the background is slightly blurred to keep attention on the object. The documents are plain white, without any readable text, symbolizing the formal grievance being filed. The lighting is warm golden-hour light, highlighting the details of the hands and the papers. The mood is tense and focused, conveying the importance of the documents. The camera is a professional DSLR, 35mm, slightly high angle, with the hands and papers large and centered in the frame, creating a strong visual anchor for the story. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of the Trichy District SP office exterior, showing the full facade of the government building with its steps and entrance. The group of relatives is seen from a distance, standing on the steps, appearing small against the large building, emphasizing the scale of the institution they are appealing to. The building is painted in a light color, with green trees visible in the background, adding a touch of nature to the urban setting. The sky is clear and blue, with a few clouds, indicating a calm day. The lighting is bright and even, with no harsh shadows, creating a clear and detailed view of the scene. The mood is solemn and official, reflecting the formal nature of the complaint filing. The camera is a professional DSLR, 35mm, eye-level, capturing the entire building and the group in the center, with a clean and uncluttered foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://tamil.indianexpress.com/tamilnadu/tamilnadu-trichy-girl-death-in-kerala-update-in-tamil-12900490",
+   "published": "2026-12-11T22:31:17+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 0 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797030511/trichy360/iat8uu9bcwqutxmhtovp.jpg#ai",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797030515/trichy360/hwwb3fuehugkxaycuf8b.jpg#ai",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797030518/trichy360/h1eoxfbkxb8jpqv0sqrc.jpg#ai"
+   ]
+  }
+ ]
 }
