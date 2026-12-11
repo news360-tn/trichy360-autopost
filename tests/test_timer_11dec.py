@@ -1,15 +1,16 @@
 """owner 11 Dec (GitHub safety): a posting run started by the Apps Script timer never waits on a GitHub machine and never
 starts the next run; without a live timer run in 20 minutes the old self-starting chain runs exactly as before"""
+import re
 from pathlib import Path
-import yaml
 
 WF = Path(__file__).resolve().parent.parent / ".github" / "workflows" / "post.yml"
 
 
 def test_timer_input_and_run_name():
-    y = yaml.safe_load(WF.read_text(encoding="utf-8"))
-    assert "timer" in y[True]["workflow_dispatch"]["inputs"]
-    rn = y["run-name"]
+    s = WF.read_text(encoding="utf-8")      # plain text: the GitHub test machine has no yaml module
+    inputs = s[s.index("\n  workflow_dispatch:"):s.index("\npermissions:") if "\npermissions:" in s else len(s)]
+    assert re.search(r"\n      timer:\n", inputs)
+    rn = re.search(r"^run-name: (.*)$", s, re.M).group(1)
     assert "'Post (timer)'" in rn and "inputs.dry_run == false" in rn and "inputs.prebuild == false" in rn
 
 
