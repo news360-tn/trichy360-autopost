@@ -733,6 +733,9 @@ def make_images(group, log=None):
                     except Exception as e:
                         print(f"second wide try not made for '{sid}' (the first one is used): {str(e)[:120]}")
                 st["images"] = [ai_link(_upload_image(data))]
+                # owner 11 Dec (carousel news stuck in "Awaiting images"): the bridge queues a news only when it has a picture for
+                # EVERY prompt (3 per reel) - a carousel news has ONE wide picture, so it keeps only the prompt that picture was made from
+                st["prompts"] = prompts[0]
                 st["note"] = "carousel news - " + str(st.get("note", ""))
                 print(f"carousel news: one wide picture made for '{sid}'")
                 if log is not None:
