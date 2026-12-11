@@ -115,7 +115,13 @@ def write(art, today):
     if best is None:
         raise RuntimeError("no usable answer from the models")
     best = hl1_finished(best)
-    return proofread(best, art)
+    d, model, errs, att = proofread(best, art)
+    try:      # owner 11 Dec (Kovai Minnal, 22 Nov): never நாளை alone - "நாளை (டிசம்பர் 12)" in headline, caption, screen and voice
+        import daydate
+        d = daydate.add_dates(d, art=art)
+    except Exception as e:
+        print("dates not added (draft kept as written):", str(e)[:120])
+    return d, model, errs, att
 
 
 CHECK = """You are a strict fact-checker for a Tamil local-news page. You get an ARTICLE and a DRAFT (JSON with Tamil text).

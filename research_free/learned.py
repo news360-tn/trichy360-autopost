@@ -94,3 +94,148 @@ def hints():
     if d.get("top_openings"):
         out.append("Openings of our best-performing reels (style reference only, never copy facts): " + " | ".join(d["top_openings"][:4]))
     return "\n".join(out)
+
+# ---- owner 11 Dec: the "learning engine" of Kovai Minnal (their research_free/learned.py, 24 Nov) - each page learns from its OWN
+# reels which topic, area (city / town) and headline words its viewers watch. Our backtest 11 Dec (learn on older reels, rank the
+# newer ones): rank correlation with real views old -> old+engine: Erode .37->.45, Karur .03->.27, Salem .31->.58, Tirupur .36->.46,
+# Trichy .32->.42, Coimbatore .30->.28. pick.reach_score adds it to the old order (never replaces a fact / quality check).
+# its viewers watch - and the pick orders each round by that. Learned, not fixed: topic, area, headline words (the odd twist people
+# share: 'எச்சில் துப்பியதால் தகராறு' 26x, 'கள்ளத்தனமாக குடிநீர்' 18x), posting hour.
+#   love of a reel = 0.7 * log(views / median views of reels posted that day) + 0.3 * log(watch time / page median watch time)
+#   (a day's own median: a good or bad Instagram day is not credited to the news; only reels older than 3 days = final numbers)
+#   effects fitted one after another on what is left (topic -> area -> words), each shrunk towards 0 by its number of reels
+#   (n / (n + K)): one lucky reel never moves the order much. Power cuts stay first (pick.reach_rank); nothing is ever dropped.
+import math, re as _re, statistics as _st
+
+ENGINE_K = {"topic": 6, "area": 6, "tier": 6, "word": 10}
+ENGINE_MIN = {"topic": 5, "area": 4, "tier": 5, "word": 8}      # words: only with 8+ reels (fewer = noise)
+ENGINE_PRIOR = {"feature": -0.3}      # opinion / explainer pieces: below plain news until measured ("other" reels did 0.74x)
+# 24 Nov backtest (learn on the older reels, score the newer ones): topic + city / town tier beat the old order more as reels grow
+# (71 reels: 0.30 vs 0.30, 92: 0.34 vs 0.32, 126: 0.44 vs 0.35 rank correlation with real views); single areas and headline words
+# added nothing yet - they are learned every night but used only from ENGINE_FINE_MIN final reels
+ENGINE_FINE_MIN = 150      # ours 11 Dec: our 7 pages' backtest - areas + headline words helped from ~250 reels
+ENGINE_MIN_REELS = 30      # fewer final reels: the engine is not used (the topic pattern above stays)
+_STOP = {"கோவை", "கோவையில்", "கோயம்புத்தூர்", "நாளை", "இன்று", "நேற்று", "மற்றும்", "உள்ளிட்ட", "பகுதிகளில்", "பகுதியில்", "அருகே",
+         "மாவட்டத்தில்", "மாவட்ட", "சென்னை", "சென்னையில்", "சேலம்", "சேலத்தில்", "மணி", "வரை", "முதல்", "அன்று", "இருந்து", "செய்து"}
+
+
+def _clamp(x, lo, hi):
+    return max(lo, min(hi, x))
+
+
+def head_words(text):
+    """the headline's own words as short stems ('திருடப்பட்ட' / 'திருட்டு' -> 'திருட'), once each; place names and filler left out"""
+    try:
+        import allnews
+        places = {p for p in allnews.places_in(text or "")}
+    except Exception:
+        places = set()
+    out = []
+    for w in _re.findall(r"[஀-௿]+", (text or "").split("\n")[0]):
+        if len(w) < 3 or w in _STOP or any(p and (w.startswith(p[:4]) and len(p) >= 4) for p in places):
+            continue
+        s = w[:5]
+        if s not in out:
+            out.append(s)
+    return out
+
+
+def area_of(text):
+    """(places, tier): the headline's district places and 'city' (a city area) / 'town' (another place) / 'none'"""
+    try:
+        import allnews
+        head = (text or "").split("\n")[0]
+        ps = sorted(allnews.places_in(head))
+        tier = "city" if any(w in head for w in allnews.CITY_AREAS) else ("town" if ps else "none")
+        return ps, tier
+    except Exception:
+        return [], "none"
+
+
+def _fit(rows, key, kind, resid):
+    """shrunk mean of what is left (resid) per value of key(row) -> {value: [effect, n]}"""
+    by = {}
+    for i, r in enumerate(rows):
+        for v in key(r):
+            by.setdefault(v, []).append(resid[i])
+    k, mn = ENGINE_K[kind], ENGINE_MIN[kind]
+    return {v: [round(sum(x) / (len(x) + k), 3), len(x)] for v, x in by.items() if len(x) >= mn}
+
+
+def learn(rows, tz=None):
+    """rows = final insights rows of ONE page (caption, t, views, ig_reels_avg_watch_time) -> the engine block of learned.json"""
+    import datetime
+    tz = tz or datetime.timezone(datetime.timedelta(hours=5, minutes=30))
+    rows = [r for r in rows if (r.get("views") or 0) > 0]
+    if len(rows) < ENGINE_MIN_REELS:
+        return {"reels": len(rows), "ready": False}
+    day = {}
+    for r in rows:
+        r["_d"] = datetime.datetime.fromisoformat(str(r["t"]).replace("+0000", "+00:00")).astimezone(tz)
+        day.setdefault(r["_d"].date(), []).append(r["views"])
+    dmed = {d: _st.median(v) for d, v in day.items()}
+    watch = [r.get("ig_reels_avg_watch_time") or 0 for r in rows if r.get("ig_reels_avg_watch_time")]
+    wmed = _st.median(watch) if watch else 0
+    love = []
+    for r in rows:
+        lv = _clamp(math.log(r["views"] / max(dmed[r["_d"].date()], 1)), -2.5, 2.5)
+        if wmed and r.get("ig_reels_avg_watch_time"):
+            lv = 0.7 * lv + 0.3 * _clamp(math.log(r["ig_reels_avg_watch_time"] / wmed), -2.5, 2.5)
+        love.append(lv)
+    heads = [(r.get("caption") or "").split("\n")[0] for r in rows]
+    resid = list(love)
+    eng = {}
+    try:      # the place lists must load, else every reel would be learned as 'no place' while the pick sees places
+        import allnews      # noqa: F401
+        kinds = ("topic", "area", "tier", "word")
+    except Exception:
+        kinds = ("topic", "word")
+    for kind, key in (("topic", lambda i: [topic(heads[i])]),
+                      ("area", lambda i: area_of(heads[i])[0][:1]),
+                      ("tier", lambda i: [area_of(heads[i])[1]]),
+                      ("word", lambda i: head_words(heads[i]))):
+        if kind not in kinds:
+            eng[kind] = {}
+            continue
+        idx = list(range(len(rows)))
+        eff = _fit(idx, key, kind, resid)
+        eng[kind] = eff
+        for i in idx:      # what this kind explains is taken out before the next kind is fitted
+            vals = [eff[v][0] for v in key(i) if v in eff]
+            if vals:
+                resid[i] -= (sum(vals) / len(vals)) if kind == "word" else vals[0]
+    hours = {}
+    for r, lv in zip(rows, love):
+        hours.setdefault(r["_d"].hour, []).append(lv)
+    eng["hour"] = {str(h): [round(sum(v) / (len(v) + 4), 3), len(v)] for h, v in sorted(hours.items()) if len(v) >= 3}
+    eng.update({"reels": len(rows), "ready": True, "median_views": round(_st.median([r["views"] for r in rows])),
+                "median_watch_s": round(wmed / 1000, 1) if wmed else None})
+    return eng
+
+
+def engine_score(text, data=None):
+    """(predicted love, why) of a news headline from THIS page's learned engine; (None, why) when the engine is not ready"""
+    d = load() if data is None else data
+    e = d.get("engine") or {}
+    if not e.get("ready"):
+        return None, "engine not ready"
+    head = (text or "").split("\n")[0]
+    t = topic(head)
+    ps, tier = area_of(head)
+    parts, s = [], 0.0
+    if t in e.get("topic", {}):
+        s += e["topic"][t][0]; parts.append(f"{t} {e['topic'][t][0]:+.2f}")
+    elif t in ENGINE_PRIOR:      # a topic with too few reels yet: its starting value until the page has measured it
+        s += ENGINE_PRIOR[t]; parts.append(f"{t} {ENGINE_PRIOR[t]:+.2f} (start)")
+    fine = (e.get("reels") or 0) >= ENGINE_FINE_MIN
+    a = next((p for p in ps if p in e.get("area", {})), None) if fine else None
+    if a:
+        s += e["area"][a][0]; parts.append(f"{a} {e['area'][a][0]:+.2f}")
+    elif tier in e.get("tier", {}):
+        s += e["tier"][tier][0]; parts.append(f"{tier} {e['tier'][tier][0]:+.2f}")
+    ws = sorted((e["word"][w][0], w) for w in head_words(head) if w in e.get("word", {})) if fine else []
+    if ws:
+        top = sorted(ws, key=lambda x: -abs(x[0]))[:3]
+        v = sum(x[0] for x in top) / len(top)
+        s += 0.5 * v; parts.append("words " + ",".join(f"{w}{x:+.2f}" for x, w in top))      # half weight: the weakest of the signals
+    return round(_clamp(s, -1.5, 1.5), 3), "; ".join(parts) or "nothing learned for this headline"
