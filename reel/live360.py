@@ -63,7 +63,7 @@ window.renderAt=function(t){
     brk.style.opacity=(y>=p.bottom+10)?(1-cl((t-(X.hook_end-0.25))/0.25)):0;
    }else{                  /* then small at the end of the place row - only when the place name leaves room */
     brk.className='row'; brk.style.left='auto'; brk.style.right='48px'; brk.style.top=(p.top+(p.height-brk.offsetHeight)/2)+'px';
-    brk.style.opacity=(live&&p.right+24<=1080-48-brk.offsetWidth)?ez((t-X.hook_end)/0.3):0;
+    brk.style.opacity=(live&&!$('ailbl')&&p.right+24<=1080-48-brk.offsetWidth)?ez((t-X.hook_end)/0.3):0;
    }
    brk.querySelector('i').style.opacity=(Math.floor(t*2.5)%2)?1:0.3;
   }

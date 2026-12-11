@@ -128,7 +128,7 @@ def picture(row, work):
         imgs = json.loads(row.get("images") or "[]") if isinstance(row.get("images"), str) else (row.get("images") or [])
     except Exception:
         imgs = [x for x in re.split(r"[\s,]+", str(row.get("images") or "")) if x.startswith("http")]
-    url = next((u for u in imgs if str(u).startswith("http")), "")
+    url = next((str(u).split("#", 1)[0] for u in imgs if str(u).startswith("http")), "")      # owner 11 Dec: without the "#ai" mark
     if not url:
         return None
     f = work / f"{row.get('story_id')}.jpg"
