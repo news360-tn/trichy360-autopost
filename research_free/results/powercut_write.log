@@ -2921,3 +2921,82 @@ filed: 0 Trichy district stories (target 1), reels only
 queue: 0 news waiting to be written
 All News sheet: {"ok":true,"added":0,"updated":1} 
 stories: 0
+writing [N]: வளநாடு பகுதியில் இன்று மின்தடை
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok gemini/gemini-3.6-flash (24s)
+attempt 1 gemini/gemini-3.6-flash: 1 problems
+  sentence 1 (one-line story) has 15 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+fail gemini/gemini-3.6-flash: Expecting ',' delimiter: line 1 column 1220 (char 1219)
+poor answer - skipped for 30 min: gemini/gemini-3.6-flash
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
+fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+poor answer - skipped for 30 min: gemini/gemini-3-flash-preview
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
+dead for this round: groq/openai/gpt-oss-120b
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
+free models unavailable: no free model answered: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` i
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
+  numbers not found in the article: 60
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok groq/qwen/qwen3.8-27b (0s)
+factcheck by groq/qwen/qwen3.8-27b: 2 problems
+  Invented detail: The reel_script and slides_spec include advice to 'prepare water and mobile charge' and 'turn off electrical appliances', which are not mentioned in the article.
+  Invented detail: The slides_spec suggests contacting the 'Electricity Board office' for details, which is not in the article.
+claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
+  fact-check: Invented detail: The reel_script and slides_spec include advice to 'prepare water and mobile charge' and 'turn off electrical appliances', which are not mentioned in the article.
+  fact-check: Invented detail: The slides_spec suggests contacting the 'Electricity Board office' for details, which is not in the article.
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok groq/qwen/qwen3.8-27b (0s)
+factcheck by groq/qwen/qwen3.8-27b: 0 problems
+claude rewrite 3 anthropic/claude-haiku-5-5: 0 problems
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok groq/qwen/qwen3.8-27b (3s)
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
+free fact-check unavailable, using Claude: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model 
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 3 problems
+  reel_script says 'இன்று' (today) but the article gives the date as Friday Dec 11; the draft mixes this with the 'இன்று' wording in the headline, which is fine, but the reel_script's listed villages include 'கல்லாமேடு' and 'மாகாளிப்பட்டி' which are in the article, however 'பழுவஞ்சி' is listed without the article's 'கிழக்கு/மேற்கு/மேலபழுவஞ்சி/கீழப்பழுவஞ்சி' detail, and 'கல்லுப்பட்டி' and 'சோமன்பட்டி' in the caption are correct but 'பெத்தநாயக்கன்பட்டி' and 'போலம்பட்டி' in the caption are also in the article', 'reel_script claims 'வளநாடு ... கல்லாமேடு ... உள்ளிட்ட பல கிராமங்களில் மின்தடை இருக்கும்' which is accurate, but the reel_script's 'மேலும்' list omits the article's region-wide scope and the slides_spec lists 'வளநாடு உள்ளிட்ட பகுதிகள்' while the article's main subject is Valanadu area — no factual error there
+  caption states 'இன்று (டிச. 11, வெள்ளிக்கிழமை)' and the article says the outage is 'வெள்ளிக்கிழமை (டிச. 11)', which matches, but the reel_script and slides_spec describe the outage as 'இன்று' while the posting date is today's date, creating a possible mismatch if the article was published on a different day
+  the article does not state the outage is in 'Valanadu area' alone; the headline and reel_script frame the whole list as 'வளநாடு பகுதியில்', a slight framing change from the article's 'வளநாடு உள்ளிட்ட பகுதிகள்'
+proofread rejected (3 problems)
+  fact-check: reel_script says 'இன்று' (today) but the article gives the date as Friday Dec 11; the draft mixes this with the 'இன்று' wording in the headline, which is fine, but the reel_script's listed villages include 'கல்லாமேடு' and 'மாகாளிப்பட்டி' which are in the article, however 'பழுவஞ்சி' is listed without the article's 'கிழக்கு/மேற்கு/மேலபழுவஞ்சி/கீழப்பழுவஞ்சி' detail, and 'கல்லுப்பட்டி' and 'சோமன்பட்டி' in the caption are correct but 'பெத்தநாயக்கன்பட்டி' and 'போலம்பட்டி' in the caption are also in the article', 'reel_script claims 'வளநாடு ... கல்லாமேடு ... உள்ளிட்ட பல கிராமங்களில் மின்தடை இருக்கும்' which is accurate, but the reel_script's 'மேலும்' list omits the article's region-wide scope and the slides_spec lists 'வளநாடு உள்ளிட்ட பகுதிகள்' while the article's main subject is Valanadu area — no factual error there
+  fact-check: caption states 'இன்று (டிச. 11, வெள்ளிக்கிழமை)' and the article says the outage is 'வெள்ளிக்கிழமை (டிச. 11)', which matches, but the reel_script and slides_spec describe the outage as 'இன்று' while the posting date is today's date, creating a possible mismatch if the article was published on a different day
+  fact-check: the article does not state the outage is in 'Valanadu area' alone; the headline and reel_script frame the whole list as 'வளநாடு பகுதியில்', a slight framing change from the article's 'வளநாடு உள்ளிட்ட பகுதிகள்'
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok groq/qwen/qwen3.8-27b (2s)
+earlier stories still waiting for images: []
+instagram check: 50 recent posts read from the page
+pick round: only the picked links are written (research_free/pick.py)
+manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/10/power-outage-in-valanadu-area-today
+candidate filter: collected=1
+to write: 1 Trichy district candidates (max 1 stories)
+round: top 1 of 1 candidates
+candidates waiting: 1 Trichy; time left 39 min
+try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
+NOT filed (N) வளநாடு பகுதியில் இன்று மின்தடை: duplicate after write
+candidate loop ended: left 0, tried={'N': 1}, done={'N': 0}, time left 36 min
+filed: 0 Trichy district stories (target 1), reels only
+queue: 0 news waiting to be written
+All News sheet: {"ok":true,"added":0,"updated":1} 
+stories: 0
