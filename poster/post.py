@@ -3603,7 +3603,7 @@ def main():
             log("combined posted e-mail skipped:", str(e)[:150])
         log(f"{len(rows)} stories in the queue, ready to post: {n}")
         held = [r.get("story_id") for r in rows if carousel_hold(r) and ready(r)]
-        if held:      # owner 10 Dec: low-interest news waits for its carousel (12:30 or 19:30) (poster/lowcar.py)
+        if held:      # owner 10 Dec: low-interest news waits for its carousel (09:00 or 18:00) (poster/lowcar.py)
             log("waiting for the news carousel (low-interest news):", held)
         dashboard_status(n, rows)      # owner 22 Nov: the owner's private dashboard reads poster/dashboard_status.json
         if rows:

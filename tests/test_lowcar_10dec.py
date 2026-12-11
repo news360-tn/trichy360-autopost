@@ -1,4 +1,4 @@
-"""owner 10 Dec: the news carousel - low-interest news is decided BEFORE its picture is made, waits for the 12:30 or 19:30 IST
+"""owner 10 Dec: the news carousel - low-interest news is decided BEFORE its picture is made, waits for the 09:00 or 18:00 IST
 carousel ("morning one time, evening the remaining news"), and is never lost (released as a reel 90 minutes later)."""
 import json
 import os
@@ -208,12 +208,12 @@ class Job(unittest.TestCase):
     def test_config(self):
         cfg = json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))["lowcar"]
         self.assertTrue(cfg["on"])
-        self.assertEqual(cfg["at"], ["12:30", "19:30"])
+        self.assertEqual(cfg["at"], ["09:00", "18:00"])      # owner 11 Dec
         for p in getattr(P, "PAGES", (P.PAGE,)):
             self.assertTrue(set(cfg["groups"].get(p) or []) <= set(L.GROUPS), p)
         wf = (ROOT / ".github" / "workflows" / "lowcar.yml").read_text()
-        self.assertIn('cron: "0 7 * * *"', wf)
-        self.assertIn('cron: "0 14 * * *"', wf)
+        self.assertIn('cron: "30 3 * * *"', wf)
+        self.assertIn('cron: "30 12 * * *"', wf)
 
 
 if __name__ == "__main__":

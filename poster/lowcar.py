@@ -1,7 +1,7 @@
 """owner 10 Dec ("the categories with very low views and low audience - post them this way"; 23:40 "morning one time, evening the
 remaining news - two times a day"): the NEWS CAROUSEL. The low-interest news of the day (poster/lowinterest.py: this page's weakest
 kinds of news in config.json lowcar.groups + sports / awareness / welfare aid) is not made into reels; it waits (post.carousel_hold)
-and goes out together in ONE carousel at each carousel time (lowcar.at, default 12:30 and 19:30 IST):
+and goes out together in ONE carousel at each carousel time (lowcar.at, default 09:00 and 18:00 IST):
   1 news     -> one picture post on the owner's single-news template (cover_1)
   2-7 news   -> cover with the numbered list (cover_N) + one slide per news (news.jpg)
   8+ news    -> split into even carousels of at most 7 (lowcar.max)
