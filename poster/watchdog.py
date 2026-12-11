@@ -166,11 +166,27 @@ def powercut_due(now, pc_runs):
     return PC_FROM <= hm < PC_TO and not busy(pc_runs, now, PC_EVERY)
 
 
+LOWCAR_SLOTS = ((9, 0), (18, 0))      # owner 11 Dec: the news carousels (lowcar.yml) - GitHub started neither schedule on any page today
+
+
+def lowcar_due(now, lc_runs):
+    """True 5-45 min after a carousel time when no carousel run is queued / running or started since that time. lowcar.py itself
+    ends at once when that carousel is already posted or no low-interest news waits, and never posts later than 50 min after it"""
+    if lc_runs is None:
+        return False
+    ist = now.astimezone(IST)
+    for h, m in LOWCAR_SLOTS:
+        t = ist.replace(hour=h, minute=m, second=0, microsecond=0)
+        if t + d.timedelta(minutes=5) <= ist < t + d.timedelta(minutes=45):
+            return not any(st in BUSY or x >= t for st, x in lc_runs)
+    return False
+
+
 TOP5_FROM, TOP5_TO = 21 * 60 + 5, 21 * 60 + 50      # owner 28 Nov: the Top 5 reel (top5.yml, 21:00 IST): started here when GitHub did not
 
 
 def decide(now, rasi, gold, rasi_runs, gold_runs, round_wf, round_runs, pm=None, yt_runs=None, clean_runs=None, paused=False, rep_runs=None,
-           top5=None, top5_runs=None, pc_runs=None):
+           top5=None, top5_runs=None, pc_runs=None, lc_runs=None):
     """pure decision (tested): which jobs to start now. rasi / gold / pm: posted_today() result; *_runs: runs()"""
     ist = now.astimezone(IST)
     hm = ist.hour * 60 + ist.minute
@@ -198,6 +214,8 @@ def decide(now, rasi, gold, rasi_runs, gold_runs, round_wf, round_runs, pm=None,
         todo.append("posted_report.yml")
     if powercut_due(now, pc_runs):      # owner 11 Dec: the power-cut check no longer waits for GitHub's timer
         todo.append("powercut.yml")
+    if not paused and lowcar_due(now, lc_runs):      # owner 11 Dec: the 09:00 / 18:00 news carousel no longer waits for GitHub's timer
+        todo.append("lowcar.yml")
     return todo
 
 
@@ -214,6 +232,8 @@ def main():
         top5 = False      # no record yet: it was never posted
     todo = decide(now, rasi, gold, runs("rasipalan.yml"), runs("goldrate.yml"), round_wf, runs(round_wf) if round_wf else None, pm,
                   runs("youtube.yml"), runs("cloudclean.yml"), all_paused(now), runs("posted_report.yml"), top5, top5_runs, runs("powercut.yml"))
+    if lowcar_due(now, runs("lowcar.yml")) and not all_paused(now):      # owner 11 Dec: the 09:00 / 18:00 news carousel
+        todo.append("lowcar.yml")
     print(f"watchdog {now.astimezone(IST):%H:%M} IST: rasipalan posted={rasi} gold posted={gold} afternoon check={pm} round={round_wf}"
           f" -> {todo or 'nothing due'}")
     for wf in todo:
@@ -236,6 +256,8 @@ def main():
         elif wf == "top5.yml":
             start(wf, "dry=0")
         elif wf == "powercut.yml":
+            start(wf, "dry=0")
+        elif wf == "lowcar.yml":
             start(wf, "dry=0")
 
 
