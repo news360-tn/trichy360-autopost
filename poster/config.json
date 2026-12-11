@@ -239,5 +239,7 @@
   "political_assets_note": "owner 27 Nov evening: political news shows the real party flags / election symbols (small, bottom left) and the real photo of a leader the news names (card on the right while the leader is spoken about) - free Wikimedia Commons files only (reel/assets/political/manifest.json), credited on screen and in the caption; never an AI-made face or flag. false = off",
   "music_by_mood": true,
   "lowcar": {"on": true, "at": ["09:00", "18:00"], "release_min": 90, "max": 7, "music": true, "groups": {"trichy": ["temple", "school"]}},
-  "lowcar_note": "owner 10 Dec: low-view kinds of news go out together as ONE news carousel at 09:00 and 18:00 IST (owner 11 Dec; poster/lowcar.py), not as reels. groups = this page's weakest kinds of news (30-day study); sports, awareness and welfare aid are always added. A carousel that does not go out within release_min lets its news go as reels. on false = every news is a reel again."
+  "lowcar_note": "owner 10 Dec: low-view kinds of news go out together as ONE news carousel at 09:00 and 18:00 IST (owner 11 Dec; poster/lowcar.py), not as reels. groups = this page's weakest kinds of news (30-day study); sports, awareness and welfare aid are always added. A carousel that does not go out within release_min lets its news go as reels. on false = every news is a reel again.",
+  "powercut_ad": {"on": true, "pages": ["trichy"]},
+  "powercut_ad_note": "owner 11 Dec: the page's own animated 'advertise with us' banner (reel/adbanner360.py) on POWER-CUT reels only, on every page. Bottom of the reel, from the 5th second to the end of the news; never with an approved sponsor ad; no other news gets it. on false = no banner."
 }
