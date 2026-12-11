@@ -20,11 +20,19 @@ import allnews      # noqa: E402
 QUERIES = ["திருச்சி மின்தடை", "திருச்சிராப்பள்ளி மின்தடை", "நாளைய மின்தடை திருச்சி", "மணப்பாறை மின்தடை", "ஸ்ரீரங்கம் மின்தடை", "லால்குடி மின்தடை",
            "முசிறி மின்தடை", "துறையூர் மின்தடை", "திருச்சி மின் நிறுத்தம்"]
 SITES = ("dinamani.com", "dinamalar.com")      # order = preference when two papers print the same cut
+# owner 11 Dec: more papers (the order is the credit when two print the same cut); News18 only while its galleries can be read
+MAIN_SITES = SITES
+SITES = SITES + ("dailythanthi.com", "maalaimalar.com", "hindutamil.in", "tamil.news18.com")
+_D = QUERIES[0].split()[0]
+NEW_QUERIES = [q for q in (f"{_D} நாளை மின்தடை", f"{_D} மின் நிறுத்தம்", f"மின்விநியோகம் இருக்காது {_D}") if q not in QUERIES]
+NEWS18 = "tamil.news18.com"
+NEWS18_SLUG = "trichy"      # News18's own district path: /photogallery/<slug>/ or /<slug>/
+NEWS18_SAMPLE = "https://tamil.news18.com/photogallery/salem/tnpdcl-announced-tomorrow-power-shutdown-in-some-area-of-salem-sek-mkn-29-local18-2271120.html"
 DISTRICT_URL = ("district-news-trichirappalli", "edition-trichy/trichy")      # a link of the district's own page
 # ----
 # owner 13 Nov: the daily STATE-WIDE lists name every district's areas - a cut is often printed only there. Only OUR district's part
 # is used (allnews.district_section); a list without a Trichy part is refused as 'not this district'.
-STATE_SITES = ("tamil.abplive.com", "tamil.samayam.com")      # owner 3 Dec: News18 removed (not working)
+STATE_SITES = ("tamil.abplive.com", "tamil.samayam.com", "tamil.news18.com")      # owner 11 Dec: News18 back (its galleries are read), only while they can be read
 STATE_QUERIES = ["தமிழகத்தில் நாளை மின்தடை", "தமிழ்நாட்டில் நாளை மின்தடை பகுதிகள்"]
 
 STATE = HERE / "archive" / "powercut_state.json"
@@ -106,7 +114,34 @@ def norm(u):
     return u.split("?")[0].rstrip("/").replace("dinamani.com/amp/story/", "dinamani.com/").replace("://l-www.dinamalar.com", "://www.dinamalar.com")
 
 
-def links():
+def news18_on(st, today=None):
+    """owner 11 Dec: News18 Tamil is used again only while its photo galleries can be read - checked once a day on a sample
+    gallery (title, 2+ different captions, a power-cut text). Off = its links are left out, as before."""
+    if st is None:
+        return False
+    today = (today or datetime.datetime.now(IST).date()).isoformat()
+    p = st.get("news18") or {}
+    if p.get("day") == today:
+        return bool(p.get("ok"))
+    ok, why = False, ""
+    try:
+        art = allnews.article_any(NEWS18_SAMPLE)
+        lines = [x for x in (art.get("text") or "").splitlines() if x.strip()]
+        ok = bool(art.get("title")) and len(lines) >= 2 and len(set(lines)) == len(lines) and "மின்" in (art.get("text") or "")
+        why = f"title {art.get('title', '')[:50]!r}, {len(lines)} captions, {len(art.get('text') or '')} characters"
+    except Exception as e:
+        why = str(e)[:120]
+    st["news18"] = {"day": today, "ok": ok, "why": why}
+    log(f"News18 gallery check: {'ON' if ok else 'OFF'} ({why})")
+    return ok
+
+
+def news18_ours(u):
+    """a News18 link filed under OUR district (/photogallery/<slug>/ or /<slug>/)"""
+    return bool(re.search(rf"tamil\.news18\.com/(?:photogallery/)?{NEWS18_SLUG}/", u))
+
+
+def links(st=None, extra_queries=()):
     """article links: the two papers' own district pages (every link, opened once and remembered) + news searches for power cuts
     (only results whose HEADLINE is a power cut are kept - 1 Nov: resolving every search result took over 20 minutes)"""
     items = []
@@ -121,8 +156,18 @@ def links():
     except Exception as e:
         log(f"Dinamani list failed: {str(e)[:120]}")
     F = fr()
-    for q in QUERIES:
-        for dom in SITES:
+    n18 = news18_on(st)
+    more = [d for d in SITES if d not in MAIN_SITES and (d != NEWS18 or n18)]
+    any_site = "(" + " OR ".join(f"site:{d}" for d in more) + ")"
+    for q in QUERIES[:2] + NEW_QUERIES + list(extra_queries):      # owner 11 Dec: the other papers - one search for all of them
+        for fn in (allnews.from_google, allnews.from_bing):
+            try:
+                items += [x for x in fn(f"{q} {any_site}") if any(d in (x.get("site", "") + x.get("url", "")) for d in more)
+                          and F.is_power_cut(x.get("title", ""))]
+            except Exception as e:
+                log(f"{fn.__name__} '{q}' other papers failed: {str(e)[:80]}")
+    for q in QUERIES + NEW_QUERIES:
+        for dom in MAIN_SITES:
             for fn in (allnews.from_google, allnews.from_bing):
                 try:
                     items += [x for x in fn(f"{q} site:{dom}") if dom in (x.get("site", "") + x.get("url", "")) and F.is_power_cut(x.get("title", ""))]
@@ -146,10 +191,12 @@ def links():
                 continue
         u = norm(u)
         if it.get("state_list"):
-            if not any(d in u for d in STATE_SITES):
+            if not any(d in u for d in STATE_SITES) or (NEWS18 in u and not n18):
                 continue
             u += allnews.SECTION_MARK      # read as: intro + our district's part only
         elif not any(d in u for d in SITES):
+            continue
+        elif NEWS18 in u and not (n18 and news18_ours(u)):      # owner 11 Dec: News18 - only our district's galleries, only while readable
             continue
         if u in seen:
             continue
@@ -266,7 +313,18 @@ def cmd_find():
             st["done"].pop(k, None)
             st["seen"].pop(v.get("url", ""), None)
     found, reasons = [], {}
-    for it in sorted(links(), key=lambda x: site_rank(x["url"])):
+    extra = []
+    try:      # owner 11 Dec: MyEB is a signal only - a coming cut in our town with no paper notice yet gets extra news searches
+        import myeb_watch
+        known = [(p.get("title", ""), p.get("cut_day", "")) for p in posted] + \
+                [(f"{v.get('title', '')} {' '.join(v.get('areas') or [])}", v.get("cut_day", "")) for v in st.get("done", {}).values()]
+        pn = getattr(allnews, "_place_norm", lambda x: x)
+        extra = myeb_watch.run(st, now, lambda ta, day: any(pn(ta) in pn(t) and c == day for t, c in known))
+        if extra:
+            log("MyEB lists a coming cut with no paper notice yet - extra searches:", ", ".join(extra))
+    except Exception as e:
+        log("MyEB signal skipped:", str(e)[:100])
+    for it in sorted(links(st, extra), key=lambda x: site_rank(x["url"])):
         u = it["url"]
         old = st["seen"].get(u)
         if old and (not old.get("power_cut") or old.get("why", "").startswith("cut day")):
