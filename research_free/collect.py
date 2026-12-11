@@ -286,6 +286,12 @@ def _fr():
     return freshness
 
 
+def _sourcelink():
+    sys.path.insert(0, str(HERE.parent / "poster"))
+    import sourcelink
+    return sourcelink
+
+
 def is_dup(art, d, recent):
     if _fr().toll_update({"headline_ta": (d or {}).get("tamil_headline", ""), "title": art.get("title") or ""}) and \
             not any(r.get("source") and r["source"] == art["url"] for r in recent):
@@ -1229,6 +1235,8 @@ def main():
                         break
         except Exception as e:
             return {"skip": f"could not open the article: {str(e)[:60]}", "log": f"skip ({area}) could not open: {n['title'][:50]} [{n['url'][:60]}] {str(e)[:80]}"}
+        if _sourcelink().is_aggregator(url):      # owner 11 Dec: an app / aggregator page is never written as a news source
+            return {"skip": "not written: the link is a news app / aggregator page", "s": "notext", "log": f"skip ({area}) aggregator link: {str(url)[:80]}"}
         if not re.fullmatch(r"https?://\S+", str(url or "").strip()):      # owner 21 Nov: only news with its source link is written (and posted)
             return {"skip": "no source link", "s": "notext", "log": f"skip ({area}) no source link: {(art.get('title') or n.get('title') or '')[:50]}"}
         if url in seen_src or any(r.get("source") == url for r in recent):

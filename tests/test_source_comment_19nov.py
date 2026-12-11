@@ -120,7 +120,7 @@ class SourceComment(unittest.TestCase):
 
     def test_unknown_paper_link_only_and_no_source_no_comment(self):
         self.assertTrue(post.source_comment(row(source="https://local-blog.example/a/1")).startswith(
-            "📰 News Source: https://local-blog.example/a/1\n📅"))
+            "📰 News Source: local-blog.example - https://local-blog.example/a/1\n📅"))      # owner 11 Dec: the site names an unknown paper
         self.assertEqual(post.source_comment(row(source="")), "")
         self.assertEqual(post.source_comment(row(source="manual")), "")
 

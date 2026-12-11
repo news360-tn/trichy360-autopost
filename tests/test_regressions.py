@@ -1344,7 +1344,8 @@ class NewsSourceShown11Nov(unittest.TestCase):
 
     def test_caption_line_after_place(self):
         self.assertTrue(post.final_caption(self.row()).endswith("📰 Source: தினமலர் (10 நவம்பர் 2026): https://www.dinamalar.com/news/tamil-nadu-district-news-namakkal/x/1"))
-        self.assertNotIn("📰", post.final_caption(self.row(source="https://unknown-blog.example/x")))
+        # owner 11 Dec: every caption carries its Source line - an unknown paper is named by its site
+        self.assertTrue(post.final_caption(self.row(source="https://unknown-blog.example/x")).endswith("📰 Source: unknown-blog.example: https://unknown-blog.example/x"))
 
     def test_reel_shows_it(self):
         src = (ROOT / "reel" / "reel4.py").read_text(encoding="utf-8")
@@ -1412,7 +1413,7 @@ class CommentRepliesNeedOwner11Nov(unittest.TestCase):
         cap = post.final_caption(row)
         self.assertEqual(cap.split("\n")[-1], "📰 Source: தினமலர் (10 நவம்பர் 2026): https://www.dinamalar.com/news/x/1")
         self.assertEqual(cap.count("Source:"), 1)
-        self.assertNotIn("Source:", post.final_caption(dict(row, source="https://unknown.example/x")))
+        self.assertEqual(post.final_caption(dict(row, source="https://unknown.example/x")).count("Source:"), 1)      # owner 11 Dec: site name for an unknown paper
         # owner 19 Nov (was 11 Nov: no source comment): the caption keeps its source line above AND the page's own first comment gives
         # the source + news date automatically (post.SOURCE_COMMENT)
         self.assertTrue(post.source_comment(row).startswith("📰 News Source: தினமலர் - https://www.dinamalar.com/news/x/1\n📅 News Date: 10 நவம்பர் 2026\n"))

@@ -375,9 +375,10 @@ def picked_wrong_district(row):
         import allnews
         if allnews.other_district(head):
             return "not this district's news (the headline names another district / town)"
+        import districtguard      # owner 11 Dec: a picked / manual-link news is checked by its link and its place too
+        return districtguard.wrong_district(row, DISTRICTS)
     except Exception:
         return ""
-    return ""
 
 
 def power_cut_day_passed(row, nd=None):
@@ -498,6 +499,10 @@ def not_trichy(row):
         return ""
     if getattr(allnews, "is_listing", lambda u: False)(src):      # 29 Oct RN-194: a topic page, not one article
         return "not one news article (the source is a topic / listing page)"
+    import districtguard      # owner 11 Dec: filed under another district / the story's place is elsewhere (Tirupur RN-609, Erode RN-640)
+    why = districtguard.wrong_district(row, DISTRICTS)
+    if why:
+        return why
     cap = (row.get("caption") or "")[:600]
     if allnews.other_district(head):
         return "not Trichy district news (the headline names another district)"
@@ -1114,8 +1119,11 @@ def final_caption(row):
     # owner 11 Nov: the source at the very END of the caption - "Source: <paper>: <article link>" (not as a comment)
     _, src_full = source_credit(row)
     src = str(row.get("source") or "").strip()
+    import sourcelink      # owner 11 Dec: every caption carries its Source line - an unknown paper by its site name
+    if not src_full and src.startswith("http"):
+        src_full = sourcelink.site_name(src)
     if src_full:
-        line = f"📰 Source: {src_full}" + (f": {src}" if src.startswith("http") else "")
+        line = f"📰 Source: {src_full}" + (f": {sourcelink.shown(src)}" if src.startswith("http") else "")
         if len(cap) + len(line) + 2 > 2200:      # Instagram caption limit: the link is dropped before the caption is cut
             line = f"📰 Source: {src_full}"
         cap = cap.rstrip() + "\n\n" + line
@@ -1942,6 +1950,26 @@ NOT_GUILTY = "நீதிமன்றத்தில் நிரூபிக�
 COMMENT_MAX = 2000      # Instagram allows 2,200 characters in a comment
 
 
+def _norm_src(u):
+    u = str(u or "").strip().split("?")[0].split("#")[0].rstrip("/")
+    return re.sub(r"/amp$", "", u.replace("://l-www.", "://www.").replace("/amp/story/", "/"))
+
+
+def same_source_event(a, b):
+    """owner 11 Dec (Erode RN-574 / RN-575 went out 37 s apart from parallel jobs): the same source link AND the same event (a summary
+    page carries several news - those stay apart)"""
+    import freshness
+    if not a or not b or a.get("story_id") == b.get("story_id"):
+        return False
+    sa, sb = _norm_src(a.get("source")), _norm_src(b.get("source"))
+    if not sa.startswith("http") or sa != sb:
+        return False
+    ha, hb = (a.get("headline_ta") or "").strip(), (b.get("headline_ta") or "").strip()
+    if ha and ha == hb:
+        return True
+    return bool(freshness.similar(ha, hb, 0.62) or freshness.similar((a.get("headline_en") or "").lower(), (b.get("headline_en") or "").lower(), 0.65))
+
+
 def source_comment(row):
     """the first comment for this news: "<paper> - <article link>", the news date and the line for its kind of news ('' when the source
     is unknown). A paper not in SOURCE_NAMES is shown by its link only; an unknown date leaves its line out; a death / accident or
@@ -1950,7 +1978,9 @@ def source_comment(row):
     link = link if re.fullmatch(r"https?://\S+", link) else ""
     names = source_names(row)
     paper = (("மின்வாரிய அறிவிப்பு • " if is_shutdown(row) and "மின்வாரியம்" not in names else "") + ", ".join(names)) if names else ""
-    src = " - ".join(x for x in (paper, link) if x)
+    import sourcelink      # owner 11 Dec: an unknown paper by its site name; a 'news in a few lines' page is marked
+    paper = paper or (sourcelink.site_name(link) if link else "")
+    src = " - ".join(x for x in (paper, sourcelink.shown(link)) if x)
     if not src:
         return ""
     k = comment_kind(row)
@@ -1972,6 +2002,11 @@ def is_source_comment(text):
 def link_hold(row):
     """owner 21 Nov: ONLY news with its source link is posted (19 Nov: only sensitive news needed it) - so every news reel carries the
     source comment with the article link. '' = fine. The owner's own ready reels are posted as they are."""
+    if not is_ready_reel(row):
+        import sourcelink
+        if sourcelink.is_aggregator(row.get("source")):      # owner 11 Dec: an app / aggregator page is never the shown source
+            return ("held: the source link is a news app / aggregator page (" + sourcelink.site_name(row.get("source")) +
+                    ") - put the paper's own article link in the source column to post it")
     if is_ready_reel(row) or re.fullmatch(r"https?://\S+", str(row.get("source") or "").strip()):
         return ""
     if "backend owner text" in str(row.get("notes") or "").lower():      # owner 29 Nov: a news the owner typed in the News360 Backend (no link needed - Coimbatore RN-806 was held)
@@ -3683,8 +3718,13 @@ def main():
                     spacing = pacing.gap(None, n, CONFIG)      # owner 28 Nov: wide in the ordinary hours, closer in the best hours, and never
                     # wider than what still lets every waiting news post today (was: posting.spacing_min, the lowest it can go now)
                     ids, waiting, slots = [], [], {}
+                    chosen = []      # owner 11 Dec: the news this run posts (parallel jobs) - one source link + one event goes out once
                     # owner 28 Nov: before a best block the weaker news goes first, so the best news is there when the block opens
                     for r in (pacing.order(pick_all(rows), None, CONFIG, lambda x: is_urgent(x) or is_priority_news(x) or is_manual(x), age_hours) if n else []):
+                        twin = next((c for c in chosen if same_source_event(c, r)), None)
+                        if twin:
+                            log("  ", r["story_id"], "skipped: the same news (same source link) goes out in this run as", twin.get("story_id"))
+                            continue
                         todo = [p for p in pages_of(r) if not page_done(r, p)]
                         # owner 11 Nov: the post job skips news already on Instagram but nothing records it, so the check chose the
                         # same 3 (RN-220/236/295) every 5 minutes from 6 Nov and the 41 others waited - the same test runs here first
@@ -3712,6 +3752,7 @@ def main():
                             continue
                         k = 0 if spacing <= 0 else max([slots.get(p, -1) for p in pg]) + 1      # urgent news of one run: 6 minutes apart
                         ids.append((r["story_id"], k * 6))
+                        chosen.append(r)
                         for p in pg:
                             slots[p] = k
                             left[p] = left.get(p, 99) - per_story
