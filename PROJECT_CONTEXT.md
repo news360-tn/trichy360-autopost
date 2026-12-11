@@ -87,6 +87,14 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-11 | `aa91289` | Power cuts: the posting job's watchdog starts the power-cut check every 50 min, 05:45-22:15 IST (owner 11 Dec: GitHub ran it only 2-6 times a day since 16 Nov, so our power-cut reels went out 6-15 h late) |
+| 2026-12-11 | `1646462` | stories shared / Instagram pause |
+| 2026-12-11 | `639a8d7` | stories shared / Instagram pause |
+| 2026-12-11 | `154ce27` | stories shared / Instagram pause |
+| 2026-12-11 | `f380eb1` | stories shared / Instagram pause |
+| 2026-12-11 | `017ab9b` | stories shared / Instagram pause |
+| 2026-12-11 | `35a556c` | stories shared / Instagram pause |
+| 2026-12-11 | `5f7d4a7` | stories shared / Instagram pause |
 | 2026-12-11 | `57ff9fa` | Power-cut reels: animated advertise-with-us banner on every page |
 | 2026-12-11 | `565e4c9` | stories shared / Instagram pause |
 | 2026-12-11 | `71d3240` | stories shared / Instagram pause |
@@ -109,12 +117,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-11 | `6028cae` | pick: picked news saved |
 | 2026-12-11 | `12289b2` | pick: list sent |
 | 2026-12-11 | `4be7c68` | stories shared / Instagram pause |
-| 2026-12-11 | `7e5f269` | stories shared / Instagram pause |
-| 2026-12-11 | `7c6b5da` | stories shared / Instagram pause |
-| 2026-12-11 | `e3fb196` | stories shared / Instagram pause |
-| 2026-12-11 | `bd45aa3` | stories shared / Instagram pause |
-| 2026-12-11 | `297fd86` | stories shared / Instagram pause |
-| 2026-12-11 | `c257c93` | stories shared / Instagram pause |
-| 2026-12-11 | `6fa76eb` | pick: written and posted |
-| 2026-12-11 | `2f3386e` | pick: list sent |
 <!-- recent-changes:end -->
