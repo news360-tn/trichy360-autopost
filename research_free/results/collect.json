@@ -3,31 +3,29 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/10/two-wheelerscollision-fatality-in-vehicle",
-  "manual link added: https://www.dailythanthi.com/news/tamilnadu/direct-train-service-between-tirupati-trichy-from-16th",
-  "manual link added: https://www.dinakaran.com/district/trichy-111226-2/amp",
+  "manual link added: https://www.dinakaran.com/district/trichy-111226-1",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/10/peoples-court-to-be-held-tomorrow-in-trichy-district",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/10/call-for-applications-from-lawyers-to-handle-atrocity-cases",
   "candidate filter: collected=3",
   "to write: 3 Trichy district candidates (max 3 stories)",
   "round: top 3 of 3 candidates",
   "candidates waiting: 3 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.dinakaran.com/district/trichy-111226-2/amp",
-  "try (N) manual=True: https://www.dailythanthi.com/news/tamilnadu/direct-train-ser",
   "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
+  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
+  "try (N) manual=True: https://www.dinakaran.com/district/trichy-111226-1",
   "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
   "posting job started at once",
   "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 6})",
-  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 3}, time left 76 min",
-  "filed: 3 Trichy district stories (target 3), reels only",
+  "NOT filed (N) திருச்சி மாவட்டத்தில் \nநாளை மக்கள் நீதிமன்றம்: duplicate after write",
+  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 2}, time left 78 min",
+  "filed: 2 Trichy district stories (target 3), reels only",
   "queue: 0 news waiting to be written",
   "All News sheet: {\"ok\":true,\"added\":3,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
@@ -37,250 +35,192 @@
   "dead for this round: gemini/gemini-3.5-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
-  "ok gemini/gemini-3-flash-preview (10s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3-flash-preview (12s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3.6-flash (22s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3-flash-preview (11s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3-flash-preview (21s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
-  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
-  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
+  "dead for this round: gemini/gemini-3-flash-preview",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
+  "dead for this round: gemini/gemini-3-flash-preview",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "ok gemini/gemini-3-flash-preview (17s)",
+  "dead for this round: groq/openai/gpt-oss-120b",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "dead for this round: groq/openai/gpt-oss-120b",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "switching away from groq/openai/gpt-oss-120b for 10 min",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "switching away from groq/openai/gpt-oss-120b for 10 min",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok groq/qwen/qwen3.8-27b (6s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "ok anthropic/claude-haiku-5-5",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 400: {\"error\":{\"message\":\"Failed to generate JSON. Please adjust your prompt. See 'failed_generati",
+  "ok groq/qwen/qwen3.8-27b (1s)",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
-  "ok groq/qwen/qwen3.8-27b (3s)",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok groq/qwen/qwen3.8-27b (4s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "ok groq/qwen/qwen3.8-27b (4s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
   "switching away from groq/qwen/qwen3.8-27b for 10 min",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "ok anthropic/claude-haiku-5-5",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "ok anthropic/claude-haiku-5-5"
  ],
  "stories": [
   {
-   "tamil_headline": "முசிறி இளைஞர் பேட்டவாய்த்தலை அருகே விபத்தில் உயிரிழப்பு",
-   "english_headline": "Muziri bus driver dies in two-wheeler collision near Pettavaithalai on Karur-Trichy road",
-   "category": "Crime & Safety",
-   "location": "Pettavaithalai bus stand area, Muziri taluk, Trichy district",
-   "importance": "Medium",
-   "scope": "local",
+   "tamil_headline": "திருச்சி மாவட்டக் கோர்ட்டுகளில் நாளை தேசிய மக்கள் நீதிமன்றம்: வழக்குகளுக்கு சமரச தீர்வு",
+   "english_headline": "National People's Court tomorrow (12 Dec) in Trichy district courts, including Manapparai, Thuraiyur, Lalgudi, Musiri, Srirangam and Thottiyam taluks",
+   "category": "Government & Services",
+   "location": "Trichy district court complex, Manapparai, Thuraiyur, Lalgudi, Musiri, Srirangam and Thottiyam taluk courts, Trichy district",
+   "importance": "High",
+   "scope": "district",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "சாலை விபத்து",
-    "loc": "பேட்டவாய்த்தலை",
-    "hl1": "பேட்டவாய்த்தலை அருகே விபத்தில் பலி",
-    "hl2": "தனியார் பேருந்து ஓட்டுநர்",
+    "cat": "நீதிமன்றம்",
+    "loc": "திருச்சி மாவட்டம்",
+    "hl1": "நாளை தேசிய மக்கள் நீதிமன்றம்",
+    "hl2": "டிச. 12 - சமரசத்தில் தீர்வு",
     "slides": [
      {
-      "title": "என்ன நடந்தது?",
+      "title": "எப்போது, எங்கே?",
       "lines": [
-       "கரூர்-திருச்சி சாலையில் இருசக்கர வாகனங்கள் மோதின",
-       "பேட்டவாய்த்தலை பேருந்து நிலையம் அருகே விபத்து",
-       "வியாழக்கிழமை மாலை நடந்தது"
+       "நாளை <b>12 டிசம்பர்</b> தேசிய மக்கள் நீதிமன்றம்",
+       "திருச்சி மாவட்ட கோர்ட் வளாகம் உட்பட",
+       "மணப்பாறை, துறையூர், லால்குடி, முசிறி, ரங்கம், தொட்டியம்"
       ]
      },
      {
-      "title": "யார் இவர்?",
+      "title": "எந்த வழக்குகள்?",
       "lines": [
-       "முசிறி வீரமணிபட்டியைச் சேர்ந்த வினோத் (29 வயது)",
-       "தனியார் பேருந்து ஓட்டுநர்",
-       "அதிவேகமாக வந்த இருசக்கர வாகனம் மோதியது"
+       "உரிமையியல், விவாகரத்து தவிர பிற குடும்பநல வழக்குகள்",
+       "சமரசம் செய்யக்கூடிய குற்றவியல் வழக்குகள்",
+       "விபத்து இழப்பீடு, காசோலை மோசடி, வங்கிக் கடன், தொழிலாளர்"
       ]
      },
      {
-      "title": "என்ன ஆனது?",
+      "title": "எப்படி",
       "lines": [
-       "பலத்த காயமடைந்த வினோத் குளித்தலை அரசு மருத்துவமனைக்கு",
-       "மருத்துவமனைக்குச் செல்லும் வழியிலேயே உயிரிழந்தார்",
-       "மற்றொரு வாகன ஓட்டுநர் மணிமாறன் (49 வயது) மருத்துவமனையில் அனுமதி"
+       "வழக்காடிகள் வக்கீல்கள் மூலம் சம்மந்தப்பட்ட கோர்ட்டில்",
+       "<b>டிச. 1 முதல் 11 வரை</b> அமர்வுகள் அமைக்கப்பட்டுள்ளன",
+       "இருதரப்பும் பேசி சுமூகத் தீர்வு காணலாம்"
+      ]
+     },
+     {
+      "title": "முக்கியத் தகவல்",
+      "lines": [
+       "மக்கள் நீதிமன்ற முடிவுக்கு மேல்முறையீடு இல்லை",
+       "செலுத்திய கோர்ட் கட்டணம் முழுமையாகத் திரும்பப் பெறலாம்",
+       "சந்தேகம்: <b>0431-2460125</b> (மாவட்ட சட்டப்பணிகள் ஆணைக்குழு)"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "பேட்டவாய்த்தலை அருகே இருசக்கர வாகனங்கள் மோதிய விபத்தில் தனியார் பேருந்து ஓட்டுநர் ஒருவர் உயிரிழந்தார். வியாழக்கிழமை மாலை கரூர்-திருச்சி சாலையில் இந்த விபத்து நடந்தது. முசிறி வீரமணிபட்டியைச் சேர்ந்த கோவிந்தராஜ் மகன் வினோத், 29 வயது, தனியார் பேருந்து ஓட்டுநர். அவர் இருசக்கர வாகனத்தில் சென்றுகொண்டிருந்தபோது, பேட்டவாய்த்தலை பேருந்து நிலையம் அருகே எதிரே அதிவேகமாக வந்த இருசக்கர வாகனம் அவர் மீது மோதியது. பலத்த காயமடைந்த வினோத்தை அருகிலிருந்தவர்கள் மீட்டு குளித்தலை அரசு மருத்துவமனைக்கு அனுப்பினர். ஆனால் மருத்துவமனைக்குச் செல்லும் வழியிலேயே அவர் உயிரிழந்தார். மற்றொரு இருசக்கர வாகனத்தில் வந்து காயமடைந்த கரூர் மாவட்டம், கிருஷ்ணராயபுரத்தைச் சேர்ந்த மணிமாறன், 49 வயது, குளித்தலை அரசு மருத்துவமனையில் அனுமதிக்கப்பட்டுள்ளார். இதுகுறித்து பேட்டவாய்த்தலை போலீசார் வழக்குப் பதிவு செய்து விசாரிக்கின்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 பேட்டவாய்த்தலை அருகே இருசக்கர வாகன மோதலில் தனியார் பேருந்து ஓட்டுநர் உயிரிழப்பு\n\n📰 முழு விவரம்:\nவியாழக்கிழமை மாலை கரூர்-திருச்சி சாலையில், பேட்டவாய்த்தலை பேருந்து நிலையம் அருகே இருசக்கர வாகனங்கள் மோதிக்கொண்டன.\nமுசிறி வீரமணிபட்டியைச் சேர்ந்த வினோத் (29 வயது), தனியார் பேருந்து ஓட்டுநர், இருசக்கர வாகனத்தில் சென்றபோது, எதிரே அதிவேகமாக வந்த இருசக்கர வாகனம் அவர் மீது மோதியது.\nபலத்த காயமடைந்த வினோத் குளித்தலை அரசு மருத்துவமனைக்கு அனுப்பப்பட்டார்; ஆனால் வழியிலேயே உயிரிழந்தார்.\nமற்றொரு வாகனத்தில் வந்து காயமடைந்த கரூர் மாவட்டம், கிருஷ்ணராயபுரத்தைச் சேர்ந்த மணிமாறன் (49 வயது) குளித்தலை அரசு மருத்துவமனையில் அனுமதிக்கப்பட்டுள்ளார்.\n\n📍 இடம்: பேட்டவாய்த்தலை பேருந்து நிலையம் அருகே, கரூர்-திருச்சி சாலை\n🕘 நேரம்: வியாழக்கிழமை மாலை\n👮 நடவடிக்கை: பேட்டவாய்த்தலை போலீசார் வழக்குப் பதிவு செய்து விசாரிக்கின்றனர்\n\nMuziri two-wheeler crash near Pettavaithalai, driver dies | Trichy news\n📍 பேட்டவாய்த்தலை, திருச்சி மாவட்டம் | 11 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Muziri #TrichyNews #திருச்சி",
-   "prompts": "A damaged two-wheeler lies at the side of a busy two-lane road near the Pettavaithalai bus stand in Trichy district, while two Tamil Nadu police constables in khaki stand at a distance beside a white police jeep. A red-and-yellow TNSTC town bus is parked at the stand behind them, and a few onlookers stand far off from behind near a row of small shops with painted walls. The road surface is dark grey tarmac with white lane markings, and the scene is lit by soft golden-hour evening light, with a clear, muted-blue sky and a few thin clouds. Calm, respectful mood with softer daylight and muted tones, but still sharp and clear. Shot on a professional DSLR, 35 mm, eye level, the damaged two-wheeler large and in the centre of the frame, a clean simple foreground of road, the bus stand and police in the background, no readable text. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail of a crushed two-wheeler's front wheel and bent handlebar lying on the roadside tarmac beside the Karur-Trichy highway near Pettavaithalai, with a scattered pair of broken rear-view mirror and a small pile of loose debris. In the softer background, a blurred police constable in khaki stands with his back turned near a white jeep, and a row of shops with painted walls sits under the warm golden-hour light. The sky is clear deep blue with a few clouds, and the tones are calm and muted but sharp in detail. Shot on a professional DSLR, 35 mm, slightly high angle, the damaged wheel and handlebar large and in the centre of the frame, clean foreground of road, no readable text. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/10/two-wheelerscollision-fatality-in-vehicle",
-   "published": "2026-12-11T03:25:00+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b) - NOT CLEAN, held from posting - problems: slide 3 line 3 longer than 60 characters",
-   "note": "free-model draft anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b, 12 attempt(s), 1 validator problem(s)",
+   "reel_script": "நாளை டிசம்பர் 12ஆம் தேதி திருச்சி மாவட்டக் கோர்ட்டுகளில் தேசிய மக்கள் நீதிமன்றம் நடைபெறுகிறது. திருச்சி மாவட்ட கோர்ட் வளாகத்திலும், மணப்பாறை, துறையூர், லால்குடி, முசிறி, ரங்கம், தொட்டியம் தாலுகா கோர்ட்டுகளிலும் இந்த நீதிமன்றம் நடைபெறும். மாவட்ட முதன்மை அமர்வு நீதிபதி கிறிஸ்டோபர் இதைத் தெரிவித்துள்ளார். உரிமையியல் வழக்குகள், விவாகரத்து தவிர பிற குடும்பநல வழக்குகள், சமரசம் செய்யக்கூடிய குற்றவியல் வழக்குகள் ஆகியவை எடுத்துக்கொள்ளப்படும். மோட்டார் வாகன விபத்து இழப்பீடு, காசோலை மோசடி, வங்கிக் கடன், தொழிலாளர் நல, நுகர்வோர் வழக்குகளும் விசாரிக்கப்பட்டு சமரசமாக முடிக்கப்படும். வழக்காடிகள் தங்கள் வக்கீல்கள் மூலம் சம்மந்தப்பட்ட கோர்ட்டில் வழக்கை இந்த அமருக்கு அனுப்பக் கோரலாம். டிசம்பர் 1ஆம் தேதி முதல் 11ஆம் தேதி வரை இதற்காக அமர்வுகள் அமைக்கப்பட்டுள்ளன. மக்கள் நீதிமன்ற முடிவுக்கு மேல்முறையீடு கிடையாது. முடிக்கப்படும் வழக்குகளுக்குச் செலுத்திய கோர்ட் கட்டணம் முழுமையாகத் திரும்பப் பெறலாம். சந்தேகங்களுக்கு 0431-2460125 என்ற எண்ணில் மாவட்ட சட்டப்பணிகள் ஆணைக்குழுவைத் தொடர்பு கொள்ளலாம். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "⚖️ நாளை தேசிய மக்கள் நீதிமன்றம்: திருச்சி மாவட்டக் கோர்ட்டுகளில் சமரசத் தீர்வு\n\n📰 முழு விவரம்:\nதிருச்சி மாவட்ட கோர்ட் வளாகம் மற்றும் மணப்பாறை, துறையூர், லால்குடி, முசிறி, ரங்கம், தொட்டியம் தாலுகா கோர்ட்டுகளில் நாளை (டிச. 12) தேசிய மக்கள் நீதிமன்றம் நடைபெறுகிறது. மாவட்ட முதன்மை அமர்வு நீதிபதி கிறிஸ்டோபர் இதைத் தெரிவித்துள்ளார்.\nஉரிமையியல் வழக்குகள், விவாகரத்து தவிர பிற குடும்பநல வழக்குகள், சமரசம் செய்யக்கூடிய குற்றவியல் வழக்குகள், மோட்டார் வாகன விபத்து இழப்பீடு, காசோலை மோசடி, வங்கிக் கடன், தொழிலாளர் நல, நுகர்வோர் வழக்குகள் எடுத்துக்கொள்ளப்பட்டு சமரசமாக முடிக்கப்படும்.\nவழக்காடிகள் தங்கள் வக்கீல்கள் மூலம் சம்மந்தப்பட்ட கோர்ட்டில் வழக்கை இந்த அமர்வுக்கு அனுப்பக் கோரலாம். இதற்காக டிசம்பர் 1 முதல் 11 வரை நீதிபதிகள் அமர்வுகள் அமைக்கப்பட்டுள்ளன.\n\n📍 இடம்: திருச்சி மாவட்ட கோர்ட் வளாகம், மணப்பாறை, துறையூர், லால்குடி, முசிறி, ரங்கம், தொட்டியம் கோர்ட்டுகள்\n🗓️ நாள்: டிசம்பர் 12, 2026\n📞 தொடர்புக்கு: 0431-2460125 (திருச்சி மாவட்ட சட்டப்பணிகள் ஆணைக்குழு)\nℹ️ மக்கள் கவனத்திற்கு: மக்கள் நீதிமன்ற முடிவுக்கு மேல்முறையீடு இல்லை. முடிக்கப்பட்ட வழக்குகளின் கோர்ட் கட்டணம் முழுமையாகத் திரும்பப் பெறலாம்.\n\nTrichy National People's Court tomorrow 12 Dec | Trichy news\n📍 திருச்சி மாவட்டம் | 12 டிசம்பர் 2026\n\nதேவைப்படுவோருக்கு Share செய்யுங்கள்\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Manapparai",
+   "prompts": "A row of litigants and lawyers in black coats and white shirts walks up the steps of the Trichy district court complex, carrying case files and bundles of papers under bright morning sunlight. The courthouse is a large cream-and-ochre government building with tall columns, arched doorways and a flagpole above the entrance, set against a clear deep-blue sky with a few soft clouds. The people are seen from behind and far away: women in colourful cotton sarees in red, green and yellow, men in white shirts and black coats, some holding files in their arms. A clean wide stone plaza fills the foreground, with a few potted green plants at the steps and a neat row of parked two-wheelers at the side. The main subject, the group climbing toward the courtroom doors, sits large and central in the frame. Warm golden daylight, rich natural colours, crisp detail, professional DSLR look at 35 mm, eye level, a single clear board at the gate reading DISTRICT COURT COMPLEX. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up of a wooden table inside a government courtroom, covered with neatly stacked case files tied with red and yellow tape, reading glasses and a steel water tumbler beside them. Behind the table a row of empty chairs, a slow ceiling fan above, and cream-painted walls with a tall wooden door in soft morning light through high windows. In the blurred background two figures in formal dress, a lawyer in black coat and a court clerk in a white shirt, sit at a distance, seen from behind. The colours are vivid but natural: deep brown wood, golden-yellow file tapes, green potted plant on the sill. Strong light and shadow, high dynamic range, crisp detail, professional DSLR at 35 mm, eye level, the stack of files large in the centre of the frame. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinakaran.com/district/trichy-111226-1",
+   "published": "2026-12-11T05:03:33+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: slides_spec.loc 'திருச்சி மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 11 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261211/9936a70ecfe0ab75.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261211/1c4cda48e873fc1c.jpg"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261211/91e5edcf39517553.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261211/c646fb1bac1ce6e4.jpg"
    ]
   },
   {
-   "tamil_headline": "வீரமலைபாளையத்தில் டிச.14-19 துப்பாக்கி சுடும் பயிற்சி",
-   "english_headline": "Firing practice at Veeramalaipalayam from Dec 14 to 19; public barred from the area",
+   "tamil_headline": "திருச்சியில் வன்கொடுமை வழக்குகளை நடத்த வழக்குரைஞர்களுக்கு அழைப்பு",
+   "english_headline": "Trichy district invites lawyers to apply for panel to conduct SC/ST Act cases; last date 31st",
    "category": "Government & Services",
-   "location": "Veeramalaipalayam, Aniyapur village, Manapparai taluk, Trichy district",
+   "location": "Trichy district collectorate, Trichy district",
    "importance": "High",
-   "scope": "local",
+   "scope": "",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "அறிவிப்பு",
-    "loc": "வீரமலைபாளையம், மணப்பாறை",
-    "hl1": "வீரமலைபாளையத்தில் சுடும் பயிற்சி",
-    "hl2": "டிச.14 முதல் 19 வரை",
+    "cat": "அரசு அறிவிப்பு",
+    "loc": "திருச்சி மாவட்ட ஆட்சியர் அலுவலகம்",
+    "hl1": "திருச்சி மாவட்ட வழக்குரைஞர் விண்ணப்பம்",
+    "hl2": "<b>31-ஆம் தேதி</b> மாலை",
     "slides": [
      {
-      "title": "எப்போது?",
+      "title": "என்ன அறிவிப்பு?",
       "lines": [
-       "டிச.<b>14</b> முதல் டிச.<b>19</b> வரை நடைபெறும்",
-       "காலை <b>7.30</b> முதல் மாலை <b>5.30</b> வரை",
-       "மாலை <b>7</b> முதல் இரவு <b>10</b> வரையும் பயிற்சி"
+       "வன்கொடுமை வழக்குகளை நடத்த 5 மூத்த வழக்குரைஞர்கள் குழு",
+       "அரசாணை <b>எண் 31</b>, 22.01.2026 அன்று வெளியிடப்பட்டது",
+       "பட்டியல் இனத்தவர், பழங்குடியினர் வன்கொடுமைகள்"
       ]
      },
      {
-      "title": "எங்கே?",
+      "title": "தகுதிகள்",
       "lines": [
-       "மணப்பாறை வட்டம், அணியாப்பூர் கிராமம்",
-       "வீரமலைப்பாளையம் துப்பாக்கி சுடும் தளம்",
-       "45வது பட்டாலியன், இந்தோ-திபெத் எல்லைக்காவல் படை"
+       "குறைந்தபட்சம் <b>7 ஆண்டுகள்</b> தொடர்ச்சியான வழக்குரைஞர் அனுபவம்",
+       "குற்றவியல் வழக்குகளில், குறிப்பாக இச்சட்ட வழக்குகளில் போதிய",
+       "வயது <b>60-க்குள்</b> இருக்க வேண்டும்"
       ]
      },
      {
-      "title": "என்ன",
+      "title": "எப்படி",
       "lines": [
-       "பயிற்சி தளத்துக்குள் எவரும் செல்லக்கூடாது",
-       "கால்நடைகளை மேய்ச்சலுக்கு ஓட்டிச் செல்லக்கூடாது",
-       "மனிதர்கள் நடமாடுவதும் கூடாது"
+       "விருப்பக் கடிதத்துடன் விவரங்களை நிரப்பிய படிவங்களை",
+       "படிவங்கள் <b>6 பிரதிகள்</b>; பாஸ்போர்ட் அளவு புகைப்படம் <b>2</b>",
+       "சமர்ப்பிக்க வேண்டிய இடம்: ஆட்சியர் அலுவலகம் (டி-பிரிவு)"
+      ]
+     },
+     {
+      "title": "கடைசி நாள்",
+      "lines": [
+       "கடைசி நாள்: <b>31-ஆம் தேதி</b> மாலை <b>5.45 மணி</b>",
+       "மேலும் விவரங்களுக்கு ஆட்சியர் அலுவலகம் (டி-பிரிவு) அணுகவும்",
+       "மாவட்ட ஆட்சியர் பிரத்திக் தாயள் தெரிவித்துள்ளார்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "வீரமலைபாளையத்தில் டிசம்பர் 14 முதல் 19ஆம் தேதி வரை துப்பாக்கி சுடும் பயிற்சி நடைபெறுகிறது. மணப்பாறை வட்டம், அணியாப்பூர் கிராமம் வீரமலைப்பாளையத்தில் உள்ள துப்பாக்கி சுடும் தளத்தில் இந்தப் பயிற்சி நடைபெறும். டிசம்பர் 14 முதல் 19ஆம் தேதி வரை காலை 7.30 மணி முதல் மாலை 5.30 மணி வரையும், மாலை 7 மணி முதல் இரவு 10 மணி வரையும் பயிற்சி நடைபெறும். 45வது பட்டாலியன், இந்தோ-திபெத் எல்லைக்காவல் படை, மதுரை பிரிவு பயிற்சியாளர்கள் இந்தப் பயிற்சியை நடத்துகிறார்கள். அந்த நேரங்களில் பயிற்சி தளத்தில் பொதுமக்கள் எவரும் நுழையக்கூடாது. மேய்ச்சலுக்காக கால்நடைகளை ஓட்டிச் செல்லவும், மனிதர்கள் நடமாடவும் கூடாது என மாவட்ட கலெக்டர் பிரத்திக் தாயள் எச்சரித்துள்ளார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 வீரமலைபாளையத்தில் டிச.14 முதல் 19 வரை துப்பாக்கி சுடும் பயிற்சி\n\n📰 முழு விவரம்:\nமணப்பாறை வட்டம், அணியாப்பூர் கிராமம் வீரமலைப்பாளையத்தில் உள்ள துப்பாக்கி சுடும் தளத்தில் டிசம்பர் 14 முதல் 19ஆம் தேதி வரை துப்பாக்கி சுடும் பயிற்சி நடைபெற உள்ளது. 45வது பட்டாலியன், இந்தோ-திபெத் எல்லைக்காவல் படை, மதுரை பிரிவு பயிற்சியாளர்கள் இதை நடத்துகின்றனர். காலை 7.30 முதல் மாலை 5.30 வரையும், மாலை 7 முதல் இரவு 10 வரையும் பயிற்சி நடைபெறும். இந்த நேரங்களில் பயிற்சி தளத்தில் எவரும் பிரவேசிக்கக் கூடாது என மாவட்ட கலெக்டர் பிரத்திக் தாயள் எச்சரித்துள்ளார்.\n📍 இடம்: வீரமலைப்பாளையம் துப்பாக்கி சுடும் தளம், அணியாப்பூர் கிராமம், மணப்பாறை வட்டம்\n🗓️ நாள்: டிசம்பர் 14 முதல் 19 வரை\n🕘 நேரம்: காலை 7.30 – மாலை 5.30, மாலை 7 – இரவு 10\nℹ️ மக்கள் கவனத்திற்கு: பயிற்சி தளத்தில் எக்காரணத்தை முன்னிட்டும் எவரும் செல்ல வேண்டாம்; கால்நடைகளை மேய்ச்சலுக்கு ஓட்டிச் செல்லவும் வேண்டாம்.\n\nFiring practice at Veeramalaipalayam Dec 14-19 | Trichy news\n📍 வீரமலைபாளையம், மணப்பாறை, திருச்சி மாவட்டம் | 11 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Manapparai #TrichyNews #திருச்சி",
-   "prompts": "A row of ITBP trainers in olive-green uniforms stands at the edge of an open firing range in rural Trichy district, their backs to the camera as they look out over a flat, dry training ground fringed with scrub and a few tall trees. Behind them a low fence and a bright orange-and-white warning board mark the boundary of the range, the only text allowed being the board's exact name in English capitals: VEERAMALAIPALAYAM RANGE. The early morning sun is warm and golden, casting long soft shadows across the dusty ground, while a clear deep-blue sky with a few clouds stretches above. The colours are vivid but natural: the green of the trees, the khaki and olive of the uniforms, and the red-brown earth. Shot with a professional DSLR, 35 mm lens, at eye level, with the trainers large and centred and a clean foreground of grass and dust. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose detail of an official notice board fixed to a fence post at the entrance of a shooting range, with a red danger sign and a small wooden barrier across a dirt track, while a few grazing cattle are visible at a distance on the far side of the fence. The board displays the exact name VEERAMALAIPALAYAM RANGE in English capitals as the only text. Bright, clear daytime light with warm golden tones falls on the rusted metal and the dry earth, with the green tufts of grass in sharp detail and a deep-blue sky above. The mood is calm and orderly, with rich natural colour and crisp shadows. Shot on a professional DSLR, 35 mm lens, at eye level, the board large in the centre of the frame and a clean, simple foreground of dust and pebbles. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinakaran.com/district/trichy-111226-2/amp",
-   "published": "2026-12-11T05:02:41+05:30",
+   "reel_script": "திருச்சி மாவட்டத்தில் வன்கொடுமை வழக்குகளை நடத்த வழக்குரைஞர்கள் விண்ணப்பிக்க அழைப்பு விடுக்கப்பட்டுள்ளது. 31ஆம் தேதி மாலை 5.45 மணிக்குள் விண்ணப்பங்களைச் சமர்ப்பிக்க வேண்டும். தமிழக அரசு 22.01.2026 அன்று வெளியிட்ட அரசாணை எண் 31-இன் கீழ் இந்தக் குழு அமைக்கப்பட உள்ளது. பட்டியல் இனத்தவர், பழங்குடியினர் வன்கொடுமைகள் தடுப்புச் சட்டம், 1989 தொடர்பான குற்றவியல் வழக்குகளை நடத்த 5 மூத்த வழக்குரைஞர்கள் கொண்ட குழு அமைக்கப்படுகிறது. விண்ணப்பிக்க குறைந்தபட்சம் 7 ஆண்டுகள் தொடர்ச்சியான வழக்குரைஞர் அனுபவம் தேவை. குற்றவியல் வழக்குகளில், குறிப்பாக இச்சட்டத்தின் கீழ் பதிவு செய்யப்பட்ட வழக்குகளில் போதிய அனுபவமும் இருக்க வேண்டும். வயது 60-க்குள் இருக்க வேண்டும். தமிழ்நாடு மாநில நீதிமன்றங்களில் வழக்குரைஞர் தொழில் புரியும் வழக்குரைஞர்கள் விண்ணப்பிக்கலாம். விருப்பக் கடிதத்துடன் உரிய விவரங்களை நிரப்பிய படிவங்களை 6 பிரதிகளாகவும், இரண்டு பாஸ்போர்ட் அளவு புகைப்படங்களுடனும் ஆட்சியர் அலுவலகத்தில் (டி-பிரிவு) சமர்ப்பிக்க வேண்டும். மேலும் விவரங்களுக்கு ஆட்சியர் அலுவலகத்தை (டி-பிரிவு) அணுகுமாறு மாவட்ட ஆட்சியர் பிரத்திக் தாயள் தெரிவித்துள்ளார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "📢 திருச்சியில் வன்கொடுமை வழக்குகளை நடத்த வழக்குரைஞர்களுக்கு அழைப்பு: டிசம்பர் 31 கடைசி நாள்\n\n📰 முழு விவரம்:\nதிருச்சி மாவட்டத்தில் பட்டியல் இனத்தவர், பழங்குடியினர் (வன்கொடுமைகள் தடுப்புச்) சட்டம், 1989 தொடர்பான குற்றவியல் வழக்குகளை நடத்த 5 சிறந்த மூத்த வழக்குரைஞர்கள் கொண்ட குழு அமைக்கப்பட உள்ளது. தமிழக அரசு 22.01.2026 அன்று வெளியிட்ட அரசாணை எண் 31-இன் கீழ் இந்தக் குழு அமைகிறது.\nவிண்ணப்பிக்க குறைந்தபட்சம் 7 ஆண்டுகள் தொடர்ச்சியான வழக்குரைஞர் அனுபவமும், குற்றவியல் வழக்குகளில், குறிப்பாக இச்சட்டத்தின் கீழ் வழக்குகளை நடத்திய போதிய அனுபவமும் இருக்க வேண்டும். வயது 60-க்குள் இருக்க வேண்டும்.\nதமிழ்நாடு மாநில நீதிமன்றங்களில் வழக்குரைஞர் தொழில் புரியும் விருப்பமுள்ள வழக்குரைஞர்கள் விண்ணப்பிக்கலாம். விருப்பக் கடிதத்துடன் உரிய விவரங்களைப் பூர்த்தி செய்த படிவங்களை 6 பிரதிகளாகவும், இரண்டு பாஸ்போர்ட் அளவு புகைப்படங்களுடனும் ஆட்சியர் அலுவலகத்தில் (டி-பிரிவு) சமர்ப்பிக்க வேண்டும்.\n📅 கடைசி நாள்: 31ஆம் தேதி மாலை 5.45 மணி\n🏢 சமர்ப்பிக்கும் இடம்: திருச்சி மாவட்ட ஆட்சியர் அலுவலகம் (டி-பிரிவு)\n📞 மேலும் விவரங்களுக்கு ஆட்சியர் அலுவலகத்தை (டி-பிரிவு) அணுகவும்.\nமாவட்ட ஆட்சியர் பிரத்திக் தாயள் தெரிவித்துள்ளார்.\n\nTrichy lawyers invited to apply for SC/ST Act case panel | Trichy news\n📍 திருச்சி மாவட்டம் | 11 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Trichy",
+   "prompts": "A group of lawyers in black coats and white shirts stands in a queue at the entrance of the Trichy district collectorate office, a government building with a wide front verandah, tall pillars and a row of arched windows. Several applicants hold brown files and envelopes of application forms against their chests, and one of them is holding a small bundle of passport photos. They are seen from behind and slightly to the side, far enough to keep them anonymous. Above the gate a clear board reads COLLECTORATE OFFICE TRICHY, and a few parked two-wheelers sit at the edge of the compound. It is bright late-morning sun with a clear deep-blue sky and a few white clouds, strong light and shadow on the pale yellow building walls, and the mood is calm, official and orderly. Shot on a professional DSLR at 35 mm, eye level, with the main building and the lawyers large and centred and a clean paved foreground. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail of a stack of application forms and passport-size photos resting on a wooden counter at the reception desk of the Trichy district collectorate, with a green-bordered government form on top and a steel tray beside it. Blurred in the background, a khaki-uniformed government clerk sits at a desk with a ledger open, and a sunlit window with cream curtains lets in soft warm daylight. The form paper is crisp white, the wood is rich brown, and there are no readable letters apart from the official board in the background. Calm, respectful mood with natural, slightly muted tones. Shot on a professional DSLR at 35 mm, eye level, with the stack of forms large and centred and a clean wooden foreground. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/10/call-for-applications-from-lawyers-to-handle-atrocity-cases",
+   "published": "2026-12-11T03:29:30+05:30",
    "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
    "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 0 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261211/9db84ae59268d86b.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261211/2dd09dc5c2725aba.jpg"
-   ]
-  },
-  {
-   "tamil_headline": "திருப்பதி-திருச்சி இடையே 16ஆம் தேதி முதல் நேரடி ரெயில் சேவை",
-   "english_headline": "Direct train between Tirupati and Trichy from 16 December, starting from Guntur",
-   "category": "Roads & Transport",
-   "location": "Trichy city, Trichy district",
-   "importance": "High",
-   "scope": "district",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "ரெயில் சேவை",
-    "loc": "திருச்சி",
-    "hl1": "திருப்பதி-திருச்சி நேரடி ரெயில்",
-    "hl2": "டிசம்பர் 16 முதல்",
-    "slides": [
-     {
-      "title": "எப்போது தொடக்கம்?",
-      "lines": [
-       "திருப்பதி-திருச்சி இடையே நேரடி ரெயில் <b>16ஆம் தேதி</b> முதல்",
-       "குண்டூர்-திருச்சி எக்ஸ்பிரஸ் (எண்: 17261)",
-       "அன்றாடம் குண்டூரில் மாலை <b>4.30 மணி</b>க்குப் புறப்படும்"
-      ]
-     },
-     {
-      "title": "திருப்பதி",
-      "lines": [
-       "திருச்சி-குண்டூர் எக்ஸ்பிரஸ் (எண்: 17262)",
-       "திருச்சியில் தினமும் மாலை <b>4 மணி</b>க்குப் புறப்படும்",
-       "திருப்பதிக்கு நள்ளிரவு <b>11.25 மணி</b>க்குச் சென்றடையும்"
-      ]
-     },
-     {
-      "title": "நின்று செல்லும்",
-      "lines": [
-       "ஸ்ரீரங்கம், அரியலூர், விழுப்புரம் உள்ளிட்ட நிலையங்கள்",
-       "திருச்சி வழியாக வேலூர், காட்பாடி, திருப்பதி",
-       "திருச்சியிலிருந்து <b>17ஆம் தேதி</b> முதல் சேவை"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "திருச்சியில் இருந்து திருப்பதிக்கு நேரடி ரெயில் சேவை டிசம்பர் 16ஆம் தேதி முதல் தொடங்குகிறது. இதனால் பக்தர்கள் நீண்ட நாள் எதிர்பார்த்த வசதி உருவாகிறது. குண்டூர்-திருச்சி எக்ஸ்பிரஸ், எண் 17261, குண்டூரில் தினமும் மாலை 4.30 மணிக்குப் புறப்பட்டு, திருப்பதிக்கு மறுநாள் அதிகாலை 3.35 மணிக்கு வந்து, திருச்சிக்கு மதியம் 2 மணிக்குச் சேரும். இதையடுத்து, மறுமார்க்கத்தில் திருச்சி-குண்டூர் எக்ஸ்பிரஸ், எண் 17262, திருச்சியில் தினமும் மாலை 4 மணிக்குப் புறப்பட்டு, நள்ளிரவு 11.25 மணிக்குத் திருப்பதியைச் சென்றடையும். குறிப்பாக, திருச்சியிலிருந்து இந்த சேவை டிசம்பர் 17ஆம் தேதி முதல் தொடங்கும். மேலும், ஸ்ரீரங்கம், அரியலூர், விழுப்புரம் உள்ளிட்ட நிலையங்களில் இந்த ரெயில் நின்று செல்லும். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚆 திருப்பதி-திருச்சி இடையே டிசம்பர் 16ஆம் தேதி முதல் நேரடி ரெயில் சேவை\n\n📰 முழு விவரம்:\nதிருச்சியில் இருந்து திருப்பதிக்கு நேரடி ரெயில் வசதி இதுவரை இல்லை. நாகர்கோவில், ராமேசுவரம், மதுரையிலிருந்து வரும் ரெயில்கள் மட்டுமே திருச்சி வழியாகத் திருப்பதியை இணைத்து இயங்கின. திருச்சி மற்றும் சுற்றுவட்டார மக்களின் நீண்டகாலக் கோரிக்கையின்படி இந்த சேவை அறிவிக்கப்பட்டுள்ளது.\nதிருச்சி நாடாளுமன்ற உறுப்பினர் துரை வைகோ, மத்திய ரெயில்வே அமைச்சர் அஸ்வினி வைஷ்ணவை நேரில் சந்தித்து வலியுறுத்தினார். இதையடுத்து, 8.5.2026 அன்று குண்டூர்-திருப்பதி எக்ஸ்பிரஸ் திருச்சி வரை நீட்டிக்கப்படும் என மத்திய ரெயில்வே அமைச்சகம் அறிவித்தது.\n🚆 வண்டி எண்கள்: 17261 (குண்டூர்-திருச்சி), 17262 (திருச்சி-குண்டூர்)\n🕘 குண்டூர்-திருச்சி (17261): குண்டூரில் தினமும் மாலை 4.30 மணிக்குப் புறப்பட்டு, திருப்பதிக்கு மறுநாள் அதிகாலை 3.35 மணிக்கும், திருச்சிக்கு மதியம் 2 மணிக்கும் சேரும்.\n🕘 திருச்சி-குண்டூர் (17262): திருச்சியில் தினமும் மாலை 4 மணிக்குப் புறப்பட்டு, திருப்பதிக்கு நள்ளிரவு 11.25 மணிக்கும், குண்டூருக்கு மறுநாள் காலை 11.35 மணிக்கும் சேரும்.\n🚉 நிற்கும் நிலையங்கள்: பாகாலா, சித்தூர், காட்பாடி, வேலூர் கண்டோன்மென்ட், ஆரணி ரோடு, போளூர், திருவண்ணாமலை, திருக்கோவிலூர், விழுப்புரம், விருத்தாசலம், அரியலூர், ஸ்ரீரங்கம்\n🗓️ தொடக்கம்: குண்டூரிலிருந்து டிசம்பர் 16 முதல், திருச்சியிலிருந்து டிசம்பர் 17 முதல்\n⏳ அறிவிப்பு வெளியிட்டு 7 மாதங்களுக்குப் பிறகு இப்போது கால அட்டவணை வெளியாகியுள்ளது.\nபக்தர்கள், உயர்கல்வி மாணவர்கள், வியாபாரிகள் பயன்பெறுவார்கள்.\n\nTirupati Trichy direct train from 16 Dec | Trichy news\n📍 திருச்சி, திருச்சி மாவட்டம் | 11 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Srirangam",
-   "prompts": "A long Indian Railways express train with blue-and-silver coaches stands at Trichy Junction railway platform while a small group of devotees and commuters walk towards it with luggage bags, seen from behind. The platform is clean and busy in bright morning sun, with a clear deep-blue sky and a few white clouds above the station roof. Tamil Nadu railway staff in navy uniform stand near the engine at a distance. A pale-yellow station clock and green-painted pillars frame the scene. Vivid, rich colours: the saffron and red of women's sarees, green shirts, the glossy blue of the coaches, strong light and shadow across the platform. Shot with a professional DSLR at 35 mm, eye level, the train large and in the centre, a clean simple foreground of the platform edge. Cheerful and hopeful mood. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of an Indian Railways train engine nose with a sleek blue-and-white front, a red signal lamp and the rail tracks stretching into the bright morning light. In the blurred background a passenger holds a cloth bundle and a steel tiffin carrier, seen from behind, waiting to board. Warm golden sunlight catches the polished metal of the coupling and the wet rails. Clear deep-blue sky above, a few clouds, and the soft silhouette of a distant temple gopuram suggesting Srirangam. Vivid natural colours, crisp detail, high dynamic range. Professional DSLR, 35 mm, slightly low eye level, the engine large and in the centre with a clean rail foreground. Hopeful, travel-themed mood. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dailythanthi.com/news/tamilnadu/direct-train-service-between-tirupati-trichy-from-16th",
-   "published": "2026-12-10T23:59:57Z",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b) - NOT CLEAN, held from posting - problems: reel_script has 82 words; need 100-160 (the key facts once each, in at most 90 seconds; every other detail goes in the caption's 📰 முழு விவரம் block); caption misses facts of the article (put every one in 📰 முழு விவரம்): 108 ('இதனால் பக்தர்கள் மகிழ்ச்சி அடைந்துள்ளனர்.திருச்சி-திருப்பதி ')",
-   "note": "free-model draft anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b, 13 attempt(s), 2 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261211/0bc6ed1639ea8fe2.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261211/18bfc1137b0ffade.jpg"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261211/d4361f791dd0bce2.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261211/e0c9c9520cea31bd.jpg"
    ]
   }
  ]
