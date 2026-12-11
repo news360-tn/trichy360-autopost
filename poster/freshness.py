@@ -12,6 +12,16 @@ TODAY = re.compile(r"இன்று|\btoday\b|tonight", re.I)
 TOMORROW = re.compile(r"நாளை|\btomorrow\b", re.I)
 
 
+def _cutdate():
+    """owner 11 Dec: the power-cut day reader shared by all 7 pages (poster/cutdate.py)"""
+    import os as _o, sys as _s
+    p = _o.path.dirname(_o.path.abspath(__file__))
+    if p not in _s.path:
+        _s.path.append(p)
+    import cutdate
+    return cutdate
+
+
 def _mon_en(t):
     return EN_M.get(t[:3].lower())
 
@@ -67,6 +77,8 @@ def stale_reason(headline_ta, headline_en, category, published, today=None):
     pub = pub_date(published)
     ds = dates_in(f"{headline_ta} {headline_en}", today.year)
     ds = [d for d in ds if (d - today).days < 300]
+    if not ds and SHUT.search(text):      # owner 11 Dec: '11ம் தேதி' / '11ல்' with no month is a date too
+        ds = [d for d in _cutdate().day_only_dates(f"{headline_ta} {headline_en}", pub or today) if (d - today).days < 300]
     if ds:
         if max(ds) < today:
             return f"announced date {max(ds):%d %b} has passed"
@@ -117,6 +129,7 @@ def power_cut_over(headline_ta, headline_en, published, now=None):
     now = now or datetime.datetime.now(IST)
     today, pub = now.date(), pub_date(published)
     ds = [d for d in dates_in(text, today.year) if abs((d - today).days) < 300]
+    ds = ds or _cutdate().day_only_dates(text, pub or today)      # owner 11 Dec: '11ம் தேதி' with no month
     day = max(ds) if ds else (pub + datetime.timedelta(days=1) if pub and TOMORROW.search(text) else pub)
     if day != today:
         return ""
@@ -192,6 +205,7 @@ def power_cut_ahead(headline, published, today=None):
         return False
     today = today or datetime.datetime.now(IST).date()
     ds = [d for d in dates_in(headline or "", today.year) + _num_dates(headline) if abs((d - today).days) < 300]
+    ds = ds or _cutdate().day_only_dates(headline, pub_date(published) or today)      # owner 11 Dec: '11ம் தேதி' with no month
     if ds:
         return max(ds) >= today
     pub = pub_date(published)
@@ -229,11 +243,18 @@ def cut_day(headline, published):
     pub = pub_date(published)
     ref = pub or datetime.datetime.now(IST).date()
     ds = [d for d in dates_in(headline or "", ref.year) + _num_dates(headline) if abs((d - ref).days) < 300]
+    ds = ds or _cutdate().day_only_dates(headline, ref)      # owner 11 Dec: '11ம் தேதி' / '11ல்' with no month = the next 11th
     if ds:
         return max(ds), True
     if pub and TOMORROW.search(headline or ""):
         return pub + datetime.timedelta(days=1), False
     return pub, False
+
+
+def text_cut_day(text, published, today=None):
+    """owner 11 Dec: the cut day from a notice's TEXT - a date in brackets, else the earliest coming date (never the latest date
+    anywhere in the article: Coimbatore's 11 Dec notice was read as 24 Dec), else நாளை / இன்று (poster/cutdate.py)"""
+    return _cutdate().text_cut_day(text, published, today)
 
 
 def same_power_cut(a, a_published, b, b_published):
@@ -518,8 +539,21 @@ def cancel_differs(a, b):
 _similar, _same_power_cut, _different_power_cut, _same_event, _same_incident = similar, same_power_cut, different_power_cut, same_event, same_incident
 
 
+def _cut_pair(a, b, other_filed=None, today=None):
+    """owner 11 Dec: two POWER-CUT notices are the same news only by their cut day + places (same_power_cut / same_cut_areas) - every
+    notice is worded alike, so similar words made different cuts 'duplicates' (Coimbatore 8 / 10 Dec lists, Erode Thoppampalayam,
+    Trichy Manikandam). The very same words on the same day stay a duplicate (one notice filed twice in a run)."""
+    if not _cutdate().both_cuts(a, b):
+        return False
+    norm = lambda t: re.sub(r"[\W_]+", "", str(t or ""))
+    if norm(a) and norm(a) == norm(b):
+        d = pub_date(other_filed)
+        return bool(d and d != (today or datetime.datetime.now(IST).date()))
+    return True
+
+
 def similar(a, b, thr, other_filed=None, today=None):
-    return False if cancel_differs(a, b) else _similar(a, b, thr, other_filed, today)
+    return False if cancel_differs(a, b) or _cut_pair(a, b, other_filed, today) else _similar(a, b, thr, other_filed, today)
 
 
 def same_power_cut(a, a_published, b, b_published):
@@ -531,11 +565,11 @@ def different_power_cut(a, b, other_filed=None, today=None):
 
 
 def same_event(a, b, df_n):
-    return False if cancel_differs(a, b) else _same_event(a, b, df_n)
+    return False if cancel_differs(a, b) or _cut_pair(a, b) else _same_event(a, b, df_n)
 
 
 def same_incident(a, b, df_n, shared=None, r=None):
-    return False if cancel_differs(a, b) else _same_incident(a, b, df_n, shared, r)
+    return False if cancel_differs(a, b) or _cut_pair(a, b) else _same_incident(a, b, df_n, shared, r)
 
 
 _CUT_COMMON = ("மின்தடை", "மின்தட", "மின்நி", "நாளை", "இன்று", "காலை", "மாலை", "மதியம்", "முதல்", "வரை", "பகுதி", "ரத்து", "ரத்தா",

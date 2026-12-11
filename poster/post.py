@@ -399,6 +399,7 @@ def power_cut_day_passed(row, nd=None):
             except ValueError:
                 pass
         ds = [d for d in ds if not p_ or abs((d - p_).days) < 300]
+        ds = ds or freshness._cutdate().day_only_dates(head, p_ or datetime.now(IST).date())      # owner 11 Dec: '11ம் தேதி'
         day = max(ds) if ds else (p_ + timedelta(days=1) if p_ and re.search(r"நாளை|tomorrow", head, re.I) else p_)
     if day and day < datetime.now(IST).date():
         return f"stale: the power cut was on {day:%d %b} - over"
@@ -1027,6 +1028,8 @@ def final_caption(row):
     sys.path.insert(0, str(REEL))
     from digits import to_digits
     cap = to_digits((row.get("caption") or "").strip())
+    if is_power_cut(row):      # owner 11 Dec (power cut day words): posted on the cut day = இன்று, never நாளை after midnight
+        cap = fix_relative_days(cap, (filed_at(row) or datetime.now(IST)).date(), cut=True)
     cap = "\n".join(l for l in cap.split("\n") if "கமெண்டி" not in l)      # owner: never ask people to comment
     # Instagram allows at most 5 hashtags: keep #Trichy360 + the first 4 others, as ONE line at the end
     tags, seen = [], set()
@@ -1266,16 +1269,23 @@ def split_sentences(txt):
 _REL_DAYS = (("நேற்று முன்தினம்", -2), ("நாளை மறுநாள்", 2), ("நேற்று", -1), ("இன்று", 0), ("நாளை", 1))
 
 
-def fix_relative_days(text, written, today=None):
+def fix_relative_days(text, written, today=None, cut=False):
     """19 Nov: a reel posted on a LATER day than it was written must not say இன்று / நேற்று / நாளை about the writing day (the audit
     found 'நேற்று' in a reel written on 12 Nov and posted on 15 Nov). Those words then become the date ('நவம்பர் 12ஆம் தேதி'),
-    which stays right for everyone who watches the reel later. Same day: unchanged."""
+    which stays right for everyone who watches the reel later. Same day: unchanged.
+    owner 11 Dec (power cut day words): for a POWER CUT (cut=True) the word is counted again from the posting day - a 'நாளை' cut posted
+    on its own day (after midnight too) says இன்று, never நாளை."""
     today = today or datetime.now(IST).date()
     if not text or not written or today <= written:
         return text
     for word, k in _REL_DAYS:
         d = written + timedelta(days=k)
-        text = re.sub(r"(?<![\u0B80-\u0BFF])" + word + r"(?![\u0B80-\u0BFF])", f"{TAMIL_MONTHS[d.month - 1]} {d.day}ஆம் தேதி", text)
+        new = f"{TAMIL_MONTHS[d.month - 1]} {d.day}ஆம் தேதி"
+        if cut and d == today:
+            new = "இன்று"
+        elif cut and d == today + timedelta(days=1):
+            new = "நாளை"
+        text = re.sub(r"(?<![\u0B80-\u0BFF])" + word + r"(?![\u0B80-\u0BFF])", new, text)
     return text
 
 
@@ -1373,8 +1383,8 @@ def reel_spec(row, spec, images):
     written = (filed_at(row) or datetime.now(IST)).date()      # 19 Nov: இன்று / நேற்று / நாளை as dates when posted on a later day
     for s in sents:
         for k in ("say", "caption", "fact"):
-            s[k] = fix_relative_days(s[k], written)
-    hook = [fix_relative_days(h, written) for h in hook]
+            s[k] = fix_relative_days(s[k], written, cut=is_power_cut(row))
+    hook = [fix_relative_days(h, written, cut=is_power_cut(row)) for h in hook]
     return {"v": 3, "story": row["story_id"], "date": spec["date"], "cat": (spec.get("cat") or "").strip(),
             "location": (spec.get("loc") or "திருச்சி")[:60], "voice": "male", "hook": hook,
             "mini": (row.get("headline_ta") or "").strip(), "source": source_credit(row)[0], "source_full": source_credit(row)[1],
@@ -2596,7 +2606,7 @@ def ig_duplicate(row, page):
             return ts
         # the whole caption of this story against the page's recent captions (stems of the first 40 words): same news worded differently
         mine = (row.get("caption") or "").strip()
-        if len(mine) > 80 and len(cap.strip()) > 80:
+        if len(mine) > 80 and len(cap.strip()) > 80 and not freshness._cutdate().both_cuts(mine, cap):      # owner 11 Dec: two power cuts = cut day + places only
             def stems(t):
                 return {w[:5] for w in re.findall(r"[\u0B80-\u0BFF]{3,}", t)[:40]}
             a, b = stems(mine), stems(cap)

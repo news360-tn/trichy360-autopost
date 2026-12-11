@@ -104,6 +104,14 @@ jobs:
           for i in $(seq 1 8); do
             sleep 300
             python -u research_free/powercut.py verify 2>&1 | tee -a research_free/results/powercut.log && exit 0
+            # owner 11 Dec: a notice the free writers failed on is written again while its cut is ahead (at most 3 times per notice)
+            python -u research_free/powercut.py rewrite 2>&1 | tee -a research_free/results/powercut.log || true
+            if [ -s research_free/results/powercut_urls.txt ]; then
+              urls=$(tr '\n' ' ' < research_free/results/powercut_urls.txt)
+              PICK_ONLY=1 COLLECT_MODE=both WRITE_STORIES=1 AUTO_IMAGES=1 WRITE_WORKERS=2 BUDGET_MIN=12 FRESH_DAYS=2 DAILY_CAP=1000 \
+                MANUAL_URL="$urls" MAX_STORIES="$(echo $urls | wc -w)" python -u research_free/collect.py >> research_free/results/powercut_write.log 2>&1 || true
+              tail -8 research_free/results/powercut_write.log
+            fi
             AUTOFIX_CLAUDE=power_cut python -u research_free/autofix.py powercut > /tmp/af.log 2>&1 || true      # owner 27 Nov: a held power cut is rewritten, then posted
             cat /tmp/af.log >> research_free/results/autofix_powercut.log
             if grep -q "FIXED - posts" /tmp/af.log; then
@@ -113,3 +121,14 @@ jobs:
             gh api -X POST "repos/$GH_REPO/actions/workflows/post.yml/dispatches" -f ref=main -f "inputs[dry_run]=false" -f "inputs[prebuild]=false" >/dev/null 2>&1 || true
           done
           echo "::error::a power-cut notice is still not posted after 40 minutes - see 'NOT POSTED' lines above"; exit 1
+      - name: Daily power-cut report (one e-mail a day, the first run after 8:30 PM IST)
+        if: always() && env.POWERCUT_DRY != '1'
+        env:
+          PROMO_URL: ${{ secrets.PROMO_URL || 'https://script.google.com/macros/s/AKfycbxwMsz3A3kYGIRzrqJ7SS2Yfu-d0kR2zv4DBp8iWS3N3Ax3QEJ6KQxN69XtCTi2qvVF/exec' }}
+          PROMO_KEY: ${{ secrets.PROMO_KEY }}
+        run: |
+          if python -u research_free/powercut.py report; then
+            git config user.name "news360-bot"; git config user.email "bot@users.noreply.github.com"
+            git add -f research_free/archive/powercut_state.json; git commit -qm "powercut: daily report" || true
+            for i in 1 2 3 4 5; do git pull -q --rebase -X theirs --autostash origin main && git push -q && break; git rebase --abort 2>/dev/null || true; sleep $((i*4)); done || true
+          fi

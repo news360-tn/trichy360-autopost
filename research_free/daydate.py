@@ -62,8 +62,8 @@ def screen(text, today, limit):
             return m.group(0)
         d = today + datetime.timedelta(days=2 if m.group(1) else 1)
         return f"{SHORT[d.month - 1]}{d.day}"
-    t = DAY.sub(only_date, text)
-    return t if len(t) <= limit else text
+    # owner 11 Dec (Salem RN-691 hl1): the date in place of நாளை even when the line is still long - never a bare நாளை on screen
+    return DAY.sub(only_date, text)
 
 
 # 30 Nov (Salem RN-3 hl2 'நாலை காலை 9 – மாலை 4 வரை'): the writer misspelled நாளை, so it also got no date. Only before a time word,

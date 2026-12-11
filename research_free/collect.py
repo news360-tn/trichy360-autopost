@@ -309,6 +309,14 @@ def is_dup(art, d, recent):
             df = _fr().event_df(olds + [s])
             if any(_fr().same_event(o, s, df) for o in olds):
                 return True
+        # owner 11 Dec: two power cuts are the same news ONLY by cut day + the same areas (headline + script), never by similar words
+        if _fr()._cutdate().is_cut(s[:300]) and hasattr(_fr(), "same_cut_areas"):
+            head = (d or {}).get("tamil_headline", art["title"])
+            for r in recent:
+                od = _fr().pub_date(r.get("researched"))
+                o = _filed_script(r) if (od is None or abs((today - od).days) <= 2) and _fr()._cutdate().is_cut(r.get("headline_ta") or "") else ""
+                if o and _fr().same_cut_areas(r.get("headline_ta") or "", o, r.get("researched"), head, s, art.get("published")):
+                    return True
     return False
 
 
@@ -384,7 +392,8 @@ def same_news(a, b, filed=None, days=3):
     28 Oct: two shared words in short headlines matched old, other news ('140 மி.மீ. மழை' ~ RN-58, 'சர்வீஸ் சாலை குப்பை' ~ RN-69,
     '30ல் விவசாயிகள் குறைதீர் கூட்டம்' ~ RN-140): at least 3 shared stems, and only against stories filed in the last `days` days"""
     x, y = _stems(a), _stems(b)
-    if len(x) < 3 or len(y) < 3 or _fr().different_numbers(a, b) or _fr().different_power_cut(a, b) or allnews.different_places(a, b):
+    if len(x) < 3 or len(y) < 3 or _fr().different_numbers(a, b) or _fr().different_power_cut(a, b) or allnews.different_places(a, b) \
+            or _fr()._cutdate().both_cuts(a, b):      # owner 11 Dec: two power cuts are the same only by cut day + places
         return False
     f = _fr().pub_date(filed) if filed else None
     if f and (datetime.datetime.now(_fr().IST).date() - f).days > days:
