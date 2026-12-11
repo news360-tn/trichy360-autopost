@@ -277,6 +277,10 @@ def main():
         out["avg_watch_s"] = round(statistics.mean(aw) / 1000, 1) if aw else None
         out["best_topics"] = sorted(tw, key=lambda k: -tw[k])[:3]
         out["weak_topics"] = sorted(tw, key=lambda k: tw[k])[:2]
+    try:      # owner 11 Dec: Kovai Minnal's engine - topic / area / headline words this page's viewers watch (learned.learn)
+        out["engine"] = learned.learn([dict(h) for h in rows if h.get("final")])
+    except Exception as e:
+        print("engine not learned (the old order stays):", str(e)[:150])
     json.dump(out, open(os.path.join(HERE, "..", "research_free", "learned.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(json.dumps(out, ensure_ascii=False)[:1500])
 

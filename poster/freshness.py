@@ -559,3 +559,36 @@ def change_of_posted(change, original):
         pass
     st = lambda t: {w[:5] for w in re.findall(r"[஀-௿a-zA-Z]{4,}", t.lower()) if not w.startswith(_CUT_COMMON)}
     return bool(st(change) & st(original))
+
+
+_DISTRICT_NAMES = ("கோவை", "கோயம்புத்தூர்", "ஈரோடு", "கரூர்", "சேலம்", "திருப்பூர்", "திருச்சி", "நாமக்கல்")
+
+
+def same_cut_areas(a_head, a_script, a_published, b_head, b_script, b_published):
+    """owner 11 Dec (Kovai Minnal's check, 19 Nov): the same power cut from a second paper, worded differently - the headlines share no
+    place ('கோவையில் நாளை மின்தடை' / 'சரவணம்பட்டியில் நாளை மின்தடை'), but headline + script name the same areas. Same cut day + at
+    least 2 of the district's known areas in common (1 when a notice names only one) = the same news. A cancellation / change is
+    judged on the headlines only and is never the same news. Any error = not the same (a power cut is never lost)."""
+    try:
+        if cancel_differs(a_head, b_head) or len(str(a_script or "")) < 40 or len(str(b_script or "")) < 40:
+            return False      # the areas are compared only when both full texts are known
+        a, b = f"{a_head} {a_script}", f"{b_head} {b_script}"
+        if not (is_power_cut(a_head or a) and is_power_cut(b_head or b)):
+            return False
+        (da, _), (db, _) = cut_day(a_head or a, a_published), cut_day(b_head or b, b_published)
+        if not da or not db or da != db:
+            return False
+        import sys as _s
+        from pathlib import Path as _P
+        p = str(_P(__file__).resolve().parent.parent / "research_free")
+        if p not in _s.path:
+            _s.path.append(p)
+        import allnews
+        own = tuple(getattr(allnews, "OWN_NAMES", ())) + _DISTRICT_NAMES      # the district's own name never makes two cuts one
+        pa = {x for x in allnews.places_in(a) if not x.startswith(own)}
+        pb = {x for x in allnews.places_in(b) if not x.startswith(own)}
+        shared = pa & pb
+        # ours: a district-wide list that also names one already-posted area is still news (Salem 26 Nov: Chathirapatti + the list)
+        return bool(shared) and len(shared) >= min(2, len(pa), len(pb)) and len(shared) * 2 >= max(len(pa), len(pb))
+    except Exception:
+        return False

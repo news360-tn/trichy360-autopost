@@ -509,7 +509,15 @@ def reach_score(it, at):
     w, t, how = learned.reach_weight(it.get("title", ""))
     pt = when(it.get("published")) or when(it.get("listed_at"))
     age = max(0.0, (at - pt).total_seconds() / 3600) if pt else 0.0
-    return float(it.get("score", 0)) + 3 * w - min(3.0, 0.5 * int(age // 4)), t, w, how
+    base = float(it.get("score", 0)) + 3 * w - min(3.0, 0.5 * int(age // 4))
+    try:      # owner 11 Dec (Kovai Minnal's engine): + what THIS page's viewers watched (topic, area, headline words), x3 like the topic weight
+        e, why = learned.engine_score(it.get("title", ""))
+    except Exception as ex:
+        e, why = None, f"engine error {str(ex)[:40]}"
+    if e is not None:
+        base += 3 * e
+        how = f"{how}; engine {e:+.2f} ({why})"
+    return base, t, w, how
 
 
 def reach_rank(items, at):
