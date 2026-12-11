@@ -158,6 +158,9 @@ def links():
     return out
 
 
+LATE_HOUR = 10      # owner 11 Dec: a cut of today found after 10:00 IST is not posted
+
+
 def site_rank(u):
     return next((i for i, d in enumerate(SITES) if d in u), 9)
 
@@ -185,7 +188,12 @@ def check(it, today, now):
     if allnews.other_district(title):
         return None, "other district"
     pub = art.get("published") or it.get("published") or ""
-    day, _ = F.cut_day(title + " " + text[:300], pub)
+    # owner 11 Dec: the day from the TITLE (its date, நாளை / இன்று); the text only when the title names no day - and then the date in
+    # brackets / the earliest coming date, never the latest date anywhere in the article (Coimbatore's 11 Dec notice was read as 24 Dec)
+    day, printed = F.cut_day(title, pub)
+    if not printed and not re.search(r"நாளை|இன்று|tomorrow|today", title, re.I):
+        tday, _ = F.text_cut_day(text[:1500], pub, today)
+        day = tday or day
     if not day:
         return None, "cut day unknown"
     if day < today:
@@ -193,12 +201,23 @@ def check(it, today, now):
     over = F.power_cut_over(title, "", pub, now)
     if over:
         return None, over
-    return {"id": pid(it["url"]), "url": it["url"], "title": title, "published": pub, "cut_day": day.isoformat()}, ""
+    areas = sorted(allnews.places_in(title + " " + text[:3000]))[:40]      # owner 11 Dec: a duplicate is judged by day + areas
+    return {"id": pid(it["url"]), "url": it["url"], "title": title, "published": pub, "cut_day": day.isoformat(), "areas": areas}, ""
 
 
 def same_cut(a, b):
+    """the same cut = the same link, or the same cut day + the same place (headline) / mostly the same areas (owner 11 Dec: several
+    notices of one cut day with the same areas are ONE reel; a district-wide list that also names one area is still its own news)"""
     F = fr()
-    return a["url"] == b["url"] or (a.get("cut_day") == b.get("cut_day") and F.same_power_cut(a["title"], a["published"], b["title"], b["published"]))
+    if a["url"] == b["url"]:
+        return True
+    if a.get("cut_day") != b.get("cut_day"):
+        return False
+    if F.same_power_cut(a["title"], a["published"], b["title"], b["published"]):
+        return True
+    pa, pb = set(a.get("areas") or []), set(b.get("areas") or [])
+    shared = pa & pb
+    return bool(shared) and len(shared) >= min(2, len(pa), len(pb)) and len(shared) * 2 >= max(len(pa), len(pb))
 
 
 def _change_without_original(n, recent):
@@ -233,12 +252,17 @@ def cmd_find():
         rows_all = list(recent) + list(bridge_get("queue").get("rows", []))
     except Exception:
         rows_all = list(recent)
+    retry_urls = set()
     for k, v in list(st.get("done", {}).items()):
         age_min = (now - datetime.datetime.fromisoformat(v.get("at") or now.isoformat())).total_seconds() / 60
         tries = (st.setdefault("retried", {}).get(k) or {}).get("n", 0)
-        if 30 < age_min < 12 * 60 and tries < 2 and rows_all and status([k], rows_all).get(k) == "not written":
+        why0 = (st.get("refused", {}).get(k) or {}).get("why", "")
+        most = 4 if refusal_kind(why0) in ("writer", "") else 2      # owner 11 Dec: the writer's failures are tried again while the cut is ahead
+        if (30 < age_min < 12 * 60 and tries < most and v.get("cut_day", "") >= today.isoformat() and rows_all
+                and status([k], rows_all).get(k) == "not written"):
             st["retried"][k] = {"n": tries + 1, "at": now.isoformat()}      # owner 2 Nov (review): a notice the writer refuses is not retried for ever
-            log(f"not written last time - tried again ({tries + 1}/2): {v.get('title', '')[:70]}")
+            retry_urls.add(v.get("url", ""))
+            log(f"not written last time - tried again ({tries + 1}/{most}): {v.get('title', '')[:70]}")
             st["done"].pop(k, None)
             st["seen"].pop(v.get("url", ""), None)
     found, reasons = [], {}
@@ -250,6 +274,8 @@ def cmd_find():
         if old and old.get("power_cut") and u in {v["url"] for v in st["done"].values()}:
             continue
         n, why = check(it, today, now)
+        if n and n["cut_day"] == today.isoformat() and now.hour >= LATE_HOUR and u not in retry_urls:
+            n, why = None, f"cut day is today and the notice was first seen after {LATE_HOUR}:00 - too late to post"
         if why.startswith("could not open"):      # owner 2 Nov (review): a 502 is not 'not a power cut' - opened again next run
             reasons[why[:14]] = reasons.get(why[:14], 0) + 1
             continue
@@ -302,7 +328,10 @@ def remember_refused(st=None):
 
 
 def cmd_verify():
-    """every power cut written in the last 12 hours must be on Instagram (or its cut already over)"""
+    """every power cut written in the last 12 hours must be on Instagram (or its cut already over).
+    owner 11 Dec: a notice the writer could not write ('all free models failed'), one held by the fact-check, and one refused as a
+    'duplicate' of a cut that is NOT on Instagram are FAILURES while the cut is still ahead - only a refusal for a real reason (another
+    district, no text ...) or a duplicate of a POSTED cut (same day + same areas) is skipped."""
     st = load()
     now = datetime.datetime.now(IST)
     want = {k: v for k, v in st.get("done", {}).items() if v.get("at", "") >= (now - datetime.timedelta(hours=12)).isoformat()}
@@ -325,22 +354,209 @@ def cmd_verify():
     for k, v in stat.items():
         if v == "posted":
             continue
+        n = want[k]
+        ahead = n.get("cut_day", "9") >= now.date().isoformat() and not fr().power_cut_over(n["title"], "", n["published"], now)
+        if not ahead:
+            log(f"   {k}: cut over before it was posted - {n['title'][:60]}")
+            continue
         why = refused.get(k, "") if v == "not written" else _never_posted(by.get(k)) if v.startswith("queued") else ""
-        if why.startswith("held: fact-check") and want[k].get("cut_day", "9") >= now.date().isoformat() and not fr().power_cut_over(want[k]["title"], "", want[k]["published"], now):
-            log(f"   HELD {k}: {why[:150]} - {want[k]['title'][:60]} (autofix.py powercut rewrites it)")      # owner 27 Nov: never silent
+        kind = refusal_kind(why)
+        if kind == "held":
+            log(f"   HELD {k}: {why[:150]} - {n['title'][:60]} (autofix.py powercut rewrites it)")      # owner 27 Nov: never silent
             bad[k] = "held by the fact-check"
             continue
-        if why:
-            log(f"   SKIPPED {k}: {why[:150]} - {want[k]['title'][:60]}")      # never posted on purpose - not a failure
+        if kind == "writer":
+            bad[k] = f"the writer failed ({why[:80]}) - written again while the cut is ahead"
             continue
-        if fr().power_cut_over(want[k]["title"], "", want[k]["published"], now) or want[k]["cut_day"] < now.date().isoformat():
-            log(f"   {k}: cut over before it was posted - {want[k]['title'][:60]}")
+        if kind == "dup":
+            cover = covered_by_posted(n, rows)
+            if cover:
+                log(f"   SKIPPED {k}: the same cut is posted ({cover}) - {n['title'][:60]}")
+                continue
+            bad[k] = f"refused as a duplicate, but no posted cut has this day + these areas ({why[:80]})"
+            continue
+        if why:
+            log(f"   SKIPPED {k}: {why[:150]} - {n['title'][:60]}")      # never posted on purpose - not a failure
             continue
         bad[k] = v
     log(f"verify: {len(stat) - len(bad)} of {len(stat)} power cuts posted")
     for k, v in bad.items():
         log(f"   NOT POSTED {k}: {v} - {want[k]['title'][:60]}")
     return 3 if bad else 0
+
+
+WRITER_FAIL = re.compile(r"all free models failed|no free model|bad draft|could not open|writer exit|timed? ?out", re.I)
+DUP_WORDS = re.compile(r"duplicate|already filed|already on Instagram|same event|same power cut", re.I)
+
+
+def refusal_kind(why):
+    """'held' (fact-check), 'writer' (the AI writers failed - worth writing again), 'dup' (refused as the same news) or 'other'"""
+    w = str(why or "")
+    if w.startswith("held: fact-check"):
+        return "held"
+    if WRITER_FAIL.search(w) and not re.search(r"failed: not ", w):      # 'all free models failed: not ... news' is the writer's own no
+        return "writer"
+    if DUP_WORDS.search(w):
+        return "dup"
+    return "other" if w else ""
+
+
+def _row_posted(r):
+    return any(str(v).startswith("http") for k, v in r.items() if k.endswith("_link")) or str(r.get("post_status") or "").lower().startswith(("posted", "partly"))
+
+
+def covered_by_posted(n, rows):
+    """the story id of a POSTED power cut with the same cut day that names the same areas as notice `n` ('' = none): a duplicate refusal
+    is right only then. A notice that names no area is covered by any posted cut of that day."""
+    F = fr()
+    mine = set(n.get("areas") or []) or set(allnews.places_in(n.get("title") or ""))
+    for r in rows:
+        head = str(r.get("headline_ta") or "")
+        if not _row_posted(r) or not F.is_power_cut(head):
+            continue
+        d, _ = F.cut_day(head, r.get("published") or r.get("researched"))
+        if not d or d.isoformat() != n.get("cut_day"):
+            continue
+        theirs = set(allnews.places_in(" ".join(str(r.get(x) or "") for x in ("headline_ta", "caption", "reel_script"))))
+        if not mine or mine & theirs:
+            return str(r.get("story_id") or "a posted story")
+    return ""
+
+
+def cmd_rewrite():
+    """owner 11 Dec: notices the WRITER failed on (free models busy) while their cut is still ahead are written again - at most
+    REWRITE_MAX times per notice. Writes their links to powercut_urls.txt (empty = nothing to write)."""
+    st = load()
+    now = datetime.datetime.now(IST)
+    want = {k: v for k, v in st.get("done", {}).items() if v.get("at", "") >= (now - datetime.timedelta(hours=12)).isoformat()}
+    out = []
+    if want:
+        rows = []
+        for a in ("queue", "recent"):
+            try:
+                rows += bridge_get(a).get("rows", [])
+            except Exception as e:
+                log(f"rewrite: bridge {a} failed: {e}")
+        refused = {k: v.get("why", "") for k, v in remember_refused(st).items()}
+        stat = status(list(want), rows) if rows else {}
+        for k, v in stat.items():
+            n = want[k]
+            if v != "not written" or n.get("cut_day", "") < now.date().isoformat() or fr().power_cut_over(n["title"], "", n["published"], now):
+                continue
+            why = refused.get(k, "")
+            if why and refusal_kind(why) != "writer":
+                continue
+            tries = (st.setdefault("rewrite", {}).get(k) or {}).get("n", 0)
+            if tries >= REWRITE_MAX:
+                continue
+            st["rewrite"][k] = {"n": tries + 1, "at": now.isoformat()}
+            log(f"rewrite ({tries + 1}/{REWRITE_MAX}): {n['title'][:70]} - {why[:80] or 'not in the Sheet'}")
+            out.append(n["url"])
+    URLS.parent.mkdir(parents=True, exist_ok=True)
+    URLS.write_text("\n".join(out), encoding="utf-8")
+    if out and not DRY:
+        save(st)
+    return 0
+
+
+REWRITE_MAX = 3
+REPORT_AFTER = (20, 30)      # the daily report goes with the first run after 8:30 PM IST
+
+
+def report_text(st, rows, now):
+    """(subject, text, html) of the day's power-cut report: every notice found today, posted or not, and why not"""
+    import html as _h
+    today = now.date().isoformat()
+    refused = {k: v.get("why", "") for k, v in st.get("refused", {}).items()}
+    by = {}
+    for r in rows:
+        for i in pid_forms(r.get("source")):
+            by.setdefault(i, r)
+    lines, posted, found = [], 0, 0
+    for k, n in sorted(st.get("done", {}).items(), key=lambda x: x[1].get("at", "")):
+        if not str(n.get("at", "")).startswith(today):
+            continue
+        found += 1
+        r = by.get(k)
+        if r and _row_posted(r):
+            posted += 1
+            lines.append(("POSTED", n, f"{r.get('story_id', '')}"))
+            continue
+        why = refused.get(k) or (_hold(r) if r else "") or (f"queued {r.get('story_id')} ({r.get('post_status') or 'no status'})" if r else "not written")
+        if n.get("cut_day", "") < today:
+            why = "cut over before it was posted - " + why
+        lines.append(("NOT POSTED", n, why))
+    skipped = [(v.get("title", ""), v.get("why", ""), u) for u, v in st.get("seen", {}).items()
+               if str(v.get("at", "")).startswith(today) and v.get("power_cut") and v.get("why")]
+    signals = list(st.get("signals_today") or []) if st.get("signals_day") == today else []
+    label = (__doc__ or "Power cut").split(" - ")[0].strip()
+    subject = f"[{label}] Power-cut report {now:%d %b}: {posted} of {found} posted" + (f", {len(skipped)} skipped" if skipped else "")
+    text = [subject, ""]
+    for tag, n, why in lines:
+        text.append(f"{tag}  cut {n.get('cut_day', '?')}  {n.get('title', '')[:90]}")
+        text.append(f"    {why[:200]}  <{n.get('url', '')}>")
+    if skipped:
+        text += ["", "Power-cut notices found but not written:"]
+        text += [f"  {t[:90]} - {w[:120]} <{u}>" for t, w, u in skipped]
+    if signals:
+        text += ["", "MyEB early warnings (signal only, not a source):"] + [f"  {s}" for s in signals]
+    body = "".join(f"<tr><td><b>{_h.escape(tag)}</b></td><td>{_h.escape(n.get('cut_day', ''))}</td><td><a href='{_h.escape(n.get('url', ''))}'>"
+                   f"{_h.escape(n.get('title', '')[:90])}</a></td><td>{_h.escape(why[:200])}</td></tr>" for tag, n, why in lines)
+    extra = "".join(f"<li>{_h.escape(t[:90])} - {_h.escape(w[:120])}</li>" for t, w, _ in skipped)
+    sig = "".join(f"<li>{_h.escape(s)}</li>" for s in signals)
+    html = (f"<div style='font-family:Arial,sans-serif'><h3>{_h.escape(subject)}</h3><table border='1' cellpadding='4' style='border-collapse:collapse'>"
+            f"<tr><th>result</th><th>cut day</th><th>notice</th><th>reason</th></tr>{body}</table>"
+            + (f"<p>Found but not written:</p><ul>{extra}</ul>" if extra else "")
+            + (f"<p>MyEB early warnings (signal only):</p><ul>{sig}</ul>" if sig else "") + "</div>")
+    return subject, "\n".join(text), html, found + len(skipped) + len(signals)
+
+
+def cmd_report(force=False):
+    """owner 11 Dec: ONE e-mail a day (the first run after 8:30 PM IST) - found vs posted, with the reason for each not posted.
+    Exit 0 = sent (the state is then committed), 1 = not now / nothing to tell."""
+    st = load()
+    now = datetime.datetime.now(IST)
+    if not force and ((now.hour, now.minute) < REPORT_AFTER or st.get("reported") == now.date().isoformat()):
+        return 1
+    rows = []
+    for a in ("queue", "recent"):
+        try:
+            rows += bridge_get(a).get("rows", [])
+        except Exception as e:
+            log(f"report: bridge {a} failed: {e}")
+    subject, text, html, n = report_text(st, rows, now)
+    st["reported"] = now.date().isoformat()
+    if not n:
+        log("report: no power-cut notice today - no e-mail")
+        if not DRY:
+            save(st)
+        return 0
+    log(text)
+    if DRY:
+        return 1
+    try:
+        sys.path.insert(0, str(HERE.parent / "poster"))
+        import promo
+        if not promo.enabled():
+            log("report: the mail hub is not set up (PROMO_URL / PROMO_KEY) - not sent")
+            return 1
+        promo.hub_post("digest", {"subject": subject, "text": text, "html": html})
+    except Exception as e:
+        log("report: not sent:", str(e)[:200])
+        return 1
+    save(st)
+    log("report: sent")
+    return 0
+
+
+def _hold(row):
+    """the posting hold of a written notice (fact-check / location) - no Instagram call"""
+    try:
+        sys.path.insert(0, str(HERE.parent / "poster"))
+        import post
+        return post.news_hold(row) or ""
+    except Exception:
+        return ""
 
 
 def _never_posted(row):
@@ -352,12 +568,17 @@ def _never_posted(row):
         import post
         why = post.skip_reason(row) or ""
         if not why:
-            d = post._ig_dup_for_check(row, "trichy")
-            why = f"already on Instagram ({d})" if d else ""
+            for page in PAGES_OF(post, row):
+                d = post._ig_dup_for_check(row, page)
+                if d:
+                    return f"already on Instagram ({d})"
         return why
     except Exception as e:
         log("verify: posting rule not checked:", str(e)[:120])
         return ""
+
+
+PAGES_OF = lambda post, row: ["trichy"]      # the page(s) a story is posted on
 
 
 def ids():
@@ -374,4 +595,8 @@ if __name__ == "__main__":
         sys.exit(0)
     if cmd == "verify":
         sys.exit(cmd_verify())
+    if cmd == "rewrite":
+        sys.exit(cmd_rewrite())
+    if cmd == "report":
+        sys.exit(cmd_report(force="--now" in sys.argv))
     sys.exit(__doc__)

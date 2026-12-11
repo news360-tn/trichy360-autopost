@@ -1036,7 +1036,7 @@ class IndependentReviewFixes(unittest.TestCase):
         y = (ROOT / ".github" / "workflows" / "post.yml").read_text(encoding="utf-8")
         self.assertEqual(y.count("if: always() && github.event_name == 'schedule' && env.BRIDGE_URL != ''"), 2)
         pc = (ROOT / "research_free" / "powercut.py").read_text(encoding="utf-8")
-        self.assertIn("tries < 2", pc)
+        self.assertIn("tries < most", pc)      # owner 11 Dec: 4 tries for a writer failure, 2 for another refusal
         rp = (ROOT / "research_free" / "realphoto.py").read_text(encoding="utf-8")
         self.assertIn("never a stale flag from the story before", rp)
         self.assertIn("source: r.source", (ROOT / "apps_script" / "Code.gs").read_text(encoding="utf-8"))
@@ -1214,7 +1214,9 @@ class PowercutVerifySkips11Nov(unittest.TestCase):
         k1, k2, k3 = powercut.pid(u1), powercut.pid(u2), powercut.pid(u3)
         st = {"done": {k: {"at": now.isoformat(), "title": "நாளை மின்தடை", "published": now.isoformat(), "cut_day": (now.date() + datetime.timedelta(days=1)).isoformat(), "url": u}
                        for k, u in ((k1, u1), (k2, u2), (k3, u3))}}
-        rows = [{"source": u2, "story_id": "RN-295", "post_status": "Queued"}, {"source": u3, "story_id": "RN-301", "post_status": "Queued"}]
+        rows = [{"source": u2, "story_id": "RN-295", "post_status": "Queued"}, {"source": u3, "story_id": "RN-301", "post_status": "Queued"},
+                {"source": "https://x/posted", "story_id": "RN-290", "headline_ta": "நாளை மின்தடை", "published": now.isoformat(), "post_status": "Posted"}]
+        # owner 11 Dec: a duplicate refusal is skipped only because that cut (same day, same areas) IS posted - RN-290 here
         tmp = Path(tempfile.mkdtemp())
         (tmp / "results").mkdir()
         (tmp / "results" / "pick_refused.json").write_text(json.dumps({u1: "not filed: duplicate after write"}), encoding="utf-8")
@@ -1433,7 +1435,9 @@ class PowercutRefusalRemembered11Nov(unittest.TestCase):
         (run1 / "results" / "pick_refused.json").write_text(json.dumps({u: "not filed: duplicate after write"}), encoding="utf-8")
         old = (powercut.load, powercut.save, powercut.bridge_get, powercut.HERE)
         powercut.load, powercut.save = (lambda: st), (lambda x: None)
-        powercut.bridge_get = lambda a: {"rows": []}
+        posted = [{"source": "https://x/posted", "story_id": "RN-280", "headline_ta": "நாளைய மின்தடை: பழங்கரை", "published": now.isoformat(),
+                   "post_status": "Posted"}]      # owner 11 Dec: the duplicate refusal is right only because this cut IS posted
+        powercut.bridge_get = lambda a: {"rows": posted}
         try:
             powercut.HERE = run1
             powercut.remember_refused()            # run 1: the workflow's save step

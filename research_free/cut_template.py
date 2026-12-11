@@ -1,0 +1,114 @@
+"""owner 11 Dec: a POWER CUT the fact-check keeps holding (the AI writers' text has a detail the notice does not) is posted as a plain
+factual reel built only from the notice itself - the cut day, the time and the areas, copied word for word. Only when the notice reads
+CLEANLY: one cut day, one time window, at least one of the district's known areas (every one printed in the notice). Otherwise nothing
+is made and the notice stays held (reported in the daily power-cut e-mail). The same file on all 7 pages."""
+import datetime
+import json
+import re
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent / "poster"))
+
+MONTHS = ["ஜனவரி", "பிப்ரவரி", "மார்ச்", "ஏப்ரல்", "மே", "ஜூன்", "ஜூலை", "ஆகஸ்ட்", "செப்டம்பர்", "அக்டோபர்", "நவம்பர்", "டிசம்பர்"]
+SHORT = ["ஜன.", "பிப்.", "மார்ச் ", "ஏப்.", "மே ", "ஜூன் ", "ஜூலை ", "ஆக.", "செப்.", "அக்.", "நவ.", "டிச."]
+_PART = r"(காலை|முற்பகல்|மதியம்|பிற்பகல்|மாலை|இரவு)"
+TIME = re.compile(_PART + r"?\s*(\d{1,2})(?:[.:](\d{2}))?\s*(?:மணி)?\s*(?:முதல்|மணிமுதல்)\s*" + _PART + r"?\s*(\d{1,2})(?:[.:](\d{2}))?\s*(?:மணி)?\s*வரை")
+WORK = re.compile(r"பராமரிப்பு")
+MAX_AREAS = 14
+
+
+def _time(text):
+    """the ONE time window of the notice -> ('காலை 9 மணி முதல் மாலை 5 மணி வரை', 'காலை 9 – மாலை 5') or None (none / several)"""
+    found = []
+    for m in TIME.finditer(text):
+        a = f"{m.group(1) + ' ' if m.group(1) else ''}{m.group(2)}{'.' + m.group(3) if m.group(3) else ''}"
+        b = f"{m.group(4) + ' ' if m.group(4) else ''}{m.group(5)}{'.' + m.group(6) if m.group(6) else ''}"
+        key = (m.group(2), m.group(3) or "", m.group(5), m.group(6) or "")
+        if key not in [k for k, _, _ in found]:
+            found.append((key, f"{a} மணி முதல் {b} மணி வரை", f"{a} – {b}"))
+    return found[0][1:] if len(found) == 1 else None
+
+
+def _areas(text):
+    import allnews
+    own = tuple(getattr(allnews, "OWN_NAMES", ()))
+    seen = []
+    for a in allnews.places_in(text):
+        i = text.find(a)
+        if i >= 0 and not (own and a.startswith(own)):
+            seen.append((i, a))
+    return [a for _, a in sorted(seen)][:MAX_AREAS]
+
+
+def _follow(row):
+    s = [x.strip() for x in re.split(r"(?<=[.!?])\s+", str(row.get("reel_script") or "")) if "பின்தொடரு" in x]
+    return s[-1] if s else ""
+
+
+def _slides(n, when, time_line, areas):
+    """exactly n slides (n = pictures - 1) from the facts, or None when the facts cannot fill them"""
+    if n <= 0:
+        return []
+    lines = [", ".join(areas[i:i + 3]) for i in range(0, len(areas), 3)]
+    if n == 1:
+        return [{"title": "எப்போது?", "lines": [when, time_line] + lines[:2]}]
+    head, k = [{"title": "எப்போது?", "lines": [when, time_line]}], n - 1
+    if len(areas) < k:
+        head, k = [{"title": "எப்போது?", "lines": [when]}, {"title": "நேரம்", "lines": [time_line]}], n - 2
+        if len(areas) < k:
+            return None
+    groups = [areas[i * len(areas) // k:(i + 1) * len(areas) // k] for i in range(k)]
+    return head + [{"title": "பகுதிகள்", "lines": [", ".join(g[j:j + 3]) for j in range(0, len(g), 3)][:4]} for g in groups]
+
+
+def build(row, art, n_images, today=None):
+    """(fixed text dict like autofix.rewrite gives, '') or (None, why it is not clean)"""
+    import freshness as F
+    title = str((art or {}).get("title") or "")
+    text = re.sub(r"\s+", " ", f"{title} {(art or {}).get('text') or ''}")
+    pub = (art or {}).get("published") or row.get("published") or ""
+    if hasattr(F, "cut_day"):
+        day, printed = F.cut_day(title, pub)
+        if not printed and not re.search(r"நாளை|இன்று", title):
+            day, printed = F._cutdate().text_cut_day(text[:2000], pub, today)
+    else:      # Namakkal's freshness.py has no cut_day
+        day, printed = F._cutdate().text_cut_day(f"{title} {text[:2000]}", pub, today)
+    if not day:
+        return None, "the notice names no clear cut day"
+    today = today or datetime.datetime.now(F.IST).date()
+    if day < today:
+        return None, f"the cut day {day} has passed"
+    tm = _time(text[:4000])
+    if not tm:
+        return None, "the notice has no single clear time (none or several)"
+    areas = _areas(text[:6000])
+    if not areas:
+        return None, "the notice names none of the district's known areas"
+    say_day = f"{MONTHS[day.month - 1]} {day.day}ஆம் தேதி"
+    short = f"{SHORT[day.month - 1]}{day.day}".replace("  ", " ")
+    lead = f"{areas[0]} உள்ளிட்ட பகுதிகளில்" if len(areas) > 1 else f"{areas[0]} பகுதியில்"
+    head = f"{lead} {short} மின்தடை"
+    script = [f"{lead} {say_day} மின்தடை.", f"{tm[0]} மின் விநியோகம் இருக்காது."]
+    if WORK.search(text[:4000]):
+        script.append("பராமரிப்புப் பணிகள் காரணமாக இந்த மின்தடை.")
+    script.append("பாதிக்கப்படும் பகுதிகள்: " + ", ".join(areas) + ".")
+    if _follow(row):
+        script.append(_follow(row))
+    tags = " ".join(t for t in re.findall(r"#[^\s#]+", str(row.get("caption") or ""))[:5])
+    caption = "\n".join([f"⚡ {head}", "", f"🗓️ நாள்: {day.day} {MONTHS[day.month - 1]} {day.year}", f"⏰ நேரம்: {tm[0]}",
+                         "📍 பகுதிகள்: " + ", ".join(areas), "", "உள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏", "", tags]).strip()
+    when = f"<b>{day.day} {MONTHS[day.month - 1]}</b>"
+    slides = _slides(max(0, int(n_images) - 1), when, tm[0], areas)
+    if slides is None:
+        return None, f"too few facts for {int(n_images) - 1} slides"
+    loc_tail = str(row.get("location") or "").split(",")[-1].strip()
+    spec = {"v": 3, "cat": "மின்தடை", "loc": areas[0], "hl1": f"{short} மின்தடை", "hl2": tm[1] + " வரை", "slides": slides}
+    fixed = {"headline_ta": head, "headline_en": f"Power shutdown on {day:%d %b}: {len(areas)} area(s) listed in the notice",
+             "caption": caption, "reel_script": " ".join(script),
+             "location": f"{areas[0]}, {loc_tail}" if loc_tail and loc_tail != areas[0] else areas[0],
+             "slides_spec": json.dumps(spec, ensure_ascii=False),
+             "verification": "TEMPLATE (owner 11 Dec): cut day, time and areas copied word for word from the notice - no AI text"}
+    return fixed, ""

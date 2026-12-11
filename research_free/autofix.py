@@ -74,6 +74,7 @@ def power_cut_still_ahead(row, now):
                 ds.append(datetime.date(int(y_) + (2000 if len(y_) == 2 else 0), int(m_), int(d_)))
             except ValueError:
                 pass
+        ds = ds or freshness._cutdate().day_only_dates(head, pub or now.date())      # owner 11 Dec: '11ம் தேதி' with no month
         day = max(ds) if ds else pub and pub + datetime.timedelta(days=1 if re.search(r"நாளை|tomorrow", head, re.I) else 0)
     return bool(day and day >= now.date())
 
@@ -140,6 +141,34 @@ _REAL_CLAUDE = [0]      # Claude calls really made in this run
 _LAST_PC = [False]
 
 
+def template_fix(row, now):
+    """owner 11 Dec: a power cut still held after its last rewrite (or while every AI writer is busy and the cut is today / tomorrow)
+    becomes a plain factual reel built from the notice only (research_free/cut_template.py) - when the notice reads cleanly"""
+    import cut_template
+    art = allnews.article_any(row["source"])
+    art = art if isinstance(art, dict) else {"title": "", "text": str(art)}
+    art.setdefault("published", row.get("published", ""))
+    fixed, why = cut_template.build(row, art, len(images_of(row)) or 1, now.date())
+    if not fixed:
+        return None, why
+    still = post.news_hold(dict(row, **fixed))
+    if still:
+        return None, "still held: " + still[:200]
+    return fixed, ""
+
+
+def _template_due(row, now, tries_done, busy):
+    if not is_power_cut(row):
+        return False
+    if tries_done >= max_tries(row):
+        return True
+    if busy:      # the writers are busy: only a cut of today / tomorrow cannot wait for them
+        head = f"{row.get('headline_ta') or ''} {row.get('headline_en') or ''}"
+        day = freshness.cut_day(head, row.get("published"))[0] if hasattr(freshness, "cut_day") else None
+        return bool(day and (day - now.date()).days <= 1)
+    return False
+
+
 def _claude_only_for_power_cut(row):
     """AUTOFIX_CLAUDE=power_cut (the pages whose owner keeps autofix free): the paid backup answers only for a power cut - for any
     other news the per-run Claude counter is set to its limit. Unset: Claude as the workflow allows (Namakkal)."""
@@ -176,8 +205,18 @@ def main(power_cut_only=False):
             fixed, why = rewrite(row, now)
         except Exception as e:
             fixed, why = None, f"failed: {str(e)[:150]}"
+        busy_now = bool(not fixed and re.search(r"all free models failed|no free model answered", why or "") and BUSY.search(why or ""))
+        if not fixed and _template_due(row, now, tries[sid] - (1 if busy_now else 0), busy_now):
+            try:
+                fixed, twhy = template_fix(row, now)
+            except Exception as e:
+                fixed, twhy = None, f"failed: {str(e)[:150]}"
+            if fixed:
+                log(sid, "TEMPLATE - the notice's own day, time and areas (no AI text)")
+            else:
+                log(sid, "HELD - no template reel either:", (twhy or "")[:200])      # reported by powercut.py verify / report
         if not fixed:
-            if re.search(r"all free models failed|no free model answered", why or "") and BUSY.search(why or ""):      # owner 24 Nov: busy AI writers are not the news's fault
+            if busy_now:      # owner 24 Nov: busy AI writers are not the news's fault
                 tries[sid] -= 1
                 log(sid, "NOT fixed - the free AI writers are busy; tried again in a later run (this try is not counted):", (why or "")[:160])
                 busy = True
