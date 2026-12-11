@@ -1,13 +1,13 @@
 name: lowcar
 # owner 10 Dec ("morning one time, evening the remaining news - two times a day"): the NEWS CAROUSEL (poster/lowcar.py). The day's
-# low-interest news is held from reels and posted together at 12:30 and 19:30 IST; the later schedules are backups (a run stops at once
+# low-interest news is held from reels and posted together at 09:00 and 18:00 IST (owner 11 Dec); the later schedules are backups (a run stops at once
 # when that carousel is already posted - poster/lowcar_state). After 90 minutes the held news is posted as reels by post.yml.
 on:
   schedule:
-    - cron: "0 7 * * *"        # 12:30 IST
-    - cron: "25 7 * * *"       # 12:55 IST backup
-    - cron: "0 14 * * *"       # 19:30 IST
-    - cron: "25 14 * * *"      # 19:55 IST backup
+    - cron: "30 3 * * *"       # 09:00 IST
+    - cron: "55 3 * * *"       # 09:25 IST backup
+    - cron: "30 12 * * *"      # 18:00 IST
+    - cron: "55 12 * * *"      # 18:25 IST backup
   workflow_dispatch:
     inputs:
       dry:

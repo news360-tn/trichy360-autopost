@@ -57,8 +57,8 @@ def group(headline, keys):
 
 def slots(cfg, day):
     """owner 10 Dec 23:40 ("morning one time, evening the remaining news - two times a day"): the carousel times on `day` (IST
-    datetimes, earliest first), config lowcar.at - a list ["12:30", "19:30"] (a single "HH:MM" works too)"""
-    at = (cfg or {}).get("at") or ["12:30", "19:30"]
+    datetimes, earliest first), config lowcar.at - a list ["09:00", "18:00"] (a single "HH:MM" works too)"""
+    at = (cfg or {}).get("at") or ["09:00", "18:00"]
     out = []
     for t in ([at] if isinstance(at, str) else list(at)):
         hh, mm = (str(t) + ":00").split(":")[:2]
