@@ -87,34 +87,34 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-11 | `e6d4736` | News carousel at 09:00 and 18:00 IST |
-| 2026-12-11 | `0d09659` | stories shared / Instagram pause |
-| 2026-12-11 | `bcd6969` | stories shared / Instagram pause |
-| 2026-12-11 | `27adccc` | stories shared / Instagram pause |
-| 2026-12-11 | `0f155a1` | Tests check: install numpy |
-| 2026-12-11 | `6131856` | News carousel: political accusation news stays a reel |
-| 2026-12-11 | `e1e4c7d` | stories shared / Instagram pause |
-| 2026-12-11 | `5458f82` | facebook RN-425 |
-| 2026-12-11 | `5e1235a` | posted RN-425 |
-| 2026-12-11 | `832e299` | stories shared / Instagram pause |
-| 2026-12-11 | `9f9b50f` | News carousel: read page settings without the rasipalan imports |
-| 2026-12-11 | `76ae400` | News carousel: dry run "as if at" a time for checks |
-| 2026-12-11 | `cceba6d` | stories shared / Instagram pause |
-| 2026-12-11 | `f3bfa80` | News carousel for low-interest news, twice a day |
-| 2026-12-11 | `0e6bc5b` | stories shared / Instagram pause |
-| 2026-12-11 | `b1f217c` | pick: written and posted |
-| 2026-12-11 | `8264dfc` | facebook RN-429 |
-| 2026-12-11 | `a68126d` | posted RN-429 |
-| 2026-12-11 | `f8e4689` | facebook RN-430 |
-| 2026-12-11 | `77fe375` | posted RN-430 |
-| 2026-12-11 | `cea0640` | stories shared / Instagram pause |
-| 2026-12-11 | `a3a7afd` | facebook RN-423 |
-| 2026-12-11 | `d3ae294` | posted RN-423 |
-| 2026-12-11 | `d880d5f` | pick: picked news saved |
-| 2026-12-11 | `b1150c9` | pick: picked news saved |
-| 2026-12-11 | `07d9859` | pick: list sent |
-| 2026-12-11 | `abdb094` | stories shared / Instagram pause |
-| 2026-12-11 | `0277eee` | stories shared / Instagram pause |
-| 2026-12-11 | `a633773` | stories shared / Instagram pause |
-| 2026-12-11 | `6fb87de` | stories shared / Instagram pause |
+| 2026-12-11 | `57ff9fa` | Power-cut reels: animated advertise-with-us banner on every page |
+| 2026-12-11 | `565e4c9` | stories shared / Instagram pause |
+| 2026-12-11 | `71d3240` | stories shared / Instagram pause |
+| 2026-12-11 | `6fa34f8` | stories shared / Instagram pause |
+| 2026-12-11 | `81f920a` | stories shared / Instagram pause |
+| 2026-12-11 | `36567d2` | stories shared / Instagram pause |
+| 2026-12-11 | `9d9f20c` | stories shared / Instagram pause |
+| 2026-12-11 | `c501241` | stories shared / Instagram pause |
+| 2026-12-11 | `2e8a79e` | stories shared / Instagram pause |
+| 2026-12-11 | `2a0ac0d` | stories shared / Instagram pause |
+| 2026-12-11 | `1fea973` | stories shared / Instagram pause |
+| 2026-12-11 | `8a97c0e` | stories shared / Instagram pause |
+| 2026-12-11 | `31230b8` | stories shared / Instagram pause |
+| 2026-12-11 | `bf88d55` | stories shared / Instagram pause |
+| 2026-12-11 | `3dd7ef7` | stories shared / Instagram pause |
+| 2026-12-11 | `ec53bf5` | stories shared / Instagram pause |
+| 2026-12-11 | `01a9002` | stories shared / Instagram pause |
+| 2026-12-11 | `b9cb78b` | pick: written and posted |
+| 2026-12-11 | `ebc549d` | pick: picked news saved |
+| 2026-12-11 | `6028cae` | pick: picked news saved |
+| 2026-12-11 | `12289b2` | pick: list sent |
+| 2026-12-11 | `4be7c68` | stories shared / Instagram pause |
+| 2026-12-11 | `7e5f269` | stories shared / Instagram pause |
+| 2026-12-11 | `7c6b5da` | stories shared / Instagram pause |
+| 2026-12-11 | `e3fb196` | stories shared / Instagram pause |
+| 2026-12-11 | `bd45aa3` | stories shared / Instagram pause |
+| 2026-12-11 | `297fd86` | stories shared / Instagram pause |
+| 2026-12-11 | `c257c93` | stories shared / Instagram pause |
+| 2026-12-11 | `6fa76eb` | pick: written and posted |
+| 2026-12-11 | `2f3386e` | pick: list sent |
 <!-- recent-changes:end -->
