@@ -67,7 +67,8 @@
    "category": "பொது",
    "score": 9.63,
    "power_cut": false,
-   "listed_at": "2026-12-11T22:29:09.682864+05:30"
+   "listed_at": "2026-12-11T22:29:09.682864+05:30",
+   "picked_at": "2026-12-12T02:38:06.528987+05:30"
   },
   "Ccea9f3f": {
    "id": "Ccea9f3f",
@@ -552,8 +553,16 @@
    ],
    "sent": false,
    "deadline": "2026-12-12T03:34:37.475126+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 1 of 5 by insights",
+    "ids": [
+     "Ccb92a3e"
+    ],
+    "at": "2026-12-12T02:38:06.528967+05:30"
+   },
+   "written": [
+    "Ccb92a3e"
+   ]
   }
  },
  "retry": {},
