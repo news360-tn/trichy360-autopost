@@ -3,12 +3,12 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/11/unregulated-entry-of-heavy-vehicles-into-the-city-rise-in-accidents",
+  "manual link added: https://www.dailythanthi.com/news/tamilnadu/secret-tip-about-ganja-being-smuggled-in-a-lorry-police-encounter-a-shock-during-the-search",
   "candidate filter: collected=1",
   "to write: 1 Trichy district candidates (max 1 stories)",
   "round: top 1 of 1 candidates",
   "candidates waiting: 1 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
+  "try (N) manual=True: https://www.dailythanthi.com/news/tamilnadu/secret-tip-about",
   "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})",
   "posting job started at once",
   "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 78 min",
@@ -18,93 +18,92 @@
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to generate JSON. Please adjust your prompt. See 'failed_gener",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok groq/openai/gpt-oss-120b (6s)",
+  "ok groq/openai/gpt-oss-120b (4s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
+  "switching away from groq/openai/gpt-oss-120b for 10 min",
+  "ok groq/qwen/qwen3.8-27b (4s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m",
+  "ok groq/qwen/qwen3.8-27b (0s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "dead for this round: groq/openai/gpt-oss-120b",
-  "ok groq/qwen/qwen3.8-27b (2s)",
+  "ok groq/qwen/qwen3.8-27b (3s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
  ],
  "stories": [
   {
-   "tamil_headline": "திருச்சி நகருக்குள் கனரக வாகனங்களால் விபத்துகள் அதிகரிப்பு",
-   "english_headline": "Heavy vehicles entering Trichy city without control; accidents rising",
+   "tamil_headline": "பாடாலூர் அருகே லாரியில் கஞ்சா என சந்தேகம்: சோதனையில் பச்சை மிளகாய் மட்டுமே கிடைத்தது",
+   "english_headline": "Police stop lorry at Padalur on suspicion of ganja; 100+ sacks checked, only green chillies found",
    "category": "Crime & Safety",
-   "location": "Trichy city, Trichy district",
-   "importance": "High",
-   "scope": "local",
+   "location": "Padalur, Perambalur district",
+   "importance": "Medium",
+   "scope": "",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "சாலை விபத்து",
-    "loc": "திருச்சி நகரம்",
-    "hl1": "திருச்சி விபத்துகள் அதிகரிப்பு",
-    "hl2": "லாரி விபத்துகள் 14%",
+    "cat": "போலீஸ் சோதனை",
+    "loc": "பாடாலூர், பெரம்பலூர்",
+    "hl1": "பாடாலூரில் கஞ்சா சந்தேகத்தில் லாரி சோதனை",
+    "hl2": "இருந்தது பச்சை மிளகாய்",
     "slides": [
      {
-      "title": "என்ன நடக்கிறது?",
+      "title": "என்ன நடந்தது?",
       "lines": [
-       "லாரிகள் சம்பந்தப்பட்ட அபாயகர விபத்துகள் அதிகரிப்பு",
-       "2026 அக்டோபர் வரை <b>137</b> அபாயகர விபத்துகள்",
-       "2024இல் <b>159</b>, 2025இல் <b>175</b> விபத்துகள் பதிவு"
+       "ரகசியத் தகவலின் அடிப்படையில் போலீசார் வாகன சோதனை நடத்தினர்",
+       "சென்னை-திருச்சி தேசிய நெடுஞ்சாலை, பாடாலூரில் சோதனை",
+       "சந்தேகத்துக்குரிய லாரியை போலீசார் நிறுத்தினர்"
       ]
      },
      {
-      "title": "லாரிகளால் அதிக",
+      "title": "சோதனையில்",
       "lines": [
-       "லாரிகள் சம்பந்தப்பட்ட விபத்துகள் <b>14%</b> ஆக உயர்வு",
-       "கடந்த 3 ஆண்டுகளில் முதல் முறை இரட்டை இலக்கம்",
-       "4 விபத்துகளில் ஓட்டுநர், நடத்துநர் உயிரிழப்பு"
+       "லாரியில் <b>100-க்கும் மேற்பட்ட</b> மூட்டைகள் இருந்தன",
+       "மூட்டைகளை இறக்கி அவிழ்த்து சோதனை செய்தனர்",
+       "மூட்டைகளில் இருந்தது பச்சை மிளகாய்"
       ]
      },
      {
-      "title": "தடை இருந்தும்",
+      "title": "உண்மை",
       "lines": [
-       "காலை 7 முதல் இரவு 9 மணி வரை நகருக்குள் லாரி தடை",
-       "இந்தக் கட்டுப்பாடு பின்பற்றப்படவில்லை",
-       "பகல் நேரத்திலும் லாரிகள் நகருக்குள் வருகின்றன"
-      ]
-     },
-     {
-      "title": "பாதுகாப்புக்கு",
-      "lines": [
-       "போக்குவரத்து போலீசார் நகர எல்லைகளைக் கண்காணிக்க வேண்டும்",
-       "வேகத்தடை, ஒளிரும் விளக்கு, எச்சரிக்கை பலகைகள் அவசியம்",
-       "காலை 9-12, மாலை 6-9 மணியில் கவனமாக ஓட்டுங்கள்"
+       "ஆந்திராவில் இருந்து ஓட்டன்சத்திரம் காய்கறி மார்க்கெட்டுக்கு",
+       "பச்சை மிளகாய் கொண்டு செல்லப்பட்டது",
+       "கஞ்சா இல்லை; லாரி ஓட்டன்சத்திரத்துக்கு அனுப்பப்பட்டது"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சி நகருக்குள் லாரிகளால் விபத்துகள் அதிகரித்து வருகின்றன. 2026 அக்டோபர் வரை லாரிகள் சம்பந்தப்பட்ட அபாயகர விபத்துகள் 14 சதவீதமாக உயர்ந்துள்ளன. கடந்த மூன்று ஆண்டுகளில் முதல் முறையாக இந்த எண்ணிக்கை இரட்டை இலக்கத்தைத் தாண்டியுள்ளது. ஒட்டுமொத்த அபாயகர விபத்துகள் ஓரளவு குறைந்திருந்தாலும், நகரில் லாரி விபத்துகள் கூடியுள்ளன. 2024இல் 159, 2025இல் 175 அபாயகர விபத்துகள் பதிவாகின. 2026 அக்டோபர் வரை 137 விபத்துகள் பதிவாகியுள்ளன. லாரிகள் சம்பந்தப்பட்ட நான்கு அபாயகர விபத்துகளில் வாகன ஓட்டிகளும் நடத்துநர்களும் உயிரிழந்துள்ளனர். காலை 7 மணி முதல் இரவு 9 மணி வரை லாரிகள் நகருக்குள் நுழையத் தடை உள்ளது. ஆனால் இந்தக் கட்டுப்பாடு பின்பற்றப்படவில்லை என்று சாலைப் பயனீட்டாளர்கள் கூறுகின்றனர். போக்குவரத்து போலீசார் நகர எல்லைகளைக் கண்காணித்து, பகல் நேரத்தில் கனரக வாகனங்கள் நகருக்குள் வருவதைத் தடுக்க வேண்டும் என அவர்கள் கோருகின்றனர். வேகத்தடை, ஒளிரும் விளக்கு, எச்சரிக்கைப் பலகைகள் இருந்தால் விபத்துகளைக் குறைக்க முடியும். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚛 திருச்சி நகருக்குள் லாரி விபத்துகள் அதிகரிப்பு: 14% ஆக உயர்வு\n\n📰 முழு விவரம்:\nகட்டுப்பாடின்றி, விதிகளை மீறி பகல் நேரத்தில் நகருக்குள் வரும் கனரக வாகனங்களால் விபத்துகள் அதிகரித்துள்ளன. 2026 அக்டோபர் நிலவரப்படி ஒட்டுமொத்த அபாயகர விபத்துகள் ஓரளவு குறைந்திருந்தாலும், திருச்சி நகரில் லாரிகள் சம்பந்தப்பட்ட அபாயகர விபத்துகள் அதிகரித்துள்ளன.\n2024இல் 159, 2025இல் 175 அபாயகர விபத்துகள் பதிவாயின. 2026 அக்டோபர் வரை 137 விபத்துகள் பதிவாகியுள்ளன. கடந்த 2 ஆண்டுகளில் மாதத்துக்கு 14-14.5 ஆக இருந்த சராசரி விபத்துகள் தற்போது மாதத்துக்கு 13 ஆகக் குறைந்துள்ளது.\nபேருந்து, ஆட்டோ, இருசக்கர வாகனங்களின் பங்களிப்பு ஒரே மாதிரியாக இருந்தாலும், லாரி சம்பந்தப்பட்ட அபாயகர விபத்துகள் கடந்த 2 ஆண்டுகளில் 8-9 சதவீதத்திலிருந்து 2026இல் 14 சதவீதமாக உயர்ந்துள்ளன. கனரக வாகனங்கள் சம்பந்தப்பட்ட நான்கு அபாயகர விபத்துகளில் வாகன ஓட்டிகள், நடத்துநர்களும் உயிரிழந்துள்ளனர்.\nகட்டுமானத் தளங்கள், மொத்த விற்பனைக் கடைகளுக்குச் செல்லும் லாரிகள் 24 மணி நேரமும் நகர சாலைகளைப் பயன்படுத்துகின்றன. காலை 7 முதல் இரவு 9 மணி வரை லாரிகள் நகருக்குள் நுழையத் தடை இருந்தும் அது பின்பற்றப்படவில்லை.\nவயலூர் சாலை, திருச்சி-திண்டுக்கல் தேசிய நெடுஞ்சாலை, தென்னூர் நெடுஞ்சாலை, சாஸ்திரி சாலையில் பீக் ஹவர்ஸில் லாரிகள் அதிகம் செல்கின்றன. அண்மையில் கருமண்டபத்தில் இரண்டு லாரி விபத்துகளும், தில்லைநகர் பிரதான சாலையில் ஒரு விபத்தும் பதிவாகின. காலை 9-12, மாலை 6-9 மணி நேரங்களில் விபத்துகள் அதிகம்.\nகடந்த 2 ஆண்டுகளில் தேசிய, மாநில நெடுஞ்சாலைகளில் மொத்த அபாயகர விபத்துகள் 46 சதவீதமாகவும், நகரச் சாலைகளில் 41 சதவீதமாகவும் பதிவாகியுள்ளன.\nகவனக்குறைவு, கவனிக்கப்படாத சாலைகள், சாலை விதி மீறல் ஆகியவையே விபத்துகளுக்கு முக்கியக் காரணங்கள் என சாலைப் பயனீட்டாளர் நலக்குழு ஒருங்கிணைப்பாளர் அய்யாரப்பன் கூறினார். போக்குவரத்து போலீசார் நகர எல்லைகளைக் கண்காணிக்க வேண்டும் என அவர் வலியுறுத்துகிறார்.\nவேகத்தடை, ஒளிரும் விளக்கு, எச்சரிக்கைப் பலகை, இரும்புத் தடுப்புகள் இருந்தால் விபத்துகளைக் குறைக்க முடியும். சாலைகள் பராமரிப்பின்றி இருப்பதும், இரவில் போதிய வெளிச்சம் இல்லாததும் பல விபத்துகளுக்குக் காரணம்.\n\nTrichy heavy vehicle accidents rising in city | Trichy news\n📍 திருச்சி நகரம், திருச்சி மாவட்டம் | 11 டிசம்பர் 2026\n\nநண்பர்களுடன் Share செய்யுங்கள் 🙏\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Trichy",
-   "prompts": "A large heavy lorry dominates the center of a congested Trichy city street, moving slowly amidst traffic. The scene is set on a busy urban road, likely near Karumandapam or Thillainagar, with typical Trichy architecture including shopfronts and overhead wires. Several two-wheelers and autorickshaws are squeezed around the lorry, highlighting the lack of space. A few pedestrians stand on the narrow footpath, watching the traffic. The lorry is loaded with goods, possibly for a construction site or wholesale shop. Bright midday sun casts sharp shadows, emphasizing the dust and heat. Colors are vivid: the lorry’s body is a mix of faded red and yellow, contrasting with the blue and white of nearby buses and autos. The mood is tense and chaotic, reflecting the rising accidents. Professional DSLR, 35 mm lens, eye-level shot, capturing the lorry’s size and the tight traffic conditions. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of a damaged lorry bumper and a scattered cargo item on the asphalt, indicating a recent minor collision. The background shows a blurred view of a busy Trichy street with moving two-wheelers and a distant police jeep. The focus is on the dented metal and the debris, symbolizing the rising lorry-related accidents. The light is bright, highlighting the scratches and dust on the vehicle. Colors are muted in the damaged area but vibrant in the background traffic. The scene conveys the physical impact of uncontrolled heavy vehicles. Professional DSLR, macro lens, low angle, focusing on the details of the damage while keeping the context of the city street visible. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of a congested intersection in Trichy, possibly near the Trichy-Tindukal National Highway, with multiple lorries and buses navigating the tight space. The road is lined with shops and trees, typical of Trichy’s urban landscape. Traffic is dense, with two-wheelers weaving through the gaps. A few pedestrians are visible on the sidewalks. The sky is clear blue with a few clouds, and the sun is high, creating strong contrasts. The scene captures the scale of the problem: heavy vehicles dominating the city roads during peak hours. Colors are rich and natural, with the green of trees and the varied hues of vehicles. The mood is busy and slightly stressful, reflecting the daily reality for Trichy residents. Professional DSLR, 35 mm lens, slightly high angle, providing a comprehensive view of the traffic congestion. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/11/unregulated-entry-of-heavy-vehicles-into-the-city-rise-in-accidents",
-   "published": "2026-12-11T09:00:00+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script has numbers without their meaning (159); write what each number is: '15 வயது', '30 பாட்டில்கள்', 'அக்டோபர் 26ஆம் தேதி'",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
+   "reel_script": "பாடாலூர் அருகே கஞ்சா கடத்தப்படுவதாக வந்த ரகசியத் தகவலை அடுத்து லாரி நிறுத்தப்பட்டது. சென்னை-திருச்சி தேசிய நெடுஞ்சாலையில், பெரம்பலூர் வழியாகச் சென்ற லாரியை போலீசார் தடுத்து நிறுத்தினர். லாரியில் 100-க்கும் மேற்பட்ட மூட்டைகள் இருந்தன. சந்தேகத்தின் பேரில் போலீசார் அந்த மூட்டைகளை கீழே இறக்கி அவிழ்த்து சோதனை செய்தனர். இந்தச் சோதனையை போலீசார் கேமராவில் வீடியோவாகவும் பதிவு செய்தனர். மூட்டைகளில் இருந்தது பச்சை மிளகாய் என்று தெரியவந்தது. மிளகாய்க்கு இடையே கஞ்சா இருக்கலாம் என்று சந்தேகித்து, அதையும் கீழே கொட்டி சோதனை செய்தனர். ஆனால் கஞ்சா இல்லை. லாரி ஓட்டுநரிடம் விசாரித்ததில், ஆந்திராவில் இருந்து திண்டுக்கல் மாவட்டம் ஓட்டன்சத்திரம் காய்கறி மார்க்கெட்டுக்கு பச்சை மிளகாய் கொண்டு செல்லப்பட்டது தெரியவந்தது. பின்னர் மூட்டைகள் மீண்டும் லாரியில் ஏற்றப்பட்டு ஓட்டன்சத்திரத்துக்கு அனுப்பப்பட்டன. இந்தச் சம்பவத்தால் அப்பகுதியில் சிறிது நேரம் பரபரப்பு ஏற்பட்டது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 பாடாலூரில் கஞ்சா சந்தேகத்தில் லாரி சோதனை: இருந்தது பச்சை மிளகாய்\n\n📰 முழு விவரம்:\nசென்னை-திருச்சி தேசிய நெடுஞ்சாலையில் பெரம்பலூர் வழியாக லாரியில் கஞ்சா கடத்தப்படுவதாக பாடாலூர் போலீஸ் நிலையத்துக்கு ரகசியத் தகவல் கிடைத்தது. அதன்பேரில் போலீசார் பாடாலூரில் வாகனத் தணிக்கை நடத்தினர். சந்தேகத்துக்குரிய லாரியை நிறுத்தி, லாரியில் 100-க்கும் மேற்பட்ட மூட்டைகளை கீழே இறக்கி அவிழ்த்து சோதனை செய்தனர். இந்தச் சோதனையை போலீசார் கேமராவில் வீடியோவாகப் பதிவு செய்தனர். மூட்டைகளில் பச்சை மிளகாய் இருந்தது; மிளகாயைக் கீழே கொட்டியும் சோதனை செய்தனர், ஆனால் கஞ்சா எதுவும் இல்லை. லாரி ஓட்டுநரிடம் விசாரித்ததில், ஆந்திராவில் இருந்து திண்டுக்கல் மாவட்டம் ஓட்டன்சத்திரம் காய்கறி மார்க்கெட்டுக்கு பச்சை மிளகாய் கொண்டு சென்றது தெரியவந்தது. பின்னர் மூட்டைகள் லாரியில் ஏற்றப்பட்டு ஓட்டன்சத்திரத்துக்கு அனுப்பி வைக்கப்பட்டன. இந்தச் சம்பவத்தால் அப்பகுதியில் சிறிது நேரம் பரபரப்பு ஏற்பட்டது.\n\nPadalur ganja suspicion lorry check, only green chillies | Perambalur news\n📍 பாடாலூர், பெரம்பலூர் மாவட்டம் | 11 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Perambalur #Padalur #பெரம்பலூர் #TrichyNews",
+   "prompts": "A lorry is stopped on the Chennai-Trichy National Highway at Padalur, with Tamil Nadu police officers in khaki uniforms standing nearby. The scene captures the moment of the vehicle check, with the lorry parked on the shoulder of the road. The highway is a wide, paved road with clear lane markings, typical of a national highway in Tamil Nadu. Several police officers are seen inspecting the vehicle, their khaki uniforms contrasting with the grey asphalt. The lorry is a standard cargo vehicle, its cargo area covered with a tarpaulin. The atmosphere is tense but controlled, with the police maintaining a professional demeanor. The background shows the open highway stretching into the distance, with a few other vehicles visible in the far background. The lighting is bright, suggesting a clear day, with strong shadows cast by the lorry and the officers. The colors are vivid, with the green of the distant trees and the blue of the sky adding to the scene's clarity. The camera is positioned at eye level, capturing the full width of the lorry and the police activity, ensuring the main subject is large and central in the frame. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of the open sacks on the ground reveals piles of fresh green chillies, not the suspected ganja. The sacks are spread out on the asphalt near the Padalur Police Station, with the green chillies spilling out in vibrant heaps. The texture of the chillies is crisp and detailed, showing their freshness. In the background, slightly blurred, a police officer in khaki is seen holding a camera, documenting the findings. The ground is dusty, with some scattered leaves and small stones. The lighting is natural daylight, highlighting the bright green of the chillies against the darker tones of the sacks and the road. The mood is one of relief and mild disappointment for the police, as the serious suspicion has been cleared. The camera is focused tightly on the chillies, making them the dominant element in the frame, with the officer and the sacks providing context without distracting from the main subject. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of the Padalur Police Station area shows the lorry parked near the station gate, with several police officers in khaki uniforms gathered around it. The police station is a single-story building with a simple, functional design, typical of rural Tamil Nadu police stations. The gate is open, and a few onlookers are seen standing at a distance, observing the scene. The lorry is positioned in the foreground, with its cargo area open, revealing the sacks of green chillies. The officers are seen discussing the findings, some taking notes, while others are inspecting the remaining sacks. The background shows the police station building and a few trees, with the highway visible in the distance. The lighting is bright, with clear shadows indicating a sunny day. The colors are natural, with the khaki of the uniforms, the green of the chillies, and the grey of the road and building creating a balanced palette. The camera is positioned at a medium distance, capturing the entire scene with the lorry and the police activity as the central focus. Vivid, colourful, eye-catching Tamil Nadu news photograph from Trichy city and its local area, Tamil Nadu, India. Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board (English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dailythanthi.com/news/tamilnadu/secret-tip-about-ganja-being-smuggled-in-a-lorry-police-encounter-a-shock-during-the-search",
+   "published": "2026-12-11T06:10:13Z",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b) - fact-check: no problems found",
+   "note": "free-model draft anthropic/claude-haiku-5-5 + proofread groq/qwen/qwen3.8-27b, 12 attempt(s), 0 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261211/863e44b86daa4b99.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261211/ad09e69ad2ed9893.jpg",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261211/5c1c7e17228f32f9.jpg"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261211/268b31b9d6cbbaf1.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261211/23390ce743bab332.jpg",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261211/a08b25dadfa730d0.jpg"
    ]
   }
  ]
