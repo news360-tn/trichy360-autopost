@@ -63,6 +63,7 @@ SECTION_PAGE = {"நாமக்கல்": "namakkal", "சேலம்": "sale
 
 HEAD = re.compile(r"Power\s+shutdown\s*(\d{1,2})-(\d{1,2})-(\d{4})\s*[·•|\-–:]?\s*([^<\n]{0,60})", re.I)
 ITEM = re.compile(r"<li[^>]*>(.*?)</li>", re.S | re.I)
+READ = [0]      # MyEB pages read in the last coming() call
 
 
 def page_key():
@@ -128,8 +129,11 @@ def coming(page, today, get=None):
     """the coming cuts (today .. today+3) in our towns: [{"day", "time", "ta", "en"}] - [] when the site cannot be read"""
     slugs, towns = PAGES.get(page, ((), {}))
     out, seen = [], set()
+    READ[0] = 0
     for slug in slugs:
-        for c in parse(fetch(slug, get)):
+        h = fetch(slug, get)
+        READ[0] += bool(h)
+        for c in parse(h):
             if not (today <= c["day"] <= today + datetime.timedelta(days=3)):
                 continue
             for en, _label in c["places"]:
@@ -152,6 +156,8 @@ def run(st, now, covered, get=None, page=None):
         if not last or (now - datetime.datetime.fromisoformat(last)).total_seconds() / 60 >= EVERY_MIN:
             st["myeb_at"] = now.isoformat()
             cuts = coming(page, today, get)
+            st["myeb_last"] = (f"read {READ[0]} of {len(PAGES.get(page, ((), {}))[0])} pages, {len(cuts)} coming cuts in our towns" if READ[0]
+                               else "site not readable now (no signal)")
             if cuts:
                 old = {(c["day"], c["ta"]) for c in st.get("myeb_cuts", [])}
                 st["myeb_cuts"] = st.get("myeb_cuts", []) + [c for c in cuts if (c["day"], c["ta"]) not in old]

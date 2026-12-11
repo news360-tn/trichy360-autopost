@@ -125,9 +125,16 @@ def _pause(page, why):
     import blockwait      # owner 27 Nov: wait the time Facebook states for the block; owner 28 Nov: else 24 hours (PAUSE_HOURS)
     stated = blockwait.stated_hours(why)      # owner 1 Dec: Meta's own time when it gives one, else the short re-check (no 24 h wait)
     hours = stated if stated else BLOCK_PAUSE_H      # owner 9 Dec: 6 hours (was RECHECK_MIN / 60 = 15 minutes)
+    if not stated:      # owner 11 Dec (Erode / Karur / Tirupur / Trichy limited again right after each 6-hour pause): a limit that comes
+        try:            # back within 12 h of the last pause doubles the wait, up to 24 h - fewer refused tries, less risk for the page
+            prev = json.loads(_pause_file(page).read_text(encoding="utf-8"))
+            if dt.datetime.fromisoformat(prev["until"]) > _now() - dt.timedelta(hours=12):
+                hours = min(max(float(prev.get("hours") or BLOCK_PAUSE_H), BLOCK_PAUSE_H) * 2, 24)
+        except Exception:
+            pass
     STATE.mkdir(parents=True, exist_ok=True)
     until = (_now() + dt.timedelta(hours=hours)).isoformat(timespec="seconds")
-    _pause_file(page).write_text(json.dumps({"until": until, "why": str(why)[:300]}, indent=1), encoding="utf-8")
+    _pause_file(page).write_text(json.dumps({"until": until, "why": str(why)[:300], "hours": hours}, indent=1), encoding="utf-8")
     log(f"Facebook limited {page} - Facebook posting paused for {hours:g} h (until {until[:16]} UTC); Instagram goes on")
 
 

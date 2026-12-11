@@ -160,5 +160,16 @@ class MyEB(unittest.TestCase):
         self.assertIn(myeb_watch.page_key(), myeb_watch.PAGES)
 
 
+class MyEBReadLog(unittest.TestCase):
+    def test_what_was_read_is_noted(self):
+        now = datetime.datetime(2026, 12, 11, 9, 0, tzinfo=myeb_watch.IST)
+        st = {}
+        myeb_watch.run(st, now, lambda ta, day: False, get=lambda u: Resp(PAGE), page="salem")
+        self.assertTrue(st["myeb_last"].startswith("read 2 of 2 pages, 1 coming cuts"))
+        st = {}
+        myeb_watch.run(st, now, lambda ta, day: False, get=lambda u: Resp("", 403), page="salem")
+        self.assertEqual(st["myeb_last"], "site not readable now (no signal)")
+
+
 if __name__ == "__main__":
     unittest.main()

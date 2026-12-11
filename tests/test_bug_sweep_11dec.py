@@ -75,5 +75,34 @@ class PickDailyCap(unittest.TestCase):
             self.assertEqual(pick._waits(row), "")      # urgent news is not held by the cap
 
 
+WHY_368 = ("Facebook video_reels: 400 368/1390008 We limit how often you can post, comment or do other things in a given amount of time "
+           "in order to help protect the community from spam. You can try again later.")
+
+
+class FacebookBackoff(unittest.TestCase):
+    def test_repeated_limit_doubles_the_wait_up_to_24h(self):
+        import json as _json
+        import tempfile
+        import facebook
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(facebook, "STATE", Path(d)):
+            f = Path(d) / "_paused-x.json"
+
+            def left():
+                until = facebook.dt.datetime.fromisoformat(_json.loads(f.read_text())["until"])
+                return round((until - facebook._now()).total_seconds() / 3600)
+            facebook._pause("x", WHY_368)
+            self.assertEqual(left(), 6)
+            facebook._pause("x", WHY_368)      # refused again right after the pause
+            self.assertEqual(left(), 12)
+            facebook._pause("x", WHY_368)
+            self.assertEqual(left(), 24)
+            facebook._pause("x", WHY_368)
+            self.assertEqual(left(), 24)      # never more than a day
+            old = (facebook._now() - facebook.dt.timedelta(hours=20)).isoformat()
+            f.write_text(_json.dumps({"until": old, "hours": 24}))      # a quiet day after the last pause: back to 6 h
+            facebook._pause("x", WHY_368)
+            self.assertEqual(left(), 6)
+
+
 if __name__ == "__main__":
     unittest.main()

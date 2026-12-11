@@ -319,7 +319,10 @@ def cmd_find():
         known = [(p.get("title", ""), p.get("cut_day", "")) for p in posted] + \
                 [(f"{v.get('title', '')} {' '.join(v.get('areas') or [])}", v.get("cut_day", "")) for v in st.get("done", {}).values()]
         pn = getattr(allnews, "_place_norm", lambda x: x)
+        was = st.get("myeb_at")
         extra = myeb_watch.run(st, now, lambda ta, day: any(pn(ta) in pn(t) and c == day for t, c in known))
+        if st.get("myeb_at") != was:
+            log("MyEB signal:", st.get("myeb_last", ""))
         if extra:
             log("MyEB lists a coming cut with no paper notice yet - extra searches:", ", ".join(extra))
     except Exception as e:
