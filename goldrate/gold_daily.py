@@ -31,6 +31,10 @@ GIVE_UP_AT = os.environ.get("GIVE_UP_AT", "13:00")
 MODE = os.environ.get("GOLD_MODE", "am").strip().lower() or "am"
 PM_START = os.environ.get("PM_START", "15:40")
 PM_UNTIL = os.environ.get("PM_UNTIL", "16:45")
+# owner 11 Dec (GitHub safety): GitHub starts the scheduled gold runs hours late or early (1-5 AM IST); such a run used to sleep on a
+# GitHub machine until 09:40 / 15:40 and was cancelled after 4 hours without posting (~1,000 machine minutes a day per page). A run
+# that is more than EARLY_MAX_MIN minutes early now ends at once - the watchdog starts the real run at 09:40 / 15:40.
+EARLY_MAX_MIN = int(os.environ.get("GOLD_EARLY_MAX_MIN", "30") or 30)
 FORCE_DATE = os.environ.get("GOLD_DATE", "")      # testing only (dry runs): YYYY-MM-DD the pages still show
 HISTORY = HERE / "state" / "history.json"
 STATE_DIR = HERE / "state"
@@ -542,6 +546,9 @@ def pm_main(pages, day):
     if not FORCE_DATE and datetime.now(IST) < start:
         wait = (start - datetime.now(IST)).total_seconds()
         log(f"waiting {int(wait)} s until {PM_START} (MJDTA fixes the afternoon rate at 3:30 PM)")
+        if wait > EARLY_MAX_MIN * 60:
+            log(f"too early ({int(wait // 60)} min before the rate time) - ending; the watchdog starts the real run on time")
+            return 0
         time.sleep(max(0, wait))
     while True:
         got = sources.collect(day, log)
@@ -642,6 +649,9 @@ def main():
     if not FORCE_DATE and datetime.now(IST) < start:
         wait = (start - datetime.now(IST)).total_seconds()
         log(f"waiting {int(wait)} s until {START_AT} (the rate is fixed at 9:30 AM)")
+        if wait > EARLY_MAX_MIN * 60:
+            log(f"too early ({int(wait // 60)} min before the rate time) - ending; the watchdog starts the real run on time")
+            return 0
         time.sleep(max(0, wait))
     while True:
         log("reading today's rate")
