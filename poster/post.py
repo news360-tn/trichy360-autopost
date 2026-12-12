@@ -1470,11 +1470,21 @@ def reel_spec(row, spec, images):
 
 def render_reel(row, spec, images, work, voice_file=None):
     rs = reel_spec(row, spec, images)
-    rs["ai_pics"] = ai_pictures(row, images)      # owner 11 Dec: the small "AI Illustration" label (reel/reel4.py) on AI pictures only
+    rs["ai_pics"] = ai_pictures(row, images)
+    if CONFIG.get("reel_source_label") is False:      # owner 13 Dec: no paper's name on the video (the caption keeps the 📰 Source line)
+        rs["source"] = rs["source_full"] = ""      # owner 11 Dec: the small "AI Illustration" label (reel/reel4.py) on AI pictures only
     (work / "reel.json").write_text(json.dumps(rs, ensure_ascii=False))
     env = dict(os.environ)
     if voice_file:
         env["VOICE_FILE"] = str(voice_file)
+    try:      # owner 13 Dec: the news music's mood (from the news) and its track (by the news id)
+        sys.path.insert(0, str(REEL))
+        import newsmusic
+        env.setdefault("REEL_MUSIC_MOOD", newsmusic.mood_for(" ".join(str(x or "") for x in (
+            row.get("category"), spec.get("cat"), row.get("headline_ta"), spec.get("hl1"), spec.get("hl2"), row.get("reel_script")))))
+        env.setdefault("REEL_MUSIC_ID", str(row.get("story_id") or ""))
+    except Exception as e:
+        log("music mood not set:", str(e)[:120])
     if PROMO_NOW:      # owner 20 Nov: the approved sponsor ad (reel/promo360.py: bottom, during the news only)
         try:
             import promo

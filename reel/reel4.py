@@ -895,6 +895,27 @@ def repeats(punch, first):
     return bool(a) and len(a & b) / len(a) >= 0.6
 
 
+def end_card_s():
+    """owner 13 Dec: how long the end card shows (poster/config.json "end_card_s", 1.2-2.0 s, default 1.8) - its animation (fade 0.3 s, ring 1 s)
+    fits inside"""
+    try:
+        v = float(json.loads((Path(__file__).resolve().parent.parent / "poster" / "config.json").read_text()).get("end_card_s") or 1.8)
+    except Exception:
+        v = 1.8
+    return min(2.0, max(1.2, v))
+
+
+def ab_voice(vs, story):
+    """owner 13 Dec: reel_voice.ab - a list of voices (a name, or {"voice", "rate", "pitch"}) taken in turn by the news number, so two voices
+    can be compared on real views (even numbers the first, odd the second ...). Empty / missing = reel_voice as it is."""
+    ab = (vs or {}).get("ab") or []
+    if not ab:
+        return vs
+    m = re.search(r"(\d+)$", str(story or ""))
+    pick = ab[(int(m.group(1)) if m else 0) % len(ab)]
+    return dict(vs, **(pick if isinstance(pick, dict) else {"voice": pick}))
+
+
 def voice_setting():
     """poster/config.json "reel_voice": the news voice (owner 26 Oct: Valluvar, news style). Falls back to the AI4Bharat model."""
     try:
@@ -1005,11 +1026,11 @@ def news_mood(spec):
     return "soft"
 
 
-AI_TAG_CSS = ("#ailbl{position:absolute;right:38px;top:284px;z-index:31;display:flex;align-items:center;gap:7px;padding:7px 15px 5px 11px;"
-              "border-radius:999px;background:rgba(7,20,51,.58);border:1.5px solid rgba(255,255,255,.5);color:#fff;"
-              "font:700 21px/1 'CT','NST',sans-serif;letter-spacing:.4px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.35);pointer-events:none}"
+AI_TAG_CSS = ("#ailbl{position:absolute;right:38px;top:284px;z-index:31;display:flex;align-items:center;gap:4px;padding:3px 8px 2px 6px;opacity:.75;"
+              "border-radius:999px;background:rgba(0,0,0,.26);border:0;color:rgba(255,255,255,.78);"
+              "font:600 11px/1 'CT','NST',sans-serif;letter-spacing:.3px;white-space:nowrap;pointer-events:none}      /* owner 13 Dec: very small, low-contrast */"
               "#ailbl svg{flex:none;margin-top:-2px}#pin{max-width:790px}#pin span{max-width:710px}")
-AI_TAG_HTML = ('<div id="ailbl"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="#FFD233" d="M12 1.5l2.2 6.3 6.3 2.2-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-2.2z"/>'
+AI_TAG_HTML = ('<div id="ailbl"><svg viewBox="0 0 24 24" width="11" height="11"><path fill="#FFD233" d="M12 1.5l2.2 6.3 6.3 2.2-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-2.2z"/>'
                '<path fill="#FFD233" d="M19 15l.9 2.6 2.6.9-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9z"/></svg><span>AI Illustration</span></div>')
 
 
@@ -1297,6 +1318,7 @@ def main(spec_path, out_mp4, page_key="trichy"):
         print("voice of an earlier render reused (design comparison: same story, same voice)")
     else:
         vs, _ = pick_voice(spec)      # always Valluvar (free)
+        vs = ab_voice(vs, spec.get("story"))      # owner 13 Dec: the A/B voice test when reel_voice.ab is set
         used = ""
         if os.environ.get("PREVIEW_TTS") == "edge" or vs.get("engine") == "edge":
             try:
@@ -1316,14 +1338,9 @@ def main(spec_path, out_mp4, page_key="trichy"):
         d = V3.wav_dur(work / f"line{i}.wav")
         starts.append(round(t, 3)); ends.append(round(t + d, 3))
         t += d + (V3.PAUSE if i == len(texts) - 2 else (0.55 if i == 0 else gap))      # a beat after the one-line story, then the full news
-    V3.CHIME_T = round(ends[-2] + 0.12, 3)
-    try:      # owner 27 Nov: the share line is spoken over the full-details card; the still logo card shows only the last end_card_s seconds (was 6 s)
-        ec = float(views_test_cfg().get("end_card_s") or 0)
-    except (TypeError, ValueError):
-        ec = 0
-    # owner 27 Nov evening: the end card is really end_card_s long also with the English share line (posted reels showed it ~4 s)
-    end_t = round(max(V3.CHIME_T, ends[-1] + 0.6 - ec), 3) if ec >= 1.8 else V3.CHIME_T      # the chime stays at the end of the news
-    total = round(max(ends[-1] + 0.6, end_t + 1.8), 3)
+    total = round(ends[-1] + 0.35, 3)      # owner 13 Dec: the reel ends 0.35 s after the follow line
+    end_t = round(max(ends[-2] + 0.12, total - end_card_s()), 3)      # the end card at most end_card_s (1.8 s); the follow line may start before it
+    V3.CHIME_T = end_t
     R.make_voice_track(work, texts, starts, total)
     for i, s in enumerate(sents):
         s["a"], s["b"] = starts[i], ends[i]
