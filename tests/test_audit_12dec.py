@@ -56,3 +56,35 @@ class PickQueue12Dec(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TomorrowIsLate12Dec(unittest.TestCase):
+    """owner 12 Dec (Kovai Minnal comparison): our Coimbatore power-cut reel at 00:41 on 11 Dec said நாளை for an 11 Dec cut"""
+
+    def setUp(self):
+        import freshness
+        self.f = freshness
+        self.now = dt.datetime(2026, 12, 11, 0, 41, tzinfo=freshness.IST)
+
+    def test_tomorrow_that_is_today(self):
+        why = self.f.tomorrow_is_late(["இருகூர், சூலூரில் நாளை (டிசம்பர் 11) மின்தடை"], "2026-12-10", self.now)
+        self.assertIn("today", why)
+
+    def test_real_tomorrow_is_fine(self):
+        self.assertEqual(self.f.tomorrow_is_late(["சூலூரில் நாளை (டிசம்பர் 12) மின்தடை"], "2026-12-10", self.now), "")
+
+    def test_no_date_from_yesterdays_paper(self):
+        self.assertIn("paper of", self.f.tomorrow_is_late(["சூலூரில் நாளை மின்தடை"], "2026-12-10", self.now))
+        self.assertEqual(self.f.tomorrow_is_late(["சூலூரில் இன்று மின்தடை"], "2026-12-10", self.now), "")
+
+    def test_writer_sends_it_back(self):
+        import run
+        d = {"tamil_headline": "சூலூரில் நாளை (டிசம்பர் 11) மின்தடை", "reel_script": "", "slides_spec": {}}
+        with mock.patch.object(self.f, "tomorrow_is_late", lambda shown, pub: self.f.tomorrow_is_late.__wrapped__(shown, pub, self.now)
+                               if hasattr(self.f.tomorrow_is_late, "__wrapped__") else "says நாளை but its day (11 Dec) is today"):
+            self.assertTrue(run.day_problems(d, {"published": "2026-12-10"})[0].startswith("day word wrong"))
+        src = (ROOT / "research_free" / "run.py").read_text(encoding="utf-8")
+        self.assertEqual(src.count("+ day_problems(d, art)"), 2)      # the free-model loop and the Claude loop
+
+    def test_own_words_rule(self):
+        self.assertIn("OWN WORDS", (ROOT / "research_free" / "rules.md").read_text(encoding="utf-8"))

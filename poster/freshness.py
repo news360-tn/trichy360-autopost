@@ -626,3 +626,25 @@ def same_cut_areas(a_head, a_script, a_published, b_head, b_script, b_published)
         return bool(shared) and len(shared) >= min(2, len(pa), len(pb)) and len(shared) * 2 >= max(len(pa), len(pb))
     except Exception:
         return False
+
+
+def tomorrow_is_late(texts, published, now=None):
+    """'' or why a story must not go out as written: it says நாளை (tomorrow) but that day has come (owner 12 Dec (Kovai Minnal comparison); our Coimbatore power-cut
+    reel at 00:41 on 11 Dec said நாளை for an 11 Dec cut). texts = what is SPOKEN and SHOWN (headline, script, slide texts) - never the
+    caption footer, which always carries today's date."""
+    t = " ".join(x for x in texts if x)
+    if not TOMORROW.search(t):
+        return ""
+    now = now or datetime.datetime.now(IST)
+    today = now.date()
+    nums = globals().get("_num_dates")
+    ds = {d for d in dates_in(t, today.year) + (nums(t) if nums else []) if abs((d - today).days) < 300}      # also 19-11-2026
+    if ds:
+        if today + datetime.timedelta(days=1) in ds or any(d > today for d in ds):
+            return ""
+        day = max(ds)
+        return f"says நாளை but its day ({day:%d %b}) is {'today' if day == today else 'over'}"
+    pub = pub_date(published)
+    if pub and pub < today:
+        return f"says நாளை, written from the paper of {pub:%d %b} - that tomorrow is today or over"
+    return ""
