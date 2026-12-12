@@ -22,14 +22,14 @@ class PowercutTimer(unittest.TestCase):
 
     def test_not_started_when_recent_or_running(self):
         now = at(10, 0)
-        self.assertFalse(W.powercut_due(now, [("completed", now - d.timedelta(minutes=30))]))
+        self.assertFalse(W.powercut_due(now, [("completed", now - d.timedelta(minutes=20))]))      # owner 12 Dec: every 30 min
         self.assertFalse(W.powercut_due(now, [("in_progress", now - d.timedelta(hours=3))]))
         self.assertFalse(W.powercut_due(now, None))      # GitHub did not answer: never start blind
 
     def test_only_in_the_day_window(self):
         old = [("completed", at(1, 0) - d.timedelta(hours=5))]
-        self.assertFalse(W.powercut_due(at(5, 30), old))
-        self.assertTrue(W.powercut_due(at(5, 50), old))
+        self.assertFalse(W.powercut_due(at(5, 10), old))      # owner 12 Dec: from 05:15 (was 05:45)
+        self.assertTrue(W.powercut_due(at(5, 20), old))
         self.assertTrue(W.powercut_due(at(22, 10), old))
         self.assertFalse(W.powercut_due(at(22, 20), old))
         self.assertNotIn("powercut.yml", W.decide(at(23, 0), None, None, [], [], "", None, pc_runs=old))

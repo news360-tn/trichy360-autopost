@@ -451,7 +451,7 @@ class District(unittest.TestCase):
 class Wiring(unittest.TestCase):
     def test_only_the_trichy_page_and_no_cap_changed(self):
         wf = (ROOT / ".github" / "workflows" / "pick.yml").read_text(encoding="utf-8")
-        self.assertIn('DAILY_CAP: "30"', wf)      # the supply fixes never touch the day's maximum
+        self.assertIn('DAILY_CAP: "25"', wf)      # owner 12 Dec: 25 (the supply fixes never touch it)
         src = (ROOT / "research_free" / "pick.py").read_text(encoding="utf-8")
         self.assertIn("if pid(it[\"url\"]) in pool:", src)      # the pool is still the first check of every link
         self.assertNotIn("except Exception:\n                continue\n        u = u.split", src)      # the silent decode drop is gone

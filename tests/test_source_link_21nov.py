@@ -89,7 +89,7 @@ class DailyMaximumAndRounds(unittest.TestCase):
         import watchdog
         wf = ROOT / ".github" / "workflows" / ("pick.yml" if (ROOT / ".github" / "workflows" / "pick.yml").exists() else "research_free.yml")
         self.assertEqual(ist_hours(wf.read_text(encoding="utf-8")), [h + m / 60 for h, m in watchdog.ROUNDS])
-        self.assertEqual(watchdog.ROUNDS, tuple((h, 0) for h in range(0, 24, 2)))      # owner 27 Nov: every 2 hours
+        self.assertEqual(watchdog.ROUNDS, ((0, 15), (4, 15), (8, 15), (12, 15), (16, 15), (20, 15)))      # owner 12 Dec      # owner 27 Nov: every 2 hours
 
     def test_pick_counts_follow_the_rounds(self):
         wf = ROOT / ".github" / "workflows" / "pick.yml"
@@ -97,9 +97,9 @@ class DailyMaximumAndRounds(unittest.TestCase):
             self.skipTest("this repository collects with research_free.yml")
         top = re.search(r'PICK_ROUND_TOP: "([^"]+)"', wf.read_text(encoding="utf-8")).group(1)
         slots = [tuple(map(int, x.split("="))) for x in top.split(",")]
-        self.assertEqual([h for h, _ in slots], list(range(0, 24, 2)))      # owner 27 Nov: every 2 hours
-        self.assertEqual(sum(n for _, n in slots), 30)      # owner 27 Nov: 30 news a day
-        self.assertIn('DAILY_CAP: "30"', wf.read_text(encoding="utf-8"))
+        self.assertEqual([h for h, _ in slots], [0, 4, 8, 12, 16, 20])      # owner 12 Dec: 6 rounds
+        self.assertEqual(sum(n for _, n in slots), 19)      # owner 12 Dec: 19 a day
+        self.assertIn('DAILY_CAP: "25"', wf.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

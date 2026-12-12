@@ -14,6 +14,7 @@ import post  # noqa: E402
 
 IST = timezone(timedelta(hours=5, minutes=30))
 CFG = json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))
+CFG["prime_time"] = json.loads((ROOT / "tests" / "data" / "prime_time_10dec.json").read_text(encoding="utf-8"))      # owner 12 Dec: pacing is off live; its mechanics stay tested on the 10 Dec settings
 SRC = (ROOT / "poster" / "post.py").read_text(encoding="utf-8")
 # the pacing mechanics are tested on a fixed day (06:00-22:00, best 08:00-10:00 and 18:00-20:00); the live hours of this page
 # (owner 10 Dec: per-page best blocks, 12:00-14:00 urgent only) are checked in test_settings and the prime_wait tests

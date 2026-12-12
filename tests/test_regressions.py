@@ -113,7 +113,7 @@ class TrichyPriority(unittest.TestCase):
         self.assertNotIn('age("collect") > 160 else', (wf / "post.yml").read_text())      # the watchdog never starts a round
         for f in ("research_free.yml", "write_stories.yml"):
             self.assertIn('DAILY_CAP: "1000"', (wf / f).read_text(), f)      # owner 31 Oct 4:48 PM: no daily limit of our own
-        self.assertIn('DAILY_CAP: "30"', (wf / "post.yml").read_text())      # owner 27 Nov: at most 30 news a day (urgent news after that)
+        self.assertIn('DAILY_CAP: "20"', (wf / "post.yml").read_text())      # owner 12 Dec      # owner 27 Nov: at most 30 news a day (urgent news after that)
         for wf in ("research_free.yml", "write_stories.yml"):
             self.assertIn('FRESH_DAYS: "1"', (ROOT / ".github" / "workflows" / wf).read_text())
 
@@ -484,15 +484,15 @@ class PrimeTime(unittest.TestCase):
         return {"story_id": "RN-T", "headline_ta": title, "headline_en": "", "category": "", "researched": self.at(h, m).strftime("%d %b %Y, %H:%M")}
 
     def wait(self, row, now, waited=1.0, urgent_topics=()):
-        pt = json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))["prime_time"]
+        pt = json.loads((ROOT / "tests" / "data" / "prime_time_10dec.json").read_text(encoding="utf-8"))      # owner 12 Dec: the 10 Dec window rules, frozen
         sys.path.insert(0, str(ROOT / "research_free"))
         import learned
         with mock.patch.object(post, "age_hours", return_value=waited), mock.patch.dict(post.CONFIG, {"prime_time": pt}), \
                 mock.patch.object(learned, "load", return_value={"urgent_topics": list(urgent_topics)}):
             return post.prime_wait(row, now)
 
-    def test_windows_switched_on(self):      # owner 27 Nov: 06:00-22:00 every news at once; at night only urgent news
-        pt = json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))["prime_time"]
+    def test_windows_switched_on(self):      # owner 27 Nov: 06:00-22:00 every news at once; at night only urgent news (frozen 10 Dec copy)
+        pt = json.loads((ROOT / "tests" / "data" / "prime_time_10dec.json").read_text(encoding="utf-8"))
         self.assertTrue(pt["enabled"])
         self.assertEqual(pt["windows"], [["06:00", "12:00"], ["14:00", "22:00"]])      # owner 10 Dec: 12:00-14:00 urgent news only (per-page time study)
         self.assertEqual(pt["quiet_ist"], [])
@@ -942,7 +942,7 @@ class SpacedPostingMatrix(unittest.TestCase):
             "bridge_get": lambda a, **k: {"rows": rows if a == "queue" else []}, "pick_all": lambda rs: list(rows),
             "pages_of": lambda r: ["pg"], "page_done": lambda r, p: False, "limit_reached": lambda p: False,
             "prime_wait": lambda r, now=None: "", "is_urgent": lambda r: r["story_id"] == "RN-3",
-            "is_priority_news": lambda r: r["story_id"] == "RN-3", "news_today": lambda p, now=None: 10,      # owner 27 Nov: news-only day count
+            "is_priority_news": lambda r: r["story_id"] == "RN-3", "must_go": lambda r: r["story_id"] == "RN-3", "news_today": lambda p, now=None: 10,      # owner 27 Nov: news-only day count
             "minutes_since_last_post": lambda p: since, "ready": lambda r: False, "set_started": lambda r: True,
             "age_hours": lambda r: 1.0, "auto_images": lambda: None, "PREBUILD": "", "TOTAL": {"pg": 50}, "USED": {"pg": 10},
         }.items()]
@@ -2323,13 +2323,14 @@ class RoundsTopThree(unittest.TestCase):
     WF = ROOT / ".github" / "workflows"
 
     def test_rounds_at_the_owners_times(self):      # owner 2 Nov: 20 news a day, picked automatically - rounds every 4 hours from 01:00 IST
-        wf = (self.WF / "pick.yml").read_text(encoding="utf-8")
+        wf = (self.WF / "pick.yml").read_text(encoding="utf-8")      # owner 12 Dec: 6 rounds, 45 min before Kovai Minnal's
         times = sorted(((int(h) * 60 + int(m) + 330) % 1440) / 60 for m, hs in re.findall(r'cron: "(\d+) ([\d,]+) \* \* \*"', wf)
                        for h in hs.split(","))
-        self.assertEqual(list(range(0, 24, 2)), times)      # owner 27 Nov: collection every 2 hours, day and night
-        self.assertIn('PICK_ROUND_TOP: "0=1,2=1,4=3,6=3,8=3,10=3,12=3,14=3,16=3,18=3,20=2,22=2"', wf)      # owner 27 Nov: 12 rounds = 30 a day
-        self.assertIn('PICK_ALL: "0"', wf)      # owner 27 Nov: only the best news of each round are written
-        self.assertIn('PICK_EMAIL: "0"', wf)      # "do not ask me to confirm"
+        self.assertEqual([0.25, 4.25, 8.25, 12.25, 16.25, 20.25], times)
+        self.assertIn('PICK_ROUND_TOP: "0=3,4=5,8=3,12=3,16=3,20=2"', wf)      # 19 news a day
+        self.assertIn('PICK_EXTRA_MAX: "0"', wf)
+        self.assertIn('PICK_ALL: "0"', wf)
+        self.assertIn('PICK_EMAIL: "0"', wf)
 
     def test_each_round_writes_top_3_of_the_whole_district(self):
         wf = (self.WF / "research_free.yml").read_text(encoding="utf-8")

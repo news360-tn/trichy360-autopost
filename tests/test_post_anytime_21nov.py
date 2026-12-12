@@ -26,12 +26,16 @@ class PostingHours(unittest.TestCase):
     def setUp(self):
         self.p = mock.patch.object(learned, "load", return_value={"urgent_topics": []})
         self.p.start()
+        self.c = mock.patch.dict(post.CONFIG, {"prime_time": json.loads((ROOT / "tests" / "data" / "prime_time_10dec.json").read_text(encoding="utf-8"))})      # owner 12 Dec: frozen 10 Dec rules
+        self.c.start()
 
     def tearDown(self):
         self.p.stop()
+        self.c.stop()
 
     def test_settings(self):
         cfg = json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))
+        cfg["prime_time"] = json.loads((ROOT / "tests" / "data" / "prime_time_10dec.json").read_text(encoding="utf-8"))      # owner 12 Dec: frozen 10 Dec copy
         self.assertEqual(cfg["prime_time"]["windows"], [["06:00", "12:00"], ["14:00", "22:00"]])      # owner 10 Dec: 12:00-14:00 is the weakest block - urgent news only
         self.assertEqual(cfg["prime_time"]["quiet_ist"], [])
         self.assertEqual(cfg["prime_time"]["immediate"], "priority")

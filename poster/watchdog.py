@@ -85,7 +85,7 @@ def start(wf, *inputs):
     print(("started " if r.returncode == 0 else "could not start ") + wf, (r.stderr or "").strip()[:200])
 
 
-ROUNDS = tuple((h, 0) for h in range(0, 24, 2))      # owner 27 Nov: the collection rounds (IST), every 2 hours day and night (pick.yml / research_free.yml)
+ROUNDS = ((0, 15), (4, 15), (8, 15), (12, 15), (16, 15), (20, 15))      # owner 12 Dec: 6 rounds (IST), 45 min before Kovai Minnal's
 
 
 def round_overdue(now, round_runs):
@@ -93,7 +93,7 @@ def round_overdue(now, round_runs):
     Never at night: after 22:00 nothing is restarted until the 04:00 round (nothing is posted 00:00-05:00 anyway)."""
     ist = now.astimezone(IST)
     due = [ist.replace(hour=h, minute=m, second=0, microsecond=0) for h, m in ROUNDS]
-    due = [x for x in due if x + d.timedelta(minutes=25) <= ist]
+    due = [x for x in due if x + d.timedelta(minutes=15) <= ist]      # owner 12 Dec: restarted 15 min late (was 25) - news ready by 05:45
     if not due or ist - due[-1] > d.timedelta(hours=2):
         return False
     return not busy(round_runs, now, int((ist - due[-1]).total_seconds() // 60) + 10)
@@ -168,7 +168,7 @@ def clean_due(now, clean_runs, minutes=390):
     return clean_runs is not None and not busy(clean_runs, now, minutes)
 
 
-PC_FROM, PC_TO, PC_EVERY = 5 * 60 + 45, 22 * 60 + 15, 50      # owner 11 Dec: power-cut notice check window (IST) and gap (minutes)
+PC_FROM, PC_TO, PC_EVERY = 5 * 60 + 15, 22 * 60 + 15, 30      # owner 12 Dec: power-cut check every 30 min 05:15-22:15 IST (was 50 from 05:45)
 
 
 def powercut_due(now, pc_runs):

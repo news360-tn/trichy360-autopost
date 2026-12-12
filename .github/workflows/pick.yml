@@ -7,7 +7,7 @@ name: pick
 # Each reel is posted as soon as it is ready. Posted news never comes back; listed but not posted news returns in the next list (< 24 h).
 on:
   schedule:
-    - cron: "30 0,2,4,6,8,10,12,14,16,18,20,22 * * *"      # owner 27 Nov: a round every 2 hours, day and night (IST 06:00, 08:00 ... 04:00)
+    - cron: "45 2,6,10,14,18,22 * * *"      # owner 12 Dec: 6 rounds 00:15 / 04:15 / 08:15 / 12:15 / 16:15 / 20:15 IST - 45 min before Kovai Minnal's
   workflow_dispatch:
     inputs:
       dry:
@@ -33,7 +33,8 @@ jobs:
       BRIDGE_URL: ${{ secrets.BRIDGE_URL }}
       BRIDGE_KEY: ${{ secrets.BRIDGE_KEY }}
       CITY_ONLY: "0"
-      PICK_ROUND_TOP: "0=1,2=1,4=3,6=3,8=3,10=3,12=3,14=3,16=3,18=3,20=2,22=2"      # owner 27 Nov: 12 rounds = 30 news a day, best by views first (power cuts always on top)
+      PICK_ROUND_TOP: "0=3,4=5,8=3,12=3,16=3,20=2"      # owner 12 Dec (like Kovai Minnal): 3+5+3+3+3+2 = 19 news a day, the 04:15 round\'s 5 post at 05:45
+      PICK_EXTRA_MAX: "0"      # owner 12 Dec: no extra news beyond the round\'s count
       PICK_ALL: "0"      # owner 27 Nov: only the round's best news are written (was every news of the day until the cap) - free AI quota goes to the 30 that post
       PICK_EMAIL: "0"      # owner 2 Nov: "do not ask me to confirm" - no list e-mail, the top news are written at once
       PICK_WAIT_MIN: "60"
@@ -115,7 +116,7 @@ jobs:
           WRITE_WORKERS: "3"
           BUDGET_MIN: "80"
           FRESH_DAYS: "1"
-          DAILY_CAP: "30"          # owner 22 Nov: 30 of TODAY's published news a day; yesterday's pending news and urgent news go on top
+          DAILY_CAP: "25"          # owner 12 Dec: 25 of TODAY\'s news a day (was 30)
         run: |
           save_state() {      # 5 Nov (RN-188): post runs read pick_state.json from main - save the picked ids BEFORE posting, or a picked
                               # news published yesterday is skipped as 'stale' until this job ends 2.5 hours later

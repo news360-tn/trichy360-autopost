@@ -31,16 +31,14 @@ class Watchdog(unittest.TestCase):
         self.assertEqual(W.decide(ist(9, 45), True, False, OLD, [("completed", ist(9, 20))], "", None), [])      # tried 25 min ago
         self.assertEqual(W.decide(ist(9, 45), True, False, OLD, None, "", None), [])      # GitHub did not answer: never blind
 
-    def test_overdue_round_only(self):      # owner 21 Nov: rounds 04:00 / 08:00 / 12:00 / 16:00 / 20:00, never restarted at night
+    def test_overdue_round_only(self):      # owner 12 Dec: rounds 00:15 / 04:15 / 08:15 / 12:15 / 16:15 / 20:15, restarted 15 min late
         run = lambda h, m: [("completed", ist(h, m))]
-        self.assertEqual(W.decide(ist(12, 10), True, True, OLD, OLD, "pick.yml", run(8, 5), True), [])      # 12:00 not 25 min late yet
-        self.assertEqual(W.decide(ist(12, 40), True, True, OLD, OLD, "pick.yml", run(8, 5), True), ["pick.yml"])      # 12:00 missed
-        self.assertEqual(W.decide(ist(12, 40), True, True, OLD, OLD, "pick.yml", run(12, 5), True), [])      # 12:00 ran
-        self.assertEqual(W.decide(ist(20, 30), True, True, OLD, OLD, "pick.yml", run(16, 5), True), ["pick.yml"])      # 20:00 missed
-        self.assertEqual(W.decide(ist(22, 10), True, True, OLD, OLD, "pick.yml", run(16, 5), True), [])      # never at night
-        self.assertEqual(W.decide(ist(4, 40), True, True, OLD, OLD, "pick.yml", [("completed", ist(20, 5) - d.timedelta(days=1))], True),
-                         ["pick.yml"])      # the 04:00 round missed
-
+        self.assertEqual(W.decide(ist(12, 25), True, True, OLD, OLD, "pick.yml", run(8, 20), True), [])      # 12:15 not 15 min late yet
+        self.assertEqual(W.decide(ist(12, 35), True, True, OLD, OLD, "pick.yml", run(8, 20), True), ["pick.yml"])      # 12:15 missed
+        self.assertEqual(W.decide(ist(12, 35), True, True, OLD, OLD, "pick.yml", run(12, 20), True), [])      # 12:15 ran
+        self.assertEqual(W.decide(ist(20, 40), True, True, OLD, OLD, "pick.yml", run(16, 20), True), ["pick.yml"])      # 20:15 missed
+        self.assertEqual(W.decide(ist(4, 35), True, True, OLD, OLD, "pick.yml", [("completed", ist(20, 20) - d.timedelta(days=1))], True),
+                         ["pick.yml"])      # the 04:15 round: its news is ready for 05:45
 
 class Times(unittest.TestCase):
     def test_rasipalan_starts_6_40(self):

@@ -749,6 +749,45 @@ def news_today(page, now=None):
     return sum(1 for f in POSTED_DIR.glob(f"*-{page}-*.json") if f.name[:15] >= start and not re.search(r"rasipalan|gold", f.name, re.I))
 
 
+DAY_MAX = int(os.environ.get("DAILY_MAX", "25") or 25)      # owner 12 Dec: nothing after 25 news a day (only a power cut)
+
+
+def high_signal(row, pt=None):
+    """owner 12 Dec (from Kovai Minnal, owner 25 Nov there): (score, why) when this page's learned engine (research_free/learned.engine_score,
+    from the page's own Instagram insights) rates the news at least config prime_time.high_signal_min (0.3); None otherwise (also when
+    the engine is not ready or fails). Kovai 22-25 Nov: 9 of 19 news at >= 0.3 reached 2,000 views."""
+    pt = (CONFIG.get("prime_time") or {}) if pt is None else pt
+    try:
+        th = float(pt.get("high_signal_min"))
+    except (TypeError, ValueError):
+        return None
+    head = str(row.get("caption") or "").split("\n")[0].strip() or str(row.get("headline_ta") or "")
+    try:
+        sys.path.insert(0, str(ROOT / "research_free"))
+        import learned
+        s, why = learned.engine_score(head)
+    except Exception:
+        return None
+    return (s, why) if isinstance(s, (int, float)) and s >= th else None
+
+
+def must_go(row):
+    """owner 12 Dec: news 21-25 of the day only when it must go and will be viral - a power cut, or a news this page's insights engine rates
+    high (high_signal). The writer's own 'High' label alone is not enough."""
+    return bool(is_power_cut(row) or high_signal(row))
+
+
+def cap_wait(row, page):
+    """owner 12 Dec: '' = may post; else why it waits. 20 normal news a day (DAILY_CAP), then up to DAILY_MAX (25) only must-go news, after
+    that only a power cut (never missed)."""
+    n = news_today(page)
+    if n >= DAY_MAX and not is_power_cut(row):
+        return f"{page} already has {n} news today (at most {DAY_MAX}; after that only a power cut)"
+    if n >= SOFT_CAP and not must_go(row):
+        return f"{page} already has {n} news today (after {SOFT_CAP} only a power cut or a news our insights rate viral, at most {DAY_MAX})"
+    return ""
+
+
 def carousel_type(row):
     """owner 10 Dec: the low-interest news type of this news ('' = a normal reel) - poster/lowinterest.py with this page's types
     (config.json lowcar). Urgent, priority, power-cut, hand-started, owner-ticked, backend, ready-made and collaborator news never go in (the
@@ -2820,8 +2859,9 @@ def run_story(row):
         if limit_reached(pg) and not MANUAL:
             log("LIMIT: 24-hour Instagram post limit reached for", pg, "- ", row.get("story_id"), "waits")
             continue
-        if not MANUAL and limit_reached(pg) is False and news_today(pg) >= SOFT_CAP and not is_priority_news(row):      # owner 27 Nov: 30 news a day, then only urgent news
-            log(f"CAP: {pg} already has {news_today(pg)} news today (cap {SOFT_CAP}) - only urgent news now,", row.get("story_id"), "waits")
+        why_cap = "" if MANUAL or limit_reached(pg) is not False else cap_wait(row, pg)      # owner 12 Dec: 20 + 5 must-go, max 25
+        if why_cap:
+            log("CAP:", why_cap, "-", row.get("story_id"), "waits")
             continue
         done += run_story_page(row, pg) or []
     return done
@@ -3797,7 +3837,7 @@ def main():
                             continue
                         ps = per_story if wants_story(r) else 1      # owner 14 Nov: no story share = 1 post for this news
                         pg = [p for p in todo if p not in full and left.get(p, ps) >= ps
-                              and (is_priority_news(r) or news_today(p) < SOFT_CAP)]      # owner 27 Nov: 30 news a day (rasipalan / gold not counted), then only urgent news
+                              and not cap_wait(r, p)]      # owner 12 Dec: 20 + 5 must-go news a day, max 25      # owner 27 Nov: 30 news a day (rasipalan / gold not counted), then only urgent news
                         if todo and not pg:
                             log("  ", r["story_id"], "waits: Instagram's 24-hour post limit is (almost) used on", todo)
                             continue

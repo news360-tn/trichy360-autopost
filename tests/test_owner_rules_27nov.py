@@ -26,7 +26,7 @@ IST = timezone(timedelta(hours=5, minutes=30))
 class ThirtyNewsADay(unittest.TestCase):
     def test_settings(self):
         wf = (ROOT / ".github" / "workflows" / "post.yml").read_text(encoding="utf-8")
-        self.assertIn('DAILY_CAP: "30"', wf)
+        self.assertIn('DAILY_CAP: "20"', wf)      # owner 12 Dec: 20 + 5 must-go (was 30)
         self.assertLessEqual(int(__import__("re").search(r'FB_TOP_PER_DAY: "(\d+)"', wf).group(1)), 30)      # owner 29 Nov (safe first): 8 on the pages Meta limited
         cfg = json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))
         self.assertLessEqual(cfg["youtube_upload"]["per_day"], 30)      # owner 29 Nov (safe first): 8 on the channels YouTube caps at 10 a day
@@ -45,8 +45,8 @@ class ThirtyNewsADay(unittest.TestCase):
 
     def test_over_30_only_urgent(self):
         src = (ROOT / "poster" / "post.py").read_text(encoding="utf-8")
-        self.assertIn("news_today(pg) >= SOFT_CAP and not is_priority_news(row)", src)
-        self.assertIn("(is_priority_news(r) or news_today(p) < SOFT_CAP)", src)
+        self.assertIn("cap_wait(row, pg)", src)      # owner 12 Dec
+        self.assertIn("and not cap_wait(r, p)]", src)
 
     def test_youtube_best_watched_topic_first(self):
         items = [{"caption": "கோவில் திருவிழா", "timestamp": "2026-11-27T05:00:00"},
@@ -128,7 +128,7 @@ class TemporaryBlock(unittest.TestCase):
 class CollectEveryTwoHours(unittest.TestCase):
     def test_rounds(self):
         import watchdog
-        self.assertEqual([h for h, _ in watchdog.ROUNDS], list(range(0, 24, 2)))
+        self.assertEqual([h for h, _ in watchdog.ROUNDS], [0, 4, 8, 12, 16, 20])      # owner 12 Dec: 6 rounds (was every 2 hours)
 
 
 class UrgentTopics(unittest.TestCase):

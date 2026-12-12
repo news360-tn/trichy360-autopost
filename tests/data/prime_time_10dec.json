@@ -1,0 +1,38 @@
+{
+ "enabled": true,
+ "starts": [],
+ "grace_min": 60,
+ "max_wait_hours": 18,
+ "immediate": "priority",
+ "note": "owner 10 Dec (per-page time study, 25 Oct-8 Dec): normal news posts 06:00-12:00 and 14:00-22:00 IST. 12:00-14:00 is the weakest block on almost every page - only urgent news posts then (power cut, high-view topics, breaking), the others are made ready and post at 14:00. 22:00-06:00 only urgent news posts. Urgent / breaking news never waits for a best time.",
+ "windows": [
+  [
+   "06:00",
+   "12:00"
+  ],
+  [
+   "14:00",
+   "22:00"
+  ]
+ ],
+ "pace": {
+  "enabled": true,
+  "gap_min": 26,
+  "best_gap_min": 15,
+  "min_gap_min": 5,
+  "lead_min": 120,
+  "max_wait_hours": 12,
+  "best": [
+   [
+    "06:00",
+    "12:00"
+   ],
+   [
+    "18:00",
+    "20:00"
+   ]
+  ],
+  "note": "owner 10 Dec: best hours for THIS page from its own views (25 Oct-8 Dec): 06:00-12:00, 18:00-20:00 IST - 15 minutes between two news there (26 in the ordinary hours), the best news kept for them (in the 2 hours before, the weaker news goes first). The gap is never wider than what still lets every waiting news post today (down to 5 minutes), so every written news is posted. A news that has waited 12 hours (max_wait_hours) goes before the others. Urgent news always goes first, at any hour. enabled false = as before (posting.spacing_min)."
+ },
+ "quiet_ist": []
+}
