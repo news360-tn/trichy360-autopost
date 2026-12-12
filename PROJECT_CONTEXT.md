@@ -87,34 +87,34 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-12 | `d9576b5` | Gold, rasipalan, top-5 reels: page / 360 logo on the right |
-| 2026-12-12 | `64af4c4` | stories shared / Instagram pause |
-| 2026-12-12 | `d8c1027` | stories shared / Instagram pause |
-| 2026-12-12 | `9a01fe8` | Stories: no adult ages, family told as relation + count, name only the main person |
-| 2026-12-12 | `67c5261` | stories shared / Instagram pause |
-| 2026-12-12 | `dce1a89` | stories shared / Instagram pause |
-| 2026-12-12 | `5deae4f` | stories shared / Instagram pause |
-| 2026-12-12 | `1719cf6` | stories shared / Instagram pause |
-| 2026-12-12 | `554345e` | facebook RN-443 |
-| 2026-12-12 | `1ceb7f9` | posted RN-443 |
-| 2026-12-12 | `eafe8a3` | stories shared / Instagram pause |
-| 2026-12-12 | `d0c33f2` | stories shared / Instagram pause |
-| 2026-12-12 | `db1258a` | stories shared / Instagram pause |
-| 2026-12-12 | `4b1a715` | powercut: notices written |
-| 2026-12-12 | `7cf0042` | facebook RN-440 |
-| 2026-12-12 | `708525e` | posted RN-440 |
-| 2026-12-12 | `cc94448` | stories shared / Instagram pause |
-| 2026-12-12 | `393e4e4` | stories shared / Instagram pause |
-| 2026-12-12 | `501c0a4` | stories shared / Instagram pause |
-| 2026-12-12 | `090495a` | facebook RN-437 |
-| 2026-12-12 | `5341d43` | posted RN-437 |
-| 2026-12-12 | `b908f41` | stories shared / Instagram pause |
-| 2026-12-12 | `aa5f045` | rasipalan posted |
-| 2026-12-12 | `38d971d` | stories shared / Instagram pause |
-| 2026-12-12 | `b45abf5` | stories shared / Instagram pause |
-| 2026-12-12 | `eae5226` | stories shared / Instagram pause |
-| 2026-12-12 | `a71c55d` | facebook RN-438 |
-| 2026-12-12 | `4284e9a` | posted RN-438 |
-| 2026-12-12 | `fdf048c` | stories shared / Instagram pause |
-| 2026-12-12 | `09c0cb4` | powercut: notices written |
+| 2026-12-12 | `19425fc` | Stop e-mails the owner does not need (12 Dec): no per-news POSTED e-mail, no YouTube details e-mail, no images-needed reminders; the watchdog no longer starts them |
+| 2026-12-12 | `69f5586` | stories shared / Instagram pause |
+| 2026-12-12 | `428ec8c` | stories shared / Instagram pause |
+| 2026-12-12 | `088e5b6` | stories shared / Instagram pause |
+| 2026-12-12 | `e93616d` | stories shared / Instagram pause |
+| 2026-12-12 | `ed95fcb` | stories shared / Instagram pause |
+| 2026-12-12 | `dd30eb3` | stories shared / Instagram pause |
+| 2026-12-12 | `29aefdf` | stories shared / Instagram pause |
+| 2026-12-12 | `53335eb` | powercut: daily report |
+| 2026-12-12 | `8f9c797` | powercut: notices written |
+| 2026-12-12 | `0422372` | stories shared / Instagram pause |
+| 2026-12-12 | `5032c09` | stories shared / Instagram pause |
+| 2026-12-12 | `eb5e1df` | top5 posted |
+| 2026-12-12 | `c589309` | stories shared / Instagram pause |
+| 2026-12-12 | `37f790f` | stories shared / Instagram pause |
+| 2026-12-12 | `239e7f1` | stories shared / Instagram pause |
+| 2026-12-12 | `dbc6a6d` | stories shared / Instagram pause |
+| 2026-12-12 | `087c230` | stories shared / Instagram pause |
+| 2026-12-12 | `eb817e2` | stories shared / Instagram pause |
+| 2026-12-12 | `16ff0c8` | facebook RN-459 |
+| 2026-12-12 | `653fe96` | posted RN-459 |
+| 2026-12-12 | `f1758c8` | pick: written and posted |
+| 2026-12-12 | `15f1148` | pick: list sent |
+| 2026-12-12 | `a7e1605` | stories shared / Instagram pause |
+| 2026-12-12 | `df23481` | pick: written and posted |
+| 2026-12-12 | `ea1c13b` | pick: picked news saved |
+| 2026-12-12 | `fad1726` | stories shared / Instagram pause |
+| 2026-12-12 | `1d10a75` | pick: picked news saved |
+| 2026-12-12 | `e3a5062` | pick: list sent |
+| 2026-12-12 | `141037d` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
