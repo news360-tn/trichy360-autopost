@@ -915,6 +915,23 @@ def _waits(row):
         return ""
 
 
+QUEUE_GRACE_H = float(os.environ.get("VERIFY_QUEUE_GRACE_H", "6") or 6)
+
+
+def _in_queue(rnd, row, at=None):
+    """owner 12 Dec (audit): written, ready ('Queued') and waiting its turn behind the posting pace (one post every ~26 min) - posted in turn,
+    not missing, while the round is less than QUEUE_GRACE_H hours old. Older than that it is NOT POSTED (a real stuck news)."""
+    if str(row.get("post_status") or "").strip().lower() != "queued":
+        return ""
+    try:
+        age = ((at or now()) - datetime.datetime.fromisoformat(rnd["decided"]["at"])).total_seconds() / 3600
+    except Exception:
+        return ""
+    if age >= QUEUE_GRACE_H:
+        return ""
+    return f"ready, in the posting queue (posting pace) - {age:.1f} h since the round, posts in turn"
+
+
 def picked_status(rnd, rows):
     """owner 1 Nov: every picked news must be POSTED. -> {id: 'posted' | 'queued RN-x' | 'skipped RN-x: why' | 'not written'}"""
     want = list(dict.fromkeys(list(rnd.get("written") or []) + list((rnd.get("decided") or {}).get("ids") or [])))
@@ -934,7 +951,7 @@ def picked_status(rnd, rows):
             out[i] = "posted"
         else:
             why = _never_posted(r)
-            wait = "" if why else _waits(r)
+            wait = "" if why else (_waits(r) or _in_queue(rnd, r))
             out[i] = (f"skipped {r.get('story_id')}: {why}" if why else f"waiting {r.get('story_id')}: {wait}" if wait
                       else f"queued {r.get('story_id')} ({r.get('post_status') or 'no status'})")
     return out

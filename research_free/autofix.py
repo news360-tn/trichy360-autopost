@@ -197,7 +197,7 @@ def main(power_cut_only=False):
     busy = False
     for row in todo:
         sid = row["story_id"]
-        if busy and not is_power_cut(row):
+        if busy and not is_power_cut(row) and not llm.claude_available():      # owner 12 Dec (audit): Claude Haiku fixes it
             continue      # the free writers are rate-limited for the other news too
         _claude_only_for_power_cut(row)
         tries[sid] = int(tries.get(sid, 0)) + 1
