@@ -88,6 +88,34 @@ body{font-family:'NST',sans-serif;color:#fff;position:relative}
 #esay{position:absolute;left:90px;top:1340px;z-index:2;width:900px;text-align:center;font:700 38px/54px 'NST';color:var(--w)}
 """
 
+# owner 12 Dec: templates the owner designs (reel/assets/tv/<name>.png, 1080x1920). "window" = where the news picture shows (x, y, w, h,
+# corner radius) - the picture sits ABOVE the template, clipped to it; the rest of the template (white headline shape, red body, handle bar)
+# is the template's own. Everything else is positioned by the CSS of the template. A new template = one PNG + one entry here.
+TEMPLATES = {
+    "template_red": {"window": (28, 203, 1026, 559, 28), "css": """
+#tshade,#bshade{display:none}
+#win{position:absolute;left:28px;top:203px;width:1026px;height:559px;border-radius:28px;overflow:hidden;z-index:6;background:#000}
+#win .pic{width:100%;height:100%}
+#tpl{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:2}
+#hdr{left:44px;top:112px;height:72px}
+#brand span{font-size:38px} #brand2 span{font-size:26px}
+#plogo{left:936px;top:92px;width:104px;height:104px}
+#chip{left:56px;top:228px;height:44px;font-size:23px;z-index:21}
+#aitag{right:56px;top:700px;z-index:21}
+#prog{top:1110px;height:6px;z-index:21}
+#tags{left:56px;top:690px;height:56px;z-index:21}
+#brk,#loc{line-height:56px}
+#hlbox{left:136px;top:838px;width:810px;height:252px;background:transparent;box-shadow:none;padding:0;display:flex;align-items:center;z-index:20}
+#hlbox:before,#hlbox:after{display:none}
+#hl{font-size:60px;line-height:1.2;color:#0A0A0A;width:100%}
+#fact{top:1166px;background:var(--y);box-shadow:0 6px 20px rgba(0,0,0,.45)}
+#fact b{background:var(--k)} #fact b:after{border-left-color:var(--y)}
+#ft{color:var(--k)}
+#sub{top:1288px;font-size:42px;line-height:58px}
+#foot{top:1456px}
+"""},
+}
+
 PIN = '<svg viewBox="0 0 384 512"><path d="M172 501C27 291 0 269 0 192 0 86 86 0 192 0s192 86 192 192c0 77-27 99-172 309a24 24 0 0 1-40 0zM192 272a80 80 0 1 0 0-160 80 80 0 1 0 0 160z"/></svg>'
 
 JS = """
@@ -230,12 +258,18 @@ def outro_words(caps, outro):
     return merge360(ws) or [(screen(outro["text"]), float(outro["a"]))]
 
 
-def page(spec, shots, sents, caps, end_t, total, pg, outro=None, ai=False):
+def page(spec, shots, sents, caps, end_t, total, pg, outro=None, ai=False, template=None):
     import reel as R
     fonts = R.ff("NST", "noto-sans-tamil", [600, 700, 800])
     logo = (R.KIT / pg["logo"]).as_posix()
     imgs = spec["images"]
     layers = "".join(f'<img class="pic" id="p{i}" src="file://{Path(p).resolve().as_posix()}">' for i, p in enumerate(imgs))
+    tpl = TEMPLATES.get(template or "")
+    if tpl and not (HERE / "assets" / "tv" / f"{template}.png").exists():
+        tpl = None      # a template without its picture: the plain TV look
+    extra_css = tpl["css"] if tpl else ""
+    if tpl:
+        layers = f'<img id="tpl" src="file://{(HERE / "assets" / "tv" / (template + ".png")).as_posix()}"><div id="win">{layers}</div>'
     hook = spec.get("hook") or []
     head = str(spec.get("cb_head") or (hook[0] if hook else "") or spec.get("mini") or "")
     news = [s for s in sents if not outro or float(s["a"]) < float(outro["a"]) - 0.01]
@@ -246,7 +280,7 @@ def page(spec, shots, sents, caps, end_t, total, pg, outro=None, ai=False):
     loc = str(spec.get("location") or "").strip()
     tags = (f'<div id="brk"><i></i>முக்கிய செய்தி</div>' if serious(spec) else "") + (f'<div id="loc">{PIN}{E(loc)}</div>' if loc else "")
     foot = f'<i></i>Source: {E(str(spec["source"]))}' if spec.get("source") else ""
-    return f"""<!doctype html><html><head><meta charset="utf-8"><style>{fonts}{CSS}</style></head><body>
+    return f"""<!doctype html><html><head><meta charset="utf-8"><style>{fonts}{CSS}{extra_css}</style></head><body>
 {layers}<div id="flash"></div><div id="tshade"></div><div id="bshade"></div>
 <div id="prog"></div>
 <div id="hdr"><div id="brand"><span>{E(name)}</span></div><div id="brand2"><span>செய்திகள்</span></div></div>
