@@ -54,7 +54,7 @@ body{font-family:'NST',sans-serif;color:#fff;position:relative}
 #loc svg{width:24px;height:24px;fill:var(--k)}
 #hlbox{position:absolute;left:56px;top:1072px;width:968px;background:var(--w);z-index:20;padding:20px 28px 22px 44px;box-shadow:0 10px 30px rgba(0,0,0,.55)}
 #hlbox:before{content:'';position:absolute;left:0;top:0;bottom:0;width:18px;background:var(--r)}
-#hlbox:after{content:'';position:absolute;left:18px;bottom:0;height:6px;width:var(--u,0%);background:var(--y)}
+#hlbox:after{content:'';position:absolute;left:18px;right:0;bottom:0;height:6px;background:var(--y);transform-origin:0 50%;transform:scaleX(var(--u,0))}
 #hl{font-weight:800;font-size:62px;line-height:1.22;color:var(--k)}
 #fact{position:absolute;left:56px;top:1290px;width:968px;min-height:88px;background:var(--r);z-index:20;display:flex;align-items:center;
  padding:12px 26px 12px 88px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
@@ -75,15 +75,17 @@ body{font-family:'NST',sans-serif;color:#fff;position:relative}
 #end .st{position:absolute;top:-300px;height:2600px;transform:skewX(-18deg)}
 #e1{left:-260px;width:340px;background:var(--r)} #e2{left:110px;width:60px;background:var(--y)}
 #e3{left:930px;width:60px;background:var(--y)} #e4{left:1020px;width:340px;background:var(--r)}
-#elogo{position:absolute;left:340px;top:520px;width:400px;height:400px;border-radius:50%;overflow:hidden;border:10px solid var(--w);
+#epanel{position:absolute;left:0;top:960px;width:1080px;height:560px;background:#000;border-top:8px solid var(--r);border-bottom:8px solid var(--y);z-index:1}
+#ename,#etag,#esay{z-index:2}
+#elogo{z-index:2;position:absolute;left:340px;top:500px;width:400px;height:400px;border-radius:50%;overflow:hidden;border:10px solid var(--w);
  box-shadow:0 0 0 12px var(--r),0 0 60px rgba(225,6,0,.6)}
 #elogo img{width:100%;height:100%;object-fit:cover;display:block}
-#ename{position:absolute;left:0;top:990px;width:1080px;text-align:center;font:800 76px/1.1 'NST';color:var(--w)}
-#etag{position:absolute;left:0;top:1090px;width:1080px;text-align:center;font:600 34px/1.2 'NST';color:var(--y)}
-#efol{position:absolute;left:290px;top:1180px;width:500px;height:100px;background:var(--y);color:var(--k);font:800 44px/100px 'NST';text-align:center;
+#ename{position:absolute;left:0;top:1000px;width:1080px;text-align:center;font:800 76px/1.1 'NST';color:var(--w)}
+#etag{position:absolute;left:0;top:1100px;width:1080px;text-align:center;font:600 34px/1.2 'NST';color:var(--y)}
+#efol{position:absolute;left:200px;top:1200px;width:680px;height:100px;background:var(--y);color:var(--k);font:800 42px/100px 'NST';text-align:center;white-space:nowrap;z-index:2;
  transform:skewX(-12deg)}
 #efol span{display:block;transform:skewX(12deg)}
-#esay{position:absolute;left:90px;top:1340px;width:900px;text-align:center;font:700 38px/54px 'NST';color:var(--w)}
+#esay{position:absolute;left:90px;top:1340px;z-index:2;width:900px;text-align:center;font:700 38px/54px 'NST';color:var(--w)}
 """
 
 PIN = '<svg viewBox="0 0 384 512"><path d="M172 501C27 291 0 269 0 192 0 86 86 0 192 0s192 86 192 192c0 77-27 99-172 309a24 24 0 0 1-40 0zM192 272a80 80 0 1 0 0-160 80 80 0 1 0 0 160z"/></svg>'
@@ -133,7 +135,7 @@ window.renderAt=function(t){
   $('chip').style.opacity=o2;
   $('tags').style.transform='translateX('+(-1100*(1-o2))+'px)';
   $('hlbox').style.transform='translateX('+(-1100*(1-o3))+'px)';
-  $('hlbox').style.setProperty('--u',(100*ease(cl((t-0.6)/0.5)))+'%');
+  $('hlbox').style.setProperty('--u',ease(cl((t-0.6)/0.5)));
   const bk=$('brk'); if(bk) bk.querySelector('i').style.opacity=(Math.floor(t*2)%2)?0.25:1;
   $('chip').querySelector('i').style.opacity=(Math.floor(t*1.6)%2)?0.3:1;
   $('prog').style.width=(1080*cl(t/D.end_t))+'px';
@@ -203,10 +205,21 @@ def facts(spec, sents):
     return [x or first for x in out]
 
 
+def merge360(ws):
+    """the spoken page name 'த்ரீ சிக்ஸ்டி' (two words in the captions) is one word '360' on screen"""
+    out = []
+    for w in ws:
+        if out and w[0].startswith("சிக்ஸ்டி") and out[-1][0] in ("த்ரீ", "திரீ"):
+            out[-1] = ("360" + w[0][len("சிக்ஸ்டி"):], out[-1][1])
+        else:
+            out.append(w)
+    return out
+
+
 def words(caps, sents):
     """the spoken words (screen form) of each news sentence with their start times"""
     ws = [(screen(w[0]), float(w[1])) for g in caps for w in g["words"]]
-    return [[w for w in ws if s["a"] - 0.05 <= w[1] < s["b"] + 0.05] for s in sents]
+    return [merge360([w for w in ws if s["a"] - 0.05 <= w[1] < s["b"] + 0.05]) for s in sents]
 
 
 def outro_words(caps, outro):
@@ -214,7 +227,7 @@ def outro_words(caps, outro):
     if not outro or not outro.get("text"):
         return []
     ws = [(screen(w[0]), float(w[1])) for g in caps for w in g["words"] if float(w[1]) >= float(outro["a"]) - 0.05]
-    return ws or [(screen(outro["text"]), float(outro["a"]))]
+    return merge360(ws) or [(screen(outro["text"]), float(outro["a"]))]
 
 
 def page(spec, shots, sents, caps, end_t, total, pg, outro=None, ai=False):
@@ -246,7 +259,7 @@ def page(spec, shots, sents, caps, end_t, total, pg, outro=None, ai=False):
 <div id="sub"></div><div id="meas"></div>
 <div id="foot">{foot}</div>
 <div id="end"><div class="st" id="e1"></div><div class="st" id="e2"></div><div class="st" id="e3"></div><div class="st" id="e4"></div>
-<div id="elogo"><img src="file://{logo}"></div><div id="ename">{E(name)}</div><div id="etag">{E(str(pg.get("tagline", "")))}</div>
+<div id="epanel"></div><div id="elogo"><img src="file://{logo}"></div><div id="ename">{E(name)}</div><div id="etag">{E(str(pg.get("tagline", "")))}</div>
 <div id="efol"><span>FOLLOW செய்யுங்கள்</span></div><div id="esay"></div></div>
 <div id="wipe"><div id="w1"></div><div id="w2"></div><div id="w3"></div></div>
 <script>
