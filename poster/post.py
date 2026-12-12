@@ -3238,7 +3238,8 @@ def fb_rank(row):
         d = learned.load()
         ws = d.get("topic_weight") or {}
         best = set(d.get("best_topics") or sorted(ws, key=lambda k: -float(ws[k]))[:3])
-        rank = {"urgent": bool(is_urgent(row)), "topic": t, "weight": round(learned.boost(head), 2), "best": t in best}
+        rank = {"urgent": bool(is_urgent(row)), "topic": t, "weight": round(learned.boost(head), 2), "best": t in best,
+                "power_cut": bool(is_shutdown(row))}      # owner 12 Dec: a power cut never waits for Instagram views
         if "manual backend news" in str(row.get("notes") or "").lower():      # owner 29 Nov: with 8 Facebook news a day the owner's own news (backend "Add news") must not lose its place
             rank["owner"] = True
         return rank
@@ -3430,6 +3431,29 @@ def facebook_catchup():
             d = facebook.next_waiting(pg)
             if not d:
                 continue
+            if d.get("views_pending"):      # owner 12 Dec: 2 h after the Instagram post - only the page's top news go to Facebook
+                token = bridge_get("token", page=pg)["token"]
+                try:
+                    data = ig("GET", f"{d['ig_media']}/insights", token, metric="views").get("data") or [{}]
+                    v = (data[0].get("values") or [{}])[0].get("value")
+                    if v is None and isinstance(data[0].get("total_value"), dict):
+                        v = data[0]["total_value"].get("value")
+                    views = int(v or 0)
+                except Exception as e:
+                    log(f"Facebook views {pg}: {d.get('story')} views not read ({str(e)[:120]}) - tried again in the next check")
+                    continue
+                ok, vwhy = facebook.judge_views(pg, d["story"], views)
+                d["views_pending"] = False
+                d["views"] = views
+                d["rank"] = dict(d.get("rank") or {}, views_ok=ok)
+                if not ok:
+                    d.update(status="skipped", why=vwhy)
+                    facebook._save(pg, d["story"], d.get("kind", "reel"), d)
+                    log(f"Facebook {pg}: {d.get('story')} not posted - {vwhy}")
+                    continue
+                d["why"] = vwhy
+                facebook._save(pg, d["story"], d.get("kind", "reel"), d)
+                log(f"Facebook {pg}: {d.get('story')} goes to Facebook - {vwhy}")
             why = facebook.gate(pg, d.get("rank"))      # owner 22 Nov: the waiting news' own priority (urgent may pass the gap)
             if why and not facebook.wait_reason(why):      # owner 12 Dec: refused for good (a limited page: not important) - not kept waiting
                 d.update(status="skipped", why=why)

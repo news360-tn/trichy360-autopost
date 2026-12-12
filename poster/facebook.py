@@ -138,7 +138,7 @@ def limited_gate(page, rank, always=False):
     if always:
         return IMPORTANT_ONLY + " (rasipalan / gold / carousel / top 5 stay on Instagram)"
     r = rank or {}
-    if not (r.get("urgent") or r.get("best") or r.get("owner")):
+    if not (r.get("urgent") or r.get("best") or r.get("owner") or r.get("views_ok") or r.get("power_cut")):
         return IMPORTANT_ONLY + f" (power cut / urgent / best topic) - {r.get('topic') or 'other topic'}"
     n = int(lim.get("per_day") or 5)
     if news_posted_today(page) >= n:
@@ -146,6 +146,81 @@ def limited_gate(page, rank, always=False):
             return f"Facebook daily limit {n} reached on this page - urgent news waits"
         return f"{IMPORTANT_ONLY}: {n} a day already posted today"
     return ""
+
+
+def views_cfg():
+    """owner 12 Dec: config "facebook_views" when it is on, else {} - Facebook only for news that did well on Instagram"""
+    if os.environ.get("FB_VIEWS_OFF") == "1":      # the older tests check the normal rules (tests/conftest.py sets it)
+        return {}
+    try:
+        d = json.loads((HERE / "config.json").read_text(encoding="utf-8")).get("facebook_views") or {}
+    except Exception:
+        return {}
+    return d if d.get("on") else {}
+
+
+VIEWS_WAIT = "waits for its Instagram views"      # wait_reason() keeps such a news waiting
+
+
+def views_ready(d, now=None):
+    """a news waiting for its views may be judged once it has been on Instagram after_min minutes"""
+    if not d.get("views_pending"):
+        return True
+    try:
+        since = dt.datetime.fromisoformat(d.get("waiting_since") or d.get("updated"))
+    except Exception:
+        return True
+    return ((now or _now()) - since).total_seconds() >= float(views_cfg().get("after_min") or 120) * 60
+
+
+def _views_file(page):
+    return STATE / f"_views-{page}.json"
+
+
+def views_samples(page, now=None):
+    """the views (read at about after_min) of this page's news of the last `days` days"""
+    try:
+        rows = json.loads(_views_file(page).read_text(encoding="utf-8")).get("samples") or []
+    except Exception:
+        return []
+    cut = (now or _now()) - dt.timedelta(days=float(views_cfg().get("days") or 3))
+    out = []
+    for r in rows:
+        try:
+            if dt.datetime.fromisoformat(r["at"]) >= cut:
+                out.append(r)
+        except Exception:
+            pass
+    return out
+
+
+def views_threshold(samples):
+    """the views a news needs to be in the page's top share (0.3 = top 30%) - None when there are too few samples (then every news
+    passes: a new page has no history yet). With 3-7 samples the median is used."""
+    cfg = views_cfg()
+    v = sorted(int(s.get("views") or 0) for s in samples)
+    if len(v) < 3:
+        return None
+    if len(v) < int(cfg.get("min_samples") or 8):
+        return v[len(v) // 2]
+    share = float(cfg.get("top_share") or 0.3)
+    k = min(len(v) - 1, max(0, int(round(len(v) * (1 - share)))))
+    return v[k]
+
+
+def judge_views(page, sid, views, now=None):
+    """(ok, why): records this news's views among the page's samples and says whether it is in the top share"""
+    now = now or _now()
+    samples = views_samples(page, now)
+    need = views_threshold(samples)
+    rows = [s for s in samples if s.get("story") != sid] + [{"at": now.isoformat(timespec="seconds"), "story": sid, "views": int(views)}]
+    STATE.mkdir(parents=True, exist_ok=True)
+    _views_file(page).write_text(json.dumps({"samples": rows[-300:]}, indent=1), encoding="utf-8")
+    if need is None:
+        return True, f"{views} Instagram views (too few earlier news to compare - posted)"
+    if views >= need:
+        return True, f"{views} Instagram views (top news: needs {need})"
+    return False, f"only {views} Instagram views in {int(float(views_cfg().get('after_min') or 120))} min (the page's top news had {need}+) - Instagram only"
 
 
 def _blocked(e):
@@ -282,7 +357,7 @@ def too_old(filed):
 def wait_reason(why):
     """the gate said 'not now' (gap / day's limit / page paused) - the news waits instead of being dropped"""
     w = str(why or "")
-    return w.startswith("less than") or "limit" in w or "paused" in w or "limited" in w
+    return w.startswith("less than") or "limit" in w or "paused" in w or "limited" in w or VIEWS_WAIT in w
 
 
 def priority(rank):
@@ -301,6 +376,8 @@ def next_waiting(page):
             if d.get("status") != "waiting":
                 continue
             since = dt.datetime.fromisoformat(d.get("waiting_since") or d.get("updated"))
+            if not views_ready(d):      # owner 12 Dec: its Instagram views are read 2 h after the post - not before
+                continue
         except Exception:
             continue
         import expired      # owner 5 Dec: power cut news (incl. cancellation / postponement) is never dropped for age
@@ -637,6 +714,18 @@ def share(page, sid, kind, media, caption, page_tag, dry=False, tags=None, story
         src = source_link if source_link and source_link not in cap else ""      # owner 11 Nov: the article, so readers can check the news
         if not LINK_IN_COMMENT:
             cap, src, comment = with_link(cap, src), "", ""
+        if views_cfg() and not dry and not always and kind == "reel" and ig_media and not (rank or {}).get("power_cut") \
+                and not (rank or {}).get("owner"):      # owner 12 Dec: Facebook only for news that did well on Instagram
+            import expired
+            if not expired.power_cut(caption):      # a power cut never waits for views - it goes at once (never missed)
+                if limited() and filed_s and not same_day(filed_s):
+                    _save(page, sid, kind, {"status": "skipped", "why": IMPORTANT_ONLY + " - only today's news", "media": media})
+                    return ""
+                _save(page, sid, kind, {"status": "waiting", "why": VIEWS_WAIT, "views_pending": True, "ig_media": ig_media,
+                                        "caption": cap, "link": src, "comment": comment, "with_story": story, "filed": filed_s,
+                                        "waiting_since": _now().isoformat(timespec="seconds"), "rank": rank})
+                log(f"Facebook: {sid} waits {int(float(views_cfg().get('after_min') or 120))} min for its Instagram views")
+                return ""
         why = gate(page, rank, always)
         if not why and limited() and filed_s and not same_day(filed_s):      # owner 12 Dec: a limited page posts only TODAY's news
             why = IMPORTANT_ONLY + " - only today's news (this one was filed on an earlier day)"
