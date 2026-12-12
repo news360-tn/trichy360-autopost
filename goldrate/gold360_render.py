@@ -87,6 +87,8 @@ body{{width:1080px;overflow:hidden;font-family:'Noto Sans Tamil',sans-serif;colo
 .brand b{{display:block;font-size:46px;font-weight:900;line-height:1.2;white-space:nowrap}}
 .brand b i{{font-family:'Catamaran';font-style:italic;font-weight:900;color:{GOLD};margin-left:6px}}
 .brand small{{display:block;font-family:'Catamaran';font-weight:800;font-size:23px;letter-spacing:6px;color:{GOLD};white-space:nowrap}}
+/* owner 12 Dec: the logo on the RIGHT of the band - Instagram already shows the profile picture top-left */
+.top .tl{{order:9;flex:none}} .top .brand{{flex:1 1 auto;min-width:0}}
 .top .deco{{position:absolute;right:120px;top:-70px;width:250px;color:{GOLD};opacity:.16}}
 .l360{{position:relative;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;
  background:radial-gradient(circle at 34% 28%,#FFF8D6,#F4C847 48%,#B47C14 100%);box-shadow:0 0 0 4px {GOLD},0 8px 18px rgba(0,0,0,.35)}}
@@ -222,7 +224,7 @@ def brand_html(p):
 def blocks(p, r, kind, a=lambda k: ""):
     """the pieces of one metal's screen; a(key) -> the reel's animation attribute"""
     src = r.get("source" if kind == "gold" else "source_silver") or ""
-    b = {"top": (f'<div class="top"><div class="deco">{dial()}</div><div{a("logo")}>{logo360(98, p)}</div>'
+    b = {"top": (f'<div class="top"><div class="deco">{dial()}</div><div class="tl"{a("logo")}>{logo360(98, p)}</div>'
                  f'<div class="brand"{a("brand")}><b>இன்றைய நிலவரம்</b><small>GOLD &amp; SILVER RATE</small></div>%s</div>'),
          "date": f'<div class="date"{a("date")}>{r["date"]}</div>',
          "kick": f'<div class="kick"{a("kick")}>{r.get("kick") or "காலை நிலவரம்"}</div>',
