@@ -1,11 +1,8 @@
-"""owner 27 Nov: the tests must never write the real poster/posting_errors.json (the posting job commits it). Every error note a test
-makes goes to a temporary file instead."""
-import sys
-import tempfile
-from pathlib import Path
+"""owner 12 Dec: config "facebook_limited" is on for the pages Meta limited (Erode, Karur, Tirupur, Trichy). The older Facebook tests
+check the normal rules, so every test runs with it OFF (FB_LIMITED_OFF=1); tests/test_fb_limited_12dec.py switches it on itself."""
+import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "poster"))
 
-import errnote  # noqa: E402
-
-errnote.FILE = Path(tempfile.mkdtemp()) / "posting_errors.json"
+@pytest.fixture(autouse=True)
+def _facebook_limited_off(monkeypatch):
+    monkeypatch.setenv("FB_LIMITED_OFF", "1")

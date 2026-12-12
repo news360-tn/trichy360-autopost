@@ -3431,6 +3431,11 @@ def facebook_catchup():
             if not d:
                 continue
             why = facebook.gate(pg, d.get("rank"))      # owner 22 Nov: the waiting news' own priority (urgent may pass the gap)
+            if why and not facebook.wait_reason(why):      # owner 12 Dec: refused for good (a limited page: not important) - not kept waiting
+                d.update(status="skipped", why=why)
+                facebook._save(pg, d["story"], d.get("kind", "reel"), d)
+                log(f"Facebook catch-up {pg}: {d.get('story')} not posted ({why}) - Instagram only")
+                continue
             if why:
                 log(f"Facebook catch-up {pg}: {d.get('story')} still waits ({why})")
                 continue

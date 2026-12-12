@@ -179,6 +179,8 @@
   },
   "reel_look": "classic",
   "reel_look_note": "owner 20 Nov (final decision): ONE look on every page - the earlier, proven reel4 look (big hook, big captions, fact cards, FOLLOW end card) with '📅 date  📰 Source: paper' in the header and the 360 clock branding. \"handoff\" switches on the design team's look (reel/design360.py), kept in the code. (reel_design must stay \"v4\": it picks reel4.py.)",
+  "facebook_limited": {"on": true, "per_day": 5, "max_block_h": 48, "max_wait_h": 12,
+    "note": "owner 12 Dec: Meta limited this page (368) since 7-8 Dec - only important news on Facebook (power cut / urgent, best topics, owner news), 5 a day, no rasipalan / gold / carousel / top 5; set on false when the followers grow"},
   "posted_email": "off",
   "posted_email_note": "owner 24 Nov: an e-mail for EVERY posted news again (each). owner 20 Nov: once the Promo Hub is set up (PROMO_URL), no e-mail per posted reel - the twice-a-day YouTube details e-mail per page lists them (Gmail's daily limit). \"each\" brings the per-reel e-mail back.",
   "ig_block_pause_hours": 2,

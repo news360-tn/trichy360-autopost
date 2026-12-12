@@ -102,6 +102,52 @@ def posted_last_day(page, kind="reel"):
     return n
 
 
+def limited():
+    """owner 12 Dec: config "facebook_limited" when it is on for this page, else {} (Meta limited the page: important news only, few a day)"""
+    if os.environ.get("FB_LIMITED_OFF") == "1":      # the older tests check the normal rules (tests/conftest.py sets it)
+        return {}
+    try:
+        d = json.loads((HERE / "config.json").read_text(encoding="utf-8")).get("facebook_limited") or {}
+    except Exception:
+        return {}
+    return d if d.get("on") else {}
+
+
+IMPORTANT_ONLY = "only important news on Facebook on this page for now"
+
+
+def same_day(ts, now=None):
+    """owner 12 Dec: True when ts (ISO time) is TODAY in IST; unknown time -> False (a limited page posts only today's news)"""
+    ist = dt.timezone(dt.timedelta(hours=5, minutes=30))
+    try:
+        t = dt.datetime.fromisoformat(str(ts))
+    except ValueError:
+        return False
+    if t.tzinfo is None:
+        t = t.replace(tzinfo=dt.timezone.utc)
+    return t.astimezone(ist).date() == (now or _now()).astimezone(ist).date()
+
+
+def limited_gate(page, rank, always=False):
+    """'' or why not (owner 12 Dec): on a limited page only important news (power cut / urgent, the page's best topics, the owner's own
+    news) goes to Facebook, at most per_day a day; rasipalan / gold / carousel / top 5 (always=True) not at all. A normal news past the
+    day's number is not kept (no backlog for tomorrow); urgent news waits (the word 'limit' makes it wait)."""
+    lim = limited()
+    if not lim:
+        return ""
+    if always:
+        return IMPORTANT_ONLY + " (rasipalan / gold / carousel / top 5 stay on Instagram)"
+    r = rank or {}
+    if not (r.get("urgent") or r.get("best") or r.get("owner")):
+        return IMPORTANT_ONLY + f" (power cut / urgent / best topic) - {r.get('topic') or 'other topic'}"
+    n = int(lim.get("per_day") or 5)
+    if news_posted_today(page) >= n:
+        if r.get("urgent"):
+            return f"Facebook daily limit {n} reached on this page - urgent news waits"
+        return f"{IMPORTANT_ONLY}: {n} a day already posted today"
+    return ""
+
+
 def _blocked(e):
     return " 368/" in str(e) or "limit how often" in str(e).lower()
 
@@ -129,7 +175,8 @@ def _pause(page, why):
         try:            # back within 12 h of the last pause doubles the wait, up to 24 h - fewer refused tries, less risk for the page
             prev = json.loads(_pause_file(page).read_text(encoding="utf-8"))
             if dt.datetime.fromisoformat(prev["until"]) > _now() - dt.timedelta(hours=12):
-                hours = min(max(float(prev.get("hours") or BLOCK_PAUSE_H), BLOCK_PAUSE_H) * 2, 24)
+                hours = min(max(float(prev.get("hours") or BLOCK_PAUSE_H), BLOCK_PAUSE_H) * 2,
+                            float(limited().get("max_block_h") or 24))      # owner 12 Dec: 48 h on a limited page
         except Exception:
             pass
     STATE.mkdir(parents=True, exist_ok=True)
@@ -194,6 +241,9 @@ def gate(page, rank, always=False):
     why = paused(page)
     if why:
         return why
+    why = limited_gate(page, rank, always)      # owner 12 Dec: Meta-limited page - important news only, few a day
+    if why:
+        return why
     if always:      # the daily rasipalan
         return ""
     ok, why = top_news(rank)
@@ -255,7 +305,10 @@ def next_waiting(page):
             continue
         import expired      # owner 5 Dec: power cut news (incl. cancellation / postponement) is never dropped for age
         keep = expired.power_cut(d.get("caption"))
-        old = not keep and (too_old(d.get("filed")) or since < _now() - dt.timedelta(hours=MAX_WAIT_HOURS))
+        old = not keep and (too_old(d.get("filed")) or since < _now() - dt.timedelta(
+            hours=float(limited().get("max_wait_h") or MAX_WAIT_HOURS)))      # owner 12 Dec: 12 h on a limited page
+        if limited() and not same_day(d.get("filed") or d.get("waiting_since")):      # owner 12 Dec: a limited page posts only
+            old = True                                                                    # TODAY's news (no backlog after a block)
         if int(d.get("tries", 0)) >= MAX_TRIES or old:
             tried_out = int(d.get("tries", 0)) >= MAX_TRIES
             why = (f"Facebook failed {MAX_TRIES} times - not tried again" if int(d.get("tries", 0)) >= MAX_TRIES
@@ -585,6 +638,8 @@ def share(page, sid, kind, media, caption, page_tag, dry=False, tags=None, story
         if not LINK_IN_COMMENT:
             cap, src, comment = with_link(cap, src), "", ""
         why = gate(page, rank, always)
+        if not why and limited() and filed_s and not same_day(filed_s):      # owner 12 Dec: a limited page posts only TODAY's news
+            why = IMPORTANT_ONLY + " - only today's news (this one was filed on an earlier day)"
         if why and not dry and kind == "reel" and ig_media and wait_reason(why):
             # owner 21 Nov: every news goes to Facebook too - it waits and post.py's facebook_catchup() posts it when the gap allows
             _save(page, sid, kind, {"status": "waiting", "why": why, "ig_media": ig_media, "caption": cap, "link": src, "comment": comment,
