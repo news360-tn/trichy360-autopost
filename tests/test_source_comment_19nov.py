@@ -176,7 +176,7 @@ class FirstCommentPosting(unittest.TestCase):
         ig.assert_not_called()
 
     def test_switched_on_and_after_the_post_is_recorded(self):
-        self.assertIs(json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))["first_comment"], True)
+        self.assertIs(json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))["first_comment"], False)      # owner 12 Dec: first comment off
         src = (ROOT / "poster" / "post.py").read_text(encoding="utf-8")
         self.assertNotIn("FIRST_COMMENTS", src)      # the old prompts asked people to comment (owner: never)
         self.assertEqual(src.count("first_comment(token, mid, sid, row)"), 3)      # carousel, reel and (owner 21 Nov) the owner's ready reel

@@ -610,6 +610,16 @@ def with_link(cap, link):
     return cap.replace("\n\n#", f"\n🔗 {link}\n\n#", 1) if "\n\n#" in cap else cap + f"\n🔗 {link}"
 
 
+def first_comment_on():
+    """owner 12 Dec: config first_comment false = no source comment on Facebook either (the 📰 Source line stays in the text)"""
+    if os.environ.get("FB_FIRST_COMMENT_ON") == "1":      # the older tests check the comment rules (tests/conftest.py sets it)
+        return True
+    try:
+        return bool(json.loads((HERE / "config.json").read_text(encoding="utf-8")).get("first_comment", True))
+    except Exception:
+        return True
+
+
 def source_comment(page_id, tok, obj, kind, caption, link, comment=""):
     """the first comment: the SAME source comment as on Instagram (post.source_comment: paper + link, news date, the line for the kind of
     news, the DM line; no Follow line on a death) - or just the link when that text is not known. If Facebook refuses the comment, the
@@ -669,7 +679,7 @@ def _attempt(page, sid, kind, media, caption, prev, story=True, link="", comment
     rec = {"status": "posted", "tries": tries, "id": obj, "link": link, "media": media, "posted_at": _now().isoformat(timespec="seconds")}
     _save(page, sid, kind, rec)
     log(f"posted to Facebook ({page} {sid} {kind}):", link)
-    if src or comment:      # owner 20 Nov: the Instagram source comment as the first comment (more reach than a link in the text)
+    if (src or comment) and first_comment_on():      # owner 20 Nov: the source comment as the first comment; owner 12 Dec: off
         rec["source_in"] = source_comment(pid, tok, obj, kind, caption, src, comment)
         _save(page, sid, kind, rec)
     if story:      # the Facebook story of the same post (a story problem never changes the post record to failed)
