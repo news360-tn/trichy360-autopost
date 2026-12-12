@@ -995,6 +995,8 @@ def posted_quiet():
     Promo Hub set up) - Gmail's daily limit was reached with ~200 e-mails a day. Problem e-mails stay instant.
     owner 25 Nov (option B): with posted_email "each", every post has its own e-mail until 60 posts a day on ALL pages together;
     after that the posts are only in the daily summary (00:10 IST) - so Hold / manual-post / YouTube e-mails always have room."""
+    if CONFIG.get("posted_email") == "off":      # owner 12 Dec: no e-mail per posted news at all (the daily summary lists them)
+        return True
     if CONFIG.get("posted_email") == "digest" and bool(os.environ.get("PROMO_URL") and os.environ.get("PROMO_KEY")):
         return True
     if combined_mode():

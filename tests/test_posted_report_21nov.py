@@ -94,10 +94,11 @@ class Report(unittest.TestCase):
         self.assertIn("paused until 11:08 PM", html_body)
         self.assertIn("Trichy 360: 0 posted now", text)
 
-    def test_four_times_a_day(self):
+    def test_daily_summary_only(self):      # owner 12 Dec: the 4-a-day report e-mail is no longer wanted - only the daily summary
         wf = (ROOT / ".github" / "workflows" / "posted_report.yml").read_text(encoding="utf-8")
         for c in ("30 3 * * *", "30 7 * * *", "30 12 * * *", "30 16 * * *"):
-            self.assertIn(c, wf)
+            self.assertNotIn(c, wf)
+        self.assertIn("40 18 * * *", wf)
 
 
 if __name__ == "__main__":

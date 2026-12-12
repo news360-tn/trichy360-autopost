@@ -230,8 +230,9 @@ def main():
     top5 = posted_today("poster/top5_state", "", today)
     if top5 is None and top5_runs is not None:
         top5 = False      # no record yet: it was never posted
+    # owner 12 Dec: the YouTube details e-mail and the 4-a-day posted report are no longer wanted - never started here (None)
     todo = decide(now, rasi, gold, runs("rasipalan.yml"), runs("goldrate.yml"), round_wf, runs(round_wf) if round_wf else None, pm,
-                  runs("youtube.yml"), runs("cloudclean.yml"), all_paused(now), runs("posted_report.yml"), top5, top5_runs, runs("powercut.yml"))
+                  None, runs("cloudclean.yml"), all_paused(now), None, top5, top5_runs, runs("powercut.yml"))
     if lowcar_due(now, runs("lowcar.yml")) and not all_paused(now):      # owner 11 Dec: the 09:00 / 18:00 news carousel
         todo.append("lowcar.yml")
     print(f"watchdog {now.astimezone(IST):%H:%M} IST: rasipalan posted={rasi} gold posted={gold} afternoon check={pm} round={round_wf}"

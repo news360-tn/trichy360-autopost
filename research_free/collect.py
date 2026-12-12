@@ -1099,7 +1099,8 @@ def main():
     today = datetime.datetime.now(IST).strftime("%A %d %B %Y")
     out, log = [], []
     state = load_state()
-    REOFFER[:] = pending_ids()
+    pending_ids()      # owner 12 Dec: counts today's stories (daily maximum); the stories waiting for images are NOT e-mailed again
+    REOFFER[:] = []
     log.append(f"earlier stories still waiting for images: {REOFFER}")
     log += ig_log
     if MODE == "write":

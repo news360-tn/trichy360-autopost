@@ -2,9 +2,6 @@ name: youtube details
 # owner 20 Nov: ONE e-mail per page, twice a day, with the news reels to upload on the page's YouTube channel (10 a day per page):
 # title, description (📰 Source, 📅 date), tags, a suggested time and the download link. Sent through the Promo Hub.
 on:
-  schedule:
-    - cron: "35 6 * * *"      # 12:05 IST - the morning reels
-    - cron: "35 15 * * *"     # 21:05 IST - the evening reels
   workflow_dispatch:
     inputs:
       slot: {description: "am (midday e-mail) or pm (night e-mail)", default: "pm", required: true}
