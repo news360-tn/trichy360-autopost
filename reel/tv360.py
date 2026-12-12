@@ -32,7 +32,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 body{font-family:'NST',sans-serif;color:#fff;position:relative}
 .pic{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;opacity:0;will-change:transform,opacity}
 #tshade{position:absolute;left:0;top:0;width:1080px;height:560px;z-index:5;background:linear-gradient(180deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.45) 55%,rgba(0,0,0,0) 100%)}
-#bshade{position:absolute;left:0;top:860px;width:1080px;height:1060px;z-index:5;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.72) 22%,rgba(0,0,0,.92) 48%,#000 100%)}
+#bshade{position:absolute;left:0;top:940px;width:1080px;height:980px;z-index:5;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.55) 24%,rgba(0,0,0,.86) 52%,#000 74%)}
 #hdr{position:absolute;left:56px;top:250px;height:84px;display:flex;align-items:stretch;z-index:20}
 #brand{background:var(--r);transform:skewX(-14deg);padding:0 34px;display:flex;align-items:center;box-shadow:0 6px 22px rgba(0,0,0,.5)}
 #brand span{transform:skewX(14deg);font:800 44px/1 'NST';color:var(--w);white-space:nowrap;letter-spacing:.5px}
