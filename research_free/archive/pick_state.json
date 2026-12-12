@@ -40,7 +40,8 @@
    "category": "பொது",
    "score": 5.0,
    "power_cut": false,
-   "listed_at": "2026-12-13T00:34:13.430768+05:30"
+   "listed_at": "2026-12-13T00:34:13.430768+05:30",
+   "picked_at": "2026-12-13T04:36:53.092335+05:30"
   },
   "Ce2e8481": {
    "id": "Ce2e8481",
@@ -52,7 +53,8 @@
    "category": "பொது",
    "score": 3.0,
    "power_cut": false,
-   "listed_at": "2026-12-13T00:34:13.430768+05:30"
+   "listed_at": "2026-12-13T00:34:13.430768+05:30",
+   "picked_at": "2026-12-13T04:36:53.092340+05:30"
   },
   "C5b42255": {
    "id": "C5b42255",
@@ -65,7 +67,8 @@
    "score": 10.0,
    "power_cut": false,
    "late_listed": true,
-   "listed_at": "2026-12-13T04:33:52.848024+05:30"
+   "listed_at": "2026-12-13T04:33:52.848024+05:30",
+   "picked_at": "2026-12-13T04:36:53.092315+05:30"
   },
   "Cbb29427": {
    "id": "Cbb29427",
@@ -77,7 +80,8 @@
    "category": "சாலை",
    "score": 6.0,
    "power_cut": false,
-   "listed_at": "2026-12-13T04:33:52.848024+05:30"
+   "listed_at": "2026-12-13T04:33:52.848024+05:30",
+   "picked_at": "2026-12-13T04:36:53.092319+05:30"
   },
   "C06df993": {
    "id": "C06df993",
@@ -92,7 +96,8 @@
    "alts": [
     "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/12/%E0%AE%B8%E0%AF%8D%E0%AE%B0%E0%AF%80%E0%AE%B0%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AE%AE%E0%AF%8D-%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AE%BF%E0%AE%B2%E0%AF%8D-%E0%AE%9A%E0%AF%86%E0%AE%B3%E0%AE%B0%E0%AE%BF%E0%AE%95%E0%AF%8A%E0%AE%A3%E0%AF%8D%E0%AE%9F%E0%AF%88-%E0%AE%85%E0%AE%B2%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AE%BE%E0%AE%B0%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%BF%E0%AE%B2%E0%AF%8D-%E0%AE%A8%E0%AE%AE%E0%AF%8D%E0%AE%AA%E0%AF%86%E0%AE%B0%E0%AF%81%E0%AE%AE%E0%AE%BE%E0%AE%B3%E0%AF%8D-%E0%AE%9A%E0%AF%87%E0%AE%B5%E0%AF%88"
    ],
-   "listed_at": "2026-12-13T04:33:52.848024+05:30"
+   "listed_at": "2026-12-13T04:33:52.848024+05:30",
+   "picked_at": "2026-12-13T04:36:53.092331+05:30"
   }
  },
  "rounds": {
@@ -595,8 +600,24 @@
    ],
    "sent": false,
    "deadline": "2026-12-13T05:33:52.848024+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 5 of 5 by insights",
+    "ids": [
+     "C5b42255",
+     "Cbb29427",
+     "C06df993",
+     "Cb1f6609",
+     "Ce2e8481"
+    ],
+    "at": "2026-12-13T04:36:53.092300+05:30"
+   },
+   "written": [
+    "C06df993",
+    "C5b42255",
+    "Cb1f6609",
+    "Cbb29427",
+    "Ce2e8481"
+   ]
   }
  },
  "retry": {
