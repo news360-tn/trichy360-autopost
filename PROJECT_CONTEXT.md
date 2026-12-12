@@ -87,34 +87,34 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-11 | `ab93811` | Facebook limit: a repeated limit doubles the pause up to 24 h; the power-cut log says what MyEB gave |
-| 2026-12-11 | `f092e0a` | stories shared / Instagram pause |
-| 2026-12-11 | `9b64bc7` | Power-cut sources: News18 galleries back (only while readable), Daily Thanthi / Maalaimalar / Hindu Tamil, MyEB as a signal |
-| 2026-12-11 | `77506a2` | Bug sweep: daily-cap waits are not 'not posted', stuck 'Awaiting images' news expires once |
-| 2026-12-11 | `02eae87` | Source links: district guard by link and place, one post per source + event, Source line always, summary pages marked, aggregators refused |
-| 2026-12-11 | `4268e9f` | stories shared / Instagram pause |
-| 2026-12-11 | `bce4355` | Power cuts: read the cut day right, judge duplicates by day + areas, count writer failures, daily report |
-| 2026-12-11 | `ee1e31c` | stories shared / Instagram pause |
-| 2026-12-11 | `ca820c8` | stories shared / Instagram pause |
-| 2026-12-11 | `5208cd2` | stories shared / Instagram pause |
-| 2026-12-11 | `c9c6d56` | stories shared / Instagram pause |
-| 2026-12-11 | `5ea2f3c` | pick: written and posted |
-| 2026-12-11 | `ec5bb15` | pick: picked news saved |
-| 2026-12-11 | `cf6fd17` | pick: picked news saved |
-| 2026-12-11 | `97495c4` | pick: list sent |
-| 2026-12-11 | `9d77ed5` | stories shared / Instagram pause |
-| 2026-12-11 | `ccdcd1e` | stories shared / Instagram pause |
-| 2026-12-11 | `41a9b75` | stories shared / Instagram pause |
-| 2026-12-11 | `c2a5fc2` | stories shared / Instagram pause |
-| 2026-12-11 | `aae9fdb` | stories shared / Instagram pause |
-| 2026-12-11 | `3e8e09f` | stories shared / Instagram pause |
-| 2026-12-11 | `3d5d84f` | stories shared / Instagram pause |
-| 2026-12-11 | `63f5bb2` | stories shared / Instagram pause |
-| 2026-12-11 | `54785a3` | stories shared / Instagram pause |
-| 2026-12-11 | `c46fc47` | stories shared / Instagram pause |
-| 2026-12-11 | `1d43363` | stories shared / Instagram pause |
-| 2026-12-11 | `fd6d1ef` | stories shared / Instagram pause |
-| 2026-12-11 | `9d3cc6b` | stories shared / Instagram pause |
-| 2026-12-11 | `0fd8afa` | stories shared / Instagram pause |
-| 2026-12-11 | `587257b` | stories shared / Instagram pause |
+| 2026-12-12 | `9a01fe8` | Stories: no adult ages, family told as relation + count, name only the main person |
+| 2026-12-12 | `67c5261` | stories shared / Instagram pause |
+| 2026-12-12 | `dce1a89` | stories shared / Instagram pause |
+| 2026-12-12 | `5deae4f` | stories shared / Instagram pause |
+| 2026-12-12 | `1719cf6` | stories shared / Instagram pause |
+| 2026-12-12 | `554345e` | facebook RN-443 |
+| 2026-12-12 | `1ceb7f9` | posted RN-443 |
+| 2026-12-12 | `eafe8a3` | stories shared / Instagram pause |
+| 2026-12-12 | `d0c33f2` | stories shared / Instagram pause |
+| 2026-12-12 | `db1258a` | stories shared / Instagram pause |
+| 2026-12-12 | `4b1a715` | powercut: notices written |
+| 2026-12-12 | `7cf0042` | facebook RN-440 |
+| 2026-12-12 | `708525e` | posted RN-440 |
+| 2026-12-12 | `cc94448` | stories shared / Instagram pause |
+| 2026-12-12 | `393e4e4` | stories shared / Instagram pause |
+| 2026-12-12 | `501c0a4` | stories shared / Instagram pause |
+| 2026-12-12 | `090495a` | facebook RN-437 |
+| 2026-12-12 | `5341d43` | posted RN-437 |
+| 2026-12-12 | `b908f41` | stories shared / Instagram pause |
+| 2026-12-12 | `aa5f045` | rasipalan posted |
+| 2026-12-12 | `38d971d` | stories shared / Instagram pause |
+| 2026-12-12 | `b45abf5` | stories shared / Instagram pause |
+| 2026-12-12 | `eae5226` | stories shared / Instagram pause |
+| 2026-12-12 | `a71c55d` | facebook RN-438 |
+| 2026-12-12 | `4284e9a` | posted RN-438 |
+| 2026-12-12 | `fdf048c` | stories shared / Instagram pause |
+| 2026-12-12 | `09c0cb4` | powercut: notices written |
+| 2026-12-12 | `ceff3d0` | stories shared / Instagram pause |
+| 2026-12-12 | `00dd8e4` | pick: written and posted |
+| 2026-12-12 | `65f9d89` | pick: list sent |
 <!-- recent-changes:end -->
