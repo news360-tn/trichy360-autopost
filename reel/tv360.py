@@ -105,7 +105,7 @@ TPL_CSS = """
 #brk,#loc{line-height:66px;font-size:36px}
 #loc svg{width:29px;height:29px}
 #win .pic{object-position:50% 36%}      /* faces and tower tops sit in the upper middle of AI pictures */
-#hlbox{left:160px;top:966px;width:750px;height:220px;      /* the white shape is slanted: line 2 must end before x 910 */
+#hlbox{left:166px;top:966px;width:790px;height:220px;      /* the white shape is slanted: line 2 must end before x 910 */
 background:transparent;box-shadow:none;padding:0;display:flex;align-items:center;z-index:20}
 #hlbox:before,#hlbox:after{display:none}
 #hl{font-size:72px;line-height:1.14;color:#0A0A0A;width:100%}
@@ -143,7 +143,7 @@ window.fitAll=function(){
  try{
   const px=(e,k)=>parseFloat(getComputedStyle(e)[k]);
   const hl=$('hl'), hb=px(hl,'fontSize'), hr=px(hl,'lineHeight')/hb;
-  for(let fs=hb; fs>=40; fs-=4){hl.style.fontSize=fs+'px'; if(hl.offsetHeight<=fs*hr*(fs>=56?2:3)+2) break;}      // 2 lines down to 56px, a very long headline 3 lines (never 4)
+  for(let fs=hb; fs>=40; fs-=4){hl.style.fontSize=fs+'px'; if(hl.offsetHeight<=fs*hr*(fs>=48?2:3)+2) break;}      // 2 lines down to 48px, a very long headline 3 lines
   const tg=$('tags'), tb=px(tg.querySelector('div')||tg,'fontSize');
   for(let fs=tb; fs>=22; fs-=3){tg.querySelectorAll('div').forEach(d=>d.style.fontSize=fs+'px'); if(tg.scrollWidth<=968) break;}
   const ft=$('ft'), fb=px(ft,'fontSize'); ft.style.whiteSpace='nowrap';
