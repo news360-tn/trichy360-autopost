@@ -92,7 +92,7 @@ body{font-family:'NST',sans-serif;color:#fff;position:relative}
 # owner 12 Dec: templates the owner designs (reel/assets/tv/<name>.png, 1080x1920, the picture window cut to transparent). The news picture sits
 # BELOW the template and shows through the window; text sits above both. All four templates share one layout (window x 29-1050 y 255-920,
 # white headline shape y 959-1194, body y 1215-1560, handle bar y 1780+). A new template with another layout = its own CSS string here.
-def layout_css(wt, wb, st, sb):
+def layout_css(wt, wb, st, sb, open_bottom=False):
     """the CSS of a template from its own measurements: picture window top / bottom (wt, wb) and white headline shape top / bottom
     (st, sb), in px of the 1080x1920 canvas. The window is x 29-1050 and the body (fact bar, subtitles, source) runs below the shape."""
     return f"""
@@ -112,6 +112,7 @@ def layout_css(wt, wb, st, sb):
 #hlbox:before,#hlbox:after{{display:none}}
 #hl{{font-size:72px;line-height:1.14;color:#0A0A0A;width:100%}}
 #prog{{top:{sb + 8}px;height:6px;z-index:21}}
+#prog{{display:none}}      /* owner 12 Dec: no moving time line */
 #fact{{top:{sb + 32}px;min-height:104px;background:var(--y);box-shadow:0 6px 20px rgba(0,0,0,.45)}}
 #fact b{{width:72px;background:var(--k)}} #fact b:after{{border-left-color:var(--y)}}
 #ft{{color:var(--k);font-size:45px;width:850px}}
@@ -123,11 +124,18 @@ def layout_css(wt, wb, st, sb):
 #ename{{top:830px;font-size:66px}} #etag{{top:918px;font-size:32px}}
 #efol{{left:220px;top:1086px;width:640px;height:92px;font-size:40px;line-height:92px}}
 #esay{{left:90px;top:1214px;font-size:40px;line-height:56px}}
-"""
+""" + (f"""
+#fact{{top:{sb + 38}px;min-height:124px;padding:14px 26px 14px 96px}}
+#fact b{{width:78px}} #fact b:after{{border-left-width:26px;border-top-width:18px;border-bottom-width:18px}}
+#ft{{font-size:58px;line-height:1.2;width:870px}}
+#sub{{top:{sb + 252}px;font-size:84px;line-height:110px}}
+#foot{{top:{sb + 490}px;font-size:32px}}
+""" if open_bottom else "")
 
 
 # owner 12 Dec: "template_news" (black, little red) is the template of ordinary news; "template_red" is kept as a spare
-TEMPLATES = {"template_news": layout_css(297, 952, 990, 1202), "template_red": layout_css(255, 920, 959, 1194),
+# owner 12 Dec evening: the fort and the social bar are cut out of template_news - the body text uses that space (open_bottom)
+TEMPLATES = {"template_news": layout_css(297, 952, 990, 1202, open_bottom=True), "template_red": layout_css(255, 920, 959, 1194),
              "template_breaking": layout_css(255, 920, 959, 1194), "template_power": layout_css(255, 920, 959, 1194)}
 END_TEMPLATE = "template_end"
 
@@ -153,9 +161,12 @@ window.fitAll=function(){
   const tg=$('tags'), tb=px(tg.querySelector('div')||tg,'fontSize');
   for(let fs=tb; fs>=22; fs-=3){tg.querySelectorAll('div').forEach(d=>d.style.fontSize=fs+'px'); if(tg.scrollWidth<=968) break;}
   const ft=$('ft'), fb=px(ft,'fontSize'); ft.style.whiteSpace='nowrap';
-  D.factFs=D.fact.map(b=>{ft.textContent=b; for(let fs=fb; fs>=fb-8; fs-=3){ft.style.fontSize=fs+'px'; if(ft.scrollWidth<=854) return [fs,0];} return [fb-8,1];});
+  D.factFs=D.fact.map(b=>{ft.textContent=b; for(let fs=fb; fs>=fb-8; fs-=3){ft.style.fontSize=fs+'px'; if(ft.scrollWidth<=px(ft,'width')) return [fs,0];}
+    ft.style.whiteSpace='normal';      // a long fact: 2 lines, smaller until it fits in 2 (never 3 - the subtitles sit right below)
+    let fs=fb-8; for(; fs>=30; fs-=2){ft.style.fontSize=fs+'px'; if(ft.offsetHeight<=fs*px(ft,'lineHeight')/fs*2+2) break;}
+    ft.style.whiteSpace='nowrap'; return [fs,1];});
   ft.textContent=''; ft.dataset.i='';
-  const fo=$('foot'); for(const fs of [24,22,20]){fo.style.fontSize=fs+'px'; if(fo.scrollWidth<=968) break;}
+  const fo=$('foot'), fob=px(fo,'fontSize'); for(const fs of [fob,fob-2,fob-4]){fo.style.fontSize=fs+'px'; if(fo.scrollWidth<=968) break;}
   const sb=$('sub'), m=$('meas'), sf=px(sb,'fontSize'), sl=px(sb,'lineHeight'), lim=sl*2+2;
   m.style.fontSize=sf+'px'; m.style.lineHeight=sl+'px';
   D.words.forEach(ws=>{let cur=[];
