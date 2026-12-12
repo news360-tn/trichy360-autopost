@@ -149,6 +149,20 @@ def report_due(now, rep_runs):
     return False
 
 
+DAILY_FROM, DAILY_TO = 40, 12 * 60      # owner 12 Dec: the daily posted-news summary (00:10 IST) - GitHub sent 11 Dec's at 3:25 PM
+
+
+def daily_report_due(now, rep_runs, sent_day):
+    """True 00:40-12:00 IST when yesterday's daily summary is not saved as sent and no report run is queued / running or started in
+    the last 40 min. rep_runs None (this repo has no posted_report.yml): never. posted_report.py itself never sends a day twice"""
+    if rep_runs is None:
+        return False
+    ist = now.astimezone(IST)
+    hm = ist.hour * 60 + ist.minute
+    yday = (ist - d.timedelta(days=1)).strftime("%Y-%m-%d")
+    return DAILY_FROM <= hm < DAILY_TO and sent_day != yday and not busy(rep_runs, now, 40)
+
+
 def clean_due(now, clean_runs, minutes=390):
     """the Cloudinary clean-up has not started for 6 h 30 min (its schedule is every 6 hours)"""
     return clean_runs is not None and not busy(clean_runs, now, minutes)
@@ -235,6 +249,14 @@ def main():
                   None, runs("cloudclean.yml"), all_paused(now), None, top5, top5_runs, runs("powercut.yml"))
     if lowcar_due(now, runs("lowcar.yml")) and not all_paused(now):      # owner 11 Dec: the 09:00 / 18:00 news carousel
         todo.append("lowcar.yml")
+    rep_runs = runs("posted_report.yml")      # owner 12 Dec: only news360 has it (None elsewhere)
+    if rep_runs is not None:
+        try:
+            sent_day = json.loads(raw("poster/report_state.json") or "{}").get("daily", "")
+        except ValueError:
+            sent_day = ""
+        if daily_report_due(now, rep_runs, sent_day):
+            todo.append("posted_report.yml day")
     print(f"watchdog {now.astimezone(IST):%H:%M} IST: rasipalan posted={rasi} gold posted={gold} afternoon check={pm} round={round_wf}"
           f" -> {todo or 'nothing due'}")
     for wf in todo:
@@ -254,6 +276,8 @@ def main():
             start(wf, "dry=false", "keep_hours=48")
         elif wf == "posted_report.yml":
             start(wf)
+        elif wf == "posted_report.yml day":      # owner 12 Dec: the daily summary only (one e-mail with every news posted that day)
+            start("posted_report.yml", "day=true")
         elif wf == "top5.yml":
             start(wf, "dry=0")
         elif wf == "powercut.yml":

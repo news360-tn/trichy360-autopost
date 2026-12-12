@@ -52,3 +52,37 @@ class StopEmails12Dec(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DailySummary12Dec(unittest.TestCase):
+    """owner 12 Dec: the daily posted-news e-mail (one a day) stays - and the watchdog sends it when GitHub is late (11 Dec's came at 3:25 PM)"""
+
+    def test_watchdog_daily_due(self):
+        import watchdog as w
+        t = lambda h, m: w.d.datetime(2026, 12, 13, h, m, tzinfo=w.IST)
+        old = [("completed", t(0, 0) - w.d.timedelta(hours=5))]
+        self.assertTrue(w.daily_report_due(t(0, 45), old, "2026-12-11"))       # yesterday (12 Dec) not sent yet
+        self.assertFalse(w.daily_report_due(t(0, 45), old, "2026-12-12"))      # already sent
+        self.assertFalse(w.daily_report_due(t(0, 20), old, "2026-12-11"))      # GitHub's own 00:10 run gets its chance first
+        self.assertFalse(w.daily_report_due(t(12, 30), old, "2026-12-11"))     # not in the afternoon
+        self.assertFalse(w.daily_report_due(t(0, 45), [("in_progress", t(0, 30))], "2026-12-11"))
+        self.assertFalse(w.daily_report_due(t(0, 45), None, ""))               # repo without posted_report.yml
+
+    def test_report_sends_a_day_once(self):
+        p = ROOT / "poster" / "posted_report.py"
+        if not p.exists():
+            return
+        import tempfile
+        import posted_report as pr
+        with tempfile.TemporaryDirectory() as tmp:
+            st = Path(tmp) / "report_state.json"
+            now = pr.datetime(2026, 12, 12, 9, 55, tzinfo=pr.timezone.utc)      # 3:25 PM IST: GitHub's late run of 11 Dec's summary
+            st.write_text(json.dumps({"last": "2026-12-12T12:58:00+00:00", "daily": "2026-12-11"}), encoding="utf-8")
+            sent = []
+            with mock.patch.object(pr, "STATE", st), mock.patch.object(pr, "datetime", mock.Mock(now=lambda tz=None: now)), \
+                 mock.patch.object(pr, "collect", side_effect=AssertionError("must not collect again")):
+                import promo
+                with mock.patch.object(promo, "hub_post", side_effect=lambda *a: sent.append(a)):
+                    pr.main(daily=True)
+            self.assertEqual(sent, [])
+            self.assertEqual(pr.daily_day(now), "2026-12-11")
