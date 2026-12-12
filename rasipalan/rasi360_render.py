@@ -107,7 +107,7 @@ def anim(s0, steps, first=False):
 
 def top(p, date, a):
     """owner 9 Dec: the one 360° badge - no page logo or name (one collab reel for the group's 4 pages)"""
-    return (f'<div class="top"><div class="deco">{G.dial()}</div><div{a("logo")}>{G.logo360(98, p)}</div>'
+    return (f'<div class="top"><div class="deco">{G.dial()}</div><div class="tl"{a("logo")}>{G.logo360(98, p)}</div>'
             f'<div class="brand"{a("brand")}><b>இன்றைய ராசிபலன்</b><small>DAILY RASI PALAN</small></div>'
             f'<div class="date"{a("date")}>{E(date)}</div></div>')
 

@@ -78,8 +78,8 @@ body{{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:'
 .deco{{position:absolute;right:-230px;top:120px;width:470px;height:470px;pointer-events:none;opacity:.35;z-index:1}}
 .deco i{{position:absolute;border-radius:50%;border-style:solid}}
 .top{{position:absolute;left:44px;right:44px;top:34px;display:flex;align-items:center;gap:22px;z-index:5}}
-.top img{{width:126px;height:126px;border-radius:50%;object-fit:cover;border:5px solid {ring};box-shadow:0 0 0 3px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.6)}}
-.brand{{font:900 {bsize}px/1 'NST';font-style:italic;letter-spacing:-1px;white-space:nowrap;text-shadow:0 4px 14px rgba(0,0,0,.6)}}
+.top img{{order:9;width:126px;height:126px;border-radius:50%;object-fit:cover;border:5px solid {ring};box-shadow:0 0 0 3px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.6)}}
+.brand{{margin-right:auto;font:900 {bsize}px/1 'NST';font-style:italic;letter-spacing:-1px;white-space:nowrap;text-shadow:0 4px 14px rgba(0,0,0,.6)}}
 .brand b{{color:#FFD233;font:900 {bsize2}px 'CT';font-style:italic;margin-left:4px}}
 .brand:after{{content:'';display:block;height:6px;margin-top:6px;border-radius:6px;background:linear-gradient(90deg,transparent,#E3151B 25%,#E3151B 75%,transparent)}}
 .vbar{{width:3px;height:80px;background:rgba(255,255,255,.7);margin:0 6px}}

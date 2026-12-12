@@ -161,8 +161,8 @@ body{{position:relative;font-family:'Mukta','BalooL',sans-serif;color:#3a1408;ba
 
     def header(s):
         D, G = s.c[0], s.c[2]
-        return (f'<div style="position:absolute;top:150px;left:62px;right:62px;display:flex;align-items:center;justify-content:space-between">'
-                f'<div style="display:flex;align-items:center;gap:16px"><img src="{s.x["logo"]}" style="width:112px;height:112px;border-radius:50%;box-shadow:0 0 0 4px {G}">'
+        return (f'<div style="position:absolute;top:150px;left:62px;right:62px;display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between">'
+                f'<div style="display:flex;flex-direction:row-reverse;align-items:center;gap:16px"><img src="{s.x["logo"]}" style="width:112px;height:112px;border-radius:50%;box-shadow:0 0 0 4px {G}">'
                 f'<div class="h nw" style="font-size:38px;color:{D}">{s.x["brand"]}</div></div>'
                 f'<div class="pill nw" style="font-weight:700;font-size:25px;padding:12px 26px;border-radius:999px">{s.x["p"]["date_ta"]} · {s.x["p"]["weekday"]}</div></div>')
 
@@ -297,8 +297,8 @@ body{{position:relative;font-family:'Mukta','BalooL',sans-serif;color:#1c1c1c;ba
 
     def brand(s):
         p = s.x["p"]
-        return (f'<div style="position:absolute;top:84px;left:36px;right:36px;display:flex;justify-content:space-between;align-items:center">'
-                f'<div style="display:flex;align-items:center;gap:14px"><img src="{s.x["logo"]}" style="width:100px;height:100px;border-radius:50%">'
+        return (f'<div style="position:absolute;top:84px;left:36px;right:36px;display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center">'
+                f'<div style="display:flex;flex-direction:row-reverse;align-items:center;gap:14px"><img src="{s.x["logo"]}" style="width:100px;height:100px;border-radius:50%">'
                 f'<div class="h nw" style="font-size:36px;color:{s.RED}">{s.x["brand"]}</div></div>'
                 f'<div class="nw" style="font-weight:700;font-size:26px">{p["date_ta"]} · {p["weekday"]}</div></div>')
 

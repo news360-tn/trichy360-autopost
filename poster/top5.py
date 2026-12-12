@@ -123,7 +123,7 @@ def page_html(p, items, segs, dur):
               f'<div class="f">Follow @{E(p["handle"])}</div></div>')
     css = f"""
 body{{margin:0;width:{W}px;height:{H}px;overflow:hidden;background:{MAROON};font-family:'Noto Sans Tamil',sans-serif}}
-.band{{position:absolute;left:0;right:0;top:0;height:260px;z-index:9;display:flex;align-items:flex-end;gap:24px;padding:0 44px 16px;box-sizing:border-box;
+.band{{position:absolute;left:0;right:0;top:0;height:260px;z-index:9;display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:flex-end;gap:24px;padding:0 44px 16px;box-sizing:border-box;
  background:linear-gradient(180deg,{MAROON2},{MAROON})}}
 .band img{{width:136px;height:136px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px {GOLD}}}
 .band b{{color:#fff;font-size:58px;font-weight:900}} .band b i{{font-style:normal;color:{GOLD};font-family:'Catamaran'}}
