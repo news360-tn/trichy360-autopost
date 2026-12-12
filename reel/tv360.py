@@ -1,0 +1,255 @@
+"""owner 12 Dec: premium TV-news look for news reels - red, yellow, black and white only; one news per reel (no ticker of other news).
+A full page like design360 (not a layer): the voice, timing and length stay exactly as in reel4.py; only the screen changes.
+
+1080x1920, every part inside y 285-1635 (free on Instagram, Facebook and YouTube Shorts, and inside the 4:5 feed):
+  header y 250: red slanted page badge "திருச்சி 360" + yellow "செய்திகள்" + round logo (right); black date chip under it;
+                a thin yellow line under the header grows with the reel (progress)
+  photo:        full screen, slow push-in, a red/yellow TV stinger wipe when the picture changes
+  y 1000:       tag row - red "முக்கிய செய்தி" (serious news only: death, murder, badly hurt) + yellow location tag
+  y 1072:       lower-third headline - white box, black bold text, red bar on the left (2 lines; steps down only when it does not fit)
+  y 1290:       red fact bar, white text - the key fact of the sentence being spoken (wipes in when it changes)
+  y 1406:       subtitles - the spoken words, white, the word being spoken in yellow (2 lines at most, cut by measurement)
+  y 1580:       "Source: paper"
+  opening:      0-0.6 s a red + yellow wipe across the screen, the headline box slides in (the cover frame at 0.9 s is complete)
+  end card:     from end_t - black with red / yellow stripes, the logo, page name, yellow FOLLOW button, the closing words
+poster/config.json "reel_look": "tv" (or REEL_LOOK=tv) switches it on; any other value keeps the current look.
+  page(spec, shots, sents, caps, end_t, total, page, outro, ai=False) -> html with window.renderAt(t), window.fitAll(), window.DUR"""
+import html as _h
+import json
+import os
+import re
+from pathlib import Path
+
+E = _h.escape
+HERE = Path(__file__).resolve().parent
+_TA = "஀-௿"
+SERIOUS = re.compile(rf"உயிரிழ|உயிர்\s*இழ|பலியா|பலி(?![{_TA}])|இறந்த|இறப்பு|சடல|படுகாய|கொலை(?!\s*(?:மிரட்ட|முயற்சி|வெறி))")
+
+CSS = """
+:root{--r:#E10600;--rd:#A30400;--y:#FFD000;--k:#0A0A0A;--w:#FFFFFF}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+body{font-family:'NST',sans-serif;color:#fff;position:relative}
+.pic{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;opacity:0;will-change:transform,opacity}
+#tshade{position:absolute;left:0;top:0;width:1080px;height:560px;z-index:5;background:linear-gradient(180deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.45) 55%,rgba(0,0,0,0) 100%)}
+#bshade{position:absolute;left:0;top:860px;width:1080px;height:1060px;z-index:5;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.72) 22%,rgba(0,0,0,.92) 48%,#000 100%)}
+#hdr{position:absolute;left:56px;top:250px;height:84px;display:flex;align-items:stretch;z-index:20}
+#brand{background:var(--r);transform:skewX(-14deg);padding:0 34px;display:flex;align-items:center;box-shadow:0 6px 22px rgba(0,0,0,.5)}
+#brand span{transform:skewX(14deg);font:800 44px/1 'NST';color:var(--w);white-space:nowrap;letter-spacing:.5px}
+#brand2{background:var(--y);transform:skewX(-14deg);padding:0 26px;margin-left:-2px;display:flex;align-items:center}
+#brand2 span{transform:skewX(14deg);font:800 30px/1 'NST';color:var(--k);white-space:nowrap}
+#plogo{position:absolute;left:916px;top:244px;width:104px;height:104px;border-radius:50%;background:#000;border:5px solid var(--w);
+ box-shadow:0 0 0 5px var(--r),0 6px 22px rgba(0,0,0,.6);overflow:hidden;z-index:20}
+#plogo img{width:100%;height:100%;object-fit:cover;display:block}
+#chip{position:absolute;left:56px;top:352px;height:50px;padding:0 20px 0 16px;background:rgba(0,0,0,.82);border-left:6px solid var(--y);
+ display:flex;align-items:center;gap:14px;font:700 26px/1 'NST';color:var(--w);white-space:nowrap;z-index:20}
+#chip i{width:14px;height:14px;border-radius:50%;background:var(--r);display:block;box-shadow:0 0 10px var(--r)}
+#aitag{position:absolute;right:56px;top:372px;padding:6px 12px;background:rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.5);
+ font:600 18px/1 'NST';color:#fff;z-index:20}
+#prog{position:absolute;left:0;top:230px;height:6px;width:0;background:var(--y);z-index:21;box-shadow:0 0 10px rgba(255,208,0,.8)}
+#tags{position:absolute;left:56px;top:1000px;height:60px;display:flex;gap:0;z-index:20}
+#brk{background:var(--r);color:var(--w);font:800 30px/60px 'NST';padding:0 22px;white-space:nowrap;display:flex;align-items:center;gap:12px}
+#brk i{width:14px;height:14px;background:var(--w);border-radius:50%;display:block}
+#loc{background:var(--y);color:var(--k);font:800 30px/60px 'NST';padding:0 22px;white-space:nowrap;display:flex;align-items:center;gap:10px}
+#loc svg{width:24px;height:24px;fill:var(--k)}
+#hlbox{position:absolute;left:56px;top:1072px;width:968px;background:var(--w);z-index:20;padding:20px 28px 22px 44px;box-shadow:0 10px 30px rgba(0,0,0,.55)}
+#hlbox:before{content:'';position:absolute;left:0;top:0;bottom:0;width:18px;background:var(--r)}
+#hlbox:after{content:'';position:absolute;left:18px;bottom:0;height:6px;width:var(--u,0%);background:var(--y)}
+#hl{font-weight:800;font-size:62px;line-height:1.22;color:var(--k)}
+#fact{position:absolute;left:56px;top:1290px;width:968px;min-height:88px;background:var(--r);z-index:20;display:flex;align-items:center;
+ padding:12px 26px 12px 88px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+#fact b{position:absolute;left:0;top:0;bottom:0;width:66px;background:var(--y);display:flex;align-items:center;justify-content:center}
+#fact b:after{content:'';border-left:22px solid var(--k);border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:6px}
+#ft{display:block;width:854px;font-weight:800;font-size:36px;line-height:1.22;color:var(--w)}
+#sub{position:absolute;left:56px;top:1406px;width:968px;font:700 40px/56px 'NST';color:var(--w);z-index:20;text-shadow:0 2px 8px #000,0 0 2px #000}
+#sub .on{color:var(--y)}
+#foot{position:absolute;left:56px;top:1580px;width:968px;font:600 24px/30px 'NST';color:rgba(255,255,255,.82);white-space:nowrap;z-index:20;
+ display:flex;align-items:center;gap:12px}
+#foot i{width:10px;height:30px;background:var(--y);display:block}
+#meas{position:absolute;left:-5000px;top:0;width:968px;font:700 40px/56px 'NST';visibility:hidden}
+#wipe{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:60;pointer-events:none;overflow:hidden}
+#wipe div{position:absolute;top:-200px;height:2400px;transform:skewX(-18deg)}
+#w1{width:900px;background:var(--r)} #w2{width:120px;background:var(--y)} #w3{width:60px;background:var(--w)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:40;pointer-events:none}
+#end{position:absolute;inset:0;z-index:50;background:#000;opacity:0;overflow:hidden}
+#end .st{position:absolute;top:-300px;height:2600px;transform:skewX(-18deg)}
+#e1{left:-260px;width:340px;background:var(--r)} #e2{left:110px;width:60px;background:var(--y)}
+#e3{left:930px;width:60px;background:var(--y)} #e4{left:1020px;width:340px;background:var(--r)}
+#elogo{position:absolute;left:340px;top:520px;width:400px;height:400px;border-radius:50%;overflow:hidden;border:10px solid var(--w);
+ box-shadow:0 0 0 12px var(--r),0 0 60px rgba(225,6,0,.6)}
+#elogo img{width:100%;height:100%;object-fit:cover;display:block}
+#ename{position:absolute;left:0;top:990px;width:1080px;text-align:center;font:800 76px/1.1 'NST';color:var(--w)}
+#etag{position:absolute;left:0;top:1090px;width:1080px;text-align:center;font:600 34px/1.2 'NST';color:var(--y)}
+#efol{position:absolute;left:290px;top:1180px;width:500px;height:100px;background:var(--y);color:var(--k);font:800 44px/100px 'NST';text-align:center;
+ transform:skewX(-12deg)}
+#efol span{display:block;transform:skewX(12deg)}
+#esay{position:absolute;left:90px;top:1340px;width:900px;text-align:center;font:700 38px/54px 'NST';color:var(--w)}
+"""
+
+PIN = '<svg viewBox="0 0 384 512"><path d="M172 501C27 291 0 269 0 192 0 86 86 0 192 0s192 86 192 192c0 77-27 99-172 309a24 24 0 0 1-40 0zM192 272a80 80 0 1 0 0-160 80 80 0 1 0 0 160z"/></svg>'
+
+JS = """
+const cl=x=>Math.max(0,Math.min(1,x)), ease=x=>1-Math.pow(1-x,3), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+function at(list,t){let k=-1;list.forEach((x,i)=>{if(t>=x.a)k=i});return k}
+D.sub=[]; D.factFs=[];
+const $=id=>document.getElementById(id);
+window.fitAll=function(){
+ try{
+  const hl=$('hl'); for(const fs of [62,58,54,50,46]){hl.style.fontSize=fs+'px'; if(hl.offsetHeight<=fs*1.22*2+2) break;}
+  const tg=$('tags'); for(const fs of [30,27,24,22]){tg.querySelectorAll('div').forEach(d=>d.style.fontSize=fs+'px'); if(tg.scrollWidth<=968) break;}
+  const ft=$('ft'); ft.style.whiteSpace='nowrap';
+  D.factFs=D.fact.map(b=>{ft.textContent=b; for(const fs of [36,33,30]){ft.style.fontSize=fs+'px'; if(ft.scrollWidth<=854) return [fs,0];} return [30,1];});
+  ft.textContent=''; ft.dataset.i='';
+  const fo=$('foot'); for(const fs of [24,22,20]){fo.style.fontSize=fs+'px'; if(fo.scrollWidth<=968) break;}
+  const m=$('meas'), lim=56*2+2;
+  D.words.forEach(ws=>{let cur=[];
+    ws.forEach(w=>{const nx=cur.concat([w]); m.textContent=nx.map(x=>x[0]).join(' ');
+      if(cur.length&&m.offsetHeight>lim){D.sub.push({a:cur[0][1],w:cur}); cur=[w];} else cur=nx;});
+    if(cur.length) D.sub.push({a:cur[0][1],w:cur});});
+  if(!D.sub.length) D.sub.push({a:0,w:[]});
+ }catch(e){}
+};
+window.renderAt=function(t){
+ try{
+  if(!D.sub.length) fitAll();
+  // the picture: full screen, slow push-in (direction alternates per shot)
+  let ai=D.shots.length-1; D.shots.forEach((s,i)=>{if(t>=s.a&&t<s.b)ai=i});
+  for(let i=0;i<D.n;i++){const e=$('p'+i);if(e){e.style.opacity=0;e.style.zIndex=0}}
+  const a=D.shots[ai], pv=ai>0?D.shots[ai-1]:null, k=t-a.a, chg=pv&&pv.img!==a.img;
+  const el=$('p'+a.img), pr=cl((t-a.a)/Math.max(1,(a.b-a.a)));
+  if(el){el.style.opacity=1; el.style.zIndex=2;
+    const s=ai%2?1.10-0.07*pr:1.03+0.07*pr, x=(ai%3-1)*14*pr; el.style.transform='translateX('+x+'px) scale('+s+')';}
+  // TV stinger on a picture change: a red + yellow slab crosses the screen in 0.45 s, a short white flash under it
+  const w=$('wipe'); let wp=-1;
+  if(t<0.6) wp=t/0.6; else if(chg&&k<0.45) wp=k/0.45;
+  if(wp>=0){w.style.display='block'; const x=-1300+eio(wp)*2700;
+    $('w1').style.left=x+'px'; $('w2').style.left=(x+930)+'px'; $('w3').style.left=(x+1080)+'px';}
+  else w.style.display='none';
+  $('flash').style.opacity=(chg&&k<0.3)?0.35*(1-k/0.3):0;
+  // opening: header drops in, the tag row and the headline box slide in from the left, the yellow underline runs across
+  const o1=ease(cl((t-0.15)/0.35)), o2=ease(cl((t-0.25)/0.4)), o3=ease(cl((t-0.35)/0.4));
+  $('hdr').style.transform='translateY('+(-120*(1-o1))+'px)'; $('hdr').style.opacity=o1;
+  $('plogo').style.transform='scale('+(0.4+0.6*o1)+')'; $('plogo').style.opacity=o1;
+  $('chip').style.opacity=o2;
+  $('tags').style.transform='translateX('+(-1100*(1-o2))+'px)';
+  $('hlbox').style.transform='translateX('+(-1100*(1-o3))+'px)';
+  $('hlbox').style.setProperty('--u',(100*ease(cl((t-0.6)/0.5)))+'%');
+  const bk=$('brk'); if(bk) bk.querySelector('i').style.opacity=(Math.floor(t*2)%2)?0.25:1;
+  $('chip').querySelector('i').style.opacity=(Math.floor(t*1.6)%2)?0.3:1;
+  $('prog').style.width=(1080*cl(t/D.end_t))+'px';
+  // the red fact bar: the key fact of the sentence being spoken, wiped in from the left when it changes
+  const si=Math.max(0,at(D.sents,t)), bi=Math.min(si,D.fact.length-1), ft=$('ft'), fb=$('fact');
+  if(bi>=0&&ft.dataset.i!==String(bi)){const f=D.factFs[bi]||[36,0]; ft.textContent=D.fact[bi]; ft.style.fontSize=f[0]+'px';
+    ft.style.whiteSpace=f[1]?'normal':'nowrap'; ft.dataset.i=bi;}
+  const fst=(bi>0&&D.fact[bi]!==D.fact[bi-1])?D.sents[bi].a:0.55, fp=ease(cl((t-fst)/0.3));
+  fb.style.clipPath='inset(0 '+(100*(1-fp))+'% 0 0)';
+  // subtitles: the words being spoken, the current word in yellow
+  const ci=Math.max(0,at(D.sub,t)), sp=$('sub'), g=D.sub[ci];
+  if(sp.dataset.i!==String(ci)){sp.innerHTML=g.w.map((x,j)=>'<span data-j="'+j+'">'+x[0].replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span>').join(' '); sp.dataset.i=ci;}
+  let cw=-1; g.w.forEach((x,j)=>{if(t>=x[1])cw=j});
+  sp.querySelectorAll('span').forEach((s,j)=>{s.className=j===cw?'on':''});
+  sp.style.opacity=t<0.7?0:1;
+  // end card
+  const ep=ease(cl((t-D.end_t)/0.4)), en=$('end');
+  en.style.opacity=ep; en.style.display=ep>0?'block':'none';
+  if(ep>0){$('elogo').style.transform='scale('+(0.6+0.4*ep)+') rotate('+(-20*(1-ep))+'deg)';
+    $('efol').style.transform='skewX(-12deg) scale('+(1+0.04*Math.sin((t-D.end_t)*6))+')';
+    ['e1','e2'].forEach(id=>$(id).style.marginLeft=(-300*(1-ep))+'px'); ['e3','e4'].forEach(id=>$(id).style.marginLeft=(300*(1-ep))+'px');
+    if(D.outro){let cw2=-1; D.outro.forEach((x,j)=>{if(t>=x[1])cw2=j});
+      $('esay').innerHTML=D.outro.map((x,j)=>'<span style="color:'+(j===cw2?'#FFD000':'#fff')+'">'+x[0].replace(/</g,'&lt;')+'</span>').join(' ');}}
+ }catch(e){}
+};
+window.DUR=D.total;
+"""
+
+
+def on():
+    """the TV look is on only when REEL_LOOK / poster/config.json "reel_look" says "tv" (never the "reel_design" key - it stays "v4")"""
+    v = os.environ.get("REEL_LOOK", "")
+    if not v:
+        try:
+            v = json.loads((HERE.parent / "poster" / "config.json").read_text(encoding="utf-8")).get("reel_look", "")
+        except Exception:
+            v = ""
+    return str(v or "").lower() == "tv"
+
+
+def screen(t):
+    """the spoken form of the page name back to the screen form"""
+    return str(t or "").replace("த்ரீ சிக்ஸ்டி", "360").replace("திரீ சிக்ஸ்டி", "360")
+
+
+def serious(spec):
+    """the red 'முக்கிய செய்தி' tag: only on serious news (a death, a murder, people badly hurt)"""
+    if spec.get("breaking") is not None:
+        return bool(spec.get("breaking"))
+    text = " ".join([str(x) for x in (spec.get("hook") or [])] + [str(spec.get("mini") or ""), str(spec.get("cb_head") or "")])
+    return bool(SERIOUS.search(text))
+
+
+def facts(spec, sents):
+    """the red bar for each sentence: its key fact; a sentence without one keeps the last fact (the first: the hook's 2nd line)"""
+    hook = spec.get("hook") or []
+    last = str(hook[1]).strip() if len(hook) > 1 else ""
+    out = []
+    for s in sents:
+        f = s.get("band") or s.get("fact") or ""
+        f = f.strip() if isinstance(f, str) else (str(f.get("text") or "").strip() if isinstance(f, dict) else "")
+        last = f or last
+        out.append(last)
+    if not any(out):
+        out = [str(hook[0] if hook else spec.get("mini") or "")] * len(sents)
+    first = next((x for x in out if x), "")
+    return [x or first for x in out]
+
+
+def words(caps, sents):
+    """the spoken words (screen form) of each news sentence with their start times"""
+    ws = [(screen(w[0]), float(w[1])) for g in caps for w in g["words"]]
+    return [[w for w in ws if s["a"] - 0.05 <= w[1] < s["b"] + 0.05] for s in sents]
+
+
+def outro_words(caps, outro):
+    """the closing line's words for the end card (spoken words when the captions have them, else the text at once)"""
+    if not outro or not outro.get("text"):
+        return []
+    ws = [(screen(w[0]), float(w[1])) for g in caps for w in g["words"] if float(w[1]) >= float(outro["a"]) - 0.05]
+    return ws or [(screen(outro["text"]), float(outro["a"]))]
+
+
+def page(spec, shots, sents, caps, end_t, total, pg, outro=None, ai=False):
+    import reel as R
+    fonts = R.ff("NST", "noto-sans-tamil", [600, 700, 800])
+    logo = (R.KIT / pg["logo"]).as_posix()
+    imgs = spec["images"]
+    layers = "".join(f'<img class="pic" id="p{i}" src="file://{Path(p).resolve().as_posix()}">' for i, p in enumerate(imgs))
+    hook = spec.get("hook") or []
+    head = str(spec.get("cb_head") or (hook[0] if hook else "") or spec.get("mini") or "")
+    news = [s for s in sents if not outro or float(s["a"]) < float(outro["a"]) - 0.01]
+    sl = [{"a": float(s["a"]), "b": float(s["b"])} for s in news]
+    data = {"total": float(total), "end_t": float(end_t), "n": len(imgs), "shots": shots, "sents": sl,
+            "fact": facts(spec, news), "words": words(caps, news), "outro": outro_words(caps, outro)}
+    name = str(pg.get("name", ""))
+    loc = str(spec.get("location") or "").strip()
+    tags = (f'<div id="brk"><i></i>முக்கிய செய்தி</div>' if serious(spec) else "") + (f'<div id="loc">{PIN}{E(loc)}</div>' if loc else "")
+    foot = f'<i></i>Source: {E(str(spec["source"]))}' if spec.get("source") else ""
+    return f"""<!doctype html><html><head><meta charset="utf-8"><style>{fonts}{CSS}</style></head><body>
+{layers}<div id="flash"></div><div id="tshade"></div><div id="bshade"></div>
+<div id="prog"></div>
+<div id="hdr"><div id="brand"><span>{E(name)}</span></div><div id="brand2"><span>செய்திகள்</span></div></div>
+<div id="plogo"><img src="file://{logo}"></div>
+<div id="chip"><i></i>{E(str(spec.get("date") or ""))}</div>
+{'<div id="aitag">AI Illustration</div>' if ai else ''}
+<div id="tags">{tags}</div>
+<div id="hlbox"><div id="hl">{E(head)}</div></div>
+<div id="fact"><b></b><span id="ft"></span></div>
+<div id="sub"></div><div id="meas"></div>
+<div id="foot">{foot}</div>
+<div id="end"><div class="st" id="e1"></div><div class="st" id="e2"></div><div class="st" id="e3"></div><div class="st" id="e4"></div>
+<div id="elogo"><img src="file://{logo}"></div><div id="ename">{E(name)}</div><div id="etag">{E(str(pg.get("tagline", "")))}</div>
+<div id="efol"><span>FOLLOW செய்யுங்கள்</span></div><div id="esay"></div></div>
+<div id="wipe"><div id="w1"></div><div id="w2"></div><div id="w3"></div></div>
+<script>
+const D={json.dumps(data, ensure_ascii=False)};
+{JS}
+</script></body></html>"""
