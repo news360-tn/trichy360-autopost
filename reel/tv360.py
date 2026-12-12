@@ -97,22 +97,23 @@ TEMPLATES = {
 #win{position:absolute;left:28px;top:203px;width:1026px;height:559px;border-radius:28px;overflow:hidden;z-index:6;background:#000}
 #win .pic{width:100%;height:100%}
 #tpl{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:2}
-#hdr{left:44px;top:112px;height:72px}
-#brand span{font-size:38px} #brand2 span{font-size:26px}
-#plogo{left:936px;top:92px;width:104px;height:104px}
-#chip{left:56px;top:228px;height:44px;font-size:23px;z-index:21}
-#aitag{right:56px;top:700px;z-index:21}
+#hdr{left:44px;top:108px;height:76px}
+#brand span{font-size:42px} #brand2 span{font-size:29px}
+#plogo{left:930px;top:88px;width:112px;height:112px}
+#chip{left:58px;top:226px;height:50px;font-size:27px;z-index:21}
+#aitag{right:58px;top:228px;font-size:21px;padding:7px 14px;z-index:21}
 #prog{top:1110px;height:6px;z-index:21}
-#tags{left:56px;top:690px;height:56px;z-index:21}
-#brk,#loc{line-height:56px}
-#hlbox{left:136px;top:838px;width:810px;height:252px;background:transparent;box-shadow:none;padding:0;display:flex;align-items:center;z-index:20}
+#tags{left:56px;top:686px;height:62px;z-index:21}
+#brk,#loc{line-height:62px;font-size:33px}
+#loc svg{width:27px;height:27px}
+#hlbox{left:132px;top:836px;width:820px;height:256px;background:transparent;box-shadow:none;padding:0;display:flex;align-items:center;z-index:20}
 #hlbox:before,#hlbox:after{display:none}
-#hl{font-size:60px;line-height:1.2;color:#0A0A0A;width:100%}
-#fact{top:1166px;background:var(--y);box-shadow:0 6px 20px rgba(0,0,0,.45)}
-#fact b{background:var(--k)} #fact b:after{border-left-color:var(--y)}
-#ft{color:var(--k)}
-#sub{top:1288px;font-size:42px;line-height:58px}
-#foot{top:1456px}
+#hl{font-size:68px;line-height:1.2;color:#0A0A0A;width:100%}
+#fact{top:1160px;min-height:104px;background:var(--y);box-shadow:0 6px 20px rgba(0,0,0,.45)}
+#fact b{width:72px;background:var(--k)} #fact b:after{border-left-color:var(--y)}
+#ft{color:var(--k);font-size:41px;width:850px}
+#sub{top:1310px;font-size:54px;line-height:74px;text-shadow:0 3px 10px rgba(0,0,0,.7),0 0 3px #000}
+#foot{top:1500px;font-size:27px}
 """},
 }
 
@@ -125,13 +126,17 @@ D.sub=[]; D.factFs=[];
 const $=id=>document.getElementById(id);
 window.fitAll=function(){
  try{
-  const hl=$('hl'); for(const fs of [62,58,54,50,46]){hl.style.fontSize=fs+'px'; if(hl.offsetHeight<=fs*1.22*2+2) break;}
-  const tg=$('tags'); for(const fs of [30,27,24,22]){tg.querySelectorAll('div').forEach(d=>d.style.fontSize=fs+'px'); if(tg.scrollWidth<=968) break;}
-  const ft=$('ft'); ft.style.whiteSpace='nowrap';
-  D.factFs=D.fact.map(b=>{ft.textContent=b; for(const fs of [36,33,30]){ft.style.fontSize=fs+'px'; if(ft.scrollWidth<=854) return [fs,0];} return [30,1];});
+  const px=(e,k)=>parseFloat(getComputedStyle(e)[k]);
+  const hl=$('hl'), hb=px(hl,'fontSize'), hr=px(hl,'lineHeight')/hb;
+  for(let fs=hb; fs>=44; fs-=4){hl.style.fontSize=fs+'px'; if(hl.offsetHeight<=fs*hr*(fs>=56?2:3)+2) break;}      // 2 lines down to 56px, a very long headline 3 lines (never 4)
+  const tg=$('tags'), tb=px(tg.querySelector('div')||tg,'fontSize');
+  for(let fs=tb; fs>=22; fs-=3){tg.querySelectorAll('div').forEach(d=>d.style.fontSize=fs+'px'); if(tg.scrollWidth<=968) break;}
+  const ft=$('ft'), fb=px(ft,'fontSize'); ft.style.whiteSpace='nowrap';
+  D.factFs=D.fact.map(b=>{ft.textContent=b; for(let fs=fb; fs>=fb-8; fs-=3){ft.style.fontSize=fs+'px'; if(ft.scrollWidth<=854) return [fs,0];} return [fb-8,1];});
   ft.textContent=''; ft.dataset.i='';
   const fo=$('foot'); for(const fs of [24,22,20]){fo.style.fontSize=fs+'px'; if(fo.scrollWidth<=968) break;}
-  const m=$('meas'), lim=56*2+2;
+  const sb=$('sub'), m=$('meas'), sf=px(sb,'fontSize'), sl=px(sb,'lineHeight'), lim=sl*2+2;
+  m.style.fontSize=sf+'px'; m.style.lineHeight=sl+'px';
   D.words.forEach(ws=>{let cur=[];
     ws.forEach(w=>{const nx=cur.concat([w]); m.textContent=nx.map(x=>x[0]).join(' ');
       if(cur.length&&m.offsetHeight>lim){D.sub.push({a:cur[0][1],w:cur}); cur=[w];} else cur=nx;});
@@ -169,7 +174,7 @@ window.renderAt=function(t){
   $('prog').style.width=(1080*cl(t/D.end_t))+'px';
   // the red fact bar: the key fact of the sentence being spoken, wiped in from the left when it changes
   const si=Math.max(0,at(D.sents,t)), bi=Math.min(si,D.fact.length-1), ft=$('ft'), fb=$('fact');
-  if(bi>=0&&ft.dataset.i!==String(bi)){const f=D.factFs[bi]||[36,0]; ft.textContent=D.fact[bi]; ft.style.fontSize=f[0]+'px';
+  if(bi>=0&&ft.dataset.i!==String(bi)){const f=D.factFs[bi]||[parseFloat(getComputedStyle(ft).fontSize),0]; ft.textContent=D.fact[bi]; ft.style.fontSize=f[0]+'px';
     ft.style.whiteSpace=f[1]?'normal':'nowrap'; ft.dataset.i=bi;}
   const fst=(bi>0&&D.fact[bi]!==D.fact[bi-1])?D.sents[bi].a:0.55, fp=ease(cl((t-fst)/0.3));
   fb.style.clipPath='inset(0 '+(100*(1-fp))+'% 0 0)';
