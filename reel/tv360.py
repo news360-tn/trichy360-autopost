@@ -18,6 +18,7 @@ import html as _h
 import json
 import os
 import re
+import sys
 from pathlib import Path
 
 E = _h.escape
@@ -91,45 +92,50 @@ body{font-family:'NST',sans-serif;color:#fff;position:relative}
 # owner 12 Dec: templates the owner designs (reel/assets/tv/<name>.png, 1080x1920, the picture window cut to transparent). The news picture sits
 # BELOW the template and shows through the window; text sits above both. All four templates share one layout (window x 29-1050 y 255-920,
 # white headline shape y 959-1194, body y 1215-1560, handle bar y 1780+). A new template with another layout = its own CSS string here.
-TPL_CSS = """
-#tshade,#bshade{display:none}
-#win{position:absolute;left:22px;top:248px;width:1036px;height:680px;overflow:hidden;z-index:1;background:#000}
-#win .pic{width:100%;height:100%}
-#tpl{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:2}
-#hdr{left:44px;top:126px;height:76px}
-#brand span{font-size:46px} #brand2 span{font-size:31px}
-#plogo{left:924px;top:100px;width:120px;height:120px}
-#chip{left:60px;top:276px;height:54px;font-size:30px;z-index:21}
-#aitag{right:60px;top:280px;font-size:23px;padding:7px 14px;z-index:21}
-#tags{left:58px;top:844px;height:66px;z-index:21}
-#brk,#loc{line-height:66px;font-size:36px}
-#loc svg{width:29px;height:29px}
-#win .pic{object-position:50% 36%}      /* faces and tower tops sit in the upper middle of AI pictures */
-#hlbox{left:166px;top:966px;width:790px;height:220px;      /* the white shape is slanted: line 2 must end before x 910 */
-background:transparent;box-shadow:none;padding:0;display:flex;align-items:center;z-index:20}
-#hlbox:before,#hlbox:after{display:none}
-#hl{font-size:72px;line-height:1.14;color:#0A0A0A;width:100%}
-#prog{top:1202px;height:6px;z-index:21}
-#fact{top:1226px;min-height:104px;background:var(--y);box-shadow:0 6px 20px rgba(0,0,0,.45)}
-#fact b{width:72px;background:var(--k)} #fact b:after{border-left-color:var(--y)}
-#ft{color:var(--k);font-size:45px;width:850px}
-#sub{top:1366px;font-size:58px;line-height:78px;text-shadow:0 3px 10px rgba(0,0,0,.7),0 0 3px #000}
-#foot{top:1534px;font-size:28px}
-/* end card on its template */
-#end .st,#epanel{display:none}
-#eimg{position:absolute;left:0;top:0;width:1080px;height:1920px}
-#elogo{left:350px;top:420px;width:380px;height:380px;z-index:2}
-#ename{top:830px;font-size:66px} #etag{top:918px;font-size:32px}
-#efol{left:220px;top:1086px;width:640px;height:92px;font-size:40px;line-height:92px}
-#esay{left:90px;top:1214px;font-size:40px;line-height:56px}
+def layout_css(wt, wb, st, sb):
+    """the CSS of a template from its own measurements: picture window top / bottom (wt, wb) and white headline shape top / bottom
+    (st, sb), in px of the 1080x1920 canvas. The window is x 29-1050 and the body (fact bar, subtitles, source) runs below the shape."""
+    return f"""
+#tshade,#bshade{{display:none}}
+#win{{position:absolute;left:22px;top:{wt - 7}px;width:1036px;height:{wb - wt + 15}px;overflow:hidden;z-index:1;background:#000}}
+#win .pic{{width:100%;height:100%;object-position:50% 36%}}      /* faces and tower tops sit in the upper middle of AI pictures */
+#tpl{{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:2}}
+#hdr{{left:44px;top:{wt - 129}px;height:76px}}
+#brand span{{font-size:46px}} #brand2 span{{font-size:31px}}
+#plogo{{left:924px;top:{wt - 155}px;width:120px;height:120px}}
+#chip{{left:60px;top:{wt + 21}px;height:54px;font-size:30px;z-index:21}}
+#aitag{{right:60px;top:{wt + 25}px;font-size:23px;padding:7px 14px;z-index:21}}
+#tags{{left:58px;top:{wb - 76}px;height:66px;z-index:21}}
+#brk,#loc{{line-height:66px;font-size:36px}}
+#loc svg{{width:29px;height:29px}}
+#hlbox{{left:166px;top:{st + 7}px;width:790px;height:{sb - st - 15}px;background:transparent;box-shadow:none;padding:0;display:flex;align-items:center;z-index:20}}
+#hlbox:before,#hlbox:after{{display:none}}
+#hl{{font-size:72px;line-height:1.14;color:#0A0A0A;width:100%}}
+#prog{{top:{sb + 8}px;height:6px;z-index:21}}
+#fact{{top:{sb + 32}px;min-height:104px;background:var(--y);box-shadow:0 6px 20px rgba(0,0,0,.45)}}
+#fact b{{width:72px;background:var(--k)}} #fact b:after{{border-left-color:var(--y)}}
+#ft{{color:var(--k);font-size:45px;width:850px}}
+#sub{{top:{sb + 172}px;font-size:58px;line-height:78px;text-shadow:0 3px 10px rgba(0,0,0,.7),0 0 3px #000}}
+#foot{{top:{sb + 340}px;font-size:28px}}
+#end .st,#epanel{{display:none}}
+#eimg{{position:absolute;left:0;top:0;width:1080px;height:1920px}}
+#elogo{{left:350px;top:420px;width:380px;height:380px;z-index:2}}
+#ename{{top:830px;font-size:66px}} #etag{{top:918px;font-size:32px}}
+#efol{{left:220px;top:1086px;width:640px;height:92px;font-size:40px;line-height:92px}}
+#esay{{left:90px;top:1214px;font-size:40px;line-height:56px}}
 """
-TEMPLATES = {"template_red": TPL_CSS, "template_breaking": TPL_CSS, "template_power": TPL_CSS}
+
+
+# owner 12 Dec: "template_news" (black, little red) is the template of ordinary news; "template_red" is kept as a spare
+TEMPLATES = {"template_news": layout_css(297, 952, 990, 1202), "template_red": layout_css(255, 920, 959, 1194),
+             "template_breaking": layout_css(255, 920, 959, 1194), "template_power": layout_css(255, 920, 959, 1194)}
 END_TEMPLATE = "template_end"
 
 
+
 def template_for(topic):
-    """the template for a kind of news (research_free/learned.py topics): crime / accident -> breaking, power cut -> power, the rest red"""
-    return {"crime": "template_breaking", "accident": "template_breaking", "power_cut": "template_power"}.get(str(topic or ""), "template_red")
+    """the template for a kind of news (research_free/learned.py topics): crime / accident -> breaking, power cut -> power, the rest news"""
+    return {"crime": "template_breaking", "accident": "template_breaking", "power_cut": "template_power"}.get(str(topic or ""), "template_news")
 
 
 PIN = '<svg viewBox="0 0 384 512"><path d="M172 501C27 291 0 269 0 192 0 86 86 0 192 0s192 86 192 192c0 77-27 99-172 309a24 24 0 0 1-40 0zM192 272a80 80 0 1 0 0-160 80 80 0 1 0 0 160z"/></svg>'
@@ -264,9 +270,36 @@ def merge360(ws):
     return out
 
 
+def merge_parties(ws):
+    """the voice spells party short names letter by letter ('தி மு க'); the screen shows the paper's spelling (திமுக),
+    with an ending the voice split off joined back ('தி மு க வினர்' -> திமுகவினர்)"""
+    try:
+        sys.path.insert(0, str(HERE.parent / "research_free"))
+        from names import PARTIES
+    except Exception:
+        return ws
+    out, i = [], 0
+    while i < len(ws):
+        for short, letters in PARTIES:
+            n = len(letters.split())
+            seg = [w[0] for w in ws[i:i + n]]
+            if len(seg) == n and " ".join(seg[:-1]) == " ".join(letters.split()[:-1]) and seg[-1].rstrip(",.!?:;") == letters.split()[-1]:
+                word = short + seg[-1][len(letters.split()[-1]):]
+                nxt = ws[i + n][0] if i + n < len(ws) else ""
+                if word == short and re.match(r"^(வினர்|வின்|வுக்கு|வை|வும்|விடம்|வில்|வா|வோ)", nxt):
+                    word, n = short + nxt, n + 1
+                out.append((word, ws[i][1]))
+                i += n
+                break
+        else:
+            out.append(ws[i])
+            i += 1
+    return out
+
+
 def words(caps, sents):
     """the spoken words (screen form) of each news sentence with their start times"""
-    ws = [(screen(w[0]), float(w[1])) for g in caps for w in g["words"]]
+    ws = merge_parties([(screen(w[0]), float(w[1])) for g in caps for w in g["words"]])
     return [merge360([w for w in ws if s["a"] - 0.05 <= w[1] < s["b"] + 0.05]) for s in sents]
 
 

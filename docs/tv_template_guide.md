@@ -1,7 +1,16 @@
 # TV reel templates (reel/tv360.py)
 
-A template is ONE PNG, 1080x1920, saved as `reel/assets/tv/<name>.png`, plus one entry in `TEMPLATES` (reel/tv360.py) that says where the
-news picture window is and where the text goes (CSS). The picture sits ABOVE the template inside the window; text sits above both.
+A template is ONE PNG, 1080x1920, saved as `reel/assets/tv/<name>.png`, with the picture window cut to transparent, plus one line in
+`TEMPLATES` (reel/tv360.py): `layout_css(window_top, window_bottom, white_shape_top, white_shape_bottom)` - all other positions follow.
+The news picture sits BELOW the template (seen through the window); text sits above both.
+
+Templates now: `template_news` (black, low red - the normal one), `template_breaking` (crime / accident), `template_power` (power cut),
+`template_red`, and `template_end` (the closing card, no window). `template_for(topic)` picks one by news topic.
+
+| template | window top | window bottom | white shape top | white shape bottom |
+|---|---|---|---|---|
+| template_news | 297 | 952 | 990 | 1202 |
+| template_red / breaking / power | 255 | 920 | 959 | 1194 |
 
 Layout of `template_red` (1080x1920 px), keep these zones in a new template or tell the developer the new numbers:
 
