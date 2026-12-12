@@ -71,14 +71,6 @@ class ParrotInsideTheSharedArea(unittest.TestCase):      # owner 28 Nov: "parrot
             self.assertIn(k, src, k)
 
 
-class TopFive(unittest.TestCase):
-    def test_workflow_and_no_view_counts(self):
-        wf = (ROOT / ".github" / "workflows" / "top5.yml").read_text(encoding="utf-8")
-        self.assertIn('cron: "30 15 * * *"', wf)      # 21:00 IST, before the 22:00 night rule
-        src = (ROOT / "poster" / "top5.py").read_text(encoding="utf-8")
-        self.assertNotIn("பார்வைகள்", src)      # owner 28 Nov: no view count on the reel
-        self.assertIn("ig_paused_page(PAGE)", src)
-
 
 @unittest.skipUnless((ROOT / "poster" / "mapintro.py").exists(), "the map opening is on the Trichy page only")
 class MapOpening(unittest.TestCase):

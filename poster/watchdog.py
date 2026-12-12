@@ -196,27 +196,20 @@ def lowcar_due(now, lc_runs):
     return False
 
 
-TOP5_FROM, TOP5_TO = 21 * 60 + 5, 21 * 60 + 50      # owner 28 Nov: the Top 5 reel (top5.yml, 21:00 IST): started here when GitHub did not
-
-
 def decide(now, rasi, gold, rasi_runs, gold_runs, round_wf, round_runs, pm=None, yt_runs=None, clean_runs=None, paused=False, rep_runs=None,
-           top5=None, top5_runs=None, pc_runs=None, lc_runs=None):
+           top5=None, top5_runs=None, pc_runs=None, lc_runs=None):      # top5 / top5_runs: unused (owner 12 Dec: Top 5 removed)
     """pure decision (tested): which jobs to start now. rasi / gold / pm: posted_today() result; *_runs: runs()"""
     ist = now.astimezone(IST)
     hm = ist.hour * 60 + ist.minute
     todo = []
     if paused:      # owner 21 Nov: Instagram paused this page - no rasipalan / gold try now (it would make the limit longer)
-        rasi = gold = pm = top5 = None
+        rasi = gold = pm = None
     if rasi is False and 6 * 60 + 43 <= hm < 8 * 60 + 40 and not busy(rasi_runs, now, 40):      # owner 19 Nov: before 9 AM only
         todo.append("rasipalan.yml")
     if gold is False and 9 * 60 + 40 <= hm < 21 * 60 and not busy(gold_runs, now, 45):
         todo.append("goldrate.yml")
     elif gold is True and pm is not True and 15 * 60 + 40 <= hm < 18 * 60 and not busy(gold_runs, now, 45):
         todo.append("goldrate.yml pm")
-    # owner 28 Nov: on its first evening GitHub started the Top 5 schedule on none of the 7 pages. Not posted today, 21:05-21:50 IST and
-    # no Top 5 run in the last 45 minutes -> start it (it posts once a day: poster/top5.py keeps the date)
-    if top5 is False and TOP5_FROM <= hm < TOP5_TO and not busy(top5_runs, now, 45):
-        todo.append("top5.yml")
     if round_wf and round_runs and round_overdue(now, round_runs):
         todo.append(round_wf)
     slot = yt_due(now, yt_runs)
@@ -240,13 +233,9 @@ def main():
     gold = posted_today("goldrate/state", "posted_", today)
     pm = posted_today("goldrate/state", "pmcheck_", today)
     round_wf = "pick.yml" if runs("pick.yml") is not None else ("research_free.yml" if names("research_free/ENABLED") is not None or raw("research_free/ENABLED") is not None else "")
-    top5_runs = runs("top5.yml")      # None: this repo has no Top 5 job
-    top5 = posted_today("poster/top5_state", "", today)
-    if top5 is None and top5_runs is not None:
-        top5 = False      # no record yet: it was never posted
     # owner 12 Dec: the YouTube details e-mail and the 4-a-day posted report are no longer wanted - never started here (None)
     todo = decide(now, rasi, gold, runs("rasipalan.yml"), runs("goldrate.yml"), round_wf, runs(round_wf) if round_wf else None, pm,
-                  None, runs("cloudclean.yml"), all_paused(now), None, top5, top5_runs, runs("powercut.yml"))
+                  None, runs("cloudclean.yml"), all_paused(now), None, None, None, runs("powercut.yml"))
     if lowcar_due(now, runs("lowcar.yml")) and not all_paused(now):      # owner 11 Dec: the 09:00 / 18:00 news carousel
         todo.append("lowcar.yml")
     rep_runs = runs("posted_report.yml")      # owner 12 Dec: only news360 has it (None elsewhere)
@@ -278,8 +267,6 @@ def main():
             start(wf)
         elif wf == "posted_report.yml day":      # owner 12 Dec: the daily summary only (one e-mail with every news posted that day)
             start("posted_report.yml", "day=true")
-        elif wf == "top5.yml":
-            start(wf, "dry=0")
         elif wf == "powercut.yml":
             start(wf, "dry=0")
         elif wf == "lowcar.yml":

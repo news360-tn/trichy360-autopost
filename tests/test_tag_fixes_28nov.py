@@ -54,12 +54,6 @@ class NoRepeatedFacebookTag(unittest.TestCase):
             self.assertEqual(len(t), len(set(t)), given)
             self.assertEqual(t[-1], "#salem360")      # the page tag stays last
 
-    def test_top5_reel_gets_topic_district_and_page(self):
-        src = (ROOT / "poster" / "top5.py").read_text(encoding="utf-8")
-        self.assertIn('tags=["#இன்றையடாப்5", cfg["tags"][-2]]', src)
-        self.assertNotIn('tags=cfg["tags"][-2:]', src)
-        self.assertEqual(self.tags(self.TOP5, "#Salem360", tags=["#இன்றையடாப்5", "#Salem"]), ["#இன்றையடாப்5", "#Salem", "#Salem360"])
-
     def test_news_rasipalan_and_gold_are_as_before(self):
         news = "தலைப்பு\n\nவரி 1.\n\n#Salem #Omalur #SalemNews #சேலம் #Salem360"
         self.assertEqual(self.tags(news, "#Salem360", short=True, tamil_tag="#சேலம்"), ["#Omalur", "#SalemNews", "#சேலம்", "#Salem360"])

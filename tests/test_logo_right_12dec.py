@@ -10,6 +10,3 @@ def test_gold_and_rasi_logo_right():
     assert '<div class="tl"{a("logo")}>' in (ROOT / "rasipalan/rasi360_render.py").read_text(encoding="utf-8")
 
 
-def test_top5_logo_right():
-    band = re.search(r"\.band\{\{(.*?)\}\}", (ROOT / "poster/top5.py").read_text(encoding="utf-8"), re.S).group(1)
-    assert "flex-direction:row-reverse" in band and "justify-content:space-between" in band
