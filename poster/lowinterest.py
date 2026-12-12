@@ -6,7 +6,9 @@ page's normal views in the same week; 1.00 = normal). Each page has its own weak
 types that are weak on EVERY page (sports 0.52, awareness 0.56, welfare aid 0.59) are always added (COMMON).
 Urgent or much-watched kinds of news never wait for the carousel, whatever words they share (NEVER): a death, an accident, a crime,
 a case / complaint / allegation / quarrel, gold price, disease alerts, public hardship (அவதி, சிரமம்), a power cut, rain / flood, fire, jobs (words are stems: விபத் also catches விபத்தில்)."""
+import json
 import re
+from pathlib import Path
 from datetime import datetime, timedelta, timezone
 
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -55,10 +57,46 @@ def group(headline, keys):
     return next((k for k in keys if re.search(GROUPS[k][1], h)), "")
 
 
+def best_slot(cfg, hist=None, now=None):
+    """owner 12 Dec: the page's best carousel time from its OWN Instagram views (poster/insights/history.json, the last 21 days): among
+    lowcar.slot_choices (default 09:00 / 13:00 / 18:00 / 20:00) the one whose 2 hours had the highest median views (at least 5 posts);
+    else the first lowcar.at (default 18:00)."""
+    cfg = cfg or {}
+    at = cfg.get("at") or ["18:00"]
+    default = at if isinstance(at, str) else at[0]
+    choices = cfg.get("slot_choices") or ["09:00", "13:00", "18:00", "20:00"]
+    try:
+        if hist is None:
+            hist = json.loads((Path(__file__).resolve().parent / "insights" / "history.json").read_text(encoding="utf-8"))
+        rows = list(hist.values()) if isinstance(hist, dict) else list(hist)
+    except Exception:
+        return default
+    now = (now or datetime.now(IST)).astimezone(IST)
+    by = {c: [] for c in choices}
+    for r in rows:
+        try:
+            t = datetime.fromisoformat(str(r.get("t")).replace("Z", "+00:00").replace("+0000", "+00:00")).astimezone(IST)
+            v = int(r.get("views"))
+        except Exception:
+            continue
+        if not (now - timedelta(days=21) <= t <= now):
+            continue
+        m = t.hour * 60 + t.minute
+        for c in choices:
+            hh, mm = map(int, c.split(":"))
+            if hh * 60 + mm <= m < hh * 60 + mm + 120:
+                by[c].append(v)
+    import statistics
+    scored = [(statistics.median(v), c) for c, v in by.items() if len(v) >= 5]
+    return max(scored)[1] if scored else default
+
+
 def slots(cfg, day):
     """owner 10 Dec 23:40 ("morning one time, evening the remaining news - two times a day"): the carousel times on `day` (IST
     datetimes, earliest first), config lowcar.at - a list ["09:00", "18:00"] (a single "HH:MM" works too)"""
     at = (cfg or {}).get("at") or ["09:00", "18:00"]
+    if (cfg or {}).get("best_slot"):      # owner 12 Dec: one carousel a day, at the page's best time from its own views
+        at = [best_slot(cfg)]
     out = []
     for t in ([at] if isinstance(at, str) else list(at)):
         hh, mm = (str(t) + ":00").split(":")[:2]

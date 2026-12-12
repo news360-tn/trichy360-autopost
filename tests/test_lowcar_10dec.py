@@ -208,7 +208,8 @@ class Job(unittest.TestCase):
     def test_config(self):
         cfg = json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))["lowcar"]
         self.assertTrue(cfg["on"])
-        self.assertEqual(cfg["at"], ["09:00", "18:00"])      # owner 11 Dec
+        self.assertEqual(cfg["at"], ["18:00"])      # owner 12 Dec: one carousel a day (best_slot picks 16:00 / 18:00 / 20:00)
+        self.assertTrue(cfg["best_slot"])
         for p in getattr(P, "PAGES", (P.PAGE,)):
             self.assertTrue(set(cfg["groups"].get(p) or []) <= set(L.GROUPS), p)
         wf = (ROOT / ".github" / "workflows" / "lowcar.yml").read_text()

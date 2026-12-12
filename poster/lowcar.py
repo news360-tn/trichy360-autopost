@@ -96,7 +96,7 @@ def candidates(rows, slot, now):
         f = P.filed_at(r)
         if not f or f.astimezone(IST).date() != now.date() or f >= slot:
             continue
-        if not P.carousel_type(r) or not P.ready(r):
+        if not (P.carousel_type(r) or over_reel_limit(r)) or not P.ready(r):      # owner 12 Dec: also the news over the day's reel limit
             continue
         spec = spec_of(r)
         bad = [p for p in P.check_text(r, spec) if not p.startswith("empty reel script")]
@@ -105,6 +105,14 @@ def candidates(rows, slot, now):
             continue
         out.append(r)
     return sorted(out, key=lambda r: P.filed_at(r))
+
+
+def over_reel_limit(row):
+    """owner 12 Dec: a news the day's reel limit keeps back (post.cap_wait: 20 normal news, 25 in all) goes in the carousel instead"""
+    try:
+        return bool(getattr(P, "cap_wait", lambda r, p: "")(row, PAGE))
+    except Exception:
+        return False
 
 
 def chunks(rows, size):
@@ -335,6 +343,12 @@ def main():
     if not cand:
         log(f"no low-interest news waiting for the {slot:%H:%M} carousel")
         return 0
+    need = int(CFG.get("min", 1) or 1)
+    if len(cand) < need:      # owner 12 Dec: a carousel only with at least 5 news
+        log(f"only {len(cand)} news for the {slot:%H:%M} carousel (at least {need}) - no carousel")
+        return 0
+    if CFG.get("one_a_day"):      # owner 12 Dec: ONE carousel a day, at most `max` news (the oldest first)
+        cand = cand[:int(CFG.get("max", 7))]
     info = page_info()
     for part, grp in enumerate(chunks(cand, int(CFG.get("max", 7))), 1):
         try:

@@ -15,6 +15,10 @@ import datetime as d
 import json
 import os
 import subprocess
+import sys
+from pathlib import Path as d_path
+
+sys.path.insert(0, str(d_path(__file__).resolve().parent))
 
 IST = d.timezone(d.timedelta(hours=5, minutes=30))
 REPO = os.environ.get("GITHUB_REPOSITORY", "")
@@ -183,13 +187,23 @@ def powercut_due(now, pc_runs):
 LOWCAR_SLOTS = ((9, 0), (18, 0))      # owner 11 Dec: the news carousels (lowcar.yml) - GitHub started neither schedule on any page today
 
 
+def lowcar_slots(ist):
+    """owner 12 Dec: the page's carousel time(s) from config.json lowcar (one a day at its best time); LOWCAR_SLOTS when not readable"""
+    try:
+        cfg = json.loads((d_path(__file__).resolve().parent / "config.json").read_text(encoding="utf-8")).get("lowcar") or {}
+        import lowinterest
+        return tuple((s.hour, s.minute) for s in lowinterest.slots(cfg, ist.date()))
+    except Exception:
+        return LOWCAR_SLOTS
+
+
 def lowcar_due(now, lc_runs):
     """True 5-45 min after a carousel time when no carousel run is queued / running or started since that time. lowcar.py itself
     ends at once when that carousel is already posted or no low-interest news waits, and never posts later than 50 min after it"""
     if lc_runs is None:
         return False
     ist = now.astimezone(IST)
-    for h, m in LOWCAR_SLOTS:
+    for h, m in lowcar_slots(ist):
         t = ist.replace(hour=h, minute=m, second=0, microsecond=0)
         if t + d.timedelta(minutes=5) <= ist < t + d.timedelta(minutes=45):
             return not any(st in BUSY or x >= t for st, x in lc_runs)
