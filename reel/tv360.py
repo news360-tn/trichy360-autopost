@@ -88,34 +88,47 @@ body{font-family:'NST',sans-serif;color:#fff;position:relative}
 #esay{position:absolute;left:90px;top:1340px;z-index:2;width:900px;text-align:center;font:700 38px/54px 'NST';color:var(--w)}
 """
 
-# owner 12 Dec: templates the owner designs (reel/assets/tv/<name>.png, 1080x1920). "window" = where the news picture shows (x, y, w, h,
-# corner radius) - the picture sits ABOVE the template, clipped to it; the rest of the template (white headline shape, red body, handle bar)
-# is the template's own. Everything else is positioned by the CSS of the template. A new template = one PNG + one entry here.
-TEMPLATES = {
-    "template_red": {"window": (28, 203, 1026, 559, 28), "css": """
+# owner 12 Dec: templates the owner designs (reel/assets/tv/<name>.png, 1080x1920, the picture window cut to transparent). The news picture sits
+# BELOW the template and shows through the window; text sits above both. All four templates share one layout (window x 29-1050 y 255-920,
+# white headline shape y 959-1194, body y 1215-1560, handle bar y 1780+). A new template with another layout = its own CSS string here.
+TPL_CSS = """
 #tshade,#bshade{display:none}
-#win{position:absolute;left:28px;top:203px;width:1026px;height:559px;border-radius:28px;overflow:hidden;z-index:6;background:#000}
+#win{position:absolute;left:22px;top:248px;width:1036px;height:680px;overflow:hidden;z-index:1;background:#000}
 #win .pic{width:100%;height:100%}
 #tpl{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:2}
-#hdr{left:44px;top:108px;height:76px}
+#hdr{left:44px;top:126px;height:76px}
 #brand span{font-size:42px} #brand2 span{font-size:29px}
-#plogo{left:930px;top:88px;width:112px;height:112px}
-#chip{left:58px;top:226px;height:50px;font-size:27px;z-index:21}
-#aitag{right:58px;top:228px;font-size:21px;padding:7px 14px;z-index:21}
-#prog{top:1110px;height:6px;z-index:21}
-#tags{left:56px;top:686px;height:62px;z-index:21}
+#plogo{left:930px;top:104px;width:112px;height:112px}
+#chip{left:60px;top:276px;height:50px;font-size:27px;z-index:21}
+#aitag{right:60px;top:280px;font-size:21px;padding:7px 14px;z-index:21}
+#tags{left:58px;top:848px;height:62px;z-index:21}
 #brk,#loc{line-height:62px;font-size:33px}
 #loc svg{width:27px;height:27px}
-#hlbox{left:132px;top:836px;width:820px;height:256px;background:transparent;box-shadow:none;padding:0;display:flex;align-items:center;z-index:20}
+#hlbox{left:158px;top:966px;width:806px;height:220px;background:transparent;box-shadow:none;padding:0;display:flex;align-items:center;z-index:20}
 #hlbox:before,#hlbox:after{display:none}
-#hl{font-size:68px;line-height:1.2;color:#0A0A0A;width:100%}
-#fact{top:1160px;min-height:104px;background:var(--y);box-shadow:0 6px 20px rgba(0,0,0,.45)}
+#hl{font-size:66px;line-height:1.2;color:#0A0A0A;width:100%}
+#prog{top:1202px;height:6px;z-index:21}
+#fact{top:1228px;min-height:104px;background:var(--y);box-shadow:0 6px 20px rgba(0,0,0,.45)}
 #fact b{width:72px;background:var(--k)} #fact b:after{border-left-color:var(--y)}
 #ft{color:var(--k);font-size:41px;width:850px}
-#sub{top:1310px;font-size:54px;line-height:74px;text-shadow:0 3px 10px rgba(0,0,0,.7),0 0 3px #000}
-#foot{top:1500px;font-size:27px}
-"""},
-}
+#sub{top:1360px;font-size:54px;line-height:74px;text-shadow:0 3px 10px rgba(0,0,0,.7),0 0 3px #000}
+#foot{top:1526px;font-size:27px}
+/* end card on its template */
+#end .st,#epanel{display:none}
+#eimg{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#elogo{left:350px;top:420px;width:380px;height:380px;z-index:2}
+#ename{top:830px;font-size:66px} #etag{top:918px;font-size:32px}
+#efol{left:220px;top:1086px;width:640px;height:92px;font-size:40px;line-height:92px}
+#esay{left:90px;top:1214px;font-size:40px;line-height:56px}
+"""
+TEMPLATES = {"template_red": TPL_CSS, "template_breaking": TPL_CSS, "template_power": TPL_CSS}
+END_TEMPLATE = "template_end"
+
+
+def template_for(topic):
+    """the template for a kind of news (research_free/learned.py topics): crime / accident -> breaking, power cut -> power, the rest red"""
+    return {"crime": "template_breaking", "accident": "template_breaking", "power_cut": "template_power"}.get(str(topic or ""), "template_red")
+
 
 PIN = '<svg viewBox="0 0 384 512"><path d="M172 501C27 291 0 269 0 192 0 86 86 0 192 0s192 86 192 192c0 77-27 99-172 309a24 24 0 0 1-40 0zM192 272a80 80 0 1 0 0-160 80 80 0 1 0 0 160z"/></svg>'
 
@@ -269,12 +282,16 @@ def page(spec, shots, sents, caps, end_t, total, pg, outro=None, ai=False, templ
     logo = (R.KIT / pg["logo"]).as_posix()
     imgs = spec["images"]
     layers = "".join(f'<img class="pic" id="p{i}" src="file://{Path(p).resolve().as_posix()}">' for i, p in enumerate(imgs))
+    assets = HERE / "assets" / "tv"
     tpl = TEMPLATES.get(template or "")
-    if tpl and not (HERE / "assets" / "tv" / f"{template}.png").exists():
+    if tpl and not (assets / f"{template}.png").exists():
         tpl = None      # a template without its picture: the plain TV look
-    extra_css = tpl["css"] if tpl else ""
+    extra_css = tpl or ""
+    end_img = ""
     if tpl:
-        layers = f'<img id="tpl" src="file://{(HERE / "assets" / "tv" / (template + ".png")).as_posix()}"><div id="win">{layers}</div>'
+        layers = f'<div id="win">{layers}</div><img id="tpl" src="file://{(assets / (template + ".png")).as_posix()}">'
+        if (assets / f"{END_TEMPLATE}.png").exists():
+            end_img = f'<img id="eimg" src="file://{(assets / (END_TEMPLATE + ".png")).as_posix()}">'
     hook = spec.get("hook") or []
     head = str(spec.get("cb_head") or (hook[0] if hook else "") or spec.get("mini") or "")
     news = [s for s in sents if not outro or float(s["a"]) < float(outro["a"]) - 0.01]
@@ -297,7 +314,7 @@ def page(spec, shots, sents, caps, end_t, total, pg, outro=None, ai=False, templ
 <div id="fact"><b></b><span id="ft"></span></div>
 <div id="sub"></div><div id="meas"></div>
 <div id="foot">{foot}</div>
-<div id="end"><div class="st" id="e1"></div><div class="st" id="e2"></div><div class="st" id="e3"></div><div class="st" id="e4"></div>
+<div id="end">{end_img}<div class="st" id="e1"></div><div class="st" id="e2"></div><div class="st" id="e3"></div><div class="st" id="e4"></div>
 <div id="epanel"></div><div id="elogo"><img src="file://{logo}"></div><div id="ename">{E(name)}</div><div id="etag">{E(str(pg.get("tagline", "")))}</div>
 <div id="efol"><span>FOLLOW செய்யுங்கள்</span></div><div id="esay"></div></div>
 <div id="wipe"><div id="w1"></div><div id="w2"></div><div id="w3"></div></div>
