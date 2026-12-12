@@ -1,5 +1,13 @@
 # TV reel look (reel/tv360.py)
 
+**12 Dec night (owner: "the live design's text is good but it is not TV news"): `template="tvnews"` is the current choice.**
+Full-screen picture (zoom + pan) with the live reels' text style (weight 900, white with a thick black outline), and a TV graphics
+package at the bottom: red label tab (red "முக்கிய செய்தி" on serious news, black/yellow "மின்தடை" on power cuts), full-width white
+headline strap with a light sweep, yellow key-point strap, black info bar (logo, page, date, place). Source chip top-left, logo bug and
+"AI Illustration" top-right, district map with the town pin in the first scene. Scene 1: only the big outlined headline; the straps
+fly in after it. Subtitles sit on the picture above the straps.
+
+
 **12 Dec (owner): the default is now `template="pro"` - no template picture.** A fixed template shape did not suit headlines of different
 lengths, so the pro look draws everything in code and sizes it from the measured text of each news:
 

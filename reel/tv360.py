@@ -224,6 +224,93 @@ window.proLayout=function(){
 BOLT = '<svg viewBox="0 0 448 512"><path d="M349 0L80 288h136l-56 224 269-288H293L349 0z"/></svg>'
 POWER = re.compile(r"மின்\s*(?:தடை|வெட்டு|நிறுத்த)")
 
+
+# owner 12 Dec night: "the live design's text and headline are good but it does not look like TV news". The "tvnews" look: the picture
+# fills the whole screen (like the live reels), the text is drawn the live way (weight 900, white with a thick black outline), and a TV
+# graphics package sits at the bottom: a red label tab, a full-width white headline strap with a light sweep, a yellow key-point strap and
+# a black info bar (logo + page + date + place). Scene 1 shows only the big outlined headline over the picture; the straps fly in after it.
+TVN_CSS = """
+#win{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;z-index:1}
+#win .pic{width:100%;height:100%;object-position:50% 40%}
+#tshade{display:block;height:400px;z-index:5;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0))}
+#bshade{display:block;top:820px;height:1100px;z-index:5;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.45) 30%,rgba(0,0,0,.82) 62%,rgba(0,0,0,.92) 100%)}
+#hdr,#chip,#prog,#foot{display:none}
+#plogo{left:auto;right:36px;top:146px;width:128px;height:128px;border-width:5px;box-shadow:0 0 0 5px var(--y),0 8px 24px rgba(0,0,0,.6)}
+#aitag{right:36px;top:292px;font-size:22px;padding:7px 14px}
+#tags{left:0;height:62px;z-index:22}
+#ntab,#brk,#pwr{font:900 34px/62px 'NST';padding:0 26px 0 56px;white-space:nowrap;display:flex;align-items:center;gap:12px;clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,0 100%);padding-right:44px}
+#ntab{background:var(--r);color:var(--w)}
+#pwr{background:var(--k);color:var(--y);border:0}
+#pwr svg{width:28px;height:28px;fill:var(--y)}
+#hlbox{left:0;width:1080px;padding:20px 130px 22px 56px;background:linear-gradient(180deg,#FFFFFF 0%,#ECECEC 100%);box-shadow:0 -6px 24px rgba(0,0,0,.35);overflow:hidden;z-index:21}
+#hlbox:before{width:22px;background:var(--r)}
+#hlbox:after{left:0;height:6px;background:var(--y)}
+#hl{font:900 74px/1.16 'NST';color:#0A0A0A;text-wrap:balance}
+#shine{position:absolute;top:0;bottom:0;left:-400px;width:220px;transform:skewX(-20deg);background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.85),rgba(255,255,255,0));z-index:2}
+#fact{left:0;width:1080px;min-height:0;background:var(--y);padding:14px 130px 14px 104px;box-shadow:none;z-index:21}
+#fact b{width:80px;background:var(--k)} #fact b:after{border-left-color:var(--y);border-left-width:26px;border-top-width:18px;border-bottom-width:18px}
+#ft{color:var(--k);font:900 50px/1.2 'NST';width:846px}
+#ibar{position:absolute;left:0;top:1572px;width:1080px;height:70px;background:#0A0A0A;border-top:4px solid var(--y);z-index:21;display:flex;align-items:center;gap:16px;padding:0 140px 0 30px;
+ font:900 30px/1 'NST';color:var(--w);white-space:nowrap;overflow:hidden}
+#ibar img{width:50px;height:50px;border-radius:50%;object-fit:cover;border:2px solid var(--y)}
+#ibar i{width:5px;height:34px;background:var(--y);display:block;transform:skewX(-14deg)}
+#ibar .pl{color:var(--y);display:flex;align-items:center;gap:8px} #ibar .pl svg{width:26px;height:26px;fill:var(--y)}
+#sub{left:56px;width:884px;font:900 78px/100px 'NST';color:#fff;-webkit-text-stroke:13px #000;paint-order:stroke fill;text-shadow:0 6px 18px rgba(0,0,0,.6);z-index:20}
+#sub span{display:inline-block;transform-origin:50% 85%}
+#meas{width:884px;font-weight:900}
+#intro{display:flex;left:0;top:820px;width:1080px;height:740px;padding:0 56px 40px;flex-direction:column;justify-content:flex-end;background:transparent;z-index:23}
+#ihl{font:900 112px/1.14 'NST';width:900px;color:#fff;-webkit-text-stroke:15px #000;paint-order:stroke fill;text-shadow:0 10px 30px rgba(0,0,0,.55);text-wrap:balance}
+#ihl .w{display:inline-block}
+#ihl2{margin-top:26px;align-self:flex-start;background:var(--y);color:var(--k);font:900 56px/1.2 'NST';padding:10px 26px;max-width:940px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#w1{background:var(--k)} #w2{background:var(--y)} #w3{background:var(--w)}
+#e1,#e4{background:#1B1B1B} #e2,#e3{background:var(--y)}
+#epanel{border-top-color:var(--y);border-bottom-color:var(--y);background:#0A0A0A}
+#elogo{box-shadow:0 0 0 12px var(--y),0 0 70px rgba(255,208,0,.45)}
+#src{position:absolute;left:36px;top:160px;z-index:21;background:rgba(0,0,0,.72);border-left:6px solid var(--y);padding:10px 18px;font:800 26px/1 'NST';color:#fff;white-space:nowrap}
+#src b{color:var(--y);font-weight:900}
+#tmap{position:absolute;right:36px;top:340px;width:270px;z-index:21;background:rgba(10,10,10,.82);border:3px solid var(--y);padding:10px 10px 0;opacity:0}
+#tmap svg{width:246px;height:246px;display:block;overflow:visible}
+#tmd{fill:rgba(255,208,0,0);stroke:var(--y);stroke-width:3;stroke-linejoin:round}
+#tmdot{fill:var(--r);stroke:#fff;stroke-width:3} .tmr{fill:none;stroke:var(--r);stroke-width:4}
+#tmap .lb{margin:6px -10px 0;background:var(--y);color:var(--k);font:900 23px/1.2 'NST';text-align:center;padding:8px 6px}
+#tmap .osm{position:absolute;right:6px;bottom:-22px;font:500 13px 'NST';color:rgba(255,255,255,.6)}
+"""
+
+TVN_JS = """
+window.tvLayout=function(){
+ const px=(e,k)=>parseFloat(getComputedStyle(e)[k]), hb=$('hlbox'), fa=$('fact'), ft=$('ft');
+ const H1=hb.offsetHeight; let FH=0;
+ D.fact.forEach((b,i)=>{const f=D.factFs[i]; ft.textContent=b; ft.style.fontSize=f[0]+'px'; ft.style.whiteSpace=f[1]?'normal':'nowrap'; FH=Math.max(FH,fa.offsetHeight);});
+ ft.textContent=''; ft.dataset.i='';
+ const IB=1572, fT=IB-FH, hT=fT-H1, tT=hT-62, SH=px($('sub'),'lineHeight')*2;
+ fa.style.top=fT+'px'; hb.style.top=hT+'px'; $('tags').style.top=tT+'px'; $('sub').style.top=(tT-28-SH)+'px';
+ D.ftop=fT;
+ const ib=$('ibar'); for(const fs of [30,28,26,24]){ib.style.fontSize=fs+'px'; if(ib.scrollWidth<=ib.clientWidth) break;}
+ const ih=$('ihl'), i2=$('ihl2'), IH=740-40, l=px(ih,'lineHeight')/px(ih,'fontSize');
+ if(i2){i2.style.whiteSpace='nowrap'; if(i2.scrollWidth>940){i2.style.whiteSpace='normal'; i2.style.fontSize='46px';}}
+ const room=()=>ih.offsetHeight+(i2?i2.offsetHeight+26:0)<=IH;
+ let ok=0; for(let fs=112; fs>=72; fs-=4){ih.style.fontSize=fs+'px'; if(ih.offsetHeight<=fs*l*3+2&&room()){ok=1;break;}}
+ if(!ok) for(let fs=72; fs>=52; fs-=4){ih.style.fontSize=fs+'px'; if(room()) break;}
+};
+window.tvAnim=function(t){
+ const I=D.iend||0, k=t-I;
+ // straps fly in after the intro: tab from the left, headline strap wipes, key point strap wipes, a light sweeps the headline every 4 s
+ const a1=ease(cl((k-0.05)/0.3)), a2=ease(cl((k-0.15)/0.4));
+ $('tags').style.transform='translateX('+(-700*(1-a1))+'px)';
+ $('hlbox').style.transform='none'; $('hlbox').style.clipPath='inset(0 '+(100*(1-a2))+'% 0 0)';
+ $('hlbox').style.setProperty('--u',ease(cl((k-0.4)/0.5)));
+ const sc=((k-0.8)%4+4)%4, sh=$('shine'); sh.style.left=(k>0.8&&sc<0.9?-400+sc/0.9*1700:-400)+'px';
+ const ib=$('intro'), io=ease(cl((t-I+0.3)/0.3)); ib.style.transform='translateX('+(-1100*io)+'px)'; ib.style.opacity=1;
+ const ibr=ease(cl((t-0.1)/0.4)); $('ibar').style.transform='translateY('+(80*(1-ibr))+'px)';
+ // the district map (first scene, as in the live reels): the outline draws, the pin drops and pulses
+ const m=$('tmap'); if(m){const end=Math.max(2.5,I); m.style.opacity=ease(cl((t-0.2)/0.3))*(1-cl((t-end+0.3)/0.3));
+  const pa=$('tmd'), L=pa.getTotalLength(); pa.style.strokeDasharray=L; pa.style.strokeDashoffset=L*(1-ease(cl((t-0.2)/0.8))); pa.style.fill='rgba(255,208,0,'+(0.18*cl((t-0.8)/0.4))+')';
+  const d=$('tmdot'); if(d){const dp=cl((t-0.9)/0.35), bk=dp<1?1-Math.pow(1-dp,3)*(1+1.7*0):1; d.setAttribute('opacity',dp>0?1:0); d.setAttribute('transform','translate(0,'+(-50*(1-ease(dp)))+')');
+   for(let i=0;i<2;i++){const ph=((t-1.3-i*0.6)%1.2+1.2)%1.2/1.2, r=$('tmr'+i); r.setAttribute('r',8+36*ph); r.setAttribute('opacity',t>1.3+i*0.6?0.9*(1-ph):0);}}}
+ $('plogo').style.transform='scale('+(0.4+0.6*ease(cl((t-0.15)/0.35)))+')';
+};
+"""
+
 PIN = '<svg viewBox="0 0 384 512"><path d="M172 501C27 291 0 269 0 192 0 86 86 0 192 0s192 86 192 192c0 77-27 99-172 309a24 24 0 0 1-40 0zM192 272a80 80 0 1 0 0-160 80 80 0 1 0 0 160z"/></svg>'
 
 JS = """
@@ -260,6 +347,7 @@ window.fitAll=function(){
     for(let fs=ibs; fs>=60; fs-=4){ih.style.fontSize=fs+'px'; if(ih.offsetHeight<=fs*ilh*3+2) break;}
     const i2=$('ihl2'); if(i2){i2.style.whiteSpace='nowrap'; for(let fs=px(i2,'fontSize'); fs>=36; fs-=3){i2.style.fontSize=fs+'px'; if(i2.scrollWidth<=960) break;}}}
   if(window.proLayout) proLayout();
+  if(window.tvLayout) tvLayout();
  }catch(e){}
 };
 window.renderAt=function(t){
@@ -310,6 +398,7 @@ window.renderAt=function(t){
     const q=j===cw?cl((t-g.w[j][1])/0.28):1; s.style.transform='scale('+(1+0.14*Math.sin(Math.PI*q)*(j===cw?1:0))+')';});
   const gq=g.w.length?ease(cl((t-g.w[0][1]+0.05)/0.22)):1; sp.style.transform='translateY('+(36*(1-gq))+'px)';
   sp.style.opacity=t<0.7+I?0:1;
+  if(window.tvAnim) tvAnim(t);
   // end card
   const ep=ease(cl((t-D.end_t)/0.4)), en=$('end');
   en.style.opacity=ep; en.style.display=ep>0?'block':'none';
@@ -432,6 +521,10 @@ def page(spec, shots, sents, caps, end_t, total, pg, outro=None, ai=False, templ
     if tpl and not (assets / f"{template}.png").exists():
         tpl = None      # a template without its picture: the plain TV look
     extra_css = tpl or ""
+    tvn = template == "tvnews"
+    if tvn:
+        extra_css = TVN_CSS
+        layers = f'<div id="win">{layers}</div>'
     pro = template == "pro"
     if pro:
         extra_css = PRO_CSS
@@ -449,18 +542,35 @@ def page(spec, shots, sents, caps, end_t, total, pg, outro=None, ai=False, templ
             "fact": facts(spec, news), "words": words(caps, news), "outro": outro_words(caps, outro)}
     name = str(pg.get("name", ""))
     loc = str(spec.get("location") or "").strip()
-    power = pro and not serious(spec) and POWER.search(" ".join(str(x) for x in hook) + " " + str(spec.get("mini") or ""))
+    power = (pro or tvn) and not serious(spec) and POWER.search(" ".join(str(x) for x in hook) + " " + str(spec.get("mini") or ""))
     tags = (f'<div id="brk"><i></i>முக்கிய செய்தி</div>' if serious(spec) else "") + (f'<div id="pwr">{BOLT}மின்தடை</div>' if power else "") + (f'<div id="loc">{PIN}{E(loc)}</div>' if loc else "")
     foot = f'<i></i>Source: {E(str(spec["source"]))}' if spec.get("source") else ""
-    return f"""<!doctype html><html><head><meta charset="utf-8"><style>{fonts}{CSS}{extra_css}</style></head><body class="{'pro' if pro else ''}">
+    tvn_extra = ""
+    if tvn:
+        tags = (f'<div id="brk"><i></i>முக்கிய செய்தி</div>' if serious(spec) else f'<div id="pwr">{BOLT}மின்தடை</div>' if power
+                else f'<div id="ntab">{E(name)} செய்திகள்</div>')
+        tvn_extra = (f'<div id="ibar"><img src="file://{logo}"><span>{E(name)}</span><i></i><span>{E(str(spec.get("date") or ""))}</span>'
+                     + (f'<i></i><span class="pl">{PIN}{E(loc)}</span>' if loc else "") + '</div>'
+                     + (f'<div id="src">Source: <b>{E(str(spec["source"]))}</b></div>' if spec.get("source") else ""))
+        try:
+            from reel4 import district_map
+            dm = district_map(loc)
+        except Exception:
+            dm = None
+        if dm:
+            path, tx, ty, label, credit = dm
+            pin = "" if tx is None else ("".join(f'<circle class="tmr" id="tmr{i}" cx="{tx}" cy="{ty}" r="8" opacity="0"/>' for i in range(2))
+                                         + f'<circle id="tmdot" cx="{tx}" cy="{ty}" r="13" opacity="0"/>')
+            tvn_extra += f'<div id="tmap"><svg viewBox="0 0 260 260"><path id="tmd" d="{path}"/>{pin}</svg><div class="lb">{label}</div><div class="osm">{E(credit)}</div></div>'
+    return f"""<!doctype html><html><head><meta charset="utf-8"><style>{fonts}{CSS}{extra_css}</style></head><body class="{'pro' if pro or tvn else ''}">
 {layers}<div id="flash"></div><div id="tshade"></div><div id="bshade"></div>
 <div id="prog"></div>
 <div id="hdr"><div id="brand"><span>{E(name)}</span></div><div id="brand2"><span>செய்திகள்</span></div></div>
 <div id="plogo"><img src="file://{logo}"></div>
 <div id="chip"><i></i>{E(str(spec.get("date") or ""))}</div>
 {'<div id="aitag">AI Illustration</div>' if ai else ''}
-<div id="tags">{tags}</div>
-<div id="hlbox"><div id="hl">{nb(head)}</div></div>
+<div id="tags">{tags}</div>{tvn_extra}
+<div id="hlbox">{'<div id="shine"></div>' if tvn else ''}<div id="hl">{nb(head)}</div></div>
 <div id="intro"><div id="ihl">{" ".join(f'<span class="w">{E(w)}</span>' for w in head.split())}</div>{f'<div id="ihl2">{E(str(hook[1]))}</div>' if len(hook) > 1 and str(hook[1]).strip() else ''}</div>
 <div id="fact"><b></b><span id="ft"></span></div>
 <div id="sub"></div><div id="meas"></div>
@@ -471,5 +581,5 @@ def page(spec, shots, sents, caps, end_t, total, pg, outro=None, ai=False, templ
 <div id="wipe"><div id="w1"></div><div id="w2"></div><div id="w3"></div></div>
 <script>
 const D={json.dumps(data, ensure_ascii=False)};
-{JS}{PRO_JS if pro else ""}
+{JS}{PRO_JS if pro else ""}{TVN_JS if tvn else ""}
 </script></body></html>"""
