@@ -47,6 +47,10 @@ body{font-family:'NST',sans-serif;color:#fff;position:relative}
 #chip i{width:14px;height:14px;border-radius:50%;background:var(--r);display:block;box-shadow:0 0 10px var(--r)}
 #aitag{position:absolute;right:56px;top:372px;padding:6px 12px;background:rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.5);
  font:600 18px/1 'NST';color:#fff;z-index:20}
+#intro{position:absolute;left:0;top:985px;width:1080px;height:700px;z-index:24;display:none;flex-direction:column;justify-content:center;
+ padding:0 60px;background:linear-gradient(180deg,#0B0B0B 0%,#050505 100%)}
+#ihl{font:800 104px/1.16 'NST';color:var(--w);text-shadow:0 4px 18px rgba(0,0,0,.6)}
+#ihl2{margin-top:30px;align-self:flex-start;background:var(--y);color:var(--k);font:800 56px/1.2 'NST';padding:10px 26px}
 #prog{position:absolute;left:0;top:230px;height:6px;width:0;background:var(--y);z-index:21;box-shadow:0 0 10px rgba(255,208,0,.8)}
 #tags{position:absolute;left:56px;top:1000px;height:60px;display:flex;gap:0;z-index:20}
 #brk{background:var(--r);color:var(--w);font:800 30px/60px 'NST';padding:0 22px;white-space:nowrap;display:flex;align-items:center;gap:12px}
@@ -64,6 +68,7 @@ body{font-family:'NST',sans-serif;color:#fff;position:relative}
 #ft{display:block;width:854px;font-weight:800;font-size:36px;line-height:1.22;color:var(--w)}
 #sub{position:absolute;left:56px;top:1406px;width:968px;font:700 40px/56px 'NST';color:var(--w);z-index:20;text-shadow:0 2px 8px #000,0 0 2px #000}
 #sub .on{color:var(--y)}
+#sub span,.nb{white-space:nowrap}      /* '59-ஆக' never breaks at its hyphen */
 #foot{position:absolute;left:56px;top:1580px;width:968px;font:600 24px/30px 'NST';color:rgba(255,255,255,.82);white-space:nowrap;z-index:20;
  display:flex;align-items:center;gap:12px}
 #foot i{width:10px;height:30px;background:var(--y);display:block}
@@ -92,7 +97,7 @@ body{font-family:'NST',sans-serif;color:#fff;position:relative}
 # owner 12 Dec: templates the owner designs (reel/assets/tv/<name>.png, 1080x1920, the picture window cut to transparent). The news picture sits
 # BELOW the template and shows through the window; text sits above both. All four templates share one layout (window x 29-1050 y 255-920,
 # white headline shape y 959-1194, body y 1215-1560, handle bar y 1780+). A new template with another layout = its own CSS string here.
-def layout_css(wt, wb, st, sb, open_bottom=False):
+def layout_css(wt, wb, st, sb, open_bottom=False, full_top=False):
     """the CSS of a template from its own measurements: picture window top / bottom (wt, wb) and white headline shape top / bottom
     (st, sb), in px of the 1080x1920 canvas. The window is x 29-1050 and the body (fact bar, subtitles, source) runs below the shape."""
     return f"""
@@ -130,12 +135,22 @@ def layout_css(wt, wb, st, sb, open_bottom=False):
 #ft{{font-size:58px;line-height:1.2;width:870px}}
 #sub{{top:{sb + 252}px;font-size:84px;line-height:110px}}
 #foot{{top:{sb + 490}px;font-size:32px}}
-""" if open_bottom else "")
+""" if open_bottom else "") + (f"""
+#win{{left:0;top:0;width:1080px;height:{st - 2}px}}
+#win:after{{content:'';position:absolute;left:0;right:0;bottom:0;height:170px;z-index:5;background:linear-gradient(180deg,rgba(0,0,0,0),#0A0A0A)}}
+#win .pic{{object-position:50% 40%}}
+#tpl{{clip-path:inset({st - 12}px 0 0 0)}}
+#tshade{{display:block;height:420px;z-index:5}}
+#hdr{{top:150px}} #plogo{{top:124px}}
+#chip{{top:262px}} #aitag{{top:268px}}
+#tags{{top:{st - 98}px}}
+#intro{{display:flex;top:{st - 10}px;height:{1930 - st}px;padding-bottom:{1930 - 1690}px}}
+""" if full_top else "")
 
 
 # owner 12 Dec: "template_news" (black, little red) is the template of ordinary news; "template_red" is kept as a spare
 # owner 12 Dec evening: the fort and the social bar are cut out of template_news - the body text uses that space (open_bottom)
-TEMPLATES = {"template_news": layout_css(297, 952, 990, 1202, open_bottom=True), "template_red": layout_css(255, 920, 959, 1194),
+TEMPLATES = {"template_news": layout_css(297, 952, 990, 1202, open_bottom=True, full_top=True), "template_red": layout_css(255, 920, 959, 1194),
              "template_breaking": layout_css(255, 920, 959, 1194), "template_power": layout_css(255, 920, 959, 1194)}
 END_TEMPLATE = "template_end"
 
@@ -174,6 +189,12 @@ window.fitAll=function(){
       if(cur.length&&m.offsetHeight>lim){D.sub.push({a:cur[0][1],w:cur}); cur=[w];} else cur=nx;});
     if(cur.length) D.sub.push({a:cur[0][1],w:cur});});
   if(!D.sub.length) D.sub.push({a:0,w:[]});
+  const ib=$('intro'); D.iend=0;
+  if(ib&&getComputedStyle(ib).display!=='none'){
+    D.iend=D.sents.length?Math.min(6.5,Math.max(3,D.sents[0].b)):3;      // the intro: the first sentence, 3-6.5 s
+    const ih=$('ihl'), ibs=px(ih,'fontSize'), ilh=px(ih,'lineHeight')/ibs;
+    for(let fs=ibs; fs>=60; fs-=4){ih.style.fontSize=fs+'px'; if(ih.offsetHeight<=fs*ilh*3+2) break;}
+    const i2=$('ihl2'); if(i2){i2.style.whiteSpace='nowrap'; for(let fs=px(i2,'fontSize'); fs>=36; fs-=3){i2.style.fontSize=fs+'px'; if(i2.scrollWidth<=960) break;}}}
  }catch(e){}
 };
 window.renderAt=function(t){
@@ -194,7 +215,12 @@ window.renderAt=function(t){
   else w.style.display='none';
   $('flash').style.opacity=(chg&&k<0.3)?0.35*(1-k/0.3):0;
   // opening: header drops in, the tag row and the headline box slide in from the left, the yellow underline runs across
-  const o1=ease(cl((t-0.15)/0.35)), o2=ease(cl((t-0.25)/0.4)), o3=ease(cl((t-0.35)/0.4));
+  const I=D.iend||0, o1=ease(cl((t-0.15)/0.35)), o2=ease(cl((t-0.25)/0.4)), o3=ease(cl((t-0.35-I)/0.4));
+  // intro (owner 12 Dec): only the big headline under the picture, then it slides away and the headline box, fact and subtitles come in
+  const ib=$('intro'); if(I){const ip=ease(cl((t-0.2)/0.45)), iq=ease(cl((t-I+0.35)/0.35));
+    ib.style.opacity=iq<1?1:0; ib.style.transform='translateY('+(760*iq)+'px)';
+    $('ihl').style.transform='translateY('+(60*(1-ip))+'px)'; $('ihl').style.opacity=ip;
+    const i2=$('ihl2'); if(i2){const i2p=ease(cl((t-0.55)/0.35)); i2.style.clipPath='inset(0 '+(100*(1-i2p))+'% 0 0)';}}
   $('hdr').style.transform='translateY('+(-120*(1-o1))+'px)'; $('hdr').style.opacity=o1;
   $('plogo').style.transform='scale('+(0.4+0.6*o1)+')'; $('plogo').style.opacity=o1;
   $('chip').style.opacity=o2;
@@ -208,14 +234,14 @@ window.renderAt=function(t){
   const si=Math.max(0,at(D.sents,t)), bi=Math.min(si,D.fact.length-1), ft=$('ft'), fb=$('fact');
   if(bi>=0&&ft.dataset.i!==String(bi)){const f=D.factFs[bi]||[parseFloat(getComputedStyle(ft).fontSize),0]; ft.textContent=D.fact[bi]; ft.style.fontSize=f[0]+'px';
     ft.style.whiteSpace=f[1]?'normal':'nowrap'; ft.dataset.i=bi;}
-  const fst=(bi>0&&D.fact[bi]!==D.fact[bi-1])?D.sents[bi].a:0.55, fp=ease(cl((t-fst)/0.3));
+  const fst=(bi>0&&D.fact[bi]!==D.fact[bi-1]&&D.sents[bi].a>I)?D.sents[bi].a:0.55+I, fp=ease(cl((t-fst)/0.3));
   fb.style.clipPath='inset(0 '+(100*(1-fp))+'% 0 0)';
   // subtitles: the words being spoken, the current word in yellow
   const ci=Math.max(0,at(D.sub,t)), sp=$('sub'), g=D.sub[ci];
   if(sp.dataset.i!==String(ci)){sp.innerHTML=g.w.map((x,j)=>'<span data-j="'+j+'">'+x[0].replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span>').join(' '); sp.dataset.i=ci;}
   let cw=-1; g.w.forEach((x,j)=>{if(t>=x[1])cw=j});
   sp.querySelectorAll('span').forEach((s,j)=>{s.className=j===cw?'on':''});
-  sp.style.opacity=t<0.7?0:1;
+  sp.style.opacity=t<0.7+I?0:1;
   // end card
   const ep=ease(cl((t-D.end_t)/0.4)), en=$('end');
   en.style.opacity=ep; en.style.display=ep>0?'block':'none';
@@ -228,6 +254,11 @@ window.renderAt=function(t){
 };
 window.DUR=D.total;
 """
+
+
+def nb(t):
+    """escaped text whose hyphenated words ('59-ஆக') stay on one line"""
+    return " ".join(f'<span class="nb">{E(w)}</span>' if "-" in w else E(w) for w in str(t).split(" "))
 
 
 def on():
@@ -356,7 +387,8 @@ def page(spec, shots, sents, caps, end_t, total, pg, outro=None, ai=False, templ
 <div id="chip"><i></i>{E(str(spec.get("date") or ""))}</div>
 {'<div id="aitag">AI Illustration</div>' if ai else ''}
 <div id="tags">{tags}</div>
-<div id="hlbox"><div id="hl">{E(head)}</div></div>
+<div id="hlbox"><div id="hl">{nb(head)}</div></div>
+<div id="intro"><div id="ihl">{nb(head)}</div>{f'<div id="ihl2">{E(str(hook[1]))}</div>' if len(hook) > 1 and str(hook[1]).strip() else ''}</div>
 <div id="fact"><b></b><span id="ft"></span></div>
 <div id="sub"></div><div id="meas"></div>
 <div id="foot">{foot}</div>
