@@ -20,9 +20,9 @@ class FullNewsLength(unittest.TestCase):
             self.assertIn("35-75 words", (ROOT / "research_free" / "rules.md").read_text(encoding="utf-8"))
             return
         self.assertEqual(88, c["reel_max_seconds"])
-        self.assertEqual(160, c["reach"]["script_max_words"])
+        self.assertEqual(75, c["reach"]["script_max_words"])
         rules = (ROOT / "research_free" / "rules.md").read_text(encoding="utf-8")
-        self.assertIn("70-160 words", rules)
+        self.assertIn("55-75 words", rules)
         self.assertNotIn("60-90 words", rules)
 
 
@@ -30,7 +30,7 @@ class WriterRules(unittest.TestCase):
     rules = (ROOT / "research_free" / "rules.md").read_text(encoding="utf-8")
 
     def test_short_first_sentence_strongest_fact(self):
-        self.assertIn("5-7 words, about 3 seconds", self.rules)
+        self.assertIn("6-9 words, about 3 seconds", self.rules)
         self.assertIn("The strongest fact first", self.rules)
 
     def test_active_voice_and_death_words(self):

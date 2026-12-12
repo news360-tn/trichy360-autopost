@@ -600,9 +600,9 @@ class FullDetail(unittest.TestCase):
             self.assertTrue(self.length_problems(100, 300))
             self.assertTrue(self.length_problems(20, 300))
             return
-        self.assertTrue(self.length_problems(70, 300))
-        self.assertFalse(self.length_problems(100, 300))      # owner 31 Oct: a long article needs ~100 words, never forced to 130+
-        self.assertFalse(self.length_problems(135, 300))      # owner 31 Oct: at most 90 s / 160 words (29 Oct: 60 s / 105); the caption keeps the rest
+        self.assertTrue(self.length_problems(40, 300))      # owner 12 Dec: 55-75 words (35-45 s); fewer is rewritten
+        self.assertFalse(self.length_problems(70, 300))      # owner 12 Dec: a long article is told in 55-75 words, the caption keeps the rest
+        self.assertTrue(self.length_problems(135, 300))      # owner 12 Dec: 55 s and longer is watched least - rewritten shorter
 
     def test_short_article_keeps_a_short_reel(self):
         self.assertFalse(self.length_problems(70, 80))
@@ -911,10 +911,10 @@ class ReviewFixes2Nov(unittest.TestCase):
         rules = (ROOT / "research_free" / "rules.md").read_text(encoding="utf-8")
         self.assertNotIn('say "விவரம் இன்னும் தெரியவரவில்லை"', rules)
         self.assertNotIn("Say the KEY facts once each", rules)
-        self.assertIn("Tell the most important facts once each" if json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8")).get("views_test", {}).get("enabled") else "Tell EVERY fact of the article once each", rules)
+        self.assertIn("Tell the most important facts once each" if json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8")).get("views_test", {}).get("enabled") else "Tell the KEY facts of the article once each", rules)
         self.assertNotIn("ராஜா\", \"14 வயதான கவுசிக்", rules)
         run_py = (ROOT / "research_free" / "run.py").read_text(encoding="utf-8")
-        self.assertIn("35-75 words, about 20-35 seconds" if json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8")).get("views_test", {}).get("enabled") else "70-160 words: the reel is at most 90 seconds", run_py)
+        self.assertIn("35-75 words, about 20-35 seconds" if json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8")).get("views_test", {}).get("enabled") else "55-75 words: the reel is about 35-45 seconds", run_py)
         self.assertNotIn("the reel is at most 60 seconds", run_py)
 
     def test_event_cache_is_thread_safe_and_followers_tracked(self):
@@ -1822,7 +1822,7 @@ class ReachPlan29Oct(unittest.TestCase):
         c = json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))
         short = (c.get("views_test") or {}).get("enabled")      # owner 26 Nov views test: 50 s / 75 words
         self.assertEqual(50 if short else 88, c["reel_max_seconds"])      # owner 31 Oct: 90 s (88 = under the 90 s check)
-        self.assertEqual(75 if short else 160, c["reach"]["script_max_words"])
+        self.assertEqual(75, c["reach"]["script_max_words"])      # owner 12 Dec: 55-75 words on every page
         self.assertIn("no brand names", collect.IMG_TEMPLATE)
 
 
@@ -2157,7 +2157,7 @@ class PowerCutRules(unittest.TestCase):
         if json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8")).get("views_test", {}).get("enabled"):
             self.assertTrue(words(other))      # owner 26 Nov views test: only a power cut may be this long
         else:
-            self.assertFalse(words(other))   # owner 31 Oct: every reel may use 160 words now (was 105)
+            self.assertTrue(words(other))    # owner 12 Dec: a normal reel is 55-75 words (35-45 s); only a power cut may run long
         pc["reel_script"] = " ".join(["தகவல்"] * 100) + " " + validate.LAST
         self.assertFalse(words(pc))      # not forced longer than the normal minimum (owner 31 Oct: at most ~100 words required)
 

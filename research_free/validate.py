@@ -437,11 +437,11 @@ def validate(d, article, today_digits=("2026",)):
     import freshness
     if freshness.is_power_cut(d.get("tamil_headline"), d.get("english_headline"), d.get("category")):      # owner 30 Oct: a power cut reads EVERY area (up to 90 s)
         maxw = int(_power_cut().get("script_max_words") or maxw)      # only the upper limit grows; the minimum stays the normal one
-    lo = max(60, need)
+    lo = max(int(_reach().get("script_min_words") or 60), need)      # owner 12 Dec: 55 - reels of about 35-45 s (55-75 words)
     if _views_test():      # owner 26 Nov (Trichy views test): short reels - hook + the 3-4 key facts; the caption keeps every detail
         lo = int(_reach().get("script_min_words") or 35)
     if not lo <= wc <= maxw + 5:
-        p.append(f"reel_script has {wc} words; need {lo}-{maxw} (the key facts once each, in at most {50 if maxw <= 80 else 60 if maxw <= 110 else 90} seconds; "
+        p.append(f"reel_script has {wc} words; need {lo}-{maxw} (the key facts once each, in about {45 if maxw <= 80 else 60 if maxw <= 110 else 90} seconds; "
                  "every other detail goes in the caption's 📰 முழு விவரம் block)")
     ages = re.findall(r"[\u0B80-\u0BFF]+,\s?\d{1,2},", rs)
     if ages:      # owner 28 Oct (RN-158): "ராஜா, 12," is newspaper shorthand; read aloud it is confusing
