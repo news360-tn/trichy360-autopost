@@ -35,7 +35,7 @@ class InsightWeights(unittest.TestCase):
         d = {"topic_weight": {"politics": 1.5}, "topic_n": {"politics": 2}}      # 2 reels: not trusted yet
         w, t, how = learned.reach_weight("அமைச்சர் ஆய்வு", d)
         self.assertEqual((t, how), ("politics", "pattern"))
-        self.assertLess(w, 0)
+        self.assertEqual(w, 0.0)      # owner 12 Dec: the pattern's negative weight is floored at 0
 
     def test_page_insights_once_measured(self):
         d = {"topic_weight": {"temple": 1.2}, "topic_n": {"temple": 7}}

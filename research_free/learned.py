@@ -59,7 +59,7 @@ def boost(text):
     """score adjustment for a candidate headline from its topic's measured performance (weights are already clamped by insights.py)"""
     t = topic(text)
     w = (load().get("topic_weight") or {}).get(t)
-    return float(w) if w is not None else PRIOR.get(t, 0.0)
+    return max(0.0, float(w) if w is not None else PRIOR.get(t, 0.0))      # owner 12 Dec: no topic below 0 (TOPIC_FLOOR)
 
 
 # owner 14 Nov: each round's news is chosen by THIS page's insights. A topic's own weight is trusted once this page has at least
@@ -70,6 +70,12 @@ PATTERN = {"power_cut": 1.5, "accident": 0.9, "weather": 0.8, "crime": 0.7, "job
            "temple": -0.1, "sports_culture": -0.2, "poultry_agri": -0.3, "politics": -0.5, "other": 0.0}
 
 
+# owner 12 Dec: no topic gets a weight below 0 when news is picked or scored. Coimbatore 360 had education -0.50 (from its own views), so
+# its school / student news ranked 20th-55th and was never written - the same news reached 13,000-23,000 views on Kovai Minnal. A weak
+# topic now only loses its bonus; the area, headline words and the paper's own ranking still decide.
+TOPIC_FLOOR = 0.0
+
+
 def reach_weight(text, data=None):
     """(weight, topic, 'page' | 'pattern') - how well news of this headline's topic reaches people on this page"""
     t = topic(text)
@@ -77,8 +83,8 @@ def reach_weight(text, data=None):
     n = (d.get("topic_n") or {}).get(t, 0)
     w = (d.get("topic_weight") or {}).get(t)
     if w is not None and n >= TRUST_N:
-        return float(w), t, "page"
-    return PATTERN.get(t, 0.0), t, "pattern"
+        return max(TOPIC_FLOOR, float(w)), t, "page"
+    return max(TOPIC_FLOOR, PATTERN.get(t, 0.0)), t, "pattern"
 
 
 def hints():
@@ -224,9 +230,11 @@ def engine_score(text, data=None):
     ps, tier = area_of(head)
     parts, s = [], 0.0
     if t in e.get("topic", {}):
-        s += e["topic"][t][0]; parts.append(f"{t} {e['topic'][t][0]:+.2f}")
+        tw = max(TOPIC_FLOOR, e["topic"][t][0])      # owner 12 Dec: a topic never counts against a news (floor 0)
+        s += tw; parts.append(f"{t} {tw:+.2f}")
     elif t in ENGINE_PRIOR:      # a topic with too few reels yet: its starting value until the page has measured it
-        s += ENGINE_PRIOR[t]; parts.append(f"{t} {ENGINE_PRIOR[t]:+.2f} (start)")
+        tw = max(TOPIC_FLOOR, ENGINE_PRIOR[t])
+        s += tw; parts.append(f"{t} {tw:+.2f} (start)")
     fine = (e.get("reels") or 0) >= ENGINE_FINE_MIN
     a = next((p for p in ps if p in e.get("area", {})), None) if fine else None
     if a:
