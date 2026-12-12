@@ -56,13 +56,50 @@ def full_places(text):
 MONTH_WORDS = ("ஜனவரி", "பிப்ரவரி", "மார்ச்", "ஏப்ரல்", "மே", "ஜூன்", "ஜூலை", "ஆகஸ்ட்", "செப்டம்பர்", "அக்டோபர்", "நவம்பர்", "டிசம்பர்")
 
 
+AGE_KEEP_UNDER, AGE_KEEP_FROM = 18, 60      # owner 12 Dec: an age is told only when it matters - a child / student, or an elderly person
+
+
+def _age_kept(n):
+    n = int(n)
+    return n < AGE_KEEP_UNDER or n >= AGE_KEEP_FROM
+
+
 def ages(text):
-    """owner 28 Oct (RN-156 'செல்வம், 47,' / 'செல்வம் (47)'): newspaper shorthand ages are said with the word வயது -
-    'செல்வம் (47 வயது)' - so a viewer hears it is an age, not a bare number"""
+    """owner 28 Oct (RN-156 'செல்வம், 47,' / 'செல்வம் (47)'): newspaper shorthand ages are said with the word வயது - 'செல்வம் (47 வயது)'.
+    owner 12 Dec ("do not mention age ... name only"): an adult's age after a name is left out - 'செல்வம் (47)' -> 'செல்வம்';
+    a child's (under 18) or an elderly person's (60+) age stays, because there the age is part of the news: 'ராஜா (12 வயது)'."""
     W = r"(?<![\u0B80-\u0BFF])([\u0B80-\u0BFF]+)"
     keep = lambda f: lambda m: m.group(0) if m.group(1) in MONTH_WORDS else f(m)
-    text = re.sub(W + r",\s?(\d{1,2}),(?!\s*\d)", keep(lambda m: f"{m.group(1)} ({m.group(2)} வயது),"), text or "")
-    return re.sub(W + r"\s?\((\d{1,2})\)", keep(lambda m: f"{m.group(1)} ({m.group(2)} வயது)"), text)
+    say = lambda m, tail="": f"{m.group(1)} ({m.group(2)} வயது){tail}" if _age_kept(m.group(2)) else f"{m.group(1)}{tail}"
+    text = re.sub(W + r",\s?(\d{1,2}),(?!\s*\d)", keep(lambda m: say(m, ",")), text or "")
+    text = re.sub(W + r"\s?\(\s*(?:வயது\s*)?(\d{1,2})(?:\s*வயது)?\s*\)", keep(say), text)
+    # owner 12 Dec (4 days of stories: 'அப்துல் மஜித், 30 வயது;', '40 வயது சுப்பிரமணி', '25 வயது இளைஞர்'): the other ways an adult's age is
+    # written are left out too. A sentence about an age LIMIT (job / scheme / exam: '18 முதல் 35 வயது வரை') is never touched.
+    out = []
+    B, E = r"(?:<b>)?", r"(?:</b>)?"      # the cards mark key words in bold: '<b>52 வயது</b>'
+    A = B + r"(\d{1,2})\s?வயது(?:டையவர்)?" + E
+    for sent in re.split(r"(?<=[.!?\n])", text):
+        if LIMIT.search(sent):
+            out.append(sent)
+            continue
+        new = sent
+        # 'அவருக்கு 24 வயது.' - a sentence that only tells an adult's age
+        new = re.sub(r"\s*(?:அவருக்கு|இவருக்கு)\s" + A + r"\s*[.;]\s*", lambda m: m.group(0) if _age_kept(m.group(1)) else "", new)
+        # 'பாஸ்கர், 31 வயது, ...' / 'ஜானகிராமன், <b>52 வயது</b>"' / 'கோபாலகிருஷ்ணன் 35 வயது.'
+        new = re.sub(W + r"(,?)\s?" + A + r"(?=\s*[,;.)\"\-–]|\s*என|\s*$)", lambda m: m.group(0) if _age_kept(m.group(3)) else m.group(1), new)
+        # 'முருகன், 29 வயது ஆகியோரை' -> 'முருகன் ஆகியோரை'
+        new = re.sub(W + r",\s?" + A + r"\s+(?=(?:<b>)?[஀-௿])", lambda m: m.group(0) if _age_kept(m.group(2)) else m.group(1) + " ", new)
+        # '40 வயது சுப்பிரமணி' / '<b>25 வயது</b> இளைஞர்' / '23 வயது <b>நவீன்</b>'
+        new = re.sub(r"(?<![\d.,])" + B + r"(\d{1,2})\s?(?:வயதுடைய|வயதான|வயது)" + E + r"\s+(?=(?:<b>)?[஀-௿])",
+                     lambda m: m.group(0) if _age_kept(m.group(1)) else "", new)
+        # 'திருவாடனையைச் சேர்ந்த <b>24 வயது</b>"' - an age alone at the end of a card line
+        new = re.sub(r"\s" + A + r"(?=\")", lambda m: m.group(0) if _age_kept(m.group(1)) else "", new)
+        out.append(new)
+    return re.sub(r"(?<=[\u0B80-\u0BFF]),\s+(?=ஆகிய)", " ", "".join(out))      # 'குணசேகரன், ஆகிய மூவரையும்' -> 'குணசேகரன் ஆகிய மூவரையும்'
+
+
+# a sentence that gives an age limit or range - it is a rule people must know, never a person's age
+LIMIT = re.compile(r"வரம்பு|(?<![\u0B80-\u0BFF])வரை(?![\u0B80-\u0BFF])|நிரம்ப|மேற்பட்ட|மேல்பட்ட|உட்பட்ட|கீழ்|குறைவான|அதிகமான|தகுதி|விண்ணப்ப|பூர்த்தி|முதல்\s*\d|வயதுக்கு|வயதினர|வயதில்|வயதை")
 
 
 # English letters as a Tamil news reader says them (the voice model drops Latin letters completely: "TNPSC" was silent)

@@ -316,6 +316,9 @@ GENERIC4 = {"நாமக்", "மாவட", "திரு", "ராசி", "
             "அதிக", "போலீ", "தமிழ", "அரசு", "மக்க", "இதனா", "அருக", "நகரா", "ஊராட"}
 
 
+AGE_IN = re.compile(r"\(\s*(?:வயது\s*)?(\d{1,2})(?:\s*வயது)?\s*\)|(?<=[\u0B80-\u0BFF],\s)(\d{1,2})(?=,)|(\d{1,2})\s*வயத?|வயது\s*(\d{1,2})")
+
+
 def caption_missing_facts(cap, article, story):
     """owner 29 Oct: the caption must hold ALL the information of the news. Every number and place in the article sentences that are
     about THIS story (they share 2+ words with the headline / script - other headlines on the same web page are ignored) must be in the caption."""
@@ -333,8 +336,11 @@ def caption_missing_facts(cap, article, story):
         sent = re.sub(r"^[\u0B80-\u0BFF.\s]+,\s*[\u0B80-\u0BFF]+\.?\s*\d{1,2}\s*:", "", sent.strip())      # dateline 'சேந்தமங்கலம், அக்.29:'
         if len(ref & _stems4(sent)) < 3:
             continue
+        agen = {g for m in AGE_IN.finditer(sent) for g in m.groups() if g}      # owner 12 Dec: ages are left out on purpose (a child's / elder's is kept by the writer)
         for n in re.findall(r"\d[\d,]*", sent):
             k = n.replace(",", "")
+            if k in agen:
+                continue
             if k in ("0", "00") or (len(k) == 4 and k.startswith("20")) or k in capd:
                 continue
             miss.append(f"{n} ('{sent.strip()[:60]}')")
