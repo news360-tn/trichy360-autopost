@@ -87,6 +87,11 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-12 | `32fc062` | Missed news (Kovai Minnal comparison, 12 Dec): Claude Haiku always writes when the free models fail (one more try after a transient error / bad JSON; no credit / wrong key stops Claude for the run, logged as an error, news kept for the next round); Groq 413 skips that model 30 min, one more Groq model; writer-busy news offered 4 times (was 2); Dinamalar own-story block read by newsid; a draft that shares no word with its article's headline is not filed; a story the paper filed on our district page is not refused for another place in its first lines |
+| 2026-12-12 | `e2d0104` | stories shared / Instagram pause |
+| 2026-12-12 | `030834c` | stories shared / Instagram pause |
+| 2026-12-12 | `4c90ab7` | stories shared / Instagram pause |
+| 2026-12-12 | `3bb4d2a` | stories shared / Instagram pause |
 | 2026-12-12 | `842470b` | Facebook only for news that did well on Instagram: 2 h after the post, the page's top 30% of views (last 3 days) go to Facebook, the rest stays Instagram only; a power cut never waits (config facebook_views, all pages) |
 | 2026-12-12 | `b8bb7ae` | stories shared / Instagram pause |
 | 2026-12-12 | `90d5a2a` | stories shared / Instagram pause |
@@ -112,9 +117,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-12 | `088e5b6` | stories shared / Instagram pause |
 | 2026-12-12 | `e93616d` | stories shared / Instagram pause |
 | 2026-12-12 | `ed95fcb` | stories shared / Instagram pause |
-| 2026-12-12 | `dd30eb3` | stories shared / Instagram pause |
-| 2026-12-12 | `29aefdf` | stories shared / Instagram pause |
-| 2026-12-12 | `53335eb` | powercut: daily report |
-| 2026-12-12 | `8f9c797` | powercut: notices written |
-| 2026-12-12 | `0422372` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
