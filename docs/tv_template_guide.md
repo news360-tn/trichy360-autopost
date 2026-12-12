@@ -1,3 +1,20 @@
+# TV reel look (reel/tv360.py)
+
+**12 Dec (owner): the default is now `template="pro"` - no template picture.** A fixed template shape did not suit headlines of different
+lengths, so the pro look draws everything in code and sizes it from the measured text of each news:
+
+- the picture fills the top of the screen (860-1060 px high: whatever the text block leaves), slow zoom + pan, fades into black;
+  page badge, logo, date, "AI Illustration" and the place tag sit on it
+- scene 1 (the first spoken sentence, 3-6.5 s): only the headline, very big (112 px down to 52, words pop in one by one) + its 2nd line in yellow
+- scene 2 on: white headline box (red left bar, 2 lines down to 56 px), yellow key point bar (1-2 lines), subtitles 84 px with the spoken
+  word in yellow and popping; stacked under the picture with even gaps, subtitles never move inside a reel
+- all text weight 900; text kept in x 56-940 (Instagram's buttons on the right) and above y 1650 (caption)
+- tags: red "முக்கிய செய்தி" on serious news, black/yellow "மின்தடை" on power-cut news
+- end card drawn in code: black and yellow, logo, FOLLOW button, the closing words
+- no moving time line, no fort / social bar at the bottom
+
+The template system below is kept for reference.
+
 # TV reel templates (reel/tv360.py)
 
 A template is ONE PNG, 1080x1920, saved as `reel/assets/tv/<name>.png`, with the picture window cut to transparent, plus one line in

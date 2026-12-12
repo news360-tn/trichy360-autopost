@@ -161,6 +161,69 @@ def template_for(topic):
     return {"crime": "template_breaking", "accident": "template_breaking", "power_cut": "template_power"}.get(str(topic or ""), "template_news")
 
 
+
+# owner 12 Dec night: "do not use the template - text length / size does not fit". The "pro" look draws everything in code and sizes it
+# from the measured text of each news: the picture fills the top (its height = what the text block leaves), then the headline box,
+# the yellow key point bar and the subtitles are stacked under it with even gaps. Text stays in x 56-940 (Instagram's like / comment /
+# share buttons sit on the right from y 1150) and above y 1650 (the caption). Red only in the page badge, the headline box's left bar
+# and the serious-news tag.
+PRO_CSS = """
+#base{position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,#0A0A0A 0%,#0A0A0A 55%,#121212 80%,#070707 100%)}
+#tshade{display:block;height:430px;z-index:5} #bshade{display:none} #prog,#foot{display:none}
+#win{position:absolute;left:0;top:0;width:1080px;height:1000px;overflow:hidden;z-index:1}
+#win:after{content:'';position:absolute;left:0;right:0;bottom:0;height:230px;z-index:5;background:linear-gradient(180deg,rgba(10,10,10,0),rgba(10,10,10,.75) 60%,#0A0A0A)}
+#win .pic{width:100%;height:100%;object-position:50% 38%}
+#hdr{left:44px;top:150px;height:76px} #brand span{font-size:46px} #brand2 span{font-size:31px}
+#plogo{left:924px;top:126px;width:116px;height:116px}
+#chip{left:56px;top:254px;height:52px;font-size:30px}
+#aitag{right:44px;top:262px;font-size:22px;padding:7px 14px}
+#tags{left:56px;height:64px}
+#brk,#loc,#pwr{line-height:64px;font-size:36px}
+#pwr{background:var(--k);color:var(--y);font:800 36px/64px 'NST';padding:0 22px;white-space:nowrap;display:flex;align-items:center;gap:10px;border:3px solid var(--y)}
+#pwr svg{width:28px;height:28px;fill:var(--y)}
+#loc svg{width:29px;height:29px}
+#hlbox{left:56px;width:884px;padding:18px 20px 22px 36px;box-shadow:0 12px 30px rgba(0,0,0,.6)}
+#hl{font-size:76px;line-height:1.16;text-wrap:balance;font-weight:900}
+#fact{left:56px;width:884px;min-height:0;background:var(--y);padding:14px 24px 14px 92px;box-shadow:0 8px 22px rgba(0,0,0,.5)}
+#fact b{width:72px;background:var(--k)} #fact b:after{border-left-color:var(--y);border-left-width:26px;border-top-width:18px;border-bottom-width:18px}
+#ft{color:var(--k);font-size:54px;line-height:1.2;width:768px;font-weight:900}
+#sub{left:56px;width:884px;font-size:84px;line-height:108px;font-weight:900;text-shadow:0 4px 12px rgba(0,0,0,.85)}
+#sub span{display:inline-block;transform-origin:50% 85%}
+#meas{font-weight:900}
+#meas{width:884px}
+#intro{display:flex;left:0;width:1080px;padding:0 56px;background:transparent}
+#ihl{font-size:112px;width:884px;text-wrap:balance;font-weight:900}
+#ihl .w{display:inline-block}
+#ihl2{font-weight:900;max-width:960px}
+#brk,#loc,#pwr,#chip{font-weight:900}
+#w1{background:var(--k)} #w2{background:var(--y)} #w3{background:var(--w)}
+#e1,#e4{background:#1B1B1B} #e2,#e3{background:var(--y)}
+#epanel{border-top-color:var(--y);border-bottom-color:var(--y);background:#0A0A0A}
+#elogo{box-shadow:0 0 0 12px var(--y),0 0 70px rgba(255,208,0,.45)}
+"""
+
+PRO_JS = """
+window.proLayout=function(){
+ const px=(e,k)=>parseFloat(getComputedStyle(e)[k]), hb=$('hlbox'), fa=$('fact'), ft=$('ft'), G=26, BOT=1650;
+ const H1=hb.offsetHeight;
+ let FH=0; D.fact.forEach((b,i)=>{const f=D.factFs[i]; ft.textContent=b; ft.style.fontSize=f[0]+'px'; ft.style.whiteSpace=f[1]?'normal':'nowrap'; FH=Math.max(FH,fa.offsetHeight);});
+ ft.textContent=''; ft.dataset.i='';
+ const SH=px($('sub'),'lineHeight')*2, need=H1+G+FH+G+8+SH;
+ const PH=Math.round(Math.max(860,Math.min(1060,BOT-need-30)));
+ $('win').style.height=PH+'px';
+ const t0=PH+30; hb.style.top=t0+'px'; fa.style.top=(t0+H1+G)+'px'; $('sub').style.top=(t0+H1+G+FH+G+8)+'px';
+ $('tags').style.top=(PH-100)+'px';
+ const ib=$('intro'); if(ib){ib.style.top=(PH-20)+'px'; const IH=BOT-PH+20; ib.style.height=IH+'px';
+  const ih=$('ihl'), i2=$('ihl2'), l=px(ih,'lineHeight')/px(ih,'fontSize');
+  if(i2){i2.style.whiteSpace='nowrap'; if(i2.scrollWidth>960){i2.style.whiteSpace='normal'; i2.style.fontSize='44px';}}
+  const room=()=>ih.offsetHeight+(i2?i2.offsetHeight+30:0)<=IH-60;
+  let ok=0; for(let fs=112; fs>=72; fs-=4){ih.style.fontSize=fs+'px'; if(ih.offsetHeight<=fs*l*3+2 && room()){ok=1; break;}}
+  if(!ok) for(let fs=72; fs>=52; fs-=4){ih.style.fontSize=fs+'px'; if(room()) break;}}
+};
+"""
+BOLT = '<svg viewBox="0 0 448 512"><path d="M349 0L80 288h136l-56 224 269-288H293L349 0z"/></svg>'
+POWER = re.compile(r"மின்\s*(?:தடை|வெட்டு|நிறுத்த)")
+
 PIN = '<svg viewBox="0 0 384 512"><path d="M172 501C27 291 0 269 0 192 0 86 86 0 192 0s192 86 192 192c0 77-27 99-172 309a24 24 0 0 1-40 0zM192 272a80 80 0 1 0 0-160 80 80 0 1 0 0 160z"/></svg>'
 
 JS = """
@@ -172,7 +235,8 @@ window.fitAll=function(){
  try{
   const px=(e,k)=>parseFloat(getComputedStyle(e)[k]);
   const hl=$('hl'), hb=px(hl,'fontSize'), hr=px(hl,'lineHeight')/hb;
-  for(let fs=hb; fs>=40; fs-=4){hl.style.fontSize=fs+'px'; if(hl.offsetHeight<=fs*hr*(fs>=48?2:3)+2) break;}      // 2 lines down to 48px, a very long headline 3 lines
+  let hfit=0; for(let fs=hb; fs>=(document.body.classList.contains('pro')?56:48); fs-=4){hl.style.fontSize=fs+'px'; if(hl.offsetHeight<=fs*hr*2+2){hfit=1; break;}}
+  if(!hfit) for(let fs=hb; fs>=40; fs-=4){hl.style.fontSize=fs+'px'; if(hl.offsetHeight<=fs*hr*3+2) break;}      // 2 lines down to 48px, a very long headline 3 lines
   const tg=$('tags'), tb=px(tg.querySelector('div')||tg,'fontSize');
   for(let fs=tb; fs>=22; fs-=3){tg.querySelectorAll('div').forEach(d=>d.style.fontSize=fs+'px'); if(tg.scrollWidth<=968) break;}
   const ft=$('ft'), fb=px(ft,'fontSize'); ft.style.whiteSpace='nowrap';
@@ -195,6 +259,7 @@ window.fitAll=function(){
     const ih=$('ihl'), ibs=px(ih,'fontSize'), ilh=px(ih,'lineHeight')/ibs;
     for(let fs=ibs; fs>=60; fs-=4){ih.style.fontSize=fs+'px'; if(ih.offsetHeight<=fs*ilh*3+2) break;}
     const i2=$('ihl2'); if(i2){i2.style.whiteSpace='nowrap'; for(let fs=px(i2,'fontSize'); fs>=36; fs-=3){i2.style.fontSize=fs+'px'; if(i2.scrollWidth<=960) break;}}}
+  if(window.proLayout) proLayout();
  }catch(e){}
 };
 window.renderAt=function(t){
@@ -206,7 +271,7 @@ window.renderAt=function(t){
   const a=D.shots[ai], pv=ai>0?D.shots[ai-1]:null, k=t-a.a, chg=pv&&pv.img!==a.img;
   const el=$('p'+a.img), pr=cl((t-a.a)/Math.max(1,(a.b-a.a)));
   if(el){el.style.opacity=1; el.style.zIndex=2;
-    const s=ai%2?1.10-0.07*pr:1.03+0.07*pr, x=(ai%3-1)*14*pr; el.style.transform='translateX('+x+'px) scale('+s+')';}
+    const s=ai%2?1.16-0.11*pr:1.04+0.11*pr, x=(ai%2?1:-1)*28*(pr-0.5); el.style.transform='translateX('+x+'px) scale('+s+')';}
   // TV stinger on a picture change: a red + yellow slab crosses the screen in 0.45 s, a short white flash under it
   const w=$('wipe'); let wp=-1;
   if(t<0.6) wp=t/0.6; else if(chg&&k<0.45) wp=k/0.45;
@@ -219,7 +284,8 @@ window.renderAt=function(t){
   // intro (owner 12 Dec): only the big headline under the picture, then it slides away and the headline box, fact and subtitles come in
   const ib=$('intro'); if(I){const ip=ease(cl((t-0.2)/0.45)), iq=ease(cl((t-I+0.35)/0.35));
     ib.style.opacity=iq<1?1:0; ib.style.transform='translateY('+(760*iq)+'px)';
-    $('ihl').style.transform='translateY('+(60*(1-ip))+'px)'; $('ihl').style.opacity=ip;
+    $('ihl').querySelectorAll('.w').forEach((w,j)=>{const q=cl((t-0.3-j*0.14)/0.32), e=ease(q), b=q<1?1+0.12*Math.sin(q*Math.PI):1;
+      w.style.opacity=e; w.style.transform='translateY('+(70*(1-e))+'px) scale('+(b*(0.85+0.15*e))+')';});
     const i2=$('ihl2'); if(i2){const i2p=ease(cl((t-0.55)/0.35)); i2.style.clipPath='inset(0 '+(100*(1-i2p))+'% 0 0)';}}
   $('hdr').style.transform='translateY('+(-120*(1-o1))+'px)'; $('hdr').style.opacity=o1;
   $('plogo').style.transform='scale('+(0.4+0.6*o1)+')'; $('plogo').style.opacity=o1;
@@ -240,7 +306,9 @@ window.renderAt=function(t){
   const ci=Math.max(0,at(D.sub,t)), sp=$('sub'), g=D.sub[ci];
   if(sp.dataset.i!==String(ci)){sp.innerHTML=g.w.map((x,j)=>'<span data-j="'+j+'">'+x[0].replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span>').join(' '); sp.dataset.i=ci;}
   let cw=-1; g.w.forEach((x,j)=>{if(t>=x[1])cw=j});
-  sp.querySelectorAll('span').forEach((s,j)=>{s.className=j===cw?'on':''});
+  sp.querySelectorAll('span').forEach((s,j)=>{s.className=j===cw?'on':'';
+    const q=j===cw?cl((t-g.w[j][1])/0.28):1; s.style.transform='scale('+(1+0.14*Math.sin(Math.PI*q)*(j===cw?1:0))+')';});
+  const gq=g.w.length?ease(cl((t-g.w[0][1]+0.05)/0.22)):1; sp.style.transform='translateY('+(36*(1-gq))+'px)';
   sp.style.opacity=t<0.7+I?0:1;
   // end card
   const ep=ease(cl((t-D.end_t)/0.4)), en=$('end');
@@ -355,7 +423,7 @@ def outro_words(caps, outro):
 
 def page(spec, shots, sents, caps, end_t, total, pg, outro=None, ai=False, template=None):
     import reel as R
-    fonts = R.ff("NST", "noto-sans-tamil", [600, 700, 800])
+    fonts = R.ff("NST", "noto-sans-tamil", [600, 700, 800, 900])
     logo = (R.KIT / pg["logo"]).as_posix()
     imgs = spec["images"]
     layers = "".join(f'<img class="pic" id="p{i}" src="file://{Path(p).resolve().as_posix()}">' for i, p in enumerate(imgs))
@@ -364,6 +432,10 @@ def page(spec, shots, sents, caps, end_t, total, pg, outro=None, ai=False, templ
     if tpl and not (assets / f"{template}.png").exists():
         tpl = None      # a template without its picture: the plain TV look
     extra_css = tpl or ""
+    pro = template == "pro"
+    if pro:
+        extra_css = PRO_CSS
+        layers = f'<div id="base"></div><div id="win">{layers}</div>'
     end_img = ""
     if tpl:
         layers = f'<div id="win">{layers}</div><img id="tpl" src="file://{(assets / (template + ".png")).as_posix()}">'
@@ -377,9 +449,10 @@ def page(spec, shots, sents, caps, end_t, total, pg, outro=None, ai=False, templ
             "fact": facts(spec, news), "words": words(caps, news), "outro": outro_words(caps, outro)}
     name = str(pg.get("name", ""))
     loc = str(spec.get("location") or "").strip()
-    tags = (f'<div id="brk"><i></i>முக்கிய செய்தி</div>' if serious(spec) else "") + (f'<div id="loc">{PIN}{E(loc)}</div>' if loc else "")
+    power = pro and not serious(spec) and POWER.search(" ".join(str(x) for x in hook) + " " + str(spec.get("mini") or ""))
+    tags = (f'<div id="brk"><i></i>முக்கிய செய்தி</div>' if serious(spec) else "") + (f'<div id="pwr">{BOLT}மின்தடை</div>' if power else "") + (f'<div id="loc">{PIN}{E(loc)}</div>' if loc else "")
     foot = f'<i></i>Source: {E(str(spec["source"]))}' if spec.get("source") else ""
-    return f"""<!doctype html><html><head><meta charset="utf-8"><style>{fonts}{CSS}{extra_css}</style></head><body>
+    return f"""<!doctype html><html><head><meta charset="utf-8"><style>{fonts}{CSS}{extra_css}</style></head><body class="{'pro' if pro else ''}">
 {layers}<div id="flash"></div><div id="tshade"></div><div id="bshade"></div>
 <div id="prog"></div>
 <div id="hdr"><div id="brand"><span>{E(name)}</span></div><div id="brand2"><span>செய்திகள்</span></div></div>
@@ -388,7 +461,7 @@ def page(spec, shots, sents, caps, end_t, total, pg, outro=None, ai=False, templ
 {'<div id="aitag">AI Illustration</div>' if ai else ''}
 <div id="tags">{tags}</div>
 <div id="hlbox"><div id="hl">{nb(head)}</div></div>
-<div id="intro"><div id="ihl">{nb(head)}</div>{f'<div id="ihl2">{E(str(hook[1]))}</div>' if len(hook) > 1 and str(hook[1]).strip() else ''}</div>
+<div id="intro"><div id="ihl">{" ".join(f'<span class="w">{E(w)}</span>' for w in head.split())}</div>{f'<div id="ihl2">{E(str(hook[1]))}</div>' if len(hook) > 1 and str(hook[1]).strip() else ''}</div>
 <div id="fact"><b></b><span id="ft"></span></div>
 <div id="sub"></div><div id="meas"></div>
 <div id="foot">{foot}</div>
@@ -398,5 +471,5 @@ def page(spec, shots, sents, caps, end_t, total, pg, outro=None, ai=False, templ
 <div id="wipe"><div id="w1"></div><div id="w2"></div><div id="w3"></div></div>
 <script>
 const D={json.dumps(data, ensure_ascii=False)};
-{JS}
+{JS}{PRO_JS if pro else ""}
 </script></body></html>"""
