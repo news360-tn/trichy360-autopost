@@ -1,4 +1,5 @@
 """Test runner. python research_free/run.py URL [URL...]   -> writes research_free/results/<n>.json (+ report). Never touches the live Sheet."""
+import time      # owner 12 Dec: a short pause before Claude's second try
 import json, sys, datetime
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
@@ -78,7 +79,8 @@ def write(art, today):
             d, model = llm.ask_json(SYSTEM, prompt(art, today, errors))
         except Exception as e:      # every free model is busy / out of quota: do not give up, Claude (if the key is set) writes it below
             print("free models unavailable:", str(e)[:120])
-            if not llm.claude_available():
+            if not llm.claude_available():      # owner 12 Dec: said clearly - the news is kept and tried again in the next round
+                print("Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round")
                 raise
             break
         try:
@@ -95,15 +97,24 @@ def write(art, today):
             best = (d, model, errors, attempt)
         if not errors:
             break
+    claude_err = ""
     if (best is None or best[2]) and llm.claude_available():       # free models could not give a clean draft: let Claude rewrite it (max 2 tries)
         errs = best[2] if best else None
-        for k in range(3):
+        fails = 0
+        for k in range(4):      # owner 12 Dec: 3 drafts; ONE more try after a transient error / bad JSON (owner: Claude Haiku always writes it)
+            if k - fails >= 3:
+                break
             try:
                 d, model = llm.ask_claude(SYSTEM, prompt(art, today, errs), max_tokens=5000)
                 d = _norm(autofix(_obj(d)))
             except Exception as e:
+                claude_err = str(e)
                 print("claude rewrite failed:", str(e)[:150])
-                break
+                fails += 1
+                if fails >= 2 or llm.claude_fatal(e) or not llm.claude_available():
+                    break
+                time.sleep(5)
+                continue
             errs = validate(d, art["text"] + " " + art["title"])
             if not errs:
                 errs = factcheck(d, art)
@@ -112,8 +123,8 @@ def write(art, today):
                 best = (d, model, errs, MAX_ATTEMPTS + k + 1)
             if not errs:
                 break
-    if best is None:
-        raise RuntimeError("no usable answer from the models")
+    if best is None:      # owner 12 Dec: the Claude error is in the reason (the news is offered again in the next round)
+        raise RuntimeError("no usable answer from the models" + (f"; claude: {claude_err[:150]}" if claude_err else ""))
     best = hl1_finished(best)
     d, model, errs, att = proofread(best, art)
     try:      # owner 11 Dec (Kovai Minnal, 22 Nov): never நாளை alone - "நாளை (டிசம்பர் 12)" in headline, caption, screen and voice

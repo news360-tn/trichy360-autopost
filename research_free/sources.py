@@ -76,6 +76,36 @@ def own_field(h, key, nid, least=40):
     return ""
 
 
+def own_story(h, nid):
+    """owner 12 Dec (Kovai Minnal's 4 Dec fix): Dinamalar since 3 Dec keeps a story in {"detailpage":[{"newsid":<id>,"newstitle":...,
+    "descriptions":[paragraphs]}]} - the title and whole text of THIS story ({} when the page has no such block). Our reader got no
+    text from such pages (the news was dropped as 'only a headline'), and the other stories of the page must never be taken."""
+    if not nid:
+        return {}
+    m = re.search(r'"detailpage"\s*:\s*\[\s*\{\s*"newsid"\s*:\s*"?%s\b' % re.escape(nid), h)
+    if not m:
+        return {}
+    seg = h[m.start():m.start() + 300000]
+    nxt = re.search(r'\}\s*,\s*\{\s*"newsid"\s*:', seg)      # never read into the next story of the list
+    seg = seg[:nxt.start()] if nxt else seg
+    out = {}
+    t = re.search(r'"newstitle"\s*:\s*"((?:[^"\\]|\\.)*)"', seg)
+    if t:
+        try:
+            out["title"] = html.unescape(json.loads('"' + t.group(1) + '"')).strip()
+        except ValueError:
+            pass
+    d = re.search(r'"descriptions"\s*:\s*(?=\[)', seg)
+    if d:
+        try:
+            paras, _ = json.JSONDecoder().raw_decode(seg, d.end())
+            if isinstance(paras, list):
+                out["text"] = clean_body("<br><br>".join(str(p) for p in paras))
+        except ValueError:
+            pass
+    return out
+
+
 def _stems(s):
     return {w[:4] for w in re.findall(r"[஀-௿]{4,}", s or "")}
 
@@ -102,6 +132,10 @@ def article(url):
     # owner 31 Oct (Namakkal RN-241): the WHOLE article, not only its long lines. owner 6 Dec: and only THIS article - its own text block or
     # its own page-data field; any other text is used only when it shares words with this page's headline and summary
     text = ""
+    own = own_story(h, nid)      # owner 12 Dec: Dinamalar's own block for this newsid first
+    if own.get("text") and same_story(own["text"], own.get("title") or title, ""):
+        text = own["text"]
+        title = title or own.get("title", "")
     for cand in (own_body(h), own_field(h, "newsdescription", nid), own_field(h, "articleBody", nid)):
         if len(cand) > len(text) and same_story(cand, title, desc):
             text = cand

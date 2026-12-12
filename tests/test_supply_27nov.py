@@ -302,7 +302,7 @@ class Round(unittest.TestCase):
         self.assertNotIn("refused", it)
         self.assertNotIn("picked_at", it)
         self.assertEqual(it["writer_retries"], 1)
-        self.assertTrue(any("every AI writer failed last time - offered again (try 1 of 2)" in l for l in self.logs))
+        self.assertTrue(any(f"every AI writer failed last time - offered again (try 1 of {pick.WRITER_RETRIES})" in l for l in self.logs))      # owner 12 Dec: 4 tries (was 2)
 
     def test_writer_failure_retries_are_bounded(self):
         a = self.pool_with(BUSY, writer_retries=pick.WRITER_RETRIES)

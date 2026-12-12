@@ -974,6 +974,27 @@ def district_town(art):
         return ""
     return min(found, key=lambda w: (body.find(w) if w in body else 10 ** 6, -len(w)))
 
+def _own_page_local(art):
+    """owner 12 Dec: True when the newspaper filed the article under this page's district (its link says so) and its headline is not
+    state-wide news. Missing helpers (older copies) = False, the rule before."""
+    try:
+        return bool(allnews.page_url(art.get("url") or "")) and not allnews.statewide(art.get("title") or "")
+    except Exception:
+        return False
+
+
+def other_story(art, d):
+    """owner 12 Dec: True when the written story shares no word with its article's own headline - the text the writer got was another
+    story of the page ('two transgenders snatch money' was written as Tiruchuli traffic, 'POCSO awareness' as a Srimushnam vet camp,
+    both posted on Coimbatore 360). A headline of fewer than 3 words is not judged."""
+    stems = lambda s: {w[:5] for w in re.findall(r"[\u0B80-\u0BFF]{4,}", s or "")}      # 5 letters: திரு(நங்கை) is not திரு(ச்சுழி)
+    a = stems(art.get("title"))
+    if len(a) < 3:
+        return False
+    b = stems(" ".join(str(d.get(k) or "")[:800] for k in ("tamil_headline", "reel_script", "caption")))
+    return bool(b) and not (a & b)
+
+
 def file_story(art, res, errors_log, recent, scenes=None):
     """quality gate for one written story; returns the story dict, or (None, reason)"""
     if isinstance(res, Exception):
@@ -992,8 +1013,12 @@ def file_story(art, res, errors_log, recent, scenes=None):
             why = allnews.written_elsewhere(d.get("tamil_headline") or "", d.get("reel_script") or "")
         except Exception:
             why = ""
+        if why and _own_page_local(art):      # owner 12 Dec: the paper filed it on OUR district page (the pick list's own rule, 27 Nov) -
+            why = ""                          # 5 Dec Coimbatore: a school-toilet story there was refused for a state body in its first lines
         if why:      # owner 2 Nov (review): the Namakkal RN-195 fix, now here too
             return None, why
+    if other_story(art, d):      # owner 12 Dec: 3-6 Dec four Coimbatore links were written from ANOTHER story of the page (Dinamalar's
+        return None, "not news: the draft tells another story than its article's headline (wrong article text)"      # trending cards)
     m_ = next((re.search(r"not grounded: only (\d+)%", e) for e in errors if "not grounded: only" in e), None)
     tamil_words = len(re.findall(r"[\u0B80-\u0BFF]{4,}", art.get("text") or ""))
     if m_ and int(m_.group(1)) < 50 and tamil_words >= 60:

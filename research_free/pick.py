@@ -77,7 +77,7 @@ STABLE_DROPS = ("not Trichy district", "other district", "state-wide", "already 
 # owner 27 Nov: every AI writer was busy / over its quota (10 news lost on 25-26 Nov) - that is not the news's fault: it is offered
 # again in a later round, at most WRITER_RETRIES times (a real "no" - duplicate, other district, no text - still stays a "no")
 WRITER_BUSY = re.compile(r"all free models failed: no usable answer|no free model answered")
-WRITER_RETRIES = int(os.environ.get("PICK_WRITER_RETRIES", "2") or 0)
+WRITER_RETRIES = int(os.environ.get("PICK_WRITER_RETRIES", "4") or 0)      # owner 12 Dec: 4 (was 2) - 4-6 Dec the writers were down for hours
 _ROUND = {}      # set by cmd_collect for its own candidates() call: {"t_end": the round's time, "seen": the state's link memory}
 
 

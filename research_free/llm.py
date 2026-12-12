@@ -93,7 +93,7 @@ def groq_models(key):
         ids = [m["id"] for m in r.json().get("data", []) if not any(x in m["id"] for x in ("whisper", "guard", "tts", "orpheus", "playai", "embed", "distil"))]
         ids.sort(key=lambda i: min([k for k, p in enumerate(("llama-3.3", "llama-4", "gpt-oss-120b", "qwen", "kimi", "llama")) if p in i] or [99]))
         _log("groq models: " + ", ".join(ids[:5]))
-        return ids[:2] or GROQ_MODELS
+        return ids[:3] or GROQ_MODELS      # owner 12 Dec: one more Groq model before the paid backup
     except Exception as e:
         _log(f"groq model list failed: {e}")
         return GROQ_MODELS
@@ -242,7 +242,9 @@ def ask_json(system, user, tries_per_model=1):
                     DEAD[(provider, model)] = time.time() + 6 * 3600      # daily quota is gone: skip it for the rest of the round
                     _log(f"dead for this round: {provider}/{model}")
                     break
-                if " 413" in msg or "request too large" in low:
+                if " 413" in msg or "request too large" in low:      # owner 12 Dec: refused even with the short prompt - next model,
+                    DEAD[(provider, model)] = time.time() + 1800        # and not again for 30 min (it refused the next story too)
+                    _log(f"too large for {provider}/{model} - skipped for 30 min")
                     break
                 if not any(c in msg for c in (" 400", " 401", " 403", " 404", " 408", " 413", " 429", " 500", " 502", " 503", " 504")) and "time budget" not in low:
                     # a poor / unreadable answer (not valid JSON, or an empty reply): this model is skipped for 30 min, the next one is tried
@@ -267,6 +269,19 @@ CLAUDE_MAX = int(os.environ.get("CLAUDE_MAX_CALLS", "100000"))   # owner decisio
 
 def claude_available():
     return bool(os.environ.get("ANTHROPIC_API_KEY")) and CLAUDE_CALLS[0] < CLAUDE_MAX
+
+
+CLAUDE_FATAL = re.compile(r"credit balance|invalid x-api-key|authentication_error|permission_error| 401 | 403 ", re.I)
+
+
+def claude_fatal(e):
+    """owner 12 Dec: a Claude error that another try cannot fix (no credit, wrong key) - 4-6 Dec: 'Your credit balance is too low' lost
+    57 Coimbatore news. The run stops calling Claude and the log says why loudly; the news waits for the next round."""
+    if CLAUDE_FATAL.search(" " + str(e) + " "):
+        CLAUDE_CALLS[0] = max(CLAUDE_CALLS[0], CLAUDE_MAX)
+        print(f"::error title=Claude backup cannot write::{str(e)[:200]} - the news is kept for the next round", flush=True)
+        return True
+    return False
 
 
 def ask_claude(system, user, max_tokens=4000):
