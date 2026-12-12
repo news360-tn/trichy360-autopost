@@ -96,12 +96,47 @@ class ReelLength12Dec(unittest.TestCase):
     def test_limits(self):
         import json
         c = json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))
-        self.assertEqual((55, 75), (c["reach"]["script_min_words"], c["reach"]["script_max_words"]))
+        self.assertEqual((66, 103), (c["reach"]["script_min_words"], c["reach"]["script_max_words"]))
         self.assertEqual(160, c["power_cut"]["script_max_words"])      # every area of a power cut is still read
 
     def test_rules(self):
         rules = (ROOT / "research_free" / "rules.md").read_text(encoding="utf-8")
         self.assertIn("6-9 words, about 3 seconds", rules)
         self.assertNotIn("5-7 words", rules)
-        self.assertIn("55-75 words", rules)
+        self.assertIn("66-103 words", rules)
         self.assertNotIn("70-160 words", rules)
+        self.assertIn("40-60 seconds", rules)
+
+
+class CompleteStory12Dec(unittest.TestCase):
+    """owner 12 Dec 23:55: shorter must NEVER mean an incomplete story"""
+
+    def d(self, rs, loc="சூலூர்", hl1="சூலூரில் 5 பேர் கைது"):
+        return {"reel_script": rs, "tamil_headline": hl1, "slides_spec": {"loc": loc, "hl1": hl1, "hl2": ""}}
+
+    def test_complete_script_passes(self):
+        import validate
+        self.assertEqual(validate.script_story_problems(self.d("சூலூரில் 5 பேர் கைது செய்யப்பட்டனர். போலீசார் விசாரணை.")), [])
+
+    def test_missing_place_is_sent_back(self):
+        import validate
+        p = validate.script_story_problems(self.d("5 பேர் கைது செய்யப்பட்டனர். போலீசார் விசாரணை."))
+        self.assertTrue(any("never says the place" in x for x in p))
+
+    def test_missing_headline_number_is_sent_back(self):
+        import validate
+        p = validate.script_story_problems(self.d("சூலூரில் பலர் கைது செய்யப்பட்டனர்."))
+        self.assertTrue(any("key number" in x for x in p))
+
+    def test_year_is_not_required(self):
+        import validate
+        d = self.d("சூலூரில் 5 பேர் கைது.", hl1="சூலூரில் 5 பேர் கைது 2026")
+        self.assertEqual(validate.script_story_problems(d), [])
+
+    def test_rules_and_validator_wired(self):
+        rules = (ROOT / "research_free" / "rules.md").read_text(encoding="utf-8")
+        self.assertIn("COMPLETE STORY, ALWAYS", rules)
+        self.assertIn("ONLY by dropping repetition and side details", rules)
+        src = (ROOT / "research_free" / "validate.py").read_text(encoding="utf-8")
+        self.assertIn("p += script_story_problems(d)", src)
+        self.assertIn("if not rs.endswith(LAST):", src)      # the follow line is still required

@@ -371,6 +371,30 @@ def ending_missing(script, article):
     return sents[-1] if want and not (want & _outcomes(script)) else ""
 
 
+NUM_WORDS = {"1": ("ஒரு", "ஒன்று", "ஒருவர்"), "2": ("இரண்டு", "இரு", "இருவர்"), "3": ("மூன்று", "மூவர்"), "4": ("நான்கு", "நால்வர்"),
+             "5": ("ஐந்து", "ஐவர்"), "6": ("ஆறு",), "7": ("ஏழு",), "8": ("எட்டு",), "9": ("ஒன்பது",), "10": ("பத்து",),
+             "11": ("பதினொ",), "12": ("பன்னிரண்டு",), "13": ("பதின்மூன்று",), "14": ("பதினான்கு",), "15": ("பதினைந்து",),
+             "16": ("பதினாறு",), "17": ("பதினேழு",), "18": ("பதினெட்டு",), "19": ("பத்தொன்பது",), "20": ("இருபது",)}
+
+
+def script_story_problems(d):
+    """owner 12 Dec: a shorter reel must still tell the WHOLE news - the voice says WHERE (slides_spec.loc) and every number the headline
+    shows (date / time / count / amount). A draft that misses one is sent back (rewritten), never posted shorter-but-incomplete."""
+    rs = d.get("reel_script") or ""
+    sp = d.get("slides_spec") if isinstance(d.get("slides_spec"), dict) else {}
+    p = []
+    loc = str(sp.get("loc", "") or "")
+    if loc.strip() and not NO_PLACE.search(loc) and place_words(loc) and not names_place(rs, loc):
+        p.append(f"reel_script never says the place '{loc.split(',')[0].strip()}' - say WHERE it happened (shorter must not mean incomplete)")
+    shown = _digits_in(" ".join([str(d.get("tamil_headline") or ""), str(sp.get("hl1", "")), str(sp.get("hl2", ""))]))
+    miss = sorted(x for x in shown - _digits_in(rs) if not re.fullmatch(r"20\d\d", x)
+                  and not any(w in rs for w in NUM_WORDS.get(x, ())))      # 'ஐந்து பேர்' says the 5 of the headline
+    if miss:
+        p.append("reel_script leaves out the headline's key number(s) " + ", ".join(miss[:4]) + " (date / time / count / amount) - "
+                 "say them; shorten by dropping repetition and side details instead")
+    return p
+
+
 def validate(d, article, today_digits=("2026",)):
     p = []
     if not isinstance(d, dict):
@@ -430,6 +454,7 @@ def validate(d, article, today_digits=("2026",)):
         p.append("reel_script must have no English letters (write English words and abbreviations in Tamil script)")
     if not rs.endswith(LAST):
         p.append("reel_script must end with exactly: " + LAST)
+    p += script_story_problems(d)      # owner 12 Dec: complete story, always
     wc = len(rs.split())
     maxw = int(_reach().get("script_max_words") or 170)      # owner 29 Oct: reels at most 60 s (105 words); the caption keeps every detail
     need = min(130, int(len(_tamil_words(article)) * 0.55)) if article else 60      # owner 28 Oct: full detail - a longer article needs a longer reel
@@ -437,11 +462,11 @@ def validate(d, article, today_digits=("2026",)):
     import freshness
     if freshness.is_power_cut(d.get("tamil_headline"), d.get("english_headline"), d.get("category")):      # owner 30 Oct: a power cut reads EVERY area (up to 90 s)
         maxw = int(_power_cut().get("script_max_words") or maxw)      # only the upper limit grows; the minimum stays the normal one
-    lo = max(int(_reach().get("script_min_words") or 60), need)      # owner 12 Dec: 55 - reels of about 35-45 s (55-75 words)
+    lo = int(_reach().get("script_min_words") or 60)      # owner 12 Dec: 55 - reels of about 35-45 s (55-75 words)
     if _views_test():      # owner 26 Nov (Trichy views test): short reels - hook + the 3-4 key facts; the caption keeps every detail
         lo = int(_reach().get("script_min_words") or 35)
     if not lo <= wc <= maxw + 5:
-        p.append(f"reel_script has {wc} words; need {lo}-{maxw} (the key facts once each, in about {45 if maxw <= 80 else 60 if maxw <= 110 else 90} seconds; "
+        p.append(f"reel_script has {wc} words; need {lo}-{maxw} (the key facts once each, in about 40-{60 if maxw <= 110 else 90} seconds; "
                  "every other detail goes in the caption's 📰 முழு விவரம் block)")
     ages = re.findall(r"[\u0B80-\u0BFF]+,\s?\d{1,2},", rs)
     if ages:      # owner 28 Oct (RN-158): "ராஜா, 12," is newspaper shorthand; read aloud it is confusing

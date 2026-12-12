@@ -914,7 +914,7 @@ class ReviewFixes2Nov(unittest.TestCase):
         self.assertIn("Tell the most important facts once each" if json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8")).get("views_test", {}).get("enabled") else "Tell the KEY facts of the article once each", rules)
         self.assertNotIn("ராஜா\", \"14 வயதான கவுசிக்", rules)
         run_py = (ROOT / "research_free" / "run.py").read_text(encoding="utf-8")
-        self.assertIn("35-75 words, about 20-35 seconds" if json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8")).get("views_test", {}).get("enabled") else "55-75 words: the reel is about 35-45 seconds", run_py)
+        self.assertIn("35-75 words, about 20-35 seconds" if json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8")).get("views_test", {}).get("enabled") else "66-103 words: the voice is 40-60 seconds", run_py)
         self.assertNotIn("the reel is at most 60 seconds", run_py)
 
     def test_event_cache_is_thread_safe_and_followers_tracked(self):
@@ -1822,7 +1822,7 @@ class ReachPlan29Oct(unittest.TestCase):
         c = json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))
         short = (c.get("views_test") or {}).get("enabled")      # owner 26 Nov views test: 50 s / 75 words
         self.assertEqual(50 if short else 88, c["reel_max_seconds"])      # owner 31 Oct: 90 s (88 = under the 90 s check)
-        self.assertEqual(75, c["reach"]["script_max_words"])      # owner 12 Dec: 55-75 words on every page
+        self.assertEqual(103, c["reach"]["script_max_words"])      # owner 12 Dec: 55-75 words on every page
         self.assertIn("no brand names", collect.IMG_TEMPLATE)
 
 
