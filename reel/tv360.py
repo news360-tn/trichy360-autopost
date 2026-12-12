@@ -97,22 +97,24 @@ TPL_CSS = """
 #win .pic{width:100%;height:100%}
 #tpl{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:2}
 #hdr{left:44px;top:126px;height:76px}
-#brand span{font-size:42px} #brand2 span{font-size:29px}
-#plogo{left:930px;top:104px;width:112px;height:112px}
-#chip{left:60px;top:276px;height:50px;font-size:27px;z-index:21}
-#aitag{right:60px;top:280px;font-size:21px;padding:7px 14px;z-index:21}
-#tags{left:58px;top:848px;height:62px;z-index:21}
-#brk,#loc{line-height:62px;font-size:33px}
-#loc svg{width:27px;height:27px}
-#hlbox{left:158px;top:966px;width:806px;height:220px;background:transparent;box-shadow:none;padding:0;display:flex;align-items:center;z-index:20}
+#brand span{font-size:46px} #brand2 span{font-size:31px}
+#plogo{left:924px;top:100px;width:120px;height:120px}
+#chip{left:60px;top:276px;height:54px;font-size:30px;z-index:21}
+#aitag{right:60px;top:280px;font-size:23px;padding:7px 14px;z-index:21}
+#tags{left:58px;top:844px;height:66px;z-index:21}
+#brk,#loc{line-height:66px;font-size:36px}
+#loc svg{width:29px;height:29px}
+#win .pic{object-position:50% 36%}      /* faces and tower tops sit in the upper middle of AI pictures */
+#hlbox{left:160px;top:966px;width:750px;height:220px;      /* the white shape is slanted: line 2 must end before x 910 */
+background:transparent;box-shadow:none;padding:0;display:flex;align-items:center;z-index:20}
 #hlbox:before,#hlbox:after{display:none}
-#hl{font-size:66px;line-height:1.2;color:#0A0A0A;width:100%}
+#hl{font-size:72px;line-height:1.14;color:#0A0A0A;width:100%}
 #prog{top:1202px;height:6px;z-index:21}
-#fact{top:1228px;min-height:104px;background:var(--y);box-shadow:0 6px 20px rgba(0,0,0,.45)}
+#fact{top:1226px;min-height:104px;background:var(--y);box-shadow:0 6px 20px rgba(0,0,0,.45)}
 #fact b{width:72px;background:var(--k)} #fact b:after{border-left-color:var(--y)}
-#ft{color:var(--k);font-size:41px;width:850px}
-#sub{top:1360px;font-size:54px;line-height:74px;text-shadow:0 3px 10px rgba(0,0,0,.7),0 0 3px #000}
-#foot{top:1526px;font-size:27px}
+#ft{color:var(--k);font-size:45px;width:850px}
+#sub{top:1366px;font-size:58px;line-height:78px;text-shadow:0 3px 10px rgba(0,0,0,.7),0 0 3px #000}
+#foot{top:1534px;font-size:28px}
 /* end card on its template */
 #end .st,#epanel{display:none}
 #eimg{position:absolute;left:0;top:0;width:1080px;height:1920px}
@@ -141,7 +143,7 @@ window.fitAll=function(){
  try{
   const px=(e,k)=>parseFloat(getComputedStyle(e)[k]);
   const hl=$('hl'), hb=px(hl,'fontSize'), hr=px(hl,'lineHeight')/hb;
-  for(let fs=hb; fs>=44; fs-=4){hl.style.fontSize=fs+'px'; if(hl.offsetHeight<=fs*hr*(fs>=56?2:3)+2) break;}      // 2 lines down to 56px, a very long headline 3 lines (never 4)
+  for(let fs=hb; fs>=40; fs-=4){hl.style.fontSize=fs+'px'; if(hl.offsetHeight<=fs*hr*(fs>=56?2:3)+2) break;}      // 2 lines down to 56px, a very long headline 3 lines (never 4)
   const tg=$('tags'), tb=px(tg.querySelector('div')||tg,'fontSize');
   for(let fs=tb; fs>=22; fs-=3){tg.querySelectorAll('div').forEach(d=>d.style.fontSize=fs+'px'); if(tg.scrollWidth<=968) break;}
   const ft=$('ft'), fb=px(ft,'fontSize'); ft.style.whiteSpace='nowrap';
