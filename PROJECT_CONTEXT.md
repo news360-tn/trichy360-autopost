@@ -87,6 +87,10 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-12 | `a277ef8` | First comment off (owner 12 Dec): no source comment on Instagram or Facebook; the 📰 Source line stays in the caption |
+| 2026-12-12 | `597653d` | stories shared / Instagram pause |
+| 2026-12-12 | `ad502a9` | stories shared / Instagram pause |
+| 2026-12-12 | `f27aeb0` | stories shared / Instagram pause |
 | 2026-12-12 | `32fc062` | Missed news (Kovai Minnal comparison, 12 Dec): Claude Haiku always writes when the free models fail (one more try after a transient error / bad JSON; no credit / wrong key stops Claude for the run, logged as an error, news kept for the next round); Groq 413 skips that model 30 min, one more Groq model; writer-busy news offered 4 times (was 2); Dinamalar own-story block read by newsid; a draft that shares no word with its article's headline is not filed; a story the paper filed on our district page is not refused for another place in its first lines |
 | 2026-12-12 | `e2d0104` | stories shared / Instagram pause |
 | 2026-12-12 | `030834c` | stories shared / Instagram pause |
@@ -113,8 +117,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-12 | `a414995` | stories shared / Instagram pause |
 | 2026-12-12 | `19425fc` | Stop e-mails the owner does not need (12 Dec): no per-news POSTED e-mail, no YouTube details e-mail, no images-needed reminders; the watchdog no longer starts them |
 | 2026-12-12 | `69f5586` | stories shared / Instagram pause |
-| 2026-12-12 | `428ec8c` | stories shared / Instagram pause |
-| 2026-12-12 | `088e5b6` | stories shared / Instagram pause |
-| 2026-12-12 | `e93616d` | stories shared / Instagram pause |
-| 2026-12-12 | `ed95fcb` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
