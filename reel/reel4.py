@@ -1026,11 +1026,11 @@ def news_mood(spec):
     return "soft"
 
 
-AI_TAG_CSS = ("#ailbl{position:absolute;right:38px;top:284px;z-index:31;display:flex;align-items:center;gap:4px;padding:3px 8px 2px 6px;opacity:.75;"
-              "border-radius:999px;background:rgba(0,0,0,.26);border:0;color:rgba(255,255,255,.78);"
-              "font:600 11px/1 'CT','NST',sans-serif;letter-spacing:.3px;white-space:nowrap;pointer-events:none}      /* owner 13 Dec: very small, low-contrast */"
+AI_TAG_CSS = ("#ailbl{position:absolute;right:38px;top:284px;z-index:31;display:flex;align-items:center;gap:7px;padding:7px 15px 5px 11px;"      # owner 13 Dec 09:36: back to the original size and look
+              "border-radius:999px;background:rgba(7,20,51,.58);border:1.5px solid rgba(255,255,255,.5);color:#fff;"
+              "font:700 21px/1 'CT','NST',sans-serif;letter-spacing:.4px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.35);pointer-events:none}"
               "#ailbl svg{flex:none;margin-top:-2px}#pin{max-width:790px}#pin span{max-width:710px}")
-AI_TAG_HTML = ('<div id="ailbl"><svg viewBox="0 0 24 24" width="11" height="11"><path fill="#FFD233" d="M12 1.5l2.2 6.3 6.3 2.2-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-2.2z"/>'
+AI_TAG_HTML = ('<div id="ailbl"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="#FFD233" d="M12 1.5l2.2 6.3 6.3 2.2-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-2.2z"/>'
                '<path fill="#FFD233" d="M19 15l.9 2.6 2.6.9-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9z"/></svg><span>AI Illustration</span></div>')
 
 

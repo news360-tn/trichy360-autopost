@@ -155,18 +155,28 @@ def _top(page, date):
             f"<div class='clogo' style=\"background-image:url('{Path(page['logo']).as_uri()}')\"></div>")
 
 
+AI_LBL = ("<div class='ailbl' style=\"position:absolute;right:22px;top:20px;z-index:5;display:flex;align-items:center;gap:7px;"
+          "padding:7px 15px 5px 11px;border-radius:999px;background:rgba(7,20,51,.58);border:1.5px solid rgba(255,255,255,.5);color:#fff;"
+          "font:700 21px/1 'CT','NST',sans-serif;letter-spacing:.4px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.35)\">"
+          "<span style='color:#FFD233'>&#10022;</span>AI Illustration</div>")      # owner 13 Dec: the reel's label, on AI pictures
+
+
+def _ai(on):
+    return AI_LBL if on else ""
+
+
 def _collage(items, x, y, w, h):
     """the cover picture: 1 news = its picture; 2 = two halves; 3+ = a big one on the left and two on the right"""
     u = [Path(i["img"]).as_uri() for i in items if i.get("img")][:3]
     box = f"left:{x}px;top:{y}px;width:{w}px;height:{h}px;border-radius:28px"
     if len(u) <= 1:
-        return f"<div class='pic' style=\"{box};background-image:url('{u[0] if u else ''}')\"></div>"
+        return f"<div class='pic' style=\"{box};background-image:url('{u[0] if u else ''}')\">{_ai(any(i.get('ai') for i in items))}</div>"
     cell = lambda k, extra="": f"<div style=\"{extra}background:url('{u[k]}') center/cover\"></div>"
     if len(u) == 2:
         grid, cells = "grid-template-columns:1fr 1fr;grid-template-rows:1fr", cell(0) + cell(1)
     else:
         grid, cells = "grid-template-columns:1.35fr 1fr;grid-template-rows:1fr 1fr", cell(0, "grid-row:span 2;") + cell(1) + cell(2)
-    return f"<div class='pic' style=\"{box};display:grid;{grid};gap:5px;background:#fff\">{cells}</div>"
+    return f"<div class='pic' style=\"{box};display:grid;{grid};gap:5px;background:#fff\">{cells}{_ai(any(i.get('ai') for i in items[:3]))}</div>"
 
 
 def cover_multi(items, page, date):
@@ -209,7 +219,7 @@ def cover_single(it, page, date):
 def news_slide(it, i, n, page):
     loc = f"<div class='loc'>{PIN.format(s=24, c='#FFCC1F')}{E(it['loc'])}</div>" if it.get("loc") else ""
     tag = f"<div class='src'>{E(page['brand'])}</div>"      # the paper's name is never on a slide (post.OUTLETS): it is in the first comment
-    body = (f"<div class='img' style=\"background-image:url('{Path(it['img']).as_uri() if it.get('img') else ''}')\"></div>"
+    body = (f"<div class='img' style=\"background-image:url('{Path(it['img']).as_uri() if it.get('img') else ''}')\">{_ai(it.get('ai'))}</div>"
             f"<div class='num'>{i}/{n}</div><div class='cat'>{_icon(it.get('icon'))}{E(it.get('cat') or 'செய்தி')}</div>"
             f"<div class='logo' style=\"background-image:url('{Path(page['logo']).as_uri()}')\"></div>{loc}"
             f"<div class='band'><div class='y'>{E(it['hl'])}</div></div>"

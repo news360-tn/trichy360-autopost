@@ -85,7 +85,18 @@ def item(row, img):
     secs = [{"title": rupee(s.get("title", "")), "lines": [rupee(x) for x in (s.get("lines") or [])]} for s in spec.get("slides", [])]
     return {"story": row.get("story_id"), "hl": rupee(row.get("headline_ta")), "short": short_head(row, spec), "cat": label, "icon": icon,
             "img": str(img) if img else "", "loc": str(spec.get("loc") or str(row.get("location") or "").split(",")[0]).strip(),
-            "secs": secs, "sdate": P.news_day(row) or tdate(datetime.now(IST)), "kind": k}
+            "secs": secs, "sdate": P.news_day(row) or tdate(datetime.now(IST)), "kind": k,
+            "ai": ai_picture(row)}      # owner 13 Dec: an AI-made picture carries the "AI Illustration" label on the slide too
+
+
+def ai_picture(row):
+    """True when the news's first picture (the one the slide shows) was made by the AI - its link carries the "#ai" mark"""
+    try:
+        imgs = json.loads(row.get("images") or "[]") if isinstance(row.get("images"), str) else (row.get("images") or [])
+    except Exception:
+        imgs = [x for x in re.split(r"[\s,]+", str(row.get("images") or "")) if x.startswith("http")]
+    first = next((str(u) for u in imgs if str(u).startswith("http")), "")
+    return bool(first) and first.endswith(getattr(P, "AI_MARK", "#ai"))
 
 
 def candidates(rows, slot, now):
