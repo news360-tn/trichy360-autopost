@@ -242,7 +242,10 @@ def candidates(log_lines, since=None):
         for cfg in cfgs:
             if any(d in cfg["url"] for d in OUTLETS):      # owner 2 Nov: every Tamil outlet's Trichy page (was Dinamani only)
                 try:
-                    items += allnews.from_listing(dict(cfg, limit=80))
+                    got = allnews.from_listing(dict(cfg, limit=80))
+                    items += got
+                    if not got:      # owner 13 Dec: a listing page whose links changed (Dinakaran trichy_ -> trichy-) gave 0 for weeks unseen
+                        log_lines.append(f"{cfg.get('name', cfg['url'])}: 0 links (link pattern changed?)")
                 except Exception as e:
                     log_lines.append(f"{cfg.get('name', cfg['url'])} list failed: {str(e)[:100]}")
     except Exception as e:
