@@ -138,7 +138,7 @@ def limited_gate(page, rank, always=False):
     if always:
         return IMPORTANT_ONLY + " (rasipalan / gold / carousel / top 5 stay on Instagram)"
     r = rank or {}
-    if not (r.get("urgent") or r.get("best") or r.get("owner") or r.get("views_ok") or r.get("power_cut")):
+    if not (r.get("urgent") or r.get("best") or r.get("owner") or r.get("views_ok") or r.get("power_cut") or r.get("must")):
         return IMPORTANT_ONLY + f" (power cut / urgent / best topic) - {r.get('topic') or 'other topic'}"
     n = int(lim.get("per_day") or 5)
     if news_posted_today(page) >= n:

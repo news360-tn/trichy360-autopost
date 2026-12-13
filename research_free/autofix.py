@@ -79,8 +79,16 @@ def power_cut_still_ahead(row, now):
     return bool(day and day >= now.date())
 
 
+def is_must(row):
+    """owner 13 Dec: a news of a MUST topic (most views on this page, research_free/learned.py)"""
+    try:
+        return bool(post.is_must_topic(row))
+    except Exception:
+        return False
+
+
 def max_tries(row):
-    return MAX_TRIES_POWER_CUT if is_power_cut(row) else MAX_TRIES
+    return MAX_TRIES_POWER_CUT if (is_power_cut(row) or is_must(row)) else MAX_TRIES      # owner 13 Dec: MUST topics get the power-cut tries
 
 
 def candidates(rows, now):
@@ -103,7 +111,7 @@ def candidates(rows, now):
         if not nd or (today - nd).days > 1:      # today's and yesterday's news only (the posting rule)
             continue
         out.append(row)
-    return sorted(out, key=lambda r: not is_power_cut(r))      # power cuts first
+    return sorted(out, key=lambda r: (not is_power_cut(r), not is_must(r)))      # power cuts first, then MUST topics (owner 13 Dec)
 
 
 def rewrite(row, now):

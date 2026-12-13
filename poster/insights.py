@@ -281,6 +281,14 @@ def main():
         out["engine"] = learned.learn([dict(h) for h in rows if h.get("final")])
     except Exception as e:
         print("engine not learned (the old order stays):", str(e)[:150])
+    try:      # owner 13 Dec: the topics whose news must never be missed (learned.must_topics)
+        out["must_topics"] = learned.compute_must(rows)
+    except Exception as e:
+        print("must topics not computed (the last list stays):", str(e)[:150])
+        try:
+            out["must_topics"] = learned.load().get("must_topics") or {"topics": ["power_cut"]}
+        except Exception:
+            out["must_topics"] = {"topics": ["power_cut"]}
     json.dump(out, open(os.path.join(HERE, "..", "research_free", "learned.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(json.dumps(out, ensure_ascii=False)[:1500])
 

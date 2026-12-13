@@ -1,6 +1,6 @@
 """What Instagram insights taught us (written by poster/insights.py into learned.json). Used ONLY to order candidate stories and to give the
 writer style hints. It never relaxes a fact / quality check."""
-import json, pathlib
+import json, pathlib, re
 
 HERE = pathlib.Path(__file__).parent
 TOPICS = {
@@ -247,3 +247,65 @@ def engine_score(text, data=None):
         v = sum(x[0] for x in top) / len(top)
         s += 0.5 * v; parts.append("words " + ",".join(f"{w}{x:+.2f}" for x, w in top))      # half weight: the weakest of the signals
     return round(_clamp(s, -1.5, 1.5), 3), "; ".join(parts) or "nothing learned for this headline"
+
+
+# ---------------------------------------------------------------- owner 13 Dec: MUST topics (never missed)
+# A topic whose news on this page got a median of at least MUST_RATIO x the page median views over the last MUST_DAYS days (MUST_MIN_N
+# posts or more; rasipalan / gold / top 5 left out) is a MUST topic: its news is written every round on top of the round's count, can
+# use posts 21-25 of the day, goes first after power cuts and never into the carousel. power_cut is always a MUST topic.
+# poster/config.json "must_topics_add" / "must_topics_remove" (lists of topic names) override the measured list.
+MUST_RATIO, MUST_MIN_N, MUST_DAYS = 1.5, 8, 30
+_NOT_NEWS = re.compile(r"ராசி\s?பலன்|ராசிபலன்|தங்கம்|வெள்ளி விலை|டாப்\s?5|Top 5|GoldRate|Rasipalan", re.I)
+
+
+def compute_must(rows, now=None):
+    """rows: poster/insights/history.json values -> {"topics": [...], "ratio": {topic: x}, "n": {topic: n}, "page_median": m}"""
+    import datetime as _dt
+    import statistics as _st
+    now = now or _dt.datetime.now(_dt.timezone.utc)
+    cut = now - _dt.timedelta(days=MUST_DAYS)
+    by, allv = {}, []
+    for r in rows:
+        t, cap = r.get("t") or "", r.get("caption") or ""
+        try:
+            v = float(r.get("views"))
+        except (TypeError, ValueError):
+            continue
+        if r.get("type", "REELS") != "REELS" or not t or _NOT_NEWS.search(cap.split("\n")[0]):
+            continue
+        try:
+            when = _dt.datetime.fromisoformat(t.replace("Z", "+00:00").replace("+0000", "+00:00"))
+        except ValueError:
+            continue
+        if when < cut:
+            continue
+        allv.append(v)
+        by.setdefault(topic(cap), []).append(v)
+    if not allv:
+        return {"topics": ["power_cut"], "ratio": {}, "n": {}, "page_median": 0}
+    med = _st.median(allv) or 1
+    ratio = {k: round(_st.median(v) / med, 2) for k, v in by.items() if k != "other" and len(v) >= MUST_MIN_N}
+    topics = sorted({k for k, x in ratio.items() if round(x, 1) >= MUST_RATIO} | {"power_cut"})      # 1.48 reads as 1.5x
+    return {"topics": topics, "ratio": ratio, "n": {k: len(v) for k, v in by.items()}, "page_median": med,
+            "days": MUST_DAYS, "min_ratio": MUST_RATIO, "min_n": MUST_MIN_N}
+
+
+def _cfg():
+    try:
+        return json.loads((HERE.parent / "poster" / "config.json").read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def must_topics(data=None):
+    """the page's MUST topics: measured (learned.json must_topics) + config must_topics_add - must_topics_remove; power_cut always"""
+    d = (data if data is not None else load()).get("must_topics") or {}
+    got = set((d.get("topics") if isinstance(d, dict) else d) or [])
+    c = _cfg()
+    got |= set(c.get("must_topics_add") or [])
+    got -= set(c.get("must_topics_remove") or [])
+    return got | {"power_cut"}
+
+
+def is_must(text, data=None):
+    return topic(text or "") in must_topics(data)

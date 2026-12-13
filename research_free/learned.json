@@ -438,5 +438,40 @@
   "ready": true,
   "median_views": 624,
   "median_watch_s": 5.9
+ },
+ "must_topics": {
+  "topics": [
+   "crime",
+   "power_cut"
+  ],
+  "ratio": {
+   "civic": 0.68,
+   "education": 0.63,
+   "crime": 2.23,
+   "politics": 0.99,
+   "weather": 0.92,
+   "temple": 0.57,
+   "poultry_agri": 0.65,
+   "accident": 1.35,
+   "power_cut": 2.54
+  },
+  "n": {
+   "civic": 50,
+   "education": 17,
+   "crime": 108,
+   "other": 42,
+   "sports_culture": 5,
+   "politics": 63,
+   "weather": 12,
+   "temple": 44,
+   "poultry_agri": 15,
+   "accident": 38,
+   "power_cut": 25,
+   "jobs": 1
+  },
+  "page_median": 710.0,
+  "days": 30,
+  "min_ratio": 1.5,
+  "min_n": 8
  }
 }

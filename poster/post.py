@@ -785,10 +785,21 @@ def high_signal(row, pt=None):
     return (s, why) if isinstance(s, (int, float)) and s >= th else None
 
 
+def is_must_topic(row):
+    """owner 13 Dec: a news of a topic this page's insights show gets the most views (research_free/learned.py must_topics) - never missed"""
+    try:
+        if str(ROOT / "research_free") not in sys.path:
+            sys.path.insert(0, str(ROOT / "research_free"))
+        import learned
+        return learned.is_must(str(row.get("headline_ta") or "") + " " + str(row.get("category") or ""))
+    except Exception:
+        return False
+
+
 def must_go(row):
     """owner 12 Dec: news 21-25 of the day only when it must go and will be viral - a power cut, or a news this page's insights engine rates
-    high (high_signal). The writer's own 'High' label alone is not enough."""
-    return bool(is_power_cut(row) or high_signal(row))
+    high (high_signal). The writer's own 'High' label alone is not enough. owner 13 Dec: also a news of a MUST topic (is_must_topic)."""
+    return bool(is_power_cut(row) or high_signal(row) or is_must_topic(row))
 
 
 def cap_wait(row, page):
@@ -810,7 +821,7 @@ def carousel_type(row):
     if not cfg.get("on"):
         return ""
     try:
-        if (is_urgent(row) or is_priority_news(row) or is_power_cut(row) or is_manual(row) or owner_ticked(row)
+        if (is_urgent(row) or is_priority_news(row) or is_power_cut(row) or is_must_topic(row) or is_manual(row) or owner_ticked(row)
                 or backend_format(row) or is_ready_reel(row) or any(collab_page(row, p) for p in pages_of(row))):
             return ""      # a news that invites a collaborator page (Rasipuram 360) keeps its own reel: the carousel has no collaborator
         import lowinterest
@@ -838,7 +849,8 @@ def pick_all(rows):
     High news, then the topic this page's insights rank best (most views), then Medium before Low, then the oldest first.
     owner 10 Dec: low-interest news waiting for its carousel is left out (carousel_hold)"""
     c = [r for r in rows if ready(r) and (set_started(r) or is_urgent(r)) and not carousel_hold(r)]
-    c.sort(key=lambda r: (0 if is_power_cut(r) else 1, 0 if (r.get("importance") or "").strip() == "High" else 1,
+    c.sort(key=lambda r: (0 if is_power_cut(r) else 1, 0 if is_must_topic(r) else 1,      # owner 13 Dec: MUST topics right after power cuts
+                          0 if (r.get("importance") or "").strip() == "High" else 1,
                           -insight_weight(r), IMPORTANCE.get((r.get("importance") or "").strip(), 1), -age_hours(r)))
     return c
 
@@ -3304,7 +3316,7 @@ def fb_rank(row):
         ws = d.get("topic_weight") or {}
         best = set(d.get("best_topics") or sorted(ws, key=lambda k: -float(ws[k]))[:3])
         rank = {"urgent": bool(is_urgent(row)), "topic": t, "weight": round(learned.boost(head), 2), "best": t in best,
-                "power_cut": bool(is_shutdown(row))}      # owner 12 Dec: a power cut never waits for Instagram views
+                "power_cut": bool(is_shutdown(row)), "must": bool(is_must_topic(row))}      # owner 12 Dec: a power cut never waits for Instagram views; owner 13 Dec: MUST topic
         if "manual backend news" in str(row.get("notes") or "").lower():      # owner 29 Nov: with 8 Facebook news a day the owner's own news (backend "Add news") must not lose its place
             rank["owner"] = True
         return rank
