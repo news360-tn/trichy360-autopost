@@ -87,6 +87,9 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-13 | `b0353fb` | temporary: list check 3 |
+| 2026-12-13 | `7238451` | autofix: corrected held news |
+| 2026-12-13 | `6f669e1` | stories shared / Instagram pause |
 | 2026-12-13 | `e0b25a6` | temporary: list check 2 |
 | 2026-12-13 | `9380d56` | powercut: notices written |
 | 2026-12-13 | `728ab3d` | temporary: Dinamalar district list check |
@@ -114,7 +117,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-13 | `5242252` | stories shared / Instagram pause |
 | 2026-12-13 | `1497506` | stories shared / Instagram pause |
 | 2026-12-13 | `fb51843` | stories shared / Instagram pause |
-| 2026-12-13 | `af062c9` | powercut: notices written |
-| 2026-12-13 | `7f40d05` | stories shared / Instagram pause |
-| 2026-12-13 | `82f962b` | facebook RN-472 |
 <!-- recent-changes:end -->
