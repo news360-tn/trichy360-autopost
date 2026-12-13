@@ -14,22 +14,15 @@ jobs:
           cd research_free
           python - <<'P'
           import re, json, collections, sources, allnews
-          for cfg in json.load(open("sources.json", encoding="utf-8")):
+          for cfg in json.load(open("_allcfg.json", encoding="utf-8")):
               try:
                   ls = allnews.from_listing(dict(cfg, limit=200))
-                  print("==", cfg["name"], cfg["url"], "links", len(ls))
-                  for it in ls[:10]:
-                      print("    ", it["url"][-120:])
+                  print("==", cfg["repo"], cfg["url"], "links", len(ls), "|", (ls[0]["url"][-70:] if ls else ""))
               except Exception as e:
-                  print("==", cfg["url"], "FAILED", str(e)[:90])
+                  print("==", cfg["repo"], cfg["url"], "FAILED", str(e)[:70])
           h = allnews._get("https://www.dinakaran.com/district/tiruchirappalli/").text
-          print("dinakaran raw:", len(h), collections.Counter(re.findall(r"/district/([a-z]+)_\d{6}", h)).most_common(5), re.findall(r'href="([^"]{20,140})"', h)[40:70])
-          for u in ["https://tamil.oneindia.com/news/tiruchi/", "https://tamil.oneindia.com/news/trichirappalli/", "https://tamil.oneindia.com/topic/trichy",
-                    "https://tamil.oneindia.com/topic/tiruchirappalli", "https://tamil.oneindia.com/news/tamilnadu/"]:
-              try:
-                  h = allnews._get(u).text
-                  print("==", u, len(h), sorted(set(re.findall(r"tamil\.oneindia\.com/news/([a-z-]+)/", h)))[:40])
-                  print("    trichy links:", [x for x in set(re.findall(r'href="([^"]+)"', h)) if "trich" in x or "tiruchi" in x][:10])
-              except Exception as e:
-                  print("==", u, "FAILED", str(e)[:80])
+          print("DK hrefs:", [x for x in re.findall(r'href="([^"]+)"', h) if re.search(r"\d{5,}", x)][:25])
+          print("DK trichy:", re.findall(r'.{60}trichy.{60}', h)[:6])
+          h = allnews._get("https://www.dinamani.com/all-editions/edition-trichy/trichy").text
+          print("DM edition-trichy paths:", len(set(re.findall(r"edition-trichy/trichy/2026/[A-Za-z]+/\d+/[^\"\\]+", h))))
           P
