@@ -13,21 +13,21 @@ jobs:
       - run: |
           cd research_free
           python - <<'P'
-          import re, collections, sources
-          h = sources._get("https://www.dinamalar.com/news/tamil-nadu-district-news-trichirappalli")
-          menu = sorted(set(re.findall(r"/news/(tamil-nadu-district-news-[a-z-]+)", h)))
-          print("menu slugs on trichy page:", menu)
-          print("trichy-ish hrefs:", sorted(set(re.findall(r'href="([^"]*(?:tiruch|trich|trichy)[^"]*)"', h)))[:30])
-          for d in ["tamil-nadu-district-news-tiruchirappalli", "tamil-nadu-district-news-trichy", "tamil-nadu-district-news-tiruchi",
-                    "tamil-nadu-district-news-perambalur", "tamil-nadu-district-news-ariyalur", "tamil-nadu-district-news-pudukkottai",
-                    "tamil-nadu-district-news-thanjavur", "tamil-nadu-district-news-karur"]:
+          import re, collections, sources, allnews
+          for u in ["https://tamil.oneindia.com/news/trichy/", "https://tamil.oneindia.com/news/tiruchirappalli/",
+                    "https://www.dinakaran.com/district/tiruchirappalli/", "https://www.hindutamil.in/topic/trichy",
+                    "https://www.vikatan.com/topics/trichy", "https://www.polimernews.com/tags/trichy",
+                    "https://www.maalaimalar.com/news/district/trichy", "https://www.maalaimalar.com/news/district/tiruchirappalli",
+                    "https://www.dailythanthi.com/news/districts/trichy", "https://www.dailythanthi.com/news/districts/tiruchirappalli",
+                    "https://www.dailythanthi.com/news/tamilnadu", "https://www.maalaimalar.com/news/district",
+                    "https://www.dinamani.com/all-editions/edition-trichy/trichy", "https://pukaarpetti.dailythanthi.com/",
+                    "https://tamil.samayam.com/latest-news/trichy-news/articlelist/66763735.cms", "https://www.thanthitv.com/tags/trichy",
+                    "https://tamil.news18.com/trichy/", "https://www.puthiyathalaimurai.com/topics/trichy", "https://www.dtnext.in/topic/tiruchirappalli"]:
               try:
-                  h2 = sources._get("https://www.dinamalar.com/news/" + d)
+                  ls = allnews.from_listing({"name": "x", "url": u, "limit": 200})
+                  print("==", u, "links", len(ls))
+                  for it in ls[:12]:
+                      print("    ", it["url"][-120:])
               except Exception as e:
-                  print("==", d, "FAILED", str(e)[:80]); continue
-              sources.LIST_URL = "https://www.dinamalar.com/news/" + d; sources.DISTRICT = d
-              ls = sources.candidate_links(40)
-              print("==", d, len(h2), "links", len(ls), "newest ids", sorted(re.findall(r"(\d{7})$", u)[0] for u in ls if re.search(r"\d{7}$", u))[-5:])
-              for u in ls[:40]:
-                  print("   ", u[-110:])
+                  print("==", u, "FAILED", str(e)[:90])
           P
