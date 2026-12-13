@@ -107,8 +107,9 @@ LATIN = {"A": "ஏ", "B": "பி", "C": "சி", "D": "டி", "E": "இ", "F
          "N": "என்", "O": "ஓ", "P": "பி", "Q": "க்யூ", "R": "ஆர்", "S": "எஸ்", "T": "டி", "U": "யு", "V": "வி", "W": "டபிள்யூ", "X": "எக்ஸ்", "Y": "ஒய்", "Z": "இசட்"}
 
 
-# 19 Nov (from Kovai Minnal, owner 19 Nov: "the ai voice read தவெக as a full word"): party short names written WITHOUT dots are
-# read letter by letter like the dotted ones (தி.மு.க.) - VOICE only, the screen and caption keep the paper's spelling. Longest first.
+# owner 13 Dec (replaces 19 Nov's letter-by-letter reading): a party short name is said as ONE word, as people say it ("திமுக", not
+# "தி மு க"), and shown in ONE undotted form everywhere (screen, headline, caption): parties() below. The letters list finds the dotted
+# spellings (தி.மு.க., அ.இ.அ.தி.மு.க.). Longest first.
 PARTIES = [("அமமுக", "அ ம மு க"), ("அதிமுக", "அ தி மு க"), ("தேமுதிக", "தே மு தி க"), ("மதிமுக", "ம தி மு க"), ("திமுக", "தி மு க"),
            ("தவெக", "த வெ க"), ("தவாக", "த வா க"), ("பாஜக", "பா ஜ க"), ("பாமக", "பா ம க"), ("விசிக", "வி சி க"), ("நாதக", "நா த க"),
            # owner 27 Nov evening (political reels): more short forms the voice read as one word
@@ -118,11 +119,44 @@ PARTIES = [("அமமுக", "அ ம மு க"), ("அதிமுக", "�
 PARTIES.sort(key=lambda x: -len(x[0]))      # longest first (அஇஅதிமுக before அதிமுக, எஸ்டிபிஐ before சிபிஐ)
 
 
+# English-letter short names people DO say letter by letter (இ பி எஸ், சி பி எம்) - never joined into one word
+LETTER_ABBR = [("எஸ்டிபிஐ", "எஸ் டி பி ஐ"), ("இபிஎஸ்", "இ பி எஸ்"), ("ஓபிஎஸ்", "ஓ பி எஸ்"), ("டிடிவி", "டி டி வி"),
+               ("சிபிஎம்", "சி பி எம்"), ("சிபிஐ", "சி பி ஐ")]
+_LETTER_WORDS = {w for w, _ in LETTER_ABBR}
+PARTY_WORDS = sorted({w for w, _ in PARTIES if w not in _LETTER_WORDS}, key=len, reverse=True)
+_TA = "\u0B80-\u0BFF"
+_END_DOT = r"(?:\s?\.,?(?=\s*\S))?"      # Dinamalar's ".," after an abbreviation is one mark      # the abbreviation's last dot - kept when it ends the text (a full stop)
+
+
+def parties(text, short=False):
+    """owner 13 Dec: party names in ONE undotted form - தி.மு.க. / தி மு க -> திமுக, அ.இ.அ.தி.மு.க. -> அதிமுக, பா.ஜ.க. / பா.ஜ. -> பாஜக;
+    மா.கம்யூ. -> மார்க்சிஸ்ட் கம்யூனிஸ்ட், இ.கம்யூ. -> இந்திய கம்யூனிஸ்ட் (short=True, for short screen lines: சிபிஎம் / சிபிஐ).
+    Person initials (மு.க. ஸ்டாலின்) are not touched. 'தி.மு.க.,வினர்' -> 'திமுகவினர்'."""
+    if not text:
+        return text
+    text = re.sub(r"(?<![" + _TA + r"])அஇஅதிமுக", "அதிமுக", text)
+    for word, letters in [("அதிமுக", "அ இ அ தி மு க")] + [x for x in PARTIES if x[0] not in _LETTER_WORDS and x[0] != "அஇஅதிமுக"]:
+        parts = letters.split()
+        pat = r"(?<![" + _TA + r".])" + r"\s?\.\s?".join(parts) + _END_DOT + r"(?![" + _TA + r"])"
+        text = re.sub(pat, word, text)
+        spaced = r"(?<![" + _TA + r".])" + r" ".join(parts) + r"(?![" + _TA + r"])"      # 'தி மு க' (spaced letters)
+        text = re.sub(spaced, word, text)
+    text = re.sub(r"(?<![" + _TA + r".])பா\s?\.\s?ஜ" + _END_DOT + r"(?!\s?\.?\s?க)(?![" + _TA + r"])", "பாஜக", text)      # Dinamalar's பா.ஜ.
+    cpm, cpi = ("சிபிஎம்", "சிபிஐ") if short else ("மார்க்சிஸ்ட் கம்யூனிஸ்ட்", "இந்திய கம்யூனிஸ்ட்")
+    text = re.sub(r"(?<![" + _TA + r".])(?:மா\s?\.?\s?|மார்க்சிஸ்ட்\s)கம்யூ" + _END_DOT + r"(?![" + _TA + r"])", cpm, text)
+    text = re.sub(r"(?<![" + _TA + r".])இ\s?\.?\s?கம்யூ" + _END_DOT + r"(?![" + _TA + r"])", cpi, text)
+    text = re.sub(r"(?<![" + _TA + r".])கம்யூ" + _END_DOT + r"(?![" + _TA + r"])", "கம்யூனிஸ்ட்", text)
+    for w in PARTY_WORDS + ["சிபிஎம்", "சிபிஐ"]:      # 'திமுக,வினர்' (the paper's comma after the dot) -> 'திமுகவினர்'
+        text = re.sub(re.escape(w) + r"\s?,(?=[" + _TA + r"])", w, text)
+    return text
+
+
 def spoken(text):
     text = full_places(text)
     for pat, full in ROLES:
         text = re.sub(pat, full, text)
-    for short, letters in PARTIES:      # a word start only: திமுகவினர் -> தி மு க வினர் (never inside another word)
+    text = parties(text)      # owner 13 Dec: திமுக / அதிமுக / தவெக / பாஜக said as ONE word (was 'தி மு க'); மா.கம்யூ. -> full name
+    for short, letters in LETTER_ABBR:      # English-letter short names: இபிஎஸ் -> இ பி எஸ் (as people say them)
         text = re.sub(r"(?<![\u0B80-\u0BFF])" + short, letters + " ", text)
         text = text.replace(letters + "  ", letters + " ")
     text = re.sub(r"(?<=[\u0B80-\u0BFF]) (?=[,.;:!?])", "", text)

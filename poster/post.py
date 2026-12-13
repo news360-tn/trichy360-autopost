@@ -2934,8 +2934,10 @@ def run_story_page(row, page):
     sys.path.insert(0, str(ROOT / "research_free"))
     import names      # full place names + spoken words for the voice, also for stories written earlier
     row["reel_script"] = names.spoken(row.get("reel_script") or "")
-    row["caption"] = names.full_places(row.get("caption") or "")
-    row["slides_spec"] = names.full_places(row["slides_spec"])
+    row["caption"] = names.parties(names.full_places(row.get("caption") or ""))      # owner 13 Dec: one undotted party name form
+    row["slides_spec"] = names.parties(names.full_places(row["slides_spec"]), short=True)
+    if row.get("headline_ta"):
+        row["headline_ta"] = names.parties(row["headline_ta"])
     try:      # owner 30 Oct: repairable known issues (card cut mid-phrase, a sentence said twice, a sentence about 'the article') are fixed, not lost
         import known_issues
         rep = known_issues.repair(row)

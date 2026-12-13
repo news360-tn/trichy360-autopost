@@ -17,14 +17,14 @@ class VoiceWords(unittest.TestCase):
     def test_two_letter_initials_are_letters(self):
         self.assertEqual(names.spoken("ஆணையர் ஆர்.வி. ஜெயக்குமார் தெரிவித்தார்."), "ஆணையர் ஆர் வி ஜெயக்குமார் தெரிவித்தார்.")
         self.assertIn("கே கே நகர்", names.spoken("கே.கே. நகர் பகுதியில் மின்தடை."))
-        self.assertIn("தி மு க", names.spoken("தி.மு.க. கூட்டம் நடந்தது."))      # three letters: as before
+        self.assertIn("திமுக கூட்டம்", names.spoken("தி.மு.க. கூட்டம் நடந்தது."))      # owner 13 Dec: a party name is one word
 
-    def test_party_names_letter_by_letter(self):
+    def test_party_names_one_word(self):      # owner 13 Dec (was letter by letter since 19 Nov)
         out = names.spoken("அதிமுக, திமுகவினர் மற்றும் தவெக நிர்வாகிகள்.")
-        self.assertIn("அ தி மு க,", out)
-        self.assertIn("தி மு க வினர்", out)
-        self.assertIn("த வெ க நிர்வாகிகள்", out)
-        self.assertNotIn("திமுக", out)
+        self.assertIn("அதிமுக,", out)
+        self.assertIn("திமுகவினர்", out)
+        self.assertIn("தவெக நிர்வாகிகள்", out)
+        self.assertNotIn("தி மு க", out)
 
     def test_symbols_the_voice_dropped(self):
         self.assertIn("எல் அண்ட் டி பைபாஸ்", names.spoken("கொச்சி L&T பைபாஸ் சாலையில்"))

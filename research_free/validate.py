@@ -232,6 +232,22 @@ def autofix(d):
     It never adds or changes a fact: it only shortens lines at a word boundary, fixes the version number and the page label."""
     if not isinstance(d, dict):
         return d
+    try:      # owner 13 Dec: party names in one undotted form (திமுக, அதிமுக, தவெக, பாஜக ...); பா.ஜ. -> பாஜக; மா.கம்யூ. -> full name
+        import names
+        for k in ("tamil_headline", "caption", "reel_script"):
+            if isinstance(d.get(k), str):
+                d[k] = names.parties(d[k])
+        sp0 = d.get("slides_spec")
+        if isinstance(sp0, dict):
+            for k in ("hl1", "hl2", "cat"):
+                if isinstance(sp0.get(k), str):
+                    sp0[k] = names.parties(sp0[k], short=True)
+            for x in sp0.get("slides") or []:
+                if isinstance(x, dict):
+                    x["title"] = names.parties(str(x.get("title") or ""), short=True)
+                    x["lines"] = [names.parties(str(l), short=True) for l in (x.get("lines") or [])]
+    except Exception:
+        pass
     sp = d.get("slides_spec")
     if isinstance(sp, dict):
         sp["v"] = 3

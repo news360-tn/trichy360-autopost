@@ -62,9 +62,9 @@ class Assets(unittest.TestCase):
 
 
 class Voice(unittest.TestCase):
-    def test_party_short_forms_letter_by_letter(self):
+    def test_party_short_forms(self):      # owner 13 Dec: Tamil party names one word; English-letter ones letter by letter
         s = names.spoken("அஇஅதிமுக, திமுகவினர், தமாகா, மநீம, இபிஎஸ், எஸ்டிபிஐ")
-        for want in ("அ இ அ தி மு க", "தி மு க வினர்", "த மா கா", "ம நீ ம", "இ பி எஸ்", "எஸ் டி பி ஐ"):
+        for want in ("அதிமுக", "திமுகவினர்", "தமாகா", "மநீம", "இ பி எஸ்", "எஸ் டி பி ஐ"):
             self.assertIn(want, s)
 
 
