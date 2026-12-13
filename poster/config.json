@@ -235,5 +235,6 @@
   "powercut_ad": {"on": true, "pages": ["trichy"]},
   "powercut_ad_note": "owner 11 Dec: the page's own animated 'advertise with us' banner (reel/adbanner360.py) on POWER-CUT reels only, on every page. Bottom of the reel, from the 5th second to the end of the news; never with an approved sponsor ad; no other news gets it. on false = no banner.",
   "must_topics_add": [],
-  "must_topics_remove": []
+  "must_topics_remove": [],
+  "evening_reserve": {"on": true, "until": "17:00", "reserve": 8, "note": "owner 13 Dec (deep analysis): news after 17:00 gets more views on this page (median 882 vs 502 for 06:00-17:00, insights 20 Nov-13 Dec). Before 17:00 at most DAILY_CAP - reserve (12) news post; the other normal news stays queued and the best of it posts 17:00-23:30. Never held: power cut, must-go / must-topic / insights-viral, urgent topic, hand-started / backend / owner-ticked news, and a news about TODAY (இன்று). reserve from this page's own views: 5 (evening weaker) / 6 / 7 (>= 15% better) / 8 (>= 30% better)."}
 }

@@ -77,7 +77,7 @@ class PowerCutLane(unittest.TestCase):
 
     def test_workflow(self):
         wf = (ROOT / ".github" / "workflows" / "powercut.yml").read_text(encoding="utf-8")
-        self.assertIn('cron: "20 0-16 * * *"', wf)
+        self.assertIn('cron: "45 23,0-16 * * *"', wf)      # owner 13 Dec: :15 IST (was :50)
         self.assertIn("powercut.py find", wf)
         self.assertIn("powercut.py verify", wf)
         self.assertIn('PICK_ONLY: "1"', wf)

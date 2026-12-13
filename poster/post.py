@@ -802,10 +802,50 @@ def must_go(row):
     return bool(is_power_cut(row) or high_signal(row) or is_must_topic(row))
 
 
+def evening_cfg():
+    """owner 13 Dec (deep analysis: 21:00-23:00 news gets the most views; Coimbatore used its 20 normal reels by 16:52): config.json
+    "evening_reserve" {"on", "until" (IST, default 17:00), "reserve" (normal reels kept for the evening, default 6)}; None = off.
+    EVENING_RESERVE_OFF=1 switches it off (the older cap tests)."""
+    cfg = CONFIG.get("evening_reserve") or {}
+    if not cfg.get("on") or os.environ.get("EVENING_RESERVE_OFF") == "1":
+        return None
+    return cfg
+
+
+def evening_hold(row, page, n=None, now=None):
+    """owner 13 Dec: '' = may post; else why a NORMAL news waits for the evening. Before config evening_reserve.until (17:00 IST) at most
+    DAILY_CAP - reserve (20 - 6 = 14) news post; the rest of the normal news stays queued and the best of it (pick order: insights rank)
+    posts after 17:00. Never held: a power cut, a must-go / must-topic / insights-viral news, a priority (urgent topic) news, a news
+    started by hand / in the backend / ticked by the owner, and a news about TODAY ("இன்று" in the headline - it would be stale by evening)."""
+    cfg = evening_cfg()
+    if not cfg:
+        return ""
+    now = (now or datetime.now(timezone.utc)).astimezone(IST)
+    try:
+        hh, mm = (int(x) for x in str(cfg.get("until") or "17:00").split(":"))
+        reserve = int(cfg.get("reserve", 6))
+    except (TypeError, ValueError):
+        return ""
+    if now.hour * 60 + now.minute >= hh * 60 + mm or reserve <= 0:
+        return ""
+    limit = max(0, SOFT_CAP - reserve)
+    n = news_today(page) if n is None else n
+    if n < limit:
+        return ""
+    if (is_power_cut(row) or is_priority_news(row) or must_go(row) or is_manual(row) or owner_ticked(row) or backend_format(row)
+            or "இன்று" in str(row.get("headline_ta") or "")):
+        return ""
+    return (f"{page} already has {n} news before {hh:02d}:{mm:02d} (evening reserve: {reserve} of the {SOFT_CAP} normal news are kept "
+            f"for {hh:02d}:{mm:02d}-23:30, when news gets the most views) - waits for the evening")
+
+
 def cap_wait(row, page):
     """owner 12 Dec: '' = may post; else why it waits. 20 normal news a day (DAILY_CAP), then up to DAILY_MAX (25) only must-go news, after
-    that only a power cut (never missed)."""
+    that only a power cut (never missed). owner 13 Dec: before 17:00 a normal news also waits once 14 are out (evening_hold)."""
     n = news_today(page)
+    ev = evening_hold(row, page, n)
+    if ev:
+        return ev
     if n >= DAY_MAX and not is_power_cut(row):
         return f"{page} already has {n} news today (at most {DAY_MAX}; after that only a power cut)"
     if n >= SOFT_CAP and not must_go(row):
@@ -3971,7 +4011,8 @@ def main():
                         pg = [p for p in todo if p not in full and left.get(p, ps) >= ps
                               and not cap_wait(r, p)]      # owner 12 Dec: 20 + 5 must-go news a day, max 25      # owner 27 Nov: 30 news a day (rasipalan / gold not counted), then only urgent news
                         if todo and not pg:
-                            log("  ", r["story_id"], "waits: Instagram's 24-hour post limit is (almost) used on", todo)
+                            capw = next((w for w in (cap_wait(r, p) for p in todo) if w), "")      # owner 13 Dec: say the real reason (daily cap / evening reserve)
+                            log("  ", r["story_id"], "waits:", capw or f"Instagram's 24-hour post limit is (almost) used on {todo}")
                             continue
                         why = prime_wait(r)
                         if pg and why:

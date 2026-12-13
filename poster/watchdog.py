@@ -7,7 +7,7 @@ The posting job keeps itself running all day (a live run starts the next one), s
   YouTube details e-mail (owner 21 Nov: GitHub skipped every one - no "posted" e-mail came) from 12:30 / 21:30 IST when that
     e-mail did not run since 12:05 / 21:05
   Cloudinary clean-up when it has not run for 6 h 30 min (GitHub skipped 3 of its 4 runs a day)
-  power-cut check (owner 11 Dec) every 50 min, 05:45-22:15 IST: since 16 Nov GitHub started the hourly powercut.yml only 2-6 times a
+  power-cut check (owner 11 Dec; owner 13 Dec: at :15 and :45 IST, never more than 40 min apart) 05:15-22:15 IST: since 16 Nov GitHub started the hourly powercut.yml only 2-6 times a
     day (it should run ~34), so our power-cut reels went out 6-15 h after the notice and the same cut on another page took the views
 It never posts anything itself, and never starts a job that is queued, running, or was started in the last 40-45 minutes.
 python poster/watchdog.py   (needs GH_TOKEN and GITHUB_REPOSITORY; DRY=1 prints what it would start)"""
@@ -175,13 +175,23 @@ def clean_due(now, clean_runs, minutes=390):
 PC_FROM, PC_TO, PC_EVERY = 5 * 60 + 15, 22 * 60 + 15, 30      # owner 12 Dec: power-cut check every 30 min 05:15-22:15 IST (was 50 from 05:45)
 
 
+# owner 13 Dec (deep analysis): Kovai Minnal's check runs at about :50; ours drifted to about :03 / :33 - the check now lands at :15 and
+# :45 IST (a run up to 10 minutes before a slot counts for it), and never more than 40 minutes apart
+PC_SLOTS, PC_GRACE, PC_MAX_GAP = (15, 45), 10, 40
+
+
 def powercut_due(now, pc_runs):
-    """True inside 05:45-22:15 IST when no power-cut check is queued / running or started in the last PC_EVERY minutes"""
+    """True inside 05:15-22:15 IST when no power-cut check is queued / running and none started since the latest :15 / :45 IST slot
+    (less PC_GRACE minutes); also when none started in the last PC_MAX_GAP (40) minutes"""
     if pc_runs is None:
         return False
     ist = now.astimezone(IST)
     hm = ist.hour * 60 + ist.minute
-    return PC_FROM <= hm < PC_TO and not busy(pc_runs, now, PC_EVERY)
+    if not PC_FROM <= hm < PC_TO:
+        return False
+    slot = max((m for m in PC_SLOTS if m <= ist.minute), default=None)
+    back = ist.minute - slot if slot is not None else ist.minute + 60 - max(PC_SLOTS)
+    return not busy(pc_runs, now, back + PC_GRACE) or not busy(pc_runs, now, PC_MAX_GAP)
 
 
 AF_FROM, AF_TO, AF_EVERY = 5 * 60, 23 * 60, 40

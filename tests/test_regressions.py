@@ -843,7 +843,7 @@ class ReviewFixes2Nov(unittest.TestCase):
     def test_power_cut_state_is_saved_and_runs_twice_an_hour(self):
         y = self.wf("powercut.yml")
         self.assertIn('for f in research_free/archive/powercut_state.json', y)
-        self.assertIn('- cron: "50 0-16 * * *"', y)
+        self.assertIn('- cron: "15 0-16 * * *"', y)      # owner 13 Dec: :45 IST, twice an hour with :15
         src = (ROOT / "research_free" / "powercut.py").read_text(encoding="utf-8")
         self.assertIn('if why.startswith("could not open"):', src)      # a 502 is not 'not a power cut'
         self.assertIn('not written last time - tried again', src)

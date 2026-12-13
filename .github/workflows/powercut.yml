@@ -6,8 +6,8 @@ name: powercut
 # 40 minutes fails this job (GitHub e-mails the owner).
 on:
   schedule:
-    - cron: "20 0-16 * * *"      # 05:50 ... 21:50 IST, every hour
-    - cron: "50 0-16 * * *"      # owner 2 Nov (review): GitHub skips scheduled runs (6 of 10 ran) - a second chance every hour
+    - cron: "45 23,0-16 * * *"      # owner 13 Dec: :15 IST (05:15 ... 22:15) - Kovai Minnal's check runs at about :50, ours lands first
+    - cron: "15 0-16 * * *"      # owner 13 Dec: :45 IST (05:45 ... 21:45); the posting job's watchdog also starts it at :15 / :45
   workflow_dispatch:
     inputs:
       dry:
