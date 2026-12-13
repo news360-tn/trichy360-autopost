@@ -621,6 +621,7 @@ def story_photo(page_id, token, image_url="", photo_id=""):
 
 def with_link(cap, link):
     """the 11 Nov way: the article link in the post text, just above the hashtags"""
+    link = str(link or "").strip().split("#", 1)[0]      # owner 13 Dec: no '#fragment' (Instagram / Facebook read it as a hashtag)
     if not link or link in cap:
         return cap
     return cap.replace("\n\n#", f"\n🔗 {link}\n\n#", 1) if "\n\n#" in cap else cap + f"\n🔗 {link}"
@@ -641,7 +642,7 @@ def source_comment(page_id, tok, obj, kind, caption, link, comment=""):
     news, the DM line; no Follow line on a death) - or just the link when that text is not known. If Facebook refuses the comment, the
     link is added to the post text instead (never lost). -> where it went"""
     try:
-        _call("POST", f"{obj}/comments", tok, message=comment or f"📰 News Source: {link}")
+        _call("POST", f"{obj}/comments", tok, message=comment or f"📰 News Source: {str(link).split('#', 1)[0]}")
         return "comment"
     except Exception as e:
         log("source comment not added - the link goes into the post text instead:", str(e)[:150])

@@ -37,7 +37,12 @@ def site_name(url):
     return h
 
 
+def bare(url):
+    """owner 13 Dec: a link without its '#fragment' - Instagram read '...cms#district-section' as the hashtag #district"""
+    return str(url or "").strip().split("#", 1)[0]
+
+
 def shown(url, title=""):
     """the link as shown to viewers: the link itself, marked when it is a summary page"""
-    u = str(url or "").strip()
+    u = bare(url)
     return f"{u} {SUMMARY_MARK}" if u and summary_page(u, title) else u
