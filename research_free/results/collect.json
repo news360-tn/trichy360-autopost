@@ -3,37 +3,71 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dailythanthi.com/news/tamilnadu/young-man-from-uttar-pradesh-arrives-in-srirangam-on-skates",
-  "candidate filter: collected=1",
-  "to write: 1 Trichy district candidates (max 1 stories)",
-  "round: top 1 of 1 candidates",
-  "candidates waiting: 1 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.dailythanthi.com/news/tamilnadu/young-man-from-u",
+  "manual link added: https://tamil.abplive.com/news/trichy/rising-dengue-scare-in-trichy-over-10-people-under-intensive-care-at-government-hospital-preventive-measures-intensified-tnn-281800",
+  "manual link added: https://www.dailythanthi.com/news/tamilnadu/we-will-make-mk-stalin-the-chief-minister-again-kn-nehru",
+  "manual link added: https://pukaarpetti.dailythanthi.com/water/news-69225",
+  "candidate filter: collected=3",
+  "to write: 3 Trichy district candidates (max 3 stories)",
+  "round: top 3 of 3 candidates",
+  "candidates waiting: 3 Trichy; time left 79 min",
+  "try (N) manual=True: https://pukaarpetti.dailythanthi.com/water/news-69225",
+  "try (N) manual=True: https://www.dailythanthi.com/news/tamilnadu/we-will-make-mk-",
+  "try (N) manual=True: https://tamil.abplive.com/news/trichy/rising-dengue-scare-in",
   "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
   "posting job started at once",
-  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 79 min",
-  "filed: 1 Trichy district stories (target 1), reels only",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 6})",
+  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 3}, time left 78 min",
+  "filed: 3 Trichy district stories (target 3), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":1,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":3,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
+  "dead for this round: gemini/gemini-3-flash-preview",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
   "too large for groq/openai/gpt-oss-120b - skipped for 30 min",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
+  "too large for groq/openai/gpt-oss-120b - skipped for 30 min",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_",
+  "too large for groq/openai/gpt-oss-20b - skipped for 30 min",
+  "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Please reduce the length of the messages or completion.\",\"type\":\"invalid_reque",
   "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_",
   "too large for groq/openai/gpt-oss-20b - skipped for 30 min",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Please reduce the length of the messages or completion.\",\"type\":\"invalid_reque",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok anthropic/claude-haiku-5-5",
@@ -41,66 +75,203 @@
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Please reduce the length of the messages or completion.\",\"type\":\"invalid_reque",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Please reduce the length of the messages or completion.\",\"type\":\"invalid_reque",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Please reduce the length of the messages or completion.\",\"type\":\"invalid_reque",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
  ],
  "stories": [
   {
-   "tamil_headline": "ஸ்கேட்டிங் மூலம் ஸ்ரீரங்கம் வந்த உத்தரபிரதேச வாலிபர்",
-   "english_headline": "Uttar Pradesh youth reaches Srirangam temple on skates on spiritual journey",
-   "category": "Temples & Events",
-   "location": "Srirangam, Trichy district",
-   "importance": "Low",
+   "tamil_headline": "கடலூர் முதுநகர் அன்னவல்லியில் பராமரிப்பற்ற மேல்நிலை நீர்த்தேக்கத் தொட்டி: தொற்று நோய் அபாயம்",
+   "english_headline": "Neglected overhead water tank in Annavalli, Cuddalore Mudunagar, risks spreading disease through drinking water",
+   "category": "Civic Issues",
+   "location": "Annavalli Adi Dravidar area, Cuddalore Mudunagar, Cuddalore district",
+   "importance": "High",
    "scope": "local",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "ஆன்மிகப் பயணம்",
-    "loc": "ஸ்ரீரங்கம்",
-    "hl1": "ஸ்ரீரங்கம் வந்த ஸ்கேட்டிங் பயணி",
-    "hl2": "29 ஆயிரம் கி.மீ. கடந்தார்",
+    "cat": "குடிநீர் பிரச்சினை",
+    "loc": "கடலூர் முதுநகர் அன்னவல்லி",
+    "hl1": "கடலூர் அன்னவல்லியில் பராமரிப்பற்ற தொட்டி",
+    "hl2": "தொற்று நோய் அபாயம்",
     "slides": [
      {
-      "title": "யார் இவர்?",
+      "title": "எந்த தொட்டி?",
       "lines": [
-       "உத்தரபிரதேசத்தைச் சேர்ந்த கண்ணையா (<b>20 வயது</b>)",
-       "ஸ்கேட்டிங் மூலம் ஆன்மிகப் பயணம் மேற்கொள்கிறார்",
-       "2025 அக்டோபர் <b>29</b> ஆம் தேதி பயணத்தைத் தொடங்கினார்"
+       "கடலூர் முதுநகர் அருகே அன்னவல்லி ஆதிதிராவிடர் பகுதி",
+       "<b>30 வருடங்களுக்கு</b> முன்பு கட்டப்பட்ட மேல்நிலை",
+       "தற்போது இந்தத் தொட்டி பராமரிப்பின்றி உள்ளது"
       ]
      },
      {
-      "title": "எங்கெங்கே",
+      "title": "என்ன ஆபத்து?",
       "lines": [
-       "<b>11</b> ஜோதிர்லிங்கங்கள், <b>23</b> சக்தி பீடங்கள் தரிசனம்",
-       "அமர்நாத், காளி மாதா, காட்டு சியாம் கோவில்கள்",
-       "தமிழகத்தில் 10 நாட்கள் ஆன்மிகச் சுற்றுப்பயணம்"
+       "இந்தத் தொட்டியிலிருந்து வினியோகம் செய்யப்படும் குடிநீர்",
+       "இதைப் பயன்படுத்தும் மக்களுக்கு தொற்று நோய் பரவும் அபாயம்",
+       "அபாயம் உருவாகி உள்ளது"
       ]
      },
      {
-      "title": "இதுவரை பயணம்",
+      "title": "மக்கள்",
       "lines": [
-       "நேற்று ஸ்கேட்டிங் மூலம் ஸ்ரீரங்கம் கோவிலுக்கு வந்தார்",
-       "பின்னர் திருவானைக்காவல் ஜம்புகேஸ்வரர் கோவிலில் தரிசனம்",
-       "இதுவரை <b>29 ஆயிரம்</b> கி.மீ.க்கும் அதிகமாகப் பயணம்"
+       "தொட்டியை முறையாகப் பராமரிக்க வேண்டும்",
+       "இதுவே கிராம மக்களின் எதிர்பார்ப்பு",
+       "தொற்று நோய் அபாயத்தைத் தவிர்க்க வேண்டும்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "ஸ்ரீரங்கம் கோவிலுக்கு ஸ்கேட்டிங் மூலம் வந்த உத்தரபிரதேச இளைஞர் கண்ணையா. இதுவரை 29 ஆயிரம் கிலோமீட்டருக்கும் அதிகமாக ஸ்கேட்டிங் மூலம் பயணம் செய்துள்ளார். உத்தரபிரதேசத்தைச் சேர்ந்த கண்ணையா இளைஞர். 2025ஆம் ஆண்டு அக்டோபர் 29ஆம் தேதி தனது ஆன்மிகப் பயணத்தைத் தொடங்கினார். 11 ஜோதிர்லிங்கங்கள், 23 சக்தி பீடங்கள் உள்ளிட்ட பல தலங்களுக்குச் சென்று தரிசனம் செய்துள்ளார். தமிழகத்தில் கடந்த 10 நாட்களாக ஆன்மிகச் சுற்றுப்பயணம் மேற்கொண்டுள்ளார். நேற்று ஸ்ரீரங்கம் கோவிலுக்கு வந்து தரிசனம் செய்தார். பின்னர் திருவானைக்காவல் ஜம்புகேஸ்வரர் கோவிலில் தரிசனம் செய்தார். தனது பயண இலக்காக 60 ஆயிரம் முதல் 65 ஆயிரம் கிலோமீட்டர் வரை கடக்கத் திட்டமிட்டுள்ளார். 2027ஆம் ஆண்டு இறுதிக்குள் பயணத்தை நிறைவு செய்து வீடு திரும்புவதே தனது இலக்கு என்று தெரிவித்தார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🛼 ஸ்கேட்டிங் மூலம் ஸ்ரீரங்கம் வந்த உத்தரபிரதேச இளைஞர்: இதுவரை 29 ஆயிரம் கி.மீ. பயணம்\n\n📰 முழு விவரம்:\nஉத்தரபிரதேசத்தைச் சேர்ந்த கண்ணையா ஸ்கேட்டிங் மூலம் ஆன்மிகப் பயணம் மேற்கொண்டு வருகிறார். 2025 அக்டோபர் 29ஆம் தேதி பயணத்தைத் தொடங்கினார்.\n🛕 11 ஜோதிர்லிங்கங்கள், 23 சக்தி பீடங்கள், அமர்நாத், காளி மாதா, காட்டு சியாம் உள்ளிட்ட பல தலங்களுக்குச் சென்று தரிசனம் செய்துள்ளார்.\n🇮🇳 தற்போது இந்தியாவில் உள்ள பஞ்சபூதத் தலங்களுக்கான பயணத்தை மேற்கொண்டு வருகிறார்.\n🏛️ தமிழகத்தில் கடந்த 10 நாட்களாக ஆன்மிகச் சுற்றுப்பயணம் செய்தார். கன்னியாகுமரி பகவதி அம்மன் கோவில், ராமேசுவரம் ராமநாதசுவாமி கோவில், மதுரை மீனாட்சி அம்மன் கோவில் உள்ளிட்ட கோவில்களில் தரிசனம் செய்தார்.\n🛼 நேற்று ஸ்கேட்டிங் மூலம் ஸ்ரீரங்கம் கோவிலுக்கு வந்து தரிசனம் செய்தார். பின்னர் திருவானைக்காவல் ஜம்புகேஸ்வரர் கோவிலில் தரிசனம் செய்தார்.\n📏 இதுவரை 29 ஆயிரம் கிலோமீட்டருக்கும் அதிகமாக ஸ்கேட்டிங் மூலம் பயணம் செய்துள்ளார்.\n🎯 பயண இலக்காக 60 ஆயிரம் முதல் 65 ஆயிரம் கிலோமீட்டர் வரை கடக்கத் திட்டமிட்டுள்ளார்.\n🏠 2027ஆம் ஆண்டு இறுதிக்குள் இந்திய ஆன்மிகப் பயணத்தை நிறைவு செய்து வீடு திரும்புவது தனது இலக்கு என்று தெரிவித்தார்.\n\nUttar Pradesh youth skates to Srirangam temple on spiritual journey | Trichy news\n📍 ஸ்ரீரங்கம், திருச்சி மாவட்டம் | 13 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Srirangam #TrichyNews #திருச்சி",
-   "prompts": "A young man in skates and a sports jersey, carrying a small travel bag on his back, stands on the road in front of the tall stone gopuram of the Srirangam Ranganathaswamy temple in Trichy, as he finishes his skating pilgrimage. The gopuram is ornate and colourful, rising in tiers of carved sculptures painted in ochre, white and red, under a clear deep-blue sky with a few soft clouds and warm golden morning sunlight. The temple street is clean, with a few devotees in colourful sarees and dhotis walking far in the background, seen from behind and slightly blurred. Green trees line the road and the sunlight casts long shadows across the stone pavement. The young man is shown from behind and at a distance, so he is not identifiable, with his skates clearly visible on his feet. Shot with a professional DSLR, 35 mm lens, at eye level, the gopuram and the skater placed centrally in the frame with a clean simple foreground of the road. The mood is devotional and uplifting, with vivid natural colours and crisp detail. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up of a pair of inline skates with bright wheels resting on the stone steps at the base of the Srirangam temple, beside a few marigold garlands and a small brass oil lamp placed as an offering. The skates are scuffed and dusty, showing the long distance travelled, while the stone steps are warm in tone with carved edges. Soft golden-hour daylight falls across the steps, creating strong light and shadow, and the background is a blurred view of the temple's pillars and a few devotees' bare feet seen far away. The colours are rich: the orange of the marigolds, the brass of the lamp and the earthy red-brown of the stone. Shot with a professional DSLR, 35 mm lens, slightly high angle, the skates large and centred in the frame, with a clean foreground. The mood is respectful and reflective, sharp and clear. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dailythanthi.com/news/tamilnadu/young-man-from-uttar-pradesh-arrives-in-srirangam-on-skates",
-   "published": "2026-12-13T06:47:47Z",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 0 validator problem(s)",
+   "reel_script": "கடலூர் முதுநகர் அருகே அன்னவல்லியில் பராமரிப்பற்ற மேல்நிலை நீர்த்தேக்கத் தொட்டியால் தொற்று நோய் பரவும் அபாயம் உருவாகியுள்ளது. அன்னவல்லி ஆதிதிராவிடர் பகுதியில் 30 வருடங்களுக்கு முன்பு இந்த மேல்நிலை நீர்த்தேக்கத் தொட்டி கட்டப்பட்டது. தற்போது இந்தத் தொட்டி பராமரிப்பின்றி உள்ளது. இந்தத் தொட்டியில் இருந்து வினியோகம் செய்யப்படும் குடிநீரைப் பயன்படுத்தும் மக்களுக்கு நோய் பரவும் அபாயம் உள்ளது. இந்த அபாயத்தைத் தவிர்க்க, மேல்நிலை நீர்த்தேக்கத் தொட்டியை முறையாகப் பராமரிக்க வேண்டும் என கிராம மக்கள் எதிர்பார்க்கின்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 கடலூர் அன்னவல்லியில் பராமரிப்பற்ற மேல்நிலை நீர்த்தேக்கத் தொட்டி: தொற்று நோய் அபாயம்\n\n📰 முழு விவரம்:\nகடலூர் முதுநகர் அருகே அன்னவல்லி ஆதிதிராவிடர் பகுதியில் 30 வருடங்களுக்கு முன்பு மேல்நிலை நீர்த்தேக்கத் தொட்டி கட்டப்பட்டது.\nதற்போது இந்தத் தொட்டி பராமரிப்பின்றி உள்ளது.\nஇதனால் இந்தத் தொட்டியில் இருந்து வினியோகம் செய்யப்படும் குடிநீரைப் பயன்படுத்தும் மக்களுக்கு தொற்று நோய் பரவும் அபாயம் உருவாகியுள்ளது.\nஇதைத் தவிர்க்க மேல்நிலை நீர்த்தேக்கத் தொட்டியை முறையாகப் பராமரிக்க வேண்டும் என கிராம மக்கள் எதிர்பார்க்கின்றனர்.\n\nCuddalore water tank neglected, disease risk | Tamil Nadu news\n📍 கடலூர் முதுநகர், கடலூர் மாவட்டம் | 13 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Cuddalore #குடிநீர் #TamilNadu #TamilNews",
+   "prompts": "An old, weathered overhead water storage tank stands on tall concrete pillars at the edge of a village residential area in Cuddalore district, its peeling paint and dark water stains clearly visible in the bright morning sun. Thick green weeds and overgrown grass grow around the base of the pillars, showing the lack of upkeep. Two villagers, seen from behind and far away, stand near the foot of the tower looking up at it, one wearing a faded cotton shirt and the other a bright yellow saree. A few plain brick houses with tiled roofs line the background under a clear deep-blue sky with a few clouds. Warm, strong daylight brings out the rust and cracks in the concrete while keeping the colours rich and natural. The mood is serious and concerned but calm and respectful. Shot on a professional DSLR with a 35 mm lens at eye level, the tank large and centred in a clean frame with the overgrown weeds as a simple foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of the lower section of the old overhead water tank, showing cracked and crumbling concrete, rust streaks running down from the iron joints, and dark algae-like stains where water has seeped through the walls over many years. Green weeds push up through the gaps at the base of the concrete pillar in the foreground, and a corroded metal water pipe runs down beside the pillar toward the ground. Soft, natural morning light rakes across the rough surface, creating sharp texture and shadow, with a blurred glimpse of green palm leaves behind. The colours are vivid yet natural: earthy ochre, rust red and fresh green. The mood is sober and focused on the neglect. Shot on a professional DSLR with a 35 mm lens at slightly high angle, the damaged detail filling the centre of the frame with a clean, simple foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://pukaarpetti.dailythanthi.com/water/news-69225",
+   "published": "2026-12-13T00:04:09+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261213/e7194b12747a0022.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261213/fc3e4aba72f2596c.jpg#ai"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261213/9eec0b14a98732a1.jpg#ai",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797148082/trichy360/rrowycrx7fmoycxhd5ba.jpg#ai"
+   ]
+  },
+  {
+   "tamil_headline": "மு.க.ஸ்டாலினை மீண்டும் முதல்-அமைச்சராக்குவோம்: கே.என்.நேரு",
+   "english_headline": "We will make M.K. Stalin Chief Minister again: K.N. Nehru",
+   "category": "Government & Services",
+   "location": "Trichy Marakkadai, Trichy district",
+   "importance": "Medium",
+   "scope": "local",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "அரசியல்",
+    "loc": "மரக்கடை, திருச்சி",
+    "hl1": "மரக்கடையில் திமுக பொதுக்கூட்டம்",
+    "hl2": "ஸ்டாலினை மீண்டும்",
+    "slides": [
+     {
+      "title": "என்ன கூட்டம்?",
+      "lines": [
+       "\"தொகுதி மறுவரையறை\" என்ற தலைப்பில் திமுக விளக்க பொதுக்கூட்டம்",
+       "திருச்சி மரக்கடையில் நேற்று நடைபெற்றது",
+       "எதிர்க்கட்சி துணைத்தலைவர் கே.என்.நேரு பேசினார்"
+      ]
+     },
+     {
+      "title": "தொகுதி குறையாது",
+      "lines": [
+       "தொகுதிகள் குறையக்கூடாது என முயன்றவர் ஸ்டாலின்",
+       "39 நாடாளுமன்ற தொகுதிகளை <b>50 சதவீதம்</b> உயர்த்தக் கேட்டோம்",
+       "பிரசாந்த் கிஷோரும் தமிழ்நாட்டுக்கு அதிக பலன் என்றார்"
+      ]
+     },
+     {
+      "title": "கே.என்.நேரு",
+      "lines": [
+       "ஸ்டாலினை மீண்டும் முதல்-அமைச்சராக்குவோம்",
+       "தமிழ்நாட்டின் நன்மை எதுவோ அந்தப் பக்கம் திமுக இருக்கும்",
+       "காங்கிரஸ், விசிக கம்யூனிஸ்ட் கட்சிகள் விலகியதை விமர்சித்தார்"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "மரக்கடையில் நேற்று நடந்த திமுக பொதுக்கூட்டத்தில் ஸ்டாலினை மீண்டும் முதல்-அமைச்சராக்குவோம் என்று கே என் நேரு கூறினார். \"தொகுதி மறுவரையறை\" என்ற தலைப்பில் நடைபெற்ற இந்தக் கூட்டத்தில் எதிர்க்கட்சி துணைத்தலைவர் கே என் நேரு பேசினார். தமிழ்நாட்டுக்குத் தொகுதிகள் குறையக்கூடாது என்று முயன்றவர் மு க ஸ்டாலின் என்று அவர் கூறினார். 39 நாடாளுமன்ற தொகுதிகளை 50 சதவீதம் உயர்த்தித் தர வேண்டும் என்று கேட்டதாகவும் தெரிவித்தார். பிரசாந்த் கிஷோரும் இந்தத் திட்டம் தமிழ்நாட்டுக்கு அதிக பலன் தரும் என்று கூறியதாக நேரு குறிப்பிட்டார். 7½ கோடி மக்கள்தொகை கொண்ட தமிழ்நாட்டின் நன்மையே தங்கள் கொள்கை என்றும் அவர் கூறினார். காங்கிரஸ், விசிக கம்யூனிஸ்ட் கட்சிகள் விலகிச் சென்றதையும் அவர் விமர்சித்தார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🗳️ மரக்கடையில் திமுக பொதுக்கூட்டம்: ஸ்டாலினை மீண்டும் முதல்-அமைச்சராக்குவோம் என்று நேரு பேச்சு\n\n📰 முழு விவரம்:\n\"தொகுதி மறுவரையறை தலைவர் ஸ்டாலின் வென்று தந்த 59\" என்ற தலைப்பில் திமுக சார்பில் விளக்கப் பொதுக்கூட்டம் திருச்சி மரக்கடையில் நேற்று நடைபெற்றது.\nகூட்டத்தில் எதிர்க்கட்சி துணைத்தலைவர் கே.என்.நேரு பேசினார். தமிழ்நாட்டுக்குத் தொகுதிகள் குறையக்கூடாது என்று முயற்சி எடுத்தவர் மு.க.ஸ்டாலின் என்று அவர் கூறினார்.\n39 நாடாளுமன்ற தொகுதிகளை 50 சதவீதம் உயர்த்தித் தர வேண்டும் என்று கேட்டதாகவும், பிரசாந்த் கிஷோரும் இந்தத் திட்டம் தமிழ்நாட்டுக்கு அதிக பலன் தந்ததாகக் கூறினார் என்றும் அவர் தெரிவித்தார்.\nஸ்டாலினை மீண்டும் முதல்-அமைச்சராக்குவோம் என்றும், 7½ கோடி மக்கள்தொகை கொண்ட தமிழ்நாட்டின் நன்மை எதுவோ அந்தப் பக்கம்தான் திமுக இருக்கும் என்றும் நேரு பேசினார்.\nகாங்கிரஸ், விசிக கம்யூனிஸ்ட் கட்சிகள் கூட்டணியை விட்டு விலகியதையும் அவர் விமர்சித்தார்.\n\nDMK meeting Trichy Marakkadai, KN Nehru speech | Trichy news\n📍 மரக்கடை, திருச்சி | 13 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #திமுக",
+   "prompts": "A large crowd of DMK party cadres in white shirts and dhotis fills an open public meeting ground at Marakkadai in Trichy city, Tamil Nadu, facing a stage where a leader speaks into a microphone. The main subject is the stage in the centre, with a podium, microphone and a row of red-and-black DMK party flags fluttering in the breeze. Several supporters wear white and some women in bright cotton sarees stand near the front, seen from behind and slightly blurred. The stage backdrop is a deep red and black panel with no readable text. Bright morning sun casts strong light and crisp shadows over the ground, with a clear deep-blue sky above and a few clouds. Colours are vivid: red flags, white clothing, green trees at the edge of the venue. Professional DSLR, 35 mm lens, eye level, clean simple foreground of the crowd's heads. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up detail of a row of red-and-black DMK party flags tied to a bamboo pole at the edge of a public meeting ground in Trichy city, Tamil Nadu, with a microphone stand and a wooden podium in the blurred background. The flags flutter vividly in the warm daytime light against a clear blue sky. In the background, supporters in white shirts and dhotis stand far away, slightly out of focus. Strong sunlight, rich colour and sharp detail on the fabric and bamboo. Professional DSLR, 35 mm, shallow depth of field, eye level, the flags large and in the centre of the frame. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dailythanthi.com/news/tamilnadu/we-will-make-mk-stalin-the-chief-minister-again-kn-nehru",
+   "published": "2026-12-13T07:20:03Z",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 1 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797148088/trichy360/bz28o1evjxfrqeswd90o.jpg#ai",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797148091/trichy360/wwtybgj511uhimbxpeb0.jpg#ai"
+   ]
+  },
+  {
+   "tamil_headline": "திருச்சியில் டெங்கு அச்சம்: அரசு மருத்துவமனையில் 10-க்கும் மேற்பட்டோர் தீவிர சிகிச்சையில்",
+   "english_headline": "Dengue fear rises in Trichy: over 10 people under intensive care at government hospital",
+   "category": "Health",
+   "location": "Trichy city and Thuvakudi, Trichy district",
+   "importance": "High",
+   "scope": "",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "டெங்கு எச்சரிக்கை",
+    "loc": "திருச்சி மாவட்டம்",
+    "hl1": "திருச்சியில் டெங்கு அச்சம் அதிகரிப்பு",
+    "hl2": "10-க்கும் மேற்பட்டோர் தீவிர",
+    "slides": [
+     {
+      "title": "என்ன நடக்கிறது?",
+      "lines": [
+       "திருச்சி மாநகரம், <b>துவாக்குடி</b> பகுதிகளில் டெங்கு",
+       "திருச்சி அரசு மருத்துவமனையில் <b>10-க்கும் மேற்பட்டோர்</b>",
+       "அவர்களில் சிலருக்கு டெங்கு இருக்கலாம் என்று கூறப்படுகிறது"
+      ]
+     },
+     {
+      "title": "அறிகுறிகள்",
+      "lines": [
+       "தொடர் காய்ச்சல், கடுமையான உடல்வலி, தலைவலி",
+       "கண்களுக்குப் பின்புறம் வலி, வாந்தி, சோர்வு",
+       "இவை தென்பட்டால் உடனடியாக மருத்துவமனைக்குச் செல்லுங்கள்"
+      ]
+     },
+     {
+      "title": "தடுப்பு நடவடிக்கை",
+      "lines": [
+       "பாதிப்புள்ள பகுதிகளில் மருத்துவ முகாம்கள் நடத்தப்படுகின்றன",
+       "டயர், தேங்காய் சிரட்டையில் தண்ணீர் தேங்க விடாதீர்கள்",
+       "குடிநீர் பாத்திரங்களை மூடி வையுங்கள்"
+      ]
+     },
+     {
+      "title": "கவனியுங்கள்",
+      "lines": [
+       "காய்ச்சல் வந்தால் மருந்துக் கடையில் தாங்களாக மருந்து",
+       "குழந்தைகள், முதியவர்களுக்கு காய்ச்சல் இருந்தால் உடனே",
+       "கொசுவலை பயன்படுத்துங்கள்"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "திருச்சியில் டெங்கு அச்சம் அதிகரித்துள்ளது. திருச்சி மாநகரம் மற்றும் துவாக்குடி சுற்றுவட்டாரத்தில் டெங்கு பாதிப்பு அதிகரித்து வருவதாக சுகாதாரத் துறை வட்டாரங்கள் தெரிவிக்கின்றன. திருச்சி அரசு மருத்துவமனையில் காய்ச்சலால் பாதிக்கப்பட்ட 10-க்கும் மேற்பட்டோர் தீவிர சிகிச்சைப் பிரிவில் அனுமதிக்கப்பட்டுள்ளனர். அவர்களில் சிலருக்கு டெங்கு காய்ச்சல் இருக்கலாம் என்று கூறப்படுகிறது. ஆனால் அனைவருக்கும் டெங்கு உறுதி செய்யப்பட்டதாக அதிகாரப்பூர்வ தகவல் இதுவரை வெளியாகவில்லை. தொடர் காய்ச்சல், கடுமையான உடல்வலி, தலைவலி, வாந்தி, சோர்வு ஆகியவை தென்பட்டால் உடனடியாக மருத்துவமனைக்குச் சென்று பரிசோதனை செய்ய வேண்டும். பாதிப்புள்ள பகுதிகளில் சுகாதாரத் துறையினர் மருத்துவ முகாம்களை நடத்தி வருகின்றனர். வீடுகளைச் சுற்றி தண்ணீர் தேங்க விடாதீர்கள். குடிநீர் பாத்திரங்களை மூடி வையுங்கள். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 திருச்சியில் டெங்கு அச்சம் அதிகரிப்பு: அரசு மருத்துவமனையில் 10-க்கும் மேற்பட்டோர் தீவிர சிகிச்சையில்\n\n📰 முழு விவரம்:\nதிருச்சி மாநகரம் மற்றும் துவாக்குடி சுற்றுவட்டாரங்களில் டெங்கு பாதிப்பு அதிகரித்து வருவதாக சுகாதாரத் துறை வட்டாரங்கள் தெரிவிக்கின்றன. திருச்சி அரசு மருத்துவமனையில் காய்ச்சலால் பாதிக்கப்பட்ட 10-க்கும் மேற்பட்டோர் ஐந்தாவது தளத்தில் உள்ள வார்டில் அனுமதிக்கப்பட்டு சிகிச்சை பெற்று வருவதாகத் தகவல் வெளியாகியுள்ளது. இவர்களில் சிலருக்கு டெங்கு இருக்கலாம் என்று கூறப்படுகிறது. ஆனால் அனைவருக்கும் டெங்கு உறுதி செய்யப்பட்டதாக அதிகாரப்பூர்வ தகவல் இதுவரை வெளியாகவில்லை.\n🏥 மருத்துவமனையில் டெங்கு சிறப்பு சிகிச்சை வார்டு ஏற்படுத்தப்பட்டுள்ளது.\n🩺 பாதிக்கப்பட்ட பகுதிகளில் மருத்துவ முகாம்கள் நடத்தப்படுகின்றன; காய்ச்சல் பரிசோதனைகளும் நடைபெறுகின்றன.\n🦟 டயர், உடைந்த பிளாஸ்டிக் பொருட்கள், தேங்காய் சிரட்டை, பயன்படுத்தாத பாத்திரங்களில் தண்ணீர் தேங்க விடாதீர்கள். குடிநீர் பாத்திரங்களை மூடி வையுங்கள். கொசுவலை பயன்படுத்துங்கள்.\nℹ️ மக்கள் கவனத்திற்கு: தொடர் காய்ச்சல், கடுமையான உடல்வலி, தலைவலி, கண்களுக்குப் பின்புறம் வலி, வாந்தி, சோர்வு இருந்தால் உடனடியாக மருத்துவமனைக்குச் சென்று பரிசோதனை செய்யுங்கள். மருந்துக் கடையில் தாங்களாக மருந்து வாங்கி உட்கொள்ள வேண்டாம். குழந்தைகள், முதியவர்களுக்கு காய்ச்சல் இருந்தால் அலட்சியம் வேண்டாம்.\n\nTrichy dengue fear rises, 10+ under treatment at govt hospital | Trichy news\n📍 திருச்சி மாவட்டம் | 13 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Thuvakudi #TrichyNews #திருச்சி",
+   "prompts": "A Trichy Government Hospital doctor in a white coat walks along a bright corridor of the hospital's intensive care block, checking a clipboard while a nurse in a blue saree follows beside her. Seen from behind and slightly to the side, the two women stand in the centre of the frame with the tall grey hospital wall and a row of wide windows behind them, letting in soft morning light. A few patient attendants in colourful cotton clothes sit on a bench along the corridor in the far distance. The corridor floor is clean and polished, and a green oxygen cylinder stands against the wall. Morning light is warm and bright with a clear pale-blue sky through the window. The colours are vivid but natural: the white coats, the blue saree and the green cylinder stand out clearly. The mood is calm and serious, focused on care. Shot on a professional DSLR, 35 mm, eye level, with the doctor large and central and a clean simple foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of a hospital bed in a fifth-floor ward at Trichy Government Hospital, with a crisp white sheet and a blue cotton blanket folded at the foot. An IV drip stand with a clear fluid bag stands beside the bed, and a small green mosquito-coil box and a stainless steel tray sit on the bedside table. Through the open window behind, a clear morning sky and the tops of Trichy city's trees are visible. Warm golden morning light falls across the bed and the blanket, giving rich shadows and bright highlights. The colours are clean and natural: white linen, blue blanket, green stand accents. The mood is calm and respectful, with soft daylight. Shot on a professional DSLR, 35 mm, slightly high angle, the bed and drip stand large and central with a clean empty foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://tamil.abplive.com/news/trichy/rising-dengue-scare-in-trichy-over-10-people-under-intensive-care-at-government-hospital-preventive-measures-intensified-tnn-281800",
+   "published": "2026-12-13T12:55:14+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: slides_spec.loc 'திருச்சி மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 11 attempt(s), 1 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261213/3f99a3fb353908c1.jpg#ai",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797148105/trichy360/rduscmv2nnyebvhdd1ms.jpg#ai"
    ]
   }
  ]
