@@ -3,272 +3,206 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/mother-daughter-son-killed-in-bus-truck-collision/4402768",
-  "manual link added: https://tamil.samayam.com/tamil-nadu/news/villupuram-trichy-trains-to-get-130-kmph-speed-upgrade-rs-52-point-65-crore-project/articleshow/136706361.cms",
-  "manual link added: https://tamil.samayam.com/tamil-nadu/news/karaikal-trichy-demu-daily-train-travel-schedule-and-full-details/articleshow/136700664.cms",
+  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/dmk-will-not-ally-with-bjp-says-majhi/4402718",
+  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/free-darshan-required-on-vaikuntha-ekadashi-day/4402548",
+  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/special-sports-competition-for-transgenders/4402647",
   "candidate filter: collected=3",
   "to write: 3 Trichy district candidates (max 3 stories)",
   "round: top 3 of 3 candidates",
   "candidates waiting: 3 Trichy; time left 79 min",
-  "try (N) manual=True: https://tamil.samayam.com/tamil-nadu/news/karaikal-trichy-de",
-  "try (N) manual=True: https://tamil.samayam.com/tamil-nadu/news/villupuram-trichy-",
-  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/mother-daught",
+  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/special-sport",
+  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/free-darshan-",
+  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/dmk-will-not-",
+  "NOT filed (N) திருநர்களுக்கு சிறப்பு விளையாட்டு போட்டி: not Trichy district news (the story's first lines name another place and no Trichy place)",
   "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
   "posting job started at once",
   "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 5})",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 7})",
-  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 3}, time left 77 min",
-  "filed: 3 Trichy district stories (target 3), reels only",
+  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 2}, time left 78 min",
+  "filed: 2 Trichy district stories (target 3), reels only",
   "queue: 0 news waiting to be written",
   "All News sheet: {\"ok\":true,\"added\":3,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3-flash-preview (9s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3-flash-preview (10s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
   "too large for groq/openai/gpt-oss-120b - skipped for 30 min",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
+  "too large for groq/openai/gpt-oss-120b - skipped for 30 min",
+  "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Please reduce the length of the messages or completion.\",\"type\":\"invalid_reque",
   "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_",
   "too large for groq/openai/gpt-oss-20b - skipped for 30 min",
-  "ok gemini/gemini-3.6-flash (18s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
+  "ok gemini/gemini-3-flash-preview (10s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Please reduce the length of the messages or completion.\",\"type\":\"invalid_reque",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Please reduce the length of the messages or completion.\",\"type\":\"invalid_reque",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Please reduce the length of the messages or completion.\",\"type\":\"invalid_reque",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "ok anthropic/claude-haiku-5-5",
-  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
-  "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Please reduce the length of the messages or completion.\",\"type\":\"invalid_reque",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Please reduce the length of the messages or completion.\",\"type\":\"invalid_reque",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Please reduce the length of the messages or completion.\",\"type\":\"invalid_reque",
   "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Please reduce the length of the messages or completion.\",\"type\":\"invalid_reque",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Please reduce the length of the messages or completion.\",\"type\":\"invalid_reque",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok anthropic/claude-haiku-5-5"
  ],
  "stories": [
   {
-   "tamil_headline": "திருச்சி சமயபுரத்தில் லாரி மோதி தாய், மகன், மகள் பலி",
-   "english_headline": "Trichy: lorry hits scooter at Samayapuram, mother and two children killed on the spot",
-   "category": "Crime & Safety",
-   "location": "Samayapuram, Trichy district",
+   "tamil_headline": "ஸ்ரீரங்கம் வைகுண்ட ஏகாதசி: 1,500 பேருக்கு இலவச தரிசனம், 1,300 பேருக்கு கட்டண தரிசனம்",
+   "english_headline": "Srirangam Vaikunta Ekadasi: free darshan for 1,500 people, paid darshan for 1,300 on 20 Dec",
+   "category": "Temples & Events",
+   "location": "Srirangam, Trichy district",
    "importance": "High",
-   "scope": "",
+   "scope": "local",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "சாலை விபத்து",
-    "loc": "சமயபுரம், திருச்சி மாவட்டம்",
-    "hl1": "சமயபுரத்தில் லாரி மோதி 3 பேர் பலி",
-    "hl2": "தாய், மகன், மகள் உயிரிழப்பு",
+    "cat": "கோவில் தரிசனம்",
+    "loc": "ஸ்ரீரங்கம்",
+    "hl1": "ஸ்ரீரங்கத்தில் வைகுண்ட ஏகாதசி தரிசனம்",
+    "hl2": "1,500 பேருக்கு இலவசம்",
+    "slides": [
+     {
+      "title": "எப்போது?",
+      "lines": [
+       "வரும் <b>20 டிசம்பர்</b> அன்று பரமபத வாசல் தரிசனம்",
+       "ஸ்ரீரங்கம் அரங்கநாதர் கோவிலில் விழா நடைபெறுகிறது",
+       "அறநிலையத்துறை இந்த ஏற்பாடுகளை அறிவித்துள்ளது"
+      ]
+     },
+     {
+      "title": "கட்டண தரிசனம்",
+      "lines": [
+       "<b>4,000 ரூபாய்</b> கட்டணத்தில் 300 பேருக்கு",
+       "<b>700 ரூபாய்</b> கட்டணத்தில் 1,000 பேருக்கு",
+       "மொத்தம் <b>1,300 பேருக்கு</b> கட்டண தரிசனம்"
+      ]
+     },
+     {
+      "title": "இலவச தரிசனம்",
+      "lines": [
+       "<b>1,500 பேருக்கு</b> இலவச தரிசனம்",
+       "லட்சக்கணக்கான பக்தர்கள் வரும் நிலையில் எண்ணிக்கை குறைவு",
+       "பக்தர்கள் குறைந்த இலவச இடங்களையே பெறுவர்"
+      ]
+     },
+     {
+      "title": "பக்தர்களின்",
+      "lines": [
+       "வைகுண்ட ஏகாதசியன்று கட்டண விலக்கு வேண்டும்",
+       "குடிநீர், அன்னதானம், மருத்துவ உதவி, கழிப்பறை வசதி கோரிக்கை",
+       "அடிப்படை வசதிகளை உறுதிப்படுத்த வேண்டும்"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "ஸ்ரீரங்கம் வைகுண்ட ஏகாதசி நாளில் 1,500 பேருக்கு மட்டுமே இலவச தரிசனம் அறிவிக்கப்பட்டுள்ளது. வரும் 20ஆம் தேதி பரமபத வாசல் வழியாக இறைவனை தரிசிக்க அறநிலையத்துறை ஏற்பாடு செய்துள்ளது. 4,000 ரூபாய் கட்டணத்தில் 300 பேருக்கும், 700 ரூபாய் கட்டணத்தில் 1,000 பேருக்கும் என மொத்தம் 1,300 பேருக்கு கட்டண தரிசனம் வழங்கப்படும். லட்சக்கணக்கான பக்தர்கள் வரும் நிலையில் இலவச தரிசன எண்ணிக்கை குறைவாக உள்ளதாக பக்தர்கள் கருத்து தெரிவித்துள்ளனர். மற்ற கோவில்களைப் போல வைகுண்ட ஏகாதசியன்று கட்டண விலக்கு அளிக்க வேண்டும் என்று கோரிக்கை எழுந்துள்ளது. குடிநீர், அன்னதானம், மருத்துவ உதவி, கழிப்பறை வசதிகளையும் உறுதிப்படுத்த வேண்டும் என பக்தர்கள் வலியுறுத்துகின்றனர். பயன்பெறக்கூடிய உங்கள் உறவினர்களுக்கு இந்த தகவலை அனுப்புங்கள். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🛕 ஸ்ரீரங்கத்தில் வைகுண்ட ஏகாதசி: 1,500 பேருக்கு மட்டுமே இலவச தரிசனம்\n📢 பயன்பெறக்கூடிய உங்கள் உறவினர்களுக்கு இந்த தகவலை அனுப்புங்கள்.\n\n📰 முழு விவரம்:\nஸ்ரீரங்கம் அரங்கநாதர் கோவிலில் வைகுண்ட ஏகாதசி விழா நடைபெறுகிறது. வரும் 20ஆம் தேதி பரமபத வாசல் வழியாக இறைவனை தரிசிக்க அறநிலையத்துறை ஏற்பாடுகளை அறிவித்துள்ளது.\n🎫 கட்டண தரிசனம்: 4,000 ரூபாய் கட்டணத்தில் 300 பேர், 700 ரூபாய் கட்டணத்தில் 1,000 பேர் என மொத்தம் 1,300 பேர்.\n🆓 இலவச தரிசனம்: 1,500 பேர்.\n🗣️ லட்சக்கணக்கான பக்தர்கள் வரும் நிலையில் குறைந்த எண்ணிக்கையில் இலவச தரிசனம் அறிவிப்பது ஏமாற்றும் செயல் என பக்தர்கள் விமர்சித்துள்ளனர். மற்ற கோவில்களைப் போல வைகுண்ட ஏகாதசியன்று கட்டண விலக்கு அளிக்க வேண்டும் என்றும், குடிநீர், அன்னதானம், மருத்துவ உதவி, கழிப்பறை போன்ற அடிப்படை வசதிகளை உறுதிப்படுத்த வேண்டும் என்றும் கோரிக்கை வைத்துள்ளனர்.\n\nSrirangam Vaikunta Ekadasi free darshan for 1,500 | Trichy news\n📍 ஸ்ரீரங்கம், திருச்சி மாவட்டம் | 20 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Srirangam #கோவில் #TrichyNews",
+   "prompts": "The grand gopuram of the Srirangam Ranganathaswamy temple rises over the festival crowd as devotees in traditional dress walk through the temple's north gate on Vaikunta Ekadasi. The main subject is the tall, colourful gopuram of the Srirangam Ranganathaswamy temple in the centre, its tiers covered with carved stone figures and painted in rich ochre, red and white. In the foreground, a neat line of devotees seen from behind - men in white veshti and shirts, women in bright silk sarees in magenta, green and gold - moves slowly toward the open Paramapada Vasal gateway, with brass lamps glowing on the steps. Temple staff in simple white shirts stand near wooden barricades guiding the queue. Warm golden-hour sunlight falls across the stone courtyard, a clear deep-blue sky with a few soft clouds above, long shadows and crisp detail. The mood is devotional and festive yet calm. Shot on a professional DSLR, 35 mm lens, eye level, the gopuram large and centred against a clean stone foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of the stone steps and brass oil lamps lined along the entrance of the Srirangam temple's Paramapada Vasal on Vaikunta Ekadasi, with a row of devotees' feet and sandals at the edge. The main subject is a set of polished brass lamps with burning wicks, placed in a neat row on a smooth granite step, their flames warm against the stone. Behind them, a few devotees in white and cream veshti and bright sarees stand partly out of focus, seen from behind, waiting their turn. A wooden barricade and a brass railing frame the queue, hinting at the ticketed darshan line. Light is warm morning sun, soft shadows across the grey-gold stone, rich colours in the saree silks and the glow of the lamp flames. Mood is serene and reverent. Shot on a professional DSLR, 35 mm lens, slightly high angle, the lamp row large and centred with a clean foreground of stone. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamalar.com/news/tamil-nadu-news/free-darshan-required-on-vaikuntha-ekadashi-day/4402548",
+   "published": "2026-12-13T19:25:03+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): 89 ('{'title': 'இதையும் படிங்க', 'maincat': 'தமிழகம்', 'maincatid'); 4401593 ('{'title': 'இதையும் படிங்க', 'maincat': 'தமிழகம்', 'maincatid'); 440159320261212192845 ('{'title': 'இதையும் படிங்க', 'maincat': 'தமிழகம்', 'maincatid'); 12 ('{'title': 'இதையும் படிங்க', 'maincat': 'தமிழகம்', 'maincatid'); 17 ('{'title': 'இதையும் படிங்க', 'maincat': 'தமிழகம்', 'maincatid'); 59 ('{'title': 'இதையும் படிங்க', 'maincat': 'தமிழகம்', 'maincatid')",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 11 attempt(s), 1 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797203851/trichy360/pby63zar6bhv88zp2pmk.jpg#ai",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797203854/trichy360/jsonnhyy48mwsyn3y5nc.jpg#ai"
+   ]
+  },
+  {
+   "tamil_headline": "திருச்சியில் தொகுதி மறுவரையறை மசோதா: திமுக ஆதரவுக்கு நேரு விளக்கம்",
+   "english_headline": "DMK defends its support for the delimitation bill at a Trichy public meeting; former minister Nehru says the state's demands were accepted",
+   "category": "Government & Services",
+   "location": "Trichy, Trichy district",
+   "importance": "Medium",
+   "scope": "district",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "அரசியல் செய்தி",
+    "loc": "திருச்சி",
+    "hl1": "திருச்சியில் நேரு ஆதரவு ஏன்?",
+    "hl2": "தமிழக நலனுக்காக ஆதரவு",
     "slides": [
      {
       "title": "என்ன நடந்தது?",
       "lines": [
-       "ஸ்கூட்டி மீது லாரி மோதி விபத்து",
-       "தாய், மகன், மகள் மூவரும் சம்பவ இடத்திலேயே <b>உயிரிழந்தனர்</b>",
-       "பழைய பால்பண்ணை அருகே நடந்தது"
+       "தொகுதி மறுவரையறை மசோதாவுக்கு திமுக ஆதரவு",
+       "திருச்சி பொதுக்கூட்டத்தில் முன்னாள் அமைச்சர் நேரு விளக்கம்",
+       "தமிழகம் முழுதும் மாவட்டத் தலைநகரங்களில் பொதுக்கூட்டம்"
       ]
      },
      {
-      "title": "யார் அவர்கள்?",
+      "title": "ஆதரவுக்கு காரணம்",
       "lines": [
-       "விஜயலட்சுமி, அவரது மகள் ஷாலினி, 10",
-       "மகன் சபரிநாதன், 7",
-       "அரியமங்கலத்தில் உள்ள தாய் வீட்டுக்குப் பின் சமயபுரம்"
+       "திமுக கூறிய மாற்றங்களை மத்திய அரசு ஏற்றது",
+       "தமிழகத்தின் எம்.பி. தொகுதிகள் 39லிருந்து 59 ஆக உயரும்",
+       "351 எம்.எல்.ஏ.க்கள் கிடைப்பார்கள் என நேரு கூறினார்"
       ]
      },
      {
-      "title": "போலீஸ் நடவடிக்கை",
+      "title": "கூட்டணி குறித்து",
       "lines": [
-       "லாரி ஓட்டுநர் பன்னீர்செல்வம், கைது",
-       "திருச்சி மாநகர வடக்கு போக்குவரத்து போலீசார் விசாரணை",
-       "சேலத்தைச் சேர்ந்தவர் ஓட்டுநர்"
+       "பாஜக.வுடன் திமுக கூட்டணி வைக்காது என வேலு கூறினார்",
+       "ஆம்பூர் பொதுக்கூட்டத்தில் வேலு பேசினார்",
+       "காங்கிரசுக்கு அருகதை இல்லை என ரகுபதி பேசினார்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "சமயபுரம் அருகே லாரி மோதி தாய், மகன், மகள் மூவர் உயிரிழந்தனர். இன்று டிசம்பர் 13ஆம் தேதி மதியம் நடந்த இந்த விபத்தில் மூவரும் சம்பவ இடத்திலேயே இறந்தனர். அரியமங்கலத்தில் உள்ள தாய் வீட்டுக்கு வந்த விஜயலட்சுமி, மகன் சபரிநாதன் (7 வயது), மகள் ஷாலினி (10 வயது), ஆகியோருடன் ஸ்கூட்டியில் சமயபுரம் திரும்பினார். பழைய பால்பண்ணை அருகே, காந்தி மார்க்கெட் நோக்கிச் சென்ற லாரியை அவர் முந்த முயன்றபோது, லாரி ஸ்கூட்டி மீது மோதியது. இதில் மூவரும் உயிரிழந்தனர். திருச்சி மாநகர வடக்கு போக்குவரத்து போலீசார் சேலத்தைச் சேர்ந்த லாரி ஓட்டுநர் பன்னீர்செல்வம், என்பவரைக் கைது செய்து விசாரிக்கின்றனர். தினமும் அந்தச் சாலையில் பயணிப்பவர்களுக்கு, கவனமாக இருக்க இதை அனுப்புங்கள். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 சமயபுரத்தில் லாரி மோதி தாய், மகன், மகள் பலி\n👮 நடவடிக்கை: திருச்சி மாநகர வடக்கு போக்குவரத்து போலீசார், சேலத்தைச் சேர்ந்த லாரி ஓட்டுநர் பன்னீர்செல்வம், என்பவரைக் கைது செய்து விசாரிக்கின்றனர்.\n📍 இடம்: பழைய பால்பண்ணை அருகே, சமயபுரம், திருச்சி மாவட்டம்\n🗓️ நாள்: டிசம்பர் 13, 2026 (ஞாயிற்றுக்கிழமை)\n🕘 நேரம்: மதியம்\n📢 தினமும் அந்தச் சாலையில் பயணிப்பவர்களுக்கு, கவனமாக இருக்க இதை அனுப்புங்கள்.\n\n📰 முழு விவரம்:\nதிருச்சி மாவட்டம் சமயபுரம், அண்ணாநகரைச் சேர்ந்த மணிகண்டன், சமயபுரம் கோவில் அருகே பொம்மைக் கடை வைத்துள்ளார். அவரது மனைவி விஜயலட்சுமி, மகள் ஷாலினி (10 வயது), மகன் சபரிநாதன், 7.\nஇன்று (டிச. 13) மதியம், அரியமங்கலத்தில் உள்ள தாய் வீட்டுக்கு வந்திருந்த விஜயலட்சுமி, பிள்ளைகளுடன் ஸ்கூட்டியில் சமயபுரம் புறப்பட்டார். பழைய பால்பண்ணை அருகே, காந்தி மார்க்கெட் நோக்கிச் சென்ற லாரியை முந்த முயன்றபோது, ஸ்கூட்டி மீது லாரி மோதியது. விஜயலட்சுமி, ஷாலினி, சபரிநாதன் மூவரும் சம்பவ இடத்திலேயே உயிரிழந்தனர்.\n\nTrichy Samayapuram lorry accident, mother and two children killed | Trichy news\n📍 சமயபுரம், திருச்சி மாவட்டம் | 13 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Samayapuram #TrichyNews #திருச்சி",
-   "prompts": "A Tamil Nadu traffic police constable in khaki uniform stands beside a large lorry parked at the roadside of a busy Trichy road in Samayapuram, while a few onlookers stand far back near the pavement. Behind them is the low-rise shops and boundary wall of the area near the Samayapuram temple, with a row of green trees along the road. The soft, muted light of a clear early-afternoon sky falls across the scene, with calm and respectful tones. A professional DSLR photo, 35 mm lens, eye-level view, with the lorry and police officer large and centred in the frame and a clean road in the foreground. The mood is solemn and sober. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up detail of a damaged scooter lying on the tarmac of a Trichy road, its front panel dented and bent, with a crumpled red-and-black helmet and scattered debris nearby. The road surface shows dark skid marks and a painted white divider line. The light is soft and muted, with a calm, respectful tone. Shot with a professional DSLR, 35 mm lens, slightly high angle, the scooter large and centred, with the sharp grey asphalt and a blurred pavement edge in the background. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamalar.com/news/tamil-nadu-news/mother-daughter-son-killed-in-bus-truck-collision/4402768",
-   "published": "2026-12-13T20:59:02+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): 267, ('{'title': 'இதையும் படிங்க', 'maincat': 'சென்னை', 'maincatid''); 4401048 ('{'title': 'இதையும் படிங்க', 'maincat': 'சென்னை', 'maincatid''); 11 ('{'title': 'இதையும் படிங்க', 'maincat': 'சென்னை', 'maincatid''); 12 ('{'title': 'இதையும் படிங்க', 'maincat': 'சென்னை', 'maincatid''); 21 ('{'title': 'இதையும் படிங்க', 'maincat': 'சென்னை', 'maincatid''); 29 ('{'title': 'இதையும் படிங்க', 'maincat': 'சென்னை', 'maincatid'')",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
+   "reel_script": "தொகுதி மறுவரையறை மசோதாவுக்கு திமுக ஆதரவளித்தது ஏன் என்று திருச்சியில் விளக்கம். முன்னாள் அமைச்சர் நேரு பொதுக்கூட்டத்தில் பேசினார். தமிழக நலனுக்காக திமுக கூறிய மாற்றங்களை ஏற்றதால் மசோதாவை ஆதரித்ததாக அவர் தெரிவித்தார். மக்கள் தொகை அடிப்படையில் தொகுதி மறுவரையறை செய்தால் தமிழகத்தின் நாடாளுமன்ற உறுப்பினர் தொகுதிகள் குறையும் என முதலில் சுட்டிக்காட்டியவர் ஸ்டாலின் என்றார் நேரு. தமிழகத்தின் நாடாளுமன்ற உறுப்பினர் தொகுதிகள் 39லிருந்து 59 ஆக உயர்வதாகவும், 351 சட்டமன்ற உறுப்பினர்கள் கிடைக்க உள்ளதாகவும் அவர் கூறினார். ஆம்பூர் பொதுக்கூட்டத்தில் முன்னாள் அமைச்சர் வேலு பேசினார். பாஜக.வுடன் திமுக ஒருபோதும் கூட்டணி வைக்காது என்றார் அவர். புதுக்கோட்டையில் முன்னாள் அமைச்சர் ரகுபதி பேசினார். தொகுதி மறுவரையறை பற்றி பேச காங்கிரசுக்கு அருகதை இல்லை என்றார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🏛️ தொகுதி மறுவரையறை மசோதாவுக்கு திமுக ஆதரவு ஏன்? திருச்சியில் நேரு விளக்கம்\n\n📰 முழு விவரம்:\nதொகுதி மறுவரையறை மசோதாவுக்கு பார்லிமென்டில் திமுக ஓட்டளித்தது குறித்து, தமிழகம் முழுதும் மாவட்டத் தலைநகரங்களில் அக்கட்சி விளக்கப் பொதுக்கூட்டம் நடத்தியது. திருச்சி பொதுக்கூட்டத்தில் முன்னாள் அமைச்சர் நேரு, தமிழக நலனுக்காக திமுக கூறிய மாற்றங்களை மத்திய அரசு ஏற்றதால் மசோதாவை ஆதரித்ததாகத் தெரிவித்தார். மக்கள் தொகை கணக்கெடுப்பின்படி தொகுதி மறுவரையறை செய்தால் தமிழகத்தின் எம்.பி. தொகுதிகள் குறையும் என்பதை முதலில் சுட்டிக்காட்டியவர் ஸ்டாலின் என்றார் நேரு. அவர் முதல்வராக இருந்தபோது மத்திய அரசுக்கு கடிதம் எழுதி, சட்டசபையில் தீர்மானமும் நிறைவேற்றினார். தமிழகத்தின் எம்.பி. தொகுதிகள் 39லிருந்து 59 ஆக உயர்ந்துள்ளது; 351 எம்.எல்.ஏ.க்களும் கிடைக்க உள்ளனர்.\nஆம்பூரில் (திருப்பத்தூர் மாவட்டம்) நடந்த பொதுக்கூட்டத்தில் முன்னாள் அமைச்சர் வேலு, பொருளாதாரத்தில் பின்தங்கிய முன்னேறிய பிரிவினருக்கு 10 சதவீத இட ஒதுக்கீடு சட்டத் திருத்தத்தை திமுக விசிக முஸ்லிம் லீக் எதிர்த்ததாகவும், காங்கிரஸ் ஆதரித்ததாகவும் கூறி, பாஜக.வுடன் திமுக ஒருபோதும் கூட்டணி வைக்காது என்றார்.\nபுதுக்கோட்டை பொதுக்கூட்டத்தில் முன்னாள் அமைச்சர் ரகுபதி, 1967ல் நடந்த தொகுதி மறுவரையறையில் தமிழகத்தின் 41 லோக்சபா தொகுதிகள் 39 ஆக குறைக்கப்பட்டதாகவும், 2007ல் நடந்த மறுவரையறையில் இரவோடு இரவாக புதுக்கோட்டை தொகுதி நீக்கப்பட்டதாகவும் கூறினார். இதற்கு காங்கிரஸ் கட்சியே காரணம் என்றும், தொகுதி மறுவரையறை பற்றி பேச காங்கிரசுக்கு அருகதை இல்லை என்றும் அவர் குற்றம் சாட்டினார்.\n\nDMK defends delimitation bill support in Trichy | Trichy news\n📍 திருச்சி, திருச்சி மாவட்டம் | 13 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #அரசியல்",
+   "prompts": "A large DMK public meeting in Trichy takes place on an open ground in the afternoon: a speaker stands at a podium with a microphone on a decorated stage, while rows of supporters in white shirts and dhotis, and women in colourful sarees, sit on white plastic chairs seen from behind. Red and black party flags flutter on tall poles at the edges of the stage. The Rockfort rock with the Ucchi Pillayar temple steps rises faintly in the background above the rooftops of Trichy city. Bright warm sunlight, a clear deep-blue sky with a few clouds, vivid saturated reds and whites, crisp detail. Shot with a professional DSLR, 35 mm, eye level, the stage and speaker large in the centre, a clean foreground of chair backs, vertical 9:16 friendly composition. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close detail of the podium microphone and stand at the front of the political stage, with a bundle of red and black party flags tied on a bamboo pole beside it. Out of focus rows of white plastic chairs and the seated backs of supporters in white shirts fill the background. Warm morning sunlight with rich, vivid colours and strong shadows, clear and sharp. Professional DSLR, 35 mm, eye level, the microphone large in the centre of the frame. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of the open meeting ground in Trichy city, the crowd of supporters seated on rows of white chairs seen from behind, the stage with its podium in the distance and the red-and-black flags waving. Behind the crowd, the historic Rockfort rock and the gopuram of its temple stand against a bright blue sky with a few clouds. Warm golden-hour sunlight, vivid colours, crisp detail. Professional DSLR, 35 mm, slightly high angle, the stage and crowd central in the frame. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamalar.com/news/tamil-nadu-news/dmk-will-not-ally-with-bjp-says-majhi/4402718",
+   "published": "2026-12-13T22:01:02+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 0 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797188899/trichy360/g8ndi8yjto0hwwiyggwf.jpg#ai",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797188901/trichy360/bchn8tr5zmk2huxssvzg.jpg#ai"
-   ]
-  },
-  {
-   "tamil_headline": "காரைக்கால்–திருச்சி தினசரி DEMU ரயில்: கட்டணம் ரூ.10 முதல் ரூ.35 வரை",
-   "english_headline": "Karaikal to Trichy daily DEMU train: fares Rs.10 to Rs.35, full timetable",
-   "category": "Roads & Transport",
-   "location": "Karaikal to Trichy route, Trichy district",
-   "importance": "Medium",
-   "scope": "district",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "ரயில் சேவை",
-    "loc": "காரைக்கால் – திருச்சி",
-    "hl1": "காரைக்கால்–திருச்சி தினசரி DEMU ரயில்",
-    "hl2": "கட்டணம் ரூ.10 முதல் ரூ.35",
-    "slides": [
-     {
-      "title": "எந்த ரயில்?",
-      "lines": [
-       "காரைக்கால் – திருச்சிராப்பள்ளி தினசரி DEMU ரயில்",
-       "சாதாரண வகை 8 பெட்டிகள் கொண்ட ரயில்",
-       "ரயில் எண்கள் <b>76825 / 76826</b>"
-      ]
-     },
-     {
-      "title": "கட்டணம்",
-      "lines": [
-       "குறைந்தபட்சக் கட்டணம் <b>ரூ.10</b>",
-       "முழுப் பயணத்துக்கு அதிகபட்சம் <b>ரூ.35</b>",
-       "காரைக்கால் முதல் திருச்சி வரை"
-      ]
-     },
-     {
-      "title": "நேரம்",
-      "lines": [
-       "காரைக்காலில் காலை <b>6.35</b> மணிக்குப் புறப்படும்",
-       "திருச்சிக்கு காலை <b>11.20</b> மணிக்கு வந்து சேரும்",
-       "திருச்சியில் மாலை <b>4.45</b> மணிக்குப் புறப்படும்"
-      ]
-     },
-     {
-      "title": "இணைப்பு",
-      "lines": [
-       "நாகப்பட்டினத்தில் 30 நிமிடக் காத்திருப்பு",
-       "காலை <b>7.18</b> மணி திருச்சி ரயிலில் ஏறலாம்",
-       "இந்த இணைப்பு வசதி திருச்சி மார்க்கத்தில் மட்டும்"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "காரைக்கால் முதல் திருச்சி வரை தினசரி டி இ எம் யூ ரயில் இயக்கப்படுகிறது. இந்த ரயிலில் குறைந்தபட்சக் கட்டணம் ரூ.10, அதிகபட்சக் கட்டணம் ரூ.35 மட்டுமே. காரைக்காலில் காலை 6.35 மணிக்குப் புறப்படும் ரயில், திருச்சிக்கு காலை 11.20 மணிக்கு வந்து சேரும். திருச்சியிலிருந்து மாலை 4.45 மணிக்குப் புறப்பட்டு காரைக்காலுக்கு இரவு 9.20 மணிக்குச் சென்றடையும். நாகப்பட்டினத்தில் 30 நிமிடக் காத்திருப்புக்குப் பிறகு, காலை 7.18 மணிக்குப் புறப்படும் திருச்சி ரயிலில் பயணிகள் ஏறிக்கொள்ளலாம். இந்த இணைப்பு வசதி திருச்சி மார்க்கத்தில் மட்டுமே உள்ளது. தினசரிப் பயணிகளுக்கு இந்த ரயில் பெரும் பயனளிக்கும். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚆 காரைக்கால் – திருச்சி தினசரி DEMU ரயில்: கட்டணம் ரூ.10 முதல் ரூ.35 வரை\n💰 குறைந்தபட்சக் கட்டணம் ரூ.10, முழுப் பயணத்துக்கு அதிகபட்சக் கட்டணம் ரூ.35.\n🕘 காரைக்கால் → திருச்சி: காலை 6.35 மணிக்குப் புறப்பட்டு 11.20 மணிக்குத் திருச்சி.\n🕘 திருச்சி → காரைக்கால்: மாலை 4.45 மணிக்குப் புறப்பட்டு இரவு 9.20 மணிக்குக் காரைக்கால்.\n\n📰 முழு விவரம்:\nகாரைக்கால் – திருச்சிராப்பள்ளி வழித்தடத்தில் தினமும் மூன்று பயணிகள் ரயில் சேவைகள் இயக்கப்படுகின்றன. இதில் சாதாரண வகை 8 பெட்டிகள் கொண்ட DEMU ரயில் (76825 / 76826) தினமும் இயக்கப்படுகிறது. திருச்சியிலிருந்து காலையில் இரண்டு ரயில்களும், காரைக்காலிலிருந்து காலையிலும், திருச்சியிலிருந்து மாலையிலும் ரயில்கள் புறப்படுகின்றன.\n\n📍 வழியில் நிறுத்தங்கள்: திருமலைராயன்பட்டிணம், நாகூர், வெளிப்பாளையம், நாகப்பட்டினம், வேளாங்கண்ணி, அந்தனப்பேட்டை, சிக்கல், கீழ்வேளூர், திருவாரூர், நீடாமங்கலம், தஞ்சாவூர், பூதலூர், திருவெறும்பூர், பொன்மலை உள்ளிட்ட ஊர்கள்.\n🔁 நாகப்பட்டினத்தில் காலை 6.48 மணிக்கு வந்து 30 நிமிடக் காத்திருப்புக்குப் பிறகு, காலை 7.18 மணிக்குப் புறப்படும் திருச்சி ரயிலில் ஏறலாம். இந்த இணைப்பு வசதி திருச்சி மார்க்கத்தில் மட்டும் உள்ளது.\nKaraikal to Trichy daily DEMU train fare Rs.10-35 | Trichy news\n📍 காரைக்கால் – திருச்சி | 14 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Karaikal #ரயில் #TrichyNews",
-   "prompts": "An 8-coach ordinary-class DEMU passenger train stands at a Trichy railway platform in early morning light, its carriages painted in bright red and white with the windows open and commuters with cloth bags and bundles stepping on from behind. A tall platform roof with iron pillars shades the scene, and a clear deep-blue sky with a few clouds shows above. Colours are vivid, the light is warm golden sunrise, and the mood is calm and busy. Shot as a professional DSLR photo, 35 mm, eye level, with the train large and centred and a clean platform edge in the foreground. Several passengers are seen from behind or far away, with saree and shirt colours clearly visible. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of a railway ticket counter window at a Tamil Nadu station, with a row of small paper tickets and a hand of a commuter from behind holding a few coins and notes over the counter ledge. Behind the counter a rack of printed ticket stock and a fan hang in soft light, the interior painted in cream and green. Warm morning light falls through a side window, and the mood is calm and everyday. Shot as a professional DSLR photo, 35 mm, slightly high angle, the counter large and centred with a clean foreground of the ledge. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of a Trichy railway station platform from a different angle, with the DEMU train standing on the track beside a row of concrete platform benches. Commuters with bags wait in small groups far away, some in sarees of bright colours and men in white shirts and lungis, and a station clock and green-painted pillars are visible. Bright morning sun with long soft shadows across the platform and a clear blue sky. Vivid natural colours, crisp detail, professional DSLR photo, 35 mm, eye level, the train centred and large with a clean platform edge in the foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://tamil.samayam.com/tamil-nadu/news/karaikal-trichy-demu-daily-train-travel-schedule-and-full-details/articleshow/136700664.cms",
-   "published": "2026-12-13T17:44:22+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): 06 ('இந்த ரயிலில் பயணம் செய்யக் குறைந்தபட்சக் கட்டணமாக 10 ரூபாயும'); 44 ('இந்த ரயிலில் பயணம் செய்யக் குறைந்தபட்சக் கட்டணமாக 10 ரூபாயும'); 55 ('இந்த ரயிலில் பயணம் செய்யக் குறைந்தபட்சக் கட்டணமாக 10 ரூபாயும'); 07 ('இந்த ரயிலில் பயணம் செய்யக் குறைந்தபட்சக் கட்டணமாக 10 ரூபாயும'); 03 ('இந்த ரயிலில் பயணம் செய்யக் குறைந்தபட்சக் கட்டணமாக 10 ரூபாயும'); 27 ('இந்த ரயிலில் பயணம் செய்யக் குறைந்தபட்சக் கட்டணமாக 10 ரூபாயும')",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 1 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797188942/trichy360/gvzjlj0oxhfoqtmkodok.jpg#ai",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797188957/trichy360/kxwqygmx4lgkdcazos60.jpg#ai",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797188960/trichy360/ueuagb80ji9dsrapfcp4.jpg#ai"
-   ]
-  },
-  {
-   "tamil_headline": "திருச்சி மாவட்டத்தில் ரயில் பாதையில் 15 சுரங்கப்பாதைகள்: ரூ.52.65 கோடியில் டெண்டர் அறிவிப்பு",
-   "english_headline": "15 pedestrian subways on Villupuram-Trichy route under Rs 52.65 crore tender by Southern Railway; trains to run at 130 km/h after works",
-   "category": "Roads & Transport",
-   "location": "Villupuram-Trichy Chord Line route, Trichy district",
-   "importance": "Medium",
-   "scope": "district",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "ரயில் பாதை",
-    "loc": "திருச்சி மாவட்டம்",
-    "hl1": "திருச்சி வழியில் 15 சுரங்கப்பாதைகள்",
-    "hl2": "ரூ.52.65 கோடி, டிச. 31",
-    "slides": [
-     {
-      "title": "என்ன திட்டம்?",
-      "lines": [
-       "விழுப்புரம் – திருச்சி கார்டு லைன் வழித்தடத்தில் 15 பாதசாரி",
-       "லெவல் கிராசிங் இடங்களுக்குப் பதிலாக அமைக்கப்படும்",
-       "தெற்கு ரயில்வேயின் திருச்சி கோட்டம் டெண்டர் வெளியிட்டுள்ளது"
-      ]
-     },
-     {
-      "title": "மதிப்பு, காலக்கெடு",
-      "lines": [
-       "மதிப்பீடு <b>ரூ.52.65 கோடி</b>",
-       "விண்ணப்பிக்க கடைசி நாள் <b>டிசம்பர் 31, 2026</b>",
-       "பணிகளை <b>12 மாதங்களுக்குள்</b> முடிக்க இலக்கு"
-      ]
-     },
-     {
-      "title": "ரயில் வேகம்",
-      "lines": [
-       "தற்போது மணிக்கு <b>110 கி.மீ.</b> வேகத்தில் ரயில்கள் இயக்கம்",
-       "சுரங்கப்பாதை பணிகள் முடிந்த பின் <b>130 கி.மீ.</b>",
-       "பயண நேரம் குறையும் என எதிர்பார்ப்பு"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "விழுப்புரம் – திருச்சி வழித்தடத்தில் 15 பாதசாரி சுரங்கப்பாதைகள் அமைக்கப்பட உள்ளன. இதற்கான டெண்டரை தெற்கு ரயில்வேயின் திருச்சி கோட்டம் வெளியிட்டுள்ளது. மொத்த மதிப்பீடு ரூ.52.65 கோடி. விண்ணப்பிக்க கடைசி நாள் டிசம்பர் 31, 2026. சென்னை – திருச்சி – தென் மாவட்டங்களை இணைக்கும் இந்த கார்டு லைன் வழித்தடம் முக்கியமானது. லெவல் கிராசிங் இடங்களுக்குப் பதிலாக இந்தச் சுரங்கப்பாதைகள் அமைக்கப்படும். தற்போது இந்த வழியில் மணிக்கு 110 கிலோமீட்டர் வேகத்தில் ரயில்கள் இயக்கப்படுகின்றன. சுரங்கப்பாதை பணிகள் முடிந்த பின், ரயில்களை மணிக்கு 130 கிலோமீட்டர் வேகத்தில் இயக்கத் திட்டம் உள்ளது. இதனால் பயண நேரம் குறையும் என எதிர்பார்க்கப்படுகிறது. இந்தப் பணிகளை 12 மாதங்களுக்குள் முடிக்க இலக்கு நிர்ணயிக்கப்பட்டுள்ளது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚆 திருச்சி வழித்தடத்தில் 15 சுரங்கப்பாதைகள்: ரூ.52.65 கோடி டெண்டர்\n🗓️ விண்ணப்பிக்க கடைசி நாள்: டிசம்பர் 31, 2026\n🔖 இந்த விவரங்களை Save செய்து வைத்துக்கொள்ளுங்கள்.\n\n📰 முழு விவரம்:\nவிழுப்புரம் – திருச்சிராப்பள்ளி கார்டு லைன் வழித்தடத்தில் 15 பாதசாரி சுரங்கப்பாதைகள் அமைக்கப்பட உள்ளன. லெவல் கிராசிங் இடங்களுக்குப் பதிலாக இவை அமைக்கப்படும். இதற்கான ரூ.52.65 கோடி மதிப்பிலான டெண்டரை தெற்கு ரயில்வேயின் திருச்சிராப்பள்ளி கோட்டம் வெளியிட்டுள்ளது. கார்டு லைன் வழித்தடத்தில் ரயில் பாதுகாப்பு வேலிகள் மற்றும் லெவல் கிராசிங் இடங்களுக்குப் பதிலாக சுரங்கப்பாதைகள் அமைக்கும் பணிகளும் இதில் அடங்கும். தற்காலிக இரும்பு கர்டர்கள் தயாரித்து விநியோகிக்கும் பணியும் இதில் சேர்க்கப்பட்டுள்ளது. திருச்சி கோட்டத்தின் வடக்குப் பிரிவில் 14 புதிய பாதசாரி சுரங்கப்பாதைகளுக்கான விரிவான திட்ட அறிக்கை (DPR) தயாரிக்கும் பணியும் இந்த டெண்டரில் உள்ளது.\n🚆 தற்போது மணிக்கு 110 கி.மீ. வேகத்தில் ரயில்கள் இயக்கப்படுகின்றன. சுரங்கப்பாதைப் பணிகள் முழுமையடைந்த பின் மணிக்கு 130 கி.மீ. வேகத்தில் ரயில்களை இயக்கத் திட்டம். இதனால் சென்னை – திருச்சி – தென் மாவட்டங்களுக்கான பயண நேரம் கணிசமாகக் குறையும்.\n\n⏳ பணிகளை 12 மாதங்களுக்குள் முடிக்க இலக்கு\nTrichy 15 subways Villupuram route, Rs 52.65 crore tender | Trichy news\n📍 திருச்சி மாவட்டம் | 14 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #ரயில்",
-   "prompts": "A Southern Railway track-side crew in high-visibility vests stands beside a railway level-crossing gate on the Villupuram-Trichy Chord Line, as a train-track corridor stretches into the distance under bright morning sun. The setting is a rural stretch of railway in Trichy district, with two parallel steel rails running across a gravel bed and a red-and-white painted level-crossing gate lowered across a narrow village road, flanked by green palm trees and dry grass. Two or three workers in orange and yellow safety vests and hard hats are seen from behind and far away, one pointing toward the track while another checks a rolled plan sheet. A few bicycles lean against the gate post. The mood is clear and purposeful, with bright blue sky, a few soft clouds, warm golden sunlight and crisp shadows across the tracks. Professional DSLR photo, 35 mm lens, eye level, the crew large and central, clean foreground of gravel rails, no readable text or signboards. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail of heavy precast concrete box sections and stacked temporary steel girders lying beside a railway track, prepared for building a pedestrian subway under the rail line on the Villupuram-Trichy route. The steel girders are rust-coloured and rich in texture, laid across a gravel and sleeper yard, with a few rolled steel bars and a yellow-painted lifting hook in sharp focus in the foreground. In the background, a single railway worker in a bright orange vest stands far away beside the track, slightly out of focus. Warm morning sunlight casts long shadows, the sky is a clear deep blue, green trees line the edge of the yard. Vivid but natural colours, high detail on the metal surfaces, a calm and constructive mood. Professional DSLR photo, 35 mm lens, slightly high angle, the concrete and girders large and centred, no readable text or markings. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://tamil.samayam.com/tamil-nadu/news/villupuram-trichy-trains-to-get-130-kmph-speed-upgrade-rs-52-point-65-crore-project/articleshow/136706361.cms",
-   "published": "2026-12-13T22:48:07+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: slides_spec.loc 'திருச்சி மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area); caption misses facts of the article (put every one in 📰 முழு விவரம்): 52,64,53,852 ('இப்பணிகளின்போது ரயில் போக்குவரத்து பாதிக்கப்படாமல் இருக்கத் '); 79 ('இப்பணிகளின்போது ரயில் போக்குவரத்து பாதிக்கப்படாமல் இருக்கத் ')",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 2 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797188967/trichy360/dfvffv1ruwefvdpfk1m5.jpg#ai",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797188972/trichy360/cst4vclteyytvs1svens.jpg#ai"
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797203865/trichy360/xxbqgaihhwgewlu5hh7k.jpg#ai",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797203868/trichy360/jqqqz1j7gdfnbasasyyh.jpg#ai",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797203876/trichy360/vtidkaboqbfh2yk1pihd.jpg#ai"
    ]
   }
  ]
