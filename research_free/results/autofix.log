@@ -1,72 +1,74 @@
-04:03:04 2 held news to fix: ['RN-450', 'RN-456']
+15:18:25 2 held news to fix: ['RN-456', 'RN-468']
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
   "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.6-flash
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.5-flash
-fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, plea
-dead for this round: gemini/gemini-3-flash-preview
+    "code": 503,
+    "message": "This model is currently experiencing high d
+fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+poor answer - skipped for 30 min: gemini/gemini-3.6-flash
+fail gemini/gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+poor answer - skipped for 30 min: gemini/gemini-3.5-flash
+fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+poor answer - skipped for 30 min: gemini/gemini-3-flash-preview
 fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
 too large for groq/openai/gpt-oss-120b - skipped for 30 min
 fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
 too large for groq/qwen/qwen3.8-27b - skipped for 30 min
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
-too large for groq/openai/gpt-oss-20b - skipped for 30 min
-free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
+fail groq/allam-2-7b: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion.","type":"invalid_reque
+free models unavailable: no free model answered: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion
 ok anthropic/claude-haiku-5-5
 claude rewrite 1 anthropic/claude-haiku-5-5: 3 problems
-  numbers not found in the article: 4000
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 4 ('அதில், திருச்சிராப்பள்ளி மாவட்டம் ஸ்ரீரங்கம் அருள்மிகு அரங்க'); 000 ('அதில், திருச்சிராப்பள்ளி மாவட்டம் ஸ்ரீரங்கம் அருள்மிகு அரங்க')
+  hl1 is 42 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1939 ('விநாயகமூா்த்தி தலைமை வகித்து பேசியதாவது:.1939-ஆம் ஆண்டு 250 '); 250 ('விநாயகமூா்த்தி தலைமை வகித்து பேசியதாவது:.1939-ஆம் ஆண்டு 250 ')
   day word wrong: the draft says நாளை, written from the paper of 12 Dec - that tomorrow is today or over - write the day as it is TODAY (இன்று / நாளை from today) together with the date
 ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 6 problems
-  reel_script has English words (Ticket) - the voice cannot read them; write them in Tamil letters
-  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  reel_script must have no English letters (write English words and abbreviations in Tamil script)
-  numbers not found in the article: 4000
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 4 ('அதில், திருச்சிராப்பள்ளி மாவட்டம் ஸ்ரீரங்கம் அருள்மிகு அரங்க'); 000 ('அதில், திருச்சிராப்பள்ளி மாவட்டம் ஸ்ரீரங்கம் அருள்மிகு அரங்க')
-  known issue english_in_voice: voice script has English words the voice skips (Ticket) - rewrite so it does not happen again
-ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 4 problems
-  hl1 is 43 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  numbers not found in the article: 4000
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 4 ('அதில், திருச்சிராப்பள்ளி மாவட்டம் ஸ்ரீரங்கம் அருள்மிகு அரங்க'); 000 ('அதில், திருச்சிராப்பள்ளி மாவட்டம் ஸ்ரீரங்கம் அருள்மிகு அரங்க')
+claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
+  numbers not found in the article: 10000
   day word wrong: the draft says நாளை, written from the paper of 12 Dec - that tomorrow is today or over - write the day as it is TODAY (இன்று / நாளை from today) together with the date
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
+  numbers not found in the article: 10, 10000
+  day word wrong: the draft says நாளை, written from the paper of 12 Dec - that tomorrow is today or over - write the day as it is TODAY (இன்று / நாளை from today) together with the date
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
+proofread skipped: no free model answered: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.","type":"invalid_request_error","code":"json_validate_failed","failed_generation":""}}
+
+15:22:12 RN-456 NOT fixed (try 2 of 2 ): still held: held: fact-check problems - numbers not found in the article: 10000; day word wrong: the draft says நாளை, written from the paper of 12 Dec - that tomorrow is today or over - write the day 
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 fail groq/allam-2-7b: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion.","type":"invalid_reque
-proofread skipped: no free model answered: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion.","type":"invalid_request_error","param":"messages","code":"context_length_exceeded"}}
+free models unavailable: no free model answered: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail groq/allam-2-7b: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion.","type":"invalid_reque
+free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the me
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 5 problems
+  The reel_script says 'ஸ்ரீரங்கம் ஸ்ரீநம்பெருமாள் கோவிலில் திருமொழித் திருநாள் தொடங்குகிறது' (Thirumozhi festival begins at Srirangam), but the article says the Thirumozhi festival begins at both Sri Andal/Ranganathar temple at Srivilliputhur and Srirangam Sri Nambperumal temple; this is consistent, so no issue there.
+  The reel_script states the Thiruvallikeni Parthasarathy temple event is a 'திருமஞ்சன சேவை' for Anjaneyar; the article says it is at the kulakkarai (pond-side) Anjaneyar, which the script omits but does not contradict.
+  The reel_script omits the important fact that the Thirutani abhishekam and Tirupporur/Vaitheeswarankoil/other temple events are part of the day's list; this is a missing-detail concern only, not a factual error.
+  The caption and slides state the Panchangam 'திதி' ends at 2.55 PM, consistent with the article.
+  The slides_spec line 'திருவோண விரதம்; சுப முகூர்த்த தினம்' and the headline text are consistent with the article.
+claude rewrite 1 anthropic/claude-haiku-5-5: 5 problems
+  fact-check: The reel_script says 'ஸ்ரீரங்கம் ஸ்ரீநம்பெருமாள் கோவிலில் திருமொழித் திருநாள் தொடங்குகிறது' (Thirumozhi festival begins at Srirangam), but the article says the Thirumozhi festival begins at both Sri Andal/Ranganathar temple at Srivilliputhur and Srirangam Sri Nambperumal temple; this is consistent, so no issue there.
+  fact-check: The reel_script states the Thiruvallikeni Parthasarathy temple event is a 'திருமஞ்சன சேவை' for Anjaneyar; the article says it is at the kulakkarai (pond-side) Anjaneyar, which the script omits but does not contradict.
+  fact-check: The reel_script omits the important fact that the Thirutani abhishekam and Tirupporur/Vaitheeswarankoil/other temple events are part of the day's list; this is a missing-detail concern only, not a factual error.
+  fact-check: The caption and slides state the Panchangam 'திதி' ends at 2.55 PM, consistent with the article.
+  fact-check: The slides_spec line 'திருவோண விரதம்; சுப முகூர்த்த தினம்' and the headline text are consistent with the article.
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
+  hl1 is 43 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
+  hl1 is 43 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 2 ('.இன்றைய பஞ்சாங்கம் பராபவ ஆண்டு கார்த்திகை - 27 (ஞாயிற்றுக்கி'); 55 ('.இன்றைய பஞ்சாங்கம் பராபவ ஆண்டு கார்த்திகை - 27 (ஞாயிற்றுக்கி')
+hl1 shortened at a natural break: 'ஸ்ரீரங்கத்தில் திருமொழித் திருநாள் தொடக்கம்' -> 'ஸ்ரீரங்கத்தில் திருநாள் தொடக்கம்'
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
+proofread skipped: no free model answered: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.","type":"invalid_request_error","code":"json_validate_failed","failed_generation":""}}
 
-04:03:38 RN-450 NOT fixed (try 2 of 2 ): still held: held: fact-check problems - numbers not found in the article: 4000; day word wrong: the draft says நாளை, written from the paper of 12 Dec - that tomorrow is today or over - write the day a
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-free models unavailable: no free model answered: None
-ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
-  numbers not found in the article: 10000
-  day word wrong: the draft says நாளை but its day (25 Mar) is over - write the day as it is TODAY (இன்று / நாளை from today) together with the date
-ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 4 problems
-  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  reel_script has 63 words; need 66-103 (the key facts once each, in about 40-60 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  numbers not found in the article: 10, 10000
-  day word wrong: the draft says நாளை, written from the paper of 12 Dec - that tomorrow is today or over - write the day as it is TODAY (இன்று / நாளை from today) together with the date
-ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 3 problems
-  numbers not found in the article: 10, 10000
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 60 ('மேலும், டால்மியாபுரம் லாரி நிறுத்துமிடத்தின் நான்காம் கட்ட வ')
-  day word wrong: the draft says நாளை, written from the paper of 12 Dec - that tomorrow is today or over - write the day as it is TODAY (இன்று / நாளை from today) together with the date
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-proofread skipped: no free model answered: None
-04:04:05 RN-456 NOT fixed (try 1 of 2 ): still held: held: fact-check problems - numbers not found in the article: 10000; day word wrong: the draft says நாளை but its day (25 Mar) is over - write the day as it is TODAY (இன்று / நாளை from toda
+15:22:43 RN-468 FIXED - posts with the corrected text: இன்று வளர்பிறை சதுர்த்தி: திருத்தணியில் முருகனுக்கு பால் அபிஷேகம், ஸ்ரீரங்கத்தில
