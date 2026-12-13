@@ -87,6 +87,24 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-13 | `dc5336d` | Deep check 13 Dec: one news once per posting run (two outlets' copies went out together: Erode RN-695/696, Coimbatore 11 Dec power cut x2); numbers in words / ranges no longer hold correct news (RN-1162 100, RN-456 10000, RN-767 7-9) |
+| 2026-12-13 | `862c81c` | stories shared / Instagram pause |
+| 2026-12-13 | `19e8e50` | stories shared / Instagram pause |
+| 2026-12-13 | `bf9e86a` | powercut: notices written |
+| 2026-12-13 | `e0a1508` | stories shared / Instagram pause |
+| 2026-12-13 | `431a1a5` | autofix: corrected held news |
+| 2026-12-13 | `7f5d392` | stories shared / Instagram pause |
+| 2026-12-13 | `060cde3` | stories shared / Instagram pause |
+| 2026-12-13 | `54c105e` | stories shared / Instagram pause |
+| 2026-12-13 | `38a1258` | goldrate posted |
+| 2026-12-13 | `a693b61` | stories shared / Instagram pause |
+| 2026-12-13 | `4f5841b` | stories shared / Instagram pause |
+| 2026-12-13 | `4c3d9d0` | pick: written and posted |
+| 2026-12-13 | `23c16ea` | pick: picked news saved |
+| 2026-12-13 | `10c6c83` | stories shared / Instagram pause |
+| 2026-12-13 | `0369f16` | pick: picked news saved |
+| 2026-12-13 | `00be0a7` | pick: list sent |
+| 2026-12-13 | `c5fd5d5` | stories shared / Instagram pause |
 | 2026-12-13 | `d925265` | Power-cut share headline keeps a big-town lead (most-shared cuts of 14 days opened with a big town) |
 | 2026-12-13 | `320ab24` | powercut: notices written |
 | 2026-12-13 | `e673952` | stories shared / Instagram pause |
@@ -99,22 +117,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-13 | `193f733` | autofix: corrected held news |
 | 2026-12-13 | `86c686e` | stories shared / Instagram pause |
 | 2026-12-13 | `8bbda4d` | stories shared / Instagram pause |
-| 2026-12-13 | `415f1d0` | Power cuts use the owner's pictures: 5 per reel, cover turning with the story (owner 13 Dec) |
-| 2026-12-13 | `a94df89` | facebook RN-475 |
-| 2026-12-13 | `28377e0` | posted RN-475 |
-| 2026-12-13 | `bc24a42` | stories shared / Instagram pause |
-| 2026-12-13 | `e8dac87` | facebook RN-473 |
-| 2026-12-13 | `b99ddbd` | posted RN-473 |
-| 2026-12-13 | `84a1773` | pick: written and posted |
-| 2026-12-13 | `e3d6a87` | pick: picked news saved |
-| 2026-12-13 | `97bf141` | stories shared / Instagram pause |
-| 2026-12-13 | `3a90f6c` | stories shared / Instagram pause |
-| 2026-12-13 | `1e21b61` | pick: picked news saved |
-| 2026-12-13 | `95d03a7` | pick: list sent |
-| 2026-12-13 | `d569df0` | autofix: corrected held news |
-| 2026-12-13 | `eb69b39` | stories shared / Instagram pause |
-| 2026-12-13 | `a73a57f` | Popular place first (headline, voice sentence 1, cover hl1) + power cuts open with the district; role abbreviations inside names not expanded |
-| 2026-12-13 | `6a63b79` | facebook RN-468 |
-| 2026-12-13 | `7b308fd` | posted RN-468 |
-| 2026-12-13 | `58d3140` | Trichy supply fix 13 Dec: add OneIndia Trichy listing, Dinakaran trichy-ddmmyy-n links (gave 0), panchangam not news, 0-link listing logged; remove temporary list check |
 <!-- recent-changes:end -->
