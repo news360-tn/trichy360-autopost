@@ -8,6 +8,9 @@ on:
     - cron: "55 3 * * *"       # 09:25 IST backup
     - cron: "30 12 * * *"      # 18:00 IST
     - cron: "55 12 * * *"      # 18:25 IST backup
+    - cron: "30 10 * * *"      # 16:00 IST (owner 13 Dec: the best time / 2nd carousel may be 16:00, 20:00 or 21:00 - a run with no carousel time stops at once)
+    - cron: "30 14 * * *"      # 20:00 IST
+    - cron: "30 15 * * *"      # 21:00 IST
   workflow_dispatch:
     inputs:
       dry:

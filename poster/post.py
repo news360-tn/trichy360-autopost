@@ -841,7 +841,24 @@ def carousel_hold(row, now=None):
     if not carousel_type(row):
         return False
     import lowinterest
-    return lowinterest.waits(filed_at(row), CONFIG.get("lowcar"), now)
+    return lowinterest.waits(filed_at(row), CONFIG.get("lowcar"), now, row.get("story_id"), lowcar_left())
+
+
+def lowcar_left():
+    """owner 13 Dec ("no news lost"): the news each carousel time left over (poster/lowcar_state/<page>.json "left", written by
+    poster/lowcar.py) - they wait for the next carousel while fresh instead of becoming reels"""
+    out = {}
+    try:
+        for f in (Path(__file__).resolve().parent / "lowcar_state").glob("*.json"):
+            try:
+                for k, v in (json.loads(f.read_text(encoding="utf-8")).get("left") or {}).items():
+                    out.setdefault(k, [])
+                    out[k] += [x for x in v if x not in out[k]]
+            except Exception:
+                continue
+    except Exception:
+        pass
+    return {"left": out}
 
 
 def pick_all(rows):

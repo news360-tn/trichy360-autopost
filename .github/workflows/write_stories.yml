@@ -90,6 +90,7 @@ jobs:
         run: |
           git config user.name "news360-bot"; git config user.email "bot@users.noreply.github.com"
           git add -f research_free/results research_free/archive
+          [ -d poster/fixed ] && git add -f poster/fixed || true      # owner 13 Dec: a held version's text replaced by its newer clean draft
           git commit -m "story writer log" || echo none
           for i in 1 2 3 4 5; do git pull --rebase -X theirs --autostash origin main && git push && break; git rebase --abort 2>/dev/null || true; sleep $((i*4)); done || true
       - name: Fail loudly if the writer crashed (GitHub then emails the repo owner)

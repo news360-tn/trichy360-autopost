@@ -97,11 +97,73 @@ def slots(cfg, day):
     at = (cfg or {}).get("at") or ["09:00", "18:00"]
     if (cfg or {}).get("best_slot"):      # owner 12 Dec: one carousel a day, at the page's best time from its own views
         at = [best_slot(cfg)]
+        if per_day(cfg) >= 2:      # owner 13 Dec: a 2nd carousel 2-3 hours after the best time (it posts only with 5+ news left)
+            second = second_slot(cfg, at[0])
+            if second:
+                at.append(second)
     out = []
     for t in ([at] if isinstance(at, str) else list(at)):
         hh, mm = (str(t) + ":00").split(":")[:2]
         out.append(datetime(day.year, day.month, day.day, int(hh), int(mm), tzinfo=IST))
     return sorted(out)
+
+
+def per_day(cfg):
+    """owner 13 Dec: at most this many carousels a day (lowcar.max_per_day, default 2; the old one_a_day = 1)"""
+    cfg = cfg or {}
+    if "max_per_day" in cfg:
+        return max(1, int(cfg.get("max_per_day") or 1))
+    return 1 if cfg.get("one_a_day") else 2
+
+
+def second_slot(cfg, first):
+    """owner 13 Dec: the 2nd carousel time - the first of lowcar.slot_choices (then 21:00) at least lowcar.second_gap_min (150) minutes
+    after the best time `first` ("HH:MM"); None when none is left that day"""
+    cfg = cfg or {}
+    gap = int(cfg.get("second_gap_min", 150))
+    hh, mm = map(int, str(first).split(":")[:2])
+    f = hh * 60 + mm
+    for c in list(cfg.get("slot_choices") or []) + list(cfg.get("late_choices") or ["21:00"]):
+        ch, cm = map(int, str(c).split(":")[:2])
+        if ch * 60 + cm >= f + gap:
+            return f"{ch:02d}:{cm:02d}"
+    return None
+
+
+def next_slot(cfg, s):
+    """the carousel time after `s` (the same day's later one, else the next day's first)"""
+    s = s.astimezone(IST)
+    later = [x for x in slots(cfg, s) if x > s]
+    if later:
+        return later[0]
+    return slots(cfg, s + timedelta(days=1))[0]
+
+
+def left_over(state, s):
+    """owner 13 Dec: the story ids a carousel time `s` did not take (fewer than lowcar.min, or more than lowcar.max) - poster/lowcar.py
+    writes them to its state; they wait for the next carousel"""
+    try:
+        return set((state or {}).get("left", {}).get(f"{s.astimezone(IST):%Y-%m-%d %H:%M}") or [])
+    except Exception:
+        return set()
+
+
+def target(filed, cfg, sid=None, state=None):
+    """owner 13 Dec ("no news lost"): the carousel a low-interest news waits for - slot_for, then, when that carousel left it over
+    (fewer than 5 news, or past 7), the next carousel while the news is still fresh (at most fresh_hours, 24, after it was filed).
+    None = a normal reel."""
+    s = slot_for(filed, cfg)
+    if s is None or not sid:
+        return s
+    fresh = timedelta(hours=float((cfg or {}).get("fresh_hours", 24)))
+    for _ in range(4):
+        if sid not in left_over(state, s):
+            break
+        n = next_slot(cfg, s)
+        if n - filed.astimezone(IST) > fresh:
+            return None      # never stale news in a carousel: it goes out as a reel (if the day's reel cap allows)
+        s = n
+    return s
 
 
 def cutoff(cfg, day):
@@ -124,10 +186,11 @@ def current_slot(cfg, now=None):
     return next((s for s in reversed(slots(cfg, now)) if s <= now), None)
 
 
-def waits(filed, cfg, now=None):
-    """True while a low-interest news filed at `filed` (IST datetime) waits for its carousel (slot_for): until that carousel time +
-    release_min (a carousel that failed never keeps news back: after that it is posted as a normal reel)."""
-    s = slot_for(filed, cfg)
+def waits(filed, cfg, now=None, sid=None, state=None):
+    """True while a low-interest news filed at `filed` (IST datetime) waits for its carousel (target): until that carousel time +
+    release_min (a carousel that failed never keeps news back: after that it is posted as a normal reel). owner 13 Dec: a news a
+    carousel left over (state from poster/lowcar.py) waits for the next one while fresh."""
+    s = target(filed, cfg, sid, state) if sid else slot_for(filed, cfg)
     if s is None:
         return False
     now = (now or datetime.now(IST)).astimezone(IST)

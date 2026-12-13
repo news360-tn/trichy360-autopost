@@ -99,15 +99,28 @@ def ai_picture(row):
     return bool(first) and first.endswith(getattr(P, "AI_MARK", "#ai"))
 
 
-def candidates(rows, slot, now):
-    """today's low-interest news waiting for THIS carousel (filed today before the carousel time), still not posted, passing every
-    check the reels pass (post.ready) and the text check (no paper's name, photo-format key points). Oldest first."""
+def candidates(rows, slot, now, st=None):
+    """the low-interest news waiting for THIS carousel, still not posted, passing every check the reels pass (post.ready) and the text
+    check (no paper's name, photo-format key points). Oldest first. owner 13 Dec ("no news lost"): a news waits for the carousel
+    lowinterest.target gives it - its own carousel time, or the next one when an earlier carousel left it over (fewer than 5 news, or
+    past 7) while it is fresh (at most 24 hours old); the news over the day's reel limit come in too (filed in the last 24 hours)."""
     out = []
+    fresh = timedelta(hours=float(CFG.get("fresh_hours", 24)))
     for r in rows:
         f = P.filed_at(r)
-        if not f or f.astimezone(IST).date() != now.date() or f >= slot:
+        if not f or f >= slot or slot - f > fresh:
             continue
-        if not (P.carousel_type(r) or over_reel_limit(r)) or not P.ready(r):      # owner 12 Dec: also the news over the day's reel limit
+        typ = P.carousel_type(r)
+        if typ:
+            try:
+                t = L.target(f, CFG, r.get("story_id"), st)
+            except Exception:
+                t = L.slot_for(f, CFG)
+            if t is None or t != slot:
+                continue
+        elif not over_reel_limit(r):      # owner 12 Dec: also the news over the day's reel limit
+            continue
+        if not P.ready(r):
             continue
         spec = spec_of(r)
         bad = [p for p in P.check_text(r, spec) if not p.startswith("empty reel script")]
@@ -116,6 +129,21 @@ def candidates(rows, slot, now):
             continue
         out.append(r)
     return sorted(out, key=lambda r: P.filed_at(r))
+
+
+def take(cand, cfg=None):
+    """owner 13 Dec: ONE carousel post of lowcar.min..max news (5-7, the oldest first) -> (posted now, left over for the next carousel).
+    Fewer than min: nothing now, all left over."""
+    cfg = CFG if cfg is None else cfg
+    need, most = int(cfg.get("min", 5) or 1), int(cfg.get("max", 7) or 7)
+    if len(cand) < need:
+        return [], list(cand)
+    return list(cand[:most]), list(cand[most:])
+
+
+def remember_left(st, slot, rows):
+    """owner 13 Dec: the news this carousel time did not take wait for the next one (post.carousel_hold reads this)"""
+    st.setdefault("left", {})[f"{slot:%Y-%m-%d %H:%M}"] = [r.get("story_id") for r in rows if r.get("story_id")]
 
 
 def over_reel_limit(row):
@@ -184,6 +212,24 @@ def caption(items, info, day):
         if o != "ஆதாரம்":
             cap = cap.replace(o, "")
     return cap[:2150]
+
+
+def with_sources(cap, rows):
+    """owner 13 Dec (first_comment off): the caption ends with one 📰 Source line per news - its paper and article link, as on the
+    reels; a too-long caption is cut in its news text, never in the sources"""
+    import sourcelink
+    lines = []
+    for i, r in enumerate(rows, 1):
+        src = str(r.get("source") or "").strip()
+        names = ", ".join(P.source_names(r)) or (sourcelink.site_name(src) if src.startswith("http") else "")
+        if not names:
+            continue
+        lines.append(f"{i}. {names}" + (f": {sourcelink.shown(src)}" if src.startswith("http") else ""))
+    if not lines:
+        return cap
+    tail = "📰 Source:\n" + "\n".join(lines)
+    room = 2150 - len(tail) - 2
+    return (cap[:max(0, room)].rstrip() + "\n\n" + tail)[:2150]
 
 
 def comment(rows):
@@ -256,6 +302,7 @@ def save_state(st):
     STATE.parent.mkdir(parents=True, exist_ok=True)
     cut = (datetime.now(IST) - timedelta(days=3)).date().isoformat()
     st["posts"] = [x for x in st.get("posts", []) if str(x.get("day", "")) >= cut]
+    st["left"] = {k: v for k, v in (st.get("left") or {}).items() if str(k) >= cut}
     STATE.write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
@@ -276,6 +323,9 @@ def post_one(rows, info, now, slot, part, st):
     jpgs = R.render(items, work, info, tdate(now), log=log)
     cap = caption(items, info, now.date())
     com = comment(rows)
+    if not P.CONFIG.get("first_comment", False):      # owner 13 Dec: no first comment - the 📰 Source lines go in the caption
+        cap = with_sources(cap, rows)
+        com = ""
     (work / "caption.txt").write_text(cap + "\n\n---- first comment ----\n" + com, encoding="utf-8")
     log(f"{sid}: {len(rows)} news -", [r.get("story_id") for r in rows])
     log("caption:\n" + cap)
@@ -307,13 +357,15 @@ def post_one(rows, info, now, slot, part, st):
                                      "caption": cap, "quiet": True, "checks": f"news carousel {sid}"})
         except Exception as e:
             log("Sheet not marked for", r.get("story_id"), str(e)[:150])
-    try:
-        P.ig("POST", f"{mid}/comments", token, message=com)
-        log("source comment added")
-    except Exception as e:
-        log("source comment not added (post itself is fine):", str(e)[:200])
+    if com:
+        try:
+            P.ig("POST", f"{mid}/comments", token, message=com)
+            log("source comment added")
+        except Exception as e:
+            log("source comment not added (post itself is fine):", str(e)[:200])
     P.record_posted(sid, {"headline_ta": " | ".join(i["hl"] for i in items)[:200]}, link, "post" if len(rows) == 1 else "carousel", mid, cap)
-    P.remember_comment(mid, com)
+    if com:
+        P.remember_comment(mid, com)
     try:
         import facebook
         facebook.share(PAGE, sid, "photos", urls, cap, P.TAG, always=True, comment=com)
@@ -340,9 +392,14 @@ def main():
         log(f"no carousel time now ({now:%H:%M} IST; carousel times {CFG.get('at')}) - nothing to do")
         return 0
     st = load_state()
-    done = {x.get("slot") for x in st.get("posts", []) if x.get("day") == now.date().isoformat()}
+    today = now.date().isoformat()
+    posted = [x for x in st.get("posts", []) if x.get("day") == today]
+    done = {x.get("slot") for x in posted}
     if f"{slot:%H:%M}" in done and not DRY:
         log(f"the {slot:%H:%M} carousel is already posted today")
+        return 0
+    if len({x.get("slot") for x in posted}) >= L.per_day(CFG) and not DRY:      # owner 13 Dec: at most 2 carousels a day
+        log(f"already {len(done)} carousel(s) today (at most {L.per_day(CFG)})")
         return 0
     if not DRY:
         why = P.ig_paused(PAGE)
@@ -350,24 +407,23 @@ def main():
             log(f"Instagram posting is paused on {PAGE} ({why}) - the news goes out as reels after the hold")
             return 0
     rows = P.bridge_get("queue").get("rows", [])
-    cand = candidates(rows, slot, now)
+    cand = candidates(rows, slot, now, st)
     if not cand:
         log(f"no low-interest news waiting for the {slot:%H:%M} carousel")
         return 0
-    need = int(CFG.get("min", 1) or 1)
-    if len(cand) < need:      # owner 12 Dec: a carousel only with at least 5 news
-        log(f"only {len(cand)} news for the {slot:%H:%M} carousel (at least {need}) - no carousel")
+    now_rows, left = take(cand)      # owner 13 Dec: one post of 5-7 news; the rest wait for the next carousel (while fresh)
+    if left and not DRY:
+        remember_left(st, slot, left)
+        save_state(st)
+        log(f"{len(left)} news wait for the next carousel:", [r.get("story_id") for r in left])
+    if not now_rows:
+        log(f"only {len(cand)} news for the {slot:%H:%M} carousel (at least {int(CFG.get('min', 5))}) - no carousel now")
         return 0
-    if CFG.get("one_a_day"):      # owner 12 Dec: ONE carousel a day, at most `max` news (the oldest first)
-        cand = cand[:int(CFG.get("max", 7))]
     info = page_info()
-    for part, grp in enumerate(chunks(cand, int(CFG.get("max", 7))), 1):
-        try:
-            post_one(grp, info, now, slot, part, st)
-        except Exception as e:
-            log(f"carousel {part} not posted:", str(e)[:300], "- its news goes out as reels after the hold")
-            if P.is_limit_error(e):
-                break
+    try:
+        post_one(now_rows, info, now, slot, 1, st)
+    except Exception as e:
+        log("carousel not posted:", str(e)[:300], "- its news goes out as reels after the hold")
     return 0
 
 

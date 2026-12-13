@@ -27,7 +27,7 @@ def hist(views_by_hour):
 
 class OneCarousel12Dec(unittest.TestCase):
     def test_config(self):
-        self.assertTrue(CFG["best_slot"] and CFG["one_a_day"])
+        self.assertTrue(CFG["best_slot"] and CFG["max_per_day"] == 2)      # owner 13 Dec: up to 2 a day (was one_a_day)
         self.assertEqual((CFG["min"], CFG["max"]), (5, 7))
         self.assertEqual(CFG["slot_choices"], ["16:00", "18:00", "20:00"])
 
@@ -38,14 +38,15 @@ class OneCarousel12Dec(unittest.TestCase):
         self.assertEqual(L.best_slot(CFG, h, NOW), "20:00")
         self.assertEqual(L.best_slot(CFG, {}, NOW), "18:00")      # no history: the default
 
-    def test_one_slot_a_day(self):
+    def test_one_slot_a_day(self):      # owner 13 Dec: best time 20:00 -> the 2nd carousel cannot be 2-3 hours later the same day
         with mock.patch.object(L, "best_slot", lambda cfg, hist=None, now=None: "20:00"):
             self.assertEqual([s.strftime("%H:%M") for s in L.slots(CFG, NOW.date())], ["20:00"])
+        with mock.patch.object(L, "best_slot", lambda cfg, hist=None, now=None: "20:00"):
+            self.assertEqual(len(L.slots(dict(CFG, max_per_day=1), NOW.date())), 1)
 
     def test_lowcar_needs_five(self):
         src = (ROOT / "poster" / "lowcar.py").read_text(encoding="utf-8")
-        self.assertIn('need = int(CFG.get("min", 1) or 1)', src)
-        self.assertIn("cand = cand[:int(CFG.get(\"max\", 7))]", src)
+        self.assertIn("now_rows, left = take(cand)", src)      # owner 13 Dec: one post of 5-7 news (tests/test_two_carousels_13dec.py)
         self.assertIn("over_reel_limit(r)", src)
 
 

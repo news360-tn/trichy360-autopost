@@ -292,6 +292,86 @@ def _sourcelink():
     return sourcelink
 
 
+def dup_rows(art, d, recent):
+    """owner 13 Dec: the filed rows this draft repeats (is_dup one row at a time), newest first"""
+    out = []
+    for r in reversed(list(recent or [])):
+        try:
+            if is_dup(art, d, [r]):
+                out.append(r)
+        except Exception:
+            continue
+    return out
+
+
+def replace_held(art, d, recent):
+    """owner 13 Dec ("no news lost"): a draft refused as a duplicate of an earlier version of the same news that is still HELD (fact-check
+    problems / too short a voice script) and not posted on any page: the new draft's text - when IT passes the posting hold - replaces
+    the held version (poster/fixed/<story>.json, the file the autofix writes and post.apply_fixes reads), so that version posts with
+    the good text. A new draft that does not fit the held version's pictures (fewer slides) sends the held version to the autofix again.
+    Exactly one version ever posts: the new draft is never filed. Returns the held story id, or ''."""
+    if os.environ.get("REPLACE_HELD", "1") == "0" or not recent:
+        return ""
+    sys.path.insert(0, str(HERE.parent / "poster"))
+    import post
+    dups = {r.get("story_id") for r in dup_rows(art, d, recent) if r.get("story_id")}
+    if not dups:
+        return ""
+    rows = [r for r in post.bridge_get("queue").get("rows", []) if r.get("story_id") in dups]
+    fix_dir = HERE.parent / "poster" / "fixed"
+    for row in sorted(rows, key=lambda r: str(r.get("story_id")), reverse=True):
+        sid = row.get("story_id")
+        if not sid or not str(row.get("source") or "").startswith("http") or (fix_dir / f"{sid}.json").exists():
+            continue      # a fixed version already posts with its corrected text
+        if any(post.page_done(row, pg) for pg in post.pages_of(row)):
+            return ""      # a version is already out: the new draft stays a duplicate
+        why = post.news_hold(row) or ""
+        if not why.startswith("held:"):
+            return ""      # the earlier version is not held - it posts on its own
+        spec = d.get("slides_spec") if isinstance(d.get("slides_spec"), dict) else None
+        imgs = [u for u in re.split(r"[\s,]+", str(row.get("images") or "")) if u.startswith("http")]
+        n = len(imgs)
+        if spec is not None and n > 1:
+            sl = list(spec.get("slides") or [])
+            if len(sl) < n - 1:
+                tries_f = fix_dir / "_tries.json"      # the held version's own rewrite (research_free/autofix.py) gets its tries back
+                try:
+                    tries = json.loads(tries_f.read_text(encoding="utf-8"))
+                except Exception:
+                    tries = {}
+                tries.pop(sid, None)
+                fix_dir.mkdir(parents=True, exist_ok=True)
+                tries_f.write_text(json.dumps(tries, indent=1), encoding="utf-8")
+                print(f"duplicate of HELD {sid}: the new draft has {len(sl)} slides for its {n} pictures - {sid} goes to the autofix again", flush=True)
+                return ""
+            spec = dict(spec, slides=sl[:n - 1])
+        fixed = {"headline_ta": d.get("tamil_headline") or "", "headline_en": d.get("english_headline") or "",
+                 "caption": d.get("caption") or "", "reel_script": d.get("reel_script") or "",
+                 "location": d.get("location") or row.get("location"),
+                 "slides_spec": json.dumps(spec, ensure_ascii=False) if isinstance(spec, dict) else (d.get("slides_spec") or row.get("slides_spec")),
+                 "verification": str(d.get("verification") or "")}
+        if not fixed["verification"]:
+            return ""      # the new draft's own fact-check result is needed (file_story sets it before this)
+        if not (fixed["headline_ta"] and fixed["reel_script"] and fixed["caption"]):
+            return ""
+        still = post.news_hold(dict(row, **fixed))
+        if still:
+            print(f"duplicate of HELD {sid}: the new draft is held too ({still[:120]}) - left to the autofix", flush=True)
+            return ""
+        now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5, minutes=30)))
+        fixed.update(source=row["source"], story_id=sid, fixed_at=now.isoformat(timespec="seconds"), new_article=art.get("url") or "",
+                     old_problems=why[:600])
+        fixed["verification"] = f"REPLACED BY A NEWER CLEAN DRAFT (owner 13 Dec) - " + fixed["verification"]
+        fix_dir.mkdir(parents=True, exist_ok=True)
+        if DRY:
+            print(f"DRY: would replace held {sid} with the new draft", flush=True)
+            return sid
+        (fix_dir / f"{sid}.json").write_text(json.dumps(fixed, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"duplicate of HELD {sid}: the new clean draft replaces its text - {sid} posts once", flush=True)
+        return sid
+    return ""
+
+
 def is_dup(art, d, recent):
     if _fr().toll_update({"headline_ta": (d or {}).get("tamil_headline", ""), "title": art.get("title") or ""}) and \
             not any(r.get("source") and r["source"] == art["url"] for r in recent):
@@ -1069,6 +1149,15 @@ def file_story(art, res, errors_log, recent, scenes=None):
     except ImportError:
         pass
     if is_dup(art, d, recent):
+        try:      # owner 13 Dec (Coimbatore pregnant-wife murder: the 1st version HELD by the fact-check, the 2nd refused as a duplicate - never posted)
+            ver_ = (f"DRAFT ({model}) - fact-check: no problems found" if not errors
+                    else f"DRAFT ({model}) - NOT CLEAN, held from posting - problems: {'; '.join(errors)}")
+            took = replace_held(art, dict(d, verification=ver_), recent)
+        except Exception as e:
+            took = ""
+            print("held version not replaced:", str(e)[:150], flush=True)
+        if took:
+            return None, f"duplicate after write - its clean text replaces the held {took} (one version posts)"
         return None, "duplicate after write"
     if isinstance(d.get("slides_spec"), dict):
         d["slides_spec"]["v"] = 3          # the poster only reads format v3; a model writing v4 made RN-48 unpostable

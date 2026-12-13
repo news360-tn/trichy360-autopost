@@ -188,7 +188,7 @@ LOWCAR_SLOTS = ((9, 0), (18, 0))      # owner 11 Dec: the news carousels (lowcar
 
 
 def lowcar_slots(ist):
-    """owner 12 Dec: the page's carousel time(s) from config.json lowcar (one a day at its best time); LOWCAR_SLOTS when not readable"""
+    """owner 12-13 Dec: the page's carousel time(s) from config.json lowcar (its best time, and a 2nd one 2-3 hours later - lowcar.py posts it only with 5+ news left); LOWCAR_SLOTS when not readable"""
     try:
         cfg = json.loads((d_path(__file__).resolve().parent / "config.json").read_text(encoding="utf-8")).get("lowcar") or {}
         import lowinterest
