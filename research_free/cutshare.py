@@ -221,7 +221,19 @@ def earlier_posted(day, recent, own_source=""):
     return ""
 
 
-def headline(district, word, day, n, city, tm, extra=False, ongoing_end=""):
+def lead_town(head):
+    """the big TOWN a headline already opens with ('சத்தியமங்கலத்தில் நாளை ...' -> 'சத்தியமங்கலம்'), else '' - owner 13 Dec: our most
+    shared cuts of 14 days opened with a big town (Erode சத்தியமங்கலம் 3,910 shares, Tirupur அவிநாசி 992) - that town stays first"""
+    try:
+        import validate as V
+        rank = V._place_rank() or {}
+        r = V._lead_rank(V._lead_word(head), rank)
+        return r[0] if r and r[1] == 2 else ""
+    except Exception:
+        return ""
+
+
+def headline(district, word, day, n, city, tm, extra=False, ongoing_end="", town=""):
     """the share headline (or '' when the facts are not enough)"""
     if not district:
         return ""
@@ -232,6 +244,8 @@ def headline(district, word, day, n, city, tm, extra=False, ongoing_end=""):
     if extra:
         cnt = f"கூடுதல் {n} பகுதிகளில்" if n >= 2 else "கூடுதல் பகுதிகளில்"
         base = f"{district} மாவட்டத்தில் {when} {cnt} மின்தடை".replace("  ", " ")
+    elif town and n >= 3:
+        base = f"{town} உட்பட {n} பகுதிகளில் {when} மின்தடை".replace("  ", " ")
     elif city and n >= 3:
         base = f"{district} மாநகரம் உட்பட {n} பகுதிகளில் {when} மின்தடை".replace("  ", " ")
     elif n >= 3:
@@ -316,7 +330,8 @@ def apply(d, recent=None, now=None, source=""):
             return ["late: " + late]
         extra = bool(earlier_posted(day, recent, source)) if recent else False
         done = []
-        head = headline(district, word, day, len(areas), city, tm, extra=extra, ongoing_end=ongoing)
+        town = "" if city else lead_town(d.get("tamil_headline"))
+        head = headline(district, word, day, len(areas), city, tm, extra=extra, ongoing_end=ongoing, town=town)
         old = str(d.get("tamil_headline") or "")
         new = head or DMY.sub(lambda m: f"{MONTHS[int(m.group(2)) - 1]} {int(m.group(1))}" if 1 <= int(m.group(2)) <= 12 else m.group(0), old)
         if new and new != old:
@@ -333,7 +348,9 @@ def apply(d, recent=None, now=None, source=""):
         sp, as_text = _spec(d)
         if sp is not None and district:
             w = "இன்று" if ongoing else word
-            hl1 = (_fit(f"{district} மாவட்டத்தில் {_dated(w, day, True)} மின்தடை".replace("  ", " "), 40)
+            hl1 = ((_fit(f"{town} உட்பட பல பகுதிகளில் {_dated(w, day, True)}".replace("  ", " "), 40)
+                    or _fit(f"{town}: {_dated(w, day, True)} மின்தடை".replace("  ", " "), 40) if town and not ongoing else "")
+                   or _fit(f"{district} மாவட்டத்தில் {_dated(w, day, True)} மின்தடை".replace("  ", " "), 40)
                    or _fit(f"{district} மாவட்டத்தில் {w or _dated('', day, True)} மின்தடை".replace("  ", " "), 40)
                    or _fit(f"{district}: {_dated(w, day, True)} மின்தடை", 40))
             if ongoing:
@@ -355,7 +372,7 @@ def apply(d, recent=None, now=None, source=""):
                 ch["hl2"] = hl2
             if sp.get("cat") != "மின் தடை":
                 ch["cat"] = "மின் தடை"
-            loc = f"{district} மாநகரம்" if city else f"{district} மாவட்டம்"
+            loc = f"{district} மாநகரம்" if city else (f"{town}, {district}" if town else f"{district} மாவட்டம்")
             if sp.get("loc") != loc:
                 ch["loc"] = loc
             if ch:

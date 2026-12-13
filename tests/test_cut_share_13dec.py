@@ -145,3 +145,15 @@ def test_for_check_leaves_out_share_lines_and_count():
     C.apply(d, now=NOW)
     c = C.for_check(d)
     assert "பல பகுதிகளில்" in c["tamil_headline"] and C.SHARE_VOICE not in c["reel_script"] and C.TIP not in c["caption"]
+
+
+def test_big_town_lead_is_kept():
+    import validate as V
+    towns = [k for k, v in (V._place_rank() or {}).items() if v == 2 and " " not in k and k.endswith("ம்")]
+    if not towns:
+        return
+    t = towns[0]
+    d = story(AREAS, head=f"{t[:-2]}த்தில் நாளை (டிசம்பர் 14) மின்தடை: காலை 9 – மதியம் 2")
+    C.apply(d, now=NOW)
+    assert d["tamil_headline"].startswith(f"{t} உட்பட 4 பகுதிகளில் நாளை (டிசம்பர் 14) மின்தடை"), d["tamil_headline"]
+    assert d["slides_spec"]["loc"].startswith(t) and d["slides_spec"]["hl1"].startswith(t)
