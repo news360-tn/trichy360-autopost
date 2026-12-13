@@ -138,7 +138,8 @@ class Template(unittest.TestCase):
         self.assertEqual(why, "")
         self.assertIn("டிசம்பர் 11ஆம் தேதி", fixed["reel_script"])
         self.assertIn("காலை 9 மணி முதல் மாலை 5 மணி வரை", fixed["reel_script"])
-        self.assertIn("அலகுமலை, குன்னத்தூர், வெள்ளகோவில்", fixed["caption"])
+        for a in ("அலகுமலை", "குன்னத்தூர்", "வெள்ளகோவில்"):      # owner 14 Dec: best-known areas first, every area kept
+            self.assertIn(a, fixed["caption"].split("📍")[1])
         self.assertTrue(fixed["reel_script"].endswith("பின்தொடருங்கள்."))
         import json
         self.assertEqual(len(json.loads(fixed["slides_spec"])["slides"]), 2)

@@ -43,6 +43,38 @@ def _areas(text):
     return [a for _, a in sorted(seen)][:MAX_AREAS]
 
 
+def _area_counts():
+    """how often our posted news named each place (a better-known area is named more often)"""
+    import json as _j
+    p = HERE.parent / "poster" / "insights" / "history.json"
+    try:
+        rows = _j.loads(p.read_text())
+        rows = list(rows.values()) if isinstance(rows, dict) else rows
+        text = " ".join(str((x or {}).get("caption") or "")[:300] for x in rows if isinstance(x, dict))
+    except Exception:
+        return {}
+    return _Counter(text)
+
+
+class _Counter(dict):
+    def __init__(self, text):
+        super().__init__()
+        self.text = text
+
+    def get(self, k, default=0):
+        return self.text.count(k[:-1] if k.endswith("\u0bcd") else k)
+
+
+def _cover(areas, short):
+    """owner 14 Dec: the cover names the best-known area - 'X உட்பட பல பகுதிகளில் டிச.14' (max 40 characters)"""
+    if len(areas) > 1:
+        for t in (f"{areas[0]} உட்பட பல பகுதிகளில் {short}", f"{areas[0]} உட்பட {short} மின்தடை"):
+            if len(t) <= 40:
+                return t
+    t = f"{areas[0]} பகுதியில் {short} மின்தடை"
+    return t if len(t) <= 40 else f"{short} மின்தடை"
+
+
 def _follow(row):
     s = [x.strip() for x in re.split(r"(?<=[.!?])\s+", str(row.get("reel_script") or "")) if "பின்தொடரு" in x]
     return s[-1] if s else ""
@@ -87,11 +119,19 @@ def build(row, art, n_images, today=None):
     areas = _areas(text[:6000])
     if not areas:
         return None, "the notice names none of the district's known areas"
+    try:      # owner 14 Dec: the best-known areas first (cover, script, caption)
+        import validate as _V
+        areas = _V.fame_order(areas, counts=_area_counts())
+        district = _V._district()
+    except Exception:
+        district = ""
     say_day = f"{MONTHS[day.month - 1]} {day.day}ஆம் தேதி"
     short = f"{SHORT[day.month - 1]}{day.day}".replace("  ", " ")
     lead = f"{areas[0]} உள்ளிட்ட பகுதிகளில்" if len(areas) > 1 else f"{areas[0]} பகுதியில்"
-    head = f"{lead} {short} மின்தடை"
-    script = [f"{lead} {say_day} மின்தடை.", f"{tm[0]} மின் விநியோகம் இருக்காது."]
+    wide = f"{district} மாவட்டத்தில்" if district else lead      # owner 14 Dec (Kovai Minnal 3,562 vs our 903 views): the district first
+    head = f"{wide} {short} மின்தடை: {tm[1]}" if district else f"{lead} {short} மின்தடை"
+    script = [f"{wide} {say_day} மின்தடை.", f"{tm[0]} மின் விநியோகம் இருக்காது."]
+
     if WORK.search(text[:4000]):
         script.append("பராமரிப்புப் பணிகள் காரணமாக இந்த மின்தடை.")
     script.append("பாதிக்கப்படும் பகுதிகள்: " + ", ".join(areas) + ".")
@@ -105,7 +145,7 @@ def build(row, art, n_images, today=None):
     if slides is None:
         return None, f"too few facts for {int(n_images) - 1} slides"
     loc_tail = str(row.get("location") or "").split(",")[-1].strip()
-    spec = {"v": 3, "cat": "மின்தடை", "loc": areas[0], "hl1": f"{short} மின்தடை", "hl2": tm[1] + " வரை", "slides": slides}
+    spec = {"v": 3, "cat": "மின்தடை", "loc": areas[0], "hl1": _cover(areas, short), "hl2": tm[1] + " வரை", "slides": slides}
     fixed = {"headline_ta": head, "headline_en": f"Power shutdown on {day:%d %b}: {len(areas)} area(s) listed in the notice",
              "caption": caption, "reel_script": " ".join(script),
              "location": f"{areas[0]}, {loc_tail}" if loc_tail and loc_tail != areas[0] else areas[0],

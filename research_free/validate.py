@@ -530,6 +530,144 @@ def near_problems(text, rank=None):
     return out
 
 
+# owner 14 Dec (Kovai Minnal vs Coimbatore 360, same power cut: 3,562 views opening "கோவை மாவட்டத்தில் நாளை மின்தடை" vs 903 views opening
+# "மன்னம்பாளையத்தில் நாளை ..."): the headline, voice sentence 1 and cover hl1 OPEN with a place most viewers know - the district / its
+# headquarters city or a big town. A small village or city area comes after it ("பொள்ளாச்சி அருகே நெகமத்தில்", "கோவை காந்திபுரத்தில்").
+# Places are ranked only from the page's own lists (_place_rank: 3 district, 2 town, 1 village, 0 city area).
+LEAD_SKIP = ("நாளை", "இன்று", "நேற்று", "நாளைய", "இன்றைய", "மின்தடை", "மின்", "தடை", "டிசம்பர்", "ஜனவரி", "நவம்பர்")
+_LEAD_END = re.compile(r"^(?:த்|ம்|\u0bcd)?(?:த்தில்|தில்|ில்|இல்|யில்|வில்|ல்|ிலிருந்து|யிலிருந்து|க்கு|ுக்கு|வுக்கு|ின்|யின்|த்தின்|ை|யை|த்தை|"
+                       r"ும்|யும்|ிலும்|யிலும்|த்திலும்|ிற்கு|ப்|ப்பகுதி|ப்பகுதியில்|\u0bcd)?$")
+LEAD_PREFIX = "place opening:"
+
+
+def _lead_rank(word, rank):
+    best = None
+    for k, v in rank.items():
+        if " " in k or not k:
+            continue
+        st = _near_stem(k)
+        if word == k or (word.startswith(st) and _LEAD_END.match(word[len(st):])):
+            if best is None or len(k) > len(best[0]):
+                best = (k, v)
+    return best
+
+
+def _lead_word(text):
+    """the first word of a headline / sentence that could be a place (time words, dates, emoji and punctuation skipped)"""
+    for w in str(text or "").replace("\n", " ").split()[:6]:
+        w = w.strip(" ,.:;!?()[]'\"-–—⚡📍🗓️⏰")
+        if not w or re.search(r"\d", w) or not re.search(r"[\u0B80-\u0BFF]", w) or w.startswith(LEAD_SKIP):
+            continue
+        return w
+    return ""
+
+
+def _first_sentence(script):
+    return re.split(r"(?<=[.!?])\s+", str(script or "").strip())[0]
+
+
+def _is_cut(d):
+    try:
+        import freshness
+        return bool(freshness.is_power_cut(d.get("tamil_headline"), d.get("english_headline"), d.get("category")))
+    except Exception:
+        return bool(re.search(r"மின்\s*தடை|மின்தடை", str(d.get("tamil_headline") or "")))
+
+
+def _hl1(d):
+    sp = d.get("slides_spec")
+    if isinstance(sp, str):
+        try:
+            sp = json.loads(sp)
+        except Exception:
+            sp = {}
+    return str((sp or {}).get("hl1") or "") if isinstance(sp, dict) else ""
+
+
+def lead_places(d, rank=None):
+    """[(field, word, rank)] for each opening that starts with a low-rank place (or, for a power cut, with any small area)"""
+    rank = _place_rank() if rank is None else rank
+    if not rank or not isinstance(d, dict):
+        return []
+    cut = _is_cut(d)
+    out = []
+    for field, text in (("tamil_headline", d.get("tamil_headline")), ("reel_script", _first_sentence(d.get("reel_script"))), ("hl1", _hl1(d))):
+        if field == "hl1" and cut and re.search(r"உட்பட|உள்ளிட்ட", text or ""):
+            continue      # a power-cut cover names its best-known area "X உட்பட பல பகுதிகளில்" (the district is in the headline)
+        w = _lead_word(text)
+        if not w:
+            continue
+        r = _lead_rank(w, rank)
+        if r is not None and r[1] <= 1:
+            out.append((field, w, r[1]))
+        elif r is None and cut and field != "hl1" and re.search(r"(?:ில்|இல்|யில்|த்தில்)$", w) and not w.startswith(("மாவட்ட", "பகுதி", "மாநகர", "நகர")):
+            out.append((field, w, -1))      # a power cut opening with an unlisted small area ("மன்னம்பாளையத்தில் நாளை")
+    return out
+
+
+def lead_place_problems(d, rank=None):
+    out = []
+    for field, w, r in lead_places(d, rank):
+        out.append(f"{LEAD_PREFIX} {field} starts with the small place '{w}' - start with the district / its city or the big town people know "
+                   "(e.g. 'BIGTOWN அருகே " + w + "', 'CITY " + w + "'; a power cut: 'DISTRICT மாவட்டத்தில் நாளை (date) மின்தடை'), then the small place")
+    return out
+
+
+def _district():
+    try:
+        import allnews
+        return (getattr(allnews, "SECTION_NAMES", ()) or ("",))[0]
+    except Exception:
+        return ""
+
+
+def _prefix(text, w, r, district, cut):
+    i = str(text).find(w)
+    if i < 0 or not district:
+        return text
+    head = (district + " ") if r == 0 else (district + " மாவட்டம் ")
+    if cut and text[:i].strip(" ⚡") == "" and r != 0:
+        head = district + " மாவட்டம் "
+    return text[:i] + head + text[i:]
+
+
+def fix_lead_places(d, rank=None):
+    """the writer could not put a known place first in any try: the district (or its city for a city area) is put before the small place.
+    Nothing is invented - the district name is always true. Returns the fields changed."""
+    rank = _place_rank() if rank is None else rank
+    district, cut, done = _district(), _is_cut(d), []
+    for field, w, r in lead_places(d, rank):
+        if field == "tamil_headline":
+            d["tamil_headline"] = _prefix(d["tamil_headline"], w, r, district, cut)
+        elif field == "reel_script":
+            s = str(d.get("reel_script") or "")
+            first = _first_sentence(s)
+            d["reel_script"] = _prefix(first, w, r, district, cut) + s[len(first):] if s.startswith(first) else s
+        elif field == "hl1":
+            sp = d.get("slides_spec")
+            as_text = isinstance(sp, str)
+            sp = json.loads(sp) if as_text else sp
+            new = _prefix(sp.get("hl1", ""), w, r, district, cut)
+            if len(new) <= 40:
+                sp["hl1"] = new
+                d["slides_spec"] = json.dumps(sp, ensure_ascii=False) if as_text else sp
+            else:
+                continue
+        done.append(field)
+    return done
+
+
+def fame_order(areas, rank=None, counts=None):
+    """power-cut areas, best-known first: by the page's rank (town > village > area), then by how often our news named them"""
+    rank = _place_rank() if rank is None else rank
+    counts = counts or {}
+
+    def key(a):
+        r = _lead_rank(a, rank) if rank else None
+        return (-(r[1] if r else 0), -counts.get(a, 0))
+    return sorted(areas, key=key)
+
+
 def validate(d, article, today_digits=("2026",)):
     p = []
     if not isinstance(d, dict):
@@ -566,6 +704,7 @@ def validate(d, article, today_digits=("2026",)):
     if near:      # owner 13 Dec: viewers correct a small village written before the big town
         p.append(f"place order is wrong ({'; '.join(near[:3])}): in 'X அருகே Y' / 'X அடுத்த Y' X must be the BIGGER, well-known town "
                  "and Y the smaller village - swap them, e.g. 'பெரிய ஊர் அருகே சிறிய கிராமத்தில்'")
+    p += lead_place_problems(d)      # owner 14 Dec: popular place first (headline, voice sentence 1, cover hl1)
     sp = d["slides_spec"]
     if sp.get("v") != 3:
         p.append("slides_spec.v must be 3")

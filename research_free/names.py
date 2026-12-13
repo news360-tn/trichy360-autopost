@@ -150,11 +150,52 @@ def parties(text, short=False):
         text = re.sub(re.escape(w) + r"\s?,(?=[" + _TA + r"])", w, text)
     return text
 
+# owner 14 Dec (Coimbatore RN-1168: 'எஸ்.ஐ.எச்.எஸ் காலனி' was read 'காவல் உதவி ஆய்வாளர்எச்.எஸ் காலனி'): a role abbreviation is said as the
+# role only when it stands alone. Inside a longer name - another initial right after it with no space (எஸ்.ஐ.எச்.எஸ்), an initial right
+# before it (ஏ.எஸ்.பி), or a place word after it (காலனி / நகர் / சாலை / தெரு / பள்ளி ...) - it is left to be read letter by letter.
+_L1 = r"[அ-ஹ](?:[\u0bbe-\u0bcc]|[அ-ஹ]\u0bcd|\u0bcd)?"
+_NAME_AFTER = re.compile(r"^(?:\.?" + _L1 + r"\s?\.)|^[\s.,]*(?:" + _L1 + r"\s?\.\s?){0,4}(?:காலனி|நகர|சாலை|ரோடு|தெரு|வீதி|பள்ளி|கல்லூரி|"
+                         r"மருத்துவமனை|குடியிருப்பு|லே\s?அவுட்|லேஅவுட்|மில்|பேக்டரி|நிறுவன)")
+_NAME_BEFORE = re.compile(r"(?:^|[^\u0B80-\u0BFF])" + _L1 + r"\.$")
+_UNITS = {"மில்லிமீட்டர்", " மில்லிமீட்டர்", "சென்டிமீட்டர்", "கிலோகிராம்", "சதுர அடி", "எண் ", "கிலோமீட்டர்", "அக்டோபர்", "நீட்", "டாஸ்மாக்",
+          "கோவிட்"}
+
+
+def _sub_role(pat, full, text):
+    if full in _UNITS:
+        return re.sub(pat, full, text)
+
+    def one(m):
+        after = text[m.end():m.end() + 40]
+        if _NAME_AFTER.search(after) or _NAME_BEFORE.search(text[max(0, m.start() - 6):m.start()]):
+            return m.group(0)
+        glued = re.match(r"\.?([\u0B80-\u0BFF]+)", after)      # Salem RN-692 'எஸ்.பி.வேலுமணி' (a person's initials) was read 'காவல் கண்காணிப்பாளர்வேலுமணி'
+        if glued and m.group(0).rstrip(" ,")[-1:] in ".\u0bcd\u0bbf\u0bc8\u0bcb" and not _SUFFIX.match(glued.group(1)):
+            return m.group(0)
+        return full
+    return re.sub(pat, one, text)
+
+
+# a case ending written right after an abbreviation ('எஸ்.ஐ.க்கு', 'எம்.எல்.ஏ.வும்') - anything else glued to it is a name
+_SUFFIX = re.compile(r"^(?:க்கு|கு|வுக்கு|யுக்கு|வும்|யும்|உம்|க்கள்|கள்|க்களும்|க்களுக்கு|களும்|களுக்கு|யிடம்|இடம்|விடம்|வின்|யின்|இன்|வை|யை|ஐ|வால்|யால்|"
+                     r"ஆல்|வாக|யாக|ஆக|வாகவும்|ஆகவும்|வோ|யோ|தான்|வுடன்|யுடன்|உடன்|வாகப்|ஆகப்)$")
+_PLURAL_FIX = ("காவல் உதவி ஆய்வாளர்", "சிறப்பு உதவி ஆய்வாளர்", "காவல் கண்காணிப்பாளர்", "காவல் துணை கண்காணிப்பாளர்", "சட்டமன்ற உறுப்பினர்",
+               "நாடாளுமன்ற உறுப்பினர்", "கிராம நிர்வாக அலுவலர்", "வருவாய் ஆய்வாளர்", "வருவாய் கோட்டாட்சியர்", "வட்டார வளர்ச்சி அலுவலர்",
+               "மாவட்ட வருவாய் அலுவலர்", "கூடுதல் காவல் கண்காணிப்பாளர்")
+
+
+def _role_endings(text):
+    """'ஏ.டி.எஸ்.பி.க்கள்' became 'கூடுதல் காவல் கண்காணிப்பாளர்க்கள்' (Namakkal RN-1146): the Tamil ending of the role word"""
+    for r in _PLURAL_FIX:
+        text = text.replace(r + "க்கள்", r + "கள்").replace(r + "க்கு", r[:-1] + "ுக்கு").replace(r + "கு", r[:-1] + "ுக்கு")
+    return text
+
 
 def spoken(text):
     text = full_places(text)
     for pat, full in ROLES:
-        text = re.sub(pat, full, text)
+        text = _sub_role(pat, full, text)
+    text = _role_endings(text)
     text = parties(text)      # owner 13 Dec: திமுக / அதிமுக / தவெக / பாஜக said as ONE word (was 'தி மு க'); மா.கம்யூ. -> full name
     for short, letters in LETTER_ABBR:      # English-letter short names: இபிஎஸ் -> இ பி எஸ் (as people say them)
         text = re.sub(r"(?<![\u0B80-\u0BFF])" + short, letters + " ", text)

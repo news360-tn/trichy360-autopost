@@ -140,7 +140,22 @@ def write(art, today):
     if best is None:      # owner 12 Dec: the Claude error is in the reason (the news is offered again in the next round)
         raise RuntimeError("no usable answer from the models" + (f"; claude: {claude_err[:150]}" if claude_err else ""))
     best = hl1_finished(best)
+    try:      # owner 14 Dec: no try put a known place first - the district / city goes before the small place (never a made-up town)
+        import validate as _V
+        _d, _m, _e, _a = best
+        if any(str(x).startswith(_V.LEAD_PREFIX) for x in (_e or [])) and isinstance(_d, dict):
+            print("place opening fixed:", _V.fix_lead_places(_d))
+            best = (_d, _m, [x for x in _e if not str(x).startswith(_V.LEAD_PREFIX)], _a)
+    except Exception as e:
+        print("place opening not fixed:", str(e)[:120])
     d, model, errs, att = proofread(best, art)
+    try:      # owner 14 Dec: the proofread may write the small place first again - the same fix
+        import validate as _V
+        if isinstance(d, dict) and (any(str(x).startswith(_V.LEAD_PREFIX) for x in (errs or [])) or _V.lead_places(d)):
+            print("place opening fixed after proofread:", _V.fix_lead_places(d))
+            errs = [x for x in (errs or []) if not str(x).startswith(_V.LEAD_PREFIX)]
+    except Exception as e:
+        print("place opening not fixed:", str(e)[:120])
     try:      # owner 11 Dec (Kovai Minnal, 22 Nov): never நாளை alone - "நாளை (டிசம்பர் 12)" in headline, caption, screen and voice
         import daydate
         d = daydate.add_dates(d, art=art)
