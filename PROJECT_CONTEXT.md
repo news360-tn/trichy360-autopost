@@ -87,6 +87,13 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-13 | `5d3c9df` | Voice numbers (owner 13 Dec, Tirupur RN-717 'same words heard again and again'): phone / landline / toll-free / 6+ digit codes read digit by digit; clock minutes 'இரண்டு மணி இரண்டு நிமிடம்' (was 'இரண்டு இரண்டு'); two-digit decimals as a number (7.44 -> ஏழு புள்ளி நாற்பத்து நான்கு); a failed voice try never leaves an old line; contact numbers stay in the caption (rules.md + validator) |
+| 2026-12-13 | `e6e487f` | stories shared / Instagram pause |
+| 2026-12-13 | `6f0b223` | powercut: notices written |
+| 2026-12-13 | `950d7af` | stories shared / Instagram pause |
+| 2026-12-13 | `89adf75` | stories shared / Instagram pause |
+| 2026-12-13 | `3cca193` | stories shared / Instagram pause |
+| 2026-12-13 | `08681c8` | stories shared / Instagram pause |
 | 2026-12-13 | `b83b601` | Captions like Kovai Minnal (owner 13 Dec): news body, English search line, the page's 5 tags from reach.hashtag_profiles (page tag last), then the 📰 Source line; no 🔎 keyword line (hashtag_rule null, keywords false) |
 | 2026-12-13 | `7f4d95b` | goldrate posted |
 | 2026-12-13 | `b959d6b` | stories shared / Instagram pause |
@@ -110,11 +117,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-13 | `f0bb3fc` | stories shared / Instagram pause |
 | 2026-12-13 | `b7d0fdc` | pick: written and posted |
 | 2026-12-13 | `2a0af23` | pick: picked news saved |
-| 2026-12-13 | `5f9004c` | stories shared / Instagram pause |
-| 2026-12-13 | `cad369c` | pick: picked news saved |
-| 2026-12-13 | `961990c` | pick: list sent |
-| 2026-12-13 | `77f2c90` | stories shared / Instagram pause |
-| 2026-12-13 | `87974fa` | powercut: notices written |
-| 2026-12-13 | `a402de2` | stories shared / Instagram pause |
-| 2026-12-13 | `c1a6101` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
