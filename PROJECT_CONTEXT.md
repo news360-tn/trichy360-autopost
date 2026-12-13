@@ -87,6 +87,9 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-13 | `a73a57f` | Popular place first (headline, voice sentence 1, cover hl1) + power cuts open with the district; role abbreviations inside names not expanded |
+| 2026-12-13 | `6a63b79` | facebook RN-468 |
+| 2026-12-13 | `7b308fd` | posted RN-468 |
 | 2026-12-13 | `58d3140` | Trichy supply fix 13 Dec: add OneIndia Trichy listing, Dinakaran trichy-ddmmyy-n links (gave 0), panchangam not news, 0-link listing logged; remove temporary list check |
 | 2026-12-13 | `9742531` | temporary: list check 6 (new Dinakaran/OneIndia patterns) |
 | 2026-12-13 | `5ab63d7` | temporary: list check 5 |
@@ -114,7 +117,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-13 | `6cca585` | stories shared / Instagram pause |
 | 2026-12-13 | `854630c` | stories shared / Instagram pause |
 | 2026-12-13 | `fd99040` | stories shared / Instagram pause |
-| 2026-12-13 | `9decaa7` | stories shared / Instagram pause |
-| 2026-12-13 | `d372c9c` | powercut: notices written |
-| 2026-12-13 | `dfacde9` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
