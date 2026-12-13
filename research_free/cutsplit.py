@@ -221,7 +221,7 @@ def story_text(block, subs, district, follow, today=None, lead_town=""):
     script = [f"{op} {w} மின்தடை.", f"{say} {t_long} மின் விநியோகம் இருக்காது.", f"மொத்தம் {n} பகுதிகளில் மின்தடை."]
     words = lambda xs: sum(len(x.split()) for x in xs)
     for s in subs:
-        script.append(f"{s['name']} துணை மின் நிலையம்: {', '.join(s['areas'])}.")
+        script.append(f"{s['name']} துணை மின் நிலையம்: {', '.join(s['areas'])}." if s["name"] else f"பகுதிகள்: {', '.join(s['areas'])}.")
     while words(script) > 150 and any(len(s["areas"]) > 3 for s in subs):      # too long to read: every substation stays, fewer areas
         k = max(range(len(subs)), key=lambda i: len(subs[i]["areas"]))
         cut = subs[k]["areas"][:max(3, len(subs[k]["areas"]) - 2)]
@@ -233,7 +233,7 @@ def story_text(block, subs, district, follow, today=None, lead_town=""):
         script.append(follow)
     full = [o for o in block["subs"] if o["name"] in {s["name"] for s in subs}]
     caption = "\n".join([f"⚡ {head}", cutshare.count_line(n), "", f"🗓️ நாள்: {day.day} {MONTHS[day.month - 1]} {day.year}", f"⏰ நேரம்: {t_long}", ""]
-                        + [f"🏘️ {o['name']} துணை மின் நிலையம்: {', '.join(o['areas'])}." for o in full]
+                        + [(f"🏘️ {o['name']} துணை மின் நிலையம்: " if o["name"] else "📍 பகுதிகள்: ") + f"{', '.join(o['areas'])}." for o in full]
                         + ["", "உள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏"])
     return head, " ".join(script), caption, n
 
@@ -294,6 +294,13 @@ def lead_of(subs, override=""):
         best = V.fame_order(areas, counts=T._area_counts())
     except Exception:
         best = areas
+    try:      # an area of the page's own place lists first (துடியலூர், ஒண்டிப்புதூர் before a village)
+        import allnews
+        known = [a for a in best if allnews.places_in(a) and not allnews.other_district(f"{a} பகுதியில் மின்தடை")]
+        if known:
+            return known[0]
+    except Exception:
+        pass
     return best[0] if best else ""
 
 
@@ -312,13 +319,20 @@ def build_drafts(art, allnews, district, today=None):
     substations is this district's."""
     import cutshare
     blocks = parse_notice(f"{art.get('title') or ''}\n{art.get('text') or ''}", today)      # the first day is often only in the title
-    if not blocks:
-        return None
+    by_district = False
+    if not blocks:      # owner 13 Dec 22:21: an article laid out by DISTRICT - only this page's own section
+        secs = parse_districts(art.get("text") or "", art.get("title") or "", today)
+        if not secs:
+            return None
+        blocks = [dict(b, own=True) for b in secs if own_district(b["district"], allnews)]
+        if not blocks:
+            return []
+        by_district = True
     own_any, other_any = False, False
     out = []
     follow = _follow_line()
     for b in blocks:
-        mine = [s for s in b["subs"] if own_sub(s, allnews)]
+        mine = list(b["subs"]) if b.get("own") else [s for s in b["subs"] if own_sub(s, allnews)]
         other_any = other_any or len(mine) < len(b["subs"])
         if not mine:
             continue
@@ -331,7 +345,7 @@ def build_drafts(art, allnews, district, today=None):
         short = f"{dated(day, today)}".replace("டிசம்பர் ", "டிச.")
         slides = [{"title": "எப்போது?", "lines": [f"<b>{day.day} {MONTHS[day.month - 1]}</b>", t_long]}]
         for s in mine[:3]:
-            slides.append({"title": f"{s['name']} துணை மின் நிலையம்", "lines": [", ".join(s["areas"][i:i + 3]) for i in range(0, len(s["areas"]), 3)][:4]})
+            slides.append({"title": f"{s['name']} துணை மின் நிலையம்" if s["name"] else "பகுதிகள்", "lines": [", ".join(s["areas"][i:i + 3]) for i in range(0, len(s["areas"]), 3)][:4]})
         d = {"tamil_headline": head, "english_headline": f"{district} power cut on {day:%d %b}: {n} areas ({t_short})",
              "category": "மின் தடை", "location": f"{lead + ', ' if lead else ''}{district} மாவட்டம்", "importance": "High", "scope": "district",
              "_from_notice": True,
@@ -350,6 +364,43 @@ def build_drafts(art, allnews, district, today=None):
         out.append((day, d))
     if not own_any:
         return []
-    if len(blocks) == 1 and not other_any:
+    if len(blocks) == 1 and not other_any and not by_district:
         return None      # one day, all ours: the usual writer
     return out
+
+
+# owner 13 Dec 22:21 (Samayam 136694710: ONE article, the 14 Dec cuts of சேலம், கோவை, திருப்பூர், புதுக்கோட்டை, each in its own section
+# "<district> மின் தடை பகுதிகள்:- (time) a, b, c. (<substations> துணை மின்நிலையப் பகுதிகள்)."): each page takes ONLY its own district's
+# section; a page whose district has no section writes nothing from it.
+DIST_SEC = re.compile(r"([஀-௿]+)\s*மின்\s*தடை\s*பகுதிகள்\s*[:：]\s*-?\s*")
+SUB_NOTE = re.compile(r"\(\s*([^()]*?)\s*துணை\s*மின்\s*நிலைய[^()]*\)")
+EN_PAREN = re.compile(r"\s*\([A-Za-z0-9 .,'&/-]+\)")
+
+
+def parse_districts(text, title="", today=None):
+    """[{district, day, time, subs: [{name, areas, office}]}] of an article laid out by district; [] when it is not"""
+    today = today or datetime.datetime.now(IST).date()
+    t = EN_PAREN.sub("", _fix(f"{title}\n{text}"))
+    ms = list(DIST_SEC.finditer(t))
+    if len(ms) < 2:
+        return []
+    days = cut_dates(t[:ms[0].start()] or t, "", today)
+    if not days:
+        return []
+    out = []
+    for i, m in enumerate(ms):
+        sec = t[m.end():ms[i + 1].start() if i + 1 < len(ms) else len(t)]
+        tm = _time_of(sec[:200])
+        note = SUB_NOTE.search(sec)
+        body = sec[:note.start()] if note else sec.split(".")[0]
+        body = re.sub(r"^\s*\([^)]*\)\s*", "", body)      # the time in brackets
+        areas = [a.strip(" .;:") for a in re.split(r"\s*,\s*", body) if a.strip(" .;:")]
+        areas = [a for a in areas if len(a) <= 40 and re.search(r"[஀-௿]", a)]
+        if areas and tm:
+            out.append({"district": m.group(1), "day": days[0], "time": tm,
+                        "subs": [{"name": (note.group(1).strip() if note else ""), "areas": list(dict.fromkeys(areas)), "office": ""}]})
+    return out
+
+
+def own_district(name, allnews):
+    return any(name.startswith(n) or n.startswith(name) for n in (getattr(allnews, "SECTION_NAMES", ()) or ()) if n)
