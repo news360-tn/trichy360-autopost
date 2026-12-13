@@ -3,14 +3,13 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.maalaimalar.com/spirituality/today-panchangam-and-important-events-december-13-valarpirai-chaturthi",
+  "manual link added: https://www.dailythanthi.com/news/tamilnadu/young-man-from-uttar-pradesh-arrives-in-srirangam-on-skates",
   "candidate filter: collected=1",
   "to write: 1 Trichy district candidates (max 1 stories)",
   "round: top 1 of 1 candidates",
   "candidates waiting: 1 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.maalaimalar.com/spirituality/today-panchangam-an",
-  "carousel news (low-interest): wide picture for 'Sunday 13 Dec 2026: Valarpirai Chaturthi'",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 1})",
+  "try (N) manual=True: https://www.dailythanthi.com/news/tamilnadu/young-man-from-u",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
   "posting job started at once",
   "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 79 min",
   "filed: 1 Trichy district stories (target 1), reels only",
@@ -36,6 +35,9 @@
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Please reduce the length of the messages or completion.\",\"type\":\"invalid_reque",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
@@ -45,59 +47,60 @@
  ],
  "stories": [
   {
-   "tamil_headline": "இன்று ஞாயிறு, டிசம்பர் 13: வளர்பிறை சதுர்த்தி; திருத்தணி, ஸ்ரீரங்கம் கோவில்களில் சிறப்பு வழிபாடு",
-   "english_headline": "Sunday 13 Dec 2026: Valarpirai Chaturthi; special worship at Thiruthani and Srirangam temples",
+   "tamil_headline": "ஸ்கேட்டிங் மூலம் ஸ்ரீரங்கம் வந்த உத்தரபிரதேச வாலிபர்",
+   "english_headline": "Uttar Pradesh youth reaches Srirangam temple on skates on spiritual journey",
    "category": "Temples & Events",
-   "location": "Trichy district (Srirangam temple) and Thiruthani, Tiruvallur district",
-   "importance": "Medium",
-   "scope": "district",
+   "location": "Srirangam, Trichy district",
+   "importance": "Low",
+   "scope": "local",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "இன்றைய பஞ்சாங்கம்",
-    "loc": "திருச்சி மாவட்டம்",
-    "hl1": "இன்று வளர்பிறை சதுர்த்தி சிறப்பு வழிபாடு",
-    "hl2": "ஸ்ரீரங்கம், திருத்தணி",
+    "cat": "ஆன்மிகப் பயணம்",
+    "loc": "ஸ்ரீரங்கம்",
+    "hl1": "ஸ்ரீரங்கம் வந்த ஸ்கேட்டிங் பயணி",
+    "hl2": "29 ஆயிரம் கி.மீ. கடந்தார்",
     "slides": [
      {
-      "title": "இன்றைய தேதி",
+      "title": "யார் இவர்?",
       "lines": [
-       "இன்று <b>13 டிசம்பர் 2026</b> (ஞாயிற்றுக்கிழமை)",
-       "பராபவ ஆண்டு கார்த்திகை <b>27</b>",
-       "வளர்பிறை சதுர்த்தி; திருவோண நட்சத்திரம்"
+       "உத்தரபிரதேசத்தைச் சேர்ந்த கண்ணையா (<b>20 வயது</b>)",
+       "ஸ்கேட்டிங் மூலம் ஆன்மிகப் பயணம் மேற்கொள்கிறார்",
+       "2025 அக்டோபர் <b>29</b> ஆம் தேதி பயணத்தைத் தொடங்கினார்"
       ]
      },
      {
-      "title": "சிறப்பு வழிபாடு",
+      "title": "எங்கெங்கே",
       "lines": [
-       "ஸ்ரீரங்கம் ஸ்ரீநம்பெருமாள் கோவிலில் திருமொழித் திருநாள்",
-       "திருத்தணி முருகப் பெருமானுக்கு பால் அபிஷேகம்",
-       "திருவல்லிக்கேணி, இருக்கன்குடி கோவில்களிலும் வழிபாடு"
+       "<b>11</b> ஜோதிர்லிங்கங்கள், <b>23</b> சக்தி பீடங்கள் தரிசனம்",
+       "அமர்நாத், காளி மாதா, காட்டு சியாம் கோவில்கள்",
+       "தமிழகத்தில் 10 நாட்கள் ஆன்மிகச் சுற்றுப்பயணம்"
       ]
      },
      {
-      "title": "நல்ல நேரம்",
+      "title": "இதுவரை பயணம்",
       "lines": [
-       "ராகு காலம்: மாலை <b>4.30</b> முதல் <b>6</b> மணி வரை",
-       "எமகண்டம்: நண்பகல் <b>12</b> முதல் <b>1.30</b> மணி வரை",
-       "நல்ல நேரம்: காலை <b>7</b> முதல் <b>8</b> மணி; மாலை <b>3</b> முதல் <b>4</b> மணி வரை"
+       "நேற்று ஸ்கேட்டிங் மூலம் ஸ்ரீரங்கம் கோவிலுக்கு வந்தார்",
+       "பின்னர் திருவானைக்காவல் ஜம்புகேஸ்வரர் கோவிலில் தரிசனம்",
+       "இதுவரை <b>29 ஆயிரம்</b> கி.மீ.க்கும் அதிகமாகப் பயணம்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "இன்று ஞாயிற்றுக்கிழமை, டிசம்பர் 13ஆம் தேதி வளர்பிறை சதுர்த்தி. ஸ்ரீரங்கம் ஸ்ரீநம்பெருமாள் கோவிலில் திருமொழித் திருநாள் தொடங்குகிறது. திருத்தணி ஸ்ரீ முருகப் பெருமானுக்கு பால் அபிஷேகம் நடைபெறுகிறது. திருவல்லிக்கேணி ஸ்ரீ பார்த்தசாரதிப் பெருமாள் கோவிலில் குளக்கரை ஆஞ்சனேயருக்கு திருமஞ்சன சேவை நடைபெறுகிறது. இன்று சுபமுகூர்த்த தினமும் திருவோண விரதமும் ஆகும். ராகு காலம் மாலை 4.30 மணி முதல் 6 மணி வரை. நல்ல நேரம் காலை 7 மணி முதல் 8 மணி வரை. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🙏 ஸ்ரீரங்கத்தில் இன்று திருமொழித் திருநாள் தொடக்கம்; வளர்பிறை சதுர்த்தி சிறப்பு வழிபாடு\n\n📰 முழு விவரம்:\nபராபவ ஆண்டு கார்த்திகை 27ஆம் தேதி, ஞாயிற்றுக்கிழமை (டிசம்பர் 13, 2026) வளர்பிறை சதுர்த்தி. திதி பிற்பகல் 2.55 மணி வரை, அதன் பின் பஞ்சமி. நட்சத்திரம் திருவோணம் (முழுவதும்), யோகம் அமிர்தயோகம்.\n🛕 ஸ்ரீரங்கம் ஸ்ரீநம்பெருமாள் கோவில், ஸ்ரீ வில்லிபுத்தூர் ஆண்டாள் ரெங்கமன்னார் கோவில்களில் திருமொழித் திருநாள் தொடக்கம்.\n🐍 திருத்தணி ஸ்ரீ முருகப் பெருமானுக்கு பால் அபிஷேகம்; திருப்போரூர் ஸ்ரீ முருகப் பெருமானுக்கும் பால் அபிஷேகம்.\n🛕 திருவல்லிக்கேணி ஸ்ரீ பார்த்தசாரதிப் பெருமாள் கோவில் குளக்கரை ஆஞ்சனேயருக்கு திருமஞ்சன சேவை; சூரியனார் கோவிலில் திருமஞ்சன சேவை.\n🌅 இருக்கன்குடி, காஞ்சி, தஞ்சை புன்னைநல்லூர், சோழவந்தான் மாரியம்மன் கோவில்களில் காலை அபிஷேகம்.\n🕘 ராகு காலம்: மாலை 4.30 – 6 மணி; எமகண்டம்: நண்பகல் 12 – 1.30 மணி; சூலம்: மேற்கு\n✨ நல்ல நேரம்: காலை 7 – 8 மணி, மாலை 3 – 4 மணி\n🔮 இன்றைய ராசிபலன்: மேஷம் – நன்மை; ரிஷபம் – பொறுமை; மிதுனம் – அன்பு; கடகம் – இன்பம்; சிம்மம் – பயணம்; கன்னி – ஆக்கம்; துலாம் – உதவி; விருச்சிகம் – ஆக்கம்; தனுசு – யோகம்; மகரம் – பாராட்டு; கும்பம் – ஜெயம்; மீனம் – பணிவு\n\nSunday 13 Dec 2026 Valarpirai Chaturthi, Srirangam temple worship | Trichy news\n📍 திருச்சி மாவட்டம் | 13 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Srirangam #TrichyNews #திருச்சி",
-   "prompts": "A row of devotees in silk sarees and dhotis stands in front of the tall gopuram of the Srirangam Ranganathaswamy temple, its carved stone tiers rising in layers of ochre, red and cream against a clear blue morning sky. Seen from behind and far away, the devotees hold brass plates with flowers, coconuts and lit oil lamps as they wait to enter the temple. The temple's ornate pillars and stone steps are in warm golden morning sunlight, with long soft shadows across the paved courtyard. The colours are vivid and rich: the deep red saree of one woman, bright yellow marigold garlands, the green of nearby palm trees. The mood is calm and devotional. The photo is taken with a professional DSLR and 35 mm lens at eye level, the great gopuram large and centred, with a clean stone pillar in the foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.maalaimalar.com/spirituality/today-panchangam-and-important-events-december-13-valarpirai-chaturthi",
-   "published": "2026-12-13T02:04:11Z",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script has 61 words; need 66-103 (the key facts once each, in about 40-60 seconds; every other detail goes in the caption's 📰 முழு விவரம் block); slides_spec.loc 'திருச்சி மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)",
-   "note": "carousel news - free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 2 validator problem(s)",
+   "reel_script": "ஸ்ரீரங்கம் கோவிலுக்கு ஸ்கேட்டிங் மூலம் வந்த உத்தரபிரதேச இளைஞர் கண்ணையா. இதுவரை 29 ஆயிரம் கிலோமீட்டருக்கும் அதிகமாக ஸ்கேட்டிங் மூலம் பயணம் செய்துள்ளார். உத்தரபிரதேசத்தைச் சேர்ந்த கண்ணையா இளைஞர். 2025ஆம் ஆண்டு அக்டோபர் 29ஆம் தேதி தனது ஆன்மிகப் பயணத்தைத் தொடங்கினார். 11 ஜோதிர்லிங்கங்கள், 23 சக்தி பீடங்கள் உள்ளிட்ட பல தலங்களுக்குச் சென்று தரிசனம் செய்துள்ளார். தமிழகத்தில் கடந்த 10 நாட்களாக ஆன்மிகச் சுற்றுப்பயணம் மேற்கொண்டுள்ளார். நேற்று ஸ்ரீரங்கம் கோவிலுக்கு வந்து தரிசனம் செய்தார். பின்னர் திருவானைக்காவல் ஜம்புகேஸ்வரர் கோவிலில் தரிசனம் செய்தார். தனது பயண இலக்காக 60 ஆயிரம் முதல் 65 ஆயிரம் கிலோமீட்டர் வரை கடக்கத் திட்டமிட்டுள்ளார். 2027ஆம் ஆண்டு இறுதிக்குள் பயணத்தை நிறைவு செய்து வீடு திரும்புவதே தனது இலக்கு என்று தெரிவித்தார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🛼 ஸ்கேட்டிங் மூலம் ஸ்ரீரங்கம் வந்த உத்தரபிரதேச இளைஞர்: இதுவரை 29 ஆயிரம் கி.மீ. பயணம்\n\n📰 முழு விவரம்:\nஉத்தரபிரதேசத்தைச் சேர்ந்த கண்ணையா ஸ்கேட்டிங் மூலம் ஆன்மிகப் பயணம் மேற்கொண்டு வருகிறார். 2025 அக்டோபர் 29ஆம் தேதி பயணத்தைத் தொடங்கினார்.\n🛕 11 ஜோதிர்லிங்கங்கள், 23 சக்தி பீடங்கள், அமர்நாத், காளி மாதா, காட்டு சியாம் உள்ளிட்ட பல தலங்களுக்குச் சென்று தரிசனம் செய்துள்ளார்.\n🇮🇳 தற்போது இந்தியாவில் உள்ள பஞ்சபூதத் தலங்களுக்கான பயணத்தை மேற்கொண்டு வருகிறார்.\n🏛️ தமிழகத்தில் கடந்த 10 நாட்களாக ஆன்மிகச் சுற்றுப்பயணம் செய்தார். கன்னியாகுமரி பகவதி அம்மன் கோவில், ராமேசுவரம் ராமநாதசுவாமி கோவில், மதுரை மீனாட்சி அம்மன் கோவில் உள்ளிட்ட கோவில்களில் தரிசனம் செய்தார்.\n🛼 நேற்று ஸ்கேட்டிங் மூலம் ஸ்ரீரங்கம் கோவிலுக்கு வந்து தரிசனம் செய்தார். பின்னர் திருவானைக்காவல் ஜம்புகேஸ்வரர் கோவிலில் தரிசனம் செய்தார்.\n📏 இதுவரை 29 ஆயிரம் கிலோமீட்டருக்கும் அதிகமாக ஸ்கேட்டிங் மூலம் பயணம் செய்துள்ளார்.\n🎯 பயண இலக்காக 60 ஆயிரம் முதல் 65 ஆயிரம் கிலோமீட்டர் வரை கடக்கத் திட்டமிட்டுள்ளார்.\n🏠 2027ஆம் ஆண்டு இறுதிக்குள் இந்திய ஆன்மிகப் பயணத்தை நிறைவு செய்து வீடு திரும்புவது தனது இலக்கு என்று தெரிவித்தார்.\n\nUttar Pradesh youth skates to Srirangam temple on spiritual journey | Trichy news\n📍 ஸ்ரீரங்கம், திருச்சி மாவட்டம் | 13 டிசம்பர் 2026\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Srirangam #TrichyNews #திருச்சி",
+   "prompts": "A young man in skates and a sports jersey, carrying a small travel bag on his back, stands on the road in front of the tall stone gopuram of the Srirangam Ranganathaswamy temple in Trichy, as he finishes his skating pilgrimage. The gopuram is ornate and colourful, rising in tiers of carved sculptures painted in ochre, white and red, under a clear deep-blue sky with a few soft clouds and warm golden morning sunlight. The temple street is clean, with a few devotees in colourful sarees and dhotis walking far in the background, seen from behind and slightly blurred. Green trees line the road and the sunlight casts long shadows across the stone pavement. The young man is shown from behind and at a distance, so he is not identifiable, with his skates clearly visible on his feet. Shot with a professional DSLR, 35 mm lens, at eye level, the gopuram and the skater placed centrally in the frame with a clean simple foreground of the road. The mood is devotional and uplifting, with vivid natural colours and crisp detail. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up of a pair of inline skates with bright wheels resting on the stone steps at the base of the Srirangam temple, beside a few marigold garlands and a small brass oil lamp placed as an offering. The skates are scuffed and dusty, showing the long distance travelled, while the stone steps are warm in tone with carved edges. Soft golden-hour daylight falls across the steps, creating strong light and shadow, and the background is a blurred view of the temple's pillars and a few devotees' bare feet seen far away. The colours are rich: the orange of the marigolds, the brass of the lamp and the earthy red-brown of the stone. Shot with a professional DSLR, 35 mm lens, slightly high angle, the skates large and centred in the frame, with a clean foreground. The mood is respectful and reflective, sharp and clear. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dailythanthi.com/news/tamilnadu/young-man-from-uttar-pradesh-arrives-in-srirangam-on-skates",
+   "published": "2026-12-13T06:47:47Z",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 0 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261213/9d71e365252b859d.jpg#ai"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261213/e7194b12747a0022.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261213/fc3e4aba72f2596c.jpg#ai"
    ]
   }
  ]
