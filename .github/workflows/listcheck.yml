@@ -17,12 +17,7 @@ jobs:
           for cfg in json.load(open("_allcfg.json", encoding="utf-8")):
               try:
                   ls = allnews.from_listing(dict(cfg, limit=200))
-                  print("==", cfg["repo"], cfg["url"], "links", len(ls), "|", (ls[0]["url"][-70:] if ls else ""))
+                  print("==", cfg["repo"], cfg["url"], "links", len(ls), "|", [x["url"][-60:] for x in ls[:4]])
               except Exception as e:
                   print("==", cfg["repo"], cfg["url"], "FAILED", str(e)[:70])
-          h = allnews._get("https://www.dinakaran.com/district/tiruchirappalli/").text
-          print("DK hrefs:", [x for x in re.findall(r'href="([^"]+)"', h) if re.search(r"\d{5,}", x)][:25])
-          print("DK trichy:", re.findall(r'.{60}trichy.{60}', h)[:6])
-          h = allnews._get("https://www.dinamani.com/all-editions/edition-trichy/trichy").text
-          print("DM edition-trichy paths:", len(set(re.findall(r"edition-trichy/trichy/2026/[A-Za-z]+/\d+/[^\"\\]+", h))))
           P

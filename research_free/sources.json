@@ -6,9 +6,15 @@
   "limit": 40
  },
  {
+  "name": "ஒன்இந்தியா திருச்சி",
+  "url": "https://tamil.oneindia.com/news/trichirappalli/",
+  "link_regex": "href=\"((?:https://tamil\\.oneindia\\.com)?/news/trichirappalli/[^\"#?]+-\\d{5,}\\.html)\"",
+  "limit": 30
+ },
+ {
   "name": "தினகரன் திருச்சி",
   "url": "https://www.dinakaran.com/district/tiruchirappalli/",
-  "link_regex": "((?:https://www\\.dinakaran\\.com)?/district/trichy_\\d{6}_\\d+/?)",
+  "link_regex": "((?:https://www\\.dinakaran\\.com)?/district/(?:trichy|tiruchi|tiruchirappalli)[-_]\\d{6}[-_]\\d+/?)",
   "limit": 30
  },
  {
