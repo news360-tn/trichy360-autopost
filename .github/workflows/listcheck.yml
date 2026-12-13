@@ -13,21 +13,23 @@ jobs:
       - run: |
           cd research_free
           python - <<'P'
-          import re, collections, sources, allnews
-          for u in ["https://tamil.oneindia.com/news/trichy/", "https://tamil.oneindia.com/news/tiruchirappalli/",
-                    "https://www.dinakaran.com/district/tiruchirappalli/", "https://www.hindutamil.in/topic/trichy",
-                    "https://www.vikatan.com/topics/trichy", "https://www.polimernews.com/tags/trichy",
-                    "https://www.maalaimalar.com/news/district/trichy", "https://www.maalaimalar.com/news/district/tiruchirappalli",
-                    "https://www.dailythanthi.com/news/districts/trichy", "https://www.dailythanthi.com/news/districts/tiruchirappalli",
-                    "https://www.dailythanthi.com/news/tamilnadu", "https://www.maalaimalar.com/news/district",
-                    "https://www.dinamani.com/all-editions/edition-trichy/trichy", "https://pukaarpetti.dailythanthi.com/",
-                    "https://tamil.samayam.com/latest-news/trichy-news/articlelist/66763735.cms", "https://www.thanthitv.com/tags/trichy",
-                    "https://tamil.news18.com/trichy/", "https://www.puthiyathalaimurai.com/topics/trichy", "https://www.dtnext.in/topic/tiruchirappalli"]:
+          import re, json, collections, sources, allnews
+          for cfg in json.load(open("sources.json", encoding="utf-8")):
               try:
-                  ls = allnews.from_listing({"name": "x", "url": u, "limit": 200})
-                  print("==", u, "links", len(ls))
-                  for it in ls[:12]:
+                  ls = allnews.from_listing(dict(cfg, limit=200))
+                  print("==", cfg["name"], cfg["url"], "links", len(ls))
+                  for it in ls[:10]:
                       print("    ", it["url"][-120:])
               except Exception as e:
-                  print("==", u, "FAILED", str(e)[:90])
+                  print("==", cfg["url"], "FAILED", str(e)[:90])
+          h = allnews._get("https://www.dinakaran.com/district/tiruchirappalli/").text
+          print("dinakaran raw:", len(h), collections.Counter(re.findall(r"/district/([a-z]+)_\d{6}", h)).most_common(5), re.findall(r'href="([^"]{20,140})"', h)[40:70])
+          for u in ["https://tamil.oneindia.com/news/tiruchi/", "https://tamil.oneindia.com/news/trichirappalli/", "https://tamil.oneindia.com/topic/trichy",
+                    "https://tamil.oneindia.com/topic/tiruchirappalli", "https://tamil.oneindia.com/news/tamilnadu/"]:
+              try:
+                  h = allnews._get(u).text
+                  print("==", u, len(h), sorted(set(re.findall(r"tamil\.oneindia\.com/news/([a-z-]+)/", h)))[:40])
+                  print("    trichy links:", [x for x in set(re.findall(r'href="([^"]+)"', h)) if "trich" in x or "tiruchi" in x][:10])
+              except Exception as e:
+                  print("==", u, "FAILED", str(e)[:80])
           P
