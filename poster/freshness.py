@@ -233,7 +233,12 @@ def different_power_cut(a, b, other_filed=None, today=None):
 
 
 # words of a power-cut headline that are no place of their own ('நேரு நகர்' and 'காந்தி நகர்' are not the same place)
-_PLACE_COMMON = _POWER_COMMON + ("நகர்", "நகரில்", "காலனி", "சாலை", "ரோடு", "வீதி", "தெரு", "கிராம", "ஊராட்", "பஞ்சா", "மற்றும்", "உள்ளிட்",
+_DATE_WORDS = ("ஜனவரி", "பிப்ரவ", "மார்ச்", "ஏப்ரல்", "மே", "ஜூன்", "ஜூலை", "ஆகஸ்", "செப்டம", "அக்டோ", "நவம்ப", "டிசம்ப",
+               "திங்கள", "செவ்வா", "புதன்", "வியாழ", "வெள்ளி", "சனிக்", "ஞாயிற", "கிழமை", "தேதி", "அன்று", "வரும்",
+               "january", "februa", "march", "april", "june", "july", "august", "septem", "octobe", "novemb", "decemb")
+# owner 13 Dec (Tirupur: கரடிவாவி 14 Dec cut refused as a duplicate of உடுமலை 14 Dec - the only shared word was "டிசம்பர்"):
+# a month, weekday or date word is never a place, so two cuts on the same day in different areas are never one news
+_PLACE_COMMON = _POWER_COMMON + _DATE_WORDS + ("நகர்", "நகரில்", "காலனி", "சாலை", "ரோடு", "வீதி", "தெரு", "கிராம", "ஊராட்", "பஞ்சா", "மற்றும்", "உள்ளிட்",
                                  "இடங்க", "இடங்கள", "விநியோ", "நிறுத்", "பகுதிக", "தமிழ்", "முக்கி", "அறிவிப்")
 
 
