@@ -182,11 +182,21 @@ def learn(rows, tz=None):
     dmed = {d: _st.median(v) for d, v in day.items()}
     watch = [r.get("ig_reels_avg_watch_time") or 0 for r in rows if r.get("ig_reels_avg_watch_time")]
     wmed = _st.median(watch) if watch else 0
+    def _spr(r):
+        try:
+            rr = float(r.get("reach") or 0)
+            return float(r.get("shares") or 0) / rr if rr >= 100 else None
+        except Exception:
+            return None
+    sprs = [x for x in (_spr(r) for r in rows) if x is not None]
+    smed = _st.median(sprs) if len(sprs) >= 20 else None      # owner 13 Dec: sends per reach counts next to views + watch time
     love = []
     for r in rows:
         lv = _clamp(math.log(r["views"] / max(dmed[r["_d"].date()], 1)), -2.5, 2.5)
         if wmed and r.get("ig_reels_avg_watch_time"):
             lv = 0.7 * lv + 0.3 * _clamp(math.log(r["ig_reels_avg_watch_time"] / wmed), -2.5, 2.5)
+        if smed is not None and _spr(r) is not None:
+            lv = 0.8 * lv + 0.2 * _clamp(math.log((_spr(r) + 0.0005) / (smed + 0.0005)), -2.5, 2.5)
         love.append(lv)
     heads = [(r.get("caption") or "").split("\n")[0] for r in rows]
     resid = list(love)

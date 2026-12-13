@@ -1,0 +1,280 @@
+"""owner 13 Dec ("viral Instagram reels news pattern" - content, caption and hashtags, not the reel look; the same file on all 7 pages).
+
+Instagram pushes a reel to non-followers by watch time and SENDS PER REACH (a DM share counts several times a like). Our own 3,594
+final reels of the 7 pages (reach 200+, 13 Dec) say the same: shares/reach correlates 0.65 with views; a digit in the first line
+1.26 vs 0.79 per 1,000 reached (median), a share prompt in the caption 1.38 vs 1.03, a first line of 8+ words 1.09 vs 0.52;
+crime 6.6, accident 2.9, power cut 2.7, jobs 1.9 per 1,000 against 0.0 for politics / weather / temples. Kovai / Salem Minnal's
+most shared reels carry the specific number ("250 கிராம் கஞ்சா", "11 பகுதிகளில்") and tell people who to send it to.
+
+  * headline_problems(): a SOFT writer check - the headline uses a vague word (பல்வேறு, பலர், ஆயுதங்கள், பொருட்கள் ...) while the
+    article names the specifics (a number with its unit, the items). The writer gets one more try; it never holds a story.
+  * apply(): after the writer (and again when the story is filed) - a TARGETED send line naming who to send the news to, by topic,
+    before the follow sentence of the voice (only when it still fits the 40-60 s) and as the 📢 line of the caption; a 🔖 save line
+    when the caption holds contact numbers / deadlines / eligibility; a 🔔 follow-up line only for a story that is still going on
+    (accused absconding, search on, decision awaited, victim in treatment); the caption's key lines moved to the top
+    (headline, 📌 what it means for you, 🗓️ 🕘 📍 📞 facts, 💡 tip, 🔖, 📢, 🔔) with the full 📰 block and the footer after them.
+    Power cuts are left to research_free/cutshare.py. Death / suicide / murder / sexual-offence news gets no send line.
+  * for_check(): the story without these lines (they are not claims) for the fact checks.
+
+Nothing here adds a fact: every line is a fixed sentence chosen by the topic words already in the story. Never raises."""
+import datetime
+import hashlib
+import json
+import re
+
+IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
+PREFIX = "headline specifics:"      # a SOFT writer problem: counted on the first free try only (run.py), never holds a story
+SOFT_TRIES = 1
+
+VAGUE = ("பல்வேறு", "பலர்", "சிலர்", "ஆயுதங்கள்", "பொருட்கள்", "பல பொருட்கள்", "போதைப்பொருட்கள்")
+UNIT = (r"கிராம்|கிலோ|கி\.கி|டன்|லிட்டர்|பவுன்|சவரன்|பேர்|பேரை|பேருக்கு|பேரிடம்|நபர்|மாணவ\S*|யானை\S*|மாடு\S*|ஆடு\S*|கடை\S*|வீடு\S*|வீடுகள்|"
+        r"வாகன\S*|பைக்\S*|லாரி\S*|பாட்டில்\S*|மூட்டை\S*|செல்போன்\S*|கார்\S*|பணியிட\S*|காலிப்பணி\S*|கோடி|லட்சம்|ஆயிரம்")
+SPECIFIC_NUM = re.compile(r"(?:ரூ\.?\s?\d[\d,.]*\s*(?:கோடி|லட்சம்|ஆயிரம்)?|\d[\d,.]*\s*(?:" + UNIT + r"))")
+ITEMS = ("அரிவாள்", "கத்தி", "துப்பாக்கி", "கஞ்சா", "குட்கா", "புகையிலை", "மது பாட்டில்", "நகை", "தங்க நகை", "வெள்ளி", "செல்போன்",
+         "லேப்டாப்", "பைக்", "கார்", "லாரி", "மணல்", "ரேஷன் அரிசி", "போதை மாத்திரை", "கள்ளச்சாராயம்")
+
+DEATH = re.compile(r"உயிரிழ|பலி|கொலை|தற்கொலை|சடலம்|மரணம்|இறந்|காலமான|போக்சோ|பாலியல்|பலாத்கார|சிறுமி")
+TOPICS = (      # (topic, words) - the first match wins; a death story gets no line unless it is a road accident (a road-safety warning)
+    ("scam", re.compile(r"மோசடி|ஏமாற்|போலி|சைபர்|ஆன்லைன் லாட்டரி|லாட்டரி|ஓடிபி|OTP|டிஜிட்டல் கைது")),
+    ("jobs", re.compile(r"வேலைவாய்ப்பு|வேலை வாய்ப்பு|காலிப்பணி|பணியிடங்கள்|ஆட்சேர்ப்பு|வேலைவாய்ப்பு முகாம்|நேர்முகத் தேர்வு")),
+    ("exam", re.compile(r"தேர்வு முடிவு|பொதுத்தேர்வு|தேர்வு அட்டவணை|ஹால் டிக்கெட்|நுழைவுத் தேர்வு|தேர்வுக்கு|தேர்வு எழுத")),
+    ("accident", re.compile(r"விபத்|மோதி|கவிழ்ந்")),
+    ("wildlife", re.compile(r"காட்டு யானை|ஊருக்குள் புகுந்த|சிறுத்தை நடமாட்ட|புலி நடமாட்ட|கரடி நடமாட்ட|யானைகள் நடமாட்ட|யானை நடமாட்ட")),
+    ("traffic", re.compile(r"போக்குவரத்து மாற்ற|மாற்றுப்பாதை|மாற்றுப் பாதை|போக்குவரத்து நெரிசல்|சாலை மூடல்|மேம்பாலப் பணி|ரயில் ரத்து|பேருந்து சேவை")),
+    ("weather", re.compile(r"மழை|வெள்ள|புயல்|வானிலை|கனமழை|பனிமூட்ட")),
+    ("health", re.compile(r"மருத்துவ முகாம்|மருத்துவமனை|டெங்கு|காய்ச்சல்|சுகாதார|தடுப்பூசி|இலவச சிகிச்சை|கண் பரிசோதனை")),
+    ("school", re.compile(r"பள்ளி|கல்லூரி|மாணவ|விடுமுறை")),
+    ("theft", re.compile(r"திருட|கொள்ளை|வழிப்பறி|செயின் பறி|நகை பறி|கைவரிசை")),
+    ("scheme", re.compile(r"சிறப்பு முகாம்|குறைதீர்|ஆதார் முகாம்|மருத்துவ முகாம்|மானியம்|உதவித்தொகை|விண்ணப்ப|திட்டத்தில்|இலவச|கடைசி நாள்|பட்டா|ரேஷன்")),
+    ("water", re.compile(r"குடிநீர்|தண்ணீர் விநியோக|குடிநீர் விநியோக")),
+)
+SEND = {      # owner 13 Dec: who to send it to - several wordings per topic, turned by the day so they are never the same day after day
+    "scam": ["இந்த மோசடி பற்றி உங்கள் குடும்பத்தினர் அனைவருக்கும் எச்சரிக்கையாக அனுப்புங்கள்.",
+             "உங்கள் பெற்றோர், நண்பர்கள் ஏமாறாமல் இருக்க இந்த தகவலை அவர்களுக்கு அனுப்புங்கள்.",
+             "இப்படி ஏமாறக்கூடாது என்று உங்கள் வீட்டில் உள்ள அனைவருக்கும் இதை அனுப்புங்கள்."],
+    "jobs": ["வேலை தேடும் உங்கள் நண்பர்களுக்கு இந்த தகவலை அனுப்புங்கள்.",
+             "வேலை தேடிக்கொண்டிருக்கும் உங்கள் உறவினர்களுக்கு இதை உடனே அனுப்புங்கள்.",
+             "இந்த வாய்ப்பு தேவைப்படும் இளைஞர்களுக்கு இந்த தகவலை அனுப்புங்கள்."],
+    "exam": ["தேர்வு எழுதும் உங்கள் நண்பர்களுக்கு இந்த தகவலை அனுப்புங்கள்.",
+             "தேர்வுக்குத் தயாராகும் மாணவர்களுக்கு இந்த தகவலை அனுப்புங்கள்.",
+             "தேர்வு எழுதும் பிள்ளைகளின் பெற்றோருக்கு இந்த தகவலை அனுப்புங்கள்."],
+    "accident": ["அந்த வழியாகச் செல்லும் உங்கள் நண்பர்கள் கவனமாகச் செல்ல இந்த தகவலை அனுப்புங்கள்.",
+                 "தினமும் அந்தச் சாலையில் பயணிப்பவர்களுக்கு, கவனமாக இருக்க இதை அனுப்புங்கள்.",
+                 "அந்தப் பகுதியில் வாகனம் ஓட்டும் உங்கள் உறவினர்களுக்கு இந்த தகவலை அனுப்புங்கள்."],
+    "traffic": ["அந்த வழியாகப் பயணம் செய்யும் உங்கள் நண்பர்களுக்கு இந்த தகவலை அனுப்புங்கள்.",
+                "தினமும் அந்தச் சாலையில் பயணிப்பவர்களுக்கு இதை முன்கூட்டியே அனுப்புங்கள்.",
+                "அந்த வழியில் வேலைக்குச் செல்லும் உங்கள் உறவினர்களுக்கு இந்த தகவலை அனுப்புங்கள்."],
+    "weather": ["வெளியூர் செல்லும் உங்கள் குடும்பத்தினருக்கு இந்த தகவலை அனுப்புங்கள்.",
+                "பயணம் திட்டமிட்டுள்ள உங்கள் நண்பர்களுக்கு இதை முன்கூட்டியே அனுப்புங்கள்.",
+                "விவசாயிகள், வெளியூர் பயணிகளுக்கு இந்த தகவலை அனுப்புங்கள்."],
+    "health": ["முதியவர்கள் உள்ள உங்கள் குடும்பத்தினருக்கு இந்த தகவலை அனுப்புங்கள்.",
+               "இந்த தகவல் தேவைப்படும் உங்கள் உறவினர்களுக்கு இதை அனுப்புங்கள்.",
+               "உங்கள் வீட்டுப் பெரியவர்களுக்கு இந்த தகவலை அனுப்புங்கள்."],
+    "school": ["பள்ளி, கல்லூரி செல்லும் பிள்ளைகளின் பெற்றோருக்கு இந்த தகவலை அனுப்புங்கள்.",
+               "உங்கள் பகுதி பெற்றோர் குழுவில் இந்த தகவலை அனுப்புங்கள்.",
+               "மாணவர்களின் பெற்றோருக்கு இந்த தகவலை அனுப்புங்கள்."],
+    "theft": ["உங்கள் பகுதி மக்கள் கவனமாக இருக்க இந்த தகவலை அவர்களுக்கு அனுப்புங்கள்.",
+              "உங்கள் தெரு, குடியிருப்பு குழுவில் எச்சரிக்கையாக இதை அனுப்புங்கள்.",
+              "வீட்டில் உள்ள அனைவரும் கவனமாக இருக்க இந்த தகவலை அனுப்புங்கள்."],
+    "scheme": ["இந்த தகவல் தேவைப்படும் உங்கள் பகுதி மக்களுக்கு அனுப்புங்கள்.",
+               "பயன்பெறக்கூடிய உங்கள் உறவினர்களுக்கு இந்த தகவலை அனுப்புங்கள்.",
+               "இந்த வாய்ப்பு தேவைப்படுவோருக்கு இந்த தகவலை அனுப்புங்கள்."],
+    "wildlife": ["அந்த வழியாகச் செல்பவர்கள் கவனமாக இருக்க இந்த தகவலை அவர்களுக்கு அனுப்புங்கள்.",
+                 "அந்தப் பகுதியில் வசிக்கும் உங்கள் உறவினர்களுக்கு எச்சரிக்கையாக இதை அனுப்புங்கள்.",
+                 "இரவில் அந்த வழியில் பயணிப்பவர்களுக்கு இந்த தகவலை அனுப்புங்கள்."],
+    "water": ["உங்கள் பகுதி குடும்பத்தினருக்கு இந்த தகவலை அனுப்புங்கள்.",
+              "அந்தப் பகுதியில் வசிக்கும் உங்கள் உறவினர்களுக்கு இதை அனுப்புங்கள்.",
+              "உங்கள் குடியிருப்பு குழுவில் இந்த தகவலை அனுப்புங்கள்."],
+}
+ALL_SEND = {s for v in SEND.values() for s in v}
+SAVE = "🔖 இந்த விவரங்களை Save செய்து வைத்துக்கொள்ளுங்கள்."
+SAVE_IF = re.compile(r"📞|கடைசி நாள்|விண்ணப்பிக்க|தகுதி|ஆவணங்கள்|சான்றிதழ்|உதவி எண்|கட்டணமில்லா")
+FOLLOW_UP = "🔔 இந்த செய்தியின் அடுத்த தகவல் கிடைத்ததும் பதிவிடுவோம்."
+ONGOING = re.compile(r"தேடி வருகின்றனர்|தேடுதல் பணி|தேடும் பணி|தலைமறைவான|தலைமறைவாக|மீட்புப் பணி தொடர்|சிகிச்சை பெற்று வருகி|"
+                     r"முடிவு எடுக்கப்படும்|பரிசீலனையில்|விரைவில் அறிவிக்கப்படும்|தேடப்பட்டு வருகி")
+OLD_SHARE = re.compile(r"^\s*(?:📢\s*)?[^\n]{0,60}(?:Share|ஷேர்|பகிருங்கள்|பகிர்ந்து)[^\n]{0,40}செய்யுங்கள்[^\n]*$|^\s*(?:📢\s*)?தேவைப்படுவோருக்கு[^\n]*$")
+FACT_EMO = ("🗓", "📅", "🕘", "⏰", "🕒", "📞", "👮", "🏥", "🎓", "💰", "📦")
+TIP_EMO = ("💡", "ℹ️", "ℹ", "⚠")
+FOLLOW_LINE = "பின்தொடரு"
+
+
+def log(*a):
+    print("viral:", *a, flush=True)
+
+
+def _is_cut(d):
+    try:
+        import cutshare
+        return cutshare.is_cut(d)
+    except Exception:
+        return bool(re.search(r"மின்\s*தடை|மின்\s*நிறுத்த", str((d or {}).get("tamil_headline") or "")))
+
+
+def topic(d):
+    """the send-line topic of a story ('' = no send line)"""
+    t = " ".join(str((d or {}).get(k) or "") for k in ("tamil_headline", "category"))
+    full = t + " " + str((d or {}).get("reel_script") or "")[:400]
+    for name, rx in TOPICS:
+        if rx.search(t):
+            if DEATH.search(full) and name not in ("accident", "scam", "weather"):
+                return ""
+            return name
+    return ""
+
+
+def _pick(options, key, day=None):
+    day = day or datetime.datetime.now(IST).date()
+    h = int(hashlib.md5(str(key).encode("utf-8")).hexdigest()[:6], 16)
+    return options[(day.toordinal() + h) % len(options)]
+
+
+def send_line(d, day=None):
+    t = topic(d)
+    return _pick(SEND[t], d.get("tamil_headline") or "", day) if t else ""
+
+
+def headline_problems(d, article):
+    """SOFT: the headline / cover uses a vague word while the article names the specifics -> one more writer try"""
+    try:
+        if not isinstance(d, dict) or _is_cut(d):
+            return []
+        sp = d.get("slides_spec") if isinstance(d.get("slides_spec"), dict) else {}
+        head = " ".join([str(d.get("tamil_headline") or ""), str(sp.get("hl1") or "")])
+        vague = [w for w in VAGUE if re.search(r"(?<![஀-௿])" + re.escape(w), head)]
+        if not vague:
+            return []
+        art = str(article or "")
+        found = [m.group(0).strip() for m in SPECIFIC_NUM.finditer(art)][:3]
+        found += [w for w in ITEMS if w in art and w not in head][:3]
+        found = [f for f in dict.fromkeys(found) if f not in head]
+        if not found:
+            return []
+        return [f"{PREFIX} the headline uses the vague word '{vague[0]}' but the article names the specifics ({', '.join(found[:4])}) - "
+                "put the most striking one or two in tamil_headline (e.g. '250 கிராம் கஞ்சா, அரிவாள் பறிமுதல்', '26 யானைகள்', 'பொள்ளாச்சி "
+                "பெண்கள் உட்பட 8 பேர் கைது'); for a scheme / civic work lead with what people gain ('குடிநீர் தட்டுப்பாடு தீரும்')"]
+    except Exception:
+        return []
+
+
+def hard(errs):
+    """the writer problems without the soft headline-specifics one"""
+    return [e for e in (errs or []) if not str(e).startswith(PREFIX)]
+
+
+def _words(s):
+    return len(str(s or "").split())
+
+
+def _max_words():
+    try:
+        import validate
+        return int(validate._reach().get("script_max_words") or 103)
+    except Exception:
+        return 103
+
+
+def _voice(script, line):
+    s = str(script or "").strip()
+    if not s or not line or line in s or "அனுப்புங்கள்" in s or "ஷேர்" in s:
+        return s
+    if _words(s) + _words(line) > _max_words() + 5:      # owner 12 Dec: 40-60 s - the caption still carries the line
+        return s
+    parts = re.split(r"(?<=[.!?])\s+", s)
+    for i in range(len(parts) - 1, -1, -1):
+        if FOLLOW_LINE in parts[i]:
+            return " ".join(parts[:i] + [line] + parts[i:])
+    return f"{s} {line}"
+
+
+def caption(cap, line="", save=False, follow=False):
+    """the caption with its key lines first; idempotent"""
+    lines = [ln.rstrip() for ln in str(cap or "").split("\n")]
+    if not any(ln.strip() for ln in lines):
+        return str(cap or "")
+    i0 = next(i for i, ln in enumerate(lines) if ln.strip())
+    head = lines[i0]
+    rest = lines[i0 + 1:]
+    tags = [ln for ln in rest if ln.strip().startswith("#")]
+    rest = [ln for ln in rest if not ln.strip().startswith("#")]
+    mean, facts, tips, block, tail = [], [], [], [], []
+    in_block = False
+    for ln in rest:
+        t = ln.strip()
+        if not t:
+            in_block = False
+            continue
+        if t in (SAVE, FOLLOW_UP) or t.lstrip("📢 ").strip() in ALL_SEND or OLD_SHARE.match(t):
+            continue      # written again below (the writer's general share prompt gives way to the targeted line)
+        if t.startswith("📌"):
+            mean.append(t); in_block = False; continue
+        if t.startswith("📰"):
+            block.append(t); in_block = True; continue
+        if t.startswith(TIP_EMO):
+            tips.append(t); in_block = False; continue
+        if t.startswith(FACT_EMO) or (t.startswith("📍") and ":" in t[:12]):
+            facts.append(t); in_block = False; continue
+        if in_block and not t.startswith(("📍", "🔋")) and "Follow" not in t:
+            block.append(t); continue
+        tail.append(t)
+    top = [head] + mean + facts + tips
+    if save and SAVE not in top:
+        top.append(SAVE)
+    if line:
+        top.append("📢 " + line)
+    if follow:
+        top.append(FOLLOW_UP)
+    out = top
+    if block:
+        out = out + [""] + block
+    if tail:
+        out = out + [""] + tail
+    if tags:
+        out = out + [""] + tags
+    return "\n".join(out).strip()
+
+
+def apply(d, day=None):
+    """make a (non power-cut) story share-ready in place; returns what changed ([] = nothing). Never raises."""
+    try:
+        if not isinstance(d, dict) or _is_cut(d) or not str(d.get("caption") or "").strip():
+            return []
+        done = []
+        line = send_line(d, day)
+        s = _voice(d.get("reel_script"), line)
+        if s != str(d.get("reel_script") or "").strip():
+            d["reel_script"] = s
+            done.append("voice send line")
+        cap0 = str(d.get("caption") or "")
+        text = cap0 + " " + str(d.get("reel_script") or "")
+        cap = caption(cap0, line, save=bool(SAVE_IF.search(cap0)), follow=bool(ONGOING.search(text)))
+        if cap != cap0:
+            d["caption"] = cap
+            done.append("caption")
+        if done:
+            log(", ".join(done), "-", str(d.get("tamil_headline") or "")[:80])
+        return done
+    except Exception as e:
+        log("not applied (story kept as it was):", str(e)[:150])
+        return []
+
+
+STRIP = re.compile(r"\s*(?:" + "|".join(re.escape(s) for s in sorted(ALL_SEND, key=len, reverse=True)) + r"|"
+                   + re.escape(SAVE) + "|" + re.escape(FOLLOW_UP) + r")")
+
+
+def for_check(d):
+    """a copy for a fact check: the send / save / follow-up lines are not claims"""
+    out = dict(d or {})
+    for k in ("reel_script", "caption"):
+        if out.get(k):
+            out[k] = re.sub(r"📢\s*(?=\n|$)", "", STRIP.sub("", str(out[k])))
+    return out
+
+
+def spr(row):
+    """sends (shares) per reach of an insights row, or None"""
+    try:
+        r = int(row.get("reach") or 0)
+        return (int(row.get("shares") or 0) / r) if r > 0 else None
+    except Exception:
+        return None

@@ -37,6 +37,8 @@ def check(row):
         try:      # owner 13 Dec: power-cut share lines / area count are not claims; a merged story is checked against all its notices
             import cutshare
             d = cutshare.for_check(d)
+            import viral      # owner 13 Dec: the send / save / follow-up lines are not claims
+            d = viral.for_check(d)
             import re as _re
             m_ = _re.search(r"merged power-cut notices:\s*((?:https?://\S+\s*)+)", str(row.get("notes") or ""))
             for u_ in (m_.group(1).split() if m_ else [])[:4]:

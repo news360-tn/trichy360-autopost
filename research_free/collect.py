@@ -1180,6 +1180,11 @@ def file_story(art, res, errors_log, recent, scenes=None):
             return None, "stale: " + d.pop("_late")
     except Exception as e:
         print("power-cut share lines not added:", str(e)[:120], flush=True)
+    try:      # owner 13 Dec: the viral pattern (research_free/viral.py) - targeted send line, caption key lines first
+        import viral
+        viral.apply(d)
+    except Exception as e:
+        print("viral lines not added:", str(e)[:120], flush=True)
     if is_dup(art, d, recent):
         try:      # owner 13 Dec (Coimbatore pregnant-wife murder: the 1st version HELD by the fact-check, the 2nd refused as a duplicate - never posted)
             ver_ = (f"DRAFT ({model}) - fact-check: no problems found" if not errors

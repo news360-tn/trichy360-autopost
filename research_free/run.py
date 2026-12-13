@@ -86,6 +86,18 @@ def hl1_finished(best):
     return d, model, errs, attempt
 
 
+def _soft(errs, keep):
+    """owner 13 Dec (research_free/viral.py): the headline-specifics problem asks for ONE more free try, never more (no Claude
+    rewrite, never a held story)"""
+    if keep:
+        return errs
+    try:
+        import viral
+        return viral.hard(errs)
+    except Exception:
+        return errs
+
+
 def write(art, today):
     errors, best = None, None
     for attempt in range(1, MAX_ATTEMPTS + 1):
@@ -104,6 +116,7 @@ def write(art, today):
             print(f"attempt {attempt} {model}: {e}")
             continue
         errors = validate(d, art["text"] + " " + art["title"]) + day_problems(d, art)
+        errors = _soft(errors, attempt <= 1)
         if not errors:
             errors = factcheck(d, art)
         print(f"attempt {attempt} {model}: {len(errors)} problems", *errors, sep="\n  ")
@@ -111,6 +124,10 @@ def write(art, today):
             best = (d, model, errors, attempt)
         if not errors:
             break
+    if best is not None and best[2] and not _soft(best[2], False):      # only the soft problem was left: fact-check that draft now
+        best = (best[0], best[1], factcheck(best[0], art), best[3])
+    elif best is not None:
+        best = (best[0], best[1], _soft(best[2], False), best[3])
     claude_err = ""
     if (best is None or best[2]) and llm.claude_available():       # free models could not give a clean draft: let Claude rewrite it (max 2 tries)
         errs = best[2] if best else None
@@ -130,6 +147,7 @@ def write(art, today):
                 time.sleep(5)
                 continue
             errs = validate(d, art["text"] + " " + art["title"]) + day_problems(d, art)
+            errs = _soft(errs, False)
             if not errs:
                 errs = factcheck(d, art)
             print(f"claude rewrite {k + 1} {model}: {len(errs)} problems", *errs, sep="\n  ")
@@ -166,6 +184,11 @@ def write(art, today):
         cutshare.apply(d)
     except Exception as e:
         print("power-cut share lines not added:", str(e)[:120])
+    try:      # owner 13 Dec: the viral pattern - targeted send line, caption key lines first, save / follow-up lines
+        import viral
+        viral.apply(d)
+    except Exception as e:
+        print("viral lines not added:", str(e)[:120])
     return d, model, errs, att
 
 
@@ -221,6 +244,7 @@ def proofread(best, art):
         fixed, m2 = llm.ask_json(PROOF, json.dumps(d, ensure_ascii=False))
         fixed = _obj(fixed)
         e2 = validate(fixed, art["text"] + " " + art["title"])
+        e2 = _soft(e2, False)
         if not e2 and not errors:
             e2 = factcheck(fixed, art)
         if len(e2) <= len(errors) and set(fixed) >= set(d):

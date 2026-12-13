@@ -724,7 +724,12 @@ def validate(d, article, today_digits=("2026",)):
     if near:      # owner 13 Dec: viewers correct a small village written before the big town
         p.append(f"place order is wrong ({'; '.join(near[:3])}): in 'X அருகே Y' / 'X அடுத்த Y' X must be the BIGGER, well-known town "
                  "and Y the smaller village - swap them, e.g. 'பெரிய ஊர் அருகே சிறிய கிராமத்தில்'")
-    p += lead_place_problems(d)      # owner 14 Dec: popular place first (headline, voice sentence 1, cover hl1)
+    p += lead_place_problems(d)
+    try:      # owner 13 Dec: the viral pattern - a vague headline while the article names the specifics (SOFT: one more try only)
+        import viral
+        p += viral.headline_problems(d, article)
+    except Exception:
+        pass      # owner 14 Dec: popular place first (headline, voice sentence 1, cover hl1)
     sp = d["slides_spec"]
     if sp.get("v") != 3:
         p.append("slides_spec.v must be 3")

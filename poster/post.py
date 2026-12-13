@@ -994,6 +994,10 @@ def _digits_in_spec(spec):
         sl["lines"] = [to_digits(x) for x in sl.get("lines", [])]
 
 
+TOPIC_SUFFIX = {"accident": "Accident", "jobs": "Jobs", "crime": "Crime", "education": "Education", "weather": "Rain",
+                "power_cut": "PowerCut"}      # owner 13 Dec (viral pattern): the 3rd tag is #<City><Topic>, else #<City>News
+
+
 def hashtags_for(row, cap, reach, prof):
     """owner 2 Nov (hashtag review): the writer's own tags gave #AndagalurGate (5 views), #Trichy on a Namakkal reel, Namakkal page tags
     on Rasipuram reels and two spellings of one town. Now every tag comes from config: page, area, the town the story names
@@ -1009,9 +1013,13 @@ def hashtags_for(row, cap, reach, prof):
         if i >= 0 and t.lower() not in (prof["page"].lower(), prof["area"].lower()):
             hits.append((i, -len(k), t))
     place = min(hits)[2] if hits else ""
-    topic = (prof.get("topic") or {}).get(learned.topic(head), "") or prof["news"]
+    tp = learned.topic(head)
+    topic = (prof.get("topic") or {}).get(tp, "")
+    if not topic and tp in TOPIC_SUFFIX and re.fullmatch(r"#[A-Za-z]+", prof["area"] or ""):      # owner 13 Dec: #<City><Topic>
+        topic = prof["area"] + TOPIC_SUFFIX[tp]
+    topic = topic or prof["news"]
     out, seen = [], set()
-    for t in (prof["page"], prof["area"], place or prof["fallback"], topic, prof["tamil"], prof["news"], prof["fallback"]):
+    for t in (prof["page"], prof["area"], topic, place or prof["fallback"], prof["tamil"], prof["news"], prof["fallback"]):
         if t and t.lower() not in seen and len(out) < 5:
             seen.add(t.lower()); out.append(t)
     return out
@@ -1239,7 +1247,7 @@ def final_caption(row):
         bl[k:k] = [share]
         body = "\n".join(bl)
     body = re.sub(r"\n{3,}", "\n\n", body)
-    tail = tags if rule_set else tags[1:] + [TAG]
+    tail = tags if (rule_set or prof) else tags[1:] + [TAG]      # owner 13 Dec: #<Page>360 first, then city, topic, area, Tamil
     cap = body + "\n\n" + " ".join(tail)
     if CONFIG.get("ai_label", True) and "AI" not in cap.split("#")[0][-300:]:
         lines = cap.split("\n")

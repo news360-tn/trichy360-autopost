@@ -130,6 +130,11 @@ def read_row(i, page, tok, old, now):
     if kind == "FEED":
         row["type"] = "FEED"
     row.update(metrics(i["id"], tok, MET if kind == "REELS" else MET_FEED))
+    try:      # owner 13 Dec: sends (shares) per reach - Instagram's strongest signal for non-follower reach
+        if (row.get("reach") or 0) > 0:
+            row["spr"] = round((row.get("shares") or 0) / row["reach"], 5)
+    except Exception:
+        pass
     var = (old or {}).get("variant") or _variant(i["id"])
     if var:      # owner 26 Nov (views test): the reel's voice / seconds / words, from poster/posted (kept there 3 days)
         row["variant"] = var
