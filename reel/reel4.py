@@ -719,6 +719,7 @@ def edge_lines(work, texts, voice="ta-IN-ValluvarNeural", rate="+8%", pitch="+0H
         say = tts.clean(names.spoken(t))
         wjs.unlink(missing_ok=True)
         for k in range(4):      # the free voice service fails now and then: try again
+            mp3.unlink(missing_ok=True)      # owner 13 Dec: a failed try never leaves an old / half line to be used (a line heard twice)
             # owner 27 Nov evening: the voice with its word clock (captions follow the voice); the plain voice when that fails
             r = subprocess.run([sys.executable, str(Path(__file__).resolve().parent / "edge_words.py"), voice, rate, pitch, say, str(mp3), str(wjs)], timeout=90)
             if r.returncode == 0 and mp3.exists() and mp3.stat().st_size > 1000:

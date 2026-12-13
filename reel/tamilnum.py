@@ -77,7 +77,21 @@ def _time(h, mm):
         return words(h)
     if mm == 30:
         return half(h)
-    return words(h) + " " + words(mm)
+    return words(h) + " மணி " + words(mm) + " நிமிடம்"      # owner 13 Dec: 2.02 was heard 'இரண்டு இரண்டு'
+
+
+MIN_FORM = {"": "நிமிடம்", "க்கு": "நிமிடத்துக்கு", "யளவில்": "நிமிட அளவில்", "க்குள்": "நிமிடத்துக்குள்", "யில்": "நிமிடத்தில்",
+            "யிலிருந்து": "நிமிடத்திலிருந்து", "க்கும்": "நிமிடத்துக்கும்"}
+
+
+def _clock(m):
+    """owner 13 Dec: '2.02 மணிக்கு' -> 'இரண்டு மணி இரண்டு நிமிடத்துக்கு' (the hour word is said once, then the minutes);
+    full / half hours stay 'நான்கு மணிக்கு' / 'பத்தரை மணி'"""
+    h, mm, unit = int(m.group(1)), int(m.group(2)), m.group(3)
+    if mm in (0, 30):
+        return _time(h, mm) + " " + unit
+    rest = unit[3:] if unit.startswith("மணி") else ""
+    return words(h) + " மணி " + words(mm) + " " + MIN_FORM.get(rest, "நிமிடம்")
 
 
 
@@ -112,7 +126,7 @@ def _letters(w):
 def english_names(t):
     t = re.sub(r"(?<![\d.,])(\d{1,2})[-–]?(" + EN_SUFFIX + r")(?![" + TA + r"A-Za-z])",
                lambda m: en_number(int(m.group(1))) + " " + _letters(m.group(2)), t)
-    t = re.sub(r"(?<![" + TA + r"A-Za-z\d])(?:(" + EN_WORD + r")\s*[-–]?\s*|(?!NH|SH)(" + EN_LETTER + r")[-–]?)(\d{1,3})(?![\d,.])",
+    t = re.sub(r"(?<![" + TA + r"A-Za-z\d])(?:(" + EN_WORD + r")\s*[-–]?\s*|(?!NH|SH)(" + EN_LETTER + r")[-–]?)(\d{1,3})(?!\d|[,.]\d)",
                lambda m: _letters(m.group(1) or m.group(2)) + " " + en_number(int(m.group(3))), t)
     t = re.sub(r"\+\s*([12])(?![\d.,])", lambda m: "பிளஸ் " + en_number(int(m.group(1))), t)      # +2 / +1
     return t
@@ -146,10 +160,45 @@ def join_ending(w, e):
     return w + e                                        # நாற்பது+க்கும் -> நாற்பதுக்கும், ரூபாய்+க்கு -> ரூபாய்க்கு
 
 
+DIGIT = ["பூஜ்ஜியம்", "ஒன்று", "இரண்டு", "மூன்று", "நான்கு", "ஐந்து", "ஆறு", "ஏழு", "எட்டு", "ஒன்பது"]
+# owner 13 Dec (Tirupur RN-717: '99521 83761' was read 'தொண்ணூற்று ஒன்பதாயிரத்து ஐந்நூற்று இருபத்து ஒன்று ...' - the same words again
+# and again): a phone / landline / long code is read DIGIT BY DIGIT, its groups with a short pause (", ")
+_UNIT_AFTER = re.compile(r"\s*(?:ரூபாய்|ரூ\.|கோடி|லட்சம்|ஆயிரம்|பேர்|டன்|ஏக்கர்|கிலோ|கி\.?மீ|மீட்டர்|சதுர|லிட்டர்|வாக்கு|மாணவ|குடும்ப|வீடு)")
+_PHONE_PATTERNS = [
+    re.compile(r"(?:\+\s?91[\s-]?|(?<![\d])0(?=\d{10}(?!\d)))(\d{5})[\s-]?(\d{5})(?![\d])"),     # +91 98765 43210 / 09876543210
+    re.compile(r"(?<![\d,.])(0\d{2,4})[\s-](\d{6,8})(?!\d|[,.]\d)"),                                   # 0421-2241234 (STD landline)
+    re.compile(r"(?<![\d,.])(\d{5})[\s-](\d{5})(?!\d|[,.]\d)"),                                        # 99521 83761
+    re.compile(r"(?<![\d,.])([6-9]\d{9})(?!\d|[,.]\d)"),                                                 # 9952183761
+    re.compile(r"(?<![\d,.])(1800)[\s-]?(\d{3})[\s-]?(\d{3,4})(?!\d|[,.]\d)"),                          # 1800 425 1234 toll-free
+]
+
+
+def digits_aloud(s):
+    """'99521' -> 'ஒன்பது ஒன்பது ஐந்து இரண்டு ஒன்று'"""
+    return " ".join(DIGIT[int(c)] for c in s if c.isdigit())
+
+
+def speak_phones(t):
+    """phone-like numbers in t -> digit by digit (groups joined with ', '); 6+ digit codes without a unit (PIN 641603, ID numbers)
+    also digit by digit; money and counts (with ரூ / ₹ before, or a unit after) are left to the number reader"""
+    for pat in _PHONE_PATTERNS:
+        t = pat.sub(lambda m: ", ".join(digits_aloud(g) for g in m.groups() if g) + " ", t)
+
+    def _long(m):
+        before = t_now[max(0, m.start() - 4):m.start()]
+        if re.search(r"(?:₹|ரூ\.?)\s*$", before) or _UNIT_AFTER.match(t_now, m.end()):
+            return m.group()
+        return digits_aloud(m.group()) + " "
+    t_now = t
+    t = re.sub(r"(?<![\d,.])\d{6,}(?!\d|[,.]\d)", _long, t)
+    return re.sub(r"[ ]{2,}", " ", t)
+
+
 def speak_numbers(t):
     """replace every number in a Tamil sentence by its Tamil words (12ம் -> பன்னிரண்டாம், 11,600 -> பதினோராயிரத்து அறுநூறு style)"""
     t = re.sub(r"<[^>]+>", "", t)                       # stray html (<b>56</b>)
     t = re.sub(r"(?<![" + TA + r"])நெ\.\s*(?=\d)", "எண் ", t)      # நெ.4 வார்டு -> எண் நான்கு வார்டு
+    t = speak_phones(t)      # owner 13 Dec: phone / landline / long codes digit by digit (before the date / range rules)
     t = english_names(t)      # owner 12 Nov (RN-534 'பிளஸ் 2'): a number that is part of an English name is said in English
     # dates 26.10.2026 / 26/10/2026 / 26-10-2026 -> அக்டோபர் 26ஆம் தேதி (2026)
     def _date(m):
@@ -162,7 +211,7 @@ def speak_numbers(t):
         return f"{MONTHS[mo - 1]} {d}ஆம் தேதி{year} "
     t = re.sub(r"(?<![\d.])(\d{1,2})[./-](\d{1,2})[./-](\d{4}|\d{2})(?![\d.])\s*(தேதி)?", lambda m: _date(m), t)
     # times: காலை 10.30 மணி / 4:30 மணிக்கு -> பத்தரை மணி / நான்கரை மணிக்கு; 10.45 மணி -> பத்து நாற்பத்து ஐந்து மணி
-    t = re.sub(r"(?<![\d.])(\d{1,2})[.:](\d{2})(?=\s*(?:மணி|ம\.|hrs))", lambda m: _time(m.group(1), m.group(2)), t)
+    t = re.sub(r"(?<![\d.])(\d{1,2})[.:](\d{2})\s*(மணி[\u0B80-\u0BFF]*|ம\.|hrs)", _clock, t)      # owner 13 Dec
     t = re.sub(DAYPART + r"\s*(\d{1,2})[.:](\d{2})(?![\d])", lambda m: m.group(1) + " " + _time(m.group(2), m.group(3)), t)
     # money with paise: ரூ.5.70 -> 5 ரூபாய் 70 காசு (not "five point seven zero")
     def _paise(m):
@@ -194,6 +243,9 @@ def speak_numbers(t):
                 return half(int(a)) + " "
             if b.rstrip("0") == "":
                 return words(int(a)) + " "
+            b = b.rstrip("0")      # owner 13 Dec: 3.600 -> மூன்று புள்ளி ஆறு; 7.44 -> ஏழு புள்ளி நாற்பத்து நான்கு (not 'நான்கு நான்கு')
+            if len(b) <= 2 and not b.startswith("0"):
+                return words(int(a)) + " புள்ளி " + words(int(b)) + " "
             return words(int(a)) + " புள்ளி " + " ".join(ONES[int(c)] or "பூஜ்ஜியம்" for c in b) + " "
         if len(s) > 9:
             return " ".join(ONES[int(c)] or "பூஜ்ஜியம்" for c in s) + " "
