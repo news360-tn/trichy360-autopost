@@ -87,6 +87,7 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-13 | `a3bed5d` | temporary: list check 4 |
 | 2026-12-13 | `b0353fb` | temporary: list check 3 |
 | 2026-12-13 | `7238451` | autofix: corrected held news |
 | 2026-12-13 | `6f669e1` | stories shared / Instagram pause |
@@ -116,5 +117,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-13 | `64ad2cf` | stories shared / Instagram pause |
 | 2026-12-13 | `5242252` | stories shared / Instagram pause |
 | 2026-12-13 | `1497506` | stories shared / Instagram pause |
-| 2026-12-13 | `fb51843` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
