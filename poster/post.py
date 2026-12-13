@@ -1192,8 +1192,7 @@ def final_caption(row):
         src_full = sourcelink.site_name(src)
     if src_full:
         line = f"📰 Source: {src_full}" + (f": {sourcelink.shown(src)}" if src.startswith("http") else "")
-        if len(cap) + len(line) + 2 > 2200:      # Instagram caption limit: the link is dropped before the caption is cut
-            line = f"📰 Source: {src_full}"
+        # owner 13 Dec: the link always stays - a too-long caption is cut in its news text instead (fit_caption keeps the tail)
         cap = cap.rstrip() + "\n\n" + line
     return fit_caption(cap)
 

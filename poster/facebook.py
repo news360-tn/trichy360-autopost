@@ -641,6 +641,8 @@ def source_comment(page_id, tok, obj, kind, caption, link, comment=""):
 
 def _attempt(page, sid, kind, media, caption, prev, story=True, link="", comment=""):
     story = story and FB_STORIES      # owner 23 Nov: reels only - no Facebook story
+    if link and str(link).startswith("http") and not first_comment_on() and link not in (caption or ""):
+        caption, link, comment = with_link(caption, link), "", ""      # owner 13 Dec: a waiting/retried post also carries the article link in its text
     src = link
     pid, tok = creds(page)
     tries = int(prev.get("tries", 0)) + 1
@@ -722,7 +724,7 @@ def share(page, sid, kind, media, caption, page_tag, dry=False, tags=None, story
         news = str(sid).startswith("RN-")      # owner 25 Nov: news gets the short text + Tamil tag; rasipalan / gold stay as they are
         cap = fb_caption(caption, page_tag, tags, short=news, tamil_tag=TAMIL_TAG.get(page, "") if news else "")
         src = source_link if source_link and source_link not in cap else ""      # owner 11 Nov: the article, so readers can check the news
-        if not LINK_IN_COMMENT:
+        if not LINK_IN_COMMENT or not first_comment_on():      # owner 13 Dec: first comments are off - the article link goes in the post text
             cap, src, comment = with_link(cap, src), "", ""
         if views_cfg() and not dry and not always and kind == "reel" and ig_media and not (rank or {}).get("power_cut") \
                 and not (rank or {}).get("owner"):      # owner 12 Dec: Facebook only for news that did well on Instagram
