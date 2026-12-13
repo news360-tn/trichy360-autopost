@@ -419,6 +419,82 @@ def phone_numbers(text):
     return [m.group().strip() for m in PHONE_RE.finditer(text or "")]
 
 
+# owner 13 Dec (Salem 360 viewer comment): in "X அருகே Y" / "X அடுத்த Y" the place X is the BIGGER, better-known one that people
+# know and Y the smaller village / area ("பொள்ளாச்சி அருகே நெகமம்", never "நெகமம் அருகே பொள்ளாச்சி")
+SMALLER_NEAR = [("கெங்கவல்லி", "தம்மம்பட்டி")]      # (smaller, bigger) pairs viewers corrected - "கெங்கவல்லி அருகே தம்மம்பட்டி" is wrong
+NEAR_RE = re.compile(r"([\u0B80-\u0BFF]{3,})\s+(?:அருகே|அருகில்|அடுத்த|அருகேயுள்ள|அருகே\s+உள்ள|அருகில்\s+உள்ள)\s+([\u0B80-\u0BFF]{3,})(\s+[\u0B80-\u0BFF]+)?")
+NEAR_NOT_PLACE = ("பள்ளி", "கோவில்", "கோயில்", "பால", "மேம்பால", "நிலைய", "அலுவலக", "சாலை", "ரோடு", "வீடு", "வீட்", "கடை", "மருத்துவமனை",
+                  "ஆலை", "குள", "ஏரி", "ஆற்", "சந்திப்பு", "ரயில்", "பஸ்", "பேருந்து", "டோல்", "சுங்க", "அணை", "தொழிற்சாலை", "மைதான", "பூங்கா")
+NEAR_ROAD = ("சாலை", "ரோடு", "பைபாஸ்", "நெடுஞ்சாலை", "மெயின்", "புறவழி", "மாவட்ட", "ரயில்", "பேருந்து", "பஸ்")
+
+
+def _place_rank():
+    try:
+        import allnews
+    except Exception:
+        return None
+    rank = {}
+    for w in getattr(allnews, "CITY_AREAS", []):
+        rank.setdefault(w, 0)      # city areas: never compared (0 = known, but no size)
+    for name in ("TOWNS", "NEIGHBOUR_TOWNS", "SOUTH_AND_OTHER_TOWNS"):
+        for w in getattr(allnews, name, []):
+            if not w.isascii():
+                rank[w] = 2
+    for w in getattr(allnews, "TN_DISTRICTS", ()):
+        rank[w] = 3
+    for w in getattr(allnews, "OTHER_PLACES", []) + getattr(allnews, "COIMBATORE_WORDS", []) + getattr(allnews, "CANON_PLACES", []):
+        if not w.isascii():
+            rank.setdefault(w, 1)      # other known villages / small places
+    areas = tuple(w for w in getattr(allnews, "CITY_AREAS", []) if not w.isascii())
+    for k in list(rank):
+        if areas and k.startswith(areas) and rank[k] < 2:
+            rank[k] = 0      # a city area has no size to compare
+    return rank
+
+
+def _near_stem(k):
+    """'ஆத்தூர்' -> 'ஆத்தூர' (matches ஆத்தூரில்), 'நெகமம்' -> 'நெகம' (matches நெகமத்தில்)"""
+    if k.endswith("ம்") and len(k) > 4:
+        return k[:-2]
+    return k[:-1] if k.endswith("\u0bcd") else k
+
+
+def _rank_of(word, rank):
+    best = None
+    for k, v in rank.items():
+        if " " not in k and word.startswith(_near_stem(k)) and (best is None or len(k) > len(best[0])):
+            best = (k, v)
+    return best
+
+
+def near_problems(text, rank=None):
+    """owner 13 Dec: 'X அருகே Y' must have the bigger place first - returns the wrong pairs"""
+    rank = _place_rank() if rank is None else rank
+    out = []
+    for m in NEAR_RE.finditer(text or ""):
+        x, y, nxt = m.group(1), m.group(2), (m.group(3) or "").strip()
+        if nxt.startswith(NEAR_ROAD) or y.startswith(NEAR_ROAD):
+            continue      # "ஆத்தூர் அருகே சேலம் சாலையில்" names a road, not a place order
+        if any(x.startswith(s) and y.startswith(b) for s, b in SMALLER_NEAR):
+            out.append(m.group(0).strip())
+            continue
+        if not rank:
+            continue
+        ry, rx = _rank_of(y, rank), _rank_of(x, rank)
+        if not ry or ry[1] < 2:
+            continue      # Y is not a known town / district - nothing to compare
+        if y == ry[0] and (ry[1] == 3 or nxt.startswith(("செல்லும்", "நோக்கி", "வழி", "செல்ல"))):
+            continue      # a bare district name after அருகே is a road / direction ("சமயபுரம் அருகே திருச்சி - சென்னை சாலையில்")
+        if x.endswith(("க்கு", "டம்", "ிடம்")):
+            continue      # "உறுப்பினருக்கு அருகில்" - not a place
+        if rx is None:
+            if not x.endswith(("ின்", "ன்", "து")) and not x.startswith(NEAR_NOT_PLACE):
+                out.append(m.group(0).strip())      # an unknown village before a known town
+        elif rx[1] and rx[1] < ry[1]:
+            out.append(m.group(0).strip())      # a town before its district
+    return out
+
+
 def validate(d, article, today_digits=("2026",)):
     p = []
     if not isinstance(d, dict):
@@ -451,6 +527,10 @@ def validate(d, article, today_digits=("2026",)):
     if phones:      # owner 13 Dec (Tirupur RN-717): nobody can note a phone number from a reel - the voice points to the caption
         p.append(f"reel_script reads out phone / contact numbers ({', '.join(phones[:3])}) - keep every contact number in the caption "
                  "only; in the voice say: 'தொடர்பு எண்கள், முழு விவரம் விவரப்பகுதியில் உள்ளன'")
+    near = near_problems(" ".join(str(d.get(k) or "") for k in ("reel_script", "tamil_headline", "caption")))
+    if near:      # owner 13 Dec: viewers correct a small village written before the big town
+        p.append(f"place order is wrong ({'; '.join(near[:3])}): in 'X அருகே Y' / 'X அடுத்த Y' X must be the BIGGER, well-known town "
+                 "and Y the smaller village - swap them, e.g. 'பெரிய ஊர் அருகே சிறிய கிராமத்தில்'")
     sp = d["slides_spec"]
     if sp.get("v") != 3:
         p.append("slides_spec.v must be 3")
