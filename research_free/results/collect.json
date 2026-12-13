@@ -3,53 +3,79 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/woman-duped-of-291-crore-by-a-friend-rs-arrested/4402646",
-  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/video-about-tvk-woman-sues-ntk-executive/4402599",
-  "candidate filter: collected=2",
-  "to write: 2 Trichy district candidates (max 2 stories)",
-  "round: top 2 of 2 candidates",
-  "candidates waiting: 2 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/video-about-t",
-  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/woman-duped-o",
+  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/mother-daughter-son-killed-in-bus-truck-collision/4402768",
+  "manual link added: https://tamil.samayam.com/tamil-nadu/news/villupuram-trichy-trains-to-get-130-kmph-speed-upgrade-rs-52-point-65-crore-project/articleshow/136706361.cms",
+  "manual link added: https://tamil.samayam.com/tamil-nadu/news/karaikal-trichy-demu-daily-train-travel-schedule-and-full-details/articleshow/136700664.cms",
+  "candidate filter: collected=3",
+  "to write: 3 Trichy district candidates (max 3 stories)",
+  "round: top 3 of 3 candidates",
+  "candidates waiting: 3 Trichy; time left 79 min",
+  "try (N) manual=True: https://tamil.samayam.com/tamil-nadu/news/karaikal-trichy-de",
+  "try (N) manual=True: https://tamil.samayam.com/tamil-nadu/news/villupuram-trichy-",
+  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/mother-daught",
   "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
   "posting job started at once",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
-  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 77 min",
-  "filed: 2 Trichy district stories (target 2), reels only",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 5})",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 7})",
+  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 3}, time left 77 min",
+  "filed: 3 Trichy district stories (target 3), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":2,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":3,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.6-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
-  "ok gemini/gemini-3-flash-preview (15s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
-  "switching away from gemini/gemini-3.5-flash for 10 min",
-  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
+  "ok gemini/gemini-3-flash-preview (9s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "ok gemini/gemini-3-flash-preview (10s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
+  "dead for this round: gemini/gemini-3-flash-preview",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
   "too large for groq/openai/gpt-oss-120b - skipped for 30 min",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
-  "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Please reduce the length of the messages or completion.\",\"type\":\"invalid_reque",
   "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_",
   "too large for groq/openai/gpt-oss-20b - skipped for 30 min",
+  "ok gemini/gemini-3.6-flash (18s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Please reduce the length of the messages or completion.\",\"type\":\"invalid_reque",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Please reduce the length of the messages or completion.\",\"type\":\"invalid_reque",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Please reduce the length of the messages or completion.\",\"type\":\"invalid_reque",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "ok anthropic/claude-haiku-5-5",
+  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
+  "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Please reduce the length of the messages or completion.\",\"type\":\"invalid_reque",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
@@ -57,25 +83,8 @@
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Please reduce the length of the messages or completion.\",\"type\":\"invalid_reque",
   "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Please reduce the length of the messages or completion.\",\"type\":\"invalid_reque",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "ok anthropic/claude-haiku-5-5",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Please reduce the length of the messages or completion.\",\"type\":\"invalid_reque",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Please reduce the length of the messages or completion.\",\"type\":\"invalid_reque",
@@ -83,117 +92,183 @@
  ],
  "stories": [
   {
-   "tamil_headline": "தில்லை நகரில் தோழியிடம் ரூ.2.91 கோடி மோசடி: பெண் கைது",
-   "english_headline": "Woman arrested for cheating friend of Rs 2.91 crore in Thillai Nagar, Trichy",
+   "tamil_headline": "திருச்சி சமயபுரத்தில் லாரி மோதி தாய், மகன், மகள் பலி",
+   "english_headline": "Trichy: lorry hits scooter at Samayapuram, mother and two children killed on the spot",
    "category": "Crime & Safety",
-   "location": "Thillai Nagar, Trichy city, Trichy district",
+   "location": "Samayapuram, Trichy district",
    "importance": "High",
-   "scope": "local",
+   "scope": "",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "மோசடி கைது",
-    "loc": "தில்லை நகர், திருச்சி",
-    "hl1": "தில்லை நகரில் ரூ.2.91 கோடி மோசடி",
-    "hl2": "தோழி அனுராதா கைது",
+    "cat": "சாலை விபத்து",
+    "loc": "சமயபுரம், திருச்சி மாவட்டம்",
+    "hl1": "சமயபுரத்தில் லாரி மோதி 3 பேர் பலி",
+    "hl2": "தாய், மகன், மகள் உயிரிழப்பு",
     "slides": [
      {
       "title": "என்ன நடந்தது?",
       "lines": [
-       "தில்லை நகரை சேர்ந்த ஷாகிராவிடம் <b>2.91 கோடி ரூபாய்</b> மோசடி",
-       "தோழி அனுராதா, தொழில் முதலீடு ஆசை காட்டினார்",
-       "10 நாட்களில் லாபத்துடன் பணம் திருப்பித் தருவதாக உறுதி"
+       "ஸ்கூட்டி மீது லாரி மோதி விபத்து",
+       "தாய், மகன், மகள் மூவரும் சம்பவ இடத்திலேயே <b>உயிரிழந்தனர்</b>",
+       "பழைய பால்பண்ணை அருகே நடந்தது"
       ]
      },
      {
-      "title": "பணம் திரும்பவில்லை",
+      "title": "யார் அவர்கள்?",
       "lines": [
-       "சில வாரங்கள் மட்டும் பணம் கொடுத்தார்",
-       "பின்னர் லாபத்தையும் முதலீட்டுத் தொகையையும் தரவில்லை",
-       "ஷாகிரா திருச்சி பொருளாதார குற்றப்பிரிவு போலீசில் புகார்"
+       "விஜயலட்சுமி, அவரது மகள் ஷாலினி, 10",
+       "மகன் சபரிநாதன், 7",
+       "அரியமங்கலத்தில் உள்ள தாய் வீட்டுக்குப் பின் சமயபுரம்"
       ]
      },
      {
-      "title": "கைது நடவடிக்கை",
+      "title": "போலீஸ் நடவடிக்கை",
       "lines": [
-       "போலீசார் வழக்குப் பதிவு செய்தனர்",
-       "<b>நேற்று முன்தினம்</b> இரவு அனுராதா கைது",
-       "அனுராதா மீது பல மோசடி வழக்குகள் நிலுவையில் உள்ளன"
+       "லாரி ஓட்டுநர் பன்னீர்செல்வம், கைது",
+       "திருச்சி மாநகர வடக்கு போக்குவரத்து போலீசார் விசாரணை",
+       "சேலத்தைச் சேர்ந்தவர் ஓட்டுநர்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "தில்லை நகரில் தோழியிடம் 2.91 கோடி ரூபாய் மோசடி செய்த பெண் கைது செய்யப்பட்டார். திருச்சி தில்லை நகரை சேர்ந்த ஷாகிரா, அழகு நிலையம் நடத்தி வருகிறார். அவரது தோழி சண்முகா நகரை சேர்ந்த அனுராதா, தொழில் முதலீடு ஆசை காட்டி பணம் பெற்றார். 25 ஆண்டுகளாக வெளிநாட்டுப் பொருட்களை மொத்தமாக வாங்கி விற்பதாகக் கூறினார். 1 லட்சம் ரூபாய் முதலீடு செய்தால் 10 நாட்களில் 1.10 லட்சம் ரூபாய் திருப்பித் தருவதாக உறுதி அளித்தார். இதை நம்பிய ஷாகிரா 2.91 கோடி ரூபாயை கொடுத்தார். சில வாரங்கள் மட்டும் பணம் கொடுத்த அனுராதா, பின்னர் லாபத்தையோ முதலீட்டுத் தொகையையோ தராமல் காலம் தாழ்த்தினார். ஷாகிரா திருச்சி பொருளாதார குற்றப்பிரிவு போலீசில் புகார் அளித்தார். வழக்குப் பதிவு செய்த போலீசார் நேற்று முன்தினம் இரவு அனுராதாவை கைது செய்தனர். அனுராதா மீது திருச்சி மாநகர குற்றப்பிரிவு போலீசில் பல மோசடி வழக்குகள் நிலுவையில் உள்ளன. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 தில்லை நகரில் தோழியிடம் ரூ.2.91 கோடி மோசடி: பெண் கைது\n💰 1 லட்சம் ரூபாய் முதலீடு செய்தால் 10 நாட்களில் 1.10 லட்சம் ரூபாய் திருப்பித் தருவதாக உறுதி அளித்தார். ஷாகிரா ரூ.2.91 கோடியைக் கொடுத்தார்.\n👮 ஷாகிரா திருச்சி பொருளாதார குற்றப்பிரிவு போலீசில் புகார் அளித்தார். வழக்குப் பதிவு செய்த போலீசார் நேற்று முன்தினம் இரவு அனுராதாவை கைது செய்தனர்.\n⚠️ அனுராதா மீது திருச்சி மாநகர குற்றப்பிரிவு போலீசில் பல்வேறு மோசடி வழக்குகள் நிலுவையில் உள்ளன.\n📢 இந்த மோசடி பற்றி உங்கள் குடும்பத்தினர் அனைவருக்கும் எச்சரிக்கையாக அனுப்புங்கள்.\n\n📰 முழு விவரம்:\nதிருச்சி தில்லை நகரை சேர்ந்த அழகு நிலைய உரிமையாளர் ஷாகிரா, என்பவரிடம் அவரது தோழி அனுராதா, தொழில் முதலீடு ஆசை காட்டி ரூ.2.91 கோடி மோசடி செய்தார். சண்முகா நகரை சேர்ந்த அனுராதா, 25 ஆண்டுகளாக வெளிநாட்டுப் பொருட்களை மொத்தமாக வாங்கி விற்பதாகக் கூறினார்.\n\n⏳ சில வாரங்கள் மட்டும் பணம் கொடுத்த அனுராதா, பின்னர் லாபத்தையோ முதலீட்டுத் தொகையையோ தராமல் காலம் தாழ்த்தினார்.\nTrichy Rs 2.91 crore fraud, woman arrested | Trichy news\n📍 தில்லை நகர், திருச்சி மாவட்டம் | 13 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #ThillaiNagar #TrichyNews #திருச்சி",
-   "prompts": "A Tamil Nadu police jeep parked on a quiet Thillai Nagar street in Trichy at dusk, with two police constables in khaki uniform walking beside it toward a two-storey house with a tiled roof and a painted gate, seen from behind at a distance. Nearby are a few two-wheelers and a row of residential buildings with neat compound walls and potted plants. The sky is a deep blue-to-orange evening glow with a few clouds, and the streetlights are just coming on, giving warm light and crisp shadows on the road. The scene is calm and serious in mood, with muted but natural tones: the khaki uniforms, the cream and grey walls, the green of the trees. Shot as a professional DSLR photo with a 35 mm lens at eye level, the police jeep large and in the centre of the frame, a clean road in the foreground. No people's faces visible, no text or signboards. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up, shallow-focus view of a neat stack of official case files and loose printed documents laid on a wooden table in a police station room in Trichy, with a khaki police cap placed beside them and a blurred ceiling fan above. Soft warm indoor light from a tube light and a window, with a bright patch of afternoon sun falling across the papers. Colours are muted but rich: the brown wood, the white paper, the olive-green and khaki of the uniform, and a faint red of a file cover. The mood is calm and sober. Shot as a professional DSLR photo with a 50 mm lens, the papers large and central in the frame, a clean blurred foreground edge. No readable text, no names, no faces. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamalar.com/news/tamil-nadu-news/woman-duped-of-291-crore-by-a-friend-rs-arrested/4402646",
-   "published": "2026-12-13T19:36:42+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script has 109 words; need 66-103 (the key facts once each, in about 40-60 seconds; every other detail goes in the caption's 📰 முழு விவரம் block); caption misses facts of the article (put every one in 📰 முழு விவரம்): 322, ('{'title': 'இதையும் படிங்க', 'maincat': 'பெங்களூரு', 'maincat'); 4401832 ('{'title': 'இதையும் படிங்க', 'maincat': 'பெங்களூரு', 'maincat'); 12 ('{'title': 'இதையும் படிங்க', 'maincat': 'பெங்களூரு', 'maincat'); 18 ('{'title': 'இதையும் படிங்க', 'maincat': 'பெங்களூரு', 'maincat'); 19 ('{'title': 'இதையும் படிங்க', 'maincat': 'பெங்களூரு', 'maincat'); 600 ('{'title': 'இதையும் படிங்க', 'maincat': 'பெங்களூரு', 'maincat')",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 2 validator problem(s)",
+   "reel_script": "சமயபுரம் அருகே லாரி மோதி தாய், மகன், மகள் மூவர் உயிரிழந்தனர். இன்று டிசம்பர் 13ஆம் தேதி மதியம் நடந்த இந்த விபத்தில் மூவரும் சம்பவ இடத்திலேயே இறந்தனர். அரியமங்கலத்தில் உள்ள தாய் வீட்டுக்கு வந்த விஜயலட்சுமி, மகன் சபரிநாதன் (7 வயது), மகள் ஷாலினி (10 வயது), ஆகியோருடன் ஸ்கூட்டியில் சமயபுரம் திரும்பினார். பழைய பால்பண்ணை அருகே, காந்தி மார்க்கெட் நோக்கிச் சென்ற லாரியை அவர் முந்த முயன்றபோது, லாரி ஸ்கூட்டி மீது மோதியது. இதில் மூவரும் உயிரிழந்தனர். திருச்சி மாநகர வடக்கு போக்குவரத்து போலீசார் சேலத்தைச் சேர்ந்த லாரி ஓட்டுநர் பன்னீர்செல்வம், என்பவரைக் கைது செய்து விசாரிக்கின்றனர். தினமும் அந்தச் சாலையில் பயணிப்பவர்களுக்கு, கவனமாக இருக்க இதை அனுப்புங்கள். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 சமயபுரத்தில் லாரி மோதி தாய், மகன், மகள் பலி\n👮 நடவடிக்கை: திருச்சி மாநகர வடக்கு போக்குவரத்து போலீசார், சேலத்தைச் சேர்ந்த லாரி ஓட்டுநர் பன்னீர்செல்வம், என்பவரைக் கைது செய்து விசாரிக்கின்றனர்.\n📍 இடம்: பழைய பால்பண்ணை அருகே, சமயபுரம், திருச்சி மாவட்டம்\n🗓️ நாள்: டிசம்பர் 13, 2026 (ஞாயிற்றுக்கிழமை)\n🕘 நேரம்: மதியம்\n📢 தினமும் அந்தச் சாலையில் பயணிப்பவர்களுக்கு, கவனமாக இருக்க இதை அனுப்புங்கள்.\n\n📰 முழு விவரம்:\nதிருச்சி மாவட்டம் சமயபுரம், அண்ணாநகரைச் சேர்ந்த மணிகண்டன், சமயபுரம் கோவில் அருகே பொம்மைக் கடை வைத்துள்ளார். அவரது மனைவி விஜயலட்சுமி, மகள் ஷாலினி (10 வயது), மகன் சபரிநாதன், 7.\nஇன்று (டிச. 13) மதியம், அரியமங்கலத்தில் உள்ள தாய் வீட்டுக்கு வந்திருந்த விஜயலட்சுமி, பிள்ளைகளுடன் ஸ்கூட்டியில் சமயபுரம் புறப்பட்டார். பழைய பால்பண்ணை அருகே, காந்தி மார்க்கெட் நோக்கிச் சென்ற லாரியை முந்த முயன்றபோது, ஸ்கூட்டி மீது லாரி மோதியது. விஜயலட்சுமி, ஷாலினி, சபரிநாதன் மூவரும் சம்பவ இடத்திலேயே உயிரிழந்தனர்.\n\nTrichy Samayapuram lorry accident, mother and two children killed | Trichy news\n📍 சமயபுரம், திருச்சி மாவட்டம் | 13 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Samayapuram #TrichyNews #திருச்சி",
+   "prompts": "A Tamil Nadu traffic police constable in khaki uniform stands beside a large lorry parked at the roadside of a busy Trichy road in Samayapuram, while a few onlookers stand far back near the pavement. Behind them is the low-rise shops and boundary wall of the area near the Samayapuram temple, with a row of green trees along the road. The soft, muted light of a clear early-afternoon sky falls across the scene, with calm and respectful tones. A professional DSLR photo, 35 mm lens, eye-level view, with the lorry and police officer large and centred in the frame and a clean road in the foreground. The mood is solemn and sober. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up detail of a damaged scooter lying on the tarmac of a Trichy road, its front panel dented and bent, with a crumpled red-and-black helmet and scattered debris nearby. The road surface shows dark skid marks and a painted white divider line. The light is soft and muted, with a calm, respectful tone. Shot with a professional DSLR, 35 mm lens, slightly high angle, the scooter large and centred, with the sharp grey asphalt and a blurred pavement edge in the background. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamalar.com/news/tamil-nadu-news/mother-daughter-son-killed-in-bus-truck-collision/4402768",
+   "published": "2026-12-13T20:59:02+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): 267, ('{'title': 'இதையும் படிங்க', 'maincat': 'சென்னை', 'maincatid''); 4401048 ('{'title': 'இதையும் படிங்க', 'maincat': 'சென்னை', 'maincatid''); 11 ('{'title': 'இதையும் படிங்க', 'maincat': 'சென்னை', 'maincatid''); 12 ('{'title': 'இதையும் படிங்க', 'maincat': 'சென்னை', 'maincatid''); 21 ('{'title': 'இதையும் படிங்க', 'maincat': 'சென்னை', 'maincatid''); 29 ('{'title': 'இதையும் படிங்க', 'maincat': 'சென்னை', 'maincatid'')",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797174615/trichy360/byjrg0drbpgiort9yxn6.jpg#ai",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797174619/trichy360/lko2nlf4fmdyqd4mrynd.jpg#ai"
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797188899/trichy360/g8ndi8yjto0hwwiyggwf.jpg#ai",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797188901/trichy360/bchn8tr5zmk2huxssvzg.jpg#ai"
    ]
   },
   {
-   "tamil_headline": "திருச்சி துரைமுருகன் மீது பெண் பற்றி வீடியோ வழக்கு",
-   "english_headline": "Case against Trichy's Durai Murugan over video on a woman",
-   "category": "Crime & Safety",
-   "location": "Chennai, Trichy district",
+   "tamil_headline": "காரைக்கால்–திருச்சி தினசரி DEMU ரயில்: கட்டணம் ரூ.10 முதல் ரூ.35 வரை",
+   "english_headline": "Karaikal to Trichy daily DEMU train: fares Rs.10 to Rs.35, full timetable",
+   "category": "Roads & Transport",
+   "location": "Karaikal to Trichy route, Trichy district",
    "importance": "Medium",
    "scope": "district",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "வழக்கு பதிவு",
-    "loc": "சென்னை",
-    "hl1": "பெண் பற்றி வீடியோ: நிர்வாகி மீது வழக்கு",
-    "hl2": "சாட்டை துரைமுருகன் மீது",
+    "cat": "ரயில் சேவை",
+    "loc": "காரைக்கால் – திருச்சி",
+    "hl1": "காரைக்கால்–திருச்சி தினசரி DEMU ரயில்",
+    "hl2": "கட்டணம் ரூ.10 முதல் ரூ.35",
     "slides": [
      {
-      "title": "என்ன நடந்தது?",
+      "title": "எந்த ரயில்?",
       "lines": [
-       "பெண் பற்றி சர்ச்சையாக பேசி வீடியோ வெளியிட்டதாகப் புகார்",
-       "சாட்டை துரைமுருகன், மீது வழக்குப்பதிவு",
-       "சென்னை மத்திய குற்றப்பிரிவு போலீசார் வழக்குப்பதிவு"
+       "காரைக்கால் – திருச்சிராப்பள்ளி தினசரி DEMU ரயில்",
+       "சாதாரண வகை 8 பெட்டிகள் கொண்ட ரயில்",
+       "ரயில் எண்கள் <b>76825 / 76826</b>"
       ]
      },
      {
-      "title": "யார் இவர்?",
+      "title": "கட்டணம்",
       "lines": [
-       "திருச்சி மாவட்டத்தைச் சேர்ந்தவர்",
-       "நாம் தமிழர் கட்சியின் கொள்கை பரப்புச் செயலர்",
-       "'சாட்டை' யு டியூப் சேனலை நடத்துகிறார்"
+       "குறைந்தபட்சக் கட்டணம் <b>ரூ.10</b>",
+       "முழுப் பயணத்துக்கு அதிகபட்சம் <b>ரூ.35</b>",
+       "காரைக்கால் முதல் திருச்சி வரை"
       ]
      },
      {
-      "title": "சட்டம், எதிர்வினை",
+      "title": "நேரம்",
       "lines": [
-       "தமிழக பெண்கள் வன்கொடுமை சட்டத்தின் கீழ் வழக்கு",
-       "வழக்குப்பதிவுக்கு அதிமுக கண்டனம்",
-       "எதிர்க்கட்சிகளை வழக்குகளால் அடக்குவதாக குற்றச்சாட்டு"
+       "காரைக்காலில் காலை <b>6.35</b> மணிக்குப் புறப்படும்",
+       "திருச்சிக்கு காலை <b>11.20</b> மணிக்கு வந்து சேரும்",
+       "திருச்சியில் மாலை <b>4.45</b> மணிக்குப் புறப்படும்"
+      ]
+     },
+     {
+      "title": "இணைப்பு",
+      "lines": [
+       "நாகப்பட்டினத்தில் 30 நிமிடக் காத்திருப்பு",
+       "காலை <b>7.18</b> மணி திருச்சி ரயிலில் ஏறலாம்",
+       "இந்த இணைப்பு வசதி திருச்சி மார்க்கத்தில் மட்டும்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சியைச் சேர்ந்த நாம் தமிழர் கட்சி நிர்வாகி மீது வழக்குப்பதிவு செய்யப்பட்டுள்ளது. சாட்டை துரைமுருகன், பெண் ஒருவர் பற்றி சர்ச்சையாகப் பேசி சமூக வலைதளத்தில் வீடியோ வெளியிட்டதாகப் புகார் எழுந்தது. இதன் அடிப்படையில் சென்னை மத்திய குற்றப்பிரிவு போலீசார் அவர் மீது தமிழக பெண்கள் வன்கொடுமை சட்டத்தின் கீழ் நேற்று வழக்குப்பதிவு செய்தனர். துரைமுருகன் நாம் தமிழர் கட்சியின் கொள்கை பரப்புச் செயலராக உள்ளார். அவர் 'சாட்டை' என்ற யு டியூப் சேனலையும் நடத்தி வருகிறார். இந்த வழக்குப்பதிவுக்கு அதிமுக கண்டனம் தெரிவித்துள்ளது. எதிர்க்கட்சிகளின் விமர்சனங்களை வழக்குகளால் அடக்க தவெக அரசு முயல்வதாக அக்கட்சி குற்றம் சாட்டியுள்ளது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 பெண் பற்றி வீடியோ: நாம் தமிழர் நிர்வாகி சாட்டை துரைமுருகன் மீது வழக்கு\n👮 நடவடிக்கை: தமிழக பெண்கள் வன்கொடுமை சட்டத்தின் கீழ் நேற்று வழக்குப்பதிவு\n📍 இடம்: சென்னை\n\n📰 முழு விவரம்:\nபெண் ஒருவர் பற்றி சர்ச்சையாகப் பேசி சமூக வலைதளத்தில் வீடியோ வெளியிட்டதாக நாம் தமிழர் கட்சியின் கொள்கை பரப்புச் செயலர் 'சாட்டை' துரைமுருகன், மீது சென்னை மத்திய குற்றப்பிரிவு போலீசார் வழக்குப்பதிவு செய்தனர்.\n\nதுரைமுருகன் திருச்சி மாவட்டத்தைச் சேர்ந்தவர்; 'சாட்டை' என்ற யு டியூப் சேனலையும் நடத்துகிறார்.\nஇந்த வழக்குப்பதிவுக்கு அதிமுக கண்டனம் தெரிவித்துள்ளது; எதிர்க்கட்சிகளின் விமர்சனங்களை வழக்குகளால் அடக்க தவெக அரசு முயல்வதாக அக்கட்சி அறிக்கையில் கூறியுள்ளது.\nCase against Naam Tamilar functionary over video on woman | Trichy news\n📍 சென்னை, திருச்சி மாவட்டம் | 13 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி",
-   "prompts": "A Chennai Central Crime Branch police officer in khaki uniform stands at the gate of a Tamil Nadu police station building in Chennai, filing a case register at a desk just inside, with a tall government building facade behind him. Bright morning sun falls across the pale yellow and cream painted walls, and a few tall green neem trees line the road outside. Two policemen in khaki shirts and caps are seen from behind, far away, near a white and blue police jeep parked at the entrance. The main subject, the officer with a file folder held open, is large and centred in the frame, slightly turned from the camera so no face is clearly visible. The colours are vivid but natural: khaki uniforms, deep green trees, bright blue sky with a few clouds. Strong light and shadow define the building's columns and steps, with crisp detail. The mood is serious and official, not dramatic. Professional DSLR, 35 mm lens, eye level, clean simple foreground of the entrance steps. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of an open government case register on a wooden desk inside a Tamil Nadu police office, with a pen resting across the page and a steel desk lamp beside it. Soft warm light from a window falls across the paper, with clear detail on the ruled lines and the handwritten entries blurred so no words are readable. Beside the register, a stack of closed files and a brass paperweight add depth. Behind the desk, a khaki-uniformed policeman sits far back, slightly out of focus, seen from behind. Colours are rich and natural: cream paper, dark wood, khaki and brass tones with soft shadows. The mood is calm and sober. Professional DSLR, 35 mm lens, shallow depth of field, eye level, main object large and centred. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamalar.com/news/tamil-nadu-news/video-about-tvk-woman-sues-ntk-executive/4402599",
-   "published": "2026-12-13T19:22:52+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: hl1 (the first headline on screen) must name the place 'சென்னை', e.g. 'சென்னை: ...' or 'சென்னை-இல் ...' - viewers share news of their own area",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 11 attempt(s), 1 validator problem(s)",
+   "reel_script": "காரைக்கால் முதல் திருச்சி வரை தினசரி டி இ எம் யூ ரயில் இயக்கப்படுகிறது. இந்த ரயிலில் குறைந்தபட்சக் கட்டணம் ரூ.10, அதிகபட்சக் கட்டணம் ரூ.35 மட்டுமே. காரைக்காலில் காலை 6.35 மணிக்குப் புறப்படும் ரயில், திருச்சிக்கு காலை 11.20 மணிக்கு வந்து சேரும். திருச்சியிலிருந்து மாலை 4.45 மணிக்குப் புறப்பட்டு காரைக்காலுக்கு இரவு 9.20 மணிக்குச் சென்றடையும். நாகப்பட்டினத்தில் 30 நிமிடக் காத்திருப்புக்குப் பிறகு, காலை 7.18 மணிக்குப் புறப்படும் திருச்சி ரயிலில் பயணிகள் ஏறிக்கொள்ளலாம். இந்த இணைப்பு வசதி திருச்சி மார்க்கத்தில் மட்டுமே உள்ளது. தினசரிப் பயணிகளுக்கு இந்த ரயில் பெரும் பயனளிக்கும். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚆 காரைக்கால் – திருச்சி தினசரி DEMU ரயில்: கட்டணம் ரூ.10 முதல் ரூ.35 வரை\n💰 குறைந்தபட்சக் கட்டணம் ரூ.10, முழுப் பயணத்துக்கு அதிகபட்சக் கட்டணம் ரூ.35.\n🕘 காரைக்கால் → திருச்சி: காலை 6.35 மணிக்குப் புறப்பட்டு 11.20 மணிக்குத் திருச்சி.\n🕘 திருச்சி → காரைக்கால்: மாலை 4.45 மணிக்குப் புறப்பட்டு இரவு 9.20 மணிக்குக் காரைக்கால்.\n\n📰 முழு விவரம்:\nகாரைக்கால் – திருச்சிராப்பள்ளி வழித்தடத்தில் தினமும் மூன்று பயணிகள் ரயில் சேவைகள் இயக்கப்படுகின்றன. இதில் சாதாரண வகை 8 பெட்டிகள் கொண்ட DEMU ரயில் (76825 / 76826) தினமும் இயக்கப்படுகிறது. திருச்சியிலிருந்து காலையில் இரண்டு ரயில்களும், காரைக்காலிலிருந்து காலையிலும், திருச்சியிலிருந்து மாலையிலும் ரயில்கள் புறப்படுகின்றன.\n\n📍 வழியில் நிறுத்தங்கள்: திருமலைராயன்பட்டிணம், நாகூர், வெளிப்பாளையம், நாகப்பட்டினம், வேளாங்கண்ணி, அந்தனப்பேட்டை, சிக்கல், கீழ்வேளூர், திருவாரூர், நீடாமங்கலம், தஞ்சாவூர், பூதலூர், திருவெறும்பூர், பொன்மலை உள்ளிட்ட ஊர்கள்.\n🔁 நாகப்பட்டினத்தில் காலை 6.48 மணிக்கு வந்து 30 நிமிடக் காத்திருப்புக்குப் பிறகு, காலை 7.18 மணிக்குப் புறப்படும் திருச்சி ரயிலில் ஏறலாம். இந்த இணைப்பு வசதி திருச்சி மார்க்கத்தில் மட்டும் உள்ளது.\nKaraikal to Trichy daily DEMU train fare Rs.10-35 | Trichy news\n📍 காரைக்கால் – திருச்சி | 14 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Karaikal #ரயில் #TrichyNews",
+   "prompts": "An 8-coach ordinary-class DEMU passenger train stands at a Trichy railway platform in early morning light, its carriages painted in bright red and white with the windows open and commuters with cloth bags and bundles stepping on from behind. A tall platform roof with iron pillars shades the scene, and a clear deep-blue sky with a few clouds shows above. Colours are vivid, the light is warm golden sunrise, and the mood is calm and busy. Shot as a professional DSLR photo, 35 mm, eye level, with the train large and centred and a clean platform edge in the foreground. Several passengers are seen from behind or far away, with saree and shirt colours clearly visible. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of a railway ticket counter window at a Tamil Nadu station, with a row of small paper tickets and a hand of a commuter from behind holding a few coins and notes over the counter ledge. Behind the counter a rack of printed ticket stock and a fan hang in soft light, the interior painted in cream and green. Warm morning light falls through a side window, and the mood is calm and everyday. Shot as a professional DSLR photo, 35 mm, slightly high angle, the counter large and centred with a clean foreground of the ledge. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of a Trichy railway station platform from a different angle, with the DEMU train standing on the track beside a row of concrete platform benches. Commuters with bags wait in small groups far away, some in sarees of bright colours and men in white shirts and lungis, and a station clock and green-painted pillars are visible. Bright morning sun with long soft shadows across the platform and a clear blue sky. Vivid natural colours, crisp detail, professional DSLR photo, 35 mm, eye level, the train centred and large with a clean platform edge in the foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://tamil.samayam.com/tamil-nadu/news/karaikal-trichy-demu-daily-train-travel-schedule-and-full-details/articleshow/136700664.cms",
+   "published": "2026-12-13T17:44:22+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): 06 ('இந்த ரயிலில் பயணம் செய்யக் குறைந்தபட்சக் கட்டணமாக 10 ரூபாயும'); 44 ('இந்த ரயிலில் பயணம் செய்யக் குறைந்தபட்சக் கட்டணமாக 10 ரூபாயும'); 55 ('இந்த ரயிலில் பயணம் செய்யக் குறைந்தபட்சக் கட்டணமாக 10 ரூபாயும'); 07 ('இந்த ரயிலில் பயணம் செய்யக் குறைந்தபட்சக் கட்டணமாக 10 ரூபாயும'); 03 ('இந்த ரயிலில் பயணம் செய்யக் குறைந்தபட்சக் கட்டணமாக 10 ரூபாயும'); 27 ('இந்த ரயிலில் பயணம் செய்யக் குறைந்தபட்சக் கட்டணமாக 10 ரூபாயும')",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797174627/trichy360/bzjk6iuzmqlpa9qioylw.jpg#ai",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797174630/trichy360/wboetoy9khjg4gigenom.jpg#ai"
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797188942/trichy360/gvzjlj0oxhfoqtmkodok.jpg#ai",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797188957/trichy360/kxwqygmx4lgkdcazos60.jpg#ai",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797188960/trichy360/ueuagb80ji9dsrapfcp4.jpg#ai"
+   ]
+  },
+  {
+   "tamil_headline": "திருச்சி மாவட்டத்தில் ரயில் பாதையில் 15 சுரங்கப்பாதைகள்: ரூ.52.65 கோடியில் டெண்டர் அறிவிப்பு",
+   "english_headline": "15 pedestrian subways on Villupuram-Trichy route under Rs 52.65 crore tender by Southern Railway; trains to run at 130 km/h after works",
+   "category": "Roads & Transport",
+   "location": "Villupuram-Trichy Chord Line route, Trichy district",
+   "importance": "Medium",
+   "scope": "district",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "ரயில் பாதை",
+    "loc": "திருச்சி மாவட்டம்",
+    "hl1": "திருச்சி வழியில் 15 சுரங்கப்பாதைகள்",
+    "hl2": "ரூ.52.65 கோடி, டிச. 31",
+    "slides": [
+     {
+      "title": "என்ன திட்டம்?",
+      "lines": [
+       "விழுப்புரம் – திருச்சி கார்டு லைன் வழித்தடத்தில் 15 பாதசாரி",
+       "லெவல் கிராசிங் இடங்களுக்குப் பதிலாக அமைக்கப்படும்",
+       "தெற்கு ரயில்வேயின் திருச்சி கோட்டம் டெண்டர் வெளியிட்டுள்ளது"
+      ]
+     },
+     {
+      "title": "மதிப்பு, காலக்கெடு",
+      "lines": [
+       "மதிப்பீடு <b>ரூ.52.65 கோடி</b>",
+       "விண்ணப்பிக்க கடைசி நாள் <b>டிசம்பர் 31, 2026</b>",
+       "பணிகளை <b>12 மாதங்களுக்குள்</b> முடிக்க இலக்கு"
+      ]
+     },
+     {
+      "title": "ரயில் வேகம்",
+      "lines": [
+       "தற்போது மணிக்கு <b>110 கி.மீ.</b> வேகத்தில் ரயில்கள் இயக்கம்",
+       "சுரங்கப்பாதை பணிகள் முடிந்த பின் <b>130 கி.மீ.</b>",
+       "பயண நேரம் குறையும் என எதிர்பார்ப்பு"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "விழுப்புரம் – திருச்சி வழித்தடத்தில் 15 பாதசாரி சுரங்கப்பாதைகள் அமைக்கப்பட உள்ளன. இதற்கான டெண்டரை தெற்கு ரயில்வேயின் திருச்சி கோட்டம் வெளியிட்டுள்ளது. மொத்த மதிப்பீடு ரூ.52.65 கோடி. விண்ணப்பிக்க கடைசி நாள் டிசம்பர் 31, 2026. சென்னை – திருச்சி – தென் மாவட்டங்களை இணைக்கும் இந்த கார்டு லைன் வழித்தடம் முக்கியமானது. லெவல் கிராசிங் இடங்களுக்குப் பதிலாக இந்தச் சுரங்கப்பாதைகள் அமைக்கப்படும். தற்போது இந்த வழியில் மணிக்கு 110 கிலோமீட்டர் வேகத்தில் ரயில்கள் இயக்கப்படுகின்றன. சுரங்கப்பாதை பணிகள் முடிந்த பின், ரயில்களை மணிக்கு 130 கிலோமீட்டர் வேகத்தில் இயக்கத் திட்டம் உள்ளது. இதனால் பயண நேரம் குறையும் என எதிர்பார்க்கப்படுகிறது. இந்தப் பணிகளை 12 மாதங்களுக்குள் முடிக்க இலக்கு நிர்ணயிக்கப்பட்டுள்ளது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚆 திருச்சி வழித்தடத்தில் 15 சுரங்கப்பாதைகள்: ரூ.52.65 கோடி டெண்டர்\n🗓️ விண்ணப்பிக்க கடைசி நாள்: டிசம்பர் 31, 2026\n🔖 இந்த விவரங்களை Save செய்து வைத்துக்கொள்ளுங்கள்.\n\n📰 முழு விவரம்:\nவிழுப்புரம் – திருச்சிராப்பள்ளி கார்டு லைன் வழித்தடத்தில் 15 பாதசாரி சுரங்கப்பாதைகள் அமைக்கப்பட உள்ளன. லெவல் கிராசிங் இடங்களுக்குப் பதிலாக இவை அமைக்கப்படும். இதற்கான ரூ.52.65 கோடி மதிப்பிலான டெண்டரை தெற்கு ரயில்வேயின் திருச்சிராப்பள்ளி கோட்டம் வெளியிட்டுள்ளது. கார்டு லைன் வழித்தடத்தில் ரயில் பாதுகாப்பு வேலிகள் மற்றும் லெவல் கிராசிங் இடங்களுக்குப் பதிலாக சுரங்கப்பாதைகள் அமைக்கும் பணிகளும் இதில் அடங்கும். தற்காலிக இரும்பு கர்டர்கள் தயாரித்து விநியோகிக்கும் பணியும் இதில் சேர்க்கப்பட்டுள்ளது. திருச்சி கோட்டத்தின் வடக்குப் பிரிவில் 14 புதிய பாதசாரி சுரங்கப்பாதைகளுக்கான விரிவான திட்ட அறிக்கை (DPR) தயாரிக்கும் பணியும் இந்த டெண்டரில் உள்ளது.\n🚆 தற்போது மணிக்கு 110 கி.மீ. வேகத்தில் ரயில்கள் இயக்கப்படுகின்றன. சுரங்கப்பாதைப் பணிகள் முழுமையடைந்த பின் மணிக்கு 130 கி.மீ. வேகத்தில் ரயில்களை இயக்கத் திட்டம். இதனால் சென்னை – திருச்சி – தென் மாவட்டங்களுக்கான பயண நேரம் கணிசமாகக் குறையும்.\n\n⏳ பணிகளை 12 மாதங்களுக்குள் முடிக்க இலக்கு\nTrichy 15 subways Villupuram route, Rs 52.65 crore tender | Trichy news\n📍 திருச்சி மாவட்டம் | 14 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #ரயில்",
+   "prompts": "A Southern Railway track-side crew in high-visibility vests stands beside a railway level-crossing gate on the Villupuram-Trichy Chord Line, as a train-track corridor stretches into the distance under bright morning sun. The setting is a rural stretch of railway in Trichy district, with two parallel steel rails running across a gravel bed and a red-and-white painted level-crossing gate lowered across a narrow village road, flanked by green palm trees and dry grass. Two or three workers in orange and yellow safety vests and hard hats are seen from behind and far away, one pointing toward the track while another checks a rolled plan sheet. A few bicycles lean against the gate post. The mood is clear and purposeful, with bright blue sky, a few soft clouds, warm golden sunlight and crisp shadows across the tracks. Professional DSLR photo, 35 mm lens, eye level, the crew large and central, clean foreground of gravel rails, no readable text or signboards. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail of heavy precast concrete box sections and stacked temporary steel girders lying beside a railway track, prepared for building a pedestrian subway under the rail line on the Villupuram-Trichy route. The steel girders are rust-coloured and rich in texture, laid across a gravel and sleeper yard, with a few rolled steel bars and a yellow-painted lifting hook in sharp focus in the foreground. In the background, a single railway worker in a bright orange vest stands far away beside the track, slightly out of focus. Warm morning sunlight casts long shadows, the sky is a clear deep blue, green trees line the edge of the yard. Vivid but natural colours, high detail on the metal surfaces, a calm and constructive mood. Professional DSLR photo, 35 mm lens, slightly high angle, the concrete and girders large and centred, no readable text or markings. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://tamil.samayam.com/tamil-nadu/news/villupuram-trichy-trains-to-get-130-kmph-speed-upgrade-rs-52-point-65-crore-project/articleshow/136706361.cms",
+   "published": "2026-12-13T22:48:07+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: slides_spec.loc 'திருச்சி மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area); caption misses facts of the article (put every one in 📰 முழு விவரம்): 52,64,53,852 ('இப்பணிகளின்போது ரயில் போக்குவரத்து பாதிக்கப்படாமல் இருக்கத் '); 79 ('இப்பணிகளின்போது ரயில் போக்குவரத்து பாதிக்கப்படாமல் இருக்கத் ')",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 2 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797188967/trichy360/dfvffv1ruwefvdpfk1m5.jpg#ai",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797188972/trichy360/cst4vclteyytvs1svens.jpg#ai"
    ]
   }
  ]
