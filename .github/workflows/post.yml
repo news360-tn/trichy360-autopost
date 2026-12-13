@@ -287,7 +287,7 @@ jobs:
           fi
 
   again:      # owner 16 Nov: GitHub skips most scheduled runs - a live run starts the next one (owner 18 Nov: always, the whole day),
-              # and its watchdog starts rasipalan (6:40), gold (9:40), the afternoon gold check (15:40) and an overdue news round
+              # and its watchdog starts rasipalan (5:05), gold (9:40), the afternoon gold check (15:40) and an overdue news round
     needs: [check, post]
     if: always() && github.event_name != 'pull_request'
     runs-on: ubuntu-24.04

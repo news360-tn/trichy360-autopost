@@ -13,7 +13,7 @@ OLD = [("completed", ist(0, 1) - d.timedelta(hours=8))]      # last run long ago
 
 class Watchdog(unittest.TestCase):
     def test_rasipalan_from_6_43(self):
-        self.assertEqual(W.decide(ist(6, 30), False, None, OLD, OLD, "", None), [])
+        self.assertEqual(W.decide(ist(4, 30), False, None, OLD, OLD, "", None), [])      # owner 14 Dec: the watchdog slot opens at 5:05 (was 6:43)
         self.assertEqual(W.decide(ist(6, 50), False, None, OLD, OLD, "", None), ["rasipalan.yml"])
         self.assertEqual(W.decide(ist(6, 50), True, None, OLD, OLD, "", None), [])          # posted: nothing
         self.assertEqual(W.decide(ist(8, 35), False, None, OLD, OLD, "", None), ["rasipalan.yml"])
@@ -43,7 +43,7 @@ class Watchdog(unittest.TestCase):
 class Times(unittest.TestCase):
     def test_rasipalan_starts_6_40(self):
         src = (ROOT / "rasipalan" / "rasi_daily.py").read_text(encoding="utf-8")
-        self.assertIn('START_AT = os.environ.get("START_AT", "06:40")', src)
+        self.assertIn('START_AT = os.environ.get("START_AT", "05:00")', src)      # owner 14 Dec: was 06:40
         self.assertIn('cron: "5 1 * * *"', (ROOT / ".github/workflows/rasipalan.yml").read_text(encoding="utf-8"))
 
     def test_gold_pm_schedule(self):

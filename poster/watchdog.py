@@ -1,6 +1,6 @@
 """owner 18 Nov: GitHub skipped / delayed most scheduled runs (17-18 Nov: rasipalan at 3 PM, gold at 6 PM instead of 7:31 / 9:40 AM).
 The posting job keeps itself running all day (a live run starts the next one), so it starts the daily jobs when they are due:
-  rasipalan  from 06:43 IST until today's post is saved for every page of this repo (sources publish by about 06:30)
+  rasipalan  from 05:05 IST (owner 14 Dec: was 06:43) until today's post is saved for every page of this repo (the job polls the sources until they have it)
   gold rate  from 09:40 IST until today's post is saved (MJDTA fixes the rate at 9:30 AM)
   afternoon gold check  from 15:40 IST (MJDTA fixes it again at 3:30 PM) until today's afternoon check is saved
   news round when the last collection round started more than 4 h 15 min ago
@@ -242,7 +242,7 @@ def decide(now, rasi, gold, rasi_runs, gold_runs, round_wf, round_runs, pm=None,
     todo = []
     if paused:      # owner 21 Nov: Instagram paused this page - no rasipalan / gold try now (it would make the limit longer)
         rasi = gold = pm = None
-    if rasi is False and 6 * 60 + 43 <= hm < 8 * 60 + 40 and not busy(rasi_runs, now, 40):      # owner 19 Nov: before 9 AM only
+    if rasi is False and 5 * 60 + 5 <= hm < 8 * 60 + 40 and not busy(rasi_runs, now, 40):      # owner 19 Nov: before 9 AM only
         todo.append("rasipalan.yml")
     if gold is False and 9 * 60 + 40 <= hm < 21 * 60 and not busy(gold_runs, now, 45):
         todo.append("goldrate.yml")

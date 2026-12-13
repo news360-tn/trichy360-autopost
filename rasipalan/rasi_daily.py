@@ -19,7 +19,7 @@ import rasi_festivals as festivals, rasi_sources as sources, rasi_writer as writ
 PAGE = os.environ.get("PAGE", "rasipuram")
 REEL = os.environ.get("RASI_REEL", "1") != "0"      # owner 20 Nov: the rasipalan goes out as a REEL (the carousel only when the reel fails)
 DRY = os.environ.get("DRY_RUN", "") in ("1", "true", "yes")
-START_AT = os.environ.get("START_AT", "06:40")      # owner 18 Nov: the Tamil sites publish today's rasipalan by about 06:30      # owner 31 Oct: collect sharply at 7:31 AM
+START_AT = os.environ.get("START_AT", "05:00")      # owner 14 Dec: the கிளி ஜோசியம் starts at 5:00 AM IST and posts as soon as the sources have today's rasipalan (they publish by about 06:30; checked every 4 minutes) - was 06:40 (owner 18 Nov)      # owner 31 Oct: collect sharply at 7:31 AM
 # owner 1 Nov: never miss a day - post as soon as the sources have it. 2 sources wanted; after ONE_SOURCE_AT one source is enough;
 # trying continues until GIVE_UP_AT (only then the run fails and GitHub e-mails the owner)
 ONE_SOURCE_AT = os.environ.get("ONE_SOURCE_AT", "08:00")      # owner 19 Nov: rasipalan must be posted before 9 AM
