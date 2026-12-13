@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T04:02:35+00:00",
+ "updated": "2026-12-13T04:07:35+00:00",
  "day": "2026-12-13",
  "ready": 0,
  "pages": {
@@ -91,8 +91,13 @@
    "written_today": {
     "written": 1,
     "posted": 0,
-    "waiting": 1,
-    "not_posting": []
+    "waiting": 0,
+    "not_posting": [
+     {
+      "id": "RN-468",
+      "why": "held: voice script too short (61 words, needs 66+ for 40-60 s) - rewritten with every key fact"
+     }
+    ]
    }
   }
  }
