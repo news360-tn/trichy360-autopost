@@ -122,7 +122,21 @@ def bridge_post(action, payload):
                     return {"ok": True, "email_skipped": True}
                 log(f"bridge 'posted' failed (try {k + 1}):", str(e)[:150])
                 time.sleep(15 * (k + 1))
-    return _bridge_post(action, payload)
+        return _bridge_post(action, payload)
+    # owner 13 Dec: an Apps Script timeout / HTTP 500 is tried once more; a note that still fails (error / expire / setImages) is logged and
+    # the run goes on - it never stops the posting run
+    for k in range(2):
+        try:
+            return _bridge_post(action, payload)
+        except Exception as e:
+            soft = isinstance(e, (requests.exceptions.Timeout, requests.exceptions.ConnectionError)) or \
+                (isinstance(e, requests.exceptions.HTTPError) and getattr(e.response, "status_code", 0) >= 500)
+            if k == 0 and soft:
+                log(f"bridge '{action}' failed (try 1, tried again):", str(e)[:150])
+                time.sleep(20)
+                continue
+            log(f"bridge '{action}' failed - the run goes on:", str(e)[:200])
+            return {"ok": False, "error": str(e)[:300]}
 
 
 EMAIL_QUOTA = "Service invoked too many times for one day: email"
@@ -3773,8 +3787,12 @@ def main():
                 auto_images()
         except Exception as e:
             log("automatic images step failed (posting goes on):", e)
-        rows = bridge_get("queue")["rows"]
         global ALL_ROWS
+        try:
+            rows = bridge_get("queue")["rows"]
+        except Exception as e:      # owner 13 Dec: the Apps Script bridge timed out / answered 500 after its retries - nothing posted this run, no crash
+            log("bridge queue not available - nothing posted this run (the next run tries again):", str(e)[:200])
+            rows = []
         ALL_ROWS = list(rows)
         try:      # recent rows of the Sheet (already posted ones included) so the same news is never posted twice
             ALL_ROWS += [r for r in bridge_get("recent").get("rows", []) if r.get("story_id") not in {x.get("story_id") for x in rows}]

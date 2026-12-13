@@ -227,11 +227,46 @@ def finish_phrase(text, n=40):
     return _cut(t, n)
 
 
+# owner 13 Dec (english_in_voice): English words the writer leaves in the voice script are written in Tamil letters here; any English
+# word still left sends the script back to the writer (validate)
+EN_TA = {"caption": "விவரப்பகுதி", "captions": "விவரப்பகுதி", "description": "விவரப்பகுதி", "bio": "பயோ", "link": "லிங்க்",
+         "police": "போலீஸ்", "bus": "பஸ்", "school": "பள்ளி", "college": "கல்லூரி", "hospital": "மருத்துவமனை", "online": "ஆன்லைன்",
+         "offline": "ஆஃப்லைன்", "website": "இணையதளம்", "app": "செயலி", "phone": "போன்", "mobile": "மொபைல்", "whatsapp": "வாட்ஸ்அப்",
+         "instagram": "இன்ஸ்டாகிராம்", "facebook": "ஃபேஸ்புக்", "youtube": "யூடியூப்", "video": "வீடியோ", "lorry": "லாரி", "car": "கார்",
+         "bike": "பைக்", "auto": "ஆட்டோ", "train": "ரயில்", "ration": "ரேஷன்", "card": "கார்டு", "camp": "முகாம்", "exam": "தேர்வு",
+         "result": "முடிவு", "results": "முடிவுகள்", "ward": "வார்டு", "office": "அலுவலகம்", "bank": "வங்கி", "gold": "தங்கம்",
+         "silver": "வெள்ளி", "petrol": "பெட்ரோல்", "diesel": "டீசல்", "cylinder": "சிலிண்டர்", "ticket": "டிக்கெட்", "booking": "முன்பதிவு",
+         "station": "நிலையம்", "flyover": "மேம்பாலம்", "bridge": "பாலம்", "road": "சாலை", "smart": "ஸ்மார்ட்", "city": "சிட்டி",
+         "news": "செய்தி", "update": "அப்டேட்", "alert": "எச்சரிக்கை", "rain": "மழை", "power": "மின்", "cut": "தடை", "ok": "சரி"}
+
+
+def tamil_english(text):
+    """English words in a voice script -> Tamil letters: known words from EN_TA, short capital abbreviations letter by letter
+    (ATM -> ஏ டி எம்); anything else is left as it is (validate then sends the script back)"""
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "reel"))
+        import tamilnum
+        letters = tamilnum._letters
+    except Exception:
+        letters = None
+
+    def one(m):
+        w = m.group(0)
+        if w.lower() in EN_TA:
+            return EN_TA[w.lower()]
+        if letters and w.isupper() and len(w) <= 5:
+            return letters(w)
+        return w
+    return re.sub(r"(?<![A-Za-z])[A-Za-z]{2,}(?![A-Za-z])", one, text or "")
+
+
 def autofix(d):
     """Small mechanical repairs of a draft, done BEFORE the checks, so a fine story is not thrown away for a length or a label.
     It never adds or changes a fact: it only shortens lines at a word boundary, fixes the version number and the page label."""
     if not isinstance(d, dict):
         return d
+    if isinstance(d.get("reel_script"), str) and re.search(r"[A-Za-z]{2,}", d["reel_script"]):
+        d["reel_script"] = tamil_english(d["reel_script"])      # owner 13 Dec: english_in_voice - fixed here when the word is known
     try:      # owner 13 Dec: party names in one undotted form (திமுக, அதிமுக, தவெக, பாஜக ...); பா.ஜ. -> பாஜக; மா.கம்யூ. -> full name
         import names
         for k in ("tamil_headline", "caption", "reel_script"):
