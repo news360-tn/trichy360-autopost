@@ -93,7 +93,7 @@ def candidates(rows, now):
         if all(post.page_done(row, p) for p in post.pages_of(row)):
             continue
         why = post.news_hold(row) or ""
-        if not why.startswith("held: fact-check problems"):
+        if not why.startswith(("held: fact-check problems", "held: voice script too short")):      # owner 13 Dec: short scripts too
             continue
         if is_power_cut(row):
             if power_cut_still_ahead(row, now):

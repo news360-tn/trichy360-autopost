@@ -4009,6 +4009,11 @@ def news_hold(row):
     if "NOT CLEAN" in v_:
         # owner 2 Nov: only FACTUAL problems hold a story; formatting-only flags (word count, line length, cut-off slide text) do not
         probs_ = v_.split("problems:", 1)[1] if "problems:" in v_ else v_
+        # owner 13 Dec: a voice script still SHORT of the 40-60 s rule (the validator asks for it only when the article has the material)
+        # is held - autofix rewrites it with every key fact; older drafts (35-45 s wording) are left as they were
+        short_ = re.search(r"reel_script has (\d+) words; need (\d+)-\d+ \(the key facts once each, in about 40-", probs_)
+        if short_ and int(short_.group(1)) < int(short_.group(2)):
+            return f"held: voice script too short ({short_.group(1)} words, needs {short_.group(2)}+ for 40-60 s) - rewritten with every key fact"
         facts_ = [p.strip() for p in probs_.split("; ") if re.search(r"fact-check|numbers not found|not grounded|invented|made up|wrong|contradict", p, re.I)]      # owner 2 Nov: "caption misses facts" is a missing detail, not a wrong fact - it posts
         # owner 3 Nov: a "fact-check:" flag about cut-off text, line length or word count is formatting, not a wrong fact - it posts
         facts_ = [p for p in facts_ if not re.search(r"cut off|mid-sentence|mid-phrase|longer than|too long|too short|characters|\d+ words|word count|incomplete sentence|ends abruptly|sentence fragment|incomplete|ungrammatical|unclear|awkward|spelling|grammar", p, re.I)]

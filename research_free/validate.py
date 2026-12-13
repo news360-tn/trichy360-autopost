@@ -463,6 +463,8 @@ def validate(d, article, today_digits=("2026",)):
     if freshness.is_power_cut(d.get("tamil_headline"), d.get("english_headline"), d.get("category")):      # owner 30 Oct: a power cut reads EVERY area (up to 90 s)
         maxw = int(_power_cut().get("script_max_words") or maxw)      # only the upper limit grows; the minimum stays the normal one
     lo = int(_reach().get("script_min_words") or 60)      # owner 12 Dec: 55 - reels of about 35-45 s (55-75 words)
+    if article:      # owner 13 Dec: the 40 s minimum needs the material - a short notice / police brief is told whole, never padded
+        lo = min(lo, max(45, int(len(_tamil_words(article)) * 0.6)))      # (an article of 110+ Tamil words keeps the full 66)
     if _views_test():      # owner 26 Nov (Trichy views test): short reels - hook + the 3-4 key facts; the caption keeps every detail
         lo = int(_reach().get("script_min_words") or 35)
     if not lo <= wc <= maxw + 5:
