@@ -3,31 +3,51 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinamani.com/videos/video-news/2026/Dec/13/srirangam-temple-pagal-pathu-festival",
-  "candidate filter: collected=1",
-  "to write: 1 Trichy district candidates (max 1 stories)",
-  "round: top 1 of 1 candidates",
-  "candidates waiting: 1 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.dinamani.com/videos/video-news/2026/Dec/13/srira",
-  "NOT filed (N) பகல் பத்து உற்சவம் 4-ம் நாள்: ஸ்ரீரங்கத்தில் எழுந்: duplicate after write",
-  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 0}, time left 79 min",
-  "filed: 0 Trichy district stories (target 1), reels only",
+  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/woman-duped-of-291-crore-by-a-friend-rs-arrested/4402646",
+  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/video-about-tvk-woman-sues-ntk-executive/4402599",
+  "candidate filter: collected=2",
+  "to write: 2 Trichy district candidates (max 2 stories)",
+  "round: top 2 of 2 candidates",
+  "candidates waiting: 2 Trichy; time left 79 min",
+  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/video-about-t",
+  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/woman-duped-o",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
+  "posting job started at once",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
+  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 77 min",
+  "filed: 2 Trichy district stories (target 2), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":1,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":2,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
-  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
-  "dead for this round: gemini/gemini-3-flash-preview",
+  "ok gemini/gemini-3-flash-preview (15s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "switching away from gemini/gemini-3.5-flash for 10 min",
+  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
+  "ok gemini/gemini-3-flash-preview (10s)",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
   "too large for groq/openai/gpt-oss-120b - skipped for 30 min",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
+  "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Please reduce the length of the messages or completion.\",\"type\":\"invalid_reque",
   "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_",
   "too large for groq/openai/gpt-oss-20b - skipped for 30 min",
   "ok anthropic/claude-haiku-5-5",
@@ -36,12 +56,145 @@
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Please reduce the length of the messages or completion.\",\"type\":\"invalid_reque",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/allam-2-7b: groq allam-2-7b 503: {\"error\":{\"message\":\"Service unavailable. Visit https://groqstatus.com/ to see if there is an activ",
-  "fail groq/allam-2-7b: groq allam-2-7b 503: {\"error\":{\"message\":\"Service unavailable. Visit https://groqstatus.com/ to see if there is an activ",
-  "switching away from groq/allam-2-7b for 10 min",
+  "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Please reduce the length of the messages or completion.\",\"type\":\"invalid_reque",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "ok anthropic/claude-haiku-5-5",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Please reduce the length of the messages or completion.\",\"type\":\"invalid_reque",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Please reduce the length of the messages or completion.\",\"type\":\"invalid_reque",
   "ok anthropic/claude-haiku-5-5"
  ],
- "stories": []
+ "stories": [
+  {
+   "tamil_headline": "தில்லை நகரில் தோழியிடம் ரூ.2.91 கோடி மோசடி: பெண் கைது",
+   "english_headline": "Woman arrested for cheating friend of Rs 2.91 crore in Thillai Nagar, Trichy",
+   "category": "Crime & Safety",
+   "location": "Thillai Nagar, Trichy city, Trichy district",
+   "importance": "High",
+   "scope": "local",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "மோசடி கைது",
+    "loc": "தில்லை நகர், திருச்சி",
+    "hl1": "தில்லை நகரில் ரூ.2.91 கோடி மோசடி",
+    "hl2": "தோழி அனுராதா கைது",
+    "slides": [
+     {
+      "title": "என்ன நடந்தது?",
+      "lines": [
+       "தில்லை நகரை சேர்ந்த ஷாகிராவிடம் <b>2.91 கோடி ரூபாய்</b> மோசடி",
+       "தோழி அனுராதா, தொழில் முதலீடு ஆசை காட்டினார்",
+       "10 நாட்களில் லாபத்துடன் பணம் திருப்பித் தருவதாக உறுதி"
+      ]
+     },
+     {
+      "title": "பணம் திரும்பவில்லை",
+      "lines": [
+       "சில வாரங்கள் மட்டும் பணம் கொடுத்தார்",
+       "பின்னர் லாபத்தையும் முதலீட்டுத் தொகையையும் தரவில்லை",
+       "ஷாகிரா திருச்சி பொருளாதார குற்றப்பிரிவு போலீசில் புகார்"
+      ]
+     },
+     {
+      "title": "கைது நடவடிக்கை",
+      "lines": [
+       "போலீசார் வழக்குப் பதிவு செய்தனர்",
+       "<b>நேற்று முன்தினம்</b> இரவு அனுராதா கைது",
+       "அனுராதா மீது பல மோசடி வழக்குகள் நிலுவையில் உள்ளன"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "தில்லை நகரில் தோழியிடம் 2.91 கோடி ரூபாய் மோசடி செய்த பெண் கைது செய்யப்பட்டார். திருச்சி தில்லை நகரை சேர்ந்த ஷாகிரா, அழகு நிலையம் நடத்தி வருகிறார். அவரது தோழி சண்முகா நகரை சேர்ந்த அனுராதா, தொழில் முதலீடு ஆசை காட்டி பணம் பெற்றார். 25 ஆண்டுகளாக வெளிநாட்டுப் பொருட்களை மொத்தமாக வாங்கி விற்பதாகக் கூறினார். 1 லட்சம் ரூபாய் முதலீடு செய்தால் 10 நாட்களில் 1.10 லட்சம் ரூபாய் திருப்பித் தருவதாக உறுதி அளித்தார். இதை நம்பிய ஷாகிரா 2.91 கோடி ரூபாயை கொடுத்தார். சில வாரங்கள் மட்டும் பணம் கொடுத்த அனுராதா, பின்னர் லாபத்தையோ முதலீட்டுத் தொகையையோ தராமல் காலம் தாழ்த்தினார். ஷாகிரா திருச்சி பொருளாதார குற்றப்பிரிவு போலீசில் புகார் அளித்தார். வழக்குப் பதிவு செய்த போலீசார் நேற்று முன்தினம் இரவு அனுராதாவை கைது செய்தனர். அனுராதா மீது திருச்சி மாநகர குற்றப்பிரிவு போலீசில் பல மோசடி வழக்குகள் நிலுவையில் உள்ளன. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 தில்லை நகரில் தோழியிடம் ரூ.2.91 கோடி மோசடி: பெண் கைது\n💰 1 லட்சம் ரூபாய் முதலீடு செய்தால் 10 நாட்களில் 1.10 லட்சம் ரூபாய் திருப்பித் தருவதாக உறுதி அளித்தார். ஷாகிரா ரூ.2.91 கோடியைக் கொடுத்தார்.\n👮 ஷாகிரா திருச்சி பொருளாதார குற்றப்பிரிவு போலீசில் புகார் அளித்தார். வழக்குப் பதிவு செய்த போலீசார் நேற்று முன்தினம் இரவு அனுராதாவை கைது செய்தனர்.\n⚠️ அனுராதா மீது திருச்சி மாநகர குற்றப்பிரிவு போலீசில் பல்வேறு மோசடி வழக்குகள் நிலுவையில் உள்ளன.\n📢 இந்த மோசடி பற்றி உங்கள் குடும்பத்தினர் அனைவருக்கும் எச்சரிக்கையாக அனுப்புங்கள்.\n\n📰 முழு விவரம்:\nதிருச்சி தில்லை நகரை சேர்ந்த அழகு நிலைய உரிமையாளர் ஷாகிரா, என்பவரிடம் அவரது தோழி அனுராதா, தொழில் முதலீடு ஆசை காட்டி ரூ.2.91 கோடி மோசடி செய்தார். சண்முகா நகரை சேர்ந்த அனுராதா, 25 ஆண்டுகளாக வெளிநாட்டுப் பொருட்களை மொத்தமாக வாங்கி விற்பதாகக் கூறினார்.\n\n⏳ சில வாரங்கள் மட்டும் பணம் கொடுத்த அனுராதா, பின்னர் லாபத்தையோ முதலீட்டுத் தொகையையோ தராமல் காலம் தாழ்த்தினார்.\nTrichy Rs 2.91 crore fraud, woman arrested | Trichy news\n📍 தில்லை நகர், திருச்சி மாவட்டம் | 13 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #ThillaiNagar #TrichyNews #திருச்சி",
+   "prompts": "A Tamil Nadu police jeep parked on a quiet Thillai Nagar street in Trichy at dusk, with two police constables in khaki uniform walking beside it toward a two-storey house with a tiled roof and a painted gate, seen from behind at a distance. Nearby are a few two-wheelers and a row of residential buildings with neat compound walls and potted plants. The sky is a deep blue-to-orange evening glow with a few clouds, and the streetlights are just coming on, giving warm light and crisp shadows on the road. The scene is calm and serious in mood, with muted but natural tones: the khaki uniforms, the cream and grey walls, the green of the trees. Shot as a professional DSLR photo with a 35 mm lens at eye level, the police jeep large and in the centre of the frame, a clean road in the foreground. No people's faces visible, no text or signboards. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up, shallow-focus view of a neat stack of official case files and loose printed documents laid on a wooden table in a police station room in Trichy, with a khaki police cap placed beside them and a blurred ceiling fan above. Soft warm indoor light from a tube light and a window, with a bright patch of afternoon sun falling across the papers. Colours are muted but rich: the brown wood, the white paper, the olive-green and khaki of the uniform, and a faint red of a file cover. The mood is calm and sober. Shot as a professional DSLR photo with a 50 mm lens, the papers large and central in the frame, a clean blurred foreground edge. No readable text, no names, no faces. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamalar.com/news/tamil-nadu-news/woman-duped-of-291-crore-by-a-friend-rs-arrested/4402646",
+   "published": "2026-12-13T19:36:42+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script has 109 words; need 66-103 (the key facts once each, in about 40-60 seconds; every other detail goes in the caption's 📰 முழு விவரம் block); caption misses facts of the article (put every one in 📰 முழு விவரம்): 322, ('{'title': 'இதையும் படிங்க', 'maincat': 'பெங்களூரு', 'maincat'); 4401832 ('{'title': 'இதையும் படிங்க', 'maincat': 'பெங்களூரு', 'maincat'); 12 ('{'title': 'இதையும் படிங்க', 'maincat': 'பெங்களூரு', 'maincat'); 18 ('{'title': 'இதையும் படிங்க', 'maincat': 'பெங்களூரு', 'maincat'); 19 ('{'title': 'இதையும் படிங்க', 'maincat': 'பெங்களூரு', 'maincat'); 600 ('{'title': 'இதையும் படிங்க', 'maincat': 'பெங்களூரு', 'maincat')",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 2 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797174615/trichy360/byjrg0drbpgiort9yxn6.jpg#ai",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797174619/trichy360/lko2nlf4fmdyqd4mrynd.jpg#ai"
+   ]
+  },
+  {
+   "tamil_headline": "திருச்சி துரைமுருகன் மீது பெண் பற்றி வீடியோ வழக்கு",
+   "english_headline": "Case against Trichy's Durai Murugan over video on a woman",
+   "category": "Crime & Safety",
+   "location": "Chennai, Trichy district",
+   "importance": "Medium",
+   "scope": "district",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "வழக்கு பதிவு",
+    "loc": "சென்னை",
+    "hl1": "பெண் பற்றி வீடியோ: நிர்வாகி மீது வழக்கு",
+    "hl2": "சாட்டை துரைமுருகன் மீது",
+    "slides": [
+     {
+      "title": "என்ன நடந்தது?",
+      "lines": [
+       "பெண் பற்றி சர்ச்சையாக பேசி வீடியோ வெளியிட்டதாகப் புகார்",
+       "சாட்டை துரைமுருகன், மீது வழக்குப்பதிவு",
+       "சென்னை மத்திய குற்றப்பிரிவு போலீசார் வழக்குப்பதிவு"
+      ]
+     },
+     {
+      "title": "யார் இவர்?",
+      "lines": [
+       "திருச்சி மாவட்டத்தைச் சேர்ந்தவர்",
+       "நாம் தமிழர் கட்சியின் கொள்கை பரப்புச் செயலர்",
+       "'சாட்டை' யு டியூப் சேனலை நடத்துகிறார்"
+      ]
+     },
+     {
+      "title": "சட்டம், எதிர்வினை",
+      "lines": [
+       "தமிழக பெண்கள் வன்கொடுமை சட்டத்தின் கீழ் வழக்கு",
+       "வழக்குப்பதிவுக்கு அதிமுக கண்டனம்",
+       "எதிர்க்கட்சிகளை வழக்குகளால் அடக்குவதாக குற்றச்சாட்டு"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "திருச்சியைச் சேர்ந்த நாம் தமிழர் கட்சி நிர்வாகி மீது வழக்குப்பதிவு செய்யப்பட்டுள்ளது. சாட்டை துரைமுருகன், பெண் ஒருவர் பற்றி சர்ச்சையாகப் பேசி சமூக வலைதளத்தில் வீடியோ வெளியிட்டதாகப் புகார் எழுந்தது. இதன் அடிப்படையில் சென்னை மத்திய குற்றப்பிரிவு போலீசார் அவர் மீது தமிழக பெண்கள் வன்கொடுமை சட்டத்தின் கீழ் நேற்று வழக்குப்பதிவு செய்தனர். துரைமுருகன் நாம் தமிழர் கட்சியின் கொள்கை பரப்புச் செயலராக உள்ளார். அவர் 'சாட்டை' என்ற யு டியூப் சேனலையும் நடத்தி வருகிறார். இந்த வழக்குப்பதிவுக்கு அதிமுக கண்டனம் தெரிவித்துள்ளது. எதிர்க்கட்சிகளின் விமர்சனங்களை வழக்குகளால் அடக்க தவெக அரசு முயல்வதாக அக்கட்சி குற்றம் சாட்டியுள்ளது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 பெண் பற்றி வீடியோ: நாம் தமிழர் நிர்வாகி சாட்டை துரைமுருகன் மீது வழக்கு\n👮 நடவடிக்கை: தமிழக பெண்கள் வன்கொடுமை சட்டத்தின் கீழ் நேற்று வழக்குப்பதிவு\n📍 இடம்: சென்னை\n\n📰 முழு விவரம்:\nபெண் ஒருவர் பற்றி சர்ச்சையாகப் பேசி சமூக வலைதளத்தில் வீடியோ வெளியிட்டதாக நாம் தமிழர் கட்சியின் கொள்கை பரப்புச் செயலர் 'சாட்டை' துரைமுருகன், மீது சென்னை மத்திய குற்றப்பிரிவு போலீசார் வழக்குப்பதிவு செய்தனர்.\n\nதுரைமுருகன் திருச்சி மாவட்டத்தைச் சேர்ந்தவர்; 'சாட்டை' என்ற யு டியூப் சேனலையும் நடத்துகிறார்.\nஇந்த வழக்குப்பதிவுக்கு அதிமுக கண்டனம் தெரிவித்துள்ளது; எதிர்க்கட்சிகளின் விமர்சனங்களை வழக்குகளால் அடக்க தவெக அரசு முயல்வதாக அக்கட்சி அறிக்கையில் கூறியுள்ளது.\nCase against Naam Tamilar functionary over video on woman | Trichy news\n📍 சென்னை, திருச்சி மாவட்டம் | 13 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி",
+   "prompts": "A Chennai Central Crime Branch police officer in khaki uniform stands at the gate of a Tamil Nadu police station building in Chennai, filing a case register at a desk just inside, with a tall government building facade behind him. Bright morning sun falls across the pale yellow and cream painted walls, and a few tall green neem trees line the road outside. Two policemen in khaki shirts and caps are seen from behind, far away, near a white and blue police jeep parked at the entrance. The main subject, the officer with a file folder held open, is large and centred in the frame, slightly turned from the camera so no face is clearly visible. The colours are vivid but natural: khaki uniforms, deep green trees, bright blue sky with a few clouds. Strong light and shadow define the building's columns and steps, with crisp detail. The mood is serious and official, not dramatic. Professional DSLR, 35 mm lens, eye level, clean simple foreground of the entrance steps. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of an open government case register on a wooden desk inside a Tamil Nadu police office, with a pen resting across the page and a steel desk lamp beside it. Soft warm light from a window falls across the paper, with clear detail on the ruled lines and the handwritten entries blurred so no words are readable. Beside the register, a stack of closed files and a brass paperweight add depth. Behind the desk, a khaki-uniformed policeman sits far back, slightly out of focus, seen from behind. Colours are rich and natural: cream paper, dark wood, khaki and brass tones with soft shadows. The mood is calm and sober. Professional DSLR, 35 mm lens, shallow depth of field, eye level, main object large and centred. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamalar.com/news/tamil-nadu-news/video-about-tvk-woman-sues-ntk-executive/4402599",
+   "published": "2026-12-13T19:22:52+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: hl1 (the first headline on screen) must name the place 'சென்னை', e.g. 'சென்னை: ...' or 'சென்னை-இல் ...' - viewers share news of their own area",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 11 attempt(s), 1 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797174627/trichy360/bzjk6iuzmqlpa9qioylw.jpg#ai",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797174630/trichy360/wboetoy9khjg4gigenom.jpg#ai"
+   ]
+  }
+ ]
 }

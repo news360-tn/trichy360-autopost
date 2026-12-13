@@ -1,6 +1,14 @@
-writing [N]: பகல் பத்து உற்சவம் 4-ம் நாள்: ஸ்ரீரங்கத்தில் எழுந்தருளிய நம்
+writing [N]: த.வெ.க., பெண் பற்றி வீடியோ நா.த.க., நிர்வாகி மீது வழக்கு
+writing [N]: தோழியிடம் ரூ.2.91 கோடி மோசடி செய்த பெண் கைது
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
   "error": {
     "code": 429,
@@ -11,56 +19,144 @@ fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.5-flash
-fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
+ok gemini/gemini-3-flash-preview (15s)
+attempt 1 gemini/gemini-3-flash-preview: 3 problems
+  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 25 ('இந்நிலையில், ‘நான், 25 ஆண்டுகளாக வெளிநாட்டு பொருட்களை மொத்தம'); 322, ('{'title': 'இதையும் படிங்க', 'maincat': 'பெங்களூரு', 'maincat'); 25 ('{'title': 'இதையும் படிங்க', 'maincat': 'பெங்களூரு', 'maincat'); 4401832 ('{'title': 'இதையும் படிங்க', 'maincat': 'பெங்களூரு', 'maincat'); 12 ('{'title': 'இதையும் படிங்க', 'maincat': 'பெங்களூரு', 'maincat'); 18 ('{'title': 'இதையும் படிங்க', 'maincat': 'பெங்களூரு', 'maincat')
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
   "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, plea
-dead for this round: gemini/gemini-3-flash-preview
+    "code": 503,
+    "message": "This model is currently experiencing high d
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+switching away from gemini/gemini-3.5-flash for 10 min
+fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+poor answer - skipped for 30 min: gemini/gemini-3-flash-preview
+ok gemini/gemini-3-flash-preview (10s)
 fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
 too large for groq/openai/gpt-oss-120b - skipped for 30 min
+attempt 1 gemini/gemini-3-flash-preview: 2 problems
+  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  caption needs 5 hashtags (Instagram max), has 6
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
 too large for groq/qwen/qwen3.8-27b - skipped for 30 min
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
+too large for groq/qwen/qwen3.8-27b - skipped for 30 min
+fail groq/allam-2-7b: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion.","type":"invalid_reque
+free models unavailable: no free model answered: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion
 fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
 too large for groq/openai/gpt-oss-20b - skipped for 30 min
 free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
 ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 4 problems
-  reel_script leaves out the headline's key number(s) 4 (date / time / count / amount) - say them; shorten by dropping repetition and side details instead
-  reel_script has 38 words; need 45-103 (the key facts once each, in about 40-60 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  reel_script must tell how the story ENDED, as the article's last lines say ('பகல் பத்து உற்சவம் 4-ம் நாள்: ஸ்ரீரங்கத்தில் எழுந்தருளிய நம்பெருமாள்!') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
-  not grounded: only 43% of the words come from the article (e.g. நான்காம், நாளில், திருச்சி, மாவட்டம், ரங்கநாதர்); use the article's own words and facts
+claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
+  hl1 (the first headline on screen) must name the place 'சென்னை', e.g. 'சென்னை: ...' or 'சென்னை-இல் ...' - viewers share news of their own area
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 3 problems
+  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  reel_script has numbers without their meaning (48); write what each number is: '15 வயது', '30 பாட்டில்கள்', 'அக்டோபர் 26ஆம் தேதி'
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 322, ('{'title': 'இதையும் படிங்க', 'maincat': 'பெங்களூரு', 'maincat'); 4401832 ('{'title': 'இதையும் படிங்க', 'maincat': 'பெங்களூரு', 'maincat'); 12 ('{'title': 'இதையும் படிங்க', 'maincat': 'பெங்களூரு', 'maincat'); 18 ('{'title': 'இதையும் படிங்க', 'maincat': 'பெங்களூரு', 'maincat'); 19 ('{'title': 'இதையும் படிங்க', 'maincat': 'பெங்களூரு', 'maincat'); 600 ('{'title': 'இதையும் படிங்க', 'maincat': 'பெங்களூரு', 'maincat')
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail groq/allam-2-7b: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion.","type":"invalid_reque
+free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the me
 ok anthropic/claude-haiku-5-5
 claude rewrite 2 anthropic/claude-haiku-5-5: 3 problems
-  slides must have 3 or 4 items
-  reel_script has 35 words; need 45-103 (the key facts once each, in about 40-60 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  reel_script must tell how the story ENDED, as the article's last lines say ('பகல் பத்து உற்சவம் 4-ம் நாள்: ஸ்ரீரங்கத்தில் எழுந்தருளிய நம்பெருமாள்!') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
+  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  hl1 (the first headline on screen) must name the place 'தில்லை நகர்', e.g. 'தில்லை நகர்: ...' or 'தில்லை நகர்-இல் ...' - viewers share news of their own area
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 322, ('{'title': 'இதையும் படிங்க', 'maincat': 'பெங்களூரு', 'maincat'); 4401832 ('{'title': 'இதையும் படிங்க', 'maincat': 'பெங்களூரு', 'maincat'); 12 ('{'title': 'இதையும் படிங்க', 'maincat': 'பெங்களூரு', 'maincat'); 18 ('{'title': 'இதையும் படிங்க', 'maincat': 'பெங்களூரு', 'maincat'); 19 ('{'title': 'இதையும் படிங்க', 'maincat': 'பெங்களூரு', 'maincat'); 600 ('{'title': 'இதையும் படிங்க', 'maincat': 'பெங்களூரு', 'maincat')
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 5 problems
+  The reel_script and slides say the video was posted on the Saattai YouTube channel; the article only says he runs that channel and does not state the video was published there, so this detail is not supported.
+  The reel_script says 'சென்னையில் நாம் தமிழர் கட்சி நிர்வாகி மீது வழக்குப்பதிவு செய்யப்பட்டுள்ளது' and the headline's 'சென்னை:' place is fine, but the reel_script states the case was registered in Chennai while the article only says Chennai Central Crime Branch police booked him, which is consistent; however the reel_script omits that the complaint was about a video posted on social media, which is an important cause (it mentions the video but not social media).
+  The reel_script says 'அவர் நடத்தும் சாட்டை யூடியூப் சேனலில் வீடியோ வெளியிடப்பட்டது' which asserts the specific channel as the publishing place, not stated in the article.
+  The slides say 'விசாரணை தொடர்கிறது' (investigation continues), which is not stated in the article.
+  The reel_script says the case was registered 'நேற்று' (yesterday), which the article gives, but the reel_script says the complaint was filed by the case against Saattai Duraimurugan under the Tamil Nadu women harassment act; the article does say this, so no issue there. The reel_script's 'எதிர்க்கட்சிகளின் விமர்சனங்களை வழக்குகளால் அடக்க தவெக அரசு முயல்வதாக அதிமுக குற்றம் சாட்டியுள்ளது' is supported.
+claude rewrite 2 anthropic/claude-haiku-5-5: 5 problems
+  fact-check: The reel_script and slides say the video was posted on the Saattai YouTube channel; the article only says he runs that channel and does not state the video was published there, so this detail is not supported.
+  fact-check: The reel_script says 'சென்னையில் நாம் தமிழர் கட்சி நிர்வாகி மீது வழக்குப்பதிவு செய்யப்பட்டுள்ளது' and the headline's 'சென்னை:' place is fine, but the reel_script states the case was registered in Chennai while the article only says Chennai Central Crime Branch police booked him, which is consistent; however the reel_script omits that the complaint was about a video posted on social media, which is an important cause (it mentions the video but not social media).
+  fact-check: The reel_script says 'அவர் நடத்தும் சாட்டை யூடியூப் சேனலில் வீடியோ வெளியிடப்பட்டது' which asserts the specific channel as the publishing place, not stated in the article.
+  fact-check: The slides say 'விசாரணை தொடர்கிறது' (investigation continues), which is not stated in the article.
+  fact-check: The reel_script says the case was registered 'நேற்று' (yesterday), which the article gives, but the reel_script says the complaint was filed by the case against Saattai Duraimurugan under the Tamil Nadu women harassment act; the article does say this, so no issue there. The reel_script's 'எதிர்க்கட்சிகளின் விமர்சனங்களை வழக்குகளால் அடக்க தவெக அரசு முயல்வதாக அதிமுக குற்றம் சாட்டியுள்ளது' is supported.
 ok anthropic/claude-haiku-5-5
 claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
-  reel_script has 33 words; need 45-103 (the key facts once each, in about 40-60 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  reel_script must tell how the story ENDED, as the article's last lines say ('பகல் பத்து உற்சவம் 4-ம் நாள்: ஸ்ரீரங்கத்தில் எழுந்தருளிய நம்பெருமாள்!') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
+  reel_script has 109 words; need 66-103 (the key facts once each, in about 40-60 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 322, ('{'title': 'இதையும் படிங்க', 'maincat': 'பெங்களூரு', 'maincat'); 4401832 ('{'title': 'இதையும் படிங்க', 'maincat': 'பெங்களூரு', 'maincat'); 12 ('{'title': 'இதையும் படிங்க', 'maincat': 'பெங்களூரு', 'maincat'); 18 ('{'title': 'இதையும் படிங்க', 'maincat': 'பெங்களூரு', 'maincat'); 19 ('{'title': 'இதையும் படிங்க', 'maincat': 'பெங்களூரு', 'maincat'); 600 ('{'title': 'இதையும் படிங்க', 'maincat': 'பெங்களூரு', 'maincat')
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 fail groq/allam-2-7b: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion.","type":"invalid_reque
 proofread skipped: no free model answered: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion.","type":"invalid_request_error","param":"messages","code":"context_length_exceeded"}}
 
+viral: caption - தில்லை நகரில் தோழியிடம் ரூ.2.91 கோடி மோசடி: பெண் கைது
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+ok anthropic/claude-haiku-5-5
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail groq/allam-2-7b: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion.","type":"invalid_reque
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free fact-check unavailable, using Claude: no free model answered: None
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 5 problems
+  The reel_script and slides say 'நாம் தமிழர் கட்சி நிர்வாகி மீது வழக்குப்பதிவு', but the article's 'கொள்கை பரப்பு செயலர்' is a position, and the draft's headline and reel_script identify the person only as 'நாம் தமிழர் கட்சி நிர்வாகி' - acceptable. However, the reel_script and caption omit the person's name 'சாட்டை துரைமுருகன்' in the first mention and only use 'துரைமுருகன்' (fine), but the caption line 'நாம் தமிழர் கட்சியின் கொள்கை பரப்பு செயலர் துரைமுருகன், மீது' contains a stray comma before 'மீது', making the sentence ungrammatical.
+  The caption says 'வழக்குப்பதிவுக்கு அதிமுக கண்டனம்' and the reel_script says 'அதிமுக குற்றம் சாட்டியுள்ளது' attributing the claim of suppressing opposition, but the article states the AIADMK statement; the reel_script's 'தவெக அரசு முயல்வதாக' is a reasonable paraphrase, so no issue there.
+  The reel_script and caption say the case was filed under the Tamil Nadu Women's Harassment Act ('தமிழக பெண்கள் வன்கொடுமை சட்டத்தின் கீழ்'), which matches the article, but the reel_script's sentence 'மீது தமிழக பெண்கள் வன்கொடுமை சட்டத்தின் கீழ்' also has a stray comma after 'துரைமுருகன்,' mixing the name with the legal clause, making it unclear.
+  The slide 'யார் மீது?' lists 'நாம் தமிழர் கட்சியின் கொள்கை பரப்பு செயலர் துரைமுருகன், 41' with an age for the main person, which is permitted, and 'யூடியூப் சேனலும் நடத்தி வருகிறார்' is ungrammatical Tamil; it should say 'யூடியூப் சேனலையும் நடத்தி வருகிறார்'.
+  The reel_script states the case was filed 'நேற்று', which matches the article's 'நேற்று' relative to the article date, but the caption says 'சென்னை மத்திய குற்றப்பிரிவு போலீசார் தமிழக பெண்கள் வன்கொடுமை சட்டத்தின் கீழ் நேற்று வழக்குப்பதிவு செய்துள்ளனர்' combined with a 📌 line about Trichy that mixes two facts (origin of the person and the YouTube channel) into one line, which is not a clear separation.
+claude rewrite 3 anthropic/claude-haiku-5-5: 5 problems
+  fact-check: The reel_script and slides say 'நாம் தமிழர் கட்சி நிர்வாகி மீது வழக்குப்பதிவு', but the article's 'கொள்கை பரப்பு செயலர்' is a position, and the draft's headline and reel_script identify the person only as 'நாம் தமிழர் கட்சி நிர்வாகி' - acceptable. However, the reel_script and caption omit the person's name 'சாட்டை துரைமுருகன்' in the first mention and only use 'துரைமுருகன்' (fine), but the caption line 'நாம் தமிழர் கட்சியின் கொள்கை பரப்பு செயலர் துரைமுருகன், மீது' contains a stray comma before 'மீது', making the sentence ungrammatical.
+  fact-check: The caption says 'வழக்குப்பதிவுக்கு அதிமுக கண்டனம்' and the reel_script says 'அதிமுக குற்றம் சாட்டியுள்ளது' attributing the claim of suppressing opposition, but the article states the AIADMK statement; the reel_script's 'தவெக அரசு முயல்வதாக' is a reasonable paraphrase, so no issue there.
+  fact-check: The reel_script and caption say the case was filed under the Tamil Nadu Women's Harassment Act ('தமிழக பெண்கள் வன்கொடுமை சட்டத்தின் கீழ்'), which matches the article, but the reel_script's sentence 'மீது தமிழக பெண்கள் வன்கொடுமை சட்டத்தின் கீழ்' also has a stray comma after 'துரைமுருகன்,' mixing the name with the legal clause, making it unclear.
+  fact-check: The slide 'யார் மீது?' lists 'நாம் தமிழர் கட்சியின் கொள்கை பரப்பு செயலர் துரைமுருகன், 41' with an age for the main person, which is permitted, and 'யூடியூப் சேனலும் நடத்தி வருகிறார்' is ungrammatical Tamil; it should say 'யூடியூப் சேனலையும் நடத்தி வருகிறார்'.
+  fact-check: The reel_script states the case was filed 'நேற்று', which matches the article's 'நேற்று' relative to the article date, but the caption says 'சென்னை மத்திய குற்றப்பிரிவு போலீசார் தமிழக பெண்கள் வன்கொடுமை சட்டத்தின் கீழ் நேற்று வழக்குப்பதிவு செய்துள்ளனர்' combined with a 📌 line about Trichy that mixes two facts (origin of the person and the YouTube channel) into one line, which is not a clear separation.
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+proofread skipped: no free model answered: None
+viral: caption - திருச்சி துரைமுருகன் மீது பெண் பற்றி வீடியோ வழக்கு
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+Cloudflare R2 refused (R2 daily safety limit reached for trichy360 (299 MB, 22 files today) - R2 is skipped until tomorrow (free tier protected)) - trying Cloudinary
+ok anthropic/claude-haiku-5-5
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail groq/allam-2-7b: groq allam-2-7b 503: {"error":{"message":"Service unavailable. Visit https://groqstatus.com/ to see if there is an activ
-fail groq/allam-2-7b: groq allam-2-7b 503: {"error":{"message":"Service unavailable. Visit https://groqstatus.com/ to see if there is an activ
-switching away from groq/allam-2-7b for 10 min
+fail groq/allam-2-7b: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion.","type":"invalid_reque
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+Cloudflare R2 refused (R2 daily safety limit reached for trichy360 (299 MB, 22 files today) - R2 is skipped until tomorrow (free tier protected)) - trying Cloudinary
+images made: 2 for 'Woman arrested for cheating friend of Rs'
 ok anthropic/claude-haiku-5-5
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261213-2040","first":"RN-476"}
+posting job started at once
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+Cloudflare R2 refused (R2 daily safety limit reached for trichy360 (299 MB, 22 files today) - R2 is skipped until tomorrow (free tier protected)) - trying Cloudinary
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+Cloudflare R2 refused (R2 daily safety limit reached for trichy360 (299 MB, 22 files today) - R2 is skipped until tomorrow (free tier protected)) - trying Cloudinary
+images made: 2 for 'Case against Trichy's Durai Murugan over'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261213-2040","first":"RN-477"}
 earlier stories still waiting for images: []
 instagram check: 50 recent posts read from the page
 pick round: only the picked links are written (research_free/pick.py)
-manual link added: https://www.dinamani.com/videos/video-news/2026/Dec/13/srirangam-temple-pagal-pathu-festival
-candidate filter: collected=1
-to write: 1 Trichy district candidates (max 1 stories)
-round: top 1 of 1 candidates
-candidates waiting: 1 Trichy; time left 79 min
-try (N) manual=True: https://www.dinamani.com/videos/video-news/2026/Dec/13/srira
-NOT filed (N) பகல் பத்து உற்சவம் 4-ம் நாள்: ஸ்ரீரங்கத்தில் எழுந்: duplicate after write
-candidate loop ended: left 0, tried={'N': 1}, done={'N': 0}, time left 79 min
-filed: 0 Trichy district stories (target 1), reels only
+manual link added: https://www.dinamalar.com/news/tamil-nadu-news/woman-duped-of-291-crore-by-a-friend-rs-arrested/4402646
+manual link added: https://www.dinamalar.com/news/tamil-nadu-news/video-about-tvk-woman-sues-ntk-executive/4402599
+candidate filter: collected=2
+to write: 2 Trichy district candidates (max 2 stories)
+round: top 2 of 2 candidates
+candidates waiting: 2 Trichy; time left 79 min
+try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/video-about-t
+try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/woman-duped-o
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})
+posting job started at once
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})
+candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 77 min
+filed: 2 Trichy district stories (target 2), reels only
 queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":1,"updated":0} 
-stories: 0
+All News sheet: {"ok":true,"added":2,"updated":0} 
+stories: 2
