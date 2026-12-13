@@ -87,6 +87,8 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-13 | `e0b25a6` | temporary: list check 2 |
+| 2026-12-13 | `9380d56` | powercut: notices written |
 | 2026-12-13 | `728ab3d` | temporary: Dinamalar district list check |
 | 2026-12-13 | `2689b5e` | stories shared / Instagram pause |
 | 2026-12-13 | `940443a` | Review 13 Dec: watchdog starts autofix every 40 min (GitHub ran it 1-2x a day); every due Facebook views check judged together; a news carousel no longer counts toward the 25-reel cap |
@@ -115,6 +117,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-13 | `af062c9` | powercut: notices written |
 | 2026-12-13 | `7f40d05` | stories shared / Instagram pause |
 | 2026-12-13 | `82f962b` | facebook RN-472 |
-| 2026-12-13 | `afc3139` | posted RN-472 |
-| 2026-12-13 | `14a04b5` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
