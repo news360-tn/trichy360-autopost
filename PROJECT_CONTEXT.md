@@ -87,6 +87,9 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-13 | `d925265` | Power-cut share headline keeps a big-town lead (most-shared cuts of 14 days opened with a big town) |
+| 2026-12-13 | `320ab24` | powercut: notices written |
+| 2026-12-13 | `e673952` | stories shared / Instagram pause |
 | 2026-12-13 | `3fa2663` | Power cuts written for shares: area count, மாநகரம், district cover, share line, one story per cut day, late today-cut fix (owner 13 Dec) |
 | 2026-12-13 | `f85b80c` | stories shared / Instagram pause |
 | 2026-12-13 | `bf01d9e` | powercut: notices written |
@@ -114,7 +117,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-13 | `6a63b79` | facebook RN-468 |
 | 2026-12-13 | `7b308fd` | posted RN-468 |
 | 2026-12-13 | `58d3140` | Trichy supply fix 13 Dec: add OneIndia Trichy listing, Dinakaran trichy-ddmmyy-n links (gave 0), panchangam not news, 0-link listing logged; remove temporary list check |
-| 2026-12-13 | `9742531` | temporary: list check 6 (new Dinakaran/OneIndia patterns) |
-| 2026-12-13 | `5ab63d7` | temporary: list check 5 |
-| 2026-12-13 | `1c1f48d` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
