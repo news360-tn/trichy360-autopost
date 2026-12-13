@@ -366,6 +366,22 @@ def priority(rank):
     return (bool(r.get("owner")), bool(r.get("urgent")), bool(r.get("best")))      # owner 29 Nov: a news the owner added in the backend goes first; owner 3 Dec: topic weight no longer decides - ties go to the OLDEST waiting news
 
 
+def views_due(page, limit=6):
+    """owner 13 Dec (review): EVERY news whose Instagram views are due (after_min after the post), oldest first - judged together in one
+    check. Before, one news a check was looked at (the most important waiting one), so while it waited for the Facebook gap the others'
+    views were read hours late (13 Dec Coimbatore RN-1158: posted 06:34, judged 12:52 IST) against a threshold made from 2-hour views."""
+    out = []
+    for f in sorted(STATE.glob(f"{page}-*.json")) if STATE.exists() else []:
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if d.get("status") == "waiting" and d.get("views_pending") and d.get("ig_media") and views_ready(d):
+            out.append(d)
+    out.sort(key=lambda d: str(d.get("waiting_since") or d.get("updated") or ""))
+    return out[:limit]
+
+
 def next_waiting(page):
     """the MOST IMPORTANT news waiting for this page's Facebook (owner 22 Nov: priority, then the oldest);
     (owner 3 Dec: nothing is given up by age any more)"""

@@ -184,6 +184,20 @@ def powercut_due(now, pc_runs):
     return PC_FROM <= hm < PC_TO and not busy(pc_runs, now, PC_EVERY)
 
 
+AF_FROM, AF_TO, AF_EVERY = 5 * 60, 23 * 60, 40
+
+
+def autofix_due(now, af_runs):
+    """owner 13 Dec (review): the 30-minute autofix timer ran only 1-2 times a day (13 Dec Coimbatore: once, 11:53 IST) - news HELD by
+    the fact-check waited 3+ hours (RN-1165 / RN-1167 written 08:33, posted 12:04 / 12:43). True inside 05:00-23:00 IST when no autofix
+    run is queued / running or started in the last AF_EVERY (40) minutes."""
+    if af_runs is None:
+        return False
+    ist = now.astimezone(IST)
+    hm = ist.hour * 60 + ist.minute
+    return AF_FROM <= hm < AF_TO and not busy(af_runs, now, AF_EVERY)
+
+
 LOWCAR_SLOTS = ((9, 0), (18, 0))      # owner 11 Dec: the news carousels (lowcar.yml) - GitHub started neither schedule on any page today
 
 
@@ -252,6 +266,8 @@ def main():
                   None, runs("cloudclean.yml"), all_paused(now), None, None, None, runs("powercut.yml"))
     if lowcar_due(now, runs("lowcar.yml")) and not all_paused(now):      # owner 11 Dec: the 09:00 / 18:00 news carousel
         todo.append("lowcar.yml")
+    if autofix_due(now, runs("autofix.yml")):      # owner 13 Dec: held news are fixed every 40 min, not when GitHub's timer fires
+        todo.append("autofix.yml")
     rep_runs = runs("posted_report.yml")      # owner 12 Dec: only news360 has it (None elsewhere)
     if rep_runs is not None:
         try:
@@ -285,6 +301,8 @@ def main():
             start(wf, "dry=0")
         elif wf == "lowcar.yml":
             start(wf, "dry=0")
+        elif wf == "autofix.yml":
+            start(wf)
 
 
 if __name__ == "__main__":
