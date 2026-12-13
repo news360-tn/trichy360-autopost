@@ -1300,7 +1300,10 @@ def ai_pictures(row, images):
 
 def fetch_images(row, work):
     """Trichy 360: ONE picture per reel (the reel makes its scenes from different moves / crops of it)"""
-    urls = json.loads(row["images"])[:int((CONFIG.get("free_images") or {}).get("pictures_per_reel", 1))]      # owner 30 Oct: 2 per reel
+    per = int((CONFIG.get("free_images") or {}).get("pictures_per_reel", 1))
+    if is_power_cut(row):      # owner 13 Dec: a power cut shows all of the owner's 5 pictures (poster/powercut_pics.py)
+        per = max(per, 5)
+    urls = json.loads(row["images"])[:per]      # owner 30 Oct: 2 per reel
     work.mkdir(parents=True, exist_ok=True)
     if urls and urls[0] == "NOIMAGE":
         return plain_background(work, 1, row)
@@ -3621,6 +3624,26 @@ def wide_news(r, full=None):
         return False
 
 
+def owner_powercut_pictures(r):
+    """owner 13 Dec: a POWER CUT story gets 5 of the owner's power-cut pictures (poster/powercut_pics.py, cover turning with the
+    story number) instead of AI pictures - uploaded and set on the row like any picture, so the reel, the cover and Facebook use them.
+    False (the usual AI pictures) when it is not a power cut, the folder is empty or the upload fails."""
+    try:
+        if not is_power_cut(r):
+            return False
+        import powercut_pics
+        pics = powercut_pics.choose(r.get("story_id"))
+        if not pics:
+            return False
+        urls = [ai_link(upload(p, "image")) for p in pics]      # the label stays (owner 13 Dec: "AI Illustration" kept on these)
+        bridge_post("setImages", {"row": r["row"], "story_id": r["story_id"], "images": urls})
+        log("power cut: owner's pictures queued:", r["story_id"], ", ".join(p.stem for p in pics))
+        return True
+    except Exception as e:
+        log("owner's power-cut pictures not used (AI pictures instead):", r.get("story_id"), str(e)[:160])
+        return False
+
+
 def auto_images():
     """stories without a picture: exactly ONE new AI picture per story (free first - Cloudflare, NVIDIA - then FAL, inside
     imagegen.generate; earlier pictures are never reused); if no model works, the reel is made without pictures (setImages with NOIMAGE).
@@ -3648,6 +3671,8 @@ def auto_images():
         except Exception as e:
             log("queue rows for the carousel check not read:", str(e)[:120])
     for r in pend:
+        if owner_powercut_pictures(r):      # owner 13 Dec: a power cut gets the owner's own pictures, no AI picture is made
+            continue
         prompts = [p.strip() for p in str(r.get("prompts", "")).split("\n---\n") if p.strip()][:int((CONFIG.get("free_images") or {}).get("pictures_per_reel", 1))]      # owner 30 Oct: 2 per reel
         if not prompts:
             continue
