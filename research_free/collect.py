@@ -296,6 +296,25 @@ def is_dup(art, d, recent):
     if _fr().toll_update({"headline_ta": (d or {}).get("tamil_headline", ""), "title": art.get("title") or ""}) and \
             not any(r.get("source") and r["source"] == art["url"] for r in recent):
         return False      # owner 24 Nov: a death-toll update is new news (never the same article twice)
+    fr_ = _fr()
+    head0, s0 = (d or {}).get("tamil_headline", art["title"]), (d or {}).get("reel_script") or ""
+    if fr_._cutdate().is_cut(head0) or fr_._cutdate().is_cut(s0[:300]):
+        # owner 13 Dec (Tirupur கரடிவாவி 14 Dec cut refused as 'duplicate after write' at 05:19, posted only at 10:04): a power cut is a
+        # duplicate ONLY of an already filed power cut - the same article, or the same cut day + the same areas; never by similar words
+        today = datetime.datetime.now(fr_.IST).date()
+        for r in recent:
+            rh = r.get("headline_ta") or ""
+            if not fr_._cutdate().is_cut(rh):
+                continue
+            hit = (r.get("source") and r["source"] == art["url"]) or (hasattr(fr_, "same_power_cut") and fr_.same_power_cut(rh, r.get("researched"), head0, art.get("published")))
+            if not hit and s0 and hasattr(fr_, "same_cut_areas"):
+                od = fr_.pub_date(r.get("researched"))
+                o = _filed_script(r) if od is None or abs((today - od).days) <= 2 else ""
+                hit = bool(o) and fr_.same_cut_areas(rh, o, r.get("researched"), head0, s0, art.get("published"))
+            if hit:
+                print(f"power cut is a duplicate of {r.get('story_id') or 'a filed cut'}: {rh[:70]}", flush=True)
+                return True
+        return False
     for r in recent:
         if r.get("source") and r["source"] == art["url"]:
             return True
