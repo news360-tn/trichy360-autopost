@@ -2577,7 +2577,8 @@ class OwnerHashtagRule(unittest.TestCase):
     def test_five_owner_tags(self):
         row = {"headline_ta": "திருச்சியில் லாரி மோதி இருவர் பலி", "headline_en": "Lorry accident in Trichy", "location": "",
                "caption": "திருச்சியில் லாரி மோதி இருவர் பலி\n\n📍 திருச்சி | 4 டிசம்பர் 2026\n\n#Trichy360 #Accident"}
-        last = [l for l in post.final_caption(row).strip().split("\n") if l.startswith("#")][-1].split()
+        with mock.patch.dict(post.CONFIG["reach"], {"hashtag_rule": "district_tamil_local"}):      # owner 13 Dec: off in the config now
+            last = [l for l in post.final_caption(row).strip().split("\n") if l.startswith("#")][-1].split()
         hs = post.CONFIG["reach"]["hashtag_set"]
         self.assertEqual(last, [hs["en"], hs["ta"], hs["news"], hs["extra"], "#TamilNews"])
 

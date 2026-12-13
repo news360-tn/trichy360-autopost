@@ -17,6 +17,11 @@ ROW = {"story_id": "RN-9", "headline_ta": "பள்ளியில் புத
 
 
 class KeywordTest(unittest.TestCase):
+    def setUp(self):      # owner 13 Dec: the keywords line is OFF in this page's config (captions like Kovai Minnal); the
+        p = mock.patch.dict(post.CONFIG, {"keywords": True})      # feature itself is still tested here, switched on
+        p.start()
+        self.addCleanup(p.stop)
+
     def test_keyword_line_comes_after_the_hashtags_and_before_the_source(self):
         cap = post.final_caption(dict(ROW))
         i_tag, i_kw, i_src = cap.rfind("#"), cap.find("🔎"), cap.find("📰 Source")

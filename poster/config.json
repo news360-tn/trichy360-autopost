@@ -13,6 +13,8 @@
   "locations": {},
   "carousel": false,
   "first_comment": false,
+  "keywords": false,
+  "caption_note": "owner 13 Dec: captions like Kovai Minnal - news body, English search line, the page's 5 tags from reach.hashtag_profiles (page tag last), then the 📰 Source line; no 🔎 keyword line (reach.hashtag_rule null; the 6 Dec district set stays in reach.hashtag_set, unused)",
   "first_comment_note": "owner 19 Nov: every news post gets the page's own first comment, made automatically (no approval) - source paper + article link, news date, why the page shares news, corrections / objections by DM (post.py SOURCE_COMMENT)",
   "location_tags": true,
   "reel_design": "v4",
@@ -56,7 +58,7 @@
     "english_search_line": true,
     "hashtag_pattern": true,
     "district_tag": "#Trichy",
-    "hashtag_rule": "district_tamil_local",
+    "hashtag_rule": null,
     "hashtag_set": {"en": "#Trichy", "ta": "#திருச்சி", "news": "#TrichyNews", "extra": "#TamilNadu"},
     "broad_tag": "#TrichyNews",
     "topic_tags": {

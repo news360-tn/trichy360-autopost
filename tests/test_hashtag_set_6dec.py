@@ -38,13 +38,10 @@ class FiveTags6Dec(unittest.TestCase):
         self.assertIsNone(H.owner_set({"hashtag_rule": "district_news_viral"}, NAMAKKAL_CUT))
         self.assertIsNone(H.owner_set({"hashtag_rule": "district_tamil_local", "hashtag_set": {"en": "#X"}}, NAMAKKAL_CUT))
 
-    def test_this_repo_config_gives_five_tags(self):
-        reach = json.loads((POSTER / "config.json").read_text(encoding="utf-8"))["reach"]
-        tags = H.owner_set(reach, NAMAKKAL_CUT)
-        self.assertIsNotNone(tags)
-        self.assertEqual(len(tags), 5)
-        self.assertTrue(all(t.startswith("#") and " " not in t for t in tags))
-        self.assertEqual(len(set(t.lower() for t in tags)), 5)      # no tag repeated
+    def test_this_repo_config_gives_five_tags(self):      # owner 13 Dec: the rule is OFF - the page's own hashtag_profiles
+        reach = json.loads((POSTER / "config.json").read_text(encoding="utf-8"))["reach"]      # give the 5 tags (like Kovai Minnal)
+        self.assertIsNone(H.owner_set(reach, NAMAKKAL_CUT))
+        self.assertTrue(reach.get("hashtag_profiles"))
 
 
 if __name__ == "__main__":
