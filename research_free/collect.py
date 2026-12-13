@@ -553,6 +553,8 @@ def same_event_filed(art, recent, days=1):
 
 def open_article(n):
     """resolved link + article (title, date, text) of a news item; raises when it cannot be opened"""
+    if "||" in str(n.get("url") or ""):      # owner 13 Dec: several power-cut notices of ONE cut day (research_free/powercut.py) = one reel
+        return open_merged(n)
     links = [u for u in [n["url"]] + n.get("alts", []) if u]
     links = list(dict.fromkeys([u for u in links if "news.google.com" not in u] + links))      # a direct publisher link first
     url, last = None, None
@@ -572,6 +574,29 @@ def open_article(n):
     art["title"] = art.get("title") or n["title"]
     art["published"] = art.get("published") or n["published"]
     return art
+
+
+MERGED_NOTE = "merged power-cut notices:"      # in the story's note: poster/factgate.py checks against every notice
+
+
+def open_merged(n):
+    """owner 13 Dec (Salem 26 Nov: two reels of one cut day, 515 + 1,204 views and 2 shares; Salem Minnal's one reel 109k views and 1,571
+    shares): the notices of one cut day are written as ONE story - every area and every time window. The first notice is the source;
+    a notice that cannot be opened is left out (at least one must open)."""
+    parts = [u for u in str(n["url"]).split("||") if u.strip()]
+    arts = []
+    for u in parts:
+        try:
+            arts.append(open_article(dict(n, url=u.strip(), alts=[])))
+        except Exception as e:
+            print("merged power-cut notice not opened:", u[:90], str(e)[:80], flush=True)
+    if not arts:
+        raise RuntimeError("none of the merged power-cut notices could be opened")
+    first = dict(arts[0])
+    if len(arts) > 1:
+        first["text"] = "\n\n".join(f"அறிவிப்பு {i + 1}: {a.get('title') or ''}\n{a.get('text') or ''}" for i, a in enumerate(arts))
+        first["merged"] = [a["url"] for a in arts[1:]]
+    return first
 
 
 def local_score(n, text=""):
@@ -1148,6 +1173,13 @@ def file_story(art, res, errors_log, recent, scenes=None):
                 d[k_] = verify_.clean_obj(d[k_])
     except ImportError:
         pass
+    try:      # owner 13 Dec: power cut written for SHARES (research_free/cutshare.py); a TODAY cut that started over an hour ago is not filed
+        import cutshare
+        cutshare.apply(d, recent=recent, source=art.get("url", ""))
+        if d.get("_late"):
+            return None, "stale: " + d.pop("_late")
+    except Exception as e:
+        print("power-cut share lines not added:", str(e)[:120], flush=True)
     if is_dup(art, d, recent):
         try:      # owner 13 Dec (Coimbatore pregnant-wife murder: the 1st version HELD by the fact-check, the 2nd refused as a duplicate - never posted)
             ver_ = (f"DRAFT ({model}) - fact-check: no problems found" if not errors
@@ -1182,6 +1214,7 @@ def file_story(art, res, errors_log, recent, scenes=None):
             "caption": d["caption"], "prompts": prompts, "source": art["url"], "published": art["published"], "verification": ver,
             # owner 28 Nov: a link the owner gave by hand (research_free.yml, not a round's pick) is marked - poster/post.py is_manual posts it at once
             "note": ("manual link (started by hand) - " if art.get("manual") and not PICK_ONLY else "")
+                    + (MERGED_NOTE + " " + " ".join(art["merged"]) + " - " if art.get("merged") else "")
                     + f"free-model draft {model}, {att} attempt(s), {len(errors)} validator problem(s)",
             "post_time": "right after your reply, same day"}, ""
 

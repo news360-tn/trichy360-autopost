@@ -151,4 +151,14 @@ def build(row, art, n_images, today=None):
              "location": f"{areas[0]}, {loc_tail}" if loc_tail and loc_tail != areas[0] else areas[0],
              "slides_spec": json.dumps(spec, ensure_ascii=False),
              "verification": "TEMPLATE (owner 11 Dec): cut day, time and areas copied word for word from the notice - no AI text"}
+    try:      # owner 13 Dec: the share-ready power cut (research_free/cutshare.py) - the same text as the writer's
+        import cutshare
+        tmp = {"tamil_headline": fixed["headline_ta"], "english_headline": fixed["headline_en"], "category": "மின் தடை",
+               "reel_script": fixed["reel_script"], "caption": fixed["caption"], "slides_spec": fixed["slides_spec"]}
+        cutshare.apply(tmp, now=datetime.datetime.combine(today, datetime.datetime.now(F.IST).timetz()) if today else None)
+        if tmp.get("_late"):
+            return None, tmp["_late"]
+        fixed.update(headline_ta=tmp["tamil_headline"], reel_script=tmp["reel_script"], caption=tmp["caption"], slides_spec=tmp["slides_spec"])
+    except Exception as e:
+        print("power-cut share lines not added:", str(e)[:120])
     return fixed, ""

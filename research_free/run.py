@@ -161,6 +161,11 @@ def write(art, today):
         d = daydate.add_dates(d, art=art)
     except Exception as e:
         print("dates not added (draft kept as written):", str(e)[:120])
+    try:      # owner 13 Dec (Salem Minnal's power cuts: 4,028 / 1,571 shares against our 126 / 2): a power cut is written for SHARES
+        import cutshare
+        cutshare.apply(d)
+    except Exception as e:
+        print("power-cut share lines not added:", str(e)[:120])
     return d, model, errs, att
 
 

@@ -135,7 +135,15 @@ def power_cut_over(headline_ta, headline_en, published, now=None):
         return ""
     m = (re.search(r"(மதியம்|மாலை|இரவு|பிற்பகல்)?\s*(\d{1,2})(?:[.:](\d{2}))?\s*(?:மணி\s*)?வரை", headline_ta or "")
          or re.search(r"(?:till|to|until)\s*(\d{1,2})(?:[.:](\d{2}))?\s*(pm|am)?", headline_en or "", re.I))
-    if not m:
+    if not m:      # owner 13 Dec (Salem 360, 8 Dec 17:01: 'ஜலகண்டாபுரத்தில் இன்று மின்தடை: காலை 10 மணி முதல்'): no end time - the START decides
+        s_ = re.search(r"(காலை|முற்பகல்|மதியம்|பிற்பகல்|மாலை|இரவு)?\s*(\d{1,2})(?:[.:](\d{2}))?\s*(?:மணி\s*)?(?:முதல்|மணிமுதல்)", headline_ta or "")
+        if s_:
+            h_, mi_ = int(s_.group(2)), int(s_.group(3) or 0)
+            if s_.group(1) in ("மதியம்", "பிற்பகல்", "மாலை", "இரவு") and h_ < 12 or (not s_.group(1) and h_ <= 5):
+                h_ += 12
+            start_ = now.replace(hour=min(h_, 23), minute=mi_, second=0, microsecond=0)
+            if now >= start_ + datetime.timedelta(minutes=60):
+                return f"power cut started today at {start_:%H:%M} (no end time given) - too late to post"
         return ""
     if m.re.pattern.startswith("(மதியம்"):
         pm, h, mi = bool(m.group(1)) or int(m.group(2)) <= 7, int(m.group(2)), int(m.group(3) or 0)
@@ -215,6 +223,7 @@ def power_cut_ahead(headline, published, today=None):
 _POWER_COMMON = ("மின்", "தடை", "நாளை", "இன்று", "இன்றை", "காலை", "மதியம", "மாலை", "வரை", "முதல்", "பகுதி", "துணை", "நிலைய",
                  "பராமர", "பணி", "காரண", "அறிவி", "மணி", "திரு", "மாவட", "எந்தெ", "power", "cut", "shut", "tomorr", "today",
                  "areas", "mainte", "substa", "trich", "from", "till", "will", "the")
+_POWER_COMMON = _POWER_COMMON + ("மாநகர", "உட்பட", "கூடுதல", "நீடிக்", "குடும்ப", "நண்பர்", "ஷேர்", "share")      # owner 13 Dec: power-cut share headline words (research_free/cutshare.py)
 
 
 def different_power_cut(a, b, other_filed=None, today=None):
@@ -240,6 +249,8 @@ _DATE_WORDS = ("ஜனவரி", "பிப்ரவ", "மார்ச்", "�
 # a month, weekday or date word is never a place, so two cuts on the same day in different areas are never one news
 _PLACE_COMMON = _POWER_COMMON + _DATE_WORDS + ("நகர்", "நகரில்", "காலனி", "சாலை", "ரோடு", "வீதி", "தெரு", "கிராம", "ஊராட்", "பஞ்சா", "மற்றும்", "உள்ளிட்",
                                  "இடங்க", "இடங்கள", "விநியோ", "நிறுத்", "பகுதிக", "தமிழ்", "முக்கி", "அறிவிப்")
+
+_PLACE_COMMON = _PLACE_COMMON + ("மாநகர", "உட்பட", "கூடுதல", "நீடிக்", "பகுதிக", "குடும்ப", "நண்பர்", "ஷேர்", "share")      # owner 13 Dec: the power-cut share headline's own words (research_free/cutshare.py)
 
 
 def cut_day(headline, published):

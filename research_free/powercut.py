@@ -73,8 +73,9 @@ def status(ids, rows):
         for i in pid_forms(r.get("source")):
             by.setdefault(i, r)
     out = {}
+    alias = _aliases()      # owner 13 Dec: a notice merged into another one's story has that story's status
     for i in ids:
-        r = by.get(i)
+        r = by.get(i) or by.get(alias.get(i, ""))
         if not r:
             out[i] = "not written"
         elif any(str(v).startswith("http") for k, v in r.items() if k.endswith("_link")) or str(r.get("post_status") or "").lower().startswith(("posted", "partly")):
@@ -252,6 +253,43 @@ def check(it, today, now):
     return {"id": pid(it["url"]), "url": it["url"], "title": title, "published": pub, "cut_day": day.isoformat(), "areas": areas}, ""
 
 
+MERGE_MAX = 4      # notices in one merged story
+
+
+def merge_lines(found, st=None):
+    """owner 13 Dec (Salem 26 Nov: two reels of one cut day 515 + 1,204 views / 2 shares - Salem Minnal's ONE reel 109k views / 1,571
+    shares): new notices of the SAME cut day (not a cancellation / change) are written as one story - 'url1||url2' (research_free/
+    collect.py open_merged). The others are marked merged_into the first one, so the status / verify / report follow that story."""
+    import cutshare
+    groups, out = {}, []
+    for n in found:
+        if cutshare.CHANGE.search(n.get("title", "")):
+            out.append([n])
+            continue
+        g = groups.get(n.get("cut_day"))
+        if g is not None and len(g) < MERGE_MAX:
+            g.append(n)
+        else:
+            groups[n.get("cut_day")] = [n]
+            out.append(groups[n.get("cut_day")])
+    lines = []
+    for g in out:
+        if len(g) > 1:
+            log(f"MERGED {len(g)} notices of cut day {g[0].get('cut_day')} into one story: " + " + ".join(x['title'][:40] for x in g))
+            for x in g[1:]:
+                if st is not None and x["id"] in st.get("done", {}):
+                    st["done"][x["id"]]["merged_into"] = g[0]["id"]
+        lines.append("||".join(x["url"] for x in g))
+    return lines
+
+
+def _aliases():
+    try:
+        return {k: v["merged_into"] for k, v in load().get("done", {}).items() if v.get("merged_into")}
+    except Exception:
+        return {}
+
+
 def same_cut(a, b):
     """the same cut = the same link, or the same cut day + the same place (headline) / mostly the same areas (owner 11 Dec: several
     notices of one cut day with the same areas are ONE reel; a district-wide list that also names one area is still its own news)"""
@@ -362,7 +400,7 @@ def cmd_find():
     if not found:
         log("no new power-cut notice")
     URLS.parent.mkdir(parents=True, exist_ok=True)
-    URLS.write_text("\n".join(n["url"] for n in found), encoding="utf-8")
+    URLS.write_text("\n".join(merge_lines(found, st if not DRY else None)), encoding="utf-8")
     if not DRY:
         save(st)
     return 0
@@ -420,7 +458,7 @@ def cmd_verify():
         if not ahead:
             log(f"   {k}: cut over before it was posted - {n['title'][:60]}")
             continue
-        why = refused.get(k, "") if v == "not written" else _never_posted(by.get(k)) if v.startswith("queued") else ""
+        why = refused.get(k, "") if v == "not written" else _never_posted(by.get(k) or by.get(_aliases().get(k, ""))) if v.startswith("queued") else ""
         kind = refusal_kind(why)
         if kind == "held":
             log(f"   HELD {k}: {why[:150]} - {n['title'][:60]} (autofix.py powercut rewrites it)")      # owner 27 Nov: never silent
@@ -538,7 +576,7 @@ def report_text(st, rows, now):
         if not str(n.get("at", "")).startswith(today):
             continue
         found += 1
-        r = by.get(k)
+        r = by.get(k) or by.get(_aliases().get(k, ""))
         if r and _row_posted(r):
             posted += 1
             lines.append(("POSTED", n, f"{r.get('story_id', '')}"))

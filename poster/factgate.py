@@ -34,6 +34,19 @@ def check(row):
             return []
         d = {"tamil_headline": row.get("headline_ta", ""), "reel_script": row.get("reel_script", ""),
              "slides_spec": json.loads(row["slides_spec"]) if row.get("slides_spec") else "", "caption": _body(row.get("caption", ""))}
+        try:      # owner 13 Dec: power-cut share lines / area count are not claims; a merged story is checked against all its notices
+            import cutshare
+            d = cutshare.for_check(d)
+            import re as _re
+            m_ = _re.search(r"merged power-cut notices:\s*((?:https?://\S+\s*)+)", str(row.get("notes") or ""))
+            for u_ in (m_.group(1).split() if m_ else [])[:4]:
+                try:
+                    a_ = allnews.article_any(u_)
+                    text += "\n\n" + ((a_.get("title", "") + "\n" + a_.get("text", "")) if isinstance(a_, dict) else "")
+                except Exception:
+                    pass
+        except Exception as e:
+            print("factgate: power-cut extras not applied:", str(e)[:100])
         probs = run.factcheck(d, {"title": title or row.get("headline_ta", ""), "text": text})
         probs = [p for p in probs if not any(w in p.lower() for w in SOFT)]
         return confirm(probs, title, text) if probs else []
