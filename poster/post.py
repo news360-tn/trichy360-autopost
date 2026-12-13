@@ -2093,6 +2093,46 @@ def same_source_event(a, b):
     return bool(freshness.similar(ha, hb, 0.62) or freshness.similar((a.get("headline_en") or "").lower(), (b.get("headline_en") or "").lower(), 0.65))
 
 
+def same_news_this_run(a, b):
+    """owner 13 Dec (deep check): two DIFFERENT outlets' copies of one news chosen in the same run went out together from parallel jobs
+    (Erode RN-695 / RN-696 47 s apart; Coimbatore's 11 Dec power cut twice at 00:41 / 00:42) - neither was on Instagram yet for the
+    other's duplicate check. Same source link, a near-same headline, the same power cut (day + areas) or the same event in the script =
+    one news: only the first goes out now; the next run holds the other as a duplicate. A cancellation / change of a cut, and a real
+    follow-up, stay separate news."""
+    if same_source_event(a, b):
+        return True
+    import freshness
+    if not a or not b or a.get("story_id") == b.get("story_id"):
+        return False
+    ha, hb = (a.get("headline_ta") or "").strip(), (b.get("headline_ta") or "").strip()
+    try:
+        if hasattr(freshness, "cancel_differs") and freshness.cancel_differs(ha or script_of(a) or "", hb or script_of(b) or ""):
+            return False
+        if freshness.follow_up(a, b) or freshness.follow_up(b, a):
+            return False
+        if ha and hb and freshness.similar(ha, hb, 0.62):
+            return True
+        ea, eb = (a.get("headline_en") or "").strip().lower(), (b.get("headline_en") or "").strip().lower()
+        if ea and eb and freshness.similar(ea, eb, 0.65):
+            return True
+        pa, pb = a.get("published") or a.get("researched"), b.get("published") or b.get("researched")
+        if is_power_cut(a) and is_power_cut(b):
+            if hasattr(freshness, "same_power_cut") and freshness.same_power_cut(ha, pa, hb, pb):
+                return True
+            if hasattr(freshness, "same_cut_areas") and freshness.same_cut_areas(ha, script_of(a) or "", pa, hb, script_of(b) or "", pb):
+                return True
+            return False
+        sa, sb = script_of(a) or "", script_of(b) or ""
+        if sa and sb:
+            global _EVENT_DF
+            if _EVENT_DF is None:
+                _EVENT_DF = freshness.event_df([script_of(o) for o in (ALL_ROWS or [a, b])])
+            return bool(freshness.same_event(sa, sb, _EVENT_DF))
+    except Exception as e:
+        log("same-news check in this run skipped:", str(e)[:120])
+    return False
+
+
 def source_comment(row):
     """the first comment for this news: "<paper> - <article link>", the news date and the line for its kind of news ('' when the source
     is unknown). A paper not in SOURCE_NAMES is shown by its link only; an unknown date leaves its line out; a death / accident or
@@ -3916,9 +3956,9 @@ def main():
                     chosen = []      # owner 11 Dec: the news this run posts (parallel jobs) - one source link + one event goes out once
                     # owner 28 Nov: before a best block the weaker news goes first, so the best news is there when the block opens
                     for r in (pacing.order(pick_all(rows), None, CONFIG, lambda x: is_urgent(x) or is_priority_news(x) or is_manual(x), age_hours) if n else []):
-                        twin = next((c for c in chosen if same_source_event(c, r)), None)
+                        twin = next((c for c in chosen if same_news_this_run(c, r)), None)
                         if twin:
-                            log("  ", r["story_id"], "skipped: the same news (same source link) goes out in this run as", twin.get("story_id"))
+                            log("  ", r["story_id"], "skipped: the same news goes out in this run as", twin.get("story_id"))
                             continue
                         todo = [p for p in pages_of(r) if not page_done(r, p)]
                         # owner 11 Nov: the post job skips news already on Instagram but nothing records it, so the check chose the
@@ -4045,7 +4085,14 @@ def _number_in_article(n, art):
         forms |= set(_TA_SMALL[v])
     if n in {g.replace(",", "") for g in re.findall(r"\d[\d,]*\d|\d", art)}:
         return True      # owner 23 Nov: Indian grouping '29,86,950' is 2986950 (RN-785 was held for it)
-    return any(f in art for f in forms)
+    if any(f in art for f in forms):
+        return True
+    try:      # owner 13 Dec: numbers in words (நூறு, பத்தாயிரம்) and ranges ('7 முதல் 9') - research_free/validate.py
+        sys.path.insert(0, str(ROOT / "research_free"))
+        import validate
+        return str(v) in validate.article_number_extras(art)
+    except Exception:
+        return False
 
 
 def _numbers_still_missing(row, problem):

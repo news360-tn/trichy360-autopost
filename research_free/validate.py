@@ -40,6 +40,26 @@ def _scaled_digits(text):
     return out
 
 
+# owner 13 Dec (deep check): numbers the article writes in WORDS (நூறு, பத்தாயிரம், இருபது) or as a RANGE ('7 முதல் 9', '7-9ஆம் வகுப்பு')
+# held correct news for good (Coimbatore RN-1162 '100', Trichy RN-456 '10000', Tirupur RN-767 '7, 8, 9' - autofix tries used up)
+_TA_NUM_WORDS = {11: ("பதினொன்று", "பதினோரு"), 12: ("பன்னிரண்டு", "பன்னிரு"), 15: ("பதினைந்து",), 20: ("இருபது",), 25: ("இருபத்தைந்து",),
+                 30: ("முப்பது",), 40: ("நாற்பது",), 50: ("ஐம்பது",), 60: ("அறுபது",), 70: ("எழுபது",), 80: ("எண்பது",), 90: ("தொண்ணூறு",),
+                 100: ("நூறு", "நூற்று"), 200: ("இருநூறு",), 300: ("முந்நூறு", "முன்னூறு"), 400: ("நானூறு",), 500: ("ஐநூறு", "ஐந்நூறு"),
+                 600: ("அறுநூறு",), 700: ("எழுநூறு",), 800: ("எண்ணூறு",), 900: ("தொள்ளாயிரம்",), 1000: ("ஆயிரம்",),
+                 2000: ("இரண்டாயிரம்",), 5000: ("ஐயாயிரம்",), 10000: ("பத்தாயிரம்",)}
+
+
+def article_number_extras(art):
+    """the numbers an article gives in words or inside a range ('7 முதல் 9' = 7, 8, 9) - as digit strings"""
+    t = art or ""
+    out = {str(v) for v, words in _TA_NUM_WORDS.items() if any(w in t for w in words)}
+    for m in re.finditer(r"(?<![\d.,])(\d{1,4})\s*(?:ஆம்|-ம்|ம்)?\s*(?:முதல்|-|–|—|to)\s*(\d{1,4})(?![\d.,])", t):
+        a, b = int(m.group(1)), int(m.group(2))
+        if a < b <= a + 31:
+            out |= {str(v) for v in range(a, b + 1)}
+    return out
+
+
 def _calendar_digits():
     """today's / yesterday's / tomorrow's day, the month number and the year (IST): a story written today may name them"""
     import datetime as _dt
@@ -786,7 +806,7 @@ def validate(d, article, today_digits=("2026",)):
     if re.search(r"AI (image|generated)|AI பிரதிநிதித்துவ", blob, re.I):
         p.append("no AI-image notes allowed")
     # every number must come from the article
-    src = {_num(n) for n in _digits_in(article) | _scaled_digits(article) | set(today_digits) | _calendar_digits() | {"1", "2", "3", "4", "5"}}
+    src = {_num(n) for n in _digits_in(article) | _scaled_digits(article) | article_number_extras(article) | set(today_digits) | _calendar_digits() | {"1", "2", "3", "4", "5"}}
     text = " ".join([d["tamil_headline"], d["english_headline"], _tags(json.dumps(sp, ensure_ascii=False)), cap.split("#")[0], rs])      # the spoken script too
     stray = sorted(n for n in _digits_in(text) if _num(n) not in src and _num(n) not in ("0", "360"))
     if stray:
