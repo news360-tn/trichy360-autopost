@@ -396,13 +396,14 @@ def _cut_split_days(art):
         return []
 
 
-def _cut_drafts(art):
+def _cut_drafts(art, recent=None):
     """owner 13 Dec 21:51: the notice's stories for this page from its day / substation layout (research_free/cutsplit.build_drafts);
-    None = not such a notice (the usual writer)"""
+    None = not such a notice (the usual writer). owner 22:32: `recent` = the filed stories - a substation whose areas are already filed
+    for that day is left out (judged per area + day, never per source)"""
     try:
         if not _fr()._cutdate().is_cut(f"{art.get('title') or ''} {(art.get('text') or '')[:400]}"):
             return None
-        return _cutsplit().build_drafts(art, allnews, _cut_district(), datetime.datetime.now(IST).date())
+        return _cutsplit().build_drafts(art, allnews, _cut_district(), datetime.datetime.now(IST).date(), recent)
     except Exception as e:
         print("power-cut notice not read by day / substation (the writer writes it):", str(e)[:120], flush=True)
         return None
@@ -417,6 +418,13 @@ def _split_forced(art):
 
 
 def is_dup(art, d, recent):
+    if (d or {}).get("_from_notice") and (d or {}).get("_cut_subs"):
+        # owner 13 Dec 22:32: a story built from a notice is a duplicate ONLY when every substation of its day is already filed (same
+        # areas, same cut day - from any paper); never by source, headline or page. Another substation of that day is posted.
+        done = _cutsplit().all_filed(d, recent)
+        if done:
+            print(f"power cut notice story: every substation of {d.get('_cut_day')} is already filed", flush=True)
+        return done
     if _fr().toll_update({"headline_ta": (d or {}).get("tamil_headline", ""), "title": art.get("title") or ""}) and \
             not any(r.get("source") and r["source"] == art["url"] for r in recent):
         return False      # owner 24 Nov: a death-toll update is new news (never the same article twice)
@@ -1476,7 +1484,10 @@ def main():
             return {"skip": "not written: the link is a news app / aggregator page", "s": "notext", "log": f"skip ({area}) aggregator link: {str(url)[:80]}"}
         if not re.fullmatch(r"https?://\S+", str(url or "").strip()):      # owner 21 Nov: only news with its source link is written (and posted)
             return {"skip": "no source link", "s": "notext", "log": f"skip ({area}) no source link: {(art.get('title') or n.get('title') or '')[:50]}"}
-        if (url in seen_src or any(r.get("source") == url for r in recent)) and not _split_forced(art):
+        lay = _cut_drafts(art, recent)      # owner 13 Dec 22:32: a notice laid out by day / substation / district is judged per AREA + DAY only
+        if lay == [] and _cutsplit().LAST["why"] == "already filed":
+            return {"skip": "already filed", "s": "dup", "log": f"skip ({area}) every substation of this notice is already filed (same areas, same day): {art['title'][:50]}"}
+        if (url in seen_src or any(r.get("source") == url for r in recent)) and not _split_forced(art) and not lay:
             return {"skip": "already filed", "s": "dup", "log": f"skip ({area}) already filed: {art['title'][:50]}"}
         bw = len(body_words(art))
         if len(art["text"]) < 20 or bw < HEADLINE_ONLY_MIN:      # owner 25 Oct: never skipped for length - but a page with only a headline has no facts (RN-12)
@@ -1487,7 +1498,7 @@ def main():
             return {"skip": "old", "s": "old", "log": f"skip ({area}) too old ({art['published'] or 'no date'}): {art['title'][:50]}"}
         if ((not (allnews.has_place(n["title"]) or allnews.has_place(art["title"]) or allnews.has_place(art["text"][:300])
                   or allnews.url_district(art["url"]) in allnews.DISTRICT_SLUGS) and n.get("via", "") != "dinamalar-list")
-                or not allnews.local_ok(art["url"], art["title"])) and not n.get("manual"):
+                or not allnews.local_ok(art["url"], art["title"])) and not n.get("manual") and not lay:      # 22:32: a notice with our own substations / section is ours whatever page filed it
             return {"skip": "not Trichy district news (article names no Trichy place)", "s": "notdistrict", "log": f"skip ({area}) no Trichy place in article: {art['title'][:50]}"}
         town = allnews.outside_city(art["title"], art["text"][:300])
         if town and not n.get("manual"):      # owner 29 Oct: Trichy city only for now
@@ -1495,20 +1506,20 @@ def main():
         low = "" if n.get("manual") else low_interest(art["title"], art["url"])
         if low:      # owner 31 Oct: the article's own headline (a listing title can differ) - checked before any model call
             return {"skip": "not written: " + low, "s": "notext", "log": f"skip ({area}) low interest ({low}): {art['title'][:50]}"}
-        if not n.get("manual") and any(_fr().similar(r.get("headline_ta", ""), art["title"], 0.55, r.get("researched"))
+        if not n.get("manual") and not lay and any(_fr().similar(r.get("headline_ta", ""), art["title"], 0.55, r.get("researched"))
                                        or same_news(r.get("headline_ta", ""), art["title"], r.get("researched"))
                                        or _fr().same_power_cut(r.get("headline_ta"), r.get("researched"), art["title"], art["published"]) for r in recent):      # already posted / written
             return {"skip": "already filed", "s": "dup", "log": f"skip ({area}) similar to a filed story: {art['title'][:50]}"}
-        dup = "" if n.get("manual") else same_event_filed(art, recent)
+        dup = "" if n.get("manual") or lay else same_event_filed(art, recent)
         if dup:      # 29 Oct (Namakkal RN-193 = RN-168): the same event from another outlet under another headline is not written again
             return {"skip": "already filed", "s": "dup", "log": f"skip ({area}) same event as {dup}: {art['title'][:50]}"}
         area = allnews.area_of_story(art["title"], art["text"])      # always AREA ("N"): the one Trichy 360 page
         art["interest"] = interest(art)
         print(f"writing [{area}]: {art['title'][:60]}", flush=True)
-        drafts = _cut_drafts(art)
+        drafts = lay
         if drafts is not None:      # owner 13 Dec 21:51: a notice laid out by day / substation -> this district's substations only, one
             if not drafts:          # story per cut day, built from the notice itself (no AI text, no officer's name)
-                return {"skip": "not this district's power cut (its substations are another district's)", "s": "notdistrict",
+                return {"skip": "not this district's power cut (its substations / section are another district's)", "s": "notdistrict",
                         "log": f"skip ({area}) power cut of another district's substations: {art['title'][:50]}"}
             multi = [{"art": dict(art, cut_day=day_, cut_days=[x for x, _ in drafts]), "res": (d_, "notice (copied, no AI text)", [], 1),
                       "scenes": None, "area": area} for day_, d_ in drafts]

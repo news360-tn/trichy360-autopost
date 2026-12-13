@@ -517,6 +517,18 @@ def apply(d, recent=None, now=None, source=""):
         if s != str(d.get("reel_script") or "").strip():
             d["reel_script"] = s
             done.append("voice share line")
+        try:      # owner 13 Dec 22:32 (hard rule): a substation's areas are read one after another - nothing inside the list (the share / tip / follow
+            import cutsplit   # line comes after it); an AI script that cut a list in two gets the extra sentence moved behind the list
+            g_ = cutsplit.caption_groups(d.get("caption"))
+            if g_ and d.get("reel_script") and not cutsplit.voice_ok(d["reel_script"], g_):
+                fixed_ = cutsplit.move_gaps_after(d["reel_script"], g_)
+                if fixed_ != d["reel_script"]:
+                    d["reel_script"] = fixed_
+                    done.append("voice list kept in one piece")
+                else:
+                    log("voice list is interrupted and could not be moved:", d.get("tamil_headline", "")[:60])
+        except Exception as e:
+            log("voice list check skipped:", str(e)[:80])
         tn = towns_named(d, areas)
         cap = _caption(d.get("caption"), d["tamil_headline"] if head or new != old else "", (tn or areas or [""])[0])
         cl_ = count_line(len(areas), extra)

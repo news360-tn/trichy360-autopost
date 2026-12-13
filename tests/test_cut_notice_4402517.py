@@ -58,7 +58,7 @@ def test_counts_days_and_no_officer_names():
         for k in ("tamil_headline", "reel_script", "caption"):
             assert not any(o in d[k] for o in OFFICERS), (k, d[k])
         assert "20" not in d["reel_script"] and "தொடர்பு" not in d["reel_script"]
-        assert "துணை மின் நிலையம்:" in d["reel_script"]      # substation by substation
+        assert "துணை மின் நிலையம் – " in d["reel_script"] and " இடங்கள்." in d["reel_script"]      # substation by substation (owner 22:32 format)
 
 
 def test_officer_lines_stripped_everywhere():

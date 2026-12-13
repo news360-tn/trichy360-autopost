@@ -33,6 +33,7 @@ DISTRICT_URL = ("district-news-trichirappalli", "edition-trichy/trichy")      # 
 # owner 13 Nov: the daily STATE-WIDE lists name every district's areas - a cut is often printed only there. Only OUR district's part
 # is used (allnews.district_section); a list without a Trichy part is refused as 'not this district'.
 STATE_SITES = ("tamil.abplive.com", "tamil.samayam.com", "tamil.news18.com")      # owner 11 Dec: News18 back (its galleries are read), only while they can be read
+MULTI_QUERIES = ["நாளைய மின்தடை துணை மின் நிலையம்", "நாளை மின்தடை பகுதிகள் துணை மின்நிலையம்"]
 STATE_QUERIES = ["தமிழகத்தில் நாளை மின்தடை", "தமிழ்நாட்டில் நாளை மின்தடை பகுதிகள்"]
 
 STATE = HERE / "archive" / "powercut_state.json"
@@ -156,6 +157,25 @@ def links(st=None, extra_queries=()):
                 items += allnews.from_listing(dict(cfg, limit=80))
     except Exception as e:
         log(f"Dinamani list failed: {str(e)[:120]}")
+    try:      # owner 13 Dec 22:32: the NEIGHBOURING districts' pages too - their notices often carry OUR district's substations (a Coimbatore-filed
+        import cutsplit   # Dinamalar notice with an Udumalai section). Only power-cut links (by their slug); our own part is cut out in check().
+        import sources
+        for name, url in cutsplit.neighbour_pages(getattr(sources, "DISTRICT", "") or getattr(sources, "LIST_URL", "")):
+            try:
+                h = sources._get(url)
+            except Exception as e:
+                log(f"neighbour page {name} not read: {str(e)[:60]}")
+                continue
+            got = 0
+            for m in re.finditer(r'(?:https://www\.dinamalar\.com)?(/news/[a-z0-9-]+/(?:\d{6,}/[a-z0-9-]+|[a-z0-9-]+/\d{6,}))', h):
+                u = "https://www.dinamalar.com" + m.group(1)
+                if cutsplit.power_slug(u) and not any(x["url"] == u for x in items):
+                    items.append({"key": u, "url": u, "title": "", "source": "தினமலர்", "published": "", "via": "neighbour-list", "query": name, "snippet": ""})
+                    got += 1
+            if got:
+                log(f"neighbour page {name}: {got} power-cut link(s)")
+    except Exception as e:
+        log(f"neighbour pages skipped: {str(e)[:100]}")
     F = fr()
     n18 = news18_on(st)
     more = [d for d in SITES if d not in MAIN_SITES and (d != NEWS18 or n18)]
@@ -168,6 +188,13 @@ def links(st=None, extra_queries=()):
             except Exception as e:
                 log(f"{fn.__name__} '{q}' other papers failed: {str(e)[:80]}")
     for q in QUERIES + NEW_QUERIES:
+        for dom in MAIN_SITES:
+            for fn in (allnews.from_google, allnews.from_bing):
+                try:
+                    items += [x for x in fn(f"{q} site:{dom}") if dom in (x.get("site", "") + x.get("url", "")) and F.is_power_cut(x.get("title", ""))]
+                except Exception as e:
+                    log(f"{fn.__name__} '{q}' {dom} failed: {str(e)[:80]}")
+    for q in MULTI_QUERIES:      # owner 13 Dec 22:32: notices of any district (no district name): a substation of ours may be in them
         for dom in MAIN_SITES:
             for fn in (allnews.from_google, allnews.from_bing):
                 try:
@@ -213,6 +240,31 @@ def site_rank(u):
     return next((i for i, d in enumerate(SITES) if d in u), 9)
 
 
+def _own_part(it, title, text, today, now):
+    """(notice, '') / (None, reason) when the article is laid out by day + substation (Dinamalar) or by district (Samayam) AND this page's
+    district has a part of it that is not filed yet - whatever page of the paper filed it; None = not such an article (the usual checks)"""
+    try:
+        import cutsplit, cutshare
+        drafts, why = cutsplit.own_part({"title": title, "text": text}, allnews, cutshare._district(), today)
+    except Exception:
+        return None
+    if drafts is None:
+        return None
+    if not drafts:
+        return None, why or "other district"
+    days = sorted({d for d, _ in drafts})
+    if days[0] == today and now.hour >= LATE_HOUR:
+        days = [d for d in days if d > today]      # a cut of today first seen after 10:00 is too late, the days after it are not
+        drafts = [x for x in drafts if x[0] in days]
+        if not days:
+            return None, f"cut day is today and the notice was first seen after {LATE_HOUR}:00 - too late to post"
+    subs = [dict(s, day=d.isoformat()) for d, dr in drafts for s in dr.get("_cut_subs") or []]
+    areas = list(dict.fromkeys(a for s in subs for a in s["areas"]))
+    pub = it.get("published") or ""
+    return {"id": pid(it["url"]), "url": it["url"], "title": title, "published": pub, "cut_day": days[0].isoformat(),
+            "days": [d.isoformat() for d in days], "areas": areas[:60], "subs": subs, "multi": True}, ""
+
+
 def check(it, today, now):
     """-> (notice dict, '') or (None, reason)"""
     F = fr()
@@ -228,6 +280,9 @@ def check(it, today, now):
     it["_title"] = title
     if not F.is_power_cut(title):
         return None, "not a power cut"
+    part = _own_part(it, title, text, today, now)      # owner 13 Dec 22:32: our own substations / section of a multi-day or multi-district article
+    if part is not None:
+        return part
     filed = allnews.url_district(it["url"])
     if filed and filed not in allnews.DISTRICT_SLUGS and not allnews.has_place(title):
         return None, "other district"      # owner 13 Nov: filed under another district's page (Trichy took Coimbatore's Peelamedu cut - its text named a Trichy word)
@@ -263,7 +318,7 @@ def merge_lines(found, st=None):
     import cutshare
     groups, out = {}, []
     for n in found:
-        if cutshare.CHANGE.search(n.get("title", "")):
+        if cutshare.CHANGE.search(n.get("title", "")) or n.get("multi"):      # a day / substation / district notice is built on its own (22:32)
             out.append([n])
             continue
         g = groups.get(n.get("cut_day"))
@@ -296,7 +351,7 @@ def same_cut(a, b):
     F = fr()
     if a["url"] == b["url"]:
         return True
-    if a.get("cut_day") != b.get("cut_day"):
+    if not ({a.get("cut_day"), *(a.get("days") or [])} & {b.get("cut_day"), *(b.get("days") or [])}):      # owner 22:32: any shared cut day
         return False
     if F.same_power_cut(a["title"], a["published"], b["title"], b["published"]):
         return True
@@ -388,7 +443,12 @@ def cmd_find():
         if _change_without_original(n, recent):
             reasons["cancellation / change of a cut we never posted"] = reasons.get("cancellation / change of a cut we never posted", 0) + 1
             continue
-        if any(same_cut(n, d) for d in list(st["done"].values()) + posted + found):
+        if n.get("multi"):      # owner 13 Dec 22:32: judged per AREA + DAY - a substation that is not written / posted yet is news, whatever paper printed it
+            import cutsplit
+            if not cutsplit.notice_fresh(n, list(st["done"].values()) + posted + found):
+                reasons["already written / posted"] = reasons.get("already written / posted", 0) + 1
+                continue
+        elif any(same_cut(n, d) for d in list(st["done"].values()) + posted + found):
             reasons["already written / posted"] = reasons.get("already written / posted", 0) + 1
             continue
         found.append(n)
@@ -508,6 +568,11 @@ def covered_by_posted(n, rows):
     """the story id of a POSTED power cut with the same cut day that names the same areas as notice `n` ('' = none): a duplicate refusal
     is right only then. A notice that names no area is covered by any posted cut of that day."""
     F = fr()
+    if n.get("multi") and n.get("subs"):      # owner 22:32: every substation of the notice is filed (posted) for its day
+        import cutsplit
+        frows = cutsplit._filed_rows([r for r in rows if _row_posted(r)])
+        if frows and all(cutsplit.sub_covered(datetime.date.fromisoformat(sb["day"]), sb, frows) for sb in n["subs"]):
+            return "posted stories"
     mine = set(n.get("areas") or []) or set(allnews.places_in(n.get("title") or ""))
     for r in rows:
         head = str(r.get("headline_ta") or "")
