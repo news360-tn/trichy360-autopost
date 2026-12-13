@@ -87,6 +87,20 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-13 | `415f1d0` | Power cuts use the owner's pictures: 5 per reel, cover turning with the story (owner 13 Dec) |
+| 2026-12-13 | `a94df89` | facebook RN-475 |
+| 2026-12-13 | `28377e0` | posted RN-475 |
+| 2026-12-13 | `bc24a42` | stories shared / Instagram pause |
+| 2026-12-13 | `e8dac87` | facebook RN-473 |
+| 2026-12-13 | `b99ddbd` | posted RN-473 |
+| 2026-12-13 | `84a1773` | pick: written and posted |
+| 2026-12-13 | `e3d6a87` | pick: picked news saved |
+| 2026-12-13 | `97bf141` | stories shared / Instagram pause |
+| 2026-12-13 | `3a90f6c` | stories shared / Instagram pause |
+| 2026-12-13 | `1e21b61` | pick: picked news saved |
+| 2026-12-13 | `95d03a7` | pick: list sent |
+| 2026-12-13 | `d569df0` | autofix: corrected held news |
+| 2026-12-13 | `eb69b39` | stories shared / Instagram pause |
 | 2026-12-13 | `a73a57f` | Popular place first (headline, voice sentence 1, cover hl1) + power cuts open with the district; role abbreviations inside names not expanded |
 | 2026-12-13 | `6a63b79` | facebook RN-468 |
 | 2026-12-13 | `7b308fd` | posted RN-468 |
@@ -103,18 +117,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-13 | `728ab3d` | temporary: Dinamalar district list check |
 | 2026-12-13 | `2689b5e` | stories shared / Instagram pause |
 | 2026-12-13 | `940443a` | Review 13 Dec: watchdog starts autofix every 40 min (GitHub ran it 1-2x a day); every due Facebook views check judged together; a news carousel no longer counts toward the 25-reel cap |
-| 2026-12-13 | `dd2ce48` | stories shared / Instagram pause |
-| 2026-12-13 | `d7c75cc` | Carousels: up to 2 a day (5-7 news each, 2nd 2-3 h later only with 5+), fresh leftovers roll over; sources in caption with first comment off; a clean duplicate draft replaces its held earlier version (one posts) |
-| 2026-12-13 | `cbad6e4` | stories shared / Instagram pause |
-| 2026-12-13 | `1409d72` | stories shared / Instagram pause |
-| 2026-12-13 | `146633b` | stories shared / Instagram pause |
-| 2026-12-13 | `cdcbfcd` | stories shared / Instagram pause |
-| 2026-12-13 | `dc4e5b9` | stories shared / Instagram pause |
-| 2026-12-13 | `947480a` | powercut: notices written |
-| 2026-12-13 | `3c929ef` | stories shared / Instagram pause |
-| 2026-12-13 | `6f00755` | stories shared / Instagram pause |
-| 2026-12-13 | `34acf89` | stories shared / Instagram pause |
-| 2026-12-13 | `6cca585` | stories shared / Instagram pause |
-| 2026-12-13 | `854630c` | stories shared / Instagram pause |
-| 2026-12-13 | `fd99040` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
