@@ -1,0 +1,32 @@
+name: listcheck
+on:
+  workflow_dispatch:
+jobs:
+  c:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install requests
+      - run: |
+          cd research_free
+          python - <<'P'
+          import re, collections, sources
+          for d in ("tamil-nadu-district-news-trichirappalli", "tamil-nadu-district-news-tiruppur", "tamil-nadu-district-news-karur"):
+              try:
+                  h = sources._get("https://www.dinamalar.com/news/" + d)
+              except Exception as e:
+                  print(d, "FAILED", e); continue
+              print("==", d, "html bytes", len(h))
+              c = collections.Counter(re.findall(r"/news/(tamil-nadu-district-news-[a-z]+)/", h))
+              print("  slugs:", c.most_common(12))
+              ids = re.findall(r"/news/" + d + r"/[^\"'\s<>]*?(\d{7})", h)
+              print("  own ids:", len(set(ids)), sorted(set(ids))[-15:])
+              sources.LIST_URL = "https://www.dinamalar.com/news/" + d; sources.DISTRICT = d
+              ls = sources.candidate_links(60)
+              print("  candidate_links:", len(ls)); [print("   ", u) for u in ls[:60]]
+              for m in list(re.finditer(r"trichirappalli|tiruppur|karur", h))[:3]:
+                  print("  ctx:", h[max(0, m.start()-150):m.end()+150].replace("\n", " "))
+          P
