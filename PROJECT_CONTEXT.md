@@ -87,34 +87,34 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-13 | `1c835e4` | owner 13 Dec: MUST topics from this page's insights are never missed |
-| 2026-12-13 | `5590dd7` | stories shared / Instagram pause |
-| 2026-12-13 | `5ffa45b` | stories shared / Instagram pause |
-| 2026-12-13 | `e716d13` | stories shared / Instagram pause |
-| 2026-12-13 | `44061ea` | powercut: notices written |
-| 2026-12-13 | `62f7e0b` | stories shared / Instagram pause |
-| 2026-12-13 | `5e86987` | stories shared / Instagram pause |
-| 2026-12-13 | `33fe3c4` | stories shared / Instagram pause |
-| 2026-12-13 | `f703bd7` | stories shared / Instagram pause |
-| 2026-12-13 | `de587c3` | stories shared / Instagram pause |
-| 2026-12-13 | `9bd23ae` | stories shared / Instagram pause |
-| 2026-12-13 | `37e4b58` | powercut: notices written |
-| 2026-12-13 | `eff32b1` | stories shared / Instagram pause |
-| 2026-12-13 | `0d4ef9e` | Power cut refused as duplicate only by the same article or same day + areas (Tirupur கரடிவாவி 13 Dec) |
-| 2026-12-13 | `1a0cb07` | stories shared / Instagram pause |
-| 2026-12-13 | `14c2f84` | Bridge timeout/500 retried once, never crashes the run; English words in the voice written in Tamil letters (english_in_voice) |
-| 2026-12-13 | `4c268c9` | stories shared / Instagram pause |
-| 2026-12-13 | `688170c` | அருகே rule: bigger place first (rules.md + validator), owner 13 Dec viewer comment |
-| 2026-12-13 | `1e5d059` | stories shared / Instagram pause |
-| 2026-12-13 | `feab74b` | stories shared / Instagram pause |
-| 2026-12-13 | `88e3415` | Source link on every post: Facebook link in the post text (first comments off), Instagram link never dropped |
-| 2026-12-13 | `5bbbee9` | stories shared / Instagram pause |
-| 2026-12-13 | `dba5253` | Party names (owner 13 Dec 10:05): said as ONE word in the voice (திமுக, அதிமுக, தவெக, பாஜக ... - was 'தி மு க'); English-letter ones stay letter by letter (இ பி எஸ், சி பி எம்); one undotted form on screen, headline and caption (தி.மு.க. / அ.இ.அ.தி.மு.க. -> திமுக / அதிமுக, cut பா.ஜ. -> பாஜக); மா.கம்யூ. / இ.கம்யூ. -> மார்க்சிஸ்ட் / இந்திய கம்யூனிஸ்ட் (screen: சிபிஎம் / சிபிஐ); rules.md, writer autofix and stories written earlier |
-| 2026-12-13 | `6b27039` | stories shared / Instagram pause |
-| 2026-12-13 | `5d3c9df` | Voice numbers (owner 13 Dec, Tirupur RN-717 'same words heard again and again'): phone / landline / toll-free / 6+ digit codes read digit by digit; clock minutes 'இரண்டு மணி இரண்டு நிமிடம்' (was 'இரண்டு இரண்டு'); two-digit decimals as a number (7.44 -> ஏழு புள்ளி நாற்பத்து நான்கு); a failed voice try never leaves an old line; contact numbers stay in the caption (rules.md + validator) |
-| 2026-12-13 | `e6e487f` | stories shared / Instagram pause |
-| 2026-12-13 | `6f0b223` | powercut: notices written |
-| 2026-12-13 | `950d7af` | stories shared / Instagram pause |
-| 2026-12-13 | `89adf75` | stories shared / Instagram pause |
-| 2026-12-13 | `3cca193` | stories shared / Instagram pause |
+| 2026-12-13 | `d7c75cc` | Carousels: up to 2 a day (5-7 news each, 2nd 2-3 h later only with 5+), fresh leftovers roll over; sources in caption with first comment off; a clean duplicate draft replaces its held earlier version (one posts) |
+| 2026-12-13 | `cbad6e4` | stories shared / Instagram pause |
+| 2026-12-13 | `1409d72` | stories shared / Instagram pause |
+| 2026-12-13 | `146633b` | stories shared / Instagram pause |
+| 2026-12-13 | `cdcbfcd` | stories shared / Instagram pause |
+| 2026-12-13 | `dc4e5b9` | stories shared / Instagram pause |
+| 2026-12-13 | `947480a` | powercut: notices written |
+| 2026-12-13 | `3c929ef` | stories shared / Instagram pause |
+| 2026-12-13 | `6f00755` | stories shared / Instagram pause |
+| 2026-12-13 | `34acf89` | stories shared / Instagram pause |
+| 2026-12-13 | `6cca585` | stories shared / Instagram pause |
+| 2026-12-13 | `854630c` | stories shared / Instagram pause |
+| 2026-12-13 | `fd99040` | stories shared / Instagram pause |
+| 2026-12-13 | `9decaa7` | stories shared / Instagram pause |
+| 2026-12-13 | `d372c9c` | powercut: notices written |
+| 2026-12-13 | `dfacde9` | stories shared / Instagram pause |
+| 2026-12-13 | `3a9eba9` | stories shared / Instagram pause |
+| 2026-12-13 | `64ad2cf` | stories shared / Instagram pause |
+| 2026-12-13 | `5242252` | stories shared / Instagram pause |
+| 2026-12-13 | `1497506` | stories shared / Instagram pause |
+| 2026-12-13 | `fb51843` | stories shared / Instagram pause |
+| 2026-12-13 | `af062c9` | powercut: notices written |
+| 2026-12-13 | `7f40d05` | stories shared / Instagram pause |
+| 2026-12-13 | `82f962b` | facebook RN-472 |
+| 2026-12-13 | `afc3139` | posted RN-472 |
+| 2026-12-13 | `14a04b5` | stories shared / Instagram pause |
+| 2026-12-13 | `4cd1e1b` | facebook RN-471 |
+| 2026-12-13 | `85e33cd` | posted RN-471 |
+| 2026-12-13 | `f825213` | pick: written and posted |
+| 2026-12-13 | `d579e5c` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
