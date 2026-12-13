@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-13T07:47:30+00:00",
+ "updated": "2026-12-13T07:48:26+00:00",
  "day": "2026-12-13",
- "ready": 0,
+ "ready": 1,
  "pages": {
   "trichy": {
    "label": "திருச்சி 360",
@@ -96,13 +96,17 @@
     "keys": true
    },
    "written_today": {
-    "written": 1,
+    "written": 3,
     "posted": 0,
-    "waiting": 0,
+    "waiting": 1,
     "not_posting": [
      {
       "id": "RN-468",
       "why": "held: voice script too short (61 words, needs 66+ for 40-60 s) - rewritten with every key fact"
+     },
+     {
+      "id": "RN-470",
+      "why": "not this district's news (the headline names another district / town)"
      }
     ]
    }
