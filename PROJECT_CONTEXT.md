@@ -87,6 +87,22 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-13 | `dbb0ae5` | rasipalan / கிளி ஜோசியம்: starts 5:00 AM IST (owner 14 Dec) - same content, format and sources |
+| 2026-12-13 | `70cd3a4` | stories shared / Instagram pause |
+| 2026-12-13 | `c5955a8` | stories shared / Instagram pause |
+| 2026-12-13 | `e3575a6` | stories shared / Instagram pause |
+| 2026-12-13 | `ad0053a` | stories shared / Instagram pause |
+| 2026-12-13 | `069fe7a` | stories shared / Instagram pause |
+| 2026-12-13 | `1a3e448` | stories shared / Instagram pause |
+| 2026-12-13 | `84afd82` | stories shared / Instagram pause |
+| 2026-12-13 | `67a0009` | stories shared / Instagram pause |
+| 2026-12-13 | `350a193` | stories shared / Instagram pause |
+| 2026-12-13 | `0536d98` | stories shared / Instagram pause |
+| 2026-12-13 | `13f06d2` | stories shared / Instagram pause |
+| 2026-12-13 | `d83c52d` | stories shared / Instagram pause |
+| 2026-12-13 | `707358e` | stories shared / Instagram pause |
+| 2026-12-13 | `046a06d` | autofix: corrected held news |
+| 2026-12-13 | `25a1951` | stories shared / Instagram pause |
 | 2026-12-13 | `8565c4a` | Power-cut standard locked (owner 22:32): voice lists in one piece, long days split by substation, duplicates per area + day, neighbour listings / multi-district articles routed to their own page |
 | 2026-12-13 | `3e92932` | stories shared / Instagram pause |
 | 2026-12-13 | `c058c65` | stories shared / Instagram pause |
@@ -101,20 +117,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-13 | `563e411` | autofix: corrected held news |
 | 2026-12-13 | `5407d27` | Power cuts (owner 13 Dec, Coimbatore RN-1181): one story per cut day and per district (a notice read substation by substation, built from the notice, no AI text); opening '<district> <main area> பகுதியில் நாளை மின்தடை'; area count, not substations; owner pictures always; cut-day date chip; both days named; never an officer's name; 5 tags; RN-1181 notice as a test fixture |
 | 2026-12-13 | `32721fc` | stories shared / Instagram pause |
-| 2026-12-13 | `f32998c` | stories shared / Instagram pause |
-| 2026-12-13 | `956c48e` | stories shared / Instagram pause |
-| 2026-12-13 | `47c8bca` | stories shared / Instagram pause |
-| 2026-12-13 | `77519de` | powercut: notices written |
-| 2026-12-13 | `02fde97` | stories shared / Instagram pause |
-| 2026-12-13 | `fe13e6e` | stories shared / Instagram pause |
-| 2026-12-13 | `124d2ca` | stories shared / Instagram pause |
-| 2026-12-13 | `c6df7f2` | facebook RN-477 |
-| 2026-12-13 | `4502184` | posted RN-477 |
-| 2026-12-13 | `a01c54c` | stories shared / Instagram pause |
-| 2026-12-13 | `e9ada58` | powercut: notices written |
-| 2026-12-13 | `9428435` | stories shared / Instagram pause |
-| 2026-12-13 | `45c7aa8` | autofix: corrected held news |
-| 2026-12-13 | `77c1aec` | facebook RN-476 |
-| 2026-12-13 | `3a7fa0f` | posted RN-476 |
-| 2026-12-13 | `5d0c255` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
