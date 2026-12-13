@@ -36,14 +36,15 @@ AREAS = ["அய்யம்பாளையம்", "புதூர்மேட
 def test_count_headline_cover_share():
     d = story(AREAS)
     assert C.apply(d, now=NOW)
-    assert d["tamil_headline"].startswith(f"{D} மாவட்டத்தில் நாளை (டிசம்பர் 14) 4 பகுதிகளில் மின்தடை")
+    assert d["tamil_headline"].startswith(f"{D} ") and " பகுதியில் நாளை (டிசம்பர் 14) மின்தடை" in d["tamil_headline"]      # owner 13 Dec 21:58 opening
+    assert "📌 4 பகுதிகளில் மின்தடை" in d["caption"]
     assert d["caption"].splitlines()[0] == "⚡ " + d["tamil_headline"]
     assert C.SHARE_CAPTION in d["caption"] and C.TIP in d["caption"] and "PowerCut" in d["caption"]
     s = d["reel_script"]
     assert C.SHARE_VOICE in s and s.index(C.SHARE_VOICE) < s.index("பின்தொடருங்கள்")
     sp = d["slides_spec"]
-    assert sp["hl1"].startswith(D) and "மின்தடை" in sp["hl1"] and len(sp["hl1"]) <= 40
-    assert sp["hl2"] and len(sp["hl2"]) <= 28 and sp["cat"] == "மின் தடை" and sp["loc"] == f"{D} மாவட்டம்"
+    assert sp["hl1"].startswith(D) and "மின்தடை" in sp["hl1"] and len(sp["hl1"]) <= 48
+    assert sp["hl2"] and len(sp["hl2"]) <= 28 and sp["cat"] == "மின் தடை" and sp["loc"].endswith(D)
 
 
 def test_idempotent():
@@ -59,7 +60,7 @@ def test_city_areas_say_maanagaram():
         return      # Namakkal: no city-area list
     d = story([area] + AREAS[:2])
     C.apply(d, now=NOW)
-    assert d["tamil_headline"].startswith(f"{D} மாநகரம் உட்பட 3 பகுதிகளில் நாளை (டிசம்பர் 14) மின்தடை")
+    assert d["tamil_headline"].startswith(f"{D} ") and "பகுதியில் நாளை (டிசம்பர் 14) மின்தடை" in d["tamil_headline"]
     assert d["slides_spec"]["hl2"].startswith("மாநகரம், ") and d["slides_spec"]["loc"] == f"{D} மாநகரம்"
 
 
@@ -75,10 +76,10 @@ def test_later_notice_of_a_posted_cut_day_is_additional_areas():
             "researched": "2026-12-13T08:00:00", "source": "https://a"}]
     d = story(AREAS)
     C.apply(d, recent=rec, now=NOW, source="https://b")
-    assert "கூடுதல் 4 பகுதிகளில்" in d["tamil_headline"] and d["slides_spec"]["hl2"].startswith("கூடுதல்")
+    assert "📌 கூடுதல் 4 பகுதிகளில்" in d["caption"] and d["slides_spec"]["hl2"].startswith("கூடுதல்")
     d2 = story(AREAS)
     C.apply(d2, recent=[dict(rec[0], post_status="Queued")], now=NOW, source="https://b")
-    assert "கூடுதல்" not in d2["tamil_headline"]      # only a POSTED cut makes the next one 'additional'
+    assert "கூடுதல்" not in d2["caption"]      # only a POSTED cut makes the next one 'additional'
 
 
 def test_late_today_cut_not_filed_and_ongoing_cut_says_till():
@@ -144,7 +145,7 @@ def test_for_check_leaves_out_share_lines_and_count():
     d = story(AREAS)
     C.apply(d, now=NOW)
     c = C.for_check(d)
-    assert "பல பகுதிகளில்" in c["tamil_headline"] and C.SHARE_VOICE not in c["reel_script"] and C.TIP not in c["caption"]
+    assert "பல பகுதிகளில்" in c["caption"] and C.SHARE_VOICE not in c["reel_script"] and C.TIP not in c["caption"]
 
 
 def test_big_town_lead_is_kept():
@@ -155,5 +156,5 @@ def test_big_town_lead_is_kept():
     t = towns[0]
     d = story(AREAS, head=f"{t[:-2]}த்தில் நாளை (டிசம்பர் 14) மின்தடை: காலை 9 – மதியம் 2")
     C.apply(d, now=NOW)
-    assert d["tamil_headline"].startswith(f"{t} உட்பட 4 பகுதிகளில் நாளை (டிசம்பர் 14) மின்தடை"), d["tamil_headline"]
-    assert d["slides_spec"]["loc"].startswith(t) and d["slides_spec"]["hl1"].startswith(t)
+    assert d["tamil_headline"].startswith(f"{D} {t} பகுதியில் நாளை (டிசம்பர் 14) மின்தடை"), d["tamil_headline"]
+    assert d["slides_spec"]["loc"].startswith(t) and t in d["slides_spec"]["hl1"]

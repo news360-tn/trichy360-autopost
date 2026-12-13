@@ -23,7 +23,7 @@ def dead(url, timeout=0):
 class DeadPicture(unittest.TestCase):
     def test_reel_made_on_the_designed_background(self):
         work = Path(tempfile.mkdtemp())
-        row = {"story_id": "RN-502", "images": json.dumps(["https://res.cloudinary.com/old/image/upload/x.jpg"] * 2), "category": "மின் தடை"}
+        row = {"story_id": "RN-502", "images": json.dumps(["https://res.cloudinary.com/old/image/upload/x.jpg"] * 2), "category": "விபத்து"}      # 13 Dec: a power cut now takes the owner's pictures
         with mock.patch.object(post.requests, "get", side_effect=dead):
             out = post.fetch_images(row, work)
         self.assertTrue(out)

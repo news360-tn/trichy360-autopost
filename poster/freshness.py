@@ -40,6 +40,14 @@ def dates_in(text, year):
         out.append((int(m.group(1)), tam[m.group(2)]))
     for m in re.finditer(r"(%s)\.?\s*-?\s*(\d{1,2})(?!\d)" % tamil_mon, text):
         out.append((int(m.group(2)), tam[m.group(1)]))
+        cur = int(m.group(2))      # owner 13 Dec (RN-1181): 'டிசம்பர் 14, 15' / 'டிச.14 மற்றும் 15' - the next days of a cut of several days
+        rest = text[m.end():]
+        while True:
+            n = re.match(r"(?:ஆம்|ம்)?\s*(?:,|மற்றும்|&)\s*(\d{1,2})(?!\d)(?!\s*(?:பகுதி|இடங்|ஊர்|கிராம|மணி|நாள்|மின்))", rest)
+            if not n or not cur < int(n.group(1)) <= cur + 6:
+                break
+            cur, rest = int(n.group(1)), rest[n.end():]
+            out.append((cur, tam[m.group(1)]))
     res = []
     for d, mo in out:
         try:

@@ -372,6 +372,50 @@ def replace_held(art, d, recent):
     return ""
 
 
+def _cutsplit():
+    import cutsplit
+    return cutsplit
+
+
+def _cut_district():
+    try:
+        import cutshare
+        return cutshare._district()
+    except Exception:
+        return ""
+
+
+def _cut_split_days(art):
+    """owner 13 Dec: the cut days of a several-day power-cut notice ([] / one day = written as one story)"""
+    try:
+        if not _fr()._cutdate().is_cut(f"{art.get('title') or ''} {(art.get('text') or '')[:400]}"):
+            return []
+        return _cutsplit().cut_dates(art.get("text") or "", art.get("title") or "", datetime.datetime.now(IST).date())
+    except Exception as e:
+        print("power-cut day split skipped:", str(e)[:120], flush=True)
+        return []
+
+
+def _cut_drafts(art):
+    """owner 13 Dec 21:51: the notice's stories for this page from its day / substation layout (research_free/cutsplit.build_drafts);
+    None = not such a notice (the usual writer)"""
+    try:
+        if not _fr()._cutdate().is_cut(f"{art.get('title') or ''} {(art.get('text') or '')[:400]}"):
+            return None
+        return _cutsplit().build_drafts(art, allnews, _cut_district(), datetime.datetime.now(IST).date())
+    except Exception as e:
+        print("power-cut notice not read by day / substation (the writer writes it):", str(e)[:120], flush=True)
+        return None
+
+
+def _split_forced(art):
+    """the owner's one-time run (CUT_SPLIT_FORCE=1): a several-day power cut is written again day by day though its link was filed"""
+    try:
+        return _cutsplit().forced() and (len(_cut_split_days(art)) > 1 or bool(_cut_drafts(art)))
+    except Exception:
+        return False
+
+
 def is_dup(art, d, recent):
     if _fr().toll_update({"headline_ta": (d or {}).get("tamil_headline", ""), "title": art.get("title") or ""}) and \
             not any(r.get("source") and r["source"] == art["url"] for r in recent):
@@ -382,11 +426,16 @@ def is_dup(art, d, recent):
         # owner 13 Dec (Tirupur கரடிவாவி 14 Dec cut refused as 'duplicate after write' at 05:19, posted only at 10:04): a power cut is a
         # duplicate ONLY of an already filed power cut - the same article, or the same cut day + the same areas; never by similar words
         today = datetime.datetime.now(fr_.IST).date()
+        if art.get("cut_day") and _cutsplit().forced():
+            return False      # owner 13 Dec: the owner's one-time split of a filed several-day notice (CUT_SPLIT_FORCE=1)
         for r in recent:
             rh = r.get("headline_ta") or ""
             if not fr_._cutdate().is_cut(rh):
                 continue
-            hit = (r.get("source") and r["source"] == art["url"]) or (hasattr(fr_, "same_power_cut") and fr_.same_power_cut(rh, r.get("researched"), head0, art.get("published")))
+            same_src = bool(r.get("source") and r["source"] == art["url"])
+            if same_src and art.get("cut_day") and not _cutsplit().same_day_story(r, art, fr_):
+                continue      # owner 13 Dec: another cut DAY of the same notice is its own story, never a duplicate
+            hit = same_src or (hasattr(fr_, "same_power_cut") and fr_.same_power_cut(rh, r.get("researched"), head0, art.get("published")))
             if not hit and s0 and hasattr(fr_, "same_cut_areas"):
                 od = fr_.pub_date(r.get("researched"))
                 o = _filed_script(r) if od is None or abs((today - od).days) <= 2 else ""
@@ -808,6 +857,17 @@ def carousel_story(st, now=None):
         return False
 
 
+def owner_cut_pool(st):
+    """True when this story is a power cut and the owner's power-cut pictures are in the repository (reel/assets/powercut/*.jpg)"""
+    try:
+        import cutshare
+        if not cutshare.is_cut(st):
+            return False
+        return any((HERE.parent / "reel" / "assets" / "powercut").glob("*.jpg"))
+    except Exception:
+        return False
+
+
 def make_images(group, log=None):
     """AUTO images: the story's ONE image prompt -> free image API first (Cloudflare, NVIDIA; FAL only when both fail) -> Cloudinary.
     A story gets story["images"] (one URL) when its picture was made; the bridge then queues it for posting at once. Any failure ->
@@ -831,6 +891,9 @@ def make_images(group, log=None):
             continue
         if IMG_DOWN[0]:
             st["auto_images"] = True
+            continue
+        if owner_cut_pool(st):      # owner 13 Dec 21:36 (RN-1181 had AI pictures): a power cut gets the owner's own pictures in the posting
+            st["auto_images"] = True      # job (poster/powercut_pics.py) - no AI picture is made for it here
             continue
         sid = st.get("english_headline", "")[:40]
         if IMG_MAX and sum(imagegen.USED.values()) + len(prompts) > IMG_MAX:
@@ -1219,6 +1282,8 @@ def file_story(art, res, errors_log, recent, scenes=None):
             "caption": d["caption"], "prompts": prompts, "source": art["url"], "published": art["published"], "verification": ver,
             # owner 28 Nov: a link the owner gave by hand (research_free.yml, not a round's pick) is marked - poster/post.py is_manual posts it at once
             "note": ("manual link (started by hand) - " if art.get("manual") and not PICK_ONLY else "")
+                    + (f"power cut of {art['cut_day']:%d %b} (one story per cut day) - " if art.get("cut_day") else "")
+                    + ("backend follow-up (owner's one-time split of a filed notice) - " if art.get("cut_day") and _cutsplit().forced() else "")
                     + (MERGED_NOTE + " " + " ".join(art["merged"]) + " - " if art.get("merged") else "")
                     + f"free-model draft {model}, {att} attempt(s), {len(errors)} validator problem(s)",
             "post_time": "right after your reply, same day"}, ""
@@ -1411,7 +1476,7 @@ def main():
             return {"skip": "not written: the link is a news app / aggregator page", "s": "notext", "log": f"skip ({area}) aggregator link: {str(url)[:80]}"}
         if not re.fullmatch(r"https?://\S+", str(url or "").strip()):      # owner 21 Nov: only news with its source link is written (and posted)
             return {"skip": "no source link", "s": "notext", "log": f"skip ({area}) no source link: {(art.get('title') or n.get('title') or '')[:50]}"}
-        if url in seen_src or any(r.get("source") == url for r in recent):
+        if (url in seen_src or any(r.get("source") == url for r in recent)) and not _split_forced(art):
             return {"skip": "already filed", "s": "dup", "log": f"skip ({area}) already filed: {art['title'][:50]}"}
         bw = len(body_words(art))
         if len(art["text"]) < 20 or bw < HEADLINE_ONLY_MIN:      # owner 25 Oct: never skipped for length - but a page with only a headline has no facts (RN-12)
@@ -1440,6 +1505,26 @@ def main():
         area = allnews.area_of_story(art["title"], art["text"])      # always AREA ("N"): the one Trichy 360 page
         art["interest"] = interest(art)
         print(f"writing [{area}]: {art['title'][:60]}", flush=True)
+        drafts = _cut_drafts(art)
+        if drafts is not None:      # owner 13 Dec 21:51: a notice laid out by day / substation -> this district's substations only, one
+            if not drafts:          # story per cut day, built from the notice itself (no AI text, no officer's name)
+                return {"skip": "not this district's power cut (its substations are another district's)", "s": "notdistrict",
+                        "log": f"skip ({area}) power cut of another district's substations: {art['title'][:50]}"}
+            multi = [{"art": dict(art, cut_day=day_, cut_days=[x for x, _ in drafts]), "res": (d_, "notice (copied, no AI text)", [], 1),
+                      "scenes": None, "area": area} for day_, d_ in drafts]
+            return {"art": art, "res": multi[0]["res"], "scenes": None, "area": area, "multi": multi}
+        days = _cut_split_days(art)
+        if len(days) > 1:      # owner 13 Dec 21:43: one story per cut day of a several-day power-cut notice (research_free/cutsplit.py)
+            multi = []
+            for day_ in days:
+                art_d = dict(art, cut_day=day_, cut_days=days, instruction=_cutsplit().instruction(day_, days, _cut_district()))
+                print(f"writing [{area}] cut day {day_}: {art['title'][:60]}", flush=True)
+                try:
+                    res_d = run.write(art_d, today)
+                except Exception as e:
+                    res_d = e
+                multi.append({"art": art_d, "res": res_d, "scenes": None, "area": area})
+            return {"art": art, "res": multi[0]["res"], "scenes": None, "area": area, "multi": multi}
         try:
             res = run.write(art, today)
         except Exception as e:
@@ -1509,37 +1594,38 @@ def main():
                     stt["s"] = r["s"]
                 log.append(r["log"])
                 continue
-            art, area = r["art"], r["area"]
-            story, why = file_story(art, r["res"], log, recent, r["scenes"])
-            if not story:
-                n["status"] = "not filed: " + why
-                v = refusal_verdict(why, stt)
-                if v:      # owner 30 Oct: not written again and again (checked earlier from now on)
-                    stt["s"] = v
-                log.append(f"NOT filed ({area}) {art['title'][:50]}: {why}")
-                continue
-            if (PRIORITY_ONLY[0] and str(story.get("importance", "")).strip() != "High"
-                    and not _fr().is_power_cut(art["title"], story.get("tamil_headline"), story.get("category"))):      # owner 30 Oct: a power cut is never left out
-                n["status"] = "checked: not urgent, left for the next normal round"
-                log.append(f"not urgent ({area}) {art['title'][:50]}")
-                continue
-            story["post_to"] = PAGE_NAME      # single page: every story is posted on Trichy 360 only (no collab)
-            story["_area"], story["_score"] = area, n["score"]
-            out.append(story)
-            recent.append({"headline_ta": story["tamil_headline"], "source": art["url"], "reel_script": story.get("reel_script") or "",      # 30 Oct RN-214 = RN-209,
-                           "story_id": story.get("story_id") or "a story filed this round",                                                    # filed 20 min apart in one round
-                           "researched": datetime.datetime.now(_fr().IST).strftime("%d %b %Y, %H:%M")})
-            filed_titles.append(art["title"])
-            n["status"], n["story"], stt["s"] = "filed", story["tamil_headline"], "filed"
-            done[area] += 1
-            # saved in the Sheet at once (images first): a story written in this round is never lost if the run is stopped later
-            if time.time() > DEADLINE:
-                story["auto_images"] = True      # no time left for images here: the posting job makes them within minutes
-            if not DRY:
-                if send_batch([story], log):
-                    trigger_posting(log)      # posts within minutes (pictures still missing are made by that job's check step)
-                else:
-                    unsent.append(story)
+            for one in (r.get("multi") or [r]):      # owner 13 Dec: a several-day power cut = one story per cut day
+                art, area = one["art"], one["area"]
+                story, why = file_story(art, one["res"], log, recent, one["scenes"])
+                if not story:
+                    n["status"] = "not filed: " + why
+                    v = refusal_verdict(why, stt)
+                    if v:      # owner 30 Oct: not written again and again (checked earlier from now on)
+                        stt["s"] = v
+                    log.append(f"NOT filed ({area}) {art['title'][:50]}: {why}")
+                    continue
+                if (PRIORITY_ONLY[0] and str(story.get("importance", "")).strip() != "High"
+                        and not _fr().is_power_cut(art["title"], story.get("tamil_headline"), story.get("category"))):      # owner 30 Oct: a power cut is never left out
+                    n["status"] = "checked: not urgent, left for the next normal round"
+                    log.append(f"not urgent ({area}) {art['title'][:50]}")
+                    continue
+                story["post_to"] = PAGE_NAME      # single page: every story is posted on Trichy 360 only (no collab)
+                story["_area"], story["_score"] = area, n["score"]
+                out.append(story)
+                recent.append({"headline_ta": story["tamil_headline"], "source": art["url"], "reel_script": story.get("reel_script") or "",      # 30 Oct RN-214 = RN-209,
+                               "story_id": story.get("story_id") or "a story filed this round",                                                    # filed 20 min apart in one round
+                               "researched": datetime.datetime.now(_fr().IST).strftime("%d %b %Y, %H:%M")})
+                filed_titles.append(art["title"])
+                n["status"], n["story"], stt["s"] = "filed", story["tamil_headline"], "filed"
+                done[area] += 1
+                # saved in the Sheet at once (images first): a story written in this round is never lost if the run is stopped later
+                if time.time() > DEADLINE:
+                    story["auto_images"] = True      # no time left for images here: the posting job makes them within minutes
+                if not DRY:
+                    if send_batch([story], log):
+                        trigger_posting(log)      # posts within minutes (pictures still missing are made by that job's check step)
+                    else:
+                        unsent.append(story)
     pool.shutdown(wait=False, cancel_futures=True)
     log.append(f"candidate loop ended: left {len(queues[AREA])}, tried={tried}, done={done}, time left {int((DEADLINE - time.time()) / 60)} min")
     log.append(f"filed: {done[AREA]} Trichy district stories (target {MAX_STORIES}), reels only")

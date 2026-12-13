@@ -34,6 +34,8 @@ def prompt(art, today, errors=None):
     u = f"{shots}\n\nTODAY (IST): {today}\n\nNOW WRITE THE OUTPUT FOR THIS ARTICLE (facts only from this text):\nHEADLINE: {art['title']}\nPUBLISHED: {art['published']}\nARTICLE:\n{art['text'][:6000]}"
     if EXTRA[0]:
         u += "\n\n" + EXTRA[0]
+    if art.get("instruction"):      # owner 13 Dec: one story per cut day of a several-day power-cut notice (research_free/cutsplit.py)
+        u += "\n\n" + str(art["instruction"])
     try:
         import learned
         h = learned.hints()

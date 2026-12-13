@@ -130,7 +130,7 @@ def build(row, art, n_images, today=None):
     lead = f"{areas[0]} உள்ளிட்ட பகுதிகளில்" if len(areas) > 1 else f"{areas[0]} பகுதியில்"
     wide = f"{district} மாவட்டத்தில்" if district else lead      # owner 14 Dec (Kovai Minnal 3,562 vs our 903 views): the district first
     head = f"{wide} {short} மின்தடை: {tm[1]}" if district else f"{lead} {short} மின்தடை"
-    script = [f"{wide} {say_day} மின்தடை.", f"{tm[0]} மின் விநியோகம் இருக்காது."]
+    script = [f"{wide} {say_day} மின்தடை.", f"{tm[0]} மின் விநியோகம் இருக்காது."]      # sentence 1 becomes "<district> <main area> பகுதியில் நாளை மின்தடை." (cutshare.voice_open)
 
     if WORK.search(text[:4000]):
         script.append("பராமரிப்புப் பணிகள் காரணமாக இந்த மின்தடை.")
