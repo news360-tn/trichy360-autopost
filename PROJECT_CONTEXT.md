@@ -87,6 +87,15 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-13 | `3fa2663` | Power cuts written for shares: area count, மாநகரம், district cover, share line, one story per cut day, late today-cut fix (owner 13 Dec) |
+| 2026-12-13 | `f85b80c` | stories shared / Instagram pause |
+| 2026-12-13 | `bf01d9e` | powercut: notices written |
+| 2026-12-13 | `140141f` | stories shared / Instagram pause |
+| 2026-12-13 | `ce3d33a` | facebook RN-474 |
+| 2026-12-13 | `33b5a85` | posted RN-474 |
+| 2026-12-13 | `193f733` | autofix: corrected held news |
+| 2026-12-13 | `86c686e` | stories shared / Instagram pause |
+| 2026-12-13 | `8bbda4d` | stories shared / Instagram pause |
 | 2026-12-13 | `415f1d0` | Power cuts use the owner's pictures: 5 per reel, cover turning with the story (owner 13 Dec) |
 | 2026-12-13 | `a94df89` | facebook RN-475 |
 | 2026-12-13 | `28377e0` | posted RN-475 |
@@ -108,13 +117,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-13 | `9742531` | temporary: list check 6 (new Dinakaran/OneIndia patterns) |
 | 2026-12-13 | `5ab63d7` | temporary: list check 5 |
 | 2026-12-13 | `1c1f48d` | stories shared / Instagram pause |
-| 2026-12-13 | `a3bed5d` | temporary: list check 4 |
-| 2026-12-13 | `b0353fb` | temporary: list check 3 |
-| 2026-12-13 | `7238451` | autofix: corrected held news |
-| 2026-12-13 | `6f669e1` | stories shared / Instagram pause |
-| 2026-12-13 | `e0b25a6` | temporary: list check 2 |
-| 2026-12-13 | `9380d56` | powercut: notices written |
-| 2026-12-13 | `728ab3d` | temporary: Dinamalar district list check |
-| 2026-12-13 | `2689b5e` | stories shared / Instagram pause |
-| 2026-12-13 | `940443a` | Review 13 Dec: watchdog starts autofix every 40 min (GitHub ran it 1-2x a day); every due Facebook views check judged together; a news carousel no longer counts toward the 25-reel cap |
 <!-- recent-changes:end -->
