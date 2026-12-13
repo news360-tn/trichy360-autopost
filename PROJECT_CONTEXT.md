@@ -87,6 +87,7 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-13 | `9742531` | temporary: list check 6 (new Dinakaran/OneIndia patterns) |
 | 2026-12-13 | `5ab63d7` | temporary: list check 5 |
 | 2026-12-13 | `1c1f48d` | stories shared / Instagram pause |
 | 2026-12-13 | `a3bed5d` | temporary: list check 4 |
@@ -116,5 +117,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-13 | `d372c9c` | powercut: notices written |
 | 2026-12-13 | `dfacde9` | stories shared / Instagram pause |
 | 2026-12-13 | `3a9eba9` | stories shared / Instagram pause |
-| 2026-12-13 | `64ad2cf` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
