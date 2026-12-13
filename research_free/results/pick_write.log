@@ -1,194 +1,66 @@
-writing [N]: Srirangam | முத்துக்கொண்டை ஜொலிக்க... தங்கப் பல்லக்கில் ! பு
-writing [N]: கிறிஸ்துமஸ் முதல் பொங்கல் வரை சொந்த ஊர் செல்லலாம்! அரியலூர்,
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-writing [N]: சாலையில் கொட்டப்படும் குப்பைகள்
+writing [N]: பகல் பத்து உற்சவம் 4-ம் நாள்: ஸ்ரீரங்கத்தில் எழுந்தருளிய நம்
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok gemini/gemini-3.6-flash (20s)
-attempt 1 gemini/gemini-3.6-flash: 2 problems
-  hl1 is 44 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  not grounded: only 38% of the words come from the article (e.g. நடைபெற்றது, திருச்சி, மாவட்டம், ரங்கநாதர், கோயிலில்); use the article's own words and facts
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok gemini/gemini-3.6-flash (21s)
-attempt 1 gemini/gemini-3.6-flash: 2 problems
-  slides_spec.loc 'திருச்சி மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 18 ('அதன்படி, டிசம்பர் 18-ந்தேதி முதல் ஜனவரி 22-ந்தேதி வரை வெள்ளி'); 22 ('அதன்படி, டிசம்பர் 18-ந்தேதி முதல் ஜனவரி 22-ந்தேதி வரை வெள்ளி'); 11 ('அதன்படி, டிசம்பர் 18-ந்தேதி முதல் ஜனவரி 22-ந்தேதி வரை வெள்ளி'); 50 ('அதன்படி, டிசம்பர் 18-ந்தேதி முதல் ஜனவரி 22-ந்தேதி வரை வெள்ளி'); 20 ('மறுமார்க்கத்தில் கன்னியாகுமரியில் இருந்து சென்னை எழும்பூருக்'); 24 ('மறுமார்க்கத்தில் கன்னியாகுமரியில் இருந்து சென்னை எழும்பூருக்')
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok gemini/gemini-3.6-flash (23s)
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-ok gemini/gemini-3.6-flash (14s)
-attempt 2 gemini/gemini-3.6-flash: 1 problems
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 15 ('ரெயில் எண் 06070, டிசம்பர் 24-ந்தேதி முதல் ஜனவரி 21-ந்தேதி வ')
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok gemini/gemini-3.6-flash (18s)
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, please che
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-switching away from gemini/gemini-3.6-flash for 10 min
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-switching away from gemini/gemini-3.6-flash for 10 min
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-switching away from gemini/gemini-3.5-flash for 10 min
+dead for this round: gemini/gemini-3.6-flash
 fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.5-flash
-ok gemini/gemini-3-flash-preview (12s)
-factcheck by gemini/gemini-3-flash-preview: 0 problems
-attempt 1 gemini/gemini-3.6-flash: 0 problems
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok gemini/gemini-3-flash-preview (7s)
-factcheck by gemini/gemini-3-flash-preview: 0 problems
-attempt 2 gemini/gemini-3.6-flash: 0 problems
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok gemini/gemini-3-flash-preview (12s)
-proofread rejected (5 problems)
-  hl1 is 47 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  hl2 longer than 28 characters
-  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  caption needs 5 hashtags (Instagram max), has 8
-  not grounded: only 48% of the words come from the article (e.g. ரங்கநாதர், சுவாமி, திருக்கோயிலில், வீதி, இந்தச்); use the article's own words and facts
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-poor answer - skipped for 30 min: gemini/gemini-3.6-flash
-ok gemini/gemini-3-flash-preview (8s)
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-ok gemini/gemini-3-flash-preview (16s)
-attempt 3 gemini/gemini-3-flash-preview: 3 problems
-  caption needs 5 hashtags (Instagram max), has 6
-  numbers not found in the article: 46, 66, 70
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 15 ('ரெயில் எண் 06070, டிசம்பர் 24-ந்தேதி முதல் ஜனவரி 21-ந்தேதி வ')
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-poor answer - skipped for 30 min: gemini/gemini-3-flash-preview
-ok groq/openai/gpt-oss-120b (5s)
-proofread rejected (3 problems)
-  missing key: reel_script
-  missing key: caption
-  missing key: scenes
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-image match: True The photo shows an ornate golden palanquin carrying an adorned deity through a pillar-lined temple corridor with chantin
-Cloudflare R2 refused (R2 daily safety limit reached for trichy360 (299 MB, 22 files today) - R2 is skipped until tomorrow (free tier protected)) - trying Cloudinary
-ok gemini/gemini-3-flash-preview (27s)
-attempt 4 gemini/gemini-3-flash-preview: 1 problems
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 11 ('அதன்படி, டிசம்பர் 18-ந்தேதி முதல் ஜனவரி 22-ந்தேதி வரை வெள்ளி'); 50 ('அதன்படி, டிசம்பர் 18-ந்தேதி முதல் ஜனவரி 22-ந்தேதி வரை வெள்ளி'); 1 ('அதன்படி, டிசம்பர் 18-ந்தேதி முதல் ஜனவரி 22-ந்தேதி வரை வெள்ளி'); 11 ('மறுமார்க்கத்தில் கன்னியாகுமரியில் இருந்து சென்னை எழும்பூருக்'); 25 ('மறுமார்க்கத்தில் கன்னியாகுமரியில் இருந்து சென்னை எழும்பூருக்'); 11 ('இந்த ரெயில் மறுநாள் காலை 11.30 மணிக்கு சென்னை எழும்பூரை வந்த')
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, plea
+dead for this round: gemini/gemini-3-flash-preview
 fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
 too large for groq/openai/gpt-oss-120b - skipped for 30 min
-ok groq/openai/gpt-oss-120b (3s)
 fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
 too large for groq/qwen/qwen3.8-27b - skipped for 30 min
 fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
 too large for groq/openai/gpt-oss-20b - skipped for 30 min
 free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-Cloudflare R2 refused (R2 daily safety limit reached for trichy360 (299 MB, 22 files today) - R2 is skipped until tomorrow (free tier protected)) - trying Cloudinary
-image match: False The photo does not show Srirangam Temple or a deity being carried in a golden palanquin procession by palanquin bearers 
 ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 3 problems
-  hl1 is 43 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  reel_script has 113 words; need 66-103 (the key facts once each, in about 40-60 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  slides_spec.loc 'திருச்சி மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)
-image match check unavailable: gemini-3.5-flash: 503 Server Error: Service Unavailable for url: https://generativelanguage.googleapis.com/v1beta/models
-Cloudflare R2 refused (R2 daily safety limit reached for trichy360 (299 MB, 22 files today) - R2 is skipped until tomorrow (free tier protected)) - trying Cloudinary
-images made: 3 for 'Srirangam Namperumal procession: Deity d'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261213-1543","first":"RN-473"}
-posting job started at once
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+claude rewrite 1 anthropic/claude-haiku-5-5: 4 problems
+  reel_script leaves out the headline's key number(s) 4 (date / time / count / amount) - say them; shorten by dropping repetition and side details instead
+  reel_script has 38 words; need 45-103 (the key facts once each, in about 40-60 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  reel_script must tell how the story ENDED, as the article's last lines say ('பகல் பத்து உற்சவம் 4-ம் நாள்: ஸ்ரீரங்கத்தில் எழுந்தருளிய நம்பெருமாள்!') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
+  not grounded: only 43% of the words come from the article (e.g. நான்காம், நாளில், திருச்சி, மாவட்டம், ரங்கநாதர்); use the article's own words and facts
 ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 06045 ('அதன்படி, டிசம்பர் 18-ந்தேதி முதல் ஜனவரி 22-ந்தேதி வரை வெள்ளி'); 1 ('அதன்படி, டிசம்பர் 18-ந்தேதி முதல் ஜனவரி 22-ந்தேதி வரை வெள்ளி'); 06046 ('மறுமார்க்கத்தில் கன்னியாகுமரியில் இருந்து சென்னை எழும்பூருக்'); 24 ('மறுமார்க்கத்தில் கன்னியாகுமரியில் இருந்து சென்னை எழும்பூருக்'); 25 ('மறுமார்க்கத்தில் கன்னியாகுமரியில் இருந்து சென்னை எழும்பூருக்'); 06166 ('இந்த ரெயில் (06166), டிசம்பர் 20-ந்தேதி முதல் ஜனவரி 17-ந்தேத')
-Cloudflare R2 refused (R2 daily safety limit reached for trichy360 (299 MB, 22 files today) - R2 is skipped until tomorrow (free tier protected)) - trying Cloudinary
+claude rewrite 2 anthropic/claude-haiku-5-5: 3 problems
+  slides must have 3 or 4 items
+  reel_script has 35 words; need 45-103 (the key facts once each, in about 40-60 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  reel_script must tell how the story ENDED, as the article's last lines say ('பகல் பத்து உற்சவம் 4-ம் நாள்: ஸ்ரீரங்கத்தில் எழுந்தருளிய நம்பெருமாள்!') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
 ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
+  reel_script has 33 words; need 45-103 (the key facts once each, in about 40-60 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  reel_script must tell how the story ENDED, as the article's last lines say ('பகல் பத்து உற்சவம் 4-ம் நாள்: ஸ்ரீரங்கத்தில் எழுந்தருளிய நம்பெருமாள்!') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 fail groq/allam-2-7b: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion.","type":"invalid_reque
-free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the me
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 3 problems
-  reel_script says the Chennai Egmore - Kanniyakumari train runs from Dec 18 to Jan 22 on Fridays, which matches the article; however the reel_script presents it as the train for Trichy/Ariyalur, while the article does not state that this specific train passes through Trichy or Ariyalur - the Trichy/Ariyalur-route claim is not supported for this train
-  reel_script says 'the trains are run for Christmas, New Year and Pongal' generally and names Thambaram-Nellai and Thoothukudi-Narasapur trains without stating their dates or times, which is acceptable, but the reel_script claims 'Trichy, Ariyalur route trains bookings opened today morning' - the article states the bookings opened today (Sunday) morning for the special trains via Trichy and Ariyalur, so this is supported
-  caption states the trains listed are 'திருச்சி, அரியலூர் வழியாக' in the headline/opening line, but the article's detailed listed schedules do not specify which listed trains route through Trichy or Ariyalur, so the caption and reel_script overstate the route claim for the trains listed
-claude rewrite 3 anthropic/claude-haiku-5-5: 3 problems
-  fact-check: reel_script says the Chennai Egmore - Kanniyakumari train runs from Dec 18 to Jan 22 on Fridays, which matches the article; however the reel_script presents it as the train for Trichy/Ariyalur, while the article does not state that this specific train passes through Trichy or Ariyalur - the Trichy/Ariyalur-route claim is not supported for this train
-  fact-check: reel_script says 'the trains are run for Christmas, New Year and Pongal' generally and names Thambaram-Nellai and Thoothukudi-Narasapur trains without stating their dates or times, which is acceptable, but the reel_script claims 'Trichy, Ariyalur route trains bookings opened today morning' - the article states the bookings opened today (Sunday) morning for the special trains via Trichy and Ariyalur, so this is supported
-  fact-check: caption states the trains listed are 'திருச்சி, அரியலூர் வழியாக' in the headline/opening line, but the article's detailed listed schedules do not specify which listed trains route through Trichy or Ariyalur, so the caption and reel_script overstate the route claim for the trains listed
+proofread skipped: no free model answered: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion.","type":"invalid_request_error","param":"messages","code":"context_length_exceeded"}}
+
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-proofread skipped: no free model answered: None
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail groq/allam-2-7b: groq allam-2-7b 503: {"error":{"message":"Service unavailable. Visit https://groqstatus.com/ to see if there is an activ
+fail groq/allam-2-7b: groq allam-2-7b 503: {"error":{"message":"Service unavailable. Visit https://groqstatus.com/ to see if there is an activ
+switching away from groq/allam-2-7b for 10 min
 ok anthropic/claude-haiku-5-5
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-Cloudflare R2 refused (R2 daily safety limit reached for trichy360 (299 MB, 22 files today) - R2 is skipped until tomorrow (free tier protected)) - trying Cloudinary
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-Cloudflare R2 refused (R2 daily safety limit reached for trichy360 (299 MB, 22 files today) - R2 is skipped until tomorrow (free tier protected)) - trying Cloudinary
-images made: 3 for 'Overflowing dustbin spills garbage onto '
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261213-1544","first":"RN-474"}
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-Cloudflare R2 refused (R2 daily safety limit reached for trichy360 (299 MB, 22 files today) - R2 is skipped until tomorrow (free tier protected)) - trying Cloudinary
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-Cloudflare R2 refused (R2 daily safety limit reached for trichy360 (299 MB, 22 files today) - R2 is skipped until tomorrow (free tier protected)) - trying Cloudinary
-images made: 2 for 'Special trains via Trichy and Ariyalur f'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261213-1544","first":"RN-475"}
 earlier stories still waiting for images: []
 instagram check: 50 recent posts read from the page
 pick round: only the picked links are written (research_free/pick.py)
-manual link added: https://pukaarpetti.dailythanthi.com/garbage/news-69255
-manual link added: https://tamil.abplive.com/news/trichy/travel-to-your-hometown-from-christmas-to-pongal-special-trains-announced-via-ariyalur-and-trichy-bookings-now-open-tnn-281804
-manual link added: https://www.thanthitv.com/news/tamilnadu/srirangam-adorned-with-a-radiant-pearl-studded-headpiece-namperumal-sets-forth-in-a-golden-palanquin
-candidate filter: collected=3
-to write: 3 Trichy district candidates (max 3 stories)
-round: top 3 of 3 candidates
-candidates waiting: 3 Trichy; time left 79 min
-try (N) manual=True: https://www.thanthitv.com/news/tamilnadu/srirangam-adorned-w
-try (N) manual=True: https://tamil.abplive.com/news/trichy/travel-to-your-hometow
-try (N) manual=True: https://pukaarpetti.dailythanthi.com/garbage/news-69255
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})
-posting job started at once
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 7})
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 9})
-candidate loop ended: left 0, tried={'N': 3}, done={'N': 3}, time left 76 min
-filed: 3 Trichy district stories (target 3), reels only
+manual link added: https://www.dinamani.com/videos/video-news/2026/Dec/13/srirangam-temple-pagal-pathu-festival
+candidate filter: collected=1
+to write: 1 Trichy district candidates (max 1 stories)
+round: top 1 of 1 candidates
+candidates waiting: 1 Trichy; time left 79 min
+try (N) manual=True: https://www.dinamani.com/videos/video-news/2026/Dec/13/srira
+NOT filed (N) பகல் பத்து உற்சவம் 4-ம் நாள்: ஸ்ரீரங்கத்தில் எழுந்: duplicate after write
+candidate loop ended: left 0, tried={'N': 1}, done={'N': 0}, time left 79 min
+filed: 0 Trichy district stories (target 1), reels only
 queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":3,"updated":0} 
-stories: 3
+All News sheet: {"ok":true,"added":1,"updated":0} 
+stories: 0
