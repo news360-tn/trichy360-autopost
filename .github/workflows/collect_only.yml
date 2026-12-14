@@ -1,0 +1,23 @@
+name: collect today's news (read-only)
+# owner 14 Dec: collect only - shows today's news from every source. Posts nothing, no AI, saves no state.
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Install
+        run: pip install -q requests googlenewsdecoder==0.2.2
+      - name: Collect (read-only)
+        run: python -u research_free/collect_only.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: today-news
+          path: research_free/results/collect_today.json
+          if-no-files-found: ignore
