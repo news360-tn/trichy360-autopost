@@ -2685,12 +2685,17 @@ def still_needed(sid, page, kind):
         except Exception:
             pass
         IG_RECENT.clear()
+        if not DRY:
+            time.sleep(15)      # 14 Dec: Instagram's feed can lag a few seconds behind a post just made by a parallel job
         for pg in PAGES:      # the one page's Instagram feed is read again
             if r.get(pg + "_link") or LABEL[pg] in (r.get("reel_link") or ""):
                 continue      # this story's own earlier post on that page is not a duplicate
             dup = ig_duplicate(r, pg)
             if dup:
                 log(f"same news already on {LABEL[pg]} ({dup}) - not publishing", sid)
+                return False
+            if pg in IG_FEED_FAILED:
+                log(f"Instagram feed of {LABEL[pg]} not readable - reel held, not posted blind", sid)
                 return False
         why = skip_reason(r)
         if why.startswith("duplicate"):
@@ -2863,15 +2868,24 @@ def ig_recent(page):
     IG_RECENT[page] = []
     if DRY:
         return []
-    try:
-        token = bridge_get("token", page=page)["token"]
-        uid, _ = ig_account(token)
-        d = ig("GET", f"{uid}/media", token, fields="caption,timestamp", limit=50)
-        IG_RECENT[page] = [(m.get("timestamp") or "", m.get("caption") or "") for m in d.get("data") or []]
-        log(f"instagram duplicate check {page}: {len(IG_RECENT[page])} recent posts read")
-    except Exception as e:
-        log("instagram duplicate check unavailable (posting goes on):", e)
+    for attempt in (1, 2):      # 14 Dec: a failed read used to let the post go on blind (RN-1184 / RN-1193 - the same accident twice)
+        try:
+            token = bridge_get("token", page=page)["token"]
+            uid, _ = ig_account(token)
+            d = ig("GET", f"{uid}/media", token, fields="caption,timestamp", limit=50)
+            IG_RECENT[page] = [(m.get("timestamp") or "", m.get("caption") or "") for m in d.get("data") or []]
+            IG_FEED_FAILED.discard(page)
+            log(f"instagram duplicate check {page}: {len(IG_RECENT[page])} recent posts read")
+            return IG_RECENT[page]
+        except Exception as e:
+            log(f"instagram duplicate check {page} failed (try {attempt}):", str(e)[:160])
+            if attempt == 1:
+                time.sleep(20)
+    IG_FEED_FAILED.add(page)      # the feed could not be read: a reel is held (not posted blind) - the next run checks again
     return IG_RECENT[page]
+
+
+IG_FEED_FAILED = set()      # pages whose Instagram feed could not be read right before a publish
 
 
 def _ig_dup_for_check(row, page):
