@@ -3252,6 +3252,15 @@ def ig_duplicate(row, page, recent=None):
         head = cap.strip().split("\n")[0]
         if hasattr(freshness, "cancel_differs") and freshness.cancel_differs(ta or row.get("caption") or "", head):
             continue      # owner 11 Nov: a power cut and its cancellation / change are different news
+        if is_power_cut(row) and bool(POWER_CUT.search(head)) and len(str(row.get("reel_script") or row.get("caption") or "")) >= 40 and len(cap.strip()) >= 40:
+            # owner 14 Dec (Coimbatore RN-1208, Sultanpet 15 Dec, never posted: 'already on Instagram' as RN-1198 / RN-1205): every cut
+            # of a day now opens '<district> ... நாளை (டிசம்பர் 15) மின்தடை', so two power cuts are judged by cut day + AREAS only -
+            # a notice that adds an area / substation is news (the same rule as the power-cut job, duplicates per area + day);
+            # with no full text to compare (headline only) the old same-day + same-place check below still decides
+            if freshness.same_cut_areas(head, cap, ts, ta, row.get("reel_script") or row.get("caption") or "",
+                                        row.get("published") or row.get("researched")):
+                return ts
+            continue
         if ta and freshness.similar(head[:len(ta) + 8], ta, 0.62, ts):
             return ts
         if en and freshness.similar(cap.strip()[:len(en) + 8].lower(), en, 0.65, ts):
