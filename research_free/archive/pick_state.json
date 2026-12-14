@@ -39,7 +39,8 @@
    "category": "பொது",
    "score": 10.0,
    "power_cut": false,
-   "listed_at": "2026-12-14T15:52:34.796024+05:30"
+   "listed_at": "2026-12-14T15:52:34.796024+05:30",
+   "picked_at": "2026-12-14T15:55:39.487144+05:30"
   }
  },
  "rounds": {
@@ -518,8 +519,16 @@
    ],
    "sent": false,
    "deadline": "2026-12-14T16:52:34.796024+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 3 of 1 by insights",
+    "ids": [
+     "C4931e4f"
+    ],
+    "at": "2026-12-14T15:55:39.487134+05:30"
+   },
+   "written": [
+    "C4931e4f"
+   ]
   }
  },
  "retry": {
