@@ -65,6 +65,18 @@ def wrong_district(row, ours):
         if d and d not in ours and not own_place(head, A) and not own_place(loc, A):
             return f"not this district's news (the source is filed under {d})"
         if d in ours or own_place(head, A):
+            # owner 14 Dec (Coimbatore RN-1188: Meemisal / Pudukkottai heroin news filed under our district by the paper): the paper's filing is
+            # trusted only while the story's own place is not clearly another district's - headline and place name none of ours, place is theirs
+            if d in ours and not own_place(head, A):
+                spec_loc = ""
+                try:
+                    import json
+                    spec_loc = str((json.loads(row.get("slides_spec") or "{}") or {}).get("loc") or "")
+                except Exception:
+                    pass
+                for t in (loc, spec_loc):
+                    if t and not own_place(t, A) and other_place(t, A):
+                        return f"not this district's news (its place is in another district: {t.strip()[:50]})"
             return ""
         cap0 = re.sub(r"^\W*[\u0B80-\u0BFF]+\s*:\s*", "", cap0)      # a dateline ('சென்னை:') is where the paper wrote it, not the place
         for t in (cap0, loc):
