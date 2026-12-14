@@ -87,34 +87,34 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-13 | `dbb0ae5` | rasipalan / கிளி ஜோசியம்: starts 5:00 AM IST (owner 14 Dec) - same content, format and sources |
-| 2026-12-13 | `70cd3a4` | stories shared / Instagram pause |
-| 2026-12-13 | `c5955a8` | stories shared / Instagram pause |
-| 2026-12-13 | `e3575a6` | stories shared / Instagram pause |
-| 2026-12-13 | `ad0053a` | stories shared / Instagram pause |
-| 2026-12-13 | `069fe7a` | stories shared / Instagram pause |
-| 2026-12-13 | `1a3e448` | stories shared / Instagram pause |
-| 2026-12-13 | `84afd82` | stories shared / Instagram pause |
-| 2026-12-13 | `67a0009` | stories shared / Instagram pause |
-| 2026-12-13 | `350a193` | stories shared / Instagram pause |
-| 2026-12-13 | `0536d98` | stories shared / Instagram pause |
-| 2026-12-13 | `13f06d2` | stories shared / Instagram pause |
-| 2026-12-13 | `d83c52d` | stories shared / Instagram pause |
-| 2026-12-13 | `707358e` | stories shared / Instagram pause |
-| 2026-12-13 | `046a06d` | autofix: corrected held news |
-| 2026-12-13 | `25a1951` | stories shared / Instagram pause |
-| 2026-12-13 | `8565c4a` | Power-cut standard locked (owner 22:32): voice lists in one piece, long days split by substation, duplicates per area + day, neighbour listings / multi-district articles routed to their own page |
-| 2026-12-13 | `3e92932` | stories shared / Instagram pause |
-| 2026-12-13 | `c058c65` | stories shared / Instagram pause |
-| 2026-12-13 | `7baaa92` | stories shared / Instagram pause |
-| 2026-12-13 | `0912a29` | stories shared / Instagram pause |
-| 2026-12-13 | `44d8e9c` | Power cuts (owner 13 Dec 22:21): an article laid out by DISTRICT (Samayam 136694710: Salem, Coimbatore, Tiruppur, Pudukkottai) - each page writes only its own district's section; main area from the page's own place lists |
-| 2026-12-13 | `d5a84ec` | stories shared / Instagram pause |
-| 2026-12-13 | `8da8876` | Source links without their #fragment in captions, the Facebook text and the source comment (owner 13 Dec: '#district-section' showed as a hashtag) |
-| 2026-12-13 | `3175574` | stories shared / Instagram pause |
-| 2026-12-13 | `31295c6` | stories shared / Instagram pause |
-| 2026-12-13 | `31001ea` | stories shared / Instagram pause |
-| 2026-12-13 | `563e411` | autofix: corrected held news |
-| 2026-12-13 | `5407d27` | Power cuts (owner 13 Dec, Coimbatore RN-1181): one story per cut day and per district (a notice read substation by substation, built from the notice, no AI text); opening '<district> <main area> பகுதியில் நாளை மின்தடை'; area count, not substations; owner pictures always; cut-day date chip; both days named; never an officer's name; 5 tags; RN-1181 notice as a test fixture |
-| 2026-12-13 | `32721fc` | stories shared / Instagram pause |
+| 2026-12-14 | `adc3baa` | rasipalan: one outlet is enough from 05:30 + our own Swiss Ephemeris moon-transit source as second source; own data alone from 08:30 (owner 14 Dec) |
+| 2026-12-14 | `347752f` | stories shared / Instagram pause |
+| 2026-12-14 | `06e0fe6` | stories shared / Instagram pause |
+| 2026-12-14 | `cc5e503` | stories shared / Instagram pause |
+| 2026-12-14 | `2e6888e` | powercut: notices written |
+| 2026-12-14 | `6f28948` | stories shared / Instagram pause |
+| 2026-12-14 | `2cdcb80` | facebook RN-479 |
+| 2026-12-14 | `8eafcc8` | posted RN-479 |
+| 2026-12-14 | `d85460a` | stories shared / Instagram pause |
+| 2026-12-14 | `7ef7663` | autofix: corrected held news |
+| 2026-12-14 | `60e1591` | stories shared / Instagram pause |
+| 2026-12-14 | `4523b4b` | facebook RN-480 |
+| 2026-12-14 | `5762b79` | posted RN-480 |
+| 2026-12-14 | `08482f7` | stories shared / Instagram pause |
+| 2026-12-14 | `92ec53f` | stories shared / Instagram pause |
+| 2026-12-14 | `6835514` | facebook RN-482 |
+| 2026-12-14 | `ebdc6aa` | posted RN-482 |
+| 2026-12-14 | `6be98a7` | stories shared / Instagram pause |
+| 2026-12-14 | `4a3d0d9` | powercut: notices written |
+| 2026-12-14 | `0c93104` | stories shared / Instagram pause |
+| 2026-12-14 | `54b66b7` | facebook RN-481 |
+| 2026-12-14 | `8209041` | posted RN-481 |
+| 2026-12-14 | `9d7439f` | stories shared / Instagram pause |
+| 2026-12-14 | `b8f4e8b` | stories shared / Instagram pause |
+| 2026-12-14 | `d631a52` | powercut: notices written |
+| 2026-12-14 | `2a49a6c` | stories shared / Instagram pause |
+| 2026-12-14 | `0e40373` | autofix: corrected held news |
+| 2026-12-14 | `b343d5c` | posting error noted RN-481 |
+| 2026-12-14 | `b7c2eb5` | facebook RN-478 |
+| 2026-12-14 | `3781176` | posted RN-478 |
 <!-- recent-changes:end -->
