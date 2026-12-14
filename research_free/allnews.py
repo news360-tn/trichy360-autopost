@@ -334,7 +334,7 @@ def _parse_pub(s):
 _GMETA = {}      # google news link -> (headline, publisher site) of this run
 
 
-def from_google(q):
+def _from_google_raw(q):
     url = "https://news.google.com/rss/search?q=" + urllib.parse.quote(q + " when:2d") + "&hl=ta&gl=IN&ceid=IN:ta"
     root = ET.fromstring(_get(url).content)
     out = []
@@ -348,6 +348,30 @@ def from_google(q):
     for x in out:      # owner 24 Nov: kept so resolve() can find the article on Bing when Google refuses the decoder (429)
         _GMETA[x.get("url") or ""] = (x.get("title") or "", x.get("site") or "")
     return out
+
+
+_GCB = {"fails": 0, "until": 0.0}      # owner 14 Dec: Google News RSS answered 503 to all 48 power-cut searches (33-minute run) - after 3 failures in a row it is left alone for 10 minutes
+
+
+def from_google(q):
+    if time.time() < _GCB["until"]:
+        raise RuntimeError("Google News RSS paused (3 failures in a row) - skipped")
+    try:
+        r = _from_google_raw(q)
+    except (requests.ConnectionError, requests.Timeout) as e:
+        _GCB["fails"] += 1
+        if _GCB["fails"] >= 3:
+            _GCB["until"] = time.time() + 600
+        raise
+    except requests.HTTPError as e:
+        code = getattr(e.response, "status_code", 0) or 0
+        if code >= 500 or code == 429:
+            _GCB["fails"] += 1
+            if _GCB["fails"] >= 3:
+                _GCB["until"] = time.time() + 600
+        raise
+    _GCB["fails"] = 0
+    return r
 
 
 def from_bing(q):
