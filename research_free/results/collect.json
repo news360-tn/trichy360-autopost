@@ -3,107 +3,38 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.thanthitv.com/news/tamilnadu/vaikuntha-ekadashi-srirangam-perumal-temple-namperumal-looking-resplendent-adorned-with-the-ratna-pandian-head-ornament-kondai",
+  "manual link added: https://tamil.oneindia.com/news/salem/salem-murder-2026-7-body-parts-in-water-tanks-tattoo-clue-and-nandhini-s-master-plan-853247.html",
   "candidate filter: collected=1",
   "to write: 1 Trichy district candidates (max 1 stories)",
   "round: top 1 of 1 candidates",
   "candidates waiting: 1 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.thanthitv.com/news/tamilnadu/vaikuntha-ekadashi-",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
-  "posting job started at once",
-  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 79 min",
-  "filed: 1 Trichy district stories (target 1), reels only",
+  "try (N) manual=True: https://tamil.oneindia.com/news/salem/salem-murder-2026-7-bo",
+  "NOT filed (N) சேலம் தண்ணீர் தொட்டியில் 7 பீஸ்.. தங்கமணி கையில் ப: not Trichy district news (the story's first lines name another place and no Trichy place)",
+  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 0}, time left 76 min",
+  "filed: 0 Trichy district stories (target 1), reels only",
   "queue: 0 news waiting to be written",
   "All News sheet: {\"ok\":true,\"added\":1,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.6-flash",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.5-flash",
-  "ok gemini/gemini-3-flash-preview (17s)",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "poor answer - skipped for 30 min: gemini/gemini-3.6-flash",
+  "ok gemini/gemini-3.5-flash (22s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
-  "dead for this round: gemini/gemini-3-flash-preview",
-  "ok groq/openai/gpt-oss-120b (4s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
-  "too large for groq/openai/gpt-oss-120b - skipped for 30 min",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
-  "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Please reduce the length of the messages or completion.\",\"type\":\"invalid_reque",
+  "ok gemini/gemini-3.5-flash (19s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_genera",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_genera",
+  "ok gemini/gemini-3.5-flash (17s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' fo",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
+  "fail gemini/gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "poor answer - skipped for 30 min: gemini/gemini-3.5-flash",
+  "ok gemini/gemini-3-flash-preview (11s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok gemini/gemini-3-flash-preview (6s)"
  ],
- "stories": [
-  {
-   "tamil_headline": "ஸ்ரீரங்கம் வைகுண்ட ஏகாதசி 5-ம் நாள்: ரத்தின பாண்டியன் கொண்டையில் நம்பெருமாள் தரிசனம்",
-   "english_headline": "Srirangam Vaigunda Ekadasi Day 5: Namperumal darshan in Rathina Pandiyan Kondai",
-   "category": "Temples & Events",
-   "location": "Srirangam, Trichy district",
-   "importance": "High",
-   "scope": "district",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "வைகுண்ட ஏகாதசி",
-    "loc": "ஸ்ரீரங்கம்",
-    "hl1": "ஸ்ரீரங்கம் வைகுண்ட ஏகாதசி 5-ம் நாள்",
-    "hl2": "ரத்தின பாண்டியன் கொண்டை",
-    "slides": [
-     {
-      "title": "5-ம் நாள் உற்சவம்",
-      "lines": [
-       "ஸ்ரீரங்கம் ரங்கநாதர் கோவில்",
-       "வைகுண்ட ஏகாதசி 5-ம் நாள் உற்சவம்",
-       "கோவிலில் விழா விமரிசையாக நடைபெறுகிறது"
-      ]
-     },
-     {
-      "title": "நம்பெருமாள் கோலம்",
-      "lines": [
-       "நம்பெருமாள் <b>ரத்தின பாண்டியன் கொண்டை</b> அணிந்தார்",
-       "பல்வேறு திருவாபரணங்கள் அணிந்து காட்சியளித்தார்",
-       "மிடுக்குடன் எழுந்தருளி பக்தர்களுக்கு அருள்"
-      ]
-     },
-     {
-      "title": "பக்தர்கள் தரிசனம்",
-      "lines": [
-       "ஏராளமான பக்தர்கள் கோவிலில் குவிந்தனர்",
-       "<b>கோவிந்தா</b> கோஷம் முழங்க வழிபாடு",
-       "பக்தி பரவசத்துடன் சுவாமி தரிசனம்"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "ஸ்ரீரங்கம் ரங்கநாதர் கோவிலில் வைகுண்ட ஏகாதசி விழாவின் 5-ம் நாள் உற்சவம் இன்று நடைபெற்றது. ஸ்ரீரங்கம் கோவிலில் இந்த விழா மிகவும் விமரிசையாக நடந்து வருகிறது. விழாவின் 5-ம் நாளான இன்று நம்பெருமாள் ரத்தின பாண்டியன் கொண்டை அணிந்து பக்தர்களுக்கு காட்சியளித்தார். மேலும் பல்வேறு விலை உயர்ந்த திருவாபரணங்கள் அணிந்து மிடுக்குடன் நம்பெருமாள் எழுந்தருளினார். இந்த வைபவத்தைக் காண ஏராளமான பக்தர்கள் ஸ்ரீரங்கம் கோவிலில் குவிந்தனர். நம்பெருமாளை தரிசித்த பக்தர்கள் கோவிந்தா கோஷம் முழங்கி பக்தி பரவசத்துடன் வழிபட்டனர். வைகுண்ட ஏகாதசி விழாவின் முக்கிய நிகழ்வுகள் வரும் நாட்களில் நடைபெற உள்ளன. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🪔 ஸ்ரீரங்கம் வைகுண்ட ஏகாதசி 5-ம் நாள்: ரத்தின பாண்டியன் கொண்டையில் நம்பெருமாள் தரிசனம்\n📍 இடம்: ஸ்ரீரங்கம் ரங்கநாதர் சுவாமி கோவில்\n🗓️ நாள்: 14 டிசம்பர் 2026\nℹ️ மக்கள் கவனத்திற்கு: வைகுண்ட ஏகாதசி விழாவின் முக்கிய நிகழ்வுகள் வரும் நாட்களில் நடைபெற உள்ளன.\n\n📰 முழு விவரம்:\nஸ்ரீரங்கம் ரங்கநாதர் சுவாமி கோவிலில் வைகுண்ட ஏகாதசி விழா விமரிசையாக நடைபெற்று வருகிறது. விழாவின் 5-ம் நாளான இன்று நம்பெருமாள் ரத்தின பாண்டியன் கொண்டை மற்றும் பல்வேறு திருவாபரணங்கள் அணிந்து பக்தர்களுக்கு காட்சியளித்தார். ஏராளமான பக்தர்கள் 'கோவிந்தா' கோஷம் முழங்க பக்தி பரவசத்துடன் சுவாமி தரிசனம் செய்தனர்.\n\nSrirangam Vaigunda Ekadasi festival Namperumal darshan | Trichy news\n📍 Srirangam, Trichy | 14 December 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Srirangam #VaikundaEkadasi #திருச்சி",
-   "prompts": "A wide-angle, photorealistic view of the majestic Srirangam Ranganathaswamy Temple complex in Trichy district during the daytime. The scene shows the ornate, colorful Rajagopuram and temple towers under a clear blue sky. Crowds of devotees in traditional Tamil attire are seen from a distance, walking through the temple precincts. The atmosphere is vibrant and spiritual, capturing the essence of the Vaigunda Ekadasi festival. Soft morning sunlight illuminates the intricate carvings of the temple architecture. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA medium shot inside the Srirangam temple premises during the Vaigunda Ekadasi festival. The scene focuses on the traditional temple decorations with flower garlands and oil lamps. Devotees are seen from behind, looking towards the inner sanctum in a state of prayer. The lighting is warm and golden from the lamps, creating a serene and holy atmosphere. The stone pillars of the mandapam with ancient carvings are visible in the background. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.thanthitv.com/news/tamilnadu/vaikuntha-ekadashi-srirangam-perumal-temple-namperumal-looking-resplendent-adorned-with-the-ratna-pandian-head-ornament-kondai",
-   "published": "",
-   "verification": "DRAFT (gemini/gemini-3-flash-preview) - NOT CLEAN, held from posting - problems: fact-check: invented detail 'விலை உயர்ந்த' not present in article; fact-check: invented adjective 'விமரிசையாக' used but not mentioned in article",
-   "note": "free-model draft gemini/gemini-3-flash-preview, 1 attempt(s), 2 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261214/1299db5b0e0fd0c6.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261214/76c1eb88755f70c5.jpg#ai"
-   ]
-  }
- ]
+ "stories": []
 }
