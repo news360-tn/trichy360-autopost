@@ -87,6 +87,8 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-14 | `6b2f193` | collect_only: read-only today's news list (workflow_dispatch only, posts nothing) |
+| 2026-12-14 | `318b4ff` | stories shared / Instagram pause |
 | 2026-12-14 | `90175a7` | stories shared / Instagram pause |
 | 2026-12-14 | `22cef9f` | Log the Anthropic error message (not the raw body) so a failed Haiku call shows its real cause |
 | 2026-12-14 | `678f828` | stories shared / Instagram pause |
@@ -115,6 +117,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-14 | `9f4ceb7` | autofix: corrected held news |
 | 2026-12-14 | `3a64391` | stories shared / Instagram pause |
 | 2026-12-14 | `9754c12` | stories shared / Instagram pause |
-| 2026-12-14 | `d0ff870` | stories shared / Instagram pause |
-| 2026-12-14 | `039c988` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
