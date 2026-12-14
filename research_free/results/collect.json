@@ -3,15 +3,16 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://tamil.oneindia.com/news/salem/salem-murder-2026-7-body-parts-in-water-tanks-tattoo-clue-and-nandhini-s-master-plan-853247.html",
+  "manual link added: https://pukaarpetti.dailythanthi.com/water/repair-of-the-electrical-panel-for-the-drinking-water-tank-69366",
   "candidate filter: collected=1",
   "to write: 1 Trichy district candidates (max 1 stories)",
   "round: top 1 of 1 candidates",
   "candidates waiting: 1 Trichy; time left 79 min",
-  "try (N) manual=True: https://tamil.oneindia.com/news/salem/salem-murder-2026-7-bo",
-  "NOT filed (N) சேலம் தண்ணீர் தொட்டியில் 7 பீஸ்.. தங்கமணி கையில் ப: not Trichy district news (the story's first lines name another place and no Trichy place)",
-  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 0}, time left 76 min",
-  "filed: 0 Trichy district stories (target 1), reels only",
+  "try (N) manual=True: https://pukaarpetti.dailythanthi.com/water/repair-of-the-ele",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
+  "posting job started at once",
+  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 74 min",
+  "filed: 1 Trichy district stories (target 1), reels only",
   "queue: 0 news waiting to be written",
   "All News sheet: {\"ok\":true,\"added\":1,\"updated\":0}"
  ],
@@ -20,21 +21,94 @@
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
   "poor answer - skipped for 30 min: gemini/gemini-3.6-flash",
-  "ok gemini/gemini-3.5-flash (22s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3.5-flash (19s)",
+  "ok gemini/gemini-3.5-flash (20s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3.5-flash (17s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail gemini/gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
   "poor answer - skipped for 30 min: gemini/gemini-3.5-flash",
-  "ok gemini/gemini-3-flash-preview (11s)",
+  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
+  "too large for groq/openai/gpt-oss-120b - skipped for 30 min",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
+  "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_",
+  "too large for groq/openai/gpt-oss-20b - skipped for 30 min",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Please reduce the length of the messages or completion.\",\"type\":\"invalid_reque",
+  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3-flash-preview (6s)"
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok groq/allam-2-7b (1s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/allam-2-7b: groq allam-2-7b 429: {\"error\":{\"message\":\"Rate limit reached for model `allam-2-7b` in organization `org_01m7a2whq2ef48n",
+  "fail groq/allam-2-7b: groq allam-2-7b 429: {\"error\":{\"message\":\"Rate limit reached for model `allam-2-7b` in organization `org_01m7a2whq2ef48n",
+  "switching away from groq/allam-2-7b for 10 min",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
  ],
- "stories": []
+ "stories": [
+  {
+   "tamil_headline": "ஆரணியில் குடிநீர் தொட்டியின் மின் பெட்டி பழுது: தண்ணீர் இன்றி மக்கள் அவதி",
+   "english_headline": "Aarani: power box of a water tank is faulty, residents struggle without water",
+   "category": "Civic Issues",
+   "location": "Aarani Town, Tiruvannamalai district",
+   "importance": "Medium",
+   "scope": "local",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "குடிநீர் பிரச்சினை",
+    "loc": "ஆரணி",
+    "hl1": "ஆரணியில் மின் பெட்டி பழுது",
+    "hl2": "தண்ணீர் இன்றி மக்கள் அவதி",
+    "slides": [
+     {
+      "title": "என்ன பிரச்சினை?",
+      "lines": [
+       "ஆரணி டவுன் ராமகிருஷ்ணப்பேட்டை பகுதியில் சிறு மின் விசை",
+       "தொட்டி அருகே உள்ள மின் பெட்டியில் மின் மீட்டர் இல்லை",
+       "அந்த மின் பெட்டி பழுதடைந்துள்ளது"
+      ]
+     },
+     {
+      "title": "மக்கள் பாதிப்பு",
+      "lines": [
+       "இதனால் அப்பகுதி பொதுமக்களுக்கு தண்ணீர் கிடைக்கவில்லை",
+       "ராமகிருஷ்ணப்பேட்டையில் இருந்து பையூர் பாதைக்கு செல்லும்",
+       "பொதுமக்கள் அவதிப்படுகின்றனர்"
+      ]
+     },
+     {
+      "title": "கோரிக்கை",
+      "lines": [
+       "ஆரணி நகராட்சி நிர்வாகம் உரிய நடவடிக்கை எடுக்க வேண்டும்",
+       "மின்சாரப் பெட்டியை சீர் செய்ய வேண்டும் என கோரிக்கை",
+       "கோவேந்தன், ஆரணி"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "ஆரணியில் குடிநீர் தொட்டியின் மின் பெட்டி பழுதடைந்ததால் அப்பகுதி மக்களுக்கு தண்ணீர் கிடைக்கவில்லை. ஆரணி டவுன் ராமகிருஷ்ணப்பேட்டையில் இருந்து பையூர் பாதைக்கு செல்லும் பகுதியில் சிறு மின் விசை குடிநீர் தொட்டி உள்ளது. தொட்டி அருகே உள்ள மின் பெட்டியில் மின் மீட்டர் இல்லை. மேலும் அந்த மின் பெட்டி பழுதடைந்துள்ளது. இதனால் பொதுமக்கள் தண்ணீர் கிடைக்காமல் அவதிப்படுகின்றனர். ஆரணி நகராட்சி நிர்வாகம் உரிய நடவடிக்கை எடுத்து மின்சாரப் பெட்டியைச் சீர் செய்ய வேண்டும் என பொதுமக்கள் கோரிக்கை விடுத்துள்ளனர். உங்கள் குடியிருப்பு குழுவில் இந்த தகவலை அனுப்புங்கள். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚰 ஆரணியில் குடிநீர் தொட்டியின் மின் பெட்டி பழுது: தண்ணீர் இன்றி மக்கள் அவதி\n📍 இடம்: ஆரணி டவுன் ராமகிருஷ்ணப்பேட்டை - பையூர் பாதை\n👮 கோரிக்கை: ஆரணி நகராட்சி நிர்வாகம் மின்சாரப் பெட்டியை சீர் செய்ய வேண்டும்\n📢 உங்கள் குடியிருப்பு குழுவில் இந்த தகவலை அனுப்புங்கள்.\n\n📰 முழு விவரம்:\nஆரணி டவுன் ராமகிருஷ்ணப்பேட்டையில் இருந்து பையூர் பாதைக்கு செல்லும் பகுதியில் ஒரு சிறு மின் விசை குடிநீர் தொட்டி உள்ளது.\nஅதன் அருகில் உள்ள மின்சாரப் பெட்டியில் மின் மீட்டர் இல்லை. அந்தப் பெட்டியும் பழுதடைந்துள்ளது.\nஇதனால் அப்பகுதி பொதுமக்கள் தண்ணீர் கிடைக்காமல் அவதிப்படுகின்றனர்.\nஆரணி நகராட்சி நிர்வாகம் உரிய நடவடிக்கை எடுத்து மின்சாரப் பெட்டியைச் சீர் செய்ய வேண்டும் என கோரிக்கை விடுக்கப்பட்டுள்ளது.\n\nAarani water tank power box faulty, residents struggle | Trichy news\n📍 ஆரணி, திருவண்ணாமலை மாவட்டம் | 14 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Aarani #TrichyNews #திருச்சி",
+   "prompts": "A row of residents, mostly women in cotton sarees and men in shirts, stand with steel and plastic water pots beside a small grey overhead drinking water tank on a dusty Aarani town road in Tiruvannamalai district, Tamil Nadu. The tank's pump housing is faded, and a damaged metal electrical box on a short concrete pillar beside it has its cover hanging open, with no meter fitted. Two-wheelers and an autorickshaw are parked on the roadside behind the group, and a few low single-storey houses with painted green and yellow walls line the street. It is bright, clear morning sunlight with a deep blue sky and a few white clouds, giving warm, vivid colours to the sarees and the tank. The mood is calm and concerned rather than dramatic. Shot on a professional DSLR with a 35 mm lens at eye level, the tank and the group of waiting residents are large and central in the frame, with a clean paved foreground. The people are seen from behind or at a distance, with no readable signboards or text. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA detail close-up of the damaged electric box mounted on the concrete base beside a small water tank in Aarani town. The metal box has a rusted and dented door, exposed wiring at its edge, and no electricity meter attached to it, with a faded, weathered tank wall behind it. Bright, warm morning light falls across the metal and the cracked concrete, creating strong highlights and shadows that bring out the texture of the rust and the peeling paint. The surrounding area is a dusty roadside with a few dry leaves and a stray water pot resting on the ground, hinting at the wait for water. The tone is sober and calm, with natural muted colours in the metal and concrete set against a clear deep-blue sky. Shot on a professional DSLR with a 35 mm lens at slightly high eye level, the damaged box sits large and central in the frame, with a clean simple foreground and no readable text or labels. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://pukaarpetti.dailythanthi.com/water/repair-of-the-electrical-panel-for-the-drinking-water-tank-69366",
+   "published": "2026-12-13T23:51:02+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 11 attempt(s), 0 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261214/da94186b742b4efe.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261214/98b115a403f56542.jpg#ai"
+   ]
+  }
+ ]
 }
