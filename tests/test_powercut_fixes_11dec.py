@@ -136,8 +136,9 @@ class Template(unittest.TestCase):
         with mock.patch.object(powercut.allnews, "places_in", side_effect=fake_places):
             fixed, why = cut_template.build(self.ROW, self.ART, 3, D(2026, 12, 10))
         self.assertEqual(why, "")
-        self.assertIn("டிசம்பர் 11ஆம் தேதி", fixed["reel_script"])
-        self.assertIn("காலை 9 மணி முதல் மாலை 5 மணி வரை", fixed["reel_script"])
+        self.assertIn("நாளை (டிசம்பர் 11) மின்தடை", fixed["headline_ta"])      # owner 14 Dec: the date is on screen, the voice says நாளை
+        self.assertIn("நாளை மின்தடை.", fixed["reel_script"])
+        self.assertIn("காலை 9 மணி முதல் மாலை 5 மணி வரை", fixed["caption"])
         for a in ("அலகுமலை", "குன்னத்தூர்", "வெள்ளகோவில்"):      # owner 14 Dec: best-known areas first, every area kept
             self.assertIn(a, fixed["caption"].split("📍")[1])
         self.assertTrue(fixed["reel_script"].endswith("பின்தொடருங்கள்."))

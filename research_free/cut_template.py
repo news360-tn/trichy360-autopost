@@ -129,12 +129,13 @@ def build(row, art, n_images, today=None):
     short = f"{SHORT[day.month - 1]}{day.day}".replace("  ", " ")
     lead = f"{areas[0]} உள்ளிட்ட பகுதிகளில்" if len(areas) > 1 else f"{areas[0]} பகுதியில்"
     wide = f"{district} மாவட்டத்தில்" if district else lead      # owner 14 Dec (Kovai Minnal 3,562 vs our 903 views): the district first
-    head = f"{wide} {short} மின்தடை: {tm[1]}" if district else f"{lead} {short} மின்தடை"
-    script = [f"{wide} {say_day} மின்தடை.", f"{tm[0]} மின் விநியோகம் இருக்காது."]      # sentence 1 becomes "<district> <main area> பகுதியில் நாளை மின்தடை." (cutshare.voice_open)
+    dw_ = {1: "நாளை", 2: "நாளை மறுநாள்"}.get((day - today).days, "")      # owner 14 Dec: near days by name with the date, far days by date
+    dwhen = f"{MONTHS[day.month - 1]} {day.day}"
+    dtext = f"{dw_} ({dwhen})" if dw_ else dwhen
+    head = f"{wide} {dtext} மின்தடை: {tm[1]}" if district else f"{lead} {dtext} மின்தடை"
+    script = [f"{wide} {dw_ or dwhen} மின்தடை.", "பராமரிப்பு பணி காரணமாக இந்த மின்தடை."]      # sentence 1 becomes "<district> <main area> பகுதியில் நாளை மின்தடை." (cutshare.voice_open)
 
-    if WORK.search(text[:4000]):
-        script.append("பராமரிப்புப் பணிகள் காரணமாக இந்த மின்தடை.")
-    script.append("பாதிக்கப்படும் பகுதிகள்: " + ", ".join(areas) + ".")
+    script.append(", ".join(areas) + ".")
     if _follow(row):
         script.append(_follow(row))
     tags = " ".join(t for t in re.findall(r"#[^\s#]+", str(row.get("caption") or ""))[:5])

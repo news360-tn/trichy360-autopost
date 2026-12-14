@@ -50,7 +50,7 @@ def test_every_built_script_reads_each_list_in_one_piece():
             assert S.voice_ok(d["reel_script"], d["_cut_subs"]), S.list_gaps(d["reel_script"], d["_cut_subs"])
             for sub in d["_cut_subs"]:
                 if sub["name"]:
-                    head = f"{sub['name']} துணை மின் நிலையம் – {len(sub['areas'])} இடங்கள். {', '.join(sub['areas'])}."
+                    head = f"{sub['name']} துணை மின் நிலையம். {', '.join(sub['areas'])}."
                     assert head in d["reel_script"], head      # header, then ALL its areas one after another
 
 

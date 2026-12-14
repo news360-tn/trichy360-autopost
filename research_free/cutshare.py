@@ -335,13 +335,10 @@ def headline(district, word, day, n, city, tm, extra=False, ongoing_end="", town
     short district name and the best-known area of the notice); the area count goes in the caption's second line"""
     if not district:
         return ""
-    main = main or town or (f"{district} மாநகர" if city else "")
-    if not main:
-        return ""
     when = _dated(word, day, days=days)
     if ongoing_end:
-        return f"{opening(district, main)} இன்று {ongoing_end} வரை மின்தடை நீடிக்கும்"
-    base = f"{opening(district, main)} {when} மின்தடை".replace("  ", " ")
+        return f"{district} மாவட்டத்தில் இன்று {ongoing_end} வரை மின்தடை நீடிக்கும்"
+    base = f"{district} மாவட்டத்தில் {when} மின்தடை".replace("  ", " ")
     if tm and tm[1] and len(base) + len(tm[3]) + 2 <= 110:
         return f"{base}: {tm[3]}"
     return base
@@ -363,9 +360,9 @@ def voice_open(script, district, main, word):
     """owner 13 Dec 21:58: voice sentence 1 is exactly '<district> <main area> பகுதியில் நாளை மின்தடை.' - the writer's own first sentence
     stays after it when it carries the date / time (digits), else it is replaced"""
     s = str(script or "").strip()
-    if not (district and main and word):
+    if not (district and word):
         return s
-    first = f"{opening(district, main)} {word} மின்தடை."
+    first = f"{district} மாவட்டத்தில் {word} மின்தடை."
     if s.startswith(first):
         return s
     parts = re.split(r"(?<=[.!?])\s+", s, maxsplit=1)
@@ -508,8 +505,9 @@ def apply(d, recent=None, now=None, source=""):
         if new and new != old:
             d["tamil_headline"] = new
             done.append("headline")
-        if not keep and main and word:
-            v_ = voice_open(d.get("reel_script"), district, main, "இன்று" if ongoing else word)
+        vword = "இன்று" if ongoing else (word or (f"{MONTHS[day.month - 1]} {day.day}" if day else ""))      # owner 14 Dec: a far day says its date
+        if not keep and district and vword:
+            v_ = voice_open(d.get("reel_script"), district, main, vword)
             if v_ != str(d.get("reel_script") or "").strip():
                 d["reel_script"] = v_
                 done.append("voice opening")

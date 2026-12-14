@@ -36,7 +36,7 @@ AREAS = ["அய்யம்பாளையம்", "புதூர்மேட
 def test_count_headline_cover_share():
     d = story(AREAS)
     assert C.apply(d, now=NOW)
-    assert d["tamil_headline"].startswith(f"{D} ") and " பகுதியில் நாளை (டிசம்பர் 14) மின்தடை" in d["tamil_headline"]      # owner 13 Dec 21:58 opening
+    assert d["tamil_headline"].startswith(f"{D} மாவட்டத்தில் நாளை (டிசம்பர் 14) மின்தடை")      # owner 14 Dec: district first, no area
     assert "📌 4 பகுதிகளில் மின்தடை" in d["caption"]
     assert d["caption"].splitlines()[0] == "⚡ " + d["tamil_headline"]
     assert C.SHARE_CAPTION in d["caption"] and C.TIP in d["caption"] and "PowerCut" in d["caption"]
@@ -60,7 +60,7 @@ def test_city_areas_say_maanagaram():
         return      # Namakkal: no city-area list
     d = story([area] + AREAS[:2])
     C.apply(d, now=NOW)
-    assert d["tamil_headline"].startswith(f"{D} ") and "பகுதியில் நாளை (டிசம்பர் 14) மின்தடை" in d["tamil_headline"]
+    assert d["tamil_headline"].startswith(f"{D} மாவட்டத்தில் நாளை (டிசம்பர் 14) மின்தடை")
     assert d["slides_spec"]["hl2"].startswith("மாநகரம், ") and d["slides_spec"]["loc"] == f"{D} மாநகரம்"
 
 
@@ -156,5 +156,5 @@ def test_big_town_lead_is_kept():
     t = towns[0]
     d = story(AREAS, head=f"{t[:-2]}த்தில் நாளை (டிசம்பர் 14) மின்தடை: காலை 9 – மதியம் 2")
     C.apply(d, now=NOW)
-    assert d["tamil_headline"].startswith(f"{D} {t} பகுதியில் நாளை (டிசம்பர் 14) மின்தடை"), d["tamil_headline"]
+    assert d["tamil_headline"].startswith(f"{D} மாவட்டத்தில் நாளை (டிசம்பர் 14) மின்தடை"), d["tamil_headline"]
     assert d["slides_spec"]["loc"].startswith(t) and t in d["slides_spec"]["hl1"]

@@ -53,12 +53,12 @@ def test_each_page_gets_only_its_own_substations():
 def test_counts_days_and_no_officer_names():
     for day, d in _drafts() or []:
         n = 19 if day.day == 15 else 14
-        assert f"{n} பகுதிகளில்" in d["caption"] and " பகுதியில் " in d["tamil_headline"], d["tamil_headline"]
+        assert f"{n} பகுதிகளில்" in d["caption"] and "மாவட்டத்தில்" in d["tamil_headline"], d["tamil_headline"]
         assert ("நாளை மறுநாள் (டிசம்பர் 15)" if day.day == 15 else "நாளை (டிசம்பர் 14)") in d["tamil_headline"]
         for k in ("tamil_headline", "reel_script", "caption"):
             assert not any(o in d[k] for o in OFFICERS), (k, d[k])
         assert "20" not in d["reel_script"] and "தொடர்பு" not in d["reel_script"]
-        assert "துணை மின் நிலையம் – " in d["reel_script"] and " இடங்கள்." in d["reel_script"]      # substation by substation (owner 22:32 format)
+        assert "துணை மின் நிலையம்." in d["reel_script"] and "இடங்கள்" not in d["reel_script"] and "மொத்தம்" not in d["reel_script"]      # owner 14 Dec format
 
 
 def test_officer_lines_stripped_everywhere():

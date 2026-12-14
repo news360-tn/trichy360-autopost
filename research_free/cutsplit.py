@@ -208,10 +208,10 @@ def _voice(op, w, say, t_long, subs, follow, n):
     """the voice script: opening, date + time, the count, then SUBSTATION BY SUBSTATION - '<name> துணை மின் நிலையம் – N இடங்கள்.' and
     then ALL its areas one after another. owner 13 Dec 22:32 (hard rule): nothing sits inside a list; any extra sentence (the follow
     line, the share line) comes only after the last substation"""
-    script = [f"{op} {w} மின்தடை.", f"{say} {t_long} மின் விநியோகம் இருக்காது.", f"மொத்தம் {n} பகுதிகளில் மின்தடை."]
+    script = [f"{op} {w} மின்தடை.", "பராமரிப்பு பணி காரணமாக இந்த மின்தடை."]      # owner 14 Dec: no total, no count, the time is on screen only
     for s in subs:
         if s["name"]:
-            script.append(f"{s['name']} துணை மின் நிலையம் – {len(s['areas'])} இடங்கள்.")
+            script.append(f"{s['name']} துணை மின் நிலையம்.")
         script.append(f"{', '.join(s['areas'])}.")
     if follow:
         script.append(follow)
@@ -262,7 +262,7 @@ def story_text(block, subs, district, follow, today=None, lead_town=""):
     n = sum(len(s["areas"]) for s in subs)
     when = dated(day, today)
     w = when_word(day, today) or f"{MONTHS[day.month - 1]} {day.day}"
-    op = cutshare.opening(district, lead_town) if lead_town else f"{district} மாவட்டத்தில்"
+    op = f"{district} மாவட்டத்தில்"      # owner 14 Dec: '<district> மாவட்டத்தில் <day> மின்தடை', no area in the opening
     head = f"{op} {when} மின்தடை: {t_short}"
     if len(head) > 110:
         head = head.split(": ")[0]
