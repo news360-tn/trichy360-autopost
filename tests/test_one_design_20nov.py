@@ -22,7 +22,7 @@ class OneDesign(unittest.TestCase):
     def test_source_and_date_in_the_header(self):
         src = (ROOT / "reel" / "reel4.py").read_text(encoding="utf-8")
         self.assertIn("head_icon('calendar-days')", src)
-        self.assertIn("head_icon('newspaper') + 'Source: '", src)
+        self.assertIn("head_icon('newspaper') + E(source360.line(spec))", src)      # owner 14 Dec: "செய்தி: <paper>" (reel/source360.py)
         self.assertIn("max-width:820px", src)
 
     def test_clock_branding_still_on(self):

@@ -78,27 +78,29 @@ def when_word(day, today=None):
 
 
 def dated(day, today=None):
-    """'நாளை (டிசம்பர் 14)' / 'நாளை மறுநாள் (டிசம்பர் 15)' / 'டிசம்பர் 17'"""
+    """'நாளை (டிசம்பர் 14)' / '(டிசம்பர் 15) நாளை மறுநாள்' / 'இன்று (டிசம்பர் 13)' / 'டிசம்பர் 17' (owner 14 Dec: the day after
+    tomorrow puts its date first)"""
     w = when_word(day, today)
     d = f"{MONTHS[day.month - 1]} {day.day}"
+    if w == "நாளை மறுநாள்":
+        return f"({d}) {w}"
     return f"{w} ({d})" if w else d
 
 
 def instruction(day, all_days, district="", today=None):
     """the writer's instruction for the story of ONE cut day of a several-day notice"""
     others = ", ".join(f"{MONTHS[x.month - 1]} {x.day}" for x in all_days if x != day)
-    head = f"{district} மாவட்டத்தில் {dated(day, today)} <N> பகுதிகளில் மின்தடை" if district else f"<district> மாவட்டத்தில் {dated(day, today)} <N> பகுதிகளில் மின்தடை"
+    head = f"{district or '<district>'} மாவட்டத்தில் {dated(day, today)} மின்தடை"      # owner 14 Dec: no count, no time in the headline
     return (
         "OWNER INSTRUCTION FOR THIS STORY (power cut of SEVERAL days - one story per day): this article lists power cuts on "
         f"{len(all_days)} days. Write ONLY the cut of {MONTHS[day.month - 1]} {day.day}. Use ONLY the substations (துணை மின் நிலையம்), "
         f"areas and time window the article gives for {MONTHS[day.month - 1]} {day.day}; leave out everything of {others} completely "
         "(not one area, not one substation, not the other date).\n"
-        f"- tamil_headline: \"{head}: <time window>\" - <N> = the real number of AREAS of this day (count the areas, never the "
-        "substations). Use the date exactly as written here.\n"
-        "- reel_script: start with the day, the time and the best-known area of this day, then go SUBSTATION BY SUBSTATION: "
-        "\"<substation> துணை மின் நிலையம்: <every area of it>.\" Name EVERY substation of this day. Name every area when it fits the "
-        "power-cut length (up to 160 words); if the list is too long, keep every substation name and as many areas as fit - the caption "
-        "has the full list. End with the usual follow line.\n"
+        f"- tamil_headline: exactly \"{head}\" (no count, no time). Use the date exactly as written here.\n"
+        f"- reel_script: \"{district or '<district>'} மாவட்டத்தில் {when_word(day, today) or MONTHS[day.month - 1] + ' ' + str(day.day)} மின்தடை.\" then the "
+        "reason (\"பராமரிப்பு பணி காரணமாக இந்த மின்தடை.\" unless the article gives another), then SUBSTATION BY SUBSTATION: "
+        "\"<substation> துணை மின் நிலையம்.\" followed by every area of it \"a, b, c.\" Name EVERY substation of this day. Never say the "
+        "time or a count in the voice (the time is on screen). End with the usual follow line.\n"
         "- caption: the headline, the day and time, then one line per substation: \"🏘️ <substation> துணை மின் நிலையம்: <every area>.\" - "
         "the COMPLETE list of this day, nothing left out.\n"
         f"- slides_spec: hl1 \"{district or '<district>'} மாவட்டத்தில் {dated(day, today).replace('டிசம்பர் ', 'டிச.')} மின்தடை\" (short), hl2 the 1-2 "
@@ -188,8 +190,19 @@ def parse_notice(text, today=None):
                 subs.append({"name": name, "areas": list(dict.fromkeys(areas)), "office": office})
         tm = _time_of(sec)
         if subs and tm:
-            out.append({"day": day, "time": tm, "subs": subs})
+            out.append({"day": day, "time": tm, "subs": subs, "reason": _reason(sec[:1500]) or _reason(t[:1500])})
     return out
+
+
+def _reason(text):
+    """owner 14 Dec: the notice's own reason line ('மின் பாதை மாற்றும் பணி காரணமாக இந்த மின்தடை.'), '' when it names none (the
+    voice then says 'பராமரிப்பு பணி காரணமாக இந்த மின்தடை.')"""
+    try:
+        import cutshare
+        r = cutshare.reason_line({"caption": text})
+        return "" if r == cutshare.REASON else r
+    except Exception:
+        return ""
 
 
 def own_sub(sub, allnews):
@@ -204,11 +217,12 @@ def own_sub(sub, allnews):
     return any(allnews.has_place(a) for a in names)
 
 
-def _voice(op, w, say, t_long, subs, follow, n):
+def _voice(op, w, say, t_long, subs, follow, n, reason=""):
     """the voice script: opening, date + time, the count, then SUBSTATION BY SUBSTATION - '<name> துணை மின் நிலையம் – N இடங்கள்.' and
     then ALL its areas one after another. owner 13 Dec 22:32 (hard rule): nothing sits inside a list; any extra sentence (the follow
     line, the share line) comes only after the last substation"""
-    script = [f"{op} {w} மின்தடை.", "பராமரிப்பு பணி காரணமாக இந்த மின்தடை."]      # owner 14 Dec: no total, no count, the time is on screen only
+    # owner 14 Dec: no total, no count, the time is on screen only; the reason is the notice's own one when it gives one
+    script = [f"{op} {w} மின்தடை.", reason or "பராமரிப்பு பணி காரணமாக இந்த மின்தடை."]
     for s in subs:
         if s["name"]:
             script.append(f"{s['name']} துணை மின் நிலையம்.")
@@ -263,11 +277,9 @@ def story_text(block, subs, district, follow, today=None, lead_town=""):
     when = dated(day, today)
     w = when_word(day, today) or f"{MONTHS[day.month - 1]} {day.day}"
     op = f"{district} மாவட்டத்தில்"      # owner 14 Dec: '<district> மாவட்டத்தில் <day> மின்தடை', no area in the opening
-    head = f"{op} {when} மின்தடை: {t_short}"
-    if len(head) > 110:
-        head = head.split(": ")[0]
+    head = f"{op} {when} மின்தடை"      # owner 14 Dec: the time is on screen only (cover hl2)
     say = f"{MONTHS[day.month - 1]} {day.day}ஆம் தேதி"
-    script = _voice(op, w, say, t_long, subs, follow, n)
+    script = _voice(op, w, say, t_long, subs, follow, n, block.get("reason") or "")
     caption = "\n".join([f"⚡ {head}", cutshare.count_line(n), "", f"🗓️ நாள்: {day.day} {MONTHS[day.month - 1]} {day.year}", f"⏰ நேரம்: {t_long}", ""]
                         + [(f"🏘️ {o['name']} துணை மின் நிலையம்: " if o["name"] else "📍 பகுதிகள்: ") + f"{', '.join(o['areas'])}." for o in subs]
                         + ["", "உள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏"])
@@ -499,16 +511,20 @@ def sub_covered(day, sub, rows):
     if not areas:
         return False
     name = _squash(sub.get("name") or "")
+    texts = []
     for row in rows:
         days, text, head = (tuple(row) + ("",))[:3]
         if day not in days:
             continue
         if len(name) >= 5 and name in head:      # a filed headline names this very substation ('உடுமலை இந்திரா நகர் பகுதியில் ...' - no script on file)
             return True
-        hit = sum(1 for a in areas if _squash(a) and _squash(a) in text)
-        if hit >= min(2, len(areas)) and hit * 2 >= len(areas):
-            return True
-    return False
+        texts.append(text)
+    # owner 14 Dec (duplicates per AREA + DAY): covered only when every area is filed (1 in 10 may be spelt differently by another
+    # paper) - a substation that adds areas to a filed cut is written again with its whole list. The areas of EVERY filed cut of that
+    # day count together (areas spread over two posted cuts of one day are not written a third time)
+    text = " ".join(texts)
+    hit = sum(1 for a in areas if _squash(a) and _squash(a) in text)
+    return bool(texts) and hit >= min(2, len(areas)) and hit >= len(areas) - len(areas) // 10
 
 
 def fresh_subs(day, subs, recent, today=None):
@@ -594,14 +610,10 @@ def _draft(b, mine, district, follow, today, cutshare):
          "category": "மின் தடை", "location": f"{lead + ', ' if lead else ''}{district} மாவட்டம்", "importance": "High", "scope": "district",
          "_from_notice": True, "_cut_day": day.isoformat(), "_cut_subs": [{"name": s["name"], "areas": list(s["areas"])} for s in mine],
          "slides_spec": {"v": 3, "cat": "மின் தடை", "loc": f"{lead}, {district}" if lead else f"{district} மாவட்டம்",
-                         "hl1": next((t for t, mx in ((f"{cutshare.opening(district, lead)} {short} மின்தடை", 44),
-                                                      (f"{cutshare.opening(district, lead)} {when_word(b['day'], today)} மின்தடை", 48),
-                                                      (f"{lead} பகுதியில் {short} மின்தடை", 44), (f"{district}: {short} மின்தடை", 44))
-                                      if len(t.replace("  ", " ")) <= mx), f"{short} மின்தடை").replace("  ", " "),
-                         "hl2": next((t for t in [" + ".join(f"{s_['name']} துணை மின் நிலையம்" for s_ in mine),
-                                                  ", ".join(s_["name"] for s_ in mine) + " துணை மின் நிலையம்",
-                                                  ", ".join([a for a in areas if a != lead][:2]),
-                                                  ] if t and len(t) <= 34), ""),
+                         # owner 14 Dec (the power-cut format): big headline, the time below it, the small box of the substations
+                         "hl1": head if len(head) <= 64 else f"{district} மாவட்டத்தில் {short} மின்தடை",
+                         "hl2": t_long if len(t_long) <= 44 else t_short,
+                         "box": cutshare.box_line(mine),
                          "slides": slides},
          "reel_script": script, "caption": caption,
          "scenes": ["A TNEB lineman working on an electric pole during a scheduled maintenance shutdown, shops with lights off."]}
@@ -637,7 +649,7 @@ def parse_districts(text, title="", today=None):
         areas = [a.strip(" .;:") for a in re.split(r"\s*,\s*", body) if a.strip(" .;:")]
         areas = [a for a in areas if len(a) <= 40 and re.search(r"[஀-௿]", a)]
         if areas and tm:
-            out.append({"district": m.group(1), "day": days[0], "time": tm,
+            out.append({"district": m.group(1), "day": days[0], "time": tm, "reason": _reason(sec[:600]) or _reason(t[:ms[0].start()][-1500:]),
                         "subs": [{"name": (note.group(1).strip() if note else ""), "areas": list(dict.fromkeys(areas)), "office": ""}]})
     return out
 

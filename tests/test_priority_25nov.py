@@ -32,9 +32,10 @@ class Priority(unittest.TestCase):
                 row("power", "நாளை மின் தடை பகுதிகள்", "Low", age=0), row("high", "பள்ளி விடுமுறை அறிவிப்பு", "High", age=2),
                 row("accident", "பைக் விபத்து: ஒருவர் பலி", age=3)]
         got = self.order(rows, {"crime": 1.5, "accident": 0.4, "civic": -0.5, "education": -0.4})
-        self.assertEqual(got, ["power", "high", "crime", "accident", "civic"])      # no MUST topic measured yet
+        # owner 14 Dec (Coimbatore RN-1203): after power cuts the oldest ready news first - 'High' and insight weight no longer jump ahead
+        self.assertEqual(got, ["power", "civic", "accident", "high", "crime"])      # no MUST topic measured yet
         got = self.order(rows, {"crime": 1.5, "accident": 0.4, "civic": -0.5, "education": -0.4}, must=("crime", "accident"))
-        self.assertEqual(got, ["power", "crime", "accident", "high", "civic"])      # owner 13 Dec: MUST topics right after power cuts
+        self.assertEqual(got, ["power", "accident", "crime", "civic", "high"])      # owner 13 Dec: MUST topics right after power cuts
 
     def test_same_topic_oldest_first(self):
         rows = [row("new", "கொலை வழக்கு கைது", age=1), row("old", "திருட்டு கைது", age=5)]
@@ -42,7 +43,7 @@ class Priority(unittest.TestCase):
 
     def test_unknown_insights_keeps_the_old_order(self):
         rows = [row("low", "கபடி போட்டி", "Low", age=9), row("med", "கோயில் விழா", "Medium", age=1)]
-        self.assertEqual(self.order(rows, {}), ["med", "low"])
+        self.assertEqual(self.order(rows, {}), ["low", "med"])      # owner 14 Dec: the oldest first (was Medium before Low)
 
 
 if __name__ == "__main__":

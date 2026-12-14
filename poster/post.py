@@ -41,6 +41,8 @@ IG_VER = os.environ.get("IG_API_VERSION", "")
 PAGE = "trichy"
 PAGES = ("trichy",)      # the only page (no collab)
 ALL_ROWS = []      # every row of the queue (set in main) - used to spot the same news posted before
+READY_N = [0]      # owner 14 Dec: ready news of this run (main) - the gap right before publishing is worked out with it
+ALERT_FILE = ROOT / ".post_alert"      # owner 14 Dec: 'published but not recorded' / ERROR lines - the workflow turns the run red at the very end
 LOGO = KIT / "logo_trichy.png"
 TAG = "#Trichy360"
 PAGE_EN = "Trichy 360"      # post_to value in the Sheet
@@ -142,6 +144,15 @@ def bridge_post(action, payload):
 EMAIL_QUOTA = "Service invoked too many times for one day: email"
 
 
+def bridge_must(action, payload):
+    """owner 14 Dec: bridge_post for a caller that must know of a failure (the soft bridge_post returns {"ok": False} since 13 Dec
+    instead of raising): raises RuntimeError with the bridge's error"""
+    r = bridge_post(action, payload)
+    if isinstance(r, dict) and r.get("ok") is False:
+        raise RuntimeError(f"bridge {action}: {r.get('error') or 'failed'}")
+    return r
+
+
 def _bridge_post(action, payload):
     r = requests.post(BRIDGE_URL, params={"key": BRIDGE_KEY},
                       data=json.dumps({"action": action, **payload}, ensure_ascii=False).encode("utf-8"),
@@ -206,10 +217,11 @@ def prime_wait(row, now=None):
         now_ok = prime_urgent(row) or is_urgent(row)
     if now_ok:
         return ""
-    waited = age_hours(row)
-    if waited is not None and waited >= float(pt.get("max_wait_hours", 12)):
-        return ""
     now = now or datetime.now(IST)
+    waited = age_hours(row)
+    if (waited is not None and waited >= float(pt.get("max_wait_hours", 12))
+            and (pt.get("starts") or not pt.get("windows") or in_prime_time(now))):
+        return ""      # owner 14 Dec: a long-waiting news skips only the posting-start wait, never the night window (news held all day posted at 00:05)
     if pt.get("starts"):
         start = posting_start(row, pt["starts"], float(pt.get("grace_min", 60)))
         return "" if start is None or now >= start else f"waits for posting start ({start:%H:%M} IST)"
@@ -391,8 +403,10 @@ def picked_wrong_district(row):
             return "not this district's news (the headline names another district / town)"
         import districtguard      # owner 11 Dec: a picked / manual-link news is checked by its link and its place too
         return districtguard.wrong_district(row, DISTRICTS)
-    except Exception:
-        return ""
+    except Exception as e:
+        # Picked / manual-link stories bypass some normal queue checks; a failed
+        # district check must therefore hold them, not silently let them through.
+        return f"held: district validation could not complete ({type(e).__name__})"
 
 
 def power_cut_day_passed(row, nd=None):
@@ -449,7 +463,8 @@ def _skip_reason_base(row):
     if (nd and not manual and (datetime.now(IST).date() - nd).days > max_age      # owner: only today's (or yesterday's) news is posted
             and not freshness.power_cut_ahead(f"{row.get('headline_ta') or ''} {row.get('headline_en') or ''}", nd.isoformat())):      # owner 30 Oct: a power cut by its CUT day
         return f"stale: published {nd:%d %b}, " + ("not today" if max_age == 0 else "older than yesterday")      # (27 Oct: a 25 Oct story went out two days late)
-    why = freshness.power_cut_over(row.get("headline_ta") or "", row.get("headline_en") or "", row.get("published") or (nd.isoformat() if nd else ""))
+    why = freshness.power_cut_over(row.get("headline_ta") or "", row.get("headline_en") or "", row.get("published") or (nd.isoformat() if nd else ""),
+                                     extra=row.get("caption") or "")      # owner 14 Dec: the cut time is in the caption since the headline has none
     if why:
         return "stale: " + why
     if not is_ready_reel(row):      # owner 29 Oct (RN-189): never post a story that only says the article has no details
@@ -605,7 +620,7 @@ def expire_stuck(rows):
         if _EXPIRE_OFF:
             continue
         try:
-            bridge_post("expire", {"row": r["row"], "story_id": r.get("story_id")})
+            bridge_must("expire", {"row": r["row"], "story_id": r.get("story_id")})
             n += 1
         except Exception as e:
             log("Sheet status not set to Expired:", str(e)[:120])
@@ -614,8 +629,43 @@ def expire_stuck(rows):
     return n
 
 
+def expired_before(row):
+    """owner 14 Dec: a news marked expired before (poster/expired, saved by the check job) and filed more than 24 h ago is passed by
+    without a word - it was logged 'SKIP ... stale' every 5 minutes for weeks"""
+    try:
+        import expired
+        return age_hours(row) > 24 and (expired.DIR / f"instagram-{'+'.join(pages_of(row))}-{row.get('story_id')}.json").exists()
+    except Exception:
+        return False
+
+
+def expire_stale(row, why):
+    """owner 14 Dec (Trichy RN-45 / RN-109, Coimbatore RN-46 / RN-483 of 17 Nov - 7 Dec were logged 'SKIP ... stale' every 5 minutes):
+    a stale news filed more than 24 h ago is marked expired ONCE (the existing expiry marker) and the check job sets its Sheet row to
+    Expired, so the queue stops listing it. True when it is expired (now or before); False = a fresh news, judged as before."""
+    if age_hours(row) <= 24:
+        return False
+    try:
+        import expired
+        if not expired.mark("instagram", "+".join(pages_of(row)), row.get("story_id"), why[:200]):
+            return True
+    except Exception:
+        return False
+    log("EXPIRE", row.get("story_id"), why[:120], "- filed more than 24 h ago: marked expired, not checked again")
+    if sys.argv[1:2] == ["check"] and not DRY and not _EXPIRE_OFF and str(row.get("row") or "").strip():
+        try:
+            bridge_must("expire", {"row": row["row"], "story_id": row.get("story_id")})
+        except Exception as e:
+            log("Sheet status not set to Expired:", str(e)[:120])
+            if "unknown action" in str(e):
+                _EXPIRE_OFF.append(1)
+    return True
+
+
 def ready(row):
     if (row.get("review") or "").strip().lower() == "hold":
+        return False
+    if expired_before(row):      # owner 14 Dec: expired once = never checked (or logged) again
         return False
     if stale_24h(row):      # owner 5 Dec: old news is never posted (any page, Instagram or Facebook) - it is marked skipped
         if row.get("story_id") not in _SKIPPED:
@@ -627,7 +677,7 @@ def ready(row):
                 log("SKIP", row.get("story_id"), "filed more than 24 h ago - not posted to any page or platform")
                 if not _EXPIRE_OFF:
                     try:      # owner 5 Dec: the Sheet row shows 'Expired' (queue_ no longer lists it, so this is sent once per story)
-                        bridge_post("expire", {"row": row["row"], "story_id": row.get("story_id")})
+                        bridge_must("expire", {"row": row["row"], "story_id": row.get("story_id")})
                     except Exception as e:
                         log("Sheet status not set to Expired:", str(e)[:120])
                         if "unknown action" in str(e):
@@ -644,6 +694,8 @@ def ready(row):
     if why:
         if row.get("story_id") not in _SKIPPED:
             _SKIPPED.add(row.get("story_id"))
+            if why.startswith("stale") and expire_stale(row, why):      # owner 14 Dec: old stale news is expired once, then quiet
+                return False
             log("SKIP", row.get("story_id"), why)
             if why.startswith("held") and age_hours(row) <= 24:      # owner 2 Nov: a run that posts nothing must not look like a plain success
                 print(f"::warning title=Held from posting {row.get('story_id')}::{why[:300]}", flush=True)
@@ -655,7 +707,8 @@ def ready(row):
     if not is_ready_reel(row) and published_before_today(row):      # owner 22 Nov: news older than yesterday is never posted
         if row.get("story_id") not in _SKIPPED:
             _SKIPPED.add(row.get("story_id"))
-            log("SKIP", row.get("story_id"), "published before yesterday - only today's and yesterday's pending news is posted")
+            if not expire_stale(row, "stale: published before yesterday"):      # owner 14 Dec: expired once, then quiet
+                log("SKIP", row.get("story_id"), "published before yesterday - only today's and yesterday's pending news is posted")
         return False
     return True      # a story with its images is never dropped for age or time of day: it posts as soon as its set has started
 
@@ -902,14 +955,22 @@ def lowcar_left():
 
 
 def pick_all(rows):
-    """every ready story whose set has started (urgent ones always). owner 25 Nov order: power cut / shutdown news first, then
-    High news, then the topic this page's insights rank best (most views), then Medium before Low, then the oldest first.
+    """every ready story whose set has started (urgent ones always). Order: power cut / shutdown news first, then a MUST topic
+    (owner 13 Dec), then the oldest ready news first. owner 14 Dec (Coimbatore RN-1203 went out while the older RN-1201 / RN-1202
+    waited): the writer's 'High' label and the topic's insight weight no longer push a newer news in front of an older one
+    (was owner 25 Nov: High, then insight weight, then Medium before Low, then oldest).
     owner 10 Dec: low-interest news waiting for its carousel is left out (carousel_hold)"""
     c = [r for r in rows if ready(r) and (set_started(r) or is_urgent(r)) and not carousel_hold(r)]
     c.sort(key=lambda r: (0 if is_power_cut(r) else 1, 0 if is_must_topic(r) else 1,      # owner 13 Dec: MUST topics right after power cuts
-                          0 if (r.get("importance") or "").strip() == "High" else 1,
-                          -insight_weight(r), IMPORTANCE.get((r.get("importance") or "").strip(), 1), -age_hours(r)))
+                          -age_hours(r), str(r.get("story_id") or "")))      # owner 14 Dec: the oldest ready news first
     return c
+
+
+def gap_exempt(row):
+    """owner 14 Dec (Coimbatore RN-1203, an ordinary footpath news the writer marked High, posted 12 minutes after RN-1200 while two
+    older news waited for the 26-minute gap): only a power cut / shutdown, a topic this page's insights mark urgent (learned.json
+    urgent_topics) or a news started by hand skips the gap between two reels - the writer's 'High' label alone does not"""
+    return bool(is_priority_news(row) or is_manual(row))
 
 
 def pick(rows):
@@ -1501,6 +1562,8 @@ def split_sentences(txt):
 
 
 _REL_DAYS = (("நேற்று முன்தினம்", -2), ("நாளை மறுநாள்", 2), ("நேற்று", -1), ("இன்று", 0), ("நாளை", 1))
+_REL_K = dict(_REL_DAYS)
+_REL_RE = re.compile(r"(?<![\u0B80-\u0BFF])(?:" + "|".join(w.replace(" ", r"\s+") for w, _ in _REL_DAYS) + r")(?![\u0B80-\u0BFF])")      # longest first
 
 
 def fix_relative_days(text, written, today=None, cut=False):
@@ -1512,15 +1575,61 @@ def fix_relative_days(text, written, today=None, cut=False):
     today = today or datetime.now(IST).date()
     if not text or not written or today <= written:
         return text
-    for word, k in _REL_DAYS:
-        d = written + timedelta(days=k)
-        new = f"{TAMIL_MONTHS[d.month - 1]} {d.day}ஆம் தேதி"
+    kept = []
+    if cut:      # owner 14 Dec: the owner's power-cut headline / voice opening is rebuilt in its own form for the posting day
+        text = _CUT_OPENING.sub(lambda m: _cut_opening(m, written, today, kept), text)
+    def day_word(m):      # owner 14 Dec: ONE pass - a word just written (நாளை மறுநாள் -> நாளை) is never replaced a second time
+        d = written + timedelta(days=_REL_K[re.sub(r"\s+", " ", m.group(0))])
         if cut and d == today:
-            new = "இன்று"
-        elif cut and d == today + timedelta(days=1):
-            new = "நாளை"
-        text = re.sub(r"(?<![\u0B80-\u0BFF])" + word + r"(?![\u0B80-\u0BFF])", new, text)
+            return "இன்று"
+        if cut and d == today + timedelta(days=1):
+            return "நாளை"
+        return f"{TAMIL_MONTHS[d.month - 1]} {d.day}ஆம் தேதி"
+    text = _REL_RE.sub(day_word, text)
+    for i, phrase in enumerate(kept):
+        text = text.replace(f"\x00{i}\x00", phrase)
     return text
+
+
+_CUT_M = "|".join(TAMIL_MONTHS)
+# owner 14 Dec (power-cut format): "<district> மாவட்டத்தில் நாளை (டிசம்பர் 15) மின்தடை", "... (டிசம்பர் 16) நாளை மறுநாள் மின்தடை",
+# "... இன்று (டிசம்பர் 14) மின்தடை", "... டிசம்பர் 18 மின்தடை"; the voice opening "<district> மாவட்டத்தில் நாளை மின்தடை" has no date
+_CUT_OPENING = re.compile(r"மாவட்டத்தில்\s+(?:நாளை\s+\((?P<m1>" + _CUT_M + r")\s+(?P<d1>\d{1,2})\)"
+                          r"|\((?P<m2>" + _CUT_M + r")\s+(?P<d2>\d{1,2})\)\s+நாளை\s+மறுநாள்"
+                          r"|இன்று\s+\((?P<m3>" + _CUT_M + r")\s+(?P<d3>\d{1,2})\)"
+                          r"|(?P<w>நாளை\s+மறுநாள்|நாளை|இன்று))\s+மின்தடை")
+
+
+def cut_day_words(d, today, dated=True):
+    """owner 14 Dec: the words between 'மாவட்டத்தில்' and 'மின்தடை' for a cut on day d, seen on day today - with its date in brackets
+    (headline) or without it (the voice opening); a later day (or a day already over) is the plain date"""
+    date = f"{TAMIL_MONTHS[d.month - 1]} {d.day}"
+    gap = (d - today).days
+    if gap == 0:
+        return f"இன்று ({date})" if dated else "இன்று"
+    if gap == 1:
+        return f"நாளை ({date})" if dated else "நாளை"
+    if gap == 2:
+        return f"({date}) நாளை மறுநாள்" if dated else "நாளை மறுநாள்"
+    return date
+
+
+def _cut_opening(m, written, today, kept):
+    mon = m.group("m1") or m.group("m2") or m.group("m3")
+    if mon:
+        day = int(m.group("d1") or m.group("d2") or m.group("d3"))
+        year = written.year + (1 if TAMIL_MONTHS.index(mon) + 1 < written.month else 0)      # a January cut written in December
+        try:
+            d = datetime(year, TAMIL_MONTHS.index(mon) + 1, day).date()
+        except ValueError:
+            return m.group(0)
+        words = cut_day_words(d, today)
+    else:
+        w = re.sub(r"\s+", " ", m.group("w"))
+        d = written + timedelta(days={"இன்று": 0, "நாளை": 1, "நாளை மறுநாள்": 2}[w])
+        words = cut_day_words(d, today, dated=False)
+    kept.append(f"மாவட்டத்தில் {words} மின்தடை")
+    return f"\x00{len(kept) - 1}\x00"
 
 
 # 19 Nov: a sentence that only says the news caused a stir carries no fact - it is not read (the writer's rules already forbid it)
@@ -1622,6 +1731,7 @@ def reel_spec(row, spec, images):
     return {"v": 3, "story": row["story_id"], "date": spec["date"], "cat": (spec.get("cat") or "").strip(),
             "location": (spec.get("loc") or "திருச்சி")[:60], "voice": "male", "hook": hook,
             "mini": (row.get("headline_ta") or "").strip(), "source": source_credit(row)[0], "source_full": source_credit(row)[1],
+            "source_url": str(row.get("source") or "").strip(),      # owner 14 Dec: reel/source360.py names the paper of any source site
             "images": [str(p) for p in images], "sentences": sents, "outro": {"say": last},
             "scenes": [{"caption": x["caption"]} for x in sents] + [{"caption": last}]}
 
@@ -1671,12 +1781,20 @@ def upload(path, kind):
     publish_reel then sends the reel directly to Instagram, and the GitHub link is only the last resort"""
     if kind == "video":
         import r2host      # owner 25 Nov: Cloudflare R2 first; Cloudinary only when R2 is not set up or refuses
-        if r2host.enabled():
+        import githost
+        if r2host.enabled() and not r2host.full_today():      # owner 14 Dec: R2 full today - not listed again before every reel
             try:
                 return r2host.put_file(path, "video")
             except Exception as e:
                 log("Cloudflare R2 refused the reel - trying Cloudinary:", str(e)[:160])
-        return upload_cloudinary(path, kind)
+        why = githost.cloudinary_skip(log)      # owner 14 Dec: Cloudinary at 100 % of its credits is skipped (publish_reel goes on)
+        if why:
+            raise RuntimeError(f"Cloudinary skipped today: {why}")
+        try:
+            return upload_cloudinary(path, kind)
+        except Exception as e:
+            githost.cloudinary_refused(e)
+            raise
     import githost
     return githost.fallback(lambda: upload_cloudinary(path, kind), path, "image", log=log)
 
@@ -2014,12 +2132,19 @@ def publish_reel(token, video_url, caption, collab, cover_url=""):
             raise
         log("Cloudinary refused the reel - sending the file directly to Instagram (fresh check):", str(e)[:200])
         d = igdirect.ready(PAGE, uid, fresh=True)
-        if d:
-            cid, collab_ok, why = _ig_direct(d, dict(prm, thumb_offset=str(COVER_AT_MS)), path, collab)
-            mid, link = _publish_direct(d, cid)
-            log("reel sent as a file (direct upload, Cloudinary not needed)")
-            return mid, link, collab_ok, why
         import githost
+        if d:
+            cid = None
+            try:
+                cid, collab_ok, why = _ig_direct(d, dict(prm, thumb_offset=str(COVER_AT_MS)), path, collab)
+            except Exception as e2:      # owner 14 Dec: a second ProcessingFailedError used to end the reel here - the GitHub link was never tried
+                if ig_limit_kind(e2) or not githost.enabled():
+                    raise
+                log("direct upload refused again - the GitHub link is tried:", str(e2)[:160])
+            if cid:      # the file is on Instagram: publish it; from here on NO fallback (a reel is never posted twice)
+                mid, link = _publish_direct(d, cid)
+                log("reel sent as a file (direct upload, Cloudinary not needed)")
+                return mid, link, collab_ok, why
         if not githost.enabled():
             raise
         vurl = githost.host_file(path, "video")
@@ -2655,8 +2780,18 @@ def report_failure(row, kind, e):
     log(f"NOT POSTED {sid} {kind} after {n} tries - on Hold, the owner gets an e-mail:", str(e)[:200])
     import errnote
     errnote.note("Instagram", sid, f"on Hold after {n} tries: {e}", 0, PAGE)
-    for _ in range(3):
-        bridge_post("error", {"row": row["row"], "page": PAGE, "kind": kind, "error": str(e)[:900]})
+    sent, res = 0, {}
+    for _ in range(6):      # the sheet holds at its 3rd error report; owner 14 Dec: a report the bridge did not take is sent again
+        res = bridge_post("error", {"row": row["row"], "page": PAGE, "kind": kind, "error": str(e)[:900]})
+        if isinstance(res, dict) and res.get("ok") is False:
+            time.sleep(15)
+            continue
+        sent += 1
+        if sent >= 3:
+            break
+    if sent < 3:
+        alert("Hold not saved", f"{sid} {kind}: the Sheet took {sent} of the 3 error reports ({str(res.get('error'))[:200]}) - "
+              "the news is not on Hold and may be tried again")
 
 
 def fail(row, kind, msg):
@@ -2694,9 +2829,24 @@ def still_needed(sid, page, kind):
             if dup:
                 log(f"same news already on {LABEL[pg]} ({dup}) - not publishing", sid)
                 return False
-            if pg in IG_FEED_FAILED:
-                log(f"Instagram feed of {LABEL[pg]} not readable - reel held, not posted blind", sid)
-                return False
+            if pg in IG_FEED_FAILED:      # owner 14 Dec: only the target page's feed holds a reel, at most FEED_FAIL_HOLD_MIN, never a power cut
+                dup = local_duplicate(r, pg)
+                if dup:
+                    log(f"Instagram feed of {LABEL[pg]} not readable; the posted records have the same news ({dup}) - not publishing", sid)
+                    return False
+                if pg != page:
+                    log(f"Instagram feed of {LABEL[pg]} not readable - checked by the posted records only (the reel is for {LABEL.get(page, page)})", sid)
+                    continue
+                waited = feed_failed_minutes(pg)
+                if not is_power_cut(r) and waited < FEED_FAIL_HOLD_MIN:
+                    log(f"Instagram feed of {LABEL[pg]} not readable for {waited:.0f} min - reel held, not posted blind "
+                        f"(after {FEED_FAIL_HOLD_MIN} min it posts with the posted-records check)", sid)
+                    return False
+                if waited >= FEED_FAIL_HOLD_MIN:
+                    alert("Instagram feed not readable", f"{LABEL[pg]}: the Instagram feed could not be read for {waited:.0f} min - {sid} "
+                          "posted with the duplicate check from the posted records (poster/posted) only")
+                else:
+                    log(f"Instagram feed of {LABEL[pg]} not readable - power cut posted with the posted-records duplicate check", sid)
         why = skip_reason(r)
         if why.startswith("duplicate"):
             log(why, "- not publishing", sid)
@@ -2707,14 +2857,65 @@ def still_needed(sid, page, kind):
         return False
     if str(r.get("post_status") or "").strip().lower().startswith(("skipped", "expired")):
         return False
+    if gap_not_over(r, page, fresh=kind == "reel"):
+        return False
     if kind == "carousel":
         return not r.get(page + "_link")
     return LABEL[page] not in (r.get("reel_link") or "")
 
 
+def gap_not_over(row, page, fresh=False):
+    """owner 14 Dec (Coimbatore RN-1203 went out 12 minutes after RN-1200 with a 26-minute gap): the gap after the page's last post is
+    checked AGAIN right before publishing - the check job chose this news minutes earlier and a parallel run may have posted since.
+    Power cuts, urgent topics and news started by hand keep their bypass (gap_exempt). True = do not publish now (the next run posts it)."""
+    if DRY or MANUAL or gap_exempt(row):
+        return False
+    try:
+        spacing = pacing.gap(None, max(1, READY_N[0]), CONFIG)
+        if spacing <= 0:
+            return False
+        if not fresh:
+            IG_RECENT.pop(page, None)      # the page's feed is read fresh, not from the check made before the build
+        since = min(minutes_since_last_post(page), minutes_since_posted_record(page))
+    except Exception as e:
+        log("posting gap not checked again (posting goes on):", str(e)[:120])
+        return False
+    if since < spacing:
+        log(f"   {row.get('story_id')} gap not over right before publishing: last post on {page} {since:.0f} min ago, "
+            f"gap {spacing:.0f} min - not published now, the next run posts it")
+        return True
+    return False
+
+
+def minutes_since_posted_record(page):
+    """minutes since the newest poster/posted record of this page in this checkout (1e9 when none) - a second source beside the feed"""
+    try:
+        newest = max((f.name[:15] for f in POSTED_DIR.glob(f"*-{page}-*.json") if not re.search(r"rasipalan|gold|-CAR-", f.name, re.I)),
+                     default="")
+        if not newest:
+            return 1e9
+        t = datetime.strptime(newest, "%Y%m%d-%H%M%S").replace(tzinfo=timezone.utc)
+        return (datetime.now(timezone.utc) - t).total_seconds() / 60
+    except Exception:
+        return 1e9
+
+
+def alert(title, msg):
+    """owner 14 Dec: a reel published but not fully recorded, or an ERROR while posting, used to end in a green run. Shown as a red
+    annotation at once and kept in ALERT_FILE; the workflow fails the run only at the very end, after every record is saved.
+    Never raises."""
+    msg = re.sub(r"\s+", " ", str(msg))[:300]
+    print(f"::error title={title}::{msg}", flush=True)
+    try:
+        with open(ALERT_FILE, "a", encoding="utf-8") as f:
+            f.write(f"{title}: {msg}\n")
+    except Exception:
+        pass
+
+
 IG_LIMIT = int(os.environ.get("IG_DAILY_LIMIT", "50"))      # real Instagram limit per page per 24 h (feed posts AND stories count)
 TOTAL = {}
-SOFT_CAP = int(os.environ.get("DAILY_CAP", "25") or 25)     # Trichy 360 starts at 25 reels per 24 h (post.yml sets DAILY_CAP); above the cap only High / power-cut news goes out. Instagram's own limit is IG_LIMIT (50)
+SOFT_CAP = int(os.environ.get("DAILY_CAP", "20") or 20)      # owner 14 Dec: the same 20 normal news a day as post.yml (DAILY_CAP) also where no workflow sets it (lowcar.yml: the carousel takes news 21-25 that cap_wait keeps back; the old default 44/25 never reached it)
 USED = {}
 
 
@@ -2875,6 +3076,7 @@ def ig_recent(page):
             d = ig("GET", f"{uid}/media", token, fields="caption,timestamp", limit=50)
             IG_RECENT[page] = [(m.get("timestamp") or "", m.get("caption") or "") for m in d.get("data") or []]
             IG_FEED_FAILED.discard(page)
+            feed_fail_note(page, False)
             log(f"instagram duplicate check {page}: {len(IG_RECENT[page])} recent posts read")
             return IG_RECENT[page]
         except Exception as e:
@@ -2882,10 +3084,71 @@ def ig_recent(page):
             if attempt == 1:
                 time.sleep(20)
     IG_FEED_FAILED.add(page)      # the feed could not be read: a reel is held (not posted blind) - the next run checks again
+    feed_fail_note(page, True)
     return IG_RECENT[page]
 
 
 IG_FEED_FAILED = set()      # pages whose Instagram feed could not be read right before a publish
+FEED_FAIL_HOLD_MIN = 30      # owner 14 Dec: a page's unreadable feed holds its normal reels at most 30 min, then they post (posted-records check + alert)
+
+
+FEED_FAIL_DIR = CACHE      # in poster/prebuilt: committed by the posting job, read by the next runs
+
+
+def feed_fail_file(page):
+    return FEED_FAIL_DIR / f"_ig_feed_failed_{page}.json"
+
+
+def feed_fail_note(page, failed):
+    """owner 14 Dec: remember since when this page's Instagram feed cannot be read (a failure after an hour without one starts a new
+    count); a read that works clears it. Never raises."""
+    if os.environ.get("PYTEST_CURRENT_TEST") and FEED_FAIL_DIR == CACHE:
+        return      # a test never writes into the real poster/prebuilt
+    try:
+        f = feed_fail_file(page)
+        if not failed:
+            if f.exists():
+                f.unlink()
+            return
+        now = datetime.now(timezone.utc)
+        try:
+            st = json.loads(f.read_text(encoding="utf-8"))
+            if (now - datetime.fromisoformat(st["last"])).total_seconds() > 3600:
+                st = {"since": now.isoformat(timespec="seconds")}
+        except Exception:
+            st = {"since": now.isoformat(timespec="seconds")}
+        st["last"] = now.isoformat(timespec="seconds")
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(json.dumps(st), encoding="utf-8")
+    except Exception:
+        pass
+
+
+def feed_failed_minutes(page):
+    """minutes this page's Instagram feed has been unreadable without a break (0 when not known)"""
+    try:
+        st = json.loads(feed_fail_file(page).read_text(encoding="utf-8"))
+        return max(0.0, (datetime.now(timezone.utc) - datetime.fromisoformat(st["since"])).total_seconds() / 60)
+    except Exception:
+        return 0.0
+
+
+def local_duplicate(row, page):
+    """owner 14 Dec: the duplicate check from this checkout's own posted records (poster/posted, last 3 days) when the page's Instagram
+    feed cannot be read - the same rules as ig_duplicate. The story's own earlier record is not a duplicate."""
+    recent = []
+    try:
+        for f in sorted(POSTED_DIR.glob("*.json"), reverse=True)[:120]:
+            if re.search(r"rasipalan|gold|-CAR-", f.name, re.I):
+                continue
+            rec = json.loads(f.read_text(encoding="utf-8"))
+            if rec.get("story") and rec.get("story") == row.get("story_id"):
+                continue
+            head = str(rec.get("headline") or "").strip()
+            recent.append((rec.get("at") or "", (head + "\n" + str(rec.get("caption") or "")).strip()))
+    except Exception:
+        pass
+    return ig_duplicate(row, page, recent) if recent else ""
 
 
 def _ig_dup_for_check(row, page):
@@ -2910,13 +3173,14 @@ def minutes_since_last_post(page):
         return 1e9
 
 
-def ig_duplicate(row, page):
-    """the story id/time of a recent Instagram post of this page that is the same news, else ''"""
+def ig_duplicate(row, page, recent=None):
+    """the story id/time of a recent Instagram post of this page that is the same news, else '' (recent: [(time, caption)] instead of
+    the page's feed - local_duplicate)"""
     import freshness
     if freshness.owner_follow_up(row):      # owner 28 Nov: a follow-up the owner added in the backend
         return ""
     ta, en = (row.get("headline_ta") or "").strip(), (row.get("headline_en") or "").strip().lower()
-    for ts, cap in ig_recent(page):
+    for ts, cap in (ig_recent(page) if recent is None else recent):
         head = cap.strip().split("\n")[0]
         if hasattr(freshness, "cancel_differs") and freshness.cancel_differs(ta or row.get("caption") or "", head):
             continue      # owner 11 Nov: a power cut and its cancellation / change are different news
@@ -3134,8 +3398,13 @@ def run_ready_reel(row, page):
             log("LIMIT: Instagram post limit hit while posting ready reel", sid, "- waits, not a failure")
         else:
             log("ERROR ready reel", sid, e)
+            alert(f"ERROR ready reel {sid}", e)
             report_failure(row, "reel", e)
     return []
+
+
+class _NoVoiceLookup(Exception):
+    """owner 14 Dec: the v4 reel design always uses the voice model (no recorded voice is looked up)"""
 
 
 def run_story_page(row, page):
@@ -3308,12 +3577,14 @@ def run_story_page(row, page):
             if need_reel:
                 try:
                     if CONFIG.get("reel_design") == "v4":
-                        raise RuntimeError("the v4 reel design always uses the voice model")
+                        raise _NoVoiceLookup()
                     v = bridge_get("voice", story=sid)
                     if v.get("found"):
                         voice_file = work / f"voice{v.get('ext', '.m4a')}"
                         voice_file.write_bytes(base64.b64decode(v["data"]))
                         log("using recorded human voice", v.get("name"))
+                except _NoVoiceLookup:
+                    pass      # owner 14 Dec: the v4 design always uses the voice model - not a failure, no log line every reel
                 except Exception as e:
                     log("voice lookup failed, using the voice model:", e)
                 for shrink in range(4):      # owner 28 Oct: too long -> the script is shortened automatically, the story is never held for length
@@ -3368,7 +3639,13 @@ def run_story_page(row, page):
                     media["reel"] = localmedia.ref(mp4)
                     media["cover"] = localmedia.ref(reel_cover) if reel_cover else ""      # uploaded only if the file cannot go directly
                 else:
-                    media["reel"] = upload(mp4, "video")
+                    try:
+                        media["reel"] = upload(mp4, "video")
+                    except Exception as e:      # owner 14 Dec: R2 full + Cloudinary disabled - the reel is kept as this job's file and
+                        if DRY or not localmedia.enabled():      # publish_reel sends it directly, else by its GitHub link (never lost)
+                            raise
+                        log("no host took the reel now - kept as a file; publishing sends it directly or by its GitHub link:", str(e)[:160])
+                        media["reel"] = localmedia.ref(mp4)
                     try:
                         media["cover"] = upload(reel_cover, "image") if reel_cover else ""
                     except Exception as e:
@@ -3397,6 +3674,7 @@ def run_story_page(row, page):
     done = []
     voice = "recorded" if voice_file else "voice model"
     if need_carousel:
+        c_published = False
         try:
             urls = media["carousel"]
             if DRY:
@@ -3409,6 +3687,7 @@ def run_story_page(row, page):
             else:
                 token = bridge_get("token", page=PAGE)["token"]
                 mid, link, collab_ok, why = publish_carousel(token, urls, caption, collab, (row.get('headline_en') or '')[:200] + ' - ' + PAGE_EN + ' news')
+                c_published = True
                 log("carousel posted", sid, link)
                 USED[PAGE] = USED.get(PAGE, 0) + 1
                 bridge_post("posted", {"row": row["row"], "page": PAGE, "kind": "carousel", "permalink": link, "media_id": mid,
@@ -3427,7 +3706,10 @@ def run_story_page(row, page):
                 if fb:
                     done.append(("facebook", fb))
         except Exception as e:
-            if is_limit_error(e):
+            if c_published:      # owner 14 Dec: it IS on Instagram - never "tried again" (that would post it twice), only made visible
+                log("ERROR after the carousel was published (it is on Instagram, NOT posted again):", sid, str(e)[:200])
+                alert(f"Carousel {sid} published but not fully recorded", e)
+            elif is_limit_error(e):
                 LIMIT[PAGE] = True
                 log("LIMIT: Instagram post limit hit while posting carousel", sid, "- waits, not a failure")
             elif is_transient(e):
@@ -3435,6 +3717,7 @@ def run_story_page(row, page):
                 report_failure(row, "carousel", e)
             else:
                 log("ERROR carousel", sid, e)
+                alert(f"ERROR carousel {sid}", e)
                 report_failure(row, "carousel", e)
     if need_reel:
         published = False
@@ -3477,7 +3760,7 @@ def run_story_page(row, page):
         except Exception as e:
             if published:      # owner 2 Nov (review): it IS on Instagram - never "tried again in the next run"
                 log("ERROR after the reel was published (it is on Instagram, NOT posted again):", sid, str(e)[:200])
-                print(f"::error title=Reel {sid} published but not fully recorded::{str(e)[:200]}", flush=True)
+                alert(f"Reel {sid} published but not fully recorded", e)      # owner 14 Dec: the run turns red at its end
             elif is_limit_error(e):
                 LIMIT[PAGE] = True
                 log("LIMIT: Instagram post limit hit while posting reel", sid, "- waits, not a failure")
@@ -3486,6 +3769,7 @@ def run_story_page(row, page):
                 report_failure(row, "reel", e)      # owner 23 Nov: a temporary error waits 10 minutes, then the news posts
             else:
                 log("ERROR reel", sid, e)
+                alert(f"ERROR reel {sid}", e)
                 report_failure(row, "reel", e)
     return done
 
@@ -3678,6 +3962,9 @@ def facebook_share_email(now=None):
             log(f"Facebook share e-mail {pg} skipped:", str(e)[:200])
 
 
+VIEWS_TRIES = 3      # owner 14 Dec: Facebook views reads of one news before it is skipped
+
+
 def fb_judge_views(facebook, pg, d):
     """owner 12 Dec: 2 h after the Instagram post its views decide - only the page's top news go to Facebook. True = it may go on
     (judged and in the top share); False = not now (views not read: tried again in the next check) or skipped for good."""
@@ -3688,8 +3975,15 @@ def fb_judge_views(facebook, pg, d):
         if v is None and isinstance(data[0].get("total_value"), dict):
             v = data[0]["total_value"].get("value")
         views = int(v or 0)
-    except Exception as e:
-        log(f"Facebook views {pg}: {d.get('story')} views not read ({str(e)[:120]}) - tried again in the next check")
+    except Exception as e:      # owner 14 Dec: an unreadable views count is a try - after VIEWS_TRIES the news is skipped (it blocked the queue 24 h)
+        d["views_tries"] = int(d.get("views_tries", 0)) + 1
+        if d["views_tries"] >= VIEWS_TRIES:
+            d.update(status="skipped", why=f"Instagram views could not be read {VIEWS_TRIES} times ({str(e)[:120]})")
+            log(f"Facebook views {pg}: {d.get('story')} views not read {VIEWS_TRIES} times - not posted to Facebook (Instagram only)")
+        else:
+            log(f"Facebook views {pg}: {d.get('story')} views not read ({str(e)[:120]}) - try {d['views_tries']}/{VIEWS_TRIES}, "
+                "the next waiting news goes first")
+        facebook._save(pg, d["story"], d.get("kind", "reel"), d)
         return False
     ok, vwhy = facebook.judge_views(pg, d["story"], views)
     d["views_pending"] = False
@@ -3720,12 +4014,18 @@ def facebook_catchup():
         try:
             if not facebook.creds(pg):
                 continue
+            unread = set()      # owner 14 Dec: a news whose views could not be read now does not hold the next one back
             for v_ in (facebook.views_due(pg) if hasattr(facebook, "views_due") else []):      # owner 13 Dec: every due news judged now
-                fb_judge_views(facebook, pg, v_)
-            d = facebook.next_waiting(pg)
+                if not fb_judge_views(facebook, pg, v_) and v_.get("views_pending") and v_.get("status") == "waiting":
+                    unread.add(v_.get("story"))
+            d = None
+            for _ in range(4):
+                d = facebook.next_waiting(pg, exclude=unread)
+                if not d or not d.get("views_pending") or fb_judge_views(facebook, pg, d):
+                    break
+                unread.add(d.get("story"))
+                d = None
             if not d:
-                continue
-            if d.get("views_pending") and not fb_judge_views(facebook, pg, d):
                 continue
             why = facebook.gate(pg, d.get("rank"))      # owner 22 Nov: the waiting news' own priority (urgent may pass the gap)
             if why and not facebook.wait_reason(why):      # owner 12 Dec: refused for good (a limited page: not important) - not kept waiting
@@ -3807,7 +4107,10 @@ def owner_powercut_pictures(r):
         except Exception as e:      # owner 13 Dec (R2's daily limit): no upload -> the reel still takes the pictures from the repository
             log("owner's power-cut pictures not uploaded - the reel reads them from the repository:", str(e)[:120])
             urls = ["NOIMAGE"]
-        bridge_post("setImages", {"row": r["row"], "story_id": r["story_id"], "images": urls})
+        res = bridge_post("setImages", {"row": r["row"], "story_id": r["story_id"], "images": urls})
+        if isinstance(res, dict) and res.get("ok") is False:      # owner 14 Dec: not saved - the next run sets them again (no AI pictures)
+            log("power cut: owner's pictures not saved in the Sheet - set again in the next run:", r["story_id"])
+            return True
         log("power cut: owner's pictures queued:", r["story_id"], ", ".join(p.stem for p in pics))
         return True
     except Exception as e:
@@ -3815,10 +4118,71 @@ def owner_powercut_pictures(r):
         return False
 
 
+class _ImageCap(Exception):
+    """owner 14 Dec: the run's image credit cap is used up"""
+
+
+AUTOIMG_DIR = CACHE / "_autoimg"      # owner 14 Dec: <story>.json (links / files made in an earlier run) + a picture no host took (never made twice)
+
+
+def autoimg_state(sid):
+    """owner 14 Dec: pictures of this story made / uploaded in an earlier run whose upload or setImages failed - {"urls": {k: link},
+    "files": {k: path}}. Older than 1 day: forgotten."""
+    try:
+        d = json.loads((AUTOIMG_DIR / f"{sid}.json").read_text(encoding="utf-8"))
+        if datetime.fromisoformat(d.get("at")) > datetime.now(timezone.utc) - timedelta(days=1):
+            return {"urls": dict(d.get("urls") or {}), "files": dict(d.get("files") or {})}
+    except Exception:
+        pass
+    return {"urls": {}, "files": {}}
+
+
+def autoimg_save(sid, st):
+    try:
+        if st.get("urls") or st.get("files"):
+            AUTOIMG_DIR.mkdir(parents=True, exist_ok=True)
+            (AUTOIMG_DIR / f"{sid}.json").write_text(json.dumps(dict(st, at=datetime.now(timezone.utc).isoformat(timespec="seconds")),
+                                                                 ensure_ascii=False), encoding="utf-8")
+    except Exception as e:
+        log("made pictures not kept for the next run:", str(e)[:120])
+
+
+def autoimg_keep_file(sid, k, f, st):
+    """the picture is made but no host took it: the file is kept (poster/prebuilt/_autoimg) so the next run uploads it, never makes it again"""
+    try:
+        AUTOIMG_DIR.mkdir(parents=True, exist_ok=True)
+        keep = AUTOIMG_DIR / f"{sid}_{k}.jpg"
+        keep.write_bytes(Path(f).read_bytes())
+        st["files"][str(k)] = str(keep.relative_to(ROOT)) if keep.is_relative_to(ROOT) else str(keep)
+    except Exception as e:
+        log("made picture not kept:", str(e)[:120])
+
+
+def autoimg_drop(sid):
+    for f in [AUTOIMG_DIR / f"{sid}.json"] + (list(AUTOIMG_DIR.glob(f"{sid}_*.jpg")) if AUTOIMG_DIR.exists() else []):
+        try:
+            f.unlink()
+        except Exception:
+            pass
+
+
+def autoimg_sweep():
+    """owner 14 Dec: kept pictures of a story whose state is gone or older than 1 day are removed (the folder never grows)"""
+    try:
+        for f in AUTOIMG_DIR.glob("*") if AUTOIMG_DIR.exists() else []:
+            sid = f.stem if f.suffix == ".json" else f.stem.rsplit("_", 1)[0]
+            st = autoimg_state(sid)
+            if not (st["urls"] or st["files"]):
+                f.unlink()
+    except Exception:
+        pass
+
+
 def auto_images():
     """stories without a picture: exactly ONE new AI picture per story (free first - Cloudflare, NVIDIA - then FAL, inside
     imagegen.generate; earlier pictures are never reused); if no model works, the reel is made without pictures (setImages with NOIMAGE).
-    Credit guard: at most 40 images per run."""
+    Credit guard: at most IMG_MAX_PER_RUN (40) image-model calls per run - owner 14 Dec: every generate() call counts (up to 3 per
+    picture), not the number of pictures, and a picture made in an earlier run whose upload / setImages failed is used again."""
     pend = bridge_get("autoPending").get("rows", [])
     if pend and not all(r.get("source") for r in pend):      # owner 2 Nov (review): the Apps Script list has no article link -
         try:                                                  # without it the real photo step never ran (AI pictures every time)
@@ -3827,6 +4191,7 @@ def auto_images():
                 r["source"] = r.get("source") or srcs.get(r.get("story_id")) or ""
         except Exception as e:
             log("article links for the real photos not read:", str(e)[:120])
+    autoimg_sweep()
     if not pend:
         return
     budget = time.time() + int(os.environ.get("AUTO_IMG_SECONDS", "420"))      # the check job must finish; the rest waits for the next run
@@ -3864,7 +4229,10 @@ def auto_images():
                     f = work / f"real_{k}.jpg"
                     f.write_bytes(b)
                     urls.append(upload(f, "image"))
-                bridge_post("setImages", {"row": r["row"], "story_id": r["story_id"], "images": urls})
+                res = bridge_post("setImages", {"row": r["row"], "story_id": r["story_id"], "images": urls})
+                if isinstance(res, dict) and res.get("ok") is False:      # owner 14 Dec: the next run tries the real photos again
+                    log("real photos not saved in the Sheet - tried again in the next run:", r["story_id"])
+                    continue
                 log("real photos queued:", r["story_id"], len(urls), credit)
                 continue
             if getattr(realphoto, "NEEDS_RETRY", [False])[0] and age_hours(r) < float(CONFIG.get("real_photo_wait_hours", 2)):
@@ -3872,53 +4240,99 @@ def auto_images():
                 continue      # owner 2 Nov (review): one Gemini 429 used to replace the real photo with AI art for good
         except Exception as e:
             log("real photo step skipped:", r.get("story_id"), str(e)[:120])
-        if wide_news(r, full):      # owner 10 Dec: a carousel news gets ONE wide carousel picture, not the reel's tall picture
+        kept = autoimg_state(r["story_id"])      # owner 14 Dec: made / uploaded in an earlier run - used again, never made twice
+        if wide_news(r, full) and not (kept["urls"] or kept["files"]):      # owner 10 Dec: a carousel news gets ONE wide carousel picture, not the reel's tall picture
             try:
                 pr = imagegen.wide_prompt(prompts[0])
+                made_total += 1      # owner 14 Dec: every model call counts against the cap
                 data = imagegen.generate_wide(pr, seed=11)
-                if not imagegen.matches(data, r.get("headline_en") or ""):
+                if not imagegen.matches(data, r.get("headline_en") or "") and made_total < cap:
                     try:
+                        made_total += 1
                         again = imagegen.generate_wide(pr, seed=29, free_only=True)
                         data = again if imagegen.matches(again, r.get("headline_en") or "") else data
                     except Exception as e:
                         log("second wide try not made:", str(e)[:120])
                 f = work / "wide_1.jpg"
                 f.write_bytes(data)
-                made_total += 1
-                bridge_post("setImages", {"row": r["row"], "story_id": r["story_id"], "images": [ai_link(upload(f, "image"))]})
+                try:
+                    u = ai_link(upload(f, "image"))
+                except Exception:
+                    autoimg_keep_file(r["story_id"], 1, f, kept)
+                    autoimg_save(r["story_id"], kept)
+                    raise
+                try:
+                    bridge_must("setImages", {"row": r["row"], "story_id": r["story_id"], "images": [u]})      # owner 14 Dec: a failure keeps u
+                except Exception:
+                    kept["urls"]["1"] = u
+                    autoimg_save(r["story_id"], kept)
+                    raise
+                autoimg_drop(r["story_id"])
                 log("carousel news: wide picture queued:", r["story_id"])
                 continue
             except Exception as e:
+                if kept["urls"] or kept["files"]:      # the wide picture is made: the next run sends it again (no new picture)
+                    log("wide picture made but not saved for", r["story_id"], str(e)[:160], "- sent again in the next run")
+                    continue
                 log("wide picture not made for", r["story_id"], str(e)[:160], "- the normal picture is tried")
+        sid = r["story_id"]
         try:
             urls = []
             for k, pr in enumerate(prompts, 1):
-                data = None
-                last_err = None
-                for attempt in range(3):      # owner 25 Oct: a picture that does not show the news is generated again (up to 3 times)
-                    try:
-                        cand = imagegen.generate(pr[:1800], seed=k + 7 + attempt * 13)      # free models first (order inside imagegen)
-                    except Exception as e:
-                        last_err = e
-                        log("image attempt", attempt + 1, "failed:", str(e)[:140])
-                        time.sleep(20 * (attempt + 1))
-                        continue
-                    data = cand
-                    if imagegen.matches(cand, r.get("headline_en") or ""):
-                        break
-                    log("picture does not match the news, generating again:", r.get("story_id"), k)
-                if data is None:
-                    if urls:      # owner 30 Oct: the cover (and any picture already made) is kept - only the extra picture is missing
-                        log("picture", k, "not made for", r.get("story_id"), "- the reel uses the", len(urls), "made:", str(last_err)[:120])
-                        break
-                    raise RuntimeError(str(last_err))
+                if kept["urls"].get(str(k)):      # owner 14 Dec: uploaded in an earlier run (its setImages failed) - the same link again
+                    urls.append(kept["urls"][str(k)])
+                    continue
                 f = work / f"auto_{k}.jpg"
-                f.write_bytes(data)
-                urls.append(ai_link(upload(f, "image")))
-            made_total += len(prompts)
-            bridge_post("setImages", {"row": r["row"], "story_id": r["story_id"], "images": urls})
-            log("automatic images queued:", r["story_id"], len(urls))
+                old = ROOT / kept["files"][str(k)] if kept["files"].get(str(k)) else None
+                if old and old.is_file():      # owner 14 Dec: made in an earlier run, no host took it then - uploaded now, not made again
+                    f.write_bytes(old.read_bytes())
+                    log("picture", k, "of", sid, "made in an earlier run - uploaded again, not made again")
+                else:
+                    data = None
+                    last_err = None
+                    for attempt in range(3):      # owner 25 Oct: a picture that does not show the news is generated again (up to 3 times)
+                        if made_total >= cap:
+                            if data is not None:
+                                break      # the cap stops the re-tries; the picture already made is used
+                            raise _ImageCap()
+                        made_total += 1      # owner 14 Dec: every generate() call counts against the cap (was: pictures, up to 3 calls each)
+                        try:
+                            cand = imagegen.generate(pr[:1800], seed=k + 7 + attempt * 13)      # free models first (order inside imagegen)
+                        except Exception as e:
+                            last_err = e
+                            log("image attempt", attempt + 1, "failed:", str(e)[:140])
+                            time.sleep(20 * (attempt + 1))
+                            continue
+                        data = cand
+                        if imagegen.matches(cand, r.get("headline_en") or ""):
+                            break
+                        log("picture does not match the news, generating again:", sid, k)
+                    if data is None:
+                        if urls:      # owner 30 Oct: the cover (and any picture already made) is kept - only the extra picture is missing
+                            log("picture", k, "not made for", sid, "- the reel uses the", len(urls), "made:", str(last_err)[:120])
+                            break
+                        raise RuntimeError(str(last_err))
+                    f.write_bytes(data)
+                try:
+                    u = ai_link(upload(f, "image"))
+                except Exception:
+                    autoimg_keep_file(sid, k, f, kept)      # owner 14 Dec: no host took it - kept, the next run uploads it
+                    raise
+                kept["urls"][str(k)] = u
+                kept["files"].pop(str(k), None)
+                urls.append(u)
+            bridge_must("setImages", {"row": r["row"], "story_id": sid, "images": urls})      # owner 14 Dec: not saved -> kept for the next run, never dropped
+            autoimg_drop(sid)
+            log("automatic images queued:", sid, len(urls))
+        except _ImageCap:
+            autoimg_save(sid, kept)      # the pictures already made / uploaded for this story are used in the next run
+            log("auto images: credit cap reached for this run, the rest waits for the next run")
+            break
         except Exception as e:
+            autoimg_save(sid, kept)      # owner 14 Dec: made / uploaded pictures are used again in the next run (never made twice)
+            if kept["urls"] or kept["files"]:
+                log("pictures made for", sid, "but not saved:", str(e)[:160], "- sent again in the next run (not made again)")
+                continue
             if age_hours(r) < giveup_h:      # image models down for a while (credits / rate limit): tried again in the next run
                 log("image models failed for", r["story_id"], str(e)[:160], f"- tried again in the next run (gives up after {giveup_h:g} h)")
                 continue
@@ -4012,6 +4426,11 @@ def powercut_alert(rows, now=None):
 
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "run"
+    if mode == "run":
+        try:
+            ALERT_FILE.unlink()      # owner 14 Dec: only this job's own alerts turn its run red
+        except Exception:
+            pass
     if missing_setup() or not live_allowed():
         n = 0
         rows = []
@@ -4038,6 +4457,7 @@ def main():
             except Exception as e:
                 log("stuck news not expired:", str(e)[:120])
         n = len(pick_all(rows))
+    READY_N[0] = n      # owner 14 Dec: the gap is checked again right before publishing (still_needed)
     if mode == "check":
         story_catchup()      # owner 1 Nov: no post without its story
         facebook_catchup()      # owner 21 Nov: every news that is on Instagram also goes to Facebook
@@ -4086,7 +4506,7 @@ def main():
                     ids, waiting, slots = [], [], {}
                     chosen = []      # owner 11 Dec: the news this run posts (parallel jobs) - one source link + one event goes out once
                     # owner 28 Nov: before a best block the weaker news goes first, so the best news is there when the block opens
-                    for r in (pacing.order(pick_all(rows), None, CONFIG, lambda x: is_urgent(x) or is_priority_news(x) or is_manual(x), age_hours) if n else []):
+                    for r in (pacing.order(pick_all(rows), None, CONFIG, gap_exempt, age_hours) if n else []):      # owner 14 Dec: gap_exempt (was is_urgent too)
                         twin = next((c for c in chosen if same_news_this_run(c, r)), None)
                         if twin:
                             log("  ", r["story_id"], "skipped: the same news goes out in this run as", twin.get("story_id"))
@@ -4113,7 +4533,7 @@ def main():
                             continue
                         # owner 19 Nov: spacing_min 0 = no gap - every ready news of the window posts at once
                         busy = [] if spacing <= 0 else [p for p in pg if p in slots or minutes_since_last_post(p) < spacing]
-                        if busy and not (is_urgent(r) or is_manual(r)):      # owner 28 Nov: a news started by hand posts at once
+                        if busy and not gap_exempt(r):      # owner 28 Nov: a news started by hand posts at once; owner 14 Dec: 'High' alone waits
                             waiting.append(r["story_id"])
                             log("  ", r["story_id"], f"waits for the {spacing:.0f}-minute gap after the last post on {busy}")
                             continue
@@ -4239,6 +4659,43 @@ def _numbers_still_missing(row, problem):
     return m.group(1) + ", ".join(left) if left else ""
 
 
+_WEEKDAY_TA = (("திங்க", "monday"), ("செவ்வாய்", "tuesday"), ("புதன்", "wednesday"), ("வியாழ", "thursday"), ("வெள்ளி", "friday"),
+               ("சனி", "saturday"), ("ஞாயிற", "sunday"))
+_EN_MONTHS = ("january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december")
+
+
+def _relative_date_ok(row, problem):
+    """owner 14 Dec (Coimbatore RN-1204 held 25 min: 'The article does not give the date டிசம்பர் 15 or the weekday செவ்வாய்க்கிழமை' -
+    the article said நாளை): True when a fact-check note only says the article lacks a date / weekday that the article's own இன்று /
+    நாளை / நாளை மறுநாள் gives, counted from its publish date"""
+    p = str(problem or "")
+    if not re.search(r"not (?:give|mention|state|specify|say|contain|found|in the article)|doesn't|does not|no (?:date|weekday|day)|absent|unsupported|not grounded", p, re.I):
+        return False
+    t = p.lower()
+    dates = [(TAMIL_MONTHS.index(m.group(1)) + 1, int(m.group(2))) for m in re.finditer(r"(" + "|".join(TAMIL_MONTHS) + r")\s*(\d{1,2})", p)]
+    dates += [(_EN_MONTHS.index(m.group(1)) + 1, int(m.group(2))) for m in re.finditer(r"(" + "|".join(_EN_MONTHS) + r")\s+(\d{1,2})(?!\d)", t)]
+    days = [i for i, (ta, en) in enumerate(_WEEKDAY_TA) if re.search(ta + r"[\u0B80-\u0BFF]*கிழமை", p) or en in t]
+    if not dates and not days:
+        return False
+    art = _article_text(row)
+    try:
+        import freshness
+        pub = freshness.pub_date(row.get("published") or row.get("researched"))
+    except Exception:
+        pub = None
+    if not art or pub is None:
+        return False
+    offs = set()
+    if re.search(r"நாளை\s*மறுநாள்", art):
+        offs.add(2)
+    if re.search(r"(?<![\u0B80-\u0BFF])நாளை(?![\u0B80-\u0BFF])(?!\s*மறுநாள்)", art):
+        offs.add(1)
+    if re.search(r"(?<![\u0B80-\u0BFF])இன்று(?![\u0B80-\u0BFF])", art):
+        offs.add(0)
+    near = [pub + timedelta(days=k) for k in offs]
+    return bool(near) and all(any((d.month, d.day) == md for d in near) for md in dates) and all(any(d.weekday() == w for d in near) for w in days)
+
+
 def _article_text(row):
     src = str(row.get("source") or "").strip()
     if not src.startswith("http"):
@@ -4273,7 +4730,7 @@ def news_hold(row):
         # owner 13 Dec: a voice script still SHORT of the 40-60 s rule (the validator asks for it only when the article has the material)
         # is held - autofix rewrites it with every key fact; older drafts (35-45 s wording) are left as they were
         short_ = re.search(r"reel_script has (\d+) words; need (\d+)-\d+ \(the key facts once each, in about 40-", probs_)
-        if short_ and int(short_.group(1)) < int(short_.group(2)):
+        if short_ and int(short_.group(1)) < int(short_.group(2)) and not is_power_cut(row):      # owner 14 Dec: a small power cut's voice is short by design
             return f"held: voice script too short ({short_.group(1)} words, needs {short_.group(2)}+ for 40-60 s) - rewritten with every key fact"
         facts_ = [p.strip() for p in probs_.split("; ") if re.search(r"fact-check|numbers not found|not grounded|invented|made up|wrong|contradict", p, re.I)]      # owner 2 Nov: "caption misses facts" is a missing detail, not a wrong fact - it posts
         # owner 3 Nov: a "fact-check:" flag about cut-off text, line length or word count is formatting, not a wrong fact - it posts
@@ -4285,6 +4742,7 @@ def news_hold(row):
         # owner 3 Nov (RN-151): the district / city name itself (திருச்சிராப்பள்ளி vs the article's திருச்சி) is not an invented place
         facts_ = [p for p in facts_ if not re.match(r"not grounded: place word '(திருச்சிராப்பள்ளி|திருச்சி|நாமக்கல்|ராசிபுரம்)[^']*'", p)]
         facts_ = [f for f in facts_ if _location_still_wrong(row, f)]
+        facts_ = [f for f in facts_ if not _relative_date_ok(row, f)]      # owner 14 Dec (Coimbatore RN-1204): நாளை -> its date / weekday
         if facts_:
             return "held: fact-check problems - " + "; ".join(facts_)[:200]
     loc_ = str(row.get("location") or "").strip()

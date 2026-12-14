@@ -1,5 +1,5 @@
 """19 Nov: insights read every post of the last 8 days (was the latest 50 = about 2 days, so almost no reel got final numbers), keep
-carousels apart from learned.json, keep same-age numbers (about 24 h / 48 h) and once a day the follower / non-follower reach."""
+carousels apart from learned.json, keep same-age numbers (about 24 h / 48 h) and once a day the follower / non-follower reach plus account-level conversion signals."""
 import datetime
 import importlib.util
 import json
@@ -120,6 +120,12 @@ class AccountInsights(unittest.TestCase):
         self.ins = load()
         self.tmp = tempfile.TemporaryDirectory()
         self.ins.ACCOUNT = str(Path(self.tmp.name) / "account.json")
+        self.ins.HERE = str(Path(self.tmp.name) / "poster")
+        (Path(self.ins.HERE) / "insights").mkdir(parents=True)
+        day = NOW.date().isoformat()
+        previous = (NOW.date() - datetime.timedelta(days=1)).isoformat()
+        json.dump({previous: {"salem": {"followers": 100}}, day: {"salem": {"followers": 110}}},
+                  open(Path(self.ins.HERE) / "insights" / "followers.json", "w", encoding="utf-8"))
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -132,14 +138,41 @@ class AccountInsights(unittest.TestCase):
             if p["metric"] == "reach":
                 return {"data": [{"total_value": {"value": 900, "breakdowns": [{"results": [
                     {"dimension_values": ["FOLLOWER"], "value": 200}, {"dimension_values": ["NON_FOLLOWER"], "value": 700}]}]}}]}
+            if p["metric"] == "follows_and_unfollows":
+                return {"data": [{"total_value": {"value": 12}}]}
+            if p["metric"] == "profile_views":
+                return {"data": [{"total_value": {"value": 75}}]}
             return {"data": [{"total_value": {"breakdowns": [{"results": [
                 {"dimension_values": ["Salem, Tamil Nadu"], "value": 800}, {"dimension_values": ["Chennai, Tamil Nadu"], "value": 90}]}]}}]}
         self.ins.post.ig = ig
         out = self.ins.account_insights("U", "t", "salem", now=NOW)
         self.assertEqual(out["reach_by_follow_type"], {"FOLLOWER": 200, "NON_FOLLOWER": 700})
         self.assertEqual(list(out["follower_cities"])[0], "Salem, Tamil Nadu")
+        self.assertEqual(out["follows_and_unfollows"], 12)
+        self.assertEqual(out["profile_views"], 75)
+        self.assertEqual(out["follower_net_change_since_previous_snapshot"], 10)
+        self.assertIn("not per-Reel attribution", out["reel_attribution_note"])
         self.ins.account_insights("U", "t", "salem", now=NOW)
-        self.assertEqual(len(n), 2)      # the second run of the day asks nothing
+        self.assertEqual(len(n), 4)      # daily metrics + cities; second run asks nothing
+
+    def test_existing_daily_record_is_backfilled_with_conversion_metrics(self):
+        day = NOW.date().isoformat()
+        json.dump({day: {"salem": {"reach": 900}}}, open(self.ins.ACCOUNT, "w", encoding="utf-8"))
+
+        def ig(method, path, tok, **p):
+            if p["metric"] == "reach":
+                return {"data": [{"total_value": {"value": 900, "breakdowns": [{"results": []}]}}]}
+            if p["metric"] == "follows_and_unfollows":
+                return {"data": [{"total_value": {"value": 8}}]}
+            if p["metric"] == "profile_views":
+                return {"data": [{"total_value": {"value": 40}}]}
+            return {"data": [{"total_value": {"breakdowns": [{"results": []}]}}]}
+
+        self.ins.post.ig = ig
+        out = self.ins.account_insights("U", "t", "salem", now=NOW)
+        self.assertEqual(out["follows_and_unfollows"], 8)
+        self.assertEqual(out["profile_views"], 40)
+        self.assertEqual(out["follower_net_change_since_previous_snapshot"], 10)
 
     def test_a_refused_metric_never_stops_the_run(self):
         def ig(method, path, tok, **p):

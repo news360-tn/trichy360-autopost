@@ -200,11 +200,20 @@ def levels_db(path, hop=0.01):
     return out
 
 
+def loudnorm_figures(log):
+    """owner 14 Dec: the loudnorm {...} block out of ffmpeg's log. The GitHub runner's ffmpeg (9.x) prints its "[out#0/null ...]" line
+    AFTER the closing }, so reading from the last { to the end failed every reel ("music skipped: Extra data: line 13 column 1")"""
+    blocks = re.findall(r'\{[^{}]*"input_i"[^{}]*\}', log or "")
+    if not blocks:
+        raise ValueError("no loudnorm figures in the ffmpeg log: " + (log or "")[-160:].replace("\n", " "))
+    return json.loads(blocks[-1])
+
+
 def loudness(path):
     """(integrated LUFS, true peak dBTP) of a file (ffmpeg loudnorm analysis)"""
     e = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-af", "loudnorm=print_format=json", "-f", "null", "-"],
                        capture_output=True, text=True).stderr
-    d = json.loads(e[e.rindex("{"):])
+    d = loudnorm_figures(e)
     return float(d["input_i"]), float(d["input_tp"])
 
 
@@ -283,7 +292,7 @@ def normalise(src, dst, lufs=-14.0, tp=-1.5):
     """two-pass loudness normalisation to `lufs` with a true-peak ceiling `tp` (linear gain when possible - the mix is not squashed)"""
     e = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(src), "-af", f"loudnorm=I={lufs}:TP={tp}:LRA=11:print_format=json",
                         "-f", "null", "-"], capture_output=True, text=True).stderr
-    m = json.loads(e[e.rindex("{"):])
+    m = loudnorm_figures(e)
     af = (f"loudnorm=I={lufs}:TP={tp}:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:"
           f"measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
     tmp = Path(str(dst) + ".norm.wav")

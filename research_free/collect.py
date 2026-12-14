@@ -417,6 +417,19 @@ def _split_forced(art):
         return False
 
 
+def src_key(u):
+    """owner 14 Dec (Coimbatore RN-1101 / RN-1103, 11 Dec 00:41 / 00:42: one ABP article filed twice, once plain, once with
+    '#district-section'): one key per article - no '#...', no utm_* / tracking query parameters, no trailing '/'"""
+    u = str(u or "").strip().split("#")[0]
+    base, _, q = u.partition("?")
+    keep = [x for x in q.split("&") if x and not re.match(r"(?:utm_[a-z_]*|fbclid|gclid|igshid|ref|ref_src|ocid|cmpid|mc_[a-z]+|amp)(?:=|$)", x, re.I)]
+    return base.rstrip("/") + ("?" + "&".join(keep) if keep else "")
+
+
+def _same_src(a, b):
+    return bool(a and b and src_key(a) == src_key(b))
+
+
 def is_dup(art, d, recent):
     if (d or {}).get("_from_notice") and (d or {}).get("_cut_subs"):
         # owner 13 Dec 22:32: a story built from a notice is a duplicate ONLY when every substation of its day is already filed (same
@@ -426,7 +439,7 @@ def is_dup(art, d, recent):
             print(f"power cut notice story: every substation of {d.get('_cut_day')} is already filed", flush=True)
         return done
     if _fr().toll_update({"headline_ta": (d or {}).get("tamil_headline", ""), "title": art.get("title") or ""}) and \
-            not any(r.get("source") and r["source"] == art["url"] for r in recent):
+            not any(_same_src(r.get("source"), art["url"]) for r in recent):
         return False      # owner 24 Nov: a death-toll update is new news (never the same article twice)
     fr_ = _fr()
     head0, s0 = (d or {}).get("tamil_headline", art["title"]), (d or {}).get("reel_script") or ""
@@ -440,7 +453,7 @@ def is_dup(art, d, recent):
             rh = r.get("headline_ta") or ""
             if not fr_._cutdate().is_cut(rh):
                 continue
-            same_src = bool(r.get("source") and r["source"] == art["url"])
+            same_src = _same_src(r.get("source"), art["url"])      # owner 14 Dec: '#district-section' / utm_* = the same article
             if same_src and art.get("cut_day") and not _cutsplit().same_day_story(r, art, fr_):
                 continue      # owner 13 Dec: another cut DAY of the same notice is its own story, never a duplicate
             hit = same_src or (hasattr(fr_, "same_power_cut") and fr_.same_power_cut(rh, r.get("researched"), head0, art.get("published")))
@@ -451,9 +464,17 @@ def is_dup(art, d, recent):
             if hit:
                 print(f"power cut is a duplicate of {r.get('story_id') or 'a filed cut'}: {rh[:70]}", flush=True)
                 return True
+        if s0 and hasattr(fr_, "cut_areas_covered"):      # owner 14 Dec: against the UNION of the areas of every filed cut of that day
+            filed = [(r.get("story_id"), r.get("headline_ta") or "", _filed_script(r), r.get("researched")) for r in recent
+                     if fr_._cutdate().is_cut(r.get("headline_ta") or "")
+                     and (lambda od: od is None or abs((today - od).days) <= 2)(fr_.pub_date(r.get("researched")))]
+            ids = fr_.cut_areas_covered(filed, head0, s0, art.get("published"))
+            if ids:
+                print(f"power cut is a duplicate: every area is in the filed cuts of that day ({ids})", flush=True)
+                return True
         return False
     for r in recent:
-        if r.get("source") and r["source"] == art["url"]:
+        if _same_src(r.get("source"), art["url"]):
             return True
         if _fr().similar(r.get("headline_ta", ""), (d or {}).get("tamil_headline", art["title"]), 0.72, r.get("researched")):
             return True
@@ -1364,7 +1385,7 @@ def main():
         n["story"] = ""
     for r in recent:   # already posted/filed earlier: never write them twice
         for n in news:
-            if r.get("source") and (r["source"] == n["url"] or r["source"] in n["alts"]):
+            if r.get("source") and (_same_src(r["source"], n["url"]) or r["source"] in n["alts"]):
                 n["status"] = "already filed"
             elif n["title"] and _fr().similar(r.get("headline_ta", ""), n["title"], 0.6, r.get("researched")):
                 n["status"] = "already filed"
@@ -1487,7 +1508,7 @@ def main():
         lay = _cut_drafts(art, recent)      # owner 13 Dec 22:32: a notice laid out by day / substation / district is judged per AREA + DAY only
         if lay == [] and _cutsplit().LAST["why"] == "already filed":
             return {"skip": "already filed", "s": "dup", "log": f"skip ({area}) every substation of this notice is already filed (same areas, same day): {art['title'][:50]}"}
-        if (url in seen_src or any(r.get("source") == url for r in recent)) and not _split_forced(art) and not lay:
+        if (url in seen_src or any(_same_src(r.get("source"), url) for r in recent)) and not _split_forced(art) and not lay:
             return {"skip": "already filed", "s": "dup", "log": f"skip ({area}) already filed: {art['title'][:50]}"}
         bw = len(body_words(art))
         if len(art["text"]) < 20 or bw < HEADLINE_ONLY_MIN:      # owner 25 Oct: never skipped for length - but a page with only a headline has no facts (RN-12)

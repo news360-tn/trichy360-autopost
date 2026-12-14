@@ -526,10 +526,18 @@ class PrimeTime(unittest.TestCase):
 class ReelOpening(unittest.TestCase):
     """owner 27 Oct (change 1): the most striking fact is spoken first"""
     def test_punch_line(self):
-        ns = from_file(ROOT / "reel" / "reel4.py", {"punch_line", "punch_on"})
+        ns = from_file(ROOT / "reel" / "reel4.py", {"punch_line", "punch_on", "end_mark", "QUESTION_END"})
         self.assertEqual("90,703 குழந்தைகளுக்கு வைட்டமின் ஏ முகாம்!", ns["punch_line"]({"hook": ["குழந்தைகளுக்கு வைட்டமின் ஏ முகாம்", "<b>90,703</b>"]}))
         self.assertEqual("நாளை மின் தடை!", ns["punch_line"]({"hook": ["நாளை மின் தடை", "9 பகுதிகளில் மின் தடை - முழுப் பட்டியல் கீழே பாருங்கள்"]}))
         self.assertEqual("எழுத்தாளர் வரி", ns["punch_line"]({"punch": "<b>எழுத்தாளர்</b> வரி", "hook": ["x", "1"]}))
+        # owner 14 Dec: a question headline stays a question ("...நிற்கிறதா!" was spoken as an exclamation); never "?!" / ".!"
+        self.assertEqual("கோவையில் நடைபாதை நீக்கம் நிற்கிறதா?", ns["punch_line"]({"hook": ["கோவையில் நடைபாதை நீக்கம் நிற்கிறதா", ""]}))
+        self.assertEqual("மேம்பாலப் பணி தொடர்கிறதா?", ns["punch_line"]({"hook": ["மேம்பாலப் பணி தொடர்கிறதா?", ""]}))
+        self.assertEqual("பஸ் சேவை மீண்டும் தொடருமா?", ns["punch_line"]({"hook": ["பஸ் சேவை மீண்டும் தொடருமா", ""]}))
+        self.assertEqual("கொலையாளி யார்?", ns["punch_line"]({"hook": ["கொலையாளி யார்", ""]}))
+        self.assertEqual("நாளை மின் தடை!", ns["punch_line"]({"hook": ["நாளை மின் தடை!", ""]}))
+        self.assertEqual("மெட்ரோ ரயில் திட்டம்.", ns["punch_line"]({"hook": ["மெட்ரோ ரயில் திட்டம்.", ""]}))
+        self.assertEqual("கவுன்சிலர் ராஜினாமா!", ns["punch_line"]({"hook": ["கவுன்சிலர் ராஜினாமா", ""]}))      # -மா that is not a question
         # owner 28 Oct: the reel opens with the one-line story itself (first 2-3 s), not a separate punch line
         self.assertFalse(json.loads((ROOT / "poster" / "config.json").read_text()).get("reel_punch"))
 
@@ -540,7 +548,7 @@ class ReelWords(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.ns = from_file(ROOT / "reel" / "reel4.py", {"everyday", "everyday_on", "EVERYDAY", "fix_dates", "MONTHS_TA", "repeats", "_words", "punch_line"})
+        cls.ns = from_file(ROOT / "reel" / "reel4.py", {"everyday", "everyday_on", "EVERYDAY", "fix_dates", "MONTHS_TA", "repeats", "_words", "punch_line", "end_mark", "QUESTION_END"})
 
     def test_everyday_words(self):
         e = self.ns["everyday"]
@@ -838,7 +846,7 @@ class ReviewFixes2Nov(unittest.TestCase):
         y = self.wf("post.yml")
         self.assertIn("CHECK_RC=${PIPESTATUS[0]}", y)
         self.assertIn('if [ "${CHECK_RC:-0}" != "0" ]; then echo "::error::post.py check crashed', y)
-        self.assertIn("--autostash && git push -q && break", y)
+        self.assertIn("bash tools/push_state.sh", y)      # owner 14 Dec: retried saves with the JSON state merge
 
     def test_power_cut_state_is_saved_and_runs_twice_an_hour(self):
         y = self.wf("powercut.yml")
@@ -1349,8 +1357,9 @@ class NewsSourceShown11Nov(unittest.TestCase):
 
     def test_reel_shows_it(self):
         src = (ROOT / "reel" / "reel4.py").read_text(encoding="utf-8")
-        self.assertIn('''class="src">' + head_icon('newspaper') + 'Source: ''', src)      # owner 20 Nov: 📰 Source: paper (icon)
-        self.assertIn('class="e5">Source: ', src)
+        # owner 14 Dec: the source is back on the video as "செய்தி: <paper>" under the date (reel/source360.py); the end card stays clean
+        self.assertIn('''class="src">' + head_icon('newspaper') + E(source360.line(spec)) + '</div>''', src)
+        self.assertNotIn('class="e5">Source: ', src)
         self.assertIn('"source": source_credit(row)[0]', (ROOT / "poster" / "post.py").read_text(encoding="utf-8"))
 
 

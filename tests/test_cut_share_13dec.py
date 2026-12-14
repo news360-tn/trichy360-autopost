@@ -41,10 +41,10 @@ def test_count_headline_cover_share():
     assert d["caption"].splitlines()[0] == "⚡ " + d["tamil_headline"]
     assert C.SHARE_CAPTION in d["caption"] and C.TIP in d["caption"] and "PowerCut" in d["caption"]
     s = d["reel_script"]
-    assert C.SHARE_VOICE in s and s.index(C.SHARE_VOICE) < s.index("பின்தொடருங்கள்")
+    assert C.SHARE_VOICE not in s and "மணி" not in s and s.startswith(f"{D} மாவட்டத்தில் நாளை மின்தடை. ")      # owner 14 Dec: voice = owner form
     sp = d["slides_spec"]
-    assert sp["hl1"].startswith(D) and "மின்தடை" in sp["hl1"] and len(sp["hl1"]) <= 48
-    assert sp["hl2"] and len(sp["hl2"]) <= 28 and sp["cat"] == "மின் தடை" and sp["loc"].endswith(D)
+    assert sp["hl1"] == d["tamil_headline"] == f"{D} மாவட்டத்தில் நாளை (டிசம்பர் 14) மின்தடை"
+    assert sp["hl2"] == "காலை 9 மணி முதல் மதியம் 2 மணி வரை" and sp["cat"] == "மின் தடை" and sp["loc"].endswith(D)
 
 
 def test_idempotent():
@@ -61,7 +61,7 @@ def test_city_areas_say_maanagaram():
     d = story([area] + AREAS[:2])
     C.apply(d, now=NOW)
     assert d["tamil_headline"].startswith(f"{D} மாவட்டத்தில் நாளை (டிசம்பர் 14) மின்தடை")
-    assert d["slides_spec"]["hl2"].startswith("மாநகரம், ") and d["slides_spec"]["loc"] == f"{D} மாநகரம்"
+    assert d["slides_spec"]["loc"] == f"{D} மாநகரம்"      # owner 14 Dec: hl2 is the time, the chip still says மாநகரம்
 
 
 def test_date_written_as_month_day():
@@ -76,7 +76,7 @@ def test_later_notice_of_a_posted_cut_day_is_additional_areas():
             "researched": "2026-12-13T08:00:00", "source": "https://a"}]
     d = story(AREAS)
     C.apply(d, recent=rec, now=NOW, source="https://b")
-    assert "📌 கூடுதல் 4 பகுதிகளில்" in d["caption"] and d["slides_spec"]["hl2"].startswith("கூடுதல்")
+    assert "📌 கூடுதல் 4 பகுதிகளில்" in d["caption"]      # owner 14 Dec: the cover keeps the owner form (hl2 = the time)
     d2 = story(AREAS)
     C.apply(d2, recent=[dict(rec[0], post_status="Queued")], now=NOW, source="https://b")
     assert "கூடுதல்" not in d2["caption"]      # only a POSTED cut makes the next one 'additional'
@@ -157,4 +157,4 @@ def test_big_town_lead_is_kept():
     d = story(AREAS, head=f"{t[:-2]}த்தில் நாளை (டிசம்பர் 14) மின்தடை: காலை 9 – மதியம் 2")
     C.apply(d, now=NOW)
     assert d["tamil_headline"].startswith(f"{D} மாவட்டத்தில் நாளை (டிசம்பர் 14) மின்தடை"), d["tamil_headline"]
-    assert d["slides_spec"]["loc"].startswith(t) and t in d["slides_spec"]["hl1"]
+    assert d["slides_spec"]["loc"].startswith(t)      # owner 14 Dec: hl1 is the headline itself; the place chip keeps the town

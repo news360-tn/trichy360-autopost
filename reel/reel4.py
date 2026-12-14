@@ -26,6 +26,7 @@ import clock360      # owner 20 Nov: the 360 clock branding layer over every new
 import live360      # owner 28 Nov: design A + improvements - pictures take turns, BREAKING tag, place card (never fails the reel)
 import reader360      # owner 28 Nov: the NEWS360-TN news reader in a round window, mouth moving with the voice (never fails the reel)
 import design360      # owner 20 Nov: the design team's reel look (off; poster/config.json reel_look: handoff switches it on)
+import source360      # owner 14 Dec: the small "செய்தி: <paper>" line under the date (poster/config.json reel_source)
 from digits import to_digits
 
 def E(s):
@@ -61,6 +62,9 @@ body{font-family:'NST','CT',sans-serif;color:#fff;position:relative}
 #hook{position:absolute;left:48px;right:48px;top:560px;z-index:22;text-align:left;opacity:0}
 #hook .h1{font:900 104px/1.1 'CT','NST';color:#fff;-webkit-text-stroke:14px #000;paint-order:stroke fill;text-shadow:0 10px 30px rgba(0,0,0,.5)}
 #hook .h2{display:inline-block;margin-top:22px;font:900 84px/1.15 'CT','NST';color:var(--navy);background:var(--yellow);padding:10px 26px 0;border-radius:14px;box-shadow:0 12px 34px rgba(0,0,0,.45)}
+/* owner 14 Dec: a power cut's small box of the substations under the time (on screen only) */
+#hook .h3w{margin-top:18px}
+#hook .h3{display:inline-block;max-width:100%;font:800 40px/1.3 'NST','CT';color:#fff;background:rgba(8,18,40,.86);padding:10px 22px 6px;border-radius:12px;border:3px solid var(--yellow);box-shadow:0 10px 28px rgba(0,0,0,.45)}
 /* persistent mini headline after the hook */
 #mini{position:absolute;left:48px;right:130px;top:410px;z-index:22;opacity:0;font:800 46px/1.28 'NST','CT';color:#fff;
   border-left:10px solid var(--yellow);padding:4px 0 0 22px;text-shadow:0 3px 14px rgba(0,0,0,.85)}
@@ -93,7 +97,7 @@ body{font-family:'NST','CT',sans-serif;color:#fff;position:relative}
 #end .e4{font:800 44px 'NST','CT';color:#fff;background:rgba(0,0,0,.35);padding:12px 30px 6px;border-radius:16px}
 #end .e3{font:800 50px 'CT','NST';color:var(--yellow)}
 #end .e5{font:700 36px 'NST','CT';color:#fff;background:rgba(0,0,0,.45);padding:10px 26px 4px;border-radius:14px}      /* owner 11 Nov: news source */
-#hdr .src{font:800 26px 'NST','CT';color:#fff;background:rgba(255,255,255,.18);padding:4px 12px 0;border-radius:8px;white-space:nowrap;max-width:820px;overflow:hidden;text-overflow:ellipsis}
+#hdr .src{font:800 28px 'NST','CT';color:#fff;background:rgba(255,255,255,.18);padding:4px 12px 0;border-radius:8px;white-space:nowrap;max-width:820px;overflow:hidden;text-overflow:ellipsis}
 #hdr .sub{flex-wrap:nowrap}
 #hdr .sub .dt,#hdr .src{display:inline-flex;align-items:center;gap:8px}      /* owner 20 Nov: 📅 date, then 📰 Source: paper on its own line */
 #hdr .src{margin-top:8px}
@@ -875,6 +879,19 @@ def punch_on():
         return False
 
 
+# owner 14 Dec: a question headline stays a question in the spoken opening ("...நிற்கிறதா!" was read as an exclamation)
+QUESTION_END = re.compile(r"(?:\?|(?:^|\s)(?:என்ன|ஏன்|எப்படி|எங்கே|எப்போது|யார்|யாருக்கு|எத்தனை|எவ்வளவு|எது|எவை)"
+                          r"|(?:கிறதா|கின்றதா|ள்ளதா|ட்டதா|ந்ததா|த்ததா|ற்றதா|ியதா|ுமா|லாமா|வதா|ப்பதா|ல்லையா|ானா|ாரா|ார்களா|ுமோ|ாரோ|ார்களோ))\s*$")
+
+
+def end_mark(line):
+    """the opening's last mark: a line already ending in ? ! . keeps it (never "?!"), a question gets "?", the rest "!" """
+    t = str(line or "").rstrip()
+    if not t or t[-1] in "?!.…":
+        return t
+    return t + ("?" if QUESTION_END.search(t) else "!")
+
+
 def punch_line(spec):
     """the shortest striking line: the writer's own "punch" if given, else the yellow number + the headline line
     ("90,703 குழந்தைகளுக்கு வைட்டமின் ஏ முகாம்!"), else the headline line alone"""
@@ -882,8 +899,8 @@ def punch_line(spec):
         return re.sub(r"<[^>]+>", "", str(spec["punch"])).strip()
     h1, h2 = (re.sub(r"<[^>]+>", "", str(x or "")).strip() for x in (spec.get("hook") or ["", ""])[:2])
     if h2 and h1 and re.fullmatch(r"(ரூ\.?\s*|₹\s*)?[\d,.]+\s*(%|பேர்|பேருக்கு|ஏக்கர்|கோடி|லட்சம்|டன்|மி\.?மீ\.?|கி\.?மீ\.?)?", h2):
-        return f"{h2} {h1}!"      # "90,703 குழந்தைகளுக்கு வைட்டமின் ஏ முகாம்!"
-    return f"{h1}!" if h1 else ""
+        return end_mark(f"{h2} {h1}")      # "90,703 குழந்தைகளுக்கு வைட்டமின் ஏ முகாம்!"
+    return end_mark(h1) if h1 else ""
 
 
 def _words(t):
@@ -1091,15 +1108,15 @@ def build_html(spec, shots, sents, caps, hook_end, end_t, total, page):
 <div id="stage">{imgs}</div><div id="shade"></div><div id="flash"></div>
 <img id="plogo" src="{logo}">{AI_TAG_HTML if tag else ""}
 <div id="hdr"><div><div class="nm">{page['name']}</div>
-<div class="sub"><span class="tag">{E(spec.get('cat', ''))}</span><span class="dt">{head_icon('calendar-days')}{E(spec['date'])}</span></div>{('<div class="src">' + head_icon('newspaper') + 'Source: ' + E(spec['source']) + '</div>') if spec.get('source') else ''}</div></div>
+<div class="sub"><span class="tag">{E(spec.get('cat', ''))}</span><span class="dt">{head_icon('calendar-days')}{E(spec['date'])}</span></div>{('<div class="src">' + head_icon('newspaper') + E(source360.line(spec)) + '</div>') if source360.line(spec) else ''}</div></div>
 <img id="foot" src="{foot}">
 <div id="pin">{R.icon('location-dot')}<span>{E(spec.get('location', ''))}</span></div>
-<div id="hook"><div class="h1">{E(hook[0])}</div><div class="h2">{E(hook[1])}</div></div>
+<div id="hook"><div class="h1">{E(hook[0])}</div><div class="h2">{E(hook[1])}</div>{('<div class="h3w"><span class="h3">' + E(hook[2]) + '</span></div>') if len(hook) > 2 and hook[2] else ''}</div>
 <div id="mini">{E(mini)}</div>
 {cards}
 {summary}
 <div id="cap">{cap_html}</div>
-<div id="end"><img src="{logo}"><div class="e1">{E(page['tagline'])}</div><div class="e2">FOLLOW @{page['handle']}</div><div class="e4">📌 Save • தேவைப்படுவோருக்கு Share</div><div class="e3">{E(spec.get('location',''))}</div>{('<div class="e5">Source: ' + E(spec['source_full']) + '</div>') if spec.get('source_full') else ''}</div>
+<div id="end"><img src="{logo}"><div class="e1">{E(page['tagline'])}</div><div class="e2">FOLLOW @{page['handle']}</div><div class="e4">📌 Save • தேவைப்படுவோருக்கு Share</div><div class="e3">{E(spec.get('location',''))}</div></div>
 <script>
 const D={data};
 const cl=x=>Math.max(0,Math.min(1,x)), ease=x=>1-Math.pow(1-x,3), back=x=>{{const c=1.70158,c3=c+1;return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2)}};
@@ -1158,7 +1175,7 @@ function fitEl(el,maxH,min){{let fs=parseFloat(getComputedStyle(el).fontSize),n=
 window.fitAll=function(){{
   document.querySelectorAll('.ph').forEach(e=>fitEl(e,200,58));
   document.querySelectorAll('.card .vl').forEach(e=>fitEl(e,200,34));
-  fitEl(document.querySelector('#hook .h1'),360,56); fitEl(document.querySelector('#hook .h2'),210,48);
+  fitEl(document.querySelector('#hook .h1'),360,56); fitEl(document.querySelector('#hook .h2'),210,48); if(document.querySelector('#hook .h3'))fitEl(document.querySelector('#hook .h3'),150,26);
   fitEl(document.getElementById('mini'),124,30); document.querySelectorAll('#sum .v').forEach(e=>fitEl(e,104,26)); document.querySelectorAll('#sum .l').forEach(e=>fitEl(e,76,20)); fitEl(document.querySelector('#pin span'),70,28);
 }};
 </script></body></html>"""
@@ -1221,6 +1238,30 @@ def political_layer(html_, spec, sents, hook_end, end_t):
         return html_
 
 
+def cut_box(spec, sents):
+    """owner 14 Dec (the power-cut format): the small on-screen box under the time - 'X துணை மின் நிலையம், Y துணை மின் நிலையம்', taken
+    from the voice's own '<X> துணை மின் நிலையம்.' sentences (on screen only, no new fact); '' for any other news"""
+    if (spec or {}).get("box"):
+        return str(spec["box"])
+    names = []
+    for s in sents or []:
+        m = re.fullmatch(r"\s*([\u0B80-\u0BFF. ]{2,40}?)\s*துணை\s*மின்\s*நிலையம்\s*[.:]?\s*", str(s.get("say") or ""))
+        if m and m.group(1).strip(" .") not in names:
+            names.append(m.group(1).strip(" ."))
+    if not names:
+        return ""
+    try:
+        poster = str(Path(__file__).resolve().parent.parent / "poster")
+        if poster not in sys.path:
+            sys.path.append(poster)
+        import freshness
+        if not freshness.is_power_cut(spec.get("cat"), spec.get("mini"), *(spec.get("hook") or [])):
+            return ""
+    except Exception:
+        pass
+    return ", ".join(f"{n} துணை மின் நிலையம்" for n in names)
+
+
 def max_seconds(spec=None):
     """60 s for a reel; owner 30 Oct: a power-cut notice (every area read out) may run to config "power_cut" max_seconds (88 s,
     under verify.py's 90 s check)"""
@@ -1279,6 +1320,12 @@ def main(spec_path, out_mp4, page_key="trichy"):
     sents = [dict(x, say=everyday(fix_dates(x["say"])), caption=everyday(fix_dates(x.get("caption", x["say"])))) for x in sents]
     # owner 27 Oct: the on-screen cards use the same everyday words as the voice (headline, number line, fact cards, summary)
     spec["hook"] = [everyday(h) for h in (spec.get("hook") or ["", ""])]
+    try:      # owner 14 Dec: a power cut shows its substations in a small box under the time (never spoken twice)
+        box_ = cut_box(spec, sents)
+        if box_:
+            spec["hook"] = (spec["hook"] + ["", ""])[:2] + [box_]
+    except Exception as e:
+        print("power-cut box skipped:", str(e)[:100])
     if spec.get("mini"):
         spec["mini"] = everyday(spec["mini"])
     for x in sents:

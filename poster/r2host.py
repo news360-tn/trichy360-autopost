@@ -54,6 +54,14 @@ DAILY_FILES = 400     # most uploads per page per day (each upload = 2 writes: l
 MAX_FILE_MB = 100     # one file bigger than this never goes to R2
 
 
+_FULL = {}      # owner 14 Dec: (page, UTC day) -> why R2 is skipped today - the bucket is listed once per job, not before every file
+
+
+def full_today(page=None):
+    """'' or why R2 is skipped for this page for the rest of the UTC day (its daily safety limit was reached in this job)"""
+    return _FULL.get((_page(page), f"{datetime.now(timezone.utc):%Y%m%d}"), "")
+
+
 def _page(page=None):
     """the page's ONE folder in the shared bucket: the repository name (salem360-autopost -> salem360), the same in every job,
     so the clean-up finds every file (rasipalan sets PAGE=salem, posting does not - owner 25 Nov)"""
@@ -128,11 +136,16 @@ def put(data, name="file.jpg", kind="image", page=None):
     page = _page(page)
     if len(data) > MAX_FILE_MB * 1024 * 1024:
         raise RuntimeError(f"file too big for R2 ({len(data) // 1048576} MB > {MAX_FILE_MB} MB) - not uploaded")
+    if full_today(page):
+        raise RuntimeError(full_today(page))
     cap_bytes, cap_files = _limits()
     used, files = used_today(page)      # unreadable -> raises -> R2 is skipped (never upload blind)
     if used + len(data) > cap_bytes or files >= cap_files:
-        raise RuntimeError(f"R2 daily safety limit reached for {page} ({used // 1048576} MB, {files} files today) - "
-                           "R2 is skipped until tomorrow (free tier protected)")
+        why = (f"R2 daily safety limit reached for {page} ({used // 1048576} MB, {files} files today) - "
+               "R2 is skipped until tomorrow (free tier protected)")
+        if files >= cap_files or cap_bytes - used < 5 * 1048576:      # owner 14 Dec: under 5 MB left = full for today (not just one big file)
+            _FULL[(page, f"{datetime.now(timezone.utc):%Y%m%d}")] = why
+        raise RuntimeError(why)
     ext = Path(name).suffix.lower() or (".mp4" if kind == "video" else ".jpg")
     key = f"{page}/{datetime.now(timezone.utc):%Y%m%d}/{hashlib.sha1(data).hexdigest()[:16]}{ext}"
     last = None

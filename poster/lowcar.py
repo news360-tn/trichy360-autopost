@@ -355,8 +355,9 @@ def post_one(rows, info, now, slot, part, st):
         try:
             P.bridge_post("posted", {"row": r["row"], "page": PAGE, "kind": "reel", "permalink": link, "media_id": mid,
                                      "caption": cap, "quiet": True, "checks": f"news carousel {sid}"})
-        except Exception as e:
+        except Exception as e:      # owner 14 Dec: shown as an error - an unmarked news could be posted again as a reel
             log("Sheet not marked for", r.get("story_id"), str(e)[:150])
+            P.alert("Sheet not marked", f"news carousel {sid}: {r.get('story_id')} posted in the carousel but not marked in the Sheet ({str(e)[:150]})")
     if com:
         try:
             P.ig("POST", f"{mid}/comments", token, message=com)

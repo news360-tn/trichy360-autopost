@@ -89,13 +89,11 @@ class CommonPostingDay(unittest.TestCase):
         self.assertEqual(pacing.gap(at("09:00"), 9, none), 0)
         self.assertEqual(pacing.order([1, 2, 3], at("07:00"), none), [1, 2, 3])
 
-    def test_best_news_is_kept_for_the_best_hours(self):
-        news = ["best", "good", "urgent", "weak"]      # as post.pick_all gives them: best first
+    def test_oldest_first_at_every_hour_urgent_in_front(self):      # owner 14 Dec (Coimbatore RN-1203): never the newest first
+        news = ["old", "older", "urgent", "new"]      # as post.pick_all gives them (the oldest first)
         first = lambda r: r == "urgent"      # noqa: E731
-        for hm in ("06:00", "07:59", "16:00", "17:30"):      # the 2 hours before a best block: the weaker news goes first
-            self.assertEqual(pacing.order(news, at(hm), LOGIC, first), ["urgent", "weak", "good", "best"], hm)
-        for hm in ("08:00", "09:59", "10:00", "12:00", "18:00", "19:30", "20:00", "21:30", "14:00", "23:00"):      # else: the best first
-            self.assertEqual(pacing.order(news, at(hm), LOGIC, first), news, hm)      # exactly the order post.pick_all gave
+        for hm in ("06:00", "07:59", "16:00", "17:30", "08:00", "09:59", "12:00", "18:00", "21:30", "14:00", "23:00"):
+            self.assertEqual(pacing.order(news, at(hm), LOGIC, first), ["urgent", "old", "older", "new"], hm)      # lead time too
         self.assertEqual(sorted(pacing.order(news, at("07:00"), LOGIC, first)), sorted(news))      # only the order changes - nothing is left out
 
     def test_a_news_that_waited_12_hours_goes_to_the_front(self):      # a weak news is never pushed back all day by better ones
@@ -103,12 +101,12 @@ class CommonPostingDay(unittest.TestCase):
         news = ["best", "good", "urgent", "new", "weak"]
         first = lambda r: r == "urgent"      # noqa: E731
         self.assertEqual(pacing.order(news, at("11:00"), LOGIC, first, age), ["urgent", "weak", "good", "best", "new"])      # the oldest first
-        self.assertEqual(pacing.order(news, at("07:00"), LOGIC, first, age), ["urgent", "weak", "good", "new", "best"])      # lead time: then the weaker first
-        self.assertEqual(pacing.order(news, at("11:00"), LOGIC, first), news)      # ages not known: as before
+        self.assertEqual(pacing.order(news, at("07:00"), LOGIC, first, age), ["urgent", "weak", "good", "best", "new"])      # owner 14 Dec: lead time the same
+        self.assertEqual(pacing.order(news, at("11:00"), LOGIC, first), ["urgent", "best", "good", "new", "weak"])      # ages not known: as given, urgent in front
 
     def test_wired_into_the_posting_check(self):
         for k in ("import pacing", "spacing = pacing.gap(None, n, CONFIG)",
-                  "pacing.order(pick_all(rows), None, CONFIG, lambda x: is_urgent(x) or is_priority_news(x) or is_manual(x), age_hours)",
+                  "pacing.order(pick_all(rows), None, CONFIG, gap_exempt, age_hours)",      # owner 14 Dec: the writer's 'High' alone is not urgent
                   "return pacing.why_outside(now, pt.get(\"windows\", []))", "minutes_since_last_post(p) < spacing",
                   "waits for the {spacing:.0f}-minute gap after the last post on"):
             self.assertIn(k, SRC, k)
@@ -135,8 +133,9 @@ class StartedByHand(unittest.TestCase):      # owner 28 Nov: "manually trigger n
             self.assertEqual(post.prime_wait(auto, at("14:00")), "")
             self.assertEqual(post.prime_wait(hand, at("12:30")), "")      # owner 10 Dec: in the 12:00-14:00 pause a news started by hand still posts
             self.assertTrue(post.prime_wait(auto, at("12:30")).startswith("pause: "))
-        self.assertIn("if busy and not (is_urgent(r) or is_manual(r)):", SRC)      # no gap either
-        self.assertEqual(pacing.order(["best", "hand", "weak"], at("07:00"), LOGIC, lambda r: r == "hand"), ["hand", "weak", "best"])      # always in front
+        self.assertIn("if busy and not gap_exempt(r):", SRC)      # no gap either
+        self.assertTrue(post.gap_exempt(hand))
+        self.assertEqual(pacing.order(["old", "hand", "new"], at("07:00"), LOGIC, lambda r: r == "hand"), ["hand", "old", "new"])      # always in front
 
 
 class EveryWrittenNewsIsCounted(unittest.TestCase):

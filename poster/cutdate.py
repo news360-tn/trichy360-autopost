@@ -3,7 +3,7 @@
   day_only_dates   '11ம் தேதி', '11-ம் தேதி', '11ஆம் தேதி', '11ல்', '11இல்' with no month: the next day 11 on or after the day the notice
                    was printed (printed 30 Dec, '2ம் தேதி' = 2 Jan)
   text_cut_day     the cut day from an ARTICLE text: a date in brackets first ('நாளை (12.12.2026)'), else the EARLIEST date from the
-                   printing day to 30 days later, else நாளை / இன்று. Never the latest date anywhere in the text (Coimbatore's 11 Dec
+                   printing day to 30 days later, else நாளை / நாளை மறுநாள் / இன்று. Never the latest date anywhere in the text (Coimbatore's 11 Dec
                    notice was read as 24 Dec - the text also named the next month's meeting)
   both_cuts        two texts that are both power-cut notices: such a pair is the same news ONLY when the cut day and the places match
                    (freshness.same_power_cut / same_cut_areas) - never by similar words (every notice is worded alike)
@@ -22,7 +22,9 @@ _MONTH_BEFORE = re.compile(r"(?:%s|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|d
 _NOT_A_DAY = re.compile(r"(?:வார்டு|வார்டில்|எண்|நம்பர்|பிளாக்|தெரு|ward|no\.?)\s*-?\s*$", re.I)      # 'வார்டு 5ல்' is a ward
 DAY_THEDI = re.compile(r"(?<![\d.:/])(\d{1,2})\s*-?\s*(?:ம்|ஆம்|வது)?\s*தேதி")
 DAY_IL = re.compile(r"(?<![\d.:/])(\d{1,2})\s*-?\s*(?:ல்|இல்)(?![஀-௿])")
-TOMORROW = re.compile(r"(?<![஀-௿])நாளை(?!ய|க்கு|யும்)|\btomorrow\b", re.I)
+# owner 14 Dec: 'நாளை மறுநாள்' (the day after tomorrow) is day + 2, never நாளை (day + 1)
+TOMORROW = re.compile(r"(?<![஀-௿])நாளை(?!ய|க்கு|யும்|\s*மறு\s*(?:நாள்|தினம்))|(?<!after\s)\btomorrow\b", re.I)
+DAY_AFTER = re.compile(r"(?<![஀-௿])நாளை\s*மறு\s*(?:நாள்|தினம்)|\bday\s+after\s+tomorrow\b", re.I)
 TODAY = re.compile(r"(?<![஀-௿])இன்று|\btoday\b", re.I)
 NUM_DATE = re.compile(r"(?<![\d.])(\d{1,2})[./-](\d{1,2})[./-](20\d\d|\d\d)(?![\d.])")
 
@@ -120,6 +122,8 @@ def text_cut_day(text, published, today=None):
         return min(ds), True
     if pub and TOMORROW.search(t):
         return pub + datetime.timedelta(days=1), False
+    if pub and DAY_AFTER.search(t):
+        return pub + datetime.timedelta(days=2), False
     if pub and TODAY.search(t):
         return pub, False
     return None, False

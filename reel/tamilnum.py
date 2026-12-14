@@ -163,7 +163,18 @@ def join_ending(w, e):
 DIGIT = ["பூஜ்ஜியம்", "ஒன்று", "இரண்டு", "மூன்று", "நான்கு", "ஐந்து", "ஆறு", "ஏழு", "எட்டு", "ஒன்பது"]
 # owner 13 Dec (Tirupur RN-717: '99521 83761' was read 'தொண்ணூற்று ஒன்பதாயிரத்து ஐந்நூற்று இருபத்து ஒன்று ...' - the same words again
 # and again): a phone / landline / long code is read DIGIT BY DIGIT, its groups with a short pause (", ")
-_UNIT_AFTER = re.compile(r"\s*(?:ரூபாய்|ரூ\.|கோடி|லட்சம்|ஆயிரம்|பேர்|டன்|ஏக்கர்|கிலோ|கி\.?மீ|மீட்டர்|சதுர|லிட்டர்|வாக்கு|மாணவ|குடும்ப|வீடு)")
+_UNIT_AFTER = re.compile(r"\s*(?:ரூபாய்|ரூ\.|கோடி|லட்சம்|ஆயிரம்|பேர்|டன்|ஏக்கர்|கிலோ|கி\.?மீ|மீட்டர்|சதுர|லிட்டர்|வாக்கு|மாணவ|குடும்ப|வீடு"
+                         r"|கன\s?அடி|கன\s?மீட்டர்|டி\.?எம்\.?சி|மெகா\s?வாட்|யூனிட்|வாகன|பயணி|பக்தர்|நபர்|விவசாயி|பயனாளி|ஹெக்டேர்|மூட்டை"
+                         r"|மரக்கன்று|கால்நடை|முட்டை|அடி|சதவீத|%)")      # owner 14 Dec: '120000 கனஅடி', '25000-50000 பேர்' are amounts
+
+
+def is_amount(t, start, end):
+    """owner 14 Dec: the number t[start:end] is an amount / count, never a phone number - a unit after it (பேர், கனஅடி, ரூபாய் ...),
+    ₹ / ரூ before it, or a range of round numbers ('25000-50000')"""
+    if re.search(r"(?:₹|ரூ\.?|Rs\.?)\s*$", t[max(0, start - 5):start]) or _UNIT_AFTER.match(t, end):
+        return True
+    m = re.fullmatch(r"\s*(\d+)\s*[-–]\s*(\d+)\s*", t[start:end])
+    return bool(m and m.group(1).endswith("000") and m.group(2).endswith("000"))
 _PHONE_PATTERNS = [
     re.compile(r"(?:\+\s?91[\s-]?|(?<![\d])0(?=\d{10}(?!\d)))(\d{5})[\s-]?(\d{5})(?![\d])"),     # +91 98765 43210 / 09876543210
     re.compile(r"(?<![\d,.])(0\d{2,4})[\s-](\d{6,8})(?!\d|[,.]\d)"),                                   # 0421-2241234 (STD landline)
@@ -182,11 +193,11 @@ def speak_phones(t):
     """phone-like numbers in t -> digit by digit (groups joined with ', '); 6+ digit codes without a unit (PIN 641603, ID numbers)
     also digit by digit; money and counts (with ரூ / ₹ before, or a unit after) are left to the number reader"""
     for pat in _PHONE_PATTERNS:
-        t = pat.sub(lambda m: ", ".join(digits_aloud(g) for g in m.groups() if g) + " ", t)
+        t = pat.sub(lambda m, s=t: m.group() if is_amount(s, m.start(), m.end())
+                    else ", ".join(digits_aloud(g) for g in m.groups() if g) + " ", t)
 
     def _long(m):
-        before = t_now[max(0, m.start() - 4):m.start()]
-        if re.search(r"(?:₹|ரூ\.?)\s*$", before) or _UNIT_AFTER.match(t_now, m.end()):
+        if is_amount(t_now, m.start(), m.end()) or m.group().endswith("000"):      # owner 14 Dec: '120000' is a count, not a code
             return m.group()
         return digits_aloud(m.group()) + " "
     t_now = t

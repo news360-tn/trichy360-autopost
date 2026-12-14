@@ -39,14 +39,14 @@ def test_old_or_far_dates_ignored():
 
 def test_day_words():
     assert S.dated(D14, TODAY) == "நாளை (டிசம்பர் 14)"
-    assert S.dated(D15, TODAY) == "நாளை மறுநாள் (டிசம்பர் 15)"
+    assert S.dated(D15, TODAY) == "(டிசம்பர் 15) நாளை மறுநாள்"      # owner 14 Dec: the day after tomorrow puts its date first
 
 
 def test_instruction_only_that_day_every_substation():
     t = S.instruction(D15, [D14, D15], "கோவை", TODAY)
     assert "ONLY the cut of டிசம்பர் 15" in t and "டிசம்பர் 14" in t      # the other day is named only to be left out
-    assert "நாளை மறுநாள் (டிசம்பர் 15)" in t and "SUBSTATION BY SUBSTATION" in t and "COMPLETE list" in t
-    assert "count the areas, never the substations" in t
+    assert "(டிசம்பர் 15) நாளை மறுநாள்" in t and "SUBSTATION BY SUBSTATION" in t and "COMPLETE list" in t
+    assert "no count, no time" in t      # owner 14 Dec
 
 
 def test_writer_prompt_carries_instruction():
@@ -98,8 +98,8 @@ def test_second_day_headline_kept_as_naalai_marunaal():
           "caption": f"⚡ x\n\n🏘️ இரண்டாம் துணை மின் நிலையம்: அருணா நகர், காவேரி நகர், முத்து நகர்.\n\n#A",
           "slides_spec": {"v": 3, "hl1": "x", "hl2": "y", "slides": []}}
     C.apply(st, recent=[], now=now)
-    assert "நாளை மறுநாள் (டிசம்பர் 15)" in st["tamil_headline"], st["tamil_headline"]
+    assert st["tamil_headline"] == f"{d} மாவட்டத்தில் (டிசம்பர் 15) நாளை மறுநாள் மின்தடை", st["tamil_headline"]      # owner 14 Dec
     assert "📌 3 பகுதிகளில்" in st["caption"]
     assert "அருணா நகர், காவேரி நகர், முத்து நகர்" in st["caption"]      # the caption keeps the full list
     sp = st["slides_spec"] if isinstance(st["slides_spec"], dict) else json.loads(st["slides_spec"])
-    assert "மின்தடை" in sp["hl1"] and len(sp["hl1"]) <= 48
+    assert sp["hl1"] == st["tamil_headline"] and sp["hl2"] == "காலை 9 மணி முதல் மதியம் 2 மணி வரை" and sp["box"] == "இரண்டாம் துணை மின் நிலையம்"

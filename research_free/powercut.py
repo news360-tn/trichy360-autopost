@@ -52,6 +52,7 @@ def pid_forms(url):
     u = str(url or "").strip()
     forms = {u, u.replace("://www.dinamalar", "://l-www.dinamalar"), u.replace("://l-www.dinamalar", "://www.dinamalar"),
              u.replace("/amp/story/", "/"), u.rstrip("/")}
+    forms.add(norm(u) if u else "")      # owner 14 Dec: '.../4403124/slug' and '.../slug/4403124' are one article
     return {pid(x) for x in forms if x}
 
 
@@ -112,8 +113,15 @@ def save(st):
     STATE.write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+DM_ID_FIRST = re.compile(r"(dinamalar\.com/news/[a-z0-9-]+)/(\d{6,})/([a-z0-9-]+)$")
+
+
 def norm(u):
-    return u.split("?")[0].rstrip("/").replace("dinamani.com/amp/story/", "dinamani.com/").replace("://l-www.dinamalar.com", "://www.dinamalar.com")
+    """one key per article: no '#...' (allnews.SECTION_MARK, '#district-section', is a READING mark - powercut adds it after norm), no
+    '?...' (utm_* and other tracking), no 'amp/story' / 'l-www' / id-slug order. owner 14 Dec (Coimbatore RN-1101 / RN-1103, 11 Dec
+    00:41 / 00:42: one ABP article posted twice, once plain, once with '#district-section')"""
+    u = str(u or "").strip().split("#")[0].split("?")[0].rstrip("/").replace("dinamani.com/amp/story/", "dinamani.com/").replace("://l-www.dinamalar.com", "://www.dinamalar.com")
+    return DM_ID_FIRST.sub(r"\1/\3/\2", u)      # owner 14 Dec: Dinamalar's '<id>/<slug>' and '<slug>/<id>' links of one article = one item
 
 
 def news18_on(st, today=None):
@@ -153,7 +161,7 @@ def links(st=None, extra_queries=()):
         log(f"Dinamalar list failed: {str(e)[:120]}")
     try:
         for cfg in json.loads((HERE / "sources.json").read_text(encoding="utf-8")):
-            if "dinamani.com" in cfg["url"]:
+            if "dinamani.com" in cfg["url"] and not cfg.get("sibling"):      # owner 13 Dec: a neighbour district's list is for the news pick only
                 items += allnews.from_listing(dict(cfg, limit=80))
     except Exception as e:
         log(f"Dinamani list failed: {str(e)[:120]}")
@@ -258,11 +266,22 @@ def _own_part(it, title, text, today, now):
         drafts = [x for x in drafts if x[0] in days]
         if not days:
             return None, f"cut day is today and the notice was first seen after {LATE_HOUR}:00 - too late to post"
-    subs = [dict(s, day=d.isoformat()) for d, dr in drafts for s in dr.get("_cut_subs") or []]
+    subs = [dict(s, day=d.isoformat(), hours=_hours_of(dr.get("caption"))) for d, dr in drafts for s in dr.get("_cut_subs") or []]
     areas = list(dict.fromkeys(a for s in subs for a in s["areas"]))
     pub = it.get("published") or ""
     return {"id": pid(it["url"]), "url": it["url"], "title": title, "published": pub, "cut_day": days[0].isoformat(),
             "days": [d.isoformat() for d in days], "areas": areas[:60], "subs": subs, "multi": True}, ""
+
+
+def _hours_of(text):
+    """owner 14 Dec: the cut's time as the notice prints it ('காலை 9 மணி முதல் மாலை 4 மணி வரை') - kept with the notice, so a state-wide
+    list of the same day and areas that prints no hours (Samayam) takes it (allnews._paper_hours); '' when none"""
+    try:
+        import cutshare
+        tm = cutshare.times(str(text or ""))
+        return tm[2] if tm and tm[1] else ""
+    except Exception:
+        return ""
 
 
 def check(it, today, now):
@@ -301,11 +320,12 @@ def check(it, today, now):
         return None, "cut day unknown"
     if day < today:
         return None, f"cut day {day} has passed"
-    over = F.power_cut_over(title, "", pub, now)
+    over = F.power_cut_over(title, "", pub, now, extra=text[:2000])      # owner 14 Dec: the time from the notice text when the title has none
     if over:
         return None, over
     areas = sorted(allnews.places_in(title + " " + text[:3000]))[:40]      # owner 11 Dec: a duplicate is judged by day + areas
-    return {"id": pid(it["url"]), "url": it["url"], "title": title, "published": pub, "cut_day": day.isoformat(), "areas": areas}, ""
+    return {"id": pid(it["url"]), "url": it["url"], "title": title, "published": pub, "cut_day": day.isoformat(), "areas": areas,
+            "hours": _hours_of(f"{title}\n{text[:3000]}")}, ""
 
 
 MERGE_MAX = 4      # notices in one merged story
@@ -349,15 +369,14 @@ def same_cut(a, b):
     """the same cut = the same link, or the same cut day + the same place (headline) / mostly the same areas (owner 11 Dec: several
     notices of one cut day with the same areas are ONE reel; a district-wide list that also names one area is still its own news)"""
     F = fr()
-    if a["url"] == b["url"]:
+    if a["url"] == b["url"] or norm(a["url"]) == norm(b["url"]):      # owner 14 Dec: '#district-section' / utm_* are the same article
         return True
     if not ({a.get("cut_day"), *(a.get("days") or [])} & {b.get("cut_day"), *(b.get("days") or [])}):      # owner 22:32: any shared cut day
         return False
     if F.same_power_cut(a["title"], a["published"], b["title"], b["published"]):
         return True
     pa, pb = set(a.get("areas") or []), set(b.get("areas") or [])
-    shared = pa & pb
-    return bool(shared) and len(shared) >= min(2, len(pa), len(pb)) and len(shared) * 2 >= max(len(pa), len(pb))
+    return bool(pa) and pa <= pb      # owner 14 Dec (duplicates per AREA + DAY): a = the new notice - the same cut only when it adds no area
 
 
 def _change_without_original(n, recent):
@@ -403,8 +422,8 @@ def cmd_find():
             st["retried"][k] = {"n": tries + 1, "at": now.isoformat()}      # owner 2 Nov (review): a notice the writer refuses is not retried for ever
             retry_urls.add(v.get("url", ""))
             log(f"not written last time - tried again ({tries + 1}/{most}): {v.get('title', '')[:70]}")
-            st["done"].pop(k, None)
-            st["seen"].pop(v.get("url", ""), None)
+            # owner 14 Dec (Coimbatore Ce68c8bd: after 2 tries it was in neither 'done' nor verify - never posted, no alarm): the notice
+            # STAYS in 'done' until it is posted or its cut is over; only its link is opened and written again (tries kept in 'retried')
     found, reasons = [], {}
     extra = []
     try:      # owner 11 Dec: MyEB is a signal only - a coming cut in our town with no paper notice yet gets extra news searches
@@ -420,12 +439,19 @@ def cmd_find():
             log("MyEB lists a coming cut with no paper notice yet - extra searches:", ", ".join(extra))
     except Exception as e:
         log("MyEB signal skipped:", str(e)[:100])
-    for it in sorted(links(st, extra), key=lambda x: site_rank(x["url"])):
+    items = links(st, extra)
+    have = {x["url"] for x in items}
+    for k, v in st.get("done", {}).items():      # owner 14 Dec: a notice tried again is opened again even when no search finds it now
+        if v.get("url") in retry_urls and v["url"] not in have:
+            items.append({"key": v["url"], "url": v["url"], "title": v.get("title", ""), "source": "", "published": v.get("published", ""),
+                          "via": "retry", "query": "", "snippet": ""})
+            have.add(v["url"])
+    for it in sorted(items, key=lambda x: site_rank(x["url"])):
         u = it["url"]
         old = st["seen"].get(u)
-        if old and (not old.get("power_cut") or old.get("why", "").startswith("cut day")):
+        if old and u not in retry_urls and (not old.get("power_cut") or old.get("why", "").startswith("cut day")):
             continue      # opened before: not a power cut / its day has passed
-        if old and old.get("power_cut") and u in {v["url"] for v in st["done"].values()}:
+        if old and u not in retry_urls and old.get("power_cut") and u in {v["url"] for v in st["done"].values()}:
             continue
         n, why = check(it, today, now)
         if n and n["cut_day"] == today.isoformat() and now.hour >= LATE_HOUR and u not in retry_urls:
@@ -443,20 +469,21 @@ def cmd_find():
         if _change_without_original(n, recent):
             reasons["cancellation / change of a cut we never posted"] = reasons.get("cancellation / change of a cut we never posted", 0) + 1
             continue
+        others = [d for i, d in st["done"].items() if i != n["id"]] + posted + found      # owner 14 Dec: a notice tried again is no duplicate of itself
         if n.get("multi"):      # owner 13 Dec 22:32: judged per AREA + DAY - a substation that is not written / posted yet is news, whatever paper printed it
             import cutsplit
-            if not cutsplit.notice_fresh(n, list(st["done"].values()) + posted + found):
+            if not cutsplit.notice_fresh(n, others):
                 reasons["already written / posted"] = reasons.get("already written / posted", 0) + 1
                 continue
-        elif any(same_cut(n, d) for d in list(st["done"].values()) + posted + found):
+        elif any(same_cut(n, d) for d in others):
             reasons["already written / posted"] = reasons.get("already written / posted", 0) + 1
             continue
         found.append(n)
     log("skipped:", ", ".join(f"{k}={v}" for k, v in sorted(reasons.items(), key=lambda x: -x[1])) or "-")
     for n in found:
         log(f"POWER CUT {n['cut_day']}: {n['title'][:80]} <{n['url']}>")
-        if not DRY:
-            st["done"][n["id"]] = dict(n, at=now.isoformat())
+        if not DRY:      # a notice tried again keeps the time it was first found (its tries are counted from then)
+            st["done"][n["id"]] = dict(n, at=(st["done"].get(n["id"]) or {}).get("at") or now.isoformat())
     if not found:
         log("no new power-cut notice")
     URLS.parent.mkdir(parents=True, exist_ok=True)
@@ -493,7 +520,7 @@ def cmd_verify():
     district, no text ...) or a duplicate of a POSTED cut (same day + same areas) is skipped."""
     st = load()
     now = datetime.datetime.now(IST)
-    want = {k: v for k, v in st.get("done", {}).items() if v.get("at", "") >= (now - datetime.timedelta(hours=12)).isoformat()}
+    want = tracked(st, now)
     if not want:
         log("verify: nothing written")
         return 0
@@ -528,11 +555,12 @@ def cmd_verify():
             bad[k] = f"the writer failed ({why[:80]}) - written again while the cut is ahead"
             continue
         if kind == "dup":
-            cover = covered_by_posted(n, rows)
-            if cover:
+            cover, missing = posted_cover(n, rows)
+            if cover and not missing:
                 log(f"   SKIPPED {k}: the same cut is posted ({cover}) - {n['title'][:60]}")
                 continue
-            bad[k] = f"refused as a duplicate, but no posted cut has this day + these areas ({why[:80]})"
+            bad[k] = (f"refused as a duplicate, but no posted cut of this day names {', '.join(missing[:6])}" if missing else
+                      "refused as a duplicate, but no posted cut has this day + these areas") + f" ({why[:80]})"
             continue
         if why:
             log(f"   SKIPPED {k}: {why[:150]} - {n['title'][:60]}")      # never posted on purpose - not a failure
@@ -540,7 +568,8 @@ def cmd_verify():
         bad[k] = v
     log(f"verify: {len(stat) - len(bad)} of {len(stat)} power cuts posted")
     for k, v in bad.items():
-        log(f"   NOT POSTED {k}: {v} - {want[k]['title'][:60]}")
+        n_ = (st.get("retried", {}).get(k) or {}).get("n", 0)
+        log(f"   NOT POSTED {k}: {v}{f' - tried again {n_} time(s)' if n_ else ''} - {want[k]['title'][:60]}")
     return 3 if bad else 0
 
 
@@ -564,27 +593,68 @@ def _row_posted(r):
     return any(str(v).startswith("http") for k, v in r.items() if k.endswith("_link")) or str(r.get("post_status") or "").lower().startswith(("posted", "partly"))
 
 
-def covered_by_posted(n, rows):
-    """the story id of a POSTED power cut with the same cut day that names the same areas as notice `n` ('' = none): a duplicate refusal
-    is right only then. A notice that names no area is covered by any posted cut of that day."""
+def tracked(st, now):
+    """owner 14 Dec: the notices verify / rewrite follow - every one found in the last 12 hours AND every one whose cut is still ahead
+    (a notice tried again stays here until it is posted or its cut is over)"""
+    since, today = (now - datetime.timedelta(hours=12)).isoformat(), now.date().isoformat()
+    return {k: v for k, v in st.get("done", {}).items()
+            if v.get("at", "") >= since or max([str(v.get("cut_day") or "")] + [str(x) for x in v.get("days") or []]) >= today}
+
+
+def _script(r):
+    """owner 14 Dec (Coimbatore Ce68c8bd / RN-1198): the bridge's 'recent' rows carry no caption / script - the posted story's script is
+    read from its prebuilt file, the same text the writer's duplicate check uses (collect._filed_script / post.script_of)"""
+    if r.get("reel_script"):
+        return str(r["reel_script"])
+    try:
+        sys.path.insert(0, str(HERE.parent / "poster"))
+        import post
+        return str(post.script_of(r) or "")
+    except Exception:
+        return ""
+
+
+_DISTRICTS = ("கோவை", "கோயம்புத்தூர்", "ஈரோடு", "கரூர்", "சேலம்", "திருப்பூர்", "திருச்சி", "நாமக்கல்")
+
+
+def posted_cut_areas(day, rows):
+    """([story ids], areas) of the POSTED power cuts of cut day `day` (iso) - headline + caption + script (prebuilt file)"""
     F = fr()
-    if n.get("multi") and n.get("subs"):      # owner 22:32: every substation of the notice is filed (posted) for its day
-        import cutsplit
-        frows = cutsplit._filed_rows([r for r in rows if _row_posted(r)])
-        if frows and all(cutsplit.sub_covered(datetime.date.fromisoformat(sb["day"]), sb, frows) for sb in n["subs"]):
-            return "posted stories"
-    mine = set(n.get("areas") or []) or set(allnews.places_in(n.get("title") or ""))
+    ids, areas = [], set()
     for r in rows:
         head = str(r.get("headline_ta") or "")
         if not _row_posted(r) or not F.is_power_cut(head):
             continue
         d, _ = F.cut_day(head, r.get("published") or r.get("researched"))
-        if not d or d.isoformat() != n.get("cut_day"):
+        if not d or d.isoformat() != day:
             continue
-        theirs = set(allnews.places_in(" ".join(str(r.get(x) or "") for x in ("headline_ta", "caption", "reel_script"))))
-        if not mine or mine & theirs:
-            return str(r.get("story_id") or "a posted story")
-    return ""
+        ids.append(str(r.get("story_id") or "a posted story"))
+        areas |= set(allnews.places_in(" ".join([head, str(r.get("caption") or ""), _script(r)])))
+    return ids, areas
+
+
+def posted_cover(n, rows):
+    """(story ids, areas of notice `n` that NO posted cut of its day names). owner 14 Dec: duplicates per AREA + DAY - a duplicate
+    refusal is right only when every area of the notice is in a posted cut of that day; a notice that names no area is covered by any"""
+    if n.get("multi") and n.get("subs"):      # owner 22:32: every substation of the notice is filed (posted) for its day
+        import cutsplit
+        posted = [dict(r, reel_script=_script(r)) for r in rows if _row_posted(r)]
+        frows = cutsplit._filed_rows(posted)
+        left = [sb for sb in n["subs"] if not (frows and cutsplit.sub_covered(datetime.date.fromisoformat(sb["day"]), sb, frows))]
+        return ("posted stories" if len(left) < len(n["subs"]) else ""), [a for sb in left for a in sb.get("areas") or []][:12]
+    own = tuple(getattr(allnews, "SECTION_NAMES", ()) or ()) + tuple(getattr(allnews, "OWN_NAMES", ()) or ()) + _DISTRICTS
+    mine = {a for a in (n.get("areas") or allnews.places_in(n.get("title") or "")) if not str(a).startswith(own)}
+    ids, theirs = posted_cut_areas(n.get("cut_day"), rows)
+    if not ids:
+        return "", sorted(mine)
+    return ", ".join(ids[:3]), sorted(mine - theirs)
+
+
+def covered_by_posted(n, rows):
+    """the story id(s) of the POSTED power cuts of the same cut day that name EVERY area of notice `n` ('' = none): a duplicate refusal
+    is right only then"""
+    cover, missing = posted_cover(n, rows)
+    return cover if cover and not missing else ""
 
 
 def cmd_rewrite():
@@ -592,7 +662,7 @@ def cmd_rewrite():
     REWRITE_MAX times per notice. Writes their links to powercut_urls.txt (empty = nothing to write)."""
     st = load()
     now = datetime.datetime.now(IST)
-    want = {k: v for k, v in st.get("done", {}).items() if v.get("at", "") >= (now - datetime.timedelta(hours=12)).isoformat()}
+    want = tracked(st, now)
     out = []
     if want:
         rows = []

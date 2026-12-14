@@ -89,6 +89,9 @@ def ages(text):
         new = re.sub(W + r"(,?)\s?" + A + r"(?=\s*[,;.)\"\-–]|\s*என|\s*$)", lambda m: m.group(0) if _age_kept(m.group(3)) else m.group(1), new)
         # 'முருகன், 29 வயது ஆகியோரை' -> 'முருகன் ஆகியோரை'
         new = re.sub(W + r",\s?" + A + r"\s+(?=(?:<b>)?[஀-௿])", lambda m: m.group(0) if _age_kept(m.group(2)) else m.group(1) + " ", new)
+        # owner 14 Dec: 'சுமார் 45 வயது மதிக்கத்தக்க ஆண்' -> 'ஆண்' - the whole estimate goes, never 'சுமார் மதிக்கத்தக்க ஆண்'
+        new = re.sub(r"(?:(?<![\u0B80-\u0BFF])(?:சுமார்|ஏறத்தாழ|கிட்டத்தட்ட)\s+)?(?<![\d.,])" + B + r"(\d{1,2})\s?(?:வயதுடைய|வயதான|வயது)" + E
+                     + r"(?:\s+(?:மதிக்கத்\s?தக்க|மதிக்கதக்க))?\s+(?=(?:<b>)?[஀-௿])", lambda m: m.group(0) if _age_kept(m.group(1)) else "", new)
         # '40 வயது சுப்பிரமணி' / '<b>25 வயது</b> இளைஞர்' / '23 வயது <b>நவீன்</b>'
         new = re.sub(r"(?<![\d.,])" + B + r"(\d{1,2})\s?(?:வயதுடைய|வயதான|வயது)" + E + r"\s+(?=(?:<b>)?[஀-௿])",
                      lambda m: m.group(0) if _age_kept(m.group(1)) else "", new)

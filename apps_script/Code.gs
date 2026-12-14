@@ -9,6 +9,7 @@
  *
  * Setup (once): see README.md in the GitHub repository, section "Apps Script".
  * Script properties used: BRIDGE_KEY, IG_TOKEN_TRICHY, (auto) VOICE_FOLDER_ID, optional ALLOWED_SENDERS
+ * owner 14 Dec: optional CLOUDINARY_CLOUD, CLOUDINARY_PRESET (Cloudinary; the values in the code are only the fallback)
  * E-mail subjects use the tag TRICHY360 (not NEWS360) so the Namakkal bridge never reads Trichy mails and the other way round.
  */
 // ---- OWNER SETS THESE (new Google account for Trichy 360; never the Namakkal Sheet / folder / Gmail) ----
@@ -39,10 +40,29 @@ function json_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
 function props_() { return PropertiesService.getScriptProperties(); }
+// owner 14 Dec: the key is compared in constant time (SHA-256 of both, every byte looked at) and may also come in the JSON body
+// of a POST ({"key": ...}) so it stays out of URLs and logs; the old ?key= in the URL still works for the current callers
+function keyEq_(given, key) {
+  given = String(given || ''); key = String(key || '');
+  if (!given || !key) return false;
+  var a = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, given, Utilities.Charset.UTF_8);
+  var b = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, key, Utilities.Charset.UTF_8);
+  var diff = 0;
+  for (var i = 0; i < a.length; i++) diff |= (a[i] ^ b[i]);
+  return diff === 0;
+}
 function authorized_(e) {
   var key = props_().getProperty('BRIDGE_KEY');
-  return key && e && e.parameter && e.parameter.key === key;
+  if (!key || !e) return false;
+  if (e.parameter && keyEq_(e.parameter.key, key)) return true;
+  if (e.postData && e.postData.contents) {
+    try { return keyEq_(JSON.parse(e.postData.contents).key, key); } catch (err) { return false; }
+  }
+  return false;
 }
+// owner 14 Dec: Cloudinary account from Script properties CLOUDINARY_CLOUD / CLOUDINARY_PRESET; the values above are only the fallback
+function cloudName_() { return props_().getProperty('CLOUDINARY_CLOUD') || CLOUD_NAME; }
+function uploadPreset_() { return props_().getProperty('CLOUDINARY_PRESET') || UPLOAD_PRESET; }
 function sheet_() {      // 12 Nov: a brand-new Log Sheet has only "Sheet1" - create the News tab (with its 31 column names) instead of failing
   var ss = SpreadsheetApp.openById(SHEET_ID), sh = ss.getSheetByName(TAB);
   if (!sh) {
@@ -83,6 +103,7 @@ function doPost(e) {
   lock.waitLock(30000);
   try {
     var body = JSON.parse(e.postData.contents);
+    delete body.key;      // owner 14 Dec: the key (when sent in the body) is never passed on or saved
     if (body.action === 'commentNew') return json_(commentNew_(body));
     if (body.action === 'posted') return json_(posted_(body));
     if (body.action === 'error') return json_(error_(body));
@@ -165,6 +186,8 @@ function carouselOff_(r) {
 
 // ------------------------------------------------------------------ tokens
 function token_(page) {
+  // owner 14 Dec: only a plain page name (the posting jobs still need the token; never any other Script property)
+  if (!/^[A-Za-z0-9_]{1,40}$/.test(String(page || ''))) throw new Error('bad page');
   var t = props_().getProperty('IG_TOKEN_' + String(page).toUpperCase());
   if (!t) throw new Error('No Instagram token saved for ' + page);
   return t;
@@ -539,9 +562,9 @@ function allFiles_(msg, report) {
 }
 
 function uploadVideo_(blob, story) {
-  var res = UrlFetchApp.fetch('https://api.cloudinary.com/v1_1/' + CLOUD_NAME + '/video/upload', {
+  var res = UrlFetchApp.fetch('https://api.cloudinary.com/v1_1/' + cloudName_() + '/video/upload', {
     method: 'post', muteHttpExceptions: true,
-    payload: { file: blob, upload_preset: UPLOAD_PRESET, folder: 'trichy360/ready/' + story, resource_type: 'video' }
+    payload: { file: blob, upload_preset: uploadPreset_(), folder: 'trichy360/ready/' + story, resource_type: 'video' }
   });
   var d = JSON.parse(res.getContentText());
   if (!d.secure_url) throw new Error('Video upload failed for ' + story + ': ' + res.getContentText().slice(0, 300));
@@ -820,9 +843,9 @@ function promptCount_(r) {
 }
 
 function uploadImage_(blob, story) {
-  var res = UrlFetchApp.fetch('https://api.cloudinary.com/v1_1/' + CLOUD_NAME + '/image/upload', {
+  var res = UrlFetchApp.fetch('https://api.cloudinary.com/v1_1/' + cloudName_() + '/image/upload', {
     method: 'post', muteHttpExceptions: true,
-    payload: { file: blob, upload_preset: UPLOAD_PRESET, folder: 'trichy360/src/' + story }
+    payload: { file: blob, upload_preset: uploadPreset_(), folder: 'trichy360/src/' + story }
   });
   var d = JSON.parse(res.getContentText());
   if (!d.secure_url) throw new Error('Image upload failed for ' + story + ': ' + res.getContentText().slice(0, 300));
@@ -1189,11 +1212,11 @@ function pickStatus_(round) {
 }
 
 // the older check-box page (kept so an old e-mail link still answers)
+// owner 14 Dec: plain text, never an HtmlService page - any HtmlService page of this project lets a visitor run every public
+// function (setup, processReplies, reprocessRecent, refreshTokens, commentPoll ...) as the owner through google.script.run.
+// The old submitPicks callback is gone with it (the picks are a Google Form since 1 Nov).
 function pickPage_(e) {
-  return HtmlService.createHtmlOutput('<p style="font-family:Arial;font-size:18px">புதிய மின்னஞ்சலில் உள்ள Google Form இணைப்பைப் பயன்படுத்துங்கள்.</p>');
-}
-function submitPicks(round, token, ids) {
-  return 'புதிய மின்னஞ்சலில் உள்ள Google Form இணைப்பைப் பயன்படுத்துங்கள்.';
+  return ContentService.createTextOutput('புதிய மின்னஞ்சலில் உள்ள Google Form இணைப்பைப் பயன்படுத்துங்கள்.').setMimeType(ContentService.MimeType.TEXT);
 }
 
 // ------------------------------------------------------------------ comment replies (owner 11 Nov) - GOOGLE FORM, like the news picks

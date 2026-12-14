@@ -571,6 +571,79 @@ _SECTION_HEAD = re.compile(r'(?:^|(?<=[\s.,;:|>\-–"]))(' + "|".join(sorted(TN_
                            r'(?:\s*(?:மாவட்டத்தில்|மாவட்டம்)\s*(?:பகுதிகள்)?\s*[:\-–]?|\s*(?:மின்\s*தடை|மின்தடை|மின்வெட்டு)?\s*(?:பகுதிகள்)?\s*"?\s*[:\-–])')
 
 
+def _hours_in(text):
+    """True when a text gives the cut's time ('காலை 9 மணி முதல் மாலை 4 மணி வரை', 'காலை 10 – மாலை 3', '9 am to 5 pm')"""
+    try:
+        import sys as _s
+        p = str(Path(__file__).resolve().parent.parent / "poster")
+        if p not in _s.path:
+            _s.path.append(p)
+        import freshness
+        return any(freshness.cut_window(text or ""))
+    except Exception:
+        return bool(re.search(r"\d\s*(?:மணி|முதல்)", text or ""))
+
+
+def _list_day(text, published=""):
+    """the cut day (iso) a state-wide list is for ('நாளை (15.12.2026)', 'டிசம்பர் 15') - '' when unknown"""
+    try:
+        import sys as _s
+        p = str(Path(__file__).resolve().parent.parent / "poster")
+        if p not in _s.path:
+            _s.path.append(p)
+        import cutdate
+        d, _ = cutdate.text_cut_day(text, published)
+        return d.isoformat() if d else ""
+    except Exception:
+        return ""
+
+
+def _paper_hours(day, areas):
+    """owner 14 Dec (Samayam's district lists print no hours - such a cut posted without its time line): {hours: [areas]} - the hours
+    the district papers' own notices of that cut day print for these areas, from the power-cut check's list (archive/powercut_state.json,
+    committed: the post run's fact check reads the same file - no paper is opened here). A notice (or one substation of it) counts only
+    when 2+ of the areas are in it (the one area of a 1-area list). Papers in the power-cut check's order; the first one wins."""
+    if not day or not areas:
+        return {}
+    try:
+        st = json.loads((Path(__file__).resolve().parent / "archive" / "powercut_state.json").read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+    try:
+        import powercut
+        rank = powercut.site_rank
+    except Exception:
+        rank = lambda u: 9
+    canon = lambda x: places_in(x) or {_place_norm(str(x)).strip()}
+    notes = sorted((v for v in (st.get("done") or {}).values()
+                    if day in [str(v.get("cut_day") or "")] + [str(x) for x in v.get("days") or []] and SECTION_MARK not in str(v.get("url") or "")),
+                   key=lambda v: rank(str(v.get("url") or "")))
+    left = [a for a in dict.fromkeys(x.strip(' ."') for x in areas) if len(a) >= 3]
+    got = {}
+    for v in notes:
+        parts = ([(sb.get("hours") or v.get("hours"), sb.get("areas") or []) for sb in v.get("subs") or [] if str(sb.get("day") or day) == day]
+                 or [(v.get("hours"), v.get("areas") or [])])
+        for hrs, ars in parts:
+            if not hrs or not left:
+                continue
+            keys = set().union(*[canon(a) for a in ars]) if ars else set()
+            hit = [a for a in left if canon(a) & keys]
+            if len(hit) >= min(2, len(left)):
+                got.setdefault(str(hrs), []).extend(hit)
+                left = [a for a in left if a not in hit]
+    return got
+
+
+def _synopsis(url):
+    """the page's own summary line (og:description / description) - Samayam prints the state-wide hours only there"""
+    try:
+        h = _get(url, timeout=20).text
+        m = re.search(r'(?:property="og:description"|name="description")\s+content="([^"]+)"', h)
+        return re.sub(r"\s+", " ", html.unescape(m.group(1))).strip() if m else ""
+    except Exception:
+        return ""
+
+
 def district_section(url, names=None):
     """the article at url (a state-wide power-cut list) cut down to its intro (date, hours) and the part about OUR district.
     No such part -> the original title with an empty text (the power-cut check then refuses it as 'not this district')."""
@@ -599,7 +672,24 @@ def district_section(url, names=None):
     areas = [x.strip(' "') for x in re.split(r"[,،;]\s*", part)]
     name = m.group(1)
     new_title = f"{name} மாவட்டத்தில் {when.group(0) if when else 'நாளை'} மின்தடை: {', '.join(a.strip() for a in areas[:4] if a.strip())}"
-    body = (intro + "\n" if intro else "") + f"{name} மாவட்டம் - மின்தடை ஏற்படும் பகுதிகள்: {part}."
+    # owner 14 Dec (the power-cut format needs the time line; Samayam's lists print no hours in the body): 1) the hours of the same areas
+    # from the district papers' own notices of that day (the power-cut check's list); 2) else the page's own summary line. Never holds a
+    # power cut: no hours found = the list as before
+    extra = ""
+    if not _hours_in(intro + " " + part):
+        try:
+            got = _paper_hours(_list_day(title + " " + text[:300], art.get("published") or ""), areas)
+        except Exception as e:
+            print("power-cut hours from the papers skipped:", str(e)[:120])
+            got = {}
+        extra = " ".join(f"{', '.join(a)} ஆகிய பகுதிகளில் {h} மின்தடை (மின்வாரிய அறிவிப்பு)." for h, a in got.items())
+        if got:
+            print("power-cut hours from the papers:", "; ".join(f"{h}: {len(a)} areas" for h, a in got.items()))
+        else:
+            desc = _synopsis(base)
+            if _hours_in(desc) and not any(d in desc for d in others):
+                intro = (desc + " " + intro).strip()
+    body = (intro + "\n" if intro else "") + f"{name} மாவட்டம் - மின்தடை ஏற்படும் பகுதிகள்: {part}." + ("\n" + extra if extra else "")
     return dict(art, url=url, title=new_title[:200], text=body)
 
 

@@ -129,11 +129,16 @@ def build(row, art, n_images, today=None):
     short = f"{SHORT[day.month - 1]}{day.day}".replace("  ", " ")
     lead = f"{areas[0]} உள்ளிட்ட பகுதிகளில்" if len(areas) > 1 else f"{areas[0]} பகுதியில்"
     wide = f"{district} மாவட்டத்தில்" if district else lead      # owner 14 Dec (Kovai Minnal 3,562 vs our 903 views): the district first
-    dw_ = {1: "நாளை", 2: "நாளை மறுநாள்"}.get((day - today).days, "")      # owner 14 Dec: near days by name with the date, far days by date
+    dw_ = {0: "இன்று", 1: "நாளை", 2: "நாளை மறுநாள்"}.get((day - today).days, "")      # owner 14 Dec: near days by name with the date, far days by date
     dwhen = f"{MONTHS[day.month - 1]} {day.day}"
-    dtext = f"{dw_} ({dwhen})" if dw_ else dwhen
-    head = f"{wide} {dtext} மின்தடை: {tm[1]}" if district else f"{lead} {dtext} மின்தடை"
-    script = [f"{wide} {dw_ or dwhen} மின்தடை.", "பராமரிப்பு பணி காரணமாக இந்த மின்தடை."]      # sentence 1 becomes "<district> <main area> பகுதியில் நாளை மின்தடை." (cutshare.voice_open)
+    dtext = (f"({dwhen}) {dw_}" if dw_ == "நாளை மறுநாள்" else f"{dw_} ({dwhen})") if dw_ else dwhen      # owner 14 Dec: '(டிசம்பர் 16) நாளை மறுநாள்'
+    head = f"{wide if district else lead} {dtext} மின்தடை"      # owner 14 Dec: the time is on screen only (cover hl2)
+    try:      # owner 14 Dec: the notice's own reason when it names one
+        import cutshare as _C
+        reason = _C.reason_line({"caption": text[:4000]})
+    except Exception:
+        reason = "பராமரிப்பு பணி காரணமாக இந்த மின்தடை."
+    script = [f"{wide} {dw_ or dwhen} மின்தடை.", reason]      # owner 14 Dec: opening, reason, the areas - no count, no time
 
     script.append(", ".join(areas) + ".")
     if _follow(row):
@@ -146,7 +151,8 @@ def build(row, art, n_images, today=None):
     if slides is None:
         return None, f"too few facts for {int(n_images) - 1} slides"
     loc_tail = str(row.get("location") or "").split(",")[-1].strip()
-    spec = {"v": 3, "cat": "மின்தடை", "loc": areas[0], "hl1": _cover(areas, short), "hl2": tm[1] + " வரை", "slides": slides}
+    spec = {"v": 3, "cat": "மின்தடை", "loc": areas[0], "hl1": head if len(head) <= 64 else _cover(areas, short), "hl2": tm[0] if len(tm[0]) <= 44 else tm[1] + " வரை",
+            "slides": slides}      # owner 14 Dec: big headline, the time below it
     fixed = {"headline_ta": head, "headline_en": f"Power shutdown on {day:%d %b}: {len(areas)} area(s) listed in the notice",
              "caption": caption, "reel_script": " ".join(script),
              "location": f"{areas[0]}, {loc_tail}" if loc_tail and loc_tail != areas[0] else areas[0],
@@ -159,7 +165,8 @@ def build(row, art, n_images, today=None):
         cutshare.apply(tmp, now=datetime.datetime.combine(today, datetime.datetime.now(F.IST).timetz()) if today else None)
         if tmp.get("_late"):
             return None, tmp["_late"]
-        fixed.update(headline_ta=tmp["tamil_headline"], reel_script=tmp["reel_script"], caption=tmp["caption"], slides_spec=tmp["slides_spec"])
+        fixed.update(headline_ta=tmp["tamil_headline"], reel_script=tmp["reel_script"], caption=tmp["caption"], slides_spec=tmp["slides_spec"],
+                     headline_en=tmp.get("english_headline") or fixed["headline_en"])      # owner 14 Dec: with the time ('10 am to 3 pm')
     except Exception as e:
         print("power-cut share lines not added:", str(e)[:120])
     return fixed, ""

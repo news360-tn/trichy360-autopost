@@ -1,0 +1,19 @@
+# owner 14 Dec: bot state files are merged key by key when two runs save them at once (tools/json_merge.py, set up by
+# tools/push_state.sh), so neither run's records are lost. Without the driver config git uses its normal text merge.
+research_free/archive/*.json merge=jsonmerge
+research_free/learned.json merge=jsonmerge
+poster/*.json merge=jsonmerge
+poster/prebuilt/*.json merge=jsonmerge
+poster/fb_posted/*.json merge=jsonmerge
+poster/yt_uploaded/*.json merge=jsonmerge
+poster/expired/*.json merge=jsonmerge
+poster/posted/*.json merge=jsonmerge
+poster/fixed/*.json merge=jsonmerge
+poster/insights/*.json merge=jsonmerge
+poster/lowcar_state/*.json merge=jsonmerge
+poster/probe/*.json merge=jsonmerge
+goldrate/state/*.json merge=jsonmerge
+rasipalan/state/*.json merge=jsonmerge
+jobs/state/*.json merge=jsonmerge
+# the owner's settings file keeps the normal text merge, so a clash stays visible
+poster/config.json merge

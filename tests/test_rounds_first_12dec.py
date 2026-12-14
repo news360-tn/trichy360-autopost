@@ -42,12 +42,13 @@ class RoundsFirst12Dec(unittest.TestCase):
     def test_posts_when_ready_night_waits_power_cut_any_hour(self):
         news = {"headline_ta": "பள்ளி ஆண்டு விழா", "category": "கல்வி"}
         cut = {"headline_ta": "நாளை மின்தடை", "category": "மின் தடை"}
-        with mock.patch.dict(post.CONFIG, {"prime_time": CFG["prime_time"]}), mock.patch.object(post, "age_hours", return_value=1.0):
-            for h, m in ((5, 45), (9, 0), (12, 30), (13, 0), (22, 30), (23, 59)):
-                self.assertEqual(post.prime_wait(news, at(h, m)), "", (h, m))
-            for h, m in ((0, 30), (3, 0), (5, 44)):
-                self.assertIn("05:45", post.prime_wait(news, at(h, m)), (h, m))
-                self.assertEqual(post.prime_wait(cut, at(h, m)), "", (h, m))
+        for age in (1.0, 30.0):      # owner 14 Dec: also a news older than max_wait_hours (18) - it waited all day and still never posts at night
+            with mock.patch.dict(post.CONFIG, {"prime_time": CFG["prime_time"]}), mock.patch.object(post, "age_hours", return_value=age):
+                for h, m in ((5, 45), (9, 0), (12, 30), (13, 0), (22, 30), (23, 59)):
+                    self.assertEqual(post.prime_wait(news, at(h, m)), "", (h, m, age))
+                for h, m in ((0, 5), (0, 30), (3, 0), (5, 44)):
+                    self.assertIn("05:45", post.prime_wait(news, at(h, m)), (h, m, age))
+                    self.assertEqual(post.prime_wait(cut, at(h, m)), "", (h, m, age))
         self.assertFalse(CFG["prime_time"]["pace"]["enabled"])
 
     def test_round_restarted_15_min_late(self):

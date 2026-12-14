@@ -38,8 +38,8 @@ class Marking(unittest.TestCase):
 
     def test_auto_images_marks_ai_not_real(self):
         src = (ROOT / "poster" / "post.py").read_text(encoding="utf-8")
-        self.assertIn('urls.append(ai_link(upload(f, "image")))', src)
-        self.assertIn('"images": [ai_link(upload(f, "image"))]', src)
+        # owner 14 Dec: the link is kept first (a failed setImages re-uses it) - the wide picture and the normal picture
+        self.assertEqual(src.count('u = ai_link(upload(f, "image"))'), 2)
         real = src[src.index('f = work / f"real_{k}.jpg"'):][:200]
         self.assertNotIn("ai_link", real)
 

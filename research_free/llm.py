@@ -13,6 +13,26 @@ GEMINI_MODELS = ["gemini-3.6-flash", "gemini-3.5-flash"]      # only used when t
 GROQ_MODELS = ["llama-3.3-70b-versatile"]
 OR_BLOCK = ["flint", "recursive", "lite", "tiny", "mini", "1b", "3b", "7b", "8b"]   # weak models write broken Tamil
 LOG = []
+GROQ_FIT = {}      # owner 14 Dec: groq model -> most tokens one request may carry (context window from the model list, or the
+                   # per-minute limit a 413 named) - a prompt that cannot fit is not sent (allam-2-7b 400, qwen 413 in the logs)
+GROQ_ANSWER = 1500      # tokens kept free for the answer
+
+
+class TooLong(RuntimeError):
+    """the prompt does not fit this model - skipped before calling, the model stays usable for shorter prompts"""
+
+
+def _tokens(*texts):
+    """rough token count of a prompt (Tamil is about one token per letter): UTF-8 bytes / 3"""
+    return sum(len((t or "").encode("utf-8")) for t in texts) // 3 + 1
+
+
+def _groq_learn(model, text, sent):
+    """remember a size refusal: 'Limit 8000, Requested 12000' (413) or 'reduce the length' (400) for the next prompts"""
+    m = re.search(r"Limit (\d+), Requested (\d+)", text or "")
+    lim = int(m.group(1)) if m else (sent - 1 if "reduce the length" in (text or "").lower() else 0)
+    if lim > 0:
+        GROQ_FIT[model] = min(GROQ_FIT.get(model, lim), lim)
 
 
 def _log(msg):
@@ -50,10 +70,19 @@ def _gemini(model, system, user, key):
 
 
 def _groq(model, system, user, key):
+    lim = GROQ_FIT.get(model)
+    if lim and _tokens(system, user) + GROQ_ANSWER > lim:      # owner 14 Dec: too long for this model - the short prompt, or not sent
+        cut = user.find("\n\nTODAY (IST):")
+        if cut > 0 and _tokens(system, user[cut:]) + GROQ_ANSWER <= lim:
+            user = user[cut:].lstrip()
+        else:
+            raise TooLong(f"groq {model}: prompt ~{_tokens(system, user)} tokens, model takes {lim} - not sent")
     r = requests.post("https://api.groq.com/openai/v1/chat/completions",
                       headers={"Authorization": f"Bearer {key}"},
                       json={"model": model, "temperature": 0.3, "response_format": {"type": "json_object"},
                             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}, timeout=60)
+    if r.status_code in (400, 413, 429) and ("too large" in r.text.lower() or "reduce the length" in r.text.lower()):
+        _groq_learn(model, r.text, _tokens(system, user))
     if r.status_code == 413 or (r.status_code == 429 and "request too large" in r.text.lower()):
         cut = user.find("\n\nTODAY (IST):")      # owner 30 Oct: Groq rejects our long prompt - the same rules and article, without the examples
         if cut > 0:
@@ -90,7 +119,11 @@ def groq_models(key):
     try:
         r = requests.get("https://api.groq.com/openai/v1/models", headers={"Authorization": f"Bearer {key}"}, timeout=40)
         r.raise_for_status()
-        ids = [m["id"] for m in r.json().get("data", []) if not any(x in m["id"] for x in ("whisper", "guard", "tts", "orpheus", "playai", "embed", "distil"))]
+        data = r.json().get("data", [])
+        ids = [m["id"] for m in data if not any(x in m["id"] for x in ("whisper", "guard", "tts", "orpheus", "playai", "embed", "distil"))]
+        for m in data:      # owner 14 Dec: the context window decides which prompts a model can take
+            if str(m.get("context_window") or "").isdigit():
+                GROQ_FIT[m["id"]] = min(GROQ_FIT.get(m["id"], int(m["context_window"])), int(m["context_window"]))
         ids.sort(key=lambda i: min([k for k, p in enumerate(("llama-3.3", "llama-4", "gpt-oss-120b", "qwen", "kimi", "llama")) if p in i] or [99]))
         _log("groq models: " + ", ".join(ids[:5]))
         return ids[:3] or GROQ_MODELS      # owner 12 Dec: one more Groq model before the paid backup
@@ -228,6 +261,10 @@ def ask_json(system, user, tries_per_model=1):
                 _log(f"ok {provider}/{model} ({int(took)}s)")
                 PREFERRED[0] = (provider, model)
                 return data, f"{provider}/{model}"
+            except TooLong as e:      # owner 14 Dec: not sent - the next model (this one stays usable for shorter prompts)
+                last = e
+                _log(f"skip {provider}/{model}: {str(e)[:120]}")
+                break
             except Exception as e:
                 last = e
                 msg = str(e)
@@ -242,7 +279,7 @@ def ask_json(system, user, tries_per_model=1):
                     DEAD[(provider, model)] = time.time() + 6 * 3600      # daily quota is gone: skip it for the rest of the round
                     _log(f"dead for this round: {provider}/{model}")
                     break
-                if " 413" in msg or "request too large" in low:      # owner 12 Dec: refused even with the short prompt - next model,
+                if " 413" in msg or "request too large" in low or "reduce the length" in low:      # owner 12 Dec: refused even with the short prompt - next model,
                     DEAD[(provider, model)] = time.time() + 1800        # and not again for 30 min (it refused the next story too)
                     _log(f"too large for {provider}/{model} - skipped for 30 min")
                     break
@@ -264,11 +301,12 @@ def ask_json(system, user, tries_per_model=1):
 
 # ---- Claude (paid backup, owner 29 Oct for Trichy): ONLY when every free model failed or hit its limit. Needs ANTHROPIC_API_KEY.
 CLAUDE_CALLS = [0]
-CLAUDE_MAX = int(os.environ.get("CLAUDE_MAX_CALLS", "100000"))   # owner decision 24 Oct: no per-run limit; cost checked after one month       # cost guard per run
+CLAUDE_MAX = int(os.environ.get("CLAUDE_MAX_CALLS", "120"))      # owner 14 Dec: at most 120 paid calls per run unless the workflow sets CLAUDE_MAX_CALLS (was 100000 = no limit)
+CLAUDE_STOP = [""]      # owner 14 Dec: set by a fatal Claude error (no credit, wrong key) - no more Claude calls in this run
 
 
 def claude_available():
-    return bool(os.environ.get("ANTHROPIC_API_KEY")) and CLAUDE_CALLS[0] < CLAUDE_MAX
+    return bool(os.environ.get("ANTHROPIC_API_KEY")) and CLAUDE_CALLS[0] < CLAUDE_MAX and not CLAUDE_STOP[0]
 
 
 CLAUDE_FATAL = re.compile(r"credit balance|invalid x-api-key|authentication_error|permission_error| 401 | 403 ", re.I)
@@ -279,7 +317,9 @@ def claude_fatal(e):
     57 Coimbatore news. The run stops calling Claude and the log says why loudly; the news waits for the next round."""
     if CLAUDE_FATAL.search(" " + str(e) + " "):
         CLAUDE_CALLS[0] = max(CLAUDE_CALLS[0], CLAUDE_MAX)
-        print(f"::error title=Claude backup cannot write::{str(e)[:200]} - the news is kept for the next round", flush=True)
+        if not CLAUDE_STOP[0]:      # owner 14 Dec: one log line per run, not one per story
+            CLAUDE_STOP[0] = str(e)[:200]
+            print(f"::error title=Claude backup cannot write::{str(e)[:200]} - the news is kept for the next round; no more Claude calls in this run", flush=True)
         return True
     return False
 
@@ -314,7 +354,9 @@ def ask_claude(system, user, max_tokens=4000):
             _em = (r.json().get("error") or {}).get("message") or r.text
         except Exception:
             _em = r.text
-        raise RuntimeError(f"anthropic {r.status_code} {str(_em)[:200]}")
+        err = RuntimeError(f"anthropic {r.status_code} {str(_em)[:200]}")
+        claude_fatal(err)      # owner 14 Dec: 'credit balance is too low' (400/429) stops Claude for every caller in this run
+        raise err
     j = r.json()
     text = "".join(b.get("text", "") for b in j.get("content", []) if b.get("type", "text") == "text")
     _log(f"ok anthropic/{model}")

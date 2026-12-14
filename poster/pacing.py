@@ -9,8 +9,8 @@ Nothing waits for "a best time" and can then be missed. A news reel is posted at
   * the gap between two normal news reels (gap): wide in the ordinary hours, closer in the best hours - and never wider than what
     still lets EVERY waiting news go out before the posting day ends. With many news waiting and little time left the gap shrinks
     down to min_gap_min, so the evening empties the queue (the "sweep") instead of leaving news for a tomorrow it may not have.
-  * the order (order): in the lead_min minutes before a best block the weaker news goes first, so the best news is still there
-    when the block opens; at every other time the best news goes first, as before. Urgent news is always first, at any hour.
+  * the order (order): urgent news first, then the oldest ready news first at every hour (owner 14 Dec; the lead time before a best
+    block used to turn the list round, which sent the newest news first).
 
 Numbers come from prime_time.pace; with "enabled": false (or no pace block) posting is exactly as before (posting.spacing_min)."""
 import os
@@ -89,10 +89,12 @@ def order(stories, now, config, first=lambda r: False, age=None):
     front = [r for r in stories if first(r)]
     rest = [r for r in stories if not first(r)]
     old = sorted((r for r in rest if age and (age(r) or 0) >= late), key=lambda r: -(age(r) or 0))
-    if not old and not lead(now, config):
-        return stories      # the usual case: exactly the order post.pick_all gave
+    if not old:
+        return front + rest      # the usual case: the order post.pick_all gave (the oldest first), urgent news in front
     rest = [r for r in rest if r not in old]
-    return front + old + (rest[::-1] if lead(now, config) else rest)
+    # owner 14 Dec (Coimbatore RN-1203 went out while the older RN-1201 / RN-1202 waited): the oldest ready news goes first at every
+    # hour - the lead time before a best block no longer turns the list round (that sent the NEWEST news first)
+    return front + old + rest
 
 
 def between(now, windows):

@@ -80,17 +80,22 @@ def _results(d):
 
 
 def account_insights(uid, tok, page, now=None):
-    """19 Nov: once a day - people reached who follow the page vs who do not (the answer to "why do my followers not see my reels")
-    and the followers' cities. A metric Instagram refuses (new page, permission) is noted and skipped; posting is never touched."""
+    """Daily account-level conversion context: follows/unfollows, profile views,
+    follower/non-follower reach, and follower cities. Meta does not expose reliable
+    follows attribution for an individual Reel; do not invent per-Reel attribution."""
     try:
         try:
             acc = json.load(open(ACCOUNT, encoding="utf-8"))
         except Exception:
             acc = {}
         day = (now or datetime.datetime.now(IST)).date().isoformat()
-        if (acc.get(day) or {}).get(page):
-            return acc[day][page]
-        out = {}
+        existing = (acc.get(day) or {}).get(page) or {}
+        required = ("follows_and_unfollows", "profile_views", "follower_count", "follower_net_change_since_previous_snapshot")
+        if all(k in existing for k in required):
+            return existing
+        # Backfill newly added conversion fields even if this day's older insight
+        # snapshot was already saved before the deployment.
+        out = dict(existing)
         try:
             res, total = _results(post.ig("GET", f"{uid}/insights", tok, metric="reach", period="day", metric_type="total_value",
                                           breakdown="follow_type"))
@@ -98,6 +103,42 @@ def account_insights(uid, tok, page, now=None):
             out["reach_by_follow_type"] = {str((r.get("dimension_values") or ["?"])[0]): r.get("value") for r in res}
         except Exception as e:
             out["reach_error"] = str(e)[:160]
+
+        # Account-level actions are the closest supported conversion signals.
+        # They are daily totals, not attributable to one Reel when several are posted.
+        for metric in ("follows_and_unfollows", "profile_views"):
+            try:
+                res, total = _results(post.ig("GET", f"{uid}/insights", tok, metric=metric, period="day",
+                                              metric_type="total_value"))
+                out[metric] = total
+                if res:
+                    out[metric + "_breakdown"] = {
+                        str((r.get("dimension_values") or ["?"])[0]): r.get("value") for r in res
+                    }
+            except Exception as e:
+                out[metric + "_error"] = str(e)[:160]
+
+        # Compare today's follower snapshot with the latest earlier daily snapshot.
+        try:
+            fpath = os.path.join(HERE, "insights", "followers.json")
+            fol = json.load(open(fpath, encoding="utf-8"))
+            current = ((fol.get(day) or {}).get(page) or {}).get("followers")
+            prior_days = sorted(d for d, pages in fol.items() if d < day and page in pages)
+            out["follower_count"] = current
+            out["follower_net_change_since_previous_snapshot"] = None
+            if current is not None and prior_days:
+                previous = fol[prior_days[-1]][page].get("followers")
+                if previous is not None:
+                    out["follower_net_change_since_previous_snapshot"] = current - previous
+                    out["previous_follower_snapshot_date"] = prior_days[-1]
+        except Exception as e:
+            out["follower_snapshot_error"] = str(e)[:160]
+
+        out["reel_attribution_note"] = (
+            "Account-level daily follows/profile views are not per-Reel attribution. "
+            "When multiple Reels are published on one day, use them as context only; "
+            "do not assign the day's follower gain to a single Reel."
+        )
         try:
             res, _ = _results(post.ig("GET", f"{uid}/insights", tok, metric="follower_demographics", period="lifetime",
                                       metric_type="total_value", breakdown="city"))
@@ -108,12 +149,11 @@ def account_insights(uid, tok, page, now=None):
         acc.setdefault(day, {})[page] = out
         os.makedirs(os.path.dirname(ACCOUNT), exist_ok=True)
         json.dump(acc, open(ACCOUNT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-        print(page, "account insights:", json.dumps(out, ensure_ascii=False)[:300])
+        print(page, "account insights:", json.dumps(out, ensure_ascii=False)[:500])
         return out
     except Exception as e:      # never stop the insights run for this
         print(page, "account insights skipped:", str(e)[:150])
         return {}
-
 
 def read_row(i, page, tok, old, now):
     """the history row of one post, or None when it need not be read this run (final, or 3-7 days old and read in the last 20 h)"""
@@ -179,8 +219,34 @@ def fb_followers(page):
     import facebook
     r = facebook._call("GET", pid, tok, fields="followers_count,fan_count") or {}
     if r.get("followers_count") is None and r.get("fan_count") is None:
-        return None
+        raise RuntimeError("Facebook gave no follower count (page token refused or not allowed yet)")      # owner 14 Dec: not 'secrets missing'
     return {"followers": r.get("followers_count"), "fans": r.get("fan_count")}
+
+
+_REAL_HERE = os.path.abspath(HERE)
+
+
+def once_a_day(key, page, now=None):
+    """owner 14 Dec: True the first time today for this note (poster/insights/notes.json, saved with the insights) - a known, harmless
+    note (e.g. this job has no Facebook secrets; insights.yml reads the Facebook numbers) is printed once a day, not every pick round"""
+    day = (now or datetime.datetime.now(IST)).date().isoformat()
+    if os.environ.get("PYTEST_CURRENT_TEST") and os.path.abspath(HERE) == _REAL_HERE:
+        return True      # a test never writes the real notes file
+    fpath = os.path.join(HERE, "insights", "notes.json")
+    try:
+        notes = json.load(open(fpath, encoding="utf-8"))
+    except Exception:
+        notes = {}
+    k = f"{key}:{page}"
+    if notes.get(k) == day:
+        return False
+    notes[k] = day
+    try:
+        os.makedirs(os.path.dirname(fpath), exist_ok=True)
+        json.dump(notes, open(fpath, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    except Exception:
+        pass
+    return True
 
 
 def main():
@@ -217,8 +283,8 @@ def main():
                     fol.setdefault(datetime.datetime.now(IST).date().isoformat(), {})[page] = fbf
                     json.dump(fol, open(fpath, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
                     print(page, "Facebook followers:", fbf.get("followers"), "likes:", fbf.get("fans"))
-                else:
-                    print(page, "Facebook followers not read (page secrets missing or not allowed yet)")
+                elif once_a_day("fb_followers_no_secrets", page):      # owner 14 Dec: pick.yml has no Facebook secrets - once a day, not every round
+                    print(page, "Facebook followers: not read in this job (no Facebook page secrets here; the daily insights run reads them)")
             except Exception as e:
                 print(page, "Facebook followers not read:", str(e)[:150])
             account_insights(uid, tok, page)      # 19 Nov: follower / non-follower reach + follower cities, once a day

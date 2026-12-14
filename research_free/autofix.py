@@ -100,15 +100,17 @@ def candidates(rows, now):
             continue
         if all(post.page_done(row, p) for p in post.pages_of(row)):
             continue
+        # owner 14 Dec (Coimbatore RN-483, a weeks-old held power cut: every run opened its covaimail link again - 403 / 429): a story
+        # past its posting time is left out BEFORE the hold check, which may open the article
+        cut_ = is_power_cut(row)
+        if cut_ and not power_cut_still_ahead(row, now):
+            continue
+        if not cut_:
+            nd = freshness.news_date(row.get("published"), row.get("source"), None)
+            if not nd or (today - nd).days > 1:      # today's and yesterday's news only (the posting rule)
+                continue
         why = post.news_hold(row) or ""
         if not why.startswith(("held: fact-check problems", "held: voice script too short")):      # owner 13 Dec: short scripts too
-            continue
-        if is_power_cut(row):
-            if power_cut_still_ahead(row, now):
-                out.append(row)
-            continue
-        nd = freshness.news_date(row.get("published"), row.get("source"), None)
-        if not nd or (today - nd).days > 1:      # today's and yesterday's news only (the posting rule)
             continue
         out.append(row)
     return sorted(out, key=lambda r: (not is_power_cut(r), not is_must(r)))      # power cuts first, then MUST topics (owner 13 Dec)

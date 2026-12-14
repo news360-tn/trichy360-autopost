@@ -9,7 +9,9 @@ TA_ABB = {"ஜன": 1, "பிப்": 2, "மார்": 3, "ஏப்": 4, "�
 TRIGGER = re.compile(r"மின்\s?தடை|power\s?cut|shutdown|வேலைவாய்ப்பு|job\s?fair|interview|recruitment|camp\b|முகாம்|நேர்முகத்|walk-?in|இன்று|நாளை|tonight|\btoday\b|\btomorrow\b", re.I)
 SHUT = re.compile(r"மின்\s?தடை|power\s?cut|shutdown", re.I)
 TODAY = re.compile(r"இன்று|\btoday\b|tonight", re.I)
-TOMORROW = re.compile(r"நாளை|\btomorrow\b", re.I)
+# owner 14 Dec: 'நாளை மறுநாள்' (the day after tomorrow) is never நாளை - its cut is 2 days after the paper, not 1
+TOMORROW = re.compile(r"நாளை(?!\s*மறு\s*(?:நாள்|தினம்))|(?<!after\s)\btomorrow\b", re.I)
+DAY_AFTER = re.compile(r"நாளை\s*மறு\s*(?:நாள்|தினம்)|\bday\s+after\s+tomorrow\b", re.I)
 
 
 def _cutdate():
@@ -20,6 +22,18 @@ def _cutdate():
         _s.path.append(p)
     import cutdate
     return cutdate
+
+
+def word_day(text, pub):
+    """owner 14 Dec: the day a text names in words, counted from `pub` (the paper's day): நாளை = pub + 1, நாளை மறுநாள் = pub + 2
+    (both in one text = the first of them); None when it names neither"""
+    if not pub:
+        return None
+    if TOMORROW.search(text or ""):
+        return pub + datetime.timedelta(days=1)
+    if DAY_AFTER.search(text or ""):
+        return pub + datetime.timedelta(days=2)
+    return None
 
 
 def _mon_en(t):
@@ -98,7 +112,9 @@ def stale_reason(headline_ta, headline_en, category, published, today=None):
             return f"says 'today' but was published {pub:%d %b}"
         if TOMORROW.search(text) and pub + datetime.timedelta(days=1) < today:
             return f"says 'tomorrow' but was published {pub:%d %b}"
-        if SHUT.search(text) and pub < today and not TOMORROW.search(text):
+        if DAY_AFTER.search(text) and not TOMORROW.search(text) and pub + datetime.timedelta(days=2) < today:
+            return f"says 'day after tomorrow' but was published {pub:%d %b}"
+        if SHUT.search(text) and pub < today and not (TOMORROW.search(text) or DAY_AFTER.search(text)):
             return f"power-cut notice from {pub:%d %b} with no date"
     return ""
 
@@ -128,9 +144,94 @@ def news_date(published, source_url="", filed=None):
     return filed.date() if filed else None
 
 
-def power_cut_over(headline_ta, headline_en, published, now=None):
+# owner 14 Dec: the time of a cut in every form the papers and our own power-cut format write it - 'காலை 10 – மாலை 3',
+# 'காலை 10 மணி முதல் மதியம் 3 மணி வரை', 'மாலை 5 வரை', '9.30 முதல் 2.30 வரை', '10 am to 3 pm', 'till 5 pm'
+_DAYPART = r"(அதிகாலை|காலை|முற்பகல்|நண்பகல்|மதியம்|பகல்|பிற்பகல்|மாலை|இரவு)"
+_TA_RANGE = re.compile(r"(?<![\d./-])" + _DAYPART + r"?\s*(\d{1,2})(?:[.:](\d{2}))?\s*(மணி)?\s*(முதல்|[-–—]|டு|to)\s*" + _DAYPART +
+                       r"?\s*(\d{1,2})(?:[.:](\d{2}))?(?![\d/])\s*(மணி)?\s*(வரை)?")
+_TA_END = re.compile(_DAYPART + r"?\s*(\d{1,2})(?:[.:](\d{2}))?\s*(?:மணி\s*)?வரை")
+_TA_START = re.compile(_DAYPART + r"?\s*(\d{1,2})(?:[.:](\d{2}))?\s*(?:மணி\s*)?(?:முதல்|மணிமுதல்)")
+_AMPM = r"(a\.?\s?m\.?|p\.?\s?m\.?)"
+_EN_RANGE = re.compile(r"(?<![\d./-])(\d{1,2})(?:[.:](\d{2}))?\s*" + _AMPM + r"?\s*(?:to|till|until|-|–|—)\s*(\d{1,2})(?:[.:](\d{2}))?\s*" + _AMPM + r"(?![a-z])", re.I)
+_EN_END = re.compile(r"\b(?:till|to|until)\s*(\d{1,2})(?:[.:](\d{2}))?\s*" + _AMPM + r"?(?![\d/])", re.I)
+_DAY_FROM = re.compile(r"(?:ஜனவரி|பிப்ரவரி|மார்ச்|ஏப்ரல்|மே|ஜூன்|ஜூலை|ஆகஸ்ட்|செப்டம்பர்|அக்டோபர்|நவம்பர்|டிசம்பர்|ஜன|பிப்|ஏப்|ஆக|செப்|அக்|நவ|டிச)\.?\s*\d{1,2}\s*(?:-?ஆம்|ம்)?\s*(?:தேதி)?\s*(?:முதல்|[-–—])\s*$")
+_NOT_TIME = re.compile(r"(?:ஜனவரி|பிப்ரவரி|மார்ச்|ஏப்ரல்|மே|ஜூன்|ஜூலை|ஆகஸ்ட்|செப்டம்பர்|அக்டோபர்|நவம்பர்|டிசம்பர்|ஜன|பிப்|ஏப்|ஆக|செப்|அக்|நவ|டிச)\.?\s*$")
+
+
+def _h24(part, h, mi, ampm=""):
+    """(hour, minute) on the 24-hour clock: மதியம் / பிற்பகல் / மாலை / இரவு / pm add 12; a bare 1-7 is afternoon (cuts run in daytime)"""
+    h, mi = int(h), int(mi or 0)
+    ap = re.sub(r"[^ap]", "", str(ampm or "").lower())[:1]
+    if ap == "p" and h < 12:
+        h += 12
+    elif ap == "a" and h == 12:
+        h = 0
+    elif ap:
+        pass
+    elif part in ("பிற்பகல்", "மாலை", "இரவு") and h < 12:
+        h = 23 if part == "இரவு" and h == 12 else h + 12
+    elif part == "இரவு" and h == 12:
+        h, mi = 23, 59      # 'இரவு 12 மணி வரை' = midnight
+    elif part in ("மதியம்", "பகல்", "நண்பகல்") and h <= 7:
+        h += 12
+    elif not part and 1 <= h <= 7:
+        h += 12
+    return (min(h, 23), min(mi, 59)) if h <= 24 else None
+
+
+def cut_window(text):
+    """(start, end) of the cut's time in a text, each (hour, minute) on the 24-hour clock or None: the earliest start and the LATEST end
+    of every time window it names (a cut is over only when its last window is). (None, None) when it gives no time."""
+    t = str(text or "")
+    starts, ends = [], []
+    for m in _TA_RANGE.finditer(t):
+        p1, h1, m1, mani1, conn, p2, h2, m2, mani2, vara = m.groups()
+        if conn == "முதல்" and not (p1 or p2 or mani1 or mani2 or vara):
+            continue      # '10 முதல் 15 இடங்களில்' is no time
+        if conn != "முதல்" and not (p1 or p2 or mani1 or mani2 or vara):
+            continue      # '14 - 15' (dates, numbers) is no time; a dash range needs a part of the day or மணி
+        if _NOT_TIME.search(t[max(0, m.start() - 12):m.start()]) or re.match(r"\s*(?:-?ஆம்|ம்)?\s*தேதி", t[m.end():m.end() + 12]):
+            continue      # 'டிசம்பர் 14 முதல் 16 வரை' / '14 முதல் 16ஆம் தேதி வரை' are days
+        a, b = _h24(p1, h1, m1), _h24(p2, h2, m2)
+        if not a or not b:
+            continue
+        if not p2 and b <= a and b[0] < 12:
+            b = (b[0] + 12, b[1])      # 'காலை 9 முதல் 11' stays 11; '10 முதல் 3' = 3 pm
+        starts.append(a)
+        ends.append(b)
+    if not ends:
+        for m in _EN_RANGE.finditer(t):
+            a, b = _h24("", m.group(1), m.group(2), m.group(3) or m.group(6)), _h24("", m.group(4), m.group(5), m.group(6))
+            if a and b:
+                starts.append(a)
+                ends.append(b)
+    if not ends:
+        for m in _TA_END.finditer(t):
+            if _NOT_TIME.search(t[max(0, m.start() - 12):m.start()]) or _DAY_FROM.search(t[max(0, m.start() - 30):m.start()]):
+                continue      # 'டிசம்பர் 14 முதல் 16 வரை' - days
+            b = _h24(m.group(1), m.group(2), m.group(3))
+            if b:
+                ends.append(b)
+    if not ends:
+        for m in _EN_END.finditer(t):
+            b = _h24("", m.group(1), m.group(2), m.group(3))
+            if b:
+                ends.append(b)
+    if not starts:
+        for m in _TA_START.finditer(t):
+            if _NOT_TIME.search(t[max(0, m.start() - 12):m.start()]):
+                continue
+            a = _h24(m.group(1) or ("காலை" if int(m.group(2)) >= 6 else ""), m.group(2), m.group(3))
+            if a:
+                starts.append(a)
+    return (min(starts) if starts else None), (max(ends) if ends else None)
+
+
+def power_cut_over(headline_ta, headline_en, published, now=None, extra=""):
     """'' or why a power-cut notice is too late to post: the cut is today and its end time ('மதியம் 2 வரை', 'till 5 pm') is less
-    than 1 hour away or past. Checked even for stories filed today (27 Oct: a 9-2 cut was about to go out at 1:40 pm as 'tomorrow')."""
+    than 1 hour away or past. Checked even for stories filed today (27 Oct: a 9-2 cut was about to go out at 1:40 pm as 'tomorrow').
+    owner 14 Dec: the power-cut headline has no time any more (it is on screen only) - the time is read from the Tamil headline, else
+    the English headline, else `extra` (caption / cover text), in every form cut_window() knows."""
     text = f"{headline_ta} {headline_en}"
     if not SHUT.search(text):
         return ""
@@ -138,31 +239,23 @@ def power_cut_over(headline_ta, headline_en, published, now=None):
     today, pub = now.date(), pub_date(published)
     ds = [d for d in dates_in(text, today.year) if abs((d - today).days) < 300]
     ds = ds or _cutdate().day_only_dates(text, pub or today)      # owner 11 Dec: '11ம் தேதி' with no month
-    day = max(ds) if ds else (pub + datetime.timedelta(days=1) if pub and TOMORROW.search(text) else pub)
+    day = max(ds) if ds else (word_day(text, pub) or pub)      # owner 14 Dec: நாளை மறுநாள் = +2
     if day != today:
         return ""
-    m = (re.search(r"(மதியம்|மாலை|இரவு|பிற்பகல்)?\s*(\d{1,2})(?:[.:](\d{2}))?\s*(?:மணி\s*)?வரை", headline_ta or "")
-         or re.search(r"(?:till|to|until)\s*(\d{1,2})(?:[.:](\d{2}))?\s*(pm|am)?", headline_en or "", re.I))
-    if not m:      # owner 13 Dec (Salem 360, 8 Dec 17:01: 'ஜலகண்டாபுரத்தில் இன்று மின்தடை: காலை 10 மணி முதல்'): no end time - the START decides
-        s_ = re.search(r"(காலை|முற்பகல்|மதியம்|பிற்பகல்|மாலை|இரவு)?\s*(\d{1,2})(?:[.:](\d{2}))?\s*(?:மணி\s*)?(?:முதல்|மணிமுதல்)", headline_ta or "")
-        if s_:
-            h_, mi_ = int(s_.group(2)), int(s_.group(3) or 0)
-            if s_.group(1) in ("மதியம்", "பிற்பகல்", "மாலை", "இரவு") and h_ < 12 or (not s_.group(1) and h_ <= 5):
-                h_ += 12
-            start_ = now.replace(hour=min(h_, 23), minute=mi_, second=0, microsecond=0)
-            if now >= start_ + datetime.timedelta(minutes=60):
-                return f"power cut started today at {start_:%H:%M} (no end time given) - too late to post"
+    start = end = None
+    for t in (headline_ta, headline_en, extra):
+        start, end = cut_window(t)
+        if start or end:
+            break
+    if end:
+        e = now.replace(hour=end[0], minute=end[1], second=0, microsecond=0)
+        if now >= e - datetime.timedelta(minutes=60):
+            return f"power cut ends today at {e:%H:%M} - too late to post"
         return ""
-    if m.re.pattern.startswith("(மதியம்"):
-        pm, h, mi = bool(m.group(1)) or int(m.group(2)) <= 7, int(m.group(2)), int(m.group(3) or 0)
-    else:
-        h, mi = int(m.group(1)), int(m.group(2) or 0)
-        pm = (m.group(3) or "").lower() == "pm" or (not m.group(3) and h <= 7)
-    if pm and h < 12:
-        h += 12
-    end = now.replace(hour=min(h, 23), minute=mi, second=0, microsecond=0)
-    if now >= end - datetime.timedelta(minutes=60):
-        return f"power cut ends today at {end:%H:%M} - too late to post"
+    if start:      # owner 13 Dec (Salem 360, 8 Dec 17:01: 'ஜலகண்டாபுரத்தில் இன்று மின்தடை: காலை 10 மணி முதல்'): no end time - the START decides
+        st_ = now.replace(hour=start[0], minute=start[1], second=0, microsecond=0)
+        if now >= st_ + datetime.timedelta(minutes=60):
+            return f"power cut started today at {st_:%H:%M} (no end time given) - too late to post"
     return ""
 
 
@@ -225,7 +318,8 @@ def power_cut_ahead(headline, published, today=None):
     if ds:
         return max(ds) >= today
     pub = pub_date(published)
-    return bool(pub and TOMORROW.search(headline or "") and pub + datetime.timedelta(days=1) >= today)
+    wd = word_day(headline or "", pub)      # owner 14 Dec: நாளை = +1, நாளை மறுநாள் = +2
+    return bool(wd and wd >= today)
 
 
 _POWER_COMMON = ("மின்", "தடை", "நாளை", "இன்று", "இன்றை", "காலை", "மதியம", "மாலை", "வரை", "முதல்", "பகுதி", "துணை", "நிலைய",
@@ -240,7 +334,7 @@ def different_power_cut(a, b, other_filed=None, today=None):
     if not (POWER.search(a or "") and POWER.search(b or "")):
         return False
     def places(t):
-        return {w[:6] for w in re.findall(r"[\u0B80-\u0BFFa-zA-Z]{4,}", t.lower()) if not w.startswith(_POWER_COMMON)}
+        return {w[:6] for w in re.findall(r"[\u0B80-\u0BFFa-zA-Z]{4,}", t.lower()) if not w.startswith(_POWER_COMMON) and not _date_word(w)}
     pa, pb = places(a), places(b)
     if pa and pb and not (pa & pb):
         return True
@@ -250,15 +344,26 @@ def different_power_cut(a, b, other_filed=None, today=None):
 
 
 # words of a power-cut headline that are no place of their own ('நேரு நகர்' and 'காந்தி நகர்' are not the same place)
-_DATE_WORDS = ("ஜனவரி", "பிப்ரவ", "மார்ச்", "ஏப்ரல்", "மே", "ஜூன்", "ஜூலை", "ஆகஸ்", "செப்டம", "அக்டோ", "நவம்ப", "டிசம்ப",
-               "திங்கள", "செவ்வா", "புதன்", "வியாழ", "வெள்ளி", "சனிக்", "ஞாயிற", "கிழமை", "தேதி", "அன்று", "வரும்",
+# owner 14 Dec: only the month stems no place starts with; 'மே' and the weekdays are matched as WHOLE words (_date_word) - their starts
+# are real places (மேட்டுப்பாளையம், மேட்டூர், செவ்வாய்ப்பேட்டை, புதன்சந்தை, வெள்ளியணை, திங்களூர்)
+_DATE_WORDS = ("ஜனவரி", "பிப்ரவ", "மார்ச்", "ஏப்ரல்", "ஜூன்", "ஜூலை", "ஆகஸ்", "செப்டம", "அக்டோ", "நவம்ப", "டிசம்ப",
+               "கிழமை", "தேதி", "அன்று", "வரும்",
                "january", "februa", "march", "april", "june", "july", "august", "septem", "octobe", "novemb", "decemb")
+_DATE_WHOLE = re.compile(r"(?:(?:திங்கள்|திங்கட்|செவ்வாய்|புதன்|வியாழன்|வியாழ|வெள்ளி|சனி|ஞாயிறு|ஞாயிற்று)(?:க்|ச்)?கிழமை[\u0B80-\u0BFF]*"
+                         r"|திங்கள்|செவ்வாய்|புதன்|வியாழன்|வெள்ளி|ஞாயிறு|திங்களன்று|செவ்வாயன்று|புதனன்று|வியாழனன்று|வெள்ளியன்று"
+                         r"|சனியன்று|ஞாயிறன்று|மேமாத[\u0B80-\u0BFF]*|மேயில்)")
+
+
+def _date_word(w):
+    """owner 14 Dec: True for a whole weekday / 'மே' word ('செவ்வாய்க்கிழமை', 'புதன்') - never for a place that starts like one"""
+    return bool(_DATE_WHOLE.fullmatch(str(w or "")))
 # owner 13 Dec (Tirupur: கரடிவாவி 14 Dec cut refused as a duplicate of உடுமலை 14 Dec - the only shared word was "டிசம்பர்"):
 # a month, weekday or date word is never a place, so two cuts on the same day in different areas are never one news
 _PLACE_COMMON = _POWER_COMMON + _DATE_WORDS + ("நகர்", "நகரில்", "காலனி", "சாலை", "ரோடு", "வீதி", "தெரு", "கிராம", "ஊராட்", "பஞ்சா", "மற்றும்", "உள்ளிட்",
                                  "இடங்க", "இடங்கள", "விநியோ", "நிறுத்", "பகுதிக", "தமிழ்", "முக்கி", "அறிவிப்")
 
 _PLACE_COMMON = _PLACE_COMMON + ("மாநகர", "உட்பட", "கூடுதல", "நீடிக்", "பகுதிக", "குடும்ப", "நண்பர்", "ஷேர்", "share")      # owner 13 Dec: the power-cut share headline's own words (research_free/cutshare.py)
+_PLACE_COMMON = _PLACE_COMMON + ("மறுநா", "மறுதின")      # owner 14 Dec: '(டிசம்பர் 16) நாளை மறுநாள்' in two headlines is no shared place
 
 
 def cut_day(headline, published):
@@ -270,8 +375,9 @@ def cut_day(headline, published):
     ds = ds or _cutdate().day_only_dates(headline, ref)      # owner 11 Dec: '11ம் தேதி' / '11ல்' with no month = the next 11th
     if ds:
         return max(ds), True
-    if pub and TOMORROW.search(headline or ""):
-        return pub + datetime.timedelta(days=1), False
+    wd = word_day(headline, pub)      # owner 14 Dec: நாளை = +1, நாளை மறுநாள் = +2
+    if wd:
+        return wd, False
     return pub, False
 
 
@@ -292,7 +398,7 @@ def same_power_cut(a, a_published, b, b_published):
     if not da or not db or abs((da - db).days) > (0 if fa and fb else 1):
         return False
     def places(t):
-        return {w[:6] for w in re.findall(r"[\u0B80-\u0BFFa-zA-Z]{4,}", (t or "").lower()) if not w.startswith(_PLACE_COMMON)}
+        return {w[:6] for w in re.findall(r"[\u0B80-\u0BFFa-zA-Z]{4,}", (t or "").lower()) if not w.startswith(_PLACE_COMMON) and not _date_word(w)}
     return bool(places(a) & places(b))
 
 
@@ -571,9 +677,29 @@ def _cut_pair(a, b, other_filed=None, today=None):
         return False
     norm = lambda t: re.sub(r"[\W_]+", "", str(t or ""))
     if norm(a) and norm(a) == norm(b):
+        if not _cut_areas_named(a):      # owner 14 Dec: every cut of a day has the SAME headline now - its areas decide (same_cut_areas)
+            return True
         d = pub_date(other_filed)
         return bool(d and d != (today or datetime.datetime.now(IST).date()))
     return True
+
+
+def _cut_areas_named(text):
+    """owner 14 Dec: True when a power-cut text names a place of its own (not only '<district> மாவட்டத்தில் நாளை (டிசம்பர் 15)
+    மின்தடை', the headline every cut of that day has); unknown (any error) = True, the old rule"""
+    try:
+        common = globals().get("_PLACE_COMMON")
+        if common is None:      # Namakkal keeps the power-cut word lists in research_free/powercut_compat.py
+            import sys as _s
+            from pathlib import Path as _P
+            p = str(_P(__file__).resolve().parent.parent / "research_free")
+            if p not in _s.path:
+                _s.path.append(p)
+            from powercut_compat import _PLACE_COMMON as common
+        common = tuple(common) + tuple(n[:4] for n in _DISTRICT_NAMES) + ("மாவட", "மின்தட")
+        return any(not w.startswith(common) and not _date_word(w) for w in re.findall(r"[\u0B80-\u0BFFa-zA-Z]{4,}", str(text or "").lower()))
+    except Exception:
+        return True
 
 
 def similar(a, b, thr, other_filed=None, today=None):
@@ -647,9 +773,53 @@ def same_cut_areas(a_head, a_script, a_published, b_head, b_script, b_published)
         pb = {x for x in allnews.places_in(b) if not x.startswith(own)}
         shared = pa & pb
         # ours: a district-wide list that also names one already-posted area is still news (Salem 26 Nov: Chathirapatti + the list)
-        return bool(shared) and len(shared) >= min(2, len(pa), len(pb)) and len(shared) * 2 >= max(len(pa), len(pb))
+        # owner 14 Dec (Coimbatore Ce68c8bd refused as RN-1198 though வடவள்ளி was in no posted cut): duplicates per AREA + DAY - b (the newer
+        # notice) is the same news only when EVERY area it names is already in a (the filed / posted one); a notice that adds areas is posted
+        return bool(shared) and not (pb - pa)
     except Exception:
         return False
+
+
+def cut_areas_covered(filed, b_head, b_script, b_published):
+    """owner 14 Dec (duplicates per AREA + DAY): the story ids of the filed / posted power cuts of the new story's cut day whose areas
+    TOGETHER name every area of the new story ('' = not covered). filed = [(story id, head, script, published)]. Areas spread over two
+    posted cuts of one day are not written again; a story that adds one area is. Any error = '' (a power cut is never lost)."""
+    try:
+        if len(str(b_script or "")) < 40:
+            return ""
+        import sys as _s
+        from pathlib import Path as _P
+        p = str(_P(__file__).resolve().parent.parent / "research_free")
+        if p not in _s.path:
+            _s.path.append(p)
+        ipc, cd = globals().get("is_power_cut"), globals().get("cut_day")
+        if not (ipc and cd):
+            from powercut_compat import is_power_cut as ipc, cut_day as cd      # Namakkal: the power-cut helpers live there
+        import allnews
+        b = f"{b_head} {b_script}"
+        if not ipc(b_head or b):
+            return ""
+        db, _ = cd(b_head or b, b_published)
+        if not db:
+            return ""
+        own = tuple(getattr(allnews, "OWN_NAMES", ())) + _DISTRICT_NAMES
+        pb = {x for x in allnews.places_in(b) if not x.startswith(own)}
+        if not pb:
+            return ""
+        ids, union = [], set()
+        for sid, head, script, pub in filed:
+            if not head or len(str(script or "")) < 40 or cancel_differs(head, b_head) or not ipc(head):
+                continue
+            da, _ = cd(head, pub)
+            if da != db:
+                continue
+            pa = {x for x in allnews.places_in(f"{head} {script}") if not x.startswith(own)}
+            if pa & pb:
+                ids.append(str(sid or "a filed cut"))
+                union |= pa
+        return ", ".join(ids) if pb <= union else ""
+    except Exception:
+        return ""
 
 
 def tomorrow_is_late(texts, published, now=None):
@@ -657,12 +827,21 @@ def tomorrow_is_late(texts, published, now=None):
     reel at 00:41 on 11 Dec said நாளை for an 11 Dec cut). texts = what is SPOKEN and SHOWN (headline, script, slide texts) - never the
     caption footer, which always carries today's date."""
     t = " ".join(x for x in texts if x)
-    if not TOMORROW.search(t):
+    after = bool(DAY_AFTER.search(t)) and not TOMORROW.search(t)      # owner 14 Dec: 'நாளை மறுநாள்' is right only 2 days before its day
+    if not TOMORROW.search(t) and not after:
         return ""
     now = now or datetime.datetime.now(IST)
     today = now.date()
     nums = globals().get("_num_dates")
     ds = {d for d in dates_in(t, today.year) + (nums(t) if nums else []) if abs((d - today).days) < 300}      # also 19-11-2026
+    if after:
+        if ds:
+            day = max(ds)
+            if day >= today + datetime.timedelta(days=2):
+                return ""
+            return f"says நாளை மறுநாள் but its day ({day:%d %b}) is {'tomorrow' if day == today + datetime.timedelta(days=1) else 'today' if day == today else 'over'}"
+        pub = pub_date(published)
+        return f"says நாளை மறுநாள், written from the paper of {pub:%d %b} - that day is tomorrow or sooner" if pub and pub < today else ""
     if ds:
         if today + datetime.timedelta(days=1) in ds or any(d > today for d in ds):
             return ""

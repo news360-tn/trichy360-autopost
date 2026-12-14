@@ -51,13 +51,35 @@ def _fb_values(data):
     return out
 
 
+_REAL_OUT = os.path.abspath(OUT)
+
+
+def _once_a_day(key, page, now=None):
+    """owner 14 Dec: a known note (this job has no Facebook / YouTube secrets, the page token lacks read_insights) is printed once a
+    day (poster/insights/notes.json), not on every pick round"""
+    day = (now or datetime.datetime.now(datetime.timezone.utc)).date().isoformat()
+    if os.environ.get("PYTEST_CURRENT_TEST") and os.path.abspath(OUT) == _REAL_OUT:
+        return True      # a test never writes the real notes file
+    notes = _load("notes.json")
+    k = f"{key}:{page}"
+    if notes.get(k) == day:
+        return False
+    notes[k] = day
+    try:
+        _save("notes.json", notes)
+    except Exception:
+        pass
+    return True
+
+
 def facebook_reels(page, now=None, call=None):
     """plays / reach / average watch time / new followers of this page's Facebook reels posted in the last KEEP_DAYS days"""
     import facebook
     now = now or datetime.datetime.now(datetime.timezone.utc)
     c = facebook.creds(page)
     if not c:
-        print(page, "Facebook reel views not read (page secrets missing)")
+        if _once_a_day("fb_reels_no_secrets", page, now):
+            print(page, "Facebook reel views not read (no Facebook page secrets in this job)")
         return 0
     call = call or facebook._call
     hist, reads = _load("facebook.json"), 0
@@ -81,6 +103,11 @@ def facebook_reels(page, now=None, call=None):
             try:
                 got = _fb_values((call("GET", f"{vid}/video_insights", c[1], metric=FB_METRICS[0]) or {}).get("data"))
             except Exception as e:
+                if "read_insights" in str(e):      # owner 14 Dec: the page token lacks read_insights - every reel would fail the same way
+                    if _once_a_day("fb_read_insights", page, now):
+                        print(page, "Facebook reel views not read: the page token lacks the read_insights permission (owner: renew the "
+                              "Facebook page token with read_insights)")
+                    break
                 print(page, "Facebook reel not read:", vid, str(e)[:120])
         reads += 1
         if not got:
@@ -99,7 +126,8 @@ def youtube_shorts(page, now=None, get=None):
     import ytupload
     now = now or datetime.datetime.now(datetime.timezone.utc)
     if not ytupload.keys(page):
-        print(page, "YouTube views not read (the page's YT secrets are not in this job)")
+        if _once_a_day("yt_no_secrets", page, now):
+            print(page, "YouTube views not read (the page's YT secrets are not in this job)")
         return 0
     hist = _load("youtube.json")
     for u in ytupload._state(page).get("uploads", []):      # the upload job keeps 3 days; this file keeps every Short it has seen

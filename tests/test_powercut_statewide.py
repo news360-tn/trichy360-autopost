@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "research_free"))
 import allnews      # noqa: E402
 import powercut     # noqa: E402
+import cutsplit     # noqa: E402
 
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 LIST_URL = "https://tamil.abplive.com/news/tamil-nadu/tamilnadu-power-shutdown-12-11-2026"
@@ -39,7 +40,8 @@ class StateWideList(unittest.TestCase):
         hit = {"url": LIST_URL, "title": "தமிழகத்தில் நாளை (12-11-2026) மின்தடை அறிவிப்பு", "site": "tamil.abplive.com", "published": ""}
         with mock.patch.object(allnews, "from_dinamalar_list", return_value=[]), mock.patch.object(allnews, "from_listing", return_value=[]), \
                 mock.patch.object(allnews, "from_google", side_effect=lambda q: [hit] if "abplive" in q else []), \
-                mock.patch.object(allnews, "from_bing", return_value=[]):
+                mock.patch.object(allnews, "from_bing", return_value=[]), \
+                mock.patch.object(cutsplit, "neighbour_pages", return_value=[]):      # owner 14 Dec: offline - no neighbour listing is fetched
             got = [x["url"] for x in powercut.links()]
         self.assertIn(LIST_URL + allnews.SECTION_MARK, got)
 

@@ -9,3 +9,29 @@ def _facebook_limited_off(monkeypatch):
     monkeypatch.setenv("FB_VIEWS_OFF", "1")      # owner 12 Dec: the views rule too
     monkeypatch.setenv("FB_FIRST_COMMENT_ON", "1")      # owner 12 Dec: first comment off in config; older tests check its rules
     monkeypatch.setenv("EVENING_RESERVE_OFF", "1")      # owner 13 Dec: the older cap tests check 20 + 5; test_evening_reserve_13dec.py switches it on
+
+
+@pytest.fixture(autouse=True)
+def _media_host_state(monkeypatch, tmp_path):
+    """owner 14 Dec: the 'Cloudinary skipped today' / 'R2 full today' memory and the made-pictures / alert files never touch the
+    real poster/prebuilt or the repo root during a test, and every test starts with a fresh memory"""
+    import sys
+    from pathlib import Path
+    p = str(Path(__file__).resolve().parent.parent / "poster")
+    if p not in sys.path:
+        sys.path.insert(0, p)
+    try:
+        import githost
+        monkeypatch.setattr(githost, "CLD_STATE", tmp_path / "_cloudinary_full.json", raising=False)
+        monkeypatch.setattr(githost, "_CLD", {}, raising=False)
+    except Exception:
+        pass
+    try:
+        import r2host
+        monkeypatch.setattr(r2host, "_FULL", {}, raising=False)
+    except Exception:
+        pass
+    mod = sys.modules.get("post")
+    if mod is not None:
+        monkeypatch.setattr(mod, "ALERT_FILE", tmp_path / ".post_alert", raising=False)
+        monkeypatch.setattr(mod, "AUTOIMG_DIR", tmp_path / "_autoimg", raising=False)

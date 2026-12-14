@@ -24,7 +24,7 @@ class NoTop5(unittest.TestCase):
     def test_watchdog_never_starts_it(self):
         ist = d.timezone(d.timedelta(hours=5, minutes=30))
         now = d.datetime(2026, 12, 13, 21, 20, tzinfo=ist)
-        self.assertNotIn("top5.yml", W.decide(now, True, True, [], [], "", None, True, top5=False, top5_runs=[]))
+        self.assertNotIn("top5.yml", W.decide(now, True, True, [], [], "", None, True))
 
 
 if __name__ == "__main__":

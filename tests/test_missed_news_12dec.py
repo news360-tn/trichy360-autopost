@@ -26,6 +26,7 @@ class ClaudeAlwaysWrites(unittest.TestCase):
         self.env = mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": "k"})
         self.env.start()
         llm.CLAUDE_CALLS[0] = 0
+        llm.CLAUDE_STOP[0] = ""      # owner 14 Dec: a no-credit stop lasts the whole run
         self.p = [mock.patch.object(run.llm, "ask_json", side_effect=RuntimeError("no free model answered: groq 413 Request too large")),
                   mock.patch.object(run, "_obj", side_effect=lambda d: d), mock.patch.object(run, "autofix", side_effect=lambda d: d),
                   mock.patch.object(run, "_norm", side_effect=lambda d: d), mock.patch.object(run, "validate", return_value=[]),
@@ -39,6 +40,7 @@ class ClaudeAlwaysWrites(unittest.TestCase):
             x.stop()
         self.env.stop()
         llm.CLAUDE_CALLS[0] = 0
+        llm.CLAUDE_STOP[0] = ""      # owner 14 Dec: a no-credit stop lasts the whole run
 
     def test_claude_writes_when_free_models_fail(self):
         with mock.patch.object(run.llm, "ask_claude", return_value=(dict(DRAFT), "anthropic/claude-haiku-5-5")) as c:

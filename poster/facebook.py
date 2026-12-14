@@ -130,13 +130,13 @@ def same_day(ts, now=None):
 
 def limited_gate(page, rank, always=False):
     """'' or why not (owner 12 Dec): on a limited page only important news (power cut / urgent, the page's best topics, the owner's own
-    news) goes to Facebook, at most per_day a day; rasipalan / gold / carousel / top 5 (always=True) not at all. A normal news past the
+    news) goes to Facebook, at most per_day a day; rasipalan / gold / carousel (always=True) not at all. A normal news past the
     day's number is not kept (no backlog for tomorrow); urgent news waits (the word 'limit' makes it wait)."""
     lim = limited()
     if not lim:
         return ""
     if always:
-        return IMPORTANT_ONLY + " (rasipalan / gold / carousel / top 5 stay on Instagram)"
+        return IMPORTANT_ONLY + " (rasipalan / gold / carousel stay on Instagram)"
     r = rank or {}
     if not (r.get("urgent") or r.get("best") or r.get("owner") or r.get("views_ok") or r.get("power_cut") or r.get("must")):
         return IMPORTANT_ONLY + f" (power cut / urgent / best topic) - {r.get('topic') or 'other topic'}"
@@ -382,14 +382,14 @@ def views_due(page, limit=6):
     return out[:limit]
 
 
-def next_waiting(page):
+def next_waiting(page, exclude=()):
     """the MOST IMPORTANT news waiting for this page's Facebook (owner 22 Nov: priority, then the oldest);
-    (owner 3 Dec: nothing is given up by age any more)"""
+    (owner 3 Dec: nothing is given up by age any more). owner 14 Dec: exclude = stories passed over in this check (views not read)"""
     best = None      # owner 3 Dec: a waiting news is NOT given up after 24 h - it waits its turn in the priority order
     for f in sorted(STATE.glob(f"{page}-*.json")) if STATE.exists() else []:
         try:
             d = json.loads(f.read_text(encoding="utf-8"))
-            if d.get("status") != "waiting":
+            if d.get("status") != "waiting" or d.get("story") in exclude:
                 continue
             since = dt.datetime.fromisoformat(d.get("waiting_since") or d.get("updated"))
             if not views_ready(d):      # owner 12 Dec: its Instagram views are read 2 h after the post - not before

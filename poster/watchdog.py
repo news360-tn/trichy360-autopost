@@ -235,7 +235,7 @@ def lowcar_due(now, lc_runs):
 
 
 def decide(now, rasi, gold, rasi_runs, gold_runs, round_wf, round_runs, pm=None, yt_runs=None, clean_runs=None, paused=False, rep_runs=None,
-           top5=None, top5_runs=None, pc_runs=None, lc_runs=None):      # top5 / top5_runs: unused (owner 12 Dec: Top 5 removed)
+           pc_runs=None, lc_runs=None):
     """pure decision (tested): which jobs to start now. rasi / gold / pm: posted_today() result; *_runs: runs()"""
     ist = now.astimezone(IST)
     hm = ist.hour * 60 + ist.minute
@@ -273,7 +273,7 @@ def main():
     round_wf = "pick.yml" if runs("pick.yml") is not None else ("research_free.yml" if names("research_free/ENABLED") is not None or raw("research_free/ENABLED") is not None else "")
     # owner 12 Dec: the YouTube details e-mail and the 4-a-day posted report are no longer wanted - never started here (None)
     todo = decide(now, rasi, gold, runs("rasipalan.yml"), runs("goldrate.yml"), round_wf, runs(round_wf) if round_wf else None, pm,
-                  None, runs("cloudclean.yml"), all_paused(now), None, None, None, runs("powercut.yml"))
+                  None, runs("cloudclean.yml"), all_paused(now), None, pc_runs=runs("powercut.yml"))
     if lowcar_due(now, runs("lowcar.yml")) and not all_paused(now):      # owner 11 Dec: the 09:00 / 18:00 news carousel
         todo.append("lowcar.yml")
     if autofix_due(now, runs("autofix.yml")):      # owner 13 Dec: held news are fixed every 40 min, not when GitHub's timer fires

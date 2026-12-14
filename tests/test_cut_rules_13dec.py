@@ -276,7 +276,8 @@ def test_apply_moves_an_interrupting_sentence_behind_the_list():
          "caption": f"⚡ {D} நாளை மின்தடை\n\n🏘️ அ துணை மின் நிலையம்: {', '.join(areas)}.\n\n#A", "slides_spec": {"v": 3, "slides": []}}
     cutshare.apply(d, recent=[], now=NOW.replace(hour=20), source="https://x/1")
     assert S.voice_ok(d["reel_script"], S.caption_groups(d["caption"]))
-    assert d["reel_script"].index("ஷேர்") > d["reel_script"].index("சொக்கனூர்")
+    assert "ஷேர்" not in d["reel_script"] and "மணி" not in d["reel_script"]      # owner 14 Dec: nothing else is spoken (no share line, no time)
+    assert d["reel_script"].startswith(f"{D} மாவட்டத்தில் நாளை மின்தடை. பராமரிப்பு பணி காரணமாக இந்த மின்தடை. அ துணை மின் நிலையம். ஆலந்துறை, ")
 
 
 def test_a_filed_headline_that_names_the_substation_covers_it_even_without_a_script():

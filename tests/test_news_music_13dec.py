@@ -1,5 +1,5 @@
-"""owner 13 Dec: our own news music (reel/newsmusic.py), Valluvar +5% with an A/B option, no AI label / no source on the video,
-end card at most 1.8 s."""
+"""owner 13 Dec: our own news music (reel/newsmusic.py), Valluvar +5% with an A/B option, a small AI label, end card at most 1.8 s.
+owner 14 Dec: the source is back on the video (reel_source, reel/source360.py) - see tests/test_reel_fixes_14dec.py."""
 import json
 import os
 import sys
@@ -23,7 +23,8 @@ class NewsMusic13Dec(unittest.TestCase):
         self.assertEqual(CFG["reel_voice"]["rate"], "+5%")
         self.assertEqual(CFG["reel_voice"]["ab"], [])
         self.assertIs(CFG["reel_ai_tag"], True)      # owner 13 Dec 00:11: kept, smaller
-        self.assertIs(CFG["reel_source_label"], False)
+        self.assertIs(CFG["reel_source_label"], True)      # owner 14 Dec: the paper name reaches the reel again (reel_source line)
+        self.assertIs(CFG["reel_source"], True)
         self.assertEqual(CFG["end_card_s"], 1.8)
 
     def test_moods(self):
