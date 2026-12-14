@@ -3,24 +3,18 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/dmk-will-not-ally-with-bjp-says-majhi/4402718",
-  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/free-darshan-required-on-vaikuntha-ekadashi-day/4402548",
-  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/special-sports-competition-for-transgenders/4402647",
-  "candidate filter: collected=3",
-  "to write: 3 Trichy district candidates (max 3 stories)",
-  "round: top 3 of 3 candidates",
-  "candidates waiting: 3 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/special-sport",
-  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/free-darshan-",
-  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/dmk-will-not-",
-  "NOT filed (N) திருநர்களுக்கு சிறப்பு விளையாட்டு போட்டி: not Trichy district news (the story's first lines name another place and no Trichy place)",
+  "manual link added: https://www.thanthitv.com/news/tamilnadu/vaikuntha-ekadashi-srirangam-perumal-temple-namperumal-looking-resplendent-adorned-with-the-ratna-pandian-head-ornament-kondai",
+  "candidate filter: collected=1",
+  "to write: 1 Trichy district candidates (max 1 stories)",
+  "round: top 1 of 1 candidates",
+  "candidates waiting: 1 Trichy; time left 79 min",
+  "try (N) manual=True: https://www.thanthitv.com/news/tamilnadu/vaikuntha-ekadashi-",
   "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
   "posting job started at once",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 5})",
-  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 2}, time left 78 min",
-  "filed: 2 Trichy district stories (target 3), reels only",
+  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 79 min",
+  "filed: 1 Trichy district stories (target 1), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":3,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":1,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
@@ -29,180 +23,86 @@
   "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
+  "ok gemini/gemini-3-flash-preview (17s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
+  "ok groq/openai/gpt-oss-120b (4s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
   "too large for groq/openai/gpt-oss-120b - skipped for 30 min",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
-  "too large for groq/openai/gpt-oss-120b - skipped for 30 min",
-  "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Please reduce the length of the messages or completion.\",\"type\":\"invalid_reque",
-  "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_",
-  "too large for groq/openai/gpt-oss-20b - skipped for 30 min",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok gemini/gemini-3-flash-preview (10s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Please reduce the length of the messages or completion.\",\"type\":\"invalid_reque",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Please reduce the length of the messages or completion.\",\"type\":\"invalid_reque",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Please reduce the length of the messages or completion.\",\"type\":\"invalid_reque",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Please reduce the length of the messages or completion.\",\"type\":\"invalid_reque",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Please reduce the length of the messages or completion.\",\"type\":\"invalid_reque",
+  "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_genera",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok anthropic/claude-haiku-5-5"
+  "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_genera",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' fo",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
  ],
  "stories": [
   {
-   "tamil_headline": "ஸ்ரீரங்கம் வைகுண்ட ஏகாதசி: 1,500 பேருக்கு இலவச தரிசனம், 1,300 பேருக்கு கட்டண தரிசனம்",
-   "english_headline": "Srirangam Vaikunta Ekadasi: free darshan for 1,500 people, paid darshan for 1,300 on 20 Dec",
+   "tamil_headline": "ஸ்ரீரங்கம் வைகுண்ட ஏகாதசி 5-ம் நாள்: ரத்தின பாண்டியன் கொண்டையில் நம்பெருமாள் தரிசனம்",
+   "english_headline": "Srirangam Vaigunda Ekadasi Day 5: Namperumal darshan in Rathina Pandiyan Kondai",
    "category": "Temples & Events",
    "location": "Srirangam, Trichy district",
    "importance": "High",
-   "scope": "local",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "கோவில் தரிசனம்",
-    "loc": "ஸ்ரீரங்கம்",
-    "hl1": "ஸ்ரீரங்கத்தில் வைகுண்ட ஏகாதசி தரிசனம்",
-    "hl2": "1,500 பேருக்கு இலவசம்",
-    "slides": [
-     {
-      "title": "எப்போது?",
-      "lines": [
-       "வரும் <b>20 டிசம்பர்</b> அன்று பரமபத வாசல் தரிசனம்",
-       "ஸ்ரீரங்கம் அரங்கநாதர் கோவிலில் விழா நடைபெறுகிறது",
-       "அறநிலையத்துறை இந்த ஏற்பாடுகளை அறிவித்துள்ளது"
-      ]
-     },
-     {
-      "title": "கட்டண தரிசனம்",
-      "lines": [
-       "<b>4,000 ரூபாய்</b> கட்டணத்தில் 300 பேருக்கு",
-       "<b>700 ரூபாய்</b> கட்டணத்தில் 1,000 பேருக்கு",
-       "மொத்தம் <b>1,300 பேருக்கு</b> கட்டண தரிசனம்"
-      ]
-     },
-     {
-      "title": "இலவச தரிசனம்",
-      "lines": [
-       "<b>1,500 பேருக்கு</b> இலவச தரிசனம்",
-       "லட்சக்கணக்கான பக்தர்கள் வரும் நிலையில் எண்ணிக்கை குறைவு",
-       "பக்தர்கள் குறைந்த இலவச இடங்களையே பெறுவர்"
-      ]
-     },
-     {
-      "title": "பக்தர்களின்",
-      "lines": [
-       "வைகுண்ட ஏகாதசியன்று கட்டண விலக்கு வேண்டும்",
-       "குடிநீர், அன்னதானம், மருத்துவ உதவி, கழிப்பறை வசதி கோரிக்கை",
-       "அடிப்படை வசதிகளை உறுதிப்படுத்த வேண்டும்"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "ஸ்ரீரங்கம் வைகுண்ட ஏகாதசி நாளில் 1,500 பேருக்கு மட்டுமே இலவச தரிசனம் அறிவிக்கப்பட்டுள்ளது. வரும் 20ஆம் தேதி பரமபத வாசல் வழியாக இறைவனை தரிசிக்க அறநிலையத்துறை ஏற்பாடு செய்துள்ளது. 4,000 ரூபாய் கட்டணத்தில் 300 பேருக்கும், 700 ரூபாய் கட்டணத்தில் 1,000 பேருக்கும் என மொத்தம் 1,300 பேருக்கு கட்டண தரிசனம் வழங்கப்படும். லட்சக்கணக்கான பக்தர்கள் வரும் நிலையில் இலவச தரிசன எண்ணிக்கை குறைவாக உள்ளதாக பக்தர்கள் கருத்து தெரிவித்துள்ளனர். மற்ற கோவில்களைப் போல வைகுண்ட ஏகாதசியன்று கட்டண விலக்கு அளிக்க வேண்டும் என்று கோரிக்கை எழுந்துள்ளது. குடிநீர், அன்னதானம், மருத்துவ உதவி, கழிப்பறை வசதிகளையும் உறுதிப்படுத்த வேண்டும் என பக்தர்கள் வலியுறுத்துகின்றனர். பயன்பெறக்கூடிய உங்கள் உறவினர்களுக்கு இந்த தகவலை அனுப்புங்கள். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🛕 ஸ்ரீரங்கத்தில் வைகுண்ட ஏகாதசி: 1,500 பேருக்கு மட்டுமே இலவச தரிசனம்\n📢 பயன்பெறக்கூடிய உங்கள் உறவினர்களுக்கு இந்த தகவலை அனுப்புங்கள்.\n\n📰 முழு விவரம்:\nஸ்ரீரங்கம் அரங்கநாதர் கோவிலில் வைகுண்ட ஏகாதசி விழா நடைபெறுகிறது. வரும் 20ஆம் தேதி பரமபத வாசல் வழியாக இறைவனை தரிசிக்க அறநிலையத்துறை ஏற்பாடுகளை அறிவித்துள்ளது.\n🎫 கட்டண தரிசனம்: 4,000 ரூபாய் கட்டணத்தில் 300 பேர், 700 ரூபாய் கட்டணத்தில் 1,000 பேர் என மொத்தம் 1,300 பேர்.\n🆓 இலவச தரிசனம்: 1,500 பேர்.\n🗣️ லட்சக்கணக்கான பக்தர்கள் வரும் நிலையில் குறைந்த எண்ணிக்கையில் இலவச தரிசனம் அறிவிப்பது ஏமாற்றும் செயல் என பக்தர்கள் விமர்சித்துள்ளனர். மற்ற கோவில்களைப் போல வைகுண்ட ஏகாதசியன்று கட்டண விலக்கு அளிக்க வேண்டும் என்றும், குடிநீர், அன்னதானம், மருத்துவ உதவி, கழிப்பறை போன்ற அடிப்படை வசதிகளை உறுதிப்படுத்த வேண்டும் என்றும் கோரிக்கை வைத்துள்ளனர்.\n\nSrirangam Vaikunta Ekadasi free darshan for 1,500 | Trichy news\n📍 ஸ்ரீரங்கம், திருச்சி மாவட்டம் | 20 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Srirangam #கோவில் #TrichyNews",
-   "prompts": "The grand gopuram of the Srirangam Ranganathaswamy temple rises over the festival crowd as devotees in traditional dress walk through the temple's north gate on Vaikunta Ekadasi. The main subject is the tall, colourful gopuram of the Srirangam Ranganathaswamy temple in the centre, its tiers covered with carved stone figures and painted in rich ochre, red and white. In the foreground, a neat line of devotees seen from behind - men in white veshti and shirts, women in bright silk sarees in magenta, green and gold - moves slowly toward the open Paramapada Vasal gateway, with brass lamps glowing on the steps. Temple staff in simple white shirts stand near wooden barricades guiding the queue. Warm golden-hour sunlight falls across the stone courtyard, a clear deep-blue sky with a few soft clouds above, long shadows and crisp detail. The mood is devotional and festive yet calm. Shot on a professional DSLR, 35 mm lens, eye level, the gopuram large and centred against a clean stone foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of the stone steps and brass oil lamps lined along the entrance of the Srirangam temple's Paramapada Vasal on Vaikunta Ekadasi, with a row of devotees' feet and sandals at the edge. The main subject is a set of polished brass lamps with burning wicks, placed in a neat row on a smooth granite step, their flames warm against the stone. Behind them, a few devotees in white and cream veshti and bright sarees stand partly out of focus, seen from behind, waiting their turn. A wooden barricade and a brass railing frame the queue, hinting at the ticketed darshan line. Light is warm morning sun, soft shadows across the grey-gold stone, rich colours in the saree silks and the glow of the lamp flames. Mood is serene and reverent. Shot on a professional DSLR, 35 mm lens, slightly high angle, the lamp row large and centred with a clean foreground of stone. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamalar.com/news/tamil-nadu-news/free-darshan-required-on-vaikuntha-ekadashi-day/4402548",
-   "published": "2026-12-13T19:25:03+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): 89 ('{'title': 'இதையும் படிங்க', 'maincat': 'தமிழகம்', 'maincatid'); 4401593 ('{'title': 'இதையும் படிங்க', 'maincat': 'தமிழகம்', 'maincatid'); 440159320261212192845 ('{'title': 'இதையும் படிங்க', 'maincat': 'தமிழகம்', 'maincatid'); 12 ('{'title': 'இதையும் படிங்க', 'maincat': 'தமிழகம்', 'maincatid'); 17 ('{'title': 'இதையும் படிங்க', 'maincat': 'தமிழகம்', 'maincatid'); 59 ('{'title': 'இதையும் படிங்க', 'maincat': 'தமிழகம்', 'maincatid')",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 11 attempt(s), 1 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797203851/trichy360/pby63zar6bhv88zp2pmk.jpg#ai",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797203854/trichy360/jsonnhyy48mwsyn3y5nc.jpg#ai"
-   ]
-  },
-  {
-   "tamil_headline": "திருச்சியில் தொகுதி மறுவரையறை மசோதா: திமுக ஆதரவுக்கு நேரு விளக்கம்",
-   "english_headline": "DMK defends its support for the delimitation bill at a Trichy public meeting; former minister Nehru says the state's demands were accepted",
-   "category": "Government & Services",
-   "location": "Trichy, Trichy district",
-   "importance": "Medium",
    "scope": "district",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "அரசியல் செய்தி",
-    "loc": "திருச்சி",
-    "hl1": "திருச்சியில் நேரு ஆதரவு ஏன்?",
-    "hl2": "தமிழக நலனுக்காக ஆதரவு",
+    "cat": "வைகுண்ட ஏகாதசி",
+    "loc": "ஸ்ரீரங்கம்",
+    "hl1": "ஸ்ரீரங்கம் வைகுண்ட ஏகாதசி 5-ம் நாள்",
+    "hl2": "ரத்தின பாண்டியன் கொண்டை",
     "slides": [
      {
-      "title": "என்ன நடந்தது?",
+      "title": "5-ம் நாள் உற்சவம்",
       "lines": [
-       "தொகுதி மறுவரையறை மசோதாவுக்கு திமுக ஆதரவு",
-       "திருச்சி பொதுக்கூட்டத்தில் முன்னாள் அமைச்சர் நேரு விளக்கம்",
-       "தமிழகம் முழுதும் மாவட்டத் தலைநகரங்களில் பொதுக்கூட்டம்"
+       "ஸ்ரீரங்கம் ரங்கநாதர் கோவில்",
+       "வைகுண்ட ஏகாதசி 5-ம் நாள் உற்சவம்",
+       "கோவிலில் விழா விமரிசையாக நடைபெறுகிறது"
       ]
      },
      {
-      "title": "ஆதரவுக்கு காரணம்",
+      "title": "நம்பெருமாள் கோலம்",
       "lines": [
-       "திமுக கூறிய மாற்றங்களை மத்திய அரசு ஏற்றது",
-       "தமிழகத்தின் எம்.பி. தொகுதிகள் 39லிருந்து 59 ஆக உயரும்",
-       "351 எம்.எல்.ஏ.க்கள் கிடைப்பார்கள் என நேரு கூறினார்"
+       "நம்பெருமாள் <b>ரத்தின பாண்டியன் கொண்டை</b> அணிந்தார்",
+       "பல்வேறு திருவாபரணங்கள் அணிந்து காட்சியளித்தார்",
+       "மிடுக்குடன் எழுந்தருளி பக்தர்களுக்கு அருள்"
       ]
      },
      {
-      "title": "கூட்டணி குறித்து",
+      "title": "பக்தர்கள் தரிசனம்",
       "lines": [
-       "பாஜக.வுடன் திமுக கூட்டணி வைக்காது என வேலு கூறினார்",
-       "ஆம்பூர் பொதுக்கூட்டத்தில் வேலு பேசினார்",
-       "காங்கிரசுக்கு அருகதை இல்லை என ரகுபதி பேசினார்"
+       "ஏராளமான பக்தர்கள் கோவிலில் குவிந்தனர்",
+       "<b>கோவிந்தா</b> கோஷம் முழங்க வழிபாடு",
+       "பக்தி பரவசத்துடன் சுவாமி தரிசனம்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "தொகுதி மறுவரையறை மசோதாவுக்கு திமுக ஆதரவளித்தது ஏன் என்று திருச்சியில் விளக்கம். முன்னாள் அமைச்சர் நேரு பொதுக்கூட்டத்தில் பேசினார். தமிழக நலனுக்காக திமுக கூறிய மாற்றங்களை ஏற்றதால் மசோதாவை ஆதரித்ததாக அவர் தெரிவித்தார். மக்கள் தொகை அடிப்படையில் தொகுதி மறுவரையறை செய்தால் தமிழகத்தின் நாடாளுமன்ற உறுப்பினர் தொகுதிகள் குறையும் என முதலில் சுட்டிக்காட்டியவர் ஸ்டாலின் என்றார் நேரு. தமிழகத்தின் நாடாளுமன்ற உறுப்பினர் தொகுதிகள் 39லிருந்து 59 ஆக உயர்வதாகவும், 351 சட்டமன்ற உறுப்பினர்கள் கிடைக்க உள்ளதாகவும் அவர் கூறினார். ஆம்பூர் பொதுக்கூட்டத்தில் முன்னாள் அமைச்சர் வேலு பேசினார். பாஜக.வுடன் திமுக ஒருபோதும் கூட்டணி வைக்காது என்றார் அவர். புதுக்கோட்டையில் முன்னாள் அமைச்சர் ரகுபதி பேசினார். தொகுதி மறுவரையறை பற்றி பேச காங்கிரசுக்கு அருகதை இல்லை என்றார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🏛️ தொகுதி மறுவரையறை மசோதாவுக்கு திமுக ஆதரவு ஏன்? திருச்சியில் நேரு விளக்கம்\n\n📰 முழு விவரம்:\nதொகுதி மறுவரையறை மசோதாவுக்கு பார்லிமென்டில் திமுக ஓட்டளித்தது குறித்து, தமிழகம் முழுதும் மாவட்டத் தலைநகரங்களில் அக்கட்சி விளக்கப் பொதுக்கூட்டம் நடத்தியது. திருச்சி பொதுக்கூட்டத்தில் முன்னாள் அமைச்சர் நேரு, தமிழக நலனுக்காக திமுக கூறிய மாற்றங்களை மத்திய அரசு ஏற்றதால் மசோதாவை ஆதரித்ததாகத் தெரிவித்தார். மக்கள் தொகை கணக்கெடுப்பின்படி தொகுதி மறுவரையறை செய்தால் தமிழகத்தின் எம்.பி. தொகுதிகள் குறையும் என்பதை முதலில் சுட்டிக்காட்டியவர் ஸ்டாலின் என்றார் நேரு. அவர் முதல்வராக இருந்தபோது மத்திய அரசுக்கு கடிதம் எழுதி, சட்டசபையில் தீர்மானமும் நிறைவேற்றினார். தமிழகத்தின் எம்.பி. தொகுதிகள் 39லிருந்து 59 ஆக உயர்ந்துள்ளது; 351 எம்.எல்.ஏ.க்களும் கிடைக்க உள்ளனர்.\nஆம்பூரில் (திருப்பத்தூர் மாவட்டம்) நடந்த பொதுக்கூட்டத்தில் முன்னாள் அமைச்சர் வேலு, பொருளாதாரத்தில் பின்தங்கிய முன்னேறிய பிரிவினருக்கு 10 சதவீத இட ஒதுக்கீடு சட்டத் திருத்தத்தை திமுக விசிக முஸ்லிம் லீக் எதிர்த்ததாகவும், காங்கிரஸ் ஆதரித்ததாகவும் கூறி, பாஜக.வுடன் திமுக ஒருபோதும் கூட்டணி வைக்காது என்றார்.\nபுதுக்கோட்டை பொதுக்கூட்டத்தில் முன்னாள் அமைச்சர் ரகுபதி, 1967ல் நடந்த தொகுதி மறுவரையறையில் தமிழகத்தின் 41 லோக்சபா தொகுதிகள் 39 ஆக குறைக்கப்பட்டதாகவும், 2007ல் நடந்த மறுவரையறையில் இரவோடு இரவாக புதுக்கோட்டை தொகுதி நீக்கப்பட்டதாகவும் கூறினார். இதற்கு காங்கிரஸ் கட்சியே காரணம் என்றும், தொகுதி மறுவரையறை பற்றி பேச காங்கிரசுக்கு அருகதை இல்லை என்றும் அவர் குற்றம் சாட்டினார்.\n\nDMK defends delimitation bill support in Trichy | Trichy news\n📍 திருச்சி, திருச்சி மாவட்டம் | 13 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #அரசியல்",
-   "prompts": "A large DMK public meeting in Trichy takes place on an open ground in the afternoon: a speaker stands at a podium with a microphone on a decorated stage, while rows of supporters in white shirts and dhotis, and women in colourful sarees, sit on white plastic chairs seen from behind. Red and black party flags flutter on tall poles at the edges of the stage. The Rockfort rock with the Ucchi Pillayar temple steps rises faintly in the background above the rooftops of Trichy city. Bright warm sunlight, a clear deep-blue sky with a few clouds, vivid saturated reds and whites, crisp detail. Shot with a professional DSLR, 35 mm, eye level, the stage and speaker large in the centre, a clean foreground of chair backs, vertical 9:16 friendly composition. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close detail of the podium microphone and stand at the front of the political stage, with a bundle of red and black party flags tied on a bamboo pole beside it. Out of focus rows of white plastic chairs and the seated backs of supporters in white shirts fill the background. Warm morning sunlight with rich, vivid colours and strong shadows, clear and sharp. Professional DSLR, 35 mm, eye level, the microphone large in the centre of the frame. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of the open meeting ground in Trichy city, the crowd of supporters seated on rows of white chairs seen from behind, the stage with its podium in the distance and the red-and-black flags waving. Behind the crowd, the historic Rockfort rock and the gopuram of its temple stand against a bright blue sky with a few clouds. Warm golden-hour sunlight, vivid colours, crisp detail. Professional DSLR, 35 mm, slightly high angle, the stage and crowd central in the frame. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamalar.com/news/tamil-nadu-news/dmk-will-not-ally-with-bjp-says-majhi/4402718",
-   "published": "2026-12-13T22:01:02+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 0 validator problem(s)",
+   "reel_script": "ஸ்ரீரங்கம் ரங்கநாதர் கோவிலில் வைகுண்ட ஏகாதசி விழாவின் 5-ம் நாள் உற்சவம் இன்று நடைபெற்றது. ஸ்ரீரங்கம் கோவிலில் இந்த விழா மிகவும் விமரிசையாக நடந்து வருகிறது. விழாவின் 5-ம் நாளான இன்று நம்பெருமாள் ரத்தின பாண்டியன் கொண்டை அணிந்து பக்தர்களுக்கு காட்சியளித்தார். மேலும் பல்வேறு விலை உயர்ந்த திருவாபரணங்கள் அணிந்து மிடுக்குடன் நம்பெருமாள் எழுந்தருளினார். இந்த வைபவத்தைக் காண ஏராளமான பக்தர்கள் ஸ்ரீரங்கம் கோவிலில் குவிந்தனர். நம்பெருமாளை தரிசித்த பக்தர்கள் கோவிந்தா கோஷம் முழங்கி பக்தி பரவசத்துடன் வழிபட்டனர். வைகுண்ட ஏகாதசி விழாவின் முக்கிய நிகழ்வுகள் வரும் நாட்களில் நடைபெற உள்ளன. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🪔 ஸ்ரீரங்கம் வைகுண்ட ஏகாதசி 5-ம் நாள்: ரத்தின பாண்டியன் கொண்டையில் நம்பெருமாள் தரிசனம்\n📍 இடம்: ஸ்ரீரங்கம் ரங்கநாதர் சுவாமி கோவில்\n🗓️ நாள்: 14 டிசம்பர் 2026\nℹ️ மக்கள் கவனத்திற்கு: வைகுண்ட ஏகாதசி விழாவின் முக்கிய நிகழ்வுகள் வரும் நாட்களில் நடைபெற உள்ளன.\n\n📰 முழு விவரம்:\nஸ்ரீரங்கம் ரங்கநாதர் சுவாமி கோவிலில் வைகுண்ட ஏகாதசி விழா விமரிசையாக நடைபெற்று வருகிறது. விழாவின் 5-ம் நாளான இன்று நம்பெருமாள் ரத்தின பாண்டியன் கொண்டை மற்றும் பல்வேறு திருவாபரணங்கள் அணிந்து பக்தர்களுக்கு காட்சியளித்தார். ஏராளமான பக்தர்கள் 'கோவிந்தா' கோஷம் முழங்க பக்தி பரவசத்துடன் சுவாமி தரிசனம் செய்தனர்.\n\nSrirangam Vaigunda Ekadasi festival Namperumal darshan | Trichy news\n📍 Srirangam, Trichy | 14 December 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Srirangam #VaikundaEkadasi #திருச்சி",
+   "prompts": "A wide-angle, photorealistic view of the majestic Srirangam Ranganathaswamy Temple complex in Trichy district during the daytime. The scene shows the ornate, colorful Rajagopuram and temple towers under a clear blue sky. Crowds of devotees in traditional Tamil attire are seen from a distance, walking through the temple precincts. The atmosphere is vibrant and spiritual, capturing the essence of the Vaigunda Ekadasi festival. Soft morning sunlight illuminates the intricate carvings of the temple architecture. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA medium shot inside the Srirangam temple premises during the Vaigunda Ekadasi festival. The scene focuses on the traditional temple decorations with flower garlands and oil lamps. Devotees are seen from behind, looking towards the inner sanctum in a state of prayer. The lighting is warm and golden from the lamps, creating a serene and holy atmosphere. The stone pillars of the mandapam with ancient carvings are visible in the background. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.thanthitv.com/news/tamilnadu/vaikuntha-ekadashi-srirangam-perumal-temple-namperumal-looking-resplendent-adorned-with-the-ratna-pandian-head-ornament-kondai",
+   "published": "",
+   "verification": "DRAFT (gemini/gemini-3-flash-preview) - NOT CLEAN, held from posting - problems: fact-check: invented detail 'விலை உயர்ந்த' not present in article; fact-check: invented adjective 'விமரிசையாக' used but not mentioned in article",
+   "note": "free-model draft gemini/gemini-3-flash-preview, 1 attempt(s), 2 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797203865/trichy360/xxbqgaihhwgewlu5hh7k.jpg#ai",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797203868/trichy360/jqqqz1j7gdfnbasasyyh.jpg#ai",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797203876/trichy360/vtidkaboqbfh2yk1pihd.jpg#ai"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261214/1299db5b0e0fd0c6.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261214/76c1eb88755f70c5.jpg#ai"
    ]
   }
  ]
