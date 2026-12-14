@@ -28,7 +28,7 @@ class ClaudeAlwaysWrites(unittest.TestCase):
         llm.CLAUDE_CALLS[0] = 0
         llm.CLAUDE_STOP[0] = ""      # owner 14 Dec: a no-credit stop lasts the whole run
         self.p = [mock.patch.object(run.llm, "ask_json", side_effect=RuntimeError("no free model answered: groq 413 Request too large")),
-                  mock.patch.object(run, "_obj", side_effect=lambda d: d), mock.patch.object(run, "autofix", side_effect=lambda d: d),
+                  mock.patch.object(run, "_obj", side_effect=lambda d: d), mock.patch.object(run, "autofix", side_effect=lambda d, **k: d),
                   mock.patch.object(run, "_norm", side_effect=lambda d: d), mock.patch.object(run, "validate", return_value=[]),
                   mock.patch.object(run, "factcheck", return_value=[]), mock.patch.object(run, "proofread", side_effect=lambda b, a: b),
                   mock.patch.object(run, "hl1_finished", side_effect=lambda b: b), mock.patch.object(run.time, "sleep")]

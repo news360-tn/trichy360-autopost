@@ -28,7 +28,7 @@ class VoiceNumbers(unittest.TestCase):
     def test_decimals(self):
         self.assertEqual(T.speak_numbers("7.44 கிலோமீட்டர்"), "ஏழு புள்ளி நாற்பத்து நான்கு கிலோமீட்டர்")
         self.assertEqual(T.speak_numbers("3.600 கிலோ"), "மூன்று புள்ளி ஆறு கிலோ")
-        self.assertIn("புள்ளி எண்பத்து எட்டு", T.speak_numbers("ரூ.66.88 லட்சம்"))
+        self.assertIn("அறுபத்து ஆறு லட்சத்து எண்பத்து எட்டாயிரம் ரூபாய்", T.speak_numbers("ரூ.66.88 லட்சம்"))      # owner 14 Dec: a decimal lakh is lakh + thousand
         self.assertEqual(T.speak_numbers("2.5 கோடி"), "இரண்டரை கோடி")
 
     def test_no_word_twice(self):

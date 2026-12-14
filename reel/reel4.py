@@ -807,17 +807,99 @@ def pick_voice(spec):
 
 
 # ---- owner 27 Oct: words Tamil Nadu says in everyday English, not formal Tamil (voice + subtitles; headline cards stay as written)
-EVERYDAY = [("காவல்துறையினர்", "போலீசார்"), ("காவலர்கள்", "போலீசார்"), ("போலீஸார்", "போலீசார்"), ("காவல் நிலைய", "போலீஸ் ஸ்டேஷன்"),
-            ("காவல் ஆய்வாளர்", "இன்ஸ்பெக்டர்"), ("ஆட்சியர", "கலெக்டர"), ("பேருந்து நிலைய", "பஸ் ஸ்டாண்ட்"), ("பேருந்தில்", "பஸ்ஸில்"),
-            ("பேருந்துகள்", "பஸ்கள்"), ("பேருந்து", "பஸ்"), ("இருசக்கர வாகனத்தில்", "டூவீலரில்"), ("இருசக்கர வாகனங்கள்", "டூவீலர்கள்"),
-            ("இருசக்கர வாகனம்", "டூவீலர்"), ("இருசக்கர வாகன", "டூவீலர்")]
+# owner 14 Dec: matched as WHOLE words with their case ending (the old plain substring replace made 'டூவீலர்ங்களை', 'ஸ்டேஷன்த்தில்', 'பஸ் ஸ்டாண்ட்ம்').
+# (written stem, everyday word, family, rule): family ar = stem + ர் (ஆட்சியர், ஆட்சியரிடம்), ay = stem + ம் / த்தில் / ங்கள் (நிலையம், வாகனங்களை),
+# ndu = பேருந்து / பேருந்தில் / பேருந்துகள்; rule "pl" = only the plural written form (காவலர்கள்) is replaced, "ispl" = the everyday word is already plural
+EVERYDAY = [("காவல்துறையினர", "போலீசார்", "ar", "ispl"), ("காவலர", "போலீசார்", "ar", "pl"), ("போலீஸார", "போலீசார்", "ar", "ispl"),
+            ("காவல் நிலைய", "போலீஸ் ஸ்டேஷன்", "ay", ""), ("காவல் ஆய்வாளர", "இன்ஸ்பெக்டர்", "ar", ""), ("ஆட்சியர", "கலெக்டர்", "ar", ""),
+            ("பேருந்து நிலைய", "பஸ் ஸ்டாண்ட்", "ay", ""), ("பேருந்", "பஸ்", "ndu", ""), ("இருசக்கர வாகன", "டூவீலர்", "ay", "")]
 
 
 def everyday(t):
-    if not t or not everyday_on():
+    if not t:
         return t
-    for a, b in EVERYDAY:
-        t = t.replace(a, b)
+    # owner 14 Dec: short month names written with a dot before a date (ஜன.10, டிச. 14) are spoken / shown in full
+    ab = ("ஜன", "பிப்", "மார்", "ஏப்", "", "", "", "ஆக", "செப்", "அக்", "நவ", "டிச")
+    t = re.sub(r"(?<![\u0B80-\u0BFF])(ஜன|பிப்|மார்|ஏப்|ஆக|செப்|அக்|நவ|டிச)\.\s?(?=\d)", lambda m: MONTHS_TA[ab.index(m.group(1))] + " ", t)
+    if not everyday_on():
+        return t
+    TA = "\u0B80-\u0BFF"
+    sign = {"ா": "ஆ", "ி": "இ", "ீ": "ஈ", "ு": "உ", "ூ": "ஊ", "ெ": "எ", "ே": "ஏ", "ை": "ஐ", "ொ": "ஒ", "ோ": "ஓ"}
+    vsign = {v: k for k, v in sign.items()}
+    vsign.update({"அ": ""})
+
+    def ending(rest, fam):
+        """(plural written, ending) of the case ending written after the stem; None = not understood (the word is left alone)"""
+        r, pl = rest, False
+        for pre_ in ("ங்கள" if fam == "ay" else "்கள" if fam == "ar" else "துகள",):      # வாகனங்கள் / வாகனங்களை, காவலர்கள் / காவலர்களை
+            if r.startswith(pre_):
+                pl, r = True, r[len(pre_):]
+                if r[:1] == "்":
+                    r = r[1:]
+                elif r[:1] in sign:
+                    r = sign[r[0]] + r[1:]
+                break
+        if pl:
+            pass
+        elif fam == "ar":
+            if r == "்":
+                return False, ""
+            if r[:1] in sign:
+                r = sign[r[0]] + r[1:]
+            else:
+                return None
+        elif fam == "ndu":
+            if r == "து":
+                return False, ""
+            if r.startswith("து"):
+                r = r[2:]
+            elif r[:1] == "த" and r[1:2] in sign:
+                r = sign[r[1]] + r[2:]
+            else:
+                return None
+        else:
+            if r in ("", "ம்", "ப்"):
+                return False, ""
+            if r.startswith("த்து"):
+                r = r[4:]
+            elif r.startswith("த்திற்"):
+                r = "க்" + r[6:]
+            elif r.startswith("த்த"):
+                r = r[3:]
+            else:
+                return None
+            if r[:1] in sign:
+                r = sign[r[0]] + r[1:]
+            elif r == "டன்":
+                r = "உடன்"
+        if pl and r[:1] in sign:
+            r = sign[r[0]] + r[1:]
+        if r and not re.match(r"[அஆஇஈஉஊஎஏஐஒஓ]|க்கு|க்கும்|க்குள்|க்குப்", r):
+            return None
+        return pl, r
+
+    def join(w, e):
+        if not e:
+            return w
+        if e[0] in vsign and w.endswith("்"):
+            if w == "பஸ்":
+                w += "ஸ்"      # பஸ்ஸில், பஸ்ஸை
+            return w[:-1] + vsign[e[0]] + e[1:]
+        if w.endswith("்") and e.startswith("க்கு"):
+            if w == "பஸ்":
+                return "பஸ்ஸு" + e
+            return w[:-1] + "ு" + e
+        return w + e
+
+    for stem, word, fam, rule in EVERYDAY:
+        def one(m, word=word, fam=fam, rule=rule):
+            got = ending(m.group(1), fam)
+            if got is None or (rule == "pl" and not got[0]):
+                return m.group(0)
+            pl, e = got
+            w = word if rule in ("ispl", "pl") or not pl else word + "கள்"
+            return join(w, e)
+        t = re.sub(r"(?<![" + TA + r"])" + re.escape(stem) + r"([" + TA + r"]*)", one, t)
     return t
 
 
@@ -839,34 +921,104 @@ def everyday_on():
 MONTHS_TA = ["ஜனவரி", "பிப்ரவரி", "மார்ச்", "ஏப்ரல்", "மே", "ஜூன்", "ஜூலை", "ஆகஸ்ட்", "செப்டம்பர்", "அக்டோபர்", "நவம்பர்", "டிசம்பர்"]
 
 
-def fix_dates(t, today=None):
-    """fix 2: a date without its month ("22-ஆம் தேதி", "30 வரை") is read with the month ("அக்டோபர் 22ஆம் தேதி")"""
+def fix_dates(t, today=None, ctx=""):
+    """fix 2: a date without its month ("22-ஆம் தேதி", "30 வரை") is read with the month ("அக்டோபர் 22ஆம் தேதி").
+    owner 14 Dec (audit RN-1024/1027/1032/1153/1068/1113/1221): the month written EARLIER in the same sentence (any distance) or in the
+    previous sentence (ctx) is reused - 'அக்டோபர் 23 முதல் 25-ஆம் தேதி' stays October; 'கடந்த மாதம்' = last month; a sentence in the future
+    tense ('... வேண்டும்', 'நடைபெறும்') takes the next such date, a past one the last such date"""
     import datetime
     today = today or datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5, minutes=30))).date()
-    def month_for(d, until):
+    TA = "\u0B80-\u0BFF"
+    ab = ("ஜன", "பிப்", "மார்", "ஏப்", "", "", "", "ஆக", "செப்", "அக்", "நவ", "டிச")
+    mon_re = [(i + 1, re.compile(r"(?<![" + TA + r"])" + (n + r"(?![" + TA + r"])" if n == "மே" else n))) for i, n in enumerate(MONTHS_TA)]
+    ab_re = re.compile(r"(?<![" + TA + r"])(ஜன|பிப்|மார்|ஏப்|ஆக|செப்|அக்|நவ|டிச)\.\s?(?=\d|$)")
+
+    def last_month(s_):
+        s_ = s_.replace("ா்", "ர்")      # the paper's spelling டிசம்பா்
+        best = (-1, 0)
+        for idx, rx in mon_re:
+            for mm in rx.finditer(s_):
+                best = max(best, (mm.start(), idx))
+        for mm in ab_re.finditer(s_):
+            best = max(best, (mm.start(), ab.index(mm.group(1)) + 1))
+        return best[1]
+
+    FUT = re.compile(r"நடைபெறும்|நடைபெற\s*உள்ள|நடக்கும்|நடத்தப்படும்|செய்யப்படும்|வழங்கப்படும்|இருக்கும்|இயங்கும்|இயங்காது|இயக்கப்படாது|தொடங்கும்|"
+                     r"வேண்டும்|உள்ளது|உள்ளன|நாளை|வருகிற|விண்ணப்பிக்கலாம்|காலக்கெடு|கடைசி\s*நாள்|நடைபெறுகிறது|நடைபெறுகின்றன|நிறுத்தப்படும்|தடை")
+    PAST = re.compile(r"நடைபெற்ற|நடந்த|நிகழ்ந்த|பெய்த|கைது|உயிரிழந்|இறந்த|ற்றனர்|ட்டனர்|ந்தனர்|ந்தார்|ற்றார்|ட்டார்|ட்டது|ந்தது|த்தது|ற்றது|ினார்|ினர்|கடந்த|ியது|ிருந்தது")
+
+    def month_for(d, mode):
         cands = []
-        for k in (-1, 0, 1):
-            m = (today.month - 1 + k) % 12 + 1
+        for k in (-1, 0, 1, 2):
+            m_ = (today.month - 1 + k) % 12 + 1
             y = today.year + ((today.month - 1 + k) // 12)
             try:
-                cands.append(datetime.date(y, m, d))
+                cands.append(datetime.date(y, m_, d))
             except ValueError:
                 pass
-        if until:      # "... வரை" is about the coming days
-            fut = [c for c in cands if c >= today]
-            cands = fut or cands
+        if mode == "future":
+            cands = [c for c in cands if c >= today] or cands
+        elif mode == "past":
+            cands = [c for c in cands if c <= today] or cands
         return min(cands, key=lambda c: abs((c - today).days)).month
+
     def rep(m):
-        pre = t[max(0, m.start() - 14):m.start()]
-        if any(x in pre for x in MONTHS_TA) or re.search(r"\d[./-]\s*$", pre):
+        src = m.string
+        pre = src[:m.start()]
+        if re.search(r"\d[./-]\s*$", pre[-14:]):
             return m.group(0)
         d = int(m.group(1))
         if not 1 <= d <= 31:
             return m.group(0)
         until = bool(m.group(3))
-        return f"{MONTHS_TA[month_for(d, until) - 1]} {d}ஆம் தேதி" + (" வரை" if until else "")
+        shown = f"{d}ஆம் தேதி" + (" வரை" if until else "")
+        flat = re.sub(r"(ஜன|பிப்|மார்|ஏப்|ஆக|செப்|அக்|நவ|டிச)\.", lambda x: x.group(1) + " ", pre)
+        bounds = [b.end() for b in re.finditer(r"[.!?](?=\s|$)|\n", flat)]
+        sent_pre = pre[bounds[-1]:] if bounds else pre
+        rel = re.search(r"(கடந்த|அடுத்த|இந்த)\s+மாதம்[,\s]*$", pre[-25:])
+        if rel:
+            shift = {"கடந்த": -1, "அடுத்த": 1, "இந்த": 0}[rel.group(1)]
+            return f"{MONTHS_TA[(today.month - 1 + shift) % 12]} {shown}"
+        if last_month(sent_pre):
+            return m.group(0)      # 'அக்டோபர் 23 முதல் 25 வரை' - the month is already there
+        mo = last_month(ctx or "")      # the previous sentence's month
+        if mo:
+            return f"{MONTHS_TA[mo - 1]} {shown}"
+        e = src.find(". ", m.end())
+        sent = src[bounds[-1] if bounds else 0:(e if e >= 0 else len(src))]
+        mode = "future" if (until or FUT.search(sent)) else ("past" if PAST.search(sent) else "near")
+        return f"{MONTHS_TA[month_for(d, mode) - 1]} {shown}"
+
+    def last_month_rule(m):      # 'கடந்த மாதம், 14ல்' / 'கடந்த மாதம் 6 இரவு'
+        prev = MONTHS_TA[(today.month - 2) % 12]
+        return f"{m.group(1)} {prev} {int(m.group(2))}ஆம் தேதி"
+    t = re.sub(r"(கடந்த\s+மாதம்),?\s*(?<![\d:.,])(\d{1,2})(?![\d:.,])(?:\s*(?:(?:ஆம்|ம்)\s*தேதி|(?:இல்|ல்)(?![" + TA + r"]))|(?=\s*(?:காலை|மாலை|இரவு|மதியம்|அதிகாலை)))",
+               last_month_rule, t)
     t2 = re.sub(r"(?<![\d:.,])(?:<b>)?(\d{1,2})(?:</b>)?\s*-?\s*(?:(ம்|ஆம்)\s*தேதி|(?=\s*வரை))(\s*வரை)?", rep, t)
     return t2
+
+
+# owner 14 Dec: a phone number (10-digit mobile, landline with an STD code, toll free) is never read out in a reel: the clause that holds it is dropped
+def strip_phones(t):
+    if not t:
+        return t
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import tamilnum
+    def has(c):
+        return any(any(not tamilnum.is_amount(c, m.start(), m.end()) for m in p.finditer(c)) for p in tamilnum._PHONE_PATTERNS)
+    if not has(t):
+        return t
+    out = []
+    for sent in re.split(r"(?<=[.!?])\s+", t):
+        if not has(sent):
+            out.append(sent)
+            continue
+        clauses = re.split(r"(?<=[,;])\s*", sent)
+        keep = [c for c in clauses if not has(c)]
+        if keep:
+            r = " ".join(c for c in keep).rstrip(" ,;")
+            out.append(r + (sent.rstrip()[-1] if sent.rstrip()[-1] in ".!?" and not r.endswith(".") else ""))
+    return " ".join(out).strip()
 
 
 def punch_on():
@@ -1317,7 +1469,15 @@ def main(spec_path, out_mp4, page_key="trichy"):
     work = Path(out_mp4).with_suffix("")
     work = work.parent / (work.name + "_work"); work.mkdir(parents=True, exist_ok=True)
     sents, outro = spec["sentences"], spec["outro"]
-    sents = [dict(x, say=everyday(fix_dates(x["say"])), caption=everyday(fix_dates(x.get("caption", x["say"])))) for x in sents]
+    new, prev_say, prev_cap = [], "", ""
+    for x in sents:      # owner 14 Dec: phone numbers are dropped; a date without a month takes the previous sentence's month
+        say0, cap0 = strip_phones(x["say"]), strip_phones(x.get("caption", x["say"]))
+        if not say0.strip():
+            continue
+        say, cap = everyday(fix_dates(say0, ctx=prev_say)), everyday(fix_dates(cap0, ctx=prev_cap))
+        new.append(dict(x, say=say, caption=cap))
+        prev_say, prev_cap = say, cap
+    sents = new or sents
     # owner 27 Oct: the on-screen cards use the same everyday words as the voice (headline, number line, fact cards, summary)
     spec["hook"] = [everyday(h) for h in (spec.get("hook") or ["", ""])]
     try:      # owner 14 Dec: a power cut shows its substations in a small box under the time (never spoken twice)

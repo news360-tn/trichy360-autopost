@@ -124,7 +124,7 @@ class CountsAreNotPhones(unittest.TestCase):
         for t in ("25000-50000 பேர் திரண்டனர்", "அணைக்கு 120000 கனஅடி தண்ணீர்", "வினாடிக்கு 150000 கன அடி"):
             self.assertEqual(validate.phone_numbers(t), [], t)
             self.assertNotIn("பூஜ்ஜியம்", tamilnum.speak_numbers(t), t)
-        self.assertIn("லட்சத்து இருபது", tamilnum.speak_numbers("120000 கனஅடி"))
+        self.assertIn("லட்சத்து இருபதாயிரம்", tamilnum.speak_numbers("120000 கனஅடி"))
 
     def test_real_phones(self):
         for t in ("99521 83761 என்ற எண்ணில்", "9952183761", "0421-2241234"):

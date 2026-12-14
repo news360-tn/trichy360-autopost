@@ -548,7 +548,7 @@ class ReelWords(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.ns = from_file(ROOT / "reel" / "reel4.py", {"everyday", "everyday_on", "EVERYDAY", "fix_dates", "MONTHS_TA", "repeats", "_words", "punch_line", "end_mark", "QUESTION_END"})
+        cls.ns = from_file(ROOT / "reel" / "reel4.py", {"everyday", "everyday_on", "EVERYDAY", "fix_dates", "strip_phones", "MONTHS_TA", "repeats", "_words", "punch_line", "end_mark", "QUESTION_END"})
 
     def test_everyday_words(self):
         e = self.ns["everyday"]

@@ -67,16 +67,13 @@ class LeadPlace14Dec(unittest.TestCase):
              "slides_spec": {"hl1": "துடியலூர் உட்பட பல பகுதிகளில் டிச.14"}}
         self.assertEqual(V.lead_place_problems(d, RANK), [])
 
-    def test_accident_village_first_flagged(self):
+    def test_accident_village_first_not_forced(self):
+        # owner 14 Dec: a normal news keeps the place the event happened (the forced district put wrong places in headlines)
         d = {"tamil_headline": "நெகமத்தில் பைக் மோதி முதியவர் பலி", "category": "விபத்து",
              "reel_script": "நெகமத்தில் பைக் மோதி முதியவர் உயிரிழந்தார். போலீசார் விசாரணை.",
              "slides_spec": {"hl1": "காந்திபுரத்தில் வழிப்பறி"}}
-        got = {f: (w, r) for f, w, r in V.lead_places(d, RANK)}
-        self.assertEqual(set(got), {"tamil_headline", "reel_script", "hl1"})
-        with unittest.mock.patch.object(V, "_district", return_value="கோவை"):
-            V.fix_lead_places(d, RANK)
-        self.assertEqual(d["slides_spec"]["hl1"], "கோவை காந்திபுரத்தில் வழிப்பறி")      # a city area: the city name, not 'மாவட்டம்'
-        self.assertTrue(d["tamil_headline"].startswith("கோவை மாவட்டம் நெகமத்தில்"))
+        self.assertEqual(V.lead_places(d, RANK), [])
+        self.assertEqual(V.lead_place_problems(d, RANK), [])
 
     def test_crime_big_town_first_ok(self):
         d = {"tamil_headline": "பொள்ளாச்சி அருகே நெகமத்தில் வீட்டில் கொள்ளை", "category": "குற்றம்",

@@ -53,7 +53,9 @@ def _norm(x, key=""):
     import names
     if isinstance(x, str):
         if key == "reel_script":       # numbers stay DIGITS (screen text = the article's numbers); the voice says them in words (reel/tts.py)
-            return names.spoken(x)
+            # owner 14 Dec: the script is stored as written (full place names only). Roles (எஸ்.பி. -> காவல் கண்காணிப்பாளர்) are expanded at VOICE time
+            # (reel4 -> names.spoken), where the name / place that follows is known - stored, they made 'காவல் கண்காணிப்பாளர்வேலுமணி'
+            return names.full_places(x)
         return names.full_places(x)
     if isinstance(x, list):
         return [_norm(i, key) for i in x]
@@ -112,12 +114,12 @@ def write(art, today):
                 raise
             break
         try:
-            d = _norm(autofix(_obj(d)))
+            d = _norm(autofix(_obj(d), published=art.get("published")))
         except ValueError as e:
             errors = [str(e)]
             print(f"attempt {attempt} {model}: {e}")
             continue
-        errors = validate(d, art["text"] + " " + art["title"]) + day_problems(d, art)
+        errors = validate(d, art["text"] + " " + art["title"], published=art.get("published")) + day_problems(d, art)
         errors = _soft(errors, attempt <= 1)
         if not errors:
             errors = factcheck(d, art)
@@ -139,7 +141,7 @@ def write(art, today):
                 break
             try:
                 d, model = llm.ask_claude(SYSTEM, prompt(art, today, errs), max_tokens=5000)
-                d = _norm(autofix(_obj(d)))
+                d = _norm(autofix(_obj(d), published=art.get("published")))
             except Exception as e:
                 claude_err = str(e)
                 print("claude rewrite failed:", str(e)[:150])
@@ -148,7 +150,7 @@ def write(art, today):
                     break
                 time.sleep(5)
                 continue
-            errs = validate(d, art["text"] + " " + art["title"]) + day_problems(d, art)
+            errs = validate(d, art["text"] + " " + art["title"], published=art.get("published")) + day_problems(d, art)
             errs = _soft(errs, False)
             if not errs:
                 errs = factcheck(d, art)

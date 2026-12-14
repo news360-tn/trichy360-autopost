@@ -18,10 +18,13 @@ CHILD = re.compile(rf"சிறுமி|சிறுவன்|சிறுவ�
                    r"\b(?:minor|girl|boy|child(?:ren)?|student|schoolgirl|schoolboy)\b", re.I)
 LAW = re.compile(r"போக்சோ|போக்ஸோ|\bpocso\b", re.I)
 # "ராஜா (35)", "(வயது 35)" and the naming words "என்பவர் / என்பவரை / என்ற சிறுமி"
-AGE_TAG = re.compile(rf"([{_TA}][{_TA}.]*(?:\s[{_TA}][{_TA}.]*)?)\s*\(\s*(?:வயது\s*)?\d{{1,2}}\s*\)")
+AGE_TAG = re.compile(rf"([{_TA}][{_TA}.]*(?:\s[{_TA}][{_TA}.]*)?)(?:\s*\(\s*(?:வயது\s*)?\d{{1,2}}\s*\)|\s*,\s*(?:வயது\s*)?\d{{2}}(?=\s*[,.]))")      # owner 14 Dec: Dinamalar's "பெயர், 32," too (Salem RN-740/762/765, Erode RN-726)
 NAMING = re.compile(r"என்பவ(?:ர்|ரை|ரின்|ரது|ருக்கு|ன்|ள்)|என்ற\s+(?:சிறுமி|சிறுவன்|மாணவி|மாணவன்|பெண்|இளைஞர்|வாலிபர்|நபர்|ஆசிரியர்|தொழிலாளி)")
 DETAIL = re.compile(rf"கிராம|தெரு(?![{_TA}])|தெருவ|வீதி|காலனி|குடியிருப்பு|அங்கன்வாடி|விடுதி|காப்பக|"
                     r"\b(?:village|street|colony|hostel|school|anganwadi|home)\b", re.I)
+# owner 14 Dec: a NAMED school ("X பள்ளியில்") is told nowhere - the role words "பள்ளி மாணவி / அரசுப் பள்ளி" stay
+SCHOOL = re.compile(rf"(?<![{_TA}])(?!(?:அரசு|அரசுப்|தனியார்|அரசினர்|ஒரு|அந்த|இந்த|உள்ள|உயர்நிலை|மேல்நிலை|நடுநிலை|தொடக்க|ஆரம்ப)(?![{_TA}]))[{_TA}]{{3,}}\s+(?:(?:அரசு|அரசுப்|தனியார்)\s+)?(?:(?:உயர்நிலை|மேல்நிலை|நடுநிலை|தொடக்க|ஆரம்ப)(?:ப்)?\s*)?பள்ளி(?!\s*(?:மாணவ|ஆசிரிய))(?:யில்|யின்|யை|க்கு)?(?![{_TA}])")
+MONTHS = ("ஜனவரி", "பிப்ரவரி", "மார்ச்", "ஏப்ரல்", "மே", "ஜூன்", "ஜூலை", "ஆகஸ்ட்", "செப்டம்பர்", "அக்டோபர்", "நவம்பர்", "டிசம்பர்")
 ROLES = ("சிறுமி", "சிறுவன்", "மாணவி", "மாணவன்", "பெண்", "இளைஞர்", "வாலிபர்", "நபர்", "ஆசிரியர்", "உறவினர்", "தந்தை", "தாய்", "முதியவர்",
          "தொழிலாளி", "ஓட்டுநர்", "போலீசார்", "காவலர்", "நீதிபதி", "ஒருவர்", "அவர்", "குழந்தை")
 
@@ -55,7 +58,7 @@ def article_names(article):
     for m in AGE_TAG.finditer(str(article or "")):
         name = m.group(1).strip(" .")
         last = name.split()[-1]
-        if len(last) >= 3 and not any(last.startswith(r_) or r_.startswith(last) for r_ in ROLES) and last not in out:
+        if len(last) >= 3 and not last.startswith(MONTHS) and not any(last.startswith(r_) or r_.startswith(last) for r_ in ROLES) and last not in out:
             out.append(last)
     return out
 
@@ -76,7 +79,7 @@ def problems(d, article=""):
         p.append("POCSO news: a person is named or given with an age in brackets - name NOBODY; say only the role (சிறுமி, மாணவி, உறவினர், இளைஞர்)")
     loc = str(d.get("location") or "")
     where = " ".join([loc] + [s for s in _strings(d.get("slides_spec")) if s == loc])
-    if DETAIL.search(text) or DETAIL.search(where) or loc.count(",") >= 2:
+    if DETAIL.search(text) or DETAIL.search(where) or SCHOOL.search(text) or loc.count(",") >= 2:
         p.append("POCSO news: the place is told in detail (village / street / colony / school / hostel) - tell ONLY the town or city "
                  "(or the police station's town), also in \"location\"")
     return p

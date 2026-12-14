@@ -649,6 +649,7 @@ def open_article(n):
     for k in ("text", "title"):      # some outlets type ூ as ு+ா (ப.வேலுார்)
         if art.get(k):
             art[k] = art[k].replace("\u0bc1\u0bbe", "\u0bc2")
+    art["text"] = strip_handoff(art.get("text"))      # owner 14 Dec: TV hand-off lines are not news
     art["title"] = art.get("title") or n["title"]
     art["published"] = art.get("published") or n["published"]
     return art
@@ -743,6 +744,10 @@ def verify_candidates(items, state, log):
                     or not (allnews.has_place(art["title"]) or allnews.has_place(art["text"][:300]) or allnews.url_district(art["url"]) in allnews.DISTRICT_SLUGS)
                     or allnews.outside_district(art["title"])):      # 27 Oct: a story on the paper's own Trichy page is Trichy news even when it names no town
                 n["status"], stt["s"] = "not Trichy district news (article names no Trichy place)", "notdistrict"; kept["notdistrict"] += 1
+                continue
+            why = "" if n.get("manual") else _body_district(art)      # owner 14 Dec: judged by the article body, not the paper's section
+            if why:
+                n["status"], stt["s"] = why, "notdistrict"; kept["notdistrict"] += 1
                 continue
             town = allnews.outside_city(art["title"], art["text"][:300])
             if town and not n.get("manual"):      # owner 29 Oct: Trichy city only for now
@@ -1182,6 +1187,29 @@ HEADLINE_ONLY_MIN = 12     # fewer new words than this after the headline = noth
 
 
 
+def _body_district(art):
+    """owner 14 Dec (audit: Karur / Villupuram / Mumbai / Bihar / Puducherry stories on wrong pages): the ARTICLE's own words decide - a reader
+    complaint (pukaarpetti) needs a place of ours in its body, an article filed under another state / district needs our place in its
+    headline or opening lines (a road name is no place), and an opening sentence that puts the event in another district is refused"""
+    try:
+        sys.path.insert(0, str(HERE.parent / "poster"))
+        import districtguard
+        why = districtguard.article_problem(art.get("url"), art.get("title"), art.get("text"), tuple(getattr(allnews, "DISTRICT_SLUGS", ("namakkal",))))
+        return ("not this district's news: " + why) if why else ""
+    except Exception:
+        return ""
+
+
+HANDOFF = re.compile(r"[^.!?\n]*(?:இது\s*குறித்து|இதுகுறித்து|கூடுதல்\s*விவரங்களை|மேலும்\s*விவரங்களை|கூடுதல்\s*தகவல்களை)[^.!?\n]*(?:செய்தியாளர்|நிருபர்)[^.!?\n]*[.!?]?|"
+                     r"[^.!?\n]*(?:செய்தியாளர்|நிருபர்)\s+[\u0B80-\u0BFF.]+\s+(?:வழங்குகிறார்|வழங்கிட|இணைகிறார்|தொடர்பு\s*கொள்கிறார்|தருகிறார்|விளக்குகிறார்|கேட்கலாம்)[^.!?\n]*[.!?]?|"
+                     r"[^.!?\n]*எங்கள்\s*செய்தியாளர்[^.!?\n]*(?:கேட்கலாம்|தெரிவிக்கிறார்|வழங்குகிறார்)[^.!?\n]*[.!?]?")
+
+
+def strip_handoff(text):
+    """owner 14 Dec (Erode RN-737): the studio hand-off lines of a TV site ('இது குறித்து எங்கள் செய்தியாளர் ... வழங்குகிறார்') are no part of the news"""
+    return re.sub(r"[ \t]{2,}", " ", HANDOFF.sub(" ", str(text or ""))).strip()
+
+
 def district_town(art):
     """the first town / village of the district named in the article (title first, then text), or ''"""
     body = (art.get("title") or "") + "\n" + (art.get("text") or "")[:3000]
@@ -1243,6 +1271,9 @@ def file_story(art, res, errors_log, recent, scenes=None):
         sys.path.insert(0, str(HERE.parent / "poster"))
         import freshness
         why = freshness.stale_reason(d.get("tamil_headline", ""), d.get("english_headline", ""), d.get("category", ""), art.get("published", ""))
+        if why:
+            return None, "stale: " + why
+        why = freshness.past_due([d.get("tamil_headline", ""), d.get("reel_script", "")], art.get("published", ""))      # owner 14 Dec: 'will start / will be held' whose day / hour has passed
         if why:
             return None, "stale: " + why
         spec_ = d.get("slides_spec") if isinstance(d.get("slides_spec"), dict) else {}
@@ -1521,6 +1552,9 @@ def main():
                   or allnews.url_district(art["url"]) in allnews.DISTRICT_SLUGS) and n.get("via", "") != "dinamalar-list")
                 or not allnews.local_ok(art["url"], art["title"])) and not n.get("manual") and not lay:      # 22:32: a notice with our own substations / section is ours whatever page filed it
             return {"skip": "not Trichy district news (article names no Trichy place)", "s": "notdistrict", "log": f"skip ({area}) no Trichy place in article: {art['title'][:50]}"}
+        why = "" if n.get("manual") or lay else _body_district(art)      # owner 14 Dec: judged by the article body, not the paper's section
+        if why:
+            return {"skip": why, "s": "notdistrict", "log": f"skip ({area}) {why}: {art['title'][:50]}"}
         town = allnews.outside_city(art["title"], art["text"][:300])
         if town and not n.get("manual"):      # owner 29 Oct: Trichy city only for now
             return {"skip": f"not Trichy city news ({town})", "s": "notcity", "log": f"skip ({area}) outside the city ({town}): {art['title'][:50]}"}

@@ -25,7 +25,10 @@ def _below_1000(n):
         return _below_100(r)
     if r == 0:
         return HUND[h]
-    return HUND_JOIN[h] + " " + _below_100(r)
+    rest = _below_100(r)
+    if r < 10 and rest[0] in VSIGN:      # owner 14 Dec: 108 -> நூற்றெட்டு (not 'நூற்று எட்டு'), 105 -> நூற்றைந்து
+        return HUND_JOIN[h][:-1] + VSIGN[rest[0]] + rest[1:]
+    return HUND_JOIN[h] + " " + rest
 
 
 def _mult(w):
@@ -50,24 +53,32 @@ def words(n):
     if n:
         parts.append(_below_1000(n))
     out = " ".join(p for p in parts if p).strip()
+    out = re.sub(r"த்து ஒரு ஆயிர", "த்தொரு ஆயிர", out)
     for a, b in _AYIRAM:      # இரண்டு ஆயிரம் -> இரண்டாயிரம் (the form a news reader says)
         out = re.sub(a + r" ஆயிர", b + "ாயிர", out)
     return out
 
 
-_AYIRAM = [("பதினொரு", "பதினோர"), ("பன்னிரண்டு", "பன்னிரண்ட"), ("இரண்டு", "இரண்ட"), ("மூன்று", "மூவ"), ("நான்கு", "நால"), ("ஐந்து", "ஐய"), ("ஏழு", "ஏழ"), ("எட்டு", "எட்ட"), ("ஒன்பது", "ஒன்பத"), ("பத்து", "பத்த"), ("ஆறு", "ஆற")]
+# owner 14 Dec: tens and the -த்தோர் form too: ஐம்பது ஆயிரம் -> ஐம்பதாயிரம், நாற்பத்து ஒரு ஆயிரம் -> நாற்பத்தோராயிரம்
+_AYIRAM = [("த்தொரு", "த்தோர"), ("இருபது", "இருபத"), ("முப்பது", "முப்பத"), ("நாற்பது", "நாற்பத"), ("ஐம்பது", "ஐம்பத"), ("அறுபது", "அறுபத"),
+           ("எழுபது", "எழுபத"), ("எண்பது", "எண்பத"), ("தொண்ணூறு", "தொண்ணூற"), ("பதினொரு", "பதினோர"), ("பன்னிரண்டு", "பன்னிரண்ட"), ("இரண்டு", "இரண்ட"), ("மூன்று", "மூவ"), ("நான்கு", "நால"), ("ஐந்து", "ஐய"), ("ஏழு", "ஏழ"), ("எட்டு", "எட்ட"), ("ஒன்பது", "ஒன்பத"), ("பத்து", "பத்த"), ("ஆறு", "ஆற")]
 
 
-ORD = re.compile(r"(\d[\d,]*)\s*-?\s*(ஆம்|ம்)(?![ெ-௔ா-ௌ])")
+ORD = re.compile(r"(\d[\d,]*)\s*-?\s*(ஆம்|ம்)(?![\u0B80-\u0BFF])")      # owner 14 Dec: '108 ஆம்புலன்ஸ்' is not an ordinal
 ORD_VADU = re.compile(r"(\d[\d,]*)\s*-?\s*(?:ஆவது|வது)")
 NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
+SHORT_MONTH = ["ஜன", "பிப்", "மார்", "ஏப்", "", "", "", "ஆக", "செப்", "அக்", "நவ", "டிச"]
 MONTHS = ["ஜனவரி", "பிப்ரவரி", "மார்ச்", "ஏப்ரல்", "மே", "ஜூன்", "ஜூலை", "ஆகஸ்ட்", "செப்டம்பர்", "அக்டோபர்", "நவம்பர்", "டிசம்பர்"]
 DAYPART = r"(காலை|மாலை|இரவு|மதியம்|அதிகாலை|பிற்பகல்|முற்பகல்|நண்பகல்|நள்ளிரவு)"
 
 
-def half(n):
-    """2.5 -> இரண்டரை, 10.5 -> பத்தரை (how a news reader says a half)"""
+def half(n, money=False):
+    """2.5 -> இரண்டரை, 10.5 -> பத்தரை (how a news reader says a half); money=True: 4.5 -> நாலரை (4½ லட்சம்)"""
+    if n == 0:
+        return "அரை"
     w = words(n)
+    if money and n == 4:
+        return "நாலரை"
     return w[:-1] + "ரை" if w.endswith("ு") else w + " அரை"
 
 
@@ -133,13 +144,15 @@ def english_names(t):
 
 
 # ---- owner 12 Nov: a case ending written after a number is part of the word: 40-க்கும் -> நாற்பதுக்கும், 2021-ல் -> ...ஒன்றில் ---------
-ENDINGS = r"இலிருந்து|லிருந்து|க்குள்|க்கும்|க்குப்|க்கு|ஆகவும்|ஆகும்|ஆக|ஆல்|இல்|ல்|உம்|ஐ|ஓடு|உடன்"
+ENDINGS = r"இலிருந்து|லிருந்து|க்குள்|க்கும்|க்குப்|க்கு|ஆகவும்|ஆகும்|ஆக|ஆல்|இல்|இன்|ல்|உம்|ஐ|ஓடு|உடன்"
 NUM_END = re.compile(r"(?P<n>\d[\d,]*(?:\.\d+)?)(?:\s*[-–]\s*)?(?P<end>" + ENDINGS + r")(?![" + TA + r"])")
 VSIGN = {"அ": "", "ஆ": "ா", "இ": "ி", "ஈ": "ீ", "உ": "ு", "ஊ": "ூ", "எ": "ெ", "ஏ": "ே", "ஐ": "ை", "ஒ": "ொ", "ஓ": "ோ"}
 
 
 def join_ending(w, e):
     w = w.rstrip()
+    if not e:
+        return w
     if e in ("ல்", "லிருந்து"):
         e = "இ" + e                                  # 2021ல் = 2021இல்
     if e[0] in VSIGN:
@@ -205,11 +218,142 @@ def speak_phones(t):
     return re.sub(r"[ ]{2,}", " ", t)
 
 
+# ---- owner 14 Dec (audit: 'ரூ.13 லட்சத்துக்கு' was read 'பதிமூன்று ரூபாய் லட்சத்துக்கு'; '7½ கோடி' lost its half; 'ரூ.1.92 கோடி' was 'ஒன்று புள்ளி ...'):
+# money / amounts written with லட்சம் / கோடி / ஆயிரம் (any case ending) are read as one phrase, ரூபாய் after the LAST unit
+_UNIT_WORD = {"லட்ச": ("லட்சம்", 100_000, "லட்சத்து"), "கோடி": ("கோடி", 10_000_000, "கோடியே"), "ஆயிர": ("ஆயிரம்", 1000, "ஆயிரத்து")}
+_P1 = re.compile(r"(?<![\d.,])(?:(₹|ரூ\.?)\s*)?(\d[\d,]*(?:\.\d+)?)\s*(லட்ச|கோடி|ஆயிர)([\u0B80-\u0BFF]*)")
+_PN = re.compile(r"\s+(\d[\d,]*)\s*(லட்ச|கோடி|ஆயிர)([\u0B80-\u0BFF]*)")
+_RUPEE = re.compile(r"\s*ரூபாய்([\u0B80-\u0BFF]*)")
+_SIGN_VOWEL = {v: k for k, v in VSIGN.items() if v}
+
+
+def _combining(u, rest):
+    return rest == ("யே" if u == "கோடி" else "த்து")
+
+
+def _unit_ending(u, rest):
+    """(ending for join_ending, trailing 'ப்') of the case ending written on a unit word (லட்சத்துக்கு -> 'க்கு', கோடியை -> 'ஐ'); None = not understood"""
+    tail = ""
+    if rest.endswith("ப்") and len(rest) > 2:
+        rest, tail = rest[:-2], "ப்"
+    if rest in ("", "ம்") and u != "கோடி":
+        return "", tail
+    if rest == "" and u == "கோடி":
+        return "", tail
+    if rest == "த்துடன்":
+        return "உடன்", tail
+    if rest == "த்திற்கு":
+        return "க்கு", tail
+    for lead in (("த்து", "த்த", "ம") if u != "கோடி" else ("ய",)):
+        if rest.startswith(lead) and not (lead == "த்து" and rest[4:5] in ("ட",)):
+            r = rest[len(lead):]
+            if r[:1] in _SIGN_VOWEL:
+                r = _SIGN_VOWEL[r[:1]] + r[1:]
+            elif r[:1] in ("ா",):
+                r = "ஆ" + r[1:]
+            if r == "" and lead == "ம":
+                return "", tail
+            if re.fullmatch(ENDINGS, r):
+                return r, tail
+            return None
+    if re.fullmatch(ENDINGS, rest):
+        return rest, tail
+    return None
+
+
+def _money_words(parts, rs):
+    """parts [(number text, unit stem)] -> Tamil words (no case ending, no ரூபாய்); None when it can not be said"""
+    out = []
+    for i, (n, u) in enumerate(parts):
+        nom, mult, comb = _UNIT_WORD[u]
+        last = i == len(parts) - 1
+        n = n.replace(",", "")
+        if "." in n:
+            if len(parts) > 1:
+                return None
+            from decimal import Decimal
+            d = Decimal(n)
+            if d - int(d) == Decimal("0.5"):
+                return half(int(d), True) + " " + nom
+            v = d * mult
+            if v != int(v):
+                return None
+            return words(int(v))      # 1.92 கோடி -> ஒரு கோடியே தொண்ணூற்று இரண்டு லட்சம்
+        n = int(n)
+        if u == "ஆயிர" and n == 1:
+            w = comb if not last else nom
+        else:
+            w = _mult(words(n)) + " " + (nom if last else comb)
+            if u == "ஆயிர":
+                w = re.sub(r"த்து ஒரு ஆயிர", "த்தொரு ஆயிர", w)
+                for a, b in _AYIRAM:
+                    w = re.sub(a + r" ஆயிர", b + "ாயிர", w)
+        out.append(w)
+    return " ".join(out)
+
+
+def money(t):
+    out, pos = [], 0
+    while True:
+        m = _P1.search(t, pos)
+        if not m:
+            out.append(t[pos:])
+            return "".join(out)
+        out.append(t[pos:m.start()])
+        rs, n, u, rest = m.groups()
+        parts, end = [(n, u)], m.end()
+        while _combining(u, rest):
+            m2 = _PN.match(t, end)
+            if not m2:
+                break
+            n, u, rest = m2.groups()
+            parts.append((n, u))
+            end = m2.end()
+        rp = _RUPEE.match(t, end)
+        if rp and rest in ("", "ம்"):
+            rest, end, u = rp.group(1), rp.end(), "கோடி"      # 'ரூ.5 கோடி ரூபாய்க்கு': the ending is on ரூபாய்
+            rs = rs or "ரூ"
+        special = "." in parts[0][0] or any(c in parts[0][0] for c in "½")
+        if not (rs or special) or _combining(u, rest):
+            out.append(t[m.start():end])
+            pos = end
+            continue
+        ue = _unit_ending(u, rest)
+        ph = _money_words(parts, rs)
+        if ue is None or ph is None:
+            out.append(t[m.start():end])
+            pos = end
+            continue
+        e, tail = ue
+        out.append((ph + " " + join_ending("ரூபாய்", e) if rs else join_ending(ph, e)) + tail + " ")
+        pos = end
+
+
+_ADJ_NOT = re.compile(r"(?:முதல்|வரை|ஆம்|ஆவது|வது|தேதி|மற்றும்|ஆகிய|என|ஆகும்|ஆக|பேர்|புள்ளி|அல்லது|ஜனவரி|பிப்ரவரி|மார்ச்|ஏப்ரல்|மே|ஜூன்|ஜூலை|ஆகஸ்ட்|செப்டம்பர்|அக்டோபர்|நவம்பர்|டிசம்பர்)")
+
+
+def adjective(w):
+    """owner 14 Dec: a number before a noun: ஒன்று -> ஒரு, பதினொன்று -> பதினொரு, அறுபத்து ஒன்று -> அறுபத்தொரு"""
+    if w == "ஒன்று":
+        return "ஒரு"
+    if w.endswith("பதினொன்று"):
+        return w[:-9] + "பதினொரு"
+    if w.endswith(" ஒன்று"):
+        head = w[:-6]
+        return head[:-1] + "ொரு" if head.endswith("ு") else head + " ஒரு"
+    return w
+
+
 def speak_numbers(t):
     """replace every number in a Tamil sentence by its Tamil words (12ம் -> பன்னிரண்டாம், 11,600 -> பதினோராயிரத்து அறுநூறு style)"""
     t = re.sub(r"<[^>]+>", "", t)                       # stray html (<b>56</b>)
     t = re.sub(r"(?<![" + TA + r"])நெ\.\s*(?=\d)", "எண் ", t)      # நெ.4 வார்டு -> எண் நான்கு வார்டு
+    t = re.sub(r"(\d*)\s?([½¼¾])", lambda m: (m.group(1) or "0") + {"½": ".5", "¼": ".25", "¾": ".75"}[m.group(2)], t)      # owner 14 Dec: 7½ கோடி
+    t = re.sub(r"(?<![\u0B80-\u0BFF])(ஜன|பிப்|மார்|ஏப்|ஆக|செப்|அக்|நவ|டிச)\.\s?(\d{1,2})(?![\d])",
+               lambda m: MONTHS[SHORT_MONTH.index(m.group(1))] + " " + m.group(2), t)      # owner 14 Dec: 'டிச.14' -> 'டிசம்பர் 14'
     t = speak_phones(t)      # owner 13 Dec: phone / landline / long codes digit by digit (before the date / range rules)
+    t = re.sub(r"((?:எண்|எண்\.)\s*)(\d{3,})(?![\d,.])|((?:ரயில்|ரெயில்)\s*(?:எண்\s*)?)(\d{4,})(?![\d,.])",
+               lambda m: (m.group(1) or m.group(3)) + digits_aloud(m.group(2) or m.group(4)) + " ", t)      # owner 14 Dec: train / vehicle numbers digit by digit
     t = english_names(t)      # owner 12 Nov (RN-534 'பிளஸ் 2'): a number that is part of an English name is said in English
     # dates 26.10.2026 / 26/10/2026 / 26-10-2026 -> அக்டோபர் 26ஆம் தேதி (2026)
     def _date(m):
@@ -218,8 +362,8 @@ def speak_numbers(t):
             return m.group()
         import datetime
         y = ("20" + y) if len(y) == 2 else y
-        year = "" if y == str(datetime.date.today().year) else f" {y}"      # the current year is not read out
-        return f"{MONTHS[mo - 1]} {d}ஆம் தேதி{year} "
+        year = "" if y == str(datetime.date.today().year) else f"{y}ஆம் ஆண்டு "      # the current year is not read out
+        return f"{year}{MONTHS[mo - 1]} {d}ஆம் தேதி "
     t = re.sub(r"(?<![\d.])(\d{1,2})[./-](\d{1,2})[./-](\d{4}|\d{2})(?![\d.])\s*(தேதி)?", lambda m: _date(m), t)
     # times: காலை 10.30 மணி / 4:30 மணிக்கு -> பத்தரை மணி / நான்கரை மணிக்கு; 10.45 மணி -> பத்து நாற்பத்து ஐந்து மணி
     t = re.sub(r"(?<![\d.])(\d{1,2})[.:](\d{2})\s*(மணி[\u0B80-\u0BFF]*|ம\.|hrs)", _clock, t)      # owner 13 Dec
@@ -228,12 +372,13 @@ def speak_numbers(t):
     def _paise(m):
         rs, ps = m.group(1), (m.group(2) + "0")[:2]
         return f"{rs} ரூபாய்" + ("" if int(ps) == 0 else f" {int(ps)} காசு")
-    t = re.sub(r"(?:₹|ரூ\.?)\s*(\d[\d,]*)\.(\d{1,2})(?![\d])(?!\s*(?:லட்சம்|ஆயிரம்|கோடி))", _paise, t)
+    t = re.sub(r"(?:₹|ரூ\.?)\s*(\d[\d,]*)\.(\d{1,2})(?![\d])(?!\s*(?:லட்ச|ஆயிர|கோடி))", _paise, t)
     # ranges: 10-12 வகுப்பு -> 10 முதல் 12; a year range 2025-26 is read as two numbers
     t = re.sub(r"(?<![\d.])(\d{4})\s*[-–]\s*(\d{2})(?![\d])", r"\1 \2", t)
     t = re.sub(r"(?<![\d.])(\d[\d,]*)\s*[-–]\s*(\d[\d,]*)(?![\d.])", r"\1 முதல் \2", t)
+    t = money(t)      # owner 14 Dec
     t = re.sub(r"(?:₹|ரூ\.?)\s*(\d[\d,]*(?:\.\d+)?)\s*(லட்சம்|ஆயிரம்|கோடி)", r"\1 \2 ரூபாய்", t)      # ரூ.9 லட்சம் -> 9 லட்சம் ரூபாய்
-    t = re.sub(r"(?:₹|ரூ\.?)\s*(\d[\d,]*(?:\.\d+)?)(?:(?:\s*[-–]\s*)?(" + ENDINGS + r")(?![" + TA + r"]))?",
+    t = re.sub(r"(?:₹|ரூ\.?)\s*(\d[\d,]*(?:\.\d+)?)(?:(?:\s*[-–]\s*|\s+)?(" + ENDINGS + r")(?![" + TA + r"]))?",
                lambda m: m.group(1) + " " + (join_ending("ரூபாய்", m.group(2)) if m.group(2) else "ரூபாய்"), t)      # ரூ.11,600 -> 11,600 ரூபாய்
     t = t.replace("%", " சதவீதம்")
 
@@ -261,10 +406,18 @@ def speak_numbers(t):
         if len(s) > 9:
             return " ".join(ONES[int(c)] or "பூஜ்ஜியம்" for c in s) + " "
         return words(int(s)) + " "
+    t = re.sub(r"(?<![\d.,:/\-–])0\d+(?![\d]|[.:,]\d)", lambda m: digits_aloud(m.group()) + " ", t)      # owner 14 Dec: 006 -> digit by digit
     t = ORD_VADU.sub(vadu, t)
     t = ORD.sub(ordinal, t)
     t = NUM_END.sub(lambda m: join_ending(num(NUM.match(m.group("n"))), m.group("end")) + " ", t)      # 40-க்கும் -> நாற்பதுக்கும்
-    t = NUM.sub(num, t)
+    def num_adj(m):      # owner 14 Dec: 1 before a noun -> ஒரு (ஒரு கோடி / கிலோ / கடை), 61 வயது -> அறுபத்தொரு வயது
+        w = num(m)
+        nx = re.match(r"\s*([\u0B80-\u0BFF]+)", m.string[m.end():])
+        s_ = m.group().replace(",", "")
+        if nx and s_.isdigit() and not 1900 <= int(s_) <= 2100 and not _ADJ_NOT.match(nx.group(1)):
+            w = adjective(w.strip()) + " "
+        return w
+    t = NUM.sub(num_adj, t)
     return re.sub(r"\s+", " ", t).strip()
 
 

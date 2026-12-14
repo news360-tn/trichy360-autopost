@@ -851,3 +851,106 @@ def tomorrow_is_late(texts, published, now=None):
     if pub and pub < today:
         return f"says நாளை, written from the paper of {pub:%d %b} - that tomorrow is today or over"
     return ""
+
+
+# ---- owner 14 Dec (audit: Erode RN-667/658, 696/695; Karur 496, 511; Salem 706/704, 707/715; Coimbatore 1193/1184, 1035/1045): the SAME event told by
+# two papers in other words was posted twice - the rare-word overlap needs 4+ rare stems per side, so short stories slipped through.
+# The event is the same when both name the same person AND the same place AND the same kind of incident (or the same amount) on the same day.
+_NAME2 = re.compile(r"([஀-௿]{3,})\s*,\s*(?:வயது\s*)?\d{2}\s*[,.]")
+_PLACE_LOC = re.compile(r"([஀-௿]{4,}?)(?:த்தில்|யில்|ரில்|ட்டில்|ில்|த்தை அடுத்த|அருகே|அருகில்)(?![஀-௿])")
+_PLACE_NEAR = re.compile(r"([஀-௿]{4,})\s+(?:அருகே|அருகில்|பகுதியில்)")
+_EV_GENERIC = ("இந்த", "அந்த", "மாவட்ட", "மாநகர", "காவல்", "போலீ", "சம்பவ", "பகுதி", "அரசு", "தமிழ", "பள்ளி", "கல்லூ", "மருத்து", "அலுவல", "சாலை", "நேற்று", "இன்று")
+
+
+def _person_names(t):
+    """names given with an age ('ராஜா (35)', 'ராஜா, 35,') or 'X என்பவர்' - first 4 letters (the endings vary: சூர்யா / சூா்யா)"""
+    out = set(_names(t))
+    out |= {m.group(1)[:5] for m in _NAME2.finditer(t or "") if not m.group(1).startswith(_ROLES)}
+    return {n.replace("ா்", "ர்")[:4] for n in out}
+
+
+def _place_stems(t):
+    t = re.sub(r"மேலும் செய்திகளுக்கு.*$", "", t or "")
+    got = {m.group(1) for m in _PLACE_LOC.finditer(t)} | {m.group(1) for m in _PLACE_NEAR.finditer(t)}
+    return {g[:4] for g in got if not g.startswith(_EV_GENERIC)}
+
+
+_DAILY = re.compile(r"நீர்மட்டம்|நிலவரம்|விலை|ராசிபலன்|தங்கம்|வானிலை")      # daily figures are never a repeat of yesterday
+
+
+def _main_place(t):
+    """the first place stem a text names (its headline place)"""
+    t = re.sub(r"மேலும் செய்திகளுக்கு.*$", "", t or "")
+    ms = sorted([(m.start(), m.group(1)[:4]) for rx in (_PLACE_LOC, _PLACE_NEAR) for m in rx.finditer(t) if not m.group(1).startswith(_EV_GENERIC)])
+    return ms[0][1] if ms else ""
+
+
+def same_event_entities(a, b, df_n=None):
+    """two short reports of ONE event told in other words: the same main place and (the same person's name with an age, or 4+ shared rare
+    words plus the same kind of incident / the same distinctive number, or 6+ shared rare words). Two camps / poojas in different towns share
+    words but not the place; a daily figure (dam level, price) is a recurring topic, never a repeat."""
+    if cancel_differs(a, b) or _cut_pair(a, b) or different_numbers(a, b) or (recurring(a) and recurring(b)) \
+            or (_DAILY.search(a) and _DAILY.search(b)):
+        return False
+    pa, pb = _place_stems(a), _place_stems(b)
+    ma, mb = _main_place(a), _main_place(b)
+    if not (pa & pb) or not (ma in pb or mb in pa):
+        return False
+    kinds, nums = _incidents(a) & _incidents(b), _numbers(a) & _numbers(b)
+    if _person_names(a) & _person_names(b) and (kinds or nums):
+        return True
+    if df_n is None or df_n[1] < 10:      # a corpus of a few stories makes every word 'rare'
+        return False
+    df, n = df_n
+    rare = lambda t: {x for x in _event_stems(t) if df[x] <= 3}
+    shared = len(rare(a) & rare(b))
+    return (shared >= 4 and bool(kinds or nums)) or shared >= 6
+
+
+_same_event_words = same_event
+
+
+def same_event(a, b, df_n):
+    return _same_event_words(a, b, df_n) or same_event_entities(a, b, df_n)
+
+
+# ---- owner 14 Dec (audit: announcements posted after their day): 'will start / will be held' news whose day (or hour today) has passed is not posted
+_FUTURE = re.compile(r"நடைபெறும்|நடைபெறவுள்ள|நடைபெற\s*உள்ள|நடக்க\s*உள்ள|நடக்கவுள்ள|தொடங்கும்|தொடங்கவுள்ள|தொடங்க\s*உள்ள|தொடங்குகிறது|நடைபெறுகிறது|"
+                     r"திறக்கப்படும்|திறக்கப்படவுள்ள|நடத்தப்படும்|நடத்தப்பட\s*உள்ள|அறிவிக்கப்படும்|தொடங்கி\s*வைக்கிறார்|will\s+(?:start|begin|be\s+held)", re.I)
+_PAST = re.compile(r"நடைபெற்றது|தொடங்கியது|நடந்தது|நடைபெற்ற|தொடங்கி\s*வைத்தார்|நடத்தப்பட்டது")
+_TIME = re.compile(r"(காலை|மதியம்|பிற்பகல்|மாலை|இரவு)?\s*(\d{1,2})(?:[:.](\d{2}))?\s*மணி(?:க்கு|யளவில்|வரை)?")
+
+
+def past_due(texts, published, now=None):
+    """'' or why a 'will start / will be held' announcement must not go out: its day has passed, or it is today and the hour it names is over.
+    Power cuts are judged by power_cut_over / cut_window, not here.
+    owner 14 Dec: judged sentence by sentence - only a date / hour in the SAME sentence as the 'will be held' verb counts (an old date or a
+    dam reading 'at 8 am' elsewhere in a normal report never holds it); one coming event still ahead lets the story go out."""
+    if not any(x and _FUTURE.search(x) for x in texts) or SHUT.search(" ".join(x for x in texts if x)):
+        return ""
+    now = now or datetime.datetime.now(IST)
+    today = now.date()
+    pub = pub_date(published)
+    nums = globals().get("_num_dates")
+    over = ""
+    for x in texts:
+        for sent in re.split(r"(?<=[.!?])\s+|\n+", x or ""):
+            if not _FUTURE.search(sent) or (_PAST.search(sent) and not _FUTURE.search(_PAST.sub(" ", sent))):
+                continue
+            if any(int(y) > today.year for y in re.findall(r"(?<!\d)(20\d\d)(?!\d)", sent)):
+                return ""      # a later year is named (2028ஆம் ஆண்டு மே 31): still ahead
+            plain = re.sub(r"\d+[.,]\d+\s*(?=லட்ச|கோடி|ஏக்கர்|கிலோ|கி\.?மீ|சதவீ|%|டன்|அடி|மீட்டர்|ரூ)", " ", sent)      # 3.25 லட்சம் is not a date
+            ds = [d for d in dates_in(plain, today.year) + (nums(plain) if nums else []) if abs((d - today).days) < 300]
+            day = max(ds) if ds else (word_day(sent, pub) or (pub if pub and TODAY.search(sent) else None))
+            if not day:
+                continue
+            if day > today:
+                return ""      # an event still ahead: the story is news
+            if day < today:
+                over = over or f"announcement of a coming event, but its day ({day:%d %b}) has passed"
+                continue
+            ends = [e for e in (_h24(m.group(1), m.group(2), m.group(3)) for m in _TIME.finditer(sent)) if e]
+            if not ends or max(ends) >= (now.hour, now.minute):
+                return ""      # today and not over yet (or no hour given)
+            over = over or f"announcement of an event today at {max(ends)[0]:02d}:{max(ends)[1]:02d}, already over"
+    return over

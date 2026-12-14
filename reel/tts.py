@@ -34,9 +34,23 @@ def dashes(t):
     return re.sub(r"(,\s*){2,}", ", ", t)
 
 
+_DP = r"(காலை|மாலை|இரவு|மதியம்|அதிகாலை|பிற்பகல்|முற்பகல்|நண்பகல்|நள்ளிரவு)"
+
+
+def time_spans(t):
+    """owner 14 Dec: 'காலை 10 – மதியம் 3' (a dash between two times) -> 'காலை 10 மணி முதல் மதியம் 3 மணி வரை' (was a comma pause);
+    the numbers are said in words afterwards"""
+    d = "[" + re.escape(DASH) + "]"
+    n = r"(\d{1,2}(?:[.:]\d{2})?)"
+    return re.sub(_DP + r"\s*" + n + r"\s*(?:மணி(?:க்கு)?)?\s*" + d + r"\s*" + _DP + r"\s*" + n + r"\s*(?:மணி(?:க்கு)?)?(?:\s*வரை)?",
+                  lambda m: f"{m.group(1)} {m.group(2)} மணி முதல் {m.group(3)} {m.group(4)} மணி வரை"
+                  + (" " if m.string[m.end():m.end() + 1] not in ("", ".", ",", ";", ":", "!", "?") else ""), t)
+
+
 def clean(t):
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from tamilnum import speak_numbers
+    t = time_spans(t)
     t = speak_numbers(t)          # whole numbers in Tamil words (was: every digit read separately, "56" -> "ஐந்து ஆறு"); 10-15 -> 10 முதல் 15
     t = re.sub(r"\d", lambda m: ONES[int(m.group())] or "பூஜ்ஜியம்", t)
     t = dashes(t)

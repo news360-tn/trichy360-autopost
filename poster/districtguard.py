@@ -22,7 +22,7 @@ def _allnews():
     return allnews
 
 
-PREFIX = re.compile(r"(?:கீழ்|மேல்|கீழ|மேல|புது|பழைய|தென்|வட|சின்ன|பெரிய)\s*$")      # கீழ்பவானி (Lower Bhavani) is still Bhavani's
+PREFIX = re.compile(r"(?:கீழ்|மேல்|கீழ|மேல|புது|பழைய|தென்|வட|மில்)\s*$")      # கீழ்பவானி (Lower Bhavani) is still Bhavani's; owner 14 Dec: சின்ன / பெரிய are NOT here - சின்னதாராபுரம் is not Dharapuram
 
 
 def _whole(p, t):
@@ -51,11 +51,74 @@ def other_place(t, A=None):
     if not t:
         return False
     t = A._no_city_roads(t) if hasattr(A, "_no_city_roads") else t
+    t = re.sub(r"(?:சென்னை|மதுரை)\s*(?:உயர்\s*நீதிமன்ற|ஐகோர்ட்|ஐகோர்டு)[஀-௿]*|\b(?:chennai|madurai)\s+high\s*court", " ", t, flags=re.I)      # the court's seat is not the event place
     if any(f in t for w in getattr(A, "OTHER_PLACES", ()) for f in A._forms(w)):
         return True
     low = t.lower()
     return any(re.search(r"(?<![a-z])" + re.escape(w.lower()) + r"(?![a-z])", low)
                for w in getattr(A, "OTHER_EN", ()))
+
+
+# owner 14 Dec (audit: Karur / Villupuram / Arani / Chennai / Mumbai / Bihar / Sabarimala / Pudukkottai / Puducherry / Sivaganga stories on wrong
+# pages): the article's own words decide, not the paper's section or a road name ('கரூர் - கோவை சாலை' is a Karur road, 'மேட்டுப்பாளையம்' of Puducherry
+# is not ours)
+OUT_OF_STATE = ("மும்பை", "மகாராஷ்டிர", "மஹாராஷ்டிர", "பீஹார்", "பீகார்", "பாட்னா", "சபரிமலை", "கேரள", "திருவனந்தபுரம்", "கொச்சி", "எர்ணாகுளம்", "ஹைதராபாத்",
+                "தெலங்கான", "ஆந்திர", "கர்நாடக", "பெங்களூரு", "டெல்லி", "உத்தரப்", "குஜராத்", "ராஜஸ்தான்", "கொல்கத்தா", "மேற்கு வங்க", "புதுச்சேரி", "காரைக்கால்")
+STATE_SECTION = re.compile(r"/(?:news/)?(?:puducherry|pondicherry|kerala|karnataka|andhra-?pradesh|telangana|maharashtra)(?:-news)?/", re.I)
+COMPLAINT_URL = re.compile(r"pukaarpetti\.dailythanthi\.com|dailythanthi\.com/(?:water|sewage|garbage|road|transportation|others|electricity|street-?light)/(?:news|repair)", re.I)
+ROAD = re.compile(r"[஀-௿]+(?:\s*[-–]\s*[஀-௿]+)*(?:\s+(?:பிரிவு|பிரதான|மெயின்|சர்வீஸ்|புறவழி|இணைப்பு|ரிங்|பழைய|புதிய))?\s*(?:[஀-௿]*வழிச்சாலை|(?<![஀-௿])(?:நெடுஞ்சாலை|சாலை|ரோடு|பைபாஸ்))[஀-௿]*")
+NEAR = re.compile(r"([஀-௿.]+)\s+(?:அருகே|அருகில்|அடுத்த)\s+([஀-௿.]{3,})")
+DATELINE = re.compile(r"^\s*[஀-௿ .]{2,30}\s*:\s*")
+
+
+def outside_state(t):
+    return any(w in str(t or "") for w in OUT_OF_STATE)
+
+
+def lead_of(text, n=3):
+    """the first sentences of an article / script without the hand-off lines of TV sites"""
+    body = re.sub(r"மேலும் செய்திகளுக்கு.*$", "", str(text or ""), flags=re.S).strip()
+    return " ".join(re.split(r"(?<=[.!?])\s+|\n+", body)[:n])
+
+
+def other_district_named(lead, A=None):
+    """a sentence of the lead places the event in 'X மாவட்டம்' of another district and names no place of ours (a person's home district
+    'X மாவட்டத்தைச் சேர்ந்த' is not the event place)"""
+    A = A or _allnews()
+    for sent in re.split(r"(?<=[.!?])\s+|\n+", str(lead or ""))[:1]:      # only the first (event) sentence: later ones tell where a person is from
+        body = DATELINE.sub("", sent, count=1)
+        if own_place(ROAD.sub(" ", body), A):
+            continue
+        for w in getattr(A, "OTHER_PLACES", ()):
+            for f in A._forms(w):
+                if re.search(re.escape(f) + r"\s*மாவட்ட(?:ம்|த்தில்)(?![஀-௿])", body):
+                    return f
+    return ""
+
+
+def article_problem(url, title, text, ours, A=None):
+    """'' or why this ARTICLE (not the paper's section) is not our district's news. Used by the collectors and by wrong_district."""
+    A = A or _allnews()
+    url, title = str(url or ""), str(title or "")
+    lead = lead_of(text)
+    d = (A.url_district(url) or "").lower() if url.startswith("http") else ""
+    body = str(text or "")[:1500]
+    if COMPLAINT_URL.search(url):      # a reader complaint carries no district: its body must name a place of ours
+        if not own_place(ROAD.sub(" ", body), A):
+            return "reader complaint (pukaarpetti) names no place of ours in its body"
+    if STATE_SECTION.search(url):
+        return "filed under another state's section (not this district's news)"
+    named = other_district_named(lead, A)
+    if named:
+        return f"the article places the event in {named} district"
+    if d and d not in ours:
+        if not own_place(ROAD.sub(" ", title), A) and not own_place(ROAD.sub(" ", lead), A):
+            return f"not this district's news (the source is filed under {d})"
+    elif d in ours:
+        dl = (DATELINE.search(lead) or [""])[0]
+        if dl and outside_state(dl) and not own_place(dl, A):
+            return f"not this district's news (dateline outside the state: {dl.strip(' :')})"
+    return ""
 
 
 def wrong_district(row, ours):
@@ -91,8 +154,23 @@ def wrong_district(row, ours):
             if t and other_place(t, A) and not own_place(t, A):
                 return f"not this district's news (its place is in another district: {t.strip()[:50]})"
 
-        if d and d not in ours and not own_place(head, A) and not own_place(loc, A):
+        script = str(row.get("reel_script") or "")
+        ap = article_problem(src, head, script, ours, A) if (src.startswith("http") and (script or STATE_SECTION.search(src))) else ""
+        if ap:
+            return ap
+        if d and d not in ours and not own_place(ROAD.sub(" ", head), A) and not own_place(ROAD.sub(" ", loc), A):
             return f"not this district's news (the source is filed under {d})"
+        if d and d not in ours and own_place(head, A) and not own_place(ROAD.sub(" ", head), A):
+            return f"not this district's news (our place in the headline is only a road name; the source is filed under {d})"
+        for t in (head, lead_of(script, 1)):      # 'அரவக்குறிச்சி அருகே மூலனூரில்': our town only says where it is near, the event is in the other district
+            for m in NEAR.finditer(ROAD.sub(" ", t)):
+                if other_place(m.group(2), A) and not own_place(m.group(2), A):
+                    return f"not this district's news (the event is at {m.group(2)[:30]}, in another district)"
+        if not own_place(head, A):
+            # our own section is not trusted for a story whose headline / place is outside the state or in another district
+            for t in (head, loc, spec_loc, caption_loc):
+                if t and (outside_state(t) or other_place(t, A)) and not own_place(t, A):
+                    return f"not this district's news (its place is in another district / state: {t.strip()[:50]})"
 
         if d in ours or own_place(head, A) or own_place(loc, A):
             # If the headline itself does not name our district, the generic location

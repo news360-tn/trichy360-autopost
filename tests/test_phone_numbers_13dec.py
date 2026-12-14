@@ -31,7 +31,7 @@ class Phones13Dec(unittest.TestCase):
 
     def test_money_and_counts_unchanged(self):
         self.assertIn("அறுநூற்று ஐம்பது ரூபாய்", tamilnum.speak_numbers("தினசரி ஊதியம் ரூ.650 வழங்கப்படும்."))
-        self.assertIn("ஆயிரம்", tamilnum.speak_numbers("ரூ.150000 நிதி."))
+        self.assertIn("ஐம்பதாயிரம்", tamilnum.speak_numbers("ரூ.150000 நிதி."))
         self.assertNotIn("பூஜ்ஜியம்", tamilnum.speak_numbers("ரூ.150000 நிதி."))
         self.assertIn("பதினோராயிரத்து அறுநூறு", tamilnum.speak_numbers("11,600 பேர்"))
         self.assertIn("ஆறு மணி", tamilnum.speak_numbers("காலை 6 மணி முதல்"))

@@ -410,6 +410,9 @@ def check_article(it, recent):
     if "dinamalar.com" in it["url"] and "district-news-trichirappalli" not in it["url"] \
             and not (allnews.has_place(title) or allnews.has_place(art["text"][:300])):
         return None, "not Trichy district"
+    why = collect._body_district(art)      # owner 14 Dec (sibling-district pages passed on a road name / dateline): the article body must name OUR place
+    if why:
+        return None, why
     if AD.search(title):
         return None, "shop offer / advertisement"
     # owner 3 Nov: the writer's own district check, run here too - a picked story the writer then refuses (another place in its first

@@ -213,6 +213,214 @@ def _cut(text, n):
     return c
 
 
+# owner 14 Dec (Salem RN-763: the cut dropped "வேண்டாம்" and a river warning became advice): a screen line is shortened ONLY when no negation
+# word and no <b> mark is lost; otherwise the long line stays and validate() sends it back to the writer (like hl1)
+try:
+    from tamilcheck import NEG as _NEG
+except Exception:
+    _NEG = ("அற்ற", "இல்லை", "இல்லாத", "மாட்டா", "கூடாது", "வேண்டாம்", "அல்ல", "இன்றி")
+
+
+def _safe_cut(text, n):
+    t = (text or "").strip()
+    c = _cut(t, n)
+    if c == t:
+        return t
+    if any(w in t and w not in c for w in _NEG) or c.count("<b>") != c.count("</b>"):
+        return t
+    return c
+
+
+# owner 14 Dec (Erode RN-653/660/701/730/755, Salem RN-752: "சேர்க்கப்பட்டார் சேர்க்கப்பட்டார்.", "போலீசார் உள்ளனர் பணியில் உள்ளனர்"): a word said twice
+_LEGIT_TWICE = ("மெல்ல", "மெதுவாக", "மீண்டும்", "அடிக்கடி", "பல", "சிறிது", "நாளுக்கு")
+_VERB_END = r"(?:னர்|ார்|ான்|ாள்|ன்றன|ின்றன|ட்டது|ட்டன|ள்ளது|ள்ளன|ள்ளனர்|ள்ளார்|ப்பட்டார்|ப்பட்டனர்|ப்பட்டது)"
+_ABA = re.compile(r"(?<![஀-௿])(\S{4,}" + _VERB_END + r")\s+([஀-௿]+)\s+\1(?=[.,!?]|\s|$)")
+_AA = re.compile(r"(?<![஀-௿])([஀-௿]{4,})\s+\1(?=[.,!?]|\s|$)")
+
+
+def collapse_repeats(t):
+    t = str(t or "")
+    t = _ABA.sub(lambda m: f"{m.group(2)} {m.group(1)}", t)      # 'உள்ளனர் பணியில் உள்ளனர்' -> 'பணியில் உள்ளனர்'
+    return _AA.sub(lambda m: m.group(0) if m.group(1) in _LEGIT_TWICE else m.group(1), t)
+
+
+def repeat_problems(texts):
+    out = []
+    for name, t in texts:
+        for rx in (_ABA, _AA):
+            m = rx.search(str(t or ""))
+            if m and m.group(1) not in _LEGIT_TWICE:
+                out.append(f"{name} says a word twice ('{m.group(0)[:50]}') - say it once")
+                break
+    return out
+
+
+def _screen_texts(d):
+    sp = d.get("slides_spec") if isinstance(d.get("slides_spec"), dict) else {}
+    out = [("tamil_headline", d.get("tamil_headline")), ("reel_script", d.get("reel_script")), ("caption", str(d.get("caption") or "").split("#")[0]),
+           ("hl1", sp.get("hl1")), ("hl2", sp.get("hl2"))]
+    for i, s in enumerate(sp.get("slides") or [], 1):
+        if isinstance(s, dict):
+            out.append((f"slide {i} title", s.get("title")))
+            out += [(f"slide {i} line {j}", l) for j, l in enumerate(s.get("lines") or [], 1)]
+    return out
+
+
+def _map_texts(d, fn):
+    """apply fn to every text of a draft (headline, voice, caption, hl1, hl2, slide titles and lines)"""
+    for k in ("tamil_headline", "reel_script", "caption"):
+        if isinstance(d.get(k), str):
+            d[k] = fn(d[k])
+    sp = d.get("slides_spec")
+    if isinstance(sp, dict):
+        for k in ("hl1", "hl2"):
+            if isinstance(sp.get(k), str):
+                sp[k] = fn(sp[k])
+        for x in sp.get("slides") or []:
+            if isinstance(x, dict):
+                x["title"] = fn(str(x.get("title") or ""))
+                x["lines"] = [fn(str(l)) for l in (x.get("lines") or [])]
+
+
+# owner 14 Dec (audit, 35+ cases): the writer copied the article's இன்று / நேற்று / நாளை; a reel is watched days later. Day words are written
+# as explicit dates counted from the article's PUBLISHED day (a power cut keeps its own owner format).
+_MON_ALL = "ஜனவரி|பிப்ரவரி|மார்ச்|ஏப்ரல்|மே|ஜூன்|ஜூலை|ஆகஸ்ட்|செப்டம்பர்|அக்டோபர்|நவம்பர்|டிசம்பர்"
+_MON_TA = _MON_ALL.split("|")
+_DW = re.compile(r"(?<![஀-௿])(?<!பிறந்த\s)(?<!நினைவு\s)(?<!பிறந்தநாள்\s)(நேற்று\s+முன்தினம்|நாளை\s+மறுநாள்|நேற்றிரவு|இன்றிரவு|நேற்று|இன்று|நாளை)(?![஀-௿])")
+_DW_K = {"நேற்று முன்தினம்": -2, "நாளை மறுநாள்": 2, "நேற்றிரவு": -1, "இன்றிரவு": 0, "நேற்று": -1, "இன்று": 0, "நாளை": 1}
+_DATE_NEAR = re.compile(r"(?:" + _MON_ALL + r"|ஜன\.|பிப்\.|ஏப்\.|ஆக\.|செப்\.|அக்\.|நவ\.|டிச\.)\s*\d{1,2}|\d{1,2}\s*(?:ஆம்|ம்)?\s*தேதி|\d{1,2}[./-]\d{1,2}[./-]\d{2,4}")
+
+
+def _pub(published):
+    if not published:
+        return None
+    try:
+        import freshness
+        return freshness.pub_date(published)
+    except Exception:
+        return None
+
+
+def _dw_dated(t, m):
+    return bool(_DATE_NEAR.search(t[m.end():m.end() + 24]) or _DATE_NEAR.search(t[max(0, m.start() - 16):m.start()]))
+
+
+def relative_day_problems(d, article="", published=None):
+    out, cut = [], _is_cut(d)
+    pub = _pub(published)
+    art_nalai = bool(re.search(r"(?<![஀-௿])நாளை(?![஀-௿ய])", str(article or "")))
+    for name, t in _screen_texts(d):
+        t = str(t or "")
+        for m in _DW.finditer(t):
+            word = re.sub(r"\s+", " ", m.group(1))
+            if not _dw_dated(t, m):
+                if not cut:
+                    out.append(f"{name} has the day word '{word}' with no date - write the day as an explicit date (e.g. 'டிசம்பர் 15'), counted from the article's PUBLISHED day")
+                continue
+            if pub and art_nalai and word == "நாளை":      # the article says நாளை: its date is published + 1
+                m2 = re.match(r"[\s,(]*(" + _MON_ALL + r")\s*(\d{1,2})", t[m.end():m.end() + 24])
+                if m2:
+                    want = pub + __import__("datetime").timedelta(days=1)
+                    if (m2.group(1), int(m2.group(2))) != (_MON_TA[want.month - 1], want.day):
+                        out.append(f"{name}: the article's நாளை is {_MON_TA[want.month - 1]} {want.day} (published day + 1), not {m2.group(1)} {m2.group(2)}")
+    seen, uniq = set(), []
+    for x in out:
+        if x not in seen:
+            seen.add(x); uniq.append(x)
+    return uniq[:4]
+
+
+def repair_day_words(d, published):
+    """a bare day word of a normal news becomes its date, counted from the article's published day (voice: 'டிசம்பர் 15ஆம் தேதி', screen / caption: 'டிசம்பர் 15')"""
+    pub = _pub(published)
+    if not pub or _is_cut(d):
+        return
+    import datetime as _dt
+
+    def make(voice):
+        def f(t):
+            def rep(m):
+                if _dw_dated(t, m):
+                    return m.group(0)
+                w = re.sub(r"\s+", " ", m.group(1))
+                x = pub + _dt.timedelta(days=_DW_K[w])
+                s = f"{_MON_TA[x.month - 1]} {x.day}" + ("ஆம் தேதி" if voice else "")
+                return s + (" இரவு" if w in ("நேற்றிரவு", "இன்றிரவு") else "")
+            return _DW.sub(rep, t)
+        return f
+    for k in ("tamil_headline", "caption"):
+        if isinstance(d.get(k), str):
+            d[k] = make(False)(d[k])
+    if isinstance(d.get("reel_script"), str):
+        d["reel_script"] = make(True)(d["reel_script"])
+    sp = d.get("slides_spec")
+    if isinstance(sp, dict):
+        for k in ("hl1", "hl2"):
+            if isinstance(sp.get(k), str):
+                sp[k] = make(False)(sp[k])
+        for x in sp.get("slides") or []:
+            if isinstance(x, dict):
+                x["title"] = make(False)(str(x.get("title") or ""))
+                x["lines"] = [make(False)(str(l)) for l in (x.get("lines") or [])]
+
+
+# owner 14 Dec (news_hold audit: 29 of 56 Trichy reels flagged, posted): a month / count the script names must be in the article
+_ART_MON = {"jan": 0, "feb": 1, "mar": 2, "apr": 3, "may": 4, "jun": 5, "jul": 6, "aug": 7, "sep": 8, "oct": 9, "nov": 10, "dec": 11}
+_COUNT_W = {"இரண்டு": "2", "மூன்று": "3", "நான்கு": "4", "ஐந்து": "5", "ஆறு": "6", "ஏழு": "7", "எட்டு": "8", "ஒன்பது": "9", "பத்து": "10"}
+
+
+def article_fact_problems(d, article, published=None):
+    art = str(article or "")
+    if not art:
+        return []
+    import datetime as _dt
+    IST = _dt.timezone(_dt.timedelta(hours=5, minutes=30))
+    ok = set()
+    for i, m in enumerate(_MON_TA):
+        if m in art or re.search(r"(?<![A-Za-z])" + [k for k, v in _ART_MON.items() if v == i][0] + r"[a-z]*\.?\s*\d", art, re.I):
+            ok.add(i)
+    for m in re.finditer(r"\d{1,2}[./-](\d{1,2})[./-]\d{2,4}", art):
+        ok.add(int(m.group(1)) - 1)
+    for m in re.finditer(r"(?<![஀-௿])(ஜன|பிப்|ஏப்|ஆக|செப்|அக்|நவ|டிச)\.", art):
+        ok.add({"ஜன": 0, "பிப்": 1, "ஏப்": 3, "ஆக": 7, "செப்": 8, "அக்": 9, "நவ": 10, "டிச": 11}[m.group(1)])
+    pub = _pub(published)
+    now = _dt.datetime.now(IST).date()
+    for base in (pub, now):      # a day word turned into a date may land in the next / previous month
+        if base:
+            for k in range(-3, 4):
+                ok.add((base + _dt.timedelta(days=k)).month - 1)
+    out = []
+    text = " ".join(str(d.get(k) or "") for k in ("tamil_headline", "reel_script")) + " " + str(d.get("caption") or "").split("#")[0]
+    for i, m in enumerate(_MON_TA):
+        pat = (m + r"\s*\d") if m == "மே" else m
+        if i not in ok and re.search(r"(?<![஀-௿])" + pat, text):
+            out.append(f"month '{m}' is not in the article (and is not the article's day +-3) - write only dates the article gives")
+    for w, n in _COUNT_W.items():
+        if re.search(r"(?<![஀-௿])" + w + r"\s+பே(?:ர்|ரை|ரிடம்|ருக்கு)", text) and w not in art and not re.search(r"(?<![\d,.])" + n + r"(?![\d,.])", art):
+            out.append(f"count '{w} பேர்' is not in the article")
+    return out[:4]
+
+
+def _lead_not_in_article(d, article, rank):
+    """owner 14 Dec (Salem RN-687 'சென்னையில்...', Erode RN-696): a known place that opens the headline / voice sentence 1 must be in the article"""
+    if not rank or not article or _is_cut(d):
+        return []
+    art = _old_print(article)
+    out = []
+    own = _old_print(_district())[:4]
+    for field, text in (("tamil_headline", d.get("tamil_headline")), ("reel_script", _first_sentence(d.get("reel_script")))):
+        w = _lead_word(text)
+        r = _lead_rank(w, rank) if w else None
+        if not r:
+            continue
+        st = _old_print(r[0])[:4]
+        if st == own or st in ("கோவை", "கோயம்") and own in ("கோவை", "கோயம்"):
+            continue
+        if st not in art and _old_print(w)[:4] not in art:
+            out.append(f"event place wrong (இடம் தவறு) in {field}: '{w}' opens it but the article never names it - open with the place the event HAPPENED, from the article body")
+    return out
+
+
 def finish_phrase(text, n=40):
     """owner 20 Nov: shorten a too-long opening headline WITHOUT leaving it half-said ('...வீட்டில் பெரும்').
     Keeps the place (first word) and the action at the end (the last 2 words, else the last word: கொள்ளை / கைது செய்யப்பட்டனர் /
@@ -280,7 +488,7 @@ def tamil_english(text):
     return re.sub(r"(?<![A-Za-z])[A-Za-z]{2,}(?![A-Za-z])", one, text or "")
 
 
-def autofix(d):
+def autofix(d, published=None):
     """Small mechanical repairs of a draft, done BEFORE the checks, so a fine story is not thrown away for a length or a label.
     It never adds or changes a fact: it only shortens lines at a word boundary, fixes the version number and the page label."""
     if not isinstance(d, dict):
@@ -303,6 +511,11 @@ def autofix(d):
                     x["lines"] = [names.parties(str(l), short=True) for l in (x.get("lines") or [])]
     except Exception:
         pass
+    _map_texts(d, collapse_repeats)      # owner 14 Dec: a word said twice is said once
+    try:
+        repair_day_words(d, published)      # owner 14 Dec: day words as dates from the article's published day
+    except Exception:
+        pass
     sp = d.get("slides_spec")
     if isinstance(sp, dict):
         sp["v"] = 3
@@ -312,15 +525,15 @@ def autofix(d):
         if town and place_words(town) and not NO_PLACE.search(loc_) and not district_only(loc_) \
                 and ":" not in sp["hl1"] and not names_place(sp["hl1"] + " " + str(sp.get("hl2") or ""), loc_) and len(town) + 2 + len(sp["hl1"]) <= 40:
             sp["hl1"] = f"{town}: {sp['hl1']}"      # owner 2 Nov: the place is in the first headline on screen
-        sp["hl2"] = _cut(sp.get("hl2", ""), 28)
+        sp["hl2"] = _safe_cut(sp.get("hl2", ""), 28)
         sl = sp.get("slides") or []
         sl = sl[:4]
         for x in sl:
             tt = x.get("title", "")
             if len(_tags(tt)) > 18:
-                x["title"] = _cut(tt, 18)
+                x["title"] = _safe_cut(tt, 18)
             ln = x.get("lines") or []
-            x["lines"] = [_cut(l, 60) if len(_tags(l)) > 60 else l for l in ln[:3]]
+            x["lines"] = [_safe_cut(l, 60) if len(_tags(l)) > 60 else l for l in ln[:3]]
         sp["slides"] = sl
     d["post_to"] = PAGE      # single page: always Trichy 360 (no collab)
     sc = d.get("scenes")
@@ -628,6 +841,8 @@ def lead_places(d, rank=None):
     if not rank or not isinstance(d, dict):
         return []
     cut = _is_cut(d)
+    if not cut:
+        return []      # owner 14 Dec: a normal news opens with the place the event happened (audit: the forced district put Chennai / the wrong place in headlines)
     out = []
     for field, text in (("tamil_headline", d.get("tamil_headline")), ("reel_script", _first_sentence(d.get("reel_script"))), ("hl1", _hl1(d))):
         if field == "hl1" and cut and re.search(r"உட்பட|உள்ளிட்ட", text or ""):
@@ -685,7 +900,8 @@ def event_place_problems(d, article, rank=None):
     sp = d.get("slides_spec") if isinstance(d.get("slides_spec"), dict) else {}
     cap = str(d.get("instagram_caption") or d.get("caption") or "")
     fields = [("tamil_headline", str(d.get("tamil_headline") or "")), ("hl1", str(sp.get("hl1", "") or "")), ("slides_spec.loc", str(sp.get("loc", "") or "")),
-              ("📍 இடம்", " ".join(ln for ln in cap.split("\n") if "இடம்" in ln))]
+              ("📍 இடம்", " ".join(ln for ln in cap.split("\n") if "இடம்" in ln)),
+              ("voice sentence 1", _first_sentence(d.get("reel_script"))), ("hashtags", " ".join(re.findall(r"#[^\s#]+", cap)))]      # owner 14 Dec: also the voice and the tags
     out = []
     for name, txt in fields:
         txt = _HOME_RE.sub(" ", _old_print(txt))      # the draft may say 'சமயபுரத்தைச் சேர்ந்த ...' - that is right
@@ -764,7 +980,7 @@ def fame_order(areas, rank=None, counts=None):
     return sorted(areas, key=key)
 
 
-def validate(d, article, today_digits=("2026",)):
+def validate(d, article, today_digits=("2026",), published=None):
     p = []
     if not isinstance(d, dict):
         return ["output is not a JSON object"]
@@ -801,6 +1017,13 @@ def validate(d, article, today_digits=("2026",)):
         p.append(f"place order is wrong ({'; '.join(near[:3])}): in 'X அருகே Y' / 'X அடுத்த Y' X must be the BIGGER, well-known town "
                  "and Y the smaller village - swap them, e.g. 'பெரிய ஊர் அருகே சிறிய கிராமத்தில்'")
     p += lead_place_problems(d)
+    p += repeat_problems(_screen_texts(d))      # owner 14 Dec: doubled words
+    p += relative_day_problems(d, article, published)      # owner 14 Dec: day words as dates
+    p += article_fact_problems(d, article, published)      # owner 14 Dec: month / count must be in the article
+    try:
+        p += _lead_not_in_article(d, article, _place_rank())
+    except Exception as e:
+        print("lead place check skipped:", str(e)[:100])
     try:      # owner 14 Dec (Trichy RN-478): the event place, never the victims' hometown
         p += event_place_problems(d, article, _place_rank())
     except Exception as e:

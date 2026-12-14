@@ -1277,8 +1277,10 @@ def final_caption(row):
     sys.path.insert(0, str(REEL))
     from digits import to_digits
     cap = to_digits((row.get("caption") or "").strip())
+    if not is_power_cut(row):      # owner 14 Dec: every story's caption, not only a power cut's
+        cap = fix_relative_days(cap, day_base(row), cut=False)
     if is_power_cut(row):      # owner 11 Dec (power cut day words): posted on the cut day = இன்று, never நாளை after midnight
-        cap = fix_relative_days(cap, (filed_at(row) or datetime.now(IST)).date(), cut=True)
+        cap = fix_relative_days(cap, day_base(row, True), cut=True)
         try:      # owner 13 Dec 21:53: never an officer's name / contact line in a power cut (research_free/cutsplit.py)
             sys.path.insert(0, str(ROOT / "research_free"))
             import cutsplit
@@ -1543,6 +1545,16 @@ _ONE_LETTER = r"[அ-ஹ](?:[\u0bbe-\u0bcc]|[அ-ஹ]\u0bcd|\u0bcd)?"
 _INITIALS = re.compile(r"^\(?(?:" + _ONE_LETTER + r"\.){1,}$")      # 'ஆர்.வி.', 'எம்.எம்.', 'அக்.' - the dot is not a sentence end
 
 
+# owner 14 Dec (audit: sentences split at "ஜன.", "டிச.", "அக்.", "நெ.", "கம்யூ.", "எஸ்.பி."): a dot after these short forms is not a sentence end
+_ABBR = {"ஜன", "பிப்", "ஏப்", "ஆக", "செப்", "அக்", "நவ", "டிச", "நெ", "கம்யூ", "எஸ்", "பி", "டி", "ரூ", "கி.மீ", "திரு", "டாக்", "செல்வி", "திருமதி",
+         "மா.கம்யூ", "இ.கம்யூ", "எஸ்.பி", "டி.எஸ்.பி", "ஆர்.டி.ஓ", "டி.ஆர்.ஓ", "ஏ.டி.எஸ்.பி", "எம்.எல்.ஏ", "எம்.பி", "ஐ.ஜி", "டி.ஜி.பி", "கோ", "மு", "செ.மீ"}
+
+
+def _is_abbr(tok):
+    t = tok.lstrip("(\"'“‘").rstrip(".")
+    return tok.endswith(".") and (t in _ABBR or t.split(".")[-1] in {"கம்யூ", "எஸ்", "பி"} and len(t) <= 12)
+
+
 def split_sentences(txt):
     """19 Nov: the sentences of a script. A dot after Tamil initials / short forms (ஆர்.வி. ஜெயக்குமார், 300 எம்.எம். குழாய், கே.கே. நகர்)
     no longer ends the sentence - the voice stopped in the middle of a name and the next card started with the surname."""
@@ -1552,7 +1564,7 @@ def split_sentences(txt):
         if not part:
             continue
         cur = f"{cur} {part}" if cur else part
-        if _INITIALS.match(cur.split()[-1]):
+        if _INITIALS.match(cur.split()[-1]) or _is_abbr(cur.split()[-1]):
             continue      # joined with the next part
         out.append(cur)
         cur = ""
@@ -1561,9 +1573,50 @@ def split_sentences(txt):
     return out
 
 
-_REL_DAYS = (("நேற்று முன்தினம்", -2), ("நாளை மறுநாள்", 2), ("நேற்று", -1), ("இன்று", 0), ("நாளை", 1))
+_REL_DAYS = (("நேற்று முன்தினம்", -2), ("நாளை மறுநாள்", 2), ("நேற்றிரவு", -1), ("இன்றிரவு", 0), ("நேற்று", -1), ("இன்று", 0), ("நாளை", 1))      # owner 14 Dec: also நேற்றிரவு / இன்றிரவு
 _REL_K = dict(_REL_DAYS)
-_REL_RE = re.compile(r"(?<![\u0B80-\u0BFF])(?:" + "|".join(w.replace(" ", r"\s+") for w, _ in _REL_DAYS) + r")(?![\u0B80-\u0BFF])")      # longest first
+_REL_RE = re.compile(r"(?<![\u0B80-\u0BFF])(?<!பிறந்த\s)(?<!நினைவு\s)(?:" + "|".join(w.replace(" ", r"\s+") for w, _ in _REL_DAYS) + r")(?![\u0B80-\u0BFF])")      # longest first
+
+
+def day_base(row, cut=False):
+    """owner 14 Dec (audit): the day the story's இன்று / நேற்று / நாளை are counted from - the article's PUBLISHED day (a power cut: the filing day,
+    its own format), never later than the filing day"""
+    filed = (filed_at(row) or datetime.now(IST)).date()
+    if cut:
+        return filed
+    try:
+        import freshness
+        pub = freshness.pub_date(row.get("published"))
+    except Exception:
+        pub = None
+    return min(pub, filed) if pub else filed
+
+
+def fix_row_days(row):
+    """owner 14 Dec (audit 35+ stale day words; Coimbatore RN-1101/1103 said நாளை on the cut day): EVERY text of a story - headline,
+    caption, screen lines, voice - gets its day words as dates before posting, not only the power-cut caption"""
+    cut = is_power_cut(row)
+    base = day_base(row, cut)
+    def fx(t):
+        return fix_relative_days(t, base, cut=cut)
+    for k in ("headline_ta", "reel_script", "caption"):
+        if isinstance(row.get(k), str) and row[k]:
+            row[k] = fx(row[k])
+    try:
+        sp = json.loads(row.get("slides_spec") or "{}")
+    except Exception:
+        return row
+    def walk(x, key=""):
+        if isinstance(x, str):
+            return x if key in ("date", "v", "cat_en", "logo") else fx(x)
+        if isinstance(x, list):
+            return [walk(i) for i in x]
+        if isinstance(x, dict):
+            return {k: walk(v, k) for k, v in x.items()}
+        return x
+    if isinstance(sp, dict) and sp:
+        row["slides_spec"] = json.dumps(walk(sp), ensure_ascii=False)
+    return row
 
 
 def fix_relative_days(text, written, today=None, cut=False):
@@ -1579,12 +1632,14 @@ def fix_relative_days(text, written, today=None, cut=False):
     if cut:      # owner 14 Dec: the owner's power-cut headline / voice opening is rebuilt in its own form for the posting day
         text = _CUT_OPENING.sub(lambda m: _cut_opening(m, written, today, kept), text)
     def day_word(m):      # owner 14 Dec: ONE pass - a word just written (நாளை மறுநாள் -> நாளை) is never replaced a second time
-        d = written + timedelta(days=_REL_K[re.sub(r"\s+", " ", m.group(0))])
+        w_ = re.sub(r"\s+", " ", m.group(0))
+        d = written + timedelta(days=_REL_K[w_])
+        night = " இரவு" if w_ in ("நேற்றிரவு", "இன்றிரவு") else ""      # நேற்றிரவு -> 'டிசம்பர் 13ஆம் தேதி இரவு'
         if cut and d == today:
-            return "இன்று"
+            return "இன்று" + night
         if cut and d == today + timedelta(days=1):
-            return "நாளை"
-        return f"{TAMIL_MONTHS[d.month - 1]} {d.day}ஆம் தேதி"
+            return "நாளை" + night
+        return f"{TAMIL_MONTHS[d.month - 1]} {d.day}ஆம் தேதி" + night
     text = _REL_RE.sub(day_word, text)
     for i, phrase in enumerate(kept):
         text = text.replace(f"\x00{i}\x00", phrase)
@@ -1693,9 +1748,22 @@ def shorten_script(txt, ratio):
     return " ".join(keep + follow)
 
 
+_CONTACT_W = re.compile(r"தொடர்புக்கு|தொடர்பு\s*கொள்ளவும்|தொடர்பு|தகவலுக்கு|அழைக்கவும்|அழைக்க|எண்ணில்|எண்கள்|எண்|தொலைபேசி|செல்போன்|மொபைல்|போன்|புகார்|உதவி|ஹெல்ப்லைன்|மற்றும்|அல்லது")
+
+
+def _phone_only(s):
+    s = str(s or "")
+    if len(re.sub(r"\D", "", s)) < 6:
+        return False
+    return not re.search(r"[\u0B80-\u0BFF]{3,}", _CONTACT_W.sub(" ", s))
+
+
 def reel_spec(row, spec, images):
     txt = (row.get("reel_script") or "").strip()
     sentences = split_sentences(txt)
+    _ph = [s for s in sentences if _phone_only(s)]      # owner 14 Dec: a sentence that is only a phone number is never read out
+    if _ph and len(sentences) - len(_ph) >= 3:
+        sentences = [s for s in sentences if s not in _ph]
     if len(sentences) > 4:
         sentences = [s for s in sentences if not FILLER_ONLY.match(s)]
     if len(sentences) < 3:
@@ -1723,14 +1791,14 @@ def reel_spec(row, spec, images):
             used.add(bj)
         sents.append({"say": sent, "caption": sent, "fact": best if i >= 1 else ""})
     hook = [(spec.get("hl1") or "").strip(), (spec.get("hl2") or "").strip()]
-    written = (filed_at(row) or datetime.now(IST)).date()      # 19 Nov: இன்று / நேற்று / நாளை as dates when posted on a later day
+    written = day_base(row, is_power_cut(row))      # 19 Nov: இன்று / நேற்று / நாளை as dates when posted on a later day (owner 14 Dec: from the article's published day)
     for s in sents:
         for k in ("say", "caption", "fact"):
             s[k] = fix_relative_days(s[k], written, cut=is_power_cut(row))
     hook = [fix_relative_days(h, written, cut=is_power_cut(row)) for h in hook]
     return {"v": 3, "story": row["story_id"], "date": spec["date"], "cat": (spec.get("cat") or "").strip(),
             "location": (spec.get("loc") or "திருச்சி")[:60], "voice": "male", "hook": hook,
-            "mini": (row.get("headline_ta") or "").strip(), "source": source_credit(row)[0], "source_full": source_credit(row)[1],
+            "mini": fix_relative_days((row.get("headline_ta") or "").strip(), written, cut=is_power_cut(row)), "source": source_credit(row)[0], "source_full": source_credit(row)[1],
             "source_url": str(row.get("source") or "").strip(),      # owner 14 Dec: reel/source360.py names the paper of any source site
             "images": [str(p) for p in images], "sentences": sents, "outro": {"say": last},
             "scenes": [{"caption": x["caption"]} for x in sents] + [{"caption": last}]}
@@ -3414,11 +3482,12 @@ def run_story_page(row, page):
     sid = row["story_id"]
     sys.path.insert(0, str(ROOT / "research_free"))
     import names      # full place names + spoken words for the voice, also for stories written earlier
-    row["reel_script"] = names.spoken(row.get("reel_script") or "")
+    row["reel_script"] = names.parties(names.full_places(row.get("reel_script") or ""))      # owner 14 Dec: roles are expanded only in the voice (reel4), never written back into the script or subtitles
     row["caption"] = names.parties(names.full_places(row.get("caption") or ""))      # owner 13 Dec: one undotted party name form
     row["slides_spec"] = names.parties(names.full_places(row["slides_spec"]), short=True)
     if row.get("headline_ta"):
         row["headline_ta"] = names.parties(row["headline_ta"])
+    fix_row_days(row)      # owner 14 Dec: day words of every field as dates (published day)
     try:      # owner 30 Oct: repairable known issues (card cut mid-phrase, a sentence said twice, a sentence about 'the article') are fixed, not lost
         import known_issues
         rep = known_issues.repair(row)
@@ -3465,7 +3534,7 @@ def run_story_page(row, page):
                 fixed = factgate.fix(row, notes)
                 if fixed:
                     row.update(fixed)
-                    row["reel_script"] = names.spoken(row["reel_script"])
+                    row["reel_script"] = names.full_places(row["reel_script"])
                     row["caption"] = names.full_places(row["caption"])
                     row["slides_spec"] = names.full_places(row["slides_spec"])
                     spec = json.loads(row["slides_spec"])
@@ -4721,6 +4790,19 @@ def _town_in_story(row):
     except Exception:
         return False
 
+_FACT_FLAG = re.compile(
+    r"\d|ஜனவரி|பிப்ரவரி|மார்ச்|ஏப்ரல்|ஜூன்|ஜூலை|ஆகஸ்ட்|செப்டம்பர்|அக்டோபர்|நவம்பர்|டிசம்பர்|நாளை|இன்று|நேற்று|கைது|\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b|"
+    r"\b(?:date|month|day|age|aged|years?|number(?! of words)|arrest\w* count|count of|amount|rupees?|lakh|crore|arrest\w*|accused|victim|suspect|police|inspector|collector|minister|"
+    r"officer|official|person|people|man|woman|boy|girl|name[ds]?|role|designation|place|location|town|village|district|area|street|killed|died|dead|injured|"
+    r"invent\w*|made up|contradict\w*|not (?:in|found in|mentioned in|stated in|supported by) the article)\b", re.I)
+
+
+def _fact_flag(p):
+    """owner 14 Dec: does this fact-check flag name a number / month / date / place / person or role / arrest count?"""
+    p = re.sub(r"\b(?:slide|line|hl|sentence|scene|card|slides)\s*\d+", " ", p, flags=re.I)      # "Slide 1 line 2" is a position, not a number
+    return bool(_FACT_FLAG.search(p))
+
+
 def news_hold(row):
     """owner 2 Nov (RN-272): a story with any fact-check problem, or whose location is unknown or only a district, is held"""
     v_ = str(row.get("verification") or "")
@@ -4734,7 +4816,9 @@ def news_hold(row):
             return f"held: voice script too short ({short_.group(1)} words, needs {short_.group(2)}+ for 40-60 s) - rewritten with every key fact"
         facts_ = [p.strip() for p in probs_.split("; ") if re.search(r"fact-check|numbers not found|not grounded|invented|made up|wrong|contradict", p, re.I)]      # owner 2 Nov: "caption misses facts" is a missing detail, not a wrong fact - it posts
         # owner 3 Nov: a "fact-check:" flag about cut-off text, line length or word count is formatting, not a wrong fact - it posts
-        facts_ = [p for p in facts_ if not re.search(r"cut off|mid-sentence|mid-phrase|longer than|too long|too short|characters|\d+ words|word count|incomplete sentence|ends abruptly|sentence fragment|incomplete|ungrammatical|unclear|awkward|spelling|grammar", p, re.I)]
+        # owner 14 Dec (29 of 56 Trichy reels were flagged and posted): a flag that names a number, month, date, place, person / role or an arrest count
+        # is a FACT flag even when it also says 'unclear' / 'incomplete' - it always holds
+        facts_ = [p for p in facts_ if _fact_flag(p) or not re.search(r"cut off|mid-sentence|mid-phrase|longer than|too long|too short|characters|\d+ words|word count|incomplete sentence|ends abruptly|sentence fragment|incomplete|ungrammatical|unclear|awkward|spelling|grammar", p, re.I)]
         # 4 Nov (RN-334): the checker itself says the point is fine ("- acceptable", "not an error") - that is a note, not a problem
         facts_ = [p for p in facts_ if not re.search(r"[-—–,;:(]\s*(so\s+)?(acceptable|this is acceptable|is fine|not an error|not a problem|no (real )?(issue|problem)|ok)\.?\)?\s*$", p, re.I)]
         facts_ = [f for f in (_real_numbers(p) for p in facts_) if f]
@@ -4745,6 +4829,23 @@ def news_hold(row):
         facts_ = [f for f in facts_ if not _relative_date_ok(row, f)]      # owner 14 Dec (Coimbatore RN-1204): நாளை -> its date / weekday
         if facts_:
             return "held: fact-check problems - " + "; ".join(facts_)[:200]
+    try:      # owner 14 Dec (salem RN-740/762/765, erode RN-726): a POCSO story that names the accused / teacher / village / school never goes out
+        sys.path.insert(0, str(ROOT / "research_free"))
+        import pocso
+        pp_ = pocso.problems({"tamil_headline": row.get("headline_ta") or "", "english_headline": row.get("headline_en") or "",
+                              "reel_script": row.get("reel_script") or "", "caption": row.get("caption") or "",
+                              "slides_spec": row.get("slides_spec") or "", "category": row.get("category") or "",
+                              "location": row.get("location") or ""})
+        if pp_:
+            return "held: " + "; ".join(pp_)[:200]
+    except Exception as e:
+        log("POCSO check not run:", str(e)[:120])
+    if not is_power_cut(row):      # owner 14 Dec: a 'will start / will be held' announcement whose day or hour is over is not posted
+        import freshness
+        if hasattr(freshness, "past_due"):
+            why_ = freshness.past_due([row.get("headline_ta") or "", row.get("reel_script") or ""], row.get("published") or "")
+            if why_:
+                return "held: " + why_
     loc_ = str(row.get("location") or "").strip()
     if re.fullmatch(r"[^,]*\b(district|மாவட்டம்)\.?", loc_, re.I) and not _town_in_story(row):      # a district alone is not a place
         return "held: location is only the district - the town from the article is missing"

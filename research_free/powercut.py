@@ -324,7 +324,7 @@ def check(it, today, now):
     if over:
         return None, over
     areas = sorted(allnews.places_in(title + " " + text[:3000]))[:40]      # owner 11 Dec: a duplicate is judged by day + areas
-    return {"id": pid(it["url"]), "url": it["url"], "title": title, "published": pub, "cut_day": day.isoformat(), "areas": areas,
+    return {"id": pid(it["url"]), "url": it["url"], "title": title, "published": pub, "cut_day": day.isoformat(), "areas": areas, "substations": sorted(_subs({"title": title, "text": text[:3000]})),
             "hours": _hours_of(f"{title}\n{text[:3000]}")}, ""
 
 
@@ -365,6 +365,19 @@ def _aliases():
         return {}
 
 
+SUB_RX = re.compile(r"([\u0B80-\u0BFF][\u0B80-\u0BFF .]{2,28}?)\s*(?:துணை\s*மின்\s*நிலைய|துணைமின்\s*நிலைய|உப\s*மின்\s*நிலைய|சப்\s*-?\s*ஸ்டேஷன்|sub-?\s*station)", re.I)
+
+
+def _subs(d):
+    """owner 14 Dec (Coimbatore RN-1198 / RN-1205, same Kuppepalayam substation and cut day from two papers): the substations a notice names
+    (first 4 letters of each name) - the same substation on the same cut day is the same cut, whatever areas / words each paper lists"""
+    got = d.get("substations")
+    if got is None:
+        t = f"{d.get('title') or ''} {d.get('text') or ''}".replace("\u0bc1\u0bbe", "\u0bc2").replace("ப்ப", "ப")
+        got = [m.group(1).strip().split()[-1] for m in SUB_RX.finditer(t)]
+    return {str(x).replace("\u0bc1\u0bbe", "\u0bc2").replace("ப்ப", "ப")[:4] for x in got if len(str(x)) >= 3}
+
+
 def same_cut(a, b):
     """the same cut = the same link, or the same cut day + the same place (headline) / mostly the same areas (owner 11 Dec: several
     notices of one cut day with the same areas are ONE reel; a district-wide list that also names one area is still its own news)"""
@@ -374,6 +387,9 @@ def same_cut(a, b):
     if not ({a.get("cut_day"), *(a.get("days") or [])} & {b.get("cut_day"), *(b.get("days") or [])}):      # owner 22:32: any shared cut day
         return False
     if F.same_power_cut(a["title"], a["published"], b["title"], b["published"]):
+        return True
+    sa, sb = _subs(a), _subs(b)
+    if sa and sa <= sb:      # owner 14 Dec: the same substation(s) on the same cut day = the same cut
         return True
     pa, pb = set(a.get("areas") or []), set(b.get("areas") or [])
     return bool(pa) and pa <= pb      # owner 14 Dec (duplicates per AREA + DAY): a = the new notice - the same cut only when it adds no area

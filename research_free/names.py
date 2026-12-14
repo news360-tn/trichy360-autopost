@@ -47,9 +47,17 @@ ROLES = [
 ]
 
 
+_SIGNS = "\u0bbe\u0bbf\u0bc0\u0bc1\u0bc2\u0bc6\u0bc7\u0bc8\u0bca\u0bcb\u0bcc"
+_ABBR_MONTHS = {"ஜன": "ஜனவரி", "பிப்": "பிப்ரவரி", "மார்": "மார்ச்", "ஏப்": "ஏப்ரல்", "ஆக": "ஆகஸ்ட்", "செப்": "செப்டம்பர்", "அக்": "அக்டோபர்",
+                "நவ": "நவம்பர்", "டிச": "டிசம்பர்"}
+
+
 def full_places(text):
     for pat, full in PLACES:
         text = re.sub(pat, full, text or "")
+    # owner 14 Dec (Namakkal RN-1068: 'ஜன. 24-ஆம் தேதி' was cut after 'ஜன.' and read with the wrong month): a short month before a date is written in full
+    text = re.sub(r"(?<![\u0B80-\u0BFF])(ஜன|பிப்|மார்|ஏப்|ஆக|செப்|அக்|நவ|டிச)\s?\.\s?(?=\d)", lambda m: _ABBR_MONTHS[m.group(1)] + " ", text or "")
+    text = re.sub(r"\(\s*பொ\s*\)\.?", "பொறுப்பு", text)      # owner 14 Dec: 'டிஎஸ்பி (பொ)' = in charge
     return ages(text)
 
 
@@ -156,12 +164,17 @@ def parties(text, short=False):
 # owner 14 Dec (Coimbatore RN-1168: 'எஸ்.ஐ.எச்.எஸ் காலனி' was read 'காவல் உதவி ஆய்வாளர்எச்.எஸ் காலனி'): a role abbreviation is said as the
 # role only when it stands alone. Inside a longer name - another initial right after it with no space (எஸ்.ஐ.எச்.எஸ்), an initial right
 # before it (ஏ.எஸ்.பி), or a place word after it (காலனி / நகர் / சாலை / தெரு / பள்ளி ...) - it is left to be read letter by letter.
-_L1 = r"[அ-ஹ](?:[\u0bbe-\u0bcc]|[அ-ஹ]\u0bcd|\u0bcd)?"
+_L1 = r"[அ-ஹ](?:[\u0bbe-\u0bcc](?:[அ-ஹ]\u0bcd)?|[அ-ஹ]\u0bcd|\u0bcd)?"      # owner 14 Dec: ஹெச் (vowel sign + pulli consonant) is one letter too
 _NAME_AFTER = re.compile(r"^(?:\.?" + _L1 + r"\s?\.)|^[\s.,]*(?:" + _L1 + r"\s?\.\s?){0,4}(?:காலனி|நகர|சாலை|ரோடு|தெரு|வீதி|பள்ளி|கல்லூரி|"
                          r"மருத்துவமனை|குடியிருப்பு|லே\s?அவுட்|லேஅவுட்|மில்|பேக்டரி|நிறுவன)")
 _NAME_BEFORE = re.compile(r"(?:^|[^\u0B80-\u0BFF])" + _L1 + r"\.$")
 _UNITS = {"மில்லிமீட்டர்", " மில்லிமீட்டர்", "சென்டிமீட்டர்", "கிலோகிராம்", "சதுர அடி", "எண் ", "கிலோமீட்டர்", "அக்டோபர்", "நீட்", "டாஸ்மாக்",
           "கோவிட்"}
+
+
+# owner 14 Dec (Coimbatore: 'மாநிலத் தலைவர் டி.எஸ். பிரபுராஜா' became 'மாநிலத் தலைவர் காவல் துணை கண்காணிப்பாளர் பிரபுராஜா'): the initials right after
+# the title of an organisation's office-bearer are a person's name, never a police rank
+_TITLE_BEFORE = re.compile(r"(?:தலைவர்|தலைவா்|செயலாளர்|செயலர்|பொருளாளர்|நிர்வாகி|ஒருங்கிணைப்பாளர்|அமைப்பாளர்|நிறுவனர்|தலைவி)\s*$")
 
 
 def _sub_role(pat, full, text):
@@ -170,6 +183,8 @@ def _sub_role(pat, full, text):
 
     def one(m):
         after = text[m.end():m.end() + 40]
+        if _TITLE_BEFORE.search(text[max(0, m.start() - 20):m.start()]):
+            return m.group(0)
         if _NAME_AFTER.search(after) or _NAME_BEFORE.search(text[max(0, m.start() - 6):m.start()]):
             return m.group(0)
         glued = re.match(r"\.?([\u0B80-\u0BFF]+)", after)      # Salem RN-692 'எஸ்.பி.வேலுமணி' (a person's initials) was read 'காவல் கண்காணிப்பாளர்வேலுமணி'
@@ -194,6 +209,13 @@ def _role_endings(text):
     return text
 
 
+def _glue(letters, end):
+    """the spoken letters + the case ending written after them, as one unit (இ பி எஸ் + க்கு -> 'இ பி எஸ்க்கு'; எஸ் + ை -> 'எஸை')"""
+    if not end:
+        return letters + " "
+    return letters[:-1] + end if end[0] in _SIGNS else letters + end
+
+
 def spoken(text):
     text = full_places(text)
     for pat, full in ROLES:
@@ -201,7 +223,9 @@ def spoken(text):
     text = _role_endings(text)
     text = parties(text)      # owner 13 Dec: திமுக / அதிமுக / தவெக / பாஜக said as ONE word (was 'தி மு க'); மா.கம்யூ. -> full name
     for short, letters in LETTER_ABBR:      # English-letter short names: இபிஎஸ் -> இ பி எஸ் (as people say them)
-        text = re.sub(r"(?<![\u0B80-\u0BFF])" + short, letters + " ", text)
+        # owner 14 Dec: 'இபிஎஸ்க்கு' -> 'இ பி எஸ்க்கு' (the ending stays one unit with the last letter, never 'இ பி எஸ் க்கு')
+        text = re.sub(r"(?<![\u0B80-\u0BFF])" + short + r"(க்கு|க்கும்|க்கே|ின்|ிடம்|ுடன்|ை|ும்|ால்|ில்)?",
+                      lambda m, l=letters: _glue(l, m.group(1)), text)
         text = text.replace(letters + "  ", letters + " ")
     text = re.sub(r"(?<=[\u0B80-\u0BFF]) (?=[,.;:!?])", "", text)
     # 19 Nov: 'L&T' was read 'T' (the voice drops '&' and single English letters); '4 X 400 மீட்டர்' lost its X
@@ -209,9 +233,10 @@ def spoken(text):
     text = re.sub(r"(?<=\d)\s?[xX×]\s?(?=\d)", " இன்டு ", text)
     # any other abbreviation is read letter by letter: TNPSC -> டி என் பி எஸ் சி, ஐ.பி.எஸ். -> ஐ பி எஸ், தி.மு.க. -> தி மு க
     text = re.sub(r"(?<![A-Za-z])[A-Z]{2,7}(?![A-Za-z])", lambda m: " ".join(LATIN[c] for c in m.group()), text)
-    L = r"[அ-ஹ](?:[\u0bbe-\u0bcc]|[அ-ஹ]\u0bcd|\u0bcd)?"      # one spoken letter: ஐ, பி, எஸ், எம், தி, க
+    L = r"[அ-ஹ](?:[\u0bbe-\u0bcc](?:[அ-ஹ]\u0bcd)?|[அ-ஹ]\u0bcd|\u0bcd)?"      # one spoken letter: ஐ, பி, எஸ், எம், தி, க, ஹெச்
     # 19 Nov: two-letter initials too (ஆர்.வி. ஜெயக்குமார், கே.கே. நகர் were read with a stop after every letter)
-    text = re.sub(r"(?<![அ-ஹ\u0bbe-\u0bcd])((?:" + L + r"\s?\.\s?){1,}" + L + r")\.?",
+    # owner 14 Dec: a case ending right after the dotted letters (இ.பி.எஸ்.க்கு) is NOT one more initial - it stays glued to the last letter
+    text = re.sub(r"(?<![அ-ஹ\u0bbe-\u0bcd])((?:" + L + r"\s?\.\s?){1,}(?!க்கு|க்கும்|க்கே|க்குள்)" + L + r")\.?",
                   lambda m: " ".join(x.strip() for x in m.group(1).split(".") if x.strip()), text)
     for a, b in (("ர்வும்", "ரும்"), ("ர்வின்", "ரின்"), ("ர்வுக்கு", "ருக்கு")):      # the ending that followed the abbreviation (ஆர்.டி.ஓ.,வும்)
         text = text.replace(a, b)
