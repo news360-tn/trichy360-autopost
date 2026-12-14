@@ -50,6 +50,9 @@ DATED = re.compile(r"(\d{1,2}-(?:%s)|(?:%s)-\d{1,2}|\d{6,8})" % ("|".join(MONTHS
 
 SOURCES = [
     # name, listing pages, url must contain one of these words, base
+    # owner 14 Dec: sources that are online BEFORE 5 AM go first - Daily Thanthi 00:59, Maalaimalar (one page per rasi) about 02:10, Boldsky 05:00
+    ("Daily Thanthi", ["https://www.dailythanthi.com/astrology/today-rasi-palan"], ("horoscope", "rasi-palan", "rasipalan"),
+     "https://www.dailythanthi.com"),
     ("TV9 Tamil", ["https://www.tv9tamilnews.com/religion"], ("rasi-palan", "rasipalan", "horoscope"), "https://www.tv9tamilnews.com"),
     ("Maalaimalar", ["https://www.maalaimalar.com/spirituality", "https://www.maalaimalar.com/astrology"], ("rasi-palan", "rasipalan"),
      "https://www.maalaimalar.com"),
@@ -84,6 +87,15 @@ def find_url(src, day, log=print):
                 return u
         except Exception:
             continue
+    if name == "Daily Thanthi":      # the usual address, tried directly (day written with or without a leading zero)
+        for dd in dict.fromkeys([str(day.day), f"{day.day:02d}"]):
+            u = f"https://www.dailythanthi.com/astrology/today-rasi-palan/todays-horoscope-{MONTHS[day.month - 1]}-{dd}-{day.year}"
+            try:
+                get(u)
+                return u
+            except Exception:
+                continue
+        return ""
     if name == "Maalaimalar":      # the usual address, tried directly
         return f"https://www.maalaimalar.com/spirituality/today-rasi-palan-in-tamil-{day.day}-{MONTHS[day.month - 1]}-{day.year}"
     return ""
@@ -123,9 +135,8 @@ def article(url):
     return {"url": url, "title": html.unescape(title).strip(), "published": pub, "text": html.unescape(re.sub(r"<[^>]+>", " ", body)).strip()}
 
 
-def split_rasis(text):
-    """{rasi: its palan text} - the 12 rasi names must appear in order (each as a heading / line start)"""
-    pos, at = [], 0
+def _split_from(text, start):
+    pos, at = [], start
     for r in RASI:
         best = None
         for v in ALT[r]:
@@ -136,7 +147,7 @@ def split_rasis(text):
                     best = i if best is None else min(best, i)
                     break
         if best is None:
-            return {}
+            return None
         pos.append(best)
         at = best + 2
     out = {}
@@ -145,6 +156,23 @@ def split_rasis(text):
         seg = re.sub(r"^\S+\s*(?:ராசி(?:க்காரர்கள்|யினர்)?|ராசி அன்பர்களே)?\s*[:\-–]?\s*", "", seg).strip()
         out[r] = seg[:1500]
     return out
+
+
+def split_rasis(text):
+    """{rasi: its palan text} - the 12 rasi names must appear in order (each as a heading / line start).
+    14 Dec: a page whose menu lists the 12 rasis before the article (Daily Thanthi) gave 12 empty pieces: the split is tried from every
+    later start of மேஷம் until all 12 pieces have real text"""
+    first = None
+    for m in re.finditer("|".join(re.escape(v) for v in ALT[RASI[0]]), text):
+        i = m.start()
+        out = _split_from(text, i)
+        if out is None:
+            break
+        if first is None:
+            first = out
+        if all(len(out.get(r, "")) >= 25 for r in RASI):
+            return out
+    return first or {}
 
 
 def is_today(art, day, by_url=True):
@@ -165,29 +193,90 @@ def is_today(art, day, by_url=True):
     return any(t in u for t in date_tokens(day))
 
 
+SIGNS = ["aries", "taurus", "gemini", "cancer", "leo", "virgo", "libra", "scorpio", "sagittarius", "capricorn", "aquarius", "pisces"]
+
+
+def sign_text(url):
+    """Maalaimalar's one-rasi page: the palan is the page description (og:description / meta description) - no JSON-LD there"""
+    h = get(url)
+    for pat in (r'<meta[^>]+property="og:description"[^>]+content="([^"]*)"', r'<meta[^>]+content="([^"]*)"[^>]+property="og:description"',
+                r'<meta[^>]+name="description"[^>]+content="([^"]*)"', r'<meta[^>]+content="([^"]*)"[^>]+name="description"'):
+        m = re.search(pat, h, flags=re.S)
+        if m:
+            t = re.sub(r"\s+", " ", html.unescape(m.group(1))).strip()
+            if len(t) >= 25 and re.search(r"[஀-௿]", t):
+                return t
+    return ""
+
+
+def maalaimalar_signs(day, log=print):
+    """owner 14 Dec: Maalaimalar puts the day's palan online about 02:10 AM as 12 one-rasi pages
+    (/astrology/<sign>/daily/today-rasipalan-<d>-<month>-<year>-<n>, the number changes every day) - found from each sign's own listing"""
+    toks = date_tokens(day)
+    out = {}
+    for sign, r in zip(SIGNS, RASI):
+        url = ""
+        for pg in (f"https://www.maalaimalar.com/astrology/{sign}/daily", f"https://www.maalaimalar.com/astrology/{sign}"):
+            try:
+                for u in links(get(pg), "https://www.maalaimalar.com"):
+                    low = u.lower()
+                    if f"/astrology/{sign}/daily/" in low and "rasipalan" in low and any(t in low for t in toks):
+                        url = u.split("?")[0]
+                        break
+            except Exception as e:
+                log(f"  Maalaimalar {sign}: listing {pg} failed: {str(e)[:100]}")
+            if url:
+                break
+        if not url:
+            log(f"  Maalaimalar {sign}: today's page not found")
+            return None
+        txt = sign_text(url)
+        if not txt:
+            log(f"  Maalaimalar {sign}: no text on {url}")
+            return None
+        out[r] = txt
+    return {"name": "Maalaimalar", "url": f"https://www.maalaimalar.com/astrology/aries/daily", "rasis": out}
+
+
+def collect_one(src, day, log=print):
+    """one outlet's combined article -> {name, url, rasis{12}} or None (the reason is logged)"""
+    name = src[0]
+    url = find_url(src, day, log)
+    if not url:
+        log(f"  {name}: today's article not found")
+        return None
+    art = article(url)
+    if not is_today(art, day):
+        log(f"  {name}: {url} is not today's ({art.get('published')})")
+        return None
+    rs = split_rasis(art["text"])
+    short = [r for r in RASI if len(rs.get(r, "")) < 25]
+    if not rs or short:
+        log(f"  {name}: could not read all 12 rasis ({', '.join(short) or 'none found'})")
+        return None
+    log(f"  {name}: ok {url}")
+    return {"name": name, "url": url, "rasis": rs}
+
+
 def collect(day, log=print):
     """-> list of {name, url, rasis{12}}; only sources whose article is today's and has all 12 rasis with real text"""
     got = []
     for src in SOURCES:
         name = src[0]
+        one = None
         try:
-            url = find_url(src, day, log)
-            if not url:
-                log(f"  {name}: today's article not found")
-                continue
-            art = article(url)
-            if not is_today(art, day):
-                log(f"  {name}: {url} is not today's ({art.get('published')})")
-                continue
-            rs = split_rasis(art["text"])
-            short = [r for r in RASI if len(rs.get(r, "")) < 25]
-            if not rs or short:
-                log(f"  {name}: could not read all 12 rasis ({', '.join(short) or 'none found'})")
-                continue
-            got.append({"name": name, "url": url, "rasis": rs})
-            log(f"  {name}: ok {url}")
+            one = collect_one(src, day, log)
         except Exception as e:
             log(f"  {name}: failed {str(e)[:150]}")
+        if not one and name == "Maalaimalar":      # 14 Dec: the combined page comes later in the morning - the 12 one-rasi pages are online from about 02:10
+            try:
+                one = maalaimalar_signs(day, log)
+                if one:
+                    log("  Maalaimalar: ok (12 one-rasi pages)")
+            except Exception as e2:
+                log(f"  Maalaimalar one-rasi pages failed: {str(e2)[:150]}")
+        if one:
+            got.append(one)
     return got
 
 
@@ -292,28 +381,3 @@ def panchang_vakya(art, p, log=print):
     log("  Vakya (Maalaimalar): " + ("; ".join(changed) if changed else "nothing read - our own calculation stays"))
     return p
 
-
-
-# owner 14 Dec: our OWN source (no outlet text): the classical daily moon-transit rule (chandra bala) - the house of each rasi counted from today's
-# moon sign, computed with Swiss Ephemeris in rasi_panchang. Used as the second source from 05:30 and alone only after 08:30.
-OWN_NAME = "Swiss Ephemeris (own)"
-_HOUSE = {
-    1: "சந்திரன் உங்கள் ராசியிலேயே இருப்பதால் மனம் தெளிவாக இருக்கும். வேலையில் உற்சாகம் கூடும், செலவில் கவனம் தேவை, குடும்பத்தில் அன்பு நிலவும், உடல்நலம் சீராக இருக்கும்.",
-    2: "சந்திரன் இரண்டாம் இடத்தில் இருப்பதால் பேச்சில் நிதானம் தேவை. வேலையில் சிறு தடை வரலாம், பணவரவு சராசரி, குடும்பத்தில் பொறுமை அவசியம், உணவில் கவனம் தேவை.",
-    3: "சந்திரன் மூன்றாம் இடத்தில் இருப்பதால் முயற்சிகள் வெற்றி பெறும். வேலையில் முன்னேற்றம் உண்டு, பணவரவு கூடும், சகோதரர்கள் உதவுவார்கள், உடல்நலம் நன்றாக இருக்கும்.",
-    4: "சந்திரன் நான்காம் இடத்தில் இருப்பதால் மன அமைதி குறையலாம். வேலையில் பொறுமை அவசியம், செலவு கூடும், குடும்பத்தில் அனுசரித்துச் செல்லுங்கள், ஓய்வு தேவை.",
-    5: "சந்திரன் ஐந்தாம் இடத்தில் இருப்பதால் சிந்தனையில் குழப்பம் வரலாம். வேலையில் அவசர முடிவு வேண்டாம், பணத்தைக் கவனமாகக் கையாளவும், பிள்ளைகளிடம் அன்பாகப் பேசுங்கள்.",
-    6: "சந்திரன் ஆறாம் இடத்தில் இருப்பதால் தடைகள் விலகும். வேலையில் வெற்றி கிடைக்கும், பழைய பாக்கி வசூலாகும், குடும்பத்தில் மகிழ்ச்சி நிலவும், உடல்நலம் சிறப்பாக இருக்கும்.",
-    7: "சந்திரன் ஏழாம் இடத்தில் இருப்பதால் நல்ல செய்தி வரும். வேலையில் ஆதரவு கிடைக்கும், பணவரவு நன்றாக இருக்கும், துணையுடன் இணக்கம் கூடும், உடல்நலம் நன்றாக இருக்கும்.",
-    8: "சந்திரன் எட்டாம் இடத்தில் இருப்பதால் சந்திராஷ்டமம் உள்ளது. வேலையில் நிதானம் தேவை, பணத்தில் கவனம் அவசியம், பேச்சில் பொறுமை காக்கவும், ஓய்வு எடுங்கள்.",
-    9: "சந்திரன் ஒன்பதாம் இடத்தில் இருப்பதால் எதிர்பார்ப்பு தாமதமாகலாம். வேலையில் பொறுமை தேவை, பணவரவு சராசரி, பெரியவர்களின் ஆலோசனை நன்மை தரும், உடல்நலம் சீராக இருக்கும்.",
-    10: "சந்திரன் பத்தாம் இடத்தில் இருப்பதால் தொழிலில் முன்னேற்றம் உண்டு. வேலையில் பாராட்டு கிடைக்கும், பணவரவு கூடும், குடும்பத்தில் மகிழ்ச்சி நிலவும், உடல்நலம் நன்றாக இருக்கும்.",
-    11: "சந்திரன் பதினொன்றாம் இடத்தில் இருப்பதால் லாபம் கூடும். வேலையில் வெற்றி உண்டு, பணவரவு அதிகரிக்கும், நண்பர்களால் நன்மை கிடைக்கும், உடல்நலம் சீராக இருக்கும்.",
-    12: "சந்திரன் பன்னிரண்டாம் இடத்தில் இருப்பதால் செலவு கூடும். வேலையில் கவனம் தேவை, பணத்தைச் சேமிக்க முயலுங்கள், குடும்பத்தில் அனுசரணை அவசியம், நன்கு ஓய்வெடுங்கள்.",
-}
-
-
-def own_source(p):
-    """-> {name, url, rasis{12}} from the day's moon sign (p['moon_sign'], 0 = மேஷம்): no outlet text is copied"""
-    ms = int(p["moon_sign"])
-    return {"name": OWN_NAME, "url": "", "rasis": {r: _HOUSE[(ms - i) % 12 + 1] for i, r in enumerate(RASI)}}

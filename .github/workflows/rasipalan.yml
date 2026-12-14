@@ -6,6 +6,8 @@ name: rasipalan
 on:
   schedule:
     - cron: "30 23 * * *"     # 05:00 IST (owner 14 Dec: the daily rasipalan / கிளி ஜோசியம் starts at 5:00 AM and posts as soon as the sources have it)
+    - cron: "40 23 * * *"     # 05:10 IST (14 Dec: GitHub did not start the 05:00 slot - a second early slot; the concurrency group and the already-posted check stop doubles)
+    - cron: "0 0 * * *"       # 05:30 IST
     - cron: "5 1 * * *"       # 06:35 IST - waits until 06:40 (owner 18 Nov: sources publish by about 06:30)
     - cron: "15 2 * * *"      # 07:45 IST backup
     - cron: "45 1 * * *"      # 07:15 IST backup (owner 19 Nov: rasipalan before 9 AM; a run stops at once if today is already posted)
