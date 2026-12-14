@@ -163,6 +163,7 @@ class Job(unittest.TestCase):
         self.assertTrue(P.is_source_comment(com))      # comments.py knows it is the page's own comment
         self.assertIn("1. ", com)
         self.assertIn("https://www.dinamani.com/b/2", com)
+        self.assertTrue(com.endswith(P.SOURCE_COMMENT.rsplit("\n", 1)[1]))      # owner 15 Dec: short - the DM line last
 
     def test_slides_count_and_no_paper_name(self):
         it = {"hl": "தலைப்பு", "short": "சிறு", "cat": "கல்வி", "icon": "school", "img": "", "loc": "திருப்பூர்",

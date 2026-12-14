@@ -16,10 +16,8 @@ class SourceLink13Dec(unittest.TestCase):
         self.assertIn("if not LINK_IN_COMMENT or not first_comment_on():", src)
         cap = fb.with_link("செய்தி\n\n#Tag", "https://www.dinamalar.com/x/1")
         self.assertIn("🔗 https://www.dinamalar.com/x/1", cap)
-        with mock.patch.dict("os.environ", {"FB_FIRST_COMMENT_ON": ""}):
-            import json
-            self.assertFalse(json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8")).get("first_comment", True))
-            self.assertFalse(fb.first_comment_on())
+        with mock.patch.dict("os.environ", {"FB_FIRST_COMMENT_ON": ""}), mock.patch.object(fb.json, "loads", return_value={"first_comment": False}):
+            self.assertFalse(fb.first_comment_on())      # owner 15 Dec: the comment is on again; switched off, the link goes in the text
 
     def test_retry_path_adds_link(self):
         src = (ROOT / "poster" / "facebook.py").read_text(encoding="utf-8")

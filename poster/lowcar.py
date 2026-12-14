@@ -242,10 +242,10 @@ def comment(rows):
         day = P.news_day(r)
         srcs.append(f"{i}. " + " - ".join(x for x in (names, link) if x) + (f" ({day})" if day else ""))
     head = "📰 News Source:" + ("\n" if len(rows) > 1 else " ") + "\n".join(srcs)
-    rest = P.SOURCE_COMMENT.split("\n\n", 1)[1].format(purpose=P.COMMENT_PURPOSE["other"])
-    msg = head + "\n\n" + rest
+    rest = P.SOURCE_COMMENT.rsplit("\n", 1)[1]      # owner 15 Dec: short first comment - only the DM line after the sources
+    msg = head + "\n" + rest
     if len(msg) > P.COMMENT_MAX:      # very long links: the papers' names are kept
-        msg = "📰 News Source:\n" + "\n".join(f"{i}. {', '.join(P.source_names(r))}" for i, r in enumerate(rows, 1)) + "\n\n" + rest
+        msg = "📰 News Source:\n" + "\n".join(f"{i}. {', '.join(P.source_names(r))}" for i, r in enumerate(rows, 1)) + "\n" + rest
     return msg[:P.COMMENT_MAX]
 
 

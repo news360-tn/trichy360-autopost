@@ -15,13 +15,9 @@ sys.path.insert(0, str(ROOT / "poster"))
 import post      # noqa: E402
 
 LINK = "https://www.dinamalar.com/news/tamil-nadu-district-news/x/4001"
-DM = "செய்தி தொடர்பான திருத்தம், விளக்கம் அல்லது பகிர்வில் ஆட்சேபனை இருந்தால் எங்கள் DM மூலம் தெரிவிக்கலாம்."
-NOTE = "📌 Note: தகவல்கள் கிடைத்த செய்தி ஆதாரத்தின் அடிப்படையில் பகிரப்பட்டுள்ளன."
-FOLLOW = "🙏 நமது ஊர் செய்திகளுக்கு Follow செய்யுங்கள்."
+DM = "திருத்தம் / ஆட்சேபனை இருந்தால் DM மூலம் தெரிவிக்கலாம்."      # owner 15 Dec: short comment - no Note, no Follow line
 OWNER_TEXT = ("📰 News Source: தினமலர் - " + LINK + "\n"
-              "📅 News Date: 18 நவம்பர் 2026\n\n"
-              "இந்த செய்தி பொதுமக்களின் தகவல் மற்றும் விழிப்புணர்வுக்காக மட்டுமே மூல ஆதாரத்தின் அடிப்படையில் பகிரப்பட்டுள்ளது. "
-              "உள்ளூர் செய்திகளை மக்களிடம் கொண்டு சேர்ப்பதே எங்கள் நோக்கம்.\n\n" + DM + "\n\n" + NOTE + "\n" + FOLLOW)
+              "📅 News Date: 18 நவம்பர் 2026\n" + DM)      # owner 15 Dec: ordinary news gets no extra line
 
 
 def row(head="குமாரபாளையத்தில் புத்தகக் கண்காட்சி தொடக்கம்", cat="", en="Book fair begins in Kumarapalayam", **kw):
@@ -72,11 +68,12 @@ class SourceComment(unittest.TestCase):
             with self.subTest(head=head):
                 self.assertEqual(post.comment_kind(row(head, cat, ""))["kind"], kind)
                 msg = post.source_comment(row(head, cat, ""))
-                self.assertIn("\n\n" + post.COMMENT_PURPOSE[kind], msg)
+                if post.COMMENT_PURPOSE[kind]:
+                    self.assertIn("\n" + post.COMMENT_PURPOSE[kind], msg)
                 self.assertTrue(msg.startswith("📰 News Source: "))      # a power cut: "மின்வாரிய அறிவிப்பு • தினமலர் - ..."
-                self.assertIn("தினமலர் - " + LINK + "\n📅 News Date: 18 நவம்பர் 2026\n\n", msg)
-                self.assertIn(DM, msg)
-                self.assertIn(NOTE, msg)
+                self.assertIn("தினமலர் - " + LINK + "\n📅 News Date: 18 நவம்பர் 2026\n", msg)
+                self.assertTrue(msg.endswith(DM))
+                self.assertNotIn("\n\n", msg)
         self.assertEqual(set(post.COMMENT_PURPOSE), {k for _, _, k in REAL})      # no line without a test
 
     def test_english_headline_does_not_mislead(self):
@@ -90,9 +87,8 @@ class SourceComment(unittest.TestCase):
                      "சேலத்தில் 11 வயது சிறுமிக்குப் பாலியல் தொல்லை: தொழிலாளி போக்சோ சட்டத்தில் கைது"):
             msg = post.source_comment(row(head, "Crime & Safety", ""))
             self.assertNotIn("Follow", msg)
-            self.assertTrue(msg.endswith(NOTE))
-        self.assertTrue(post.source_comment(row("எருமப்பட்டியில் பீர் பாட்டிலால் வாலிபரின் தலையில் தாக்கிய நபர் கைது", "Crime & Safety", ""))
-                        .endswith(FOLLOW))
+            self.assertTrue(msg.endswith(DM))
+        self.assertNotIn("Follow", post.source_comment(row("எருமப்பட்டியில் பீர் பாட்டிலால் வாலிபரின் தலையில் தாக்கிய நபர் கைது", "Crime & Safety", "")))      # owner 15 Dec: no Follow line at all
 
     def test_death_with_someone_accused_adds_not_guilty(self):
         msg = post.source_comment(row("திருச்சியில் 2 பவுன் நகைக்காக மூதாட்டி கொலை: போதை சகோதரர்கள் உட்பட 3 பேர் கைது", "Crime & Safety", ""))
@@ -116,7 +112,7 @@ class SourceComment(unittest.TestCase):
     def test_unknown_date_line_left_out(self):
         msg = post.source_comment(row(published=""))
         self.assertNotIn("📅", msg)
-        self.assertTrue(msg.startswith("📰 News Source: தினமலர் - " + LINK + "\n\nஇந்த செய்தி"))
+        self.assertEqual(msg, "📰 News Source: தினமலர் - " + LINK + "\n" + DM)
 
     def test_unknown_paper_link_only_and_no_source_no_comment(self):
         self.assertTrue(post.source_comment(row(source="https://local-blog.example/a/1")).startswith(
@@ -176,7 +172,7 @@ class FirstCommentPosting(unittest.TestCase):
         ig.assert_not_called()
 
     def test_switched_on_and_after_the_post_is_recorded(self):
-        self.assertIs(json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))["first_comment"], False)      # owner 12 Dec: first comment off
+        self.assertIs(json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))["first_comment"], True)      # owner 15 Dec: first comment back on, short (12 Dec: off)
         src = (ROOT / "poster" / "post.py").read_text(encoding="utf-8")
         self.assertNotIn("FIRST_COMMENTS", src)      # the old prompts asked people to comment (owner: never)
         self.assertEqual(src.count("first_comment(token, mid, sid, row)"), 3)      # carousel, reel and (owner 21 Nov) the owner's ready reel
