@@ -87,34 +87,34 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-14 | `f53a6f5` | Power cut format: '<district> மாவட்டத்தில் <day> மின்தடை' opening, no total or count in the voice, time on screen only |
-| 2026-12-14 | `92f9c1b` | stories shared / Instagram pause |
-| 2026-12-14 | `af6f1bc` | stories shared / Instagram pause |
-| 2026-12-14 | `f32a4ac` | stories shared / Instagram pause |
-| 2026-12-14 | `d09ebb0` | powercut: notices written |
-| 2026-12-14 | `0e71739` | stories shared / Instagram pause |
-| 2026-12-14 | `c67be7b` | posting error noted RN-484 |
-| 2026-12-14 | `d9320f0` | goldrate posted |
-| 2026-12-14 | `630821c` | stories shared / Instagram pause |
-| 2026-12-14 | `f46710d` | pick: written and posted |
-| 2026-12-14 | `743e07f` | pick: picked news saved |
-| 2026-12-14 | `57d8ba5` | stories shared / Instagram pause |
-| 2026-12-14 | `2fe377b` | pick: picked news saved |
-| 2026-12-14 | `3dacfc4` | pick: list sent |
-| 2026-12-14 | `fff8376` | stories shared / Instagram pause |
-| 2026-12-14 | `b79d5be` | stories shared / Instagram pause |
-| 2026-12-14 | `a21ecd2` | stories shared / Instagram pause |
-| 2026-12-14 | `fde565d` | autofix: corrected held news |
-| 2026-12-14 | `5e774da` | stories shared / Instagram pause |
-| 2026-12-14 | `9769f9f` | powercut: notices written |
-| 2026-12-14 | `8705ca3` | stories shared / Instagram pause |
-| 2026-12-14 | `18780bd` | autofix: corrected held news |
-| 2026-12-14 | `12d1a70` | stories shared / Instagram pause |
-| 2026-12-14 | `6b2f193` | collect_only: read-only today's news list (workflow_dispatch only, posts nothing) |
-| 2026-12-14 | `318b4ff` | stories shared / Instagram pause |
-| 2026-12-14 | `90175a7` | stories shared / Instagram pause |
-| 2026-12-14 | `22cef9f` | Log the Anthropic error message (not the raw body) so a failed Haiku call shows its real cause |
-| 2026-12-14 | `678f828` | stories shared / Instagram pause |
-| 2026-12-14 | `d7f84e7` | pick: written and posted |
-| 2026-12-14 | `13bfac7` | pick: picked news saved |
+| 2026-12-14 | `7ebf9e5` | Fix posting, power cuts, reels, state saves and bridge security |
+| 2026-12-14 | `0a7a3f6` | powercut: notices written |
+| 2026-12-14 | `4974ad1` | stories shared / Instagram pause |
+| 2026-12-14 | `fc74b7d` | stories shared / Instagram pause |
+| 2026-12-14 | `dfabe6f` | stories shared / Instagram pause |
+| 2026-12-14 | `5b53f7e` | stories shared / Instagram pause |
+| 2026-12-14 | `676b6b4` | stories shared / Instagram pause |
+| 2026-12-14 | `617b108` | autofix: corrected held news |
+| 2026-12-14 | `cdf3bff` | stories shared / Instagram pause |
+| 2026-12-14 | `9f4456a` | powercut: notices written |
+| 2026-12-14 | `04020e2` | stories shared / Instagram pause |
+| 2026-12-14 | `e5cca08` | stories shared / Instagram pause |
+| 2026-12-14 | `c04d93a` | stories shared / Instagram pause |
+| 2026-12-14 | `e665d1e` | stories shared / Instagram pause |
+| 2026-12-14 | `4ead9d0` | stories shared / Instagram pause |
+| 2026-12-14 | `b386b4d` | stories shared / Instagram pause |
+| 2026-12-14 | `c4fb879` | powercut: notices written |
+| 2026-12-14 | `fd75d15` | stories shared / Instagram pause |
+| 2026-12-14 | `404f34a` | stories shared / Instagram pause |
+| 2026-12-14 | `f2fdb3d` | autofix: corrected held news |
+| 2026-12-14 | `04291ca` | stories shared / Instagram pause |
+| 2026-12-14 | `a3ea83b` | stories shared / Instagram pause |
+| 2026-12-14 | `7c8db8c` | stories shared / Instagram pause |
+| 2026-12-14 | `c386ba6` | stories shared / Instagram pause |
+| 2026-12-14 | `f01df99` | stories shared / Instagram pause |
+| 2026-12-14 | `3c19b61` | powercut: notices written |
+| 2026-12-14 | `76b9637` | stories shared / Instagram pause |
+| 2026-12-14 | `a06ff1a` | stories shared / Instagram pause |
+| 2026-12-14 | `f487935` | stories shared / Instagram pause |
+| 2026-12-14 | `6d3752c` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
