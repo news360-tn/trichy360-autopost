@@ -4452,7 +4452,10 @@ def powercut_alert(rows, now=None):
             if mark.exists():
                 continue
             try:
-                why = skip_reason(row) or news_hold(row) or "waiting its turn (not yet picked)"
+                # owner 14 Dec (RN-1208 e-mailed as 'waiting its turn' while every run refused it as 'already on Instagram'): the real reason
+                ig_ = next((ts for p_ in pages_of(row) if not page_done(row, p_) for ts in [_ig_dup_for_check(row, p_)] if ts), "")
+                why = (skip_reason(row) or news_hold(row) or (f"refused as already on Instagram (same as the post of {ig_[:16]})" if ig_ else "")
+                       or "waiting its turn (not yet picked)")
             except Exception as e:
                 why = f"could not read the reason: {str(e)[:80]}"
             caption, video, image = "", "", ""

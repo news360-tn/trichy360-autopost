@@ -133,6 +133,8 @@ def article(url):
     # its own page-data field; any other text is used only when it shares words with this page's headline and summary
     text = ""
     own = own_story(h, nid)      # owner 12 Dec: Dinamalar's own block for this newsid first
+    if own.get("text"):      # owner 14 Dec (Coimbatore RN-1208): the block carried the page's 'இதையும் படிங்க' data ({'title': ..., 'slug': ...}) -
+        own["text"] = drop_page_data(own["text"])      # longer than the real body, so the area list was lost and '14ம் தேதி' of another notice read
     if own.get("text") and same_story(own["text"], own.get("title") or title, ""):
         text = own["text"]
         title = title or own.get("title", "")
@@ -146,6 +148,14 @@ def article(url):
     if not text:
         text = desc      # only the summary: the writer drops it as 'no text beyond its headline' - better no story than another story
     return {"url": url, "title": title, "published": pub, "text": text.strip()}
+
+
+def drop_page_data(t):
+    """owner 14 Dec: lines of the page's own data (related-news records such as "{'title': 'இதையும் படிங்க', 'slug': ...}") are not
+    article text"""
+    keep = [l for l in str(t or "").split("\n")
+            if not (re.match(r"\s*[\[{]\s*['\"]", l) or re.search(r"['\"](?:slug|catslug|reacturl|maincatid|newstitle)['\"]\s*:", l))]
+    return "\n".join(keep).strip()
 
 
 def clean_body(s):

@@ -421,6 +421,13 @@ def _lead_not_in_article(d, article, rank):
     return out
 
 
+def _brackets_ok(c):
+    """owner 14 Dec: a shortened headline never keeps half a bracket ('நாளை 15) மின்தடை') - an unmatched ( or ) is dropped"""
+    if c.count("(") == c.count(")") and not re.search(r"\)[^(]*$", c.split("(")[0]):
+        return c
+    return re.sub(r"\s+", " ", re.sub(r"[()]", " ", c)).strip()
+
+
 def finish_phrase(text, n=40):
     """owner 20 Nov: shorten a too-long opening headline WITHOUT leaving it half-said ('...வீட்டில் பெரும்').
     Keeps the place (first word) and the action at the end (the last 2 words, else the last word: கொள்ளை / கைது செய்யப்பட்டனர் /
@@ -429,7 +436,7 @@ def finish_phrase(text, n=40):
     t = re.sub(r"\s+", " ", (text or "").strip())
     if len(t) <= n:
         return t
-    w = t.split(" ")
+    w = re.findall(r"\([^()]*\)|\S+", t)      # owner 14 Dec (Coimbatore RN-1208): a bracket group is one word - never "நாளை 15) மின்தடை"
     for k in (2, 1):
         if len(w) < k + 2:
             continue
@@ -445,14 +452,14 @@ def finish_phrase(text, n=40):
             i -= 1
         c = (" ".join(head).rstrip(" ,;:-–") + " " + " ".join(tail)).strip()
         if len(c) <= n and len(head) >= 1:
-            return c
+            return _brackets_ok(c)
     i = t.find(":")
     if 0 < i:
         c = t[:t.rfind(",", i, n + 1)] if "," in t[i:n + 1] else ""
         c = c.strip(" ,:-–")
         if 12 <= len(c) <= n and not DANGLING.search(c):
-            return c
-    return _cut(t, n)
+            return _brackets_ok(c)
+    return _brackets_ok(_cut(t, n))
 
 
 # owner 13 Dec (english_in_voice): English words the writer leaves in the voice script are written in Tamil letters here; any English

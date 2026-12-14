@@ -26,3 +26,22 @@ def test_new_substation_same_day_is_not_an_instagram_duplicate():
 def test_same_areas_same_day_is_still_a_duplicate():
     again = dict(NEW, headline_ta=CUT_A.split("\n")[0].lstrip("⚡ "), reel_script=CUT_A.split("\n")[1], caption=CUT_A)
     assert post.ig_duplicate(again, "coimbatore", [("2026-12-14T03:15:24+0000", CUT_A)])
+
+
+def test_shortened_headline_keeps_the_bracket_whole():
+    import validate
+    r = validate.finish_phrase("கோவை மாவட்டத்தில் நாளை (டிசம்பர் 15) மின்தடை", 40)
+    assert len(r) <= 40 and r.count("(") == r.count(")") and "(டிசம்பர் 15)" in r
+
+
+def test_dinamalar_page_data_is_not_article_text():
+    import sources
+    t = ("காலை 9:00 முதல் மாலை 5:00 மணி வரை\nசுல்தான்பேட்டை துணை மின் நிலையம்\n"
+         "{'title': 'இதையும் படிங்க', 'maincat': 'கோயம்புத்தூர்', 'newstitle': 'நாளைய மின்தடை (14ம் தேதி)', 'slug': '/news/x/4402517'}")
+    assert sources.drop_page_data(t) == "காலை 9:00 முதல் மாலை 5:00 மணி வரை\nசுல்தான்பேட்டை துணை மின் நிலையம்"
+
+
+def test_myeb_town_matches_its_short_form():
+    import powercut
+    assert powercut._town_named("உடுமலைப்பேட்டை", "உடுமலை இந்திரா நகர் பகுதியில் நாளை (டிசம்பர் 14) மின் தடை")
+    assert not powercut._town_named("பல்லடம்", "உடுமலை இந்திரா நகர் பகுதியில் நாளை மின் தடை")

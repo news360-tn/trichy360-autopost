@@ -241,6 +241,18 @@ def links(st=None, extra_queries=()):
     return out
 
 
+def _town_named(ta, text):
+    """owner 14 Dec (Tirupur: MyEB 'உடுமலைப்பேட்டை - no paper notice yet' though RN-756 'உடுமலை இந்திரா நகர்' was posted): the town is
+    named in full or by its short form - a word of 5+ letters the MyEB name starts with (உடுமலை / உடுமலைப்பேட்டை); the district's own
+    name alone never counts"""
+    if not ta:
+        return False
+    if ta in text:
+        return True
+    own = tuple(getattr(allnews, "OWN_NAMES", ()))
+    return any(len(w) >= 5 and ta.startswith(w) and not w.startswith(own or ("\x00",)) for w in re.findall(r"[\u0B80-\u0BFF]+", text))
+
+
 LATE_HOUR = 10      # owner 11 Dec: a cut of today found after 10:00 IST is not posted
 
 
@@ -261,6 +273,10 @@ def _own_part(it, title, text, today, now):
     if not drafts:
         return None, why or "other district"
     days = sorted({d for d, _ in drafts})
+    if days == [today] and now.hour >= LATE_HOUR:      # owner 14 Dec: kept for the duplicate check, so the report says 'already posted' when it was
+        subs0 = [dict(s, day=d.isoformat(), hours=_hours_of(dr.get("caption"))) for d, dr in drafts for s in dr.get("_cut_subs") or []]
+        it["_late_notice"] = {"id": pid(it["url"]), "url": it["url"], "title": title, "published": it.get("published") or "", "cut_day": today.isoformat(),
+                              "days": [today.isoformat()], "areas": list(dict.fromkeys(a for s in subs0 for a in s["areas"]))[:60], "subs": subs0, "multi": True}
     if days[0] == today and now.hour >= LATE_HOUR:
         days = [d for d in days if d > today]      # a cut of today first seen after 10:00 is too late, the days after it are not
         drafts = [x for x in drafts if x[0] in days]
@@ -448,7 +464,7 @@ def cmd_find():
                 [(f"{v.get('title', '')} {' '.join(v.get('areas') or [])}", v.get("cut_day", "")) for v in st.get("done", {}).values()]
         pn = getattr(allnews, "_place_norm", lambda x: x)
         was = st.get("myeb_at")
-        extra = myeb_watch.run(st, now, lambda ta, day: any(pn(ta) in pn(t) and c == day for t, c in known))
+        extra = myeb_watch.run(st, now, lambda ta, day: any(_town_named(pn(ta), pn(t)) and c == day for t, c in known))
         if st.get("myeb_at") != was:
             log("MyEB signal:", st.get("myeb_last", ""))
         if extra:
@@ -465,18 +481,22 @@ def cmd_find():
     for it in sorted(items, key=lambda x: site_rank(x["url"])):
         u = it["url"]
         old = st["seen"].get(u)
-        if old and u not in retry_urls and (not old.get("power_cut") or old.get("why", "").startswith("cut day")):
+        if old and u not in retry_urls and (not old.get("power_cut") or old.get("why", "").startswith(("cut day", "already written / posted (cut day"))):
             continue      # opened before: not a power cut / its day has passed
         if old and u not in retry_urls and old.get("power_cut") and u in {v["url"] for v in st["done"].values()}:
             continue
         n, why = check(it, today, now)
-        if n and n["cut_day"] == today.isoformat() and now.hour >= LATE_HOUR and u not in retry_urls:
-            n, why = None, f"cut day is today and the notice was first seen after {LATE_HOUR}:00 - too late to post"
+        # owner 14 Dec (Tirupur / Salem / Coimbatore e-mails: 'first seen after 10:00' for cuts posted the day before): a cut of today is
+        # judged 'already written / posted' first; only a cut that is NOT posted yet is 'too late'
+        late = bool(n and n["cut_day"] == today.isoformat() and now.hour >= LATE_HOUR and u not in retry_urls)
+        if not n and why.startswith("cut day is today") and it.get("_late_notice"):
+            n, late = it["_late_notice"], True
         if why.startswith("could not open"):      # owner 2 Nov (review): a 502 is not 'not a power cut' - opened again next run
             reasons[why[:14]] = reasons.get(why[:14], 0) + 1
             continue
-        st["seen"][u] = {"at": now.isoformat(), "power_cut": bool(n) or why.startswith(("cut day", "power cut ends")), "why": why,
-                         "title": it.get("_title", it.get("title", ""))}
+        prev_at = (old or {}).get("first") or (old or {}).get("at") or now.isoformat()
+        st["seen"][u] = {"at": now.isoformat(), "first": prev_at, "power_cut": bool(n) or why.startswith(("cut day", "power cut ends")), "why": why,
+                         "title": it.get("_title", it.get("title", ""))}      # owner 14 Dec: 'first' = when this link was first opened
         if not n:
             reasons[why] = reasons.get(why, 0) + 1
             if why in ("not this district", "other district", "cut day unknown"):
@@ -490,9 +510,20 @@ def cmd_find():
             import cutsplit
             if not cutsplit.notice_fresh(n, others):
                 reasons["already written / posted"] = reasons.get("already written / posted", 0) + 1
+                if late:
+                    st["seen"][u]["why"] = "already written / posted (cut day is today)"
                 continue
         elif any(same_cut(n, d) for d in others):
             reasons["already written / posted"] = reasons.get("already written / posted", 0) + 1
+            if late:
+                st["seen"][u]["why"] = "already written / posted (cut day is today)"
+            continue
+        if late:
+            why = f"cut day is today and the notice was first seen after {LATE_HOUR}:00 - too late to post"
+            if prev_at[:10] == today.isoformat() and prev_at[11:13] < f"{LATE_HOUR:02d}":
+                why = f"cut day is today; found at {prev_at[11:16]} but not written before {LATE_HOUR}:00 - too late to post"
+            st["seen"][u].update(why=why, power_cut=True)
+            reasons[why] = reasons.get(why, 0) + 1
             continue
         found.append(n)
     log("skipped:", ", ".join(f"{k}={v}" for k, v in sorted(reasons.items(), key=lambda x: -x[1])) or "-")
