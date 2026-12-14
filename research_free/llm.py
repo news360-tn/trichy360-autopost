@@ -310,7 +310,11 @@ def ask_claude(system, user, max_tokens=4000):
         model = body["model"] = "claude-haiku-4-5"
         r = requests.post("https://api.anthropic.com/v1/messages", headers=hdr, json=body, timeout=120)
     if r.status_code >= 400:
-        raise RuntimeError(f"anthropic {r.status_code} {r.text[:200]}")
+        try:
+            _em = (r.json().get("error") or {}).get("message") or r.text
+        except Exception:
+            _em = r.text
+        raise RuntimeError(f"anthropic {r.status_code} {str(_em)[:200]}")
     j = r.json()
     text = "".join(b.get("text", "") for b in j.get("content", []) if b.get("type", "text") == "text")
     _log(f"ok anthropic/{model}")
