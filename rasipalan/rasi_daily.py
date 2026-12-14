@@ -22,7 +22,8 @@ DRY = os.environ.get("DRY_RUN", "") in ("1", "true", "yes")
 START_AT = os.environ.get("START_AT", "05:00")      # owner 14 Dec: the கிளி ஜோசியம் starts at 5:00 AM IST and posts as soon as the sources have today's rasipalan (they publish by about 06:30; checked every 4 minutes) - was 06:40 (owner 18 Nov)      # owner 31 Oct: collect sharply at 7:31 AM
 # owner 1 Nov: never miss a day - post as soon as the sources have it. 2 sources wanted; after ONE_SOURCE_AT one source is enough;
 # trying continues until GIVE_UP_AT (only then the run fails and GitHub e-mails the owner)
-ONE_SOURCE_AT = os.environ.get("ONE_SOURCE_AT", "08:00")      # owner 19 Nov: rasipalan must be posted before 9 AM
+ONE_SOURCE_AT = os.environ.get("ONE_SOURCE_AT", "05:30")      # owner 14 Dec: from 05:30 ONE outlet is enough - our own Swiss Ephemeris moon-transit data is added as the second source (sources.own_source); was 08:00
+OWN_ONLY_AT = os.environ.get("OWN_ONLY_AT", "08:30")      # owner 14 Dec: no outlet at all by 08:30 -> our own Swiss Ephemeris data alone (a day is never missed)
 GIVE_UP_AT = os.environ.get("GIVE_UP_AT", "09:00")
 MIN_SOURCES = int(os.environ.get("MIN_SOURCES", "2"))
 REPOST = os.environ.get("REPOST", "") == "1"      # by hand: today's post was deleted by the owner - post it again (state file ignored)
@@ -464,12 +465,19 @@ def main():
         need = MIN_SOURCES if t < clock(ONE_SOURCE_AT, day) else 1
         if len(got) >= need or (FORCE_DATE and got):
             break
+        if not got and not FORCE_DATE and t >= clock(OWN_ONLY_AT, day):
+            log("no outlet has today's rasipalan by " + OWN_ONLY_AT + " - writing it from our own Swiss Ephemeris data alone")
+            got = [sources.own_source(p)]
+            break
         if FORCE_DATE or t >= clock(GIVE_UP_AT, day):
             raise SystemExit(f"no source had today's rasipalan by {GIVE_UP_AT} - nothing posted")
         log(f"only {len(got)} source(s) so far (need {need}) - trying again in 4 minutes")
         time.sleep(240)
     if len(got) < MIN_SOURCES:
         log(f"posting with {len(got)} source - the others did not publish today's rasipalan in time")
+        if not any(g["name"] == sources.OWN_NAME for g in got):
+            got.append(sources.own_source(p))      # owner 14 Dec: our own moon-transit data is the second source
+            log("our own Swiss Ephemeris moon-transit data added as the second source")
     art = sources.panchang_article(day, log)
     sources.panchang_extras(art, p, log)
     sources.panchang_vakya(art, p, log)      # owner 1 Nov: திதி / நட்சத்திரம் as Tamil daily calendars print them
