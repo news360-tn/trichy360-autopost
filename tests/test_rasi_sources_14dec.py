@@ -104,7 +104,7 @@ class NoOwnCalculation(unittest.TestCase):
         src = (ROOT / "rasipalan" / "rasi_daily.py").read_text(encoding="utf-8")
         self.assertNotIn("own_source", src)
         self.assertNotIn("OWN_ONLY_AT", src)
-        self.assertIn('ONE_SOURCE_AT = os.environ.get("ONE_SOURCE_AT", "08:00")', src)      # two outlets until 8 AM, as before
+        self.assertIn('ONE_SOURCE_AT = os.environ.get("ONE_SOURCE_AT", "04:30")', src)      # owner 14 Dec night: two outlets until 04:30 (5 AM post)
 
     def test_second_early_timer(self):
         wf = (ROOT / ".github" / "workflows" / "rasipalan.yml").read_text(encoding="utf-8")

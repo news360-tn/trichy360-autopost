@@ -19,10 +19,13 @@ import rasi_festivals as festivals, rasi_sources as sources, rasi_writer as writ
 PAGE = os.environ.get("PAGE", "rasipuram")
 REEL = os.environ.get("RASI_REEL", "1") != "0"      # owner 20 Nov: the rasipalan goes out as a REEL (the carousel only when the reel fails)
 DRY = os.environ.get("DRY_RUN", "") in ("1", "true", "yes")
-START_AT = os.environ.get("START_AT", "05:00")      # owner 14 Dec: the கிளி ஜோசியம் starts at 5:00 AM IST and posts as soon as the sources have today's rasipalan (they publish by about 06:30; checked every 4 minutes) - was 06:40 (owner 18 Nov)      # owner 31 Oct: collect sharply at 7:31 AM
+START_AT = os.environ.get("START_AT", "02:20")      # owner 14 Dec night: the கிளி ஜோசியம் is BUILT from 02:20 (Daily Thanthi publishes about 01:00,
+# Maalaimalar about 02:15) and published at PUBLISH_AT - was: start 05:00 and post when built (it went out 06:50-07:45)
+PUBLISH_AT = os.environ.get("PUBLISH_AT", "05:00")      # owner 14 Dec night: the rasipalan goes out every morning at 5:00 AM IST
 # owner 1 Nov: never miss a day - post as soon as the sources have it. 2 sources wanted; after ONE_SOURCE_AT one source is enough;
 # trying continues until GIVE_UP_AT (only then the run fails and GitHub e-mails the owner)
-ONE_SOURCE_AT = os.environ.get("ONE_SOURCE_AT", "08:00")      # owner 19 Nov: rasipalan must be posted before 9 AM
+ONE_SOURCE_AT = os.environ.get("ONE_SOURCE_AT", "04:30")      # owner 14 Dec night: one source is enough from 04:30, so 5:00 is kept (was 08:00)
+# owner 19 Nov: rasipalan must be posted before 9 AM
 GIVE_UP_AT = os.environ.get("GIVE_UP_AT", "09:00")
 MIN_SOURCES = int(os.environ.get("MIN_SOURCES", "2"))
 REPOST = os.environ.get("REPOST", "") == "1"      # by hand: today's post was deleted by the owner - post it again (state file ignored)
@@ -39,6 +42,7 @@ FEST_TAG = {"diwali": "#Deepavali", "pongal": "#Pongal", "christmas": "#Christma
 STATE = HERE / "state" / f"{PAGE}.json"
 OUT = ROOT / "out" / "rasipalan" / PAGE
 IG = "https://graph.instagram.com"
+_RUN_START = datetime.now(P.IST)      # owner 14 Dec night: when this run began (the invite wait stays inside the job's time limit)
 
 
 def log(*a):
@@ -244,6 +248,8 @@ def join_collab(day, p, token=None, sleep=None, now=None):
     sleep, now = sleep or time.sleep, now or (lambda: datetime.now(P.IST))
     oh = HANDLES[owner]
     until = clock(COLLAB_WAIT_UNTIL, day)
+    if sleep is time.sleep:      # owner 14 Dec night: a real run started at 02:20 must not reach the job's
+        until = min(until, _RUN_START + timedelta(minutes=300))       # 340-minute limit while waiting - it posts its own before that
     while True:
         try:
             hit = _todays_invite(_invites(PAGE, "GET").get("data"), p, oh)
@@ -281,6 +287,18 @@ def reel_caption(cap):
     return cap.replace("👉 ஸ்வைப் செய்து உங்கள் ராசியின் முழு பலனைப் பாருங்கள்.", "👉 உங்கள் ராசியின் முழு பலனை Reel-ல் பாருங்கள்.")
 
 
+def hold_until_publish(day=None):
+    """owner 14 Dec night: a rasipalan built before PUBLISH_AT (5:00 AM) is published at PUBLISH_AT - the Instagram container is made and
+    processed first, so only the publish call waits. A run that is late (after 5:00), a dry run or a test date posts at once."""
+    if DRY or FORCE_DATE:
+        return
+    now = datetime.now(P.IST)
+    at = clock(PUBLISH_AT, day or now.date())
+    if now < at:
+        log(f"built and ready - publishing at {PUBLISH_AT} ({int((at - now).total_seconds())} s)")
+        time.sleep(max(0, (at - now).total_seconds()))
+
+
 def publish_reel(token, url, cap, collab):
     import rasi_reel
     uid = ig("GET", "me", token, fields="user_id")["user_id"]
@@ -296,6 +314,7 @@ def publish_reel(token, url, cap, collab):
     else:
         cid = ig("POST", f"{uid}/media", token, **prm)["id"]
     wait_ready(cid, token, 15)
+    hold_until_publish()      # owner 14 Dec night: published at 5:00 AM
     mid = ig("POST", f"{uid}/media_publish", token, creation_id=cid)["id"]
     return mid, ig("GET", mid, token, fields="permalink").get("permalink", ""), collab_ok
 
@@ -379,6 +398,7 @@ def publish(token, urls, cap, collab):
     else:
         cid = ig("POST", f"{uid}/media", token, **prm)["id"]
     wait_ready(cid, token)
+    hold_until_publish()      # owner 14 Dec night: published at 5:00 AM
     mid = ig("POST", f"{uid}/media_publish", token, creation_id=cid)["id"]
     link = ig("GET", mid, token, fields="permalink").get("permalink", "")
     return mid, link, collab_ok

@@ -242,7 +242,7 @@ def decide(now, rasi, gold, rasi_runs, gold_runs, round_wf, round_runs, pm=None,
     todo = []
     if paused:      # owner 21 Nov: Instagram paused this page - no rasipalan / gold try now (it would make the limit longer)
         rasi = gold = pm = None
-    if rasi is False and 5 * 60 + 5 <= hm < 8 * 60 + 40 and not busy(rasi_runs, now, 40):      # owner 19 Nov: before 9 AM only
+    if rasi is False and 2 * 60 + 20 <= hm < 8 * 60 + 40 and not busy(rasi_runs, now, 40):      # owner 19 Nov: before 9 AM only; owner 14 Dec night: built from 02:20, posted at 5:00
         todo.append("rasipalan.yml")
     if gold is False and 9 * 60 + 40 <= hm < 21 * 60 and not busy(gold_runs, now, 45):
         todo.append("goldrate.yml")

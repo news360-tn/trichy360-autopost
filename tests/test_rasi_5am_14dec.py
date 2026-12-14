@@ -34,12 +34,14 @@ class Schedule(unittest.TestCase):
 
     def test_job_starts_at_5(self):
         src = (ROOT / "rasipalan" / "rasi_daily.py").read_text(encoding="utf-8")
-        self.assertRegex(src, r'START_AT = os\.environ\.get\("START_AT", "05:00"\)')
+        self.assertRegex(src, r'START_AT = os\.environ\.get\("START_AT", "02:20"\)')      # owner 14 Dec night: built from 02:20
+        self.assertIn('PUBLISH_AT = os.environ.get("PUBLISH_AT", "05:00")', src)      # ... and published at 5:00 AM
         self.assertIn('GIVE_UP_AT = os.environ.get("GIVE_UP_AT", "09:00")', src)      # unchanged: never later than 9 AM
         self.assertIn("timeout-minutes: 340", WF)
 
     def test_watchdog_slot_from_5_05(self):
-        self.assertEqual(W.decide(ist(4, 59), False, None, OLD, OLD, "", None), [])
+        self.assertEqual(W.decide(ist(2, 15), False, None, OLD, OLD, "", None), [])      # owner 14 Dec night: the slot opens at 02:20
+        self.assertEqual(W.decide(ist(2, 25), False, None, OLD, OLD, "", None), ["rasipalan.yml"])
         self.assertEqual(W.decide(ist(5, 10), False, None, OLD, OLD, "", None), ["rasipalan.yml"])
         self.assertEqual(W.decide(ist(5, 10), True, None, OLD, OLD, "", None), [])      # already posted: nothing
         self.assertEqual(W.decide(ist(5, 10), False, None, [("in_progress", ist(5, 0))], OLD, "", None), [])      # the 5:00 job is still running

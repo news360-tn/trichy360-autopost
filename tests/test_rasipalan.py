@@ -146,7 +146,7 @@ class NeverMiss(unittest.TestCase):
         from pathlib import Path
         root = Path(__file__).resolve().parent.parent
         src = (root / "rasipalan" / "rasi_daily.py").read_text(encoding="utf-8")
-        for s in ('ONE_SOURCE_AT = os.environ.get("ONE_SOURCE_AT", "08:00")', 'GIVE_UP_AT = os.environ.get("GIVE_UP_AT", "09:00")'):
+        for s in ('ONE_SOURCE_AT = os.environ.get("ONE_SOURCE_AT", "04:30")', 'GIVE_UP_AT = os.environ.get("GIVE_UP_AT", "09:00")'):
             self.assertIn(s, src)
         wf = (root / ".github" / "workflows" / "rasipalan.yml").read_text(encoding="utf-8")
         for s in ('"5 1 * * *"', '"45 1 * * *"', '"15 2 * * *"', '"50 2 * * *"', "timeout-minutes: 340"):
