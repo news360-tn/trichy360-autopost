@@ -17,12 +17,18 @@ jobs:
   switch:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Set switch
+        env:
+          IN_COLLECT: ${{ github.event.inputs.collect }}
         run: |
-          if [ "${{ github.event.inputs.collect }}" = "start" ]; then echo on > research_free/ENABLED; date -u +%Y-%m-%dT%H:%M:%SZ > research_free/START_AT; else rm -f research_free/ENABLED; fi
+          if [ "$IN_COLLECT" = "start" ]; then echo on > research_free/ENABLED; date -u +%Y-%m-%dT%H:%M:%SZ > research_free/START_AT; else rm -f research_free/ENABLED; fi
           git config user.name "news360-bot"; git config user.email "bot@users.noreply.github.com"
           git add -A research_free
-          git commit -m "collect switch: ${{ github.event.inputs.collect }}" || echo "no change"
-          git pull --rebase origin main && git push || true
+          git commit -m "collect switch: $IN_COLLECT" || echo "no change"
+          bash tools/push_state.sh || true      # owner 14 Dec: retried, a failure reported
           if [ -f research_free/ENABLED ]; then echo "### Automatic collecting: ON" >> $GITHUB_STEP_SUMMARY; else echo "### Automatic collecting: PAUSED (posting continues)" >> $GITHUB_STEP_SUMMARY; fi
+      - name: Fail if the state was not saved (owner 14 Dec - the steps above saved what they could; GitHub then e-mails the owner)
+        if: always() && env.STATE_NOT_SAVED != ''
+        run: |
+          echo "::error::state not saved - another run kept saving at the same time. Files: $STATE_NOT_SAVED"; exit 1

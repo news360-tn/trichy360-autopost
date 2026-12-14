@@ -60,9 +60,9 @@ jobs:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       GH_REPO: ${{ github.repository }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with: {ref: main}
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with: {python-version: "3.11"}
       - name: Install
         run: |
@@ -93,7 +93,7 @@ jobs:
           git config user.name "news360-bot"; git config user.email "bot@users.noreply.github.com"
           git add -f research_free/archive/pick_state.json research_free/results/pick.log poster/insights research_free/learned.json 2>/dev/null || true
           git commit -qm "pick: list sent" || true
-          for i in 1 2 3 4 5; do git pull -q --rebase -X theirs --autostash origin main && git push -q && break; git rebase --abort 2>/dev/null || true; sleep $((i*4)); done || true
+          bash tools/push_state.sh || true
       - name: Wait for the owner's pick (max 1 hour), else the top 8
         if: env.PICK_DRY != '1'
         run: |
@@ -102,7 +102,7 @@ jobs:
                               # news published yesterday is skipped as 'stale' until this job ends 2.5 hours later
             git add -f research_free/archive/pick_state.json 2>/dev/null || true
             git commit -qm "pick: picked news saved" || true
-            for i in 1 2 3 4 5; do git pull -q --rebase -X theirs --autostash origin main && git push -q && break; git rebase --abort 2>/dev/null || true; sleep $((i*4)); done || true
+            bash tools/push_state.sh || true
           }
           python -u research_free/pick.py decide 2>&1 | tee -a research_free/results/pick.log
           save_state
@@ -122,7 +122,7 @@ jobs:
                               # news published yesterday is skipped as 'stale' until this job ends 2.5 hours later
             git add -f research_free/archive/pick_state.json 2>/dev/null || true
             git commit -qm "pick: picked news saved" || true
-            for i in 1 2 3 4 5; do git pull -q --rebase -X theirs --autostash origin main && git push -q && break; git rebase --abort 2>/dev/null || true; sleep $((i*4)); done || true
+            bash tools/push_state.sh || true
           }
           write() {
             urls=$(cat research_free/results/pick_urls.txt 2>/dev/null | tr '\n' ' ')
@@ -167,9 +167,13 @@ jobs:
           git add -f research_free/archive research_free/results 2>/dev/null || true
           [ -d poster/fixed ] && git add -f poster/fixed || true      # owner 13 Dec: a held version's text replaced by its newer clean draft
           git commit -qm "pick: written and posted" || true
-          for i in 1 2 3 4 5; do git pull -q --rebase -X theirs --autostash origin main && git push -q && break; git rebase --abort 2>/dev/null || true; sleep $((i*4)); done || true
+          bash tools/push_state.sh || true
       - name: Fail loudly if the writer crashed (GitHub then e-mails the repo owner)
         if: env.PICK_DRY != '1'
         run: |
           if grep -q "Traceback" research_free/results/pick.log research_free/results/pick_write.log 2>/dev/null; then echo "crash - see the logs"; exit 1; fi
           if [ "${PREV_UNPOSTED:-}" = "1" ]; then echo "::error::the last round's picked news is still not posted (100+ minutes) - see 'NOT POSTED' lines in the first check"; exit 1; fi      # owner 11 Dec: fail loudly, as the 2.5-hour wait did
+      - name: Fail if the state was not saved (owner 14 Dec - the steps above saved what they could; GitHub then e-mails the owner)
+        if: always() && env.STATE_NOT_SAVED != ''
+        run: |
+          echo "::error::state not saved - another run kept saving at the same time. Files: $STATE_NOT_SAVED"; exit 1

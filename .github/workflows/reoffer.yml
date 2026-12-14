@@ -5,13 +5,16 @@ on:
       ids:
         description: "story ids, space separated"
         required: true
+permissions:
+  contents: read      # owner 14 Dec: least privilege (it only calls the Sheet bridge)
 jobs:
   go:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: pip install requests
       - env:
+          IN_IDS: ${{ github.event.inputs.ids }}
           BRIDGE_URL: ${{ secrets.BRIDGE_URL }}
           BRIDGE_KEY: ${{ secrets.BRIDGE_KEY }}
-        run: python research_free/reoffer.py ${{ github.event.inputs.ids }}
+        run: read -ra ids <<< "$IN_IDS"; python research_free/reoffer.py "${ids[@]}"

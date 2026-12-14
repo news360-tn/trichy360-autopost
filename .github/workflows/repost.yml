@@ -13,9 +13,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with: { ref: main }
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with: { python-version: "3.11" }
       - run: pip install -q requests==2.32.5
       - name: Queue again and remove the ready-made reels
@@ -32,4 +32,8 @@ jobs:
           git diff --cached --quiet && { echo "nothing to remove"; exit 0; }
           git config user.name "news360-bot"; git config user.email "bot@users.noreply.github.com"
           git commit -m "prebuilt: repost $(echo "$IDS" | tr -cd 'A-Za-z0-9 ,-')"
-          for i in 1 2 3 4 5; do git pull --rebase -X theirs origin main && git push && break; git rebase --abort 2>/dev/null || true; sleep $((i*4)); done
+          bash tools/push_state.sh || true
+      - name: Fail if the state was not saved (owner 14 Dec - the steps above saved what they could; GitHub then e-mails the owner)
+        if: always() && env.STATE_NOT_SAVED != ''
+        run: |
+          echo "::error::state not saved - another run kept saving at the same time. Files: $STATE_NOT_SAVED"; exit 1

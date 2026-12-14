@@ -48,12 +48,12 @@ jobs:
       AUTO_IMAGES: "1"      # a picture that could not be made now is made by the posting job
       BUDGET_MIN: "30"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with: {ref: main}
       - name: Anything waiting for this page?
         id: q
         run: echo "n=$(python3 research_free/backend_news.py waiting | tail -1)" >> "$GITHUB_OUTPUT"
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         if: steps.q.outputs.n != '0' && steps.q.outputs.n != ''
         with: {python-version: "3.11"}
       - name: Install

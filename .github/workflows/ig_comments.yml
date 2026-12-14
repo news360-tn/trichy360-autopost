@@ -14,11 +14,13 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with: {python-version: "3.11"}
       - run: pip install -q requests pillow
-      - run: python poster/ig_comments.py ${{ inputs.pages }}
+      - env:
+          IN_PAGES: ${{ inputs.pages }}
+        run: read -ra pages <<< "$IN_PAGES"; python poster/ig_comments.py "${pages[@]}"
       - name: Encrypt the report (only the holder of the private key can read it)
         env: {PUB: "${{ inputs.pubkey }}"}
         run: |

@@ -15,8 +15,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with: {python-version: "3.11"}
       - run: pip install requests pillow
       - run: python poster/insights.py
@@ -26,4 +26,8 @@ jobs:
           git add -f poster/insights research_free/learned.json
           git commit -m "insights: learned data update" || echo none
           # 19 Nov: retry like the posting job - another job saving the same files at the same moment made the push fail
-          for i in 1 2 3 4 5; do git pull -q --rebase -X theirs --autostash origin main && git push -q && break; git rebase --abort 2>/dev/null || true; sleep $((i*3)); done
+          bash tools/push_state.sh || true
+      - name: Fail if the state was not saved (owner 14 Dec - the steps above saved what they could; GitHub then e-mails the owner)
+        if: always() && env.STATE_NOT_SAVED != ''
+        run: |
+          echo "::error::state not saved - another run kept saving at the same time. Files: $STATE_NOT_SAVED"; exit 1

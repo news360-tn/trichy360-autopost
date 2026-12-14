@@ -48,12 +48,12 @@ jobs:
       FB_PAGE_ID_TRICHY: ${{ secrets.FB_PAGE_ID_TRICHY }}
       FB_TOKEN_TRICHY: ${{ secrets.FB_TOKEN_TRICHY }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with: {ref: main}
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with: {python-version: "3.11"}
       - name: Browser (cached)
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: ~/.cache/ms-playwright
           key: pw-goldrate-1.56.0
@@ -85,4 +85,8 @@ jobs:
           git config user.name "news360-bot"; git config user.email "news360-bot@users.noreply.github.com"
           git add goldrate/state 2>/dev/null || true; if [ -d poster/fb_posted ]; then git add -f poster/fb_posted; fi
           git commit -qm "goldrate posted"
-          for i in 1 2 3 4 5; do git pull -q --rebase -X theirs && git push -q && break; git rebase --abort 2>/dev/null || true; sleep 5; done
+          bash tools/push_state.sh || true
+      - name: Fail if the state was not saved (owner 14 Dec - the steps above saved what they could; GitHub then e-mails the owner)
+        if: always() && env.STATE_NOT_SAVED != ''
+        run: |
+          echo "::error::state not saved - another run kept saving at the same time. Files: $STATE_NOT_SAVED"; exit 1

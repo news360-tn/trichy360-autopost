@@ -39,9 +39,9 @@ jobs:
             m=$(curl -sfL --max-time 90 -H 'Content-Type: text/plain' -d "{\"action\":\"camp_feed\",\"key\":\"$DASH_WRITE_KEY\"}" "$DASH_URL" | python3 -c "import json,sys; d=json.load(sys.stdin); print(sum(1 for p in d.get('promos', []) if p.get('status') in ('sample_needed', 'changes')))" 2>/dev/null || echo 0)
           fi
           echo "waiting for a sample: $n from the form, $m from the backend"; echo "go=$([ "$((${n:-0} + ${m:-0}))" -gt 0 ] && echo 1 || echo 0)" >> $GITHUB_OUTPUT
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         if: steps.todo.outputs.go == '1'
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         if: steps.todo.outputs.go == '1'
         with: {python-version: "3.11"}
       - uses: actions/setup-node@v4

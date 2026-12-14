@@ -17,8 +17,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with: {python-version: "3.11"}
       - run: pip install -q requests==2.32.5 googlenewsdecoder==0.2.2 pillow==11.3.0
       - env:
@@ -42,4 +42,8 @@ jobs:
           [ -d poster/fixed ] || exit 0
           git add -f poster/fixed research_free/results/autofix.log
           git diff --cached --quiet && exit 0
-          git commit -qm "autofix: corrected held news" && { for i in 1 2 3 4 5; do git pull -q --rebase -X theirs --autostash && git push -q && break; git rebase --abort 2>/dev/null || true; sleep $((i*3)); done; } || true
+          git commit -qm "autofix: corrected held news" && { bash tools/push_state.sh; } || true
+      - name: Fail if the state was not saved (owner 14 Dec - the steps above saved what they could; GitHub then e-mails the owner)
+        if: always() && env.STATE_NOT_SAVED != ''
+        run: |
+          echo "::error::state not saved - another run kept saving at the same time. Files: $STATE_NOT_SAVED"; exit 1
