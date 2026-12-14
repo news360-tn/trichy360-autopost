@@ -3,111 +3,191 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://pukaarpetti.dailythanthi.com/water/repair-of-the-electrical-panel-for-the-drinking-water-tank-69366",
-  "candidate filter: collected=1",
-  "to write: 1 Trichy district candidates (max 1 stories)",
-  "round: top 1 of 1 candidates",
-  "candidates waiting: 1 Trichy; time left 79 min",
-  "try (N) manual=True: https://pukaarpetti.dailythanthi.com/water/repair-of-the-ele",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
+  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/demand-for-cbi-probe-into-attack-on-deputy-speaker/4403510",
+  "manual link added: https://www.dinamalar.com/news/kalvimalar-news/zero-energy-cool-chamber-training-for-agriculture-students/84421",
+  "candidate filter: collected=2",
+  "to write: 2 Trichy district candidates (max 2 stories)",
+  "round: top 2 of 2 candidates",
+  "candidates waiting: 2 Trichy; time left 79 min",
+  "try (N) manual=True: https://www.dinamalar.com/news/kalvimalar-news/zero-energy-c",
+  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/demand-for-cb",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})",
   "posting job started at once",
-  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 74 min",
-  "filed: 1 Trichy district stories (target 1), reels only",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 5})",
+  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 75 min",
+  "filed: 2 Trichy district stories (target 2), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":1,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":2,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "poor answer - skipped for 30 min: gemini/gemini-3.6-flash",
-  "ok gemini/gemini-3.5-flash (20s)",
+  "ok gemini/gemini-3.6-flash (20s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok gemini/gemini-3.6-flash (21s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok gemini/gemini-3.6-flash (21s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok gemini/gemini-3.6-flash (27s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok gemini/gemini-3.6-flash (6s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
+  "ok gemini/gemini-3.5-flash (13s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok gemini/gemini-3.6-flash (23s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
+  "ok gemini/gemini-3-flash-preview (40s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail gemini/gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
   "poor answer - skipped for 30 min: gemini/gemini-3.5-flash",
+  "ok gemini/gemini-3-flash-preview (11s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
   "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
   "too large for groq/openai/gpt-oss-120b - skipped for 30 min",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
-  "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_",
-  "too large for groq/openai/gpt-oss-20b - skipped for 30 min",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~20754 tokens, model takes 4096 - not sent",
   "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Please reduce the length of the messages or completion.\",\"type\":\"invalid_reque",
+  "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_genera",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok groq/allam-2-7b (1s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/allam-2-7b: groq allam-2-7b 429: {\"error\":{\"message\":\"Rate limit reached for model `allam-2-7b` in organization `org_01m7a2whq2ef48n",
-  "fail groq/allam-2-7b: groq allam-2-7b 429: {\"error\":{\"message\":\"Rate limit reached for model `allam-2-7b` in organization `org_01m7a2whq2ef48n",
-  "switching away from groq/allam-2-7b for 10 min",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3222 tokens, model takes 4096 - not sent",
+  "ok anthropic/claude-haiku-5-5"
  ],
  "stories": [
   {
-   "tamil_headline": "ஆரணியில் குடிநீர் தொட்டியின் மின் பெட்டி பழுது: தண்ணீர் இன்றி மக்கள் அவதி",
-   "english_headline": "Aarani: power box of a water tank is faulty, residents struggle without water",
-   "category": "Civic Issues",
-   "location": "Aarani Town, Tiruvannamalai district",
+   "tamil_headline": "புதுக்கூரைப்பேட்டையில் விவசாயிகளுக்கு குளிர்பதன அறை பயிற்சி: திருச்சி வேளாண் கல்லூரி மாணவிகள் செயல்விளக்கம்",
+   "english_headline": "Trichy Agriculture College female students conduct zero-energy cool chamber training for farmers in Puthukuraipettai",
+   "category": "Weather & Agriculture",
+   "location": "Puthukuraipettai village, Virudhachalam",
    "importance": "Medium",
-   "scope": "local",
+   "scope": "district",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "குடிநீர் பிரச்சினை",
-    "loc": "ஆரணி",
-    "hl1": "ஆரணியில் மின் பெட்டி பழுது",
-    "hl2": "தண்ணீர் இன்றி மக்கள் அவதி",
+    "cat": "வேளாண் பயிற்சி",
+    "loc": "புதுக்கூரைப்பேட்டை",
+    "hl1": "புதுக்கூரைப்பேட்டையில் வேளாண் பயிற்சி",
+    "hl2": "குளிர்பதன அறை தொழில்நுட்பம்",
     "slides": [
      {
-      "title": "என்ன பிரச்சினை?",
+      "title": "யார் பயிற்சி?",
       "lines": [
-       "ஆரணி டவுன் ராமகிருஷ்ணப்பேட்டை பகுதியில் சிறு மின் விசை",
-       "தொட்டி அருகே உள்ள மின் பெட்டியில் மின் மீட்டர் இல்லை",
-       "அந்த மின் பெட்டி பழுதடைந்துள்ளது"
+       "திருச்சி வேளாண் கல்லூரி மாணவிகள் பயிற்சி",
+       "விருத்தாசலம் வேளாண் மையத்தில் தங்கி பயிற்சி",
+       "புதுக்கூரைப்பேட்டை விவசாயிகளுக்கு செயல்விளக்கம்"
       ]
      },
      {
-      "title": "மக்கள் பாதிப்பு",
+      "title": "தொழில்நுட்பம்",
       "lines": [
-       "இதனால் அப்பகுதி பொதுமக்களுக்கு தண்ணீர் கிடைக்கவில்லை",
-       "ராமகிருஷ்ணப்பேட்டையில் இருந்து பையூர் பாதைக்கு செல்லும்",
-       "பொதுமக்கள் அவதிப்படுகின்றனர்"
+       "பூஜ்ய ஆற்றல் குளிர்பதன அறை தொழில்நுட்பம்",
+       "மின்சாரத் தேவையின்றி எளிய முறையில் சேமிப்பு",
+       "குறைந்த செலவில் காய்கறிகள் சேமிக்கும் முறை"
       ]
      },
      {
-      "title": "கோரிக்கை",
+      "title": "செயல்படும் முறை",
       "lines": [
-       "ஆரணி நகராட்சி நிர்வாகம் உரிய நடவடிக்கை எடுக்க வேண்டும்",
-       "மின்சாரப் பெட்டியை சீர் செய்ய வேண்டும் என கோரிக்கை",
-       "கோவேந்தன், ஆரணி"
+       "ஈரமான மணல் மற்றும் நீரின் மூலம் இயங்கும்",
+       "அறையின் உள்ளே வெப்பநிலை குறைக்கப்படும்",
+       "பழங்கள், காய்கறிகளின் தரம் நீண்ட நேரம் இருக்கும்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "ஆரணியில் குடிநீர் தொட்டியின் மின் பெட்டி பழுதடைந்ததால் அப்பகுதி மக்களுக்கு தண்ணீர் கிடைக்கவில்லை. ஆரணி டவுன் ராமகிருஷ்ணப்பேட்டையில் இருந்து பையூர் பாதைக்கு செல்லும் பகுதியில் சிறு மின் விசை குடிநீர் தொட்டி உள்ளது. தொட்டி அருகே உள்ள மின் பெட்டியில் மின் மீட்டர் இல்லை. மேலும் அந்த மின் பெட்டி பழுதடைந்துள்ளது. இதனால் பொதுமக்கள் தண்ணீர் கிடைக்காமல் அவதிப்படுகின்றனர். ஆரணி நகராட்சி நிர்வாகம் உரிய நடவடிக்கை எடுத்து மின்சாரப் பெட்டியைச் சீர் செய்ய வேண்டும் என பொதுமக்கள் கோரிக்கை விடுத்துள்ளனர். உங்கள் குடியிருப்பு குழுவில் இந்த தகவலை அனுப்புங்கள். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚰 ஆரணியில் குடிநீர் தொட்டியின் மின் பெட்டி பழுது: தண்ணீர் இன்றி மக்கள் அவதி\n📍 இடம்: ஆரணி டவுன் ராமகிருஷ்ணப்பேட்டை - பையூர் பாதை\n👮 கோரிக்கை: ஆரணி நகராட்சி நிர்வாகம் மின்சாரப் பெட்டியை சீர் செய்ய வேண்டும்\n📢 உங்கள் குடியிருப்பு குழுவில் இந்த தகவலை அனுப்புங்கள்.\n\n📰 முழு விவரம்:\nஆரணி டவுன் ராமகிருஷ்ணப்பேட்டையில் இருந்து பையூர் பாதைக்கு செல்லும் பகுதியில் ஒரு சிறு மின் விசை குடிநீர் தொட்டி உள்ளது.\nஅதன் அருகில் உள்ள மின்சாரப் பெட்டியில் மின் மீட்டர் இல்லை. அந்தப் பெட்டியும் பழுதடைந்துள்ளது.\nஇதனால் அப்பகுதி பொதுமக்கள் தண்ணீர் கிடைக்காமல் அவதிப்படுகின்றனர்.\nஆரணி நகராட்சி நிர்வாகம் உரிய நடவடிக்கை எடுத்து மின்சாரப் பெட்டியைச் சீர் செய்ய வேண்டும் என கோரிக்கை விடுக்கப்பட்டுள்ளது.\n\nAarani water tank power box faulty, residents struggle | Trichy news\n📍 ஆரணி, திருவண்ணாமலை மாவட்டம் | 14 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Aarani #TrichyNews #திருச்சி",
-   "prompts": "A row of residents, mostly women in cotton sarees and men in shirts, stand with steel and plastic water pots beside a small grey overhead drinking water tank on a dusty Aarani town road in Tiruvannamalai district, Tamil Nadu. The tank's pump housing is faded, and a damaged metal electrical box on a short concrete pillar beside it has its cover hanging open, with no meter fitted. Two-wheelers and an autorickshaw are parked on the roadside behind the group, and a few low single-storey houses with painted green and yellow walls line the street. It is bright, clear morning sunlight with a deep blue sky and a few white clouds, giving warm, vivid colours to the sarees and the tank. The mood is calm and concerned rather than dramatic. Shot on a professional DSLR with a 35 mm lens at eye level, the tank and the group of waiting residents are large and central in the frame, with a clean paved foreground. The people are seen from behind or at a distance, with no readable signboards or text. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA detail close-up of the damaged electric box mounted on the concrete base beside a small water tank in Aarani town. The metal box has a rusted and dented door, exposed wiring at its edge, and no electricity meter attached to it, with a faded, weathered tank wall behind it. Bright, warm morning light falls across the metal and the cracked concrete, creating strong highlights and shadows that bring out the texture of the rust and the peeling paint. The surrounding area is a dusty roadside with a few dry leaves and a stray water pot resting on the ground, hinting at the wait for water. The tone is sober and calm, with natural muted colours in the metal and concrete set against a clear deep-blue sky. Shot on a professional DSLR with a 35 mm lens at slightly high eye level, the damaged box sits large and central in the frame, with a clean simple foreground and no readable text or labels. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://pukaarpetti.dailythanthi.com/water/repair-of-the-electrical-panel-for-the-drinking-water-tank-69366",
-   "published": "2026-12-13T23:51:02+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 11 attempt(s), 0 validator problem(s)",
+   "reel_script": "திருச்சி வேளாண் கல்லூரி மாணவிகள் புதுக்கூரைப்பேட்டையில் விவசாயிகளுக்குப் பயிற்சி அளித்தனர். புதுக்கூரைப்பேட்டை கிராமத்தில் பூஜ்ய ஆற்றல் குளிர்பதன அறை குறித்த செயல்விளக்கப் பயிற்சி நடைபெற்றது. திருச்சி தோட்டக்கலைக் கல்லூரி 4ஆம் ஆண்டு மாணவிகள் இந்த ஊரகப் பணி அனுபவப் பயிற்சியை வழங்கினர். காய்கறிகள் மற்றும் பழங்களைப் பாதுகாப்பாகச் சேமிக்கும் முறை குறித்து விவசாயிகளுக்கு விளக்கப்பட்டது. மின்சாரத் தேவையின்றி குறைந்த செலவில் பழங்களின் தரத்தை நீண்ட நேரம் தக்கவைக்க முடியும். ஈரமான மணல் மற்றும் தண்ணீரைப் பயன்படுத்தி அறையின் உள்ளே வெப்பநிலையைக் குறைப்பது குறித்து கற்றுத்தரப்பட்டது. இந்த எளிய தொழில்நுட்பம் காய்கறிகள் புதியதாக இருக்க உதவும் என்று தெரிவிக்கப்பட்டது. பள்ளி, கல்லூரி செல்லும் பிள்ளைகளின் பெற்றோருக்கு இந்த தகவலை அனுப்புங்கள். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🌾 புதுக்கூரைப்பேட்டையில் விவசாயிகளுக்கு பூஜ்ய ஆற்றல் குளிர்பதன அறை பயிற்சி\n📌 திருச்சி வேளாண் கல்லூரி மாணவிகள் புதுக்கூரைப்பேட்டை விவசாயிகளுக்கு எளிய சேமிப்புத் தொழில்நுட்பம் குறித்து செயல்விளக்கம் அளித்தனர்.\n📍 இடம்: புதுக்கூரைப்பேட்டை, விருத்தாசலம்\nℹ️ மக்கள் கவனத்திற்கு: மின்சாரமின்றி காய்கறி மற்றும் பழங்களை நீண்ட நேரம் சேமிக்க குறைந்த செலவிலான எளிய தொழில்நுட்பம்.\n📢 பள்ளி, கல்லூரி செல்லும் பிள்ளைகளின் பெற்றோருக்கு இந்த தகவலை அனுப்புங்கள்.\n\n📰 முழு விவரம்:\nவிருத்தாசலம் அருகே புதுக்கூரைப்பேட்டை கிராமத்தில் விவசாயிகளுக்கு பூஜ்ய ஆற்றல் குளிர்பதன அறை குறித்த செயல்விளக்கப் பயிற்சி நடைபெற்றது. திருச்சி வேளாண் பல்கலைக்கழகத்தின் மகளிர் தோட்டக்கலைக் கல்லூரி மற்றும் ஆராய்ச்சி நிலைய 4ஆம் ஆண்டு மாணவிகள், விருத்தாசலம் வேளாண் அறிவியல் நிலையத்தில் தங்கி ஊரக பணி அனுபவ பயிற்சி பெற்று வருகின்றனர். மாணவிகள் தாரிணி, ரத்னா, சன்மதி, அஸ்வினி, சண்முகப்ரியா, கணித்ஸ்ரீயா, ஹரிப்ரியா, ஆதித்யா, கெஜலட்சுமி, ரூபினி ஆகியோர் விவசாயிகளுக்கு இந்தப் பயிற்சியை அளித்தனர். மின்சாரத் தேவையின்றி, ஈரமான மணல் மற்றும் தண்ணீரைப் பயன்படுத்தி அறையின் வெப்பநிலையைக் குறைத்து காய்கறிகள் மற்றும் பழங்களைப் பாதுகாப்பாகச் சேமிக்கும் முறை குறித்து விளக்கப்பட்டது. இதன் மூலம் பழங்கள் மற்றும் காய்கறிகளின் தரம் மற்றும் புத்துணர்வை நீண்ட நேரம் தக்கவைக்க முடியும்.\n\nZero energy cool chamber demonstration for farmers | Trichy news\n📍 புதுக்கூரைப்பேட்டை, திருச்சி | 14 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Virudhachalam #விவசாயம் #திருச்சி",
+   "prompts": "Female horticulture students in modest salwar kameez and dupattas demonstrate a zero-energy cool chamber to a group of village farmers. The chamber is a low, rectangular double-walled structure made of red bricks. The students are seen from behind as they arrange fresh green vegetables and red tomatoes inside the chamber. The setting is a clean farmyard in Puthukuraipettai village. The farmers, men in white dhotis and shirts and women in colourful sarees, watch intently from a short distance. Bright morning sunlight casts soft shadows. The colors are vivid, with the deep red of the bricks and the bright green of the vegetables standing out against the earthy ground. Professional DSLR, 35mm, eye level, chamber in the center. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA detailed close-up shot of the zero-energy cool chamber's construction. The image shows the gap between two rows of red clay bricks filled with dark, glistening wet sand. Inside the inner chamber, a basket of bright red tomatoes, green chillies, and leafy greens is placed. Droplets of water are visible on the sand, indicating the cooling mechanism. The texture of the rough bricks and the smooth skin of the vegetables are sharp and clear. The lighting is bright and natural, highlighting the moisture. No text or labels are visible. Professional DSLR, 35mm, high angle looking directly into the chamber structure. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle shot of the rural training site in Puthukuraipettai village. The zero-energy cool chamber sits in the foreground under the shade of a large neem tree. A group of ten female students and several local farmers are gathered in a semi-circle around the structure. In the background, a small thatched farm shed and a few coconut trees are visible under a clear blue sky. The students are wearing matching light-colored salwar kameez, and the farmers are in traditional rural attire, all seen from a distance or from the back. The scene is peaceful and educational. The morning sun creates a warm, golden glow across the farm. Professional DSLR, 35mm, slightly high angle to capture the whole group and the environment. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamalar.com/news/kalvimalar-news/zero-energy-cool-chamber-training-for-agriculture-students/84421",
+   "published": "2026-12-14 18:08:17",
+   "verification": "DRAFT (gemini/gemini-3.6-flash) - fact-check: no problems found",
+   "note": "free-model draft gemini/gemini-3.6-flash, 2 attempt(s), 0 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261214/da94186b742b4efe.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261214/98b115a403f56542.jpg#ai"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261214/ec93f840b8550fdf.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261214/9964cac79993eddf.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261214/b54916cbeee3b040.jpg#ai"
+   ]
+  },
+  {
+   "tamil_headline": "துறையூர் கார்த்திக்குமார் விவகாரம்: வழக்கு விசாரணையை சிபிசிஐடிக்கு மாற்றக் கோரி திருச்சி கலெக்டரிடம் மனு",
+   "english_headline": "Karthikkumar files petition with Trichy Collector seeking CBCID probe into alleged assault by Deputy Speaker",
+   "category": "Government & Services",
+   "location": "Thuraiyur, Trichy district",
+   "importance": "Medium",
+   "scope": "local",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "மனுத் தாக்கல்",
+    "loc": "துறையூர், திருச்சி",
+    "hl1": "துறையூர் வழக்கு: சிபிசிஐடி விசாரணை மனு",
+    "hl2": "துணை சபாநாயகர் மீது புகார்",
+    "slides": [
+     {
+      "title": "என்ன பிரச்சனை?",
+      "lines": [
+       "துறையூர் கார்த்திக்குமார் <b>48</b> கலெக்டரிடம் மனு",
+       "தீபாவளி அன்று <b>நவ.8</b> தாக்குதல் நடந்ததாக புகார்",
+       "துணை சபாநாயகர் ரவிசங்கர் தாக்கிய வீடியோ வெளியானது"
+      ]
+     },
+     {
+      "title": "நீதிமன்ற உத்தரவு",
+      "lines": [
+       "போலீசார் நடவடிக்கை எடுக்காததால் சென்னையில் வழக்கு",
+       "சிறப்பு நீதிமன்றம் அறிக்கை தாக்கல் செய்ய உத்தரவு",
+       "கார்த்திக்குமார் வழக்கில் விசாரணைக்கு உத்தரவிடப்பட்டது"
+      ]
+     },
+     {
+      "title": "சிபிசிஐடி கோரிக்கை",
+      "lines": [
+       "மாவட்ட போலீசார் சாதகமாக செயல்படுவதாக புகார்",
+       "வழக்கை <b>சிபிசிஐடி</b> அல்லது வேறு எஸ்பி விசாரிக்க மனு",
+       "கலெக்டர் பிரதிக் தயாள் நடவடிக்கை எடுப்பதாக உறுதி"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "துறையூர் கார்த்திக்குமார் தாக்குதல் வழக்கில் சிபிசிஐடி விசாரணை கோரப்பட்டுள்ளது. திருச்சி மாவட்டம் துறையூரைச் சேர்ந்த கார்த்திக்குமார் திருச்சி கலெக்டர் பிரதிக் தயாளிடம் கோரிக்கை மனு அளித்தார். கடந்த நவம்பர் 8ஆம் தேதி தீபாவளி அன்று துணை சபாநாயகர் ரவிசங்கர் வீட்டிற்கு சென்றபோது தாக்குதல் நடந்ததாக வீடியோ வெளியானது. இதில் போலீசார் நடவடிக்கை எடுக்காததால் சென்னை எம்பி எம்எல்ஏக்கள் சிறப்பு நீதிமன்றத்தில் வழக்கு தொடரப்பட்டது. மனுவை விசாரித்த நீதிமன்றம் அறிக்கை தாக்கல் செய்ய உத்தரவிட்டது. இந்நிலையில் திருச்சி போலீசார் துணை சபாநாயகருக்கு சாதகமாக செயல்படுவதாக குற்றம் சாட்டப்பட்டது. இதனால் வழக்கை சிபிசிஐடி அல்லது வேறு மாவட்ட எஸ்பி விசாரிக்க வேண்டும் என மனுவில் தெரிவிக்கப்பட்டது. மனு மீது உரிய நடவடிக்கை எடுக்கப்படும் என கலெக்டர் உறுதி அளித்ததாக வழக்கறிஞர் பொன்முருகேசன் கூறினார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 துறையூர் கார்த்திக்குமார் தாக்குதல் வழக்கு: சிபிசிஐடி விசாரணை கோரி திருச்சி கலெக்டரிடம் மனு\n📍 இடம்: துறையூர் / திருச்சி கலெக்டர் அலுவலகம்\n🗓️ சம்பவம்: நவம்பர் 8 | மனு: டிசம்பர் 14\n👮 கோரிக்கை: சிபிசிஐடி அல்லது வேறு மாவட்ட எஸ்பி விசாரணை\n\n📰 முழு விவரம்:\nதிருச்சி மாவட்டம் துறையூரைச் சேர்ந்த கார்த்திக்குமார், கடந்த நவம்பர் 8ஆம் தேதி தீபாவளி அன்று துணை சபாநாயகர் ரவிசங்கர் வீட்டிற்குச் சென்றபோது தாக்கப்பட்டதாக வீடியோ சமூக வலைதளங்களில் பரவியது.\n\nஇதுகுறித்து காவல்துறையில் புகார் அளித்தும் நடவடிக்கை எடுக்கப்படாததால், சென்னையில் உள்ள எம்பி - எம்எல்ஏக்கள் மீதான வழக்குகளை விசாரிக்கும் சிறப்பு நீதிமன்றத்தில் கார்த்திக்குமார் வழக்கு தொடர்ந்தார். மனுவை விசாரித்த நீதிமன்றம், புகார் குறித்து போலீசார் விசாரித்து அறிக்கை தாக்கல் செய்ய உத்தரவிட்டது.\nஇந்நிலையில், திருச்சி மாவட்ட போலீசார் துணை சபாநாயகருக்கு சாதகமாக செயல்படுவதாகக் கூறி, இந்த வழக்கை சிபிசிஐடி போலீசார் அல்லது வேறு மாவட்ட எஸ்பி விசாரிக்கக் கோரி திருச்சி கலெக்டர் பிரதிக் தயாளிடம் வழக்கறிஞர் பொன்முருகேசனுடன் சென்று மனு அளித்தார். மனு மீது உரிய நடவடிக்கை எடுக்கப்படும் என கலெக்டர் உறுதி அளித்துள்ளதாக வழக்கறிஞர் தெரிவித்துள்ளார்.\nThuraiyur petition to Trichy Collector requesting CBCID probe | Trichy news\n📍 துறையூர், திருச்சி மாவட்டம் | 14 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Thuraiyur #TrichyNews #திருச்சி",
+   "prompts": "A middle-aged man in a plain white shirt and dhoti, seen from behind, hands a thick file of papers across a wooden counter inside the Trichy Collectorate, while a lawyer in a black coat stands beside him and government clerks in grey shirts sit at desks behind the counter. The setting is the district collector's government office in Trichy city, a plain office hall with tall windows, ceiling fans, and a wall painted in soft cream. Bright late-morning daylight pours through the windows, casting warm shadows across the tiled floor, and the papers and file folder in the man's hands stand out crisply. Colours are natural and rich: the cream walls, the wooden counter in deep brown, the blue file folder, the man's white clothes and the clerk's green sari. The mood is serious and calm, with the camera at eye level, a 35 mm lens, and the main subject large and centred in a clean foreground of counter edge. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail of a thick stack of official papers in a blue cardboard file, tied with a string, resting on a polished wooden counter inside a government office in Trichy. A man's hand, seen from the side and slightly out of focus, rests on the edge of the file while the petition is handed over. Behind the counter, a government office table with a few papers and a black-and-brass desk fan sits in soft daylight from a window. Warm, clear natural light with crisp detail on the paper edges and the string, soft shadows, and vivid but natural colours: the deep blue of the file, the brown wood, the cream paper. The mood is sober and official. Camera: professional DSLR, 35 mm, close eye-level framing with the file large and in the centre. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamalar.com/news/tamil-nadu-news/demand-for-cbi-probe-into-attack-on-deputy-speaker/4403510",
+   "published": "2026-12-14T19:24:36+05:30",
+   "verification": "DRAFT (gemini/gemini-3.6-flash) - NOT CLEAN, held from posting - problems: fact-check: The caption incorrectly states the petition date as December 14, while the article (dated Dec 14) says it was submitted 'yesterday' (December 13).",
+   "note": "free-model draft gemini/gemini-3.6-flash, 3 attempt(s), 1 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261214/4ffeb983afb58f0c.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261214/35fdf5f6005721a0.jpg#ai"
    ]
   }
  ]
