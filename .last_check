@@ -1,12 +1,17 @@
-05:22:32 SKIP RN-498 not this district's news (the headline names another district / town)
-05:22:32 story catch-up off (test run or post_stories false)
-05:22:32   youtube upload: trichy: waits (switched off - the channel's Google login was refused (disabled_client); set new YouTube keys to turn it back on)
-05:22:32 3 stories in the queue, ready to post: 2
-05:22:32   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
-05:22:32    RN-498 review= 'Auto' images= 300 spec= 753 pages= ['trichy'] links= '' '' age_h= 12.7 ready= False set_started= True
-05:22:32    RN-502 review= 'Auto' images= 203 spec= 925 pages= ['trichy'] links= '' '' age_h= 4.7 ready= True set_started= True
-05:22:32    RN-503 review= 'Auto' images= 203 spec= 779 pages= ['trichy'] links= '' '' age_h= 4.7 ready= True set_started= True
-05:22:34 publishing quota trichy: 15/50
-05:22:36 instagram duplicate check trichy: 50 recent posts read
-05:22:36    RN-503 waits for prime time (05:45 IST)
-05:22:36    RN-502 waits for prime time (05:45 IST)
+05:24:36 Cloudflare R2 refused (R2 daily safety limit reached for trichy360 (299 MB, 32 files today) - R2 is skipped until tomorrow (free tier protected)) - trying Cloudinary
+05:24:44 power cut: owner's pictures queued: RN-504 powercut_01, powercut_04, powercut_07, powercut_03, powercut_06
+05:24:47 SKIP RN-498 not this district's news (the headline names another district / town)
+05:24:47 SKIP RN-504 held: fact-check problems - fact-check: Reel script omits the full list of affected areas that are mentioned in the article
+::warning title=Held from posting RN-504::held: fact-check problems - fact-check: Reel script omits the full list of affected areas that are mentioned in the article
+05:24:47 story catch-up off (test run or post_stories false)
+05:24:47   youtube upload: trichy: waits (switched off - the channel's Google login was refused (disabled_client); set new YouTube keys to turn it back on)
+05:24:47 4 stories in the queue, ready to post: 2
+05:24:48   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
+05:24:48    RN-498 review= 'Auto' images= 300 spec= 753 pages= ['trichy'] links= '' '' age_h= 12.7 ready= False set_started= True
+05:24:48    RN-502 review= 'Auto' images= 203 spec= 925 pages= ['trichy'] links= '' '' age_h= 4.8 ready= True set_started= True
+05:24:48    RN-503 review= 'Auto' images= 203 spec= 779 pages= ['trichy'] links= '' '' age_h= 4.8 ready= True set_started= True
+05:24:48    RN-504 review= 'Auto' images= 506 spec= 712 pages= ['trichy'] links= '' '' age_h= 0.0 ready= False set_started= True
+05:24:49 publishing quota trichy: 15/50
+05:24:50 instagram duplicate check trichy: 50 recent posts read
+05:24:50    RN-503 waits for prime time (05:45 IST)
+05:24:50    RN-502 waits for prime time (05:45 IST)
