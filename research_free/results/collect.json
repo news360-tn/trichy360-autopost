@@ -3,193 +3,113 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://tamil.samayam.com/tamil-nadu/news/sengipatti-underpass-nears-completion-thanjavur-trichy-motorists-await-its-opening/articleshow/136750247.cms",
-  "manual link added: https://www.hindutamil.in/news/tamilnadu/conditional-anticipatory-bail-granted-to-dmk-mla-markandeyan",
-  "candidate filter: collected=2",
-  "to write: 2 Trichy district candidates (max 2 stories)",
-  "round: top 2 of 2 candidates",
-  "candidates waiting: 2 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.hindutamil.in/news/tamilnadu/conditional-anticip",
-  "try (N) manual=True: https://tamil.samayam.com/tamil-nadu/news/sengipatti-underpa",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 5})",
+  "manual link added: https://tamil.indianexpress.com/literature/bharathi-144th-birthday-celebration-trichy-writer-andanur-sura-speech-12912316",
+  "candidate filter: collected=1",
+  "to write: 1 Trichy district candidates (max 1 stories)",
+  "round: top 1 of 1 candidates",
+  "candidates waiting: 1 Trichy; time left 79 min",
+  "try (N) manual=True: https://tamil.indianexpress.com/literature/bharathi-144th-bi",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
   "posting job started at once",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 8})",
-  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 72 min",
-  "filed: 2 Trichy district stories (target 2), reels only",
+  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 73 min",
+  "filed: 1 Trichy district stories (target 1), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":2,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":1,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3.6-flash (38s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
-  "ok gemini/gemini-3.6-flash (44s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
-  "switching away from gemini/gemini-3.6-flash for 10 min",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
   "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
   "poor answer - skipped for 30 min: gemini/gemini-3.6-flash",
-  "ok gemini/gemini-3.5-flash (51s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail gemini/gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
   "poor answer - skipped for 30 min: gemini/gemini-3.5-flash",
-  "fail gemini/gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "poor answer - skipped for 30 min: gemini/gemini-3.5-flash",
-  "ok gemini/gemini-3-flash-preview (15s)",
+  "ok gemini/gemini-3-flash-preview (10s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing ",
-  "ok gemini/gemini-3-flash-preview (16s)",
+  "ok gemini/gemini-3-flash-preview (13s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3-flash-preview (7s)",
+  "ok gemini/gemini-3-flash-preview (19s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok gemini/gemini-3-flash-preview (31s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
+  "too large for groq/openai/gpt-oss-120b - skipped for 30 min",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~24973 tokens, model takes 4096 - not sent",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3-flash-preview (17s)",
+  "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_genera",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3-flash-preview (18s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
-  "ok gemini/gemini-3-flash-preview (9s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3-flash-preview (8s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "ok gemini/gemini-3-flash-preview (10s)"
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_genera",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
  ],
  "stories": [
   {
-   "tamil_headline": "விளாத்திகுளம் திமுக எம்எல்ஏ மார்க்கண்டேயனுக்கு நிபந்தனை முன்ஜாமீன்: சென்னையில் தங்கி கையெழுத்திட உத்தரவு",
-   "english_headline": "Madras High Court grants conditional anticipatory bail to DMK MLA Markandeyan in Durai Vaiko threat case",
-   "category": "Crime & Safety",
-   "location": "Vilathikulam, Thoothukudi district",
-   "importance": "Medium",
-   "scope": "district",
+   "tamil_headline": "திருச்சியில் பாரதி பிறந்தநாள் விழா: இளைஞர்கள் பாரதியை வாசிக்க வேண்டும் என எழுத்தாளர் சுரா வலியுறுத்தல்",
+   "english_headline": "Trichy celebrates Bharathi's 144th birth anniversary; writer Sura urges youth to read Bharathi's works",
+   "category": "Temples & Events",
+   "location": "Trichy city, Trichy district",
+   "importance": "Low",
+   "scope": "local",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "முன்ஜாமீன்",
-    "loc": "விளாத்திகுளம்",
-    "hl1": "விளாத்திகுளம் எம்எல்ஏ-வுக்கு முன்ஜாமீன்",
-    "hl2": "சென்னையில் தங்கி",
+    "cat": "பாரதி விழா",
+    "loc": "திருச்சி",
+    "hl1": "திருச்சியில் பாரதி 144 பிறந்தநாள் விழா",
+    "hl2": "இளைஞர்கள் பாரதியை வாசிக்க",
     "slides": [
      {
-      "title": "என்ன வழக்கு?",
+      "title": "விழா எங்கே?",
       "lines": [
-       "திருச்சி எம்பி <b>துரை வைகோ</b> குறித்து அவதூறு பேச்சு",
-       "விளாத்திகுளம் திமுக எம்எல்ஏ <b>மார்க்கண்டேயன்</b> மீது வழக்கு",
-       "டிசம்பர் 2-ம் தேதி செய்தியாளர் சந்திப்பில் பேசியது"
+       "திருச்சியில் மகாகவி பாரதியின் 144ஆவது பிறந்தநாள் விழா",
+       "தமிழ்நாடு கலை இலக்கியப் பெருமன்றம், திருச்சி மாநகர்",
+       "இசையரங்கம், கவியரங்கம், உரையரங்கம் நடைபெற்றது"
       ]
      },
      {
-      "title": "நிபந்தனை ஜாமீன்",
+      "title": "சுராவின் உரை",
       "lines": [
-       "சென்னை உயர் நீதிமன்றம் நிபந்தனை முன்ஜாமீன் வழங்கியது",
-       "<b>4 வாரங்கள்</b> சென்னையில் தங்கியிருக்க வேண்டும்",
-       "மயிலாப்பூர் காவல் நிலையத்தில் தினமும் கையெழுத்திட வேண்டும்"
+       "எழுத்தாளர் அண்டனூர் சுரா சிறப்புரை ஆற்றினார்",
+       "மொழியுணர்வு, விடுதலை உணர்வு, தேசப்பற்றை கற்க இளைஞர்கள்",
+       "பாரதியின் பாடல்கள் காலத்தைக் கடந்து ஒளிரும்"
       ]
      },
      {
-      "title": "நீதிமன்ற உத்தரவு",
+      "title": "நிகழ்வில்",
       "lines": [
-       "தினமும் காலை <b>10.30 மணிக்கு</b> கையெழுத்திட வேண்டும்",
-       "பொது அமைதிக்கு குந்தகம் விளைவித்ததாகப் புகார்",
-       "மதிமுக நிர்வாகி அளித்த புகாரில் நடவடிக்கை"
+       "பெருமன்ற மாவட்டத் தலைவர் எம்.செல்வராஜ் தலைமை வகித்தார்",
+       "பல்வேறு கலைஞர்கள், மாணவர்கள், பெற்றோர்கள் பங்கேற்றனர்",
+       "இலக்கிய ஆளுமைகள் பலர் கலந்துகொண்டனர்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "விளாத்திகுளம் திமுக எம்எல்ஏ மார்க்கண்டேயனுக்கு நிபந்தனை முன்ஜாமீன் வழங்கப்பட்டது. திருச்சி எம்பி துரை வைகோ குறித்து அவதூறாகப் பேசிய வழக்கில் சென்னை உயர் நீதிமன்றம் இந்த உத்தரவைப் பிறப்பித்துள்ளது. கடந்த டிசம்பர் 2ஆம் தேதி விளாத்திகுளத்தில் செய்தியாளர்களைச் சந்தித்தபோது மார்க்கண்டேயன் சர்ச்சைக்குரிய வகையில் பேசினார். இதுகுறித்து மதிமுக நிர்வாகி அளித்த புகாரின் பேரில் போலீசார் வழக்குப்பதிவு செய்தனர். கைது நடவடிக்கையைத் தவிர்க்க எம்எல்ஏ மார்க்கண்டேயன் முன்ஜாமீன் கோரி மனு தாக்கல் செய்திருந்தார். மனுவை விசாரித்த நீதிபதி, மார்க்கண்டேயன் 4 வாரங்கள் சென்னையில் தங்கியிருக்க வேண்டும் என்று நிபந்தனை விதித்தார். மேலும் தினமும் காலை 10.30 மணிக்கு மயிலாப்பூர் காவல் நிலையத்தில் கையெழுத்திட வேண்டும் என்றும் உத்தரவிடப்பட்டுள்ளது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "⚖️ விளாத்திகுளம் திமுக எம்எல்ஏ மார்க்கண்டேயனுக்கு நிபந்தனை முன்ஜாமீன் - சென்னையில் தங்கி கையெழுத்திட உத்தரவு\n📍 இடம்: விளாத்திகுளம், தூத்துக்குடி மாவட்டம்\n🗓️ நாள்: டிசம்பர் 15, 2026\n👮 நடவடிக்கை: நிபந்தனை முன்ஜாமீன்\nℹ️ மக்கள் கவனத்திற்கு: 4 வாரங்கள் சென்னையில் தங்கி கையெழுத்திட நீதிமன்றம் உத்தரவு.\n\n📰 முழு விவரம்:\nதிருச்சி எம்பி துரை வைகோ குறித்து அவதூறாகப் பேசிய வழக்கில், விளாத்திகுளம் திமுக எம்எல்ஏ மார்க்கண்டேயனுக்கு சென்னை உயர் நீதிமன்றம் நிபந்தனை முன்ஜாமீன் வழங்கியுள்ளது. கடந்த டிசம்பர் 2ஆம் தேதி செய்தியாளர் சந்திப்பில் துரை வைகோ குறித்து சர்ச்சைக்குரிய வகையில் பேசியதாக, மதிமுக நிர்வாகி ரா.ராஜ்குமார் விளாத்திகுளம் காவல் நிலையத்தில் புகார் அளித்தார். இதன் அடிப்படையில் பொது அமைதிக்கு குந்தகம் விளைவித்தல், இரு பிரிவினரிடையே வன்முறையைத் தூண்டுதல் உள்ளிட்ட பிரிவுகளின் கீழ் வழக்குப்பதிவு செய்யப்பட்டது. இந்த வழக்கில் கைது நடவடிக்கையைத் தவிர்க்க மார்க்கண்டேயன் சென்னை உயர் நீதிமன்றத்தில் முன்ஜாமீன் கோரி மனு தாக்கல் செய்திருந்தார். மனுவை விசாரித்த நீதிபதி வி.லட்சுமிநாராயணன், மார்க்கண்டேயன் 4 வாரங்களுக்கு சென்னையில் தங்கியிருந்து, தினமும் காலை 10.30 மணிக்கு மயிலாப்பூர் காவல் நிலையத்தில் கையெழுத்திட வேண்டும் என்ற நிபந்தனையுடன் முன்ஜாமீன் வழங்கி உத்தரவிட்டார்.\n\nDMK MLA Markandeyan anticipatory bail Durai Vaiko case | Trichy news\n📍 Vilathikulam, Thoothukudi | 15 December 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Vilathikulam #DMK #திருச்சி",
-   "prompts": "A man in a formal white shirt, seen from behind, walks toward the entrance of the Mylapore Police Station in Chennai. The building is a classic Tamil Nadu police structure with white walls and red trim. A police officer in khaki stands at the entrance, looking away. The scene is captured in the bright morning sun at 10:30 AM, with clear shadows on the ground. The colors are vivid, showing the green of nearby trees and the bright blue sky. The camera is at eye level, framing the man as the central subject as he fulfills his bail condition. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA detailed close-up shot of a thick, open attendance register resting on a dark wooden desk inside a police station. A simple pen lies across the center of the book. In the blurred background, the khaki sleeve of a police officer's uniform is visible. The lighting is soft morning daylight coming from a side window, creating a calm and official atmosphere. The focus is sharp on the texture of the paper and the wooden table, symbolizing the legal requirement of the anticipatory bail. The mood is respectful and quiet. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of the Madras High Court building in Chennai, featuring its historic red brick Indo-Saracenic architecture and large domes. In the foreground, several people in white shirts and black coats are seen from behind, walking across the vast stone courtyard. The sky is a deep blue with a few scattered clouds, and the bright sun highlights the intricate details of the building's facade. The camera is positioned at a low angle to capture the grandeur of the court where the bail was granted, maintaining a clean and professional frame with high dynamic range. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.hindutamil.in/news/tamilnadu/conditional-anticipatory-bail-granted-to-dmk-mla-markandeyan",
-   "published": "2026-12-15T09:49:57Z",
-   "verification": "DRAFT (gemini/gemini-3-flash-preview) - fact-check: no problems found",
-   "note": "free-model draft gemini/gemini-3-flash-preview, 2 attempt(s), 0 validator problem(s)",
+   "reel_script": "திருச்சியில் மகாகவி பாரதியின் 144ஆவது பிறந்தநாள் விழா சிறப்பாக நடைபெற்றது. தமிழ்நாடு கலை இலக்கியப் பெருமன்றம், திருச்சி மாநகர் மாவட்டம் சார்பில் இசையரங்கம், கவியரங்கம், உரையரங்கம் நடைபெற்றது. எழுத்தாளர் அண்டனூர் சுரா சிறப்புரை ஆற்றினார். மொழியுணர்வு, விடுதலை உணர்வு, தேசப்பற்றை கற்றுக்கொள்ள இளைஞர்கள் பாரதியின் படைப்புகளை ஆழ்ந்து வாசிக்க வேண்டும் என அவர் வலியுறுத்தினார். பாரதியின் பாடல்கள் வெறும் இசைக்கானவை அல்ல, காலத்தைக் கடந்து ஒளிரும் சிந்தனைகளைக் கொண்டவை என்றார். பெருமன்ற மாவட்டத் தலைவர் எம்.செல்வராஜ் தலைமை வகித்தார். மாணவர்கள், பெற்றோர்கள், இலக்கிய ஆளுமைகள் பலர் பங்கேற்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🙏 திருச்சியில் மகாகவி பாரதியின் 144ஆவது பிறந்தநாள் விழா\n📍 இடம்: திருச்சி மாநகர்\n\n📰 முழு விவரம்:\nதமிழ்நாடு கலை இலக்கியப் பெருமன்றம், திருச்சி மாநகர் மாவட்டம் சார்பில் மகாகவி பாரதியின் 144ஆவது பிறந்தநாள் விழா இசையரங்கம், கவியரங்கம், உரையரங்கமாக கொண்டாடப்பட்டது. பெருமன்ற மாவட்டத் தலைவர் எம்.செல்வராஜ் தலைமை வகித்தார்.\nஎழுத்தாளர் அண்டனூர் சுரா, மொழியுணர்வு, விடுதலை உணர்வு, தேசப்பற்றை கற்க இளைஞர்கள் பாரதியின் படைப்புகளை ஆழ்ந்து வாசிக்க வேண்டும் என வலியுறுத்தினார். பாரதியின் பாடல்கள் காலத்தைக் கடந்து ஒளிரும் சிந்தனைகளைக் கொண்டவை என்றார்.\nஇசையரங்கில் பாரதியின் பாடல்கள் இசைக்கப்பட்டன. கவியரங்கில் மாணவர்கள் பாரதி பற்றிய கவிதைகளை வாசித்தனர். சிறுமியர் பாரதியின் பாடல் பாடினர்.\n\nTrichy Bharathi 144th birth anniversary celebration | Trichy news\n📍 திருச்சி மாநகர், திருச்சி மாவட்டம் | 15 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Bharathi",
+   "prompts": "A writer stands at a lectern on a decorated stage in a Trichy auditorium, speaking to a seated audience of students and parents while a veena player and singers sit beside him, the main speaker large and centred in the frame. The place is an indoor community hall in Trichy city, with a clean stage, warm stage lights, a framed portrait of the great poet Bharathi on a side easel, and garlands of marigold and jasmine flowers at the dais. Behind the speaker sit a few men and women in crisp cotton sarees and pressed shirts, some students in school uniform from behind and far away, all seated in neat rows of white plastic chairs with the veena resting on a stool. The speaker wears a white shirt and dhoti, one hand raised in emphasis. Lighting is warm and bright golden stage light, the hall is clean, with rich red and saffron curtains and vivid marigold garlands, colourful yet natural. Calm, respectful mood, sharp focus, shot as a professional DSLR 35 mm at eye level, main subject large and centred, clean foreground of chair backs. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail of a vintage veena with its polished wooden body and strings resting on a silk cloth beside a bunch of marigold and jasmine garlands and a brass lamp on a decorated stage in Trichy, the veena in sharp focus. The place is a simple stage area in a community hall with a red and gold drape behind, a stack of books and a small bowl of flowers nearby, and the faint blurred silhouettes of audience members far away. The veena is the central object, strings catching warm golden light, the flowers vivid orange and white, the red cloth rich and crisp. Time is warm golden-hour light from the hall windows, colours vivid but natural. Calm and respectful tone, shot as a professional DSLR 35 mm at eye level from slightly above, the veena large and centred, clean foreground of the silk cloth. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://tamil.indianexpress.com/literature/bharathi-144th-birthday-celebration-trichy-writer-andanur-sura-speech-12912316",
+   "published": "2026-12-15T19:35:45+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): 9 ('மேலும், 9 மொழிகளில் தேர்ச்சிப் பெற்ற பாரதி உபநிடதங்களில் உள்')",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261215/4a05efd67eeb9dd1.jpg#ai",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797333199/trichy360/mtqua0k65wfddqv7pazw.jpg#ai",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797333235/trichy360/xuplnfrguwvsnmv2ln1l.jpg#ai"
-   ]
-  },
-  {
-   "tamil_headline": "தஞ்சாவூர் - திருச்சி நெடுஞ்சாலையில் செங்கிப்பட்டி சுரங்கப்பாதை பணிகள் நிறைவு: திறப்பு விழா எப்போது?",
-   "english_headline": "Sengipatti vehicle underpass work completed on Thanjavur-Trichy highway; commuters await opening",
-   "category": "Roads & Transport",
-   "location": "Sengipatti, Budalur taluk, Thanjavur district",
-   "importance": "High",
-   "scope": "district",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "சுரங்கப்பாதை",
-    "loc": "செங்கிப்பட்டி, திருச்சி சாலை",
-    "hl1": "செங்கிப்பட்டி சுரங்கப்பாதை பணிகள் நிறைவு",
-    "hl2": "விரைவில் திறக்க",
-    "slides": [
-     {
-      "title": "பணிகள் நிறைவு",
-      "lines": [
-       "தஞ்சாவூர் - திருச்சி NH-83 தேசிய நெடுஞ்சாலை",
-       "பூதலூர் சந்திப்பு <b>செங்கிப்பட்டி</b> சுரங்கப்பாதை பணிகள் நிறைவு",
-       "தேசிய நெடுஞ்சாலை ஆணையம் சார்பில் அமைக்கப்பட்ட சுரங்கப்பாதை"
-      ]
-     },
-     {
-      "title": "தாமதத்தின் காரணம்",
-      "lines": [
-       "ஆரம்பத்தில் பக்கவாட்டுச் சுவரில் மண் சரிவு ஏற்பட்டது",
-       "சீரமைப்புப் பணிகள் மேற்கொள்ளப்பட்டு பணிகள் முடிக்கப்பட்டன",
-       "தஞ்சையில் இருந்து 23 கி.மீ, திருச்சியில் இருந்து 33 கி.மீ"
-      ]
-     },
-     {
-      "title": "என்னென்ன நன்மைகள்?",
-      "lines": [
-       "நெடுஞ்சாலையில் விபத்து ஆபத்து, போக்குவரத்து நெரிசல் குறையும்",
-       "தஞ்சாவூர், திருச்சி அரசு மருத்துவமனைகளுக்கு",
-       "செங்கிப்பட்டி சிப்காட், பூதலூர், அச்சம்பட்டி"
-      ]
-     },
-     {
-      "title": "பயண நேரம் மிச்சம்",
-      "lines": [
-       "நாகப்பட்டினம், திருவாரூர், தஞ்சை சரக்கு வாகனங்களுக்கு நேரம்",
-       "சுரங்கப்பாதையை விரைவாக திறக்க வாகன ஓட்டிகள் எதிர்பார்ப்பு"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "தஞ்சாவூர் திருச்சி தேசிய நெடுஞ்சாலையில் செங்கிப்பட்டி வாகனச் சுரங்கப்பாதை பணிகள் நிறைவடைந்துள்ளன. பூதலூர் சந்திப்பு அருகே தேசிய நெடுஞ்சாலை ஆணையம் சார்பில் இந்தச் சுரங்கப்பாதை அமைக்கப்பட்டது. சுவரில் மண் சரிவு ஏற்பட்டதால் தாமதமான பணிகள் சீரமைக்கப்பட்டு தற்போது முடிவடைந்துள்ளன. இதனால் தஞ்சாவூர் திருச்சி நெடுஞ்சாலையில் விபத்து அபாயமும் நெரிசலும் பெருமளவு குறையும். செங்கிப்பட்டி சிப்காட், பூதலூர், அச்சம்பட்டி, சாரநூர்பட்டி கிராம மக்களுக்குப் பயண நேரம் மிச்சமாகும். தஞ்சாவூர், திருச்சி அரசு பொது மருத்துவமனைகளுக்கு நோயாளிகள் தாமதமின்றி விரைவாகச் செல்லலாம். நாகப்பட்டினம், திருவாரூர், தஞ்சாவூர் மாவட்ட கனரக சரக்கு வாகனங்களின் பயண நேரமும் குறையும். இந்தச் சுரங்கப்பாதையை விரைவாக திறக்க வாகன ஓட்டிகள் கோரிக்கை விடுத்துள்ளனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🛣️ தஞ்சாவூர் - திருச்சி நெடுஞ்சாலையில் செங்கிப்பட்டி சுரங்கப்பாதை பணிகள் நிறைவு!\n📍 இடம்: செங்கிப்பட்டி, பூதலூர் வட்டம், தஞ்சாவூர் - திருச்சி நெடுஞ்சாலை\n\n📰 முழு விவரம்:\nதஞ்சாவூர் - திருச்சி தேசிய நெடுஞ்சாலையில் (NH-83) பூதலூர் சந்திப்பு அருகே தேசிய நெடுஞ்சாலை ஆணையம் சார்பில் மேற்கொள்ளப்பட்டு வந்த செங்கிப்பட்டி வாகனச் சுரங்கப்பாதை மற்றும் மேம்பாலப் பணிகள் நிறைவடைந்துள்ளன. தஞ்சாவூர் மாவட்டம் பூதலூர் வட்டத்தில் அமைந்துள்ள செங்கிப்பட்டி, தஞ்சாவூரில் இருந்து 23 கி.மீ தொலைவிலும் திருச்சிராப்பள்ளியில் இருந்து 33 கி.மீ தொலைவிலும் மையப் பகுதியாக உள்ளது.\n\nஇப்பகுதியில் கனரக சரக்கு வாகனங்கள், பொதுப் போக்குவரத்து மற்றும் கார்களின் எண்ணிக்கை அதிகரிப்பால் ஏற்பட்ட போக்குவரத்து நெரிசலைக் குறைக்க மக்கள் கோரிக்கை விடுத்தனர். ஆரம்பத்தில் பக்கவாட்டுச் சுவரில் ஏற்பட்ட மண் சரிவு காரணமாக பணிகள் தாமதமான நிலையில், சீரமைப்புப் பணிகள் முடிந்து தற்போது உள்கட்டமைப்பு மேம்படுத்தப்பட்டுள்ளது.\nஇந்தச் சுரங்கப்பாதை திறக்கப்படும்போது, நெடுஞ்சாலையில் வேகமாகச் செல்லும் வாகனங்களுக்கும் பூதலூர் இணைப்புச் சாலை வழியாகச் செல்லும் உள்ளூர் வாகனங்களுக்கும் இடையிலான போக்குவரத்துச் சிக்கல் தீரும். விபத்து அபாயம் குறைவதோடு, செங்கிப்பட்டி சிப்காட், பூதலூர், கல்லணைச் சாலைக் கிராமங்கள், அச்சம்பட்டி, சாரநூர்பட்டி பகுதி மக்களுக்குப் பயண நேரம் மிச்சமாகும்.\nமேலும் தஞ்சாவூர் மற்றும் திருச்சி மாநகரில் உள்ள அரசு பொது மருத்துவமனைகளுக்கு நோயாளிகள் நெரிசலில் சிக்காமல் விரைவாகச் செல்ல முடியும். நாகப்பட்டினம், திருவாரூர், தஞ்சாவூர் ஆகிய டெல்டா மாவட்டங்களில் இருந்து திருச்சி வழியாகச் செல்லும் கனரக வாகனங்களுக்கும் நேர விரயம் தவிர்க்கப்படும். தற்போது இந்தச் சுரங்கப்பாதை எப்போது திறக்கப்படும் என பொதுமக்கள் எதிர்பார்த்துள்ளனர்.\n🛣️ திட்டம்: வாகனச் சுரங்கப்பாதை மற்றும் மேம்பாலம் (NHAI)\nSengipatti underpass flyover work completed on Thanjavur Trichy NH 83 | Trichy news\n📍 செங்கிப்பட்டி, திருச்சி - தஞ்சாவூர் சாலை | 15 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Sengipatti #TrichyNews #திருச்சி",
-   "prompts": "A newly completed concrete vehicle underpass stands ready under the Thanjavur-Trichy highway at Sengipatti. The structure features clean, grey reinforced concrete walls and a freshly paved black asphalt road passing through the tunnel. On the elevated highway above, the tops of a yellow-and-red TNSTC bus and a heavy cargo lorry are visible as they travel toward Trichy. The scene is captured in the bright morning sun with a clear blue sky. The mood is one of modern progress and architectural completion, with high dynamic range bringing out the textures of the concrete and the vibrant green trees in the background. The underpass is large and centered in the frame. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of the Sengipatti junction showing the integration of the new underpass with the local service roads. In the foreground, the smooth asphalt of the Budalur connection road leads toward the mouth of the underpass. A few local residents on two-wheelers are seen from behind, paused near the entrance, looking toward the new structure. The reinforced side walls, which were previously repaired, look sturdy and finished. The lighting is warm golden-hour light, casting long shadows and highlighting the crisp details of the road markings. The composition is simple and clean, focusing on the scale of the infrastructure against the rural landscape. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA high-angle wide shot from the side of the NH-83 highway looking down at the completed Sengipatti underpass project. The main four-lane highway stretches into the distance toward Thanjavur, with the underpass cutting neatly beneath it. Several heavy goods lorries and white cars are seen at a distance on the main road. The surrounding area features the typical dry greenery of the Budalur taluk. The colors are vivid, with the deep black of the new road contrasting against the bright grey concrete and the dusty green of the roadside shrubs. The camera uses a 35mm lens at eye level from the embankment, keeping the entire transport hub in sharp focus under a brilliant midday sun. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://tamil.samayam.com/tamil-nadu/news/sengipatti-underpass-nears-completion-thanjavur-trichy-motorists-await-its-opening/articleshow/136750247.cms",
-   "published": "2026-12-15T13:12:13+05:30",
-   "verification": "DRAFT (gemini/gemini-3.5-flash) - fact-check: no problems found",
-   "note": "free-model draft gemini/gemini-3.5-flash, 2 attempt(s), 0 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797333242/trichy360/eqayrhltm0b9xkwpb3lx.jpg#ai",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797333272/trichy360/sswi51yvqnwn3c30temz.jpg#ai",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797333274/trichy360/zmj0r7b0voeicl4gssfw.jpg#ai"
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797345379/trichy360/wjtznokn93yqtkbqo7ot.jpg#ai",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797345419/trichy360/srtywk30lbr1m75dtt2n.jpg#ai"
    ]
   }
  ]
