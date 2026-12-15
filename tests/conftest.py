@@ -31,6 +31,11 @@ def _media_host_state(monkeypatch, tmp_path):
         monkeypatch.setattr(r2host, "_FULL", {}, raising=False)
     except Exception:
         pass
+    try:
+        import errnote      # 15 Dec: a test's posting error never lands in the real poster/posting_errors.json
+        monkeypatch.setattr(errnote, "FILE", tmp_path / "posting_errors.json", raising=False)
+    except Exception:
+        pass
     mod = sys.modules.get("post")
     if mod is not None:
         monkeypatch.setattr(mod, "ALERT_FILE", tmp_path / ".post_alert", raising=False)
