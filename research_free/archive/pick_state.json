@@ -54,7 +54,8 @@
    "category": "பொது",
    "score": 8.0,
    "power_cut": false,
-   "listed_at": "2026-12-15T16:33:56.506081+05:30"
+   "listed_at": "2026-12-15T16:33:56.506081+05:30",
+   "picked_at": "2026-12-15T16:37:00.241084+05:30"
   },
   "C0e52e7d": {
    "id": "C0e52e7d",
@@ -69,7 +70,8 @@
    "alts": [
     "https://www.dinamani.com/tamilnadu/2026/Dec/15/anticipatory-bail-for-dmk-mla-markandeyan-madras-high-court"
    ],
-   "listed_at": "2026-12-15T16:33:56.506081+05:30"
+   "listed_at": "2026-12-15T16:33:56.506081+05:30",
+   "picked_at": "2026-12-15T16:37:00.241086+05:30"
   }
  },
  "rounds": {
@@ -532,8 +534,18 @@
    ],
    "sent": false,
    "deadline": "2026-12-15T17:33:56.506081+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 3 of 2 by insights",
+    "ids": [
+     "C0b57e36",
+     "C0e52e7d"
+    ],
+    "at": "2026-12-15T16:37:00.241076+05:30"
+   },
+   "written": [
+    "C0b57e36",
+    "C0e52e7d"
+   ]
   }
  },
  "retry": {},
