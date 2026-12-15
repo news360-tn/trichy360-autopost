@@ -81,13 +81,18 @@ def test_forced_split_not_duplicate(monkeypatch):
     assert not collect.is_dup(art14, day14, [_row(f"{d} மாவட்டத்தில் நாளை (டிசம்பர் 14) கூடுதல் 3 பகுதிகளில் மின்தடை")])
 
 
-def test_split_days_detected_by_collect():
+def test_split_days_detected_by_collect(monkeypatch):
     import collect
+
+    class _On13Dec(datetime.datetime):
+        """'now' is the evening of 13 Dec: the test no longer depends on the day it runs (on 15 Dec it found only 1 day)"""
+        @classmethod
+        def now(cls, tz=None):
+            return cls(2026, 12, 13, 20, 0, tzinfo=tz)
+
+    monkeypatch.setattr(collect.datetime, "datetime", _On13Dec)
     art = {"title": "நாளைய மின்தடை (14ம் தேதி)", "text": ART}
-    days = collect._cut_split_days(art)
-    assert len(days) in (0, 2)      # 0 only when 'today' is past 13 Dec (the dates are then in the past)
-    if days:
-        assert days == [D14, D15] or days[0] < days[1]
+    assert collect._cut_split_days(art) == [D14, D15]
 
 
 def test_second_day_headline_kept_as_naalai_marunaal():
