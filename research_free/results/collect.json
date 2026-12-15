@@ -3,131 +3,196 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/elderly-man-gets-20-years-in-pocso-case/4404561",
-  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/religious-propaganda-transcends-boundaries/4404512",
-  "candidate filter: collected=2",
-  "to write: 2 Trichy district candidates (max 2 stories)",
-  "round: top 2 of 2 candidates",
-  "candidates waiting: 2 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/religious-pro",
-  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/elderly-man-g",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})",
+  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/175-kg-ganja-smuggled-in-car-seized/4404747",
+  "manual link added: https://tamil.samayam.com/tamil-nadu/news/guntur-trichy-train-service-via-tiruvannamalai/articleshow/136763648.cms",
+  "manual link added: https://www.dinamalar.com/news/business-general-news/business-drops/4404757",
+  "candidate filter: collected=3",
+  "to write: 3 Trichy district candidates (max 3 stories)",
+  "round: top 3 of 3 candidates",
+  "candidates waiting: 3 Trichy; time left 79 min",
+  "try (N) manual=True: https://www.dinamalar.com/news/business-general-news/busines",
+  "try (N) manual=True: https://tamil.samayam.com/tamil-nadu/news/guntur-trichy-trai",
+  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/175-kg-ganja-",
+  "NOT filed (N) காரில் கடத்திய 175 கிலோ கஞ்சா பறிமுதல்: not Trichy district news (the story's first lines name another place and no Trichy place)",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
   "posting job started at once",
-  "NOT filed (N) ‘போக்சோ’ வழக்கில் முதியவருக்கு ‘20 ஆண்டு’: duplicate after write - its clean text replaces the held RN-491 (one version posts)",
-  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 1}, time left 78 min",
-  "filed: 1 Trichy district stories (target 2), reels only",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
+  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 2}, time left 78 min",
+  "filed: 2 Trichy district stories (target 3), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":2,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":3,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
-  "switching away from gemini/gemini-3.5-flash for 10 min",
-  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing ",
-  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing ",
-  "switching away from gemini/gemini-3-flash-preview for 10 min",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
+  "dead for this round: gemini/gemini-3-flash-preview",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
   "too large for groq/openai/gpt-oss-120b - skipped for 30 min",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~20722 tokens, model takes 4096 - not sent",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3156 tokens, model takes 4096 - not sent",
-  "ok anthropic/claude-haiku-5-5",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
-  "switching away from gemini/gemini-3.6-flash for 10 min",
   "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_",
   "too large for groq/openai/gpt-oss-20b - skipped for 30 min",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~22327 tokens, model takes 4096 - not sent",
   "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' fo",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~4133 tokens, model takes 4096 - not sent",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/allam-2-7b: groq allam-2-7b 429: {\"error\":{\"message\":\"Rate limit reached for model `allam-2-7b` in organization `org_01m7a2whq2ef48n",
-  "fail groq/allam-2-7b: groq allam-2-7b 429: {\"error\":{\"message\":\"Rate limit reached for model `allam-2-7b` in organization `org_01m7a2whq2ef48n",
-  "switching away from groq/allam-2-7b for 10 min",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok anthropic/claude-haiku-5-5"
  ],
  "stories": [
   {
-   "tamil_headline": "ஸ்ரீரங்கம் கோவில் வாசலில் மத பிரசாரம் எல்லை மீறுகிறது: ஹிந்து முன்னணி குற்றச்சாட்டு",
-   "english_headline": "Religious propaganda crossing limits near Srirangam temple entrance, alleges Hindu Munnani state leader",
-   "category": "Civic Issues",
-   "location": "Srirangam, Trichy district",
-   "importance": "Medium",
+   "tamil_headline": "குண்டூர் – திருச்சி புதிய ரயில் டிசம்பர் 16 தொடக்கம்: திருவண்ணாமலை வழியாக இயக்கம்",
+   "english_headline": "New Guntur-Trichy train starts tomorrow via Tiruvannamalai, MP Annadurai says",
+   "category": "Roads & Transport",
+   "location": "Tiruvannamalai, Trichy district",
+   "importance": "High",
    "scope": "",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "மத பிரசாரம்",
-    "loc": "ஸ்ரீரங்கம்",
-    "hl1": "ஸ்ரீரங்கம் கோவில் பிரசாரம் சர்ச்சை",
-    "hl2": "ஹிந்து முன்னணி குற்றச்சாட்டு",
+    "cat": "ரயில் சேவை",
+    "loc": "திருவண்ணாமலை, திருச்சி",
+    "hl1": "திருவண்ணாமலை வழியாக புதிய ரயில்",
+    "hl2": "டிசம்பர் 16 முதல் சேவை",
     "slides": [
      {
-      "title": "என்ன நடந்தது?",
+      "title": "புதிய ரயில் சேவை",
       "lines": [
-       "ஸ்ரீரங்கம் கோவில் நுழைவாயில் அருகில் மத பிரசாரம் நடந்ததாக",
-       "பக்தர்களுக்கு பிரசார துண்டறிக்கைகள் வழங்கப்பட்டன",
-       "ஹிந்து நம்பிக்கைகளை கொச்சைப்படுத்திப் பேசியதாக புகார்"
+       "குண்டூர் – திருச்சி எக்ஸ்பிரஸ் (17261) நீட்டிப்பு",
+       "திருவண்ணாமலை வழியாக திருச்சிக்கு இயக்கம்",
+       "டிசம்பர் 16 முதல் சேவை தொடக்கம் என MP அண்ணாதுரை தகவல்"
       ]
      },
      {
-      "title": "காவல்துறை மீது",
+      "title": "புறப்படும் நேரம்",
       "lines": [
-       "கோவில் வாசல் வரை வந்து பிரசாரம் செய்வதை போலீசார்",
-       "சர்ச் வாசலில் விழாக்களிலும் இதுபோல் பிரசாரம்",
-       "காவல்துறை நடுநிலையாக செயல்பட வேண்டும் என கோரிக்கை"
+       "குண்டூரில் தினமும் மாலை <b>4:30</b> மணிக்கு புறப்பாடு",
+       "திருப்பதி காலை <b>4:00</b> மணிக்கு வந்து 4:05க்கு புறப்படும்",
+       "திருச்சி மதியம் <b>2:15</b> மணிக்கு சென்றடையும்"
       ]
      },
      {
-      "title": "அரசு மீது",
+      "title": "திருச்சியில்",
       "lines": [
-       "புதிய அரசு வந்த பின் மத பிரசாரம் எல்லை மீறுவதாக",
-       "முறையான அனுமதி இன்றி கிறிஸ்துமஸ் ஊர்வலம் நடப்பதாகப் புகார்",
-       "இது சட்டம்-ஒழுங்கை பாதிக்கும் என ஹிந்து முன்னணி எச்சரிக்கை"
+       "திருச்சியில் மாலை <b>4:00</b> மணிக்கு புறப்படும்",
+       "மறுநாள் காலை <b>11:20</b> மணிக்கு குண்டூர் சென்றடையும்",
+       "விருத்தாசலத்தில் இருந்து திருப்பதிக்கு நேரடி சேவை"
+      ]
+     },
+     {
+      "title": "நிற்கும்",
+      "lines": [
+       "அரியலூர், விருத்தாசலம், விழுப்புரம், திருவண்ணாமலை",
+       "போளூர், ஆரணி ரோடு, வேலூர் கோட்டை, காட்பாடி",
+       "சித்தூர், பகாலா ரயில் நிலையங்களிலும் நிற்கும்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "ஸ்ரீரங்கம் கோவில் வாசலில் மத பிரசாரம் நடந்ததாக ஹிந்து முன்னணி குற்றம் சாட்டுகிறது. கோவில் நுழைவாயில் அருகில் பக்தர்களுக்கு பிரசார துண்டறிக்கைகள் வழங்கப்பட்டதாகக் கூறப்படுகிறது. ஹிந்து நம்பிக்கைகளை கொச்சைப்படுத்தும் வகையில் பேசியதாகவும் புகார் உள்ளது. கோவில் வாசல் வரை வந்து பிரசாரம் செய்வதை போலீசார் தடுக்கவில்லை என்று ஹிந்து முன்னணி மாநிலத் தலைவர் காடேஸ்வரா சுப்ரமணியன் குற்றம் சாட்டினார். புதிய அரசு வந்த பின் மத பிரசாரம் எல்லை மீறுவதாகவும் அவர் கூறினார். முறையான அனுமதி பெறாமல் கிறிஸ்துமஸ் ஊர்வலம் நடப்பதாகவும் புகார் தெரிவித்துள்ளார். காவல்துறை நடுநிலையாகச் செயல்பட வேண்டும் என அவர் வலியுறுத்தினார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🙏 ஸ்ரீரங்கம் கோவில் வாசலில் மத பிரசாரம் சர்ச்சை\n📍 இடம்: ஸ்ரீரங்கம் கோவில் நுழைவாயில் அருகில், திருச்சி மாவட்டம்\n🗓️ நாள்: டிசம்பர் 15, 2026\n\n📰 முழு விவரம்:\nஸ்ரீரங்கம் கோவில் நுழைவாயில் அருகில் மதப் பிரசாரம் செய்யப்பட்டு, பக்தர்களுக்கு பிரசார துண்டறிக்கைகள் வழங்கப்பட்டதாக குற்றச்சாட்டு எழுந்துள்ளது. ஹிந்து நம்பிக்கைகளை கொச்சைப்படுத்தும் வகையில் பேசியதாகவும் புகார் உள்ளது.\nகோவில் வாசல் வரை வந்து பிரசாரம் செய்வதை போலீசார் தடுக்கவில்லை என ஹிந்து முன்னணி மாநிலத் தலைவர் காடேஸ்வரா சுப்ரமணியன் குற்றம் சாட்டியுள்ளார். புதிய அரசு வந்த பின் மத பிரசாரம் எல்லை மீறுவதாகவும், முறையான அனுமதி இன்றி கிறிஸ்துமஸ் ஊர்வலங்கள் நடப்பதாகவும் அவர் கூறியுள்ளார். காவல்துறை நடுநிலையாகச் செயல்பட வேண்டும் என அவர் வலியுறுத்தியுள்ளார்.\n\nSrirangam temple entrance religious propaganda row | Trichy news\n📍 ஸ்ரீரங்கம், திருச்சி மாவட்டம் | 15 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Srirangam #TrichyNews #திருச்சி",
-   "prompts": "A row of devotees in silk sarees and dhotis walks past the large stone gopuram of the Srirangam Ranganathaswamy temple, seen from behind on a busy temple street at the main entrance. The tall pyramidal gateway, carved and painted in ochre, red and white, fills the centre of the frame. In the foreground a few devotees are seen from behind, one holding a folded paper pamphlet, the crowd kept far and soft. Bright morning sun with warm golden light falls on the gopuram's sculpted figures, sharp shadows on the stone steps. Clear deep-blue sky with a few clouds. Vivid, natural colours: saffron and red sarees, green temple trees, cream and yellow painted walls. Calm, respectful mood, shot on a professional DSLR, 35 mm, eye level, the gopuram large and centred with a clean foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up of a small stack of printed religious pamphlets held in an open hand of a devotee seen from behind, placed on a stone bench at the temple entrance of Srirangam. The paper pages are slightly curled, the bright colours of the printed sheets visible but without any readable text. Warm morning sunlight casts soft shadows across the pamphlets and the grey granite of the bench, with a blurred stone pillar and temple wall behind. Rich, natural colours with strong light and shadow, crisp detail on the paper texture, calm and neutral mood. Professional DSLR, 35 mm, slightly high angle, the pamphlets large and centred against a clean background. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nWide shot of the street outside the Srirangam Ranganathaswamy temple entrance on a bright morning, with the tall gopuram rising at the far end of the road. A few Tamil Nadu police constables in khaki uniform stand at a distance near the barricades, seen from behind, alongside a line of parked two-wheelers and an autorickshaw. Devotees walk in small groups along the pavement, some in white dhotis and colourful sarees. Clear blue sky, warm golden sunlight, vivid greens of the roadside trees and painted shopfronts in red and yellow. Natural, colourful, sharp detail, calm and orderly mood. Professional DSLR, 35 mm, eye level, the gopuram large and centred in the frame with a clean foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamalar.com/news/tamil-nadu-news/religious-propaganda-transcends-boundaries/4404512",
-   "published": "2026-12-15T20:00:12+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 0 validator problem(s)",
+   "reel_script": "திருவண்ணாமலை வழியாக குண்டூர் – திருச்சி புதிய ரயில் டிசம்பர் 16ஆம் தேதி முதல் இயக்கப்படுகிறது. குண்டூர் – திருச்சி எக்ஸ்பிரஸ் ரயில் 17261 எண்ணுடன் நீட்டிக்கப்பட்டுள்ளது. குண்டூரில் தினமும் மாலை 4:30 மணிக்குப் புறப்படும் இந்த ரயில், மறுநாள் அதிகாலை 4:00 மணிக்கு திருப்பதி சென்றடையும். மதியம் 2:15 மணிக்குத் திருச்சியைச் சென்றடையும். திருச்சியில் இருந்து மாலை 4:00 மணிக்குப் புறப்பட்டு, மறுநாள் காலை 11:20 மணிக்குக் குண்டூர் செல்லும். அரியலூர், விருத்தாசலம், விழுப்புரம், திருவண்ணாமலை, போளூர், வேலூர் கோட்டை, காட்பாடி உள்ளிட்ட நிலையங்களில் நின்று செல்லும். திருவண்ணாமலைக்கு வரும் பக்தர்களுக்கும் பயணிகளுக்கும் கூடுதல் போக்குவரத்து வசதி கிடைக்கும். இதைத் தெரிவித்த நாடாளுமன்ற உறுப்பினர் அண்ணாதுரை, புதிய ரயில் சேவை டிசம்பர் 16ஆம் தேதி முதல் தொடங்கப்படுவதாகக் கூறினார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚆 திருவண்ணாமலை வழியாக குண்டூர் – திருச்சி புதிய ரயில் டிசம்பர் 16 முதல்\n🕘 குண்டூர்: தினமும் மாலை 4:30 மணிக்குப் புறப்பாடு; மறுநாள் அதிகாலை 4:00 மணிக்குத் திருப்பதி\n🕘 திருச்சி: மாலை 4:00 மணிக்குப் புறப்பாடு; மறுநாள் காலை 11:20 மணிக்குக் குண்டூர்\n\n📰 முழு விவரம்:\nகுண்டூரில் இருந்து திருவண்ணாமலை வழியாகத் திருச்சிக்கு புதிய ரயில் சேவை டிசம்பர் 16 முதல் தொடங்குகிறது. குண்டூர் – திருச்சி எக்ஸ்பிரஸ் (17261) ரயில் நீட்டிக்கப்பட்டுள்ளதாக ரயில்வே அமைச்சகம் உத்தரவிட்டுள்ளது. மறுமுனையில் திருச்சி – குண்டூர் எக்ஸ்பிரஸ் (17262) ஆக இயங்கும். இதன்மூலம் விருத்தாசலத்தில் இருந்து திருப்பதிக்கு நேரடி ரயில் சேவை கிடைக்கிறது.\n\n🚉 நிற்கும் நிலையங்கள்: அரியலூர், விருத்தாசலம், விழுப்புரம், திருக்கோவிலூர், திருவண்ணாமலை, போளூர், ஆரணி ரோடு, வேலூர் கோட்டை, காட்பாடி, சித்தூர், பகாலா\n🔋 திருவண்ணாமலை ரயில் இணைப்பு மேலும் வலுப்பெறும் என எதிர்பார்க்கப்படுகிறது.\nNew Guntur-Trichy train via Tiruvannamalai from tomorrow | Trichy news\n📍 திருச்சி மாவட்டம் | 16 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Tiruvannamalai #ரயில் #TrichyNews",
+   "prompts": "A long Indian passenger express train with a silver and blue body pulls into a bright, busy platform at Tiruvannamalai railway station, its doors open as pilgrims and passengers with bags step aboard under a clear deep-blue morning sky. The station is a typical South Indian railway station with a tall concrete canopy, a red-and-yellow painted pillar and green trees beyond the tracks, and a few clouds drifting overhead. In the foreground, several passengers in colourful sarees and shirts, including a family with a child, are seen from behind, carrying bags toward the coaches. A railway staff member in a uniform stands near the carriage door, waving a green flag. Warm golden morning sunlight falls across the platform, creating strong light and shadow, with vivid colours in the clothing and crisp detail on the steel rails. The mood is joyful and hopeful. Shot with a professional DSLR, 35 mm lens, at eye level, the train large and in the centre of the frame with a clean simple foreground of platform tiles. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close detail of the railway track and steel rails running into the bright morning distance at Tiruvannamalai station, with a wooden sleeper and a waiting passenger's cloth bag and a small brass water pot resting on the platform edge in the foreground. The rails shine in warm golden sunlight, with a green signal post and a painted railway station sign area left blank and unreadable in the background. Beyond, a few passengers in colourful sarees stand far away, slightly blurred. A clear deep-blue sky with a few soft clouds sits above, and the light creates rich shadows and vivid colours on the tracks and bags. The mood is calm and anticipatory. Shot with a professional DSLR, 35 mm lens, slightly high angle, the rails leading the eye into the centre of the frame with a clean foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://tamil.samayam.com/tamil-nadu/news/guntur-trichy-train-service-via-tiruvannamalai/articleshow/136763648.cms",
+   "published": "2026-12-15T21:38:06+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences; caption misses facts of the article (put every one in 📰 முழு விவரம்): 05 ('இதன் மூலம் விருத்தாசலம் ரயில் நிலையத்தில் இருந்து திருப்பதிக'); 7 ('அங்கிருந்து காட்பாடிக்கு காலை 7:10 மணிக்கு வந்து, 7:15 மணிக்'); 10 ('அங்கிருந்து காட்பாடிக்கு காலை 7:10 மணிக்கு வந்து, 7:15 மணிக்'); 15 ('அங்கிருந்து காட்பாடிக்கு காலை 7:10 மணிக்கு வந்து, 7:15 மணிக்'); 2 ('அங்கிருந்து காட்பாடிக்கு காலை 7:10 மணிக்கு வந்து, 7:15 மணிக்'); 9 ('அங்கிருந்து காட்பாடிக்கு காலை 7:10 மணிக்கு வந்து, 7:15 மணிக்')",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 2 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797347622/trichy360/h7c7hqtnlzchiajqzhbd.jpg#ai",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797347634/trichy360/uft6j6rhkpjexd1u0jhp.jpg#ai",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797347637/trichy360/raxhdvxlbmpezwp8mtag.jpg#ai"
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797361687/trichy360/qvzkwrsq9dmx7ofre4ye.jpg#ai",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797361690/trichy360/j1vuoscxrr6iirbkcyau.jpg#ai"
+   ]
+  },
+  {
+   "tamil_headline": "திருச்சி மணப்பாறையில் தினமும் 50 லட்சம் லிட்டர் கழிவு நீர் சுத்திகரிப்பு ஆலை",
+   "english_headline": "Manapparai, Trichy district to get a 50 lakh litre-a-day wastewater treatment plant under a Rs 265 crore project",
+   "category": "Business & Prices",
+   "location": "Manapparai, Trichy district",
+   "importance": "Medium",
+   "scope": "district",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "தொழில் செய்திகள்",
+    "loc": "மணப்பாறை, திருச்சி மாவட்டம்",
+    "hl1": "மணப்பாறையில் கழிவு சுத்திகரிப்பு ஆலை",
+    "hl2": "தினமும் 50 லட்சம் லிட்டர்",
+    "slides": [
+     {
+      "title": "புதிய ஆலை",
+      "lines": [
+       "மணப்பாறையில் தினமும் <b>50 லட்சம் லிட்டர்</b> திறன் கொண்ட",
+       "கழிவு நீரை நவீன முறையில் சுத்திகரித்து தொழிற்சாலைகளுக்கு",
+       "திருநெல்வேலி, கடலூர் ஆகிய மாவட்டங்களிலும் இதேபோல் ஆலைகள்"
+      ]
+     },
+     {
+      "title": "செலவு",
+      "lines": [
+       "மூன்று ஆலைகளுக்கும் மொத்த செலவு <b>265 கோடி ரூபாய்</b>",
+       "பொது – தனியார் கூட்டு முயற்சியில் அமைக்கப்படும்",
+       "25 சதவீத மானியம் கேட்டு மத்திய அரசுக்கு வலியுறுத்தல்"
+      ]
+     },
+     {
+      "title": "மற்ற ஆலைகள்",
+      "lines": [
+       "திருநெல்வேலி கங்கைகொண்டானில் தினமும் <b>1 கோடி லிட்டர்</b>",
+       "கடலூரில் தினமும் <b>80 லட்சம் லிட்டர்</b> திறன் ஆலை",
+       "மூன்று ஆலைகளும் தொழிற்சாலைகளுக்குத் தண்ணீர் வழங்கும்"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "மணப்பாறையில் தினமும் 50 லட்சம் லிட்டர் கழிவு நீர் சுத்திகரிப்பு ஆலை அமையவுள்ளது. திருச்சி மாவட்டம் மணப்பாறையில் இந்த ஆலை அமைக்கப்பட உள்ளது. கழிவு நீரை டி.டி.ஆர்.ஓ. எனப்படும் நவீன முறையில் சுத்திகரித்து, தொழிற்சாலைகளுக்குத் தண்ணீராக வழங்க அரசு திட்டமிட்டுள்ளது. இதற்காக மொத்தம் 265 கோடி ரூபாய் செலவில் மூன்று ஆலைகள் அமைக்கப்பட உள்ளன. திருநெல்வேலி கங்கைகொண்டானில் தினமும் 1 கோடி லிட்டரும், கடலூரில் தினமும் 80 லட்சம் லிட்டரும் திறன் கொண்ட ஆலைகள் அமையவுள்ளன. மூன்று ஆலைகளும் பொது – தனியார் கூட்டு முயற்சியில் அமைக்கப்படும். இந்தப் பணிகளுக்கு மொத்த திட்டச் செலவில் 25 சதவீத மானியம் வழங்குமாறு மத்திய அரசைத் தமிழக தொழில் துறை அதிகாரிகள் வலியுறுத்தியுள்ளனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🏭 மணப்பாறையில் தினமும் 50 லட்சம் லிட்டர் கழிவு நீர் சுத்திகரிப்பு ஆலை\n📍 இடம்: மணப்பாறை, திருச்சி மாவட்டம்\n\n📰 முழு விவரம்:\nகழிவு நீரை நவீன முறையில் சுத்திகரித்து தொழிற்சாலைகளுக்குத் தண்ணீராக வழங்க அரசு திட்டமிட்டுள்ளது.\nமணப்பாறையில் தினமும் 50 லட்சம் லிட்டர் திறன் கொண்ட ஆலை அமைக்கப்பட உள்ளது.\nஇதற்கான மொத்த திட்டச் செலவு 265 கோடி ரூபாய்.\nமூன்று ஆலைகளும் பொது – தனியார் கூட்டு முயற்சியில் அமைக்கப்படும்.\nஇப்பணிகளுக்கு மொத்த திட்டச் செலவில் 25 சதவீத மானியம் வழங்குமாறு மத்திய அரசைத் தமிழக தொழில் துறை அதிகாரிகள் வலியுறுத்தியுள்ளனர்.\n🏭 ஆலைகள்: திருநெல்வேலி கங்கைகொண்டானில் தினமும் 1 கோடி லிட்டர், கடலூரில் தினமும் 80 லட்சம் லிட்டர், மணப்பாறையில் தினமும் 50 லட்சம் லிட்டர் திறன்.\n\nManapparai wastewater treatment plant 50 lakh litres a day | Trichy news\n📍 மணப்பாறை, திருச்சி மாவட்டம் | டிசம்பர் 15 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Manapparai #TrichyNews #திருச்சி",
+   "prompts": "A row of large white and grey water treatment tanks with a steel pipeline and pumps at an open construction site in Manapparai, Trichy district, Tamil Nadu. Two engineers in a cream shirt and a blue-checked shirt, seen from behind, stand on a concrete platform inspecting the new circular clarifier tank and the stacked piping. The site is a flat open plot with red soil, a few green neem and palm trees at the edge, and a low compound wall. The reclaimed-water pipes are yellow and black, with a tall pump house in the background. Bright morning sun, clear deep-blue sky with a few white clouds, strong light and shadow, vivid but natural colours, the blue shirt and yellow pipes standing out. Shot as a professional DSLR photograph, 35 mm, eye level, the tanks large and centred, a clean foreground of gravel. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail of the treatment unit's stainless steel pipes, valves and a control panel with a pressure gauge, mounted on a concrete base at the Manapparai treatment plant site in Trichy. Clear water flows through a transparent pipe into a holding tank, with light reflecting off the metal. Behind it, a worker in a faded green shirt is blurred and seen from behind, with a green tree and bright blue sky beyond. Golden-hour warm light, rich natural colours, sharp detail on the metal and water. Professional DSLR photograph, 35 mm, slightly high angle, the valves and pipes large and centred. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamalar.com/news/business-general-news/business-drops/4404757",
+   "published": "2026-12-15T23:16:23+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): 81 ('வாங்குகிறது ‘இக்சிகோ: பயண சேவை தொழில்நுட்ப நிறுவனமான இக்சிகோ'); 59 ('வாங்குகிறது ‘இக்சிகோ: பயண சேவை தொழில்நுட்ப நிறுவனமான இக்சிகோ'); 1,408 ('வாங்குகிறது ‘இக்சிகோ: பயண சேவை தொழில்நுட்ப நிறுவனமான இக்சிகோ'); 33 ('வாங்குகிறது ‘இக்சிகோ: பயண சேவை தொழில்நுட்ப நிறுவனமான இக்சிகோ'); 500 ('வி.எஸ்., மோட்டார் நிறுவனம், டைம்ஸ் கிரிக்கெட் எல்.எல்.பி., ந'); 44 ('வி.எஸ்., மோட்டார் நிறுவனம், டைம்ஸ் கிரிக்கெட் எல்.எல்.பி., ந')",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 1 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797361698/trichy360/kpamaudr68i3xkns0l60.jpg#ai",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797361700/trichy360/vvedknymnascpwiv8tk1.jpg#ai"
    ]
   }
  ]
