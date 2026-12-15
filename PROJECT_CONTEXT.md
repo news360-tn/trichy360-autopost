@@ -87,6 +87,8 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-15 | `c8e58b4` | tests: posting errors from tests go to a temp file, not the real poster/posting_errors.json |
+| 2026-12-15 | `ae6c2e4` | stories shared / Instagram pause |
 | 2026-12-15 | `bbac3cf` | tests: power-cut split test no longer depends on today's date; CI installs pyyaml (both tests failed every run since 14 Dec) |
 | 2026-12-15 | `f9688e6` | stories shared / Instagram pause |
 | 2026-12-15 | `d9a4965` | stories shared / Instagram pause |
@@ -115,6 +117,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-15 | `4dc8dd0` | stories shared / Instagram pause |
 | 2026-12-15 | `be7022a` | autofix: corrected held news |
 | 2026-12-15 | `a4984e0` | stories shared / Instagram pause |
-| 2026-12-15 | `5673e7f` | stories shared / Instagram pause |
-| 2026-12-15 | `f59983d` | powercut: notices written |
 <!-- recent-changes:end -->
