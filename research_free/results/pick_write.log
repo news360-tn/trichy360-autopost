@@ -1,83 +1,134 @@
-writing [N]: மொழியுணர்வு, விடுதலை உணர்வு, தேசப்பற்றை கற்றுக்கொள்ள இளைஞர்க
+writing [N]: ‘போக்சோ’ வழக்கில் முதியவருக்கு ‘20 ஆண்டு’
+writing [N]: ‘மத பிரசாரம் எல்லை மீறுகிறது’
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-poor answer - skipped for 30 min: gemini/gemini-3.6-flash
-fail gemini/gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-poor answer - skipped for 30 min: gemini/gemini-3.5-flash
-ok gemini/gemini-3-flash-preview (10s)
-attempt 1 gemini/gemini-3-flash-preview: 1 problems
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 9 ('மேலும், 9 மொழிகளில் தேர்ச்சிப் பெற்ற பாரதி உபநிடதங்களில் உள்')
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok gemini/gemini-3-flash-preview (13s)
-attempt 2 gemini/gemini-3-flash-preview: 2 problems
-  hl1 is 42 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 24 ('இந்த குழு உலகம் முழுவதும் 24 மணி நேரமும் நடக்கும் செய்திகள் ')
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok gemini/gemini-3-flash-preview (19s)
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok gemini/gemini-3-flash-preview (31s)
-factcheck by gemini/gemini-3-flash-preview: 2 problems
-  The caption includes a sentence about the news team's global coverage ('இந்தக் குழுவினர் உலகம் முழுவதும்...'), which is meta-information from the article's footer and not part of the news event.
-  The date 'டிசம்பர் 15, 2026' in the caption is not mentioned in the article and is an invented detail.
-attempt 3 gemini/gemini-3-flash-preview: 2 problems
-  fact-check: The caption includes a sentence about the news team's global coverage ('இந்தக் குழுவினர் உலகம் முழுவதும்...'), which is meta-information from the article's footer and not part of the news event.
-  fact-check: The date 'டிசம்பர் 15, 2026' in the caption is not mentioned in the article and is an invented detail.
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-poor answer - skipped for 30 min: gemini/gemini-3-flash-preview
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+switching away from gemini/gemini-3.5-flash for 10 min
+fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing 
+fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing 
+switching away from gemini/gemini-3-flash-preview for 10 min
 fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
 too large for groq/openai/gpt-oss-120b - skipped for 30 min
 fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
 too large for groq/qwen/qwen3.8-27b - skipped for 30 min
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~24973 tokens, model takes 4096 - not sent
-free models unavailable: no free model answered: groq allam-2-7b: prompt ~24973 tokens, model takes 4096 - not sent
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~20722 tokens, model takes 4096 - not sent
+free models unavailable: no free model answered: groq allam-2-7b: prompt ~20722 tokens, model takes 4096 - not sent
 ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
-  caption talks about the article instead of the news (கட்டுரை) - if the article has no real news, return an empty reel_script
-  known issue meta_article: caption talks about the article instead of the news ('கட்டுரை') - rewrite so it does not happen again
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~3156 tokens, model takes 4096 - not sent
+free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~3156 tokens, model takes 4096 - not sent
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 3 problems
+  The draft says the police 'did not stop' the propaganda near the temple gate, but the article only says police did not stop it from reaching the temple entrance area; this is consistent, however the reel_script states that Christians 'made the allegation' as fact while the article presents it as the writer's opinion/allegation - the reel_script and slides attribute opinions to the Hindu Munnani leader without clearly marking them as his claims
+  The slide and caption sentence 'the new government came, propaganda crosses limits' is presented as a fact of the article, but it is the leader's opinion; the caption states 'கருத்து தெரிவிக்கப்பட்டுள்ளது' which is acceptable, but the reel_script mixes the leader's opinion with reported events in the same sentence
+  The article's point that Christians hold Christmas processions in all streets without any proper permission from police is presented as a claim of fact in the reel_script ('முறையான அனுமதியின்றி கிறிஸ்துமஸ் ஊர்வலங்கள் நடப்பதாகவும்') - this is reported, but the slide lines 'முறையான அனுமதியின்றி கிறிஸ்துமஸ் ஊர்வலங்கள்' is an incomplete, ungrammatical fragment with no clear meaning
+claude rewrite 1 anthropic/claude-haiku-5-5: 3 problems
+  fact-check: The draft says the police 'did not stop' the propaganda near the temple gate, but the article only says police did not stop it from reaching the temple entrance area; this is consistent, however the reel_script states that Christians 'made the allegation' as fact while the article presents it as the writer's opinion/allegation - the reel_script and slides attribute opinions to the Hindu Munnani leader without clearly marking them as his claims
+  fact-check: The slide and caption sentence 'the new government came, propaganda crosses limits' is presented as a fact of the article, but it is the leader's opinion; the caption states 'கருத்து தெரிவிக்கப்பட்டுள்ளது' which is acceptable, but the reel_script mixes the leader's opinion with reported events in the same sentence
+  fact-check: The article's point that Christians hold Christmas processions in all streets without any proper permission from police is presented as a claim of fact in the reel_script ('முறையான அனுமதியின்றி கிறிஸ்துமஸ் ஊர்வலங்கள் நடப்பதாகவும்') - this is reported, but the slide lines 'முறையான அனுமதியின்றி கிறிஸ்துமஸ் ஊர்வலங்கள்' is an incomplete, ungrammatical fragment with no clear meaning
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+switching away from gemini/gemini-3.6-flash for 10 min
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
+too large for groq/openai/gpt-oss-20b - skipped for 30 min
+free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
 ok anthropic/claude-haiku-5-5
 claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 9 ('மேலும், 9 மொழிகளில் தேர்ச்சிப் பெற்ற பாரதி உபநிடதங்களில் உள்')
+  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
 ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 3 problems
-  caption talks about the article instead of the news (கட்டுரை) - if the article has no real news, return an empty reel_script
-  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  known issue meta_article: caption talks about the article instead of the news ('கட்டுரை') - rewrite so it does not happen again
+claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
+  POCSO news: a person is named (ஷாஜகான்) - name NOBODY (not the child, the family, the accused or a witness); say only the role: சிறுமி, மாணவி, உறவினர், இளைஞர், ஆசிரியர்
+  hl1 (the first headline on screen) must name the place 'கே.கே.நகர்', e.g. 'கே.கே.நகர்: ...' or 'கே.கே.நகர்-இல் ...' - viewers share news of their own area
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
+  hl1 is 45 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+hl1 shortened at a natural break: 'ஸ்ரீரங்கம் கோவில் வாசலில் மத பிரசாரம் சர்ச்சை' -> 'ஸ்ரீரங்கம் கோவில் பிரசாரம் சர்ச்சை'
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
-proofread skipped: no free model answered: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.","type":"invalid_request_error","code":"json_validate_failed","failed_generation":""}}
-
-viral: caption - திருச்சியில் பாரதி பிறந்தநாள் விழா: இளைஞர்கள் பாரதியை வாசிக்க வேண்டும் என எழுத்த
+proofread skipped: no free model answered: None
+viral: caption - ஸ்ரீரங்கம் கோவில் வாசலில் மத பிரசாரம் எல்லை மீறுகிறது: ஹிந்து முன்னணி குற்றச்சாட
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail groq/allam-2-7b: groq allam-2-7b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' fo
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 5 problems
+  POCSO news: a person is named or given with an age in brackets - name NOBODY; say only the role (சிறுமி, மாணவி, உறவினர், இளைஞர்)
+  POCSO news: the place is told in detail (village / street / colony / school / hostel) - tell ONLY the town or city (or the police station's town), also in "location"
+  hl1 is 52 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  hl2 longer than 28 characters
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 16 ('திருச்சி மாவட்ட மகிளா நீதிமன்ற நீதிபதி சண்முகப்பிரியா, ஷாஜகா')
 ok anthropic/claude-haiku-5-5
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
 Cloudflare R2 refused (R2 daily safety limit reached for trichy360 (299 MB, 32 files today) - R2 is skipped until tomorrow (free tier protected)) - trying Cloudinary
-image match check unavailable: gemini-3.5-flash: 503 Server Error: Service Unavailable for url: https://generativelanguage.googleapis.com/v1beta/models
-images made: 2 for 'Trichy celebrates Bharathi's 144th birth'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261215-2007","first":"RN-500"}
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 4 problems
+  POCSO news: a person is named (ஷாஜகான்) - name NOBODY (not the child, the family, the accused or a witness); say only the role: சிறுமி, மாணவி, உறவினர், இளைஞர், ஆசிரியர்
+  reel_script writes ages as newspaper shorthand (தண்டனையும், 16,); say it as a news reader: '12 வயது மகன் ராஜா', 'கவுசிக் (14 வயது)' -> '14 வயதான கவுசிக்'
+  hl1 (the first headline on screen) must name the place 'திருச்சி', e.g. 'திருச்சி: ...' or 'திருச்சி-இல் ...' - viewers share news of their own area
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 16 ('திருச்சி மாவட்ட மகிளா நீதிமன்ற நீதிபதி சண்முகப்பிரியா, ஷாஜகா')
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+proofread skipped: no free model answered: None
+viral: caption - கே.கே.நகரில் சிறுமிக்கு பாலியல் தொல்லை: முதியவருக்கு 20 ஆண்டு சிறை
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail groq/allam-2-7b: groq allam-2-7b 429: {"error":{"message":"Rate limit reached for model `allam-2-7b` in organization `org_01m7a2whq2ef48n
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+images made: 3 for 'Religious propaganda crossing limits nea'
+fail groq/allam-2-7b: groq allam-2-7b 429: {"error":{"message":"Rate limit reached for model `allam-2-7b` in organization `org_01m7a2whq2ef48n
+switching away from groq/allam-2-7b for 10 min
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261215-2044","first":"RN-501"}
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 posting job started at once
+ok anthropic/claude-haiku-5-5
+duplicate of HELD RN-491: the new clean draft replaces its text - RN-491 posts once
 earlier stories still waiting for images: []
 instagram check: 50 recent posts read from the page
 pick round: only the picked links are written (research_free/pick.py)
-manual link added: https://tamil.indianexpress.com/literature/bharathi-144th-birthday-celebration-trichy-writer-andanur-sura-speech-12912316
-candidate filter: collected=1
-to write: 1 Trichy district candidates (max 1 stories)
-round: top 1 of 1 candidates
-candidates waiting: 1 Trichy; time left 79 min
-try (N) manual=True: https://tamil.indianexpress.com/literature/bharathi-144th-bi
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})
+manual link added: https://www.dinamalar.com/news/tamil-nadu-news/elderly-man-gets-20-years-in-pocso-case/4404561
+manual link added: https://www.dinamalar.com/news/tamil-nadu-news/religious-propaganda-transcends-boundaries/4404512
+candidate filter: collected=2
+to write: 2 Trichy district candidates (max 2 stories)
+round: top 2 of 2 candidates
+candidates waiting: 2 Trichy; time left 79 min
+try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/religious-pro
+try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/elderly-man-g
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})
 posting job started at once
-candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 73 min
-filed: 1 Trichy district stories (target 1), reels only
+NOT filed (N) ‘போக்சோ’ வழக்கில் முதியவருக்கு ‘20 ஆண்டு’: duplicate after write - its clean text replaces the held RN-491 (one version posts)
+candidate loop ended: left 0, tried={'N': 2}, done={'N': 1}, time left 78 min
+filed: 1 Trichy district stories (target 2), reels only
 queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":1,"updated":0} 
+All News sheet: {"ok":true,"added":2,"updated":0} 
 stories: 1
