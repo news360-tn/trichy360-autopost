@@ -87,34 +87,34 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-15 | `c8e58b4` | tests: posting errors from tests go to a temp file, not the real poster/posting_errors.json |
-| 2026-12-15 | `ae6c2e4` | stories shared / Instagram pause |
-| 2026-12-15 | `bbac3cf` | tests: power-cut split test no longer depends on today's date; CI installs pyyaml (both tests failed every run since 14 Dec) |
-| 2026-12-15 | `f9688e6` | stories shared / Instagram pause |
-| 2026-12-15 | `d9a4965` | stories shared / Instagram pause |
-| 2026-12-15 | `80dbff2` | stories shared / Instagram pause |
-| 2026-12-15 | `c8f84ec` | autofix: corrected held news |
-| 2026-12-15 | `cb60a17` | stories shared / Instagram pause |
-| 2026-12-15 | `93d07fe` | powercut: notices written |
-| 2026-12-15 | `a3cb05d` | stories shared / Instagram pause |
-| 2026-12-15 | `fc528b9` | stories shared / Instagram pause |
-| 2026-12-15 | `3e2edb5` | stories shared / Instagram pause |
-| 2026-12-15 | `aacacec` | stories shared / Instagram pause |
-| 2026-12-15 | `a93672e` | stories shared / Instagram pause |
-| 2026-12-15 | `a73f14f` | stories shared / Instagram pause |
-| 2026-12-15 | `dcf7398` | powercut: notices written |
-| 2026-12-15 | `ca003ae` | stories shared / Instagram pause |
-| 2026-12-15 | `1ea51d6` | stories shared / Instagram pause |
-| 2026-12-15 | `8dd4976` | autofix: corrected held news |
-| 2026-12-15 | `d46a776` | stories shared / Instagram pause |
-| 2026-12-15 | `77d9f9d` | stories shared / Instagram pause |
-| 2026-12-15 | `2d8868d` | stories shared / Instagram pause |
-| 2026-12-15 | `1eb902a` | stories shared / Instagram pause |
-| 2026-12-15 | `5e84958` | powercut: notices written |
-| 2026-12-15 | `9fdb54b` | stories shared / Instagram pause |
-| 2026-12-15 | `d795f07` | stories shared / Instagram pause |
-| 2026-12-15 | `458dc0d` | stories shared / Instagram pause |
-| 2026-12-15 | `4dc8dd0` | stories shared / Instagram pause |
-| 2026-12-15 | `be7022a` | autofix: corrected held news |
-| 2026-12-15 | `a4984e0` | stories shared / Instagram pause |
+| 2026-12-15 | `e4451df` | power-cut: headline names the main area (<district> <area> பகுதியில் <date> மின்தடை); all areas stay in the reel and caption |
+| 2026-12-15 | `422add8` | stories shared / Instagram pause |
+| 2026-12-15 | `ee7476b` | stories shared / Instagram pause |
+| 2026-12-15 | `01e7e1f` | stories shared / Instagram pause |
+| 2026-12-15 | `ec65d66` | power-cut: trichy district area candidates (data only) |
+| 2026-12-15 | `62f0430` | powercut: notices written |
+| 2026-12-15 | `4de8980` | stories shared / Instagram pause |
+| 2026-12-15 | `f1a4b94` | stories shared / Instagram pause |
+| 2026-12-15 | `6ddb824` | stories shared / Instagram pause |
+| 2026-12-15 | `8183225` | autofix: corrected held news |
+| 2026-12-15 | `9369a99` | autofix: corrected held news |
+| 2026-12-15 | `71355da` | stories shared / Instagram pause |
+| 2026-12-15 | `1925563` | stories shared / Instagram pause |
+| 2026-12-15 | `19d6860` | stories shared / Instagram pause |
+| 2026-12-15 | `3a0cfc9` | stories shared / Instagram pause |
+| 2026-12-15 | `51f6c47` | stories shared / Instagram pause |
+| 2026-12-15 | `82f1965` | stories shared / Instagram pause |
+| 2026-12-15 | `7ac65ee` | stories shared / Instagram pause |
+| 2026-12-15 | `82ee308` | powercut: notices written |
+| 2026-12-15 | `ca1e054` | stories shared / Instagram pause |
+| 2026-12-15 | `d4b6ab4` | stories shared / Instagram pause |
+| 2026-12-15 | `4e43321` | autofix: corrected held news |
+| 2026-12-15 | `83668db` | stories shared / Instagram pause |
+| 2026-12-15 | `4d27231` | stories shared / Instagram pause |
+| 2026-12-15 | `7891ca5` | stories shared / Instagram pause |
+| 2026-12-15 | `cae1c3f` | stories shared / Instagram pause |
+| 2026-12-15 | `fe81a20` | powercut: notices written |
+| 2026-12-15 | `1bfd666` | stories shared / Instagram pause |
+| 2026-12-15 | `604f717` | stories shared / Instagram pause |
+| 2026-12-15 | `fdf965f` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
