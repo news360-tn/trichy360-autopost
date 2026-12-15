@@ -3,32 +3,30 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://tamil.abplive.com/news/trichy/trichy-foot-overbridges-feasibility-study-begins-at-two-locations-tnn-281904",
-  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/14/சபரிமலை-அன்னதானத்துக்குதிருச்சியிலிருந்து-10-டன்-மளிகை",
-  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/14/software-failure-one-flight-cancelled-in-trichy-4-flights-delayed",
+  "manual link added: https://tamil.abplive.com/news/trichy/trichy-power-cut-16-12-2026-know-timings-areas-affected-by-power-shutdown-281912",
+  "manual link added: https://tamil.indianexpress.com/lifestyle/geminids-meteor-shower-trichy-college-students-happy-to-see-update-in-tamil-12910202",
+  "manual link added: https://www.hindutamil.in/news/tamilnadu/what-is-tvks-stand-on-delimitation-thirumavalavan-asks-reporters-to-find-out",
   "candidate filter: collected=3",
   "to write: 3 Trichy district candidates (max 3 stories)",
   "round: top 3 of 3 candidates",
   "candidates waiting: 3 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
-  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
-  "try (N) manual=True: https://tamil.abplive.com/news/trichy/trichy-foot-overbridge",
+  "try (N) manual=True: https://www.hindutamil.in/news/tamilnadu/what-is-tvks-stand-",
+  "try (N) manual=True: https://tamil.indianexpress.com/lifestyle/geminids-meteor-sh",
+  "try (N) manual=True: https://tamil.abplive.com/news/trichy/trichy-power-cut-16-12",
+  "skip (N) already filed: Trichy Power Cut: திருச்சியில் நாளை (16-12-2026) எ",
   "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
   "posting job started at once",
   "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 6})",
-  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 3}, time left 78 min",
-  "filed: 3 Trichy district stories (target 3), reels only",
+  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 2}, time left 78 min",
+  "filed: 2 Trichy district stories (target 3), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":3,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":2,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
@@ -37,246 +35,168 @@
   "dead for this round: gemini/gemini-3.5-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
-  "ok gemini/gemini-3-flash-preview (10s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3-flash-preview (10s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
+  "dead for this round: gemini/gemini-3-flash-preview",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
   "too large for groq/openai/gpt-oss-120b - skipped for 30 min",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
+  "too large for groq/openai/gpt-oss-120b - skipped for 30 min",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~23776 tokens, model takes 4096 - not sent",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
   "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_",
   "too large for groq/openai/gpt-oss-20b - skipped for 30 min",
-  "ok gemini/gemini-3.6-flash (14s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3223 tokens, model takes 4096 - not sent",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~6085 tokens, model takes 4096 - not sent",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~6656 tokens, model takes 4096 - not sent",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~4464 tokens, model takes 4096 - not sent",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~4487 tokens, model takes 4096 - not sent",
   "ok anthropic/claude-haiku-5-5",
-  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~6055 tokens, model takes 4096 - not sent",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3956 tokens, model takes 4096 - not sent",
-  "ok anthropic/claude-haiku-5-5",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3612 tokens, model takes 4096 - not sent",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3349 tokens, model takes 4096 - not sent",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~2967 tokens, model takes 4096 - not sent",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3020 tokens, model takes 4096 - not sent",
   "ok anthropic/claude-haiku-5-5"
  ],
  "stories": [
   {
-   "tamil_headline": "திருச்சியில் ஒரு இண்டிகோ விமானம் ரத்து; 4 விமானங்கள் தாமதம்",
-   "english_headline": "One IndiGo flight cancelled and 4 delayed at Trichy airport after a Microsoft software outage",
-   "category": "Roads & Transport",
-   "location": "Trichy airport, Trichy district",
-   "importance": "High",
-   "scope": "district",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "விமான சேவை",
-    "loc": "திருச்சி விமான நிலையம்",
-    "hl1": "திருச்சியில் ஒரு விமானம் ரத்து",
-    "hl2": "4 விமானங்கள் தாமதம்",
-    "slides": [
-     {
-      "title": "என்ன நடந்தது?",
-      "lines": [
-       "மைக்ரோசாஃப்ட் மென்பொருள் செயலிழப்பால் இண்டிகோ விமானம் ரத்து",
-       "சென்னையில் இருந்து திருச்சிக்கு வர வேண்டிய விமானம் ரத்து",
-       "காலை <b>9.05 மணி</b> விமானம் ரத்து செய்யப்பட்டது"
-      ]
-     },
-     {
-      "title": "தாமதமான விமானங்கள்",
-      "lines": [
-       "சிங்கப்பூர் விமானம் <b>5 மணி நேரம்</b> தாமதம்",
-       "நண்பகல் <b>12.40 மணிக்கு</b> திருச்சி வந்தது",
-       "திருச்சி - சென்னை, தில்லி, ஹைதராபாத் விமானங்கள் 1–2 மணி"
-      ]
-     },
-     {
-      "title": "நாடு முழுவதும்",
-      "lines": [
-       "நாடு முழுவதும் <b>300-க்கும் மேற்பட்ட</b> விமானங்கள் ரத்து",
-       "திங்கள்கிழமை ரத்து செய்யப்பட்டன",
-       "பயணிகள் பெரும் அவதிக்குள்ளானார்கள்"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "திருச்சியில் ஒரு இண்டிகோ விமானம் ரத்து செய்யப்பட்டது; 4 விமானங்கள் தாமதமாக இயக்கப்பட்டன. மைக்ரோசாஃப்ட் மென்பொருள் செயலிழப்பால் இந்தப் பாதிப்பு ஏற்பட்டது. சென்னையில் இருந்து திருச்சிக்கு திங்கள்கிழமை காலை 9.05 மணிக்கு வர வேண்டிய விமானம் ரத்து செய்யப்பட்டது. சிங்கப்பூரில் இருந்து திருச்சிக்கு காலை 7.50 மணிக்கு வர வேண்டிய விமானம் 5 மணி நேரம் தாமதமாக நண்பகல் 12.40 மணிக்கு வந்தது. திருச்சி - சென்னை, திருச்சி - தில்லி, திருச்சி - ஹைதராபாத் விமானங்கள் ஒன்று முதல் இரண்டு மணி நேரம் வரை தாமதமாக இயக்கப்பட்டதாக விமான நிறுவனம் தெரிவித்தது. நாடு முழுவதும் 300-க்கும் மேற்பட்ட இண்டிகோ விமானங்கள் திங்கள்கிழமை ரத்து செய்யப்பட்டன. விமானம் ரத்து மற்றும் தாமதத்தால் பயணிகள் பெரும் அவதிக்குள்ளானார்கள். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "✈️ திருச்சியில் ஒரு இண்டிகோ விமானம் ரத்து; 4 விமானங்கள் தாமதம்\n\n📰 முழு விவரம்:\nமைக்ரோசாஃப்ட் மென்பொருள் செயலிழப்பு காரணமாக திருச்சியில் இண்டிகோ விமான நிறுவனத்தின் ஒரு விமானம் ரத்து செய்யப்பட்டது. 4 விமானங்கள் தாமதமாக இயக்கப்பட்டன.\nசென்னையில் இருந்து திருச்சிக்கு திங்கள்கிழமை காலை 9.05 மணிக்கு வர வேண்டிய விமானம் ரத்து செய்யப்பட்டது.\nசிங்கப்பூரில் இருந்து திருச்சிக்கு காலை 7.50 மணிக்கு வர வேண்டிய விமானம் 5 மணி நேரம் தாமதமாக நண்பகல் 12.40 மணிக்கு வந்தது.\nதிருச்சி - சென்னை, திருச்சி - தில்லி, திருச்சி - ஹைதராபாத் விமானங்கள் ஒன்று முதல் இரண்டு மணி நேரம் தாமதமாக இயக்கப்பட்டன.\nநாடு முழுவதும் 300-க்கும் மேற்பட்ட இண்டிகோ விமானங்கள் திங்கள்கிழமை ரத்து செய்யப்பட்டன.\nவிமானம் ரத்து மற்றும் தாமதத்தால் பயணிகள் பெரும் அவதிக்குள்ளானார்கள்.\n\nTrichy airport IndiGo flight cancelled, 4 delayed | Trichy news\n📍 திருச்சி விமான நிலையம், திருச்சி மாவட்டம்\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyAirport #TrichyNews #திருச்சி",
-   "prompts": "A row of passengers with rolling suitcases stands in a bright Trichy airport terminal hall, looking up at a large flight information display board that shows several delayed flights. The terminal is clean and modern, with tall glass windows letting in strong morning sunlight that casts long shadows across the polished floor. Travellers in Tamil Nadu casual wear, a woman in a rich magenta saree and a man in a bright blue shirt, are seen from behind, slightly far away, with a few cloth bags and backpacks around them. Luggage trolleys are parked near a check-in counter, and the outdoor view through the glass shows a clear deep-blue sky with a few clouds and an IndiGo aircraft with its blue-and-white livery on the apron. Colours are vivid and natural, with warm light, crisp detail and a slightly tense but calm mood. Shot on a professional DSLR, 35 mm, eye level, the main subject large and in the centre with a clean simple foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of the Trichy airport apron at golden hour, with an IndiGo aircraft in blue-and-white livery parked on the tarmac, its stairs lowered and a few ground staff in uniform walking nearby at a distance. Behind it, the terminal building with glass facade and green trees reflects warm light, and a clear sky with a few clouds stretches overhead. Small groups of passengers stand far away near the terminal entrance, seen from behind. Vivid colours, strong light and shadow, crisp detail. Shot on a professional DSLR, 35 mm, eye level, the aircraft large and in the centre with a clean foreground of tarmac. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/14/software-failure-one-flight-cancelled-in-trichy-4-flights-delayed",
-   "published": "2026-12-15T03:26:08+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 11 attempt(s), 0 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261215/34d95c499604b453.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261215/230752368f9002ad.jpg#ai"
-   ]
-  },
-  {
-   "tamil_headline": "திருச்சியில் 2 புதிய நடைமேம்பாலங்கள்: மாநகராட்சி ரூ.5 லட்சம் நிதி ஒதுக்கீடு!",
-   "english_headline": "Trichy City Corporation allocates ₹5 lakh for feasibility study of two new foot overbridges to improve pedestrian safety.",
-   "category": "Civic Issues",
-   "location": "Trichy city, Trichy district",
-   "importance": "Medium",
+   "tamil_headline": "திருச்சி நேரு கல்லூரியில் ஜெமினிட்ஸ் விண்கல் மழையை மாணவர்கள் கண்டு ரசித்தனர்",
+   "english_headline": "Trichy Nehru college students watched the Geminids meteor shower with professors at Puthanampatti",
+   "category": "Education",
+   "location": "Puthanampatti, Trichy district",
+   "importance": "Low",
    "scope": "local",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "நடைமேம்பாலம்",
-    "loc": "திருச்சி மாநகரம்",
-    "hl1": "திருச்சியில் 2 புதிய நடைமேம்பாலங்கள்",
-    "hl2": "மாநகராட்சி ரூ.5 லட்சம்",
+    "cat": "கல்வி",
+    "loc": "புத்தனாம்பட்டி",
+    "hl1": "புத்தனாம்பட்டியில் விண்கல் மழை பார்வை",
+    "hl2": "நேரு நினைவுக் கல்லூரி",
     "slides": [
      {
-      "title": "புதிய திட்டம்",
+      "title": "என்ன நிகழ்வு?",
       "lines": [
-       "திருச்சி மாநகரில் <b>2 இடங்களில்</b> நடைமேம்பாலங்கள்",
-       "சாத்தியக்கூறு ஆய்வுப் பணிகள் தற்போது தொடக்கம்",
-       "பாதசாரிகள் பாதுகாப்பாகச் சாலையைக் கடக்கத் திட்டம்"
+       "நேரு நினைவுக் கல்லூரி மேட்டுநில விடுதி வளாகத்தில் நடைபெற்றது",
+       "மாணவர்கள், விடுதிக் காப்பாளர்கள், பேராசிரியர்கள் இணைந்து",
+       "ஜெமினிட்ஸ் விண்கல் மழையை இரவு வானில் கண்டு ரசித்தனர்"
       ]
      },
      {
-      "title": "ஆய்வுப் பணி",
+      "title": "என்ன கற்றனர்?",
       "lines": [
-       "ஆய்வுப் பணிக்காக <b>ரூ.5 லட்சம்</b> நிதி ஒதுக்கீடு",
-       "திருச்சியைச் சேர்ந்த தனியார் நிறுவனம் ஆய்வு செய்யும்",
-       "போக்குவரத்து, மக்கள் பயன்பாடு குறித்து அறிக்கை"
+       "ஜெமினிட்ஸ் விண்கல் மழை உருவாகும் விதம் விளக்கப்பட்டது",
+       "இது சிறுகோள் <b>3200 பைதான்</b> உடன் தொடர்புடையது",
+       "வானிலை, ஒளி மாசு குறித்தும் விளக்கப்பட்டது"
       ]
      },
      {
-      "title": "ஏன் தேவை?",
+      "title": "மாணவர்களுக்கு",
       "lines": [
-       "முக்கியச் சாலைகளில் நடைபாதை வசதி குறைவு",
-       "விபத்துகளைத் தடுக்க மாநகராட்சி நடவடிக்கை",
-       "PPP முறையில் மேம்பாலங்கள் அமைக்கத் திட்டம்"
+       "பாடப் புத்தக அறிவியலை நேரில் புரிந்துகொண்டனர்",
+       "கேள்வி கேட்கும் திறனும் அறிவியல் ஆர்வமும் வளரும்",
+       "தொலைநோக்கி இல்லாமல் வெறும் கண்ணாலேயே பார்க்கலாம்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சி மாநகரில் பாதசாரிகளின் பாதுகாப்பிற்காக இரண்டு இடங்களில் புதிய நடைமேம்பாலங்கள் அமைக்கப்பட உள்ளன. இதற்கான சாத்தியக்கூறு ஆய்வுப் பணிகளைத் தொடங்க திருச்சி மாநகராட்சி 5 லட்சம் ரூபாய் நிதி ஒதுக்கியுள்ளது. திருச்சியைச் சேர்ந்த தனியார் நிறுவனம் ஒன்று இந்த ஆய்வுப் பணியை மேற்கொள்ளத் தேர்வு செய்யப்பட்டுள்ளது. மாநகரின் எந்தப் பகுதிகளில் நடைமேம்பாலங்கள் அமைப்பது அவசியம் என்பது குறித்து இந்த நிறுவனம் ஆய்வு செய்து அறிக்கை அளிக்கும். போக்குவரத்து நெரிசல் மற்றும் பாதசாரிகளின் பயன்பாடு ஆகியவற்றின் அடிப்படையில் இடங்கள் இறுதி செய்யப்படும். 2015ஆம் ஆண்டு மேலப்புதூர் பகுதியில் நடைமேம்பாலம் அமைக்கத் திட்டமிடப்பட்டு பின்னர் கைவிடப்பட்டது. தற்போது மீண்டும் இந்தப் பணிகள் தொடங்கப்பட்டுள்ளது மக்களிடையே எதிர்பார்ப்பை ஏற்படுத்தியுள்ளது. இந்தத் திட்டத்தைப் பொது மற்றும் தனியார் பங்களிப்புடன் செயல்படுத்த மாநகராட்சி திட்டமிட்டுள்ளது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚶 திருச்சியில் 2 புதிய நடைமேம்பாலங்கள்: மாநகராட்சி ரூ.5 லட்சம் நிதி ஒதுக்கீடு!\n📍 இடம்: திருச்சி மாநகரம்\n💰 நிதி: ரூ.5 லட்சம் (ஆய்வுப் பணிக்காக)\nℹ️ மக்கள் கவனத்திற்கு: இந்தத் திட்டத்தைப் பொது மற்றும் தனியார் பங்களிப்புடன் (PPP) செயல்படுத்த மாநகராட்சி திட்டமிட்டுள்ளது.\n\n📰 முழு விவரம்:\nதிருச்சி மாநகரில் பாதசாரிகள் பாதுகாப்பாகச் சாலையைக் கடக்க ஏதுவாக இரண்டு இடங்களில் நடைமேம்பாலங்கள் அமைக்கப்பட உள்ளன. இதற்கான விரிவான சாத்தியக்கூறு அறிக்கை தயாரிக்க மாநகராட்சி 5 லட்சம் ரூபாய் நிதி ஒதுக்கியுள்ளது. திருச்சியைச் சேர்ந்த தனியார் நிறுவனம் ஆய்வு செய்து, நடைமேம்பாலம் அமைக்க ஏற்ற இடங்களைப் பரிந்துரைக்கும். போக்குவரத்து நெரிசல் மற்றும் பாதசாரிகளின் பயன்பாடு ஆகியவற்றின் அடிப்படையில் இடங்கள் இறுதி செய்யப்படும். 2015ஆம் ஆண்டு மேலப்புதூர் பகுதியில் நடைமேம்பாலம் அமைக்கத் திட்டமிடப்பட்டு பின்னர் கைவிடப்பட்டது குறிப்பிடத்தக்கது.\n\n🏗️ திட்டம்: 2 புதிய நடைமேம்பாலங்கள்\nTrichy new foot overbridges feasibility study | Trichy news\n📍 Trichy city, Trichy | 15 December 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyCity #CivicIssues #திருச்சி",
-   "prompts": "A row of pedestrians, office-goers and schoolchildren in Tamil Nadu school uniform walk along the edge of a busy main road in Trichy city, seen from behind and slightly distant. Vehicles - buses, autorickshaws and two-wheelers - stream past on the tarred carriageway while the people are forced to walk right beside them because the footpath is missing. Near the kerb a few two-wheelers are parked and a roadside vendor's cart narrows the walkway. Bright morning sun casts crisp shadows, a clear deep-blue sky with a few clouds above. Colours are vivid and natural: the red-and-yellow TNSTC bus, a green roadside tree, the bright saree of a woman, a blue school shirt. Taken with a professional DSLR, 35 mm lens at eye level, the group large and in the centre, a clean simple foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of a broken, uneven footpath edge on a Trichy main road, with a cracked kerb and a two-wheeler parked partly on the narrow strip of pavement, leaving no room for people to walk. The road surface and a stray pair of sandals on the edge of the tarmac show how pedestrians are pushed into the traffic lane. Warm golden-hour light falls across the kerb, giving strong light and shadow and rich detail. Vivid but natural colours: grey concrete, a bright green plant growing by the drain, a red-and-white painted pole. Professional DSLR, 35 mm lens, slightly high angle, the subject large and in the centre, clean foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://tamil.abplive.com/news/trichy/trichy-foot-overbridges-feasibility-study-begins-at-two-locations-tnn-281904",
-   "published": "2026-12-15T07:10:28+05:30",
-   "verification": "DRAFT (gemini/gemini-3-flash-preview) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): 27 ('ஆய்வுக்காக ரூ.5 லட்சம் நிதி ஒதுக்கீடு இந்த ஆய்வுப் பணிக்காக '); 99 ('அப்போது இதற்கான திட்ட மதிப்பு சுமார் ரூ.99.50 லட்சமாகக் கணக்'); 50 ('அப்போது இதற்கான திட்ட மதிப்பு சுமார் ரூ.99.50 லட்சமாகக் கணக்'); 23 ('தொடர்ந்து 2022–23 நிதியாண்டு மாநகராட்சி பட்ஜெட்டில் மீண்டும்')",
-   "note": "free-model draft gemini/gemini-3-flash-preview, 1 attempt(s), 1 validator problem(s)",
+   "reel_script": "புத்தனாம்பட்டி நேரு நினைவுக் கல்லூரி மாணவர்கள் ஜெமினிட்ஸ் விண்கல் மழையை இரவு வானில் நேரில் கண்டு ரசித்தனர். மேட்டுநில விடுதி வளாகத்தில் நடந்த இந்த நிகழ்வில் மாணவர்கள், விடுதிக் காப்பாளர்கள், பேராசிரியர்கள் ஒன்றுகூடினர். ஜெமினிட்ஸ் விண்கல் மழை என்றால் என்ன, அது எவ்வாறு உருவாகிறது என்பது விளக்கப்பட்டது. இந்த விண்கல் மழை 3200 பைதான் என்ற சிறுகோளுடன் தொடர்புடையது. மிதுனம் விண்மீன் கூட்டத்திலிருந்து விண்கற்கள் தோன்றுவது போல் தெரிவதால் இப்பெயர் வந்ததும் எடுத்துரைக்கப்பட்டது. ஒளி மாசு குறைந்த இருண்ட இடத்தைத் தேர்ந்தெடுத்து, கண்கள் இருளுக்குப் பழகும் வரை காத்திருக்க வேண்டும் என்றும் வழிகாட்டப்பட்டது. தொலைநோக்கி தேவையில்லை, வெறும் கண்ணாலேயே பார்க்கலாம். மாணவர்கள் சந்தேகங்களைக் கேட்டு அறிவியல் கலந்துரையாடலில் ஈடுபட்டனர். விவசாயிகள், வெளியூர் பயணிகளுக்கு இந்த தகவலை அனுப்புங்கள். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🌠 புத்தனாம்பட்டி நேரு நினைவுக் கல்லூரியில் விண்கல் மழை பார்வையிடல்\n📍 இடம்: நேரு நினைவுக் கல்லூரி மேட்டுநில விடுதி வளாகம், புத்தனாம்பட்டி\n💡 நகர்ப்புற ஒளி மாசு, தெருவிளக்குகள் விண்கற்களைப் பார்ப்பதற்குத் தடையாக இருக்கும்.\n📢 விவசாயிகள், வெளியூர் பயணிகளுக்கு இந்த தகவலை அனுப்புங்கள்.\n\n📰 முழு விவரம்:\nதிருச்சி மாவட்டம் புத்தனாம்பட்டி நேரு நினைவுக் கல்லூரியின் மேட்டுநில விடுதி மாணவர்கள், விடுதிக் காப்பாளர்கள் மற்றும் பேராசிரியர்கள் இணைந்து ஜெமினிட்ஸ் விண்கல் மழையை இரவு வானில் பார்வையிட்டனர்.\nஜெமினிட்ஸ் விண்கல் மழை உருவாகும் விதம், விண்கற்களுக்கும் சிறுகோள்களுக்கும் உள்ள தொடர்பு, வளிமண்டலத்தில் விண்வெளித் துகள்கள் நுழையும்போது நிகழ்வது குறித்து விளக்கப்பட்டது.\nஇந்த விண்கல் மழை 3200 பைதான் (3200 Phaethon) சிறுகோளுடன் தொடர்புடையது. மிதுனம் (Gemini) விண்மீன் கூட்டத்தின் திசையிலிருந்து விண்கற்கள் தோன்றுவது போல் தெரிவதால் இப்பெயர் வந்தது.\nஒளி மாசு குறைந்த இருண்ட வானம், கண்கள் இருளுக்குப் பழகுதல், வானிலை நிலவரம் ஆகியவற்றைக் கவனிக்க வேண்டும் என வழிமுறைகளும் கூறப்பட்டன. தொலைநோக்கி அல்லது பைனாகுலர் தேவையில்லை.\n\nGeminids meteor shower viewing at Nehru college, Puthanampatti | Trichy news\n📍 புத்தனாம்பட்டி, திருச்சி மாவட்டம் | 15 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Puthanampatti #TrichyNews #திருச்சி",
+   "prompts": "A group of Nehru Memorial College students, along with a few professors and hostel wardens, stands together on an open campus lawn at night, faces tilted up to watch the Geminids meteor shower with their naked eyes. The setting is the hostel campus of Nehru Memorial College at Puthanampatti near Trichy, with low hostel buildings and a few tall trees silhouetted against the edge of the frame. There are about twenty students in casual sweaters and shirts in warm colours, seen from behind and slightly from the side, with a professor in a light shirt standing among them. A few folding chairs and mats sit on the grass, and no telescopes are needed. The sky is a deep navy blue, clear and dark with bright stars and one or two faint meteor streaks, lit only by soft warm light spilling from the hostel windows. The mood is joyful, curious and calm, rendered in rich natural colours with crisp detail and high dynamic range. Shot on a professional DSLR with a 35 mm lens at eye level, the main group large and centred with a clean grassy foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close view of the open campus ground at night where students sit on a mat and look up at the sky, with a professor's hand gesturing towards the stars as he explains the meteor shower. The foreground shows a simple cloth mat and a few notebooks on the grass, lit softly by warm light from a nearby hostel window. Students in colourful casual clothes are seen from behind, heads tilted back toward a dark, clear sky filled with stars and a faint meteor streak. The Puthanampatti hostel campus is suggested by low brick walls and a single lamp post in the background, with no visible text. The light is a mix of soft lamp glow and the cool blue of the night, producing vivid yet natural colour, deep shadows and crisp detail. Calm, engaged and warm in mood. Taken with a professional DSLR, 35 mm lens, slightly high eye level, the main group large and central in the frame. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://tamil.indianexpress.com/lifestyle/geminids-meteor-shower-trichy-college-students-happy-to-see-update-in-tamil-12910202",
+   "published": "2026-12-15T11:02:32+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261215/fc14a45790d1cc30.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261215/656d8be28a480917.jpg#ai"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261215/f7ecc5207814a2d2.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261215/1f438016c4a9d891.jpg#ai"
    ]
   },
   {
-   "tamil_headline": "சபரிமலை அன்னதானத்துக்கு திருச்சியிலிருந்து 10 டன் மளிகை அனுப்பி வைப்பு",
-   "english_headline": "10 tonnes of groceries sent from Trichy for Sabarimala annadhanam",
-   "category": "Temples & Events",
-   "location": "Trichy district (Sabarimala camps)",
+   "tamil_headline": "திருச்சியில் தொல்.திருமாவளவன்: தொகுதி மறுவரையறையில் தவெக நிலைப்பாட்டை செய்தியாளர்களே கேட்டுச் சொல்லுங்கள்",
+   "english_headline": "Thirumavalavan at Trichy airport asks reporters to find out TVK's stand on delimitation",
+   "category": "Government & Services",
+   "location": "Trichy airport, Trichy district",
    "importance": "Medium",
    "scope": "district",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "கோயில் நிகழ்வு",
-    "loc": "திருச்சி",
-    "hl1": "சபரிமலை அன்னதானத்துக்கு 10 டன் மளிகை",
-    "hl2": "திருச்சியிலிருந்து",
+    "cat": "அரசியல் செய்தி",
+    "loc": "திருச்சி விமான நிலையம்",
+    "hl1": "தொகுதி மறுவரையறையில் தவெக நிலைப்பாடு?",
+    "hl2": "திருமாவளவன் கருத்து",
     "slides": [
      {
-      "title": "என்ன அனுப்பினர்?",
+      "title": "என்ன சொன்னார்?",
       "lines": [
-       "அன்னதானத்துக்காக <b>10 டன்</b> மளிகை பொருள்கள்",
-       "அரிசி, பருப்பு, காய்கறிகள் சேகரிக்கப்பட்டன",
-       "திங்கள்கிழமை திருச்சியிலிருந்து அனுப்பப்பட்டன"
+       "தவெகவின் நிலைப்பாட்டை செய்தியாளர்களே கேட்டுச் சொல்லுங்கள்",
+       "திருச்சி விமான நிலையத்தில் செய்தியாளர்களிடம் பேசினார்",
+       "அரசமைப்பு சட்டத் திருத்த மசோதா, தொகுதி மறுவரையறை மசோதா"
       ]
      },
      {
-      "title": "எங்கே செல்கிறது?",
+      "title": "போராட்டம்",
       "lines": [
-       "சபரிமலை வழி, சுற்றியுள்ள 3 அன்னதான முகாம்களுக்கு",
-       "வீரபாண்டி, குழிமா அரியக்குடி, நாராயணத்தோடு முகாம்கள்",
-       "அகில பாரத ஐயப்ப சேவா சங்கம் ஏற்பாடு"
+       "இந்த சட்டங்களை எதிர்த்து சென்னையில் விசிக ஆர்ப்பாட்டம்",
+       "அதைத் தொடர்ந்து மண்டல அளவில் ஆர்ப்பாட்டங்கள் நடைபெறும்",
+       "பாஜக அரசு ஆர்எஸ்எஸ் செயல் திட்டங்களை நிறைவேற்றுகிறது என"
       ]
      },
      {
-      "title": "எப்போது",
+      "title": "மக்கள் கவனத்திற்கு",
       "lines": [
-       "மண்டல பூஜை, மகர விழா காலத்தில் 64 நாள்கள் அன்னதானம்",
-       "திருச்சி கிளை சார்பில் <b>டிசம்பர் 15</b> முதல் <b>டிசம்பர் 20</b> வரை",
-       "மேலும் <b>டிசம்பர் 31</b> அன்றும் வழங்கப்படும்"
+       "மூன்றில் இரண்டு பங்கு பெரும்பான்மை",
+       "இது குறித்து மக்களிடம் விழிப்புணர்வு ஏற்படுத்த வேண்டும்",
+       "மதவாத சக்திகளை அனுமதிக்கக் கூடாது என மக்களுக்கு எச்சரிக்கை"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "சபரிமலை அன்னதானத்துக்காக திருச்சியிலிருந்து 10 டன் மளிகை பொருள்கள் அனுப்பி வைக்கப்பட்டன. திங்கள்கிழமை நடந்த வழியனுப்பும் நிகழ்வில் இந்தப் பொருள்கள் லாரியில் ஏற்றி அனுப்பப்பட்டன. அகில பாரத ஐயப்ப சேவா சங்கம் சார்பில் சபரிமலையில் மண்டல பூஜை, மகர விழா காலத்தில் 64 நாள்களுக்கு அன்னதானம் நடைபெற்று வருகிறது. சங்கத்தின் திருச்சி மாவட்டக் கிளை சார்பில் ஆண்டுதோறும் டிசம்பர் 15ஆம் தேதி முதல் 20ஆம் தேதி வரையும், டிசம்பர் 31ஆம் தேதியும் அன்னதானம் வழங்கப்படுகிறது. இந்த ஆண்டுக்காக அரிசி, பருப்பு, காய்கறிகள், மளிகை பொருள்கள் நன்கொடையாளர்களிடமிருந்து சேகரிக்கப்பட்டன. வீரபாண்டி, குழிமா அரியக்குடி, நாராயணத்தோடு ஆகிய 3 அன்னதான முகாம்களுக்கு இவை அனுப்பப்பட்டன. சேவா சங்கப் புரவலர் என்.வி. முரளி கொடியசைத்து லாரியை வழியனுப்பி வைத்தார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🙏 சபரிமலை அன்னதானத்துக்கு திருச்சியிலிருந்து 10 டன் மளிகை அனுப்பி வைப்பு\n\n📰 முழு விவரம்:\nசபரிமலையில் நடைபெறும் அன்னதானத்துக்காக திருச்சியிலிருந்து திங்கள்கிழமை 10 டன் மளிகை பொருள்கள் அனுப்பி வைக்கப்பட்டன. அகில பாரத ஐயப்ப சேவா சங்கம் சார்பில் மண்டல பூஜை, மகர விழா காலத்தில் கார்த்திகை 1ஆம் தேதி முதல் 64 நாள்களுக்கு அன்னதானம் நடைபெற்று வருகிறது. சங்கத்தின் திருச்சி மாவட்டக் கிளை சார்பில் ஆண்டுதோறும் டிசம்பர் 15 முதல் 20 வரையும், டிசம்பர் 31ஆம் தேதியும் என மொத்தம் 7 நாள்களுக்கு அன்னதானம் வழங்கப்படுகிறது.\n🍚 அரிசி, பருப்பு, காய்கறிகள், மளிகை பொருள்கள் நன்கொடையாளர்கள், சங்கக் கிளைகளிடமிருந்து சேகரிக்கப்பட்டன.\n🚚 வீரபாண்டி அன்னதான முகாம், சபரிமலை பெரிய பாதையில் உள்ள குழிமா அரியக்குடி அன்னதான முகாம், நிலக்கல் அருகே நாராயணத்தோடு அன்னதான முகாம் ஆகிய 3 முகாம்களுக்கு சுமார் 10 டன் பொருள்கள் அனுப்பப்பட்டன.\n🙌 சேவா சங்கப் புரவலர் என்.வி. முரளி கொடியசைத்து லாரியை வழியனுப்பி வைத்தார். கௌரவத் தலைவர் சபரிநாதன், மாவட்டச் செயலர் ஸ்ரீதர் உள்ளிட்டோர் கலந்துகொண்டனர்.\n\nSabarimala annadhanam 10 tonnes groceries from Trichy | Trichy news\n📍 திருச்சி மாவட்டம் | 15 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Sabarimala",
-   "prompts": "A loaded lorry with sacks of rice, dal and crates of vegetables stands in a Trichy yard as a group of Ayyappa devotees in black and blue dhotis and shirts, seen from behind, wave off the vehicle in a flag-off ceremony. The setting is a wide open ground outside a community hall in Trichy city, with a few tall trees, a painted compound wall and a clear blue sky. Morning sunlight warms the scene, and the sacks, green vegetables and brightly coloured clothes stand out vividly against the dark-blue lorry body. A devotee in the centre raises a green flag as the lorry starts moving toward the camp route. The composition is shot at eye level with a 35 mm lens, the lorry large and central, with a clean foreground of swept ground and calm, respectful, joyful mood. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail of rows of gunny sacks of rice and dal stacked neatly in the back of a lorry, with crates of fresh green vegetables, bananas and coconuts piled on top, showing the scale of the 10-tonne donation. Behind the load, a few devotees in black Ayyappa dhotis are visible out of focus, their backs turned. The light is warm golden-hour sun from the side, creating strong highlights on the sacks and rich shadows, with vivid greens, yellows and deep reds of the produce. The foreground is a clean wooden plank edge of the loaded truck bed, and the composition is shot with a 35 mm lens from eye level, the sacks filling the centre frame. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/14/சபரிமலை-அன்னதானத்துக்குதிருச்சியிலிருந்து-10-டன்-மளிகை",
-   "published": "2026-12-15T03:26:28+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 0 validator problem(s)",
+   "reel_script": "திருச்சி விமான நிலையத்தில் தொல்.திருமாவளவன், தொகுதி மறுவரையறையில் தவெகவின் நிலைப்பாட்டை செய்தியாளர்களே கேட்டுச் சொல்லுங்கள் என்றார். அரசமைப்பு சட்டத் திருத்த மசோதா, தொகுதி மறுவரையறை மசோதா ஆகியவை தற்போது சட்டங்களாகியுள்ளன. இவற்றை எதிர்த்து சென்னையில் விசிக ஆர்ப்பாட்டம் நடத்தியது. அதைத் தொடர்ந்து மண்டல அளவில் ஆர்ப்பாட்டங்கள் நடைபெறும் என்று அவர் அறிவித்தார். பாஜக அரசு ஆர்எஸ்எஸ் செயல் திட்டங்களை நிறைவேற்றுவதாக அவர் குற்றம்சாட்டினார். மூன்றில் இரண்டு பங்கு பெரும்பான்மையை ஜனநாயகத்திற்குப் புறம்பான வழியில் பெற்றதாக அவர் குறிப்பிட்டார். இது குறித்து மக்களிடம் விழிப்புணர்வு ஏற்படுத்த வேண்டும் என்று அவர் வலியுறுத்தினார். மதவாத சக்திகளை அனுமதிக்கக் கூடாது என்றும் அவர் எச்சரித்தார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🗳️ தொகுதி மறுவரையறையில் தவெக நிலைப்பாடு என்ன? திருமாவளவன் கேள்வி\n\n📰 முழு விவரம்:\nதிருச்சி விமான நிலையத்தில் விசிக தலைவர் தொல்.திருமாவளவன் செய்தியாளர்களிடம் பேசினார். தொகுதி மறுவரையறை விவகாரத்தில் தவெகவின் நிலைப்பாடு என்னவென்பதை செய்தியாளர்களே கேட்டுச் சொல்ல வேண்டும் என்று அவர் கூறினார்.\nஅரசமைப்பு சட்டத் திருத்த மசோதா, தொகுதி மறுவரையறை மசோதா ஆகியவை தற்போது சட்டங்களாகியுள்ளன. இவற்றை எதிர்த்து சென்னையில் விசிக ஆர்ப்பாட்டம் நடத்தியது. மண்டல அளவிலும் ஆர்ப்பாட்டங்கள் நடைபெறும் என்றார்.\nபாஜக அரசு ஆர்எஸ்எஸ் செயல் திட்டங்களை படிப்படியாக நிறைவேற்றுவதாகக் குற்றம்சாட்டினார். மூன்றில் இரண்டு பங்கு பெரும்பான்மையை ஜனநாயகத்திற்குப் புறம்பான வழிகளில் பெற்று சட்டங்களை நிறைவேற்றியதாகவும் கூறினார்.\nகுடியரசுத் தலைவர் கையெழுத்திட்டதால், தொகுதி மறுவரையறை குறித்து தமிழக சட்டப்பேரவையில் விவாதிக்க இடமில்லை என்றும் தெரிவித்தார். விலைவாசி உயர்வைக் கட்டுப்படுத்த மத்திய, மாநில அரசுகள் இணைந்து நடவடிக்கை எடுக்க வேண்டும் என்றார்.\nதமிழக மக்கள் மதவாத சக்திகளை அனுமதிக்காமல் எச்சரிக்கையாக இருக்க வேண்டும் என்றும், திமுக - காங்கிரஸ் உருவ பொம்மைகளை வைத்து அரசியல் செய்வதைக் கண்டிப்பதாகவும் குறிப்பிட்டார்.\n\nThirumavalavan at Trichy airport on TVK's stand on delimitation | Trichy news\n📍 திருச்சி விமான நிலையம், திருச்சி மாவட்டம் | 15 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி",
+   "prompts": "A small group of Tamil reporters holds microphones and cameras toward a political leader in a white shirt at the arrivals area of Trichy airport, the glass facade and the airport terminal building behind them in bright daylight. The press crowd stands at eye level in the centre of the frame, seen from behind, while the leader's figure is partly visible, speaking animatedly. The terminal architecture of Trichy airport is clearly recognisable, with its wide glass windows, pale concrete columns and a covered forecourt where a few taxis and autorickshaws wait. Vibrant natural colours: the reporters' saree and shirt tones, a red-and-yellow Tamil Nadu bus, green palms beyond the forecourt. The light is bright morning sun with a clear deep-blue sky and a few clouds, strong light and shadow across the forecourt tiles. The mood is lively and engaged. Shot as a professional DSLR photo, 35 mm, eye level, the main group large and central, a clean simple foreground of the forecourt. No readable text, no signboards, no logos, no recognisable faces, people seen from behind or far away. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of several microphones with foam covers and a bunch of press recorders held together at a press-meet cluster, the hands of reporters and the edge of a VCK-coloured flag visible at the forefront, blurred against the bright airport concourse behind. The detail shows the focus on the question of the delimitation stand. The background is the glass frontage of Trichy airport in soft focus with warm golden daylight and rich colours of clothes and the terminal. Clear sky light falls through the windows, creating crisp highlights on the microphone heads. Sharp focus on the microphones in the centre, a clean foreground, shot on a 35 mm lens, eye level. No readable text or logos, no visible faces, people only as hands and shoulders from behind. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.hindutamil.in/news/tamilnadu/what-is-tvks-stand-on-delimitation-thirumavalavan-asks-reporters-to-find-out",
+   "published": "2026-12-15T06:27:39Z",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: fact-check: The reel_script and slides say Thirumavalavan spoke to reporters at Trichy airport; the article says this is so, but the caption's 'Thirumavalavan at Trichy airport' is fine — however the reel_script's 'குடியரசுத் தலைவர் கையெழுத்திட்டதால்' point about the Tamil Nadu assembly having no room to debate delimitation and the price-rise/central-state cooperation appeal are omitted from reel_script, though present in caption (not a strict reel omission issue, but the caption adds these facts); fact-check: The caption states 'மண்டல அளவிலும் ஆர்ப்பாட்டங்கள் நடைபெறும்' — consistent with article, but the caption states Thirumavalavan 'கேள்வி' in the headline line, which mischaracterises his remark as a question rather than a request to reporters; fact-check: The caption says the Dravida parties (திமுக - காங்கிரஸ்) were criticised for 'உருவ பொம்மைகளை வைத்து அரசியல் செய்வதைக் கண்டிப்பதாகவும்' — the article says this is 'கண்டிக்கத்தக்கது', so the statement is accurate, but the caption omits that the article says the DMK-Congress criticism of 'நாகரிக வரம்புகளை மீறி' was the object, making the summary incomplete; fact-check: The reel_script states Thirumavalavan 'அறிவித்தார்' that the zonal-level protests will happen; the article says 'நடைபெறும்' as a statement of fact, acceptable, but the reel_script's line 'மதவாத சக்திகளை அனுமதிக்கக் கூடாது என்றும் அவர் எச்சரித்தார்' is a close paraphrase and acceptable",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 4 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261215/ee07f06f661359c9.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261215/d3eaa736cd2bc395.jpg#ai"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261215/0cedcb42139ce068.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261215/7338bc720f856fd8.jpg#ai"
    ]
   }
  ]

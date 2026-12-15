@@ -1,14 +1,9 @@
-writing [N]: சபரிமலை அன்னதானத்துக்கு
-திருச்சியிலிருந்து 10 டன் மளிகை
-writing [N]: மென்பொருள் செயலிழப்பு: திருச்சியில் ஒரு விமானம் ரத்து; 
-4 வி
+writing [N]: ஜெமினிட்ஸ் விண்கல் மழை; பேராசியர்களுடன் கண்டு ரசித்த திருச்ச
+writing [N]: “தொகுதி மறுவரையறை விவகாரத்தில் தவெகவின் நிலைப்பாடு என்ன?” - 
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-writing [N]: திருச்சியில் இரண்டு இடங்களில் புதிய நடைமேம்பாலங்கள்! நிதி ஒத
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
   "error": {
     "code": 429,
@@ -29,17 +24,11 @@ fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.5-flash
-ok gemini/gemini-3-flash-preview (10s)
-attempt 1 gemini/gemini-3-flash-preview: 2 problems
-  headline specifics: the headline uses the vague word 'பொருட்கள்' but the article names the specifics (கத்தி, லாரி) - put the most striking one or two in tamil_headline (e.g. '250 கிராம் கஞ்சா, அரிவாள் பறிமுதல்', '26 யானைகள்', 'பொள்ளாச்சி பெண்கள் உட்பட 8 பேர் கைது'); for a scheme / civic work lead with what people gain ('குடிநீர் தட்டுப்பாடு தீரும்')
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1 ('சபரிமலையில் நடைபெறும் அன்னதானத்துக்காக திருச்சியிலிருந்து தி'); 64 ('சபரிமலையில் நடைபெறும் அன்னதானத்துக்காக திருச்சியிலிருந்து தி')
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok gemini/gemini-3-flash-preview (10s)
-attempt 1 gemini/gemini-3-flash-preview: 1 problems
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 27 ('ஆய்வுக்காக ரூ.5 லட்சம் நிதி ஒதுக்கீடு இந்த ஆய்வுப் பணிக்காக '); 99 ('அப்போது இதற்கான திட்ட மதிப்பு சுமார் ரூ.99.50 லட்சமாகக் கணக்'); 50 ('அப்போது இதற்கான திட்ட மதிப்பு சுமார் ரூ.99.50 லட்சமாகக் கணக்'); 23 ('தொடர்ந்து 2022–23 நிதியாண்டு மாநகராட்சி பட்ஜெட்டில் மீண்டும்')
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, plea
+dead for this round: gemini/gemini-3-flash-preview
 fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
   "error": {
     "code": 429,
@@ -47,147 +36,132 @@ fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
 dead for this round: gemini/gemini-3-flash-preview
 fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
 too large for groq/openai/gpt-oss-120b - skipped for 30 min
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
+too large for groq/openai/gpt-oss-120b - skipped for 30 min
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
+too large for groq/qwen/qwen3.8-27b - skipped for 30 min
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~23776 tokens, model takes 4096 - not sent
+free models unavailable: no free model answered: groq allam-2-7b: prompt ~23776 tokens, model takes 4096 - not sent
 fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
 too large for groq/qwen/qwen3.8-27b - skipped for 30 min
 fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
 too large for groq/openai/gpt-oss-20b - skipped for 30 min
 free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
-ok gemini/gemini-3.6-flash (14s)
+ok anthropic/claude-haiku-5-5
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 free fact-check unavailable, using Claude: no free model answered: None
 ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 3 problems
-  The reel_script and caption state the date as 14 December (டிசம்பர் 14ஆம் தேதி / 14 டிசம்பர் 2026, and say 'திங்கள்கிழமை'), but the article gives no date, only that the cancellations happened on Monday (திங்கள்கிழமை). The date and year are invented.
-  The caption says the Microsoft outage caused IndiGo service disruption nationwide, which the article supports, but the caption's claim 'டிசம்பர் 14ஆம் தேதி திங்கள்கிழமை' ties the specific date to Trichy's cancellation, which is not stated in the article.
-  The caption's line 'இதன் காரணமாக திருச்சி விமான நிலையத்தில் ... ஒரு விமானம் ரத்து' and the reel_script's 'டிசம்பர் 14ஆம் தேதி மைக்ரோசாஃப்ட் மென்பொருள் செயலிழப்பால்' combine two different facts (the date and the outage) in one sentence, mixing an unsupported date into the outage statement.
-attempt 1 gemini/gemini-3.6-flash: 3 problems
-  fact-check: The reel_script and caption state the date as 14 December (டிசம்பர் 14ஆம் தேதி / 14 டிசம்பர் 2026, and say 'திங்கள்கிழமை'), but the article gives no date, only that the cancellations happened on Monday (திங்கள்கிழமை). The date and year are invented.
-  fact-check: The caption says the Microsoft outage caused IndiGo service disruption nationwide, which the article supports, but the caption's claim 'டிசம்பர் 14ஆம் தேதி திங்கள்கிழமை' ties the specific date to Trichy's cancellation, which is not stated in the article.
-  fact-check: The caption's line 'இதன் காரணமாக திருச்சி விமான நிலையத்தில் ... ஒரு விமானம் ரத்து' and the reel_script's 'டிசம்பர் 14ஆம் தேதி மைக்ரோசாஃப்ட் மென்பொருள் செயலிழப்பால்' combine two different facts (the date and the outage) in one sentence, mixing an unsupported date into the outage statement.
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-free models unavailable: no free model answered: None
-ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
-  hl1 is 42 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
   sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
 ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~3223 tokens, model takes 4096 - not sent
-free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~3223 tokens, model takes 4096 - not sent
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 0 problems
-claude rewrite 1 anthropic/claude-haiku-5-5: 0 problems
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-proofread skipped: no free model answered: None
-viral: caption - திருச்சியில் ஒரு இண்டிகோ விமானம் ரத்து; 4 விமானங்கள் தாமதம்
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+factcheck by anthropic/claude-haiku-5-5: 5 problems
+  reel_script says the statement was made on 'டிசம்பர் 15ஆம் தேதி' (December 15), but the article gives no date for the statement; the date is an invented detail (the caption repeats it as 'இன்று (டிசம்பர் 15)').
+  reel_script says Thirumavalavan spoke to reporters 'at Trichy airport', which the article supports, but it omits the key fact that he asked reporters themselves to find out TVK's stand; the reel_script does include this, so no issue here.
+  Caption states that the Congress leader Manickam Tagore's remark concerned a 'தொகுதி மறுவரையறை தொடர்பான கூட்டத்துக்கு' (meeting) invitation not being extended to TVK; the article says the meeting was titled 'நேற்றைய நாடாளுமன்றத்தில் நடந்தது என்ன' and the invitation was only to parties with MPs, so the caption's description is roughly accurate, but the reel_script's line 'தவெகவுக்கு அழைப்பு விடுக்கப்படவில்லை என காங்கிரஸ் தலைவர்' is an incomplete sentence with no clear meaning (the speaker and the statement are cut off).
+  reel_script states that Thirumavalavan 'அறிவித்தார்' the mandal-level protests, but the reel_script line 'அதைத் தொடர்ந்து மண்டல அளவில் ஆர்ப்பாட்டங்கள் நடைபெறும்' is fine; however the slide 'பிற கருத்துகள்' line 'மதவாத சக்திகளை அனுமதிக்கக் கூடாது என மக்களுக்கு எச்சரிக்கை' mixes the warning about communal forces with the DMK-Congress criticism in the adjacent line without a clear break, combining distinct points.
+  reel_script omits the important fact that Thirumavalavan accused the BJP government of carrying out RSS action plans while doing so, and that he said the bills were passed through undemocratic means with a two-thirds majority; the reel_script only mentions the accusation in generic form.
+claude rewrite 1 anthropic/claude-haiku-5-5: 5 problems
+  fact-check: reel_script says the statement was made on 'டிசம்பர் 15ஆம் தேதி' (December 15), but the article gives no date for the statement; the date is an invented detail (the caption repeats it as 'இன்று (டிசம்பர் 15)').
+  fact-check: reel_script says Thirumavalavan spoke to reporters 'at Trichy airport', which the article supports, but it omits the key fact that he asked reporters themselves to find out TVK's stand; the reel_script does include this, so no issue here.
+  fact-check: Caption states that the Congress leader Manickam Tagore's remark concerned a 'தொகுதி மறுவரையறை தொடர்பான கூட்டத்துக்கு' (meeting) invitation not being extended to TVK; the article says the meeting was titled 'நேற்றைய நாடாளுமன்றத்தில் நடந்தது என்ன' and the invitation was only to parties with MPs, so the caption's description is roughly accurate, but the reel_script's line 'தவெகவுக்கு அழைப்பு விடுக்கப்படவில்லை என காங்கிரஸ் தலைவர்' is an incomplete sentence with no clear meaning (the speaker and the statement are cut off).
+  fact-check: reel_script states that Thirumavalavan 'அறிவித்தார்' the mandal-level protests, but the reel_script line 'அதைத் தொடர்ந்து மண்டல அளவில் ஆர்ப்பாட்டங்கள் நடைபெறும்' is fine; however the slide 'பிற கருத்துகள்' line 'மதவாத சக்திகளை அனுமதிக்கக் கூடாது என மக்களுக்கு எச்சரிக்கை' mixes the warning about communal forces with the DMK-Congress criticism in the adjacent line without a clear break, combining distinct points.
+  fact-check: reel_script omits the important fact that Thirumavalavan accused the BJP government of carrying out RSS action plans while doing so, and that he said the bills were passed through undemocratic means with a two-thirds majority; the reel_script only mentions the accusation in generic form.
 ok anthropic/claude-haiku-5-5
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~6085 tokens, model takes 4096 - not sent
-free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~6085 tokens, model takes 4096 - not sent
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-images made: 2 for 'One IndiGo flight cancelled and 4 delaye'
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~6656 tokens, model takes 4096 - not sent
+free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~6656 tokens, model takes 4096 - not sent
 ok anthropic/claude-haiku-5-5
 factcheck by anthropic/claude-haiku-5-5: 3 problems
-  The caption's 'Trichy two new foot overbridges, Rs 5 lakh study | Trichy news' line is an English line that the article does not contain as a claim, but it is part of the caption body rather than the footer; the main problem is the caption's statement 'ஆய்வு முடிவின் பட்டியலை மாநகராட்சியிடம் சமர்ப்பிப்பர்' which is ungrammatical in Tamil (no clear subject, unclear meaning), and the reel_script and slides state the study company is 'திருச்சியைச் சேர்ந்த தனியார் நிறுவனம்' correctly but the caption's sentence about 'போக்குவரத்து நிலவரம்' is fine.
-  The reel_script omits an important fact: the article's note that the 2015 plan was for reducing traffic congestion near the school area, and that the 2022–23 budget also proposed it before being shelved; the reel_script only mentions 2015 and abandonment, missing the 2022–23 re-proposal.
-  The caption and slides state the 2015 plan was at 'மேலப்புதூர் சுரங்கப்பாதை அருகே' — the article says the 2015 plan was to reduce congestion near the school area beside the Melapudur subway, so the location is correct, but the caption adds 'ரூ.99.50 லட்சம்' which is accurate; however the caption states the 2022–23 plan was 'கிடப்பில் போடப்பட்டது' which is accurate.
+  The reel_script and slide 'என்ன?' say the Geminids are linked to asteroid 3200 Phaethon, which the article supports, but the slide 'என்ன' line 'மிதுனம் விண்மீன் கூட்டத்திலிருந்து தோன்றுவது போல் தெரிவதால்' is an incomplete sentence fragment with no clear meaning in Tamil.
+  The reel_script states that viewers should observe 'கண்கள் இருளுக்குப் பழகிய பின்' and that the place chosen should be a 'ஒளி மாசு குறைந்த இருண்ட இடம்', which the article mentions as guidance; however the reel_script says the event was held in the 'மேட்டுநில விடுதி வளாகம்' only in slides, while reel_script omits the location where the event took place, which is an important fact missing from the reel_script.
+  The reel_script's second sentence says the event was watched by 'விடுதி மாணவர்கள், காப்பாளர்கள் மற்றும் பேராசிரியர்கள்' which matches the article, but the slide 'என்ன நிகழ்வு?' line 'நேரு நினைவுக் கல்லூரி மேட்டுநில விடுதி வளாகத்தில் நடைபெற்றது' is accurate; no error there. The reel_script does not mention that the college is in the 'திருச்சி மாவட்டம்' - not a required fact.
 claude rewrite 2 anthropic/claude-haiku-5-5: 3 problems
-  fact-check: The caption's 'Trichy two new foot overbridges, Rs 5 lakh study | Trichy news' line is an English line that the article does not contain as a claim, but it is part of the caption body rather than the footer; the main problem is the caption's statement 'ஆய்வு முடிவின் பட்டியலை மாநகராட்சியிடம் சமர்ப்பிப்பர்' which is ungrammatical in Tamil (no clear subject, unclear meaning), and the reel_script and slides state the study company is 'திருச்சியைச் சேர்ந்த தனியார் நிறுவனம்' correctly but the caption's sentence about 'போக்குவரத்து நிலவரம்' is fine.
-  fact-check: The reel_script omits an important fact: the article's note that the 2015 plan was for reducing traffic congestion near the school area, and that the 2022–23 budget also proposed it before being shelved; the reel_script only mentions 2015 and abandonment, missing the 2022–23 re-proposal.
-  fact-check: The caption and slides state the 2015 plan was at 'மேலப்புதூர் சுரங்கப்பாதை அருகே' — the article says the 2015 plan was to reduce congestion near the school area beside the Melapudur subway, so the location is correct, but the caption adds 'ரூ.99.50 லட்சம்' which is accurate; however the caption states the 2022–23 plan was 'கிடப்பில் போடப்பட்டது' which is accurate.
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261215-0837","first":"RN-492"}
-posting job started at once
+  fact-check: The reel_script and slide 'என்ன?' say the Geminids are linked to asteroid 3200 Phaethon, which the article supports, but the slide 'என்ன' line 'மிதுனம் விண்மீன் கூட்டத்திலிருந்து தோன்றுவது போல் தெரிவதால்' is an incomplete sentence fragment with no clear meaning in Tamil.
+  fact-check: The reel_script states that viewers should observe 'கண்கள் இருளுக்குப் பழகிய பின்' and that the place chosen should be a 'ஒளி மாசு குறைந்த இருண்ட இடம்', which the article mentions as guidance; however the reel_script says the event was held in the 'மேட்டுநில விடுதி வளாகம்' only in slides, while reel_script omits the location where the event took place, which is an important fact missing from the reel_script.
+  fact-check: The reel_script's second sentence says the event was watched by 'விடுதி மாணவர்கள், காப்பாளர்கள் மற்றும் பேராசிரியர்கள்' which matches the article, but the slide 'என்ன நிகழ்வு?' line 'நேரு நினைவுக் கல்லூரி மேட்டுநில விடுதி வளாகத்தில் நடைபெற்றது' is accurate; no error there. The reel_script does not mention that the college is in the 'திருச்சி மாவட்டம்' - not a required fact.
 ok anthropic/claude-haiku-5-5
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 free fact-check unavailable, using Claude: no free model answered: None
 ok anthropic/claude-haiku-5-5
 factcheck by anthropic/claude-haiku-5-5: 4 problems
-  The caption and reel_script say the study began in the 2026–27 fiscal year funded from general funds, but the article only says the ₹5 lakh was allocated from general funds for 2026–27 — this is consistent, so no problem here; however the caption states 'பொது நிதியிலிருந்து' which matches the article.
-  The reel_script says the 2015 project was 'முன்மொழியப்பட்டது' and the caption says it was 'கைவிடப்பட்டது' while the article says the 2015 project was planned near Melapudur subway school area to reduce traffic congestion; the draft omits that the 2015 project was specifically to reduce traffic congestion near the school area, which is a minor omission rather than an error.
-  The caption states the 2015 project was proposed 'மேலப்புதூர் சுரங்கப்பாதை அருகே நடைமேம்பாலத் திட்டம்' while the article says it was near the subway and school area in order to reduce congestion; the reason for the project (traffic congestion) is missing from the reel_script and caption.
-  The slide 'ஏன் தேவை?' states the purpose is to prevent accidents, but the article says accidents range from minor to fatal, and the draft's reel_script does not mention that accidents include fatalities (the article mentions உயிரிழப்பை ஏற்படுத்தும் விபத்துகள்).
-claude rewrite 3 anthropic/claude-haiku-5-5: 4 problems
-  fact-check: The caption and reel_script say the study began in the 2026–27 fiscal year funded from general funds, but the article only says the ₹5 lakh was allocated from general funds for 2026–27 — this is consistent, so no problem here; however the caption states 'பொது நிதியிலிருந்து' which matches the article.
-  fact-check: The reel_script says the 2015 project was 'முன்மொழியப்பட்டது' and the caption says it was 'கைவிடப்பட்டது' while the article says the 2015 project was planned near Melapudur subway school area to reduce traffic congestion; the draft omits that the 2015 project was specifically to reduce traffic congestion near the school area, which is a minor omission rather than an error.
-  fact-check: The caption states the 2015 project was proposed 'மேலப்புதூர் சுரங்கப்பாதை அருகே நடைமேம்பாலத் திட்டம்' while the article says it was near the subway and school area in order to reduce congestion; the reason for the project (traffic congestion) is missing from the reel_script and caption.
-  fact-check: The slide 'ஏன் தேவை?' states the purpose is to prevent accidents, but the article says accidents range from minor to fatal, and the draft's reel_script does not mention that accidents include fatalities (the article mentions உயிரிழப்பை ஏற்படுத்தும் விபத்துகள்).
+  The reel_script and slides say Thirumavalavan spoke to reporters at Trichy airport; the article says this is so, but the caption's 'Thirumavalavan at Trichy airport' is fine — however the reel_script's 'குடியரசுத் தலைவர் கையெழுத்திட்டதால்' point about the Tamil Nadu assembly having no room to debate delimitation and the price-rise/central-state cooperation appeal are omitted from reel_script, though present in caption (not a strict reel omission issue, but the caption adds these facts)
+  The caption states 'மண்டல அளவிலும் ஆர்ப்பாட்டங்கள் நடைபெறும்' — consistent with article, but the caption states Thirumavalavan 'கேள்வி' in the headline line, which mischaracterises his remark as a question rather than a request to reporters
+  The caption says the Dravida parties (திமுக - காங்கிரஸ்) were criticised for 'உருவ பொம்மைகளை வைத்து அரசியல் செய்வதைக் கண்டிப்பதாகவும்' — the article says this is 'கண்டிக்கத்தக்கது', so the statement is accurate, but the caption omits that the article says the DMK-Congress criticism of 'நாகரிக வரம்புகளை மீறி' was the object, making the summary incomplete
+  The reel_script states Thirumavalavan 'அறிவித்தார்' that the zonal-level protests will happen; the article says 'நடைபெறும்' as a statement of fact, acceptable, but the reel_script's line 'மதவாத சக்திகளை அனுமதிக்கக் கூடாது என்றும் அவர் எச்சரித்தார்' is a close paraphrase and acceptable
+claude rewrite 2 anthropic/claude-haiku-5-5: 4 problems
+  fact-check: The reel_script and slides say Thirumavalavan spoke to reporters at Trichy airport; the article says this is so, but the caption's 'Thirumavalavan at Trichy airport' is fine — however the reel_script's 'குடியரசுத் தலைவர் கையெழுத்திட்டதால்' point about the Tamil Nadu assembly having no room to debate delimitation and the price-rise/central-state cooperation appeal are omitted from reel_script, though present in caption (not a strict reel omission issue, but the caption adds these facts)
+  fact-check: The caption states 'மண்டல அளவிலும் ஆர்ப்பாட்டங்கள் நடைபெறும்' — consistent with article, but the caption states Thirumavalavan 'கேள்வி' in the headline line, which mischaracterises his remark as a question rather than a request to reporters
+  fact-check: The caption says the Dravida parties (திமுக - காங்கிரஸ்) were criticised for 'உருவ பொம்மைகளை வைத்து அரசியல் செய்வதைக் கண்டிப்பதாகவும்' — the article says this is 'கண்டிக்கத்தக்கது', so the statement is accurate, but the caption omits that the article says the DMK-Congress criticism of 'நாகரிக வரம்புகளை மீறி' was the object, making the summary incomplete
+  fact-check: The reel_script states Thirumavalavan 'அறிவித்தார்' that the zonal-level protests will happen; the article says 'நடைபெறும்' as a statement of fact, acceptable, but the reel_script's line 'மதவாத சக்திகளை அனுமதிக்கக் கூடாது என்றும் அவர் எச்சரித்தார்' is a close paraphrase and acceptable
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
+  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 proofread skipped: no free model answered: None
-viral: caption - திருச்சியில் 2 புதிய நடைமேம்பாலங்கள்: மாநகராட்சி ரூ.5 லட்சம் நிதி ஒதுக்கீடு!
+viral: voice send line, caption - திருச்சி நேரு கல்லூரியில் ஜெமினிட்ஸ் விண்கல் மழையை மாணவர்கள் கண்டு ரசித்தனர்
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~4464 tokens, model takes 4096 - not sent
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~4487 tokens, model takes 4096 - not sent
 ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~6055 tokens, model takes 4096 - not sent
+free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~6055 tokens, model takes 4096 - not sent
+ok anthropic/claude-haiku-5-5
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 5 problems
+  reel_script says Thirumavalavan 'raised a question' and the article shows he asked reporters to find out TVK's stance; roughly fine, but the caption's 'வேண்டுகோள்' and reel's 'கேள்வி எழுப்பினார்' differ in framing of the same statement
+  reel_script and slides omit the main point that the Congress leader's remark about TVK not being invited was about a meeting titled 'what happened in yesterday's Parliament' held only for parties with MPs; the draft attributes the non-invitation without this context
+  caption adds that the non-invitation concerned a meeting on delimitation, which is in the article, but the reel omits the meeting context entirely
+  reel_script says Thirumavalavan 'warned' that religious forces must never be allowed; the article says so, but the caption states the Congress/DMK criticism point (nagarika varambu, effigies) which is absent from the reel, an important point of the article left out
+  caption says 'மத வழி சிறுபான்மையினரை அந்நியப்படுத்தும் நடவடிக்கைகள் தொடர்வதாகவும்' which is a paraphrase accurate to the article, but the reel omits the Governor R.N. Ravi / Sikandar dargah remarks and the Tiruparankundram issue, which are major claims of the article
+claude rewrite 3 anthropic/claude-haiku-5-5: 5 problems
+  fact-check: reel_script says Thirumavalavan 'raised a question' and the article shows he asked reporters to find out TVK's stance; roughly fine, but the caption's 'வேண்டுகோள்' and reel's 'கேள்வி எழுப்பினார்' differ in framing of the same statement
+  fact-check: reel_script and slides omit the main point that the Congress leader's remark about TVK not being invited was about a meeting titled 'what happened in yesterday's Parliament' held only for parties with MPs; the draft attributes the non-invitation without this context
+  fact-check: caption adds that the non-invitation concerned a meeting on delimitation, which is in the article, but the reel omits the meeting context entirely
+  fact-check: reel_script says Thirumavalavan 'warned' that religious forces must never be allowed; the article says so, but the caption states the Congress/DMK criticism point (nagarika varambu, effigies) which is absent from the reel, an important point of the article left out
+  fact-check: caption says 'மத வழி சிறுபான்மையினரை அந்நியப்படுத்தும் நடவடிக்கைகள் தொடர்வதாகவும்' which is a paraphrase accurate to the article, but the reel omits the Governor R.N. Ravi / Sikandar dargah remarks and the Tiruparankundram issue, which are major claims of the article
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~3612 tokens, model takes 4096 - not sent
+proofread skipped: no free model answered: groq allam-2-7b: prompt ~3612 tokens, model takes 4096 - not sent
+viral: caption - திருச்சியில் தொல்.திருமாவளவன்: தொகுதி மறுவரையறையில் தவெக நிலைப்பாட்டை செய்தியாளர
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
 image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-images made: 2 for 'Trichy City Corporation allocates ₹5 lak'
-fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-poor answer - skipped for 30 min: gemini/gemini-3-flash-preview
-free models unavailable: no free model answered: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read t
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261215-0838","first":"RN-493"}
+images made: 2 for 'Trichy Nehru college students watched th'
 ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
-  hl1 is 44 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  slides_spec.loc 'திருச்சி மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~3956 tokens, model takes 4096 - not sent
-free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~3956 tokens, model takes 4096 - not sent
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 0 problems
-claude rewrite 2 anthropic/claude-haiku-5-5: 0 problems
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~3349 tokens, model takes 4096 - not sent
-proofread skipped: no free model answered: groq allam-2-7b: prompt ~3349 tokens, model takes 4096 - not sent
-viral: caption - சபரிமலை அன்னதானத்துக்கு திருச்சியிலிருந்து 10 டன் மளிகை அனுப்பி வைப்பு
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~2967 tokens, model takes 4096 - not sent
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~3020 tokens, model takes 4096 - not sent
-ok anthropic/claude-haiku-5-5
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261215-1238","first":"RN-496"}
+posting job started at once
 image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
 image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-images made: 2 for '10 tonnes of groceries sent from Trichy '
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261215-0839","first":"RN-494"}
+images made: 2 for 'Thirumavalavan at Trichy airport asks re'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261215-1238","first":"RN-497"}
 earlier stories still waiting for images: []
 instagram check: 50 recent posts read from the page
 pick round: only the picked links are written (research_free/pick.py)
-manual link added: https://tamil.abplive.com/news/trichy/trichy-foot-overbridges-feasibility-study-begins-at-two-locations-tnn-281904
-manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/14/சபரிமலை-அன்னதானத்துக்குதிருச்சியிலிருந்து-10-டன்-மளிகை
-manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/14/software-failure-one-flight-cancelled-in-trichy-4-flights-delayed
+manual link added: https://tamil.abplive.com/news/trichy/trichy-power-cut-16-12-2026-know-timings-areas-affected-by-power-shutdown-281912
+manual link added: https://tamil.indianexpress.com/lifestyle/geminids-meteor-shower-trichy-college-students-happy-to-see-update-in-tamil-12910202
+manual link added: https://www.hindutamil.in/news/tamilnadu/what-is-tvks-stand-on-delimitation-thirumavalavan-asks-reporters-to-find-out
 candidate filter: collected=3
 to write: 3 Trichy district candidates (max 3 stories)
 round: top 3 of 3 candidates
 candidates waiting: 3 Trichy; time left 79 min
-try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
-try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
-try (N) manual=True: https://tamil.abplive.com/news/trichy/trichy-foot-overbridge
+try (N) manual=True: https://www.hindutamil.in/news/tamilnadu/what-is-tvks-stand-
+try (N) manual=True: https://tamil.indianexpress.com/lifestyle/geminids-meteor-sh
+try (N) manual=True: https://tamil.abplive.com/news/trichy/trichy-power-cut-16-12
+skip (N) already filed: Trichy Power Cut: திருச்சியில் நாளை (16-12-2026) எ
 auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})
 posting job started at once
 auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 6})
-candidate loop ended: left 0, tried={'N': 3}, done={'N': 3}, time left 78 min
-filed: 3 Trichy district stories (target 3), reels only
+candidate loop ended: left 0, tried={'N': 3}, done={'N': 2}, time left 78 min
+filed: 2 Trichy district stories (target 3), reels only
 queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":3,"updated":0} 
-stories: 3
+All News sheet: {"ok":true,"added":2,"updated":0} 
+stories: 2
