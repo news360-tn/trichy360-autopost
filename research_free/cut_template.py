@@ -132,7 +132,9 @@ def build(row, art, n_images, today=None):
     dw_ = {0: "இன்று", 1: "நாளை", 2: "நாளை மறுநாள்"}.get((day - today).days, "")      # owner 14 Dec: near days by name with the date, far days by date
     dwhen = f"{MONTHS[day.month - 1]} {day.day}"
     dtext = (f"({dwhen}) {dw_}" if dw_ == "நாளை மறுநாள்" else f"{dw_} ({dwhen})") if dw_ else dwhen      # owner 14 Dec: '(டிசம்பர் 16) நாளை மறுநாள்'
-    head = f"{wide if district else lead} {dtext} மின்தடை"      # owner 14 Dec: the time is on screen only (cover hl2)
+    main_ = areas[0]      # owner 15 Dec: the headline names the most popular area of the notice (the district stays in the caption and the voice)
+    base_ = main_ if (not district or main_.startswith(district)) else f"{district} {main_}"
+    head = f"{base_} பகுதியில் {dtext} மின்தடை"      # owner 14 Dec: the time is on screen only (cover hl2)
     try:      # owner 14 Dec: the notice's own reason when it names one
         import cutshare as _C
         reason = _C.reason_line({"caption": text[:4000]})

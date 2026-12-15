@@ -342,6 +342,8 @@ def headline(district, word, day, n, city, tm, extra=False, ongoing_end="", town
     when = _dated(word, day, days=days)
     if ongoing_end:
         return f"{district} மாவட்டத்தில் இன்று {ongoing_end} வரை மின்தடை நீடிக்கும்"
+    if main and main != district:      # owner 15 Dec: the headline names the main area - "<district> <area> பகுதியில் <when> மின்தடை"
+        return f"{opening(district, main)} {when} மின்தடை".replace("  ", " ")
     return f"{district} மாவட்டத்தில் {when} மின்தடை".replace("  ", " ")      # owner 14 Dec: the time is on screen only (cover hl2), never here
 
 
