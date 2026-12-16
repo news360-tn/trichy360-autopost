@@ -1350,6 +1350,18 @@ def final_caption(row):
         else:
             lines += ["", AI_LINE]
         cap = "\n".join(lines)
+    if CONFIG.get("legal_caption_line", True):      # owner 16 Dec (legal audit): the presumption of innocence / appeal / helpline line
+        try:                                         # in the caption itself, just above the hashtags (research_free/legal.py)
+            sys.path.insert(0, str(ROOT / "research_free"))
+            import legal
+            add = [l for l in legal.caption_lines(row, comment_kind(row)) if l not in cap]
+            if add:
+                lines = cap.split("\n")
+                idx = max([i for i, l in enumerate(lines) if l.strip().startswith("#")] or [len(lines)])
+                lines[idx:idx] = add + [""]
+                cap = "\n".join(lines)
+        except Exception as e:
+            log("legal caption line skipped:", str(e)[:100])
     if CONFIG.get("keywords", True):      # owner 26 Nov: the best keywords last - after the hashtags, before the source line
         try:
             kw = keywords_for(row, int((CONFIG.get("reach") or {}).get("keywords_max_chars") or 170))      # owner 26 Nov: a short line, not a keyword list
@@ -1395,8 +1407,9 @@ def fit_caption(cap, limit=CAPTION_LIMIT):
         return cap
     lines = cap.split("\n")
     j = next((i for i, l in enumerate(lines) if l.strip().startswith("#")), len(lines))      # the hashtags and everything after stay
-    while j > 0 and (not lines[j - 1].strip() or (re.search(r"[A-Za-z]{3,}", lines[j - 1]) and not re.search(r"[\u0B80-\u0BFF]", lines[j - 1]))):
-        j -= 1      # the English search line just above the hashtags stays too
+    while j > 0 and (not lines[j - 1].strip() or (re.search(r"[A-Za-z]{3,}", lines[j - 1]) and not re.search(r"[\u0B80-\u0BFF]", lines[j - 1]))
+                     or lines[j - 1].startswith(("\u2696\uFE0F", "\U0001F499"))):
+        j -= 1      # the English search line and the legal lines (owner 16 Dec, research_free/legal.py) just above the hashtags stay too
     body = "\n".join(lines[:j]).rstrip()
     tail = "\n".join(lines[j:]).strip("\n")
     room = limit - ig_len(tail) - 3

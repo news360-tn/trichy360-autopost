@@ -94,6 +94,31 @@ ISSUES = [
                      "5 ஹெச்.பி. மோட்டாருக்கு இணைப்புக் கட்டணம் ரூ.2.50 லட்சம். 15 ஹெச்.பி. மோட்டாருக்கு இணைப்புக் கட்டணம் ரூ.4 லட்சம்."}),
 ]
 
+# owner 16 Dec (legal compliance audit): the legal checks of research_free/legal.py - the same entries on all 7 pages
+try:
+    import legal as _legal
+except ImportError:
+    import sys as _sys
+    from pathlib import Path as _Path
+    _sys.path.insert(0, str(_Path(__file__).resolve().parent))
+    import legal as _legal
+ISSUES += [
+    ("guilt_word_before_verdict", "legal audit 16 Dec (14 posts called an arrested person guilty)", _legal.guilt,
+     {"headline_ta": "நகரில் கொலை: குற்றவாளி கைது", "reel_script": "நகரில் நடந்த கொலை வழக்கில் குற்றவாளியை போலீசார் கைது செய்தனர்."},
+     {"headline_ta": "நகரில் கொலை: ஒருவர் கைது", "reel_script": "நகரில் நடந்த கொலை வழக்கில் ஒருவரை கைது செய்ததாக போலீசார் தெரிவித்தனர்.",
+      "caption": "⚖️ குற்றம் சாட்டப்பட்டவர்கள், நீதிமன்றத்தில் குற்றம் நிரூபிக்கப்படும் வரை குற்றவாளிகள் அல்ல."}),
+    ("private_phone_in_crime", "legal audit 16 Dec (phone numbers copied from articles into crime captions)", _legal.private_phone,
+     {"headline_ta": "நகரில் பைக் திருட்டு: ஒருவர் கைது", "reel_script": "நகரில் பைக் திருடியதாக ஒருவர் கைது செய்யப்பட்டார்.",
+      "caption": "நகரில் பைக் திருட்டு. தகவலுக்கு 9876543210 என்ற எண்ணில் தொடர்பு கொள்ளலாம்."},
+     {"headline_ta": "நகரில் பைக் திருட்டு: ஒருவர் கைது", "reel_script": "நகரில் பைக் திருடியதாக ஒருவர் கைது செய்யப்பட்டார்.",
+      "caption": "நகரில் பைக் திருட்டு. தகவல் தெரிந்தால் அருகிலுள்ள காவல் நிலையத்தைத் தொடர்புகொள்ளுங்கள்."}),
+    ("suicide_method", "legal audit 16 Dec (9 suicide stories told the method)", _legal.suicide_method,
+     {"headline_ta": "நகரில் இளைஞர் தற்கொலை", "reel_script": "நகரில் இளைஞர் ஒருவர் வீட்டில் தூக்கிட்டு தற்கொலை செய்து கொண்டார்."},
+     {"headline_ta": "நகரில் இளைஞர் உயிரிழப்பு", "reel_script": "நகரில் இளைஞர் ஒருவர் உயிரிழந்தார். போலீசார் விசாரணை நடத்தி வருகின்றனர்.",
+      "caption": "💙 மன அழுத்தத்தில் இருந்தால் Tele-MANAS இலவச உதவி எண் 14416-ஐ அழையுங்கள் (24 மணி நேரமும்)."}),
+]
+
+
 
 def problems(story):
     """[(issue id, what is wrong)] for every known issue found in this draft or Sheet row"""
