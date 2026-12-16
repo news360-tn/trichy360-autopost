@@ -154,7 +154,8 @@
    "score": 3.0,
    "power_cut": false,
    "late_listed": true,
-   "listed_at": "2026-12-16T16:34:14.376139+05:30"
+   "listed_at": "2026-12-16T16:34:14.376139+05:30",
+   "picked_at": "2026-12-16T20:38:14.754788+05:30"
   },
   "C29f52c1": {
    "id": "C29f52c1",
@@ -166,7 +167,8 @@
    "category": "பொது",
    "score": 6.0,
    "power_cut": false,
-   "listed_at": "2026-12-16T20:34:22.315761+05:30"
+   "listed_at": "2026-12-16T20:34:22.315761+05:30",
+   "picked_at": "2026-12-16T20:38:14.754785+05:30"
   }
  },
  "rounds": {
@@ -677,8 +679,18 @@
    ],
    "sent": false,
    "deadline": "2026-12-16T21:34:22.315761+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 2 of 8 by insights",
+    "ids": [
+     "C29f52c1",
+     "C0090758"
+    ],
+    "at": "2026-12-16T20:38:14.754775+05:30"
+   },
+   "written": [
+    "C0090758",
+    "C29f52c1"
+   ]
   }
  },
  "retry": {
