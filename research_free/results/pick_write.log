@@ -1,14 +1,6 @@
-writing [N]: பக்தர்களுக்கு குட் நியூஸ்: 9 மாதங்களுக்கு பிறகு மீண்டும் திற
+writing [N]: Srirangam Perumal Temple | ரோஜா வண்ண பட்டுடுத்தி முத்து சாயக
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-writing [N]: ஸ்ரீரங்கம் யாத்ரி நிவாஸ் இன்றுமுதல் பக்தா்களின் பயன்பாட்டுக்
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.6-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
   "error": {
     "code": 429,
@@ -19,16 +11,9 @@ fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.5-flash
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.5-flash
-fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, plea
-dead for this round: gemini/gemini-3-flash-preview
+writing [N]: பணத்துக்கு அடிமையாகாதீர்கள்; திருச்சி கல்யாணராமன் பேச்சு
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
   "error": {
     "code": 429,
@@ -36,150 +21,165 @@ fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
 dead for this round: gemini/gemini-3-flash-preview
 fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
 too large for groq/openai/gpt-oss-120b - skipped for 30 min
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
-too large for groq/openai/gpt-oss-120b - skipped for 30 min
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
-too large for groq/qwen/qwen3.8-27b - skipped for 30 min
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~25499 tokens, model takes 4096 - not sent
-free models unavailable: no free model answered: groq allam-2-7b: prompt ~25499 tokens, model takes 4096 - not sent
+writing [N]: ஸ்ரீரங்கம் ரங்கநாதர் அலங்காரத்தில் அபய பிரதான சுவாமி அருள்பா
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
 too large for groq/qwen/qwen3.8-27b - skipped for 30 min
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~22125 tokens, model takes 4096 - not sent
-free models unavailable: no free model answered: groq allam-2-7b: prompt ~22125 tokens, model takes 4096 - not sent
-writing [N]: ஸ்ரீரங்கம் யாத்ரி நிவாஸ் மீண்டும் திறப்பு
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
+too large for groq/qwen/qwen3.8-27b - skipped for 30 min
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~21869 tokens, model takes 4096 - not sent
+free models unavailable: no free model answered: groq allam-2-7b: prompt ~21869 tokens, model takes 4096 - not sent
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
+too large for groq/openai/gpt-oss-20b - skipped for 30 min
+free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
+ok gemini/gemini-3-flash-preview (11s)
+attempt 1 gemini/gemini-3-flash-preview: 5 problems
+  reel_script has the day word 'இன்று' with no date - write the day as an explicit date (e.g. 'டிசம்பர் 15'), counted from the article's PUBLISHED day
+  caption has the day word 'இன்று' with no date - write the day as an explicit date (e.g. 'டிசம்பர் 15'), counted from the article's PUBLISHED day
+  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  reel_script leaves out the headline's key number(s) 7 (date / time / count / amount) - say them; shorten by dropping repetition and side details instead
+  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~22170 tokens, model takes 4096 - not sent
-free models unavailable: no free model answered: groq allam-2-7b: prompt ~22170 tokens, model takes 4096 - not sent
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~22385 tokens, model takes 4096 - not sent
+free models unavailable: no free model answered: groq allam-2-7b: prompt ~22385 tokens, model takes 4096 - not sent
 ok anthropic/claude-haiku-5-5
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~3335 tokens, model takes 4096 - not sent
-free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~3335 tokens, model takes 4096 - not sent
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free fact-check unavailable, using Claude: no free model answered: None
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 2 problems
+  reel_script says the speech was given on 'டிசம்பர் 15ஆம் தேதி' (December 15), but the article only says 'நேற்று' (yesterday) with no such date
+  reel_script omits the article's main speech content that the caption includes, such as the call to serve without seeking personal fame, though this is a minor omission of an important point
+claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
+  fact-check: reel_script says the speech was given on 'டிசம்பர் 15ஆம் தேதி' (December 15), but the article only says 'நேற்று' (yesterday) with no such date
+  fact-check: reel_script omits the article's main speech content that the caption includes, such as the call to serve without seeking personal fame, though this is a minor omission of an important point
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free fact-check unavailable, using Claude: no free model answered: None
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 3 problems
+  The reel_script states the 6th day of the Pagal Pathu festival was 'டிசம்பர் 15' (December 15), but the article only says 'நேற்று' (yesterday) with no date; the date is invented.
+  The caption likewise states 'டிசம்பர் 15' as the date of the 6th day, which is not in the article.
+  The article says the 19th and 20th are 'வரும்' (upcoming) dates without naming a month; the draft adds 'டிசம்பர்' (December) to these dates, which is not stated in the article.
+claude rewrite 1 anthropic/claude-haiku-5-5: 3 problems
+  fact-check: The reel_script states the 6th day of the Pagal Pathu festival was 'டிசம்பர் 15' (December 15), but the article only says 'நேற்று' (yesterday) with no date; the date is invented.
+  fact-check: The caption likewise states 'டிசம்பர் 15' as the date of the 6th day, which is not in the article.
+  fact-check: The article says the 19th and 20th are 'வரும்' (upcoming) dates without naming a month; the draft adds 'டிசம்பர்' (December) to these dates, which is not stated in the article.
 ok anthropic/claude-haiku-5-5
 claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
-  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): சமயபுரம் ('திருச்சி மாவட்டத்தில் உள்ள ஸ்ரீரங்கம், திருவானைக்காவல், சமயப'); திருவானைக்காவல் ('திருச்சி மாவட்டத்தில் உள்ள ஸ்ரீரங்கம், திருவானைக்காவல், சமயப'); 24 ('கடந்த 9 மாதங்களாக நடைபெற்று வந்த இந்த பராமரிப்பு பணியின்போது'); 40 ('கடந்த 9 மாதங்களாக நடைபெற்று வந்த இந்த பராமரிப்பு பணியின்போது'); 52 ('கடந்த 9 மாதங்களாக நடைபெற்று வந்த இந்த பராமரிப்பு பணியின்போது'); 108 ('முன்னதாக, 108 திவ்ய தேசங்களில் முதன்மையான ஸ்ரீரங்கம் ரெங்கநா')
+  reel_script has the day word 'இன்று' with no date - write the day as an explicit date (e.g. 'டிசம்பர் 15'), counted from the article's PUBLISHED day
+  hl1 is 42 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
 ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
-  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 3 problems
-  The article says the Yatri Nivas reopens 'from Wednesday' (புதன்கிழமை) but never gives the date 17 December; the draft states 'டிசம்பர் 17' as a fact in the headline, reel_script, slides_spec and caption, which is an invented date.
-  The caption states the year as 2026 ('டிசம்பர் 17, 2026'), which does not appear in the article.
-  The reel_script and slides say the Vaikunta Ekadasi festival runs until 'டிசம்பர் 30', but the article gives 'டிச. 30' without a year; combined with the invented 17 date, the Wednesday-to-date mapping is unsupported.
-claude rewrite 1 anthropic/claude-haiku-5-5: 3 problems
-  fact-check: The article says the Yatri Nivas reopens 'from Wednesday' (புதன்கிழமை) but never gives the date 17 December; the draft states 'டிசம்பர் 17' as a fact in the headline, reel_script, slides_spec and caption, which is an invented date.
-  fact-check: The caption states the year as 2026 ('டிசம்பர் 17, 2026'), which does not appear in the article.
-  fact-check: The reel_script and slides say the Vaikunta Ekadasi festival runs until 'டிசம்பர் 30', but the article gives 'டிச. 30' without a year; combined with the invented 17 date, the Wednesday-to-date mapping is unsupported.
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~3271 tokens, model takes 4096 - not sent
+free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~3271 tokens, model takes 4096 - not sent
 ok anthropic/claude-haiku-5-5
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free fact-check unavailable, using Claude: no free model answered: None
 ok anthropic/claude-haiku-5-5
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+factcheck by anthropic/claude-haiku-5-5: 3 problems
+  The caption's 'ஹனுமன் ஜெயந்தி' paragraph is fine, but the reel_script and slides say the 6.30–8.30 pm session is at ஸ்ரீ வியாஸராஜர் பஜனை மடத்தில and the 7–8 am session is also not explicitly placed; this is consistent with the article, so no issue there.
+  The reel_script omits the article's key speaker fact-check point only partially; however, a more concrete problem: the reel_script says 'ஜனவரி 13ஆம் தேதி வரை தினமும் கம்பராமாயண சொற்பொழிவு நடைபெறுகிறது' and then 'காலை 7 மணி முதல் 8 மணி வரை திருப்பாவை உபன்யாசமும் உஞ்சவிருத்தியும் நடைபெறும்' — the article says the speech was given 'நேற்று' and the draft's reel_script states 'மாலை 6.30 மணி முதல் 8.30 மணி வரை' without noting the time is evening, which matches; so this is not an error.
+  The reel_script calls the speech 'பேச்சு' attributed as 'அவர் வலியுறுத்தினார்' — consistent with the article.
 claude rewrite 2 anthropic/claude-haiku-5-5: 3 problems
-  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): சமயபுரம் ('திருச்சி மாவட்டத்தில் உள்ள ஸ்ரீரங்கம், திருவானைக்காவல், சமயப'); திருவானைக்காவல் ('திருச்சி மாவட்டத்தில் உள்ள ஸ்ரீரங்கம், திருவானைக்காவல், சமயப'); 11 ('சுமார் ஆயிரம் பேர் ஒரே நேரத்தில் தங்கும் வசதி கொண்ட இவ்விடுத'); 108 ('முன்னதாக, 108 திவ்ய தேசங்களில் முதன்மையான ஸ்ரீரங்கம் ரெங்கநா')
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~3674 tokens, model takes 4096 - not sent
-free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~3674 tokens, model takes 4096 - not sent
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
-free fact-check unavailable, using Claude: no free model answered: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. P
+  fact-check: The caption's 'ஹனுமன் ஜெயந்தி' paragraph is fine, but the reel_script and slides say the 6.30–8.30 pm session is at ஸ்ரீ வியாஸராஜர் பஜனை மடத்தில and the 7–8 am session is also not explicitly placed; this is consistent with the article, so no issue there.
+  fact-check: The reel_script omits the article's key speaker fact-check point only partially; however, a more concrete problem: the reel_script says 'ஜனவரி 13ஆம் தேதி வரை தினமும் கம்பராமாயண சொற்பொழிவு நடைபெறுகிறது' and then 'காலை 7 மணி முதல் 8 மணி வரை திருப்பாவை உபன்யாசமும் உஞ்சவிருத்தியும் நடைபெறும்' — the article says the speech was given 'நேற்று' and the draft's reel_script states 'மாலை 6.30 மணி முதல் 8.30 மணி வரை' without noting the time is evening, which matches; so this is not an error.
+  fact-check: The reel_script calls the speech 'பேச்சு' attributed as 'அவர் வலியுறுத்தினார்' — consistent with the article.
 ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 1 problems
-  The reel_script and caption say the 'Yatri Nivas' complex was built in 2015 under Jayalalithaa's rule, but the article says it was built in 2015 under Jayalalithaa's tenure - this matches; however the reel_script says 'மேற்கூரை பூச்சு பெயர்ந்து விழுவதாகப் புகார்' and then the caption says the complex was 'தற்காலிகமாக மூடப்பட்டது' (temporarily closed) which is not stated in the article as a result of the complaint, only that the article says it was temporarily closed - acceptable; however the caption's sentence 'மின்சார பணிகள் முடியாததால்' is correct; the main issue: the reel_script claims the 10 crore repair work was done 'மேற்கொள்ளப்பட்டன' by 'பொதுப்பணித்துறை' - matches; the reel_script's 'கட்டுமானப் பணிகள் முடிந்தபோதும்' matches. Remaining problem: the reel_script and slides say the complex was 'கட்டப்பட்டது' with 'வெளியூர் பக்தர்களுக்குக் குறைந்த கட்டணத்தில் தங்குமிடமாக' - matches. Overall, the substantive issue found is that the slides_spec line 'ரெங்கநாதர் கோயில் நிர்வாகத்தின் கட்டுப்பாட்டில் உள்ளது' is accurate, but the reel_script omits the fact that the complex was built to serve Trichy-bound devotees for their convenience, which is a minor omission rather than a missing key fact.
+factcheck by anthropic/claude-haiku-5-5: 3 problems
+  reel_script says the 6th day of Pagal Pathu was 'today' implicitly? No - the main issue: reel_script states the Sorga Vasal (Paramapada Vasal) opening is on the 20th at 4:00 AM, which matches, but the reel_script says the 6th day abhishekam happened 'பகல் பத்து உற்சவத்தின் 6ம் நாளில்' while the article says it was 'நேற்று' (yesterday) - date context is lost, which is acceptable only if not claimed as a fixed date.
+  caption and reel_script omit that the Sorga Vasal is the Paramapada Vasal opening and the article says ராப்பத்து உற்சவம் begins on the 20th, which the draft states consistently; no clear factual error found beyond the note that the article's 'திரளான பக்தர்கள்' was described as 'கரூர் மற்றும் சுற்றுவட்டார பகுதிகளை' and the draft's 'சுற்றுவட்டார பக்தர்கள்' is an equivalent paraphrase, so no real problem.
+  The slides_spec hl2 'பகல் பத்து' headline text '19, 20 தேதிகளில் முக்கிய' is an ungrammatical, incomplete Tamil phrase with no clear meaning.
+claude rewrite 2 anthropic/claude-haiku-5-5: 3 problems
+  fact-check: reel_script says the 6th day of Pagal Pathu was 'today' implicitly? No - the main issue: reel_script states the Sorga Vasal (Paramapada Vasal) opening is on the 20th at 4:00 AM, which matches, but the reel_script says the 6th day abhishekam happened 'பகல் பத்து உற்சவத்தின் 6ம் நாளில்' while the article says it was 'நேற்று' (yesterday) - date context is lost, which is acceptable only if not claimed as a fixed date.
+  fact-check: caption and reel_script omit that the Sorga Vasal is the Paramapada Vasal opening and the article says ராப்பத்து உற்சவம் begins on the 20th, which the draft states consistently; no clear factual error found beyond the note that the article's 'திரளான பக்தர்கள்' was described as 'கரூர் மற்றும் சுற்றுவட்டார பகுதிகளை' and the draft's 'சுற்றுவட்டார பக்தர்கள்' is an equivalent paraphrase, so no real problem.
+  fact-check: The slides_spec hl2 'பகல் பத்து' headline text '19, 20 தேதிகளில் முக்கிய' is an ungrammatical, incomplete Tamil phrase with no clear meaning.
+ok anthropic/claude-haiku-5-5
 claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
-  fact-check: The reel_script and caption say the 'Yatri Nivas' complex was built in 2015 under Jayalalithaa's rule, but the article says it was built in 2015 under Jayalalithaa's tenure - this matches; however the reel_script says 'மேற்கூரை பூச்சு பெயர்ந்து விழுவதாகப் புகார்' and then the caption says the complex was 'தற்காலிகமாக மூடப்பட்டது' (temporarily closed) which is not stated in the article as a result of the complaint, only that the article says it was temporarily closed - acceptable; however the caption's sentence 'மின்சார பணிகள் முடியாததால்' is correct; the main issue: the reel_script claims the 10 crore repair work was done 'மேற்கொள்ளப்பட்டன' by 'பொதுப்பணித்துறை' - matches; the reel_script's 'கட்டுமானப் பணிகள் முடிந்தபோதும்' matches. Remaining problem: the reel_script and slides say the complex was 'கட்டப்பட்டது' with 'வெளியூர் பக்தர்களுக்குக் குறைந்த கட்டணத்தில் தங்குமிடமாக' - matches. Overall, the substantive issue found is that the slides_spec line 'ரெங்கநாதர் கோயில் நிர்வாகத்தின் கட்டுப்பாட்டில் உள்ளது' is accurate, but the reel_script omits the fact that the complex was built to serve Trichy-bound devotees for their convenience, which is a minor omission rather than a missing key fact.
+  reel_script leaves out the headline's key number(s) 7 (date / time / count / amount) - say them; shorten by dropping repetition and side details instead
 ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 3 problems
-  The article says the Yatri Nivas reopens for devotees and the public (பக்தா்கள் மற்றும் பொதுமக்கள்), but slide 1 and the reel_script call it only for devotees' use in a way that is slightly narrower; the caption's '📍' footer and slide wording are otherwise consistent.
-  The slides_spec line 'பக்தர்களின் பயன்பாட்டுக்கு' and the phrase 'புதன்கிழமை முதல் பக்தர்களின்' is an incomplete sentence in slide 1 (it is cut off and has no clear meaning on its own).
-  The caption header and body say 'பக்தர்களுக்குத் திறப்பு' while the article's main point is opening for devotees and the public; the reel_script omits the important fact that the building is open to the general public as well as devotees in the same sentence where it is described.
-claude rewrite 2 anthropic/claude-haiku-5-5: 3 problems
-  fact-check: The article says the Yatri Nivas reopens for devotees and the public (பக்தா்கள் மற்றும் பொதுமக்கள்), but slide 1 and the reel_script call it only for devotees' use in a way that is slightly narrower; the caption's '📍' footer and slide wording are otherwise consistent.
-  fact-check: The slides_spec line 'பக்தர்களின் பயன்பாட்டுக்கு' and the phrase 'புதன்கிழமை முதல் பக்தர்களின்' is an incomplete sentence in slide 1 (it is cut off and has no clear meaning on its own).
-  fact-check: The caption header and body say 'பக்தர்களுக்குத் திறப்பு' while the article's main point is opening for devotees and the public; the reel_script omits the important fact that the building is open to the general public as well as devotees in the same sentence where it is described.
-ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
-  slide 1 line 2 longer than 60 characters
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): சமயபுரம் ('திருச்சி மாவட்டத்தில் உள்ள ஸ்ரீரங்கம், திருவானைக்காவல், சமயப'); திருவானைக்காவல் ('திருச்சி மாவட்டத்தில் உள்ள ஸ்ரீரங்கம், திருவானைக்காவல், சமயப'); 11 ('சுமார் ஆயிரம் பேர் ஒரே நேரத்தில் தங்கும் வசதி கொண்ட இவ்விடுத'); 108 ('முன்னதாக, 108 திவ்ய தேசங்களில் முதன்மையான ஸ்ரீரங்கம் ரெங்கநா')
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
-proofread skipped: no free model answered: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.","type":"invalid_request_error","code":"json_validate_failed","failed_generation":""}}
-
-viral: caption - ஸ்ரீரங்கம் யாத்ரி நிவாஸ் 9 மாதங்களுக்கு பின் மீண்டும் திறப்பு
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~4465 tokens, model takes 4096 - not sent
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~2994 tokens, model takes 4096 - not sent
+free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~2994 tokens, model takes 4096 - not sent
 ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
-  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-hl1 shortened at a natural break: 'ஸ்ரீரங்கம் யாத்ரி நிவாஸ் மீண்டும் திறப்பு' -> 'ஸ்ரீரங்கம் யாத்ரி மீண்டும் திறப்பு'
+factcheck by anthropic/claude-haiku-5-5: 2 problems
+  The draft says the speech was delivered on December 15 (டிசம்பர் 15), but the article only says 'நேற்று' (yesterday) without giving the date; the date is not in the article
+  The draft says the event is 'ஹனுமன் ஜெயந்தியை முன்னிட்டு' organized by the Bhakta Peravai, which matches, but the reel_script says the discourse is held at 'ஸ்ரீ வியாஸராஜர் பஜனை மடத்தில்' which matches; no error there. However, the reel_script and slides say 'உஞ்சவிருத்தியும் நடைபெறும்' and 'திருப்பாவை உபன்யாசமும்' as separate items, which is accurate; no problem found there
+claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
+  fact-check: The draft says the speech was delivered on December 15 (டிசம்பர் 15), but the article only says 'நேற்று' (yesterday) without giving the date; the date is not in the article
+  fact-check: The draft says the event is 'ஹனுமன் ஜெயந்தியை முன்னிட்டு' organized by the Bhakta Peravai, which matches, but the reel_script says the discourse is held at 'ஸ்ரீ வியாஸராஜர் பஜனை மடத்தில்' which matches; no error there. However, the reel_script and slides say 'உஞ்சவிருத்தியும் நடைபெறும்' and 'திருப்பாவை உபன்யாசமும்' as separate items, which is accurate; no problem found there
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok groq/openai/gpt-oss-20b (2s)
-factcheck by groq/openai/gpt-oss-20b: 1 problems
-  Caption states the opening date as "December 16", which is not mentioned in the article.
-claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
-  fact-check: Caption states the opening date as "December 16", which is not mentioned in the article.
+proofread skipped: no free model answered: None
+viral: caption - அவிநாசியில் ஜனவரி 13 வரை கம்பராமாயண சொற்பொழிவு: திருச்சி கல்யாணராமன் பேச்சு
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+ok anthropic/claude-haiku-5-5
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-20b` in organization `org
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
-proofread skipped: no free model answered: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.","type":"invalid_request_error","code":"json_validate_failed","failed_generation":""}}
-
-viral: caption - ஸ்ரீரங்கம் யாத்ரி நிவாஸ் மீண்டும் பக்தர்கள் பயன்பாட்டுக்கு திறப்பு
+free fact-check unavailable, using Claude: no free model answered: None
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 3 problems
+  reel_script has the day word 'இன்று' with no date - write the day as an explicit date (e.g. 'டிசம்பர் 15'), counted from the article's PUBLISHED day
+  caption has the day word 'இன்று' with no date - write the day as an explicit date (e.g. 'டிசம்பர் 15'), counted from the article's PUBLISHED day
+  reel_script has 58 words; need 63-103 (the key facts once each, in about 40-60 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-20b` in organization `org
+proofread skipped: no free model answered: None
+viral: caption - ஸ்ரீரங்கம் கோவிலில் வைகுண்ட ஏகாதசி 7ம் நாள்: நம்பெருமாள் ரோஜா பட்டில் காட்சி
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 3 problems
+  The article gives the dates only as the 19th and the 20th without naming a month; the draft adds 'டிசம்பர்' (December) to both dates, which is not stated in the article.
+  The reel_script says the Sorga Vasal opens 'before' (அதற்கு முன்) the Mohini alankaram on Dec 19 is described as occurring 'before' the opening, but the article lists the 19th event first and the Sorga Vasal opening on the 20th; the sentence order implies the Mohini alankaram is before the opening, which is consistent, so this is not a problem, but the caption and reel_script both state 'டிசம்பர்' which is the invented month detail already noted.
+  The reel_script states the 6th-day abhishekam and the Sriranga alankaram darshan as if they were the same event's sequence; the article says the 6th day was 'நேற்று' (yesterday) and the darshan followed it, which is faithful, but the reel_script omits that the abhishekam was for the moolavar and utsavar with fragrant substances as an event of the 6th day, which it does include; no omission.
+claude rewrite 3 anthropic/claude-haiku-5-5: 3 problems
+  fact-check: The article gives the dates only as the 19th and the 20th without naming a month; the draft adds 'டிசம்பர்' (December) to both dates, which is not stated in the article.
+  fact-check: The reel_script says the Sorga Vasal opens 'before' (அதற்கு முன்) the Mohini alankaram on Dec 19 is described as occurring 'before' the opening, but the article lists the 19th event first and the Sorga Vasal opening on the 20th; the sentence order implies the Mohini alankaram is before the opening, which is consistent, so this is not a problem, but the caption and reel_script both state 'டிசம்பர்' which is the invented month detail already noted.
+  fact-check: The reel_script states the 6th-day abhishekam and the Sriranga alankaram darshan as if they were the same event's sequence; the article says the 6th day was 'நேற்று' (yesterday) and the darshan followed it, which is faithful, but the reel_script omits that the abhishekam was for the moolavar and utsavar with fragrant substances as an event of the 6th day, which it does include; no omission.
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~3035 tokens, model takes 4096 - not sent
+proofread skipped: no free model answered: groq allam-2-7b: prompt ~3035 tokens, model takes 4096 - not sent
+viral: caption - கரூர் அபய பிரதான ரங்கநாதர் கோவிலில் வைகுண்ட ஏகாதசி விழா: டிசம்பர் 20 அதிகாலை 4 ம
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok anthropic/claude-haiku-5-5
 ok anthropic/claude-haiku-5-5
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
 Cloudflare R2 refused (R2 daily safety limit reached for trichy360 (299 MB, 45 files today) - R2 is skipped until tomorrow (free tier protected)) - trying Cloudinary
+ok anthropic/claude-haiku-5-5
 image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-images made: 2 for 'Srirangam Yatri Nivas reopens after 9 mo'
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-20b` in organization `org
-switching away from groq/openai/gpt-oss-20b for 10 min
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
-proofread skipped: no free model answered: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.","type":"invalid_request_error","code":"json_validate_failed","failed_generation":""}}
-
-viral: caption - ஸ்ரீரங்கம் யாத்ரி நிவாஸ் பக்தர்கள், பொதுமக்கள் பயன்பாட்டுக்கு திறப்பு
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~2640 tokens, model takes 4096 - not sent
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261217-0038","first":"RN-520"}
+images made: 2 for 'Kambaramayana discourse in Avinashi unti'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261217-0136","first":"RN-522"}
 posting job started at once
-ok anthropic/claude-haiku-5-5
-ok anthropic/claude-haiku-5-5
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-images made: 2 for 'Srirangam Yatri Nivas opens for devotees'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261217-0039","first":"RN-521"}
 earlier stories still waiting for images: []
 instagram check: 50 recent posts read from the page
 pick round: only the picked links are written (research_free/pick.py)
-manual link added: https://www.dinamalar.com/news/tamil-nadu-news/srirangam-yatri-niwas-re-opens/4405564
-manual link added: https://tamil.indianexpress.com/tamilnadu/srirangam-yatri-nivas-reopens-after-nine-months-renovation-room-booking-details-12915584
-manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/15/srirangam-yatri-nivas-opens-for-devotees-starting-today
+manual link added: https://www.dinamalar.com/news/tamil-nadu-district-news-tiruppur/don-t-be-addicted-to-money-trichy-kalyanaraman/4405749
+manual link added: https://www.dinamalar.com/news/tamil-nadu-district-news-karur/abhaya-pramukh-swamis-grace-in-srirangam-ranganatha-decoration/4404950
+manual link added: https://www.thanthitv.com/news/tamilnadu/draped-in-rose-colored-silk-with-a-hair-bun-adorned-like-pearlsour-perumal-is-the-very-embodiment-of-beauty
 candidate filter: collected=3
 to write: 3 Trichy district candidates (max 3 stories)
 round: top 3 of 3 candidates
 candidates waiting: 3 Trichy; time left 79 min
-try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
-try (N) manual=True: https://tamil.indianexpress.com/tamilnadu/srirangam-yatri-ni
-try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/srirangam-yat
+try (N) manual=True: https://www.thanthitv.com/news/tamilnadu/draped-in-rose-colo
+try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-district-news-karu
+try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-district-news-tiru
 auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})
 posting job started at once
-NOT filed (N) ஸ்ரீரங்கம் யாத்ரி நிவாஸ் மீண்டும் திறப்பு: duplicate after write
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})
-candidate loop ended: left 0, tried={'N': 3}, done={'N': 2}, time left 78 min
-filed: 2 Trichy district stories (target 3), reels only
+NOT filed (N) Srirangam Perumal Temple | ரோஜா வண்ண பட்டுடுத்தி ம: duplicate after write
+NOT filed (N) ஸ்ரீரங்கம் ரங்கநாதர் அலங்காரத்தில் அபய பிரதான சுவா: not Trichy district news (the story's first lines name another place and no Trichy place)
+candidate loop ended: left 0, tried={'N': 3}, done={'N': 1}, time left 78 min
+filed: 1 Trichy district stories (target 3), reels only
 queue: 0 news waiting to be written
 All News sheet: {"ok":true,"added":3,"updated":0} 
-stories: 2
+stories: 1
