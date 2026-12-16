@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-16T20:34+05:30",
- "posts_measured": 526,
+ "updated": "2026-12-17T00:33+05:30",
+ "posts_measured": 529,
  "topic_weight": {
-  "accident": 0.79,
-  "crime": 1.07,
+  "accident": 0.8,
+  "crime": 1.08,
   "power_cut": 1.38,
-  "civic": -0.4,
-  "education": -0.5,
-  "sports_culture": -0.35,
-  "politics": -0.05,
+  "civic": -0.39,
+  "education": -0.42,
+  "sports_culture": -0.34,
+  "politics": -0.04,
   "weather": -0.5,
-  "temple": -0.14,
+  "temple": -0.2,
   "poultry_agri": -0.5,
-  "jobs": 1.01
+  "jobs": 1.5
  },
  "topic_10k_share": {
   "accident": 0.05,
@@ -33,12 +33,12 @@
   "crime": 129,
   "power_cut": 35,
   "civic": 61,
-  "education": 21,
+  "education": 22,
   "sports_culture": 7,
   "politics": 67,
   "weather": 13,
-  "temple": 48,
-  "poultry_agri": 35,
+  "temple": 49,
+  "poultry_agri": 36,
   "jobs": 6
  },
  "best_hours_ist": [
@@ -55,13 +55,13 @@
  ],
  "avg_watch_s": 7.4,
  "best_topics": [
+  "jobs",
   "power_cut",
-  "crime",
-  "jobs"
+  "crime"
  ],
  "weak_topics": [
-  "education",
-  "weather"
+  "weather",
+  "poultry_agri"
  ],
  "engine": {
   "topic": {
@@ -489,31 +489,31 @@
    "power_cut"
   ],
   "ratio": {
-   "crime": 2.14,
-   "power_cut": 2.18,
-   "politics": 0.82,
-   "accident": 1.3,
+   "politics": 0.81,
+   "crime": 2.13,
+   "accident": 1.29,
+   "power_cut": 1.99,
    "temple": 0.56,
-   "civic": 0.73,
-   "poultry_agri": 0.61,
-   "education": 0.67,
-   "weather": 1.37
+   "civic": 0.72,
+   "poultry_agri": 0.62,
+   "education": 0.64,
+   "weather": 1.36
   },
   "n": {
-   "crime": 106,
-   "power_cut": 29,
    "other": 46,
    "politics": 56,
+   "crime": 104,
    "accident": 37,
-   "temple": 44,
+   "power_cut": 27,
+   "temple": 45,
    "sports_culture": 6,
    "civic": 55,
-   "poultry_agri": 15,
-   "education": 18,
+   "poultry_agri": 16,
+   "education": 19,
    "weather": 12,
    "jobs": 3
   },
-  "page_median": 752.0,
+  "page_median": 756.0,
   "days": 30,
   "min_ratio": 1.5,
   "min_n": 8
