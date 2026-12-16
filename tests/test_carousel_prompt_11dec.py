@@ -11,7 +11,6 @@ sys.path.insert(0, str(ROOT / "research_free"))
 sys.path.insert(0, str(ROOT / "poster"))
 import collect      # noqa: E402
 import imagegen      # noqa: E402
-import realphoto      # noqa: E402
 
 
 class CarouselPrompt(unittest.TestCase):
@@ -24,7 +23,6 @@ class CarouselPrompt(unittest.TestCase):
                 mock.patch.object(collect, "carousel_story", return_value=carousel), \
                 mock.patch.object(collect, "reuse_images", return_value=[]), \
                 mock.patch.object(collect, "_upload_image", side_effect=lambda b: "https://cdn.example/p.jpg"), \
-                mock.patch.object(realphoto, "for_story", return_value=([], "")), \
                 mock.patch.object(imagegen, "generate_wide", return_value=b"jpg"), \
                 mock.patch.object(imagegen, "generate", return_value=b"jpg"), \
                 mock.patch.object(imagegen, "matches", return_value=True):

@@ -1342,7 +1342,7 @@ def final_caption(row):
     body = re.sub(r"\n{3,}", "\n\n", body)
     tail = tags if (rule_set or prof) else tags[1:] + [TAG]      # owner 13 Dec: #<Page>360 first, then city, topic, area, Tamil
     cap = body + "\n\n" + " ".join(tail)
-    if CONFIG.get("ai_label", True) and "AI" not in cap.split("#")[0][-300:]:
+    if CONFIG.get("ai_label", True) and row_has_ai_pictures(row) and "AI" not in cap.split("#")[0][-300:]:      # owner 16 Dec: only a story with AI pictures
         lines = cap.split("\n")
         idx = max([i for i, l in enumerate(lines) if l.strip().startswith("#")] or [len(lines)])
         if idx < len(lines):
@@ -1408,7 +1408,7 @@ def fit_caption(cap, limit=CAPTION_LIMIT):
     lines = cap.split("\n")
     j = next((i for i, l in enumerate(lines) if l.strip().startswith("#")), len(lines))      # the hashtags and everything after stay
     while j > 0 and (not lines[j - 1].strip() or (re.search(r"[A-Za-z]{3,}", lines[j - 1]) and not re.search(r"[\u0B80-\u0BFF]", lines[j - 1]))
-                     or lines[j - 1].startswith(("\u2696\uFE0F", "\U0001F499"))):
+                     or lines[j - 1].startswith(("\u2696\uFE0F", "\U0001F499")) or lines[j - 1] == AI_LINE):
         j -= 1      # the English search line and the legal lines (owner 16 Dec, research_free/legal.py) just above the hashtags stay too
     body = "\n".join(lines[:j]).rstrip()
     tail = "\n".join(lines[j:]).strip("\n")
@@ -1436,6 +1436,18 @@ def ai_link(url):
 def bare_link(url):
     """the picture's real address (the "#ai" mark removed) - what is downloaded or sent anywhere"""
     return str(url).split("#", 1)[0]
+
+
+def row_has_ai_pictures(row):
+    """owner 16 Dec (AI label on): the story's pictures include one the AI made (its link carries "#ai"), or it is a power cut with the
+    owner's pictures (labelled "AI Illustration" in the reel since 13 Dec) - then the caption and carousel carry the AI line"""
+    if is_power_cut(row):
+        return True
+    try:
+        urls = json.loads(row.get("images") or "[]")
+    except Exception:
+        return False
+    return any(str(u).endswith(AI_MARK) for u in urls if isinstance(u, str))
 
 
 def ai_pictures(row, images):
@@ -1536,7 +1548,7 @@ def render_carousel(row, spec, work):
     (work / "spec.json").write_text(json.dumps(spec, ensure_ascii=False))
     raw, final = work / "raw", work / "final"
     cmd = [sys.executable, str(KIT / "render_photo.py"), str(work / "spec.json"), str(work), str(raw)]
-    if CONFIG.get("ai_label", True):
+    if CONFIG.get("ai_label", True) and row_has_ai_pictures(row):      # owner 16 Dec: the label only on AI pictures
         cmd.append("--ai-label")
     subprocess.run(cmd, check=True)
     subprocess.run([sys.executable, str(KIT / "overlay_logo_v2.py"), str(LOGO), str(raw), str(final)], check=True)
@@ -4298,26 +4310,7 @@ def auto_images():
             break
         work = OUT / r["story_id"]
         work.mkdir(parents=True, exist_ok=True)
-        try:      # owner 31 Oct: the source article's own relevant photo first (enhanced when small); else the AI pictures below
-            import realphoto
-            pics, credit = realphoto.for_story(r.get("source") or "", r.get("headline_en") or "", n=len(prompts), log=log)
-            if pics:
-                urls = []
-                for k, b in enumerate(pics, 1):
-                    f = work / f"real_{k}.jpg"
-                    f.write_bytes(b)
-                    urls.append(upload(f, "image"))
-                res = bridge_post("setImages", {"row": r["row"], "story_id": r["story_id"], "images": urls})
-                if isinstance(res, dict) and res.get("ok") is False:      # owner 14 Dec: the next run tries the real photos again
-                    log("real photos not saved in the Sheet - tried again in the next run:", r["story_id"])
-                    continue
-                log("real photos queued:", r["story_id"], len(urls), credit)
-                continue
-            if getattr(realphoto, "NEEDS_RETRY", [False])[0] and age_hours(r) < float(CONFIG.get("real_photo_wait_hours", 2)):
-                log("real photo check out of free quota - the article's photo is tried again next run (no AI pictures yet):", r["story_id"])
-                continue      # owner 2 Nov (review): one Gemini 429 used to replace the real photo with AI art for good
-        except Exception as e:
-            log("real photo step skipped:", r.get("story_id"), str(e)[:120])
+        # owner 16 Dec: the source article's photos are never used (copyright) - every story gets AI pictures only
         kept = autoimg_state(r["story_id"])      # owner 14 Dec: made / uploaded in an earlier run - used again, never made twice
         if wide_news(r, full) and not (kept["urls"] or kept["files"]):      # owner 10 Dec: a carousel news gets ONE wide carousel picture, not the reel's tall picture
             try:

@@ -114,6 +114,40 @@ class CaptionLine(unittest.TestCase):
         self.assertIn(legal.SUICIDE_HELP_TA, c)
 
 
+class AiLabel(unittest.TestCase):
+    """owner 16 Dec: the visible AI line is on - only for a story whose pictures the AI made; YouTube declares synthetic media"""
+    def setUp(self):
+        p = mock.patch.dict(post.CONFIG, {"keywords": False, "ai_label": True})
+        p.start()
+        self.addCleanup(p.stop)
+
+    def test_ai_pictures_get_the_ai_line_above_the_hashtags(self):
+        c = post.final_caption(dict(ROW, headline_ta="பள்ளியில் விழா", caption="🏫 பள்ளியில் விழா\n#School",
+                                    images='["https://cdn.example/a.jpg#ai"]'))
+        self.assertIn(post.AI_LINE, c)
+        self.assertLess(c.find(post.AI_LINE), c.find("#"))
+
+    def test_no_ai_picture_no_ai_line(self):
+        c = post.final_caption(dict(ROW, headline_ta="பள்ளியில் விழா", caption="🏫 பள்ளியில் விழா\n#School", images='["https://cdn.example/a.jpg"]'))
+        self.assertNotIn(post.AI_LINE, c)
+
+    def test_the_page_config_has_it_on(self):
+        import json
+        self.assertTrue(json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8")).get("ai_label"))
+
+    def test_a_too_long_caption_keeps_the_ai_line(self):
+        long = "பள்ளியில் விழா\n\n" + "மாணவர்கள் பங்கேற்றனர். " * 160 + "\n#School"
+        c = post.final_caption(dict(ROW, headline_ta="பள்ளியில் விழா", caption=long, images='["https://cdn.example/a.jpg#ai"]'))
+        self.assertLessEqual(post.ig_len(c), post.CAPTION_LIMIT)
+        self.assertIn(post.AI_LINE, c)
+
+    def test_youtube_declares_synthetic_media(self):
+        src = (ROOT / "poster" / "ytupload.py").read_text(encoding="utf-8")
+        self.assertIn('"containsSyntheticMedia": SYNTHETIC[0]', src)
+        import ytupload
+        self.assertTrue(ytupload.SYNTHETIC[0])
+
+
 class IdentityProtection(unittest.TestCase):
     def test_adult_sexual_offence_victim_place_is_held(self):
         d = {"tamil_headline": "பெண் பாலியல் வன்கொடுமை: இளைஞர் கைது", "reel_script": "நகர் அருகே உள்ள கிராமத்தில் பெண் பாலியல் வன்கொடுமை.",

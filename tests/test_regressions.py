@@ -895,10 +895,6 @@ class ReviewFixes2Nov(unittest.TestCase):
         self.assertIn("LIMIT.pop(PAGE, None)", src)
 
     def test_photo_fixes(self):
-        rp = (ROOT / "research_free" / "realphoto.py").read_text(encoding="utf-8")
-        self.assertIn("if x1 > 0 and y1 > 0]", rp)      # marks inside the kept photo are removed
-        self.assertIn("NEEDS_RETRY[0] = True", rp)
-        self.assertIn("real photo check out of free quota", (ROOT / "poster" / "post.py").read_text(encoding="utf-8"))
         r4 = (ROOT / "reel" / "reel4.py").read_text(encoding="utf-8")
         self.assertIn("h.style.opacity=(t<D.hook_end)?(1-hout):0;", r4)      # headline from frame 0
         self.assertIn("ffmpeg encoder failed", r4)
@@ -1045,8 +1041,6 @@ class IndependentReviewFixes(unittest.TestCase):
         self.assertEqual(y.count("if: always() && github.event_name == 'schedule' && env.BRIDGE_URL != ''"), 2)
         pc = (ROOT / "research_free" / "powercut.py").read_text(encoding="utf-8")
         self.assertIn("tries < most", pc)      # owner 11 Dec: 4 tries for a writer failure, 2 for another refusal
-        rp = (ROOT / "research_free" / "realphoto.py").read_text(encoding="utf-8")
-        self.assertIn("never a stale flag from the story before", rp)
         self.assertIn("source: r.source", (ROOT / "apps_script" / "Code.gs").read_text(encoding="utf-8"))
 
 

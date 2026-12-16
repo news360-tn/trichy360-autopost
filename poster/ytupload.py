@@ -286,11 +286,17 @@ def access_token(page):
     return r.json()["access_token"]
 
 
+SYNTHETIC = [True]      # set from config youtube "synthetic_media" (default on) in catchup()
+
+
 def upload(token, path, title, description, tags, privacy):
     """resumable upload (YouTube Data API v3 videos.insert); returns the video id"""
     meta = {"snippet": {"title": title[:100], "description": description[:4900], "tags": [t.strip() for t in tags.split(",") if t.strip()][:15],
                         "categoryId": "25", "defaultLanguage": "ta", "defaultAudioLanguage": "ta"},      # 25 = News & Politics; owner 25 Nov: Tamil
-            "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False}}
+            "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False,
+                       # owner 16 Dec: every reel has an AI voice and AI / illustrated pictures - YouTube's altered or synthetic content
+                       # disclosure (support.google.com/youtube/answer/14328491); config youtube "synthetic_media": false switches it off
+                       "containsSyntheticMedia": SYNTHETIC[0]}}
     size = os.path.getsize(path)
     r = requests.post(UPLOAD_URL, params={"uploadType": "resumable", "part": "snippet,status"},
                       headers={"Authorization": "Bearer " + token, "Content-Type": "application/json; charset=UTF-8",
@@ -392,6 +398,7 @@ def catchup(post, now=None):
                 tagline, _, rest = d["description"].partition("\n")
                 d["description"] = (tagline + "\n\n" + src.strip() + "\n" + rest)[:4900]
             tok = access_token(page)
+            SYNTHETIC[0] = bool(s.get("synthetic_media", True))
             vid = upload(tok, path, d["title"], d["description"], d["tags"], s["privacy"])
             st.setdefault("uploads", []).append({"ig": m["id"], "youtube": vid, "day": day, "at": now.isoformat(timespec="seconds"),
                                                  "title": d["title"], **({"daily": True} if m in daily else {})})

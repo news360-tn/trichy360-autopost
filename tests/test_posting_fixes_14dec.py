@@ -22,7 +22,6 @@ import post      # noqa: E402
 import githost      # noqa: E402
 import r2host      # noqa: E402
 import imagegen      # noqa: E402
-import realphoto      # noqa: E402
 
 PAGE = getattr(post, "PAGES", (post.PAGE,))[0]      # news360 has two pages and no PAGES
 ORDINARY = {"story_id": "RN-1203", "headline_ta": "நடைபாதை ஆக்கிரமிப்பு அகற்றம் தொடர்கிறதா", "importance": "High", "notes": "", "category": "சமூகம்"}
@@ -117,7 +116,7 @@ class ImageCap(unittest.TestCase):
                 mock.patch.object(post, "upload", upload), mock.patch.object(post, "log"), mock.patch.object(post, "OUT", post.ALERT_FILE.parent / "out"), \
                 mock.patch.object(post, "owner_powercut_pictures", lambda r: False), mock.patch.object(post, "wide_news", lambda r, f: False), \
                 mock.patch.object(post, "age_hours", lambda r: 0.1), mock.patch.object(post.time, "sleep", lambda s: None), \
-                mock.patch.object(realphoto, "for_story", return_value=([], "")), mock.patch.object(imagegen, "generate", generate), \
+                mock.patch.object(imagegen, "generate", generate), \
                 mock.patch.object(imagegen, "matches", return_value=False), mock.patch.dict(os.environ, {"IMG_MAX_PER_RUN": str(cap)}):
             post.auto_images()
         return calls
