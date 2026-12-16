@@ -1,8 +1,16 @@
-00:32:40 SKIP RN-513 known issue english_in_voice: voice script has English words the voice skips (Services)
-00:32:40 SKIP RN-515 not this district's news (its place is in another district: திருமாந்துறை சுங்கச்சாவடி, பெரம்பலூர் மாவட்டம்)
-00:32:40 story catch-up off (test run or post_stories false)
-00:32:40   youtube upload: trichy: waits (switched off - the channel's Google login was refused (disabled_client); set new YouTube keys to turn it back on)
-00:32:40 2 stories in the queue, ready to post: 0
-00:32:40   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
-00:32:40    RN-513 review= 'Auto' images= 195 spec= 923 pages= ['trichy'] links= '' '' age_h= 11.8 ready= False set_started= True
-00:32:40    RN-515 review= 'Auto' images= 292 spec= 744 pages= ['trichy'] links= '' '' age_h= 7.8 ready= False set_started= True
+00:39:21 SKIP RN-513 known issue english_in_voice: voice script has English words the voice skips (Services)
+00:39:21 SKIP RN-515 not this district's news (its place is in another district: திருமாந்துறை சுங்கச்சாவடி, பெரம்பலூர் மாவட்டம்)
+00:39:21 SKIP RN-521 held: fact-check problems - fact-check: Caption states the opening date as "December 16", which is not mentioned in the article.
+::warning title=Held from posting RN-521::held: fact-check problems - fact-check: Caption states the opening date as "December 16", which is not mentioned in the article.
+00:39:21 story catch-up off (test run or post_stories false)
+00:39:21   youtube upload: trichy: waits (switched off - the channel's Google login was refused (disabled_client); set new YouTube keys to turn it back on)
+00:39:21 4 stories in the queue, ready to post: 1
+00:39:21   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
+00:39:21    RN-513 review= 'Auto' images= 195 spec= 923 pages= ['trichy'] links= '' '' age_h= 11.9 ready= False set_started= True
+00:39:21    RN-515 review= 'Auto' images= 292 spec= 744 pages= ['trichy'] links= '' '' age_h= 8.0 ready= False set_started= True
+00:39:21    RN-520 review= 'Auto' images= 203 spec= 757 pages= ['trichy'] links= '' '' age_h= 0.0 ready= True set_started= True
+00:39:21    RN-521 review= 'Auto' images= 203 spec= 700 pages= ['trichy'] links= '' '' age_h= 0.0 ready= False set_started= True
+00:39:23 publishing quota trichy: 16/50
+00:39:25 instagram duplicate check trichy: 50 recent posts read
+00:39:25    RN-520 waits for prime time (05:45 IST)
+00:39:25 prebuilding ahead of the set start: ['RN-520']
