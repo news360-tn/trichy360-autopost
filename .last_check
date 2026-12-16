@@ -1,15 +1,18 @@
-12:52:35 SKIP RN-498 not this district's news (the headline names another district / town)
-12:52:36 SKIP RN-513 known issue english_in_voice: voice script has English words the voice skips (Services)
-12:52:36 story catch-up off (test run or post_stories false)
-12:52:36   youtube upload: trichy: waits (switched off - the channel's Google login was refused (disabled_client); set new YouTube keys to turn it back on)
-12:52:36 5 stories in the queue, ready to post: 2
-12:52:36 waiting for the news carousel (low-interest news): ['RN-512']
-12:52:36   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
-12:52:36    RN-498 review= 'Auto' images= 300 spec= 753 pages= ['trichy'] links= '' '' age_h= 20.2 ready= False set_started= True
-12:52:36    RN-509 review= 'Auto' images= 292 spec= 807 pages= ['trichy'] links= '' '' age_h= 0.2 ready= True set_started= True
-12:52:36    RN-510 review= 'Auto' images= 195 spec= 955 pages= ['trichy'] links= '' '' age_h= 0.2 ready= True set_started= True
-12:52:36    RN-512 review= 'Auto' images= 98 spec= 714 pages= ['trichy'] links= '' '' age_h= 0.1 ready= True set_started= True
-12:52:36    RN-513 review= 'Auto' images= 195 spec= 923 pages= ['trichy'] links= '' '' age_h= 0.1 ready= False set_started= True
-12:52:38 publishing quota trichy: 15/50
-12:52:39 instagram duplicate check trichy: 50 recent posts read
-12:52:39    RN-509 waits for the 5-minute gap after the last post on ['trichy']
+13:02:38 SKIP RN-498 not this district's news (the headline names another district / town)
+13:02:39 SKIP RN-513 known issue english_in_voice: voice script has English words the voice skips (Services)
+13:02:39 story catch-up off (test run or post_stories false)
+13:02:39   youtube upload: trichy: waits (switched off - the channel's Google login was refused (disabled_client); set new YouTube keys to turn it back on)
+13:02:39 5 stories in the queue, ready to post: 2
+13:02:39 waiting for the news carousel (low-interest news): ['RN-512']
+13:02:39   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
+13:02:39    RN-498 review= 'Auto' images= 300 spec= 753 pages= ['trichy'] links= '' '' age_h= 20.3 ready= False set_started= True
+13:02:39    RN-509 review= 'Auto' images= 292 spec= 807 pages= ['trichy'] links= '' '' age_h= 0.4 ready= True set_started= True
+13:02:39    RN-510 review= 'Auto' images= 195 spec= 955 pages= ['trichy'] links= '' '' age_h= 0.4 ready= True set_started= True
+13:02:39    RN-512 review= 'Auto' images= 98 spec= 714 pages= ['trichy'] links= '' '' age_h= 0.3 ready= True set_started= True
+13:02:39    RN-513 review= 'Auto' images= 195 spec= 923 pages= ['trichy'] links= '' '' age_h= 0.3 ready= False set_started= True
+13:02:39 Instagram had a temporary error - posting again after 5 minutes on trichy - paused until 2026-12-16T07:38 UTC
+13:02:39 Instagram 24-hour limit reached for ['trichy'] - their stories wait (nothing is dropped)
+13:02:41 instagram duplicate check trichy: 50 recent posts read
+13:02:41    RN-510 waits: Instagram's 24-hour post limit is (almost) used on ['trichy']
+13:02:41    RN-509 waits: Instagram's 24-hour post limit is (almost) used on ['trichy']
+13:02:41 nothing new to post now - the ready news is already on Instagram or waits for a limit
