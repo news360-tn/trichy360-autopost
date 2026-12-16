@@ -1,4 +1,4 @@
-01:35:51 1 held news to fix: ['RN-521']
+05:03:21 1 held news to fix: ['RN-522']
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
@@ -11,38 +11,61 @@ fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.5-flash
-fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, plea
-dead for this round: gemini/gemini-3-flash-preview
+fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+poor answer - skipped for 30 min: gemini/gemini-3-flash-preview
 fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
 too large for groq/openai/gpt-oss-120b - skipped for 30 min
 fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
 too large for groq/qwen/qwen3.8-27b - skipped for 30 min
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~22280 tokens, model takes 4096 - not sent
-free models unavailable: no free model answered: groq allam-2-7b: prompt ~22280 tokens, model takes 4096 - not sent
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~22255 tokens, model takes 4096 - not sent
+free models unavailable: no free model answered: groq allam-2-7b: prompt ~22255 tokens, model takes 4096 - not sent
 ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~3261 tokens, model takes 4096 - not sent
-free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~3261 tokens, model takes 4096 - not sent
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 1 problems
-  The caption states the opening date as 'டிசம்பர் 16' (December 16) in the headline, but the article only says the facility opens 'புதன்கிழமை' (Wednesday) and gives no calendar date; the date is an invented detail.
-claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
-  fact-check: The caption states the opening date as 'டிசம்பர் 16' (December 16) in the headline, but the article only says the facility opens 'புதன்கிழமை' (Wednesday) and gives no calendar date; the date is an invented detail.
-ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
-  hl1 is 50 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  reel_script leaves out the headline's key number(s) 16 (date / time / count / amount) - say them; shorten by dropping repetition and side details instead
-ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
-  reel_script leaves out the headline's key number(s) 16 (date / time / count / amount) - say them; shorten by dropping repetition and side details instead
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
-proofread skipped: no free model answered: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.","type":"invalid_request_error","code":"json_validate_failed","failed_generation":""}}
-
-viral: caption - ஸ்ரீரங்கம் யாத்ரி நிவாஸ் டிசம்பர் 16 முதல் பக்தர்களுக்கு திறப்பு
-01:36:21 RN-521 FIXED - posts with the corrected text: ஸ்ரீரங்கம் யாத்ரி நிவாஸ் டிசம்பர் 16 முதல் பக்தர்களுக்கு திறப்பு
+free fact-check unavailable, using Claude: no free model answered: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. P
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 5 problems
+  reel_script says the discourse is 'அவிநாசியில்' (in Avinashi) generally, which is consistent, but the article's key speech point 'மனதை ஒருநிலைப்படுத்தி இறைவனை நம்ப வேண்டும்' and 'தனிப்பட்ட புகழை விரும்பாமல் இறைவனுக்காகச் சேவை' are omitted; more importantly the reel_script states the discourse is 'ஹனுமன் ஜெயந்தியை முன்னிட்டு' as a general event while the article says the Sabha organized it on that occasion, which is acceptable, but the reel_script omits that the discourse is organized by the Avinashi Sri Veera Anjaneyar Bhakta Peravai as its organizer only partly - no error here
+  slides_spec 'ஜனவரி 13 வரை தினமும்' and reel_script 'ஜனவரி 13ஆம் தேதி வரை தினமும் நடைபெறும்' are fine, but the reel_script mentions the morning program 'திருப்பாவை உபன்யாசமும் உஞ்சவிருத்தியும்' which matches the article
+  The reel_script says 'சமீபத்தில் நடந்த சொற்பொழிவில்' (at a recent discourse), whereas the article says the speech was given 'நேற்று' (yesterday) - the timing is imprecise but not a clear factual conflict
+  slides_spec second slide title 'காலை நிகழ்ச்சி' and lines are consistent with the article
+  The caption's 'கலைமாமணி திருச்சி கல்யாணராமனின் கம்பராமாயண தொடர் சொற்பொழிவு' and the rest of the caption match the article
+claude rewrite 1 anthropic/claude-haiku-5-5: 5 problems
+  fact-check: reel_script says the discourse is 'அவிநாசியில்' (in Avinashi) generally, which is consistent, but the article's key speech point 'மனதை ஒருநிலைப்படுத்தி இறைவனை நம்ப வேண்டும்' and 'தனிப்பட்ட புகழை விரும்பாமல் இறைவனுக்காகச் சேவை' are omitted; more importantly the reel_script states the discourse is 'ஹனுமன் ஜெயந்தியை முன்னிட்டு' as a general event while the article says the Sabha organized it on that occasion, which is acceptable, but the reel_script omits that the discourse is organized by the Avinashi Sri Veera Anjaneyar Bhakta Peravai as its organizer only partly - no error here
+  fact-check: slides_spec 'ஜனவரி 13 வரை தினமும்' and reel_script 'ஜனவரி 13ஆம் தேதி வரை தினமும் நடைபெறும்' are fine, but the reel_script mentions the morning program 'திருப்பாவை உபன்யாசமும் உஞ்சவிருத்தியும்' which matches the article
+  fact-check: The reel_script says 'சமீபத்தில் நடந்த சொற்பொழிவில்' (at a recent discourse), whereas the article says the speech was given 'நேற்று' (yesterday) - the timing is imprecise but not a clear factual conflict
+  fact-check: slides_spec second slide title 'காலை நிகழ்ச்சி' and lines are consistent with the article
+  fact-check: The caption's 'கலைமாமணி திருச்சி கல்யாணராமனின் கம்பராமாயண தொடர் சொற்பொழிவு' and the rest of the caption match the article
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
+free fact-check unavailable, using Claude: no free model answered: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. P
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 1 problems
+  The reel_script says the speech was delivered on December 15, but the article only says 'நேற்று' (yesterday) without giving a date; the date is not stated in the article and is an invented detail.
+claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
+  fact-check: The reel_script says the speech was delivered on December 15, but the article only says 'நேற்று' (yesterday) without giving a date; the date is not stated in the article and is an invented detail.
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~3021 tokens, model takes 4096 - not sent
+free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~3021 tokens, model takes 4096 - not sent
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 4 problems
+  Reel script says the discourse is 'ஜனவரி 13 வரை தினமும்' and the slides say 'ஜனவரி 13 வரை தினமும் மாலை' - the article says daily through Jan 13 for both sessions, so the slide's 'மாலை' limits the stated date range incorrectly only if read as evening-only; minor, but the reel's wording 'ஜனவரி 13 வரை தினமும் கம்பராமாயண சொற்பொழிவு' is consistent with the article.
+  Caption calls the Avinashi event 'ஸ்ரீ வியாஸராஜர் பஜனை மடத்தில் ... தொடர் சொற்பொழிவு' - consistent with article, no issue.
+  Reel script says 'சமீபத்திய உரையில்' while the article says 'நேற்று' (yesterday); this is a loose paraphrase of timing but not a factual error.
+  Caption states the speaker 'கலைமாமணி' and the article also does; no problem found in that respect.
+claude rewrite 3 anthropic/claude-haiku-5-5: 4 problems
+  fact-check: Reel script says the discourse is 'ஜனவரி 13 வரை தினமும்' and the slides say 'ஜனவரி 13 வரை தினமும் மாலை' - the article says daily through Jan 13 for both sessions, so the slide's 'மாலை' limits the stated date range incorrectly only if read as evening-only; minor, but the reel's wording 'ஜனவரி 13 வரை தினமும் கம்பராமாயண சொற்பொழிவு' is consistent with the article.
+  fact-check: Caption calls the Avinashi event 'ஸ்ரீ வியாஸராஜர் பஜனை மடத்தில் ... தொடர் சொற்பொழிவு' - consistent with article, no issue.
+  fact-check: Reel script says 'சமீபத்திய உரையில்' while the article says 'நேற்று' (yesterday); this is a loose paraphrase of timing but not a factual error.
+  fact-check: Caption states the speaker 'கலைமாமணி' and the article also does; no problem found in that respect.
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~2921 tokens, model takes 4096 - not sent
+proofread skipped: no free model answered: groq allam-2-7b: prompt ~2921 tokens, model takes 4096 - not sent
+viral: caption - அவிநாசியில் ஜனவரி 13 வரை கம்பராமாயண சொற்பொழிவு: பணத்துக்கு அடிமையாகாதீர்கள்
+05:05:00 RN-522 NOT fixed (try 1 of 2 ): still held: held: fact-check problems - fact-check: The reel_script says the speech was delivered on December 15, but the article only says 'நேற்று' (yesterday) without giving a date; the date is not 
