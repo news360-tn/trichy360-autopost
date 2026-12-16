@@ -46,8 +46,11 @@ class ComputeMust(unittest.TestCase):
 
     def test_learned_json_has_the_measured_list(self):
         d = json.loads((ROOT / "research_free" / "learned.json").read_text(encoding="utf-8"))
-        self.assertIn("power_cut", d["must_topics"]["topics"])
-        self.assertTrue({"crime"} <= set(d["must_topics"]["topics"]))      # crime is the best-watched topic on every page
+        m = d["must_topics"]
+        self.assertIn("power_cut", m["topics"])
+        # 16 Dec: the list is the rule applied to the page's own measured ratios (not a fixed topic - Coimbatore crime fell to 1.34x)
+        want = sorted({k for k, x in m["ratio"].items() if round(x, 1) >= m.get("min_ratio", 1.5)} | {"power_cut"})
+        self.assertEqual(sorted(m["topics"]), want)
 
     def test_insights_job_writes_it(self):
         src = (ROOT / "poster" / "insights.py").read_text(encoding="utf-8")

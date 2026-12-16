@@ -54,7 +54,7 @@ def test_two_day_cut_names_both_days():
     C.apply(d, recent=[], now=NOW)
     assert "டிசம்பர் 14, 15" in d["tamil_headline"], d["tamil_headline"]
     sp = d["slides_spec"] if isinstance(d["slides_spec"], dict) else json.loads(d["slides_spec"])
-    assert len(sp["hl1"]) <= 48 and "மின்தடை" in sp["hl1"], sp
+    assert len(sp["hl1"]) <= 64 and "மின்தடை" in sp["hl1"], sp      # owner 15 Dec: the area is in the headline - the cover fits it to 64 (cutshare._fit)
 
 
 def test_one_day_cut_unchanged():

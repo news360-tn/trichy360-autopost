@@ -84,7 +84,7 @@ def ai_story(head, extra_script=""):
 def test_an_ai_written_cut_gets_the_owner_form():
     d = ai_story(f"{D} பகுதியில் நாளை (டிசம்பர் 15) 26 பகுதிகளில் மின்தடை: காலை 10 – மதியம் 3")
     C.apply(d, now=NOW)
-    assert d["tamil_headline"] == f"{D} மாவட்டத்தில் நாளை (டிசம்பர் 15) மின்தடை"
+    assert d["tamil_headline"].startswith(f"{D} ") and d["tamil_headline"].endswith("பகுதியில் நாளை (டிசம்பர் 15) மின்தடை"), d["tamil_headline"]      # owner 15 Dec: '<district> <main area> பகுதியில் <when> மின்தடை'
     assert d["reel_script"] == voice("நாளை") + " மேலும் செய்திகளுக்கு எங்கள் பக்கத்தை பின்தொடருங்கள்."      # the follow line stays last
     sp = d["slides_spec"]
     assert sp["hl1"] == d["tamil_headline"] and sp["hl2"] == "காலை 10 மணி முதல் மதியம் 3 மணி வரை" and sp["box"] == BOX
