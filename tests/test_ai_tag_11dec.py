@@ -40,8 +40,7 @@ class Marking(unittest.TestCase):
         src = (ROOT / "poster" / "post.py").read_text(encoding="utf-8")
         # owner 14 Dec: the link is kept first (a failed setImages re-uses it) - the wide picture and the normal picture
         self.assertEqual(src.count('u = ai_link(upload(f, "image"))'), 2)
-        real = src[src.index('f = work / f"real_{k}.jpg"'):][:200]
-        self.assertNotIn("ai_link", real)
+        self.assertNotIn('f"real_{k}.jpg"', src)      # owner 16 Dec: the source paper's photos are never used (real-photo code removed)
 
 
 class Stripping(unittest.TestCase):
