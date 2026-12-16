@@ -82,7 +82,8 @@
    "alts": [
     "https://tamil.abplive.com/jobs/private-job-fair-in-trichy-on-december-18-a-great-opportunity-even-for-those-who-have-completed-10th-grade-tnn-281999"
    ],
-   "listed_at": "2026-12-16T08:33:47.442276+05:30"
+   "listed_at": "2026-12-16T08:33:47.442276+05:30",
+   "picked_at": "2026-12-16T12:37:02.817949+05:30"
   },
   "C888b93a": {
    "id": "C888b93a",
@@ -202,7 +203,8 @@
    "category": "பொது",
    "score": 9.0,
    "power_cut": false,
-   "listed_at": "2026-12-16T12:33:48.375935+05:30"
+   "listed_at": "2026-12-16T12:33:48.375935+05:30",
+   "picked_at": "2026-12-16T12:37:02.817943+05:30"
   },
   "C80d15cb": {
    "id": "C80d15cb",
@@ -214,7 +216,8 @@
    "category": "சாலை",
    "score": 8.0,
    "power_cut": false,
-   "listed_at": "2026-12-16T12:33:48.375935+05:30"
+   "listed_at": "2026-12-16T12:33:48.375935+05:30",
+   "picked_at": "2026-12-16T12:37:02.817947+05:30"
   },
   "Cb6acb30": {
    "id": "Cb6acb30",
@@ -737,8 +740,20 @@
    ],
    "sent": false,
    "deadline": "2026-12-16T13:33:48.375935+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 3 of 14 by insights",
+    "ids": [
+     "Cfa611d8",
+     "C80d15cb",
+     "Ce21b1af"
+    ],
+    "at": "2026-12-16T12:37:02.817928+05:30"
+   },
+   "written": [
+    "C80d15cb",
+    "Ce21b1af",
+    "Cfa611d8"
+   ]
   }
  },
  "retry": {
