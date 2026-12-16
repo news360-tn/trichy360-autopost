@@ -1,12 +1,11 @@
-06:11:30 power cut: owner's pictures queued: RN-505 powercut_02, powercut_05, powercut_01, powercut_04, powercut_07
-06:11:33 SKIP RN-498 not this district's news (the headline names another district / town)
-06:11:33 story catch-up off (test run or post_stories false)
-06:11:33   youtube upload: trichy: waits (switched off - the channel's Google login was refused (disabled_client); set new YouTube keys to turn it back on)
-06:11:33 3 stories in the queue, ready to post: 2
-06:11:33   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
-06:11:33    RN-498 review= 'Auto' images= 300 spec= 753 pages= ['trichy'] links= '' '' age_h= 13.5 ready= False set_started= True
-06:11:33    RN-502 review= 'Auto' images= 203 spec= 925 pages= ['trichy'] links= '' '' age_h= 5.6 ready= True set_started= True
-06:11:33    RN-505 review= 'Auto' images= 486 spec= 851 pages= ['trichy'] links= '' '' age_h= 0.0 ready= True set_started= True
-06:11:34 publishing quota trichy: 17/50
-06:11:36 instagram duplicate check trichy: 50 recent posts read
-06:11:36    RN-502 waits for the 5-minute gap after the last post on ['trichy']
+06:30:40 SKIP RN-498 not this district's news (the headline names another district / town)
+06:30:41 story catch-up off (test run or post_stories false)
+06:30:41 Facebook catch-up trichy: RN-505 still waits (less than 60 min since the last Facebook post (urgent news waits this long too))
+06:30:41   youtube upload: trichy: waits (switched off - the channel's Google login was refused (disabled_client); set new YouTube keys to turn it back on)
+06:30:41 2 stories in the queue, ready to post: 1
+06:30:41   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
+06:30:41    RN-498 review= 'Auto' images= 300 spec= 753 pages= ['trichy'] links= '' '' age_h= 13.8 ready= False set_started= True
+06:30:41    RN-502 review= 'Auto' images= 203 spec= 925 pages= ['trichy'] links= '' '' age_h= 5.9 ready= True set_started= True
+06:30:42 publishing quota trichy: 16/50
+06:30:43 instagram duplicate check trichy: 50 recent posts read
+06:30:43    RN-502 waits for the 5-minute gap after the last post on ['trichy']
