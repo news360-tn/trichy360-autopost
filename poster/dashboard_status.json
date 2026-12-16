@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-16T19:02:40+00:00",
+ "updated": "2026-12-16T19:09:21+00:00",
  "day": "2026-12-17",
- "ready": 0,
+ "ready": 1,
  "pages": {
   "trichy": {
    "label": "திருச்சி 360",
@@ -32,10 +32,15 @@
     "keys": true
    },
    "written_today": {
-    "written": 0,
+    "written": 2,
     "posted": 0,
-    "waiting": 0,
-    "not_posting": []
+    "waiting": 1,
+    "not_posting": [
+     {
+      "id": "RN-521",
+      "why": "held: fact-check problems - fact-check: Caption states the opening date as \"December 16\", which is not mentioned in the article."
+     }
+    ]
    }
   }
  }
