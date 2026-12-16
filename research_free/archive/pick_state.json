@@ -80,7 +80,8 @@
    "score": 8.0,
    "power_cut": false,
    "listed_at": "2026-12-16T08:33:47.442276+05:30",
-   "picked_at": "2026-12-16T12:43:23.576651+05:30"
+   "picked_at": "2026-12-16T12:43:23.576651+05:30",
+   "refused": "not filed: duplicate after write"
   },
   "C8f2d302": {
    "id": "C8f2d302",
@@ -93,7 +94,8 @@
    "score": 7.0,
    "power_cut": false,
    "listed_at": "2026-12-16T08:33:47.442276+05:30",
-   "picked_at": "2026-12-16T12:43:23.576652+05:30"
+   "picked_at": "2026-12-16T12:43:23.576652+05:30",
+   "posted": true
   },
   "Ca709c6a": {
    "id": "Ca709c6a",
@@ -106,7 +108,8 @@
    "score": 7.0,
    "power_cut": false,
    "listed_at": "2026-12-16T08:33:47.442276+05:30",
-   "picked_at": "2026-12-16T12:43:23.576648+05:30"
+   "picked_at": "2026-12-16T12:43:23.576648+05:30",
+   "posted": true
   },
   "Cc2442e2": {
    "id": "Cc2442e2",
@@ -711,7 +714,10 @@
     "C888b93a",
     "C8f2d302",
     "Ca709c6a"
-   ]
+   ],
+   "refused": {
+    "C888b93a": "not filed: duplicate after write"
+   }
   }
  },
  "retry": {
