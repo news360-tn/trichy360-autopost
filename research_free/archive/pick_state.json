@@ -90,7 +90,8 @@
    "score": 12.16,
    "power_cut": false,
    "listed_at": "2026-12-17T12:33:52.198071+05:30",
-   "picked_at": "2026-12-17T12:37:04.485484+05:30"
+   "picked_at": "2026-12-17T12:37:04.485484+05:30",
+   "refused": "not filed: duplicate after write"
   },
   "C5a61f59": {
    "id": "C5a61f59",
@@ -103,7 +104,8 @@
    "score": 12.16,
    "power_cut": false,
    "listed_at": "2026-12-17T12:33:52.198071+05:30",
-   "picked_at": "2026-12-17T12:37:04.485490+05:30"
+   "picked_at": "2026-12-17T12:37:04.485490+05:30",
+   "posted": true
   },
   "Cce1233c": {
    "id": "Cce1233c",
@@ -116,7 +118,8 @@
    "score": 10.0,
    "power_cut": false,
    "listed_at": "2026-12-17T12:33:52.198071+05:30",
-   "picked_at": "2026-12-17T12:37:04.485494+05:30"
+   "picked_at": "2026-12-17T12:37:04.485494+05:30",
+   "posted": true
   },
   "Caafe9bc": {
    "id": "Caafe9bc",
@@ -734,7 +737,10 @@
     "C5a61f59",
     "Cb1913ed",
     "Cce1233c"
-   ]
+   ],
+   "refused": {
+    "Cb1913ed": "not filed: duplicate after write"
+   }
   }
  },
  "retry": {
