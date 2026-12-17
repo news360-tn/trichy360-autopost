@@ -1,17 +1,7 @@
-writing [N]: வழக்கறிஞர்கள் நீதிமன்றத்தை தவறாக வழிநடத்த கூடாது: உயர் நீதிம
-writing [N]: திருச்சி டூ மலேசியாவின் சுபாங்கிற்கு புதிய விமான சேவை.. பாங்
+writing [N]: சிப்காட் தொழிற்பூங்காவில் அமையவுள்ள 
+நிறமிகள் தயாரிக்கும் தொ
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-writing [N]: சமயபுரம் மாரியம்மன் கோவிலில் உண்டியல்கள் மூலம் ரூ.91 லட்சம் 
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.6-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
   "error": {
     "code": 429,
@@ -22,30 +12,6 @@ fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.5-flash
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.5-flash
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.5-flash
-ok gemini/gemini-3-flash-preview (12s)
-attempt 1 gemini/gemini-3-flash-preview: 2 problems
-  numbers not found in the article: 7, 9170227
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): மண்ணச்சநல்லூர் ('திருச்சி, திருச்சி மாவட்டம் சமயபுரம் மாரியம்மன் கோவிலில் இந்'); 227 ('.1 கிலோ 114 கிராம் தங்கம்இதில், சமயபுரம் மாரியம்மன் கோவில் உ')
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok gemini/gemini-3-flash-preview (13s)
-attempt 1 gemini/gemini-3-flash-preview: 4 problems
-  month 'ஜனவரி' is not in the article (and is not the article's day +-3) - write only dates the article gives
-  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  caption needs 5 hashtags (Instagram max), has 6
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 400 ('பயணிகளின் தேவைக்கேற்ப 20 கிலோ முதல் கூடுதல் எடை கொண்ட லக்கேஜ'); 6 ('திருச்சியில் இருந்து நள்ளிரவு 12.30 மணிக்குப் புறப்படும் விம'); 45 ('திருச்சியில் இருந்து நள்ளிரவு 12.30 மணிக்குப் புறப்படும் விம'); 11 ('சுபாங் - திருச்சி விமானம் இரவு 10.25 மணிக்குப் புறப்பட்டு 11')
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
   "error": {
     "code": 429,
@@ -55,117 +21,206 @@ fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message"
 too large for groq/openai/gpt-oss-120b - skipped for 30 min
 fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
 too large for groq/qwen/qwen3.8-27b - skipped for 30 min
+writing [N]: டயர் ரீட்ரெடிங் கட்டணம் 6 மாதத்தில் ரூ.3,000 உயர்வு
+writing [N]: கால மாற்றத்தில் ‘அறுந்து’ போன தென்னை நார் கயிறு தொழில்
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+skip groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b: prompt ~22083 tokens, model takes 8000 - not sent
+free models unavailable: no free model answered: groq openai/gpt-oss-20b: prompt ~22083 tokens, model takes 8000 - not sent
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~21890 tokens, model takes 4096 - not sent
+free models unavailable: no free model answered: groq allam-2-7b: prompt ~21890 tokens, model takes 4096 - not sent
 fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
 too large for groq/openai/gpt-oss-20b - skipped for 30 min
 free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
 ok anthropic/claude-haiku-5-5
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~2950 tokens, model takes 4096 - not sent
+free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~2950 tokens, model takes 4096 - not sent
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
+  hl1 is 43 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 1 problems
+  The caption's 'முழு விவரம்' section says the price increase is 'ரூ.12,000 முதல் ரூ.13,000 வரை' for the pair, which matches the article, but the reel_script and slides say 'ஒரு ஜோடி டயர் ரீட்ரெடிங் கட்டணம் ... ரூ.3,000 வரை உயர்ந்துள்ளது' implying the fee rose by Rs.3,000 for a pair - the article states the fee rose up to Rs.3,000 over 6 months, which is consistent, so no error here; however the reel_script omits the key fact that the association's statement says the increase was 'வேறு வழியின்றி' forced, which is present, so no omission either. (Reviewed: no substantive problem found beyond the draft's slides_spec line 'ஒரு ஜோடி ரீட்ரெடிங் டயர் விலை ரூ.10,000லிருந்து' which is accurate.)
+claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
+  fact-check: The caption's 'முழு விவரம்' section says the price increase is 'ரூ.12,000 முதல் ரூ.13,000 வரை' for the pair, which matches the article, but the reel_script and slides say 'ஒரு ஜோடி டயர் ரீட்ரெடிங் கட்டணம் ... ரூ.3,000 வரை உயர்ந்துள்ளது' implying the fee rose by Rs.3,000 for a pair - the article states the fee rose up to Rs.3,000 over 6 months, which is consistent, so no error here; however the reel_script omits the key fact that the association's statement says the increase was 'வேறு வழியின்றி' forced, which is present, so no omission either. (Reviewed: no substantive problem found beyond the draft's slides_spec line 'ஒரு ஜோடி ரீட்ரெடிங் டயர் விலை ரூ.10,000லிருந்து' which is accurate.)
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
+  hl1 is 45 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 free fact-check unavailable, using Claude: no free model answered: None
 ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 4 problems
-  The article says Trichy-Subang flight services started on December 17, but the reel_script and caption present this as a date fact; the date is in the article, so this is not an error. However, the caption states 'திருச்சி மக்களுக்கு பாங்காக், ஜகார்த்தா, சிங்கப்பூர் பயணம் எளிதாகிறது' which is supported by the article.
-  The caption and reel_script say 'சுபாங்கிலிருந்து இரவு 10.25 மணிக்குப் புறப்பட்டு' (reel) — the reel_script and slides truncate the return flight sentence, and the caption describes 'திருச்சிக்கு தினசரி கூடுதலாக சுமார் 150 முதல் 400 இருக்கைகள்' which the article supports.
-  The reel_script omits the 'Subang airport is near city center, 20 minutes to city' and the destinations (Penang, Kuala Lumpur) mentioned in article as important facts; key facts such as the Penang service start and the Subang-Trichy route are present but the reel_script does not mention the fact that Subang is near the city centre, which is not a critical omission.
-  The slides_spec 'லக்கேஜ் வசதி' line says '20 கிலோ முதல் கூடுதல் லக்கேஜ் வசதி' while the article says extra weight baggage options of 20 kg onward can be chosen; wording is acceptable.
-claude rewrite 1 anthropic/claude-haiku-5-5: 4 problems
-  fact-check: The article says Trichy-Subang flight services started on December 17, but the reel_script and caption present this as a date fact; the date is in the article, so this is not an error. However, the caption states 'திருச்சி மக்களுக்கு பாங்காக், ஜகார்த்தா, சிங்கப்பூர் பயணம் எளிதாகிறது' which is supported by the article.
-  fact-check: The caption and reel_script say 'சுபாங்கிலிருந்து இரவு 10.25 மணிக்குப் புறப்பட்டு' (reel) — the reel_script and slides truncate the return flight sentence, and the caption describes 'திருச்சிக்கு தினசரி கூடுதலாக சுமார் 150 முதல் 400 இருக்கைகள்' which the article supports.
-  fact-check: The reel_script omits the 'Subang airport is near city center, 20 minutes to city' and the destinations (Penang, Kuala Lumpur) mentioned in article as important facts; key facts such as the Penang service start and the Subang-Trichy route are present but the reel_script does not mention the fact that Subang is near the city centre, which is not a critical omission.
-  fact-check: The slides_spec 'லக்கேஜ் வசதி' line says '20 கிலோ முதல் கூடுதல் லக்கேஜ் வசதி' while the article says extra weight baggage options of 20 kg onward can be chosen; wording is acceptable.
-ok anthropic/claude-haiku-5-5
 claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
-  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  reel_script sentence 1 (heard in the first 3 seconds) must name the place 'நாமக்கல்' and the news itself, e.g. 'நாமக்கல்-இல் ... 3 பேர் கைது.' - viewers decide in 3 seconds whether the news is about their area
 ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~3853 tokens, model takes 4096 - not sent
+free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~3853 tokens, model takes 4096 - not sent
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 1 problems
+  The article says the public protested and stopped the initial works on Thursday, but the draft's reel_script and slides say the people's opposition stopped the works without this being a stated cause; this part is accurate. However, the caption's 'முழு விவரம்' and reel_script omit nothing critical, so the only real problem is: the draft says the project is 'அமையவுள்ள' with the company's ₹250 crore investment, which matches the article; no concrete factual error was found in the draft's Tamil claims that differs from the article, but the reel_script text 'கெமிக்கல் தொழிற்சாலை அமைக்கக் கூடாது' is attributed to the people in the article's context and matches.
+claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
+  fact-check: The article says the public protested and stopped the initial works on Thursday, but the draft's reel_script and slides say the people's opposition stopped the works without this being a stated cause; this part is accurate. However, the caption's 'முழு விவரம்' and reel_script omit nothing critical, so the only real problem is: the draft says the project is 'அமையவுள்ள' with the company's ₹250 crore investment, which matches the article; no concrete factual error was found in the draft's Tamil claims that differs from the article, but the reel_script text 'கெமிக்கல் தொழிற்சாலை அமைக்கக் கூடாது' is attributed to the people in the article's context and matches.
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 6 problems
+  reel_script says the 50-year industry itself 'நடந்த' (was carried on) in Perambalur, but the article says 50+ years of families in Perambalur and surrounding areas (துறைமங்கலம், இந்திரா நகர், வடக்குமாதவி etc.) made the rope; 'துறையூர் ரோடு' is omitted from the reel but this is minor, while the framing is acceptable
+  reel_script states the coir rope making 'வரிக்கயிறு ... தயாரிக்கப்பட்டன' in the past tense for all rope types, while the article lists these rope types as the kinds of coir rope (நார் கயிறு ரகங்கள) without saying they are no longer made; this adds an unsupported claim
+  caption says '100க்கும் மேற்பட்ட குடும்பத்தினர்' and the slides say '100க்கும் மேற்பட்ட குடும்பங்கள் இத்தொழிலில் இருந்தனர்' - consistent with article, no problem; however the caption says 'கயிறு திரிப்­ பணிக்குத் தொழிலாளி பெருமாள்' which contains a garbled/ungrammatical phrase with stray characters, making the sentence unclear
+  caption's 'கயிறு திரிப்பு பணிக்குத் தொழிலாளி பெருமாள் கருத்து தெரிவித்துள்ளார்' is grammatically awkward ('பணிக்குத் தொழிலாளி') and does not read as clear Tamil
+  slide 'ஏன் நலிவு?' line 'சேலம் போன்ற நகரங்களில் பெரிய மிஷின் வந்துள்ளது' mixes the machine fact with the consumer-preference fact across lines; the article attributes the decline to both changing demand and machines in big cities, which is acceptable, but the reel_script's 'நைலான் மற்றும் பிளாஸ்டிக் கயிறுகள் புழக்கத்துக்கு வந்ததால் மக்கள் அவற்றையே வாங்குகின்றனர்' is a valid rendering
+  reel_script omits the worker Perumal's statement entirely, which is a key source voice, though not a critical fact
+claude rewrite 2 anthropic/claude-haiku-5-5: 6 problems
+  fact-check: reel_script says the 50-year industry itself 'நடந்த' (was carried on) in Perambalur, but the article says 50+ years of families in Perambalur and surrounding areas (துறைமங்கலம், இந்திரா நகர், வடக்குமாதவி etc.) made the rope; 'துறையூர் ரோடு' is omitted from the reel but this is minor, while the framing is acceptable
+  fact-check: reel_script states the coir rope making 'வரிக்கயிறு ... தயாரிக்கப்பட்டன' in the past tense for all rope types, while the article lists these rope types as the kinds of coir rope (நார் கயிறு ரகங்கள) without saying they are no longer made; this adds an unsupported claim
+  fact-check: caption says '100க்கும் மேற்பட்ட குடும்பத்தினர்' and the slides say '100க்கும் மேற்பட்ட குடும்பங்கள் இத்தொழிலில் இருந்தனர்' - consistent with article, no problem; however the caption says 'கயிறு திரிப்­ பணிக்குத் தொழிலாளி பெருமாள்' which contains a garbled/ungrammatical phrase with stray characters, making the sentence unclear
+  fact-check: caption's 'கயிறு திரிப்பு பணிக்குத் தொழிலாளி பெருமாள் கருத்து தெரிவித்துள்ளார்' is grammatically awkward ('பணிக்குத் தொழிலாளி') and does not read as clear Tamil
+  fact-check: slide 'ஏன் நலிவு?' line 'சேலம் போன்ற நகரங்களில் பெரிய மிஷின் வந்துள்ளது' mixes the machine fact with the consumer-preference fact across lines; the article attributes the decline to both changing demand and machines in big cities, which is acceptable, but the reel_script's 'நைலான் மற்றும் பிளாஸ்டிக் கயிறுகள் புழக்கத்துக்கு வந்ததால் மக்கள் அவற்றையே வாங்குகின்றனர்' is a valid rendering
+  fact-check: reel_script omits the worker Perumal's statement entirely, which is a key source voice, though not a critical fact
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free fact-check unavailable, using Claude: no free model answered: None
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 2 problems
+  The reel_script says the retreading charge rose by Rs.3,000 'in 6 months' with a pair price going from Rs.10,000 to Rs.12,000-13,000; the article gives both figures, so this is consistent, but the reel_script and caption state that the increase is due to raw material prices, which matches the article, so no error here. However, the reel_script omits the article's note that the association's state secretary Ravichandran said the price was set 'six months ago' — no factual error, only a missing detail, which is not a required problem.
+  The slides_spec 'hl2' and slide text state the Rs.3,000 increase was 'ஒரு ஜோடிக்கு' (per pair); the article says the Rs.3,000 increase is the charge increase in general, not explicitly per pair, so attributing it per pair is an added detail not in the article.
 claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
-  hl1 is 42 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 400 ('பயணிகளின் தேவைக்கேற்ப 20 கிலோ முதல் கூடுதல் எடை கொண்ட லக்கேஜ')
+  fact-check: The reel_script says the retreading charge rose by Rs.3,000 'in 6 months' with a pair price going from Rs.10,000 to Rs.12,000-13,000; the article gives both figures, so this is consistent, but the reel_script and caption state that the increase is due to raw material prices, which matches the article, so no error here. However, the reel_script omits the article's note that the association's state secretary Ravichandran said the price was set 'six months ago' — no factual error, only a missing detail, which is not a required problem.
+  fact-check: The slides_spec 'hl2' and slide text state the Rs.3,000 increase was 'ஒரு ஜோடிக்கு' (per pair); the article says the Rs.3,000 increase is the charge increase in general, not explicitly per pair, so attributing it per pair is an added detail not in the article.
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~3435 tokens, model takes 4096 - not sent
-proofread skipped: no free model answered: groq allam-2-7b: prompt ~3435 tokens, model takes 4096 - not sent
-viral: caption - திருச்சியிலிருந்து மலேசியாவின் சுபாங்கிற்கு புதிய விமான சேவை தொடக்கம்
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~2999 tokens, model takes 4096 - not sent
+proofread skipped: no free model answered: groq allam-2-7b: prompt ~2999 tokens, model takes 4096 - not sent
+viral: caption - நாமக்கல்: டயர் ரீட்ரெடிங் கட்டணம் 6 மாதத்தில் ரூ.3,000 உயர்வு
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 3 problems
+  hl1 is 43 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): துறையூர் ('பெரம்பலூர், துறைமங்கலம் மூன்று மற்றும் நான்கு ரோடு, துறையூர்')
+hl1 shortened at a natural break: 'பெரம்பலூரில் தென்னை நார் கயிறு தொழில் நலிவு' -> 'பெரம்பலூரில் தென்னை நார் தொழில் நலிவு'
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+proofread skipped: no free model answered: None
+viral: caption - பெரம்பலூரில் தென்னை நார் கயிறு தொழில் நலிவு: 100க்கும் மேற்பட்ட குடும்பங்கள் மாற
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~4285 tokens, model takes 4096 - not sent
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~4339 tokens, model takes 4096 - not sent
-fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-poor answer - skipped for 30 min: gemini/gemini-3-flash-preview
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~24022 tokens, model takes 4096 - not sent
-free models unavailable: no free model answered: groq allam-2-7b: prompt ~24022 tokens, model takes 4096 - not sent
-ok anthropic/claude-haiku-5-5
-ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
-  hl2 longer than 28 characters
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 25 ('இத்தகைய விழுமியங்களைப் பின்பற்றுவதன் மூலமே மகாத்மா காந்தியின')
-fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-poor answer - skipped for 30 min: gemini/gemini-3-flash-preview
-free models unavailable: no free model answered: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read t
-ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
-  reel_script has numbers without their meaning (109, 575); write what each number is: '15 வயது', '30 பாட்டில்கள்', 'அக்டோபர் 26ஆம் தேதி'
-ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
-  hl1 is 50 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
-  numbers not found in the article: 7
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~2635 tokens, model takes 4096 - not sent
 ok anthropic/claude-haiku-5-5
 claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
-  source/outlet name or link appears: தி இந்து
+  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+hl1 shortened at a natural break: 'மணப்பாறை அருகே தொழிற்சாலைப் பணி நிறுத்தம்' -> 'மணப்பாறை அருகே பணி நிறுத்தம்'
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~2674 tokens, model takes 4096 - not sent
-proofread skipped: no free model answered: groq allam-2-7b: prompt ~2674 tokens, model takes 4096 - not sent
-viral: caption - சமயபுரம் மாரியம்மன் கோவில் உண்டியல்களில் ரூ.91 லட்சம் காணிக்கை
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+proofread skipped: no free model answered: None
+viral: caption - மணப்பாறை அருகே கண்ணுடையன்பட்டியில் நிறமித் தொழிற்சாலைக்கு எதிர்ப்பு: பணிகள் தடுத
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
-  hl1 is 42 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  reel_script sentence 1 (heard in the first 3 seconds) must name the place 'மதுரை உயர் நீதிமன்றம்' and the news itself, e.g. 'மதுரை உயர் நீதிமன்றம்-இல் ... 3 பேர் கைது.' - viewers decide in 3 seconds whether the news is about their area
-hl1 shortened at a natural break: 'வழக்கறிஞர்கள் நீதிமன்றத்தை தவறாக வழிநடத்தக் கூடாது' -> 'வழக்கறிஞர்கள் வழிநடத்தக் கூடாது'
+writing [N]: சிறுமிக்கு பாலியல் துன்புறுத்தல் 
+குற்றவாளிக்கு 5 ஆண்டுகள் ச
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~4544 tokens, model takes 4096 - not sent
-proofread skipped: no free model answered: groq allam-2-7b: prompt ~4544 tokens, model takes 4096 - not sent
-viral: caption - மதுரை உயர் நீதிமன்றம்: வழக்கறிஞர்கள் நீதிமன்றத்தை தவறாக வழிநடத்தக் கூடாது
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~21926 tokens, model takes 4096 - not sent
+free models unavailable: no free model answered: groq allam-2-7b: prompt ~21926 tokens, model takes 4096 - not sent
+ok anthropic/claude-haiku-5-5
+writing [N]: சட்டவிரோதமாக 
+மது விற்றவா் கைது
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free models unavailable: no free model answered: None
 ok anthropic/claude-haiku-5-5
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
 ok anthropic/claude-haiku-5-5
-carousel news: one wide picture made for 'Rs 91 lakh offering collected from hundi'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261218-0052","first":"RN-544"}
+claude rewrite 1 anthropic/claude-haiku-5-5: 3 problems
+  POCSO news: the place is told in detail (village / street / colony / school / hostel) - tell ONLY the town or city (or the police station's town), also in "location"
+  slides must have 3 or 4 items
+  sentence 1 (one-line story) has 15 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 5 ('அவரிடமிருந்து 8 மதுபான பாட்டில்கள், ரூ.5 ஆயிரம் ரொக்கம் ஆகிய')
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+Cloudflare R2 refused (R2 daily safety limit reached for trichy360 (298 MB, 59 files today) - R2 is skipped until tomorrow (free tier protected)) - trying Cloudinary
+images made: 2 for 'Protest near Manapparai in Kannudaiyanpa'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261218-0505","first":"RN-546"}
 posting job started at once
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 3 problems
+  POCSO news: a person is named (குமரேசன்) - name NOBODY (not the child, the family, the accused or a witness); say only the role: சிறுமி, மாணவி, உறவினர், இளைஞர், ஆசிரியர்
+  POCSO news: the place is told in detail (village / street / colony / school / hostel) - tell ONLY the town or city (or the police station's town), also in "location"
+  slides_spec.loc 'திருச்சி மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 5 ('அவரிடமிருந்து 8 மதுபான பாட்டில்கள், ரூ.5 ஆயிரம் ரொக்கம் ஆகிய')
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
+  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~2961 tokens, model takes 4096 - not sent
+proofread skipped: no free model answered: groq allam-2-7b: prompt ~2961 tokens, model takes 4096 - not sent
+viral: caption - திருச்சியில் 5 வயது சிறுமிக்கு பாலியல் துன்புறுத்தல்: குற்றவாளிக்கு 5 ஆண்டுகள் ச
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail groq/allam-2-7b: groq allam-2-7b 400: {"error":{"message":"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' fo
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
+  hl1 is 49 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+hl1 shortened at a natural break: 'ஸ்ரீரங்கத்தில் சட்டவிரோத மது விற்பனை: ஒருவர் கைது' -> 'ஸ்ரீரங்கத்தில் சட்டவிரோத மது ஒருவர் கைது'
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+proofread skipped: no free model answered: None
+viral: caption - ஸ்ரீரங்கத்தில் சட்டவிரோத மது விற்ற நபர் கைது: 8 பாட்டில்கள், ரூ.5 ஆயிரம் பறிமுதல
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail groq/allam-2-7b: groq allam-2-7b 429: {"error":{"message":"Rate limit reached for model `allam-2-7b` in organization `org_01m7a2whq2ef48n
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok anthropic/claude-haiku-5-5
 image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
 image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-images made: 2 for 'Madurai High Court says lawyers must not'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261218-0053","first":"RN-545"}
+images made: 2 for 'Trichy: man gets 5 years jail for sexual'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261218-0505","first":"RN-547"}
+fail groq/allam-2-7b: groq allam-2-7b 400: {"error":{"message":"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' fo
+ok anthropic/claude-haiku-5-5
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+images made: 2 for 'Man arrested for illegal liquor sale in '
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261218-0506","first":"RN-548"}
 earlier stories still waiting for images: []
 instagram check: 50 recent posts read from the page
 pick round: only the picked links are written (research_free/pick.py)
-manual link added: https://www.dailythanthi.com/news/tamilnadu/rs-91-lakh-collected-through-donation-boxes-at-samayapuram-mariamman-temple
-manual link added: https://www.hindutamil.in/news/tamilnadu/lawyers-must-not-mislead-the-court-says-high-court
-manual link added: https://tamil.oneindia.com/news/chennai/new-trichy-subang-flight-to-make-travel-to-bangkok-jakarta-and-singapore-easier-854123.html
-candidate filter: collected=3
-to write: 3 Trichy district candidates (max 3 stories)
-round: top 3 of 3 candidates
-candidates waiting: 3 Trichy; time left 79 min
-try (N) manual=True: https://tamil.oneindia.com/news/chennai/new-trichy-subang-fl
-try (N) manual=True: https://www.hindutamil.in/news/tamilnadu/lawyers-must-not-mi
-try (N) manual=True: https://www.dailythanthi.com/news/tamilnadu/rs-91-lakh-colle
-NOT filed (N) திருச்சி டூ மலேசியாவின் சுபாங்கிற்கு புதிய விமான ச: duplicate after write
-carousel news (low-interest): wide picture for 'Rs 91 lakh offering collected from hundi'
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 1})
+manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/17/சட்டவிரோதமாக-மது-விற்றவா்-கைது-6
+manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/17/sexual-abuse-of-a-young-girlperpetrator-sentenced-to-5-years-in-prison
+manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/17/opposition-to-a-proposed-pigment-manufacturing-plant-in-the-sipcot-industrial-estate
+manual link added: https://www.dinamalar.com/news/business-general-news/tire-retreading-fee-increased-by-rs-3000-in-6-months/4406631
+manual link added: https://www.dinamalar.com/news/business-general-news/coconut-fibre-coir-industry-cut-by-changing-times/4406627
+candidate filter: collected=5
+to write: 5 Trichy district candidates (max 5 stories)
+round: top 5 of 5 candidates
+candidates waiting: 5 Trichy; time left 79 min
+try (N) manual=True: https://www.dinamalar.com/news/business-general-news/coconut
+try (N) manual=True: https://www.dinamalar.com/news/business-general-news/tire-re
+try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
+NOT filed (N) டயர் ரீட்ரெடிங் கட்டணம் 6 மாதத்தில் ரூ.3,000 உயர்வ: not Trichy district news (the story's first lines name another place and no Trichy place)
+try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
+NOT filed (N) கால மாற்றத்தில் ‘அறுந்து’ போன தென்னை நார் கயிறு தொ: not Trichy district news (the story's first lines name another place and no Trichy place)
+try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})
 posting job started at once
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})
-candidate loop ended: left 0, tried={'N': 3}, done={'N': 2}, time left 77 min
-filed: 2 Trichy district stories (target 3), reels only
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 6})
+candidate loop ended: left 0, tried={'N': 5}, done={'N': 3}, time left 78 min
+filed: 3 Trichy district stories (target 5), reels only
 queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":3,"updated":0} 
-stories: 2
+All News sheet: {"ok":true,"added":5,"updated":0} 
+stories: 3
