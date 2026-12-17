@@ -3,65 +3,58 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/175-kg-tondi-youth-caught-with-ganja-decision-to-take-him-into-custody-and-interrogate/4406000",
-  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/not-suing-the-deputy-speaker-why-high-court-questions/4406198",
-  "manual link added: https://tamil.samayam.com/tamil-nadu/tiruchirappalli/trichy-to-malaysia-subang-penang-new-flight-service-fare-timings-schedule/articleshow/136821959.cms",
-  "candidate filter: collected=3",
-  "to write: 3 Trichy district candidates (max 3 stories)",
-  "round: top 3 of 3 candidates",
-  "candidates waiting: 3 Trichy; time left 79 min",
-  "try (N) manual=True: https://tamil.samayam.com/tamil-nadu/tiruchirappalli/trichy-",
-  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/not-suing-the",
-  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/175-kg-tondi-",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})",
+  "manual link added: https://tamil.abplive.com/news/trichy/trichy-nursing-college-and-women-s-hostel-32-8-crore-project-to-begin-in-2027-tnn-282169",
+  "manual link added: https://www.hindutamil.in/news/supplements/anantha-jothi/pallikonda-perumal-who-bestows-harmony-upon-couples",
+  "candidate filter: collected=2",
+  "to write: 2 Trichy district candidates (max 2 stories)",
+  "round: top 2 of 2 candidates",
+  "candidates waiting: 2 Trichy; time left 79 min",
+  "try (N) manual=True: https://www.hindutamil.in/news/supplements/anantha-jothi/pal",
+  "try (N) manual=True: https://tamil.abplive.com/news/trichy/trichy-nursing-college",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
   "posting job started at once",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 5})",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 7})",
-  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 3}, time left 75 min",
-  "filed: 3 Trichy district stories (target 3), reels only",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
+  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 77 min",
+  "filed: 2 Trichy district stories (target 2), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":3,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":2,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
-  "switching away from gemini/gemini-3.6-flash for 10 min",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
-  "switching away from gemini/gemini-3.6-flash for 10 min",
-  "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "poor answer - skipped for 30 min: gemini/gemini-3.6-flash",
-  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
+  "dead for this round: gemini/gemini-3-flash-preview",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
+  "dead for this round: gemini/gemini-3-flash-preview",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
   "too large for groq/openai/gpt-oss-120b - skipped for 30 min",
-  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~21982 tokens, model takes 4096 - not sent",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~25131 tokens, model takes 4096 - not sent",
-  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~21941 tokens, model takes 4096 - not sent",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
+  "too large for groq/openai/gpt-oss-120b - skipped for 30 min",
+  "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_",
+  "too large for groq/openai/gpt-oss-20b - skipped for 30 min",
+  "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_",
+  "too large for groq/openai/gpt-oss-20b - skipped for 30 min",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3466 tokens, model takes 4096 - not sent",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~4102 tokens, model takes 4096 - not sent",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
@@ -70,210 +63,139 @@
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_genera",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' fo",
-  "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {\"error\":{\"message\":\"Failed to generate JSON. Please adjust your prompt. See 'failed_genera",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3489 tokens, model takes 4096 - not sent",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~4012 tokens, model takes 4096 - not sent",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "ok groq/openai/gpt-oss-20b (2s)",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3392 tokens, model takes 4096 - not sent",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/allam-2-7b: groq allam-2-7b 429: {\"error\":{\"message\":\"Rate limit reached for model `allam-2-7b` in organization `org_01m7a2whq2ef48n",
   "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "fail groq/allam-2-7b: groq allam-2-7b 429: {\"error\":{\"message\":\"Rate limit reached for model `allam-2-7b` in organization `org_01m7a2whq2ef48n",
-  "switching away from groq/allam-2-7b for 10 min",
-  "ok anthropic/claude-haiku-5-5"
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
  ],
  "stories": [
   {
-   "tamil_headline": "திருச்சியிலிருந்து மலேசியாவின் சுபாங்குக்கு புதிய விமான சேவை: கட்டணம் ₹15,159",
-   "english_headline": "New Trichy to Subang (Malaysia) flight launched; introductory fare ₹15,159; Penang route from 7 Jan 2027",
-   "category": "Roads & Transport",
-   "location": "Trichy International Airport, Trichy district",
-   "importance": "High",
-   "scope": "district",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "விமான சேவை",
-    "loc": "திருச்சி விமான நிலையம்",
-    "hl1": "திருச்சியிலிருந்து புதிய விமானம்",
-    "hl2": "அறிமுகக் கட்டணம் ₹15,159",
-    "slides": [
-     {
-      "title": "என்ன புதியது?",
-      "lines": [
-       "திருச்சி – சுபாங் விமான சேவை இன்று (டிசம்பர் 17) தொடங்கியது",
-       "இதுவரை கோலாலம்பூருக்கு மட்டுமே நேரடி சேவை இருந்தது",
-       "திருச்சி – பினாங்கு சேவை ஜனவரி 7, 2027 முதல் தொடங்கும்"
-      ]
-     },
-     {
-      "title": "நேரம் மற்றும்",
-      "lines": [
-       "திருச்சியிலிருந்து நள்ளிரவு 12:30 மணிக்குப் புறப்படும்",
-       "சுபாங்கிலிருந்து இரவு 10:25 மணிக்குப் புறப்படும்",
-       "அறிமுகச் சலுகைக் கட்டணம் <b>₹15,159</b> முதல்"
-      ]
-     },
-     {
-      "title": "பயணிகளுக்கு வசதி",
-      "lines": [
-       "மொத்தம் 150 இருக்கைகள் (எகானமி, பிசினஸ் வகுப்பு)",
-       "20 கிலோ முதல் லக்கேஜ் வசதி",
-       "தினசரி கூடுதலாக 150 முதல் 400 இருக்கைகள்"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "திருச்சியிலிருந்து மலேசியாவின் சுபாங்குக்கு டிசம்பர் 17ஆம் தேதி முதல் புதிய விமான சேவை தொடங்கியுள்ளது. இதுவரை கோலாலம்பூருக்கு மட்டுமே நேரடி சேவை இருந்தது. அறிமுகச் சலுகைக் கட்டணம் ₹15,159 முதல் நிர்ணயிக்கப்பட்டுள்ளது. திருச்சியிலிருந்து நள்ளிரவு 12:30 மணிக்குப் புறப்பட்டு, காலை 6:45 மணிக்கு சுபாங் சென்றடையும். சுபாங்கிலிருந்து இரவு 10:25 மணிக்குப் புறப்பட்டு, இரவு 11:30 மணிக்கு திருச்சி வந்தடையும். விமானத்தில் மொத்தம் 150 இருக்கைகள் உள்ளன. எகானமி, பிசினஸ் வகுப்புகளுடன் 20 கிலோ முதல் லக்கேஜ் வசதியும் உண்டு. சுபாங் விமான நிலையம் நகர மையத்துக்கு அருகில் இருப்பதால், நகருக்குச் செல்ல சுமார் 20 நிமிடங்கள் போதும். மேலும் வரும் ஜனவரி 7, 2027 முதல் பினாங்குக்கும் புதிய சேவை தொடங்கவுள்ளது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "✈️ திருச்சியிலிருந்து மலேசியாவின் சுபாங்குக்கு புதிய விமான சேவை டிசம்பர் 17 தொடக்கம்\n🗓️ தொடக்கம்: திருச்சி – சுபாங் டிசம்பர் 17, 2026; திருச்சி – பினாங்கு ஜனவரி 7, 2027\n💰 அறிமுகச் சலுகைக் கட்டணம் ₹15,159 முதல் (குறிப்பிட்ட காலத்துக்கு மட்டும்). வழக்கமான கட்டணம் சுமார் ₹20,000 முதல் ₹22,000 வரை.\n\n📰 முழு விவரம்:\nதென் மற்றும் மத்திய தமிழ்நாட்டின் முக்கியப் பன்னாட்டு விமான நிலையமான திருச்சிராப்பள்ளி (திருச்சி) சர்வதேச விமான நிலையத்திலிருந்து மலேசியாவுக்கான விமானப் போக்குவரத்து விரிவடைந்துள்ளது. இதுவரை கோலாலம்பூருக்கு மட்டுமே நேரடி சேவை இருந்தது. இன்று (டிசம்பர் 17, 2026) முதல் சுபாங்குக்கு புதிய சேவை தொடங்கியுள்ளது. மேலும் ஜனவரி 7, 2027 முதல் பினாங்குக்கும் புதிய சேவை தொடங்கவுள்ளது.\n\n🕛 திருச்சியிலிருந்து நள்ளிரவு 12:30 மணிக்குப் புறப்பட்டு காலை 6:45 மணிக்கு சுபாங் சென்றடையும்.\n🕙 சுபாங்கிலிருந்து இரவு 10:25 மணிக்குப் புறப்பட்டு இரவு 11:30 மணிக்கு திருச்சி வந்தடையும்.\n💺 மொத்தம் 150 இருக்கைகள் (எகானமி, பிசினஸ் வகுப்பு). 20 கிலோ முதல் கூடுதல் லக்கேஜ் வசதியைத் தேர்வு செய்யலாம்.\n📈 திருச்சிக்கு தினசரி கூடுதலாக 150 முதல் 400 இருக்கைகள் வரை அதிகரிக்கும் வாய்ப்பு.\n🏙️ சுபாங் விமான நிலையம் நகர மையத்துக்கு அருகில் உள்ளதால் சுமார் 20 நிமிடங்களில் நகருக்குச் செல்லலாம். கோலாலம்பூர் விமான நிலையத்திலிருந்து நகருக்குச் செல்ல சுமார் ஒரு மணி நேரம் ஆகிறது.\n🌏 சுபாங்கிலிருந்து பாங்காக், ஜகார்த்தா, பாலி, சிங்கப்பூர் உள்ளிட்ட சர்வதேச நகரங்களுக்கும், மலேசியாவின் உள்நாட்டு நகரங்களுக்கும் இணைப்பு விமானங்கள் உள்ளன.\n🧳 டெல்டா மாவட்டங்கள் மற்றும் மத்திய தமிழகத்தைச் சேர்ந்த பலர் மலேசியாவில் பணிபுரிகின்றனர்; வணிகம், சுற்றுலா பயணிகளும் அதிகரித்து வருகின்றனர்.\nTrichy to Subang Malaysia flight launched | Trichy news\n📍 திருச்சி விமான நிலையம், திருச்சி மாவட்டம் | 17 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyAirport #TrichyNews #திருச்சி",
-   "prompts": "A Malaysian airline representative, Suresh Vannan, stands at a podium in the press‑conference area of Trichy International Airport, delivering the launch announcement for the new Trichy‑Subang flight. The modern terminal, with its glass façade and polished concrete, frames the scene. Behind him, a group of journalists sit with microphones, their faces blurred from a distance. No vehicles are in view. The light is bright, natural morning sun filtering through large windows, casting sharp shadows on the polished floor. The colour palette is vivid, with the airport’s blue and white signage contrasting against the green of indoor plants. The camera, a DSLR with a 35 mm lens, captures the representative in the centre, eye‑level, with a clean foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close‑up of the flight schedule brochure spread on a table in the press‑conference area. The brochure lists the new Trichy‑Subang route, departure and arrival times, and introductory fare of ₹15,159. The paper is crisp, the text in dark blue against a white background. The brochure’s edges are visible, and a small airline logo is faintly embossed. The background shows blurred silhouettes of journalists and the airport terminal. No faces are visible. The light is evenly diffused, highlighting the brochure’s details. The camera, a DSLR with a 35 mm lens, frames the brochure in the centre, with a shallow depth of field to isolate it from the background. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot from a slightly elevated angle of the press‑conference area inside Trichy International Airport. The terminal’s glass façade stretches to the left, while the press‑conference table occupies the foreground. Suresh Vannan stands at the podium, visible from behind, and a line of journalists sit in rows, their backs to the camera. The airport’s polished floor reflects the overhead lights. In the background, a section of the runway is visible, with a parked aircraft, though the aircraft’s details are not the focus. The scene captures the bustling atmosphere of the launch event. The light is bright, natural, with a clear sky visible through the terminal windows. The colour palette is vivid, with the airport’s blue and white signage, green plants, and the grey of the runway. The camera, a DSLR with a 35 mm lens, keeps the press‑conference area in the centre, with a clean foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://tamil.samayam.com/tamil-nadu/tiruchirappalli/trichy-to-malaysia-subang-penang-new-flight-service-fare-timings-schedule/articleshow/136821959.cms",
-   "published": "2026-12-17T18:09:12+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): 1 ('மேலும், வரும் ஜனவரி 7, 2027 முதல் பினாங்கு (Penang) நகருக்கு'); 2 ('திருச்சி – சுபாங் & பினாங்கு புதிய விமான சேவை: முக்கிய விவரங'); 4 ('உள்நாட்டு இணைப்புகள்: மலேசியாவின் பல்வேறு உள்நாட்டு நகரங்களு')",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 1 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261217/2834ba9a693d28fe.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261217/7948a5213eb03f9f.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261217/82ee0265f9a9a636.jpg#ai"
-   ]
-  },
-  {
-   "tamil_headline": "திருச்சி துறையூரில் துணை சபாநாயகர் மீது புகார்: வழக்கு பதியாதது ஏன் என ஐகோர்ட் கேள்வி",
-   "english_headline": "Why no case against Deputy Speaker in Thuraiyur complaint? Madras High Court asks police",
-   "category": "Crime & Safety",
-   "location": "Thuraiyur, Trichy district (complaint filed in Chennai High Court)",
-   "importance": "High",
-   "scope": "",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "நீதிமன்ற வழக்கு",
-    "loc": "துறையூர், திருச்சி",
-    "hl1": "துறையூர் புகார்: வழக்கு ஏன் இல்லை?",
-    "hl2": "டிசம்பர் 21-க்கு விசாரணை",
-    "slides": [
-     {
-      "title": "என்ன புகார்?",
-      "lines": [
-       "துறையூரைச் சேர்ந்த கார்த்திக் குமார் புகார் மனு தாக்கல்",
-       "துணை சபாநாயகர் ரவி சங்கர் தாக்கியதாகக் குற்றச்சாட்டு",
-       "3 சவரன் நகை பறித்ததாகவும் புகாரில் கூறப்பட்டுள்ளது"
-      ]
-     },
-     {
-      "title": "நீதிமன்றம் கேள்வி",
-      "lines": [
-       "வழக்குப் பதிய முகாந்திரம் இருந்தும் ஏன் பதியவில்லை என்று",
-       "போலீசார் தரப்பில்: புகாரில் உண்மையில்லை என்பதால் வழக்கு",
-       "உச்சநீதிமன்ற உத்தரவுகளைப் பின்பற்றி நடவடிக்கை எடுக்க"
-      ]
-     },
-     {
-      "title": "அடுத்து என்ன?",
-      "lines": [
-       "போலீசாருக்கு பதில் அளிக்க அவகாசம் வழங்கப்பட்டது",
-       "விசாரணை டிசம்பர் 21-க்கு ஒத்திவைப்பு",
-       "இவை அனைத்தும் நீதிமன்ற நடவடிக்கை, குற்றம் உறுதியாகவில்லை"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "துறையூர் புகார் மீது வழக்கு பதியாதது ஏன் என ஐகோர்ட் கேள்வி எழுப்பியுள்ளது. திருச்சி துறையூரைச் சேர்ந்த கார்த்திக் குமார் சென்னை உயர்நீதிமன்றத்தில் புகார் மனு தாக்கல் செய்துள்ளார். கோரிக்கை மனு அளிக்கச் சென்றபோது துணை சபாநாயகரும் தவெக எம்எல்ஏவுமான ரவி சங்கர் தம்மைத் தாக்கியதாக அவர் குறிப்பிட்டுள்ளார். மேலும் 3 சவரன் நகையைப் பறித்ததாகவும் புகாரில் கூறப்பட்டுள்ளது. இந்தப் புகாரில் வழக்குப் பதிய முகாந்திரம் இருந்தும் வழக்கு பதியாதது ஏன் என்று நீதிமன்றம் கேள்வி எழுப்பியது. புகாரில் உண்மை இல்லாததால் வழக்குப் பதிய முடியவில்லை என போலீசார் தெரிவித்தனர். உச்சநீதிமன்ற உத்தரவுகளைப் பின்பற்றி நடவடிக்கை எடுக்குமாறு நீதிமன்றம் அறிவுறுத்தியது. போலீசார் பதில் அளிக்க அவகாசம் வழங்கிய நீதிமன்றம், விசாரணையை டிசம்பர் 21ஆம் தேதிக்கு ஒத்திவைத்தது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "⚖️ துறையூர் புகார்: துணை சபாநாயகர் மீது வழக்கு பதியாதது ஏன்? ஐகோர்ட் கேள்வி\n📌 உச்சநீதிமன்ற உத்தரவுகளைப் பின்பற்றி நடவடிக்கை எடுக்குமாறு நீதிமன்றம் அறிவுறுத்தியது. போலீசாருக்கு பதில் அளிக்க அவகாசம் வழங்கிய நீதிமன்றம், விசாரணையை டிசம்பர் 21ஆம் தேதிக்கு ஒத்திவைத்தது.\n⚠️ இவை புகார் மற்றும் நீதிமன்ற நடவடிக்கைகள் மட்டுமே; குற்றச்சாட்டுகள் நிரூபிக்கப்படவில்லை.\n\n📰 முழு விவரம்:\nதிருச்சி துறையூரைச் சேர்ந்த கார்த்திக் குமார் என்பவர் சென்னை உயர்நீதிமன்றத்தில் புகார் மனு தாக்கல் செய்தார். கோரிக்கை மனு அளிக்கச் சென்றபோது, தவெக எம்எல்ஏவும் துணை சபாநாயகருமான ரவி சங்கர் தம்மைத் தாக்கியதாகவும், தம்மிடம் இருந்த 3 சவரன் நகையைப் பறித்ததாகவும் புகாரில் குறிப்பிட்டுள்ளார். இந்தப் புகார் மீது வழக்குப் பதிய முகாந்திரம் இருந்தும் வழக்கு பதியாதது ஏன் என்று நீதிமன்றம் கேள்வி எழுப்பியது. புகாரில் உண்மை இல்லாததால் வழக்குப் பதிய முடியவில்லை என போலீசார் தரப்பில் தெரிவிக்கப்பட்டது.\n\nThuraiyur complaint against Deputy Speaker, why no case? | Trichy news\n📍 துறையூர், திருச்சி மாவட்டம் | 17 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Thuraiyur #TrichyNews #திருச்சி",
-   "prompts": "A pair of gold bangles and a gold chain lie on a legal case file on a dark wooden table inside a Madras High Court-style courtroom, with a stack of petition papers tied with red tape beside them and a khaki-uniformed police officer seen from behind, far in the background. Warm morning light falls through tall arched windows, casting soft shadows across the polished wood and the rich maroon of the judge's bench draped in a deep red cloth. Colours are vivid but natural: the gold glows warmly, the red bench and white papers contrast clearly, and the mood is serious and respectful. The composition is shot with a professional DSLR, 35 mm, at eye level, with the gold jewellery and the case file large and in the centre, a clean simple foreground of the table edge, and the stone pillars and high arches of the court softly out of focus behind. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide view of the Madras High Court courtroom, seen from behind the lawyers' benches, with a row of black-robed advocates and two police personnel in khaki uniform standing near the front. The judge's raised bench with its maroon cloth sits at the centre under a high ceiling with a wooden fan, and tall arched windows let in soft natural daylight from the side. Blue-and-white stone pillars line the walls, and a few rows of people sit quietly on wooden benches. The scene is calm and muted yet still sharp and clear, with the bench and the officers large in the centre of the frame. Shot with a professional DSLR, 35 mm, slightly high angle, a clean foreground of polished floor tiles, and natural warm light creating gentle highlights on the pillars and the robes. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamalar.com/news/tamil-nadu-news/not-suing-the-deputy-speaker-why-high-court-questions/4406198",
-   "published": "2026-12-17T18:37:00+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 0 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261217/1cb30818a2c3b1cf.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261217/150df8e582be07d9.jpg#ai"
-   ]
-  },
-  {
-   "tamil_headline": "தொண்டியில் 175 கிலோ கஞ்சா பறிமுதல்: இருவர் கைது, விவேக் காவலில் விசாரணை",
-   "english_headline": "175 kg ganja seized at Thirumanthurai checkpost on Trichy-Chennai highway; two arrested, one to be taken into police custody",
-   "category": "Crime & Safety",
-   "location": "Thirumanthurai checkpost, Thondi, Trichy district",
-   "importance": "High",
+   "tamil_headline": "வேலூர் பள்ளிகொண்ட ரங்கநாதர் கோயில்: தம்பதியர் ஒற்றுமைக்கு புகழ்பெற்ற தலம்",
+   "english_headline": "Pallikondan Ranganatha temple near Vellore, known for marital harmony and marriages",
+   "category": "Temples & Events",
+   "location": "Pallikondan (Pallikondan village), Gudiyatham, Vellore district",
+   "importance": "Low",
    "scope": "local",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "கஞ்சா பறிமுதல்",
-    "loc": "திருமாந்துரை செக்போஸ்ட், தொண்டி",
-    "hl1": "தொண்டியில் 175 கிலோ கஞ்சா சிக்கியது",
-    "hl2": "மதிப்பு ரூ.88 லட்சம்",
+    "cat": "கோயில் தகவல்",
+    "loc": "குடியாத்தம், வேலூர்",
+    "hl1": "குடியாத்தத்தில் ஒற்றுமை அருளும் பெருமாள்",
+    "hl2": "தம்பதியர் ஒற்றுமைக்கு",
     "slides": [
      {
-      "title": "என்ன நடந்தது?",
+      "title": "எங்குள்ளது?",
       "lines": [
-       "திருமாந்துரை செக்போஸ்ட் அருகே வாகனச் சோதனையில் காரில்",
-       "கஞ்சாவின் மதிப்பு <b>ரூ.88 லட்சம்</b>",
-       "எடை <b>175 கிலோ</b>"
+       "பாலாற்றின் தென்கரையில் கிழக்கு நோக்கிய கோயில்",
+       "குடியாத்தம் ரயில் நிலையத்தில் இருந்து <b>6 கிமீ</b> தொலைவு",
+       "வடதமிழகத்தில் பள்ளிகொண்ட ரங்கநாதர் கோயில் பிரபலம்"
       ]
      },
      {
-      "title": "யார் கைது?",
+      "title": "நம்பிக்கை",
       "lines": [
-       "தொண்டி முள்ளிமுனையைச் சேர்ந்த விவேக், <b>30</b>",
-       "முகமது அபரக், <b>20</b>",
-       "இருவரும் கைது செய்யப்பட்டு சிறையில் அடைக்கப்பட்டனர்"
+       "இங்கு திருமணம் செய்தால் தம்பதியர் மனமொத்து வாழ்வர் என",
+       "இத்தலத்தில் நிறைய திருமணங்கள் நடக்கின்றன",
+       "பெருமாள் <b>உத்தர ரங்கநாதர்</b> என அழைக்கப்படுகிறார்"
       ]
      },
      {
-      "title": "பின்னணி",
+      "title": "தல வரலாறு",
       "lines": [
-       "விவேக் மீது தேவிபட்டினம் மரைன் போலீசில் கஞ்சா கடத்தல்",
-       "2025ல் முள்ளிமுனை கடல் பகுதியில் <b>170 கிலோ</b> கஞ்சா",
-       "அந்த வழக்கில் தேடப்பட்ட விவேக் ஓராண்டாக தலைமறைவாக இருந்தார்"
-      ]
-     },
-     {
-      "title": "அடுத்து என்ன?",
-      "lines": [
-       "கடந்த ஆண்டு கஞ்சா எங்கிருந்து வந்தது என்பது குறித்து",
-       "விவேக்கை காவலில் எடுத்து விசாரிக்க போலீசார் முடிவு",
-       "காவல் துறை தொடர்ந்து விசாரித்து வருகிறது"
+       "அந்நியர் படையெடுப்பின்போது ரங்கநாதர் சிலை மறைக்கப்பட்டது",
+       "அதனால் சிறிய ரங்கநாதர் சிலை செய்து கோயில் பாதுகாக்கப்பட்டது",
+       "இன்றும் <b>சோட்டா ரங்கநாதருக்கு</b> பூஜைகள் நடைபெறுகின்றன"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "தொண்டியில் 175 கிலோ கஞ்சாவுடன் இருவர் கைது செய்யப்பட்டனர். டிசம்பர் 17ஆம் தேதி திருச்சி–சென்னை தேசிய நெடுஞ்சாலையில் திருமாந்துரை செக்போஸ்ட் அருகே போலீசார் நடத்திய வாகனச் சோதனையில் இது பிடிபட்டது. காரில் கடத்தப்பட்ட இந்தக் கஞ்சாவின் மதிப்பு ரூ.88 லட்சம். தொண்டி முள்ளிமுனையைச் சேர்ந்த விவேக், 30 மற்றும் முகமது அபரக், 20 ஆகியோர் கைது செய்யப்பட்டு சிறையில் அடைக்கப்பட்டனர். விவேக் மீது தேவிபட்டினம் மரைன் போலீசில் கஞ்சா கடத்தல் வழக்கு நிலுவையில் உள்ளது. 2025ஆம் ஆண்டு முள்ளிமுனை கடல் பகுதியில் 170 கிலோ கஞ்சா கைப்பற்றப்பட்டது. அந்த வழக்கில் தேடப்பட்ட விவேக் ஓராண்டாக தலைமறைவாக இருந்தார். கடந்த ஆண்டு கஞ்சா எங்கிருந்து கொண்டு வரப்பட்டது என்பது உள்ளிட்ட விவரங்களை விசாரிக்க, விவேக்கை காவலில் எடுத்து விசாரிக்க போலீசார் முடிவு செய்துள்ளனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 தொண்டியில் 175 கிலோ கஞ்சா சிக்கியது: இருவர் கைது\n👮 கடந்த ஆண்டு கைப்பற்றப்பட்ட 170 கிலோ கஞ்சா எங்கிருந்து கொண்டு வரப்பட்டது உள்ளிட்ட விவரங்களை விசாரிக்க, விவேக்கை காவலில் எடுத்து விசாரிக்க போலீசார் முடிவு செய்துள்ளனர்.\n🔔 இந்த செய்தியின் அடுத்த தகவல் கிடைத்ததும் பதிவிடுவோம்.\n\n📰 முழு விவரம்:\nதிருச்சி–சென்னை தேசிய நெடுஞ்சாலையில் திருமாந்துரை செக்போஸ்ட் அருகே போலீசார் நடத்திய வாகனச் சோதனையில், காரில் கடத்தப்பட்ட ரூ.88 லட்சம் மதிப்புள்ள 175 கிலோ கஞ்சா பறிமுதல் செய்யப்பட்டது.\nதொண்டி முள்ளிமுனையைச் சேர்ந்த விவேக், 30 மற்றும் முகமது அபரக், 20 ஆகியோரை போலீசார் கைது செய்து சிறையில் அடைத்தனர்.\nவிவேக் மீது தேவிபட்டினம் மரைன் போலீசில் கஞ்சா கடத்தல் வழக்கு நிலுவையில் உள்ளது. 2025ஆம் ஆண்டு முள்ளிமுனை கடல் பகுதியிலிருந்து கடத்த முயன்ற 170 கிலோ கஞ்சாவை மரைன் போலீசார் கைப்பற்றினர். அந்த வழக்கில் தேடப்பட்ட விவேக் ஓராண்டாக தலைமறைவாக இருந்தார்.\n\nThondi 175 kg ganja seized, two arrested | Trichy news\n📍 தொண்டி, திருச்சி மாவட்டம் | 17 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Thondi #TrichyNews #திருச்சி",
-   "prompts": "A row of khaki-uniformed Tamil Nadu police stand beside a white car stopped at the Thirumanthurai checkpost on the Trichy-Chennai National Highway, seen from behind. Behind them a long stretch of tarmac runs between green roadside trees under bright morning sun. The highway is lined with TNSTC buses, lorries and two-wheelers passing slowly. Police in khaki and a few onlookers stand at a distance, not facing the camera. The sky is clear deep blue with a few soft clouds, and the colours are vivid: khaki uniforms, a red and white checkpost barrier, green trees and grey tarmac with strong light and shadow. The mood is serious but calm. Taken with a professional DSLR, 35 mm lens, at eye level, the checkpost and the stopped car large and in the centre of the frame, with a clean foreground of road. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up on a police table at the checkpost where seized ganja is neatly laid out in large sealed packets, dark green dried leaves visible through transparent plastic, with a few packets stacked beside a canvas bag. Behind it, blurred khaki-uniformed police inspect the goods from a distance, seen from behind. In the background a white car with its boot open sits on the roadside under warm golden-hour light and a clear blue sky. Colours are rich and natural: the green of the ganja, khaki uniforms, white car and the brown tarmac. Sharp detail on the packets, high dynamic range, calm and respectful tone. Taken with a professional DSLR, 35 mm lens, slightly high angle, the packets large and in the centre of the frame, with a clean foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamalar.com/news/tamil-nadu-news/175-kg-tondi-youth-caught-with-ganja-decision-to-take-him-into-custody-and-interrogate/4406000",
-   "published": "2026-12-17T17:51:03+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: fact-check: reel_script states the seizure happened on 'டிசம்பர் 17ஆம் தேதி' (December 17), a date that does not appear in the article",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 11 attempt(s), 1 validator problem(s)",
+   "reel_script": "வேலூர் குடியாத்தம் அருகே பள்ளிகொண்ட ரங்கநாதர் கோயிலில் திருமணம் செய்தால் தம்பதியர் மனமொத்து வாழ்வர் என்பது நம்பிக்கை. பாலாற்றின் தென்கரையில் கிழக்கு நோக்கி அமைந்துள்ள இந்தக் கோயில் குடியாத்தம் ரயில் நிலையத்தில் இருந்து 6 கிலோமீட்டர் தொலைவில் உள்ளது. தென்தமிழகத்தில் ஸ்ரீரங்கம் கோயிலைப் போல, வடதமிழகத்தில் இந்தக் கோயில் போற்றப்படுகிறது. பெருமாள் பூலோகத்தில் விரும்பி வந்து பள்ளிகொண்ட இடம் என்பதால் இவ்வூர் பள்ளிகொண்டான் எனப்பட்டது. பெருமாள் உத்தர ரங்கநாதர் என அழைக்கப்படுகிறார். அந்நியர் படையெடுப்பின்போது ரங்கநாதர் சிலை மறைக்கப்பட்டு, சிறிய ரங்கநாதர் சிலை செய்து கோயில் பாதுகாக்கப்பட்டது. இன்றும் சோட்டா ரங்கநாதருக்கு பூஜைகள் நடைபெறுகின்றன. மாணவர்களின் பெற்றோருக்கு இந்த தகவலை அனுப்புங்கள். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🛕 வேலூர் பள்ளிகொண்ட ரங்கநாதர் கோயில்: தம்பதியர் ஒற்றுமைக்கு புகழ்பெற்ற தலம்\n📍 இடம்: பள்ளிகொண்டான், குடியாத்தம், வேலூர் மாவட்டம்\n📢 மாணவர்களின் பெற்றோருக்கு இந்த தகவலை அனுப்புங்கள்.\n\n📰 முழு விவரம்:\nவேலூர் மாவட்டம் குடியாத்தம் அருகே பாலாற்றின் தென்கரையில் கிழக்கு நோக்கி பள்ளிகொண்ட ரங்கநாதர் கோயில் அமைந்துள்ளது. குடியாத்தம் ரயில் நிலையத்தில் இருந்து 6 கிலோமீட்டர் தொலைவில் உள்ள இக்கோயிலில் நிறைய திருமணங்கள் நடைபெறுகின்றன. இங்கு திருமணம் செய்தால் தம்பதியர் மனமொத்து வாழ்வர் என்பது நம்பிக்கை.\n\n🛕 சிறப்பு: மூலவர் திருமேனி சாளகிராமத்தால் ஆனது என தல புராணம் கூறுகிறது.\n🙏 ஒருநாள் இரவு தங்கி பெருமாளை வழிபட்டால் மோட்சம் கிடைக்கும் என பிரம்மாண்ட புராணம் கூறுகிறது.\nPallikondan Ranganatha temple Gudiyatham Vellore | Temple news\n📍 குடியாத்தம், வேலூர் மாவட்டம் | 17 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Gudiyatham #கோயில் #TrichyNews",
+   "prompts": "A devotee couple in traditional Tamil dress, the bride in a bright red silk saree with gold border and the groom in a white veshti and shirt, stand at the entrance of the Ranganatha temple in Pallikondan, Gudiyatham, for a wedding. Behind them rises the east-facing stone gopuram of the temple, carved with tiers of deities and painted in warm ochre and cream. The temple courtyard is lined with a few worshippers from behind, some carrying brass plates with flowers and coconuts, others sitting quietly in the shade of the pillared mandapam. The morning is bright, with clear, deep-blue sky and a few soft clouds, and warm golden sunlight falls across the stone steps, creating crisp shadows. The colours are rich and natural: the red saree, golden jewellery, green neem trees and sunlit ochre walls. The mood is joyful and devotional. Shot on a professional DSLR, 35 mm lens, eye level, the couple large and centred in a clean, uncluttered foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close view of the temple's sanctum entrance in the Pallikondan Ranganatha temple, showing the carved stone doorway and a brass lamp lit with a small flame, with fresh marigold and jasmine garlands hanging from the frame. Beyond the doorway the dark stone interior glows softly, and on a stone platform a pair of brass oil lamps and a silver plate of flowers rest in the foreground. Warm morning light enters from the east, catching the polished granite and the ridged carvings of the doorframe, with a few trailing garlands in vivid orange and yellow. The palette is vibrant yet natural: deep golden lamp light, fresh green leaves, and warm stone tones. The mood is serene and sacred. Shot on a professional DSLR, 35 mm lens, eye level, the doorway and lamp large and centred with a clean foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.hindutamil.in/news/supplements/anantha-jothi/pallikonda-perumal-who-bestows-harmony-upon-couples",
+   "published": "2026-12-17T05:35:28Z",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences; caption misses facts of the article (put every one in 📰 முழு விவரம்): ஸ்ரீரங்கம் ('தென்தமிழகத்தில், ஸ்ரீரங்கம் பள்ளிகொண்ட ரங்கநாத பெருமாளை போல,')",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 11 attempt(s), 2 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261217/0226cad167f3365b.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261217/7f5e5cba598601d8.jpg#ai"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261217/39919ff419e66122.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261217/214068ff3e2fb836.jpg#ai"
+   ]
+  },
+  {
+   "tamil_headline": "திருச்சி கோனலையில் ரூ.32.8 கோடியில் புதிய செவிலியர் கல்லூரி கட்டடம், மாணவிகள் விடுதி",
+   "english_headline": "Rs 32.8 crore nursing college building and girls' hostel to come up at Konalai, Trichy; construction expected to start in 2027",
+   "category": "Government & Services",
+   "location": "Konalai, Trichy district",
+   "importance": "Medium",
+   "scope": "district",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "அரசு திட்டம்",
+    "loc": "கோனலை, திருச்சி",
+    "hl1": "கோனலையில் புதிய கல்லூரி கட்டடம்",
+    "hl2": "ரூ.32.8 கோடி ஒதுக்கீடு",
+    "slides": [
+     {
+      "title": "என்ன",
+      "lines": [
+       "செவிலியர் கல்லூரிக்கு தனி கல்விக் கட்டடம்",
+       "மாணவிகளுக்கு புதிய விடுதியும் கட்டப்படும்",
+       "இரண்டும் <b>கோனலை</b> அரசு மருத்துவக் கல்லூரி வளாகத்தில்"
+      ]
+     },
+     {
+      "title": "எவ்வளவு செலவு?",
+      "lines": [
+       "மொத்தம் <b>ரூ.32.8 கோடி</b> மதிப்பீடு",
+       "கல்விக் கட்டடம்: <b>5,222 சதுர மீட்டர்</b>",
+       "மகளிர் விடுதி: <b>2,401 சதுர மீட்டர்</b>"
+      ]
+     },
+     {
+      "title": "எப்போது தொடங்கும்?",
+      "lines": [
+       "ஒப்பந்தப்புள்ளிகள் <b>டிசம்பர் 15</b> அன்று வெளியீடு",
+       "விண்ணப்பம் கடைசி நாள் <b>ஜனவரி 20, 2027</b>",
+       "பணிகள் 2027இல் தொடங்க எதிர்பார்ப்பு"
+      ]
+     },
+     {
+      "title": "எப்போது முடியும்?",
+      "lines": [
+       "பணி முடிய சுமார் <b>17 மாதங்கள்</b> தேவை",
+       "2028 இறுதி அல்லது 2029 தொடக்கத்தில் நிறைவு",
+       "விடுதி எதிர்காலத்தில் விரிவாக்கவும் வசதி"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "திருச்சி கோனலையில் ரூ.32.8 கோடியில் புதிய செவிலியர் கல்லூரி கட்டடம் மற்றும் மாணவிகளுக்கான விடுதி அமைக்கப்பட உள்ளது. கோனலையில் உள்ள கே.ஏ.பி. விஸ்வநாதம் அரசு மருத்துவக் கல்லூரி வளாகத்தில் இந்தக் கட்டுமானப் பணிகள் மேற்கொள்ளப்படும். முதலமைச்சர் சி. ஜோசப் விஜய் ஆகஸ்ட் 19ஆம் தேதி இந்தத் திட்டத்தை அறிவித்தார். செப்டம்பர் 16ஆம் தேதி அரசாணை வெளியிடப்பட்டு திட்டத்துக்கு ஒப்புதல் வழங்கப்பட்டது. கல்விக் கட்டடம் தரைத்தளத்துடன் மூன்று மேல் தளங்கள் கொண்டதாக, 5,222 சதுர மீட்டர் பரப்பளவில் அமைக்கப்படும். மாணவிகள் விடுதி தரைத்தளத்துடன் இரண்டு மேல் தளங்கள் கொண்டதாக, 2,401 சதுர மீட்டர் பரப்பளவில் கட்டப்படும். எதிர்காலத்தில் தேவைப்பட்டால் விடுதியை எட்டு மேல் தளங்கள் வரை விரிவாக்கும் வகையில் கட்டமைப்பு ஏற்பாடு செய்யப்படுகிறது. ஒப்பந்தப்புள்ளிகளை பொதுப்பணித்துறை டிசம்பர் 15ஆம் தேதி வெளியிட்டுள்ளது. ஒப்பந்த நிறுவனங்கள் விண்ணப்பங்களைச் சமர்ப்பிக்க ஜனவரி 20, 2027 கடைசி நாள். கட்டுமான நிறுவனம் தேர்வான பிறகு பணிகள் தொடங்கும். பணிகளை முடிக்க சுமார் 17 மாதங்கள் தேவைப்படும். 2028 இறுதியில் அல்லது 2029 தொடக்கத்தில் பணிகள் நிறைவடையும் என எதிர்பார்க்கப்படுகிறது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🏥 கோனலையில் ரூ.32.8 கோடியில் புதிய செவிலியர் கல்லூரி கட்டடம், மாணவிகள் விடுதி\n🔖 இந்த விவரங்களை Save செய்து வைத்துக்கொள்ளுங்கள்.\n📢 உங்கள் பகுதி பெற்றோர் குழுவில் இந்த தகவலை அனுப்புங்கள்.\n\n📰 முழு விவரம்:\nதிருச்சி மாவட்டம் கோனலையில் உள்ள கே.ஏ.பி. விஸ்வநாதம் அரசு மருத்துவக் கல்லூரி வளாகத்தில் புதிய அரசு செவிலியர் கல்லூரிக்கான தனி கல்விக் கட்டடம் மற்றும் மாணவிகளுக்கான விடுதி அமைக்கப்பட உள்ளது. மொத்தம் ரூ.32.8 கோடி ஒதுக்கீட்டில் இந்தத் திட்டம் தயாரிக்கப்பட்டுள்ளது. முதலமைச்சர் சி. ஜோசப் விஜய் ஆகஸ்ட் 19ஆம் தேதி இந்தத் திட்டத்தை அறிவித்தார். செப்டம்பர் 16ஆம் தேதி அரசாணை வெளியிடப்பட்டு ஒப்புதல் வழங்கப்பட்டது. நிதி, தமிழ்நாடு டாக்டர் எம்.ஜி.ஆர். மருத்துவப் பல்கலைக்கழகத்தின் சொந்த நிதியிலிருந்து வழங்கப்பட உள்ளது.\n🏗️ கல்விக் கட்டடம்: தரைத்தளத்துடன் மூன்று மேல் தளங்கள், மொத்த கட்டுமானப் பரப்பளவு 5,222 சதுர மீட்டர். வகுப்பறைகள் மற்றும் கல்விசார் பயன்பாட்டுக்கான இடவசதி.\n🏠 மகளிர் விடுதி: தரைத்தளத்துடன் இரண்டு மேல் தளங்கள், மொத்த கட்டுமானப் பரப்பளவு 2,401 சதுர மீட்டர். எதிர்காலத்தில் தரைத்தளத்துடன் எட்டு மேல் தளங்கள் வரை விரிவாக்கும் வகையில் கட்டமைப்பு.\n📑 ஒப்பந்தப்புள்ளிகளை பொதுப்பணித்துறை டிசம்பர் 15ஆம் தேதி வெளியிட்டுள்ளது. விண்ணப்பிக்கக் கடைசி நாள் ஜனவரி 20, 2027. அன்று ஒப்பந்தப்புள்ளிகள் திறக்கப்படும்.\n⏳ சுமார் 17 மாதங்களில் பணிகள் முடிய வாய்ப்பு; 2028 இறுதி அல்லது 2029 தொடக்கத்தில் நிறைவடையலாம் என மதிப்பீடு. 2027இல் கட்டுமானம் தொடங்க எதிர்பார்ப்பு.\n\nTrichy nursing college hostel Rs 32.8 crore | Trichy news\n📍 கோனலை, திருச்சி மாவட்டம் | 17 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Konalai #TrichyNews #திருச்சி",
+   "prompts": "A tall government medical college academic block under construction stands at the KAP Viswanatham campus in Konalai, Trichy, with a fresh concrete frame of four floors and bamboo scaffolding wrapped around the upper levels. Two construction workers in simple shirts and lungis are seen from behind near the base, and a yellow-painted public works department board stands empty at the gate in the foreground. Warm golden-hour sunlight from the left casts long shadows across the clean concrete, the green neem trees on the campus lawn look rich and vivid, and the sky is a clear deep blue with a few soft clouds. The mood is hopeful and calm. Shot with a professional DSLR at 35 mm, eye level, with the building large and centred in the frame and a clean grassy foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of a stack of neatly bound tender documents and a rolled set of architectural building plans lies on a wooden government office table, with a steel-framed chair and a blue plastic file tray beside them. Soft morning light through a window falls across the crisp white paper and the rich brown wood, with a potted green plant out of focus in the background. The colours are vivid yet natural, with strong light and shadow giving clear detail to the paper edges. The mood is calm and official. Shot with a professional DSLR at 35 mm, slightly high angle, with the bundle of papers large and centred and a clean foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://tamil.abplive.com/news/trichy/trichy-nursing-college-and-women-s-hostel-32-8-crore-project-to-begin-in-2027-tnn-282169",
+   "published": "2026-12-17T19:26:46+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script has 122 words; need 66-103 (the key facts once each, in about 40-60 seconds; every other detail goes in the caption's 📰 முழு விவரம் block); reel_script writes ages as newspaper shorthand (கொண்டதாக, 5,, கொண்டதாக, 2,); say it as a news reader: '12 வயது மகன் ராஜா', 'கவுசிக் (14 வயது)' -> '14 வயதான கவுசிக்'",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 2 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261217/c2f1939ad990c486.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261217/51edffafc7f0eb53.jpg#ai"
    ]
   }
  ]
