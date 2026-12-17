@@ -448,8 +448,8 @@ def _skip_reason_base(row):
             return f"known issue {ki[0][0]}: {ki[0][1]}"
     if link_hold(row):      # owner 21 Nov: every news only with its source link (an owner pick too - add the link to post it)
         return link_hold(row)
-    if owner_picked(row):
-        return picked_wrong_district(row)      # owner 23 Nov: the district check is never skipped
+    if owner_picked(row):      # owner 17 Dec (Namakkal RN-1268: a 16 Dec cut posted on 17 Dec): a fast-lane power cut whose day is over is never posted
+        return power_cut_day_passed(row) or picked_wrong_district(row)      # owner 23 Nov: the district check is never skipped
     f = filed_at(row)
     same_day = bool(f and f.date() == datetime.now(IST).date())      # filed today: it goes out today, whatever the clock says
     nd = freshness.news_date(row.get("published"), row.get("source"), f)
