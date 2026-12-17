@@ -87,7 +87,8 @@
    "category": "குற்றம்",
    "score": 11.06,
    "power_cut": false,
-   "listed_at": "2026-12-17T19:16:10.539916+05:30"
+   "listed_at": "2026-12-17T19:16:10.539916+05:30",
+   "picked_at": "2026-12-17T19:20:28.017028+05:30"
   },
   "Ca458b4c": {
    "id": "Ca458b4c",
@@ -102,7 +103,8 @@
    "alts": [
     "https://www.dailythanthi.com/news/tamilnadu/why-has-no-case-been-registered-against-the-deputy-speaker-high-court-asks"
    ],
-   "listed_at": "2026-12-17T19:16:10.539916+05:30"
+   "listed_at": "2026-12-17T19:16:10.539916+05:30",
+   "picked_at": "2026-12-17T19:20:28.017030+05:30"
   },
   "Cd6faa2c": {
    "id": "Cd6faa2c",
@@ -114,7 +116,8 @@
    "category": "பொது",
    "score": 6.0,
    "power_cut": false,
-   "listed_at": "2026-12-17T19:16:10.539916+05:30"
+   "listed_at": "2026-12-17T19:16:10.539916+05:30",
+   "picked_at": "2026-12-17T19:20:28.017032+05:30"
   },
   "Cf322d37": {
    "id": "Cf322d37",
@@ -753,8 +756,20 @@
    ],
    "sent": false,
    "deadline": "2026-12-17T20:16:10.539916+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 3 of 7 by insights",
+    "ids": [
+     "C8b0e3c8",
+     "Ca458b4c",
+     "Cd6faa2c"
+    ],
+    "at": "2026-12-17T19:20:28.017015+05:30"
+   },
+   "written": [
+    "C8b0e3c8",
+    "Ca458b4c",
+    "Cd6faa2c"
+   ]
   }
  },
  "retry": {
