@@ -88,6 +88,10 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-17 | `c4535f9` | Power cut: a fast-lane notice whose cut day is over is never posted |
+| 2026-12-17 | `428be9a` | autofix: corrected held news |
+| 2026-12-17 | `d3465f7` | facebook RN-537 |
+| 2026-12-17 | `2dc4f74` | posted RN-537 |
 | 2026-12-17 | `774f163` | Facebook / YouTube: power cut news, rasipalan and morning gold rate only; gold rate once a day (morning) |
 | 2026-12-17 | `5527fdc` | powercut: daily report |
 | 2026-12-17 | `8e187ed` | powercut: notices written |
@@ -114,8 +118,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-17 | `28ee158` | pick: picked news saved |
 | 2026-12-17 | `1909ea4` | pick: list sent |
 | 2026-12-17 | `6de8002` | stories shared / Instagram pause |
-| 2026-12-17 | `fc73611` | stories shared / Instagram pause |
-| 2026-12-17 | `5ea6ca7` | autofix: corrected held news |
-| 2026-12-17 | `1cadb1a` | stories shared / Instagram pause |
-| 2026-12-17 | `f080fc9` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
