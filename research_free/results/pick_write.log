@@ -1,12 +1,11 @@
-writing [N]: கிறிஸ்துமஸ்: போத்தனூா் - செங்கல்பட்டு  சிறப்பு ரயில் திருச்ச
-writing [N]: சாலை பணியாளர்கள் சங்கு ஊதி ஆர்ப்பாட்டம்
-writing [N]: தா.பேட்டையில் மீன் அமிலம் தயாரிப்பு விளக்கம் - Dinakaran
+writing [N]: திருச்சி விமான நிலையத்தில் ரூ.9 கோடி கடத்தல் தங்கம் பறிமுதல்
+writing [N]: திருச்சி நகர அழகுபடுத்தும் பணி: ஈ.வி.ஆர். சாலை உய்யக்கொண்டான
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+writing [N]: திருச்சி விமான நிலையத்தில் அதிரடி சோதனை: 90 பயணிகளிடம் இருந்
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
   "error": {
     "code": 429,
@@ -17,6 +16,12 @@ fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.6-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
 fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
   "error": {
     "code": 429,
@@ -32,127 +37,131 @@ fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
     "code": 429,
     "message": "You exceeded your current quota, plea
 dead for this round: gemini/gemini-3-flash-preview
+fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, plea
+dead for this round: gemini/gemini-3-flash-preview
+fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, plea
+dead for this round: gemini/gemini-3-flash-preview
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
+too large for groq/openai/gpt-oss-120b - skipped for 30 min
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
+too large for groq/openai/gpt-oss-120b - skipped for 30 min
 fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
 too large for groq/openai/gpt-oss-120b - skipped for 30 min
 fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
 too large for groq/qwen/qwen3.8-27b - skipped for 30 min
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~22087 tokens, model takes 4096 - not sent
-free models unavailable: no free model answered: groq allam-2-7b: prompt ~22087 tokens, model takes 4096 - not sent
-ok gemini/gemini-3-flash-preview (9s)
-attempt 1 gemini/gemini-3-flash-preview: 2 problems
-  caption needs 5 hashtags (Instagram max), has 6
-  numbers not found in the article: 8
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~21771 tokens, model takes 4096 - not sent
-free models unavailable: no free model answered: groq allam-2-7b: prompt ~21771 tokens, model takes 4096 - not sent
-ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
-  slides_spec.loc 'திருச்சி மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)
-ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
-  numbers not found in the article: 8
-ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
-  slide 1 line 1 longer than 60 characters
-  slide 1 line 2 longer than 60 characters
-ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
-  numbers not found in the article: 8
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~3502 tokens, model takes 4096 - not sent
-free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~3502 tokens, model takes 4096 - not sent
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 4 problems
-  The tamil_headline says 'டிசம்பர் 23 முதல்' (from December 23), which is not in the article; the article lists several specific dates (Dec 23, 25, 30, Jan 1) and does not state a start date of 'from Dec 23' as a range.
-  The slides_spec hl2 field and the caption say the reel's Chengalpattu-to-Pothanur dates include Dec 24, 26, 31, Jan 2, which matches the article; however the reel_script states the morning arrival times for the return train as 'மறுநாள் அதிகாலை 3.30 மணிக்கு' which matches the article, so no issue there.
-  The reel_script omits the train number and the fact that it is run for Christmas and New Year festivals, an important context point; only the general purpose is mentioned implicitly.
-  The caption calls the trip 'Pothanur-Chengalpattu special train via Trichy' and the Tamil caption says the train is announced by 'திருச்சி ரயில்வே கோட்ட நிர்வாகம்', which matches; no further problems.
-claude rewrite 3 anthropic/claude-haiku-5-5: 4 problems
-  fact-check: The tamil_headline says 'டிசம்பர் 23 முதல்' (from December 23), which is not in the article; the article lists several specific dates (Dec 23, 25, 30, Jan 1) and does not state a start date of 'from Dec 23' as a range.
-  fact-check: The slides_spec hl2 field and the caption say the reel's Chengalpattu-to-Pothanur dates include Dec 24, 26, 31, Jan 2, which matches the article; however the reel_script states the morning arrival times for the return train as 'மறுநாள் அதிகாலை 3.30 மணிக்கு' which matches the article, so no issue there.
-  fact-check: The reel_script omits the train number and the fact that it is run for Christmas and New Year festivals, an important context point; only the general purpose is mentioned implicitly.
-  fact-check: The caption calls the trip 'Pothanur-Chengalpattu special train via Trichy' and the Tamil caption says the train is announced by 'திருச்சி ரயில்வே கோட்ட நிர்வாகம்', which matches; no further problems.
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
-proofread skipped: no free model answered: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.","type":"invalid_request_error","code":"json_validate_failed","failed_generation":""}}
-
-viral: caption - திருச்சி வழியாக போத்தனூர் - செங்கல்பட்டு சிறப்பு ரயில்: டிசம்பர் 23 முதல் இயக்கம
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
-  numbers not found in the article: 8
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~2611 tokens, model takes 4096 - not sent
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~3026 tokens, model takes 4096 - not sent
-proofread skipped: no free model answered: groq allam-2-7b: prompt ~3026 tokens, model takes 4096 - not sent
-viral: caption - தா.பேட்டை பிள்ளாத்துறையில் விவசாயிகளுக்கு மீன் அமிலம் தயாரிப்பு செயல்விளக்கம்
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail groq/allam-2-7b: groq allam-2-7b 400: {"error":{"message":"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' fo
-ok anthropic/claude-haiku-5-5
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-images made: 2 for 'Special train Podanur-Chengalpattu via T'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261217-0823","first":"RN-528"}
-posting job started at once
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-poor answer - skipped for 30 min: gemini/gemini-3.6-flash
-images made: 2 for 'Demonstration of fish amino acid prepara'
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~26150 tokens, model takes 4096 - not sent
+free models unavailable: no free model answered: groq allam-2-7b: prompt ~26150 tokens, model takes 4096 - not sent
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
+too large for groq/qwen/qwen3.8-27b - skipped for 30 min
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
+too large for groq/qwen/qwen3.8-27b - skipped for 30 min
 fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
 too large for groq/openai/gpt-oss-20b - skipped for 30 min
 free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261217-0823","first":"RN-529"}
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
+too large for groq/openai/gpt-oss-20b - skipped for 30 min
+free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
 ok anthropic/claude-haiku-5-5
 claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
-  hl1 (the first headline on screen) must name the place 'திருச்சி டிவிஎஸ் டோல்கேட்', e.g. 'திருச்சி டிவிஎஸ் டோல்கேட்: ...' or 'திருச்சி டிவிஎஸ் டோல்கேட்-இல் ...' - viewers share news of their own area
+  hl1 is 49 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
+  hl1 is 43 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
+  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): திருச்சிராப்பள்ளி ('தமிழ்நாட்டின் மையப் பகுதியாகவும், ஆன்மீக மற்றும் வரலாற்றுச் '); 1 ('மாலை வேளை தொடங்கி இரவு முழுவதும் இந்தச் சிலைகளில் மாறி மாறி '); திருச்சிராப்பள்ளி ('திருச்சி நகர அழகுபடுத்தும் பணியின் முக்கிய விவரங்கள்திருச்சி'); 2 ('சாலை – உய்யக்கொண்டான் பாலம் (குதிரை சிலைகள்) மேற்கொள்ளப்பட்ட'); 3 ('வெறும் மின்விளக்கு அலங்காரம் மட்டுமின்றி, சாலை நடுத்திட்டுகள')
 ok anthropic/claude-haiku-5-5
 claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
-  hl1 is 53 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  hl1 is 42 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free fact-check unavailable, using Claude: no free model answered: None
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 2 problems
+  The draft gives the dates as டிசம்பர் 16 and டிசம்பர் 17, but the article only says 'நேற்று இரவு 9 மணி' and 'இன்று அதிகாலை 3 மணி' with no calendar dates; the dates are invented.
+  The draft's caption says 'நாள்: டிசம்பர் 17, 2026', which is also a date not stated in the article (the posting date is exempt, but the reel_script's dates are not).
+claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
+  fact-check: The draft gives the dates as டிசம்பர் 16 and டிசம்பர் 17, but the article only says 'நேற்று இரவு 9 மணி' and 'இன்று அதிகாலை 3 மணி' with no calendar dates; the dates are invented.
+  fact-check: The draft's caption says 'நாள்: டிசம்பர் 17, 2026', which is also a date not stated in the article (the posting date is exempt, but the reel_script's dates are not).
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
+  hl1 is 44 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): திருச்சிராப்பள்ளி ('தமிழ்நாட்டின் மையப் பகுதியாகவும், ஆன்மீக மற்றும் வரலாற்றுச் '); 1 ('மாலை வேளை தொடங்கி இரவு முழுவதும் இந்தச் சிலைகளில் மாறி மாறி '); திருச்சிராப்பள்ளி ('திருச்சி நகர அழகுபடுத்தும் பணியின் முக்கிய விவரங்கள்திருச்சி'); 2 ('சாலை – உய்யக்கொண்டான் பாலம் (குதிரை சிலைகள்) மேற்கொள்ளப்பட்ட'); 3 ('வெறும் மின்விளக்கு அலங்காரம் மட்டுமின்றி, சாலை நடுத்திட்டுகள')
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~4820 tokens, model takes 4096 - not sent
+free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~4820 tokens, model takes 4096 - not sent
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 1 problems
+  The reel_script, slides_spec and caption state the search took place on December 16-17 (நேற்று இரவு in the article, no date given), but the article gives no calendar date for the event - the date is invented.
+claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
+  fact-check: The reel_script, slides_spec and caption state the search took place on December 16-17 (நேற்று இரவு in the article, no date given), but the article gives no calendar date for the event - the date is invented.
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~3319 tokens, model takes 4096 - not sent
+proofread skipped: no free model answered: groq allam-2-7b: prompt ~3319 tokens, model takes 4096 - not sent
+viral: caption - திருச்சி விமான நிலையத்தில் 90 பயணிகளிடம் 9 கிலோ தங்கம் பறிமுதல்
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 ok anthropic/claude-haiku-5-5
 claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 10 ('மேலும், காலியாக உள்ள 10 ஆயிரம் சாலை பணியாளர் பணியிடங்களில் க')
+  hl1 is 43 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+hl1 shortened at a natural break: 'திருச்சி விமான நிலையத்தில் ரூ.9 கோடி தங்கம்' -> 'திருச்சி விமான ரூ.9 கோடி தங்கம்'
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~3270 tokens, model takes 4096 - not sent
-proofread skipped: no free model answered: groq allam-2-7b: prompt ~3270 tokens, model takes 4096 - not sent
-viral: caption - திருச்சியில் சாலை பணியாளர்கள் சங்கு ஊதி ஆர்ப்பாட்டம்
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+proofread skipped: no free model answered: None
+viral: caption - திருச்சி விமான நிலையத்தில் ரூ.9 கோடி கடத்தல் தங்கம் பறிமுதல்: 90 பயணிகளிடம் விசா
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~2781 tokens, model takes 4096 - not sent
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+ok anthropic/claude-haiku-5-5
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1 ('மாலை வேளை தொடங்கி இரவு முழுவதும் இந்தச் சிலைகளில் மாறி மாறி '); 2 ('சாலை – உய்யக்கொண்டான் பாலம் (குதிரை சிலைகள்) மேற்கொள்ளப்பட்ட'); 3 ('வெறும் மின்விளக்கு அலங்காரம் மட்டுமின்றி, சாலை நடுத்திட்டுகள')
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+proofread skipped: no free model answered: None
+viral: caption - திருச்சியில் ஈ.வி.ஆர். சாலை பாலம் குதிரை சிலைகளுக்கு பலவண்ண விளக்குகள்
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+images made: 1 for '9 kg gold seized from 90 passengers at T'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261217-1237","first":"RN-531"}
+posting job started at once
 ok anthropic/claude-haiku-5-5
 image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
 image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-images made: 2 for 'Road workers hold conch-blowing protest '
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261217-0824","first":"RN-530"}
+images made: 2 for 'Multi-colour lights fitted on horse stat'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261217-1238","first":"RN-532"}
 earlier stories still waiting for images: []
 instagram check: 50 recent posts read from the page
 pick round: only the picked links are written (research_free/pick.py)
-manual link added: https://www.dinakaran.com/district/tiruchirappalli/trichy-171226-1/amp
-manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/16/christmas-special-train-between-podanur-and-chengalpattu-to-operate-via-trichy
-manual link added: https://www.dinakaran.com/district/tiruchirappalli/trichy-171226-3
+manual link added: https://www.maalaimalar.com/news/tamilnadu/rs-9-crore-worth-smuggling-gold-seized-in-trichy-airport
+manual link added: https://www.dinakaran.com/news/trichy-airport-gold-seizure
+manual link added: https://tamil.samayam.com/tamil-nadu/tiruchirappalli/trichy-city-beautification-evr-road-uyyakondan-bridge-horse-statues-multi-color-lightings/articleshow/136808784.cms
 candidate filter: collected=3
 to write: 3 Trichy district candidates (max 3 stories)
 round: top 3 of 3 candidates
 candidates waiting: 3 Trichy; time left 79 min
-try (N) manual=True: https://www.dinakaran.com/district/tiruchirappalli/trichy-17
-try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
-try (N) manual=True: https://www.dinakaran.com/district/tiruchirappalli/trichy-17
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})
+try (N) manual=True: https://tamil.samayam.com/tamil-nadu/tiruchirappalli/trichy-
+try (N) manual=True: https://www.dinakaran.com/news/trichy-airport-gold-seizure
+try (N) manual=True: https://www.maalaimalar.com/news/tamilnadu/rs-9-crore-worth-
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 1})
 posting job started at once
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 6})
-candidate loop ended: left 0, tried={'N': 3}, done={'N': 3}, time left 78 min
-filed: 3 Trichy district stories (target 3), reels only
+NOT filed (N) திருச்சி விமான நிலையத்தில் ரூ.9 கோடி கடத்தல் தங்கம: duplicate after write
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})
+candidate loop ended: left 0, tried={'N': 3}, done={'N': 2}, time left 78 min
+filed: 2 Trichy district stories (target 3), reels only
 queue: 0 news waiting to be written
 All News sheet: {"ok":true,"added":3,"updated":0} 
-stories: 3
+stories: 2
