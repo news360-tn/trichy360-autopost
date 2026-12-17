@@ -3,211 +3,286 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.maalaimalar.com/news/tamilnadu/rs-9-crore-worth-smuggling-gold-seized-in-trichy-airport",
-  "manual link added: https://www.dinakaran.com/news/trichy-airport-gold-seizure",
-  "manual link added: https://tamil.samayam.com/tamil-nadu/tiruchirappalli/trichy-city-beautification-evr-road-uyyakondan-bridge-horse-statues-multi-color-lightings/articleshow/136808784.cms",
+  "manual link added: https://tamil.abplive.com/news/trichy/re-investigation-after-3-years-court-issues-a-striking-order-do-you-know-which-case-this-is-tnn-282124",
+  "manual link added: https://tamil.abplive.com/spiritual/festive-fervor-marks-the-beginning-of-the-month-of-margazhi-devotees-throng-the-samayapuram-mariamman-temple-from-the-early-hours-tnn-282121",
+  "manual link added: https://www.dinamani.com/religion/religion-news/2026/Dec/17/parthasarathy-perumal-of-thiruvallikeni-without-a-moustache",
   "candidate filter: collected=3",
   "to write: 3 Trichy district candidates (max 3 stories)",
   "round: top 3 of 3 candidates",
   "candidates waiting: 3 Trichy; time left 79 min",
-  "try (N) manual=True: https://tamil.samayam.com/tamil-nadu/tiruchirappalli/trichy-",
-  "try (N) manual=True: https://www.dinakaran.com/news/trichy-airport-gold-seizure",
-  "try (N) manual=True: https://www.maalaimalar.com/news/tamilnadu/rs-9-crore-worth-",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 1})",
+  "try (N) manual=True: https://www.dinamani.com/religion/religion-news/2026/Dec/17/",
+  "try (N) manual=True: https://tamil.abplive.com/spiritual/festive-fervor-marks-the",
+  "try (N) manual=True: https://tamil.abplive.com/news/trichy/re-investigation-after",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
   "posting job started at once",
-  "NOT filed (N) திருச்சி விமான நிலையத்தில் ரூ.9 கோடி கடத்தல் தங்கம: duplicate after write",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})",
-  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 2}, time left 78 min",
-  "filed: 2 Trichy district stories (target 3), reels only",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 5})",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 7})",
+  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 3}, time left 71 min",
+  "filed: 3 Trichy district stories (target 3), reels only",
   "queue: 0 news waiting to be written",
   "All News sheet: {\"ok\":true,\"added\":3,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "poor answer - skipped for 30 min: gemini/gemini-3.6-flash",
+  "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "poor answer - skipped for 30 min: gemini/gemini-3.6-flash",
+  "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "poor answer - skipped for 30 min: gemini/gemini-3.6-flash",
+  "fail gemini/gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "poor answer - skipped for 30 min: gemini/gemini-3.5-flash",
+  "fail gemini/gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "poor answer - skipped for 30 min: gemini/gemini-3.5-flash",
+  "fail gemini/gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "poor answer - skipped for 30 min: gemini/gemini-3.5-flash",
+  "ok gemini/gemini-3-flash-preview (11s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.6-flash",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.6-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok gemini/gemini-3-flash-preview (14s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.5-flash",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.5-flash",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.5-flash",
+  "ok gemini/gemini-3-flash-preview (8s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok gemini/gemini-3-flash-preview (12s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
-  "dead for this round: gemini/gemini-3-flash-preview",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
-  "dead for this round: gemini/gemini-3-flash-preview",
-  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
-  "dead for this round: gemini/gemini-3-flash-preview",
+  "switching away from gemini/gemini-3-flash-preview for 10 min",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
   "too large for groq/openai/gpt-oss-120b - skipped for 30 min",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
-  "too large for groq/openai/gpt-oss-120b - skipped for 30 min",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
-  "too large for groq/openai/gpt-oss-120b - skipped for 30 min",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~26150 tokens, model takes 4096 - not sent",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
   "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_",
   "too large for groq/openai/gpt-oss-20b - skipped for 30 min",
-  "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_",
-  "too large for groq/openai/gpt-oss-20b - skipped for 30 min",
+  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~25461 tokens, model takes 4096 - not sent",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~7318 tokens, model takes 4096 - not sent",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3726 tokens, model takes 4096 - not sent",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~4501 tokens, model takes 4096 - not sent",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~4820 tokens, model takes 4096 - not sent",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~4119 tokens, model takes 4096 - not sent",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3319 tokens, model takes 4096 - not sent",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~4577 tokens, model takes 4096 - not sent",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3087 tokens, model takes 4096 - not sent",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~2847 tokens, model takes 4096 - not sent",
   "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok anthropic/claude-haiku-5-5"
  ],
  "stories": [
   {
-   "tamil_headline": "திருச்சி விமான நிலையத்தில் 90 பயணிகளிடம் 9 கிலோ தங்கம் பறிமுதல்",
-   "english_headline": "9 kg gold seized from 90 passengers at Trichy airport after special check",
-   "category": "Crime & Safety",
-   "location": "Trichy International Airport, Trichy district",
-   "importance": "High",
-   "scope": "district",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "தங்கம் பறிமுதல்",
-    "loc": "திருச்சி விமான நிலையம்",
-    "hl1": "விமான நிலையத்தில் 9 கிலோ தங்கம்",
-    "hl2": "90 பயணிகளிடம் பறிமுதல்",
-    "slides": [
-     {
-      "title": "என்ன நடந்தது?",
-      "lines": [
-       "திருச்சி சர்வதேச விமான நிலையத்தில் <b>9 கிலோ</b> தங்கம் பறிமுதல்",
-       "மத்திய வருவாய் புலனாய்வு பிரிவு அதிகாரிகள் சோதனை நடத்தினர்",
-       "வெளிநாட்டு விமானப் பயணிகள் <b>90 பேரிடம்</b> தங்கம் சிக்கியது"
-      ]
-     },
-     {
-      "title": "எப்படி சிக்கியது?",
-      "lines": [
-       "டிசம்பர் 16 இரவு 9 மணி முதல் டிசம்பர் 17 அதிகாலை 3.30 மணி",
-       "சிங்கப்பூர், மலேசியா, துபாய் விமானப் பயணிகளிடம் தீவிர சோதனை",
-       "ஒவ்வொருவரும் தலா <b>100 கிராம்</b> தங்கத்தை மறைத்து கடத்தி வந்தனர்"
-      ]
-     },
-     {
-      "title": "அடுத்து என்ன?",
-      "lines": [
-       "பிடிபட்டவர்களிடம் அதிகாரிகள் விசாரணை நடத்தி வருகின்றனர்",
-       "குருவிகளாக செயல்பட்டவர்களா என்பது குறித்து விசாரணை",
-       "தங்கத்தின் அளவு அதிகரிக்கவோ குறையவோ வாய்ப்புள்ளதாக"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "திருச்சி விமான நிலையத்தில் 90 பயணிகளிடம் இருந்து 9 கிலோ தங்கம் பறிமுதல் செய்யப்பட்டுள்ளது. டிசம்பர் 16ஆம் தேதி இரவு 9 மணி முதல் டிசம்பர் 17ஆம் தேதி அதிகாலை 3.30 மணி வரை வந்த விமானங்களில் மத்திய வருவாய் புலனாய்வு பிரிவு அதிகாரிகள் தீவிர சோதனை நடத்தினர். சிங்கப்பூர், மலேசியா, துபாய் உள்ளிட்ட நாடுகளில் இருந்து வந்த பயணிகளிடம் சோதனை நடந்தது. ஒவ்வொருவரும் தலா 100 கிராம் தங்கத்தை மறைத்து கடத்தி வந்தது கண்டறியப்பட்டது. பல கோடி ரூபாய் மதிப்புள்ள இந்தத் தங்கம் பெரும் அதிர்ச்சியை ஏற்படுத்தியுள்ளது. பிடிபட்டவர்களிடம் அதிகாரிகள் தீவிர விசாரணை நடத்தி வருகின்றனர். குருவிகளாக செயல்பட்டவர்களா அல்லது சொந்தத் தேவைக்காக நகைகளை வாங்கி வரி செலுத்தாமல் கொண்டு வந்தவர்களா என்பது குறித்து விசாரணை தொடர்கிறது. தங்கத்தின் அளவு இன்னும் அதிகரிக்கவோ குறையவோ வாய்ப்புள்ளதாக அதிகாரிகள் தெரிவித்துள்ளனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 திருச்சி விமான நிலையத்தில் 90 பயணிகளிடம் 9 கிலோ தங்கம் பறிமுதல்\n\n📰 முழு விவரம்:\nதிருச்சி சர்வதேச விமான நிலையத்தில் பல கோடி ரூபாய் மதிப்புள்ள 9 கிலோ தங்கம் பறிமுதல் செய்யப்பட்டுள்ளது. டிசம்பர் 16 இரவு 9 மணி முதல் டிசம்பர் 17 அதிகாலை 3.30 மணி வரை வந்த விமானங்களில் மத்திய வருவாய் புலனாய்வு பிரிவு அதிகாரிகள் தீவிர சோதனை நடத்தினர். சிங்கப்பூர், மலேசியா, துபாய் உள்ளிட்ட நாடுகளில் இருந்து வந்த பயணிகளிடம் சோதனை செய்ததில் சுமார் 90 பேர் தங்கத்தைக் கடத்தி வந்தது தெரியவந்தது. ஒவ்வொருவரும் தலா 100 கிராம் தங்கத்தை மறைத்து வைத்திருந்தனர். பிடிபட்டவர்களிடம் விசாரணை நடந்து வருகிறது. தங்கத்தின் அளவு இன்னும் அதிகரிக்கவோ குறையவோ வாய்ப்புள்ளதாக அதிகாரிகள் தெரிவித்துள்ளனர்.\n🛫 வெளிநாடுகளில் இருந்து தங்கம் கடத்தி வந்ததாக விசாரணை நடைபெறுகிறது.\n\nTrichy airport 9 kg gold seized | Trichy news\n📍 திருச்சி விமான நிலையம், திருச்சி மாவட்டம் | 17 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Airport",
-   "prompts": "A DRI officer in uniform stands beside a table at Trichy International Airport and displays about 9 kg of seized gold jewellery and gold pieces, while passengers wait behind a line. The setting is the airport arrival hall, a clean modern terminal with polished floors, tall glass windows and a row of baggage trolleys near the check counter. Two or three customs officials stand in the background in crisp uniforms, and the travellers are seen only from behind, a few with rolling suitcases, far from the table. The gold catches the light on the white table cloth, glowing a rich warm yellow, which is the key detail of the story. The scene is set in the early morning after a night-long check, with soft cool daylight coming through the large glass windows and a faint golden tint from the lamps. Colours are vivid but natural: the yellow gold, the navy and khaki uniforms, the white walls and the grey floor. Calm, serious mood with no faces visible. Shot on a professional DSLR, 35 mm, at eye level, with the gold table large and in the centre and a clean simple foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinakaran.com/news/trichy-airport-gold-seizure",
-   "published": "2026-12-17T11:54:12+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: fact-check: The reel_script, slides_spec and caption state the search took place on December 16-17 (நேற்று இரவு in the article, no date given), but the article gives no calendar date for the event - the date is invented.",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261217/c0a5c79ee620c7b6.jpg#ai"
-   ]
-  },
-  {
-   "tamil_headline": "திருச்சியில் ஈ.வி.ஆர். சாலை பாலம் குதிரை சிலைகளுக்கு பலவண்ண விளக்குகள்",
-   "english_headline": "Multi-colour lights fitted on horse statues at Uyyakondan bridge on EVR Road, Trichy; corporation plans to beautify 10 junctions",
-   "category": "Civic Issues",
-   "location": "EVR Road, Uyyakondan bridge, Trichy city, Trichy district",
+   "tamil_headline": "சமயபுரம் மாரியம்மன் கோவிலில் மார்கழி பிறப்பு: அதிகாலை 4 மணிக்கே நடை திறப்பு, பக்தர்கள் குவிந்தனர்",
+   "english_headline": "Margazhi begins: Samayapuram Mariamman temple opens at 4 AM and devotees throng from dawn",
+   "category": "Temples & Events",
+   "location": "Samayapuram, Trichy district",
    "importance": "Medium",
    "scope": "local",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "நகர அழகுபடுத்தும் பணி",
-    "loc": "ஈ.வி.ஆர். சாலை, திருச்சி",
-    "hl1": "ஈ.வி.ஆர். சாலையில் வண்ண விளக்குகள்",
-    "hl2": "10 சந்திப்புகளும் அழகாகும்",
+    "cat": "கோவில் விழா",
+    "loc": "சமயபுரம், திருச்சி",
+    "hl1": "சமயபுரத்தில் மார்கழி முதல் கூட்டம்",
+    "hl2": "காலை 4 மணிக்கே நடை திறப்பு",
     "slides": [
      {
-      "title": "எங்கே?",
+      "title": "எப்போது?",
       "lines": [
-       "ஈ.வி.ஆர். சாலை, உய்யக்கொண்டான் பாலம்",
-       "பாலத்தின் இருபுறமும் உள்ள குதிரை சிலைகள்",
-       "திருச்சி மாநகராட்சி பணி"
+       "மார்கழி மாதப் பிறப்பான <b>டிசம்பர் 17</b>, அதிகாலை 4",
+       "சமயபுரம் மாரியம்மன் கோவிலில் ஏராளமான பக்தர்கள் வழிபாடு",
+       "டிசம்பர் 16 இரவு நடை சாற்றும் வரை கூட்டம் தொடர்ந்தது"
       ]
      },
      {
-      "title": "என்ன மாற்றம்?",
+      "title": "எங்கெங்கு வழிபாடு?",
       "lines": [
-       "குதிரை சிலைகளுக்கு பலவண்ண மின்விளக்குகள்",
-       "மாலை முதல் இரவு முழுவதும் ஒளிரும்",
-       "நீண்ட நாட்களாக சாதாரண நிலையில் இருந்த சிலைகள் புதுப்பிப்பு"
+       "சமயபுரம் மாரியம்மன், இனாம் சமயபுரம் ஆதி மாரியம்மன் கோவில்கள்",
+       "குணசீலம், திருப்பட்டூர், மண்ணச்சநல்லூர் கோவில்கள் உட்பட பல",
+       "தா.பேட்டை பகுதி கோவில்களிலும் சிறப்பு பூஜை"
       ]
      },
      {
-      "title": "அடுத்தது என்ன?",
+      "title": "என்ன சிறப்பு?",
       "lines": [
-       "நகரில் <b>10</b> முக்கிய சந்திப்புகள் அழகுபடுத்தப்படும்",
-       "சுவரோவியங்கள், செடிகள், சிற்பங்கள் அமைக்கத் திட்டம்",
-       "எல்.இ.டி. விளக்குகள் பயன்படுத்தப்படும்"
+       "பக்தர்கள் பாதயாத்திரையாகவும், வாகனங்களிலும் வந்தனர்",
+       "துவாக்குடி சோழீஸ்வரர் கோவிலில் திருவிளக்கு பூஜை",
+       "உலக நன்மை வேண்டி சிறப்பு வழிபாடுகள் நடைபெற்றன"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சி ஈ.வி.ஆர். சாலையில் உய்யக்கொண்டான் பாலத்தின் குதிரை சிலைகளுக்கு பலவண்ண மின்விளக்குகள் பொருத்தப்பட்டுள்ளன. மாலை முதல் இரவு முழுவதும் இந்த விளக்குகள் மாறி ஒளிர்கின்றன. நீண்ட நாட்களாக சாதாரண நிலையில் இருந்த இந்தக் குதிரை சிலைகள் புதுப்பிக்கப்பட்டுள்ளன. திருச்சி மாநகராட்சி இந்தப் பணியை மேற்கொண்டுள்ளது. இதற்குப் பொதுமக்களிடம் நல்ல வரவேற்பு கிடைத்துள்ளதால், இத்திட்டம் விரிவுபடுத்தப்படுகிறது. மாநகரில் உள்ள சுமார் 10 முக்கியச் சந்திப்புகளை அழகுபடுத்த மாநகராட்சி திட்டமிட்டுள்ளது. போக்குவரத்து நெரிசல் மிகுந்த சந்திப்புகள், பாலங்கள், ரவுண்டானாக்களில் சாலை நடுத்திட்டுகளில் செடிகள், சிற்பங்கள், நடைபாதை சீரமைப்பு மற்றும் சுவரோவியங்கள் அமைக்கப்படும். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "✨ ஈ.வி.ஆர். சாலை பாலத்தில் குதிரை சிலைகள் இரவில் ஜொலிக்கத் தொடங்கின\n🗓️ திட்டம் செயல்படுத்துவது: திருச்சி மாநகராட்சி\n📍 இடம்: ஈ.வி.ஆர். சாலை, உய்யக்கொண்டான் பாலம், திருச்சி\n💡 நோக்கம்: இரவு நேரப் பொலிவு, நகர அடையாள மேம்பாடு, சுற்றுலாப் பயணிகளைக் கவர்தல்.\n\n📰 முழு விவரம்:\nதிருச்சிராப்பள்ளி (திருச்சி) மாநகராட்சி சார்பில் நகர அழகுபடுத்தும் பணி நடைபெற்று வருகிறது. ஈ.வி.ஆர். சாலையில் உள்ள உய்யக்கொண்டான் பாலத்தின் இருபுறமும் உள்ள குதிரை சிலைகள் புதுப்பிக்கப்பட்டு, பலவண்ண மின்விளக்குகள் பொருத்தப்பட்டுள்ளன. மாலை முதல் இரவு முழுவதும் இந்த விளக்குகள் மாறி ஒளிர்கின்றன. நீண்ட நாட்களாக சாதாரண நிலையில் இருந்த சிலைகள் இவ்வாறு மாற்றப்பட்டுள்ளன. இதனால் இவ்வழியாகப் பயணிக்கும் பொதுமக்களும், வெளியூர் சுற்றுலாப் பயணிகளும் மகிழ்ச்சி அடைந்துள்ளனர்.\n\n🔆 பணி: குதிரை சிலைகளுக்கு பலவண்ண மின்விளக்குகள் (Multi-colour lightings)\n🎯 அடுத்த கட்டம்: மாநகரில் உள்ள சுமார் 10 முக்கியச் சந்திப்புகளை அழகுபடுத்தத் திட்டம். போக்குவரத்து நெரிசல் மிகுந்த சந்திப்புகள், பாலங்கள், ரவுண்டானாக்கள், மக்கள் கூடும் இடங்கள் தேர்வு. செடிகள் நடுதல், சிற்பங்கள், அடையாளச் சின்னங்கள், நடைபாதை சீரமைப்பு, சுவரோவியங்கள் அமைக்கப்படும்.\n⚡ பராமரிப்பு: மழை, வெயில் பாதிப்பைத் தவிர்க்கவும், மின்சிக்கனத்துக்காகவும் எல்.இ.டி. விளக்குகள் பயன்படுத்தப்படுகின்றன. சுவரொட்டி ஒட்டுவது, குப்பை கொட்டுவதைத் தவிர்க்க பொதுமக்கள் ஒத்துழைக்க வேண்டும் என சமூக ஆர்வலர்கள் வலியுறுத்தியுள்ளனர்.\nTrichy EVR Road horse statues multi-colour lights | Trichy news\n📍 ஈ.வி.ஆர். சாலை, திருச்சி | 17 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Trichy",
-   "prompts": "Two tall horse statues on either side of the Uyyakondan bridge on busy EVR Road in Trichy city glow with changing multi-colour lights as dusk settles into night. The bridge parapet curves over the Uyyakondan canal, its dark water reflecting pink, blue, green and amber from the horse statues. Along the road, two-wheelers, a TNSTC town bus and a few autorickshaws pass with their headlights on, and a small group of commuters walk along the footpath seen from behind, far off. The sky is a deep blue twilight with a few soft clouds, and the lit statues are the bright, vivid focal point against the darker surroundings. Shot with a professional DSLR and 35 mm lens at eye level, the main horse statue large and in the centre, a clean simple foreground of the bridge railing. Colours are rich and natural: warm lamp glow, painted green roadside trees, a red-and-yellow bus. Calm, pleasant mood showing civic pride. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of one horse statue on the Uyyakondan bridge on EVR Road, Trichy, its metallic body wrapped in strips of multi-colour LED lights that shift from red to green to blue. The lights create glowing highlights along the horse's mane and legs, and the stone parapet of the bridge is visible beneath. Behind, a blurred stream of two-wheelers and an autorickshaw passes in the evening dusk, their tail lights red. The sky is a clear deep-blue twilight with a few clouds. Shot with a professional DSLR and 35 mm lens slightly high, the statue large and in the centre, with the bridge railing as a clean foreground. Vivid, colourful but natural tones, strong light and shadow, crisp detail. Bright, cheerful civic mood. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://tamil.samayam.com/tamil-nadu/tiruchirappalli/trichy-city-beautification-evr-road-uyyakondan-bridge-horse-statues-multi-color-lightings/articleshow/136808784.cms",
-   "published": "2026-12-17T09:28:50+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): 1 ('மாலை வேளை தொடங்கி இரவு முழுவதும் இந்தச் சிலைகளில் மாறி மாறி '); 2 ('சாலை – உய்யக்கொண்டான் பாலம் (குதிரை சிலைகள்) மேற்கொள்ளப்பட்ட'); 3 ('வெறும் மின்விளக்கு அலங்காரம் மட்டுமின்றி, சாலை நடுத்திட்டுகள')",
+   "reel_script": "சமயபுரம் மாரியம்மன் கோவில் நடை டிசம்பர் 17ஆம் தேதி அதிகாலை 4 மணிக்கே திறக்கப்பட்டது. மார்கழி மாதப் பிறப்பை முன்னிட்டு ஏராளமான பக்தர்கள் அதிகாலை முதலே கோவிலுக்கு வந்தனர். சிலர் பாதயாத்திரையாகவும், பலர் கார், வேன் உள்ளிட்ட வாகனங்களிலும் வந்தனர். நீண்ட வரிசையில் காத்திருந்து அம்மனைத் தரிசனம் செய்தனர். டிசம்பர் 16ஆம் தேதி இரவு கோவில் நடை சாற்றும் வரை பக்தர்கள் கூட்டம் தொடர்ந்தது. இனாம் சமயபுரம் ஆதி மாரியம்மன், குணசீலம் பிரசன்ன வெங்கடாசலபதி, திருப்பட்டூர் பிரம்மபுரீஸ்வரர் உள்ளிட்ட பல கோவில்களிலும் சிறப்பு வழிபாடுகள் நடைபெற்றன. துவாக்குடி சோழீஸ்வரர் கோவிலில் உலக நன்மை வேண்டி திருவிளக்கு பூஜையும் நடைபெற்றது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🛕 சமயபுரத்தில் மார்கழி பிறப்பு: அதிகாலை 4 மணிக்கே நடை திறப்பு\n🕘 நேரம்: அதிகாலை 4 மணி முதல்\n📍 இடம்: சமயபுரம், திருச்சி மாவட்டம்\n\n📰 முழு விவரம்:\nமார்கழி மாதத்தின் முதல் நாளான டிசம்பர் 17 அன்று, சமயபுரம் மாரியம்மன் கோவில் நடை அதிகாலை 4 மணிக்கே திறக்கப்பட்டது. அதிகாலை முதலே பக்தர்கள் குவிந்தனர். சிலர் பாதயாத்திரையாகவும், பலர் கார், வேன் உள்ளிட்ட வாகனங்களிலும் வந்தனர். கோவில் முன்பு தீபம் ஏற்றி, தேங்காய் உடைத்து வழிபட்டு, நீண்ட வரிசையில் காத்திருந்து அம்மனைத் தரிசித்தனர். டிசம்பர் 16 இரவு கோவில் நடை சாற்றும் வரை கூட்டம் தொடர்ந்தது.\nமாவட்டத்தின் பல கோவில்களிலும் அதிகாலையிலேயே நடை திறக்கப்பட்டு சிறப்பு வழிபாடுகள் நடைபெற்றன. இனாம் சமயபுரம் ஆதி மாரியம்மன், உஜ்ஜயினி ஓம்காளி அம்மன், சமயபுரம் அங்காள பரமேஸ்வரி அம்மன், கருமாரியம்மன் கோவில்களில் அம்மனுக்கு சிறப்பு வழிபாடு நடைபெற்றது. திருப்பட்டூர் பிரம்மபுரீஸ்வரர், குணசீலம் ஸ்ரீபிரசன்ன வெங்கடாசலபதி, மண்ணச்சநல்லூர் பூமிநாதசாமி, திருப்பைஞ்ஞீலி நீலிவனநாதர் கோவில்களிலும் பக்தர்கள் திரளாகச் சாமி தரிசனம் செய்தனர்.\nதா.பேட்டை பகுதியில் காசிவிசாலாட்சி சமேத காசிவிஸ்வநாதர், பிள்ளாதுரை பெரியமாரியம்மன், செங்குந்தர் மாரியம்மன், பகவதி அம்மன், செல்லாண்டியம்மன் கோவில்களில் சிறப்பு பூஜைகள் நடைபெற்றன. துவாக்குடி கோமளவல்லி உடனுறை சோழீஸ்வரர் கோவிலில் உலக நன்மை வேண்டி திருவிளக்கு பூஜை நடைபெற்றது. இதில் பெண்கள், குழந்தைகள் பங்கேற்று தீபம் ஏற்றி வழிபட்டனர்.\n\nSamayapuram Margazhi festival temple crowd | Trichy news\n📍 சமயபுரம், திருச்சி மாவட்டம் | 17 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Samayapuram #TrichyNews #திருச்சி",
+   "prompts": "A long queue of devotees, some with coconuts and oil lamps, waits in front of the Samayapuram Mariamman temple gopuram in the early morning, as the temple gates open at 4 AM on the first day of Margazhi. Many devotees have come on foot and others by car and van, parked along the temple road. The temple is in Samayapuram, Trichy district, its tall colourful gopuram with painted deities and stone figures rising high against a clear, deep-blue dawn sky with a few soft clouds. The first light of morning turns the gopuram golden at the top. Men in white veshtis and women in bright cotton and silk sarees, one in deep red and another in yellow-green, stand in the queue, seen from behind and at a distance, holding brass plates and small clay lamps. Several small oil lamps flicker on the temple steps. The mood is devotional and calm, with warm soft light and rich colours of the saris, painted walls and green neem trees. Shot in professional DSLR with a 35 mm lens at eye level, the main gopuram large and in the centre, a clean simple foreground of stone steps. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up of brass lamps (deepams) lit with oil and wicks, arranged on the stone steps in front of the Samayapuram Mariamman temple, with a few halved coconuts placed beside them and a pile of marigold flowers on a brass plate. Warm early-morning light falls on the brass glowing gold, the flames flickering softly, and the shadows of the stone steps create strong contrast. Behind the lamps, out of focus, a devotee in a white veshti and a woman in a bright red saree stand with folded hands. The temple's painted pillars and red-and-white wall stand in the background, with a clear blue sky above. Calm, respectful, devotional mood with vivid but natural colours. Professional DSLR, 35 mm, slightly high angle, the lamps large and in the centre of the frame, a clean simple foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://tamil.abplive.com/spiritual/festive-fervor-marks-the-beginning-of-the-month-of-margazhi-devotees-throng-the-samayapuram-mariamman-temple-from-the-early-hours-tnn-282121",
+   "published": "2026-12-17T14:24:28+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 11 attempt(s), 0 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261217/5d6fedd2442f4369.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261217/bf5b501c6808f8fc.jpg#ai"
+   ]
+  },
+  {
+   "tamil_headline": "திருச்சி எடமலைப்பட்டிபுதூரில் தாய், 2 குழந்தைகள் உயிரிழப்பு வழக்கு: 3 ஆண்டுகளுக்குப் பிறகு மறுவிசாரணைக்கு நீதிமன்றம் உத்தரவு",
+   "english_headline": "Trichy court orders re-investigation after 3 years into death of mother and two children in Edamalaipattipudur; family alleges murder",
+   "category": "Crime & Safety",
+   "location": "Edamalaipattipudur, Trichy city, Trichy district",
+   "importance": "Medium",
+   "scope": "local",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "வழக்கு திருப்பம்",
+    "loc": "எடமலைப்பட்டிபுதூர், திருச்சி",
+    "hl1": "எடமலைப்பட்டிபுதூர் வழக்கு உத்தரவு",
+    "hl2": "3 ஆண்டுகளுக்குப் பிறகு",
+    "slides": [
+     {
+      "title": "நீதிமன்ற உத்தரவு",
+      "lines": [
+       "திருச்சி 2-வது ஜுடிசியல் மாஜிஸ்திரேட் நீதிமன்றம்",
+       "மாநகர காவல் துணை கமிஷனர் கண்காணிப்பில் விசாரணை நடத்த போலீஸ்",
+       "உத்தரவு வழங்கியவர்: நீதிபதி பரம்வீர்"
+      ]
+     },
+     {
+      "title": "என்ன நடந்தது?",
+      "lines": [
+       "2023 மே <b>28</b> அன்று ஷோபனா, 2 குழந்தைகள் வீட்டில் இறந்து",
+       "போலீசார் தற்கொலை வழக்குப்பதிவு செய்தனர்",
+       "தாயார் ராஜேஸ்வரி கொலை சந்தேகம் எழுப்பினார்"
+      ]
+     },
+     {
+      "title": "தாயாரின் புகார்",
+      "lines": [
+       "நஷ்டம், இன்சூரன்ஸ் தொகையால் குடும்பத்தில் பிரச்சினை என",
+       "அடித்து துன்புறுத்தப்பட்டதாகவும் புகார்",
+       "பிரேதப் பரிசோதனையில் முன்பே காயங்கள் இருந்ததாகவும் குறிப்பு"
+      ]
+     },
+     {
+      "title": "இப்போது என்ன?",
+      "lines": [
+       "தற்கொலையா, கொலையா என்பது இதுவரை உறுதிப்படுத்தப்படவில்லை",
+       "போலீஸ் மறுவிசாரணை முடிவில் உண்மை தெரியவரும்"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "திருச்சி எடமலைப்பட்டிபுதூரில் வழக்கில் மறுவிசாரணைக்கு நீதிமன்றம் உத்தரவிட்டுள்ளது. 2023ஆம் ஆண்டு மே 28ஆம் தேதி ஷோபனா, அவரது 2 குழந்தைகள் வீட்டில் உயிரிழந்து கிடந்தனர். ஷோபனாவுக்கு. குழந்தைகளில் ஒருவருக்கு 3 வயது, மற்றொருவருக்கு 11 மாதம். போலீசார் ஷோபனா குழந்தைகளைக் கொன்றுவிட்டுத் தற்கொலை செய்ததாக வழக்குப்பதிவு செய்தனர். ஷோபனாவின் தாயார் ராஜேஸ்வரி இதை ஏற்கவில்லை. மனுவில், தொழில் நஷ்டம், இன்சூரன்ஸ் தொகையால் குடும்பத்தில் பிரச்சினை ஏற்பட்டதாகக் கூறினார். அடித்துக் காயப்படுத்தியதாகவும், பிரேதப் பரிசோதனையில் முன்பே காயங்கள் இருந்ததாகவும் குறிப்பிட்டார். திருச்சி 2-வது ஜுடிசியல் மாஜிஸ்திரேட் நீதிமன்றம், மாநகர காவல் துணை கமிஷனர் கண்காணிப்பில் மறுவிசாரணை நடத்த போலீஸ் கமிஷனருக்கு உத்தரவிட்டுள்ளது. இதுவரை கொலையா, தற்கொலையா என்பது உறுதிப்படுத்தப்படவில்லை. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "⚖️ எடமலைப்பட்டிபுதூர் வழக்கில் 3 ஆண்டுகளுக்குப் பிறகு மறுவிசாரணைக்கு நீதிமன்றம் உத்தரவு\n\n📰 முழு விவரம்:\nதிருச்சி எடமலைப்பட்டிபுதூரில் தாய் மற்றும் அவரது இரண்டு குழந்தைகள் உயிரிழந்த வழக்கில் புதிய திருப்பம் ஏற்பட்டுள்ளது. 2023 மே 28ஆம் தேதி ஷோபனா, அவரது குழந்தைகள் தக்‌ஷிவன் (3 வயது), கபிக்ஷன் (11 மாதம்) வீட்டில் உயிரிழந்து கிடந்தனர். போலீசார் ஷோபனா குழந்தைகளைக் கொன்றுவிட்டுத் தற்கொலை செய்ததாக வழக்குப்பதிவு செய்திருந்தனர்.\nஷோபனாவின் தாயார் ராஜேஸ்வரி, மரணங்களில் சந்தேகம் உள்ளதாக நீதிமன்றத்தை நாடினார். தனது மருமகன் மனோஜ்குமார் பர்னிச்சர் கடை நடத்தி, கொரோனா காலத்தில் நஷ்டம் ஏற்பட்டு கடையை மூடியதாகவும், ஷோபனாவின் மாமியார் விபத்தில் உயிரிழந்ததற்கான இன்சூரன்ஸ் தொகையால் குடும்பத்தில் பிரச்சினை ஏற்பட்டதாகவும் மனுவில் கூறினார். பணம் தருவதாக அழைத்துச் சென்று அடித்துக் காயப்படுத்தியதாகவும், பிரேதப் பரிசோதனை அறிக்கையில் உயிரிழப்புக்கு முன்பே காயங்கள் இருந்ததாகவும் குற்றம்சாட்டினார். வருவாய் கோட்டாட்சியர் விசாரணையிலும் வாக்குமூலம் அளித்ததாகவும், மரணங்களைக் கொலை சந்தேகத்தில் விசாரிக்கக் கோரி புகார் அளித்தும் நடவடிக்கை இல்லை என்றும் தெரிவித்தார். போலீசாரின் மேல் நடவடிக்கை கைவிடுதல் முடிவை விசாரணை முடியும் வரை ஏற்கக்கூடாது என்றும் வலியுறுத்தினார்.\nதிருச்சி 2-வது ஜுடிசியல் மாஜிஸ்திரேட் பரம்வீர், மறுவிசாரணை தேவை என உத்தரவிட்டு, மாநகர காவல் துணை கமிஷனர் கண்காணிப்பில் விசாரிக்க போலீஸ் கமிஷனருக்கு உத்தரவிட்டுள்ளார். கொலை செய்யப்பட்டார்களா, தற்கொலை செய்தார்களா என்பது இதுவரை உறுதிப்படுத்தப்படவில்லை. போலீசாரின் மறுவிசாரணை முடிவில் உண்மை நிலவரம் தெரியவரும்.\n\nEdamalaipattipudur case re-investigation ordered | Trichy news\n📍 எடமலைப்பட்டிபுதூர், திருச்சி | 17 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Edamalaipattipudur #TrichyNews #திருச்சி",
+   "prompts": "A grieving elderly Tamil woman in a plain cotton saree sits on a wooden bench in the corridor of a Trichy courthouse, her hands folded on a stack of court files while a lawyer in a black coat and white bands stands beside her, speaking quietly. The setting is the Trichy 2nd Judicial Magistrate Court: a high-ceilinged government court building with cream painted pillars, a tiled floor, and a ceiling fan turning above. Behind them a few people in plain shirts and sarees are seen from behind, waiting on other benches, and a police constable in khaki stands at the far end of the corridor. The file papers on the bench are clearly visible, and the woman's yellow-and-maroon saree stands out against the cream walls. Bright, natural daylight enters through tall windows, creating soft light and gentle shadows. Colours are rich but natural: the saree, the lawyer's black coat, green potted plants by the window. The mood is calm, respectful and serious, with muted tones and soft daylight. Shot on a professional DSLR, 35 mm lens, at eye level, the woman and lawyer large and placed in the centre of the frame, with a clean simple foreground of the wooden bench. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of a stack of court petition files and bundled papers resting on a wooden bench in a Trichy court corridor, with a worn hand in a plain saree sleeve lightly resting on top. The files are tied with cloth ribbon and are the central object of the frame, filling the square with pages slightly curled at the edges. Behind them, in soft focus, a cream pillar and the blurred figure of a lawyer in a black coat and white bands can be seen from behind. Warm, soft daylight falls from a window on the left, casting gentle shadows across the paper and the polished wood. Colours are natural and rich: off-white paper, dark brown wood, the faded maroon of the saree sleeve, and a hint of green from a potted plant in the background. The mood is solemn and quiet, with muted, respectful tones. Shot on a professional DSLR, 35 mm lens, slightly high angle, the stack of files large and in the centre, a clean simple foreground of the bench edge. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://tamil.abplive.com/news/trichy/re-investigation-after-3-years-court-issues-a-striking-order-do-you-know-which-case-this-is-tnn-282124",
+   "published": "2026-12-17T14:43:40+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 0 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261217/fe6cac53c1e06973.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261217/c40dcfe85aa3930e.jpg#ai"
+   ]
+  },
+  {
+   "tamil_headline": "திருவல்லிக்கேணியில் 5 நாள் மீசை இல்லாத பார்த்தசாரதி பெருமாள் தரிசனம்",
+   "english_headline": "Thiruvallikeni Parthasarathy Perumal to be seen without moustache for 5 days, Dec 15-19",
+   "category": "Temples & Events",
+   "location": "Thiruvallikeni, Chennai",
+   "importance": "Medium",
+   "scope": "local",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "கோயில் நிகழ்வு",
+    "loc": "திருவல்லிக்கேணி",
+    "hl1": "திருவல்லிக்கேணியில் மீசை இல்லா பெருமாள்",
+    "hl2": "டிசம்பர் 15 – டிசம்பர் 19 வரை",
+    "slides": [
+     {
+      "title": "எப்போது?",
+      "lines": [
+       "டிச. <b>15</b> முதல் டிச. <b>19</b> ஆம் தேதி வரை",
+       "ஆண்டில் <b>5 நாள்கள்</b> மட்டும்",
+       "வைகுண்ட ஏகாதசி சொர்க்கவாசல் திறப்பு டிச. <b>20</b> ஆம் தேதி"
+      ]
+     },
+     {
+      "title": "எங்கே?",
+      "lines": [
+       "திருவல்லிக்கேணி ஸ்ரீ பார்த்தசாரதி பெருமாள் கோயில்",
+       "108 திவ்ய தேசங்களில் ஒன்று",
+       "வேதவல்லி தாயார் கோயிலிலும் நிகழ்வு"
+      ]
+     },
+     {
+      "title": "என்ன சிறப்பு?",
+      "lines": [
+       "நின்ற கோலத்தில் வீரநிலையில் மீசையுடன் வேங்கடகிருஷ்ணன்",
+       "யோக நிலையில் யோகநரசிம்மர்",
+       "போகசயன நிலையில் ஸ்ரீரங்கநாதர்"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "திருவல்லிக்கேணி பார்த்தசாரதி பெருமாளை ஆண்டில் 5 நாள்கள் மீசை இல்லாமல் தரிசிக்கலாம். டிசம்பர் 15ஆம் தேதி முதல் டிசம்பர் 19ஆம் தேதி வரை மட்டும் பார்த்தசாரதி பெருமாள் மீசை இல்லாமல் காட்சி தருகிறார். இது திருவல்லிக்கேணியில் உள்ள ஸ்ரீ பார்த்தசாரதி பெருமாள், வேதவல்லி தாயார் கோயிலில் நடைபெறுகிறது. இந்தக் கோயில் 108 திவ்ய தேசங்களில் ஒன்றாகும். இங்கு ஸ்ரீரங்கம், திருப்பதி, காஞ்சிபுரம், அயோத்தி, சோளிங்கர் ஆகிய ஐந்து திவ்ய தேசப் பெருமான்கள் தனித்தனி சந்நிதிகளில் அருள்பாலிக்கின்றனர். வைகுண்ட ஏகாதசி சொர்க்கவாசல் திறப்பு டிசம்பர் 20ஆம் தேதி நடைபெறும். அன்று முதல் பார்த்தசாரதி பெருமாள் மீண்டும் மீசையுடன் காட்சி அளிப்பார். ஆண்டுக்கு ஒருமுறை நடைபெறும் இந்த நிகழ்வைக் காண பக்தர்கள் கோயிலுக்குச் செல்கின்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🙏 திருவல்லிக்கேணியில் 5 நாள் மீசை இல்லாத பார்த்தசாரதி பெருமாள் தரிசனம்\n🗓️ வைகுண்ட ஏகாதசி சொர்க்கவாசல் திறப்பு டிசம்பர் 20ஆம் தேதி நடைபெறும். அன்று முதல் மீண்டும் மீசையுடன் காட்சி அளிப்பார்.\n\n📰 முழு விவரம்:\nதிருவல்லிக்கேணி ஸ்ரீ பார்த்தசாரதி பெருமாள், வேதவல்லி தாயார் கோயிலில் டிசம்பர் 15ஆம் தேதி முதல் டிசம்பர் 19ஆம் தேதி வரை, 5 நாள்கள் மட்டும் பார்த்தசாரதி பெருமாள் மீசை இல்லாமல் காட்சி தருகிறார்.\n🛕 இந்தக் கோயில் 108 திவ்ய தேசங்களில் ஒன்று. ஸ்ரீரங்கம், திருப்பதி, காஞ்சிபுரம், அயோத்தி, சோளிங்கர் ஆகிய ஐந்து திவ்ய தேசப் பெருமான்கள் இங்கு தனித்தனி சந்நிதிகளில் அருள்பாலிக்கின்றனர்.\n🪔 நின்ற கோலத்தில் வீரநிலையில் மீசையுடன் வேங்கடகிருஷ்ணனாகவும், யோக நிலையில் யோகநரசிம்மராகவும், போகசயன நிலையில் ஸ்ரீரங்கநாதராகவும் பெருமாள் அருள்பாலிப்பது சிறப்பு.\n\nThiruvallikeni Parthasarathy Perumal without moustache Dec 15-19 | Trichy news\n📍 திருவல்லிக்கேணி, சென்னை | 17 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #கோயில்",
+   "prompts": "Devotees stand in a long line in the courtyard of the Sri Parthasarathy Perumal temple at Thiruvallikeni, Chennai, as a tall, ornately carved gopuram rises in the background against a clear deep-blue sky with a few soft clouds. The traditional South Indian temple, with its painted pillars and warm stone walls, is bathed in golden-hour light. Men in white dhotis and women in bright silk sarees, seen from behind and far away, wait patiently for darshan. Their colours - saffron, magenta, green and gold - stand out against the cream stone and the red and ochre temple architecture. The mood is calm, reverent and festive, shot on a professional DSLR with a 35 mm lens at eye level, the gopuram large and central in the frame with a clean foreground of stone floor. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close, reverent view of the inner sanctum of the Sri Parthasarathy Perumal shrine in Thiruvallikeni, Chennai, where a brass lamp (kuthuvilakku) glows with a warm flame in front of the sanctum's carved doorway. The decorated pillars are rich in gold and deep red paint, with flower garlands hanging around the entrance. Soft, warm light from the lamps falls across the stone and the marigold garlands in orange and yellow. A devotee in a white dhoti, seen from behind and slightly blurred, stands with folded hands at the threshold. The mood is calm and devotional, with muted but rich colours, shot with a professional DSLR and 35 mm lens at eye level, the lamp and doorway large and in the centre of the frame, a clean foreground of polished floor. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamani.com/religion/religion-news/2026/Dec/17/parthasarathy-perumal-of-thiruvallikeni-without-a-moustache",
+   "published": "2026-12-17T15:15:36+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: hl2 longer than 28 characters",
    "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261217/0ee387774b596c0e.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261217/f4883ee3641d6052.jpg#ai"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261217/ce5405b1f95a992a.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261217/98fdafbe6249dc4c.jpg#ai"
    ]
   }
  ]
