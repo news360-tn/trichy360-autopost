@@ -82,7 +82,8 @@
    "alts": [
     "https://www.dinakaran.com/district/tiruchirappalli/trichy-171226-1"
    ],
-   "listed_at": "2026-12-17T08:19:03.025654+05:30"
+   "listed_at": "2026-12-17T08:19:03.025654+05:30",
+   "picked_at": "2026-12-17T08:22:43.756402+05:30"
   },
   "C88a695a": {
    "id": "C88a695a",
@@ -95,7 +96,8 @@
    "score": 6.0,
    "power_cut": false,
    "late_listed": true,
-   "listed_at": "2026-12-17T08:19:03.025654+05:30"
+   "listed_at": "2026-12-17T08:19:03.025654+05:30",
+   "picked_at": "2026-12-17T08:22:43.756407+05:30"
   },
   "C20c43ef": {
    "id": "C20c43ef",
@@ -107,7 +109,8 @@
    "category": "பொது",
    "score": 6.0,
    "power_cut": false,
-   "listed_at": "2026-12-17T08:19:03.025654+05:30"
+   "listed_at": "2026-12-17T08:19:03.025654+05:30",
+   "picked_at": "2026-12-17T08:22:43.756411+05:30"
   },
   "Ca71af37": {
    "id": "Ca71af37",
@@ -712,8 +715,20 @@
    ],
    "sent": false,
    "deadline": "2026-12-17T09:19:03.025654+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 3 of 4 by insights",
+    "ids": [
+     "Cdfe8901",
+     "C88a695a",
+     "C20c43ef"
+    ],
+    "at": "2026-12-17T08:22:43.756385+05:30"
+   },
+   "written": [
+    "C20c43ef",
+    "C88a695a",
+    "Cdfe8901"
+   ]
   }
  },
  "retry": {
