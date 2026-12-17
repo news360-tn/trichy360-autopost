@@ -31,6 +31,7 @@ GIVE_UP_AT = os.environ.get("GIVE_UP_AT", "13:00")
 MODE = os.environ.get("GOLD_MODE", "am").strip().lower() or "am"
 PM_START = os.environ.get("PM_START", "15:40")
 PM_UNTIL = os.environ.get("PM_UNTIL", "16:45")
+PM_UPDATE = os.environ.get("GOLD_PM_UPDATE", "0") == "1"      # owner 17 Dec: off - the gold rate posts once a day, in the morning only
 # owner 11 Dec (GitHub safety): GitHub starts the scheduled gold runs hours late or early (1-5 AM IST); such a run used to sleep on a
 # GitHub machine until 09:40 / 15:40 and was cancelled after 4 hours without posting (~1,000 machine minutes a day per page). A run
 # that is more than EARLY_MAX_MIN minutes early now ends at once - the watchdog starts the real run at 09:40 / 15:40.
@@ -626,6 +627,9 @@ def main():
     if held and not DRY:      # owner 21 Nov: a paused page is not tried (that makes the block / limit longer)
         log(f"Instagram posting is paused on {', '.join(held)} (a block / limit) - no gold post there now; it is started again after the pause")
         pages = [pg for pg in pages if pg not in held]
+    if MODE == "pm" and not PM_UPDATE:      # owner 17 Dec: the gold rate posts ONCE a day, in the morning - no afternoon update
+        log("afternoon gold update is off (owner 17 Dec: gold rate once a day, morning only) - nothing to do")
+        return 0
     if MODE == "pm":
         return pm_main(pages, date.fromisoformat(FORCE_DATE) if FORCE_DATE else datetime.now(IST).date())
     now = datetime.now(IST)

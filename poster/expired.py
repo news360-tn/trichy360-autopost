@@ -27,6 +27,15 @@ POWER_CUT = re.compile(r"மின்\s*தடை|மின்\s*நிறுத
                        r"தள்ளி\s*வை|நடைபெறாது|postpone|cancel|rescheduled", re.I)
 
 
+POWER_CUT_STRICT = re.compile(r"மின்\s*(தடை|நிறுத்த|வெட்டு|விநியோக\S*\s*(நிறுத்த|தடை|துண்டி))|power\s*(cut|shut\s*down|outage)", re.I)
+
+
+def power_cut_strict(text):
+    """owner 17 Dec: a power-cut news only (மின்தடை / மின் நிறுத்தம் / மின்வெட்டு / power cut, also its cancellation or change) -
+    unlike power_cut(), a news that only says ரத்து / cancel / postpone is NOT counted. Used for "power_cut_only" (Facebook / YouTube)."""
+    return bool(POWER_CUT_STRICT.search(str(text or "")))
+
+
 def power_cut(text):
     """owner 5 Dec: a power cut, or its cancellation / postponement, is never dropped for age - it must be posted"""
     return bool(POWER_CUT.search(str(text or "")))

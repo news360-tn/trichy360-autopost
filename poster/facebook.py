@@ -114,6 +114,36 @@ def limited():
 
 
 IMPORTANT_ONLY = "only important news on Facebook on this page for now"
+POWER_ONLY = "only power cut news, rasipalan and the morning gold rate on Facebook (owner 17 Dec)"
+
+
+def power_only():
+    """owner 17 Dec: config "power_cut_only": {"facebook": true} - Facebook gets ONLY power cut news, the daily rasipalan and the
+    morning gold rate (once a day); no other news, no carousel, no afternoon gold update. Instagram is not changed."""
+    if os.environ.get("FB_POWER_ONLY_OFF") == "1":      # the older tests check the normal rules (tests/conftest.py sets it)
+        return False
+    try:
+        d = json.loads((HERE / "config.json").read_text(encoding="utf-8")).get("power_cut_only") or {}
+    except Exception:
+        return False
+    return bool(d.get("facebook"))
+
+
+def power_only_gate(sid, caption, rank=None, always=False):
+    """'' when this post may go to Facebook under the power-cut-only rule, else why not"""
+    if not power_only():
+        return ""
+    s = str(sid)
+    if s.startswith("goldrate-pm"):
+        return POWER_ONLY + " - the gold rate goes once a day, in the morning"
+    if s.startswith(("rasipalan", "goldrate")):      # the daily rasipalan and the morning gold rate still go
+        return ""
+    if always:
+        return POWER_ONLY + " - no carousel"
+    import expired
+    if (rank or {}).get("power_cut") or expired.power_cut_strict(caption):
+        return ""
+    return POWER_ONLY
 
 
 def same_day(ts, now=None):
@@ -657,6 +687,11 @@ def source_comment(page_id, tok, obj, kind, caption, link, comment=""):
 
 
 def _attempt(page, sid, kind, media, caption, prev, story=True, link="", comment=""):
+    why_p = power_only_gate(sid, caption, (prev or {}).get("rank"))      # owner 17 Dec: a news that waited from before is not posted either
+    if why_p:
+        _save(page, sid, kind, dict(prev or {}, status="skipped", why=why_p))
+        log(f"Facebook: {sid} not posted ({why_p}) - Instagram only")
+        return ""
     story = story and FB_STORIES      # owner 23 Nov: reels only - no Facebook story
     if link and str(link).startswith("http") and not first_comment_on() and link not in (caption or ""):
         caption, link, comment = with_link(caption, link), "", ""      # owner 13 Dec: a waiting/retried post also carries the article link in its text
@@ -722,6 +757,12 @@ def share(page, sid, kind, media, caption, page_tag, dry=False, tags=None, story
             log(f"Facebook not set up for {page} (secrets FB_PAGE_ID_{page.upper()} / FB_TOKEN_{page.upper()}) - skipped")
             return ""
         if not media:
+            return ""
+        why_p = power_only_gate(sid, caption, rank, always)      # owner 17 Dec: Facebook = power cut news only
+        if why_p:
+            if not dry:
+                _save(page, sid, kind, {"status": "skipped", "why": why_p, "media": media})
+            log(f"Facebook: {sid} not posted ({why_p}) - Instagram only")
             return ""
         prev = state(page, sid, kind)
         if prev.get("status") == "posted":

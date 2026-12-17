@@ -49,6 +49,7 @@ def keys(page):
 def settings(config):
     s = dict({"enabled": True, "per_day": 5, "gap_min": 90, "hours": [9, 21], "privacy": "private"}, **((config or {}).get("youtube_upload") or {}))
     s["per_day"] = min(int(s["per_day"]), 35)      # owner 25 Nov: up to 35 a day, the same as Instagram      # owner 23 Nov: uploads now have their own 100-a-day API allowance (was 6 x 1,600 units); 30 keeps the channel safe
+    s["power_cut_only"] = bool(((config or {}).get("power_cut_only") or {}).get("youtube")) and os.environ.get("YT_POWER_ONLY_OFF") != "1"      # owner 17 Dec (tests/conftest.py sets the OFF switch for the older tests)
     return s
 
 
@@ -319,6 +320,11 @@ def choose(news, late, daily, s, daily_only=False, power_only=False):
     news always goes, even after the 5 (power_only / daily_only); rasipalan / gold rate only when "daily_videos" is on"""
     import youtube
     import expired
+    if s.get("power_cut_only"):      # owner 17 Dec: YouTube = power cut news + the daily rasipalan / morning gold rate; no other news
+        power = [x for x in list(news) + list(late) if expired.power_cut_strict(x.get("caption"))]
+        if power_only:      # only a power cut may go now (after the day's number / before the gap)
+            return youtube.pick(power, 1)
+        return (daily[:1] if s.get("daily_videos", True) else []) or youtube.pick(power, 1)
     if not s.get("daily_videos", True):
         daily = []
     power = [x for x in news if expired.power_cut(x.get("caption"))] if s.get("power_cut_always") else []

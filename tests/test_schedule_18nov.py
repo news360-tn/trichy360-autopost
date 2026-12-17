@@ -48,7 +48,7 @@ class Times(unittest.TestCase):
 
     def test_gold_pm_schedule(self):
         wf = (ROOT / ".github/workflows/goldrate.yml").read_text(encoding="utf-8")
-        self.assertIn('cron: "5 10 * * *"', wf)
+        self.assertNotIn('- cron: "5 10 * * *"', wf)      # owner 17 Dec: gold rate once a day, morning only - no afternoon run
         self.assertIn("GOLD_MODE:", wf)
 
 

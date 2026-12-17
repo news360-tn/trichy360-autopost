@@ -8,7 +8,7 @@ on:
     - cron: "5 4 * * *"       # 09:35 IST - waits until 09:40
     - cron: "30 5 * * *"      # 11:00 IST backup
     - cron: "0 7 * * *"       # 12:30 IST last backup
-    - cron: "5 10 * * *"      # 15:35 IST - owner 18 Nov: afternoon check (MJDTA rate at 3:30 PM), posts only when the rate changed
+    # owner 17 Dec: no afternoon gold update - the gold rate posts once a day, in the morning only (was 15:35 IST "5 10 * * *")
   workflow_dispatch:
     inputs:
       dry:
