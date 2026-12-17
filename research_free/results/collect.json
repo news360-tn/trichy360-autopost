@@ -3,34 +3,30 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/16/ராகுல்-காந்தி-உருவ-பொம்மை-எரிப்பு-திமுகவினா்-14-போ்-கைது",
-  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/16/மணப்பாறை-அருகே-தூங்கிய-பெண்ணிடம்-நகை-பறிப்பு",
-  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/16/trichykaraikal-demu-train-partially-cancelled",
-  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/16/applications-invited-for-industrial-plots-at-sidco-trichy-collector",
-  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/officers-also-doing-criminal-work-for-not-being-paid-enough-high-court/4405776",
-  "candidate filter: collected=5",
-  "to write: 5 Trichy district candidates (max 5 stories)",
-  "round: top 5 of 5 candidates",
-  "candidates waiting: 5 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/officers-also",
+  "manual link added: https://www.dinakaran.com/district/tiruchirappalli/trichy-171226-1/amp",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/16/christmas-special-train-between-podanur-and-chengalpattu-to-operate-via-trichy",
+  "manual link added: https://www.dinakaran.com/district/tiruchirappalli/trichy-171226-3",
+  "candidate filter: collected=3",
+  "to write: 3 Trichy district candidates (max 3 stories)",
+  "round: top 3 of 3 candidates",
+  "candidates waiting: 3 Trichy; time left 79 min",
+  "try (N) manual=True: https://www.dinakaran.com/district/tiruchirappalli/trichy-17",
   "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
-  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
+  "try (N) manual=True: https://www.dinakaran.com/district/tiruchirappalli/trichy-17",
   "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
   "posting job started at once",
-  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
   "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
-  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
   "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 6})",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 8})",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 10})",
-  "candidate loop ended: left 0, tried={'N': 5}, done={'N': 5}, time left 77 min",
-  "filed: 5 Trichy district stories (target 5), reels only",
+  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 3}, time left 78 min",
+  "filed: 3 Trichy district stories (target 3), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":5,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":3,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
@@ -43,66 +39,15 @@
   "dead for this round: gemini/gemini-3.5-flash",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
-  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
-  "dead for this round: gemini/gemini-3-flash-preview",
-  "skip groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b: prompt ~22068 tokens, model takes 8000 - not sent",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
   "too large for groq/openai/gpt-oss-120b - skipped for 30 min",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~22068 tokens, model takes 4096 - not sent",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_",
-  "too large for groq/openai/gpt-oss-20b - skipped for 30 min",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~23793 tokens, model takes 4096 - not sent",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~22087 tokens, model takes 4096 - not sent",
+  "ok gemini/gemini-3-flash-preview (9s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~6174 tokens, model takes 4096 - not sent",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3067 tokens, model takes 4096 - not sent",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~2788 tokens, model takes 4096 - not sent",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~2622 tokens, model takes 4096 - not sent",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3620 tokens, model takes 4096 - not sent",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3841 tokens, model takes 4096 - not sent",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~2842 tokens, model takes 4096 - not sent",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~21771 tokens, model takes 4096 - not sent",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
@@ -110,325 +55,206 @@
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~2853 tokens, model takes 4096 - not sent",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3502 tokens, model takes 4096 - not sent",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_genera",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "ok anthropic/claude-haiku-5-5",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~2611 tokens, model takes 4096 - not sent",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3026 tokens, model takes 4096 - not sent",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' fo",
   "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "poor answer - skipped for 30 min: gemini/gemini-3.6-flash",
+  "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_",
+  "too large for groq/openai/gpt-oss-20b - skipped for 30 min",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~2892 tokens, model takes 4096 - not sent",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "ok anthropic/claude-haiku-5-5",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3270 tokens, model takes 4096 - not sent",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/allam-2-7b: groq allam-2-7b 429: {\"error\":{\"message\":\"Rate limit reached for model `allam-2-7b` in organization `org_01m7a2whq2ef48n",
-  "ok anthropic/claude-haiku-5-5",
-  "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' fo",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~2781 tokens, model takes 4096 - not sent",
   "ok anthropic/claude-haiku-5-5"
  ],
  "stories": [
   {
-   "tamil_headline": "மணப்பாறை, வாழவந்தான்கோட்டை உட்பட திருச்சி சிட்கோ தொழிற்பேட்டைகளில் தொழில் மனைகள் ஒதுக்கீடு",
-   "english_headline": "Trichy SIDCO estates offer industrial plots at Manapparai, Vazhavanthankottai, Thiruverumbur and Kumbakudi; apply online",
-   "category": "Business & Prices",
-   "location": "Manapparai, Vazhavanthankottai, Thiruverumbur and Kumbakudi, Trichy district",
-   "importance": "Medium",
+   "tamil_headline": "திருச்சி வழியாக போத்தனூர் - செங்கல்பட்டு சிறப்பு ரயில்: டிசம்பர் 23 முதல் இயக்கம்",
+   "english_headline": "Special train Podanur-Chengalpattu via Trichy for Christmas and New Year, from 23 December",
+   "category": "Roads & Transport",
+   "location": "Trichy railway division, Trichy district",
+   "importance": "High",
    "scope": "district",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "தொழில் மனை",
-    "loc": "மணப்பாறை, வாழவந்தான்கோட்டை",
-    "hl1": "மணப்பாறையில் 86 தொழில் மனைகள்",
-    "hl2": "இணையதளம் வழியாக",
+    "cat": "சிறப்பு ரயில்",
+    "loc": "திருச்சி மாவட்டம்",
+    "hl1": "திருச்சி வழியாக சிறப்பு ரயில்",
+    "hl2": "டிசம்பர் 23 முதல் இயக்கம்",
     "slides": [
      {
-      "title": "எங்கே மனைகள்?",
+      "title": "எப்போது?",
       "lines": [
-       "மணப்பாறையில் <b>86</b> மனைகள்",
-       "வாழவந்தான்கோட்டையில் <b>12</b> மனைகள்",
-       "திருவெறும்பூரில் <b>4</b> மனைகள், கும்பக்குடியில் <b>3</b> மனைகள்"
+       "போத்தனூர் - செங்கல்பட்டு சிறப்பு ரயில் (06034)",
+       "டிசம்பர் <b>23, 25, 30</b>, ஜனவரி <b>1</b> தேதிகளில்",
+       "போத்தனூரில் பிற்பகல் <b>2.30 மணி</b>க்கு புறப்படும்"
       ]
      },
      {
-      "title": "யார்",
+      "title": "திரும்பும் ரயில்",
       "lines": [
-       "புதிதாகத் தொழில் தொடங்க விரும்புவோர்",
-       "தமிழ்நாடு சிட்கோ தொழிற்பேட்டைகளில் மனைகள்",
-       "இணையதளம் வழியாக விண்ணப்பிக்கலாம்"
+       "செங்கல்பட்டு - போத்தனூர் ரயில் (06033)",
+       "டிசம்பர் <b>24, 26, 31</b>, ஜனவரி <b>2</b> தேதிகளில்",
+       "செங்கல்பட்டில் மாலை <b>5.05 மணி</b>க்கு புறப்படும்"
       ]
      },
      {
-      "title": "மனை அளவு",
+      "title": "நிற்கும்",
       "lines": [
-       "<b>5 சென்ட்</b> முதல் <b>30 சென்ட்</b> வரை மனைகள்",
-       "காலியாக உள்ள மனைகளைப் பார்வையிடலாம்",
-       "விவரங்களுக்கு தொடர்பு எண்கள் விவரப்பகுதியில் உள்ளன"
+       "திருப்பூர், ஈரோடு, கரூர், திருச்சி, ஸ்ரீரங்கம்",
+       "அரியலூர், விருதாசலம், விழுப்புரம், மேல்மருவத்தூர்",
+       "மொத்தம் <b>20 பெட்டிகள்</b> இயக்கப்படும்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சி மாவட்டத்தில் சிட்கோ தொழிற்பேட்டைகளில் தொழில் மனைகள் ஒதுக்கப்படவுள்ளன. மணப்பாறையில் 86 மனைகள், வாழவந்தான்கோட்டையில் 12 மனைகள் வழங்கப்படவுள்ளன. திருவெறும்பூரில் 4 மனைகள், கும்பக்குடியில் 3 மனைகள் ஒதுக்கப்படும். புதிதாகத் தொழில் தொடங்க விரும்புவோர் இணையதளம் வாயிலாக விண்ணப்பிக்கலாம். 5 சென்ட் முதல் 30 சென்ட் வரை மனைகளைப் பெறலாம். காலியாக உள்ள மனைகளைப் பார்வையிட திருச்சி சிட்கோ கிளை மேலாளரைத் தொடர்புகொள்ளலாம். தொடர்பு எண்கள், முழு விவரம் விவரப்பகுதியில் உள்ளன. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🏭 மணப்பாறையில் 86 தொழில் மனைகள்: சிட்கோவில் விண்ணப்பிக்கலாம்\n📞 தொடர்புக்கு: திருச்சி சிட்கோ கிளை மேலாளர் - 94450 06575\n🔖 இந்த விவரங்களை Save செய்து வைத்துக்கொள்ளுங்கள்.\n\n📰 முழு விவரம்:\nதிருச்சி மாவட்டத்தில் தமிழ்நாடு சிட்கோ நிறுவனத்துக்குச் சொந்தமான தொழிற்பேட்டைகளில் காலியாக உள்ள தொழில் மனைகள் தொழில்முனைவோருக்கு ஒதுக்கப்படவுள்ளதாக மாவட்ட ஆட்சியர் பிரத்திக் தாயள் தெரிவித்துள்ளார்.\n🏭 மணப்பாறையில் 86 மனைகள், வாழவந்தான்கோட்டையில் 12 மனைகள், திருவெறும்பூரில் 4 மனைகள், கும்பக்குடியில் 3 மனைகள் வழங்கப்படவுள்ளன.\n📐 5 சென்ட் முதல் 30 சென்ட் வரை மனைகளைப் பெறலாம்.\n💻 சிட்கோ இணையதளம் வழியாக விண்ணப்பிக்கலாம்.\n\n🌐 இணையதளம்: www.sidco.tn.gov.in\nTrichy SIDCO industrial plots, apply online | Trichy news\n📍 மணப்பாறை, திருச்சி மாவட்டம் | 17 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Manapparai #TrichyNews #திருச்சி",
-   "prompts": "A row of vacant industrial plots inside a SIDCO industrial estate in Manapparai, Trichy district, marked out for entrepreneurs to apply for. In the centre of the frame, a wide open plot of levelled red-brown earth stretches toward a line of finished factory sheds with green-painted tin roofs and a few newly built small industrial units behind a low boundary wall. Two figures in shirts and trousers, seen from behind and far away, stand at the edge of the plot, one holding a folded file of papers, the other pointing toward the empty land as if inspecting it. A few neem trees and a palm tree give green contrast, and a concrete road runs through the estate with a parked two-wheeler at the side. The setting is bright morning sun with a clear deep-blue sky and a few white clouds, warm natural light casting crisp shadows across the ground. Colours are rich and natural: the red soil, green roofs, white walls and the bright shirts of the people. Shot on a professional DSLR, 35 mm lens, eye level, the open plot large and centred with a clean simple foreground of dry grass. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail of a demarcated industrial plot in a SIDCO estate, with a freshly cleared piece of red-brown earth in the centre of the frame and a concrete boundary marker or low stone pillar standing at its corner, the surface showing the fine texture of dry soil and scattered gravel. Behind it, a section of a factory shed with a green tin roof and a white plastered wall is visible, and a patch of green grass and a small shrub frame the edges. Bright morning sunlight from the side creates strong light and shadow on the uneven ground, high dynamic range and crisp detail, with vivid natural colours of the red earth, green foliage and clear blue sky. No people in sharp focus, only a blurred figure far in the background. Professional DSLR, 35 mm lens, slightly high angle, the plot marker large and in the centre with a clean foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/16/applications-invited-for-industrial-plots-at-sidco-trichy-collector",
-   "published": "2026-12-17T04:31:54+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: source/outlet name or link appears: www.; reel_script sentence 1 (heard in the first 3 seconds) must name the place 'மணப்பாறை' and the news itself, e.g. 'மணப்பாறை-இல் ... 3 பேர் கைது.' - viewers decide in 3 seconds whether the news is about their area",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 2 validator problem(s)",
+   "reel_script": "திருச்சி வழியாக போத்தனூர் - செங்கல்பட்டு இடையே சிறப்பு ரயில் இயக்கப்படுகிறது. கிறிஸ்துமஸ் மற்றும் ஆங்கிலப் புத்தாண்டையொட்டி இந்த ரயில் அறிவிக்கப்பட்டுள்ளது. போத்தனூர் - செங்கல்பட்டு சிறப்பு ரயில் டிசம்பர் 23, 25, 30 மற்றும் ஜனவரி 1ஆம் தேதிகளில் பிற்பகல் 2.30 மணிக்குப் போத்தனூரில் இருந்து புறப்படும். மறுநாள் அதிகாலை 2.30 மணிக்குச் செங்கல்பட்டு சென்றடையும். மறுமார்க்கமாக செங்கல்பட்டு - போத்தனூர் சிறப்பு ரயில் டிசம்பர் 24, 26, 31 மற்றும் ஜனவரி 2ஆம் தேதிகளில் மாலை 5.05 மணிக்குப் புறப்படும். மறுநாள் அதிகாலை 3.30 மணிக்குப் போத்தனூர் சென்றடையும். இந்த ரயில் 20 பெட்டிகளுடன் இயக்கப்படும். திருப்பூர், ஈரோடு, கரூர், திருச்சி, ஸ்ரீரங்கம், அரியலூர், விருதாசலம், விழுப்புரம் மற்றும் மேல்மருவத்தூர் ஆகிய நிலையங்களில் நின்று செல்லும். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚆 திருச்சி வழியாக போத்தனூர் - செங்கல்பட்டு சிறப்பு ரயில்: டிசம்பர் 23 முதல் இயக்கம்\n🗓️ போத்தனூர் - செங்கல்பட்டு (06034): டிசம்பர் 23, 25, 30, ஜனவரி 1 தேதிகளில் போத்தனூரில் பிற்பகல் 2.30 மணிக்குப் புறப்பட்டு, மறுநாள் அதிகாலை 2.30 மணிக்குச் செங்கல்பட்டு சென்றடையும்.\n🗓️ செங்கல்பட்டு - போத்தனூர் (06033): டிசம்பர் 24, 26, 31, ஜனவரி 2 தேதிகளில் செங்கல்பட்டில் மாலை 5.05 மணிக்குப் புறப்பட்டு, மறுநாள் அதிகாலை 3.30 மணிக்குப் போத்தனூர் சென்றடையும்.\n\n📰 முழு விவரம்:\nகிறிஸ்துமஸ், ஆங்கிலப் புத்தாண்டையொட்டி திருச்சி வழியாக போத்தனூர் - செங்கல்பட்டு இடையே சிறப்பு ரயில் அறிவிக்கப்பட்டுள்ளது. திருச்சி ரயில்வே கோட்ட நிர்வாகம் செய்திக்குறிப்பு வெளியிட்டுள்ளது.\n\n🚉 நிற்கும் நிலையங்கள்: திருப்பூர், ஈரோடு, கரூர், திருச்சி, ஸ்ரீரங்கம், அரியலூர், விருதாசலம், விழுப்புரம், மேல்மருவத்தூர்\n🚃 2 ஏசி பெட்டிகள், 8 படுக்கை வசதி பெட்டிகள், 8 பொதுப் பெட்டிகள், 2 லக்கேஜ் பெட்டிகள் என மொத்தம் 20 பெட்டிகள்.\nTrichy special train Podanur Chengalpattu Christmas | Trichy news\n📍 திருச்சி மாவட்டம் | 17 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #ரயில்",
+   "prompts": "A long special train with a row of blue-and-silver passenger coaches stands at Trichy railway station platform, its locomotive at the front and a few passengers with luggage boarding near the doors on a bright morning. The setting is a busy Trichy railway platform with a canopied roof, pillars, overhead signal lines and a clear deep-blue sky with a few clouds above. Passengers are seen from behind or far away: travellers carrying bags and suitcases, a railway staff member in uniform near the engine, in saree and shirt colours of maroon, yellow and green. The train's coaches and a platform bench are visible, and the people are carrying suitcases and bags toward the doors. Light is warm golden morning sun with strong shadows across the platform. Colours are vivid and natural: the red-and-yellow tones of the station, green trees beyond the tracks, painted walls. Shot on a professional DSLR, 35 mm, at eye level, the train's front and coaches large and centred against a clean foreground of platform tiles. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of Trichy railway station platform from a different angle, looking down the track where a special passenger train with twenty coaches is parked, its carriages stretching into the distance under the station's roof. Passengers in festive clothes wait with luggage on the platform, seen from behind or far away, some near a pillar and others by the coach doors. Railway staff in uniform walk along the platform. The setting is Trichy station's platform with its tiled floor, steel canopy and railway tracks running into the horizon. Time is bright late-morning sunlight coming through the station roof, with clear sky visible at the edge and a few soft clouds. Colours are rich and vibrant: blue and silver coaches, colourful sarees and shirts of red, green and orange, green trees beyond the platform. Shot on a professional DSLR, 35 mm, slightly high angle, the train running diagonally across the frame with a clean foreground of platform edge. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/16/christmas-special-train-between-podanur-and-chengalpattu-to-operate-via-trichy",
+   "published": "2026-12-17T04:28:47+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: slides_spec.loc 'திருச்சி மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 11 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797462454/trichy360/l3yu5jkhqqutvsykygaq.jpg#ai",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797462457/trichy360/fhamegetjjwocuor7ggx.jpg#ai"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261217/942a901b12b12afb.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261217/9b0f5a86e2890007.jpg#ai"
    ]
   },
   {
-   "tamil_headline": "திருச்சி - காரைக்கால் டெமு ரயில் டிசம்பர் 31 வரை பகுதியாக ரத்து",
-   "english_headline": "Trichy-Karaikal DEMU train partly cancelled till 31 Dec for engineering work",
-   "category": "Roads & Transport",
-   "location": "Trichy railway division, Trichy district",
-   "importance": "High",
-   "scope": "",
+   "tamil_headline": "தா.பேட்டை பிள்ளாத்துறையில் விவசாயிகளுக்கு மீன் அமிலம் தயாரிப்பு செயல்விளக்கம்",
+   "english_headline": "Demonstration of fish amino acid preparation for farmers at Pillathurai village, Thathaiyangarpet",
+   "category": "Weather & Agriculture",
+   "location": "Pillathurai village, Thathaiyangarpet, Trichy district",
+   "importance": "Medium",
+   "scope": "local",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "ரயில் ரத்து",
-    "loc": "திருச்சி மாவட்டம்",
-    "hl1": "திருச்சி - காரைக்கால் பகுதியாக ரத்து",
-    "hl2": "டிசம்பர் 31 வரை",
+    "cat": "வேளாண் பயிற்சி",
+    "loc": "தா.பேட்டை, பிள்ளாத்துறை",
+    "hl1": "தா.பேட்டையில் மீன் அமிலம் செயல்விளக்கம்",
+    "hl2": "இயற்கை பயிர் பாதுகாப்பு",
     "slides": [
      {
-      "title": "எந்த ரயில்?",
+      "title": "என்ன நடந்தது?",
       "lines": [
-       "திருச்சி - காரைக்கால் டெமு ரயில் (76820)",
-       "காரைக்கால் - திருச்சி டெமு ரயில் (76819)",
-       "பொறியியல் பணி காரணமாக பகுதியாக ரத்து"
+       "பிள்ளாத்துறை கிராமத்தில் செயல்விளக்கம்",
+       "ஊரக வேளாண் பணி அனுபவத் திட்டத்தின் கீழ் நடந்தது",
+       "விவசாயிகளுக்கு இயற்கை முறையில் பயிர் பாதுகாப்பு"
       ]
      },
      {
-      "title": "எந்தத் தேதிகள்?",
+      "title": "யார் செய்தார்கள்?",
       "lines": [
-       "டிசம்பர் <b>17</b> முதல் <b>21</b> வரை",
-       "டிசம்பர் <b>23</b> முதல் <b>28</b> வரை",
-       "டிசம்பர் <b>30, 31</b> ஆகிய தேதிகளிலும்"
+       "முசிறி எம்ஐடி வேளாண் கல்லூரி மாணவிகள்",
+       "<b>8 மாணவிகள்</b> கலந்துகொண்டனர்",
+       "மீன் கழிவுகளில் கரைசல் தயாரிப்பை நேரடியாக காட்டினர்"
       ]
      },
      {
-      "title": "இயக்கம் எப்படி?",
+      "title": "பயன்கள்",
       "lines": [
-       "திருச்சி - திருவாரூர் இடையே மட்டும் இயக்கம்",
-       "திருவாரூர் - காரைக்கால் இடையே ரத்து",
-       "காரைக்கால் - திருச்சி ரயில் திருவாரூரில் இருந்து மாலை 4.15"
-      ]
-     },
-     {
-      "title": "மாற்றுப் பாதை",
-      "lines": [
-       "குருவாயூர் - சென்னை எழும்பூர் விரைவு ரயில் (16128)",
-       "நாகர்கோயில் - கோவை விரைவு ரயில் (16321) மாற்றுப் பாதையில்",
-       "பயணத்துக்கு முன் ரயில் நேரத்தை சரிபாருங்கள்"
+       "தயாரித்த கரைசலைப் பயன்படுத்தும் முறை விளக்கப்பட்டது",
+       "கரைசலின் பயன்கள் பற்றியும் எடுத்துரைக்கப்பட்டது",
+       "விவசாயிகள் நேரடியாக செய்முறையை பார்த்தனர்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சி - காரைக்கால் டெமு ரயில் டிசம்பர் 31 வரை பகுதியாக ரத்து செய்யப்பட்டுள்ளது. பொறியியல் பணி காரணமாக இந்த மாற்றம் அமல்படுத்தப்படுகிறது. திருச்சி - காரைக்கால் டெமு ரயில் (76820) டிசம்பர் 17 முதல் 21 வரையிலும், டிசம்பர் 23 முதல் 28 வரையிலும், டிசம்பர் 30, 31 ஆகிய தேதிகளிலும் திருச்சி - திருவாரூர் இடையே மட்டும் இயக்கப்படும். திருவாரூர் - காரைக்கால் இடையே இந்த ரயில் ரத்து செய்யப்படுகிறது. மறுமார்க்கத்தில் காரைக்கால் - திருச்சி டெமு ரயில் (76819) காரைக்கால் - திருவாரூர் இடையே ரத்து செய்யப்பட்டு, திருவாரூரில் இருந்து மாலை 4.15 மணிக்கு திருச்சிக்கு இயக்கப்படும். குருவாயூர் - சென்னை எழும்பூர் விரைவு ரயில் (16128) சில நாட்களில் மதுரை, மணப்பாறை உள்ளிட்ட நிலையங்களைத் தவிர்த்து மாற்றுப் பாதையில் இயக்கப்படும். பயணம் செய்வோர் புறப்படும் முன் ரயில் நேரத்தை சரிபார்த்துக்கொள்ளுங்கள். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚆 திருச்சி - காரைக்கால் டெமு ரயில் டிசம்பர் 31 வரை பகுதியாக ரத்து\n\n📰 முழு விவரம்:\nதிருச்சி ரயில்வே கோட்டத்தில் நடைபெறும் பொறியியல் பணி காரணமாக திருச்சி - காரைக்கால் டெமு ரயில் (76820) டிசம்பர் 17 முதல் 21 வரையிலும், டிசம்பர் 23 முதல் 28 வரையிலும், டிசம்பர் 30, 31 ஆகிய தேதிகளிலும் திருச்சி - திருவாரூர் இடையே மட்டும் இயக்கப்படும். திருவாரூர் - காரைக்கால் இடையே ரத்து செய்யப்படுகிறது.\n🔁 மறுமார்க்கத்தில் காரைக்கால் - திருச்சி டெமு ரயில் (76819) அதே தேதிகளில் காரைக்கால் - திருவாரூர் இடையே ரத்து செய்யப்பட்டு, திருவாரூரில் இருந்து மாலை 4.15 மணிக்கு திருச்சிக்கு இயக்கப்படும்.\n🔀 மாற்றுப் பாதை: குருவாயூர் - சென்னை எழும்பூர் விரைவு ரயில் (16128) டிசம்பர் 17, 20, 21, 22, 27, 28, 29, ஜனவரி 4, 5, 7 ஆகிய தேதிகளில் மதுரை, சோழவந்தான், கொடை சாலை, திண்டுக்கல், மணப்பாறை நிலையங்களைத் தவிர்த்து விருதுநகர், அருப்புக்கோட்டை, மானாமதுரை, சிவகங்கை, காரைக்குடி, புதுக்கோட்டை வழியாக திருச்சிக்கு இயக்கப்படும்.\n🔀 நாகர்கோயில் - கோவை விரைவு ரயில் (16321) டிசம்பர் 18, 21, 22, 23, 28, 29, 30, ஜனவரி 4, 5, 6, 8 ஆகிய தேதிகளில் சில நிலையங்களைத் தவிர்த்து விருதுநகர், அருப்புக்கோட்டை, மானாமதுரை, சிவகங்கை, காரைக்குடி, புதுக்கோட்டை, திருச்சி வழியாக கரூருக்கு இயக்கப்படும்; கரூரில் இருந்து வழக்கமான வழித்தடத்தில் இயக்கப்படும்.\n\nTrichy-Karaikal DEMU train partly cancelled till 31 Dec | Trichy news\n📍 திருச்சி ரயில்வே கோட்டம், திருச்சி மாவட்டம் | 17 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #ரயில்",
-   "prompts": "A red-and-white DEMU passenger train stands at a Trichy railway station platform as a railway staff member in a khaki uniform checks the carriages in the morning light. The setting is a busy railway platform in Trichy city, with the old station building, arched platform roof and tracks stretching into the distance, and a few passengers with bags waiting at a respectful distance, seen from behind. The DEMU train has its doors open and the railway staff member holds a clipboard, while a rolling bag and a steel tiffin carrier rest on the platform beside a yellow safety line. The time is bright morning sun, with warm golden light falling across the platform and a clear deep-blue sky with a few clouds above the station roof. Colours are vivid but natural: the train's red and white paint, the staff member's dark-blue shirt, passengers' colourful sarees and shirts, green trees beyond the tracks. The camera is a professional DSLR with a 35 mm lens at eye level, the train large and in the centre, with a clean simple foreground of platform edge. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of the railway track and rails running into the distance beside a DEMU train's front bogie at a Trichy railway yard, with the wooden sleepers and steel rails sharply in focus. Behind the train, a railway signal post and overhead wires stand against a clear sky. In the lower foreground, a worker in khaki or dark uniform stands beside the track, seen from behind and slightly blurred. The light is warm morning sunlight with strong highlights on the polished rails and rich shadows under the train. Colours are vivid: the red-and-white train body, the grey-brown gravel and green foliage along the track. The camera is a DSLR with a 35 mm lens, at slightly high eye level, with the rails leading the eye toward the centre of the frame. The mood is calm and clear. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/16/trichykaraikal-demu-train-partially-cancelled",
-   "published": "2026-12-17T04:27:50+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: slides_spec.loc 'திருச்சி மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)",
+   "reel_script": "தா.பேட்டை பிள்ளாத்துறை கிராமத்தில் விவசாயிகளுக்கு மீன் அமிலம் தயாரிக்கும் செயல்விளக்கம் அளிக்கப்பட்டது. ஊரக வேளாண் பணி அனுபவத் திட்டத்தின் கீழ் இந்த நிகழ்ச்சி நடைபெற்றது. முசிறி எம்ஐடி வேளாண் கல்லூரி மாணவிகள் மீன் கழிவுகளைப் பயன்படுத்தி கரைசல் தயாரிக்கும் முறையை நேரடியாகச் செய்து காண்பித்தனர். எட்டு மாணவிகள் இதில் கலந்துகொண்டு செய்முறை விளக்கம் அளித்தனர். தயாரிக்கப்பட்ட கரைசலைப் பயன்படுத்தும் முறையும், அதன் பயன்களும் விளக்கப்பட்டன. இயற்கை முறையில் பயிர் பாதுகாப்பு பெற விரும்பும் விவசாயிகளுக்கு இது பயனளிக்கும். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🌿 தா.பேட்டையில் மீன் அமிலம் தயாரிப்பு செயல்விளக்கம்\n📍 இடம்: பிள்ளாத்துறை, தா.பேட்டை\n🗓️ நாள்: டிசம்பர் 17\n\n📰 முழு விவரம்:\nதா.பேட்டை பிள்ளாத்துறை கிராமத்தில் ஊரக வேளாண் பணி அனுபவத் திட்டத்தின் கீழ் விவசாயிகளுக்கு இயற்கை முறையில் பயிர் பாதுகாப்பு அளிக்கும் வகையில் மீன் அமிலம் தயாரிக்கும் செயல்விளக்கம் அளிக்கப்பட்டது.\nமுசிறி எம்ஐடி வேளாண் கல்லூரி மாணவிகள் மீன் கழிவுகளைப் பயன்படுத்தி கரைசல் தயாரிக்கும் முறையை விவசாயிகளுக்கு நேரடியாகச் செய்து காண்பித்து விளக்கினர்.\nதயாரிக்கப்பட்ட கரைசலைப் பயன்படுத்தும் முறை மற்றும் அதன் பயன்கள் குறித்தும் எடுத்துரைக்கப்பட்டன. இந்நிகழ்வில் எட்டு மாணவிகள் கலந்துகொண்டனர்.\n\nஇயற்கை விவசாயம் பற்றி அறிய விரும்புவோர் இதைப் பார்க்கலாம்.\nFish amino acid demo for farmers, Thathaiyangarpet | Trichy news\n📍 தா.பேட்டை, திருச்சி மாவட்டம் | 17 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Thathaiyangarpet #TrichyNews #திருச்சி",
+   "prompts": "Eight young women students from MIT Agricultural College, Musiri, in colourful sarees and aprons, demonstrate how to prepare fish amino acid for a group of village farmers at Pillathurai village in Thathaiyangarpet. A student stirs a large plastic drum filled with fish waste and liquid while the farmers watch closely. The setting is an open village ground with a few green neem trees, a low brick wall and a simple thatched shed in the background. Farmers in shirts, lungis and some women in cotton saris stand in a semicircle, seen from behind and in soft focus. Plastic buckets and an earthen pot sit on a plain table beside the drum. The scene is lit by bright, warm morning sun with a clear deep-blue sky and a few white clouds. Colours are vivid and natural: the students' saree reds and greens against the green trees and the brown earth. Shot on a professional DSLR, 35 mm, at eye level, the main demonstration table and the drum placed large and central, with a clean grass foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA detail close-up of the fermentation drum at the centre of the demonstration, showing the dark liquid and fish waste being stirred with a long wooden stick by a student's hand in a green cotton sari sleeve. Around the drum are a plastic measuring jug, a sack of jaggery and a small heap of fresh green leaves on a bare wooden table. Behind, out of focus, the blurred shapes of farmers in plain shirts and cotton saris watch. Bright morning sunlight falls across the table, creating strong light and shadow. Warm, rich colours: the student's green sleeve, the golden jaggery, the deep brown liquid. Clear sky and tree leaves in the background. Shot on a professional DSLR, 35 mm, slightly high angle, with the drum large and centred. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinakaran.com/district/tiruchirappalli/trichy-171226-3",
+   "published": "2026-12-17T04:58:44+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: numbers not found in the article: 8",
    "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797462464/trichy360/ljz5wrynzdtnhtnnwhi7.jpg#ai",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797462468/trichy360/woddzbjz0e3j2w3uuw9z.jpg#ai"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261217/5b1a33f8446548b1.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261217/2a4e961ad7f1a200.jpg#ai"
    ]
   },
   {
-   "tamil_headline": "உடையான்பட்டி நில அபகரிப்பு வழக்கு: அரசு அதிகாரிகள் மீது உயர்நீதிமன்றம் கருத்து",
-   "english_headline": "Madurai High Court questions officials in Udaiyanpatti land case, orders report by 22 Dec",
-   "category": "Crime & Safety",
-   "location": "Udaiyanpatti, Trichy district",
-   "importance": "Medium",
-   "scope": "local",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "நில அபகரிப்பு வழக்கு",
-    "loc": "உடையான்பட்டி, திருச்சி",
-    "hl1": "உடையான்பட்டி நில வழக்கில் கோர்ட் கேள்வி",
-    "hl2": "டிசம்பர் 22க்குள் அறிக்கை",
-    "slides": [
-     {
-      "title": "என்ன வழக்கு?",
-      "lines": [
-       "இலங்கையிலிருந்து தாயகம் திரும்பியோருக்கு வழங்கிய நிலம்",
-       "போலி ஆவணங்கள் மூலம் அபகரிக்கப்பட்டதாக மனுதாரர் சரவணன்",
-       "நடவடிக்கை கோரி கமிஷனர், கலெக்டருக்கு மனு அனுப்பியதாகவும்"
-      ]
-     },
-     {
-      "title": "நீதிமன்றம் என்ன",
-      "lines": [
-       "நிலம் அரசு நிலமா என்பதை அரசு தரப்பு விளக்க வேண்டும்",
-       "அரசு அதிகாரிகள் சம்பளம் போதவில்லை என்று கிரிமினல்",
-       "குற்றம் உறுதியானால் சி.பி.ஐ. விசாரணைக்கு உத்தரவிடலாம்"
-      ]
-     },
-     {
-      "title": "அடுத்தது என்ன?",
-      "lines": [
-       "<b>டிசம்பர் 22</b>க்குள் அறிக்கை தாக்கல் செய்ய உத்தரவு",
-       "அயலக தமிழர் நலத்துறை கமிஷனர், திருச்சி கலெக்டர், டி.ஆர்.ஓ.",
-       "அறிக்கை தரத் தவறினால் அதிகாரிகள் மீது வழக்குப் பதிவு"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "திருச்சி உடையான்பட்டியில் நிலம் அபகரிப்பு குறித்த வழக்கில் உயர்நீதிமன்ற மதுரைக் கிளை கேள்வி எழுப்பியுள்ளது. இலங்கையிலிருந்து தாயகம் திரும்பியோருக்காக வழங்கப்பட்ட நிலம் போலி ஆவணங்கள் மூலம் அபகரிக்கப்பட்டதாக மனுதாரர் சரவணன் குற்றம் சாட்டியுள்ளார். அவர் இதுகுறித்து அயலக தமிழர் நலத்துறை கமிஷனர் மற்றும் திருச்சி கலெக்டருக்கு மனு அனுப்பியதாகத் தெரிவித்துள்ளார். மனுதாரரின் வழக்கறிஞர், அது அரசு நிலம் என்றும், பயனாளிகள் வெளிநாடு சென்ற நிலையில் நிலங்கள் அபகரிக்கப்பட்டதாகவும் வாதிட்டார். நீதிபதிகள், சம்பளம் போதவில்லை என்று கருதி அரசு அதிகாரிகள் கிரிமினல் வேலைகளையும் செய்கின்றனர் என்று கருத்து தெரிவித்தனர். நிலம் அரசு நிலமா, இலங்கைத் தமிழர் மறுவாழ்விற்காக ஒதுக்கப்பட்ட நிலமா என்பது குறித்து டிசம்பர் 22ஆம் தேதிக்குள் அறிக்கை தாக்கல் செய்ய அரசுக்கு உத்தரவிடப்பட்டுள்ளது. அறிக்கை தாக்கல் செய்யத் தவறினால் சம்பந்தப்பட்ட அதிகாரிகள் மீது வழக்குப் பதிவு செய்யப்படலாம். தவறு நடந்தது உறுதியானால் சி.பி.ஐ. விசாரணைக்கும் உத்தரவிடப்படலாம். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "⚖️ உடையான்பட்டி நில அபகரிப்பு வழக்கில் உயர்நீதிமன்றம் கேள்வி\n🗓️ அறிக்கை தாக்கல் நாள்: டிசம்பர் 22\n👮 நடவடிக்கை: அறிக்கை தாக்கல் செய்யத் தவறினால் சம்பந்தப்பட்ட அதிகாரிகள் மீது வழக்குப் பதிவு செய்யப்படலாம். தவறு உறுதியானால் சி.பி.ஐ. விசாரணைக்கு உத்தரவிடப்படலாம்.\n🔖 இந்த விவரங்களை Save செய்து வைத்துக்கொள்ளுங்கள்.\n\n📰 முழு விவரம்:\nஇலங்கையிலிருந்து 1991-92இல் தாயகம் திரும்பியோருக்காக திருச்சி உடையான்பட்டியில் வழங்கப்பட்ட நிலம் போலி ஆவணங்கள் மூலம் அபகரிக்கப்பட்டதாக மனுதாரர் சரவணன் குற்றம் சாட்டினார். அதிகாரிகள் மற்றும் சில அரசியல்வாதிகளின் துணையுடன் போலி கிரையப் பத்திரங்கள் பதிவு செய்யப்படுவதாகவும் அவர் குற்றம் சாட்டினார். நடவடிக்கை கோரி அயலக தமிழர் நலத்துறை கமிஷனர் மற்றும் திருச்சி கலெக்டருக்கு மனு அனுப்பியதாக அவர் தெரிவித்தார்.\nமதுரை உயர்நீதிமன்றக் கிளையில் நீதிபதிகள் பி.வேல்முருகன், கே.கே.ராமகிருஷ்ணன் அமர்வு விசாரித்தது. நிலம் அரசு நிலமா, இலங்கைத் தமிழர் மறுவாழ்விற்காக ஒதுக்கப்பட்ட நிலமா என்பது குறித்து அரசு தரப்பு விளக்க வேண்டும் என நீதிபதிகள் உத்தரவிட்டனர். சம்பளம் போதவில்லை என்று அரசு அதிகாரிகள் கிரிமினல் வேலைகளையும் செய்வதாக நீதிபதிகள் கருத்து தெரிவித்தனர்.\n\n📍 அறிக்கை தர வேண்டியவர்கள்: அயலக தமிழர் நலத்துறை கமிஷனர், திருச்சி கலெக்டர், டி.ஆர்.ஓ.\nUdaiyanpatti land case High Court Trichy | Trichy news\n📍 உடையான்பட்டி, திருச்சி மாவட்டம் | 17 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Udaiyanpatti #TrichyNews #திருச்சி",
-   "prompts": "A tall stack of old property deed files and bundled legal papers rests on a wooden table in a government office, with a faded green sheet of paper and a pen beside them, the crime of forged land documents clearly conveyed. The office is inside a High Court style government building with arched windows and tall columns, the setting of Madurai High Court, with the bench of judges seen far in the background, their robes blurred. Two lawyers in black coats stand far away at the back of the hall, seen from behind, reviewing papers, no faces shown. Near them a laminated certified copy of a registration deed lies open, showing only blank paper with no legible text. The light is soft morning daylight from tall windows, creating warm shadows and a calm, serious mood, with muted yet rich tones of wood brown, cream walls and deep blue-grey file covers, crisp detail, professional DSLR 35 mm look, eye level, the main subject large and centred against a clean foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of an open government land plot in Udaiyanpatti, Trichy, the same kind of plot given for housing to repatriate families, bordered by a low stone boundary wall and a few young palm trees under a clear blue sky with light clouds. Most of the plot is bare dry earth with one small brick house standing alone at the far side, its walls painted cream, showing the only completed home among many empty plots. Two elderly men in white shirts and lungis stand at the edge of the plot seen from behind, looking across the land, a small group of papers folded in one hand. Warm golden-hour sunlight falls across the land, bringing out textures of soil and foliage, with a calm, respectful mood, softer tones, sharp clarity, professional DSLR 35 mm, slightly high angle, the house and plot centred in the frame. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamalar.com/news/tamil-nadu-news/officers-also-doing-criminal-work-for-not-being-paid-enough-high-court/4405776",
-   "published": "2026-12-17T00:45:00+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): 94 ('இலங்கையிலிருந்து 1991--92 ல் தாயகம் திரும்பியவர்களில் 94 பேர'); 300 ('இலங்கையிலிருந்து 1991--92 ல் தாயகம் திரும்பியவர்களில் 94 பேர')",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 1 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797462473/trichy360/pu0p7eiv2pnvxgtgjn6b.jpg#ai",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797462479/trichy360/b0cpoxi5n0jfirvzutqn.jpg#ai"
-   ]
-  },
-  {
-   "tamil_headline": "மணப்பாறை அருகே தூங்கிய பெண்ணிடம் 9 பவுன் நகை பறிப்பு",
-   "english_headline": "9-sovereign gold chain snatched from sleeping woman near Manapparai",
-   "category": "Crime & Safety",
-   "location": "Muthapudaiyanpatti, Manapparai, Trichy district",
-   "importance": "Medium",
-   "scope": "local",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "நகை பறிப்பு",
-    "loc": "முத்தபுடையான்பட்டி, மணப்பாறை",
-    "hl1": "மணப்பாறை அருகே தூங்கிய நகை பறிப்பு",
-    "hl2": "சுமார் <b>9 பவுன்</b>",
-    "slides": [
-     {
-      "title": "என்ன நடந்தது?",
-      "lines": [
-       "செவ்வாய்க்கிழமை இரவு வீட்டில் தூங்கிய பெண்ணிடம் நகை பறிப்பு",
-       "சுமார் <b>9 பவுன்</b> எடையுள்ள தாலிக்கொடி, செயின் பறிக்கப்பட்டது",
-       "இடம்: முத்தபுடையான்பட்டி வடக்கிக் களம், மணப்பாறை"
-      ]
-     },
-     {
-      "title": "யார்? எப்படி?",
-      "lines": [
-       "பாதிக்கப்பட்டவர்: தமிழரசி, தனியார் நிறுவன ஊழியர்",
-       "நள்ளிரவில் வீடு புகுந்த மர்ம நபர்கள் நகையைப் பறித்தனர்",
-       "தம்பதி துரத்தியபோது மர்ம நபர்கள் முள் புதருக்குள் புகுந்து"
-      ]
-     },
-     {
-      "title": "போலீஸ் நடவடிக்கை",
-      "lines": [
-       "புகாரின்பேரில் மணப்பாறை போலீஸார் விசாரிக்கின்றனர்",
-       "வெளியே நின்ற மூன்றாவது நபரும் தப்பியோடியவர்களுடன்",
-       "பொதுமக்கள் இரவில் வீட்டுக் கதவுகளைப் பூட்டிக்கொள்ளுங்கள்"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "மணப்பாறை அருகே வீட்டில் தூங்கிக்கொண்டிருந்த பெண்ணிடம் 9 பவுன் தங்கச் சங்கிலி பறிக்கப்பட்டது. செவ்வாய்க்கிழமை இரவு நள்ளிரவில் முத்தபுடையான்பட்டி வடக்கிக் களத்தில் உள்ள வீட்டுக்குள் மர்ம நபர்கள் புகுந்தனர். தனபால் வீட்டில் அவரது மனைவி தமிழரசி கழுத்தில் இருந்த சுமார் 9 பவுன் எடையுள்ள தாலிக்கொடி மற்றும் செயின் பறிக்கப்பட்டது. தம்பதி விழித்துக்கொண்டு மர்ம நபர்களைத் துரத்தினர். மர்ம நபர்கள் வீட்டின் வெளியே நின்ற மூன்றாவது நபருடன் சேர்ந்து, முள் புதருக்குள் புகுந்து தப்பினர். புகாரின்பேரில் மணப்பாறை போலீஸார் விசாரணை நடத்துகின்றனர். வீட்டில் உள்ள அனைவரும் கவனமாக இருக்க இந்த தகவலை அனுப்புங்கள். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 மணப்பாறை அருகே தூங்கிய பெண்ணிடம் 9 பவுன் நகை பறிப்பு\n📍 இடம்: முத்தபுடையான்பட்டி வடக்கிக் களம், மணப்பாறை\n🗓️ நாள்: செவ்வாய்க்கிழமை இரவு (டிசம்பர் 15)\n👮 நடவடிக்கை: மணப்பாறை போலீஸார் விசாரணை\nℹ️ மக்கள் கவனத்திற்கு: இரவு நேரத்தில் வீட்டுக் கதவு, ஜன்னல்களைப் பூட்டி வைத்துக்கொள்ளுங்கள்.\n📢 வீட்டில் உள்ள அனைவரும் கவனமாக இருக்க இந்த தகவலை அனுப்புங்கள்.\n\n📰 முழு விவரம்:\nசெவ்வாய்க்கிழமை இரவு முத்தபுடையான்பட்டி வடக்கிக் களத்தில் உள்ள வீட்டில் குடும்பத்தினர் தூங்கியபோது, நள்ளிரவில் மர்ம நபர்கள் வீட்டுக்குள் புகுந்தனர்.\nதனபாலின் மனைவி தமிழரசி கழுத்தில் இருந்த சுமார் 9 பவுன் எடையுள்ள தாலிக்கொடி மற்றும் செயின் பறிக்கப்பட்டது.\nவிழித்துக்கொண்ட தம்பதி மர்ம நபர்களைத் துரத்தினர். மர்ம நபர்கள் வீட்டின் வெளியே நின்ற மூன்றாவது நபருடன் சேர்ந்து, அருகில் இருந்த முள் புதருக்குள் புகுந்து தப்பினர்.\nபுகாரின்பேரில் மணப்பாறை போலீஸார் விசாரித்து வருகின்றனர்.\n\nManapparai gold chain snatch from sleeping woman | Trichy news\n📍 மணப்பாறை, திருச்சி மாவட்டம் | 17 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Manapparai #TrichyNews #திருச்சி",
-   "prompts": "Inside a modest village house in Muthapudaiyanpatti near Manapparai, Trichy district, a night scene at a crime spot. In a simple bedroom with a cot and a cotton bed sheet, a khaki-uniformed Tamil Nadu police constable stands beside a bare wooden window, a small brass lamp glowing, while a young woman in a cream-and-red cotton saree sits on the edge of the cot, seen from behind and slightly blurred, her neck bare where a gold chain was taken. On the floor and on the window ledge lie small evidence markers and a neat row of plastic bags, plus a torn strip of cloth. Warm lamplight mixes with soft moonlight through the window, creating deep shadows and rich, natural colours: the red and cream of the saree, the blue-grey walls, the khaki of the police. Calm and respectful mood, softer tones. Shot on a professional DSLR, 35mm, eye level, the main subject large and centred, clean simple foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nWide shot from outside the house at night in a quiet village street of Muthapudaiyanpatti near Manapparai, Trichy district. A small tiled-roof house with a low compound wall and a dense thorny bush (mullu puthar) beside it, its dark green and grey branches lit by a single street lamp. Two police constables in khaki stand near the bush, one holding a torch, pointing at the broken branches. A few neighbours in plain cotton lungis and shirts stand at a distance, seen from behind. Clear night sky with a few clouds and a faint moon; warm yellow light from the lamp against cool blue shadows. Calm, sober mood with muted tones but crisp, clear detail. Shot on a professional DSLR, 35mm, slightly high angle, the house and bush centred and large, clean foreground of the dirt road. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/16/மணப்பாறை-அருகே-தூங்கிய-பெண்ணிடம்-நகை-பறிப்பு",
-   "published": "2026-12-17T04:32:34+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 0 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797462507/trichy360/gmjtnm5qzpa6vbfnmwxi.jpg#ai",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797462510/trichy360/bndw7ax1cug16ikvfqfo.jpg#ai"
-   ]
-  },
-  {
-   "tamil_headline": "திருச்சியில் ராகுல் காந்தி, மாணிக்கம் தாகூர் உருவ பொம்மைகள் எரிப்பு: திமுகவினர் 14 பேர் கைது",
-   "english_headline": "Trichy: 14 DMK members arrested for burning effigies of Rahul Gandhi and Manickam Tagore",
+   "tamil_headline": "திருச்சியில் சாலை பணியாளர்கள் சங்கு ஊதி ஆர்ப்பாட்டம்",
+   "english_headline": "Road workers hold conch-blowing protest outside Chief Engineer's office in Trichy",
    "category": "Government & Services",
-   "location": "Trichy city, Trichy district",
+   "location": "Trichy city (TVS Tollgate area), Trichy district",
    "importance": "Medium",
-   "scope": "local",
+   "scope": "district",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "அரசியல் சம்பவம்",
-    "loc": "திருச்சி மத்தியப் பேருந்து நிலையம்",
-    "hl1": "திருச்சியில் உருவ பொம்மை 14 பேர் கைது",
-    "hl2": "புதன்கிழமை மாலை சம்பவம்",
+    "cat": "சாலை பணியாளர்கள்",
+    "loc": "திருச்சி",
+    "hl1": "திருச்சியில் சாலை பணியாளர்கள் போராட்டம்",
+    "hl2": "41 மாத பணி நீக்கக் காலம்",
     "slides": [
      {
-      "title": "என்ன நடந்தது?",
+      "title": "எங்கே, எப்போது?",
       "lines": [
-       "திமுகவினர் ராகுல் காந்தி, மாணிக்கம் தாகூர் உருவ பொம்மைகளை",
-       "திமுக மாநகர் மாவட்ட துணைச் செயலர் முத்துச்செல்வம் தலைமையில்",
-       "இடம்: மத்தியப் பேருந்து நிலையம் அருகே"
+       "திருச்சி டிவிஎஸ் டோல்கேட் அருகே தலைமைப் பொறியாளர் அலுவலகம்",
+       "டிசம்பர் <b>16</b> அன்று சங்கு ஊதும் நூதன ஆர்ப்பாட்டம் நடைபெற்றது"
       ]
      },
      {
-      "title": "கைது நடவடிக்கை",
+      "title": "முக்கியக்",
       "lines": [
-       "தகவலறிந்து வந்த கண்டோன்மென்ட் போலீசார்",
-       "<b>14 பேரை</b> கைது செய்தனர்",
-       "நிகழ்வு நடந்தது புதன்கிழமை மாலை"
+       "41 மாத பணி நீக்கக் காலத்தை பணிக்காலமாக முறைப்படுத்த வேண்டும்",
+       "மேல்முறையீட்டு மனுவை உடனடியாகத் திரும்பப் பெற வேண்டும்"
       ]
      },
      {
-      "title": "பின்னணி",
+      "title": "பணி நியமனம்",
       "lines": [
-       "திமுக கூட்டணியில் இருந்து காங்கிரஸ் விலகியது",
-       "அதன் பின் இரு கட்சியினரும் ஒருவரையொருவர் கண்டித்து",
-       "இன்னும் ஆர்ப்பாட்டங்கள் தொடர்கின்றன"
+       "காலியாக உள்ள <b>10,000</b> சாலை பணியாளர் பணியிடங்களில்",
+       "கிராமப்புற, நகர்ப்புற இளைஞர்களுக்கு வாய்ப்பு கோரப்பட்டது"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சியில் உருவ பொம்மை எரித்த திமுகவினர் 14 பேர் கைது. புதன்கிழமை மாலை மத்தியப் பேருந்து நிலையம் அருகே சம்பவம் நடந்தது. திமுக மாநகர் மாவட்ட துணைச் செயலர் முத்துச்செல்வம் தலைமையில் கூடிய திமுகவினர், மக்களவை எதிர்க்கட்சித் தலைவர் ராகுல் காந்தி, தமிழ்நாடு காங்கிரஸ் கமிட்டித் தலைவர் மாணிக்கம் தாகூர் ஆகியோரின் உருவ பொம்மைகளை எரித்தனர். தகவலறிந்து வந்த கண்டோன்மென்ட் போலீசார் 14 பேரைக் கைது செய்தனர். திமுக கூட்டணியில் இருந்து காங்கிரஸ் விலகியதில் இருந்தே இரு கட்சியினரும் ஒருவரையொருவர் கண்டித்து ஆர்ப்பாட்டம் நடத்தி வருகின்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 திருச்சியில் உருவ பொம்மை எரிப்பு: திமுகவினர் 14 பேர் கைது\n👮 நடவடிக்கை: தகவலறிந்து வந்த கண்டோன்மென்ட் போலீசார் 14 பேரைக் கைது செய்தனர்.\n\n📰 முழு விவரம்:\nபுதன்கிழமை மாலை திருச்சி மத்தியப் பேருந்து நிலையம் அருகே, திமுக மாநகர் மாவட்ட துணைச் செயலர் முத்துச்செல்வம் தலைமையில் கூடிய திமுகவினர், மக்களவை எதிர்க்கட்சித் தலைவர் ராகுல் காந்தி, தமிழ்நாடு காங்கிரஸ் கமிட்டித் தலைவர் மாணிக்கம் தாகூர் ஆகியோரின் உருவ பொம்மைகளை எரித்தனர்.\n\n🔄 பின்னணி: திமுக கூட்டணியில் இருந்து காங்கிரஸ் விலகியதில் இருந்தே, காங்கிரஸை கண்டித்து திமுகவினரும், திமுகவை கண்டித்து காங்கிரஸ் கட்சியினரும் ஆர்ப்பாட்டத்தில் ஈடுபட்டு வருகின்றனர்.\nTrichy effigy burning 14 arrested | Trichy news\n📍 திருச்சி, திருச்சி மாவட்டம் | 17 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Politics",
-   "prompts": "Near the busy Central bus stand in Trichy city on a Wednesday evening, a small group of about 14 DMK party cadres in black and red-bordered party shirts stands on the roadside in a tight circle, with two straw-and-paper effigies lying on the tarmac and small flames and thin smoke rising from them. A line of khaki-uniformed Tamil Nadu police officers stands at the edge of the circle, seen from behind and at a distance, while a red-and-yellow TNSTC town bus waits at the bus stand behind them. The warm golden-hour sun low over the Trichy skyline throws long shadows across the road and paints the bus body in rich, saturated colours, with a clear deep-blue evening sky above a few clouds. The scene is shot professionally with a DSLR and 35 mm lens at eye level, the burning effigies and smoke placed large in the centre of the frame, with a clean dark asphalt foreground. The mood is tense but orderly, with the colours vivid and the detail crisp. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up of two straw effigies of human figures, one with a white cap and one with a dark turban-like wrap, lying on dark tarmac in front of a police barricade. Small orange flames curl from their bases, and the smoke drifts upward in soft grey curls lit by warm evening light. Behind the effigies, the blurred legs and khaki trousers of police officers and the dull red of a bus fender appear softly out of focus, and a corner of a painted government office wall in pale yellow stands at the edge. The image is shot at eye level with a 35 mm lens, the effigies large and central, with rich warm light and deep shadows giving the picture vivid, natural colour and high contrast, and no readable text or faces visible. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/16/ராகுல்-காந்தி-உருவ-பொம்மை-எரிப்பு-திமுகவினா்-14-போ்-கைது",
-   "published": "2026-12-17T04:30:30+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 0 validator problem(s)",
+   "reel_script": "திருச்சியில் சாலை பணியாளர்கள் சங்கு ஊதி நூதன ஆர்ப்பாட்டம் நடத்தினர். டிசம்பர் 16ஆம் தேதி திருச்சி டிவிஎஸ் டோல்கேட் அருகே உள்ள தலைமைப் பொறியாளர் அலுவலகம் முன் இந்த ஆர்ப்பாட்டம் நடைபெற்றது. தமிழ்நாடு நெடுஞ்சாலைத்துறை சாலை பணியாளர்கள் சங்கம் இதை நடத்தியது. சென்னை உயர்நீதிமன்ற ஆணையின்படி, சாலை பணியாளர்களின் 41 மாத பணி நீக்கக் காலத்தை பணிக்காலமாக முறைப்படுத்த வேண்டும் என்று அவர்கள் கோரினர். இதற்கு எதிரான மேல்முறையீட்டு மனுவை உடனடியாகத் திரும்பப் பெற வேண்டும் என்றும் வலியுறுத்தினர். காலியாக உள்ள 10,000 சாலை பணியாளர் பணியிடங்களில் கிராமப்புற மற்றும் நகர்ப்புற இளைஞர்களை நியமிக்க வேண்டும் என்பதும் முக்கியக் கோரிக்கை. திருச்சி, கரூர், பெரம்பலூர், புதுக்கோட்டை, நாகை உள்ளிட்ட திருச்சி கோட்டத்தைச் சேர்ந்த ஏராளமான பணியாளர்கள் பங்கேற்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 திருச்சியில் சாலை பணியாளர்கள் சங்கு ஊதி ஆர்ப்பாட்டம்\n📌 கோரிக்கைகள்: மேல்முறையீட்டு மனுவை உடனடியாகத் திரும்பப் பெறுதல்; 41 மாத பணி நீக்கக் காலத்தை பணிக்காலமாக முறைப்படுத்துதல்; காலியாக உள்ள 10,000 சாலை பணியாளர் பணியிடங்களில் கிராமப்புற, நகர்ப்புற இளைஞர்களை நியமித்தல்.\n\n📰 முழு விவரம்:\nதமிழ்நாடு நெடுஞ்சாலைத்துறை சாலை பணியாளர்கள் சங்கம் சார்பில், டிசம்பர் 16ஆம் தேதி திருச்சி டிவிஎஸ் டோல்கேட் அருகே உள்ள தலைமைப் பொறியாளர் அலுவலகம் முன் சங்கு ஊதும் நூதன ஆர்ப்பாட்டம் நடைபெற்றது. மாநில துணைத் தலைவர் மகேந்திரன் தலைமை வகித்தார். சென்னை உயர்நீதிமன்ற ஆணைப்படி 41 மாத பணி நீக்கக் காலத்தை பணிக்காலமாக முறைப்படுத்த மறுத்ததுடன், அதற்கு எதிராக மேல்முறையீடு செய்ததும் நியாயமற்றது என்று பணியாளர்கள் குற்றம் சாட்டினர்.\n\n👥 திருச்சி, கரூர், பெரம்பலூர், புதுக்கோட்டை, நாகை உள்ளிட்ட திருச்சி கோட்டத்தைச் சேர்ந்த ஏராளமான சாலை பணியாளர்கள் பங்கேற்றனர். சிஐடியு மாவட்டச் செயலாளர் ரங்கராஜன் உள்ளிட்ட நிர்வாகிகளும் கலந்து கொண்டனர்.\nRoad workers protest in Trichy, conch blowing | Trichy news\n📍 திருச்சி மாவட்டம் | 17 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Protest",
+   "prompts": "A large group of Tamil Nadu highway road workers, mostly men in white shirts and lungis, stand in a crowd outside a government office block near the TVS Tollgate area in Trichy, several of them raising conch shells to their lips and blowing them in a protest. Seen from behind and slightly to the side, the workers fill the frame with their bright shirts and colourful towels while a few hold up union flags in red and green. Behind them the two-storey government building with its tall windows and a neat compound gate stands in warm golden-hour sunlight under a clear deep-blue sky with a few soft clouds. The colours are vivid yet natural: the workers' white shirts glow against the sunlit pale-yellow building wall, the flags add strong red and green accents, and the shadows fall crisply across the road. The mood is determined and spirited but respectful. Shot with a professional DSLR, 35 mm lens, at eye level, with the main crowd large and centred and a clean road in the foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of a pair of large curved conch shells, one raised in the hand of a road worker in a white shirt, in front of a government office compound gate in Trichy. The worker's hand and forearm are sharp in the foreground, while the blurred figures of other protesters and a red-and-green union flag stand behind. The bright morning sun brings out the warm cream and ivory tones of the conch shells against the soft green of nearby trees and the pale painted wall of the office. The lighting is strong with high dynamic range, showing crisp detail on the shell's ridges and the worker's sleeve. The mood is calm and purposeful. Shot with a professional DSLR, 35 mm lens, at eye level, with the conch shell large and in the centre of the frame. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinakaran.com/district/tiruchirappalli/trichy-171226-1/amp",
+   "published": "2026-12-17T04:59:57+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): 10 ('மேலும், காலியாக உள்ள 10 ஆயிரம் சாலை பணியாளர் பணியிடங்களில் க')",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797462529/trichy360/vwt9v27clcnur09keafz.jpg#ai",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797462532/trichy360/z1fszt41a9cql40kxjln.jpg#ai"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261217/2a070df9a7a6af84.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261217/cf3abf25fe9343ab.jpg#ai"
    ]
   }
  ]
