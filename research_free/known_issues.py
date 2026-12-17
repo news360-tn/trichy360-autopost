@@ -144,6 +144,11 @@ def latin_lookalikes(s):
     return _LOOKALIKE_IN_WORD.sub(lambda m: LOOKALIKE[m.group(0)], s) if isinstance(s, str) else s
 
 
+# owner 17 Dec (Karur RN-610, the 17 Dec power cut never posted: 'பாலம்பாள்புரம் (Balambalpuram)'): English in brackets after the
+# Tamil name is only a spelling help - removed from the voice script, so the news is not held for english_in_voice
+PAREN_EN = re.compile(r"\s*[(\[]\s*[A-Za-z][A-Za-z0-9 .,'&/-]*[)\]]")
+
+
 def repair(story):
     """owner 29 Oct: an issue that CAN be fixed is fixed, not a reason to lose the news. Returns a copy with: sentences about 'the article'
     removed, a word or sentence said twice said once, card lines cut mid-phrase trimmed to whole words. What cannot be fixed (letters of
@@ -152,6 +157,8 @@ def repair(story):
     for k in ("headline_ta", "headline_en", "tamil_headline", "english_headline", "reel_script", "caption", "slides_spec"):
         if isinstance(out.get(k), str):
             out[k] = latin_lookalikes(out[k])
+    if isinstance(out.get("reel_script"), str):
+        out["reel_script"] = PAREN_EN.sub("", out["reel_script"])
     for k in ("reel_script", "caption"):
         t = str(out.get(k) or "")
         if not t:

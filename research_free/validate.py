@@ -501,6 +501,7 @@ def autofix(d, published=None):
     if not isinstance(d, dict):
         return d
     if isinstance(d.get("reel_script"), str) and re.search(r"[A-Za-z]{2,}", d["reel_script"]):
+        d["reel_script"] = re.sub(r"\s*[(\[]\s*[A-Za-z][A-Za-z0-9 .,'&/-]*[)\]]", "", d["reel_script"])      # owner 17 Dec: '(Balambalpuram)' spelling help out
         d["reel_script"] = tamil_english(d["reel_script"])      # owner 13 Dec: english_in_voice - fixed here when the word is known
     try:      # owner 13 Dec: party names in one undotted form (திமுக, அதிமுக, தவெக, பாஜக ...); பா.ஜ. -> பாஜக; மா.கம்யூ. -> full name
         import names
