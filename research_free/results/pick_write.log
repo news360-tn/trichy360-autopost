@@ -1,9 +1,12 @@
-writing [N]: தம்பதிக்குள் ஒற்றுமை அருளும் பள்ளிகொண்ட பெருமாள்
-writing [N]: 2027-ல் தொடங்கும் கட்டுமானப் பணி! திருச்சியில் ரூ.32.8 கோடிய
+writing [N]: திருச்சி – திருப்பதி தினசரி ரயில் சேவை; முதல் கோரிக்கையை நிற
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+writing [N]: திருச்சி ஏர்போர்ட்டில் ரூ.7 கோடி தங்கம் பறிமுதல்
+writing [N]: த.வெ.க., – எம்.எல்.ஏ., மீது அவதூறு ‘யூ டியூபர்’ மீது எஸ்.பி.
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
   "error": {
     "code": 429,
@@ -24,11 +27,6 @@ fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.5-flash
-fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, plea
-dead for this round: gemini/gemini-3-flash-preview
 fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
   "error": {
     "code": 429,
@@ -38,118 +36,175 @@ fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message"
 too large for groq/openai/gpt-oss-120b - skipped for 30 min
 fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
 too large for groq/qwen/qwen3.8-27b - skipped for 30 min
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
-too large for groq/openai/gpt-oss-120b - skipped for 30 min
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
-too large for groq/openai/gpt-oss-20b - skipped for 30 min
-free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
-too large for groq/openai/gpt-oss-20b - skipped for 30 min
-free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
-ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
-  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): ஸ்ரீரங்கம் ('தென்தமிழகத்தில், ஸ்ரீரங்கம் பள்ளிகொண்ட ரங்கநாத பெருமாளை போல,')
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-free fact-check unavailable, using Claude: no free model answered: None
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 5 problems
-  The reel_script says the construction work 'நடைபெறும்' (will take place) and the slides/caption imply work is underway, but the article says construction is expected to begin in 2027 after tender process; the timing of the start is not clearly stated in the reel_script (it omits that work starts in 2027).
-  The reel_script's 'ஒப்பந்த விண்ணப்பங்களுக்கு கடைசி நாள் ஜனவரி 20, 2027' is accurate, but the reel_script omits that the tenders were released by PWD (பொதுப்பணித்துறை) on December 15 as a separate fact from the bids being opened, and it does not state that the work will begin only after a construction company is selected.
-  The reel_script states 'நிதி' is not mentioned, but the slides_spec claim 'நிதி: டாக்டர் எம்.ஜி.ஆர். மருத்துவப் பல்கலைக்கழக சொந்த நிதி' is correct; however the slides_spec line 'எதிர்காலத்தில் விடுதியை 8 மேல் தளங்கள் வரை விரிவாக்க ஏற்பாடு' is accurate, while the slide 'பணிகள் 17 மாதங்களில் முடியும் என மதிப்பீடு' is accurate as well.
-  The slide 'ஒப்பந்தப்புள்ளிகள் டிசம்பர் 15 அன்று பொதுப்பணித்துறை' mixes two facts into one line: the tender release date and the department, and the next line mixes the bid submission deadline; this is a sentence joining distinct facts without clear meaning.
-  The reel_script line 'கோனலை கே.ஏ.பி. விஸ்வநாதம் அரசு மருத்துவக் கல்லூரி வளாகத்தில் இந்தக் கட்டுமானப் பணிகள் நடைபெறும்' is accurate, but the reel_script omits the Chief Minister's name being tied to the announcement as a fact of who did what, which is present in the article and draft, so no omission there; however the reel_script omits the 2028/2029 completion estimate, an important fact of the article.
-claude rewrite 1 anthropic/claude-haiku-5-5: 5 problems
-  fact-check: The reel_script says the construction work 'நடைபெறும்' (will take place) and the slides/caption imply work is underway, but the article says construction is expected to begin in 2027 after tender process; the timing of the start is not clearly stated in the reel_script (it omits that work starts in 2027).
-  fact-check: The reel_script's 'ஒப்பந்த விண்ணப்பங்களுக்கு கடைசி நாள் ஜனவரி 20, 2027' is accurate, but the reel_script omits that the tenders were released by PWD (பொதுப்பணித்துறை) on December 15 as a separate fact from the bids being opened, and it does not state that the work will begin only after a construction company is selected.
-  fact-check: The reel_script states 'நிதி' is not mentioned, but the slides_spec claim 'நிதி: டாக்டர் எம்.ஜி.ஆர். மருத்துவப் பல்கலைக்கழக சொந்த நிதி' is correct; however the slides_spec line 'எதிர்காலத்தில் விடுதியை 8 மேல் தளங்கள் வரை விரிவாக்க ஏற்பாடு' is accurate, while the slide 'பணிகள் 17 மாதங்களில் முடியும் என மதிப்பீடு' is accurate as well.
-  fact-check: The slide 'ஒப்பந்தப்புள்ளிகள் டிசம்பர் 15 அன்று பொதுப்பணித்துறை' mixes two facts into one line: the tender release date and the department, and the next line mixes the bid submission deadline; this is a sentence joining distinct facts without clear meaning.
-  fact-check: The reel_script line 'கோனலை கே.ஏ.பி. விஸ்வநாதம் அரசு மருத்துவக் கல்லூரி வளாகத்தில் இந்தக் கட்டுமானப் பணிகள் நடைபெறும்' is accurate, but the reel_script omits the Chief Minister's name being tied to the announcement as a fact of who did what, which is present in the article and draft, so no omission there; however the reel_script omits the 2028/2029 completion estimate, an important fact of the article.
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~22253 tokens, model takes 4096 - not sent
+free models unavailable: no free model answered: groq allam-2-7b: prompt ~22253 tokens, model takes 4096 - not sent
 ok anthropic/claude-haiku-5-5
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~4102 tokens, model takes 4096 - not sent
-free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~4102 tokens, model takes 4096 - not sent
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~3895 tokens, model takes 4096 - not sent
+free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~3895 tokens, model takes 4096 - not sent
+ok gemini/gemini-3-flash-preview (13s)
+attempt 1 gemini/gemini-3-flash-preview: 3 problems
+  hl1 is 52 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  sentence 1 (one-line story) has 14 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  numbers not found in the article: 15
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
+too large for groq/openai/gpt-oss-20b - skipped for 30 min
+free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
 ok anthropic/claude-haiku-5-5
 factcheck by anthropic/claude-haiku-5-5: 3 problems
-  The reel_script and slides say the Pallikondan name came from the Perumal coming to the place willingly, which matches the article; however, the slide 'பாலாறு என்ற பெயரும் இதனால் வந்தது' attributes the river name to the Perumal lying on the milk ocean reason, which the article gives, so this is fine; but the reel_script omits an important fact: the Adisesha reclining story is only in the caption, not a claim-level error
-  The slide 'ஏன் பெயர் வந்தது?' says the river name 'பாலாறு' came from the same reason as the village name, but the article attributes the river name to the Perumal sleeping in the milk ocean, not to the village-name reason, so the two different facts are mixed into one slide
-  The caption calls Pallikondan Ranganathar 'உத்தர ரங்கநாதர்' and says the name comes from the village, but the article says the name Pallikondan Ranganathar relates to the Perumal visiting the place, so the caption's sentence structure merges two facts incorrectly
-claude rewrite 2 anthropic/claude-haiku-5-5: 3 problems
-  fact-check: The reel_script and slides say the Pallikondan name came from the Perumal coming to the place willingly, which matches the article; however, the slide 'பாலாறு என்ற பெயரும் இதனால் வந்தது' attributes the river name to the Perumal lying on the milk ocean reason, which the article gives, so this is fine; but the reel_script omits an important fact: the Adisesha reclining story is only in the caption, not a claim-level error
-  fact-check: The slide 'ஏன் பெயர் வந்தது?' says the river name 'பாலாறு' came from the same reason as the village name, but the article attributes the river name to the Perumal sleeping in the milk ocean, not to the village-name reason, so the two different facts are mixed into one slide
-  fact-check: The caption calls Pallikondan Ranganathar 'உத்தர ரங்கநாதர்' and says the name comes from the village, but the article says the name Pallikondan Ranganathar relates to the Perumal visiting the place, so the caption's sentence structure merges two facts incorrectly
+  The caption states the complaint was also filed with the SP with the same demand ('எஸ்.பி.யிடமும் இதே கோரிக்கையுடன் புகார் அளிக்கப்பட்டுள்ளது'), which is a claim not clearly stated in the article; the article says the complaint was filed with the SP and also with Vathalai police, so the framing mixes facts.
+  The reel_script says the MLA is accused of 'கமிஷன் பெறுவதாக' in quarries etc. but the source article attributes these allegations to social media posts, which the script does mention; however the caption says the MLA bought a new BMW 'அமைச்சரான கடந்த ஆறு மாதங்களில்', which the article says he bought new BMW car in the last six months after becoming minister - acceptable. Main issue: the reel_script omits that the complaint was submitted by Mohanraj to Vathalai police in the complaint's content context is present, but the arrest request and SP complaint are conflated.
+  The slide 'யூடியூபர் மீது' line 'புகார் அளித்ததற்கும் எம்.எல்.ஏ.-விற்கும் தொடர்பில்லை என' is a sentence fragment that lacks a clear meaning in Tamil.
+claude rewrite 1 anthropic/claude-haiku-5-5: 3 problems
+  fact-check: The caption states the complaint was also filed with the SP with the same demand ('எஸ்.பி.யிடமும் இதே கோரிக்கையுடன் புகார் அளிக்கப்பட்டுள்ளது'), which is a claim not clearly stated in the article; the article says the complaint was filed with the SP and also with Vathalai police, so the framing mixes facts.
+  fact-check: The reel_script says the MLA is accused of 'கமிஷன் பெறுவதாக' in quarries etc. but the source article attributes these allegations to social media posts, which the script does mention; however the caption says the MLA bought a new BMW 'அமைச்சரான கடந்த ஆறு மாதங்களில்', which the article says he bought new BMW car in the last six months after becoming minister - acceptable. Main issue: the reel_script omits that the complaint was submitted by Mohanraj to Vathalai police in the complaint's content context is present, but the arrest request and SP complaint are conflated.
+  fact-check: The slide 'யூடியூபர் மீது' line 'புகார் அளித்ததற்கும் எம்.எல்.ஏ.-விற்கும் தொடர்பில்லை என' is a sentence fragment that lacks a clear meaning in Tamil.
 ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 3 problems
-  slide 2 line 1 longer than 60 characters
-  slide 2 line 2 longer than 60 characters
-  reel_script writes ages as newspaper shorthand (தளங்களுடன், 5,, தளங்களுடன், 2,); say it as a news reader: '12 வயது மகன் ராஜா', 'கவுசிக் (14 வயது)' -> '14 வயதான கவுசிக்'
+claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
+  numbers not found in the article: 15
 ok anthropic/claude-haiku-5-5
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 free fact-check unavailable, using Claude: no free model answered: None
 ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 5 problems
-  The reel_script and slides_spec say the temple is in Vellore district/town 'குடியாத்தம்' area as location, but the article only says the temple is 6 km from Gudiyatham railway station; the draft's 'வேலூர் குடியாத்தத்தில்' is an inference not stated in the article, though plausible.
-  The reel_script states 'ஒருநாள் இரவு தங்கி வழிபட்டால்...' correctly, but the slides_spec 'hl1' and tamil_headline label the place as Gudiyatham, a detail not explicitly stated in the article.
-  The caption says 'ஸ்ரீரங்கம் பள்ளிகொண்ட ரங்கநாதரைப் போல வடதமிழகத்தில் போற்றப்படுகிறது' which mirrors the article, but the caption adds that the temple is 'தென்தமிழகத்தில்' comparison wording; this is consistent, so no issue.
-  The caption omits that the Adisesha/Vaikuntha detail appears in the reel; this is not a problem.
-  The slides_spec line 'பெருமாள் பாற்கடலில் பள்ளிகொண்டதால் ஆற்றுக்கு 'பாலாறு' என' is an ungrammatical, incomplete sentence with no clear meaning in Tamil.
-claude rewrite 3 anthropic/claude-haiku-5-5: 5 problems
-  fact-check: The reel_script and slides_spec say the temple is in Vellore district/town 'குடியாத்தம்' area as location, but the article only says the temple is 6 km from Gudiyatham railway station; the draft's 'வேலூர் குடியாத்தத்தில்' is an inference not stated in the article, though plausible.
-  fact-check: The reel_script states 'ஒருநாள் இரவு தங்கி வழிபட்டால்...' correctly, but the slides_spec 'hl1' and tamil_headline label the place as Gudiyatham, a detail not explicitly stated in the article.
-  fact-check: The caption says 'ஸ்ரீரங்கம் பள்ளிகொண்ட ரங்கநாதரைப் போல வடதமிழகத்தில் போற்றப்படுகிறது' which mirrors the article, but the caption adds that the temple is 'தென்தமிழகத்தில்' comparison wording; this is consistent, so no issue.
-  fact-check: The caption omits that the Adisesha/Vaikuntha detail appears in the reel; this is not a problem.
-  fact-check: The slides_spec line 'பெருமாள் பாற்கடலில் பள்ளிகொண்டதால் ஆற்றுக்கு 'பாலாறு' என' is an ungrammatical, incomplete sentence with no clear meaning in Tamil.
+factcheck by anthropic/claude-haiku-5-5: 10 problems
+  reel_script states the complaint was given on December 17 at night to the SP; the article gives no date or time for the complaint
+  reel_script says the complaint was given to the police SP, while the article says the complaint from Mohanraj was given to Vathalai police (the SP-directed petition is not clearly tied to that report)
+  reel_script says the YouTuber is named Bharath in the complaint; the article does name Bharath, but the reel_script's 'யூடியூபர் பரத்' wording with the complaint being filed against 'யூடியூபர் மீது' is consistent, so no issue there; however the caption's 'யூடியூபர் பரத்' is fine
+  slides_spec third slide title 'சமூக' is an incomplete, meaningless heading in Tamil
+  slides_spec third slide line 'இவை சமூக வலைதளங்களில் வெளியான பதிவுகள்' and the reel_script's claims about the MLA's commission and BMW car are presented as accusations, but the caption and reel_script state 'MLA Vignesh' allegedly got commission by threats in an unclear way; the reel_script omits that the posts accuse him of threatening quarry, crusher and poultry owners to extract monthly commission
+  slides_spec first slide line 'யூடியூபர் பரத் மீது நடவடிக்கை எடுக்கக் கோரி போலீஸ்' is ungrammatical and mixes the complaint target with the recipient, lacking clear meaning
+  slides_spec line 'யூடியூபரைக் கைது செய்து அவரது சேனலை முடக்கக் கோரிக்கை' is ungrammatical and does not clearly state the demand
+  slides_spec second slide line 'சிலையாத்தி கிராமத்தைச் சேர்ந்த தவெக நிர்வாகி மோகன்ராஜ்' is incomplete with its sentence continuing into 'வாத்தலை போலீசில் புகார் அளித்தார்' mixing the complainant's role with the filing action in one fragmented structure
+  caption says the complaint was filed with the police SP and also that Mohanraj filed it at Vathalai police, merging two different filing recipients into one account without clarity
+  reel_script omits the important fact that Mohanraj stated he has no connection with the complaint and filed it personally as a party worker only partially; it does include that, but omits that the petition was made personally as a party cadre
+claude rewrite 2 anthropic/claude-haiku-5-5: 10 problems
+  fact-check: reel_script states the complaint was given on December 17 at night to the SP; the article gives no date or time for the complaint
+  fact-check: reel_script says the complaint was given to the police SP, while the article says the complaint from Mohanraj was given to Vathalai police (the SP-directed petition is not clearly tied to that report)
+  fact-check: reel_script says the YouTuber is named Bharath in the complaint; the article does name Bharath, but the reel_script's 'யூடியூபர் பரத்' wording with the complaint being filed against 'யூடியூபர் மீது' is consistent, so no issue there; however the caption's 'யூடியூபர் பரத்' is fine
+  fact-check: slides_spec third slide title 'சமூக' is an incomplete, meaningless heading in Tamil
+  fact-check: slides_spec third slide line 'இவை சமூக வலைதளங்களில் வெளியான பதிவுகள்' and the reel_script's claims about the MLA's commission and BMW car are presented as accusations, but the caption and reel_script state 'MLA Vignesh' allegedly got commission by threats in an unclear way; the reel_script omits that the posts accuse him of threatening quarry, crusher and poultry owners to extract monthly commission
+  fact-check: slides_spec first slide line 'யூடியூபர் பரத் மீது நடவடிக்கை எடுக்கக் கோரி போலீஸ்' is ungrammatical and mixes the complaint target with the recipient, lacking clear meaning
+  fact-check: slides_spec line 'யூடியூபரைக் கைது செய்து அவரது சேனலை முடக்கக் கோரிக்கை' is ungrammatical and does not clearly state the demand
+  fact-check: slides_spec second slide line 'சிலையாத்தி கிராமத்தைச் சேர்ந்த தவெக நிர்வாகி மோகன்ராஜ்' is incomplete with its sentence continuing into 'வாத்தலை போலீசில் புகார் அளித்தார்' mixing the complainant's role with the filing action in one fragmented structure
+  fact-check: caption says the complaint was filed with the police SP and also that Mohanraj filed it at Vathalai police, merging two different filing recipients into one account without clarity
+  fact-check: reel_script omits the important fact that Mohanraj stated he has no connection with the complaint and filed it personally as a party worker only partially; it does include that, but omits that the petition was made personally as a party cadre
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
+  numbers not found in the article: 15
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free fact-check unavailable, using Claude: no free model answered: None
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
+  numbers not found in the article: 15
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 proofread skipped: no free model answered: None
-viral: voice send line, caption - வேலூர் பள்ளிகொண்ட ரங்கநாதர் கோயில்: தம்பதியர் ஒற்றுமைக்கு புகழ்பெற்ற தலம்
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 3 problems
-  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  reel_script has 122 words; need 66-103 (the key facts once each, in about 40-60 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  reel_script writes ages as newspaper shorthand (கொண்டதாக, 5,, கொண்டதாக, 2,); say it as a news reader: '12 வயது மகன் ராஜா', 'கவுசிக் (14 வயது)' -> '14 வயதான கவுசிக்'
-hl1 shortened at a natural break: 'கோனலையில் புதிய செவிலியர் கல்லூரி கட்டடம்' -> 'கோனலையில் புதிய கல்லூரி கட்டடம்'
+viral: caption - திருச்சி விமான நிலையத்தில் ரூ.7 கோடி மதிப்பு தங்கம் பறிமுதல்
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~4012 tokens, model takes 4096 - not sent
-proofread skipped: no free model answered: groq allam-2-7b: prompt ~4012 tokens, model takes 4096 - not sent
-viral: caption - திருச்சி கோனலையில் ரூ.32.8 கோடியில் புதிய செவிலியர் கல்லூரி கட்டடம், மாணவிகள் வி
+ok groq/allam-2-7b (1s)
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail groq/allam-2-7b: groq allam-2-7b 429: {"error":{"message":"Rate limit reached for model `allam-2-7b` in organization `org_01m7a2whq2ef48n
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 5 problems
+  reel_script says the complaint was given to the SP (எஸ்.பி.யிடம் மனு அளிக்கப்பட்டது in slides_spec) but the article says the complaint was filed with Vathalai police (வாத்தலை போலீசில்); the SP is mentioned as the addressee in the headline context, but the slide attributes the complaint to the police station and separately claims an SP petition not stated as such in the article
+  reel_script says the MLA was accused of taking commission 'every month' and it says 'மிரட்டி' in the complaint context; this is accurate, but the reel_script omits that the complaint was filed by Mohanraj who is a party functionary from Silaiyathi village in detail is present; no omission issue here
+  caption says 'புகார் எழுந்துள்ளது' and reel says 'நடவடிக்கை கோரி புகார் அளிக்கப்பட்டுள்ளது' (fine), but slides_spec line 'புகார் தனிப்பட்ட முறையில் அளிக்கப்பட்டதாக மோகன்ராஜ் கூறினார' is consistent; however reel_script states 'இந்தப் புகார் கட்சியின் சார்பில் அல்ல' which is an overstatement: the article says Mohanraj said he had no link to the MLA and filed as an individual party worker, not explicitly that it was not on behalf of the party
+  reel_script omits the key fact that the complaint was filed by Mohanraj, a party functionary who said he filed it personally as a party worker, and it does not clearly state the MLA's denial context; the MLA's name Vignesh and the BMW allegation are present, so this is minor
+  The reel_script says the YouTuber Bharath is accused; the article names him as 'யுடியூப்பர் பரத்', consistent, but the reel_script never names him, which is an omission of who the complainant accuses (the article's core subject)
+claude rewrite 3 anthropic/claude-haiku-5-5: 5 problems
+  fact-check: reel_script says the complaint was given to the SP (எஸ்.பி.யிடம் மனு அளிக்கப்பட்டது in slides_spec) but the article says the complaint was filed with Vathalai police (வாத்தலை போலீசில்); the SP is mentioned as the addressee in the headline context, but the slide attributes the complaint to the police station and separately claims an SP petition not stated as such in the article
+  fact-check: reel_script says the MLA was accused of taking commission 'every month' and it says 'மிரட்டி' in the complaint context; this is accurate, but the reel_script omits that the complaint was filed by Mohanraj who is a party functionary from Silaiyathi village in detail is present; no omission issue here
+  fact-check: caption says 'புகார் எழுந்துள்ளது' and reel says 'நடவடிக்கை கோரி புகார் அளிக்கப்பட்டுள்ளது' (fine), but slides_spec line 'புகார் தனிப்பட்ட முறையில் அளிக்கப்பட்டதாக மோகன்ராஜ் கூறினார' is consistent; however reel_script states 'இந்தப் புகார் கட்சியின் சார்பில் அல்ல' which is an overstatement: the article says Mohanraj said he had no link to the MLA and filed as an individual party worker, not explicitly that it was not on behalf of the party
+  fact-check: reel_script omits the key fact that the complaint was filed by Mohanraj, a party functionary who said he filed it personally as a party worker, and it does not clearly state the MLA's denial context; the MLA's name Vignesh and the BMW allegation are present, so this is minor
+  fact-check: The reel_script says the YouTuber Bharath is accused; the article names him as 'யுடியூப்பர் பரத்', consistent, but the reel_script never names him, which is an omission of who the complainant accuses (the article's core subject)
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~3488 tokens, model takes 4096 - not sent
+proofread skipped: no free model answered: groq allam-2-7b: prompt ~3488 tokens, model takes 4096 - not sent
+viral: caption - முசிறி தவெக எம்.எல்.ஏ. மீது அவதூறு பரப்பிய யூடியூபர் மீது நடவடிக்கை கோரி எஸ்.பி.
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~2784 tokens, model takes 4096 - not sent
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~2838 tokens, model takes 4096 - not sent
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+fail groq/allam-2-7b: groq allam-2-7b 429: {"error":{"message":"Rate limit reached for model `allam-2-7b` in organization `org_01m7a2whq2ef48n
+switching away from groq/allam-2-7b for 10 min
+fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+poor answer - skipped for 30 min: gemini/gemini-3.6-flash
+free models unavailable: no free model answered: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read t
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+ok anthropic/claude-haiku-5-5
+images made: 2 for 'Complaint to SP seeking action against Y'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261218-0038","first":"RN-541"}
+posting job started at once
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
+  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 150 ('திருச்சி - சென்னை தேசிய நெடுஞ்சாலையில் சஞ்சீவி நகர், மாருதி ')
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+images made: 2 for 'Gold worth Rs 7 crore seized from passen'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261218-0039","first":"RN-542"}
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
+  hl1 is 42 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+free fact-check unavailable, using Claude: no free model answered: None
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 3 problems
+  The reel_script says the train 'starts from Trichy' and the slide says the train is the third new service starting from Trichy, but the article says the third new service was counted from Trichy (after Charlappalli and Trichy-Tambaram Intercity) — this is roughly consistent, but the caption's phrasing that Charlappalli and Tambaram Intercity were 'after' is fine; no issue here.
+  The reel_script states the train was 'தொடங்கியது' (started) on 17 December, but the article only says the MP flagged it off 'இன்று (டிச. 17)' — consistent. However, the reel_script omits the key fact that the MP inaugurated the service at Trichy Junction, which it does include; no omission found.
+  The reel_script omits the article's main fact that the MP's request was made to Union Railway Minister Ashwini Vaishnaw, who asked to choose one of three services — the reel_script says 'அமைச்சர்' without naming him, which is acceptable as a role reference.
+claude rewrite 3 anthropic/claude-haiku-5-5: 3 problems
+  fact-check: The reel_script says the train 'starts from Trichy' and the slide says the train is the third new service starting from Trichy, but the article says the third new service was counted from Trichy (after Charlappalli and Trichy-Tambaram Intercity) — this is roughly consistent, but the caption's phrasing that Charlappalli and Tambaram Intercity were 'after' is fine; no issue here.
+  fact-check: The reel_script states the train was 'தொடங்கியது' (started) on 17 December, but the article only says the MP flagged it off 'இன்று (டிச. 17)' — consistent. However, the reel_script omits the key fact that the MP inaugurated the service at Trichy Junction, which it does include; no omission found.
+  fact-check: The reel_script omits the article's main fact that the MP's request was made to Union Railway Minister Ashwini Vaishnaw, who asked to choose one of three services — the reel_script says 'அமைச்சர்' without naming him, which is acceptable as a role reference.
+hl1 shortened at a natural break: 'திருச்சி – திருப்பதி தினசரி ரயில் தொடக்கம்' -> 'திருச்சி – திருப்பதி ரயில் தொடக்கம்'
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+proofread skipped: no free model answered: None
+viral: caption - திருச்சி – திருப்பதி தினசரி ரயில் சேவை தொடக்கம்: துரை வைகோ எம்.பி. முதல் கோரிக்க
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 ok anthropic/claude-haiku-5-5
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-images made: 2 for 'Pallikondan Ranganatha temple near Vello'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261217-2044","first":"RN-539"}
-posting job started at once
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-images made: 2 for 'Rs 32.8 crore nursing college building a'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261217-2044","first":"RN-540"}
+image match check unavailable: gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout
+images made: 2 for 'Daily Trichy-Tirupati day train service '
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261218-0040","first":"RN-543"}
 earlier stories still waiting for images: []
 instagram check: 50 recent posts read from the page
 pick round: only the picked links are written (research_free/pick.py)
-manual link added: https://tamil.abplive.com/news/trichy/trichy-nursing-college-and-women-s-hostel-32-8-crore-project-to-begin-in-2027-tnn-282169
-manual link added: https://www.hindutamil.in/news/supplements/anantha-jothi/pallikonda-perumal-who-bestows-harmony-upon-couples
-candidate filter: collected=2
-to write: 2 Trichy district candidates (max 2 stories)
-round: top 2 of 2 candidates
-candidates waiting: 2 Trichy; time left 79 min
-try (N) manual=True: https://www.hindutamil.in/news/supplements/anantha-jothi/pal
-try (N) manual=True: https://tamil.abplive.com/news/trichy/trichy-nursing-college
+manual link added: https://www.dinamalar.com/news/tamil-nadu-news/7-crore-gold-at-trichy-airport-rs-seized/4406648
+manual link added: https://www.dinamalar.com/news/tamil-nadu-news/sp-files-complaint-against-youtuber-for-harassing-tvk-mla/4406647
+manual link added: https://tamil.indianexpress.com/tamilnadu/durai-vaiko-mp-starts-trichy-to-tirupati-train-service-also-slams-dmk-kn-nehru-12919468
+candidate filter: collected=3
+to write: 3 Trichy district candidates (max 3 stories)
+round: top 3 of 3 candidates
+candidates waiting: 3 Trichy; time left 79 min
+try (N) manual=True: https://tamil.indianexpress.com/tamilnadu/durai-vaiko-mp-sta
+try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/sp-files-comp
+try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/7-crore-gold-
 auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})
 posting job started at once
 auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})
-candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 77 min
-filed: 2 Trichy district stories (target 2), reels only
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 6})
+candidate loop ended: left 0, tried={'N': 3}, done={'N': 3}, time left 77 min
+filed: 3 Trichy district stories (target 3), reels only
 queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":2,"updated":0} 
-stories: 2
+All News sheet: {"ok":true,"added":3,"updated":0} 
+stories: 3
