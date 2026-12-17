@@ -88,6 +88,18 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-17 | `ca9db7a` | Power cut never lost: no Hold before its day is over; English in brackets out of the voice |
+| 2026-12-17 | `dac8a01` | powercut: notices written |
+| 2026-12-17 | `5a7e7f9` | stories shared / Instagram pause |
+| 2026-12-17 | `1174de8` | stories shared / Instagram pause |
+| 2026-12-17 | `b163804` | facebook RN-540 |
+| 2026-12-17 | `2a1c7dc` | posted RN-540 |
+| 2026-12-17 | `d335d52` | pick: written and posted |
+| 2026-12-17 | `5b455c8` | stories shared / Instagram pause |
+| 2026-12-17 | `90edb1e` | pick: picked news saved |
+| 2026-12-17 | `d799d16` | stories shared / Instagram pause |
+| 2026-12-17 | `9d2f249` | pick: picked news saved |
+| 2026-12-17 | `5790b66` | pick: list sent |
 | 2026-12-17 | `c4535f9` | Power cut: a fast-lane notice whose cut day is over is never posted |
 | 2026-12-17 | `428be9a` | autofix: corrected held news |
 | 2026-12-17 | `d3465f7` | facebook RN-537 |
@@ -106,16 +118,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-17 | `c0b09a8` | autofix: corrected held news |
 | 2026-12-17 | `faefb16` | facebook RN-536 |
 | 2026-12-17 | `521974d` | posted RN-536 |
-| 2026-12-17 | `cdb6072` | stories shared / Instagram pause |
-| 2026-12-17 | `079345d` | stories shared / Instagram pause |
-| 2026-12-17 | `ef8fdc7` | stories shared / Instagram pause |
-| 2026-12-17 | `dd73f0a` | posting error noted RN-536 |
-| 2026-12-17 | `3158733` | pick: written and posted |
-| 2026-12-17 | `f33a224` | pick: picked news saved |
-| 2026-12-17 | `9be285c` | stories shared / Instagram pause |
-| 2026-12-17 | `48b94d6` | powercut: notices written |
-| 2026-12-17 | `5ae174c` | stories shared / Instagram pause |
-| 2026-12-17 | `28ee158` | pick: picked news saved |
-| 2026-12-17 | `1909ea4` | pick: list sent |
-| 2026-12-17 | `6de8002` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
