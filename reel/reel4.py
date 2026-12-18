@@ -148,7 +148,7 @@ body{--acc:#D7191F !important;--yellow:#FFD233;--navy:#0A0A0A}
   padding:14px 40px 4px;border-bottom:8px solid #D7191F}
 .ph span.on{color:#FFD233}
 #stage::after{content:"__TICKER__";position:absolute;left:0;right:0;top:1548px;height:62px;z-index:9;background:#D7191F;color:#fff;
-  font:800 34px/62px 'AT','NST';font-stretch:90%;white-space:nowrap;overflow:hidden;padding-left:200px}
+  font:800 34px/62px 'AT','NST';font-stretch:90%;white-space:nowrap;overflow:hidden;padding-left:200px;-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent 98%)}
 #stage::before{content:"செய்திகள்";position:absolute;left:0;top:1548px;height:62px;width:190px;z-index:10;background:#FFD233;color:#0A0A0A;
   font:800 34px/64px 'AT','NST';text-align:center}
 #sum{border-radius:0;background:#0A0A0A;border-top:8px solid #D7191F}#sum .st{background:#D7191F}#sum .row{border-top-color:#222}
@@ -194,17 +194,17 @@ body{--acc:#00A3D9 !important;--yellow:#7FE3FF;--navy:#06121F}
 STYLES["SPLIT"] = _TF + """
 body{--acc:#FF7A00 !important;--yellow:#FFB020;--navy:#0B3D38}
 #shade{background:linear-gradient(180deg,rgba(0,0,0,.7) 0%,rgba(0,0,0,.2) 18%,rgba(0,0,0,0) 34%)}
-#stage::after{content:"";position:absolute;left:0;right:0;top:1000px;bottom:0;z-index:6;background:linear-gradient(160deg,#0F766E,#0B4F4A);
-  clip-path:polygon(0 90px,100% 0,100% 100%,0 100%)}
-#stage::before{content:"";position:absolute;left:0;right:0;top:986px;height:110px;z-index:7;background:#FF7A00;clip-path:polygon(0 104px,100% 14px,100% 0,0 90px)}
+#stage::after{content:"";position:absolute;left:0;right:0;top:1060px;bottom:0;z-index:6;background:linear-gradient(160deg,#0F766E,#0B4F4A);
+  clip-path:polygon(0 70px,100% 0,100% 100%,0 100%)}
+#stage::before{content:"";position:absolute;left:0;right:0;top:1048px;height:90px;z-index:7;background:#FF7A00;clip-path:polygon(0 84px,100% 14px,100% 0,0 70px)}
 #hdr .nm{font:800 52px/1.05 'BT','NST'}
 #pin{background:#FF7A00;color:#fff;font:800 40px/1.2 'BT','NST'}#pin .ic{color:#fff}
-#hook{top:1100px}
-#hook .h1{font:800 80px/1.2 'BT','NST';-webkit-text-stroke:0;text-shadow:0 4px 0 rgba(0,0,0,.25)}
+#hook{top:1140px}
+#hook .h1{font:800 78px/1.2 'BT','NST';-webkit-text-stroke:0;text-shadow:0 4px 0 rgba(0,0,0,.25)}
 #hook .h2{background:#FF7A00;color:#fff;font:800 60px/1.2 'BT','NST';border-radius:0;clip-path:polygon(0 0,100% 0,96% 100%,0 100%);padding:10px 50px 0 26px}
 #mini{top:400px;background:#0F766E;border-left:10px solid #FF7A00;padding:12px 26px 4px 22px;border-radius:0 18px 18px 0;text-shadow:none;font:800 44px/1.3 'BT','NST'}
 .card{border-radius:20px}.card .ico{background:linear-gradient(180deg,#FF7A00,#E85D00)}.card .lb{color:#0F766E;font-family:'BT','NST'}.card .vl{color:#0B3D38}
-#cap{top:1410px;height:210px}
+#cap{top:1420px;height:200px}
 .ph{-webkit-text-stroke:0;text-shadow:0 3px 0 rgba(0,0,0,.3);font:800 58px/1.3 'BT','NST'}
 .ph span.on{color:#FFB020}
 #sum .st{background:#0F766E;font-family:'BT','NST'}#sum .row .ic{color:#FF7A00}
