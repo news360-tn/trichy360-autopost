@@ -256,6 +256,23 @@ body{--h1max:200;--acc:#FF7A00 !important;--yellow:#FFB020;--navy:#0B3D38}
 #end{background:rgba(11,61,56,.82)}#end .fol{background:#FF7A00}
 #mini{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#sum{top:580px}
 """
+STYLES["FULLG"] = _TF + """
+body{--h1max:200;--acc:#FF7A00 !important;--yellow:#FFB020;--navy:#0B3D38}
+#shade{background:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.15) 18%,rgba(0,0,0,0) 34%,rgba(0,0,0,0) 52%,rgba(11,61,56,.55) 68%,rgba(8,48,44,.85) 100%)}
+#hdr .nm{font:800 52px/1.05 'BT','NST'}
+#pin{background:#FF7A00;color:#fff;font:800 40px/1.2 'BT','NST'}#pin .ic{color:#fff}
+#hook{top:1080px}
+#hook .h1{font:800 78px/1.2 'BT','NST';-webkit-text-stroke:0;text-shadow:0 4px 14px rgba(0,0,0,.9);color:#fff}
+#hook .h2{background:#FF7A00;color:#fff;font:800 60px/1.2 'BT','NST';border-radius:0;clip-path:polygon(0 0,100% 0,96% 100%,0 100%);padding:10px 50px 0 26px}
+#mini{top:400px;background:#0F766E;border-left:10px solid #FF7A00;padding:12px 26px 4px 22px;border-radius:0 18px 18px 0;text-shadow:none;font:800 44px/1.3 'BT','NST'}
+.card{border-radius:20px}.card .ico{background:linear-gradient(180deg,#FF7A00,#E85D00)}.card .lb{color:#0F766E;font-family:'BT','NST'}.card .vl{color:#0B3D38}
+#cap{top:1420px;height:200px}
+.ph{-webkit-text-stroke:0;text-shadow:0 3px 12px rgba(0,0,0,.95),0 0 24px rgba(0,0,0,.6);color:#fff;font:800 58px/1.3 'BT','NST'}
+.ph span.on{color:#FFB020}
+#sum .st{background:#0F766E;font-family:'BT','NST'}#sum .row .ic{color:#FF7A00}
+#end{background:rgba(11,61,56,.82)}#end .fol{background:#FF7A00}
+#mini{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#sum{top:580px}
+"""
 # TOPBARG (extra demo): TOPBAR layout in green / orange
 STYLES["TOPBARG"] = _TF + """
 body{--h1max:250;--acc:#FF7A00 !important;--yellow:#FF7A00;--navy:#0B3D38}
