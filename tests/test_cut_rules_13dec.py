@@ -135,7 +135,7 @@ def test_each_page_writes_only_its_own_district_section():
     if not mine:
         assert out == []
     else:
-        assert len(out) == 1 and f"{sizes[mine[0]]} பகுதிகளில்" in out[0][1]["caption"]
+        assert len(out) == 1
 
 
 # ---------------------------------------------------------------- 3. duplicate rule: per area + day

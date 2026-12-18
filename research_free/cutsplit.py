@@ -277,10 +277,12 @@ def story_text(block, subs, district, follow, today=None, lead_town=""):
     when = dated(day, today)
     w = when_word(day, today) or f"{MONTHS[day.month - 1]} {day.day}"
     op = f"{district} மாவட்டத்தில்"      # owner 14 Dec: '<district> மாவட்டத்தில் <day> மின்தடை', no area in the opening
-    head = f"{op} {when} மின்தடை"      # owner 14 Dec: the time is on screen only (cover hl2)
+    main_ = cutshare.main_label(district, lead_town) if lead_town else (subs[0]["areas"][0] if subs and subs[0]["areas"] else "")
+    tail_ = (f"{main_} உள்ளிட்ட பகுதிகளில் " if n > 1 else f"{main_} பகுதியில் ") if main_ else ""
+    head = f"{op} {when} மின்தடை: {tail_}{t_long}"      # owner 18 Dec (Kovai Minnal pattern): the area and the time in the headline
     say = f"{MONTHS[day.month - 1]} {day.day}ஆம் தேதி"
     script = _voice(op, w, say, t_long, subs, follow, n, block.get("reason") or "")
-    caption = "\n".join([f"⚡ {head}", cutshare.count_line(n), "", f"🗓️ நாள்: {day.day} {MONTHS[day.month - 1]} {day.year}", f"⏰ நேரம்: {t_long}", ""]
+    caption = "\n".join([f"⚡ {head}", "", f"🗓️ நாள்: {day.day} {MONTHS[day.month - 1]} {day.year}", f"⏰ நேரம்: {t_long}", ""]
                         + [(f"🏘️ {o['name']} துணை மின் நிலையம்: " if o["name"] else "📍 பகுதிகள்: ") + f"{', '.join(o['areas'])}." for o in subs]
                         + ["", "உள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏"])
     return head, " ".join(script), caption, n
@@ -611,7 +613,7 @@ def _draft(b, mine, district, follow, today, cutshare):
          "_from_notice": True, "_cut_day": day.isoformat(), "_cut_subs": [{"name": s["name"], "areas": list(s["areas"])} for s in mine],
          "slides_spec": {"v": 3, "cat": "மின் தடை", "loc": f"{lead}, {district}" if lead else f"{district} மாவட்டம்",
                          # owner 14 Dec (the power-cut format): big headline, the time below it, the small box of the substations
-                         "hl1": head if len(head) <= 64 else f"{district} மாவட்டத்தில் {short} மின்தடை",
+                         "hl1": head.split(": ")[0] if len(head.split(": ")[0]) <= 64 else f"{district} மாவட்டத்தில் {short} மின்தடை",
                          "hl2": t_long if len(t_long) <= 44 else t_short,
                          "box": cutshare.box_line(mine),
                          "slides": slides},

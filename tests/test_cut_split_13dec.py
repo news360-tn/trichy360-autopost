@@ -103,8 +103,8 @@ def test_second_day_headline_kept_as_naalai_marunaal():
           "caption": f"⚡ x\n\n🏘️ இரண்டாம் துணை மின் நிலையம்: அருணா நகர், காவேரி நகர், முத்து நகர்.\n\n#A",
           "slides_spec": {"v": 3, "hl1": "x", "hl2": "y", "slides": []}}
     C.apply(st, recent=[], now=now)
-    assert st["tamil_headline"].startswith(f"{d} ") and st["tamil_headline"].endswith("பகுதியில் (டிசம்பர் 15) நாளை மறுநாள் மின்தடை"), st["tamil_headline"]      # owner 15 Dec: '<district> <main area> பகுதியில் <when> மின்தடை'
-    assert "📌 3 பகுதிகளில்" in st["caption"]
+    assert st["tamil_headline"].startswith(f"{d} ") and st["tamil_headline"].split(": ")[0].endswith("மாவட்டத்தில் (டிசம்பர் 15) நாளை மறுநாள் மின்தடை"), st["tamil_headline"]      # owner 15 Dec: '<district> <main area> பகுதியில் <when> மின்தடை'
+    assert "📌" not in st["caption"].split(chr(10))[1]      # owner 18 Dec: no area-count line
     assert "அருணா நகர், காவேரி நகர், முத்து நகர்" in st["caption"]      # the caption keeps the full list
     sp = st["slides_spec"] if isinstance(st["slides_spec"], dict) else json.loads(st["slides_spec"])
     assert (sp["hl1"] == st["tamil_headline"] if len(st["tamil_headline"]) <= 64 else "மின்தடை" in sp["hl1"] and len(sp["hl1"]) <= 64), sp      # owner 15 Dec: a headline over 64 gets the short cover form

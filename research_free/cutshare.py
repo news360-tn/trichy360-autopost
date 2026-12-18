@@ -335,16 +335,33 @@ def lead_town(head):
 
 def headline(district, word, day, n, city, tm, extra=False, ongoing_end="", town="", days=None, main=""):
     """the share headline (or '' when the facts are not enough).
-    owner 14 Dec - the headline of every power cut: "<district> மாவட்டத்தில் நாளை (டிசம்பர் 15) மின்தடை" (no area, no count, no
-    time); the area count goes in the caption's second line"""
+    owner 18 Dec (Kovai Minnal's Irugur reel 24,753 views / 578 shares vs ours 1,162 / 5): the whole fact in one line -
+    "<district> மாவட்டத்தில் நாளை (டிசம்பர் 19) மின்தடை: <main area> உள்ளிட்ட பகுதிகளில் காலை 10 மணி முதல் பிற்பகல் 3 மணி வரை";
+    the cover keeps the part before ':' (hl1) and the time below it (hl2)"""
     if not district:
         return ""
     when = _dated(word, day, days=days)
     if ongoing_end:
         return f"{district} மாவட்டத்தில் இன்று {ongoing_end} வரை மின்தடை நீடிக்கும்"
-    if main and main != district:      # owner 15 Dec: the headline names the main area - "<district> <area> பகுதியில் <when> மின்தடை"
-        return f"{opening(district, main)} {when} மின்தடை".replace("  ", " ")
-    return f"{district} மாவட்டத்தில் {when} மின்தடை".replace("  ", " ")      # owner 14 Dec: the time is on screen only (cover hl2), never here
+    lbl = main_label(district, main) if main and main != district else ""
+    if lbl == "மாநகரப்":
+        tail = "மாநகரப் பகுதிகளில்"
+    elif lbl:
+        tail = f"{lbl} உள்ளிட்ட பகுதிகளில்" if (n or 0) > 1 else f"{lbl} பகுதியில்"
+    else:
+        tail = ""
+    if tm and len(tm) > 2 and tm[2]:
+        tail = f"{tail} {tm[2]}".strip()
+    base = f"{district} மாவட்டத்தில் {when} மின்தடை"
+    return (f"{base}: {tail}" if tail else base).replace("  ", " ")
+
+
+def main_label(district, main):
+    """the area without the district word: 'கோவை மேட்டுப்பாளையம்' -> 'மேட்டுப்பாளையம்'; 'கோவை மாநகரம்' -> 'மாநகரப்'"""
+    if main.startswith(district):
+        rest = main[len(district):].strip()
+        return "மாநகரப்" if (rest.startswith("மாநகர") or not rest) else rest
+    return main
 
 
 def opening(district, main):
@@ -601,7 +618,7 @@ def apply(d, recent=None, now=None, source=""):
             except Exception:
                 pass
         head = headline(district, word, day, len(areas), city, tm, extra=extra, ongoing_end=ongoing, town=town, days=days, main=main)
-        if keep and not (main and main != district and not ongoing):      # a notice story keeps its own headline unless a main area is known
+        if keep and (not (main and main != district and not ongoing) or (": " in str(d.get("tamil_headline") or "") and "மணி" in str(d.get("tamil_headline") or ""))):      # the draft already has the owner 18 Dec form      # a notice story keeps its own headline unless a main area is known
             head = ""
         old = str(d.get("tamil_headline") or "")
         new = old if (keep and not head) else head or DMY.sub(lambda m: f"{MONTHS[int(m.group(2)) - 1]} {int(m.group(1))}" if 1 <= int(m.group(2)) <= 12 else m.group(0), old)
@@ -644,7 +661,7 @@ def apply(d, recent=None, now=None, source=""):
         tn = towns_named(d, areas)
         cap = _caption(d.get("caption"), d["tamil_headline"] if head or new != old else "", (tn or areas or [""])[0])
         cl_ = count_line(len(areas), extra)
-        if cl_ and not keep and "பகுதிகளில் மின்தடை" not in "\n".join(cap.split("\n")[1:4]):
+        if extra and cl_ and not keep and "பகுதிகளில் மின்தடை" not in "\n".join(cap.split("\n")[1:4]):
             ls_ = cap.split("\n")
             k_ = next((i for i, l in enumerate(ls_) if l.strip()), 0)
             cap = "\n".join(ls_[:k_ + 1] + [cl_] + ls_[k_ + 1:])
@@ -656,7 +673,7 @@ def apply(d, recent=None, now=None, source=""):
             # owner 14 Dec (the power-cut format): big headline = the headline itself, below it the TIME (hl2, on screen only), and the
             # small box of the substations (spec 'box', on screen only - reel/reel4.py also reads it from the voice)
             w = "இன்று" if ongoing else word
-            hl1 = (_fit(str(d.get("tamil_headline") or ""), 64) or _fit(f"{district} மாவட்டத்தில் {_dated(w, day, True, days)} மின்தடை".replace("  ", " "), 64)
+            hl1 = (_fit(str(d.get("tamil_headline") or "").split(": ")[0], 64) or _fit(f"{district} மாவட்டத்தில் {_dated(w, day, True, days)} மின்தடை".replace("  ", " "), 64)
                    or _fit(f"{district}: {_dated(w, day, True, days)} மின்தடை", 64))
             hl2 = _fit(f"{ongoing} வரை நீடிக்கும்", 40) if ongoing else (_fit(tm[2], 44) or tm[3] if tm else "")
             ch = {}

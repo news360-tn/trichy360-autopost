@@ -45,7 +45,7 @@ def test_headline_counts_areas_not_substations():
     d = story()
     C.apply(d, recent=[], now=NOW)
     n = len(SUB_A) + len(SUB_B) + len(SUB_C)
-    assert f"📌 {n} பகுதிகளில்" in d["caption"], d["caption"][:200]
+    assert "மின்தடை:" in d["caption"].split(chr(10))[0], d["caption"][:200]      # owner 18 Dec: no count line, the area and time in line 1
     assert "📌 3 பகுதிகளில்" not in d["caption"]
 
 

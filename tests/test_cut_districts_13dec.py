@@ -37,4 +37,4 @@ def test_each_page_only_its_own_section():
     secs = {b["district"]: b for b in S.parse_districts(TEXT, TITLE, TODAY)}
     others = [a for k, b in secs.items() if k != mine for a in b["subs"][0]["areas"] if a not in secs[mine]["subs"][0]["areas"]]
     assert not any(a in d["caption"] for a in others if len(a) > 6), mine
-    assert f"{SECTIONS[mine]} பகுதிகளில்" in d["caption"] and d["tamil_headline"].startswith(cutshare._district())
+    assert d["tamil_headline"].startswith(cutshare._district())
