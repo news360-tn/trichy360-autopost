@@ -127,7 +127,7 @@ class Live360(unittest.TestCase):
     def test_reel_uses_it_and_no_clock_hand_line(self):
         src = (ROOT / "reel" / "reel4.py").read_text(encoding="utf-8")
         self.assertIn("import live360", src)
-        self.assertIn("live360.add(clock360.add(new_page or build_html(spec, shots, sents, caps, hook_end, end_t, total, R.PAGE)), spec)", src)
+        self.assertIn("live360.add(clock360.add(build_html(spec, shots, sents, caps, hook_end, end_t, total, R.PAGE)), spec)", src)
         self.assertIn("if(0&&D.shots", clock360.JS)      # owner 28 Nov: "this clock line do not use"
         self.assertNotIn("if(D.shots", clock360.JS)
 

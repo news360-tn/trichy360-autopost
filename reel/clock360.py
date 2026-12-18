@@ -81,7 +81,7 @@ def add(page_html):
         page_html = page_html.replace("</style>", CSS + "</style>", 1)
         if '<div id="end">' in page_html:
             page_html = page_html.replace('<div id="end">', HTML + '\n<div id="end">', 1)
-        else:      # owner 20 Nov: a design without an end card (design360) - the layer goes on top
+        else:      # owner 20 Nov: a design without an end card - the layer goes on top
             page_html = page_html.replace("</body>", HTML + "\n</body>", 1)
         return page_html.replace("</body>", JS + "</body>", 1)
     except Exception:

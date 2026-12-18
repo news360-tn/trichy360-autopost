@@ -25,7 +25,6 @@ import reel3 as V3
 import clock360      # owner 20 Nov: the 360 clock branding layer over every news reel (never fails the reel)
 import live360      # owner 28 Nov: design A + improvements - pictures take turns, BREAKING tag, place card (never fails the reel)
 import reader360      # owner 28 Nov: the NEWS360-TN news reader in a round window, mouth moving with the voice (never fails the reel)
-import design360      # owner 20 Nov: the design team's reel look (off; poster/config.json reel_look: handoff switches it on)
 import source360      # owner 14 Dec: the small "செய்தி: <paper>" line under the date (poster/config.json reel_source)
 from digits import to_digits
 
@@ -109,349 +108,8 @@ body{font-family:'NST','CT',sans-serif;color:#fff;position:relative}
 #end .pl{font:800 44px 'NST','CT';color:var(--yellow)}
 """
 
-# one look for the same layout and timing (REEL_STYLE, or config "reel_style"); A = the original v4 look
-STYLES = {
-    "A": "",
-    # B - TV broadcast: red headline band, yellow tags, dark cards, captions on a black bar
-    "B": """
-#hdr{background:rgba(7,20,51,.88);padding:12px 26px 12px 12px;border-radius:999px 24px 24px 999px}
+STYLES = {"A": ""}      # owner 18 Dec: only the live design A; the unused designs (B, C, P, colour looks, news themes) were removed
 
-#pin{background:var(--yellow);color:var(--navy)}
-#pin .ic{color:var(--navy)}
-#hook{text-align:center}
-#hook .h1{display:inline-block;background:var(--acc);color:#fff;-webkit-text-stroke:0;padding:18px 34px 6px;border-radius:12px;font-size:92px;text-shadow:none;box-shadow:0 14px 40px rgba(0,0,0,.5)}
-#hook .h2{background:#fff;color:var(--navy)}
-#mini{left:0;right:0;top:405px;background:var(--acc);border-left:0;padding:14px 48px 6px;font-size:42px;text-shadow:none;box-shadow:0 10px 30px rgba(0,0,0,.4)}
-.card{background:rgba(7,20,51,.94);border:3px solid var(--yellow)}
-.card .ico{background:var(--yellow);color:var(--navy)}
-.card .lb{color:var(--yellow)}
-.card .vl{color:#fff}
-#cap{left:48px;right:48px}
-.ph{text-align:center;-webkit-text-stroke:0;background:rgba(0,0,0,.78);padding:16px 30px 6px;border-radius:16px;font-size:62px;text-shadow:none;border-bottom:8px solid var(--acc)}
-#sum{background:rgba(7,20,51,.96);border:3px solid var(--yellow)}
-#sum .st{background:var(--yellow);color:var(--navy)}
-#sum .row{border-top:2px solid rgba(255,255,255,.12)}
-#sum .row .ic{color:var(--yellow)}
-#sum .row .l{color:#AAB4C8}
-#sum .row .v{color:#fff}
-#end .send{background:var(--yellow)}
-""",
-    # C - minimal glass: centred text, frosted cards, more of the photo visible
-    "C": """
-#shade{background:linear-gradient(180deg,rgba(0,0,0,.65) 0%,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 75%,rgba(0,0,0,.85) 100%)}
-#hdr{left:0;right:0;justify-content:center}
-
-#hdr .nm{font-size:44px}
-#hdr .tag{background:transparent;border:2px solid #fff;padding:2px 14px 0}
-#pin{left:0;right:0;margin:0 auto;width:fit-content;transform-origin:50% 50%;background:rgba(255,255,255,.16);color:#fff;border:2px solid rgba(255,255,255,.45);backdrop-filter:blur(16px);box-shadow:none}
-#pin .ic{color:var(--yellow)}
-#hook{text-align:center;top:640px}
-#hook .h1{-webkit-text-stroke:0;font-size:100px;text-shadow:0 6px 40px rgba(0,0,0,.85)}
-#hook .h2{background:transparent;color:var(--yellow);box-shadow:none;padding:0;border-bottom:8px solid var(--yellow);border-radius:0;font-size:80px}
-#mini{left:90px;right:90px;text-align:center;border-left:0;padding:0;font-size:40px;top:420px;color:#F1F3F8}
-.card{left:90px;width:900px;background:rgba(255,255,255,.14);backdrop-filter:blur(22px);border:2px solid rgba(255,255,255,.4);box-shadow:0 20px 60px rgba(0,0,0,.35)}
-.card .ico{width:130px;background:transparent;color:var(--yellow);font-size:66px}
-.card .lb{color:var(--yellow)}
-.card .vl{color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.4)}
-#cap{left:60px;right:60px}
-.ph{text-align:center;-webkit-text-stroke:0;font-size:68px;text-shadow:0 4px 24px rgba(0,0,0,.95),0 2px 4px rgba(0,0,0,.9)}
-.ph span.on{color:#fff;text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:8px;text-underline-offset:12px}
-#sum{background:rgba(20,24,36,.55);backdrop-filter:blur(26px);border:2px solid rgba(255,255,255,.35)}
-#sum .st{background:transparent;border-bottom:2px solid rgba(255,255,255,.3)}
-#sum .row{border-top:1px solid rgba(255,255,255,.15)}
-#sum .row .ic{color:var(--yellow)}
-#sum .row .l{color:#C9D0DE}
-#sum .row .v{color:#fff}
-#end .send{background:rgba(255,255,255,.95)}
-""",
-}
-
-# ==== owner 13 Nov: PREMIUM STORY PANEL (new pages; config "reel_style": "P") ==========================================================
-# Photo in the top 60 %, an emerald panel below holds the headline and captions (text never sits on the photo); champagne-gold accent,
-# ivory cards, serif Tamil headline; NO black anywhere. Motion: district map with the town pin (first seconds), headline word by word,
-# count-up numbers, karaoke caption pill, one news-type layer (power-cut time bar / accident sweep / rain / police band), smooth loop,
-# light sound effects. Voice, timing, captions and every fact are exactly as before - only the look and the motion layer change.
-PREMIUM_ACCENT = "#C9A24B"
-
-
-def _premium_fonts():
-    out = []
-    av = R.NM / "@fontsource-variable" / "anek-tamil" / "files"      # condensed news cut = font-stretch 75 %
-    for sub, rng in (("tamil", ""), ("latin", "unicode-range:U+0000-00FF,U+2022,U+2013,U+2014;")):
-        f = av / f"anek-tamil-{sub}-standard-normal.woff2"
-        if f.exists():
-            out.append(f"@font-face{{font-family:'AT';font-weight:100 800;font-stretch:75% 125%;src:url('file://{f}') format('woff2-variations');{rng}}}")
-    return "\n".join(out) + R.ff("NSR", "noto-serif-tamil", [700, 800])
-
-
-STYLES["P"] = _premium_fonts() + """
-:root{--acc:#C9A24B;--navy:#0B3B2E;--yellow:#F3DFA2}
-body{background:#0B3B2E}
-#stage{height:1150px;border-bottom:8px solid #C9A24B}
-.pic{height:1150px}
-#shade{bottom:auto;height:1150px;background:linear-gradient(180deg,rgba(11,59,46,.85) 0%,rgba(11,59,46,.15) 24%,rgba(11,59,46,0) 40%,rgba(11,59,46,0) 82%,rgba(11,59,46,.55) 100%)}
-#flash{display:none}
-#hdr .nm{font:800 46px/1 'NSR','NST';letter-spacing:1px;color:#F3DFA2;text-shadow:0 2px 12px rgba(4,32,24,.6)}
-#hdr .sub{font:600 27px 'AT','NST';color:rgba(255,248,236,.85);gap:16px;margin-top:10px;text-shadow:0 2px 8px rgba(4,32,24,.8)}
-#hdr .tag{background:linear-gradient(100deg,#C9A24B,#F3DFA2);color:#0B3B2E;border-radius:4px;padding:6px 14px 1px;font:800 27px 'AT','NST'}
-#hdr .src{background:none;padding:0;color:rgba(255,248,236,.85);font:600 27px 'AT','NST'}
-#plogo{width:112px;height:112px;top:146px;border:3px solid #C9A24B;box-shadow:0 8px 24px rgba(4,32,24,.5)}
-#pin{top:296px;max-width:700px;background:rgba(11,59,46,.74);box-shadow:none;color:#FFF8EC;padding:10px 24px 6px 16px;gap:10px;
-  font:700 38px/1.2 'AT','NST';font-stretch:87.5%;border:1.5px solid rgba(201,162,75,.6)}
-#pin span{max-width:620px}
-#pin .ic{color:#F3DFA2}
-#hook{top:1196px;left:56px;right:56px}
-#hook .h1{font:800 92px/1.12 'NSR','NST';color:#FFF8EC;-webkit-text-stroke:0;letter-spacing:0;text-shadow:none}
-#hook .h1 .w{display:inline-block}
-#hook .h2{margin-top:18px;background:linear-gradient(100deg,#C9A24B,#F3DFA2 48%,#C9A24B);color:#0B3B2E;border-radius:6px;padding:10px 24px 2px;
-  font:800 60px/1.1 'AT','CT';font-stretch:87.5%;box-shadow:none}
-#mini{top:1196px;left:56px;right:56px;font:700 44px/1.28 'NSR','NST';color:#FFF8EC;border-left:4px solid #C9A24B;padding:2px 0 0 22px;text-shadow:none}
-#cap{top:1330px;height:262px;left:56px;right:56px}
-.ph{-webkit-text-stroke:0;font:800 62px/1.24 'AT','CT';font-stretch:87.5%;color:#FFF8EC;text-shadow:none}
-.ph span{padding:0 8px;margin-right:.12em;border-radius:6px}
-.ph span.on{color:#0B3B2E;background:linear-gradient(100deg,#C9A24B,#F3DFA2)}
-.card{top:700px;background:#FFF8EC;border:1.5px solid #C9A24B;border-radius:18px;box-shadow:0 24px 60px rgba(4,32,24,.45)}
-.card .ico{background:#0B3B2E;color:#F3DFA2;width:128px;margin:14px 0 14px 14px;border-radius:12px;font-size:60px}
-.card .tx{padding:20px 32px 16px 24px}
-.card .lb{font:700 27px 'AT','NST';color:#8A6A23;letter-spacing:2px}
-.card .vl{font:800 56px/1.15 'AT','NST';font-stretch:87.5%;color:#0B3B2E}
-#sum{top:330px;background:#FFF8EC;border:1.5px solid #C9A24B;border-radius:20px;box-shadow:0 24px 60px rgba(4,32,24,.5)}
-#sum .st{background:#0B3B2E;color:#F3DFA2;font:800 44px 'NSR','NST'}
-#sum .row{border-top:1px solid rgba(201,162,75,.35)}
-#sum .row .ic{color:#C9A24B}
-#sum .row .l{font:700 28px/1.2 'AT','NST';color:#8A6A23}
-#sum .row .v{font:700 40px/1.22 'AT','NST';font-stretch:87.5%;color:#0B3B2E}
-#end{background:linear-gradient(170deg,rgba(20,86,63,.9),rgba(11,59,46,.96))}
-#end img{border:4px solid #C9A24B;box-shadow:0 14px 50px rgba(4,32,24,.6)}
-#end .e1{font:800 80px/1.2 'NSR','NST';color:#FFF8EC}
-#end .e2{background:linear-gradient(100deg,#C9A24B,#F3DFA2 48%,#C9A24B);color:#0B3B2E;border-radius:999px;font:800 54px 'AT','CT';padding:18px 48px 8px}
-#end .e4{background:none;color:rgba(255,248,236,.88);font:700 40px 'AT','NST'}
-#end .e3{color:#F3DFA2;font:800 46px 'AT','NST'}
-#end .e5{background:none;color:rgba(255,248,236,.7);font:600 32px 'AT','NST'}
-#foot{opacity:.8}
-#fxmap{position:absolute;right:48px;top:292px;width:250px;z-index:21;background:rgba(11,59,46,.74);border:1.5px solid rgba(201,162,75,.6);border-radius:18px;padding:10px 10px 6px;opacity:0}
-#fxmap svg{width:230px;height:230px;display:block;overflow:visible}
-#fxd{fill:rgba(201,162,75,0);stroke:#F3DFA2;stroke-width:2.6;stroke-linejoin:round}
-#fxdot{fill:#F3DFA2;stroke:#0B3B2E;stroke-width:3}
-.fxring{fill:none;stroke:#F3DFA2;stroke-width:3}
-#fxmap .lb{font:700 24px/1.15 'AT','NST';font-stretch:87.5%;color:#FFF8EC;text-align:center;margin-top:2px}
-#fxmap .lb b{color:#F3DFA2}
-#fxmap .osm{font:500 13px 'NST',sans-serif;color:rgba(255,248,236,.5);text-align:right}
-#fxloop{position:absolute;inset:0;z-index:60;background:#0B3B2E;opacity:0;pointer-events:none}
-#fxtl{position:absolute;left:48px;right:48px;top:960px;z-index:22;opacity:0;background:rgba(11,59,46,.9);border:1.5px solid rgba(201,162,75,.55);border-radius:14px;padding:18px 26px 16px}
-#fxtl .row{display:flex;justify-content:space-between;align-items:center;font:800 34px 'AT','NST';font-stretch:87.5%;color:#FFF8EC}
-#fxtl .row .ic{width:40px;height:40px;color:#F3DFA2}
-#fxtl .bar{margin-top:12px;height:18px;border-radius:9px;background:rgba(255,248,236,.16);overflow:hidden}
-#fxtl .fill{height:100%;width:0;background:linear-gradient(100deg,#C9A24B,#F3DFA2 48%,#C9A24B);border-radius:9px}
-#fxsweep{position:absolute;left:-1400px;top:960px;width:1300px;height:140px;z-index:21;background:#B4232C;transform:skewX(-18deg);display:flex;align-items:center;
-  justify-content:center;gap:24px;font:800 66px 'AT','CT';font-stretch:75%;color:#FFF8EC;letter-spacing:2px;opacity:0}
-#fxsweep .ic{width:60px;height:60px}
-#fxedge{position:absolute;left:0;right:0;top:0;height:1150px;z-index:6;pointer-events:none;opacity:0}
-#fxrain{position:absolute;left:0;top:0;width:1080px;height:1150px;z-index:6;pointer-events:none}
-#fxalert{position:absolute;left:48px;right:48px;top:960px;z-index:22;opacity:0;border-radius:14px;padding:16px 26px 10px;display:flex;align-items:center;gap:18px;
-  font:800 40px 'AT','NST';font-stretch:87.5%;color:#FFF8EC;box-shadow:0 14px 40px rgba(4,32,24,.4)}
-#fxalert .ic{width:46px;height:46px;flex:none}
-.cnt{font-variant-numeric:tabular-nums}
-"""
-PREMIUM_ALERTS = {"rain": ("triangle-exclamation", "வானிலை எச்சரிக்கை", "#1E5FAF"), "crime": ("handcuffs", "போலீஸ் நடவடிக்கை", "#1E4A9C")}
-
-
-# ==== owner 27 Nov: NEWS THEMES - each kind of news gets its own look (views test, poster/config.json views_test.topic_themes) =====
-# Every text sits on a solid box or band (readable on any photo); each theme has its own colours and one mark of its own.
-def _theme(c, extra=""):
-    return f"""
-#shade{{background:linear-gradient(180deg,{c['sh']}E6 0%,{c['sh']}66 20%,{c['sh']}00 34%,{c['sh']}00 50%,{c['sh']}88 64%,{c['sh']}F2 100%)}}
-#hdr .tag{{background:{c['tag']};color:{c.get('tag_fg', '#fff')}}}
-#pin{{background:{c['pin_bg']};color:{c['pin_fg']}}}
-#pin .ic{{color:{c['pin_ic']}}}
-#hook .h1{{display:inline-block;background:{c['h1_bg']};color:{c['h1_fg']};-webkit-text-stroke:0;text-shadow:none;padding:16px 30px 4px;border-radius:{c['r']};
-  font-size:94px;box-shadow:0 14px 40px rgba(0,0,0,.45)}}
-#hook .h2{{background:{c['h2_bg']};color:{c['h2_fg']};border-radius:{c['r']}}}
-#mini{{background:{c['mini_bg']};color:{c['mini_fg']};border-left:10px solid {c['acc2']};padding:12px 24px 4px 22px;border-radius:0 {c['r']} {c['r']} 0;text-shadow:none;font-size:42px}}
-.card{{background:{c['card_bg']};border-radius:{c['r']}}}
-.card .ico{{background:{c['ico_bg']};color:{c['ico_fg']}}}
-.card .lb{{color:{c['lb']}}}
-.card .vl{{color:{c['card_fg']}}}
-#cap{{left:48px;right:48px}}
-.ph{{-webkit-text-stroke:0;text-shadow:none;background:{c['cap_bg']};color:{c['cap_fg']};padding:14px 28px 4px;border-radius:{c['r']};font-size:62px;border-bottom:8px solid {c['acc2']}}}
-.ph span.on{{color:{c['cap_on']}}}
-#sum{{background:{c['card_bg']};border-radius:{c['r']}}}
-#sum .st{{background:{c['ico_bg']};color:{c['ico_fg']}}}
-#sum .row .ic{{color:{c['lb']}}}
-#sum .row .l{{color:{c['muted']}}}
-#sum .row .v{{color:{c['card_fg']}}}
-#end{{background:{c['end_bg']}}}
-#end .e2{{background:{c['acc']};color:{c.get('e2_fg', '#fff')}}}
-#end .e3{{color:{c['acc2']}}}
-""" + extra
-
-
-_SERIF = R.ff("NSR", "noto-serif-tamil", [700, 800])
-THEME_ACCENT = {"ACC": "#D7141A", "POL": "#1D4ED8", "WX": "#0284C7", "PWR": "#FFB000", "TMP": "#B45309", "GOV": "#0F5132",
-                "CIV": "#0F766E", "EDU": "#1D4ED8", "JOB": "#059669", "AGR": "#4D7C0F", "SPT": "#7C3AED"}
-STYLES.update({
-    # accident - hazard: red headline box, black/yellow hazard stripe, dark cards with a yellow edge
-    "ACC": _theme(dict(sh="#0B0B0B", tag="#D7141A", pin_bg="#FFC700", pin_fg="#111", pin_ic="#D7141A", h1_bg="#D7141A", h1_fg="#fff",
-                       h2_bg="#111", h2_fg="#FFC700", mini_bg="rgba(10,10,10,.86)", mini_fg="#fff", acc2="#FFC700", card_bg="#141414",
-                       card_fg="#fff", ico_bg="#D7141A", ico_fg="#fff", lb="#FFC700", cap_bg="rgba(10,10,10,.86)", cap_fg="#fff",
-                       cap_on="#FFC700", muted="#A3A3A3", end_bg="rgba(10,10,10,.82)", acc="#D7141A", r="8px"), """
-#hook::before{content:"";display:block;width:540px;height:24px;margin-bottom:20px;border-radius:4px;background:repeating-linear-gradient(-45deg,#FFC700 0 30px,#111 30px 60px)}
-.card{border:3px solid #FFC700}
-"""),
-    # crime / police - navy, red-blue light bar over the headline
-    "POL": _theme(dict(sh="#06122B", tag="#1D4ED8", pin_bg="#fff", pin_fg="#06122B", pin_ic="#1D4ED8", h1_bg="#06122B", h1_fg="#fff",
-                       h2_bg="#1D4ED8", h2_fg="#fff", mini_bg="rgba(6,18,43,.88)", mini_fg="#fff", acc2="#3B82F6", card_bg="#fff",
-                       card_fg="#06122B", ico_bg="#06122B", ico_fg="#60A5FA", lb="#1D4ED8", cap_bg="rgba(6,18,43,.9)", cap_fg="#fff",
-                       cap_on="#60A5FA", muted="#64748B", end_bg="rgba(6,18,43,.86)", acc="#1D4ED8", r="6px"), """
-#hook::before{content:"";display:block;width:560px;height:20px;margin-bottom:18px;border-radius:10px;background:linear-gradient(90deg,#E11D48 0 50%,#2563EB 50% 100%);
-  box-shadow:0 0 30px rgba(225,29,72,.7),0 0 30px rgba(37,99,235,.7)}
-#hook .h1{border-left:14px solid #E11D48}
-"""),
-    # rain / weather - deep blue glass, centred, sky line
-    "WX": _theme(dict(sh="#031B3A", tag="#0284C7", pin_bg="rgba(3,27,58,.86)", pin_fg="#fff", pin_ic="#38BDF8", h1_bg="rgba(3,27,58,.88)", h1_fg="#fff",
-                      h2_bg="#38BDF8", h2_fg="#03203F", mini_bg="rgba(3,27,58,.86)", mini_fg="#fff", acc2="#38BDF8", card_bg="rgba(3,27,58,.92)",
-                      card_fg="#fff", ico_bg="#0284C7", ico_fg="#fff", lb="#7DD3FC", cap_bg="rgba(3,27,58,.88)", cap_fg="#fff", cap_on="#7DD3FC",
-                      muted="#A5C8E4", end_bg="rgba(3,27,58,.84)", acc="#0284C7", r="28px"), """
-#hook{text-align:center}
-#hook::before{content:"";display:block;margin:0 auto 18px;width:320px;height:14px;border-radius:7px;background:linear-gradient(90deg,#7DD3FC,#0284C7,#7DD3FC)}
-.ph{text-align:center}
-.card{border:2px solid rgba(125,211,252,.6)}
-"""),
-    # power cut - amber and black, double ring round the headline
-    "PWR": _theme(dict(sh="#0A0A0A", tag="#FFB000", tag_fg="#111", pin_bg="#FFB000", pin_fg="#111", pin_ic="#111", h1_bg="#FFB000", h1_fg="#111",
-                       h2_bg="#111", h2_fg="#FFB000", mini_bg="rgba(10,10,10,.88)", mini_fg="#fff", acc2="#FFB000", card_bg="#111",
-                       card_fg="#fff", ico_bg="#FFB000", ico_fg="#111", lb="#FFB000", cap_bg="rgba(10,10,10,.88)", cap_fg="#fff",
-                       cap_on="#FFB000", muted="#A3A3A3", end_bg="rgba(10,10,10,.86)", acc="#FFB000", e2_fg="#111", r="14px"), """
-#hook .h1{box-shadow:0 0 0 6px #111,0 0 0 12px #FFB000,0 14px 40px rgba(0,0,0,.5)}
-.card{border:3px solid #FFB000}
-"""),
-    # temple / festival - maroon, saffron and gold, serif, centred, double gold frame
-    "TMP": _SERIF + _theme(dict(sh="#3B0A10", tag="#B45309", pin_bg="#FFF7E6", pin_fg="#7A1020", pin_ic="#D97706", h1_bg="#7A1020", h1_fg="#FFF3D6",
-                                h2_bg="#F59E0B", h2_fg="#3B0A10", mini_bg="rgba(59,10,16,.88)", mini_fg="#FFF3D6", acc2="#E8C15A",
-                                card_bg="#FFF7E6", card_fg="#5B0B16", ico_bg="#7A1020", ico_fg="#E8C15A", lb="#B45309",
-                                cap_bg="rgba(59,10,16,.9)", cap_fg="#FFF3D6", cap_on="#F5C451", muted="#8A5A44", end_bg="rgba(59,10,16,.86)",
-                                acc="#B45309", r="18px"), """
-#hook{text-align:center}
-#hook .h1{font-family:'NSR','NST';font-weight:800;border:5px double #E8C15A}
-.ph{text-align:center}
-.card{border:2px solid #E8C15A}
-"""),
-    # government / politics - official notice: white paper, green and maroon, serif headline
-    "GOV": _SERIF + _theme(dict(sh="#0B1F17", tag="#0F5132", pin_bg="#fff", pin_fg="#0F5132", pin_ic="#8B1E2D", h1_bg="#fff", h1_fg="#0F2E22",
-                                h2_bg="#0F5132", h2_fg="#fff", mini_bg="rgba(255,255,255,.95)", mini_fg="#0F2E22", acc2="#8B1E2D",
-                                card_bg="#fff", card_fg="#0F2E22", ico_bg="#0F5132", ico_fg="#fff", lb="#8B1E2D",
-                                cap_bg="rgba(255,255,255,.96)", cap_fg="#0F2E22", cap_on="#8B1E2D", muted="#6B7280",
-                                end_bg="rgba(11,31,23,.86)", acc="#0F5132", r="4px"), """
-#hook .h1{border-top:14px solid #8B1E2D;font-family:'NSR','NST';font-weight:800}
-.ph span.on{background:#FDE68A;border-radius:6px}
-#end .e3{color:#FDE68A}
-"""),
-    # civic (water, roads, buses, town council) - teal public notice
-    "CIV": _theme(dict(sh="#042F2E", tag="#0F766E", pin_bg="#fff", pin_fg="#134E4A", pin_ic="#0F766E", h1_bg="#0F766E", h1_fg="#fff",
-                       h2_bg="#fff", h2_fg="#0F766E", mini_bg="rgba(4,47,46,.88)", mini_fg="#fff", acc2="#5EEAD4", card_bg="#fff",
-                       card_fg="#134E4A", ico_bg="#0F766E", ico_fg="#fff", lb="#0F766E", cap_bg="rgba(4,47,46,.88)", cap_fg="#fff",
-                       cap_on="#5EEAD4", muted="#64748B", end_bg="rgba(4,47,46,.86)", acc="#0F766E", r="22px"), """
-#hook .h1{border-radius:22px 22px 22px 0}
-"""),
-    # education - notebook: white page with the red margin line, blue
-    "EDU": _theme(dict(sh="#0B1B4D", tag="#1D4ED8", pin_bg="#fff", pin_fg="#1E3A8A", pin_ic="#DC2626", h1_bg="#fff", h1_fg="#1E3A8A",
-                       h2_bg="#1D4ED8", h2_fg="#fff", mini_bg="rgba(255,255,255,.95)", mini_fg="#1E3A8A", acc2="#FACC15", card_bg="#fff",
-                       card_fg="#1E3A8A", ico_bg="#1D4ED8", ico_fg="#fff", lb="#DC2626", cap_bg="rgba(11,27,77,.88)", cap_fg="#fff",
-                       cap_on="#FACC15", muted="#64748B", end_bg="rgba(11,27,77,.86)", acc="#1D4ED8", r="10px"), """
-#hook .h1{border-left:12px solid #DC2626;box-shadow:inset 0 -10px 0 #BFDBFE,0 14px 40px rgba(0,0,0,.45)}
-"""),
-    # jobs - green with a yellow pill
-    "JOB": _theme(dict(sh="#022C22", tag="#059669", pin_bg="#fff", pin_fg="#065F46", pin_ic="#059669", h1_bg="#059669", h1_fg="#fff",
-                       h2_bg="#FDE047", h2_fg="#064E3B", mini_bg="rgba(2,44,34,.88)", mini_fg="#fff", acc2="#FDE047", card_bg="#fff",
-                       card_fg="#064E3B", ico_bg="#059669", ico_fg="#fff", lb="#059669", cap_bg="rgba(2,44,34,.88)", cap_fg="#fff",
-                       cap_on="#FDE047", muted="#6B7280", end_bg="rgba(2,44,34,.86)", acc="#059669", r="16px"), """
-#hook .h2{border-radius:999px;padding:12px 40px 2px}
-"""),
-    # farming / prices - wheat and leaf green
-    "AGR": _theme(dict(sh="#1F2A0A", tag="#4D7C0F", pin_bg="#FEF3C7", pin_fg="#3F2A0B", pin_ic="#4D7C0F", h1_bg="#FEF3C7", h1_fg="#3F2A0B",
-                       h2_bg="#4D7C0F", h2_fg="#fff", mini_bg="rgba(31,42,10,.88)", mini_fg="#FEF3C7", acc2="#A3E635", card_bg="#FEF3C7",
-                       card_fg="#3F2A0B", ico_bg="#4D7C0F", ico_fg="#FEF3C7", lb="#4D7C0F", cap_bg="rgba(31,42,10,.88)", cap_fg="#FEF3C7",
-                       cap_on="#BEF264", muted="#78716C", end_bg="rgba(31,42,10,.86)", acc="#4D7C0F", r="20px"), """
-#hook .h1{border-bottom:12px solid #4D7C0F}
-"""),
-    # sports / culture - purple and orange, slanted boxes
-    "SPT": _theme(dict(sh="#1E0B3A", tag="#7C3AED", pin_bg="#fff", pin_fg="#4C1D95", pin_ic="#F97316", h1_bg="#6D28D9", h1_fg="#fff",
-                       h2_bg="#F97316", h2_fg="#fff", mini_bg="rgba(30,11,58,.88)", mini_fg="#fff", acc2="#F97316", card_bg="#fff",
-                       card_fg="#3B0764", ico_bg="#F97316", ico_fg="#fff", lb="#7C3AED", cap_bg="rgba(30,11,58,.88)", cap_fg="#fff",
-                       cap_on="#FDBA74", muted="#6B7280", end_bg="rgba(30,11,58,.86)", acc="#7C3AED", r="6px"), """
-#hook .h1,#hook .h2{transform:skewX(-6deg)}
-"""),
-})
-# owner 27 Nov: C was hard to read on bright photos (white frosted cards, yellow underline over a busy picture) - dark glass instead
-STYLES["C"] += """
-#hook .h1{-webkit-text-stroke:12px rgba(0,0,0,.85);paint-order:stroke fill}
-#hook .h2{background:rgba(0,0,0,.62);padding:10px 26px 0;border-radius:12px;border-bottom:0}
-#pin{background:rgba(0,0,0,.55);border-color:rgba(255,255,255,.35)}
-#mini{background:rgba(0,0,0,.6);padding:10px 22px 2px;border-radius:14px}
-.card{background:rgba(8,12,24,.8);border-color:rgba(255,255,255,.3)}
-.ph{-webkit-text-stroke:12px #000;paint-order:stroke fill}
-#sum{background:rgba(8,12,24,.86)}
-"""
-
-
-# ==== owner 27 Nov evening: six colour looks on design A's layout (same positions, sizes and timing - only colours and frames);
-# they take turns with A (views_test.styles) so insights can show which one keeps viewers longest
-NOBREAK = ".card .vl,#sum .v{overflow-wrap:normal;word-break:keep-all}"      # a Tamil word is never split across lines (fitAll shrinks it)
-STYLES.update({
-    "BR": NOBREAK + """
-:root{--yellow:#FFE14D}
-#hook .h1{display:inline;background:#E3151B;-webkit-text-stroke:0;color:#fff;padding:6px 22px 0;line-height:1.32;box-decoration-break:clone;-webkit-box-decoration-break:clone;text-shadow:none;font-size:92px}
-#hook .h2{background:#fff;color:#E3151B;margin-top:30px}
-#mini{border-left-color:#E3151B;background:rgba(0,0,0,.55);padding:10px 18px 2px 22px;border-radius:0 12px 12px 0}
-.ph{-webkit-text-stroke:0;background:rgba(0,0,0,.72);border-left:12px solid #E3151B;padding:12px 26px 2px;border-radius:0 16px 16px 0;text-shadow:none;font-size:64px}
-.ph span.on{color:#FFE14D}
-""",
-    "NB": NOBREAK + """
-#shade{background:linear-gradient(180deg,rgba(4,16,48,.85) 0%,rgba(4,16,48,.3) 20%,rgba(4,16,48,0) 36%,rgba(4,16,48,0) 50%,rgba(4,16,48,.45) 64%,rgba(4,16,48,.92) 100%)}
-#hook .h1{background:rgba(6,22,64,.92);-webkit-text-stroke:0;padding:18px 28px 6px;border-radius:18px;border-left:14px solid #00B4FF;text-shadow:none;font-size:94px}
-#hook .h2{background:#00B4FF;color:#04102F}
-#pin{background:#00B4FF;color:#04102F}#pin .ic{color:#fff}
-.card{background:rgba(6,22,64,.95);border:3px solid #00B4FF}.card .ico{background:#00B4FF;color:#04102F}.card .lb{color:#FFD233}.card .vl{color:#fff}
-.ph span.on{color:#5FD3FF}
-#sum{background:rgba(6,22,64,.96);border:3px solid #00B4FF}#sum .st{background:#00B4FF;color:#04102F}#sum .row{border-top-color:rgba(255,255,255,.12)}#sum .row .v{color:#fff}#sum .row .l{color:#9FB3D9}#sum .row .ic{color:#00B4FF}
-#hdr .tag{color:#04102F}
-""",
-    "GP": NOBREAK + """
-:root{--yellow:#F5C542}
-#hook .h1{color:#FFF6DA;-webkit-text-stroke:12px #000}
-#hook .h2{background:linear-gradient(90deg,#F5C542,#D4A017);color:#1A1200}
-#pin{background:#111;color:#F5C542;border:3px solid #D4A017}#pin .ic{color:#F5C542}
-.card{background:#0E0E0E;border:3px solid #D4A017}.card .ico{background:linear-gradient(180deg,#F5C542,#B8860B);color:#111}.card .lb{color:#F5C542}.card .vl{color:#FFF6DA}
-.ph span.on{color:#F5C542}
-#sum{background:#0E0E0E;border:3px solid #D4A017}#sum .st{background:linear-gradient(90deg,#F5C542,#B8860B);color:#111}#sum .row{border-top-color:rgba(212,160,23,.25)}#sum .row .v{color:#FFF6DA}#sum .row .l{color:#C9B57A}#sum .row .ic{color:#F5C542}
-#hdr .tag{color:#111}
-#plogo{border-color:#D4A017}
-""",
-    "NP": NOBREAK + """
-#hook .h1{background:#fff;color:#111;-webkit-text-stroke:0;padding:18px 28px 6px;border-left:16px solid #E3151B;text-shadow:none;font-size:92px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
-#hook .h2{background:#E3151B;color:#fff;border-radius:0}
-#pin{border-radius:6px}
-.card{border-radius:6px;border-left:12px solid #E3151B}.card .ico{background:#111}
-.ph{-webkit-text-stroke:0;background:#111;padding:12px 26px 2px;text-shadow:none;font-size:62px;border-bottom:8px solid #FFD233}
-#sum{border-radius:6px}#sum .st{background:#111}
-""",
-    "GL": NOBREAK + """
-#hook .h2{background:#0E9F6E;color:#fff}
-#pin{background:#0E9F6E;color:#fff}#pin .ic{color:#FFD233}
-#mini{border-left-color:#0E9F6E}
-.ph span.on{color:#7CF5C4}
-""",
-    "SP": NOBREAK + """
-:root{--yellow:#FFB020}
-#hook .h1{-webkit-text-stroke:14px #2A0A1F}
-#hook .h2{background:linear-gradient(90deg,#FF7A00,#FF3D7F);color:#fff}
-#pin{background:linear-gradient(90deg,#FF7A00,#FF3D7F);color:#fff}#pin .ic{color:#fff}
-.card .ico{background:linear-gradient(180deg,#FF7A00,#FF3D7F)}
-.ph span.on{color:#FFB020}
-#sum .st{background:linear-gradient(90deg,#FF7A00,#FF3D7F)}
-""",
-})
-LOOK_ACCENT = {"BR": "#E3151B", "NB": "#00B4FF", "GP": "#D4A017", "NP": "#E3151B", "GL": "#0E9F6E", "SP": "#FF3D7F"}      # not topic themes
 
 
 def views_test_cfg():
@@ -460,18 +118,6 @@ def views_test_cfg():
         return vt if vt.get("enabled") else {}
     except Exception:
         return {}
-
-
-def news_topic(spec):
-    """the topic insights uses (research_free/learned.py), from the category, headline and hook of this reel"""
-    try:
-        rf = str(Path(__file__).resolve().parent.parent / "research_free")
-        if rf not in sys.path:
-            sys.path.append(rf)
-        import learned
-        return learned.topic(" ".join([str(spec.get("cat") or ""), str(spec.get("mini") or "")] + [str(x) for x in (spec.get("hook") or [])]))
-    except Exception:
-        return "other"
 
 
 SHARE_TOWNS = ("மணப்பாறை", "லால்குடி", "முசிறி", "துறையூர்", "ஸ்ரீரங்கம்", "திருவெறும்பூர்", "மண்ணச்சநல்லூர்", "சமயபுரம்", "தொட்டியம்", "துவாக்குடி")
@@ -483,17 +129,6 @@ def share_town(spec):
     return next((t for t in SHARE_TOWNS if t in loc), "திருச்சி")
 
 
-def theme_for(spec):
-    """owner 27 Nov: the news theme of this reel's topic (views_test.topic_themes), '' = none (then the designs take turns)"""
-    th = str((views_test_cfg().get("topic_themes") or {}).get(news_topic(spec)) or "").upper()
-    return th if th in STYLES else ""
-
-
-def test_styles():
-    """owner 26 Nov: poster/config.json views_test.styles - the designs that take turns on this page ([] = one design)"""
-    return [str(x).upper() for x in (views_test_cfg().get("styles") or []) if str(x).upper() in STYLES]
-
-
 def reel_style(spec):
     """REEL_STYLE env, the story's own style, then poster/config.json "reel_style", else the original look A"""
     cfg = ""
@@ -501,31 +136,8 @@ def reel_style(spec):
         cfg = json.loads((Path(__file__).resolve().parent.parent / "poster" / "config.json").read_text()).get("reel_style", "")
     except Exception:
         pass
-    return (os.environ.get("REEL_STYLE") or spec.get("style") or cfg or "A").upper()
-
-
-def premium_kind(spec):
-    """the one news-type layer of the premium look ('' = the shared motion only)"""
-    t = " ".join([str(spec.get("cat") or ""), str(spec.get("mini") or "")] + [str(x) for x in (spec.get("hook") or [])])
-    if re.search(r"மின்\s*தடை|மின்தடை|மின்\s*நிறுத்த", t):
-        return "power"
-    if re.search(r"விபத்து|மோதி|கவிழ்ந்", t):
-        return "accident"
-    if re.search(r"மழை|வானிலை|வெள்ள|புயல்", t):
-        return "rain"
-    if re.search(r"குற்ற|கைது|கஞ்சா|திருட்டு|கொலை|போலீஸ்", t):
-        return "crime"
-    return ""
-
-
-def time_span(spec):
-    """('காலை 9', 'மாலை 5') for the power-cut time bar, or None when the story does not say both ends clearly"""
-    t = " ".join([str(spec.get("mini") or "")] + [str(x) for x in (spec.get("hook") or [])])
-    got = []
-    for w, n in re.findall(r"(காலை|மதியம்|பிற்பகல்|மாலை|இரவு)\s*(\d{1,2}(?:[.:]\d{2})?)", t):
-        if f"{w} {n}" not in got:
-            got.append(f"{w} {n}")
-    return (got[0], got[1]) if len(got) >= 2 else None
+    st = (os.environ.get("REEL_STYLE") or spec.get("style") or cfg or "A").upper()
+    return st if st in STYLES else "A"      # owner 18 Dec: an old style name (B, C, P, BR ...) is the live design A
 
 
 def district_map(location):
@@ -539,126 +151,6 @@ def district_map(location):
     xy = m["towns"].get(town) if town else None
     label = (f"<b>{E(town)}</b> · " if town else "") + E(m.get("district_ta", "")) + " மாவட்டம்"
     return m["path"], (xy[0] if xy else None), (xy[1] if xy else None), label, m.get("credit", "© OpenStreetMap")
-
-
-PREMIUM_JS = """
-<script>
-(function(){
-const cl=x=>Math.max(0,Math.min(1,x)), ease=x=>1-Math.pow(1-x,3), back=x=>{const c=1.70158,c3=c+1;return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
-const KIND="__KIND__";
-const h1=document.querySelector('#hook .h1');
-h1.innerHTML=h1.textContent.trim().split(/\\s+/).map(w=>'<span class="w">'+w+'</span>').join(' ');
-const words=[...h1.querySelectorAll('.w')];
-const RX=/(\\d[\\d,]*)(?=\\s*(பேர்|லட்ச|கோடி|கிலோ|டன்|சதவீத|மூட்டை|பணியிட|ஏக்கர்|அடி|%))/g;
-document.querySelectorAll('#hook .h2,#mini,.card .vl,#sum .v').forEach(el=>{el.innerHTML=el.innerHTML.replace(RX,(m,n)=>'<span class="cnt" data-n="'+n.replace(/,/g,'')+'">'+n+'</span>');});
-function startOf(el){
-  if(el.closest('#hook'))return 0.35; if(el.closest('#mini'))return D.hook_end;
-  const c=el.closest('.card'); if(c){const s=D.sents[+c.id.slice(1)];return Math.max(s.a+0.15,D.hook_end+0.1);}
-  const r=el.closest('.row'); if(r)return D.sum_a+0.25+(+r.id.slice(1))*0.28; return 0;}
-const cnts=[...document.querySelectorAll('.cnt')].map(e=>({e,n:+e.dataset.n,a:startOf(e)}));
-const path=document.getElementById('fxd'), L=path?path.getTotalLength():0; if(path)path.style.strokeDasharray=L;
-let placed=false;
-const _r=window.renderAt;
-window.renderAt=function(t){
-  _r(t);
-  const live=t<D.end_t?1:0, T=D.total;
-  if(!placed){placed=true;      // the news-type band sits just above the headline panel
-    const top_=document.querySelector('#hook .h1').getBoundingClientRect().top;
-    ['fxtl','fxalert'].forEach(id=>{const e=document.getElementById(id); if(e)e.style.top=Math.max(560,Math.round(Math.min(1150,top_)-e.offsetHeight-40))+'px';});}
-  document.getElementById('cap').style.opacity=t<D.hook_end?0:1;      // the headline and the captions share the panel: captions after the headline
-  const m=document.getElementById('fxmap');
-  if(m){m.style.opacity=live*ease(cl(t/0.25))*(1-cl((t-(D.hook_end-0.2))/0.35));
-    path.style.strokeDashoffset=L*(1-ease(cl(t/0.7))); path.style.fill='rgba(201,162,75,'+(0.16*cl((t-0.45)/0.4))+')';
-    const dot=document.getElementById('fxdot');
-    if(dot){const dp=cl((t-0.65)/0.35); dot.setAttribute('opacity',dp>0?1:0); dot.setAttribute('transform','translate(0,'+(-46*(1-back(dp)))+')');
-      for(let i=0;i<2;i++){const ph=((t-1.0-i*0.6)%1.2+1.2)%1.2/1.2, on=t>1.0+i*0.6, r=document.getElementById('fxr'+i);
-        r.setAttribute('r',6+34*ph); r.setAttribute('opacity',on?0.8*(1-ph):0);}}}
-  words.forEach((w,i)=>{const p=cl((t-0.05-i*0.09)/0.28); w.style.opacity=ease(p); w.style.transform='translateY('+(46*(1-ease(p)))+'px)';});
-  cnts.forEach(c=>{const p=ease(cl((t-c.a)/0.8)); c.e.textContent=Math.round(c.n*p).toLocaleString('en-IN');});
-  const tl=document.getElementById('fxtl');
-  if(tl){const on=t>0.45&&t<D.hook_end; tl.style.opacity=on?ease(cl((t-0.45)/0.25))*(1-cl((t-(D.hook_end-0.25))/0.25)):0;
-    tl.querySelector('.fill').style.width=(100*ease(cl((t-0.6)/1.1)))+'%';}
-  const sw=document.getElementById('fxsweep');
-  if(sw){sw.style.opacity=(t<0.95)?1:0; sw.style.left=(-1400+2700*ease(cl(t/0.9)))+'px';
-    const g=document.getElementById('fxedge'), pulse=0.5+0.5*Math.sin(t*Math.PI*2/0.9);
-    g.style.opacity=live; g.style.boxShadow='inset 0 0 '+(80+60*pulse)+'px '+(14+10*pulse)+'px rgba(180,35,44,'+(t<D.hook_end?0.5:0.2)+')';}
-  const cv=document.getElementById('fxrain');
-  if(cv){const x=cv.getContext('2d'); x.clearRect(0,0,1080,1150);
-    if(live){x.strokeStyle='rgba(225,236,255,.42)'; x.lineWidth=3; x.lineCap='round';
-      for(let i=0;i<150;i++){const h=Math.sin(i*12.9898)*43758.5453, fr=h-Math.floor(h), sp=1500+900*fr, len=50+60*fr;
-        const px=(i*97.3+fr*400)%1180-50, py=((fr*1150+sp*t)%1300)-120;
-        x.beginPath(); x.moveTo(px,py); x.lineTo(px-len*0.22,py+len); x.stroke();}}}
-  const al=document.getElementById('fxalert');
-  if(al){const on=t>0.45&&t<D.hook_end; al.style.opacity=on?(0.8+0.2*Math.sin(t*Math.PI*2/0.8))*ease(cl((t-0.45)/0.25))*(1-cl((t-(D.hook_end-0.25))/0.25)):0;}
-  document.getElementById('fxloop').style.opacity=t<0.14?1-t/0.14:(t>T-0.4?cl((t-(T-0.4))/0.4):0);      // smooth replay
-};
-})();
-</script>
-"""
-
-
-def _ic(name):
-    """an icon, or nothing when the icon set is missing (an icon never stops a reel)"""
-    try:
-        return R.icon(name)
-    except (SystemExit, Exception):
-        return ""
-
-
-def premium_layer(html_, spec):
-    """the premium motion layer, added to the finished page (map, news-type layer, loop, script)"""
-    kind = premium_kind(spec)
-    h = '<div id="fxloop"></div>'
-    dm = district_map(spec.get("location"))
-    if dm:
-        path, tx, ty, label, credit = dm
-        pin = "" if tx is None else ("".join(f'<circle class="fxring" id="fxr{i}" cx="{tx}" cy="{ty}" r="6" opacity="0"/>' for i in range(2))
-                                     + f'<circle id="fxdot" cx="{tx}" cy="{ty}" r="11" opacity="0"/>')
-        h += f'<div id="fxmap"><svg viewBox="0 0 260 260"><path id="fxd" d="{path}"/>{pin}</svg><div class="lb">{label}</div><div class="osm">{E(credit)}</div></div>'
-    if kind == "power" and time_span(spec):
-        a, b = time_span(spec)
-        h += f'<div id="fxtl"><div class="row"><span>{E(a)}</span>{_ic("bolt")}<span>{E(b)}</span></div><div class="bar"><div class="fill"></div></div></div>'
-    if kind == "accident":
-        h += f'<div id="fxedge"></div><div id="fxsweep">{_ic("car-burst")}<span>விபத்து</span></div>'
-    if kind == "rain":
-        h += '<canvas id="fxrain" width="1080" height="1150"></canvas>'
-    if kind in PREMIUM_ALERTS:
-        ic, tx_, col = PREMIUM_ALERTS[kind]
-        h += f'<div id="fxalert" style="background:{col}">{_ic(ic)}<span>{tx_}</span></div>'
-    return html_.replace("</script></body></html>", "</script>" + h + PREMIUM_JS.replace("__KIND__", kind) + "</body></html>")
-
-
-def premium_sfx(work, spec, sents, hook_end, end_t):
-    """light sound effects mixed under the voice (pin pop, card whoosh, accident alert, rain bed); never fails the reel"""
-    import wave
-    mix = work / "mix.wav"
-    with wave.open(str(mix)) as w_:
-        rate = w_.getframerate()
-    gen = {"whoosh": "anoisesrc=d=0.45:c=pink:a=0.5,highpass=f=500,lowpass=f=4500,afade=t=in:d=0.18,afade=t=out:st=0.2:d=0.25",
-           "pop": "sine=f=880:d=0.09,afade=t=out:st=0.02:d=0.07",
-           "alert": "sine=f=740:d=0.16,apad=pad_dur=0.05,afade=t=out:st=0.1:d=0.06",
-           "rainbed": "anoisesrc=d=%.2f:c=brown:a=0.35,lowpass=f=1800,highpass=f=200,afade=t=in:d=0.6,afade=t=out:st=%.2f:d=0.6" % (end_t, max(0.1, end_t - 0.6))}
-    kind = premium_kind(spec)
-    ev = [("pop", 0.68, 0.5)] + [("whoosh", max(s["a"] + 0.15, hook_end + 0.1) - 0.1, 0.3) for s in sents if s.get("has_card")]
-    if kind == "accident":
-        ev += [("whoosh", 0.0, 0.4), ("alert", 0.05, 0.22), ("alert", 0.3, 0.22)]
-    if kind == "rain":
-        ev += [("rainbed", 0.0, 0.3)]
-    if kind in ("power", "rain", "crime"):
-        ev += [("whoosh", 0.4, 0.25)]
-    for n in {e[0] for e in ev}:
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", gen[n], "-ar", str(rate), "-ac", "2", str(work / f"sfx_{n}.wav")], check=True)
-    inputs, chains = [], []
-    for i, (n, at, vol) in enumerate(ev):
-        inputs += ["-i", str(work / f"sfx_{n}.wav")]
-        ms = int(max(0.0, at) * 1000)
-        chains.append(f"[{i + 1}:a]adelay={ms}|{ms},volume={vol}[s{i}]")
-    fc = (f"[0:a]aformat=sample_rates={rate}:channel_layouts=stereo[v];" + ";".join(chains) + ";[v]" + "".join(f"[s{i}]" for i in range(len(ev)))
-          + f"amix=inputs={len(ev) + 1}:normalize=0:duration=first[a]")
-    out = work / "mix_sfx.wav"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(mix), *inputs, "-filter_complex", fc, "-map", "[a]", str(out)], check=True)
-    out.replace(mix)
-# ==== end of the premium story panel ===================================================================================================
 
 
 ACCENT = {"மின் தடை": "#E3151B", "மழை": "#1E88E5", "வானிலை": "#1E88E5", "வெள்ள": "#1E88E5", "விபத்து": "#E3151B", "குற்ற": "#B91C1C",
@@ -1218,7 +710,7 @@ def ai_tag_on(spec):
 def build_html(spec, shots, sents, caps, hook_end, end_t, total, page):
     logo = f"file://{R.KIT.resolve() / page['logo']}"
     foot = f"file://{(Path(__file__).resolve().parent / 'assets' / page.get('footer', 'footer_trichy.png')).as_posix()}"
-    acc = PREMIUM_ACCENT if reel_style(spec) == "P" else THEME_ACCENT.get(reel_style(spec)) or LOOK_ACCENT.get(reel_style(spec)) or accent_for(spec.get("cat", ""))      # premium / news themes: one fixed accent
+    acc = accent_for(spec.get("cat", ""))
     layers = pic_layers(spec["images"])
     imgs = "".join(f'<img class="pic" id="p{i}" src="file://{Path(p).resolve()}">' for i, p in enumerate(layers))
     cards = ""
@@ -1255,7 +747,7 @@ def build_html(spec, shots, sents, caps, hook_end, end_t, total, page):
                        "sum_a": (sents[-2]["a"] if len(sents) > 5 else sents[-1]["a"]) if len(sents) > 3 else end_t, "rows": len(rows) if summary else 0})
     style = reel_style(spec)
     tag = ai_tag_on(spec)
-    low = "#hook{top:900px}#hook .h1{font-size:88px}" if views_test_cfg().get("hook_low") and style != "P" else ""      # owner 27 Nov: headline under the picture's subject, not on it
+    low = "#hook{top:900px}#hook .h1{font-size:88px}" if views_test_cfg().get("hook_low") else ""      # owner 27 Nov: headline under the picture's subject, not on it
     html_ = f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}{STYLES.get(style, "")}{low}{AI_TAG_CSS if tag else ""}</style></head><body style="--acc:{acc}">
 <div id="stage">{imgs}</div><div id="shade"></div><div id="flash"></div>
 <img id="plogo" src="{logo}">{AI_TAG_HTML if tag else ""}
@@ -1331,7 +823,7 @@ window.fitAll=function(){{
   fitEl(document.getElementById('mini'),124,30); document.querySelectorAll('#sum .v').forEach(e=>fitEl(e,104,26)); document.querySelectorAll('#sum .l').forEach(e=>fitEl(e,76,20)); fitEl(document.querySelector('#pin span'),70,28);
 }};
 </script></body></html>"""
-    return premium_layer(html_, spec) if style == "P" else political_layer(html_, spec, sents, hook_end, end_t)
+    return political_layer(html_, spec, sents, hook_end, end_t)
 
 
 # ---- owner 27 Nov evening: political news - the real party flag / symbol and the real photo of a leader the news names (reel/political.py)
@@ -1456,16 +948,6 @@ def main(spec_path, out_mp4, page_key="trichy"):
     import names      # owner 2 Nov: screen abbreviations (names.latin_abbr) - the voice functions import it on their own
     R.PAGE = R.PAGES.get(page_key, R.PAGES["trichy"]); R.LOGO = R.KIT / R.PAGE["logo"]      # one page only (no second page)
     spec = json.loads(Path(spec_path).read_text())
-    rot = test_styles()
-    th = "" if os.environ.get("REEL_STYLE") or spec.get("style") else theme_for(spec)
-    if th:      # owner 27 Nov: each kind of news has its own theme (accident, police, rain, power cut, temple, government ...)
-        spec["style"] = th
-        print("views test news theme:", th, "for", news_topic(spec))
-    elif rot and not os.environ.get("REEL_STYLE") and not spec.get("style"):      # owner 26 Nov (Trichy views test): several designs on one page
-        import hashlib
-        key = "style " + " ".join([str(spec.get("mini") or "")] + [str(x) for x in (spec.get("hook") or [])])
-        spec["style"] = rot[int(hashlib.md5(key.encode("utf-8")).hexdigest(), 16) % len(rot)]
-        print("views test design:", spec["style"])
     work = Path(out_mp4).with_suffix("")
     work = work.parent / (work.name + "_work"); work.mkdir(parents=True, exist_ok=True)
     sents, outro = spec["sentences"], spec["outro"]
@@ -1575,14 +1057,7 @@ def main(spec_path, out_mp4, page_key="trichy"):
     print("background music:", V3.MUSIC_MOOD or "off")
     V3.build_audio(work, starts, shots, [dict(s, fact="") for s in sents], total)
     page = work / "reel4.html"
-    new_page = None
-    if design360.on():      # owner 20 Nov: the design team's design on every page; the earlier design if it cannot be made
-        try:
-            new_page = design360.page(spec, shots, sents, caps, end_t, total, R.PAGE,
-                                      {"a": starts[-1], "b": ends[-1], "text": outro.get("say", "")})
-        except Exception as e:
-            print("new design not made, the earlier design is used:", str(e)[:200])
-    page_html = reader360.add(live360.add(clock360.add(new_page or build_html(spec, shots, sents, caps, hook_end, end_t, total, R.PAGE)), spec), spec, work)
+    page_html = reader360.add(live360.add(clock360.add(build_html(spec, shots, sents, caps, hook_end, end_t, total, R.PAGE)), spec), spec, work)
     print("reel design: A")
     page.write_text(page_html)
     if os.environ.get("PROMO_JSON"):      # owner 20 Nov: the approved sponsor ad (poster/promo.py chose it; never stops the reel)
@@ -1600,11 +1075,6 @@ def main(spec_path, out_mp4, page_key="trichy"):
                 print("advertise-with-us banner added (power-cut reel)")
         except Exception as e:
             print("banner not added (the reel is made without it):", str(e)[:150])
-    if reel_style(spec) == "P":      # owner 13 Nov: light sound effects under the voice (premium look only)
-        try:
-            premium_sfx(work, spec, sents, hook_end, end_t)
-        except Exception as e:
-            print("sound effects skipped (the reel is fine):", str(e)[:150])
     nframes = int(math.ceil(total * FPS))
     enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-",
                             "-i", str(work / "mix.wav"), "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",

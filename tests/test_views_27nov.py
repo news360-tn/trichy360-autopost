@@ -1,4 +1,4 @@
-"""owner 27 Nov (Trichy views test, second round): news themes by topic, readable fact-card labels, the short ending, the voice pool,
+"""owner 27 Nov (Trichy views test, second round): readable fact-card labels, the short ending, the voice pool,
 prebuilt reels keep their voice / design, YouTube titles that keep whole words. No network, no browser."""
 import json, re, sys, types, unittest
 from pathlib import Path
@@ -47,40 +47,6 @@ class FactCards(unittest.TestCase):
     def test_paper_name_is_not_a_time(self):
         self.assertEqual(self.label("தினமணி செய்தி"), "முக்கிய தகவல்")
         self.assertEqual(self.label("காலை 10 மணிக்கு"), "நேரம்")
-
-
-@unittest.skipIf(reel4 is None, "reel4 could not be imported")
-class NewsThemes(unittest.TestCase):
-    def test_every_configured_theme_exists(self):
-        for topic, th in (VT.get("topic_themes") or {}).items():
-            self.assertIn(th, reel4.STYLES, f"{topic} -> {th}")
-            self.assertIn(th, reel4.THEME_ACCENT, th)
-        for st in VT.get("styles") or []:
-            self.assertIn(st, reel4.STYLES)
-
-    @unittest.skipUnless(VT.get("enabled") and VT.get("topic_themes"), "news themes are switched off")
-    def test_topic_picks_its_theme(self):
-        cases = [(spec("சாலை விபத்து", "மணப்பாறை அருகே கார் கவிழ்ந்து விபத்து"), "accident"),
-                 (spec("குற்றம்", "ஸ்ரீரங்கத்தில் கஞ்சாவுடன் 2 பேர் கைது"), "crime"),
-                 (spec("மின் தடை", "லால்குடியில் நாளை மின் தடை"), "power_cut"),
-                 (spec("மழை எச்சரிக்கை", "திருச்சியில் இன்று கனமழை"), "weather")]
-        for sp, topic in cases:
-            self.assertEqual(reel4.news_topic(sp), topic)
-            self.assertEqual(reel4.theme_for(sp), VT["topic_themes"][topic])
-
-    def test_unknown_topic_has_no_theme(self):
-        self.assertEqual(reel4.theme_for(spec("", "xyz")), "")
-
-    def test_themes_keep_text_on_solid_boxes(self):
-        """a theme never leaves the caption or the headline as bare text on the photo"""
-        for th in reel4.THEME_ACCENT:
-            css = reel4.STYLES[th]
-            self.assertRegex(css, r"\.ph\{[^}]*background:", th)
-            self.assertRegex(css, r"#hook \.h1\{[^}]*background:", th)
-
-    def test_design_c_is_dark_glass(self):
-        """27 Nov: white frosted cards on a bright photo could not be read"""
-        self.assertIn(".card{background:rgba(8,12,24,.8)", reel4.STYLES["C"])
 
 
 @unittest.skipIf(reel4 is None, "reel4 could not be imported")
