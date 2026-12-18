@@ -41,7 +41,9 @@ class OnlyTheLiveDesign(unittest.TestCase):
 
     @unittest.skipIf(reel4 is None, "reel4 could not be imported")
     def test_old_style_names_give_the_live_design(self):
-        self.assertEqual(reel4.STYLES, {"A": ""})
+        # live design A stays empty; only the owner-picked templates (samples, 18 Dec) may sit beside it
+        self.assertEqual(reel4.STYLES["A"], "")
+        self.assertLessEqual(set(reel4.STYLES), {"A", "TV", "TOPBAR", "SPLIT", "TVG", "SPLITG", "TOPBARG"})
         if hasattr(reel4, "reel_style"):
             for old in ("B", "C", "P", "BR", "NB", "GP", "NP", "GL", "SP", "ACC", "PWR", ""):
                 self.assertEqual(reel4.reel_style({"style": old}), "A", old)
@@ -63,3 +65,19 @@ class DistrictMap(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+@unittest.skipIf(reel4 is None or len(getattr(reel4, "STYLES", {})) < 2, "no templates in this reel4")
+class TemplateAlignment(unittest.TestCase):
+    """18 Dec: every template keeps the small headline to 2 lines, the summary below it, and its own headline height limit."""
+    def test_each_template_has_the_alignment_guards(self):
+        for k, css in reel4.STYLES.items():
+            if k == "A":
+                continue
+            self.assertIn("-webkit-line-clamp:2", css, k)
+            self.assertIn("#sum{top:580px}", css, k)
+            self.assertIn("--h1max:", css, k)
+
+    def test_headline_fit_reads_the_template_limit(self):
+        src = Path(reel4.__file__).read_text(encoding="utf-8")
+        self.assertIn("V('--h1max',360)", src)    # design A keeps 360

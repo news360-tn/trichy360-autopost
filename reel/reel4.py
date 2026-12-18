@@ -129,7 +129,7 @@ def _tpl_fonts():
 HERE_REEL = Path(__file__).resolve().parent
 _TF = _tpl_fonts()
 STYLES["TV"] = _TF + """
-body{--acc:#D7191F !important;--yellow:#FFD233;--navy:#0A0A0A}
+body{--h1max:250;--acc:#D7191F !important;--yellow:#FFD233;--navy:#0A0A0A}
 #shade{background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.12) 16%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 62%,rgba(0,0,0,.25) 82%,rgba(0,0,0,.45) 100%)}
 #hdr{background:none;padding:4px 0 4px 16px;border-left:10px solid #D7191F}
 #hdr .nm,#hdr .sub{text-shadow:0 2px 6px rgba(0,0,0,.95),0 0 18px rgba(0,0,0,.6)}
@@ -151,10 +151,11 @@ body{--acc:#D7191F !important;--yellow:#FFD233;--navy:#0A0A0A}
 #sum{border-radius:0 0 16px 16px;background:rgba(10,10,10,.68);border-top:8px solid #D7191F}#sum .st{background:#D7191F}#sum .row{border-top-color:#222}
 #sum .row .l{color:#9CA3AF}#sum .row .v{color:#fff}#sum .row .ic{color:#FFD233}
 #end{background:rgba(0,0,0,.6)}#end .send{border-radius:0}#end .fol{border-radius:0}
+#mini{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#sum{top:580px}
 """
 # TOPBAR: the headline across the top in full-width red / yellow bars, captions on yellow boxes (black text)
 STYLES["TOPBAR"] = _TF + """
-body{--acc:#D7191F !important;--yellow:#FFD233;--navy:#0A0A0A}
+body{--h1max:250;--acc:#D7191F !important;--yellow:#FFD233;--navy:#0A0A0A}
 #shade{background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.1) 16%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 70%,rgba(0,0,0,.35) 100%)}
 #hdr .nm,#hdr .sub{text-shadow:0 2px 6px rgba(0,0,0,.95)}
 #pin{background:#0A0A0A;color:#fff;border-radius:0;border-left:10px solid #FFD233}#pin .ic{color:#FFD233}
@@ -167,39 +168,94 @@ body{--acc:#D7191F !important;--yellow:#FFD233;--navy:#0A0A0A}
 .ph{text-align:center;-webkit-text-stroke:0;text-shadow:none;color:#0A0A0A;background:#FFD233;padding:16px 30px 6px;font-size:62px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .ph span.on{color:#D7191F}
 #sum{border-radius:0;border-top:10px solid #FFD233}#sum .st{background:#D7191F}#sum .row .ic{color:#D7191F}
+#mini{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#sum{top:580px}
 """
-# BOLD: no boxes at all - big centred white words with a thick black outline, the spoken word on a red tag
-STYLES["BOLD"] = _TF + """
-body{--acc:#D7191F !important;--yellow:#FFD233;--navy:#0A0A0A}
-#shade{background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 55%,rgba(0,0,0,.35) 80%,rgba(0,0,0,.55) 100%)}
-#hdr{left:0;right:0;justify-content:center}#hdr .nm,#hdr .sub{text-shadow:0 2px 6px rgba(0,0,0,.95)}
-#pin{left:0;right:0;margin:0 auto;width:fit-content;background:#FFD233;color:#0A0A0A}#pin .ic{color:#D7191F}
-#hook{text-align:center;top:430px}
-#hook .h1{font:900 104px/1.12 'CT','NST';color:#fff;-webkit-text-stroke:18px #000;paint-order:stroke fill}
-#hook .h2{background:none;box-shadow:none;padding:0;color:#FFD233;-webkit-text-stroke:14px #000;paint-order:stroke fill;font:900 74px/1.2 'CT','NST'}
-#mini{left:50px;right:50px;text-align:center;border-left:0;padding:0;color:#fff;-webkit-text-stroke:10px #000;paint-order:stroke fill;text-shadow:none;font-size:42px}
-.card{left:90px;width:900px;background:#0A0A0A;border:4px solid #FFD233}.card .ico{background:#FFD233;color:#0A0A0A}.card .lb{color:#FFD233}.card .vl{color:#fff}
-#cap{left:50px;right:50px}
-.ph{text-align:center;font-size:76px;-webkit-text-stroke:14px #000}
-.ph span.on{color:#fff;background:#D7191F;-webkit-text-stroke:0;padding:0 12px;border-radius:10px}
-#sum{background:#0A0A0A;border:4px solid #FFD233}#sum .st{background:#D7191F}#sum .row{border-top-color:#2A2A2A}#sum .row .l{color:#BDBDBD}#sum .row .v{color:#fff}#sum .row .ic{color:#FFD233}
+# SPLIT: picture on top, black slanted block below (red stripe)
+STYLES["SPLIT"] = _TF + """
+body{--h1max:200;--acc:#D7191F !important;--yellow:#FFD233;--navy:#0A0A0A}
+#shade{background:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.15) 18%,rgba(0,0,0,0) 34%)}
+#stage::after{content:"";position:absolute;left:0;right:0;top:1060px;bottom:0;z-index:6;background:linear-gradient(160deg,#161616,#050505);
+  clip-path:polygon(0 70px,100% 0,100% 100%,0 100%)}
+#stage::before{content:"";position:absolute;left:0;right:0;top:1048px;height:90px;z-index:7;background:#D7191F;clip-path:polygon(0 84px,100% 14px,100% 0,0 70px)}
+#hdr .nm{font:800 52px/1.05 'BT','NST'}
+#pin{background:#FFD233;color:#0A0A0A;font:800 40px/1.2 'BT','NST'}#pin .ic{color:#D7191F}
+#hook{top:1140px}
+#hook .h1{font:800 78px/1.2 'BT','NST';-webkit-text-stroke:0;text-shadow:none;color:#fff}
+#hook .h2{background:#FFD233;color:#0A0A0A;font:800 60px/1.2 'BT','NST';border-radius:0;clip-path:polygon(0 0,100% 0,96% 100%,0 100%);padding:10px 50px 0 26px}
+#mini{top:400px;background:#D7191F;border-left:10px solid #FFD233;padding:12px 26px 4px 22px;border-radius:0 18px 18px 0;text-shadow:none;font:800 44px/1.3 'BT','NST'}
+.card{border-radius:20px;background:#fff}.card .ico{background:#D7191F}.card .lb{color:#D7191F;font-family:'BT','NST'}.card .vl{color:#0A0A0A}
+#cap{top:1420px;height:200px}
+.ph{-webkit-text-stroke:0;text-shadow:none;font:800 58px/1.3 'BT','NST';color:#fff}
+.ph span.on{color:#FFD233}
+#sum{background:#fff}#sum .st{background:#D7191F;font-family:'BT','NST'}#sum .row .ic{color:#D7191F}#sum .row .v{color:#0A0A0A}
+#end{background:rgba(5,5,5,.82)}#end .fol{background:#D7191F}#end .pl,#end .e3{color:#FFD233}
+#mini{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#sum{top:580px}
 """
-# CARD: clean white news cards (black text, red edge) over the full picture
-STYLES["CARD"] = _TF + """
-body{--acc:#D7191F !important;--yellow:#FFD233;--navy:#0A0A0A}
-#shade{background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,.08) 16%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 100%)}
+# TVG: TV layout in green / orange
+STYLES["TVG"] = _TF + """
+body{--h1max:250;--acc:#FF7A00 !important;--yellow:#FF7A00;--navy:#0B3D38}
+#shade{background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.12) 16%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 62%,rgba(0,0,0,.25) 82%,rgba(0,0,0,.45) 100%)}
+#hdr{background:none;padding:4px 0 4px 16px;border-left:10px solid #0F766E}
+#hdr .nm,#hdr .sub{text-shadow:0 2px 6px rgba(0,0,0,.95),0 0 18px rgba(0,0,0,.6)}
+#hdr .nm{font:800 50px/1.05 'AT','NST';font-stretch:85%}
+#pin{background:#0F766E;color:#fff;border-radius:0;font:800 40px/1.2 'AT','NST'}#pin .ic{color:#FF7A00}
+#hook{top:720px;left:0;right:0}
+#hook .h1{display:inline;font:800 96px/1.3 'AT','NST';font-stretch:80%;-webkit-text-stroke:0;text-shadow:none;color:#fff;background:#0F766E;
+  padding:8px 48px 0;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#hook .h2{display:block;width:fit-content;margin:26px 0 0;font:800 72px/1.2 'AT','NST';font-stretch:85%;background:#0B3D38;color:#FF7A00;border-radius:0;
+  padding:12px 48px 2px;border-left:16px solid #FF7A00}
+#mini{left:48px;right:130px;top:405px;background:none;border-left:12px solid #0F766E;padding:6px 0 0 22px;text-shadow:0 3px 10px rgba(0,0,0,.95),0 0 22px rgba(0,0,0,.7);font:800 44px/1.3 'AT','NST';
+  font-stretch:90%}
+.card{border-radius:0 14px 14px 0;background:rgba(8,48,44,.62);border-top:6px solid #0F766E}.card .ico{background:#0F766E}
+.card .lb{color:#FF7A00;font-family:'AT','NST'}.card .vl{color:#fff;font-family:'AT','NST';font-stretch:90%}
+#cap{left:48px;right:48px;top:1180px;height:340px}
+.ph{text-align:center;-webkit-text-stroke:0;text-shadow:none;font:800 66px/1.3 'AT','NST';font-stretch:88%;background:rgba(8,48,44,.55);
+  padding:14px 40px 4px;border-bottom:8px solid #0F766E;border-radius:14px 14px 0 0}
+.ph span.on{color:#FF7A00}
+#sum{border-radius:0 0 16px 16px;background:rgba(8,48,44,.68);border-top:8px solid #0F766E}#sum .st{background:#0F766E}#sum .row{border-top-color:#222}
+#sum .row .l{color:#9CA3AF}#sum .row .v{color:#fff}#sum .row .ic{color:#FF7A00}
+#end{background:rgba(0,0,0,.6)}#end .send{border-radius:0}#end .fol{border-radius:0}
+#mini{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#sum{top:580px}
+"""
+# SPLITG: picture on top, green slanted block below (orange stripe)
+STYLES["SPLITG"] = _TF + """
+body{--h1max:200;--acc:#FF7A00 !important;--yellow:#FFB020;--navy:#0B3D38}
+#shade{background:linear-gradient(180deg,rgba(0,0,0,.7) 0%,rgba(0,0,0,.2) 18%,rgba(0,0,0,0) 34%)}
+#stage::after{content:"";position:absolute;left:0;right:0;top:1060px;bottom:0;z-index:6;background:linear-gradient(160deg,#0F766E,#0B4F4A);
+  clip-path:polygon(0 70px,100% 0,100% 100%,0 100%)}
+#stage::before{content:"";position:absolute;left:0;right:0;top:1048px;height:90px;z-index:7;background:#FF7A00;clip-path:polygon(0 84px,100% 14px,100% 0,0 70px)}
+#hdr .nm{font:800 52px/1.05 'BT','NST'}
+#pin{background:#FF7A00;color:#fff;font:800 40px/1.2 'BT','NST'}#pin .ic{color:#fff}
+#hook{top:1140px}
+#hook .h1{font:800 78px/1.2 'BT','NST';-webkit-text-stroke:0;text-shadow:0 4px 0 rgba(0,0,0,.25)}
+#hook .h2{background:#FF7A00;color:#fff;font:800 60px/1.2 'BT','NST';border-radius:0;clip-path:polygon(0 0,100% 0,96% 100%,0 100%);padding:10px 50px 0 26px}
+#mini{top:400px;background:#0F766E;border-left:10px solid #FF7A00;padding:12px 26px 4px 22px;border-radius:0 18px 18px 0;text-shadow:none;font:800 44px/1.3 'BT','NST'}
+.card{border-radius:20px}.card .ico{background:linear-gradient(180deg,#FF7A00,#E85D00)}.card .lb{color:#0F766E;font-family:'BT','NST'}.card .vl{color:#0B3D38}
+#cap{top:1420px;height:200px}
+.ph{-webkit-text-stroke:0;text-shadow:0 3px 0 rgba(0,0,0,.3);font:800 58px/1.3 'BT','NST'}
+.ph span.on{color:#FFB020}
+#sum .st{background:#0F766E;font-family:'BT','NST'}#sum .row .ic{color:#FF7A00}
+#end{background:rgba(11,61,56,.82)}#end .fol{background:#FF7A00}
+#mini{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#sum{top:580px}
+"""
+# TOPBARG (extra demo): TOPBAR layout in green / orange
+STYLES["TOPBARG"] = _TF + """
+body{--h1max:250;--acc:#FF7A00 !important;--yellow:#FF7A00;--navy:#0B3D38}
+#shade{background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.1) 16%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 70%,rgba(0,0,0,.35) 100%)}
 #hdr .nm,#hdr .sub{text-shadow:0 2px 6px rgba(0,0,0,.95)}
-#pin{background:#fff;color:#0A0A0A;border-radius:16px;border-left:12px solid #D7191F}#pin .ic{color:#D7191F}
-#hook{top:600px;background:#fff;border-radius:28px;border-top:16px solid #D7191F;padding:34px 40px 30px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
-#hook .h1{font:900 92px/1.15 'CT','NST';color:#0A0A0A;-webkit-text-stroke:0;text-shadow:none}
-#hook .h2{background:#0A0A0A;color:#FFD233;border-radius:12px;box-shadow:none;font-size:64px}
-#mini{background:#fff;color:#0A0A0A;border-left:12px solid #D7191F;border-radius:0 16px 16px 0;padding:12px 26px 4px 22px;text-shadow:none;font-size:40px}
-.card{background:#0A0A0A;border-radius:22px}.card .ico{background:#D7191F}.card .lb{color:#FFD233}.card .vl{color:#fff}
+#pin{background:#0B3D38;color:#fff;border-radius:0;border-left:10px solid #FF7A00}#pin .ic{color:#FF7A00}
+#hook{top:400px;left:0;right:0}
+#hook .h1{display:block;font:900 90px/1.2 'CT','NST';-webkit-text-stroke:0;text-shadow:none;color:#fff;background:#0F766E;padding:22px 48px 8px}
+#hook .h2{display:block;margin:0;border-radius:0;background:#FF7A00;color:#0B3D38;font:900 64px/1.2 'CT','NST';padding:14px 48px 4px;box-shadow:none}
+#mini{left:0;right:0;top:400px;background:#0F766E;border-left:0;padding:16px 48px 8px;text-shadow:none}
+.card{border-radius:0;background:#fff;border-bottom:8px solid #FF7A00}.card .ico{background:#0B3D38;color:#FF7A00}.card .lb{color:#0F766E}.card .vl{color:#0B3D38}
 #cap{left:48px;right:48px}
-.ph{-webkit-text-stroke:0;text-shadow:none;color:#0A0A0A;background:#fff;border-radius:22px;border-left:14px solid #D7191F;padding:18px 30px 8px;font-size:62px;box-shadow:0 16px 40px rgba(0,0,0,.45)}
-.ph span.on{color:#D7191F}
-#sum{border-radius:22px;border-top:12px solid #D7191F}#sum .st{background:#0A0A0A;color:#FFD233}
+.ph{text-align:center;-webkit-text-stroke:0;text-shadow:none;color:#0B3D38;background:#FF7A00;padding:16px 30px 6px;font-size:62px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.ph span.on{color:#0F766E}
+#sum{border-radius:0;border-top:10px solid #FF7A00}#sum .st{background:#0F766E}#sum .row .ic{color:#0F766E}
+#mini{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#sum{top:580px}
 """
+
 
 
 
@@ -910,7 +966,8 @@ function fitEl(el,maxH,min){{let fs=parseFloat(getComputedStyle(el).fontSize),n=
 window.fitAll=function(){{
   document.querySelectorAll('.ph').forEach(e=>fitEl(e,200,58));
   document.querySelectorAll('.card .vl').forEach(e=>fitEl(e,200,34));
-  fitEl(document.querySelector('#hook .h1'),360,56); fitEl(document.querySelector('#hook .h2'),210,48); if(document.querySelector('#hook .h3'))fitEl(document.querySelector('#hook .h3'),150,26);
+  const V=(n,d)=>parseFloat(getComputedStyle(document.body).getPropertyValue(n))||d;
+  fitEl(document.querySelector('#hook .h1'),V('--h1max',360),56); fitEl(document.querySelector('#hook .h2'),210,48); if(document.querySelector('#hook .h3'))fitEl(document.querySelector('#hook .h3'),150,26);
   fitEl(document.getElementById('mini'),124,30); document.querySelectorAll('#sum .v').forEach(e=>fitEl(e,104,26)); document.querySelectorAll('#sum .l').forEach(e=>fitEl(e,76,20)); fitEl(document.querySelector('#pin span'),70,28);
 }};
 </script></body></html>"""
