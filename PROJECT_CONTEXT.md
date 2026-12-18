@@ -88,6 +88,12 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-18 | `d07b882` | Reels: keep only the live design A, remove the unused designs |
+| 2026-12-18 | `4f82047` | stories shared / Instagram pause |
+| 2026-12-18 | `a72b00f` | stories shared / Instagram pause |
+| 2026-12-18 | `1943470` | stories shared / Instagram pause |
+| 2026-12-18 | `7bea058` | stories shared / Instagram pause |
+| 2026-12-18 | `bcfe436` | stories shared / Instagram pause |
 | 2026-12-18 | `6314100` | Manual link: one-time repost input (only the given link skips the duplicate check) |
 | 2026-12-18 | `4c326d4` | stories shared / Instagram pause |
 | 2026-12-18 | `c33e3be` | Power cut: Kovai Minnal pattern headline '<district> மாவட்டத்தில் <day> மின்தடை: <area> உள்ளிட்ட பகுதிகளில் <time>' (cover = part before ':'), no area-count line; advertise-with-us banner off (owner will enable later) |
@@ -112,10 +118,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-18 | `96e4a7c` | pick: picked news saved |
 | 2026-12-18 | `775e9ca` | pick: picked news saved |
 | 2026-12-18 | `f02862b` | pick: list sent |
-| 2026-12-18 | `2995ed1` | stories shared / Instagram pause |
-| 2026-12-18 | `c2d36ec` | facebook RN-544 |
-| 2026-12-18 | `6112fd9` | posted RN-544 |
-| 2026-12-18 | `0e1976a` | powercut: notices written |
-| 2026-12-18 | `b9e750d` | stories shared / Instagram pause |
-| 2026-12-18 | `02ff6a2` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
