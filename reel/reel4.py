@@ -111,6 +111,107 @@ body{font-family:'NST','CT',sans-serif;color:#fff;position:relative}
 STYLES = {"A": ""}      # owner 18 Dec: only the live design A; the unused designs (B, C, P, colour looks, news themes) were removed
 
 
+# ==== owner 18 Dec: four new news templates (samples for the owner's approval) - same voice, timing and facts as A; layout, font and
+# colours differ. TV = broadcast lower third, PAPER = light newspaper panel, GLASS = centred frosted glass, SPLIT = diagonal colour block.
+def _tpl_fonts():
+    out = []
+    av = R.NM / "@fontsource-variable" / "anek-tamil" / "files"      # condensed news cut (font-stretch 75 %)
+    for sub, rng in (("tamil", ""), ("latin", "unicode-range:U+0000-00FF,U+2022,U+2013,U+2014;")):
+        f = av / f"anek-tamil-{sub}-standard-normal.woff2"
+        if f.exists():
+            out.append(f"@font-face{{font-family:'AT';font-weight:100 800;font-stretch:75% 125%;src:url('file://{f}') format('woff2-variations');{rng}}}")
+    mm = HERE_REEL / "assets" / "fonts" / "MuktaMalar-ExtraBold.ttf"      # SIL OFL (reel/assets/fonts/OFL.txt)
+    if mm.exists():
+        out.append(f"@font-face{{font-family:'MM';font-weight:800;src:url('file://{mm}') format('truetype')}}")
+    return "\n".join(out) + R.ff("NSR", "noto-serif-tamil", [700, 800])
+
+
+HERE_REEL = Path(__file__).resolve().parent
+_TF = _tpl_fonts()
+STYLES["TV"] = _TF + """
+body{--acc:#D7191F !important;--yellow:#FFD233;--navy:#0A0A0A}
+#shade{background:linear-gradient(180deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.25) 18%,rgba(0,0,0,0) 34%,rgba(0,0,0,0) 46%,rgba(0,0,0,.55) 60%,rgba(0,0,0,.9) 100%)}
+#hdr{background:rgba(0,0,0,.82);padding:12px 26px 12px 14px;border-left:10px solid #D7191F}
+#hdr .nm{font:800 50px/1.05 'AT','NST';font-stretch:85%}
+#pin{background:#D7191F;color:#fff;border-radius:0;font:800 40px/1.2 'AT','NST'}#pin .ic{color:#FFD233}
+#hook{top:720px;left:0;right:0}
+#hook .h1{display:inline;font:800 96px/1.3 'AT','NST';font-stretch:80%;-webkit-text-stroke:0;text-shadow:none;color:#fff;background:#D7191F;
+  padding:8px 48px 0;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#hook .h2{display:block;width:fit-content;margin:26px 0 0;font:800 72px/1.2 'AT','NST';font-stretch:85%;background:#0A0A0A;color:#FFD233;border-radius:0;
+  padding:12px 48px 2px;border-left:16px solid #FFD233}
+#mini{left:0;right:0;top:405px;background:rgba(10,10,10,.88);border-left:16px solid #D7191F;padding:14px 40px 6px 30px;font:800 44px/1.3 'AT','NST';
+  font-stretch:90%;text-shadow:none}
+.card{border-radius:0;background:#0A0A0A;border-top:6px solid #D7191F}.card .ico{background:#D7191F}
+.card .lb{color:#FFD233;font-family:'AT','NST'}.card .vl{color:#fff;font-family:'AT','NST';font-stretch:90%}
+#cap{left:0;right:0;top:1180px;height:340px}
+.ph{text-align:center;-webkit-text-stroke:0;text-shadow:none;font:800 66px/1.3 'AT','NST';font-stretch:88%;background:rgba(10,10,10,.86);
+  padding:14px 40px 4px;border-bottom:8px solid #D7191F}
+.ph span.on{color:#FFD233}
+#stage::after{content:"__TICKER__";position:absolute;left:0;right:0;top:1548px;height:62px;z-index:9;background:#D7191F;color:#fff;
+  font:800 34px/62px 'AT','NST';font-stretch:90%;white-space:nowrap;overflow:hidden;padding-left:200px}
+#stage::before{content:"செய்திகள்";position:absolute;left:0;top:1548px;height:62px;width:190px;z-index:10;background:#FFD233;color:#0A0A0A;
+  font:800 34px/64px 'AT','NST';text-align:center}
+#sum{border-radius:0;background:#0A0A0A;border-top:8px solid #D7191F}#sum .st{background:#D7191F}#sum .row{border-top-color:#222}
+#sum .row .l{color:#9CA3AF}#sum .row .v{color:#fff}#sum .row .ic{color:#FFD233}
+#end{background:rgba(0,0,0,.72)}#end .send{border-radius:0}#end .fol{border-radius:0}
+"""
+STYLES["PAPER"] = _TF + """
+body{--acc:#8B1E2D !important;--yellow:#C9A24B;--navy:#1A1A1A;background:#F4EFE6}
+#stage{height:1060px;border-bottom:10px double #8B1E2D}
+.pic{height:1060px}
+#shade{background:linear-gradient(180deg,rgba(0,0,0,.70) 0%,rgba(0,0,0,.2) 16%,rgba(0,0,0,0) 30%);height:1060px}
+#hook{top:1090px}
+#hook .h1{font:800 76px/1.22 'NSR','NST';color:#1A1A1A;-webkit-text-stroke:0;text-shadow:none}
+#hook .h2{background:#8B1E2D;color:#fff;border-radius:4px;font:800 58px/1.2 'NSR','NST';box-shadow:none}
+#mini{top:1092px;right:56px;color:#1A1A1A;text-shadow:none;border-left-color:#8B1E2D;font:800 48px/1.3 'NSR','NST'}
+.card{border-radius:6px;border-left:12px solid #8B1E2D;background:#FFFDF8}.card .ico{background:#8B1E2D}.card .lb{color:#8B1E2D}.card .vl{color:#1A1A1A}
+#cap{top:1410px;height:210px;right:56px}
+.ph{-webkit-text-stroke:0;text-shadow:none;color:#1A1A1A;font:700 56px/1.32 'NST','CT'}
+.ph span.on{color:#8B1E2D;text-decoration:underline;text-decoration-thickness:6px;text-underline-offset:10px}
+#sum{border-radius:6px;background:#FFFDF8;border:2px solid #8B1E2D}#sum .st{background:#8B1E2D;font-family:'NSR','NST'}
+#end{background:rgba(244,239,230,.94)}#end .e1,#end .e4,#end .e5{color:#1A1A1A}#end .e4,#end .e5{background:rgba(139,30,45,.08)}
+#end .e3,#end .pl{color:#8B1E2D}#end img{border-color:#8B1E2D}#end .send{border:3px solid #1A1A1A;box-shadow:none}
+"""
+STYLES["GLASS"] = _TF + """
+body{--acc:#00A3D9 !important;--yellow:#7FE3FF;--navy:#06121F}
+#shade{background:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,0) 24%,rgba(0,0,0,0) 52%,rgba(0,0,0,.5) 70%,rgba(0,0,0,.85) 100%)}
+#hdr .nm{font:800 50px/1.05 'MM','NST'}
+#pin{left:0;right:0;margin:0 auto;width:fit-content;background:rgba(10,16,30,.55);color:#fff;border:2px solid rgba(255,255,255,.45);
+  backdrop-filter:blur(18px);font:800 40px/1.2 'MM','NST'}#pin .ic{color:#7FE3FF}
+#hook{text-align:center;top:660px}
+#hook .h1{font:800 108px/1.15 'MM','NST';-webkit-text-stroke:0;text-shadow:0 4px 30px rgba(0,0,0,.9),0 2px 6px rgba(0,0,0,.9)}
+#hook .h2{background:rgba(10,16,30,.6);color:#7FE3FF;border:2px solid rgba(127,227,255,.6);backdrop-filter:blur(16px);font:800 76px/1.2 'MM','NST';border-radius:20px}
+#mini{left:80px;right:80px;text-align:center;border-left:0;padding:0;font:800 46px/1.3 'MM','NST'}
+.card{left:90px;width:900px;background:rgba(8,12,24,.72);backdrop-filter:blur(22px);border:2px solid rgba(255,255,255,.35)}
+.card .ico{background:transparent;color:#7FE3FF}.card .lb{color:#7FE3FF;font-family:'MM','NST'}.card .vl{color:#fff;font-family:'MM','NST'}
+#cap{left:60px;right:60px}
+.ph{text-align:center;-webkit-text-stroke:9px #000;font:800 72px/1.3 'MM','NST'}
+.ph span.on{color:#FFE14D;text-shadow:0 0 28px rgba(255,225,77,.65)}
+#sum{background:rgba(8,12,24,.74);backdrop-filter:blur(24px);border:2px solid rgba(255,255,255,.3)}#sum .st{background:rgba(0,163,217,.85);font-family:'MM','NST'}
+#sum .row{border-top-color:rgba(255,255,255,.14)}#sum .row .l{color:#B9C6DA}#sum .row .v{color:#fff}#sum .row .ic{color:#7FE3FF}
+#end .send{background:rgba(255,255,255,.95)}
+"""
+STYLES["SPLIT"] = _TF + """
+body{--acc:#FF7A00 !important;--yellow:#FFB020;--navy:#0B3D38}
+#shade{background:linear-gradient(180deg,rgba(0,0,0,.7) 0%,rgba(0,0,0,.2) 18%,rgba(0,0,0,0) 34%)}
+#stage::after{content:"";position:absolute;left:0;right:0;top:1000px;bottom:0;z-index:6;background:linear-gradient(160deg,#0F766E,#0B4F4A);
+  clip-path:polygon(0 90px,100% 0,100% 100%,0 100%)}
+#stage::before{content:"";position:absolute;left:0;right:0;top:986px;height:110px;z-index:7;background:#FF7A00;clip-path:polygon(0 104px,100% 14px,100% 0,0 90px)}
+#hdr .nm{font:800 52px/1.05 'BT','NST'}
+#pin{background:#FF7A00;color:#fff;font:800 40px/1.2 'BT','NST'}#pin .ic{color:#fff}
+#hook{top:1100px}
+#hook .h1{font:800 80px/1.2 'BT','NST';-webkit-text-stroke:0;text-shadow:0 4px 0 rgba(0,0,0,.25)}
+#hook .h2{background:#FF7A00;color:#fff;font:800 60px/1.2 'BT','NST';border-radius:0;clip-path:polygon(0 0,100% 0,96% 100%,0 100%);padding:10px 50px 0 26px}
+#mini{top:400px;background:#0F766E;border-left:10px solid #FF7A00;padding:12px 26px 4px 22px;border-radius:0 18px 18px 0;text-shadow:none;font:800 44px/1.3 'BT','NST'}
+.card{border-radius:20px}.card .ico{background:linear-gradient(180deg,#FF7A00,#E85D00)}.card .lb{color:#0F766E;font-family:'BT','NST'}.card .vl{color:#0B3D38}
+#cap{top:1410px;height:210px}
+.ph{-webkit-text-stroke:0;text-shadow:0 3px 0 rgba(0,0,0,.3);font:800 58px/1.3 'BT','NST'}
+.ph span.on{color:#FFB020}
+#sum .st{background:#0F766E;font-family:'BT','NST'}#sum .row .ic{color:#FF7A00}
+#end{background:rgba(11,61,56,.82)}#end .fol{background:#FF7A00}
+"""
+
+
 
 def views_test_cfg():
     try:
@@ -748,7 +849,7 @@ def build_html(spec, shots, sents, caps, hook_end, end_t, total, page):
     style = reel_style(spec)
     tag = ai_tag_on(spec)
     low = "#hook{top:900px}#hook .h1{font-size:88px}" if views_test_cfg().get("hook_low") else ""      # owner 27 Nov: headline under the picture's subject, not on it
-    html_ = f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}{STYLES.get(style, "")}{low}{AI_TAG_CSS if tag else ""}</style></head><body style="--acc:{acc}">
+    html_ = f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}{STYLES.get(style, "").replace("__TICKER__", E(page.get("ticker", "")))}{low}{AI_TAG_CSS if tag else ""}</style></head><body style="--acc:{acc}">
 <div id="stage">{imgs}</div><div id="shade"></div><div id="flash"></div>
 <img id="plogo" src="{logo}">{AI_TAG_HTML if tag else ""}
 <div id="hdr"><div><div class="nm">{page['name']}</div>
