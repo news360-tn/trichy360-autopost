@@ -3,147 +3,272 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinamalar.com/news/business-general-news/tire-retreading-fee-increased-by-rs-3000-in-6-months/4406631",
-  "manual link added: https://www.dinamalar.com/news/business-general-news/coconut-fibre-coir-industry-cut-by-changing-times/4406627",
-  "manual link added: https://www.dailythanthi.com/news/tamilnadu/new-flight-service-between-trichy-and-malaysia",
+  "manual link added: https://www.thanthitv.com/news/tamilnadu/grandsons-violent-act-while-under-the-influence-of-alcohol",
+  "manual link added: https://www.dailythanthi.com/news/tamilnadu/31-year-old-man-gives-a-new-lease-on-life-to-5-people-even-in-death",
+  "manual link added: https://tamil.oneindia.com/news/trichirappalli/police-complaint-over-defamatory-video-alleging-bribery-by-musiri-tvk-mla-m-vignesh-854271.html",
   "candidate filter: collected=3",
   "to write: 3 Trichy district candidates (max 3 stories)",
   "round: top 3 of 3 candidates",
   "candidates waiting: 3 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.dailythanthi.com/news/tamilnadu/new-flight-servi",
-  "try (N) manual=True: https://www.dinamalar.com/news/business-general-news/coconut",
-  "try (N) manual=True: https://www.dinamalar.com/news/business-general-news/tire-re",
-  "NOT filed (N) டயர் ரீட்ரெடிங் கட்டணம் 6 மாதத்தில் ரூ.3,000 உயர்வ: not Trichy district news (the story's first lines name another place and no Trichy place)",
+  "try (N) manual=True: https://tamil.oneindia.com/news/trichirappalli/police-compla",
+  "try (N) manual=True: https://www.dailythanthi.com/news/tamilnadu/31-year-old-man-",
+  "try (N) manual=True: https://www.thanthitv.com/news/tamilnadu/grandsons-violent-a",
   "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
   "posting job started at once",
-  "NOT filed (N) கால மாற்றத்தில் ‘அறுந்து’ போன தென்னை நார் கயிறு தொ: not Trichy district news (the story's first lines name another place and no Trichy place)",
-  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 1}, time left 78 min",
-  "filed: 1 Trichy district stories (target 3), reels only",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 5})",
+  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 3}, time left 78 min",
+  "filed: 3 Trichy district stories (target 3), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":1,\"updated\":2}"
+  "All News sheet: {\"ok\":true,\"added\":3,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
+  "too large for groq/openai/gpt-oss-120b - skipped for 30 min",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
   "too large for groq/openai/gpt-oss-120b - skipped for 30 min",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~21893 tokens, model takes 4096 - not sent",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
   "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_",
   "too large for groq/openai/gpt-oss-20b - skipped for 30 min",
   "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_",
   "too large for groq/openai/gpt-oss-20b - skipped for 30 min",
   "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
+  "ok gemini/gemini-3-flash-preview (9s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3486 tokens, model takes 4096 - not sent",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~4037 tokens, model takes 4096 - not sent",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Please reduce the length of the messages or completion.\",\"type\":\"invalid_reque",
+  "too large for groq/allam-2-7b - skipped for 30 min",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' fo",
-  "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "ok anthropic/claude-haiku-5-5",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3034 tokens, model takes 4096 - not sent",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3456 tokens, model takes 4096 - not sent",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~2622 tokens, model takes 4096 - not sent",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
+  "ok anthropic/claude-haiku-5-5"
  ],
  "stories": [
   {
-   "tamil_headline": "திருச்சியிலிருந்து பினாங்குக்கு புதிய விமான சேவை: ஜனவரி 7 முதல்",
-   "english_headline": "New flight from Trichy to Penang, Malaysia starts 7 January",
-   "category": "Roads & Transport",
-   "location": "Trichy airport, Trichy district",
+   "tamil_headline": "துவரங்குறிச்சி அருகே பேரன் கல்லால் தாக்கியதில் தாத்தா உயிரிழப்பு",
+   "english_headline": "Grandson arrested after grandfather dies from stone attack near Thuvarankurichi, Trichy district",
+   "category": "Crime & Safety",
+   "location": "Thuvarankurichi, Trichy district",
    "importance": "Medium",
-   "scope": "district",
+   "scope": "local",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "புதிய விமான சேவை",
-    "loc": "திருச்சி விமான நிலையம்",
-    "hl1": "திருச்சி–பினாங் புதிய விமான சேவை",
-    "hl2": "ஜனவரி 7 முதல் தொடக்கம்",
+    "cat": "கொலை வழக்கு",
+    "loc": "துவரங்குறிச்சி",
+    "hl1": "துவரங்குறிச்சி அருகே தாத்தா உயிரிழப்பு",
+    "hl2": "பேரன் கைது",
     "slides": [
      {
-      "title": "எப்போது தொடங்கும்?",
+      "title": "என்ன நடந்தது?",
       "lines": [
-       "ஜனவரி <b>7</b> முதல் சேவை தொடங்கப்பட உள்ளது",
-       "திருச்சி விமான நிலையத்திலிருந்து மலேசியாவின் பினாங் நகருக்கு",
-       "புதிய சேவை திருச்சி விமான நிலையத்தில் தொடங்குகிறது"
+       "துவரங்குறிச்சி அருகே மதுபோதையில் ஏற்பட்ட தகராறில் சம்பவம்",
+       "பேரன் பிரகாஷ் கல்லால் தாக்கியதில் தாத்தா வீரமலை படுகாயம்",
+       "சிகிச்சை பலனின்றி வீரமலை உயிரிழந்தார்"
       ]
      },
      {
-      "title": "நேர விவரம்",
+      "title": "பின்னணி",
       "lines": [
-       "பினாங்கிலிருந்து இரவு <b>10.40</b> மணிக்குப் புறப்படும்",
-       "திருச்சிக்கு இந்திய நேரப்படி இரவு <b>11.45</b> மணிக்கு வந்து சேரும்",
-       "திருச்சியிலிருந்து நள்ளிரவு <b>12.45</b> மணிக்குப் புறப்படும்"
+       "பிரகாஷ் சொத்தில் பங்கு கேட்டு அடிக்கடி தகராறில்",
+       "அக்கியம்பட்டியைச் சேர்ந்தவர் வீரமலை",
+       "மருத்துவமனையில் சேர்க்கப்பட்ட பின்னர் உயிரிழந்தார்"
       ]
      },
      {
-      "title": "பினாங்கு சேருமிடம்",
+      "title": "போலீஸ் நடவடிக்கை",
       "lines": [
-       "பினாங்கு விமான நிலையத்தை காலை <b>7</b> மணிக்குச் சென்றடையும்",
-       "மேலும் <b>2</b> புதிய விமான சேவைகள் தொடங்கப்பட உள்ளன",
-       "சுற்றுலாப் பயணிகள் வருகை அதிகரிக்கும் என எதிர்பார்ப்பு"
+       "போலீசார் பிரகாஷை கைது செய்துள்ளனர்",
+       "கைது செய்யப்பட்ட பிரகாஷ் சிறையில் அடைக்கப்பட்டார்",
+       "வழக்கு விசாரணை நடைபெற்று வருகிறது"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சி விமான நிலையத்திலிருந்து மலேசியாவின் பினாங்குக்கு புதிய விமான சேவை ஜனவரி 7ஆம் தேதி தொடங்கப்பட உள்ளது. இந்த விமானம் பினாங்கிலிருந்து இரவு 10.40 மணிக்குப் புறப்பட்டு, இந்திய நேரப்படி இரவு 11.45 மணிக்கு திருச்சி விமான நிலையத்தை வந்தடையும். பின்னர் திருச்சியிலிருந்து இந்திய நேரப்படி நள்ளிரவு 12.45 மணிக்குப் புறப்பட்டு, காலை 7 மணிக்கு பினாங் விமான நிலையத்தைச் சென்றடையும். திருச்சி விமான நிலையத்திலிருந்து மேலும் 2 புதிய விமான சேவைகள் தொடங்கப்பட உள்ளன. இது திருச்சி விமான நிலைய வளர்ச்சியின் ஒரு பகுதியாகக் கருதப்படுகிறது. இந்த சேவையால் சுற்றுலாப் பயணிகளின் வருகை அதிகரிக்கும் என பேட்டிக் ஏர் நிறுவன அதிகாரி சுரேஷ் தெரிவித்தார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "✈️ திருச்சி–பினாங் இடையே ஜனவரி 7 முதல் புதிய விமான சேவை\n🕘 பினாங்கிலிருந்து இரவு 10.40 மணிக்குப் புறப்பட்டு, இந்திய நேரப்படி இரவு 11.45 மணிக்கு திருச்சியை வந்தடையும்.\n\n📰 முழு விவரம்:\nதிருச்சி விமான நிலையத்திலிருந்து மலேசியாவின் பினாங் நகருக்கு புதிய விமான சேவை அடுத்த மாதம் (ஜனவரி) 7ஆம் தேதி முதல் தொடங்கப்பட உள்ளது.\n\n🕛 திருச்சியிலிருந்து இந்திய நேரப்படி நள்ளிரவு 12.45 மணிக்குப் புறப்பட்டு, காலை 7 மணிக்கு பினாங் விமான நிலையத்தைச் சென்றடையும்.\n🛫 திருச்சி விமான நிலையத்திலிருந்து மேலும் 2 புதிய விமான சேவைகள் தொடங்கப்பட இருப்பது விமான நிலைய வளர்ச்சியின் ஒரு அங்கமாகக் கருதப்படுகிறது.\n🧳 இந்த சேவையால் சுற்றுலாப் பயணிகளின் வருகை அதிகரித்து, அதிக பயணிகள் பயன்பெறுவர் என பேட்டிக் ஏர் நிறுவன அதிகாரி சுரேஷ் தெரிவித்தார்.\nTrichy-Penang flight from 7 January | Trichy news\n📍 திருச்சி விமான நிலையம், திருச்சி மாவட்டம் | 18 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyAirport #TrichyNews #திருச்சி",
-   "prompts": "A passenger jet with its nose toward the terminal stands on the apron of Trichy airport in early morning light, a few ground staff in uniform walking near its wing, while a clear deep-blue sky with soft clouds stretches above the runway. The place is the Trichy airport apron and passenger terminal building with glass facade, a control tower in the background, and a neat runway edged with green grass and palm trees. Passengers are seen only as small figures far away, walking toward the boarding gate, seen from behind. Objects: the aircraft fuselage, its wing and engine, the boarding bridge, baggage carts and a tractor parked near the terminal. The light is bright golden sun with warm highlights and rich shadows, colours vivid: white aircraft, red-and-blue terminal accents, green lawn. The mood is hopeful and fresh. Shot with a professional DSLR, 35 mm, eye level, the aircraft large and centred against the terminal, with a clean simple foreground of tarmac. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of an airline boarding gate counter at Trichy airport, with a neat row of blue-cushioned waiting chairs and a polished tiled floor reflecting bright ceiling light. In the centre a boarding pass scanner and a stanchion queue rope, with a single passenger from behind, wearing a colourful saree, holding a small travel bag while waiting in line. The place is the departure hall of the Trichy airport terminal with tall windows showing the sunlit apron outside. Objects: a travel suitcase on wheels, a rolling trolley, the glossy counter top and a stack of boarding passes. Time is midday with bright natural daylight streaming through the glass, vivid colours: teal seats, warm wooden panelling, golden sunlight on the floor. Mood is calm and welcoming. Professional DSLR, 35 mm, slightly high angle, the counter and passenger large and centred with a clean foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dailythanthi.com/news/tamilnadu/new-flight-service-between-trichy-and-malaysia",
-   "published": "2026-12-18T02:23:48Z",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 11 attempt(s), 1 validator problem(s)",
+   "reel_script": "துவரங்குறிச்சி அருகே மதுபோதையில் பேரன் தாக்கியதில் தாத்தா உயிரிழந்தார். மதுபோதையில் ஏற்பட்ட வாக்குவாதத்தில் பேரன் பிரகாஷ் கல்லால் தாக்கியதாக போலீசார் தெரிவித்தனர். படுகாயமடைந்த வீரமலை மருத்துவமனையில் சேர்க்கப்பட்டார். அங்கு சிகிச்சை பலனின்றி அவர் உயிரிழந்தார். அக்கியம்பட்டியைச் சேர்ந்த வீரமலையின் பேரன் பிரகாஷ், சொத்தில் பங்கு கேட்டு அடிக்கடி தகராறில் ஈடுபட்டு வந்ததாகத் தெரிகிறது. போலீசார் பிரகாஷைக் கைது செய்து சிறையில் அடைத்துள்ளனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 துவரங்குறிச்சி அருகே மதுபோதையில் பேரன் தாக்கியதில் தாத்தா உயிரிழப்பு\n👮 நடவடிக்கை: போலீசார் பிரகாஷைக் கைது செய்து சிறையில் அடைத்துள்ளனர். கொலை வழக்காகப் போலீசார் விசாரணை நடத்தி வருகின்றனர்.\n📍 இடம்: துவரங்குறிச்சி அருகே\n\n📰 முழு விவரம்:\nமதுபோதையில் ஏற்பட்ட வாக்குவாதத்தில் பேரன் பிரகாஷ் கல்லால் தாக்கியதில் அவரது தாத்தா வீரமலை படுகாயமடைந்தார். அவர் மருத்துவமனையில் சேர்க்கப்பட்டார். சிகிச்சை பலனின்றி வீரமலை உயிரிழந்தார். அக்கியம்பட்டியைச் சேர்ந்த வீரமலையின் பேரன் பிரகாஷ், சொத்தில் பங்கு கேட்டு அடிக்கடி தகராறில் ஈடுபட்டு வந்ததாகக் கூறப்படுகிறது.\n\nThuvarankurichi grandfather killed, grandson arrested | Trichy news\n📍 துவரங்குறிச்சி, திருச்சி மாவட்டம் | 18 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Thuvarankurichi #கொலை #TrichyNews",
+   "prompts": "A police jeep parked on a quiet village street near Thuvarankurichi in Trichy district, two police constables in khaki uniform standing beside it, seen from behind at a distance. Behind them a traditional tiled-roof house with a low brick compound wall and a green neem tree. The village street is clean dirt road with a few villagers standing far away in small groups, a woman in a cream saree and a man in a white veshti, not facing the camera. Calm, respectful mood: soft late-afternoon daylight, muted warm tones with gentle shadows, still crisp and clear. Clear pale-blue sky with a few clouds. Shot on a professional DSLR, 35 mm, eye level, the jeep large and in the centre, a clean simple foreground of dry earth and a small stone on the road. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of a rough grey stone lying on a bare dirt floor in front of a faded red-painted wooden door of a simple village house, with a rolled green plastic mat and a steel water pot in the background. Soft natural daylight from one side, gentle shadows, muted and respectful tones, with some warmth from the earthy colours. No people visible, no blood. Clear sky light coming in from the courtyard. Shot on a professional DSLR, 35 mm, slightly high angle, the stone large and in the centre with a clean foreground of swept earth. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.thanthitv.com/news/tamilnadu/grandsons-violent-act-while-under-the-influence-of-alcohol",
+   "published": "",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 0 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261218/5d5de197c4f6e1d0.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261218/3e1207e2eca9a00d.jpg#ai"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261218/6bb23c984ae5302c.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261218/51ede18fadc797c8.jpg#ai"
+   ]
+  },
+  {
+   "tamil_headline": "கோவையில் மூளைச்சாவு அடைந்த இளைஞரின் உறுப்புகள் தானம்: 5 பேருக்கு மறுவாழ்வு",
+   "english_headline": "Coimbatore: organs of 31-year-old brain-dead youth donated, giving new life to 5 patients",
+   "category": "Health",
+   "location": "Coimbatore, Coimbatore district",
+   "importance": "Medium",
+   "scope": "local",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "உறுப்பு தானம்",
+    "loc": "கோவை",
+    "hl1": "கோவையில் உறுப்புகள் 5 பேருக்கு மறுவாழ்வு",
+    "hl2": "இளைஞரின் தானம்",
+    "slides": [
+     {
+      "title": "என்ன நடந்தது?",
+      "lines": [
+       "கோவை சிங்காநல்லூர் வேலன் நகரைச் சேர்ந்த யோகானந்தன்",
+       "2025 ஜூலை 1 இரவு கோவை - திருச்சி சாலையில் விபத்தில்",
+       "தலையில் பலத்த காயம்; கே.ஜி. ஆஸ்பத்திரியில் சிகிச்சை"
+      ]
+     },
+     {
+      "title": "மூளைச்சாவு",
+      "lines": [
+       "ஜூலை 4 மதியம் 2.14 மணிக்கு மூளைச்சாவு என அறிவிப்பு",
+       "டாக்டரான சகோதரி சகானா, உறுப்பு தானத்தை விளக்கினார்",
+       "குடும்பத்தினர் உறுப்பு தானத்துக்கு சம்மதம்"
+      ]
+     },
+     {
+      "title": "5 பேருக்கு",
+      "lines": [
+       "ஜூலை 5 அன்று இதயம், கல்லீரல், சிறுநீரகங்கள் எடுக்கப்பட்டன",
+       "அரசு விதிமுறைப்படி தேவைப்பட்ட <b>5 நோயாளிகளுக்கு</b> பொருத்தம்",
+       "மருத்துவக் குழு இறுதி மரியாதை செலுத்தி உடலை ஒப்படைத்தது"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "கோவையில் மூளைச்சாவு அடைந்த இளைஞரின் உறுப்புகள் தானம் செய்யப்பட்டதால் 5 நோயாளிகளுக்கு மறுவாழ்வு கிடைத்துள்ளது. சிங்காநல்லூர் வேலன் நகரைச் சேர்ந்த யோகானந்தன், 2025 ஜூலை 1ஆம் தேதி இரவு கோவை - திருச்சி சாலையில் விபத்தில் சிக்கி தலையில் பலத்த காயம் அடைந்தார். கே.ஜி. ஆஸ்பத்திரியில் சிகிச்சை அளிக்கப்பட்டது. ஜூலை 4ஆம் தேதி மதியம் 2.14 மணிக்கு அவர் மூளைச்சாவு அடைந்ததாக மருத்துவர்கள் அறிவித்தனர். அதே மருத்துவமனையில் டாக்டராகப் பணியாற்றும் அவரது சகோதரி சகானா, உறுப்பு தானத்தின் முக்கியத்துவத்தை குடும்பத்தினருக்கு எடுத்துரைத்தார். குடும்பத்தினர் சம்மதம் தெரிவித்தனர். ஜூலை 5ஆம் தேதி இதயம், கல்லீரல், சிறுநீரகங்கள் எடுக்கப்பட்டு, அரசு விதிமுறைப்படி தேவைப்பட்ட 5 நோயாளிகளுக்கு பொருத்தப்பட்டன. பின்னர் மருத்துவக் குழுவினர் இறுதி மரியாதை செலுத்தி, உடலைக் குடும்பத்தினரிடம் ஒப்படைத்தனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🫀 கோவையில் மூளைச்சாவு அடைந்த இளைஞரின் உறுப்புகள் தானம்: 5 பேருக்கு மறுவாழ்வு\n\n📰 முழு விவரம்:\nகோவை சிங்காநல்லூர் வேலன் நகரைச் சேர்ந்த யோகானந்தன், 2025 ஜூலை 1ஆம் தேதி இரவு 11 மணியளவில் கோவை - திருச்சி சாலையில் மோட்டார் சைக்கிளில் சென்றபோது விபத்தில் சிக்கினார். தலையில் பலத்த காயம் ஏற்பட்டது. கே.ஜி. ஆஸ்பத்திரியில் தீவிர சிகிச்சை அளிக்கப்பட்டும் பலனின்றி, ஜூலை 4ஆம் தேதி மதியம் 2.14 மணிக்கு மூளைச்சாவு அடைந்ததாக அறிவிக்கப்பட்டது.\n🩺 அதே மருத்துவமனையில் டாக்டராகப் பணியாற்றும் சகோதரி சகானா, உறுப்பு தானத்தின் முக்கியத்துவத்தை குடும்பத்தினருக்கு எடுத்துரைத்தார். குடும்பத்தினர் சம்மதம் தெரிவித்தனர்.\n❤️ ஜூலை 5ஆம் தேதி இதயம், கல்லீரல், சிறுநீரகங்கள் உள்ளிட்ட உறுப்புகள் அறுவை சிகிச்சை மூலம் எடுக்கப்பட்டு, அரசு விதிமுறைப்படி தேவைப்பட்ட 5 நோயாளிகளுக்கு பொருத்தப்பட்டன.\n🙏 கே.ஜி. ஆஸ்பத்திரி தலைவர் டாக்டர் ஜி.பக்தவத்சலம் மற்றும் மருத்துவக் குழுவினர் மலர்வளையம் வைத்து இறுதி மரியாதை செலுத்தி, உடலைக் குடும்பத்தினரிடம் ஒப்படைத்தனர்.\n\nOrgan donation saves 5 lives in Coimbatore | Trichy news\n📍 கோவை | 18 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Coimbatore #உறுப்புதானம் #TrichyNews",
+   "prompts": "A group of doctors in white coats and green surgical scrubs stand quietly beside a hospital bed in a bright operating theatre in Coimbatore, one of them gently placing a garland of white and orange flowers near a draped patient. Seen from behind and at a distance, the medical team holds the moment with calm respect. Surgical lamps and stainless steel trolleys fill the clean room, with a tall window letting in soft morning daylight. The walls are pale green and the scrubs a deep green, with a few warm marigolds and white jasmine for colour. Mood is solemn and respectful, with softer daylight and muted tones while staying sharp and clear. Shot on a professional DSLR, 35 mm, eye level, the main group large and in the centre with a clean simple foreground of the bed rail. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dailythanthi.com/news/tamilnadu/31-year-old-man-gives-a-new-lease-on-life-to-5-people-even-in-death",
+   "published": "2026-12-18T05:43:56Z",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 0 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261218/5f916703f91e0b97.jpg#ai"
+   ]
+  },
+  {
+   "tamil_headline": "முசிறி தவெக எம்எல்ஏ மீது அவதூறு வீடியோ: புகார் அளிப்பு",
+   "english_headline": "Complaint filed over defamatory videos alleging bribery against Musiri TVK MLA M. Vignesh",
+   "category": "Government & Services",
+   "location": "Musiri, Trichy district",
+   "importance": "Medium",
+   "scope": "local",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "அரசியல் புகார்",
+    "loc": "முசிறி",
+    "hl1": "முசிறி எம்எல்ஏ மீது அவதூறு வீடியோ",
+    "hl2": "போலீசில் புகார் அளிப்பு",
+    "slides": [
+     {
+      "title": "என்ன நடந்தது?",
+      "lines": [
+       "முசிறி தவெக எம்எல்ஏ எம். விக்னேஷ் லஞ்சம் பெற்றதாக சமூக",
+       "இந்த வீடியோக்கள் அவதூறு என தவெகவினர் புகார் அளித்தனர்",
+       "முசிறி காவல் ஆய்வாளர் சிவக்குமாரிடம் மனு அளிக்கப்பட்டது"
+      ]
+     },
+     {
+      "title": "குற்றச்சாட்டு",
+      "lines": [
+       "6 மாதத்தில் புதிதாக பிஎம்டபிள்யூ கார்",
+       "கல் குவாரிகள், கிரஷர்களில் மாதந்தோறும் கமிஷன் பெறுவதாகவும்",
+       "எம்எல்ஏ இவை அனைத்தையும் மறுத்துள்ளார்"
+      ]
+     },
+     {
+      "title": "புகாரில் கோரிக்கை",
+      "lines": [
+       "வீடியோ வெளியிட்டவர்கள் மீது விசாரணை நடத்த வலியுறுத்தல்",
+       "அவர்களின் சமூக வலைதளப் பக்கங்களை முடக்க வேண்டும் என மனுவில்",
+       "50-க்கும் மேற்பட்ட கட்சியினர் மனு அளித்தனர்"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "முசிறி எம்எல்ஏ விக்னேஷ் லஞ்சம் பெற்றதாக சமூக வலைதளங்களில் வீடியோக்கள் பரவின. இதையடுத்து தவெகவினர் முசிறி காவல் நிலையத்தில் புகார் மனு அளித்தனர். எம்எல்ஏ 6 மாதத்தில் புதிதாக பிஎம்டபிள்யூ கார் வாங்கியதாகவும், கல் குவாரிகள், கிரஷர்களில் மாதந்தோறும் கமிஷன் பெறுவதாகவும் வீடியோக்களில் குற்றம்சாட்டப்பட்டது. இவை அனைத்தும் உண்மைக்கு புறம்பானவை என எம்எல்ஏ விக்னேஷ் மறுத்துள்ளார். அவதூறு வீடியோ வெளியிட்டவர்கள் மீது விசாரணை நடத்தி, சட்டப்படி நடவடிக்கை எடுக்க வேண்டும் என மனுவில் கோரப்பட்டுள்ளது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🏛️ முசிறி எம்எல்ஏ மீது அவதூறு வீடியோ: போலீசில் புகார் அளிப்பு\n\n📰 முழு விவரம்:\nமுசிறி தமிழக வெற்றி கழக (தவெக) எம்எல்ஏ எம். விக்னேஷ் லஞ்சம் பெற்றதாக சமூக வலைதளங்களில் வீடியோக்கள் வெளியாகின.\nஅதில், முசிறி எம்எல்ஏ விக்னேஷ், 6 மாதத்தில் புதிதாக பிஎம்டபிள்யூ கார் வாங்கிவிட்டார் என்றும், தொகுதிக்குட்பட்ட கல் குவாரிகள் மற்றும் கிரஷர்களில் மாதந்தோறும் கமிஷன் பெறுகிறார் என்றும் குற்றம்சாட்டப்பட்டது.\nஇவை அனைத்தும் உண்மைக்கு புறம்பான அவதூறுகள் என எம்எல்ஏ விக்னேஷ் மறுத்துள்ளார். தனக்கு சொந்த கன்ஸ்ட்ரக்ஷன் நிறுவனம் மற்றும் ஷேர் மார்க்கெட் முதலீடுகளில் இருந்து போதுமான வருமானம் கிடைப்பதாகவும், ஆறு மாதத்தில் யாரிடமும் ஒரு ரூபாய் கூட லஞ்சம் வாங்கவில்லை என்றும் அவர் கூறினார்.\nஇதையடுத்து, திருச்சி புறநகர் வடக்கு மாவட்டச் செயலாளர் ஜகன்மோகன் தலைமையில் தவெகவினர் முசிறி காவல் ஆய்வாளர் சிவக்குமாரிடம் புகார் மனு அளித்தனர். வீடியோக்களை வெளியிட்டு பரப்பியவர்கள் மீது உரிய விசாரணை நடத்தி, அவர்களின் சமூக வலைதளப் பக்கங்களை முடக்கி, சட்டப்படி குற்றவியல் நடவடிக்கை எடுக்க வேண்டும் என மனுவில் வலியுறுத்தப்பட்டுள்ளது.\nவீடியோக்கள் பரவுவதால் தொகுதி மக்களிடையே அதிர்ச்சியும் மன உளைச்சலும் ஏற்படுவதுடன், பொது அமைதிக்கும் பாதிப்பு ஏற்படலாம் என மனுவில் தெரிவிக்கப்பட்டுள்ளது.\nமுசிறி தொகுதி தவெக நிர்வாகிகள் மற்றும் கட்சியினர் 50-க்கும் மேற்பட்டோர் மனு அளித்தனர்.\n\nMusiri TVK MLA defamation videos complaint | Trichy news\n📍 முசிறி, திருச்சி மாவட்டம் | 18 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Musiri #TrichyNews #திருச்சி",
+   "prompts": "Inside a police station in Musiri town, a group of TVK party functionaries in white shirts and dhotis stands before a wooden counter as a khaki-uniformed police inspector receives a written complaint petition from a senior party office-bearer. Seen from slightly behind the group, the main subject, the petition held out across the counter, sits large and central in the frame. The police station is a modest government building with a tiled floor, a tall window letting in bright morning light, a wall calendar, and wooden benches along the wall. Several party members, a few holding folded papers and one holding a mobile phone, stand close together, some with red-and-green TVK flags tucked nearby. Warm daylight streams through the window, creating strong light and shadow across the tiled floor. The colours are vivid but natural: white shirts, a khaki uniform, a deep green wall, a bright red flag. The mood is serious and calm. Taken with a professional DSLR, 35 mm lens, at eye level, clean foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of the complaint petition itself, lying on a wooden desk at a police station counter in Musiri. The pages of the handwritten petition are neatly stacked, with a blue ballpoint pen resting across the top sheet and a few loose papers beneath. Beside the papers sits a black mobile phone and a small steel water tumbler. In the soft background, out of focus, the sleeve of a khaki police uniform and the edge of a TVK flag in red and green are visible. Morning sunlight from a window falls across the desk, giving crisp detail, strong highlights and gentle shadows on the paper. The colours are rich: warm cream paper, deep blue ink, the green and red flag at the edge. The mood is calm and official. Taken with a professional DSLR, 35 mm lens, slightly high angle, the main subject large and centred. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://tamil.oneindia.com/news/trichirappalli/police-complaint-over-defamatory-video-alleging-bribery-by-musiri-tvk-mla-m-vignesh-854271.html",
+   "published": "2026-12-18T11:39:26+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script has 60 words; need 66-103 (the key facts once each, in about 40-60 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261218/035da88fe6595b04.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261218/abdfe045b6a5f030.jpg#ai"
    ]
   }
  ]
