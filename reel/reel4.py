@@ -108,7 +108,43 @@ body{font-family:'NST','CT',sans-serif;color:#fff;position:relative}
 #end .pl{font:800 44px 'NST','CT';color:var(--yellow)}
 """
 
-STYLES = {"A": ""}      # owner 18 Dec: only the live design A; the unused designs (B, C, P, colour looks, news themes) were removed
+STYLES = {"A": ""}
+# owner 18 Dec: the 2nd live design - red / yellow / black / white over the full picture (reels take turns: A, FULL, FULLG)
+STYLES["FULL"] = """
+body{--h1max:200;--acc:#D7191F !important;--yellow:#FFD233;--navy:#0A0A0A}
+#shade{background:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.15) 18%,rgba(0,0,0,0) 34%,rgba(0,0,0,0) 52%,rgba(0,0,0,.55) 68%,rgba(0,0,0,.82) 100%)}
+#hdr .nm{font:800 52px/1.05 'BT','NST'}
+#pin{background:#FFD233;color:#0A0A0A;font:800 40px/1.2 'BT','NST'}#pin .ic{color:#D7191F}
+#hook{top:1080px}
+#hook .h1{font:800 78px/1.2 'BT','NST';-webkit-text-stroke:0;text-shadow:0 4px 14px rgba(0,0,0,.9);color:#fff}
+#hook .h2{background:#FFD233;color:#0A0A0A;font:800 60px/1.2 'BT','NST';border-radius:0;clip-path:polygon(0 0,100% 0,96% 100%,0 100%);padding:10px 50px 0 26px}
+#mini{top:400px;background:#D7191F;border-left:10px solid #FFD233;padding:12px 26px 4px 22px;border-radius:0 18px 18px 0;text-shadow:none;font:800 44px/1.3 'BT','NST'}
+.card{border-radius:20px;background:#fff}.card .ico{background:#D7191F}.card .lb{color:#D7191F;font-family:'BT','NST'}.card .vl{color:#0A0A0A}
+#cap{top:1420px;height:200px}
+.ph{-webkit-text-stroke:0;text-shadow:0 3px 12px rgba(0,0,0,.95),0 0 24px rgba(0,0,0,.6);font:800 58px/1.3 'BT','NST';color:#fff}
+.ph span.on{color:#FFD233}
+#sum{background:#fff}#sum .st{background:#D7191F;font-family:'BT','NST'}#sum .row .ic{color:#D7191F}#sum .row .v{color:#0A0A0A}
+#end{background:rgba(5,5,5,.82)}#end .fol{background:#D7191F}#end .pl,#end .e3{color:#FFD233}
+#mini{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#sum{top:580px}
+"""
+# owner 18 Dec: the 3rd live design - the green / orange colours over the full picture
+STYLES["FULLG"] = """
+body{--h1max:200;--acc:#FF7A00 !important;--yellow:#FFB020;--navy:#0B3D38}
+#shade{background:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.15) 18%,rgba(0,0,0,0) 34%,rgba(0,0,0,0) 52%,rgba(11,61,56,.55) 68%,rgba(8,48,44,.85) 100%)}
+#hdr .nm{font:800 52px/1.05 'BT','NST'}
+#pin{background:#FF7A00;color:#fff;font:800 40px/1.2 'BT','NST'}#pin .ic{color:#fff}
+#hook{top:1080px}
+#hook .h1{font:800 78px/1.2 'BT','NST';-webkit-text-stroke:0;text-shadow:0 4px 14px rgba(0,0,0,.9);color:#fff}
+#hook .h2{background:#FF7A00;color:#fff;font:800 60px/1.2 'BT','NST';border-radius:0;clip-path:polygon(0 0,100% 0,96% 100%,0 100%);padding:10px 50px 0 26px}
+#mini{top:400px;background:#0F766E;border-left:10px solid #FF7A00;padding:12px 26px 4px 22px;border-radius:0 18px 18px 0;text-shadow:none;font:800 44px/1.3 'BT','NST'}
+.card{border-radius:20px}.card .ico{background:linear-gradient(180deg,#FF7A00,#E85D00)}.card .lb{color:#0F766E;font-family:'BT','NST'}.card .vl{color:#0B3D38}
+#cap{top:1420px;height:200px}
+.ph{-webkit-text-stroke:0;text-shadow:0 3px 12px rgba(0,0,0,.95),0 0 24px rgba(0,0,0,.6);color:#fff;font:800 58px/1.3 'BT','NST'}
+.ph span.on{color:#FFB020}
+#sum .st{background:#0F766E;font-family:'BT','NST'}#sum .row .ic{color:#FF7A00}
+#end{background:rgba(11,61,56,.82)}#end .fol{background:#FF7A00}
+#mini{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#sum{top:580px}
+"""      # owner 18 Dec: only the live design A; the unused designs (B, C, P, colour looks, news themes) were removed
 
 
 
@@ -138,6 +174,45 @@ def reel_style(spec):
         pass
     st = (os.environ.get("REEL_STYLE") or spec.get("style") or cfg or "A").upper()
     return st if st in STYLES else "A"      # owner 18 Dec: an old style name (B, C, P, BR ...) is the live design A
+
+
+def rotation_style(spec, page_key):
+    """owner 18 Dec: reels alternate the designs in poster/config.json "reel_rotation" (A, FULL, FULLG) - never the same design twice in
+    a row on a page (the last posted reel's design is read from poster/posted); a power cut always keeps the live design A"""
+    try:
+        cfg = json.loads((Path(__file__).resolve().parent.parent / "poster" / "config.json").read_text())
+        order = [x for x in (cfg.get("reel_rotation") or []) if x in STYLES]
+        if len(order) < 2:
+            return "A"
+        import importlib
+        pc = None
+        for name in ("freshness", "powercut_compat"):      # Namakkal / Rasipuram: the power-cut test of their power-cut lane
+            try:
+                m = importlib.import_module(name)
+            except ImportError:
+                continue
+            if hasattr(m, "is_power_cut"):
+                pc = m
+                break
+        if pc is None or pc.is_power_cut(spec.get("cat"), spec.get("mini"), *(spec.get("hook") or [])):
+            return "A"
+        last, n = "", 0
+        posted = Path(__file__).resolve().parent.parent / "poster" / "posted"
+        for f in sorted(posted.glob("*.json"), reverse=True):
+            try:
+                r = json.loads(f.read_text(encoding="utf-8"))
+            except Exception:
+                continue
+            if r.get("page") == page_key and r.get("kind") == "reel":
+                n += 1
+                if not last and (r.get("variant") or {}).get("design"):
+                    last = r["variant"]["design"]
+        if last in order:
+            return order[(order.index(last) + 1) % len(order)]
+        return order[(n + 1) % len(order)]      # no design kept with the posts: the count of this page's posted reels takes turns
+    except Exception as e:
+        print("design rotation skipped:", str(e)[:100])
+        return "A"
 
 
 def district_map(location):
@@ -819,7 +894,8 @@ function fitEl(el,maxH,min){{let fs=parseFloat(getComputedStyle(el).fontSize),n=
 window.fitAll=function(){{
   document.querySelectorAll('.ph').forEach(e=>fitEl(e,200,58));
   document.querySelectorAll('.card .vl').forEach(e=>fitEl(e,200,34));
-  fitEl(document.querySelector('#hook .h1'),360,56); fitEl(document.querySelector('#hook .h2'),210,48); if(document.querySelector('#hook .h3'))fitEl(document.querySelector('#hook .h3'),150,26);
+  const V=(n,d)=>parseFloat(getComputedStyle(document.body).getPropertyValue(n))||d;
+  fitEl(document.querySelector('#hook .h1'),V('--h1max',360),56); fitEl(document.querySelector('#hook .h2'),210,48); if(document.querySelector('#hook .h3'))fitEl(document.querySelector('#hook .h3'),150,26);
   fitEl(document.getElementById('mini'),124,30); document.querySelectorAll('#sum .v').forEach(e=>fitEl(e,104,26)); document.querySelectorAll('#sum .l').forEach(e=>fitEl(e,76,20)); fitEl(document.querySelector('#pin span'),70,28);
 }};
 </script></body></html>"""
@@ -948,6 +1024,8 @@ def main(spec_path, out_mp4, page_key="trichy"):
     import names      # owner 2 Nov: screen abbreviations (names.latin_abbr) - the voice functions import it on their own
     R.PAGE = R.PAGES.get(page_key, R.PAGES["trichy"]); R.LOGO = R.KIT / R.PAGE["logo"]      # one page only (no second page)
     spec = json.loads(Path(spec_path).read_text())
+    if not os.environ.get("REEL_STYLE") and not spec.get("style"):      # owner 18 Dec: A, FULL, FULLG take turns
+        spec["style"] = rotation_style(spec, page_key)
     work = Path(out_mp4).with_suffix("")
     work = work.parent / (work.name + "_work"); work.mkdir(parents=True, exist_ok=True)
     sents, outro = spec["sentences"], spec["outro"]
