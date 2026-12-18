@@ -148,10 +148,6 @@ body{--acc:#D7191F !important;--yellow:#FFD233;--navy:#0A0A0A}
 .ph{text-align:center;-webkit-text-stroke:0;text-shadow:none;font:800 66px/1.3 'AT','NST';font-stretch:88%;background:rgba(10,10,10,.55);
   padding:14px 40px 4px;border-bottom:8px solid #D7191F;border-radius:14px 14px 0 0}
 .ph span.on{color:#FFD233}
-#stage::after{content:"__TICKER__";position:absolute;left:0;right:0;top:1548px;height:62px;z-index:9;background:#D7191F;color:#fff;
-  font:800 34px/62px 'AT','NST';font-stretch:90%;white-space:nowrap;overflow:hidden;padding-left:200px;-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent 98%)}
-#stage::before{content:"செய்திகள்";position:absolute;left:0;top:1548px;height:62px;width:190px;z-index:10;background:#FFD233;color:#0A0A0A;
-  font:800 34px/64px 'AT','NST';text-align:center}
 #sum{border-radius:0 0 16px 16px;background:rgba(10,10,10,.68);border-top:8px solid #D7191F}#sum .st{background:#D7191F}#sum .row{border-top-color:#222}
 #sum .row .l{color:#9CA3AF}#sum .row .v{color:#fff}#sum .row .ic{color:#FFD233}
 #end{background:rgba(0,0,0,.6)}#end .send{border-radius:0}#end .fol{border-radius:0}
@@ -176,10 +172,6 @@ body{--acc:#1565C0 !important;--yellow:#FFD233;--navy:#06183A}
 .ph{text-align:center;-webkit-text-stroke:0;text-shadow:none;font:800 66px/1.3 'AT','NST';font-stretch:88%;background:rgba(6,24,58,.55);
   padding:14px 40px 4px;border-bottom:8px solid #1565C0;border-radius:14px 14px 0 0}
 .ph span.on{color:#FFD233}
-#stage::after{content:"__TICKER__";position:absolute;left:0;right:0;top:1548px;height:62px;z-index:9;background:#1565C0;color:#fff;
-  font:800 34px/62px 'AT','NST';font-stretch:90%;white-space:nowrap;overflow:hidden;padding-left:200px;-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent 98%)}
-#stage::before{content:"செய்திகள்";position:absolute;left:0;top:1548px;height:62px;width:190px;z-index:10;background:#FFD233;color:#06183A;
-  font:800 34px/64px 'AT','NST';text-align:center}
 #sum{border-radius:0 0 16px 16px;background:rgba(6,24,58,.68);border-top:8px solid #1565C0}#sum .st{background:#1565C0}#sum .row{border-top-color:#222}
 #sum .row .l{color:#9CA3AF}#sum .row .v{color:#fff}#sum .row .ic{color:#FFD233}
 #end{background:rgba(0,0,0,.6)}#end .send{border-radius:0}#end .fol{border-radius:0}
@@ -878,7 +870,7 @@ def build_html(spec, shots, sents, caps, hook_end, end_t, total, page):
     style = reel_style(spec)
     tag = ai_tag_on(spec)
     low = "#hook{top:900px}#hook .h1{font-size:88px}" if views_test_cfg().get("hook_low") else ""      # owner 27 Nov: headline under the picture's subject, not on it
-    html_ = f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}{STYLES.get(style, "").replace("__TICKER__", E(page.get("ticker", "")))}{low}{AI_TAG_CSS if tag else ""}</style></head><body style="--acc:{acc}">
+    html_ = f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}{STYLES.get(style, "")}{low}{AI_TAG_CSS if tag else ""}</style></head><body style="--acc:{acc}">
 <div id="stage">{imgs}</div><div id="shade"></div><div id="flash"></div>
 <img id="plogo" src="{logo}">{AI_TAG_HTML if tag else ""}
 <div id="hdr"><div><div class="nm">{page['name']}</div>
