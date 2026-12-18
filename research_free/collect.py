@@ -430,7 +430,17 @@ def _same_src(a, b):
     return bool(a and b and src_key(a) == src_key(b))
 
 
+def _repost(url):
+    """owner 18 Dec: the owner's one-time re-post (workflow input repost=true): ONLY the manual link(s) given skip the duplicate check"""
+    if os.environ.get("MANUAL_REPOST", "").strip().lower() not in ("1", "true", "yes"):
+        return False
+    links = [u.strip() for u in re.split(r"[\s,]+", os.environ.get("MANUAL_URL", "")) if u.strip().startswith("http")]
+    return any(_same_src(u, url) for u in links)
+
+
 def is_dup(art, d, recent):
+    if _repost(art.get("url")):
+        return False
     if (d or {}).get("_from_notice") and (d or {}).get("_cut_subs"):
         # owner 13 Dec 22:32: a story built from a notice is a duplicate ONLY when every substation of its day is already filed (same
         # areas, same cut day - from any paper); never by source, headline or page. Another substation of that day is posted.
@@ -1514,10 +1524,10 @@ def main():
             return {"skip": "not written: the link is a news app / aggregator page", "s": "notext", "log": f"skip ({area}) aggregator link: {str(url)[:80]}"}
         if not re.fullmatch(r"https?://\S+", str(url or "").strip()):      # owner 21 Nov: only news with its source link is written (and posted)
             return {"skip": "no source link", "s": "notext", "log": f"skip ({area}) no source link: {(art.get('title') or n.get('title') or '')[:50]}"}
-        lay = _cut_drafts(art, recent)      # owner 13 Dec 22:32: a notice laid out by day / substation / district is judged per AREA + DAY only
-        if lay == [] and _cutsplit().LAST["why"] == "already filed":
+        lay = _cut_drafts(art, [] if _repost(url) else recent)      # owner 13 Dec 22:32: a notice laid out by day / substation / district is judged per AREA + DAY only
+        if lay == [] and _cutsplit().LAST["why"] == "already filed" and not _repost(url):
             return {"skip": "already filed", "s": "dup", "log": f"skip ({area}) every substation of this notice is already filed (same areas, same day): {art['title'][:50]}"}
-        if (url in seen_src or any(_same_src(r.get("source"), url) for r in recent)) and not _split_forced(art) and not lay:
+        if (url in seen_src or any(_same_src(r.get("source"), url) for r in recent)) and not _split_forced(art) and not lay and not _repost(url):
             return {"skip": "already filed", "s": "dup", "log": f"skip ({area}) already filed: {art['title'][:50]}"}
         bw = len(body_words(art))
         if len(art["text"]) < 20 or bw < HEADLINE_ONLY_MIN:      # owner 25 Oct: never skipped for length - but a page with only a headline has no facts (RN-12)

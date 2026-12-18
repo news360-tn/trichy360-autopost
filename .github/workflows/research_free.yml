@@ -11,6 +11,9 @@ on:
       manual_url:
         description: "optional: one article link to write and post now (today's news only)"
         default: ""
+      repost:
+        description: "owner's one-time re-post: the manual link is written again even if it was already filed/posted"
+        default: "false"
 permissions:
   contents: write
   actions: write      # starts the posting job as soon as a story is saved
@@ -60,6 +63,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}      # owner 29 Oct: paid Claude ONLY when every free model failed / is out of quota
           ANTHROPIC_MODEL: claude-haiku-5-5      # owner 29 Oct: newest Haiku (older one only as automatic fallback)
           MANUAL_URL: ${{ github.event.inputs.manual_url }}
+          MANUAL_REPOST: ${{ github.event.inputs.repost }}
           BRIDGE_URL: ${{ secrets.BRIDGE_URL }}
           BRIDGE_KEY: ${{ secrets.BRIDGE_KEY }}
           CLOUDINARY_CLOUD: ${{ secrets.CLOUDINARY_CLOUD }}
