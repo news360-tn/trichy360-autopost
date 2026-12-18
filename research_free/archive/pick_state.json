@@ -51,7 +51,8 @@
    "category": "பொது",
    "score": 3.0,
    "power_cut": false,
-   "listed_at": "2026-12-18T12:34:24.841225+05:30"
+   "listed_at": "2026-12-18T12:34:24.841225+05:30",
+   "picked_at": "2026-12-18T16:37:32.820695+05:30"
   },
   "C2f2daac": {
    "id": "C2f2daac",
@@ -75,7 +76,8 @@
    "category": "பொது",
    "score": 3.0,
    "power_cut": false,
-   "listed_at": "2026-12-18T14:15:42.580433+05:30"
+   "listed_at": "2026-12-18T14:15:42.580433+05:30",
+   "picked_at": "2026-12-18T16:37:32.820685+05:30"
   },
   "C9756df0": {
    "id": "C9756df0",
@@ -87,7 +89,8 @@
    "category": "நீதிமன்றம்",
    "score": 3.0,
    "power_cut": false,
-   "listed_at": "2026-12-18T16:34:42.559769+05:30"
+   "listed_at": "2026-12-18T16:34:42.559769+05:30",
+   "picked_at": "2026-12-18T16:37:32.820687+05:30"
   }
  },
  "rounds": {
@@ -772,8 +775,20 @@
    ],
    "sent": false,
    "deadline": "2026-12-18T17:34:42.559769+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 3 of 5 by insights",
+    "ids": [
+     "Cb3d8f8f",
+     "C9756df0",
+     "Cdb84ad4"
+    ],
+    "at": "2026-12-18T16:37:32.820678+05:30"
+   },
+   "written": [
+    "C9756df0",
+    "Cb3d8f8f",
+    "Cdb84ad4"
+   ]
   }
  },
  "retry": {},
