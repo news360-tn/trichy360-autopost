@@ -130,8 +130,8 @@ HERE_REEL = Path(__file__).resolve().parent
 _TF = _tpl_fonts()
 STYLES["TV"] = _TF + """
 body{--acc:#D7191F !important;--yellow:#FFD233;--navy:#0A0A0A}
-#shade{background:linear-gradient(180deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.25) 18%,rgba(0,0,0,0) 34%,rgba(0,0,0,0) 46%,rgba(0,0,0,.55) 60%,rgba(0,0,0,.9) 100%)}
-#hdr{background:rgba(0,0,0,.82);padding:12px 26px 12px 14px;border-left:10px solid #D7191F}
+#shade{background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.12) 16%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 62%,rgba(0,0,0,.25) 82%,rgba(0,0,0,.45) 100%)}
+#hdr{background:rgba(0,0,0,.42);padding:10px 22px 10px 14px;border-left:10px solid #D7191F;border-radius:0 14px 14px 0}
 #hdr .nm{font:800 50px/1.05 'AT','NST';font-stretch:85%}
 #pin{background:#D7191F;color:#fff;border-radius:0;font:800 40px/1.2 'AT','NST'}#pin .ic{color:#FFD233}
 #hook{top:720px;left:0;right:0}
@@ -139,21 +139,48 @@ body{--acc:#D7191F !important;--yellow:#FFD233;--navy:#0A0A0A}
   padding:8px 48px 0;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 #hook .h2{display:block;width:fit-content;margin:26px 0 0;font:800 72px/1.2 'AT','NST';font-stretch:85%;background:#0A0A0A;color:#FFD233;border-radius:0;
   padding:12px 48px 2px;border-left:16px solid #FFD233}
-#mini{left:0;right:0;top:405px;background:rgba(10,10,10,.88);border-left:16px solid #D7191F;padding:14px 40px 6px 30px;font:800 44px/1.3 'AT','NST';
+#mini{left:0;right:auto;max-width:1000px;top:405px;background:rgba(10,10,10,.55);border-left:16px solid #D7191F;padding:14px 40px 6px 30px;font:800 44px/1.3 'AT','NST';
   font-stretch:90%;text-shadow:none}
-.card{border-radius:0;background:#0A0A0A;border-top:6px solid #D7191F}.card .ico{background:#D7191F}
+.card{border-radius:0 14px 14px 0;background:rgba(10,10,10,.62);border-top:6px solid #D7191F}.card .ico{background:#D7191F}
 .card .lb{color:#FFD233;font-family:'AT','NST'}.card .vl{color:#fff;font-family:'AT','NST';font-stretch:90%}
-#cap{left:0;right:0;top:1180px;height:340px}
-.ph{text-align:center;-webkit-text-stroke:0;text-shadow:none;font:800 66px/1.3 'AT','NST';font-stretch:88%;background:rgba(10,10,10,.86);
-  padding:14px 40px 4px;border-bottom:8px solid #D7191F}
+#cap{left:40px;right:40px;top:1180px;height:340px}
+.ph{text-align:center;-webkit-text-stroke:0;text-shadow:none;font:800 66px/1.3 'AT','NST';font-stretch:88%;background:rgba(10,10,10,.55);
+  padding:14px 40px 4px;border-bottom:8px solid #D7191F;border-radius:14px 14px 0 0}
 .ph span.on{color:#FFD233}
 #stage::after{content:"__TICKER__";position:absolute;left:0;right:0;top:1548px;height:62px;z-index:9;background:#D7191F;color:#fff;
   font:800 34px/62px 'AT','NST';font-stretch:90%;white-space:nowrap;overflow:hidden;padding-left:200px;-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent 98%)}
 #stage::before{content:"செய்திகள்";position:absolute;left:0;top:1548px;height:62px;width:190px;z-index:10;background:#FFD233;color:#0A0A0A;
   font:800 34px/64px 'AT','NST';text-align:center}
-#sum{border-radius:0;background:#0A0A0A;border-top:8px solid #D7191F}#sum .st{background:#D7191F}#sum .row{border-top-color:#222}
+#sum{border-radius:0 0 16px 16px;background:rgba(10,10,10,.68);border-top:8px solid #D7191F}#sum .st{background:#D7191F}#sum .row{border-top-color:#222}
 #sum .row .l{color:#9CA3AF}#sum .row .v{color:#fff}#sum .row .ic{color:#FFD233}
-#end{background:rgba(0,0,0,.72)}#end .send{border-radius:0}#end .fol{border-radius:0}
+#end{background:rgba(0,0,0,.6)}#end .send{border-radius:0}#end .fol{border-radius:0}
+"""
+STYLES["TVB"] = _TF + """
+body{--acc:#1565C0 !important;--yellow:#FFD233;--navy:#06183A}
+#shade{background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.12) 16%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 62%,rgba(0,0,0,.25) 82%,rgba(0,0,0,.45) 100%)}
+#hdr{background:rgba(6,24,58,.5);padding:10px 22px 10px 14px;border-left:10px solid #1565C0;border-radius:0 14px 14px 0}
+#hdr .nm{font:800 50px/1.05 'AT','NST';font-stretch:85%}
+#pin{background:#1565C0;color:#fff;border-radius:0;font:800 40px/1.2 'AT','NST'}#pin .ic{color:#FFD233}
+#hook{top:720px;left:0;right:0}
+#hook .h1{display:inline;font:800 96px/1.3 'AT','NST';font-stretch:80%;-webkit-text-stroke:0;text-shadow:none;color:#fff;background:#1565C0;
+  padding:8px 48px 0;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#hook .h2{display:block;width:fit-content;margin:26px 0 0;font:800 72px/1.2 'AT','NST';font-stretch:85%;background:#06183A;color:#FFD233;border-radius:0;
+  padding:12px 48px 2px;border-left:16px solid #FFD233}
+#mini{left:0;right:auto;max-width:1000px;top:405px;background:rgba(6,24,58,.55);border-left:16px solid #1565C0;padding:14px 40px 6px 30px;font:800 44px/1.3 'AT','NST';
+  font-stretch:90%;text-shadow:none}
+.card{border-radius:0 14px 14px 0;background:rgba(6,24,58,.62);border-top:6px solid #1565C0}.card .ico{background:#1565C0}
+.card .lb{color:#FFD233;font-family:'AT','NST'}.card .vl{color:#fff;font-family:'AT','NST';font-stretch:90%}
+#cap{left:40px;right:40px;top:1180px;height:340px}
+.ph{text-align:center;-webkit-text-stroke:0;text-shadow:none;font:800 66px/1.3 'AT','NST';font-stretch:88%;background:rgba(6,24,58,.55);
+  padding:14px 40px 4px;border-bottom:8px solid #1565C0;border-radius:14px 14px 0 0}
+.ph span.on{color:#FFD233}
+#stage::after{content:"__TICKER__";position:absolute;left:0;right:0;top:1548px;height:62px;z-index:9;background:#1565C0;color:#fff;
+  font:800 34px/62px 'AT','NST';font-stretch:90%;white-space:nowrap;overflow:hidden;padding-left:200px;-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent 98%)}
+#stage::before{content:"செய்திகள்";position:absolute;left:0;top:1548px;height:62px;width:190px;z-index:10;background:#FFD233;color:#06183A;
+  font:800 34px/64px 'AT','NST';text-align:center}
+#sum{border-radius:0 0 16px 16px;background:rgba(6,24,58,.68);border-top:8px solid #1565C0}#sum .st{background:#1565C0}#sum .row{border-top-color:#222}
+#sum .row .l{color:#9CA3AF}#sum .row .v{color:#fff}#sum .row .ic{color:#FFD233}
+#end{background:rgba(0,0,0,.6)}#end .send{border-radius:0}#end .fol{border-radius:0}
 """
 STYLES["PAPER"] = _TF + """
 body{--acc:#8B1E2D !important;--yellow:#C9A24B;--navy:#1A1A1A;background:#F4EFE6}
