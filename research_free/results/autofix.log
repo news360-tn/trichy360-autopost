@@ -1,1 +1,79 @@
-12:13:35 0 held news to fix: []
+12:58:11 1 held news to fix: ['RN-559']
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
+ok gemini/gemini-3-flash-preview (39s)
+attempt 1 gemini/gemini-3-flash-preview: 3 problems
+  reel_script must end with exactly: மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.
+  caption needs 5 hashtags (Instagram max), has 6
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 50 ('முசிறி தொகுதி தவெக முக்கிய நிர்வாகிகள் மற்றும் கட்சியினர் 50')
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, plea
+dead for this round: gemini/gemini-3-flash-preview
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
+too large for groq/openai/gpt-oss-120b - skipped for 30 min
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
+too large for groq/qwen/qwen3.8-27b - skipped for 30 min
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~24638 tokens, model takes 4096 - not sent
+free models unavailable: no free model answered: groq allam-2-7b: prompt ~24638 tokens, model takes 4096 - not sent
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~5925 tokens, model takes 4096 - not sent
+free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~5925 tokens, model takes 4096 - not sent
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 6 problems
+  The reel_script and caption say the complaint was filed at Musiri police station, but the article only says it was given at the police station and does not name Musiri in that context beyond the Musiri circle inspector; minor, but location of filing is loosely stated.
+  The reel_script omits the MLA's denial details being central? (no) — instead, the reel_script omits that the MLA said he took no bribe and that his income comes from his own construction firm and share market investments, which is an important fact of the article.
+  The caption claims the complaint was filed by Jagan Mohan leading Thaveka members, and the reel_script says 'Jaganmohan' led; this matches, but the caption says he is 'Trichy Purnagar North district secretary' which is in the article, so no issue there.
+  The slides_spec 'என்ன' slide title is a fragment with no clear meaning and the 'புகார் யார்' slide wrongly says the complaint was given to the inspector by Jagan Mohan's group in a mixed sentence; the slide line 'முசிறி காவல் ஆய்வாளர் சிவக்குமாரிடம் மனு அளிக்கப்பட்டது' is accurate but the slide title 'புகார் யார்' is ungrammatical for 'who complained'.
+  The reel_script says the videos were circulating for two days on social media, but the article says the videos were released on social media and YouTube channels and that they spread quickly; the caption omits that the MLA said the videos were false but the reel_script's claim about 'காவல் நிலையத்தில்' is consistent.
+  The caption says 'தவெக வழக்கறிஞர் அணி ஒருங்கிணைப்பாளர் ஜில்லா மணி உள்ளிட்ட முக்கிய நிர்வாகிகள் உடனிருந்தனர்' which matches the article, but it is a separate fact from the 'ஜகன்மோகன் தலைமையில்' fact, which is acceptable.
+claude rewrite 1 anthropic/claude-haiku-5-5: 6 problems
+  fact-check: The reel_script and caption say the complaint was filed at Musiri police station, but the article only says it was given at the police station and does not name Musiri in that context beyond the Musiri circle inspector; minor, but location of filing is loosely stated.
+  fact-check: The reel_script omits the MLA's denial details being central? (no) — instead, the reel_script omits that the MLA said he took no bribe and that his income comes from his own construction firm and share market investments, which is an important fact of the article.
+  fact-check: The caption claims the complaint was filed by Jagan Mohan leading Thaveka members, and the reel_script says 'Jaganmohan' led; this matches, but the caption says he is 'Trichy Purnagar North district secretary' which is in the article, so no issue there.
+  fact-check: The slides_spec 'என்ன' slide title is a fragment with no clear meaning and the 'புகார் யார்' slide wrongly says the complaint was given to the inspector by Jagan Mohan's group in a mixed sentence; the slide line 'முசிறி காவல் ஆய்வாளர் சிவக்குமாரிடம் மனு அளிக்கப்பட்டது' is accurate but the slide title 'புகார் யார்' is ungrammatical for 'who complained'.
+  fact-check: The reel_script says the videos were circulating for two days on social media, but the article says the videos were released on social media and YouTube channels and that they spread quickly; the caption omits that the MLA said the videos were false but the reel_script's claim about 'காவல் நிலையத்தில்' is consistent.
+  fact-check: The caption says 'தவெக வழக்கறிஞர் அணி ஒருங்கிணைப்பாளர் ஜில்லா மணி உள்ளிட்ட முக்கிய நிர்வாகிகள் உடனிருந்தனர்' which matches the article, but it is a separate fact from the 'ஜகன்மோகன் தலைமையில்' fact, which is acceptable.
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 6 ('அதில், முசிறி எம்எல்ஏவான விக்னேஷ், 6 மாதத்தில் புதிதாக பிஎம்')
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
+free fact-check unavailable, using Claude: no free model answered: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. P
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 5 problems
+  Caption says the MLA 'received 6 months' ... actually the article says 'in the last 6 months, I have not taken a single rupee as bribe' — caption phrase 'இந்த 6 மாதத்தில் யாரிடமும்...' is faithful; however caption states the complaint was given with Jagan Mohan leading 'to Musiri police inspector Sivakumar', which matches the article.
+  reel_script omits the key fact that the complaint was given by 50+ TVK members, fine, but it does not mention that two persons are publishing the videos on YouTube and social media (the article's named source of the videos), which is an important detail of who did what.
+  Caption says the complaint was filed with 'Musiri police inspector' and the reel says 'Musiri police station' - the article says 'காவல் நிலையத்தில்' with the inspector; this is consistent, so no issue.
+  Caption says the videos were made by 'two persons' only implicitly in the complaint paragraph, but the reel_script says 'வீடியோக்களை வெளியிட்டவர்கள்' without the count; the caption states 'அவர்களின் சமூக வலைதளப் பக்கங்களை முடக்கி' which matches the article.
+  The reel_script states the MLA denies the allegations and the complaint asks to block social media pages - both faithful; however the slide 'என்ன' line 'எம்.எல்.ஏ விக்னேஷ் இவை அனைத்தும் உண்மைக்குப் புறம்பானவை என' is an ungrammatical, incomplete sentence with no clear meaning in Tamil.
+claude rewrite 3 anthropic/claude-haiku-5-5: 5 problems
+  fact-check: Caption says the MLA 'received 6 months' ... actually the article says 'in the last 6 months, I have not taken a single rupee as bribe' — caption phrase 'இந்த 6 மாதத்தில் யாரிடமும்...' is faithful; however caption states the complaint was given with Jagan Mohan leading 'to Musiri police inspector Sivakumar', which matches the article.
+  fact-check: reel_script omits the key fact that the complaint was given by 50+ TVK members, fine, but it does not mention that two persons are publishing the videos on YouTube and social media (the article's named source of the videos), which is an important detail of who did what.
+  fact-check: Caption says the complaint was filed with 'Musiri police inspector' and the reel says 'Musiri police station' - the article says 'காவல் நிலையத்தில்' with the inspector; this is consistent, so no issue.
+  fact-check: Caption says the videos were made by 'two persons' only implicitly in the complaint paragraph, but the reel_script says 'வீடியோக்களை வெளியிட்டவர்கள்' without the count; the caption states 'அவர்களின் சமூக வலைதளப் பக்கங்களை முடக்கி' which matches the article.
+  fact-check: The reel_script states the MLA denies the allegations and the complaint asks to block social media pages - both faithful; however the slide 'என்ன' line 'எம்.எல்.ஏ விக்னேஷ் இவை அனைத்தும் உண்மைக்குப் புறம்பானவை என' is an ungrammatical, incomplete sentence with no clear meaning in Tamil.
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
+proofread skipped: no free model answered: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.","type":"invalid_request_error","code":"json_validate_failed","failed_generation":""}}
+
+viral: caption - முசிறி எம்.எல்.ஏ விக்னேஷ் மீது லஞ்ச அவதூறு வீடியோ: தவெகவினர் போலீசில் புகார்
+12:59:40 RN-559 FIXED - posts with the corrected text: முசிறி எம்.எல்.ஏ விக்னேஷ் மீது லஞ்ச அவதூறு வீடியோ: தவெகவினர் போலீசில் புகார்
