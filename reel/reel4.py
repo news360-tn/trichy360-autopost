@@ -191,6 +191,24 @@ body{--h1max:200;--acc:#D7191F !important;--yellow:#FFD233;--navy:#0A0A0A}
 #end{background:rgba(5,5,5,.82)}#end .fol{background:#D7191F}#end .pl,#end .e3{color:#FFD233}
 #mini{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#sum{top:580px}
 """
+# FULL: SPLIT colours (red/yellow/black/white) over the full picture - owner 18 Dec
+STYLES["FULL"] = _TF + """
+body{--h1max:200;--acc:#D7191F !important;--yellow:#FFD233;--navy:#0A0A0A}
+#shade{background:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.15) 18%,rgba(0,0,0,0) 34%,rgba(0,0,0,0) 52%,rgba(0,0,0,.55) 68%,rgba(0,0,0,.82) 100%)}
+#hdr .nm{font:800 52px/1.05 'BT','NST'}
+#pin{background:#FFD233;color:#0A0A0A;font:800 40px/1.2 'BT','NST'}#pin .ic{color:#D7191F}
+#hook{top:1080px}
+#hook .h1{font:800 78px/1.2 'BT','NST';-webkit-text-stroke:0;text-shadow:0 4px 14px rgba(0,0,0,.9);color:#fff}
+#hook .h2{background:#FFD233;color:#0A0A0A;font:800 60px/1.2 'BT','NST';border-radius:0;clip-path:polygon(0 0,100% 0,96% 100%,0 100%);padding:10px 50px 0 26px}
+#mini{top:400px;background:#D7191F;border-left:10px solid #FFD233;padding:12px 26px 4px 22px;border-radius:0 18px 18px 0;text-shadow:none;font:800 44px/1.3 'BT','NST'}
+.card{border-radius:20px;background:#fff}.card .ico{background:#D7191F}.card .lb{color:#D7191F;font-family:'BT','NST'}.card .vl{color:#0A0A0A}
+#cap{top:1420px;height:200px}
+.ph{-webkit-text-stroke:0;text-shadow:0 3px 12px rgba(0,0,0,.95),0 0 24px rgba(0,0,0,.6);font:800 58px/1.3 'BT','NST';color:#fff}
+.ph span.on{color:#FFD233}
+#sum{background:#fff}#sum .st{background:#D7191F;font-family:'BT','NST'}#sum .row .ic{color:#D7191F}#sum .row .v{color:#0A0A0A}
+#end{background:rgba(5,5,5,.82)}#end .fol{background:#D7191F}#end .pl,#end .e3{color:#FFD233}
+#mini{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#sum{top:580px}
+"""
 # TVG: TV layout in green / orange
 STYLES["TVG"] = _TF + """
 body{--h1max:250;--acc:#FF7A00 !important;--yellow:#FF7A00;--navy:#0B3D38}
