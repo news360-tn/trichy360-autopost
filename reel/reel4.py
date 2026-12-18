@@ -273,6 +273,53 @@ body{--h1max:200;--acc:#FF7A00 !important;--yellow:#FFB020;--navy:#0B3D38}
 #end{background:rgba(11,61,56,.82)}#end .fol{background:#FF7A00}
 #mini{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#sum{top:580px}
 """
+# QTR: picture on 3/4 of the screen, a slanted block on the bottom 1/4 (owner 18 Dec sample)
+STYLES["QTR"] = _TF + """
+body{--h1max:190;--acc:#D7191F !important;--yellow:#FFD233;--navy:#161616}
+#shade{background:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.15) 18%,rgba(0,0,0,0) 34%,rgba(0,0,0,0) 60%,rgba(0,0,0,.35) 74%)}
+#stage::after{content:"";position:absolute;left:0;right:0;top:1400px;bottom:0;z-index:6;background:linear-gradient(160deg,#161616,#050505);
+  clip-path:polygon(0 50px,100% 0,100% 100%,0 100%)}
+#stage::before{content:"";position:absolute;left:0;right:0;top:1390px;height:70px;z-index:7;background:#D7191F;clip-path:polygon(0 64px,100% 14px,100% 0,0 50px)}
+#hdr .nm{font:800 52px/1.05 'BT','NST'}
+#pin{background:#FFD233;color:#161616;font:800 40px/1.2 'BT','NST'}#pin .ic{color:#D7191F}
+#hook{top:1050px}
+#hook .h1{display:inline;font:800 74px/1.32 'BT','NST';-webkit-text-stroke:0;text-shadow:none;color:#fff;background:#D7191F;padding:6px 22px 0;
+  box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#hook .h2{display:block;width:fit-content;margin:16px 0 0;background:#FFD233;color:#0A0A0A;font:800 56px/1.2 'BT','NST';border-radius:0;box-shadow:none;
+  clip-path:polygon(0 0,100% 0,95% 100%,0 100%);padding:10px 50px 0 22px}
+#mini{top:400px;background:#D7191F;border-left:10px solid #FFD233;padding:12px 26px 4px 22px;border-radius:0 18px 18px 0;text-shadow:none;font:800 44px/1.3 'BT','NST'}
+.card{border-radius:20px;background:#fff}.card .ico{background:#D7191F}.card .lb{color:#D7191F;font-family:'BT','NST'}.card .vl{color:#0A0A0A}
+#cap{top:1450px;height:180px}
+.ph{-webkit-text-stroke:0;text-shadow:none;font:800 54px/1.3 'BT','NST';color:#fff}
+.ph span.on{color:#FFD233}
+#sum{background:#fff}#sum .st{background:#D7191F;font-family:'BT','NST'}#sum .row .ic{color:#D7191F}#sum .row .v{color:#0A0A0A}
+#end{background:rgba(5,5,5,.82)}#end .fol{background:#D7191F}
+#mini{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#sum{top:580px}
+"""
+# QTRG: picture on 3/4 of the screen, a slanted block on the bottom 1/4 (owner 18 Dec sample)
+STYLES["QTRG"] = _TF + """
+body{--h1max:190;--acc:#0F766E !important;--yellow:#FFB020;--navy:#0F766E}
+#shade{background:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.15) 18%,rgba(0,0,0,0) 34%,rgba(0,0,0,0) 60%,rgba(0,0,0,.35) 74%)}
+#stage::after{content:"";position:absolute;left:0;right:0;top:1400px;bottom:0;z-index:6;background:linear-gradient(160deg,#0F766E,#0B4F4A);
+  clip-path:polygon(0 50px,100% 0,100% 100%,0 100%)}
+#stage::before{content:"";position:absolute;left:0;right:0;top:1390px;height:70px;z-index:7;background:#FF7A00;clip-path:polygon(0 64px,100% 14px,100% 0,0 50px)}
+#hdr .nm{font:800 52px/1.05 'BT','NST'}
+#pin{background:#FFB020;color:#0F766E;font:800 40px/1.2 'BT','NST'}#pin .ic{color:#0F766E}
+#hook{top:1050px}
+#hook .h1{display:inline;font:800 74px/1.32 'BT','NST';-webkit-text-stroke:0;text-shadow:none;color:#fff;background:#0F766E;padding:6px 22px 0;
+  box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#hook .h2{display:block;width:fit-content;margin:16px 0 0;background:#FF7A00;color:#fff;font:800 56px/1.2 'BT','NST';border-radius:0;box-shadow:none;
+  clip-path:polygon(0 0,100% 0,95% 100%,0 100%);padding:10px 50px 0 22px}
+#mini{top:400px;background:#0F766E;border-left:10px solid #FF7A00;padding:12px 26px 4px 22px;border-radius:0 18px 18px 0;text-shadow:none;font:800 44px/1.3 'BT','NST'}
+.card{border-radius:20px;background:#fff}.card .ico{background:#0F766E}.card .lb{color:#0F766E;font-family:'BT','NST'}.card .vl{color:#0A0A0A}
+#cap{top:1450px;height:180px}
+.ph{-webkit-text-stroke:0;text-shadow:none;font:800 54px/1.3 'BT','NST';color:#fff}
+.ph span.on{color:#FFB020}
+#sum{background:#fff}#sum .st{background:#0F766E;font-family:'BT','NST'}#sum .row .ic{color:#0F766E}#sum .row .v{color:#0A0A0A}
+#end{background:rgba(11,61,56,.82)}#end .fol{background:#0F766E}
+#mini{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#sum{top:580px}
+"""
+
 # TOPBARG (extra demo): TOPBAR layout in green / orange
 STYLES["TOPBARG"] = _TF + """
 body{--h1max:250;--acc:#FF7A00 !important;--yellow:#FF7A00;--navy:#0B3D38}
