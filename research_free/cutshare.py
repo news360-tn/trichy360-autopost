@@ -593,9 +593,18 @@ def apply(d, recent=None, now=None, source=""):
         keep = bool(d.get("_from_notice"))      # owner 13 Dec 22:00: a story built from the notice keeps its own headline and cover
         tn_ = towns_named(d, areas)
         main = d.get("_main") or town or (tn_[0] if tn_ and not city else "") or (areas[0] if areas else "")
-        head = "" if keep else headline(district, word, day, len(areas), city, tm, extra=extra, ongoing_end=ongoing, town=town, days=days, main=main)
+        if keep and not d.get("_main") and areas:      # owner 18 Dec: the headline names the most popular area (as the caption's cover does), not just the first one listed
+            try:
+                import validate as _V
+                import cut_template as _T
+                main = _V.fame_order(areas, counts=_T._area_counts())[0]
+            except Exception:
+                pass
+        head = headline(district, word, day, len(areas), city, tm, extra=extra, ongoing_end=ongoing, town=town, days=days, main=main)
+        if keep and not (main and main != district and not ongoing):      # a notice story keeps its own headline unless a main area is known
+            head = ""
         old = str(d.get("tamil_headline") or "")
-        new = old if keep else head or DMY.sub(lambda m: f"{MONTHS[int(m.group(2)) - 1]} {int(m.group(1))}" if 1 <= int(m.group(2)) <= 12 else m.group(0), old)
+        new = old if (keep and not head) else head or DMY.sub(lambda m: f"{MONTHS[int(m.group(2)) - 1]} {int(m.group(1))}" if 1 <= int(m.group(2)) <= 12 else m.group(0), old)
         if new and new != old:
             d["tamil_headline"] = new
             done.append("headline")
