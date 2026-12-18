@@ -1,7 +1,15 @@
-writing [N]: சத்திரம் பேருந்து நிலையம், 
-ஜீயபுரம் பகுதிகளில் டிச. 8-இல் ம
+writing [N]: கல்லக்குடி பகுதிகளில் நாளை மின் நிறுத்தம் - Dinakaran
+writing [N] cut day 2026-12-18: கல்லக்குடி பகுதிகளில் நாளை மின் நிறுத்தம் - Dinakaran
+writing [N]: மாதாந்திர பராமரிப்பு பணி: திருச்சியில் நாளை மின்தடை
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
   "error": {
     "code": 429,
@@ -12,256 +20,396 @@ fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.5-flash
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
 fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, plea
 dead for this round: gemini/gemini-3-flash-preview
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_gener
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
-free models unavailable: no free model answered: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` i
-claude rewrite failed: anthropic 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
+too large for groq/openai/gpt-oss-120b - skipped for 30 min
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
+too large for groq/qwen/qwen3.8-27b - skipped for 30 min
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
+too large for groq/openai/gpt-oss-20b - skipped for 30 min
+free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
+  numbers not found in the article: 50
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 12 ('இதுதொடர்பாக அவர் வெளியிட்டுள்ள செய்திக்குறிப்பில் கூறப்பட்டு')
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
+  numbers not found in the article: 6
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 12 ('இதுதொடர்பாக அவர் வெளியிட்டுள்ள செய்திக்குறிப்பில் கூறப்பட்டு')
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+proofread skipped: no free model answered: None
+cut share: headline, voice (owner form), caption, cover hl1/hl2 - திருச்சி மாவட்டத்தில் நாளை (டிசம்பர் 19) மின்தடை: கல்லக்குடி உள்ளிட்ட பகுதிகளில் காலை 10 ம
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok anthropic/claude-haiku-5-5
+cut share: caption - திருச்சி மாவட்டத்தில் நாளை (டிசம்பர் 19) மின்தடை: கல்லக்குடி உள்ளிட்ட பகுதிகளில் காலை 10 ம
+power cut is a duplicate of RN-555: திருச்சி கல்லக்குடி பகுதியில் நாளை (டிசம்பர் 19) மின்தடை
+power cut is a duplicate of IG-trichy: திருச்சி கல்லக்குடி பகுதியில் நாளை (டிசம்பர் 19) மின்தடை
+power cut is a duplicate of RN-555: திருச்சி கல்லக்குடி பகுதியில் நாளை (டிசம்பர் 19) மின்தடை
+fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+poor answer - skipped for 30 min: gemini/gemini-3-flash-preview
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~22512 tokens, model takes 4096 - not sent
+free models unavailable: no free model answered: groq allam-2-7b: prompt ~22512 tokens, model takes 4096 - not sent
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 3 problems
+  hl1 is 49 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  reel_script leaves out the headline's key number(s) 18 (date / time / count / amount) - say them; shorten by dropping repetition and side details instead
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 19 ('திருச்சி கல்லக்குடி துணை மின்நிலையத்தில் மாதாந்திர பராமரிப்ப')
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 4 problems
+  hl1 is 49 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  reel_script leaves out the headline's key number(s) 18 (date / time / count / amount) - say them; shorten by dropping repetition and side details instead
+  slides_spec.loc 'திருச்சி மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 19 ('திருச்சி கல்லக்குடி துணை மின்நிலையத்தில் மாதாந்திர பராமரிப்ப')
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 3 problems
+  hl1 is 49 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  reel_script sentence 1 (heard in the first 3 seconds) must name the place 'கல்லக்குடி' and the news itself, e.g. 'கல்லக்குடி-இல் ... 3 பேர் கைது.' - viewers decide in 3 seconds whether the news is about their area
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 19 ('திருச்சி கல்லக்குடி துணை மின்நிலையத்தில் மாதாந்திர பராமரிப்ப')
+hl1 shortened at a natural break: 'திருச்சி மாவட்டத்தில் இன்று (டிசம்பர் 18) மின்தடை' -> 'திருச்சி (டிசம்பர் 18) மின்தடை'
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~3336 tokens, model takes 4096 - not sent
+proofread skipped: no free model answered: groq allam-2-7b: prompt ~3336 tokens, model takes 4096 - not sent
+writing [N] cut day 2026-12-19: கல்லக்குடி பகுதிகளில் நாளை மின் நிறுத்தம் - Dinakaran
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~22509 tokens, model takes 4096 - not sent
+free models unavailable: no free model answered: groq allam-2-7b: prompt ~22509 tokens, model takes 4096 - not sent
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 3 problems
+  hl1 is 48 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  reel_script leaves out the headline's key number(s) 19 (date / time / count / amount) - say them; shorten by dropping repetition and side details instead
+  slides_spec.loc 'திருச்சி மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 3 problems
+  hl1 is 48 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  reel_script leaves out the headline's key number(s) 19 (date / time / count / amount) - say them; shorten by dropping repetition and side details instead
+  reel_script sentence 1 (heard in the first 3 seconds) must name the place 'கல்லக்குடி' and the news itself, e.g. 'கல்லக்குடி-இல் ... 3 பேர் கைது.' - viewers decide in 3 seconds whether the news is about their area
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 3 problems
+  hl1 is 48 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  reel_script leaves out the headline's key number(s) 19 (date / time / count / amount) - say them; shorten by dropping repetition and side details instead
+  reel_script sentence 1 (heard in the first 3 seconds) must name the place 'கல்லக்குடி' and the news itself, e.g. 'கல்லக்குடி-இல் ... 3 பேர் கைது.' - viewers decide in 3 seconds whether the news is about their area
+hl1 shortened at a natural break: 'திருச்சி மாவட்டத்தில் நாளை (டிசம்பர் 19) மின்தடை' -> 'திருச்சி (டிசம்பர் 19) மின்தடை'
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+proofread skipped: no free model answered: None
+cut share: headline, voice (owner form), caption, cover box/hl1/hl2/loc - திருச்சி மாவட்டத்தில் நாளை (டிசம்பர் 19) மின்தடை: கல்லக்குடி உள்ளிட்ட பகுதிகளில் காலை 10 ம
+cut share: caption - திருச்சி மாவட்டத்தில் நாளை (டிசம்பர் 19) மின்தடை: கல்லக்குடி உள்ளிட்ட பகுதிகளில் காலை 10 ம
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail groq/allam-2-7b: groq allam-2-7b 400: {"error":{"message":"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' fo
+ok anthropic/claude-haiku-5-5
+bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261218-2310","first":"RN-565"}
+posting job started at once
 earlier stories still waiting for images: []
 instagram check: 50 recent posts read from the page
 source dinamalar list: 15 items
-source google 'திருச்சி': 68 items
+source google 'திருச்சி': 76 items
 source bing 'திருச்சி': 12 items
-source google 'திருச்சிராப்பள்ளி': 5 items
+source google 'திருச்சிராப்பள்ளி': 3 items
 source bing 'திருச்சிராப்பள்ளி': 12 items
-source google 'ஸ்ரீரங்கம்': 6 items
+source google 'ஸ்ரீரங்கம்': 16 items
 source bing 'ஸ்ரீரங்கம்': 12 items
-source google 'திருவெறும்பூர்': 3 items
+source google 'திருவெறும்பூர்': 1 items
 source bing 'திருவெறும்பூர்': 12 items
-source google 'லால்குடி': 6 items
+source google 'லால்குடி': 4 items
 source bing 'லால்குடி': 12 items
-source google 'மணப்பாறை': 4 items
+source google 'மணப்பாறை': 9 items
 source bing 'மணப்பாறை': 12 items
-source google 'முசிறி': 3 items
+source google 'முசிறி': 7 items
 source bing 'முசிறி': 12 items
 source google 'தொட்டியம்': 0 items
-source bing 'தொட்டியம்': 7 items
-source google 'துறையூர்': 1 items
+source bing 'தொட்டியம்': 9 items
+source google 'துறையூர்': 4 items
 source bing 'துறையூர்': 12 items
-source google 'மண்ணச்சநல்லூர்': 1 items
+source google 'மண்ணச்சநல்லூர்': 0 items
 source bing 'மண்ணச்சநல்லூர்': 12 items
 source google 'உப்பிலியபுரம்': 0 items
-source bing 'உப்பிலியபுரம்': 4 items
+source bing 'உப்பிலியபுரம்': 3 items
 source google 'மருங்காபுரி': 0 items
-source bing 'மருங்காபுரி': 6 items
-source google 'சமயபுரம்': 5 items
-source bing 'சமயபுரம்': 12 items
-source google 'திருவானைக்காவல்': 0 items
-source bing 'திருவானைக்காவல்': 7 items
-source google 'துவாக்குடி': 1 items
-source bing 'துவாக்குடி': 5 items
-source google 'நவல்பட்டு': 1 items
-source bing 'நவல்பட்டு': 3 items
+source bing 'மருங்காபுரி': 4 items
+source google 'சமயபுரம்': 4 items
+source bing 'சமயபுரம்': 11 items
+source google 'திருவானைக்காவல்': 1 items
+source bing 'திருவானைக்காவல்': 9 items
+source google 'துவாக்குடி': 5 items
+source bing 'துவாக்குடி': 9 items
+source google 'நவல்பட்டு': 0 items
+source bing 'நவல்பட்டு': 4 items
 source google 'சோமரசம்பேட்டை': 0 items
-source bing 'சோமரசம்பேட்டை': 7 items
-source google 'புள்ளம்பாடி': 0 items
-source bing 'புள்ளம்பாடி': 8 items
-source google 'திருச்சி மாவட்டம்': 57 items
+source bing 'சோமரசம்பேட்டை': 1 items
+source google 'புள்ளம்பாடி': 1 items
+source bing 'புள்ளம்பாடி': 5 items
+source google 'திருச்சி மாவட்டம்': 60 items
 source bing 'திருச்சி மாவட்டம்': 12 items
-source google 'திருச்சி மின்தடை': 8 items
+source google 'திருச்சி மின்தடை': 4 items
 source bing 'திருச்சி மின்தடை': 12 items
-source google 'திருச்சிராப்பள்ளி மின்தடை': 4 items
+source google 'திருச்சிராப்பள்ளி மின்தடை': 3 items
 source bing 'திருச்சிராப்பள்ளி மின்தடை': 3 items
 source google 'மணப்பாறை மின்தடை': 0 items
 source bing 'மணப்பாறை மின்தடை': 4 items
 source google 'ஸ்ரீரங்கம் மின்தடை': 0 items
-source bing 'ஸ்ரீரங்கம் மின்தடை': 7 items
+source bing 'ஸ்ரீரங்கம் மின்தடை': 4 items
 source google 'லால்குடி மின்தடை': 0 items
 source bing 'லால்குடி மின்தடை': 5 items
 source google 'திருச்சி ஆட்சியர் அறிவிப்பு': 1 items
-source bing 'திருச்சி ஆட்சியர் அறிவிப்பு': 11 items
-source google 'திருச்சி மாவட்ட நிர்வாகம்': 3 items
-source bing 'திருச்சி மாவட்ட நிர்வாகம்': 11 items
-source google 'திருச்சி வேலைவாய்ப்பு முகாம்': 2 items
-source bing 'திருச்சி வேலைவாய்ப்பு முகாம்': 1 items
-source google 'திருச்சி ஆட்சேர்ப்பு': 11 items
+source bing 'திருச்சி ஆட்சியர் அறிவிப்பு': 10 items
+source google 'திருச்சி மாவட்ட நிர்வாகம்': 5 items
+source bing 'திருச்சி மாவட்ட நிர்வாகம்': 12 items
+source google 'திருச்சி வேலைவாய்ப்பு முகாம்': 0 items
+source bing 'திருச்சி வேலைவாய்ப்பு முகாம்': 6 items
+source google 'திருச்சி ஆட்சேர்ப்பு': 3 items
 source bing 'திருச்சி ஆட்சேர்ப்பு': 1 items
-source google 'திருச்சி சிறப்பு முகாம்': 7 items
-source bing 'திருச்சி சிறப்பு முகாம்': 7 items
+source google 'திருச்சி சிறப்பு முகாம்': 1 items
+source bing 'திருச்சி சிறப்பு முகாம்': 12 items
 source google 'திருச்சி குறைதீர் கூட்டம்': 0 items
-source bing 'திருச்சி குறைதீர் கூட்டம்': 3 items
-source google 'தில்லை நகர்': 3 items
-source bing 'தில்லை நகர்': 9 items
+source bing 'திருச்சி குறைதீர் கூட்டம்': 2 items
+source google 'தில்லை நகர்': 2 items
+source bing 'தில்லை நகர்': 12 items
 source google 'உறையூர்': 0 items
-source bing 'உறையூர்': 7 items
-source google 'பாலக்கரை': 3 items
-source bing 'பாலக்கரை': 7 items
-source google 'தென்னூர்': 0 items
-source bing 'தென்னூர்': 1 items
+source bing 'உறையூர்': 6 items
+source google 'பாலக்கரை': 0 items
+source bing 'பாலக்கரை': 8 items
+source google 'தென்னூர்': 2 items
+source bing 'தென்னூர்': 5 items
 source google 'காஜாமலை': 0 items
-source bing 'காஜாமலை': 6 items
-source google 'மலைக்கோட்டை': 2 items
-source bing 'மலைக்கோட்டை': 8 items
-source google 'திருவெறும்பூர் மின்தடை': 2 items
-source bing 'திருவெறும்பூர் மின்தடை': 3 items
-source google 'முசிறி மின்தடை': 1 items
-source bing 'முசிறி மின்தடை': 3 items
+source bing 'காஜாமலை': 5 items
+source google 'மலைக்கோட்டை': 1 items
+source bing 'மலைக்கோட்டை': 12 items
+source google 'திருவெறும்பூர் மின்தடை': 0 items
+source bing 'திருவெறும்பூர் மின்தடை': 2 items
+source google 'முசிறி மின்தடை': 0 items
+source bing 'முசிறி மின்தடை': 2 items
 source google 'தொட்டியம் மின்தடை': 0 items
-source bing 'தொட்டியம் மின்தடை': 1 items
+source bing 'தொட்டியம் மின்தடை': 4 items
 source google 'துறையூர் மின்தடை': 3 items
-source bing 'துறையூர் மின்தடை': 7 items
-source google 'மண்ணச்சநல்லூர் மின்தடை': 1 items
-source bing 'மண்ணச்சநல்லூர் மின்தடை': 3 items
+source bing 'துறையூர் மின்தடை': 11 items
+source google 'மண்ணச்சநல்லூர் மின்தடை': 0 items
+source bing 'மண்ணச்சநல்லூர் மின்தடை': 2 items
 source google 'உப்பிலியபுரம் மின்தடை': 0 items
-source bing 'உப்பிலியபுரம் மின்தடை': 2 items
+source bing 'உப்பிலியபுரம் மின்தடை': 1 items
 source google 'மருங்காபுரி மின்தடை': 0 items
-source bing 'மருங்காபுரி மின்தடை': 1 items
+source bing 'மருங்காபுரி மின்தடை': 2 items
 source google 'சமயபுரம் மின்தடை': 0 items
-source bing 'சமயபுரம் மின்தடை': 4 items
-source google 'திருவானைக்காவல் மின்தடை': 0 items
-source bing 'திருவானைக்காவல் மின்தடை': 0 items
+source bing 'சமயபுரம் மின்தடை': 6 items
+source google 'திருவானைக்காவல் மின்தடை': 1 items
+source bing 'திருவானைக்காவல் மின்தடை': 3 items
 source google 'துவாக்குடி மின்தடை': 0 items
-source bing 'துவாக்குடி மின்தடை': 1 items
+source bing 'துவாக்குடி மின்தடை': 4 items
 source google 'நவல்பட்டு மின்தடை': 0 items
 source bing 'நவல்பட்டு மின்தடை': 0 items
-source google 'திருச்சி மின்தடை நாளை': 8 items
-source bing 'திருச்சி மின்தடை நாளை': 12 items
-source google 'திருச்சி மின்தடை பகுதிகள்': 9 items
+source google 'திருச்சி மின்தடை நாளை': 9 items
+source bing 'திருச்சி மின்தடை நாளை': 11 items
+source google 'திருச்சி மின்தடை பகுதிகள்': 7 items
 source bing 'திருச்சி மின்தடை பகுதிகள்': 12 items
-source google 'திருச்சி மின் நிறுத்தம்': 2 items
-source bing 'திருச்சி மின் நிறுத்தம்': 6 items
+source google 'திருச்சி மின் நிறுத்தம்': 3 items
+source bing 'திருச்சி மின் நிறுத்தம்': 5 items
 source google தினமலர் 'திருச்சி': 100 items
 source bing தினமலர் 'திருச்சி': 12 items
-source google தினமலர் 'திருச்சிராப்பள்ளி': 4 items
+source google தினமலர் 'திருச்சிராப்பள்ளி': 15 items
 source bing தினமலர் 'திருச்சிராப்பள்ளி': 1 items
-source google தினமலர் 'மணப்பாறை': 5 items
+source google தினமலர் 'மணப்பாறை': 2 items
 source bing தினமலர் 'மணப்பாறை': 12 items
 source google தினமணி 'திருச்சி': 100 items
 source bing தினமணி 'திருச்சி': 12 items
-source google தினமணி 'திருச்சிராப்பள்ளி': 7 items
-source bing தினமணி 'திருச்சிராப்பள்ளி': 12 items
-source google தினமணி 'மணப்பாறை': 5 items
+source google தினமணி 'திருச்சிராப்பள்ளி': 3 items
+source bing தினமணி 'திருச்சிராப்பள்ளி': 10 items
+source google தினமணி 'மணப்பாறை': 9 items
 source bing தினமணி 'மணப்பாறை': 12 items
 source google தினகரன் 'திருச்சி': 100 items
 source bing தினகரன் 'திருச்சி': 12 items
-source google தினகரன் 'திருச்சிராப்பள்ளி': 0 items
-source bing தினகரன் 'திருச்சிராப்பள்ளி': 9 items
-source google தினகரன் 'மணப்பாறை': 1 items
-source bing தினகரன் 'மணப்பாறை': 0 items
+source google தினகரன் 'திருச்சிராப்பள்ளி': 8 items
+source bing தினகரன் 'திருச்சிராப்பள்ளி': 0 items
+source google தினகரன் 'மணப்பாறை': 0 items
+source bing தினகரன் 'மணப்பாறை': 4 items
 source google ஒன்இந்தியா 'திருச்சி': 100 items
 source bing ஒன்இந்தியா 'திருச்சி': 12 items
 source google ஒன்இந்தியா 'திருச்சிராப்பள்ளி': 100 items
 source bing ஒன்இந்தியா 'திருச்சிராப்பள்ளி': 12 items
-source google ஒன்இந்தியா 'மணப்பாறை': 0 items
-source bing ஒன்இந்தியா 'மணப்பாறை': 9 items
-source google தினத்தந்தி 'திருச்சி': 25 items
+source google ஒன்இந்தியா 'மணப்பாறை': 1 items
+source bing ஒன்இந்தியா 'மணப்பாறை': 12 items
+source google தினத்தந்தி 'திருச்சி': 27 items
 source bing தினத்தந்தி 'திருச்சி': 12 items
-source google தினத்தந்தி 'திருச்சிராப்பள்ளி': 0 items
-source bing தினத்தந்தி 'திருச்சிராப்பள்ளி': 11 items
+source google தினத்தந்தி 'திருச்சிராப்பள்ளி': 2 items
+source bing தினத்தந்தி 'திருச்சிராப்பள்ளி': 5 items
 source google தினத்தந்தி 'மணப்பாறை': 0 items
-source bing தினத்தந்தி 'மணப்பாறை': 0 items
-source google மாலைமலர் 'திருச்சி': 9 items
+source bing தினத்தந்தி 'மணப்பாறை': 3 items
+source google மாலைமலர் 'திருச்சி': 15 items
 source bing மாலைமலர் 'திருச்சி': 12 items
-source google மாலைமலர் 'திருச்சிராப்பள்ளி': 1 items
-source bing மாலைமலர் 'திருச்சிராப்பள்ளி': 9 items
+source google மாலைமலர் 'திருச்சிராப்பள்ளி': 5 items
+source bing மாலைமலர் 'திருச்சிராப்பள்ளி': 5 items
 source google மாலைமலர் 'மணப்பாறை': 0 items
 source bing மாலைமலர் 'மணப்பாறை': 0 items
-source google தந்தி டிவி 'திருச்சி': 3 items
-source bing தந்தி டிவி 'திருச்சி': 12 items
-source google தந்தி டிவி 'திருச்சிராப்பள்ளி': 0 items
+source google தந்தி டிவி 'திருச்சி': 13 items
+source bing தந்தி டிவி 'திருச்சி': 5 items
+source google தந்தி டிவி 'திருச்சிராப்பள்ளி': 6 items
 source bing தந்தி டிவி 'திருச்சிராப்பள்ளி': 0 items
 source google தந்தி டிவி 'மணப்பாறை': 0 items
-source bing தந்தி டிவி 'மணப்பாறை': 1 items
-source google இந்து தமிழ் 'திருச்சி': 4 items
+source bing தந்தி டிவி 'மணப்பாறை': 0 items
+source google இந்து தமிழ் 'திருச்சி': 19 items
 source bing இந்து தமிழ் 'திருச்சி': 12 items
-source google இந்து தமிழ் 'திருச்சிராப்பள்ளி': 0 items
-source bing இந்து தமிழ் 'திருச்சிராப்பள்ளி': 1 items
+source google இந்து தமிழ் 'திருச்சிராப்பள்ளி': 1 items
+source bing இந்து தமிழ் 'திருச்சிராப்பள்ளி': 0 items
 source google இந்து தமிழ் 'மணப்பாறை': 0 items
 source bing இந்து தமிழ் 'மணப்பாறை': 0 items
-source google பாலிமர் 'திருச்சி': 3 items
-source bing பாலிமர் 'திருச்சி': 10 items
+source google பாலிமர் 'திருச்சி': 1 items
+source bing பாலிமர் 'திருச்சி': 0 items
 source google பாலிமர் 'திருச்சிராப்பள்ளி': 0 items
 source bing பாலிமர் 'திருச்சிராப்பள்ளி': 0 items
 source google பாலிமர் 'மணப்பாறை': 0 items
 source bing பாலிமர் 'மணப்பாறை': 0 items
-source google மாலை முரசு 'திருச்சி': 1 items
-source bing மாலை முரசு 'திருச்சி': 3 items
+source google மாலை முரசு 'திருச்சி': 4 items
+source bing மாலை முரசு 'திருச்சி': 1 items
 source google மாலை முரசு 'திருச்சிராப்பள்ளி': 1 items
 source bing மாலை முரசு 'திருச்சிராப்பள்ளி': 0 items
 source google மாலை முரசு 'மணப்பாறை': 0 items
 source bing மாலை முரசு 'மணப்பாறை': 0 items
 source google நியூஸ்18 தமிழ் 'திருச்சி': 100 items
-source bing நியூஸ்18 தமிழ் 'திருச்சி': 12 items
+source bing நியூஸ்18 தமிழ் 'திருச்சி': 11 items
 source google நியூஸ்18 தமிழ் 'திருச்சிராப்பள்ளி': 1 items
-source bing நியூஸ்18 தமிழ் 'திருச்சிராப்பள்ளி': 11 items
+source bing நியூஸ்18 தமிழ் 'திருச்சிராப்பள்ளி': 3 items
 source google நியூஸ்18 தமிழ் 'மணப்பாறை': 0 items
 source bing நியூஸ்18 தமிழ் 'மணப்பாறை': 2 items
-source google இந்தியன் எக்ஸ்பிரஸ் தமிழ் 'திருச்சி': 12 items
+source google இந்தியன் எக்ஸ்பிரஸ் தமிழ் 'திருச்சி': 22 items
 source bing இந்தியன் எக்ஸ்பிரஸ் தமிழ் 'திருச்சி': 12 items
-source google இந்தியன் எக்ஸ்பிரஸ் தமிழ் 'திருச்சிராப்பள்ளி': 1 items
+source google இந்தியன் எக்ஸ்பிரஸ் தமிழ் 'திருச்சிராப்பள்ளி': 3 items
 source bing இந்தியன் எக்ஸ்பிரஸ் தமிழ் 'திருச்சிராப்பள்ளி': 3 items
-source google இந்தியன் எக்ஸ்பிரஸ் தமிழ் 'மணப்பாறை': 1 items
-source bing இந்தியன் எக்ஸ்பிரஸ் தமிழ் 'மணப்பாறை': 0 items
+source google இந்தியன் எக்ஸ்பிரஸ் தமிழ் 'மணப்பாறை': 0 items
+source bing இந்தியன் எக்ஸ்பிரஸ் தமிழ் 'மணப்பாறை': 1 items
 source தினமணி திருச்சி: 5 items
-source தினகரன் திருச்சி: 6 items
+source ஒன்இந்தியா திருச்சி: 17 items
+source தினகரன் திருச்சி: 4 items
 source இந்து தமிழ் திருச்சி: 8 items
 source விகடன் திருச்சி: 14 items
 source பாலிமர் திருச்சி: 4 items
 source தினத்தந்தி திருச்சி: 0 items
 source மாலைமலர் திருச்சி: 2 items
 source மாலைமலர் திருச்சி (TN): 0 items
-Tamil outlets only: kept 1289 of 1544 items
-all sources: 1239 items -> 787 different news
-candidate filter: not written=398, not Trichy district news (state-wide / o=246, old=58, already filed=54, collected=20, not written=10, not written=1
-to write: 20 Trichy district candidates (max 3 stories)
-round: top 3 of 20 candidates + 3 power cut(s)
-candidates waiting: 20 Trichy; time left 53 min
-try (N) manual=False: சத்திரம் பேருந்து நிலையம்,
-ஜீயபுரம் பகுதிகளில் டிச. 8-இல் மி
-try (N) manual=False: திருப்பனந்தாள் பகுதிகளில் நாளை மின்தடை
-try (N) manual=False: வரி கட்டாததால் வாகனம் பறிமுதல்
-skip (N) too old (2026-12-04T00:22:39.492Z): திருப்பனந்தாள் பகுதிகளில் நாளை மின்தடை
-try (N) manual=False: திருச்சிற்றம்பலம் அருகே நகை, பணம் திருட்டு
-NOT filed (N) சத்திரம் பேருந்து நிலையம், 
-ஜீயபுரம் பகுதிகளில் டி: all free models failed: no usable answer from the models
-try (N) manual=False: வங்கியை சூறையாடி போலீஸ் அதிகாரியை தாக்கிய பிரபல பெண் யூடியூப
-skip (N) no Trichy place in article: வங்கியை சூறையாடி போலீஸ் அதிகாரியை தாக்கிய பிரபல பெ
-try (N) manual=False: நாளைய மின்தடை: குடியாத்தம்
-skip (N) no Trichy place in article: திருச்சிற்றம்பலம் அருகே நகை, பணம் திருட்டு
-try (N) manual=False: விபத்தில் காயமடைந்த மேலும் ஒரு தொழிலாளி உயிரிழப்பு
-skip (N) too old (2026-11-27T21:16:08.188Z): விபத்தில் காயமடைந்த மேலும்
-ஒரு தொழிலாளி உயிரிழப்பு
-try (N) manual=False: சரக்கு வாகனம் மோதி முதியவர் உயிரிழப்பு
-skip (N) too old (2026-11-26T20:03:00.000Z): இன்றைய மின்தடை
-try (N) manual=False: ரூ.500 கோடி வரை சுருட்டிய மோசடி மன்னன் மீண்டும் கைது
-skip (N) no Trichy place in article: வரி கட்டாததால் வாகனம் பறிமுதல்
-try (N) manual=False: விவசாயி கொலை வழக்கில் 10 பேர் கைது
-skip (N) too old (2026-12-05T06:03:00+05:30): சரக்கு வாகனம் மோதி முதியவர் உயிரிழப்பு
-try (N) manual=False: வீட்டில் ஒயர் திருடிய எலக்ட்ரீஷியன் கைது
-skip (N) too old (2025-09-13T02:10:00+05:30): ரூ.500 கோடி வரை சுருட்டிய மோசடி மன்னன் மீண்டும் கை
-try (N) manual=False: பேருந்தில் பெண்ணிடம் 4 பவுன் நகை திருட்டு: ஆந்திரத்தைச் சோ்ந
-skip (N) too old (2026-12-01T20:46:37.152Z): பேருந்தில் பெண்ணிடம் 4 பவுன் நகை திருட்டு: ஆந்திரத
-try (N) manual=False: வீட்டின் பூட்டை உடைத்து திருட்டு; நான்கு பேர் கைது
-skip (N) too old (2026-11-17T23:22:29+05:30): விவசாயி கொலை வழக்கில் 10 பேர் கைது
-try (N) manual=False: மணப்பாறை அருகே 323 கிலோ குட்கா பறிமுதல்! ஒருவர் கைது
-skip (N) too old (2026-11-14T07:51:06.449Z): மணப்பாறை அருகே 323 கிலோ குட்கா பறிமுதல்! ஒருவர் கை
-try (N) manual=False: காா் கவிழ்ந்து விபத்து ஐயப்ப பக்தா்கள் 4 போ் காயம்
-skip (N) too old (2026-11-26T21:22:22.979Z): காா் கவிழ்ந்து விபத்து
-ஐயப்ப பக்தா்கள் 4 போ் காயம
-try (N) manual=False: திருச்சி மாவட்டத்தில் 2-ஆவது நாளாக மழை
-skip (N) too old (2026-11-30T06:16:00+05:30): வீட்டில் ஒயர் திருடிய எலக்ட்ரீஷியன் கைது
-try (N) manual=False: அரசு பள்ளி மாணவனை தாக்கிய தலைமை ஆசிரியருக்கு 'மெமொ'
-skip (N) too old (2026-11-26T21:18:24.713Z): திருச்சி மாவட்டத்தில் 2-ஆவது நாளாக மழை
-try (N) manual=False: பள்ளி மாணவியை தலைமை ஆசிரியை தாக்கியதாகப் புகாா்
-skip (N) too old (2026-11-30T19:50:25+05:30): வீட்டின் பூட்டை உடைத்து திருட்டு; நான்கு பேர் கைது
-try (N) manual=False: கோவில் உண்டியலை உடைத்து நகை திருடிய வாலிபர் சிக்கினார்
-skip (N) too old (2026-11-25T21:06:18.129Z): பள்ளி மாணவியை தலைமை ஆசிரியை தாக்கியதாகப் புகாா்
-try (N) manual=False: 2ம் உலகப்போருக்கு பிறகு.. அமெரிக்காவில் இப்படி மரண தண்டனை கொ
-skip (N) no Trichy place in article: 2ம் உலகப்போருக்கு பிறகு.. அமெரிக்காவில் இப்படி மரண
-skip (N) too old (2026-12-03 14:56:58): அரசு பள்ளி மாணவனை தாக்கிய தலைமை ஆசிரியருக்கு மெமொ
-skip (N) too old (2026-11-25T17:05:02+05:30): கோவில் உண்டியலை உடைத்து நகை திருடி சிக்கிய வாலிபர்
-candidate loop ended: left 0, tried={'N': 20}, done={'N': 0}, time left 52 min
-filed: 0 Trichy district stories (target 3), reels only
-queue: 1 news waiting to be written
-All News sheet: {"ok":true,"added":44,"updated":16}
-All News sheet: {"ok":true,"added":51,"updated":9}
+Tamil outlets only: kept 1353 of 1620 items
+all sources: 1305 items -> 812 different news
+manual link added: https://www.dinakaran.com/district/tiruchirappalli/trichy-181226-3
+candidate filter: not written=422, not Trichy district news (state-wide / o=254, already filed=52, old=39, collected=37, not written=9
+to write: 37 Trichy district candidates (max 3 stories)
+round: top 3 of 37 candidates + 6 power cut(s)
+candidates waiting: 37 Trichy; time left 52 min
+try (N) manual=True: https://www.dinakaran.com/district/tiruchirappalli/trichy-18
+try (N) manual=False: பாலகிருஷ்ணம்பட்டி பகுதிகளில் நாளை மின்தடை
+try (N) manual=False: மாதாந்திர பராமரிப்பு பணி: திருச்சியில் நாளை மின்தடை
+skip (N) too old (2026-12-10T02:37:18+05:30): பாலகிருஷ்ணம்பட்டி பகுதிகளில் நாளை மின்தடை
+try (N) manual=False: சத்திரம் பேருந்து நிலையம், ஜீயபுரம் பகுதிகளில் டிச. 8-இல் மி
+skip (N) too old (2026-12-06T04:25:00+05:30): சத்திரம் பேருந்து நிலையம், 
+ஜீயபுரம் பகுதிகளில் டி
+try (N) manual=False: இன்றைய மின்தடை: செலாம்பாளையம்
+skip (N) too old (2026-12-10T02:16:37+05:30): இன்றைய மின்தடை: செலாம்பாளையம்
+try (N) manual=False: திருவையாறு வட்டாரத்தில் நாளை மின் தடை
+skip (N) no Trichy place in article: திருவையாறு வட்டாரத்தில் நாளை மின் தடை
+try (N) manual=False: பவர்கட் அலெர்ட்: தமிழ்நாட்டின் பல்வேறு பகுதிகளில் நாளை(19.12
+skip (N) could not open: பவர்கட் அலெர்ட்: தமிழ்நாட்டின் பல்வேறு பகுதிகளில்  [https://news.google.com/rss/articles/CBMi3AFBVV95cUxNb2p0NDB] 403 Client Error: Forbidden for url: https://tamil.news18.com/photogallery/tamil
+try (N) manual=False: பஞ்சாப் எல்லையில் ஆயுதங்களுடன் ஊடுருவ முயன்ற பாகிஸ்தானியா் ச
+skip (N) no Trichy place in article: பஞ்சாப் எல்லையில் ஆயுதங்களுடன் ஊடுருவ முயன்ற பாகிஸ
+try (N) manual=False: தொடா் திருட்டில் ஈடுபட்டவா் குண்டா் சட்டத்தில் கைது
+skip (N) too old (2026-12-14T02:07:37+05:30): தொடா் திருட்டில் ஈடுபட்டவா் குண்டா் சட்டத்தில் கைத
+try (N) manual=False: சட்டவிரோதமாக
+மது விற்றவா் கைது
+skip (N) similar to a filed story: சட்டவிரோதமாக 
+மது விற்றவா் கைது
+try (N) manual=False: திருச்சி சர்வதேச விமான நிலையத்தில் ஒரே நாள் இரவில் நடந்த சோத
+skip (N) similar to a filed story: திருச்சி சர்வதேச விமான நிலையத்தில் ஒரே நாள் இரவில்
+try (N) manual=False: சிறுமிக்கு பாலியல் தொல்லை கொடுத்த 74 வயது முதியவர்; 20 ஆண்டு
+skip (N) similar to a filed story: சிறுமிக்கு பாலியல் தொல்லை கொடுத்த 74 வயது முதியவர்
+try (N) manual=False: சிறுமிக்கு பாலியல் தொல்லை குற்றவாளிக்கு 5 ஆண்டு கடுங்காவல் த
+skip (N) similar to a filed story: சிறுமிக்கு பாலியல் தொல்லை குற்றவாளிக்கு 5 ஆண்டு கட
+try (N) manual=False: ஸ்கூட்டர் 'டிக்கி'யை உடைத்து ரூ.50,000 திருடிய 2 பேர் கைது
+skip (N) too old (2026-12-08T06:07:00+05:30): ஸ்கூட்டர் டிக்கியை உடைத்து ரூ.50,000 திருடிய 2 பேர
+try (N) manual=False: 1,300 கிலோ ரேஷன் அரிசி பறிமுதல்: இளைஞா் கைது
+NOT filed (N) மாதாந்திர பராமரிப்பு பணி: திருச்சியில் நாளை மின்தட: duplicate after write
+try (N) manual=False: விவசாயிடம் லஞ்சம் பெற்ற பெண் வி.ஏ.ஓ., கைது
+skip (N) too old (2026-12-10T02:37:46+05:30): 1,300 கிலோ ரேஷன் அரிசி பறிமுதல்: இளைஞா் கைது
+try (N) manual=False: தடை செய்யப்பட்ட நெகிழிப் பொருள்கள் பறிமுதல்: ரூ. 30 ஆயிரம் அ
+skip (N) no Trichy place in article: தடை செய்யப்பட்ட நெகிழிப் பொருள்கள் பறிமுதல்: ரூ. 3
+try (N) manual=False: வழக்குரைஞா் கொலை
+வழக்கில் 7-ஆம் நபா் கைது
+skip (N) no Trichy place in article: விவசாயிடம் லஞ்சம் பெற்ற பெண் வி.ஏ.ஓ., கைது
+try (N) manual=False: கூலித் தொழிலாளி
+தூக்கிட்டுத் தற்கொலை
+skip (N) no Trichy place in article: வழக்குரைஞா் கொலை
+வழக்கில் 7-ஆம் நபா் கைது
+try (N) manual=False: முதியவா் அடித்துக் கொலை
+விவசாயி கைது
+skip (N) no Trichy place in article: கூலித் தொழிலாளி
+தூக்கிட்டுத் தற்கொலை
+try (N) manual=False: ஏரியில் அனுமதியின்றி
+கிராவல் மண் எடுத்தவா் கைது
+skip (N) no Trichy place in article: ஏரியில் அனுமதியின்றி 
+கிராவல் மண் எடுத்தவா் கைது
+try (N) manual=False: போளூா் அருகே அடுத்தடுத்து 2 வீடுகளில் நகை திருட்டு
+skip (N) no Trichy place in article: முதியவா் அடித்துக் கொலை
+விவசாயி கைது
+try (N) manual=False: பெண்ணிடம் நகைகள் பறிப்பு:
+தந்தை, மகன் கைது
+skip (N) no Trichy place in article: பெண்ணிடம் நகைகள் பறிப்பு: 
+தந்தை, மகன் கைது
+try (N) manual=False: மோசமான நிலையில் கட்டளை - மாயனுார் சாலை: விபத்து அச்சத்தில் வ
+skip (N) no Trichy place in article: போளூா் அருகே அடுத்தடுத்து 2 வீடுகளில் நகை திருட்டு
+try (N) manual=False: பிளாஸ்டிக் மறுசுழற்சி மையத்தில் தீ விபத்து – 2 மின்சார வாகனங
+skip (N) no Trichy place in article: மோசமான நிலையில் கட்டளை - மாயனூர் சாலை: விபத்து அச்
+try (N) manual=False: மின்சாரம் பாய்ந்து உயிரிழந்த தொழிலாளி குடும்பத்துக்கு ரூ. 5.
+skip (N) too old (2026-12-16T05:13:17+05:30): மின்சாரம் பாய்ந்து உயிரிழந்த தொழிலாளி குடும்பத்துக
+try (N) manual=False: ரோட்டோரக் குழி விபத்து அபாயம்
+skip (N) no Trichy place in article: பிளாஸ்டிக் மறுசுழற்சி மையத்தில் தீ விபத்து – 2 மின
+try (N) manual=False: வெவ்வேறு சம்பவங்களில் 4 போ் உயிரிழப்பு
+skip (N) too old (2026-11-30T02:33:16+05:30): வெவ்வேறு சம்பவங்களில் 4 போ் உயிரிழப்பு
+try (N) manual=False: சாலை விபத்தில் தாய், மகன் உயிரிழப்பு
+skip (N) too old (2026-12-11T20:52:19+05:30): ரோட்டோரக் குழி விபத்து அபாயம்
+try (N) manual=False: பைக்கில் சென்ற மாணவா்
+லாரி மோதி உயிரிழப்பு
+skip (N) too old (2026-11-05T22:21:02+05:30): சாலை விபத்தில் தாய், மகன் உயிரிழப்பு
+try (N) manual=False: காதலியை தாக்கிய காதலனுக்கு ‘காப்பு’
+skip (N) too old (2026-12-06T18:44:02+05:30): காதலியை தாக்கிய காதலனுக்கு ‘காப்பு’
+try (N) manual=False: CM Vijay | Car | Accident
+skip (N) no Trichy place in article: CM Vijay | Car | Accident | CM விஜய் ஓட்டி பார்த்த
+try (N) manual=False: பேரவைத் துணைத் தலைவருக்கு எதிராக வழக்குப் பதிவு செய்யாதது ஏன
+skip (N) similar to a filed story: பேரவைத் துணைத் தலைவருக்கு எதிராக வழக்குப் பதிவு செ
+try (N) manual=False: TrichyAirport || ரூ.20 கோடி தங்கம் கடத்தல் - திருச்சி விமான 
+skip (N) no Trichy place in article: பைக்கில் சென்ற மாணவா் 
+லாரி மோதி உயிரிழப்பு
+try (N) manual=False: Murder | Trichy | குடி போதையில் பேரன் செய்த வெறிச்செயல்
+skip (N) same event as RN-531: TrichyAirport || ரூ.20 கோடி தங்கம் கடத்தல் - திருச
+try (N) manual=False: திருமண வீட்டில் 22 பவுன் நகைகள் திருடியவருக்கு 3 ஆண்டுகள் சி
+skip (N) too old (2026-12-12T06:59:15+05:30): திருமண வீட்டில் 22 பவுன் நகைகள்
+திருடியவருக்கு 3 ஆ
+try (N) manual=False: 175 கிலோ கஞ்சாவுடன் சிக்கிய தொண்டி வாலிபர்: காவலில் எடுத்து 
+skip (N) already filed: Murder | Trichy | குடி போதையில் பேரன் செய்த வெறிச்
+skip (N) too old (2026-12-17T17:51:03+05:30): 175 கிலோ கஞ்சாவுடன் சிக்கிய தொண்டி வாலிபர்: காவலில
+NOT filed (N) கல்லக்குடி பகுதிகளில் நாளை மின் நிறுத்தம் - Dinaka: stale: the cut started today at 10:00 - too late to post
+auto images: 0 of 1 stories ({})
+posting job started at once
+candidate loop ended: left 0, tried={'N': 37}, done={'N': 1}, time left 50 min
+filed: 1 Trichy district stories (target 3), reels only
+queue: 2 news waiting to be written
+All News sheet: {"ok":true,"added":55,"updated":5}
+All News sheet: {"ok":true,"added":55,"updated":5}
+All News sheet: {"ok":true,"added":57,"updated":3}
 All News sheet: {"ok":true,"added":52,"updated":8}
-All News sheet: {"ok":true,"added":60,"updated":0}
-All News sheet: {"ok":true,"added":52,"updated":8}
-All News sheet: {"ok":true,"added":56,"updated":4}
-All News sheet: {"ok":true,"added":33,"updated":17} 
-stories: 0
+All News sheet: {"ok":true,"added":53,"updated":7}
+All News sheet: {"ok":true,"added":54,"updated":6}
+All News sheet: {"ok":true,"added":48,"updated":12}
+All News sheet: {"ok":true,"added":5,"updated":9} 
+stories: 1
