@@ -1,18 +1,18 @@
-05:03:19 2 held news to fix: ['RN-542', 'RN-541']
+05:43:29 1 held news to fix: ['RN-542']
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-poor answer - skipped for 30 min: gemini/gemini-3.6-flash
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
 fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.5-flash
-fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, plea
-dead for this round: gemini/gemini-3-flash-preview
+fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+poor answer - skipped for 30 min: gemini/gemini-3-flash-preview
 fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
 too large for groq/openai/gpt-oss-120b - skipped for 30 min
 fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
@@ -23,77 +23,15 @@ ok anthropic/claude-haiku-5-5
 claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
   numbers not found in the article: 15
 ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
+claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
+  hl1 is 45 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
   numbers not found in the article: 15
 ok anthropic/claude-haiku-5-5
 claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
   numbers not found in the article: 15
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~2878 tokens, model takes 4096 - not sent
-proofread skipped: no free model answered: groq allam-2-7b: prompt ~2878 tokens, model takes 4096 - not sent
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~2680 tokens, model takes 4096 - not sent
+proofread skipped: no free model answered: groq allam-2-7b: prompt ~2680 tokens, model takes 4096 - not sent
 viral: caption - திருச்சி விமான நிலையத்தில் ரூ.7 கோடி தங்கம் பறிமுதல்
-05:04:46 RN-542 NOT fixed (try 2 of 3 ): still held: held: fact-check problems - numbers not found in the article: 15
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~22833 tokens, model takes 4096 - not sent
-free models unavailable: no free model answered: groq allam-2-7b: prompt ~22833 tokens, model takes 4096 - not sent
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~3846 tokens, model takes 4096 - not sent
-free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~3846 tokens, model takes 4096 - not sent
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 4 problems
-  The article says the MLA's name is Vignesh and the draft's reel_script and captions match, but the slide title 'சமூக' is an incomplete/unclear heading that does not convey a clear meaning
-  The caption and reel_script describe the complaint as filed with the SP (எஸ்.பி.), but the article says the complaint was filed with the police SP while the actual filing was made at Vathalai police station; the draft mixes 'எஸ்.பி.யிடம் புகார்' with 'வாத்தலை போலீசில் புகார் அளித்துள்ளார்' without clarifying the relationship, and the reel_script's 'அதில்' links the two into one unclear statement
-  The reel_script omits that the complaint was submitted to the Trichy district police, and the caption says 'இவை சமூக வலைதளப் பதிவுகளில் கூறப்படும் குற்றச்சாட்டுகள்' which is ungrammatical and redundant
-  The reel_script says the YouTuber's complaint is about 'ஆதாரமற்ற செய்திகள்', but the draft states 'ஆதாரமற்ற' while the article describes the YouTuber as Bharath; the draft omits that the allegations (commission and BMW car) were made by the YouTuber, so the reel_script attributes the claims to 'சமூக வலைதளங்களில்' without naming the YouTuber as the source
-claude rewrite 1 anthropic/claude-haiku-5-5: 4 problems
-  fact-check: The article says the MLA's name is Vignesh and the draft's reel_script and captions match, but the slide title 'சமூக' is an incomplete/unclear heading that does not convey a clear meaning
-  fact-check: The caption and reel_script describe the complaint as filed with the SP (எஸ்.பி.), but the article says the complaint was filed with the police SP while the actual filing was made at Vathalai police station; the draft mixes 'எஸ்.பி.யிடம் புகார்' with 'வாத்தலை போலீசில் புகார் அளித்துள்ளார்' without clarifying the relationship, and the reel_script's 'அதில்' links the two into one unclear statement
-  fact-check: The reel_script omits that the complaint was submitted to the Trichy district police, and the caption says 'இவை சமூக வலைதளப் பதிவுகளில் கூறப்படும் குற்றச்சாட்டுகள்' which is ungrammatical and redundant
-  fact-check: The reel_script says the YouTuber's complaint is about 'ஆதாரமற்ற செய்திகள்', but the draft states 'ஆதாரமற்ற' while the article describes the YouTuber as Bharath; the draft omits that the allegations (commission and BMW car) were made by the YouTuber, so the reel_script attributes the claims to 'சமூக வலைதளங்களில்' without naming the YouTuber as the source
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~3918 tokens, model takes 4096 - not sent
-free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~3918 tokens, model takes 4096 - not sent
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 6 problems
-  The article says the complaint was filed with the police SP (superintendent), but the draft's reel_script and caption say it was filed at Vathalai police station; the SP detail is mentioned only in the caption, and the reel_script omits it.
-  The caption says the complaint was filed with the police SP, while the article states it was given to Vathalai police, which conflicts within the draft itself and is not clearly supported as written.
-  The slides_spec says the MLA is 'தவெக எம்.எல்.ஏ.' and the caption states the MLA was a minister for six months; the article says he bought the car after becoming minister in the last six months, but the draft's reel_script omits that he is a minister, so the minister context is incomplete.
-  The slides_spec line 'எம்.எல்.ஏ. மக்கள் பணியில் ஈடுபடுவதாகக் குறிப்பிட்டுள்ளார்' attributes to the complaint a statement about the MLA's public work, which is only partly accurate; the complaint describes the MLA as doing public work, but the draft's phrasing ('குறிப்பிட்டுள்ளார்' with 'அவர்') is ambiguous about who is speaking.
-  The slides_spec line 'புகார் அளிப்பதற்கும் எம்.எல்.ஏ.-வுக்கும் தொடர்பில்லை என' is an incomplete sentence with no clear meaning in Tamil, since the clause is cut off without the verb.
-  The caption's 'பரத்' is named as YouTuber 'பரத்' in the article, consistent, but the reel_script omits the complainant's statement that the MLA has no connection, which is an important fact about the complaint's origin (included in the caption but not in slides).
-claude rewrite 2 anthropic/claude-haiku-5-5: 6 problems
-  fact-check: The article says the complaint was filed with the police SP (superintendent), but the draft's reel_script and caption say it was filed at Vathalai police station; the SP detail is mentioned only in the caption, and the reel_script omits it.
-  fact-check: The caption says the complaint was filed with the police SP, while the article states it was given to Vathalai police, which conflicts within the draft itself and is not clearly supported as written.
-  fact-check: The slides_spec says the MLA is 'தவெக எம்.எல்.ஏ.' and the caption states the MLA was a minister for six months; the article says he bought the car after becoming minister in the last six months, but the draft's reel_script omits that he is a minister, so the minister context is incomplete.
-  fact-check: The slides_spec line 'எம்.எல்.ஏ. மக்கள் பணியில் ஈடுபடுவதாகக் குறிப்பிட்டுள்ளார்' attributes to the complaint a statement about the MLA's public work, which is only partly accurate; the complaint describes the MLA as doing public work, but the draft's phrasing ('குறிப்பிட்டுள்ளார்' with 'அவர்') is ambiguous about who is speaking.
-  fact-check: The slides_spec line 'புகார் அளிப்பதற்கும் எம்.எல்.ஏ.-வுக்கும் தொடர்பில்லை என' is an incomplete sentence with no clear meaning in Tamil, since the clause is cut off without the verb.
-  fact-check: The caption's 'பரத்' is named as YouTuber 'பரத்' in the article, consistent, but the reel_script omits the complainant's statement that the MLA has no connection, which is an important fact about the complaint's origin (included in the caption but not in slides).
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~3773 tokens, model takes 4096 - not sent
-free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~3773 tokens, model takes 4096 - not sent
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 4 problems
-  The reel_script and slides say the complaint was filed 'with Vathalai police', but the article says it was filed with the police SP (Superintendent of Police); the Vathalai police station detail is accurate, but the draft omits that the complaint was given to the SP, which is a fact of the article.
-  The reel_script states the complainant Mohanraj says the complaint is 'not connected to the MLA', but the article says Mohanraj clarified he filed it personally as a party cadre, and the draft's slide line 'எம்.எல்.ஏ.-வுக்கும் இந்தப் புகாருக்கும் தொடர்பில்லை என' is an incomplete sentence without clear meaning.
-  The caption says Mohanraj 'filed the complaint' and that the MLA is 'தவெக எம்.எல்.ஏ.' while the reel says the complaint was filed 'by a TVK administrator'; the article describes him as a 'தவெக நிர்வாகி' (administrator) from Silaiyathi village, which is consistent, but the draft's slide 'யார் புகார்?' line 'தவெக நிர்வாகி மோகன்ராஜ், சிலையாத்தி கிராமம்' is acceptable; however the caption's sentence 'தனிப்பட்ட முறையில் மனு அளித்ததாகவும்' merges the personal-petition statement with the no-connection statement, mixing two facts in one sentence.
-  The slide 'எம்.எல்.ஏ. மீது ஆதாரமற்ற அவதூறு பரப்புவதாகக் குற்றச்சாட்டு' is attributed to the complaint, but the article states the complaint alleges the YouTuber spreads baseless defamation about the MLA, so the attribution is accurate; the slide 'யூடியூபர் பரத்தை கைது செய்ய வேண்டும் என கோரிக்கை' is also accurate.
-claude rewrite 3 anthropic/claude-haiku-5-5: 4 problems
-  fact-check: The reel_script and slides say the complaint was filed 'with Vathalai police', but the article says it was filed with the police SP (Superintendent of Police); the Vathalai police station detail is accurate, but the draft omits that the complaint was given to the SP, which is a fact of the article.
-  fact-check: The reel_script states the complainant Mohanraj says the complaint is 'not connected to the MLA', but the article says Mohanraj clarified he filed it personally as a party cadre, and the draft's slide line 'எம்.எல்.ஏ.-வுக்கும் இந்தப் புகாருக்கும் தொடர்பில்லை என' is an incomplete sentence without clear meaning.
-  fact-check: The caption says Mohanraj 'filed the complaint' and that the MLA is 'தவெக எம்.எல்.ஏ.' while the reel says the complaint was filed 'by a TVK administrator'; the article describes him as a 'தவெக நிர்வாகி' (administrator) from Silaiyathi village, which is consistent, but the draft's slide 'யார் புகார்?' line 'தவெக நிர்வாகி மோகன்ராஜ், சிலையாத்தி கிராமம்' is acceptable; however the caption's sentence 'தனிப்பட்ட முறையில் மனு அளித்ததாகவும்' merges the personal-petition statement with the no-connection statement, mixing two facts in one sentence.
-  fact-check: The slide 'எம்.எல்.ஏ. மீது ஆதாரமற்ற அவதூறு பரப்புவதாகக் குற்றச்சாட்டு' is attributed to the complaint, but the article states the complaint alleges the YouTuber spreads baseless defamation about the MLA, so the attribution is accurate; the slide 'யூடியூபர் பரத்தை கைது செய்ய வேண்டும் என கோரிக்கை' is also accurate.
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
-proofread skipped: no free model answered: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.","type":"invalid_request_error","code":"json_validate_failed","failed_generation":""}}
-
-viral: caption - முசிறி எம்.எல்.ஏ. மீது அவதூறு: யூடியூபர் மீது வாத்தலை போலீசில் புகார்
-05:05:33 RN-541 NOT fixed (try 2 of 2 ): still held: held: fact-check problems - fact-check: The reel_script and slides say the complaint was filed 'with Vathalai police', but the article says it was filed with the police SP (Superintendent 
+05:44:56 RN-542 NOT fixed (try 3 of 3 ): still held: held: fact-check problems - numbers not found in the article: 15
