@@ -3,52 +3,37 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.vikatan.com/agriculture/actor-arun-pandian-speech-at-trichy-pasumai-vikatan-agri-expo-2026",
-  "manual link added: https://www.hindutamil.in/news/tamilnadu/renovated-trichy-court-building-to-be-inaugurated-tomorrow",
-  "manual link added: https://www.maalaimalar.com/spirituality/vaikunda-ekadasi-festival-in-srirangam-temple",
-  "candidate filter: collected=3",
-  "to write: 3 Trichy district candidates (max 3 stories)",
-  "round: top 3 of 3 candidates",
-  "candidates waiting: 3 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.maalaimalar.com/spirituality/vaikunda-ekadasi-fe",
-  "try (N) manual=True: https://www.hindutamil.in/news/tamilnadu/renovated-trichy-co",
-  "try (N) manual=True: https://www.vikatan.com/agriculture/actor-arun-pandian-speec",
+  "manual link added: https://www.vikatan.com/agriculture/trichy-pasumai-vikatan-agri-expo-students-shared-their-experience",
+  "manual link added: https://www.dinamani.com/tamilnadu/2026/Dec/18/cm-vijay-will-soon-announce-drought-relief-funds-says-minister-r-vinoth",
+  "candidate filter: collected=2",
+  "to write: 2 Trichy district candidates (max 2 stories)",
+  "round: top 2 of 2 candidates",
+  "candidates waiting: 2 Trichy; time left 79 min",
+  "try (N) manual=True: https://www.dinamani.com/tamilnadu/2026/Dec/18/cm-vijay-will",
+  "try (N) manual=True: https://www.vikatan.com/agriculture/trichy-pasumai-vikatan-a",
+  "NOT filed (N) ``விவசாயம், நாம் நினைப்பதைவிட மிகவும் பரந்த துறை!\": duplicate after write",
   "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})",
   "posting job started at once",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 5})",
-  "NOT filed (N) `நான் 20 ஆண்டுகளாக இயற்கை விவசாயி' - பசுமை விகடன் : duplicate after write",
-  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 2}, time left 74 min",
-  "filed: 2 Trichy district stories (target 3), reels only",
+  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 1}, time left 73 min",
+  "filed: 1 Trichy district stories (target 2), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":3,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":2,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3.6-flash (49s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3.6-flash (49s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "poor answer - skipped for 30 min: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
   "poor answer - skipped for 30 min: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
-  "ok gemini/gemini-3-flash-preview (12s)",
+  "ok gemini/gemini-3.5-flash (41s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "poor answer - skipped for 30 min: gemini/gemini-3.6-flash",
-  "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "poor answer - skipped for 30 min: gemini/gemini-3.6-flash",
-  "ok gemini/gemini-3-flash-preview (13s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing ",
   "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
   "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
@@ -61,164 +46,92 @@
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3514 tokens, model takes 4096 - not sent",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~4037 tokens, model takes 4096 - not sent",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~4091 tokens, model takes 4096 - not sent",
+  "ok anthropic/claude-haiku-5-5",
   "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
   "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~25392 tokens, model takes 4096 - not sent",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "ok anthropic/claude-haiku-5-5",
-  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~24186 tokens, model takes 4096 - not sent",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~4319 tokens, model takes 4096 - not sent",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3388 tokens, model takes 4096 - not sent",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok anthropic/claude-haiku-5-5"
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
  ],
  "stories": [
   {
-   "tamil_headline": "திருச்சி நீதிமன்ற கட்டிடம் டிசம்பர் 19 திறப்பு: 107 ஆண்டு பழமை மாறாமல் புதுப்பிப்பு",
-   "english_headline": "Trichy court building, 107 years old and restored in its original style, to open tomorrow (19 Dec)",
-   "category": "Government & Services",
-   "location": "Trichy Integrated Court Complex, Trichy district",
-   "importance": "Medium",
+   "tamil_headline": "டெல்டா மாவட்டங்களில் வறட்சி நிவாரண நிதி விரைவில்: அமைச்சர் வினோத் தகவல்",
+   "english_headline": "Drought relief for Delta farmers to be announced soon after field review, says Minister R. Vinoth",
+   "category": "Weather & Agriculture",
+   "location": "Trichy, Cauvery Delta districts, Trichy district",
+   "importance": "High",
    "scope": "district",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "நீதிமன்றம் திறப்பு",
-    "loc": "திருச்சி நீதிமன்ற வளாகம்",
-    "hl1": "திருச்சி நீதிமன்றம் டிசம்பர் 19 திறப்பு",
-    "hl2": "டிசம்பர் 19, மாலை 4.30 மணி",
+    "cat": "விவசாயிகள் நிவாரணம்",
+    "loc": "திருச்சி",
+    "hl1": "டெல்டா விவசாயிகளுக்கு நிவாரணம் விரைவில்",
+    "hl2": "சனி முதல் 2 நாளில் ஆய்வு",
     "slides": [
      {
-      "title": "என்ன திறப்பு?",
+      "title": "நிவாரணம் எப்போது?",
       "lines": [
-       "107 ஆண்டு பழமையான நீதிமன்றக் கட்டிடம் சீரமைப்பு",
-       "பழமை மாறாமல் புதுப்பிக்கப்பட்ட கட்டிடம்",
-       "திறப்பு நாள்: <b>டிசம்பர் 19</b>"
+       "பயிர் இழப்பு மதிப்பீட்டுக்குப் பின் நிவாரணம் அறிவிப்பு",
+       "விரைவில் அறிவிப்புகள் வெளியாகும்",
+       "மதிப்பீட்டுக்கு சிறிது காலம் தேவைப்படும்"
       ]
      },
      {
-      "title": "எங்கே, எப்போது?",
+      "title": "ஆய்வு நிலவரம்",
       "lines": [
-       "திருச்சி ஒருங்கிணைந்த நீதிமன்ற வளாகம்",
-       "பிற்பகல் <b>4.30 மணி</b> நிகழ்ச்சி",
-       "உச்ச நீதிமன்ற நீதிபதி எம்.எம்.சுந்தரேஷ் திறந்து வைக்கிறார்"
+       "செங்கல்பட்டு, விழுப்புரம் கள ஆய்வு அறிக்கை முதல்வரிடம்",
+       "டெல்டா மாவட்டங்களிலும் ஆய்வு நடைபெறும்",
+       "அறிக்கைக்குப் பின் முதல்வர் அறிவிப்பார்"
       ]
      },
      {
-      "title": "பின்னணி",
+      "title": "அமைச்சர்கள் ஆய்வு",
       "lines": [
-       "1919இல் ஆங்கிலேயர் ஆட்சியில் கட்டப்பட்டது",
-       "2015இல் புதிய கட்டிடம் திறக்கப்பட்ட பின் பயன்பாட்டில் இல்லை",
-       "<b>ரூ.10 கோடி</b> மதிப்பில் சீரமைப்புப் பணி 2024 ஜனவரியில் தொடக்கம்"
-      ]
-     },
-     {
-      "title": "மற்ற திறப்புகள்",
-      "lines": [
-       "சார்பு நீதிமன்ற கட்டிடங்களை நீதிபதி ஆர்.மகாதேவன் திறக்கிறார்",
-       "சமரச மையக் கட்டிடத்தை தலைமை நீதிபதி",
-       "சென்னை உயர் நீதிமன்ற நீதிபதிகள் முன்னிலை வகிக்கின்றனர்"
+       "சனிக்கிழமை முதல் 2 நாள்களில் ஆய்வு",
+       "வறட்சியால் பாதிக்கப்பட்ட பயிர்களை ஆய்வு செய்வார்கள்",
+       "விவசாயிகளை முதல்வர் கைவிட மாட்டார்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சியில் 107 ஆண்டுகள் பழமையான நீதிமன்றக் கட்டிடம் டிசம்பர் 19ஆம் தேதி திறக்கப்படுகிறது. பழமை மாறாமல் புதுப்பிக்கப்பட்ட இந்தக் கட்டிடம், திருச்சி ஒருங்கிணைந்த நீதிமன்ற வளாகத்தில் அமைந்துள்ளது. இந்தக் கட்டிடம் 1919ஆம் ஆண்டு ஆங்கிலேய ஆட்சியாளர்களால் கட்டப்பட்டது. 2015ஆம் ஆண்டு புதிய ஒருங்கிணைந்த நீதிமன்றக் கட்டிடம் திறக்கப்பட்ட பின், இந்தப் பாரம்பரியக் கட்டிடம் பயன்பாட்டில் இல்லாமல் இருந்தது. பல தரப்பினரின் கோரிக்கையை ஏற்று, பொதுப்பணித் துறையின் பாரம்பரியப் பிரிவு 2024ஆம் ஆண்டு ஜனவரி மாதம் ரூ.10 கோடி மதிப்பில் சீரமைப்புப் பணிகளைத் தொடங்கியது. திறப்பு விழா டிசம்பர் 19ஆம் தேதி பிற்பகல் 4.30 மணிக்கு நடைபெறுகிறது. உச்ச நீதிமன்ற நீதிபதி எம்.எம்.சுந்தரேஷ் இக்கட்டிடத்தைத் திறந்து வைக்கிறார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🏛️ திருச்சி நீதிமன்றக் கட்டிடம் டிசம்பர் 19 திறப்பு\n\n📰 முழு விவரம்:\n107 ஆண்டுகள் பழமையான திருச்சி ஒருங்கிணைந்த நீதிமன்ற வளாகக் கட்டிடம் பழமை மாறாமல் புதுப்பிக்கப்பட்டு, டிசம்பர் 19ஆம் தேதி திறக்கப்படுகிறது. 1919ஆம் ஆண்டு ஆங்கிலேய ஆட்சியில் லண்டன் மாவட்ட அமர்வு நீதிமன்றத்தின் மாதிரியில் கட்டப்பட்ட இக்கட்டிடம், 2015 மார்ச் மாதம் புதிய கட்டிடம் திறக்கப்பட்ட பின் பயன்பாட்டில் இல்லாமல் இருந்தது.\n🕟 நேரம்: பிற்பகல் 4.30 மணி\n🏛️ நிகழ்வு: உச்ச நீதிமன்ற நீதிபதி எம்.எம்.சுந்தரேஷ் கட்டிடத்தைத் திறந்து வைக்கிறார். சார்பு நீதிமன்ற கட்டிடங்களை உச்ச நீதிமன்ற நீதிபதி ஆர்.மகாதேவன் திறந்து வைக்கிறார். சமரச மையக் கட்டிடத்தை சென்னை உயர் நீதிமன்ற தலைமை நீதிபதி சுஷ்ருத் அரவிந்த் தர்மாதிகாரி திறந்து வைக்கிறார்.\n🔨 சீரமைப்பு: பொதுப்பணித் துறையின் பாரம்பரியப் பிரிவு ரூ.10 கோடி மதிப்பில் 2024ஆம் ஆண்டு ஜனவரி மாதம் பணிகளைத் தொடங்கியது.\n\nTrichy court building reopens tomorrow | Trichy news\n📍 திருச்சி ஒருங்கிணைந்த நீதிமன்ற வளாகம், திருச்சி மாவட்டம் | 19 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Government",
-   "prompts": "A restored colonial-era court building with arched verandahs and a freshly painted cream facade stands in the centre of the Trichy Integrated Court Complex, and a red-carpeted entrance is being readied for tomorrow's inauguration. Warm golden-hour sunlight from the west falls across the tiled roof and the pillars, casting long soft shadows on the clean stone steps. Green trees frame the old building on both sides, and a few clouds float in a clear deep-blue sky. In the foreground, two black-robed lawyers in white shirts and a few court staff in white saree and shirt walk away from the camera toward the building, seen from behind and far off. Several decorative potted plants and a row of white plastic chairs stand neatly in front of the steps. The colours are rich and vivid, with the cream walls, red carpet and green foliage standing out, yet the scene remains calm and dignified. Shot with a professional DSLR, 35 mm lens, at eye level, the historic building large and centred with a clean simple foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of the restored arched verandah pillars and the ornate lime-plaster cornice of the colonial court building, showing carefully restored brickwork and a freshly painted cream surface with old wooden window frames painted deep green. Warm late-afternoon sunlight rakes across the textured plaster, bringing out the fine detail, the arch curves and the shadows in the recesses. A bright red carpet runs along the stone floor of the verandah in the lower foreground, leading the eye toward the arches, with a row of traditional brass oil lamps resting on a low wooden stand at the left edge. Behind the pillars a glimpse of green trees and blue sky appears. The colours are vivid and natural, the lighting high in contrast with soft shadows. No people are in focus. Shot with a professional DSLR, 35 mm lens, slightly high angle, the central arch large in the frame with a clean foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.hindutamil.in/news/tamilnadu/renovated-trichy-court-building-to-be-inaugurated-tomorrow",
-   "published": "2026-12-18T10:23:12Z",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): திருச்சிராப்பள்ளி ('இந்நிகழ்வில் திருச்சிராப்பள்ளி வழக்கறிஞர் சங்க நிர்வாகிகள், ')",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 1 validator problem(s)",
+   "reel_script": "டெல்டா மாவட்டங்களில் வறட்சியால் பாதிக்கப்பட்ட விவசாயிகளுக்கு விரைவில் நிவாரண நிதி அறிவிக்கப்படும். திருச்சியில் செய்தியாளர்களிடம் பேசிய வேளாண் துறை அமைச்சர் ர. வினோத் இதைத் தெரிவித்தார். நிவாரணம் அறிவிக்கும் முன், பயிர் இழப்பின் அளவை மதிப்பீடு செய்ய வேண்டும். இந்தப் பணிக்குச் சிறிது காலம் தேவைப்படும். செங்கல்பட்டு, விழுப்புரம் மாவட்டங்களில் கள ஆய்வு நடத்தப்பட்டு, முதல்வரிடம் அறிக்கை சமர்ப்பிக்கப்பட்டுள்ளது. டெல்டா மாவட்டங்களிலும் ஆய்வு நடத்தப்பட்டு, முதல்வரிடம் அறிக்கை சமர்ப்பிக்கப்படும். அதன் பின் முதல்வர் நிவாரண அறிவிப்பை வெளியிடுவார். வறட்சியால் பாதிக்கப்பட்ட பயிர்களை சனிக்கிழமை முதல் 2 நாள்களில் மூத்த அமைச்சர்கள் ஆய்வு செய்வார்கள். முதல்வர் விவசாயிகளைக் கைவிட மாட்டார் என்று அமைச்சர் உறுதி அளித்தார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🌾 டெல்டா விவசாயிகளுக்கு வறட்சி நிவாரணம் விரைவில்: அமைச்சர் வினோத் தகவல்\n\n📰 முழு விவரம்:\nடெல்டா மாவட்டங்களில் வறட்சியால் பாதிக்கப்பட்ட விவசாயிகளுக்கு விரைவில் நிவாரண நிதி அறிவிக்கப்படும் என வேளாண் துறை அமைச்சர் ர. வினோத் தெரிவித்தார். திருச்சியில் செய்தியாளர்களிடம் பேசிய அவர், நிவாரணம் அறிவிப்பதற்கு முன் பயிர் இழப்பின் அளவை மதிப்பீடு செய்ய வேண்டும் என்றார்.\n🔎 இந்தப் பணிகளுக்குச் சிறிது காலம் தேவைப்படும்; மதிப்பீட்டுக்குப் பின் நிவாரணம் குறித்து முடிவு செய்யப்படும்.\n🗺️ கடந்த வாரம் செங்கல்பட்டு, விழுப்புரம் மாவட்டங்களில் கள ஆய்வு நடத்தப்பட்டு, முதல்வரிடம் அறிக்கை சமர்ப்பிக்கப்பட்டுள்ளது.\n🌾 டெல்டா மாவட்டங்களிலும் ஆய்வு நடத்தப்பட்டு, முதல்வரிடம் அறிக்கை சமர்ப்பிக்கப்படும். அதன் பின் முதல்வர் நிவாரண அறிவிப்பை வெளியிடுவார்.\n👨‍🌾 வறட்சியால் பாதிக்கப்பட்ட பயிர்களை சனிக்கிழமை முதல் 2 நாள்களில் மூத்த அமைச்சர்கள் ஆய்வு செய்வார்கள்.\n🤝 விவசாயிகளை முதல்வர் கைவிட மாட்டார் என அமைச்சர் வினோத் கூறினார்.\n\nDelta farmers drought relief soon, says Minister | Trichy news\n📍 திருச்சி, திருச்சி மாவட்டம் | 18 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #விவசாயம் #திருச்சி",
+   "prompts": "A Tamil Nadu agriculture minister in a crisp white shirt stands in a dry Cauvery Delta paddy field near Trichy, speaking to a small group of press reporters holding microphones and notebooks. Behind him, withered brown paddy stalks and cracked dry earth stretch toward a line of green palm trees under a clear deep-blue sky with a few clouds. Warm golden-hour sunlight rakes across the field, creating strong light and shadow and rich, vivid natural colours in the green palms against the sandy brown soil. The reporters are seen from behind or slightly blurred, their saree and shirt colours bright, while the minister stands centrally and large in the frame. Calm, serious mood fitting a drought-relief announcement. Shot on a professional DSLR, 35 mm lens, eye level, main subject in the centre with a clean simple foreground of dry earth and stubble. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up detail of dry, cracked red-brown Delta farmland in Trichy district, with wilted and withered paddy stalks lying flat across the parched soil, showing clear signs of drought loss. Bright morning sun casts crisp detail and sharp shadows across the deep cracks in the earth; the dry straw is a warm golden-brown against the dusty soil. A few scattered dry leaves and a clay irrigation channel edge run through the foreground. Natural, vivid colours with high dynamic range and crisp texture, sombre but clear mood. Shot on a professional DSLR, 35 mm lens, slightly high angle, the cracked ground filling the frame with the main damaged crop in the centre. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of a dry Cauvery Delta paddy field in Trichy district with a few farmers seen far away from behind, walking between withered crop rows under a clear deep-blue sky with a few clouds. Golden-hour light spreads across the parched fields and a line of green coconut palms and a distant village edge, adding rich, colourful natural tones. Farmers wear white veshti and colourful towels, their figures small and blurred in the background. Strong light and shadow, crisp detail, calm respectful mood. Shot on a professional DSLR, 35 mm lens, eye level from a different angle than the cover, main subject large in the centre and a clean foreground of dry stubble. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamani.com/tamilnadu/2026/Dec/18/cm-vijay-will-soon-announce-drought-relief-funds-says-minister-r-vinoth",
+   "published": "2026-12-18T16:52:55+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: hl1 (the first headline on screen) must name the place 'திருச்சி', e.g. 'திருச்சி: ...' or 'திருச்சி-இல் ...' - viewers share news of their own area",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261218/ad3a508b38c5b902.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261218/29635fca1c1c012a.jpg#ai"
-   ]
-  },
-  {
-   "tamil_headline": "ஸ்ரீரங்கம் கோவிலில் வைகுண்ட ஏகாதசி விழா: 20 ஆம் தேதி அதிகாலை 5.15 மணிக்கு சொர்க்கவாசல் திறப்பு",
-   "english_headline": "Srirangam temple Vaikunta Ekadasi: Sorga Vasal opens at 5.15 AM on 20 December; temple towers lit with colourful lights",
-   "category": "Temples & Events",
-   "location": "Srirangam, Trichy district",
-   "importance": "High",
-   "scope": "",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "கோவில் விழா",
-    "loc": "ஸ்ரீரங்கம்",
-    "hl1": "ஸ்ரீரங்கத்தில் வைகுண்ட ஏகாதசி விழா",
-    "hl2": "டிசம்பர் 20 அதிகாலை 5.15 மணி",
-    "slides": [
-     {
-      "title": "எப்போது?",
-      "lines": [
-       "சொர்க்கவாசல் திறப்பு டிசம்பர் <b>20</b> அதிகாலை <b>5.15 மணிக்கு</b>",
-       "பகல்பத்து உற்சவத்தில் நம்பெருமாள் தினமும் சேவை சாதிக்கிறார்",
-       "டிசம்பர் 19 மோகினி அலங்காரத்தில் அருள் பாலிக்கிறார்"
-      ]
-     },
-     {
-      "title": "இலவச டிக்கெட்",
-      "lines": [
-       "உள்ளூர், வெளியூர் பக்தர்களுக்கு ஆன்லைனில் இலவச டிக்கெட்",
-       "குலுக்கல் முறையில் பக்தர்கள் தேர்வு செய்யப்படுவார்கள்",
-       "உபயதாரர்களுக்கு ஸ்கேன் முறையில் பாஸ்கள்"
-      ]
-     },
-     {
-      "title": "பக்தர்களுக்கான",
-      "lines": [
-       "52 இடங்களில் 24 மணி நேரமும் குடிநீர் வழங்கப்படுகிறது",
-       "பல இடங்களில் நவீன கழிவறைகள் அமைக்கப்பட்டுள்ளன",
-       "7 இடங்களில் மருத்துவ முகாம்கள்"
-      ]
-     },
-     {
-      "title": "கவனத்திற்கு",
-      "lines": [
-       "40 மைக்ரானுக்குக் குறைவான பிளாஸ்டிக் பயன்படுத்த வேண்டாம்",
-       "குப்பைகளை குப்பைத்தொட்டியில் போடுங்கள்",
-       "ராஜகோபுரம் உள்ளிட்ட கோபுரங்கள் மின்னொளியில் ஜொலிக்கின்றன"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "ஸ்ரீரங்கம் ரெங்கநாதர் கோவிலில் டிசம்பர் 20ஆம் தேதி அதிகாலை 5 மணி 15 நிமிடத்துக்கு சொர்க்கவாசல் திறக்கப்படுகிறது. வைகுண்ட ஏகாதசி பெருவிழா தொடங்கி நடந்து வருகிறது. பகல்பத்து உற்சவத்தில் நம்பெருமாள் தினமும் பல்வேறு அலங்காரத்தில் எழுந்தருளி சேவை சாதிக்கிறார். டிசம்பர் 19ஆம் தேதி மோகினி அலங்காரத்தில் அருள் பாலிக்கிறார். சொர்க்கவாசல் திறப்பு விழாவுக்கு உள்ளூர் மற்றும் வெளியூர் பக்தர்களுக்கு ஆயிரத்து 500 இலவச டிக்கெட்டுகள் ஆன்லைன் மூலம் வழங்கப்படுகின்றன. பக்தர்கள் குலுக்கல் முறையில் தேர்வு செய்யப்படுவார்கள். இந்து சமய அறநிலையத்துறை அதிகாரிகள் ஏற்பாடுகளைச் செய்து வருகின்றனர். திருச்சி மாநகராட்சி சார்பில் 52 இடங்களில் 24 மணி நேரமும் குடிநீர் வழங்கப்படுகிறது. 39 கழிப்பிடங்கள் அமைக்கப்பட்டுள்ளன. கோபுரங்கள் வண்ண மின்விளக்குகளால் ஜொலிக்கின்றன. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🛕 ஸ்ரீரங்கத்தில் வைகுண்ட ஏகாதசி: டிசம்பர் 20 அதிகாலை 5.15 மணிக்கு சொர்க்கவாசல் திறப்பு\n🗓️ முக்கிய விழா: சொர்க்கவாசல் திறப்பு (பரமபதவாசல் திறப்பு) டிசம்பர் 20 அதிகாலை 5.15 மணிக்கு\n🏥 7 இடங்களில் மாநகராட்சி சார்பில் மருத்துவ முகாம்கள் அமைக்கப்பட்டுள்ளன.\n\n📰 முழு விவரம்:\nஸ்ரீரங்கம் ரெங்கநாதர் கோவிலில் வைகுண்ட ஏகாதசி பெருவிழா சிறப்பாக நடைபெற்று வருகிறது. 108 வைணவ திருத்தலங்களில் முதன்மையான இக்கோவிலில் பகல்பத்து உற்சவத்தில் நம்பெருமாள் தினமும் பல்வேறு அலங்காரத்தில் எழுந்தருளுகிறார்.\n\n🎟️ இலவச டிக்கெட்: சொர்க்கவாசல் திறப்பு விழாவுக்கு உள்ளூர், வெளியூர் பக்தர்களுக்கு ஆயிரத்து 500 டிக்கெட்டுகள் ஆன்லைனில் வழங்கப்படுகின்றன. பக்தர்கள் குலுக்கல் முறையில் தேர்வு செய்யப்படுவார்கள்.\n🎫 கோவில் உபயதாரர்கள், நன்கொடையாளர்கள், கட்டளைதாரர்கள், அரசுத்துறை அலுவலர்களுக்கு 1800 அனுமதிச் சீட்டுகள் வழங்கப்பட உள்ளன.\n🏛️ ஏற்பாடுகளை இந்து சமய அறநிலையத்துறை அதிகாரிகள் செய்து வருகின்றனர். கடந்த ஆண்டு போன்ற குளறுபடிகள் இல்லாமல் விழா நடைபெற வேண்டும் என பக்தர்கள் எதிர்பார்க்கின்றனர்.\n🚫 கடந்த ஆண்டு சொர்க்கவாசல் டிக்கெட்டுகள் பிளாக்கில் ரூ.15 ஆயிரம் வரை விற்கப்பட்டதாகப் புகார் எழுந்தது.\n💧 திருச்சி மாநகராட்சி சார்பில் 52 இடங்களில் குடிநீர் தொட்டிகள் வைக்கப்பட்டு 24 மணி நேரமும் குடிநீர் வழங்கப்படுகிறது.\n🚻 22 இடங்களில் தற்காலிக நவீன கழிவறைகள் உள்பட மொத்தம் 39 கழிப்பிடங்கள் அமைக்கப்பட்டுள்ளன.\n🅿️ ஸ்ரீரங்கம் சுற்றுவட்டாரப் பகுதியில் 5 வாகன நிறுத்துமிடங்களில் கழிவறை, கூடுதல் மின்விளக்குகள் அமைக்கப்பட்டுள்ளன.\n♻️ அரசால் தடை செய்யப்பட்ட 40 மைக்ரானுக்கு குறைவான பிளாஸ்டிக் பொருட்களைப் பயன்படுத்த வேண்டாம்; குப்பைகளை குப்பைத்தொட்டியில் போடுங்கள் என மாநகராட்சி கேட்டுக்கொண்டுள்ளது.\n✨ வைகுண்ட ஏகாதசியை முன்னிட்டு ராஜகோபுரம் உள்ளிட்ட கோபுரங்கள் வண்ண மின்விளக்குகளால் அலங்கரிக்கப்பட்டுள்ளன. காவிரி பாலமும் மின்விளக்குகளால் அலங்கரிக்கப்பட்டுள்ளது.\nSrirangam Vaikunta Ekadasi Sorga Vasal opens 5.15 AM 20 Dec | Trichy news\n📍 ஸ்ரீரங்கம், திருச்சி மாவட்டம் | 18 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Srirangam #வைகுண்டஏகாதசி #TrichyNews",
-   "prompts": "A tall gopuram of the Srirangam Ranganathaswamy temple glows with colourful lights against a deep blue pre-dawn sky, while a few devotees in bright silk sarees and dhotis walk in a long line on the Uthira Veedhi street below. The temple's towering gateway tower fills the centre of the frame, its carved stone tiers lit in red, yellow, green and white, with the tiered shape of the gopuram rising high above the street. In the foreground, the wide stone pavement and a few small temple lamps create a clean, simple base. Devotees are seen from behind and far away, some holding brass lamps and flower garlands. The sky shows a few soft clouds and the first hints of dawn, and the warm glow of the lights contrasts with the cool blue of the early morning. Colours are rich and vivid: saffron, magenta and gold on the temple, with green and white in the saris. Shot on a professional DSLR, 35 mm, at eye level, with the gopuram large and central. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of a row of blue and white Corporation drinking water tanks set up on the temple street, with a steel tap and a few brass water pots placed on a concrete platform. Behind them, a temple wall painted in ochre and cream, and a stone pillar with a small lit oil lamp. A Corporation worker in a khaki uniform stands to the side, seen from behind, filling a steel vessel. The light is bright morning sun with soft warm tones and crisp detail on the water tank and brass pots. Colours are vivid but natural: green plastic tank lids, gold-brown brass, bright yellow-orange of the morning light. Shot on a professional DSLR, 35 mm, at a slightly high angle, with the water tanks in the centre. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.maalaimalar.com/spirituality/vaikunda-ekadasi-festival-in-srirangam-temple",
-   "published": "2026-12-18T03:56:36Z",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 1 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261218/44a4b4fc3bc29df9.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261218/3f13bde0055ef4a5.jpg#ai"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261218/be11053ac739f426.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261218/22a74219962fa161.jpg#ai",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797606877/trichy360/shpckbvq99h483uo1j2z.jpg#ai"
    ]
   }
  ]
