@@ -1,9 +1,13 @@
-writing [N]: `பலரின் உயிரைக் காப்பாற்றி, இயற்கை விவசாயம் பக்கம் திருப்பிய
-writing [N]: திருவெறும்பூர் அருகே உடற்பயிற்சி கூடத்தில் உடற்பயிற்சியை செய
+writing [N]: 136 இடங்களில் மின் திருட்டு, 
+விதிமீறல்: ரூ.1.57 கோடி வசூல்
+writing [N]: விவசாயத்தின் முதல் நோக்கம் நஞ்சில்லா உணவாக இருக்க வேண்டும்! 
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+writing [N]: திருச்சி, கோவையில் டி.என்.அபெக்ஸ் மையங்கள்: உழவர் உற்பத்தியா
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
   "error": {
     "code": 429,
@@ -14,15 +18,30 @@ fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.5-flash
-fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing 
+ok gemini/gemini-3-flash-preview (11s)
+attempt 1 gemini/gemini-3-flash-preview: 1 problems
+  reel_script must tell how the story ENDED, as the article's last lines say ('திருச்சி, கோவையில் டி.என்.அபெக்ஸ் மையங்கள்: உழவர் உற்பத்தியாளர் நிறுவனங்களுக்கு ஊக்கம்') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok gemini/gemini-3-flash-preview (11s)
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, plea
 dead for this round: gemini/gemini-3-flash-preview
+ok groq/openai/gpt-oss-120b (5s)
+factcheck by groq/openai/gpt-oss-120b: 3 problems
+  Slide 1 line 3 mentions “மத்திய மண்டல மாவட்டங்கள்” which is not stated in the article
+  Caption includes “TN-APEX regional center for FPOs and MSMEs”, a term not present in the article
+  Reel script omits the article’s fact that DNAPEX’s headquarters is in Chennai Ekkattuthangal
+attempt 2 gemini/gemini-3-flash-preview: 3 problems
+  fact-check: Slide 1 line 3 mentions “மத்திய மண்டல மாவட்டங்கள்” which is not stated in the article
+  fact-check: Caption includes “TN-APEX regional center for FPOs and MSMEs”, a term not present in the article
+  fact-check: Reel script omits the article’s fact that DNAPEX’s headquarters is in Chennai Ekkattuthangal
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
 too large for groq/openai/gpt-oss-120b - skipped for 30 min
 fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
@@ -31,73 +50,122 @@ fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"
 too large for groq/openai/gpt-oss-20b - skipped for 30 min
 free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
 ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 3 problems
-  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  source/outlet name or link appears: விகடன்
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 18,19 ('நூற்றுக்கணக்கான வணிக நிறுவனங்கள் மற்றும் எண்ணற்ற விவசாய நிபு'); 100 ('இன்று, நான் விளைவிக்கும் நெல், மிளகு, ஜாதிக்காய், தேங்காய் எ'); 25 ('ஒரு வருடத்திற்கு சுமார் 25 லட்சம் பேருக்கு என் நிலத்தில் விள')
-ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 3 problems
-  reel_script leaves out the headline's key number(s) 19, 3 (date / time / count / amount) - say them; shorten by dropping repetition and side details instead
-  source/outlet name or link appears: விகடன்
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 18,19 ('நூற்றுக்கணக்கான வணிக நிறுவனங்கள் மற்றும் எண்ணற்ற விவசாய நிபு')
-ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 3 problems
-  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  source/outlet name or link appears: விகடன்
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 18,19 ('நூற்றுக்கணக்கான வணிக நிறுவனங்கள் மற்றும் எண்ணற்ற விவசாய நிபு')
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~3228 tokens, model takes 4096 - not sent
-proofread skipped: no free model answered: groq allam-2-7b: prompt ~3228 tokens, model takes 4096 - not sent
-viral: caption - திருச்சி கலையரங்கத்தில் அக்ரி எக்ஸ்போ: டிசம்பர் 18, 19, 20 வரை 3 நாள் வேளாண் கண்
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~4006 tokens, model takes 4096 - not sent
+free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~4006 tokens, model takes 4096 - not sent
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 5 problems
+  The reel_script says the state government has ordered the centres to be set up in Trichy and Coimbatore, which matches the article, but the slides_spec 'புதிய மையங்கள்' line says the centres will start in the western and central zones, which the article supports only as a general statement; no explicit claim is wrong here, so this is not a problem.
+  The reel_script states that the centres will support 'உழவர் உற்பத்தியாளர் நிறுவனங்கள்' and small enterprises, consistent with the article.
+  The caption says the Trichy and Coimbatore centres are 'மேற்கு, மத்திய மண்டலங்களில்' - the article says the western and central zones; consistent.
+  The article says the centres will benefit farmer producer companies in 'சுற்றியுள்ள மாவட்டங்கள்' (surrounding districts); the draft and caption say this, consistent.
+  The article's key fact that the directorate is under the small, micro and medium enterprises department is missing from the reel_script, which is an important fact of the article (which department runs TN APEX) but it is not essential to the core news claim.
+claude rewrite 1 anthropic/claude-haiku-5-5: 5 problems
+  fact-check: The reel_script says the state government has ordered the centres to be set up in Trichy and Coimbatore, which matches the article, but the slides_spec 'புதிய மையங்கள்' line says the centres will start in the western and central zones, which the article supports only as a general statement; no explicit claim is wrong here, so this is not a problem.
+  fact-check: The reel_script states that the centres will support 'உழவர் உற்பத்தியாளர் நிறுவனங்கள்' and small enterprises, consistent with the article.
+  fact-check: The caption says the Trichy and Coimbatore centres are 'மேற்கு, மத்திய மண்டலங்களில்' - the article says the western and central zones; consistent.
+  fact-check: The article says the centres will benefit farmer producer companies in 'சுற்றியுள்ள மாவட்டங்கள்' (surrounding districts); the draft and caption say this, consistent.
+  fact-check: The article's key fact that the directorate is under the small, micro and medium enterprises department is missing from the reel_script, which is an important fact of the article (which department runs TN APEX) but it is not essential to the core news claim.
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~3864 tokens, model takes 4096 - not sent
+free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~3864 tokens, model takes 4096 - not sent
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 0 problems
+claude rewrite 2 anthropic/claude-haiku-5-5: 0 problems
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~3275 tokens, model takes 4096 - not sent
+proofread skipped: no free model answered: groq allam-2-7b: prompt ~3275 tokens, model takes 4096 - not sent
+viral: caption - திருச்சி, கோவையில் டி.என்.அபெக்ஸ் மண்டல மையங்கள்: உழவர் உற்பத்தியாளர் நிறுவனங்கள
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok anthropic/claude-haiku-5-5
 fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
 poor answer - skipped for 30 min: gemini/gemini-3.6-flash
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~22270 tokens, model takes 4096 - not sent
-free models unavailable: no free model answered: groq allam-2-7b: prompt ~22270 tokens, model takes 4096 - not sent
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~22190 tokens, model takes 4096 - not sent
+free models unavailable: no free model answered: groq allam-2-7b: prompt ~22190 tokens, model takes 4096 - not sent
+fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+poor answer - skipped for 30 min: gemini/gemini-3.6-flash
+free models unavailable: no free model answered: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read t
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 ok anthropic/claude-haiku-5-5
 claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
-  hl1 is 42 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  reel_script leaves out the headline's key number(s) 136, 57 (date / time / count / amount) - say them; shorten by dropping repetition and side details instead
 ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
-  hl1 is 42 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+claude rewrite 1 anthropic/claude-haiku-5-5: 3 problems
+  reel_script has numbers without their meaning (10, 12); write what each number is: '15 வயது', '30 பாட்டில்கள்', 'அக்டோபர் 26ஆம் தேதி'
+  source/outlet name or link appears: விகடன், vikatan
+  hl1 (the first headline on screen) must name the place 'திருச்சி', e.g. 'திருச்சி: ...' or 'திருச்சி-இல் ...' - viewers share news of their own area
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
+  hl1 (the first headline on screen) must name the place 'தமிழகம்', e.g. 'தமிழகம்: ...' or 'தமிழகம்-இல் ...' - viewers share news of their own area
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 4 ('தமிழகத்தில் மின் திருட்டு, விதிமீறல்களைக் கண்டறிய நடத்தப்பட்')
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 3 problems
+  sentence 1 (one-line story) has 17 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  reel_script has numbers without their meaning (10, 12); write what each number is: '15 வயது', '30 பாட்டில்கள்', 'அக்டோபர் 26ஆம் தேதி'
+  source/outlet name or link appears: விகடன்
 ok anthropic/claude-haiku-5-5
 claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
-  hl1 is 42 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-hl1 shortened at a natural break: 'திருவெறும்பூர் அருகே மருத்துவர் உயிரிழப்பு' -> 'திருவெறும்பூர் மருத்துவர் உயிரிழப்பு'
+  reel_script leaves out the headline's key number(s) 136, 57 (date / time / count / amount) - say them; shorten by dropping repetition and side details instead
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+proofread skipped: no free model answered: None
+viral: voice send line, caption - தமிழகம்: 136 இடங்களில் மின் திருட்டு, விதிமீறல்; ரூ.1.57 கோடி வசூல்
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
+  sentence 1 (one-line story) has 14 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  source/outlet name or link appears: விகடன்
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~2968 tokens, model takes 4096 - not sent
-proofread skipped: no free model answered: groq allam-2-7b: prompt ~2968 tokens, model takes 4096 - not sent
-viral: caption - திருவெறும்பூர் அருகே உடற்பயிற்சியின்போது அரசு கால்நடை மருத்துவர் நெஞ்சுவலியால் உ
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~3602 tokens, model takes 4096 - not sent
+proofread skipped: no free model answered: groq allam-2-7b: prompt ~3602 tokens, model takes 4096 - not sent
+viral: caption - விவசாயத்தின் முதல் நோக்கம் நஞ்சில்லா உணவாக இருக்க வேண்டும்: மரம் பழனிசாமி
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 ok anthropic/claude-haiku-5-5
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-image match check unavailable: gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
 Cloudflare R2 refused (R2 daily safety limit reached for trichy360 (299 MB, 45 files today) - R2 is skipped until tomorrow (free tier protected)) - trying Cloudinary
-image match check unavailable: gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout
-images made: 2 for 'Government veterinary doctor dies of che'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261218-2206","first":"RN-564"}
+ok anthropic/claude-haiku-5-5
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+ok anthropic/claude-haiku-5-5
+images made: 2 for 'TN APEX regional centres ordered in Tric'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261219-0038","first":"RN-566"}
 posting job started at once
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+images made: 2 for 'Tamil Nadu: power theft and violations f'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261219-0038","first":"RN-567"}
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+images made: 2 for 'Farming's first goal should be poison-fr'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261219-0038","first":"RN-568"}
 earlier stories still waiting for images: []
 instagram check: 50 recent posts read from the page
 pick round: only the picked links are written (research_free/pick.py)
-manual link added: https://www.dinakaran.com/news/government-veterinarian-thiruverumbur-dies-heartattack-exercising/amp
-manual link added: https://www.vikatan.com/agriculture/trichy-pasumai-vikatan-agri-expo-farmer-maram-subramaniyam-speech
-candidate filter: collected=2
-to write: 2 Trichy district candidates (max 2 stories)
-round: top 2 of 2 candidates
-candidates waiting: 2 Trichy; time left 79 min
+manual link added: https://www.dinamani.com/tamilnadu/2026/Dec/18/electricity-theft-and-violations-in-136-locations-rs-157-crore-collected
+manual link added: https://www.dinamalar.com/news/business-general-news/tnapex-centres-at-trichy-coimbatore-boost-to-farmer-producer-organizations/4407589
+manual link added: https://www.vikatan.com/agriculture/trichy-pasumai-vikatan-agri-expo-maram-palanichami-speech
+candidate filter: collected=3
+to write: 3 Trichy district candidates (max 3 stories)
+round: top 3 of 3 candidates
+candidates waiting: 3 Trichy; time left 79 min
 try (N) manual=True: https://www.vikatan.com/agriculture/trichy-pasumai-vikatan-a
-try (N) manual=True: https://www.dinakaran.com/news/government-veterinarian-thiru
-NOT filed (N) `பலரின் உயிரைக் காப்பாற்றி, இயற்கை விவசாயம் பக்கம்: duplicate after write
+try (N) manual=True: https://www.dinamalar.com/news/business-general-news/tnapex-
+try (N) manual=True: https://www.dinamani.com/tamilnadu/2026/Dec/18/electricity-t
 auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})
 posting job started at once
-candidate loop ended: left 0, tried={'N': 2}, done={'N': 1}, time left 76 min
-filed: 1 Trichy district stories (target 2), reels only
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 6})
+candidate loop ended: left 0, tried={'N': 3}, done={'N': 3}, time left 77 min
+filed: 3 Trichy district stories (target 3), reels only
 queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":2,"updated":0} 
-stories: 1
+All News sheet: {"ok":true,"added":2,"updated":1} 
+stories: 3
