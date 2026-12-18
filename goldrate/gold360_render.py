@@ -19,7 +19,8 @@ from pathlib import Path
 
 from gold_render import ff, inr, change_words
 
-MAROON, MAROON2, GOLD, WHITE, DOWN, UP = "#3A070B", "#8E1218", "#FFD233", "#FFFFFF", "#E53935", "#2E9E5B"
+# owner 18 Dec: a price that went DOWN is green (good for buyers), a price that went UP is red
+MAROON, MAROON2, GOLD, WHITE, DOWN, UP = "#3A070B", "#8E1218", "#FFD233", "#FFFFFF", "#2E9E5B", "#E53935"
 GST = 0.03      # GST on gold and silver (CGST 1.5% + SGST 1.5%)
 CLOCK = ('<svg class="clk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><path d="M12 6.2V12l4 2.6"/></svg>')      # the tip icon
 

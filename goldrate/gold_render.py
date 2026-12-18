@@ -91,7 +91,7 @@ body{{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:'
 .title{{position:absolute;left:56px;top:244px;font:900 116px/1.12 'NST';white-space:nowrap;z-index:5;{titlefill}filter:drop-shadow(0 6px 10px rgba(0,0,0,.55))}}
 .uline{{position:absolute;left:120px;top:392px;width:520px;height:5px;background:linear-gradient(90deg,transparent,{ul},transparent);z-index:5}}
 .head{{position:absolute;left:60px;top:410px;font:900 56px 'NST';z-index:5;white-space:nowrap}}
-.head.down{{color:#FF3B3B}} .head.up{{color:#27D46A}} .head.same{{color:#E7ECF5}}
+.head.down{{color:#27D46A}} .head.up{{color:#FF3B3B}} .head.same{{color:#E7ECF5}}
 .cards{{position:absolute;left:44px;right:44px;top:500px;display:flex;gap:26px;z-index:5}}
 .card{{flex:1;height:290px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;border-radius:26px;padding:18px 22px 20px;text-align:center;border:3px solid {cardborder};background:{cardbg};box-shadow:0 16px 40px rgba(0,0,0,.55)}}
 .card .lbl{{align-self:flex-start;display:flex;align-items:center;gap:16px;font:800 34px 'NST';color:#fff}}
@@ -101,8 +101,8 @@ body{{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:'
 
 .card .yd{{font:600 27px 'NST';color:#E8E0D8;margin-top:2px}}
 .pill{{display:inline-block;margin-top:0;padding:10px 28px 4px;border-radius:999px;font:900 34px 'NST'}}
-.pill.down{{background:linear-gradient(180deg,#D8262E,#8E0C12);color:#fff}}
-.pill.up{{background:linear-gradient(180deg,#1FA35A,#0B6A33);color:#fff}}
+.pill.down{{background:linear-gradient(180deg,#1FA35A,#0B6A33);color:#fff}}
+.pill.up{{background:linear-gradient(180deg,#D8262E,#8E0C12);color:#fff}}
 .pill.same{{background:rgba(255,255,255,.18);color:#fff}}
 .trend{{position:absolute;left:36px;right:36px;top:{trendtop}px;border-radius:30px;border:3px solid {cardborder};background:{cardbg};padding:14px 30px 2px;z-index:5;box-shadow:0 16px 40px rgba(0,0,0,.55)}}
 .trend h3{{display:flex;align-items:center;gap:16px;justify-content:center;font:900 36px 'NST';padding-bottom:8px;white-space:nowrap;border-bottom:2px solid rgba(255,255,255,.18)}}
