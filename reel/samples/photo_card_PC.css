@@ -1,0 +1,31 @@
+/* PC: photo card - red page, the picture in a white photo card tilted a little, yellow tape */
+body::after,body::before{display:none !important}
+#stage{background:#D7191F !important}
+#stage::before{content:"";position:absolute;left:110px;right:auto;top:500px;width:860px;height:818px;bottom:auto;z-index:6;background:none;
+  border-style:solid;border-color:#fff;border-width:28px 28px 116px 28px;box-sizing:border-box;transform:rotate(-3deg);
+  box-shadow:0 0 0 2400px #D7191F, inset 0 0 0 2px rgba(0,0,0,.08)}
+#stage::after{content:"";position:absolute;left:400px;top:470px;width:280px;height:64px;right:auto;bottom:auto;z-index:7;border:0;
+  background:#FFD233;transform:rotate(-7deg);box-shadow:0 4px 10px rgba(0,0,0,.25);opacity:.96}
+.pic{top:470px !important;height:880px !important}
+#rdr{display:none !important}
+/* header: the place leads, white on red */
+#hdr .nm{display:none !important}
+#hdr{top:262px !important}
+#hdr .sub{color:#fff !important}#hdr .sub .tag{background:#FFD233 !important;color:#0A0A0A !important}#hdr .src{background:#fff !important;color:#0A0A0A !important}
+#pin{top:170px !important;background:none !important;box-shadow:none !important;padding:0 !important;border:0 !important;color:#fff !important;font:800 52px/1.2 'BT','NST' !important}
+#pin .ic{color:#FFD233 !important}
+/* the news line written on the card's white strip */
+#mini{top:1218px !important;left:150px !important;right:150px !important;background:none !important;color:#0A0A0A !important;border:0 !important;box-shadow:none !important;
+  padding:0 !important;font:800 36px/1.25 'BT','NST' !important;transform:rotate(-3deg)}
+/* headline and captions on red */
+#hook{top:1390px !important;left:44px !important;right:44px !important}
+#hook::before{background:#FFD233 !important;color:#0A0A0A !important}
+#hook .h1{color:#fff !important}
+#hook .h2{background:#fff !important;color:#0A0A0A !important;border-left-color:#FFD233 !important}
+#cap{top:1400px !important;left:62px !important;right:62px !important;height:232px !important}
+.ph{color:#fff !important}
+.ph span.on{color:#0A0A0A !important;background:#FFD233 !important}
+.card{left:150px !important;width:740px !important}
+#sum{left:140px !important;right:140px !important}
+#foot{display:none !important}
+#pin{max-width:830px !important}#pin span{max-width:750px !important}
