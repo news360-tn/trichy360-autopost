@@ -49,7 +49,7 @@ class ThickFrame(unittest.TestCase):
         self.assertIn("fitEl(document.querySelector('#hook .h1'),V('--h1max',360),V('--h1min',56));", SRC)
         self.assertIn("const HB=V('--hookbot',0)", SRC)
         self.assertIn("if(r.bottom>HB)", SRC)
-        for k in ("A", "FULL", "FULLG"):                                     # the other designs are not changed
+        for k in ("A",):                                     # design A is not changed (FULL / FULLG: tests/test_full_hook_fit_19dec.py)
             self.assertNotIn("--hookbot", reel4.STYLES.get(k, ""))
             self.assertNotIn("--h1min", reel4.STYLES.get(k, ""))
 

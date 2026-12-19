@@ -111,13 +111,13 @@ body{font-family:'NST','CT',sans-serif;color:#fff;position:relative}
 STYLES = {"A": ""}
 # owner 18 Dec: the 2nd live design - red / yellow / black / white over the full picture (reels take turns: A, FULL, FULLG)
 STYLES["FULL"] = """
-body{--h1max:200;--acc:#D7191F !important;--yellow:#FFD233;--navy:#0A0A0A}
+body{--h1max:200;--h1min:48;--h2min:38;--hookbot:1630;--acc:#D7191F !important;--yellow:#FFD233;--navy:#0A0A0A}
 #shade{background:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.15) 18%,rgba(0,0,0,0) 34%,rgba(0,0,0,0) 52%,rgba(0,0,0,.55) 68%,rgba(0,0,0,.82) 100%)}
 #hdr .nm{font:800 52px/1.05 'BT','NST'}
 #pin{background:#FFD233;color:#0A0A0A;font:800 40px/1.2 'BT','NST'}#pin .ic{color:#D7191F}
 #hook{top:1080px}
 #hook .h1{font:800 78px/1.2 'BT','NST';-webkit-text-stroke:0;text-shadow:0 4px 14px rgba(0,0,0,.9);color:#fff}
-#hook .h2{background:#FFD233;color:#0A0A0A;font:800 60px/1.2 'BT','NST';border-radius:0;clip-path:polygon(0 0,100% 0,96% 100%,0 100%);padding:10px 50px 0 26px}
+#hook .h2{background:#FFD233;color:#0A0A0A;font:800 60px/1.2 'BT','NST';border-radius:0;clip-path:polygon(0 0,100% 0,96% 100%,0 100%);padding:10px 50px 8px 26px}
 #mini{top:400px;background:#D7191F;border-left:10px solid #FFD233;padding:12px 26px 4px 22px;border-radius:0 18px 18px 0;text-shadow:none;font:800 44px/1.3 'BT','NST'}
 .card{border-radius:20px;background:#fff}.card .ico{background:#D7191F}.card .lb{color:#D7191F;font-family:'BT','NST'}.card .vl{color:#0A0A0A}
 #cap{top:1420px;height:200px}
@@ -129,13 +129,13 @@ body{--h1max:200;--acc:#D7191F !important;--yellow:#FFD233;--navy:#0A0A0A}
 """
 # owner 18 Dec: the 3rd live design - the green / orange colours over the full picture
 STYLES["FULLG"] = """
-body{--h1max:200;--acc:#FF7A00 !important;--yellow:#FFB020;--navy:#0B3D38}
+body{--h1max:200;--h1min:48;--h2min:38;--hookbot:1630;--acc:#FF7A00 !important;--yellow:#FFB020;--navy:#0B3D38}
 #shade{background:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.15) 18%,rgba(0,0,0,0) 34%,rgba(0,0,0,0) 52%,rgba(11,61,56,.55) 68%,rgba(8,48,44,.85) 100%)}
 #hdr .nm{font:800 52px/1.05 'BT','NST'}
 #pin{background:#FF7A00;color:#fff;font:800 40px/1.2 'BT','NST'}#pin .ic{color:#fff}
 #hook{top:1080px}
 #hook .h1{font:800 78px/1.2 'BT','NST';-webkit-text-stroke:0;text-shadow:0 4px 14px rgba(0,0,0,.9);color:#fff}
-#hook .h2{background:#FF7A00;color:#fff;font:800 60px/1.2 'BT','NST';border-radius:0;clip-path:polygon(0 0,100% 0,96% 100%,0 100%);padding:10px 50px 0 26px}
+#hook .h2{background:#FF7A00;color:#fff;font:800 60px/1.2 'BT','NST';border-radius:0;clip-path:polygon(0 0,100% 0,96% 100%,0 100%);padding:10px 50px 8px 26px}
 #mini{top:400px;background:#0F766E;border-left:10px solid #FF7A00;padding:12px 26px 4px 22px;border-radius:0 18px 18px 0;text-shadow:none;font:800 44px/1.3 'BT','NST'}
 .card{border-radius:20px}.card .ico{background:linear-gradient(180deg,#FF7A00,#E85D00)}.card .lb{color:#0F766E;font-family:'BT','NST'}.card .vl{color:#0B3D38}
 #cap{top:1420px;height:200px}
@@ -200,7 +200,7 @@ body::before{display:none}
 .pic{top:374px;height:978px}      /* owner 19 Dec: the picture sits in the window between the bands (30 px under each band for the camera moves) */
 """
 # owner 19 Dec: in D and E the headline and the captions share the footer band - captions wait until the headline is gone
-HOOK_CLEAN = {"D", "E"}
+HOOK_CLEAN = {"D", "E", "FULL", "FULLG"}      # owner 19 Dec review: a long FULL / FULLG headline ran into the captions
 
 
 
@@ -1019,7 +1019,7 @@ window.fitAll=function(){{
   document.querySelectorAll('.ph').forEach(e=>fitEl(e,200,58));
   document.querySelectorAll('.card .vl').forEach(e=>fitEl(e,200,34));
   const V=(n,d)=>parseFloat(getComputedStyle(document.body).getPropertyValue(n))||d;
-  fitEl(document.querySelector('#hook .h1'),V('--h1max',360),V('--h1min',56)); fitEl(document.querySelector('#hook .h2'),210,48); if(document.querySelector('#hook .h3'))fitEl(document.querySelector('#hook .h3'),150,26);
+  fitEl(document.querySelector('#hook .h1'),V('--h1max',360),V('--h1min',56)); fitEl(document.querySelector('#hook .h2'),V('--h2max',210),V('--h2min',48)); if(document.querySelector('#hook .h3'))fitEl(document.querySelector('#hook .h3'),150,26);
   fitEl(document.getElementById('mini'),124,30); document.querySelectorAll('#sum .v').forEach(e=>fitEl(e,104,26)); document.querySelectorAll('#sum .l').forEach(e=>fitEl(e,76,20)); fitEl(document.querySelector('#pin span'),70,28);
   {{const HB=V('--hookbot',0),hk=document.getElementById('hook');if(HB&&hk){{hk.style.zoom='';hk.style.top='';const t0=parseFloat(getComputedStyle(hk).top),r=hk.getBoundingClientRect();if(r.bottom>HB){{const z=Math.max(0.6,(HB-r.top)/r.height);hk.style.zoom=z;hk.style.top=(t0/z)+'px';}}}}}}      /* owner 19 Dec: a long hook never leaves the safe area */
 }};

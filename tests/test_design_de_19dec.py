@@ -50,7 +50,7 @@ class Designs(unittest.TestCase):
         self.assertIn("border-bottom:22px solid #FFD233", reel4.STYLES["E"])
 
     def test_captions_wait_for_headline(self):
-        self.assertEqual(reel4.HOOK_CLEAN, {"D", "E"})
+        self.assertEqual(reel4.HOOK_CLEAN, {"D", "E", "FULL", "FULLG"})
         self.assertIn("(!D.clean_hook||t>=D.hook_end-0.05)", SRC)
         self.assertRegex(SRC, r"    style = [^\n]*\n    if style in HOOK_CLEAN:[^\n]*\n        data = data\[:-1\] \+ ', \"clean_hook\": true}'")
         for base in ({"a": 1}, {"a": 1, "clean_hook": False}):
