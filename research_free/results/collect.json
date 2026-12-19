@@ -3,31 +3,31 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.hindutamil.in/news/spirituals/sorga-vaasal-to-open-at-srirangam-tomorrow",
-  "manual link added: https://www.hindutamil.in/news/tamilnadu/high-court-refuses-to-stay-aiadmk-general-council-meeting",
-  "manual link added: https://www.dinakaran.com/district/tiruchirappalli/trichy-191226-2",
+  "manual link added: https://www.hindutamil.in/news/spirituals/srirangam-namperumal-radiates-divine-beauty-in-mohini-avataram",
+  "manual link added: https://www.vikatan.com/agriculture/pasumai-vikatan-agri-expo-opinions-from-stalls",
+  "manual link added: https://www.vikatan.com/agriculture/trichy-pasumai-vikatan-agri-expo-nattakudi-people-experince",
   "candidate filter: collected=3",
   "to write: 3 Trichy district candidates (max 3 stories)",
   "round: top 3 of 3 candidates",
   "candidates waiting: 3 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.dinakaran.com/district/tiruchirappalli/trichy-19",
-  "try (N) manual=True: https://www.hindutamil.in/news/tamilnadu/high-court-refuses-",
-  "try (N) manual=True: https://www.hindutamil.in/news/spirituals/sorga-vaasal-to-op",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})",
+  "try (N) manual=True: https://www.vikatan.com/agriculture/trichy-pasumai-vikatan-a",
+  "try (N) manual=True: https://www.vikatan.com/agriculture/pasumai-vikatan-agri-exp",
+  "try (N) manual=True: https://www.hindutamil.in/news/spirituals/srirangam-namperum",
+  "NOT filed (N) மோகினி அலங்காரத்தில் மோகன அழகோடு காட்சியளித்த ஸ்ரீ: duplicate after write",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
   "posting job started at once",
-  "NOT filed (N) அதிமுக பொதுக்குழு கூட்டத்துக்கு தடை விதிக்க உயர் ந: not Trichy district news (the story's first lines name another place and no Trichy place)",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 5})",
-  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 2}, time left 78 min",
-  "filed: 2 Trichy district stories (target 3), reels only",
+  "NOT filed (N) \"நாங்கள் எதிர்பார்த்ததைவிட நல்ல வரவேற்பு!\" - வேளாண: duplicate after write",
+  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 1}, time left 78 min",
+  "filed: 1 Trichy district stories (target 3), reels only",
   "queue: 0 news waiting to be written",
   "All News sheet: {\"ok\":true,\"added\":3,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
@@ -45,14 +45,23 @@
   "dead for this round: gemini/gemini-3-flash-preview",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
+  "dead for this round: gemini/gemini-3-flash-preview",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
   "too large for groq/openai/gpt-oss-120b - skipped for 30 min",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
   "too large for groq/openai/gpt-oss-120b - skipped for 30 min",
-  "skip groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b: prompt ~24137 tokens, model takes 7000 - not sent",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
+  "too large for groq/openai/gpt-oss-120b - skipped for 30 min",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~22495 tokens, model takes 4096 - not sent",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
+  "skip groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b: prompt ~23677 tokens, model takes 8000 - not sent",
+  "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_",
+  "too large for groq/openai/gpt-oss-20b - skipped for 30 min",
   "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_",
   "too large for groq/openai/gpt-oss-20b - skipped for 30 min",
   "ok anthropic/claude-haiku-5-5",
@@ -60,152 +69,88 @@
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3017 tokens, model takes 4096 - not sent",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~4269 tokens, model takes 4096 - not sent",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3517 tokens, model takes 4096 - not sent",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "ok gemini/gemini-3-flash-preview (42s)",
+  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~22473 tokens, model takes 4096 - not sent",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3508 tokens, model takes 4096 - not sent",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "ok anthropic/claude-haiku-5-5",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "ok anthropic/claude-haiku-5-5"
  ],
  "stories": [
   {
-   "tamil_headline": "ஸ்ரீரங்கத்தில் டிசம்பர் 20 சொர்க்கவாசல் திறப்பு: அதிகாலை 5.15 மணிக்கு",
-   "english_headline": "Srirangam Vaikunta Ekadasi: Sorga Vasal opens tomorrow at 5.15 AM",
-   "category": "Temples & Events",
-   "location": "Srirangam, Trichy district",
-   "importance": "High",
+   "tamil_headline": "நாட்டாகுடி விவசாயிகளுக்கு ரூ.4,000 புல்வெட்டும் கருவி இலவசம்: திருச்சி அக்ரி எக்ஸ்போவில் நெகிழ்ச்சி",
+   "english_headline": "Farmers from Nattakudi village receive a free Rs 4,000 brush cutter at the Trichy agri expo",
+   "category": "Weather & Agriculture",
+   "location": "Nattakudi village near Sivaganga, Trichy district",
+   "importance": "Medium",
    "scope": "local",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "கோயில் விழா",
-    "loc": "ஸ்ரீரங்கம்",
-    "hl1": "ஸ்ரீரங்கத்தில் டிசம்பர் 20 சொர்க்கவாசல்",
-    "hl2": "அதிகாலை 5.15 மணிக்கு",
-    "slides": [
-     {
-      "title": "எப்போது?",
-      "lines": [
-       "நாளை <b>டிசம்பர் 20</b> அதிகாலை <b>5.15 மணிக்கு</b>",
-       "சொர்க்கவாசல் (பரமபதவாசல்) திறப்பு",
-       "விழாவின் பிரதான நிகழ்வு"
-      ]
-     },
-     {
-      "title": "எங்கே?",
-      "lines": [
-       "ஸ்ரீரங்கம் ரங்கநாதர் கோயில்",
-       "நம்பெருமாள் ரத்தின அங்கியுடன் கடந்து செல்வார்",
-       "அதிகாலை 4.15 மணிக்கு மூலஸ்தானத்திலிருந்து புறப்பாடு"
-      ]
-     },
-     {
-      "title": "டிசம்பர் 19 என்ன?",
-      "lines": [
-       "இன்று (டிசம்பர் 19) மோகினி அலங்காரம்",
-       "நம்பெருமாள் நாச்சியார் திருக்கோலத்தில் காட்சி",
-       "விழாவின் 10-ம் திருநாள்"
-      ]
-     },
-     {
-      "title": "ஏற்பாடுகள்",
-      "lines": [
-       "இந்து சமய அறநிலையத் துறை அமைச்சர் ரமேஷ் தலைமையில் ஏற்பாடு",
-       "ஆட்சியர் பிரத்திக் தாயள், மாநகராட்சி ஆணையர் பொன்மணி",
-       "காவல் ஆணையர் ரூபேஷ்குமார் மீனா, கோயில் இணை ஆணையர் பிரகாஷ்"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "ஸ்ரீரங்கத்தில் டிசம்பர் 20ஆம் தேதி அதிகாலை 5.15 மணிக்கு சொர்க்கவாசல் திறப்பு நடைபெறுகிறது. இது வைகுண்ட ஏகாதசி பெருவிழாவின் பிரதான நிகழ்வு. டிசம்பர் 19ஆம் தேதி, விழாவின் 10-ம் திருநாளான டிசம்பர் 19ஆம் தேதி நம்பெருமாள் மோகினி அலங்காரம் எனப்படும் நாச்சியார் திருக்கோலத்தில் காட்சியளிக்கிறார். டிசம்பர் 20ஆம் தேதி அதிகாலை 4.15 மணிக்கு மூலஸ்தானத்திலிருந்து நம்பெருமாள் ரத்தின அங்கி, பாண்டியன் கொண்டை, ஆண்டாள் கிளிமாலை உள்ளிட்ட சிறப்பு திருவாபரணங்களுடன் புறப்படுகிறார். அதிகாலை 5.15 மணிக்கு அடியார்கள் புடைசூழ பரமபத வாசலை கடந்து செல்கிறார். விழா ஏற்பாடுகளை இந்து சமய அறநிலையத் துறை அமைச்சர் ரமேஷ் தலைமையில், ஆட்சியர் பிரத்திக் தாயள் உள்ளிட்டோர் செய்து வருகின்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 ஸ்ரீரங்கத்தில் டிசம்பர் 20 அதிகாலை 5.15 மணிக்கு சொர்க்கவாசல் திறப்பு\n\n📰 முழு விவரம்:\nஸ்ரீரங்கம் ரங்கநாதர் கோயில் வைகுண்ட ஏகாதசி பெருவிழா டிசம்பர் 9ஆம் தேதி திருநெடுந்தாண்டகத்துடன் தொடங்கியது. மறுநாள் முதல் பகல்பத்து உற்சவம் தொடர்ந்து நடைபெறுகிறது.\nஇன்று (டிசம்பர் 19) விழாவின் 10-ம் திருநாளில் நம்பெருமாள் மோகினி அலங்காரம் எனப்படும் நாச்சியார் திருக்கோலத்தில் காட்சியளிக்கிறார்.\nநாளை (டிசம்பர் 20) அதிகாலை 5.15 மணிக்கு சொர்க்கவாசல் எனப்படும் பரமபதவாசல் திறப்பு நடைபெறுகிறது. அதிகாலை 4.15 மணிக்கு மூலஸ்தானத்திலிருந்து நம்பெருமாள் ரத்தின அங்கி, பாண்டியன் கொண்டை, ஆண்டாள் கிளிமாலை உள்ளிட்ட சிறப்பு திருவாபரணங்களுடன் புறப்பட்டு, 5.15 மணிக்கு அடியார்கள் புடைசூழ பரமபத வாசலைக் கடந்து செல்கிறார்.\nஇதற்காக பக்தர்கள் குவிந்து வருவதால் ஸ்ரீரங்கம் நகரமே விழாக்கோலம் பூண்டுள்ளது.\n🏛️ ஏற்பாடுகள்: இந்து சமய அறநிலையத் துறை அமைச்சர் ரமேஷ் தலைமையில், ஆட்சியர் பிரத்திக் தாயள், மாநகராட்சி ஆணையர் பொன்மணி, காவல் ஆணையர் ரூபேஷ்குமார் மீனா, கோயில் இணை ஆணையர் பிரகாஷ் மற்றும் கோயில் பணியாளர்கள்.\n\nSrirangam Sorga Vasal opens tomorrow 5.15 AM | Trichy news\n📍 ஸ்ரீரங்கம், திருச்சி மாவட்டம் | 19 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Srirangam #கோயில் #TrichyNews",
-   "prompts": "A large crowd of devotees in colourful sarees and dhotis gathers before the tall gopuram of the Srirangam Ranganathaswamy temple in early morning light, waiting for the Sorga Vasal gate to open. The main subject is the towering multi-tiered gopuram with carved stone figures and painted colours of ochre, white and red rising in the centre of the frame against a clear, deep-blue dawn sky with a few soft clouds. The temple entrance is lit by warm yellow lamps and strings of flower garlands hang on the gateway. In the foreground, a line of devotees is seen from behind, women in bright silk sarees of magenta, green and gold, men in white veshti and shirts, some holding brass lamps and flower baskets. Police in khaki stand at the barricades keeping the path clear. The atmosphere is festive yet calm, with rich colours and strong, natural light. Shot on a professional DSLR, 35 mm, eye level, with the gopuram large and central and a clean, simple foreground of the crowd. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up of ornately decorated brass oil lamps (kuthu vilakku) lined up on the stone steps of the temple corridor, their flames glowing warm gold, with fresh marigold and jasmine garlands draped over the pillars beside them. The stone pillars are carved with intricate patterns and painted in deep red and cream. In the soft blurred background, a few devotees in bright sarees and dhotis stand far away, seen from behind. Early morning light falls softly across the scene, with rich colours of orange flowers, golden brass and red stone. The mood is devotional and vivid. Shot on a professional DSLR, 35 mm, with the lamps large and in the centre and a clean foreground of stone steps. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nWide shot of the Srirangam temple's outer corridor and Arjuna mandapam during the festival, with the tall gateway of the temple in the distance, seen from a slightly high angle. Devotees in colourful clothes walk in orderly lines along the paved stone path, lit by golden early-morning sunlight. Strings of electric lights and decorative banners frame the entrance, with temple staff in white dhotis and police in khaki directing the crowd. The sky above is clear blue, and the temple walls glow in warm ochre and red tones. Trees with green leaves line the edges of the courtyard. The mood is joyful and reverent. Shot on a professional DSLR, 35 mm, eye level, with the gateway large and in the centre and a clean, simple foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.hindutamil.in/news/spirituals/sorga-vaasal-to-open-at-srirangam-tomorrow",
-   "published": "2026-12-19T02:29:52Z",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): 2,439 ('விழா ஏற்​பாடுகளை இந்து சமய அறநிலை​யத் துறை அமைச்​சர் ரமேஷ் த')",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 1 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261219/92796e328927fc2c.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261219/9764f639b90fcdc4.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261219/48b6b1544862dc0e.jpg#ai"
-   ]
-  },
-  {
-   "tamil_headline": "திருவெறும்பூர் அரசு மருத்துவமனையில் குழந்தைக்கு காலாவதியான மாத்திரை",
-   "english_headline": "Expired tablets given to child at Thiruverumbur taluk government hospital",
-   "category": "Health",
-   "location": "Thiruverumbur, Trichy district",
-   "importance": "High",
-   "scope": "local",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "மருத்துவம்",
-    "loc": "திருவெறும்பூர்",
-    "hl1": "அரசு மருத்துவமனையில் காலாவதி மாத்திரை",
-    "hl2": "குழந்தைக்கு கொடுக்கப்பட்டது",
+    "cat": "விவசாயம்",
+    "loc": "நாட்டாகுடி",
+    "hl1": "நாட்டாகுடி விவசாயிகளுக்கு இலவசக் கருவி",
+    "hl2": "ரூ.4,000 மதிப்பு",
     "slides": [
      {
       "title": "என்ன நடந்தது?",
       "lines": [
-       "திருவெறும்பூர் தாலுகா அரசு மருத்துவமனையில் குழந்தைக்கு",
-       "குழந்தைக்கு காய்ச்சல் ஏற்பட்டதால் டிசம்பர் 18 காலை"
+       "KRS Lifeline நிறுவனம் <b>ரூ.4,000</b> மதிப்புள்ள",
+       "திருச்சி கலையரங்கில் நடைபெறும் வேளாண் கண்காட்சியில்",
+       "சிவகங்கை அருகே நாட்டாகுடி விவசாயிகளுக்கு"
       ]
      },
      {
-      "title": "எப்படி தெரிந்தது?",
+      "title": "ஏன் இந்த உதவி?",
       "lines": [
-       "மருந்தகத்தில் வாங்கிய மாத்திரை அட்டையை பார்த்தபோது தெரிந்தது",
-       "தயாரிப்பு தேதி 2025 ஜூன்; காலாவதி தேதி 2026 நவம்பர் என"
+       "மழை குறைவால் உழவுப் பணி முடிக்க முடியவில்லை",
+       "அரசு டிராக்டருக்காகக் காத்திருந்த நிலங்கள் காய்ந்தன",
+       "கிராமத்தை மீட்டெடுக்கும் முயற்சிக்கு உதவி"
       ]
      },
      {
-      "title": "அடுத்து என்ன?",
+      "title": "கிராமத்தின் நிலை",
       "lines": [
-       "எஸ்டிபிஐ கட்சியினர் தலைமை மருத்துவ அதிகாரியிடம் புகார் மனு",
-       "உரிய விசாரணை நடத்தி நடவடிக்கை எடுக்கப்படும் என தலைமை"
+       "2025 ஆகஸ்டில் நிகழ்ந்த இரட்டைக் கொலைகளால் பலர் வெளியேறினர்",
+       "தற்போது மக்கள் திரும்பி விவசாயம் செய்து வருகின்றனர்",
+       "<b>60 ஏக்கரில்</b> கருவேல மரங்கள் அகற்றப்பட்டன"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருவெறும்பூர் தாலுகா அரசு மருத்துவமனையில் குழந்தைக்கு காலாவதியான மாத்திரை கொடுக்கப்பட்டதால் பெற்றோர் அதிர்ச்சி அடைந்தனர். துவாக்குடியில் உள்ள இந்த மருத்துவமனையில் குழந்தைக்கு காய்ச்சல் ஏற்பட்டதால் டிசம்பர் 18ஆம் தேதி காலை அழைத்து வரப்பட்டது. மருத்துவர் பரிசோதனை செய்துவிட்டு மருந்துச் சீட்டு கொடுத்தார். வாழவந்தான்கோட்டை பகுதியைச் சேர்ந்த அம்ஜத்கான் மருந்தகத்தில் மாத்திரைகளை வாங்கி வீட்டிற்கு சென்றார். குழந்தைக்கு கொடுக்கும்போது, மாத்திரை அட்டையில் தயாரிப்பு தேதி 2025 ஜூன் என்றும், காலாவதி தேதி 2026 நவம்பர் என்றும் அச்சிடப்பட்டிருந்தது தெரியவந்தது. இதையடுத்து எஸ்டிபிஐ கட்சியினர், பாதிக்கப்பட்ட அம்ஜத்கானுடன் சென்று தலைமை மருத்துவ அதிகாரி கோவிந்தநாதனிடம் புகார் மனு கொடுத்தனர். உரிய விசாரணை நடத்தி நடவடிக்கை எடுக்கப்படும் என தலைமை மருத்துவ அதிகாரி தெரிவித்தார். முதியவர்கள் உள்ள உங்கள் குடும்பத்தினருக்கு இந்த தகவலை அனுப்புங்கள். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 திருவெறும்பூர் அரசு மருத்துவமனையில் குழந்தைக்கு காலாவதியான மாத்திரை\n🏥 இடம்: திருவெறும்பூர் தாலுகா அரசு மருத்துவமனை, துவாக்குடி\n🗓️ நாள்: டிசம்பர் 18 காலை மருத்துவமனைக்கு அழைத்து வரப்பட்டது\n👮 நடவடிக்கை: எஸ்டிபிஐ கட்சியினர் தலைமை மருத்துவ அதிகாரி கோவிந்தநாதனிடம் புகார் மனு அளித்தனர். உரிய விசாரணை நடத்தி நடவடிக்கை எடுக்கப்படும் என அவர் தெரிவித்தார்.\n📢 முதியவர்கள் உள்ள உங்கள் குடும்பத்தினருக்கு இந்த தகவலை அனுப்புங்கள்.\n\n📰 முழு விவரம்:\nதிருவெறும்பூர் தாலுகா அரசு மருத்துவமனையில் குழந்தைக்கு காய்ச்சலுக்காக மருந்து சீட்டு கொடுக்கப்பட்டது. வாழவந்தான்கோட்டை பகுதியைச் சேர்ந்த அம்ஜத்கான் மருந்தகத்தில் வாங்கிய மாத்திரைகளை குழந்தைக்கு கொடுக்க எடுத்தபோது, அட்டையில் தயாரிப்பு தேதி 2025 ஜூன், காலாவதி தேதி 2026 நவம்பர் என அச்சிடப்பட்டிருந்தது தெரியவந்தது. இதனால் பெற்றோர் அதிர்ச்சி அடைந்தனர்.\n\nThiruverumbur hospital expired tablets for child | Trichy news\n📍 திருவெறும்பூர், திருச்சி மாவட்டம் | 19 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Thiruverumbur #மருத்துவமனை #TrichyNews",
-   "prompts": "A Tamil Nadu government taluk hospital building in Thuvakudi, Thiruverumbur, with a worried father in a plain shirt standing at the dispensary counter, seen from behind, holding a blister strip of tablets up to the light while a hospital staff member in a white coat looks on. The place is a clean government hospital dispensary: a long wooden counter, rows of medicine boxes on shelves behind, a green-painted wall and a ceiling fan. A small child in a bright yellow frock is held in the mother's arms at the edge of the frame, face turned away. Bright morning sunlight comes through a tall window, casting warm light and soft shadows on the tiles. Colours are vivid but natural: the white coat, the green wall, the yellow dress. The mood is calm and serious, shot on a professional DSLR, 35 mm, eye level, the father large and in the centre, a clean simple foreground of the counter edge, the medicine strip clearly visible in his hand and the expiry area turned toward the camera without any readable text. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail of an open medicine strip of tablets lying on a clean white dispensary counter beside a folded paper prescription slip, with a pair of hands in a white coat resting near the edge, in the Thuvakudi government hospital pharmacy. Bright morning sunlight from a side window falls across the blister pack, showing the foil pockets of pale tablets in rows, rich shadows and crisp detail. Behind them, out of focus, shelves of medicine boxes and a green-painted wall give colour. The mood is calm and sombre, softer daylight with muted tones but sharp and clear. Shot on a professional DSLR, 35 mm, slightly high angle, the tablet strip large and in the centre, a clean simple foreground of the counter surface. No text, letters or labels are visible. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinakaran.com/district/tiruchirappalli/trichy-191226-2",
-   "published": "2026-12-19T05:37:59+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: hl1 (the first headline on screen) must name the place 'திருவெறும்பூர்', e.g. 'திருவெறும்பூர்: ...' or 'திருவெறும்பூர்-இல் ...' - viewers share news of their own area",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
+   "reel_script": "சிவகங்கை அருகே நாட்டாகுடி விவசாயிகளுக்கு ரூ.4,000 மதிப்புள்ள புல்வெட்டும் இயந்திரம் இலவசமாக வழங்கப்பட்டது. திருச்சி கலையரங்கில் நடைபெறும் வேளாண் கண்காட்சியில் கே ஆர் எஸ் Lifeline நிறுவனம் இந்த உதவியை வழங்கியது. மழை குறைவால் உழவுப் பணிகளை நேரத்திற்குள் முடிக்க முடியவில்லை என விவசாயிகள் தெரிவித்தனர். அரசு டிராக்டருக்காகக் காத்திருந்த சில நிலங்கள் காய்ந்துபோயின. 2025 ஆகஸ்டில் நிகழ்ந்த இரட்டைக் கொலைகளால் அச்சமடைந்து பலர் ஊரை விட்டு வெளியேறினர். தற்போது ஐ.டி. ரூரல் மிஷன் மற்றும் சமூக அமைப்புகளின் முயற்சியால் மக்கள் திரும்பி விவசாயம் செய்து வருகின்றனர். கடந்த 15 மாதங்களில் 60 ஏக்கரில் கருவேல மரங்கள் அகற்றப்பட்டன. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🌾 நாட்டாகுடி விவசாயிகளுக்கு ரூ.4,000 புல்வெட்டும் இயந்திரம் இலவசம்\n\n📰 முழு விவரம்:\nசிவகங்கை அருகே உள்ள நாட்டாகுடி கிராம விவசாயிகள், திருச்சி கலையரங்கில் நடைபெறும் வேளாண் கண்காட்சியில் தங்கள் தேவைகளைப் பற்றிப் பேசினர். 'ஏ39' அரங்கில் இருந்த KRS Lifeline நிறுவனம் ரூ.4,000 மதிப்புள்ள புல்வெட்டும் இயந்திரத்தை இலவசமாக வழங்கியது.\nமழை குறைவால் உழவுப் பணிகளை நேரத்திற்குள் முடிக்க முடியவில்லை. அரசு டிராக்டருக்காகக் காத்திருந்த சில நிலங்கள் ஈரப்பதம் இன்றிக் காய்ந்தன.\nஒரு காலத்தில் 100-க்கும் மேற்பட்ட குடும்பங்கள் வாழ்ந்த இந்தக் கிராமம், 2025 ஆகஸ்டில் நிகழ்ந்த இரட்டைக் கொலைகளால் ஏற்பட்ட அச்சத்தில் மக்கள் வெளியேறியதால் வெறிச்சோடியது.\nஐ.டி. ரூரல் மிஷன் மற்றும் சமூக அமைப்புகளின் ஒருங்கிணைப்பால் மக்கள் மீண்டும் சொந்த ஊருக்குத் திரும்பி விவசாயம் செய்து வருகின்றனர்.\nகடந்த 15 மாதங்களில் சென்ற ஆண்டு 40 ஏக்கரில் கருவேல மரங்கள் அகற்றப்பட்டு 20 ஏக்கரில் சாகுபடி செய்யப்பட்டது. நடப்பாண்டு 60 ஏக்கரில் கருவேல மரங்கள் அகற்றப்பட்டு 6,500 அடி நீள முள் கம்பி வேலி அமைக்கப்பட்டது. மேலும் 4,500 அடி நீளத்திற்கு வேலி அமைக்க வேண்டியுள்ளது.\nஇயந்திர உதவிக்காக விவசாயிகள் காத்திருக்கின்றனர். மற்ற வர்த்தக நிறுவனங்களும் உதவ வேண்டும் என விவசாயிகள் கோரினர்.\n\nFree brush cutter for Nattakudi farmers at Trichy agri expo | Trichy news\n📍 நாட்டாகுடி, சிவகங்கை அருகே | திருச்சி மாவட்டம் | 19 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Nattakudi #விவசாயம் #TrichyNews",
+   "prompts": "A smiling farmer in a white veshti and shirt holds a new battery-operated brush cutter with a long shaft and blade, presented free at a stall inside the Trichy Kalaiyarangam agri expo hall. Behind him a stall owner in a shirt hands over the machine while two more farmers from Nattakudi village stand close, one in a checked towel. The hall has rows of colourful exhibition stalls, banners in bright red, yellow and green, and crowds of visitors walking the aisles in the background. Bright white ceiling lights mix with soft daylight from high windows, giving warm, vivid colours: the orange and green of the stall backdrops, the white of the shirts, and the dark blue of the brush cutter. Camera: professional DSLR, 35 mm, eye level, the main subject large and in the centre, a clean foreground of the machine's blade and handle. Crisp detail, rich natural colours, a proud and hopeful mood. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up of a battery-operated brush cutter with a long steel shaft, a round cutting head and a cutting blade, placed on a clean display table at the KRS Lifeline stall of the Trichy agri expo. Behind it, shelves of other farm machines, a tree saw and a leaf cutter, and a small stack of brochures in front of a bright backdrop of green and yellow. Soft, even exhibition light with strong highlights on the metal blade and a warm glow on the red plastic handle. The blade and shaft fill the frame in sharp focus, while the background stalls and visitors are softly blurred. Camera: professional DSLR, 35 mm, slightly high angle, main subject large and in the centre. Vivid, natural colours, crisp detail, a calm and positive mood. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.vikatan.com/agriculture/trichy-pasumai-vikatan-agri-expo-nattakudi-people-experince",
+   "published": "2026-12-19T01:43:48Z",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script has English words (Lifeline) - the voice cannot read them; write them in Tamil letters; reel_script must have no English letters (write English words and abbreviations in Tamil script); caption misses facts of the article (put every one in 📰 முழு விவரம்): 18,19 ('நூற்றுக்கணக்கான வணிக நிறுவனங்கள் மற்றும் எண்ணற்ற விவசாய நிபு'); known issue english_in_voice: voice script has English words the voice skips (Lifeline) - rewrite so it does not happen again",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 11 attempt(s), 4 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261219/48e9f92848b706f0.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261219/4f31a9efd94be313.jpg#ai"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261219/754fdc382a5b4dbd.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261219/82e7a673cdc6e10c.jpg#ai"
    ]
   }
  ]
