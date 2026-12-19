@@ -24,8 +24,12 @@ class Banner(unittest.TestCase):
         self.assertFalse(A.wanted({}, "trichy", PC))
 
     def test_config(self):
+        # owner 18 Dec: the banner is switched off until the owner enables it - the setting must still be readable and
+        # follow the switch either way
         cfg = json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))
-        self.assertTrue(A.wanted(cfg, "trichy", PC))
+        ad = cfg.get("powercut_ad") or {}
+        self.assertIsInstance(ad.get("pages", []), list)
+        self.assertEqual(bool(ad.get("on")) and "trichy" in ad.get("pages", []), A.wanted(cfg, "trichy", PC))
 
     def test_added_once_and_never_with_a_sponsor_ad(self):
         out = A.add(PAGE)

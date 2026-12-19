@@ -319,12 +319,17 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 14
     steps:
-      - name: Get the watchdog
+      - name: Get the watchdog      # owner 19 Dec: one file, fetched with retries - a short GitHub network timeout (SSL timeout in checkout, 19 Dec) no longer makes the run red
         if: env.DRY_RUN == '' && env.PREBUILD == ''
-        uses: actions/checkout@v5
-        with:
-          sparse-checkout: poster/watchdog.py
-          sparse-checkout-cone-mode: false
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p poster
+          for i in 1 2 3 4 5; do
+            gh api -H "Accept: application/vnd.github.raw" "repos/${{ github.repository }}/contents/poster/watchdog.py?ref=${{ github.sha }}" > poster/watchdog.py 2>/dev/null && [ -s poster/watchdog.py ] && { echo "watchdog fetched"; break; }
+            echo "fetch try $i failed - trying again"; rm -f poster/watchdog.py; sleep $((i*10))
+          done
+          [ -s poster/watchdog.py ] || echo "::warning::watchdog not fetched (posting goes on)"
       - name: Wait, run the watchdog, start the next live posting check
         if: env.DRY_RUN == '' && env.PREBUILD == ''
         env:

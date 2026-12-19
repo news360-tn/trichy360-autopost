@@ -2217,6 +2217,7 @@ def publish_reel(token, video_url, caption, collab, cover_url=""):
         if cid:      # the file is on Instagram: publish it; from here on NO fallback (a reel is never posted twice)
             mid, link = _publish_direct(d, cid)
             log("reel sent as a file (direct upload, no Cloudinary)")
+            igdirect.worked(PAGE)
             return mid, link, collab_ok, why
     try:
         vurl = localmedia.hosted(video_url, "video")
@@ -2237,6 +2238,7 @@ def publish_reel(token, video_url, caption, collab, cover_url=""):
             if cid:      # the file is on Instagram: publish it; from here on NO fallback (a reel is never posted twice)
                 mid, link = _publish_direct(d, cid)
                 log("reel sent as a file (direct upload, Cloudinary not needed)")
+                igdirect.worked(PAGE)
                 return mid, link, collab_ok, why
         if not githost.enabled():
             raise
