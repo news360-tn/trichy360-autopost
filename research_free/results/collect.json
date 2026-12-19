@@ -3,179 +3,361 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/govt-orders-probe-into-andal-temple-issue-minister-ramesh/4407856",
-  "manual link added: https://tamil.oneindia.com/news/trichirappalli/row-over-minister-keerthana-using-mobile-phone-inside-srivilliputhur-temple-minister-ramesh-awaits-854709.html",
-  "candidate filter: collected=2",
-  "to write: 2 Trichy district candidates (max 2 stories)",
-  "round: top 2 of 2 candidates",
-  "candidates waiting: 2 Trichy; time left 79 min",
-  "try (N) manual=True: https://tamil.oneindia.com/news/trichirappalli/row-over-mini",
-  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/govt-orders-p",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/19/power-outage-in-trichy-urban-areas-tomorrow",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/19/power-outage-in-ponnusangampatti-tomorrow",
+  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/maji-mla-seeks-anticipatory-bail-in-cheating-case/4408202",
+  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/ssi-family-gets-rs-1-crore-accident-insurance-cover-in-4-days/4408134",
+  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/opening-of-heaven-gate-in-srirangam-1500-people-selected-for-free-darshan-through-shakes/4408264",
+  "candidate filter: collected=5",
+  "to write: 5 Trichy district candidates (max 5 stories)",
+  "round: top 5 of 5 candidates",
+  "candidates waiting: 5 Trichy; time left 79 min",
+  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/opening-of-he",
+  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/ssi-family-ge",
+  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/maji-mla-seek",
+  "NOT filed (N) மோசடி வழக்கில் முன் ஜாமின் கேட்டு ‘மாஜி’ எம்.எல்.ஏ: not Trichy district news (the story's first lines name another place and no Trichy place)",
+  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
   "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
   "posting job started at once",
+  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
   "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
-  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 77 min",
-  "filed: 2 Trichy district stories (target 2), reels only",
+  "auto images: 0 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
+  "auto images: 0 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
+  "candidate loop ended: left 0, tried={'N': 5}, done={'N': 4}, time left 77 min",
+  "filed: 4 Trichy district stories (target 5), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":2,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":5,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
+  "dead for this round: gemini/gemini-3-flash-preview",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
   "too large for groq/openai/gpt-oss-120b - skipped for 30 min",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
+  "too large for groq/openai/gpt-oss-120b - skipped for 30 min",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
-  "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_",
-  "too large for groq/openai/gpt-oss-20b - skipped for 30 min",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~22306 tokens, model takes 4096 - not sent",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~22063 tokens, model takes 4096 - not sent",
+  "ok gemini/gemini-3-flash-preview (9s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~22209 tokens, model takes 4096 - not sent",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~23676 tokens, model takes 4096 - not sent",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3708 tokens, model takes 4096 - not sent",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_genera",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_genera",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org",
+  "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {\"error\":{\"message\":\"Failed to generate JSON. Please adjust your prompt. See 'failed_genera",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_",
+  "too large for groq/openai/gpt-oss-20b - skipped for 30 min",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3968 tokens, model takes 4096 - not sent",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_genera",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "ok anthropic/claude-haiku-5-5",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~2731 tokens, model takes 4096 - not sent",
+  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3440 tokens, model takes 4096 - not sent",
+  "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Please reduce the length of the messages or completion.\",\"type\":\"invalid_reque",
+  "too large for groq/allam-2-7b - skipped for 30 min",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3279 tokens, model takes 4096 - not sent",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5"
  ],
  "stories": [
   {
-   "tamil_headline": "ஆண்டாள் கோவிலில் பத்திரிகையாளர்களுடன் வாக்குவாதம்: அதிகாரிகள் விசாரணைக்கு உத்தரவு",
-   "english_headline": "Dispute with journalists at Andal temple: officials ordered to inquire, says minister",
+   "tamil_headline": "ஸ்ரீரங்கத்தில் சொர்க்கவாசல் தரிசனம்: 1,500 பேர் குலுக்கல் முறையில் தேர்வு",
+   "english_headline": "Srirangam Vaikunta Ekadasi: 1,500 people selected by lottery for free darshan at Sorga Vasal opening",
    "category": "Temples & Events",
-   "location": "Andal temple, Trichy district",
-   "importance": "Medium",
+   "location": "Srirangam, Trichy district",
+   "importance": "High",
    "scope": "district",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "கோவில் விவகாரம்",
-    "loc": "ஆண்டாள் கோவில், திருச்சி",
-    "hl1": "ஆண்டாள் கோவிலில் வாக்குவாதம்",
-    "hl2": "அதிகாரிகள் விசாரணைக்கு",
+    "cat": "கோவில் தரிசனம்",
+    "loc": "ஸ்ரீரங்கம்",
+    "hl1": "ஸ்ரீரங்கத்தில் 1,500 பேருக்கு இலவச",
+    "hl2": "குலுக்கல் முறையில் தேர்வு",
     "slides": [
      {
-      "title": "என்ன நடந்தது?",
+      "title": "என்ன நடக்கிறது?",
       "lines": [
-       "ஆண்டாள் கோவிலில் பத்திரிகையாளர்களுடன் வாக்குவாதம்",
-       "அமைச்சர் கீர்த்தனாவின் ஆதரவாளர்கள் ஈடுபட்டதாக செய்தி",
-       "இந்து அறநிலையத்துறை அமைச்சர் விளக்கம் அளித்துள்ளார்"
+       "சொர்க்க வாசல் திறப்பின் போது கட்டணமில்லா தரிசனம்",
+       "24,000 பேர் விண்ணப்பித்திருந்தனர்",
+       "<b>1,500 பேர்</b> குலுக்கல் முறையில் தேர்வு"
       ]
      },
      {
-      "title": "அமைச்சரின்",
+      "title": "அனுமதி எப்படி?",
       "lines": [
-       "இதுபற்றி தாம் இன்னும் விசாரிக்கவில்லை என அமைச்சர் கூறினார்",
-       "கோவில் அதிகாரிகளை விசாரணை நடத்தச் சொல்லியுள்ளதாக",
-       "டிசம்பர் 19 மாலைக்குள் அறிக்கை தரப்படும் என்றார்"
+       "தேர்வானவர்களுக்கு க்யூ ஆர் குறியீட்டுடன் அனுமதிச் சீட்டு",
+       "ஸ்ரீரங்கம் தொகுதி, திருச்சியின் மற்ற தொகுதிகள், வெளி",
+       "சந்தன மண்டபம், கிளி மண்டபம் பாஸ்கள் இனி முற்றிலும் இலவசம்"
       ]
      },
      {
-      "title": "அமைச்சரின்",
+      "title": "பக்தர்களுக்கு வசதி",
       "lines": [
-       "கோவில்களில் பக்தர்கள் சொல்போனைத் தவிர்க்க வேண்டும்",
-       "பத்திரிகையாளர்கள் குறிப்பிட்ட இடத்தில் இருந்து பணி செய்ய",
-       "கோவில்களில் வீடியோ எடுக்க அனுமதி உண்டு என்றார்"
+       "காலை <b>6 மணி</b> முதல் சாதாரண தரிசனம் தொடக்கம்",
+       "வரிசையில் வருவோருக்கு தண்ணீர், பிஸ்கட், கடலை மிட்டாய்",
+       "யாத்ரி நிவாஸ் உட்பட இடங்களில் குடிநீர், கழிப்பறை, மருத்துவ"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "ஆண்டாள் கோவிலில் பத்திரிகையாளர்களுடன் அமைச்சர் கீர்த்தனாவின் ஆதரவாளர்கள் வாக்குவாதத்தில் ஈடுபட்ட சம்பவம் குறித்து அமைச்சர் விளக்கம் அளித்துள்ளார். இதுபற்றி தாம் இன்னும் விசாரிக்கவில்லை என்று அவர் கூறினார். கோவில் அதிகாரிகளை விசாரணை நடத்தச் சொல்லியுள்ளதாகவும், டிசம்பர் 19ஆம் தேதி மாலைக்குள் அறிக்கை தருவார்கள் என்றும் தெரிவித்தார். யார் மீது தவறு இருக்கிறது என்பதைப் பார்ப்போம் என்றும் கூறினார். கோவில்களில் பக்தர்கள் மனநிறைவோடு தரிசனம் செய்ய சொல்போன்களைத் தவிர்க்க வேண்டும் என்று அவர் வேண்டுகோள் விடுத்தார். பத்திரிகையாளர்கள் குறிப்பிட்ட இடத்தில் இருந்து தங்கள் பணிகளைச் செய்ய வேண்டும் என்றும், கோவில்களில் வீடியோ எடுக்க அனுமதி இருக்கிறது என்றும் கூறினார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🛕 ஆண்டாள் கோவில் விவகாரம்: அதிகாரிகள் விசாரணைக்கு உத்தரவு\n\n📰 முழு விவரம்:\nஆண்டாள் கோவிலில் பத்திரிகையாளர்களுடன் அமைச்சர் கீர்த்தனாவின் ஆதரவாளர்கள் வாக்குவாதத்தில் ஈடுபட்ட சம்பவம் தொடர்பாக, இந்து அறநிலையத்துறை அமைச்சர் ரமேஷ் விளக்கம் அளித்துள்ளார்.\nஇதுபற்றி தாம் இன்னும் விசாரிக்கவில்லை என்று அமைச்சர் கூறினார்.\nகோவில் அதிகாரிகளை விசாரணை நடத்தச் சொல்லியுள்ளதாகவும், டிசம்பர் 19 மாலைக்குள் அறிக்கை தருவார்கள் என்றும் தெரிவித்தார்.\nகோவில்களில் பக்தர்கள் மனநிறைவோடு தரிசனம் செய்ய சொல்போன்களைத் தவிர்க்க வேண்டும் என்று அவர் வேண்டுகோள் விடுத்தார். கோவில்களில் வீடியோ எடுக்க பத்திரிகையாளர்களுக்கு அனுமதி இருப்பதாகவும், குறிப்பிட்ட இடத்தில் இருந்து பணி செய்ய வேண்டும் என்றும் கூறினார்.\n\nAndal temple journalists dispute, officials ordered to inquire | Trichy news\n📍 ஆண்டாள் கோவில், திருச்சி மாவட்டம் | 19 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Andal #TrichyNews #திருச்சி",
-   "prompts": "A group of Tamil journalists with video cameras and microphones stands at a designated spot near the tall stone gopuram of Andal temple in Srirangam, Trichy, while temple officials in white dhotis and shirts guide them back with open hands. The scene is set in the bright morning sun of the temple's outer prakaram, with carved pillars, pink and yellow painted walls and green potted plants along the path. Some journalists wear crisp white shirts and dark trousers, others carry bags and tripods, shown from behind or at a distance and not facing the camera. A simple brass lamp stand and a line of marigold garlands hang near the pillar in the foreground. The mood is busy but orderly, with warm golden light, deep blue sky with a few clouds above the gopuram, vivid colours and crisp detail. Shot on a professional DSLR with a 35 mm lens at eye level, the gopuram large and centred, a clean foreground of stone floor. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of a row of mobile phones and a video camera resting on a stone pillar ledge in the corridor of Andal temple, with a brass oil lamp and a few marigold flowers beside them, the tall temple wall with carved panels behind. The scene shows the detail of the phone-and-camera dispute at the temple, with sunlight falling across the warm stone and bright orange and yellow flowers adding vivid colour. Blurred devotees in white and saree colours walk in the background. Warm golden-hour light, rich shadows and high dynamic range, calm respectful tone. Shot on a professional DSLR with a 35 mm lens, slightly high angle, the main objects large and in the centre with a clean foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamalar.com/news/tamil-nadu-news/govt-orders-probe-into-andal-temple-issue-minister-ramesh/4407856",
-   "published": "2026-12-19T20:10:00+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences",
+   "reel_script": "ஸ்ரீரங்கத்தில் சொர்க்க வாசல் திறப்பின்போது 1,500 பேருக்கு இலவச தரிசனம். 24,000 பேர் விண்ணப்பித்திருந்த நிலையில் குலுக்கல் முறையில் 1,500 பேர் தேர்வு செய்யப்பட்டுள்ளனர். ஸ்ரீரங்கம் தொகுதி, திருச்சியின் மற்ற எட்டு தொகுதிகள், வெளி மாவட்டங்கள், வெளி மாநிலங்கள் என மூன்று பிரிவுகளாகப் பிரித்து தேர்வு நடந்தது. தேர்வானவர்களுக்கு க்யூ ஆர் குறியீட்டுடன் கூடிய அனுமதிச் சீட்டு வழங்கப்பட்டுள்ளது. மொத்தம் 3,500 பேர் வரை அமரும் வகையில் ஏற்பாடுகள் செய்யப்பட்டுள்ளன. இரவு 2 மணிக்கு மேல் வருபவர்களில் 2,000 பேருக்கு வெளி மண்டபங்களில் இடம் அளிக்கப்படும். சந்தன மண்டபம், கிளி மண்டபம் பாஸ்கள் இனி முற்றிலும் இலவசம். காலை 6 மணி முதல் சாதாரண தரிசனம் தொடங்கும். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🛕 ஸ்ரீரங்கத்தில் சொர்க்க வாசல் தரிசனம்: 1,500 பேருக்கு கட்டணமில்லா அனுமதி\n💰 கடந்த காலங்களில் சந்தன மண்டபத்துக்கு ரூ.4,000, கிளி மண்டபத்துக்கு ரூ.750 கட்டணப் பாஸ்கள் வழங்கப்பட்டன. தற்போது இரண்டும் முற்றிலும் இலவசமாக்கப்பட்டுள்ளன.\n🔖 இந்த விவரங்களை Save செய்து வைத்துக்கொள்ளுங்கள்.\n\n📰 முழு விவரம்:\nஸ்ரீரங்கம் ரெங்கநாதர் கோவிலில் சொர்க்க வாசல் திறப்பின்போது கட்டணமில்லா தரிசனத்துக்கு 1,500 பேர் குலுக்கல் முறையில் தேர்வு செய்யப்பட்டுள்ளனர் என இந்து சமய அறநிலையத்துறை அமைச்சர் ரமேஷ் தெரிவித்தார். வைகுண்ட ஏகாதசி விழாவை முன்னிட்டு ராஜகோபுரம் முன் நீர்மோர் பந்தலை அமைச்சர் திறந்து வைத்தார்.\n🙏 சொர்க்க வாசல் திறப்புக்கு 1.50 லட்சம் பக்தர்கள் வருவார்கள் என எதிர்பார்க்கப்படுகிறது. காலை 6:00 மணி முதல் சாதாரண தரிசனம் தொடங்கும்.\n🥤 தரிசன வரிசையில் வரும் பக்தர்களுக்கு தண்ணீர் பாட்டில், பிஸ்கட், கடலை மிட்டாய், ஓ.ஆர்.எஸ் அடங்கிய ஸ்நாக்ஸ் பேக் வழங்கப்படும்.\n🚗 யாத்ரி நிவாஸ் உள்ளிட்ட வாகனம் நிறுத்தும் இடங்களில் குடிநீர், கழிப்பறை, மருத்துவ முகாம் வசதிகள் ஏற்படுத்தப்பட்டுள்ளன.\n\n📨 24,000 பேர் விண்ணப்பித்திருந்த நிலையில், ஸ்ரீரங்கம் தொகுதி, திருச்சியின் மற்ற எட்டு தொகுதிகள், வெளி மாவட்டங்கள், வெளி மாநிலங்கள் என மூன்று பிரிவுகளாகப் பிரித்து தேர்வு நடந்தது.\n🎫 தேர்வானவர்களுக்கு க்யூ ஆர் குறியீட்டுடன் கூடிய அனுமதிச் சீட்டு வழங்கப்பட்டுள்ளது. மொத்தம் 3,500 பேர் வரை அமரும் வகையில் ஏற்பாடுகள் செய்யப்பட்டுள்ளன; இதில் நன்கொடையாளர்களுக்கு 800 முதல் 1,000 பாஸ்கள் ஒதுக்கப்பட்டுள்ளன.\n🌙 இரவு 2:00 மணிக்கு மேல் வருபவர்களில் 2,000 பேருக்கு முதலில் வருபவருக்கு முன்னுரிமை அடிப்படையில் வெளி மண்டபங்களில் இடம் அளிக்கப்படும்.\n🌐 அறநிலையத் துறை சார்பில் டிக்கெட் முன்பதிவு இணையதளம் உருவாக்கப்பட்டுள்ளது. கட்டண டிக்கெட், அபிஷேக டிக்கெட், திருமண மண்டபம் முன்பதிவு ஆகியவற்றை இதில் பதிவு செய்யலாம். திருத்தணி, வடபழனி கோவில்களில் சோதனை முறையில் செயல்படுத்தப்பட உள்ளது.\nSrirangam Sorga Vasal free darshan 1,500 selected | Trichy news\n📍 ஸ்ரீரங்கம், திருச்சி மாவட்டம் | 20 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Srirangam #கோவில் #TrichyNews",
+   "prompts": "The Rajagopuram, the tall ornate gateway tower of the Srirangam Ranganathaswamy temple, rises above a crowd of devotees on the early morning of Vaikunta Ekadasi. In the foreground, a long queue of devotees in silk sarees in deep red, mustard and green, and men in white dhotis and colourful shirts, stands on a stone-paved temple street, seen from behind. Near the base of the gopuram, a neer mor pandal, a shaded stall of coloured cloth and banana leaves, serves water and buttermilk. Volunteers in simple shirts hand out snack packs. Temple lamps glow warmly and carved stone sculptures decorate the tower, which is painted in bright ochre and white. Golden morning sunlight falls across the scene, a clear deep-blue sky with a few clouds above. The camera sits at eye level, a professional DSLR with a 35 mm lens, the gopuram large and centred, with the crowd softly in the foreground. Vivid, rich, natural colours and strong light with crisp detail; the mood is festive and devotional. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of the snack packs laid out on a table at the water-and-buttermilk pandal in front of the Srirangam temple gopuram. Clear plastic packets hold bottled water, biscuits, peanut candy and ORS sachets, arranged in neat rows beside tall steel tumblers and a large brass vessel of buttermilk. The table is covered with a bright yellow cloth and the background shows the carved stone base of the gopuram and a few devotees' hands reaching forward, seen from behind and out of focus. Morning golden sunlight warms the scene, with a clear blue sky visible above the pandal's cloth roof. The camera is a professional DSLR with a 35 mm lens at slightly high eye level, the packs and table large and centred, a clean simple foreground of the table edge. Strong light and shadow, vivid colours of yellow, red and green, crisp detail and a calm, devotional mood. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamalar.com/news/tamil-nadu-news/opening-of-heaven-gate-in-srirangam-1500-people-selected-for-free-darshan-through-shakes/4408264",
+   "published": "2026-12-20T01:16:05+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 0 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797716778/trichy360/hommaaorlrkpamolo0pz.jpg#ai",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797716781/trichy360/ezcuxaoj4hu4igatw6ty.jpg#ai"
+   ]
+  },
+  {
+   "tamil_headline": "சென்னையில் எஸ்.எஸ்.ஐ. குடும்பத்திற்கு 4 நாளில் ரூ.1 கோடி விபத்து காப்பீடு",
+   "english_headline": "Rs 1 crore accident insurance paid to family of SSI Adhiraj within 4 days of documents submission",
+   "category": "Government & Services",
+   "location": "Chennai, Tamil Nadu (insurance payout linked to Trichy airport police SSI, Srirangam)",
+   "importance": "Medium",
+   "scope": "local",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "காப்பீடு",
+    "loc": "சென்னை",
+    "hl1": "எஸ்.எஸ்.ஐ. குடும்பத்திற்கு ரூ.1 கோடி",
+    "hl2": "4 நாளில் காப்பீட்டுத் தொகை",
+    "slides": [
+     {
+      "title": "யார், எப்படி?",
+      "lines": [
+       "திருச்சி விமான நிலைய போக்குவரத்துப் பிரிவு எஸ்.எஸ்.ஐ.",
+       "ஜனவரி <b>11</b> ஆம் தேதி வீடு திரும்பியபோது விபத்தில் உயிரிழந்தார்",
+       "திருச்சி – சென்னை புறவழிச் சாலையில் நடந்த விபத்து"
+      ]
+     },
+     {
+      "title": "காப்பீட்டுத் தொகை",
+      "lines": [
+       "யுனைடெட் இந்தியா இன்சூரன்ஸ் நிறுவனம் <b>ரூ.1 கோடி</b> வழங்கியது",
+       "ஆவணங்கள் சமர்ப்பித்த <b>4 நாட்களில்</b> தொகை வழங்கப்பட்டது",
+       "மகன் மோனிஸ் ஆதித்யாவிடம் வழங்கப்பட்டது"
+      ]
+     },
+     {
+      "title": "நிறுவனத்தின்",
+      "lines": [
+       "துயரில் இருக்கும் குடும்பத்திற்கு உரிய நேரத்தில் உதவுவதாக",
+       "தலைவர் பூபேஷ் சுசில் ராகுல் தொகையை வழங்கினார",
+       "ஆதிராஜ் ஸ்ரீரங்கம் காவலர் குடியிருப்பில் வசித்து வந்தவர்"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "விபத்தில் உயிரிழந்த எஸ்.எஸ்.ஐ. குடும்பத்திற்கு ஒரு கோடி ரூபாய் விபத்து காப்பீட்டுத் தொகை வழங்கப்பட்டுள்ளது. ஆவணங்கள் சமர்ப்பிக்கப்பட்ட 4 நாட்களில் இந்தத் தொகை வழங்கப்பட்டது. திருச்சி விமான நிலைய போக்குவரத்துப் பிரிவில் பணியாற்றிய சிறப்பு உதவி ஆய்வாளர் ஆதிராஜ் இந்த விபத்தில் உயிரிழந்தார். கடந்த ஜனவரி 11ஆம் தேதி பணி முடிந்து இருசக்கர வாகனத்தில் வீடு திரும்பியபோது திருச்சி – சென்னை புறவழிச் சாலையில் விபத்து ஏற்பட்டது. ஆதிராஜ் ஸ்ரீரங்கம் காவலர் குடியிருப்பில் வசித்து வந்தவர். அவர் யுனைடெட் இந்தியா இன்சூரன்ஸ் நிறுவனத்தில் காப்பீடு செய்திருந்தார். வங்கியும் அவரது குடும்பத்தினரும் ஆவணங்களை நிறுவனத்திடம் சமர்ப்பித்திருந்தனர். நிறுவனத்தின் தலைவர் மற்றும் நிர்வாக இயக்குநர் பூபேஷ் சுசில் ராகுல், ஆதிராஜின் மகன் மோனிஸ் ஆதித்யாவிடம் தொகையை வழங்கினார். துயரில் இருக்கும் குடும்பத்திற்கு உரிய நேரத்தில் நிதி உதவி வழங்குவதில் நிறுவனம் அர்ப்பணிப்புடன் செயல்படுவதாக நிறுவனம் தெரிவித்துள்ளது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🛡️ எஸ்.எஸ்.ஐ. குடும்பத்திற்கு 4 நாளில் ரூ.1 கோடி விபத்து காப்பீடு\n🗓️ விபத்து நடந்த நாள்: ஜனவரி 11\n🔖 இந்த விவரங்களை Save செய்து வைத்துக்கொள்ளுங்கள்.\n📢 தினமும் அந்தச் சாலையில் பயணிப்பவர்களுக்கு, கவனமாக இருக்க இதை அனுப்புங்கள்.\n\n📰 முழு விவரம்:\nதிருச்சி விமான நிலைய போக்குவரத்துப் பிரிவில் பணியாற்றிய சிறப்பு உதவி ஆய்வாளர் ஆதிராஜ், கடந்த ஜனவரி 11ஆம் தேதி பணி முடிந்து இருசக்கர வாகனத்தில் வீடு திரும்பியபோது திருச்சி – சென்னை புறவழிச் சாலையில் நடந்த விபத்தில் உயிரிழந்தார்.\nஆவணங்கள் சமர்ப்பிக்கப்பட்ட 4 நாட்களில், யுனைடெட் இந்தியா இன்சூரன்ஸ் நிறுவனம் ரூ.1 கோடி விபத்து காப்பீட்டுத் தொகையை வழங்கியுள்ளது.\n🏢 தலைவர் மற்றும் நிர்வாக இயக்குநர் பூபேஷ் சுசில் ராகுல், ஆதிராஜின் மகன் மோனிஸ் ஆதித்யாவிடம் தொகையை வழங்கினார்.\n\n📍 ஆதிராஜ் ஸ்ரீரங்கம் காவலர் குடியிருப்பில் வசித்து வந்தவர்.\n💬 துயரில் இருக்கும் குடும்பத்திற்கு உரிய நேரத்தில் நிதி உதவி வழங்குவதில் நிறுவனம் அர்ப்பணிப்பு கொண்டுள்ளதாக நிறுவனம் தெரிவித்துள்ளது.\nRs 1 crore accident insurance for SSI family in 4 days | Trichy news\n📍 திருச்சி மாவட்டம் | 20 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Srirangam #TrichyNews #திருச்சி",
+   "prompts": "The chairman and managing director of an insurance company in formal shirt and trousers stands beside a young man in a white shirt, both holding a large ceremonial cheque for one crore rupees between them in a bright government-style hall in Chennai. Behind them is a plain wall in soft cream and a row of chairs with a few people seen from behind, including bank and office staff in formal clothes. A wooden table with neatly stacked documents and a glass water jug sits to one side. The light is soft, even daylight from tall windows, with a calm, respectful mood and muted but natural tones: cream wall, dark wood, navy and white clothes. Shot on a professional DSLR, 35 mm, at eye level, with the two men large and central, a clean simple foreground, and no readable text on the cheque or the walls. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail of the large ceremonial cheque being held by two pairs of hands, one in a white formal shirt sleeve and one in a dark formal jacket sleeve, the cheque's surface blank and unlettered and its edges neatly framed. Behind it, softly out of focus, a row of wooden office chairs and a stack of folded documents on a polished table sit in warm window light. The mood is calm and dignified, with soft daylight and muted natural colours: deep navy, cream and dark wood. Shot on a professional DSLR, 35 mm, slightly high angle, with the cheque large and central in the frame, a clean simple foreground, and no readable text anywhere. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamalar.com/news/tamil-nadu-news/ssi-family-gets-rs-1-crore-accident-insurance-cover-in-4-days/4408134",
+   "published": "2026-12-20T01:08:03+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: hl1 (the first headline on screen) must name the place 'சென்னை', e.g. 'சென்னை: ...' or 'சென்னை-இல் ...' - viewers share news of their own area",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 11 attempt(s), 1 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797716789/trichy360/z9s0umsnyfomyvgtf5di.jpg#ai",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797716793/trichy360/iyx6oy7lx57n71hzx4hn.jpg#ai"
+   ]
+  },
+  {
+   "tamil_headline": "திருச்சி மாவட்டத்தில் நாளை (டிசம்பர் 21) மின்தடை: வேலாயுதம்பாளையம் உள்ளிட்ட பகுதிகளில் காலை 10 மணி முதல் பிற்பகல் 3 மணி வரை",
+   "english_headline": "Power cut tomorrow in Ponnusangampatti, Trichy district, 10 AM to 3 PM",
+   "category": "மின் தடை",
+   "location": "Ponnusangampatti, Trichy district",
+   "importance": "High",
+   "scope": "local",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "மின் தடை",
+    "loc": "வேலாயுதம்பாளையம், திருச்சி",
+    "hl1": "திருச்சி மாவட்டத்தில் நாளை (டிசம்பர் 21) மின்தடை",
+    "hl2": "காலை 10 மணி முதல் பிற்பகல் 3 மணி வரை",
+    "slides": [
+     {
+      "title": "எப்போது?",
+      "lines": [
+       "வரும் <b>திங்கள்கிழமை</b> (டிசம்பர் 21)",
+       "காலை <b>10 மணி</b> முதல் பிற்பகல் <b>3 மணி</b> வரை",
+       "மின்சாரம் இருக்காது"
+      ]
+     },
+     {
+      "title": "ஏன்?",
+      "lines": [
+       "மேலகொத்தம்பட்டி துணை மின்நிலையப் பராமரிப்புப் பணி",
+       "திருச்சி மாவட்ட மின்வாரியம் அறிவித்துள்ளது"
+      ]
+     },
+     {
+      "title": "எந்தப் பகுதிகள்?",
+      "lines": [
+       "கண்ணனூர், கண்ணனூர்பாளையம்",
+       "சின்னசேலம்பட்டி, வடக்குவெளி",
+       "பொன்னுசங்கம்பட்டி, வேலாயுதம்பாளையம்"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "திருச்சி மாவட்டத்தில் நாளை மின்தடை. பராமரிப்பு பணி காரணமாக இந்த மின்தடை. கண்ணனூர், கண்ணனூர்பாளையம், சின்னசேலம்பட்டி, வடக்குவெளி, பொன்னுசங்கம்பட்டி, வேலாயுதம்பாளையம். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "⚡ திருச்சி மாவட்டத்தில் நாளை (டிசம்பர் 21) மின்தடை: வேலாயுதம்பாளையம் உள்ளிட்ட பகுதிகளில் காலை 10 மணி முதல் பிற்பகல் 3 மணி வரை\n\n📰 முழு விவரம்:\nமேலகொத்தம்பட்டி துணை மின்நிலைய பராமரிப்புப் பணி காரணமாக, வரும் திங்கள்கிழமை (டிசம்பர் 21) காலை 10 மணி முதல் பிற்பகல் 3 மணி வரை மின்சாரம் இருக்காது.\n🏘️ பகுதிகள்: கண்ணனூர், கண்ணனூர்பாளையம், சின்னசேலம்பட்டி, வடக்குவெளி, பொன்னுசங்கம்பட்டி, வேலாயுதம்பாளையம்\n🔋 மின்தடைக்கு முன் தேவையான பணிகளை முன்கூட்டியே முடித்துக்கொள்ளுங்கள்.\n\nPonnusangampatti power cut tomorrow 10 AM to 3 PM | Trichy news\n📍 பொன்னுசங்கம்பட்டி, திருச்சி மாவட்டம் | 21 டிசம்பர் 2026\n\n📢 உங்கள் பகுதி குடும்பத்தினர், நண்பர்களுக்கு இந்த தகவலை Share செய்யுங்கள்.\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyPowerCut #Tiruchirappalli #திருச்சி",
+   "prompts": "A TNEB lineman in a khaki uniform and safety helmet stands on a ladder beside a tall concrete electricity pole in a village street of Ponnusangampatti, Trichy district, carefully working on the power lines at the top as part of the planned maintenance. Around him, small village houses with terracotta-tiled roofs and painted walls in cream, pale blue and ochre line the dusty road, with green coconut palms and a few mango trees rising behind them. A couple of villagers, seen from behind at a distance, stand near a small tea shop with a wooden bench, and a parked two-wheeler and a white autorickshaw sit at the roadside. Morning sun is bright and warm, casting crisp shadows across the road under a clear deep-blue sky with a few soft clouds. The colours are vivid and natural: the lineman's uniform, the green palms, the red-brown earth and the bright painted walls. The mood is calm and ordinary. Shot on a professional DSLR, 35 mm, at eye level, with the lineman large and in the centre of the frame and a clean simple foreground of the road. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of the transformer and its high-voltage power lines on a concrete pole at the Melakottampatti substation edge in rural Trichy district, showing the switch-off gear and insulators that will be shut down during the maintenance. The metal transformer casing is painted grey with rust-brown patches, and thick black cables run across the frame toward a row of green-leaved neem trees. Bright golden-hour sunlight from the side creates strong highlights and deep shadows on the metal and the concrete, with a clear deep-blue sky behind. A faint silhouette of a TNEB worker in khaki is visible far in the background, out of focus. Colours are rich and natural: the grey metal, the green leaves and the warm light. Shot on a professional DSLR, 35 mm, slightly high angle, with the transformer large and in the centre of the frame and a clean foreground of dry earth. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/19/power-outage-in-ponnusangampatti-tomorrow",
+   "published": "2026-12-20T01:47:50+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 0 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "auto_images": true
+  },
+  {
+   "tamil_headline": "திருச்சி மாவட்டத்தில் (டிசம்பர் 22) நாளை மறுநாள் மின்தடை: ராஜா காலனி உள்ளிட்ட பகுதிகளில்",
+   "english_headline": "Power cut in Trichy Nagariyam division areas on Tuesday, 22 Dec",
+   "category": "மின் தடை",
+   "location": "Trichy Nagariyam division, Trichy district",
+   "importance": "High",
+   "scope": "",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "மின் தடை",
+    "loc": "திருச்சி மாநகரம்",
+    "hl1": "திருச்சி மாவட்டத்தில் (டிசம்பர் 22) நாளை மறுநாள் மின்தடை",
+    "hl2": "டிசம்பர் 22 (செவ்வாய்க்கிழமை)",
+    "slides": [
+     {
+      "title": "எப்போது?",
+      "lines": [
+       "செவ்வாய்க்கிழமை <b>டிசம்பர் 22</b> மின்சாரம் இருக்காது",
+       "திருச்சி நகரியம் கோட்டத்துக்குள்பட்ட பகுதிகள்"
+      ]
+     },
+     {
+      "title": "பகுதிகள் (1 வயது)",
+      "lines": [
+       "மத்தியப் பேருந்து நிலையம், வ.உ.சி.ரோடு",
+       "கலெக்டர் ஆபீஸ் ரோடு பகுதிகள், ராஜா காலனி",
+       "ஜங்ஷன் பகுதிகள், வில்லியம்ஸ் ரோடு, ராயல் ரோடு"
+      ]
+     },
+     {
+      "title": "பகுதிகள் (2 வயது)",
+      "lines": [
+       "உறையூர் பகுதிகள், வாலஜா பஜார், பாண்டமங்கலம்",
+       "கனரா பேங்க் காலனி, குமரன் நகர், சீனிவாசநகர்",
+       "பாத்திமா நகர், பொன்னகர், கருமண்டபம் இருபுறமும்"
+      ]
+     },
+     {
+      "title": "பகுதிகள் (3 வயது)",
+      "lines": [
+       "செல்வநகர், ஆர்எம்எஸ் காலனி, தீரன் நகர்",
+       "பிராட்டியூர், ராம்ஜி நகர்",
+       "முழுப் பட்டியலையும் கேப்ஷனில் காணுங்கள்"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "திருச்சி மாவட்டத்தில் நாளை மறுநாள் மின்தடை. பராமரிப்பு பணி காரணமாக இந்த மின்தடை. மத்தியப் பேருந்து நிலையம், வ.உ.சி.ரோடு, கலெக்டர் ஆபீஸ் ரோடு பகுதிகள், ராஜா காலனி, குமுளித்தோப்பு, கல்லாங்காடு, பெரியமிளகுப் பாறை, ஜங்ஷன் பகுதிகள், வில்லியம்ஸ் ரோடு, ராயல் ரோடு, கண்டித்தெரு, கான்வென்ட் ரோடு, பறவைகள் சாலை, பாரதியார் சாலை, மேலப்புதூர், குட்செட் ரோடு, புதுக்கோட்டை ரோடு, ஜங்ஷன் ரயில்வே மேம்பாலம் பகுதி, ஜென்னிபிளாசா பகுதி, தலைமை தபால் நிலைய பகுதி, முதலியார் சத்திரம், காஜாப்பேட்டை ஒரு பகுதி, உறையூர் பகுதிகளான மேட்டுத்தெரு, கல்நாயக்கன் தெரு, வாலஜா பஜார், பாண்டமங்கலம், வயலூர் ரோடு, கனரா பேங்க் காலனி, குமரன் நகர், சிண்டிகேட் பேங்க் காலனி, பேங்கர்ஸ் காலனி, சீனிவாசநகர், இராமலிங்கநகர், தெற்கு வடக்கு, கீதா நகர், அம்மையப்ப பிள்ளை நகர், எம்.எம். நகர், சண்முகா நகர், ரெங்கா நகர், உய்யக்கொண்டான் திருமலை, கொடாப்பு, வாசன் நகர், சோழங்கநல்லூர், உறையூர் வெக்காளியம்மன் கோயில் பகுதி, பாத்திமா நகர், குழுமணி ரோடு, நாச்சியார் கோயில், பொன்னகர், கருமண்டபம் இருபுறமும், செல்வநகர், ஆர்எம்எஸ் காலனி, தீரன் நகர், பிராட்டியூர், ராம்ஜி நகர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "⚡ திருச்சி மாவட்டத்தில் (டிசம்பர் 22) நாளை மறுநாள் மின்தடை: ராஜா காலனி உள்ளிட்ட பகுதிகளில்\n\n📰 முழு விவரம்:\n🏘️ பகுதிகள்: மத்தியப் பேருந்து நிலையம், வ.உ.சி.ரோடு, கலெக்டர் ஆபீஸ் ரோடு பகுதிகள், ராஜா காலனி, குமுளித்தோப்பு, கல்லாங்காடு, பெரியமிளகுப் பாறை, ஜங்ஷன் பகுதிகள், வில்லியம்ஸ் ரோடு, ராயல் ரோடு, கண்டித்தெரு, கான்வென்ட் ரோடு, பறவைகள் சாலை, பாரதியார் சாலை, மேலப்புதூர், குட்செட் ரோடு, புதுக்கோட்டை ரோடு, ஜங்ஷன் ரயில்வே மேம்பாலம் பகுதி, ஜென்னிபிளாசா பகுதி, தலைமை தபால் நிலைய பகுதி, முதலியார் சத்திரம், காஜாப்பேட்டை ஒரு பகுதி, உறையூர் பகுதிகளான மேட்டுத்தெரு, கல்நாயக்கன் தெரு, வாலஜா பஜார், பாண்டமங்கலம், வயலூர் ரோடு, கனரா பேங்க் காலனி, குமரன் நகர், சிண்டிகேட் பேங்க் காலனி, பேங்கர்ஸ் காலனி, சீனிவாசநகர், இராமலிங்கநகர், தெற்கு வடக்கு, கீதா நகர், அம்மையப்ப பிள்ளை நகர், எம்.எம். நகர், சண்முகா நகர், ரெங்கா நகர், உய்யக்கொண்டான் திருமலை, கொடாப்பு, வாசன் நகர், சோழங்கநல்லூர், உறையூர் வெக்காளியம்மன் கோயில் பகுதி, பாத்திமா நகர், குழுமணி ரோடு, நாச்சியார் கோயில், பொன்னகர், கருமண்டபம் இருபுறமும், செல்வநகர், ஆர்எம்எஸ் காலனி, தீரன் நகர், பிராட்டியூர், ராம்ஜி நகர்.\n\nTrichy Nagariyam power cut on 22 Dec | Trichy news\n📍 திருச்சி நகரியம், திருச்சி மாவட்டம் | 22 டிசம்பர் 2026\n\n🔋 மொபைல் சார்ஜ், குடிநீர் போன்றவற்றை முன்கூட்டியே தயார் செய்துகொள்ளுங்கள்.\n📢 உங்கள் பகுதி குடும்பத்தினர், நண்பர்களுக்கு இந்த தகவலை Share செய்யுங்கள்.\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyPowerCut #Tiruchirappalli #திருச்சி",
+   "prompts": "A TNEB lineman in a blue uniform and safety helmet climbs a tall concrete electricity pole on a busy Trichy city street, working on the overhead power lines during a planned power cut. Around him the street is bright and everyday: a red-and-yellow TNSTC town bus and two-wheelers parked at the roadside, a few autorickshaws in green and yellow passing by, and shop shutters half open with no lights on inside. The sky is clear deep blue with a few soft clouds and the warm morning sun lights the scene from one side, creating strong light and shadow on the pole and the painted walls. Shot as a professional DSLR photograph with a 35 mm lens at eye level, the lineman and pole large and in the centre of the frame, with a clean simple foreground of the road. The colours are vivid but natural: his blue uniform, the bright bus, green tree leaves and pale painted buildings. Seen from a distance, the lineman is partly turned away and not identifiable. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of an electricity transformer on a concrete pole in Trichy city, with its metal fuse cutouts and hanging cables switched off, and a yellow-and-black warning cutout marking the danger of the line. In the soft background a shop front stands with its roller shutter half lowered and its lights switched off, a sign of the planned power cut. Bright morning sunlight falls on the metal and the concrete, with crisp detail and rich shadows, and a clear deep-blue sky above. Shot with a professional DSLR, 35 mm lens, close and slightly high, with the transformer large and in the centre of the frame and a clean foreground of the street edge. Colours are vivid but natural: grey metal, yellow warning plate, green roadside leaves and pale painted walls. No readable text or board. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/19/power-outage-in-trichy-urban-areas-tomorrow",
+   "published": "2026-12-20T01:46:24+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: hl2 longer than 28 characters",
    "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
-   "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261219/63a23fe06e023605.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261219/196550b5845bdaea.jpg#ai"
-   ]
-  },
-  {
-   "tamil_headline": "ஆண்டாள் கோயிலுக்குள் செல்போன்: அமைச்சர் கீர்த்தனா மீது சர்ச்சை",
-   "english_headline": "Cellphone inside Andal temple: minister Keerthana faces controversy; minister Ramesh seeks report",
-   "category": "Temples & Events",
-   "location": "Srivilliputhur, Virudhunagar district (reported from Trichy)",
-   "importance": "Medium",
-   "scope": "district",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "சர்ச்சை",
-    "loc": "ஸ்ரீவில்லிபுத்தூர்",
-    "hl1": "ஆண்டாள் கோயிலில் செல்போன் சர்ச்சை",
-    "hl2": "அறிக்கை கேட்ட அமைச்சர் ரமேஷ்",
-    "slides": [
-     {
-      "title": "என்ன நடந்தது?",
-      "lines": [
-       "அமைச்சர் கீர்த்தனாவும் ஆதரவாளர்களும் செல்போனுடன்",
-       "ஆண்டாள் கோலத்தில் மாலை அணிந்து, கையில் கிளியுடன் வெளியே",
-       "இதுவும் பெரிய சர்ச்சையாகியுள்ளது"
-      ]
-     },
-     {
-      "title": "செய்தியாளர்கள்",
-      "lines": [
-       "ஆதரவாளர்கள் செய்தி சேகரித்த செய்தியாளர்களைத் தாக்கினர்",
-       "செய்தியாளர்களின் செல்போன்களைப் பறிக்க முயன்று கைகலப்பில்",
-       "இந்தக் கோயில்களில் செல்போன் தடை உள்ளது"
-      ]
-     },
-     {
-      "title": "அமைச்சர் ரமேஷ்",
-      "lines": [
-       "இதுவரை விசாரிக்கவில்லை என அறநிலையத்துறை அமைச்சர் ரமேஷ்",
-       "கோயில் அதிகாரிகளிடம் விசாரிக்கக் கூறியுள்ளார்",
-       "அதிகாரிகள் அறிக்கை அளித்த பின் தவறு யார் மீது என பார்ப்போம்"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "ஸ்ரீவில்லிபுத்தூர் ஆண்டாள் கோயிலுக்குள் செல்போனுடன் சென்றது சர்ச்சையாகியுள்ளது. டிசம்பர் 18ஆம் தேதி சாமி தரிசனம் செய்த அமைச்சர் கீர்த்தனா, ஆண்டாள் கோலத்தில் மாலை அணிந்து கையில் கிளியுடன் வெளியே வந்தார். அவருடைய ஆதரவாளர்கள் செய்தி சேகரித்த செய்தியாளர்களைத் தாக்கி, செல்போன்களைப் பறிக்க முயன்றனர். இந்தக் கோயில்களுக்குள் செல்போன் கொண்டு செல்லத் தடை உள்ளது. அறநிலையத்துறை அமைச்சர் ரமேஷ் இதுவரை விசாரிக்கவில்லை எனத் தெரிவித்தார். கோயில் அதிகாரிகளிடம் விசாரிக்கக் கூறியுள்ளதாகவும், அவர்கள் அறிக்கை அளித்த பின் தவறு யார் மீது என்று பார்ப்போம் என்றும் கூறினார். பக்தர்கள் முடிந்தவரை செல்போனைத் தவிர்க்க வேண்டும் என அவர் வலியுறுத்தினார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 ஆண்டாள் கோயிலுக்குள் செல்போனுடன் சென்ற அமைச்சர் கீர்த்தனா மீது சர்ச்சை\n\n📰 முழு விவரம்:\nதிருச்சி: ஸ்ரீவில்லிபுத்தூர் ஆண்டாள் கோயிலுக்குள் அமைச்சர் கீர்த்தனாவும் அவரின் ஆதரவாளர்களும் செல்போன் பயன்படுத்திய விவகாரம் சர்ச்சையாகியுள்ளது. டிசம்பர் 18 சாமி தரிசனம் செய்த அமைச்சர் கீர்த்தனா, ஆண்டாள் கோலத்தில் மாலை அணிந்து, கையில் கிளியுடன் வெளியே வந்தார். அவருடைய ஆதரவாளர்கள் செய்தி சேகரித்த செய்தியாளர்களைத் தாக்கி, செல்போன்களைப் பறிக்க முயன்று கைகலப்பில் ஈடுபட்டனர்.\n🚫 தமிழ்நாட்டின் பிரபலக் கோயில்களுக்குள் செல்போன் கொண்டு செல்லத் தடை உள்ளது; ஆண்டாள் கோயிலும் அந்தப் பட்டியலில் உள்ளது.\n🗣️ அறநிலையத்துறை அமைச்சர் ரமேஷ், இதுவரை விசாரிக்கவில்லை என்றும், கோயில் அதிகாரிகளிடம் விசாரிக்கக் கூறியுள்ளதாகவும் தெரிவித்தார். அதிகாரிகள் அறிக்கை அளித்த பின் யார் மீது தவறு என்று பார்ப்போம் என்றார்.\n❓ அமைச்சர்களே விதிகளைப் பின்பற்றாவிட்டால் பொதுமக்கள் எப்படிப் பின்பற்றுவார்கள் என்ற கேள்வி எழுந்துள்ளது.\n\n🔋 பக்தர்கள் முடிந்தவரை செல்போன்களைத் தவிர்க்க வேண்டும் என்றும், மீடியா நண்பர்கள் கோயில்களில் வீடியோ எடுக்க எந்தக் கட்டுப்பாடும் இல்லை என்றும் அமைச்சர் கூறினார்.\nAndal temple cellphone row, minister Keerthana | Trichy news\n📍 ஸ்ரீவில்லிபுத்தூர், விருதுநகர் மாவட்டம் | 19 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Srivilliputhur #கோயில் #TrichyNews",
-   "prompts": "A temple official in a white veshti and shirt stands at the entrance of the Srivilliputhur Andal temple and gestures firmly at a group of visitors holding up mobile phones, a clear 'no phones' rule enforced at the gate. The scene is set in the stone-pillared entrance of the temple, its tall gopuram rising behind in warm golden-hour light against a clear deep-blue sky with a few clouds. The official is seen from the side, medium distance, a few devotees in colourful cotton sarees and dhotis are visible behind him, one holding a red and gold garland. The stone walls, carved pillars and temple lamps are crisp and detailed, rich ochre and saffron tones with natural shadows. Calm, respectful mood with soft yet vivid light. Shot on a professional DSLR, 35 mm, eye level, the official large and in the centre of the frame, a clean simple foreground of stone steps. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up of a pair of mobile phones and a small rolled garland resting on a brass tray placed on a stone ledge outside the Andal temple, a simple detail that shows the phone ban at the sacred entrance. Behind the tray, the carved stone pillars and the edge of the temple gopuram are in soft focus, warm golden-hour sunlight streaming in from one side, creating strong light and shadow with rich saffron, maroon and green tones. The background shows a few devotees' sandals neatly placed at the threshold, seen from behind and far away. Clear deep-blue sky visible at the top edge. Calm, respectful mood with crisp detail. Shot on a professional DSLR, 35 mm, slightly high angle, the brass tray and phones large and in the centre of the frame, a clean simple foreground of polished stone. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://tamil.oneindia.com/news/trichirappalli/row-over-minister-keerthana-using-mobile-phone-inside-srivilliputhur-temple-minister-ramesh-awaits-854709.html",
-   "published": "2026-12-19T19:59:59+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: hl1 (the first headline on screen) must name the place 'ஸ்ரீவில்லிபுத்தூர்', e.g. 'ஸ்ரீவில்லிபுத்தூர்: ...' or 'ஸ்ரீவில்லிபுத்தூர்-இல் ...' - viewers share news of their own area",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797692932/trichy360/rjnhomgqsgnbqtq9ykib.jpg#ai",
-    "https://res.cloudinary.com/ou9cqzro/image/upload/v1797692948/trichy360/dedw2jix08y5r0mufv5h.jpg#ai"
-   ]
+   "auto_images": true
   }
  ]
 }
