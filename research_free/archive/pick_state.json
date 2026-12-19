@@ -78,7 +78,8 @@
    "score": 13.41,
    "power_cut": true,
    "listed_at": "2026-12-20T03:11:16.563080+05:30",
-   "picked_at": "2026-12-20T03:15:10.752211+05:30"
+   "picked_at": "2026-12-20T03:15:10.752211+05:30",
+   "posted": true
   },
   "C1ef21e4": {
    "id": "C1ef21e4",
@@ -91,7 +92,8 @@
    "score": 13.41,
    "power_cut": true,
    "listed_at": "2026-12-20T03:11:16.563080+05:30",
-   "picked_at": "2026-12-20T03:15:10.752214+05:30"
+   "picked_at": "2026-12-20T03:15:10.752214+05:30",
+   "posted": true
   },
   "C8c31c1b": {
    "id": "C8c31c1b",
@@ -104,7 +106,8 @@
    "score": 12.04,
    "power_cut": false,
    "listed_at": "2026-12-20T03:11:16.563080+05:30",
-   "picked_at": "2026-12-20T03:15:10.752216+05:30"
+   "picked_at": "2026-12-20T03:15:10.752216+05:30",
+   "refused": "not filed: not Trichy district news (the story's first lines name another place and no Trichy place)"
   },
   "Cf08af62": {
    "id": "Cf08af62",
@@ -117,7 +120,8 @@
    "score": 10.89,
    "power_cut": false,
    "listed_at": "2026-12-20T03:11:16.563080+05:30",
-   "picked_at": "2026-12-20T03:15:10.752218+05:30"
+   "picked_at": "2026-12-20T03:15:10.752218+05:30",
+   "posted": true
   },
   "Cd1dcc21": {
    "id": "Cd1dcc21",
@@ -130,7 +134,8 @@
    "score": 7.0,
    "power_cut": false,
    "listed_at": "2026-12-20T03:11:16.563080+05:30",
-   "picked_at": "2026-12-20T03:15:10.752219+05:30"
+   "picked_at": "2026-12-20T03:15:10.752219+05:30",
+   "posted": true
   },
   "Ca892864": {
    "id": "Ca892864",
@@ -843,7 +848,10 @@
     "C8c31c1b",
     "Cd1dcc21",
     "Cf08af62"
-   ]
+   ],
+   "refused": {
+    "C8c31c1b": "not filed: not Trichy district news (the story's first lines name another place and no Trichy place)"
+   }
   }
  },
  "retry": {
