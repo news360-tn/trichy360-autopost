@@ -295,6 +295,30 @@ body{--h1max:190;--acc:#D7191F !important;--yellow:#FFD233;--navy:#0A0A0A}
 #sum{border-radius:0;background:#fff;border-top:10px solid #D7191F}#sum .st{background:#0A0A0A;color:#FFD233;font-family:'BT','NST'}#sum .row .ic{color:#D7191F}#sum .row .v{color:#0A0A0A}
 #end{background:rgba(5,5,5,.82)}#end .fol{background:#D7191F;border-radius:0}
 """ + _GUARD
+
+# BRK2: BRK in red / yellow / white only - black is used only for letters, never as a background (owner 19 Dec sample)
+STYLES["BRK2"] = _TF + """
+body{--h1max:190;--acc:#D7191F !important;--yellow:#FFD233;--navy:#0A0A0A}
+#shade{background:none}
+#hdr{background:#fff;padding:10px 24px 8px 18px;border-left:10px solid #D7191F;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+#hdr .nm{font:800 50px/1.05 'BT','NST';color:#0A0A0A;text-shadow:none}
+#hdr .sub{color:#0A0A0A;text-shadow:none}#hdr .src{color:#0A0A0A;background:#FFD233}
+#pin{top:318px;background:#fff;color:#0A0A0A;border-radius:0;border-left:10px solid #D7191F;font:800 40px/1.2 'BT','NST';box-shadow:0 8px 24px rgba(0,0,0,.18)}#pin .ic{color:#D7191F}
+#hook{top:960px;left:0;right:70px}
+#hook::before{content:"முக்கியச் செய்தி";display:inline-block;background:#D7191F;color:#fff;font:800 40px/1.2 'BT','NST';padding:10px 26px 2px 48px}
+#hook .h1{display:block;font:800 72px/1.22 'BT','NST';-webkit-text-stroke:0;text-shadow:none;color:#0A0A0A;background:#fff;
+  padding:16px 34px 6px 24px;border-left:24px solid #D7191F;box-shadow:0 14px 34px rgba(0,0,0,.25)}
+#hook .h2{display:inline-block;margin:0;border-radius:0;background:#FFD233;color:#0A0A0A;font:800 52px/1.2 'BT','NST';padding:12px 34px 2px 48px;box-shadow:none}
+#mini{top:420px;background:#fff;color:#0A0A0A;border-left:12px solid #D7191F;padding:12px 26px 4px 22px;border-radius:0;text-shadow:none;font:800 42px/1.3 'BT','NST';box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.card{border-radius:0;background:#fff;border-bottom:8px solid #FFD233}.card .ico{background:#D7191F;color:#fff}.card .lb{color:#D7191F;font-family:'BT','NST'}.card .vl{color:#0A0A0A}
+#cap{left:0;right:0;top:1330px;height:300px}
+.ph{text-align:left;-webkit-text-stroke:0;text-shadow:none;font:800 58px/1.3 'BT','NST';color:#0A0A0A;background:#fff;
+  border-left:24px solid #D7191F;border-bottom:8px solid #FFD233;padding:14px 48px 4px 30px;margin-right:70px;box-shadow:0 14px 34px rgba(0,0,0,.25)}
+.ph span.on{color:#D7191F}
+#sum{border-radius:0;background:#fff;border-top:10px solid #D7191F}#sum .st{background:#FFD233;color:#0A0A0A;font-family:'BT','NST'}#sum .row .ic{color:#D7191F}#sum .row .v{color:#0A0A0A}#sum .row .l{color:#0A0A0A}
+#end{background:rgba(215,25,31,.92)}#end .fol{background:#FFD233;color:#0A0A0A;border-radius:0}#end .e2{background:#fff;color:#D7191F}#end .e3{color:#FFD233}
+#end .e4,#end .e5{background:#fff;color:#0A0A0A}
+""" + _GUARD
 # PAPER: newspaper look - cream masthead band, serif headline (owner 19 Dec sample)
 STYLES["PAPER"] = _TF + """
 body{--h1max:220;--acc:#B3121A !important;--yellow:#FFD233;--navy:#111}
