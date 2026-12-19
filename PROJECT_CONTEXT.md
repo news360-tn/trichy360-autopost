@@ -88,6 +88,18 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-19 | `4056bd5` | Reels: design rotation finds the power-cut test when the renderer runs alone (every reel had stayed A) |
+| 2026-12-19 | `04e3608` | stories shared / Instagram pause |
+| 2026-12-19 | `3662c5a` | goldrate posted |
+| 2026-12-19 | `d4db7b3` | stories shared / Instagram pause |
+| 2026-12-19 | `9b0b6a2` | stories shared / Instagram pause |
+| 2026-12-19 | `ade6822` | stories shared / Instagram pause |
+| 2026-12-19 | `f4943ff` | stories shared / Instagram pause |
+| 2026-12-19 | `25d64f6` | powercut: notices written |
+| 2026-12-19 | `044b880` | stories shared / Instagram pause |
+| 2026-12-19 | `8935750` | stories shared / Instagram pause |
+| 2026-12-19 | `94c8fb8` | autofix: corrected held news |
+| 2026-12-19 | `93ec1de` | stories shared / Instagram pause |
 | 2026-12-19 | `b5e5b1d` | Posting: watchdog file fetched with retries (GitHub SSL timeouts made runs red); direct upload waits 6/24/72 h after refusals in a row (Trichy ProcessingFailedError every 6 h); tests follow the banner switch and the new request form |
 | 2026-12-19 | `c831f20` | stories shared / Instagram pause |
 | 2026-12-19 | `ad12483` | stories shared / Instagram pause |
@@ -106,16 +118,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-19 | `ad5731d` | pick: picked news saved |
 | 2026-12-19 | `ee702b0` | pick: list sent |
 | 2026-12-19 | `e8c9712` | stories shared / Instagram pause |
-| 2026-12-19 | `0cc0921` | autofix: corrected held news |
-| 2026-12-19 | `5433d2f` | stories shared / Instagram pause |
-| 2026-12-19 | `7dd632c` | stories shared / Instagram pause |
-| 2026-12-19 | `3b76810` | powercut: notices written |
-| 2026-12-19 | `db7d444` | stories shared / Instagram pause |
-| 2026-12-19 | `5311cc0` | stories shared / Instagram pause |
-| 2026-12-19 | `d61eb9a` | stories shared / Instagram pause |
-| 2026-12-19 | `043f6c7` | stories shared / Instagram pause |
-| 2026-12-19 | `7bda53b` | stories shared / Instagram pause |
-| 2026-12-19 | `c7a563d` | autofix: corrected held news |
-| 2026-12-19 | `8e86588` | powercut: notices written |
-| 2026-12-19 | `c51fc7b` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
