@@ -33,7 +33,7 @@ CSS = """
  gap:14px;padding:6px 24px 0;border-radius:12px;box-shadow:0 8px 22px rgba(0,0,0,.45);opacity:0;white-space:nowrap;box-sizing:border-box;height:66px}
 #lvbrk.row{height:58px;font-size:34px}
 #lvbrk i{width:18px;height:18px;border-radius:50%;background:#fff;margin-top:-6px}
-#lvmap{position:absolute;left:48px;top:944px;height:212px;max-width:880px;z-index:23;background:rgba(8,12,28,.86);border-radius:24px;
+#lvmap{position:absolute;left:64px;top:944px;height:212px;max-width:880px;z-index:23;background:rgba(8,12,28,.86);border-radius:24px;
  padding:12px 30px 12px 14px;box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 0 3px #FFD233;display:flex;align-items:center;gap:20px;opacity:0;
  box-sizing:border-box;transform-origin:0 0}
 #lvmap svg{position:static;width:186px;height:186px;flex:none;overflow:visible}
@@ -62,8 +62,8 @@ window.renderAt=function(t){
     brk.className=''; brk.style.right='auto'; brk.style.left=h.left+'px'; brk.style.top=y+'px';
     brk.style.opacity=(y>=p.bottom+10)?(1-cl((t-(X.hook_end-0.25))/0.25)):0;
    }else{                  /* then small at the end of the place row - only when the place name leaves room */
-    brk.className='row'; brk.style.left='auto'; brk.style.right='48px'; brk.style.top=(p.top+(p.height-brk.offsetHeight)/2)+'px';
-    brk.style.opacity=(live&&!$('ailbl')&&p.right+24<=1080-48-brk.offsetWidth)?ez((t-X.hook_end)/0.3):0;
+    brk.className='row'; brk.style.left='auto'; brk.style.right='64px'; brk.style.top=(p.top+(p.height-brk.offsetHeight)/2)+'px';
+    brk.style.opacity=(live&&!$('ailbl')&&p.right+24<=1080-64-brk.offsetWidth)?ez((t-X.hook_end)/0.3):0;
    }
    brk.querySelector('i').style.opacity=(Math.floor(t*2.5)%2)?1:0.3;
   }
@@ -72,7 +72,7 @@ window.renderAt=function(t){
    if(t>=a&&t<b){
     if(mapTop===null){      /* once: under the lowest fact card, above the captions; a long town name is made smaller */
      let y=box($('mini')).bottom; document.querySelectorAll('.card').forEach(c=>{y=Math.max(y,box(c).bottom)});
-     const rd=$('rdr'), L=rd?48+rd.offsetWidth+30:48, MW=950-L-(rd?0:42);      /* beside the news reader (reel/reader360.py) when the reel has one */
+     const rd=$('rdr'), L=rd?64+rd.offsetWidth+30:64, MW=950-L-(rd?0:42);      /* beside the news reader (reel/reader360.py) when the reel has one */
      map.style.left=L+'px'; map.style.maxWidth=(MW+20)+'px';
      const nm=map.querySelector('b'); let fs=52; while(map.scrollWidth>MW&&fs>26){fs-=2;nm.style.fontSize=fs+'px';}
      mapTop=y+24; mapS=Math.min(1,(box($('cap')).top-12-mapTop)/map.offsetHeight); if(mapS<0.8||map.scrollWidth>MW)mapS=0;

@@ -159,7 +159,7 @@ class Renderer(unittest.TestCase):
 
     def test_wide_picture_gets_d_or_e(self):
         self.assertEqual(self._style("E", (1440, 1224)), "PC")      # loop says PC (a window design) -> PC
-        self.assertEqual(self._style("PC", (1440, 1224)), "D")      # loop says A -> the next window design
+        self.assertEqual(self._style("PC", (1440, 1224)), "ST")      # loop says A -> the next window design
         self.assertEqual(self._style("D", (1440, 1224)), "E")       # loop says E -> E
         self.assertEqual(self._style("FULL", (1440, 1224)), "D")    # loop says FULLG -> D
 

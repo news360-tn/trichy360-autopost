@@ -17,7 +17,7 @@ class ThickFrame(unittest.TestCase):
     def test_frame_is_thick_and_flush(self):
         for k, frame in (("D", "#D7191F"), ("E", "#FFD233")):
             css = reel4.STYLES[k]
-            self.assertIn(f"body::after{{content:\"\";position:fixed;inset:0;z-index:45;border:30px solid {frame};", css)
+            self.assertIn("body::after{display:none}", css)      # owner 19 Dec audit: Instagram's full view cut the edge frame
             self.assertNotIn("inset:12px", css)
             self.assertNotIn("inset:4px", css)
             self.assertIn("body::before{display:none}", css)
@@ -26,9 +26,7 @@ class ThickFrame(unittest.TestCase):
     def test_bands_are_thick_and_flat(self):
         for k in ("D", "E"):
             css = reel4.STYLES[k]
-            self.assertEqual(len(re.findall(r"border-(?:bottom|top):22px solid", css)), 2)
-            self.assertNotIn("border-bottom:12px", css)
-            self.assertNotIn("border-top:12px", css)
+            self.assertEqual(len(re.findall(r"border-(?:bottom|top):1[02]px solid", css)), 2)      # owner 19 Dec: thinner, softer lines
             self.assertIn("height:382px", css)                     # the window still starts at y 404
 
     def test_page_name_red_on_white(self):
@@ -40,8 +38,8 @@ class ThickFrame(unittest.TestCase):
             css = reel4.STYLES[k]
             top = int(re.search(r"#hook\{top:(\d+)px", css).group(1))
             self.assertGreaterEqual(top - (1322 + 22), 20)
-            self.assertIn("#cap{left:62px;right:62px;top:1392px;height:240px}", css)
-            self.assertIn("#mini{top:412px;left:58px;right:58px;", css)
+            self.assertIn("#cap{left:80px;right:170px;top:1392px;height:240px}", css)
+            self.assertIn("#mini{top:412px;left:64px;right:64px;", css)
 
     def test_long_hook_stays_in_the_safe_area(self):
         for k in ("D", "E"):

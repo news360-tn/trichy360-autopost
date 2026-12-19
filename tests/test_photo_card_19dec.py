@@ -34,14 +34,14 @@ class PhotoCard(unittest.TestCase):
 
     def test_long_headline_stays_under_the_card(self):
         # owner 19 Dec review: "#hook{top:..!important}" beat the fit's inline top - a zoomed long headline jumped onto the photo
-        self.assertIn("#hook{top:1456px;left:44px;right:44px}", reel4.STYLES["PC"])
-        self.assertNotIn("#hook{top:1456px !important", reel4.STYLES["PC"])
+        self.assertIn("#hook{top:1440px;left:64px;right:170px}", reel4.STYLES["PC"])
+        self.assertNotIn("#hook{top:1440px !important", reel4.STYLES["PC"])
 
     def test_room_between_card_and_label(self):
         # owner 19 Dec: the label under the card touched the card's corner - the card ends near 1390, the hook starts at 1456
         css = reel4.STYLES["PC"]
         top = int(re.findall(r"#hook\{top:(\d+)px", css)[-1])
-        self.assertGreaterEqual(top, 1450)
+        self.assertGreaterEqual(top, 1436)
         cap = list(re.finditer(r"#cap\{top:(\d+)px !important;[^}]*height:(\d+)px", css))[-1]
         self.assertLessEqual(int(cap.group(1)) + int(cap.group(2)), 1645)      # Instagram's name / caption area
 

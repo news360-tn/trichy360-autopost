@@ -18,7 +18,7 @@ CFG = json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))
 
 class Config(unittest.TestCase):
     def test_rotation_in_config(self):
-        self.assertEqual(CFG["reel_rotation"], ["A", "FULL", "FULLG", "D", "E", "PC"])
+        self.assertEqual(CFG["reel_rotation"], ["A", "FULL", "FULLG", "D", "E", "PC", "ST"])
 
 
 @unittest.skipIf(reel4 is None, "reel4 could not be imported")
@@ -44,7 +44,7 @@ class Rotation(unittest.TestCase):
         self.assertEqual(self._with_posted([("pg", "reel", "A")], self.news), "FULL")
         self.assertEqual(self._with_posted([("pg", "reel", "FULL")], self.news), "FULLG")
         self.assertEqual(self._with_posted([("pg", "reel", "E")], self.news), "PC")
-        self.assertEqual(self._with_posted([("pg", "reel", "PC")], self.news), "A")
+        self.assertEqual(self._with_posted([("pg", "reel", "PC")], self.news), "ST")
 
     def test_only_this_pages_last_reel_counts(self):
         recs = [("pg", "reel", "FULL"), ("other", "reel", "FULLG"), ("pg", "post", "")]
