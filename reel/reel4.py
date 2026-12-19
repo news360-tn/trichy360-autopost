@@ -217,8 +217,8 @@ body::after,body::before{display:none !important}
 #pin{max-width:830px !important}#pin span{max-width:750px !important}
 #mini{top:1242px !important;left:150px !important;right:150px !important;background:none !important;color:#0A0A0A !important;border:0 !important;box-shadow:none !important;
   padding:0 !important;font:800 44px/1.25 'BT','NST' !important;text-align:center !important;transform:rotate(-3deg)}
-body{--h1max:86}
-#hook{top:1436px !important;left:44px !important;right:44px !important}
+#hook{top:1414px;left:44px;right:44px}      /* no !important: the long-headline fit moves it with an inline top */
+body{--h1max:128;--h1min:40;--h2min:34}#hook::before{font-size:30px !important}#hook .h2{font-size:40px}      /* owner 19 Dec review: a long headline takes 2 lines, not a tiny zoom */
 #hook::before{background:#FFD233 !important;color:#0A0A0A !important;box-shadow:0 4px 0 rgba(110,0,0,.45) !important}
 #hook .h1{color:#FFD233 !important;line-height:1.15 !important;text-shadow:0 5px 0 rgba(110,0,0,.55) !important}
 #hook .h2{background:#fff !important;color:#0A0A0A !important;border-left-color:#FFD233 !important;box-shadow:0 6px 0 rgba(110,0,0,.45) !important}

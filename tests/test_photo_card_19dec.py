@@ -30,6 +30,11 @@ class PhotoCard(unittest.TestCase):
         self.assertIn("rgba(110,0,0", css)
         self.assertIn("box-shadow:0 0 0 2400px #D7191F", css)
 
+    def test_long_headline_stays_under_the_card(self):
+        # owner 19 Dec review: "#hook{top:..!important}" beat the fit's inline top - a zoomed long headline jumped onto the photo
+        self.assertIn("#hook{top:1414px;left:44px;right:44px}", reel4.STYLES["PC"])
+        self.assertNotIn("#hook{top:1414px !important", reel4.STYLES["PC"])
+
     def test_drop_script_only_for_pc(self):
         src = (ROOT / "reel" / "reel4.py").read_text()
         self.assertIn('if st == "PC" and html_.count("</body>") == 1:', src)
