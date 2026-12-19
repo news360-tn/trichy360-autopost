@@ -43,7 +43,7 @@ class OnlyTheLiveDesign(unittest.TestCase):
     def test_old_style_names_give_the_live_design(self):
         # live design A stays empty; only the owner-picked templates (samples, 18 Dec) may sit beside it
         self.assertEqual(reel4.STYLES["A"], "")
-        self.assertLessEqual(set(reel4.STYLES), {"A", "TV", "TOPBAR", "SPLIT", "TVG", "SPLITG", "TOPBARG", "FULL", "FULLG", "QTR", "QTRG", "QTR2", "QTR2G", "BRK", "PAPER", "FRAME", "STAMP", "BRK2", "BRK3", "HF", "HF2", "HF3", "HF4"})
+        self.assertLessEqual(set(reel4.STYLES), {"A", "TV", "TOPBAR", "SPLIT", "TVG", "SPLITG", "TOPBARG", "FULL", "FULLG", "QTR", "QTRG", "QTR2", "QTR2G", "BRK", "PAPER", "FRAME", "STAMP", "BRK2", "BRK3", "HF", "HF2", "HF3", "HF4", "CL1", "CL2"})
         if hasattr(reel4, "reel_style"):
             for old in ("B", "C", "P", "BR", "NB", "GP", "NP", "GL", "SP", "ACC", "PWR", ""):
                 self.assertEqual(reel4.reel_style({"style": old}), "A", old)
