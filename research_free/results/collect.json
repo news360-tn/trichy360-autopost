@@ -3,21 +3,22 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.thanthitv.com/news/breaking/crucial-meeting-amid-tension-six-ministers-gather-in-tiruchirappalli",
-  "manual link added: https://www.polimernews.com/districtnews/female-students-besiege-police-station-12927690",
-  "manual link added: https://tamil.samayam.com/tamil-nadu/news/trichy-dhanalakshmi-srinivasan-university-to-get-2500-seater-auditorium-with-rooftop-football-turf/articleshow/136866782.cms",
+  "manual link added: https://www.hindutamil.in/news/tamilnadu/farmers-urge-govt-to-declare-trichy-as-drought-hit-district-at-meeting-with-ministers",
+  "manual link added: https://www.dailythanthi.com/news/tamilnadu/contesting-from-trichy-east-mdmk-mp-durai-vaiko-responds",
+  "manual link added: https://tamil.samayam.com/religion/hinduism/srirangam-vaikunda-ekadashi-festival-know-the-secret-of-perumal-wearing-mohini-alangaram/articleshow/136871665.cms",
   "candidate filter: collected=3",
   "to write: 3 Trichy district candidates (max 3 stories)",
   "round: top 3 of 3 candidates",
   "candidates waiting: 3 Trichy; time left 79 min",
-  "try (N) manual=True: https://tamil.samayam.com/tamil-nadu/news/trichy-dhanalakshm",
-  "try (N) manual=True: https://www.polimernews.com/districtnews/female-students-bes",
-  "try (N) manual=True: https://www.thanthitv.com/news/breaking/crucial-meeting-amid",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
+  "try (N) manual=True: https://tamil.samayam.com/religion/hinduism/srirangam-vaikun",
+  "try (N) manual=True: https://www.dailythanthi.com/news/tamilnadu/contesting-from-",
+  "try (N) manual=True: https://www.hindutamil.in/news/tamilnadu/farmers-urge-govt-t",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})",
   "posting job started at once",
+  "carousel news (low-interest): wide picture for 'Will Durai Vaiko contest from Trichy Eas'",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
   "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 6})",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 8})",
-  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 3}, time left 72 min",
+  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 3}, time left 77 min",
   "filed: 3 Trichy district stories (target 3), reels only",
   "queue: 0 news waiting to be written",
   "All News sheet: {\"ok\":true,\"added\":3,\"updated\":0}"
@@ -26,77 +27,53 @@
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
-  "switching away from gemini/gemini-3.6-flash for 10 min",
-  "ok gemini/gemini-3.6-flash (40s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
-  "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "poor answer - skipped for 30 min: gemini/gemini-3.6-flash",
-  "ok gemini/gemini-3.5-flash (46s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3.5-flash (39s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
-  "ok gemini/gemini-3.5-flash (36s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
-  "ok gemini/gemini-3.5-flash (35s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
-  "switching away from gemini/gemini-3.5-flash for 10 min",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
   "ok gemini/gemini-3-flash-preview (10s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3-flash-preview (9s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing ",
-  "ok gemini/gemini-3.5-flash (42s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3-flash-preview (8s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3-flash-preview (3s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "ok gemini/gemini-3-flash-preview (13s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail gemini/gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "poor answer - skipped for 30 min: gemini/gemini-3.5-flash",
-  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing ",
-  "ok gemini/gemini-3-flash-preview (23s)",
+  "ok gemini/gemini-3-flash-preview (6s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing ",
-  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing ",
-  "switching away from gemini/gemini-3-flash-preview for 10 min",
-  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing ",
-  "switching away from gemini/gemini-3-flash-preview for 10 min",
-  "ok groq/openai/gpt-oss-120b (2s)",
-  "ok groq/openai/gpt-oss-120b (3s)",
+  "ok gemini/gemini-3-flash-preview (14s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok gemini/gemini-3-flash-preview (8s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "poor answer - skipped for 30 min: gemini/gemini-3.6-flash",
+  "ok gemini/gemini-3-flash-preview (10s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
   "too large for groq/openai/gpt-oss-120b - skipped for 30 min",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~22773 tokens, model takes 4096 - not sent",
+  "ok anthropic/claude-haiku-5-5",
+  "ok gemini/gemini-3-flash-preview (13s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_",
   "too large for groq/openai/gpt-oss-20b - skipped for 30 min",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
@@ -104,189 +81,183 @@
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok anthropic/claude-haiku-5-5",
-  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~21678 tokens, model takes 4096 - not sent",
-  "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3170 tokens, model takes 4096 - not sent",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' fo",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok anthropic/claude-haiku-5-5"
  ],
  "stories": [
   {
-   "tamil_headline": "திருச்சியில் 2,500 பேர் அமரக்கூடிய பிரம்மாண்ட அரங்கம்: மேற்கூரையில் கால்பந்து மைதானம்!",
-   "english_headline": "Massive 2,500-seater auditorium with rooftop football turf coming up at Dhanalakshmi Srinivasan University, Trichy; model images released",
-   "category": "Education",
-   "location": "Dhanalakshmi Srinivasan University, Trichy district",
-   "importance": "Medium",
-   "scope": "local",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "புதிய கட்டுமானம்",
-    "loc": "திருச்சி",
-    "hl1": "திருச்சியில் பிரம்மாண்ட அரங்கம்",
-    "hl2": "மேற்கூரையில் கால்பந்து",
-    "slides": [
-     {
-      "title": "என்ன சிறப்பு?",
-      "lines": [
-       "திருச்சி தனலட்சுமி சீனிவாசன் பல்கலைக்கழகத்தில் புதிய அரங்கம்",
-       "<b>2,500 பேர்</b> அமரக்கூடிய பிரம்மாண்ட வசதி",
-       "மாதிரி வடிவமைப்புப் படங்கள் வெளியீடு"
-      ]
-     },
-     {
-      "title": "வசதிகள் என்ன?",
-      "lines": [
-       "மேற்கூரையில் <b>கால்பந்து மைதானம்</b> (Rooftop Turf)",
-       "உள் விளையாட்டு வளாகம் மற்றும் ஓடுதளங்கள்",
-       "நவீன தேர்வுக் கூடங்கள் அமைப்பு"
-      ]
-     },
-     {
-      "title": "கட்டுமான விவரம்",
-      "lines": [
-       "மொத்தம் <b>6.5 லட்சம்</b> சதுர அடியில் கட்டுமானம்",
-       "<b>2027 டிசம்பர்</b> மாதத்தில் பணிகள் நிறைவடையும்",
-       "டெல்லி சிடிஏ ஆர்கிடெக்ட்ஸ் நிறுவனம் வடிவமைப்பு"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "திருச்சியில் மேற்கூரையில் கால்பந்து மைதானத்துடன் கூடிய பிரம்மாண்ட பல்கலைக்கழக அரங்கம் அமைய உள்ளது. திருச்சி தனலட்சுமி சீனிவாசன் பல்கலைக்கழகத்தில் 2,500 பேர் அமரக்கூடிய நவீன அரங்கம் கட்டப்பட்டு வருகிறது. இதன் மாதிரி படங்கள் தற்போது வெளியாகியுள்ளன. 6.5 லட்சம் சதுர அடி பரப்பளவில் இந்த பிரம்மாண்ட கட்டுமானப் பணிகள் நடைபெறுகின்றன. இதில் 3 லட்சம் சதுர அடி பல்கலைக்கழக விரிவாக்கத் திட்டங்களும் அடங்கும். இந்த கட்டிடத்தின் சிறப்பம்சமாக மேற்கூரையில் செயற்கைப் புல்வெளி கால்பந்து மைதானம் மற்றும் ஓடுதளங்கள் அமைக்கப்படுகின்றன. மேலும் உள் விளையாட்டு வளாகம் மற்றும் தேர்வுக் கூடங்களும் இதில் இடம்பெறுகின்றன. புதுடெல்லியைச் சேர்ந்த சிடிஏ ஆர்கிடெக்ட்ஸ் நிறுவனம் இதனை வடிவமைத்துள்ளது. வெப்பத்தைக் கட்டுப்படுத்தும் நவீன தொழில்நுட்பத்துடன் இந்த கட்டிடம் உருவாகிறது. இதன் பணிகள் 2027ஆம் ஆண்டு டிசம்பர் மாதம் நிறைவடையும் என எதிர்பார்க்கப்படுகிறது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🏟️ திருச்சியில் பிரம்மாண்ட அரங்கம்: மேற்கூரையில் கால்பந்து மைதானம்!\n🗓️ நிறைவு நாள்: டிசம்பர் 2027\n📍 இடம்: தனலட்சுமி சீனிவாசன் பல்கலைக்கழகம், திருச்சி\nℹ️ மக்கள் கவனத்திற்கு: 6.5 லட்சம் சதுர அடியில் பிரம்மாண்டமாக உருவாகும் இந்த வளாகத்தில் ஒரே நேரத்தில் பல நிகழ்வுகள் நடைபெறும் வகையில் வசதிகள் செய்யப்பட்டுள்ளன.\n\n📰 முழு விவரம்:\nதிருச்சி தனலட்சுமி சீனிவாசன் பல்கலைக்கழகத்தில் நவீன வசதிகளுடன் கூடிய பிரம்மாண்ட அரங்கம் கட்டப்பட்டு வருகிறது. இதன் மாதிரி வடிவமைப்புப் படங்கள் தற்போது வெளியிடப்பட்டுள்ளன. 2,500-க்கும் மேற்பட்டோர் அமரக்கூடிய வகையில் இந்த அரங்கம் அமைய உள்ளது. கட்டிடக்கலை நிறுவனம் வெளியிட்டுள்ள ஆவணங்களின்படி, 3 லட்சம் சதுர அடி பல்கலைக்கழக விரிவாக்கத் திட்டங்களுடன் சேர்த்து மொத்தம் 6.5 லட்சம் சதுர அடியில் இந்த கட்டுமானப் பணிகள் நடைபெறுகின்றன. கட்டிடத்தின் மேற்கூரையில் கால்பந்து விளையாடுவதற்கான செயற்கைப் புல்வெளி மைதானம் (Rooftop Football Turf) மற்றும் ஓடுதளங்கள் அமைக்கப்படுவது இதன் சிறப்பம்சமாகும். மேலும் உள் விளையாட்டு வளாகம், தேர்வுக் கூடங்கள் ஆகியவையும் இதில் இடம்பெறுகின்றன. புதுடெல்லியைச் சேர்ந்த சிடிஏ ஆர்கிடெக்ட்ஸ் நிறுவனம் இதனை வடிவமைத்துள்ளது. வெப்பத்தைக் கட்டுப்படுத்தும் நிழல் அமைப்புகளுடன் உருவாகும் இந்தத் திட்டம் 2027 டிசம்பரில் நிறைவடையும் என எதிர்பார்க்கப்படுகிறது.\n\nTrichy Dhanalakshmi Srinivasan University new auditorium model images | Trichy news\n📍 Trichy district | 19 December 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #DhanalakshmiSrinivasanUniversity #TrichyNews #திருச்சி",
-   "prompts": "A construction crew erects the steel skeleton of a massive auditorium while a tower crane lifts long beams, the core of the new 2,500‑seat hall with a rooftop football turf. PLACE: The open grounds of Dhanalakshmi Srinivasan University, Trichy, showing low‑rise academic blocks, palm‑lined pathways and a clear blue sky. PEOPLE: A handful of workers in orange safety vests and a site manager in a white shirt are seen from behind, moving around the frame; a crane operator is visible in the cab. VEHICLES / OBJECTS: Tower crane, concrete mixer, scaffolding, steel beams, a temporary safety fence. TIME + LIGHT + WEATHER: Bright midday sun casts sharp shadows, clear sky. COLOUR + MOOD: Vivid contrast of orange vests, steel grey, green trees and bright sky, energetic and hopeful mood. CAMERA + FRAME: DSLR, 35 mm, eye‑level, the half‑completed auditorium dominates the centre, with clean foreground of the crane base, suitable for both square and 9:16 crops. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close‑up of a detailed architectural scale model of the new auditorium sits on a wooden table, highlighting the rooftop football turf and indoor sports zones. PLACE: Inside a temporary university office tent on the same campus, with canvas walls and a glimpse of the construction site through an open flap. PEOPLE: An architect in a khaki shirt stands behind the model, hand blurred as it points to the rooftop area; a junior staff member in a white shirt assists, both seen from behind. VEHICLES / OBJECTS: The white‑foam model showing the auditorium’s tiered seating, green turf patch, and surrounding facilities; rolled‑up blueprints, a laptop, and a coffee cup. TIME + LIGHT + WEATHER: Late afternoon soft light filters through the tent, creating gentle shadows and warm tones. COLOUR + MOOD: Rich natural wood, crisp white model, vivid green turf, muted khaki, conveying a calm, optimistic atmosphere. CAMERA + FRAME: DSLR, 35 mm, slightly high angle, the model fills the centre of the frame with a shallow depth of field, suitable for square and tall crops. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://tamil.samayam.com/tamil-nadu/news/trichy-dhanalakshmi-srinivasan-university-to-get-2500-seater-auditorium-with-rooftop-football-turf/articleshow/136866782.cms",
-   "published": "2026-12-19T07:10:57+05:30",
-   "verification": "DRAFT (gemini/gemini-3-flash-preview) - fact-check: no problems found",
-   "note": "free-model draft gemini/gemini-3-flash-preview, 4 attempt(s), 0 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261219/d53e8b8df7faefce.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261219/fb9dc2e1f8b30216.jpg#ai"
-   ]
-  },
-  {
-   "tamil_headline": "திருச்சியில் மாணவியை கிண்டல் செய்த பணியாளர் மீது நடவடிக்கை கோரி முற்றுகை",
-   "english_headline": "Students besiege police station in Trichy demanding action against municipal worker who harassed college student",
-   "category": "Crime & Safety",
-   "location": "Trichy city, Trichy district",
-   "importance": "Medium",
-   "scope": "local",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "காவல் நிலைய முற்றுகை",
-    "loc": "திருச்சி",
-    "hl1": "மாணவியை கிண்டல் செய்தவர் மீது முற்றுகை",
-    "hl2": "உரிய நடவடிக்கை உறுதி",
-    "slides": [
-     {
-      "title": "என்ன நடந்தது?",
-      "lines": [
-       "கல்லூரி மாணவியை பின்தொடர்ந்து கிண்டல் செய்ததாக புகார்",
-       "மாநகராட்சி துப்புரவு மேற்பார்வையாளர் மீது புகார்",
-       "மாணவிகளும் பொதுமக்களும் அவரை காவல் நிலையத்தில் ஒப்படைத்தனர்"
-      ]
-     },
-     {
-      "title": "ஏன் முற்றுகை?",
-      "lines": [
-       "வழக்குப்பதிவு செய்வதில் தாமதம் ஏற்பட்டதாகக் கூறப்படுகிறது",
-       "இதையடுத்து மாணவிகள் திரண்டு காவல் நிலையத்தை முற்றுகையிட்டனர்",
-       "நடவடிக்கை கோரி போராட்டம் நடந்தது"
-      ]
-     },
-     {
-      "title": "முடிவு என்ன?",
-      "lines": [
-       "உரிய நடவடிக்கை எடுப்பதாக உயரதிகாரிகள் உறுதியளித்தனர்",
-       "உறுதிக்குப் பிறகு மாணவியர் கலைந்து சென்றனர்"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "திருச்சியில் கல்லூரி மாணவியை பின்தொடர்ந்து கிண்டல் செய்ததாக மாநகராட்சி பணியாளர் மீது புகார் எழுந்தது. திருச்சி கண்டோன்மென்ட் ராஜா காலனி அருகே கல்லூரிக்கு நடந்து சென்றபோது இந்தச் சம்பவம் நடந்ததாகக் கூறப்படுகிறது. துப்புரவு மேற்பார்வையாளர் ஆரோக்கியராஜை மாணவிகளும் பொதுமக்களும் சேர்ந்து காவல் நிலையத்தில் ஒப்படைத்தனர். ஆனால் வழக்குப்பதிவு செய்வதில் தாமதம் ஏற்பட்டதாகக் கூறப்படுகிறது. இதையடுத்து மாணவிகள் திரண்டு காவல் நிலையத்தை முற்றுகையிட்டனர். உரிய நடவடிக்கை எடுப்பதாக உயரதிகாரிகள் உறுதியளித்த பிறகே மாணவியர் கலைந்து சென்றனர். பள்ளி, கல்லூரி செல்லும் பிள்ளைகளின் பெற்றோருக்கு இந்த தகவலை அனுப்புங்கள். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 திருச்சியில் மாணவியை கிண்டல் செய்தவர் மீது நடவடிக்கை கோரி மாணவிகள் முற்றுகை\n📍 இடம்: திருச்சி கண்டோன்மென்ட், ராஜா காலனி அருகே\n🗓️ நாள்: 2026 டிசம்பர் 19\n📢 பள்ளி, கல்லூரி செல்லும் பிள்ளைகளின் பெற்றோருக்கு இந்த தகவலை அனுப்புங்கள்.\n\n📰 முழு விவரம்:\nதிருச்சியில் கல்லூரி மாணவியை பின்தொடர்ந்து கிண்டல் செய்ததாக மாநகராட்சி துப்புரவு மேற்பார்வையாளர் ஆரோக்கியராஜ் மீது புகார் எழுந்தது. திருச்சி கண்டோன்மென்ட் ராஜா காலனி அருகே கல்லூரிக்கு நடந்து சென்றபோது இச்சம்பவம் நடந்ததாகக் கூறப்படுகிறது. மாணவிகளும் பொதுமக்களும் சேர்ந்து அவரை காவல் நிலையத்தில் ஒப்படைத்தனர். ஆனால் வழக்குப்பதிவு செய்வதில் தாமதம் ஏற்பட்டதாகக் கூறப்படுகிறது. இதையடுத்து மாணவிகள் திரண்டு காவல் நிலையத்தை முற்றுகையிட்டனர். உரிய நடவடிக்கை எடுப்பதாக உயரதிகாரிகள் உறுதியளித்த பிறகே மாணவியர் கலைந்து சென்றனர்.\n\nTrichy students besiege police station over harassment | Trichy news\n📍 திருச்சி, திருச்சி மாவட்டம் | 19 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #TrichyCrime",
-   "prompts": "A group of college girls in colourful salwar kameez and dupattas stand together in front of a Tamil Nadu police station gate in Trichy city, their backs to the camera, some holding folders and bags, as a khaki-uniformed police constable stands at the gate in the distance. The police station is a single-storey government building with a tiled roof, cream painted walls, a green-painted metal gate and a flagpole, on a busy urban street with a few parked two-wheelers and an autorickshaw at the kerb. The scene is set in bright morning sun with a clear deep-blue sky and a few clouds, giving strong light and crisp shadows. The students' dupattas in pink, yellow and green stand out vividly against the cream walls and green gate. The mood is serious and determined but calm and respectful, with muted daylight tones in the background. Shot as a professional DSLR photo, 35 mm lens, at eye level, with the crowd of students large and in the centre of the frame and a clean simple foreground of pavement. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of the Cantonment area street in Trichy city showing a government police station building with cream walls, a tiled roof and a green gate, with a small group of young women students in colourful salwar kameez standing near the entrance seen from behind and far away. Two khaki-uniformed police officers stand by the gate and a few two-wheelers and an autorickshaw are parked along the road. Tall neem trees and a bright blue sky with light clouds frame the scene in warm golden-hour sunlight. The colours are rich and natural: pink, yellow and teal dupattas, green trees, cream walls. The atmosphere is calm and dignified with softer muted tones. Shot from a slightly high angle with a 35 mm lens, the building and students clearly visible in the centre with a clean foreground of the road. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.polimernews.com/districtnews/female-students-besiege-police-station-12927690",
-   "published": "2026-12-19T13:22:13+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: hl1 (the first headline on screen) must name the place 'திருச்சி', e.g. 'திருச்சி: ...' or 'திருச்சி-இல் ...' - viewers share news of their own area",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 11 attempt(s), 1 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261219/c88aa90e0cc32d68.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261219/3818672cfdd04460.jpg#ai"
-   ]
-  },
-  {
-   "tamil_headline": "திருச்சி ஆட்சியர் அலுவலகத்தில் 6 அமைச்சர்கள் ஆய்வு: பருவமழை குறைவு பாதிப்பு குறித்து ஆலோசனை",
-   "english_headline": "6 Ministers hold key review meeting at Trichy Collectorate on rainfall deficit due to El Nino impact",
-   "category": "Government & Services",
-   "location": "Trichy Collectorate, Trichy district",
+   "tamil_headline": "ஸ்ரீரங்கம் நம்பெருமாள் மோகினி அலங்காரத்தில் வருவது ஏன்? பராசர பட்டர் கதையும் பின்னணியும்",
+   "english_headline": "Why Srirangam Namperumal appears in Mohini Alankaram on Pagal Pathu Day 10: The story of Parasara Bhattar",
+   "category": "Temples & Events",
+   "location": "Srirangam, Trichy district",
    "importance": "High",
    "scope": "district",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "ஆய்வுக் கூட்டம்",
-    "loc": "திருச்சி ஆட்சியர் அலுவலகம்",
-    "hl1": "திருச்சியில் 6 அமைச்சர்கள்",
-    "hl2": "பருவமழை குறைவு பாதிப்பு",
+    "cat": "ஸ்ரீரங்கம் விழா",
+    "loc": "ஸ்ரீரங்கம்",
+    "hl1": "ஸ்ரீரங்கம் நம்பெருமாள் மோகினி அலங்காரம்",
+    "hl2": "பராசர பட்டர் கதையும்",
     "slides": [
      {
-      "title": "முக்கிய கூட்டம்",
+      "title": "பகல் பத்து நிறைவு",
       "lines": [
-       "திருச்சி மாவட்ட ஆட்சியர் அலுவலகத்தில் <b>ஆய்வுக் கூட்டம்</b>",
-       "<b>6 அமைச்சர்கள்</b> தலைமையில் நடைபெறுகிறது",
-       "அரசு அதிகாரிகள் கூட்டத்தில் பங்கேற்பு"
+       "ஸ்ரீரங்கம் வைகுண்ட ஏகாதசி விழா",
+       "10-ம் நாள் <b>மோகினி அலங்காரம்</b>",
+       "நம்பெருமாள் நாச்சியார் திருக்கோலம்"
       ]
      },
      {
-      "title": "கூட்டத்தின் காரணம்",
+      "title": "அலங்காரத்தின்",
       "lines": [
-       "<b>எல்நினோ</b> தாக்கத்தால் நடப்பாண்டு பருவமழை குறைவு",
-       "தமிழ்நாட்டில் இயல்பைவிடக் குறைவாகப் பெய்த மழை",
-       "மழைப் பற்றாக்குறை குறித்து ஆய்வு"
+       "வலது கையில் <b>கோலக்கிளி</b>",
+       "இடது கை ராஜாங்கமாகத் தொங்கும்",
+       "பராசர பட்டருக்காக எடுத்த கோலம்"
       ]
      },
      {
-      "title": "ஆய்வு விவரம்",
+      "title": "என்ன பின்னணி?",
       "lines": [
-       "மழைப் பற்றாக்குறையால் ஏற்பட்ட <b>பாதிப்புகள் ஆய்வு</b>",
-       "மேற்கொள்ள வேண்டிய நடவடிக்கைகள் குறித்து ஆலோசனை",
-       "மாவட்ட ஆட்சியர் அலுவலக அரங்கில் கூட்டம் நடைபெறும்"
+       "தாயார் மீது மட்டும் பக்தி கொண்ட பட்டர்",
+       "பராசர பட்டரின் சேவையை பெற பெருமாள் ஆசை",
+       "தாயார் வடிவில் வந்து அருள்பாலித்தார்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சி ஆட்சியர் அலுவலகத்தில் 6 அமைச்சர்கள் தலைமையில் முக்கிய ஆய்வுக் கூட்டம் நடைபெறுகிறது. எல்நினோ தாக்கத்தால் தமிழ்நாட்டில் நடப்பாண்டு பருவமழை இயல்பைவிடக் குறைவாகப் பெய்துள்ளது. இதன் காரணமாக ஏற்பட்டுள்ள பாதிப்புகள் குறித்து இந்தக் கூட்டத்தில் விரிவாக ஆய்வு செய்யப்படுகிறது. திருச்சி மாவட்ட ஆட்சியர் அலுவலகத்தில் 6 அமைச்சர்கள் நேரில் பங்கேற்று இந்த ஆய்வை நடத்துகின்றனர். மழைப் பற்றாக்குறை நிலைமை மற்றும் மேற்கொள்ளப்பட வேண்டிய நடவடிக்கைகள் குறித்து ஆலோசிக்கப்பட்டு வருகிறது. மாவட்டத்தில் நிலவும் சூழல்கள் மற்றும் பாதிப்புகள் குறித்து அதிகாரிகளுடன் அமைச்சர்கள் விரிவாகக் கேட்டறிந்து வருகின்றனர். வெளியூர் செல்லும் உங்கள் குடும்பத்தினருக்கு இந்த தகவலை அனுப்புங்கள். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🏛️ திருச்சியில் 6 அமைச்சர்கள் பங்கேற்ற முக்கிய ஆய்வுக் கூட்டம் - பருவமழை குறைவு பாதிப்புகள் குறித்து தீவிர ஆலோசனை!\n📍 இடம்: திருச்சி மாவட்ட ஆட்சியர் அலுவலகம்\n📢 வெளியூர் செல்லும் உங்கள் குடும்பத்தினருக்கு இந்த தகவலை அனுப்புங்கள்.\n\n📰 முழு விவரம்:\nஎல்நினோ தாக்கத்தால் தமிழ்நாட்டில் நடப்பாண்டு பருவமழை இயல்பைவிடக் குறைவாகப் பெய்துள்ளது. இதன் காரணமாக ஏற்பட்டுள்ள பாதிப்புகள் குறித்து திருச்சி மாவட்ட ஆட்சியர் அலுவலகத்தில் 6 அமைச்சர்கள் தலைமையில் முக்கிய ஆய்வுக் கூட்டம் நடைபெற்று வருகிறது. பருவமழைப் பற்றாக்குறை நிலைமை மற்றும் மேற்கொள்ளப்பட வேண்டிய நடவடிக்கைகள் குறித்து அதிகாரிகளுடன் அமைச்சர்கள் தீவிர ஆலோசனை மேற்கொண்டு வருகின்றனர்.\n\n👥 பங்கேற்பு: 6 மாநில அமைச்சர்கள் மற்றும் அரசு அதிகாரிகள்\n🎯 நோக்கம்: எல்நினோ பருவமழை குறைவு பாதிப்புகள் குறித்து ஆய்வு\nTrichy Collectorate meeting 6 ministers El Nino rain deficit review | Trichy news\n📍 திருச்சி மாவட்ட ஆட்சியர் அலுவலகம், திருச்சி | 19 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyCollectorate #ஆய்வுக்கூட்டம் #TrichyNews",
-   "prompts": "A group of state ministers and district officials sit around a long wooden table during a serious review meeting inside the Trichy district Collectorate, a government office hall in Trichy city. Six ministers in formal clothes, with white shirts, dhotis and sarees in rich colours such as maroon, teal and mustard, sit at the centre of the table, with a few officers in shirts and trousers beside them and a row of officials with files seated across the table, shown from behind or in soft three-quarter view. Papers, open files, water bottles and a microphone lie on the polished table. Behind them are tall windows with the government building's pale cream walls, framed in dark wooden doors, and a Tamil Nadu state emblem on the wall. Bright daytime light comes through the windows, creating strong light and shadow on the table, with rich, vivid colours and crisp detail. The mood is focused and official. Shot as a professional DSLR photo, 35 mm, eye level, the central table and ministers large in the frame with a clean foreground of the table edge. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of the Trichy Collectorate office building exterior, a government office block in Trichy city with a long cream-coloured two-storey facade, arched doorways, a clear blue sky with a few clouds and bright morning sun, and a row of green trees in front. Official cars are parked at the gate and a few Tamil Nadu police constables in khaki stand near the entrance, seen far away. Visitors and staff walk on the paved compound. The colours are vivid: green trees, cream walls, the blue sky. The scene is calm, clear and dignified, shot from a slightly high angle with a professional DSLR, 35 mm, the building large in the centre and a clean paved foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.thanthitv.com/news/breaking/crucial-meeting-amid-tension-six-ministers-gather-in-tiruchirappalli",
-   "published": "",
-   "verification": "DRAFT (gemini/gemini-3.5-flash) - fact-check: no problems found",
-   "note": "free-model draft gemini/gemini-3.5-flash, 1 attempt(s), 0 validator problem(s)",
+   "reel_script": "ஸ்ரீரங்கம் நம்பெருமாள் மோகினி அலங்காரத்தில் எழுந்தருளுவதன் பின்னணியில் ஒரு நெகிழ்ச்சியான கதை உள்ளது. ஸ்ரீரங்கம் ரங்கநாதர் கோவிலில் வைகுண்ட ஏகாதசி விழாவின் பகல் பத்து உற்சவம் நடைபெற்று வருகிறது. இதன் 10-ம் திருநாளில் நம்பெருமாள் மோகினி அலங்காரத்தில் அதாவது நாச்சியார் திருக்கோலத்தில் பக்தர்களுக்கு அருள்பாலிப்பார். வலது கையில் கோலக்கிளியுடன் இந்த அலங்காரம் மிகச் சிறப்பாக இருக்கும். பராசர பட்டர் என்ற பக்தர், பெருமாளைக் கோபக்காரராக நினைத்து தாயாருக்கு மட்டுமே சேவை செய்து வந்தார். பட்டரின் சேவையைத் தானும் பெற வேண்டும் என்று விரும்பிய ரங்கநாதர், ஒருநாள் தாயார் போலவே வேடமிட்டு அமர்ந்திருந்தார். பட்டரின் பக்தியை ஏற்று, ஆண்டுதோறும் இந்த நாளில் மோகினி அவதாரத்தில் வந்து அவர் சேவையை ஏற்பதாக ஐதீகம். பணிவும் பக்தியும் இருந்தால் இறைவனே தேடி வருவார் என்பதை இது உணர்த்துகிறது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🌸 ஸ்ரீரங்கம் நம்பெருமாள் மோகினி அலங்காரத்தில் எழுந்தருளுவது ஏன்? பராசர பட்டர் கதையும் பின்னணியும்\n\n📰 முழு விவரம்:\nஸ்ரீரங்கம் ரங்கநாதர் கோவிலில் வைகுண்ட ஏகாதசி விழா 21 நாட்கள் நடைபெறுகிறது. இதில் பகல் பத்து உற்சவத்தின் 10-ம் திருநாளில் நம்பெருமாள் மோகினி அலங்காரத்தில் (நாச்சியார் திருக்கோலம்) எழுந்தருளுவார்.\n\nவலது திருவடியை மடித்து, இடது திருவடியை உயர்த்தி, வலது கையில் கோலக்கிளியுடன் இந்த அலங்காரம் அமையும். பராசர பட்டர் என்ற பக்தர் ரங்கநாச்சியாருக்கு மட்டுமே சேவைகள் செய்து வந்தார். அவரின் சேவையைத் தானும் பெற வேண்டும் என்ற ஆசையில், ரங்கநாதர் ஒருமுறை நாச்சியார் கோலத்தில் வந்து பட்டருக்கு அருள்பாலித்தார்.\nஇந்த நிகழ்வை நினைவுகூரும் வகையில், ஆண்டுதோறும் பகல் பத்து நிறைவு நாளில் நம்பெருமாள் மோகினி அலங்காரத்தில் வந்து பராசர பட்டரின் சேவைகளை ஏற்பதாக ஐதீகம். பணிவும் சரணாகதியுமே இறைவனை அடைய வழி என்பதை இந்த உற்சவம் உணர்த்துகிறது.\nSrirangam Namperumal Mohini Alankaram story | Trichy news\n📍 ஸ்ரீரங்கம், திருச்சி மாவட்டம் | 19 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Srirangam #VaikundaEkadasi #திருச்சி",
+   "prompts": "The processional idol of Namperumal is beautifully adorned in the Mohini Alankaram, appearing in a feminine form with a magnificent silk saree and elaborate gold temple jewelry. The idol is positioned with the right leg folded and the left leg slightly raised, holding a delicate golden parrot in the right hand while the left hand hangs gracefully. The scene takes place inside a stone-pillared mandapam of the Srirangam Ranganathaswamy Temple, illuminated by the warm glow of traditional oil lamps and bright morning sunlight filtering through the high ceilings. Priests in traditional dhotis and sacred threads are seen from the side, attending to the deity. The mood is one of deep devotion and festive splendor, with vivid colors of the silk saree, fresh flower garlands in pink and white, and the golden shimmer of the ornaments captured in crisp detail. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA detailed close-up shot focuses on the right hand of the Namperumal idol, which holds a beautifully crafted golden parrot, a key symbol of the Mohini Alankaram. The intricate textures of the silk saree, woven with rich gold zari patterns, are visible in the foreground, along with layers of sparkling gemstone necklaces and traditional temple jewelry. The background shows the soft-focus architectural details of the ancient Srirangam temple pillars. The lighting is soft and natural, highlighting the fine craftsmanship of the idol's ornaments and the vibrant green and red stones embedded in the gold. The colors are rich and saturated, emphasizing the divine and regal nature of the Nachiyar Thirukolam, with a shallow depth of field that makes the golden parrot the central focus of the frame. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle shot captures the grand scale of the Srirangam Ranganathaswamy Temple during the Pagal Pathu Day 10 celebrations. In the background, the iconic and massive Rajagopuram rises majestically against a clear deep-blue sky with a few soft clouds. In the foreground, a large crowd of devotees, including women in colorful sarees and men in white dhotis, are seen from behind as they gather in the temple courtyard, looking towards the inner sanctum where the Mohini Alankaram is displayed. The bright morning sun creates strong light and shadows across the stone carvings and the temple floor. The atmosphere is vibrant and bustling with religious energy, featuring the natural colors of the temple's painted tiers and the diverse attire of the pilgrims, all captured with a professional DSLR for high dynamic range and sharp detail. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://tamil.samayam.com/religion/hinduism/srirangam-vaikunda-ekadashi-festival-know-the-secret-of-perumal-wearing-mohini-alangaram/articleshow/136871665.cms",
+   "published": "2026-12-19T13:14:44+05:30",
+   "verification": "DRAFT (gemini/gemini-3-flash-preview) - fact-check: no problems found",
+   "note": "free-model draft gemini/gemini-3-flash-preview, 1 attempt(s), 0 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261219/4ecb2aab48faf52a.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261219/b04e576fc44816b0.jpg#ai"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261219/2f2f7f78997446a9.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261219/6debec3ba0b8307c.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261219/fe733c3063ddbb0e.jpg#ai"
+   ]
+  },
+  {
+   "tamil_headline": "திருச்சி கிழக்கில் போட்டியா? மதிமுக எம்.பி துரை வைகோ பதில்",
+   "english_headline": "Will Durai Vaiko contest from Trichy East? MDMK MP gives his answer",
+   "category": "Government & Services",
+   "location": "Coimbatore, Trichy district",
+   "importance": "Medium",
+   "scope": "district",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "அரசியல் செய்தி",
+    "loc": "திருச்சி",
+    "hl1": "திருச்சி கிழக்கில் போட்டியா?",
+    "hl2": "துரை வைகோ மறுப்பு",
+    "slides": [
+     {
+      "title": "என்ன சொன்னார்?",
+      "lines": [
+       "கோவையில் மதிமுக எம்.பி துரை வைகோ செய்தியாளர்களிடம் பேசினார்",
+       "தொகுதி மறுவரையறை குறித்து நாடாளுமன்றத்தில் கட்சியின்",
+       "திமுக எடுத்த நிலைப்பாடு தவறானது என்று கூறினார்"
+      ]
+     },
+     {
+      "title": "திருச்சி கிழக்கு",
+      "lines": [
+       "திருச்சி கிழக்கில் போட்டியிடுவீர்களா என்று கேட்டபோது",
+       "எனக்கு நிம்மதி வேண்டும், அமைச்சர் பதவி வேண்டாம் என்றார்",
+       "2021, 2024 தேர்தல்களில் எம்.எல்.ஏ., எம்.பி. சீட் வாய்ப்பை"
+      ]
+     },
+     {
+      "title": "நீதிமன்றம்",
+      "lines": [
+       "நீதிமன்றத்தையும் சேர்த்து யாரும் சட்டத்திற்கு மேலானவர்கள் இல்லை என்றார்",
+       "தனது பேச்சு குறித்த வழக்கில் நீதிபதியின் கருத்தை தவறானதாக"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "கோவையில் பேசிய மதிமுக எம்.பி துரை வைகோ, திருச்சி கிழக்கில் போட்டியிட மாட்டேன் என மறுத்துள்ளார். எனக்கு நிம்மதி வேண்டும், அமைச்சர் பதவி வேண்டாம் என்று அவர் கூறினார். 2021, 2024 தேர்தல்களில் எம்.எல்.ஏ., எம்.பி. சீட் வாய்ப்பை மறுத்ததாகவும் தெரிவித்தார். தொகுதி மறுவரையறை குறித்து நாடாளுமன்றத்தில் கட்சியின் நிலைப்பாட்டைக் கூறியதாக அவர் குறிப்பிட்டார். திமுகவின் நிலைப்பாடு தவறானது என்றும் அவர் கூறினார். நீதிமன்றத்தையும் சேர்த்து யாரும் சட்டத்திற்கு மேலானவர்கள் இல்லை என்றார். தனது பேச்சு குறித்த வழக்கில் நீதிபதியின் கருத்தை தவறானதாக பார்ப்பதாகவும் கூறினார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🗳️ திருச்சி கிழக்கில் போட்டியா? துரை வைகோ மறுப்பு\n\n📰 முழு விவரம்:\nகோவையில் மதிமுக எம்.பி துரை வைகோ செய்தியாளர்களிடம் பேசினார். திருச்சி கிழக்கில் போட்டியிடுவீர்களா என்று கேட்டபோது அவர் மறுத்தார். எனக்கு நிம்மதி வேண்டும், அமைச்சர் பதவி வேண்டாம், அரசியல் பிடிக்காது என்று கூறினார். 2021, 2024 தேர்தல்களில் எம்.எல்.ஏ., எம்.பி. சீட் வாய்ப்பை மறுத்ததாகவும், எனக்கு விடுதலை கிடைத்தால் நல்லது என்றும் கூறினார்.\nதொகுதி மறுவரையறை குறித்து நாடாளுமன்றத்தில் கட்சியின் நிலைப்பாட்டைக் கூறியதாகவும், திமுக எடுத்த நிலைப்பாடு தவறானது என்றும் அவர் தெரிவித்தார். நீதிமன்றத்தையும் சேர்த்து யாரும் சட்டத்திற்கு மேலானவர்கள் இல்லை என்றார்.\n\nTrichy East contest? Durai Vaiko says no | Trichy news\n📍 கோவை, திருச்சி மாவட்டம் | 19 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Politics",
+   "prompts": "A Tamil Nadu politician, shown from behind as a white-shirted MDMK leader, speaks into a cluster of microphones held out by a group of reporters in a press meet hall in Coimbatore. The main subject, the MP, stands in the centre of the frame, slightly to one side with his hands together as he answers questions. Around him, journalists in cotton shirts and colourful sarees hold recorders and notepads, seen from behind and at a distance. The room has plain cream walls, a wooden table with a few microphones and a glass of water, and a large window letting in soft daylight. Light is bright and even from the window, with warm tones on the walls and subtle shadows on the floor. The palette is calm but vivid: white, cream, deep maroon and teal in the clothes, natural and sharp. The mood is serious and focused, with no faces shown clearly. Shot as a professional DSLR, 35 mm, at eye level, with the main subject large and in the centre and a clean simple foreground of the table and microphones. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dailythanthi.com/news/tamilnadu/contesting-from-trichy-east-mdmk-mp-durai-vaiko-responds",
+   "published": "2026-12-19T09:14:22Z",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: slide 3 line 1 longer than 60 characters",
+   "note": "carousel news - free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 1 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261219/ec90075a0ca4b712.jpg#ai"
+   ]
+  },
+  {
+   "tamil_headline": "திருவெறும்பூர் அருகே வறட்சி: விவசாயிகள் மாவட்டத்தை வறட்சி பாதித்ததாக அறிவிக்கக் கோரிக்கை",
+   "english_headline": "Farmers urge ministers to declare Trichy district drought-hit; ministers inspect at Trichy collectorate and Pazhangananguduvillage",
+   "category": "Weather & Agriculture",
+   "location": "Trichy collectorate and Pazhangananguduvillage near Thiruverumbur, Trichy district",
+   "importance": "High",
+   "scope": "district",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "வறட்சி ஆய்வு",
+    "loc": "திருவெறும்பூர் அருகே பழங்கனாங்குடி",
+    "hl1": "திருவெறும்பூர் அருகே வறட்சி ஆய்வு",
+    "hl2": "ஏக்கருக்கு ரூ.35,000",
+    "slides": [
+     {
+      "title": "என்ன கோரிக்கை?",
+      "lines": [
+       "திருச்சியை வறட்சி பாதித்த மாவட்டமாக அறிவிக்க வேண்டும்",
+       "ஏக்கருக்கு <b>ரூ.35,000</b> இழப்பீடு வழங்க வேண்டும்",
+       "காவிரி டெல்டா, டெல்டா இல்லாத பகுதிகள் அனைத்தும் சேர்க்கப்பட"
+      ]
+     },
+     {
+      "title": "ஆய்வுக் கூட்டம்",
+      "lines": [
+       "திருச்சி மாவட்ட ஆட்சியர் அலுவலகத்தில் டிசம்பர் 19 கூட்டம்",
+       "ஆட்சியர் பிரத்திக் தயாள் தலைமை வகித்தார்",
+       "அமைச்சர்கள் ஆனந்த், செங்கோட்டையன் குழுவினர் கலந்து கொண்டனர்"
+      ]
+     },
+     {
+      "title": "அடுத்த நடவடிக்கை",
+      "lines": [
+       "ஜனவரி 15-ம் தேதிக்கு பிறகு பயிர் பகுதிகள் ஆய்வு",
+       "ஜனவரி இறுதிக்குள் ஆய்வு முடிந்து முடிவு எடுக்கப்படும்",
+       "வறட்சி நிவாரணம் வழக்கமாக பிப்ரவரி மாதம் வழங்கப்படும்"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "திருச்சியை வறட்சி பாதித்த மாவட்டமாக அறிவிக்க வேண்டும் என விவசாயிகள் கோரிக்கை வைத்துள்ளனர். திருச்சி மாவட்ட ஆட்சியர் அலுவலகத்தில் டிசம்பர் 19ஆம் தேதி அமைச்சர்கள் தலைமையிலான அரசுக் குழு ஆய்வுக் கூட்டம் நடைபெற்றது. ஆட்சியர் பிரத்திக் தயாள் தலைமை வகித்தார். அமைச்சர்கள் ஆனந்த், செங்கோட்டையன் உள்ளிட்ட குழுவினர் விவசாய சங்கப் பிரதிநிதிகளின் கருத்துகளைக் கேட்டனர். காவிரி டெல்டா, டெல்டா இல்லாத பகுதிகள் என பாகுபாடின்றி அனைத்துப் பகுதிகளையும் வறட்சி பாதித்த பகுதியாக அறிவிக்க வேண்டும் என விவசாயிகள் வலியுறுத்தினர். ஏக்கருக்கு ரூ.35,000 இழப்பீடு வழங்க வேண்டும் என்றும் கோரினர். அனைத்து விவசாயிகளுக்கும் முழு பயிர்க்கடன் தள்ளுபடி செய்ய வேண்டும் என்றும் கேட்டனர். பின்னர் குழுவினர் திருவெறும்பூர் அருகே பழங்கனாங்குடியில் வறட்சி நிலவரத்தை நேரில் ஆய்வு செய்தனர். ஜனவரி 15ஆம் தேதிக்கு பிறகு பயிர் செய்த இடங்களில் முழுமையாக ஆய்வு நடத்தப்படும் என அமைச்சர் செங்கோட்டையன் தெரிவித்தார். பிப்ரவரி மாதத்தில்தான் வழக்கமாக வறட்சி நிவாரணம் வழங்கப்படும். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🌾 திருவெறும்பூர் அருகே வறட்சி ஆய்வு: திருச்சியை வறட்சி மாவட்டமாக அறிவிக்கக் கோரிக்கை\n🗓️ ஜனவரி 15ஆம் தேதிக்கு பிறகு பயிர் செய்த இடங்களில் முழு ஆய்வு நடத்தப்பட்டு, ஜனவரி இறுதிக்குள் முடிவு எடுக்கப்படும்.\n🔔 இந்த செய்தியின் அடுத்த தகவல் கிடைத்ததும் பதிவிடுவோம்.\n\n📰 முழு விவரம்:\nதிருச்சியை வறட்சி பாதித்த மாவட்டமாக அறிவிக்க வேண்டும் என்று அமைச்சர்கள் தலைமையிலான அரசுக் குழு ஆய்வுக் கூட்டத்தில் விவசாயிகள் வலியுறுத்தினர். தென்மேற்கு, வடகிழக்கு பருவமழை குறைவு மற்றும் 'எல் நினோ' பருவநிலை மாற்றத்தால் தமிழகம் முழுவதும் கடும் வறட்சி ஏற்பட்டுள்ளது. இதுகுறித்து ஆய்வு செய்ய முதல்வர் விஜய் குழு அமைத்து உத்தரவிட்டார். திருச்சி மாவட்ட ஆட்சியர் அலுவலகத்தில் நடந்த கூட்டத்துக்கு ஆட்சியர் பிரத்திக் தயாள் தலைமை வகித்தார். அமைச்சர்கள் ஆனந்த், செங்கோட்டையன், ரமேஷ், காந்திராஜ், வினோத் அடங்கிய குழுவினர் கலந்து கொண்டனர்.\n🌾 காவிரி டெல்டா, டெல்டா இல்லாத பகுதிகள் அனைத்தையும் வறட்சி பாதித்த பகுதியாக அறிவித்து ஏக்கருக்கு ரூ.35,000 இழப்பீடு வழங்க வேண்டும் என விவசாயிகள் கோரினர்.\n🏦 அனைத்து விவசாயிகளுக்கும் முழு பயிர்க்கடன் தள்ளுபடி செய்ய வேண்டும் என்றும் கோரிக்கை வைக்கப்பட்டது.\n💧 காவிரியில் தமிழகத்துக்கு உரிய நீர் திறக்க நடவடிக்கை எடுக்க வேண்டும் என்றும், காவிரி - கோதாவரி இணைப்புத் திட்டத்தை உடனடியாக செயல்படுத்த வேண்டும் என்றும் விவசாயிகள் வலியுறுத்தினர்.\n\n🏛️ பிப்ரவரி மாதத்தில்தான் வழக்கமாக வறட்சி நிவாரணம் வழங்கப்படும் என அமைச்சர் செங்கோட்டையன் தெரிவித்தார்.\nTrichy drought farmers demand relief | Trichy news\n📍 திருவெறும்பூர் அருகே பழங்கனாங்குடி, திருச்சி மாவட்டம் | 19 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Thiruverumbur #TrichyNews #திருச்சி",
+   "prompts": "A group of ministers and government officials walks through the entrance of the Trichy district collectorate, a two-storey government office building with a tall gate, on a bright sunny morning. Seen from behind at a distance, the officials wear formal shirts and trousers, and a few farmers in white dhotis and checked shirts follow them. Several white official cars are parked in a neat line along the approach road, and a khaki-uniformed police constable stands near the gate. The sky is a clear deep blue with a few soft clouds, and the warm golden sunlight casts strong shadows on the pale yellow walls and green potted plants. The colours are rich yet natural, with the vivid green of the trees against the cream building. The mood is serious and focused. Shot with a professional DSLR, 35 mm lens at eye level, with the main group large and central in the frame and a clean foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of dry, cracked red-brown farm soil in a field at Pazhangananguduvillage near Thiruverumbur, with withered yellowed paddy stalks bent over in the sun. Shallow dry furrows run across the foreground, and a small dry irrigation channel is visible. In the background, a few farmers in white dhotis and checked towels stand far away, seen from behind. The bright morning sun creates crisp highlights and long shadows across the parched earth, with a clear blue sky above. The colours are warm and vivid, with rich browns and golden yellows contrasting with faint green patches of surviving plants. The mood is somber and muted but sharp and clear. Shot with a professional DSLR, 35 mm lens at eye level, with the dry cracked soil and withered crops large in the centre. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.hindutamil.in/news/tamilnadu/farmers-urge-govt-to-declare-trichy-as-drought-hit-district-at-meeting-with-ministers",
+   "published": "2026-12-19T09:15:57Z",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script has 109 words; need 66-103 (the key facts once each, in about 40-60 seconds; every other detail goes in the caption's 📰 முழு விவரம் block); caption misses facts of the article (put every one in 📰 முழு விவரம்): 35 ('.அப்போது விவசாய சங்கப் பிரதிநிதிகள் கூறுகையில், “திருச்சி மா'); 3 ('காவிரி - கோதாவரி இணைப்பு திட்டத்தை உடனடியாக செயல்படுத்த நடவட')",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 2 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261219/96e07e03ba29f789.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261219/ded4eda58fc91564.jpg#ai"
    ]
   }
  ]
