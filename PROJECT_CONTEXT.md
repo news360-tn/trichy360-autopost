@@ -88,34 +88,34 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-19 | `701824a` | Reels: the picture is made in the shape of its design - D / E get a wide picture for their window (nothing cut at the top or bottom), A / FULL / FULLG keep 9:16; the renderer gives a wide picture D or E and a tall one A, FULL or FULLG |
-| 2026-12-19 | `803d173` | stories shared / Instagram pause |
-| 2026-12-19 | `62e4696` | stories shared / Instagram pause |
-| 2026-12-19 | `7159fd6` | powercut: notices written |
-| 2026-12-19 | `6b98903` | stories shared / Instagram pause |
-| 2026-12-19 | `0bfc208` | Reels: designs D (white header/footer bands) and E (red bands) join the loop - A, FULL, FULLG, D, E take turns; picture fits the window; captions wait for the headline; power cut stays A |
-| 2026-12-19 | `dda6996` | autofix: corrected held news |
-| 2026-12-19 | `3b23124` | stories shared / Instagram pause |
-| 2026-12-19 | `f112b31` | stories shared / Instagram pause |
-| 2026-12-19 | `4c2efcc` | stories shared / Instagram pause |
-| 2026-12-19 | `7c8f030` | stories shared / Instagram pause |
-| 2026-12-19 | `beb8cb0` | pick: written and posted |
-| 2026-12-19 | `9b11e87` | pick: picked news saved |
-| 2026-12-19 | `fab1ee8` | stories shared / Instagram pause |
-| 2026-12-19 | `c6d77f1` | pick: picked news saved |
-| 2026-12-19 | `29f8cc1` | pick: list sent |
-| 2026-12-19 | `6788ac4` | stories shared / Instagram pause |
-| 2026-12-19 | `ad6692d` | stories shared / Instagram pause |
-| 2026-12-19 | `631c083` | powercut: notices written |
-| 2026-12-19 | `5ebf2ac` | stories shared / Instagram pause |
-| 2026-12-19 | `2669c50` | stories shared / Instagram pause |
-| 2026-12-19 | `fcd6118` | stories shared / Instagram pause |
-| 2026-12-19 | `a2796c8` | stories shared / Instagram pause |
-| 2026-12-19 | `186f578` | autofix: corrected held news |
-| 2026-12-19 | `8488691` | stories shared / Instagram pause |
-| 2026-12-19 | `691710d` | stories shared / Instagram pause |
-| 2026-12-19 | `b7c2bb1` | powercut: notices written |
-| 2026-12-19 | `d5718d0` | stories shared / Instagram pause |
-| 2026-12-19 | `8fe688e` | stories shared / Instagram pause |
-| 2026-12-19 | `35f89ae` | stories shared / Instagram pause |
+| 2026-12-19 | `c3d6293` | Reels: remove the round news reader from every reel (owner 19 Dec: leave reels as before) |
+| 2026-12-19 | `e492320` | stories shared / Instagram pause |
+| 2026-12-19 | `35bf6c6` | stories shared / Instagram pause |
+| 2026-12-19 | `8e8d701` | stories shared / Instagram pause |
+| 2026-12-19 | `b837170` | stories shared / Instagram pause |
+| 2026-12-19 | `73054a5` | stories shared / Instagram pause |
+| 2026-12-19 | `d0328fc` | powercut: notices written |
+| 2026-12-19 | `9649247` | stories shared / Instagram pause |
+| 2026-12-19 | `4cf69b9` | stories shared / Instagram pause |
+| 2026-12-19 | `230f122` | autofix: corrected held news |
+| 2026-12-19 | `6a48cd9` | stories shared / Instagram pause |
+| 2026-12-19 | `96f42fb` | facebook RN-586 |
+| 2026-12-19 | `91e9c3b` | posted RN-586 |
+| 2026-12-19 | `f7ac3e2` | stories shared / Instagram pause |
+| 2026-12-19 | `46a4421` | stories shared / Instagram pause |
+| 2026-12-19 | `9047f76` | stories shared / Instagram pause |
+| 2026-12-19 | `f5e17cc` | powercut: notices written |
+| 2026-12-19 | `85495c0` | stories shared / Instagram pause |
+| 2026-12-19 | `a9318b5` | facebook RN-584 |
+| 2026-12-19 | `b511a2b` | posted RN-584 |
+| 2026-12-19 | `0eeffe5` | pick: written and posted |
+| 2026-12-19 | `c1e8b93` | stories shared / Instagram pause |
+| 2026-12-19 | `4c5e7a7` | pick: picked news saved |
+| 2026-12-19 | `43a62b7` | stories shared / Instagram pause |
+| 2026-12-19 | `25bda66` | pick: picked news saved |
+| 2026-12-19 | `54b0d3b` | pick: list sent |
+| 2026-12-19 | `05ec5a4` | stories shared / Instagram pause |
+| 2026-12-19 | `52eb2f8` | stories shared / Instagram pause |
+| 2026-12-19 | `6f83c21` | autofix: corrected held news |
+| 2026-12-19 | `5bfc5fc` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
