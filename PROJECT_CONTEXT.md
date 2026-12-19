@@ -88,6 +88,18 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-19 | `f5f87e2` | Reel music: never the same track for every news; power cut keeps its approved sound |
+| 2026-12-19 | `d911d1e` | stories shared / Instagram pause |
+| 2026-12-19 | `3a98ad8` | autofix: corrected held news |
+| 2026-12-19 | `5b8a553` | pick: written and posted |
+| 2026-12-19 | `1703352` | pick: picked news saved |
+| 2026-12-19 | `aaf961d` | pick: list sent |
+| 2026-12-19 | `bf19940` | stories shared / Instagram pause |
+| 2026-12-19 | `9c807be` | powercut: notices written |
+| 2026-12-19 | `49f806f` | stories shared / Instagram pause |
+| 2026-12-19 | `90ffa20` | stories shared / Instagram pause |
+| 2026-12-19 | `65fc7e6` | stories shared / Instagram pause |
+| 2026-12-19 | `8b4afec` | stories shared / Instagram pause |
 | 2026-12-19 | `3de7d75` | Reels: one thing on screen at a time, design by news type, TV-news sounds and music on every reel |
 | 2026-12-19 | `516385b` | stories shared / Instagram pause |
 | 2026-12-19 | `b5e02d3` | stories shared / Instagram pause |
@@ -106,16 +118,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-19 | `7b032fb` | stories shared / Instagram pause |
 | 2026-12-19 | `5d64838` | Reels: TV news ticker with this news's own details (A, B, C); power-cut design H ready but off until the owner checks it |
 | 2026-12-19 | `e239c7e` | stories shared / Instagram pause |
-| 2026-12-19 | `0ed600a` | stories shared / Instagram pause |
-| 2026-12-19 | `ab6de98` | stories shared / Instagram pause |
-| 2026-12-19 | `c71a482` | stories shared / Instagram pause |
-| 2026-12-19 | `299c132` | stories shared / Instagram pause |
-| 2026-12-19 | `090363d` | stories shared / Instagram pause |
-| 2026-12-19 | `a606899` | Captions: one very long word shrinks the line instead of running under the like/share icons |
-| 2026-12-19 | `172c8df` | stories shared / Instagram pause |
-| 2026-12-19 | `9048bfe` | stories shared / Instagram pause |
-| 2026-12-19 | `79ddbf3` | Design audit: Tamil vowel signs no longer count as a cut line (strip text kept its size); a zoomed long headline keeps its margins |
-| 2026-12-19 | `99af4f7` | Design audit: Instagram safe margins, no cut lines, label by kind of news, short place line, headline effects, Studio design live, designs A-G with on/off |
-| 2026-12-19 | `ed73427` | autofix: corrected held news |
-| 2026-12-19 | `b9096bd` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
