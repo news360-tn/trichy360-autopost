@@ -11,6 +11,9 @@ with the page's Facebook token and the Instagram account linked to that Facebook
 The check costs one call and is kept 6 hours in poster/prebuilt/_direct_<page>.json (a NEW token is checked at once).
 ready(page, ig_uid=None) -> (instagram id, facebook token) or None
 off(page, why)            -> after a refusal (e.g. no instagram_content_publish): this page uses the link for 6 hours
+                             (owner 19 Dec: 24 hours after the 2nd refusal in a row, 72 hours after the 3rd - Trichy's files were
+                             refused every 6 hours for days; fewer refused calls to Instagram, no 10-minute wait for the reel)
+worked(page)              -> a file reached Instagram: the refusal count starts again
 python poster/igdirect.py <page> ...  -> prints whether each page can send files (never prints a token)"""
 import hashlib
 import json
@@ -57,9 +60,9 @@ def _read(page, tok):
     return None
 
 
-def _write(page, tok, ok, ig_id, why):
+def _write(page, tok, ok, ig_id, why, hours=HOURS):
     d = {"ok": bool(ok), "ig": str(ig_id or ""), "why": str(why or "")[:300], "tok": _th(tok),
-         "until": (datetime.now(timezone.utc) + timedelta(hours=HOURS)).isoformat(timespec="seconds")}
+         "until": (datetime.now(timezone.utc) + timedelta(hours=hours)).isoformat(timespec="seconds")}
     try:
         CACHE.mkdir(parents=True, exist_ok=True)
         _file(page).write_text(json.dumps(d, indent=1), encoding="utf-8")
@@ -113,11 +116,48 @@ def cached_ok(page):
     return bool(d and d.get("ok"))
 
 
+BACKOFF = (6, 24, 72)      # owner 19 Dec: hours without files after the 1st / 2nd / 3rd+ refusal in a row
+
+
+def _streak_file(page):
+    return CACHE / f"_directoff_{page}.json"
+
+
+def _streak(page):
+    try:
+        return json.loads(_streak_file(page).read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
 def off(page, why):
     c = facebook.creds(page)
     if c:
-        _MEM[(page, _th(c[1]))] = _write(page, c[1], False, "", "Instagram refused the file: " + str(why)[:250])
-        log(f"{page}: Instagram refused the file ({str(why)[:150]}) - the Cloudinary link is used for {HOURS} hours")
+        now = datetime.now(timezone.utc)
+        s = _streak(page)
+        n = 1
+        try:      # still in a row: the last refusal ended its wait less than 12 hours before this one
+            if now - datetime.fromisoformat(s["last"]) < timedelta(hours=BACKOFF[min(int(s["n"]), len(BACKOFF)) - 1] + 12):
+                n = int(s["n"]) + 1
+        except Exception:
+            pass
+        hours = BACKOFF[min(n, len(BACKOFF)) - 1]
+        try:
+            CACHE.mkdir(parents=True, exist_ok=True)
+            _streak_file(page).write_text(json.dumps({"n": n, "last": now.isoformat(timespec="seconds")}), encoding="utf-8")
+        except Exception as e:
+            log("refusal count not saved:", str(e)[:120])
+        _MEM[(page, _th(c[1]))] = _write(page, c[1], False, "", "Instagram refused the file: " + str(why)[:250], hours)
+        log(f"{page}: Instagram refused the file ({str(why)[:150]}) - the Cloudinary link is used for {hours} hours"
+            + (f" (refusal {n} in a row)" if n > 1 else ""))
+
+
+def worked(page):
+    """a file reached Instagram - the refusal count starts again"""
+    try:
+        _streak_file(page).unlink(missing_ok=True)
+    except Exception:
+        pass
 
 
 def upload_url(container_id):
