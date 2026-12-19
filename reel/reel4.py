@@ -366,6 +366,12 @@ body{--h1max:170;--acc:#D7191F !important;--yellow:#FFD233;--navy:#0A0A0A}
 #end{background:rgba(215,25,31,.92)}#end .fol{background:#FFD233;color:#0A0A0A;border-radius:0}#end .e2{background:#fff;color:#D7191F}#end .e3{color:#FFD233}
 #end .e4,#end .e5{background:#fff;color:#0A0A0A}
 #mini{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+body::after{content:"";position:fixed;inset:16px;z-index:45;border:6px solid #D7191F;pointer-events:none}
+body::before{content:"";position:fixed;inset:6px;z-index:46;pointer-events:none;background:
+  linear-gradient(#FFD233,#FFD233) left top/130px 16px no-repeat,linear-gradient(#FFD233,#FFD233) left top/16px 130px no-repeat,
+  linear-gradient(#FFD233,#FFD233) right top/130px 16px no-repeat,linear-gradient(#FFD233,#FFD233) right top/16px 130px no-repeat,
+  linear-gradient(#FFD233,#FFD233) left bottom/130px 16px no-repeat,linear-gradient(#FFD233,#FFD233) left bottom/16px 130px no-repeat,
+  linear-gradient(#FFD233,#FFD233) right bottom/130px 16px no-repeat,linear-gradient(#FFD233,#FFD233) right bottom/16px 130px no-repeat}
 """
 
 # PAPER: newspaper look - cream masthead band, serif headline (owner 19 Dec sample)
