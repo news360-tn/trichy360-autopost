@@ -185,6 +185,9 @@ def rotation_style(spec, page_key):
         if len(order) < 2:
             return "A"
         import importlib
+        for d in (Path(__file__).resolve().parent.parent / "poster", Path(__file__).resolve().parent.parent / "research_free"):
+            if str(d) not in sys.path:      # owner 19 Dec: the renderer runs alone - poster/freshness.py was not found, every reel fell back to A
+                sys.path.append(str(d))
         pc = None
         for name in ("freshness", "powercut_compat"):      # Namakkal / Rasipuram: the power-cut test of their power-cut lane
             try:
@@ -194,7 +197,10 @@ def rotation_style(spec, page_key):
             if hasattr(m, "is_power_cut"):
                 pc = m
                 break
-        if pc is None or pc.is_power_cut(spec.get("cat"), spec.get("mini"), *(spec.get("hook") or [])):
+        if pc is None:
+            print("design rotation: no power-cut test found - live design A")
+            return "A"
+        if pc.is_power_cut(spec.get("cat"), spec.get("mini"), *(spec.get("hook") or [])):
             return "A"
         last, n = "", 0
         posted = Path(__file__).resolve().parent.parent / "poster" / "posted"

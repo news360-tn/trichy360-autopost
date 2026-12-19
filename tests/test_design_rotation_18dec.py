@@ -77,5 +77,21 @@ class Rotation(unittest.TestCase):
         self.assertIn("V('--h1max',360)", src)
 
 
+@unittest.skipIf(reel4 is None, "reel4 could not be imported")
+class RendererAlone(unittest.TestCase):
+    """owner 19 Dec: on 18-19 Dec every live reel stayed A - the renderer runs as its own process and could not import
+    poster/freshness.py. Run rotation_style the way post.py runs reel4.py: a fresh python, only reel/ and research_free/ on the path."""
+    def test_renderer_alone_still_rotates(self):
+        import os
+        import subprocess
+        code = ("import sys;sys.path=[p for p in sys.path if not p.rstrip('/').endswith('poster')];"
+                "sys.path.insert(0,'.');sys.path.insert(0,'../research_free');import reel4;"
+                "print(reel4.rotation_style({'cat':'விபத்து','mini':'சாலை விபத்து','hook':['விபத்து','இருவர் காயம்']},'no-such-page'))")
+        env = dict(os.environ)
+        env.pop("PYTHONPATH", None)
+        r = subprocess.run([sys.executable, "-c", code], cwd=str(ROOT / "reel"), capture_output=True, text=True, env=env, timeout=120)
+        out = r.stdout.strip().splitlines()
+        self.assertEqual(out[-1] if out else r.stderr[-400:], "FULL")      # no reel yet on that page: the next design, not A
+
 if __name__ == "__main__":
     unittest.main()
