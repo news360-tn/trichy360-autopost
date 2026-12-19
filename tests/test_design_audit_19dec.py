@@ -110,7 +110,7 @@ class Studio(unittest.TestCase):
 class Switches(unittest.TestCase):
     def test_letters_names_and_on_off(self):
         ds = CFG["reel_designs"]
-        self.assertEqual([v["letter"] for v in ds.values()], list("ABCDEFG"))
+        self.assertEqual([v["letter"] for v in ds.values()], list("ABCDEFGH"))
         self.assertTrue(all(v.get("name") for v in ds.values()))
         cfg = json.loads(json.dumps(CFG))
         cfg["reel_designs"]["D"]["on"] = False

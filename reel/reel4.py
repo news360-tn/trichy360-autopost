@@ -1227,6 +1227,96 @@ def short_place(loc, most=34):
     return ", ".join(parts)
 
 
+# ---- owner 19 Dec night: a TV-style news ticker under A / FULL / FULLG with this news's OWN details only (never another news),
+#      and the power-cut design H (letter H in config "reel_designs" "PCUT"): on A, hazard stripes, a black-and-yellow badge, a ticker of the areas
+NEWS_TK_DESIGNS = ("A", "FULL", "FULLG", "ST")
+NEWS_TK_CSS = """
+#nwtk{position:absolute;left:64px;right:64px;top:1584px;height:60px;z-index:28;display:flex;align-items:center;overflow:hidden;border-radius:10px;background:linear-gradient(90deg,#8E0C14,#C8161E);border-top:4px solid #FFD233;box-shadow:0 10px 28px rgba(0,0,0,.45);opacity:0}
+#nwtk .lb{position:relative;z-index:2;flex:none;height:100%;display:flex;align-items:center;background:linear-gradient(180deg,#FFE066,#FFC400);color:#B10F1A;font:900 27px/1 'BT','NST';padding:4px 20px 0 18px;box-shadow:6px 0 12px rgba(0,0,0,.35);white-space:nowrap}
+#nwtk .tx{position:relative;z-index:1;white-space:nowrap;color:#fff;font:800 30px/56px 'BT','NST';padding-left:24px}
+#nwtk .tx b{color:#FFD233;padding:0 20px;font-weight:900}
+#nwtk.pc{background:linear-gradient(90deg,#9E0E18,#D7191F);border-radius:0;border-top:8px solid #FFD233;border-image:repeating-linear-gradient(-45deg,#FFD233 0 16px,#D7191F 16px 32px) 8}
+#nwtk.pc .lb{background:linear-gradient(180deg,#FFE066,#FFC400);color:#D7191F}
+"""
+NEWS_TK_JS = """<script>(function(){const old=window.renderAt;const L=__LIST__;if(!L.length)return;
+const tk=document.createElement('div');tk.id='nwtk';if(__PC__)tk.className='pc';tk.innerHTML='<div class="lb">__LABEL__</div><div class="tx"></div>';document.body.appendChild(tk);
+const tx=tk.querySelector('.tx');const E=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;');const one=L.map(E).join('<b>•</b>')+'<b>•</b>';tx.innerHTML=one+one+one+one;
+window.renderAt=function(t){old(t);try{const hide=document.getElementById('adbox')||document.getElementById('hb');
+ tk.style.opacity=(hide||t>=D.end_t)?0:Math.min(1,t/0.3);
+ const w=tx.scrollWidth/4||1;tx.style.transform='translateX('+(-((t*__SPEED__)%w)).toFixed(1)+'px)';}catch(e){}};})();</script>"""
+PCUT_CSS = """
+#shade{background:linear-gradient(180deg,rgba(20,10,10,.62) 0%,rgba(20,10,10,.12) 22%,rgba(20,10,10,0) 38%,rgba(20,10,10,0) 55%,rgba(20,10,10,.45) 72%,rgba(20,10,10,.82) 100%) !important}      /* owner 19 Dec night: no colour wash - the picture as it is, the red / yellow / white parts carry the look */
+#hook::before{content:"⚡ மின் தடை அறிவிப்பு";display:table;margin-bottom:22px;background:linear-gradient(90deg,#B5121B,#D7191F);color:#fff;font:900 42px/1 'BT','NST';padding:18px 28px 10px 22px;border-left:20px solid #FFD233;border-radius:0 14px 14px 0;box-shadow:0 0 calc(var(--pg,0.5)*34px) rgba(255,200,0,.75),0 10px 26px rgba(80,0,0,.5)}
+#hook .h1{color:#FFD233;-webkit-text-stroke:14px #7A0A10}
+#hook .h2{background:#fff;color:#D7191F;border-left:14px solid #FFD233}
+#lvmap{background:linear-gradient(135deg,#9E0E18,#D7191F) !important;border:3px solid #F2B705 !important}
+"""
+PCUT_JS = """<script>(function(){const old=window.renderAt;
+window.renderAt=function(t){old(t);try{document.body.style.setProperty('--pg',(0.55+0.45*Math.sin(t*4.2)).toFixed(3));}catch(e){}};})();</script>"""
+
+
+def _cfg_all():
+    try:
+        return json.loads((Path(__file__).resolve().parent.parent / "poster" / "config.json").read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def news_ticker_on(cfg=None):
+    """config.json "news_ticker": false switches the ticker off on this page"""
+    v = (cfg if cfg is not None else _cfg_all()).get("news_ticker", True)
+    return v is not False and not (isinstance(v, dict) and v.get("on") is False)
+
+
+def power_design_on(cfg=None):
+    """the power-cut design H: config.json "reel_designs" "PCUT" "on" (on when the entry is missing)"""
+    d = ((cfg if cfg is not None else _cfg_all()).get("reel_designs") or {}).get("PCUT")
+    return not (isinstance(d, dict) and d.get("on") is False)
+
+
+def is_cut_news(spec):
+    """the page's own power-cut test (poster/freshness.py; Namakkal / Rasipuram research_free/powercut_compat.py)"""
+    try:
+        import importlib
+        for d in (Path(__file__).resolve().parent.parent / "poster", Path(__file__).resolve().parent.parent / "research_free"):
+            if str(d) not in sys.path:
+                sys.path.append(str(d))
+        for name in ("freshness", "powercut_compat"):
+            try:
+                m = importlib.import_module(name)
+            except ImportError:
+                continue
+            if hasattr(m, "is_power_cut"):
+                return bool(m.is_power_cut(spec.get("cat"), spec.get("mini"), *(spec.get("hook") or [])))
+    except Exception:
+        pass
+    return False
+
+
+def own_details(spec, sents):
+    """the ticker's lines: this news's one-line story and its own facts (the 5W cards) - never another news"""
+    out = []
+    for x in [(spec or {}).get("mini")] + [(z or {}).get("fact") for z in (sents or [])]:
+        t = re.sub(r"\s+", " ", str(x or "")).strip().rstrip(".")
+        if t and t not in out:
+            out.append(t)
+    return out
+
+
+def cut_areas(spec, sents):
+    """the power-cut ticker: the voice's own area lists (sentences with 2+ commas), else the substations box"""
+    out = []
+    for x in sents or []:
+        t = re.sub(r"\s+", " ", str((x or {}).get("say") or "")).strip().rstrip(".")
+        if t.count(",") >= 2 and t not in out:
+            out.append(t)
+    if not out:
+        b = cut_box(spec, sents)
+        if b:
+            out = [b]
+    return out
+
+
 def build_html(spec, *a, **k):
     """owner 19 Dec: the Photo Card design (PC) adds its card drop and card-strip script to the finished page"""
     try:
@@ -1248,6 +1338,21 @@ def build_html(spec, *a, **k):
         html_ = html_.replace("</style>", '#hook::before{content:"' + re.sub(r'["\\<>]', "", st_label(spec)) + '"}</style>', 1)
     if st != "PC" and html_.count("</body>") == 1:      # owner 19 Dec audit: a long one-line story got a smaller font, never a cut line
         html_ = html_.replace("</body>", MINI_FIT_JS + "</body>", 1)
+    try:      # owner 19 Dec night: the TV ticker (other news; on a power cut its areas) and the power-cut design H
+        cfg_ = _cfg_all()
+        cut_ = st == "A" and power_design_on(cfg_) and is_cut_news(spec)
+        if cut_ and html_.count("</style>") >= 1 and html_.count("</body>") == 1:
+            html_ = html_.replace("</style>", PCUT_CSS + "</style>", 1).replace("</body>", PCUT_JS + "</body>", 1)
+        if st in NEWS_TK_DESIGNS and news_ticker_on(cfg_) and html_.count("</body>") == 1:
+            sents_ = a[1] if len(a) > 1 else (spec.get("sentences") or [])
+            items = (cut_areas(spec, sents_) or own_details(spec, sents_)) if cut_ else own_details(spec, sents_)
+            if st != "ST" and items:      # Studio has its own ticker (this news's facts)
+                lab = "மின் தடை பகுதிகள்" if cut_ else "செய்தி சுருக்கம்"
+                html_ = html_.replace("</style>", NEWS_TK_CSS + ("#cap{top:1350px !important;height:200px !important}body{--hookbot:1560 !important}" if st in ("FULL", "FULLG") else "") + "</style>", 1)
+                html_ = html_.replace("</body>", NEWS_TK_JS.replace("__LIST__", json.dumps(items, ensure_ascii=False)).replace("__PC__", "true" if cut_ else "false")
+                                      .replace("__LABEL__", E(lab)).replace("__SPEED__", "115" if cut_ else "125") + "</body>", 1)
+    except Exception as e:
+        print("news ticker skipped:", str(e)[:120])
     if st == "ST" and html_.count("</style>") >= 1:      # Studio shows the place in its tab - no place card over the header
         html_ = html_.replace("</style>", "#lvmap{display:none !important}</style>", 1)
     if st == "ST" and html_.count("</body>") == 1:
