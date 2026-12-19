@@ -1235,6 +1235,11 @@ def hook_fx(spec):
     fx = os.environ.get("HOOK_FX", "").lower()
     if fx in HOOK_FX:
         return fx
+    try:      # owner 20 Dec: "Power cut keep same" - the headline of a power cut always comes in the same way (the approved demo)
+        if is_cut_news(spec) and "whoosh" in HOOK_FX:
+            return "whoosh"
+    except Exception:
+        pass
     try:
         sn = globals().get("story_number")
         num = sn(spec) if sn else None
@@ -1719,7 +1724,7 @@ def main(spec_path, out_mp4, page_key="trichy"):
     try:      # owner 26 Nov: the voice and length of this reel, kept with the post for the views test (poster/insights)
         Path(out_mp4).with_suffix(".meta.json").write_text(json.dumps({"voice": (locals().get("vs") or {}).get("voice", "recorded"),
                                                                    "secs": round(total, 1), "words": sum(len(str(x["say"]).split()) for x in sents),
-                                                                   "design": reel_style(spec), "look": locals().get("look", "A"), "music": V3.MUSIC_MOOD, "pictures": len(spec.get("images") or [])}))
+                                                                   "design": reel_style(spec), "look": locals().get("look", "A"), "music": V3.MUSIC_MOOD, "track": getattr(sys.modules.get("newsmusic"), "LAST_TRACK", ""), "pictures": len(spec.get("images") or [])}))
     except Exception as e:
         print("reel meta not saved:", str(e)[:100])
 

@@ -242,16 +242,73 @@ def envelope(levels, total, duck_db, pause_db, end_t=None, hop=0.01, thr_db=-45.
     return out
 
 
+SHARE_MOODS = {"info": ("calm",)}      # owner 20 Dec: camp / job / scheme news may also take the light calm tracks
+MUSIC_DIR = HERE.parent / "poster" / "posted" / "music"      # owner 20 Dec: one empty file per reel, <time>-<news>--<track>.txt (parallel jobs never clash)
+LAST_TRACK = ""      # the music track of the reel just made (kept with the post: poster/posted "variant" "track")
+
+
+def recent_tracks(most=40):
+    """owner 20 Dec: the music tracks of the latest posted reels (newest first), from poster/posted"""
+    out = []
+    try:      # the music log every reel adds to (all pages; poster/posted is saved with the posts)
+        for f in sorted((x.name for x in MUSIC_DIR.glob("*--*.txt")), reverse=True)[:most]:
+            out.append(f.rsplit("--", 1)[1][:-4])
+    except Exception:
+        pass
+    if out:
+        return out
+    try:
+        for f in sorted((HERE.parent / "poster" / "posted").glob("*.json"), reverse=True)[:400]:
+            try:
+                v = (json.loads(f.read_text(encoding="utf-8")) or {}).get("variant") or {}
+            except Exception:
+                continue
+            if isinstance(v, dict) and v.get("track"):
+                out.append(str(v["track"]))
+                if len(out) >= most:
+                    break
+    except Exception:
+        pass
+    return out
+
+
+def pick_track(fs, start, recent):
+    """owner 20 Dec: from the news number's track onward, the first one not among the last len(fs)-1 used of these tracks - every
+    track gets its turn before any comes again, never the same twice in a row"""
+    names = {f.name for f in fs}
+    used = [t for t in recent if t in names][:max(0, len(fs) - 1)]
+    for k in range(len(fs)):
+        f = fs[(start + k) % len(fs)]
+        if f.name not in used:
+            return f
+    return fs[start % len(fs)]
+
+
 def user_bed(total, mood, var=0, news_id=None):
     """owner 19 Dec night: a track in reel/music/<mood>/ (the CC0 Freesound set, or the owner's own mp3 / wav) for this mood - the
     news number picks one when there are several (every track gets its turn); looped to the reel's length with a soft fade at the
     loop; None when there is none"""
     try:
-        fs = sorted(p for p in (HERE / "music" / mood).glob("*") if p.suffix.lower() in (".mp3", ".wav", ".m4a", ".ogg"))
+        fs = []
+        for d in (mood,) + SHARE_MOODS.get(mood, ()):      # owner 20 Dec: more tracks to take turns ("do not use same for all")
+            fs += sorted(p for p in (HERE / "music" / d).glob("*") if p.suffix.lower() in (".mp3", ".wav", ".m4a", ".ogg"))
         if not fs:
             return None
         m = re.search(r"(\d+)$", str(news_id or ""))
-        f = fs[(int(m.group(1)) if m else var) % len(fs)]
+        if mood == "alert":      # owner 20 Dec: "Power cut keep same" - the power-cut music never changes
+            f = next((x for x in fs if x.stem == "alert"), fs[0])
+        else:
+            f = pick_track(fs, int(m.group(1)) if m else var, recent_tracks())
+        global LAST_TRACK
+        LAST_TRACK = f.name
+        if not os.environ.get("PYTEST_CURRENT_TEST"):
+            try:
+                import time as _t
+                MUSIC_DIR.mkdir(parents=True, exist_ok=True)
+                nid = re.sub(r"[^A-Za-z0-9-]", "", str(news_id or ""))[:24] or "x"
+                (MUSIC_DIR / f"{_t.strftime('%Y%m%d-%H%M%S', _t.gmtime())}-{nid}--{f.name}.txt").write_text("", encoding="utf-8")
+            except Exception:
+                pass
         r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(f), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True)
         y = np.frombuffer(r.stdout, dtype="<f4").astype(float)
         if len(y) < SR:

@@ -72,6 +72,8 @@ def user_sound(kind, most=6):
         if not fs:
             return None
         m = re.search(r"(\d+)$", os.environ.get("REEL_MUSIC_ID", ""))      # several files of a kind: the news number picks one (variety)
+        if os.environ.get("REEL_MUSIC_MOOD") == "alert":      # owner 20 Dec: "Power cut keep same" - the same sounds on every power cut
+            m = None
         f = fs[(int(m.group(1)) if m else 0) % len(fs)]
         r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(f), "-ac", "1", "-ar", str(SR), "-t", str(most), "-f", "f32le", "-"],
                            capture_output=True, check=True)
