@@ -240,7 +240,7 @@ window.renderAt=function(t){old(t);try{let tc=0;for(const c of ch)if(c<=t)tc=c;
  if(act){const lb=act.querySelector('.lb'),vl=act.querySelector('.vl');
   mini.innerHTML='<span style="color:#D7191F">'+(lb?lb.textContent:'')+': </span>'+(vl?vl.textContent:'');}
  else if(mini.innerHTML!==orig) mini.innerHTML=orig;
- if(mini.dataset.fit!==mini.innerHTML){let f=38;mini.style.setProperty('font-size',f+'px','important');while(f>28&&mini.scrollHeight>mini.clientHeight+2){f-=2;mini.style.setProperty('font-size',f+'px','important')}if(mini.scrollHeight>mini.clientHeight+2){const lb=mini.querySelector('span');if(lb&&act)lb.remove();else{orig=E2(HL());mini.innerHTML=orig;}f=38;mini.style.setProperty('font-size',f+'px','important');while(f>28&&mini.scrollHeight>mini.clientHeight+2){f-=2;mini.style.setProperty('font-size',f+'px','important')}}if(!act&&mini.scrollHeight>mini.clientHeight+2){orig=E2((document.querySelector('#hook .h1')||{textContent:''}).textContent.trim());mini.innerHTML=orig;f=38;mini.style.setProperty('font-size',f+'px','important');while(f>28&&mini.scrollHeight>mini.clientHeight+2){f-=2;mini.style.setProperty('font-size',f+'px','important')}}mini.dataset.fit=mini.innerHTML}
+ if(mini.dataset.fit!==mini.innerHTML){let f=38;mini.style.setProperty('font-size',f+'px','important');while(f>28&&mini.scrollHeight>mini.clientHeight+f*0.6){f-=2;mini.style.setProperty('font-size',f+'px','important')}if(mini.scrollHeight>mini.clientHeight+f*0.6){const lb=mini.querySelector('span');if(lb&&act)lb.remove();else{orig=E2(HL());mini.innerHTML=orig;}f=38;mini.style.setProperty('font-size',f+'px','important');while(f>28&&mini.scrollHeight>mini.clientHeight+f*0.6){f-=2;mini.style.setProperty('font-size',f+'px','important')}}if(!act&&mini.scrollHeight>mini.clientHeight+f*0.6){orig=E2((document.querySelector('#hook .h1')||{textContent:''}).textContent.trim());mini.innerHTML=orig;f=38;mini.style.setProperty('font-size',f+'px','important');while(f>28&&mini.scrollHeight>mini.clientHeight+f*0.6){f-=2;mini.style.setProperty('font-size',f+'px','important')}}mini.dataset.fit=mini.innerHTML}
  if(t>=D.end_t){st.style.transform='';mini.style.removeProperty('opacity');mini.style.setProperty('transform','rotate(-3deg)','important');return}
  mini.style.setProperty('opacity','1','important');
  st.style.transformOrigin='50% 45%';
@@ -1166,7 +1166,7 @@ window.fitAll=function(){{
   const V=(n,d)=>parseFloat(getComputedStyle(document.body).getPropertyValue(n))||d;
   fitEl(document.querySelector('#hook .h1'),V('--h1max',360),V('--h1min',56)); fitEl(document.querySelector('#hook .h2'),V('--h2max',210),V('--h2min',48)); if(document.querySelector('#hook .h3'))fitEl(document.querySelector('#hook .h3'),150,26);
   fitEl(document.getElementById('mini'),124,30); document.querySelectorAll('#sum .v').forEach(e=>fitEl(e,104,26)); document.querySelectorAll('#sum .l').forEach(e=>fitEl(e,76,20)); fitEl(document.querySelector('#pin span'),70,28);
-  {{const HB=V('--hookbot',0),hk=document.getElementById('hook');if(HB&&hk){{hk.style.zoom='';hk.style.top='';const t0=parseFloat(getComputedStyle(hk).top),r=hk.getBoundingClientRect();if(r.bottom>HB){{const z=Math.max(0.6,(HB-r.top)/r.height);hk.style.zoom=z;hk.style.top=(t0/z)+'px';}}}}}}      /* owner 19 Dec: a long hook never leaves the safe area */
+  {{const HB=V('--hookbot',0),hk=document.getElementById('hook');if(HB&&hk){{hk.style.zoom='';hk.style.top='';hk.style.left='';hk.style.right='';const t0=parseFloat(getComputedStyle(hk).top),l0=parseFloat(getComputedStyle(hk).left),r0=parseFloat(getComputedStyle(hk).right),r=hk.getBoundingClientRect();if(r.bottom>HB){{const z=Math.max(0.6,(HB-r.top)/r.height);hk.style.zoom=z;hk.style.top=(t0/z)+'px';hk.style.left=(l0/z)+'px';hk.style.right=(r0/z)+'px';}}}}}}      /* owner 19 Dec: a long hook never leaves the safe area */
 }};
 </script></body></html>"""
     return political_layer(html_, spec, sents, hook_end, end_t)
@@ -1209,10 +1209,10 @@ def hook_fx(spec):
 
 MINI_FIT_JS = """<script>(function(){const old=window.renderAt,m=document.getElementById('mini');if(!m||!old)return;let base=0;
 window.renderAt=function(t){old(t);try{if(m.dataset.fz!==m.innerHTML){m.style.removeProperty('font-size');if(!base)base=parseFloat(getComputedStyle(m).fontSize)||44;let f=base;
- m.style.removeProperty('-webkit-line-clamp');while(f>30&&m.scrollHeight>m.clientHeight+3){f-=2;m.style.setProperty('font-size',f+'px','important')}
- if(m.scrollHeight>m.clientHeight+3){m.style.setProperty('-webkit-line-clamp','3','important');f=Math.min(base,38);m.style.setProperty('font-size',f+'px','important');while(f>28&&m.scrollHeight>m.clientHeight+3){f-=2;m.style.setProperty('font-size',f+'px','important')}}
+ m.style.removeProperty('-webkit-line-clamp');while(f>30&&m.scrollHeight>m.clientHeight+f*0.6){f-=2;m.style.setProperty('font-size',f+'px','important')}
+ if(m.scrollHeight>m.clientHeight+f*0.6){m.style.setProperty('-webkit-line-clamp','3','important');f=Math.min(base,38);m.style.setProperty('font-size',f+'px','important');while(f>28&&m.scrollHeight>m.clientHeight+f*0.6){f-=2;m.style.setProperty('font-size',f+'px','important')}}
  const hl=[...document.querySelectorAll('#hook .h1,#hook .h2')].map(x=>x.textContent.trim()).filter(Boolean);
- for(const c of [hl.join(': '),hl[0]||'']){if(!(m.scrollHeight>m.clientHeight+3)||!c)break;m.textContent=c;f=Math.min(base,40);m.style.setProperty('font-size',f+'px','important');while(f>28&&m.scrollHeight>m.clientHeight+3){f-=2;m.style.setProperty('font-size',f+'px','important')}}m.dataset.fz=m.innerHTML}}catch(e){}};})();</script>"""
+ for(const c of [hl.join(': '),hl[0]||'']){if(!(m.scrollHeight>m.clientHeight+f*0.6)||!c)break;m.textContent=c;f=Math.min(base,40);m.style.setProperty('font-size',f+'px','important');while(f>28&&m.scrollHeight>m.clientHeight+f*0.6){f-=2;m.style.setProperty('font-size',f+'px','important')}}m.dataset.fz=m.innerHTML}}catch(e){}};})();</script>"""
 
 
 def short_place(loc, most=34):

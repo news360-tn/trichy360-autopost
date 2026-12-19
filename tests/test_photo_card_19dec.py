@@ -22,7 +22,7 @@ class PhotoCard(unittest.TestCase):
         self.assertIn(".card,#sum{visibility:hidden !important}", css)
         self.assertIn("#mini{top:1236px", css)
         self.assertIn("-webkit-line-clamp:3 !important", css)      # owner 19 Dec: no ... in the strip
-        self.assertIn("while(f>28&&mini.scrollHeight>mini.clientHeight+2)", reel4.PC_JS)      # a long line gets a smaller font
+        self.assertIn("while(f>28&&mini.scrollHeight>mini.clientHeight+f*0.6)", reel4.PC_JS)      # a long line gets a smaller font
 
     def test_colours_and_text_style(self):
         css = reel4.STYLES["PC"]

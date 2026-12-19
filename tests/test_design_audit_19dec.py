@@ -41,11 +41,21 @@ class NoCutText(unittest.TestCase):
         self.assertIn("'-webkit-line-clamp','3'", js)
         self.assertIn("#hook .h1,#hook .h2", js)      # still too long: the headline instead
         self.assertIn("orig=E2((document.querySelector('#hook .h1')", reel4.PC_JS)
+        # Tamil vowel signs reach past the line box: 5 px of ink made every strip line "too long" (smallest font, headline only)
+        self.assertNotIn("clientHeight+2", reel4.PC_JS)
+        self.assertNotIn("clientHeight+3", js)
+        self.assertIn("mini.scrollHeight>mini.clientHeight+f*0.6", reel4.PC_JS)
 
     def test_short_place(self):
         self.assertEqual(reel4.short_place("தெற்கு சித்திரை வீதி, ஸ்ரீரங்கம் ரங்கநாதர் கோவில், திருச்சி"), "ஸ்ரீரங்கம் ரங்கநாதர் கோவில், திருச்சி")
         self.assertEqual(reel4.short_place("ஆண்டாள் கோவில், திருச்சி"), "ஆண்டாள் கோவில், திருச்சி")
         self.assertEqual(reel4.short_place("மணப்பாறை"), "மணப்பாறை")
+
+
+class ZoomedHeadline(unittest.TestCase):
+    def test_margins_kept_when_zoomed(self):
+        src = (ROOT / "reel" / "reel4.py").read_text()
+        self.assertIn("hk.style.left=(l0/z)+'px';hk.style.right=(r0/z)+'px'", src)
 
 
 class Labels(unittest.TestCase):
