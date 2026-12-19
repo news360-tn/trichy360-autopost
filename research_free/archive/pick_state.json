@@ -12,7 +12,8 @@
    "score": 3.0,
    "power_cut": false,
    "listed_at": "2026-12-18T08:32:16.629843+05:30",
-   "picked_at": "2026-12-19T07:14:05.412800+05:30"
+   "picked_at": "2026-12-19T07:14:05.412800+05:30",
+   "posted": true
   },
   "C8494eba": {
    "id": "C8494eba",
@@ -39,7 +40,8 @@
    "score": 3.0,
    "power_cut": false,
    "listed_at": "2026-12-18T12:34:24.841225+05:30",
-   "picked_at": "2026-12-19T07:14:05.412799+05:30"
+   "picked_at": "2026-12-19T07:14:05.412799+05:30",
+   "refused": "not filed: duplicate after write"
   },
   "Cb3d8f8f": {
    "id": "Cb3d8f8f",
@@ -80,7 +82,8 @@
    "score": 3.0,
    "power_cut": false,
    "listed_at": "2026-12-18T20:34:08.678773+05:30",
-   "picked_at": "2026-12-19T07:14:05.412796+05:30"
+   "picked_at": "2026-12-19T07:14:05.412796+05:30",
+   "posted": true
   },
   "C6890954": {
    "id": "C6890954",
@@ -121,7 +124,8 @@
    "score": 2.0,
    "power_cut": false,
    "listed_at": "2026-12-18T20:34:08.678773+05:30",
-   "picked_at": "2026-12-19T07:14:05.412798+05:30"
+   "picked_at": "2026-12-19T07:14:05.412798+05:30",
+   "refused": "not filed: duplicate after write"
   },
   "C16d561d": {
    "id": "C16d561d",
@@ -161,7 +165,8 @@
    "score": 12.02,
    "power_cut": false,
    "listed_at": "2026-12-19T07:11:48.343275+05:30",
-   "picked_at": "2026-12-19T07:14:05.412788+05:30"
+   "picked_at": "2026-12-19T07:14:05.412788+05:30",
+   "posted": true
   }
  },
  "rounds": {
@@ -872,7 +877,11 @@
     "C45c9d21",
     "C9082fd3",
     "C97f1ce3"
-   ]
+   ],
+   "refused": {
+    "C2f2daac": "not filed: duplicate after write",
+    "C45c9d21": "not filed: duplicate after write"
+   }
   }
  },
  "retry": {
