@@ -147,63 +147,55 @@ body{--h1max:200;--acc:#FF7A00 !important;--yellow:#FFB020;--navy:#0B3D38}
 """      # owner 18 Dec: only the live design A; the unused designs (B, C, P, colour looks, news themes) were removed
 # owner 19 Dec: the 4th live design D - white header and footer bands, picture in the middle, red outline with yellow corners
 STYLES["D"] = """
-body{--h1max:150;--acc:#D7191F !important;--yellow:#FFD233;--navy:#0A0A0A}
+body{--h1max:150;--h1min:40;--hookbot:1630;--acc:#D7191F !important;--yellow:#FFD233;--navy:#0A0A0A}
 #shade{background:none}
-#stage::before{content:"";position:absolute;left:0;right:0;top:0;height:392px;z-index:6;background:#fff;border-bottom:12px solid #D7191F;box-shadow:0 10px 30px rgba(0,0,0,.18)}
-#stage::after{content:"";position:absolute;left:0;right:0;top:1322px;bottom:0;z-index:6;background:#fff;border-top:12px solid #D7191F;box-shadow:0 -10px 30px rgba(0,0,0,.18)}
-#hdr .nm{font:800 54px/1.05 'BT','NST';color:#0A0A0A;text-shadow:none}
+#stage::before{content:"";position:absolute;left:0;right:0;top:0;height:382px;z-index:6;background:#fff;border-bottom:22px solid #D7191F;box-shadow:none}
+#stage::after{content:"";position:absolute;left:0;right:0;top:1322px;bottom:0;z-index:6;background:#fff;border-top:22px solid #D7191F;box-shadow:none}
+#hdr .nm{font:800 54px/1.05 'BT','NST';color:#D7191F;text-shadow:none}
 #hdr .sub{color:#0A0A0A;text-shadow:none}#hdr .src{color:#0A0A0A;background:#FFD233}
 #pin{top:318px;background:none;color:#0A0A0A;border-radius:0;border:0;padding:0;box-shadow:none;font:800 40px/1.2 'BT','NST'}#pin .ic{color:#D7191F}
-#mini{top:412px;left:48px;right:48px;box-shadow:0 10px 26px rgba(0,0,0,.3);background:#D7191F;color:#fff;border-left:12px solid #FFD233;padding:12px 26px 4px 22px;border-radius:0;text-shadow:none;font:800 42px/1.3 'BT','NST'}
-#hook{top:1342px;left:30px;right:30px}
-#hook::before{content:"முக்கியச் செய்தி";display:inline-block;background:#D7191F;color:#fff;font:800 38px/1.2 'BT','NST';padding:10px 26px 2px 18px}
-#hook .h1{display:block;font:800 60px/1.2 'BT','NST';-webkit-text-stroke:0;text-shadow:none;color:#0A0A0A;background:none;padding:10px 18px 0}
-#hook .h2{display:inline-block;margin:6px 0 0 18px;border-radius:0;background:#FFD233;color:#0A0A0A;font:800 48px/1.2 'BT','NST';padding:10px 26px 2px;box-shadow:none;border-left:10px solid #D7191F}
+#mini{top:412px;left:58px;right:58px;box-shadow:0 10px 26px rgba(0,0,0,.3);background:#D7191F;color:#fff;border-left:12px solid #FFD233;padding:12px 26px 4px 22px;border-radius:0;text-shadow:none;font:800 42px/1.3 'BT','NST'}
+#hook{top:1368px;left:44px;right:44px}
+#hook::before{content:"முக்கியச் செய்தி";display:inline-block;background:#D7191F;color:#fff;font:800 34px/1.2 'BT','NST';padding:8px 24px 2px 16px}
+#hook .h1{display:block;font:800 60px/1.12 'BT','NST';-webkit-text-stroke:0;text-shadow:none;color:#0A0A0A;background:none;padding:10px 18px 0}
+#hook .h2{display:inline-block;margin:6px 0 0 18px;border-radius:0;background:#FFD233;color:#0A0A0A;font:800 44px/1.2 'BT','NST';padding:10px 26px 2px;box-shadow:none;border-left:10px solid #D7191F}
 .card{border-radius:0;background:#fff;border-bottom:6px solid #D7191F;box-shadow:0 12px 30px rgba(0,0,0,.25)}.card .ico{background:#D7191F;color:#fff}.card .lb{color:#D7191F;font-family:'BT','NST'}.card .vl{color:#0A0A0A}
-#cap{left:48px;right:48px;top:1370px;height:262px}
+#cap{left:62px;right:62px;top:1392px;height:240px}
 .ph{text-align:left;-webkit-text-stroke:0;text-shadow:none;font:800 62px/1.3 'BT','NST';color:#0A0A0A;background:none;padding:0;box-shadow:none}
 .ph span.on{color:#fff;background:#D7191F;padding:0 10px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 #sum{top:580px}#sum{border-radius:0;background:#fff;border-bottom:6px solid #D7191F;box-shadow:0 12px 30px rgba(0,0,0,.25)}#sum .st{background:#D7191F;color:#fff;font-family:'BT','NST'}#sum .row .ic{color:#D7191F}#sum .row .v{color:#0A0A0A}#sum .row .l{color:#0A0A0A}
 #end{background:#D7191F;z-index:44}#end .fol{background:#FFD233;color:#0A0A0A;border-radius:0}#end .e2{background:#fff;color:#D7191F}#end .e3{color:#FFD233}
 #end .e4,#end .e5{background:#fff;color:#0A0A0A}
 #mini{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-body::after{content:"";position:fixed;inset:12px;z-index:45;border:12px solid #D7191F;pointer-events:none}
-body::before{content:"";position:fixed;inset:4px;z-index:46;pointer-events:none;background:
-  linear-gradient(#FFD233,#FFD233) left top/150px 24px no-repeat,linear-gradient(#FFD233,#FFD233) left top/24px 150px no-repeat,
-  linear-gradient(#FFD233,#FFD233) right top/150px 24px no-repeat,linear-gradient(#FFD233,#FFD233) right top/24px 150px no-repeat,
-  linear-gradient(#FFD233,#FFD233) left bottom/150px 24px no-repeat,linear-gradient(#FFD233,#FFD233) left bottom/24px 150px no-repeat,
-  linear-gradient(#FFD233,#FFD233) right bottom/150px 24px no-repeat,linear-gradient(#FFD233,#FFD233) right bottom/24px 150px no-repeat}
+body::after{content:"";position:fixed;inset:0;z-index:45;border:30px solid #D7191F;box-shadow:inset 0 0 0 6px #FFD233;pointer-events:none}      /* owner 19 Dec: one thick frame flush with the edge - no thin lines */
+body::before{display:none}
 #foot{bottom:52px !important}
 .pic{top:374px;height:978px}      /* owner 19 Dec: the picture sits in the window between the bands (30 px under each band for the camera moves) */
 """
 # owner 19 Dec: the 5th live design E - the same layout with red bands, yellow outline, white corners
 STYLES["E"] = """
-body{--h1max:150;--acc:#D7191F !important;--yellow:#FFD233;--navy:#0A0A0A}
+body{--h1max:150;--h1min:40;--hookbot:1630;--acc:#D7191F !important;--yellow:#FFD233;--navy:#0A0A0A}
 #shade{background:none}
-#stage::before{content:"";position:absolute;left:0;right:0;top:0;height:392px;z-index:6;background:linear-gradient(180deg,#E3151B,#C8101A);border-bottom:12px solid #FFD233;box-shadow:0 10px 30px rgba(0,0,0,.18)}
-#stage::after{content:"";position:absolute;left:0;right:0;top:1322px;bottom:0;z-index:6;background:linear-gradient(180deg,#C8101A,#E3151B);border-top:12px solid #FFD233;box-shadow:0 -10px 30px rgba(0,0,0,.18)}
+#stage::before{content:"";position:absolute;left:0;right:0;top:0;height:382px;z-index:6;background:linear-gradient(180deg,#E3151B,#C8101A);border-bottom:22px solid #FFD233;box-shadow:none}
+#stage::after{content:"";position:absolute;left:0;right:0;top:1322px;bottom:0;z-index:6;background:linear-gradient(180deg,#C8101A,#E3151B);border-top:22px solid #FFD233;box-shadow:none}
 #hdr .nm{font:800 54px/1.05 'BT','NST';color:#fff;text-shadow:none}
 #hdr .sub{color:#fff;text-shadow:none}#hdr .sub .tag{background:#fff;color:#D7191F}#hdr .src{color:#0A0A0A;background:#FFD233}
 #pin{top:318px;background:none;color:#0A0A0A;border-radius:0;border:0;padding:0;box-shadow:none;font:800 40px/1.2 'BT','NST';color:#fff}#pin .ic{color:#FFD233}
-#mini{top:412px;left:48px;right:48px;box-shadow:0 10px 26px rgba(0,0,0,.3);background:#fff;color:#0A0A0A;border-left:12px solid #D7191F;padding:12px 26px 4px 22px;border-radius:0;text-shadow:none;font:800 42px/1.3 'BT','NST'}
-#hook{top:1342px;left:30px;right:30px}
-#hook::before{content:"முக்கியச் செய்தி";display:inline-block;background:#FFD233;color:#0A0A0A;font:800 38px/1.2 'BT','NST';padding:10px 26px 2px 18px}
-#hook .h1{display:block;font:800 60px/1.2 'BT','NST';-webkit-text-stroke:0;text-shadow:none;color:#fff;background:none;padding:10px 18px 0}
-#hook .h2{display:inline-block;margin:6px 0 0 18px;border-radius:0;background:#fff;color:#0A0A0A;font:800 48px/1.2 'BT','NST';padding:10px 26px 2px;box-shadow:none;border-left:10px solid #FFD233}
+#mini{top:412px;left:58px;right:58px;box-shadow:0 10px 26px rgba(0,0,0,.3);background:#fff;color:#0A0A0A;border-left:12px solid #D7191F;padding:12px 26px 4px 22px;border-radius:0;text-shadow:none;font:800 42px/1.3 'BT','NST'}
+#hook{top:1368px;left:44px;right:44px}
+#hook::before{content:"முக்கியச் செய்தி";display:inline-block;background:#FFD233;color:#0A0A0A;font:800 34px/1.2 'BT','NST';padding:8px 24px 2px 16px}
+#hook .h1{display:block;font:800 60px/1.12 'BT','NST';-webkit-text-stroke:0;text-shadow:none;color:#fff;background:none;padding:10px 18px 0}
+#hook .h2{display:inline-block;margin:6px 0 0 18px;border-radius:0;background:#fff;color:#0A0A0A;font:800 44px/1.2 'BT','NST';padding:10px 26px 2px;box-shadow:none;border-left:10px solid #FFD233}
 .card{border-radius:0;background:#fff;border-bottom:6px solid #D7191F;box-shadow:0 12px 30px rgba(0,0,0,.25)}.card .ico{background:#D7191F;color:#fff}.card .lb{color:#D7191F;font-family:'BT','NST'}.card .vl{color:#0A0A0A}
-#cap{left:48px;right:48px;top:1370px;height:262px}
+#cap{left:62px;right:62px;top:1392px;height:240px}
 .ph{text-align:left;-webkit-text-stroke:0;text-shadow:none;font:800 62px/1.3 'BT','NST';color:#fff;background:none;padding:0;box-shadow:none}
 .ph span.on{color:#0A0A0A;background:#FFD233;padding:0 10px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 #sum{top:580px}#sum{border-radius:0;background:#fff;border-bottom:6px solid #D7191F;box-shadow:0 12px 30px rgba(0,0,0,.25)}#sum .st{background:#D7191F;color:#fff;font-family:'BT','NST'}#sum .row .ic{color:#D7191F}#sum .row .v{color:#0A0A0A}#sum .row .l{color:#0A0A0A}
 #end{background:#D7191F;z-index:44}#end .fol{background:#FFD233;color:#0A0A0A;border-radius:0}#end .e2{background:#fff;color:#D7191F}#end .e3{color:#FFD233}
 #end .e4,#end .e5{background:#fff;color:#0A0A0A}
 #mini{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-body::after{content:"";position:fixed;inset:12px;z-index:45;border:12px solid #FFD233;pointer-events:none}
-body::before{content:"";position:fixed;inset:4px;z-index:46;pointer-events:none;background:
-  linear-gradient(#fff,#fff) left top/150px 24px no-repeat,linear-gradient(#fff,#fff) left top/24px 150px no-repeat,
-  linear-gradient(#fff,#fff) right top/150px 24px no-repeat,linear-gradient(#fff,#fff) right top/24px 150px no-repeat,
-  linear-gradient(#fff,#fff) left bottom/150px 24px no-repeat,linear-gradient(#fff,#fff) left bottom/24px 150px no-repeat,
-  linear-gradient(#fff,#fff) right bottom/150px 24px no-repeat,linear-gradient(#fff,#fff) right bottom/24px 150px no-repeat}
+body::after{content:"";position:fixed;inset:0;z-index:45;border:30px solid #FFD233;box-shadow:inset 0 0 0 6px #fff;pointer-events:none}      /* owner 19 Dec: one thick frame flush with the edge - no thin lines */
+body::before{display:none}
 #foot{bottom:52px !important}
 .pic{top:374px;height:978px}      /* owner 19 Dec: the picture sits in the window between the bands (30 px under each band for the camera moves) */
 """
@@ -256,6 +248,14 @@ def pic_shape(paths):
     return "window" if r >= 1.08 else ("tall" if r <= 0.8 else "")
 
 
+def story_number(spec):
+    """the news number at the end of the story id (RN-583 -> 583), or None - the design of a reel follows it, so the reels made in
+    one run take turns even before any of them is posted"""
+    import re as _re
+    m = _re.search(r"(\d+)\s*$", str((spec or {}).get("story") or ""))
+    return int(m.group(1)) if m else None
+
+
 def rotation_style(spec, page_key):
     """owner 19 Dec: the loop's design (_loop_style), and the picture decides between the two kinds - a wide picture (made for the
     window of D / E, or a wide real photo) always gets D or E, a tall 9:16 picture never does (its top and bottom would be cut);
@@ -265,10 +265,17 @@ def rotation_style(spec, page_key):
         if id(spec) in _KEEP:
             return st
         shape = pic_shape(spec.get("images") or [])
-        if not shape:
-            return st
         cfg = json.loads((Path(__file__).resolve().parent.parent / "poster" / "config.json").read_text())
         order = [x for x in (cfg.get("reel_rotation") or []) if x in STYLES]
+        num = story_number(spec)
+        if num is not None and len(order) >= 2:      # owner 19 Dec: reels made together in one run all got the same design (FULL, FULL, FULL)
+            pool = ([x for x in order if x in WINDOW_DESIGNS] if shape == "window" else
+                    [x for x in order if x not in WINDOW_DESIGNS] if shape == "tall" else order) or order
+            x = pool[num % len(pool)]
+            print(f"design rotation: {x} (news {num}, picture {shape or 'square'})")
+            return x
+        if not shape:
+            return st
         want = (lambda x: x in WINDOW_DESIGNS) if shape == "window" else (lambda x: x not in WINDOW_DESIGNS)
         if want(st) or not any(want(x) for x in order):
             return st
@@ -1012,8 +1019,9 @@ window.fitAll=function(){{
   document.querySelectorAll('.ph').forEach(e=>fitEl(e,200,58));
   document.querySelectorAll('.card .vl').forEach(e=>fitEl(e,200,34));
   const V=(n,d)=>parseFloat(getComputedStyle(document.body).getPropertyValue(n))||d;
-  fitEl(document.querySelector('#hook .h1'),V('--h1max',360),56); fitEl(document.querySelector('#hook .h2'),210,48); if(document.querySelector('#hook .h3'))fitEl(document.querySelector('#hook .h3'),150,26);
+  fitEl(document.querySelector('#hook .h1'),V('--h1max',360),V('--h1min',56)); fitEl(document.querySelector('#hook .h2'),210,48); if(document.querySelector('#hook .h3'))fitEl(document.querySelector('#hook .h3'),150,26);
   fitEl(document.getElementById('mini'),124,30); document.querySelectorAll('#sum .v').forEach(e=>fitEl(e,104,26)); document.querySelectorAll('#sum .l').forEach(e=>fitEl(e,76,20)); fitEl(document.querySelector('#pin span'),70,28);
+  {{const HB=V('--hookbot',0),hk=document.getElementById('hook');if(HB&&hk){{hk.style.zoom='';hk.style.top='';const t0=parseFloat(getComputedStyle(hk).top),r=hk.getBoundingClientRect();if(r.bottom>HB){{const z=Math.max(0.6,(HB-r.top)/r.height);hk.style.zoom=z;hk.style.top=(t0/z)+'px';}}}}}}      /* owner 19 Dec: a long hook never leaves the safe area */
 }};
 </script></body></html>"""
     return political_layer(html_, spec, sents, hook_end, end_t)

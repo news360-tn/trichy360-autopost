@@ -37,18 +37,17 @@ class Designs(unittest.TestCase):
         for k in ("D", "E"):
             css = reel4.STYLES[k]
             self.assertIn("body::after", css)               # the outline
-            self.assertIn("inset:12px", css)
-            self.assertIn("border:12px solid", css)
-            self.assertIn("body::before", css)              # the corners
+            self.assertIn("inset:0;z-index:45;border:30px solid", css)      # owner 19 Dec: one thick frame flush with the edge
+            self.assertIn("body::before{display:none}", css)                 # no separate corners
             self.assertIn("-webkit-line-clamp:2", css)
             self.assertIn("#sum{top:580px}", css)
-            self.assertIn("#hook{top:1342px;left:30px;right:30px}", css)    # headline inside the outline
+            self.assertIn("#hook{top:1368px;left:44px;right:44px}", css)    # headline inside the frame, a gap under the band
             self.assertIn("#foot{bottom:52px !important}", css)             # logo off the corner
             self.assertIn(".pic{top:374px;height:978px}", css)              # the picture fits the window between the bands
             self.assertIn("#stage::before", css)
             self.assertIn("#stage::after", css)
-        self.assertIn("background:#fff;border-bottom:12px solid #D7191F", reel4.STYLES["D"])
-        self.assertIn("border-bottom:12px solid #FFD233", reel4.STYLES["E"])
+        self.assertIn("background:#fff;border-bottom:22px solid #D7191F", reel4.STYLES["D"])
+        self.assertIn("border-bottom:22px solid #FFD233", reel4.STYLES["E"])
 
     def test_captions_wait_for_headline(self):
         self.assertEqual(reel4.HOOK_CLEAN, {"D", "E"})
