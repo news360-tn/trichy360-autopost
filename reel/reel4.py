@@ -273,6 +273,89 @@ body{--h1max:200;--acc:#FF7A00 !important;--yellow:#FFB020;--navy:#0B3D38}
 #end{background:rgba(11,61,56,.82)}#end .fol{background:#FF7A00}
 #mini{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#sum{top:580px}
 """
+_GUARD = '#mini{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#sum{top:580px}\n'
+
+# BRK: TV "lower third" - white headline bar with a red block, "முக்கியச் செய்தி" tag (owner 19 Dec sample)
+STYLES["BRK"] = _TF + """
+body{--h1max:190;--acc:#D7191F !important;--yellow:#FFD233;--navy:#0A0A0A}
+#shade{background:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.12) 16%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 58%,rgba(0,0,0,.3) 78%,rgba(0,0,0,.5) 100%)}
+#hdr .nm{font:800 52px/1.05 'BT','NST'}
+#pin{background:#fff;color:#0A0A0A;border-radius:0;border-left:10px solid #D7191F;font:800 40px/1.2 'BT','NST'}#pin .ic{color:#D7191F}
+#hook{top:960px;left:0;right:70px}
+#hook::before{content:"முக்கியச் செய்தி";display:inline-block;background:#D7191F;color:#fff;font:800 40px/1.2 'BT','NST';padding:10px 26px 2px 48px}
+#hook .h1{display:block;font:800 72px/1.22 'BT','NST';-webkit-text-stroke:0;text-shadow:none;color:#0A0A0A;background:#fff;
+  padding:16px 34px 6px 24px;border-left:24px solid #D7191F;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+#hook .h2{display:inline-block;margin:0;border-radius:0;background:#0A0A0A;color:#FFD233;font:800 52px/1.2 'BT','NST';padding:12px 34px 2px 48px;box-shadow:none}
+#mini{top:400px;background:#fff;color:#0A0A0A;border-left:12px solid #D7191F;padding:12px 26px 4px 22px;border-radius:0;text-shadow:none;font:800 42px/1.3 'BT','NST'}
+.card{border-radius:0;background:#fff;border-left:0}.card .ico{background:#D7191F}.card .lb{color:#D7191F;font-family:'BT','NST'}.card .vl{color:#0A0A0A}
+#cap{left:0;right:0;top:1330px;height:300px}
+.ph{text-align:left;-webkit-text-stroke:0;text-shadow:none;font:800 58px/1.3 'BT','NST';color:#fff;background:rgba(10,10,10,.82);
+  border-left:24px solid #D7191F;padding:14px 48px 4px 30px;margin-right:70px}
+.ph span.on{color:#FFD233}
+#sum{border-radius:0;background:#fff;border-top:10px solid #D7191F}#sum .st{background:#0A0A0A;color:#FFD233;font-family:'BT','NST'}#sum .row .ic{color:#D7191F}#sum .row .v{color:#0A0A0A}
+#end{background:rgba(5,5,5,.82)}#end .fol{background:#D7191F;border-radius:0}
+""" + _GUARD
+# PAPER: newspaper look - cream masthead band, serif headline (owner 19 Dec sample)
+STYLES["PAPER"] = _TF + """
+body{--h1max:220;--acc:#B3121A !important;--yellow:#FFD233;--navy:#111}
+#shade{background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0) 40%,rgba(0,0,0,.5) 56%,rgba(0,0,0,.65) 75%,rgba(0,0,0,.8) 100%)}
+#stage::before{content:"";position:absolute;left:0;right:0;top:0;height:312px;z-index:6;background:#F5F1E8;border-bottom:8px double #111}
+#hdr .nm{font:800 58px/1.05 'NSR','NST';color:#111;text-shadow:none}
+#hdr .sub,#hdr .src,#hdr .dt{color:#333;text-shadow:none}
+#pin{top:332px;background:#111;color:#F5F1E8;border-radius:0;font:700 38px/1.2 'NSR','NST'}#pin .ic{color:#FFD233}
+#hook{top:1000px}
+#hook .h1{font:800 84px/1.2 'NSR','NST';-webkit-text-stroke:0;color:#fff;text-shadow:0 4px 16px rgba(0,0,0,.95);border-top:6px solid #fff;padding-top:14px}
+#hook .h2{background:#F5F1E8;color:#111;border-radius:0;box-shadow:none;font:700 52px/1.25 'NSR','NST';padding:10px 26px 2px;border-left:10px solid #B3121A}
+#mini{top:416px;background:#F5F1E8;color:#111;border-left:10px solid #B3121A;padding:12px 26px 4px 22px;border-radius:0;text-shadow:none;font:700 42px/1.3 'NSR','NST'}
+.card{border-radius:0;background:#F5F1E8;border-top:4px solid #111}.card .ico{background:#B3121A}.card .lb{color:#B3121A;font-family:'NSR','NST'}.card .vl{color:#111;font-family:'NSR','NST'}
+#cap{top:1340px;height:290px}
+.ph{-webkit-text-stroke:0;text-shadow:0 3px 12px rgba(0,0,0,.95),0 0 24px rgba(0,0,0,.6);font:700 60px/1.3 'NSR','NST';color:#fff}
+.ph span.on{color:#FFD233}
+#sum{border-radius:0;background:#F5F1E8;border-top:8px double #111}#sum .st{background:#111;color:#F5F1E8;font-family:'NSR','NST'}#sum .row .ic{color:#B3121A}#sum .row .v{color:#111}#sum .row .l{color:#555}
+#end{background:rgba(17,17,17,.85)}#end .fol{background:#B3121A;border-radius:0}
+""" + _GUARD
+# FRAME: the full picture inside a thin yellow frame with red corners, no boxes behind the words (owner 19 Dec sample)
+STYLES["FRAME"] = _TF + """
+body{--h1max:220;--acc:#D7191F !important;--yellow:#FFD233;--navy:#0A0A0A}
+#shade{background:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.15) 18%,rgba(0,0,0,0) 34%,rgba(0,0,0,0) 50%,rgba(0,0,0,.5) 68%,rgba(0,0,0,.8) 100%)}
+#stage::after{content:"";position:absolute;inset:24px;z-index:6;border:5px solid #FFD233;pointer-events:none}
+#stage::before{content:"";position:absolute;inset:16px;z-index:7;pointer-events:none;background:
+  linear-gradient(#D7191F,#D7191F) left top/140px 16px no-repeat,linear-gradient(#D7191F,#D7191F) left top/16px 140px no-repeat,
+  linear-gradient(#D7191F,#D7191F) right top/140px 16px no-repeat,linear-gradient(#D7191F,#D7191F) right top/16px 140px no-repeat,
+  linear-gradient(#D7191F,#D7191F) left bottom/140px 16px no-repeat,linear-gradient(#D7191F,#D7191F) left bottom/16px 140px no-repeat,
+  linear-gradient(#D7191F,#D7191F) right bottom/140px 16px no-repeat,linear-gradient(#D7191F,#D7191F) right bottom/16px 140px no-repeat}
+#hdr{top:70px}#hdr .nm{font:800 52px/1.05 'BT','NST'}
+#pin{background:#D7191F;color:#fff;border-radius:0;font:800 40px/1.2 'BT','NST'}#pin .ic{color:#FFD233}
+#hook{top:1010px}
+#hook .h1{font:900 90px/1.15 'CT','NST';-webkit-text-stroke:0;color:#fff;text-shadow:0 5px 18px rgba(0,0,0,.95),0 0 30px rgba(0,0,0,.6)}
+#hook .h2{background:none;box-shadow:none;padding:6px 0 0;color:#FFD233;font:900 60px/1.2 'CT','NST';text-shadow:0 4px 14px rgba(0,0,0,.95)}
+#mini{top:400px;background:none;border-left:10px solid #FFD233;padding:6px 0 0 22px;text-shadow:0 3px 10px rgba(0,0,0,.95),0 0 22px rgba(0,0,0,.7);font:800 44px/1.3 'BT','NST'}
+.card{border-radius:0;background:rgba(10,10,10,.6);border-left:10px solid #FFD233}.card .ico{background:#D7191F}.card .lb{color:#FFD233;font-family:'BT','NST'}.card .vl{color:#fff}
+#cap{top:1340px;height:290px}
+.ph{text-align:center;-webkit-text-stroke:0;text-shadow:0 4px 14px rgba(0,0,0,.95),0 0 26px rgba(0,0,0,.7);font:800 64px/1.28 'BT','NST';color:#fff}
+.ph span.on{color:#FFD233}
+#sum{border-radius:0;background:rgba(10,10,10,.75);border:4px solid #FFD233}#sum .st{background:#D7191F}#sum .row{border-top-color:#333}#sum .row .l{color:#BDBDBD}#sum .row .v{color:#fff}#sum .row .ic{color:#FFD233}
+#end{background:rgba(5,5,5,.82)}#end .fol{background:#D7191F}
+""" + _GUARD
+# STAMP: FULL with the key fact on a tilted yellow stamp (owner 19 Dec sample)
+STYLES["STAMP"] = _TF + """
+body{--h1max:200;--acc:#D7191F !important;--yellow:#FFD233;--navy:#0A0A0A}
+#shade{background:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.15) 18%,rgba(0,0,0,0) 34%,rgba(0,0,0,0) 52%,rgba(0,0,0,.55) 68%,rgba(0,0,0,.82) 100%)}
+#hdr .nm{font:800 52px/1.05 'BT','NST'}
+#pin{background:#FFD233;color:#0A0A0A;font:800 40px/1.2 'BT','NST'}#pin .ic{color:#D7191F}
+#hook{top:1000px}
+#hook .h1{font:800 80px/1.2 'BT','NST';-webkit-text-stroke:0;text-shadow:0 4px 14px rgba(0,0,0,.9);color:#fff}
+#hook .h2{display:inline-block;margin:22px 0 0 8px;transform:rotate(-4deg);background:#FFD233;color:#D7191F;border:6px solid #D7191F;border-radius:10px;
+  font:900 58px/1.15 'CT','NST';padding:12px 30px 4px;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+#mini{top:400px;background:#D7191F;border-left:10px solid #FFD233;padding:12px 26px 4px 22px;border-radius:0 18px 18px 0;text-shadow:none;font:800 44px/1.3 'BT','NST'}
+.card{border-radius:20px;background:#fff}.card .ico{background:#D7191F}.card .lb{color:#D7191F;font-family:'BT','NST'}.card .vl{color:#0A0A0A}
+#cap{top:1360px;height:270px}
+.ph{-webkit-text-stroke:0;text-shadow:0 3px 12px rgba(0,0,0,.95),0 0 24px rgba(0,0,0,.6);font:800 60px/1.3 'BT','NST';color:#fff}
+.ph span.on{color:#FFD233}
+#sum{background:#fff}#sum .st{background:#D7191F;font-family:'BT','NST'}#sum .row .ic{color:#D7191F}#sum .row .v{color:#0A0A0A}
+#end{background:rgba(5,5,5,.82)}#end .fol{background:#D7191F}
+""" + _GUARD
+
 # QTR: picture on 3/4 of the screen, a slanted block on the bottom 1/4 (owner 18 Dec sample)
 STYLES["QTR"] = _TF + """
 body{--h1max:190;--acc:#D7191F !important;--yellow:#FFD233;--navy:#161616}
