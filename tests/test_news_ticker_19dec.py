@@ -44,7 +44,7 @@ class PowerCutDesign(unittest.TestCase):
         self.assertEqual(d["letter"], "H")
         import reel4
         self.assertNotIn("PCUT", reel4.design_order(CFG))     # never in the loop: only on power-cut news
-        self.assertFalse(reel4.power_design_on(CFG))      # owner 19 Dec night: OFF until the owner checks it
+        self.assertTrue(reel4.power_design_on(CFG))      # owner 19 Dec night: checked and chosen (natural picture, no colour wash)
         self.assertFalse(reel4.power_design_on({"reel_designs": {"PCUT": {"on": False}}}))
 
     def test_look(self):
