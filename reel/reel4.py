@@ -199,8 +199,54 @@ body::before{display:none}
 #foot{bottom:52px !important}
 .pic{top:374px;height:978px}      /* owner 19 Dec: the picture sits in the window between the bands (30 px under each band for the camera moves) */
 """
+# owner 19 Dec: the 6th live design PC (Photo Card) - the picture in a white photo card, tilted a little, yellow tape, on red;
+# no text over the picture (the 5W facts are written on the card's white strip), the card drops in at each new picture
+STYLES["PC"] = STYLES["D"] + """
+body{background:#D7191F !important}#stage{z-index:1 !important;background:#D7191F !important}
+body::after,body::before{display:none !important}
+#stage::before{content:"";position:absolute;left:110px;right:auto;top:500px;width:860px;height:818px;bottom:auto;z-index:6;background:none;
+  border-style:solid;border-color:#fff;border-width:28px 28px 116px 28px;box-sizing:border-box;transform:rotate(-3deg);
+  box-shadow:0 0 0 2400px #D7191F, inset 0 0 0 2px rgba(0,0,0,.08)}
+#stage::after{content:"";position:absolute;left:400px;top:470px;width:280px;height:64px;right:auto;bottom:auto;z-index:7;border:0;
+  background:#FFD233;transform:rotate(-7deg);box-shadow:0 4px 10px rgba(0,0,0,.25);opacity:.96}
+.pic{top:470px !important;height:880px !important}
+#hdr .nm{color:#fff !important;text-shadow:0 4px 0 rgba(110,0,0,.5) !important}
+#hdr .sub{color:#fff !important}#hdr .sub .tag{background:#FFD233 !important;color:#0A0A0A !important}#hdr .src{background:#fff !important;color:#0A0A0A !important}
+#pin{top:318px !important;background:none !important;box-shadow:none !important;padding:0 !important;border:0 !important;color:#fff !important;font:800 40px/1.2 'BT','NST' !important;text-shadow:0 3px 0 rgba(110,0,0,.5) !important}
+#pin .ic{color:#FFD233 !important}
+#pin{max-width:830px !important}#pin span{max-width:750px !important}
+#mini{top:1218px !important;left:150px !important;right:150px !important;background:none !important;color:#0A0A0A !important;border:0 !important;box-shadow:none !important;
+  padding:0 !important;font:800 40px/1.25 'BT','NST' !important;text-align:center !important;transform:rotate(-3deg)}
+body{--h1max:86}
+#hook{top:1390px !important;left:44px !important;right:44px !important}
+#hook::before{background:#FFD233 !important;color:#0A0A0A !important;box-shadow:0 4px 0 rgba(110,0,0,.45) !important}
+#hook .h1{color:#FFD233 !important;line-height:1.15 !important;text-shadow:0 5px 0 rgba(110,0,0,.55) !important}
+#hook .h2{background:#fff !important;color:#0A0A0A !important;border-left-color:#FFD233 !important;box-shadow:0 6px 0 rgba(110,0,0,.45) !important}
+#cap{top:1400px !important;left:62px !important;right:62px !important;height:232px !important}
+.ph{color:#fff !important;text-shadow:0 5px 0 rgba(110,0,0,.55) !important}
+.ph span.on{color:#0A0A0A !important;background:#FFD233 !important;text-shadow:none !important;box-shadow:0 5px 0 rgba(110,0,0,.45) !important}
+.card,#sum{visibility:hidden !important}
+"""
+# the card drops in (short fall, small zoom, a soft bounce) at every new picture; the card's white strip shows the news line, or the
+# 5W fact of the sentence being read (so nothing is written over the picture)
+PC_JS = """<script>(function(){const old=window.renderAt;const ch=[0];const mini=document.getElementById('mini');const orig=mini.innerHTML;
+D.shots.forEach((s,i)=>{if(i>0&&s.img!==D.shots[i-1].img)ch.push(s.a)});
+function bounce(x){if(x<0.6){const u=x/0.6;return u*u}const u=(x-0.6)/0.4;return 1-0.03*Math.sin(Math.PI*u)}
+window.renderAt=function(t){old(t);try{let tc=0;for(const c of ch)if(c<=t)tc=c;
+ const u=Math.max(0,Math.min(1,(t-tc)/0.42)), st=document.getElementById('stage');
+ let act=null; document.querySelectorAll('.card').forEach(c=>{if(parseFloat(c.style.opacity||0)>0.4)act=c});
+ if(act){const lb=act.querySelector('.lb'),vl=act.querySelector('.vl');
+  mini.innerHTML='<span style="color:#D7191F">'+(lb?lb.textContent:'')+': </span>'+(vl?vl.textContent:'');}
+ else if(mini.innerHTML!==orig) mini.innerHTML=orig;
+ if(t>=D.end_t){st.style.transform='';mini.style.removeProperty('opacity');mini.style.setProperty('transform','rotate(-3deg)','important');return}
+ mini.style.setProperty('opacity','1','important');
+ st.style.transformOrigin='50% 45%';
+ st.style.transform=u<1?'translateY('+(-90*(1-bounce(u))).toFixed(1)+'px) scale('+(1-0.12*(1-u)).toFixed(3)+') rotate('+((1-u)*-7).toFixed(2)+'deg)':'';
+ mini.style.transformOrigin='50% -354px';
+ mini.style.setProperty('transform',((st.style.transform||'')+' rotate(-3deg)').trim(),'important');
+}catch(e){}};})();</script>"""
 # owner 19 Dec: in D and E the headline and the captions share the footer band - captions wait until the headline is gone
-HOOK_CLEAN = {"D", "E", "FULL", "FULLG"}      # owner 19 Dec review: a long FULL / FULLG headline ran into the captions
+HOOK_CLEAN = {"D", "E", "FULL", "FULLG", "PC"}      # owner 19 Dec review: a long FULL / FULLG headline ran into the captions
 
 
 
@@ -232,7 +278,7 @@ def reel_style(spec):
     return st if st in STYLES else "A"      # owner 18 Dec: an old style name (B, C, P, BR ...) is the live design A
 
 
-WINDOW_DESIGNS = ("D", "E")
+WINDOW_DESIGNS = ("D", "E", "PC")      # owner 19 Dec: PC shows the middle of the picture in a wide card
 _KEEP = set()      # specs whose design A must stay (power cut, no power-cut test)
 
 
@@ -1024,6 +1070,18 @@ window.fitAll=function(){{
 }};
 </script></body></html>"""
     return political_layer(html_, spec, sents, hook_end, end_t)
+
+
+
+_build_html_page = build_html
+
+
+def build_html(spec, *a, **k):
+    """owner 19 Dec: the Photo Card design (PC) adds its card drop and card-strip script to the finished page"""
+    html_ = _build_html_page(spec, *a, **k)
+    if reel_style(spec) == "PC" and html_.count("</body>") == 1:
+        html_ = html_.replace("</body>", PC_JS + "</body>", 1)
+    return html_
 
 
 # ---- owner 27 Nov evening: political news - the real party flag / symbol and the real photo of a leader the news names (reel/political.py)

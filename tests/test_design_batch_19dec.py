@@ -41,14 +41,14 @@ class Batch(unittest.TestCase):
 
     def test_a_batch_of_wide_pictures_takes_d_and_e_in_turn(self):
         got = [self.design(n, self.wide) for n in range(580, 584)]
-        self.assertEqual(set(got), {"D", "E"})
+        self.assertEqual(set(got), set(reel4.WINDOW_DESIGNS))
         self.assertTrue(all(a != b for a, b in zip(got, got[1:])))
 
     def test_a_batch_of_tall_pictures_never_repeats(self):
         got = [self.design(n, self.tall) for n in range(581, 587)]
-        self.assertEqual(set(got), {x for x in self.order if x not in ("D", "E")})
+        self.assertEqual(set(got), {x for x in self.order if x not in reel4.WINDOW_DESIGNS})
         self.assertTrue(all(a != b for a, b in zip(got, got[1:])))
-        self.assertFalse({"D", "E"} & set(got))
+        self.assertFalse(set(reel4.WINDOW_DESIGNS) & set(got))
 
     def test_power_cut_stays_a(self):
         for n in range(580, 585):

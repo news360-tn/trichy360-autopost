@@ -18,7 +18,7 @@ CFG = json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))
 
 class Config(unittest.TestCase):
     def test_rotation_in_config(self):
-        self.assertEqual(CFG["reel_rotation"], ["A", "FULL", "FULLG", "D", "E"])
+        self.assertEqual(CFG["reel_rotation"], ["A", "FULL", "FULLG", "D", "E", "PC"])
 
 
 @unittest.skipIf(reel4 is None, "reel4 could not be imported")
@@ -43,7 +43,8 @@ class Rotation(unittest.TestCase):
     def test_takes_turns(self):
         self.assertEqual(self._with_posted([("pg", "reel", "A")], self.news), "FULL")
         self.assertEqual(self._with_posted([("pg", "reel", "FULL")], self.news), "FULLG")
-        self.assertEqual(self._with_posted([("pg", "reel", "E")], self.news), "A")
+        self.assertEqual(self._with_posted([("pg", "reel", "E")], self.news), "PC")
+        self.assertEqual(self._with_posted([("pg", "reel", "PC")], self.news), "A")
 
     def test_only_this_pages_last_reel_counts(self):
         recs = [("pg", "reel", "FULL"), ("other", "reel", "FULLG"), ("pg", "post", "")]
@@ -56,7 +57,7 @@ class Rotation(unittest.TestCase):
         one = self._with_posted([("pg", "reel", "")], self.news)
         two = self._with_posted([("pg", "reel", ""), ("pg", "reel", "")], self.news)
         self.assertNotEqual(one, two)
-        self.assertIn(one, ("A", "FULL", "FULLG", "D", "E"))
+        self.assertIn(one, ("A", "FULL", "FULLG", "D", "E", "PC"))
 
     def test_power_cut_stays_a(self):
         cut = {"cat": "மின் தடை", "mini": "நாளை மின் தடை", "hook": ["மின் தடை", "காலை 9 முதல் மாலை 5 வரை"]}
