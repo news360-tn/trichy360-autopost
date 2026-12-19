@@ -24,7 +24,7 @@ import reel as R
 import reel3 as V3
 import clock360      # owner 20 Nov: the 360 clock branding layer over every news reel (never fails the reel)
 import live360      # owner 28 Nov: design A + improvements - pictures take turns, BREAKING tag, place card (never fails the reel)
-import reader360      # owner 28 Nov: the NEWS360-TN news reader in a round window, mouth moving with the voice (never fails the reel)
+# owner 19 Dec: the round news reader (the reader360 module) is taken off every reel; reels go on as before without him
 import source360      # owner 14 Dec: the small "செய்தி: <paper>" line under the date (poster/config.json reel_source)
 from digits import to_digits
 
@@ -1252,7 +1252,7 @@ def main(spec_path, out_mp4, page_key="trichy"):
     print("background music:", V3.MUSIC_MOOD or "off")
     V3.build_audio(work, starts, shots, [dict(s, fact="") for s in sents], total)
     page = work / "reel4.html"
-    page_html = reader360.add(live360.add(clock360.add(build_html(spec, shots, sents, caps, hook_end, end_t, total, R.PAGE)), spec), spec, work)
+    page_html = live360.add(clock360.add(build_html(spec, shots, sents, caps, hook_end, end_t, total, R.PAGE)), spec)
     print("reel design: A")
     page.write_text(page_html)
     if os.environ.get("PROMO_JSON"):      # owner 20 Nov: the approved sponsor ad (poster/promo.py chose it; never stops the reel)

@@ -171,11 +171,10 @@ class Reader360(unittest.TestCase):
             self.assertEqual(reader360.add(page(), {}, self.work), page())
         os.environ.pop("REEL_READER")
 
-    def test_reel_uses_it(self):
+    def test_reel_no_longer_uses_it(self):      # owner 19 Dec: remove the news reader from the reels
         src = (ROOT / "reel" / "reel4.py").read_text(encoding="utf-8")
-        self.assertIn("import reader360", src)
-        self.assertIn("reader360.add(live360.add(clock360.add(build_html(spec, shots, sents, caps, hook_end, end_t, total, R.PAGE)), spec), spec, work)", src)
-
+        self.assertNotIn("import reader360", src)
+        self.assertNotIn("reader360.add(", src)
 
 if __name__ == "__main__":
     unittest.main()
