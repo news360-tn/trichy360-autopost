@@ -240,7 +240,50 @@ def reel_style(spec):
     return st if st in STYLES else "A"      # owner 18 Dec: an old style name (B, C, P, BR ...) is the live design A
 
 
+WINDOW_DESIGNS = ("D", "E")
+_KEEP = set()      # specs whose design A must stay (power cut, no power-cut test)
+
+
+def pic_shape(paths):
+    """owner 19 Dec: "window" for a wide picture (made for D / E), "tall" for a 9:16 one, "" for a square or unknown one"""
+    try:
+        from PIL import Image
+        with Image.open(str(list(paths)[0])) as im:
+            w, h = im.size
+    except Exception:
+        return ""
+    r = w / h
+    return "window" if r >= 1.08 else ("tall" if r <= 0.8 else "")
+
+
 def rotation_style(spec, page_key):
+    """owner 19 Dec: the loop's design (_loop_style), and the picture decides between the two kinds - a wide picture (made for the
+    window of D / E, or a wide real photo) always gets D or E, a tall 9:16 picture never does (its top and bottom would be cut);
+    a power cut stays A"""
+    st = _loop_style(spec, page_key)
+    try:
+        if id(spec) in _KEEP:
+            return st
+        shape = pic_shape(spec.get("images") or [])
+        if not shape:
+            return st
+        cfg = json.loads((Path(__file__).resolve().parent.parent / "poster" / "config.json").read_text())
+        order = [x for x in (cfg.get("reel_rotation") or []) if x in STYLES]
+        want = (lambda x: x in WINDOW_DESIGNS) if shape == "window" else (lambda x: x not in WINDOW_DESIGNS)
+        if want(st) or not any(want(x) for x in order):
+            return st
+        i = order.index(st) if st in order else -1
+        for k in range(1, len(order) + 1):
+            x = order[(i + k) % len(order)]
+            if want(x):
+                print(f"design rotation: {st} -> {x} (the picture is {shape})")
+                return x
+    except Exception as e:
+        print("design shape check skipped:", str(e)[:100])
+    return st
+
+
+def _loop_style(spec, page_key):
     """owner 18 Dec: reels alternate the designs in poster/config.json "reel_rotation" (A, FULL, FULLG) - never the same design twice in
     a row on a page (the last posted reel's design is read from poster/posted); a power cut always keeps the live design A"""
     try:
@@ -263,8 +306,10 @@ def rotation_style(spec, page_key):
                 break
         if pc is None:
             print("design rotation: no power-cut test found - live design A")
+            _KEEP.add(id(spec))
             return "A"
         if pc.is_power_cut(spec.get("cat"), spec.get("mini"), *(spec.get("hook") or [])):
+            _KEEP.add(id(spec))
             return "A"
         last, n = "", 0
         posted = Path(__file__).resolve().parent.parent / "poster" / "posted"
