@@ -1,13 +1,5 @@
 [
  {
-  "at": "2026-12-12T00:40:44+00:00",
-  "platform": "Instagram",
-  "page": "trichy",
-  "story": "RN-441",
-  "error": "upload refused (HTTP 400): {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
-  "next_try": "2026-12-12T00:50:44+00:00"
- },
- {
   "at": "2026-12-12T02:02:47+00:00",
   "platform": "Facebook",
   "page": "trichy",
@@ -2398,5 +2390,13 @@
   "story": "RN-571",
   "error": "Fact check: could not correct fact-check: Reel script does not state that National Banana Research Institute director Dr. R. Selvarajan chaired/led the inaugural session as reported in the article",
   "next_try": "2026-12-19T01:00:30+00:00"
+ },
+ {
+  "at": "2026-12-19T08:50:20+00:00",
+  "platform": "Instagram",
+  "page": "trichy",
+  "story": "RN-581",
+  "error": "upload refused (HTTP 400): {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
+  "next_try": "2026-12-19T09:00:20+00:00"
  }
 ]
