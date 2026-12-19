@@ -412,10 +412,10 @@ body{--h1max:150;--acc:#D7191F !important;--yellow:#FFD233;--navy:#0A0A0A}
 #hdr .sub{color:#0A0A0A;text-shadow:none}#hdr .src{color:#0A0A0A;background:#FFD233}
 #pin{top:318px;background:none;color:#0A0A0A;border-radius:0;border:0;padding:0;box-shadow:none;font:800 40px/1.2 'BT','NST'}#pin .ic{color:#D7191F}
 #mini{top:412px;left:48px;right:48px;box-shadow:0 10px 26px rgba(0,0,0,.3);background:#D7191F;color:#fff;border-left:12px solid #FFD233;padding:12px 26px 4px 22px;border-radius:0;text-shadow:none;font:800 42px/1.3 'BT','NST'}
-#hook{top:1342px;left:0;right:0}
-#hook::before{content:"முக்கியச் செய்தி";display:inline-block;background:#D7191F;color:#fff;font:800 38px/1.2 'BT','NST';padding:10px 26px 2px 48px}
-#hook .h1{display:block;font:800 60px/1.2 'BT','NST';-webkit-text-stroke:0;text-shadow:none;color:#0A0A0A;background:none;padding:10px 48px 0}
-#hook .h2{display:inline-block;margin:6px 0 0 48px;border-radius:0;background:#FFD233;color:#0A0A0A;font:800 48px/1.2 'BT','NST';padding:10px 26px 2px;box-shadow:none;border-left:10px solid #D7191F}
+#hook{top:1342px;left:30px;right:30px}
+#hook::before{content:"முக்கியச் செய்தி";display:inline-block;background:#D7191F;color:#fff;font:800 38px/1.2 'BT','NST';padding:10px 26px 2px 18px}
+#hook .h1{display:block;font:800 60px/1.2 'BT','NST';-webkit-text-stroke:0;text-shadow:none;color:#0A0A0A;background:none;padding:10px 18px 0}
+#hook .h2{display:inline-block;margin:6px 0 0 18px;border-radius:0;background:#FFD233;color:#0A0A0A;font:800 48px/1.2 'BT','NST';padding:10px 26px 2px;box-shadow:none;border-left:10px solid #D7191F}
 .card{border-radius:0;background:#fff;border-bottom:6px solid #D7191F;box-shadow:0 12px 30px rgba(0,0,0,.25)}.card .ico{background:#D7191F;color:#fff}.card .lb{color:#D7191F;font-family:'BT','NST'}.card .vl{color:#0A0A0A}
 #cap{left:48px;right:48px;top:1370px;height:262px}
 .ph{text-align:left;-webkit-text-stroke:0;text-shadow:none;font:800 62px/1.3 'BT','NST';color:#0A0A0A;background:none;padding:0;box-shadow:none}
@@ -430,6 +430,7 @@ body::before{content:"";position:fixed;inset:4px;z-index:46;pointer-events:none;
   linear-gradient(#FFD233,#FFD233) right top/150px 24px no-repeat,linear-gradient(#FFD233,#FFD233) right top/24px 150px no-repeat,
   linear-gradient(#FFD233,#FFD233) left bottom/150px 24px no-repeat,linear-gradient(#FFD233,#FFD233) left bottom/24px 150px no-repeat,
   linear-gradient(#FFD233,#FFD233) right bottom/150px 24px no-repeat,linear-gradient(#FFD233,#FFD233) right bottom/24px 150px no-repeat}
+#foot{bottom:52px !important}
 """
 
 # PAPER: newspaper look - cream masthead band, serif headline (owner 19 Dec sample)
