@@ -240,7 +240,7 @@ window.renderAt=function(t){old(t);try{let tc=0;for(const c of ch)if(c<=t)tc=c;
  if(act){const lb=act.querySelector('.lb'),vl=act.querySelector('.vl');
   mini.innerHTML='<span style="color:#D7191F">'+(lb?lb.textContent:'')+': </span>'+(vl?vl.textContent:'');}
  else if(mini.innerHTML!==orig) mini.innerHTML=orig;
- if(mini.dataset.fit!==mini.innerHTML){let f=38;mini.style.setProperty('font-size',f+'px','important');while(f>28&&mini.scrollHeight>mini.clientHeight+f*0.6){f-=2;mini.style.setProperty('font-size',f+'px','important')}if(mini.scrollHeight>mini.clientHeight+f*0.6){const lb=mini.querySelector('span');if(lb&&act)lb.remove();else{orig=E2(HL());mini.innerHTML=orig;}f=38;mini.style.setProperty('font-size',f+'px','important');while(f>28&&mini.scrollHeight>mini.clientHeight+f*0.6){f-=2;mini.style.setProperty('font-size',f+'px','important')}}if(!act&&mini.scrollHeight>mini.clientHeight+f*0.6){orig=E2((document.querySelector('#hook .h1')||{textContent:''}).textContent.trim());mini.innerHTML=orig;f=38;mini.style.setProperty('font-size',f+'px','important');while(f>28&&mini.scrollHeight>mini.clientHeight+f*0.6){f-=2;mini.style.setProperty('font-size',f+'px','important')}}mini.dataset.fit=mini.innerHTML}
+ if(mini.dataset.fit!==mini.innerHTML){let f=38;mini.style.setProperty('font-size',f+'px','important');while(f>28&&mini.scrollHeight>mini.clientHeight+f*0.6){f-=2;mini.style.setProperty('font-size',f+'px','important')}if(mini.scrollHeight>mini.clientHeight+f*0.6){const lb=mini.querySelector('span');if(lb&&act)lb.remove();else{orig=E2(HL());mini.innerHTML=orig;}f=38;mini.style.setProperty('font-size',f+'px','important');while(f>28&&mini.scrollHeight>mini.clientHeight+f*0.6){f-=2;mini.style.setProperty('font-size',f+'px','important')}}if(!act&&mini.scrollHeight>mini.clientHeight+f*0.6){orig=E2((document.querySelector('#hook .h1')||{textContent:''}).textContent.trim());mini.innerHTML=orig;f=38;mini.style.setProperty('font-size',f+'px','important');while(f>28&&mini.scrollHeight>mini.clientHeight+f*0.6){f-=2;mini.style.setProperty('font-size',f+'px','important')}}if(act&&mini.scrollHeight>mini.clientHeight+f*0.6){while(f>22&&mini.scrollHeight>mini.clientHeight+f*0.6){f-=2;mini.style.setProperty('font-size',f+'px','important')}}mini.dataset.fit=mini.innerHTML}
  if(t>=D.end_t){st.style.transform='';mini.style.removeProperty('opacity');mini.style.setProperty('transform','rotate(-3deg)','important');return}
  mini.style.setProperty('opacity','1','important');
  st.style.transformOrigin='50% 45%';
@@ -1317,11 +1317,27 @@ def cut_areas(spec, sents):
     return out
 
 
+def short_cat(cat, most=28):
+    """owner 19 Dec night: a long category ("மாநகராட்சி குடிநீர் விநியோகம் மற்றும் உள்கட்டமைப்பு") keeps its first whole words (the header
+    and the labels stay on one line) - never a cut word, never "..." """
+    words = str(cat or "").split()
+    out = []
+    for w in words:
+        if out and len(" ".join(out + [w])) > most:
+            break
+        out.append(w)
+    while len(out) > 1 and out[-1].strip(",") in ("மற்றும்", "and", "&"):
+        out.pop()
+    return " ".join(out).strip(" ,")
+
+
 def build_html(spec, *a, **k):
     """owner 19 Dec: the Photo Card design (PC) adds its card drop and card-strip script to the finished page"""
     try:
         if spec.get("location"):
             spec = dict(spec, location=short_place(spec["location"]))
+        if spec.get("cat") and len(str(spec["cat"])) > 28:
+            spec = dict(spec, cat=short_cat(spec["cat"]))
     except Exception:
         pass
     html_ = _build_html_page(spec, *a, **k)
@@ -1330,6 +1346,8 @@ def build_html(spec, *a, **k):
         st = rs(spec) if rs else (os.environ.get("REEL_STYLE") or (spec or {}).get("style") or "A").upper()
     except Exception:
         st = "A"
+    if st == "A" and html_.count("</style>") >= 1:      # owner 19 Dec night audit: a 3-line headline zooms down before it reaches the captions (1190)
+        html_ = html_.replace("</style>", "body{--hookbot:1170}</style>", 1)
     if html_.count("</body>") == 1:      # owner 19 Dec: the headline's way in takes turns
         html_ = html_.replace("</body>", HOOK_FX_JS.replace("__FX__", hook_fx(spec)) + "</body>", 1)
     if st == "PC" and html_.count("</body>") == 1:
