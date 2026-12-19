@@ -46,18 +46,17 @@ body{font-family:'NST','CT',sans-serif;color:#fff;position:relative}
 #flash{position:absolute;inset:0;z-index:7;background:#fff;opacity:0}
 /* top: story-style progress segments (one per sentence) */
 /* header */
-#hdr{position:absolute;left:48px;top:236px;z-index:30;display:flex;align-items:center;gap:22px}
+#hdr{position:absolute;left:48px;top:150px;z-index:30;display:flex;align-items:center;gap:22px}
 #plogo{position:absolute;right:48px;top:140px;width:128px;height:128px;border-radius:50%;border:4px solid #fff;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.5)}
 #foot{position:absolute;left:44px;bottom:28px;width:300px;height:auto;z-index:35;pointer-events:none;opacity:.92}
 #hdr .nm{font:800 50px/1.05 'BT','NST';text-shadow:0 3px 12px rgba(0,0,0,.7)}
 #hdr .sub{display:flex;align-items:center;gap:12px;margin-top:6px;font:700 30px 'NST','CT';color:#E8ECF5;text-shadow:0 2px 8px rgba(0,0,0,.8)}
-#hdr .nm{display:none}      /* owner 19 Dec: the page name sits in the top-right logo already - the place of the news leads instead */
 #hdr .tag{background:var(--acc);color:#fff;padding:4px 16px 0;border-radius:8px;font:800 28px 'NST','CT'}
 /* location pin (frame 1) */
-#pin{position:absolute;left:48px;top:150px;z-index:30;display:flex;align-items:center;gap:14px;max-width:830px;background:rgba(255,255,255,.96);color:var(--navy);
+#pin{position:absolute;left:48px;top:300px;z-index:30;display:flex;align-items:center;gap:14px;max-width:880px;background:rgba(255,255,255,.96);color:var(--navy);
   padding:12px 28px 8px 18px;border-radius:999px;font:800 40px/1.2 'NST','CT';box-shadow:0 10px 30px rgba(0,0,0,.45)}
 #pin .ic{font-size:40px;color:var(--acc);flex:none;margin-top:-4px}
-#pin span{display:block;white-space:normal;overflow-wrap:break-word;max-width:750px;line-height:1.25}
+#pin span{display:block;white-space:normal;overflow-wrap:break-word;max-width:800px;line-height:1.25}
 /* hook (first seconds) */
 #hook{position:absolute;left:48px;right:48px;top:560px;z-index:22;text-align:left;opacity:0}
 #hook .h1{font:900 104px/1.1 'CT','NST';color:#fff;-webkit-text-stroke:14px #000;paint-order:stroke fill;text-shadow:0 10px 30px rgba(0,0,0,.5)}
@@ -154,7 +153,7 @@ body{--h1max:150;--h1min:40;--hookbot:1630;--acc:#D7191F !important;--yellow:#FF
 #stage::after{content:"";position:absolute;left:0;right:0;top:1322px;bottom:0;z-index:6;background:#fff;border-top:22px solid #D7191F;box-shadow:none}
 #hdr .nm{font:800 54px/1.05 'BT','NST';color:#D7191F;text-shadow:none}
 #hdr .sub{color:#0A0A0A;text-shadow:none}#hdr .src{color:#0A0A0A;background:#FFD233}
-#hdr{top:262px}#pin{top:170px;background:none;color:#D7191F;border-radius:0;border:0;padding:0;box-shadow:none;font:800 52px/1.2 'BT','NST'}#pin .ic{color:#D7191F}
+#pin{top:318px;background:none;color:#0A0A0A;border-radius:0;border:0;padding:0;box-shadow:none;font:800 40px/1.2 'BT','NST'}#pin .ic{color:#D7191F}
 #mini{top:412px;left:58px;right:58px;box-shadow:0 10px 26px rgba(0,0,0,.3);background:#D7191F;color:#fff;border-left:12px solid #FFD233;padding:12px 26px 4px 22px;border-radius:0;text-shadow:none;font:800 42px/1.3 'BT','NST'}
 #hook{top:1368px;left:44px;right:44px}
 #hook::before{content:"முக்கியச் செய்தி";display:inline-block;background:#D7191F;color:#fff;font:800 34px/1.2 'BT','NST';padding:8px 24px 2px 16px}
@@ -181,7 +180,7 @@ body{--h1max:150;--h1min:40;--hookbot:1630;--acc:#D7191F !important;--yellow:#FF
 #stage::after{content:"";position:absolute;left:0;right:0;top:1322px;bottom:0;z-index:6;background:linear-gradient(180deg,#C8101A,#E3151B);border-top:22px solid #FFD233;box-shadow:none}
 #hdr .nm{font:800 54px/1.05 'BT','NST';color:#fff;text-shadow:none}
 #hdr .sub{color:#fff;text-shadow:none}#hdr .sub .tag{background:#fff;color:#D7191F}#hdr .src{color:#0A0A0A;background:#FFD233}
-#hdr{top:262px}#pin{top:170px;background:none;color:#0A0A0A;border-radius:0;border:0;padding:0;box-shadow:none;font:800 52px/1.2 'BT','NST';color:#fff}#pin .ic{color:#FFD233}
+#pin{top:318px;background:none;color:#0A0A0A;border-radius:0;border:0;padding:0;box-shadow:none;font:800 40px/1.2 'BT','NST';color:#fff}#pin .ic{color:#FFD233}
 #mini{top:412px;left:58px;right:58px;box-shadow:0 10px 26px rgba(0,0,0,.3);background:#fff;color:#0A0A0A;border-left:12px solid #D7191F;padding:12px 26px 4px 22px;border-radius:0;text-shadow:none;font:800 42px/1.3 'BT','NST'}
 #hook{top:1368px;left:44px;right:44px}
 #hook::before{content:"முக்கியச் செய்தி";display:inline-block;background:#FFD233;color:#0A0A0A;font:800 34px/1.2 'BT','NST';padding:8px 24px 2px 16px}
