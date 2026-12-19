@@ -20,18 +20,33 @@ class PhotoCard(unittest.TestCase):
     def test_no_text_over_picture(self):
         css = reel4.STYLES["PC"]
         self.assertIn(".card,#sum{visibility:hidden !important}", css)
-        self.assertIn("#mini{top:1218px", css)
+        self.assertIn("#mini{top:1242px", css)
 
     def test_colours_and_text_style(self):
         css = reel4.STYLES["PC"]
         self.assertIn("#hook .h1{color:#FFD233", css)
         self.assertIn("text-align:center", css)
+        self.assertIn("border-width:28px 28px 156px 28px", css)      # owner 19 Dec: a wider white strip, a bigger photo
         self.assertIn("rgba(110,0,0", css)
         self.assertIn("box-shadow:0 0 0 2400px #D7191F", css)
 
     def test_drop_script_only_for_pc(self):
         src = (ROOT / "reel" / "reel4.py").read_text()
-        self.assertIn('if reel_style(spec) == "PC" and html_.count("</body>") == 1:', src)
+        self.assertIn('if st == "PC" and html_.count("</body>") == 1:', src)
+        self.assertIn('globals().get("reel_style")', src)      # owner 19 Dec: Namakkal / Coimbatore have no reel_style()
+
+    def test_pc_page_gets_the_script(self):
+        import os
+        os.environ["REEL_STYLE"] = "PC"
+        try:
+            old = reel4._build_html_page
+            reel4._build_html_page = lambda spec, *a, **k: "<html><body>x</body></html>"
+            out = reel4.build_html({"story": "RN-1"}, [], [], [], 0, 0, 0, {})
+        finally:
+            reel4._build_html_page = old
+            del os.environ["REEL_STYLE"]
+        self.assertIn("const ch=[0]", out)
+        self.assertEqual(out.count("</body>"), 1)
         self.assertIn("mini.style.setProperty('opacity','1','important')", reel4.PC_JS)
         self.assertEqual(reel4.PC_JS.count("<script>"), 1)
 
