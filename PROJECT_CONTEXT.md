@@ -88,6 +88,10 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-19 | `00b07d0` | tests check: install playwright so the reel design tests can import the renderer |
+| 2026-12-19 | `55d94ef` | powercut: notices written |
+| 2026-12-19 | `8ba0bc6` | stories shared / Instagram pause |
+| 2026-12-19 | `9db2b1f` | stories shared / Instagram pause |
 | 2026-12-19 | `e1af307` | Photo Card review: a long headline stays under the card (no !important top), takes 2 lines instead of a tiny zoom |
 | 2026-12-19 | `f5f256a` | autofix: corrected held news |
 | 2026-12-19 | `e343041` | stories shared / Instagram pause |
@@ -114,8 +118,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-19 | `40961e3` | stories shared / Instagram pause |
 | 2026-12-19 | `21f998b` | autofix: corrected held news |
 | 2026-12-19 | `72b887d` | stories shared / Instagram pause |
-| 2026-12-19 | `59eaf90` | stories shared / Instagram pause |
-| 2026-12-19 | `47238db` | stories shared / Instagram pause |
-| 2026-12-19 | `4eb76f0` | Reels: the place of the news leads the top left; the page name stays in the top-right logo only |
-| 2026-12-19 | `861e4a5` | powercut: notices written |
 <!-- recent-changes:end -->
