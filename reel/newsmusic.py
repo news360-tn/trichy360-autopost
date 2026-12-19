@@ -43,7 +43,7 @@ MOODS = {
 }
 
 POWER = re.compile(r"power ?cut|shut ?down|மின் ?தடை|மின்தடை|மின் ?நிறுத்த|மின்வெட்டு|பவர் ?கட்", re.I)
-DEATH = re.compile(r"உயிரிழ|பலி|மரணம்|இறப்பு|இறந்த|சடலம்|சடலமாக|தற்கொலை|கொலை|உடல் மீட்பு|death|dies|died|dead|body found|suicide|murder", re.I)
+DEATH = re.compile(r"உயிரிழ|காலமா|இரங்கல்|அஞ்சலி|பலி|மரணம்|இறப்பு|இறந்த|சடலம்|சடலமாக|தற்கொலை|கொலை|உடல் மீட்பு|death|dies|died|dead|body found|suicide|murder", re.I)
 SERIOUS = re.compile(r"கைது|திருட்டு|கொள்ளை|விபத்து|மோதி|தாக்குதல்|மோசடி|கஞ்சா|போதை|பறிமுதல்|வழக்கு|போலீ|crime|arrest|theft|robbery|"
                      r"accident|crash|attack|fraud|seiz", re.I)
 INFO = re.compile(r"முகாம்|வேலைவாய்ப்பு|வேலை வாய்ப்பு|திட்டம்|விண்ணப்ப|பயிற்சி|தேர்வு|உதவித்தொகை|சேர்க்கை|ஆட்சேர்ப்பு|camp|job|scheme|"
@@ -242,6 +242,36 @@ def envelope(levels, total, duck_db, pause_db, end_t=None, hop=0.01, thr_db=-45.
     return out
 
 
+def user_bed(total, mood, var=0, news_id=None):
+    """owner 19 Dec night: a track in reel/music/<mood>/ (the CC0 Freesound set, or the owner's own mp3 / wav) for this mood - the
+    news number picks one when there are several (every track gets its turn); looped to the reel's length with a soft fade at the
+    loop; None when there is none"""
+    try:
+        fs = sorted(p for p in (HERE / "music" / mood).glob("*") if p.suffix.lower() in (".mp3", ".wav", ".m4a", ".ogg"))
+        if not fs:
+            return None
+        m = re.search(r"(\d+)$", str(news_id or ""))
+        f = fs[(int(m.group(1)) if m else var) % len(fs)]
+        r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(f), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True)
+        y = np.frombuffer(r.stdout, dtype="<f4").astype(float)
+        if len(y) < SR:
+            return None
+        n = int(total * SR)
+        out = np.zeros(n)
+        k, xf = 0, int(0.5 * SR)
+        while k < n:
+            seg = y[:min(len(y), n - k)].copy()
+            if k > 0:
+                seg[:xf] *= np.linspace(0, 1, min(xf, len(seg)))
+            out[k:k + len(seg)] += seg
+            k += len(y) - xf
+        print("background music: track", f.name)
+        return out
+    except Exception as e:
+        print("music track skipped:", str(e)[:100])
+        return None
+
+
 def add_music(work, total, end_t=None, mood=None, news_id=None):
     """mix the mood's music under work/mix.wav (the voice + effects) in place; returns a short report, or '' when off / failed"""
     c = cfg()
@@ -254,7 +284,16 @@ def add_music(work, total, end_t=None, mood=None, news_id=None):
         mood = mood or os.environ.get("REEL_MUSIC_MOOD") or "calm"
         mood = mood if mood in MOODS else "calm"
         var = variant_for(news_id or os.environ.get("REEL_MUSIC_ID") or work.name, int(c["variants"]))
-        bed = make(total, mood, var)
+        bed = user_bed(total, mood, var, news_id or os.environ.get("REEL_MUSIC_ID"))      # owner 19 Dec night: a real track for this mood (reel/music/<mood>/), else our own
+        if bed is None:
+            bed = make(total, mood, var)
+        try:      # owner 19 Dec night: a quiet ticking clock under power-cut (alert) and crime / accident (serious) news (reel/newsfx.py)
+            import newsfx
+            if mood in newsfx.TICK_MOODS and newsfx.on():
+                tk = newsfx.ticks(total, 0.6)
+                bed = bed / max(1e-6, np.abs(bed).max()) + tk[:len(bed)] * 0.32
+        except Exception as e:
+            print("ticking clock skipped:", str(e)[:100])
         if end_t and 0 < end_t < total - 0.3:      # the soft end-card sting, inside the music (ducked like the rest)
             s = sting(mood, var)
             k = int(end_t * SR)

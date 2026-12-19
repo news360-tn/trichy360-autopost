@@ -335,7 +335,7 @@ def st_label(spec):
 
 
 # owner 19 Dec: in D and E the headline and the captions share the footer band - captions wait until the headline is gone
-HOOK_CLEAN = {"D", "E", "FULL", "FULLG", "PC", "ST"}      # owner 19 Dec review: a long FULL / FULLG headline ran into the captions
+HOOK_CLEAN = {"A", "D", "E", "FULL", "FULLG", "PC", "ST"}      # owner 19 Dec night: one thing on screen at a time - A too;      # owner 19 Dec review: a long FULL / FULLG headline ran into the captions
 
 
 
@@ -365,6 +365,42 @@ def reel_style(spec):
         pass
     st = (os.environ.get("REEL_STYLE") or spec.get("style") or cfg or "A").upper()
     return st if st in STYLES else "A"      # owner 18 Dec: an old style name (B, C, P, BR ...) is the live design A
+
+
+# owner 19 Dec night: the design suits the news (mood from newsmusic.mood_for - the same mood the music takes):
+#   death / condolence  -> calm, sober designs (white window D, card PC, soft FULLG) - never the loud red ones
+#   crime / accident    -> urgent red designs (FULL, ST studio, E)
+#   camp / jobs / scheme-> clear "information" designs (D, PC, ST, FULLG)
+#   the rest            -> every design takes turns; a power cut keeps its own design H (A + the power-cut look)
+# poster/config.json "design_fit" {mood: [letters]} overrides a list; "design_fit": false turns the matching off
+DESIGN_FIT = {"gentle": ["D", "PC", "FULLG"], "serious": ["FULL", "ST", "E", "A"], "info": ["D", "PC", "ST", "FULLG", "A"]}
+
+
+def design_mood(spec):
+    """the mood of the news (alert / gentle / serious / info / calm) from its category, one-line story and headline; "" when unknown"""
+    try:
+        import newsmusic
+        return newsmusic.mood_for(" ".join(str(x) for x in [(spec or {}).get("cat"), (spec or {}).get("mini"), *((spec or {}).get("hook") or [])] if x))
+    except Exception:
+        return ""
+
+
+def fit_pool(pool, spec, cfg):
+    """the designs of the pool that suit this news (the whole pool when none of them does, or the matching is off)"""
+    fit = cfg.get("design_fit", True)
+    if fit is False:
+        return pool
+    table = dict(DESIGN_FIT)
+    if isinstance(fit, dict):
+        table.update({k: v for k, v in fit.items() if isinstance(v, list)})
+    mood = design_mood(spec)
+    want = table.get(mood)
+    if not want:
+        return pool
+    got = [x for x in pool if x in want]
+    if got:
+        print(f"design fit: {mood} news -> {'/'.join(got)}")
+    return got or pool
 
 
 WINDOW_DESIGNS = ("D", "E", "PC", "ST")      # owner 19 Dec: PC shows the middle of the picture in a wide card
@@ -417,6 +453,7 @@ def rotation_style(spec, page_key):
         if num is not None and len(order) >= 2:      # owner 19 Dec: reels made together in one run all got the same design (FULL, FULL, FULL)
             pool = ([x for x in order if x in WINDOW_DESIGNS] if shape == "window" else
                     [x for x in order if x not in WINDOW_DESIGNS] if shape == "tall" else order) or order
+            pool = fit_pool(pool, spec, cfg)
             x = pool[num % len(pool)]
             print(f"design rotation: {x} (news {num}, picture {shape or 'square'})")
             return x
@@ -1242,7 +1279,7 @@ NEWS_TK_JS = """<script>(function(){const old=window.renderAt;const L=__LIST__;i
 const tk=document.createElement('div');tk.id='nwtk';if(__PC__)tk.className='pc';tk.innerHTML='<div class="lb">__LABEL__</div><div class="tx"></div>';document.body.appendChild(tk);
 const tx=tk.querySelector('.tx');const E=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;');const one=L.map(E).join('<b>•</b>')+'<b>•</b>';tx.innerHTML=one+one+one+one;
 window.renderAt=function(t){old(t);try{const hide=document.getElementById('adbox')||document.getElementById('hb');
- tk.style.opacity=(hide||t>=D.end_t)?0:Math.min(1,t/0.3);
+ tk.style.opacity=(hide||t>=D.end_t||t<D.hook_end-0.05)?0:Math.min(1,(t-D.hook_end+0.05)/0.3);
  const w=tx.scrollWidth/4||1;tx.style.transform='translateX('+(-((t*__SPEED__)%w)).toFixed(1)+'px)';}catch(e){}};})();</script>"""
 PCUT_CSS = """
 #shade{background:radial-gradient(ellipse 85% 70% at 50% 45%,rgba(0,0,0,0) 45%,rgba(150,10,18,.55) 80%,rgba(120,6,14,.85) 100%),linear-gradient(180deg,rgba(20,10,10,.5) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 60%,rgba(20,10,10,.6) 100%) !important}      /* owner 19 Dec night: chose #6 - the picture clear in the middle, red edges */
@@ -1366,7 +1403,7 @@ def build_html(spec, *a, **k):
             items = (cut_areas(spec, sents_) or own_details(spec, sents_)) if cut_ else own_details(spec, sents_)
             if st != "ST" and items:      # Studio has its own ticker (this news's facts)
                 lab = "மின் தடை பகுதிகள்" if cut_ else "செய்தி சுருக்கம்"
-                html_ = html_.replace("</style>", NEWS_TK_CSS + ("#cap{top:1350px !important;height:200px !important}body{--hookbot:1560 !important}" if st in ("FULL", "FULLG") else "") + "</style>", 1)
+                html_ = html_.replace("</style>", NEWS_TK_CSS + "#mini{display:none !important}" + ("#cap{top:1350px !important;height:200px !important}body{--hookbot:1560 !important}" if st in ("FULL", "FULLG") else "") + "</style>", 1)
                 html_ = html_.replace("</body>", NEWS_TK_JS.replace("__LIST__", json.dumps(items, ensure_ascii=False)).replace("__PC__", "true" if cut_ else "false")
                                       .replace("__LABEL__", E(lab)).replace("__SPEED__", "115" if cut_ else "125") + "</body>", 1)
     except Exception as e:
@@ -1609,7 +1646,32 @@ def main(spec_path, out_mp4, page_key="trichy"):
         pass
     V3.MUSIC_MOOD = news_mood(spec)
     print("background music:", V3.MUSIC_MOOD or "off")
-    V3.build_audio(work, starts, shots, [dict(s, fact="") for s in sents], total)
+    _am = V3.add_music
+    try:      # owner 19 Dec night: TV-news sound effects (reel/newsfx.py) - the headline's way in has its own sound, a power cut a zap
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import newsfx, newsmusic
+        cut_ = is_cut_news(spec)
+        mood_ = "alert" if cut_ else (os.environ.get("REEL_MUSIC_MOOD") or newsmusic.mood_for(" ".join(
+            [str(spec.get("cat") or ""), str(spec.get("mini") or "")] + [str(h or "") for h in (spec.get("hook") or [])])))
+        if not os.environ.get("REEL_MUSIC_MOOD"):
+            os.environ["REEL_MUSIC_MOOD"] = mood_
+        if not os.environ.get("REEL_MUSIC_ID") and spec.get("story"):
+            os.environ["REEL_MUSIC_ID"] = str(spec["story"])
+        fx_ = hook_fx(spec)
+
+        taps_ = [float(g.get("a")) for g in caps if isinstance(g, dict) and g.get("a") is not None and float(g.get("a")) >= hook_end]
+        dings_ = [float(s_["a"]) + 0.1 for s_ in sents if s_.get("fact") and s_.get("a") is not None and float(s_["a"]) >= hook_end]
+
+        def _with_fx(work_, total_, _am=_am):
+            newsfx.add(work_, total_, fx_, mood_, cut_, taps=taps_, dings=dings_)
+            _am(work_, total_)
+        V3.add_music = _with_fx
+    except Exception as e:
+        print("news sound effects not set:", str(e)[:120])
+    try:
+        V3.build_audio(work, starts, shots, [dict(s, fact="") for s in sents], total)
+    finally:
+        V3.add_music = _am
     page = work / "reel4.html"
     page_html = live360.add(clock360.add(build_html(spec, shots, sents, caps, hook_end, end_t, total, R.PAGE)), spec)
     print("reel design: A")

@@ -15,7 +15,7 @@ SRC = (ROOT / "reel" / "reel4.py").read_text(encoding="utf-8")
 class FullHookFit(unittest.TestCase):
     def test_captions_wait_for_the_headline(self):
         self.assertTrue({"FULL", "FULLG"} <= reel4.HOOK_CLEAN)
-        self.assertNotIn("A", reel4.HOOK_CLEAN)
+        self.assertIn("A", reel4.HOOK_CLEAN)      # owner 19 Dec night: one thing on screen at a time - A waits too
 
     def test_box_has_room_and_text_shrinks(self):
         for k in ("FULL", "FULLG"):
