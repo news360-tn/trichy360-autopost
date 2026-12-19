@@ -44,14 +44,14 @@ class PowerCutDesign(unittest.TestCase):
         self.assertEqual(d["letter"], "H")
         import reel4
         self.assertNotIn("PCUT", reel4.design_order(CFG))     # never in the loop: only on power-cut news
-        self.assertTrue(reel4.power_design_on(CFG))      # owner 19 Dec night: checked and chosen (natural picture, no colour wash)
+        self.assertTrue(reel4.power_design_on(CFG))      # owner 19 Dec night: checked and chosen (#6, red edges)
         self.assertFalse(reel4.power_design_on({"reel_designs": {"PCUT": {"on": False}}}))
 
     def test_look(self):
         import reel4
         self.assertIn("மின் தடை அறிவிப்பு", reel4.PCUT_CSS)
         self.assertIn("repeating-linear-gradient(-45deg,#FFD233 0 16px,#D7191F", reel4.NEWS_TK_CSS)      # the power-cut ticker edge
-        self.assertIn("no colour wash", reel4.PCUT_CSS)      # owner: the picture as it is
+        self.assertIn("chose #6", reel4.PCUT_CSS)      # owner: clear picture in the middle, red edges
         self.assertNotIn("pcbar", reel4.PCUT_JS + reel4.PCUT_CSS)      # owner: no stripe line at the top
         for css in (reel4.PCUT_CSS, reel4.NEWS_TK_CSS):      # owner: red / yellow / white / blue only - no black
             self.assertNotIn("#111", css)

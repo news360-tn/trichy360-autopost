@@ -1245,7 +1245,7 @@ window.renderAt=function(t){old(t);try{const hide=document.getElementById('adbox
  tk.style.opacity=(hide||t>=D.end_t)?0:Math.min(1,t/0.3);
  const w=tx.scrollWidth/4||1;tx.style.transform='translateX('+(-((t*__SPEED__)%w)).toFixed(1)+'px)';}catch(e){}};})();</script>"""
 PCUT_CSS = """
-#shade{background:linear-gradient(180deg,rgba(20,10,10,.62) 0%,rgba(20,10,10,.12) 22%,rgba(20,10,10,0) 38%,rgba(20,10,10,0) 55%,rgba(20,10,10,.45) 72%,rgba(20,10,10,.82) 100%) !important}      /* owner 19 Dec night: no colour wash - the picture as it is, the red / yellow / white parts carry the look */
+#shade{background:radial-gradient(ellipse 85% 70% at 50% 45%,rgba(0,0,0,0) 45%,rgba(150,10,18,.55) 80%,rgba(120,6,14,.85) 100%),linear-gradient(180deg,rgba(20,10,10,.5) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 60%,rgba(20,10,10,.6) 100%) !important}      /* owner 19 Dec night: chose #6 - the picture clear in the middle, red edges */
 #hook::before{content:"⚡ மின் தடை அறிவிப்பு";display:table;margin-bottom:22px;background:linear-gradient(90deg,#B5121B,#D7191F);color:#fff;font:900 42px/1 'BT','NST';padding:18px 28px 10px 22px;border-left:20px solid #FFD233;border-radius:0 14px 14px 0;box-shadow:0 0 calc(var(--pg,0.5)*34px) rgba(255,200,0,.75),0 10px 26px rgba(80,0,0,.5)}
 #hook .h1{color:#FFD233;-webkit-text-stroke:14px #7A0A10}
 #hook .h2{background:#fff;color:#D7191F;border-left:14px solid #FFD233}
