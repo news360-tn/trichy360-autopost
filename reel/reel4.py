@@ -1162,6 +1162,7 @@ window.renderAt=function(t){{
 function fitEl(el,maxH,min){{let fs=parseFloat(getComputedStyle(el).fontSize),n=0;while((el.scrollWidth>el.clientWidth+1||el.offsetHeight>maxH)&&fs>min&&n++<60){{fs-=2;el.style.fontSize=fs+'px';}}}}
 window.fitAll=function(){{
   document.querySelectorAll('.ph').forEach(e=>fitEl(e,200,58));
+  document.querySelectorAll('.ph').forEach(e=>{{const cs=getComputedStyle(e),W=()=>e.clientWidth-parseFloat(cs.paddingRight)+1;let fs=parseFloat(cs.fontSize),n=0;while(fs>40&&n++<40&&[...e.querySelectorAll('span')].some(s=>s.offsetLeft+s.offsetWidth>W())){{fs-=2;e.style.fontSize=fs+'px';}}}});      /* owner 19 Dec: one very long word shrinks the line, never runs under the icons */
   document.querySelectorAll('.card .vl').forEach(e=>fitEl(e,200,34));
   const V=(n,d)=>parseFloat(getComputedStyle(document.body).getPropertyValue(n))||d;
   fitEl(document.querySelector('#hook .h1'),V('--h1max',360),V('--h1min',56)); fitEl(document.querySelector('#hook .h2'),V('--h2max',210),V('--h2min',48)); if(document.querySelector('#hook .h3'))fitEl(document.querySelector('#hook .h3'),150,26);
