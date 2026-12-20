@@ -1,0 +1,96 @@
+name: pcpages
+# owner 20 Dec: Madurai 360, Ranipet 360, Kallakurichi 360 - POWER-CUT notices only, posted to each page's Instagram + Facebook from this
+# repository (poster/pcpages.py). A page runs only when poster/pcpages.json switches it on AND its secrets FB_PAGE_ID_<PAGE> /
+# FB_TOKEN_<PAGE> are set; while no page is live the job stops after the first check (nothing installed, nothing made).
+on:
+  schedule:
+    - cron: "5 0-16/2 * * *"      # 05:35, 07:35 ... 21:35 IST
+    - cron: "35 1-15/2 * * *"     # 07:05, 09:05 ... 21:05 IST
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: "1 = make the reel only, post nothing"
+        default: "0"
+      page:
+        description: "one page only (madurai / ranipet / kallakurichi); empty = every live page"
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: pcpages
+  cancel-in-progress: false
+jobs:
+  pcpages:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      PCPAGES_DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry || '0' }}
+      PAGE_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.page || '' }}
+      FB_PAGE_ID_MADURAI: ${{ secrets.FB_PAGE_ID_MADURAI }}
+      FB_TOKEN_MADURAI: ${{ secrets.FB_TOKEN_MADURAI }}
+      FB_PAGE_ID_RANIPET: ${{ secrets.FB_PAGE_ID_RANIPET }}
+      FB_TOKEN_RANIPET: ${{ secrets.FB_TOKEN_RANIPET }}
+      FB_PAGE_ID_KALLAKURICHI: ${{ secrets.FB_PAGE_ID_KALLAKURICHI }}
+      FB_TOKEN_KALLAKURICHI: ${{ secrets.FB_TOKEN_KALLAKURICHI }}
+      SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_BUCKET: news360-media
+      R2_PUBLIC_URL: https://pub-ec316fa6a94f404c993596355ad19128.r2.dev
+      TA_MODEL: ${{ github.workspace }}/reel/models/ta
+    steps:
+      - uses: actions/checkout@v5
+        with: {ref: main}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: reel/requirements.txt
+      - name: Is any page live?
+        id: gate
+        run: |
+          pip install -q requests==2.32.5
+          if [ "$PCPAGES_DRY" = "1" ] && [ -n "$PAGE_ONLY" ]; then echo "live=1" >> "$GITHUB_OUTPUT"; else python poster/pcpages.py live $PAGE_ONLY | tail -1 >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-node@v4
+        if: steps.gate.outputs.live != '0'
+        with:
+          node-version: "20"
+      - name: Browser (cached)
+        if: steps.gate.outputs.live != '0'
+        uses: actions/cache@v5
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-chromium-${{ hashFiles('reel/requirements.txt') }}
+      - name: Install
+        if: steps.gate.outputs.live != '0'
+        timeout-minutes: 25
+        run: |
+          ffmpeg_github() {
+            U=https://github.com/BtbN/FFmpeg-Builds/releases/download/latest
+            line=$(curl -sfL --max-time 30 $U/checksums.sha256 | grep -E '  ffmpeg-n[0-9.]+-latest-linux64-gpl-[0-9.]+\.tar\.xz$' | sort -k2 -V | tail -1) &&
+            [ -n "$line" ] && f=${line##* } && cd /tmp &&
+            curl -sfL --max-time 180 --retry 2 -o "$f" "$U/$f" && echo "$line" | sha256sum -c --quiet - &&
+            tar xf "$f" && sudo cp /tmp/ffmpeg-*/bin/ffmpeg /tmp/ffmpeg-*/bin/ffprobe /usr/local/bin/ && cd - >/dev/null
+          }
+          { command -v ffmpeg >/dev/null || ffmpeg_github || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }; }
+          pip install --timeout 60 torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install --timeout 60 -r reel/requirements.txt googlenewsdecoder==0.2.2
+          python -m playwright install chromium
+          python -c "from playwright.sync_api import sync_playwright as s; p=s().start(); p.chromium.launch().close(); p.stop()" || sudo "$(command -v python)" -m playwright install-deps chromium
+          (cd kit && npm install --no-audit --no-fund)
+      - name: Find, make and post the power cuts
+        if: steps.gate.outputs.live != '0'
+        run: python -u poster/pcpages.py run $PAGE_ONLY
+      - name: Save what is posted (a cut is never posted twice)
+        if: always() && steps.gate.outputs.live != '0' && env.PCPAGES_DRY != '1'
+        run: |
+          git config user.name "news360-bot"; git config user.email "news360-bot@users.noreply.github.com"
+          [ -d poster/pcpages_state ] && git add -f poster/pcpages_state
+          for f in poster/prebuilt/_direct_madurai.json poster/prebuilt/_direct_ranipet.json poster/prebuilt/_direct_kallakurichi.json; do [ -f "$f" ] && git add -f "$f"; done
+          git diff --cached --quiet || git commit -qm "pcpages: power cuts posted" || true
+          bash tools/push_state.sh || true
+      - name: Fail if the state was not saved (GitHub then e-mails the owner)
+        if: always() && env.STATE_NOT_SAVED != ''
+        run: |
+          echo "::error::state not saved - another run kept saving at the same time. Files: $STATE_NOT_SAVED"; exit 1

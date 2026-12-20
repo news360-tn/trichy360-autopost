@@ -1022,6 +1022,7 @@ def english_outro(work, idx, voice):
                     txt = str(cfg["reel_voice"]["outro_text"])
             except Exception:
                 pass
+            txt = os.environ.get("REEL_OUTRO_EN") or txt      # owner 20 Dec: the power-cut-only pages (poster/pcpages.py) say their own name
             subprocess.run([sys.executable, "-m", "edge_tts", "--voice", voice, "--rate=+0%", "--text", txt, "--write-media", str(mp3)], check=True, timeout=60)
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(mp3), "-af",
                         "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,"

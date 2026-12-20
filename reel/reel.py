@@ -20,6 +20,14 @@ ICONS = NM / "@fortawesome" / "fontawesome-free" / "svgs" / "solid"
 PAGES = {
     "trichy": {"logo": "logo_trichy.png", "name": "திருச்சி 360", "handle": "trichy360.official", "tagline": "நம்ம திருச்சி செய்திகள்", "follow": "திருச்சி மாவட்டச்<br>செய்திகளுக்கு",
                    "ticker": "திருச்சி 360  •  திருச்சி மாவட்டச் செய்திகள்  •  Follow செய்யுங்கள்", "footer": "footer_trichy.png", "hashtag": "#Trichy360"},
+    # owner 20 Dec: three power-cut-only pages run from this repository (poster/pcpages.py, poster/pcpages.json)
+    "madurai": {"logo": "logo_madurai.png", "name": "மதுரை 360", "handle": "madurai360.official", "tagline": "நம்ம மதுரை செய்திகள்", "follow": "மதுரை மாவட்டச்<br>செய்திகளுக்கு",
+                "ticker": "மதுரை 360  •  மதுரை மாவட்ட மின்தடை அறிவிப்புகள்  •  Follow செய்யுங்கள்", "footer": "footer_trichy.png", "hashtag": "#Madurai360"},
+    "ranipet": {"logo": "logo_ranipet.png", "name": "ராணிப்பேட்டை 360", "handle": "ranipet360.official", "tagline": "நம்ம ராணிப்பேட்டை செய்திகள்", "follow": "ராணிப்பேட்டை மாவட்டச்<br>செய்திகளுக்கு",
+                "ticker": "ராணிப்பேட்டை 360  •  ராணிப்பேட்டை மாவட்ட மின்தடை அறிவிப்புகள்  •  Follow செய்யுங்கள்", "footer": "footer_trichy.png", "hashtag": "#Ranipet360"},
+    "kallakurichi": {"logo": "logo_kallakurichi.png", "name": "கள்ளக்குறிச்சி 360", "handle": "kallakurichi360.official", "tagline": "நம்ம கள்ளக்குறிச்சி செய்திகள்",
+                     "follow": "கள்ளக்குறிச்சி மாவட்டச்<br>செய்திகளுக்கு",
+                     "ticker": "கள்ளக்குறிச்சி 360  •  கள்ளக்குறிச்சி மாவட்ட மின்தடை அறிவிப்புகள்  •  Follow செய்யுங்கள்", "footer": "footer_trichy.png", "hashtag": "#Kallakurichi360"},
 }
 PAGE = PAGES["trichy"]
 LOGO = KIT / PAGE["logo"]

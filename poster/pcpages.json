@@ -1,0 +1,53 @@
+{
+  "note": "owner 20 Dec: three new Instagram + Facebook pages that post POWER-CUT notices ONLY, run from this repository (no new repository). poster/pcpages.py finds the notices of each page's district, makes the same power-cut reel as Trichy 360 (same sound, effects, colour, the owner's power-cut pictures, every area name, at most 88 s) and posts it to the page's Instagram and Facebook. A page runs only when \"on\" here is true AND its two GitHub secrets FB_PAGE_ID_<PAGE> / FB_TOKEN_<PAGE> are set. Everything is OFF until the owner adds the secrets and says go.",
+  "on": false,
+  "max_per_run": 2,
+  "daily_max": 10,
+  "same_day_until_hour": 14,
+  "pages": {
+    "madurai": {
+      "on": false,
+      "label": "மதுரை 360",
+      "district_ta": "மதுரை",
+      "district_en": "Madurai",
+      "section_names": ["மதுரை"],
+      "dinamalar": "tamil-nadu-district-news-madurai",
+      "url_words": ["madurai"],
+      "towns_ta": ["மதுரை", "மேலூர்", "உசிலம்பட்டி", "திருமங்கலம்", "பேரையூர்", "வாடிப்பட்டி", "சோழவந்தான்", "அலங்காநல்லூர்", "திருப்பரங்குன்றம்",
+                   "ஒத்தக்கடை", "கொட்டாம்பட்டி", "செல்லம்பட்டி", "சமயநல்லூர்", "அவனியாபுரம்", "பாலமேடு", "கள்ளிக்குடி", "கல்லுப்பட்டி", "எழுமலை",
+                   "தல்லாகுளம்", "கோரிப்பாளையம்", "ஆனையூர்", "பசுமலை", "விளாங்குடி", "கூடல்நகர்", "மாட்டுத்தாவணி", "சிம்மக்கல்",
+                   "பெத்தானியாபுரம்", "செல்லூர்", "நாகமலைபுதுக்கோட்டை", "கருப்பாயூரணி", "வண்டியூர்", "அரசரடி"],
+      "follow": "மேலும் மின்தடை செய்திகளுக்கு மதுரை த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+      "outro_en": "Follow Madurai Three Sixty for power cut updates.",
+      "hashtags": ["#Madurai360", "#Madurai", "#மதுரை", "#PowerCut", "#மின்தடை"]
+    },
+    "ranipet": {
+      "on": false,
+      "label": "ராணிப்பேட்டை 360",
+      "district_ta": "ராணிப்பேட்டை",
+      "district_en": "Ranipet",
+      "section_names": ["ராணிப்பேட்டை"],
+      "dinamalar": "tamil-nadu-district-news-ranipet",
+      "url_words": ["ranipet", "ranipettai"],
+      "towns_ta": ["ராணிப்பேட்டை", "வாலாஜா", "வாலாஜாபேட்டை", "ஆற்காடு", "அரக்கோணம்", "சோளிங்கர்", "நெமிலி", "காவேரிப்பாக்கம்", "கலவை", "திமிரி",
+                   "பனப்பாக்கம்", "மேல்விஷாரம்", "அம்மூர்", "தக்கோலம்", "பாணாவரம்", "சிப்காட்", "முகுந்தராயபுரம்", "வளையாத்தூர்", "திருவலம்"],
+      "follow": "மேலும் மின்தடை செய்திகளுக்கு ராணிப்பேட்டை த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+      "outro_en": "Follow Ranipet Three Sixty for power cut updates.",
+      "hashtags": ["#Ranipet360", "#Ranipet", "#ராணிப்பேட்டை", "#PowerCut", "#மின்தடை"]
+    },
+    "kallakurichi": {
+      "on": false,
+      "label": "கள்ளக்குறிச்சி 360",
+      "district_ta": "கள்ளக்குறிச்சி",
+      "district_en": "Kallakurichi",
+      "section_names": ["கள்ளக்குறிச்சி"],
+      "dinamalar": "tamil-nadu-district-news-kallakurichi",
+      "url_words": ["kallakurichi", "kallakuruchi"],
+      "towns_ta": ["கள்ளக்குறிச்சி", "உளுந்தூர்பேட்டை", "சின்னசேலம்", "சங்கராபுரம்", "திருக்கோவிலூர்", "ரிஷிவந்தியம்", "தியாகதுருகம்", "வாணாபுரம்",
+                   "மணலூர்பேட்டை", "கல்வராயன்மலை", "எலவனாசூர்கோட்டை", "திருநாவலூர்", "வடக்கனந்தல்", "கச்சிராயபாளையம்", "நைனார்பாளையம்", "அரகண்டநல்லூர்"],
+      "follow": "மேலும் மின்தடை செய்திகளுக்கு கள்ளக்குறிச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+      "outro_en": "Follow Kallakurichi Three Sixty for power cut updates.",
+      "hashtags": ["#Kallakurichi360", "#Kallakurichi", "#கள்ளக்குறிச்சி", "#PowerCut", "#மின்தடை"]
+    }
+  }
+}

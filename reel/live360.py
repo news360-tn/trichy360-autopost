@@ -176,7 +176,7 @@ def add(page_html, spec):
         hook_end, end_t = float(D["hook_end"]), float(D["end_t"])
         map_a = round(hook_end + 0.3, 2)
         map_b = round(min(map_a + MAP_S, end_t - 0.3, (float(D["sum_a"]) - 0.15) if D.get("rows") and D.get("sum_a") else 1e9), 2)
-        m = None if cfg.get("map_intro") else district_map()
+        m = None if (cfg.get("map_intro") or os.environ.get("REEL_NO_MAP")) else district_map()      # owner 20 Dec: REEL_NO_MAP - the power-cut-only pages of other districts (poster/pcpages.py) never show the Trichy map
         town = town_of(spec.get("location"), m) if m else ""
         if town and map_b - map_a >= 1.6:
             tx, ty = m["towns"][town]
