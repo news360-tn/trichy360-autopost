@@ -26,7 +26,8 @@
    "power_cut": true,
    "listed_at": "2026-12-20T20:33:57.145000+05:30",
    "writer_retries": 4,
-   "picked_at": "2026-12-21T04:36:58.971685+05:30"
+   "picked_at": "2026-12-21T04:36:58.971685+05:30",
+   "refused": "not filed: all free models failed: no free model answered: groq allam-2-7b: prompt ~24570 tokens, model takes 4096 "
   },
   "C04dafff": {
    "id": "C04dafff",
@@ -64,7 +65,8 @@
    "power_cut": false,
    "listed_at": "2026-12-21T00:33:39.379785+05:30",
    "writer_retries": 2,
-   "picked_at": "2026-12-21T04:36:58.971695+05:30"
+   "picked_at": "2026-12-21T04:36:58.971695+05:30",
+   "refused": "not filed: all free models failed: no free model answered: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Reques"
   },
   "C6a2bb78": {
    "id": "C6a2bb78",
@@ -78,7 +80,8 @@
    "power_cut": false,
    "listed_at": "2026-12-21T00:33:39.379785+05:30",
    "writer_retries": 2,
-   "picked_at": "2026-12-21T04:36:58.971693+05:30"
+   "picked_at": "2026-12-21T04:36:58.971693+05:30",
+   "refused": "not filed: all free models failed: no usable answer from the models; claude: anthropic 400 Your credit balance is t"
   },
   "Cfa4833a": {
    "id": "Cfa4833a",
@@ -92,7 +95,8 @@
    "power_cut": false,
    "listed_at": "2026-12-21T03:25:56.370748+05:30",
    "writer_retries": 1,
-   "picked_at": "2026-12-21T04:36:58.971689+05:30"
+   "picked_at": "2026-12-21T04:36:58.971689+05:30",
+   "refused": "not filed: all free models failed: no free model answered: groq allam-2-7b: prompt ~22311 tokens, model takes 4096 "
   },
   "Cd45aedd": {
    "id": "Cd45aedd",
@@ -120,7 +124,8 @@
     "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/20/%E0%AE%AE%E0%AF%87%E0%AE%B2%E0%AE%95%E0%AF%8A%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%AE%E0%AF%8D%E0%AE%AA%E0%AE%9F%E0%AF%8D%E0%AE%9F%E0%AE%BF-%E0%AE%AA%E0%AE%95%E0%AF%81%E0%AE%A4%E0%AE%BF%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D-%E0%AE%87%E0%AE%A9%E0%AF%8D%E0%AE%B1%E0%AF%81-%E0%AE%AE%E0%AE%BF%E0%AE%A9%E0%AF%8D-%E0%AE%A4%E0%AE%9F%E0%AF%88"
    ],
    "listed_at": "2026-12-21T04:34:12.781270+05:30",
-   "picked_at": "2026-12-21T04:36:58.971682+05:30"
+   "picked_at": "2026-12-21T04:36:58.971682+05:30",
+   "refused": "not filed: all free models failed: no free model answered: None"
   },
   "Ca7aea7b": {
    "id": "Ca7aea7b",
@@ -133,7 +138,8 @@
    "score": 11.97,
    "power_cut": false,
    "listed_at": "2026-12-21T04:34:12.781270+05:30",
-   "picked_at": "2026-12-21T04:36:58.971687+05:30"
+   "picked_at": "2026-12-21T04:36:58.971687+05:30",
+   "refused": "not filed: all free models failed: no free model answered: groq allam-2-7b: prompt ~21942 tokens, model takes 4096 "
   },
   "C56aef42": {
    "id": "C56aef42",
@@ -158,7 +164,8 @@
    "score": 10.89,
    "power_cut": false,
    "listed_at": "2026-12-21T04:34:12.781270+05:30",
-   "picked_at": "2026-12-21T04:36:58.971691+05:30"
+   "picked_at": "2026-12-21T04:36:58.971691+05:30",
+   "refused": "not filed: all free models failed: no usable answer from the models; claude: anthropic 400 Your credit balance is t"
   },
   "C3477e10": {
    "id": "C3477e10",
@@ -823,7 +830,16 @@
     "Ca7aea7b",
     "Cde52196",
     "Cfa4833a"
-   ]
+   ],
+   "refused": {
+    "C7ecdeb3": "not filed: all free models failed: no free model answered: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Reques",
+    "C6a2bb78": "not filed: all free models failed: no usable answer from the models; claude: anthropic 400 Your credit balance is t",
+    "C9210002": "not filed: all free models failed: no usable answer from the models; claude: anthropic 400 Your credit balance is t",
+    "Cfa4833a": "not filed: all free models failed: no free model answered: groq allam-2-7b: prompt ~22311 tokens, model takes 4096 ",
+    "Ca7aea7b": "not filed: all free models failed: no free model answered: groq allam-2-7b: prompt ~21942 tokens, model takes 4096 ",
+    "Cde52196": "not filed: all free models failed: no free model answered: groq allam-2-7b: prompt ~24570 tokens, model takes 4096 ",
+    "C762465c": "not filed: all free models failed: no free model answered: None"
+   }
   }
  },
  "retry": {
