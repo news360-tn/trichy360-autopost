@@ -1,16 +1,21 @@
-12:37:31 SKIP RN-580 known issue english_in_voice: voice script has English words the voice skips (Lifeline)
-12:37:31 SKIP RN-590 not this district's news (the headline names another district / town)
-12:37:31 SKIP RN-597 not this district's news (the headline names another district / town)
-12:37:31 SKIP RN-601 held: voice script too short (52 words, needs 66+ for 40-45 s) - rewritten with every key fact
+12:38:52 SKIP RN-580 filed more than 24 h ago - not posted to any page or platform
+12:38:54 SKIP RN-590 not this district's news (the headline names another district / town)
+12:38:54 SKIP RN-597 not this district's news (the headline names another district / town)
+12:38:54 SKIP RN-601 held: voice script too short (52 words, needs 66+ for 40-45 s) - rewritten with every key fact
 ::warning title=Held from posting RN-601::held: voice script too short (52 words, needs 66+ for 40-45 s) - rewritten with every key fact
-12:37:31 SKIP RN-602 held: voice script too short (28 words, needs 45+ for 40-45 s) - rewritten with every key fact
+12:38:54 SKIP RN-602 held: voice script too short (28 words, needs 45+ for 40-45 s) - rewritten with every key fact
 ::warning title=Held from posting RN-602::held: voice script too short (28 words, needs 45+ for 40-45 s) - rewritten with every key fact
-12:37:31 story catch-up off (test run or post_stories false)
-12:37:31   youtube upload: trichy: waits (switched off - the channel's Google login was refused (disabled_client); set new YouTube keys to turn it back on)
-12:37:31 5 stories in the queue, ready to post: 0
-12:37:31   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
-12:37:31    RN-580 review= 'Auto' images= 195 spec= 711 pages= ['trichy'] links= '' '' age_h= 24.0 ready= False set_started= True
-12:37:31    RN-590 review= 'Auto' images= 203 spec= 769 pages= ['trichy'] links= '' '' age_h= 9.4 ready= False set_started= True
-12:37:31    RN-597 review= 'Auto' images= 203 spec= 769 pages= ['trichy'] links= '' '' age_h= 8.0 ready= False set_started= True
-12:37:32    RN-601 review= 'Auto' images= 292 spec= 603 pages= ['trichy'] links= '' '' age_h= 4.0 ready= False set_started= True
-12:37:32    RN-602 review= 'Auto' images= 292 spec= 503 pages= ['trichy'] links= '' '' age_h= 4.0 ready= False set_started= True
+12:38:54 story catch-up off (test run or post_stories false)
+12:38:54   youtube upload: trichy: waits (switched off - the channel's Google login was refused (disabled_client); set new YouTube keys to turn it back on)
+12:38:54 7 stories in the queue, ready to post: 2
+12:38:54   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
+12:38:54    RN-580 review= 'Auto' images= 195 spec= 711 pages= ['trichy'] links= '' '' age_h= 24.0 ready= False set_started= True
+12:38:54    RN-590 review= 'Auto' images= 203 spec= 769 pages= ['trichy'] links= '' '' age_h= 9.4 ready= False set_started= True
+12:38:54    RN-597 review= 'Auto' images= 203 spec= 769 pages= ['trichy'] links= '' '' age_h= 8.0 ready= False set_started= True
+12:38:54    RN-601 review= 'Auto' images= 292 spec= 603 pages= ['trichy'] links= '' '' age_h= 4.0 ready= False set_started= True
+12:38:54    RN-602 review= 'Auto' images= 292 spec= 503 pages= ['trichy'] links= '' '' age_h= 4.0 ready= False set_started= True
+12:38:54    RN-604 review= 'Auto' images= 195 spec= 674 pages= ['trichy'] links= '' '' age_h= 0.0 ready= True set_started= True
+12:38:54    RN-605 review= 'Auto' images= 292 spec= 498 pages= ['trichy'] links= '' '' age_h= 0.0 ready= True set_started= True
+12:38:55 publishing quota trichy: 20/50
+12:38:56 instagram duplicate check trichy: 50 recent posts read
+12:38:56    RN-604 skipped: the same news goes out in this run as RN-605
