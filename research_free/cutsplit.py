@@ -552,7 +552,7 @@ def all_filed(draft, recent, today=None):
 LAST = {"why": ""}
 
 
-def build_drafts(art, allnews, district, today=None, recent=None):
+def build_drafts(art, allnews, district, today=None, recent=None, force=False):
     """the notice's stories for THIS page, built from the notice itself: [(cut day, draft dict)] - one per cut day (and, when a day's
     lists are too long for one reel, one per group of substations - never inside a substation) that has a substation of this
     district. None when the notice is not laid out by day / substation (the AI writer writes it as before); [] when none of its
@@ -594,8 +594,8 @@ def build_drafts(art, allnews, district, today=None, recent=None):
     if not out:
         LAST["why"] = "already filed"
         return []
-    if len(blocks) == 1 and not other_any and not by_district and not filed_any and not split_any:
-        return None      # one day, all ours: the usual writer
+    if len(blocks) == 1 and not other_any and not by_district and not filed_any and not split_any and not force:
+        return None      # one day, all ours: the usual writer (force: the notice's own draft - when the writer left an area out)
     return out
 
 
@@ -718,3 +718,45 @@ def notice_fresh(n, others):
             return True
     return not (n.get("subs"))
 
+
+# owner 20 Dec ("Power cut news list all area do not Miss"): a one-day notice is written by the AI writer; when its voice or its caption
+# leaves out even ONE area of the notice, the notice's own draft (every substation, every area - built above) is posted instead.
+def _area_in(area, text_sq):
+    a = _squash(area)
+    if not a:
+        return True
+    if a in text_sq:
+        return True
+    import difflib      # a spelling the writer evened out ("பள்ளிபாளையம்" / "பள்ளிப்பாளையம்")
+    n = len(a)
+    if n < 4:
+        return False
+    for i in range(0, max(1, len(text_sq) - n + 2)):
+        if text_sq[i] == a[0] and max(difflib.SequenceMatcher(None, a, text_sq[i:i + k]).ratio() for k in (n - 2, n - 1, n, n + 1, n + 2)) >= 0.88:
+            return True
+    return False
+
+
+def missing_areas(story, subs):
+    """{'voice': [...], 'caption': [...]} - the notice's areas (subs = [{'name', 'areas'}]) the written story does not name"""
+    voice = _squash((story or {}).get("reel_script"))
+    cap = _squash((story or {}).get("caption"))
+    areas = list(dict.fromkeys(a for s in subs or [] for a in s.get("areas") or [] if str(a).strip()))
+    return {"voice": [a for a in areas if not _area_in(a, voice)], "caption": [a for a in areas if not _area_in(a, cap)]}
+
+
+def complete_story(art, story, allnews, district, today=None, recent=None):
+    """(the story to file, note). The writer's story when it names every area of the notice (or the notice has no day / substation
+    layout); else the notice's own draft with every area, and a note of what the writer left out"""
+    try:
+        drafts = build_drafts(art, allnews, district, today, recent, force=True)
+    except Exception as e:
+        return story, f"area check skipped: {str(e)[:80]}"
+    if not drafts or len(drafts) != 1:
+        return story, ""
+    d = drafts[0][1]
+    miss = missing_areas(story, d.get("_cut_subs"))
+    if not miss["voice"] and not miss["caption"]:
+        return story, ""
+    gone = list(dict.fromkeys(miss["voice"] + miss["caption"]))
+    return d, f"the writer left out {len(gone)} area(s) ({', '.join(gone[:6])}) - the notice's own draft with every area is filed instead"

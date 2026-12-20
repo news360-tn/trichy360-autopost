@@ -131,6 +131,8 @@ def rewrite(row, now):
         res = run.write(art, now.strftime("%A %d %B %Y"))
     except Exception as e:
         res = e
+    if is_power_cut(row):      # owner 20 Dec: the rewrite of a power cut keeps EVERY area of its notice
+        res = collect.cut_complete(art, res, [], row.get("story_id", ""))
     story, why = collect.file_story(art, res, [], [], scenes=["(the existing image is kept)"])
     if not story:
         return None, why

@@ -409,6 +409,25 @@ def _cut_drafts(art, recent=None):
         return None
 
 
+def cut_complete(art, res, recent=None, area=""):
+    """owner 20 Dec ("Power cut news list all area do not Miss"): the writer's result for a power-cut notice, or - when its voice or
+    caption leaves out even one area of the notice - the notice's own draft with every substation and every area (cutsplit.complete_story).
+    Anything else, or any failure here, returns the writer's result unchanged."""
+    if isinstance(res, Exception) or not isinstance(res, tuple) or not res or not isinstance(res[0], dict):
+        return res
+    try:
+        if not _fr()._cutdate().is_cut(f"{art.get('title') or ''} {(art.get('text') or '')[:400]}"):
+            return res
+        full_, note_ = _cutsplit().complete_story(art, res[0], allnews, _cut_district(), datetime.datetime.now(IST).date(), recent or [])
+        if note_:
+            print(f"power cut [{area}]: {note_}", flush=True)
+        if full_ is not res[0]:
+            return (full_, "notice (copied, no AI text): " + note_, [], 1)
+    except Exception as e:
+        print("power-cut area check failed (the writer's story is kept):", str(e)[:120], flush=True)
+    return res
+
+
 def _split_forced(art):
     """the owner's one-time run (CUT_SPLIT_FORCE=1): a several-day power cut is written again day by day though its link was filed"""
     try:
@@ -1588,6 +1607,8 @@ def main():
             res = run.write(art, today)
         except Exception as e:
             res = e
+        if lay is None:      # owner 20 Dec: a power cut lists EVERY area of its notice
+            res = cut_complete(art, res, [] if _repost(url) else recent, area)
         scenes = None
         if not isinstance(res, Exception) and not n.get("manual"):
             d0 = res[0] if isinstance(res, tuple) else {}

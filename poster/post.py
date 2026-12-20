@@ -267,7 +267,7 @@ def views_test_on():
     return bool((CONFIG.get("views_test") or {}).get("enabled"))
 
 
-CUT_WORDS = re.compile(r"மின்\s?தடை|மின் நிறுத்தம்|மின்விநியோகம் நிறுத்த")      # owner 20 Dec: power-cut reels keep every area
+CUT_WORDS = re.compile(r"மின்\s?தடை|மின்\s?நிறுத்த|மின்\s?வெட்டு|மின்\s?விநியோகம்\s?(?:நிறுத்த|இருக்காது|தடை)|power\s?(?:cut|shut|outage)", re.I)      # owner 20 Dec: power-cut reels keep every area
 
 
 def is_shutdown(row):
@@ -3662,7 +3662,7 @@ def run_story_page(row, page):
                         row["reel_script"] = shorter
                         log(f"views test: reel script shortened from {wc_} to {len(shorter.split())} words (the caption keeps every fact)")
                         checks.append(f"reel script shortened for the views test (was {wc_} words)")
-            if need_reel and not is_shutdown(row) and not CUT_WORDS.search(str(row.get("tamil_headline") or "")):      # owner 20 Dec: 40-45 s reels
+            if need_reel and not is_power_cut(row) and not CUT_WORDS.search(" ".join(str(row.get(k) or "") for k in ("headline_ta", "headline_en", "tamil_headline", "category")) + " " + str(row.get("reel_script") or "")[:160]):      # owner 20 Dec: 40-45 s reels; a power cut keeps EVERY area
                 maxw45 = int((CONFIG.get("reach") or {}).get("script_max_words") or 66)
                 sc45 = row.get("reel_script") or ""
                 for _ in range(2):      # a story written before (66-103 words): the least important sentences move to the caption

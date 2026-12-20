@@ -37,7 +37,7 @@ class Reel45s20Dec(unittest.TestCase):
 
     def test_old_long_script_cut_before_the_reel(self):
         self.assertIn("owner 20 Dec: 40-45 s reels", POST)
-        self.assertIn("not is_shutdown(row) and not CUT_WORDS.search", POST)
+        self.assertIn("not is_power_cut(row) and not CUT_WORDS.search", POST)      # owner 20 Dec: a power cut keeps every area
         i = POST.index("owner 20 Dec: 40-45 s reels")
         j = POST.index("rs = reel_spec(row, spec, images)", i)
         self.assertLess(j - i, 2500)      # cut right before the reel is made
@@ -58,10 +58,10 @@ class Reel45s20Dec(unittest.TestCase):
         self.assertTrue(out.endswith("பின்தொடருங்கள்."))
 
     def test_power_cut_words(self):
-        cw = re.search(r'CUT_WORDS = re.compile\(r"(.*?)"\)', POST).group(1)
+        cw = re.compile(re.search(r'CUT_WORDS = re.compile\(r"(.*?)", re.I\)', POST).group(1), re.I)
         for h in ("மணப்பாறையில் நாளை மின் தடை", "லால்குடியில் நாளை மின்தடை"):
-            self.assertTrue(re.search(cw, h))
-        self.assertFalse(re.search(cw, "திருச்சியில் திருட்டு: 2 பேர் கைது"))
+            self.assertTrue(cw.search(h))
+        self.assertFalse(cw.search("திருச்சியில் திருட்டு: 2 பேர் கைது"))
 
 
 if __name__ == "__main__":
