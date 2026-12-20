@@ -88,6 +88,17 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-20 | `a2e24be` | Reels: 'build' headline way in on every other news (key word lands in 0.5 s, headline 3-4 s), stamp sound; music heard all through (two gappy calm tracks out, quiet starts trimmed) |
+| 2026-12-20 | `9e55340` | stories shared / Instagram pause |
+| 2026-12-20 | `68bd142` | autofix: corrected held news |
+| 2026-12-20 | `07b0057` | facebook RN-603 |
+| 2026-12-20 | `a88ff78` | posted RN-603 |
+| 2026-12-20 | `781f9a0` | stories shared / Instagram pause |
+| 2026-12-20 | `11399c7` | powercut: notices written |
+| 2026-12-20 | `aec26fc` | stories shared / Instagram pause |
+| 2026-12-20 | `90ed832` | stories shared / Instagram pause |
+| 2026-12-20 | `7c47d36` | stories shared / Instagram pause |
+| 2026-12-20 | `36956c0` | posting error noted RN-603 |
 | 2026-12-20 | `849690e` | Reels: never the same design twice in a row |
 | 2026-12-20 | `4ce0089` | stories shared / Instagram pause |
 | 2026-12-20 | `ba805fb` | pick: written and posted |
@@ -107,15 +118,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-20 | `853d877` | stories shared / Instagram pause |
 | 2026-12-20 | `fffa458` | powercut: notices written |
 | 2026-12-20 | `5a06c30` | stories shared / Instagram pause |
-| 2026-12-20 | `033d314` | powercut: notices written |
-| 2026-12-20 | `596b46b` | stories shared / Instagram pause |
-| 2026-12-20 | `e3aeead` | facebook RN-599 |
-| 2026-12-20 | `6b2f3b8` | posted RN-599 |
-| 2026-12-20 | `390a619` | stories shared / Instagram pause |
-| 2026-12-20 | `566e2cc` | autofix: corrected held news |
-| 2026-12-20 | `cbcd9e4` | stories shared / Instagram pause |
-| 2026-12-20 | `dbf065e` | stories shared / Instagram pause |
-| 2026-12-20 | `ff30516` | powercut: notices written |
-| 2026-12-20 | `3dd5e29` | autofix: corrected held news |
-| 2026-12-20 | `ebd37a9` | facebook RN-600 |
 <!-- recent-changes:end -->
