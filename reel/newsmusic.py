@@ -29,6 +29,18 @@ from pathlib import Path
 import numpy as np
 
 SR = 44100
+
+def FF():
+    """owner 20 Dec: the ffmpeg program - the one on PATH (the posting jobs install it), else imageio-ffmpeg's own copy"""
+    import shutil
+    if shutil.which("ffmpeg"):
+        return "ffmpeg"
+    try:
+        import imageio_ffmpeg
+        return imageio_ffmpeg.get_ffmpeg_exe()
+    except Exception:
+        return "ffmpeg"
+
 HERE = Path(__file__).resolve().parent
 VARIANTS = 4
 DEFAULTS = {"enabled": True, "duck_db": -17.0, "pause_db": -8.0, "lufs": -14.0, "true_peak": -1.5, "variants": VARIANTS}
@@ -189,7 +201,7 @@ def write_wav(path, y):
 def levels_db(path, hop=0.01):
     """RMS level per hop (dB) of an audio file (ffmpeg astats)"""
     n = int(SR * hop)
-    r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-ac", "1", "-ar", str(SR), "-af",
+    r = subprocess.run([FF(), "-v", "error", "-i", str(path), "-ac", "1", "-ar", str(SR), "-af",
                         f"asetnsamples={n}:p=1,astats=metadata=1:reset=1,ametadata=print:key=lavfi.astats.Overall.RMS_level:file=-",
                         "-f", "null", "-"], capture_output=True, text=True, check=True)
     out = []
@@ -211,7 +223,7 @@ def loudnorm_figures(log):
 
 def loudness(path):
     """(integrated LUFS, true peak dBTP) of a file (ffmpeg loudnorm analysis)"""
-    e = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-af", "loudnorm=print_format=json", "-f", "null", "-"],
+    e = subprocess.run([FF(), "-hide_banner", "-i", str(path), "-af", "loudnorm=print_format=json", "-f", "null", "-"],
                        capture_output=True, text=True).stderr
     d = loudnorm_figures(e)
     return float(d["input_i"]), float(d["input_tp"])
@@ -309,7 +321,7 @@ def user_bed(total, mood, var=0, news_id=None):
                 (MUSIC_DIR / f"{_t.strftime('%Y%m%d-%H%M%S', _t.gmtime())}-{nid}--{f.name}.txt").write_text("", encoding="utf-8")
             except Exception:
                 pass
-        r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(f), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True)
+        r = subprocess.run([FF(), "-v", "error", "-i", str(f), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True)
         y = np.frombuffer(r.stdout, dtype="<f4").astype(float)
         if len(y) < SR:
             return None
@@ -371,7 +383,7 @@ def add_music(work, total, end_t=None, mood=None, news_id=None):
         fx = (f"[0:a]atrim=0:{total:.3f},asetpts=N/SR/TB,aformat=sample_rates={SR}:channel_layouts=mono,volume={gain:.2f}dB[mu];"
               f"[1:a]aresample={SR},aformat=sample_rates={SR}:channel_layouts=mono[en];[mu][en]amultiply[duck];"
               f"[2:a]aformat=sample_rates={SR}:channel_layouts=mono[vo];[vo][duck]amix=inputs=2:normalize=0:duration=first[m]")
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(bedf), "-f", "f32le", "-ar", "100", "-ac", "1",
+        subprocess.run([FF(), "-y", "-loglevel", "error", "-i", str(bedf), "-f", "f32le", "-ar", "100", "-ac", "1",
                         "-i", str(work / "music_env.f32"), "-i", str(mix), "-filter_complex", fx, "-map", "[m]", "-ar", str(SR),
                         str(tmp)], check=True)
         normalise(tmp, mix, float(c["lufs"]), float(c["true_peak"]))
@@ -386,13 +398,13 @@ def add_music(work, total, end_t=None, mood=None, news_id=None):
 
 def normalise(src, dst, lufs=-14.0, tp=-1.5):
     """two-pass loudness normalisation to `lufs` with a true-peak ceiling `tp` (linear gain when possible - the mix is not squashed)"""
-    e = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(src), "-af", f"loudnorm=I={lufs}:TP={tp}:LRA=11:print_format=json",
+    e = subprocess.run([FF(), "-hide_banner", "-i", str(src), "-af", f"loudnorm=I={lufs}:TP={tp}:LRA=11:print_format=json",
                         "-f", "null", "-"], capture_output=True, text=True).stderr
     m = loudnorm_figures(e)
     af = (f"loudnorm=I={lufs}:TP={tp}:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:"
           f"measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
     tmp = Path(str(dst) + ".norm.wav")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-af", af, "-ar", str(SR), str(tmp)], check=True)
+    subprocess.run([FF(), "-y", "-loglevel", "error", "-i", str(src), "-af", af, "-ar", str(SR), str(tmp)], check=True)
     tmp.replace(dst)
 
 

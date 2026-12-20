@@ -24,6 +24,18 @@ from pathlib import Path
 import numpy as np
 
 SR = 44100
+
+def FF():
+    """owner 20 Dec: the ffmpeg program - the one on PATH (the posting jobs install it), else imageio-ffmpeg's own copy"""
+    import shutil
+    if shutil.which("ffmpeg"):
+        return "ffmpeg"
+    try:
+        import imageio_ffmpeg
+        return imageio_ffmpeg.get_ffmpeg_exe()
+    except Exception:
+        return "ffmpeg"
+
 HERE = Path(__file__).resolve().parent
 FX_KINDS = ("slam", "whoosh", "type", "flash", "rise")
 TICK_MOODS = ("alert", "serious")
@@ -75,7 +87,7 @@ def user_sound(kind, most=6):
         if os.environ.get("REEL_MUSIC_MOOD") == "alert":      # owner 20 Dec: "Power cut keep same" - the same sounds on every power cut
             m = None
         f = fs[(int(m.group(1)) if m else 0) % len(fs)]
-        r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(f), "-ac", "1", "-ar", str(SR), "-t", str(most), "-f", "f32le", "-"],
+        r = subprocess.run([FF(), "-v", "error", "-i", str(f), "-ac", "1", "-ar", str(SR), "-t", str(most), "-f", "f32le", "-"],
                            capture_output=True, check=True)
         y = np.frombuffer(r.stdout, dtype="<f4").astype(float)
         return _norm(y) if len(y) else None
@@ -284,7 +296,7 @@ def add(work, total, fx="slam", mood="calm", cut=False, gain=0.42, taps=(), ding
         tmp = work / "mix_fx.wav"
         af = (f"[0:a]aformat=sample_rates={SR}:channel_layouts=mono[a];[1:a]aformat=sample_rates={SR}:channel_layouts=mono,"
               f"volume={gain}[b];[a][b]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.9:level=0[m]")
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(mix), "-i", str(f), "-filter_complex", af, "-map", "[m]",
+        subprocess.run([FF(), "-y", "-loglevel", "error", "-i", str(mix), "-i", str(f), "-filter_complex", af, "-map", "[m]",
                         "-ar", str(SR), str(tmp)], check=True)
         tmp.replace(mix)
         rep = f"news sound effects: {('soft swell' if mood == 'gentle' else fx)}{' + power-cut zap' if cut else ''}"

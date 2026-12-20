@@ -7,6 +7,17 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "reel"))
 import numpy as np
 import newsfx, newsmusic
+import subprocess
+
+
+def can_decode():
+    try:
+        return subprocess.run([newsmusic.FF(), "-version"], capture_output=True).returncode == 0
+    except Exception:
+        return False
+
+
+DECODE = can_decode()
 
 
 class NewsSound(unittest.TestCase):
@@ -18,6 +29,7 @@ class NewsSound(unittest.TestCase):
             self.assertTrue(list((m / mood).glob("*.mp3")), mood)
         self.assertIn("Creative Commons 0", (m / "CREDITS.txt").read_text(encoding="utf-8"))
 
+    @unittest.skipUnless(DECODE, "no ffmpeg here (the posting jobs and the GitHub test job have it)")
     def test_news_number_picks_the_track(self):
         keep = newsmusic.recent_tracks
         newsmusic.recent_tracks = lambda *a, **k: []      # the live music log must not change this test
@@ -30,6 +42,7 @@ class NewsSound(unittest.TestCase):
         self.assertEqual(len(a), 3 * newsmusic.SR)
         self.assertFalse(np.allclose(a[:20000], b[:20000]))
 
+    @unittest.skipUnless(DECODE, "no ffmpeg here (the posting jobs and the GitHub test job have it)")
     def test_sound_effects_vary_by_news(self):
         old = os.environ.get("REEL_MUSIC_ID")
         try:
@@ -43,6 +56,12 @@ class NewsSound(unittest.TestCase):
 
     def test_condolence_is_gentle(self):
         self.assertEqual(newsmusic.mood_for("முன்னாள் எம்எல்ஏ காலமானார்"), "gentle")
+
+    def test_ffmpeg_found(self):      # owner 20 Dec: the GitHub test job has no ffmpeg on PATH - imageio-ffmpeg's copy is used
+        self.assertIn("def FF():", (ROOT / "reel" / "newsmusic.py").read_text(encoding="utf-8"))
+        self.assertIn("def FF():", (ROOT / "reel" / "newsfx.py").read_text(encoding="utf-8"))
+        self.assertNotIn('subprocess.run(["ffmpeg",', (ROOT / "reel" / "newsfx.py").read_text(encoding="utf-8"))
+        self.assertIn("imageio-ffmpeg", (ROOT / ".github" / "workflows" / "tests.yml").read_text(encoding="utf-8"))
 
     def test_every_reel_gets_the_sounds(self):
         src = (ROOT / "reel" / "reel4.py").read_text(encoding="utf-8")
@@ -66,6 +85,7 @@ class NewsSound(unittest.TestCase):
         self.assertIn('"posted" / "music"', src)      # one file per reel: parallel posting jobs never edit the same file
         self.assertNotIn("music_recent.log", src)
 
+    @unittest.skipUnless(DECODE, "no ffmpeg here (the posting jobs and the GitHub test job have it)")
     def test_power_cut_keeps_same(self):      # owner 20 Dec: "Power cut keep same"
         a = newsmusic.user_bed(2, "alert", 0, "RN-1")
         b = newsmusic.user_bed(2, "alert", 0, "RN-2")
