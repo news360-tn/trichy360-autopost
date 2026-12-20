@@ -267,6 +267,9 @@ def views_test_on():
     return bool((CONFIG.get("views_test") or {}).get("enabled"))
 
 
+CUT_WORDS = re.compile(r"மின்\s?தடை|மின் நிறுத்தம்|மின்விநியோகம் நிறுத்த")      # owner 20 Dec: power-cut reels keep every area
+
+
 def is_shutdown(row):
     import freshness      # owner 30 Oct: a power cut is found by its headline too, not only by the category the writer chose
     return ("மின் தடை" in (row.get("category") or "") or "shutdown" in (row.get("category") or "").lower()
@@ -3659,6 +3662,21 @@ def run_story_page(row, page):
                         row["reel_script"] = shorter
                         log(f"views test: reel script shortened from {wc_} to {len(shorter.split())} words (the caption keeps every fact)")
                         checks.append(f"reel script shortened for the views test (was {wc_} words)")
+            if need_reel and not is_shutdown(row) and not CUT_WORDS.search(str(row.get("tamil_headline") or "")):      # owner 20 Dec: 40-45 s reels
+                maxw45 = int((CONFIG.get("reach") or {}).get("script_max_words") or 66)
+                sc45 = row.get("reel_script") or ""
+                for _ in range(2):      # a story written before (66-103 words): the least important sentences move to the caption
+                    cur = row.get("reel_script") or ""
+                    if len(cur.split()) <= maxw45 + 5:
+                        break
+                    shorter, dropped = shorten_script_detail(cur, (maxw45 + 3) / len(cur.split()))
+                    if shorter == cur:
+                        break
+                    caption = add_to_caption(caption, dropped)
+                    row["reel_script"] = shorter
+                if row.get("reel_script") != sc45:
+                    log(f"45 s reel: script shortened from {len(sc45.split())} to {len(row['reel_script'].split())} words (the caption keeps every fact)")
+                    checks.append(f"reel script shortened to 40-45 s (was {len(sc45.split())} words)")
             if need_reel:
                 rs = reel_spec(row, spec, images)
             spec = verify.clean_obj(spec)      # owner 25 Oct: broken Tamil is cleaned, never a reason to skip
@@ -4834,7 +4852,7 @@ def news_hold(row):
         # is held - autofix rewrites it with every key fact; older drafts (35-45 s wording) are left as they were
         short_ = re.search(r"reel_script has (\d+) words; need (\d+)-\d+ \(the key facts once each, in about 40-", probs_)
         if short_ and int(short_.group(1)) < int(short_.group(2)) and not is_power_cut(row):      # owner 14 Dec: a small power cut's voice is short by design
-            return f"held: voice script too short ({short_.group(1)} words, needs {short_.group(2)}+ for 40-60 s) - rewritten with every key fact"
+            return f"held: voice script too short ({short_.group(1)} words, needs {short_.group(2)}+ for 40-45 s) - rewritten with every key fact"
         facts_ = [p.strip() for p in probs_.split("; ") if re.search(r"fact-check|numbers not found|not grounded|invented|made up|wrong|contradict", p, re.I)]      # owner 2 Nov: "caption misses facts" is a missing detail, not a wrong fact - it posts
         # owner 3 Nov: a "fact-check:" flag about cut-off text, line length or word count is formatting, not a wrong fact - it posts
         # owner 14 Dec (29 of 56 Trichy reels were flagged and posted): a flag that names a number, month, date, place, person / role or an arrest count

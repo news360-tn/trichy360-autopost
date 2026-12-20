@@ -46,6 +46,14 @@ class MusicGaps20Dec(unittest.TestCase):
         first = bed[:int(0.5 * M.SR)]
         self.assertGreater(float(np.sqrt(np.mean(first ** 2))), float(np.max(np.abs(bed))) * 10 ** (-40 / 20))
 
+    def test_more_info_tracks(self):      # owner 20 Dec: camp / job / scheme news had only 2 tracks of their own
+        fs = list((ROOT / "reel" / "music" / "info").glob("*.mp3"))
+        self.assertGreaterEqual(len(fs), 6)
+        credits = (ROOT / "reel" / "music" / "CREDITS.txt").read_text(encoding="utf-8")
+        for f in fs:
+            if "_" in f.stem:
+                self.assertIn("/" + f.stem.split("_")[1] + "/", credits)
+
     def test_power_cut_bed_kept(self):
         self.assertIn('if mood != "alert"', (ROOT / "reel" / "newsmusic.py").read_text(encoding="utf-8"))
 

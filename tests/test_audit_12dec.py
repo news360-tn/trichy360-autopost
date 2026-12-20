@@ -96,16 +96,16 @@ class ReelLength12Dec(unittest.TestCase):
     def test_limits(self):
         import json
         c = json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))
-        self.assertEqual((66, 103), (c["reach"]["script_min_words"], c["reach"]["script_max_words"]))
+        self.assertEqual((60, 66), (c["reach"]["script_min_words"], c["reach"]["script_max_words"]))
         self.assertEqual(160, c["power_cut"]["script_max_words"])      # every area of a power cut is still read
 
     def test_rules(self):
         rules = (ROOT / "research_free" / "rules.md").read_text(encoding="utf-8")
         self.assertIn("6-9 words, about 3 seconds", rules)
         self.assertNotIn("5-7 words", rules)
-        self.assertIn("66-103 words", rules)
+        self.assertIn("60-66 words", rules)
         self.assertNotIn("70-160 words", rules)
-        self.assertIn("40-60 seconds", rules)
+        self.assertIn("40-45 seconds", rules)      # owner 20 Dec: 40-45 s reels
 
 
 class CompleteStory12Dec(unittest.TestCase):

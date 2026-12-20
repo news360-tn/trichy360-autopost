@@ -1088,7 +1088,7 @@ def validate(d, article, today_digits=("2026",), published=None):
     if freshness.is_power_cut(d.get("tamil_headline"), d.get("english_headline"), d.get("category")):
         lo = min(lo, 20)      # owner 14 Dec: the power-cut voice format (opening + reason + substations + areas) is short for a small cut - never padded
     if not lo <= wc <= maxw + 5:
-        p.append(f"reel_script has {wc} words; need {lo}-{maxw} (the key facts once each, in about 40-{60 if maxw <= 110 else 90} seconds; "
+        p.append(f"reel_script has {wc} words; need {lo}-{maxw} (the key facts once each, in about 40-{45 if maxw <= 110 else 90} seconds; "
                  "every other detail goes in the caption's 📰 முழு விவரம் block)")
     ages = re.findall(r"[\u0B80-\u0BFF]+,\s?\d{1,2},", rs)
     if ages:      # owner 28 Oct (RN-158): "ராஜா, 12," is newspaper shorthand; read aloud it is confusing

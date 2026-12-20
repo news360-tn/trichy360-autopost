@@ -15,14 +15,14 @@ class FullNewsLength(unittest.TestCase):
         c = json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))
         if (c.get("views_test") or {}).get("enabled"):      # owner 26 Nov: Trichy views test - short reels, power cuts keep 160 words
             self.assertEqual(50, c["reel_max_seconds"])
-            self.assertEqual(103, c["reach"]["script_max_words"])
+            self.assertEqual(66, c["reach"]["script_max_words"])
             self.assertEqual(160, c["power_cut"]["script_max_words"])
             self.assertIn("35-75 words", (ROOT / "research_free" / "rules.md").read_text(encoding="utf-8"))
             return
-        self.assertEqual(88, c["reel_max_seconds"])
-        self.assertEqual(103, c["reach"]["script_max_words"])
+        self.assertEqual(46, c["reel_max_seconds"])
+        self.assertEqual(66, c["reach"]["script_max_words"])
         rules = (ROOT / "research_free" / "rules.md").read_text(encoding="utf-8")
-        self.assertIn("66-103 words", rules)
+        self.assertIn("60-66 words", rules)
         self.assertNotIn("60-90 words", rules)
 
 
