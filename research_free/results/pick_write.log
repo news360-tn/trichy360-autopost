@@ -1,6 +1,6 @@
-writing [N]: திருச்சி அருகே லாரி- ஆம்னி பேருந்து மோதல்: பேருந்து ஓட்டுநரி
+writing [N]: இடையப்பட்டி அருகே சாலை விபத்து: முதியவா் உயிரிழப்பு; பெண் கா
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
   "error": {
     "code": 429,
@@ -18,51 +18,80 @@ fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
 dead for this round: gemini/gemini-3-flash-preview
 fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
 too large for groq/openai/gpt-oss-120b - skipped for 30 min
+writing [N]: போக்குவரத்துக்கு இடையூறு
+writing [N]: குறுகலான சாலையால் வாகன ஓட்டிகள் அவதி
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
 too large for groq/qwen/qwen3.8-27b - skipped for 30 min
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~22196 tokens, model takes 4096 - not sent
+free models unavailable: no free model answered: groq allam-2-7b: prompt ~22196 tokens, model takes 4096 - not sent
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~21683 tokens, model takes 4096 - not sent
+free models unavailable: no free model answered: groq allam-2-7b: prompt ~21683 tokens, model takes 4096 - not sent
+::error title=Claude backup cannot write::anthropic 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. - the news is kept for the next round; no more Claude calls in this run
+claude rewrite failed: anthropic 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.
+writing [N]: திருச்சி அருகே லாரி- ஆம்னி பேருந்து மோதல்: பேருந்து ஓட்டுநரி
+claude rewrite failed: anthropic 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+writing [N]: திருச்சியில் 21 கிலோ கஞ்சா 
+பறிமுதல்: இளைஞா் கைது
 fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
 too large for groq/openai/gpt-oss-20b - skipped for 30 min
 free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
-::error title=Claude backup cannot write::anthropic 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. - the news is kept for the next round; no more Claude calls in this run
-claude rewrite failed: anthropic 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.
+Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20bgemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~22311 tokens, model takes 4096 - not sent
+free models unavailable: no free model answered: groq allam-2-7b: prompt ~22311 tokens, model takes 4096 - not sent
+Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
+writing [N]: மேலகொத்தம்பட்டி பகுதியில் இன்று மின் தடை
 writing [N]: திருச்சி மாவட்டத்தில் 21.12.26ல் மின்தடை: பொன்னுசங்கம்பட்டி 
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~21942 tokens, model takes 4096 - not sent
+free models unavailable: no free model answered: groq allam-2-7b: prompt ~21942 tokens, model takes 4096 - not sent
+Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free models unavailable: no free model answered: None
+Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 skip groq/allam-2-7b: groq allam-2-7b: prompt ~24570 tokens, model takes 4096 - not sent
 free models unavailable: no free model answered: groq allam-2-7b: prompt ~24570 tokens, model takes 4096 - not sent
 Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
-writing [N]: குறுகலான சாலையால் வாகன ஓட்டிகள் அவதி
-writing [N]: போக்குவரத்துக்கு இடையூறு
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~21683 tokens, model takes 4096 - not sent
-free models unavailable: no free model answered: groq allam-2-7b: prompt ~21683 tokens, model takes 4096 - not sent
-Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-free models unavailable: no free model answered: None
-Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
 earlier stories still waiting for images: []
 instagram check: 50 recent posts read from the page
 pick round: only the picked links are written (research_free/pick.py)
+manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/20/மேலகொத்தம்பட்டி-பகுதியில்-இன்று-மின்-தடை
 manual link added: https://tamil.abplive.com/news/trichy/power-outage-in-trichy-district-on-21-12-26-5-hour-power-cut-tomorrow-in-the-ponnusangampatti-surrounding-areas-tnn-282363
+manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/20/திருச்சியில்-21-கிலோ-கஞ்சா-பறிமுதல்-இளைஞா்-கைது
 manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/20/திருச்சி-அருகே-லாரி-ஆம்னி-பேருந்து-மோதல்-பேருந்து-ஓட்டுநரின்-உதவியாளா்-உயிரிழப்பு
+manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/20/இடையப்பட்டி-அருகே-சாலை-விபத்து-முதியவா்-உயிரிழப்பு-பெண்-காயம்
 manual link added: https://pukaarpetti.dailythanthi.com/road/news-69507
 manual link added: https://pukaarpetti.dailythanthi.com/transportation/news-69505
-candidate filter: collected=4
-to write: 4 Trichy district candidates (max 4 stories)
-round: top 4 of 4 candidates
-candidates waiting: 4 Trichy; time left 79 min
+candidate filter: collected=7
+to write: 7 Trichy district candidates (max 7 stories)
+round: top 7 of 7 candidates
+candidates waiting: 7 Trichy; time left 79 min
 try (N) manual=True: https://pukaarpetti.dailythanthi.com/transportation/news-695
 try (N) manual=True: https://pukaarpetti.dailythanthi.com/road/news-69507
 try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
-NOT filed (N) திருச்சி அருகே லாரி- ஆம்னி பேருந்து மோதல்: பேருந்த: all free models failed: no usable answer from the models; claude: anthropic 400 Your credit balance is t
+NOT filed (N) இடையப்பட்டி அருகே சாலை விபத்து: முதியவா் உயிரிழப்ப: all free models failed: no usable answer from the models; claude: anthropic 400 Your credit balance is t
+try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
+NOT filed (N) குறுகலான சாலையால் வாகன ஓட்டிகள் அவதி: all free models failed: no usable answer from the models; claude: anthropic 400 Your credit balance is t
+try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
+NOT filed (N) போக்குவரத்துக்கு இடையூறு: all free models failed: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Reques
 try (N) manual=True: https://tamil.abplive.com/news/trichy/power-outage-in-trichy
+NOT filed (N) திருச்சி அருகே லாரி- ஆம்னி பேருந்து மோதல்: பேருந்த: all free models failed: no free model answered: groq allam-2-7b: prompt ~22311 tokens, model takes 4096 
+try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
+NOT filed (N) திருச்சியில் 21 கிலோ கஞ்சா 
+பறிமுதல்: இளைஞா் கைது: all free models failed: no free model answered: groq allam-2-7b: prompt ~21942 tokens, model takes 4096 
+NOT filed (N) மேலகொத்தம்பட்டி பகுதியில் இன்று மின் தடை: all free models failed: no free model answered: None
 NOT filed (N) திருச்சி மாவட்டத்தில் 21.12.26ல் மின்தடை: பொன்னுசங: all free models failed: no free model answered: groq allam-2-7b: prompt ~24570 tokens, model takes 4096 
-NOT filed (N) குறுகலான சாலையால் வாகன ஓட்டிகள் அவதி: all free models failed: no free model answered: groq allam-2-7b: prompt ~21683 tokens, model takes 4096 
-NOT filed (N) போக்குவரத்துக்கு இடையூறு: all free models failed: no free model answered: None
-candidate loop ended: left 0, tried={'N': 4}, done={'N': 0}, time left 79 min
-filed: 0 Trichy district stories (target 4), reels only
+candidate loop ended: left 0, tried={'N': 7}, done={'N': 0}, time left 79 min
+filed: 0 Trichy district stories (target 7), reels only
 queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":1,"updated":3} 
+All News sheet: {"ok":true,"added":3,"updated":4} 
 stories: 0
