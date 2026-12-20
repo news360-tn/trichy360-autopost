@@ -88,6 +88,8 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-20 | `b5e0663` | pcpages: whole district (more towns, notice opening names the district), log why each notice is taken or left |
+| 2026-12-20 | `c32dbd2` | stories shared / Instagram pause |
 | 2026-12-20 | `bd14575` | pcpages: Madurai, Ranipet, Kallakurichi switched ON (Instagram, IG_TOKEN_<PAGE> added by the owner) |
 | 2026-12-20 | `7d2498c` | stories shared / Instagram pause |
 | 2026-12-20 | `f9c4083` | stories shared / Instagram pause |
@@ -116,6 +118,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-20 | `9b2916e` | stories shared / Instagram pause |
 | 2026-12-20 | `111c34b` | stories shared / Instagram pause |
 | 2026-12-20 | `717d38d` | autofix: corrected held news |
-| 2026-12-20 | `da3a28f` | stories shared / Instagram pause |
-| 2026-12-20 | `9d18404` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
