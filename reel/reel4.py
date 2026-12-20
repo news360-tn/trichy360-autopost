@@ -1573,7 +1573,7 @@ def max_seconds(spec=None):
 
 def fit_max(work, n, lead, gap, limit=None):
     """owner 28 Oct: a reel is at most 90 s. Never cut a fact - when the full news runs longer, the news lines (not the
-    English outro) are read a little faster, at most 1.2x"""
+    English outro) are read a little faster, at most 1.2x (a power cut, limit 88 s: 1.45x)"""
     limit = limit or max_seconds()
     durs = [V3.wav_dur(work / f"line{i}.wav") for i in range(n)]
     pauses = lead + sum(V3.PAUSE if i == n - 2 else (0.55 if i == 0 else gap) for i in range(n - 1))
@@ -1581,7 +1581,7 @@ def fit_max(work, n, lead, gap, limit=None):
     if total <= limit + 0.5:
         return 1.0
     news = sum(durs[:-1])
-    f = min(1.2, news / max(1.0, news - (total - limit)))
+    f = min(1.45 if limit > 60 else 1.2, news / max(1.0, news - (total - limit)))      # owner 20 Dec: a power cut (88 s) up to 1.45x - every area, under 90 s
     for i in range(n - 1):
         wav, tmp = work / f"line{i}.wav", work / f"line{i}_fit.wav"
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-af", f"atempo={f:.3f}", str(tmp)], check=True)

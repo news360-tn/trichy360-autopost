@@ -89,9 +89,9 @@
   "reel_max_seconds": 45,
   "reel_length_note": "owner 20 Dec: news reels are 40-45 s, 45 s at most (shorter does not look good): script 60-66 words; reel_max_seconds 45 = the voice is read a little faster when a reel would run longer. A POWER CUT is not held to any length: every area name must be read (power_cut)",
   "power_cut": {
-    "note": "owner 20 Dec (Power cut must mention all area name - that only, not the duration): a power-cut reel reads EVERY area name however long it runs - no word limit for the writer, no sentence is ever dropped for length; max_seconds 178 (under the 3 min Instagram reel) = the voice is never sped up below it; script_max_words = where a notice is split into one reel per group of substations (cutsplit.pack_subs). Facebook takes reels up to 90 s only - a longer power cut may be refused there (Instagram and YouTube take it). {} = normal limits",
-    "max_seconds": 178,
-    "script_max_words": 230
+    "note": "owner 20 Dec (Power cut must mention all area name; then: powercut news max 90): a power-cut reel reads EVERY area name and runs at most max_seconds 88 (Facebook takes 90 s) - no word limit for the writer and no sentence is ever dropped for length: a notice longer than script_max_words is split into one reel per group of substations (cutsplit.pack_subs), and a long AI-written story is read faster (reel4.fit_max, at most 1.45x) to fit 88 s. {} = normal limits",
+    "max_seconds": 88,
+    "script_max_words": 130
   },
   "selection": {
     "note": "owner 31 Oct: only news Instagram users watch is written - recipes / health and building tips / editorials, awareness days, awards, trophies, tenders, walkouts, tributes are not (research_free/collect.py low_interest). Power cuts and urgent news always. false = off",

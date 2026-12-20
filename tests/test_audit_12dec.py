@@ -97,7 +97,7 @@ class ReelLength12Dec(unittest.TestCase):
         import json
         c = json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))
         self.assertEqual((60, 66), (c["reach"]["script_min_words"], c["reach"]["script_max_words"]))
-        self.assertEqual(230, c["power_cut"]["script_max_words"])      # owner 20 Dec: the split size, no writer limit      # every area of a power cut is still read
+        self.assertEqual(130, c["power_cut"]["script_max_words"])      # owner 20 Dec: the split size, no writer limit      # every area of a power cut is still read
 
     def test_rules(self):
         rules = (ROOT / "research_free" / "rules.md").read_text(encoding="utf-8")

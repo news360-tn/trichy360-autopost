@@ -16,7 +16,7 @@ class FullNewsLength(unittest.TestCase):
         if (c.get("views_test") or {}).get("enabled"):      # owner 26 Nov: Trichy views test - short reels, power cuts keep 160 words
             self.assertEqual(50, c["reel_max_seconds"])
             self.assertEqual(66, c["reach"]["script_max_words"])
-            self.assertEqual(230, c["power_cut"]["script_max_words"])      # owner 20 Dec: the split size, no writer limit
+            self.assertEqual(130, c["power_cut"]["script_max_words"])      # owner 20 Dec: the split size, no writer limit
             self.assertIn("35-75 words", (ROOT / "research_free" / "rules.md").read_text(encoding="utf-8"))
             return
         self.assertEqual(45, c["reel_max_seconds"])

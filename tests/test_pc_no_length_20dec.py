@@ -15,7 +15,7 @@ CFG = json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))
 class PowerCutNoLength20Dec(unittest.TestCase):
     def test_numbers(self):
         self.assertEqual(45, CFG["reel_max_seconds"])
-        self.assertEqual(178, CFG["power_cut"]["max_seconds"])
+        self.assertEqual(88, CFG["power_cut"]["max_seconds"])
 
     def test_writer_has_no_word_limit_for_a_power_cut(self):
         import validate
