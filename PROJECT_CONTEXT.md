@@ -88,34 +88,34 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-19 | `f5f87e2` | Reel music: never the same track for every news; power cut keeps its approved sound |
-| 2026-12-19 | `d911d1e` | stories shared / Instagram pause |
-| 2026-12-19 | `3a98ad8` | autofix: corrected held news |
-| 2026-12-19 | `5b8a553` | pick: written and posted |
-| 2026-12-19 | `1703352` | pick: picked news saved |
-| 2026-12-19 | `aaf961d` | pick: list sent |
-| 2026-12-19 | `bf19940` | stories shared / Instagram pause |
-| 2026-12-19 | `9c807be` | powercut: notices written |
-| 2026-12-19 | `49f806f` | stories shared / Instagram pause |
-| 2026-12-19 | `90ffa20` | stories shared / Instagram pause |
-| 2026-12-19 | `65fc7e6` | stories shared / Instagram pause |
-| 2026-12-19 | `8b4afec` | stories shared / Instagram pause |
-| 2026-12-19 | `3de7d75` | Reels: one thing on screen at a time, design by news type, TV-news sounds and music on every reel |
-| 2026-12-19 | `516385b` | stories shared / Instagram pause |
-| 2026-12-19 | `b5e02d3` | stories shared / Instagram pause |
-| 2026-12-19 | `bf0f042` | stories shared / Instagram pause |
-| 2026-12-19 | `20e588b` | stories shared / Instagram pause |
-| 2026-12-19 | `7164142` | stories shared / Instagram pause |
-| 2026-12-19 | `07fe6b2` | stories shared / Instagram pause |
-| 2026-12-19 | `544cabe` | Very long text: a long category keeps its first whole words, A's long headline zooms before the captions, a long Photo Card fact gets a smaller font |
-| 2026-12-19 | `3bdd496` | stories shared / Instagram pause |
-| 2026-12-19 | `b860b6a` | stories shared / Instagram pause |
-| 2026-12-19 | `7cea5af` | stories shared / Instagram pause |
-| 2026-12-19 | `4f4cd7b` | stories shared / Instagram pause |
-| 2026-12-19 | `3fcd1f7` | Power-cut design H: red edges, clear picture in the middle (owner's choice #6) |
-| 2026-12-19 | `06cba7b` | autofix: corrected held news |
-| 2026-12-19 | `721aad1` | Power-cut design H on: natural picture, red badge, yellow headline, white time box, red ticker of the areas |
-| 2026-12-19 | `7b032fb` | stories shared / Instagram pause |
-| 2026-12-19 | `5d64838` | Reels: TV news ticker with this news's own details (A, B, C); power-cut design H ready but off until the owner checks it |
-| 2026-12-19 | `e239c7e` | stories shared / Instagram pause |
+| 2026-12-20 | `882db24` | Sound: find ffmpeg on PATH, else imageio-ffmpeg's copy; the GitHub test job installs imageio-ffmpeg |
+| 2026-12-20 | `ace6c42` | stories shared / Instagram pause |
+| 2026-12-20 | `c3ed5a6` | stories shared / Instagram pause |
+| 2026-12-20 | `3b4fa79` | stories shared / Instagram pause |
+| 2026-12-20 | `28646ea` | powercut: notices written |
+| 2026-12-20 | `b6d38e5` | stories shared / Instagram pause |
+| 2026-12-20 | `de63e0e` | autofix: corrected held news |
+| 2026-12-20 | `c5ae770` | stories shared / Instagram pause |
+| 2026-12-20 | `ec250a4` | stories shared / Instagram pause |
+| 2026-12-20 | `853d877` | stories shared / Instagram pause |
+| 2026-12-20 | `fffa458` | powercut: notices written |
+| 2026-12-20 | `5a06c30` | stories shared / Instagram pause |
+| 2026-12-20 | `033d314` | powercut: notices written |
+| 2026-12-20 | `596b46b` | stories shared / Instagram pause |
+| 2026-12-20 | `e3aeead` | facebook RN-599 |
+| 2026-12-20 | `6b2f3b8` | posted RN-599 |
+| 2026-12-20 | `390a619` | stories shared / Instagram pause |
+| 2026-12-20 | `566e2cc` | autofix: corrected held news |
+| 2026-12-20 | `cbcd9e4` | stories shared / Instagram pause |
+| 2026-12-20 | `dbf065e` | stories shared / Instagram pause |
+| 2026-12-20 | `ff30516` | powercut: notices written |
+| 2026-12-20 | `3dd5e29` | autofix: corrected held news |
+| 2026-12-20 | `ebd37a9` | facebook RN-600 |
+| 2026-12-20 | `42f36b6` | posted RN-600 |
+| 2026-12-20 | `c09f703` | stories shared / Instagram pause |
+| 2026-12-20 | `af99a2c` | posted RN-600 |
+| 2026-12-20 | `ec0300e` | stories shared / Instagram pause |
+| 2026-12-20 | `f26ba47` | facebook RN-598 |
+| 2026-12-20 | `3ceecc8` | posted RN-598 |
+| 2026-12-20 | `88074e4` | pick: written and posted |
 <!-- recent-changes:end -->
