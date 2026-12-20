@@ -46,6 +46,7 @@ def test_reel_pages_have_their_own_name_logo_handle():
 def test_no_page_runs_without_switch_and_secrets(monkeypatch):
     c = _cfg()
     for k in ("MADURAI", "RANIPET", "KALLAKURICHI"):
+        monkeypatch.delenv(f"IG_TOKEN_{k}", raising=False)
         monkeypatch.delenv(f"FB_PAGE_ID_{k}", raising=False)
         monkeypatch.delenv(f"FB_TOKEN_{k}", raising=False)
     assert P.live_pages(c=c) == []
@@ -119,6 +120,7 @@ def test_reel_says_the_pages_own_name_and_no_trichy_map():
 def test_workflow_passes_only_the_page_secrets_and_never_runs_off_pages():
     y = (ROOT / ".github" / "workflows" / "pcpages.yml").read_text(encoding="utf-8")
     for k in ("MADURAI", "RANIPET", "KALLAKURICHI"):
+        assert f"IG_TOKEN_{k}: ${{{{ secrets.IG_TOKEN_{k} }}}}" in y
         assert f"FB_PAGE_ID_{k}: ${{{{ secrets.FB_PAGE_ID_{k} }}}}" in y and f"FB_TOKEN_{k}: ${{{{ secrets.FB_TOKEN_{k} }}}}" in y
     assert "poster/pcpages.py run" in y and "pcpages_state" in y
 
@@ -144,3 +146,46 @@ def test_make_reel_sets_the_page(monkeypatch, tmp_path, key):
     import os
     assert seen == {"page": key, "follow": p["follow"], "map": False, "date": "21 டிசம்பர் 2026"}
     assert os.environ["REEL_OUTRO_EN"] == p["outro_en"] and os.environ["REEL_NO_MAP"] == "1"
+
+
+def test_instagram_only_page_runs_and_posts_without_facebook(monkeypatch, tmp_path):
+    """owner 20 Dec ("today Instagram only"): IG_TOKEN_<PAGE> alone makes a switched-on page live; the reel goes by its R2 link to
+    graph.instagram.com, Facebook is skipped (no error), and the cut is recorded once"""
+    c = _cfg()
+    on = dict(c, on=True, pages={k: dict(v, on=True) for k, v in c["pages"].items()})
+    for k in ("MADURAI", "RANIPET", "KALLAKURICHI"):
+        monkeypatch.delenv(f"IG_TOKEN_{k}", raising=False)
+        monkeypatch.delenv(f"FB_PAGE_ID_{k}", raising=False)
+        monkeypatch.delenv(f"FB_TOKEN_{k}", raising=False)
+    monkeypatch.setenv("IG_TOKEN_RANIPET", "tok")
+    assert P.live_pages(c=on) == ["ranipet"] and P.live_pages(c=c) == []
+    calls = []
+
+    def fake_ig(method, path, tok, **d):
+        calls.append((method, path, d))
+        if path == "me":
+            return {"user_id": "77", "username": "ranipet360.official"}
+        if path == "77/media":
+            return {"id": "C1"}
+        if path == "C1":
+            return {"status_code": "FINISHED"}
+        if path == "77/media_publish":
+            return {"id": "M1"}
+        return {"permalink": "https://www.instagram.com/reel/x/"}
+    monkeypatch.setattr(P, "_ig", fake_ig)
+    monkeypatch.setattr(P, "ig_token_days", lambda k, t: 55)
+    monkeypatch.setattr(P, "_host", lambda key: (lambda path, kind="video": "https://r2/x.mp4"))
+    monkeypatch.setattr(P.time, "sleep", lambda s: None)
+    assert P.post_instagram("ranipet", tmp_path / "r.mp4", "cap") == ("M1", "https://www.instagram.com/reel/x/")
+    media = [d for m, p_, d in calls if p_ == "77/media"][0]
+    assert media["video_url"] == "https://r2/x.mp4" and media["media_type"] == "REELS" and media["caption"] == "cap"
+    monkeypatch.setattr(P, "STATE_DIR", tmp_path)
+    p = on["pages"]["ranipet"]
+    b, mine = P.our_blocks({"title": "ராணிப்பேட்டை நாளை மின்தடை", "text": MADURAI.replace("மேலூர்", "ஆற்காடு").replace("சமயநல்லூர்", "வாலாஜா"),
+                            "url": "u"}, P.District("ranipet", p), TODAY)[0]
+    monkeypatch.setattr(P, "notices", lambda *a, **k: [(b["day"], b, mine, {"url": "https://www.dinamani.com/x", "source": "தினமணி"})])
+    monkeypatch.setattr(P, "make_reel", lambda key, p_, row: tmp_path / "r.mp4")
+    monkeypatch.setattr(P, "post_facebook", lambda *a: (_ for _ in ()).throw(AssertionError("Facebook must be skipped")))
+    assert P.run_page("ranipet", on, TODAY, dry=False) == 1
+    st = P.load_state("ranipet")
+    assert len(st["posted"]) == 1 and st["posted"][0]["ig"] and not st["posted"][0]["fb"] and not st["posted"][0]["errors"]

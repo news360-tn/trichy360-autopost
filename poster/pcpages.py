@@ -1,8 +1,8 @@
 """owner 20 Dec: three POWER-CUT-ONLY pages - Madurai 360, Ranipet 360, Kallakurichi 360 - run from this repository (no new repository).
 
-For each page that is switched on (poster/pcpages.json "on" and the page's "on") AND has its two GitHub secrets
-FB_PAGE_ID_<PAGE> / FB_TOKEN_<PAGE> (the Facebook page id and its page token; the Instagram account linked to that Facebook page is
-found with that token), this job:
+For each page that is switched on (poster/pcpages.json "on" and the page's "on") AND has its GitHub secrets - either
+IG_TOKEN_<PAGE> (Instagram only: the Instagram-login token, 60 days, refreshed every run) or FB_PAGE_ID_<PAGE> + FB_TOKEN_<PAGE> (the
+Facebook page id and its page token: Instagram + Facebook; the Instagram account linked to that Facebook page is found with it) - this job:
   1. finds the power-cut notices of the page's district (Google News / Bing searches + the district's Dinamalar page),
   2. reads each notice laid out by day and substation (research_free/cutsplit.py, the same reader as the 7 pages), keeps only the
      substations of THIS district, and only the cuts of today (before "same_day_until_hour") or a later day that are not posted yet,
@@ -57,6 +57,14 @@ def creds(key):
     return facebook.creds(key)
 
 
+IG_HOST = "https://graph.instagram.com"
+
+
+def ig_token(key):
+    """owner 20 Dec ("today Instagram only"): the page's Instagram-login token (GitHub secret IG_TOKEN_<PAGE>) - no Facebook page needed"""
+    return os.environ.get("IG_TOKEN_" + re.sub(r"[^A-Z0-9]", "_", key.upper()), "").strip()
+
+
 def page_state(key, c=None):
     """('live' | 'off' | 'no secrets', why) of one page"""
     c = c or cfg()
@@ -65,9 +73,9 @@ def page_state(key, c=None):
         return "off", "not a page of poster/pcpages.json"
     if not c.get("on") or not p.get("on"):
         return "off", "switched off in poster/pcpages.json (the owner switches it on after adding the secrets)"
-    if not creds(key):
+    if not creds(key) and not ig_token(key):
         k = key.upper()
-        return "no secrets", f"the GitHub secrets FB_PAGE_ID_{k} and FB_TOKEN_{k} are not set"
+        return "no secrets", f"neither IG_TOKEN_{k} (Instagram only) nor FB_PAGE_ID_{k} + FB_TOKEN_{k} (Instagram + Facebook) is set"
     return "live", ""
 
 
@@ -332,11 +340,68 @@ def _host(key):
     return up
 
 
+def _ig(method, path, tok, **data):
+    import requests
+    ver = os.environ.get("IG_API_VERSION", "v23.0")
+    data = dict(data, access_token=tok)
+    r = requests.request(method, f"{IG_HOST}/{ver}/{path}", params=data if method == "GET" else None,
+                         data=data if method == "POST" else None, timeout=120)
+    try:
+        j = r.json()
+    except ValueError:
+        j = {"error": r.text[:200]}
+    if r.status_code >= 400 or "error" in j:
+        raise RuntimeError(f"Instagram {path.split('/')[-1]}: {str(j.get('error', j))[:250]}")
+    return j
+
+
+def ig_token_days(key, tok):
+    """the Instagram-login token lives 60 days: refreshed once a run (Meta extends it); the days left are logged, a warning under 10"""
+    try:
+        import requests
+        r = requests.get(f"{IG_HOST}/refresh_access_token", params={"grant_type": "ig_refresh_token", "access_token": tok}, timeout=60)
+        days = int((r.json() or {}).get("expires_in") or 0) // 86400 if r.status_code == 200 else None
+    except Exception:
+        days = None
+    if days is not None:
+        log(f"{key}: Instagram token valid for about {days} more days" + (" - RENEW IG_TOKEN_" + key.upper() + " SOON" if days < 10 else ""))
+    return days
+
+
+def post_instagram_login(key, path, cap):
+    """(media id, link) with the Instagram-login token: Meta takes only a LINK here, so the reel goes to R2 first"""
+    tok = ig_token(key)
+    ig_token_days(key, tok)
+    me = _ig("GET", "me", tok, fields="user_id,username")
+    uid = me.get("user_id") or me.get("id")
+    log(f"{key}: Instagram account @{me.get('username')}")
+    url = _host(key)(path)
+    cid = _ig("POST", f"{uid}/media", tok, media_type="REELS", video_url=url, caption=cap, share_to_feed="true", thumb_offset="900")["id"]
+    end = time.time() + 600
+    while time.time() < end:
+        time.sleep(10)
+        s = _ig("GET", cid, tok, fields="status_code").get("status_code")
+        if s == "FINISHED":
+            break
+        if s in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"Instagram could not process the reel ({s})")
+    else:
+        raise RuntimeError("Instagram still processing after 10 minutes")
+    mid = _ig("POST", f"{uid}/media_publish", tok, creation_id=cid)["id"]
+    try:
+        link = _ig("GET", mid, tok, fields="permalink").get("permalink") or ""
+    except Exception:
+        link = ""
+    return mid, link
+
+
 def post_instagram(key, path, cap):
     """(media id, link): the reel FILE to the Instagram account linked to the page's Facebook page; the R2 link when the file is refused"""
     import facebook
     import igdirect
     import localmedia
+    if not creds(key):      # Instagram only (no Facebook page yet)
+        return post_instagram_login(key, path, cap)
     d = igdirect.ready(key, fresh=True)
     if not d:
         raise RuntimeError("the Facebook page is not linked to an Instagram professional account, or the token lacks instagram_basic / "
@@ -419,9 +484,10 @@ def run_page(key, c=None, today=None, dry=None):
                 rec["errors"].append("instagram: " + str(e)[:200])
                 log(f"{key}: Instagram not posted: {str(e)[:200]}")
             try:
-                vid, link = post_facebook(key, mp4, cap)
-                rec["fb"] = link or vid
-                log(f"{key}: Facebook posted {rec['fb']}")
+                if creds(key):      # Instagram only until the page's Facebook secrets are added
+                    vid, link = post_facebook(key, mp4, cap)
+                    rec["fb"] = link or vid
+                    log(f"{key}: Facebook posted {rec['fb']}")
             except Exception as e:
                 rec["errors"].append("facebook: " + str(e)[:200])
                 log(f"{key}: Facebook not posted: {str(e)[:200]}")

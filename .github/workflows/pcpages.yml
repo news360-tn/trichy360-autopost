@@ -26,6 +26,9 @@ jobs:
     env:
       PCPAGES_DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry || '0' }}
       PAGE_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.page || '' }}
+      IG_TOKEN_MADURAI: ${{ secrets.IG_TOKEN_MADURAI }}      # owner 20 Dec: Instagram only (no Facebook page yet)
+      IG_TOKEN_RANIPET: ${{ secrets.IG_TOKEN_RANIPET }}
+      IG_TOKEN_KALLAKURICHI: ${{ secrets.IG_TOKEN_KALLAKURICHI }}
       FB_PAGE_ID_MADURAI: ${{ secrets.FB_PAGE_ID_MADURAI }}
       FB_TOKEN_MADURAI: ${{ secrets.FB_TOKEN_MADURAI }}
       FB_PAGE_ID_RANIPET: ${{ secrets.FB_PAGE_ID_RANIPET }}
