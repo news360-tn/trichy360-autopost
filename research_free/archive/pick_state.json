@@ -13,7 +13,8 @@
    "power_cut": false,
    "listed_at": "2026-12-20T16:33:44.971502+05:30",
    "writer_retries": 2,
-   "picked_at": "2026-12-21T00:37:19.322888+05:30"
+   "picked_at": "2026-12-21T00:37:19.322888+05:30",
+   "refused": "not filed: all free models failed: no free model answered: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Reques"
   },
   "Cde52196": {
    "id": "Cde52196",
@@ -27,7 +28,8 @@
    "power_cut": true,
    "listed_at": "2026-12-20T20:33:57.145000+05:30",
    "writer_retries": 2,
-   "picked_at": "2026-12-21T00:37:19.322875+05:30"
+   "picked_at": "2026-12-21T00:37:19.322875+05:30",
+   "refused": "not filed: all free models failed: no free model answered: groq allam-2-7b: prompt ~24570 tokens, model takes 4096 "
   },
   "C04dafff": {
    "id": "C04dafff",
@@ -64,7 +66,8 @@
    "score": 9.0,
    "power_cut": false,
    "listed_at": "2026-12-21T00:33:39.379785+05:30",
-   "picked_at": "2026-12-21T00:37:19.322887+05:30"
+   "picked_at": "2026-12-21T00:37:19.322887+05:30",
+   "refused": "not filed: all free models failed: no free model answered: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Reques"
   },
   "C6a2bb78": {
    "id": "C6a2bb78",
@@ -77,7 +80,8 @@
    "score": 9.0,
    "power_cut": false,
    "listed_at": "2026-12-21T00:33:39.379785+05:30",
-   "picked_at": "2026-12-21T00:37:19.322884+05:30"
+   "picked_at": "2026-12-21T00:37:19.322884+05:30",
+   "refused": "not filed: all free models failed: no usable answer from the models; claude: anthropic 400 Your credit balance is t"
   }
  },
  "rounds": {
@@ -704,7 +708,13 @@
     "C7ecdeb3",
     "Ca8d07c3",
     "Cde52196"
-   ]
+   ],
+   "refused": {
+    "Ca8d07c3": "not filed: all free models failed: no free model answered: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Reques",
+    "C7ecdeb3": "not filed: all free models failed: no free model answered: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Reques",
+    "C6a2bb78": "not filed: all free models failed: no usable answer from the models; claude: anthropic 400 Your credit balance is t",
+    "Cde52196": "not filed: all free models failed: no free model answered: groq allam-2-7b: prompt ~24570 tokens, model takes 4096 "
+   }
   }
  },
  "retry": {
