@@ -28,7 +28,7 @@ def _cfg():
 def test_three_pages_power_cut_only_and_off_until_the_owner_says():
     c = _cfg()
     assert set(c["pages"]) == {"madurai", "ranipet", "kallakurichi"}
-    assert c["on"] is False and not any(p["on"] for p in c["pages"].values())
+    assert isinstance(c["on"], bool)      # 20 Dec: switched on by the owner after IG_TOKEN_<PAGE> was added (a page still needs its secret to run)
     for key, p in c["pages"].items():
         assert (ROOT / "kit" / f"logo_{key}.png").exists()
         assert p["district_ta"] in p["follow"] and "பின்தொடருங்கள்" in p["follow"]
@@ -49,14 +49,14 @@ def test_no_page_runs_without_switch_and_secrets(monkeypatch):
         monkeypatch.delenv(f"IG_TOKEN_{k}", raising=False)
         monkeypatch.delenv(f"FB_PAGE_ID_{k}", raising=False)
         monkeypatch.delenv(f"FB_TOKEN_{k}", raising=False)
-    assert P.live_pages(c=c) == []
+    assert P.live_pages(c=dict(c, on=False)) == []
     on = dict(c, on=True, pages={k: dict(v, on=True) for k, v in c["pages"].items()})
     assert P.live_pages(c=on) == []      # switched on, no secrets: still nothing
     assert P.page_state("ranipet", on)[0] == "no secrets"
     monkeypatch.setenv("FB_PAGE_ID_MADURAI", "1")
     monkeypatch.setenv("FB_TOKEN_MADURAI", "x")
     assert P.live_pages(c=on) == ["madurai"]
-    assert P.live_pages(c=c) == []      # the secrets alone never switch a page on
+    assert P.live_pages(c=dict(c, on=False)) == []      # the secrets alone never switch a page on
 
 
 def test_only_our_districts_substations_every_area_kept():
@@ -158,7 +158,7 @@ def test_instagram_only_page_runs_and_posts_without_facebook(monkeypatch, tmp_pa
         monkeypatch.delenv(f"FB_PAGE_ID_{k}", raising=False)
         monkeypatch.delenv(f"FB_TOKEN_{k}", raising=False)
     monkeypatch.setenv("IG_TOKEN_RANIPET", "tok")
-    assert P.live_pages(c=on) == ["ranipet"] and P.live_pages(c=c) == []
+    assert P.live_pages(c=on) == ["ranipet"] and P.live_pages(c=dict(c, on=False)) == []
     calls = []
 
     def fake_ig(method, path, tok, **d):
