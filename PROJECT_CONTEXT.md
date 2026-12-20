@@ -88,6 +88,13 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-20 | `a6f1970` | Power cut: every area of the notice, always - a written story that leaves out an area (voice or caption, also in the autofix rewrite) is replaced by the notice's own draft; the 40-45 s cut never touches a power cut |
+| 2026-12-20 | `5524f03` | stories shared / Instagram pause |
+| 2026-12-20 | `797180e` | stories shared / Instagram pause |
+| 2026-12-20 | `e8befbe` | powercut: notices written |
+| 2026-12-20 | `ca4fe65` | stories shared / Instagram pause |
+| 2026-12-20 | `a4fcf08` | stories shared / Instagram pause |
+| 2026-12-20 | `9e2f4ca` | stories shared / Instagram pause |
 | 2026-12-20 | `c868dc6` | Reels 40-45 s (script 60-66 words, at most 46 s; older long scripts cut, the caption keeps every fact; power cut unchanged), TV-style 3-6 word headline rule, 4 more upbeat info tracks |
 | 2026-12-20 | `e12926b` | stories shared / Instagram pause |
 | 2026-12-20 | `91468f6` | stories shared / Instagram pause |
@@ -111,11 +118,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-20 | `a88ff78` | posted RN-603 |
 | 2026-12-20 | `781f9a0` | stories shared / Instagram pause |
 | 2026-12-20 | `11399c7` | powercut: notices written |
-| 2026-12-20 | `aec26fc` | stories shared / Instagram pause |
-| 2026-12-20 | `90ed832` | stories shared / Instagram pause |
-| 2026-12-20 | `7c47d36` | stories shared / Instagram pause |
-| 2026-12-20 | `36956c0` | posting error noted RN-603 |
-| 2026-12-20 | `849690e` | Reels: never the same design twice in a row |
-| 2026-12-20 | `4ce0089` | stories shared / Instagram pause |
-| 2026-12-20 | `ba805fb` | pick: written and posted |
 <!-- recent-changes:end -->
