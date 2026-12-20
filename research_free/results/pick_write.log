@@ -1,67 +1,46 @@
-writing [N]: Srirangam Sorgavasal | ஸ்ரீ ரங்கம் சொர்க்க வாசல் திறப்பு ஸ்ப
-writing [N]: கூட்ட நெரிசலால் தள்ளுமுள்ளு:  
-அமைச்சர் ரமேஷ்-அதிகாரிகள் சிக
+writing [N]: Death | திருச்சி சென்ட்ரல் பஸ் ஸ்டாண்டிலேயே நடந்த கொலை
+writing [N]: வைகுண்ட ஏகாதசி நாளில் பெருமாள் கோயில் சொர்க்க வாசல் திறப்பு 
+writing [N]: வைகுண்ட ஏகாதசியை முன்னிட்டு தஞ்சாவூர் ஸ்ரீரங்கம் ரங்கநாதருக்
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-switching away from gemini/gemini-3.6-flash for 10 min
-ok gemini/gemini-3.6-flash (45s)
-attempt 1 gemini/gemini-3.6-flash: 1 problems
-  not grounded: only 32% of the words come from the article (e.g. சுவாமி, ஏகாதசியை, முன்னிட்டு, திறக்கப்பட்டது, டிசம்பர்); use the article's own words and facts
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-ok gemini/gemini-3.5-flash (44s)
-attempt 1 gemini/gemini-3.5-flash: 2 problems
-  letters of another script inside Tamil words: प ल स ा ि ो - write every word only in Tamil letters
-  stray Tamil sign 'ா' after 'ा' in «पोलिसाாரும»
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
   "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
   "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-switching away from gemini/gemini-3.5-flash for 10 min
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
   "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-switching away from gemini/gemini-3.5-flash for 10 min
-ok gemini/gemini-3-flash-preview (14s)
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
+ok gemini/gemini-3-flash-preview (10s)
+attempt 1 gemini/gemini-3-flash-preview: 2 problems
+  reel_script has 83 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 108 ('பூலோக வைகுண்டம் என்று அழைக்கப்படுவதும், 108 வைணவத் தலங்களில்'); 108 ('108 திவ்ய தேசங்களில் பழைமையான குடைவரைக் கோயிலான புதுக்கோட்டை'); 800 ('நங்கவள்ளியில் அமைந்துள்ள 800 ஆண்டுகள் பழைமை வாய்ந்த பிரசித்த')
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok gemini/gemini-3-flash-preview (15s)
 attempt 2 gemini/gemini-3-flash-preview: 1 problems
-  sentence 1 (one-line story) has 15 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok gemini/gemini-3-flash-preview (10s)
+  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok gemini/gemini-3-flash-preview (10s)
-factcheck by gemini/gemini-3-flash-preview: 2 problems
-  The date 'December 20' is not mentioned in the article
-  The year '2026' in the caption is an incorrect or invented detail
-attempt 3 gemini/gemini-3-flash-preview: 2 problems
-  fact-check: The date 'December 20' is not mentioned in the article
-  fact-check: The year '2026' in the caption is an incorrect or invented detail
+ok gemini/gemini-3.6-flash (50s)
+attempt 1 gemini/gemini-3.6-flash: 1 problems
+  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
@@ -70,104 +49,39 @@ fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message"
 too large for groq/openai/gpt-oss-120b - skipped for 30 min
 fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
 too large for groq/qwen/qwen3.8-27b - skipped for 30 min
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~21776 tokens, model takes 4096 - not sent
-free models unavailable: no free model answered: groq allam-2-7b: prompt ~21776 tokens, model takes 4096 - not sent
-ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 5 problems
-  reel_script has English words (Free) - the voice cannot read them; write them in Tamil letters
-  slides must have 3 or 4 items
-  reel_script must have no English letters (write English words and abbreviations in Tamil script)
-  reel_script has 39 words; need 45-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  known issue english_in_voice: voice script has English words the voice skips (Free) - rewrite so it does not happen again
-ok gemini/gemini-3-flash-preview (31s)
-attempt 4 gemini/gemini-3-flash-preview: 1 problems
-  sentence 1 (one-line story) has 17 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
 too large for groq/openai/gpt-oss-20b - skipped for 30 min
 free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
-ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 3 problems
-  slides must have 3 or 4 items
-  reel_script has 39 words; need 45-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  not grounded: only 47% of the words come from the article (e.g. நிகழ்வில், செய்தார், வழிநடத்தினர், என்று, அவர்); use the article's own words and facts
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~3915 tokens, model takes 4096 - not sent
-free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~3915 tokens, model takes 4096 - not sent
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 2 problems
-  The draft gives the date of the Paramapada Vasal opening as 20 December (டிசம்பர் 20), but the article only says 'இன்று காலை' (this morning) and gives no date.
-  The caption repeats the invented date 'டிசம்பர் 20' in the body text, so the same unsupported detail appears there as well.
-claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
-  fact-check: The draft gives the date of the Paramapada Vasal opening as 20 December (டிசம்பர் 20), but the article only says 'இன்று காலை' (this morning) and gives no date.
-  fact-check: The caption repeats the invented date 'டிசம்பர் 20' in the body text, so the same unsupported detail appears there as well.
-ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
-  not grounded: only 40% of the words come from the article (e.g. வழிநடத்தினர், என்று, கூறினார், கருத்தைத், தெரிவித்தனர்); use the article's own words and facts
-  known issue meta_article: cards talks about the article instead of the news ('கட்டுரை') - rewrite so it does not happen again
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-proofread skipped: no free model answered: None
-viral: voice send line, caption - ஸ்ரீரங்கத்தில் சொர்க்கவாசல் திறப்பு: ஆன்லைன் இலவச பாஸ், கூட்ட நிர்வாகத்திற்கு நட
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~4018 tokens, model takes 4096 - not sent
-free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~4018 tokens, model takes 4096 - not sent
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 1 problems
-  The caption says the event took place on 'டிசம்பர் 20' (December 20), but the article gives no date; the date is an invented detail.
-claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
-  fact-check: The caption says the event took place on 'டிசம்பர் 20' (December 20), but the article gives no date; the date is an invented detail.
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
-  reel_script has 55 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-proofread skipped: no free model answered: None
-viral: caption - ஸ்ரீரங்கம் கோவிலில் கூட்ட நெரிசலால் தள்ளுமுள்ளு: அமைச்சர் உட்பட பலர் சிக்கினர்
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~3048 tokens, model takes 4096 - not sent
-ok anthropic/claude-haiku-5-5
-image match: False The photo does not show the Srirangam Ranganathaswamy Temple's Sorgavasal (which features ancient granite stone architec
-image match: False The image depicts a temple entrance with Telugu text (likely Kanaka Durga Temple in Vijayawada), not the Srirangam Ranga
-image match check unavailable: gemini-3.5-flash: 503 Server Error: Service Unavailable for url: https://generativelanguage.googleapis.com/v1beta/models
-images made: 2 for 'Actress Roja praises crowd management an'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261220-1423","first":"RN-606"}
-posting job started at once
-image match: False The image shows a bright daylight scene with a golden gopuram, which does not match Srirangam Temple's architecture or t
-image match: False The image appears to be AI-generated and does not depict the Srirangam Ranganathaswamy Temple or the actual event.
-image match: False The image is AI-generated and shows a peaceful scene with a few officials near a gate, not a crowd crush or the actual e
-image match: False The photo shows a calm, orderly doorway ritual with a small group of people clapping, rather than a dense crowd crush or
-images made: 2 for 'Crowd crush at Srirangam temple during P'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261220-1425","first":"RN-607"}
+::error title=Claude backup cannot write::anthropic 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. - the news is kept for the next round; no more Claude calls in this run
+claude rewrite failed: anthropic 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.
+fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+poor answer - skipped for 30 min: gemini/gemini-3-flash-preview
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~23302 tokens, model takes 4096 - not sent
+free models unavailable: no free model answered: groq allam-2-7b: prompt ~23302 tokens, model takes 4096 - not sent
+Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
+fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+poor answer - skipped for 30 min: gemini/gemini-3-flash-preview
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~22230 tokens, model takes 4096 - not sent
+free models unavailable: no free model answered: groq allam-2-7b: prompt ~22230 tokens, model takes 4096 - not sent
+Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
 earlier stories still waiting for images: []
 instagram check: 50 recent posts read from the page
 pick round: only the picked links are written (research_free/pick.py)
-manual link added: https://www.maalaimalar.com/news/tamilnadu/pushing-shoving-heavy-crowd-minister-ramesh-officials-get-caught-i-crush-causing-a-stir
-manual link added: https://www.thanthitv.com/news/tamilnadu/actress-rojas-words-at-the-spot-where-srirangams-swargavasal-was-opened
-candidate filter: collected=2
-to write: 2 Trichy district candidates (max 2 stories)
-round: top 2 of 2 candidates
-candidates waiting: 2 Trichy; time left 79 min
-try (N) manual=True: https://www.thanthitv.com/news/tamilnadu/actress-rojas-words
-try (N) manual=True: https://www.maalaimalar.com/news/tamilnadu/pushing-shoving-h
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})
-posting job started at once
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 7})
-candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 73 min
-filed: 2 Trichy district stories (target 2), reels only
+manual link added: https://www.thanthitv.com/news/tamilnadu/%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%9A%E0%AF%8D%E0%AE%9A%E0%AE%BF-%E0%AE%9A%E0%AF%86%E0%AE%A9%E0%AF%8D%E0%AE%9F%E0%AF%8D%E0%AE%B0%E0%AE%B2%E0%AF%8D-%E0%AE%AA%E0%AE%B8%E0%AF%8D-%E0%AE%B8%E0%AF%8D%E0%AE%9F%E0%AE%BE%E0%AE%A3%E0%AF%8D%E0%AE%9F%E0%AE%BF%E0%AE%B2%E0%AF%87%E0%AE%AF%E0%AF%87-%E0%AE%A8%E0%AE%9F%E0%AE%A8%E0%AF%8D%E0%AE%A4-%E0%AE%95%E0%AF%8A%E0%AE%B2%E0%AF%88
+manual link added: https://www.dinamani.com/galleries/galleries-religion/2026/Dec/20/opening-of-swarga-vasal-at-perumal-temples-on-the-day-of-vaikuntha-ekadashi
+manual link added: https://www.maalaimalar.com/spirituality/worship/thanjavur-vaikuntha-ekadashi-worship
+candidate filter: collected=3
+to write: 3 Trichy district candidates (max 3 stories)
+round: top 3 of 3 candidates
+candidates waiting: 3 Trichy; time left 79 min
+try (N) manual=True: https://www.maalaimalar.com/spirituality/worship/thanjavur-v
+try (N) manual=True: https://www.dinamani.com/galleries/galleries-religion/2026/D
+try (N) manual=True: https://www.thanthitv.com/news/tamilnadu/%E0%AE%A4%E0%AE%BF%
+NOT filed (N) Death | திருச்சி சென்ட்ரல் பஸ் ஸ்டாண்டிலேயே நடந்த : all free models failed: no usable answer from the models; claude: anthropic 400 Your credit balance is t
+NOT filed (N) வைகுண்ட ஏகாதசி நாளில் பெருமாள் கோயில் சொர்க்க வாசல: all free models failed: no free model answered: groq allam-2-7b: prompt ~23302 tokens, model takes 4096 
+NOT filed (N) வைகுண்ட ஏகாதசியை முன்னிட்டு தஞ்சாவூர் ஸ்ரீரங்கம் ர: all free models failed: no free model answered: groq allam-2-7b: prompt ~22230 tokens, model takes 4096 
+candidate loop ended: left 0, tried={'N': 3}, done={'N': 0}, time left 78 min
+filed: 0 Trichy district stories (target 3), reels only
 queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":2,"updated":0} 
-stories: 2
+All News sheet: {"ok":true,"added":3,"updated":0} 
+stories: 0
