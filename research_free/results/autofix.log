@@ -1,4 +1,4 @@
-07:22:35 1 held news to fix: ['RN-599']
+07:37:38 1 held news to fix: ['RN-599']
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
@@ -11,51 +11,31 @@ fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.5-flash
-fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-poor answer - skipped for 30 min: gemini/gemini-3-flash-preview
+fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, plea
+dead for this round: gemini/gemini-3-flash-preview
 fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
 too large for groq/openai/gpt-oss-120b - skipped for 30 min
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
 too large for groq/qwen/qwen3.8-27b - skipped for 30 min
 skip groq/allam-2-7b: groq allam-2-7b: prompt ~22873 tokens, model takes 4096 - not sent
 free models unavailable: no free model answered: groq allam-2-7b: prompt ~22873 tokens, model takes 4096 - not sent
 ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
-free fact-check unavailable, using Claude: no free model answered: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. P
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 5 problems
-  reel_script says the 1500 entry passes were given 'குலுக்கல் முறையில்' (by lottery) and the article supports that, but reel_script omits the detail that passes were split into three categories (Srirangam constituency, other 8 Trichy constituencies, outside states) - not a strict error but an omitted fact
-  reel_script states the 3500 people seating arrangement without the article's note that 800-1000 passes were reserved for donors, which is an omitted important detail
-  slides_spec 'அமரும் வசதி' line 'நன்கொடையாளர்களுக்கு 800 முதல் 1000 பாஸ்' is accurate but the next line 'இரவு 2 மணிக்கு மேல் முதலில் வரும் 2000 பேருக்கு வெளி' is an ungrammatical truncated sentence with no clear meaning in Tamil
-  slides_spec 'புதிய முன்பதிவு' line 'கட்டண தரிசன டிக்கெட்டுகளுக்கு ஆன்லைன் முன்பதிவு சோதனை' merges the trial-basis fact with the list of temples, making the meaning unclear
-  reel_script wrongly merges the 'Srirangam temple online booking' and the 'Department ticket booking website' into one sentence, mixing two different facts (trial temples Tiruvannamalai/Tiruchendur vs. the website to be tested at Tiruttani/Vadapalani)
-claude rewrite 1 anthropic/claude-haiku-5-5: 5 problems
-  fact-check: reel_script says the 1500 entry passes were given 'குலுக்கல் முறையில்' (by lottery) and the article supports that, but reel_script omits the detail that passes were split into three categories (Srirangam constituency, other 8 Trichy constituencies, outside states) - not a strict error but an omitted fact
-  fact-check: reel_script states the 3500 people seating arrangement without the article's note that 800-1000 passes were reserved for donors, which is an omitted important detail
-  fact-check: slides_spec 'அமரும் வசதி' line 'நன்கொடையாளர்களுக்கு 800 முதல் 1000 பாஸ்' is accurate but the next line 'இரவு 2 மணிக்கு மேல் முதலில் வரும் 2000 பேருக்கு வெளி' is an ungrammatical truncated sentence with no clear meaning in Tamil
-  fact-check: slides_spec 'புதிய முன்பதிவு' line 'கட்டண தரிசன டிக்கெட்டுகளுக்கு ஆன்லைன் முன்பதிவு சோதனை' merges the trial-basis fact with the list of temples, making the meaning unclear
-  fact-check: reel_script wrongly merges the 'Srirangam temple online booking' and the 'Department ticket booking website' into one sentence, mixing two different facts (trial temples Tiruvannamalai/Tiruchendur vs. the website to be tested at Tiruttani/Vadapalani)
+claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
+  slide 1 line 1 longer than 60 characters
+  reel_script leaves out the headline's key number(s) 1, 5 (date / time / count / amount) - say them; shorten by dropping repetition and side details instead
 ok anthropic/claude-haiku-5-5
 claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
-  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  reel_script has 127 words; need 66-103 (the key facts once each, in about 40-60 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  hl1 is 49 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 8 ('ஸ்ரீரங்கம் தொகுதி, திருச்சியின் மற்ற 8 தொகுதிகள், வெளி மாநில')
 ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 24 ('பக்தா்களுக்கான அடிப்படை வசதிகள் செய்யப்பட்டுள்ளன..கோயிலில் வ')
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~4330 tokens, model takes 4096 - not sent
-free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~4330 tokens, model takes 4096 - not sent
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 2 problems
-  Reel script says the 1500 QR entry passes are given to 1500 people through a lottery, but the article only says the passes are issued by lottery across three categories; this is consistent. However, the reel_script says 'மொத்தம் 3500 பேர் அமரும் வகையில் ஏற்பாடுகள்' - article says 3500 can sit, fine. Problem: the reel_script and slide 2 mix the 24,000 online applicants with the 1500 passes in one sentence without stating that the 1500 were drawn by lottery from them, which is acceptable; no clear factual error found in the numbers.
-  Slide 3 states that online booking for paid darshan tickets and services is run on a trial basis at Tiruvannamalai and Tiruchendur temples, which matches the article, but the draft omits that the new Hindu Religious and Charitable Endowments Department website is for paid tickets, abhishekam tickets and wedding hall booking; the slide says only 'புதிய டிக்கெட் முன்பதிவு இணையதளம்', which is incomplete but not incorrect.
-claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
-  fact-check: Reel script says the 1500 QR entry passes are given to 1500 people through a lottery, but the article only says the passes are issued by lottery across three categories; this is consistent. However, the reel_script says 'மொத்தம் 3500 பேர் அமரும் வகையில் ஏற்பாடுகள்' - article says 3500 can sit, fine. Problem: the reel_script and slide 2 mix the 24,000 online applicants with the 1500 passes in one sentence without stating that the 1500 were drawn by lottery from them, which is acceptable; no clear factual error found in the numbers.
-  fact-check: Slide 3 states that online booking for paid darshan tickets and services is run on a trial basis at Tiruvannamalai and Tiruchendur temples, which matches the article, but the draft omits that the new Hindu Religious and Charitable Endowments Department website is for paid tickets, abhishekam tickets and wedding hall booking; the slide says only 'புதிய டிக்கெட் முன்பதிவு இணையதளம்', which is incomplete but not incorrect.
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~3505 tokens, model takes 4096 - not sent
-proofread skipped: no free model answered: groq allam-2-7b: prompt ~3505 tokens, model takes 4096 - not sent
-viral: caption - ஸ்ரீரங்கத்தில் வைகுந்த ஏகாதசி: பக்தர்களுக்கு அடிப்படை வசதிகள் செய்யப்பட்டுள்ளன
-07:24:15 RN-599 NOT fixed (try 1 of 2 ): still held: held: fact-check problems - fact-check: Reel script says the 1500 QR entry passes are given to 1500 people through a lottery, but the article only says the passes are issued by lottery acr
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~4007 tokens, model takes 4096 - not sent
+proofread skipped: no free model answered: groq allam-2-7b: prompt ~4007 tokens, model takes 4096 - not sent
+viral: caption - ஸ்ரீரங்கத்தில் பக்தர்களுக்கு அடிப்படை வசதிகள்: அமைச்சர் சீ. ரமேஷ்
+07:38:11 RN-599 FIXED - posts with the corrected text: ஸ்ரீரங்கத்தில் பக்தர்களுக்கு அடிப்படை வசதிகள்: அமைச்சர் சீ. ரமேஷ்
