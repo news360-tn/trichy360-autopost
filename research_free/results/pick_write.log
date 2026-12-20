@@ -1,8 +1,8 @@
-writing [N]: வைகுண்ட ஏகாதசி பெருவிழா கோலாகலம்: ஸ்ரீரங்கம் ரங்கநாதர் கோயில
-writing [N]: கோயில்களில் குறிப்பிட்ட நேரத்துக்கு மட்டுமே கட்டண தரிசன அனும
+writing [N]: ஸ்ரீரங்கம் வைகுண்ட ஏகாதசி 2026 பக்தர்களின் "கோவிந்தா"கோஷம்
+writing [N]: ஸ்ரீரங்கத்தில் பக்தா்களுக்கு அடிப்படை வசதிகள்: அமைச்சா் சீ. 
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
   "error": {
@@ -38,212 +38,132 @@ fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message"
 too large for groq/openai/gpt-oss-120b - skipped for 30 min
 fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
 too large for groq/openai/gpt-oss-120b - skipped for 30 min
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
-too large for groq/qwen/qwen3.8-27b - skipped for 30 min
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~22712 tokens, model takes 4096 - not sent
-free models unavailable: no free model answered: groq allam-2-7b: prompt ~22712 tokens, model takes 4096 - not sent
+skip groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b: prompt ~23691 tokens, model takes 7000 - not sent
 fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
 too large for groq/qwen/qwen3.8-27b - skipped for 30 min
+writing [N]: மோசடி வழக்கில் முன் ஜாமின் கேட்டு ‘மாஜி’ எம்.எல்.ஏ., மனு
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+skip groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b: prompt ~22063 tokens, model takes 8000 - not sent
+free models unavailable: no free model answered: groq openai/gpt-oss-20b: prompt ~22063 tokens, model takes 8000 - not sent
 fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
 too large for groq/openai/gpt-oss-20b - skipped for 30 min
 free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
-writing [N]: வறட்சி பாதிப்பு: திருச்சி, தஞ்சையில் அமைச்சர்கள் ஆய்வு
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-free models unavailable: no free model answered: None
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
+too large for groq/openai/gpt-oss-20b - skipped for 30 min
+free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
 ok anthropic/claude-haiku-5-5
-ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 4 problems
-  claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
-  hl1 is 57 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middlereel_script must tell how the story ENDED, as the article's last lines say ('.வங்கதேசத்தில் பதற்றம்: அவாமி லீக் போராட்டத்தில் துப்பாக்கிச் சூடு - 6 பேர் உயிரிழப்பு வைகுண்ட ஏகாதசி பெருவிழா கோலாகலம்: ஸ்ரீரங்கம் ரங்கநாதர் கோயிலில் சொர்க்கவா') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
-  reel_script must tell how the story ENDED, as the article's last lines say ('இவ்​வாறு அவர் தெரி​வித்​தார்..வங்கதேசத்தில் பதற்றம்: அவாமி லீக் போராட்டத்தில் துப்பாக்கிச் சூடு - 6 பேர் உயிரிழப்பு கோயில்களில் குறிப்பிட்ட நேரத்துக்கு மட்டுமே ') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
-  
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 6 ('.வங்கதேசத்தில் பதற்றம்: அவாமி லீக் போராட்டத்தில் துப்பாக்கிச')
-hl1 (the first headline on screen) must name the place 'ஸ்ரீரங்கம்', e.g. 'ஸ்ரீரங்கம்: ...' or 'ஸ்ரீரங்கம்-இல் ...' - viewers share news of their own area
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 6 ('இவ்​வாறு அவர் தெரி​வித்​தார்..வங்கதேசத்தில் பதற்றம்: அவாமி ல')
-ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
-  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  hl1 (the first headline on screen) must name the place 'திருச்சி', e.g. 'திருச்சி: ...' or 'திருச்சி-இல் ...' - viewers share news of their own area
-ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 3 problems
-  reel_script must tell how the story ENDED, as the article's last lines say ('இவ்​வாறு அவர் தெரி​வித்​தார்..வங்கதேசத்தில் பதற்றம்: அவாமி லீக் போராட்டத்தில் துப்பாக்கிச் சூடு - 6 பேர் உயிரிழப்பு கோயில்களில் குறிப்பிட்ட நேரத்துக்கு மட்டுமே ') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
+claude rewrite 1 anthropic/claude-haiku-5-5: 3 problems
   sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 6 ('இவ்​வாறு அவர் தெரி​வித்​தார்..வங்கதேசத்தில் பதற்றம்: அவாமி ல')
+  hl1 (the first headline on screen) must name the place 'திருச்சி', e.g. 'திருச்சி: ...' or 'திருச்சி-இல் ...' - viewers share news of their own area
+  day word wrong: the draft says நாளை but its day (19 Dec) is over - write the day as it is TODAY (இன்று / நாளை from today) together with the date
 ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~4254 tokens, model takes 4096 - not sent
-free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~4254 tokens, model takes 4096 - not sent
-ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
-  reel_script must tell how the story ENDED, as the article's last lines say ('.வங்கதேசத்தில் பதற்றம்: அவாமி லீக் போராட்டத்தில் துப்பாக்கிச் சூடு - 6 பேர் உயிரிழப்பு வைகுண்ட ஏகாதசி பெருவிழா கோலாகலம்: ஸ்ரீரங்கம் ரங்கநாதர் கோயிலில் சொர்க்கவா') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 6 problems
-  The caption says the review was held on 'டிசம்பர் 19', but the article only says 'நேற்று' (yesterday) and gives no date, so the date is not supported by the article.
-  The reel_script says the minister group inspected drought areas, but the article says the inspection was of 'வண்ணாரப்பேட்டை' near Thanjavur; the claim that the group 'வந்தது' to Trichy is fine, but the slide 'தஞ்சாவூரில்' wrongly implies the Vannarapettai inspection was an official site review where farmers were stopped by police; the article says police stopped farmers, while the draft's reel_script says farmers were prevented from stating grievances, which is not explicitly attributed to police in the reel but the caption specifies police, consistent with article.
-  The slide 'விவசாயிகள் குறைகளை சொல்ல விடாமல் தடுக்கப்பட்டதால் கூச்சல்' attributes the stopping to unspecified cause, while the article attributes it to police preventing farmers; the 'அதிகாரிகள் விவசாயிகளை சமாதானப்படுத்தினர்' claim is said by article to be 'அங்கிருந்தவர்கள்' (people present), not officials, which is a misattribution.
-  The reel_script omits the important fact that the article states the Thanjavur incident involved TVK members and reel-making with mobile phones preventing farmers from voicing grievances, and omits that the Trichy review was of drought-affected areas by a five-minister group visiting both districts.
-  The slide 'அமைச்சர்களின்' title and the line 'ஜனவரி இறுதிக்குள் முழு ஆய்வு செய்து அறிக்கை தயாரிக்கப்படும்' combine a deadline with report preparation; the article says ministers will complete survey by end of January and seek funds from central government, so 'அறிக்கை' is an added detail partly supported only by 'புள்ளி விவரங்களுடன் அறிக்கை தயாரிக்கப்படும்', and the reel_script 'மத்திய அரசிடம் நிதி கேட்கப்படும்' is in article but the caption and slide mix facts.
-  The slide line 'திருச்சி, தஞ்சாவூர் மாவட்டங்களில் பகுதிகள் பார்வையிடப்பட்டன' is supported, but the caption's 'நீர்வளத்துறை அமைச்சர் ஆனந்த், செங்கல்பட்டுக்குப் பின்' statement is article-supported; no further issue there.
-claude rewrite 2 anthropic/claude-haiku-5-5: 6 problems
-  fact-check: The caption says the review was held on 'டிசம்பர் 19', but the article only says 'நேற்று' (yesterday) and gives no date, so the date is not supported by the article.
-  fact-check: The reel_script says the minister group inspected drought areas, but the article says the inspection was of 'வண்ணாரப்பேட்டை' near Thanjavur; the claim that the group 'வந்தது' to Trichy is fine, but the slide 'தஞ்சாவூரில்' wrongly implies the Vannarapettai inspection was an official site review where farmers were stopped by police; the article says police stopped farmers, while the draft's reel_script says farmers were prevented from stating grievances, which is not explicitly attributed to police in the reel but the caption specifies police, consistent with article.
-  fact-check: The slide 'விவசாயிகள் குறைகளை சொல்ல விடாமல் தடுக்கப்பட்டதால் கூச்சல்' attributes the stopping to unspecified cause, while the article attributes it to police preventing farmers; the 'அதிகாரிகள் விவசாயிகளை சமாதானப்படுத்தினர்' claim is said by article to be 'அங்கிருந்தவர்கள்' (people present), not officials, which is a misattribution.
-  fact-check: The reel_script omits the important fact that the article states the Thanjavur incident involved TVK members and reel-making with mobile phones preventing farmers from voicing grievances, and omits that the Trichy review was of drought-affected areas by a five-minister group visiting both districts.
-  fact-check: The slide 'அமைச்சர்களின்' title and the line 'ஜனவரி இறுதிக்குள் முழு ஆய்வு செய்து அறிக்கை தயாரிக்கப்படும்' combine a deadline with report preparation; the article says ministers will complete survey by end of January and seek funds from central government, so 'அறிக்கை' is an added detail partly supported only by 'புள்ளி விவரங்களுடன் அறிக்கை தயாரிக்கப்படும்', and the reel_script 'மத்திய அரசிடம் நிதி கேட்கப்படும்' is in article but the caption and slide mix facts.
-  fact-check: The slide line 'திருச்சி, தஞ்சாவூர் மாவட்டங்களில் பகுதிகள் பார்வையிடப்பட்டன' is supported, but the caption's 'நீர்வளத்துறை அமைச்சர் ஆனந்த், செங்கல்பட்டுக்குப் பின்' statement is article-supported; no further issue there.
-ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
-  reel_script must tell how the story ENDED, as the article's last lines say ('இவ்​வாறு அவர் தெரி​வித்​தார்..வங்கதேசத்தில் பதற்றம்: அவாமி லீக் போராட்டத்தில் துப்பாக்கிச் சூடு - 6 பேர் உயிரிழப்பு கோயில்களில் குறிப்பிட்ட நேரத்துக்கு மட்டுமே ') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
-  hl1 (the first headline on screen) must name the place 'ஸ்ரீரங்கம்', e.g. 'ஸ்ரீரங்கம்: ...' or 'ஸ்ரீரங்கம்-இல் ...' - viewers share news of their own area
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
-  reel_script must tell how the story ENDED, as the article's last lines say ('.வங்கதேசத்தில் பதற்றம்: அவாமி லீக் போராட்டத்தில் துப்பாக்கிச் சூடு - 6 பேர் உயிரிழப்பு வைகுண்ட ஏகாதசி பெருவிழா கோலாகலம்: ஸ்ரீரங்கம் ரங்கநாதர் கோயிலில் சொர்க்கவா') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 6 ('.வங்கதேசத்தில் பதற்றம்: அவாமி லீக் போராட்டத்தில் துப்பாக்கிச')
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-proofread skipped: no free model answered: None
-viral: caption - கோயில்களில் குறிப்பிட்ட நேரத்துக்கு மட்டுமே கட்டண தரிசனம்: அமைச்சர் தகவல்
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~3747 tokens, model takes 4096 - not sent
-proofread skipped: no free model answered: groq allam-2-7b: prompt ~3747 tokens, model takes 4096 - not sent
-viral: caption - ஸ்ரீரங்கம் ரங்கநாதர் கோயிலில் சொர்க்கவாசல் திறப்பு: வைகுண்ட ஏகாதசி பெருவிழா கோலா
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~3227 tokens, model takes 4096 - not sent
-ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
-  slides_spec.loc 'திருச்சி மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~3770 tokens, model takes 4096 - not sent
-proofread skipped: no free model answered: groq allam-2-7b: prompt ~3770 tokens, model takes 4096 - not sent
-viral: caption - திருச்சி, தஞ்சாவூரில் வறட்சி பாதிப்பை அமைச்சர்கள் குழு ஆய்வு
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok anthropic/claude-haiku-5-5
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-Cloudflare R2 refused (R2 daily safety limit reached for trichy360 (299 MB, 47 files today) - R2 is skipped until tomorrow (free tier protected)) - trying Cloudinary
-ok anthropic/claude-haiku-5-5
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-images made: 2 for 'Paid darshan in temples to be allowed on'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261220-0436","first":"RN-593"}
-posting job started at once
-writing [N]: ஜி- காா்னா் உயா்நிலை சுழல் மேம்பாலத்துக்கு டெண்டா்:
-துரை வைக
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~22523 tokens, model takes 4096 - not sent
-free models unavailable: no free model answered: groq allam-2-7b: prompt ~22523 tokens, model takes 4096 - not sent
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-images made: 2 for 'Sorgavasal opens at Srirangam Ranganatha'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261220-0436","first":"RN-594"}
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~4313 tokens, model takes 4096 - not sent
-free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~4313 tokens, model takes 4096 - not sent
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 7 problems
-  reel_script says the tender period starts 18 December (டிசம்பர் 18) without the year 2026, which is in the article (18.12.2026); the year is missing but the date is not wrong, so this is minor
-  reel_script states the 'Tender invitation period' ends 2027 February 1 — the article says tender period ends 01.02.2027 which matches, so no issue here; however the slides_spec 'ஒப்பந்தப்புள்ளி கோரப்படும் காலம்' line gives only 18.12.2026 without the end date, which is incomplete but not incorrect
-  caption says the 16-year demand was fulfilled and the bridge is 'உயர்நிலை சுழற்சிப் பாலம்' which matches the article; no problem
-  slides_spec and caption say 'ஒப்பந்தப்புள்ளி கோரப்பட்டது' (tender was called) — consistent with article
-  reel_script omits the key fact that the Indian National Highways Authority (NHAI) is the body calling tenders, which it does include; no omission found
-  reel_script says '2027 பிப்ரவரி 2ஆம் தேதி காலை 11 மணிக்குத் திறக்கப்படும்' which matches the article's opening date of 02.02.2027, 11 am; no problem
-  caption title says 'ஜி-கார்னர் (பொன்மலை ஜி.கார்னர்)' which matches the article's reference to Ponmalai G.Corner; no problem
-claude rewrite 1 anthropic/claude-haiku-5-5: 7 problems
-  fact-check: reel_script says the tender period starts 18 December (டிசம்பர் 18) without the year 2026, which is in the article (18.12.2026); the year is missing but the date is not wrong, so this is minor
-  fact-check: reel_script states the 'Tender invitation period' ends 2027 February 1 — the article says tender period ends 01.02.2027 which matches, so no issue here; however the slides_spec 'ஒப்பந்தப்புள்ளி கோரப்படும் காலம்' line gives only 18.12.2026 without the end date, which is incomplete but not incorrect
-  fact-check: caption says the 16-year demand was fulfilled and the bridge is 'உயர்நிலை சுழற்சிப் பாலம்' which matches the article; no problem
-  fact-check: slides_spec and caption say 'ஒப்பந்தப்புள்ளி கோரப்பட்டது' (tender was called) — consistent with article
-  fact-check: reel_script omits the key fact that the Indian National Highways Authority (NHAI) is the body calling tenders, which it does include; no omission found
-  fact-check: reel_script says '2027 பிப்ரவரி 2ஆம் தேதி காலை 11 மணிக்குத் திறக்கப்படும்' which matches the article's opening date of 02.02.2027, 11 am; no problem
-  fact-check: caption title says 'ஜி-கார்னர் (பொன்மலை ஜி.கார்னர்)' which matches the article's reference to Ponmalai G.Corner; no problem
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-images made: 2 for 'Five-minister team inspects drought-hit '
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261220-0436","first":"RN-595"}
-writing [N]: உதவி பேராசிரியர் வேலைக்கு பணம் பெற்றதாக புகார்; முன்னாள் எம்
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~22303 tokens, model takes 4096 - not sent
-free models unavailable: no free model answered: groq allam-2-7b: prompt ~22303 tokens, model takes 4096 - not sent
+claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 108 ('ஸ்ரீரங்கம் வைகுண்ட ஏகாதசி விழா 2026 :108 திவ்ய தேசங்களில் மு'); 21 ('பகல் பத்து, இராப்பத்து என மொத்தம் 21 நாட்கள் இவ்விழா வெகு வ'); 09 ('இந்த ஆண்டு வைகுண்ட ஏகாதசி விழா டிசம்பர் 09 ம் தேதியன்று திரு')
 ok anthropic/claude-haiku-5-5
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 free fact-check unavailable, using Claude: no free model answered: None
 ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 0 problems
-claude rewrite 2 anthropic/claude-haiku-5-5: 0 problems
+factcheck by anthropic/claude-haiku-5-5: 2 problems
+  reel_script says the online booking system for paid darshan is being run on a trial basis in Tiruvannamalai and Tiruchendur temples, but it omits that the article also says the new ticket-booking website will be trialled at Tiruttani and Vadapalani temples in the coming days.
+  reel_script says the Aranganatha temple event attendance estimate is 1.5 lakh devotees; this matches the article, but the reel_script omits the minister's name? (not a problem)
+claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
+  fact-check: reel_script says the online booking system for paid darshan is being run on a trial basis in Tiruvannamalai and Tiruchendur temples, but it omits that the article also says the new ticket-booking website will be trialled at Tiruttani and Vadapalani temples in the coming days.
+  fact-check: reel_script says the Aranganatha temple event attendance estimate is 1.5 lakh devotees; this matches the article, but the reel_script omits the minister's name? (not a problem)
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
+  hl1 is 45 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  reel_script sentence 1 (heard in the first 3 seconds) must name the place 'திருச்சி' and the news itself, e.g. 'திருச்சி-இல் ... 3 பேர் கைது.' - viewers decide in 3 seconds whether the news is about their area
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 09 ('இந்த ஆண்டு வைகுண்ட ஏகாதசி விழா டிசம்பர் 09 ம் தேதியன்று திரு')
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 3 problems
+  reel_script has 112 words; need 66-103 (the key facts once each, in about 40-60 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  numbers not found in the article: 500
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 24 ('பக்தா்களுக்கான அடிப்படை வசதிகள் செய்யப்பட்டுள்ளன..கோயிலில் வ')
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
+  hl1 (the first headline on screen) must name the place 'திருச்சி கிழக்கு', e.g. 'திருச்சி கிழக்கு: ...' or 'திருச்சி கிழக்கு-இல் ...' - viewers share news of their own area
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~3271 tokens, model takes 4096 - not sent
-proofread skipped: no free model answered: groq allam-2-7b: prompt ~3271 tokens, model takes 4096 - not sent
-viral: caption - திருச்சி ஜி-கார்னரில் உயர்நிலை சுழல் மேம்பாலத்துக்கு டெண்டர்: ரூ.65.24 கோடியில் 
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~3387 tokens, model takes 4096 - not sent
+proofread skipped: no free model answered: groq allam-2-7b: prompt ~3387 tokens, model takes 4096 - not sent
+viral: caption - சென்னை உயர் நீதிமன்றம்: திருச்சி முன்னாள் எம்.எல்.ஏ. இனிகோ இருதயராஜ் முன் ஜாமீன்
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 ok anthropic/claude-haiku-5-5
-ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
-  sentence 1 (one-line story) has 19 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  hl1 (the first headline on screen) must name the place 'சென்னை உயர் நீதிமன்றம்', e.g. 'சென்னை உயர் நீதிமன்றம்: ...' or 'சென்னை உயர் நீதிமன்றம்-இல் ...' - viewers share news of their own area
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-images made: 2 for 'Trichy G-Corner elevated circular flyove'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261220-0436","first":"RN-596"}
-ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
-  hl1 is 57 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  slide 3 line 3 longer than 60 characters
-ok anthropic/claude-haiku-5-5
 claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
-  hl1 (the first headline on screen) must name the place 'சென்னை', e.g. 'சென்னை: ...' or 'சென்னை-இல் ...' - viewers share news of their own area
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 108 ('ஸ்ரீரங்கம் வைகுண்ட ஏகாதசி விழா 2026 :108 திவ்ய தேசங்களில் மு'); 21 ('பகல் பத்து, இராப்பத்து என மொத்தம் 21 நாட்கள் இவ்விழா வெகு வ')
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+proofread skipped: no free model answered: None
+viral: caption - ஸ்ரீரங்கத்தில் வைகுண்ட ஏகாதசி: சொர்க்கவாசல் திறப்பு, "கோவிந்தா" கோஷம் முழங்க பக்
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~4031 tokens, model takes 4096 - not sent
-proofread skipped: no free model answered: groq allam-2-7b: prompt ~4031 tokens, model takes 4096 - not sent
-viral: caption - சென்னை: உதவிப் பேராசிரியர் வேலைக்கு பணம் பெற்ற புகார்; முன்ஜாமீன் மனுவுக்கு காவல
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~2794 tokens, model takes 4096 - not sent
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~4203 tokens, model takes 4096 - not sent
 ok anthropic/claude-haiku-5-5
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free fact-check unavailable, using Claude: no free model answered: None
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+ok anthropic/claude-haiku-5-5
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 5 problems
+  The draft's reel_script, slides_spec and caption do not state that the 1500 entry passes were a lottery draw across three categories (Srirangam constituency, the other 8 Trichy constituencies, out-of-state); the reel_script says only 'குலுக்கல் முறையில்' without the categories, but slides_spec mentions the categories — this is consistent, so no error here
+  The draft's reel_script omits the important fact that the minister distributed 2027 calendars and inaugurated the water-kiosk pandal on Saturday evening; the reel_script mentions the pandal opening but not the Saturday evening timing
+  The reel_script says the 'Srirangam Trichy 360' page is 'திருச்சி த்ரீ சிக்ஸ்டி', which is the fixed closing sentence and not a problem
+  The slides_spec line 'அறநிலையத்துறை இணையதளத்தில் அபிஷேக டிக்கெட், திருமண மண்டபம்' drops the 'கட்டண டிக்கெட்' (paid ticket) item from the online booking website description, mixing the fee-ticket and abhishekam/marriage-hall items into a truncated list
+  The slides_spec 'ஆன்லைன் முன்பதிவு' slide states the paid darshan/services online booking is in trial at Tiruvannamalai and Tiruchendur temples, but the article says the separate ticket website is to be tested at Tiruttani and Vadapalani, which the slide does not mention
+claude rewrite 3 anthropic/claude-haiku-5-5: 5 problems
+  fact-check: The draft's reel_script, slides_spec and caption do not state that the 1500 entry passes were a lottery draw across three categories (Srirangam constituency, the other 8 Trichy constituencies, out-of-state); the reel_script says only 'குலுக்கல் முறையில்' without the categories, but slides_spec mentions the categories — this is consistent, so no error here
+  fact-check: The draft's reel_script omits the important fact that the minister distributed 2027 calendars and inaugurated the water-kiosk pandal on Saturday evening; the reel_script mentions the pandal opening but not the Saturday evening timing
+  fact-check: The reel_script says the 'Srirangam Trichy 360' page is 'திருச்சி த்ரீ சிக்ஸ்டி', which is the fixed closing sentence and not a problem
+  fact-check: The slides_spec line 'அறநிலையத்துறை இணையதளத்தில் அபிஷேக டிக்கெட், திருமண மண்டபம்' drops the 'கட்டண டிக்கெட்' (paid ticket) item from the online booking website description, mixing the fee-ticket and abhishekam/marriage-hall items into a truncated list
+  fact-check: The slides_spec 'ஆன்லைன் முன்பதிவு' slide states the paid darshan/services online booking is in trial at Tiruvannamalai and Tiruchendur temples, but the article says the separate ticket website is to be tested at Tiruttani and Vadapalani, which the slide does not mention
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~4000 tokens, model takes 4096 - not sent
+proofread skipped: no free model answered: groq allam-2-7b: prompt ~4000 tokens, model takes 4096 - not sent
+viral: caption - ஸ்ரீரங்கம் வைகுந்த ஏகாதசி: 1.5 லட்சம் பக்தர்கள் வருவர் என எதிர்பார்ப்பு
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~3124 tokens, model takes 4096 - not sent
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+ok anthropic/claude-haiku-5-5
+images made: 2 for 'Chennai High Court seeks police reply on'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261220-0700","first":"RN-598"}
+posting job started at once
 image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
 image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-images made: 2 for 'Complaint of taking money for assistant '
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261220-0437","first":"RN-597"}
+images made: 2 for 'Srirangam Vaikunta Ekadasi: 1.5 lakh dev'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261220-0700","first":"RN-599"}
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+images made: 2 for 'Srirangam Vaikunda Ekadasi 2026: Sorgava'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261220-0700","first":"RN-600"}
 earlier stories still waiting for images: []
 instagram check: 50 recent posts read from the page
 pick round: only the picked links are written (research_free/pick.py)
-manual link added: https://www.dinakaran.com/news/%E0%AE%89%E0%AE%A4%E0%AE%B5%E0%AE%BF-%E0%AE%AA%E0%AF%87%E0%AE%B0%E0%AE%BE%E0%AE%9A%E0%AE%BF%E0%AE%B0%E0%AE%BF%E0%AE%AF%E0%AE%B0%E0%AF%8D-%E0%AE%B5%E0%AF%87%E0%AE%B2%E0%AF%88%E0%AE%95%E0%AF%8D%E0%AE%95/amp
-manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/19/tender-for-g-corner-elevated-rotary-flyoverinformation-from-mp-durai-vaiko
-manual link added: https://www.hindutamil.in/news/tamilnadu/paid-darshan-in-temples-allowed-only-during-specific-hours
-manual link added: https://www.hindutamil.in/news/spirituals/vaikunta-ekadasi-celebrations-sorkavasalam-opens-at-srirangam-ranganathar-temple
-manual link added: https://www.dinamalar.com/news/tamil-nadu-news/drought-impact-ministers-visit-trichy-tanjore/4408145
-candidate filter: collected=5
-to write: 5 Trichy district candidates (max 5 stories)
-round: top 5 of 5 candidates
-candidates waiting: 5 Trichy; time left 79 min
-try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/drought-impac
-try (N) manual=True: https://www.hindutamil.in/news/spirituals/vaikunta-ekadasi-c
-try (N) manual=True: https://www.hindutamil.in/news/tamilnadu/paid-darshan-in-tem
+manual link added: https://www.dinamalar.com/news/tamil-nadu-news/maji-mla-seeks-anticipatory-bail-in-cheating-case/4408202
+manual link added: https://tamil.samayam.com/religion/religious/srirangam-vaikunta-ekadashi-2026-sorgavaasal-opening-ceremony-with-hundreds-of-devotees/articleshow/136874804.cms
+manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/19/basic-amenities-for-devotees-in-srirangam-minister-c-ramesh
+candidate filter: collected=3
+to write: 3 Trichy district candidates (max 3 stories)
+round: top 3 of 3 candidates
+candidates waiting: 3 Trichy; time left 79 min
+try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
+try (N) manual=True: https://tamil.samayam.com/religion/religious/srirangam-vaiku
+try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/maji-mla-seek
 auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})
 posting job started at once
-try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
 auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})
 auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 6})
-try (N) manual=True: https://www.dinakaran.com/news/%E0%AE%89%E0%AE%A4%E0%AE%B5%E
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 8})
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 10})
-candidate loop ended: left 0, tried={'N': 5}, done={'N': 5}, time left 77 min
-filed: 5 Trichy district stories (target 5), reels only
+candidate loop ended: left 0, tried={'N': 3}, done={'N': 3}, time left 78 min
+filed: 3 Trichy district stories (target 3), reels only
 queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":5,"updated":0} 
-stories: 5
+All News sheet: {"ok":true,"added":2,"updated":1} 
+stories: 3
