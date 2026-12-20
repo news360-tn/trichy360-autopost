@@ -1,5 +1,5 @@
 {
- "last_end": "2026-12-20T20:33:57.145000+05:30",
+ "last_end": "2026-12-20T21:21:15.352253+05:30",
  "pool": {
   "C42eb182": {
    "id": "C42eb182",
@@ -12,24 +12,7 @@
    "score": 11.04,
    "power_cut": false,
    "listed_at": "2026-12-20T16:33:44.971502+05:30",
-   "writer_retries": 1,
-   "picked_at": "2026-12-20T20:37:07.934053+05:30",
-   "refused": "not filed: all free models failed: no free model answered: None"
-  },
-  "C062fc42": {
-   "id": "C062fc42",
-   "url": "https://www.dinamani.com/galleries/galleries-religion/2026/Dec/20/opening-of-swarga-vasal-at-perumal-temples-on-the-day-of-vaikuntha-ekadashi",
-   "title": "வைகுண்ட ஏகாதசி நாளில் பெருமாள் கோயில் சொர்க்க வாசல் திறப்பு - புகைப்படங்கள்",
-   "summary": "வைகுண்ட ஏகாதசி நாளில் பெருமாள் கோயில் சொர்க்க வாசல் திறப்பு - புகைப்படங்கள் தவெக ஆட்சியில் அதிகாரிக்கே நீதி தாமதமாகிறது; சாமானியர்களுக்கு எப்படி கிடைக்கும்?",
-   "source": "தினமணி",
-   "published": "2026-12-20T15:23:05+05:30",
-   "category": "ஆன்மிகம்",
-   "score": 5.0,
-   "power_cut": false,
-   "listed_at": "2026-12-20T16:33:44.971502+05:30",
-   "writer_retries": 1,
-   "picked_at": "2026-12-20T20:37:07.934057+05:30",
-   "posted": true
+   "writer_retries": 2
   },
   "Ca8d07c3": {
    "id": "Ca8d07c3",
@@ -55,8 +38,7 @@
    "score": 13.42,
    "power_cut": true,
    "listed_at": "2026-12-20T20:33:57.145000+05:30",
-   "picked_at": "2026-12-20T20:37:07.934040+05:30",
-   "refused": "not filed: all free models failed: no free model answered: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"c"
+   "writer_retries": 1
   },
   "C04dafff": {
    "id": "C04dafff",
@@ -84,41 +66,6 @@
   }
  },
  "rounds": {
-  "2026-12-18_22": {
-   "window": [
-    "2026-12-18T20:34:08.678773+05:30",
-    "2026-12-18T22:00:25.495808+05:30"
-   ],
-   "ids": [
-    "C4eae281",
-    "C9082fd3",
-    "C2f2daac",
-    "Cbf7488b",
-    "C20e6cc1",
-    "C67d92c1",
-    "C6890954",
-    "Cd96328e",
-    "C9d047fd",
-    "C45c9d21"
-   ],
-   "sent": false,
-   "deadline": "2026-12-18T23:00:25.495808+05:30",
-   "decided": {
-    "how": "automatic: top 2 of 10 by insights",
-    "ids": [
-     "C4eae281",
-     "Cd96328e"
-    ],
-    "at": "2026-12-18T22:03:20.350343+05:30"
-   },
-   "written": [
-    "C4eae281",
-    "Cd96328e"
-   ],
-   "refused": {
-    "Cd96328e": "not filed: duplicate after write"
-   }
-  },
   "2026-12-19_00": {
    "window": [
     "2026-12-18T22:00:25.495808+05:30",
@@ -712,6 +659,23 @@
     "C42eb182": "not filed: all free models failed: no free model answered: None",
     "Cde52196": "not filed: all free models failed: no free model answered: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"c"
    }
+  },
+  "2026-12-20_21": {
+   "window": [
+    "2026-12-20T20:33:57.145000+05:30",
+    "2026-12-20T21:21:15.352253+05:30"
+   ],
+   "ids": [
+    "Cde52196",
+    "C42eb182",
+    "Ca8d07c3",
+    "C04dafff",
+    "C8cbe7e6"
+   ],
+   "sent": false,
+   "deadline": "2026-12-20T22:21:15.352253+05:30",
+   "decided": null,
+   "written": []
   }
  },
  "retry": {
@@ -2507,6 +2471,85 @@
   "Cfee92b6": "2026-12-20T20:33 not Trichy district",
   "C1f700c1": "2026-12-20T20:33 not Trichy district",
   "C51aff6c": "2026-12-20T20:33 not Trichy district",
-  "C2f72aa0": "2026-12-20T20:33 not Trichy district"
+  "C2f72aa0": "2026-12-20T20:33 not Trichy district",
+  "G29adc76da0": "2026-12-20T21:21 D",
+  "Gcba0bf2963": "2026-12-20T21:21 D",
+  "Ge82bf07126": "2026-12-20T21:21 D",
+  "G5155b7cf0c": "2026-12-20T21:21 D",
+  "Gbaf798b3d0": "2026-12-20T21:21 D",
+  "G79013b4c06": "2026-12-20T21:21 D",
+  "Gafc6b6ad40": "2026-12-20T21:21 D",
+  "Ge8d86f1a21": "2026-12-20T21:21 D",
+  "G0cc842eeed": "2026-12-20T21:21 D",
+  "Gfdbc614447": "2026-12-20T21:21 D",
+  "G13a0092509": "2026-12-20T21:21 D",
+  "G428cde6e59": "2026-12-20T21:21 D",
+  "Ga9e4d4372b": "2026-12-20T21:21 D",
+  "Gb895077c4d": "2026-12-20T21:21 D",
+  "Gfb90b640a5": "2026-12-20T21:21 D",
+  "G7dd43c8c5b": "2026-12-20T21:21 D",
+  "G433814e3c3": "2026-12-20T21:21 D",
+  "Gc88aa74520": "2026-12-20T21:21 D",
+  "Gabe1948263": "2026-12-20T21:21 D",
+  "G1dc65b29b8": "2026-12-20T21:21 D",
+  "G18a03c515b": "2026-12-20T21:21 D",
+  "Ga986325098": "2026-12-20T21:21 D",
+  "G76ab61ac58": "2026-12-20T21:21 D",
+  "G96da93a500": "2026-12-20T21:21 D",
+  "Gb7ec8fb972": "2026-12-20T21:21 D",
+  "Gdb84c6e773": "2026-12-20T21:21 D",
+  "Gae5c3e16e7": "2026-12-20T21:21 D",
+  "G0e83a5b22a": "2026-12-20T21:21 D",
+  "Gc480e7e1a0": "2026-12-20T21:21 D",
+  "G504ce76a92": "2026-12-20T21:21 D",
+  "G73e088800d": "2026-12-20T21:21 D",
+  "Gdf18d04087": "2026-12-20T21:21 D",
+  "Gb86fb51854": "2026-12-20T21:21 D",
+  "G2a55e50436": "2026-12-20T21:21 D",
+  "G78cb20cfc9": "2026-12-20T21:21 D",
+  "G4ef88176a5": "2026-12-20T21:21 D",
+  "Ga97e246c26": "2026-12-20T21:21 D",
+  "Gc7529317f9": "2026-12-20T21:21 D",
+  "Gddf6f1f974": "2026-12-20T21:21 D",
+  "G1a86cf2571": "2026-12-20T21:21 D",
+  "Gd13d81b69e": "2026-12-20T21:21 D",
+  "G5edb543648": "2026-12-20T21:21 D",
+  "Gc0bf43765d": "2026-12-20T21:21 D",
+  "G9b32d76e91": "2026-12-20T21:21 D",
+  "C980f859": "2026-12-20T21:21 not Trichy district",
+  "C6e2e8a3": "2026-12-20T21:21 not Trichy district",
+  "C486fe7a": "2026-12-20T21:21 not Trichy district",
+  "C8db8dbd": "2026-12-20T21:21 not Trichy district",
+  "C28aaf28": "2026-12-20T21:21 not Trichy district",
+  "C076da1a": "2026-12-20T21:21 not Trichy district",
+  "Cf10e73f": "2026-12-20T21:21 not Trichy district",
+  "C8c82aa8": "2026-12-20T21:21 not Trichy district",
+  "Cc9a2f6c": "2026-12-20T21:21 not Trichy district",
+  "Cec97da3": "2026-12-20T21:21 not Trichy district",
+  "C54d5375": "2026-12-20T21:21 not Trichy district",
+  "C0a7b81e": "2026-12-20T21:21 not Trichy district",
+  "Cafa5c7d": "2026-12-20T21:21 not Trichy district",
+  "Cecdf390": "2026-12-20T21:21 not Trichy district",
+  "C264db82": "2026-12-20T21:21 not Trichy district",
+  "Cd9ad409": "2026-12-20T21:21 not Trichy district",
+  "C18f49a8": "2026-12-20T21:21 not Trichy district",
+  "C532530a": "2026-12-20T21:21 not Trichy district",
+  "Ca291b8e": "2026-12-20T21:21 not Trichy district",
+  "Cc2cfa37": "2026-12-20T21:21 not Trichy district",
+  "C2e40b14": "2026-12-20T21:21 not Trichy district",
+  "Cd637fe6": "2026-12-20T21:21 not Trichy district",
+  "C74289c8": "2026-12-20T21:21 not Trichy district",
+  "C5972dde": "2026-12-20T21:21 not Trichy district",
+  "Cf0930f3": "2026-12-20T21:21 not Trichy district",
+  "C9827d4d": "2026-12-20T21:21 not Trichy district",
+  "Cc7fd619": "2026-12-20T21:21 not Trichy district",
+  "Cdef683c": "2026-12-20T21:21 not Trichy district",
+  "C4d25a1b": "2026-12-20T21:21 not Trichy district",
+  "C36602e9": "2026-12-20T21:21 not Trichy district",
+  "C9dcace4": "2026-12-20T21:21 not Trichy district",
+  "C6d1617d": "2026-12-20T21:21 not Trichy district",
+  "C6bca0a7": "2026-12-20T21:21 not Trichy district",
+  "Ca350966": "2026-12-20T21:21 not Trichy district",
+  "C6b97b7e": "2026-12-20T21:21 not Trichy district"
  }
 }
