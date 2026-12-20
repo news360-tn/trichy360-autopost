@@ -37,7 +37,7 @@ def FF():
         return "ffmpeg"
 
 HERE = Path(__file__).resolve().parent
-FX_KINDS = ("slam", "whoosh", "type", "flash", "rise")
+FX_KINDS = ("slam", "whoosh", "type", "flash", "rise", "build")
 TICK_MOODS = ("alert", "serious")
 
 
@@ -214,11 +214,36 @@ def ticks(total, start=0.0, bpm=120, seed=7):
     return _norm(out) if out.any() else out
 
 
-def opening(fx="slam", mood="calm", cut=False):
+def build_open(words, mood="calm"):
+    """owner 20 Dec: the "build" way in - a soft tek as each headline word lands, a hit when the key word turns yellow, a whoosh as
+    the second line comes up (the same times as reel4's HOOK_FX_JS "build")"""
+    n = max(1, int(words or 1))
+    T = [-0.12 if i < 2 else 0.05 + (i - 2) * 0.08 for i in range(n)]      # the first two words are there from the first frame
+    tk = max(0.35, T[-1] + 0.25)
+    t2 = tk + 0.25
+    y = np.zeros(int((t2 + 1.6) * SR))
+
+    def put(x, t, g):
+        k = int(t * SR)
+        m = min(len(x), len(y) - k)
+        if m > 0:
+            y[k:k + m] += x[:m] * g
+    tp = _get("tap", tap)
+    put(_get("whoosh", whoosh), 0.0, 0.3)
+    for t in T[2:]:
+        put(tp, t, 0.4)
+    put(_get("stamp", hit), tk, 0.8 if mood in ("alert", "serious") else 0.6)      # a news stamp (CC0, from its_realthing's sound set)
+    put(_get("whoosh", whoosh), t2 - 0.08, 0.45)
+    return _norm(y, 0.95)
+
+
+def opening(fx="slam", mood="calm", cut=False, words=0):
     """the sound under the first second, as one array (starts at t=0)"""
     if mood == "gentle":
         return _get("swell", swell) * 0.5
     fx = fx if fx in FX_KINDS else "slam"
+    if fx == "build" and not cut and mood != "alert":
+        return build_open(words, mood)
     if cut or mood == "alert":      # power cut: the breaking-news jingle + the electric zap (the jingle is the opening)
         jn = user_sound("news")
         if jn is not None:
@@ -278,7 +303,7 @@ def marks(total, taps=(), dings=(), mood="calm"):
     return y
 
 
-def add(work, total, fx="slam", mood="calm", cut=False, gain=0.42, taps=(), dings=()):
+def add(work, total, fx="slam", mood="calm", cut=False, gain=0.42, taps=(), dings=(), words=0):
     """mix the opening effect (and the caption / fact marks) into work/mix.wav in place; returns a short report, or '' when off / failed"""
     if not on():
         print("news sound effects off")
@@ -287,7 +312,7 @@ def add(work, total, fx="slam", mood="calm", cut=False, gain=0.42, taps=(), ding
         work = Path(work)
         mix = work / "mix.wav"
         y = np.zeros(int(total * SR))
-        o = opening(fx, mood, cut)[:len(y)]
+        o = opening(fx, mood, cut, words)[:len(y)]
         y[:len(o)] += o
         if taps or dings:
             y += marks(total, taps, dings, mood) / gain * 0.42

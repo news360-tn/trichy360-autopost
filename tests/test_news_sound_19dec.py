@@ -65,7 +65,7 @@ class NewsSound(unittest.TestCase):
 
     def test_every_reel_gets_the_sounds(self):
         src = (ROOT / "reel" / "reel4.py").read_text(encoding="utf-8")
-        self.assertIn("newsfx.add(work_, total_, fx_, mood_, cut_, taps=taps_, dings=dings_)", src)
+        self.assertIn("newsfx.add(work_, total_, fx_, mood_, cut_, taps=taps_, dings=dings_", src)
         self.assertIn("V3.add_music = _am", src)
         self.assertIn("bed = user_bed(total, mood, var,", (ROOT / "reel" / "newsmusic.py").read_text(encoding="utf-8"))
 

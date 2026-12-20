@@ -1255,13 +1255,21 @@ window.fitAll=function(){{
 
 
 _build_html_page = build_html
-HOOK_FX = ("slam", "whoosh", "type", "flash", "rise")
+HOOK_FX = ("slam", "whoosh", "type", "flash", "rise", "build")
 HOOK_FX_JS = """<script>(function(){const old=window.renderAt,FX='__FX__',h1=document.querySelector('#hook .h1'),fl=document.getElementById('flash');if(!old||!h1||FX==='rise')return;
-const sub=[document.querySelector('#hook .h2'),document.querySelector('#hook .h3w')].filter(Boolean);let gs=null;
+const sub=[document.querySelector('#hook .h2'),document.querySelector('#hook .h3w')].filter(Boolean);let gs=null,ws=null,kw=-1;
 const cl=x=>Math.max(0,Math.min(1,x)),eo=x=>1-Math.pow(1-x,3),bk=x=>1+2.7*Math.pow(x-1,3)+1.7*Math.pow(x-1,2);
 function split(){if(gs)return;const tx=h1.textContent;const seg=(window.Intl&&Intl.Segmenter)?[...new Intl.Segmenter('ta',{granularity:'grapheme'}).segment(tx)].map(x=>x.segment):[...tx];
  h1.textContent='';gs=seg.map(c=>{const e=document.createElement('span');e.textContent=c;h1.appendChild(e);return e});}
-window.renderAt=function(t){old(t);try{if(t>1.2)return;
+window.renderAt=function(t){old(t);try{
+ if(FX==='build'){if(!ws){const tx=h1.textContent;h1.textContent='';ws=[];tx.split(/(\\s+)/).forEach(q=>{if(!q)return;if(/^\\s+$/.test(q)){h1.appendChild(document.createTextNode(q));return}
+   const e=document.createElement('span');e.textContent=q;e.style.display='inline-block';h1.appendChild(e);ws.push(e)});kw=ws.findIndex(e=>/[0-9௦-௯]/.test(e.textContent));if(kw<0)kw=ws.length-1;}
+  const T=i=>i<2?-0.12:0.05+(i-2)*0.08,tk=Math.max(0.35,T(ws.length-1)+0.25),t2=tk+0.25;
+  ws.forEach((e,i)=>{const u=cl((t-T(i))/0.22);e.style.opacity=u>0?1:0;e.style.transformOrigin='0% 60%';e.style.transform='scale('+(i<2?1.06-0.06*eo(cl((t+0.12)/0.3)):1.4-0.4*bk(u)).toFixed(3)+')'});
+  const k=ws[kw];if(k&&t>=tk){k.style.color='#FFD233';k.style.transform='scale('+(1+0.14*Math.sin(Math.PI*cl((t-tk)/0.35))).toFixed(3)+')'}else if(k)k.style.color='';
+  sub.forEach((e,j)=>{const v=cl((t-t2-j*0.2)/0.3);e.style.opacity=v;e.style.transform='translateY('+(50*(1-bk(v))).toFixed(1)+'px)'});
+  const he=(typeof D!=='undefined'&&D.hook_end)||3,g=cl((t-t2-0.3)/Math.max(0.5,he-t2-0.3));h1.style.transformOrigin='0% 50%';h1.style.transform='scale('+(1+0.035*g).toFixed(4)+')';return}
+ if(t>1.2)return;
  if(FX==='slam'){const u=cl(t/0.28);h1.style.transformOrigin='0% 50%';h1.style.transform='scale('+(1.45-0.45*bk(u)).toFixed(3)+')';h1.style.opacity=cl(t/0.08);
   sub.forEach(e=>{const v=cl((t-0.22)/0.25);e.style.transform='translateX('+(-120*(1-eo(v))).toFixed(1)+'px)';e.style.opacity=v});}
  else if(FX==='whoosh'){const u=eo(cl(t/0.35));h1.style.transform='translateX('+(260*(1-u)).toFixed(1)+'px)';h1.style.filter='blur('+(14*(1-u)).toFixed(1)+'px)';h1.style.opacity=u;
@@ -1290,7 +1298,9 @@ def hook_fx(spec):
         num = None
     if num is None:
         num = sum(map(ord, str((spec or {}).get("story") or "")))
-    return HOOK_FX[num % len(HOOK_FX)]
+    if num % 2 == 0:      # owner 20 Dec (research + our insights): the "build" way in on every other news - its watch time is compared
+        return "build"
+    return HOOK_FX[(num // 2) % 5]
 
 
 MINI_FIT_JS = """<script>(function(){const old=window.renderAt,m=document.getElementById('mini');if(!m||!old)return;let base=0;
@@ -1692,6 +1702,11 @@ def main(spec_path, out_mp4, page_key="trichy"):
             hook_end = max(2.2, min(hm, hook_end))
     except (TypeError, ValueError):
         pass
+    try:      # owner 20 Dec research: viewers decide in 3 s and half of ours leave by 6-7 s - the big headline stays 3-4 s (power cut as before)
+        if not is_cut_news(spec):
+            hook_end = max(3.0, min(4.0, hook_end))
+    except Exception:
+        pass
     V3.MUSIC_MOOD = news_mood(spec)
     print("background music:", V3.MUSIC_MOOD or "off")
     _am = V3.add_music
@@ -1711,7 +1726,7 @@ def main(spec_path, out_mp4, page_key="trichy"):
         dings_ = [float(s_["a"]) + 0.1 for s_ in sents if s_.get("fact") and s_.get("a") is not None and float(s_["a"]) >= hook_end]
 
         def _with_fx(work_, total_, _am=_am):
-            newsfx.add(work_, total_, fx_, mood_, cut_, taps=taps_, dings=dings_)
+            newsfx.add(work_, total_, fx_, mood_, cut_, taps=taps_, dings=dings_, words=len(str((spec.get('hook') or [''])[0]).split()))
             _am(work_, total_)
         V3.add_music = _with_fx
     except Exception as e:
@@ -1767,7 +1782,7 @@ def main(spec_path, out_mp4, page_key="trichy"):
     try:      # owner 26 Nov: the voice and length of this reel, kept with the post for the views test (poster/insights)
         Path(out_mp4).with_suffix(".meta.json").write_text(json.dumps({"voice": (locals().get("vs") or {}).get("voice", "recorded"),
                                                                    "secs": round(total, 1), "words": sum(len(str(x["say"]).split()) for x in sents),
-                                                                   "design": reel_style(spec), "look": locals().get("look", "A"), "music": V3.MUSIC_MOOD, "track": getattr(sys.modules.get("newsmusic"), "LAST_TRACK", ""), "pictures": len(spec.get("images") or [])}))
+                                                                   "design": reel_style(spec), "look": locals().get("look", "A"), "music": V3.MUSIC_MOOD, "track": getattr(sys.modules.get("newsmusic"), "LAST_TRACK", ""), "hook": hook_fx(spec), "pictures": len(spec.get("images") or [])}))
     except Exception as e:
         print("reel meta not saved:", str(e)[:100])
 

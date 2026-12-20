@@ -296,6 +296,19 @@ def pick_track(fs, start, recent):
     return fs[start % len(fs)]
 
 
+def lead_silence(y, db=-40.0, hop=0.1):
+    """samples of near-silence at the start of a track (quieter than db below its own peak), so the music is heard from frame 0"""
+    h = max(1, int(hop * SR))
+    top = float(np.max(np.abs(y))) if len(y) else 0.0
+    if top <= 0:
+        return 0
+    lim = top * 10 ** (db / 20)
+    for i in range(0, len(y) - h, h):
+        if np.sqrt(np.mean(y[i:i + h] ** 2)) > lim:
+            return i
+    return 0
+
+
 def user_bed(total, mood, var=0, news_id=None):
     """owner 19 Dec night: a track in reel/music/<mood>/ (the CC0 Freesound set, or the owner's own mp3 / wav) for this mood - the
     news number picks one when there are several (every track gets its turn); looped to the reel's length with a soft fade at the
@@ -323,6 +336,8 @@ def user_bed(total, mood, var=0, news_id=None):
                 pass
         r = subprocess.run([FF(), "-v", "error", "-i", str(f), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True)
         y = np.frombuffer(r.stdout, dtype="<f4").astype(float)
+        if mood != "alert":      # owner 20 Dec: no silent start under the headline (power cut keeps its own intro)
+            y = y[lead_silence(y):]
         if len(y) < SR:
             return None
         n = int(total * SR)
