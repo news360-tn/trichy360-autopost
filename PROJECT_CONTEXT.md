@@ -88,34 +88,34 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-20 | `66fc9f9` | pcpages: Instagram-only posting with IG_TOKEN_<PAGE> (no Facebook page needed; reel by R2 link, token refreshed each run); still OFF |
-| 2026-12-20 | `6f5d57c` | stories shared / Instagram pause |
-| 2026-12-20 | `74965b3` | powercut: daily report |
-| 2026-12-20 | `269b64d` | powercut: notices written |
-| 2026-12-20 | `2f9e274` | stories shared / Instagram pause |
-| 2026-12-20 | `5c01d9d` | stories shared / Instagram pause |
-| 2026-12-20 | `b7ac60e` | stories shared / Instagram pause |
-| 2026-12-20 | `d31a849` | stories shared / Instagram pause |
-| 2026-12-20 | `fb4a587` | pick: written and posted |
-| 2026-12-20 | `ddb9b37` | pick: picked news saved |
-| 2026-12-20 | `176207d` | stories shared / Instagram pause |
-| 2026-12-20 | `44749c8` | pick: picked news saved |
-| 2026-12-20 | `1a86ee9` | pick: list sent |
-| 2026-12-20 | `e55e482` | stories shared / Instagram pause |
-| 2026-12-20 | `f797225` | Madurai 360, Ranipet 360, Kallakurichi 360: power-cut-only pages from this repository (poster/pcpages.py) - same power-cut reel with each page's logo, name and follow line, posted to Instagram + Facebook; OFF until the owner adds FB_PAGE_ID_/FB_TOKEN_ secrets and switches a page on |
-| 2026-12-20 | `65a1f57` | autofix: corrected held news |
-| 2026-12-20 | `97d67eb` | stories shared / Instagram pause |
-| 2026-12-20 | `a9ee03e` | powercut: notices written |
-| 2026-12-20 | `d150393` | stories shared / Instagram pause |
-| 2026-12-20 | `1f5b414` | stories shared / Instagram pause |
-| 2026-12-20 | `b942f7b` | stories shared / Instagram pause |
-| 2026-12-20 | `1c90aec` | stories shared / Instagram pause |
-| 2026-12-20 | `53481e2` | autofix: corrected held news |
-| 2026-12-20 | `df18776` | stories shared / Instagram pause |
-| 2026-12-20 | `1c79c60` | stories shared / Instagram pause |
-| 2026-12-20 | `88453af` | powercut: notices written |
-| 2026-12-20 | `a22453e` | stories shared / Instagram pause |
-| 2026-12-20 | `fc9ab17` | stories shared / Instagram pause |
-| 2026-12-20 | `59daa45` | stories shared / Instagram pause |
-| 2026-12-20 | `ce3b23a` | stories shared / Instagram pause |
+| 2026-12-20 | `bd14575` | pcpages: Madurai, Ranipet, Kallakurichi switched ON (Instagram, IG_TOKEN_<PAGE> added by the owner) |
+| 2026-12-20 | `7d2498c` | stories shared / Instagram pause |
+| 2026-12-20 | `f9c4083` | stories shared / Instagram pause |
+| 2026-12-20 | `59db0df` | stories shared / Instagram pause |
+| 2026-12-20 | `c5be1c5` | stories shared / Instagram pause |
+| 2026-12-20 | `3775b2c` | stories shared / Instagram pause |
+| 2026-12-20 | `31e8d8d` | stories shared / Instagram pause |
+| 2026-12-20 | `7535b2b` | stories shared / Instagram pause |
+| 2026-12-20 | `10dfa43` | stories shared / Instagram pause |
+| 2026-12-20 | `2eab631` | autofix: corrected held news |
+| 2026-12-20 | `ec05acd` | facebook RN-609 |
+| 2026-12-20 | `e486381` | posted RN-609 |
+| 2026-12-20 | `2110fc9` | stories shared / Instagram pause |
+| 2026-12-20 | `e32a762` | powercut: notices written |
+| 2026-12-20 | `96dda9e` | stories shared / Instagram pause |
+| 2026-12-20 | `ce0f721` | stories shared / Instagram pause |
+| 2026-12-20 | `813ca05` | posting error noted RN-609 |
+| 2026-12-20 | `81e3571` | posted RN-609 |
+| 2026-12-20 | `e737c69` | stories shared / Instagram pause |
+| 2026-12-20 | `e6050e1` | pick: written and posted |
+| 2026-12-20 | `3a313b2` | pick: picked news saved |
+| 2026-12-20 | `4a5901b` | pick: picked news saved |
+| 2026-12-20 | `3381e50` | pick: list sent |
+| 2026-12-20 | `90c29ea` | stories shared / Instagram pause |
+| 2026-12-20 | `5a0ca19` | powercut: notices written |
+| 2026-12-20 | `9b2916e` | stories shared / Instagram pause |
+| 2026-12-20 | `111c34b` | stories shared / Instagram pause |
+| 2026-12-20 | `717d38d` | autofix: corrected held news |
+| 2026-12-20 | `da3a28f` | stories shared / Instagram pause |
+| 2026-12-20 | `9d18404` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
