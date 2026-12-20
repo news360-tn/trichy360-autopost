@@ -3,18 +3,18 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.vikatan.com/spiritual/festivals/sorga-vasal-is-grandly-opened-at-srirangam-temple",
-  "manual link added: https://www.thanthitv.com/news/tamilnadu/that-one-moment-when-swargavasal-opens-a-spectacle-millions-of-devotees-had-been-waiting-for",
+  "manual link added: https://www.maalaimalar.com/news/tamilnadu/pushing-shoving-heavy-crowd-minister-ramesh-officials-get-caught-i-crush-causing-a-stir",
+  "manual link added: https://www.thanthitv.com/news/tamilnadu/actress-rojas-words-at-the-spot-where-srirangams-swargavasal-was-opened",
   "candidate filter: collected=2",
   "to write: 2 Trichy district candidates (max 2 stories)",
   "round: top 2 of 2 candidates",
   "candidates waiting: 2 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.thanthitv.com/news/tamilnadu/that-one-moment-whe",
-  "try (N) manual=True: https://www.vikatan.com/spiritual/festivals/sorga-vasal-is-g",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
+  "try (N) manual=True: https://www.thanthitv.com/news/tamilnadu/actress-rojas-words",
+  "try (N) manual=True: https://www.maalaimalar.com/news/tamilnadu/pushing-shoving-h",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})",
   "posting job started at once",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 5})",
-  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 78 min",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 7})",
+  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 73 min",
   "filed: 2 Trichy district stories (target 2), reels only",
   "queue: 0 news waiting to be written",
   "All News sheet: {\"ok\":true,\"added\":2,\"updated\":0}"
@@ -22,54 +22,136 @@
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "switching away from gemini/gemini-3.6-flash for 10 min",
+  "ok gemini/gemini-3.6-flash (45s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "ok gemini/gemini-3.5-flash (44s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "switching away from gemini/gemini-3.5-flash for 10 min",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "switching away from gemini/gemini-3.5-flash for 10 min",
+  "ok gemini/gemini-3-flash-preview (14s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok gemini/gemini-3-flash-preview (10s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.6-flash",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.6-flash",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.5-flash",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.5-flash",
-  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
-  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
-  "dead for this round: gemini/gemini-3-flash-preview",
-  "dead for this round: gemini/gemini-3-flash-preview",
+  "ok gemini/gemini-3-flash-preview (10s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
   "too large for groq/openai/gpt-oss-120b - skipped for 30 min",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
-  "too large for groq/openai/gpt-oss-120b - skipped for 30 min",
-  "skip groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b: prompt ~21554 tokens, model takes 1000 - not sent",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~21554 tokens, model takes 4096 - not sent",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~21516 tokens, model takes 4096 - not sent",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~21776 tokens, model takes 4096 - not sent",
   "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
+  "ok gemini/gemini-3-flash-preview (31s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_",
+  "too large for groq/openai/gpt-oss-20b - skipped for 30 min",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Please reduce the length of the messages or completion.\",\"type\":\"invalid_reque",
-  "too large for groq/allam-2-7b - skipped for 30 min",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3915 tokens, model takes 4096 - not sent",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_genera",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~4018 tokens, model takes 4096 - not sent",
+  "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3048 tokens, model takes 4096 - not sent",
   "ok anthropic/claude-haiku-5-5"
  ],
  "stories": [
   {
-   "tamil_headline": "ஸ்ரீரங்கத்தில் வைகுண்ட ஏகாதசி: சொர்க்கவாசல் டிசம்பர் 20 அதிகாலை திறப்பு",
-   "english_headline": "Sorga Vasal opened at Srirangam Ranganathar temple early this morning on Vaikunda Ekadasi",
+   "tamil_headline": "ஸ்ரீரங்கத்தில் சொர்க்கவாசல் திறப்பு: ஆன்லைன் இலவச பாஸ், கூட்ட நிர்வாகத்திற்கு நடிகை ரோஜா பாராட்டு",
+   "english_headline": "Actress Roja praises crowd management and free online pass system at Srirangam Sorgavasal opening",
+   "category": "Temples & Events",
+   "location": "Srirangam, Trichy district",
+   "importance": "High",
+   "scope": "district",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "சொர்க்கவாசல் திறப்பு",
+    "loc": "ஸ்ரீரங்கம், திருச்சி",
+    "hl1": "ஸ்ரீரங்கத்தில் சொர்க்கவாசல் திறப்பு",
+    "hl2": "நடிகை ரோஜா பாராட்டு",
+    "slides": [
+     {
+      "title": "வைகுண்ட ஏகாதசி",
+      "lines": [
+       "ஸ்ரீரங்கம் ரங்கநாதர் கோயிலில் சொர்க்கவாசல் திறப்பு",
+       "பக்தர்கள் திரளாகப் பங்கேற்று பெருமாளை தரிசனம் செய்தனர்",
+       "சிறப்பான முறையில் ஏற்பாடுகள் செய்யப்பட்டன"
+      ]
+     },
+     {
+      "title": "நடிகை ரோஜா பேச்சு",
+      "lines": [
+       "தரிசனம் முடித்து நடிகை <b>ரோஜா</b> கருத்து தெரிவித்தார்",
+       "கூட்டத்தை அதிகாரிகள் <b>சிறப்பாக வழிநடத்தினர்</b> என பாராட்டு",
+       "ஏற்பாடுகள் மிக நேர்த்தியாக இருந்ததாக தெரிவிப்பு"
+      ]
+     },
+     {
+      "title": "இலவச பாஸ் வரவேற்பு",
+      "lines": [
+       "<b>Online Free பாஸ்</b> முறை வசதியாக இருந்ததாக வரவேற்பு",
+       "சிரமமின்றி தரிசனம் செய்ததாக பக்தர்கள் மகிழ்ச்சி",
+       "பக்தர்கள் அனைவரும் பாராட்டு தெரிவித்தனர்"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "ஸ்ரீரங்கம் ரங்கநாதர் சுவாமி கோயிலில் வைகுண்ட ஏகாதசியை முன்னிட்டு சொர்க்கவாசல் சிறப்பாக திறக்கப்பட்டது. டிசம்பர் 20ஆம் தேதி நடைபெற்ற இந்தத் திருவிழாவில் ஆயிரக்கணக்கான பக்தர்கள் திரளாகப் பங்கேற்று தரிசனம் செய்தனர். தரிசனம் முடித்த நடிகை ரோஜா கோயில் நிர்வாகத்தின் கட்டுப்பாட்டு ஏற்பாடுகளை நேரில் பாராட்டிப் பேசினார். ஆன்லைன் இலவச பாஸ் முறை பொதுமக்களுக்கு மிகவும் பயனுள்ளதாகவும் வசதியாகவும் அமைந்ததாக அவர் தெரிவித்தார். கூட்டத்தை அதிகாரிகள் சிறப்பாக வழிநடத்தியதால் அமைதியான முறையில் சுவாமி தரிசனம் செய்ததாக பக்தர்களும் தெரிவித்தனர். இந்த வாய்ப்பு தேவைப்படுவோருக்கு இந்த தகவலை அனுப்புங்கள். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "⚡ ஸ்ரீரங்கத்தில் சொர்க்கவாசல் திறப்பு: ஆன்லைன் இலவச பாஸ் மற்றும் கூட்ட நிர்வாகத்திற்கு நடிகை ரோஜா பாராட்டு\n📍 இடம்: ஸ்ரீரங்கம் ரங்கநாதர் கோயில், திருச்சி\n🗓️ நாள்: டிசம்பர் 20, 2026\nℹ️ மக்கள் கவனத்திற்கு: ஆன்லைன் இலவச பாஸ் முறை மூலம் பக்தர்கள் சிரமமின்றி தரிசனம் செய்ய வசதி செய்யப்பட்டது.\n📢 இந்த வாய்ப்பு தேவைப்படுவோருக்கு இந்த தகவலை அனுப்புங்கள்.\n\n📰 முழு விவரம்:\nஸ்ரீரங்கம் ரங்கநாதர் கோயிலில் வைகுண்ட ஏகாதசி திருவிழாவை முன்னிட்டு சொர்க்கவாசல் திறக்கப்பட்டது. தரிசனம் முடித்து வெளியே வந்த நடிகை ரோஜா, பக்தர்கள் கூட்டத்தை கோயில் நிர்வாகம் மற்றும் காவல்துறையினர் சிறப்பாக வழிநடத்தியதாக பாராட்டு தெரிவித்தார். மேலும், ஆன்லைன் இலவச பாஸ் திட்டம் பக்தர்களுக்கு மிகவும் பயனுள்ளதாகவும் வசதியாகவும் இருந்ததாக கூறினார். சிரமமின்றி அமைதியான முறையில் சுவாமி தரிசனம் செய்ததாக பக்தர்களும் மகிழ்ச்சி தெரிவித்தனர்.\n\nSrirangam temple Sorgavasal opening Vaikunta Ekadasi | Trichy news\n📍 ஸ்ரீரங்கம், திருச்சி | 20 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Srirangam #SrirangamTemple #TrichyNews",
+   "prompts": "A long line of devotees in colourful sarees and white veshtis winds through the barricaded queue towards the Sorgavasal gate of the Srirangam Ranganathaswamy temple, its tall gopuram rising behind in warm golden light. Seen from behind at a slight high angle, the devotees carry brass plates with flowers and camphor and hold printed online passes. Temple volunteers in white shirts and khaki-clad police stand along the metal barricades keeping the crowd orderly. The temple walls are painted in rich ochre and cream, with strings of marigolds and green banana leaves decorating the gateway. The sky is clear deep blue with a few soft clouds, and the mood is devotional and festive yet calm. Professional DSLR, 35 mm, eye level, the main gate large and centred with the queue leading into it, a clean simple foreground of stone flooring. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close view of a devotee's hand holding a printed free online darshan pass and a brass plate with marigold garlands, camphor and a coconut, held in front of a painted pillar of the Srirangam temple corridor in warm morning light. The pillar shows carved stone detail and red-and-yellow painted patterns. Behind it, a blurred line of devotees in colourful sarees waits quietly. The colours are vivid: deep red flowers, saffron-yellow garlands, green leaves and cream stone. The light is soft and golden with strong shadows, high dynamic range and crisp detail. Professional DSLR, 35 mm, shallow depth of field, the pass and plate large in the centre. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.thanthitv.com/news/tamilnadu/actress-rojas-words-at-the-spot-where-srirangams-swargavasal-was-opened",
+   "published": "",
+   "verification": "DRAFT (gemini/gemini-3.6-flash) - NOT CLEAN, held from posting - problems: not grounded: only 32% of the words come from the article (e.g. சுவாமி, ஏகாதசியை, முன்னிட்டு, திறக்கப்பட்டது, டிசம்பர்); use the article's own words and facts",
+   "note": "free-model draft gemini/gemini-3.6-flash, 1 attempt(s), 1 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261220/583c82097ef030cb.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261220/a1e8f6ec67e3ff03.jpg#ai"
+   ]
+  },
+  {
+   "tamil_headline": "ஸ்ரீரங்கம் கோவிலில் கூட்ட நெரிசலால் தள்ளுமுள்ளு: அமைச்சர் உட்பட பலர் சிக்கினர்",
+   "english_headline": "Crowd crush at Srirangam temple during Paramapada Vasal opening; minister Ramesh and officials stuck in the crush",
    "category": "Temples & Events",
    "location": "Srirangam, Trichy district",
    "importance": "Medium",
@@ -77,100 +159,58 @@
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "கோயில் விழா",
+    "cat": "கோவில் நிகழ்வு",
     "loc": "ஸ்ரீரங்கம்",
-    "hl1": "ஸ்ரீரங்கத்தில் 20 சொர்க்கவாசல் திறப்பு",
-    "hl2": "வைகுண்ட ஏகாதசி அதிகாலை",
+    "hl1": "ஸ்ரீரங்கம் கோவிலில் கூட்ட நெரிசல்",
+    "hl2": "அமைச்சர் உட்பட பலர்",
     "slides": [
      {
       "title": "என்ன நடந்தது?",
       "lines": [
-       "ஸ்ரீரங்கம் அருள்மிகு ரெங்கநாதர் கோயிலில் சொர்க்கவாசல்",
-       "வைகுண்ட ஏகாதசியை முன்னிட்டு டிசம்பர் 20 அதிகாலை",
-       "108 வைணவ திவ்ய தேசங்களில் முதன்மையான கோயில்"
+       "ஸ்ரீரங்கம் கோவிலில் பரமபத வாசல் திறப்பு வைபவம் டிசம்பர் 20",
+       "நிகழ்ச்சி முடிந்ததும் முக்கிய பிரமுகர்கள்",
+       "அருகிலிருந்த கதவு பூட்டப்பட்டிருந்ததால் தள்ளுமுள்ளு"
       ]
      },
      {
-      "title": "எப்போது, எங்கே?",
+      "title": "யார் சிக்கினர்?",
       "lines": [
-       "இன்று <b>டிசம்பர் 20</b> (ஞாயிற்றுக்கிழமை) அதிகாலை",
-       "திருச்சி ஸ்ரீரங்கம் ரெங்கநாதர் கோயில்",
-       "பக்தர்கள் பக்தி முழக்கத்துடன் கோலாகலமாக வரவேற்றனர்"
+       "இந்து சமய அறநிலையத்துறை அமைச்சர் ரமேஷ் சிக்கினார்",
+       "அதிகாரிகள் மற்றும் சில முக்கிய பிரமுகர்களும் சிக்கினர்",
+       "காவல்துறையினர் அவர்களை பாதுகாப்பாக வெளியேற்றினர்"
       ]
      },
      {
-      "title": "பக்தர்களுக்கு",
+      "title": "பக்தர்கள் நிலை",
       "lines": [
-       "கோயிலுக்குச் செல்லும் பக்தர்கள் கவனமாக வழிபடலாம்",
-       "விரிவான விவரங்களுக்கு கோயில் நிர்வாகத்தைத் தொடர்பு கொள்ளலாம்"
+       "பொதுமக்களை கட்டுப்படுத்த ஆட்கள் இல்லாத நிலை ஏற்பட்டது",
+       "சில பக்தர்கள் மூச்சுத்திணறி மயக்கமடையும்",
+       "தன்னார்வலர்கள், காவல்துறையினர் கூட்டத்தை ஒழுங்குபடுத்தினர்"
+      ]
+     },
+     {
+      "title": "இப்போது நிலை",
+      "lines": [
+       "ஒழுங்குபடுத்தியதைத் தொடர்ந்து அங்கு இயல்புநிலை திரும்பியது",
+       "திடீர் நெரிசலால் பக்தர்கள் சற்று நேரம் அச்சமடைந்தனர்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "ஸ்ரீரங்கம் ரெங்கநாதர் கோயிலில் டிசம்பர் 20ஆம் தேதி அதிகாலை சொர்க்கவாசல் திறக்கப்பட்டது. வைகுண்ட ஏகாதசியை முன்னிட்டு இந்த நிகழ்வு நடைபெற்றது. 108 வைணவ திவ்ய தேசங்களில் முதன்மையான கோயில் இது. ரங்கா என்ற பக்தி முழக்கம் ஒலிக்க பக்தர்கள் சொர்க்கவாசல் வழியே சென்று வழிபட்டனர். இந்த நிகழ்வு பக்தர்களிடையே பெரும் மகிழ்ச்சியை ஏற்படுத்தியது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🙏 ஸ்ரீரங்கத்தில் டிசம்பர் 20 அதிகாலை சொர்க்கவாசல் திறப்பு\n🗓️ நாள்: டிசம்பர் 20 (ஞாயிற்றுக்கிழமை)\n📍 இடம்: ஸ்ரீரங்கம் அருள்மிகு ரெங்கநாதர் கோயில், திருச்சி மாவட்டம்\n\n📰 முழு விவரம்:\nவைகுண்ட ஏகாதசியை முன்னிட்டு, திருச்சி ஸ்ரீரங்கம் அருள்மிகு ரெங்கநாதர் கோயிலில் டிசம்பர் 20 அதிகாலை சொர்க்கவாசல் திறக்கப்பட்டது.\n108 வைணவ திவ்ய தேசங்களில் முதன்மையான இக்கோயிலில், ரங்கா என்ற பக்தி முழக்கத்துடன் பக்தர்கள் கோலாகலமாக வரவேற்றனர்.\n\nSrirangam Sorga Vasal opened early today on Vaikunda Ekadasi | Trichy news\n📍 ஸ்ரீரங்கம், திருச்சி மாவட்டம் | 20 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Srirangam #TrichyNews #திருச்சி",
-   "prompts": "Devotees in colourful sarees and white veshtis crowd before the decorated Sorga Vasal gateway of Srirangam Ranganathaswamy temple in the early morning. Seen from behind at a slight distance, they raise their hands in devotion as the gate stands open. The tall stone gopuram of the temple rises above the gate, its carved sculptures and painted tiers lit by warm golden light from oil lamps and the first rays of the sun. Strings of marigold garlands and flower decorations frame the entrance. Temple priests in white dhotis stand near the gate, and police in khaki keep a clear path. The sky is a clear deep blue with a few soft clouds. Colours are vivid and rich: saffron, red, yellow and green against white stone. Professional DSLR, 35 mm, eye level, the gateway large and in the centre of the frame, with a clean stone pavement in the foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA detail of the Sorga Vasal's decorated doorway at Srirangam temple, with brass lamps burning on the stone threshold and fresh marigold garlands hanging from the wooden gate. Beyond it, the inner corridor of the temple stretches into shadow, with carved stone pillars and a few devotees in white veshtis and bright sarees walking in from behind. The early morning light is soft and golden, falling across the vibrant colours of flowers and painted woodwork. A string of oil lamps glows in the foreground. Professional DSLR, 35 mm, eye level, the gate and lamps in the centre, the stone corridor receding behind. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.vikatan.com/spiritual/festivals/sorga-vasal-is-grandly-opened-at-srirangam-temple",
-   "published": "2026-12-20T06:36:56Z",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 0 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261220/03ea2a6a371155c9.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261220/1f33257a97e30cb4.jpg#ai"
-   ]
-  },
-  {
-   "tamil_headline": "ஸ்ரீரங்கம் அரங்கநாதர் கோவிலில் சொர்க்கவாசல் திறப்பு: கோடிக்கணக்கான பக்தர்கள் காத்திருந்த தருணம்",
-   "english_headline": "Sorgavasal opens at Srirangam Ranganathar temple: millions of devotees wait for the divine moment on Vaikunta Ekadasi",
-   "category": "Temples & Events",
-   "location": "Srirangam, Trichy district",
-   "importance": "Medium",
-   "scope": "district",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "ஆன்மிகம்",
-    "loc": "ஸ்ரீரங்கம்",
-    "hl1": "ஸ்ரீரங்கத்தில் சொர்க்கவாசல் திறப்பு",
-    "hl2": "கோடிக்கணக்கான பக்தர்கள்",
-    "slides": [
-     {
-      "title": "என்ன நடந்தது?",
-      "lines": [
-       "வைகுண்ட ஏகாதசியை ஒட்டி சொர்க்கவாசல் திறப்பு",
-       "ஸ்ரீரங்கம் அரங்கநாதர் கோவிலில் விமரிசையாக நடைபெற்றது",
-       "108 வைணவ திவ்ய தேசங்களில் முதன்மையான கோவில்"
-      ]
-     },
-     {
-      "title": "பக்தர்கள்",
-      "lines": [
-       "<b>கோடிக்கணக்கான</b> பக்தர்கள் காத்திருந்தனர்",
-       "சொர்க்கவாசல் திறந்த அந்த ஒரு நொடிக்காக காத்திருந்தனர்",
-       "ஆன்மிக அதிசய தருணமாக அமைந்தது"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "ஸ்ரீரங்கம் அரங்கநாதர் கோவிலில் சொர்க்கவாசல் திறப்பு விமரிசையாக நடைபெற்றது. வைகுண்ட ஏகாதசியை ஒட்டி நடந்த இந்த நிகழ்வுக்காக கோடிக்கணக்கான பக்தர்கள் காத்திருந்தனர். 108 வைணவ திவ்ய தேசங்களில் முதன்மையானதாக விளங்கும் இந்தக் கோவிலில், சொர்க்கவாசல் திறந்த அந்த ஒரு நொடி பக்தர்களுக்கு அதிசய தருணமாக அமைந்தது. அரங்கநாதரின் தரிசனத்துக்காக பக்தர்கள் ஆவலுடன் கூடியிருந்தனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🙏 ஸ்ரீரங்கத்தில் சொர்க்கவாசல் திறப்பு: கோடிக்கணக்கான பக்தர்கள் காத்திருந்த அதிசய தருணம்\n\n📰 முழு விவரம்:\nவைகுண்ட ஏகாதசியை ஒட்டி, 108 வைணவ திவ்ய தேசங்களில் முதன்மையானதாக விளங்கும் ஸ்ரீரங்கம் அரங்கநாதர் கோவிலில் சொர்க்கவாசல் திறப்பு விமரிசையாக நடைபெற்றது.\nசொர்க்கவாசல் திறந்த அந்த ஒரு நொடிக்காக கோடிக்கணக்கான பக்தர்கள் காத்திருந்தனர்.\n\nSrirangam Sorgavasal opening on Vaikunta Ekadasi | Trichy news\n📍 ஸ்ரீரங்கம், திருச்சி மாவட்டம் | 20 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Srirangam #Srirangam #TrichyNews",
-   "prompts": "A vast crowd of Tamil devotees waits in the night outside the Ranganathaswamy temple in Srirangam, Trichy, as the Sorgavasal (Paramapada Vaasal) gate of the temple is about to open for Vaikunta Ekadasi. In the centre stands the tall ornate gateway of the sanctum, decorated with fresh flower garlands, glowing oil lamps and warm golden lights. The massive gopuram of the temple rises in the background, lit up against a deep night sky. Thousands of devotees fill the stone-paved courtyard in front of the gate; from behind and far away, men in white dhotis and women in colourful silk sarees, some with folded hands, stand close together. Many carry flower garlands and brass lamps. The mood is devotional and reverent, with soft golden lamplight and warm colours of saffron, red and gold against the stone. Shot with a professional DSLR, 35 mm lens, eye level, the gateway large and centred, a clean foreground of the courtyard floor. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail of the ornate Sorgavasal gate of the Srirangam Ranganathaswamy temple, its carved wooden and gold-coated panels decorated with fresh marigold and jasmine garlands and rows of lit brass oil lamps (vilakku) glowing with warm golden flames. Soft light and shadow pick out the intricate carvings. In the blurred background, a few devotees in white and coloured sarees stand with folded hands. Clear, vivid, rich colours: gold, saffron, deep red and green. Calm, reverent mood. Shot with a professional DSLR, 35 mm lens, slightly high angle, the gate large and in the centre, shallow depth of field. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide view of the Ranganathaswamy temple courtyard in Srirangam, Trichy, from a different angle, showing the long stone colonnade and the tall gopuram tower lit by floodlights against the night sky. Thousands of devotees fill the walkways and pavement, seen from behind and far away, men in white dhotis and women in colourful sarees, many holding flower garlands and lamps. Rows of brass lamps line the approach to the gateway. Warm golden light, rich colours of saffron, red and gold, and deep blue night sky with a few clouds. Calm, devotional mood. Shot with a professional DSLR, 35 mm lens, eye level, the gopuram large and central in the frame, a clean foreground of the stone floor. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.thanthitv.com/news/tamilnadu/that-one-moment-when-swargavasal-opens-a-spectacle-millions-of-devotees-had-been-waiting-for",
-   "published": "",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: slides must have 3 or 4 items",
+   "reel_script": "ஸ்ரீரங்கம் கோவிலில் பரமபத வாசல் திறப்பின்போது கூட்ட நெரிசல் ஏற்பட்டு தள்ளுமுள்ளு உண்டானது. நிகழ்ச்சி முடிந்ததும் முக்கிய பிரமுகர்கள் வெளியேறத் தொடங்கினர். அருகிலிருந்த கதவு எதிர்பாராதவிதமாகப் பூட்டப்பட்டிருந்தது. இதனால் இந்து சமய அறநிலையத்துறை அமைச்சர் ரமேஷ் மற்றும் அதிகாரிகள் நெரிசலில் சிக்கிக்கொண்டனர். பொதுமக்களைக் கட்டுப்படுத்த ஆட்கள் இல்லாத நிலை ஏற்பட்டது. சில பக்தர்கள் மூச்சுத்திணறி மயக்கமடையும் நிலைக்குத் தள்ளப்பட்டனர். தன்னார்வலர்களும் காவல்துறையினரும் கூட்டத்தை ஒழுங்குபடுத்தியதால் இயல்புநிலை திரும்பியது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 ஸ்ரீரங்கம் கோவிலில் கூட்ட நெரிசலால் தள்ளுமுள்ளு: அமைச்சர் உட்பட பலர் சிக்கினர்\n\n📰 முழு விவரம்:\nஸ்ரீரங்கம் கோவிலில் பக்தர்கள் எதிர்பார்த்த பரமபத வாசல் திறப்பு வைபவம் டிசம்பர் 20 காலை நடைபெற்றது. நிகழ்ச்சி முடிந்ததும் பரமபத வாசல் அருகில் இருந்த முக்கிய பிரமுகர்கள் வெளியேறத் தொடங்கினர். அருகிலிருந்த கதவு எதிர்பாராதவிதமாகப் பூட்டப்பட்டிருந்ததால் கடுமையான தள்ளுமுள்ளு ஏற்பட்டது. இதில் இந்து சமய அறநிலையத்துறை அமைச்சர் ரமேஷ் மற்றும் சில முக்கிய பிரமுகர்கள், அதிகாரிகள் சிக்கிக்கொண்டனர். காவல்துறையினர் அதிகாரிகளையும் முக்கிய பிரமுகர்களையும் பாதுகாப்பாக வெளியேற்றுவதில் கவனம் செலுத்தினர். இதனால் பொதுமக்களைக் கட்டுப்படுத்த ஆட்கள் இல்லாத நிலை ஏற்பட்டு, தரிசனத்திற்காகத் திரண்டிருந்த பக்தர்கள் மூச்சுத்திணறி மயக்கமடையும் நிலைக்குத் தள்ளப்பட்டனர். தன்னார்வலர்களும் காவல்துறையினரும் கூட்டத்தை ஒழுங்குபடுத்தியதைத் தொடர்ந்து இயல்புநிலை திரும்பியது. திடீர் நெரிசலால் பக்தர்கள் சற்று நேரம் அச்சமடைந்தனர்.\n\nSrirangam temple crowd crush during Paramapada Vasal | Trichy news\n📍 ஸ்ரீரங்கம், திருச்சி மாவட்டம்\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Srirangam #TrichyNews #திருச்சி",
+   "prompts": "A dense crowd of devotees in colourful sarees and dhotis presses toward a tall, ornate gate at the Srirangam Ranganathaswamy temple during the Paramapada Vasal opening. Seen from behind at eye level, the crowd fills the foreground, with police in khaki pushing back against the surge near a locked iron door. The sacred gate and the temple's towering gopuram rise in the centre of the frame, lit by bright morning sun and a clear deep-blue sky with a few clouds. The walls are painted in warm ochre and white, and marigold garlands and brass lamps catch the light. Vivid, rich colours: red, yellow, and green saris against the golden stone. The mood is tense yet respectful. Shot with a professional DSLR, 35 mm lens, eye level, the main gate large and centred with a clean foreground of heads and shoulders seen from behind. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of a heavy iron barricade and a locked temple door, with a few brass oil lamps and scattered marigold petals on the stone floor, showing the moment the exit was blocked. In the soft background, khaki-clad Tamil Nadu police and temple volunteers in white shirts hold arms out to guide the crowd. Bright morning light falls across the stone steps and polished granite, with rich, natural colours: deep red and green from garlands, warm brass shine, and crisp shadows. The mood is calm and sombre. Shot with a professional DSLR, 35 mm lens, slightly high angle, with the locked door and barricade large and centred in the frame. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.maalaimalar.com/news/tamilnadu/pushing-shoving-heavy-crowd-minister-ramesh-officials-get-caught-i-crush-causing-a-stir",
+   "published": "2026-12-20T08:15:59Z",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script has 55 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)",
    "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261220/7ba9acd03e140e03.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261220/2805d3da84eb8394.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261220/1807e025e0130a5f.jpg#ai"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261220/7fcdb5e499f37998.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261220/1550a09d278b99d1.jpg#ai"
    ]
   }
  ]
