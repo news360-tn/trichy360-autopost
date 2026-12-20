@@ -25,7 +25,8 @@
    "score": 13.42,
    "power_cut": true,
    "listed_at": "2026-12-20T20:33:57.145000+05:30",
-   "writer_retries": 3
+   "writer_retries": 3,
+   "picked_at": "2026-12-21T03:29:44.620017+05:30"
   },
   "C04dafff": {
    "id": "C04dafff",
@@ -62,7 +63,8 @@
    "score": 9.0,
    "power_cut": false,
    "listed_at": "2026-12-21T00:33:39.379785+05:30",
-   "writer_retries": 1
+   "writer_retries": 1,
+   "picked_at": "2026-12-21T03:29:44.620025+05:30"
   },
   "C6a2bb78": {
    "id": "C6a2bb78",
@@ -75,7 +77,8 @@
    "score": 9.0,
    "power_cut": false,
    "listed_at": "2026-12-21T00:33:39.379785+05:30",
-   "writer_retries": 1
+   "writer_retries": 1,
+   "picked_at": "2026-12-21T03:29:44.620023+05:30"
   },
   "Cfa4833a": {
    "id": "Cfa4833a",
@@ -87,7 +90,8 @@
    "category": "விபத்து",
    "score": 10.87,
    "power_cut": false,
-   "listed_at": "2026-12-21T03:25:56.370748+05:30"
+   "listed_at": "2026-12-21T03:25:56.370748+05:30",
+   "picked_at": "2026-12-21T03:29:44.620020+05:30"
   },
   "Cd45aedd": {
    "id": "Cd45aedd",
@@ -726,8 +730,22 @@
    ],
    "sent": false,
    "deadline": "2026-12-21T04:25:56.370748+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 3 of 9 by insights + 1 power cut",
+    "ids": [
+     "Cde52196",
+     "Cfa4833a",
+     "C6a2bb78",
+     "C7ecdeb3"
+    ],
+    "at": "2026-12-21T03:29:44.620006+05:30"
+   },
+   "written": [
+    "C6a2bb78",
+    "C7ecdeb3",
+    "Cde52196",
+    "Cfa4833a"
+   ]
   }
  },
  "retry": {
