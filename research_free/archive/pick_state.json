@@ -13,7 +13,8 @@
    "power_cut": false,
    "listed_at": "2026-12-20T16:33:44.971502+05:30",
    "writer_retries": 2,
-   "picked_at": "2026-12-20T21:24:56.443180+05:30"
+   "picked_at": "2026-12-20T21:24:56.443180+05:30",
+   "posted": true
   },
   "Ca8d07c3": {
    "id": "Ca8d07c3",
@@ -27,7 +28,8 @@
    "power_cut": false,
    "listed_at": "2026-12-20T16:33:44.971502+05:30",
    "writer_retries": 1,
-   "picked_at": "2026-12-20T21:24:56.443190+05:30"
+   "picked_at": "2026-12-20T21:24:56.443190+05:30",
+   "refused": "not filed: all free models failed: no free model answered: None"
   },
   "Cde52196": {
    "id": "Cde52196",
@@ -41,7 +43,8 @@
    "power_cut": true,
    "listed_at": "2026-12-20T20:33:57.145000+05:30",
    "writer_retries": 1,
-   "picked_at": "2026-12-20T21:24:56.443178+05:30"
+   "picked_at": "2026-12-20T21:24:56.443178+05:30",
+   "refused": "not filed: all free models failed: no free model answered: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": "
   },
   "C04dafff": {
    "id": "C04dafff",
@@ -690,7 +693,11 @@
     "C42eb182",
     "Ca8d07c3",
     "Cde52196"
-   ]
+   ],
+   "refused": {
+    "Ca8d07c3": "not filed: all free models failed: no free model answered: None",
+    "Cde52196": "not filed: all free models failed: no free model answered: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": "
+   }
   }
  },
  "retry": {
