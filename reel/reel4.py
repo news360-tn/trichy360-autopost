@@ -438,6 +438,45 @@ def design_order(cfg):
     return [x for x in (cfg.get("reel_rotation") or []) if x in STYLES]
 
 
+DESIGN_DIR = Path(__file__).resolve().parent.parent / "poster" / "posted" / "design"      # owner 20 Dec: one empty file per reel
+_DESIGN_HOME = DESIGN_DIR
+
+
+def _nid(spec):
+    import re as _re
+    return _re.sub(r"[^A-Za-z0-9-]", "", str((spec or {}).get("story") or ""))[:24]
+
+
+def last_design(spec):
+    """owner 20 Dec: the design of the latest reel of another news (from poster/posted/design), "" when none"""
+    if os.environ.get("PYTEST_CURRENT_TEST") and DESIGN_DIR == _DESIGN_HOME:
+        return ""      # the tests' design turns must not depend on the reels the posting jobs saved
+    try:
+        me = _nid(spec)
+        for n in sorted((f.name for f in DESIGN_DIR.glob("*--*.txt")), reverse=True):
+            head, d = n[:-4].rsplit("--", 1)
+            if not me or not head.endswith("-" + me):
+                return d
+    except Exception:
+        pass
+    return ""
+
+
+def keep_design(spec, d):
+    """owner 20 Dec: note this reel's design (once per news) so the next reel can take another"""
+    if os.environ.get("PYTEST_CURRENT_TEST"):
+        return
+    try:
+        me = _nid(spec)
+        if not me or any(DESIGN_DIR.glob(f"*-{me}--*.txt")):
+            return
+        import time as _t
+        DESIGN_DIR.mkdir(parents=True, exist_ok=True)
+        (DESIGN_DIR / f"{_t.strftime('%Y%m%d-%H%M%S', _t.gmtime())}-{me}--{d}.txt").write_text("", encoding="utf-8")
+    except Exception:
+        pass
+
+
 def rotation_style(spec, page_key):
     """owner 19 Dec: the loop's design (_loop_style), and the picture decides between the two kinds - a wide picture (made for the
     window of D / E, or a wide real photo) always gets D or E, a tall 9:16 picture never does (its top and bottom would be cut);
@@ -455,6 +494,10 @@ def rotation_style(spec, page_key):
                     [x for x in order if x not in WINDOW_DESIGNS] if shape == "tall" else order) or order
             pool = fit_pool(pool, spec, cfg)
             x = pool[num % len(pool)]
+            prev = last_design(spec)
+            if x == prev and len(pool) > 1:      # owner 20 Dec: ST, ST came twice in a row - never the same design twice in a row
+                x = pool[(num + 1) % len(pool)]
+            keep_design(spec, x)
             print(f"design rotation: {x} (news {num}, picture {shape or 'square'})")
             return x
         if not shape:
