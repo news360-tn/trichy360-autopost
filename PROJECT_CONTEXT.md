@@ -88,6 +88,20 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-20 | `66fc9f9` | pcpages: Instagram-only posting with IG_TOKEN_<PAGE> (no Facebook page needed; reel by R2 link, token refreshed each run); still OFF |
+| 2026-12-20 | `6f5d57c` | stories shared / Instagram pause |
+| 2026-12-20 | `74965b3` | powercut: daily report |
+| 2026-12-20 | `269b64d` | powercut: notices written |
+| 2026-12-20 | `2f9e274` | stories shared / Instagram pause |
+| 2026-12-20 | `5c01d9d` | stories shared / Instagram pause |
+| 2026-12-20 | `b7ac60e` | stories shared / Instagram pause |
+| 2026-12-20 | `d31a849` | stories shared / Instagram pause |
+| 2026-12-20 | `fb4a587` | pick: written and posted |
+| 2026-12-20 | `ddb9b37` | pick: picked news saved |
+| 2026-12-20 | `176207d` | stories shared / Instagram pause |
+| 2026-12-20 | `44749c8` | pick: picked news saved |
+| 2026-12-20 | `1a86ee9` | pick: list sent |
+| 2026-12-20 | `e55e482` | stories shared / Instagram pause |
 | 2026-12-20 | `f797225` | Madurai 360, Ranipet 360, Kallakurichi 360: power-cut-only pages from this repository (poster/pcpages.py) - same power-cut reel with each page's logo, name and follow line, posted to Instagram + Facebook; OFF until the owner adds FB_PAGE_ID_/FB_TOKEN_ secrets and switches a page on |
 | 2026-12-20 | `65a1f57` | autofix: corrected held news |
 | 2026-12-20 | `97d67eb` | stories shared / Instagram pause |
@@ -104,18 +118,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-20 | `fc9ab17` | stories shared / Instagram pause |
 | 2026-12-20 | `59daa45` | stories shared / Instagram pause |
 | 2026-12-20 | `ce3b23a` | stories shared / Instagram pause |
-| 2026-12-20 | `6ca30c3` | stories shared / Instagram pause |
-| 2026-12-20 | `7a55820` | stories shared / Instagram pause |
-| 2026-12-20 | `6f56dcc` | powercut: notices written |
-| 2026-12-20 | `0e79ea5` | autofix: corrected held news |
-| 2026-12-20 | `866a2ad` | stories shared / Instagram pause |
-| 2026-12-20 | `435e943` | stories shared / Instagram pause |
-| 2026-12-20 | `f74b3c9` | stories shared / Instagram pause |
-| 2026-12-20 | `595a7eb` | stories shared / Instagram pause |
-| 2026-12-20 | `8d46f2d` | stories shared / Instagram pause |
-| 2026-12-20 | `66755f8` | powercut: notices written |
-| 2026-12-20 | `7a34196` | stories shared / Instagram pause |
-| 2026-12-20 | `b6b4758` | stories shared / Instagram pause |
-| 2026-12-20 | `c0607a8` | stories shared / Instagram pause |
-| 2026-12-20 | `4c7133c` | autofix: corrected held news |
 <!-- recent-changes:end -->
