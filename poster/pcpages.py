@@ -128,12 +128,16 @@ class District:
         t = _sq(text)
         return bool(allnews.has_place(text)) or any(_sq(w) and _sq(w) in t for w in allnews.OTHER_PLACES)
 
-    def article_ours(self, url, title):
-        """the article is this district's own notice: the paper's page of this district, or its headline names this district and no other"""
+    def article_ours(self, url, title, text=""):
+        """the article is this district's own notice (owner 20 Dec: the WHOLE district, not only the listed towns): the paper's page of this
+        district, or its headline - else the opening lines of the notice - names this district and no other"""
         u = str(url or "").lower()
         if any(w in u for w in self.p.get("url_words") or []) or (self.p.get("dinamalar") and self.p["dinamalar"] in u):
             return True
-        return any(_sq(n) in _sq(title) for n in self.SECTION_NAMES) and not self.names_other(title)
+        for t in (title, str(text or "")[:300]):
+            if any(_sq(n) in _sq(t) for n in self.SECTION_NAMES) and not self.names_other(t):
+                return True
+        return False
 
 
 def our_blocks(art, dist, today):
@@ -143,7 +147,7 @@ def our_blocks(art, dist, today):
     out = []
     blocks = cutsplit.parse_notice(f"{title}\n{text}", today)
     if blocks:
-        ours = dist.article_ours(art.get("url"), title)
+        ours = dist.article_ours(art.get("url"), title, text)
         for b in blocks:
             if ours:      # the district's own notice: every substation, except one whose office / areas are another district's
                 mine = [s for s in b["subs"] if not dist.other_district(" ".join([s.get("name") or "", s.get("office") or ""]))]
@@ -275,7 +279,10 @@ def notices(key, p, st=None, today=None, links=None, read=None):
             log(f"{key}: not opened {it['url'][:90]}: {str(e)[:80]}")
             continue
         art = dict(art, url=it["url"], title=art.get("title") or it.get("title") or "", source=it.get("source") or art.get("source") or "")
-        for b, mine in our_blocks(art, dist, today):
+        got = our_blocks(art, dist, today)
+        log(f"{key}: {it['url'][:80]} - {len(got)} cut day(s) of this district: "
+            + (", ".join(f"{b['day']:%d %b} {len(m)} substation(s)" + ("" if cut_fresh(b["day"], today) else " (over)") for b, m in got) or "none"))
+        for b, mine in got:
             if not cut_fresh(b["day"], today):
                 continue
             fresh = [s for s in mine if not cutsplit.sub_covered(b["day"], s, rows + taken)]
