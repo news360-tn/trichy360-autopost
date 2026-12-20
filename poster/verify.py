@@ -119,7 +119,7 @@ def reel_duration(mp4):
         return 0.0
 
 
-def check_reel(mp4, spoken_lines):
+def check_reel(mp4, spoken_lines, max_s=90):
     probs = []
     info = ff_json(["ffprobe", "-v", "error", "-print_format", "json", "-show_streams", "-show_format", str(mp4)])
     streams = info.get("streams", [])
@@ -130,8 +130,8 @@ def check_reel(mp4, spoken_lines):
         probs.append("reel is not 1080x1920")
     if not a:
         probs.append("reel has no audio (voice missing)")
-    if not 10 <= dur <= 90:
-        probs.append(f"reel length {dur:.1f}s is outside 10-90 seconds")
+    if not 10 <= dur <= max_s:      # owner 20 Dec: max_s 180 for a power cut (every area is read, the length does not matter)
+        probs.append(f"reel length {dur:.1f}s is outside 10-{max_s:.0f} seconds")
     if a:
         r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(mp4), "-af", "volumedetect", "-vn", "-f", "null", "-"],
                            capture_output=True, text=True)

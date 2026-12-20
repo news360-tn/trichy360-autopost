@@ -623,7 +623,7 @@ class FullDetail(unittest.TestCase):
             self.assertGreaterEqual(len(e["output"]["reel_script"].split()), 45 if json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8")).get("views_test", {}).get("enabled") else 60)      # owner 20 Dec: 40-45 s (60-66 words); owner 26 Nov: short reels in the views test
 
     def test_reel_max_seconds(self):
-        self.assertEqual(json.loads((ROOT / "poster" / "config.json").read_text())["reel_max_seconds"], 50 if json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8")).get("views_test", {}).get("enabled") else 46)      # owner 29 Oct; 26 Nov views test: 50 s
+        self.assertEqual(json.loads((ROOT / "poster" / "config.json").read_text())["reel_max_seconds"], 50 if json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8")).get("views_test", {}).get("enabled") else 45)      # owner 29 Oct; 26 Nov views test: 50 s
         self.assertIn("fit_max(work, len(texts), lead, gap, max_seconds(spec))", (ROOT / "reel" / "reel4.py").read_text(encoding="utf-8"))
 
 class Proofread(unittest.TestCase):
@@ -1824,7 +1824,7 @@ class ReachPlan29Oct(unittest.TestCase):
     def test_switches_and_picture_rule(self):
         c = json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))
         short = (c.get("views_test") or {}).get("enabled")      # owner 26 Nov views test: 50 s / 75 words
-        self.assertEqual(50 if short else 46, c["reel_max_seconds"])      # owner 31 Oct: 90 s (88 = under the 90 s check)
+        self.assertEqual(50 if short else 45, c["reel_max_seconds"])      # owner 31 Oct: 90 s (88 = under the 90 s check)
         self.assertEqual(66, c["reach"]["script_max_words"])      # owner 12 Dec: 55-75 words on every page
         self.assertIn("no brand names", collect.IMG_TEMPLATE)
 
@@ -2138,12 +2138,12 @@ class PowerCutRules(unittest.TestCase):
 
     def test_power_cut_reel_limits(self):
         c = json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))
-        self.assertEqual(88, c["power_cut"]["max_seconds"])      # under verify.py's 90 s check
-        self.assertEqual(160, c["power_cut"]["script_max_words"])
+        self.assertEqual(178, c["power_cut"]["max_seconds"])      # owner 20 Dec: every area, the length does not matter
+        self.assertEqual(230, c["power_cut"]["script_max_words"])      # owner 20 Dec: the split size, no writer limit
         ns = from_file(ROOT / "reel" / "reel4.py", {"max_seconds"})
-        self.assertEqual(88, ns["max_seconds"]({"cat": "மின் தடை", "mini": "மணப்பாறையில் நாளை மின் தடை", "hook": ["", ""]}))
-        self.assertEqual(88, ns["max_seconds"]({"cat": "Civic Issues", "mini": "லால்குடியில் நாளை மின்தடை", "hook": ["", ""]}))
-        normal = 50 if json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8")).get("views_test", {}).get("enabled") else 46      # owner 26 Nov views test: other reels at most 50 s, power cuts keep 88 s
+        self.assertEqual(178, ns["max_seconds"]({"cat": "மின் தடை", "mini": "மணப்பாறையில் நாளை மின் தடை", "hook": ["", ""]}))
+        self.assertEqual(178, ns["max_seconds"]({"cat": "Civic Issues", "mini": "லால்குடியில் நாளை மின்தடை", "hook": ["", ""]}))
+        normal = 50 if json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8")).get("views_test", {}).get("enabled") else 45      # owner 20 Dec: 45 s at most; owner 26 Nov views test: other reels at most 50 s, power cuts keep 88 s
         self.assertEqual(normal, ns["max_seconds"]({"cat": "Crime & Safety", "mini": "திருச்சியில் திருட்டு: 2 பேர் கைது", "hook": ["", ""]}))
         self.assertEqual(normal, ns["max_seconds"]())      # owner 31 Oct: every reel up to 90 s
 

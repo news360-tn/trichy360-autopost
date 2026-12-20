@@ -1079,7 +1079,7 @@ def validate(d, article, today_digits=("2026",), published=None):
     need = min(need, maxw - 20, 100)      # owner 31 Oct: up to 90 s for the full news, but a long article never FORCES more than ~100 words
     import freshness
     if freshness.is_power_cut(d.get("tamil_headline"), d.get("english_headline"), d.get("category")):      # owner 30 Oct: a power cut reads EVERY area (up to 90 s)
-        maxw = int(_power_cut().get("script_max_words") or maxw)      # the upper limit grows
+        maxw = 10 ** 6      # owner 20 Dec: a power cut reads EVERY area name - no upper word limit (the length does not matter)
     lo = int(_reach().get("script_min_words") or 60)      # owner 12 Dec: 55 - reels of about 35-45 s (55-75 words)
     if article:      # owner 13 Dec: the 40 s minimum needs the material - a short notice / police brief is told whole, never padded
         lo = min(lo, max(45, int(len(_tamil_words(article)) * 0.6)))      # (an article of 110+ Tamil words keeps the full 66)

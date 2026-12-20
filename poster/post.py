@@ -3708,10 +3708,11 @@ def run_story_page(row, page):
                     log("voice lookup failed, using the voice model:", e)
                 for shrink in range(4):      # owner 28 Oct: too long -> the script is shortened automatically, the story is never held for length
                     mp4 = render_reel(row, spec, images, work, voice_file)
-                    probs = verify.check_reel(mp4, [x["say"] for x in rs["sentences"]] + [rs["outro"]["say"]])
+                    pc_ = is_power_cut(row) or bool(CUT_WORDS.search(" ".join(str(row.get(k) or "") for k in ("headline_ta", "headline_en", "category"))))
+                    probs = verify.check_reel(mp4, [x["say"] for x in rs["sentences"]] + [rs["outro"]["say"]], 180 if pc_ else 90)      # owner 20 Dec: a power cut reads every area
                     dur = verify.reel_duration(mp4)
-                    if not (probs and dur > 90 and not voice_file and all("outside 10-90" in p for p in probs)):
-                        break
+                    if pc_ or not (probs and dur > 90 and not voice_file and all("outside 10-90" in p for p in probs)):
+                        break      # owner 20 Dec: a power cut never loses a sentence (an area name) for length
                     shorter, dropped = shorten_script_detail(row.get("reel_script") or "", 84.0 / dur)
                     if shorter == row.get("reel_script"):
                         break
@@ -3724,7 +3725,7 @@ def run_story_page(row, page):
                     checks.append(f"reel script shortened automatically (was {dur:.0f} s)")
                 if probs:
                     return fail(row, "reel", "Reel check failed: " + "; ".join(probs))
-                checks.append("reel 1080x1920, 10-90 s, voice present and fully pronounceable")
+                checks.append("reel 1080x1920, 10-90 s (a power cut up to 180 s), voice present and fully pronounceable")
                 cov = mp4.with_name(mp4.stem + "_cover.jpg")
                 reel_cover = cov if cov.exists() else None
                 if not reel_cover:

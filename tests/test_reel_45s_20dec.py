@@ -1,5 +1,5 @@
 """owner 20 Dec: news reels are 40-45 s ("shorter does not look good, 45 s is right"). Trichy data: 60-68 words = about 43 s,
-72 words = 49 s. Power cuts keep every area (160 words, 88 s)."""
+72 words = 49 s. 45 s at most. A power cut reads every area name, whatever the length (no writer limit; 178 s; split at 230 words)."""
 import json, re, sys, unittest
 from pathlib import Path
 
@@ -25,8 +25,8 @@ class Reel45s20Dec(unittest.TestCase):
 
     def test_limits(self):
         self.assertEqual((60, 66), (CFG["reach"]["script_min_words"], CFG["reach"]["script_max_words"]))
-        self.assertEqual(46, CFG["reel_max_seconds"])
-        self.assertEqual((160, 88), (CFG["power_cut"]["script_max_words"], CFG["power_cut"]["max_seconds"]))
+        self.assertEqual(45, CFG["reel_max_seconds"])
+        self.assertEqual((230, 178), (CFG["power_cut"]["script_max_words"], CFG["power_cut"]["max_seconds"]))
 
     def test_writer_told_45s(self):
         rules = (ROOT / "research_free" / "rules.md").read_text(encoding="utf-8")
