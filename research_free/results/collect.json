@@ -17,54 +17,192 @@
   "try (N) manual=True: https://pukaarpetti.dailythanthi.com/transportation/news-695",
   "try (N) manual=True: https://pukaarpetti.dailythanthi.com/road/news-69507",
   "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
-  "NOT filed (N) இடையப்பட்டி அருகே சாலை விபத்து: முதியவா் உயிரிழப்ப: all free models failed: no usable answer from the models; claude: anthropic 400 Your credit balance is t",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
+  "posting job started at once",
   "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
-  "NOT filed (N) குறுகலான சாலையால் வாகன ஓட்டிகள் அவதி: all free models failed: no usable answer from the models; claude: anthropic 400 Your credit balance is t",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
+  "NOT filed (N) இடையப்பட்டி அருகே சாலை விபத்து: முதியவா் உயிரிழப்ப: all free models failed: no free model answered: None",
   "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
-  "NOT filed (N) போக்குவரத்துக்கு இடையூறு: all free models failed: no free model answered: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Reques",
   "try (N) manual=True: https://tamil.abplive.com/news/trichy/power-outage-in-trichy",
-  "NOT filed (N) திருச்சி அருகே லாரி- ஆம்னி பேருந்து மோதல்: பேருந்த: all free models failed: no free model answered: groq allam-2-7b: prompt ~22311 tokens, model takes 4096 ",
+  "NOT filed (N) திருச்சி அருகே லாரி- ஆம்னி பேருந்து மோதல்: பேருந்த: all free models failed: no free model answered: None",
   "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
   "NOT filed (N) திருச்சியில் 21 கிலோ கஞ்சா \nபறிமுதல்: இளைஞா் கைது: all free models failed: no free model answered: groq allam-2-7b: prompt ~21942 tokens, model takes 4096 ",
+  "NOT filed (N) திருச்சி மாவட்டத்தில் 21.12.26ல் மின்தடை: பொன்னுசங: all free models failed: no free model answered: None",
   "NOT filed (N) மேலகொத்தம்பட்டி பகுதியில் இன்று மின் தடை: all free models failed: no free model answered: None",
-  "NOT filed (N) திருச்சி மாவட்டத்தில் 21.12.26ல் மின்தடை: பொன்னுசங: all free models failed: no free model answered: groq allam-2-7b: prompt ~24570 tokens, model takes 4096 ",
-  "candidate loop ended: left 0, tried={'N': 7}, done={'N': 0}, time left 79 min",
-  "filed: 0 Trichy district stories (target 7), reels only",
+  "candidate loop ended: left 0, tried={'N': 7}, done={'N': 2}, time left 78 min",
+  "filed: 2 Trichy district stories (target 7), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":3,\"updated\":4}"
+  "All News sheet: {\"ok\":true,\"added\":0,\"updated\":7}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok gemini/gemini-3-flash-preview (9s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
   "too large for groq/openai/gpt-oss-120b - skipped for 30 min",
+  "ok gemini/gemini-3-flash-preview (9s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "skip groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b: prompt ~21851 tokens, model takes 7000 - not sent",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~21851 tokens, model takes 4096 - not sent",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~22196 tokens, model takes 4096 - not sent",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~21683 tokens, model takes 4096 - not sent",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_",
   "too large for groq/openai/gpt-oss-20b - skipped for 30 min",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~22311 tokens, model takes 4096 - not sent",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~21942 tokens, model takes 4096 - not sent",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~24570 tokens, model takes 4096 - not sent"
+  "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' fo",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "ok gemini/gemini-3-flash-preview (19s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok groq/allam-2-7b (0s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~21942 tokens, model takes 4096 - not sent",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b"
  ],
- "stories": []
+ "stories": [
+  {
+   "tamil_headline": "நொச்சியம் - முசிறி சாலையில் குறுகிய இடங்களால் தொடர் விபத்து: புறவழிச்சாலை அமைக்க மக்கள் கோரிக்கை",
+   "english_headline": "Narrow stretches on Nochiayam-Musiri road cause frequent accidents; residents demand bypass road",
+   "category": "Roads & Transport",
+   "location": "Nochiayam to Musiri road, Trichy district",
+   "importance": "Medium",
+   "scope": "local",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "சாலைப் பிரச்சனை",
+    "loc": "நொச்சியம் - முசிறி",
+    "hl1": "நொச்சியம் - முசிறி விபத்து அபாயம்",
+    "hl2": "புறவழிச்சாலை",
+    "slides": [
+     {
+      "title": "என்ன பிரச்சனை?",
+      "lines": [
+       "நொச்சியம் முதல் முசிறி செல்லும் சாலை குறுகலாக உள்ளது",
+       "குணசீலம், ஏவூர் பகுதிகளில் அடிக்கடி விபத்து",
+       "வாகன ஓட்டிகள் அச்சத்துடனேயே பயணம்"
+      ]
+     },
+     {
+      "title": "பாதிப்பு பகுதிகள்",
+      "lines": [
+       "அய்யம்பாளையம், செவ்வந்திலிங்கபுரம்",
+       "போக்குவரத்து நெரிசல் அதிகரிப்பு",
+       "தொடரும் விபத்துகளால் மக்கள் அவதி"
+      ]
+     },
+     {
+      "title": "மக்கள் கோரிக்கை",
+      "lines": [
+       "புறவழிச்சாலை அமைக்க அதிகாரிகள் நடவடிக்கை எடுக்க வேண்டும்",
+       "விபத்துகளைக் குறைக்க மக்கள் வலியுறுத்தல்",
+       "பாதுகாப்பான பயணத்தை உறுதி செய்யக் கோரிக்கை"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "நொச்சியம் முதல் முசிறி செல்லும் சாலையில் குறுகிய இடங்களால் அடிக்கடி விபத்துகள் ஏற்படுகின்றன. திருச்சி மாவட்டம் நொச்சியத்தில் இருந்து முசிறி செல்லும் சாலை பல இடங்களில் மிகவும் குறுகலாகக் காணப்படுகிறது. குறிப்பாக குணசீலம், ஏவூர், அய்யம்பாளையம் மற்றும் செவ்வந்திலிங்கபுரம் பகுதிகளில் விபத்துகள் தொடர்ந்து நடைபெறுகின்றன. இதனால் இந்த வழியாகச் செல்லும் வாகன ஓட்டிகள் மிகுந்த அச்சத்துடனேயே பயணம் செய்து வருகின்றனர். போக்குவரத்து நெரிசலும் இந்தப் பகுதிகளில் பெரும் பிரச்சனையாக உள்ளது. விபத்துகளையும் நெரிசலையும் குறைக்க இந்தப் பாதையில் புறவழிச்சாலை அமைக்க வேண்டும் என்று பொதுமக்கள் கோரிக்கை விடுத்துள்ளனர். சம்பந்தப்பட்ட அதிகாரிகள் உடனடியாக நடவடிக்கை எடுக்க வேண்டும் என வாகன ஓட்டிகள் வலியுறுத்தியுள்ளனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 நொச்சியம் - முசிறி சாலையில் தொடர் விபத்துகள்: புறவழிச்சாலை அமைக்க மக்கள் கோரிக்கை\n📌 குறுகிய சாலைகளால் வாகன ஓட்டிகள் அவதி; விபத்துகளைத் தடுக்க அதிகாரிகள் நடவடிக்கை எடுக்க வலியுறுத்தல்.\n📍 இடம்: நொச்சியம் - முசிறி சாலை, திருச்சி மாவட்டம்\n🗓️ நாள்: 21 டிசம்பர் 2026\nℹ️ மக்கள் கவனத்திற்கு: குறுகிய வளைவுகளில் வாகனங்களை மெதுவாக ஓட்டவும்.\n📢 தினமும் அந்தச் சாலையில் பயணிப்பவர்களுக்கு, கவனமாக இருக்க இதை அனுப்புங்கள்.\n\n📰 முழு விவரம்:\nதிருச்சி மாவட்டம் நொச்சியத்தில் இருந்து முசிறி செல்லும் சாலை பல இடங்களில் குறுகலாக உள்ளதால் வாகன ஓட்டிகள் பெரும் சிரமத்திற்கு ஆளாகி வருகின்றனர். குறிப்பாக குணசீலம், ஏவூர், அய்யம்பாளையம், செவ்வந்திலிங்கபுரம் உள்ளிட்ட பகுதிகளில் அடிக்கடி விபத்துகள் ஏற்படுகின்றன. இதனால் அவ்வழியாகச் செல்லும் வாகன ஓட்டிகள் அச்சத்துடனேயே பயணம் செய்கின்றனர். போக்குவரத்து நெரிசலையும் விபத்துகளையும் குறைக்க இந்தப் பகுதியில் புறவழிச்சாலை அமைக்க வேண்டும் என மக்கள் கோரிக்கை விடுத்துள்ளனர்.\n\nNochiayam Musiri road narrow accidents bypass demand | Trichy news\n📍 Nochiayam, Trichy | 21 December 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Musiri #RoadSafety #திருச்சி",
+   "prompts": "A narrow, winding two-lane asphalt road between Nochiayam and Musiri in Trichy district, Tamil Nadu. A TNSTC green bus and a lorry passing each other with very little space, two-wheelers waiting on the dusty shoulder. Lush green paddy fields and coconut trees on both sides. Bright afternoon sunlight, realistic rural Tamil Nadu atmosphere, wide-angle view. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up of a sharp, narrow bend on the Nochiayam-Musiri road near Gunaseelam. A symbolic warning sign near the edge of the road. A motorbike rider wearing a helmet seen from behind, navigating the narrow stretch. Potholes on the road edge, dry grass, clear daylight, 50mm lens, sharp detail, no text, no logos, no faces. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://pukaarpetti.dailythanthi.com/road/news-69507",
+   "published": "2026-12-20T21:26:40+05:30",
+   "verification": "DRAFT (gemini/gemini-3-flash-preview) - NOT CLEAN, held from posting - problems: reel_script has 79 words; need 45-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)",
+   "note": "free-model draft gemini/gemini-3-flash-preview, 1 attempt(s), 1 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261221/abc9c95d3c9ab9e2.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261221/0fc05914650a58a3.jpg#ai"
+   ]
+  },
+  {
+   "tamil_headline": "கொள்ளிடம் செக்போஸ்ட் அருகே விபத்து அபாயம்: வேகத்தடை அமைக்கப் பொதுமக்கள் கோரிக்கை",
+   "english_headline": "Accident risk near Kollidam Checkpost: Residents demand speed breakers and parking regulation on bypass road",
+   "category": "Roads & Transport",
+   "location": "Kollidam Checkpost bypass road, Trichy district",
+   "importance": "Medium",
+   "scope": "local",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "போக்குவரத்து",
+    "loc": "கொள்ளிடம் செக்போஸ்ட்",
+    "hl1": "கொள்ளிடம் அருகே விபத்து அபாயம்",
+    "hl2": "வேகத்தடை அமைக்கக் கோரிக்கை",
+    "slides": [
+     {
+      "title": "என்ன பிரச்சனை?",
+      "lines": [
+       "கொள்ளிடம் செக்போஸ்ட் பைபாஸ் சாலை",
+       "ராயல் கார்டன், நேதாஜி நகர் பகுதி",
+       "பிரதான சாலைக்கு வருவோருக்கு விபத்து அபாயம்"
+      ]
+     },
+     {
+      "title": "போக்குவரத்து",
+      "lines": [
+       "சாலையில் நிறுத்தப்படும் <b>4 சக்கர வாகனங்கள்</b>",
+       "இதனால் கடும் போக்குவரத்து இடையூறு",
+       "முதியவர்கள், குழந்தைகள் கடக்கச் சிரமம்"
+      ]
+     },
+     {
+      "title": "மக்கள் கோரிக்கை",
+      "lines": [
+       "உரிய இடத்தில் <b>வேகத்தடை</b> அமைக்க வேண்டும்",
+       "சாலையோர வாகன நிறுத்தத்தைக் கட்டுப்படுத்த வேண்டும்",
+       "அதிகாரிகள் நடவடிக்கை எடுக்கப் பொதுமக்கள் கோரிக்கை"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "கொள்ளிடம் செக்போஸ்ட் அருகே விபத்து அபாயத்தால் பொதுமக்கள் அச்சமடைந்துள்ளனர். திருச்சி மாவட்டம் கொள்ளிடம் செக்போஸ்ட் பைபாஸ் சாலையில் ராயல் கார்டன் மற்றும் நேதாஜி நகர் பகுதிகள் உள்ளன. இந்தப் பகுதிகளில் இருந்து பிரதான சாலைக்கு வருவோர் விபத்து அபாயத்தை எதிர்கொள்கின்றனர். மேலும் பிரதான சாலையில் நான்கு சக்கர வாகனங்கள் நிறுத்தப்படுவதால் போக்குவரத்துக்கும் இடையூறு ஏற்படுகிறது. இதனால் முதியவர்கள் மற்றும் குழந்தைகள் சாலையைக் கடக்கும்போது விபத்து ஏற்படும் சூழல் உள்ளது. எனவே உரிய இடத்தில் வேகத்தடை அமைக்க வேண்டும் எனப் பொதுமக்கள் கோரிக்கை விடுத்துள்ளனர். சாலையோர வாகன நிறுத்தத்தைக் கட்டுப்படுத்த அதிகாரிகள் நடவடிக்கை எடுக்க வேண்டும் என வலியுறுத்தப்பட்டுள்ளது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 கொள்ளிடம் செக்போஸ்ட் அருகே விபத்து அபாயம்: வேகத்தடை அமைக்கப் பொதுமக்கள் கோரிக்கை\n📍 இடம்: கொள்ளிடம் செக்போஸ்ட் பைபாஸ் சாலை, திருச்சி.\nℹ️ மக்கள் கோரிக்கை: உரிய இடத்தில் வேகத்தடை அமைத்து, சாலையோர வாகன நிறுத்தத்தைக் கட்டுப்படுத்த சம்பந்தப்பட்ட அதிகாரிகள் நடவடிக்கை எடுக்க வேண்டும் எனப் பொதுமக்கள் வலியுறுத்தியுள்ளனர்.\n📢 தினமும் அந்தச் சாலையில் பயணிப்பவர்களுக்கு, கவனமாக இருக்க இதை அனுப்புங்கள்.\n\n📰 முழு விவரம்:\nதிருச்சி மாவட்டம் கொள்ளிடம் செக்போஸ்ட் அருகே உள்ள ராயல் கார்டன், நேதாஜி நகர் பகுதிகளில் இருந்து பிரதான சாலைக்கு வருவோர் விபத்து அபாயத்தை எதிர்கொள்கின்றனர். பிரதான சாலையில் நான்கு சக்கர வாகனங்கள் நிறுத்தப்படுவதால் போக்குவரத்துக்கும் இடையூறு ஏற்படுகிறது. இதனால் முதியவர்கள் மற்றும் குழந்தைகள் சாலையைக் கடக்கும்போது விபத்து ஏற்படும் அபாயம் உள்ளதாகப் பொதுமக்கள் தெரிவிக்கின்றனர்.\n\nKollidam Checkpost bypass road traffic issues | Trichy news\n📍 கொள்ளிடம் செக்போஸ்ட், திருச்சி | 21 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Kollidam #RoadSafety #திருச்சி",
+   "prompts": "A busy bypass road near Kollidam Checkpost in Trichy, Tamil Nadu. View of the junction where residential streets like Royal Garden meet the main road. Several cars parked haphazardly on the shoulder of the asphalt road, narrowing the driving lane. A few two-wheelers and a TNSTC bus passing by. In the background, a private hospital building and residential houses. Bright daylight, realistic street scene, wide angle. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA medium shot of the bypass road near Netaji Nagar, Trichy. An elderly person and a child waiting at the edge of the busy road to cross. Speeding vehicles in the middle of the road. No speed breakers visible. Parked four-wheelers lining the side of the road. Clear afternoon light, dusty roadside, realistic Tamil Nadu urban environment, no faces, no text. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://pukaarpetti.dailythanthi.com/transportation/news-69505",
+   "published": "2026-12-20T21:25:52+05:30",
+   "verification": "DRAFT (gemini/gemini-3-flash-preview) - NOT CLEAN, held from posting - problems: reel_script has 76 words; need 45-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)",
+   "note": "free-model draft gemini/gemini-3-flash-preview, 1 attempt(s), 1 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261221/bfb383d49f3be7ff.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261221/bcc115d0da8f926f.jpg#ai"
+   ]
+  }
+ ]
 }
