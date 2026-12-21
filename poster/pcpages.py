@@ -35,7 +35,7 @@ CFG_FILE = HERE / "pcpages.json"
 STATE_DIR = HERE / "pcpages_state"
 OUT = ROOT / "out" / "pcpages"
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
-PAPERS = ("dinamalar.com", "dinamani.com", "dailythanthi.com", "maalaimalar.com", "hindutamil.in", "tamil.news18.com", "tamil.samayam.com")
+PAPERS = ("dinamalar.com", "dinamani.com", "dailythanthi.com", "maalaimalar.com", "hindutamil.in", "tamil.news18.com", "tamil.samayam.com", "tamil.timesnownews.com", "tamil.abplive.com", "abplive.com")
 DRY = os.environ.get("PCPAGES_DRY", "") in ("1", "true", "yes")
 
 
@@ -439,7 +439,8 @@ def queries(p):
     d = p["district_ta"]
     q = [f"{d} மின்தடை", f"{d} நாளை மின்தடை", f"{d} மின் நிறுத்தம்", f"{d} மாவட்டம் மின்தடை பகுதிகள்"]
     q += [f"{t} மின்தடை" for t in (p.get("towns_ta") or [])[1:4]]
-    q += [f"{p['district_en']} power shutdown"]
+    q += [f"{p['district_en']} power shutdown", f"{p['district_en']} power cut tomorrow affected areas",
+          f"{d} மின்நிறுத்தம் நாளை ABP நாடு", f"{d} மின்தடை டைம்ஸ் நவ் தமிழ்"]      # owner 21 Dec: the Madurai notices were on ABP Nadu / Times Now Tamil
     return q
 
 
@@ -461,6 +462,14 @@ def find_links(key, p):
             log(f"{key}: Dinamalar page {page}: {got} power-cut link(s)")
         except Exception as e:
             log(f"{key}: Dinamalar page {page} not read: {str(e)[:100]}")
+    # owner 21 Dec: links the owner found by hand (poster/pcpages_links.txt: 'madurai https://...' per line) are always read
+    try:
+        for ln in open(os.path.join(os.path.dirname(__file__), "pcpages_links.txt"), encoding="utf-8"):
+            w = ln.split()
+            if len(w) == 2 and w[0] == key and w[1].startswith("http"):
+                items.append({"url": w[1], "title": "", "source": "owner", "published": ""})
+    except OSError:
+        pass
     for q in queries(p):
         for fn in (allnews.from_google, allnews.from_bing):
             try:
