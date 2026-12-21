@@ -218,6 +218,8 @@ def prime_wait(row, now=None):
     if now_ok:
         return ""
     now = now or datetime.now(IST)
+    if not in_prime_time(now) and predawn_ok(row, now):      # owner 21 Dec: pre-dawn (04:30-05:45) is the best block - a fresh news of the evening before
+        return ""
     waited = age_hours(row)
     if (waited is not None and waited >= float(pt.get("max_wait_hours", 12))
             and (pt.get("starts") or not pt.get("windows") or in_prime_time(now))):
@@ -895,13 +897,76 @@ def evening_hold(row, page, n=None, now=None):
             f"for {hh:02d}:{mm:02d}-23:30, when news gets the most views) - waits for the evening")
 
 
-def cap_wait(row, page):
+def block_wait(row, page, now=None):
+    """owner 21 Dec (insights of all 7 pages: 06:00-09:00 is the most crowded block with only 1,094 median views; 00-06h 1,640, evening
+    1,042-1,142): '' = may post; else why a NORMAL news waits because its block (config time_shape.block_caps, 05:45-09:00) already has its
+    news. The same exemptions as the evening reserve (power cut, priority, must-go, hand-started, owner-ticked, backend, a news about TODAY),
+    and a news that has already waited time_shape.release_hours is never held - the cap only delays a news to the end of its block."""
+    import timeshape
+    if not timeshape.cfg(CONFIG).get("block_caps"):
+        return ""
+    now = (now or datetime.now(timezone.utc)).astimezone(IST)
+    if (is_power_cut(row) or is_priority_news(row) or must_go(row) or is_manual(row) or owner_ticked(row) or backend_format(row)
+            or "இன்று" in str(row.get("headline_ta") or "")):
+        return ""
+    if prime_urgent(row) or (age_hours(row) or 0) >= timeshape.release_hours(CONFIG):      # time-sensitive news (accident, warning, notice, today / tomorrow) posts at once
+        return ""
+    return timeshape.block_hold(CONFIG, now, timeshape.news_times(POSTED_DIR, page, now.date()))
+
+
+def predawn_ok(row, now=None):
+    """owner 21 Dec: True when this NORMAL news may post in the pre-dawn window (config time_shape.predawn): filed the evening before and
+    still fresh, not about TODAY, the night's quota (3) and the 30-minute gap are free on every page it goes to"""
+    import timeshape
+    if not timeshape.predawn_window(CONFIG):
+        return False
+    now = (now or datetime.now(timezone.utc)).astimezone(IST)
+    today_word = "இன்று" in str(row.get("headline_ta") or "") or bool(re.search(r"\btoday\b", str(row.get("headline_en") or ""), re.I))
+    filed = filed_at(row)
+    return all(timeshape.predawn_open(CONFIG, now, timeshape.news_times(POSTED_DIR, p, now.date()), filed, today_word) for p in pages_of(row))
+
+
+def cut_gap_wait(row, pages, now=None, run_cuts=()):
+    """owner 21 Dec (insights: two power-cut reels of one district compete with each other): '' = a power cut may post now; else why it waits.
+    A power-cut reel of the same page is never posted within time_shape.cut_gap_min (30) minutes of the last one (Instagram feed and the
+    posted records, and the cuts chosen earlier in this run). It still posts at once when the gap is free, and a cut is never held longer
+    than time_shape.cut_hold_hours after it was filed - nothing is dropped."""
+    import timeshape
+    if not is_power_cut(row) or not timeshape.cfg(CONFIG).get("cut_gap_min"):
+        return ""
+    if (age_hours(row) or 0) >= timeshape.cut_hold_hours(CONFIG):
+        return ""
+    now = (now or datetime.now(timezone.utc)).astimezone(IST)
+    worst, who = 0.0, ""
+    for p in pages:
+        if p in run_cuts:
+            return f"another power cut of {p} goes out in this run - it waits {timeshape.cfg(CONFIG)['cut_gap_min']} minutes (time shape)"
+        times = timeshape.cut_times(POSTED_DIR, p, now - timedelta(hours=2))
+        try:      # the page's own Instagram feed too (a cut posted by hand / by another repository run)
+            for ts, cap in ig_recent(p):
+                if ts and POWER_CUT.search(cap.strip().split("\n")[0]):
+                    times.append(datetime.fromisoformat(ts.replace("+0000", "+00:00")).astimezone(IST))
+        except Exception:
+            pass
+        left = timeshape.cut_gap_left(CONFIG, now, times)
+        if left > worst:
+            worst, who = left, p
+    if worst > 0:
+        return f"a power cut was posted on {who} less than {timeshape.cfg(CONFIG)['cut_gap_min']} minutes ago - waits {worst:.0f} more (time shape)"
+    return ""
+
+
+def cap_wait(row, page, now=None):
     """owner 12 Dec: '' = may post; else why it waits. 20 normal news a day (DAILY_CAP), then up to DAILY_MAX (25) only must-go news, after
-    that only a power cut (never missed). owner 13 Dec: before 17:00 a normal news also waits once 14 are out (evening_hold)."""
+    that only a power cut (never missed). owner 13 Dec: before 17:00 a normal news also waits once 14 are out (evening_hold).
+    owner 21 Dec: a block that already has its news (05:45-09:00) also holds a normal news (block_wait)."""
     n = news_today(page)
-    ev = evening_hold(row, page, n)
+    ev = evening_hold(row, page, n, now)
     if ev:
         return ev
+    bw = block_wait(row, page, now)
+    if bw:
+        return bw
     if n >= DAY_MAX and not is_power_cut(row):
         return f"{page} already has {n} news today (at most {DAY_MAX}; after that only a power cut)"
     if n >= SOFT_CAP and not must_go(row):
@@ -4615,6 +4680,7 @@ def main():
                     spacing = pacing.gap(None, n, CONFIG)      # owner 28 Nov: wide in the ordinary hours, closer in the best hours, and never
                     # wider than what still lets every waiting news post today (was: posting.spacing_min, the lowest it can go now)
                     ids, waiting, slots = [], [], {}
+                    cut_run = set()      # owner 21 Dec: pages that already get a power cut in this run
                     chosen = []      # owner 11 Dec: the news this run posts (parallel jobs) - one source link + one event goes out once
                     # owner 28 Nov: before a best block the weaker news goes first, so the best news is there when the block opens
                     for r in (pacing.order(pick_all(rows), None, CONFIG, gap_exempt, age_hours) if n else []):      # owner 14 Dec: gap_exempt (was is_urgent too)
@@ -4642,6 +4708,10 @@ def main():
                             continue
                         if not pg:
                             continue
+                        cutw = cut_gap_wait(r, pg, None, cut_run)      # owner 21 Dec: two power cuts of one page never within 30 minutes
+                        if cutw:
+                            waiting.append(r["story_id"]); log("  ", r["story_id"], cutw)
+                            continue
                         # owner 19 Nov: spacing_min 0 = no gap - every ready news of the window posts at once
                         busy = [] if spacing <= 0 else [p for p in pg if p in slots or minutes_since_last_post(p) < spacing]
                         if busy and not gap_exempt(r):      # owner 28 Nov: a news started by hand posts at once; owner 14 Dec: 'High' alone waits
@@ -4651,6 +4721,8 @@ def main():
                         k = 0 if spacing <= 0 else max([slots.get(p, -1) for p in pg]) + 1      # urgent news of one run: 6 minutes apart
                         ids.append((r["story_id"], k * 6))
                         chosen.append(r)
+                        if is_power_cut(r):
+                            cut_run.update(pg)
                         for p in pg:
                             slots[p] = k
                             left[p] = left.get(p, 99) - per_story

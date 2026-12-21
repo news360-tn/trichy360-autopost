@@ -32,7 +32,7 @@ def at(h, m=0):
 
 def test_config_has_a_reserve():
     cfg = post.CONFIG.get("evening_reserve") or {}
-    assert cfg.get("on") is True and 5 <= int(cfg.get("reserve")) <= 8 and cfg.get("until") == "17:00"
+    assert cfg.get("on") is True and 5 <= int(cfg.get("reserve")) <= 8 and cfg.get("until") == "18:00"
 
 
 def test_morning_normal_news_waits_after_14(on):
