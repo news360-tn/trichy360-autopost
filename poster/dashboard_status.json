@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-21T19:32:36+00:00",
+ "updated": "2026-12-21T20:01:01+00:00",
  "day": "2026-12-22",
- "ready": 0,
+ "ready": 1,
  "pages": {
   "trichy": {
    "label": "திருச்சி 360",
@@ -47,13 +47,17 @@
     "keys": true
    },
    "written_today": {
-    "written": 1,
+    "written": 3,
     "posted": 0,
-    "waiting": 0,
+    "waiting": 1,
     "not_posting": [
      {
       "id": "RN-626",
       "why": "held: fact-check problems - not grounded: location 'சமயபுரம்' is not in the article"
+     },
+     {
+      "id": "RN-629",
+      "why": "held: fact-check problems - event place wrong (இடம் தவறு) in slides_spec.loc: 'வெள்ளிவாடி' is where the people in the news live / were going ('வெள்ளிவாடி வடக்கு"
      }
     ]
    }
