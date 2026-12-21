@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-21T03:07:38+00:00",
+ "updated": "2026-12-21T03:08:21+00:00",
  "day": "2026-12-21",
- "ready": 2,
+ "ready": 3,
  "pages": {
   "trichy": {
    "label": "திருச்சி 360",
@@ -47,13 +47,17 @@
     "keys": true
    },
    "written_today": {
-    "written": 1,
+    "written": 3,
     "posted": 0,
-    "waiting": 0,
+    "waiting": 1,
     "not_posting": [
      {
       "id": "RN-612",
       "why": "held: fact-check problems - event place wrong (இடம் தவறு) in hashtags: 'சாலை' is where the people in the news live / were going ('சாலை சுற்றுவட்டார கிராமங்களைச்"
+     },
+     {
+      "id": "RN-614",
+      "why": "held: voice script too short (56 words, needs 60+ for 40-45 s) - rewritten with every key fact"
      }
     ]
    }
