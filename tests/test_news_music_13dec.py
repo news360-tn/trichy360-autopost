@@ -20,7 +20,7 @@ class NewsMusic13Dec(unittest.TestCase):
         self.assertTrue(CFG["music"]["enabled"])
         self.assertEqual((CFG["music"]["duck_db"], CFG["music"]["pause_db"], CFG["music"]["lufs"]), (-17, -8, -14))
         self.assertEqual(CFG["reel_voice"]["voice"], "ta-IN-ValluvarNeural")
-        self.assertEqual(CFG["reel_voice"]["rate"], "+5%")
+        self.assertEqual(CFG["reel_voice"]["rate"], "+15%")      # owner 21 Dec: faster reading (was +5%)
         self.assertEqual(CFG["reel_voice"]["ab"], [])
         self.assertIs(CFG["reel_ai_tag"], True)      # owner 13 Dec 00:11: kept, smaller
         self.assertIs(CFG["reel_source_label"], True)      # owner 14 Dec: the paper name reaches the reel again (reel_source line)

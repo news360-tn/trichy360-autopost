@@ -5,6 +5,7 @@ Also: verify reads the posted story's script (Ce68c8bd / RN-1198), a notice trie
 no duplicate (per AREA + DAY), and one Dinamalar article in two link forms is one item."""
 import datetime
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -33,7 +34,8 @@ def voice(day_word):
             "மாலைக்கோவிலூர் துணை மின் நிலையம். "
             f"{SUB1[1]}. "
             "கவல்காரன்பட்டி துணை மின் நிலையம். "
-            f"{SUB2[1]}.")
+            f"{SUB2[1]}. "
+            "உங்கள் ஊரா, ஷேர் பண்ணுங்க.")      # owner 21 Dec: the short share call after the last area
 
 
 def draft(day):
@@ -46,8 +48,7 @@ def test_karur_15_dec_example_word_for_word():
     assert d["reel_script"][d["reel_script"].index("பராமரிப்பு"):] == voice("நாளை")
     sp = d["slides_spec"]
     assert sp["hl1"] == d["tamil_headline"].split(": ")[0] and sp["hl2"] == "காலை 10 மணி முதல் மதியம் 3 மணி வரை" and sp["box"] == BOX
-    for spoken_never in ("இடங்கள்", "ஷேர்", "28", "26"):      # no count, no share line in the voice (owner 21 Dec: the time is spoken)
-        assert spoken_never not in d["reel_script"], spoken_never
+    assert "இடங்கள்" not in d["reel_script"] and "இந்த தகவலை" not in d["reel_script"]      # owner 21 Dec: the count is in the hook, the share call is the short one
     again = json.loads(json.dumps(d))
     C.apply(again, now=NOW)      # the writer's share step leaves the owner's form as it is
     assert again["reel_script"] == d["reel_script"] and again["tamil_headline"] == d["tamil_headline"]
@@ -56,13 +57,13 @@ def test_karur_15_dec_example_word_for_word():
 def test_day_words():
     d16 = draft(datetime.date(2026, 12, 16))
     assert d16["tamil_headline"].startswith(f"{D} மாவட்டத்தில் (டிசம்பர் 16) நாளை மறுநாள் மின்தடை: ")
-    assert d16["reel_script"].split(". ")[0].startswith(f"{D} மாலைக்கோவிலூர் பகுதியில் நாளை மறுநாள், ")
+    assert re.match(rf"{D} மாலைக்கோவிலூர் உட்பட \d+ பகுதிகளில் நாளை மறுநாள் காலை 10 முதல் மதியம் 3 மணி வரை மின்தடை$", d16["reel_script"].split(". ")[0]), d16["reel_script"]
     d18 = draft(datetime.date(2026, 12, 18))
     assert d18["tamil_headline"].startswith(f"{D} மாவட்டத்தில் டிசம்பர் 18 மின்தடை: ")
-    assert d18["reel_script"].split(". ")[0].startswith(f"{D} மாலைக்கோவிலூர் பகுதியில் டிசம்பர் 18 அன்று மின்தடை") and "நாளை" not in d18["reel_script"]
+    assert re.match(rf"{D} மாலைக்கோவிலூர் உட்பட \d+ பகுதிகளில் டிசம்பர் 18 அன்று, காலை 10 முதல் மதியம் 3 மணி வரை மின்தடை$", d18["reel_script"].split(". ")[0]) and "நாளை" not in d18["reel_script"]
     d14 = draft(TODAY)
     assert d14["tamil_headline"].startswith(f"{D} மாவட்டத்தில் இன்று (டிசம்பர் 14) மின்தடை: ")
-    assert d14["reel_script"].split(". ")[0].startswith(f"{D} மாலைக்கோவிலூர் பகுதியில் இன்று, ")
+    assert re.match(rf"{D} மாலைக்கோவிலூர் உட்பட \d+ பகுதிகளில் இன்று காலை 10 முதல் மதியம் 3 மணி வரை மின்தடை$", d14["reel_script"].split(". ")[0])
     assert S.dated(datetime.date(2026, 12, 16), TODAY) == "(டிசம்பர் 16) நாளை மறுநாள்"
     two = [datetime.date(2026, 12, 15), datetime.date(2026, 12, 16)]
     assert C.headline(D, "நாளை", two[0], 26, False, None, days=two) == f"{D} மாவட்டத்தில் டிசம்பர் 15, 16 மின்தடை"

@@ -92,7 +92,7 @@ def test_extra_cut_cover_district_first_no_repeat():
     recent = [{"headline_ta": f"{D} மாவட்டத்தில் நாளை (டிசம்பர் 14) மின்தடை: காலை 10 முதல் மதியம் 3 மணி வரை", "post_status": "posted",
                "story_id": "RN-1", "published": "2026-12-13", "source": "https://x/1"}]
     C.apply(d, recent=recent, now=NOW, source="https://x/2")
-    assert "📌 கூடுதல்" in d["caption"] and d["tamil_headline"].startswith(D)
+    assert "📌" not in d["caption"] and d["tamil_headline"].startswith(D)      # owner 21 Dec: no count line
     sp = d["slides_spec"] if isinstance(d["slides_spec"], dict) else json.loads(d["slides_spec"])
     assert sp["hl1"].startswith(D), sp
     main = sp["hl1"].split()[1]

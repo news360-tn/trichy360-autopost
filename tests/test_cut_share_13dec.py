@@ -42,7 +42,9 @@ def test_count_headline_cover_share():
     assert d["caption"].splitlines()[0] == "⚡ " + d["tamil_headline"]
     assert C.SHARE_CAPTION in d["caption"] and C.TIP in d["caption"] and "PowerCut" in d["caption"]
     s = d["reel_script"]
-    assert C.SHARE_VOICE not in s and "நாளை, " in s.split(". ")[0] and s.split(". ")[0].endswith("மின்தடை")      # owner 14 Dec: voice = owner form
+    first = s.split(". ")[0]
+    assert C.SHARE_VOICE not in s and first.endswith("மின்தடை") and "4 பகுதிகளில் நாளை " in first and "மணி வரை" in first      # owner 21 Dec: sentence 1 = place + count + day + time
+    assert C.CTA_VOICE in s and s.index(C.CTA_VOICE) > s.index("கீழ்ப்பாளையம்") and "ஷேர் பண்ணுங்க" in d["caption"] and "Tag" in d["caption"]      # owner 21 Dec: the share call
     sp = d["slides_spec"]
     assert sp["hl1"] == d["tamil_headline"].split(": ")[0] and d["tamil_headline"].startswith(f"{D} ") and d["tamil_headline"].split(": ")[0].endswith("மாவட்டத்தில் நாளை (டிசம்பர் 14) மின்தடை")
     assert sp["hl2"] == "காலை 9 மணி முதல் மதியம் 2 மணி வரை" and sp["cat"] == "மின் தடை" and sp["loc"].endswith(D)
@@ -77,7 +79,7 @@ def test_later_notice_of_a_posted_cut_day_is_additional_areas():
             "researched": "2026-12-13T08:00:00", "source": "https://a"}]
     d = story(AREAS)
     C.apply(d, recent=rec, now=NOW, source="https://b")
-    assert "📌 கூடுதல் 4 பகுதிகளில்" in d["caption"]      # owner 14 Dec: the cover keeps the owner form (hl2 = the time)
+    assert "📌" not in d["caption"] and "பகுதிகளில் மின்தடை" not in d["caption"].split(chr(10))[1]      # owner 21 Dec: no '📌 N பகுதிகளில்' count line, also for an additional cut
     d2 = story(AREAS)
     C.apply(d2, recent=[dict(rec[0], post_status="Queued")], now=NOW, source="https://b")
     assert "கூடுதல்" not in d2["caption"]      # only a POSTED cut makes the next one 'additional'
@@ -146,7 +148,8 @@ def test_for_check_leaves_out_share_lines_and_count():
     d = story(AREAS)
     C.apply(d, now=NOW)
     c = C.for_check(d)
-    assert C.SHARE_VOICE not in c["reel_script"] and C.TIP not in c["caption"]
+    assert C.SHARE_VOICE not in c["reel_script"] and C.TIP not in c["caption"] and C.CTA_VOICE not in c["reel_script"] and "ஷேர் பண்ணுங்க" not in c["caption"]
+    assert "4 பகுதிகளில்" not in c["reel_script"] and "பல பகுதிகளில்" in c["reel_script"]      # the count the system wrote is no claim of the article
 
 
 def test_big_town_lead_is_kept():

@@ -507,8 +507,18 @@ def phrases(words, maxw=4):
     return out
 
 
+def safe_rate(rate, lo=-20, hi=30):
+    """owner 21 Dec: the news voice is read faster (config reel_voice.rate +15%); a rate beyond +30% (or below -20%) is never sent to the voice
+    service - above that the Tamil voice stops being clear"""
+    m = re.fullmatch(r"\s*([+-]?\d{1,3})\s*%\s*", str(rate or ""))
+    if not m:
+        return "+8%"
+    return f"{max(lo, min(hi, int(m.group(1)))):+d}%"
+
+
 def edge_lines(work, texts, voice="ta-IN-ValluvarNeural", rate="+8%", pitch="+0Hz"):
     """preview voice: edge-tts per line (numbers and abbreviations prepared exactly like the real voice)"""
+    rate = safe_rate(rate)
     import tts
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "research_free"))
     import names
@@ -1306,6 +1316,26 @@ def short_cat(cat, most=28):
     return " ".join(out).strip(" ,")
 
 
+END_CTA = "📢 உங்கள் ஊரா? ஷேர் பண்ணுங்க"      # owner 21 Dec: the end card of a power cut asks to share (research_free/cutshare.py CTA_CARD)
+END_CTA_OLD = "📌 Save • தேவைப்படுவோருக்கு Share"
+
+
+def cut_hook(spec, sents):
+    """owner 21 Dec (strong hook): the on-screen hook of a power cut also shows how many areas ('காலை 9 – மாலை 5 • 49 பகுதிகள்'), taken from the
+    spoken first sentence ('... உட்பட 49 பகுதிகளில் நாளை ...'); the second line stays as it was when it would no longer fit (44 characters)"""
+    hook = list((spec or {}).get("hook") or [])
+    if len(hook) < 2 or not sents:
+        return hook
+    m = re.search(r"(\d{1,3})\s*பகுதிகளில்", str((sents[0] or {}).get("say") or ""))
+    h2 = re.sub(r"<[^>]+>", "", str(hook[1] or "")).strip()
+    if not m or int(m.group(1)) < 3 or not h2 or "பகுதி" in h2 or not is_cut_news(spec):
+        return hook
+    cand = f"{h2} • {m.group(1)} பகுதிகள்"
+    if len(cand) <= 44:
+        hook[1] = cand
+    return hook
+
+
 def build_html(spec, *a, **k):
     """owner 19 Dec: the Photo Card design (PC) adds its card drop and card-strip script to the finished page"""
     try:
@@ -1316,6 +1346,11 @@ def build_html(spec, *a, **k):
     except Exception:
         pass
     html_ = _build_html_page(spec, *a, **k)
+    try:      # owner 21 Dec: the end card of a power cut asks to share (a news keeps its Save line)
+        if END_CTA_OLD in html_ and is_cut_news(spec):
+            html_ = html_.replace(END_CTA_OLD, END_CTA)
+    except Exception:
+        pass
     try:      # owner 19 Dec: Namakkal / Coimbatore have no reel_style() - the style is REEL_STYLE, then the story's own
         rs = globals().get("reel_style")
         st = rs(spec) if rs else (os.environ.get("REEL_STYLE") or (spec or {}).get("style") or "A").upper()
@@ -1485,6 +1520,10 @@ def main(spec_path, out_mp4, page_key="trichy"):
     sents = new or sents
     # owner 27 Oct: the on-screen cards use the same everyday words as the voice (headline, number line, fact cards, summary)
     spec["hook"] = [everyday(h) for h in (spec.get("hook") or ["", ""])]
+    try:      # owner 21 Dec: a power cut's hook also shows the number of areas
+        spec["hook"] = cut_hook(spec, sents)
+    except Exception as e:
+        print("power-cut hook count skipped:", str(e)[:100])
     try:      # owner 14 Dec: a power cut shows its substations in a small box under the time (never spoken twice)
         box_ = cut_box(spec, sents)
         if box_:

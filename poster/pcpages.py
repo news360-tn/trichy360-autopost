@@ -537,8 +537,9 @@ def when_title(day, today):
 
 
 def title_for(p, day, time_long, today):
-    """owner 21 Dec (insights: power-cut posts do best with a clear '<town/district> நாளை மின்தடை: <time>' title, no count line)"""
-    return f"{p['district_ta']} {when_title(day, today)} மின்தடை: {time_long}"
+    """owner 21 Dec (insights: power-cut posts do best with a clear '<town/district> நாளை மின்தடை: <time>' title, no count line); the date is in it"""
+    import cutsplit
+    return f"{p['district_ta']} {cutsplit.dated(day, today)} மின்தடை: {time_long}"      # owner 21 Dec: with the date ('மதுரை நாளை (டிசம்பர் 22) மின்தடை: காலை 9 ...')
 
 
 def stories(key, p, day, block, subs, art, today=None):
@@ -564,12 +565,13 @@ def stories(key, p, day, block, subs, art, today=None):
 
 
 SHARE_CALL = "📤 உங்கள் ஊரா? ஷேர் பண்ணுங்க"
+TAG_CALL = "👥 அக்கம்பக்கத்தினரையும் Tag பண்ணுங்க"      # owner 21 Dec
 
 
 def caption(p, row):
     src = row.get("source_name") or ""
     lines = [row["caption"].replace("உள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏",
-                                     f"{SHARE_CALL}\n{p['label']} - மின்தடை அறிவிப்புகளுக்கு Follow செய்யுங்கள் 🙏")]
+                                     f"{SHARE_CALL}\n{TAG_CALL}\n{p['label']} - மின்தடை அறிவிப்புகளுக்கு Follow செய்யுங்கள் 🙏")]
     if src:
         lines += ["", f"📰 ஆதாரம்: {src}"]
     lines += ["", " ".join(p.get("hashtags") or [])]

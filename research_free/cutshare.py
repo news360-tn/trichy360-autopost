@@ -31,7 +31,13 @@ SHORT = ["ஜன.", "பிப்.", "மார்ச் ", "ஏப்.", "ம�
 CITY_EN = {"coimbatore": "Coimbatore", "salem": "Salem", "erode": "Erode", "karur": "Karur", "tirupur": "Tiruppur", "trichy": "Trichy",
            "news": "Namakkal", "namakkal": "Namakkal"}
 SHARE_VOICE = "உங்கள் பகுதி குடும்பத்தினர், நண்பர்களுக்கு இந்த தகவலை ஷேர் செய்யுங்கள்."
-SHARE_CAPTION = "📢 உங்கள் பகுதி குடும்பத்தினர், நண்பர்களுக்கு இந்த தகவலை Share செய்யுங்கள்."
+LEGACY_SHARE_CAPTION = "📢 உங்கள் பகுதி குடும்பத்தினர், நண்பர்களுக்கு இந்த தகவலை Share செய்யுங்கள்."
+# owner 21 Dec (power-cut posts lost their shares: 2-5% share rate before 16 Dec, ~0.2% now): a short share call, spoken (under 3 s, after the last
+# area, before the follow line), in the caption and on the end card - 'your town? share it' + 'tag your neighbours'
+CTA_VOICE = "உங்கள் ஊரா, ஷேர் பண்ணுங்க."
+SHARE_WORD = "ஷேர் பண்ணுங்க"
+CTA_CARD = "📢 உங்கள் ஊரா? ஷேர் பண்ணுங்க"
+SHARE_CAPTION = "📢 உங்கள் ஊரா? ஷேர் பண்ணுங்க!\n👥 அக்கம்பக்கத்தினரையும் Tag பண்ணுங்க."
 TIP = "🔋 மொபைல் சார்ஜ், குடிநீர் போன்றவற்றை முன்கூட்டியே தயார் செய்துகொள்ளுங்கள்."
 CHANGE = re.compile(r"ரத்து|ஒத்திவை|ஒத்தி\s*வை|தள்ளிவை|மாற்றம்|மாற்றப்|cancel|postpone", re.I)
 _PART = r"(காலை|முற்பகல்|மதியம்|பிற்பகல்|மாலை|இரவு)"
@@ -375,7 +381,17 @@ def opening(district, main):
 
 
 def count_line(n, extra=False):
-    return f"📌 {'கூடுதல் ' if extra else ''}{n} பகுதிகளில் மின்தடை" if n >= 3 else ""
+    """owner 21 Dec: the '📌 N பகுதிகளில் மின்தடை' line is gone (nobody shared those posts); the count lives in the spoken / on-screen hook only"""
+    return ""
+
+
+COUNT_LINE = re.compile(r"[ \t]*📌\s*(?:கூடுதல்\s+)?\d{1,3}\s+பகுதிகளில்\s+மின்தடை\.?")
+
+
+def no_count(text):
+    """the headline / caption without any '📌 N பகுதிகளில் மின்தடை' count line or suffix"""
+    t = COUNT_LINE.sub("", str(text or ""))
+    return re.sub(r"\n{3,}", "\n\n", t).strip() if "\n" in t else re.sub(r"\s{2,}", " ", t).strip()
 
 
 def voice_open(script, district, main, word):
@@ -467,19 +483,26 @@ def owner_voice(district, vword, reason, groups, follow="", main="", day=None, t
     lbl = main_label(district, main) if (main and district and main != district) else ""
     lbl = spoken_area(re.split(r"\s*,\s*|\s+மற்றும்\s+", lbl)[0]) if lbl and lbl != "மாநகரப்" else lbl      # a substation named after several towns opens with the first
     lead = (f"{district} மாநகரப் பகுதிகளில்" if lbl == "மாநகரப்" else f"{district} {lbl} பகுதியில்") if lbl else f"{district} மாவட்டத்தில்"      # owner 21 Dec 09:00: 'கோவை கணபதி பகுதியில்'
+    n_ = len({x for g in groups for x in (spoken_area(a) for a in g["areas"]) if x})
 
     date_ = f"{MONTHS[day.month - 1]} {day.day}" if day else ""
-    when_ = (f"{vword}, {date_} அன்று," if vword in ("இன்று", "நாளை", "நாளை மறுநாள்") and date_ else f"{vword} அன்று," if vword else "")
-    out = [re.sub(r"\s+", " ", f"{lead} {when_} மின்தடை.").replace(", மின்தடை.", " மின்தடை.").replace(" அன்று மின்தடை.", " அன்று மின்தடை.")]
-    if time_long:
-        out.append(f"{time_long}.")      # owner 21 Dec 09:00: the place, then the time, then the substations and the areas
-    out.append(reason or REASON)
+    near_ = vword in ("இன்று", "நாளை", "நாளை மறுநாள்") and bool(date_)
+    when_ = vword if near_ else f"{vword} அன்று," if vword else ""      # a near day is 'நாளை' in the hook (the date follows in sentence 2 and stays on screen); a far day names its date
+    # owner 21 Dec (strong hook): sentence 1 holds the WHOLE point - place, number of areas, day, date and time - so the first 3-5 seconds tell it all:
+    # 'கோவை கணபதி உட்பட 49 பகுதிகளில் நாளை, டிசம்பர் 22, காலை 9 முதல் மாலை 5 மணி வரை மின்தடை.'
+    if n_ >= 3:
+        lead = (f"{district} மாநகரம் உட்பட {n_} பகுதிகளில்" if lbl == "மாநகரப்" else f"{district} {lbl} உட்பட {n_} பகுதிகளில்") if lbl else f"{district} மாவட்டத்தில் {n_} பகுதிகளில்"
+    said_ = re.sub(r"^(.*?\d)\s*மணி(?=\s+முதல்)", r"\1", time_long or "", count=1) if time_long else ""      # 'காலை 9 மணி முதல் மாலை 5 மணி வரை' -> 'காலை 9 முதல் மாலை 5 மணி வரை' (one word less)
+    out = [re.sub(r"\s+", " ", f"{lead} {when_} {said_} மின்தடை.").replace(", மின்தடை.", " மின்தடை.")]
+    out.append(f"{date_} அன்று, {reason or REASON}" if near_ else (reason or REASON))      # owner 21 Dec: the exact date right after the hook (kept out of it: 1.5 s)
     for g in groups:
         if g.get("time"):
             out.append(f"{g['time']}.")
         if g.get("name"):
             out.append(f"{spoken_area(g['name'])} துணை மின் நிலையம்.")
         out.append(", ".join(dict.fromkeys(x for x in (spoken_area(a) for a in g["areas"]) if x)) + ".")
+    if n_ and SHARE_WORD not in (follow or ""):
+        out.append(CTA_VOICE)      # owner 21 Dec: after the last area, before the follow line (under 3 s); a follow line that already asks to share (the power-cut pages) is enough
     if follow:
         out.append(follow)
     return " ".join(out)
@@ -545,6 +568,18 @@ def _script_share(script):
     return f"{s} {SHARE_VOICE}"
 
 
+def with_cta(script):
+    """the spoken share call before the follow sentence (or at the end) - never inside an area list; unchanged when already there"""
+    s = str(script or "").strip()
+    if not s or SHARE_WORD in s:
+        return s
+    parts = re.split(r"(?<=[.!?])\s+", s)
+    for i in range(len(parts) - 1, -1, -1):
+        if "பின்தொடரு" in parts[i]:
+            return " ".join(parts[:i] + [CTA_VOICE] + parts[i:])
+    return f"{s} {CTA_VOICE}"
+
+
 def tags5(lead_area=""):
     """the page's 5 power-cut tags from poster/config.json (reach.hashtag_profiles): page, city, city power cut, the lead town's own
     tag (reach.place_tags) else the page's fallback, the Tamil city tag. [] when the page has no profile."""
@@ -576,7 +611,7 @@ def _caption(cap, head, lead_area):
                 lines[i] = "⚡ " + head
                 break
     body = "\n".join(lines)
-    add = [x for x in (TIP if "🔋" not in body else "", SHARE_CAPTION if "Share செய்யுங்கள்" not in body and "📢" not in body else "") if x]
+    add = [x for x in (TIP if "🔋" not in body else "", SHARE_CAPTION if "ஷேர் பண்ணுங்க" not in body else "") if x]
     if add:
         at = next((i for i, ln in enumerate(lines) if "Follow" in ln or "பின்தொடர" in ln), None)
         if at is None:
@@ -665,6 +700,9 @@ def apply(d, recent=None, now=None, source=""):
         if keep and (not (main and main != district and not ongoing) or (": " in str(d.get("tamil_headline") or "") and "மணி" in str(d.get("tamil_headline") or ""))):      # the draft already has the owner 18 Dec form      # a notice story keeps its own headline unless a main area is known
             head = ""
         old = str(d.get("tamil_headline") or "")
+        if COUNT_LINE.search(old):      # owner 21 Dec: never a '📌 N பகுதிகளில் மின்தடை' count in the title
+            d["tamil_headline"] = old = no_count(old)
+            done.append("count out of the headline")
         new = old if (keep and not head) else head or DMY.sub(lambda m: f"{MONTHS[int(m.group(2)) - 1]} {int(m.group(1))}" if 1 <= int(m.group(2)) <= 12 else m.group(0), old)
         if new and new != old:
             d["tamil_headline"] = new
@@ -703,13 +741,17 @@ def apply(d, recent=None, now=None, source=""):
                     log("voice list is interrupted and could not be moved:", d.get("tamil_headline", "")[:60])
         except Exception as e:
             log("voice list check skipped:", str(e)[:80])
+        if d.get("reel_script") and SHARE_WORD not in str(d["reel_script"]):      # owner 21 Dec: the spoken share call (after the areas, before the follow line)
+            v_ = with_cta(d["reel_script"])
+            if v_ != str(d["reel_script"]).strip():
+                d["reel_script"] = v_
+                done.append("voice share call")
+        if COUNT_LINE.search(str(d.get("caption") or "")):
+            d["caption"] = no_count(d["caption"])
+        if LEGACY_SHARE_CAPTION in str(d.get("caption") or ""):      # the older share line becomes the new two-line share call
+            d["caption"] = str(d["caption"]).replace(LEGACY_SHARE_CAPTION, SHARE_CAPTION)
         tn = towns_named(d, areas)
         cap = _caption(d.get("caption"), d["tamil_headline"] if head or new != old else "", (tn or areas or [""])[0])
-        cl_ = count_line(len(areas), extra)
-        if extra and cl_ and not keep and "பகுதிகளில் மின்தடை" not in "\n".join(cap.split("\n")[1:4]):
-            ls_ = cap.split("\n")
-            k_ = next((i for i, l in enumerate(ls_) if l.strip()), 0)
-            cap = "\n".join(ls_[:k_ + 1] + [cl_] + ls_[k_ + 1:])
         if cap != str(d.get("caption") or ""):
             d["caption"] = cap
             done.append("caption")
@@ -745,7 +787,7 @@ def apply(d, recent=None, now=None, source=""):
         return []
 
 
-SHARE_STRIP = re.compile(r"\s*(?:" + re.escape(SHARE_VOICE) + r"|" + re.escape(SHARE_CAPTION) + r"|" + re.escape(TIP) + r")")
+SHARE_STRIP = re.compile(r"\s*(?:" + re.escape(SHARE_VOICE) + r"|" + re.escape(SHARE_CAPTION) + r"|" + re.escape(LEGACY_SHARE_CAPTION) + r"|" + re.escape(CTA_VOICE) + r"|" + re.escape(TIP) + r")")
 
 
 def for_check(d):

@@ -276,7 +276,8 @@ def test_apply_moves_an_interrupting_sentence_behind_the_list():
          "caption": f"⚡ {D} நாளை மின்தடை\n\n🏘️ அ துணை மின் நிலையம்: {', '.join(areas)}.\n\n#A", "slides_spec": {"v": 3, "slides": []}}
     cutshare.apply(d, recent=[], now=NOW.replace(hour=20), source="https://x/1")
     assert S.voice_ok(d["reel_script"], S.caption_groups(d["caption"]))
-    assert "ஷேர்" not in d["reel_script"]      # owner 14 Dec: no share line (21 Dec: the time is spoken)
+    assert "இந்த செய்தியை" not in d["reel_script"]      # the writer's own share line is gone; owner 21 Dec: the short share call comes after the last area
+    assert d["reel_script"].index(cutshare.CTA_VOICE) > d["reel_script"].index("சொக்கனூர்")
     assert d["reel_script"][d["reel_script"].index("பராமரிப்பு"):].startswith(f"பராமரிப்பு பணி காரணமாக இந்த மின்தடை. அ துணை மின் நிலையம். ஆலந்துறை, ")
 
 

@@ -136,6 +136,11 @@ def place_problems(d):
 TEASER = re.compile(r"\?|தெரியுமா|என்ன நடந்தது|அதிர்ச்சி சம்பவம்|பரபரப்பு சம்பவம்|பரபரப்பான சம்பவம்|ஒரு சம்பவம்|முழு விவரம்|பார்ப்போம்|காணலாம்")
 
 
+HOOK_MAX_WORDS = 16      # owner 21 Dec: about 5 seconds of speech (a news reel is read at +15%)
+POWER_WORDS = re.compile(r"மின்\s*தடை|மின்தடை|மின்\s*நிறுத்த")
+SLOW_OPEN = re.compile(r"\s*(?:வணக்கம்|இன்றைய\s+செய்தி|முக்கிய(?:ச்)?\s+செய்தி|செய்தி(?:கள்)?\s*[:,]|கேளுங்கள்|பார்க்கலாம்|நண்பர்களே)")
+
+
 def first_sentence(rs):
     """sentence 1 of the reel_script ('ப.வேலூரில்' / 'டி.என்.பாளையம்' keep their dots: a sentence ends at . ! ? followed by a space)"""
     return re.split(r"(?<=[.!?])\s+", (rs or "").strip())[0]
@@ -156,6 +161,12 @@ def hook_problems(d, loc):
     if t:
         p.append(f"reel_script sentence 1 is a teaser ('{t.group(0)}'): state the news itself in the first 3 seconds - what happened, where, "
                  "the number or result - never a question or 'shocking incident'")
+    if not POWER_WORDS.search(s1):      # owner 21 Dec: a power cut's sentence 1 is built by research_free/cutshare.py (place, count, day, time)
+        if SLOW_OPEN.match(s1):
+            p.append("reel_script sentence 1 opens with a slow intro ('" + s1.split()[0] + "'): the first 3-5 seconds must already tell who / what / where / when - start with the place and the main fact")
+        elif len(s1.split()) > HOOK_MAX_WORDS:
+            p.append(f"reel_script sentence 1 has {len(s1.split())} words (more than {HOOK_MAX_WORDS}): the hook is heard in the first 3-5 seconds - state the main fact (who, what, where, when) in "
+                     "one short sentence and move the other details to sentence 2")
     return p
 
 

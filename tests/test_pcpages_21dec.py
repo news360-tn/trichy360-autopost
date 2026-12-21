@@ -120,11 +120,11 @@ def test_title_caption_and_voice_follow_the_insights():
     p = CFG["pages"]["madurai"]
     b, mine = P.our_blocks(MAD, dist("madurai"), TODAY)[0]
     r = P.stories("madurai", p, b["day"], b, mine, MAD, TODAY)[0]
-    assert r["headline_ta"] == f"மதுரை நாளை மின்தடை: {b['time'][0]}"
+    assert r["headline_ta"] == f"மதுரை நாளை (டிசம்பர் 22) மின்தடை: {b['time'][0]}"      # owner 21 Dec: the date is in the title
     assert r["slides_spec"]["hl1"] == "மதுரை நாளை மின்தடை" and not any(ch.isdigit() for ch in r["slides_spec"]["hl1"])
     assert r["caption"].startswith(f"⚡ {r['headline_ta']}")
     assert "ஷேர் பண்ணுங்க" in r["reel_script"] and r["reel_script"].rstrip().endswith("பின்தொடருங்கள்.")
-    assert P.SHARE_CALL in P.caption(p, r)
+    assert P.SHARE_CALL in P.caption(p, r) and P.TAG_CALL in P.caption(p, r)
     assert "Share" in p["outro_en"]
     for a in (a for s in mine for a in s["areas"]):
         assert a in r["reel_script"] and a in r["caption"]
