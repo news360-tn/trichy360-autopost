@@ -153,6 +153,7 @@ def candidates(rows, now):
 
 
 def rewrite(row, now, why_held=""):
+    why_held = why_held or hold_of(row)      # owner 21 Dec: what the story is held for (fact-check, short script, location, known issue)
     n = len(images_of(row))
     art = allnews.article_any(row["source"])
     art = art if isinstance(art, dict) else {"title": "", "text": str(art)}
@@ -255,7 +256,7 @@ def main(power_cut_only=False):
         _claude_only_for_power_cut(row)
         tries[sid] = int(tries.get(sid, 0)) + 1
         try:
-            fixed, why = rewrite(row, now, hold_of(row))
+            fixed, why = rewrite(row, now)
         except Exception as e:
             fixed, why = None, f"failed: {str(e)[:150]}"
         busy_now = bool(not fixed and re.search(r"all free models failed|no free model answered", why or "") and BUSY.search(why or ""))
