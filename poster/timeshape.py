@@ -4,7 +4,8 @@
                                           15-18h 936 | 18-21h 1,042 | 21-24h 1,142
   median views by IST block, power cuts: 21-24h 2,682 | 15-18h 2,450 | 00-06h ~2,400 | worst 06-09h 1,514 and 12-15h 1,578
 
-Three small rules, all read from config.json "time_shape" (the older knobs - prime_time windows, evening_reserve, spacing - stay):
+Rules, all read from config.json "time_shape" (owner 21 Dec: the plan is 24 hours a day, normal news per IST block 3 / 4 / 3 / 1 / 3 / 4 / 3 =
+21 a day; block_caps = the quota of each block, per_hour = no burst; a power cut is outside the count):
 
   1. block_caps    at most `max` NORMAL news of a page post inside a block (06:00-09:00: 4). The 5:45 backlog of the night used to go out
                    as one crowd; the rest of it waits for the later hours / the evening reserve. Never held: a power cut, a priority /
@@ -52,8 +53,9 @@ def stamp_of(name):
         return None
 
 
-def news_times(posted_dir, page, day):
-    """IST datetimes of the NORMAL news (no rasipalan / gold / carousel) posted on `page` on the IST calendar `day` (a date)"""
+def news_times(posted_dir, page, day, skip_cuts=False):
+    """IST datetimes of the NORMAL news (no rasipalan / gold / carousel) posted on `page` on the IST calendar `day` (a date);
+    skip_cuts: the power-cut reels are left out too (a power cut is outside the block quotas)"""
     out = []
     posted_dir = Path(posted_dir)
     if not posted_dir.exists():
@@ -62,8 +64,15 @@ def news_times(posted_dir, page, day):
         if _NOT_NEWS.search(f.name):
             continue
         t = stamp_of(f.name)
-        if t is not None and t.date() == day:
-            out.append(t)
+        if t is None or t.date() != day:
+            continue
+        if skip_cuts:
+            try:
+                if CUT_HEAD.search(str(json.loads(f.read_text(encoding="utf-8")).get("headline") or "")):
+                    continue
+            except Exception:
+                pass
+        out.append(t)
     return sorted(out)
 
 

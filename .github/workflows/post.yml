@@ -63,7 +63,7 @@ env:
   YT_CLIENT_ID_TRICHY: ${{ secrets.YT_CLIENT_ID_TRICHY }}
   YT_CLIENT_SECRET_TRICHY: ${{ secrets.YT_CLIENT_SECRET_TRICHY }}
   YT_REFRESH_TOKEN_TRICHY: ${{ secrets.YT_REFRESH_TOKEN_TRICHY }}
-  DAILY_CAP: "20"      # owner 12 Dec (like Kovai Minnal): 20 normal news a day, then up to DAILY_MAX only a power cut or a news our insights rate viral
+  DAILY_CAP: "21"      # owner 21 Dec: 21 normal news a day (poster/config.json time_shape: 3/4/3/1/3/4/3 per block) - was 20 (owner 12 Dec), then up to DAILY_MAX only a power cut or a news our insights rate viral
   DAILY_MAX: "25"      # owner 12 Dec: at most 25 news a day (after that only a power cut)
   CITY_ONLY: "0"      # owner 31 Oct: the whole district (top 3 per round decides)
   POST_MAX_AGE_DAYS: "1"      # owner 13 Nov: today's and yesterday's news - the night's news waits for 08:00 and is never skipped

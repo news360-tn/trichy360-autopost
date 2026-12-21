@@ -897,6 +897,15 @@ def evening_hold(row, page, n=None, now=None):
             f"for {hh:02d}:{mm:02d}-23:30, when news gets the most views) - waits for the evening")
 
 
+def cuts_today(page, now=None):
+    """owner 21 Dec: power-cut reels posted on `page` today (IST) - they are outside the day's count of normal news (time_shape on; else 0)"""
+    import timeshape
+    if not timeshape.cfg(CONFIG):
+        return 0
+    day = (now or datetime.now(timezone.utc)).astimezone(IST).date()
+    return len(timeshape.news_times(POSTED_DIR, page, day)) - len(timeshape.news_times(POSTED_DIR, page, day, True))
+
+
 def block_wait(row, page, now=None):
     """owner 21 Dec (insights of all 7 pages: 06:00-09:00 is the most crowded block with only 1,094 median views; 00-06h 1,640, evening
     1,042-1,142): '' = may post; else why a NORMAL news waits because its block (config time_shape.block_caps, 05:45-09:00) already has its
@@ -911,7 +920,7 @@ def block_wait(row, page, now=None):
         return ""
     if prime_urgent(row) or (age_hours(row) or 0) >= timeshape.release_hours(CONFIG):      # time-sensitive news (accident, warning, notice, today / tomorrow) posts at once
         return ""
-    return timeshape.block_hold(CONFIG, now, timeshape.news_times(POSTED_DIR, page, now.date()))
+    return timeshape.block_hold(CONFIG, now, timeshape.news_times(POSTED_DIR, page, now.date(), True))
 
 
 def predawn_ok(row, now=None):
@@ -923,7 +932,7 @@ def predawn_ok(row, now=None):
     now = (now or datetime.now(timezone.utc)).astimezone(IST)
     today_word = "இன்று" in str(row.get("headline_ta") or "") or bool(re.search(r"\btoday\b", str(row.get("headline_en") or ""), re.I))
     filed = filed_at(row)
-    return all(timeshape.predawn_open(CONFIG, now, timeshape.news_times(POSTED_DIR, p, now.date()), filed, today_word) for p in pages_of(row))
+    return all(timeshape.predawn_open(CONFIG, now, timeshape.news_times(POSTED_DIR, p, now.date(), True), filed, today_word) for p in pages_of(row))
 
 
 def cut_gap_wait(row, pages, now=None, run_cuts=()):
@@ -961,7 +970,8 @@ def cap_wait(row, page, now=None):
     that only a power cut (never missed). owner 13 Dec: before 17:00 a normal news also waits once 14 are out (evening_hold).
     owner 21 Dec: a block that already has its news (05:45-09:00) also holds a normal news (block_wait)."""
     n = news_today(page)
-    ev = evening_hold(row, page, n, now)
+    nn = n - cuts_today(page, now)      # owner 21 Dec: a power cut is outside the count of normal news (the day's 21)
+    ev = evening_hold(row, page, nn, now)
     if ev:
         return ev
     bw = block_wait(row, page, now)
@@ -969,8 +979,8 @@ def cap_wait(row, page, now=None):
         return bw
     if n >= DAY_MAX and not is_power_cut(row):
         return f"{page} already has {n} news today (at most {DAY_MAX}; after that only a power cut)"
-    if n >= SOFT_CAP and not must_go(row):
-        return f"{page} already has {n} news today (after {SOFT_CAP} only a power cut or a news our insights rate viral, at most {DAY_MAX})"
+    if nn >= SOFT_CAP and not must_go(row):
+        return f"{page} already has {nn} news today (after {SOFT_CAP} only a power cut or a news our insights rate viral, at most {DAY_MAX})"
     return ""
 
 
@@ -3076,7 +3086,7 @@ def alert(title, msg):
 
 IG_LIMIT = int(os.environ.get("IG_DAILY_LIMIT", "50"))      # real Instagram limit per page per 24 h (feed posts AND stories count)
 TOTAL = {}
-SOFT_CAP = int(os.environ.get("DAILY_CAP", "20") or 20)      # owner 14 Dec: the same 20 normal news a day as post.yml (DAILY_CAP) also where no workflow sets it (lowcar.yml: the carousel takes news 21-25 that cap_wait keeps back; the old default 44/25 never reached it)
+SOFT_CAP = int(os.environ.get("DAILY_CAP", "21") or 21)      # owner 14 Dec: the same 20 normal news a day as post.yml (DAILY_CAP) also where no workflow sets it (lowcar.yml: the carousel takes news 21-25 that cap_wait keeps back; the old default 44/25 never reached it)
 USED = {}
 
 

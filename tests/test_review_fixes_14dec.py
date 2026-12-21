@@ -27,16 +27,16 @@ OTHER = [p for p in post.LABEL if p != PAGE]
 
 
 class DailyCapDefault(unittest.TestCase):
-    def test_default_is_20_like_post_yml(self):
+    def test_default_is_21_like_post_yml(self):
         src = (ROOT / "poster" / "post.py").read_text(encoding="utf-8")
-        self.assertRegex(src, r'\nSOFT_CAP = int\(os\.environ\.get\("DAILY_CAP", "20"\) or 20\)')
+        self.assertRegex(src, r'\nSOFT_CAP = int\(os\.environ\.get\("DAILY_CAP", "21"\) or 21\)')
         self.assertRegex(src, r'\nDAY_MAX = int\(os\.environ\.get\("DAILY_MAX", "25"\) or 25\)')
         wf = (ROOT / ".github" / "workflows" / "post.yml").read_text(encoding="utf-8")
-        self.assertIn('DAILY_CAP: "20"', wf)
+        self.assertIn('DAILY_CAP: "21"', wf)
         self.assertIn('DAILY_MAX: "25"', wf)
         lc = (ROOT / ".github" / "workflows" / "lowcar.yml").read_text(encoding="utf-8")
         m = re.search(r'DAILY_CAP: "(\d+)"', lc)
-        self.assertTrue(m is None or m.group(1) == "20")      # lowcar uses post.py's numbers
+        self.assertTrue(m is None or m.group(1) == "21")      # lowcar uses post.py's numbers
 
 
 class FeedUnreadable(unittest.TestCase):
