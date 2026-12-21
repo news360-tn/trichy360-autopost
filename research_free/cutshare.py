@@ -126,8 +126,9 @@ def times(text):
     return start, end, f"{lab(p1, h1, m1)} மணி முதல் {lab(p2, h2, m2)} மணி வரை", f"{lab(p1, h1, m1)} – {lab(p2, h2, m2)}"
 
 
+TIME_LIST = re.compile(r"^\s*(?:🕘|⏰|🕙|🕐)\s*(?:நேரம்\s*\d*\s*[:：]\s*)?((?:காலை|மதியம்|மாலை|இரவு|பிற்பகல்)[^:：\n]*?மணி\s*வரை)\s*[:：]\s*(.+)$")
 BAT_LINE = re.compile(r"^\s*(?:🔋|🔌)\s*((?:[஀-௿.]+\s*){1,6}?)\s*(?:துணை\s*மின்\s*நிலைய(?:ம்|த்தில்)?\s*)?[:：]\s*(.+)$")      # owner 21 Dec (Tirupur RN-947: '🔋 நல்லூர்: a, b' lines - the voice said only 'நல்லூர்.')
-LIST_LINE = re.compile(r"^\s*(?:📍\s*(?:பகுதிகள்|மின்தடை பகுதிகள்|இடங்கள்)\s*:|(?:🏘️?|🔋|🔌)\s*[^:\n|]{0,60}:|[^:\n|]{0,60}துணை\s*மின்\s*நிலைய[^:\n|]{0,20}:)\s*(.+)$")
+LIST_LINE = re.compile(r"^\s*(?:📍\s*(?:பகுதிகள்|மின்தடை பகுதிகள்|இடங்கள்)\s*:|(?:🕘|⏰|🕙|🕐)\s*(?:நேரம்\s*\d*\s*[:：]\s*)?(?:காலை|மதியம்|மாலை|இரவு|பிற்பகல்)[^:\n|]{0,70}?மணி\s*வரை\s*[:：]|(?:🏘️?|🔋|🔌)\s*[^:\n|]{0,60}:|[^:\n|]{0,60}துணை\s*மின்\s*நிலைய[^:\n|]{0,20}:)\s*(.+)$")
 
 
 def list_lines(cap):
@@ -425,6 +426,12 @@ def groups_of(d, areas=None):
     for ln in str(d.get("caption") or "").split("\n"):
         if "|" in ln or ln.strip().startswith("#"):
             continue
+        mt = TIME_LIST.match(ln)
+        if mt and "," in mt.group(2):      # owner 21 Dec (Coimbatore RN-1374: '🕘 <time>: a, b' lines were not read - the writer's voice stayed)
+            a = split_areas(mt.group(2))
+            if a:
+                out.append({"name": "", "time": mt.group(1).strip(), "areas": a})
+            continue
         m = SUB_LINE.match(ln) or BAT_LINE.match(ln)
         if m:
             a = split_areas(m.group(2))
@@ -458,11 +465,17 @@ def owner_voice(district, vword, reason, groups, follow="", main="", day=None, t
     # மாலை 5 மணி வரை மின்தடை.'), the reason, then substation by substation its areas - no bracket part spoken
     lbl = main_label(district, main) if (main and district and main != district) else ""
     lbl = spoken_area(re.split(r"\s*,\s*|\s+மற்றும்\s+", lbl)[0]) if lbl and lbl != "மாநகரப்" else lbl      # a substation named after several towns opens with the first
-    lead = (f"{district} மாநகரப் பகுதிகளில்" if lbl == "மாநகரப்" else f"{lbl} பகுதியில்") if lbl else f"{district} மாவட்டத்தில்"
+    lead = (f"{district} மாநகரப் பகுதிகளில்" if lbl == "மாநகரப்" else f"{district} {lbl} பகுதியில்") if lbl else f"{district} மாவட்டத்தில்"      # owner 21 Dec 09:00: 'கோவை கணபதி பகுதியில்'
+
     date_ = f"{MONTHS[day.month - 1]} {day.day}" if day else ""
     when_ = (f"{vword}, {date_} அன்று," if vword in ("இன்று", "நாளை", "நாளை மறுநாள்") and date_ else f"{vword} அன்று," if vword else "")
-    out = [re.sub(r"\s+", " ", f"{lead} {when_} {time_long} மின்தடை.").replace(", மின்தடை.", " மின்தடை."), reason or REASON]
+    out = [re.sub(r"\s+", " ", f"{lead} {when_} மின்தடை.").replace(", மின்தடை.", " மின்தடை.").replace(" அன்று மின்தடை.", " அன்று மின்தடை.")]
+    if time_long:
+        out.append(f"{time_long}.")      # owner 21 Dec 09:00: the place, then the time, then the substations and the areas
+    out.append(reason or REASON)
     for g in groups:
+        if g.get("time"):
+            out.append(f"{g['time']}.")
         if g.get("name"):
             out.append(f"{spoken_area(g['name'])} துணை மின் நிலையம்.")
         out.append(", ".join(dict.fromkeys(x for x in (spoken_area(a) for a in g["areas"]) if x)) + ".")
@@ -614,7 +627,7 @@ def apply(d, recent=None, now=None, source=""):
         day, word = cut_date(d, now.date())
         text = " ".join(str(d.get(k) or "") for k in ("tamil_headline", "reel_script"))
         tm = times(text) or times("\n".join(str(d.get("caption") or "").split("\n")[1:]))      # owner 14 Dec: the voice says no time - the caption's ⏰ line keeps it
-        cap_t = [x for x in (times(t) for t in re.findall(r"(?:⏰|🕘|🕙|🕐)\s*நேரம்[^:\n]*[:：]\s*([^\n]+)", str(d.get("caption") or ""))) if x]
+        cap_t = [x for x in (times(t) for t in re.findall(r"(?:⏰|🕘|🕙|🕐)[^\n]*", str(d.get("caption") or ""))) if x]
         multi_t = len({x[2] for x in cap_t}) > 1      # owner 21 Dec (Coimbatore RN-1368: 22 areas 10-3, 6 areas 9-2 - the headline said only 'காலை 9 மணி முதல்')
         if cap_t and not multi_t:
             tm = cap_t[0]      # the caption's own time line beats a writer's headline
@@ -640,6 +653,13 @@ def apply(d, recent=None, now=None, source=""):
                 main = _V.fame_order(areas, counts=_T._area_counts())[0]
             except Exception:
                 pass
+        if not main and areas:      # owner 21 Dec 09:00 (Coimbatore RN-1374 opened 'கோவை மாவட்டத்தில்' with no area): the best-known area of the list
+            try:
+                import validate as _V
+                import cut_template as _T
+                main = _V.fame_order(list(areas), counts=_T._area_counts())[0]
+            except Exception:
+                main = areas[0]
         head = headline(district, word, day, len(areas), city, tm_h, extra=extra, ongoing_end=ongoing, town=town, days=days, main=main)
         if keep and (not (main and main != district and not ongoing) or (": " in str(d.get("tamil_headline") or "") and "மணி" in str(d.get("tamil_headline") or ""))):      # the draft already has the owner 18 Dec form      # a notice story keeps its own headline unless a main area is known
             head = ""
@@ -654,7 +674,7 @@ def apply(d, recent=None, now=None, source=""):
             done.append("English headline time")
         multi = len(days) > 1
         vword = "இன்று" if ongoing else (_dated("", day, days=days) if multi else word or (f"{MONTHS[day.month - 1]} {day.day}" if day else ""))      # owner 14 Dec: a far day says its date, several days 'டிசம்பர் 15, 16'
-        groups = groups_of(d, areas)
+        groups = groups_of(d, areas) or ([{"name": "", "areas": list(areas)}] if areas else [])
         if district and vword and groups:      # owner 14 Dec: the owner's power-cut voice, whole - opening, reason, substation by substation
             v_ = owner_voice(district, vword, reason_line(d), groups, _follow_of(d.get("reel_script")), main=next((g["name"] for g in groups if g.get("name")), main), day=None if multi else day,      # owner 21 Dec: the (first) substation town opens the voice
                              time_long=(tm_h[2] if tm_h and not ongoing else ""))

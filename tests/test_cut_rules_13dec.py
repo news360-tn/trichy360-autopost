@@ -277,7 +277,7 @@ def test_apply_moves_an_interrupting_sentence_behind_the_list():
     cutshare.apply(d, recent=[], now=NOW.replace(hour=20), source="https://x/1")
     assert S.voice_ok(d["reel_script"], S.caption_groups(d["caption"]))
     assert "ஷேர்" not in d["reel_script"]      # owner 14 Dec: no share line (21 Dec: the time is spoken)
-    assert d["reel_script"].split(". ", 1)[1].startswith(f"பராமரிப்பு பணி காரணமாக இந்த மின்தடை. அ துணை மின் நிலையம். ஆலந்துறை, ")
+    assert d["reel_script"][d["reel_script"].index("பராமரிப்பு"):].startswith(f"பராமரிப்பு பணி காரணமாக இந்த மின்தடை. அ துணை மின் நிலையம். ஆலந்துறை, ")
 
 
 def test_a_filed_headline_that_names_the_substation_covers_it_even_without_a_script():
