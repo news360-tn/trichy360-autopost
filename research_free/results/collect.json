@@ -6,203 +6,351 @@
   "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/20/மேலகொத்தம்பட்டி-பகுதியில்-இன்று-மின்-தடை",
   "manual link added: https://tamil.abplive.com/news/trichy/power-outage-in-trichy-district-on-21-12-26-5-hour-power-cut-tomorrow-in-the-ponnusangampatti-surrounding-areas-tnn-282363",
   "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/20/திருச்சியில்-21-கிலோ-கஞ்சா-பறிமுதல்-இளைஞா்-கைது",
+  "manual link added: https://tamil.abplive.com/crime/tragedy-strikes-as-an-elderly-man-returning-from-the-fields-is-killed-after-being-hit-by-a-mini-goods-van-tnn-282385",
   "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/20/திருச்சி-அருகே-லாரி-ஆம்னி-பேருந்து-மோதல்-பேருந்து-ஓட்டுநரின்-உதவியாளா்-உயிரிழப்பு",
-  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/20/இடையப்பட்டி-அருகே-சாலை-விபத்து-முதியவா்-உயிரிழப்பு-பெண்-காயம்",
-  "manual link added: https://pukaarpetti.dailythanthi.com/road/news-69507",
-  "manual link added: https://pukaarpetti.dailythanthi.com/transportation/news-69505",
-  "candidate filter: collected=7",
-  "to write: 7 Trichy district candidates (max 7 stories)",
-  "round: top 7 of 7 candidates",
-  "candidates waiting: 7 Trichy; time left 79 min",
-  "try (N) manual=True: https://pukaarpetti.dailythanthi.com/transportation/news-695",
-  "try (N) manual=True: https://pukaarpetti.dailythanthi.com/road/news-69507",
+  "candidate filter: collected=5",
+  "to write: 5 Trichy district candidates (max 5 stories)",
+  "round: top 5 of 5 candidates",
+  "candidates waiting: 5 Trichy; time left 79 min",
+  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
+  "try (N) manual=True: https://tamil.abplive.com/crime/tragedy-strikes-as-an-elderl",
   "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
   "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
   "posting job started at once",
-  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
-  "NOT filed (N) இடையப்பட்டி அருகே சாலை விபத்து: முதியவா் உயிரிழப்ப: all free models failed: no free model answered: None",
-  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
   "try (N) manual=True: https://tamil.abplive.com/news/trichy/power-outage-in-trichy",
-  "NOT filed (N) திருச்சி அருகே லாரி- ஆம்னி பேருந்து மோதல்: பேருந்த: all free models failed: no free model answered: None",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 6})",
   "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
-  "NOT filed (N) திருச்சியில் 21 கிலோ கஞ்சா \nபறிமுதல்: இளைஞா் கைது: all free models failed: no free model answered: groq allam-2-7b: prompt ~21942 tokens, model takes 4096 ",
-  "NOT filed (N) திருச்சி மாவட்டத்தில் 21.12.26ல் மின்தடை: பொன்னுசங: all free models failed: no free model answered: None",
-  "NOT filed (N) மேலகொத்தம்பட்டி பகுதியில் இன்று மின் தடை: all free models failed: no free model answered: None",
-  "candidate loop ended: left 0, tried={'N': 7}, done={'N': 2}, time left 78 min",
-  "filed: 2 Trichy district stories (target 7), reels only",
+  "NOT filed (N) திருச்சி மாவட்டத்தில் 21.12.26ல் மின்தடை: பொன்னுசங: duplicate after write",
+  "auto images: 0 of 1 stories ({'black-forest-labs/flux-1-schnell': 6})",
+  "candidate loop ended: left 0, tried={'N': 5}, done={'N': 4}, time left 78 min",
+  "filed: 4 Trichy district stories (target 5), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":0,\"updated\":7}"
+  "All News sheet: {\"ok\":true,\"added\":1,\"updated\":4}"
  ],
  "llm": [
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.6-flash",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.5-flash",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3-flash-preview (9s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
+  "dead for this round: gemini/gemini-3-flash-preview",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
+  "dead for this round: gemini/gemini-3-flash-preview",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
   "too large for groq/openai/gpt-oss-120b - skipped for 30 min",
-  "ok gemini/gemini-3-flash-preview (9s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b: prompt ~21851 tokens, model takes 7000 - not sent",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~21851 tokens, model takes 4096 - not sent",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
+  "too large for groq/openai/gpt-oss-120b - skipped for 30 min",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
+  "too large for groq/openai/gpt-oss-120b - skipped for 30 min",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~21942 tokens, model takes 4096 - not sent",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
   "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_",
   "too large for groq/openai/gpt-oss-20b - skipped for 30 min",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' fo",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "ok gemini/gemini-3-flash-preview (19s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_",
+  "too large for groq/openai/gpt-oss-20b - skipped for 30 min",
+  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok groq/allam-2-7b (0s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~2858 tokens, model takes 4096 - not sent",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~21942 tokens, model takes 4096 - not sent",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~2941 tokens, model takes 4096 - not sent",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b"
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "ok anthropic/claude-haiku-5-5",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~2742 tokens, model takes 4096 - not sent",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~24570 tokens, model takes 4096 - not sent",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~21640 tokens, model takes 4096 - not sent",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Please reduce the length of the messages or completion.\",\"type\":\"invalid_reque",
+  "too large for groq/allam-2-7b - skipped for 30 min",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "ok anthropic/claude-haiku-5-5"
  ],
  "stories": [
   {
-   "tamil_headline": "நொச்சியம் - முசிறி சாலையில் குறுகிய இடங்களால் தொடர் விபத்து: புறவழிச்சாலை அமைக்க மக்கள் கோரிக்கை",
-   "english_headline": "Narrow stretches on Nochiayam-Musiri road cause frequent accidents; residents demand bypass road",
-   "category": "Roads & Transport",
-   "location": "Nochiayam to Musiri road, Trichy district",
+   "tamil_headline": "மணப்பாறையில் மினி சரக்கு வேன் மோதி முதியவர் பலி",
+   "english_headline": "Elderly farmer killed as mini cargo van hits two-wheeler near Manapparai",
+   "category": "Crime & Safety",
+   "location": "Manapparai, Trichy district",
    "importance": "Medium",
    "scope": "local",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "சாலைப் பிரச்சனை",
-    "loc": "நொச்சியம் - முசிறி",
-    "hl1": "நொச்சியம் - முசிறி விபத்து அபாயம்",
-    "hl2": "புறவழிச்சாலை",
+    "cat": "சாலை விபத்து",
+    "loc": "மணப்பாறை",
+    "hl1": "மணப்பாறையில் வேன் மோதி முதியவர் பலி",
+    "hl2": "மனைவி பலத்த காயம்",
     "slides": [
      {
-      "title": "என்ன பிரச்சனை?",
+      "title": "என்ன நடந்தது?",
       "lines": [
-       "நொச்சியம் முதல் முசிறி செல்லும் சாலை குறுகலாக உள்ளது",
-       "குணசீலம், ஏவூர் பகுதிகளில் அடிக்கடி விபத்து",
-       "வாகன ஓட்டிகள் அச்சத்துடனேயே பயணம்"
+       "மணப்பாறை - துவரங்குறிச்சி சாலையில் விபத்து",
+       "பின்னால் வந்த மினி சரக்கு வேன் இருசக்கர வாகனம் மீது மோதியது",
+       "விபத்தில் ராஜேந்திரன் (60 வயது) <b>உயிரிழந்தார்</b>"
       ]
      },
      {
-      "title": "பாதிப்பு பகுதிகள்",
+      "title": "யார்? எங்கே?",
       "lines": [
-       "அய்யம்பாளையம், செவ்வந்திலிங்கபுரம்",
-       "போக்குவரத்து நெரிசல் அதிகரிப்பு",
-       "தொடரும் விபத்துகளால் மக்கள் அவதி"
+       "ராஜேந்திரன் விவசாய வேலை முடித்து ஊர் திரும்பினார்",
+       "அவருடன் மனைவி சீரங்கம்மாள் பயணித்தார்",
+       "அவர் பலத்த காயமடைந்து தனியார் மருத்துவமனையில் சிகிச்சை"
       ]
      },
      {
-      "title": "மக்கள் கோரிக்கை",
+      "title": "போலீஸ் நடவடிக்கை",
       "lines": [
-       "புறவழிச்சாலை அமைக்க அதிகாரிகள் நடவடிக்கை எடுக்க வேண்டும்",
-       "விபத்துகளைக் குறைக்க மக்கள் வலியுறுத்தல்",
-       "பாதுகாப்பான பயணத்தை உறுதி செய்யக் கோரிக்கை"
+       "புத்தாநத்தம் போலீசார் விசாரணை நடத்தி வருகின்றனர்",
+       "வேனை ஓட்டிய விஸ்வநாதன் என போலீசார் கண்டறிந்தனர்",
+       "விபத்து தொடர்பாக வழக்குப் பதிவு செய்யப்பட்டுள்ளது"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "நொச்சியம் முதல் முசிறி செல்லும் சாலையில் குறுகிய இடங்களால் அடிக்கடி விபத்துகள் ஏற்படுகின்றன. திருச்சி மாவட்டம் நொச்சியத்தில் இருந்து முசிறி செல்லும் சாலை பல இடங்களில் மிகவும் குறுகலாகக் காணப்படுகிறது. குறிப்பாக குணசீலம், ஏவூர், அய்யம்பாளையம் மற்றும் செவ்வந்திலிங்கபுரம் பகுதிகளில் விபத்துகள் தொடர்ந்து நடைபெறுகின்றன. இதனால் இந்த வழியாகச் செல்லும் வாகன ஓட்டிகள் மிகுந்த அச்சத்துடனேயே பயணம் செய்து வருகின்றனர். போக்குவரத்து நெரிசலும் இந்தப் பகுதிகளில் பெரும் பிரச்சனையாக உள்ளது. விபத்துகளையும் நெரிசலையும் குறைக்க இந்தப் பாதையில் புறவழிச்சாலை அமைக்க வேண்டும் என்று பொதுமக்கள் கோரிக்கை விடுத்துள்ளனர். சம்பந்தப்பட்ட அதிகாரிகள் உடனடியாக நடவடிக்கை எடுக்க வேண்டும் என வாகன ஓட்டிகள் வலியுறுத்தியுள்ளனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 நொச்சியம் - முசிறி சாலையில் தொடர் விபத்துகள்: புறவழிச்சாலை அமைக்க மக்கள் கோரிக்கை\n📌 குறுகிய சாலைகளால் வாகன ஓட்டிகள் அவதி; விபத்துகளைத் தடுக்க அதிகாரிகள் நடவடிக்கை எடுக்க வலியுறுத்தல்.\n📍 இடம்: நொச்சியம் - முசிறி சாலை, திருச்சி மாவட்டம்\n🗓️ நாள்: 21 டிசம்பர் 2026\nℹ️ மக்கள் கவனத்திற்கு: குறுகிய வளைவுகளில் வாகனங்களை மெதுவாக ஓட்டவும்.\n📢 தினமும் அந்தச் சாலையில் பயணிப்பவர்களுக்கு, கவனமாக இருக்க இதை அனுப்புங்கள்.\n\n📰 முழு விவரம்:\nதிருச்சி மாவட்டம் நொச்சியத்தில் இருந்து முசிறி செல்லும் சாலை பல இடங்களில் குறுகலாக உள்ளதால் வாகன ஓட்டிகள் பெரும் சிரமத்திற்கு ஆளாகி வருகின்றனர். குறிப்பாக குணசீலம், ஏவூர், அய்யம்பாளையம், செவ்வந்திலிங்கபுரம் உள்ளிட்ட பகுதிகளில் அடிக்கடி விபத்துகள் ஏற்படுகின்றன. இதனால் அவ்வழியாகச் செல்லும் வாகன ஓட்டிகள் அச்சத்துடனேயே பயணம் செய்கின்றனர். போக்குவரத்து நெரிசலையும் விபத்துகளையும் குறைக்க இந்தப் பகுதியில் புறவழிச்சாலை அமைக்க வேண்டும் என மக்கள் கோரிக்கை விடுத்துள்ளனர்.\n\nNochiayam Musiri road narrow accidents bypass demand | Trichy news\n📍 Nochiayam, Trichy | 21 December 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Musiri #RoadSafety #திருச்சி",
-   "prompts": "A narrow, winding two-lane asphalt road between Nochiayam and Musiri in Trichy district, Tamil Nadu. A TNSTC green bus and a lorry passing each other with very little space, two-wheelers waiting on the dusty shoulder. Lush green paddy fields and coconut trees on both sides. Bright afternoon sunlight, realistic rural Tamil Nadu atmosphere, wide-angle view. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up of a sharp, narrow bend on the Nochiayam-Musiri road near Gunaseelam. A symbolic warning sign near the edge of the road. A motorbike rider wearing a helmet seen from behind, navigating the narrow stretch. Potholes on the road edge, dry grass, clear daylight, 50mm lens, sharp detail, no text, no logos, no faces. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://pukaarpetti.dailythanthi.com/road/news-69507",
-   "published": "2026-12-20T21:26:40+05:30",
-   "verification": "DRAFT (gemini/gemini-3-flash-preview) - NOT CLEAN, held from posting - problems: reel_script has 79 words; need 45-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)",
-   "note": "free-model draft gemini/gemini-3-flash-preview, 1 attempt(s), 1 validator problem(s)",
+   "reel_script": "மணப்பாறையில் மினி சரக்கு வேன் மோதி ஒரு முதியவர் உயிரிழந்தார். மணப்பாறை - துவரங்குறிச்சி மாநில நெடுஞ்சாலையில் இந்த விபத்து நடந்தது. விவசாய வேலை முடித்து இருசக்கர வாகனத்தில் ஊர் திரும்பிய ராஜேந்திரன் (60 வயது), உயிரிழந்தார். அவருடன் பயணித்த மனைவி சீரங்கம்மாள், பலத்த காயமடைந்தார். பின்னால் வந்த மினி சரக்கு வேன் எதிர்பாராதவிதமாக இருசக்கர வாகனத்தின் மீது மோதியது. வேனை ஓட்டிய விஸ்வநாதன், என போலீசார் கண்டறிந்து விசாரணை நடத்துகின்றனர். விபத்து தொடர்பாக வழக்குப் பதிவு செய்யப்பட்டுள்ளது. தினமும் அந்தச் சாலையில் பயணிப்பவர்களுக்கு, கவனமாக இருக்க இதை அனுப்புங்கள். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 மணப்பாறையில் மினி சரக்கு வேன் மோதி விவசாயி முதியவர் பலி\n📍 இடம்: மணப்பாறை - துவரங்குறிச்சி மாநில நெடுஞ்சாலை, மணப்பாறை, திருச்சி மாவட்டம்\n🗓️ நாள்: 2026 டிசம்பர் 21\n👮 நடவடிக்கை: புத்தாநத்தம் போலீசார் விசாரணை, வழக்குப் பதிவு\n📢 தினமும் அந்தச் சாலையில் பயணிப்பவர்களுக்கு, கவனமாக இருக்க இதை அனுப்புங்கள்.\n\n📰 முழு விவரம்:\nமணப்பாறை - துவரங்குறிச்சி மாநில நெடுஞ்சாலையில் இருசக்கர வாகனத்தின் மீது பின்னால் வந்த மினி சரக்கு வேன் மோதியது.\nவிவசாய வேலை முடித்து ஊர் திரும்பிய ராஜேந்திரன் (60 வயது) விபத்தில் உயிரிழந்தார். அவருடன் பயணித்த மனைவி சீரங்கம்மாள் பலத்த காயமடைந்து திருச்சியில் உள்ள தனியார் மருத்துவமனையில் சிகிச்சை பெறுகிறார்.\nவேனை ஓட்டிய விஸ்வநாதன் என போலீசார் கண்டறிந்து விசாரணை நடத்தி வருகின்றனர். விபத்து தொடர்பாக வழக்குப் பதிவு செய்யப்பட்டு அடுத்தகட்ட நடவடிக்கைகள் மேற்கொள்ளப்பட்டுள்ளன.\n\nManapparai road accident, elderly farmer killed | Trichy news\n📍 மணப்பாறை, திருச்சி மாவட்டம் | 21 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Manapparai #சாலை_விபத்து #TrichyNews",
+   "prompts": "A two-wheeler lies damaged on the side of a rural state highway near Manapparai, Trichy district, after an accident with a mini cargo van, while a few police in khaki stand at a distance beside a small white van parked on the road. The highway is a flat tar road lined with green paddy fields, palm trees and a few roadside tamarind trees under soft morning light and a clear blue sky with scattered clouds. Two onlookers in a cotton shirt and a faded sari stand far back on the road edge, seen from behind and slightly blurred, watching quietly. The scene is calm and respectful, with muted but natural tones: green fields, grey tar, a dull maroon two-wheeler and a white van, with crisp sharp detail. Shot on a professional DSLR, 35 mm, eye level, the damaged two-wheeler large and in the centre with a clean tar road foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of a dented two-wheeler's front wheel and handlebar lying on the roadside gravel, with a small pile of scattered road debris and a folded cloth bag beside it, on a village highway edge in Trichy district. Behind it, a blurred stretch of green paddy field and a line of palm trees under soft golden-hour light with a clear blue sky. The colours are natural and muted to suit the sad news, but rich in the green fields and the dull red of the metal. Shot on a professional DSLR, 35 mm, slightly high angle, the damaged vehicle part large and in the centre with a clean gravel foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://tamil.abplive.com/crime/tragedy-strikes-as-an-elderly-man-returning-from-the-fields-is-killed-after-being-hit-by-a-mini-goods-van-tnn-282385",
+   "published": "2026-12-21T08:09:04+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: event place wrong (இடம் தவறு) in hashtags: 'சாலை' is where the people in the news live / were going ('சாலை சுற்றுவட்டார கிராமங்களைச் சேர்ந்த'); the article says it happened at மணப்பாறை / மணப்பாறையை - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'சாலை' only as 'X-ஐச் சேர்ந்த' in the story",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261221/abc9c95d3c9ab9e2.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261221/0fc05914650a58a3.jpg#ai"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261221/46c1e23119820b49.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261221/2ddda6dc90c56626.jpg#ai"
    ]
   },
   {
-   "tamil_headline": "கொள்ளிடம் செக்போஸ்ட் அருகே விபத்து அபாயம்: வேகத்தடை அமைக்கப் பொதுமக்கள் கோரிக்கை",
-   "english_headline": "Accident risk near Kollidam Checkpost: Residents demand speed breakers and parking regulation on bypass road",
-   "category": "Roads & Transport",
-   "location": "Kollidam Checkpost bypass road, Trichy district",
+   "tamil_headline": "திருச்சி பிராட்டியூரில் 21 கிலோ கஞ்சா பறிமுதல்: இளைஞர் கைது",
+   "english_headline": "21 kg ganja seized at Brattiyur, Trichy; youth arrested",
+   "category": "Crime & Safety",
+   "location": "Brattiyur bus stop, Trichy city, Trichy district",
    "importance": "Medium",
-   "scope": "local",
+   "scope": "",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "போக்குவரத்து",
-    "loc": "கொள்ளிடம் செக்போஸ்ட்",
-    "hl1": "கொள்ளிடம் அருகே விபத்து அபாயம்",
-    "hl2": "வேகத்தடை அமைக்கக் கோரிக்கை",
+    "cat": "கஞ்சா பறிமுதல்",
+    "loc": "பிராட்டியூர், திருச்சி",
+    "hl1": "திருச்சி பிராட்டியூரில் கஞ்சா பறிமுதல்",
+    "hl2": "21 கிலோ, ரூ.10.83 லட்சம்",
     "slides": [
      {
-      "title": "என்ன பிரச்சனை?",
+      "title": "எங்கே நடந்தது?",
       "lines": [
-       "கொள்ளிடம் செக்போஸ்ட் பைபாஸ் சாலை",
-       "ராயல் கார்டன், நேதாஜி நகர் பகுதி",
-       "பிரதான சாலைக்கு வருவோருக்கு விபத்து அபாயம்"
+       "திருச்சி பிராட்டியூர் பேருந்து நிறுத்தம் அருகே போலீசார்",
+       "மதுவிலக்கு அமலாக்கப் பிரிவு ஆய்வாளர் கருணாகரன் தலைமையில்",
+       "சந்தேகப்படும்படி நின்றிருந்த இளைஞர் பிடிபட்டார்"
       ]
      },
      {
-      "title": "போக்குவரத்து",
+      "title": "என்ன கிடைத்தது?",
       "lines": [
-       "சாலையில் நிறுத்தப்படும் <b>4 சக்கர வாகனங்கள்</b>",
-       "இதனால் கடும் போக்குவரத்து இடையூறு",
-       "முதியவர்கள், குழந்தைகள் கடக்கச் சிரமம்"
+       "இளைஞர் வைத்திருந்த பையில் சிறு பொட்டலங்களில் கஞ்சா",
+       "மொத்தம் <b>21 கிலோ</b> கஞ்சா பறிமுதல்",
+       "மதிப்பு ரூ.<b>10.83 லட்சம்</b> இருக்கும் என கூறப்படுகிறது"
       ]
      },
      {
-      "title": "மக்கள் கோரிக்கை",
+      "title": "கைது",
       "lines": [
-       "உரிய இடத்தில் <b>வேகத்தடை</b> அமைக்க வேண்டும்",
-       "சாலையோர வாகன நிறுத்தத்தைக் கட்டுப்படுத்த வேண்டும்",
-       "அதிகாரிகள் நடவடிக்கை எடுக்கப் பொதுமக்கள் கோரிக்கை"
+       "ராம்ஜி நகர் மில் காலனியைச் சேர்ந்த இளைஞர் கைது",
+       "கஞ்சாவை விற்க கடத்த முயன்றதாக போலீசார் தெரிவித்தனர்",
+       "போலீசார் தொடர்ந்து விசாரணை நடத்தி வருகின்றனர்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "கொள்ளிடம் செக்போஸ்ட் அருகே விபத்து அபாயத்தால் பொதுமக்கள் அச்சமடைந்துள்ளனர். திருச்சி மாவட்டம் கொள்ளிடம் செக்போஸ்ட் பைபாஸ் சாலையில் ராயல் கார்டன் மற்றும் நேதாஜி நகர் பகுதிகள் உள்ளன. இந்தப் பகுதிகளில் இருந்து பிரதான சாலைக்கு வருவோர் விபத்து அபாயத்தை எதிர்கொள்கின்றனர். மேலும் பிரதான சாலையில் நான்கு சக்கர வாகனங்கள் நிறுத்தப்படுவதால் போக்குவரத்துக்கும் இடையூறு ஏற்படுகிறது. இதனால் முதியவர்கள் மற்றும் குழந்தைகள் சாலையைக் கடக்கும்போது விபத்து ஏற்படும் சூழல் உள்ளது. எனவே உரிய இடத்தில் வேகத்தடை அமைக்க வேண்டும் எனப் பொதுமக்கள் கோரிக்கை விடுத்துள்ளனர். சாலையோர வாகன நிறுத்தத்தைக் கட்டுப்படுத்த அதிகாரிகள் நடவடிக்கை எடுக்க வேண்டும் என வலியுறுத்தப்பட்டுள்ளது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 கொள்ளிடம் செக்போஸ்ட் அருகே விபத்து அபாயம்: வேகத்தடை அமைக்கப் பொதுமக்கள் கோரிக்கை\n📍 இடம்: கொள்ளிடம் செக்போஸ்ட் பைபாஸ் சாலை, திருச்சி.\nℹ️ மக்கள் கோரிக்கை: உரிய இடத்தில் வேகத்தடை அமைத்து, சாலையோர வாகன நிறுத்தத்தைக் கட்டுப்படுத்த சம்பந்தப்பட்ட அதிகாரிகள் நடவடிக்கை எடுக்க வேண்டும் எனப் பொதுமக்கள் வலியுறுத்தியுள்ளனர்.\n📢 தினமும் அந்தச் சாலையில் பயணிப்பவர்களுக்கு, கவனமாக இருக்க இதை அனுப்புங்கள்.\n\n📰 முழு விவரம்:\nதிருச்சி மாவட்டம் கொள்ளிடம் செக்போஸ்ட் அருகே உள்ள ராயல் கார்டன், நேதாஜி நகர் பகுதிகளில் இருந்து பிரதான சாலைக்கு வருவோர் விபத்து அபாயத்தை எதிர்கொள்கின்றனர். பிரதான சாலையில் நான்கு சக்கர வாகனங்கள் நிறுத்தப்படுவதால் போக்குவரத்துக்கும் இடையூறு ஏற்படுகிறது. இதனால் முதியவர்கள் மற்றும் குழந்தைகள் சாலையைக் கடக்கும்போது விபத்து ஏற்படும் அபாயம் உள்ளதாகப் பொதுமக்கள் தெரிவிக்கின்றனர்.\n\nKollidam Checkpost bypass road traffic issues | Trichy news\n📍 கொள்ளிடம் செக்போஸ்ட், திருச்சி | 21 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Kollidam #RoadSafety #திருச்சி",
-   "prompts": "A busy bypass road near Kollidam Checkpost in Trichy, Tamil Nadu. View of the junction where residential streets like Royal Garden meet the main road. Several cars parked haphazardly on the shoulder of the asphalt road, narrowing the driving lane. A few two-wheelers and a TNSTC bus passing by. In the background, a private hospital building and residential houses. Bright daylight, realistic street scene, wide angle. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA medium shot of the bypass road near Netaji Nagar, Trichy. An elderly person and a child waiting at the edge of the busy road to cross. Speeding vehicles in the middle of the road. No speed breakers visible. Parked four-wheelers lining the side of the road. Clear afternoon light, dusty roadside, realistic Tamil Nadu urban environment, no faces, no text. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://pukaarpetti.dailythanthi.com/transportation/news-69505",
-   "published": "2026-12-20T21:25:52+05:30",
-   "verification": "DRAFT (gemini/gemini-3-flash-preview) - NOT CLEAN, held from posting - problems: reel_script has 76 words; need 45-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)",
-   "note": "free-model draft gemini/gemini-3-flash-preview, 1 attempt(s), 1 validator problem(s)",
+   "reel_script": "திருச்சி பிராட்டியூரில் 21 கிலோ கஞ்சா பறிமுதல் செய்யப்பட்டது. சனிக்கிழமை பிராட்டியூர் பேருந்து நிறுத்தம் அருகே மதுவிலக்கு அமலாக்கப் பிரிவு போலீசார் சோதனை நடத்தினர். சந்தேகப்படும்படி நின்றிருந்த இளைஞரின் பையில் சிறு பொட்டலங்களில் கஞ்சா இருந்தது. இளைஞரின் பெயர் சக்திவேல், வயது 26 என போலீசார் தெரிவித்தனர். கஞ்சாவை விற்பதற்காகக் கடத்த முயன்றதாகக் கூறப்படுகிறது. அவரைக் கைது செய்த போலீசார், மொத்தம் 21 கிலோ கஞ்சாவைப் பறிமுதல் செய்தனர். இதன் மதிப்பு ரூ.10.83 லட்சம் இருக்கும் என கூறப்படுகிறது. போலீசார் தொடர்ந்து விசாரணை நடத்தி வருகின்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 திருச்சி பிராட்டியூரில் 21 கிலோ கஞ்சா பறிமுதல்: இளைஞர் கைது\n\n📰 முழு விவரம்:\nதிருச்சியில் கஞ்சா கடத்த முயன்ற இளைஞரை சனிக்கிழமை போலீசார் கைது செய்தனர். பிராட்டியூர் பகுதியில் மதுவிலக்கு அமலாக்கப் பிரிவு ஆய்வாளர் கருணாகரன் தலைமையிலான போலீசார் சோதனை மேற்கொண்டனர்.\nபிராட்டியூர் பேருந்து நிறுத்தத்தில் சந்தேகப்படும்படி நின்றிருந்த இளைஞரைப் பிடித்து, அவர் வைத்திருந்த பையைத் திறந்து பார்த்தபோது சிறு பொட்டலங்களில் கஞ்சா இருந்தது கண்டறியப்பட்டது.\nவிசாரணையில், ராம்ஜி நகர் மில் காலனியைச் சேர்ந்த ஆறுமுகம் மகன் சக்திவேல் என்பதும், கஞ்சாவை விற்க கடத்திச் செல்ல முயன்றதும் தெரியவந்ததாக போலீசார் தெரிவித்தனர்.\nஇதையடுத்து அவரைக் கைது செய்த போலீசார், 21 கிலோ கஞ்சாவைப் பறிமுதல் செய்தனர். இதன் மதிப்பு ரூ.10.83 லட்சம் இருக்கும் என கூறப்படுகிறது.\n\nTrichy 21 kg ganja seized at Brattiyur, youth arrested | Trichy news\n📍 பிராட்டியூர், திருச்சி | 19 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Brattiyur #TrichyNews #திருச்சி",
+   "prompts": "A row of small packets of dried green ganja, seized by police, is laid out on a khaki-covered table at a police station in Trichy, with a police officer in khaki uniform standing behind it, seen from behind and far away. The packets are arranged neatly in piles, roughly 21 kilograms of seized material, and the setting is a government police office with plain cream walls, a wooden desk and a metal cabinet in the background. The morning light is warm and clear, coming through a window, with bright highlights and deep shadows giving a crisp, high-dynamic-range look. The colours are natural but vivid: the green of the ganja, the khaki of the uniform, and the warm wood of the desk. The mood is serious but calm, with no faces shown. Shot on a professional DSLR with a 35 mm lens at eye level, the main pile of seized packets large and in the centre of the frame, with a clean, simple foreground of the table edge. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of Brattiyur bus stop in Trichy city on a bright, sunny day under a clear deep-blue sky with a few clouds. A plain shelter with a tiled roof stands at the roadside, with a town bus and a few two-wheelers and an autorickshaw passing on the road. Two police officers in khaki uniform stand near the shelter, seen from behind and far away, while a young man in a plain shirt is being held by them at a distance, his face not visible. Trees and a painted compound wall add some green and colour. The light is bright morning sun with strong shadows across the road. The colours are rich and natural, with the red of the bus, the white of the shelter and the green of the trees. The scene is calm and factual, with no injured people or weapons visible. Shot on a professional DSLR with a 35 mm lens at eye level, the bus shelter and the police group large and in the centre, with a clean road surface in the foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/20/திருச்சியில்-21-கிலோ-கஞ்சா-பறிமுதல்-இளைஞா்-கைது",
+   "published": "2026-12-21T03:28:16+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): 65 ('திருச்சியில் கஞ்சா கடத்த முயன்ற இளைஞரை சனிக்கிழமை கைது செய்த')",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261221/bfb383d49f3be7ff.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261221/bcc115d0da8f926f.jpg#ai"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261221/f3d5b5b9d34b3e3d.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261221/ed82444b4c5cb8b4.jpg#ai"
    ]
+  },
+  {
+   "tamil_headline": "திருச்சி அருகே மேல பச்சக்குடியில் லாரி-ஆம்னி பேருந்து மோதல்: உதவியாளர் உயிரிழப்பு",
+   "english_headline": "Omni bus rams lorry near Melapachakudi on Trichy-Madurai highway; bus cleaner dies",
+   "category": "Crime & Safety",
+   "location": "Melapachakudi near Nagamangalam, Trichy district",
+   "importance": "High",
+   "scope": "local",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "விபத்து",
+    "loc": "மேல பச்சக்குடி, திருச்சி",
+    "hl1": "மேல பச்சக்குடி அருகே விபத்து",
+    "hl2": "பேருந்து உதவியாளர்",
+    "slides": [
+     {
+      "title": "என்ன நடந்தது?",
+      "lines": [
+       "திருச்சி-மதுரை தேசிய நெடுஞ்சாலையில் விபத்து",
+       "முன்னால் சென்ற லாரி மீது ஆம்னி பேருந்து மோதியது",
+       "நேரம்: சனிக்கிழமை அதிகாலை"
+      ]
+     },
+     {
+      "title": "யார்",
+      "lines": [
+       "பேருந்து உதவியாளர் நவீன்ராஜ் உயிரிழந்தார்",
+       "பேருந்தில் பயணித்த 62 வயது முதியவருக்கு லேசான காயம்",
+       "முதியவர் திருச்சி அரசு மருத்துவமனையில் சேர்க்கப்பட்டார்"
+      ]
+     },
+     {
+      "title": "போலீஸ் நடவடிக்கை",
+      "lines": [
+       "மணிகண்டம் போலீசார் வழக்குப்பதிவு செய்தனர்",
+       "பேருந்து ஓட்டுநர் அந்தோணி மீது வழக்கு",
+       "போலீசார் விசாரணை நடத்தி வருகின்றனர்"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "திருச்சி அருகே ஆம்னி பேருந்து லாரி மீது மோதியதில் பேருந்து உதவியாளர் உயிரிழந்தார். சனிக்கிழமை அதிகாலை திருச்சி மாவட்டம் நாகமங்கலம் அருகே மேல பச்சக்குடியில் விபத்து நடந்தது. அதிவேகமாகச் சென்ற ஆம்னி பேருந்து முன்னால் சென்ற லாரி மீது மோதியது. நான்குநேரியைச் சேர்ந்த உதவியாளர் நவீன்ராஜ் சம்பவ இடத்திலேயே உயிரிழந்தார். பேருந்தில் பயணித்த 62 வயது முதியவருக்கு லேசான காயம் ஏற்பட்டது. போலீசார் வழக்குப்பதிவு செய்து விசாரித்து வருகின்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 திருச்சி அருகே மேல பச்சக்குடியில் லாரி-ஆம்னி பேருந்து மோதல்: உதவியாளர் உயிரிழப்பு\n👮 மணிகண்டம் போலீசார் வழக்குப்பதிந்து பேருந்து ஓட்டுநர் அந்தோணி மீது விசாரணை நடத்துகின்றனர்.\n📍 இடம்: மேல பச்சக்குடி அருகே, நாகமங்கலம், திருச்சி மாவட்டம்\n\n📰 முழு விவரம்:\nசென்னையிலிருந்து திருநெல்வேலி மாவட்டம் உடன்குடிக்குச் சென்ற தனியார் ஆம்னி பேருந்து சனிக்கிழமை அதிகாலை திருச்சி மாவட்டம் நாகமங்கலம், திருச்சி-மதுரை தேசிய நெடுஞ்சாலையில் மேல பச்சக்குடி அருகே அதிவேகமாகச் சென்றபோது முன்னால் சென்ற லாரி மீது மோதியது.\n👤 பேருந்து ஓட்டுநர் நான்குநேரியைச் சேர்ந்த அந்தோணி; உதவியாளர் நான்குநேரியைச் சேர்ந்த நவீன்ராஜ்.\n💔 விபத்தில் பலத்த காயமடைந்த நவீன்ராஜ் சம்பவ இடத்திலேயே உயிரிழந்தார்.\n🩹 சென்னை அடையாறைச் சேர்ந்த 62 வயது கண்ணுதுரைக்கு லேசான காயம்; திருச்சி அரசு மருத்துவமனையில் சேர்க்கப்பட்டார்.\n⚰️ நவீன்ராஜின் உடலை போலீசார் மீட்டு திருச்சி அரசு மருத்துவமனைக்கு அனுப்பினர்.\n\nTrichy omni bus lorry collision cleaner dies | Trichy news\n📍 மேல பச்சக்குடி, திருச்சி மாவட்டம் | 21 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Trichy #TrichyNews #திருச்சி",
+   "prompts": "A crumpled private omni bus with its front smashed into the rear of a loaded lorry stands on the Trichy-Madurai National Highway at dawn, as Tamil Nadu police in khaki stand guard beside a cordoned-off stretch of road. The highway runs straight through open fields and a line of palm trees near Melapachakudi village, its wide grey tarmac with white lane markings stretching into the distance. The lorry ahead, its back panel dented and its cargo sheet torn, shows the force of the impact, while the bus's windscreen is shattered and its white-and-blue body is streaked with dust. Two or three officers in khaki uniforms, seen from behind and at a respectful distance, are examining the scene, with a few onlookers standing far back on the roadside. The morning sun is low and golden, casting long shadows across the road, and the sky is a clear deep blue with a few soft clouds. Colours are rich and natural: the blue and white of the bus, the green of the fields and palms, the warm brown of the lorry. The mood is sombre and respectful, with softer daylight and muted tones, but the details stay sharp. Shot on a professional DSLR, 35 mm lens, at eye level, with the damaged bus and lorry large and centred against a clean foreground of road. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of the damaged front of the private omni bus, its bent bumper and shattered headlight pressed against the dented tail of a lorry, with splintered glass and scattered debris on the cracked tarmac of the Trichy-Madurai National Highway near Melapachakudi. Police in khaki stand blurred in the background, and early morning sunlight glints off the broken glass and the paint scrapes on the lorry's rear. The surface is grey asphalt with a faded white lane line, and beyond it stretch flat green fields under a clear deep-blue sky. The colours are vivid but natural: the bus's bright body paint, the rust-red of the lorry frame, the green of the roadside growth. Light is warm and directional from low sun, creating strong highlights and shadows on the twisted metal. The tone is calm and respectful, with muted, soft daylight. Shot on a professional DSLR, 35 mm lens, slightly high angle, with the damaged bus front centred and large in the frame and a clean foreground of road. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/20/திருச்சி-அருகே-லாரி-ஆம்னி-பேருந்து-மோதல்-பேருந்து-ஓட்டுநரின்-உதவியாளா்-உயிரிழப்பு",
+   "published": "2026-12-21T03:25:40+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: event place wrong (இடம் தவறு) in tamil_headline: 'உதவியாளர்' is where the people in the news live / were going ('ஓட்டுநரின் உதவியாளராக நான்குநேரியைச் சேர்ந்த'); the article says it happened at மேல / பச்சக்குடி - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'உதவியாளர்' only as 'X-ஐச் சேர்ந்த' in the story; event place wrong (இடம் தவறு) in voice sentence 1: 'உதவியாளர்' is where the people in the news live / were going ('ஓட்டுநரின் உதவியாளராக நான்குநேரியைச் சேர்ந்த'); the article says it happened at மேல / பச்சக்குடி - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'உதவியாளர்' only as 'X-ஐச் சேர்ந்த' in the story; reel_script has 56 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 3 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261221/ec34632c00834825.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261221/16d62c7cd35985b9.jpg#ai"
+   ]
+  },
+  {
+   "tamil_headline": "திருச்சி மாவட்டத்தில் மின்தடை: துறையூர் உள்ளிட்ட பகுதிகளில் காலை 10 மணி முதல் மதியம் 3 மணி வரை",
+   "english_headline": "Power cut on Monday in Thuraiyur: 10 AM to 3 PM in several areas",
+   "category": "மின் தடை",
+   "location": "Melakothampatti area, Thuraiyur, Trichy district",
+   "importance": "High",
+   "scope": "local",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "மின் தடை",
+    "loc": "துறையூர், திருச்சி",
+    "hl1": "திருச்சி மாவட்டத்தில் மின்தடை",
+    "hl2": "காலை 10 மணி முதல் மதியம் 3 மணி வரை",
+    "slides": [
+     {
+      "title": "எப்போது?",
+      "lines": [
+       "திங்கள்கிழமை காலை <b>10 மணி</b> முதல் மதியம் <b>3 மணி</b> வரை",
+       "துறையூர் மின் கோட்டத்துக்குள்பட்ட பகுதிகள்",
+       "துணை மின் நிலையப் பராமரிப்புப் பணிகள் காரணம்"
+      ]
+     },
+     {
+      "title": "எந்தப் பகுதிகள்?",
+      "lines": [
+       "கண்ணனூர், கண்ணனூர்பாளையம்",
+       "சின்னசேலம்பட்டி, வடக்குவெளி",
+       "பொன்னுசங்கம்பட்டி, உள்ளூர், வேலாயுதம்பாளையம்"
+      ]
+     },
+     {
+      "title": "தகவல்",
+      "lines": [
+       "மின்சாரம் இருக்காது என அறிவிப்பு",
+       "மேலகொத்தம்பட்டி பகுதியிலும் மின் தடை"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "துறையூர் பகுதியில் திங்கள்கிழமை காலை 10 மணி முதல் மதியம் 3 மணி வரை மின்சாரம் இருக்காது. மேலகொத்தம்பட்டி பகுதிகளில் துணை மின் நிலையப் பராமரிப்புப் பணிகள் நடைபெறுவதால் இந்த மின் தடை. கண்ணனூர், கண்ணனூர்பாளையம், சின்னசேலம்பட்டி, வடக்குவெளி, பொன்னுசங்கம்பட்டி, உள்ளூர், வேலாயுதம்பாளையம் ஆகிய பகுதிகளில் மின்சாரம் நிறுத்தப்படும். சசிக்குமார் தெரிவித்தார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "⚡ திருச்சி மாவட்டத்தில் மின்தடை: துறையூர் உள்ளிட்ட பகுதிகளில் காலை 10 மணி முதல் மதியம் 3 மணி வரை\n\n📰 முழு விவரம்:\nதுறையூர் மின் கோட்டத்துக்குள்பட்ட மேலகொத்தம்பட்டி பகுதிகளில் திங்கள்கிழமை மின்சாரம் இருக்காது.\nதுணை மின் நிலையப் பராமரிப்புப் பணிகளால் கண்ணனூர், கண்ணனூர்பாளையம், சின்னசேலம்பட்டி, வடக்குவெளி, பொன்னுசங்கம்பட்டி, உள்ளூர், வேலாயுதம்பாளையம் ஆகிய பகுதிகளில் காலை 10 மணி முதல் மதியம் 3 மணி வரை மின்சாரம் இருக்காது.\n🕘 நேரம்: காலை 10 மணி முதல் மதியம் 3 மணி வரை\n🏘️ பகுதிகள்: கண்ணனூர், கண்ணனூர்பாளையம், சின்னசேலம்பட்டி, வடக்குவெளி, பொன்னுசங்கம்பட்டி, உள்ளூர், வேலாயுதம்பாளையம்\n\nThuraiyur power cut Monday 10 AM to 3 PM | Trichy news\n📍 துறையூர், திருச்சி மாவட்டம்\n\n🔋 மொபைல் சார்ஜ், குடிநீர் போன்றவற்றை முன்கூட்டியே தயார் செய்துகொள்ளுங்கள்.\n📢 உங்கள் பகுதி குடும்பத்தினர், நண்பர்களுக்கு இந்த தகவலை Share செய்யுங்கள்.\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyPowerCut #Thuraiyur #திருச்சி",
+   "prompts": "A TNEB lineman in uniform stands on a ladder beside a tall concrete electricity pole in a quiet village road of Melakothampatti area, Thuraiyur, carefully working on the power lines during a scheduled maintenance shutdown. The scene is set on a rural Tamil Nadu village street in Trichy district, with a small substation transformer box mounted on a pole nearby, dusty red-brown earth road, low tiled-roof houses and a few green palm and neem trees along the edge. Bright morning sun casts strong shadows across the road under a clear deep-blue sky with a few white clouds. The lineman wears a khaki-green uniform and a safety helmet, seen from behind and at a distance so he is not recognisable. Vivid but natural colours: green trees, warm ochre walls, the lineman's dark uniform standing out against the sky. Shot as a professional DSLR photo, 35 mm lens, eye level, the lineman and pole large and centred, clean simple foreground of road, sharp crisp detail, no text or signboards visible. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail of a utility transformer and high-voltage insulators mounted on a weathered concrete pole at a village substation edge in Thuraiyur, Trichy district. The white ceramic insulators and metal cross-arm of the transformer are sharp and clearly visible, with bare copper wires running between them, under bright morning sunlight that creates crisp highlights and deep shadows. Behind it, a blurred green paddy field and a few palm trees under a clear blue sky. A cluster of simple village houses with tiled roofs sits softly out of focus in the background. Vivid natural colours: grey concrete, white insulators, green foliage, warm earth tones. Professional DSLR photo, 35 mm lens, slightly high angle, the transformer large and centred, clean foreground, no readable text, no logos, no people in focus. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/20/மேலகொத்தம்பட்டி-பகுதியில்-இன்று-மின்-தடை",
+   "published": "2026-12-21T03:31:52+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 1 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "auto_images": true
   }
  ]
 }
