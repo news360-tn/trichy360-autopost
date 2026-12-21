@@ -77,7 +77,7 @@ class PowerCutAllAreas20Dec(unittest.TestCase):
 
     def test_autofix_rewrite_checks_too(self):
         src = (ROOT / "research_free" / "autofix.py").read_text(encoding="utf-8")
-        r = src[src.index("def rewrite(row, now):"):]
+        r = src[src.index("def rewrite(row, now"):]
         self.assertLess(r.index("collect.cut_complete(art, res,"), r.index("collect.file_story("))
         self.assertIn("if is_power_cut(row):", r[:r.index("collect.cut_complete(")])
 

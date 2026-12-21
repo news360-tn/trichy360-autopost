@@ -780,9 +780,16 @@ def current_round(st):
     return rs[-1] if rs else (None, None)
 
 
-def write_urls(urls):
+RESERVE_N = int(os.environ.get("PICK_RESERVE", "3"))      # owner 21 Dec: the next-ranked news that stand in when a picked news is refused after it was written
+
+
+def write_urls(urls, reserve=()):
+    """the picked links (pick_urls.txt) and, behind them, the reserve (pick_reserve.txt): the writer takes a reserve news only when a
+    picked one was refused after writing (duplicate after write, another district, writer failed) - 9-21 Dec that lost 2-4 of a page's
+    ~20 news a day, each round had 7-9 more eligible news waiting in its list"""
     URLS.parent.mkdir(parents=True, exist_ok=True)
     URLS.write_text("\n".join(urls), encoding="utf-8")
+    URLS.with_name("pick_reserve.txt").write_text("\n".join(u for u in reserve if u not in urls), encoding="utf-8")
     print("PICK_URLS=" + " ".join(urls))
 
 
@@ -806,6 +813,7 @@ def cmd_decide():
         if DRY or now() >= deadline:
             break
         time.sleep(60)
+    reserve_ids = []
     if chosen is None and INSIGHT_RANK:
         at = when((rnd.get("window") or ["", ""])[1]) or now()
         top = window_top(when((rnd.get("window") or ["", ""])[0]), at)      # owner 16 Nov: + the count of a skipped round
@@ -838,6 +846,7 @@ def cmd_decide():
         else:
             pick_ = power + rest[:top] + extra + must
         pick_ids = {x["id"] for x in pick_}
+        reserve_ids = [x["id"] for x in rest if x["id"] not in pick_ids][:RESERVE_N]      # owner 21 Dec: stands in for a picked news the writer refuses
         log(f"round {rid} (at least {top}, up to {EXTRA_MAX} more of well-watched topics): {len(items)} news to choose from ({sum(1 for x in items if x.get('leftover'))} from earlier rounds), "
             f"ranked by this page's insights")
         for i, x in enumerate(items, 1):
@@ -866,7 +875,7 @@ def cmd_decide():
         if i in pool:
             pool[i]["picked_at"] = now().isoformat()      # owner 2 Nov (review): 'written' only once it is really in the Sheet
     save_state(st)
-    return write_urls([pool[i]["url"] for i in chosen if i in pool])
+    return write_urls([pool[i]["url"] for i in chosen if i in pool], [pool[i]["url"] for i in reserve_ids if i in pool])
 
 
 def cmd_late():

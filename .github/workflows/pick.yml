@@ -126,11 +126,12 @@ jobs:
           }
           write() {
             urls=$(cat research_free/results/pick_urls.txt 2>/dev/null | tr '\n' ' ')
+            reserve=$(cat research_free/results/pick_reserve.txt 2>/dev/null | tr '\n' ' ')      # owner 21 Dec: stands in for a picked news the writer refuses
             n=$(echo $urls | wc -w)
             [ "$n" -gt 0 ] || { echo "nothing to write"; return 0; }
             echo "writing $n picked news"
             for TRY in 1 2; do
-              MANUAL_URL="$urls" MAX_STORIES="$n" python -u research_free/collect.py >> research_free/results/pick_write.log 2>&1 && break
+              MANUAL_URL="$urls" RESERVE_URL="$reserve" MAX_STORIES="$n" python -u research_free/collect.py >> research_free/results/pick_write.log 2>&1 && break
               echo "writer exit $? (try $TRY)" >> research_free/results/pick_write.log; sleep 30
             done
             python -u research_free/pick.py mark >> research_free/results/pick.log 2>&1 || true

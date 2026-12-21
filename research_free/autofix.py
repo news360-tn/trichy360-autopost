@@ -91,6 +91,42 @@ def max_tries(row):
     return MAX_TRIES_POWER_CUT if (is_power_cut(row) or is_must(row)) else MAX_TRIES      # owner 13 Dec: MUST topics get the power-cut tries
 
 
+# owner 21 Dec (7 pages, 9-21 Dec): stories held for 'location is only the district' (31 expired unposted), 'location unknown', a known issue
+# 'english_in_voice' (an acronym the voice cannot read, e.g. ESI / UKT / VOC) or 'guilt_word_before_verdict' were never rewritten - only fact-check
+# and short-script holds were - so they waited until the 24-hour limit and expired. A new draft is written from the article with the exact
+# problem told to the writer and goes through the SAME checks (post.news_hold + the known issues): no rule is relaxed.
+FIXABLE_HOLDS = ("held: fact-check problems", "held: voice script too short", "held: location is only the district", "held: location unknown",
+                 "known issue english_in_voice", "known issue guilt_word_before_verdict")
+HOLD_ADVICE = {
+    "known issue english_in_voice": ("Every English word, abbreviation and acronym in reel_script (for example ESI, UKT, VOC, EB, TNEB) must be "
+                                     "written in Tamil letters as it is spoken (இ.எஸ்.ஐ, இ.பி) or replaced by its Tamil meaning; no Latin letters in the voice script."),
+    "known issue guilt_word_before_verdict": ("Never call a person guilty, a robber or a murderer before a court verdict: write கைது செய்யப்பட்டவர் / "
+                                              "குற்றம் சாட்டப்பட்டவர் / மர்ம நபர்கள் and say who says it (போலீசார் தெரிவித்தனர்)."),
+    "held: location is only the district": ("location and slides_spec.loc must name the town / village / area that the article names for this "
+                                            "event, not only the district; if the article names none, take the nearest place it does name."),
+    "held: location unknown": "location must be the real place of the event from the article (town / village, then the district).",
+}
+
+
+def hold_of(row):
+    """why this story is held: the news hold, else a known issue of its text ('' = not held)"""
+    why = post.news_hold(row) or ""
+    if why:
+        return why
+    try:
+        base = post._skip_reason_base(row) or ""
+    except Exception:
+        base = ""
+    return base if base.startswith("known issue") else ""
+
+
+def advice_of(why):
+    for k, v in HOLD_ADVICE.items():
+        if str(why).startswith(k):
+            return v
+    return ""
+
+
 def candidates(rows, now):
     today = now.date()
     out = []
@@ -109,14 +145,14 @@ def candidates(rows, now):
             nd = freshness.news_date(row.get("published"), row.get("source"), None)
             if not nd or (today - nd).days > 1:      # today's and yesterday's news only (the posting rule)
                 continue
-        why = post.news_hold(row) or ""
-        if not why.startswith(("held: fact-check problems", "held: voice script too short")):      # owner 13 Dec: short scripts too
+        why = hold_of(row)
+        if not why.startswith(FIXABLE_HOLDS):      # owner 13 Dec: short scripts too; owner 21 Dec: also the other holds a new draft can cure
             continue
         out.append(row)
     return sorted(out, key=lambda r: (not is_power_cut(r), not is_must(r)))      # power cuts first, then MUST topics (owner 13 Dec)
 
 
-def rewrite(row, now):
+def rewrite(row, now, why_held=""):
     n = len(images_of(row))
     art = allnews.article_any(row["source"])
     art = art if isinstance(art, dict) else {"title": "", "text": str(art)}
@@ -126,7 +162,9 @@ def rewrite(row, now):
              if n > 1 else "this story already has its ONE image: scenes must have exactly 1 item.")
     run.EXTRA[0] = ("IMPORTANT: " + shape + " This news was written once before and the fact-check found these mistakes - do NOT repeat "
                     "them; leave out anything the article does not say (no invented date, age, name, time or place); copy every place name, "
-                    "number and amount exactly as the article writes it. Mistakes found: " + problems_of(row)[:1500])
+                    "number and amount exactly as the article writes it. Mistakes found: "
+                    + (problems_of(row) if (not why_held or str(why_held).startswith(("held: fact-check problems", "held: voice script too short")))
+                       else str(why_held))[:1500] + (" " + advice_of(why_held) if advice_of(why_held) else ""))
     try:
         res = run.write(art, now.strftime("%A %d %B %Y"))
     except Exception as e:
@@ -143,7 +181,7 @@ def rewrite(row, now):
              "reel_script": story["reel_script"], "location": story.get("location") or row.get("location"),
              "slides_spec": json.dumps(spec, ensure_ascii=False) if isinstance(spec, dict) else spec,
              "verification": story.get("verification") or ""}
-    still = post.news_hold(dict(row, **fixed))
+    still = hold_of(dict(row, **fixed))
     if still:
         return None, "still held: " + still[:200]
     return fixed, ""
@@ -217,7 +255,7 @@ def main(power_cut_only=False):
         _claude_only_for_power_cut(row)
         tries[sid] = int(tries.get(sid, 0)) + 1
         try:
-            fixed, why = rewrite(row, now)
+            fixed, why = rewrite(row, now, hold_of(row))
         except Exception as e:
             fixed, why = None, f"failed: {str(e)[:150]}"
         busy_now = bool(not fixed and re.search(r"all free models failed|no free model answered", why or "") and BUSY.search(why or ""))

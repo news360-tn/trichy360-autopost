@@ -35,7 +35,7 @@ class AutoFix24Nov(unittest.TestCase):
             x.stop()
 
     def test_only_todays_fact_held_news(self):
-        with mock.patch.object(post, "page_done", return_value=False), \
+        with mock.patch.object(post, "page_done", return_value=False), mock.patch.object(post, "_skip_reason_base", return_value=""), \
                 mock.patch.object(post, "news_hold", side_effect=lambda r: "held: fact-check problems - x" if "NOT CLEAN" in r["verification"] else ""):
             old = (NOW - timedelta(days=3)).isoformat()
             got = autofix.candidates([row(), row(story_id="RN-8", verification="DRAFT - fact-check: no problems found"),
@@ -50,7 +50,7 @@ class AutoFix24Nov(unittest.TestCase):
                 mock.patch.object(autofix.allnews, "article_any", return_value={"title": "t", "text": "x"}), \
                 mock.patch.object(autofix.run, "write", return_value=({}, "y", [], 1)), \
                 mock.patch.object(autofix.collect, "file_story", return_value=(story, "")), \
-                mock.patch.object(post, "news_hold", return_value=""):
+                mock.patch.object(post, "_skip_reason_base", return_value=""), mock.patch.object(post, "news_hold", return_value=""):
             autofix.main()
             self.assertIn("55", autofix.run.EXTRA[0])      # the writer was told the mistakes of the first version
         d = json.loads((self.tmp / "RN-9.json").read_text(encoding="utf-8"))

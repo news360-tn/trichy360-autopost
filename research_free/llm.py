@@ -232,7 +232,29 @@ FREE_FAILS = [0]                                              # failures of free
 FREE_FAIL_LIMIT = int(os.environ.get("LLM_FREE_FAIL_LIMIT", "1000000000"))      # owner 29 Oct (Trichy): EVERY free model is tried on every call; Claude only when all of them failed / are out of quota
 
 
-def ask_json(system, user, tries_per_model=1):
+TRANSIENT_NET = re.compile(r"HTTPSConnectionPool|HTTPConnectionPool|Read timed out|ConnectTimeout|ReadTimeout|timed out|Max retries exceeded|"
+                           r"Connection (?:aborted|reset|refused)|RemoteDisconnected|ChunkedEncodingError|SSLError|temporarily unavailable", re.I)
+# owner 21 Dec (all 7 pages: 14 Dec and 20-21 Dec 'all free models failed' - 70+ news a day on Namakkal, 20-25 a day on the others): a network
+# timeout or one unreadable answer put the best model out for 30 minutes ('poor answer - skipped for 30 min'), and once every model was out
+# the next news got 'no free model answered: None' without any call. A timeout is tried again, a poor answer once more, and a pause is short.
+POOR_PAUSE = 600      # seconds a model that gave two unreadable answers in a row is left out
+NET_PAUSE = 180       # seconds a model that timed out three times is left out
+LIMIT_PAUSE = 180     # seconds a per-minute limit (429 / 503 after a retry) is left out (the daily limit is handled above: 6 h)
+ALL_PAUSED_WAIT = 200      # seconds a call waits when every model is only paused for a short time
+
+
+def _all_paused(ch):
+    """seconds until the first paused model of the chain is usable again (None when one is usable now or the chain is empty)"""
+    if not ch:
+        return None
+    now = time.time()
+    ends = [DEAD.get((p, m), 0) for p, m, _f, _k in ch]
+    if any(e <= now for e in ends):
+        return None
+    return max(0.0, min(ends) - now)
+
+
+def ask_json(system, user, tries_per_model=1, _waited=False):
     """returns (data, model_name). Starts with the model that worked last time; retries a busy (503/429) model once after a pause.
     Owner rule: when the free models have failed FREE_FAIL_LIMIT times in a row, this raises at once, so the caller uses Claude (paid) straight away."""
     if CLAUDE_FIRST and claude_available():      # owner decision 24 Oct: Claude (paid) for every writing/check call for one month, free models not used
@@ -283,19 +305,36 @@ def ask_json(system, user, tries_per_model=1):
                     DEAD[(provider, model)] = time.time() + 1800        # and not again for 30 min (it refused the next story too)
                     _log(f"too large for {provider}/{model} - skipped for 30 min")
                     break
+                if TRANSIENT_NET.search(msg) and "time budget" not in low:      # owner 21 Dec: a timeout / dropped connection is not a bad model
+                    if k < 2:
+                        time.sleep(5 + 5 * k)
+                        continue
+                    DEAD[(provider, model)] = time.time() + NET_PAUSE
+                    _log(f"no connection to {provider}/{model} after 3 tries - skipped for {NET_PAUSE // 60} min")
+                    break
                 if not any(c in msg for c in (" 400", " 401", " 403", " 404", " 408", " 413", " 429", " 500", " 502", " 503", " 504")) and "time budget" not in low:
-                    # a poor / unreadable answer (not valid JSON, or an empty reply): this model is skipped for 30 min, the next one is tried
-                    DEAD[(provider, model)] = time.time() + 1800
-                    _log(f"poor answer - skipped for 30 min: {provider}/{model}")
+                    # a poor / unreadable answer (not valid JSON, or an empty reply): tried once more, then this model is skipped for a while
+                    if k < 1:
+                        continue
+                    DEAD[(provider, model)] = time.time() + POOR_PAUSE
+                    _log(f"poor answer twice - skipped for {POOR_PAUSE // 60} min: {provider}/{model}")
                     break
                 if k >= 1 and (" 429" in msg or " 503" in msg):
-                    DEAD[(provider, model)] = time.time() + 600     # still limited after a retry: switch to the next model for 10 min
-                    _log(f"switching away from {provider}/{model} for 10 min")
+                    DEAD[(provider, model)] = time.time() + LIMIT_PAUSE     # still limited after a retry: switch to the next model for a short while
+                    _log(f"switching away from {provider}/{model} for {LIMIT_PAUSE // 60} min")
                     break
                 if k < 2 and (" 503" in msg or " 429" in msg) and provider != "openrouter":
                     time.sleep(15 + 15 * k)      # per-minute free limits reset quickly; wait instead of falling to a weaker model
                     continue
                 break
+    if last is None and ch:      # owner 21 Dec: every model was only paused (no call was made) - wait for the first one instead of failing the news
+        gap = _all_paused(ch)
+        if gap is not None and not _waited and gap <= ALL_PAUSED_WAIT and not (DEADLINE[0] and time.time() + gap + 5 > DEADLINE[0]):
+            _log(f"every free model is paused - waiting {int(gap) + 1} s")
+            time.sleep(gap + 1)
+            return ask_json(system, user, tries_per_model, _waited=True)
+        left = ", ".join(f"{p}/{m} {int(max(0, DEAD.get((p, m), 0) - time.time()))}s" for p, m, _f, _k in ch[:6])
+        raise RuntimeError(f"no free model answered: every model is paused ({left}) - tried again in the next round")
     raise RuntimeError(f"no free model answered: {last}")
 
 

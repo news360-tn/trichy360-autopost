@@ -1472,11 +1472,12 @@ def main():
         if not recheck_once(st, n.get("url", "")) and (st.get("s") in ("filed", "dup", "notext", "old", "notdistrict", "notcity") or st.get("n", 0) >= 10):      # 30 Oct: notcity was missing (checked again every round)
             n["status"] = n["status"] if n["status"] != "collected" else "checked earlier: " + st.get("s", "failed")
     manual_links = [u.strip() for u in re.split(r"[\s,]+", os.environ.get("MANUAL_URL", "")) if u.strip().startswith("http")]
-    for mu in manual_links:     # owner 26 Oct: links given by hand are written whatever their date; still skipped if already filed or no article text
+    reserve_links = [u.strip() for u in re.split(r"[\s,]+", os.environ.get("RESERVE_URL", "")) if u.strip().startswith("http") and u.strip() not in manual_links] if PICK_ONLY else []
+    for mu in list(reversed(reserve_links)) + manual_links:     # owner 26 Oct: links given by hand are written whatever their date; still skipped if already filed or no article text
         news.insert(0, {"key": mu, "url": mu, "title": "", "source": "manual", "published": "", "via": "dinamalar-list",
                         "query": "manual", "snippet": "", "outlets": ["manual link"], "alts": [mu], "mentions": 3,
-                        "area": AREA, "score": 999, "status": "collected", "story": "", "manual": True})
-        log.append(f"manual link added: {mu}")
+                        "area": AREA, "score": 999, "status": "collected", "story": "", "manual": True, "reserve": mu in reserve_links})
+        log.append(f"manual link added{' (reserve)' if mu in reserve_links else ''}: {mu}")
     queues = {AREA: []}      # one page: one queue
     rechecks = 0
     for n in sorted(news, key=lambda x: -x["score"]):
@@ -1683,6 +1684,8 @@ def main():
             if not open_:
                 return None
             area = max(open_, key=lambda a: (queues[a][0].get("manual", False), bool(queues[a][0].get("verified")), queues[a][0].get("score", 0)))
+            if queues[area][0].get("reserve") and done[area] + len(running) >= target[area]:      # owner 21 Dec: a reserve news stands in only for a REFUSED picked one
+                return None
             q = queues[area].pop(0)
             if q["title"] and any(difflib.SequenceMatcher(None, q["title"], t).ratio() > 0.8 for t in filed_titles):      # owner 25 Oct: only the same event
                 q["status"] = "duplicate of a story filed this round"
@@ -1780,7 +1783,7 @@ def main():
         trigger_workflow("write_stories.yml", None, log)
     if PICK_ONLY and capped:      # owner 21 Nov: a picked news the day's maximum stopped is 'not written' on purpose - the round check
         for n in news:            # (pick.py verify) counts it as skipped, not as a failure (no red run, no e-mail)
-            if n["status"] == "collected" and n.get("manual"):
+            if n["status"] == "collected" and n.get("manual") and not n.get("reserve"):
                 n["status"] = f"not written: the day's maximum of {DAILY_CAP} news was reached"
     for n in news:
         if n["status"] == "collected":
