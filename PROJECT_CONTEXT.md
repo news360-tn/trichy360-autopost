@@ -88,6 +88,27 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-21 | `3cdfbaa` | pcpages: read Kallakurichi 'areas : a, b' notices (22 Dec) and places split by dots |
+| 2026-12-21 | `acaf739` | stories shared / Instagram pause |
+| 2026-12-21 | `d0e1108` | stories shared / Instagram pause |
+| 2026-12-21 | `0ffc3f9` | stories shared / Instagram pause |
+| 2026-12-21 | `d81eb3c` | stories shared / Instagram pause |
+| 2026-12-21 | `6331eb0` | stories shared / Instagram pause |
+| 2026-12-21 | `e780731` | stories shared / Instagram pause |
+| 2026-12-21 | `c391d53` | stories shared / Instagram pause |
+| 2026-12-21 | `8878c2e` | stories shared / Instagram pause |
+| 2026-12-21 | `d65f137` | stories shared / Instagram pause |
+| 2026-12-21 | `081a54a` | stories shared / Instagram pause |
+| 2026-12-21 | `42d99ec` | stories shared / Instagram pause |
+| 2026-12-21 | `4629499` | facebook RN-624 |
+| 2026-12-21 | `86fc899` | posted RN-624 |
+| 2026-12-21 | `7c8f5d9` | stories shared / Instagram pause |
+| 2026-12-21 | `976ece0` | autofix: corrected held news |
+| 2026-12-21 | `6a799df` | stories shared / Instagram pause |
+| 2026-12-21 | `41888bd` | stories shared / Instagram pause |
+| 2026-12-21 | `ae5f02b` | stories shared / Instagram pause |
+| 2026-12-21 | `c9c1e2b` | stories shared / Instagram pause |
+| 2026-12-21 | `59b2d20` | stories shared / Instagram pause |
 | 2026-12-21 | `cef1ccb` | pcpages: read ABP Nadu / Times Now Tamil notices and the links the owner finds by hand |
 | 2026-12-21 | `0823668` | pcpages: power cuts posted |
 | 2026-12-21 | `1919f19` | stories shared / Instagram pause |
@@ -97,25 +118,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-21 | `9655bb7` | stories shared / Instagram pause |
 | 2026-12-21 | `3f1d901` | autofix: corrected held news |
 | 2026-12-21 | `6d58da1` | stories shared / Instagram pause |
-| 2026-12-21 | `f3015a3` | stories shared / Instagram pause |
-| 2026-12-21 | `a784466` | stories shared / Instagram pause |
-| 2026-12-21 | `bc633cb` | stories shared / Instagram pause |
-| 2026-12-21 | `1dab65b` | powercut: notices written |
-| 2026-12-21 | `a504233` | Topic mix: mix weight only orders a round (not the extra-news test), carousel skips political news, tests updated for dropped politics |
-| 2026-12-21 | `01d6100` | Power-cut verify: a duplicate refusal repeated 3+ times no longer turns every run red |
-| 2026-12-21 | `4b986f6` | stories shared / Instagram pause |
-| 2026-12-21 | `90610d2` | stories shared / Instagram pause |
-| 2026-12-21 | `9d39617` | Topic mix: drop politics completely, boost crime / accident / civic / weather, keep a minimum for the weak topics |
-| 2026-12-21 | `e6466c4` | autofix: rewrite() finds the hold itself (main keeps calling rewrite(row, now)) |
-| 2026-12-21 | `963b62f` | Lost-news fixes: free writer chain survives a timeout / one bad answer / all-paused (no more 'no free model answered: None'); autofix also rewrites location, english_in_voice and guilt-word holds; pick rounds keep a reserve for picked news refused after writing |
-| 2026-12-21 | `5a36b33` | stories shared / Instagram pause |
-| 2026-12-21 | `ced991f` | Posting plan: 24 hours a day, 3/4/3/1/3/4/3 normal news per IST block (21 a day), power cuts outside the count |
-| 2026-12-21 | `686d0a1` | autofix: corrected held news |
-| 2026-12-21 | `9ed7871` | stories shared / Instagram pause |
-| 2026-12-21 | `418847b` | tests: the area check may follow the code-writer rescue |
-| 2026-12-21 | `46f3d70` | stories shared / Instagram pause |
-| 2026-12-21 | `3e31bbb` | Power-cut hook, faster voice, title and share call: sentence 1 carries place, area count, day and time; news reels read at +15%; no count line in the title; spoken, caption and end-card share call; news hook rule |
-| 2026-12-21 | `63877e9` | powercut: daily report |
-| 2026-12-21 | `24ba7ad` | powercut: notices written |
-| 2026-12-21 | `dccf1a1` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
