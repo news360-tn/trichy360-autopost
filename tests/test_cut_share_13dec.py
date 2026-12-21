@@ -42,7 +42,7 @@ def test_count_headline_cover_share():
     assert d["caption"].splitlines()[0] == "⚡ " + d["tamil_headline"]
     assert C.SHARE_CAPTION in d["caption"] and C.TIP in d["caption"] and "PowerCut" in d["caption"]
     s = d["reel_script"]
-    assert C.SHARE_VOICE not in s and "மணி" not in s and s.startswith(f"{D} மாவட்டத்தில் நாளை மின்தடை. ")      # owner 14 Dec: voice = owner form
+    assert C.SHARE_VOICE not in s and "நாளை, " in s.split(". ")[0] and s.split(". ")[0].endswith("மின்தடை")      # owner 14 Dec: voice = owner form
     sp = d["slides_spec"]
     assert sp["hl1"] == d["tamil_headline"].split(": ")[0] and d["tamil_headline"].startswith(f"{D} ") and d["tamil_headline"].split(": ")[0].endswith("மாவட்டத்தில் நாளை (டிசம்பர் 14) மின்தடை")
     assert sp["hl2"] == "காலை 9 மணி முதல் மதியம் 2 மணி வரை" and sp["cat"] == "மின் தடை" and sp["loc"].endswith(D)

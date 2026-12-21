@@ -137,7 +137,7 @@ class Template(unittest.TestCase):
             fixed, why = cut_template.build(self.ROW, self.ART, 3, D(2026, 12, 10))
         self.assertEqual(why, "")
         self.assertIn("நாளை (டிசம்பர் 11) மின்தடை", fixed["headline_ta"])      # owner 14 Dec: the date is on screen, the voice says நாளை
-        self.assertIn("நாளை மின்தடை.", fixed["reel_script"])
+        self.assertIn("நாளை, டிசம்பர் 11 அன்று", fixed["reel_script"])      # owner 21 Dec: area, date and time open the voice
         self.assertIn("காலை 9 மணி முதல் மாலை 5 மணி வரை", fixed["caption"])
         for a in ("அலகுமலை", "குன்னத்தூர்", "வெள்ளகோவில்"):      # owner 14 Dec: best-known areas first, every area kept
             self.assertIn(a, fixed["caption"].split("📍")[1])

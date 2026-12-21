@@ -29,8 +29,7 @@ BOX = "மாலைக்கோவிலூர் துணை மின் ந�
 
 
 def voice(day_word):
-    return (f"{D} மாவட்டத்தில் {day_word} மின்தடை. "
-            "பராமரிப்பு பணி காரணமாக இந்த மின்தடை. "
+    return ("பராமரிப்பு பணி காரணமாக இந்த மின்தடை. "
             "மாலைக்கோவிலூர் துணை மின் நிலையம். "
             f"{SUB1[1]}. "
             "கவல்காரன்பட்டி துணை மின் நிலையம். "
@@ -44,10 +43,10 @@ def draft(day):
 def test_karur_15_dec_example_word_for_word():
     d = draft(datetime.date(2026, 12, 15))
     assert d["tamil_headline"].startswith(f"{D} மாவட்டத்தில் நாளை (டிசம்பர் 15) மின்தடை: ")
-    assert d["reel_script"] == voice("நாளை")
+    assert d["reel_script"].split(". ", 1)[1] == voice("நாளை")
     sp = d["slides_spec"]
     assert sp["hl1"] == d["tamil_headline"].split(": ")[0] and sp["hl2"] == "காலை 10 மணி முதல் மதியம் 3 மணி வரை" and sp["box"] == BOX
-    for spoken_never in ("மணி", "பகுதிகளில்", "இடங்கள்", "ஷேர்", "28", "26"):      # no time, no count, no share line in the voice
+    for spoken_never in ("இடங்கள்", "ஷேர்", "28", "26"):      # no count, no share line in the voice (owner 21 Dec: the time is spoken)
         assert spoken_never not in d["reel_script"], spoken_never
     again = json.loads(json.dumps(d))
     C.apply(again, now=NOW)      # the writer's share step leaves the owner's form as it is
@@ -57,13 +56,13 @@ def test_karur_15_dec_example_word_for_word():
 def test_day_words():
     d16 = draft(datetime.date(2026, 12, 16))
     assert d16["tamil_headline"].startswith(f"{D} மாவட்டத்தில் (டிசம்பர் 16) நாளை மறுநாள் மின்தடை: ")
-    assert d16["reel_script"].startswith(f"{D} மாவட்டத்தில் நாளை மறுநாள் மின்தடை. ")
+    assert d16["reel_script"].split(". ")[0].startswith(f"மாலைக்கோவிலூர் பகுதியில் நாளை மறுநாள், ")
     d18 = draft(datetime.date(2026, 12, 18))
     assert d18["tamil_headline"].startswith(f"{D} மாவட்டத்தில் டிசம்பர் 18 மின்தடை: ")
-    assert d18["reel_script"].startswith(f"{D} மாவட்டத்தில் டிசம்பர் 18 மின்தடை. ") and "நாளை" not in d18["reel_script"]
+    assert d18["reel_script"].split(". ")[0].startswith(f"மாலைக்கோவிலூர் பகுதியில் டிசம்பர் 18 அன்று, ") and "நாளை" not in d18["reel_script"]
     d14 = draft(TODAY)
     assert d14["tamil_headline"].startswith(f"{D} மாவட்டத்தில் இன்று (டிசம்பர் 14) மின்தடை: ")
-    assert d14["reel_script"].startswith(f"{D} மாவட்டத்தில் இன்று மின்தடை. ")
+    assert d14["reel_script"].split(". ")[0].startswith(f"மாலைக்கோவிலூர் பகுதியில் இன்று, ")
     assert S.dated(datetime.date(2026, 12, 16), TODAY) == "(டிசம்பர் 16) நாளை மறுநாள்"
     two = [datetime.date(2026, 12, 15), datetime.date(2026, 12, 16)]
     assert C.headline(D, "நாளை", two[0], 26, False, None, days=two) == f"{D} மாவட்டத்தில் டிசம்பர் 15, 16 மின்தடை"
@@ -85,7 +84,7 @@ def test_an_ai_written_cut_gets_the_owner_form():
     d = ai_story(f"{D} பகுதியில் நாளை (டிசம்பர் 15) 26 பகுதிகளில் மின்தடை: காலை 10 – மதியம் 3")
     C.apply(d, now=NOW)
     assert d["tamil_headline"].startswith(f"{D} ") and d["tamil_headline"].split(": ")[0].endswith("மாவட்டத்தில் நாளை (டிசம்பர் 15) மின்தடை"), d["tamil_headline"]      # owner 15 Dec: '<district> <main area> பகுதியில் <when> மின்தடை'
-    assert d["reel_script"] == voice("நாளை") + " மேலும் செய்திகளுக்கு எங்கள் பக்கத்தை பின்தொடருங்கள்."      # the follow line stays last
+    assert d["reel_script"].split(". ", 1)[1] == voice("நாளை") + " மேலும் செய்திகளுக்கு எங்கள் பக்கத்தை பின்தொடருங்கள்."      # the follow line stays last
     sp = d["slides_spec"]
     assert sp["hl1"] == d["tamil_headline"].split(": ")[0] and sp["hl2"] == "காலை 10 மணி முதல் மதியம் 3 மணி வரை" and sp["box"] == BOX
     assert "⏰ நேரம்: காலை 10 மணி முதல் மதியம் 3 மணி வரை" in d["caption"]      # the time stays in the caption

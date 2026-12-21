@@ -180,6 +180,12 @@ def build(row, art, n_images, today=None):
     script.append(", ".join(areas) + ".")
     if _follow(row):
         script.append(_follow(row))
+    try:      # owner 21 Dec: the one voice form of every power cut (cutshare.owner_voice)
+        import cutshare as _C2
+        script = [_C2.owner_voice(district, dw_ or dwhen, reason, [{"name": sub_, "areas": areas}], _follow(row),
+                                  main=sub_ or areas[0], day=day, time_long=tm[0])] if district else script
+    except Exception:
+        pass
     tags = " ".join(t for t in re.findall(r"#[^\s#]+", str(row.get("caption") or ""))[:5])
     caption = "\n".join([f"⚡ {head}", "", f"🗓️ நாள்: {day.day} {MONTHS[day.month - 1]} {day.year}", f"⏰ நேரம்: {tm[0]}",
                          (f"🏘️ {sub_} துணை மின் நிலையம்: " if sub_ else "📍 பகுதிகள்: ") + ", ".join(areas), "", "உள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏", "", tags]).strip()

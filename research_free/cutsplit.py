@@ -282,6 +282,12 @@ def story_text(block, subs, district, follow, today=None, lead_town=""):
     head = f"{op} {when} மின்தடை: {tail_}{t_long}"      # owner 18 Dec (Kovai Minnal pattern): the area and the time in the headline
     say = f"{MONTHS[day.month - 1]} {day.day}ஆம் தேதி"
     script = _voice(op, w, say, t_long, subs, follow, n, block.get("reason") or "")
+    try:      # owner 21 Dec: the one voice form of every power cut (cutshare.owner_voice) - main area + date, time, reason, substation by substation
+        v_ = cutshare.owner_voice(district, w, block.get("reason") or "", subs, follow,
+                                  main=next((x["name"] for x in subs if x.get("name")), main_), day=day, time_long=t_long)
+        script = re.split(r"(?<=[.!?])\s+", v_.strip())
+    except Exception:
+        pass
     caption = "\n".join([f"⚡ {head}", "", f"🗓️ நாள்: {day.day} {MONTHS[day.month - 1]} {day.year}", f"⏰ நேரம்: {t_long}", ""]
                         + [(f"🏘️ {o['name']} துணை மின் நிலையம்: " if o["name"] else "📍 பகுதிகள்: ") + f"{', '.join(o['areas'])}." for o in subs]
                         + ["", "உள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏"])
@@ -372,7 +378,7 @@ def move_gaps_after(script, groups):
         moved = False
         for g in groups:
             areas = [a for a in g.get("areas") or [] if a]
-            idx = [i for i, x in enumerate(sents) if any(a in x for a in areas)]
+            idx = [i for i, x in enumerate(sents) if i > 0 and any(a in x for a in areas)]      # owner 21 Dec: the opening names the main area - it is no list
             if len(idx) < 2:
                 continue
             lo, hi = idx[0], idx[-1]
