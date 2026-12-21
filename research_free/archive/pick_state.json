@@ -144,7 +144,8 @@
    "category": "பொது",
    "score": 4.0,
    "power_cut": false,
-   "listed_at": "2026-12-21T20:34:00.397792+05:30"
+   "listed_at": "2026-12-21T20:34:00.397792+05:30",
+   "picked_at": "2026-12-22T04:36:37.339691+05:30"
   },
   "C01a3e67": {
    "id": "C01a3e67",
@@ -156,7 +157,8 @@
    "category": "கல்வி",
    "score": 6.4,
    "power_cut": false,
-   "listed_at": "2026-12-22T00:33:48.902558+05:30"
+   "listed_at": "2026-12-22T00:33:48.902558+05:30",
+   "picked_at": "2026-12-22T04:36:37.339686+05:30"
   },
   "C0bb45fc": {
    "id": "C0bb45fc",
@@ -168,7 +170,8 @@
    "category": "பொது",
    "score": 5.7,
    "power_cut": false,
-   "listed_at": "2026-12-22T00:33:48.902558+05:30"
+   "listed_at": "2026-12-22T00:33:48.902558+05:30",
+   "picked_at": "2026-12-22T04:36:37.339683+05:30"
   },
   "C0e6bc4e": {
    "id": "C0e6bc4e",
@@ -180,7 +183,8 @@
    "category": "பொது",
    "score": 5.7,
    "power_cut": false,
-   "listed_at": "2026-12-22T00:33:48.902558+05:30"
+   "listed_at": "2026-12-22T00:33:48.902558+05:30",
+   "picked_at": "2026-12-22T04:36:37.339688+05:30"
   },
   "C5c08e39": {
    "id": "C5c08e39",
@@ -192,7 +196,8 @@
    "category": "பொது",
    "score": 4.4,
    "power_cut": false,
-   "listed_at": "2026-12-22T00:33:48.902558+05:30"
+   "listed_at": "2026-12-22T00:33:48.902558+05:30",
+   "picked_at": "2026-12-22T04:36:37.339690+05:30"
   }
  },
  "rounds": {
@@ -947,8 +952,31 @@
    ],
    "sent": false,
    "deadline": "2026-12-22T05:34:07.013235+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 5 of 9 by insights",
+    "ids": [
+     "C0bb45fc",
+     "C01a3e67",
+     "C0e6bc4e",
+     "C5c08e39",
+     "Cee947b5"
+    ],
+    "topics": {
+     "C0bb45fc": "other",
+     "C01a3e67": "education",
+     "C0e6bc4e": "other",
+     "C5c08e39": "poultry_agri",
+     "Cee947b5": "other"
+    },
+    "at": "2026-12-22T04:36:37.339672+05:30"
+   },
+   "written": [
+    "C01a3e67",
+    "C0bb45fc",
+    "C0e6bc4e",
+    "C5c08e39",
+    "Cee947b5"
+   ]
   }
  },
  "retry": {},
