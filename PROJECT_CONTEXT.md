@@ -88,6 +88,19 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-21 | `cef1ccb` | pcpages: read ABP Nadu / Times Now Tamil notices and the links the owner finds by hand |
+| 2026-12-21 | `0823668` | pcpages: power cuts posted |
+| 2026-12-21 | `1919f19` | stories shared / Instagram pause |
+| 2026-12-21 | `53f0d9d` | stories shared / Instagram pause |
+| 2026-12-21 | `973ce3c` | powercut: notices written |
+| 2026-12-21 | `e164fb9` | stories shared / Instagram pause |
+| 2026-12-21 | `9655bb7` | stories shared / Instagram pause |
+| 2026-12-21 | `3f1d901` | autofix: corrected held news |
+| 2026-12-21 | `6d58da1` | stories shared / Instagram pause |
+| 2026-12-21 | `f3015a3` | stories shared / Instagram pause |
+| 2026-12-21 | `a784466` | stories shared / Instagram pause |
+| 2026-12-21 | `bc633cb` | stories shared / Instagram pause |
+| 2026-12-21 | `1dab65b` | powercut: notices written |
 | 2026-12-21 | `a504233` | Topic mix: mix weight only orders a round (not the extra-news test), carousel skips political news, tests updated for dropped politics |
 | 2026-12-21 | `01d6100` | Power-cut verify: a duplicate refusal repeated 3+ times no longer turns every run red |
 | 2026-12-21 | `4b986f6` | stories shared / Instagram pause |
@@ -105,17 +118,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-21 | `63877e9` | powercut: daily report |
 | 2026-12-21 | `24ba7ad` | powercut: notices written |
 | 2026-12-21 | `dccf1a1` | stories shared / Instagram pause |
-| 2026-12-21 | `29f7448` | Posting time: cap the 05:45-09:00 crowd (per-hour caps), pre-dawn slot for the evening before's news, evening reserve to 18:00, 30 min between two power cuts of one page |
-| 2026-12-21 | `3bb1958` | Power cuts: never depend on an AI writer - code writer fallback (cut_code.py), merged notices opened, failed post retried every 10 min |
-| 2026-12-21 | `2799f88` | stories shared / Instagram pause |
-| 2026-12-21 | `2180876` | pcpages: read Dinamalar district notices by code (7 runs found nothing), stricter district pages, title/share call, night runs, token errors keep the tries, more towns |
-| 2026-12-21 | `f421208` | stories shared / Instagram pause |
-| 2026-12-21 | `d76b5e0` | pick: written and posted |
-| 2026-12-21 | `979eeb6` | pick: picked news saved |
-| 2026-12-21 | `83b0034` | stories shared / Instagram pause |
-| 2026-12-21 | `69967c7` | pick: picked news saved |
-| 2026-12-21 | `3ec8557` | pick: list sent |
-| 2026-12-21 | `cb7386c` | stories shared / Instagram pause |
-| 2026-12-21 | `2dc87cb` | stories shared / Instagram pause |
-| 2026-12-21 | `48d2e78` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
