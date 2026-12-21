@@ -3,80 +3,82 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://tamil.abplive.com/news/trichy/trichy-power-cut-22-12-2026-know-timings-areas-affected-by-power-shutdown-282414",
-  "manual link added: https://www.dinakaran.com/news/wife_brutally_murdered_trichy/amp",
-  "manual link added: https://www.polimernews.com/trichy/trichy-mannachanallur-husband-murders-wife-stages-robbery-drama-12932919",
-  "candidate filter: collected=3",
-  "to write: 3 Trichy district candidates (max 3 stories)",
-  "round: top 3 of 3 candidates",
-  "candidates waiting: 3 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.polimernews.com/trichy/trichy-mannachanallur-hus",
-  "try (N) manual=True: https://www.dinakaran.com/news/wife_brutally_murdered_trichy",
-  "try (N) manual=True: https://tamil.abplive.com/news/trichy/trichy-power-cut-22-12",
-  "NOT filed (N) திருச்சியில் குடும்ப தகராறில் பயங்கரம்; கழுத்து அற: duplicate after write",
-  "NOT filed (N) திருச்சியில் மனைவியைக் கொன்று கொள்ளை நாடகம்! பெயிண: duplicate after write",
-  "auto images: 0 of 1 stories ({})",
+  "manual link added (reserve): https://www.dinakaran.com/news/trichy-national-highway-median-barrier-car-accident/amp",
+  "manual link added (reserve): https://tamil.indianexpress.com/tamilnadu/tmmk-demands-service-road-on-trichythanjavur-highway-warns-of-continuous-protests-over-frequent-accidents-12933349",
+  "manual link added (reserve): https://tamil.indianexpress.com/tamilnadu/trichy-navalpat-29-country-chickens-death-bird-flu-fear-12933972",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/21/திருவெள்ளறையில்-காா்-கவிழ்ந்த-விபத்தில்-மேலும்-ஒருவா்-உயிரிழப்பு",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/21/mystery-surrounds-youths-death-relatives-stage-road-blockade-outside-government-hospital",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/21/நரி-குறவா்களுக்கு-கட்டப்பட்ட-வீடுகளில்-வெளி-நபா்கள்-குடியேற்றம்-ஆட்சியரகத்தில்-மனு",
+  "candidate filter: collected=6",
+  "to write: 6 Trichy district candidates (max 3 stories)",
+  "round: top 3 of 6 candidates",
+  "candidates waiting: 6 Trichy; time left 79 min",
+  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
+  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
+  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
   "posting job started at once",
-  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 1}, time left 78 min",
-  "filed: 1 Trichy district stories (target 3), reels only",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 5})",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 7})",
+  "candidate loop ended: left 3, tried={'N': 3}, done={'N': 3}, time left 77 min",
+  "filed: 3 Trichy district stories (target 3), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":3,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":6,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.6-flash",
+  "ok gemini/gemini-3.6-flash (38s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
   "too large for groq/openai/gpt-oss-120b - skipped for 30 min",
-  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing ",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~23252 tokens, model takes 4096 - not sent",
+  "ok gemini/gemini-3.6-flash (43s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_",
   "too large for groq/openai/gpt-oss-20b - skipped for 30 min",
   "ok anthropic/claude-haiku-5-5",
-  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing ",
-  "switching away from gemini/gemini-3-flash-preview for 10 min",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~22679 tokens, model takes 4096 - not sent",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
+  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
   "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3591 tokens, model takes 4096 - not sent",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok anthropic/claude-haiku-5-5",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.6-flash",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~4532 tokens, model takes 4096 - not sent",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3030 tokens, model takes 4096 - not sent",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3161 tokens, model takes 4096 - not sent",
+  "ok gemini/gemini-3-flash-preview (26s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
@@ -84,63 +86,185 @@
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3508 tokens, model takes 4096 - not sent",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~2761 tokens, model takes 4096 - not sent",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~2815 tokens, model takes 4096 - not sent",
   "ok anthropic/claude-haiku-5-5"
  ],
  "stories": [
   {
-   "tamil_headline": "திருச்சி மாவட்டத்தில் நாளை (டிசம்பர் 22) மின்தடை: கண்டோன்மென்ட் உள்ளிட்ட பகுதிகளில் காலை 10 மணி முதல் பிற்பகல் 3 மணி வரை",
-   "english_headline": "Trichy district power cut on 22 December from 10 AM to 3 PM in several areas including Central Bus Stand, VOC Road and Cantonment",
-   "category": "மின் தடை",
-   "location": "Trichy city areas, Trichy district",
-   "importance": "High",
-   "scope": "",
+   "tamil_headline": "ஸ்ரீரங்கத்தில் இளைஞர் சாவில் மர்மம்: உறவினர்கள் சாலை மறியல்",
+   "english_headline": "Mystery over young man's death in Srirangam: relatives stage road blockade outside government hospital",
+   "category": "Crime & Safety",
+   "location": "Srirangam, Trichy district",
+   "importance": "Medium",
+   "scope": "local",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "மின் தடை",
-    "loc": "திருச்சி மாநகரம்",
-    "hl1": "திருச்சி மாவட்டத்தில் நாளை (டிசம்பர் 22) மின்தடை",
-    "hl2": "காலை 10 மணி முதல் பிற்பகல் 3 மணி வரை",
+    "cat": "சாவில் மர்மம்",
+    "loc": "ஸ்ரீரங்கம்",
+    "hl1": "ஸ்ரீரங்கத்தில் இளைஞர் சாவில் மர்மம்",
+    "hl2": "உறவினர்கள் சாலை மறியல்",
     "slides": [
      {
-      "title": "எப்போது?",
+      "title": "என்ன நடந்தது?",
       "lines": [
-       "நாளை <b>டிசம்பர் 22</b> (செவ்வாய்க்கிழமை)",
-       "காலை <b>10 மணி</b> முதல் பிற்பகல் <b>3 மணி</b> வரை",
-       "மின் பாதையில் பராமரிப்புப் பணிகள் நடைபெறுகின்றன"
+       "திருவானைக்காவல் கொண்டையம்பேட்டையில் இளைஞர் இறந்து கிடந்தார்",
+       "போலீசார் அவரை ஸ்ரீரங்கம் அரசு மருத்துவமனை பிரேத கிடங்கில்",
+       "திங்கள்கிழமை பூபதியின் பெற்றோர் உடலைப் பார்த்து மகன் என"
       ]
      },
      {
-      "title": "எந்தப் பகுதிகள்?",
+      "title": "யார் இவர்?",
       "lines": [
-       "திருச்சி துணை மின் நிலையம் பகுதிகள்",
-       "சென்ட்ரல் பஸ் ஸ்டாண்ட், VOC சாலை, கண்டோன்மென்ட்",
-       "பாத்திமா நகர், குமரன் நகர், ESI மருத்துவமனை உட்பட பல"
+       "பூபதி, அரியமங்கலம் குவலக்குடி மாரியம்மன் கோயில்",
+       "வெங்காய மண்டியில் வேலை செய்தார்",
+       "டிசம்பர் 14ஆம் தேதி வேலைக்குச் சென்றவர் வீடு திரும்பவில்லை"
       ]
      },
      {
-      "title": "என்ன செய்யலாம்?",
+      "title": "மறியல்",
       "lines": [
-       "பேட்டரி ரேடியோ அல்லது முழு சார்ஜ் மொபைல் பயன்படுத்துங்கள்",
-       "மொபைலில் பவர் சேவிங் மோடை இயக்குங்கள்",
-       "மின்தடை நேரத்தில் லிப்டைப் பயன்படுத்தாதீர்கள்"
+       "உடலில் காயங்கள் இருப்பதாகவும் மர்மம் உள்ளதாகவும் உறவினர்கள்",
+       "ஸ்ரீரங்கம் அரசு மருத்துவமனை முன்பு சாலை மறியல் செய்தனர்",
+       "போலீசார் சமாதானப்படுத்தி கலைந்து செல்ல வைத்தனர்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சி கண்டோன்மென்ட் பகுதியில் நாளை, டிசம்பர் 22 அன்று மின்தடை. காலை 10 மணி முதல் பிற்பகல் 3 மணி வரை. பராமரிப்பு பணி காரணமாக இந்த மின்தடை. VOC சாலை, கண்டோன்மென்ட், UKT மலை, கல்லாங்காடு, ராமலிங்க நகர், கலெக்டர் ஆஃபிஸ் சாலை, பாத்திமா நகர், வாலாஜா சாலை, குமரன் நகர், ESI மருத்துவமனை, லிங்கம் நகர், பிரமினந்த் சாலை, பாண்டமங்கலம், கோரிமேடு, கஜாப்பேட்டை, வாசன் நகர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "⚡ திருச்சி மாவட்டத்தில் நாளை (டிசம்பர் 22) மின்தடை: கண்டோன்மென்ட் உள்ளிட்ட பகுதிகளில் காலை 10 மணி முதல் பிற்பகல் 3 மணி வரை\n📌 கூடுதல் 16 பகுதிகளில் மின்தடை\n\n📰 முழு விவரம்:\nதிருச்சி மாவட்டத்தில் பல்வேறு பகுதிகளில் மின் பாதையில் பராமரிப்புப் பணிகள் நடைபெற உள்ளதால், டிசம்பர் 22, 2026 (செவ்வாய்க்கிழமை) காலை 10 மணி முதல் பிற்பகல் 3 மணி வரை மின்சாரம் தடை செய்யப்படும்.\nமாதாந்திர மின் பராமரிப்புப் பணிகளின்போது சிறிய பழுதுகளைச் சரிசெய்வது, மின்கம்பங்கள் மற்றும் மின்வழித்தடங்களில் உள்ள மரக்கிளைகளை அகற்றுவது போன்ற பணிகளில் மின்சார வாரிய ஊழியர்கள் ஈடுபடுவார்கள்.\n🕘 நேரம்: காலை 10 மணி முதல் பிற்பகல் 3 மணி வரை\n🏘️ பகுதிகள்: திருச்சி துணை மின் நிலையம் - சென்ட்ரல் பஸ் ஸ்டாண்ட், VOC சாலை, கண்டோன்மென்ட், UKT மலை, கல்லாங்காடு, ராமலிங்க நகர், கலெக்டர் ஆஃபிஸ் சாலை, பாத்திமா நகர், வாலாஜா சாலை, குமரன் நகர், ESI மருத்துவமனை, லிங்கம் நகர், பிரமினந்த் சாலை, பாண்டமங்கலம், கோரிமேடு, கஜாப்பேட்டை, வாசன் நகர்\n🔋 மின்சாரம் மீண்டும் வரும் நிலை குறித்து அறிய பேட்டரி ரேடியோ அல்லது முழு சார்ஜ் மொபைலைப் பயன்படுத்துங்கள். மொபைலில் பவர் சேவிங் மோடை இயக்குங்கள்.\n\nTrichy power cut tomorrow 10 AM to 3 PM | Trichy news\n📍 திருச்சி நகரம், திருச்சி மாவட்டம் | 22 டிசம்பர் 2026\n\n📢 உங்கள் பகுதி குடும்பத்தினர், நண்பர்களுக்கு இந்த தகவலை Share செய்யுங்கள்.\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyPowerCut #Tiruchirappalli #திருச்சி",
-   "prompts": "A TNEB lineman in a dark uniform and safety helmet stands on a metal ladder against a tall concrete electric pole on a busy Trichy city street, pruning a tree branch away from the overhead power lines with a long pole saw. Behind him a row of old shops and a two-storey building with a tiled roof line the road, and a few two-wheelers are parked at the kerb. Two other TNEB workers in khaki shirts stand on the pavement below, seen from behind, looking up. The power lines are slack and the shops' signboards are blank, showing no lights. Bright morning sun falls across the street, with a clear deep-blue sky and a few white clouds. Colours are rich: the green tree leaves, the bright yellow and red painted walls, and the workers' khaki uniforms stand out. Taken as a professional DSLR photo at 35 mm, eye level, the lineman and ladder are large and central, with a clean simple foreground of the road edge. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of a concrete electric pole with a TNEB maintenance tag and a metal cross-arm, with thick overhead wires and a bunch of cut green tree branches lying on the pavement beside it. A pair of insulated gloves and a long pole saw rest against the base of the pole. Behind the pole, a blurred row of shopfronts and a parked two-wheeler are visible in soft focus. Bright warm morning light from the side creates strong highlights and shadows on the grey concrete and the glossy green leaves. The sky above is clear deep blue. Taken on a DSLR with a 35 mm lens, slightly high angle, with the pole large and in the centre of the frame and a clean foreground of the pavement. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of a busy Trichy city road near the Central Bus Stand, with red-and-yellow TNSTC town buses and autorickshaws passing along the street and a few two-wheelers parked on the kerb. Along the roadside, tall electric poles carry sagging lines, and a TNEB lineman in khaki stands at the base of a pole with a worker on a ladder above, seen from behind and far away. Older shop buildings with painted walls and green trees line the road. It is bright late morning with warm golden sunlight, a clear deep-blue sky and a few clouds. Colours are vivid and natural: the red buses, green trees, yellow walls and khaki uniforms. Taken from a different angle than the cover, from across the road at eye level on a 35 mm DSLR, with the road and poles framing a central view and a clean foreground of the pavement. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://tamil.abplive.com/news/trichy/trichy-power-cut-22-12-2026-know-timings-areas-affected-by-power-shutdown-282414",
-   "published": "2026-12-21T14:43:44+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): 12 ('Trichy Power shutdown (22-12-2026): திருச்சி மாவட்டத்தில் பல'); 12 ('Trichy Power Cut: திருச்சியில் நாளை (22-12-2026) எங்கெல்லாம்')",
+   "reel_script": "ஸ்ரீரங்கத்தில் இளைஞர் சாவில் மர்மம்; உறவினர்கள் சாலை மறியல். திருவானைக்காவல் கொண்டையம்பேட்டையில் சில நாட்களுக்கு முன் இளைஞர் ஒருவர் இறந்து கிடந்தார். போலீசார் அவரை ஸ்ரீரங்கம் அரசு மருத்துவமனை பிரேத கிடங்கில் வைத்தனர். அரியமங்கலம் குவலக்குடி மாரியம்மன் கோயில் தெருவைச் சேர்ந்த பூபதி, வெங்காய மண்டியில் வேலை செய்தார். டிசம்பர் 14ஆம் தேதி வேலைக்குச் சென்றவர் வீடு திரும்பவில்லை என்று பெற்றோர் அரியமங்கலம் காவல் நிலையத்தில் புகார் அளித்திருந்தனர். திங்கள்கிழமை காலை, அரியமங்கலம் போலீசார் மருத்துவமனையில் ஒரு இளைஞரின் உடல் இருப்பதாகத் தெரிவித்தனர். பெற்றோரும் உறவினர்களும் சென்று பார்த்தபோது அது பூபதி என உறுதியானது. உடலில் காயங்கள் உள்ளதாகவும், சாவில் மர்மம் இருப்பதாகவும் கூறி உறவினர்கள் மருத்துவமனை முன்பு சாலை மறியல் செய்தனர். தகவல் அறிந்து வந்த ஸ்ரீரங்கம் போலீசார் அவர்களை சமாதானப்படுத்திக் கலைந்து செல்ல வைத்தனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 ஸ்ரீரங்கத்தில் இளைஞர் சாவில் மர்மம்: உறவினர்கள் சாலை மறியல்\n👮 தகவல் அறிந்து வந்த ஸ்ரீரங்கம் போலீசார் அவர்களை சமாதானப்படுத்தி கலைந்து செல்ல வைத்தனர்.\n\n📰 முழு விவரம்:\nதிருவானைக்காவல் கொண்டையம்பேட்டை பகுதியில் சில நாட்களுக்கு முன் அடையாளம் தெரியாத இளைஞர் இறந்து கிடந்தார். அவரை மீட்ட ஸ்ரீரங்கம் போலீசார் ஸ்ரீரங்கம் அரசு மருத்துவமனை பிரேத கிடங்கில் வைத்தனர்.\nஅரியமங்கலம் குவலக்குடி மாரியம்மன் கோயில் தெருவைச் சேர்ந்த பூபதி வெங்காய மண்டியில் வேலை செய்தார். டிசம்பர் 14ஆம் தேதி வேலைக்குச் சென்றவர் வீடு திரும்பவில்லை. இது குறித்து பெற்றோர் அரியமங்கலம் காவல் நிலையத்தில் புகார் அளித்தனர்.\nதிங்கள்கிழமை காலை அரியமங்கலம் காவல் நிலையத்திலிருந்து பெற்றோருக்கு அழைப்பு வந்து, ஸ்ரீரங்கம் அரசு மருத்துவமனையில் ஒரு இளைஞரின் சடலம் உள்ளதாகத் தெரிவிக்கப்பட்டது. பார்த்ததில் அது பூபதி என உறுதியானது.\n🩹 உடலில் காயங்கள் உள்ளதாகவும், சாவில் மர்மம் இருப்பதாகவும் கூறி உறவினர்கள் ஸ்ரீரங்கம் அரசு மருத்துவமனை முன்பு சாலை மறியல் செய்தனர்.\n\nSrirangam youth death mystery, relatives road blockade | Trichy news\n📍 ஸ்ரீரங்கம், திருச்சி மாவட்டம் | 22 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Srirangam #TrichyNews #திருச்சி",
+   "prompts": "Srirangam government hospital entrance on a quiet Monday morning, in calm, muted daylight with soft tones. A group of family members sits or stands in a loose line across the road in front of the hospital gate, seen from behind and far away, the women in plain cotton sarees and the men in shirts and lungis. A few Tamil Nadu police in khaki uniforms stand at the edge of the group, talking calmly with them. The hospital's main building with its white-and-cream walls, pillars and entrance gate fills the background, and a parked police jeep sits at the roadside. The main group of people is large and central in the frame, with the hospital gate behind them, shot at eye level with a 35 mm lens and a clean, simple foreground of empty tarmac. Sharp, clear detail with a calm, respectful mood suited to a sad news story. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up of the hospital's mortuary and entrance area in Srirangam government hospital, showing a plain grey and white wall with a metal gate, a small wooden bench, and a few plastic water pots left by the roadside. A pair of worn chappals lie on the pavement, a quiet sign of waiting families. Soft morning light falls across the concrete, with a few green trees and a clear blue sky above. No people are sharp in focus; a police constable in khaki is slightly blurred in the far background. The framing is centred on the gate and the pavement, shot with a 35 mm lens at eye level, calm and muted in tone but crisp and detailed. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/21/mystery-surrounds-youths-death-relatives-stage-road-blockade-outside-government-hospital",
+   "published": "2026-12-22T00:22:32+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script has 97 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 11 attempt(s), 1 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261221/9240f47e8d5da988.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261221/d388b72a3dd38883.jpg#ai"
+   ]
+  },
+  {
+   "tamil_headline": "இருங்களூர்: நரிக்குறவர்களுக்கான வீடுகளில் வெளி நபர்கள் குடியேற்றம், மனு",
+   "english_headline": "Irungalur: outsiders settled in houses meant for Narikuravar families, petition filed at Trichy Collectorate",
+   "category": "Government & Services",
+   "location": "Irungalur near Samayapuram, Trichy district",
+   "importance": "Medium",
+   "scope": "local",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "அரசு நடவடிக்கை",
+    "loc": "இருங்களூர், சமயபுரம்",
+    "hl1": "இருங்களூர்: வெளி நபர்கள் குடியேற்றம்",
+    "hl2": "50-க்கும் மேற்பட்ட",
+    "slides": [
+     {
+      "title": "என்ன நடந்தது?",
+      "lines": [
+       "நரிக்குறவர்களுக்காகக் கட்டப்பட்ட வீடுகளில் வெளி நபர்கள்",
+       "பணம் வாங்கிக்கொண்டு வீடுகள் வழங்கப்பட்டதாகப் புகார்",
+       "இருங்களூரில் <b>23 வீடுகள்</b> தாட்கோ சார்பில் கட்டப்பட்டவை"
+      ]
+     },
+     {
+      "title": "யார் மனு அளித்தது?",
+      "lines": [
+       "நெ.1 டோல்கேட் பகுதியில் வசிக்கும் <b>50-க்கும் மேற்பட்டோர்</b>",
+       "திங்கள்கிழமை ஆட்சியர் குறைகேட்புக் கூட்டத்தில் மனு",
+       "ஆட்சியர் பிரத்திக் தாயள் தலைமையில் கூட்டம் நடைபெற்றது"
+      ]
+     },
+     {
+      "title": "மக்களின் கோரிக்கை",
+      "lines": [
+       "தங்களுக்கு வீடுகளை உடனடியாக வழங்க வேண்டும்",
+       "பணம் பெற்று மற்றவர்களைக் குடியமர்த்திய நபர் மீது நடவடிக்கை",
+       "இதுவரை வீடுகள் கிடைக்காமல் பொது இடங்களில் வசிக்கின்றனர்"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "இருங்களூரில் நரிக்குறவர்களுக்காகக் கட்டப்பட்ட வீடுகளில் வெளி நபர்கள் குடியேறியுள்ளதாகப் புகார். பணம் வாங்கிக்கொண்டு வீடுகள் வழங்கியதாக நரிக்குறவர் சமூகத்தைச் சேர்ந்த 50-க்கும் மேற்பட்டோர் குற்றம் சாட்டியுள்ளனர். இருங்களூரில் தாட்கோ சார்பில் கட்டப்பட்ட 23 வீடுகள் தங்களுக்கு வழங்கப்பட்டவை என மக்கள் கூறுகின்றனர். நெ.1 டோல்கேட் பகுதியில் வசிக்கும் இவர்கள் திங்கள்கிழமை ஆட்சியர் அலுவலகத்தில் மனு அளித்தனர். வீடுகளை உடனடியாக வழங்க வேண்டும் என்றும், பணம் பெற்றவர் மீது நடவடிக்கை வேண்டும் என்றும் கோரியுள்ளனர். பல முறை புகார் அளித்தும் நடவடிக்கை இல்லை என்று மக்கள் தெரிவித்தனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🏠 இருங்களூரில் நரிக்குறவர் வீடுகளில் வெளி நபர்கள் குடியேற்றம்\n\n📰 முழு விவரம்:\nநெ.1 டோல்கேட் பகுதியில் வசிக்கும் நரிக்குறவர் சமூகத்தைச் சேர்ந்த 50-க்கும் மேற்பட்ட குடும்பத்தினர், தங்களுக்கு வழங்க வேண்டிய வீடுகளை மற்றவர்களுக்குப் பணம் வாங்கிக்கொண்டு வழங்கியவர்கள் மீது நடவடிக்கை கோரி ஆட்சியர் அலுவலகத்தில் மனு அளித்தனர்.\nசமயபுரத்தை அடுத்த இருங்களூரில் ஆதிதிராவிடர் மற்றும் பழங்குடியினர் நலத் துறை சார்பில் இலவச வீட்டுமனை பட்டா வழங்கப்பட்டது.\nஅங்கு தாட்கோ நிறுவனம் சார்பில் 23 வீடுகள் கட்டப்பட்டுள்ளன.\nஆனால் அந்த வீடுகளில் தங்களால் குடியேற முடியவில்லை என மக்கள் தெரிவித்தனர்.\nகந்தவேல் என்ற நபர் பணம் வாங்கிக்கொண்டு சம்பந்தமில்லாதவர்களைக் குடியமர்த்தியதாக மனுவில் கூறப்பட்டுள்ளது.\nஇதனால் நெ.1 டோல்கேட் பகுதியில் வீடு இல்லாமல் பொது இடங்களில் வசிப்பதாக மக்கள் கூறுகின்றனர்.\nமாவட்ட ஆட்சியர் உள்ளிட்ட அதிகாரிகளிடம் பலமுறை புகார் அளித்தும் நடவடிக்கை இல்லை என மக்கள் குற்றம் சாட்டியுள்ளனர்.\nதிங்கள்கிழமை நடைபெற்ற பொதுமக்கள் குறைகேட்புக் கூட்டத்தில் ஆட்சியர் பிரத்திக் தாயள் தலைமையில் மனு அளிக்கப்பட்டது.\n\nIrungalur Narikurava houses outsiders settled, petition | Trichy news\n📍 இருங்களூர், சமயபுரம், திருச்சி மாவட்டம் | 22 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Irungalur #TrichyNews #திருச்சி",
+   "prompts": "A group of Narikuravar women in bright sarees and men in shirts stand in a line outside the Trichy district Collectorate office, holding petition papers in their hands while a khaki-uniformed police constable stands at the gate. The Collectorate is a government office building with a grey-and-cream facade, tall windows and a wide entrance steps, under a bright morning sun and clear deep-blue sky with a few clouds. The people are seen from behind and at a distance, with vivid saree colours of magenta, yellow and green, and a clean simple foreground of the steps. The main group is large and centred, shot in a professional DSLR at 35 mm, eye level, with crisp detail and warm light. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up of a stack of petition papers and a file folder resting on a wooden table at the Trichy Collectorate grievance counter, with a pair of hands of a Narikuravar woman in a colourful bangle set placing a sheet on top. Behind, a blurred government officer's desk and a steel almirah. Warm natural window light falls across the papers, creating strong light and shadow and rich colours of the bangles and saree border. Shot in a professional DSLR at 35 mm, eye level, with the papers large and centred and a clean simple foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nWide shot of a row of 23 small government-built concrete houses at the Irungalur settlement near Samayapuram, with a dirt road in front, a few green neem trees and a painted blue water tank, under golden-hour light and a clear sky. A small group of Narikuravar families stands at a distance near the road, seen from behind, with a child in a red frock and a woman in a yellow saree. Vivid natural colours, high dynamic range, shot in a professional DSLR at 35 mm from a slightly high angle, with the houses large and central. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/21/நரி-குறவா்களுக்கு-கட்டப்பட்ட-வீடுகளில்-வெளி-நபா்கள்-குடியேற்றம்-ஆட்சியரகத்தில்-மனு",
+   "published": "2026-12-22T00:31:54+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: not grounded: location 'சமயபுரம்' is not in the article",
    "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
-   "auto_images": true
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261221/0dcf4a3766c6f25a.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261221/7f7e11b6a0564c2b.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261221/2dd14267d93ab85b.jpg#ai"
+   ]
+  },
+  {
+   "tamil_headline": "திருவெள்ளறையில் கார் கவிழ்ந்து மேலும் ஒருவர் உயிரிழப்பு",
+   "english_headline": "One more dies after car overturns at Thiruvellarai; toll rises",
+   "category": "Crime & Safety",
+   "location": "Thiruvellarai, Trichy district",
+   "importance": "High",
+   "scope": "local",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "சாலை விபத்து",
+    "loc": "திருவெள்ளறை",
+    "hl1": "திருவெள்ளறையில் கார் விபத்து",
+    "hl2": "மேலும் ஒருவர் உயிரிழப்பு",
+    "slides": [
+     {
+      "title": "என்ன நடந்தது?",
+      "lines": [
+       "திருவெள்ளறையில் கார் கவிழ்ந்த விபத்தில் <b>ஒருவர்</b> உயிரிழப்பு",
+       "சிகிச்சை பெற்று வந்த மேலும் ஒருவர் திங்கள்கிழமை உயிரிழந்தார்",
+       "காரை ஓட்டிய அருள்செல்வன் நிகழ்விடத்திலேயே உயிரிழந்தார்"
+      ]
+     },
+     {
+      "title": "பயணம் எங்கிருந்து?",
+      "lines": [
+       "5 பேரும் தஞ்சாவூரில் உள்ள தனியார் ஃபைபர்",
+       "ஞாயிற்றுக்கிழமை துறையூர் அருகே புளியஞ்சோலைக்குச் சுற்றுலா",
+       "விபத்தில் மேலும் 4 பேர் படுகாயம்; திருச்சி அரசு"
+      ]
+     },
+     {
+      "title": "போலீஸ் விசாரணை",
+      "lines": [
+       "சிகிச்சை பலனின்றி ரிஷிவந்தியம் ஆ.இளையராஜா உயிரிழந்தார்",
+       "இச்சம்பவம் குறித்து மண்ணச்சநல்லூர் காவல்துறையினர் விசாரணை",
+       "விபத்துக்கான காரணம் குறித்து விசாரணை நடந்து வருகிறது"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "திருவெள்ளறையில் கார் கவிழ்ந்த விபத்தில் மேலும் ஒருவர் உயிரிழந்தார். சிகிச்சை பெற்று வந்த ரிஷிவந்தியம் ஆ.இளையராஜா, திங்கள்கிழமை உயிரிழந்தார். ஞாயிற்றுக்கிழமை 5 பேர் காரில் துறையூர் அருகே புளியஞ்சோலைக்குச் சுற்றுலா சென்று தஞ்சாவூர் திரும்பிக் கொண்டிருந்தனர். திருவெள்ளறை பகுதியில் கட்டுப்பாட்டை இழந்த கார் கவிழ்ந்தது. காரை ஓட்டிய அருள்செல்வன் நிகழ்விடத்திலேயே உயிரிழந்தார். மேலும் 4 பேர் படுகாயங்களுடன் திருச்சி அரசு மருத்துவமனையில் சிகிச்சை பெற்று வந்தனர். ஐந்து பேரும் தஞ்சாவூரில் உள்ள தனியார் ஃபைபர் நெட்வொர்க் நிறுவனத்தில் ஒப்பந்த முறையில் பணிபுரிந்து வந்தனர். மண்ணச்சநல்லூர் காவல்துறையினர் விசாரணை நடத்தி வருகின்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 திருவெள்ளறையில் கார் கவிழ்ந்த விபத்தில் மேலும் ஒருவர் உயிரிழப்பு\n📢 அந்தப் பகுதியில் வாகனம் ஓட்டும் உங்கள் உறவினர்களுக்கு இந்த தகவலை அனுப்புங்கள்.\n\n📰 முழு விவரம்:\nதிருவெள்ளறையில் கார் கவிழ்ந்த விபத்தில் சிகிச்சை பெற்று வந்த மேலும் ஒருவர் திங்கள்கிழமை உயிரிழந்தார்.\nகடலூர் மாவட்டம், குறிஞ்சிப்பாடி பார்வதிபுரம் பகுதியைச் சேர்ந்த த.அருள்செல்வன், தஞ்சாவூர் ஜெயலட்சுமி நகர் பகுதியைச் சேர்ந்த ச.ஹரிபிரசாத், ச.சதிஷ், ரிஷிவந்தியம் வடக்கு தெருவைச் சேர்ந்த ஆ.இளையராஜா, கள்ளக்குறிச்சி மாவட்டம், சின்னசேலம் பகுதியைச் சேர்ந்த செ.யுவராஜா ஆகிய ஐந்து பேரும் தஞ்சாவூரில் உள்ள தனியார் ஃபைபர் நெட்வொர்க் நிறுவனத்தில் ஒப்பந்த முறையில் பணிபுரிந்து வந்தனர்.\nஞாயிற்றுக்கிழமை ஐந்து பேரும் காரில் துறையூர் அருகே உள்ள புளியஞ்சோலைக்குச் சுற்றுலா சென்று, மீண்டும் தஞ்சாவூருக்குத் திரும்பிக் கொண்டிருந்தனர். காரை அருள்செல்வன் ஓட்டினார்.\nதிருவெள்ளறை பகுதியில் கார் வந்தபோது கட்டுப்பாட்டை இழந்து கவிழ்ந்ததில் அருள்செல்வன் நிகழ்விடத்திலேயே உயிரிழந்தார்.\nகாரில் பயணம் செய்த மேலும் நான்கு பேர் படுகாயங்களுடன் திருச்சி அரசு மருத்துவமனையில் சிகிச்சை பெற்று வந்தனர். அவர்களில் ரிஷிவந்தியம் ஆ.இளையராஜா சிகிச்சை பலனின்றி உயிரிழந்தார்.\nஇச்சம்பவம் குறித்து மண்ணச்சநல்லூர் காவல்துறையினர் விசாரணை மேற்கொண்டு வருகின்றனர்.\n\nThiruvellarai car accident, one more dies | Trichy news\n📍 திருவெள்ளறை, திருச்சி மாவட்டம் | 22 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Thiruvellarai #சாலைவிபத்து #TrichyNews",
+   "prompts": "A damaged silver car lies overturned on its roof on the edge of a rural two-lane road near Thiruvellarai in Trichy district, its doors crushed and windshield shattered, with two Tamil Nadu police constables in khaki uniform standing at a respectful distance beside it, making notes. The road runs past green paddy fields and a row of tall palm trees under bright morning sun and a clear deep-blue sky with a few clouds. Behind the police, a small group of villagers in plain shirts and lungis stands far off, seen from behind. Subtle scattered glass glints on the tarmac in the foreground. Warm sunlight casts crisp shadows across the wreck; the mood is sober and respectful, with softer, muted tones on the road but the green fields still vivid. Shot with a professional DSLR, 35 mm lens, eye level, the overturned car large and centred, a clean simple foreground of tarmac, and a tall 9:16 crop that keeps the wreck and road in frame. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail of the crushed front section of a damaged car on a Thiruvellarai roadside, its bent bonnet and shattered headlamp and smashed windscreen fragments catching the light, with a few pieces of broken glass scattered on the grey tarmac. Beside it lies a folded white cloth and a pair of worn slippers left at the scene, reflecting the story of the crash. The background is a blurred rural stretch of green paddy fields and a dirt verge under soft golden-hour light, warm and natural, with a clear sky. The colours are muted but rich, the metal glinting in sharp detail. Shot with a professional DSLR, 35 mm lens, slightly high angle, the damaged car part large and centred, a clean simple foreground, a tall 9:16 crop that keeps the wreckage central. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/21/திருவெள்ளறையில்-காா்-கவிழ்ந்த-விபத்தில்-மேலும்-ஒருவா்-உயிரிழப்பு",
+   "published": "2026-12-22T00:32:39+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): 5 ('யுவராஜா ஆகிய ஐந்து போ் தஞ்சாவூரில் உள்ள தனியாா் ஃபைபா் நெட்')",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261221/431656b707187d67.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261221/cab855f083fc968b.jpg#ai"
+   ]
   }
  ]
 }
