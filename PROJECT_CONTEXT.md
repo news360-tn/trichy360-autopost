@@ -88,6 +88,8 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-21 | `341246b` | pcpages: a time split by a line break is read when the notice holds one time only |
+| 2026-12-21 | `ce83513` | stories shared / Instagram pause |
 | 2026-12-21 | `57aeb7e` | pcpages: log the whole text of a notice that could not be read |
 | 2026-12-21 | `05d4a77` | pcpages test: real newline in the Kallakurichi sample |
 | 2026-12-21 | `3cdfbaa` | pcpages: read Kallakurichi 'areas : a, b' notices (22 Dec) and places split by dots |
@@ -116,6 +118,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-21 | `1919f19` | stories shared / Instagram pause |
 | 2026-12-21 | `53f0d9d` | stories shared / Instagram pause |
 | 2026-12-21 | `973ce3c` | powercut: notices written |
-| 2026-12-21 | `e164fb9` | stories shared / Instagram pause |
-| 2026-12-21 | `9655bb7` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
