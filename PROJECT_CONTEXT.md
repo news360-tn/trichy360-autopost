@@ -88,6 +88,14 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-21 | `d626f22` | stories shared / Instagram pause |
+| 2026-12-21 | `1c8fa6d` | Power cut voice (owner 21 Dec): '<main area> பகுதியில் நாளை, டிசம்பர் N அன்று, <time> மின்தடை.', reason, then substation by substation every area; no bracket part spoken; '🔋 <substation>:' lines read; a notice with several times shows none in the headline |
+| 2026-12-21 | `0be9fee` | autofix: corrected held news |
+| 2026-12-21 | `282aa78` | stories shared / Instagram pause |
+| 2026-12-21 | `e740f86` | stories shared / Instagram pause |
+| 2026-12-21 | `4b8a168` | stories shared / Instagram pause |
+| 2026-12-21 | `57c8a60` | stories shared / Instagram pause |
+| 2026-12-21 | `17d3359` | stories shared / Instagram pause |
 | 2026-12-21 | `9737934` | Reel place card: never above the place row (power-cut reels have no fact cards, the card sat on the logo/date header) |
 | 2026-12-21 | `4a952ea` | Power cut template: keep the notice's whole 'பகுதிகள்:' list (Erode RN-903 kept 2 of 30) and name the substation in voice and caption |
 | 2026-12-21 | `f3514ba` | stories shared / Instagram pause |
@@ -110,12 +118,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-21 | `6b00a45` | stories shared / Instagram pause |
 | 2026-12-21 | `27c18fc` | stories shared / Instagram pause |
 | 2026-12-21 | `2822e7b` | powercut: notices written |
-| 2026-12-21 | `bb5d25e` | stories shared / Instagram pause |
-| 2026-12-21 | `2538f8b` | stories shared / Instagram pause |
-| 2026-12-21 | `c968a47` | stories shared / Instagram pause |
-| 2026-12-21 | `58f4245` | stories shared / Instagram pause |
-| 2026-12-21 | `a4fa470` | stories shared / Instagram pause |
-| 2026-12-21 | `e4cade8` | stories shared / Instagram pause |
-| 2026-12-21 | `00b9865` | stories shared / Instagram pause |
-| 2026-12-21 | `8c128a1` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
