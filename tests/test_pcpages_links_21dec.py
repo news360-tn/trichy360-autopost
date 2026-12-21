@@ -30,3 +30,16 @@ class OwnerLinks(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AreasColonLayout(unittest.TestCase):
+    def test_kallakurichi_22dec_areas_colon_layout(self):
+        t = ("பெத்தாசமுத்திரம் துணை மின்நிலையம்: காலை 10.00 மணி முதல் மதியம் 3.00 மணி வரை மின்நிறுத்தம் செய்யப்படும் பகுதிகள் : நைனார்பாளையம், வி.அலம்பலம், வி.கிருஷ்ணாபுரம், சின்னசேலம்.\\n"
+             "கள்ளக்குறிச்சி துணை மின்நிலையம்: காலை 10.00 மணி முதல் மதியம் 3.00 மணி வரை மின்நிறுத்தம் செய்யப்படும் பகுதிகள் : கள்ளக்குறிச்சி, ஏமப்பேர், கருணாபுரம்.")
+        art = {"title": "நாளைய மின்நிறுத்தம்22.12.2026", "text": t, "url": "https://www.dinamalar.com/news/tamil-nadu-district-news-kallakurichi/tomorrow/4409068", "published": ""}
+        b = P.loose_blocks(art, datetime.date(2026, 12, 21))
+        self.assertEqual(1, len(b))
+        names = [s["name"] for s in b[0]["subs"]]
+        self.assertEqual(["பெத்தாசமுத்திரம்", "கள்ளக்குறிச்சி"], names)
+        self.assertIn("நைனார்பாளையம்", b[0]["subs"][0]["areas"])
+        self.assertIn("கருணாபுரம்", b[0]["subs"][1]["areas"])

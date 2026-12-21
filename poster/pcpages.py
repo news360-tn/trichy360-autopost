@@ -292,10 +292,15 @@ def loose_blocks(art, today):
         rest = re.sub(r"(?<![\u0B80-\u0BFF])(?:வரை|முதல்)(?![\u0B80-\u0BFF])", " ", rest)
         rest = re.sub(r"\(?\d{1,2}[./]\d{1,2}[./]\d{2,4}\)?", " ", rest)
         rest = re.sub(r"\((?:இன்று|நாளை மறுநாள்|நாளை)[^)]*\)|\(?(?:" + "|".join(cutsplit.MONTHS + list(cutsplit.SHORT)) + r")\.?\s*\d{1,2}\)?", " ", rest)
+        rest = re.sub(r"^.*?(?:செய்யப்படும்\s*)?பகுதிகள்\s*[:：]\s*", "", rest) if re.search(r"பகுதிகள்\s*[:：]", rest) else rest      # owner 21 Dec: '... வரை மின்நிறுத்தம் செய்யப்படும் பகுதிகள் : a, b, c' (Kallakurichi 22 Dec)
         rest = rest.strip(" .;:-–")
         if not rest or not re.search(r"[\u0B80-\u0BFF]", rest):
             continue
         ents = [a.strip(" .;:()") for a in re.split(r"\s*[,،]\s*|\s+மற்றும்\s+", rest) if a.strip(" .;:()")]
+        if len(ents) < 2:      # owner 21 Dec: Kallakurichi 22 Dec - places separated by full stops / dots / dashes, not commas
+            alt = [a.strip(" .;:()") for a in re.split(r"\s*[,،;•·]\s*|(?<=[\u0B80-\u0BFF])\s*\.\s+|\s+[-–]\s+|\s+மற்றும்\s+", rest) if a.strip(" .;:()")]
+            if len(alt) > len(ents):
+                ents = alt
         if not ents or any(NOT_PLACE.search(a) or len(a) > 40 or not re.search(r"[\u0B80-\u0BFF]", a) or len(a.split()) > 5 for a in ents):
             continue
         if len(ents) < 2 and not (h or name):
@@ -319,6 +324,8 @@ def loose_blocks(art, today):
         blocks[k]["subs"].append({"name": nm, "areas": list(dict.fromkeys(areas)), "office": ""})
     if not blocks:
         LAST["why"] = ("lists dropped: " + ", ".join(sorted(set(why)))) if why else "no place list read"
+        if not why:
+            LAST["raw"] = full[:700].replace("\n", " | ")      # owner 21 Dec: the log shows what could not be read
     return [blocks[k] for k in sorted(blocks)]
 
 
