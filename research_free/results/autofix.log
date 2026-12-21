@@ -1,4 +1,4 @@
-01:31:31 3 held news to fix: ['RN-619 (power cut)', 'RN-626', 'RN-629']
+05:03:16 1 held news to fix: ['RN-629']
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
@@ -11,12 +11,6 @@ fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.5-flash
-ok gemini/gemini-3-flash-preview (17s)
-attempt 1 gemini/gemini-3-flash-preview: 2 problems
-  not grounded: location 'மாநகரம்' is not in the article
-  day word wrong: the draft says நாளை but its day (22 Dec) is today - write the day as it is TODAY (இன்று / நாளை from today) together with the date
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
   "error": {
     "code": 429,
@@ -24,68 +18,8 @@ fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
 dead for this round: gemini/gemini-3-flash-preview
 fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
 too large for groq/openai/gpt-oss-120b - skipped for 30 min
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
 too large for groq/qwen/qwen3.8-27b - skipped for 30 min
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~23467 tokens, model takes 4096 - not sent
-free models unavailable: no free model answered: groq allam-2-7b: prompt ~23467 tokens, model takes 4096 - not sent
-ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 3 problems
-  sentence 1 (one-line story) has 15 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  slides_spec.loc 'திருச்சி மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 12 ('திருச்சி மாவட்டத்தில் நாளை (22-12-2026) மின்தடை: பல்வேறு பகு')
-ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 12 ('திருச்சி மாவட்டத்தில் நாளை (22-12-2026) மின்தடை: பல்வேறு பகு')
-  day word wrong: the draft says நாளை but its day (22 Dec) is today - write the day as it is TODAY (இன்று / நாளை from today) together with the date
-ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 4 problems
-  sentence 1 (one-line story) has 15 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  slides_spec.loc 'திருச்சி மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 12 ('திருச்சி மாவட்டத்தில் நாளை (22-12-2026) மின்தடை: பல்வேறு பகு')
-  day word wrong: the draft says நாளை but its day (22 Dec) is today - write the day as it is TODAY (இன்று / நாளை from today) together with the date
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
-proofread skipped: no free model answered: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.","type":"invalid_request_error","code":"json_validate_failed","failed_generation":""}}
-
-cut share: headline, voice (owner form), caption, cover hl1/hl2/loc - திருச்சி மாவட்டத்தில் இன்று (டிசம்பர் 22) மின்தடை: கண்டோன்மென்ட் உள்ளிட்ட பகுதிகளில் காலை 
-cut share: headline, English headline time, caption, cover box/hl1/cat/loc - திருச்சி மாவட்டத்தில் இன்று (டிசம்பர் 22) மின்தடை: 2026 உள்ளிட்ட பகுதிகளில் காலை 10 மணி மு
-01:32:17 RN-619 TEMPLATE - the notice's own day, time and areas (no AI text)
-01:32:17 RN-619 FIXED - posts with the corrected text: திருச்சி மாவட்டத்தில் இன்று (டிசம்பர் 22) மின்தடை: 2026 உள்ளிட்ட பகுதிகளில் காலை
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~23158 tokens, model takes 4096 - not sent
-free models unavailable: no free model answered: groq allam-2-7b: prompt ~23158 tokens, model takes 4096 - not sent
-ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
-  reel_script has 83 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  hl1 (the first headline on screen) must name the place 'நெ.1 டோல்கேட்', e.g. 'நெ.1 டோல்கேட்: ...' or 'நெ.1 டோல்கேட்-இல் ...' - viewers share news of their own area
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
-free fact-check unavailable, using Claude: no free model answered: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. P
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 3 problems
-  The reel_script and slides say the houses were given to outsiders after payment and that 50+ families live in public places; the article says 50+ families live at No.1 Toll Gate, but the article does not explicitly say the houses were given 'after payment' by a named person (kandavel) — the draft omits that the accused person is Kandavel, a person of a different community, which is an important detail (who did what) missing from the reel_script.
-  The reel_script says the Narikuravar were given houses on land at Irungalur, but the article says the land was given as a free house plot and the 23 houses were built there by TAHDCO; the draft's phrasing 'இருங்களூரில் ... இலவச வீட்டுமனைப் பட்டா வழங்கப்பட்டது' is accurate, but the sentence linking 'இலவச வீட்டுமனைப் பட்டா இடத்தில் 23' in slide 2 is an incomplete, ungrammatical Tamil fragment that has no clear meaning.
-  The caption states the day as திங்கள்கிழமை (டிசம்பர் 21), adding a specific date (December 21) that is not stated in the article.
-claude rewrite 2 anthropic/claude-haiku-5-5: 3 problems
-  fact-check: The reel_script and slides say the houses were given to outsiders after payment and that 50+ families live in public places; the article says 50+ families live at No.1 Toll Gate, but the article does not explicitly say the houses were given 'after payment' by a named person (kandavel) — the draft omits that the accused person is Kandavel, a person of a different community, which is an important detail (who did what) missing from the reel_script.
-  fact-check: The reel_script says the Narikuravar were given houses on land at Irungalur, but the article says the land was given as a free house plot and the 23 houses were built there by TAHDCO; the draft's phrasing 'இருங்களூரில் ... இலவச வீட்டுமனைப் பட்டா வழங்கப்பட்டது' is accurate, but the sentence linking 'இலவச வீட்டுமனைப் பட்டா இடத்தில் 23' in slide 2 is an incomplete, ungrammatical Tamil fragment that has no clear meaning.
-  fact-check: The caption states the day as திங்கள்கிழமை (டிசம்பர் 21), adding a specific date (December 21) that is not stated in the article.
-ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
-  reel_script has 92 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  hl1 (the first headline on screen) must name the place 'நெ.1 டோல்கேட்', e.g. 'நெ.1 டோல்கேட்: ...' or 'நெ.1 டோல்கேட்-இல் ...' - viewers share news of their own area
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~3418 tokens, model takes 4096 - not sent
-proofread skipped: no free model answered: groq allam-2-7b: prompt ~3418 tokens, model takes 4096 - not sent
-viral: caption - திருச்சி: நரிக்குறவர்களுக்கான வீடுகளில் வெளி நபர்கள் குடியேற்றம்; நடவடிக்கை கோரி
-01:32:51 RN-626 FIXED - posts with the corrected text: திருச்சி: நரிக்குறவர்களுக்கான வீடுகளில் வெளி நபர்கள் குடியேற்றம்; நடவடிக்கை கோரி
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
 too large for groq/openai/gpt-oss-20b - skipped for 30 min
 free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
@@ -96,22 +30,22 @@ claude rewrite 1 anthropic/claude-haiku-5-5: 6 problems
   event place wrong (இடம் தவறு) in slides_spec.loc: 'வெள்ளிவாடி' is where the people in the news live / were going ('வெள்ளிவாடி வடக்கு வீதியைச் சேர்ந்த'); the article says it happened at பிரிவு / சாலை - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'வெள்ளிவாடி' only as 'X-ஐச் சேர்ந்த' in the story
   event place wrong (இடம் தவறு) in 📍 இடம்: 'வெள்ளிவாடி' is where the people in the news live / were going ('வெள்ளிவாடி வடக்கு வீதியைச் சேர்ந்த'); the article says it happened at பிரிவு / சாலை - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'வெள்ளிவாடி' only as 'X-ஐச் சேர்ந்த' in the story
   event place wrong (இடம் தவறு) in voice sentence 1: 'வெள்ளிவாடி' is where the people in the news live / were going ('வெள்ளிவாடி வடக்கு வீதியைச் சேர்ந்த'); the article says it happened at பிரிவு / சாலை - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'வெள்ளிவாடி' only as 'X-ஐச் சேர்ந்த' in the story
-  reel_script has 75 words; need 54-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  reel_script has 81 words; need 54-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
 ok anthropic/claude-haiku-5-5
 claude rewrite 2 anthropic/claude-haiku-5-5: 3 problems
   event place wrong (இடம் தவறு) in slides_spec.loc: 'வெள்ளிவாடி' is where the people in the news live / were going ('வெள்ளிவாடி வடக்கு வீதியைச் சேர்ந்த'); the article says it happened at பிரிவு / சாலை - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'வெள்ளிவாடி' only as 'X-ஐச் சேர்ந்த' in the story
   event place wrong (இடம் தவறு) in 📍 இடம்: 'வெள்ளிவாடி' is where the people in the news live / were going ('வெள்ளிவாடி வடக்கு வீதியைச் சேர்ந்த'); the article says it happened at பிரிவு / சாலை - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'வெள்ளிவாடி' only as 'X-ஐச் சேர்ந்த' in the story
-  reel_script sentence 1 (heard in the first 3 seconds) must name the place 'வெள்ளிவாடி பிரிவு சாலை' and the news itself, e.g. 'வெள்ளிவாடி பிரிவு சாலை-இல் ... 3 பேர் கைது.' - viewers decide in 3 seconds whether the news is about their area
+  event place wrong (இடம் தவறு) in voice sentence 1: 'வெள்ளிவாடி' is where the people in the news live / were going ('வெள்ளிவாடி வடக்கு வீதியைச் சேர்ந்த'); the article says it happened at பிரிவு / சாலை - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'வெள்ளிவாடி' only as 'X-ஐச் சேர்ந்த' in the story
 ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 6 problems
-  event place wrong (இடம் தவறு) in tamil_headline: 'வெள்ளிவாடி' is where the people in the news live / were going ('வெள்ளிவாடி வடக்கு வீதியைச் சேர்ந்த'); the article says it happened at பிரிவு / சாலை - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'வெள்ளிவாடி' only as 'X-ஐச் சேர்ந்த' in the story
+claude rewrite 3 anthropic/claude-haiku-5-5: 5 problems
   event place wrong (இடம் தவறு) in hl1: 'வெள்ளிவாடி' is where the people in the news live / were going ('வெள்ளிவாடி வடக்கு வீதியைச் சேர்ந்த'); the article says it happened at பிரிவு / சாலை - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'வெள்ளிவாடி' only as 'X-ஐச் சேர்ந்த' in the story
   event place wrong (இடம் தவறு) in slides_spec.loc: 'வெள்ளிவாடி' is where the people in the news live / were going ('வெள்ளிவாடி வடக்கு வீதியைச் சேர்ந்த'); the article says it happened at பிரிவு / சாலை - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'வெள்ளிவாடி' only as 'X-ஐச் சேர்ந்த' in the story
   event place wrong (இடம் தவறு) in 📍 இடம்: 'வெள்ளிவாடி' is where the people in the news live / were going ('வெள்ளிவாடி வடக்கு வீதியைச் சேர்ந்த'); the article says it happened at பிரிவு / சாலை - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'வெள்ளிவாடி' only as 'X-ஐச் சேர்ந்த' in the story
   event place wrong (இடம் தவறு) in voice sentence 1: 'வெள்ளிவாடி' is where the people in the news live / were going ('வெள்ளிவாடி வடக்கு வீதியைச் சேர்ந்த'); the article says it happened at பிரிவு / சாலை - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'வெள்ளிவாடி' only as 'X-ஐச் சேர்ந்த' in the story
-  reel_script has 74 words; need 54-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  reel_script has 72 words; need 54-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-proofread skipped: no free model answered: every model is paused (gemini/gemini-3-flash-preview 21514s, gemini/gemini-3.6-flash 21496s, gemini/gemini-3.5-flash 21496s, groq/openai/gpt-oss-120b 1715s, groq/qwen/qwen3.8-27b 1715s, groq/openai/gpt-oss-20b 1776s) - tried again in the next round
-viral: caption - திருச்சி அருகே பிரிவு சாலையில் இருசக்கர வாகனங்கள் மோதல்: பெண் உயிரிழப்பு
-01:33:15 RN-629 NOT fixed (try 1 of 2 ): still held: held: fact-check problems - event place wrong (இடம் தவறு) in slides_spec.loc: 'வெள்ளிவாடி' is where the people in the news live / were going ('வெள்ளிவாடி வடக்கு வீதியைச் சேர்ந்த'); event p
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~3080 tokens, model takes 4096 - not sent
+proofread skipped: no free model answered: groq allam-2-7b: prompt ~3080 tokens, model takes 4096 - not sent
+viral: caption - பிரிவு சாலை அருகே இருசக்கர வாகனங்கள் மோதல்: பெண் உயிரிழப்பு
+05:03:42 RN-629 NOT fixed (try 2 of 2 ): still held: held: fact-check problems - event place wrong (இடம் தவறு) in slides_spec.loc: 'வெள்ளிவாடி' is where the people in the news live / were going ('வெள்ளிவாடி வடக்கு வீதியைச் சேர்ந்த'); event p
