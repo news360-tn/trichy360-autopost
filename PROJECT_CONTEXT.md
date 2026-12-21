@@ -88,34 +88,34 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-20 | `b5e0663` | pcpages: whole district (more towns, notice opening names the district), log why each notice is taken or left |
-| 2026-12-20 | `c32dbd2` | stories shared / Instagram pause |
-| 2026-12-20 | `bd14575` | pcpages: Madurai, Ranipet, Kallakurichi switched ON (Instagram, IG_TOKEN_<PAGE> added by the owner) |
-| 2026-12-20 | `7d2498c` | stories shared / Instagram pause |
-| 2026-12-20 | `f9c4083` | stories shared / Instagram pause |
-| 2026-12-20 | `59db0df` | stories shared / Instagram pause |
-| 2026-12-20 | `c5be1c5` | stories shared / Instagram pause |
-| 2026-12-20 | `3775b2c` | stories shared / Instagram pause |
-| 2026-12-20 | `31e8d8d` | stories shared / Instagram pause |
-| 2026-12-20 | `7535b2b` | stories shared / Instagram pause |
-| 2026-12-20 | `10dfa43` | stories shared / Instagram pause |
-| 2026-12-20 | `2eab631` | autofix: corrected held news |
-| 2026-12-20 | `ec05acd` | facebook RN-609 |
-| 2026-12-20 | `e486381` | posted RN-609 |
-| 2026-12-20 | `2110fc9` | stories shared / Instagram pause |
-| 2026-12-20 | `e32a762` | powercut: notices written |
-| 2026-12-20 | `96dda9e` | stories shared / Instagram pause |
-| 2026-12-20 | `ce0f721` | stories shared / Instagram pause |
-| 2026-12-20 | `813ca05` | posting error noted RN-609 |
-| 2026-12-20 | `81e3571` | posted RN-609 |
-| 2026-12-20 | `e737c69` | stories shared / Instagram pause |
-| 2026-12-20 | `e6050e1` | pick: written and posted |
-| 2026-12-20 | `3a313b2` | pick: picked news saved |
-| 2026-12-20 | `4a5901b` | pick: picked news saved |
-| 2026-12-20 | `3381e50` | pick: list sent |
-| 2026-12-20 | `90c29ea` | stories shared / Instagram pause |
-| 2026-12-20 | `5a0ca19` | powercut: notices written |
-| 2026-12-20 | `9b2916e` | stories shared / Instagram pause |
-| 2026-12-20 | `111c34b` | stories shared / Instagram pause |
-| 2026-12-20 | `717d38d` | autofix: corrected held news |
+| 2026-12-21 | `4a952ea` | Power cut template: keep the notice's whole 'பகுதிகள்:' list (Erode RN-903 kept 2 of 30) and name the substation in voice and caption |
+| 2026-12-21 | `f3514ba` | stories shared / Instagram pause |
+| 2026-12-21 | `28f2687` | stories shared / Instagram pause |
+| 2026-12-21 | `c42c718` | powercut: notices written |
+| 2026-12-21 | `76b2a71` | stories shared / Instagram pause |
+| 2026-12-21 | `8d6a332` | stories shared / Instagram pause |
+| 2026-12-21 | `5b38033` | stories shared / Instagram pause |
+| 2026-12-21 | `3bc054e` | stories shared / Instagram pause |
+| 2026-12-21 | `ba48a19` | stories shared / Instagram pause |
+| 2026-12-21 | `91069b1` | stories shared / Instagram pause |
+| 2026-12-21 | `233f58b` | stories shared / Instagram pause |
+| 2026-12-21 | `72b9fcd` | stories shared / Instagram pause |
+| 2026-12-21 | `ee571ec` | autofix: corrected held news |
+| 2026-12-21 | `b188106` | stories shared / Instagram pause |
+| 2026-12-21 | `4440c72` | autofix: corrected held news |
+| 2026-12-21 | `ecfeb9e` | stories shared / Instagram pause |
+| 2026-12-21 | `daf5d36` | stories shared / Instagram pause |
+| 2026-12-21 | `a6d3aa5` | stories shared / Instagram pause |
+| 2026-12-21 | `6b00a45` | stories shared / Instagram pause |
+| 2026-12-21 | `27c18fc` | stories shared / Instagram pause |
+| 2026-12-21 | `2822e7b` | powercut: notices written |
+| 2026-12-21 | `bb5d25e` | stories shared / Instagram pause |
+| 2026-12-21 | `2538f8b` | stories shared / Instagram pause |
+| 2026-12-21 | `c968a47` | stories shared / Instagram pause |
+| 2026-12-21 | `58f4245` | stories shared / Instagram pause |
+| 2026-12-21 | `a4fa470` | stories shared / Instagram pause |
+| 2026-12-21 | `e4cade8` | stories shared / Instagram pause |
+| 2026-12-21 | `00b9865` | stories shared / Instagram pause |
+| 2026-12-21 | `8c128a1` | stories shared / Instagram pause |
+| 2026-12-21 | `1ce0225` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
