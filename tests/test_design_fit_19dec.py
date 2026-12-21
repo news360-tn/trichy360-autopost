@@ -9,7 +9,7 @@ try:
 except Exception:
     reel4 = None
 
-ALL = ["A", "FULL", "FULLG", "D", "E", "PC", "ST"]
+ALL = ["A", "FULL", "FULLG", "D", "E"]
 
 
 @unittest.skipIf(reel4 is None, "reel4 could not be imported")
@@ -19,11 +19,11 @@ class DesignFit(unittest.TestCase):
 
     def test_death_is_calm(self):
         got = self.pick("இரங்கல்", "முன்னாள் எம்எல்ஏ காலமானார்")
-        self.assertTrue(got and set(got) <= {"D", "PC", "FULLG"}, got)
+        self.assertTrue(got and set(got) <= {"D", "FULLG"}, got)
 
     def test_crime_is_urgent(self):
         got = self.pick("விபத்து", "பேருந்து விபத்தில் 5 பேர் காயம்")
-        self.assertTrue(got and set(got) <= {"FULL", "ST", "E", "A"}, got)
+        self.assertTrue(got and set(got) <= {"FULL", "E", "A"}, got)
 
     def test_rest_takes_all(self):
         self.assertEqual(self.pick("விளையாட்டு", "மாவட்ட கபடி போட்டி"), ALL)
@@ -35,7 +35,7 @@ class DesignFit(unittest.TestCase):
 
     def test_switch_off_and_override(self):
         self.assertEqual(self.pick("விபத்து", "பேருந்து விபத்து", cfg={"design_fit": False}), ALL)
-        self.assertEqual(self.pick("விபத்து", "பேருந்து விபத்து", cfg={"design_fit": {"serious": ["ST"]}}), ["ST"])
+        self.assertEqual(self.pick("விபத்து", "பேருந்து விபத்து", cfg={"design_fit": {"serious": ["E"]}}), ["E"])
 
     def test_wired_into_rotation(self):
         src = (ROOT / "reel" / "reel4.py").read_text(encoding="utf-8")

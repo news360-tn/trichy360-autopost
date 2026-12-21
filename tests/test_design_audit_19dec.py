@@ -26,7 +26,6 @@ class SafeZone(unittest.TestCase):
             self.assertIn("#cap{left:80px;right:170px;", reel4.STYLES[st])
         for st in ("FULL", "FULLG"):
             self.assertIn("#hook{top:1080px;right:170px}", reel4.STYLES[st])
-        self.assertIn("#hook{top:1440px;left:64px;right:170px}", reel4.STYLES["PC"])
 
     def test_no_edge_frame_on_bands(self):
         for st in ("D", "E"):
@@ -40,11 +39,8 @@ class NoCutText(unittest.TestCase):
         js = reel4.MINI_FIT_JS
         self.assertIn("'-webkit-line-clamp','3'", js)
         self.assertIn("#hook .h1,#hook .h2", js)      # still too long: the headline instead
-        self.assertIn("orig=E2((document.querySelector('#hook .h1')", reel4.PC_JS)
         # Tamil vowel signs reach past the line box: 5 px of ink made every strip line "too long" (smallest font, headline only)
-        self.assertNotIn("clientHeight+2", reel4.PC_JS)
         self.assertNotIn("clientHeight+3", js)
-        self.assertIn("mini.scrollHeight>mini.clientHeight+f*0.6", reel4.PC_JS)
 
     def test_short_place(self):
         self.assertEqual(reel4.short_place("தெற்கு சித்திரை வீதி, ஸ்ரீரங்கம் ரங்கநாதர் கோவில், திருச்சி"), "ஸ்ரீரங்கம் ரங்கநாதர் கோவில், திருச்சி")
@@ -68,7 +64,7 @@ class Labels(unittest.TestCase):
         old = reel4._build_html_page
         try:
             reel4._build_html_page = lambda spec, *a, **k: "<html><head><style>x</style></head><body>y</body></html>"
-            for st in ("D", "E", "PC"):
+            for st in ("D", "E"):
                 os.environ["REEL_STYLE"] = st
                 out = reel4.build_html({"story": "RN-5", "cat": "விளையாட்டு"}, [], [], [], 0, 0, 0, {})
                 self.assertIn('#hook::before{content:"விளையாட்டு செய்தி"}', out)
@@ -88,29 +84,18 @@ class HookEffects(unittest.TestCase):
         self.assertIn("cl((t-0.62)/0.15)", js)
 
 
-class Studio(unittest.TestCase):
-    def test_live(self):
-        self.assertIn("ST", reel4.STYLES)
-        self.assertIn("ST", reel4.HOOK_CLEAN)
-        self.assertIn("ST", reel4.WINDOW_DESIGNS)
-        self.assertIn("ST", reel4.design_order(CFG))
-
-    def test_background_colour_by_kind_news_parts_red(self):
-        self.assertEqual(reel4.st_theme({"cat": "விவசாயம்"}), "green")
-        self.assertEqual(reel4.st_theme({"cat": "கோவில் விவகாரம்"}), "maroon")
-        self.assertEqual(reel4.st_theme({"cat": "விபத்து"}), "red")
-        css = reel4.STYLES["ST"]
-        for th in ("blue", "green", "maroon", "purple"):
-            rule = re.search(r"body\.st-%s\{([^}]*)\}" % th, css).group(1)
-            self.assertNotIn("--sa", rule)      # owner 19 Dec: only the background changes colour
-        self.assertIn("linear-gradient(90deg,#B5121B,#D7191F);border-top:4px solid #FFD233", css)      # the ticker always red
-        self.assertIn("#shade{inset:auto;left:96px;", css)      # inset after left made a yellow line at the left edge
+class RemovedDesigns(unittest.TestCase):
+    def test_only_five_news_designs(self):      # owner 21 Dec: PC (Photo Card) and ST (Studio) are removed from the whole code
+        self.assertEqual(set(reel4.STYLES), {"A", "FULL", "FULLG", "D", "E"})
+        self.assertEqual(reel4.design_order(CFG), ["A", "FULL", "FULLG", "D", "E"])
+        for gone in ("PC_JS", "ST_JS", "st_theme", "ST_THEMES"):
+            self.assertFalse(hasattr(reel4, gone), gone)
 
 
 class Switches(unittest.TestCase):
     def test_letters_names_and_on_off(self):
         ds = CFG["reel_designs"]
-        self.assertEqual([v["letter"] for v in ds.values()], list("ABCDEFGH"))
+        self.assertEqual([v["letter"] for v in ds.values()], list("ABCDEH"))
         self.assertTrue(all(v.get("name") for v in ds.values()))
         cfg = json.loads(json.dumps(CFG))
         cfg["reel_designs"]["D"]["on"] = False
@@ -121,7 +106,7 @@ class Switches(unittest.TestCase):
 class ScriptsParse(unittest.TestCase):
     def test_every_added_script_is_valid_js(self):
         # owner 19 Dec: a doubled "const" stopped the whole Photo Card script without any error in the job
-        for name in ("PC_JS", "ST_JS", "MINI_FIT_JS", "HOOK_FX_JS"):
+        for name in ("MINI_FIT_JS", "HOOK_FX_JS"):
             js = getattr(reel4, name)
             body = js.replace("<script>", "").replace("</script>", "").replace("__LABEL__", "x").replace("__THEME__", "red").replace("__FX__", "slam")
             with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as f:

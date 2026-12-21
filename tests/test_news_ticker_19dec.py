@@ -14,7 +14,7 @@ CFG = json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))
 class Ticker(unittest.TestCase):
     def test_designs_and_place(self):
         import reel4
-        self.assertEqual(set(reel4.NEWS_TK_DESIGNS), {"A", "FULL", "FULLG", "ST"})
+        self.assertEqual(set(reel4.NEWS_TK_DESIGNS), {"A", "FULL", "FULLG"})
         self.assertIn("top:1584px", reel4.NEWS_TK_CSS)       # under the captions, above Instagram's caption area (1650)
         self.assertIn("left:64px;right:64px", reel4.NEWS_TK_CSS)
         self.assertIn("t>=D.end_t", reel4.NEWS_TK_JS)        # gone on the end card

@@ -19,7 +19,6 @@ class LongText(unittest.TestCase):
     def test_wired(self):
         self.assertIn('spec = dict(spec, cat=short_cat(spec["cat"]))', SRC)
         self.assertIn('body{--hookbot:1170}', SRC)
-        self.assertIn("if(act&&mini.scrollHeight>mini.clientHeight+f*0.6){while(f>22", SRC)
 
 
 if __name__ == "__main__":

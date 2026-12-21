@@ -49,20 +49,9 @@
           "ta": "மேல் கீழ் சிவப்பு band, நடுவில் படம்",
           "on": true
       },
-      "PC": {
-          "letter": "F",
-          "name": "Photo Card",
-          "ta": "சாய்ந்த போட்டோ கார்டு, கார்டு விழும்",
-          "on": true
-      },
-      "ST": {
-          "letter": "G",
-          "name": "Studio",
-          "ta": "TV studio, சுற்றும் ஒளிக்கதிர், ticker; background நிறம் செய்தி வகைப்படி",
-          "on": true
-      }, "PCUT": {"letter": "H", "name": "Power Cut", "ta": "மின் தடை செய்திக்கு மட்டும்: மஞ்சள்-கருப்பு எச்சரிக்கை, பகுதிகள் ticker", "on": true}
+      "PCUT": {"letter": "H", "name": "Power Cut", "ta": "மின் தடை செய்திக்கு மட்டும்: மஞ்சள்-கருப்பு எச்சரிக்கை, பகுதிகள் ticker", "on": true}
   },
-  "reel_rotation": ["A", "FULL", "FULLG", "D", "E", "PC", "ST"],
+  "reel_rotation": ["A", "FULL", "FULLG", "D", "E"],
   "reel_rotation_note": "owner 18 Dec: reels alternate these designs (never the same twice in a row); a power cut stays A",
   "reel_ai_tag": true,
   "reel_ai_tag_note": "owner 11 Dec: a small 'AI Illustration' label under the logo on news reels whose picture the AI made (the picture's link carries #ai); real photos, the owner's pictures and the plain background never get it. false switches it off.",

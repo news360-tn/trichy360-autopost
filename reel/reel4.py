@@ -200,128 +200,7 @@ body::before{display:none}
 #foot{bottom:52px !important}
 .pic{top:374px;height:978px}      /* owner 19 Dec: the picture sits in the window between the bands (30 px under each band for the camera moves) */
 """
-# owner 19 Dec: the 6th live design PC (Photo Card) - the picture in a white photo card, tilted a little, yellow tape, on red;
-# no text over the picture (the 5W facts are written on the card's white strip), the card drops in at each new picture
-STYLES["PC"] = STYLES["D"] + """
-body{background:#D7191F !important}#stage{z-index:1 !important;background:#D7191F !important}
-body::after,body::before{display:none !important}
-#stage::before{content:"";position:absolute;left:110px;right:auto;top:452px;width:860px;height:920px;bottom:auto;z-index:6;background:none;
-  border-style:solid;border-color:#fff;border-width:28px 28px 156px 28px;box-sizing:border-box;transform:rotate(-3deg);
-  box-shadow:0 0 0 2400px #D7191F, inset 0 0 0 2px rgba(0,0,0,.08)}
-#stage::after{content:"";position:absolute;left:400px;top:422px;width:280px;height:64px;right:auto;bottom:auto;z-index:7;border:0;
-  background:#FFD233;transform:rotate(-7deg);box-shadow:0 4px 10px rgba(0,0,0,.25);opacity:.96}
-.pic{top:414px !important;height:990px !important}
-#hdr .nm{color:#fff !important;text-shadow:0 4px 0 rgba(110,0,0,.5) !important}
-#hdr .sub{color:#fff !important}#hdr .sub .tag{background:#FFD233 !important;color:#0A0A0A !important}#hdr .src{background:#fff !important;color:#0A0A0A !important}
-#pin{top:318px !important;background:none !important;box-shadow:none !important;padding:0 !important;border:0 !important;color:#fff !important;font:800 40px/1.2 'BT','NST' !important;text-shadow:0 3px 0 rgba(110,0,0,.5) !important}
-#pin .ic{color:#FFD233 !important}
-#pin{max-width:830px !important}#pin span{max-width:750px !important}
-#mini{top:1236px !important;left:160px !important;right:200px !important;background:none !important;color:#0A0A0A !important;border:0 !important;box-shadow:none !important;
-  padding:0 !important;font:800 38px/1.18 'BT','NST' !important;text-align:center !important;transform:rotate(-3deg);-webkit-line-clamp:3 !important}      /* owner 19 Dec: the strip's line ended in ... - 3 smaller lines fit the strip */
-#hook{top:1440px;left:64px;right:170px}      /* owner 19 Dec: more room under the card; no !important: the long-headline fit moves it with an inline top */
-body{--h1max:84;--h1min:40;--h2min:34;--hookbot:1650}#hook::before{font-size:30px !important}#hook .h2{font-size:40px}      /* owner 19 Dec review: a long headline takes 2 lines, not a tiny zoom */
-#hook::before{background:#FFD233 !important;color:#0A0A0A !important;box-shadow:0 4px 0 rgba(110,0,0,.45) !important}
-#hook .h1{color:#FFD233 !important;line-height:1.15 !important;text-shadow:0 5px 0 rgba(110,0,0,.55) !important}
-#hook .h2{background:#fff !important;color:#0A0A0A !important;border-left-color:#FFD233 !important;box-shadow:0 6px 0 rgba(110,0,0,.45) !important}
-#cap{top:1468px !important;left:80px !important;right:170px !important;height:172px !important}
-.ph{color:#fff !important;text-shadow:0 5px 0 rgba(110,0,0,.55) !important}
-.ph span.on{color:#0A0A0A !important;background:#FFD233 !important;text-shadow:none !important;box-shadow:0 5px 0 rgba(110,0,0,.45) !important}
-.card,#sum{visibility:hidden !important}
-"""
-# the card drops in (short fall, small zoom, a soft bounce) at every new picture; the card's white strip shows the news line, or the
-# 5W fact of the sentence being read (so nothing is written over the picture)
-PC_JS = """<script>(function(){const old=window.renderAt;const ch=[0];const mini=document.getElementById('mini');let orig=mini.innerHTML;
-D.shots.forEach((s,i)=>{if(i>0&&s.img!==D.shots[i-1].img)ch.push(s.a)});
-const HL=()=>[...document.querySelectorAll('#hook .h1,#hook .h2')].map(x=>x.textContent.trim()).filter(Boolean).join(': '),E2=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-function bounce(x){if(x<0.6){const u=x/0.6;return u*u}const u=(x-0.6)/0.4;return 1-0.03*Math.sin(Math.PI*u)}
-window.renderAt=function(t){old(t);try{let tc=0;for(const c of ch)if(c<=t)tc=c;
- const u=Math.max(0,Math.min(1,(t-tc)/0.42)), st=document.getElementById('stage');
- let act=null; document.querySelectorAll('.card').forEach(c=>{if(parseFloat(c.style.opacity||0)>0.4)act=c});
- if(act){const lb=act.querySelector('.lb'),vl=act.querySelector('.vl');
-  mini.innerHTML='<span style="color:#D7191F">'+(lb?lb.textContent:'')+': </span>'+(vl?vl.textContent:'');}
- else if(mini.innerHTML!==orig) mini.innerHTML=orig;
- if(mini.dataset.fit!==mini.innerHTML){let f=38;mini.style.setProperty('font-size',f+'px','important');while(f>28&&mini.scrollHeight>mini.clientHeight+f*0.6){f-=2;mini.style.setProperty('font-size',f+'px','important')}if(mini.scrollHeight>mini.clientHeight+f*0.6){const lb=mini.querySelector('span');if(lb&&act)lb.remove();else{orig=E2(HL());mini.innerHTML=orig;}f=38;mini.style.setProperty('font-size',f+'px','important');while(f>28&&mini.scrollHeight>mini.clientHeight+f*0.6){f-=2;mini.style.setProperty('font-size',f+'px','important')}}if(!act&&mini.scrollHeight>mini.clientHeight+f*0.6){orig=E2((document.querySelector('#hook .h1')||{textContent:''}).textContent.trim());mini.innerHTML=orig;f=38;mini.style.setProperty('font-size',f+'px','important');while(f>28&&mini.scrollHeight>mini.clientHeight+f*0.6){f-=2;mini.style.setProperty('font-size',f+'px','important')}}if(act&&mini.scrollHeight>mini.clientHeight+f*0.6){while(f>22&&mini.scrollHeight>mini.clientHeight+f*0.6){f-=2;mini.style.setProperty('font-size',f+'px','important')}}mini.dataset.fit=mini.innerHTML}
- if(t>=D.end_t){st.style.transform='';mini.style.removeProperty('opacity');mini.style.setProperty('transform','rotate(-3deg)','important');return}
- mini.style.setProperty('opacity','1','important');
- st.style.transformOrigin='50% 45%';
- st.style.transform=u<1?'translateY('+(-90*(1-bounce(u))).toFixed(1)+'px) scale('+(1-0.12*(1-u)).toFixed(3)+') rotate('+((1-u)*-7).toFixed(2)+'deg)':'';
- mini.style.transformOrigin='50% -378px';
- mini.style.setProperty('transform',((st.style.transform||'')+' rotate(-3deg)').trim(),'important');
-}catch(e){}};})();</script>"""
-# owner 19 Dec: the 7th live design ST (Studio) - a TV studio with turning light rays (background colour by the kind of news), the picture on a gold-framed screen, glossy news card, ticker
-_GL = "linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,0) 50%,rgba(0,0,0,.12))"
-STYLES["ST"] = """
-body{--acc:#D7191F !important;--yellow:#FFD233;--navy:#0A2A66;--h1max:150;--h1min:40;--h2min:34;--hookbot:1545;
-  --s1:#F0412F;--s2:#B10F1A;--s3:#5A0610;--sg:#FF8A3D;--sa:#D7191F;
-  background:radial-gradient(ellipse at 50% 32%,var(--s1) 0%,var(--s2) 50%,var(--s3) 100%) !important}
-body.st-blue{--s1:#2F86F0;--s2:#0F43A8;--s3:#061A4A;--sg:#3DC6FF}
-body.st-green{--s1:#2FB85A;--s2:#0B7030;--s3:#043516;--sg:#C8FF5C}
-body.st-maroon{--s1:#B8324E;--s2:#701024;--s3:#2E040C;--sg:#FFB347}
-body.st-purple{--s1:#9450EE;--s2:#5320A6;--s3:#22084A;--sg:#FF6FD8}      /* owner 19 Dec: only the background follows the kind of news; the news parts stay red / yellow / gold / white / navy */
-body::before{content:"";position:absolute;inset:0;z-index:0;background:repeating-conic-gradient(from var(--r,0deg) at 50% 32%,rgba(255,255,255,.07) 0 5deg,rgba(255,255,255,0) 5deg 13deg)}
-body::after{content:"";position:absolute;left:140px;right:140px;top:560px;height:560px;border-radius:50%;background:var(--sg);filter:blur(120px);opacity:.5;z-index:0}
-#stage{z-index:1;background:none !important;clip-path:inset(470px 96px 770px 96px round 12px)}
-.pic{top:450px !important;height:720px !important}
-#shade{inset:auto;left:96px;right:96px;top:470px;bottom:auto;height:680px;background:linear-gradient(115deg,rgba(255,255,255,.16),rgba(255,255,255,0) 32%) !important;
-  border:10px solid #F2B705;border-radius:14px;box-shadow:0 0 0 4px #fff,0 30px 70px rgba(0,0,0,.5);box-sizing:border-box;width:auto}
-#ailbl{top:494px !important;right:122px !important}
-#hdr{left:96px !important}#plogo{right:96px !important}      /* owner 19 Dec: Instagram's full-screen view cuts about 40 px off each side */      /* owner 19 Dec: the AI Illustration label in the screen's corner, no LIVE */
-#pin{display:none !important}      /* owner 19 Dec: the place goes in the tab beside the label */
-#hdr .nm{font:800 54px/1.05 'BT','NST';color:#fff;text-shadow:0 3px 10px rgba(0,0,0,.4)}
-#hdr .sub{color:#fff;text-shadow:none}#hdr .sub .tag{background:#FFD233;color:#B10F1A}#hdr .src{color:#0A0A0A;background:#fff}
-#plogo{border:6px solid #F2B705;box-shadow:0 0 30px rgba(242,183,5,.55)}
-#pin{top:318px;background:none;color:#fff;border-radius:0;border:0;padding:0;box-shadow:none;font:800 40px/1.2 'BT','NST';text-shadow:0 3px 8px rgba(0,0,0,.35)}#pin .ic{color:#FFD233}
-#mini,.card,#sum{display:none !important}
-#hook{top:1180px;left:96px;right:96px}      /* owner 19 Dec: as wide as the picture; the text keeps 110 px clear of Instagram's like / share buttons */
-#hook .sttab{display:flex;align-items:stretch;max-width:calc(100% - 90px)}
-#hook .sttab .a{display:inline-block;background:""" + _GL + """,linear-gradient(90deg,#FFD233,#FFB800);color:var(--sa);font:900 38px/1 'CT','BT';padding:16px 40px 8px 24px;clip-path:polygon(0 0,100% 0,90% 100%,0 100%);white-space:nowrap}
-#hook .sttab .b{display:inline-flex;align-items:center;gap:10px;margin-left:-16px;background:""" + _GL + """,var(--sa);color:#fff;font:800 30px/1 'BT','NST';padding:16px 30px 8px 30px;clip-path:polygon(6% 0,100% 0,94% 100%,0 100%);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:540px}
-#hook .h1{display:block;font:800 62px/1.15 'BT','NST';-webkit-text-stroke:0;text-shadow:none;color:#0A2A66;background:""" + _GL + """,rgba(255,255,255,.97);padding:20px 28px 10px;border-left:16px solid var(--sa);border-radius:0 22px 0 0;padding-right:110px !important;box-shadow:0 20px 50px rgba(0,0,0,.4)}
-#hook .h2{display:block;margin:0;border-radius:0 0 22px 22px;background:""" + _GL + """,linear-gradient(90deg,#0A2A66,#1E4FB0);color:#FFD233;font:800 42px/1.2 'BT','NST';padding:12px 28px 6px;box-shadow:0 20px 50px rgba(0,0,0,.4);border-left:16px solid #FFD233;padding-right:110px !important}
-#cap{left:96px;right:96px;top:1200px;height:360px}
-.ph{text-align:left;-webkit-text-stroke:0;text-shadow:none;font:800 64px/1.3 'BT','NST';color:#0A2A66;background:""" + _GL + """,rgba(255,255,255,.97);padding:30px 34px 22px;min-height:280px;box-sizing:border-box;border-left:16px solid var(--sa);border-radius:0 22px 22px 22px;padding-right:110px !important;box-shadow:0 20px 50px rgba(0,0,0,.4)}
-.ph span.on{color:var(--sa);background:#FFD233;padding:0 8px;border-radius:6px}
-#sttk{position:absolute;left:96px;right:96px;top:1584px;height:60px;border-radius:0 0 12px 12px;z-index:28;display:flex;align-items:center;overflow:hidden;background:""" + _GL + """,linear-gradient(90deg,#B5121B,#D7191F);border-top:4px solid #FFD233;box-shadow:0 10px 30px rgba(0,0,0,.45)}
-#sttk .stnm{position:relative;visibility:visible;z-index:2;flex:none;height:100%;background:""" + _GL + """,#0A2A66;color:#fff;font:900 28px/56px 'BT','NST';padding:0 18px;box-shadow:6px 0 10px rgba(0,0,0,.35)}
-#sttk .tx{position:relative;z-index:1;white-space:nowrap;color:#fff;font:800 30px/56px 'BT','NST';padding-left:20px}
-#end{background:radial-gradient(ellipse at 50% 40%,var(--s1),var(--s3));z-index:44}#end .fol{background:#FFD233;color:#B10F1A}#end .e2{background:#fff;color:var(--sa)}#end .e3{color:#FFD233}#end .e4,#end .e5{background:#fff;color:#0A2A66}
-"""
-ST_JS = """<script>(function(){const old=window.renderAt;
-const mini=(document.getElementById('mini')||{}).textContent||'';const pin=(document.querySelector('#pin span')||{}).textContent||'';
-const facts=[...document.querySelectorAll('.card')].map(c=>{const l=c.querySelector('.lb'),v=c.querySelector('.vl');return (l?l.textContent+': ':'')+(v?v.textContent:'')});
-const items=[mini].concat(facts).filter(x=>x&&x.trim());const line=items.join('  •  ')+'  •  ';
-const tk=document.createElement('div');tk.id='sttk';tk.innerHTML='<div class="stnm">'+(document.querySelector('#hdr .nm')||{}).textContent+'</div><div class="tx"></div>';
-document.body.appendChild(tk);
-const hk=document.getElementById('hook');if(hk){const tb=document.createElement('div');tb.className='sttab';tb.innerHTML='<span class="a">__LABEL__</span>'+(pin?'<span class="b">📍 '+pin.split(',')[0].trim().split(/ +/).slice(0,2).join(' ').replace(/</g,'&lt;')+'</span>':'');hk.insertBefore(tb,hk.firstChild);window.__stfit=function(){const bb=tb.querySelector('.b');if(bb){let w=bb.textContent.replace('📍 ','').split(' ');const ov=()=>bb.scrollWidth>bb.clientWidth+2||tb.scrollWidth>tb.clientWidth+2;while(w.length>1&&ov()){w.pop();bb.textContent='📍 '+w.join(' ');}if(ov())bb.remove();}};}const tx=tk.querySelector('.tx');tx.textContent=line+line+line+line;
-document.body.classList.add('st-__THEME__');
-window.renderAt=function(t){old(t);try{
- if(window.__stfit)window.__stfit();
- document.body.style.setProperty('--r',(t*12).toFixed(2)+'deg');
- const w=tx.scrollWidth/4||1; tx.style.transform='translateX('+(-((t*120)%w)).toFixed(1)+'px)';
- tk.style.opacity=t<D.end_t?1:0;
-}catch(e){}};})();</script>"""
 ST_IMPORTANT = ("விபத்து", "குற்ற", "மின்தடை", "மின் தடை", "எச்சரிக்கை", "வானிலை", "காவல்", "உயிரிழ", "கொலை", "திருட்டு", "தீ ")
-
-
-ST_THEMES = (("green", ("விவசாய", "வேளாண்", "விவசாயி", "பயிர்", "கால்நடை", "சுற்றுச்சூழல்", "மரம்", "நீர்நிலை", "ஏரி", "குளம்")),
-             ("maroon", ("கோவில்", "கோயில்", "ஆன்மீக", "திருவிழா", "பக்தர்", "கும்பாபிஷேக", "தேர்", "கலாச்சார", "பண்டிகை")),
-             ("purple", ("விளையாட்டு", "கிரிக்கெட்", "சினிமா", "திரைப்பட", "பொழுதுபோக்கு", "போட்டி", "கலை")),
-             ("blue", ("கல்வி", "பள்ளி", "கல்லூரி", "தேர்வு", "அரசு", "அறிவிப்பு", "வேலைவாய்ப்பு", "மாநகராட்சி", "சுகாதார", "மருத்துவ", "தொழில்நுட்ப", "போக்குவரத்து", "ரயில்", "பேருந்து", "திட்ட")))
-
-
-def st_theme(spec):
-    """owner 19 Dec: Studio in 4-5 colours - red for urgent news, green farming, maroon temple, purple sport / cinema, blue public notices"""
-    cat = str((spec or {}).get("cat") or "")
-    if any(k in cat for k in ST_IMPORTANT):
-        return "red"
-    text = cat + " " + str((spec or {}).get("hl1") or "")
-    for name, keys in ST_THEMES:
-        if any(k in cat for k in keys):
-            return name
-    for name, keys in ST_THEMES:
-        if any(k in text for k in keys):
-            return name
-    return "red"
 
 
 def st_label(spec):
@@ -335,7 +214,7 @@ def st_label(spec):
 
 
 # owner 19 Dec: in D and E the headline and the captions share the footer band - captions wait until the headline is gone
-HOOK_CLEAN = {"A", "D", "E", "FULL", "FULLG", "PC", "ST"}      # owner 19 Dec night: one thing on screen at a time - A too;      # owner 19 Dec review: a long FULL / FULLG headline ran into the captions
+HOOK_CLEAN = {"A", "D", "E", "FULL", "FULLG"}      # owner 19 Dec night: one thing on screen at a time - A too;      # owner 19 Dec review: a long FULL / FULLG headline ran into the captions
 
 
 
@@ -368,12 +247,12 @@ def reel_style(spec):
 
 
 # owner 19 Dec night: the design suits the news (mood from newsmusic.mood_for - the same mood the music takes):
-#   death / condolence  -> calm, sober designs (white window D, card PC, soft FULLG) - never the loud red ones
-#   crime / accident    -> urgent red designs (FULL, ST studio, E)
-#   camp / jobs / scheme-> clear "information" designs (D, PC, ST, FULLG)
+#   death / condolence  -> calm, sober designs (white window D, soft FULLG) - never the loud red ones
+#   crime / accident    -> urgent red designs (FULL, E, A)
+#   camp / jobs / scheme-> clear "information" designs (D, FULLG, A)
 #   the rest            -> every design takes turns; a power cut keeps its own design H (A + the power-cut look)
 # poster/config.json "design_fit" {mood: [letters]} overrides a list; "design_fit": false turns the matching off
-DESIGN_FIT = {"gentle": ["D", "PC", "FULLG"], "serious": ["FULL", "ST", "E", "A"], "info": ["D", "PC", "ST", "FULLG", "A"]}
+DESIGN_FIT = {"gentle": ["D", "FULLG"], "serious": ["FULL", "E", "A"], "info": ["D", "FULLG", "A"]}
 
 
 def design_mood(spec):
@@ -403,7 +282,7 @@ def fit_pool(pool, spec, cfg):
     return got or pool
 
 
-WINDOW_DESIGNS = ("D", "E", "PC", "ST")      # owner 19 Dec: PC shows the middle of the picture in a wide card
+WINDOW_DESIGNS = ("D", "E")      # owner 19 Dec: PC shows the middle of the picture in a wide card
 _KEEP = set()      # specs whose design A must stay (power cut, no power-cut test)
 
 
@@ -1325,7 +1204,7 @@ def short_place(loc, most=34):
 
 # ---- owner 19 Dec night: a TV-style news ticker under A / FULL / FULLG with this news's OWN details only (never another news),
 #      and the power-cut design H (letter H in config "reel_designs" "PCUT"): on A, hazard stripes, a black-and-yellow badge, a ticker of the areas
-NEWS_TK_DESIGNS = ("A", "FULL", "FULLG", "ST")
+NEWS_TK_DESIGNS = ("A", "FULL", "FULLG")
 NEWS_TK_CSS = """
 #nwtk{position:absolute;left:64px;right:64px;top:1584px;height:60px;z-index:28;display:flex;align-items:center;overflow:hidden;border-radius:10px;background:linear-gradient(90deg,#8E0C14,#C8161E);border-top:4px solid #FFD233;box-shadow:0 10px 28px rgba(0,0,0,.45);opacity:0}
 #nwtk .lb{position:relative;z-index:2;flex:none;height:100%;display:flex;align-items:center;background:linear-gradient(180deg,#FFE066,#FFC400);color:#B10F1A;font:900 27px/1 'BT','NST';padding:4px 20px 0 18px;box-shadow:6px 0 12px rgba(0,0,0,.35);white-space:nowrap}
@@ -1446,11 +1325,9 @@ def build_html(spec, *a, **k):
         html_ = html_.replace("</style>", "body{--hookbot:1170}</style>", 1)
     if html_.count("</body>") == 1:      # owner 19 Dec: the headline's way in takes turns
         html_ = html_.replace("</body>", HOOK_FX_JS.replace("__FX__", hook_fx(spec)) + "</body>", 1)
-    if st == "PC" and html_.count("</body>") == 1:
-        html_ = html_.replace("</body>", PC_JS + "</body>", 1)
-    if st in ("D", "E", "PC") and html_.count("</style>") >= 1:      # owner 19 Dec: the label says the kind of news, not always முக்கியச் செய்தி
+    if st in ("D", "E") and html_.count("</style>") >= 1:      # owner 19 Dec: the label says the kind of news, not always முக்கியச் செய்தி
         html_ = html_.replace("</style>", '#hook::before{content:"' + re.sub(r'["\\<>]', "", st_label(spec)) + '"}</style>', 1)
-    if st != "PC" and html_.count("</body>") == 1:      # owner 19 Dec audit: a long one-line story got a smaller font, never a cut line
+    if html_.count("</body>") == 1:      # owner 19 Dec audit: a long one-line story got a smaller font, never a cut line
         html_ = html_.replace("</body>", MINI_FIT_JS + "</body>", 1)
     try:      # owner 19 Dec night: the TV ticker (other news; on a power cut its areas) and the power-cut design H
         cfg_ = _cfg_all()
@@ -1460,17 +1337,13 @@ def build_html(spec, *a, **k):
         if st in NEWS_TK_DESIGNS and news_ticker_on(cfg_) and html_.count("</body>") == 1:
             sents_ = a[1] if len(a) > 1 else (spec.get("sentences") or [])
             items = (cut_areas(spec, sents_) or own_details(spec, sents_)) if cut_ else own_details(spec, sents_)
-            if st != "ST" and items:      # Studio has its own ticker (this news's facts)
+            if items:
                 lab = "மின் தடை பகுதிகள்" if cut_ else "செய்தி சுருக்கம்"
                 html_ = html_.replace("</style>", NEWS_TK_CSS + "#mini{display:none !important}" + ("#cap{top:1350px !important;height:200px !important}body{--hookbot:1560 !important}" if st in ("FULL", "FULLG") else "") + "</style>", 1)
                 html_ = html_.replace("</body>", NEWS_TK_JS.replace("__LIST__", json.dumps(items, ensure_ascii=False)).replace("__PC__", "true" if cut_ else "false")
                                       .replace("__LABEL__", E(lab)).replace("__SPEED__", "115" if cut_ else "125") + "</body>", 1)
     except Exception as e:
         print("news ticker skipped:", str(e)[:120])
-    if st == "ST" and html_.count("</style>") >= 1:      # Studio shows the place in its tab - no place card over the header
-        html_ = html_.replace("</style>", "#lvmap{display:none !important}</style>", 1)
-    if st == "ST" and html_.count("</body>") == 1:
-        html_ = html_.replace("</body>", ST_JS.replace("__LABEL__", E(st_label(spec))).replace("__THEME__", os.environ.get("ST_THEME") or st_theme(spec)) + "</body>", 1)
     return html_
 
 

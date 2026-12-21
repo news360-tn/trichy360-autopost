@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT / "reel"))
 class OneFocus(unittest.TestCase):
     def test_headline_alone(self):
         import reel4
-        self.assertTrue({"A", "FULL", "FULLG", "D", "E", "PC", "ST"} <= set(reel4.HOOK_CLEAN))
+        self.assertTrue({"A", "FULL", "FULLG", "D", "E"} <= set(reel4.HOOK_CLEAN))
 
     def test_ticker_after_headline(self):
         import reel4

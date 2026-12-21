@@ -18,7 +18,7 @@ SRC = (ROOT / "reel" / "reel4.py").read_text(encoding="utf-8")
 
 class Config(unittest.TestCase):
     def test_five_designs_in_order(self):
-        self.assertEqual(CFG["reel_rotation"], ["A", "FULL", "FULLG", "D", "E", "PC", "ST"])
+        self.assertEqual(CFG["reel_rotation"], ["A", "FULL", "FULLG", "D", "E"])
 
 
 @unittest.skipIf(reel4 is None, "reel4 could not be imported")
@@ -50,7 +50,7 @@ class Designs(unittest.TestCase):
         self.assertIn("border-bottom:10px solid #F2B705", reel4.STYLES["E"])
 
     def test_captions_wait_for_headline(self):
-        self.assertEqual(reel4.HOOK_CLEAN, {"A", "D", "E", "FULL", "FULLG", "PC", "ST"})      # owner 19 Dec night: A too (one thing at a time)
+        self.assertEqual(reel4.HOOK_CLEAN, {"A", "D", "E", "FULL", "FULLG"})      # owner 19 Dec night: A too (one thing at a time)
         self.assertIn("(!D.clean_hook||t>=D.hook_end-0.05)", SRC)
         self.assertRegex(SRC, r"    style = [^\n]*\n    if style in HOOK_CLEAN:[^\n]*\n        data = data\[:-1\] \+ ', \"clean_hook\": true}'")
         for base in ({"a": 1}, {"a": 1, "clean_hook": False}):
@@ -77,8 +77,7 @@ class Rotation(unittest.TestCase):
     def test_all_five_take_turns(self):
         self.assertEqual(self._next("FULLG"), "D")
         self.assertEqual(self._next("D"), "E")
-        self.assertEqual(self._next("E"), "PC")
-        self.assertEqual(self._next("PC"), "ST")
+        self.assertEqual(self._next("E"), "A")      # owner 21 Dec: only A, B, C, D, E take turns
 
     def test_power_cut_still_a(self):
         cut = {"cat": "மின் தடை", "mini": "நாளை மின் தடை", "hook": ["மின் தடை", "காலை 9 முதல் மாலை 5 வரை"]}
