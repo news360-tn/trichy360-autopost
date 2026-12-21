@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-21T16:33+05:30",
- "posts_measured": 601,
+ "updated": "2026-12-21T20:33+05:30",
+ "posts_measured": 604,
  "topic_weight": {
-  "accident": 0.91,
-  "crime": 0.98,
-  "power_cut": 1.41,
-  "civic": -0.37,
+  "accident": 0.9,
+  "crime": 1.04,
+  "power_cut": 1.4,
+  "civic": -0.39,
   "education": -0.34,
-  "sports_culture": -0.26,
-  "politics": -0.09,
-  "weather": -0.47,
-  "temple": -0.2,
+  "sports_culture": -0.27,
+  "politics": -0.1,
+  "weather": -0.5,
+  "temple": -0.16,
   "poultry_agri": -0.5,
   "jobs": 1.5
  },
@@ -32,12 +32,12 @@
   "accident": 45,
   "crime": 141,
   "power_cut": 39,
-  "civic": 69,
+  "civic": 70,
   "education": 28,
   "sports_culture": 8,
   "politics": 75,
-  "weather": 14,
-  "temple": 65,
+  "weather": 15,
+  "temple": 66,
   "poultry_agri": 39,
   "jobs": 6
  },
@@ -60,8 +60,8 @@
   "crime"
  ],
  "weak_topics": [
-  "poultry_agri",
-  "weather"
+  "weather",
+  "poultry_agri"
  ],
  "engine": {
   "topic": {
@@ -554,20 +554,20 @@
   ],
   "ratio": {
    "politics": 0.71,
-   "weather": 1.12,
+   "weather": 1.02,
    "temple": 0.63,
-   "civic": 0.8,
+   "civic": 0.78,
    "crime": 2.34,
-   "accident": 1.36,
+   "accident": 1.41,
    "power_cut": 2.28,
    "poultry_agri": 0.69,
    "education": 0.71
   },
   "n": {
    "politics": 54,
-   "weather": 13,
-   "temple": 53,
-   "civic": 58,
+   "weather": 14,
+   "temple": 54,
+   "civic": 59,
    "crime": 98,
    "other": 48,
    "accident": 41,
@@ -577,7 +577,7 @@
    "sports_culture": 6,
    "jobs": 3
   },
-  "page_median": 676.5,
+  "page_median": 676.0,
   "days": 30,
   "min_ratio": 1.5,
   "min_n": 8
