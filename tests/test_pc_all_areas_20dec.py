@@ -68,7 +68,7 @@ class PowerCutAllAreas20Dec(unittest.TestCase):
         src = (ROOT / "research_free" / "collect.py").read_text(encoding="utf-8")
         i = src.index("            res = run.write(art, today)\n")
         j = src.index("res = cut_complete(art, res, ", i)
-        self.assertLess(j - i, 400)
+        self.assertLess(j - i, 900)      # owner 21 Dec: the code-writer rescue (cut_rescue) sits between the writer and the check
         h = src[src.index("def cut_complete("):]
         h = h[:h.index("\ndef ")]
         self.assertIn("complete_story(art, res[0]", h)
