@@ -88,34 +88,34 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-21 | `96815e8` | Power cut duplicate guard: a held story that never posted does not count as filed (RN-1335 blocked Coimbatore's 21 Dec cut all of 20 Dec); 'EB' is spoken as இ.பி. |
-| 2026-12-21 | `c2efb85` | stories shared / Instagram pause |
-| 2026-12-21 | `76c151c` | stories shared / Instagram pause |
-| 2026-12-21 | `b0a10bc` | Power cut voice (owner 21 Dec 09:00): '<district> <main area> பகுதியில் <day> மின்தடை.', then the time, reason, substations and areas; '🕘 <time>: a, b' lists are read (RN-1374 kept the writer's voice); a main area is always picked |
-| 2026-12-21 | `886873c` | stories shared / Instagram pause |
-| 2026-12-21 | `cb8cb9d` | powercut: notices written |
-| 2026-12-21 | `0918fd3` | stories shared / Instagram pause |
-| 2026-12-21 | `f5d7d1b` | stories shared / Instagram pause |
-| 2026-12-21 | `d1af52e` | stories shared / Instagram pause |
-| 2026-12-21 | `f17394c` | facebook RN-616 |
-| 2026-12-21 | `5360aa6` | posted RN-616 |
-| 2026-12-21 | `c376f2d` | stories shared / Instagram pause |
-| 2026-12-21 | `7bab665` | facebook RN-613 |
-| 2026-12-21 | `149dab7` | posted RN-613 |
-| 2026-12-21 | `b701591` | pick: written and posted |
-| 2026-12-21 | `37c68c3` | stories shared / Instagram pause |
-| 2026-12-21 | `88ba653` | pick: picked news saved |
-| 2026-12-21 | `0b5162d` | stories shared / Instagram pause |
-| 2026-12-21 | `85a2c0f` | pick: picked news saved |
-| 2026-12-21 | `af17427` | pick: list sent |
-| 2026-12-21 | `d626f22` | stories shared / Instagram pause |
-| 2026-12-21 | `1c8fa6d` | Power cut voice (owner 21 Dec): '<main area> பகுதியில் நாளை, டிசம்பர் N அன்று, <time> மின்தடை.', reason, then substation by substation every area; no bracket part spoken; '🔋 <substation>:' lines read; a notice with several times shows none in the headline |
-| 2026-12-21 | `0be9fee` | autofix: corrected held news |
-| 2026-12-21 | `282aa78` | stories shared / Instagram pause |
-| 2026-12-21 | `e740f86` | stories shared / Instagram pause |
-| 2026-12-21 | `4b8a168` | stories shared / Instagram pause |
-| 2026-12-21 | `57c8a60` | stories shared / Instagram pause |
-| 2026-12-21 | `17d3359` | stories shared / Instagram pause |
-| 2026-12-21 | `9737934` | Reel place card: never above the place row (power-cut reels have no fact cards, the card sat on the logo/date header) |
-| 2026-12-21 | `4a952ea` | Power cut template: keep the notice's whole 'பகுதிகள்:' list (Erode RN-903 kept 2 of 30) and name the substation in voice and caption |
+| 2026-12-21 | `bb76197` | Reels: only designs A, B, C, D, E stay; Photo Card (PC) and Studio (ST) removed from code, config, rotation and tests |
+| 2026-12-21 | `f36eb52` | stories shared / Instagram pause |
+| 2026-12-21 | `ead8228` | autofix: corrected held news |
+| 2026-12-21 | `899c595` | stories shared / Instagram pause |
+| 2026-12-21 | `8382e1e` | stories shared / Instagram pause |
+| 2026-12-21 | `d0d789a` | stories shared / Instagram pause |
+| 2026-12-21 | `2d8b9e8` | stories shared / Instagram pause |
+| 2026-12-21 | `7bf5ed9` | powercut: notices written |
+| 2026-12-21 | `c7e0390` | stories shared / Instagram pause |
+| 2026-12-21 | `82a4907` | stories shared / Instagram pause |
+| 2026-12-21 | `b08612a` | stories shared / Instagram pause |
+| 2026-12-21 | `c268be5` | stories shared / Instagram pause |
+| 2026-12-21 | `ad13f25` | autofix: corrected held news |
+| 2026-12-21 | `ec05d24` | stories shared / Instagram pause |
+| 2026-12-21 | `213ce0d` | powercut: notices written |
+| 2026-12-21 | `6a257c5` | stories shared / Instagram pause |
+| 2026-12-21 | `14516e1` | stories shared / Instagram pause |
+| 2026-12-21 | `6e42b59` | stories shared / Instagram pause |
+| 2026-12-21 | `35a9fa1` | stories shared / Instagram pause |
+| 2026-12-21 | `972a452` | stories shared / Instagram pause |
+| 2026-12-21 | `a07b79e` | stories shared / Instagram pause |
+| 2026-12-21 | `b97cbc8` | powercut: notices written |
+| 2026-12-21 | `01ecd17` | stories shared / Instagram pause |
+| 2026-12-21 | `b1efb03` | stories shared / Instagram pause |
+| 2026-12-21 | `93e845b` | autofix: corrected held news |
+| 2026-12-21 | `00fc976` | stories shared / Instagram pause |
+| 2026-12-21 | `4724574` | stories shared / Instagram pause |
+| 2026-12-21 | `6d1a41d` | stories shared / Instagram pause |
+| 2026-12-21 | `61e85a9` | stories shared / Instagram pause |
+| 2026-12-21 | `b6f8d1a` | powercut: notices written |
 <!-- recent-changes:end -->
