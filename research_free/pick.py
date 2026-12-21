@@ -17,7 +17,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import allnews      # noqa: E402
+import allnews      # noqa
+import topicmix      # noqa: E402: E402
 
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 STATE = HERE / "archive" / "pick_state.json"
@@ -72,7 +73,7 @@ DECODE_FAIL_STOP = 4      # so many Google links in a row not decoded: Google is
 SEEN_HOURS = 60
 DROP_LOG_MAX = 40      # dropped links shown in a round's log (each link only the first time it is dropped)
 # a "no" that cannot change: such a SEARCH link is not opened again in a later round (a district-page link is still read every round)
-STABLE_DROPS = ("not Trichy district", "other district", "state-wide", "already posted", "same event already posted",
+STABLE_DROPS = ("politics", "not Trichy district", "other district", "state-wide", "already posted", "same event already posted",
                 "published before this window", "shop offer", "not Tamil", "feature", "editorial", "already listed")
 # owner 27 Nov: every AI writer was busy / over its quota (10 news lost on 25-26 Nov) - that is not the news's fault: it is offered
 # again in a later round, at most WRITER_RETRIES times (a real "no" - duplicate, other district, no text - still stays a "no")
@@ -394,6 +395,8 @@ def check_article(it, recent):
     it["_published"] = art.get("published") or ""
     if not title:
         return None, "no title"
+    if topicmix.dropped(title, (art.get("text") or "")[:220]):      # owner 21 Dec: political news is dropped - nothing is written for it (research_free/topicmix.py)
+        return None, "politics (dropped)"
     if len(collect.body_words(art)) < collect.HEADLINE_ONLY_MIN:
         return None, "only a headline"
     if not collect.tamil_source(art):
@@ -465,6 +468,8 @@ DEATH_WORDS = re.compile(r"உயிரிழ|பலி|சாவு|மரண�
 def auto_ok(it):
     """'' = may be picked automatically, else why not"""
     t = it.get("title") or ""
+    if topicmix.dropped(t):      # owner 21 Dec
+        return "politics - dropped"
     if AUTO_SKIP.search(t) and not (ATTEMPT_PROTEST.search(t) and not DEATH_WORDS.search(t)):      # owner 24 Nov: an attempt (nobody died) is news
         return "suicide / obituary - only when the owner ticks it"
     if AUTO_LOW.search(t):
@@ -474,6 +479,18 @@ def auto_ok(it):
         return collect.low_interest(t, it.get("url") or "")
     except Exception:
         return ""
+
+
+def day_slots_left(t):
+    """owner 21 Dec (topic mix): the places still to fill today from this round on, this round included (the PICK_ROUND_TOP counts of the
+    round times at or after this round's own time)"""
+    try:
+        slots = sorted((int(h), int(n)) for h, n in (x.split("=") for x in ROUND_TOP.split(",") if x.strip()))
+        hit = [h for h, n in slots if h <= t.hour]
+        cur = hit[-1] if hit else slots[-1][0]
+        return sum(n for h, n in slots if h >= cur)
+    except Exception:
+        return None
 
 
 def round_top(t):
@@ -686,6 +703,9 @@ def cmd_collect():
         if is_posted(it["url"], it["title"], recent):
             pool.pop(k)
             continue
+        if topicmix.dropped(it.get("title") or ""):      # owner 21 Dec: a political story listed before is dropped too
+            pool.pop(k)
+            continue
         # 1 Nov: a story listed before a filter existed (Puducherry news) must not come back as a leftover
         if allnews.other_district(it["title"]) or ("dinamalar.com" in it["url"] and "district-news-trichirappalli" not in it["url"]
                                                   and not (allnews.has_place(it["title"]) or allnews.has_place(it.get("summary", "")[:300]))):
@@ -793,6 +813,15 @@ def write_urls(urls, reserve=()):
     print("PICK_URLS=" + " ".join(urls))
 
 
+def _topics_of(pool, ids):
+    """owner 21 Dec (topic mix): {id: topic} of the news a round chose - the next rounds of the day count them (topicmix.day_topics_from_rounds)"""
+    try:
+        import learned
+        return {i: learned.topic(pool[i].get("title") or "") for i in ids if i in pool}
+    except Exception:
+        return {}
+
+
 def cmd_decide():
     st = load_state()
     rid, rnd = current_round(st)
@@ -833,6 +862,14 @@ def cmd_decide():
             items = [x for x in items if x not in old_]
         power = [x for x in items if x.get("power_cut")]      # a power cut is always written, on top of the round's count
         rest = [x for x in items if not x.get("power_cut")]
+        try:      # owner 21 Dec (topic mix, research_free/topicmix.py): this round's places go to crime / accident / civic / weather first, the weak topics keep a minimum
+            import learned as _lt
+            rest, _why = topicmix.arrange(rest, top, topicmix.day_topics_from_rounds(st.get("rounds"), at.astimezone(IST).strftime("%Y-%m-%d")),
+                                          lambda x: _lt.topic(x.get("title") or ""), lambda x: when(x.get("published")), day_slots_left(at))
+            for x_, w_ in zip(rest[:top], _why):
+                log(f"   topic mix: {w_} | {x_['title'][:60]}")
+        except Exception as e:
+            log("topic mix not applied:", str(e)[:120])
         extra = [x for x in rest[top:] if sc[x["id"]][2] >= EXTRA_WEIGHT][:EXTRA_MAX]      # more news people watch, beyond the count
         try:      # owner 13 Dec: every news of a MUST topic (most views on this page) is written this round, on top of the count - no leftovers
             import learned
@@ -869,7 +906,7 @@ def cmd_decide():
             except Exception as e:
                 log("could not mark the automatic pick on the page:", str(e)[:120])
     log(f"decided: {how} -> {len(chosen)} news to write and post")
-    rnd["decided"] = {"how": how, "ids": chosen, "at": now().isoformat()}
+    rnd["decided"] = {"how": how, "ids": chosen, "topics": _topics_of(pool, chosen), "at": now().isoformat()}
     rnd["written"] = sorted(set(rnd.get("written", [])) | set(chosen))
     for i in chosen:
         if i in pool:

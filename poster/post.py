@@ -451,6 +451,9 @@ def _skip_reason_base(row):
         ki = known_issues.problems(fixed)
         if ki:
             return f"known issue {ki[0][0]}: {ki[0][1]}"
+    pol = politics_hold(row)
+    if pol:      # owner 21 Dec: political news is not posted
+        return pol
     if link_hold(row):      # owner 21 Nov: every news only with its source link (an owner pick too - add the link to post it)
         return link_hold(row)
     if owner_picked(row):      # owner 17 Dec (Namakkal RN-1268: a 16 Dec cut posted on 17 Dec): a fast-lane power cut whose day is over is never posted
@@ -854,6 +857,32 @@ def is_must_topic(row):
         return False
 
 
+def is_boost_topic(row):
+    """owner 21 Dec: a crime / accident / civic / weather news is a reel of its own, never an item of the low-interest carousel
+    (research_free/topicmix.py boost topics)"""
+    try:
+        if str(ROOT / "research_free") not in sys.path:
+            sys.path.insert(0, str(ROOT / "research_free"))
+        import learned, topicmix
+        return bool(topicmix.on() and learned.topic(str(row.get("headline_ta") or "")) in (topicmix.cfg().get("boost") or {}))
+    except Exception:
+        return False
+
+
+def politics_hold(row):
+    """owner 21 Dec: political news is dropped (research_free/topicmix.py) - '' = fine, else why it is not posted. A news the owner started
+    or ticked by hand (is_manual / owner_ticked) still posts."""
+    try:
+        if is_manual(row) or owner_ticked(row):
+            return ""
+        if str(ROOT / "research_free") not in sys.path:
+            sys.path.insert(0, str(ROOT / "research_free"))
+        import topicmix
+        return "skipped: political news is dropped (topic_mix)" if topicmix.dropped(str(row.get("headline_ta") or "")) else ""
+    except Exception:
+        return ""
+
+
 def must_go(row):
     """owner 12 Dec: news 21-25 of the day only when it must go and will be viral - a power cut, or a news this page's insights engine rates
     high (high_signal). The writer's own 'High' label alone is not enough. owner 13 Dec: also a news of a MUST topic (is_must_topic)."""
@@ -992,7 +1021,7 @@ def carousel_type(row):
     if not cfg.get("on"):
         return ""
     try:
-        if (is_urgent(row) or is_priority_news(row) or is_power_cut(row) or is_must_topic(row) or is_manual(row) or owner_ticked(row)
+        if (is_urgent(row) or is_priority_news(row) or is_power_cut(row) or is_must_topic(row) or is_boost_topic(row) or is_manual(row) or owner_ticked(row)
                 or backend_format(row) or is_ready_reel(row) or any(collab_page(row, p) for p in pages_of(row))):
             return ""      # a news that invites a collaborator page (Rasipuram 360) keeps its own reel: the carousel has no collaborator
         import lowinterest

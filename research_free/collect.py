@@ -5,7 +5,7 @@ from pathlib import Path
 import requests
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import llm, run, allnews
+import llm, run, allnews, topicmix
 
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 BRIDGE_URL, BRIDGE_KEY = os.environ.get("BRIDGE_URL", ""), os.environ.get("BRIDGE_KEY", "")
@@ -1495,6 +1495,9 @@ def main():
         if low:      # owner 31 Oct: only news Instagram users watch is written (nothing opened, no model call)
             n["status"] = "not written: " + low
             continue
+        if n["status"] == "collected" and not n.get("manual") and topicmix.dropped(n["title"]):      # owner 21 Dec: political news is dropped (research_free/topicmix.py)
+            n["status"] = "not written: politics (dropped)"
+            continue
         if n["status"] == "collected" and (fresh(n["published"]) or _fr().power_cut_ahead(n["title"], n["published"])):
             queues[AREA].append(n)
         elif n["status"] == "collected" and any(w in (n.get("source") or "") for w in ("தினமணி", "தினமலர்")) and rechecks < 60:
@@ -1613,6 +1616,8 @@ def main():
         low = "" if n.get("manual") else low_interest(art["title"], art["url"])
         if low:      # owner 31 Oct: the article's own headline (a listing title can differ) - checked before any model call
             return {"skip": "not written: " + low, "s": "notext", "log": f"skip ({area}) low interest ({low}): {art['title'][:50]}"}
+        if not (n.get("manual") and not PICK_ONLY) and topicmix.dropped(art["title"], art["text"][:220]):      # owner 21 Dec: political news is dropped, the picked links too (only a link the owner gave by hand is written)
+            return {"skip": "not written: politics (dropped)", "s": "notext", "log": f"skip ({area}) politics dropped: {art['title'][:50]}"}
         if not n.get("manual") and not lay and any(_fr().similar(r.get("headline_ta", ""), art["title"], 0.55, r.get("researched"))
                                        or same_news(r.get("headline_ta", ""), art["title"], r.get("researched"))
                                        or _fr().same_power_cut(r.get("headline_ta"), r.get("researched"), art["title"], art["published"]) for r in recent):      # already posted / written
