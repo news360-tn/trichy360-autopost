@@ -311,10 +311,14 @@ def loose_blocks(art, today):
         if not h:
             name = ""
     blocks, why = {}, []
+    flat = re.sub(r"\s+", " ", body)      # owner 21 Dec: a time cut by a line break ('காலை 10.00 மணி முதல்' / 'மதியம் 3.00 மணி வரை') - taken only when the whole text holds ONE time
+    only = {loose_time(m.group(0)) for m in TIME_LOOSE.finditer(flat) if loose_time(m.group(0))}
+    one_time = next(iter(only)) if len(only) == 1 else None
     for day, tm, nm, areas in groups:
         if not day:
             why.append(fwhy or "no day")
             continue
+        tm = tm or one_time
         if not tm:
             why.append("no time")
             continue

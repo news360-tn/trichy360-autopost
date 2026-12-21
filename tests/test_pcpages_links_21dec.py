@@ -43,3 +43,13 @@ class AreasColonLayout(unittest.TestCase):
         self.assertEqual(["பெத்தாசமுத்திரம்", "கள்ளக்குறிச்சி"], names)
         self.assertIn("நைனார்பாளையம்", b[0]["subs"][0]["areas"])
         self.assertIn("கருணாபுரம்", b[0]["subs"][1]["areas"])
+
+
+class LineBrokenTime(unittest.TestCase):
+    def test_time_cut_by_a_line_break_is_read(self):
+        t = ("பெத்தாசமுத்திரம் துணை மின்நிலையம்: காலை 10.00 மணி முதல்\nமதியம் 3.00 மணி வரை\nமின்நிறுத்தம் செய்யப்படும் பகுதிகள் :\n"
+             "நைனார்பாளையம், வி.அலம்பலம், பெத்தாசமுத்திரம், தோட்டப்பாடி.")
+        art = {"title": "நாளைய மின்நிறுத்தம்22.12.2026", "text": t, "url": "x", "published": ""}
+        b = P.loose_blocks(art, datetime.date(2026, 12, 21))
+        self.assertEqual(1, len(b))
+        self.assertEqual("காலை 10 – மதியம் 3", b[0]["time"][1])
