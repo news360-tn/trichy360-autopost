@@ -32,7 +32,39 @@ def _time(text):
     return found[0][1:] if len(found) == 1 else None
 
 
+def _list_areas(text):
+    """owner 21 Dec (Erode RN-903 kept 2 of the notice's 31 areas): every name of the notice's own 'பகுதிகள்:' list, known place or not"""
+    m = re.search(r"பகுதிகள்\s*[:：]\s*", text)
+    if not m:
+        return []
+    out = []
+    for p in text[m.end():m.end() + 3000].split(","):
+        p = p.strip()
+        i = p.find(". ")      # the list ends with the sentence ('பி.மேட்டுப்பாளையம்' keeps its dot)
+        stop = i >= 0
+        p = re.sub(r"\s*(?:ஆகிய|உள்ளிட்ட)?\s*(?:பகுதிகள்|பகுதிகளில்|இடங்கள்)\s*$", "", (p[:i] if stop else p).strip(" .;"))
+        p = re.split(r"\s+மற்றும்\s+", p)
+        for a in p:
+            a = a.strip(" .;")
+            if not a or len(a) > 40:
+                stop = True
+                break
+            out.append(a)
+        if stop:
+            break
+    return list(dict.fromkeys(out))
+
+
+def _substation(text):
+    """the notice's one substation name ('கவுந்தப்பாடி துணை மின் நிலையத்தில் ...' -> 'கவுந்தப்பாடி'), '' when none or several"""
+    names = {m.group(1) for m in re.finditer(r"([\u0B80-\u0BFF.]+)\s+(?:\d+\s*கி\.?\s*வோ\.?\s*)?துணை\s*மின்\s*நிலைய", text)}
+    return names.pop() if len(names) == 1 else ""
+
+
 def _areas(text):
+    lst = _list_areas(text)
+    if len(lst) >= 2:      # owner 21 Dec: the notice's whole list, not only the places our list knows
+        return lst[:60]
     import allnews
     own = tuple(getattr(allnews, "OWN_NAMES", ()))
     seen = []
@@ -142,12 +174,15 @@ def build(row, art, n_images, today=None):
         reason = "பராமரிப்பு பணி காரணமாக இந்த மின்தடை."
     script = [f"{wide} {dw_ or dwhen} மின்தடை.", reason]      # owner 14 Dec: opening, reason, the areas - no count, no time
 
+    sub_ = _substation(text[:4000])      # owner 21 Dec: the substation name, then its areas one by one
+    if sub_:
+        script.append(f"{sub_} துணை மின் நிலையம்.")
     script.append(", ".join(areas) + ".")
     if _follow(row):
         script.append(_follow(row))
     tags = " ".join(t for t in re.findall(r"#[^\s#]+", str(row.get("caption") or ""))[:5])
     caption = "\n".join([f"⚡ {head}", "", f"🗓️ நாள்: {day.day} {MONTHS[day.month - 1]} {day.year}", f"⏰ நேரம்: {tm[0]}",
-                         "📍 பகுதிகள்: " + ", ".join(areas), "", "உள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏", "", tags]).strip()
+                         (f"🏘️ {sub_} துணை மின் நிலையம்: " if sub_ else "📍 பகுதிகள்: ") + ", ".join(areas), "", "உள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏", "", tags]).strip()
     when = f"<b>{day.day} {MONTHS[day.month - 1]}</b>"
     slides = _slides(max(0, int(n_images) - 1), when, tm[0], areas)
     if slides is None:
