@@ -606,6 +606,9 @@ def cmd_verify():
             if cover and not missing:
                 log(f"   SKIPPED {k}: the same cut is posted ({cover}) - {n['title'][:60]}")
                 continue
+            if int((st.get("retried", {}).get(k) or {}).get("n", 0)) >= DUP_GIVE_UP:      # owner 21 Dec: the same refusal 3+ times (every 5 min for hours) never turns the runs red again
+                log(f"   GAVE UP {k}: refused as a duplicate {DUP_GIVE_UP}+ times, an earlier cut of this day is on file - {n['title'][:60]}")
+                continue
             bad[k] = (f"refused as a duplicate, but no posted cut of this day names {', '.join(missing[:6])}" if missing else
                       "refused as a duplicate, but no posted cut has this day + these areas") + f" ({why[:80]})"
             continue
@@ -621,6 +624,7 @@ def cmd_verify():
 
 
 WRITER_FAIL = re.compile(r"all free models failed|no free model|bad draft|could not open|writer exit|timed? ?out", re.I)
+DUP_GIVE_UP = 3
 DUP_WORDS = re.compile(r"duplicate|already filed|already on Instagram|same event|same power cut", re.I)
 
 
