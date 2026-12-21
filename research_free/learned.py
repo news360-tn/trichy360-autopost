@@ -92,7 +92,7 @@ def boost(text):
     """score adjustment for a candidate headline from its topic's measured performance (weights are already clamped by insights.py)"""
     t = topic(text)
     w = (load().get("topic_weight") or {}).get(t)
-    return max(0.0, float(w) if w is not None else PRIOR.get(t, 0.0)) + mix_adj(t)      # owner 12 Dec: no topic below 0 (TOPIC_FLOOR)
+    return max(0.0, float(w) if w is not None else PRIOR.get(t, 0.0))      # owner 12 Dec: no topic below 0 (TOPIC_FLOOR)
 
 
 # owner 14 Nov: each round's news is chosen by THIS page's insights. A topic's own weight is trusted once this page has at least
@@ -116,8 +116,8 @@ def reach_weight(text, data=None):
     n = (d.get("topic_n") or {}).get(t, 0)
     w = (d.get("topic_weight") or {}).get(t)
     if w is not None and n >= TRUST_N:
-        return max(TOPIC_FLOOR, float(w)) + mix_adj(t), t, "page"
-    return max(TOPIC_FLOOR, PATTERN.get(t, 0.0)) + mix_adj(t), t, "pattern"
+        return max(TOPIC_FLOOR, float(w)), t, "page"
+    return max(TOPIC_FLOOR, PATTERN.get(t, 0.0)), t, "pattern"
 
 
 def hints():

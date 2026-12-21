@@ -33,7 +33,7 @@ class RoundCounts(unittest.TestCase):
 class InsightWeights(unittest.TestCase):
     def test_pattern_until_the_page_has_enough_reels(self):
         d = {"topic_weight": {"politics": 1.5}, "topic_n": {"politics": 2}}      # 2 reels: not trusted yet
-        w, t, how = learned.reach_weight("அமைச்சர் ஆய்வு", d)
+        w, t, how = learned.reach_weight("திமுக பொதுக்குழு கூட்டம்", d)
         self.assertEqual((t, how), ("politics", "pattern"))
         self.assertEqual(w, 0.0)      # owner 12 Dec: the pattern's negative weight is floored at 0
 
@@ -72,8 +72,8 @@ class InsightPick(unittest.TestCase):
     def test_more_well_watched_news_is_written_beyond_the_count(self):
         news = [art(i, f"கோவை மாநகராட்சி கூட்டம் {i}") for i in range(6)] + [art(10 + i, f"லாரி மோதி விபத்து {i}") for i in range(5)]
         urls = self.decide(news)
-        self.assertEqual(len(urls), 2 + 3)      # 2 + at most 3 more accident news
-        self.assertTrue(all("/news/1" in u for u in urls))
+        self.assertEqual(len(urls), 2 + 3)      # 2 + at most 3 more accident news (owner 21 Dec: the count never changes)
+        self.assertGreaterEqual(sum("/news/1" in u for u in urls), 4)      # owner 21 Dec (topic mix): one of the two places goes to civic news (below its share), the rest are accident news
 
     def test_power_cut_on_top_and_leftovers_compete(self):
         news = [art(1, "கோவையில் நாளை மின்தடை", pc=True), art(2, "கோவை மாநகராட்சி கூட்டம்"),

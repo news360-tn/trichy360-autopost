@@ -568,6 +568,7 @@ def score(n):
     try:
         import learned
         s += learned.boost(n.get("title", ""))        # topics our own Instagram insights show people watch / save / share
+        s += learned.mix_adj(learned.topic(n.get("title", "")))      # owner 21 Dec (topic mix): boost topics up, weak topics down
     except Exception:
         pass
     try:

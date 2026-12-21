@@ -122,6 +122,8 @@ def candidates(rows, slot, now, st=None):
             continue
         if not P.ready(r):
             continue
+        if P.politics_hold(r):      # owner 21 Dec: political news is dropped - not in a carousel either
+            continue
         spec = spec_of(r)
         bad = [p for p in P.check_text(r, spec) if not p.startswith("empty reel script")]
         if bad:

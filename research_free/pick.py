@@ -534,6 +534,7 @@ def reach_score(it, at):
     pt = when(it.get("published")) or when(it.get("listed_at"))
     age = max(0.0, (at - pt).total_seconds() / 3600) if pt else 0.0
     base = float(it.get("score", 0)) + 3 * w - min(3.0, 0.5 * int(age // 4))
+    base += 3 * learned.mix_adj(t)      # owner 21 Dec (topic mix): crime / accident / civic / weather up, the weak topics down - the order inside a round only (not the extra-news test)
     try:      # owner 11 Dec (Kovai Minnal's engine): + what THIS page's viewers watched (topic, area, headline words), x3 like the topic weight
         e, why = learned.engine_score(it.get("title", ""))
     except Exception as ex:

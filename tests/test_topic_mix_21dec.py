@@ -207,12 +207,30 @@ class Pipeline(unittest.TestCase):
         self.assertIn("politics", collect.never_written(POLITICS[0], ""))
         self.assertEqual(collect.never_written(NOT_POLITICS[0], ""), "")
 
-    def test_reach_weight_lifts_civic_and_weather(self):
-        base = max(learned.TOPIC_FLOOR, 0.0)
+    def test_weights_lift_civic_and_weather_and_lower_the_weak(self):
         for t_head, tp in (("குடிநீர் குழாய் உடைப்பு", "civic"), ("கனமழை எச்சரிக்கை", "weather")):
             self.assertEqual(learned.topic(t_head), tp)
-            self.assertGreaterEqual(learned.boost(t_head), base + topicmix.weight_adj(tp) - 1e-9)
-        self.assertGreater(learned.boost("குடிநீர் குழாய் உடைப்பு"), learned.boost("கோயிலில் திருவிழா தொடக்கம்"))
+            self.assertGreater(learned.mix_adj(tp), 0)
+        self.assertLess(learned.mix_adj("temple"), 0)
+        self.assertLess(learned.mix_adj("poultry_agri"), 0)
+
+    def test_pick_order_inside_a_round_follows_the_mix(self):
+        if not (ROOT / "research_free" / "pick.py").exists():
+            self.skipTest("no pick flow on this page")
+        import pick
+        at = datetime.datetime(2026, 12, 21, 9, tzinfo=pick.IST)
+        temple = {"id": "t", "title": "கோயிலில் திருவிழா தொடக்கம்", "score": 6.0, "published": at.isoformat()}
+        civic = {"id": "c", "title": "குடிநீர் குழாய் உடைப்பு: மக்கள் அவதி", "score": 6.0, "published": at.isoformat()}
+        self.assertGreater(pick.reach_score(civic, at)[0], pick.reach_score(temple, at)[0])
+        with mock.patch.object(topicmix, "cfg", lambda: dict(topicmix.DEFAULTS, on=False)):
+            self.assertLessEqual(pick.reach_score(civic, at)[0], pick.reach_score(temple, at)[0] + 3 * 0.8)      # without the mix the two were about level
+
+    def test_extra_news_beyond_the_count_is_not_widened_by_the_mix(self):
+        """the round's COUNT and the day's total must not grow: the mix weight is not part of the 'well-watched' test (EXTRA_WEIGHT)"""
+        if not (ROOT / "research_free" / "pick.py").exists():
+            self.skipTest("no pick flow on this page")
+        d = {"topic_weight": {"civic": 0.2}, "topic_n": {"civic": 9}}
+        self.assertEqual(learned.reach_weight("குடிநீர் குழாய் உடைப்பு", d)[0], 0.2)      # the measured insight weight, no mix added
 
 
 if __name__ == "__main__":

@@ -435,13 +435,15 @@ class District(unittest.TestCase):
 
     def test_same_story_on_a_state_page_is_still_refused(self):
         item, why = self.check("https://www.dailythanthi.com/news/tamilnadu/lorry-accident", "லாரி மோதி இளைஞர் உயிரிழப்பு", BODY_NO_OWN)
-        self.assertEqual((item, why), (None, "not Trichy district"))
+        self.assertIsNone(item)
+        self.assertIn(why, ("not Trichy district", "politics (dropped)"))      # owner 21 Dec: political news is dropped first
 
     def test_state_politics_on_the_trichy_page_is_still_refused(self):
         body = ("சென்னையில் நடைபெற்ற கூட்டத்தில் கட்சியின் மாநிலச் செயலாளர் பேசினார். அரசின் செயல்பாடுகள் குறித்து அவர் கடுமையாக விமர்சித்தார். "
                 "வரும் தேர்தலில் கட்சி தனித்துப் போட்டியிடும் என்றும் அவர் தெரிவித்தார். கூட்டத்தில் நிர்வாகிகள் பலர் பங்கேற்றனர்.")
         item, why = self.check(DINAMANI + "politics", "அரசின் செயல்பாடு குறித்து அமைச்சர் மீது விமர்சனம்", body)
-        self.assertEqual((item, why), (None, "not Trichy district"))
+        self.assertIsNone(item)
+        self.assertIn(why, ("not Trichy district", "politics (dropped)"))      # owner 21 Dec: political news is dropped first
 
     def test_new_place_in_the_first_lines_is_enough(self):
         self.assertTrue(allnews.has_place(BODY_OTHER[:400]))      # சிறுகனூர்
