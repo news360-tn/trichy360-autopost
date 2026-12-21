@@ -527,7 +527,7 @@ def notices(key, p, st=None, today=None, links=None, read=None):
             + (", ".join(f"{b['day']:%d %b} {len(m)} substation(s)" + ("" if cut_fresh(b["day"], today) else " (over)") for b, m in got) or "none"))
         if not got:      # say WHY (and what the text looks like, so a layout the readers do not know shows in the log)
             log(f"{key}:   skipped: {LAST['why'] or 'no cut day of this district'}; title '{art['title'][:60]}', text {len(art.get('text') or '')} chars: "
-                + re.sub(r"\s+", " ", str(art.get("text") or "")[:160]))
+                + re.sub(r"\s+", " ", str(art.get("text") or "")[:(900 if str(LAST.get("why") or "").startswith(("lists dropped", "no place")) else 160)]))
         for b, mine in got:
             if not cut_fresh(b["day"], today):
                 continue
