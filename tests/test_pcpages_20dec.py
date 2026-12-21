@@ -89,7 +89,7 @@ def test_story_has_every_area_page_follow_line_and_caption():
         for a in s["areas"]:
             assert a in r["reel_script"] and a in r["caption"]
     assert r["reel_script"].rstrip().endswith(p["follow"])
-    assert "மதுரை மாவட்டத்தில்" in r["headline_ta"] and "திருச்சி" not in r["reel_script"]
+    assert r["headline_ta"] == "மதுரை நாளை மின்தடை: காலை 9 மணி முதல் மாலை 5 மணி வரை" and "திருச்சி" not in r["reel_script"]      # 21 Dec title
     cap = P.caption(p, r)
     assert "#Madurai360" in cap and "தினமணி" in cap and "திருச்சி" not in cap
 

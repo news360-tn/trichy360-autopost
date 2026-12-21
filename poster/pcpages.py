@@ -128,11 +128,24 @@ class District:
         t = _sq(text)
         return bool(allnews.has_place(text)) or any(_sq(w) and _sq(w) in t for w in allnews.OTHER_PLACES)
 
+    def url_ours(self, u):
+        """the paper's section of this district: Dinamalar '/tamil-nadu-district-news-<district>/', Dinamani '/edition-<x>/<district>/'
+        (20 Dec: a Theni notice in the Madurai EDITION is not Madurai's), any other paper: the district word anywhere in the link"""
+        words = [w.lower() for w in self.p.get("url_words") or []]
+        m = re.search(r"dinamani\.com/all-editions/edition-[^/]+/([^/]+)/", u)
+        if m:
+            return any(w in m.group(1) for w in words)
+        m = re.search(r"dinamalar\.com/news/([^/]+)/", u)
+        if m:
+            return bool(self.p.get("dinamalar") and self.p["dinamalar"] == m.group(1)) or (
+                m.group(1).startswith("tamil-nadu-district-news-") and any(w in m.group(1) for w in words))
+        return any(w in u for w in words)
+
     def article_ours(self, url, title, text=""):
         """the article is this district's own notice (owner 20 Dec: the WHOLE district, not only the listed towns): the paper's page of this
         district, or its headline - else the opening lines of the notice - names this district and no other"""
         u = str(url or "").lower()
-        if any(w in u for w in self.p.get("url_words") or []) or (self.p.get("dinamalar") and self.p["dinamalar"] in u):
+        if self.url_ours(u):
             return True
         for t in (title, str(text or "")[:300]):
             if any(_sq(n) in _sq(t) for n in self.SECTION_NAMES) and not self.names_other(t):
@@ -140,11 +153,183 @@ class District:
         return False
 
 
+LAST = {"why": ""}      # why the last our_blocks() call gave nothing (read by notices() for the log)
+PERIOD = "காலை|முற்பகல்|மதியம்|பிற்பகல்|மாலை|இரவு"
+TIME_LOOSE = re.compile(r"(?<![\d.:/\-])(" + PERIOD + r")?\s*(\d{1,2})(?:[.:](\d{2}))?\s*(மணி)?\s*(?:முதல்|[-–—]+|to)\s*(" + PERIOD
+                        + r")?\s*(\d{1,2})(?:[.:](\d{2}))?\s*(மணி)?(?![\d/\-])")
+NOT_PLACE = re.compile(r"மின்|மணி|பணி|காரண|தகவல்|பொறியாளர்|அறிவிப்பு|படிங்க|படிக்க|விமர்ச|மேலும்|செய்தி|ADDED|UPDATED|ரத்து|நிறுத்த|பகுதிகள்|பராமரிப்பு|துணை")
+SKIP_LINE = re.compile(r"ADDED|UPDATED|இதையும் படி|அதிகம் விமர்ச|Also Read|தொடர்புடைய")
+CUT_WORD = re.compile(r"மின்\s*தடை|மின்தடை|மின்\s*நிறுத்த")
+HDR = re.compile(r"^\s*(?:\d{1,2}\s*[).]\s*)?(?:\(?\d{1,2}[./]\d{1,2}[./]\d{2,4}\)?\s*)?((?:[\u0B80-\u0BFF.]+[ \t]*){1,4}?)\s*"
+                 r"துணை\s*மின்\s*நிலைய(?:ம்|ங்கள்|த்தில்)?\s*[:：]?\s*(.*)$", re.S)
+MON3 = {"jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6, "jul": 7, "aug": 8, "sep": 9, "oct": 10, "nov": 11, "dec": 12}
+BULLET = re.compile(r"\s*[・•●■▪◦]\s*|^\s*[*\-]\s+")
+
+
+def _near_day(y, m, d, today):
+    try:
+        x = datetime.date(y, m, d)
+    except ValueError:
+        return None
+    return x if today <= x <= today + datetime.timedelta(days=7) else None
+
+
+def loose_time(t):
+    """('காலை 9 மணி முதல் மாலை 5 மணி வரை', 'காலை 9 – மாலை 5') of '(காலை 9:00 - மாலை 5:00 மணி)' / '9 முதல் 5 வரை' - the dash form of
+    Dinamalar's district notices (cutsplit's reader wants 'முதல் ... வரை'); None when no time"""
+    for m in TIME_LOOSE.finditer(t or ""):
+        p1, h1, m1, w1, p2, h2, m2, w2 = m.groups()
+        if not (p1 or p2 or m1 or m2 or w1 or w2) or int(h1) > 24 or int(h2) > 24:
+            continue
+        if not p1 and int(h1) < 12:
+            p1 = "காலை"
+        if not p2:
+            h2i = int(h2)
+            p2 = "மதியம்" if h2i in (12, 1, 2, 3) else "மாலை" if h2i < 12 else ""
+        lab = lambda p, h, mi: f"{p + ' ' if p else ''}{int(h)}{'.' + mi if mi and mi != '00' else ''}"
+        a, b = lab(p1, h1, m1), lab(p2, h2, m2)
+        return f"{a} மணி முதல் {b} மணி வரை", f"{a} – {b}"
+    return None
+
+
+def _date_tokens(t):
+    import cutsplit
+    return bool(cutsplit.MON_DAY.search(t) or cutsplit.DAY_MON.search(t) or cutsplit.NUM.search(t) or cutsplit.DAY_ONLY.search(t))
+
+
+def published_day(art):
+    import cutsplit
+    t = str(art.get("published") or "")
+    m = re.search(r"(20\d\d)-(\d\d)-(\d\d)", t)
+    try:
+        if m:
+            return datetime.date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+        m, y = cutsplit.MON_DAY.search(t), re.search(r"(20\d\d)", t)
+        if m and y and cutsplit._mon(m.group(1)):
+            return datetime.date(int(y.group(1)), cutsplit._mon(m.group(1)), int(m.group(2)))
+    except ValueError:
+        return None
+    return None
+
+
+def slug_day(url, today):
+    """'.../tomorrow-dec-22-power-outage/...' -> 22 Dec (None when the link has no date or it is not a coming day)"""
+    m = re.search(r"(?:^|[-/])(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*-(\d{1,2})(?=[-/]|$)", str(url or "").lower().split("/news/")[-1])
+    if not m:
+        return None
+    mo = MON3[m.group(1)]
+    return _near_day(today.year + (1 if mo < today.month - 6 else 0), mo, int(m.group(2)), today)
+
+
+def default_day(art, today):
+    """(day, why): the day of a notice whose lists carry no date - the headline's date, the link's 'dec-22', else the headline's இன்று / நாளை /
+    நாளை மறுநாள் counted from the day the paper published it. Never a guess without a published day (an old 'நாளை' notice would be re-posted)"""
+    import cutsplit
+    title = art.get("title") or ""
+    d = cutsplit.cut_dates("மின்தடை " + title, "", today)
+    if len(d) == 1:
+        return d[0], ""
+    if _date_tokens(title):
+        return None, "the headline's date is not a coming day"
+    d = slug_day(art.get("url"), today)
+    if d:
+        return d, ""
+    k = 2 if "நாளை மறுநாள்" in title else 1 if "நாளை" in title else 0 if "இன்று" in title else None
+    if k is None:
+        return None, "no day in the headline"
+    base = published_day(art)
+    if not base:
+        return None, "no published day for a relative day"
+    x = base + datetime.timedelta(days=k)
+    return (x, "") if today <= x <= today + datetime.timedelta(days=7) else (None, "the day has passed")
+
+
+def loose_blocks(art, today):
+    """[{day, time, subs, reason}] of a Dinamalar-district notice that is NOT laid out '<N>ம் தேதி' + numbered substations (Madurai
+    'இன்று (டிச.22) காலை 9:00 மணி' + '・ a, b ・ c, d' lists; Kallakurichi '(29.08.2026) X துணை மின் நிலையம்: காலை 9:00 மணி முதல் ...'),
+    read by CODE only (these pages never use an LLM). Walks the lines: a date / time line sets the day and the time, a substation line names
+    the lists after it, every comma list of places is one group. A group without a day or a time is dropped (LAST['why'] says so)."""
+    import cutsplit
+    title = art.get("title") or ""
+    body = str(art.get("text") or "")
+    full = f"{title}\n{body}"
+    LAST["why"] = ""
+    if not cutsplit.CUT.search(full):
+        LAST["why"] = "not a power-cut text"
+        return []
+    if re.search(r"ரத்து|ரத்தாகிறது|ஒத்திவைப்பு|cancel", title + " " + body[:300], re.I):
+        LAST["why"] = "cancelled notice"
+        return []
+    fday, fwhy = default_day(art, today)
+    ctx_day, ctx_time, name, stale = fday, None, "", False
+    groups = []      # (day, time, substation name, areas)
+    segs = []
+    for line in cutsplit._fix(body).split("\n"):
+        segs += [x.strip() for x in BULLET.split(line) if x and x.strip()]
+    for seg in segs:
+        if SKIP_LINE.search(seg) or seg.startswith("{"):
+            continue
+        dates = cutsplit.cut_dates("மின்தடை " + seg, "", today) if len(seg) < 200 else []
+        tm = loose_time(seg)
+        if len(dates) == 1 and (tm or len(seg) < 120):
+            ctx_day, stale = dates[0], False
+            ctx_time = None
+        elif not dates and len(seg) < 200 and _date_tokens(seg) and (tm or CUT_WORD.search(seg)):
+            stale = True      # a date that is past / too far: the lists under it are not for a coming day
+        if tm:
+            ctx_time = tm
+        h = HDR.match(seg)
+        rest = seg
+        if h:
+            name = re.sub(r"^\W+", "", h.group(1)).strip()
+            rest = h.group(2)
+        elif re.search(r"[:：]", seg):
+            left, right = re.split(r"[:：]", seg, maxsplit=1)
+            if (left.strip() and len(left.split()) <= 3 and re.fullmatch(r"[\u0B80-\u0BFF. ]+", left.strip())
+                    and not NOT_PLACE.search(left) and "," in right):
+                name, rest = left.strip(), right
+        rest = TIME_LOOSE.sub(" ", rest)
+        rest = re.sub(r"(?<![\u0B80-\u0BFF])(?:வரை|முதல்)(?![\u0B80-\u0BFF])", " ", rest)
+        rest = re.sub(r"\(?\d{1,2}[./]\d{1,2}[./]\d{2,4}\)?", " ", rest)
+        rest = re.sub(r"\((?:இன்று|நாளை மறுநாள்|நாளை)[^)]*\)|\(?(?:" + "|".join(cutsplit.MONTHS + list(cutsplit.SHORT)) + r")\.?\s*\d{1,2}\)?", " ", rest)
+        rest = rest.strip(" .;:-–")
+        if not rest or not re.search(r"[\u0B80-\u0BFF]", rest):
+            continue
+        ents = [a.strip(" .;:()") for a in re.split(r"\s*[,،]\s*|\s+மற்றும்\s+", rest) if a.strip(" .;:()")]
+        if not ents or any(NOT_PLACE.search(a) or len(a) > 40 or not re.search(r"[\u0B80-\u0BFF]", a) or len(a.split()) > 5 for a in ents):
+            continue
+        if len(ents) < 2 and not (h or name):
+            continue
+        if stale:
+            continue
+        groups.append((ctx_day, ctx_time, name, ents))
+        if not h:
+            name = ""
+    blocks, why = {}, []
+    for day, tm, nm, areas in groups:
+        if not day:
+            why.append(fwhy or "no day")
+            continue
+        if not tm:
+            why.append("no time")
+            continue
+        k = (day, tm[0])
+        if k not in blocks:
+            blocks[k] = {"day": day, "time": tm, "subs": [], "reason": cutsplit._reason(full[:1500])}
+        blocks[k]["subs"].append({"name": nm, "areas": list(dict.fromkeys(areas)), "office": ""})
+    if not blocks:
+        LAST["why"] = ("lists dropped: " + ", ".join(sorted(set(why)))) if why else "no place list read"
+    return [blocks[k] for k in sorted(blocks)]
+
+
 def our_blocks(art, dist, today):
-    """[(block, [our substations])] of one article: a notice laid out by day / substation (Dinamalar, Dinamani) or by district (Samayam)"""
+    """[(block, [our substations])] of one article: a notice laid out by day and substation (Dinamalar, Dinamani), by district (Samayam), or -
+    when neither reader finds a layout - the loose reader (these pages have no LLM writer to fall back on: a notice the readers cannot lay
+    out would be lost, owner 21 Dec)"""
     import cutsplit
     title, text = art.get("title") or "", art.get("text") or ""
     out = []
+    LAST["why"] = ""
     blocks = cutsplit.parse_notice(f"{title}\n{text}", today)
     if blocks:
         ours = dist.article_ours(art.get("url"), title, text)
@@ -156,9 +341,22 @@ def our_blocks(art, dist, today):
             if mine:
                 out.append((b, mine))
         return out
-    for b in cutsplit.parse_districts(text, title, today):
+    secs = cutsplit.parse_districts(text, title, today)
+    for b in secs:
         if cutsplit.own_district(b["district"], dist):
             out.append((b, list(b["subs"])))
+    if out:
+        return out
+    if secs:
+        LAST["why"] = "no section of this district"
+        return []
+    if not dist.article_ours(art.get("url"), title, text):      # a state-wide text without sections is not read loosely
+        LAST["why"] = "layout not read and not this district's page"
+        return []
+    for b in loose_blocks(art, today):
+        mine = [s for s in b["subs"] if dist.has_place(s.get("name") or "") or not dist.names_other(" ".join([s.get("name") or ""] + list(s.get("areas") or [])[:1]))]
+        if mine:
+            out.append((b, mine))
     return out
 
 
@@ -209,6 +407,28 @@ def posted_today(st, today=None):
     return sum(1 for r in st.get("posted") or [] if str(r.get("at") or "")[:10] == today and (r.get("ig") or r.get("fb")))
 
 
+def gap_left(st, now=None, c=None):
+    """owner 21 Dec (insights: two power-cut reels of one district compete with each other): minutes still to wait before this page may post
+    another power-cut reel - pcpages.json "cut_gap_min" (30) after its last posted one. 0 = free. Nothing is dropped: a reel that waits stays
+    in the notice list and the next run (every 30 minutes) posts it."""
+    gap = float((c or cfg()).get("cut_gap_min") or 0)
+    now = now or now_ist()
+    last = None
+    for r in st.get("posted") or []:
+        if not (r.get("ig") or r.get("fb")):
+            continue
+        try:
+            t = datetime.datetime.fromisoformat(str(r.get("at")))
+        except ValueError:
+            continue
+        if t.tzinfo is None:
+            t = t.replace(tzinfo=now.tzinfo)
+        last = t if last is None or t > last else last
+    if gap <= 0 or last is None:
+        return 0.0
+    return max(0.0, gap - (now - last).total_seconds() / 60)
+
+
 def story_id(key, day, subs):
     h = hashlib.sha1(json.dumps([[s.get("name"), s.get("areas")] for s in subs], ensure_ascii=False).encode()).hexdigest()[:6]
     return f"{key.upper()}-PC-{day:%Y%m%d}-{h}"
@@ -229,15 +449,18 @@ def find_links(key, p):
     import cutsplit
     import freshness
     items = []
-    if p.get("dinamalar"):
+    for page in [x for x in [p.get("dinamalar")] + list(p.get("dinamalar_more") or []) if x]:
         try:
-            h = allnews._get(f"https://www.dinamalar.com/news/{p['dinamalar']}").text
+            h = allnews._get(f"https://www.dinamalar.com/news/{page}").text
+            got = 0
             for m in re.finditer(r'(?:https://www\.dinamalar\.com)?(/news/[a-z0-9-]+/(?:\d{6,}/[a-z0-9-]+|[a-z0-9-]+/\d{6,}))', h):
                 u = "https://www.dinamalar.com" + m.group(1)
                 if cutsplit.power_slug(u):
                     items.append({"url": u, "title": "", "source": "தினமலர்", "published": ""})
+                    got += 1
+            log(f"{key}: Dinamalar page {page}: {got} power-cut link(s)")
         except Exception as e:
-            log(f"{key}: Dinamalar page not read: {str(e)[:100]}")
+            log(f"{key}: Dinamalar page {page} not read: {str(e)[:100]}")
     for q in queries(p):
         for fn in (allnews.from_google, allnews.from_bing):
             try:
@@ -279,14 +502,22 @@ def notices(key, p, st=None, today=None, links=None, read=None):
             log(f"{key}: not opened {it['url'][:90]}: {str(e)[:80]}")
             continue
         art = dict(art, url=it["url"], title=art.get("title") or it.get("title") or "", source=it.get("source") or art.get("source") or "")
-        got = our_blocks(art, dist, today)
+        try:      # owner 21 Dec: one notice the readers cannot lay out (or that raises) never blocks the other notices
+            got = our_blocks(art, dist, today)
+        except Exception as e:
+            log(f"{key}: SKIPPED {it['url'][:90]}: reader error {type(e).__name__}: {str(e)[:100]}")
+            continue
         log(f"{key}: {it['url'][:80]} - {len(got)} cut day(s) of this district: "
             + (", ".join(f"{b['day']:%d %b} {len(m)} substation(s)" + ("" if cut_fresh(b["day"], today) else " (over)") for b, m in got) or "none"))
+        if not got:      # say WHY (and what the text looks like, so a layout the readers do not know shows in the log)
+            log(f"{key}:   skipped: {LAST['why'] or 'no cut day of this district'}; title '{art['title'][:60]}', text {len(art.get('text') or '')} chars: "
+                + re.sub(r"\s+", " ", str(art.get("text") or "")[:160]))
         for b, mine in got:
             if not cut_fresh(b["day"], today):
                 continue
             fresh = [s for s in mine if not cutsplit.sub_covered(b["day"], s, rows + taken)]
             if not fresh:
+                log(f"{key}:   {b['day']:%d %b}: already posted / taken from another paper")
                 continue
             for s in fresh:
                 taken.append(({b["day"]}, cutsplit._squash(" ".join(s["areas"])), ""))
@@ -296,6 +527,20 @@ def notices(key, p, st=None, today=None, links=None, read=None):
 
 
 # ---------------------------------------------------------------- the story, the reel, the caption
+EN_WHEN = {"இன்று": "today", "நாளை": "tomorrow", "நாளை மறுநாள்": "day after tomorrow"}
+
+
+def when_title(day, today):
+    """'நாளை' / 'இன்று' / 'நாளை மறுநாள்' / 'டிச.25' - the day word of the headline"""
+    import cutsplit
+    return cutsplit.when_word(day, today) or f"{cutsplit.MONTHS[day.month - 1]} {day.day}".replace("டிசம்பர் ", "டிச.")
+
+
+def title_for(p, day, time_long, today):
+    """owner 21 Dec (insights: power-cut posts do best with a clear '<town/district> நாளை மின்தடை: <time>' title, no count line)"""
+    return f"{p['district_ta']} {when_title(day, today)} மின்தடை: {time_long}"
+
+
 def stories(key, p, day, block, subs, art, today=None):
     """[row] - one per group of substations that fits one reel (cutsplit.pack_subs: never inside a substation's list)"""
     import cutsplit
@@ -304,17 +549,27 @@ def stories(key, p, day, block, subs, art, today=None):
     rows = []
     for mine in cutsplit.pack_subs(block, subs, today):
         d = cutsplit._draft(block, mine, p["district_ta"], p["follow"], today, cutshare)
-        rows.append({"story_id": story_id(key, day, mine), "headline_ta": d["tamil_headline"], "headline_en": d["english_headline"],
-                     "category": "மின் தடை", "location": d["location"], "reel_script": d["reel_script"], "caption": d["caption"],
-                     "slides_spec": d["slides_spec"], "source": art.get("url") or "", "source_name": art.get("source") or "",
+        head = title_for(p, day, block["time"][0], today)
+        spec = dict(d["slides_spec"], hl1=f"{p['district_ta']} {when_title(day, today)} மின்தடை", hl2=block["time"][0] if len(block["time"][0]) <= 44 else block["time"][1])
+        cap = d["caption"].split("\n")
+        if cap and cap[0].startswith("⚡"):
+            cap[0] = f"⚡ {head}"
+        rows.append({"story_id": story_id(key, day, mine), "headline_ta": head,
+                     "headline_en": f"{p['district_en']} power cut {EN_WHEN.get(cutsplit.when_word(day, today)) or day.strftime('%d %b')}: {block['time'][1]}",
+                     "category": "மின் தடை", "location": d["location"], "reel_script": d["reel_script"], "caption": "\n".join(cap),
+                     "slides_spec": spec, "source": art.get("url") or "", "source_name": art.get("source") or "",
                      "published": art.get("published") or "", "researched": now_ist().isoformat(timespec="seconds"),
                      "_day": day.isoformat(), "_subs": d["_cut_subs"]})
     return rows
 
 
+SHARE_CALL = "📤 உங்கள் ஊரா? ஷேர் பண்ணுங்க"
+
+
 def caption(p, row):
     src = row.get("source_name") or ""
-    lines = [row["caption"].replace("உள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏", f"{p['label']} - மின்தடை அறிவிப்புகளுக்கு Follow செய்யுங்கள் 🙏")]
+    lines = [row["caption"].replace("உள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏",
+                                     f"{SHARE_CALL}\n{p['label']} - மின்தடை அறிவிப்புகளுக்கு Follow செய்யுங்கள் 🙏")]
     if src:
         lines += ["", f"📰 ஆதாரம்: {src}"]
     lines += ["", " ".join(p.get("hashtags") or [])]
@@ -368,11 +623,19 @@ def ig_token_days(key, tok):
         import requests
         r = requests.get(f"{IG_HOST}/refresh_access_token", params={"grant_type": "ig_refresh_token", "access_token": tok}, timeout=60)
         days = int((r.json() or {}).get("expires_in") or 0) // 86400 if r.status_code == 200 else None
-    except Exception:
+        if r.status_code != 200:
+            log(f"{key}: Instagram token refresh refused (HTTP {r.status_code}): {r.text[:160]} - RENEW IG_TOKEN_{key.upper()}")
+    except Exception as e:
+        log(f"{key}: Instagram token refresh not done: {str(e)[:100]}")
         days = None
     if days is not None:
         log(f"{key}: Instagram token valid for about {days} more days" + (" - RENEW IG_TOKEN_" + key.upper() + " SOON" if days < 10 else ""))
     return days
+
+
+def token_problem(msg):
+    """Instagram / Facebook said the token is expired, invalid or lacks a permission (OAuthException code 190 / 102 / 10 / 200, 'access token')"""
+    return bool(re.search(r"OAuthException|access token|\b(?:190|102|463|467)\b|session (?:has )?expired|permission", str(msg or ""), re.I))
 
 
 def post_instagram_login(key, path, cap):
@@ -461,10 +724,23 @@ def run_page(key, c=None, today=None, dry=None):
         return 0
     done = 0
     for day, block, subs, art in notices(key, p, st, today):
-        for row in stories(key, p, day, block, subs, art, today):
+        try:      # one notice that cannot be written never blocks the next ones
+            rows = stories(key, p, day, block, subs, art, today)
+        except Exception as e:
+            log(f"{key}: SKIPPED the {day:%d %b} notice {str(art.get('url'))[:80]}: story not written ({type(e).__name__}: {str(e)[:120]})")
+            continue
+        for row in rows:
             if done >= int(c.get("max_per_run") or 2):
                 return done
             sid = row["story_id"]
+            wait = gap_left(st, None, c)
+            if wait > 0 and not dry:      # owner 21 Dec: 30 minutes between two power-cut reels of one district
+                if wait <= 12:      # a few minutes short (the last post ended after the run started): wait here, then post
+                    log(f"{key}: waiting {wait:.0f} min for the 30-minute gap between two power cuts")
+                    time.sleep(wait * 60)
+                else:
+                    log(f"{key}: {sid} waits - the last power cut was posted less than {c.get('cut_gap_min')} minutes ago (the next run posts it)")
+                    return done
             if int((st.get("tries") or {}).get(sid) or 0) >= 3:
                 log(f"{key}: {sid} failed 3 times - left out")
                 continue
@@ -501,6 +777,12 @@ def run_page(key, c=None, today=None, dry=None):
             if rec["ig"] or rec["fb"]:
                 st.setdefault("posted", []).append(rec)      # never posted twice (a platform that failed is told in the log)
                 done += 1
+            elif any(token_problem(e) for e in rec["errors"]):
+                # owner 21 Dec: a dead / expired token is not the notice's fault - it must not use up the 3 tries (the cut would be left out
+                # for good after the owner renews the token); the page stops, the other pages go on
+                log(f"{key}: TOKEN PROBLEM - renew IG_TOKEN_{key.upper()}; the notice stays for the next run ({rec['errors'][0][:120]})")
+                save_state(key, st)
+                return done
             else:
                 st.setdefault("tries", {})[sid] = int(st.get("tries", {}).get(sid) or 0) + 1
             save_state(key, st)
