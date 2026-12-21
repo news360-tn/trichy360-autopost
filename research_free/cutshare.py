@@ -454,6 +454,7 @@ def spoken_area(a):
         return ""
     a = re.sub(r"\s*\([^)]*\)?", "", a)
     a = re.sub(r"\s+ஒரு\s*பகுதி$", "", a)
+    a = re.sub(r"(?<![A-Za-z])E\.?\s?B\.?(?![A-Za-z])", "இ.பி.", a)      # owner 21 Dec (RN-1335 held for 'EB' in its voice): no English letters spoken
     return a.strip(" .,;")
 
 

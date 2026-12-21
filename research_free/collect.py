@@ -457,6 +457,15 @@ def _repost(url):
     return any(_same_src(u, url) for u in links)
 
 
+def _held_cut_ids():
+    """power-cut stories that were held (poster/fb_posted/_powercut_alert_RN-*.json) and never posted (no poster/posted record)"""
+    import glob as _g
+    root = Path(__file__).resolve().parent.parent / "poster"
+    posted = {m.group(0) for f in _g.glob(str(root / "posted" / "*.json")) for m in [re.search(r"RN-\d+", os.path.basename(f))] if m}
+    held = {m.group(0) for f in _g.glob(str(root / "fb_posted" / "_powercut_alert_RN-*.json")) for m in [re.search(r"RN-\d+", os.path.basename(f))] if m}
+    return held - posted
+
+
 def is_dup(art, d, recent):
     if _repost(art.get("url")):
         return False
@@ -1400,6 +1409,12 @@ def main():
             print("bridge 'recent' not available yet (Apps Script not updated):", rr)
         else:
             raise SystemExit(f"bridge 'recent' failed: {rr}")
+    held_ = _held_cut_ids()      # owner 21 Dec (Coimbatore RN-1335 held for 'EB' in its voice, never posted, blocked the 21 Dec cut all of 20 Dec)
+    if held_:
+        drop_ = [r.get("story_id") for r in recent if r.get("story_id") in held_]
+        recent = [r for r in recent if r.get("story_id") not in held_]
+        if drop_:
+            print(f"held power cuts that never posted do not count as filed: {sorted(set(drop_))}", flush=True)
     seen_src = {r.get("source") for r in recent}
     ig_log = []
     if BRIDGE_URL and not DRY:
