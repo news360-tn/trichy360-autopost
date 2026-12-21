@@ -161,6 +161,9 @@ def template_fix(row, now):
     art = art if isinstance(art, dict) else {"title": "", "text": str(art)}
     art.setdefault("published", row.get("published", ""))
     fixed, why = cut_template.build(row, art, len(images_of(row)) or 1, now.date())
+    if not fixed:      # owner 21 Dec: a power cut is never left unwritten - the lenient reading (several time windows / an unlisted place) is used too
+        fixed, why2 = cut_template.build(row, art, len(images_of(row)) or 1, now.date(), lenient=True)
+        why = why if fixed else (why2 or why)
     if not fixed:
         return None, why
     still = post.news_hold(dict(row, **fixed))

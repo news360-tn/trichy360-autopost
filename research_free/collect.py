@@ -409,12 +409,31 @@ def _cut_drafts(art, recent=None):
         return None
 
 
+def failed_story(res):
+    return isinstance(res, Exception) or not isinstance(res, tuple) or not res or not isinstance(res[0], dict)
+
+
+def cut_rescue(art, res, area="", recent=None):
+    """owner 21 Dec (Trichy 20-21 Dec: 'NOT POSTED ... the writer failed ... credit balance is too low'): a power cut never depends on an AI
+    writer. When the writer's result is no story (or `res` is the refusal text of a refused one), the notice's story is written by code
+    (research_free/cut_code.py). Returns [{'art', 'res', 'scenes', 'area'}] or [] (not a power cut / nothing can be written)."""
+    try:
+        if not _fr()._cutdate().is_cut(f"{art.get('title') or ''} {(art.get('text') or '')[:400]}"):
+            return []
+        import cut_code
+        return cut_code.rescue(art, allnews, _cut_district(), datetime.datetime.now(IST).date(), recent or [], area)
+    except Exception as e:
+        print("power-cut code writer failed:", str(e)[:120], flush=True)
+        return []
+
+
 def cut_complete(art, res, recent=None, area=""):
     """owner 20 Dec ("Power cut news list all area do not Miss"): the writer's result for a power-cut notice, or - when its voice or
     caption leaves out even one area of the notice - the notice's own draft with every substation and every area (cutsplit.complete_story).
     Anything else, or any failure here, returns the writer's result unchanged."""
     if isinstance(res, Exception) or not isinstance(res, tuple) or not res or not isinstance(res[0], dict):
-        return res
+        one_ = cut_rescue(art, res, area)      # owner 21 Dec: the writer failed - the notice's story is written by code
+        return one_[0]["res"] if one_ and len(one_) == 1 else res
     try:
         if not _fr()._cutdate().is_cut(f"{art.get('title') or ''} {(art.get('text') or '')[:400]}"):
             return res
@@ -713,6 +732,7 @@ def open_merged(n):
     if len(arts) > 1:
         first["text"] = "\n\n".join(f"அறிவிப்பு {i + 1}: {a.get('title') or ''}\n{a.get('text') or ''}" for i, a in enumerate(arts))
         first["merged"] = [a["url"] for a in arts[1:]]
+        first["_parts"] = arts      # owner 21 Dec: the code writer (cut_code.py) builds a part at a time
     return first
 
 
@@ -1527,6 +1547,10 @@ def main():
     def prepare(n, area):
         """worker thread: open the article, check it, write the story and its image brief. Never raises; returns a result dict."""
         try:
+            merged_art = None
+            if "||" in str(n.get("url") or ""):      # owner 21 Dec (Trichy 21 Dec: 'could not open ... 404' for 'url1||url2', the cut was never written): one cut day's notices = one story
+                merged_art = open_merged(n)
+                n = dict(n, url=merged_art["url"], alts=[])
             links = [u for u in [n["url"]] + n.get("alts", []) if u]
             links = list(dict.fromkeys([u for u in links if "news.google.com" not in u] + links))      # a direct publisher link first, Google redirects last
             url, last = None, None
@@ -1538,7 +1562,7 @@ def main():
                     last = e
             if url is None:
                 raise last or RuntimeError("no link")
-            art = allnews.article_any(url)
+            art = merged_art if merged_art else allnews.article_any(url)
             art["url"] = url
             for k in ("text", "title"):      # some outlets type ூ as ு+ா (ப.வேலுார்): normalise so the writer copies the correct spelling
                 if art.get(k):
@@ -1623,6 +1647,12 @@ def main():
         except Exception as e:
             res = e
         if lay is None:      # owner 20 Dec: a power cut lists EVERY area of its notice
+            if failed_story(res):      # owner 21 Dec: the AI writers failed - the notice's story is written by code, in this same run
+                multi_ = cut_rescue(art, res, area, [] if _repost(url) else recent)
+                if len(multi_) > 1:
+                    return {"art": art, "res": multi_[0]["res"], "scenes": None, "area": area, "multi": multi_}
+                if multi_:
+                    res = multi_[0]["res"]
             res = cut_complete(art, res, [] if _repost(url) else recent, area)
         scenes = None
         if not isinstance(res, Exception) and not n.get("manual"):
@@ -1692,6 +1722,11 @@ def main():
             for one in (r.get("multi") or [r]):      # owner 13 Dec: a several-day power cut = one story per cut day
                 art, area = one["art"], one["area"]
                 story, why = file_story(art, one["res"], log, recent, one["scenes"])
+                if not story and not (isinstance(one["res"], tuple) and one["res"][0].get("_code_writer")) and not re.match(
+                        r"(stale|duplicate|already)|another district|not this district|not Trichy", str(why), re.I):
+                    alt_ = cut_rescue(art, RuntimeError(why), area, recent)      # owner 21 Dec: a power cut the writer's text could not file is filed by code
+                    if len(alt_) == 1:
+                        story, why = file_story(art, alt_[0]["res"], log, recent, None)
                 if not story:
                     n["status"] = "not filed: " + why
                     v = refusal_verdict(why, stt)

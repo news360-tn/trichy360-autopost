@@ -2797,6 +2797,7 @@ def story_image(jpg, dst):
 # ---------------------------------------------------------------- main flows
 # owner 24 Nov: "any issue - retry 5 min after, max 3 times; still an issue - wait 15 min, retry 2 times" (then Hold + e-mail).
 # The posting gap itself (5 minutes) is not changed. Instagram's own limits (daily 50, blocked, too many requests) keep their waits.
+CUT_RETRY_MIN = 10      # owner 21 Dec: a power cut that did not post is tried again every 10 minutes while its cut day is not over (the page keeps posting other news)
 RETRY_PLAN_MIN = (10, 10, 10, 10, 10, 60)      # owner 27 Nov: after ANY error 5 tries 10 minutes apart (never at once), then one last try 1 hour later, then Hold
 
 
@@ -2849,14 +2850,15 @@ def report_failure(row, kind, e):
     v["n"] = n = int(v.get("n", 0)) + 1
     if n <= len(RETRY_PLAN_MIN):
         wait = RETRY_PLAN_MIN[n - 1]
+        until_min = CUT_RETRY_MIN if wait > 10 and is_power_cut(row) and not power_cut_day_passed(row) else wait      # owner 21 Dec: a power cut whose day is not over waits 10 minutes, not 1 hour
         v.update(last=datetime.now(timezone.utc).isoformat(timespec="seconds"), error=str(e)[:300])
         if wait > 10:      # owner 27 Nov: the 1-hour wait is for THIS news only (retry_waits) - the page goes on posting other news
-            v["until"] = (datetime.now(timezone.utc) + timedelta(minutes=wait)).isoformat(timespec="seconds")
+            v["until"] = (datetime.now(timezone.utc) + timedelta(minutes=until_min)).isoformat(timespec="seconds")
         st[key] = v
         _tries_save(st)
         if wait <= 10:
             ig_pause(PAGE, e, "retry", minutes=wait)
-        log(f"NOT POSTED {sid} {kind} (try {n} of {len(RETRY_PLAN_MIN) + 1}) - tried again in {wait} minutes:", str(e)[:200])
+        log(f"NOT POSTED {sid} {kind} (try {n} of {len(RETRY_PLAN_MIN) + 1}) - tried again in {until_min} minutes:", str(e)[:200])
         import errnote      # owner 26 Nov: every posting error is noted at once
         errnote.note("Instagram", sid, e, wait, PAGE)
         return
@@ -2864,10 +2866,10 @@ def report_failure(row, kind, e):
         # owner 17 Dec (Tirupur RN-813, the 17 Dec cut: Hold after 3 Instagram errors, and the next notice of the same cut was refused as its
         # duplicate - the cut was never posted): a power cut is never put on Hold while its day is not over - tried again every hour
         v.update(n=len(RETRY_PLAN_MIN), last=datetime.now(timezone.utc).isoformat(timespec="seconds"), error=str(e)[:300],
-                 until=(datetime.now(timezone.utc) + timedelta(minutes=60)).isoformat(timespec="seconds"))
+                 until=(datetime.now(timezone.utc) + timedelta(minutes=CUT_RETRY_MIN)).isoformat(timespec="seconds"))
         st[key] = v
         _tries_save(st)
-        log(f"NOT POSTED {sid} {kind} (power cut, try {n}) - never on Hold before the cut day is over; tried again in 60 minutes:", str(e)[:200])
+        log(f"NOT POSTED {sid} {kind} (power cut, try {n}) - never on Hold before the cut day is over; tried again in {CUT_RETRY_MIN} minutes:", str(e)[:200])
         return
     st.pop(key, None)
     _tries_save(st)

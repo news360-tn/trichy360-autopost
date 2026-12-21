@@ -20,15 +20,28 @@ WORK = re.compile(r"பராமரிப்பு")
 MAX_AREAS = 14
 
 
-def _time(text):
-    """the ONE time window of the notice -> ('காலை 9 மணி முதல் மாலை 5 மணி வரை', 'காலை 9 – மாலை 5') or None (none / several)"""
+DASH_TIME = re.compile(_PART + r"?\s*(\d{1,2})(?:[.:](\d{2}))?\s*(?:மணி)?\s*[-–—]\s*" + _PART + r"?\s*(\d{1,2})(?:[.:](\d{2}))?\s*மணி")
+
+
+def _time(text, lenient=False):
+    """the ONE time window of the notice -> ('காலை 9 மணி முதல் மாலை 5 மணி வரை', 'காலை 9 – மாலை 5') or None (none / several).
+    owner 21 Dec (code writer, lenient=True): several windows -> the most often printed one (the first on a tie); '9 மணி - மாலை 5 மணி' is read too"""
     found = []
-    for m in TIME.finditer(text):
+    pats = [TIME] + ([DASH_TIME] if lenient else [])
+    ms = [m for p in pats for m in p.finditer(text)] if lenient else list(TIME.finditer(text))
+    ms.sort(key=lambda m: m.start())
+    counts = {}
+    for m in ms:
+        counts[(m.group(2), m.group(3) or "", m.group(5), m.group(6) or "")] = counts.get((m.group(2), m.group(3) or "", m.group(5), m.group(6) or ""), 0) + 1
+    for m in ms:
         a = f"{m.group(1) + ' ' if m.group(1) else ''}{m.group(2)}{'.' + m.group(3) if m.group(3) else ''}"
         b = f"{m.group(4) + ' ' if m.group(4) else ''}{m.group(5)}{'.' + m.group(6) if m.group(6) else ''}"
         key = (m.group(2), m.group(3) or "", m.group(5), m.group(6) or "")
         if key not in [k for k, _, _ in found]:
             found.append((key, f"{a} மணி முதல் {b} மணி வரை", f"{a} – {b}"))
+    if lenient and found:
+        best = max(found, key=lambda x: counts.get(x[0], 0))      # max() keeps the first of equal counts
+        return best[1:]
     return found[0][1:] if len(found) == 1 else None
 
 
@@ -61,10 +74,26 @@ def _substation(text):
     return names.pop() if len(names) == 1 else ""
 
 
-def _areas(text):
+def _comma_areas(text):
+    """owner 21 Dec (code writer): every 'a, b, c ஆகிய பகுதிகளில்' list of the notice (a comma list that ends in 'பகுதிகளில்' / 'பகுதிகள்' /
+    'இடங்களில்'), all lists joined, in the notice's order"""
+    out = []
+    for m in re.finditer(r"((?:[஀-௿.()\-]+(?:\s+[஀-௿.()\-]+){0,2}\s*,\s*)+[஀-௿.()\-]+(?:\s+[஀-௿.()\-]+)?)\s*(?:ஆகிய|உள்ளிட்ட)?\s*(?:பகுதிகளில்|பகுதிகள்|இடங்களில்|இடங்கள்)", text):
+        items = [x.strip(" .;:") for x in m.group(1).split(",")]
+        items[0] = re.split(r"(?:வரை|முதல்|மணி|நாளை|இன்று|தேதி|காரணமாக|பகுதிகளில்|பகுதிகள்)\s+", items[0])[-1].strip(" .;:")
+        items[-1] = re.sub(r"\s*(?:ஆகிய|உள்ளிட்ட)$", "", items[-1]).strip(" .;:")
+        out += [x for x in items if x and len(x) <= 40]
+    return list(dict.fromkeys(out))
+
+
+def _areas(text, lenient=False):
     lst = _list_areas(text)
     if len(lst) >= 2:      # owner 21 Dec: the notice's whole list, not only the places our list knows
         return lst[:60]
+    if lenient:
+        cm = _comma_areas(text)
+        if len(cm) >= 2:
+            return cm[:60]
     import allnews
     own = tuple(getattr(allnews, "OWN_NAMES", ()))
     seen = []
@@ -128,8 +157,10 @@ def _slides(n, when, time_line, areas):
     return head + [{"title": "பகுதிகள்", "lines": [", ".join(g[j:j + 3]) for j in range(0, len(g), 3)][:4]} for g in groups]
 
 
-def build(row, art, n_images, today=None):
-    """(fixed text dict like autofix.rewrite gives, '') or (None, why it is not clean)"""
+def build(row, art, n_images, today=None, lenient=False):
+    """(fixed text dict like autofix.rewrite gives, '') or (None, why it is not clean).
+    owner 21 Dec: lenient=True (the code writer, research_free/cut_code.py) reads a notice with several time windows / an area list no known place
+    matches too - a power cut never waits for the AI writers"""
     import freshness as F
     title = str((art or {}).get("title") or "")
     text = re.sub(r"\s+", " ", f"{title} {(art or {}).get('text') or ''}")
@@ -140,15 +171,20 @@ def build(row, art, n_images, today=None):
             day, printed = F._cutdate().text_cut_day(text[:2000], pub, today)
     else:      # Namakkal's freshness.py has no cut_day
         day, printed = F._cutdate().text_cut_day(f"{title} {text[:2000]}", pub, today)
+    if not day and lenient and (art or {}).get("cut_day"):      # powercut.py's own reading of the notice's day
+        try:
+            day = datetime.date.fromisoformat(str(art["cut_day"])[:10])
+        except Exception:
+            day = None
     if not day:
         return None, "the notice names no clear cut day"
     today = today or datetime.datetime.now(F.IST).date()
     if day < today:
         return None, f"the cut day {day} has passed"
-    tm = _time(text[:4000])
+    tm = _time(text[:4000], lenient)
     if not tm:
         return None, "the notice has no single clear time (none or several)"
-    areas = _areas(text[:6000])
+    areas = _areas(text[:6000], lenient)
     if not areas:
         return None, "the notice names none of the district's known areas"
     try:      # owner 14 Dec: the best-known areas first (cover, script, caption)
