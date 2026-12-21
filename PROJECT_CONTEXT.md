@@ -88,6 +88,7 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-21 | `29f7448` | Posting time: cap the 05:45-09:00 crowd (per-hour caps), pre-dawn slot for the evening before's news, evening reserve to 18:00, 30 min between two power cuts of one page |
 | 2026-12-21 | `3bb1958` | Power cuts: never depend on an AI writer - code writer fallback (cut_code.py), merged notices opened, failed post retried every 10 min |
 | 2026-12-21 | `2799f88` | stories shared / Instagram pause |
 | 2026-12-21 | `2180876` | pcpages: read Dinamalar district notices by code (7 runs found nothing), stricter district pages, title/share call, night runs, token errors keep the tries, more towns |
@@ -117,5 +118,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-21 | `ad13f25` | autofix: corrected held news |
 | 2026-12-21 | `ec05d24` | stories shared / Instagram pause |
 | 2026-12-21 | `213ce0d` | powercut: notices written |
-| 2026-12-21 | `6a257c5` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
