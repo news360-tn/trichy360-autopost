@@ -26,7 +26,8 @@
    "power_cut": true,
    "listed_at": "2026-12-20T20:33:57.145000+05:30",
    "writer_retries": 5,
-   "picked_at": "2026-12-21T07:06:04.976390+05:30"
+   "picked_at": "2026-12-21T07:06:04.976390+05:30",
+   "refused": "not filed: all free models failed: no free model answered: None"
   },
   "C04dafff": {
    "id": "C04dafff",
@@ -64,7 +65,8 @@
    "power_cut": false,
    "listed_at": "2026-12-21T00:33:39.379785+05:30",
    "writer_retries": 3,
-   "picked_at": "2026-12-21T07:06:04.976400+05:30"
+   "picked_at": "2026-12-21T07:06:04.976400+05:30",
+   "posted": true
   },
   "C6a2bb78": {
    "id": "C6a2bb78",
@@ -78,7 +80,8 @@
    "power_cut": false,
    "listed_at": "2026-12-21T00:33:39.379785+05:30",
    "writer_retries": 3,
-   "picked_at": "2026-12-21T07:06:04.976398+05:30"
+   "picked_at": "2026-12-21T07:06:04.976398+05:30",
+   "posted": true
   },
   "Cfa4833a": {
    "id": "Cfa4833a",
@@ -92,7 +95,8 @@
    "power_cut": false,
    "listed_at": "2026-12-21T03:25:56.370748+05:30",
    "writer_retries": 2,
-   "picked_at": "2026-12-21T07:06:04.976394+05:30"
+   "picked_at": "2026-12-21T07:06:04.976394+05:30",
+   "refused": "not filed: all free models failed: no free model answered: None"
   },
   "Cd45aedd": {
    "id": "Cd45aedd",
@@ -121,7 +125,8 @@
    ],
    "listed_at": "2026-12-21T04:34:12.781270+05:30",
    "writer_retries": 1,
-   "picked_at": "2026-12-21T07:06:04.976388+05:30"
+   "picked_at": "2026-12-21T07:06:04.976388+05:30",
+   "refused": "not filed: all free models failed: no free model answered: None"
   },
   "Ca7aea7b": {
    "id": "Ca7aea7b",
@@ -135,7 +140,8 @@
    "power_cut": false,
    "listed_at": "2026-12-21T04:34:12.781270+05:30",
    "writer_retries": 1,
-   "picked_at": "2026-12-21T07:06:04.976392+05:30"
+   "picked_at": "2026-12-21T07:06:04.976392+05:30",
+   "refused": "not filed: all free models failed: no free model answered: groq allam-2-7b: prompt ~21942 tokens, model takes 4096 "
   },
   "C56aef42": {
    "id": "C56aef42",
@@ -161,7 +167,8 @@
    "power_cut": false,
    "listed_at": "2026-12-21T04:34:12.781270+05:30",
    "writer_retries": 1,
-   "picked_at": "2026-12-21T07:06:04.976396+05:30"
+   "picked_at": "2026-12-21T07:06:04.976396+05:30",
+   "refused": "not filed: all free models failed: no free model answered: None"
   },
   "C3477e10": {
    "id": "C3477e10",
@@ -857,7 +864,14 @@
     "Ca7aea7b",
     "Cde52196",
     "Cfa4833a"
-   ]
+   ],
+   "refused": {
+    "C9210002": "not filed: all free models failed: no free model answered: None",
+    "Cfa4833a": "not filed: all free models failed: no free model answered: None",
+    "Ca7aea7b": "not filed: all free models failed: no free model answered: groq allam-2-7b: prompt ~21942 tokens, model takes 4096 ",
+    "Cde52196": "not filed: all free models failed: no free model answered: None",
+    "C762465c": "not filed: all free models failed: no free model answered: None"
+   }
   }
  },
  "retry": {
