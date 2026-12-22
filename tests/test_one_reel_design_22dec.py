@@ -152,3 +152,9 @@ def test_pictures_still_take_turns_on_a_page_with_the_chip():
     with mock.patch.object(live360, "config", return_value={}):
         data = live360.page_data(live360.add(html_, {}))[0]
     assert [s["img"] for s in data["shots"]] == [0, 0, 1, 1]
+
+
+def test_illness_without_a_death_is_not_condolence():
+    sick = {"hook": ["முன்னாள் அமைச்சர் உடல்நலக்குறைவால்", "மருத்துவமனையில் அனுமதி"]}
+    assert not ND.is_calm(sick) and ND.chip_label(sick) != "இரங்கல்"
+    assert ND.is_calm({"hook": ["உடல்நலக்குறைவால்", "முன்னாள் அமைச்சர் உயிரிழப்பு"]})

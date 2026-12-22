@@ -225,7 +225,10 @@ TOPIC_LABELS = {"power_cut": "மின்தடை", "accident": "விபத�
                 "education": "கல்வி", "temple": "ஆன்மிகம்", "poultry_agri": "விவசாயச் செய்தி", "sports_culture": "விளையாட்டு",
                 "other": "உள்ளூர் செய்தி", "politics": "உள்ளூர் செய்தி", "death": "இரங்கல்"}
 LABEL_MAX = 14      # letters as read (Tamil clusters)
-CONDOLENCE = re.compile(r"காலமான|காலமானார்|இரங்கல்|நினைவஞ்சலி|அஞ்சலி|இயற்கை எய்தி|மறைவுக்கு|மறைந்தார்|உடல்\s*நலக்\s*குறைவால்")
+CONDOLENCE = re.compile(r"காலமான|காலமானார்|இரங்கல்|நினைவஞ்சலி|அஞ்சலி|இயற்கை எய்தி|மறைவுக்கு|மறைந்தார்")
+# illness alone is not a death: a hospital admission never gets the condolence chip
+SICK = re.compile(r"உடல்\s*நலக்\s*குறைவால்")
+DIED = re.compile(r"உயிரிழ|உயிர்\s*இழ|மரண|இறந்த|மறைவு")
 VIOLENT = re.compile(r"விபத்து|விபத்தில்|கொலை|மோதி|தாக்கி|தற்கொலை|வெட்டி|குத்தி|மூழ்கி|சடலம")
 
 
@@ -245,7 +248,7 @@ def _story_text(spec):
 def is_calm(spec):
     """a condolence / natural-death story: told quietly (an accident or a murder is not this)"""
     t = _story_text(spec or {})
-    return bool(CONDOLENCE.search(t)) and not VIOLENT.search(t)
+    return bool(CONDOLENCE.search(t) or (SICK.search(t) and DIED.search(t))) and not VIOLENT.search(t)
 
 
 WATER = re.compile(r"குடிநீர்")
