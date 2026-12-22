@@ -88,6 +88,9 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-22 | `c5abc28` | stories shared / Instagram pause |
+| 2026-12-22 | `748f472` | Remove trial reels; all reels post normally |
+| 2026-12-22 | `134475c` | stories shared / Instagram pause |
 | 2026-12-22 | `53ab819` | Trial reels for weak topics (1 week) |
 | 2026-12-22 | `63f2bc2` | stories shared / Instagram pause |
 | 2026-12-22 | `5445e26` | stories shared / Instagram pause |
@@ -115,7 +118,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-22 | `efe531d` | stories shared / Instagram pause |
 | 2026-12-22 | `8ba4b6d` | powercut: notices written |
 | 2026-12-22 | `323d779` | autofix: corrected held news |
-| 2026-12-22 | `4a4fbf3` | facebook RN-645 |
-| 2026-12-22 | `130e35f` | posted RN-645 |
-| 2026-12-22 | `807e378` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
