@@ -1,1 +1,52 @@
-07:58:10 0 held news to fix: []
+08:39:17 1 held news to fix: ['RN-637']
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
+fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, plea
+dead for this round: gemini/gemini-3-flash-preview
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
+too large for groq/openai/gpt-oss-120b - skipped for 30 min
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
+too large for groq/qwen/qwen3.8-27b - skipped for 30 min
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
+too large for groq/openai/gpt-oss-20b - skipped for 30 min
+free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~3423 tokens, model takes 4096 - not sent
+free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~3423 tokens, model takes 4096 - not sent
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 3 problems
+  The reel_script and slides_spec say the meeting was chaired by 'சென்னை புலனாய்வுத்துறை பாதுகாப்புப் பிரிவு காவல் ஆய்வாளர் பிரபு' presenting him as a Chennai investigation-department officer; the article only names him as 'சென்னை புலனாய்வுத்துறை பாதுகாப்பு பிரிவு காவல் ஆய்வாளர் பிரபு' which is consistent, but the reel_script says 'கோயில் இணை ஆணையர் அலுவலக வளாகத்தில் ... தலைமையில்' correctly; no error here after review, however the slides_spec line 'கோயில் இணை ஆணையர் அலுவலக வளாகத்தில் கூட்டம் நடந்தது' is fine.
+  The slides_spec and reel_script mention 'கோயிலுக்குள் பாதைகள் குறித்து ஆலோசனை' and the caption says 'பக்தர்களின் பாதுகாப்பிற்கு தேவையானவை' - these match the article.
+  The reel_script states the meeting was on 'பக்தர்களின் பாதுகாப்பு', and the headline says 'பக்தர்களுக்குப் பாதுகாப்பு ஏற்பாடுகள் ஆய்வு' - consistent with the article.
+claude rewrite 1 anthropic/claude-haiku-5-5: 3 problems
+  fact-check: The reel_script and slides_spec say the meeting was chaired by 'சென்னை புலனாய்வுத்துறை பாதுகாப்புப் பிரிவு காவல் ஆய்வாளர் பிரபு' presenting him as a Chennai investigation-department officer; the article only names him as 'சென்னை புலனாய்வுத்துறை பாதுகாப்பு பிரிவு காவல் ஆய்வாளர் பிரபு' which is consistent, but the reel_script says 'கோயில் இணை ஆணையர் அலுவலக வளாகத்தில் ... தலைமையில்' correctly; no error here after review, however the slides_spec line 'கோயில் இணை ஆணையர் அலுவலக வளாகத்தில் கூட்டம் நடந்தது' is fine.
+  fact-check: The slides_spec and reel_script mention 'கோயிலுக்குள் பாதைகள் குறித்து ஆலோசனை' and the caption says 'பக்தர்களின் பாதுகாப்பிற்கு தேவையானவை' - these match the article.
+  fact-check: The reel_script states the meeting was on 'பக்தர்களின் பாதுகாப்பு', and the headline says 'பக்தர்களுக்குப் பாதுகாப்பு ஏற்பாடுகள் ஆய்வு' - consistent with the article.
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
+  hl1 is 44 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  reel_script has 80 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
+  reel_script has 55 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): மண்ணச்சநல்லூர் ('திருச்சி மாவட்டம், மண்ணச்சநல்லூர் வட்டம், சமயபுரம் மாரியம்மன'); மண்ணச்சநல்லூர் ('தொடர்ந்து கோயிலுக்குள் உள்ளே பாதைகள், தீ தடுப்பு பாதுகாப்பு ')
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+proofread skipped: no free model answered: every model is paused (gemini/gemini-3.6-flash 21572s, gemini/gemini-3.5-flash 21572s, gemini/gemini-3-flash-preview 21572s, groq/openai/gpt-oss-120b 1772s, groq/qwen/qwen3.8-27b 1772s, groq/openai/gpt-oss-20b 1772s) - tried again in the next round
+viral: caption - சமயபுரம் கோயிலில் பாதுகாப்பு தணிக்கை கூட்டம்
+08:39:46 RN-637 NOT fixed (try 1 of 2 ): still held: held: voice script too short (55 words, needs 60+ for 40-45 s) - rewritten with every key fact
