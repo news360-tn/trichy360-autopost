@@ -54,7 +54,8 @@
    "category": "பொது",
    "score": 2.4,
    "power_cut": false,
-   "listed_at": "2026-12-22T16:33:48.500518+05:30"
+   "listed_at": "2026-12-22T16:33:48.500518+05:30",
+   "posted": true
   },
   "C160d9c0": {
    "id": "C160d9c0",
@@ -67,7 +68,8 @@
    "score": 2.7,
    "power_cut": false,
    "listed_at": "2026-12-22T20:07:42.012772+05:30",
-   "picked_at": "2026-12-23T00:37:36.232656+05:30"
+   "picked_at": "2026-12-23T00:37:36.232656+05:30",
+   "refused": "not filed: duplicate after write"
   },
   "Ca180260": {
    "id": "Ca180260",
@@ -80,7 +82,8 @@
    "score": 2.7,
    "power_cut": false,
    "listed_at": "2026-12-22T20:07:42.012772+05:30",
-   "picked_at": "2026-12-23T00:37:36.232646+05:30"
+   "picked_at": "2026-12-23T00:37:36.232646+05:30",
+   "posted": true
   },
   "C9e6d528": {
    "id": "C9e6d528",
@@ -92,7 +95,8 @@
    "category": "பொது",
    "score": 4.4,
    "power_cut": false,
-   "listed_at": "2026-12-23T00:34:15.016476+05:30"
+   "listed_at": "2026-12-23T00:34:15.016476+05:30",
+   "refused": "not filed: stale: announced date 22 Dec has passed"
   }
  },
  "rounds": {
@@ -917,7 +921,10 @@
    "written": [
     "C160d9c0",
     "Ca180260"
-   ]
+   ],
+   "refused": {
+    "C160d9c0": "not filed: duplicate after write"
+   }
   }
  },
  "retry": {
