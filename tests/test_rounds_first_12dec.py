@@ -48,9 +48,14 @@ class RoundsFirst12Dec(unittest.TestCase):
                     self.assertEqual(post.prime_wait(news, at(h, m)), "", (h, m, age))
                 for h, m in ((0, 5), (0, 30), (3, 0), (5, 44)):
                     self.assertEqual(post.prime_wait(news, at(h, m)), "", (h, m, age))      # owner 21 Dec: 24 hours a day - the night is open (time_shape block quotas decide)
-                    self.assertIn("05:45", post.prime_wait(cut, at(h, m)), (h, m, age))      # owner 22 Dec: a power cut found at night waits for 05:45
+                    self.assertEqual(post.prime_wait(cut, at(h, m)), "", (h, m, age))      # owner 22 Dec evening: night hold off - night power cuts get the most views
                 for h, m in ((5, 45), (9, 0), (22, 30), (23, 59)):
                     self.assertEqual(post.prime_wait(cut, at(h, m)), "", (h, m, age))
+                # the switch still works: night_hold ["00:00", "05:45"] makes a power cut found at night wait for 05:45
+                hold = {"power_cut": dict(post.CONFIG.get("power_cut") or {}, night_hold=["00:00", "05:45"])}
+                with mock.patch.dict(post.CONFIG, hold):
+                    for h, m in ((0, 5), (3, 0), (5, 44)):
+                        self.assertIn("05:45", post.prime_wait(cut, at(h, m)), (h, m, age))
         self.assertFalse(CFG["prime_time"]["pace"]["enabled"])
 
     def test_round_restarted_15_min_late(self):

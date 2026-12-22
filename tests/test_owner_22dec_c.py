@@ -17,15 +17,20 @@ CFG = json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))
 
 class NightHold22Dec(unittest.TestCase):
     def test_config(self):
-        self.assertEqual(["00:00", "05:45"], CFG["power_cut"]["night_hold"])
+        self.assertEqual([], CFG["power_cut"]["night_hold"])      # owner 22 Dec evening: night hold off - night power cuts get the most views
 
     def test_hold(self):
         import post
         ist = post.IST
-        self.assertIn("05:45", post.cut_night_hold(D.datetime(2026, 12, 22, 2, 10, tzinfo=ist)))
-        self.assertIn("05:45", post.cut_night_hold(D.datetime(2026, 12, 22, 0, 0, tzinfo=ist)))
-        self.assertEqual("", post.cut_night_hold(D.datetime(2026, 12, 22, 5, 45, tzinfo=ist)))
-        self.assertEqual("", post.cut_night_hold(D.datetime(2026, 12, 22, 21, 30, tzinfo=ist)))
+        # owner 22 Dec evening: night hold off - night power cuts get the most views (config night_hold is [])
+        for h, m in ((0, 0), (2, 10), (5, 44), (5, 45), (21, 30)):
+            self.assertEqual("", post.cut_night_hold(D.datetime(2026, 12, 22, h, m, tzinfo=ist)), (h, m))
+        # the switch still works: ["00:00", "05:45"] holds a power cut found at night until 05:45
+        with mock.patch.dict(post.CONFIG, {"power_cut": dict(post.CONFIG.get("power_cut") or {}, night_hold=["00:00", "05:45"])}):
+            self.assertIn("05:45", post.cut_night_hold(D.datetime(2026, 12, 22, 2, 10, tzinfo=ist)))
+            self.assertIn("05:45", post.cut_night_hold(D.datetime(2026, 12, 22, 0, 0, tzinfo=ist)))
+            self.assertEqual("", post.cut_night_hold(D.datetime(2026, 12, 22, 5, 45, tzinfo=ist)))
+            self.assertEqual("", post.cut_night_hold(D.datetime(2026, 12, 22, 21, 30, tzinfo=ist)))
 
     def test_hold_off(self):
         import post
