@@ -180,6 +180,8 @@ def read_row(i, page, tok, old, now, ig=None):
     var = (old or {}).get("variant") or _variant(i["id"])
     if var:      # owner 26 Nov (views test): the reel's voice / seconds / words, from poster/posted (kept there 3 days)
         row["variant"] = var
+    if (old or {}).get("trial") or _trial(i["id"]):      # owner 22 Dec: a trial reel (config trial_reels) - kept to compare trial vs normal
+        row["trial"] = True
     row["final"] = age_h > FINAL_H
     row["read"] = now.isoformat(timespec="minutes")
     for key, lo, hi in SAME_AGE:
@@ -189,6 +191,19 @@ def read_row(i, page, tok, old, now, ig=None):
             row[key] = {"age_h": round(age_h, 1), "reach": row.get("reach"), "shares": row.get("shares"), "saved": row.get("saved"),
                         "watch_ms": row.get("ig_reels_avg_watch_time")}
     return row
+
+
+def _trial(mid):
+    """owner 22 Dec: True when poster/posted marks this post as a trial reel"""
+    try:
+        import glob
+        for f in glob.glob(os.path.join(HERE, "posted", "*.json")):
+            rec = json.load(open(f, encoding="utf-8"))
+            if rec.get("media_id") == str(mid) and rec.get("trial"):
+                return True
+    except Exception:
+        pass
+    return False
 
 
 def _variant(mid):

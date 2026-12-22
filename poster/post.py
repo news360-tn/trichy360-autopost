@@ -2324,7 +2324,25 @@ def with_ai_label(params):
     return p
 
 
+LAST_TRIAL = [False]      # owner 22 Dec: True when the last reel container was accepted WITH trial_params (record_posted writes trial: true)
+
+
 def create_with_collab(uid, token, params, collab):
+    """owner 22 Dec (trial reels): a container refused with trial_params is made once more, the same, without it - posting never breaks"""
+    if not params.get("trial_params"):
+        LAST_TRIAL[0] = False
+        return _create_with_collab(uid, token, params, collab)
+    try:
+        r = _create_with_collab(uid, token, params, collab)
+        LAST_TRIAL[0] = True
+        return r
+    except RuntimeError as e:
+        log("trial reel refused (trial_params) - the same reel is made once more as a normal reel:", str(e)[:200])
+        LAST_TRIAL[0] = False
+        return _create_with_collab(uid, token, {k: v for k, v in params.items() if k != "trial_params"}, collab)
+
+
+def _create_with_collab(uid, token, params, collab):
     """Create the media container with the location tag and the collaborator invite; if either is refused, retry without it (and say so)."""
     params = with_ai_label(params)
     base = dict(params)
@@ -2451,14 +2469,85 @@ def _publish_direct(d, cid, link=True):
     return mid, url
 
 
+TRIAL_PARAMS = json.dumps({"graduation_strategy": "SS_PERFORMANCE"})
+
+
+def trial_cfg():
+    return CONFIG.get("trial_reels") or {}
+
+
+def trial_on(now=None):
+    """owner 22 Dec: Instagram trial reels (shown to non-followers first, graduate by themselves when they do well) - a 1-week
+    experiment on the Trichy page only; config.json trial_reels on / until. Off after the until date (IST)."""
+    c = trial_cfg()
+    if PAGE != "trichy" or not c.get("on"):
+        return False
+    try:
+        return (now or datetime.now(IST)).astimezone(IST).date() <= datetime.fromisoformat(str(c.get("until"))).date()
+    except Exception:
+        return False
+
+
+def trial_today(now=None):
+    """trial reels of this page posted today (IST calendar day), from poster/posted"""
+    day = (now or datetime.now(IST)).astimezone(IST).date()
+    n = 0
+    for f in POSTED_DIR.glob(f"*-{PAGE}-*.json"):
+        try:
+            rec = json.loads(f.read_text(encoding="utf-8"))
+            if rec.get("trial") and datetime.fromisoformat(rec["at"]).astimezone(IST).date() == day:
+                n += 1
+        except Exception:
+            pass
+    return n
+
+
+def trial_wanted(row, collab=False, now=None):
+    """owner 22 Dec: True when this normal news reel goes out as a trial reel - only a weak topic (config trial_reels.topics), never a
+    power cut / accident / crime / court / death, urgent or breaking news, rasipalan, gold rate or a collab reel, at most per_day a
+    day, and only a news whose learned score is not above the day's median (the low-scored ones)."""
+    try:
+        if not trial_on(now) or collab:
+            return False
+        c = trial_cfg()
+        head = str(row.get("headline_ta") or "")
+        txt = head + " " + str(row.get("headline_en") or "") + " " + str(row.get("category") or "")
+        if re.search(r"rasipalan|ராசி\s*பலன்|gold\s*rate|தங்கம்|தங்க\s*விலை|breaking|பிரேக்கிங்|அவசர", txt, re.I):
+            return False
+        if is_power_cut(row) or is_urgent(row) or is_must_topic(row) or _ACCIDENT_TA.search(head):
+            return False
+        if comment_kind(row)["kind"] in ("power_cut", "death", "crime", "court"):
+            return False
+        sys.path.insert(0, str(ROOT / "research_free"))
+        import learned
+        if learned.topic(head) not in (c.get("topics") or []):
+            return False
+        if trial_today(now) >= int(c.get("per_day") or 5):
+            return False
+        day = (now or datetime.now(IST)).astimezone(IST).date()
+        sc = sorted(row_score(r) for r in ALL_ROWS if (filed_at(r) or datetime.min.replace(tzinfo=IST)).date() == day)
+        if sc and row_score(row) > sc[len(sc) // 2]:
+            return False
+        return True
+    except Exception as e:
+        log("trial check skipped:", str(e)[:120])
+        return False
+
+
 COVER_AT_MS = 900      # owner 21 Nov: a file has no cover link - Instagram takes the cover frame at 0.9 s (reel4.py's cover moment)
 
 
-def publish_reel(token, video_url, caption, collab, cover_url=""):
+TRIAL_NEXT = [False]      # owner 22 Dec: set by the reel's poster just before publish_reel, read (and cleared) there
+
+
+def publish_reel(token, video_url, caption, collab, cover_url="", trial=False):
+    trial = trial or TRIAL_NEXT[0]
+    TRIAL_NEXT[0] = False
     uid, _ = ig_account(token)
+    LAST_TRIAL[0] = False
     prm = dict(media_type="REELS", caption=caption, share_to_feed="true")
     path = localmedia.get(video_url)      # this job's own file; None for a reel made in an earlier run (it goes by its link)
-    d = igdirect.ready(PAGE, uid) if path else None
+    d = igdirect.ready(PAGE, uid) if path and not trial else None      # owner 22 Dec: trial_params is documented for video_url containers only - a trial reel goes by its link
     if d:      # owner 21 Nov: the file goes straight to Instagram - no Cloudinary
         cid = None
         try:
@@ -2502,6 +2591,8 @@ def publish_reel(token, video_url, caption, collab, cover_url=""):
         vurl = githost.host_file(path, "video")
         log("direct upload not possible either - the reel goes by its GitHub link (last resort)")
     prm = dict(media_type="REELS", video_url=vurl, caption=caption, share_to_feed="true")
+    if trial and not collab:
+        prm["trial_params"] = TRIAL_PARAMS      # owner 22 Dec: trial reel (non-followers first, graduates by itself when it performs)
     nocover = CACHE / f"_nocover_{PAGE}.json"
     try:
         if cover_url and datetime.fromisoformat(json.loads(nocover.read_text())["until"]) > datetime.now(timezone.utc):
@@ -2782,6 +2873,8 @@ def record_posted(sid, row, link, kind="reel", media_id="", caption=""):
         rec["media_id"] = str(media_id or "")      # owner 25 Nov: YouTube finds the source comment of this post by it
         if kind == "reel" and LAST_REEL_META and LAST_REEL_META.get("story") == sid:      # never another story's numbers      # owner 26 Nov (views test): which voice / length this reel had
             rec["variant"] = dict(LAST_REEL_META, test=views_test_on())
+        if kind == "reel" and LAST_TRIAL[0]:
+            rec["trial"] = True      # owner 22 Dec: poster/insights.py keeps it in the history row (trial vs normal reels)
         if combined_mode():      # owner 25 Nov: one e-mail with the Instagram, Facebook and YouTube links (poster/combined_email.py)
             rec.update(combined=True, caption=str(caption or "")[:2200])
         (POSTED_DIR / f"{now:%Y%m%d-%H%M%S}-{PAGE}-{sid}.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -4109,6 +4202,7 @@ def run_story_page(row, page):
             else:
                 token = bridge_get("token", page=PAGE)["token"]
                 cover_url = media.get("cover") or ""
+                TRIAL_NEXT[0] = trial_wanted(row, collab)      # owner 22 Dec: weak-topic news reels of the Trichy page go out as trial reels (1 week)
                 mid, link, collab_ok, why = publish_reel(token, url, caption, collab, cover_url)
                 published = True
                 log("reel posted", sid, link)
