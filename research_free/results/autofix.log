@@ -1,22 +1,30 @@
-17:03:37 1 held news to fix: ['RN-649']
+17:48:17 1 held news to fix: ['RN-649']
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.6-flash
-ok gemini/gemini-3.5-flash (16s)
-attempt 1 gemini/gemini-3.5-flash: 2 problems
-  hl1 is 49 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 25 ('ஸ்ரீரங்கம்: திருச்சி மாவட்டம் ஸ்ரீரங்கம் மேலூரில் காவிரி- கொ'); 5 ('இங்கு செவுள் சிறகிகள் (Lepidoptera), அழகிகள், வெண்மஞ்சள், தூ'); 132 ('இங்கு செவுள் சிறகிகள் (Lepidoptera), அழகிகள், வெண்மஞ்சள், தூ'); 465 ('இங்கு செவுள் சிறகிகள் (Lepidoptera), அழகிகள், வெண்மஞ்சள், தூ')
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.5-flash
+fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+ok gemini/gemini-3-flash-preview (11s)
+attempt 1 gemini/gemini-3-flash-preview: 3 problems
+  hl1 is 47 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  reel_script has 84 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 5 ('இங்கு செவுள் சிறகிகள் (Lepidoptera), அழகிகள், வெண்மஞ்சள், தூ'); 132 ('இங்கு செவுள் சிறகிகள் (Lepidoptera), அழகிகள், வெண்மஞ்சள், தூ'); 465 ('இங்கு செவுள் சிறகிகள் (Lepidoptera), அழகிகள், வெண்மஞ்சள், தூ'); 4 ('வனச்சரகர் ஜனனி தலைமையில்ல காலை 8.30 மணி முதல் 10.30 மணி வரை ')
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok gemini/gemini-3-flash-preview (17s)
+attempt 2 gemini/gemini-3-flash-preview: 2 problems
+  hl1 is 47 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  caption needs 5 hashtags (Instagram max), has 6
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
 fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
   "error": {
@@ -27,22 +35,35 @@ fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message"
 too large for groq/openai/gpt-oss-120b - skipped for 30 min
 fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
 too large for groq/qwen/qwen3.8-27b - skipped for 30 min
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~24686 tokens, model takes 4096 - not sent
-free models unavailable: no free model answered: groq allam-2-7b: prompt ~24686 tokens, model takes 4096 - not sent
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~24469 tokens, model takes 4096 - not sent
+free models unavailable: no free model answered: groq allam-2-7b: prompt ~24469 tokens, model takes 4096 - not sent
 ok anthropic/claude-haiku-5-5
 claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
-  hl1 is 44 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  reel_script has 72 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  reel_script has 88 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 5 ('இங்கு செவுள் சிறகிகள் (Lepidoptera), அழகிகள், வெண்மஞ்சள், தூ'); 132 ('இங்கு செவுள் சிறகிகள் (Lepidoptera), அழகிகள், வெண்மஞ்சள், தூ'); 465 ('இங்கு செவுள் சிறகிகள் (Lepidoptera), அழகிகள், வெண்மஞ்சள், தூ'); 4 ('வனச்சரகர் ஜனனி தலைமையில்ல காலை 8.30 மணி முதல் 10.30 மணி வரை ')
 ok anthropic/claude-haiku-5-5
 claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
-  hl1 is 44 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  reel_script has 49 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
 ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
-  reel_script has 57 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
+free fact-check unavailable, using Claude: no free model answered: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. P
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 4 problems
+  reel_script says the survey was held on 'டிசம்பர் 20ஆம் தேதி' (December 20), but the article only says it took place 'நேற்று முன்தினம்' (the day before yesterday) with no date given
+  caption repeats the date 'நாள்: டிசம்பர் 20', which is not stated in the article
+  reel_script says the survey was held 'முதல் முறையாக' at the Asia's largest butterfly sanctuary, but the article says the first-ever survey was done, and the reel_script places the sanctuary as the location where the count happened; the wording 'ஸ்ரீரங்கம் மேலூரில்' is acceptable, but the claim that the survey was 'in the largest sanctuary' is mixed with the separate fact of the sanctuary's size, which is a mixed-fact sentence
+  reel_script omits the important fact that the survey was ordered by the forest officials (it mentions the order but the sentence reads as if they were the only actors), and omits that 30 participants were split into 4 groups, which is minor; the key omitted fact is the 8.30–10.30 timing being tied to the survey day
+claude rewrite 3 anthropic/claude-haiku-5-5: 4 problems
+  fact-check: reel_script says the survey was held on 'டிசம்பர் 20ஆம் தேதி' (December 20), but the article only says it took place 'நேற்று முன்தினம்' (the day before yesterday) with no date given
+  fact-check: caption repeats the date 'நாள்: டிசம்பர் 20', which is not stated in the article
+  fact-check: reel_script says the survey was held 'முதல் முறையாக' at the Asia's largest butterfly sanctuary, but the article says the first-ever survey was done, and the reel_script places the sanctuary as the location where the count happened; the wording 'ஸ்ரீரங்கம் மேலூரில்' is acceptable, but the claim that the survey was 'in the largest sanctuary' is mixed with the separate fact of the sanctuary's size, which is a mixed-fact sentence
+  fact-check: reel_script omits the important fact that the survey was ordered by the forest officials (it mentions the order but the sentence reads as if they were the only actors), and omits that 30 participants were split into 4 groups, which is minor; the key omitted fact is the 8.30–10.30 timing being tied to the survey day
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
 proofread skipped: no free model answered: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.","type":"invalid_request_error","code":"json_validate_failed","failed_generation":""}}
 
 viral: caption - ஸ்ரீரங்கம் பூங்காவில் 44 வகை இனங்களில் 1,127 வண்ணத்துப்பூச்சிகள்
-17:05:29 RN-649 NOT fixed (try 1 of 2 ): still held: held: voice script too short (57 words, needs 60+ for 40-45 s) - rewritten with every key fact
+17:51:34 RN-649 NOT fixed (try 2 of 2 ): still held: held: voice script too short (49 words, needs 60+ for 40-45 s) - rewritten with every key fact
