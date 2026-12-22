@@ -88,6 +88,23 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-23 | `26db3eb` | One news design for every reel; power-cut notice without the photo tint; remove old designs |
+| 2026-12-22 | `7007932` | stories shared / Instagram pause |
+| 2026-12-22 | `9f6d3ad` | pick: written and posted |
+| 2026-12-22 | `5b9ad9a` | pick: picked news saved |
+| 2026-12-22 | `df48a06` | stories shared / Instagram pause |
+| 2026-12-22 | `d5a574e` | pick: picked news saved |
+| 2026-12-22 | `5853503` | pick: list sent |
+| 2026-12-22 | `249b656` | stories shared / Instagram pause |
+| 2026-12-22 | `1262eda` | stories shared / Instagram pause |
+| 2026-12-22 | `fd5e2dd` | facebook RN-649 |
+| 2026-12-22 | `c459d05` | posted RN-649 |
+| 2026-12-22 | `987f7a4` | stories shared / Instagram pause |
+| 2026-12-22 | `8ee8420` | stories shared / Instagram pause |
+| 2026-12-22 | `e45e19d` | stories shared / Instagram pause |
+| 2026-12-22 | `e4dfc83` | stories shared / Instagram pause |
+| 2026-12-22 | `c636841` | stories shared / Instagram pause |
+| 2026-12-22 | `389bd8c` | stories shared / Instagram pause |
 | 2026-12-22 | `d164c16` | Power-cut hook: keep the district HQ city when its areas belong to the cut (two towns at most) |
 | 2026-12-22 | `4c97803` | stories shared / Instagram pause |
 | 2026-12-22 | `a321184` | stories shared / Instagram pause |
@@ -101,21 +118,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-22 | `5517cb0` | stories shared / Instagram pause |
 | 2026-12-22 | `9ad5abe` | stories shared / Instagram pause |
 | 2026-12-22 | `c83d60f` | stories shared / Instagram pause |
-| 2026-12-22 | `1f929b7` | stories shared / Instagram pause |
-| 2026-12-22 | `31ccc6c` | stories shared / Instagram pause |
-| 2026-12-22 | `90b82a4` | stories shared / Instagram pause |
-| 2026-12-22 | `0233a32` | Power-cut hook names the known town |
-| 2026-12-22 | `c666b7d` | stories shared / Instagram pause |
-| 2026-12-22 | `22ada8e` | stories shared / Instagram pause |
-| 2026-12-22 | `4cd9dcb` | stories shared / Instagram pause |
-| 2026-12-22 | `c5ffac7` | autofix: corrected held news |
-| 2026-12-22 | `63630eb` | stories shared / Instagram pause |
-| 2026-12-22 | `c705e17` | stories shared / Instagram pause |
-| 2026-12-22 | `2c0a92f` | stories shared / Instagram pause |
-| 2026-12-22 | `5268242` | stories shared / Instagram pause |
-| 2026-12-22 | `0290e78` | stories shared / Instagram pause |
-| 2026-12-22 | `fc9af02` | stories shared / Instagram pause |
-| 2026-12-22 | `1b7e86c` | powercut: notices written |
-| 2026-12-22 | `26d50dc` | stories shared / Instagram pause |
-| 2026-12-22 | `329a59f` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
