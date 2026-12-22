@@ -4,19 +4,217 @@
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
   "manual link added (reserve): https://www.vikatan.com/agriculture/trichy-pasumai-vikatan-agri-expo-new-pumping-machine-launched",
+  "manual link added (reserve): https://www.dinamalar.com/news/tamil-nadu-district-news-trichirappalli/arudra-after-50-years-at-thiruvanaikaval-temple/4410973",
   "manual link added: https://tamil.indianexpress.com/tamilnadu/nia-raids-thanjavur-trichy-separatist-post-viral-12937017",
   "manual link added: https://www.vikatan.com/government-and-politics/107-year-old-trichy-court-reopens-after-heritage-restoration",
-  "candidate filter: collected=3",
-  "to write: 3 Trichy district candidates (max 2 stories)",
-  "round: top 2 of 3 candidates",
-  "daily cap: 25 stories already written today (cap 25) - only main / important news is written now",
-  "archive round: priority scan only (urgent local news, if any)",
-  "candidates waiting: 0 Trichy; time left 79 min",
-  "candidate loop ended: left 0, tried={'N': 0}, done={'N': 0}, time left 79 min",
-  "filed: 0 Trichy district stories (target 2), reels only",
+  "candidate filter: collected=4",
+  "to write: 4 Trichy district candidates (max 2 stories)",
+  "round: top 2 of 4 candidates",
+  "candidates waiting: 4 Trichy; time left 79 min",
+  "try (N) manual=True: https://www.vikatan.com/government-and-politics/107-year-old",
+  "try (N) manual=True: https://tamil.indianexpress.com/tamilnadu/nia-raids-thanjavu",
+  "NOT filed (N) திருச்சி: பழைமை மாறாமல் புதுப்பிக்கப்பட்ட 107 வருட: duplicate after write",
+  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-district-news-tric",
+  "auto images: 1 of 1 stories ({'pollinations': 3})",
+  "posting job started at once",
+  "NOT filed (N) திருவானைக்காவல் கோவிலில் 50 ஆண்டுகளுக்கு பின் ஆருத: stale: announced date 22 Dec has passed",
+  "try (N) manual=True: https://www.vikatan.com/agriculture/trichy-pasumai-vikatan-a",
+  "auto images: 1 of 1 stories ({'pollinations': 5})",
+  "candidate loop ended: left 0, tried={'N': 4}, done={'N': 2}, time left 77 min",
+  "filed: 2 Trichy district stories (target 2), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":2,\"updated\":1}"
+  "All News sheet: {\"ok\":true,\"added\":1,\"updated\":3}"
  ],
- "llm": [],
- "stories": []
+ "llm": [
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
+  "dead for this round: gemini/gemini-3-flash-preview",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
+  "too large for groq/openai/gpt-oss-120b - skipped for 30 min",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
+  "too large for groq/openai/gpt-oss-120b - skipped for 30 min",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~23381 tokens, model takes 4096 - not sent",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
+  "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_",
+  "too large for groq/openai/gpt-oss-20b - skipped for 30 min",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~4024 tokens, model takes 4096 - not sent",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~2892 tokens, model takes 4096 - not sent",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~24717 tokens, model takes 4096 - not sent",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~2960 tokens, model takes 4096 - not sent",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~4442 tokens, model takes 4096 - not sent",
+  "ok anthropic/claude-haiku-5-5"
+ ],
+ "stories": [
+  {
+   "tamil_headline": "திருச்சி, தஞ்சாவூரில் என்.ஐ.ஏ சோதனை: தனித்தமிழ்நாடு கருத்து பரபரப்பு",
+   "english_headline": "NIA raids in Trichy and Thanjavur over alleged separatist posts on social media",
+   "category": "Crime & Safety",
+   "location": "Thiruverumbur, Trichy district; Ammapettai, Thanjavur district",
+   "importance": "High",
+   "scope": "",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "என்.ஐ.ஏ சோதனை",
+    "loc": "திருச்சி, தஞ்சாவூர்",
+    "hl1": "திருச்சியில் என்.ஐ.ஏ சோதனை",
+    "hl2": "தனித்தமிழ்நாடு பதிவுகள்",
+    "slides": [
+     {
+      "title": "எங்கே, எப்போது?",
+      "lines": [
+       "டிசம்பர் 22 காலை <b>6.30</b> மணிக்கு சோதனை தொடங்கியது",
+       "திருச்சி, திருவானைக்காவல், ராம்ஜிநகர் சத்திரப்பட்டி",
+       "தஞ்சாவூர் அம்மாபேட்டை அருகே புளியகுடி"
+      ]
+     },
+     {
+      "title": "யார் மீது புகார்?",
+      "lines": [
+       "தமிழரசன் என்ற நாராயணன் (<b>28</b>) உட்பட மூவரின் வீடுகளில் சோதனை",
+       "சமூக வலைதளங்களில் தனித்தமிழ்நாடு கருத்து பதிவிட்டதாக புகார்",
+       "நாம் தமிழர் கட்சி உறுப்பினர் மணிகண்டன் வீட்டிலும் சோதனை"
+      ]
+     },
+     {
+      "title": "என்ன பறிமுதல்?",
+      "lines": [
+       "செல்போன், பென்டிரைவ், லேப்டாப் பறிமுதல்",
+       "மொபைல் போன், மூன்று அறிக்கைகள், இரண்டு புத்தகங்கள்",
+       "இந்த வழக்கை என்.ஐ.ஏ விசாரித்து வருகிறது"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "திருச்சி, தஞ்சாவூர் பகுதிகளில் டிசம்பர் 22ஆம் தேதி காலை 6.30 மணிக்கு என்.ஐ.ஏ அதிகாரிகள் சோதனை நடத்தினர். சமூக வலைதளங்களில் தனித்தமிழ்நாடு கருத்துகளைப் பதிவிட்டதாகக் கூறப்படும் புகாரின் அடிப்படையில் இந்தச் சோதனை நடைபெற்றது. திருவெறும்பூர் அகரம் நகரைச் சேர்ந்த தமிழரசன் என்ற நாராயணன் உட்பட மூவர் வீடுகளில் சோதனை நடந்தது. தமிழ்நாடு இளைஞர் இயக்கம் அமைப்பை நடத்தி வந்ததாகக் கூறப்படுகிறது. தடைசெய்யப்பட்ட இயக்கங்களின் கொள்கைகளைப் பரப்பியதாகவும் குற்றச்சாட்டு உள்ளது. சோதனையின்போது செல்போன், பென்டிரைவ், லேப்டாப் ஆகியவை பறிமுதல் செய்யப்பட்டன. தஞ்சாவூர் மாவட்டம் புளியகுடியில் நாம் தமிழர் கட்சி உறுப்பினர் மணிகண்டன் வீட்டிலும் சோதனை நடைபெற்றது. இந்த வழக்கை தேசிய புலனாய்வு முகமை விசாரித்து வருகிறது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 திருச்சி, தஞ்சாவூரில் என்.ஐ.ஏ சோதனை: தனித்தமிழ்நாடு பதிவுகள் புகார்\n\n📰 முழு விவரம்:\nசமூக வலைதளங்களில் 'தனித்தமிழ்நாடு' கருத்துகளைத் தொடர்ந்து வலியுறுத்தியதாகக் கூறப்படும் புகாரில், திருச்சி, தஞ்சாவூர் பகுதிகளில் என்.ஐ.ஏ அதிகாரிகள் டிசம்பர் 22 சோதனை நடத்தினர்.\nதிருவெறும்பூர் அகரம் நகரைச் சேர்ந்த சுப்ரமணியன் மகன் தமிழரசன் என்ற நாராயணன், பொறியியல் பட்டதாரி; தமிழ்நாடு இளைஞர் இயக்கம் அமைப்பை நடத்தி வந்ததாகக் கூறப்படுகிறது. தடைசெய்யப்பட்ட இயக்கங்களின் கொள்கைகளைச் சமூக வலைதளப் பக்கங்கள் மூலம் பரப்பியதாகவும் குற்றச்சாட்டு உள்ளது.\nஇவர் மீது கடந்த ஜனவரி மாதம் திருவெறும்பூர் காவல் நிலையத்தில் வழக்குப் பதிவு செய்யப்பட்டது. கைதாகி திருச்சி மத்தியச் சிறையில் அடைக்கப்பட்ட தமிழரசன் ஜாமீனில் வெளியே வந்தார். கடந்த ஆகஸ்ட் மாதம் மத்திய உள்துறை அமைச்சகத்தின் உத்தரவின்பேரில் என்.ஐ.ஏ இந்த வழக்கைத் தாமாக முன்வந்து பதிவு செய்தது.\nடிசம்பர் 22 காலை 6.30 மணிக்கு சென்னையைச் சேர்ந்த என்.ஐ.ஏ அதிகாரிகள் 3 குழுக்களாகப் பிரிந்து, தமிழரசன், அவரது கூட்டாளிகள் ஆகியோரின் வீடுகளில் திடீர் சோதனை நடத்தினர். திருவானைக்காவல் அகிலாண்டேஸ்வரி நகரில் வசிக்கும் பஞ்சநாதன் மகன் குகன், ராம்ஜிநகர் அருகே சத்திரப்பட்டியில் வசிக்கும் செல்வம் வீடுகளிலும் சோதனை நடந்தது. காலை 9.30 மணி வரை நீடித்த சோதனையில் செல்போன்கள், பென்டிரைவ், லேப்டாப் உள்ளிட்ட மின்சாதனப் பொருட்கள் பறிமுதல் செய்யப்பட்டன.\nதஞ்சாவூர் மாவட்டம் அம்மாபேட்டை அருகே புளியகுடி ராஜபுரம் மேல தெருவைச் சேர்ந்த மணிகண்டன், நாம் தமிழர் கட்சியின் அடிப்படை உறுப்பினர். விடுதலைப் புலிகள் தலைவர் பிரபாகரன் தொடர்பான சமூக வலைதளப் பதிவுகளைப் பகிர்ந்ததாகக் கூறப்படுவதால், அவரது வீட்டிலும் டிசம்பர் 22 காலை சோதனை நடந்தது. டி.எஸ்.பி சாஜுமோன் தலைமையில் நடந்த இந்தச் சோதனையில் மொபைல் போன், மூன்று அறிக்கைகள், இரண்டு புத்தகங்கள் பறிமுதல் செய்யப்பட்டன.\n\nTrichy Thanjavur NIA raids separatist social media posts | Trichy news\n📍 திருச்சி, தஞ்சாவூர் மாவட்டங்கள் | 23 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Thiruverumbur #TrichyNews #திருச்சி",
+   "prompts": "A group of NIA officials in plain clothes stand at the front door of an ordinary two-storey Tamil Nadu house in a Trichy residential street at early morning, one officer carrying a black evidence bag and a laptop case while a family member watches from the doorway. The house has a bright blue painted wall, a small iron gate and a green potted plant beside the steps. The people are seen from behind and at a distance, in plain shirts and trousers, with the morning sun low and warm, casting long shadows on the clean concrete street. Sky is clear deep blue with a few soft clouds. The mood is serious and calm, the colours natural and rich, the frame shot on a professional DSLR at 35 mm, eye level, the house and officers large and centred against a simple foreground of the street. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up of a black plastic evidence bag and a white paper seizure list on a plain wooden table in a Tamil Nadu home, with a few seized items placed neatly beside it: a stack of mobile phones, a black pen drive and a closed laptop. Some Tamil books with plain cover and a stack of printed papers lie next to them. Soft morning daylight comes through a window with green curtains, warm tones falling across the table, giving strong light and shadow and crisp detail. The mood is muted and sober, the colours natural with the blue bag and green curtain adding life. Shot with a professional DSLR at 35 mm, slightly high angle, the evidence items large and central, no readable text, no faces. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nWide shot of a quiet residential street in Thiruverumbur, Trichy, showing a row of ordinary concrete houses with tiled roofs, a few parked two-wheelers and a small white car outside one gate. In the middle distance, a small group of NIA officers in plain clothes walk towards a house while a few local residents stand far off on the roadside. Early morning warm golden light, clear blue sky, green neem trees and a painted yellow compound wall adding colour. The mood is calm and respectful, muted tones but sharp detail. Taken from another angle than the cover, professional DSLR at 35 mm, slightly high eye level, the road leading into the frame. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://tamil.indianexpress.com/tamilnadu/nia-raids-thanjavur-trichy-separatist-post-viral-12937017",
+   "published": "2026-12-22T17:16:32+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script has 81 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261222/a5a96ddccf108e4f.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261222/9c3c30114e3059dc.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261222/cd7dd9346a3a5d7c.jpg#ai"
+   ]
+  },
+  {
+   "tamil_headline": "திருச்சியில் விவசாயிகளுக்கு புதிய பம்பிங் தொழில்நுட்பம் அறிமுகம்",
+   "english_headline": "New ground level water pump launched for Trichy farmers, cheaper than submersible pumps and air compressors",
+   "category": "Weather & Agriculture",
+   "location": "Trichy city, Trichy district",
+   "importance": "Medium",
+   "scope": "",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "வேளாண் கண்காட்சி",
+    "loc": "திருச்சி",
+    "hl1": "திருச்சியில் புதிய பம்பிங் தொழில்நுட்பம்",
+    "hl2": "ஒரு HP ரூ.55,000 முதல்",
+    "slides": [
+     {
+      "title": "கண்காட்சி",
+      "lines": [
+       "திருச்சி கலையரங்கத்தில் வேளாண் கண்காட்சி நடைபெற்றது",
+       "டிசம்பர் <b>18, 19, 20</b> ஆகிய மூன்று நாட்கள்",
+       "நூற்றுக்கும் மேற்பட்ட ஸ்டால்கள் இடம்பெற்றன"
+      ]
+     },
+     {
+      "title": "புதிய பம்ப்",
+      "lines": [
+       "முசிறி பம்ப்ஸ் நிறுவனம் புதிய பம்பை அறிமுகப்படுத்தியது",
+       "சப்மெர்சிபிள் பம்ப், ஏர் கம்ப்ரஸர் இரண்டுக்கும் மாற்று",
+       "குறைந்த செலவு, எளிய பராமரிப்பு"
+      ]
+     },
+     {
+      "title": "விலை",
+      "lines": [
+       "ஒரு <b>HP</b> பம்ப் ரூ.<b>55,000</b> முதல் நிறுவலாம்",
+       "நிறுவனத்தின் சார்பில் மதன்பாபு பாஸ்கரன் தகவல்",
+       "விவசாயிகளுக்கு பம்ப் செலவு குறையும் வாய்ப்பு"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "திருச்சியில் விவசாயிகளுக்காக புதிய பம்பிங் தொழில்நுட்பம் அறிமுகமாகியுள்ளது. முசிறி பம்ப்ஸ் நிறுவனம் புதிய கிரவுண்ட் லெவல் வாட்டர் பம்பை உருவாக்கியுள்ளது. இது சப்மெர்சிபிள் பம்ப், ஏர் கம்ப்ரஸர் இரண்டுக்கும் மாற்றாக அமையும். நிறுவனத்தின் சார்பில் மதன்பாபு பாஸ்கரன் இதைத் தெரிவித்தார். ஒரு ஹெச் பி திறன் கொண்ட பம்பை ரூ.55,000 முதல் நிறுவலாம். நிறுவல் மற்றும் பராமரிப்பு செலவுகள் குறைவதே இதன் முக்கிய நோக்கம். இந்தத் தொழில்நுட்பம் திருச்சி கலையரங்கத்தில் நடந்த வேளாண் கண்காட்சியில் காட்சிப்படுத்தப்பட்டது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚜 திருச்சியில் விவசாயிகளுக்கு குறைந்த செலவில் புதிய பம்பிங் தொழில்நுட்பம்\n💰 ஒரு HP திறன் கொண்ட பம்பை சுமார் ரூ.55,000 முதல் நிறுவ முடியும் என நிறுவனத்தின் சார்பில் மதன்பாபு பாஸ்கரன் தெரிவித்தார்.\n\n📰 முழு விவரம்:\nதிருச்சி கலையரங்கத்தில் டிசம்பர் 18, 19, 20 ஆகிய மூன்று நாட்கள் வேளாண் கண்காட்சி நடைபெற்றது. ஆனந்த விகடன் மற்றும் சத்யம் அக்ரோ கிளினிக் இணைந்து நடத்திய இந்தக் கண்காட்சியில் நூற்றுக்கும் மேற்பட்ட ஸ்டால்கள் இடம்பெற்றன.\nநிலத்தடி நீர் எடுக்க பயன்படும் சப்மெர்சிபிள் பம்ப், ஏர் கம்ப்ரஸர் ஆகியவற்றில் நிறுவல், கேபிள், பராமரிப்புச் செலவுகள் விவசாயிகளுக்குச் சுமையாக உள்ளன.\nஇதற்கு மாற்றாக முசிறி பம்ப்ஸ் நிறுவனம் புதிய கிரவுண்ட் லெவல் வாட்டர் பம்பை அறிமுகப்படுத்தியுள்ளது.\n\n🔧 ஆரம்ப முதலீடும் தொடர் பராமரிப்புச் செலவும் குறைவதே இதன் நோக்கம்.\nNew ground level water pump for Trichy farmers | Trichy news\n📍 திருச்சி மாவட்டம் | 22 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #விவசாயம்",
+   "prompts": "A new ground level water pump is displayed at the agriculture exhibition in the Trichy Kalaiyarangam hall, with a group of farmers in lungis, shirts and towels standing around it, seen from behind and at a distance. The pump is a compact metal unit placed low on a concrete base, with a short pipe running from it and a coiled hose on the floor, the central focus of the frame. Behind the stand, rows of other agriculture stalls with green plants, red and blue farm tools and banners without readable text fill the background, and visitors walk between them. The setting is a large covered exhibition hall in Trichy city, with high ceilings, pillars and warm overhead light mixed with daylight from open side doors. Bright morning light gives crisp shadows on the floor, a clear and busy mood, with vivid natural colours: green leaves, orange tools and bright saree and shirt colours of visitors. Shot with a professional DSLR, 35 mm lens at eye level, the pump large and centred against a clean foreground of polished floor. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail of the ground level water pump's motor housing and outlet pipe, sitting on a small concrete platform beside a farm well, with a farmer's hand from behind touching the pipe and a coil of green hose on the dry earth. Behind it, a traditional stone well ring and a few green banana and coconut plants of a Trichy farm add rich colour and texture. The light is warm golden-hour sunlight from the side, creating strong highlights on the metal and deep shadows, with a clear deep-blue sky with a few clouds visible above the plants. The mood is practical and calm, with vivid but natural colours, crisp detail on the metal, bolts and water droplets, shot with a professional DSLR at 35 mm, eye level, the pump large and centred against a clean foreground of soil. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.vikatan.com/agriculture/trichy-pasumai-vikatan-agri-expo-new-pumping-machine-launched",
+   "published": "2026-12-22T10:32:55Z",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: source/outlet name or link appears: விகடன்",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 1 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261222/63e130b2f7bae712.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261222/b229da984570941a.jpg#ai"
+   ]
+  }
+ ]
 }
