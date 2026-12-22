@@ -296,6 +296,7 @@ def collect_pcpages(hist, now=None, pages=PC_PAGES):
                     break
                 row = read_row(i, page, tok, hist.get(i["id"]), now, ig=pcpages._ig)
                 if row:
+                    row["pc_kind"] = "power_cut" if row.get("topic") == "power_cut" else "news"      # owner 22 Dec: these pages post cuts AND news (poster/pcnews.py)
                     hist[i["id"]] = row
                     reads += 1
                 if i.get("permalink") and i["id"] in hist:

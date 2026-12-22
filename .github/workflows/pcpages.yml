@@ -1,7 +1,8 @@
 name: pcpages
 # owner 20 Dec: Madurai 360, Ranipet 360, Kallakurichi 360 - POWER-CUT notices only, posted to each page's Instagram + Facebook from this
-# repository (poster/pcpages.py). A page runs only when poster/pcpages.json switches it on AND its secrets FB_PAGE_ID_<PAGE> /
-# FB_TOKEN_<PAGE> are set; while no page is live the job stops after the first check (nothing installed, nothing made).
+# repository (poster/pcpages.py). owner 22 Dec: the same job also posts up to 5 IMPORTANT district news a day per page (poster/pcnews.py,
+# cap / hours / gap in poster/pcpages.json "news_*"; the writer + picture secrets below are the ones research_free.yml already uses).
+# A page runs only when poster/pcpages.json switches it on AND its secrets FB_PAGE_ID_<PAGE> / FB_TOKEN_<PAGE> are set; while no page is live the job stops after the first check (nothing installed, nothing made).
 on:
   schedule:
     - cron: "5 0-16/2 * * *"      # 05:35, 07:35 ... 21:35 IST
@@ -37,6 +38,15 @@ jobs:
       FB_PAGE_ID_KALLAKURICHI: ${{ secrets.FB_PAGE_ID_KALLAKURICHI }}
       FB_TOKEN_KALLAKURICHI: ${{ secrets.FB_TOKEN_KALLAKURICHI }}
       SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}      # owner 22 Dec: the news writer (research_free/llm.py), free models first
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}      # paid Claude only when every free model failed
+      CLAUDE_MAX_CALLS: "12"
+      NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}      # the news picture (research_free/imagegen.py, FREE sources only - FAL is never used here)
+      TOGETHER_API_KEY: ${{ secrets.TOGETHER_API_KEY }}
+      POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
       R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
       R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
@@ -83,7 +93,7 @@ jobs:
           python -m playwright install chromium
           python -c "from playwright.sync_api import sync_playwright as s; p=s().start(); p.chromium.launch().close(); p.stop()" || sudo "$(command -v python)" -m playwright install-deps chromium
           (cd kit && npm install --no-audit --no-fund)
-      - name: Find, make and post the power cuts
+      - name: Find, make and post the power cuts + the important news (owner 22 Dec)
         if: steps.gate.outputs.live != '0'
         run: python -u poster/pcpages.py run $PAGE_ONLY
       - name: Save what is posted (a cut is never posted twice)
@@ -92,7 +102,7 @@ jobs:
           git config user.name "news360-bot"; git config user.email "news360-bot@users.noreply.github.com"
           [ -d poster/pcpages_state ] && git add -f poster/pcpages_state
           for f in poster/prebuilt/_direct_madurai.json poster/prebuilt/_direct_ranipet.json poster/prebuilt/_direct_kallakurichi.json; do [ -f "$f" ] && git add -f "$f"; done
-          git diff --cached --quiet || git commit -qm "pcpages: power cuts posted" || true
+          git diff --cached --quiet || git commit -qm "pcpages: power cuts and news posted" || true
           bash tools/push_state.sh || true
       - name: Fail if the state was not saved (GitHub then e-mails the owner)
         if: always() && env.STATE_NOT_SAVED != ''

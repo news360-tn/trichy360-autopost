@@ -113,6 +113,41 @@
         "#மதுரை",
         "#PowerCut",
         "#மின்தடை"
+      ],
+      "news_listings": [
+        {
+          "name": "தினமணி மதுரை",
+          "url": "https://www.dinamani.com/all-editions/edition-madurai/madurai",
+          "link_regex": "href=\"((?:https://www\\.dinamani\\.com)?/all-editions/edition-madurai/madurai/\\d{4}/[^\"#?]+)\"",
+          "limit": 40
+        },
+        {
+          "name": "ஒன்இந்தியா மதுரை",
+          "url": "https://tamil.oneindia.com/news/madurai/",
+          "link_regex": "href=\"((?:https://tamil\\.oneindia\\.com)?/news/madurai/[^\"#?]+-\\d{5,}\\.html)\"",
+          "limit": 30
+        },
+        {
+          "name": "தினகரன் மதுரை",
+          "url": "https://www.dinakaran.com/district/madurai/",
+          "link_regex": "((?:https://www\\.dinakaran\\.com)?/district/madurai[-_]\\d{6}[-_]\\d+/?)",
+          "limit": 30
+        },
+        {
+          "name": "இந்து தமிழ் மதுரை",
+          "url": "https://www.hindutamil.in/topic/madurai",
+          "link_regex": "href=\"((?:https://www\\.hindutamil\\.in)?/news/[a-z-]+/[^\"#?]{15,})\"",
+          "limit": 30
+        }
+      ],
+      "news_queries": [
+        "மதுரை",
+        "மதுரை கைது",
+        "மதுரை விபத்து",
+        "மதுரை ஆட்சியர் அறிவிப்பு",
+        "திருமங்கலம்",
+        "மேலூர்",
+        "உசிலம்பட்டி"
       ]
     },
     "ranipet": {
@@ -203,6 +238,29 @@
       ],
       "dinamalar_more": [
         "tamil-nadu-district-news-vellore"
+      ],
+      "news_listings": [
+        {
+          "name": "ஒன்இந்தியா வேலூர் (ராணிப்பேட்டை)",
+          "url": "https://tamil.oneindia.com/news/vellore/",
+          "link_regex": "href=\"((?:https://tamil\\.oneindia\\.com)?/news/vellore/[^\"#?]+-\\d{5,}\\.html)\"",
+          "limit": 30
+        },
+        {
+          "name": "இந்து தமிழ் ராணிப்பேட்டை",
+          "url": "https://www.hindutamil.in/topic/ranipet",
+          "link_regex": "href=\"((?:https://www\\.hindutamil\\.in)?/news/[a-z-]+/[^\"#?]{15,})\"",
+          "limit": 30
+        }
+      ],
+      "news_queries": [
+        "ராணிப்பேட்டை",
+        "ராணிப்பேட்டை கைது",
+        "ராணிப்பேட்டை விபத்து",
+        "ராணிப்பேட்டை ஆட்சியர் அறிவிப்பு",
+        "அரக்கோணம்",
+        "ஆற்காடு",
+        "வாலாஜா"
       ]
     },
     "kallakurichi": {
@@ -298,7 +356,45 @@
       ],
       "dinamalar_more": [
         "tamil-nadu-district-news-viluppuram"
+      ],
+      "news_listings": [
+        {
+          "name": "தினமணி விழுப்புரம் (கள்ளக்குறிச்சி)",
+          "url": "https://www.dinamani.com/all-editions/edition-villupuram/kallakurichi",
+          "link_regex": "href=\"((?:https://www\\.dinamani\\.com)?/all-editions/edition-villupuram/[a-z]+/\\d{4}/[^\"#?]+)\"",
+          "limit": 40
+        },
+        {
+          "name": "ஒன்இந்தியா விழுப்புரம் (கள்ளக்குறிச்சி)",
+          "url": "https://tamil.oneindia.com/news/villupuram/",
+          "link_regex": "href=\"((?:https://tamil\\.oneindia\\.com)?/news/villupuram/[^\"#?]+-\\d{5,}\\.html)\"",
+          "limit": 30
+        },
+        {
+          "name": "இந்து தமிழ் கள்ளக்குறிச்சி",
+          "url": "https://www.hindutamil.in/topic/kallakurichi",
+          "link_regex": "href=\"((?:https://www\\.hindutamil\\.in)?/news/[a-z-]+/[^\"#?]{15,})\"",
+          "limit": 30
+        }
+      ],
+      "news_queries": [
+        "கள்ளக்குறிச்சி",
+        "கள்ளக்குறிச்சி கைது",
+        "கள்ளக்குறிச்சி விபத்து",
+        "கள்ளக்குறிச்சி ஆட்சியர் அறிவிப்பு",
+        "சின்னசேலம்",
+        "சங்கராபுரம்",
+        "உளுந்தூர்பேட்டை"
       ]
     }
-  }
+  },
+  "news_note": "owner 22 Dec: the three pages also post IMPORTANT district news (poster/pcnews.py) - start small, raise news_daily_max slowly (a lot of posts at once on a new page looks like a bot and gets restricted). Power cuts are not counted. News go out between news_from_hour and news_to_hour (IST), at least news_gap_min minutes apart. Facebook (cuts + news together) is held to fb_daily_max a day; YouTube is never used for these pages.",
+  "news_on": true,
+  "news_daily_max": 5,
+  "news_gap_min": 120,
+  "news_from_hour": 6,
+  "news_to_hour": 22,
+  "news_min_score": 6,
+  "news_open_max": 30,
+  "fb_daily_max": 10
 }

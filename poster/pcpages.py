@@ -396,6 +396,11 @@ def save_state(key, st):
     STATE_DIR.mkdir(parents=True, exist_ok=True)
     cut = (now_ist() - datetime.timedelta(days=20)).date().isoformat()
     st["posted"] = [r for r in st.get("posted") or [] if str(r.get("day") or "") >= cut]
+    if "news" in st:      # owner 22 Dec: the important news of poster/pcnews.py (a list apart from the cuts)
+        st["news"] = [r for r in st["news"] if str(r.get("at") or "")[:10] >= cut]
+    if "news_seen" in st:
+        cut3 = (now_ist() - datetime.timedelta(days=3)).date().isoformat()
+        st["news_seen"] = {u: d for u, d in st["news_seen"].items() if str(d) >= cut3}
     state_file(key).write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
@@ -438,6 +443,17 @@ def gap_left(st, now=None, c=None):
     if gap <= 0 or last is None:
         return 0.0
     return max(0.0, gap - (now - last).total_seconds() / 60)
+
+
+def fb_posts_today(st, today=None):
+    """Facebook posts of this page today: power cuts + news (poster/pcnews.py)"""
+    today = (today or now_ist().date()).isoformat()
+    return sum(1 for r in (st.get("posted") or []) + (st.get("news") or []) if r.get("fb") and str(r.get("at") or "")[:10] == today)
+
+
+def fb_room(st, c=None, today=None):
+    """owner 22 Dec: Facebook posts of this page still allowed today - the hard maximum "fb_daily_max" (10) for power cuts and news together"""
+    return int((c or cfg()).get("fb_daily_max") or 10) - fb_posts_today(st, today)
 
 
 def story_id(key, day, subs):
@@ -598,8 +614,9 @@ def caption(p, row):
     return "\n".join(lines)[:2200]
 
 
-def make_reel(key, p, row):
-    """the Trichy power-cut reel with this page's logo / name / follow line; returns the mp4 path"""
+def make_reel(key, p, row, images=None):
+    """the Trichy reel with this page's logo / name / follow line; returns the mp4 path. A power cut takes the owner's pictures; the news of
+    poster/pcnews.py passes its own picture in images"""
     import post
     post.PAGE = key
     post.FOLLOW_LINE = p["follow"]
@@ -609,7 +626,7 @@ def make_reel(key, p, row):
     os.environ["REEL_NO_MAP"] = "1"
     work = OUT / row["story_id"]
     work.mkdir(parents=True, exist_ok=True)
-    images = post.owner_cut_files(row, work)
+    images = images or post.owner_cut_files(row, work)
     if not images:
         raise RuntimeError("the owner's power-cut pictures (reel/assets/powercut) were not found")
     spec = dict(row["slides_spec"], date=post.chip_date(row))
@@ -737,6 +754,22 @@ def post_facebook(key, path, cap):
 
 # ---------------------------------------------------------------- the run
 def run_page(key, c=None, today=None, dry=None):
+    """the power cuts first (as before), then - owner 22 Dec - at most one important news (poster/pcnews.py: daily cap, hours, gap)"""
+    c = c or cfg()
+    return run_cuts(key, c, today, dry) + run_news_step(key, c, dry)
+
+
+def run_news_step(key, c=None, dry=None):
+    c = c or cfg()
+    try:
+        import pcnews
+        return pcnews.run_news(key, c["pages"][key], c, dry)
+    except Exception as e:      # the news never stops the power cuts or the other pages
+        log(f"{key}: news step failed: {type(e).__name__}: {str(e)[:200]}")
+        return 0
+
+
+def run_cuts(key, c=None, today=None, dry=None):
     c = c or cfg()
     dry = DRY if dry is None else dry
     p = c["pages"][key]
@@ -789,7 +822,7 @@ def run_page(key, c=None, today=None, dry=None):
                 rec["errors"].append("instagram: " + str(e)[:200])
                 log(f"{key}: Instagram not posted: {str(e)[:200]}")
             try:
-                if creds(key):      # Instagram only until the page's Facebook secrets are added
+                if creds(key) and fb_room(st, c) > 0:      # Instagram only until the page's Facebook secrets are added; owner 22 Dec: 10 a day at most (cuts + news)
                     vid, link = post_facebook(key, mp4, cap)
                     rec["fb"] = link or vid
                     log(f"{key}: Facebook posted {rec['fb']}")
@@ -831,11 +864,13 @@ def main(argv):
     if not keys:
         log("no power-cut page is live - nothing to do")
         return 0
-    for key in keys:
+    for key in keys:      # owner 22 Dec: every page's power cuts FIRST (a slow news writer never delays another page's cut), then the news
         try:
-            run_page(key, c)
+            run_cuts(key, c)
         except Exception as e:
             log(f"{key}: run failed: {str(e)[:300]}")
+    for key in keys:
+        run_news_step(key, c)
     return 0
 
 
