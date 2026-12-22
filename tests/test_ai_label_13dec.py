@@ -14,7 +14,7 @@ class AiLabel13Dec(unittest.TestCase):
         import reel4
         self.assertIn("font:700 21px/1", reel4.AI_TAG_CSS)
         self.assertIn("background:rgba(7,20,51,.58)", reel4.AI_TAG_CSS)
-        self.assertIn("right:64px;top:284px", reel4.AI_TAG_CSS)
+        self.assertIn("right:64px;top:352px", reel4.AI_TAG_CSS)      # owner 22 Dec phase 2: under the logo, below Instagram's top bar
         self.assertNotIn("font:600 11px", reel4.AI_TAG_CSS)      # the night's small style is gone
         self.assertIn('width="22" height="22"', reel4.AI_TAG_HTML)
         self.assertIn("AI Illustration", reel4.AI_TAG_HTML)

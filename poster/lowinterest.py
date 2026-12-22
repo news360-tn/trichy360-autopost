@@ -74,6 +74,8 @@ def best_slot(cfg, hist=None, now=None):
     now = (now or datetime.now(IST)).astimezone(IST)
     by = {c: [] for c in choices}
     for r in rows:
+        if r.get("page", "trichy") != "trichy":      # owner 22 Dec: power-cut pages' reels are another audience
+            continue
         try:
             t = datetime.fromisoformat(str(r.get("t")).replace("Z", "+00:00").replace("+0000", "+00:00")).astimezone(IST)
             v = int(r.get("views"))

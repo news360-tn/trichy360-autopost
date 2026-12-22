@@ -16,7 +16,8 @@ CFG = json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))
 
 class Config(unittest.TestCase):
     def test_values(self):
-        self.assertEqual((8, 0.5), (CFG["pick_score"]["engine_weight"], CFG["pick_score"]["keyword_weight"]))
+        self.assertEqual(8, CFG["pick_score"]["engine_weight"])
+        self.assertIn(CFG["pick_score"]["keyword_weight"], (0, 0.1, 0.5))      # owner 22 Dec: per page from its own backtest (Coimbatore 0, Erode 0.1)
         self.assertEqual((True, 3), (CFG["post_order"]["by_score"], CFG["post_order"]["overdue_h"]))
 
 
@@ -24,10 +25,11 @@ class PickScore(unittest.TestCase):      # the district pick runs in pick.reach_
     AT = D.datetime(2026, 12, 22, 9, 0, tzinfo=D.timezone.utc)
 
     def rs(self, e, score=6.0):
-        import learned, pick
+        import collect, learned, pick
         it = {"id": "x", "title": "சாதாரண செய்தி", "score": score, "published": "2026-12-22T08:30:00+00:00"}
         with mock.patch.object(learned, "engine_score", return_value=e), mock.patch.object(learned, "mix_adj", return_value=0.0), \
-                mock.patch.object(learned, "reach_weight", return_value=(0.5, "other", "w")):
+                mock.patch.object(learned, "reach_weight", return_value=(0.5, "other", "w")), \
+                mock.patch.object(collect, "pick_weights", return_value=(8.0, 0.5)):
             return pick.reach_score(it, self.AT)[0]
 
     def test_engine_leads(self):

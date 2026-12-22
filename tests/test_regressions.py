@@ -1352,7 +1352,7 @@ class NewsSourceShown11Nov(unittest.TestCase):
     def test_reel_shows_it(self):
         src = (ROOT / "reel" / "reel4.py").read_text(encoding="utf-8")
         # owner 14 Dec: the source is back on the video as "செய்தி: <paper>" under the date (reel/source360.py); the end card stays clean
-        self.assertIn('''class="src">' + head_icon('newspaper') + E(source360.line(spec)) + '</div>''', src)
+        self.assertIn('''class="src">' + head_icon('newspaper') + E(source360.line(spec)) + '</span>''', src)
         self.assertNotIn('class="e5">Source: ', src)
         self.assertIn('"source": source_credit(row)[0]', (ROOT / "poster" / "post.py").read_text(encoding="utf-8"))
 

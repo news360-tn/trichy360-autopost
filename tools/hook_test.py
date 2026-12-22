@@ -37,6 +37,7 @@ def line(name, rows):
 def main():
     h = json.loads((ROOT / "poster" / "insights" / "history.json").read_text(encoding="utf-8"))
     rows = list(h.values()) if isinstance(h, dict) else h
+    rows = [r for r in rows if isinstance(r, dict) and r.get("page", "trichy") == "trichy"]      # owner 22 Dec: Trichy page only
     g = groups(rows)
     print(line("build", g["build"]))
     print(line("other", g["other"]))

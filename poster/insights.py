@@ -21,13 +21,14 @@ URGENT_VIEWS, URGENT_SHARE = 10000, 0.2      # owner 27 Nov: 10,000+ views on at
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 
 
-def metrics(mid, tok, MET=MET):      # 19 Nov: carousels pass MET_FEED (no watch time)
+def metrics(mid, tok, MET=MET, ig=None):      # 19 Nov: carousels pass MET_FEED (no watch time)
     """owner 2 Nov: insights are read before EVERY collection round - all metrics in ONE call per reel (was 6), so the extra reads
     stay light for Instagram's API (posting uses the same allowance). One metric at a time only if the combined call is refused."""
+    ig = ig or post.ig      # owner 22 Dec: the power-cut pages read through pcpages._ig (Instagram-login host); trichy keeps post.ig
     NEW = ("reels_skip_rate", "reposts")      # owner 26 Nov: if Instagram refuses the new metrics, the old set is read in one call
     for ms in ([MET, [m for m in MET if m not in NEW]] if any(m in NEW for m in MET) else [MET]):
         try:
-            d = post.ig("GET", f"{mid}/insights", tok, metric=",".join(ms)).get("data") or []
+            d = ig("GET", f"{mid}/insights", tok, metric=",".join(ms)).get("data") or []
             got = {m: None for m in MET}
             for x in d:
                 v = (x.get("values") or [{}])[0].get("value")
@@ -42,7 +43,7 @@ def metrics(mid, tok, MET=MET):      # 19 Nov: carousels pass MET_FEED (no watch
     out = {}
     for m in MET:
         try:
-            v = (post.ig("GET", f"{mid}/insights", tok, metric=m).get("data") or [{}])[0].get("values") or [{}]
+            v = (ig("GET", f"{mid}/insights", tok, metric=m).get("data") or [{}])[0].get("values") or [{}]
             out[m] = v[0].get("value")
         except Exception:
             out[m] = None
@@ -53,19 +54,20 @@ def _when(ts):
     return datetime.datetime.fromisoformat(str(ts).replace("+0000", "+00:00").replace("Z", "+00:00"))
 
 
-def recent_media(uid, tok, days=WINDOW_DAYS, max_pages=6, now=None):
+def recent_media(uid, tok, days=WINDOW_DAYS, max_pages=6, now=None, ig=None):
     """19 Nov: every post of the last `days` days, newest first (Instagram gives 50 per page; the next page is asked for only while
     the oldest post seen is still inside the window, at most max_pages pages)"""
+    ig = ig or post.ig
     cut = (now or datetime.datetime.now(datetime.timezone.utc)) - datetime.timedelta(days=days)
     fields = "id,caption,timestamp,media_product_type,permalink"      # owner 26 Nov: the post's own link, for the team dashboard
-    d = post.ig("GET", f"{uid}/media", tok, fields=fields, limit=50)
+    d = ig("GET", f"{uid}/media", tok, fields=fields, limit=50)
     items = list(d.get("data") or [])
     for _ in range(max_pages - 1):
         after = ((d.get("paging") or {}).get("cursors") or {}).get("after")
         if not items or not after or not (d.get("paging") or {}).get("next") or _when(items[-1]["timestamp"]) < cut:
             break
         try:
-            d = post.ig("GET", f"{uid}/media", tok, fields=fields, limit=50, after=after)
+            d = ig("GET", f"{uid}/media", tok, fields=fields, limit=50, after=after)
         except Exception as e:      # a later page failing never loses the posts already read
             print("older posts not read this run:", str(e)[:150])
             break
@@ -155,7 +157,7 @@ def account_insights(uid, tok, page, now=None):
         print(page, "account insights skipped:", str(e)[:150])
         return {}
 
-def read_row(i, page, tok, old, now):
+def read_row(i, page, tok, old, now, ig=None):
     """the history row of one post, or None when it need not be read this run (final, or 3-7 days old and read in the last 20 h)"""
     kind = i.get("media_product_type")
     if kind not in ("REELS", "FEED"):
@@ -169,7 +171,7 @@ def read_row(i, page, tok, old, now):
     row = {"page": page, "t": i["timestamp"], "caption": cap[:400], "topic": learned.topic(cap)}
     if kind == "FEED":
         row["type"] = "FEED"
-    row.update(metrics(i["id"], tok, MET if kind == "REELS" else MET_FEED))
+    row.update(metrics(i["id"], tok, MET if kind == "REELS" else MET_FEED, ig=ig))
     try:      # owner 13 Dec: sends (shares) per reach - Instagram's strongest signal for non-follower reach
         if (row.get("reach") or 0) > 0:
             row["spr"] = round((row.get("shares") or 0) / row["reach"], 5)
@@ -262,6 +264,47 @@ def engine_age_ok(h, now=None):
         return False
 
 
+PC_PAGES = ("madurai", "ranipet", "kallakurichi")      # owner 22 Dec: the power-cut-only pages (poster/pcpages.py); NEVER feed learned.json
+
+
+def collect_pcpages(hist, now=None, pages=PC_PAGES):
+    """owner 22 Dec: per-reel insights of each power-cut page that pcpages calls live (its IG_TOKEN_<PAGE> secret is set), through the
+    Instagram-login API (pcpages._ig: graph.instagram.com, same version). Rows go to history.json with page = the page key, same fields as
+    trichy; learned.json ignores them (main filters by page). One page failing never stops another page or the trichy run.
+    pcpages only REFRESHES the token (extends it at Meta) and keeps nothing - the secret itself stays valid, so the env value is read as is."""
+    try:
+        import pcpages
+    except Exception as e:
+        print("power-cut pages insights skipped (pcpages not loadable):", str(e)[:150])
+        return
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    for page in pages:
+        try:
+            tok = pcpages.ig_token(page)
+            if not tok:
+                print(page, "insights skipped: no IG_TOKEN_" + page.upper())
+                continue
+            st, why = pcpages.page_state(page)
+            if st != "live":
+                print(page, "insights skipped:", st, why[:80])
+                continue
+            items = recent_media("me", tok, now=now, ig=pcpages._ig)
+            reads = 0
+            for i in items:
+                if reads >= MAX_READS:
+                    print(page, f"read {reads} posts this run - the older ones follow next run")
+                    break
+                row = read_row(i, page, tok, hist.get(i["id"]), now, ig=pcpages._ig)
+                if row:
+                    hist[i["id"]] = row
+                    reads += 1
+                if i.get("permalink") and i["id"] in hist:
+                    hist[i["id"]]["permalink"] = i["permalink"]
+            print(page, "insights: read", reads, "of", len(items), "posts")
+        except Exception as e:
+            print(page, "insights read failed (other pages go on):", str(e)[:200])
+
+
 def main():
     try:
         hist = json.load(open(HIST, encoding="utf-8"))
@@ -314,6 +357,7 @@ def main():
                 reads += 1
             if i.get("permalink") and i["id"] in hist:      # owner 26 Nov: also for posts that are already final (not read again)
                 hist[i["id"]]["permalink"] = i["permalink"]
+    collect_pcpages(hist)      # owner 22 Dec: Madurai / Ranipet / Kallakurichi reels (history only, never learned)
     os.makedirs(os.path.dirname(HIST), exist_ok=True)
     json.dump(hist, open(HIST, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     for pg in ("trichy",):      # owner 27 Nov: the views test is measured on Facebook and YouTube too (insights/facebook.json, youtube.json)
@@ -323,7 +367,8 @@ def main():
         except Exception as e:
             print(pg, "Facebook / YouTube views not read:", str(e)[:200])
 
-    rows = [h for h in hist.values() if h.get("type", "REELS") == "REELS" and h.get("reach") is not None and (h.get("reach") or 0) > 0]      # learned.json: reels only
+    rows = [h for h in hist.values() if h.get("type", "REELS") == "REELS" and h.get("reach") is not None and (h.get("reach") or 0) > 0
+            and h.get("page", "trichy") == "trichy"]      # learned.json: reels only; owner 22 Dec: Trichy page only (power-cut pages are another audience)
     # relative score = post score / the page's median (one page: Trichy 360)
     for pg in ("trichy",):
         sc = [score(h) for h in rows if h["page"] == pg]

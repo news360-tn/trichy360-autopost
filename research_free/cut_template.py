@@ -118,7 +118,7 @@ def _area_counts():
     try:
         rows = _j.loads(p.read_text())
         rows = list(rows.values()) if isinstance(rows, dict) else rows
-        text = " ".join(str((x or {}).get("caption") or "")[:300] for x in rows if isinstance(x, dict))
+        text = " ".join(str((x or {}).get("caption") or "")[:300] for x in rows if isinstance(x, dict) and x.get("page", "trichy") == "trichy")
     except Exception:
         return {}
     return _Counter(text)

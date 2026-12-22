@@ -23,6 +23,7 @@ import re
 import subprocess
 import sys
 import wave
+import zlib
 from array import array
 from pathlib import Path
 
@@ -312,7 +313,14 @@ def lead_silence(y, db=-40.0, hop=0.1):
     return 0
 
 
-def user_bed(total, mood, var=0, news_id=None):
+def page_offset(page=None):
+    """owner 22 Dec: a stable number per page (crc32 of the page key; page, else env PAGE_KEY - post.py sets it - else env PAGE), so two
+    pages whose news numbers coincide (every page is its own repo) start at different tracks; 0 when the page is not known"""
+    k = str(page or os.environ.get("PAGE_KEY") or os.environ.get("PAGE") or "").strip().lower()
+    return zlib.crc32(k.encode("utf-8")) if k else 0
+
+
+def user_bed(total, mood, var=0, news_id=None, page=None):
     """owner 19 Dec night: a track in reel/music/<mood>/ (the CC0 Freesound set, or the owner's own mp3 / wav) for this mood - the
     news number picks one when there are several (every track gets its turn); looped to the reel's length with a soft fade at the
     loop; None when there is none"""
@@ -326,7 +334,7 @@ def user_bed(total, mood, var=0, news_id=None):
         if mood == "alert":      # owner 20 Dec: "Power cut keep same" - the power-cut music never changes
             f = next((x for x in fs if x.stem == "alert"), fs[0])
         else:
-            f = pick_track(fs, int(m.group(1)) if m else var, recent_tracks())
+            f = pick_track(fs, (int(m.group(1)) if m else var) + page_offset(page), recent_tracks())      # owner 22 Dec: + the page's own offset
         global LAST_TRACK
         LAST_TRACK = f.name
         if not os.environ.get("PYTEST_CURRENT_TEST"):
@@ -361,7 +369,7 @@ def user_bed(total, mood, var=0, news_id=None):
         return None
 
 
-def add_music(work, total, end_t=None, mood=None, news_id=None):
+def add_music(work, total, end_t=None, mood=None, news_id=None, page=None):
     """mix the mood's music under work/mix.wav (the voice + effects) in place; returns a short report, or '' when off / failed"""
     c = cfg()
     if not c["enabled"]:
@@ -373,7 +381,7 @@ def add_music(work, total, end_t=None, mood=None, news_id=None):
         mood = mood or os.environ.get("REEL_MUSIC_MOOD") or "calm"
         mood = mood if mood in MOODS else "calm"
         var = variant_for(news_id or os.environ.get("REEL_MUSIC_ID") or work.name, int(c["variants"]))
-        bed = user_bed(total, mood, var, news_id or os.environ.get("REEL_MUSIC_ID"))      # owner 19 Dec night: a real track for this mood (reel/music/<mood>/), else our own
+        bed = user_bed(total, mood, var, news_id or os.environ.get("REEL_MUSIC_ID"), page)      # owner 19 Dec night: a real track for this mood (reel/music/<mood>/), else our own
         if bed is None:
             bed = make(total, mood, var)
         try:      # owner 19 Dec night: a quiet ticking clock under power-cut (alert) and crime / accident (serious) news (reel/newsfx.py)

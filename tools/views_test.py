@@ -32,7 +32,7 @@ def summary(name, rows):
 def main():
     hist = json.loads((ROOT / "poster" / "insights" / "history.json").read_text(encoding="utf-8"))
     now = datetime.datetime.now(IST)
-    rows = [r for r in hist.values() if isinstance(r, dict) and r.get("type") != "FEED" and r.get("views") is not None
+    rows = [r for r in hist.values() if isinstance(r, dict) and r.get("page", "trichy") == "trichy" and r.get("type") != "FEED" and r.get("views") is not None
             and (now - when(r["t"])).total_seconds() >= 24 * 3600]
     before = [r for r in rows if when(r["t"]).date().isoformat() < START]
     during = [r for r in rows if when(r["t"]).date().isoformat() >= START]

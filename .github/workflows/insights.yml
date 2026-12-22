@@ -10,6 +10,9 @@ env:
   BRIDGE_KEY: ${{ secrets.BRIDGE_KEY }}
   FB_PAGE_ID_TRICHY: ${{ secrets.FB_PAGE_ID_TRICHY }}
   FB_TOKEN_TRICHY: ${{ secrets.FB_TOKEN_TRICHY }}
+  IG_TOKEN_MADURAI: ${{ secrets.IG_TOKEN_MADURAI }}      # owner 22 Dec: power-cut pages' reel insights (history only, never learned)
+  IG_TOKEN_RANIPET: ${{ secrets.IG_TOKEN_RANIPET }}
+  IG_TOKEN_KALLAKURICHI: ${{ secrets.IG_TOKEN_KALLAKURICHI }}
 jobs:
   insights:
     runs-on: ubuntu-24.04

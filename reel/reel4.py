@@ -46,14 +46,15 @@ body{font-family:'NST','CT',sans-serif;color:#fff;position:relative}
 #flash{position:absolute;inset:0;z-index:7;background:#fff;opacity:0}
 /* top: story-style progress segments (one per sentence) */
 /* header */
-#hdr{position:absolute;left:64px;top:150px;z-index:30;display:flex;align-items:center;gap:22px}
-#plogo{position:absolute;right:64px;top:140px;width:128px;height:128px;border-radius:50%;border:4px solid #fff;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+#hdr{position:absolute;left:64px;top:226px;z-index:30;display:flex;align-items:center;gap:22px}      /* owner 22 Dec phase 2: below Instagram's top bar (0-220 px) */
+#plogo{position:absolute;right:64px;top:228px;width:112px;height:112px;border-radius:50%;border:4px solid #fff;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.5)}
 #foot{position:absolute;left:44px;bottom:28px;width:300px;height:auto;z-index:35;pointer-events:none;opacity:.92}
 #hdr .nm{font:800 50px/1.05 'BT','NST';text-shadow:0 3px 12px rgba(0,0,0,.7)}
+#hdr .l1{display:flex;align-items:center;gap:16px}#hdr .l1 .nm{flex:none}#hdr .l1 .tag{flex:none;margin-top:-4px}      /* name + category on one line */
 #hdr .sub{display:flex;align-items:center;gap:12px;margin-top:6px;font:700 30px 'NST','CT';color:#E8ECF5;text-shadow:0 2px 8px rgba(0,0,0,.8)}
 #hdr .tag{background:var(--acc);color:#fff;padding:4px 16px 0;border-radius:8px;font:800 28px 'NST','CT'}
 /* location pin (frame 1) */
-#pin{position:absolute;left:64px;top:300px;z-index:30;display:flex;align-items:center;gap:14px;max-width:860px;background:rgba(255,255,255,.96);color:var(--navy);
+#pin{position:absolute;left:64px;top:334px;z-index:30;display:flex;align-items:center;gap:14px;max-width:860px;background:rgba(255,255,255,.96);color:var(--navy);
   padding:12px 28px 8px 18px;border-radius:999px;font:800 40px/1.2 'NST','CT';box-shadow:0 10px 30px rgba(0,0,0,.45)}
 #pin .ic{font-size:40px;color:var(--acc);flex:none;margin-top:-4px}
 #pin span{display:block;white-space:normal;overflow-wrap:break-word;max-width:800px;line-height:1.25}
@@ -65,7 +66,7 @@ body{font-family:'NST','CT',sans-serif;color:#fff;position:relative}
 #hook .h3w{margin-top:18px}
 #hook .h3{display:inline-block;max-width:100%;font:800 40px/1.3 'NST','CT';color:#fff;background:rgba(8,18,40,.86);padding:10px 22px 6px;border-radius:12px;border:3px solid var(--yellow);box-shadow:0 10px 28px rgba(0,0,0,.45)}
 /* persistent mini headline after the hook */
-#mini{position:absolute;left:64px;right:150px;top:410px;z-index:22;opacity:0;font:800 46px/1.28 'NST','CT';color:#fff;
+#mini{position:absolute;left:64px;right:150px;top:424px;z-index:22;opacity:0;font:800 46px/1.28 'NST','CT';color:#fff;
   border-left:10px solid var(--yellow);padding:4px 0 0 22px;text-shadow:0 3px 14px rgba(0,0,0,.85)}
 /* 5W fact cards */
 .card{position:absolute;left:64px;top:640px;width:800px;z-index:23;opacity:0;display:flex;align-items:stretch;background:#fff;border-radius:26px;
@@ -86,7 +87,7 @@ body{font-family:'NST','CT',sans-serif;color:#fff;position:relative}
 #sum .row{display:flex;align-items:center;gap:22px;padding:14px 30px 8px;border-top:2px solid #E6E9F0;opacity:0}
 #sum .row .ic{flex:none;font-size:42px;color:var(--acc);margin-top:-6px}
 #sum .row .l{flex:none;width:200px;font:800 30px/1.2 'NST','CT';color:#6B7280;overflow:hidden}
-#sum .row .v{font:800 38px/1.3 'NST','CT';color:var(--navy)}
+#sum .row .v{font:800 44px/1.3 'NST','CT';color:var(--navy)}
 /* end card */
 #end{position:absolute;inset:0;z-index:40;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;text-align:center;
   padding:0 70px 260px;background:rgba(3,8,22,.62)}
@@ -99,7 +100,7 @@ body{font-family:'NST','CT',sans-serif;color:#fff;position:relative}
 #hdr .src{font:800 28px 'NST','CT';color:#fff;background:rgba(255,255,255,.18);padding:4px 12px 0;border-radius:8px;white-space:nowrap;max-width:820px;overflow:hidden;text-overflow:ellipsis}
 #hdr .sub{flex-wrap:nowrap}
 #hdr .sub .dt,#hdr .src{display:inline-flex;align-items:center;gap:8px}      /* owner 20 Nov: 📅 date, then 📰 Source: paper on its own line */
-#hdr .src{margin-top:8px}
+#hdr .src{margin-top:0;max-width:540px}
 #hdr .sub .ic,#hdr .src .ic{width:.9em;height:.9em;color:#FFD233;fill:#FFD233;flex:none;display:block}
 #end .send{display:flex;align-items:center;gap:24px;background:#fff;color:var(--navy);padding:22px 40px 16px;border-radius:28px;font:900 58px/1.2 'CT','NST';box-shadow:0 14px 40px rgba(0,0,0,.5)}
 #end .send .ic{font-size:64px;color:var(--acc);flex:none;margin-top:-6px}
@@ -119,7 +120,7 @@ body{--h1max:200;--h1min:48;--h2min:38;--hookbot:1630;--acc:#D7191F !important;-
 #hook{top:1080px;right:170px}
 #hook .h1{font:800 78px/1.2 'BT','NST';-webkit-text-stroke:0;text-shadow:0 4px 14px rgba(0,0,0,.9);color:#fff}
 #hook .h2{background:#FFD233;color:#0A0A0A;font:800 60px/1.2 'BT','NST';border-radius:0;clip-path:polygon(0 0,100% 0,96% 100%,0 100%);padding:10px 50px 8px 26px}
-#mini{top:400px;background:#D7191F;border-left:10px solid #FFD233;padding:12px 26px 4px 22px;border-radius:0 18px 18px 0;text-shadow:none;font:800 44px/1.3 'BT','NST'}
+#mini{top:424px;background:#D7191F;border-left:10px solid #FFD233;padding:12px 26px 4px 22px;border-radius:0 18px 18px 0;text-shadow:none;font:800 44px/1.3 'BT','NST'}
 .card{border-radius:20px;background:#fff}.card .ico{background:#D7191F}.card .lb{color:#D7191F;font-family:'BT','NST'}.card .vl{color:#0A0A0A}
 #cap{top:1420px;height:200px}
 .ph{-webkit-text-stroke:0;text-shadow:0 3px 12px rgba(0,0,0,.95),0 0 24px rgba(0,0,0,.6);font:800 58px/1.3 'BT','NST';color:#fff}
@@ -455,8 +456,14 @@ def district_map(location):
     return m["path"], (xy[0] if xy else None), (xy[1] if xy else None), label, m.get("credit", "© OpenStreetMap")
 
 
-ACCENT = {"மின் தடை": "#E3151B", "மழை": "#1E88E5", "வானிலை": "#1E88E5", "வெள்ள": "#1E88E5", "விபத்து": "#E3151B", "குற்ற": "#B91C1C",
-          "கோவில்": "#C2410C", "திருவிழா": "#C2410C", "வேலை": "#059669", "கல்வி": "#2563EB", "தாக்குதல்": "#DC2626"}
+ACCENT = {"மின் தடை": "#E3151B", "மின்தடை": "#E3151B", "மழை": "#1E88E5", "வானிலை": "#1E88E5", "வெள்ள": "#1E88E5", "புயல்": "#1E88E5",
+          "விபத்து": "#E3151B", "உயிரிழ": "#E3151B", "தீ ": "#E3151B", "குற்ற": "#B91C1C", "கொலை": "#B91C1C", "திருட்டு": "#B91C1C",
+          "கைது": "#B91C1C", "காவல்": "#B91C1C", "தாக்குதல்": "#DC2626",
+          "கோவில்": "#C2410C", "கோயில்": "#C2410C", "திருவிழா": "#C2410C", "கும்பாபிஷேக": "#C2410C", "ஆன்மிக": "#C2410C",
+          "வேலை": "#059669", "திட்ட": "#0D9488", "உதவித்தொகை": "#0D9488", "முகாம்": "#0D9488", "கல்வி": "#2563EB", "பள்ளி": "#2563EB",
+          "தேர்வு": "#2563EB", "மருத்துவ": "#0891B2", "சுகாதார": "#0891B2", "விளையாட்டு": "#7C3AED", "விவசாய": "#16A34A",
+          "குடிநீர்": "#1D4ED8", "சாலை": "#1D4ED8", "மாநகராட்சி": "#1D4ED8", "நகராட்சி": "#1D4ED8", "ஊராட்சி": "#1D4ED8", "அரசு": "#1D4ED8",
+          "குறைதீர்": "#1D4ED8", "போக்குவரத்து": "#1D4ED8", "விலை": "#B45309", "தங்க": "#B45309"}      # owner 22 Dec phase 2: colour by category
 
 # what a fact is about -> icon + label (the label tells the viewer which of the 5W the card answers)
 KINDS = [      # owner 27 Nov: a pattern matches a whole word start - "கரூர்" (Karur) gave a ₹ "தொகை" card, "தினமணி" a clock card
@@ -470,6 +477,18 @@ KINDS = [      # owner 27 Nov: a pattern matches a whole word start - "கரூ
     (r"நடவடிக்கை|கோரிக்கை|உத்தரவு|அறிவிப்பு", "bullhorn", "நடவடிக்கை"),
     (r"நகர்|சாலை|கிராம|ஊராட்சி|பகுதி", "location-dot", "இடம்"),
 ]
+
+
+SEND_NEWS = re.compile(r"மின்\s*தடை|மின்தடை|விபத்து|உயிரிழ|கொலை|திருட்டு|கைது|மோசடி|எச்சரிக்கை|மழை|வானிலை|வெள்ள|புயல்|குடிநீர்|போக்குவரத்து|மாற்றம்|தீ\s")
+
+
+def end_ask(spec):
+    """owner 22 Dec phase 2: the end card's ask. A send to a friend counts most with Instagram, so news people pass on (power cut,
+    accident, crime, weather, water, traffic) asks for a Send to the town's friends; the rest keeps Save + Share"""
+    text = " ".join(str(x or "") for x in [(spec or {}).get("cat"), (spec or {}).get("mini"), *((spec or {}).get("hook") or [])])
+    if SEND_NEWS.search(text + " "):
+        return "📤 உங்கள் ஊர் நண்பர்களுக்கு Send பண்ணுங்க"
+    return "📌 Save • தேவைப்படுவோருக்கு Share"
 
 
 def accent_for(cat):
@@ -1022,7 +1041,7 @@ def news_mood(spec):
     return "soft"
 
 
-AI_TAG_CSS = ("#ailbl{position:absolute;right:64px;top:284px;z-index:31;display:flex;align-items:center;gap:7px;padding:7px 15px 5px 11px;"      # owner 13 Dec 09:36: back to the original size and look
+AI_TAG_CSS = ("#ailbl{position:absolute;right:64px;top:352px;z-index:31;display:flex;align-items:center;gap:7px;padding:7px 15px 5px 11px;"      # owner 13 Dec 09:36: back to the original size and look
               "border-radius:999px;background:rgba(7,20,51,.58);border:1.5px solid rgba(255,255,255,.5);color:#fff;"
               "font:700 21px/1 'CT','NST',sans-serif;letter-spacing:.4px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.35);pointer-events:none}"
               "#ailbl svg{flex:none;margin-top:-2px}#pin{max-width:790px}#pin span{max-width:710px}")
@@ -1064,7 +1083,7 @@ def build_html(spec, shots, sents, caps, hook_end, end_t, total, page):
     ORDER = ["இடம்", "நாள்", "நேரம்", "என்ன நடந்தது", "யார்", "பலத்த காயம்", "எத்தனை பேர்", "காயமடைந்தோர்", "தொகை", "சிகிச்சை",
              "நடவடிக்கை", "கோரிக்கை", "மக்கள் புகார்", "மக்கள் கவனத்திற்கு", "முக்கிய தகவல்"]
     must = ["இடம்", "சிகிச்சை", "நடவடிக்கை", "மக்கள் கவனத்திற்கு", "தொகை", "நேரம்", "நாள்"]      # never dropped for space
-    keys = sorted(best, key=lambda k: (k not in must, ORDER.index(k) if k in ORDER else 99))[:6]
+    keys = sorted(best, key=lambda k: (k not in must, ORDER.index(k) if k in ORDER else 99))[:3]      # owner 22 Dec phase 2: 3 rows (was 6)
     rows = [best[k] for k in sorted(keys, key=lambda k: ORDER.index(k) if k in ORDER else 99)]
     summary = "" if len(rows) < 3 else ('<div id="sum"><div class="st">' + R.icon('circle-info') + '<span>முழு விவரம்</span></div>' + "".join(
         f'<div class="row" id="r{i}">{R.icon(c["icon"])}<div class="l">{E(c["label"])}</div><div class="v">{E(to_digits(c["text"]))}</div></div>' for i, c in enumerate(rows)) + '</div>')
@@ -1087,15 +1106,15 @@ def build_html(spec, shots, sents, caps, hook_end, end_t, total, page):
     html_ = f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}{STYLES.get(style, "")}{low}{AI_TAG_CSS if tag else ""}</style></head><body style="--acc:{acc}">
 <div id="stage">{imgs}</div><div id="shade"></div><div id="flash"></div>
 <img id="plogo" src="{logo}">{AI_TAG_HTML if tag else ""}
-<div id="hdr"><div><div class="nm">{page['name']}</div>
-<div class="sub"><span class="tag">{E(spec.get('cat', ''))}</span><span class="dt">{head_icon('calendar-days')}{E(spec['date'])}</span></div>{('<div class="src">' + head_icon('newspaper') + E(source360.line(spec)) + '</div>') if source360.line(spec) else ''}</div></div>
+<div id="hdr"><div><div class="l1"><div class="nm">{page['name']}</div><span class="tag">{E(spec.get('cat', ''))}</span></div>
+<div class="sub"><span class="dt">{head_icon('calendar-days')}{E(spec['date'])}</span>{('<span class="src">' + head_icon('newspaper') + E(source360.line(spec)) + '</span>') if source360.line(spec) else ''}</div></div></div>
 <div id="pin">{R.icon('location-dot')}<span>{E(spec.get('location', ''))}</span></div>
 <div id="hook"><div class="h1">{E(hook[0])}</div><div class="h2">{E(hook[1])}</div>{('<div class="h3w"><span class="h3">' + E(hook[2]) + '</span></div>') if len(hook) > 2 and hook[2] else ''}</div>
 <div id="mini">{E(mini)}</div>
 {cards}
 {summary}
 <div id="cap">{cap_html}</div>
-<div id="end"><img src="{logo}"><div class="e1">{E(page['tagline'])}</div><div class="e2">FOLLOW @{page['handle']}</div><div class="e4">📌 Save • தேவைப்படுவோருக்கு Share</div><div class="e3">{E(spec.get('location',''))}</div></div>
+<div id="end"><img src="{logo}"><div class="e1">{E(page['tagline'])}</div><div class="e2">FOLLOW @{page['handle']}</div><div class="e4">{E(end_ask(spec))}</div><div class="e3">{E(spec.get('location',''))}</div></div>
 <script>
 const D={data};
 const cl=x=>Math.max(0,Math.min(1,x)), ease=x=>1-Math.pow(1-x,3), back=x=>{{const c=1.70158,c3=c+1;return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2)}};

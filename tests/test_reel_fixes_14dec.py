@@ -110,7 +110,7 @@ class SourceLine14Dec(unittest.TestCase):
     def test_reel_draws_it_in_the_header_not_on_the_end_card(self):
         src = (ROOT / "reel" / "reel4.py").read_text(encoding="utf-8")
         self.assertIn("import source360", src)
-        self.assertIn('''<div class="src">' + head_icon('newspaper') + E(source360.line(spec)) + '</div>''', src)
+        self.assertIn('''<span class="src">' + head_icon('newspaper') + E(source360.line(spec)) + '</span>''', src)
         self.assertNotIn('class="e5">Source: ', src)
         self.assertIn("['pin','hdr','plogo'].forEach(id=>document.getElementById(id).style.opacity=live);", src)      # header hides on the end card
 

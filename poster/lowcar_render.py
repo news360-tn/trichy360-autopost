@@ -84,7 +84,7 @@ body{font-family:'NST','CT',sans-serif;color:#fff;position:relative;background:#
 .sec{margin-top:10px}.sec:first-child{margin-top:4px}
 .st{display:inline-block;font-size:24px;font-weight:800;color:#fff;background:var(--red);padding:1px 14px;border-radius:6px;margin-bottom:5px}
 ul{list-style:none}
-li{position:relative;padding-left:40px;font-size:31px;font-weight:600;line-height:1.33;color:#0A1C46;margin-bottom:5px}
+li{position:relative;padding-left:1.3em;font-size:31px;font-weight:600;line-height:1.33;color:#0A1C46;margin-bottom:5px}
 li:before{content:"";position:absolute;left:4px;top:.42em;width:.64em;height:.64em;background:var(--red);border-radius:3px}
 li b{color:#D0101A;font-weight:800}
 .foot{position:absolute;left:124px;right:130px;top:1250px;height:94px;display:flex;align-items:center;gap:22px;z-index:2;white-space:nowrap}
@@ -119,7 +119,7 @@ FIT = """()=>{
  let ls=31,ts=24;const setf=()=>{bd.querySelectorAll('li').forEach(l=>l.style.fontSize=ls+'px');bd.querySelectorAll('.st').forEach(s=>s.style.fontSize=ts+'px')};
  const used=()=>[...bd.children].reduce((a,c)=>a+c.getBoundingClientRect().height+10,0);
  setf();while(bd.scrollHeight>bd.clientHeight&&ls>22){ls-=0.5;ts-=0.3;setf()}
- while(used()<bd.clientHeight-24&&ls<40){ls+=0.5;ts=Math.min(30,ts+0.25);setf()}
+ while(used()<bd.clientHeight-24&&ls<52){ls+=0.5;ts=Math.min(34,ts+0.25);setf()}      // owner 22 Dec phase 2: a short news fills the white panel (was at most 40 px, half the panel empty)
  while((used()>bd.clientHeight||bd.scrollHeight>bd.clientHeight)&&ls>22){ls-=0.5;ts-=0.25;setf()}
  return [ls,Math.round(bd.clientHeight-used())]}"""
 
@@ -161,8 +161,9 @@ AI_LBL = ("<div class='ailbl' style=\"position:absolute;right:22px;top:20px;z-in
           "<span style='color:#FFD233'>&#10022;</span>AI Illustration</div>")      # owner 13 Dec: the reel's label, on AI pictures
 
 
-def _ai(on):
-    return AI_LBL if on else ""
+def _ai(on, low=False):
+    """low: at the picture's bottom-right - on a news slide the page logo sits at the top-right corner (owner 22 Dec phase 2: it covered the label)"""
+    return (AI_LBL.replace("top:20px", "bottom:16px") if low else AI_LBL) if on else ""
 
 
 def _collage(items, x, y, w, h):
@@ -219,7 +220,7 @@ def cover_single(it, page, date):
 def news_slide(it, i, n, page):
     loc = f"<div class='loc'>{PIN.format(s=24, c='#FFCC1F')}{E(it['loc'])}</div>" if it.get("loc") else ""
     tag = f"<div class='src'>{E(page['brand'])}</div>"      # the paper's name is never on a slide (post.OUTLETS): it is in the first comment
-    body = (f"<div class='img' style=\"background-image:url('{Path(it['img']).as_uri() if it.get('img') else ''}')\">{_ai(it.get('ai'))}</div>"
+    body = (f"<div class='img' style=\"background-image:url('{Path(it['img']).as_uri() if it.get('img') else ''}')\">{_ai(it.get('ai'), low=True)}</div>"
             f"<div class='num'>{i}/{n}</div><div class='cat'>{_icon(it.get('icon'))}{E(it.get('cat') or 'செய்தி')}</div>"
             f"<div class='logo' style=\"background-image:url('{Path(page['logo']).as_uri()}')\"></div>{loc}"
             f"<div class='band'><div class='y'>{E(it['hl'])}</div></div>"
