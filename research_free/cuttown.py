@@ -60,7 +60,15 @@ def _index(raw):
                 by_name.setdefault(norm(nm), i)
             for j, nr in enumerate(t.get("near") or []):
                 by_near.setdefault(norm(nr), (i, j))
-        out["districts"][key] = dict(dist, by_name=by_name, by_near=by_near)
+        full = dict(by_name)      # the names another district's page may match: never a short form ('வேலூர்' for 'பரமத்தி வேலூர்')
+        for t in towns:
+            whole, own = norm(t["ta"]), norm(t.get("short") or t["ta"])
+            names = [norm(a) for a in t.get("alias") or []]
+            cut = [a for a in names if a != own and len(a) < len(whole) and a in whole]
+            for a in names:
+                if a != own and len(a) < len(whole) and any(a.startswith(c) for c in cut):      # also its case forms ('கோபியில்')
+                    full.pop(a, None)
+        out["districts"][key] = dict(dist, by_name=by_name, by_near=by_near, full=full)
         for nm in [dist["ta"]] + list(dist.get("names") or []):
             out["names"][norm(nm)] = key
     return out
@@ -170,14 +178,19 @@ def resolve(district, areas, subs=(), pick=None, known=None, district_ta="", tex
     subs = [s for s in dict.fromkeys(str(x or "").strip() for x in (subs or [])) if s]
     dname = district_ta or (dist or {}).get("ta") or str(district or "")
     n = len(areas)
+    page = key
+
+    def view(k):      # short aliases are read only for the page's own district
+        return allk[k] if k == page else dict(allk[k], by_name=allk[k]["full"])
+
     if dist:
         # a list of another district (an Udumalai list on the Coimbatore page) is read with that district's towns when they own most of it
         own = sum(1 for a in areas if _town_of_text(dist, a))
         for k2, d2 in allk.items():
             if k2 != key:
-                c2 = sum(1 for a in areas if _town_of_text(d2, a))
+                c2 = sum(1 for a in areas if _town_of_text(view(k2), a))
                 if c2 >= 3 and c2 * 2 >= n and c2 > own * 2:
-                    dist, key, own = d2, k2, c2
+                    dist, key, own = view(k2), k2, c2
         dtown = dist["by_name"].get(norm(dist["ta"]))
         score, lit, first, hood = {}, {}, {}, {}      # keyed by (district key, town index)
         intext, inarea = set(), set()      # towns the headline names / the area list names
@@ -211,7 +224,8 @@ def resolve(district, areas, subs=(), pick=None, known=None, district_ta="", tex
                     nr = dist["by_near"].get(norm(s))
                     if nr:
                         hood.setdefault((key, i), []).append((nr[1], s))
-        for dk, d2 in allk.items():      # the headline / substations name a town (also one of the next district: 'உடுமலை, பொள்ளாச்சியில்')
+        for dk in allk:      # the headline / substations name a town (also one of the next district: 'உடுமலை, பொள்ளாச்சியில்')
+            d2 = view(dk)
             dt = dtown if dk == key else None
             th_ = _text_towns(d2, str(text or ""), dt)
             if dt is not None and len(th_) > 1:      # 'திருப்பூர் அவிநாசி பகுதியில்': the district's name in front is only the district

@@ -444,3 +444,17 @@ def test_tiers_and_the_highest_tier_named_wins():
     # the Udumalai / Pollachi names stay as people say them
     r = T.resolve("coimbatore", [], [], text="உடுமலை அருகே நாளை மின்தடை")
     assert r["names"][0] == "உடுமலை", r
+
+
+def test_short_alias_of_another_district_is_not_matched():
+    """'வேலூர்' is a Tirupur village here, not Namakkal's 'பரமத்தி வேலூர்' (its short alias)"""
+    res = T.resolve("tirupur", ["வேலூர்", "புளியம்பட்டி", "பள்ளிபாளையம்", "முதலிபாளையம்"], text="திருப்பூர் வேலூர் பகுதியில் நாளை (டிசம்பர் 15) மின்தடை")
+    assert res["kind"] == "town" and res["towns"]
+    assert set(res["towns"]) <= {t["ta"] for t in T.data()["districts"]["tirupur"]["towns"]}
+    assert "பரமத்தி வேலூர்" not in res["towns"]
+
+
+def test_short_alias_of_the_own_district_still_matches():
+    res = T.resolve("namakkal", ["வேலூர்"], text="வேலூர் பகுதியில் நாளை மின்தடை")
+    assert res["towns"] == ["பரமத்தி வேலூர்"]
+
