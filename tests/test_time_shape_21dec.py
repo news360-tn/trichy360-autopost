@@ -1,3 +1,4 @@
+import re
 """owner 21 Dec (insights of all 7 pages, ~5,700 posts): the posting TIME shape - poster/timeshape.py + config.json "time_shape".
   * 06:00-09:00 (the most crowded block, median 1,094 views) takes at most `max` normal news; the rest waits for the evening
   * a news filed the evening before may post pre-dawn (04:30-05:45, the best block 1,640), 3 a night, 30 minutes apart, never a news about TODAY
@@ -223,11 +224,20 @@ def test_pcpages_gap():
 
 
 # ---------------------------------------------------------------- 4. a simulated day
+def _round_top():
+    """owner 22 Dec: pick.yml PICK_ROUND_TOP ("0=2,4=4,...") as {hour: news}; no pick.yml (news360) = 6 a round"""
+    try:
+        m = re.search(r'PICK_ROUND_TOP:\s*"([^"]+)"', (ROOT / ".github" / "workflows" / "pick.yml").read_text(encoding="utf-8"))
+        return {int(a): int(b) for a, b in (x.split("=") for x in m.group(1).split(","))}
+    except Exception:
+        return {}
+
+
 def _supply():
     """(ready time, filed time) of the normal news of one day: 7 left from yesterday evening, then 6 per pick round (00:15 ... 20:15), 43 in all (owner 22 Dec: enough for the largest page quota)"""
     out = [(at(0, 0), at(h, m, d=-1)) for h, m in ((18, 20), (19, 0), (19, 40), (20, 30), (21, 10), (22, 0), (23, 0))]
     for hh in (0, 4, 8, 12, 16, 20):
-        for j in range(6):
+        for j in range(_round_top().get(hh, 6)):      # owner 22 Dec: each round brings what pick.yml PICK_ROUND_TOP lets in
             f = at(hh, 15 + 6 * j)
             out.append((f + timedelta(minutes=50), f))
     return sorted(out)
