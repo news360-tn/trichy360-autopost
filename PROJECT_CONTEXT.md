@@ -88,6 +88,16 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-22 | `27ea7f0` | Power-cut hook never swaps a named town for a smaller place (tiers, headline town first) |
+| 2026-12-22 | `f611b72` | stories shared / Instagram pause |
+| 2026-12-22 | `a10f52b` | stories shared / Instagram pause |
+| 2026-12-22 | `b9a7a41` | stories shared / Instagram pause |
+| 2026-12-22 | `5517cb0` | stories shared / Instagram pause |
+| 2026-12-22 | `9ad5abe` | stories shared / Instagram pause |
+| 2026-12-22 | `c83d60f` | stories shared / Instagram pause |
+| 2026-12-22 | `1f929b7` | stories shared / Instagram pause |
+| 2026-12-22 | `31ccc6c` | stories shared / Instagram pause |
+| 2026-12-22 | `90b82a4` | stories shared / Instagram pause |
 | 2026-12-22 | `0233a32` | Power-cut hook names the known town |
 | 2026-12-22 | `c666b7d` | stories shared / Instagram pause |
 | 2026-12-22 | `22ada8e` | stories shared / Instagram pause |
@@ -108,14 +118,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-22 | `568f4b7` | stories shared / Instagram pause |
 | 2026-12-22 | `8a6c039` | pcpages: power cuts and news posted |
 | 2026-12-22 | `1b5f1c8` | stories shared / Instagram pause |
-| 2026-12-22 | `e60fd26` | powercut: notices written |
-| 2026-12-22 | `7416c90` | stories shared / Instagram pause |
-| 2026-12-22 | `935727d` | stories shared / Instagram pause |
-| 2026-12-22 | `90c2ec8` | stories shared / Instagram pause |
-| 2026-12-22 | `6e58535` | stories shared / Instagram pause |
-| 2026-12-22 | `7daaa35` | powercut: notices written |
-| 2026-12-22 | `dca5692` | stories shared / Instagram pause |
-| 2026-12-22 | `79b8b72` | powercut: notices written |
-| 2026-12-22 | `f43275e` | stories shared / Instagram pause |
-| 2026-12-22 | `7edf6e4` | powercut: daily report |
 <!-- recent-changes:end -->
