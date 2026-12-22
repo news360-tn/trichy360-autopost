@@ -88,6 +88,16 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-22 | `53ab819` | Trial reels for weak topics (1 week) |
+| 2026-12-22 | `63f2bc2` | stories shared / Instagram pause |
+| 2026-12-22 | `5445e26` | stories shared / Instagram pause |
+| 2026-12-22 | `a0e78c3` | powercut: notices written |
+| 2026-12-22 | `b786540` | stories shared / Instagram pause |
+| 2026-12-22 | `5863786` | stories shared / Instagram pause |
+| 2026-12-22 | `bc7a442` | stories shared / Instagram pause |
+| 2026-12-22 | `83ba385` | autofix: corrected held news |
+| 2026-12-22 | `8f0f095` | stories shared / Instagram pause |
+| 2026-12-22 | `c6449cb` | stories shared / Instagram pause |
 | 2026-12-22 | `b95796f` | Power cut night hold off (night posts get the most views); caption search line on line 2 (owner 22 Dec) |
 | 2026-12-22 | `9194a32` | stories shared / Instagram pause |
 | 2026-12-22 | `28597bd` | powercut: notices written |
@@ -108,14 +118,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-22 | `4a4fbf3` | facebook RN-645 |
 | 2026-12-22 | `130e35f` | posted RN-645 |
 | 2026-12-22 | `807e378` | stories shared / Instagram pause |
-| 2026-12-22 | `846b1d0` | stories shared / Instagram pause |
-| 2026-12-22 | `05c1cea` | stories shared / Instagram pause |
-| 2026-12-22 | `026e35e` | stories shared / Instagram pause |
-| 2026-12-22 | `f71dd7c` | stories shared / Instagram pause |
-| 2026-12-22 | `6507a96` | stories shared / Instagram pause |
-| 2026-12-22 | `0ebeee0` | powercut: notices written |
-| 2026-12-22 | `79d6faa` | stories shared / Instagram pause |
-| 2026-12-22 | `0066de7` | stories shared / Instagram pause |
-| 2026-12-22 | `7d5c437` | stories shared / Instagram pause |
-| 2026-12-22 | `12f5f41` | autofix: corrected held news |
 <!-- recent-changes:end -->
