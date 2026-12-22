@@ -88,6 +88,9 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-23 | `c4537d6` | Keep the picture turns and the place card on news reels that carry the news chip |
+| 2026-12-23 | `e3c20e1` | Remove the old design-rotation records |
+| 2026-12-22 | `1d0339b` | stories shared / Instagram pause |
 | 2026-12-23 | `26db3eb` | One news design for every reel; power-cut notice without the photo tint; remove old designs |
 | 2026-12-22 | `7007932` | stories shared / Instagram pause |
 | 2026-12-22 | `9f6d3ad` | pick: written and posted |
@@ -115,7 +118,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-22 | `f611b72` | stories shared / Instagram pause |
 | 2026-12-22 | `a10f52b` | stories shared / Instagram pause |
 | 2026-12-22 | `b9a7a41` | stories shared / Instagram pause |
-| 2026-12-22 | `5517cb0` | stories shared / Instagram pause |
-| 2026-12-22 | `9ad5abe` | stories shared / Instagram pause |
-| 2026-12-22 | `c83d60f` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
