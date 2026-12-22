@@ -88,6 +88,10 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-22 | `889ee1b` | Restore daily news volume per page; cap Facebook and YouTube at 10 a day |
+| 2026-12-22 | `e8c7a4f` | stories shared / Instagram pause |
+| 2026-12-22 | `2a02a4f` | stories shared / Instagram pause |
+| 2026-12-22 | `21ff10b` | powercut: notices written |
 | 2026-12-22 | `c5abc28` | stories shared / Instagram pause |
 | 2026-12-22 | `748f472` | Remove trial reels; all reels post normally |
 | 2026-12-22 | `134475c` | stories shared / Instagram pause |
@@ -114,8 +118,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-22 | `94b66df` | stories shared / Instagram pause |
 | 2026-12-22 | `b317b66` | pick: picked news saved |
 | 2026-12-22 | `807acbd` | pick: list sent |
-| 2026-12-22 | `5994aab` | stories shared / Instagram pause |
-| 2026-12-22 | `efe531d` | stories shared / Instagram pause |
-| 2026-12-22 | `8ba4b6d` | powercut: notices written |
-| 2026-12-22 | `323d779` | autofix: corrected held news |
 <!-- recent-changes:end -->
