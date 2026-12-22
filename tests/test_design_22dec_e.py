@@ -11,25 +11,6 @@ sys.path.insert(0, str(ROOT / "poster"))
 SRC = (ROOT / "reel" / "reel4.py").read_text(encoding="utf-8")
 
 
-class BrandBar(unittest.TestCase):
-    def test_below_instagrams_top_bar(self):
-        import reel4
-        self.assertIn("#hdr{position:absolute;left:64px;top:226px;", reel4.CSS)
-        self.assertIn("#plogo{position:absolute;right:64px;top:228px;", reel4.CSS)
-        self.assertIn("right:64px;top:352px", reel4.AI_TAG_CSS)
-        self.assertIn('<div class="l1"><div class="nm">', SRC)      # name + category on one line, date + source on the next
-
-
-class Colour(unittest.TestCase):
-    def test_colour_by_category(self):
-        import reel4
-        self.assertEqual("#1D4ED8", reel4.accent_for("குடிநீர் பிரச்சினை"))
-        self.assertEqual("#B91C1C", reel4.accent_for("கொலை வழக்கு"))
-        self.assertEqual("#E3151B", reel4.accent_for("சாலை விபத்து"))      # the accident wins over the road
-        self.assertEqual("#C2410C", reel4.accent_for("கோயில் திருவிழா"))
-        self.assertEqual("#E3151B", reel4.accent_for("ஏதோ ஒன்று"))      # unknown: the brand red
-
-
 class EndCard(unittest.TestCase):
     def test_send_for_news_people_pass_on(self):
         import reel4

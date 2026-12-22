@@ -28,10 +28,6 @@ class Config22Dec(unittest.TestCase):
     def test_numbers(self):
         self.assertEqual(45, CFG["reel_max_seconds"])
         self.assertEqual((45, 62, 400), (CFG["power_cut"]["max_seconds"], CFG["power_cut"]["script_max_words"], CFG["power_cut"]["split_words"]))
-        self.assertEqual(["A", "FULL"], CFG["reel_rotation"])
-        self.assertFalse(CFG["news_ticker"])
-        self.assertEqual({"A": True, "FULL": True, "FULLG": False, "D": False, "E": False},
-                         {k: CFG["reel_designs"][k]["on"] for k in ("A", "FULL", "FULLG", "D", "E")})
 
     def test_max_seconds_never_over_45(self):
         import reel4

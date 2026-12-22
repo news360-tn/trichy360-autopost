@@ -1039,15 +1039,10 @@ def make_images(group, log=None):
             continue
         try:
             urls = []
-            try:      # owner 19 Dec: the picture is made in the shape of the design that will show it (D / E: a wide window)
-                import design_plan
-                _pic_shape = design_plan.shape_for(st)
-            except Exception:
-                _pic_shape = "tall"
             for n_, pr0 in enumerate(prompts):
                 pr = (STYLE + pr0)[:1800]
                 try:
-                    data = imagegen.generate(pr, seed=random.randint(1, 10**6), shape=_pic_shape)      # free first (Cloudflare, Pollinations, NVIDIA); only then FAL
+                    data = imagegen.generate(pr, seed=random.randint(1, 10**6))      # free first (Cloudflare, Pollinations, NVIDIA); only then FAL
                 except Exception as e:
                     if not urls:
                         raise      # no cover: the story is handled as before (posting job retries)
@@ -1055,7 +1050,7 @@ def make_images(group, log=None):
                     break
                 if not imagegen.matches(data, st.get("english_headline", "")):
                     try:      # a picture that does not show this news is made once more (free sources only), then the better one is used
-                        again = imagegen.generate(pr, seed=random.randint(1, 10**6), free_only=True, shape=_pic_shape)
+                        again = imagegen.generate(pr, seed=random.randint(1, 10**6), free_only=True)
                         data = again if imagegen.matches(again, st.get("english_headline", "")) else data
                     except Exception as e:
                         print(f"second try not made for '{sid}' (the first one is used): {str(e)[:120]}")

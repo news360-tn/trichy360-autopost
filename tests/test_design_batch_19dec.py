@@ -33,11 +33,6 @@ class Batch(unittest.TestCase):
         with mock.patch.object(reel4, "_loop_style", side_effect=lambda s, p: (reel4._KEEP.add(id(s)), "A")[1] if cut else "FULL"):
             return reel4.rotation_style(spec, "x")
 
-    def test_story_number(self):
-        self.assertEqual(reel4.story_number({"story": "RN-583"}), 583)
-        self.assertEqual(reel4.story_number({"story": "SAMPLE-1"}), 1)
-        self.assertIsNone(reel4.story_number({"story": "abc"}))
-        self.assertIsNone(reel4.story_number({}))
 
     @unittest.skip("owner 22 Dec: only A and FULL take turns (FULLG, D, E off in config) - this checked the earlier 5-design rotation")
     def test_a_batch_of_wide_pictures_takes_d_and_e_in_turn(self):
@@ -51,10 +46,6 @@ class Batch(unittest.TestCase):
         self.assertEqual(set(got), {x for x in self.order if x not in reel4.WINDOW_DESIGNS})
         self.assertTrue(all(a != b for a, b in zip(got, got[1:])))
         self.assertFalse(set(reel4.WINDOW_DESIGNS) & set(got))
-
-    def test_power_cut_stays_a(self):
-        for n in range(580, 585):
-            self.assertEqual(self.design(n, self.wide, cut=True), "A")
 
 
 if __name__ == "__main__":

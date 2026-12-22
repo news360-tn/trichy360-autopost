@@ -77,15 +77,15 @@ class Shown(unittest.TestCase):
         self.assertIn("AI Illustration", src)
         self.assertIn("{AI_TAG_HTML if tag else \"\"}", src)
         self.assertIn("if(al_)al_.style.opacity=live", src)      # hidden on the end card
-        live = (ROOT / "reel" / "live360.py").read_text(encoding="utf-8")
-        self.assertIn("!$('ailbl')", live)      # the small BREAKING tag never sits on the label
+        chip = (ROOT / "reel" / "newsdesign.py").read_text(encoding="utf-8")
+        self.assertIn("!document.getElementById('ailbl')", chip)      # the small BREAKING tag never sits on the label
 
     @unittest.skipIf(reel4 is None, "reel4 needs the browser library")
     def test_reel4_label_only_with_ai_pictures(self):
         self.assertTrue(reel4.ai_tag_on({"ai_pics": True}))
         self.assertFalse(reel4.ai_tag_on({"ai_pics": False}))
         self.assertFalse(reel4.ai_tag_on({}))
-        self.assertTrue('id="ailbl"' in reel4.AI_TAG_HTML and "#pin{max-width:790px}" in reel4.AI_TAG_CSS)
+        self.assertTrue('id="ailbl"' in reel4.AI_TAG_HTML and "#pin{max-width:680px}" in reel4.AI_TAG_CSS)
 
 
 if __name__ == "__main__":

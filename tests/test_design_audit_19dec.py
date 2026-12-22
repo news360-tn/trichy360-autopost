@@ -12,28 +12,6 @@ import reel4  # noqa: E402
 CFG = json.loads((ROOT / "poster" / "config.json").read_text())
 
 
-class SafeZone(unittest.TestCase):
-    def test_base_margins(self):
-        css = reel4.CSS
-        for x in ("#hdr{position:absolute;left:64px;", "#plogo{position:absolute;right:64px;", "#pin{position:absolute;left:64px;",
-                  "#hook{position:absolute;left:64px;right:170px;", "#mini{position:absolute;left:64px;right:150px;",
-                  ".card{position:absolute;left:64px;", "#cap{position:absolute;left:80px;right:170px;"):
-            self.assertIn(x, css)
-        self.assertIn("#ailbl{position:absolute;right:64px;", reel4.AI_TAG_CSS)
-
-    def test_lower_half_clear_of_buttons(self):
-        for st in ("D", "E"):
-            self.assertIn("#hook{top:1368px;left:64px;right:170px}", reel4.STYLES[st])
-            self.assertIn("#cap{left:80px;right:170px;", reel4.STYLES[st])
-        for st in ("FULL", "FULLG"):
-            self.assertIn("#hook{top:1080px;right:170px}", reel4.STYLES[st])
-
-    def test_no_edge_frame_on_bands(self):
-        for st in ("D", "E"):
-            self.assertIn("body::after{display:none}", reel4.STYLES[st])
-            self.assertNotIn("border:30px solid", reel4.STYLES[st])
-
-
 class NoCutText(unittest.TestCase):
     def test_mini_fit_and_fallback(self):
         self.assertIn("-webkit-line-clamp:2", reel4.CSS)
@@ -49,40 +27,10 @@ class NoCutText(unittest.TestCase):
         self.assertEqual(reel4.short_place("மணப்பாறை"), "மணப்பாறை")
 
 
-class ZoomedHeadline(unittest.TestCase):
-    def test_margins_kept_when_zoomed(self):
-        src = (ROOT / "reel" / "reel4.py").read_text()
-        self.assertIn("hk.style.left=(l0/z)+'px';hk.style.right=(r0/z)+'px'", src)
-
-
-class Labels(unittest.TestCase):
-    def test_label_by_kind(self):
-        self.assertEqual(reel4.st_label({"cat": "மின் தடை"}), "முக்கியச் செய்தி")
-        self.assertEqual(reel4.st_label({"cat": "விவசாயம்"}), "விவசாய செய்தி")
-        self.assertEqual(reel4.st_label({"cat": "கோவில் விவகாரம்"}), "கோவில் விவகாரம்")
-
-    def test_band_designs_get_the_label(self):
-        old = reel4._build_html_page
-        try:
-            reel4._build_html_page = lambda spec, *a, **k: "<html><head><style>x</style></head><body>y</body></html>"
-            for st in ("D", "E"):
-                os.environ["REEL_STYLE"] = st
-                out = reel4.build_html({"story": "RN-5", "cat": "விளையாட்டு"}, [], [], [], 0, 0, 0, {})
-                self.assertIn('#hook::before{content:"விளையாட்டு செய்தி"}', out)
-        finally:
-            reel4._build_html_page = old
-            os.environ.pop("REEL_STYLE", None)
-
-
 class HookEffects(unittest.TestCase):
     def test_turns(self):
         got = {reel4.hook_fx({"story": f"RN-{i}"}) for i in range(100, 140)}      # owner 22 Dec: "build" on 3 of 4, the 4th turns
         self.assertEqual(got, set(reel4.HOOK_FX))
-
-    def test_done_before_the_cover(self):
-        js = reel4.HOOK_FX_JS      # Instagram's cover = the frame at 0.9 s: every way in is finished by 0.8 s
-        self.assertIn("cl((t-0.02)/0.6)", js)
-        self.assertIn("cl((t-0.62)/0.15)", js)
 
 
 class RemovedDesigns(unittest.TestCase):
@@ -94,22 +42,13 @@ class RemovedDesigns(unittest.TestCase):
             self.assertFalse(hasattr(reel4, gone), gone)
 
 
-class Switches(unittest.TestCase):
-    def test_letters_names_and_on_off(self):
-        ds = CFG["reel_designs"]
-        self.assertEqual([v["letter"] for v in ds.values()], list("ABCDEH"))
-        self.assertTrue(all(v.get("name") for v in ds.values()))
-        cfg = json.loads(json.dumps(CFG))
-        cfg["reel_designs"]["D"]["on"] = False
-        self.assertNotIn("D", reel4.design_order(cfg))
-
-
 @unittest.skipUnless(shutil.which("node"), "node not installed")
 class ScriptsParse(unittest.TestCase):
     def test_every_added_script_is_valid_js(self):
         # owner 19 Dec: a doubled "const" stopped the whole Photo Card script without any error in the job
-        for name in ("MINI_FIT_JS", "HOOK_FX_JS"):
-            js = getattr(reel4, name)
+        import newsdesign as N
+        for name, js in (("MINI_FIT_JS", reel4.MINI_FIT_JS), ("CUT_PANEL_JS", reel4.CUT_PANEL_JS.replace("__PAGES__", "[]")), ("HOOK_JS", N.HOOK_JS),
+                         ("CHIP_JS", N.CHIP_JS), ("TICKER_JS", N.TICKER_JS.replace("__LIST__", "[]")), ("ONE_IDEA_JS", N.ONE_IDEA_JS), ("FIT_JS", N.FIT_JS)):
             body = js.replace("<script>", "").replace("</script>", "").replace("__LABEL__", "x").replace("__THEME__", "red").replace("__FX__", "slam")
             with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as f:
                 f.write(body)

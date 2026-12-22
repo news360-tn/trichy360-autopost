@@ -39,14 +39,6 @@ class OnlyTheLiveDesign(unittest.TestCase):
         self.assertIn(CFG.get("reel_style", "A"), ("A",))
         self.assertEqual(CFG["reel_design"], "v4")
 
-    @unittest.skipIf(reel4 is None, "reel4 could not be imported")
-    def test_old_style_names_give_the_live_design(self):
-        self.assertEqual(reel4.STYLES["A"], "")
-        self.assertEqual(set(reel4.STYLES), {"A", "FULL", "FULLG", "D", "E"})      # owner 18 Dec: FULL and FULLG are the 2nd and 3rd live designs
-        if hasattr(reel4, "reel_style"):
-            for old in ("B", "C", "P", "BR", "NB", "GP", "NP", "GL", "SP", "ACC", "PWR", ""):
-                self.assertEqual(reel4.reel_style({"style": old}), "A", old)
-
 
 @unittest.skipIf(reel4 is None or not hasattr(reel4, "district_map"), "no district map in this reel4")
 class DistrictMap(unittest.TestCase):

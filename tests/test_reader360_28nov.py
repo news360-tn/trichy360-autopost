@@ -102,7 +102,7 @@ class Reader360(unittest.TestCase):
         with cfg():
             base = live360.add(clock360.add(page()), {"mini": "விபத்தில் 3 பேர் பலி", "hook": ["விபத்து", "பலி"], "location": ""})
             out = reader360.add(base, {}, self.work)
-        for k in ('id="cklogo"', 'id="lvbrk"', 'id="rdr"'):
+        for k in ('id="cklogo"', 'id="rdr"'):
             self.assertEqual(out.count(k), 1, k)
         self.assertEqual(out.count("</style>"), 1)
 

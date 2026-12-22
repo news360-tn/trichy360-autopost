@@ -21,6 +21,13 @@ import re
 from html import escape as E
 from pathlib import Path
 
+try:
+    import newsdesign
+except ImportError:      # loaded by its path (tests)
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import newsdesign
+
 HERE = Path(__file__).resolve().parent
 TURN = 2            # the picture changes every TURN cuts
 MAP_S = 3.0         # the place card stays this long
@@ -29,12 +36,6 @@ SERIOUS = re.compile(rf"உயிரிழ|உயிர்\s*இழ|பலிய
 NEEDS = ("const D=", "window.renderAt", 'id="pin"', 'id="hook"', 'id="mini"', 'id="cap"', "</style>", "</body>")
 
 CSS = """
-#lvbrk{position:absolute;z-index:31;background:#D32F2F;color:#fff;font:900 40px/1 'CT','NST';letter-spacing:3px;display:flex;align-items:center;
- gap:14px;padding:6px 24px 0;border-radius:12px;box-shadow:0 8px 22px rgba(0,0,0,.45);opacity:0;white-space:nowrap;box-sizing:border-box;height:66px}
-#lvbrk.row{height:58px;font-size:34px}
-#lvbrk i{width:18px;height:18px;border-radius:50%;background:#fff;margin-top:-6px}
-#lvbrk{overflow:hidden}
-#lvbrk b{position:absolute;top:0;bottom:0;width:70px;left:-90px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);pointer-events:none}
 #lvmap{position:absolute;left:64px;top:944px;height:212px;max-width:880px;z-index:23;background:rgba(8,12,28,.86);border-radius:24px;
  padding:12px 30px 12px 14px;box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 0 3px #FFD233;display:flex;align-items:center;gap:20px;opacity:0;
  box-sizing:border-box;transform-origin:0 0}
@@ -56,23 +57,9 @@ let mapTop=null, mapS=1;
 window.renderAt=function(t){
  old(t);
  try{
-  const live=t<X.end, brk=$('lvbrk'), map=$('lvmap'), pin=$('pin'), hook=$('hook');
-  if(brk){
-   const p=box(pin);
-   if(t<X.hook_end){      /* above the big headline (it moves in with it) */
-    const h=box(hook), y=h.top-82;
-    brk.className=''; brk.style.right='auto'; brk.style.left=h.left+'px'; brk.style.top=y+'px';
-    brk.style.opacity=(y>=p.bottom+10)?(1-cl((t-(X.hook_end-0.25))/0.25)):0;
-    brk.style.clipPath='inset(0 '+(100-100*ez(cl(t/0.22))).toFixed(1)+'% 0 0)';      /* owner 22 Dec: TV-style wipe in from the left */
-   }else{                  /* then small at the end of the place row - only when the place name leaves room */
-    brk.className='row'; brk.style.left='auto'; brk.style.right='64px'; brk.style.top=(p.top+(p.height-brk.offsetHeight)/2)+'px';
-    brk.style.opacity=(live&&!$('ailbl')&&p.right+24<=1080-64-brk.offsetWidth)?ez((t-X.hook_end)/0.3):0;
-   }
-   brk.querySelector('i').style.opacity=(Math.floor(t*2.5)%2)?1:0.3;
-   if(t>=X.hook_end) brk.style.clipPath='none';
-   const gl=brk.querySelector('b'); if(gl) gl.style.left=(((t%1.6)/1.6)*(brk.offsetWidth+180)-90).toFixed(1)+'px';      /* a light sweep, as on TV */
-  }
+  const map=$('lvmap');
   if(map){
+   const mn=$('mini');
    const a=X.map_a, b=X.map_b;
    if(t>=a&&t<b){
     if(mapTop===null){      /* once: under the lowest fact card and never above the place row (owner 21 Dec: a power cut has no cards - the card sat on the logo row), above the captions; a long town name is made smaller */
@@ -86,6 +73,7 @@ window.renderAt=function(t){
     map.style.transform='translateX('+(-(1-ez((t-a)/0.3))*80)+'px) scale('+(mapS||1)+')';
     map.style.opacity=mapS?ez((t-a)/0.25)*cl((b-t)/0.25):0;
     const u=(((t-a)%0.9)+0.9)%0.9/0.9, r=map.querySelector('.r'); if(r){r.setAttribute('r',(7+22*u).toFixed(1)); r.style.opacity=(1-u).toFixed(2);}
+    if(mn&&+map.style.opacity>0.02)mn.style.opacity=0;
    }else map.style.opacity=0;
   }
  }catch(e){}
@@ -116,6 +104,8 @@ def on(cfg=None):
 
 def serious(spec):
     """a death, a murder or people badly hurt in the headline -> the BREAKING tag"""
+    if newsdesign.is_calm(spec):
+        return False
     return bool(SERIOUS.search(" ".join([str(spec.get("mini") or "")] + [re.sub(r"<[^>]+>", "", str(x)) for x in (spec.get("hook") or [])])))
 
 
@@ -176,8 +166,6 @@ def add(page_html, spec):
         if turns:
             out = out[:a] + json.dumps(D, ensure_ascii=False).replace("</", "<\\/") + out[b:]
         extra = ""
-        if serious(spec):
-            extra += '<div id="lvbrk"><i></i>BREAKING<b></b></div>'
         hook_end, end_t = float(D["hook_end"]), float(D["end_t"])
         map_a = round(hook_end + 0.3, 2)
         map_b = round(min(map_a + MAP_S, end_t - 0.3, (float(D["sum_a"]) - 0.15) if D.get("rows") and D.get("sum_a") else 1e9), 2)
@@ -188,8 +176,7 @@ def add(page_html, spec):
             extra += (f'<div id="lvmap"><svg viewBox="0 0 260 260"><path d="{E(m["path"])}"/><circle class="r" cx="{tx}" cy="{ty}" r="10"/>'
                       f'<circle class="p" cx="{tx}" cy="{ty}" r="7"/></svg><div class="t"><i>இடம்</i><b>{E(town)}</b>'
                       f'<span>{E(str(m.get("district_ta") or ""))} மாவட்டம்</span></div></div>')
-        say(f"reel additions: pictures take turns: {'yes' if turns else 'no (one picture)'}; BREAKING tag: {'yes' if 'lvbrk' in extra else 'no'}; "
-              f"place card: {town if 'lvmap' in extra else 'no'}")      # in the job's log: what this reel got
+        say(f"reel additions: pictures take turns: {'yes' if turns else 'no (one picture)'}; place card: {town if 'lvmap' in extra else 'no'}")      # in the job's log: what this reel got
         if not extra:
             return out
         data = {"end": end_t, "hook_end": hook_end, "map_a": map_a, "map_b": map_b}

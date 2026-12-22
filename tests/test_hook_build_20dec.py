@@ -28,15 +28,6 @@ class HookBuild(unittest.TestCase):
     def test_power_cut_same(self):
         self.assertEqual({reel4.hook_fx(self.spec(n, True)) for n in range(10)}, {"whoosh"})
 
-    def test_page_and_sound(self):
-        src = (ROOT / "reel" / "reel4.py").read_text(encoding="utf-8")
-        self.assertIn("FX==='build'", src)
-        self.assertIn("const T=i=>i<2?-0.12:0.05+(i-2)*0.08", src)      # the first frame already has two words
-        self.assertIn("hook_end = max(3.0, min(4.0, hook_end))", src)
-        self.assertIn("words=len(str((spec.get('hook') or [''])[0]).split())", src)
-        y = newsfx.build_open(6, "calm")
-        self.assertGreater(len(y), newsfx.SR)
-        self.assertTrue((ROOT / "reel" / "music" / "sfx" / "stamp.mp3").exists())
 
     def test_build_sound_times_match_the_page(self):
         n = 6

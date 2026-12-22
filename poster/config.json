@@ -18,41 +18,6 @@
   "first_comment_note": "owner 15 Dec: back ON, short (source + link, date, one short line for sensitive news, DM line). owner 19 Nov: every news post gets the page's own first comment, made automatically (no approval) - source paper + article link, news date, why the page shares news, corrections / objections by DM (post.py SOURCE_COMMENT)",
   "location_tags": true,
   "reel_design": "v4",
-  "news_ticker": false, "reel_designs": {
-      "A": {
-          "letter": "A",
-          "name": "Classic Full",
-          "ta": "முழுப் படம், பெரிய வெள்ளை தலைப்பு",
-          "on": true
-      },
-      "FULL": {
-          "letter": "B",
-          "name": "Red Full",
-          "ta": "முழுப் படம், சிவப்பு-மஞ்சள் தலைப்பு",
-          "on": true
-      },
-      "FULLG": {
-          "letter": "C",
-          "name": "Green Full",
-          "ta": "முழுப் படம், பச்சை-ஆரஞ்சு தலைப்பு",
-          "on": false
-      },
-      "D": {
-          "letter": "D",
-          "name": "White Band",
-          "ta": "மேல் கீழ் வெள்ளை band, நடுவில் படம்",
-          "on": false
-      },
-      "E": {
-          "letter": "E",
-          "name": "Red Band",
-          "ta": "மேல் கீழ் சிவப்பு band, நடுவில் படம்",
-          "on": false
-      },
-      "PCUT": {"letter": "H", "name": "Power Cut", "ta": "மின் தடை செய்திக்கு மட்டும்: மஞ்சள்-கருப்பு எச்சரிக்கை, பகுதிகள் ticker", "on": true}
-  },
-  "reel_rotation": ["A", "FULL"],
-  "reel_rotation_note": "owner 22 Dec: only the two designs that read as NEWS take turns - A (big headline on the picture) and FULL (yellow headline box); FULLG (green), D and E (small headline low in the frame, under Instagram's caption, weak cover in the grid) are off. A power cut stays A. (was: owner 18 Dec: reels alternate these designs (never the same twice in a row); a power cut stays A)",
   "reel_ai_tag": true,
   "reel_ai_tag_note": "owner 11 Dec: a small 'AI Illustration' label under the logo on news reels whose picture the AI made (the picture's link carries #ai); real photos, the owner's pictures and the plain background never get it. false switches it off.",
   "reel_voice": {
@@ -190,8 +155,6 @@
   "ig_retry_wait_min": 10,
   "stories_urgent_only": true,
   "stories_urgent_only_note": "owner 21 Nov (Instagram-safe): the story share only for power cuts / urgent news again, as Kovai and Chennai Minnal do - a story for every news took pages to 48/50 of Instagram's daily posts (blocks come near the limit) and doubled the Cloudinary downloads. false = every news gets its story",
-  "reel_style": "A",
-  "reel_style_note": "owner 13 Nov 23:10: A = the Namakkal 360 design (same as Namakkal / Coimbatore) on this page; the premium look P below is switched off. Was: P = premium story panel (photo top 60 %, emerald panel with the headline and captions, champagne gold, ivory cards, serif headline, no black; district map + town pin, word-by-word headline, count-up numbers, one news-type layer, smooth loop, light sound effects). A = the earlier look.",
   "posting": {
     "spacing_min": 5,
     "note": "owner 21 Nov: 5 minutes between news posts on a page (19 Nov's 0 = every ready news at once: Trichy posted 5 reels in 3 minutes and Instagram blocked it). Urgent news still goes first."

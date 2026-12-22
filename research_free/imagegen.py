@@ -2,7 +2,7 @@
 Cloudflare Workers AI FLUX schnell (free daily allowance) -> NVIDIA NIM FLUX (free credits) -> only if both fail: FAL flux/schnell (cheapest paid)
 -> FAL flux/dev. generate(prompt, seed) -> JPEG bytes, or raises. A model that answers 401/403/404 (not in the plan / bad key) is skipped for the
 rest of the run, 402/429 (credits / rate limit) switches to the next model."""
-import base64, json, os, re, sys, threading, time, requests
+import base64, json, os, re, sys, time, requests
 
 GEN = "https://ai.api.nvidia.com/v1/genai/"
 # (model path, request body builder). FLUX only accepts sizes that are multiples of 64 inside 768..1344 -> 768x1344 is 9:16.
@@ -183,67 +183,15 @@ def _gemini_image(prompt, key):
     raise RuntimeError(f"gemini image: {last}")
 
 
-
-# ---- owner 19 Dec: the picture is made in the shape of the design that shows it. "tall" = the reel (9:16), "window" = designs D / E
-# (the window between the header and footer bands, 1080x918). The caller passes shape= for each news (research_free/design_plan.py).
-_TL = threading.local()      # the shape of the picture being made, per thread (Namakkal makes pictures in parallel)
-WIN_W, WIN_H = 1080, 918
-
-
 def _wh(w, h, fal=False):
-    """the width / height asked from a service: the 9:16 size, or for the window shape a wide size the service takes
-    (FLUX: multiples of 64 inside 768..1344; FAL: under 1 megapixel, billed as 1)"""
-    if getattr(_TL, "shape", "tall") == "window":
-        return {"width": 1056, "height": 896} if fal else {"width": 1152, "height": 960}
+    """the width / height asked from a service"""
     return {"width": w, "height": h}
 
 
-def window_prompt(prompt):
-    """the same news photo asked as a wide picture - the whole subject inside the frame (nothing cut at the top or bottom)"""
-    p = re.sub(r"tall vertical portrait \(9:16[^)]*\)", "wide horizontal photo (6:5)", prompt)
-    p = re.sub(r"tall vertical 9:16 composition", "wide horizontal 6:5 composition", p)
-    p = re.sub(r"tall vertical|9:16", "wide horizontal 6:5", p)
-    return p.rstrip(". ") + ". Wide horizontal frame: the whole main subject inside the picture with a little space above and below."
-
-
-def to_window_size(data):
-    """a picture for the D / E window: cut to 1080:918 around the centre (a square answer loses only a thin strip), 1440x1224, the same
-    colour polish as to_story_size"""
-    from io import BytesIO
-    from PIL import Image, ImageEnhance, ImageOps
-    im = Image.open(BytesIO(data)).convert("RGB")
-    w, h = im.size
-    r = WIN_W / WIN_H
-    if w / h > r:
-        nw = round(h * r)
-        im = im.crop(((w - nw) // 2, 0, (w - nw) // 2 + nw, h))
-    else:
-        nh = round(w / r)
-        im = im.crop((0, (h - nh) // 2, w, (h - nh) // 2 + nh))
-    im = im.resize((1440, 1224), Image.LANCZOS)
-    try:
-        im = ImageOps.autocontrast(im, cutoff=0.6)
-        im = ImageEnhance.Color(im).enhance(1.18)
-        im = ImageEnhance.Contrast(im).enhance(1.07)
-        im = ImageEnhance.Sharpness(im).enhance(1.25)
-    except Exception:
-        pass
-    out = BytesIO()
-    im.save(out, "JPEG", quality=95, subsampling=0)
-    return out.getvalue()
-
-
-def generate(prompt, seed=0, key=None, cheap=False, free_only=False, shape=None):
+def generate(prompt, seed=0, key=None, cheap=False, free_only=False):
     """ONE picture for the story. free_only=True (the second try after a failed picture check): Cloudflare / NVIDIA only, never FAL.
     `cheap` is kept for callers of the Namakkal code; the order is the same for every picture (free first)."""
-    sh = _TL.shape = shape or "tall"      # owner 19 Dec: D / E get a wide picture made for their window
-    try:
-        if sh == "window":
-            return to_window_size(_generate(window_prompt(prompt), seed, key, cheap, free_only))
-        return to_story_size(_generate(prompt, seed, key, cheap, free_only))
-    finally:
-        _TL.shape = "tall"
-
+    return to_story_size(_generate(prompt, seed, key, cheap, free_only))
 
 
 # ---- owner 30 Oct: more FREE picture services, tried after Cloudflare and before NVIDIA / paid FAL.

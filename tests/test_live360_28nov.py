@@ -54,13 +54,9 @@ class Live360(unittest.TestCase):
         for mini in ("சாலையில் கார் விபத்தில் 3 பேர் பலி", "மின்சாரம் தாக்கி விவசாயி உயிரிழப்பு", "வாலிபர் கொலை: 2 பேர் கைது",
                      "பஸ் கவிழ்ந்து 12 பேர் படுகாயம்"):
             self.assertTrue(live360.serious(spec(mini)), mini)
-            with cfg():
-                self.assertEqual(live360.add(page(), spec(mini)).count('id="lvbrk"'), 1, mini)
         for mini in ("நாளை மின்தடை அறிவிப்பு", "தங்கம் விலை உயர்வு", "பலித்த கனவு: மாணவி சாதனை", "கொலை மிரட்டல் விடுத்தவர் கைது",
                      "மகளிர் உரிமைத் தொகை முகாம்"):
             self.assertFalse(live360.serious(spec(mini)), mini)
-            with cfg():
-                self.assertNotIn('id="lvbrk"', live360.add(page(), spec(mini)), mini)
         self.assertTrue(live360.serious(spec("விபத்து", hook=["கார் மோதல்", "பலி எண்ணிக்கை <b>10</b>"])))      # the headline's second line counts
 
     def test_place_card_for_a_known_town_only(self):
@@ -93,7 +89,7 @@ class Live360(unittest.TestCase):
         with cfg():
             out = live360.add(page(), spec())
             self.assertEqual(live360.add(out, spec()), out)      # never twice
-        for k in ('id="lvbrk"', 'id="lvmap"', "const old=window.renderAt", "</style>", "</body>"):
+        for k in ('id="lvmap"', "const old=window.renderAt", "</style>", "</body>"):
             self.assertEqual(out.count(k), 1, k)
         for k in ('<img id="plogo" src="x">', '<div id="hook"></div>', '<div id="cap"></div>'):
             self.assertIn(k, out)      # the design's own parts are untouched
@@ -103,8 +99,7 @@ class Live360(unittest.TestCase):
 
     def test_every_addition_inside_the_shared_safe_area(self):      # owner 28 Nov: one video for Instagram, Facebook and YouTube Shorts
         css = live360.CSS + live360.JS
-        for k in ("#lvmap{position:absolute;left:64px", "max-width:880px", "brk.style.right='64px'", "box($('cap')).top-12-mapTop",
-                  "p.right+24<=1080-64-brk.offsetWidth", "y>=p.bottom+10", "map.scrollWidth>MW", "MW=950-L-(rd?0:42)",
+        for k in ("#lvmap{position:absolute;left:64px", "max-width:880px", "box($('cap')).top-12-mapTop", "map.scrollWidth>MW", "MW=950-L-(rd?0:42)",
                   "L=rd?64+rd.offsetWidth+30:64"):      # the card stays left of x 950, beside the news reader when there is one
             self.assertIn(k, css, k)
 
