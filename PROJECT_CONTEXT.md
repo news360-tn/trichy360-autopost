@@ -88,6 +88,8 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-22 | `1f3d031` | Power-cut pages: up to 10 important news a day |
+| 2026-12-22 | `2972cdf` | stories shared / Instagram pause |
 | 2026-12-22 | `27ea7f0` | Power-cut hook never swaps a named town for a smaller place (tiers, headline town first) |
 | 2026-12-22 | `f611b72` | stories shared / Instagram pause |
 | 2026-12-22 | `a10f52b` | stories shared / Instagram pause |
@@ -116,6 +118,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-22 | `591a577` | autofix: corrected held news |
 | 2026-12-22 | `4b68639` | stories shared / Instagram pause |
 | 2026-12-22 | `568f4b7` | stories shared / Instagram pause |
-| 2026-12-22 | `8a6c039` | pcpages: power cuts and news posted |
-| 2026-12-22 | `1b5f1c8` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
