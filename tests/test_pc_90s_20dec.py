@@ -36,7 +36,7 @@ class PowerCut90s20Dec(unittest.TestCase):
 
     def test_posting_never_drops_an_area(self):
         p = (ROOT / "poster" / "post.py").read_text(encoding="utf-8")
-        self.assertIn("if is_power_cut(row) or not (probs and dur > REEL_MAX_S", p)
+        self.assertIn("if pc_ or not (probs and dur > REEL_MAX_S", p)
 
 
 if __name__ == "__main__":

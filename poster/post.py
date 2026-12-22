@@ -213,6 +213,9 @@ def prime_wait(row, now=None):
         return pacing.why_outside(now, pt.get("windows", []))      # owner 28 Nov: 'night', or 'pause' between the two posting windows
     if pt.get("immediate") == "power_cut":      # owner 13 Nov: ONLY power cuts post at once (found by category or headline)
         now_ok = is_shutdown(row) or bool(POWER_CUT.search(f"{row.get('headline_ta', '')} {row.get('headline_en', '')}"))
+        hold = cut_night_hold(now or datetime.now(IST))
+        if now_ok and hold and not is_manual(row):      # a power cut the owner started by hand still goes at once
+            return hold
     else:
         now_ok = prime_urgent(row) or is_urgent(row)
     if now_ok:
@@ -231,6 +234,20 @@ def prime_wait(row, now=None):
         return ""
     nxt = next((a for a, b in sorted(pt.get("windows", [])) if a > now.strftime("%H:%M")), (pt.get("windows") or [["09:00"]])[0][0])
     return f"waits for prime time ({nxt} IST)"
+
+
+def cut_night_hold(now):
+    """owner 22 Dec (power-cut insights: 74 of 256 power cuts went out between 00:00 and 05:00, when the page's viewers sleep, and got
+    the fewest views): a power cut found in config power_cut.night_hold (default 00:00-05:45 IST) waits for its end, then goes first.
+    '' = post now; [] in the config = no hold (as before)."""
+    w = (CONFIG.get("power_cut") or {}).get("night_hold", ["00:00", "05:45"])
+    try:
+        if not w or len(w) != 2:
+            return ""
+        t = now.astimezone(IST).strftime("%H:%M")
+        return f"power cut waits for {w[1]} IST (night)" if w[0] <= t < w[1] else ""
+    except Exception:
+        return ""
 
 
 def posting_start(row, starts, grace_min=60):
@@ -1147,7 +1164,7 @@ def clean_caption(row):
     return cap != orig
 
 
-CAP_OPTIONAL = re.compile(r"^\s*(?:📢|👥|💡|🔔|👉|🙏)|Follow|பின்தொடர|Tag பண்ண|ஷேர் பண்ண")
+CAP_OPTIONAL = re.compile(r"^\s*(?:📢|👥|💡|🔔|👉|🙏)|Follow\s+(?:செய்|பண்ண|us|@)|பின்தொடருங்கள்|Tag\s+பண்ண|ஷேர்\s+(?:பண்ண|செய்)")      # owner 22 Dec (review): CTA phrases only - 'பின்தொடர்ந்து' in the news stays
 
 
 def _drop_optional(cap, most=2150):
@@ -1749,8 +1766,11 @@ def fix_row_days(row):
     caption, screen lines, voice - gets its day words as dates before posting, not only the power-cut caption"""
     cut = is_power_cut(row)
     base = day_base(row, cut)
+    cut_d = cut_day_of(row) if cut else None      # owner 22 Dec: the cut's own date decides நாளை / இன்று (also when written the same day)
+    today_ = datetime.now(IST).date()
     def fx(t):
-        return fix_relative_days(t, base, cut=cut)
+        t = fix_relative_days(t, base, cut=cut)
+        return fix_cut_day_words(t, cut_d, today_) if cut_d else t
     for k in ("headline_ta", "reel_script", "caption"):
         if isinstance(row.get(k), str) and row[k]:
             row[k] = fx(row[k])
@@ -1769,6 +1789,54 @@ def fix_row_days(row):
     if isinstance(sp, dict) and sp:
         row["slides_spec"] = json.dumps(walk(sp), ensure_ascii=False)
     return row
+
+
+_CUT_DATE = re.compile(r"\((?P<m>" + "|".join(TAMIL_MONTHS) + r")\s+(?P<d>\d{1,2})\)|(?P<m2>" + "|".join(TAMIL_MONTHS)
+                       + r")\s+(?P<d2>\d{1,2})\s*(?:ஆம்\s*தேதி|அன்று|ம்\s*தேதி)")
+_CUT_DAY_DATED = re.compile(r"(?<![\u0B80-\u0BFF])(?:நாளை\s+மறுநாள்|நாளை|இன்று)\s*\((?P<m>" + "|".join(TAMIL_MONTHS) + r")\s+(?P<d>\d{1,2})\)"
+                            r"|\((?P<m2>" + "|".join(TAMIL_MONTHS) + r")\s+(?P<d2>\d{1,2})\)\s*நாளை\s+மறுநாள்")
+_CUT_DAY_BARE = re.compile(r"(?<![\u0B80-\u0BFF])(?:நாளை\s+மறுநாள்|நாளை|இன்று)(?![\u0B80-\u0BFF])")
+
+
+def _cut_date(mon, day, near):
+    """the date of 'MONTH D' nearest to the day `near` (a January cut written in December), None when not a date"""
+    try:
+        m = TAMIL_MONTHS.index(mon) + 1
+        best = [datetime(near.year + k, m, int(day)).date() for k in (-1, 0, 1)]
+        return min(best, key=lambda x: abs((x - near).days))
+    except (ValueError, TypeError):
+        return None
+
+
+def cut_day_of(row, today=None):
+    """owner 22 Dec (audit: Tirupur 21 Dec 10:45 said 'நாளை (டிசம்பர் 21)' on 21 Dec - a paper's 'tomorrow' copied on the cut day): the cut's
+    date, from the first dated mention in the headline, then the voice, then the caption. None when no date is written."""
+    today = today or datetime.now(IST).date()
+    for k in ("headline_ta", "reel_script", "caption"):
+        m = _CUT_DATE.search(str(row.get(k) or ""))
+        if m:
+            return _cut_date(m.group("m") or m.group("m2"), m.group("d") or m.group("d2"), today)
+    return None
+
+
+def fix_cut_day_words(text, cut_d, today):
+    """owner 22 Dec: a power cut's day words counted from the POSTING day: 'நாளை (டிசம்பர் 21)' posted on 21 Dec -> 'இன்று (டிசம்பர் 21)',
+    and every bare நாளை / இன்று / நாளை மறுநாள் (they all mean the cut day in a power-cut story) -> the right word for cut_d.
+    A cut already over or more than 2 days away is left as it is (the freshness checks deal with it)."""
+    if not text or not cut_d or not 0 <= (cut_d - today).days <= 2:
+        return text
+    kept = []
+    def dated(m):
+        d = _cut_date(m.group("m") or m.group("m2"), m.group("d") or m.group("d2"), today)
+        if d is None or not 0 <= (d - today).days <= 2:
+            return m.group(0)
+        kept.append(cut_day_words(d, today))
+        return f"\x01{len(kept) - 1}\x01"
+    text = _CUT_DAY_DATED.sub(dated, text)
+    text = _CUT_DAY_BARE.sub(lambda m: cut_day_words(cut_d, today, dated=False), text)
+    for i, w in enumerate(kept):
+        text = text.replace(f"\x01{i}\x01", w)
+    return text
 
 
 def fix_relative_days(text, written, today=None, cut=False):
@@ -3837,7 +3905,7 @@ def run_story_page(row, page):
                     pc_ = is_power_cut(row) or bool(CUT_WORDS.search(" ".join(str(row.get(k) or "") for k in ("headline_ta", "headline_en", "category"))))
                     probs = verify.check_reel(mp4, [x["say"] for x in rs["sentences"]] + [rs["outro"]["say"]], REEL_MAX_S)      # owner 22 Dec: every reel, a power cut too, 45 s at most
                     dur = verify.reel_duration(mp4)
-                    if is_power_cut(row) or not (probs and dur > REEL_MAX_S and not voice_file and all(f"outside 10-{REEL_MAX_S:.0f}" in p for p in probs)):
+                    if pc_ or not (probs and dur > REEL_MAX_S and not voice_file and all(f"outside 10-{REEL_MAX_S:.0f}" in p for p in probs)):
                         break      # a power cut never loses a sentence: reel/reel4.py reads its lead areas, the screen panel and the caption keep every area
                     shorter, dropped = shorten_script_detail(row.get("reel_script") or "", (REEL_MAX_S - 4.0) / dur)
                     if shorter == row.get("reel_script"):

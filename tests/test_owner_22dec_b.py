@@ -88,7 +88,7 @@ class PowerCut22DecB(unittest.TestCase):
 
     def test_panel_has_caption_and_share_footer(self):
         import reel4
-        self.assertIn("முழு பட்டியல் கேப்ஷனிலும் உள்ளது", reel4.CUT_PANEL_JS)
+        self.assertIn("எல்லா பகுதிகளும் வரும்", reel4.CUT_PANEL_JS)
         self.assertIn("ஷேர் செய்யுங்கள்", reel4.CUT_PANEL_JS)
 
 

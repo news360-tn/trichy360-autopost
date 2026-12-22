@@ -18,12 +18,13 @@ _PART = r"(காலை|முற்பகல்|மதியம்|பிற்
 TIME = re.compile(_PART + r"?\s*(\d{1,2})(?:[.:](\d{2}))?\s*(?:மணி)?\s*(?:முதல்|மணிமுதல்)\s*" + _PART + r"?\s*(\d{1,2})(?:[.:](\d{2}))?\s*(?:மணி)?\s*வரை")
 WORK = re.compile(r"பராமரிப்பு")
 MAX_AREAS = 400      # owner 22 Dec: every area of the notice (was 14) - the reel pages them on screen, the caption lists them all
-NOT_AREA = re.compile(r"^(?:\d[\d\s./-]*|.*(?:வரை|முதல்|மணி|நாளை|இன்று|தேதி|காரணமாக)\.?\s.*|ஜனவரி|பிப்ரவரி|மார்ச்|ஏப்ரல்|மே|ஜூன்|ஜூலை|ஆகஸ்ட்|செப்டம்பர்|அக்டோபர்|நவம்பர்|டிசம்பர்)$")
+DATE_WORD = r"(?:\d\s*மணி(?:\s*(?:முதல்|வரை))?|(?<![஀-௿])(?:மணி\s*)?வரை(?![஀-௿])|(?<![஀-௿])(?:நாளை|இன்று|தேதி|காரணமாக|மின்தடை)(?![஀-௿])|\dஆம்\s*தேதி)"      # owner 22 Dec (review): a whole word only - 'தங்கமணி நகர்', 'முதல் தெரு' stay areas
+NOT_AREA = re.compile(r"^(?:\d[\d\s./-]*|.*(?:\d\s*மணி(?:\s*(?:முதல்|வரை))?|(?<![஀-௿])(?:மணி\s*)?வரை(?![஀-௿])|(?<![஀-௿])(?:நாளை|இன்று|தேதி|காரணமாக|மின்தடை)(?![஀-௿])|\dஆம்\s*தேதி).*|ஜனவரி|பிப்ரவரி|மார்ச்|ஏப்ரல்|மே|ஜூன்|ஜூலை|ஆகஸ்ட்|செப்டம்பர்|அக்டோபர்|நவம்பர்|டிசம்பர்)$")
 
 
 def _clean_area(a):
     """owner 22 Dec (Trichy 22 Dec '2026 உள்ளிட்ட பகுதிகளில்', 'வரை. காளப்பட்டி'): a year / date word is never an area; a date word stuck in front is dropped"""
-    a = re.sub(r"^.*(?:வரை|முதல்|மணி|நாளை|இன்று|தேதி)\.?\s+", "", a.strip(" .;:")).strip(" .;:")
+    a = re.sub(r"^.*" + DATE_WORD + r"\.?\s+", "", a.strip(" .;:")).strip(" .;:")
     return "" if (not a or NOT_AREA.match(a)) else a
 
 

@@ -38,7 +38,7 @@ class PowerCutNoLength20Dec(unittest.TestCase):
         self.assertIn("def check_reel(mp4, spoken_lines, max_s=90):", v)
         p = (ROOT / "poster" / "post.py").read_text(encoding="utf-8")
         self.assertIn("REEL_MAX_S = 46.0", p)      # owner 22 Dec: every reel 45 s (1 s encoder margin)
-        self.assertIn("if is_power_cut(row) or not (probs and dur > REEL_MAX_S", p)      # a power cut never goes into the sentence-dropping loop
+        self.assertIn("if pc_ or not (probs and dur > REEL_MAX_S", p)      # a power cut never goes into the sentence-dropping loop
 
     def test_max_seconds(self):
         sys.path.insert(0, str(ROOT / "reel"))

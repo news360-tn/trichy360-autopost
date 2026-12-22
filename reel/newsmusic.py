@@ -78,7 +78,7 @@ def cfg(path=None):
     return c
 
 
-ARREST = re.compile(r"கைது|சிறை|தண்டனை|arrest|jailed|sentenced", re.I)
+ARREST = re.compile(r"கைது|தண்டனை|arrest|sentenced", re.I)      # owner 22 Dec (review): not சிறை - a death in jail stays a mourning story
 
 
 def mood_for(text):
