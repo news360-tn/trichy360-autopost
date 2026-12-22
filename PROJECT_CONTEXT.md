@@ -88,34 +88,34 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-22 | `c2e5f96` | Power-cut pages also post up to 5 important news a day |
-| 2026-12-22 | `fd27de8` | news carousel posted |
-| 2026-12-22 | `4a0607a` | posted RN-649 |
-| 2026-12-22 | `d25df3e` | facebook RN-644 |
-| 2026-12-22 | `9366775` | posted RN-644 |
-| 2026-12-22 | `8c35f1e` | stories shared / Instagram pause |
-| 2026-12-22 | `41c0e2d` | stories shared / Instagram pause |
-| 2026-12-22 | `b79abe6` | Time-shape day test uses each page's real pick intake |
-| 2026-12-22 | `1a25008` | autofix: corrected held news |
-| 2026-12-22 | `087db80` | stories shared / Instagram pause |
-| 2026-12-22 | `b28eac8` | autofix: corrected held news |
-| 2026-12-22 | `889ee1b` | Restore daily news volume per page; cap Facebook and YouTube at 10 a day |
-| 2026-12-22 | `e8c7a4f` | stories shared / Instagram pause |
-| 2026-12-22 | `2a02a4f` | stories shared / Instagram pause |
-| 2026-12-22 | `21ff10b` | powercut: notices written |
-| 2026-12-22 | `c5abc28` | stories shared / Instagram pause |
-| 2026-12-22 | `748f472` | Remove trial reels; all reels post normally |
-| 2026-12-22 | `134475c` | stories shared / Instagram pause |
-| 2026-12-22 | `53ab819` | Trial reels for weak topics (1 week) |
-| 2026-12-22 | `63f2bc2` | stories shared / Instagram pause |
-| 2026-12-22 | `5445e26` | stories shared / Instagram pause |
-| 2026-12-22 | `a0e78c3` | powercut: notices written |
-| 2026-12-22 | `b786540` | stories shared / Instagram pause |
-| 2026-12-22 | `5863786` | stories shared / Instagram pause |
-| 2026-12-22 | `bc7a442` | stories shared / Instagram pause |
-| 2026-12-22 | `83ba385` | autofix: corrected held news |
-| 2026-12-22 | `8f0f095` | stories shared / Instagram pause |
-| 2026-12-22 | `c6449cb` | stories shared / Instagram pause |
-| 2026-12-22 | `b95796f` | Power cut night hold off (night posts get the most views); caption search line on line 2 (owner 22 Dec) |
-| 2026-12-22 | `9194a32` | stories shared / Instagram pause |
+| 2026-12-22 | `0233a32` | Power-cut hook names the known town |
+| 2026-12-22 | `c666b7d` | stories shared / Instagram pause |
+| 2026-12-22 | `22ada8e` | stories shared / Instagram pause |
+| 2026-12-22 | `4cd9dcb` | stories shared / Instagram pause |
+| 2026-12-22 | `c5ffac7` | autofix: corrected held news |
+| 2026-12-22 | `63630eb` | stories shared / Instagram pause |
+| 2026-12-22 | `c705e17` | stories shared / Instagram pause |
+| 2026-12-22 | `2c0a92f` | stories shared / Instagram pause |
+| 2026-12-22 | `5268242` | stories shared / Instagram pause |
+| 2026-12-22 | `0290e78` | stories shared / Instagram pause |
+| 2026-12-22 | `fc9af02` | stories shared / Instagram pause |
+| 2026-12-22 | `1b7e86c` | powercut: notices written |
+| 2026-12-22 | `26d50dc` | stories shared / Instagram pause |
+| 2026-12-22 | `329a59f` | stories shared / Instagram pause |
+| 2026-12-22 | `f8b2fae` | stories shared / Instagram pause |
+| 2026-12-22 | `591a577` | autofix: corrected held news |
+| 2026-12-22 | `4b68639` | stories shared / Instagram pause |
+| 2026-12-22 | `568f4b7` | stories shared / Instagram pause |
+| 2026-12-22 | `8a6c039` | pcpages: power cuts and news posted |
+| 2026-12-22 | `1b5f1c8` | stories shared / Instagram pause |
+| 2026-12-22 | `e60fd26` | powercut: notices written |
+| 2026-12-22 | `7416c90` | stories shared / Instagram pause |
+| 2026-12-22 | `935727d` | stories shared / Instagram pause |
+| 2026-12-22 | `90c2ec8` | stories shared / Instagram pause |
+| 2026-12-22 | `6e58535` | stories shared / Instagram pause |
+| 2026-12-22 | `7daaa35` | powercut: notices written |
+| 2026-12-22 | `dca5692` | stories shared / Instagram pause |
+| 2026-12-22 | `79b8b72` | powercut: notices written |
+| 2026-12-22 | `f43275e` | stories shared / Instagram pause |
+| 2026-12-22 | `7edf6e4` | powercut: daily report |
 <!-- recent-changes:end -->
