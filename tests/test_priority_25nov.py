@@ -22,7 +22,8 @@ class Priority(unittest.TestCase):
         with mock.patch.object(post, "ready", return_value=True), mock.patch.object(post, "set_started", return_value=True), \
                 mock.patch.object(post, "is_shutdown", return_value=False), \
                 mock.patch.object(post, "is_must_topic", side_effect=lambda r: r["story_id"] in must), \
-                mock.patch.object(post, "age_hours", side_effect=lambda r, *a, **k: r["_age"]):
+                mock.patch.object(post, "age_hours", side_effect=lambda r, *a, **k: r["_age"]), \
+                mock.patch.dict(post.CONFIG, {"post_order": {"by_score": False}}):      # owner 22 Dec: the 14 Dec order is now post_order.by_score false
             out = [r["story_id"] for r in post.pick_all(rows)]
         post.insight_weight.__defaults__[0].clear()
         return out

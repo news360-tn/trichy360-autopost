@@ -249,6 +249,19 @@ def once_a_day(key, page, now=None):
     return True
 
 
+def engine_age_ok(h, now=None):
+    """owner 22 Dec: a reel is learned by the engine from learned.ENGINE_MIN_AGE_H (48 h) old (was: final at 7 days - a week behind the
+    viewers); final reels always"""
+    if h.get("final"):
+        return True
+    try:
+        t = datetime.datetime.fromisoformat(str(h.get("t")).replace("+0000", "+00:00"))
+        age = ((now or datetime.datetime.now(datetime.timezone.utc)) - t).total_seconds() / 3600
+        return age >= float(getattr(learned, "ENGINE_MIN_AGE_H", 168))
+    except Exception:
+        return False
+
+
 def main():
     try:
         hist = json.load(open(HIST, encoding="utf-8"))
@@ -349,7 +362,7 @@ def main():
         out["best_topics"] = sorted(tw, key=lambda k: -tw[k])[:3]
         out["weak_topics"] = sorted(tw, key=lambda k: tw[k])[:2]
     try:      # owner 11 Dec: Kovai Minnal's engine - topic / area / headline words this page's viewers watch (learned.learn)
-        out["engine"] = learned.learn([dict(h) for h in rows if h.get("final")])
+        out["engine"] = learned.learn([dict(h) for h in rows if engine_age_ok(h)])      # owner 22 Dec: from 2 days old (was final at 7 days)
     except Exception as e:
         print("engine not learned (the old order stays):", str(e)[:150])
     try:      # owner 13 Dec: the topics whose news must never be missed (learned.must_topics)

@@ -153,6 +153,10 @@ ENGINE_PRIOR = {"feature": -0.3}      # opinion / explainer pieces: below plain 
 # (71 reels: 0.30 vs 0.30, 92: 0.34 vs 0.32, 126: 0.44 vs 0.35 rank correlation with real views); single areas and headline words
 # added nothing yet - they are learned every night but used only from ENGINE_FINE_MIN final reels
 ENGINE_FINE_MIN = 150      # ours 11 Dec: our 7 pages' backtest - areas + headline words helped from ~250 reels
+ENGINE_HALF_LIFE_D = 30      # owner 22 Dec ("the score must keep updating - a new kind of news that does well must rise"): a reel's
+                             # weight halves every 30 days (backtest on 7 pages: 30 d ranks as well as no decay, 14 d a little worse)
+ENGINE_MIN_AGE_H = 48        # owner 22 Dec: reels from 2 days old are learned (was 7 days - final numbers - a week's lag); each is
+                             # compared with its own day's median, so a younger day is not counted against its reels
 ENGINE_MIN_REELS = 30      # fewer final reels: the engine is not used (the topic pattern above stays)
 _STOP = {"கோவை", "கோவையில்", "கோயம்புத்தூர்", "நாளை", "இன்று", "நேற்று", "மற்றும்", "உள்ளிட்ட", "பகுதிகளில்", "பகுதியில்", "அருகே",
          "மாவட்டத்தில்", "மாவட்ட", "சென்னை", "சென்னையில்", "சேலம்", "சேலத்தில்", "மணி", "வரை", "முதல்", "அன்று", "இருந்து", "செய்து"}
@@ -191,17 +195,18 @@ def area_of(text):
         return [], "none"
 
 
-def _fit(rows, key, kind, resid):
-    """shrunk mean of what is left (resid) per value of key(row) -> {value: [effect, n]}"""
+def _fit(rows, key, kind, resid, w=None):
+    """shrunk mean of what is left (resid) per value of key(row) -> {value: [effect, n]}; owner 22 Dec: w = each reel's weight (recent
+    reels count more - ENGINE_HALF_LIFE_D), the shrink uses the summed weight, the minimum count the real number of reels"""
     by = {}
     for i, r in enumerate(rows):
         for v in key(r):
-            by.setdefault(v, []).append(resid[i])
+            by.setdefault(v, []).append((resid[i], 1.0 if w is None else w[i]))
     k, mn = ENGINE_K[kind], ENGINE_MIN[kind]
-    return {v: [round(sum(x) / (len(x) + k), 3), len(x)] for v, x in by.items() if len(x) >= mn}
+    return {v: [round(sum(a * b for a, b in x) / (sum(b for _, b in x) + k), 3), len(x)] for v, x in by.items() if len(x) >= mn}
 
 
-def learn(rows, tz=None):
+def learn(rows, tz=None, half_life=None):
     """rows = final insights rows of ONE page (caption, t, views, ig_reels_avg_watch_time) -> the engine block of learned.json"""
     import datetime
     tz = tz or datetime.timezone(datetime.timedelta(hours=5, minutes=30))
@@ -213,6 +218,9 @@ def learn(rows, tz=None):
         r["_d"] = datetime.datetime.fromisoformat(str(r["t"]).replace("+0000", "+00:00")).astimezone(tz)
         day.setdefault(r["_d"].date(), []).append(r["views"])
     dmed = {d: _st.median(v) for d, v in day.items()}
+    newest = max(r["_d"] for r in rows)
+    hl = ENGINE_HALF_LIFE_D if half_life is None else half_life
+    wts = [r["_w"] if "_w" in r else (0.5 ** ((newest - r["_d"]).total_seconds() / 86400 / hl) if hl else 1.0) for r in rows]
     watch = [r.get("ig_reels_avg_watch_time") or 0 for r in rows if r.get("ig_reels_avg_watch_time")]
     wmed = _st.median(watch) if watch else 0
     def _spr(r):
@@ -247,7 +255,7 @@ def learn(rows, tz=None):
             eng[kind] = {}
             continue
         idx = list(range(len(rows)))
-        eff = _fit(idx, key, kind, resid)
+        eff = _fit(idx, key, kind, resid, wts)
         eng[kind] = eff
         for i in idx:      # what this kind explains is taken out before the next kind is fitted
             vals = [eff[v][0] for v in key(i) if v in eff]
@@ -257,7 +265,7 @@ def learn(rows, tz=None):
     for r, lv in zip(rows, love):
         hours.setdefault(r["_d"].hour, []).append(lv)
     eng["hour"] = {str(h): [round(sum(v) / (len(v) + 4), 3), len(v)] for h, v in sorted(hours.items()) if len(v) >= 3}
-    eng.update({"reels": len(rows), "ready": True, "median_views": round(_st.median([r["views"] for r in rows])),
+    eng.update({"reels": len(rows), "ready": True, "half_life_d": hl, "median_views": round(_st.median([r["views"] for r in rows])),
                 "median_watch_s": round(wmed / 1000, 1) if wmed else None})
     return eng
 

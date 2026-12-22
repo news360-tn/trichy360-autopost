@@ -1084,11 +1084,43 @@ def pick_all(rows):
     (owner 13 Dec), then the oldest ready news first. owner 14 Dec (Coimbatore RN-1203 went out while the older RN-1201 / RN-1202
     waited): the writer's 'High' label and the topic's insight weight no longer push a newer news in front of an older one
     (was owner 25 Nov: High, then insight weight, then Medium before Low, then oldest).
+    owner 22 Dec: news ready less than post_order.overdue_h (3) hours goes by its learned score, best first; a news that waited longer
+    still goes first, oldest first (post_order.by_score false = oldest first for all, as 14 Dec).
     owner 10 Dec: low-interest news waiting for its carousel is left out (carousel_hold)"""
     c = [r for r in rows if ready(r) and (set_started(r) or is_urgent(r)) and not carousel_hold(r)]
-    c.sort(key=lambda r: (0 if is_power_cut(r) else 1, 0 if is_must_topic(r) else 1,      # owner 13 Dec: MUST topics right after power cuts
-                          -age_hours(r), str(r.get("story_id") or "")))      # owner 14 Dec: the oldest ready news first
+    po = CONFIG.get("post_order") or {}
+    over = float(po.get("overdue_h", 3))
+    by_score = po.get("by_score", True) is not False
+    def key(r):
+        a = age_hours(r) or 0.0
+        late = a >= over or not by_score      # owner 14 Dec rule kept for a news that waited: the oldest first
+        return (0 if is_power_cut(r) else 1, 0 if is_must_topic(r) else 1,      # owner 13 Dec: MUST topics right after power cuts
+                0 if late else 1, -a if late else -row_score(r), str(r.get("story_id") or ""))
+    c.sort(key=key)      # owner 22 Dec ("the news with the higher score first"): the learned score orders the fresh news
     return c
+
+
+_SCORE_CACHE = {}
+
+
+def row_score(row):
+    """owner 22 Dec: this page's learned score of a news (research_free/learned.engine_score - topic, place and headline words its viewers
+    watched, re-learned twice a day from the views); 0.0 when the engine is not ready or cannot be read"""
+    h = str(row.get("headline_ta") or "")
+    if h in _SCORE_CACHE:
+        return _SCORE_CACHE[h]
+    v = 0.0
+    try:
+        rf = str(ROOT / "research_free")
+        if rf not in sys.path:
+            sys.path.insert(0, rf)
+        import learned
+        e = learned.engine_score(h)[0]
+        v = float(e) if e is not None else 0.0
+    except Exception:
+        pass
+    _SCORE_CACHE[h] = v
+    return v
 
 
 def gap_exempt(row):

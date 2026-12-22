@@ -560,6 +560,15 @@ def is_dup(art, d, recent):
     return False
 
 
+def pick_weights():
+    """(engine weight, keyword weight) - config pick_score {"engine_weight": 8, "keyword_weight": 0.5}; used by pick.reach_score"""
+    try:
+        c = json.loads((HERE.parent / "poster" / "config.json").read_text(encoding="utf-8")).get("pick_score") or {}
+        return float(c.get("engine_weight", 8)), float(c.get("keyword_weight", 0.5))
+    except Exception:
+        return 8.0, 0.5
+
+
 def score(n):
     """how likely readers are to open / share it: topic interest + how many outlets carry it + how fresh it is"""
     s = interest({"title": n.get("title", ""), "text": n.get("snippet", "")})

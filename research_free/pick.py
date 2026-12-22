@@ -539,9 +539,11 @@ def reach_score(it, at):
         e, why = learned.engine_score(it.get("title", ""))
     except Exception as ex:
         e, why = None, f"engine error {str(ex)[:40]}"
-    if e is not None:
-        base += 3 * e
-        how = f"{how}; engine {e:+.2f} ({why})"
+    if e is not None:      # owner 22 Dec (backtest on all 7 pages: 8 x engine + 0.5 x keyword ranks real views better): the learned score
+        import collect      # leads; the keyword score only breaks ties; the topic weight is already inside the engine
+        ew, kw_w = collect.pick_weights()
+        base = kw_w * float(it.get("score", 0)) + ew * e + 3 * learned.mix_adj(t) - min(3.0, 0.5 * int(age // 4))
+        how = f"{how}; engine {e:+.2f} x{ew:g} ({why})"
     return base, t, w, how
 
 
