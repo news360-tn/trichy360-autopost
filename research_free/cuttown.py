@@ -56,6 +56,8 @@ def _index(raw):
         towns = dist.get("towns") or []
         by_name, by_near = {}, {}
         for i, t in enumerate(towns):
+            if norm(t["ta"]) == norm(dist["ta"]):
+                t["hq"] = True
             for nm in [t["ta"]] + list(t.get("alias") or []):
                 by_name.setdefault(norm(nm), i)
             for j, nr in enumerate(t.get("near") or []):
@@ -89,7 +91,7 @@ def district_key(name):
 
 def _town_of_text(dist, text):
     """(town index, how) for one area / substation text: 'lit' (the town's own name, spelling or 'name + நகரம்'), 'near' (a village that belongs to it)"""
-    n = norm(text)
+    n = re.sub(r"ஒருபகுதி$", "", norm(text))      # 'போத்தனூர் ஒரு பகுதி' is போத்தனூர்
     if not n:
         return None
     i = dist["by_name"].get(n)
@@ -115,6 +117,8 @@ _TOK = re.compile(r"[\s,;:()/\-–.]+")
 
 
 def tier(t):
+    if (t or {}).get("hq"):      # the district HQ city always counts as the highest tier
+        return 3
     return TIER.get((t or {}).get("type"), 1)
 
 
@@ -260,6 +264,23 @@ def resolve(district, areas, subs=(), pick=None, known=None, district_ta="", tex
                 rest = sorted([k for k in score if k != top and score[k] >= 4 and score[k] * 2 >= score[top]], key=lambda k: (-score[k], first[k]))
                 picked = [top] + rest[:1]
                 order = sorted(score, key=lambda k: -score[k])
+            # owner 22 Dec: the district HQ city is not dropped because it has the district's name - when 30 % or more of the areas (or a
+            # the substation; several substations: most of them) belong to it, it is in the hook: first when it has the most areas, else second. Two towns at most; two towns the
+            # headline itself names both stay.
+            def _areas_of_town(k):
+                return sum(1 for a in areas if (_town_of_text(D[k[0]], a) or (None,))[0] == k[1])
+
+            if dtown is not None:
+                hq = (key, dtown)
+                mine = _areas_of_town(hq)
+                if (mine and mine * 10 >= n * 3) or sum((_town_of_text(dist, x) or (None,))[0] == dtown for x in subs) * 2 > len(subs):
+                    if hq not in picked and not (len(picked) > 1 and all(k in intext for k in picked)):
+                        keep = picked[1] if len(picked) > 1 and picked[1] in intext and picked[0] not in intext else picked[0]
+                        picked = [keep, hq]
+                        score.setdefault(hq, mine)
+                    if hq in picked and len(picked) > 1:
+                        other = next(k for k in picked if k != hq)
+                        picked = [hq, other] if mine > _areas_of_town(other) else [other, hq]
             if len(picked) > 1 and all(k in intext for k in picked):      # the headline already names both: its own order stays (a second run changes nothing)
                 nt_ = norm(text)
 
