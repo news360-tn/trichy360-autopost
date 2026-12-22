@@ -135,7 +135,8 @@
    "score": 12.9,
    "power_cut": false,
    "listed_at": "2026-12-22T08:33:53.396871+05:30",
-   "picked_at": "2026-12-22T08:37:14.882617+05:30"
+   "picked_at": "2026-12-22T08:37:14.882617+05:30",
+   "posted": true
   },
   "C24c1e78": {
    "id": "C24c1e78",
@@ -148,7 +149,8 @@
    "score": 12.14,
    "power_cut": false,
    "listed_at": "2026-12-22T08:33:53.396871+05:30",
-   "picked_at": "2026-12-22T08:37:14.882615+05:30"
+   "picked_at": "2026-12-22T08:37:14.882615+05:30",
+   "refused": "not filed: duplicate after write"
   },
   "C43a4807": {
    "id": "C43a4807",
@@ -161,7 +163,8 @@
    "score": 9.7,
    "power_cut": false,
    "listed_at": "2026-12-22T08:33:53.396871+05:30",
-   "picked_at": "2026-12-22T08:37:14.882619+05:30"
+   "picked_at": "2026-12-22T08:37:14.882619+05:30",
+   "refused": "not filed: duplicate after write"
   },
   "C04ad7fb": {
    "id": "C04ad7fb",
@@ -176,7 +179,8 @@
    "alts": [
     "https://www.vikatan.com/agriculture/trichy-pasumai-vikatan-agri-expo-on-agri-tourism"
    ],
-   "listed_at": "2026-12-22T08:33:53.396871+05:30"
+   "listed_at": "2026-12-22T08:33:53.396871+05:30",
+   "posted": true
   },
   "C0b53260": {
    "id": "C0b53260",
@@ -188,7 +192,8 @@
    "category": "பொது",
    "score": 3.4,
    "power_cut": false,
-   "listed_at": "2026-12-22T08:33:53.396871+05:30"
+   "listed_at": "2026-12-22T08:33:53.396871+05:30",
+   "posted": true
   },
   "Ca529922": {
    "id": "Ca529922",
@@ -997,7 +1002,11 @@
     "C24c1e78",
     "C4330dd3",
     "C43a4807"
-   ]
+   ],
+   "refused": {
+    "C43a4807": "not filed: duplicate after write",
+    "C24c1e78": "not filed: duplicate after write"
+   }
   }
  },
  "retry": {},
