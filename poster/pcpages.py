@@ -588,6 +588,17 @@ def stories(key, p, day, block, subs, art, today=None):
         d = cutsplit._draft(block, mine, p["district_ta"], p["follow"], today, cutshare)
         head = title_for(p, day, block["time"][0], today)
         spec = dict(d["slides_spec"], hl1=f"{p['district_ta']} {when_title(day, today)} மின்தடை", hl2=block["time"][0] if len(block["time"][0]) <= 44 else block["time"][1])
+        try:      # owner 22 Dec: the hook names the well-known town the areas belong to (research_free/cuttown.py + towns.json), never only the district
+            import cuttown
+            res_, ld_ = cutshare.town_leads(key, [{"name": s["name"], "areas": list(s["areas"])} for s in mine])
+            if ld_.get("hook"):
+                head = cuttown.retitle(head, ld_["hook"]) or head
+                spec["hl1"] = cuttown.retitle(spec["hl1"], ld_["hook"], limit=46) or spec["hl1"]
+                if res_.get("kind") == "town" and len(res_.get("names") or []) == 1:
+                    spec["loc"] = f"{res_['names'][0]}, {p['district_ta']}"
+                d["reel_script"] = cuttown.reword_voice(d["reel_script"], [p["district_ta"]], ld_["voice"])
+        except Exception as e:
+            log(f"{key}: town hook skipped: {str(e)[:100]}")
         cap = d["caption"].split("\n")
         if cap and cap[0].startswith("⚡"):
             cap[0] = f"⚡ {head}"

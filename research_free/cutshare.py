@@ -638,6 +638,50 @@ def _caption(cap, head, lead_area):
     return DMY.sub(lambda m: f"{MONTHS[int(m.group(2)) - 1]} {int(m.group(1))}" if 1 <= int(m.group(2)) <= 12 else m.group(0), body)
 
 
+# owner 22 Dec (power-cut hook): the hook / headline / first spoken sentence / caption line 1 / cover name the well-known TOWN the affected areas
+# belong to ('ராசிபுரம் பகுதியில் நாளை மின்தடை'), never only the district or a substation nobody knows (research_free/cuttown.py + towns.json)
+def _fame_pick(areas):
+    """the best-known areas first - the page's own town ranks, then how often our news named them (validate.fame_order, as the cut writer uses)"""
+    import validate as V
+    import cut_template as T
+    return V.fame_order(list(areas), counts=T._area_counts())
+
+
+def _is_known_town(area):
+    """True when the area is itself a town of the page's place lists (validate rank 2 / 3) - a single word, 'ஆனைமலை'"""
+    import validate as V
+    r = V._lead_rank(str(area).strip(), V._place_rank() or {})
+    return bool(r and r[1] >= 2)
+
+
+def _town_voice(script, district, town_ld):
+    """the first spoken sentence led by the town ('ராசிபுரம் உட்பட 49 பகுதிகளில் நாளை ... மின்தடை.'); the script as it was when no town is known"""
+    try:
+        if town_ld and town_ld.get("voice"):
+            import cuttown
+            return cuttown.reword_voice(script, [district] + (["கோயம்புத்தூர்"] if district == "கோவை" else []), town_ld["voice"])
+    except Exception as e:
+        log("town voice skipped:", str(e)[:80])
+    return script
+
+
+def town_leads(district, groups, areas=()):
+    """(resolution dict, {'hook', 'voice'}) of a power cut's town: the places the notice names (every area + substation) matched with
+    research_free/towns.json; ({}, {}) when nothing better than the bare district is known. Never raises."""
+    try:
+        import cuttown
+        flat = [a for g in groups for a in g.get("areas") or []] or list(areas or [])
+        subs = [g["name"] for g in groups if g.get("name")]
+        res = cuttown.resolve(district, flat, subs, pick=_fame_pick, known=_is_known_town, district_ta=district)
+        if res.get("why") == "district only":
+            return {}, {}
+        n_ = len({x for x in (spoken_area(a) for a in flat) if x})      # the same count the voice says ('N பகுதிகளில்')
+        return res, cuttown.leads(res, n_)
+    except Exception as e:
+        log("town not resolved:", str(e)[:100])
+        return {}, {}
+
+
 def apply(d, recent=None, now=None, source=""):
     """make a power-cut story share-ready in place. Returns a list of what changed ([] = not a power cut / nothing to do).
     A late TODAY cut gets d['_late'] = reason (the caller does not file / post it)."""
@@ -670,6 +714,17 @@ def apply(d, recent=None, now=None, source=""):
         tm_h = None if (multi_t or (tm and tm[1] is None)) else tm      # the headline never shows a half or a wrong time
         city = city_in(areas, text)
         days = cut_days(d, day)
+        groups0 = groups_of(d, areas) or ([{"name": "", "areas": list(areas)}] if areas else [])
+        town_res, town_ld = town_leads(district, groups0, areas)      # owner 22 Dec: the town the areas belong to (the hook names it, not the district)
+        try:      # owner 22 Dec: no gazetteer town, but the story / headline itself names a big town of the page's place lists - that town leads
+            if town_res.get("kind") == "district":
+                import cuttown as _CT
+                big_ = lead_town(d.get("tamil_headline")) or next(iter(towns_named(d, areas)), "")
+                if big_ and not (district and big_.startswith(district)):
+                    town_res = {"kind": "area", "names": [big_], "literal": [True], "n": town_res.get("n", len(areas)), "towns": [], "why": "town named in the story"}
+                    town_ld = _CT.leads(town_res, len({x for g in groups0 for x in (spoken_area(a) for a in g["areas"]) if x}))
+        except Exception as e:
+            log("named town skipped:", str(e)[:80])
         late, ongoing = _late(day, tm, now)
         if late and len(days) > 1:      # owner 13 Dec: a cut of several days is never late on its first day - the next days still come
             late, ongoing = "", ""
@@ -704,6 +759,14 @@ def apply(d, recent=None, now=None, source=""):
             d["tamil_headline"] = old = no_count(old)
             done.append("count out of the headline")
         new = old if (keep and not head) else head or DMY.sub(lambda m: f"{MONTHS[int(m.group(2)) - 1]} {int(m.group(1))}" if 1 <= int(m.group(2)) <= 12 else m.group(0), old)
+        if town_ld.get("hook") and new:      # owner 22 Dec: '<town> பகுதியில் நாளை (டிசம்பர் 19) மின்தடை: ...' - a notice story's own headline too
+            try:
+                import cuttown
+                new = cuttown.retitle(new, town_ld["hook"]) or new
+                for nm_ in (town_res.get("names") or []):      # the town is now first: 'ராசிபுரம் பகுதியில் ...: ராசிபுரம் உள்ளிட்ட பகுதிகளில் ...' says it twice
+                    new = re.sub(r": " + re.escape(nm_.split(" ")[-1]) + r" (?:உள்ளிட்ட பகுதிகளில்|பகுதியில்)(?: |$)", ": ", new).rstrip(": ")
+            except Exception as e:
+                log("town headline skipped:", str(e)[:80])
         if new and new != old:
             d["tamil_headline"] = new
             done.append("headline")
@@ -717,14 +780,20 @@ def apply(d, recent=None, now=None, source=""):
         if district and vword and groups:      # owner 14 Dec: the owner's power-cut voice, whole - opening, reason, substation by substation
             v_ = owner_voice(district, vword, reason_line(d), groups, _follow_of(d.get("reel_script")), main=next((g["name"] for g in groups if g.get("name")), main), day=None if multi else day,      # owner 21 Dec: the (first) substation town opens the voice
                              time_long=(tm_h[2] if tm_h and not ongoing else ""))
+            v_ = _town_voice(v_, district, town_ld)
             if v_ != str(d.get("reel_script") or "").strip():
                 d["reel_script"] = v_
                 done.append("voice (owner form)")
         elif not keep and district and vword:
-            v_ = voice_open(d.get("reel_script"), district, main, vword)
+            v_ = _town_voice(voice_open(d.get("reel_script"), district, main, vword), district, town_ld)
             if v_ != str(d.get("reel_script") or "").strip():
                 d["reel_script"] = v_
                 done.append("voice opening")
+        if town_ld.get("voice") and d.get("reel_script"):      # owner 22 Dec: whatever form the voice has, its first sentence leads with the town
+            v_ = _town_voice(str(d["reel_script"]), district, town_ld)
+            if v_ != str(d["reel_script"]):
+                d["reel_script"] = v_
+                done.append("voice town")
         s = re.sub(r"\s*" + re.escape(SHARE_VOICE), "", str(d.get("reel_script") or "")).strip()      # owner 14 Dec: nothing else is spoken
         if s != str(d.get("reel_script") or "").strip():
             d["reel_script"] = s
@@ -766,7 +835,7 @@ def apply(d, recent=None, now=None, source=""):
             ch = {}
             if box_line(groups) and sp.get("box") != box_line(groups):
                 ch["box"] = box_line(groups)
-            if hl1 and sp.get("hl1") != hl1:
+            if hl1 and sp.get("hl1") != hl1 and not town_ld.get("hook"):      # owner 22 Dec: with a town the cover line is written below (hook-bar length)
                 ch["hl1"] = hl1
             if hl2 and sp.get("hl2") != hl2:
                 ch["hl2"] = hl2
@@ -779,6 +848,24 @@ def apply(d, recent=None, now=None, source=""):
                 sp.update(ch)
                 d["slides_spec"] = json.dumps(sp, ensure_ascii=False) if as_text else sp
                 done.append("cover " + "/".join(ch))
+        if sp is not None and town_ld.get("hook"):      # owner 22 Dec: the cover / on-screen hook line 1 names the town too (fits the 44-46 character hook bar)
+            try:
+                import cuttown
+                sp, as_text = _spec(d)
+                h1_ = cuttown.retitle(str(d.get("tamil_headline") or "").partition(": ")[0], town_ld["hook"], limit=46)
+                ch = {}
+                if h1_ and sp.get("hl1") != h1_:
+                    ch["hl1"] = h1_
+                if town_res.get("kind") == "town" and len(town_res.get("names") or []) == 1 and not city:
+                    loc_ = f"{town_res['names'][0]}, {district}"
+                    if sp.get("loc") != loc_:
+                        ch["loc"] = loc_
+                if ch:
+                    sp.update(ch)
+                    d["slides_spec"] = json.dumps(sp, ensure_ascii=False) if as_text else sp
+                    done.append("cover town " + "/".join(ch))
+            except Exception as e:
+                log("town cover skipped:", str(e)[:80])
         if done:
             log(", ".join(done), "-", d.get("tamil_headline", "")[:90])
         return done

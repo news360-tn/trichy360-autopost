@@ -1360,10 +1360,46 @@ END_CTA = "📢 உங்கள் ஊரா? ஷேர் பண்ணுங்
 END_CTA_OLD = "📌 Save • தேவைப்படுவோருக்கு Share"
 
 
+def town_hook(spec, sents):
+    """owner 22 Dec (power-cut hook): a power cut whose hook still opens with the bare district ('கோவை மாவட்டத்தில் நாளை ... மின்தடை' - a story written
+    before the town rule) opens with the well-known TOWN its areas belong to ('ராசிபுரம் பகுதியில் நாளை ... மின்தடை'), and so does the first spoken
+    sentence (research_free/cuttown.py + towns.json, the same resolver the writer uses). Everything else stays; never raises."""
+    hook = list((spec or {}).get("hook") or [])
+    if not hook or not sents or not is_cut_news(spec):
+        return hook
+    try:
+        rf = str(Path(__file__).resolve().parent.parent / "research_free")
+        if rf not in sys.path:
+            sys.path.insert(0, rf)
+        import cuttown, cutshare
+        h1 = re.sub(r"<[^>]+>", "", str(hook[0] or "")).strip()
+        key = cuttown.district_lead(h1)
+        groups = cut_groups(sents)
+        if not key or not groups:
+            return hook
+        dist = cuttown.data()["districts"][key]
+        res, ld = cutshare.town_leads(key, [{"name": n, "areas": a} for n, a in groups])
+        if not ld.get("hook"):
+            return hook
+        new = cuttown.retitle(h1, ld["hook"], limit=46)
+        if new:
+            hook[0] = new
+        say = str((sents[0] or {}).get("say") or "")
+        v = cuttown.reword_voice(say, [dist["ta"]] + list(dist.get("names") or []), ld["voice"])
+        if v != say:
+            if (sents[0] or {}).get("caption") in (say, None, ""):
+                sents[0]["caption"] = v
+            sents[0]["say"] = v
+        print("power-cut town hook:", hook[0], "|", res.get("why"))
+    except Exception as e:
+        print("power-cut town hook skipped:", str(e)[:100])
+    return hook
+
+
 def cut_hook(spec, sents):
     """owner 21 Dec (strong hook): the on-screen hook of a power cut also shows how many areas ('காலை 9 – மாலை 5 • 49 பகுதிகள்'), taken from the
     spoken first sentence ('... உட்பட 49 பகுதிகளில் நாளை ...'); the second line stays as it was when it would no longer fit (44 characters)"""
-    hook = list((spec or {}).get("hook") or [])
+    hook = town_hook(spec, sents)      # owner 22 Dec: the town first (hook line 1 + the first spoken sentence), then the count below
     if len(hook) < 2 or not sents:
         return hook
     m = re.search(r"(\d{1,3})\s*பகுதிகளில்", str((sents[0] or {}).get("say") or ""))

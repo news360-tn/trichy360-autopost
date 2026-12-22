@@ -3,6 +3,7 @@ laid out '<N>ம் தேதி' + numbered substations, so cutsplit's readers 
 code; one unreadable notice never blocks the others; the title / caption / voice follow the insights ('<district> நாளை மின்தடை: <time>', share call)."""
 import datetime
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -120,8 +121,9 @@ def test_title_caption_and_voice_follow_the_insights():
     p = CFG["pages"]["madurai"]
     b, mine = P.our_blocks(MAD, dist("madurai"), TODAY)[0]
     r = P.stories("madurai", p, b["day"], b, mine, MAD, TODAY)[0]
-    assert r["headline_ta"] == f"மதுரை நாளை (டிசம்பர் 22) மின்தடை: {b['time'][0]}"      # owner 21 Dec: the date is in the title
-    assert r["slides_spec"]["hl1"] == "மதுரை நாளை மின்தடை" and not any(ch.isdigit() for ch in r["slides_spec"]["hl1"])
+    # owner 21 Dec: the date is in the title; owner 22 Dec: the well-known town the areas belong to leads, not the district alone
+    assert re.fullmatch(rf"(.+) பகுதி(?:யில்|களில்) நாளை \(டிசம்பர் 22\) மின்தடை: {re.escape(b['time'][0])}", r["headline_ta"]) and not r["headline_ta"].startswith("மதுரை நாளை"), r["headline_ta"]
+    assert r["slides_spec"]["hl1"].endswith("நாளை மின்தடை") and r["slides_spec"]["hl1"] != "மதுரை நாளை மின்தடை" and not any(ch.isdigit() for ch in r["slides_spec"]["hl1"])
     assert r["caption"].startswith(f"⚡ {r['headline_ta']}")
     assert "ஷேர் பண்ணுங்க" in r["reel_script"] and r["reel_script"].rstrip().endswith("பின்தொடருங்கள்.")
     assert P.SHARE_CALL in P.caption(p, r) and P.TAG_CALL in P.caption(p, r)

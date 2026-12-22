@@ -93,7 +93,7 @@ def test_title_has_date_and_time_and_no_count_line():
     C.apply(d, now=NOW)
     h = d["tamil_headline"]
     assert "📌" not in h and "பகுதிகளில் மின்தடை" not in h and "📌" not in d["caption"]
-    assert re.fullmatch(rf"{D} மாவட்டத்தில் நாளை \(டிசம்பர் 22\) மின்தடை: .*காலை 9 மணி முதல் மாலை 5 மணி வரை", h), h
+    assert re.fullmatch(rf"(?:{D} மாவட்டத்தில்|.+ பகுதியில்) நாளை \(டிசம்பர் 22\) மின்தடை: .*காலை 9 மணி முதல் மாலை 5 மணி வரை", h), h      # owner 22 Dec: the town (or district + biggest area) leads
     assert not h.startswith("கணபதி துணை")      # never the substation name first
     assert d["caption"].splitlines()[0] == "⚡ " + h
     assert C.count_line(143) == "" and C.count_line(143, True) == ""

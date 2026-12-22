@@ -47,11 +47,13 @@ def test_karur_15_dec_example_word_for_word():
     assert d["tamil_headline"].startswith(f"{D} மாவட்டத்தில் நாளை (டிசம்பர் 15) மின்தடை: ")
     assert d["reel_script"][d["reel_script"].index("பராமரிப்பு"):] == voice("நாளை")
     sp = d["slides_spec"]
-    assert sp["hl1"] == d["tamil_headline"].split(": ")[0] and sp["hl2"] == "காலை 10 மணி முதல் மதியம் 3 மணி வரை" and sp["box"] == BOX
+    assert d["tamil_headline"].startswith(sp["hl1"].split(" நாளை")[0].split(" (")[0]) and sp["hl1"].endswith("மின்தடை") and sp["hl2"] == "காலை 10 மணி முதல் மதியம் 3 மணி வரை" and sp["box"] == BOX
     assert "இடங்கள்" not in d["reel_script"] and "இந்த தகவலை" not in d["reel_script"]      # owner 21 Dec: the count is in the hook, the share call is the short one
     again = json.loads(json.dumps(d))
     C.apply(again, now=NOW)      # the writer's share step leaves the owner's form as it is
-    assert again["reel_script"] == d["reel_script"] and again["tamil_headline"] == d["tamil_headline"]
+    # owner 22 Dec: the share step only changes the opening (the town / biggest area leads, not the district alone); everything after it stays
+    assert again["reel_script"][again["reel_script"].index("பராமரிப்பு"):] == d["reel_script"][d["reel_script"].index("பராமரிப்பு"):]
+    assert re.match(rf"{D} .+ பகுதியில் நாளை \(டிசம்பர் 15\) மின்தடை: ", again["tamil_headline"]) or again["tamil_headline"] == d["tamil_headline"]
 
 
 def test_day_words():
@@ -84,10 +86,10 @@ def ai_story(head, extra_script=""):
 def test_an_ai_written_cut_gets_the_owner_form():
     d = ai_story(f"{D} பகுதியில் நாளை (டிசம்பர் 15) 26 பகுதிகளில் மின்தடை: காலை 10 – மதியம் 3")
     C.apply(d, now=NOW)
-    assert d["tamil_headline"].startswith(f"{D} ") and d["tamil_headline"].split(": ")[0].endswith("மாவட்டத்தில் நாளை (டிசம்பர் 15) மின்தடை"), d["tamil_headline"]      # owner 15 Dec: '<district> <main area> பகுதியில் <when> மின்தடை'
+    assert re.search(r"( மாவட்டத்தில்| பகுதியில்| பகுதிகளில்) நாளை \(டிசம்பர் 15\) மின்தடை$", d["tamil_headline"].split(": ")[0]), d["tamil_headline"]      # owner 15 Dec: '<district> <main area> பகுதியில் <when> மின்தடை'
     assert d["reel_script"][d["reel_script"].index("பராமரிப்பு"):] == voice("நாளை") + " மேலும் செய்திகளுக்கு எங்கள் பக்கத்தை பின்தொடருங்கள்."      # the follow line stays last
     sp = d["slides_spec"]
-    assert sp["hl1"] == d["tamil_headline"].split(": ")[0] and sp["hl2"] == "காலை 10 மணி முதல் மதியம் 3 மணி வரை" and sp["box"] == BOX
+    assert d["tamil_headline"].startswith(sp["hl1"].split(" நாளை")[0].split(" (")[0]) and sp["hl1"].endswith("மின்தடை") and sp["hl2"] == "காலை 10 மணி முதல் மதியம் 3 மணி வரை" and sp["box"] == BOX
     assert "⏰ நேரம்: காலை 10 மணி முதல் மதியம் 3 மணி வரை" in d["caption"]      # the time stays in the caption
     again = json.loads(json.dumps(d))
     assert C.apply(again, now=NOW) == [] and again == d
