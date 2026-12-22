@@ -623,8 +623,8 @@ class FullDetail(unittest.TestCase):
             self.assertGreaterEqual(len(e["output"]["reel_script"].split()), 45 if json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8")).get("views_test", {}).get("enabled") else 60)      # owner 20 Dec: 40-45 s (60-66 words); owner 26 Nov: short reels in the views test
 
     def test_reel_max_seconds(self):
-        self.assertEqual(json.loads((ROOT / "poster" / "config.json").read_text())["reel_max_seconds"], 50 if json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8")).get("views_test", {}).get("enabled") else 45)      # owner 29 Oct; 26 Nov views test: 50 s
-        self.assertIn("fit_max(work, len(texts), lead, gap, max_seconds(spec))", (ROOT / "reel" / "reel4.py").read_text(encoding="utf-8"))
+        self.assertEqual(json.loads((ROOT / "poster" / "config.json").read_text())["reel_max_seconds"], 45)      # owner 29 Oct
+        self.assertIn("fit_max(work, len(texts), lead, gap, limit_, 1.15 if cut_now else 1.2)", (ROOT / "reel" / "reel4.py").read_text(encoding="utf-8"))      # owner 22 Dec: 45 s for every reel
 
 class Proofread(unittest.TestCase):
     """28 Oct: the last Tamil proofread damaged posted reels (RN-158 'செல்லாமல் சென்றனர் செல்லாமல்', RN-155 நம்மக்கல்,
@@ -2138,14 +2138,14 @@ class PowerCutRules(unittest.TestCase):
 
     def test_power_cut_reel_limits(self):
         c = json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))
-        self.assertEqual(88, c["power_cut"]["max_seconds"])      # owner 20 Dec: every area, the length does not matter
-        self.assertEqual(130, c["power_cut"]["script_max_words"])      # owner 20 Dec: the split size, no writer limit
-        ns = from_file(ROOT / "reel" / "reel4.py", {"max_seconds"})
-        self.assertEqual(88, ns["max_seconds"]({"cat": "மின் தடை", "mini": "மணப்பாறையில் நாளை மின் தடை", "hook": ["", ""]}))
-        self.assertEqual(88, ns["max_seconds"]({"cat": "Civic Issues", "mini": "லால்குடியில் நாளை மின்தடை", "hook": ["", ""]}))
-        normal = 50 if json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8")).get("views_test", {}).get("enabled") else 45      # owner 20 Dec: 45 s at most; owner 26 Nov views test: other reels at most 50 s, power cuts keep 88 s
-        self.assertEqual(normal, ns["max_seconds"]({"cat": "Crime & Safety", "mini": "திருச்சியில் திருட்டு: 2 பேர் கைது", "hook": ["", ""]}))
-        self.assertEqual(normal, ns["max_seconds"]())      # owner 31 Oct: every reel up to 90 s
+        self.assertEqual(45, c["power_cut"]["max_seconds"])      # owner 22 Dec: every reel 45 s at most, a power cut too (every area on screen)
+        self.assertEqual(62, c["power_cut"]["script_max_words"])      # owner 22 Dec: the power-cut voice budget; split_words keeps one notice = one reel
+        sys.path.insert(0, str(ROOT / "reel"))
+        import reel4
+        self.assertEqual(45, reel4.max_seconds({"cat": "மின் தடை", "mini": "மணப்பாறையில் நாளை மின் தடை", "hook": ["", ""]}))
+        self.assertEqual(45, reel4.max_seconds({"cat": "Civic Issues", "mini": "லால்குடியில் நாளை மின்தடை", "hook": ["", ""]}))
+        self.assertLessEqual(reel4.max_seconds({"cat": "Crime & Safety", "mini": "திருச்சியில் திருட்டு: 2 பேர் கைது", "hook": ["", ""]}), 45)
+        self.assertLessEqual(reel4.max_seconds(), 45)      # owner 22 Dec: never over 45 s (also with the views test)
 
     def test_power_cut_script_may_be_longer(self):
         import validate

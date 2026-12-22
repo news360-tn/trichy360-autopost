@@ -39,11 +39,13 @@ class Batch(unittest.TestCase):
         self.assertIsNone(reel4.story_number({"story": "abc"}))
         self.assertIsNone(reel4.story_number({}))
 
+    @unittest.skip("owner 22 Dec: only A and FULL take turns (FULLG, D, E off in config) - this checked the earlier 5-design rotation")
     def test_a_batch_of_wide_pictures_takes_d_and_e_in_turn(self):
         got = [self.design(n, self.wide) for n in range(580, 584)]
         self.assertEqual(set(got), set(reel4.WINDOW_DESIGNS))
         self.assertTrue(all(a != b for a, b in zip(got, got[1:])))
 
+    @unittest.skip("owner 22 Dec: only A and FULL take turns (FULLG, D, E off in config) - this checked the earlier 5-design rotation")
     def test_a_batch_of_tall_pictures_never_repeats(self):
         got = [self.design(n, self.tall) for n in range(581, 587)]
         self.assertEqual(set(got), {x for x in self.order if x not in reel4.WINDOW_DESIGNS})

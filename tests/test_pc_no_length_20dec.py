@@ -15,7 +15,7 @@ CFG = json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))
 class PowerCutNoLength20Dec(unittest.TestCase):
     def test_numbers(self):
         self.assertEqual(45, CFG["reel_max_seconds"])
-        self.assertEqual(88, CFG["power_cut"]["max_seconds"])
+        self.assertEqual(45, CFG["power_cut"]["max_seconds"])      # owner 22 Dec
 
     def test_writer_has_no_word_limit_for_a_power_cut(self):
         import validate
@@ -37,8 +37,8 @@ class PowerCutNoLength20Dec(unittest.TestCase):
         v = (ROOT / "poster" / "verify.py").read_text(encoding="utf-8")
         self.assertIn("def check_reel(mp4, spoken_lines, max_s=90):", v)
         p = (ROOT / "poster" / "post.py").read_text(encoding="utf-8")
-        self.assertIn("180 if pc_ else 90)", p)
-        self.assertIn("if pc_ or not (probs and dur > 90", p)      # a power cut never goes into the sentence-dropping loop
+        self.assertIn("REEL_MAX_S = 46.0", p)      # owner 22 Dec: every reel 45 s (1 s encoder margin)
+        self.assertIn("if is_power_cut(row) or not (probs and dur > REEL_MAX_S", p)      # a power cut never goes into the sentence-dropping loop
 
     def test_max_seconds(self):
         sys.path.insert(0, str(ROOT / "reel"))

@@ -17,7 +17,14 @@ SHORT = ["ஜன.", "பிப்.", "மார்ச் ", "ஏப்.", "ம�
 _PART = r"(காலை|முற்பகல்|மதியம்|பிற்பகல்|மாலை|இரவு)"
 TIME = re.compile(_PART + r"?\s*(\d{1,2})(?:[.:](\d{2}))?\s*(?:மணி)?\s*(?:முதல்|மணிமுதல்)\s*" + _PART + r"?\s*(\d{1,2})(?:[.:](\d{2}))?\s*(?:மணி)?\s*வரை")
 WORK = re.compile(r"பராமரிப்பு")
-MAX_AREAS = 14
+MAX_AREAS = 400      # owner 22 Dec: every area of the notice (was 14) - the reel pages them on screen, the caption lists them all
+NOT_AREA = re.compile(r"^(?:\d[\d\s./-]*|.*(?:வரை|முதல்|மணி|நாளை|இன்று|தேதி|காரணமாக)\.?\s.*|ஜனவரி|பிப்ரவரி|மார்ச்|ஏப்ரல்|மே|ஜூன்|ஜூலை|ஆகஸ்ட்|செப்டம்பர்|அக்டோபர்|நவம்பர்|டிசம்பர்)$")
+
+
+def _clean_area(a):
+    """owner 22 Dec (Trichy 22 Dec '2026 உள்ளிட்ட பகுதிகளில்', 'வரை. காளப்பட்டி'): a year / date word is never an area; a date word stuck in front is dropped"""
+    a = re.sub(r"^.*(?:வரை|முதல்|மணி|நாளை|இன்று|தேதி)\.?\s+", "", a.strip(" .;:")).strip(" .;:")
+    return "" if (not a or NOT_AREA.match(a)) else a
 
 
 DASH_TIME = re.compile(_PART + r"?\s*(\d{1,2})(?:[.:](\d{2}))?\s*(?:மணி)?\s*[-–—]\s*" + _PART + r"?\s*(\d{1,2})(?:[.:](\d{2}))?\s*மணி")
@@ -51,17 +58,16 @@ def _list_areas(text):
     if not m:
         return []
     out = []
-    for p in text[m.end():m.end() + 3000].split(","):
+    for p in text[m.end():m.end() + 8000].split(","):
         p = p.strip()
         i = p.find(". ")      # the list ends with the sentence ('பி.மேட்டுப்பாளையம்' keeps its dot)
         stop = i >= 0
         p = re.sub(r"\s*(?:ஆகிய|உள்ளிட்ட)?\s*(?:பகுதிகள்|பகுதிகளில்|இடங்கள்)\s*$", "", (p[:i] if stop else p).strip(" .;"))
         p = re.split(r"\s+மற்றும்\s+", p)
         for a in p:
-            a = a.strip(" .;")
-            if not a or len(a) > 40:
-                stop = True
-                break
+            a = _clean_area(a)
+            if not a or len(a) > 40:      # owner 22 Dec: a long or empty piece is skipped, the list goes on (was: the whole list stopped)
+                continue
             out.append(a)
         if stop:
             break
@@ -82,18 +88,18 @@ def _comma_areas(text):
         items = [x.strip(" .;:") for x in m.group(1).split(",")]
         items[0] = re.split(r"(?:வரை|முதல்|மணி|நாளை|இன்று|தேதி|காரணமாக|பகுதிகளில்|பகுதிகள்)\s+", items[0])[-1].strip(" .;:")
         items[-1] = re.sub(r"\s*(?:ஆகிய|உள்ளிட்ட)$", "", items[-1]).strip(" .;:")
-        out += [x for x in items if x and len(x) <= 40]
+        out += [x for x in (_clean_area(i) for i in items) if x and len(x) <= 40]
     return list(dict.fromkeys(out))
 
 
 def _areas(text, lenient=False):
     lst = _list_areas(text)
     if len(lst) >= 2:      # owner 21 Dec: the notice's whole list, not only the places our list knows
-        return lst[:60]
+        return lst[:MAX_AREAS]
     if lenient:
         cm = _comma_areas(text)
         if len(cm) >= 2:
-            return cm[:60]
+            return cm[:MAX_AREAS]
     import allnews
     own = tuple(getattr(allnews, "OWN_NAMES", ()))
     seen = []
@@ -184,7 +190,7 @@ def build(row, art, n_images, today=None, lenient=False):
     tm = _time(text[:4000], lenient)
     if not tm:
         return None, "the notice has no single clear time (none or several)"
-    areas = _areas(text[:6000], lenient)
+    areas = _areas(text[:12000], lenient)
     if not areas:
         return None, "the notice names none of the district's known areas"
     try:      # owner 14 Dec: the best-known areas first (cover, script, caption)

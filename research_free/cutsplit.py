@@ -242,7 +242,8 @@ def script_word_limit():
         import json
         from pathlib import Path
         cfg = json.loads((Path(__file__).resolve().parent.parent / "poster" / "config.json").read_text(encoding="utf-8"))
-        return max(60, int((cfg.get("power_cut") or {}).get("script_max_words") or 160) - 8)
+        pc = cfg.get("power_cut") or {}      # owner 22 Dec: the reel trims its voice and pages every area on screen - one notice is ONE reel
+        return max(60, int(pc.get("split_words") or pc.get("script_max_words") or 160) - 8)      # (split only past split_words: ~180+ areas)
     except Exception:
         return 150
 

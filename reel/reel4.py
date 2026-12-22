@@ -1369,7 +1369,11 @@ def build_html(spec, *a, **k):
         cut_ = st == "A" and power_design_on(cfg_) and is_cut_news(spec)
         if cut_ and html_.count("</style>") >= 1 and html_.count("</body>") == 1:
             html_ = html_.replace("</style>", PCUT_CSS + "</style>", 1).replace("</body>", PCUT_JS + "</body>", 1)
-        if st in NEWS_TK_DESIGNS and news_ticker_on(cfg_) and html_.count("</body>") == 1:
+        groups_ = (spec or {}).get("_cut_groups") or []
+        if cut_ and groups_ and html_.count("</body>") == 1:      # owner 22 Dec: every area on screen, paged - instead of the ticker
+            html_ = html_.replace("</style>", CUT_PANEL_CSS + "#mini{display:none !important}</style>", 1)
+            html_ = html_.replace("</body>", CUT_PANEL_JS.replace("__PAGES__", json.dumps(cut_pages(groups_), ensure_ascii=False)) + "</body>", 1)
+        elif st in NEWS_TK_DESIGNS and news_ticker_on(cfg_) and html_.count("</body>") == 1:
             sents_ = a[1] if len(a) > 1 else (spec.get("sentences") or [])
             items = (cut_areas(spec, sents_) or own_details(spec, sents_)) if cut_ else own_details(spec, sents_)
             if items:
@@ -1462,27 +1466,186 @@ def cut_box(spec, sents):
     return ", ".join(f"{n} துணை மின் நிலையம்" for n in names)
 
 
+HARD_MAX_S = 45.0      # owner 22 Dec: EVERY reel (news and power cut) is 45 s at most - config "reel_hard_max_seconds" may only lower it
+
+
 def max_seconds(spec=None):
-    """60 s for a reel; owner 30 Oct: a power-cut notice (every area read out) may run to config "power_cut" max_seconds (88 s,
-    under verify.py's 90 s check)"""
+    """owner 19 Nov: a news reel is at most config "reel_max_seconds"; owner 22 Dec: every reel, a power cut too, is at most 45 s
+    (HARD_MAX_S) - a power cut keeps EVERY area on screen (the paged area panel) and in the caption, the voice reads the lead areas"""
     try:
         cfg = json.loads((Path(__file__).resolve().parent.parent / "poster" / "config.json").read_text())
     except Exception:
-        return 90.0
-    limit = float(cfg.get("reel_max_seconds", 90))
+        return HARD_MAX_S
+    hard = min(HARD_MAX_S, float(cfg.get("reel_hard_max_seconds") or HARD_MAX_S))
+    limit = float(cfg.get("reel_max_seconds", hard))
     if spec:
-        poster = str(Path(__file__).resolve().parent.parent / "poster")
-        if poster not in sys.path:
-            sys.path.append(poster)
-        import freshness
-        if freshness.is_power_cut(spec.get("cat"), spec.get("mini"), *(spec.get("hook") or [])):
+        if is_cut_news(spec):      # the page's own power-cut test (poster/freshness.py)
             limit = float((cfg.get("power_cut") or {}).get("max_seconds") or limit)
-    return limit
+    return min(limit, hard)
 
 
-def fit_max(work, n, lead, gap, limit=None):
-    """owner 28 Oct: a reel is at most 90 s. Never cut a fact - when the full news runs longer, the news lines (not the
-    English outro) are read a little faster, at most 1.2x (a power cut, limit 88 s: 1.45x)"""
+# ---- owner 22 Dec: power cut = every area on screen in a paged panel (never a ticker the Instagram caption covers), the voice reads
+#      the lead areas of each substation and "... உள்ளிட்ட பகுதிகள்", so the reel stays under 45 s; the caption keeps the full list
+CUT_ITEM_SPLIT = re.compile(r"\s*,\s*|\s+மற்றும்\s+")
+CUT_TAIL = re.compile(r"\s*(?:ஆகிய|உள்ளிட்ட|போன்ற)?\s*(?:பல\s+)?(?:பகுதிகளிலும்|பகுதிகளில்|பகுதிகள்|இடங்களில்|இடங்கள்)(?=[\s.,]|$).*$")
+CUT_PRE = re.compile(r"^.*?துணை\s*மின்\s*நிலைய(?:ப்|த்)?\s*(?:பகுதியில்|பகுதிகளில்|பகுதிகள்)\s*[:,]?\s*")
+CUT_SUB = re.compile(r"^\s*([஀-௿. ]{2,40}?)\s*துணை\s*மின்\s*நிலையம்\s*[.:]?\s*$")
+
+
+def _is_area_sentence(say):
+    """a sentence that is (mostly) a list of areas: 2+ commas and no time / date line (the voice's 'a, b, c.' or the older
+    'X துணை மின் நிலையப் பகுதியில் a, b, c உள்ளிட்ட பகுதிகளில் மின் தடை இருக்கும்.')"""
+    s = str(say or "")
+    if s.count(",") < 2 or re.search(r"மணி|அன்று|தேதி|நிலையங்களில்", s):
+        return False
+    return s.count(",") >= 4 or not re.search(r"மின்\s*தடை", ",".join(s.rstrip(".").split(",")[:-1] + [CUT_TAIL.sub("", s.rstrip(".").split(",")[-1])]))
+
+
+def _area_items(say):
+    """'a, b, c உள்ளிட்ட பகுதிகளில் ...' / 'a, b, c.' -> ['a', 'b', 'c'] (the tail and a leading date / time word removed)"""
+    s = CUT_PRE.sub("", re.sub(r"\s+", " ", str(say or "")).strip().rstrip("."))
+    parts = s.split(",")
+    parts[-1] = CUT_TAIL.sub("", parts[-1])      # only the LAST item carries the tail ('... அனைத்து பகுதிகள், காந்திபுரம்' keeps going)
+    items = [x.strip(" .;:") for x in CUT_ITEM_SPLIT.split(",".join(parts))]
+    if items:
+        items[0] = re.split(r"(?:வரை|முதல்|மணி|நாளை|இன்று|காரணமாக|மின்தடை)\s+", items[0])[-1].strip(" .;:")
+    return [x for x in items if x and len(x) <= 48 and not re.fullmatch(r"[\d\s./-]+", x)]
+
+
+def cut_groups(sents):
+    """[(substation or '', [areas...]), ...] in the voice's order - every area the notice lists (screen only, before any voice trim)"""
+    groups, name = [], ""
+    for x in sents or []:
+        say = str((x or {}).get("say") or "")
+        m = CUT_SUB.match(say)
+        if m:
+            name = m.group(1).strip(" .")
+            continue
+        if _is_area_sentence(say):
+            pre = re.match(r"^\s*([஀-௿. ]{2,40}?)\s*துணை\s*மின்\s*நிலைய(?:ப்|த்)?\s*(?:பகுதியில்|பகுதிகளில்|பகுதிகள்)", say)
+            if pre and not name:
+                name = pre.group(1).strip(" .")
+            items = _area_items(say)
+            if items:
+                groups.append((name, items))
+                name = ""
+    seen, out = set(), []
+    for n, items in groups:      # an area named twice (two substations) is shown once
+        keep = [a for a in items if a not in seen]
+        seen.update(keep)
+        if keep:
+            out.append((n, keep))
+    return out
+
+
+def trim_cut_voice(sents, budget_words):
+    """the voice of a power cut within budget_words: each area list keeps its first areas (at least 2) and ends 'உள்ளிட்ட பகுதிகள்';
+    every other sentence (place, day, date, time, reason, substations, share, follow) is read as written. Returns new sentences."""
+    words = lambda t: len(str(t or "").split())
+    idx = [i for i, x in enumerate(sents) if _is_area_sentence(x.get("say"))]
+    if not idx:
+        return sents
+    area_w = sum(words(sents[i]["say"]) for i in idx)
+    other_w = sum(words(x.get("say")) for i, x in enumerate(sents) if i not in idx)
+    room = max(4 * len(idx), budget_words - other_w)
+    if area_w <= room:
+        return sents
+    out = [dict(x) for x in sents]
+    for i in idx:
+        say = str(sents[i]["say"]).strip()
+        share = max(4, int(room / len(idx)))      # every substation gets the same share of the voice
+        items = [x.strip() for x in say.rstrip(".").split(",")]
+        tail_m = CUT_TAIL.search(items[-1])
+        if tail_m and len(items) > 2:      # 'a, b, ..., z ஆகிய பகுதிகளில் மின்தடை' -> 'a, b, z ஆகிய பகுதிகளில் மின்தடை'
+            head, tail = items[:-1], items[-1]
+            keep = []
+            for a in head:
+                if keep and words(", ".join(keep + [a, tail])) > share:
+                    break
+                keep.append(a)
+            new = ", ".join(keep + [tail]) + "."
+        else:
+            keep = []
+            for a in items:
+                if len(keep) >= 2 and words(", ".join(keep + [a])) + 2 > share:
+                    break
+                keep.append(a)
+            new = ", ".join(keep) + (" உள்ளிட்ட பகுதிகள்." if len(keep) < len(items) else ".")
+        out[i] = dict(out[i], say=new, caption=new)
+    return out
+
+
+CUT_PANEL_CSS = """
+#cutp{position:absolute;left:56px;right:150px;top:430px;z-index:27;opacity:0;background:rgba(12,6,8,.86);border-left:14px solid #FFD233;border-radius:0 22px 22px 0;
+ box-shadow:0 18px 48px rgba(0,0,0,.55);padding:18px 26px 20px 26px;overflow:hidden}
+#cutp .hd{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:10px}
+#cutp .tt{font:900 40px/1.1 'BT','NST';color:#fff;background:#D7191F;padding:10px 18px 4px;border-radius:10px}
+#cutp .pg{font:800 30px/1 'NST','CT';color:#FFD233;white-space:nowrap}
+#cutp .sb{font:800 32px/1.25 'NST','CT';color:#FFD233;margin:6px 0 8px;white-space:nowrap;overflow:hidden;text-overflow:clip}
+#cutp .ls{display:grid;grid-template-columns:1fr 1fr;column-gap:22px;row-gap:4px}
+#cutp .it{font:800 var(--cfs,38px)/1.3 'NST','CT';color:#fff;white-space:nowrap;overflow:hidden}
+#cutp .it::before{content:"• ";color:#FFD233}
+#cutp .it.w{grid-column:span 2}
+#cutp .pp{display:none}
+.card{visibility:hidden !important}
+"""
+CUT_PANEL_JS = """<script>(function(){const old=window.renderAt;const P=__PAGES__;if(!P.length)return;
+const E=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const box=document.createElement('div');box.id='cutp';
+box.innerHTML=P.map((p,i)=>'<div class="pp" data-i="'+i+'"><div class="hd"><div class="tt">⚡ மின்தடை பகுதிகள்</div><div class="pg">'+(i+1)+' / '+P.length+'</div></div>'
+ +(p.s?'<div class="sb">🏭 '+E(p.s)+' துணை மின் நிலையம்</div>':'')+'<div class="ls">'+p.a.map(a=>'<div class="it'+(a.length>18?' w':'')+'">'+E(a)+'</div>').join('')+'</div></div>').join('');
+document.body.appendChild(box);
+const pp=[...box.querySelectorAll('.pp')];
+function fit(){pp.forEach(p=>{p.style.display='block';let fs=38;p.style.setProperty('--cfs',fs+'px');
+ while(fs>26&&(box.scrollHeight>520||[...p.querySelectorAll('.it')].some(e=>e.scrollWidth>e.clientWidth+1))){fs-=2;p.style.setProperty('--cfs',fs+'px');}
+ p.style.display='none';});}
+let fitted=false;
+window.renderAt=function(t){old(t);try{const a=D.hook_end,b=D.end_t,on=t>=a&&t<b;
+ if(!fitted&&document.fonts.status==='loaded'){fitted=true;fit();}
+ box.style.opacity=on?Math.min(1,(t-a)/0.3):0;
+ if(on){const per=(b-a)/P.length;const k=Math.min(P.length-1,Math.floor((t-a)/per));
+  pp.forEach((p,i)=>{p.style.display=i===k?'block':'none';});
+  const u=(t-a)-k*per;pp[k].style.opacity=Math.min(1,u/0.25);}
+}catch(e){}};})();</script>"""
+
+
+def cut_pages(groups, total_s=38.0):
+    """the panel's pages: each substation's areas in pages of `cap` slots (a name over 15 letters takes a whole row = 2 slots;
+    14 slots = 7 rows, 18 when the list is very long), never mixing two named substations"""
+    slot = lambda a: 2 if len(a) > 18 else 1
+    n = sum(slot(a) for _, aa in groups for a in aa)
+    cap = 12 if n / 12 * 2.6 <= total_s else 16
+    merged = []
+    for name, areas in groups:      # small lists without a substation name share a page
+        if merged and not name and not merged[-1][0] and sum(map(slot, merged[-1][1] + areas)) <= cap:
+            merged[-1] = ("", merged[-1][1] + areas)
+        else:
+            merged.append((name, list(areas)))
+    pages = []
+    for name, areas in merged:
+        cur, used = [], 0
+        for a in areas:
+            if cur and used + slot(a) > cap:
+                pages.append({"s": name, "a": cur})
+                cur, used = [], 0
+            cur.append(a)
+            used += slot(a)
+        if cur:
+            pages.append({"s": name, "a": cur})
+    return pages
+
+
+def cut_lead_line(groups, most=3):
+    """owner 22 Dec: the headline's small box names the lead AREAS (the cover in the grid shows real towns): 'a, b, c + 29 பகுதிகள்'"""
+    flat = [a for _, aa in groups for a in aa]
+    lead = [a for a in flat if len(a) <= 18][:most] or flat[:1]
+    rest = len(flat) - len(lead)
+    return "📍 " + ", ".join(lead) + (f" + {rest} பகுதிகள்" if rest > 0 else "")
+
+
+def fit_max(work, n, lead, gap, limit=None, max_f=None):
+    """owner 28 Oct: never cut a fact - when the full news runs longer, the news lines (not the English outro) are read a little faster,
+    at most 1.2x (owner 22 Dec: max_f; a power cut trims its spoken area list instead - trim_cut_voice)"""
     limit = limit or max_seconds()
     durs = [V3.wav_dur(work / f"line{i}.wav") for i in range(n)]
     pauses = lead + sum(V3.PAUSE if i == n - 2 else (0.55 if i == 0 else gap) for i in range(n - 1))
@@ -1490,13 +1653,19 @@ def fit_max(work, n, lead, gap, limit=None):
     if total <= limit + 0.5:
         return 1.0
     news = sum(durs[:-1])
-    f = min(1.45 if limit > 60 else 1.2, news / max(1.0, news - (total - limit)))      # owner 20 Dec: a power cut (88 s) up to 1.45x - every area, under 90 s
+    f = min(max_f or 1.2, news / max(1.0, news - (total - limit)))
     for i in range(n - 1):
         wav, tmp = work / f"line{i}.wav", work / f"line{i}_fit.wav"
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-af", f"atempo={f:.3f}", str(tmp)], check=True)
         tmp.replace(wav)
     print(f"reel {total:.1f}s is over {limit:.0f}s: news voice read {f:.2f}x faster (nothing cut)")
     return f
+
+
+def voice_total(work, n, lead, gap):
+    """the reel's length from the spoken lines (the same sum fit_max uses)"""
+    durs = [V3.wav_dur(work / f"line{i}.wav") for i in range(n)]
+    return sum(durs) + lead + sum(V3.PAUSE if i == n - 2 else (0.55 if i == 0 else gap) for i in range(n - 1)) + 2.4
 
 
 def main(spec_path, out_mp4, page_key="trichy"):
@@ -1524,12 +1693,23 @@ def main(spec_path, out_mp4, page_key="trichy"):
         spec["hook"] = cut_hook(spec, sents)
     except Exception as e:
         print("power-cut hook count skipped:", str(e)[:100])
-    try:      # owner 14 Dec: a power cut shows its substations in a small box under the time (never spoken twice)
-        box_ = cut_box(spec, sents)
+    try:      # owner 14 Dec: a power cut shows its substations in a small box under the time (never spoken twice); owner 22 Dec: the lead areas
+        box_ = cut_lead_line(cut_groups(sents)) if is_cut_news(spec) and cut_groups(sents) else cut_box(spec, sents)
         if box_:
             spec["hook"] = (spec["hook"] + ["", ""])[:2] + [box_]
     except Exception as e:
         print("power-cut box skipped:", str(e)[:100])
+    cut_now, cut_budget = False, 0
+    try:      # owner 22 Dec: a power cut - every area kept for the screen panel, the voice trimmed to the 45 s budget
+        cut_now = is_cut_news(spec)
+        if cut_now:
+            spec["_cut_groups"] = cut_groups(sents)
+            cut_budget = int((_cfg_all().get("power_cut") or {}).get("script_max_words") or 62)
+            sents = trim_cut_voice(sents, cut_budget)
+            print(f"power cut: {sum(len(a) for _, a in spec['_cut_groups'])} areas on screen; voice budget {cut_budget} words")
+    except Exception as e:
+        print("power-cut area panel skipped:", str(e)[:120])
+    full_sents = sents
     if spec.get("mini"):
         spec["mini"] = everyday(spec["mini"])
     for x in sents:
@@ -1564,11 +1744,64 @@ def main(spec_path, out_mp4, page_key="trichy"):
     short_end = str(views_test_cfg().get("end_line_ta") or "").strip().replace("{town}", share_town(spec))
     if short_end:      # owner 27 Nov: ONE short Tamil share + follow line (was Tamil follow + English share line = a 6 s still end card)
         outro = dict(outro, say=short_end)
+    spec["_short_end"] = short_end      # owner 22 Dec: read again by speak() and _main_rest()
     texts = [s["say"] for s in sents] + [outro["say"]]
     gap, lead = 0.16, 0.08
     if os.environ.get("REUSE_VOICE") == "1" and all((work / f"line{i}.wav").exists() for i in range(len(texts))):
         print("voice of an earlier render reused (design comparison: same story, same voice)")
     else:
+        speak(work, spec, texts)
+    limit_ = max_seconds(spec)
+    for _round in range(2):      # owner 22 Dec: a power cut over 45 s (after 1.15x) reads fewer lead areas - never more than 45 s
+        if not cut_now or os.environ.get("REUSE_VOICE") == "1":
+            break
+        over = voice_total(work, len(texts), lead, gap) / 1.15 - limit_
+        if over <= 0.3:
+            break
+        cut_budget = max(20, cut_budget - int(over * 2.3) - 3)
+        trimmed = trim_cut_voice(full_sents, cut_budget)
+        if punch:
+            trimmed = [sents[0]] + trimmed
+        if [s["say"] for s in trimmed] == [s["say"] for s in sents]:
+            break
+        sents = trimmed
+        texts = [s["say"] for s in sents] + [outro["say"]]
+        print(f"power cut still over {limit_:.0f}s: voice budget {cut_budget} words, spoken again")
+        for f_ in work.glob("line*.wav"):
+            f_.unlink()
+        speak(work, spec, texts)
+    fit_max(work, len(texts), lead, gap, limit_, 1.15 if cut_now else 1.2)
+    _fit_hard(work, len(texts), lead, gap, limit_)
+    starts, ends, t = [], [], lead
+    for i in range(len(texts)):
+        d = V3.wav_dur(work / f"line{i}.wav")
+        starts.append(round(t, 3)); ends.append(round(t + d, 3))
+        t += d + (V3.PAUSE if i == len(texts) - 2 else (0.55 if i == 0 else gap))      # a beat after the one-line story, then the full news
+    total = round(ends[-1] + 0.35, 3)      # owner 13 Dec: the reel ends 0.35 s after the follow line
+    end_t = round(max(ends[-2] + 0.12, total - end_card_s()), 3)      # the end card at most end_card_s (1.8 s); the follow line may start before it
+    return _main_rest(spec, sents, texts, starts, ends, total, end_t, work, out_mp4, names, page_key)
+
+
+def _fit_hard(work, n, lead, gap, limit):
+    """owner 22 Dec: the last guard - a reel still over the 45 s limit is read faster as a whole (at most 1.3x); a reel still longer is
+    shortened by the posting check (poster/post.py REEL_MAX_S) - it is never posted over 45 s"""
+    total = voice_total(work, n, lead, gap)
+    if total <= limit + 0.5:
+        return
+    f = min(1.3, (total - 2.4) / max(1.0, limit - 2.4))
+    for i in range(n - 1):
+        wav, tmp = work / f"line{i}.wav", work / f"line{i}_hard.wav"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-af", f"atempo={f:.3f}", str(tmp)], check=True)
+        tmp.replace(wav)
+    total2 = voice_total(work, n, lead, gap)
+    print(f"reel was {total:.1f}s: read {f:.2f}x faster -> {total2:.1f}s")
+    if total2 > limit + 1.0:      # the posting check (poster/post.py, 46 s) shortens the script and renders again
+        print(f"reel still {total2:.1f}s, over the {limit:.0f}s limit - the posting check will shorten the script")
+
+
+def speak(work, spec, texts):
+    """the voice lines line0.wav ... (Google Chirp inside the free allowance, else edge-tts, else the local voice) + the English outro"""
+    if True:
         vs, _ = pick_voice(spec)      # always Valluvar (free)
         vs = ab_voice(vs, spec.get("story"))      # owner 13 Dec: the A/B voice test when reel_voice.ab is set
         used = ""
@@ -1582,16 +1815,13 @@ def main(spec_path, out_mp4, page_key="trichy"):
         if not used:
             (work / "lines.json").write_text(json.dumps(texts, ensure_ascii=False))
             subprocess.run([sys.executable, str(Path(__file__).resolve().parent / "tts.py"), str(work / "lines.json"), str(work), spec.get("voice", "female")], check=True)
-        if not short_end:
-            english_outro(work, len(texts) - 1, vs.get("outro_voice", "en-IN-PrabhatNeural") if used else "en-IN-NeerjaNeural")
-    fit_max(work, len(texts), lead, gap, max_seconds(spec))
-    starts, ends, t = [], [], lead
-    for i in range(len(texts)):
-        d = V3.wav_dur(work / f"line{i}.wav")
-        starts.append(round(t, 3)); ends.append(round(t + d, 3))
-        t += d + (V3.PAUSE if i == len(texts) - 2 else (0.55 if i == 0 else gap))      # a beat after the one-line story, then the full news
-    total = round(ends[-1] + 0.35, 3)      # owner 13 Dec: the reel ends 0.35 s after the follow line
-    end_t = round(max(ends[-2] + 0.12, total - end_card_s()), 3)      # the end card at most end_card_s (1.8 s); the follow line may start before it
+        if not spec.get("_short_end"):
+                english_outro(work, len(texts) - 1, vs.get("outro_voice", "en-IN-PrabhatNeural") if used else "en-IN-NeerjaNeural")
+
+
+def _main_rest(spec, sents, texts, starts, ends, total, end_t, work, out_mp4, names, page_key):
+    """the reel from the finished voice lines: subtitles, pictures, sound, page, frames (unchanged from main before 22 Dec)"""
+    short_end = spec.get("_short_end", "")
     V3.CHIME_T = end_t
     R.make_voice_track(work, texts, starts, total)
     for i, s in enumerate(sents):

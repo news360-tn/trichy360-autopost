@@ -18,7 +18,7 @@
   "first_comment_note": "owner 15 Dec: back ON, short (source + link, date, one short line for sensitive news, DM line). owner 19 Nov: every news post gets the page's own first comment, made automatically (no approval) - source paper + article link, news date, why the page shares news, corrections / objections by DM (post.py SOURCE_COMMENT)",
   "location_tags": true,
   "reel_design": "v4",
-  "news_ticker": true, "reel_designs": {
+  "news_ticker": false, "reel_designs": {
       "A": {
           "letter": "A",
           "name": "Classic Full",
@@ -35,24 +35,24 @@
           "letter": "C",
           "name": "Green Full",
           "ta": "முழுப் படம், பச்சை-ஆரஞ்சு தலைப்பு",
-          "on": true
+          "on": false
       },
       "D": {
           "letter": "D",
           "name": "White Band",
           "ta": "மேல் கீழ் வெள்ளை band, நடுவில் படம்",
-          "on": true
+          "on": false
       },
       "E": {
           "letter": "E",
           "name": "Red Band",
           "ta": "மேல் கீழ் சிவப்பு band, நடுவில் படம்",
-          "on": true
+          "on": false
       },
       "PCUT": {"letter": "H", "name": "Power Cut", "ta": "மின் தடை செய்திக்கு மட்டும்: மஞ்சள்-கருப்பு எச்சரிக்கை, பகுதிகள் ticker", "on": true}
   },
-  "reel_rotation": ["A", "FULL", "FULLG", "D", "E"],
-  "reel_rotation_note": "owner 18 Dec: reels alternate these designs (never the same twice in a row); a power cut stays A",
+  "reel_rotation": ["A", "FULL"],
+  "reel_rotation_note": "owner 22 Dec: only the two designs that read as NEWS take turns - A (big headline on the picture) and FULL (yellow headline box); FULLG (green), D and E (small headline low in the frame, under Instagram's caption, weak cover in the grid) are off. A power cut stays A. (was: owner 18 Dec: reels alternate these designs (never the same twice in a row); a power cut stays A)",
   "reel_ai_tag": true,
   "reel_ai_tag_note": "owner 11 Dec: a small 'AI Illustration' label under the logo on news reels whose picture the AI made (the picture's link carries #ai); real photos, the owner's pictures and the plain background never get it. false switches it off.",
   "reel_voice": {
@@ -78,9 +78,9 @@
   "reel_max_seconds": 45,
   "reel_length_note": "owner 20 Dec: news reels are 40-45 s, 45 s at most (shorter does not look good): script 60-66 words; reel_max_seconds 45 = the voice is read a little faster when a reel would run longer. A POWER CUT is not held to any length: every area name must be read (power_cut)",
   "power_cut": {
-    "note": "owner 20 Dec (Power cut must mention all area name; then: powercut news max 90): a power-cut reel reads EVERY area name and runs at most max_seconds 88 (Facebook takes 90 s) - no word limit for the writer and no sentence is ever dropped for length: a notice longer than script_max_words is split into one reel per group of substations (cutsplit.pack_subs), and a long AI-written story is read faster (reel4.fit_max, at most 1.45x) to fit 88 s. {} = normal limits",
-    "max_seconds": 88,
-    "script_max_words": 130
+    "note": "owner 22 Dec: EVERY reel is 45 s at most, a power cut too. Every area is still given: all areas on screen in a paged panel (reel4 cut_pages), the full list in the caption (post.fit_caption never cuts it mid-list); the voice reads the place, day, date, time, reason, each substation and its first areas ('... உள்ளிட்ட பகுதிகள்') within script_max_words. (was: owner 20 Dec (Power cut must mention all area name; then: powercut news max 90): a power-cut reel reads EVERY area name and runs at most max_seconds 88 (Facebook takes 90 s) - no word limit for the writer and no sentence is ever dropped for length: a notice longer than script_max_words is split into one reel per group of substations (cutsplit.pack_subs), and a long AI-written story is read faster (reel4.fit_max, at most 1.45x) to fit 88 s. {} = normal limits)",
+    "max_seconds": 45,
+    "script_max_words": 62, "split_words": 400
   },
   "selection": {
     "note": "owner 31 Oct: only news Instagram users watch is written - recipes / health and building tips / editorials, awareness days, awards, trophies, tenders, walkouts, tributes are not (research_free/collect.py low_interest). Power cuts and urgent news always. false = off",

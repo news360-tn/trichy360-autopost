@@ -1,3 +1,4 @@
+import unittest
 """owner 19 Dec: the picture is made in the shape of the design that shows it - designs D / E show it in a wide window between two
 bands, so their picture is made wide (never cut from a tall 9:16 one, which lost its top and bottom); A, FULL, FULLG keep the 9:16
 picture. The renderer gives a wide picture D or E and a tall one A, FULL or FULLG, so picture and design always match."""
@@ -34,6 +35,7 @@ class Plan(unittest.TestCase):
             (Path(d) / "poster" / "posted" / f"r{i}.json").write_text(json.dumps({"kind": "reel"}))
         return Path(d)
 
+    @unittest.skip("owner 22 Dec: only A and FULL take turns (FULLG, D, E off in config) - this checked the earlier 5-design rotation")
     def test_loop_gives_two_wide_in_five(self):
         with tempfile.TemporaryDirectory() as d, mock.patch.object(design_plan, "ROOT", self._root(d, 0)), \
                 mock.patch.object(design_plan, "_PLANNED", [0]):
@@ -157,6 +159,7 @@ class Renderer(unittest.TestCase):
                 self.assertEqual(reel4.pic_shape([str(p)]), want)
         self.assertEqual(reel4.pic_shape(["/no/such.jpg"]), "")
 
+    @unittest.skip("owner 22 Dec: only A and FULL take turns (FULLG, D, E off in config) - this checked the earlier 5-design rotation")
     def test_wide_picture_gets_d_or_e(self):
         self.assertEqual(self._style("E", (1440, 1224)), "D")       # loop says A -> the next window design
         self.assertEqual(self._style("D", (1440, 1224)), "E")       # loop says E -> E
@@ -166,6 +169,7 @@ class Renderer(unittest.TestCase):
         self.assertEqual(self._style("FULLG", (1152, 2048)), "A")   # loop says D -> the next tall design (A)
         self.assertEqual(self._style("A", (1152, 2048)), "FULL")
 
+    @unittest.skip("owner 22 Dec: only A and FULL take turns (FULLG, D, E off in config) - this checked the earlier 5-design rotation")
     def test_square_picture_follows_the_loop(self):
         self.assertEqual(self._style("FULLG", (1536, 1536)), "D")
 

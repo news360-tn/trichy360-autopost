@@ -261,6 +261,7 @@ def age_hours(row):
     return 0.0
 
 
+REEL_MAX_S = 46.0      # owner 22 Dec: every reel at most 45 s (the reel is made to 45 s; 1 s for the encoder's rounding)
 LAST_REEL_META = {}
 
 
@@ -1139,11 +1140,30 @@ def clean_caption(row):
         extra = set(tags[30:])
         cap = "\n".join(" ".join(w for w in l.split() if w not in extra) for l in lines)
     import verify      # 29 Oct: this name was not imported here - every post job crashed (NameError) from 13:00 UTC
-    cap = verify.clean_text(cap)[:2150]      # owner 29 Oct: letters of other scripts fixed in the caption too
+    cap = fit_caption(_drop_optional(verify.clean_text(cap), 2150), 2150)      # owner 29 Oct: letters of other scripts fixed; owner 22 Dec: no hard cut - hashtags and source stay
     if not cap.strip():
         cap = (row.get("headline_ta") or "") + "\n" + (row.get("location") or "")
     row["caption"] = cap.strip()
     return cap != orig
+
+
+CAP_OPTIONAL = re.compile(r"^\s*(?:📢|👥|💡|🔔|👉|🙏)|Follow|பின்தொடர|Tag பண்ண|ஷேர் பண்ண")
+
+
+def _drop_optional(cap, most=2150):
+    """owner 22 Dec (Trichy RN-505: 111 areas, the caption was cut at 2150 letters - no hashtags, list cut mid-word): before any cut, a long
+    caption drops its optional lines (share / tag / follow asks) so the area list keeps as many names as possible; fit_caption() then
+    cuts at a whole item and keeps the hashtags, the source and the legal lines"""
+    if ig_len(cap) <= most:
+        return cap
+    lines = cap.split("\n")
+    for i in range(len(lines) - 1, 0, -1):
+        if ig_len("\n".join(lines)) <= most:
+            break
+        keep = lines[i].lstrip().startswith(("#", "\u2696", "\U0001F499", "📰")) or lines[i] == AI_LINE or "AI மூலம்" in lines[i]
+        if CAP_OPTIONAL.search(lines[i]) and not keep:      # the AI line, legal lines, source and hashtags always stay
+            lines.pop(i)
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(lines))
 
 
 def check_text(row, spec):
@@ -1497,7 +1517,7 @@ def final_caption(row):
         line = f"📰 Source: {src_full}" + (f": {sourcelink.shown(src)}" if src.startswith("http") else "")
         # owner 13 Dec: the link always stays - a too-long caption is cut in its news text instead (fit_caption keeps the tail)
         cap = cap.rstrip() + "\n\n" + line
-    return fit_caption(cap)
+    return fit_caption(_drop_optional(cap, CAPTION_LIMIT))      # owner 22 Dec: share / tag / follow lines go before any area
 
 
 CAPTION_LIMIT = 2190      # Instagram refuses a caption over 2,200 (counted in UTF-16 units: an emoji counts 2)
@@ -3815,14 +3835,14 @@ def run_story_page(row, page):
                 for shrink in range(4):      # owner 28 Oct: too long -> the script is shortened automatically, the story is never held for length
                     mp4 = render_reel(row, spec, images, work, voice_file)
                     pc_ = is_power_cut(row) or bool(CUT_WORDS.search(" ".join(str(row.get(k) or "") for k in ("headline_ta", "headline_en", "category"))))
-                    probs = verify.check_reel(mp4, [x["say"] for x in rs["sentences"]] + [rs["outro"]["say"]], 180 if pc_ else 90)      # owner 20 Dec: a power cut reads every area
+                    probs = verify.check_reel(mp4, [x["say"] for x in rs["sentences"]] + [rs["outro"]["say"]], REEL_MAX_S)      # owner 22 Dec: every reel, a power cut too, 45 s at most
                     dur = verify.reel_duration(mp4)
-                    if pc_ or not (probs and dur > 90 and not voice_file and all("outside 10-90" in p for p in probs)):
-                        break      # owner 20 Dec: a power cut never loses a sentence (an area name) for length
-                    shorter, dropped = shorten_script_detail(row.get("reel_script") or "", 84.0 / dur)
+                    if is_power_cut(row) or not (probs and dur > REEL_MAX_S and not voice_file and all(f"outside 10-{REEL_MAX_S:.0f}" in p for p in probs)):
+                        break      # a power cut never loses a sentence: reel/reel4.py reads its lead areas, the screen panel and the caption keep every area
+                    shorter, dropped = shorten_script_detail(row.get("reel_script") or "", (REEL_MAX_S - 4.0) / dur)
                     if shorter == row.get("reel_script"):
                         break
-                    log(f"reel {dur:.1f}s is longer than 90 s: script shortened from {len(row.get('reel_script') or '')} to {len(shorter)} characters")
+                    log(f"reel {dur:.1f}s is longer than {REEL_MAX_S:.0f} s: script shortened from {len(row.get('reel_script') or '')} to {len(shorter)} characters")
                     for x in dropped:
                         log("   sentence moved to the caption only:", x[:120])
                     caption = add_to_caption(caption, dropped)      # owner 2 Nov: every fact stays available (the caption has the full news)
@@ -3831,7 +3851,7 @@ def run_story_page(row, page):
                     checks.append(f"reel script shortened automatically (was {dur:.0f} s)")
                 if probs:
                     return fail(row, "reel", "Reel check failed: " + "; ".join(probs))
-                checks.append("reel 1080x1920, 10-90 s (a power cut up to 180 s), voice present and fully pronounceable")
+                checks.append(f"reel 1080x1920, 10-{REEL_MAX_S:.0f} s, voice present and fully pronounceable")
                 cov = mp4.with_name(mp4.stem + "_cover.jpg")
                 reel_cover = cov if cov.exists() else None
                 if not reel_cover:

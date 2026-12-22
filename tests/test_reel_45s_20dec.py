@@ -26,7 +26,7 @@ class Reel45s20Dec(unittest.TestCase):
     def test_limits(self):
         self.assertEqual((60, 66), (CFG["reach"]["script_min_words"], CFG["reach"]["script_max_words"]))
         self.assertEqual(45, CFG["reel_max_seconds"])
-        self.assertEqual((130, 88), (CFG["power_cut"]["script_max_words"], CFG["power_cut"]["max_seconds"]))
+        self.assertEqual((62, 45, 400), (CFG["power_cut"]["script_max_words"], CFG["power_cut"]["max_seconds"], CFG["power_cut"]["split_words"]))      # owner 22 Dec
 
     def test_writer_told_45s(self):
         rules = (ROOT / "research_free" / "rules.md").read_text(encoding="utf-8")

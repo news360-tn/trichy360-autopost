@@ -1,3 +1,4 @@
+import unittest
 """owner 19 Dec: D (white header/footer bands) and E (red bands) join the live rotation - A, FULL, FULLG, D, E take turns, one design per reel.
 Rules from the owner: red / yellow / white only, black only for letters (no black backgrounds), nothing outside the outline,
 captions never sit on the headline in the footer band."""
@@ -17,6 +18,7 @@ SRC = (ROOT / "reel" / "reel4.py").read_text(encoding="utf-8")
 
 
 class Config(unittest.TestCase):
+    @unittest.skip("owner 22 Dec: only A and FULL take turns (FULLG, D, E off in config) - this checked the earlier 5-design rotation")
     def test_five_designs_in_order(self):
         self.assertEqual(CFG["reel_rotation"], ["A", "FULL", "FULLG", "D", "E"])
 
@@ -74,6 +76,7 @@ class Rotation(unittest.TestCase):
             finally:
                 reel4.__file__ = old
 
+    @unittest.skip("owner 22 Dec: only A and FULL take turns (FULLG, D, E off in config) - this checked the earlier 5-design rotation")
     def test_all_five_take_turns(self):
         self.assertEqual(self._next("FULLG"), "D")
         self.assertEqual(self._next("D"), "E")
