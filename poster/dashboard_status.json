@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T11:07:39+00:00",
+ "updated": "2026-12-22T11:09:49+00:00",
  "day": "2026-12-22",
  "ready": 3,
  "pages": {
@@ -152,7 +152,7 @@
     "keys": true
    },
    "written_today": {
-    "written": 6,
+    "written": 7,
     "posted": 0,
     "waiting": 3,
     "not_posting": [
@@ -167,6 +167,10 @@
      {
       "id": "RN-637",
       "why": "held: voice script too short (58 words, needs 60+ for 40-45 s) - rewritten with every key fact"
+     },
+     {
+      "id": "RN-647",
+      "why": "known issue guilt_word_before_verdict: caption calls a person guilty before any court verdict ('குற்றவாளிகளைப்') - write கைது செய்யப்பட்டவர் / குற்றம் சாட்டப்பட"
      }
     ]
    }
