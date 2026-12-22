@@ -88,34 +88,34 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-22 | `d7a0e56` | Design phase 2, more calm music, carousel fixes, per-page pick weight (owner 22 Dec) |
-| 2026-12-22 | `27bc483` | Pick and post by the learned score (owner 22 Dec) |
-| 2026-12-22 | `019442f` | Power cut: night hold to 05:45, day word from the cut's own date, many-substation notices fit 45 s; review fixes |
-| 2026-12-22 | `afdfba0` | Power cut: own AI picture per notice, best-known areas first, slower voice, music from 0 s; hook and sound tuned |
-| 2026-12-22 | `c8f706f` | Every reel 45 s at most; power cut: every area on screen in a paged panel, lead areas on the cover, voice trimmed to 45 s |
-| 2026-12-22 | `6487351` | stories shared / Instagram pause |
-| 2026-12-22 | `80f6d06` | stories shared / Instagram pause |
-| 2026-12-22 | `6ec8253` | powercut: notices written |
-| 2026-12-22 | `1acf5f1` | autofix: corrected held news |
-| 2026-12-22 | `7422f35` | stories shared / Instagram pause |
-| 2026-12-22 | `c0dbe7b` | stories shared / Instagram pause |
-| 2026-12-22 | `f0d0016` | stories shared / Instagram pause |
-| 2026-12-22 | `44c3a39` | stories shared / Instagram pause |
-| 2026-12-22 | `fb82793` | stories shared / Instagram pause |
-| 2026-12-22 | `92e192d` | stories shared / Instagram pause |
-| 2026-12-22 | `3e4e1ef` | stories shared / Instagram pause |
-| 2026-12-22 | `b12ae7c` | powercut: notices written |
-| 2026-12-22 | `5047eec` | stories shared / Instagram pause |
-| 2026-12-22 | `2394fea` | stories shared / Instagram pause |
-| 2026-12-22 | `da58abf` | stories shared / Instagram pause |
-| 2026-12-22 | `4c5c3b4` | pick: written and posted |
-| 2026-12-22 | `0e1916b` | pick: picked news saved |
-| 2026-12-22 | `c302d04` | stories shared / Instagram pause |
-| 2026-12-22 | `e1121a6` | autofix: corrected held news |
-| 2026-12-22 | `017406e` | stories shared / Instagram pause |
-| 2026-12-22 | `faeb274` | pick: picked news saved |
-| 2026-12-22 | `6794fc6` | pick: list sent |
-| 2026-12-22 | `f41e1da` | stories shared / Instagram pause |
-| 2026-12-22 | `9f045c7` | stories shared / Instagram pause |
-| 2026-12-22 | `0da443c` | stories shared / Instagram pause |
+| 2026-12-22 | `b95796f` | Power cut night hold off (night posts get the most views); caption search line on line 2 (owner 22 Dec) |
+| 2026-12-22 | `9194a32` | stories shared / Instagram pause |
+| 2026-12-22 | `28597bd` | powercut: notices written |
+| 2026-12-22 | `fec0b56` | stories shared / Instagram pause |
+| 2026-12-22 | `f3ba09c` | facebook RN-648 |
+| 2026-12-22 | `9bb3a76` | posted RN-648 |
+| 2026-12-22 | `4cf78ca` | stories shared / Instagram pause |
+| 2026-12-22 | `7227273` | pick: written and posted |
+| 2026-12-22 | `9421222` | pick: picked news saved |
+| 2026-12-22 | `09ebed5` | stories shared / Instagram pause |
+| 2026-12-22 | `94b66df` | stories shared / Instagram pause |
+| 2026-12-22 | `b317b66` | pick: picked news saved |
+| 2026-12-22 | `807acbd` | pick: list sent |
+| 2026-12-22 | `5994aab` | stories shared / Instagram pause |
+| 2026-12-22 | `efe531d` | stories shared / Instagram pause |
+| 2026-12-22 | `8ba4b6d` | powercut: notices written |
+| 2026-12-22 | `323d779` | autofix: corrected held news |
+| 2026-12-22 | `4a4fbf3` | facebook RN-645 |
+| 2026-12-22 | `130e35f` | posted RN-645 |
+| 2026-12-22 | `807e378` | stories shared / Instagram pause |
+| 2026-12-22 | `846b1d0` | stories shared / Instagram pause |
+| 2026-12-22 | `05c1cea` | stories shared / Instagram pause |
+| 2026-12-22 | `026e35e` | stories shared / Instagram pause |
+| 2026-12-22 | `f71dd7c` | stories shared / Instagram pause |
+| 2026-12-22 | `6507a96` | stories shared / Instagram pause |
+| 2026-12-22 | `0ebeee0` | powercut: notices written |
+| 2026-12-22 | `79d6faa` | stories shared / Instagram pause |
+| 2026-12-22 | `0066de7` | stories shared / Instagram pause |
+| 2026-12-22 | `7d5c437` | stories shared / Instagram pause |
+| 2026-12-22 | `12f5f41` | autofix: corrected held news |
 <!-- recent-changes:end -->
