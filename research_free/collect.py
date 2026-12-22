@@ -956,6 +956,10 @@ def owner_cut_pool(st):
         import cutshare
         if not cutshare.is_cut(st):
             return False
+        sys.path.insert(0, str(HERE.parent / "poster"))
+        import powercut_pics
+        if not powercut_pics.enabled():      # owner 22 Dec: own_pictures off -> the notice gets its own AI picture here
+            return False
         return any((HERE.parent / "reel" / "assets" / "powercut").glob("*.jpg"))
     except Exception:
         return False

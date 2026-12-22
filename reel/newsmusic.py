@@ -78,13 +78,16 @@ def cfg(path=None):
     return c
 
 
+ARREST = re.compile(r"கைது|சிறை|தண்டனை|arrest|jailed|sentenced", re.I)
+
+
 def mood_for(text):
     """the mood of a news from its category / headline / script: power cut = alert, death = gentle (always low), crime / accident =
     serious, camp / jobs / scheme = info, the rest = calm"""
     t = str(text or "")
     if POWER.search(t):
         return "alert"
-    if DEATH.search(t):
+    if DEATH.search(t) and not ARREST.search(t):      # owner 22 Dec (audit): "கொலை வழக்கில் ... கைது" is a crime story, not a mourning one
         return "gentle"
     if SERIOUS.search(t):
         return "serious"
@@ -338,6 +341,8 @@ def user_bed(total, mood, var=0, news_id=None):
         y = np.frombuffer(r.stdout, dtype="<f4").astype(float)
         if mood != "alert":      # owner 20 Dec: no silent start under the headline (power cut keeps its own intro)
             y = y[lead_silence(y):]
+        else:      # owner 22 Dec (audit): the power-cut track's intro is 5.5 s at -45 dB - the cover played in silence; same track, from its
+            y = y[max(0, lead_silence(y, -30.0) - int(0.3 * SR)):]      # first beat (0.3 s before the music comes in)
         if len(y) < SR:
             return None
         n = int(total * SR)

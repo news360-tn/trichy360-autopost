@@ -237,8 +237,24 @@ def build_open(words, mood="calm"):
     return _norm(y, 0.95)
 
 
-def opening(fx="slam", mood="calm", cut=False, words=0):
-    """the sound under the first second, as one array (starts at t=0)"""
+def opening(fx="slam", mood="calm", cut=False, words=0, breaking=False):
+    """the sound under the first second, as one array (starts at t=0); owner 22 Dec: breaking=True (the reel shows the BREAKING tag)
+    lays the TV breaking-news jingle (CC0, reel/music/sfx/news*) under the way in"""
+    y = _opening(fx, mood, cut, words)
+    if breaking and not cut and mood != "alert":
+        jn = user_sound("news")
+        if jn is not None:
+            jn = jn[:int(2.6 * SR)].copy()      # 2.6 s, faded out over its last 0.9 s - the hook's voice stays clear
+            f = min(len(jn), int(0.9 * SR))
+            jn[len(jn) - f:] *= np.linspace(1, 0, f)
+            out = np.zeros(max(len(y), len(jn)))
+            out[:len(y)] += y
+            out[:len(jn)] += jn * (0.35 if mood == "gentle" else 0.6)
+            return _norm(out, 0.95)
+    return y
+
+
+def _opening(fx="slam", mood="calm", cut=False, words=0):
     if mood == "gentle":
         return _get("swell", swell) * 0.5
     fx = fx if fx in FX_KINDS else "slam"
@@ -303,7 +319,7 @@ def marks(total, taps=(), dings=(), mood="calm"):
     return y
 
 
-def add(work, total, fx="slam", mood="calm", cut=False, gain=0.42, taps=(), dings=(), words=0):
+def add(work, total, fx="slam", mood="calm", cut=False, gain=0.42, taps=(), dings=(), words=0, breaking=False):
     """mix the opening effect (and the caption / fact marks) into work/mix.wav in place; returns a short report, or '' when off / failed"""
     if not on():
         print("news sound effects off")
@@ -312,7 +328,7 @@ def add(work, total, fx="slam", mood="calm", cut=False, gain=0.42, taps=(), ding
         work = Path(work)
         mix = work / "mix.wav"
         y = np.zeros(int(total * SR))
-        o = opening(fx, mood, cut, words)[:len(y)]
+        o = opening(fx, mood, cut, words, breaking)[:len(y)]
         y[:len(o)] += o
         if taps or dings:
             y += marks(total, taps, dings, mood) / gain * 0.42
@@ -324,7 +340,7 @@ def add(work, total, fx="slam", mood="calm", cut=False, gain=0.42, taps=(), ding
         subprocess.run([FF(), "-y", "-loglevel", "error", "-i", str(mix), "-i", str(f), "-filter_complex", af, "-map", "[m]",
                         "-ar", str(SR), str(tmp)], check=True)
         tmp.replace(mix)
-        rep = f"news sound effects: {('soft swell' if mood == 'gentle' else fx)}{' + power-cut zap' if cut else ''}"
+        rep = f"news sound effects: {('soft swell' if mood == 'gentle' else fx)}{' + power-cut zap' if cut else ''}{' + breaking jingle' if breaking and not cut else ''}"
         print(rep)
         return rep
     except Exception as e:

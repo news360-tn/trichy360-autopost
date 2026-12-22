@@ -33,6 +33,8 @@ CSS = """
  gap:14px;padding:6px 24px 0;border-radius:12px;box-shadow:0 8px 22px rgba(0,0,0,.45);opacity:0;white-space:nowrap;box-sizing:border-box;height:66px}
 #lvbrk.row{height:58px;font-size:34px}
 #lvbrk i{width:18px;height:18px;border-radius:50%;background:#fff;margin-top:-6px}
+#lvbrk{overflow:hidden}
+#lvbrk b{position:absolute;top:0;bottom:0;width:70px;left:-90px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);pointer-events:none}
 #lvmap{position:absolute;left:64px;top:944px;height:212px;max-width:880px;z-index:23;background:rgba(8,12,28,.86);border-radius:24px;
  padding:12px 30px 12px 14px;box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 0 3px #FFD233;display:flex;align-items:center;gap:20px;opacity:0;
  box-sizing:border-box;transform-origin:0 0}
@@ -61,11 +63,14 @@ window.renderAt=function(t){
     const h=box(hook), y=h.top-82;
     brk.className=''; brk.style.right='auto'; brk.style.left=h.left+'px'; brk.style.top=y+'px';
     brk.style.opacity=(y>=p.bottom+10)?(1-cl((t-(X.hook_end-0.25))/0.25)):0;
+    brk.style.clipPath='inset(0 '+(100-100*ez(cl(t/0.22))).toFixed(1)+'% 0 0)';      /* owner 22 Dec: TV-style wipe in from the left */
    }else{                  /* then small at the end of the place row - only when the place name leaves room */
     brk.className='row'; brk.style.left='auto'; brk.style.right='64px'; brk.style.top=(p.top+(p.height-brk.offsetHeight)/2)+'px';
     brk.style.opacity=(live&&!$('ailbl')&&p.right+24<=1080-64-brk.offsetWidth)?ez((t-X.hook_end)/0.3):0;
    }
    brk.querySelector('i').style.opacity=(Math.floor(t*2.5)%2)?1:0.3;
+   if(t>=X.hook_end) brk.style.clipPath='none';
+   const gl=brk.querySelector('b'); if(gl) gl.style.left=(((t%1.6)/1.6)*(brk.offsetWidth+180)-90).toFixed(1)+'px';      /* a light sweep, as on TV */
   }
   if(map){
    const a=X.map_a, b=X.map_b;
@@ -172,7 +177,7 @@ def add(page_html, spec):
             out = out[:a] + json.dumps(D, ensure_ascii=False).replace("</", "<\\/") + out[b:]
         extra = ""
         if serious(spec):
-            extra += '<div id="lvbrk"><i></i>BREAKING</div>'
+            extra += '<div id="lvbrk"><i></i>BREAKING<b></b></div>'
         hook_end, end_t = float(D["hook_end"]), float(D["end_t"])
         map_a = round(hook_end + 0.3, 2)
         map_b = round(min(map_a + MAP_S, end_t - 0.3, (float(D["sum_a"]) - 0.15) if D.get("rows") and D.get("sum_a") else 1e9), 2)

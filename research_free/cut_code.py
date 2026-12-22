@@ -24,6 +24,15 @@ for _d in (HERE, HERE.parent / "poster"):
 
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 SCENE = "A TNEB lineman working on an electric pole during a scheduled maintenance shutdown, shops with lights off."
+SCENES = (      # owner 22 Dec: each notice its own picture (the same pictures on every power cut lost the views) - one is picked per notice
+    SCENE,
+    "Two electricity board workers in safety helmets on a bucket lift repairing high-tension lines above a busy South Indian town road, morning light.",
+    "A South Indian electricity substation with transformers and steel towers, a maintenance crew walking inside, clear daylight, wide shot.",
+    "A quiet South Indian market street at midday with shop lights and fans switched off, shopkeepers waiting outside, power lines overhead.",
+    "Close view of a lineman's gloved hands fixing a cable on a concrete electric pole, a Tamil Nadu town in soft focus behind.",
+    "A residential lane in a Tamil Nadu town with houses, a ceiling fan stopped in a window, an electricity pole with workers on ladders.",
+    "Rural Tamil Nadu farmland with an electric line crossing coconut groves, a TNEB jeep parked below and workers checking the line.",
+)
 NOTE = "notice (code writer, no AI text)"
 KEEP_REFUSED = re.compile(r"^(stale|duplicate|already)|another district|not this district|not Trichy|not news: the draft tells another story", re.I)
 
@@ -55,12 +64,19 @@ def _page_key(d):
     return d
 
 
+def scene_for(fixed):
+    """one of SCENES, picked from the notice's place and headline (the same notice always gets the same scene)"""
+    import zlib
+    key = f"{fixed.get('location') or ''}|{fixed.get('headline_en') or ''}".encode("utf-8")
+    return SCENES[zlib.crc32(key) % len(SCENES)]
+
+
 def _draft(fixed):
     spec = fixed.get("slides_spec")
     spec = json.loads(spec) if isinstance(spec, str) else spec
     return {"tamil_headline": fixed["headline_ta"], "english_headline": fixed["headline_en"], "category": "மின் தடை",
             "location": fixed.get("location") or "", "importance": "High", "scope": "district", "slides_spec": spec,
-            "reel_script": fixed["reel_script"], "caption": fixed["caption"], "scenes": [SCENE], "_code_writer": True}
+            "reel_script": fixed["reel_script"], "caption": fixed["caption"], "scenes": [scene_for(fixed)], "_code_writer": True}
 
 
 def drafts(art, allnews, district, today=None, recent=None):

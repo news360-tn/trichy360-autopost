@@ -367,8 +367,11 @@ def build_audio(work, starts, shots, sents, total):
     """voice + a soft whoosh on each camera cut + a pop on each fact sticker (no music; add Tamil music in the Instagram app)."""
     parts, labels = [], []
     k = 0
-    for s in shots[1:]:
-        if s["a"] < total - 1:
+    last, prev_img = -9.0, (shots[0].get("img") if shots else None)
+    for s in shots[1:]:      # owner 22 Dec (audio audit: about 20 whooshes a reel) - only when a NEW picture comes in, 4 s apart at least
+        new_pic, prev_img = s.get("img") != prev_img, s.get("img")
+        if s["a"] < total - 1 and new_pic and s["a"] - last >= 4.0:
+            last = s["a"]
             parts.append(f"anoisesrc=d=0.4:c=pink:a=0.5,bandpass=f=1800:w=1500,afade=t=in:d=0.2,afade=t=out:st=0.2:d=0.2,adelay={int(max(0,s['a']-0.2)*1000)}|{int(max(0,s['a']-0.2)*1000)}[w{k}]")
             labels.append(f"[w{k}]"); k += 1
     n_cut = k

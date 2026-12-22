@@ -20,10 +20,10 @@ class HookBuild(unittest.TestCase):
             return {"story": f"RN-{n}", "cat": "மின் தடை", "mini": "நாளை மின்தடை", "hook": ["நாளை மின்தடை"]}
         return {"story": f"RN-{n}", "cat": "விளையாட்டு", "mini": "மாவட்ட கபடி போட்டி", "hook": ["மாவட்ட கபடி போட்டி"]}
 
-    def test_every_other_news(self):
-        got = [reel4.hook_fx(self.spec(n)) for n in range(20)]
-        self.assertEqual(got[0::2], ["build"] * 10)
-        self.assertEqual(set(got[1::2]), {"slam", "whoosh", "type", "flash", "rise"})
+    def test_every_other_news(self):      # owner 22 Dec: "build" on 3 of every 4 news; the 4th turns through the others
+        got = [reel4.hook_fx(self.spec(n)) for n in range(40)]
+        self.assertEqual([g for i, g in enumerate(got) if i % 4 != 3], ["build"] * 30)
+        self.assertEqual(set(got[3::4]), {"slam", "whoosh", "type", "flash", "rise"})
 
     def test_power_cut_same(self):
         self.assertEqual({reel4.hook_fx(self.spec(n, True)) for n in range(10)}, {"whoosh"})

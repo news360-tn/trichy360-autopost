@@ -76,7 +76,7 @@ class Labels(unittest.TestCase):
 
 class HookEffects(unittest.TestCase):
     def test_turns(self):
-        got = {reel4.hook_fx({"story": f"RN-{i}"}) for i in range(100, 110)}
+        got = {reel4.hook_fx({"story": f"RN-{i}"}) for i in range(100, 140)}      # owner 22 Dec: "build" on 3 of 4, the 4th turns
         self.assertEqual(got, set(reel4.HOOK_FX))
 
     def test_done_before_the_cover(self):

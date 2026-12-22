@@ -516,9 +516,28 @@ def safe_rate(rate, lo=-20, hi=30):
     return f"{max(lo, min(hi, int(m.group(1)))):+d}%"
 
 
-def edge_lines(work, texts, voice="ta-IN-ValluvarNeural", rate="+8%", pitch="+0Hz"):
-    """preview voice: edge-tts per line (numbers and abbreviations prepared exactly like the real voice)"""
+def line_prosody(i, n, text, rate, pitch, shape=True):
+    """owner 22 Dec (voice research: a news reader lifts the opening line and lands the last one): the rate and pitch for line i of n.
+    Line 1 (the hook) a little faster and higher, the last line slower and lower, a long list (3+ commas: areas, items) a little slower so
+    every name is heard; every other line as the page's setting. shape False = every line the same (as before)."""
     rate = safe_rate(rate)
+    m = re.fullmatch(r"([+-]?\d+)Hz", str(pitch or "+0Hz").strip())
+    hz = int(m.group(1)) if m else 0
+    if not shape or n < 2:
+        return rate, f"{hz:+d}Hz"
+    r = int(rate.rstrip("%"))
+    if i == 0:
+        r, hz = r + 4, hz + 3
+    elif i == n - 1:
+        r, hz = r - 6, hz - 3
+    elif str(text).count(",") >= 3:
+        r -= 4
+    return safe_rate(f"{r}%"), f"{max(-20, min(20, hz)):+d}Hz"
+
+
+def edge_lines(work, texts, voice="ta-IN-ValluvarNeural", rate="+8%", pitch="+0Hz", shape=True):
+    """preview voice: edge-tts per line (numbers and abbreviations prepared exactly like the real voice); owner 22 Dec: each line its own
+    rise / fall (line_prosody)"""
     import tts
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "research_free"))
     import names
@@ -528,12 +547,13 @@ def edge_lines(work, texts, voice="ta-IN-ValluvarNeural", rate="+8%", pitch="+0H
         wjs.unlink(missing_ok=True)
         for k in range(4):      # the free voice service fails now and then: try again
             mp3.unlink(missing_ok=True)      # owner 13 Dec: a failed try never leaves an old / half line to be used (a line heard twice)
+            r_, p_ = line_prosody(i, len(texts), t, rate, pitch, shape)
             # owner 27 Nov evening: the voice with its word clock (captions follow the voice); the plain voice when that fails
-            r = subprocess.run([sys.executable, str(Path(__file__).resolve().parent / "edge_words.py"), voice, rate, pitch, say, str(mp3), str(wjs)], timeout=90)
+            r = subprocess.run([sys.executable, str(Path(__file__).resolve().parent / "edge_words.py"), voice, r_, p_, say, str(mp3), str(wjs)], timeout=90)
             if r.returncode == 0 and mp3.exists() and mp3.stat().st_size > 1000:
                 break
             wjs.unlink(missing_ok=True)
-            r = subprocess.run([sys.executable, "-m", "edge_tts", "--voice", voice, f"--rate={rate}", f"--pitch={pitch}", "--text", say, "--write-media", str(mp3)], timeout=90)
+            r = subprocess.run([sys.executable, "-m", "edge_tts", "--voice", voice, f"--rate={r_}", f"--pitch={p_}", "--text", say, "--write-media", str(mp3)], timeout=90)
             if r.returncode == 0 and mp3.exists() and mp3.stat().st_size > 1000:
                 break
             import time; time.sleep(5 * (k + 1))
@@ -1188,9 +1208,9 @@ def hook_fx(spec):
         num = None
     if num is None:
         num = sum(map(ord, str((spec or {}).get("story") or "")))
-    if num % 2 == 0:      # owner 20 Dec (research + our insights): the "build" way in on every other news - its watch time is compared
-        return "build"
-    return HOOK_FX[(num // 2) % 5]
+    if num % 4 != 3:      # owner 22 Dec (audio audit: "build" reels kept +5% watch time) - "build" on 3 of 4 news; the 4th still turns
+        return "build"      # through the others so the comparison goes on (was: every other news, owner 20 Dec)
+    return HOOK_FX[(num // 4) % 5]
 
 
 MINI_FIT_JS = """<script>(function(){const old=window.renderAt,m=document.getElementById('mini');if(!m||!old)return;let base=0;
@@ -1467,6 +1487,7 @@ def cut_box(spec, sents):
 
 
 HARD_MAX_S = 45.0      # owner 22 Dec: EVERY reel (news and power cut) is 45 s at most - config "reel_hard_max_seconds" may only lower it
+HOOK_GAP = 0.3      # owner 22 Dec (audio audit: the 0.55 s pause after the one-line story pushed fact 2 to 5.4 s, past the 5 s hook) - a short beat
 
 
 def max_seconds(spec=None):
@@ -1509,11 +1530,35 @@ def _area_items(say):
     items = [x.strip(" .;:") for x in CUT_ITEM_SPLIT.split(",".join(parts))]
     if items:
         items[0] = re.split(r"(?:வரை|முதல்|மணி|நாளை|இன்று|காரணமாக|மின்தடை)\s+", items[0])[-1].strip(" .;:")
-    return [x for x in items if x and len(x) <= 48 and not re.fullmatch(r"[\d\s./-]+", x)]
+    return [x for x in items if x and 3 <= len(re.sub(r"[\s.]", "", x)) and len(x) <= 48      # owner 22 Dec: a cut-off 'வி' is no area
+            and not re.fullmatch(r"[\d\s./-]+", x)]
 
 
-def cut_groups(sents):
-    """[(substation or '', [areas...]), ...] in the voice's order - every area the notice lists (screen only, before any voice trim)"""
+_FAME = {}
+
+
+def fame_sort(areas):
+    """owner 22 Dec ("which areas should come first"): the best-known areas first - the page's town ranks, then how often our news named
+    them (research_free validate.fame_order, the order the power-cut writer already uses); the notice's order when that is not readable"""
+    areas = list(areas or [])
+    try:
+        rf = str(Path(__file__).resolve().parent.parent / "research_free")
+        if rf not in sys.path:
+            sys.path.insert(0, rf)
+        import validate as _V, cut_template as _T
+        if "counts" not in _FAME:
+            _FAME["counts"] = _T._area_counts()
+        return _V.fame_order(areas, counts=_FAME["counts"])
+    except Exception as e:
+        if "warned" not in _FAME:
+            _FAME["warned"] = 1
+            print("power-cut areas kept in the notice's order:", str(e)[:100])
+        return areas
+
+
+def cut_groups(sents, fame=True):
+    """[(substation or '', [areas...]), ...] in the voice's order - every area the notice lists (screen only, before any voice trim);
+    owner 22 Dec: within each substation the best-known areas first (fame_sort)"""
     groups, name = [], ""
     for x in sents or []:
         say = str((x or {}).get("say") or "")
@@ -1534,7 +1579,7 @@ def cut_groups(sents):
         keep = [a for a in items if a not in seen]
         seen.update(keep)
         if keep:
-            out.append((n, keep))
+            out.append((n, fame_sort(keep) if fame else keep))
     return out
 
 
@@ -1586,6 +1631,7 @@ CUT_PANEL_CSS = """
 #cutp .it{font:800 var(--cfs,38px)/1.3 'NST','CT';color:#fff;white-space:nowrap;overflow:hidden}
 #cutp .it::before{content:"• ";color:#FFD233}
 #cutp .it.w{grid-column:span 2}
+#cutp .ft{font:800 28px/1.2 'NST','CT';color:#FFD233;margin-top:12px;white-space:nowrap;overflow:hidden}
 #cutp .pp{display:none}
 .card{visibility:hidden !important}
 """
@@ -1593,11 +1639,12 @@ CUT_PANEL_JS = """<script>(function(){const old=window.renderAt;const P=__PAGES_
 const E=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const box=document.createElement('div');box.id='cutp';
 box.innerHTML=P.map((p,i)=>'<div class="pp" data-i="'+i+'"><div class="hd"><div class="tt">⚡ மின்தடை பகுதிகள்</div><div class="pg">'+(i+1)+' / '+P.length+'</div></div>'
- +(p.s?'<div class="sb">🏭 '+E(p.s)+' துணை மின் நிலையம்</div>':'')+'<div class="ls">'+p.a.map(a=>'<div class="it'+(a.length>18?' w':'')+'">'+E(a)+'</div>').join('')+'</div></div>').join('');
+ +(p.s?'<div class="sb">🏭 '+E(p.s)+' துணை மின் நிலையம்</div>':'')+'<div class="ls">'+p.a.map(a=>'<div class="it'+(a.length>18?' w':'')+'">'+E(a)+'</div>').join('')+'</div>'
+ +'<div class="ft">'+(i===P.length-1?'📲 உங்கள் பகுதி மக்களுக்கு ஷேர் செய்யுங்கள்':'📌 முழு பட்டியல் கேப்ஷனிலும் உள்ளது')+'</div></div>').join('');
 document.body.appendChild(box);
 const pp=[...box.querySelectorAll('.pp')];
 function fit(){pp.forEach(p=>{p.style.display='block';let fs=38;p.style.setProperty('--cfs',fs+'px');
- while(fs>26&&(box.scrollHeight>520||[...p.querySelectorAll('.it')].some(e=>e.scrollWidth>e.clientWidth+1))){fs-=2;p.style.setProperty('--cfs',fs+'px');}
+ while(fs>26&&(box.scrollHeight>580||[...p.querySelectorAll('.it')].some(e=>e.scrollWidth>e.clientWidth+1))){fs-=2;p.style.setProperty('--cfs',fs+'px');}
  p.style.display='none';});}
 let fitted=false;
 window.renderAt=function(t){old(t);try{const a=D.hook_end,b=D.end_t,on=t>=a&&t<b;
@@ -1638,7 +1685,8 @@ def cut_pages(groups, total_s=38.0):
 def cut_lead_line(groups, most=3):
     """owner 22 Dec: the headline's small box names the lead AREAS (the cover in the grid shows real towns): 'a, b, c + 29 பகுதிகள்'"""
     flat = [a for _, aa in groups for a in aa]
-    lead = [a for a in flat if len(a) <= 18][:most] or flat[:1]
+    best = fame_sort(flat)      # owner 22 Dec: the three best-known areas of the whole notice, whatever substation they are under
+    lead = [a for a in best if len(a) <= 18][:most] or best[:1]
     rest = len(flat) - len(lead)
     return "📍 " + ", ".join(lead) + (f" + {rest} பகுதிகள்" if rest > 0 else "")
 
@@ -1648,7 +1696,7 @@ def fit_max(work, n, lead, gap, limit=None, max_f=None):
     at most 1.2x (owner 22 Dec: max_f; a power cut trims its spoken area list instead - trim_cut_voice)"""
     limit = limit or max_seconds()
     durs = [V3.wav_dur(work / f"line{i}.wav") for i in range(n)]
-    pauses = lead + sum(V3.PAUSE if i == n - 2 else (0.55 if i == 0 else gap) for i in range(n - 1))
+    pauses = lead + sum(V3.PAUSE if i == n - 2 else (HOOK_GAP if i == 0 else gap) for i in range(n - 1))
     total = sum(durs) + pauses + 2.4
     if total <= limit + 0.5:
         return 1.0
@@ -1665,7 +1713,7 @@ def fit_max(work, n, lead, gap, limit=None, max_f=None):
 def voice_total(work, n, lead, gap):
     """the reel's length from the spoken lines (the same sum fit_max uses)"""
     durs = [V3.wav_dur(work / f"line{i}.wav") for i in range(n)]
-    return sum(durs) + lead + sum(V3.PAUSE if i == n - 2 else (0.55 if i == 0 else gap) for i in range(n - 1)) + 2.4
+    return sum(durs) + lead + sum(V3.PAUSE if i == n - 2 else (HOOK_GAP if i == 0 else gap) for i in range(n - 1)) + 2.4
 
 
 def main(spec_path, out_mp4, page_key="trichy"):
@@ -1776,7 +1824,7 @@ def main(spec_path, out_mp4, page_key="trichy"):
     for i in range(len(texts)):
         d = V3.wav_dur(work / f"line{i}.wav")
         starts.append(round(t, 3)); ends.append(round(t + d, 3))
-        t += d + (V3.PAUSE if i == len(texts) - 2 else (0.55 if i == 0 else gap))      # a beat after the one-line story, then the full news
+        t += d + (V3.PAUSE if i == len(texts) - 2 else (HOOK_GAP if i == 0 else gap))      # a beat after the one-line story, then the full news
     total = round(ends[-1] + 0.35, 3)      # owner 13 Dec: the reel ends 0.35 s after the follow line
     end_t = round(max(ends[-2] + 0.12, total - end_card_s()), 3)      # the end card at most end_card_s (1.8 s); the follow line may start before it
     return _main_rest(spec, sents, texts, starts, ends, total, end_t, work, out_mp4, names, page_key)
@@ -1799,11 +1847,29 @@ def _fit_hard(work, n, lead, gap, limit):
         print(f"reel still {total2:.1f}s, over the {limit:.0f}s limit - the posting check will shorten the script")
 
 
+def cut_voice(spec, vs):
+    """owner 22 Dec (power cuts: pages that read the areas slowly and clearly keep their views): a power-cut reel takes config
+    power_cut.voice_rate (edge, default +6%) / power_cut.google_rate (Google, default 1.0) instead of the page's faster news rate"""
+    if not vs or not is_cut_news(spec):
+        return vs
+    try:
+        pc = json.loads((Path(__file__).resolve().parent.parent / "poster" / "config.json").read_text()).get("power_cut") or {}
+    except Exception:
+        pc = {}
+    vs = dict(vs)
+    if vs.get("engine") == "google":
+        vs["rate"] = float(pc.get("google_rate", 1.0))
+    else:
+        vs["rate"] = pc.get("voice_rate", "+6%")
+    return vs
+
+
 def speak(work, spec, texts):
     """the voice lines line0.wav ... (Google Chirp inside the free allowance, else edge-tts, else the local voice) + the English outro"""
     if True:
         vs, _ = pick_voice(spec)      # always Valluvar (free)
         vs = ab_voice(vs, spec.get("story"))      # owner 13 Dec: the A/B voice test when reel_voice.ab is set
+        vs = cut_voice(spec, vs)      # owner 22 Dec: a power cut is read slower, every area clear
         used = ""
         if os.environ.get("PREVIEW_TTS") == "edge" or vs.get("engine") == "edge":
             try:
@@ -1868,8 +1934,13 @@ def _main_rest(spec, sents, texts, starts, ends, total, end_t, work, out_mp4, na
         taps_ = [float(g.get("a")) for g in caps if isinstance(g, dict) and g.get("a") is not None and float(g.get("a")) >= hook_end]
         dings_ = [float(s_["a"]) + 0.1 for s_ in sents if s_.get("fact") and s_.get("a") is not None and float(s_["a"]) >= hook_end]
 
+        try:      # owner 22 Dec: the reel that shows the BREAKING tag (live360.serious) opens with the TV breaking-news jingle
+            brk_ = bool(live360.on() and live360.serious(spec))
+        except Exception:
+            brk_ = False
+
         def _with_fx(work_, total_, _am=_am):
-            newsfx.add(work_, total_, fx_, mood_, cut_, taps=taps_, dings=dings_, words=len(str((spec.get('hook') or [''])[0]).split()))
+            newsfx.add(work_, total_, fx_, mood_, cut_, taps=taps_, dings=dings_, words=len(str((spec.get('hook') or [''])[0]).split()), breaking=brk_)
             _am(work_, total_)
         V3.add_music = _with_fx
     except Exception as e:
