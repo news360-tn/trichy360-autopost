@@ -1,6 +1,6 @@
-08:39:17 1 held news to fix: ['RN-637']
+09:23:27 2 held news to fix: ['RN-639', 'RN-637']
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
   "error": {
     "code": 429,
@@ -11,6 +11,17 @@ fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.5-flash
+ok gemini/gemini-3-flash-preview (23s)
+attempt 1 gemini/gemini-3-flash-preview: 7 problems
+  event place wrong (இடம் தவறு) in tamil_headline: 'மண்ணச்சநல்லூரில்' is where the people in the news live / were going ('திருச்சி மாவட்டம் மண்ணச்சநல்லூரில் வசித்து'); the article says it happened at வெள்ளத்தில் / ஆத்திரத்தில் / பெட்டியில் - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'மண்ணச்சநல்லூரில்' only as 'X-ஐச் சேர்ந்த' in the story
+  event place wrong (இடம் தவறு) in hl1: 'மண்ணச்சநல்லூரில்' is where the people in the news live / were going ('திருச்சி மாவட்டம் மண்ணச்சநல்லூரில் வசித்து'); the article says it happened at வெள்ளத்தில் / ஆத்திரத்தில் / பெட்டியில் - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'மண்ணச்சநல்லூரில்' only as 'X-ஐச் சேர்ந்த' in the story
+  event place wrong (இடம் தவறு) in slides_spec.loc: 'மண்ணச்சநல்லூர்' is where the people in the news live / were going ('திருச்சி மாவட்டம் மண்ணச்சநல்லூரில் வசித்து'); the article says it happened at வெள்ளத்தில் / ஆத்திரத்தில் / பெட்டியில் - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'மண்ணச்சநல்லூர்' only as 'X-ஐச் சேர்ந்த' in the story
+  event place wrong (இடம் தவறு) in 📍 இடம்: 'மண்ணச்சநல்லூர்' is where the people in the news live / were going ('திருச்சி மாவட்டம் மண்ணச்சநல்லூரில் வசித்து'); the article says it happened at வெள்ளத்தில் / ஆத்திரத்தில் / பெட்டியில் - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'மண்ணச்சநல்லூர்' only as 'X-ஐச் சேர்ந்த' in the story
+  event place wrong (இடம் தவறு) in voice sentence 1: 'மண்ணச்சநல்லூரில்' is where the people in the news live / were going ('திருச்சி மாவட்டம் மண்ணச்சநல்லூரில் வசித்து'); the article says it happened at வெள்ளத்தில் / ஆத்திரத்தில் / பெட்டியில் - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'மண்ணச்சநல்லூரில்' only as 'X-ஐச் சேர்ந்த' in the story
+  reel_script has 54 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): சமயபுரம் ('சமயபுரம் : திருச்சி அருகே குடும்ப தகராறில் மனைவியை கழுத்தை அ')
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
   "error": {
     "code": 429,
@@ -24,29 +35,53 @@ fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"
 too large for groq/openai/gpt-oss-20b - skipped for 30 min
 free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
 ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 15 ('கணவரை 15 ஆண்டுகளுக்கு முன் பிரிந்த கமல லோசினிக்கு அதே முகாமை')
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 6 problems
+  event place wrong (இடம் தவறு) in hl1: 'மண்ணச்சநல்லூரில்' is where the people in the news live / were going ('திருச்சி மாவட்டம் மண்ணச்சநல்லூரில் வசித்து'); the article says it happened at வெள்ளத்தில் / ஆத்திரத்தில் / பெட்டியில் - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'மண்ணச்சநல்லூரில்' only as 'X-ஐச் சேர்ந்த' in the story
+  event place wrong (இடம் தவறு) in slides_spec.loc: 'மண்ணச்சநல்லூர்' is where the people in the news live / were going ('திருச்சி மாவட்டம் மண்ணச்சநல்லூரில் வசித்து'); the article says it happened at வெள்ளத்தில் / ஆத்திரத்தில் / பெட்டியில் - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'மண்ணச்சநல்லூர்' only as 'X-ஐச் சேர்ந்த' in the story
+  event place wrong (இடம் தவறு) in voice sentence 1: 'மண்ணச்சநல்லூர்' is where the people in the news live / were going ('திருச்சி மாவட்டம் மண்ணச்சநல்லூரில் வசித்து'); the article says it happened at வெள்ளத்தில் / ஆத்திரத்தில் / பெட்டியில் - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'மண்ணச்சநல்லூர்' only as 'X-ஐச் சேர்ந்த' in the story
+  reel_script has 72 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): சமயபுரம் ('சமயபுரம் : திருச்சி அருகே குடும்ப தகராறில் மனைவியை கழுத்தை அ')
+  known issue guilt_word_before_verdict: script calls a person guilty before any court verdict ('கொள்ளையர்கள்') - write கைது செய்யப்பட்டவர் / குற்றம் சாட்டப்பட்டவர் / மர்ம நபர்கள், and say who says it (போலீசார் தெரிவித்தனர்) - rewrite so it does not happen again
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 3 problems
+  month 'அக்டோபர்' is not in the article (and is not the article's day +-3) - write only dates the article gives
+  event place wrong (இடம் தவறு) in tamil_headline: 'மண்ணச்சநல்லூர்' is where the people in the news live / were going ('திருச்சி மாவட்டம் மண்ணச்சநல்லூரில் வசித்து'); the article says it happened at வெள்ளத்தில் / ஆத்திரத்தில் / பெட்டியில் - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'மண்ணச்சநல்லூர்' only as 'X-ஐச் சேர்ந்த' in the story
+  reel_script has 55 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~3423 tokens, model takes 4096 - not sent
-free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~3423 tokens, model takes 4096 - not sent
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 3 problems
-  The reel_script and slides_spec say the meeting was chaired by 'சென்னை புலனாய்வுத்துறை பாதுகாப்புப் பிரிவு காவல் ஆய்வாளர் பிரபு' presenting him as a Chennai investigation-department officer; the article only names him as 'சென்னை புலனாய்வுத்துறை பாதுகாப்பு பிரிவு காவல் ஆய்வாளர் பிரபு' which is consistent, but the reel_script says 'கோயில் இணை ஆணையர் அலுவலக வளாகத்தில் ... தலைமையில்' correctly; no error here after review, however the slides_spec line 'கோயில் இணை ஆணையர் அலுவலக வளாகத்தில் கூட்டம் நடந்தது' is fine.
-  The slides_spec and reel_script mention 'கோயிலுக்குள் பாதைகள் குறித்து ஆலோசனை' and the caption says 'பக்தர்களின் பாதுகாப்பிற்கு தேவையானவை' - these match the article.
-  The reel_script states the meeting was on 'பக்தர்களின் பாதுகாப்பு', and the headline says 'பக்தர்களுக்குப் பாதுகாப்பு ஏற்பாடுகள் ஆய்வு' - consistent with the article.
-claude rewrite 1 anthropic/claude-haiku-5-5: 3 problems
-  fact-check: The reel_script and slides_spec say the meeting was chaired by 'சென்னை புலனாய்வுத்துறை பாதுகாப்புப் பிரிவு காவல் ஆய்வாளர் பிரபு' presenting him as a Chennai investigation-department officer; the article only names him as 'சென்னை புலனாய்வுத்துறை பாதுகாப்பு பிரிவு காவல் ஆய்வாளர் பிரபு' which is consistent, but the reel_script says 'கோயில் இணை ஆணையர் அலுவலக வளாகத்தில் ... தலைமையில்' correctly; no error here after review, however the slides_spec line 'கோயில் இணை ஆணையர் அலுவலக வளாகத்தில் கூட்டம் நடந்தது' is fine.
-  fact-check: The slides_spec and reel_script mention 'கோயிலுக்குள் பாதைகள் குறித்து ஆலோசனை' and the caption says 'பக்தர்களின் பாதுகாப்பிற்கு தேவையானவை' - these match the article.
-  fact-check: The reel_script states the meeting was on 'பக்தர்களின் பாதுகாப்பு', and the headline says 'பக்தர்களுக்குப் பாதுகாப்பு ஏற்பாடுகள் ஆய்வு' - consistent with the article.
-ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
-  hl1 is 44 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  reel_script has 80 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
-  reel_script has 55 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): மண்ணச்சநல்லூர் ('திருச்சி மாவட்டம், மண்ணச்சநல்லூர் வட்டம், சமயபுரம் மாரியம்மன'); மண்ணச்சநல்லூர் ('தொடர்ந்து கோயிலுக்குள் உள்ளே பாதைகள், தீ தடுப்பு பாதுகாப்பு ')
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~3739 tokens, model takes 4096 - not sent
+proofread skipped: no free model answered: groq allam-2-7b: prompt ~3739 tokens, model takes 4096 - not sent
+viral: caption - சமயபுரம் அருகே குடும்ப தகராறில் மனைவியை கொலை செய்த கணவர் கைது
+09:24:25 RN-639 FIXED - posts with the corrected text: சமயபுரம் அருகே குடும்ப தகராறில் மனைவியை கொலை செய்த கணவர் கைது
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-proofread skipped: no free model answered: every model is paused (gemini/gemini-3.6-flash 21572s, gemini/gemini-3.5-flash 21572s, gemini/gemini-3-flash-preview 21572s, groq/openai/gpt-oss-120b 1772s, groq/qwen/qwen3.8-27b 1772s, groq/openai/gpt-oss-20b 1772s) - tried again in the next round
-viral: caption - சமயபுரம் கோயிலில் பாதுகாப்பு தணிக்கை கூட்டம்
-08:39:46 RN-637 NOT fixed (try 1 of 2 ): still held: held: voice script too short (55 words, needs 60+ for 40-45 s) - rewritten with every key fact
+free models unavailable: no free model answered: every model is paused (gemini/gemini-3-flash-preview 21566s, gemini/gemini-3.6-flash 21542s, gem
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
+  hl1 is 44 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  reel_script has 72 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free fact-check unavailable, using Claude: no free model answered: every model is paused (gemini/gemini-3-flash-preview 21550s, gemini/gemini-3
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 3 problems
+  reel_script and slides_spec say 'Chennai Intelligence Department Security Wing Inspector Prabhu' (சென்னை புலனாய்வுத்துறை பாதுகாப்பு பிரிவு ஆய்வாளர்) and in slide 1 the meeting is held under him, but the article says the meeting was chaired by the Chennai intelligence security wing inspector Prabhu at the temple joint commissioner's office complex - the draft's 'the meeting was held at the joint commissioner office complex' is accurate, but the slide 1 line merges the inspector with the place into a single unclear claim; more importantly the reel_script omits the article's note that the meeting was held under the chair of this officer, which is fine, but the slide lists the Thiruchi deputy ranks incorrectly as 'ஆய்வாளர்' without 'காவல்' in slide 1 (minor)
+  reel_script and slides_spec say 'மண்ணச்சநல்லூர் வட்டாட்சியர்' without the name, and slide 2 names 'வட்டாட்சியர் ரவி' correctly; however the draft's reel_script describes the Mannachanallur official only by role, which is acceptable, but the mixing of the two officials' roles in slide 3 ('இணை ஆணையர் சூரிய நாராயணன், வட்டாட்சியர் ரவி') is not a claim of the article's error
+  slides_spec slide 3 lists 'மின்வாரிய உதவி பொறியாளர் திவ்யா' as 'திவ்யா' without the surname 'ஷெர்லிங்' - a name truncation rather than an error, and the 'தீயணைப்பு, சுகாதாரம், உணவு பாதுகாப்பு உள்ளிட்ட துறை' line is fragmentary and has no clear Tamil meaning as a sentence ('துறை' lacks a complete predicate or subject)
+claude rewrite 2 anthropic/claude-haiku-5-5: 3 problems
+  fact-check: reel_script and slides_spec say 'Chennai Intelligence Department Security Wing Inspector Prabhu' (சென்னை புலனாய்வுத்துறை பாதுகாப்பு பிரிவு ஆய்வாளர்) and in slide 1 the meeting is held under him, but the article says the meeting was chaired by the Chennai intelligence security wing inspector Prabhu at the temple joint commissioner's office complex - the draft's 'the meeting was held at the joint commissioner office complex' is accurate, but the slide 1 line merges the inspector with the place into a single unclear claim; more importantly the reel_script omits the article's note that the meeting was held under the chair of this officer, which is fine, but the slide lists the Thiruchi deputy ranks incorrectly as 'ஆய்வாளர்' without 'காவல்' in slide 1 (minor)
+  fact-check: reel_script and slides_spec say 'மண்ணச்சநல்லூர் வட்டாட்சியர்' without the name, and slide 2 names 'வட்டாட்சியர் ரவி' correctly; however the draft's reel_script describes the Mannachanallur official only by role, which is acceptable, but the mixing of the two officials' roles in slide 3 ('இணை ஆணையர் சூரிய நாராயணன், வட்டாட்சியர் ரவி') is not a claim of the article's error
+  fact-check: slides_spec slide 3 lists 'மின்வாரிய உதவி பொறியாளர் திவ்யா' as 'திவ்யா' without the surname 'ஷெர்லிங்' - a name truncation rather than an error, and the 'தீயணைப்பு, சுகாதாரம், உணவு பாதுகாப்பு உள்ளிட்ட துறை' line is fragmentary and has no clear Tamil meaning as a sentence ('துறை' lacks a complete predicate or subject)
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
+  reel_script has 59 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~3071 tokens, model takes 4096 - not sent
+proofread skipped: no free model answered: groq allam-2-7b: prompt ~3071 tokens, model takes 4096 - not sent
+viral: caption - சமயபுரம் மாரியம்மன் கோயிலில் பாதுகாப்பு தணிக்கைக் கூட்டம்
+09:24:54 RN-637 NOT fixed (try 2 of 2 ): still held: held: voice script too short (59 words, needs 60+ for 40-45 s) - rewritten with every key fact
