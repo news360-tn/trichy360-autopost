@@ -1,18 +1,21 @@
-08:38:34 EXPIRE RN-615 stale: the power cut was on 21 Dec - over - filed more than 24 h ago: marked expired, not checked again
-08:38:36 SKIP RN-617 known issue guilt_word_before_verdict: script calls a person guilty before any court verdict ('கொள்ளையர்கள்') - write கைது செய்யப்பட்டவர் / குற்றம் சாட்டப்பட்டவர் / மர்ம நபர்கள், and say who says it (போலீசார் தெரிவித்தனர்)
-08:38:36 SKIP RN-629 held: fact-check problems - event place wrong (இடம் தவறு) in slides_spec.loc: 'வெள்ளிவாடி' is where the people in the news live / were going ('வெள்ளிவாடி வடக்கு வீதியைச் சேர்ந்த'); event place wrong (இடம் தவறு) in 📍 இடம்: 'வெள்ள
+08:39:46 SKIP RN-617 known issue guilt_word_before_verdict: script calls a person guilty before any court verdict ('கொள்ளையர்கள்') - write கைது செய்யப்பட்டவர் / குற்றம் சாட்டப்பட்டவர் / மர்ம நபர்கள், and say who says it (போலீசார் தெரிவித்தனர்)
+08:39:46 SKIP RN-629 held: fact-check problems - event place wrong (இடம் தவறு) in slides_spec.loc: 'வெள்ளிவாடி' is where the people in the news live / were going ('வெள்ளிவாடி வடக்கு வீதியைச் சேர்ந்த'); event place wrong (இடம் தவறு) in 📍 இடம்: 'வெள்ள
 ::warning title=Held from posting RN-629::held: fact-check problems - event place wrong (இடம் தவறு) in slides_spec.loc: 'வெள்ளிவாடி' is where the people in the news live / were going ('வெள்ளிவாடி வடக்கு வீதியைச் சேர்ந்த'); event place wrong (இடம் தவறு) in 📍 இடம்: 'வெள்ள
-08:38:36 SKIP RN-635 not this district's news (its place is in another district: அஜீஸ் நகர், உளுந்தூர்பேட்டை)
-08:38:36 story catch-up off (test run or post_stories false)
-08:38:36   youtube upload: trichy: waits (switched off - the channel's Google login was refused (disabled_client); set new YouTube keys to turn it back on)
-08:38:36 5 stories in the queue, ready to post: 1
-08:38:36   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
-08:38:36    RN-615 review= 'Auto' images= 486 spec= 593 pages= ['trichy'] links= '' '' age_h= 24.0 ready= False set_started= True
-08:38:36    RN-617 review= 'Auto' images= 195 spec= 722 pages= ['trichy'] links= '' '' age_h= 20.0 ready= False set_started= True
-08:38:36    RN-629 review= 'Auto' images= 195 spec= 623 pages= ['trichy'] links= '' '' age_h= 7.1 ready= False set_started= True
-08:38:36    RN-635 review= 'Auto' images= 203 spec= 674 pages= ['trichy'] links= '' '' age_h= 4.0 ready= False set_started= True
-08:38:36    RN-636 review= 'Auto' images= 195 spec= 702 pages= ['trichy'] links= '' '' age_h= 0.0 ready= True set_started= True
-08:38:38 publishing quota trichy: 18/50
-08:38:40 instagram duplicate check trichy: 50 recent posts read
-08:38:40    RN-636 waits: time shape: 4 news already went out 06:00-09:00 IST (at most 4 in that block - the crowded morning hours get fewer views); it waits for 09:00 and the evening
-08:38:40 nothing new to post now - the ready news is already on Instagram or waits for a limit
+08:39:46 SKIP RN-635 not this district's news (its place is in another district: அஜீஸ் நகர், உளுந்தூர்பேட்டை)
+08:39:46 SKIP RN-637 held: voice script too short (58 words, needs 60+ for 40-45 s) - rewritten with every key fact
+::warning title=Held from posting RN-637::held: voice script too short (58 words, needs 60+ for 40-45 s) - rewritten with every key fact
+08:39:46 story catch-up off (test run or post_stories false)
+08:39:46   youtube upload: trichy: waits (switched off - the channel's Google login was refused (disabled_client); set new YouTube keys to turn it back on)
+08:39:46 6 stories in the queue, ready to post: 2
+08:39:46   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
+08:39:46    RN-617 review= 'Auto' images= 195 spec= 722 pages= ['trichy'] links= '' '' age_h= 20.0 ready= False set_started= True
+08:39:46    RN-629 review= 'Auto' images= 195 spec= 623 pages= ['trichy'] links= '' '' age_h= 7.2 ready= False set_started= True
+08:39:46    RN-635 review= 'Auto' images= 203 spec= 674 pages= ['trichy'] links= '' '' age_h= 4.0 ready= False set_started= True
+08:39:46    RN-636 review= 'Auto' images= 195 spec= 702 pages= ['trichy'] links= '' '' age_h= 0.0 ready= True set_started= True
+08:39:46    RN-637 review= 'Auto' images= 292 spec= 719 pages= ['trichy'] links= '' '' age_h= 0.0 ready= False set_started= True
+08:39:47    RN-638 review= 'Auto' images= 195 spec= 680 pages= ['trichy'] links= '' '' age_h= 0.0 ready= True set_started= True
+08:39:48 publishing quota trichy: 18/50
+08:39:50 instagram duplicate check trichy: 50 recent posts read
+08:39:50    RN-636 waits: time shape: 4 news already went out 06:00-09:00 IST (at most 4 in that block - the crowded morning hours get fewer views); it waits for 09:00 and the evening
+08:39:50    RN-638 waits: time shape: 4 news already went out 06:00-09:00 IST (at most 4 in that block - the crowded morning hours get fewer views); it waits for 09:00 and the evening
+08:39:50 nothing new to post now - the ready news is already on Instagram or waits for a limit
