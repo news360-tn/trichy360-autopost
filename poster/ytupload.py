@@ -49,6 +49,7 @@ def keys(page):
 def settings(config):
     s = dict({"enabled": True, "per_day": 5, "gap_min": 90, "hours": [9, 21], "privacy": "private"}, **((config or {}).get("youtube_upload") or {}))
     s["per_day"] = min(int(s["per_day"]), 35)      # owner 25 Nov: up to 35 a day, the same as Instagram      # owner 23 Nov: uploads now have their own 100-a-day API allowance (was 6 x 1,600 units); 30 keeps the channel safe
+    s["yt_daily_max"] = 0 if os.environ.get("YT_DAILY_MAX_OFF") == "1" else max(0, int(((config or {}).get("yt_daily_max") or 0)))      # owner 22 Dec: HARD maximum of uploads a day on one channel (config yt_daily_max, 10), power cuts and daily videos included; per_day (5) already keeps the rest for power cuts
     s["power_cut_only"] = bool(((config or {}).get("power_cut_only") or {}).get("youtube")) and os.environ.get("YT_POWER_ONLY_OFF") != "1"      # owner 17 Dec (tests/conftest.py sets the OFF switch for the older tests)
     return s
 
@@ -111,6 +112,11 @@ def due(page, s, now, daily=False, gap=None):
     ups = st_.get("uploads", [])
     day = ist.strftime("%Y-%m-%d")
     today = [u for u in ups if u.get("day") == day]
+    ymax = int(s.get("yt_daily_max") or 0)
+    if ymax:      # owner 22 Dec: the hard maximum stops every upload (also a power cut / the daily video); no "day's limit" words - that would let the daily video go
+        used = [u for u in today if u.get("title") != "limit"]
+        if len(used) >= ymax:
+            return f"{len(used)} uploads today - the hard maximum of {ymax} a day (config yt_daily_max)"
     if daily:
         if any(u.get("title") == "limit" for u in today):
             return "YouTube's own daily limit was reached (quota) - no more uploads today"

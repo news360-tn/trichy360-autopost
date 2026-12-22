@@ -3265,7 +3265,7 @@ def alert(title, msg):
 
 IG_LIMIT = int(os.environ.get("IG_DAILY_LIMIT", "50"))      # real Instagram limit per page per 24 h (feed posts AND stories count)
 TOTAL = {}
-SOFT_CAP = int(os.environ.get("DAILY_CAP", "21") or 21)      # owner 14 Dec: the same 20 normal news a day as post.yml (DAILY_CAP) also where no workflow sets it (lowcar.yml: the carousel takes news 21-25 that cap_wait keeps back; the old default 44/25 never reached it)
+SOFT_CAP = int(os.environ.get("DAILY_CAP", "17") or 17)      # owner 14 Dec: the same 20 normal news a day as post.yml (DAILY_CAP) also where no workflow sets it (lowcar.yml: the carousel takes news 21-25 that cap_wait keeps back; the old default 44/25 never reached it)
 USED = {}
 
 

@@ -42,8 +42,8 @@ def row(sid, filed, head=None, **kw):
 def env(monkeypatch, tmp_path):
     monkeypatch.delenv("EVENING_RESERVE_OFF", raising=False)
     monkeypatch.setattr(post, "POSTED_DIR", tmp_path)
-    monkeypatch.setattr(post, "SOFT_CAP", 21)
-    monkeypatch.setattr(post, "DAY_MAX", 25)
+    monkeypatch.setattr(post, "SOFT_CAP", sum(SHAPE))
+    monkeypatch.setattr(post, "DAY_MAX", max(25, sum(SHAPE) + 4))      # owner 22 Dec: the 4 simulated power cuts count in the day
     monkeypatch.setattr(post, "is_priority_news", lambda r: post.is_power_cut(r))
     monkeypatch.setattr(post, "high_signal", lambda r, pt=None: None)
     monkeypatch.setattr(post, "is_must_topic", lambda r: False)
@@ -54,7 +54,10 @@ def env(monkeypatch, tmp_path):
 
 
 # ---------------------------------------------------------------- config
-PLAN = [("00:00", "06:00", 3), ("06:00", "09:00", 4), ("09:00", "12:00", 3), ("12:00", "15:00", 1), ("15:00", "18:00", 3), ("18:00", "21:00", 4), ("21:00", "24:00", 3)]
+SHAPE = [2, 4, 2, 2, 2, 3, 2]      # owner 22 Dec: block quotas of this page (21 Dec plan was 3/4/3/1/3/4/3)
+CAP = 17      # owner 22 Dec: DAILY_CAP of this page
+PLAN = list(zip(("00:00", "06:00", "09:00", "12:00", "15:00", "18:00", "21:00"), ("06:00", "09:00", "12:00", "15:00", "18:00", "21:00", "24:00"), SHAPE))
+PLAN = [(a, b, c) for a, b, c in PLAN]
 
 
 def test_config_has_the_owners_plan():
@@ -62,13 +65,13 @@ def test_config_has_the_owners_plan():
     c = timeshape.cfg(CFG)
     assert c, "config.json time_shape is off"
     assert [(b["from"], b["to"], b["max"]) for b in c["block_caps"]] == PLAN
-    assert sum(b["max"] for b in c["block_caps"]) == 21
+    assert sum(b["max"] for b in c["block_caps"]) == sum(SHAPE)
     assert c["cut_gap_min"] == 30
     assert CFG["prime_time"]["windows"] == [["00:00", "24:00"]]      # no night rule (was 05:45-24:00)
     assert CFG["prime_time"]["immediate"] == "power_cut"      # a power cut still posts at once
     assert not (CFG.get("evening_reserve") or {}).get("on")      # the block quotas replace the evening reserve
-    assert int(post.SOFT_CAP) == 21 or "DAILY_CAP" in __import__("os").environ
-    assert 'DAILY_CAP: "21"' in (ROOT / ".github" / "workflows" / "post.yml").read_text(encoding="utf-8")
+    assert int(post.SOFT_CAP) == CAP or "DAILY_CAP" in __import__("os").environ
+    assert 'DAILY_CAP: "17"' in (ROOT / ".github" / "workflows" / "post.yml").read_text(encoding="utf-8")
 
 
 def test_the_night_and_noon_rules_are_gone():
@@ -221,10 +224,10 @@ def test_pcpages_gap():
 
 # ---------------------------------------------------------------- 4. a simulated day
 def _supply():
-    """(ready time, filed time) of the normal news of one day: 7 left from yesterday evening, then 4 per pick round (00:15 ... 20:15), 31 in all"""
+    """(ready time, filed time) of the normal news of one day: 7 left from yesterday evening, then 6 per pick round (00:15 ... 20:15), 43 in all (owner 22 Dec: enough for the largest page quota)"""
     out = [(at(0, 0), at(h, m, d=-1)) for h, m in ((18, 20), (19, 0), (19, 40), (20, 30), (21, 10), (22, 0), (23, 0))]
     for hh in (0, 4, 8, 12, 16, 20):
-        for j in range(4):
+        for j in range(6):
             f = at(hh, 15 + 6 * j)
             out.append((f + timedelta(minutes=50), f))
     return sorted(out)
@@ -280,15 +283,15 @@ def baseline_config():
 
 def test_simulated_day_follows_the_owners_plan(env, tmp_path):
     pb, cb, qb = simulate(env, tmp_path, baseline_config(), 20)
-    pa, ca, qa = simulate(env, tmp_path, copy.deepcopy(CFG), 21)
+    pa, ca, qa = simulate(env, tmp_path, copy.deepcopy(CFG), sum(SHAPE))
     db, da = distribution(pb), distribution(pa)
     print(f"\n[{post.PAGE}] IST blocks 0-6 | 6-9 | 9-12 | 12-15 | 15-18 | 18-21 | 21-24\n  before {db} total {sum(db)}\n  after  {da} total {sum(da)}"
           f"   power cuts {[t.strftime('%H:%M') for t in ca]}")
-    assert da == [3, 4, 3, 1, 3, 4, 3] and sum(da) == 21      # exactly the owner's plan
+    assert da == SHAPE and sum(da) == sum(SHAPE)      # exactly the owner's plan
     assert db[0] == 3 and db[1] > 4 and db[3] == 0      # before: crowd 06-09, nothing at night or noon
     cap = max(int(b.get("per_hour", 0) or 0) for b in timeshape.cfg(CFG)["block_caps"])
     assert all(sum(1 for u in pa if timedelta(0) <= t - u < timedelta(minutes=60)) <= cap for t in pa)      # no burst
-    assert len(qa) == 31 + 4 - 21 - 4      # the 10 news over the day's 21 wait for tomorrow (none lost); the 4 power cuts are all posted
+    assert len(qa) == len(_supply()) + 4 - sum(SHAPE) - 4      # the 10 news over the day's 21 wait for tomorrow (none lost); the 4 power cuts are all posted
     # power cuts: all four posted, at once when the gap is free, never within 30 minutes of each other, outside the count
     assert len(ca) == 4 and ca[0] == at(10, 0) and ca[1] - ca[0] >= timedelta(minutes=30) and ca[2] - ca[1] >= timedelta(minutes=30)
     assert ca[3] == at(19, 0)

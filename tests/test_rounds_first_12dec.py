@@ -36,7 +36,7 @@ class RoundsFirst12Dec(unittest.TestCase):
         wf = ROOT / ".github" / "workflows" / "pick.yml"
         if wf.exists():
             t = wf.read_text(encoding="utf-8")
-            self.assertIn('PICK_ROUND_TOP: "0=3,4=5,8=3,12=3,16=3,20=2"', t)
+            self.assertIn('PICK_ROUND_TOP: "0=2,4=4,8=3,12=3,16=3,20=2"', t)
             self.assertIn('PICK_EXTRA_MAX: "0"', t)
 
     def test_posts_when_ready_night_waits_power_cut_any_hour(self):

@@ -40,6 +40,7 @@ class FacebookPriority(unittest.TestCase):
         self.wait("RN-4", 1, {"urgent": True, "best": False, "weight": 0})
         self.assertEqual(facebook.next_waiting("x")["story"], "RN-4")
 
+    @mock.patch.dict("os.environ", {"FB_DAILY_MAX_OFF": "1"})      # owner 22 Dec: this test checks TOP_PER_DAY alone, not the 10-a-day maximum
     def test_day_full_is_a_hard_limit(self):
         with mock.patch.object(facebook, "news_posted_today", return_value=15), \
                 mock.patch.object(facebook, "TOP_PER_DAY", 15), mock.patch.object(facebook, "paused", return_value=""), \

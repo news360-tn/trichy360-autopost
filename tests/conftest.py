@@ -9,6 +9,8 @@ def _facebook_limited_off(monkeypatch):
     monkeypatch.setenv("FB_POWER_ONLY_OFF", "1")
     monkeypatch.setenv("YT_POWER_ONLY_OFF", "1")      # owner 17 Dec: the power-cut-only rule; test_power_cut_only_17dec.py switches it on
     monkeypatch.setenv("FB_VIEWS_OFF", "1")      # owner 12 Dec: the views rule too
+    monkeypatch.setenv("FB_DAILY_MAX_OFF", "1")      # owner 22 Dec: the 10-a-day Facebook / YouTube maximum; tests/test_volume_22dec.py switches it on
+    monkeypatch.setenv("YT_DAILY_MAX_OFF", "1")
     monkeypatch.setenv("FB_FIRST_COMMENT_ON", "1")      # owner 12 Dec: first comment off in config; older tests check its rules
     monkeypatch.setenv("EVENING_RESERVE_OFF", "1")      # owner 13 Dec: the older cap tests check 20 + 5; test_evening_reserve_13dec.py switches it on
 

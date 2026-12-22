@@ -98,7 +98,7 @@ class DailyMaximumAndRounds(unittest.TestCase):
         top = re.search(r'PICK_ROUND_TOP: "([^"]+)"', wf.read_text(encoding="utf-8")).group(1)
         slots = [tuple(map(int, x.split("="))) for x in top.split(",")]
         self.assertEqual([h for h, _ in slots], [0, 4, 8, 12, 16, 20])      # owner 12 Dec: 6 rounds
-        self.assertEqual(sum(n for _, n in slots), 19)      # owner 12 Dec: 19 a day
+        self.assertEqual(sum(n for _, n in slots), 17)      # owner 22 Dec: 17 a day (was 19)
         self.assertIn('DAILY_CAP: "25"', wf.read_text(encoding="utf-8"))
 
 

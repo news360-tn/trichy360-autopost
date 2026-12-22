@@ -336,6 +336,42 @@ def news_posted_today(page, now=None):
     return n
 
 
+def _cfg_int(key, default):
+    try:
+        v = json.loads((HERE / "config.json").read_text(encoding="utf-8")).get(key, default)
+        return max(0, int(v))
+    except Exception:
+        return default
+
+
+def daily_max():
+    """owner 22 Dec: HARD maximum of Facebook news a day on one page (config "fb_daily_max", 10) - Facebook restricts new pages fast, so
+    Instagram may post 24 but Facebook never more than this, not even an urgent news or a power cut; 0 / FB_DAILY_MAX_OFF=1 = off"""
+    if os.environ.get("FB_DAILY_MAX_OFF") == "1":      # the older tests check the earlier rules (tests/conftest.py sets it)
+        return 0
+    return _cfg_int("fb_daily_max", 10)
+
+
+def cut_reserve():
+    """owner 22 Dec: the last fb_cut_reserve (4) of the day's fb_daily_max slots are kept for power cuts - the 7th news of the day on is a power cut only"""
+    return min(_cfg_int("fb_cut_reserve", 4), max(0, daily_max() - 1))
+
+
+def daily_max_gate(page, rank):
+    """'' or why not (owner 22 Dec): at the hard maximum nothing posts; in the last cut_reserve slots only a power cut. The word 'limit'
+    makes the news wait (a normal news that waits past its freshness is dropped by too_old, as before)."""
+    hmax = daily_max()
+    if not hmax:
+        return ""
+    n = news_posted_today(page)
+    if n >= hmax:
+        return f"Facebook daily limit {hmax} reached on this page (config fb_daily_max) - nothing more today"
+    res = cut_reserve()
+    if res and n >= hmax - res and not (rank or {}).get("power_cut"):
+        return f"Facebook daily limit: the last {res} of the {hmax} a day are kept for power cuts (config fb_cut_reserve)"
+    return ""
+
+
 def day_full(page):
     """owner 22 Nov: this page has posted its TOP_PER_DAY Facebook news TODAY (owner 23 Nov: the calendar day, not the last 24 hours)"""
     return news_posted_today(page) >= TOP_PER_DAY
@@ -351,6 +387,9 @@ def gate(page, rank, always=False):
         return why
     if always:      # the daily rasipalan
         return ""
+    why = daily_max_gate(page, rank)      # owner 22 Dec: hard daily maximum + the slots kept for power cuts
+    if why:
+        return why
     ok, why = top_news(rank)
     if not ok:
         return why
