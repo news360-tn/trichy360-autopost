@@ -21,7 +21,8 @@ import pcpages as P  # noqa: E402
 import pcnews as N  # noqa: E402
 
 IST = P.IST
-CFG = json.loads((ROOT / "poster" / "pcpages.json").read_text(encoding="utf-8"))
+RAW = json.loads((ROOT / "poster" / "pcpages.json").read_text(encoding="utf-8"))
+CFG = dict(RAW, news_daily_max=5, news_gap_min=120)      # owner 23 Dec: the slot / gap logic is checked at 5 a day; the live cap (10) is checked in the config test
 
 
 def at(h, m=0, day=22):
@@ -49,7 +50,7 @@ class MP:
 
 # ---------------------------------------------------------------- config
 def test_config_caps_and_sources_per_page():
-    assert CFG["news_daily_max"] == 5 and CFG["news_gap_min"] >= 120 and CFG["fb_daily_max"] == 10
+    assert RAW["news_daily_max"] == 10 and RAW["news_gap_min"] == 80 and RAW["fb_daily_max"] == 10      # owner 23 Dec: at most 10 news a day per page
     assert CFG["news_from_hour"] == 6 and CFG["news_to_hour"] == 22
     for key in ("madurai", "ranipet", "kallakurichi"):
         p = CFG["pages"][key]
