@@ -141,3 +141,14 @@ def test_cut_time_range_never_breaks():
     assert newsdesign.cut_line("காலை 9 – மாலை 5 • 49 பகுதிகள்") == "காலை\u00a09\u00a0–\u00a0மாலை\u00a05\n49 பகுதிகள்"
     assert newsdesign.cut_line("காலை 10 – மாலை 3 மணி வரை") == "காலை\u00a010\u00a0–\nமாலை\u00a03\u00a0மணி\u00a0வரை"
     assert "#sum{display:none" in newsdesign.CUT_CSS
+
+
+def test_pictures_still_take_turns_on_a_page_with_the_chip():
+    """owner 22 Dec: every news page carries the chip, so the chip must not switch off reel/live360.py"""
+    import live360
+    shots = ",".join('{"a":%d,"b":%d,"img":0}' % (i, i + 1) for i in range(4))
+    html_ = ('<style></style><body><div id="pin"></div><div id="hook"></div><div id="lvbrk"></div><div id="mini"></div><div id="cap"></div>'
+             '<script>const D={"shots":[%s],"n":2,"hook_end":1,"end_t":4};window.renderAt=1</script></body>' % shots)
+    with mock.patch.object(live360, "config", return_value={}):
+        data = live360.page_data(live360.add(html_, {}))[0]
+    assert [s["img"] for s in data["shots"]] == [0, 0, 1, 1]

@@ -154,7 +154,7 @@ def add(page_html, spec):
     """the finished reel page + the three improvements; the page unchanged when switched off or the page is not design A's"""
     try:
         cfg = config()
-        if not on(cfg) or 'id="lvbrk"' in page_html or 'id="lvmap"' in page_html or 'id="fxloop"' in page_html:
+        if not on(cfg) or 'id="lvmap"' in page_html or 'id="fxloop"' in page_html:
             return page_html
         if any(x not in page_html for x in NEEDS) or page_html.count("</style>") != 1 or page_html.count("</body>") != 1:
             return page_html
