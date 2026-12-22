@@ -665,14 +665,14 @@ def _town_voice(script, district, town_ld):
     return script
 
 
-def town_leads(district, groups, areas=()):
+def town_leads(district, groups, areas=(), text=""):
     """(resolution dict, {'hook', 'voice'}) of a power cut's town: the places the notice names (every area + substation) matched with
     research_free/towns.json; ({}, {}) when nothing better than the bare district is known. Never raises."""
     try:
         import cuttown
         flat = [a for g in groups for a in g.get("areas") or []] or list(areas or [])
         subs = [g["name"] for g in groups if g.get("name")]
-        res = cuttown.resolve(district, flat, subs, pick=_fame_pick, known=_is_known_town, district_ta=district)
+        res = cuttown.resolve(district, flat, subs, pick=_fame_pick, known=_is_known_town, district_ta=district, text=text)
         if res.get("why") == "district only":
             return {}, {}
         n_ = len({x for x in (spoken_area(a) for a in flat) if x})      # the same count the voice says ('N பகுதிகளில்')
@@ -715,7 +715,7 @@ def apply(d, recent=None, now=None, source=""):
         city = city_in(areas, text)
         days = cut_days(d, day)
         groups0 = groups_of(d, areas) or ([{"name": "", "areas": list(areas)}] if areas else [])
-        town_res, town_ld = town_leads(district, groups0, areas)      # owner 22 Dec: the town the areas belong to (the hook names it, not the district)
+        town_res, town_ld = town_leads(district, groups0, areas, d.get("tamil_headline") or "")      # owner 22 Dec: the town the areas belong to (the hook names it, not the district)
         try:      # owner 22 Dec: no gazetteer town, but the story / headline itself names a big town of the page's place lists - that town leads
             if town_res.get("kind") == "district":
                 import cuttown as _CT
@@ -842,7 +842,7 @@ def apply(d, recent=None, now=None, source=""):
             if sp.get("cat") != "மின் தடை":
                 ch["cat"] = "மின் தடை"
             loc = f"{district} மாநகரம்" if city else (f"{main}, {district}" if main else f"{district} மாவட்டம்")
-            if sp.get("loc") != loc:
+            if sp.get("loc") != loc and not (town_ld.get("hook") and town_res.get("kind") == "town" and len(town_res.get("names") or []) == 1 and not city):      # owner 22 Dec: a single town writes the place chip below
                 ch["loc"] = loc
             if ch:
                 sp.update(ch)
@@ -857,7 +857,8 @@ def apply(d, recent=None, now=None, source=""):
                 if h1_ and sp.get("hl1") != h1_:
                     ch["hl1"] = h1_
                 if town_res.get("kind") == "town" and len(town_res.get("names") or []) == 1 and not city:
-                    loc_ = f"{town_res['names'][0]}, {district}"
+                    nm_ = town_res["names"][0]
+                    loc_ = nm_ if nm_.startswith(district) else f"{nm_}, {district}"
                     if sp.get("loc") != loc_:
                         ch["loc"] = loc_
                 if ch:

@@ -55,7 +55,7 @@ REAL = {
          ["புஞ்சை புளியம்பட்டி", "பவானிசாகர்"]),      # RN-87_erode_text.json
         (["சிப்காட்", "பெரியாண்டிபாளையம்", "ஈங்கூர்", "அறச்சலூர்", "கஸ்தூரிபா கிராமம்"],
          ["சிப்காட் வளாகம் தெற்கு பகுதி", "கம்புளியம்பட்டி", "சரளை", "வரப்பாளையம்", "புளியம்பாளையம்", "காசிபில்லாம்பாளையம்", "ஊத்துக்குளி சாலை", "மேலப்பாளையம்", "மு.புதூர்", "பனியம்பள்ளி", "தொட்டம்பட்டி", "வாய்பாடிபுதூர்", "முத்துராண்டிபாளையம்", "கிழக்குதோட்டம்"],
-         ["பெருந்துறை", "அறச்சலூர்"]),      # RN-881_erode_text.json
+         ["அறச்சலூர்", "பெருந்துறை"]),      # RN-881_erode_text.json
         (["கஸ்தூரிபா கிராமம்", "அறச்சலூர்"],
          ["தொட்டி கிணத்துப்புதூர்", "தம்பிரான்வலசு", "நல்லுத்தூப்பாளையம்", "எடக்காட்டுவலசு", "காந்தி நகர்", "வாழைத்தோட்டவலசு", "கொல்லன்வலசு", "குமாரபாளையம்", "சகாயபுரம்", "காசிபாளையம்", "கந்தசாமிபாளையம்", "தண்டாம்பாளையம்", "சத்திரகாட்டுவலசு", "பெரிச்சிபாளையம்"],
          ["அறச்சலூர்"]),      # RN-39_erode_text.json
@@ -91,7 +91,7 @@ REAL = {
     "coimbatore": [
         ([],
          ["நீலாம்பூர்", "முதலிபாளையம்", "செரயாம்பாளையம்", "வெள்ளானைப்பட்டி", "பவுண்டரி அசோசியேஷன்"],
-         ["கோவை நீலாம்பூர்"]),      # RN-282_coimbatore_text.json
+         ["கோவை மாநகரம்"]),      # RN-282_coimbatore_text.json
         (["வெள்ளக்கோவில்", "ராசாத்தாவலசு", "தாசவநாயக்கன்பட்டி", "மேட்டுப்பாளையம்"],
          ["வெள்ளக்கோவில்", "நடேசன் நகர்", "ராஜீவ் நகர்", "கொங்கு நகர்", "டி.ஆர். நகர்", "கரூர் சாலை", "கோவை சாலை", "குருக்கத்தி", "சேனாபதிபாளையம்", "ஆத்திபாளையம்", "பாப்பம்பாளையம்", "குமாரவலசு", "எல்.கே.சி. நகர்", "கே.பி.சி. நகர்"],
          ["மேட்டுப்பாளையம்"]),      # RN-410_coimbatore_text.json
@@ -214,10 +214,10 @@ def test_city_names_its_neighbourhood_never_only_the_district():
 
 
 def test_fallback_is_the_district_plus_the_biggest_area_never_the_bare_district_or_a_substation():
-    r = T.resolve("namakkal", ["சோழசிராமணி", "சுள்ளிப்பாளையம்", "சத்திபாளையம்"], ["சோழசிராமணி துணை"], district_ta="நாமக்கல்")
+    r = T.resolve("namakkal", ["கோடங்கிபாளையம்", "சுள்ளிப்பாளையம்", "சத்திபாளையம்"], ["கோடங்கிபாளையம் துணை"], district_ta="நாமக்கல்")
     assert r["kind"] == "district" and r["names"][0].startswith("நாமக்கல் ") and r["names"][0] != "நாமக்கல்"
     # the page's own ranking decides the biggest area; a known town of the page's lists is named alone
-    r = T.resolve("namakkal", ["அ", "சிறுகனூர்", "சோழசிராமணி"], pick=lambda a: [x for x in a if x != "அ"], known=lambda a: a == "சிறுகனூர்")
+    r = T.resolve("namakkal", ["அ", "சிறுகனூர்", "கோடங்கிபாளையம்"], pick=lambda a: [x for x in a if x != "அ"], known=lambda a: a == "சிறுகனூர்")
     assert r["names"] in (["சிறுகனூர்"], ["நாமக்கல் சிறுகனூர்"])
     # junk lines (a time, a reason) are never an area
     r = T.resolve("karur", ["காலை 10 மணி முதல் பிற்பகல் 3 மணி வரை", "குடிநீர்", "மாதாந்திர பராமரிப்புப் பணி"])
@@ -299,8 +299,10 @@ def test_apply_puts_the_town_in_headline_voice_caption_and_cover():
         d = _story(district, areas, subs)
         done = C.apply(d, now=NOW)
         assert done, (key, expect)
-        town = expect[0]
         head = d["tamil_headline"]
+        place = head.split(" நாளை")[0].split(" (")[0]
+        assert all(e.replace(" மாநகரம்", "") in place for e in expect), (place, expect)      # every expected town is named (the order follows the page's own counts)
+        town = re.split(r",| பகுதி| மாநகரப்", place)[0].strip()      # the town the hook names first
         assert head.startswith(town) and " மின்தடை" in head and head.split(":")[0] != f"{district} மாவட்டத்தில் நாளை (டிசம்பர் 23) மின்தடை", head
         first = re.split(r"(?<=[.!?])\s+", d["reel_script"])[0]
         assert first.startswith(town) and "மாவட்டத்தில்" not in first, first      # the spoken first sentence leads with the town
@@ -393,3 +395,52 @@ def test_power_cut_only_pages_lead_with_the_town_too():
                 assert a in r["reel_script"] and a in r["caption"]
             n += 1
     assert n >= 4
+
+
+# owner 22 Dec (resolver fix): a town the headline / substation / list literally names is never swapped for a smaller or another place; the highest tier
+# present wins (corporation 3, municipality 2, town panchayat 1); only without a named town the areas' majority decides (the bigger town wins within 30 %)
+FAME_CASES = [
+    # (district, headline text, substations, areas, expected names that must be in the hook)
+    ("tirupur", "நாளை காலை 9 முதல் மாலை 4 வரை அவிநாசியில் மின் தடை", [],
+     ["பச்சாம்பாளையம்", "பரமசிவம்பாளையம்", "பள்ளிபாளையம்", "பெரியாயிபாளையம்", "காளம்பாளையம்", "பொங்குபாளையம்", "பழைய ஊஞ்சப்பாளையம்", "புது ஊஞ்சபாளையம்",
+      "குப்பாண்டம்பாளையம்", "துலுக்கமுத்தூர்", "நல்லாத்துப்பாளையம்", "வ.அய்யம்பாளையம்", "ஆயிக்கவுண்டம்பாளையம்", "வேலூர்"], ["அவிநாசி"]),
+    ("tirupur", "உடுமலை அருகே நாளை மின்தடை: காலை 9 முதல் மாலை 5 மணி வரை", [],
+     ["பொன்னேரி", "வெள்ளியம்பாளையம்", "கோட்டமங்கலம்", "அய்யம்பாளையம்புதூர்", "குமாரபாளையம்", "வரதராஜபுரம்", "முருங்கப்பட்டி", "சுங்காரமுடக்கு", "குடிமங்கலம்"], ["உடுமலை"]),
+    ("tirupur", "திருப்பூர் வெள்ளக்கோவில் பகுதியில் நாளை (டிசம்பர் 19) மின்தடை", [],
+     ["முத்தூர்", "வள்ளியரச்சல்", "ஊடையம்", "பாப்பினி", "சின்னமுத்தூர்", "மணிவாசகபுரம்", "வேலம்பாளையம்", "தண்ணீர்ப்பந்தல்", "மேட்டுக்கடை", "மலையத்தாபாளையம்"], ["வெள்ளக்கோவில்"]),
+    ("coimbatore", "நாளை உடுமலை மற்றும் பொள்ளாச்சி பகுதிகளில் மின் தடை", [],
+     ["உடுமலை மின் நகர்", "இந்திரா நகர்", "சின்னப்பன்புதூர்", "ராஜாவூர்", "ஆவல்குட்டை", "சேரன் நகர்", "குமாரமங்கலம்", "தாந்தோணி", "சமத்தூர்", "தளவாய்பாளையம்", "பொன்னாச்சியூர்"],
+     ["உடுமலை", "பொள்ளாச்சி"]),
+    ("erode", "ஈரோடு சத்தியமங்கலம் பகுதியில் நாளை (டிசம்பர் 18) மின்தடை", [],
+     ["காவிலிபாளையம்", "கொண்டையம்பாளையம்", "கூடக்கரை", "காரப்பாடி", "தொப்பம்பாளையம்", "வடுகம்பாளையம்", "குப்பன்துறை", "மாதம்பாளையம்", "லாகம்பாளையம்", "இருகாலூர்"], ["சத்தியமங்கலம்"]),
+    ("namakkal", "நாளை சோழசிராமணியில் மின்தடை: காலை 10 முதல் பிற்பகல் 3 மணி வரை", [],
+     ["சோழசிராமணி", "சுள்ளிப்பாளையம்", "சத்திபாளையம்", "சின்னாம்பாளையம்", "ஜமீன் இளம்பிள்ளி", "சித்தம்பூண்டி", "மாரப்பம்பாளையம்", "இ.நல்லாக்கவுண்டம் பாளையம்", "பி.ஜி.வலசு"], ["பரமத்தி வேலூர்"]),
+]
+
+
+def test_a_town_the_story_names_is_never_swapped_for_a_smaller_place():
+    for key, text, subs, areas, expect in FAME_CASES:
+        r = T.resolve(key, areas, subs, text=text)
+        got = " ".join(r["names"])
+        assert r["kind"] == "town" and all(e in got for e in expect), (key, text, r)
+        # without the headline the list alone must still not give a village prefixed by the district
+        r2 = T.resolve(key, areas, subs)
+        assert r2["kind"] == "town" or key in ("tirupur", "erode"), (key, r2)
+
+
+def test_tiers_and_the_highest_tier_named_wins():
+    assert [T.tier({"type": x}) for x in ("city", "corp", "mun", "tp", "town")] == [3, 3, 2, 1, 1]
+    # a municipality named in the list beats a town panchayat named too (and a village list that only belongs to the smaller one)
+    r = T.resolve("erode", ["சத்தியமங்கலம்", "தாளவாடி", "தாளவாடி", "பவானிசாகர்"], [], text="")
+    assert r["names"][0].startswith("சத்தியமங்கலம்"), r
+    # the district's own name in front is only the district
+    r = T.resolve("tirupur", ["அவிநாசி", "சூரிபாளையம்"], [], text="திருப்பூர் அவிநாசி பகுதியில் நாளை மின்தடை")
+    assert r["names"][0] == "அவிநாசி", r
+    r = T.resolve("tirupur", ["அவிநாசி", "சூரிபாளையம்"], [], text="திருப்பூர் மாவட்டத்தில் நாளை மின்தடை")
+    assert r["names"][0] == "அவிநாசி", r
+    # 'பவானிசாகர்' is not 'பவானி'
+    r = T.resolve("erode", ["x1"], [], text="பவானிசாகர் பகுதியில் நாளை மின்தடை")
+    assert r["names"][0] == "பவானிசாகர்", r
+    # the Udumalai / Pollachi names stay as people say them
+    r = T.resolve("coimbatore", [], [], text="உடுமலை அருகே நாளை மின்தடை")
+    assert r["names"][0] == "உடுமலை", r

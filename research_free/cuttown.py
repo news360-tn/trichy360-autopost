@@ -101,68 +101,170 @@ def usable_area(a):
     return bool(a) and not JUNK.search(a) and 3 <= len(re.sub(r"[\s.]", "", a)) <= 40 and len(a.split()) <= 5
 
 
-def resolve(district, areas, subs=(), pick=None, known=None, district_ta=""):
+TIER = {"city": 3, "corp": 3, "mun": 2, "town": 1, "tp": 1}      # owner 22 Dec: corporation / city 3, municipality 2, town panchayat / big town 1, a village 0
+VOWEL = "ிுூைாீெேொோ"
+_TOK = re.compile(r"[\s,;:()/\-–.]+")
+
+
+def tier(t):
+    return TIER.get((t or {}).get("type"), 1)
+
+
+AFTER = ("நாளை", "இன்று", "மின்", "பகுதி", "மாநகர", "நகர", "அருகே", "மற்றும்", "டிசம்பர்", "மறுநாள்")      # what may follow a town name that is the town itself
+CASE = ("ில்", "ின்", "ை", "க்கு", "ும்", "ோடு", "ுடன்", "ிலும்", "ிலிருந்து")
+
+
+def _case_end(rest):
+    """what follows a town's name in a spoken headline is only a case ending ('அவிநாசியில்', 'சேலத்தில்', 'நாமக்கல்லில்') - never more of another name
+    ('பவானிசாகர்' is not 'பவானி')"""
+    return rest == "" or (len(rest) <= 9 and rest.endswith(CASE))
+
+
+def _text_towns(dist, text, dkey_town=None):
+    """{town index} of the gazetteer towns a headline / substation text names, also in the spoken forms ('அவிநாசியில்', 'சேலத்தில்', 'உடுமலை அருகே').
+    The district's own name followed by 'மாவட்டத்தில்' is only the district, not the town (dkey_town = index of the town that has the district's name)."""
+    toks = [t for t in _TOK.split(unicodedata.normalize("NFC", str(text or ""))) if t]
+    if not toks:
+        return set()
+    cands = []
+    for k, tk in enumerate(toks):
+        nt = norm(tk)
+        nxt = toks[k + 1] if k + 1 < len(toks) else ""
+        cands.append((nt, nxt, False))
+        if nxt:
+            cands.append((norm(tk + nxt), toks[k + 2] if k + 2 < len(toks) else "", True))      # 'பரமத்தி வேலூர்' (two words): the whole name only
+    out = set()
+    for name, i in dist["by_name"].items():
+        if len(name) < 3:
+            continue
+        forms = [name]
+        if name.endswith("ம்"):
+            forms.append(name[:-2] + "த்")
+        elif name.endswith("்"):
+            forms.append(name[:-1])
+        for c, nxt, pair in cands:
+            hit = False
+            for f in forms:
+                if c == f or (not pair and len(f) >= 5 and c.startswith(f) and _case_end(c[len(f):])):
+                    hit = True
+            if hit:
+                if i == dkey_town and (str(nxt).startswith("மாவட்ட") or (c == name and nxt and not str(nxt).startswith(AFTER))):
+                    continue      # the district's name followed by a place ('நாமக்கல் அய்யம்பாளையம்') is only the district
+                out.add(i)
+    return out
+
+
+def resolve(district, areas, subs=(), pick=None, known=None, district_ta="", text=""):
     """the place of a power cut. district = key or Tamil / English name; areas = the story's area names; subs = substation names;
-    pick(areas) -> areas best-known first (optional, the page's own ranking); known(area) -> True when that area is itself a well-known
-    town of the page's place lists. Returns a dict:
-      kind 'town' | 'area' | 'district', names [display names, best first], literal [bool each], n (areas), why (text for logs), towns [gazetteer 'ta']"""
-    key = district if district in data()["districts"] else district_key(district)
-    dist = data()["districts"].get(key)
+    text = the story's own headline (a town named there counts like a town named in the list); pick(areas) -> areas best-known first (optional,
+    the page's own ranking); known(area) -> True when that area is itself a well-known town of the page's place lists. Returns a dict:
+      kind 'town' | 'area' | 'district', names [display names, best first], literal [bool each], n (areas), why (text for logs), towns [gazetteer 'ta']
+    owner 22 Dec rule: a town of the gazetteer that the headline / substation / area list literally names is NEVER swapped for another one - the
+    highest tier present wins (corporation 3 > municipality 2 > town panchayat 1; ties: the most areas). Only without a literal town the towns
+    the areas belong to are counted, and a bigger town wins when its count is within 30 % of the biggest one."""
+    allk = data()["districts"]
+    text = re.split(r":\s", str(text or ""), 1)[0]      # the place part of the headline; what follows the colon is the area list (a road to another town is no town)
+    key = district if district in allk else district_key(district)
+    dist = allk.get(key)
     areas = [a for a in dict.fromkeys(re.sub(r"\s*\([^)]*\)?", "", str(x or "")).strip() for x in (areas or [])) if a]      # 'சத்யா நகர் (Sathya Nagar)' -> 'சத்யா நகர்'
     subs = [s for s in dict.fromkeys(str(x or "").strip() for x in (subs or [])) if s]
     dname = district_ta or (dist or {}).get("ta") or str(district or "")
     n = len(areas)
     if dist:
-        score, lit, first, hood = {}, {}, {}, {}
+        # a list of another district (an Udumalai list on the Coimbatore page) is read with that district's towns when they own most of it
+        own = sum(1 for a in areas if _town_of_text(dist, a))
+        for k2, d2 in allk.items():
+            if k2 != key:
+                c2 = sum(1 for a in areas if _town_of_text(d2, a))
+                if c2 >= 3 and c2 * 2 >= n and c2 > own * 2:
+                    dist, key, own = d2, k2, c2
+        dtown = dist["by_name"].get(norm(dist["ta"]))
+        score, lit, first, hood = {}, {}, {}, {}      # keyed by (district key, town index)
+        intext, inarea = set(), set()      # towns the headline names / the area list names
+        D = {key: dist}
+
+        def add(dk, i, pts, isl, pos=-1):
+            k = (dk, i)
+            score[k] = score.get(k, 0) + pts
+            first.setdefault(k, pos)
+            if isl:
+                lit[k] = True
+
         for pos, a in enumerate(areas):
             r = _town_of_text(dist, a)
             if not r:
                 continue
             i, how = r
-            score[i] = score.get(i, 0) + (4 if how == "lit" else 1)      # a town named in the list counts more than a village that only belongs to it
-            first.setdefault(i, pos)
+            add(key, i, 4 if how == "lit" else 1, how == "lit", pos)
             if how == "lit":
-                lit[i] = True
+                inarea.add((key, i))      # a town named in the list counts more than a village that only belongs to it
             if dist["towns"][i].get("type") == "city":      # a named neighbourhood of the corporation ('கோவை சரவணம்பட்டி')
                 nr = dist["by_near"].get(norm(a))
                 if nr and nr[0] == i:
-                    hood.setdefault(i, []).append((nr[1], a))
+                    hood.setdefault((key, i), []).append((nr[1], a))
         for s in subs:
             r = _town_of_text(dist, s)
-            if not r:
-                continue
-            i, how = r
-            score[i] = score.get(i, 0) + (6 if how == "lit" else 3)
-            first.setdefault(i, -1)
-            lit[i] = lit.get(i, False) or how == "lit"
-            if dist["towns"][i].get("type") == "city" and how == "near":
-                nr = dist["by_near"].get(norm(s))
-                if nr:
-                    hood.setdefault(i, []).append((nr[1], s))
-        order = []
+            if r:
+                i, how = r
+                add(key, i, 6 if how == "lit" else 3, how == "lit")
+                if dist["towns"][i].get("type") == "city" and how == "near":
+                    nr = dist["by_near"].get(norm(s))
+                    if nr:
+                        hood.setdefault((key, i), []).append((nr[1], s))
+        for dk, d2 in allk.items():      # the headline / substations name a town (also one of the next district: 'உடுமலை, பொள்ளாச்சியில்')
+            dt = dtown if dk == key else None
+            th_ = _text_towns(d2, str(text or ""), dt)
+            if dt is not None and len(th_) > 1:      # 'திருப்பூர் அவிநாசி பகுதியில்': the district's name in front is only the district
+                th_.discard(dt)
+            sh_ = _text_towns(d2, " ".join(subs), dt) if dk == key else set()      # another district's town only when the headline itself names it
+            for i in th_ | sh_:
+                D[dk] = d2
+                add(dk, i, 6, True)
+            intext.update((dk, i) for i in th_)
         if score:
-            order = sorted(score, key=lambda i: (-score[i], -WEIGHT.get(dist["towns"][i].get("type"), 2), first[i]))
-        if score and order:
-            top = order[0]
-            picked = [top]
-            if len(order) > 1:
-                s2 = order[1]
-                if score[s2] >= 4 and score[s2] * 2 >= score[top]:
-                    picked.append(s2)
-            names, lits = [], []
-            for i in picked:
-                t = dist["towns"][i]
-                nm = t["ta"]
+            lits = [k for k in score if lit.get(k)]
+            if lits:
+                topt = max(tier(D[k[0]]["towns"][k[1]]) for k in lits)
+                pool = sorted([k for k in lits if tier(D[k[0]]["towns"][k[1]]) == topt], key=lambda k: (-score[k], first[k]))
+                top = pool[0]
+                # only a substation names the town while most areas belong to a bigger town (a Coimbatore-city list under a 'கிணத்துக்கடவு' substation): the bigger town
+                strong = [k for k in score if not lit.get(k) and tier(D[k[0]]["towns"][k[1]]) > topt and score[k] >= 4 and score[k] >= score[top]]
+                if strong and top not in intext and top not in inarea:
+                    pool = sorted(strong, key=lambda k: (-score[k], first[k]))
+                    top = pool[0]
+                order = sorted(score, key=lambda k: -score[k])
+                picked = [top]
+                for k2 in sorted([k for k in score if k != top], key=lambda k: (-score[k], first[k])):      # a second town the story names itself (any tier) or that owns a real part of the list
+                    if score[k2] >= 4 and (score[k2] * 2 >= score[top] or k2 in intext):
+                        picked.append(k2)
+                        break
+            else:
+                best = max(score.values())
+                near = [k for k in score if score[k] * 10 >= best * 7]      # within 30 % of the biggest count: the bigger town wins
+                near.sort(key=lambda k: (-tier(D[k[0]]["towns"][k[1]]), -score[k], first[k]))
+                top = near[0]
+                rest = sorted([k for k in score if k != top and score[k] >= 4 and score[k] * 2 >= score[top]], key=lambda k: (-score[k], first[k]))
+                picked = [top] + rest[:1]
+                order = sorted(score, key=lambda k: -score[k])
+            if len(picked) > 1 and all(k in intext for k in picked):      # the headline already names both: its own order stays (a second run changes nothing)
+                nt_ = norm(text)
+
+                def _pos(k):
+                    t_ = D[k[0]]["towns"][k[1]]
+                    ps = [nt_.find(x) for x in {norm(t_.get("short") or t_["ta"]), norm(t_["ta"])} if nt_.find(x) >= 0]
+                    return min(ps) if ps else 9999
+                picked.sort(key=_pos)
+            names, litv = [], []
+            for k in picked:
+                t = D[k[0]]["towns"][k[1]]
+                nm = t.get("short") or t["ta"]
                 if t.get("type") == "city" and len(picked) == 1:
-                    good = [h for h in sorted(hood.get(i) or []) if not COLONY.search(h[1])]      # a colony / street name tells nobody the place
-                    if good:
-                        nm = f"{t['ta']} {good[0][1]}"      # the corporation's best-known neighbourhood named in the list
-                    else:
-                        nm = f"{t['ta']} மாநகரம்"
+                    good = [h for h in sorted(hood.get(k) or []) if h[0] < 6 and not COLONY.search(h[1])]      # only a really well-known neighbourhood (the first of the city's list); a colony / street name tells nobody the place
+                    nm = f"{nm} {good[0][1]}" if good else f"{nm} மாநகரம்"
                 names.append(nm)
-                lits.append(bool(lit.get(i)) or bool(hood.get(i)))
-            return {"kind": "town", "names": names, "literal": lits, "n": n, "towns": [dist["towns"][i]["ta"] for i in picked],
-                    "why": ", ".join(f"{dist['towns'][i]['ta']}={score[i]}" for i in order[:3])}
+                litv.append(bool(lit.get(k)) or bool(hood.get(k)))
+            return {"kind": "town", "names": names, "literal": litv, "n": n, "towns": [D[k[0]]["towns"][k[1]]["ta"] for k in picked],
+                    "why": ", ".join(f"{D[k[0]]['towns'][k[1]]['ta']}={score[k]}" for k in order[:3])}
     cand = [a for a in areas if usable_area(a)]
     cand = [a for a in cand if not COLONY.search(a)] or cand      # a place name before a colony / street / road name
     best = ""
