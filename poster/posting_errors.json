@@ -37,14 +37,6 @@
   "page": "trichy",
   "story": "RN-1",
   "error": "Instagram 17841473413980585/media: {'message': 'User access is restricted', 'type': 'OAuthException', 'code': 25, 'error_subcode': 2207050, 'is_transient': False, 'error_user_title': 'User is restricted', 'error_user_msg': 'The Instagram account is restricted.'}",
-  "next_try": "2026-12-12T17:29:01+00:00"
- },
- {
-  "at": "2026-12-12T17:19:01+00:00",
-  "platform": "Instagram",
-  "page": "trichy",
-  "story": "RN-1",
-  "error": "Instagram 17841473413980585/media: {'message': 'User access is restricted', 'type': 'OAuthException', 'code': 25, 'error_subcode': 2207050, 'is_transient': False, 'error_user_title': 'User is restricted', 'error_user_msg': 'The Instagram account is restricted.'}",
   "next_try": "2026-12-12T18:19:01+00:00"
  },
  {
@@ -2398,5 +2390,13 @@
   "story": "RN-609",
   "error": "upload refused (HTTP 400): {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
   "next_try": "2026-12-20T16:12:15+00:00"
+ },
+ {
+  "at": "2026-12-22T00:35:49+00:00",
+  "platform": "Instagram",
+  "page": "trichy",
+  "story": "RN-632",
+  "error": "Fact check: could not correct fact-check: The caption's 'மக்கள் கவனத்திற்கு' line says the park site in Trichy has 'not yet been decided' - the article does not state this; it only says the study will examine where the park could be placed, which is a different claim.",
+  "next_try": "2026-12-22T00:45:49+00:00"
  }
 ]
