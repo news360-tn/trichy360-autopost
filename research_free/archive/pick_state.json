@@ -76,7 +76,8 @@
    "category": "பொது",
    "score": 2.7,
    "power_cut": false,
-   "listed_at": "2026-12-23T04:33:40.680608+05:30"
+   "listed_at": "2026-12-23T04:33:40.680608+05:30",
+   "picked_at": "2026-12-23T08:28:41.955323+05:30"
   },
   "C99579ac": {
    "id": "C99579ac",
@@ -100,7 +101,8 @@
    "category": "மின்தடை",
    "score": 13.4,
    "power_cut": true,
-   "listed_at": "2026-12-23T08:25:28.053399+05:30"
+   "listed_at": "2026-12-23T08:25:28.053399+05:30",
+   "picked_at": "2026-12-23T08:28:41.955316+05:30"
   },
   "Cf2680ef": {
    "id": "Cf2680ef",
@@ -115,7 +117,8 @@
    "alts": [
     "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/22/%E0%AE%9A%E0%AE%B5%E0%AF%8D%E0%AE%B5%E0%AF%82%E0%AE%9F%E0%AF%81-%E0%AE%AE%E0%AE%A3%E0%AF%8D-%E0%AE%95%E0%AE%9F%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%B2%E0%AF%8D-2-%E0%AE%AA%E0%AF%87%E0%AE%BE%E0%AF%8D-%E0%AE%95%E0%AF%88%E0%AE%A4%E0%AF%81"
    ],
-   "listed_at": "2026-12-23T08:25:28.053399+05:30"
+   "listed_at": "2026-12-23T08:25:28.053399+05:30",
+   "picked_at": "2026-12-23T08:28:41.955319+05:30"
   },
   "C7ce6e7f": {
    "id": "C7ce6e7f",
@@ -127,7 +130,8 @@
    "category": "குற்றம்",
    "score": 12.14,
    "power_cut": false,
-   "listed_at": "2026-12-23T08:25:28.053399+05:30"
+   "listed_at": "2026-12-23T08:25:28.053399+05:30",
+   "picked_at": "2026-12-23T08:28:41.955321+05:30"
   },
   "C267c33b": {
    "id": "C267c33b",
@@ -984,8 +988,28 @@
    ],
    "sent": false,
    "deadline": "2026-12-23T09:25:28.053399+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 3 of 10 by insights + 1 power cut",
+    "ids": [
+     "C824d9e6",
+     "Cf2680ef",
+     "C7ce6e7f",
+     "C6f0f35f"
+    ],
+    "topics": {
+     "C824d9e6": "power_cut",
+     "Cf2680ef": "crime",
+     "C7ce6e7f": "crime",
+     "C6f0f35f": "other"
+    },
+    "at": "2026-12-23T08:28:41.955304+05:30"
+   },
+   "written": [
+    "C6f0f35f",
+    "C7ce6e7f",
+    "C824d9e6",
+    "Cf2680ef"
+   ]
   }
  },
  "retry": {
