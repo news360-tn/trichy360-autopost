@@ -3,32 +3,42 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added (reserve): https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/22/building-for-the-esi-corporation-sub-regional-office-in-trichy-mp-durai-vaiko-makes-a-direct-appeal-to-the-union-minister",
-  "manual link added (reserve): https://www.dailythanthi.com/devotional/arudra-darisanam-in-aayiram-kaal-mandapam-at-thiruvanaikaval-temple-after-60-years",
-  "manual link added (reserve): https://www.dinamalar.com/news/world-tamil-news/trichy-man-sentenced-to-2-months-in-jail-in-singapore-for-a-fight-that-broke-out-on-a-plane/4411333",
-  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/soundarya-rajinikanth-visits-swami-in-srirangam/4411909",
-  "manual link added: https://www.dailythanthi.com/news/tamilnadu/good-news-for-passengers-the-guruvayur-express-will-now-make-a-stop-at-lalgudi",
-  "candidate filter: collected=5",
-  "to write: 5 Trichy district candidates (max 2 stories)",
-  "round: top 2 of 5 candidates",
-  "candidates waiting: 5 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.dailythanthi.com/news/tamilnadu/good-news-for-pa",
-  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/soundarya-raj",
+  "manual link added: https://www.dinamalar.com/news/world-tamil-news/trichy-man-sentenced-to-2-months-in-jail-in-singapore-for-a-fight-that-broke-out-on-a-plane/4411333",
+  "manual link added: https://www.dailythanthi.com/devotional/arudra-darisanam-in-aayiram-kaal-mandapam-at-thiruvanaikaval-temple-after-60-years",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/22/building-for-the-esi-corporation-sub-regional-office-in-trichy-mp-durai-vaiko-makes-a-direct-appeal-to-the-union-minister",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/22/namperumal-adorned-with-a-sauri-kondai-traditional-ornamental-hair-arrangement-at-srirangam-temple",
+  "candidate filter: collected=4",
+  "to write: 4 Trichy district candidates (max 4 stories)",
+  "round: top 4 of 4 candidates",
+  "candidates waiting: 4 Trichy; time left 79 min",
+  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
+  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
+  "try (N) manual=True: https://www.dailythanthi.com/devotional/arudra-darisanam-in-",
   "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
   "posting job started at once",
+  "try (N) manual=True: https://www.dinamalar.com/news/world-tamil-news/trichy-man-s",
   "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
-  "candidate loop ended: left 3, tried={'N': 2}, done={'N': 2}, time left 79 min",
-  "filed: 2 Trichy district stories (target 2), reels only",
+  "NOT filed (N) திருவானைக்காவல் கோவிலில் 60 ஆண்டுகளுக்கு பிறகு ஆயி: stale: announcement of a coming event, but its day (23 Dec) has passed",
+  "NOT filed (N) விமானத்தில் வெடித்த சண்டை; திருச்சியைச் சேர்ந்தவரு: duplicate after write",
+  "candidate loop ended: left 0, tried={'N': 4}, done={'N': 2}, time left 78 min",
+  "filed: 2 Trichy district stories (target 4), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":0,\"updated\":5}"
+  "All News sheet: {\"ok\":true,\"added\":0,\"updated\":4}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok gemini/gemini-3-flash-preview (10s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
@@ -37,145 +47,165 @@
   "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
   "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_",
   "too large for groq/openai/gpt-oss-20b - skipped for 30 min",
+  "ok gemini/gemini-3-flash-preview (16s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~22600 tokens, model takes 4096 - not sent",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok gemini/gemini-3-flash-preview (18s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~2888 tokens, model takes 4096 - not sent",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' fo",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~2642 tokens, model takes 4096 - not sent",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3609 tokens, model takes 4096 - not sent",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3180 tokens, model takes 4096 - not sent",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~2603 tokens, model takes 4096 - not sent",
+  "ok anthropic/claude-haiku-5-5"
  ],
  "stories": [
   {
-   "tamil_headline": "ஸ்ரீரங்கத்தில் சவுந்தர்யா ரஜினிகாந்த் சுவாமி தரிசனம்",
-   "english_headline": "Soundarya Rajinikanth worships at Srirangam Ranganathar temple",
+   "tamil_headline": "ஸ்ரீரங்கம் கோயிலில் செளரிக்கொண்டை அலங்காரத்தில் நம்பெருமாள் சேவை",
+   "english_headline": "Sri Rangam temple: Namperumal gives darshan in Sauri-kondai alankaram on the 3rd day of Irappathu",
    "category": "Temples & Events",
-   "location": "Srirangam, Trichy district",
+   "location": "Sri Rangam, Trichy district",
    "importance": "Medium",
    "scope": "local",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "கோவில் நிகழ்வு",
+    "cat": "கோயில் விழா",
     "loc": "ஸ்ரீரங்கம்",
-    "hl1": "ஸ்ரீரங்கத்தில் ரஜினிகாந்த் தரிசனம்",
-    "hl2": "ராப்பத்து உற்சவ 4ஆம் நாள்",
+    "hl1": "ஸ்ரீரங்கத்தில் நம்பெருமாள் சேவை",
+    "hl2": "செளரிக்கொண்டை அலங்காரம்",
     "slides": [
      {
-      "title": "எங்கே, எப்போது?",
+      "title": "எந்த விழா?",
       "lines": [
-       "ஸ்ரீரங்கம் ரங்கநாதர் கோவில்",
-       "டிசம்பர் <b>23</b> அன்று, ராப்பத்து உற்சவத்தின் <b>4ஆம் நாள்</b>",
-       "வைகுண்ட ஏகாதசி திருவிழா நடைபெறுகிறது"
+       "ஸ்ரீரங்கம் அரங்கநாத சுவாமி கோயில் வைகுந்த ஏகாதசி விழா",
+       "இராப்பத்து <b>3ஆம் நாள்</b>, செவ்வாய்க்கிழமை",
+       "திருமாமணி மண்டபத்தில் சேவை"
       ]
      },
      {
-      "title": "யார் வந்தார்கள்?",
+      "title": "அலங்காரம்",
       "lines": [
-       "நடிகர் ரஜினிகாந்தின் இளைய மகள்",
-       "சவுந்தர்யா ரஜினிகாந்த், கணவர் விஷாகனுடன்",
-       "பக்தர்களுடன் சேர்ந்து தரிசனம் செய்தனர்"
+       "நம்பெருமாள் செளரிக்கொண்டை அலங்காரத்தில் எழுந்தருளினார்",
+       "நண்பகல் <b>12 மணிக்கு</b> மூலஸ்தானத்திலிருந்து புறப்பாடு",
+       "மஞ்சள் பீதாம்பர பட்டு உடுத்தி, பல நகைகள் அணிவிக்கப்பட்டன"
       ]
      },
      {
-      "title": "என்ன தரிசனம்?",
+      "title": "தரிசனம்",
       "lines": [
-       "சொர்க்கவாசல் வழியாகச் சென்று நம்பெருமாளை வழிபட்டனர்",
-       "மூலவர் பெரியபெருமாள் சன்னதியில் தரிசனம்",
-       "தாயார் சன்னதிக்கும் சென்று வழிபட்டனர்"
+       "பரமபதவாசல் வழியாக பிற்பகல் <b>3 மணிக்கு</b> மண்டபத்துக்கு வருகை",
+       "அரையர்கள் பாசுரம் பாடி அபிநயத்துடன் வியாக்யானம்",
+       "ஏராளமான பக்தர்கள் தரிசனம் செய்தனர்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "ஸ்ரீரங்கம் ரங்கநாதர் கோவிலில் டிசம்பர் 23ஆம் தேதி சவுந்தர்யா ரஜினிகாந்த் சுவாமி தரிசனம் செய்தார். நடிகர் ரஜினிகாந்தின் இளைய மகளான அவர், கணவர் விஷாகனுடன் வந்தார். வைகுண்ட ஏகாதசி திருவிழாவின் ராப்பத்து உற்சவத்தின் நான்காம் நாளில் இந்த தரிசனம் நடைபெற்றது. பக்தர்களுடன் சேர்ந்து சொர்க்கவாசல் வழியாகச் சென்று நம்பெருமாளை வழிபட்டனர். பின்னர் மூலவர் பெரியபெருமாள் மற்றும் தாயார் சன்னதிகளுக்கும் சென்று தரிசனம் செய்தனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🛕 ஸ்ரீரங்கத்தில் சவுந்தர்யா ரஜினிகாந்த் சுவாமி தரிசனம்\n🗓️ நாள்: டிசம்பர் 23\n📍 இடம்: ஸ்ரீரங்கம் ரங்கநாதர் கோவில்\n\n📰 முழு விவரம்:\nஸ்ரீரங்கம் ரங்கநாதர் கோவிலில் வைகுண்ட ஏகாதசி திருவிழாவின் ராப்பத்து உற்சவத்தின் நான்காம் நாளான டிசம்பர் 23ஆம் தேதி, நடிகர் ரஜினிகாந்தின் இளைய மகள் சவுந்தர்யா ரஜினிகாந்த், கணவர் விஷாகனுடன் வந்து சுவாமி தரிசனம் செய்தார்.\nபக்தர்களுடன் சேர்ந்து சொர்க்கவாசல் வழியாகச் சென்று நம்பெருமாளை வழிபட்டனர். தொடர்ந்து மூலவர் பெரியபெருமாள் மற்றும் தாயார் சன்னதிகளுக்கும் சென்று தரிசனம் செய்தனர்.\n\nSoundarya Rajinikanth temple darshan Srirangam | Trichy news\n📍 ஸ்ரீரங்கம், திருச்சி மாவட்டம் | 23 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Srirangam #ஸ்ரீரங்கம் #TrichyNews",
-   "prompts": "A devout couple in traditional attire walks slowly through the ornate Sorga Vasal (Paradise Gate) of the Srirangam Ranganathaswamy temple during the Vaikunta Ekadasi festival, joining a line of devotees in white and saffron dhotis and colourful sarees. The camera sees them from behind and to the side, far enough that their faces are not recognisable. The gate stands in the centre of the frame: a tall, richly carved wooden and gold-painted doorway, with stone pillars covered in intricate sculpture on either side and glowing brass oil lamps hanging from the ceiling. The Srirangam temple gopuram rises in the background, its tiers lit by warm morning sunlight against a clear deep-blue sky with a few soft clouds. Marigold garlands and red and yellow flower petals are scattered on the stone floor. Vivid, rich colours: red sarees, gold temple ornaments, green banana leaves, and warm golden highlights, with strong light and shadow and crisp detail. Shot on a professional DSLR, 35 mm, eye level, the gate and procession large and centred with a clean, simple foreground of stone floor. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up of a traditional brass oil lamp (kuthuvilakku) burning with a steady golden flame at the entrance of the Srirangam Ranganathaswamy temple corridor during the Vaikunta Ekadasi festival. Intricate carved stone pillars and a gold-painted wooden door frame fill the background, softly blurred. Garlands of marigold and jasmine hang from the lamp stand, and a small pile of fresh flower petals sits on the stone floor. Warm golden light from the lamp and soft daylight from the courtyard create rich contrast and shadow, with vivid natural colours: orange marigolds, deep red petals and polished brass. In the far background, a few devotees in white dhotis and colourful sarees stand from behind, slightly out of focus. Time is bright morning, the mood is calm and devotional. Shot on a professional DSLR, 35 mm, close-up with the lamp large and centred in the frame and a clean foreground of stone. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamalar.com/news/tamil-nadu-news/soundarya-rajinikanth-visits-swami-in-srirangam/4411909",
-   "published": "2026-12-23T23:11:03+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script leaves out the headline's key number(s) 4 (date / time / count / amount) - say them; shorten by dropping repetition and side details instead",
+   "reel_script": "ஸ்ரீரங்கம் கோயிலில் நம்பெருமாள் செளரிக்கொண்டை அலங்காரத்தில் பக்தர்களுக்கு சேவை சாதித்தார். வைகுந்த ஏகாதசி விழாவின் இராப்பத்து மூன்றாம் நாளான செவ்வாய்க்கிழமை இந்த நிகழ்வு நடைபெற்றது. நண்பகல் பன்னிரண்டு மணிக்கு மூலஸ்தானத்திலிருந்து நம்பெருமாள் புறப்பட்டார். வைர அபயஹஸ்தம், பதக்கங்கள், முத்து சரம் உள்ளிட்ட பல நகைகள் அணிவிக்கப்பட்டன. பிற்பகல் மூன்று மணிக்கு பரமபதவாசல் வழியாக திருமாமணி மண்டபத்துக்கு எழுந்தருளினார். அரையர்கள் ஒழிவில் காலமெல்லாம் பாசுரம் பாடினர். ஏராளமான பக்தர்கள் தரிசனம் செய்தனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🛕 ஸ்ரீரங்கத்தில் நம்பெருமாள் செளரிக்கொண்டை அலங்காரத்தில் சேவை\n🕒 பிற்பகல் 3 மணிக்கு பரமபதவாசல் வழியாக வந்து திருமாமணி மண்டபத்தில் எழுந்தருளினார்.\n\n📰 முழு விவரம்:\nஸ்ரீரங்கம் அரங்கநாத சுவாமி கோயிலில் நடைபெறும் வைகுந்த ஏகாதசி விழாவின் இராப்பத்து 3ஆம் நாளான செவ்வாய்க்கிழமை நம்பெருமாள் செளரிக்கொண்டை அலங்காரத்தில் திருமாமணி மண்டபத்தில் எழுந்தருளி பக்தர்களுக்கு சேவை சாதித்தார்.\n🕛 நண்பகல் 12 மணிக்கு மூலஸ்தானத்திலிருந்து செளரிக்கொண்டை அணிந்து, கலிங்கத்துராய் சந்திர சூர்ய வில்லைகள், நெற்றி ஒட்டியாண பட்டை சாற்றி புறப்பட்டார்.\n💎 வைர அபயஹஸ்தம், கோலக்கிளி, மகர கர்ண பத்ரம், பங்குனி உத்திர பதக்கம், 8 வட முத்து சரம், காசுமாலை உள்ளிட்ட பல நகைகள் அணிவிக்கப்பட்டன.\n👘 மஞ்சள் வண்ண பீதாம்பர பட்டு உடுத்தப்பட்டது.\n\n🎶 அரையர்களால் ஒழிவில் காலமெல்லாம் பாசுரமும், திருவாய்மொழி 3ஆம் பத்து பாசுரங்களும் அபிநயம் வியாக்யானத்துடன் பாடப்பட்டன.\nஇதில் ஏராளமான பக்தர்கள் கலந்துகொண்டு தரிசனம் செய்தனர்.\nSri Rangam Namperumal Sauri-kondai alankaram | Trichy news\n📍 ஸ்ரீரங்கம், திருச்சி மாவட்டம் | 23 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Srirangam #TrichyNews #திருச்சி",
+   "prompts": "A tall, ornately decorated Namperumal, the utsava deity of Sri Ranganathaswamy temple, stands in the Sauri-kondai alankaram at the centre of the Thirumamani Mandapam, with a tall conical crown rising high above golden ornaments and a yellow silk garment. Behind him, the carved stone pillars and sanctum arch of the Srirangam temple glow in warm light. Rows of devotees, seen from behind and far away, stand with folded hands in the hall, the women in colourful cotton and silk sarees and the men in white dhotis. Brass lamps flicker on the floor, and the deity's gold and pearl garlands and diamond hand gleam with rich, vivid colour. The afternoon light is bright and warm, falling through the tall temple doorway with deep shadows on the granite floor. The mood is calm, devotional and reverent. Shot on a professional DSLR, 35 mm, at eye level, with the deity large and in the centre of the frame and a clean stone-pillared foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail of the Sauri-kondai, the tall conical crown worn by Namperumal, with its gold ornaments, pearl strands and gold chains catching the warm afternoon light against a deep red and gold background. Brass oil lamps with lit wicks sit on a polished stone floor beside a bundle of fresh flower garlands and a small brass plate of tulsi leaves. Sharp, rich colours and fine detail in the gold work, with soft shadows on the granite. Calm, respectful mood. Professional DSLR, 35 mm, slightly high angle, with the crown large and in the centre of the frame. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/22/namperumal-adorned-with-a-sauri-kondai-traditional-ornamental-hair-arrangement-at-srirangam-temple",
+   "published": "2026-12-23T04:34:24+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script has 57 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)",
    "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261223/59fc8d92906310fd.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261223/cbe53f608496e3f0.jpg#ai"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261223/0bc72e9944fa67a1.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261223/36c8635d309c2b45.jpg#ai"
    ]
   },
   {
-   "tamil_headline": "லால்குடியில் குருவாயூர் எக்ஸ்பிரஸ் நின்று செல்லும்: டிசம்பர் 28 முதல்",
-   "english_headline": "Guruvayur Express to halt at Lalgudi from 28 December",
-   "category": "Roads & Transport",
-   "location": "Lalgudi, Trichy district",
-   "importance": "High",
+   "tamil_headline": "திருச்சியில் தொழிலாளர் காப்பீட்டுக் கழக அலுவலகத்துக்கு கட்டடம்: துரை வைகோ எம்பி வலியுறுத்தல்",
+   "english_headline": "Trichy to get ESIC sub-regional office building: MP Durai Vaiko urges Union Minister to finalise premises",
+   "category": "Government & Services",
+   "location": "Trichy city, Trichy district",
+   "importance": "Medium",
    "scope": "district",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "ரெயில் நிலையம்",
-    "loc": "லால்குடி",
-    "hl1": "லால்குடியில் ரெயில் நின்று செல்லும்",
-    "hl2": "டிசம்பர் 28 முதல்",
+    "cat": "அரசு அலுவலகம்",
+    "loc": "திருச்சி",
+    "hl1": "திருச்சியில் ESIC கட்டடம் விரைவில்",
+    "hl2": "துரை வைகோ மனு அளித்தார்",
     "slides": [
      {
-      "title": "எந்த ரெயில்?",
+      "title": "என்ன கோரிக்கை?",
       "lines": [
-       "குருவாயூர் எக்ஸ்பிரஸ் (வண்டி எண்கள் <b>16127/16128</b>)",
-       "சென்னை எழும்பூர் - குருவாயூர் இடையே இயக்கப்படும் ரெயில்",
-       "இனி லால்குடியில் கூடுதலாக நின்று செல்லும்"
+       "திருச்சியில் தொழிலாளர் அரசு காப்பீட்டுக் கழக துணை மண்டல",
+       "துரை வைகோ எம்பி மத்திய அமைச்சரிடம் நேரில் மனு அளித்தார்",
+       "மத்திய அமைச்சர் மன்சுக் மாண்டவியாவை செவ்வாய்க்கிழமை"
       ]
      },
      {
-      "title": "எந்த நாள், நேரம்?",
+      "title": "ஏன் முக்கியம்?",
       "lines": [
-       "<b>டிசம்பர் 28</b> முதல் நடைமுறைக்கு வரும்",
-       "சென்னையில் இருந்து வரும்போது மதியம் <b>3.09 மணி</b>க்கு",
-       "குருவாயூரில் இருந்து திரும்பும்போது மதியம் <b>2.45 மணி</b>க்கு"
+       "திருச்சி, மத்திய மாவட்டத் தொழிலாளர்கள் இதுவரை சேவைக்கு",
+       "கடந்த ஆண்டு திருச்சியில் தனி துணை மண்டல அலுவலகம் அமைக்க",
+       "அதிகாரியும் நியமிக்கப்பட்டுள்ளார்"
       ]
      },
      {
-      "title": "கூடுதல் தகவல்",
+      "title": "இடம் நிலவரம்",
       "lines": [
-       "ஒரு நிமிடம் மட்டும் லால்குடியில் நிற்கும்",
-       "அரக்கோணம் - சேலம் மெமு ரெயில் டேனிஷ்பேட்டையில் நிற்கும்",
-       "டிசம்பர் 28 முதல் ஒரு நிமிடம் நின்று செல்லும்"
+       "பெல் வளாகத்தில் முதலில் அடையாளம் காணப்பட்ட இடம் பின்னர்",
+       "தற்போது நகர மையத்தில் பிஎஸ்என்எல் அலுவலக வளாகம் மாற்று",
+       "வாடகை ஒப்பந்தச் சிக்கல்களைத் தீர்க்குமாறு வலியுறுத்தல்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "லால்குடியில் குருவாயூர் எக்ஸ்பிரஸ் ரெயில் டிசம்பர் 28ஆம் தேதி முதல் நின்று செல்லும். அரியலூர் - ஸ்ரீரங்கம் இடையே உள்ள லால்குடி ரெயில் நிலையத்தில் இந்த ரெயில் கூடுதலாக நின்று செல்லும். சென்னை எழும்பூர் - குருவாயூர் இடையே இயக்கப்படும் குருவாயூர் எக்ஸ்பிரஸ், சென்னையில் இருந்து வரும்போது மதியம் 3 மணி 9 நிமிடத்துக்கும், குருவாயூரில் இருந்து திரும்பும்போது மதியம் 2 மணி 45 நிமிடத்துக்கும் லால்குடியில் ஒரு நிமிடம் நிற்கும். இதேபோல், அரக்கோணம் - சேலம் மெமு ரெயில் டிசம்பர் 28ஆம் தேதி முதல் டேனிஷ்பேட்டை ரெயில் நிலையத்தில் ஒரு நிமிடம் நின்று செல்லும். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚆 லால்குடியில் குருவாயூர் எக்ஸ்பிரஸ் நின்று செல்லும்: டிசம்பர் 28 முதல்\n🕒 சென்னையில் இருந்து வரும்போது மதியம் 3.09 மணிக்கும், குருவாயூரில் இருந்து திரும்பும்போது மதியம் 2.45 மணிக்கும் ஒரு நிமிடம் லால்குடியில் நிற்கும்.\n\n📰 முழு விவரம்:\nசென்னை எழும்பூர் - குருவாயூர் இடையே இயக்கப்படும் குருவாயூர் எக்ஸ்பிரஸ் ரெயில் (வண்டி எண்கள்: 16127/16128) டிசம்பர் 28ஆம் தேதி முதல் அரியலூர் - ஸ்ரீரங்கம் இடையே உள்ள லால்குடி ரெயில் நிலையத்தில் கூடுதலாக நின்று செல்லும்.\n\n🚆 அரக்கோணம் - சேலம் மெமு ரெயில் டிசம்பர் 28ஆம் தேதி முதல் டேனிஷ்பேட்டை ரெயில் நிலையத்தில் ஒரு நிமிடம் நின்று செல்லும்.\nலால்குடி ரெயில் நிலையம், திருச்சி மாவட்டம் | டிசம்பர் 23, 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Lalgudi #TrichyNews #திருச்சி",
-   "prompts": "A Southern Railway express train, the Guruvayur Express, slows to a stop at Lalgudi railway station in Trichy district, its long line of blue-and-silver coaches filling the frame in the centre. The platform is a clean concrete strip with a yellow safety line, a few passengers with rolling suitcases and cloth bags waiting near the coach doors, seen from behind or from a distance. Behind the platform stands a modest single-storey station building with a tiled sloped roof and green-painted pillars, and a row of green trees under a clear deep-blue sky with a few white clouds. The light is warm afternoon sunshine, casting crisp shadows across the platform. Taken with a professional DSLR, 35 mm, at eye level, the train and platform clearly show this is a new stop on a long-distance route. Colours are vivid but natural: the coaches' bright blue, the green trees, the yellow platform line. Frame is clean and simple with no readable text or signboards. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA detail shot of the railway platform at Lalgudi station, a single rail track running beside a raised concrete platform with a yellow tactile edge line, shot low to show the rails converging into the distance. The Guruvayur Express's blue coach steps and door are visible at the edge of the frame, with a railway staff member in a neat uniform standing near the door, seen from behind, checking a clipboard. Warm late-afternoon sunlight falls across the steel rails and the concrete, with long soft shadows. A few trees and a painted green boundary wall stand behind the track under a bright blue sky with scattered clouds. The image is sharp and detailed, professional DSLR at 35 mm, with the main subject large in the centre. Colours are rich and natural: deep blue coach, green foliage, yellow platform edge. No text, numbers or logos are visible. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dailythanthi.com/news/tamilnadu/good-news-for-passengers-the-guruvayur-express-will-now-make-a-stop-at-lalgudi",
-   "published": "2026-12-23T10:02:58Z",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script has 75 words; need 54-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)",
+   "reel_script": "திருச்சியில் தொழிலாளர் காப்பீட்டுக் கழக அலுவலகத்துக்கு விரைவில் கட்டடம் கிடைக்க வேண்டும் என்று துரை வைகோ எம்பி கோரியுள்ளார். திருச்சி, மத்திய மாவட்டத் தொழிலாளர்கள் சேவைக்காக சேலத்துக்குச் செல்ல வேண்டிய நிலை இருந்தது. கடந்த ஆண்டு திருச்சியில் தனி துணை மண்டல அலுவலகம் அமைக்க அனுமதி கிடைத்து, அதிகாரியும் நியமிக்கப்பட்டார். பெல் வளாகத்தில் பார்த்த இடம் கைவிடப்பட்டது. தற்போது நகர மையத்தில் பிஎஸ்என்எல் அலுவலக வளாகம் மாற்று இடமாகக் கருதப்படுகிறது. வாடகை ஒப்பந்தச் சிக்கல்களைத் தீர்த்து அலுவலகத்தை விரைவில் செயல்படுத்த வேண்டும் என மத்திய அமைச்சரிடம் வலியுறுத்தியுள்ளார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🏢 திருச்சியில் தொழிலாளர் காப்பீட்டுக் கழக அலுவலகத்துக்கு கட்டடம்: விரைவில் முடிவு வேண்டும்\n\n📰 முழு விவரம்:\nதிருச்சியில் தொழிலாளர் அரசு காப்பீட்டுக் கழக துணை மண்டல அலுவலகத்துக்கான வாடகைக் கட்டடத்தை இறுதி செய்ய வேண்டும் என்று மத்திய அமைச்சரிடம் துரை வைகோ எம்பி நேரில் மனு அளித்தார். திருச்சி, மத்திய மாவட்டத் தொழிலாளர்கள் சேவைக்காக சேலத்துக்குச் செல்ல வேண்டிய நிலை இருந்தது. கடந்த ஆண்டு திருச்சியில் தனி துணை மண்டல அலுவலகம் அமைக்க நிர்வாக அனுமதி பெறப்பட்டு, அதிகாரியும் நியமிக்கப்பட்டார். பெல் வளாகத்தில் முதலில் அடையாளம் காணப்பட்ட இடம் சில காரணங்களால் கைவிடப்பட்டது. தற்போது நகர மையத்தில் உள்ள பிஎஸ்என்எல் அலுவலக வளாகம் மாற்று இடமாகக் கருதப்படுகிறது. இந்த வளாகத்தின் வாடகை ஒப்பந்தச் சிக்கல்களை உடனடியாகத் தீர்த்து, அலுவலகத்தை விரைந்து செயல்பாட்டுக்குக் கொண்டுவர வேண்டும் என்று துரை வைகோ வலியுறுத்தியுள்ளார். செவ்வாய்க்கிழமை மத்திய தொழிலாளர் மற்றும் வேலைவாய்ப்புத் துறை அமைச்சர் மன்சுக் மாண்டவியாவை சந்தித்து நிலையை விளக்கியுள்ளார். இந்த அலுவலகம் விரைவில் செயல்பட்டால் திருச்சி, மத்திய மாவட்டங்களைச் சேர்ந்த 9 மாவட்டங்களின் லட்சக்கணக்கான தொழிலாளர்களும் குடும்பத்தினரும் பயன்பெறுவர்.\n\nTrichy ESIC sub-regional office building | Trichy news\n📍 திருச்சி, திருச்சி மாவட்டம் | 23 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி",
+   "prompts": "A group of officials and workers in front of a two-storey government office block in central Trichy, a tall government-style building with a flat front, columns and a rows of windows, a clean simple foreground with a paved walkway. Three people in formal shirts and sarees are seen from behind handing over a folder to an official in a white shirt at the entrance, the main subject large and in the centre. Bright morning sun with warm golden light, clear deep-blue sky with a few clouds, the building's cream walls and green trees vivid and rich. Some two-wheelers and an autorickshaw parked at the kerb nearby. Professional DSLR, 35 mm lens, eye level, crisp detail, natural colours. No text, no signboards, no readable letters on the building. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of an office desk with a stack of official files, a thick folder with a printed petition on top and a pen resting beside it, placed on a wooden table in a bright government office room with light coming through a window. Behind the desk, a few blurred figures in sarees and shirts are seen from behind, far away. Warm natural daylight, vivid colours of the folder and green plants on the windowsill, crisp detail and strong light and shadow. Professional DSLR, 35 mm, slightly high angle. No readable text, names or logos on the papers. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/22/building-for-the-esi-corporation-sub-regional-office-in-trichy-mp-durai-vaiko-makes-a-direct-appeal-to-the-union-minister",
+   "published": "2026-12-23T05:12:57+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: sentence 1 (one-line story) has 14 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences",
    "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261223/ebd99f0a725e7c47.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261223/ae7f5d95008bb817.jpg#ai"
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1798067243/trichy360/b8m1mlsqjqvs1wvjldqh.jpg#ai",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1798067246/trichy360/s1f8shizsqw0c6zgesmz.jpg#ai"
    ]
   }
  ]
