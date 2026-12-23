@@ -57,7 +57,7 @@ def old_print(text):
     """'வேலுார்' -> 'வேலூர்', 'அவா்கள்' -> 'அவர்கள்' (both old forms are invalid letter sequences today, so this never changes a good word)"""
     text = (text or "").replace("\u0bc1\u0bbe", "\u0bc2").replace("\u0bbe\u0bcd", "\u0bb0\u0bcd")
     text = re.sub("([\u0bbf\u0bc0])\\1", r"\1", text)      # 'திிருப்பூர்': the same vowel sign typed twice
-    return text.replace("போலிஸ", "போலீஸ")
+    return text.replace("போலிஸ", "போலீஸ").replace("துய்மை", "தூய்மை")      # owner 23 Dec: Mohanur RN-1439 caption
 
 
 # doubling that is normal Tamil and stays

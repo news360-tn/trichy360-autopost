@@ -55,3 +55,8 @@ class CaptionShapeKept(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_thooymai_spelling():
+    import names
+    assert names.old_print("'துய்மை இந்தியா இயக்கம் 2.0'") == "'தூய்மை இந்தியா இயக்கம் 2.0'"
