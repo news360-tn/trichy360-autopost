@@ -2621,10 +2621,13 @@ def comment_kind(row):
 
 # owner 15 Dec: the first comment is back, SHORT - source + link, news date, one short line only for sensitive news, and the DM line
 # (was 6-8 lines: purpose paragraph, note, follow line)
+# owner 23 Dec: every line starts with its mark (aligned), and the DM line asks for an update / edit / removal request
 SOURCE_COMMENT = ("📰 News Source: {source}\n"
                   "📅 News Date: {date}\n"
                   "{purpose}\n"
-                  "திருத்தம் / ஆட்சேபனை இருந்தால் DM மூலம் தெரிவிக்கலாம்.")
+                  "✉️ செய்தியில் திருத்தம், மாற்றம் அல்லது நீக்கம் தேவைப்பட்டால் DM செய்யுங்கள்.")
+# owner 23 Dec: the first comment only for sensitive news - never for a power cut, a temple festival, an exam, a government update
+SENSITIVE_KINDS = {"death", "crime", "court", "safety", "politics"}
 COMMENT_PURPOSE = {      # owner 19 Nov: a line per kind of news (comment_kind); owner 15 Dec: one short line, '' = none
     "other": "",
     "death": "பாதிக்கப்பட்ட குடும்பத்தினரின் உணர்வுகளை மதிக்கிறோம்.",
@@ -2710,6 +2713,13 @@ def same_news_this_run(a, b):
     return False
 
 
+def is_sensitive(k):
+    """owner 23 Dec: a death / accident with people, crime, court, sexual-offence, missing-person or politics news (comment_kind)"""
+    if os.environ.get("FIRST_COMMENT_ALL_ON") == "1":      # the older tests check the comment text on any news (tests/conftest.py)
+        return True
+    return k.get("kind") in SENSITIVE_KINDS or bool(k.get("needs_link"))
+
+
 def source_comment(row):
     """the first comment for this news: "<paper> - <article link>", the news date and the line for its kind of news ('' when the source
     is unknown). A paper not in SOURCE_NAMES is shown by its link only; an unknown date leaves its line out; a death / accident or
@@ -2724,7 +2734,10 @@ def source_comment(row):
     if not src:
         return ""
     k = comment_kind(row)
+    if not is_sensitive(k):
+        return ""
     purpose = " ".join(x for x in (COMMENT_PURPOSE.get(k["kind"], COMMENT_PURPOSE["other"]), NOT_GUILTY if k["not_guilty"] else "") if x)
+    purpose = f"ℹ️ {purpose}" if purpose else ""
     day = news_day(row)
     msg = "\n".join(l for l in SOURCE_COMMENT.format(source=src, date=day, purpose=purpose).split("\n")
                     if l.strip() and not (l.startswith("📅") and not day) and not (l.startswith("🙏") and k["no_follow"]))
@@ -2736,7 +2749,7 @@ def source_comment(row):
 def is_source_comment(text):
     """True for the page's own automatic source comment (comments.py never treats it as a viewer's comment)"""
     t = str(text or "").lstrip()
-    return t.startswith("📰 News Source:") and "DM மூலம் தெரிவிக்கலாம்" in t
+    return t.startswith("📰 News Source:") and ("DM மூலம் தெரிவிக்கலாம்" in t or "DM செய்யுங்கள்" in t)
 
 
 def link_hold(row):
@@ -2824,7 +2837,7 @@ def first_comment(token, media_id, sid, row):
             return
         msg = source_comment(row)
         if not msg:
-            log("source comment not added: the news source is not known", sid)
+            log("no first comment: not a sensitive news, or its source is not known", sid)
             return
         remember_comment(media_id, msg)      # owner 25 Nov: the same source text goes on YouTube
         for attempt in (1, 2):

@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT / "poster"))
 import post      # noqa: E402
 
 LINK = "https://www.dinamalar.com/news/tamil-nadu-district-news/x/4001"
-DM = "திருத்தம் / ஆட்சேபனை இருந்தால் DM மூலம் தெரிவிக்கலாம்."      # owner 15 Dec: short comment - no Note, no Follow line
+DM = "✉️ செய்தியில் திருத்தம், மாற்றம் அல்லது நீக்கம் தேவைப்பட்டால் DM செய்யுங்கள்."      # owner 15 Dec: short comment - no Note, no Follow line
 OWNER_TEXT = ("📰 News Source: தினமலர் - " + LINK + "\n"
               "📅 News Date: 18 நவம்பர் 2026\n" + DM)      # owner 15 Dec: ordinary news gets no extra line
 
@@ -69,7 +69,7 @@ class SourceComment(unittest.TestCase):
                 self.assertEqual(post.comment_kind(row(head, cat, ""))["kind"], kind)
                 msg = post.source_comment(row(head, cat, ""))
                 if post.COMMENT_PURPOSE[kind]:
-                    self.assertIn("\n" + post.COMMENT_PURPOSE[kind], msg)
+                    self.assertIn("\nℹ️ " + post.COMMENT_PURPOSE[kind], msg)      # owner 23 Dec: every line starts with its mark
                 self.assertTrue(msg.startswith("📰 News Source: "))      # a power cut: "மின்வாரிய அறிவிப்பு • தினமலர் - ..."
                 self.assertIn("தினமலர் - " + LINK + "\n📅 News Date: 18 நவம்பர் 2026\n", msg)
                 self.assertTrue(msg.endswith(DM))

@@ -772,7 +772,8 @@ def _attempt(page, sid, kind, media, caption, prev, story=True, link="", comment
     rec = {"status": "posted", "tries": tries, "id": obj, "link": link, "media": media, "posted_at": _now().isoformat(timespec="seconds")}
     _save(page, sid, kind, rec)
     log(f"posted to Facebook ({page} {sid} {kind}):", link)
-    if (src or comment) and first_comment_on():      # owner 20 Nov: the source comment as the first comment; owner 12 Dec: off
+    # owner 23 Dec: only a sensitive news' comment (post.source_comment) - a bare link only in the older tests (tests/conftest.py)
+    if (comment or (src and os.environ.get("FIRST_COMMENT_ALL_ON") == "1")) and first_comment_on():      # owner 20 Nov: the source comment as the first comment; owner 12 Dec: off
         rec["source_in"] = source_comment(pid, tok, obj, kind, caption, src, comment)
         _save(page, sid, kind, rec)
     if story:      # the Facebook story of the same post (a story problem never changes the post record to failed)

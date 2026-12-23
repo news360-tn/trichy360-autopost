@@ -236,6 +236,8 @@ def with_sources(cap, rows):
 
 def comment(rows):
     """ONE first comment for the carousel: every news's paper + article link and date, then the page's usual lines"""
+    if not any(P.is_sensitive(P.comment_kind(r)) for r in rows):      # owner 23 Dec: first comment only with a sensitive news
+        return ""
     srcs = []
     for i, r in enumerate(rows, 1):
         names = ", ".join(P.source_names(r))

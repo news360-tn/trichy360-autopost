@@ -7,7 +7,7 @@
   site_name       the site of a link ('maalaimalar.com') - the caption's Source line names it when the paper is not in our list
                   (3 captions had no Source line at all: getlokalapp, tamilmaninewstoday, dhinasari)"""
 import re
-from urllib.parse import urlparse
+from urllib.parse import unquote, urlparse
 
 AGGREGATORS = ("getlokalapp.com", "dailyhunt.in", "newspoint", "inshorts.com", "way2news", "public.app", "publicvibe", "newsdog",
                "tamilmaninewstoday.com", "news.google.", "msn.com", "flipboard.com")
@@ -45,4 +45,10 @@ def bare(url):
 def shown(url, title=""):
     """the link as shown to viewers: the link itself, marked when it is a summary page"""
     u = bare(url)
+    if u and "%" in u:      # owner 23 Dec: a Tamil link (Dinamani) shows as Tamil words, not as a long run of %E0%AE.. codes
+        try:
+            d = unquote(u, errors="strict")
+            u = d if not re.search(r"[\s\x00-\x1f]", d) else u
+        except UnicodeDecodeError:
+            pass
     return f"{u} {SUMMARY_MARK}" if u and summary_page(u, title) else u
