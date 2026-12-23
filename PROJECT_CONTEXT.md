@@ -88,6 +88,22 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-23 | `5d4a9dd` | Fix doubled words, old-print letters and two spelling slips on screen and voice; keep SI in Tamil on screen; fix the kilogram reading; keep caption length and hashtag count in insights |
+| 2026-12-23 | `14f5396` | stories shared / Instagram pause |
+| 2026-12-23 | `f768e33` | stories shared / Instagram pause |
+| 2026-12-23 | `c495a80` | stories shared / Instagram pause |
+| 2026-12-23 | `c1b6042` | stories shared / Instagram pause |
+| 2026-12-23 | `85f93be` | stories shared / Instagram pause |
+| 2026-12-23 | `ea31a15` | autofix: corrected held news |
+| 2026-12-23 | `dd18a4c` | stories shared / Instagram pause |
+| 2026-12-23 | `c62257a` | powercut: notices written |
+| 2026-12-23 | `a0fee17` | stories shared / Instagram pause |
+| 2026-12-23 | `2cfbbaa` | stories shared / Instagram pause |
+| 2026-12-23 | `183aa5f` | stories shared / Instagram pause |
+| 2026-12-23 | `32689e0` | stories shared / Instagram pause |
+| 2026-12-23 | `66b176c` | stories shared / Instagram pause |
+| 2026-12-23 | `d5588ba` | stories shared / Instagram pause |
+| 2026-12-23 | `5a7831d` | powercut: notices written |
 | 2026-12-23 | `eeb6419` | Reels: keep words clear of Instagram's buttons, less empty space, complete headlines, numbers stay with their words in subtitles |
 | 2026-12-23 | `3df22cd` | stories shared / Instagram pause |
 | 2026-12-23 | `b919e44` | stories shared / Instagram pause |
@@ -102,20 +118,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-23 | `4155325` | stories shared / Instagram pause |
 | 2026-12-23 | `7b72760` | stories shared / Instagram pause |
 | 2026-12-23 | `214105f` | stories shared / Instagram pause |
-| 2026-12-23 | `19c473c` | stories shared / Instagram pause |
-| 2026-12-23 | `8b4094c` | autofix: corrected held news |
-| 2026-12-23 | `0468872` | stories shared / Instagram pause |
-| 2026-12-23 | `2d54907` | stories shared / Instagram pause |
-| 2026-12-23 | `d125eae` | stories shared / Instagram pause |
-| 2026-12-23 | `1b18b8c` | stories shared / Instagram pause |
-| 2026-12-23 | `84d287e` | pcpages: power cuts and news posted |
-| 2026-12-23 | `2b45be4` | powercut: notices written |
-| 2026-12-23 | `a6c7fb5` | stories shared / Instagram pause |
-| 2026-12-23 | `9e9d473` | stories shared / Instagram pause |
-| 2026-12-23 | `f603a9e` | facebook RN-657 |
-| 2026-12-23 | `11f6829` | posted RN-657 |
-| 2026-12-23 | `b48cb9d` | autofix: corrected held news |
-| 2026-12-23 | `69af4fa` | stories shared / Instagram pause |
-| 2026-12-23 | `ca4ea05` | powercut: notices written |
-| 2026-12-23 | `e55b389` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
