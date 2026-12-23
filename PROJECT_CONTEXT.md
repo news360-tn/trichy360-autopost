@@ -88,34 +88,34 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-23 | `d4cca41` | Spell தூய்மை correctly on screen, caption and voice |
-| 2026-12-23 | `088e969` | powercut: notices written |
-| 2026-12-23 | `999e5b3` | stories shared / Instagram pause |
-| 2026-12-23 | `3aa7d00` | First comment only on sensitive news, every line with its mark, DM line for update or removal requests; Tamil links shown as words |
-| 2026-12-23 | `4e48573` | stories shared / Instagram pause |
-| 2026-12-23 | `14824a6` | autofix: corrected held news |
-| 2026-12-23 | `26265fe` | stories shared / Instagram pause |
-| 2026-12-23 | `6e9eb63` | stories shared / Instagram pause |
-| 2026-12-23 | `e23456f` | powercut: notices written |
-| 2026-12-23 | `6e58d8e` | stories shared / Instagram pause |
-| 2026-12-23 | `afdd142` | stories shared / Instagram pause |
-| 2026-12-23 | `3fa9042` | powercut: notices written |
-| 2026-12-23 | `df874fe` | Power-cut pages: look again at the links judged by the old district rules |
-| 2026-12-23 | `30b9ad4` | Power-cut pages: district news can be written and posted now (short writer prompt, district check fixed, more sources and runs, Dinamalar notice links that gave 404) |
-| 2026-12-23 | `5d4a9dd` | Fix doubled words, old-print letters and two spelling slips on screen and voice; keep SI in Tamil on screen; fix the kilogram reading; keep caption length and hashtag count in insights |
-| 2026-12-23 | `14f5396` | stories shared / Instagram pause |
-| 2026-12-23 | `f768e33` | stories shared / Instagram pause |
-| 2026-12-23 | `c495a80` | stories shared / Instagram pause |
-| 2026-12-23 | `c1b6042` | stories shared / Instagram pause |
-| 2026-12-23 | `85f93be` | stories shared / Instagram pause |
-| 2026-12-23 | `ea31a15` | autofix: corrected held news |
-| 2026-12-23 | `dd18a4c` | stories shared / Instagram pause |
-| 2026-12-23 | `c62257a` | powercut: notices written |
-| 2026-12-23 | `a0fee17` | stories shared / Instagram pause |
-| 2026-12-23 | `2cfbbaa` | stories shared / Instagram pause |
-| 2026-12-23 | `183aa5f` | stories shared / Instagram pause |
-| 2026-12-23 | `32689e0` | stories shared / Instagram pause |
-| 2026-12-23 | `66b176c` | stories shared / Instagram pause |
-| 2026-12-23 | `d5588ba` | stories shared / Instagram pause |
-| 2026-12-23 | `5a7831d` | powercut: notices written |
+| 2026-12-23 | `69f7e55` | Power-cut pages: a town that has the district's own name shows once in the place line |
+| 2026-12-23 | `97fb790` | stories shared / Instagram pause |
+| 2026-12-23 | `9d20fcd` | powercut: notices written |
+| 2026-12-23 | `253e222` | stories shared / Instagram pause |
+| 2026-12-23 | `02d30d4` | stories shared / Instagram pause |
+| 2026-12-23 | `f65303f` | stories shared / Instagram pause |
+| 2026-12-23 | `f775743` | stories shared / Instagram pause |
+| 2026-12-23 | `738cf09` | stories shared / Instagram pause |
+| 2026-12-23 | `c70ad62` | stories shared / Instagram pause |
+| 2026-12-23 | `f0f2867` | powercut: notices written |
+| 2026-12-23 | `039b094` | autofix: corrected held news |
+| 2026-12-23 | `0d49dbe` | stories shared / Instagram pause |
+| 2026-12-23 | `6afab05` | stories shared / Instagram pause |
+| 2026-12-23 | `9cd594c` | stories shared / Instagram pause |
+| 2026-12-23 | `706add6` | stories shared / Instagram pause |
+| 2026-12-23 | `0c48190` | stories shared / Instagram pause |
+| 2026-12-23 | `db40d83` | stories shared / Instagram pause |
+| 2026-12-23 | `87a0300` | powercut: notices written |
+| 2026-12-23 | `4a4d90e` | facebook RN-662 |
+| 2026-12-23 | `0a4c91f` | posted RN-662 |
+| 2026-12-23 | `4060ef8` | stories shared / Instagram pause |
+| 2026-12-23 | `5bee7a9` | autofix: corrected held news |
+| 2026-12-23 | `470eaba` | stories shared / Instagram pause |
+| 2026-12-23 | `c0fba5f` | stories shared / Instagram pause |
+| 2026-12-23 | `6994b7f` | stories shared / Instagram pause |
+| 2026-12-23 | `d34b7ef` | stories shared / Instagram pause |
+| 2026-12-23 | `299517d` | powercut: notices written |
+| 2026-12-23 | `652ca04` | stories shared / Instagram pause |
+| 2026-12-23 | `e0f20c4` | stories shared / Instagram pause |
+| 2026-12-23 | `1838951` | facebook RN-660 |
 <!-- recent-changes:end -->
