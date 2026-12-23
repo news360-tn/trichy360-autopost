@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T19:02:35+00:00",
+ "updated": "2026-12-23T19:15:27+00:00",
  "day": "2026-12-24",
  "ready": 2,
  "pages": {
@@ -7,7 +7,7 @@
    "label": "திருச்சி 360",
    "instagram": {
     "posted": [],
-    "paused": "",
+    "paused": "Instagram had a temporary error - posting again after 5 minutes on trichy - paused until 2026-12-23T19:19 UTC",
     "quota": ""
    },
    "facebook": {
@@ -32,10 +32,19 @@
     "keys": true
    },
    "written_today": {
-    "written": 0,
+    "written": 2,
     "posted": 0,
     "waiting": 0,
-    "not_posting": []
+    "not_posting": [
+     {
+      "id": "RN-671",
+      "why": "not this district's news (the headline names another district / town)"
+     },
+     {
+      "id": "RN-672",
+      "why": "held: voice script too short (56 words, needs 60+ for 40-45 s) - rewritten with every key fact"
+     }
+    ]
    }
   }
  }
