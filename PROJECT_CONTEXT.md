@@ -88,6 +88,8 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-23 | `df874fe` | Power-cut pages: look again at the links judged by the old district rules |
+| 2026-12-23 | `30b9ad4` | Power-cut pages: district news can be written and posted now (short writer prompt, district check fixed, more sources and runs, Dinamalar notice links that gave 404) |
 | 2026-12-23 | `5d4a9dd` | Fix doubled words, old-print letters and two spelling slips on screen and voice; keep SI in Tamil on screen; fix the kilogram reading; keep caption length and hashtag count in insights |
 | 2026-12-23 | `14f5396` | stories shared / Instagram pause |
 | 2026-12-23 | `f768e33` | stories shared / Instagram pause |
@@ -116,6 +118,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-23 | `652981d` | goldrate posted |
 | 2026-12-23 | `a55efd4` | powercut: notices written |
 | 2026-12-23 | `4155325` | stories shared / Instagram pause |
-| 2026-12-23 | `7b72760` | stories shared / Instagram pause |
-| 2026-12-23 | `214105f` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
