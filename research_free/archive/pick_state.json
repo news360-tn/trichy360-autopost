@@ -52,7 +52,8 @@
    "category": "பொது",
    "score": 8.7,
    "power_cut": false,
-   "listed_at": "2026-12-23T04:33:40.680608+05:30"
+   "listed_at": "2026-12-23T04:33:40.680608+05:30",
+   "posted": true
   },
   "C91b010b": {
    "id": "C91b010b",
@@ -77,7 +78,8 @@
    "score": 2.7,
    "power_cut": false,
    "listed_at": "2026-12-23T04:33:40.680608+05:30",
-   "picked_at": "2026-12-23T08:28:41.955323+05:30"
+   "picked_at": "2026-12-23T08:28:41.955323+05:30",
+   "posted": true
   },
   "C99579ac": {
    "id": "C99579ac",
@@ -102,7 +104,8 @@
    "score": 13.4,
    "power_cut": true,
    "listed_at": "2026-12-23T08:25:28.053399+05:30",
-   "picked_at": "2026-12-23T08:28:41.955316+05:30"
+   "picked_at": "2026-12-23T08:28:41.955316+05:30",
+   "refused": "not filed: not Trichy district news (the story's first lines name another place and no Trichy place)"
   },
   "Cf2680ef": {
    "id": "Cf2680ef",
@@ -118,7 +121,8 @@
     "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/22/%E0%AE%9A%E0%AE%B5%E0%AF%8D%E0%AE%B5%E0%AF%82%E0%AE%9F%E0%AF%81-%E0%AE%AE%E0%AE%A3%E0%AF%8D-%E0%AE%95%E0%AE%9F%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%B2%E0%AF%8D-2-%E0%AE%AA%E0%AF%87%E0%AE%BE%E0%AF%8D-%E0%AE%95%E0%AF%88%E0%AE%A4%E0%AF%81"
    ],
    "listed_at": "2026-12-23T08:25:28.053399+05:30",
-   "picked_at": "2026-12-23T08:28:41.955319+05:30"
+   "picked_at": "2026-12-23T08:28:41.955319+05:30",
+   "posted": true
   },
   "C7ce6e7f": {
    "id": "C7ce6e7f",
@@ -131,7 +135,8 @@
    "score": 12.14,
    "power_cut": false,
    "listed_at": "2026-12-23T08:25:28.053399+05:30",
-   "picked_at": "2026-12-23T08:28:41.955321+05:30"
+   "picked_at": "2026-12-23T08:28:41.955321+05:30",
+   "posted": true
   },
   "C267c33b": {
    "id": "C267c33b",
@@ -1009,7 +1014,10 @@
     "C7ce6e7f",
     "C824d9e6",
     "Cf2680ef"
-   ]
+   ],
+   "refused": {
+    "C824d9e6": "not filed: not Trichy district news (the story's first lines name another place and no Trichy place)"
+   }
   }
  },
  "retry": {
