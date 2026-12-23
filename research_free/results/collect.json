@@ -3,40 +3,33 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added (reserve): https://www.dailythanthi.com/devotional/arudra-darisanam-in-aayiram-kaal-mandapam-at-thiruvanaikaval-temple-after-60-years",
   "manual link added (reserve): https://www.dailythanthi.com/news/tamilnadu/good-news-for-passengers-the-guruvayur-express-will-now-make-a-stop-at-lalgudi",
+  "manual link added (reserve): https://www.dinamalar.com/news/tamil-nadu-news/soundarya-rajinikanth-visits-swami-in-srirangam/4411909",
   "manual link added (reserve): https://www.dinamalar.com/news/world-tamil-news/trichy-man-sentenced-to-2-months-in-jail-in-singapore-for-a-fight-that-broke-out-on-a-plane/4411333",
-  "manual link added: https://www.dinakaran.com/spirtual_aanmeegam/the-temples-of-arangan-lord-ranganatha-the-supreme-being-in-reclining-posture/amp",
-  "manual link added: https://www.vikatan.com/agriculture/trichy-farmers-function-selvarajan-talks-about-banana-cultivation",
+  "manual link added: https://www.dinamalar.com/news/tamil-nadu-district-news-trichirappalli/5-temples-burgled-5-mosques-ransacked-in-one-night/4411831",
+  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/state-hockey-championship-centenary-school-special/4411919",
   "candidate filter: collected=5",
   "to write: 5 Trichy district candidates (max 2 stories)",
   "round: top 2 of 5 candidates",
   "candidates waiting: 5 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.vikatan.com/agriculture/trichy-farmers-function-",
-  "try (N) manual=True: https://www.dinakaran.com/spirtual_aanmeegam/the-temples-of-",
-  "carousel news (low-interest): wide picture for 'Kisan Diwas and banana festival held in '",
+  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/state-hockey-",
+  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-district-news-tric",
+  "carousel news (low-interest): wide picture for 'Century Foundation school students take '",
   "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 1})",
   "posting job started at once",
-  "carousel news (low-interest): wide picture for 'Uthamar Temple near Srirangam: Lord Puru'",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
-  "candidate loop ended: left 3, tried={'N': 2}, done={'N': 2}, time left 75 min",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})",
+  "candidate loop ended: left 3, tried={'N': 2}, done={'N': 2}, time left 79 min",
   "filed: 2 Trichy district stories (target 2), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":0,\"updated\":5}"
+  "All News sheet: {\"ok\":true,\"added\":3,\"updated\":2}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
-  "switching away from gemini/gemini-3.6-flash for 3 min",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
-  "switching away from gemini/gemini-3.6-flash for 3 min",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
@@ -45,149 +38,138 @@
   "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
   "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_",
   "too large for groq/openai/gpt-oss-20b - skipped for 30 min",
-  "ok gemini/gemini-3-flash-preview (10s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "every free model is paused - waiting 172 s",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "every free model is paused - waiting 151 s",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.6-flash",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~26354 tokens, model takes 4096 - not sent",
-  "ok anthropic/claude-haiku-5-5",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3861 tokens, model takes 4096 - not sent",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3541 tokens, model takes 4096 - not sent",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "ok gemini/gemini-3.6-flash (47s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok anthropic/claude-haiku-5-5"
  ],
  "stories": [
   {
-   "tamil_headline": "திருச்சியில் கிசான் திவாஸ், வாழைத் திருவிழா: விவசாயிகள் 350 பேர் பங்கேற்பு",
-   "english_headline": "Kisan Diwas and banana festival held in Trichy with 350 participants; Nendran exports to Russia highlighted",
-   "category": "Weather & Agriculture",
-   "location": "Trichy, Trichy district",
-   "importance": "Medium",
-   "scope": "district",
+   "tamil_headline": "திருப்பூர்: மாநில ஹாக்கிப் போட்டியில் சென்சுரி பள்ளி மாணவர்கள் பங்கேற்பு",
+   "english_headline": "Century Foundation school students take part in state hockey tournament; Tiruppur team wins first round 4-0",
+   "category": "Education",
+   "location": "Trichy city (Kongunadu Engineering College), Tiruppur district",
+   "importance": "Low",
+   "scope": "local",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "விவசாயம்",
-    "loc": "திருச்சி",
-    "hl1": "திருச்சியில் கிசான் வாழைத் திருவிழா",
-    "hl2": "350 பேர் பங்கேற்பு",
+    "cat": "பள்ளி விளையாட்டு",
+    "loc": "திருச்சி, திருப்பூர்",
+    "hl1": "திருப்பூர் அணி ஹாக்கியில் 4–0 வெற்றி",
+    "hl2": "குடியரசு தின மாநில போட்டி",
     "slides": [
      {
-      "title": "நிகழ்ச்சி",
+      "title": "போட்டி எங்கே?",
       "lines": [
-       "ICAR–NRCB, மெஜஸ்டிக் மகாராஜா இணைந்து நடத்திய நிகழ்ச்சி",
-       "'மண்ணின் மகாராஜாக்கள்' என்ற தலைப்பில் கிசான் திவாஸ்",
-       "விவசாயிகள், தொழில்முனைவோர், KVK விஞ்ஞானிகள் <b>350 பேர்</b>"
+       "திருச்சி கொங்குநாடு பொறியியல் கல்லூரியில் போட்டி",
+       "மாநில அளவிலான குடியரசு தின ஹாக்கிப் போட்டி",
+       "திருப்பூர் மாவட்டம் சார்பில் மாணவர்கள் பங்கேற்பு"
       ]
      },
      {
-      "title": "முக்கிய அம்சங்கள்",
+      "title": "முதல் சுற்று",
       "lines": [
-       "திசு வளர்ப்புக் கன்றுகள், பயோரியாக்ட்டர் தொழில்நுட்பம்",
-       "விவசாயிகளுக்கு அடையாள அட்டை, <b>5 விருதுகள்</b>",
-       "விவசாய இடுப்பொருட்கள் வழங்கப்பட்டன"
+       "சென்சுரி பவுண்டேஷன் மெட்ரிக் மேல்நிலைப் பள்ளி மாணவர்கள்",
+       "முதல் சுற்றில் திருப்பூர் அணி <b>4–0</b> கோல் கணக்கில் வெற்றி"
       ]
      },
      {
-      "title": "எச்சரிக்கை",
+      "title": "பாராட்டு",
       "lines": [
-       "எல் நினோவால் மழை <b>30 சதவிகிதம்</b> வரை குறையும் அபாயம்",
-       "சொட்டுநீர்ப் பாசனம், திசு வளர்ப்புக் கன்று பயன்படுத்த",
-       "ரஷ்யாவுக்கு நேந்திரன் ஏற்றுமதி குறித்தும் பேசப்பட்டது"
+       "பள்ளித் தாளாளர் சக்திதேவி மாணவர்களைப் பாராட்டினார்",
+       "முதல்வர் ஹெப்சிபா பால், பயிற்சியாளர் பாலசுப்பிரமணியன்",
+       "ஆசிரியர்களும் மாணவர்களின் திறமையைப் பாராட்டினர்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சியில் எல் நினோ காரணமாக மழை 30 சதவிகிதம் வரை குறையும் அபாயம் உள்ளது. ஐ சி ஏ ஆர் தேசிய வாழை ஆராய்ச்சி மையமும், மெஜஸ்டிக் மகாராஜா நிறுவனமும் இணைந்து கிசான் திவாஸ், வாழைத் திருவிழாவை நடத்தின. விவசாயிகள், தொழில்முனைவோர், கே வி கே விஞ்ஞானிகள் உட்பட 350 பேர் கலந்துகொண்டனர். பாரதிதாசன் பல்கலைக்கழகத் துணைவேந்தர் முனைவர் இம்மானுவேல் ராஜன் சிறப்புரையாற்றினார். தேசிய வாழை ஆராய்ச்சி மையத்தின் இயக்குநர் முனைவர் ஆர். செல்வராஜன் பேசினார். வாழை சாகுபடியில் சொட்டுநீர்ப் பாசனம், திசு வளர்ப்புக் கன்றுகளைப் பயன்படுத்துமாறு அவர் வலியுறுத்தினார். ரஷ்யாவுக்கு நேந்திரன் வாழைப்பழங்கள் ஏற்றுமதி செய்யப்படுவது குறித்தும் அவர் எடுத்துரைத்தார். விவசாயிகளுக்கு அடையாள அட்டைகள் வழங்கப்பட்டு, 5 விருதுகளும் அளிக்கப்பட்டன. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🌾 திருச்சியில் கிசான் திவாஸ், வாழைத் திருவிழா: 350 பேர் பங்கேற்பு\n🎓 திருச்சிராப்பள்ளி பாரதிதாசன் பல்கலைக்கழகத் துணைவேந்தர் முனைவர் இம்மானுவேல் ராஜன் சிறப்பு விருந்தினராகப் பங்கேற்றார். திசு வளர்ப்புக் கன்றுகளுக்கான புதிய காப்புரிமை பெற்ற பயோரியாக்ட்டர் தொழில்நுட்பம் குறித்து அவர் விளக்கினார்.\n\n📰 முழு விவரம்:\nஇந்திய வேளாண் ஆராய்ச்சி குழுமத்தின் திருச்சிராப்பள்ளியைச் சேர்ந்த தேசிய வாழை ஆராய்ச்சி மையமும் (ICAR–NRCB), மெஜஸ்டிக் மகாராஜா நிறுவனமும் இணைந்து 'மண்ணின் மகாராஜாக்கள்' என்ற தலைப்பில் கிசான் திவாஸ் 2026 மற்றும் வாழைத் திருவிழாவை நடத்தின. சௌத்ரி சரண் சிங்கின் பிறந்தநாளை நினைவுகூரும் வகையில் இது நடைபெற்றது. விவசாயிகள், தொழில்முனைவோர், KVK விஞ்ஞானிகள் உட்பட 350 பேர் கலந்துகொண்டனர்.\n\n🇮🇳 இந்திய மக்கள் தொகையில் சுமார் 48 சதவிகிதம் பேர் விவசாயத்தில் ஈடுபட்டுள்ளதாக ICAR இயக்குநர் முனைவர் ஆர். செல்வராஜன் தெரிவித்தார்.\n🌦️ எல் நினோ காரணமாக வாழை சாகுபடி பாதிக்கப்படும் அபாயமும், 30 சதவிகிதம் வரை மழையளவு குறையும் அபாயமும் உள்ளது. சொட்டுநீர்ப் பாசனம், திசு வளர்ப்புக் கன்றுகளைப் பயன்படுத்துமாறு வலியுறுத்தப்பட்டது.\n🍌 ரஷ்யாவுக்கு நேந்திரன் ஏற்றுமதி, புதிய காவேரி தங்கம், காவேரி நாடன் வாழை ரகங்கள் குறித்தும் பேசப்பட்டது.\n🏅 மெஜஸ்டிக் மகாராஜா பொது மேலாளர் அஜ்மல் விவசாயிகளுக்கு அடையாள அட்டை வழங்கினார். விவசாயிகள், உழவர் உற்பத்தியாளர் நிறுவனங்கள், தொழில்முனைவோருக்கு 5 விருதுகள் வழங்கப்பட்டன.\n🌿 விவசாய இடுப்பொருட்கள் அனைவருக்கும் வழங்கப்பட்டன.\nKisan Diwas banana festival Trichy | Trichy news\n📍 திருச்சி, திருச்சி மாவட்டம் | 23 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி",
-   "prompts": "A row of 350 farmers and scientists sits in a large Tamil Nadu convention hall in Trichy, seen from behind, while a panel of officials sits on a stage at the front. The hall is an indoor government-style auditorium with cream walls, wooden chairs and a bright stage backdrop with a banana-leaf arrangement in green. Some attendees wear white veshti and shirts, women wear bright cotton sarees in yellow, magenta and green, and a few hold farmer ID cards. In front of the stage, a fresh green Nendran banana bunch and a potted tissue-culture banana sapling sit on a table as the centrepiece. Bright daylight streams in through tall windows, creating rich warm highlights and soft shadows across the room. The colours are vivid and natural: green banana leaves, golden wood, and colourful saris against the pale walls. The mood is celebratory and dignified. Shot with a professional DSLR, 35 mm, at eye level, with the stage and banana display large and centred and a clean row of seated backs in the foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.vikatan.com/agriculture/trichy-farmers-function-selvarajan-talks-about-banana-cultivation",
-   "published": "2026-12-23T14:01:06Z",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script has 86 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)",
-   "note": "carousel news - free-model draft anthropic/claude-haiku-5-5, 11 attempt(s), 1 validator problem(s)",
+   "reel_script": "திருப்பூர் அணி மாநில ஹாக்கிப் போட்டியின் முதல் சுற்றில் 4–0 என்ற கோல் கணக்கில் வெற்றி பெற்றது. திருச்சி கொங்குநாடு பொறியியல் கல்லூரியில் நடைபெற்ற குடியரசு தின மாநில அளவிலான ஹாக்கிப் போட்டியில் திருப்பூர் மாவட்டம் சார்பில் சென்சுரி பவுண்டேஷன் மெட்ரிக் மேல்நிலைப் பள்ளி மாணவர்கள் பங்கேற்றனர். போட்டியில் திறமையை வெளிப்படுத்திய மாணவர்களை பள்ளித் தாளாளர் சக்திதேவி, முதல்வர் ஹெப்சிபா பால், பயிற்சியாளர் பாலசுப்பிரமணியன் மற்றும் ஆசிரியர்கள் பாராட்டினர். உங்கள் பகுதி பெற்றோர் குழுவில் இந்த தகவலை அனுப்புங்கள். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🏑 திருப்பூர் அணி ஹாக்கியில் 4–0 வெற்றி\n📢 உங்கள் பகுதி பெற்றோர் குழுவில் இந்த தகவலை அனுப்புங்கள்.\n\n📰 முழு விவரம்:\nதிருச்சி கொங்குநாடு பொறியியல் கல்லூரியில் நடைபெற்ற மாநில அளவிலான குடியரசு தின ஹாக்கிப் போட்டியில் திருப்பூர் மாவட்டம் சார்பில் சென்சுரி பவுண்டேஷன் மெட்ரிக் மேல்நிலைப் பள்ளி மாணவர்கள் பங்கேற்றனர்.\nமுதல் சுற்றில் திருப்பூர் அணி 4–0 என்ற கோல் கணக்கில் வெற்றி பெற்றது.\nமாணவர்களின் திறமையைப் பள்ளித் தாளாளர் சக்திதேவி, முதல்வர் ஹெப்சிபா பால், பயிற்சியாளர் பாலசுப்பிரமணியன் மற்றும் ஆசிரியர்கள் பாராட்டினர்.\n\nTiruppur school hockey team wins 4-0 at state tournament | Trichy news\n📍 திருச்சி கொங்குநாடு பொறியியல் கல்லூரி | 23 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #ஹாக்கி",
+   "prompts": "A group of school hockey players in matching team kit celebrates a goal on a green turf hockey ground at Kongunadu Engineering College in Trichy city, arms raised and sticks held high after the Tiruppur team's 4-0 first-round win. The playing field is a smooth green turf with white boundary lines, and a row of white goal posts with netting stands at the far end. Several students in the team jerseys - their colours vivid, a bright red and a deep blue - jump together in the centre, while teammates from behind embrace them. A coach in a track suit stands at the sideline, slightly away. The scene is at the golden-hour of a bright winter morning under a clear deep-blue sky with a few soft clouds; strong sunlight casts long shadows across the turf. The colours are rich and natural, the mood joyful and proud. Camera: professional DSLR, 35 mm, eye level, the celebrating group large and centred, a clean green turf foreground, shot in a square and a tall 9:16 crop. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamalar.com/news/tamil-nadu-news/state-hockey-championship-centenary-school-special/4411919",
+   "published": "2026-12-23T23:18:03+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences",
+   "note": "carousel news - free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261223/597fbf3401713cd7.jpg#ai"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261223/a1739458c68ef51a.jpg#ai"
    ]
   },
   {
-   "tamil_headline": "ஸ்ரீரங்கம் அருகே உத்தமர் கோயில்: புருஷோத்தமப் பெருமாள் மும்மூர்த்தித் தலம்",
-   "english_headline": "Uthamar Temple near Srirangam: Lord Purushottama Perumal, a Mummoorthi shrine with Brahma, Vishnu and Shiva",
-   "category": "Temples & Events",
-   "location": "Uthamar Temple, Srirangam, Trichy district",
-   "importance": "Low",
-   "scope": "district",
+   "tamil_headline": "உப்பிலியபுரம் அருகே 5 கோவில்களில் உண்டியல் உடைத்து திருட்டு",
+   "english_headline": "Five temples and a mosque robbed of donation boxes near Uppiliyapuram in one night",
+   "category": "Crime & Safety",
+   "location": "Thalugai Murungapatti, Uppiliyapuram, Trichy district",
+   "importance": "High",
+   "scope": "",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "கோயில் சிறப்பு",
-    "loc": "உத்தமர் கோயில், ஸ்ரீரங்கம்",
-    "hl1": "ஸ்ரீரங்கம் அருகே உத்தமர் கோயில்",
-    "hl2": "மும்மூர்த்தித் தலம்",
+    "cat": "திருட்டு",
+    "loc": "உப்பிலியபுரம்",
+    "hl1": "உப்பிலியபுரம் அருகே உண்டியல் திருட்டு",
+    "hl2": "ஒரே இரவில் 5 கோவில், மசூதி",
     "slides": [
      {
-      "title": "எங்கே?",
+      "title": "எங்கே நடந்தது?",
       "lines": [
-       "ஸ்ரீரங்கத்திலிருந்து சுமார் <b>4 கி.மீ.</b> தொலைவில்",
-       "திருச்சி நகரிலிருந்து சுமார் <b>8 கி.மீ.</b> தொலைவில்",
-       "திருச்சி முசிறி வழித்தடத்தில் அமைந்துள்ளது"
+       "உப்பிலியபுரம் அருகே தளுகை முருங்கப்பட்டியில் மசூதி",
+       "நாகநல்லூரில் 4 கோவில்கள்",
+       "கொப்பம்பட்டியில் முருகன் கோவில்"
       ]
      },
      {
-      "title": "மூலவர்",
+      "title": "எப்படி நடந்தது?",
       "lines": [
-       "மூலவர் புருஷோத்தமப் பெருமாள்",
-       "ஆதிசேஷன் மீது கிடந்த திருக்கோலத்தில் அருள்பாலிக்கிறார்",
-       "தாயார் பூர்ணவல்லித் தாயார்"
+       "டிசம்பர் 22 நள்ளிரவு புல்லட்டில் வந்த இருவர் திருட்டு",
+       "மசூதியில் 2 உண்டியல்கள் உடைப்பு",
+       "முருகன் கோவில் உண்டியலை பெயர்த்துத் தூக்கிச் சென்றனர்"
       ]
      },
      {
-      "title": "சிறப்பு",
+      "title": "போலீஸ் நடவடிக்கை",
       "lines": [
-       "பிரம்மா, விஷ்ணு, சிவன் ஆகிய மும்மூர்த்திகள் தனித்தனி",
-       "பிரம்மாவுக்கும் சரஸ்வதிக்கும் தனித்தனி சந்நதிகள் உள்ளன",
-       "சிவபெருமான் பிட்சாடனராக அருள்பாலிக்கிறார்"
+       "கண்காணிப்பு கேமராக்களில் இருவரும் பதிவாகினர்",
+       "வழக்குப் பதிந்து புல்லட் ஆசாமிகளைத் தேடுகின்றனர்",
+       "2 நாட்களுக்கு முன் 3 கோவில்களிலும் இதே கும்பல் திருட்டு"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "ஸ்ரீரங்கம் அருகே உத்தமர் கோயிலில் மும்மூர்த்திகளும் தனித்தனி சந்நதிகளில் எழுந்தருளியுள்ளனர். இக்கோயில் ஸ்ரீரங்கத்திலிருந்து சுமார் 4 கிலோமீட்டர் தொலைவிலும், திருச்சி நகரிலிருந்து சுமார் 8 கிலோமீட்டர் தொலைவிலும் அமைந்துள்ளது. இங்கு மூலவர் புருஷோத்தமப் பெருமாள் ஆதிசேஷன் மீது கிடந்த திருக்கோலத்தில் அருள்பாலிக்கிறார். தாயார் பூர்ணவல்லித் தாயார் ஆவார். பிரம்மா, விஷ்ணு, சிவன் ஆகிய மும்மூர்த்திகளும் தத்தமது தேவியருடன் தனித்தனி சந்நதிகளில் எழுந்தருளியுள்ளதால் இத்தலம் மும்மூர்த்தித் தலம் என்று போற்றப்படுகிறது. பிரம்மாவுக்கும் சரஸ்வதிக்கும் தனித்தனி சந்நதிகள் உள்ளன. சிவபெருமான் பிட்சாடனராக அருள்பாலிக்கிறார். இத்தலம் சைவ, வைணவ வழிபாட்டுச் சிறப்புகளை ஒருங்கே கொண்டது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🛕 ஸ்ரீரங்கம் அருகே உத்தமர் கோயில்: புருஷோத்தமப் பெருமாள் மும்மூர்த்தித் தலம்\n📍 இடம்: திருச்சி முசிறி வழித்தடம், ஸ்ரீரங்கத்திலிருந்து சுமார் 4 கி.மீ.\n\n📰 முழு விவரம்:\nதிருச்சிராப்பள்ளி மாவட்டத்தில் ஸ்ரீரங்கத்திலிருந்து சுமார் 4 கி.மீ. தொலைவில் உத்தமர் கோயில் அமைந்துள்ளது. இங்கு மூலவர் புருஷோத்தமப் பெருமாள் ஆதிசேஷன் மீது கிடந்த திருக்கோலத்தில் அருள்பாலிக்கிறார். உற்சவரும் புருஷோத்தமப் பெருமாள் என்ற திருநாமத்துடன் அழைக்கப்படுகிறார். தாயார் பூர்ணவல்லித் தாயார்.\nபிரம்மா, விஷ்ணு, சிவன் ஆகிய மும்மூர்த்திகளும் தத்தமது தேவியருடன் தனித்தனி சந்நதிகளில் எழுந்தருளியிருப்பதால் இத்தலம் மும்மூர்த்தித் தலம் என்று போற்றப்படுகிறது. பிரம்மாவுக்கும் சரஸ்வதிக்கும் தனித்தனி சந்நதிகள் உள்ளன. சிவபெருமான் பிட்சாடனராக அருள்பாலிக்கிறார்.\n\n🛕 இத்தலம் சைவ, வைணவ வழிபாட்டுச் சிறப்புகளை ஒருங்கே கொண்டது.\nUthamar Temple Srirangam, Trichy | Trichy news\n📍 உத்தமர் கோயில், ஸ்ரீரங்கம், திருச்சி மாவட்டம் | 23 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Srirangam #கோயில் #TrichyNews",
-   "prompts": "A devotee in a plain cotton saree stands with folded hands before the tall gopuram of the Uthamar Temple near Srirangam, Trichy, as the main subject, centred in the frame. The temple is a South Indian stone temple with a tiered, painted gopuram rising above a whitewashed compound wall, with carved stone pillars and a lamp-lit mandapam at its base. The devotee is seen from behind and far enough to be unrecognisable, wearing a bright green or magenta saree, with a few other worshippers in white dhotis and vivid silk sarees on the steps. Morning light: bright, warm golden sun from the side, a clear deep-blue sky with a few white clouds, and the stone glowing warm orange. Colours are rich and vivid: the painted gopuram in red, yellow and green, marigold garlands, bright saris and green neem trees, with strong light and shadow and crisp detail. Calm and reverent mood. Shot with a professional DSLR, 35 mm lens, at eye level, the gopuram large and in the centre, a clean simple foreground of stone steps. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinakaran.com/spirtual_aanmeegam/the-temples-of-arangan-lord-ranganatha-the-supreme-being-in-reclining-posture/amp",
-   "published": "2026-12-23T17:19:07+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): 8 ('தொலைவிலும், திருச்சி நகரிலிருந்து சுமார் 8 கி.மீ.'); 8 ('திருச்சி முசிறி வழித்தடத்தில் அமைந்துள்ள இத்தலம் சைவ, வைணவ வ'); லால்குடி ('திருச்சி முசிறி வழித்தடத்தில் அமைந்துள்ள இத்தலம் சைவ, வைணவ வ'); 108 ('கொள்ளிடக் கரைக்கு அருகில் அமைந்துள்ள இத்தலம் 108 திவ்ய தேசங்'); 25 ('திருமங்கையாழ்வாரால் மங்களாசாசனம் செய்யப்பட்ட இத்தலம் காவிரிய'); 108 ('திருமழிசையாழ்வார், திருமங்கையாழ்வார் ஆகியோரால் போற்றப்பட்ட இ')",
-   "note": "carousel news - free-model draft anthropic/claude-haiku-5-5, 11 attempt(s), 1 validator problem(s)",
+   "reel_script": "உப்பிலியபுரம் அருகே ஒரே இரவில் 5 கோவில்கள், ஒரு மசூதியில் உண்டியல்கள் உடைத்துத் திருடப்பட்டன. டிசம்பர் 22ஆம் தேதி நள்ளிரவு, புல்லட்டில் வந்த இருவர் தளுகை முருங்கப்பட்டியில் மசூதியின் 2 உண்டியல்களை உடைத்தனர். பின்னர் நாகநல்லூரில் 4 கோவில்களில் உண்டியல்களை உடைத்துக் காணிக்கைகளைத் திருடினர். கொப்பம்பட்டி முருகன் கோவில் உண்டியலை பெயர்த்துத் தூக்கிச் சென்று, 2 கிலோமீட்டர் தொலைவில் உடைத்தனர். கேமராவில் பதிவான இருவரையும் போலீசார் தேடி வருகின்றனர். உங்கள் தெரு, குடியிருப்பு குழுவில் எச்சரிக்கையாக இதை அனுப்புங்கள். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 உப்பிலியபுரம் அருகே ஒரே இரவில் 5 கோவில்கள், ஒரு மசூதியில் உண்டியல் திருட்டு\n📍 இடம்: தளுகை முருங்கப்பட்டி, நாகநல்லூர், கொப்பம்பட்டி - உப்பிலியபுரம் பகுதி\n🕘 நேரம்: டிசம்பர் 22ஆம் தேதி நள்ளிரவு\n👮 உப்பிலியபுரம் போலீசார் சம்பவ இடங்களில் விசாரித்து, கண்காணிப்பு கேமராக்களை ஆய்வு செய்தனர். தலையில் பனிக்குல்லா அணிந்து, முகத்தைக் கர்ச்சீப்பால் மூடியிருந்த இருவரும் புல்லட்டில் வந்ததாக கேமராவில் தெரியவந்தது. வழக்குப் பதிந்து புல்லட் ஆசாமிகளைத் தேடி வருகின்றனர்.\n⚠️ கடந்த இரண்டு நாட்களுக்கு முன், உப்பிலியபுரம் பகுதியில் 3 கோவில்களில் இதே புல்லட் ஆசாமிகள் திருட்டில் ஈடுபட்டனர்.\n📢 உங்கள் தெரு, குடியிருப்பு குழுவில் எச்சரிக்கையாக இதை அனுப்புங்கள்.\n🔔 இந்த செய்தியின் அடுத்த தகவல் கிடைத்ததும் பதிவிடுவோம்.\n\n📰 முழு விவரம்:\nதிருச்சி அருகே நள்ளிரவில் புல்லட்டில் வந்த இருவர் 5 கோவில்கள், ஒரு மசூதியில் உண்டியல்களை உடைத்துத் திருடினர். டிசம்பர் 22ஆம் தேதி நள்ளிரவு, உப்பிலியபுரம் அருகே தளுகை முருங்கப்பட்டி மசூதிக்கு கடப்பாரையுடன் வந்த இருவர், அங்குள்ள 2 உண்டியல்களை உடைத்துப் பணத்தைத் திருடினர். பின்னர் நாகநல்லூருக்குச் சென்று கருப்பசாமி கோவில், பகவதி அம்மன் கோவில், பெரிய மாரியம்மன் கோவில், வீர ஆஞ்சநேயர் கோவில் ஆகியவற்றின் உண்டியல்களை உடைத்துக் காணிக்கைகளைத் திருடினர்.\n\n🛕 கொப்பம்பட்டி முருகன் கோவிலில் உண்டியலை உடைக்க முடியாததால், அதைப் பெயர்த்துத் தூக்கிச் சென்று, 2 கிலோமீட்டர் தொலைவில் உள்ள நெல் கொள்முதல் நிலையம் அருகே உடைத்து காணிக்கைகளை எடுத்தனர்.\nUppiliyapuram temple donation box theft | Trichy news\n📍 உப்பிலியபுரம், திருச்சி மாவட்டம் | 23 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Uppiliyapuram #திருட்டு #TrichyNews",
+   "prompts": "A pair of police officers in khaki stand beside a bullet motorcycle parked at the entrance of a village temple in rural Uppiliyapuram, Trichy district, early morning sunlight. The temple has a small colourful gopuram painted in red and yellow with a tiled roof, and a row of green neem trees lines the dirt road. Two villagers in white veshti and shirts watch from a distance, seen from behind. The motorcycle is sleek black with chrome details. Bright morning sun with warm golden light and a clear deep-blue sky with a few clouds. Rich natural colours, strong light and shadow, crisp detail. Shot with a professional DSLR, 35 mm, eye level, the motorcycle and temple large in the centre, clean simple foreground of dry earth road. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up of a broken iron donation box (undiyal) lying on a concrete temple floor, its lid pried open and torn, with a crowbar leaning beside it and a few scattered coins and folded notes around it. The box is painted in deep red with faded yellow borders. Soft warm light falls across the floor, showing dust and small cracks in the tiles. Calm, respectful mood with softer daylight and muted tones, still sharp and clear. Shot with a professional DSLR, 35 mm macro-like close framing, the box large in the centre, clean foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamalar.com/news/tamil-nadu-district-news-trichirappalli/5-temples-burgled-5-mosques-ransacked-in-one-night/4411831",
+   "published": "2026-12-23T22:14:03+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script has 56 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261223/4cd52a4ea1875880.jpg#ai"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261223/fd5dcd15ad471ed9.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261223/46a38233149f79fb.jpg#ai"
    ]
   }
  ]

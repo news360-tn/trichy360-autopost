@@ -1,33 +1,17 @@
 held power cuts that never posted do not count as filed: ['RN-555', 'RN-565', 'RN-615']
-writing [N]: `ரஷ்யாவுக்கு செல்லும் நேந்திரன்; மலை வாழையும் பழநி பஞ்சாமிர்
+writing [N]: ஒரே இரவில் 5 கோவில்கள் மசூதி உண்டியல் உடைத்து திருட்டு புல்ல
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-writing [N]: பள்ளிகொண்ட பரந்தாமனான அரங்கனின் திருக்கோயில்கள்
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
   "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-switching away from gemini/gemini-3.6-flash for 3 min
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
 fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.5-flash
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-switching away from gemini/gemini-3.6-flash for 3 min
 fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
   "error": {
     "code": 429,
@@ -40,104 +24,78 @@ too large for groq/qwen/qwen3.8-27b - skipped for 30 min
 fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
 too large for groq/openai/gpt-oss-20b - skipped for 30 min
 free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
-ok gemini/gemini-3-flash-preview (10s)
-attempt 1 gemini/gemini-3-flash-preview: 4 problems
-  hl2 is 30 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-  reel_script has 74 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  caption needs 5 hashtags (Instagram max), has 6
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): திருச்சிராப்பள்ளி ('ICAR–NRCB-யின் கிசான் திவாஸ் 2026 (விவசாயிகளின் பங்களிப்பைப்'); திருச்சிராப்பள்ளி ('அதோடு, இந்த நிகழ்ச்சியில் சிறப்பு விருந்தினராகப் பங்கேற்ற தி'); 48 ('இந்திய மக்கள் தொகையில் சுமார் 48 சதவிகிதம் பேர் விவசாயத்தில்')
+writing [N]: மாநில ஹாக்கிப்போட்டி சென்சுரி பள்ளி சிறப்பு
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-every free model is paused - waiting 172 s
+free models unavailable: no free model answered: every model is paused (gemini/gemini-3.6-flash 21598s, gemini/gemini-3.5-flash 21598s, gemini/ge
 ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 8 ('தொலைவிலும், திருச்சி நகரிலிருந்து சுமார் 8 கி.மீ.'); 8 ('திருச்சி முசிறி வழித்தடத்தில் அமைந்துள்ள இத்தலம் சைவ, வைணவ வ'); லால்குடி ('திருச்சி முசிறி வழித்தடத்தில் அமைந்துள்ள இத்தலம் சைவ, வைணவ வ'); 108 ('கொள்ளிடக் கரைக்கு அருகில் அமைந்துள்ள இத்தலம் 108 திவ்ய தேசங்'); 25 ('திருமங்கையாழ்வாரால் மங்களாசாசனம் செய்யப்பட்ட இத்தலம் காவிரிய'); 108 ('திருமழிசையாழ்வார், திருமங்கையாழ்வார் ஆகியோரால் போற்றப்பட்ட இ')
-ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 3 problems
-  hl2 is 32 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-  reel_script has 74 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): லால்குடி ('திருச்சி முசிறி வழித்தடத்தில் அமைந்துள்ள இத்தலம் சைவ, வைணவ வ'); 108 ('கொள்ளிடக் கரைக்கு அருகில் அமைந்துள்ள இத்தலம் 108 திவ்ய தேசங்'); 25 ('திருமங்கையாழ்வாரால் மங்களாசாசனம் செய்யப்பட்ட இத்தலம் காவிரிய'); 108 ('திருமழிசையாழ்வார், திருமங்கையாழ்வார் ஆகியோரால் போற்றப்பட்ட இ'); 2 ('இங்குள்ள சாரங்கபாணி கோயிலின் தேரும் சிற்பக்கலைச் சிறப்பும் ப'); 20 ('காவிரி ஆற்றின் கரையோரத்தில் அமைந்துள்ள இத்தலம் மயிலாடுதுறை வ')
-ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
-  hl2 is 32 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): திருச்சிராப்பள்ளி ('உத்தமர் கோயில் மும்மூர்த்திகளும் எழுந்தருளிய திருத்தலம்திருச'); திருச்சிராப்பள்ளி ('திருச்சி முசிறி வழித்தடத்தில் அமைந்துள்ள இத்தலம் சைவ, வைணவ வ')
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-every free model is paused - waiting 151 s
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.6-flash
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~26354 tokens, model takes 4096 - not sent
-free models unavailable: no free model answered: groq allam-2-7b: prompt ~26354 tokens, model takes 4096 - not sent
+claude rewrite 1 anthropic/claude-haiku-5-5: 3 problems
+  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  stray Tamil sign 'ெ' after ' ' in «ல்வர் ெஹப்»
+  stray Tamil sign 'ெ' after ' ' in «ல்வர் ெஹப்»
 ok anthropic/claude-haiku-5-5
 claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
-  hl1 is 43 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  reel_script has 86 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  hl1 is 46 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  reel_script has 94 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
 ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 5 problems
-  reel_script has English words (El, Ni) - the voice cannot read them; write them in Tamil letters
-  hl2 is 30 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-  reel_script must have no English letters (write English words and abbreviations in Tamil script)
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): திருச்சிராப்பள்ளி ('ICAR–NRCB-யின் கிசான் திவாஸ் 2026 (விவசாயிகளின் பங்களிப்பைப்'); திருச்சிராப்பள்ளி ('அதோடு, இந்த நிகழ்ச்சியில் சிறப்பு விருந்தினராகப் பங்கேற்ற தி'); 48 ('இந்திய மக்கள் தொகையில் சுமார் 48 சதவிகிதம் பேர் விவசாயத்தில்')
-  known issue english_in_voice: voice script has English words the voice skips (El, Ni) - rewrite so it does not happen again
+claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
+  slides must have 3 or 4 items
 ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 3 problems
-  hl1 is 42 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  hl2 is 30 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-  reel_script has 78 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-hl1 shortened at a natural break: 'திருச்சியில் கிசான் திவாஸ், வாழைத் திருவிழா' -> 'திருச்சியில் கிசான் வாழைத் திருவிழா'
+claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
+  reel_script has 56 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
+  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+proofread skipped: no free model answered: every model is paused (gemini/gemini-3.6-flash 21577s, gemini/gemini-3.5-flash 21578s, gemini/gemini-3-flash-preview 21578s, groq/openai/gpt-oss-120b 1778s, groq/qwen/qwen3.8-27b 1778s, groq/openai/gpt-oss-20b 1778s) - tried again in the next round
+viral: voice send line, caption - திருப்பூர்: மாநில ஹாக்கிப் போட்டியில் சென்சுரி பள்ளி மாணவர்கள் பங்கேற்பு
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok anthropic/claude-haiku-5-5
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 4 problems
+  hl1 is 48 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  hl2 is 40 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
+  reel_script leaves out the headline's key number(s) 6 (date / time / count / amount) - say them; shorten by dropping repetition and side details instead
+  numbers not found in the article: 6
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~3861 tokens, model takes 4096 - not sent
-proofread skipped: no free model answered: groq allam-2-7b: prompt ~3861 tokens, model takes 4096 - not sent
-viral: caption - திருச்சியில் கிசான் திவாஸ், வாழைத் திருவிழா: விவசாயிகள் 350 பேர் பங்கேற்பு
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~3541 tokens, model takes 4096 - not sent
+proofread skipped: no free model answered: groq allam-2-7b: prompt ~3541 tokens, model takes 4096 - not sent
+viral: voice send line, caption - உப்பிலியபுரம் அருகே 5 கோவில்களில் உண்டியல் உடைத்து திருட்டு
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok anthropic/claude-haiku-5-5
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-image match check unavailable: gemini-3.5-flash: 503 Server Error: Service Unavailable for url: https://generativelanguage.googleapis.com/v1beta/models
-carousel news: one wide picture made for 'Kisan Diwas and banana festival held in '
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261223-2041","first":"RN-669"}
-posting job started at once
-ok gemini/gemini-3.6-flash (47s)
-proofread rejected (3 problems)
-  sentence 1 (one-line story) has 17 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  reel_script sentence 1 has 17 words (more than 16): the hook is heard in the first 3-5 seconds - state the main fact (who, what, where, when) in one short sentence and move the other details to sentence 2
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 8 ('திருச்சி முசிறி வழித்தடத்தில் அமைந்துள்ள இத்தலம் சைவ, வைணவ வ'); லால்குடி ('திருச்சி முசிறி வழித்தடத்தில் அமைந்துள்ள இத்தலம் சைவ, வைணவ வ'); 108 ('கொள்ளிடக் கரைக்கு அருகில் அமைந்துள்ள இத்தலம் 108 திவ்ய தேசங்'); 25 ('திருமங்கையாழ்வாரால் மங்களாசாசனம் செய்யப்பட்ட இத்தலம் காவிரிய'); 108 ('திருமழிசையாழ்வார், திருமங்கையாழ்வார் ஆகியோரால் போற்றப்பட்ட இ'); 2 ('இங்குள்ள சாரங்கபாணி கோயிலின் தேரும் சிற்பக்கலைச் சிறப்பும் ப')
-viral: caption - ஸ்ரீரங்கம் அருகே உத்தமர் கோயில்: புருஷோத்தமப் பெருமாள் மும்மூர்த்தித் தலம்
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok anthropic/claude-haiku-5-5
 image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-carousel news: one wide picture made for 'Uthamar Temple near Srirangam: Lord Puru'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261223-2041","first":"RN-670"}
+carousel news: one wide picture made for 'Century Foundation school students take '
+ok anthropic/claude-haiku-5-5
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261224-0045","first":"RN-671"}
+posting job started at once
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+images made: 2 for 'Five temples and a mosque robbed of dona'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261224-0045","first":"RN-672"}
 earlier stories still waiting for images: []
 instagram check: 50 recent posts read from the page
 pick round: only the picked links are written (research_free/pick.py)
-manual link added (reserve): https://www.dailythanthi.com/devotional/arudra-darisanam-in-aayiram-kaal-mandapam-at-thiruvanaikaval-temple-after-60-years
 manual link added (reserve): https://www.dailythanthi.com/news/tamilnadu/good-news-for-passengers-the-guruvayur-express-will-now-make-a-stop-at-lalgudi
+manual link added (reserve): https://www.dinamalar.com/news/tamil-nadu-news/soundarya-rajinikanth-visits-swami-in-srirangam/4411909
 manual link added (reserve): https://www.dinamalar.com/news/world-tamil-news/trichy-man-sentenced-to-2-months-in-jail-in-singapore-for-a-fight-that-broke-out-on-a-plane/4411333
-manual link added: https://www.dinakaran.com/spirtual_aanmeegam/the-temples-of-arangan-lord-ranganatha-the-supreme-being-in-reclining-posture/amp
-manual link added: https://www.vikatan.com/agriculture/trichy-farmers-function-selvarajan-talks-about-banana-cultivation
+manual link added: https://www.dinamalar.com/news/tamil-nadu-district-news-trichirappalli/5-temples-burgled-5-mosques-ransacked-in-one-night/4411831
+manual link added: https://www.dinamalar.com/news/tamil-nadu-news/state-hockey-championship-centenary-school-special/4411919
 candidate filter: collected=5
 to write: 5 Trichy district candidates (max 2 stories)
 round: top 2 of 5 candidates
 candidates waiting: 5 Trichy; time left 79 min
-try (N) manual=True: https://www.vikatan.com/agriculture/trichy-farmers-function-
-try (N) manual=True: https://www.dinakaran.com/spirtual_aanmeegam/the-temples-of-
-carousel news (low-interest): wide picture for 'Kisan Diwas and banana festival held in '
+try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/state-hockey-
+try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-district-news-tric
+carousel news (low-interest): wide picture for 'Century Foundation school students take '
 auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 1})
 posting job started at once
-carousel news (low-interest): wide picture for 'Uthamar Temple near Srirangam: Lord Puru'
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})
-candidate loop ended: left 3, tried={'N': 2}, done={'N': 2}, time left 75 min
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})
+candidate loop ended: left 3, tried={'N': 2}, done={'N': 2}, time left 79 min
 filed: 2 Trichy district stories (target 2), reels only
 queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":0,"updated":5} 
+All News sheet: {"ok":true,"added":3,"updated":2} 
 stories: 2
