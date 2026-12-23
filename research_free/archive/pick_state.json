@@ -38,7 +38,8 @@
    "score": 2.7,
    "power_cut": false,
    "listed_at": "2026-12-23T08:25:28.053399+05:30",
-   "picked_at": "2026-12-24T04:36:17.121251+05:30"
+   "picked_at": "2026-12-24T04:36:17.121251+05:30",
+   "posted": true
   },
   "Cb863d23": {
    "id": "Cb863d23",
@@ -51,7 +52,8 @@
    "score": 2.4,
    "power_cut": false,
    "listed_at": "2026-12-23T08:25:28.053399+05:30",
-   "picked_at": "2026-12-24T04:36:17.121253+05:30"
+   "picked_at": "2026-12-24T04:36:17.121253+05:30",
+   "posted": true
   },
   "C6e4bf32": {
    "id": "C6e4bf32",
@@ -67,7 +69,8 @@
     "https://www.dinakaran.com/news/arudra-darisanam-thiruvanaikaval-trichy"
    ],
    "listed_at": "2026-12-23T12:33:46.602810+05:30",
-   "picked_at": "2026-12-24T04:36:17.121250+05:30"
+   "picked_at": "2026-12-24T04:36:17.121250+05:30",
+   "refused": "not filed: stale: announcement of a coming event, but its day (23 Dec) has passed"
   },
   "C79e9190": {
    "id": "C79e9190",
@@ -80,7 +83,8 @@
    "score": 2.7,
    "power_cut": false,
    "listed_at": "2026-12-23T19:50:31.616596+05:30",
-   "picked_at": "2026-12-24T04:36:17.121248+05:30"
+   "picked_at": "2026-12-24T04:36:17.121248+05:30",
+   "refused": "not filed: duplicate after write"
   }
  },
  "rounds": {
@@ -841,7 +845,11 @@
     "C79e9190",
     "Cb863d23",
     "Ccbb5674"
-   ]
+   ],
+   "refused": {
+    "C6e4bf32": "not filed: stale: announcement of a coming event, but its day (23 Dec) has passed",
+    "C79e9190": "not filed: duplicate after write"
+   }
   }
  },
  "retry": {},
