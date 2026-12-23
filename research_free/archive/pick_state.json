@@ -116,7 +116,8 @@
    "alts": [
     "https://www.dinamalar.com/news/tamil-nadu-district-news-chennai/tambaram-tiruchirappalli-unreserved-special-trains/4411457"
    ],
-   "listed_at": "2026-12-23T19:50:31.616596+05:30"
+   "listed_at": "2026-12-23T19:50:31.616596+05:30",
+   "picked_at": "2026-12-23T19:54:26.118166+05:30"
   },
   "C3578a08": {
    "id": "C3578a08",
@@ -155,7 +156,8 @@
    "category": "குற்றம்",
    "score": 4.1899999999999995,
    "power_cut": false,
-   "listed_at": "2026-12-23T19:50:31.616596+05:30"
+   "listed_at": "2026-12-23T19:50:31.616596+05:30",
+   "picked_at": "2026-12-23T19:54:26.118163+05:30"
   },
   "C18da965": {
    "id": "C18da965",
@@ -167,7 +169,8 @@
    "category": "பொது",
    "score": 3.7,
    "power_cut": false,
-   "listed_at": "2026-12-23T19:50:31.616596+05:30"
+   "listed_at": "2026-12-23T19:50:31.616596+05:30",
+   "picked_at": "2026-12-23T19:54:26.118168+05:30"
   },
   "C79e9190": {
    "id": "C79e9190",
@@ -948,8 +951,25 @@
    ],
    "sent": false,
    "deadline": "2026-12-23T20:50:31.616596+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 3 of 10 by insights",
+    "ids": [
+     "C767b711",
+     "Ce301264",
+     "C18da965"
+    ],
+    "topics": {
+     "C767b711": "crime",
+     "Ce301264": "other",
+     "C18da965": "other"
+    },
+    "at": "2026-12-23T19:54:26.118147+05:30"
+   },
+   "written": [
+    "C18da965",
+    "C767b711",
+    "Ce301264"
+   ]
   }
  },
  "retry": {
