@@ -877,7 +877,7 @@ def town_hook(spec, sents):
         if not key or not groups:
             return hook
         dist = cuttown.data()["districts"][key]
-        res, ld = cutshare.town_leads(key, [{"name": n, "areas": a} for n, a in groups])
+        res, ld = cutshare.town_leads(dist["ta"], [{"name": n, "areas": a} for n, a in groups])
         if not ld.get("hook"):
             return hook
         new = cuttown.retitle(h1, ld["hook"], limit=46)

@@ -346,7 +346,7 @@ def leads(res, n=None):
     return {"hook": hook, "voice": voice}
 
 
-DAYW = re.compile(r"(?:நாளை\s*மறுநாள்|நாளை|இன்று)(?![஀-௿])")
+DAYW = re.compile(r"(?:நாளை\s*மறுநாள்|நாளைய|இன்றைய|நாளை|இன்று)(?![஀-௿])")      # owner 23 Dec: also 'நாளைய மின்தடை'
 DATEP = re.compile(r"\((?:[^()]*\d[^()]*)\)")
 MD = re.compile(r"(?:ஜனவரி|பிப்ரவரி|மார்ச்|ஏப்ரல்|மே|ஜூன்|ஜூலை|ஆகஸ்ட்|செப்டம்பர்|அக்டோபர்|நவம்பர்|டிசம்பர்)\s*\d{1,2}(?:\s*,\s*\d{1,2})*")
 CUTW = re.compile(r"மின்\s*தடை|மின்தடை")
@@ -390,6 +390,7 @@ def retitle(head, hook_lead, limit=0):
         return f"{hook_lead} {m.group(0)} மின்தடை: {t}".strip(": ")
     dm, dp = DAYW.search(pre), (DATEP.search(pre) or MD.search(pre))
     when = " ".join(t for _, t in sorted((m.start(), m.group(0).strip()) for m in (dm, dp) if m))
+    when = re.sub(r"(நாளை|இன்று|இன்ற)(?:ைய|ய)(?![஀-௿])", lambda m: "இன்று" if m.group(1) == "இன்ற" else m.group(1), when)
     new = fit_hook(hook_lead, when, limit) if limit else re.sub(r"\s+", " ", f"{hook_lead} {when} மின்தடை").strip()
     return f"{new}: {post}" if sep and post else new
 
@@ -415,6 +416,8 @@ def district_lead(head):
     best = ""
     for key, dist in data()["districts"].items():
         for nm in [dist["ta"]] + list(dist.get("names") or []):
-            if re.match(r"^" + re.escape(nm) + r"(?:\s+மாவட்டத்தில்|த்தில்|யில்|ில்)?\s+(?:மாவட்டத்தில்\s+)?(?:நாளை|இன்று|\(|மின்\s*தடை|மின்தடை)", h):
+            if re.match(r"^" + re.escape(nm) + r"(?:\s+மாவட்டத்தில்|\s+மாவட்டம்|த்தில்|யில்|ில்)?\s+(?:மாவட்டத்தில்\s+)?"
+                        r"(?:(?:பல|பல்வேறு|சில)\s+(?:பகுதிகளில்|இடங்களில்)\s+)?(?:நாளை|இன்று|இன்றைய|\(|மின்\s*தடை|மின்தடை)", h):      # owner 23 Dec: '<district> மாவட்டம் பல பகுதிகளில் நாளைய'
+
                 best = key
     return best

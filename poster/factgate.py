@@ -1,6 +1,6 @@
 """Last gate before a reel is built and posted: re-read the story's SOURCE article and fact-check the spoken script, headline and caption
 against it with a model (independent of the writer's own check). Returns blocking problems; '' list = fine / could not check."""
-import json, os, sys
+import datetime, json, os, re, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent / "research_free"))
 
@@ -16,6 +16,70 @@ def _body(cap):
             continue
         keep.append(ln)
     return "\n".join(keep).strip()
+
+
+IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
+MONTHS = ["ஜனவரி", "பிப்ரவரி", "மார்ச்", "ஏப்ரல்", "மே", "ஜூன்", "ஜூலை", "ஆகஸ்ட்", "செப்டம்பர்", "அக்டோபர்", "நவம்பர்", "டிசம்பர்"]
+DAY_DATE = re.compile(r"(இன்று|நாளை)\s*\(\s*(" + "|".join(MONTHS) + r")\s*(\d{1,2})\s*\)")
+
+
+def cut_note(row, title, text, published="", today=None):
+    """owner 23 Dec (power cut posted as '<district> மாவட்டம் பல பகுதிகளில் நாளைய மின்தடை' on the cut day): the notice was written a day
+    earlier, so its 'நாளை' and 'many areas' made the checker rewrite our town-led 'இன்று' headline. A power-cut headline the code built
+    (main town / area first, day word and date right for today) is explained to the checker in this note; '' for anything else."""
+    try:
+        head = str(row.get("headline_ta") or "")
+        m = DAY_DATE.search(head)
+        if not m or not re.search(r"மின்\s*தடை", head):
+            return ""
+        today = today or datetime.datetime.now(IST).date()
+        day = today + datetime.timedelta(days=0 if m.group(1) == "இன்று" else 1)
+        if (MONTHS[day.month - 1], day.day) != (m.group(2), int(m.group(3))):
+            return ""
+        import cuttown, freshness
+        if cuttown.district_lead(head):
+            return ""
+        pub = row.get("published") or published
+        cut_day = getattr(freshness, "cut_day", None) or __import__("powercut_compat").cut_day      # Namakkal keeps it there
+        noticed = cut_day(title, pub)[0] if pub else None
+        printed = rf"(?<!\d)0?{day.day}[./-]0?{day.month}(?!\d)|{MONTHS[day.month - 1]}\s*{day.day}(?!\d)|(?<!\d){day.day}\s*(?:ஆம்|ம்)\s*தேதி"
+        if noticed != day and not re.search(printed, f"{title} {text}"):
+            return ""      # the article does not give this day: the checker judges the date itself
+        return (f"NOTE (verified, not part of the article): today is {today:%d %B %Y}. The power cut in this article is on {day:%d %B %Y}. "
+                f"The article was written earlier, so its word for 'tomorrow' is out of date: '{m.group(1)}' in the draft is correct. "
+                "A headline or opening sentence that names one main town or area of the article's area list is correct: never ask for the "
+                "district name or 'many areas' in its place.\n\n")
+    except Exception as e:
+        print("factgate: power-cut note skipped:", str(e)[:100])
+        return ""
+
+
+def keep_cut_lead(row, r):
+    """the corrected draft with the code-built parts of a power cut put back: headline, cover lines, first spoken sentence, caption line 1.
+    The second check still reads them, so a really wrong one holds the story instead of being posted."""
+    out = dict(r, tamil_headline=row.get("headline_ta", ""))
+    old = json.loads(row["slides_spec"]) if row.get("slides_spec") else {}
+    new = r.get("slides_spec")
+    new = json.loads(new) if isinstance(new, str) else dict(new or {})
+    new.update({k: old[k] for k in ("cat", "loc", "hl1", "hl2", "box") if old.get(k)})
+    out["slides_spec"] = new
+    first = re.split(r"(?<=[.!?])\s+", str(row.get("reel_script") or "").strip())[0]
+    rest = re.split(r"(?<=[.!?])\s+", str(r.get("reel_script") or "").strip(), maxsplit=1)[1:]
+    if first:
+        out["reel_script"] = " ".join([first] + rest)
+    head_line = str(row.get("caption") or "").split("\n")[0]
+    if head_line and r.get("caption"):
+        out["caption"] = "\n".join([head_line] + str(r["caption"]).split("\n")[1:])
+    return out
+
+
+def _cut_for_check(d):
+    """share / follow lines and the area count of a power cut are not claims of the article"""
+    try:
+        import cutshare, viral
+        return viral.for_check(cutshare.for_check(d))
+    except Exception:
+        return d
 
 
 def check(row):
@@ -49,6 +113,7 @@ def check(row):
                     pass
         except Exception as e:
             print("factgate: power-cut extras not applied:", str(e)[:100])
+        text = cut_note(row, title, text, a.get("published", "") if isinstance(a, dict) else "") + text
         probs = run.factcheck(d, {"title": title or row.get("headline_ta", ""), "text": text})
         probs = [p for p in probs if not any(w in p.lower() for w in SOFT)]
         return confirm(probs, title, text) if probs else []
@@ -103,6 +168,8 @@ def fix(row, probs):
         title, text = a.get("title", ""), a.get("text", "")
         d = {"tamil_headline": row.get("headline_ta", ""), "reel_script": row.get("reel_script", ""),
              "slides_spec": json.loads(row["slides_spec"]) if row.get("slides_spec") else "", "caption": row.get("caption", "")}
+        note = cut_note(row, title, text, a.get("published", ""))
+        text = note + text
         user = "ARTICLE:\n" + title + "\n" + text[:6000] + "\n\nPROBLEMS:\n" + "\n".join(f"- {p}" for p in probs) + "\n\nDRAFT:\n" + json.dumps(d, ensure_ascii=False)
         for k in range(2):
             try:
@@ -112,9 +179,11 @@ def fix(row, probs):
                 continue
             if not isinstance(r, dict) or not all(r.get(x) for x in ("reel_script", "slides_spec")):
                 continue
+            if note:
+                r = keep_cut_lead(row, r)
             chk = {"tamil_headline": r.get("tamil_headline") or d["tamil_headline"], "reel_script": r["reel_script"],
                    "slides_spec": r["slides_spec"], "caption": _body(r.get("caption") or d["caption"])}
-            left = [p for p in run.factcheck(chk, {"title": title, "text": text}) if not any(w in p.lower() for w in SOFT)]
+            left = [p for p in run.factcheck(_cut_for_check(chk) if note else chk, {"title": title, "text": text}) if not any(w in p.lower() for w in SOFT)]
             left = confirm(left, title, text) if left else []
             print(f"factgate fix by {m}: {len(left)} problems left")
             if not left:
