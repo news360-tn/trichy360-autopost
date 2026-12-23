@@ -115,7 +115,8 @@
    "category": "பொது",
    "score": 9.4,
    "power_cut": false,
-   "listed_at": "2026-12-23T16:33:45.105935+05:30"
+   "listed_at": "2026-12-23T16:33:45.105935+05:30",
+   "picked_at": "2026-12-23T16:37:29.837609+05:30"
   },
   "C3519289": {
    "id": "C3519289",
@@ -131,7 +132,8 @@
     "https://www.dinamani.com/religion/religion-news/2026/Dec/23/arudra-darisanam-thousand-pillar-hall-at-thiruvanaikaval-after-60-years",
     "https://www.dinakaran.com/news/arudra-darisanam-thiruvanaikaval-trichy/amp"
    ],
-   "listed_at": "2026-12-23T16:33:45.105935+05:30"
+   "listed_at": "2026-12-23T16:33:45.105935+05:30",
+   "picked_at": "2026-12-23T16:37:29.837611+05:30"
   },
   "Ce01f73c": {
    "id": "Ce01f73c",
@@ -143,7 +145,8 @@
    "category": "பொது",
    "score": 2.7,
    "power_cut": false,
-   "listed_at": "2026-12-23T16:33:45.105935+05:30"
+   "listed_at": "2026-12-23T16:33:45.105935+05:30",
+   "picked_at": "2026-12-23T16:37:29.837612+05:30"
   },
   "C25d7ea8": {
    "id": "C25d7ea8",
@@ -937,8 +940,25 @@
    ],
    "sent": false,
    "deadline": "2026-12-23T17:33:45.105935+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 3 of 7 by insights",
+    "ids": [
+     "C0192cc1",
+     "C3519289",
+     "Ce01f73c"
+    ],
+    "topics": {
+     "C0192cc1": "poultry_agri",
+     "C3519289": "other",
+     "Ce01f73c": "other"
+    },
+    "at": "2026-12-23T16:37:29.837600+05:30"
+   },
+   "written": [
+    "C0192cc1",
+    "C3519289",
+    "Ce01f73c"
+   ]
   }
  },
  "retry": {
