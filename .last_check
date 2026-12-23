@@ -1,19 +1,18 @@
-01:02:36 SKIP RN-665 not this district's news (its place is in another district: மன்னார்குடி, திருவாரூர்)
-01:02:36 SKIP RN-666 not this district's news (its place is in another district: உடையாம்பாளையம், கோவை)
-01:02:37 SKIP RN-671 not this district's news (the headline names another district / town)
-01:02:37 SKIP RN-672 held: voice script too short (56 words, needs 60+ for 40-45 s) - rewritten with every key fact
+01:17:36 SKIP RN-665 not this district's news (its place is in another district: மன்னார்குடி, திருவாரூர்)
+01:17:36 SKIP RN-666 not this district's news (its place is in another district: உடையாம்பாளையம், கோவை)
+01:17:36 SKIP RN-671 not this district's news (the headline names another district / town)
+01:17:36 SKIP RN-672 held: voice script too short (56 words, needs 60+ for 40-45 s) - rewritten with every key fact
 ::warning title=Held from posting RN-672::held: voice script too short (56 words, needs 60+ for 40-45 s) - rewritten with every key fact
-01:02:37 story catch-up off (test run or post_stories false)
-01:02:37   youtube upload: trichy: waits (switched off - the channel's Google login was refused (disabled_client); set new YouTube keys to turn it back on)
-01:02:37 6 stories in the queue, ready to post: 2
-01:02:37   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
-01:02:37    RN-665 review= 'Auto' images= 292 spec= 758 pages= ['trichy'] links= '' '' age_h= 8.3 ready= False set_started= True
-01:02:37    RN-666 review= 'Auto' images= 195 spec= 669 pages= ['trichy'] links= '' '' age_h= 5.1 ready= False set_started= True
-01:02:37    RN-669 review= 'Auto' images= 98 spec= 733 pages= ['trichy'] links= '' '' age_h= 4.4 ready= True set_started= True
-01:02:37    RN-670 review= 'Auto' images= 98 spec= 678 pages= ['trichy'] links= '' '' age_h= 4.4 ready= True set_started= True
-01:02:37    RN-671 review= 'Auto' images= 98 spec= 698 pages= ['trichy'] links= '' '' age_h= 0.3 ready= False set_started= True
-01:02:37    RN-672 review= 'Auto' images= 195 spec= 685 pages= ['trichy'] links= '' '' age_h= 0.3 ready= False set_started= True
-01:02:38 publishing quota trichy: 17/50
-01:02:40 instagram duplicate check trichy: 50 recent posts read
-01:02:40    RN-669 waits for the 5-minute gap after the last post on ['trichy']
-01:02:40 prebuilding ahead of the set start: ['RN-669']
+01:17:36 story catch-up off (test run or post_stories false)
+01:17:36   youtube upload: trichy: waits (switched off - the channel's Google login was refused (disabled_client); set new YouTube keys to turn it back on)
+01:17:36 5 stories in the queue, ready to post: 1
+01:17:36   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
+01:17:36    RN-665 review= 'Auto' images= 292 spec= 758 pages= ['trichy'] links= '' '' age_h= 8.5 ready= False set_started= True
+01:17:36    RN-666 review= 'Auto' images= 195 spec= 669 pages= ['trichy'] links= '' '' age_h= 5.4 ready= False set_started= True
+01:17:36    RN-669 review= 'Auto' images= 98 spec= 733 pages= ['trichy'] links= '' '' age_h= 4.6 ready= True set_started= True
+01:17:36    RN-671 review= 'Auto' images= 98 spec= 698 pages= ['trichy'] links= '' '' age_h= 0.5 ready= False set_started= True
+01:17:36    RN-672 review= 'Auto' images= 195 spec= 685 pages= ['trichy'] links= '' '' age_h= 0.5 ready= False set_started= True
+01:17:37 publishing quota trichy: 18/50
+01:17:39 instagram duplicate check trichy: 50 recent posts read
+01:17:39    RN-669 waits: time shape: 1 news already went out in the last hour (00:00-06:00 IST: at most 1 an hour) - it waits
+01:17:39 nothing new to post now - the ready news is already on Instagram or waits for a limit
