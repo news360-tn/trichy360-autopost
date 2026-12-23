@@ -5,8 +5,8 @@ name: pcpages
 # A page runs only when poster/pcpages.json switches it on AND its secrets FB_PAGE_ID_<PAGE> / FB_TOKEN_<PAGE> are set; while no page is live the job stops after the first check (nothing installed, nothing made).
 on:
   schedule:
-    - cron: "5 0-16/2 * * *"      # 05:35, 07:35 ... 21:35 IST
-    - cron: "35 1-15/2 * * *"     # 07:05, 09:05 ... 21:05 IST
+    # owner 23 Dec: every 30 minutes 05:35-22:05 IST (10 news a day need 10 free slots; GitHub drops many scheduled runs, the public repo's minutes are free)
+    - cron: "5,35 0-16 * * *"
     - cron: "35 17-23/2 * * *"    # 23:05, 01:05, 03:05, 05:05 IST (owner 21 Dec: insights - power cuts get the most views posted the evening before and 00:00-06:00 IST)
   workflow_dispatch:
     inputs:

@@ -241,6 +241,12 @@
       ],
       "news_listings": [
         {
+          "name": "தினமணி ராணிப்பேட்டை",
+          "url": "https://www.dinamani.com/all-editions/edition-chennai/ranipet",
+          "link_regex": "href=\"((?:https://www\\.dinamani\\.com)?/all-editions/edition-chennai/ranipet/\\d{4}/[^\"#?]+)\"",
+          "limit": 30
+        },
+        {
           "name": "ஒன்இந்தியா வேலூர் (ராணிப்பேட்டை)",
           "url": "https://tamil.oneindia.com/news/vellore/",
           "link_regex": "href=\"((?:https://tamil\\.oneindia\\.com)?/news/vellore/[^\"#?]+-\\d{5,}\\.html)\"",
@@ -258,6 +264,8 @@
         "ராணிப்பேட்டை கைது",
         "ராணிப்பேட்டை விபத்து",
         "ராணிப்பேட்டை ஆட்சியர் அறிவிப்பு",
+        "சோளிங்கர்",
+        "அரக்கோணம் கைது",
         "அரக்கோணம்",
         "ஆற்காடு",
         "வாலாஜா"
@@ -394,7 +402,8 @@
   "news_gap_min": 80,
   "news_from_hour": 6,
   "news_to_hour": 22,
-  "news_min_score": 6,
-  "news_open_max": 30,
+  "news_min_score": 4,
+  "news_max_hours": 30,
+  "news_open_max": 60,
   "fb_daily_max": 10
 }

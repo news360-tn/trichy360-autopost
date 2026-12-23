@@ -20,6 +20,7 @@ gaps are untouched). Instagram insights of these reels are read nightly by poste
 """
 import datetime
 import hashlib
+import itertools
 import json
 import os
 import re
@@ -113,6 +114,11 @@ EXTRA_IMPORTANT = re.compile(
     r"போக்குவரத்து மாற்றம்|போக்குவரத்து தடை|பேருந்து சேவை|ரேஷன்|மகளிர் உரிமை|உதவித்தொகை|வேலைவாய்ப்பு|வேலை வாய்ப்பு|ஆட்சேர்ப்பு|பணியிட|"
     r"காலிப்பணி|சிறப்பு முகாம்|அரசு திட்ட|காலமானார்|மறைவு|காலரா|டெங்கு|காய்ச்சல்|நோய்த்தொற்று|சாலை சீரமைப்பு|பாலம்|கண்மாய்|அணை|"
     r"தண்ணீர் திறப்பு|எச்சரிக்கை")
+# owner 23 Dec (the three new pages posted nothing): plain local district news is important too - deaths, thefts, protests, roads, buses,
+# schools, hospitals, the district's works
+LOCAL_IMPORTANT = re.compile(
+    r"சாவு|இறப்பு|உயிரிழ|மரணம்|சடலம்|திருட்டு|திருடி|கொள்ளை|பறிப்பு|பறிமுதல்|மோசடி|கடத்த|தாக்கிய|மறியல்|போராட்டம்|ஆர்ப்பாட்டம்|தடுத்து நிறுத்த|"
+    r"ஆக்கிரமிப்பு|சாலைப் பணி|மேம்பால|பேருந்து|அரசு மருத்துவமனை|அரசுப் பள்ளி|அரசு பள்ளி|வளர்ச்சி(?:த் திட்ட)?ப் பணி|விவசாயிகள்|பயிர்|ஆலை")
 TEMPLE_ROUTINE = re.compile(r"கோயில்|கோவில்|திருவிழா|கும்பாபிஷேகம்|பூஜை|வழிபாடு|தீபம்|சிறப்பு அபிஷேகம்|கிருத்திகை|தேரோட்டம்|சுவாமி")
 STATEMENT = re.compile(r"கண்டனம்|குற்றச்சாட்டு|விமர்சித்|பேட்டி|வலியுறுத்தல்|வலியுறுத்தி|தவெக|திமுக|அதிமுக|பாஜக|காங்கிரஸ்|நாம் தமிழர்|பாமக|அரசியல்|தேர்தல்")
 EVENT = re.compile(r"விழா|கருத்தரங்கு|பேரணி|போட்டி|பட்டிமன்றம்|கலை நிகழ்ச்சி|கூட்டம்|பாராட்டு|விருது|திறப்பு விழா|அடிக்கல்")
@@ -145,22 +151,60 @@ def important(title, url=""):
             return "", "event / ceremony"
     if kind:
         return kind, ""
-    if EXTRA_IMPORTANT.search(t):
+    if EXTRA_IMPORTANT.search(t) or LOCAL_IMPORTANT.search(t):
         return "civic", ""
     return "", "not an important topic"
 
 
+HIGH_COURT = re.compile(r"உயர்\s*நீதிமன்ற|ஐகோர்ட்|ஹைகோர்ட்")
+# village names that are also everyday words ('வீட்டின் பூட்டை உடைத்து' = broke the lock): never proof that a story is this district's
+EVERYDAY_WORDS = {"பூட்டை", "கலவை", "பரவை", "தண்டலை", "எழுமலை", "நரசிங்கம்", "பகண்டை"}
+# towns next to the three districts that their papers' pages also carry
+NEARBY_OTHER = ["செஞ்சி", "திண்டிவனம்", "விக்கிரவாண்டி", "மரக்காணம்", "வளவனூர்", "விருத்தாசலம்", "பண்ருட்டி", "ஆம்பூர்", "வாணியம்பாடி", "குடியாத்தம்",
+                "காட்பாடி", "பேரணாம்பட்டு", "ஸ்ரீவைகுண்டம்", "கம்பம்", "பழனி", "அருப்புக்கோட்டை", "மானாமதுரை", "கேரள", "ஆந்திர", "கர்நாடக"]
+
+
+def _first(text, words):
+    """where the first of these place names starts a word in the text (with its Tamil endings), None when none does"""
+    import allnews
+    best = None
+    for w in words:
+        for f in allnews._forms(w):
+            i = 0
+            while (i := text.find(f, i)) >= 0:
+                if allnews._word_start(f, text[:i + len(f)]) and (i == 0 or not "\u0b80" <= text[i - 1] <= "\u0bff"):
+                    best = i if best is None else min(best, i)
+                    break
+                i += 1
+    return best
+
+
+def places_of(dist):
+    """(this district's place names, names of places elsewhere)"""
+    import allnews
+    own = {pcpages.modern_ta(w) for w in dist.towns + list(dist.SECTION_NAMES)} - EVERYDAY_WORDS
+    other = set(dist.others) | set(NEARBY_OTHER) | set(getattr(allnews, "SOUTH_AND_OTHER_TOWNS", [])) | set(getattr(allnews, "NEIGHBOUR_TOWNS", []))
+    return own, {w for w in other if w not in own and not any(w.startswith(o) or o.startswith(w) for o in own)}
+
+
 def relevant(dist, art):
-    """the story is really about this district: its title names a town / the district, or the paper's page of this district carries it and
-    neither the title nor the opening lines put it in another district"""
-    title, lead, url = str(art.get("title") or ""), str(art.get("text") or "")[:400], str(art.get("url") or "")
-    if dist.has_place(title):
+    """the story is really about this district (owner 23 Dec): the headline names a place of it; else the place named FIRST in the opening
+    lines (the paper's dateline) is one of this district; else the paper's own page of this district carries it, no other place is named at
+    the start and the text names a place of this district. A High Court bench story is not district news for the bench's city."""
+    title, text = pcpages.modern_ta(art.get("title")), pcpages.modern_ta(art.get("text"))
+    own, other = places_of(dist)
+    road = re.compile(r"(?:%s)\S{0,4}\s+(?:தேசிய\s+)?(?:நெடுஞ்|புறவழிச்\s*)?சாலை" % "|".join(map(re.escape, sorted(other | own, key=len, reverse=True))))
+    title, lead = road.sub(" சாலை", title), road.sub(" சாலை", text[:700])
+    if _first(title, own) is not None:
         return True
-    if dist.names_other(title):
+    if _first(title, other) is not None or HIGH_COURT.search(title + " " + lead[:300]):
         return False
-    if dist.url_ours(url.lower()) and not dist.names_other(lead[:250]) and dist.has_place(str(art.get("text") or "")[:1500]):
-        return True      # the paper's page of this district, and the text itself names a place of it (a Kerala story on the page is not ours)
-    return dist.has_place(lead[:250]) and not dist.names_other(lead[:250])
+    a, b = _first(lead, own), _first(lead, other)
+    if a is not None:
+        return b is None or a < b
+    if b is not None:
+        return False
+    return dist.url_ours(str(art.get("url") or "").lower()) and _first(text[:1500], own) is not None
 
 
 def fresh_enough(art, now, hours):
@@ -272,7 +316,9 @@ def candidates(key, p, dist, st, now, cf):
     """[item] not seen before, listing links first (the district's own pages), then the searches"""
     import allnews
     seen = st.get("news_seen") or {}
-    items = dinamalar_links(p) + listing_links(p) + search_links(p, dist, now)
+    # owner 23 Dec: the sources take turns - the 30 Dinamalar links alone used up every "open" of a run and the other papers were never read
+    lists = [dinamalar_links(p)] + [listing_links(dict(p, news_listings=[x])) for x in p.get("news_listings") or []] + [search_links(p, dist, now)]
+    items = [x for row in itertools.zip_longest(*lists) for x in row if x]
     out, got, decoded = [], set(), 0
     for it in items:
         u = str(it.get("url") or "")
@@ -285,7 +331,7 @@ def candidates(key, p, dist, st, now, cf):
             except Exception:
                 continue
         u = u.split("#")[0].split("?")[0].rstrip("/")
-        if not u or u in got or u in seen or not any(d in u for d in pcpages.PAPERS + ("oneindia.com", "dinakaran.com")):
+        if not u or u in got or (u in seen and not str(seen[u]).endswith("+")) or not any(d in u for d in pcpages.PAPERS + ("oneindia.com", "dinakaran.com")):
             continue
         if int((st.get("news_tries") or {}).get(u) or 0) >= int(cf["news_write_tries"]):
             continue
@@ -322,7 +368,8 @@ def choose(key, p, st, now=None, c=None, items=None, read=None):
             log(f"{key}: news not opened {u[:90]}: {str(e)[:80]}")
             continue
         opened += 1
-        art = dict(art, url=u, title=re.sub(r"\s+", " ", str(art.get("title") or it.get("title") or "")).strip(), source=it.get("source") or art.get("source") or "")
+        art = dict(art, url=u, title=pcpages.modern_ta(re.sub(r"\s+", " ", str(art.get("title") or it.get("title") or "")).strip()),
+                   text=pcpages.modern_ta(art.get("text")), source=it.get("source") or art.get("source") or "")
         why = ""
         kind = ""
         if len(str(art.get("text") or "")) < 200:
@@ -343,6 +390,7 @@ def choose(key, p, st, now=None, c=None, items=None, read=None):
         if s < float(cf["news_min_score"]):
             log(f"{key}: news skipped - score {s:g} under {cf['news_min_score']}: {art['title'][:60]}")
             continue
+        seen[u] = today + "+"      # owner 23 Dec: good but perhaps not posted in this run - it stays a candidate (it was lost for good before)
         good.append((s, kind, art))
     good.sort(key=lambda x: (-x[0], str(x[2].get("published") or "")), reverse=False)
     return good
@@ -373,9 +421,16 @@ class page_rules:
         self.run, self.val = run, validate
         self.saved = {n: getattr(run, n) for n in ("SYSTEM", "PROOF", "CHECK", "EX")}
         self.saved_val = (validate.LAST, validate.PAGE)
+        # owner 23 Dec: collect.file_story refused every story of these pages as "not Trichy district news" - the district was already
+        # checked by relevant(); no Trichy town is put into a location either
+        import allnews
+        import collect
+        self.saved_other = (allnews.written_elsewhere, collect.district_town)
+        allnews.written_elsewhere, collect.district_town = (lambda headline, script: ""), (lambda art: "")
         for n in ("SYSTEM", "PROOF", "CHECK"):
             setattr(run, n, adapt(getattr(run, n), self.p))
         run.EX = json.loads(adapt(json.dumps(run.EX, ensure_ascii=False), self.p))
+        run.CHECK += "\nDo not report facts the draft leaves out - report only wrong or invented claims and sentences with no clear meaning."
         validate.LAST, validate.PAGE = last_sentence(self.p), f"{self.p['district_en']} 360"
         return self
 
@@ -383,26 +438,127 @@ class page_rules:
         for n, v in self.saved.items():
             setattr(self.run, n, v)
         self.val.LAST, self.val.PAGE = self.saved_val
+        import allnews
+        import collect
+        allnews.written_elsewhere, collect.district_town = self.saved_other
+
+
+# owner 23 Dec: the Trichy writer prompt is ~23,000 tokens (rules + examples) - Groq's free models refused it (413) and Gemini's small free
+# quota was gone by morning, so not one news was ever written for the three pages. These pages use this SHORT prompt (the checks stay).
+WRITE = """You write Tamil local news for the Instagram page "{label}" ({en} district, {ta}). Use ONLY facts of the article. Natural, correct,
+modern Tamil (write ர், ூ normally). No newspaper / channel names, no links, no invented details. Every number exactly as the article's
+digits. Never name or identify a child or a victim of a sexual offence (no name, family, school, street or village).
+Return ONLY one JSON object with these keys:
+"tamil_headline": Tamil, one complete sentence, 6-12 words, the town / village first, ends with what happened
+"english_headline": English, one line
+"category": short English category
+"location": "<town or village in English>, {en} district"
+"importance": "High" or "Medium" or "Low"
+"cat": Tamil label of 1-2 words
+"loc": town / village in Tamil
+"hl1": Tamil, at most 36 characters, the place and what happened, a complete phrase
+"hl2": Tamil, at most 26 characters, the key fact, ends with its key word
+"slides": exactly 3 of {{"title": Tamil at most 16 characters, "lines": [2 or 3 Tamil lines, each at most 55 characters]}}
+"reel": Tamil, 55-75 words, what a TV news reader says: first sentence 6-9 words (where and what), then who, when, how, the numbers and how it
+ended. No English letters. No "follow" sentence, no greeting.
+"details": Tamil, 60-120 words, every fact of the article in full sentences
+"hashtags": 2 Tamil hashtags about the topic
+"scene": English, 40-60 words, a realistic photo of the main scene in Tamil Nadu, no text, no logos, no faces, no blood"""
+
+SOFT = re.compile(r"words; need|^sentence 1|^hl[12] |^slide \d|hashtags|^caption (?:misses|needs)|must tell how|^place order|numbers without their meaning|"
+                  r"newspaper shorthand|^scenes must|^reel_script leaves out")
+ARTICLE_CHARS = 2800
+
+
+def blocking(errs):
+    """the problems that keep a news back (facts, names, numbers, language); lengths and style never do (the Trichy limits held every draft)"""
+    try:
+        import validate
+        lead = validate.LEAD_PREFIX
+    except Exception:
+        lead = "\0"
+    try:
+        import viral
+        errs = viral.hard(errs)
+    except Exception:
+        pass
+    return [e for e in errs if not SOFT.search(str(e)) and not str(e).startswith(lead)]
+
+
+def build_draft(p, d, today_text):
+    """the writer's short answer in the shape the checks and the reel read (the follow line and the caption frame are added by code)"""
+    import validate
+    words = str(d.get("reel") or d.get("reel_script") or "").strip()
+    if words and words[-1] not in ".!?":
+        words += "."
+    loc = str(d.get("loc") or "").strip() or p["district_ta"]
+    tags = [t for t in (d.get("hashtags") or []) if str(t).startswith("#")][:2]
+    cap = "\n".join([str(d.get("tamil_headline") or ""), "", "📰 முழு விவரம்:", str(d.get("details") or ""), "",
+                     f"📍 {loc} | {today_text}", "", validate.FOLLOW, "", " ".join([f"#{p['district_en']}360", f"#{p['district_en']}"] + tags + ["#செய்திகள்"])])
+    return {"tamil_headline": d.get("tamil_headline"), "english_headline": d.get("english_headline"), "category": d.get("category") or "News",
+            "location": d.get("location"), "importance": d.get("importance") or "Medium", "post_to": validate.PAGE,
+            "slides_spec": {"v": 3, "cat": d.get("cat") or "செய்தி", "loc": loc, "hl1": d.get("hl1") or "", "hl2": d.get("hl2") or "",
+                            "slides": d.get("slides") or []},
+            "reel_script": f"{words} {validate.LAST}" if words else "", "caption": cap, "scenes": [str(d.get("scene") or "")]}
+
+
+def ask_writer(system, user):
+    """free models first (Gemma, then Groq, then Gemini - Gemini's small free quota is left for the main page), the Claude key only when all fail"""
+    import llm
+    try:
+        return llm.ask_json(system, user)
+    except Exception:
+        if not llm.claude_available():
+            raise
+        return llm.ask_claude(system, user, max_tokens=3000)
+
+
+def draft(p, art):
+    """(draft, model, blocking problems): one writing, one rewrite with the problems listed, each followed by the fact check"""
+    import run
+    import validate
+    now = pcpages.now_ist()
+    system = WRITE.format(label=p["label"], en=p["district_en"], ta=p["district_ta"])
+    short = dict(art, text=str(art.get("text") or "")[:ARTICLE_CHARS])
+    base = (f"TODAY (IST): {now:%A %d %B %Y}\nPUBLISHED: {art.get('published')}\nHEADLINE: {art['title']}\nARTICLE:\n{short['text']}")
+    errs, best = [], None
+    for attempt in (1, 2):
+        user = base if not errs else base + "\n\nYOUR PREVIOUS ANSWER HAD THESE PROBLEMS, fix all:\n- " + "\n- ".join(errs[:8])
+        d, model = ask_writer(system, user)
+        d = build_draft(p, run._obj(d), f"{now:%d-%m-%Y}")
+        d = run._norm(validate.autofix(d, published=art.get("published")))
+        every = validate.validate(d, short["text"] + " " + art["title"], published=art.get("published")) + run.day_problems(d, art)
+        errs = blocking(every)
+        if not errs:
+            errs = run.factcheck(d, short)
+        log(f"writer attempt {attempt} {model}: {len(errs)} blocking problem(s) {errs[:4]}")
+        if best is None or len(errs) <= len(best[2]):
+            best = (d, model, errs, attempt)
+        if not errs:
+            break
+    d, model, errs, attempt = run.hl1_finished(best)
+    return d, model, errs, attempt
 
 
 def write_story(key, p, art, rows):
-    """(story dict, '') or (None, why): research_free run.write (free models, Claude only when they fail) + collect.file_story; a draft with
-    problems left is NOT posted (the Trichy 'held' rule)"""
+    """(story dict, '') or (None, why): the short writer + the validator / fact check, then collect.file_story (freshness, duplicate check);
+    a draft with a blocking problem is NOT posted"""
     import collect
-    import run
-    today = pcpages.now_ist().strftime("%A %d %B %Y")
-    art = dict(art, instruction=f"This story is for the page {p['label']} ({p['district_en']} district, {p['district_ta']}). Wherever the rules say Trichy, "
-                                f"write {p['district_en']} / {p['district_ta']}. The closing sentence is exactly: {last_sentence(p)}")
-    with page_rules(p):
-        try:
-            res = run.write(art, today)
-        except Exception as e:
-            return None, f"not written: {str(e)[:120]}"
-        story, why = collect.file_story(art, res, [], rows)
+    order = os.environ.get("WRITERS_ORDER")
+    os.environ["WRITERS_ORDER"] = "gemma,groq,gemini"
+    try:
+        with page_rules(p):
+            try:
+                d, model, errs, attempt = draft(p, art)
+            except Exception as e:
+                return None, f"not written: {str(e)[:120]}"
+            if errs:
+                return None, ("not written: " if any("could not be run" in e for e in errs) else "held: ") + "; ".join(errs)[:200]
+            story, why = collect.file_story(art, (d, model, [], attempt), [], rows, scenes=d["scenes"])
+    finally:
+        os.environ.pop("WRITERS_ORDER", None) if order is None else os.environ.__setitem__("WRITERS_ORDER", order)
     if not story:
         return None, why or "not filed"
-    if "NOT CLEAN" in str(story.get("verification") or ""):
-        return None, "held: " + str(story["verification"])[:200]
     return story, ""
 
 
@@ -484,7 +640,8 @@ def run_news(key, p, c=None, dry=None, now=None, st=None):
         story, why = write_story(key, p, art, rows)
         if not story:
             log(f"{key}: news not filed - {why[:160]}")
-            st.setdefault("news_tries", {})[u] = int((st.get("news_tries") or {}).get(u) or 0) + 1
+            if not why.startswith("not written:"):      # owner 23 Dec: no model answered = tried again later, never counted against the story
+                st.setdefault("news_tries", {})[u] = int((st.get("news_tries") or {}).get(u) or 0) + 1
             pcpages.save_state(key, st)
             continue
         row = news_row(key, p, story, art, kind, s)

@@ -93,8 +93,14 @@ def live_pages(only=None, c=None):
 
 
 # ---------------------------------------------------------------- the district (what cutsplit needs to tell our substations)
+def modern_ta(t):
+    """owner 23 Dec: Dinamani / Dinamalar write 'ர்' as 'ா்' (வீரா் = வீரர்) and 'ூ' as 'ுா' (உளுந்துார்பேட்டை): without this a town of the
+    district is not found in its own news"""
+    return str(t or "").replace("\u0bbe\u0bcd", "\u0bb0\u0bcd").replace("\u0bc1\u0bbe", "\u0bc2")
+
+
 def _sq(t):
-    return re.sub(r"[\s.]+", "", str(t or ""))
+    return re.sub(r"[\s.]+", "", modern_ta(t))
 
 
 class District:
@@ -482,7 +488,10 @@ def find_links(key, p):
             h = allnews._get(f"https://www.dinamalar.com/news/{page}").text
             got = 0
             for m in re.finditer(r'(?:https://www\.dinamalar\.com)?(/news/[a-z0-9-]+/(?:\d{6,}/[a-z0-9-]+|[a-z0-9-]+/\d{6,}))', h):
-                u = "https://www.dinamalar.com" + m.group(1)
+                # owner 23 Dec: the page lists both '<id>/<slug>' and '<slug>/<id>'; only the second opens (the first gave 404, the notice was lost)
+                u = "https://www.dinamalar.com" + re.sub(r"/(\d{6,})/([a-z0-9-]+)$", r"/\2/\1", m.group(1))
+                if u in [x["url"] for x in items]:
+                    continue
                 if cutsplit.power_slug(u):
                     items.append({"url": u, "title": "", "source": "தினமலர்", "published": ""})
                     got += 1
