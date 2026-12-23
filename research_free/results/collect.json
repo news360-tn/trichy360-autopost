@@ -3,25 +3,24 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added (reserve): https://www.dailythanthi.com/news/tamilnadu/good-news-for-passengers-the-guruvayur-express-will-now-make-a-stop-at-lalgudi",
-  "manual link added (reserve): https://www.dinamalar.com/news/tamil-nadu-news/soundarya-rajinikanth-visits-swami-in-srirangam/4411909",
+  "manual link added (reserve): https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/22/building-for-the-esi-corporation-sub-regional-office-in-trichy-mp-durai-vaiko-makes-a-direct-appeal-to-the-union-minister",
+  "manual link added (reserve): https://www.dailythanthi.com/devotional/arudra-darisanam-in-aayiram-kaal-mandapam-at-thiruvanaikaval-temple-after-60-years",
   "manual link added (reserve): https://www.dinamalar.com/news/world-tamil-news/trichy-man-sentenced-to-2-months-in-jail-in-singapore-for-a-fight-that-broke-out-on-a-plane/4411333",
-  "manual link added: https://www.dinamalar.com/news/tamil-nadu-district-news-trichirappalli/5-temples-burgled-5-mosques-ransacked-in-one-night/4411831",
-  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/state-hockey-championship-centenary-school-special/4411919",
+  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/soundarya-rajinikanth-visits-swami-in-srirangam/4411909",
+  "manual link added: https://www.dailythanthi.com/news/tamilnadu/good-news-for-passengers-the-guruvayur-express-will-now-make-a-stop-at-lalgudi",
   "candidate filter: collected=5",
   "to write: 5 Trichy district candidates (max 2 stories)",
   "round: top 2 of 5 candidates",
   "candidates waiting: 5 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/state-hockey-",
-  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-district-news-tric",
-  "carousel news (low-interest): wide picture for 'Century Foundation school students take '",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 1})",
+  "try (N) manual=True: https://www.dailythanthi.com/news/tamilnadu/good-news-for-pa",
+  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/soundarya-raj",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
   "posting job started at once",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
   "candidate loop ended: left 3, tried={'N': 2}, done={'N': 2}, time left 79 min",
   "filed: 2 Trichy district stories (target 2), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":3,\"updated\":2}"
+  "All News sheet: {\"ok\":true,\"added\":0,\"updated\":5}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
@@ -39,137 +38,144 @@
   "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_",
   "too large for groq/openai/gpt-oss-20b - skipped for 30 min",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~22600 tokens, model takes 4096 - not sent",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3541 tokens, model takes 4096 - not sent",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~2888 tokens, model takes 4096 - not sent",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "ok anthropic/claude-haiku-5-5"
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' fo",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
  ],
  "stories": [
   {
-   "tamil_headline": "திருப்பூர்: மாநில ஹாக்கிப் போட்டியில் சென்சுரி பள்ளி மாணவர்கள் பங்கேற்பு",
-   "english_headline": "Century Foundation school students take part in state hockey tournament; Tiruppur team wins first round 4-0",
-   "category": "Education",
-   "location": "Trichy city (Kongunadu Engineering College), Tiruppur district",
-   "importance": "Low",
+   "tamil_headline": "ஸ்ரீரங்கத்தில் சவுந்தர்யா ரஜினிகாந்த் சுவாமி தரிசனம்",
+   "english_headline": "Soundarya Rajinikanth worships at Srirangam Ranganathar temple",
+   "category": "Temples & Events",
+   "location": "Srirangam, Trichy district",
+   "importance": "Medium",
    "scope": "local",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "பள்ளி விளையாட்டு",
-    "loc": "திருச்சி, திருப்பூர்",
-    "hl1": "திருப்பூர் அணி ஹாக்கியில் 4–0 வெற்றி",
-    "hl2": "குடியரசு தின மாநில போட்டி",
+    "cat": "கோவில் நிகழ்வு",
+    "loc": "ஸ்ரீரங்கம்",
+    "hl1": "ஸ்ரீரங்கத்தில் ரஜினிகாந்த் தரிசனம்",
+    "hl2": "ராப்பத்து உற்சவ 4ஆம் நாள்",
     "slides": [
      {
-      "title": "போட்டி எங்கே?",
+      "title": "எங்கே, எப்போது?",
       "lines": [
-       "திருச்சி கொங்குநாடு பொறியியல் கல்லூரியில் போட்டி",
-       "மாநில அளவிலான குடியரசு தின ஹாக்கிப் போட்டி",
-       "திருப்பூர் மாவட்டம் சார்பில் மாணவர்கள் பங்கேற்பு"
+       "ஸ்ரீரங்கம் ரங்கநாதர் கோவில்",
+       "டிசம்பர் <b>23</b> அன்று, ராப்பத்து உற்சவத்தின் <b>4ஆம் நாள்</b>",
+       "வைகுண்ட ஏகாதசி திருவிழா நடைபெறுகிறது"
       ]
      },
      {
-      "title": "முதல் சுற்று",
+      "title": "யார் வந்தார்கள்?",
       "lines": [
-       "சென்சுரி பவுண்டேஷன் மெட்ரிக் மேல்நிலைப் பள்ளி மாணவர்கள்",
-       "முதல் சுற்றில் திருப்பூர் அணி <b>4–0</b> கோல் கணக்கில் வெற்றி"
+       "நடிகர் ரஜினிகாந்தின் இளைய மகள்",
+       "சவுந்தர்யா ரஜினிகாந்த், கணவர் விஷாகனுடன்",
+       "பக்தர்களுடன் சேர்ந்து தரிசனம் செய்தனர்"
       ]
      },
      {
-      "title": "பாராட்டு",
+      "title": "என்ன தரிசனம்?",
       "lines": [
-       "பள்ளித் தாளாளர் சக்திதேவி மாணவர்களைப் பாராட்டினார்",
-       "முதல்வர் ஹெப்சிபா பால், பயிற்சியாளர் பாலசுப்பிரமணியன்",
-       "ஆசிரியர்களும் மாணவர்களின் திறமையைப் பாராட்டினர்"
+       "சொர்க்கவாசல் வழியாகச் சென்று நம்பெருமாளை வழிபட்டனர்",
+       "மூலவர் பெரியபெருமாள் சன்னதியில் தரிசனம்",
+       "தாயார் சன்னதிக்கும் சென்று வழிபட்டனர்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருப்பூர் அணி மாநில ஹாக்கிப் போட்டியின் முதல் சுற்றில் 4–0 என்ற கோல் கணக்கில் வெற்றி பெற்றது. திருச்சி கொங்குநாடு பொறியியல் கல்லூரியில் நடைபெற்ற குடியரசு தின மாநில அளவிலான ஹாக்கிப் போட்டியில் திருப்பூர் மாவட்டம் சார்பில் சென்சுரி பவுண்டேஷன் மெட்ரிக் மேல்நிலைப் பள்ளி மாணவர்கள் பங்கேற்றனர். போட்டியில் திறமையை வெளிப்படுத்திய மாணவர்களை பள்ளித் தாளாளர் சக்திதேவி, முதல்வர் ஹெப்சிபா பால், பயிற்சியாளர் பாலசுப்பிரமணியன் மற்றும் ஆசிரியர்கள் பாராட்டினர். உங்கள் பகுதி பெற்றோர் குழுவில் இந்த தகவலை அனுப்புங்கள். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🏑 திருப்பூர் அணி ஹாக்கியில் 4–0 வெற்றி\n📢 உங்கள் பகுதி பெற்றோர் குழுவில் இந்த தகவலை அனுப்புங்கள்.\n\n📰 முழு விவரம்:\nதிருச்சி கொங்குநாடு பொறியியல் கல்லூரியில் நடைபெற்ற மாநில அளவிலான குடியரசு தின ஹாக்கிப் போட்டியில் திருப்பூர் மாவட்டம் சார்பில் சென்சுரி பவுண்டேஷன் மெட்ரிக் மேல்நிலைப் பள்ளி மாணவர்கள் பங்கேற்றனர்.\nமுதல் சுற்றில் திருப்பூர் அணி 4–0 என்ற கோல் கணக்கில் வெற்றி பெற்றது.\nமாணவர்களின் திறமையைப் பள்ளித் தாளாளர் சக்திதேவி, முதல்வர் ஹெப்சிபா பால், பயிற்சியாளர் பாலசுப்பிரமணியன் மற்றும் ஆசிரியர்கள் பாராட்டினர்.\n\nTiruppur school hockey team wins 4-0 at state tournament | Trichy news\n📍 திருச்சி கொங்குநாடு பொறியியல் கல்லூரி | 23 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #ஹாக்கி",
-   "prompts": "A group of school hockey players in matching team kit celebrates a goal on a green turf hockey ground at Kongunadu Engineering College in Trichy city, arms raised and sticks held high after the Tiruppur team's 4-0 first-round win. The playing field is a smooth green turf with white boundary lines, and a row of white goal posts with netting stands at the far end. Several students in the team jerseys - their colours vivid, a bright red and a deep blue - jump together in the centre, while teammates from behind embrace them. A coach in a track suit stands at the sideline, slightly away. The scene is at the golden-hour of a bright winter morning under a clear deep-blue sky with a few soft clouds; strong sunlight casts long shadows across the turf. The colours are rich and natural, the mood joyful and proud. Camera: professional DSLR, 35 mm, eye level, the celebrating group large and centred, a clean green turf foreground, shot in a square and a tall 9:16 crop. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamalar.com/news/tamil-nadu-news/state-hockey-championship-centenary-school-special/4411919",
-   "published": "2026-12-23T23:18:03+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences",
-   "note": "carousel news - free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
+   "reel_script": "ஸ்ரீரங்கம் ரங்கநாதர் கோவிலில் டிசம்பர் 23ஆம் தேதி சவுந்தர்யா ரஜினிகாந்த் சுவாமி தரிசனம் செய்தார். நடிகர் ரஜினிகாந்தின் இளைய மகளான அவர், கணவர் விஷாகனுடன் வந்தார். வைகுண்ட ஏகாதசி திருவிழாவின் ராப்பத்து உற்சவத்தின் நான்காம் நாளில் இந்த தரிசனம் நடைபெற்றது. பக்தர்களுடன் சேர்ந்து சொர்க்கவாசல் வழியாகச் சென்று நம்பெருமாளை வழிபட்டனர். பின்னர் மூலவர் பெரியபெருமாள் மற்றும் தாயார் சன்னதிகளுக்கும் சென்று தரிசனம் செய்தனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🛕 ஸ்ரீரங்கத்தில் சவுந்தர்யா ரஜினிகாந்த் சுவாமி தரிசனம்\n🗓️ நாள்: டிசம்பர் 23\n📍 இடம்: ஸ்ரீரங்கம் ரங்கநாதர் கோவில்\n\n📰 முழு விவரம்:\nஸ்ரீரங்கம் ரங்கநாதர் கோவிலில் வைகுண்ட ஏகாதசி திருவிழாவின் ராப்பத்து உற்சவத்தின் நான்காம் நாளான டிசம்பர் 23ஆம் தேதி, நடிகர் ரஜினிகாந்தின் இளைய மகள் சவுந்தர்யா ரஜினிகாந்த், கணவர் விஷாகனுடன் வந்து சுவாமி தரிசனம் செய்தார்.\nபக்தர்களுடன் சேர்ந்து சொர்க்கவாசல் வழியாகச் சென்று நம்பெருமாளை வழிபட்டனர். தொடர்ந்து மூலவர் பெரியபெருமாள் மற்றும் தாயார் சன்னதிகளுக்கும் சென்று தரிசனம் செய்தனர்.\n\nSoundarya Rajinikanth temple darshan Srirangam | Trichy news\n📍 ஸ்ரீரங்கம், திருச்சி மாவட்டம் | 23 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Srirangam #ஸ்ரீரங்கம் #TrichyNews",
+   "prompts": "A devout couple in traditional attire walks slowly through the ornate Sorga Vasal (Paradise Gate) of the Srirangam Ranganathaswamy temple during the Vaikunta Ekadasi festival, joining a line of devotees in white and saffron dhotis and colourful sarees. The camera sees them from behind and to the side, far enough that their faces are not recognisable. The gate stands in the centre of the frame: a tall, richly carved wooden and gold-painted doorway, with stone pillars covered in intricate sculpture on either side and glowing brass oil lamps hanging from the ceiling. The Srirangam temple gopuram rises in the background, its tiers lit by warm morning sunlight against a clear deep-blue sky with a few soft clouds. Marigold garlands and red and yellow flower petals are scattered on the stone floor. Vivid, rich colours: red sarees, gold temple ornaments, green banana leaves, and warm golden highlights, with strong light and shadow and crisp detail. Shot on a professional DSLR, 35 mm, eye level, the gate and procession large and centred with a clean, simple foreground of stone floor. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up of a traditional brass oil lamp (kuthuvilakku) burning with a steady golden flame at the entrance of the Srirangam Ranganathaswamy temple corridor during the Vaikunta Ekadasi festival. Intricate carved stone pillars and a gold-painted wooden door frame fill the background, softly blurred. Garlands of marigold and jasmine hang from the lamp stand, and a small pile of fresh flower petals sits on the stone floor. Warm golden light from the lamp and soft daylight from the courtyard create rich contrast and shadow, with vivid natural colours: orange marigolds, deep red petals and polished brass. In the far background, a few devotees in white dhotis and colourful sarees stand from behind, slightly out of focus. Time is bright morning, the mood is calm and devotional. Shot on a professional DSLR, 35 mm, close-up with the lamp large and centred in the frame and a clean foreground of stone. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamalar.com/news/tamil-nadu-news/soundarya-rajinikanth-visits-swami-in-srirangam/4411909",
+   "published": "2026-12-23T23:11:03+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script leaves out the headline's key number(s) 4 (date / time / count / amount) - say them; shorten by dropping repetition and side details instead",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261223/a1739458c68ef51a.jpg#ai"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261223/59fc8d92906310fd.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261223/cbe53f608496e3f0.jpg#ai"
    ]
   },
   {
-   "tamil_headline": "உப்பிலியபுரம் அருகே 5 கோவில்களில் உண்டியல் உடைத்து திருட்டு",
-   "english_headline": "Five temples and a mosque robbed of donation boxes near Uppiliyapuram in one night",
-   "category": "Crime & Safety",
-   "location": "Thalugai Murungapatti, Uppiliyapuram, Trichy district",
+   "tamil_headline": "லால்குடியில் குருவாயூர் எக்ஸ்பிரஸ் நின்று செல்லும்: டிசம்பர் 28 முதல்",
+   "english_headline": "Guruvayur Express to halt at Lalgudi from 28 December",
+   "category": "Roads & Transport",
+   "location": "Lalgudi, Trichy district",
    "importance": "High",
-   "scope": "",
+   "scope": "district",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "திருட்டு",
-    "loc": "உப்பிலியபுரம்",
-    "hl1": "உப்பிலியபுரம் அருகே உண்டியல் திருட்டு",
-    "hl2": "ஒரே இரவில் 5 கோவில், மசூதி",
+    "cat": "ரெயில் நிலையம்",
+    "loc": "லால்குடி",
+    "hl1": "லால்குடியில் ரெயில் நின்று செல்லும்",
+    "hl2": "டிசம்பர் 28 முதல்",
     "slides": [
      {
-      "title": "எங்கே நடந்தது?",
+      "title": "எந்த ரெயில்?",
       "lines": [
-       "உப்பிலியபுரம் அருகே தளுகை முருங்கப்பட்டியில் மசூதி",
-       "நாகநல்லூரில் 4 கோவில்கள்",
-       "கொப்பம்பட்டியில் முருகன் கோவில்"
+       "குருவாயூர் எக்ஸ்பிரஸ் (வண்டி எண்கள் <b>16127/16128</b>)",
+       "சென்னை எழும்பூர் - குருவாயூர் இடையே இயக்கப்படும் ரெயில்",
+       "இனி லால்குடியில் கூடுதலாக நின்று செல்லும்"
       ]
      },
      {
-      "title": "எப்படி நடந்தது?",
+      "title": "எந்த நாள், நேரம்?",
       "lines": [
-       "டிசம்பர் 22 நள்ளிரவு புல்லட்டில் வந்த இருவர் திருட்டு",
-       "மசூதியில் 2 உண்டியல்கள் உடைப்பு",
-       "முருகன் கோவில் உண்டியலை பெயர்த்துத் தூக்கிச் சென்றனர்"
+       "<b>டிசம்பர் 28</b> முதல் நடைமுறைக்கு வரும்",
+       "சென்னையில் இருந்து வரும்போது மதியம் <b>3.09 மணி</b>க்கு",
+       "குருவாயூரில் இருந்து திரும்பும்போது மதியம் <b>2.45 மணி</b>க்கு"
       ]
      },
      {
-      "title": "போலீஸ் நடவடிக்கை",
+      "title": "கூடுதல் தகவல்",
       "lines": [
-       "கண்காணிப்பு கேமராக்களில் இருவரும் பதிவாகினர்",
-       "வழக்குப் பதிந்து புல்லட் ஆசாமிகளைத் தேடுகின்றனர்",
-       "2 நாட்களுக்கு முன் 3 கோவில்களிலும் இதே கும்பல் திருட்டு"
+       "ஒரு நிமிடம் மட்டும் லால்குடியில் நிற்கும்",
+       "அரக்கோணம் - சேலம் மெமு ரெயில் டேனிஷ்பேட்டையில் நிற்கும்",
+       "டிசம்பர் 28 முதல் ஒரு நிமிடம் நின்று செல்லும்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "உப்பிலியபுரம் அருகே ஒரே இரவில் 5 கோவில்கள், ஒரு மசூதியில் உண்டியல்கள் உடைத்துத் திருடப்பட்டன. டிசம்பர் 22ஆம் தேதி நள்ளிரவு, புல்லட்டில் வந்த இருவர் தளுகை முருங்கப்பட்டியில் மசூதியின் 2 உண்டியல்களை உடைத்தனர். பின்னர் நாகநல்லூரில் 4 கோவில்களில் உண்டியல்களை உடைத்துக் காணிக்கைகளைத் திருடினர். கொப்பம்பட்டி முருகன் கோவில் உண்டியலை பெயர்த்துத் தூக்கிச் சென்று, 2 கிலோமீட்டர் தொலைவில் உடைத்தனர். கேமராவில் பதிவான இருவரையும் போலீசார் தேடி வருகின்றனர். உங்கள் தெரு, குடியிருப்பு குழுவில் எச்சரிக்கையாக இதை அனுப்புங்கள். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 உப்பிலியபுரம் அருகே ஒரே இரவில் 5 கோவில்கள், ஒரு மசூதியில் உண்டியல் திருட்டு\n📍 இடம்: தளுகை முருங்கப்பட்டி, நாகநல்லூர், கொப்பம்பட்டி - உப்பிலியபுரம் பகுதி\n🕘 நேரம்: டிசம்பர் 22ஆம் தேதி நள்ளிரவு\n👮 உப்பிலியபுரம் போலீசார் சம்பவ இடங்களில் விசாரித்து, கண்காணிப்பு கேமராக்களை ஆய்வு செய்தனர். தலையில் பனிக்குல்லா அணிந்து, முகத்தைக் கர்ச்சீப்பால் மூடியிருந்த இருவரும் புல்லட்டில் வந்ததாக கேமராவில் தெரியவந்தது. வழக்குப் பதிந்து புல்லட் ஆசாமிகளைத் தேடி வருகின்றனர்.\n⚠️ கடந்த இரண்டு நாட்களுக்கு முன், உப்பிலியபுரம் பகுதியில் 3 கோவில்களில் இதே புல்லட் ஆசாமிகள் திருட்டில் ஈடுபட்டனர்.\n📢 உங்கள் தெரு, குடியிருப்பு குழுவில் எச்சரிக்கையாக இதை அனுப்புங்கள்.\n🔔 இந்த செய்தியின் அடுத்த தகவல் கிடைத்ததும் பதிவிடுவோம்.\n\n📰 முழு விவரம்:\nதிருச்சி அருகே நள்ளிரவில் புல்லட்டில் வந்த இருவர் 5 கோவில்கள், ஒரு மசூதியில் உண்டியல்களை உடைத்துத் திருடினர். டிசம்பர் 22ஆம் தேதி நள்ளிரவு, உப்பிலியபுரம் அருகே தளுகை முருங்கப்பட்டி மசூதிக்கு கடப்பாரையுடன் வந்த இருவர், அங்குள்ள 2 உண்டியல்களை உடைத்துப் பணத்தைத் திருடினர். பின்னர் நாகநல்லூருக்குச் சென்று கருப்பசாமி கோவில், பகவதி அம்மன் கோவில், பெரிய மாரியம்மன் கோவில், வீர ஆஞ்சநேயர் கோவில் ஆகியவற்றின் உண்டியல்களை உடைத்துக் காணிக்கைகளைத் திருடினர்.\n\n🛕 கொப்பம்பட்டி முருகன் கோவிலில் உண்டியலை உடைக்க முடியாததால், அதைப் பெயர்த்துத் தூக்கிச் சென்று, 2 கிலோமீட்டர் தொலைவில் உள்ள நெல் கொள்முதல் நிலையம் அருகே உடைத்து காணிக்கைகளை எடுத்தனர்.\nUppiliyapuram temple donation box theft | Trichy news\n📍 உப்பிலியபுரம், திருச்சி மாவட்டம் | 23 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Uppiliyapuram #திருட்டு #TrichyNews",
-   "prompts": "A pair of police officers in khaki stand beside a bullet motorcycle parked at the entrance of a village temple in rural Uppiliyapuram, Trichy district, early morning sunlight. The temple has a small colourful gopuram painted in red and yellow with a tiled roof, and a row of green neem trees lines the dirt road. Two villagers in white veshti and shirts watch from a distance, seen from behind. The motorcycle is sleek black with chrome details. Bright morning sun with warm golden light and a clear deep-blue sky with a few clouds. Rich natural colours, strong light and shadow, crisp detail. Shot with a professional DSLR, 35 mm, eye level, the motorcycle and temple large in the centre, clean simple foreground of dry earth road. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up of a broken iron donation box (undiyal) lying on a concrete temple floor, its lid pried open and torn, with a crowbar leaning beside it and a few scattered coins and folded notes around it. The box is painted in deep red with faded yellow borders. Soft warm light falls across the floor, showing dust and small cracks in the tiles. Calm, respectful mood with softer daylight and muted tones, still sharp and clear. Shot with a professional DSLR, 35 mm macro-like close framing, the box large in the centre, clean foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamalar.com/news/tamil-nadu-district-news-trichirappalli/5-temples-burgled-5-mosques-ransacked-in-one-night/4411831",
-   "published": "2026-12-23T22:14:03+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script has 56 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 1 validator problem(s)",
+   "reel_script": "லால்குடியில் குருவாயூர் எக்ஸ்பிரஸ் ரெயில் டிசம்பர் 28ஆம் தேதி முதல் நின்று செல்லும். அரியலூர் - ஸ்ரீரங்கம் இடையே உள்ள லால்குடி ரெயில் நிலையத்தில் இந்த ரெயில் கூடுதலாக நின்று செல்லும். சென்னை எழும்பூர் - குருவாயூர் இடையே இயக்கப்படும் குருவாயூர் எக்ஸ்பிரஸ், சென்னையில் இருந்து வரும்போது மதியம் 3 மணி 9 நிமிடத்துக்கும், குருவாயூரில் இருந்து திரும்பும்போது மதியம் 2 மணி 45 நிமிடத்துக்கும் லால்குடியில் ஒரு நிமிடம் நிற்கும். இதேபோல், அரக்கோணம் - சேலம் மெமு ரெயில் டிசம்பர் 28ஆம் தேதி முதல் டேனிஷ்பேட்டை ரெயில் நிலையத்தில் ஒரு நிமிடம் நின்று செல்லும். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚆 லால்குடியில் குருவாயூர் எக்ஸ்பிரஸ் நின்று செல்லும்: டிசம்பர் 28 முதல்\n🕒 சென்னையில் இருந்து வரும்போது மதியம் 3.09 மணிக்கும், குருவாயூரில் இருந்து திரும்பும்போது மதியம் 2.45 மணிக்கும் ஒரு நிமிடம் லால்குடியில் நிற்கும்.\n\n📰 முழு விவரம்:\nசென்னை எழும்பூர் - குருவாயூர் இடையே இயக்கப்படும் குருவாயூர் எக்ஸ்பிரஸ் ரெயில் (வண்டி எண்கள்: 16127/16128) டிசம்பர் 28ஆம் தேதி முதல் அரியலூர் - ஸ்ரீரங்கம் இடையே உள்ள லால்குடி ரெயில் நிலையத்தில் கூடுதலாக நின்று செல்லும்.\n\n🚆 அரக்கோணம் - சேலம் மெமு ரெயில் டிசம்பர் 28ஆம் தேதி முதல் டேனிஷ்பேட்டை ரெயில் நிலையத்தில் ஒரு நிமிடம் நின்று செல்லும்.\nலால்குடி ரெயில் நிலையம், திருச்சி மாவட்டம் | டிசம்பர் 23, 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Lalgudi #TrichyNews #திருச்சி",
+   "prompts": "A Southern Railway express train, the Guruvayur Express, slows to a stop at Lalgudi railway station in Trichy district, its long line of blue-and-silver coaches filling the frame in the centre. The platform is a clean concrete strip with a yellow safety line, a few passengers with rolling suitcases and cloth bags waiting near the coach doors, seen from behind or from a distance. Behind the platform stands a modest single-storey station building with a tiled sloped roof and green-painted pillars, and a row of green trees under a clear deep-blue sky with a few white clouds. The light is warm afternoon sunshine, casting crisp shadows across the platform. Taken with a professional DSLR, 35 mm, at eye level, the train and platform clearly show this is a new stop on a long-distance route. Colours are vivid but natural: the coaches' bright blue, the green trees, the yellow platform line. Frame is clean and simple with no readable text or signboards. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA detail shot of the railway platform at Lalgudi station, a single rail track running beside a raised concrete platform with a yellow tactile edge line, shot low to show the rails converging into the distance. The Guruvayur Express's blue coach steps and door are visible at the edge of the frame, with a railway staff member in a neat uniform standing near the door, seen from behind, checking a clipboard. Warm late-afternoon sunlight falls across the steel rails and the concrete, with long soft shadows. A few trees and a painted green boundary wall stand behind the track under a bright blue sky with scattered clouds. The image is sharp and detailed, professional DSLR at 35 mm, with the main subject large in the centre. Colours are rich and natural: deep blue coach, green foliage, yellow platform edge. No text, numbers or logos are visible. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dailythanthi.com/news/tamilnadu/good-news-for-passengers-the-guruvayur-express-will-now-make-a-stop-at-lalgudi",
+   "published": "2026-12-23T10:02:58Z",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script has 75 words; need 54-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261223/fd5dcd15ad471ed9.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261223/46a38233149f79fb.jpg#ai"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261223/ebd99f0a725e7c47.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261223/ae7f5d95008bb817.jpg#ai"
    ]
   }
  ]
