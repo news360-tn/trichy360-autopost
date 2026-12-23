@@ -88,34 +88,34 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-23 | `69f7e55` | Power-cut pages: a town that has the district's own name shows once in the place line |
-| 2026-12-23 | `97fb790` | stories shared / Instagram pause |
-| 2026-12-23 | `9d20fcd` | powercut: notices written |
-| 2026-12-23 | `253e222` | stories shared / Instagram pause |
-| 2026-12-23 | `02d30d4` | stories shared / Instagram pause |
-| 2026-12-23 | `f65303f` | stories shared / Instagram pause |
-| 2026-12-23 | `f775743` | stories shared / Instagram pause |
-| 2026-12-23 | `738cf09` | stories shared / Instagram pause |
-| 2026-12-23 | `c70ad62` | stories shared / Instagram pause |
-| 2026-12-23 | `f0f2867` | powercut: notices written |
-| 2026-12-23 | `039b094` | autofix: corrected held news |
-| 2026-12-23 | `0d49dbe` | stories shared / Instagram pause |
-| 2026-12-23 | `6afab05` | stories shared / Instagram pause |
-| 2026-12-23 | `9cd594c` | stories shared / Instagram pause |
-| 2026-12-23 | `706add6` | stories shared / Instagram pause |
-| 2026-12-23 | `0c48190` | stories shared / Instagram pause |
-| 2026-12-23 | `db40d83` | stories shared / Instagram pause |
-| 2026-12-23 | `87a0300` | powercut: notices written |
-| 2026-12-23 | `4a4d90e` | facebook RN-662 |
-| 2026-12-23 | `0a4c91f` | posted RN-662 |
-| 2026-12-23 | `4060ef8` | stories shared / Instagram pause |
-| 2026-12-23 | `5bee7a9` | autofix: corrected held news |
-| 2026-12-23 | `470eaba` | stories shared / Instagram pause |
-| 2026-12-23 | `c0fba5f` | stories shared / Instagram pause |
-| 2026-12-23 | `6994b7f` | stories shared / Instagram pause |
-| 2026-12-23 | `d34b7ef` | stories shared / Instagram pause |
-| 2026-12-23 | `299517d` | powercut: notices written |
-| 2026-12-23 | `652ca04` | stories shared / Instagram pause |
-| 2026-12-23 | `e0f20c4` | stories shared / Instagram pause |
-| 2026-12-23 | `1838951` | facebook RN-660 |
+| 2026-12-23 | `8fd72aa` | Power cut: the posting-time fact check keeps the town headline and today's day word |
+| 2026-12-23 | `a595604` | stories shared / Instagram pause |
+| 2026-12-23 | `156d76b` | stories shared / Instagram pause |
+| 2026-12-23 | `c6dfc6d` | stories shared / Instagram pause |
+| 2026-12-23 | `b42317f` | stories shared / Instagram pause |
+| 2026-12-23 | `a063dad` | autofix: corrected held news |
+| 2026-12-23 | `3ec8905` | stories shared / Instagram pause |
+| 2026-12-23 | `a2bbda4` | powercut: notices written |
+| 2026-12-23 | `dad207f` | stories shared / Instagram pause |
+| 2026-12-23 | `dd1c26e` | stories shared / Instagram pause |
+| 2026-12-23 | `e12a23d` | stories shared / Instagram pause |
+| 2026-12-23 | `3722cb9` | stories shared / Instagram pause |
+| 2026-12-23 | `fc9f2dd` | stories shared / Instagram pause |
+| 2026-12-23 | `e1e4afd` | stories shared / Instagram pause |
+| 2026-12-23 | `6b9d93b` | powercut: notices written |
+| 2026-12-23 | `4034f4d` | stories shared / Instagram pause |
+| 2026-12-23 | `1948516` | stories shared / Instagram pause |
+| 2026-12-23 | `7fdd883` | autofix: corrected held news |
+| 2026-12-23 | `1076f36` | facebook RN-664 |
+| 2026-12-23 | `2673478` | posted RN-664 |
+| 2026-12-23 | `da868bd` | stories shared / Instagram pause |
+| 2026-12-23 | `5490d5a` | stories shared / Instagram pause |
+| 2026-12-23 | `7a3f8e5` | stories shared / Instagram pause |
+| 2026-12-23 | `085f520` | powercut: notices written |
+| 2026-12-23 | `b8515c8` | stories shared / Instagram pause |
+| 2026-12-23 | `f2dc2f0` | stories shared / Instagram pause |
+| 2026-12-23 | `08dd98e` | stories shared / Instagram pause |
+| 2026-12-23 | `6c6b136` | stories shared / Instagram pause |
+| 2026-12-23 | `87a3f87` | stories shared / Instagram pause |
+| 2026-12-23 | `569930f` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
