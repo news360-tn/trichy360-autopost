@@ -3,281 +3,191 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
+  "manual link added (reserve): https://www.dailythanthi.com/devotional/arudra-darisanam-in-aayiram-kaal-mandapam-at-thiruvanaikaval-temple-after-60-years",
+  "manual link added (reserve): https://www.dailythanthi.com/news/tamilnadu/good-news-for-passengers-the-guruvayur-express-will-now-make-a-stop-at-lalgudi",
   "manual link added (reserve): https://www.dinamalar.com/news/world-tamil-news/trichy-man-sentenced-to-2-months-in-jail-in-singapore-for-a-fight-that-broke-out-on-a-plane/4411333",
-  "manual link added (reserve): https://www.vikatan.com/agriculture/trichy-farmers-function-selvarajan-talks-about-banana-cultivation",
-  "manual link added (reserve): https://www.dinakaran.com/spirtual_aanmeegam/the-temples-of-arangan-lord-ranganatha-the-supreme-being-in-reclining-posture/amp",
-  "manual link added: https://www.dailythanthi.com/news/world/singapore-flight-passenger-assault-trichy-man-jailed",
-  "manual link added: https://www.dailythanthi.com/news/tamilnadu/christmas-and-new-year-holidays-unreserved-special-trains-to-run-between-tambaram-and-trichy",
-  "manual link added: https://www.dinamalar.com/news/tamil-nadu-district-news-coimbatore/samayapuram-mariamman-shakti-ratham-visit-to-coimbatore/4411514",
-  "candidate filter: collected=6",
-  "to write: 6 Trichy district candidates (max 3 stories)",
-  "round: top 3 of 6 candidates",
-  "candidates waiting: 6 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-district-news-coim",
-  "try (N) manual=True: https://www.dailythanthi.com/news/tamilnadu/christmas-and-ne",
-  "try (N) manual=True: https://www.dailythanthi.com/news/world/singapore-flight-pas",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})",
+  "manual link added: https://www.dinakaran.com/spirtual_aanmeegam/the-temples-of-arangan-lord-ranganatha-the-supreme-being-in-reclining-posture/amp",
+  "manual link added: https://www.vikatan.com/agriculture/trichy-farmers-function-selvarajan-talks-about-banana-cultivation",
+  "candidate filter: collected=5",
+  "to write: 5 Trichy district candidates (max 2 stories)",
+  "round: top 2 of 5 candidates",
+  "candidates waiting: 5 Trichy; time left 79 min",
+  "try (N) manual=True: https://www.vikatan.com/agriculture/trichy-farmers-function-",
+  "try (N) manual=True: https://www.dinakaran.com/spirtual_aanmeegam/the-temples-of-",
+  "carousel news (low-interest): wide picture for 'Kisan Diwas and banana festival held in '",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 1})",
   "posting job started at once",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 6})",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 8})",
-  "candidate loop ended: left 3, tried={'N': 3}, done={'N': 3}, time left 77 min",
-  "filed: 3 Trichy district stories (target 3), reels only",
+  "carousel news (low-interest): wide picture for 'Uthamar Temple near Srirangam: Lord Puru'",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
+  "candidate loop ended: left 3, tried={'N': 2}, done={'N': 2}, time left 75 min",
+  "filed: 2 Trichy district stories (target 2), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":6,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":0,\"updated\":5}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.6-flash",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.6-flash",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "switching away from gemini/gemini-3.6-flash for 3 min",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
-  "ok gemini/gemini-3-flash-preview (9s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3-flash-preview (12s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3-flash-preview (15s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3.5-flash (40s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "switching away from gemini/gemini-3.6-flash for 3 min",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3.5-flash (40s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b: prompt ~23084 tokens, model takes 8000 - not sent",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
   "too large for groq/openai/gpt-oss-120b - skipped for 30 min",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~23084 tokens, model takes 4096 - not sent",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
-  "too large for groq/openai/gpt-oss-120b - skipped for 30 min",
   "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_",
   "too large for groq/openai/gpt-oss-20b - skipped for 30 min",
-  "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_",
-  "too large for groq/openai/gpt-oss-20b - skipped for 30 min",
+  "ok gemini/gemini-3-flash-preview (10s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "every free model is paused - waiting 172 s",
+  "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "every free model is paused - waiting 151 s",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~26354 tokens, model takes 4096 - not sent",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~2630 tokens, model takes 4096 - not sent",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~2799 tokens, model takes 4096 - not sent",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~2952 tokens, model takes 4096 - not sent",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/allam-2-7b: groq allam-2-7b 413: {\"error\":{\"message\":\"Request too large for model `allam-2-7b` in organization `org_01m7a2whq2ef48nt",
-  "too large for groq/allam-2-7b - skipped for 30 min",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3861 tokens, model takes 4096 - not sent",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "ok gemini/gemini-3.6-flash (47s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok anthropic/claude-haiku-5-5"
  ],
  "stories": [
   {
-   "tamil_headline": "கோவை உடையாம்பாளையத்தில் சமயபுரம் மாரியம்மன் சக்தி ரதம் வருகை",
-   "english_headline": "Samayapuram Mariamman Shakthi chariot arrives at Udaiyampalayam, Coimbatore",
-   "category": "Temples & Events",
-   "location": "Udaiyampalayam, Coimbatore district",
+   "tamil_headline": "திருச்சியில் கிசான் திவாஸ், வாழைத் திருவிழா: விவசாயிகள் 350 பேர் பங்கேற்பு",
+   "english_headline": "Kisan Diwas and banana festival held in Trichy with 350 participants; Nendran exports to Russia highlighted",
+   "category": "Weather & Agriculture",
+   "location": "Trichy, Trichy district",
    "importance": "Medium",
-   "scope": "local",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "கோயில் நிகழ்வு",
-    "loc": "உடையாம்பாளையம், கோவை",
-    "hl1": "கோவையில் சக்தி ரதம் வருகை",
-    "hl2": "பக்தர்கள் வரவேற்பு",
-    "slides": [
-     {
-      "title": "எங்கே வந்தது?",
-      "lines": [
-       "உடையாம்பாளையத்தில் அண்ணன்மார் விஸ்வநாதர் கோயிலுக்கு வருகை",
-       "திருச்சி சமயபுரம் சக்தி மாரியம்மன் கோயில் ரதம்",
-       "தமிழ்நாடு விஷ்வ ஹிந்து பரிஷத் சார்பாக நடைபெற்றது"
-      ]
-     },
-     {
-      "title": "வரவேற்பு",
-      "lines": [
-       "விஜயகுமார் தலைமையில் பக்தர்கள் மேளதாளங்களுடன் வரவேற்பு",
-       "பக்தர்கள் அம்மனுக்கு அபிஷேகம் செய்தனர்",
-       "டிசம்பர் 22 ரதம் தொண்டாமுத்தூருக்கு புறப்பட்டது"
-      ]
-     },
-     {
-      "title": "தொண்டாமுத்தூர்",
-      "lines": [
-       "ரதம் தொண்டாமுத்தூர் மாரியம்மன் கோயில் வளாகத்தில்",
-       "கிராம கோயில் பூசாரிகள் சங்கத்தின் ஏற்பாடு",
-       "பக்தர்கள் திரளாக பங்கேற்றனர்"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "கோவை உடையாம்பாளையத்துக்கு சமயபுரம் மாரியம்மன் சக்தி ரதம் வருகை தந்தது. தமிழ்நாடு விஷ்வ ஹிந்து பரிஷத் கிராம கோயில் பூசாரிகள் சங்கத்தின் சார்பில் அண்ணன்மார் விஸ்வநாதர் கோயிலுக்கு ரதம் வந்தது. வக்கீல் விஜயகுமார் தலைமையில் பக்தர்கள் மேளதாளங்கள் முழங்க ரதத்தை வரவேற்றனர். பக்தர்கள் அம்மனுக்கு அபிஷேகம் செய்தனர். டிசம்பர் 22ஆம் தேதி ரதம் தொண்டாமுத்தூருக்குப் புறப்பட்டுச் சென்றது. அங்குள்ள மாரியம்மன் கோயில் வளாகத்தில் ரதம் நிறுத்தப்பட்டது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🛕 கோவையில் சமயபுரம் மாரியம்மன் சக்தி ரதம் வருகை\n📍 இடம்: உடையாம்பாளையம், கோவை\n\n📰 முழு விவரம்:\nதிருச்சி சமயபுரம் சக்தி மாரியம்மன் கோயில் சக்தி ரதம், தமிழ்நாடு விஷ்வ ஹிந்து பரிஷத் கிராம கோயில் பூசாரிகள் சங்கத்தின் சார்பாக உடையாம்பாளையத்தில் உள்ள அண்ணன்மார் விஸ்வநாதர் கோயிலுக்கு வருகை தந்தது.\nதமிழ்நாடு விஷ்வ ஹிந்து பரிஷத் கிராம கோயில் பூசாரிகள் பேரவை மாநில இணை பொதுச் செயலாளர் வக்கீல் விஜயகுமார் தலைமையில் பக்தர்கள் மேளதாளங்கள் முழங்க ரதத்துக்கு வரவேற்பு அளித்தனர்.\nபக்தர்கள் அம்மனுக்கு அபிஷேகம் செய்தனர். டிசம்பர் 22 திருத்தேர் தொண்டாமுத்தூருக்குப் புறப்பட்டுச் சென்று, அங்குள்ள மாரியம்மன் கோயில் வளாகத்தில் நிறுத்தப்பட்டது.\n\nCoimbatore Samayapuram Mariamman chariot | Trichy 360\n📍 உடையாம்பாளையம், கோவை மாவட்டம் | 23 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Coimbatore #Udaiyampalayam #கோயில் #TrichyNews",
-   "prompts": "A decorated Mariamman chariot draped in flowers and bright silk stands before the village temple of Annanmar Viswanathar in Udaiyampalayam, Coimbatore, as devotees and temple priests gather in front of it to welcome the goddess. The setting is a traditional Tamil village temple courtyard with a small painted gopuram, pillars, and a clean stone floor, under bright morning sun and a clear deep-blue sky with a few clouds. In the foreground, men in white veshti and women in vivid silk sarees stand seen from behind, some holding brass pots and garlands. To the side, melam drummers in white dhotis beat their drums and nadaswaram players stand ready, adding to the festive mood. The chariot is rich in colour, with red, gold and green decorations and a garlanded image of the amman at its centre. The colours are vivid and natural: saree reds, yellows and greens against warm sunlit stone, with strong light and shadow and crisp detail. Taken with a professional DSLR, 35 mm lens, at eye level, with the chariot large and centred and a clean simple foreground of stone steps. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of the ornate wooden and gold-painted chariot wheel and the garlanded idol of Mariamman, decorated with fresh marigold and jasmine garlands and red-and-gold silk. Brass water pots filled with holy water for abhishekam sit beside the wheel on the temple courtyard floor, catching warm morning sunlight. Blurred devotees in colourful sarees and white shirts stand in the background, seen from behind, while a corner of the temple's painted pillar and gopuram is visible. Vivid, rich colours: saree reds and yellows, golden carvings, green garlands, with strong highlights and deep shadows and crisp detail. Shot with a professional DSLR, 35 mm lens, at slightly high eye level, with the chariot wheel and idol large and in the centre of the frame and a clean foreground of stone. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamalar.com/news/tamil-nadu-district-news-coimbatore/samayapuram-mariamman-shakti-ratham-visit-to-coimbatore/4411514",
-   "published": "2026-12-23T19:12:03+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: fact-check: The reel_script, slides_spec and caption state the chariot departed for Thondamuthur on 'டிசம்பர் 22' (December 22), but the article only says 'நேற்று' (yesterday) with no date given, so the date is an invented detail.",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 1 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261223/1a52748bda2de759.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261223/830baddd8cc0ae4b.jpg#ai"
-   ]
-  },
-  {
-   "tamil_headline": "தாம்பரம் - திருச்சி இடையே பண்டிகைக்கு முன்பதிவில்லா சிறப்பு ரெயில்கள்",
-   "english_headline": "Unreserved MEMU special trains between Tambaram and Trichy for Christmas and New Year rush",
-   "category": "Roads & Transport",
-   "location": "Tambaram - Trichy, Trichy district",
-   "importance": "High",
    "scope": "district",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "ரெயில் சேவை",
-    "loc": "தாம்பரம் - திருச்சி",
-    "hl1": "தாம்பரம் - திருச்சி சிறப்பு ரெயில்",
-    "hl2": "முன்பதிவில்லா மெமு ரெயில்கள்",
+    "cat": "விவசாயம்",
+    "loc": "திருச்சி",
+    "hl1": "திருச்சியில் கிசான் வாழைத் திருவிழா",
+    "hl2": "350 பேர் பங்கேற்பு",
     "slides": [
      {
-      "title": "தாம்பரம் →",
+      "title": "நிகழ்ச்சி",
       "lines": [
-       "ரெயில் எண் 06193, முன்பதிவில்லா மெமு",
-       "டிசம்பர் 24, 31 (வியாழக்கிழமைகள்) இரவு <b>11.55</b> மணிக்கு",
-       "மறுநாள் காலை <b>8.20</b> மணிக்கு திருச்சி சேரும்"
+       "ICAR–NRCB, மெஜஸ்டிக் மகாராஜா இணைந்து நடத்திய நிகழ்ச்சி",
+       "'மண்ணின் மகாராஜாக்கள்' என்ற தலைப்பில் கிசான் திவாஸ்",
+       "விவசாயிகள், தொழில்முனைவோர், KVK விஞ்ஞானிகள் <b>350 பேர்</b>"
       ]
      },
      {
-      "title": "திருச்சி →",
+      "title": "முக்கிய அம்சங்கள்",
       "lines": [
-       "ரெயில் எண் 06194, முன்பதிவில்லா மெமு",
-       "டிசம்பர் 27, ஜனவரி 3 (ஞாயிற்றுக்கிழமைகள்) இரவு <b>11.30</b>",
-       "மறுநாள் காலை <b>7.45</b> மணிக்கு தாம்பரம் சேரும்"
+       "திசு வளர்ப்புக் கன்றுகள், பயோரியாக்ட்டர் தொழில்நுட்பம்",
+       "விவசாயிகளுக்கு அடையாள அட்டை, <b>5 விருதுகள்</b>",
+       "விவசாய இடுப்பொருட்கள் வழங்கப்பட்டன"
       ]
      },
      {
-      "title": "யாருக்கு பயன்?",
+      "title": "எச்சரிக்கை",
       "lines": [
-       "கிறிஸ்துமஸ், புத்தாண்டு பண்டிகை கூட்ட நெரிசலைக் குறைக்க",
-       "ரெயில்களில் பயணிகளுக்கு கூடுதல் வசதி"
+       "எல் நினோவால் மழை <b>30 சதவிகிதம்</b> வரை குறையும் அபாயம்",
+       "சொட்டுநீர்ப் பாசனம், திசு வளர்ப்புக் கன்று பயன்படுத்த",
+       "ரஷ்யாவுக்கு நேந்திரன் ஏற்றுமதி குறித்தும் பேசப்பட்டது"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "தாம்பரம் மற்றும் திருச்சி இடையே முன்பதிவில்லா சிறப்பு மெமு ரெயில்கள் இயக்கப்படுகின்றன. கிறிஸ்துமஸ் மற்றும் புத்தாண்டு பண்டிகை கூட்ட நெரிசலைக் குறைக்க இந்த ரெயில்கள் இயக்கப்படுகின்றன. தாம்பரத்தில் இருந்து திருச்சிக்கு டிசம்பர் 24, 31 ஆகிய வியாழக்கிழமைகளில் இரவு 11.55 மணிக்கு ரெயில் புறப்படும். மறுநாள் காலை 8.20 மணிக்கு திருச்சி சென்றடையும். திருச்சியில் இருந்து தாம்பரத்திற்கு டிசம்பர் 27, ஜனவரி 3 ஆகிய ஞாயிற்றுக்கிழமைகளில் இரவு 11.30 மணிக்கு ரெயில் புறப்படும். மறுநாள் காலை 7.45 மணிக்கு தாம்பரம் சென்றடையும். தாம்பரம் - திருச்சி ரெயில் எண் 06193, திருச்சி - தாம்பரம் ரெயில் எண் 06194. இந்த ரெயில்களில் பண்டிகை காலத்தில் பயணிகள் கூடுதல் வசதியுடன் பயணம் செய்யலாம். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚆 தாம்பரம் - திருச்சி இடையே பண்டிகைக்கு முன்பதிவில்லா சிறப்பு ரெயில்கள்\n\n📰 முழு விவரம்:\nகிறிஸ்துமஸ், புத்தாண்டு பண்டிகையையொட்டி ரெயில்களில் பயணிகள் கூட்ட நெரிசலைக் குறைக்க, தாம்பரம் - திருச்சி இடையே முன்பதிவில்லா மெமு சிறப்பு ரெயில்கள் இயக்கப்பட உள்ளன. தாம்பரத்தில் இருந்து திருச்சிக்கும், திருச்சியில் இருந்து தாம்பரத்திற்கும் தலா 2 சேவைகள் இயக்கப்படுகின்றன.\n🚆 ரெயில் எண் 06193 (தாம்பரம் → திருச்சி): டிசம்பர் 24, 31 (வியாழக்கிழமைகள்) இரவு 11.55 மணிக்கு தாம்பரத்தில் புறப்பட்டு, மறுநாள் காலை 8.20 மணிக்கு திருச்சி சேரும்.\n🚆 ரெயில் எண் 06194 (திருச்சி → தாம்பரம்): டிசம்பர் 27, ஜனவரி 3 (ஞாயிற்றுக்கிழமைகள்) இரவு 11.30 மணிக்கு திருச்சியில் புறப்பட்டு, மறுநாள் காலை 7.45 மணிக்கு தாம்பரம் சேரும்.\nஇந்த சிறப்பு ரெயில்கள் மூலம் பண்டிகை காலத்தில் பயணிகள் கூடுதல் வசதியுடன் பயணம் செய்யலாம்.\n\nTambaram Trichy special unreserved MEMU train Christmas New Year | Trichy news\n📍 தாம்பரம் - திருச்சி | டிசம்பர் 23, 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Tambaram",
-   "prompts": "A MEMU special train stands at a Trichy railway platform at dawn as festival travellers with bags step out of its open coaches. The place is the Trichy railway junction, with long platforms, overhead lamps still glowing and the steel rails running into the distance. Travellers, seen from behind and far off, carry suitcases and cloth bundles, a few families walk together and a railway staff member in uniform checks the carriage doors. The electric MEMU coaches are painted in bright shades with clear windows, and the rails gleam. Soft pink-orange dawn light spreads across a clear sky with a few clouds, while the platform lamps give warm glow. Colours are vivid yet natural, with the blue and white coaches standing out against the morning sky. The camera is a professional DSLR with a 35 mm lens at eye level, the train large and centred, a clean platform foreground, the mood festive and hopeful. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nWide view of Trichy railway station platform from a different angle, showing a MEMU train in the middle distance with its doors open and a line of festival passengers boarding with luggage. Tall station canopy pillars frame the scene, and a few passengers in colourful sarees and shirts walk along the platform, seen from behind and far away. The sun has just risen over the station roof, casting long shadows and warm golden light across the concrete platform and tracks. Green trees and a clear blue sky are visible beyond the station, with a few scattered clouds. The coaches are bright and clean, the rails shine, and the overall tone is bright and cheerful. Shot with a professional DSLR and 35 mm lens from slightly high, the train large and centred in the frame with a simple clean foreground of platform edge. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dailythanthi.com/news/tamilnadu/christmas-and-new-year-holidays-unreserved-special-trains-to-run-between-tambaram-and-trichy",
-   "published": "2026-12-23T12:33:31Z",
+   "reel_script": "திருச்சியில் எல் நினோ காரணமாக மழை 30 சதவிகிதம் வரை குறையும் அபாயம் உள்ளது. ஐ சி ஏ ஆர் தேசிய வாழை ஆராய்ச்சி மையமும், மெஜஸ்டிக் மகாராஜா நிறுவனமும் இணைந்து கிசான் திவாஸ், வாழைத் திருவிழாவை நடத்தின. விவசாயிகள், தொழில்முனைவோர், கே வி கே விஞ்ஞானிகள் உட்பட 350 பேர் கலந்துகொண்டனர். பாரதிதாசன் பல்கலைக்கழகத் துணைவேந்தர் முனைவர் இம்மானுவேல் ராஜன் சிறப்புரையாற்றினார். தேசிய வாழை ஆராய்ச்சி மையத்தின் இயக்குநர் முனைவர் ஆர். செல்வராஜன் பேசினார். வாழை சாகுபடியில் சொட்டுநீர்ப் பாசனம், திசு வளர்ப்புக் கன்றுகளைப் பயன்படுத்துமாறு அவர் வலியுறுத்தினார். ரஷ்யாவுக்கு நேந்திரன் வாழைப்பழங்கள் ஏற்றுமதி செய்யப்படுவது குறித்தும் அவர் எடுத்துரைத்தார். விவசாயிகளுக்கு அடையாள அட்டைகள் வழங்கப்பட்டு, 5 விருதுகளும் அளிக்கப்பட்டன. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🌾 திருச்சியில் கிசான் திவாஸ், வாழைத் திருவிழா: 350 பேர் பங்கேற்பு\n🎓 திருச்சிராப்பள்ளி பாரதிதாசன் பல்கலைக்கழகத் துணைவேந்தர் முனைவர் இம்மானுவேல் ராஜன் சிறப்பு விருந்தினராகப் பங்கேற்றார். திசு வளர்ப்புக் கன்றுகளுக்கான புதிய காப்புரிமை பெற்ற பயோரியாக்ட்டர் தொழில்நுட்பம் குறித்து அவர் விளக்கினார்.\n\n📰 முழு விவரம்:\nஇந்திய வேளாண் ஆராய்ச்சி குழுமத்தின் திருச்சிராப்பள்ளியைச் சேர்ந்த தேசிய வாழை ஆராய்ச்சி மையமும் (ICAR–NRCB), மெஜஸ்டிக் மகாராஜா நிறுவனமும் இணைந்து 'மண்ணின் மகாராஜாக்கள்' என்ற தலைப்பில் கிசான் திவாஸ் 2026 மற்றும் வாழைத் திருவிழாவை நடத்தின. சௌத்ரி சரண் சிங்கின் பிறந்தநாளை நினைவுகூரும் வகையில் இது நடைபெற்றது. விவசாயிகள், தொழில்முனைவோர், KVK விஞ்ஞானிகள் உட்பட 350 பேர் கலந்துகொண்டனர்.\n\n🇮🇳 இந்திய மக்கள் தொகையில் சுமார் 48 சதவிகிதம் பேர் விவசாயத்தில் ஈடுபட்டுள்ளதாக ICAR இயக்குநர் முனைவர் ஆர். செல்வராஜன் தெரிவித்தார்.\n🌦️ எல் நினோ காரணமாக வாழை சாகுபடி பாதிக்கப்படும் அபாயமும், 30 சதவிகிதம் வரை மழையளவு குறையும் அபாயமும் உள்ளது. சொட்டுநீர்ப் பாசனம், திசு வளர்ப்புக் கன்றுகளைப் பயன்படுத்துமாறு வலியுறுத்தப்பட்டது.\n🍌 ரஷ்யாவுக்கு நேந்திரன் ஏற்றுமதி, புதிய காவேரி தங்கம், காவேரி நாடன் வாழை ரகங்கள் குறித்தும் பேசப்பட்டது.\n🏅 மெஜஸ்டிக் மகாராஜா பொது மேலாளர் அஜ்மல் விவசாயிகளுக்கு அடையாள அட்டை வழங்கினார். விவசாயிகள், உழவர் உற்பத்தியாளர் நிறுவனங்கள், தொழில்முனைவோருக்கு 5 விருதுகள் வழங்கப்பட்டன.\n🌿 விவசாய இடுப்பொருட்கள் அனைவருக்கும் வழங்கப்பட்டன.\nKisan Diwas banana festival Trichy | Trichy news\n📍 திருச்சி, திருச்சி மாவட்டம் | 23 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி",
+   "prompts": "A row of 350 farmers and scientists sits in a large Tamil Nadu convention hall in Trichy, seen from behind, while a panel of officials sits on a stage at the front. The hall is an indoor government-style auditorium with cream walls, wooden chairs and a bright stage backdrop with a banana-leaf arrangement in green. Some attendees wear white veshti and shirts, women wear bright cotton sarees in yellow, magenta and green, and a few hold farmer ID cards. In front of the stage, a fresh green Nendran banana bunch and a potted tissue-culture banana sapling sit on a table as the centrepiece. Bright daylight streams in through tall windows, creating rich warm highlights and soft shadows across the room. The colours are vivid and natural: green banana leaves, golden wood, and colourful saris against the pale walls. The mood is celebratory and dignified. Shot with a professional DSLR, 35 mm, at eye level, with the stage and banana display large and centred and a clean row of seated backs in the foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.vikatan.com/agriculture/trichy-farmers-function-selvarajan-talks-about-banana-cultivation",
+   "published": "2026-12-23T14:01:06Z",
    "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script has 86 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 1 validator problem(s)",
+   "note": "carousel news - free-model draft anthropic/claude-haiku-5-5, 11 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261223/cb24a378791d0799.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261223/ccb0a6009f352f7e.jpg#ai"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261223/597fbf3401713cd7.jpg#ai"
    ]
   },
   {
-   "tamil_headline": "சிங்கப்பூர் விமானத்தில் சக பயணியை தாக்கிய திருச்சி இளைஞருக்கு 2 மாத சிறை",
-   "english_headline": "Trichy youth jailed 2 months in Singapore for attacking co-passenger on flight",
-   "category": "Crime & Safety",
-   "location": "Singapore (Trichy-born youth); Trichy district",
-   "importance": "Medium",
-   "scope": "",
+   "tamil_headline": "ஸ்ரீரங்கம் அருகே உத்தமர் கோயில்: புருஷோத்தமப் பெருமாள் மும்மூர்த்தித் தலம்",
+   "english_headline": "Uthamar Temple near Srirangam: Lord Purushottama Perumal, a Mummoorthi shrine with Brahma, Vishnu and Shiva",
+   "category": "Temples & Events",
+   "location": "Uthamar Temple, Srirangam, Trichy district",
+   "importance": "Low",
+   "scope": "district",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "வெளிநாட்டுச் செய்தி",
-    "loc": "சிங்கப்பூர்",
-    "hl1": "சிங்கப்பூரில் திருச்சி இளைஞருக்கு சிறை",
-    "hl2": "2 மாத சிறை தண்டனை",
+    "cat": "கோயில் சிறப்பு",
+    "loc": "உத்தமர் கோயில், ஸ்ரீரங்கம்",
+    "hl1": "ஸ்ரீரங்கம் அருகே உத்தமர் கோயில்",
+    "hl2": "மும்மூர்த்தித் தலம்",
     "slides": [
      {
-      "title": "என்ன நடந்தது?",
+      "title": "எங்கே?",
       "lines": [
-       "விமானத்தில் சக பயணியை முகத்தில் குத்தித் தாக்கியதாக புகார்",
-       "திருச்சியைச் சேர்ந்த அமிர்தராஜ் டேவிட் இன்பராஜ்",
-       "சிங்கப்பூர் விமான நிலையத்தில் விமானம்"
+       "ஸ்ரீரங்கத்திலிருந்து சுமார் <b>4 கி.மீ.</b> தொலைவில்",
+       "திருச்சி நகரிலிருந்து சுமார் <b>8 கி.மீ.</b> தொலைவில்",
+       "திருச்சி முசிறி வழித்தடத்தில் அமைந்துள்ளது"
       ]
      },
      {
-      "title": "எப்படி நடந்தது?",
+      "title": "மூலவர்",
       "lines": [
-       "நடுவானில் இருக்கையை சாய்க்க விடாததால் வாக்குவாதம் ஏற்பட்டது",
-       "இருக்கையை சாய்க்க முயன்ற முருகேசன் ராஜேஷ்",
-       "விமானப் பணியாளர்கள் விமானிக்குத் தகவல் கொடுத்தனர்"
+       "மூலவர் புருஷோத்தமப் பெருமாள்",
+       "ஆதிசேஷன் மீது கிடந்த திருக்கோலத்தில் அருள்பாலிக்கிறார்",
+       "தாயார் பூர்ணவல்லித் தாயார்"
       ]
      },
      {
-      "title": "தண்டனை",
+      "title": "சிறப்பு",
       "lines": [
-       "விமான நிலைய அதிகாரிகள் அமிர்தராஜைக் கைது செய்தனர்",
-       "கைது செய்யும்போது அதிகாரிகள் மீதும் தாக்குதல்",
-       "சிங்கப்பூர் கோர்ட்டு <b>2 மாதங்கள்</b> சிறை தண்டனை விதித்தது"
+       "பிரம்மா, விஷ்ணு, சிவன் ஆகிய மும்மூர்த்திகள் தனித்தனி",
+       "பிரம்மாவுக்கும் சரஸ்வதிக்கும் தனித்தனி சந்நதிகள் உள்ளன",
+       "சிவபெருமான் பிட்சாடனராக அருள்பாலிக்கிறார்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "சிங்கப்பூர் விமானத்தில் சக பயணியைத் தாக்கிய திருச்சி இளைஞருக்கு 2 மாத சிறை தண்டனை விதிக்கப்பட்டது. திருச்சியைச் சேர்ந்த அமிர்தராஜ் டேவிட் இன்பராஜ், அமெரிக்காவில் சமையல் கலைஞராகப் பணியாற்றி வந்தார். டிசம்பர் 20ஆம் தேதி அமெரிக்காவிலிருந்து சிங்கப்பூர் வந்து, அங்கிருந்து ஸ்கூட் விமானத்தில் திருச்சி செல்லத் திட்டமிட்டிருந்தார். நடுவானில் பறந்தபோது, முன் இருக்கையில் இருந்த முருகேசன் ராஜேஷ் பயணி இருக்கையைச் சாய்க்க முயன்றார். அதை அமிர்தராஜ் தடுத்ததால் இருவருக்கும் வாக்குவாதம் ஏற்பட்டது. பின்னர் அமிர்தராஜ் முருகேசனின் முகத்தில் குத்தித் தாக்கினார். விமானப் பணியாளர்கள் விமானிக்குத் தகவல் கொடுக்க, விமானம் சிங்கப்பூர் விமான நிலையத்தில் பத்திரமாகத் தரையிறக்கப்பட்டது. விமான நிலைய அதிகாரிகள் அமிர்தராஜைக் கைது செய்தனர். கைது செய்தபோது அதிகாரிகள் மீதும் தாக்குதல் நடத்தியதாகக் கூறப்பட்டது. சிங்கப்பூர் கோர்ட்டு விசாரணையில் அமிர்தராஜுக்கு 2 மாதங்கள் சிறை தண்டனை விதித்தது. இதையடுத்து அவர் சிறையில் அடைக்கப்பட்டார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "✈️ சிங்கப்பூர் விமானத்தில் சக பயணியைத் தாக்கிய திருச்சி இளைஞருக்கு 2 மாத சிறை\n\n📰 முழு விவரம்:\nதிருச்சியைச் சேர்ந்த அமிர்தராஜ் டேவிட் இன்பராஜ், அமெரிக்காவில் சமையல் கலைஞராகப் பணியாற்றி வந்தார். டிசம்பர் 20ஆம் தேதி அமெரிக்காவிலிருந்து விமானத்தில் சிங்கப்பூர் வந்து, அங்கிருந்து ஸ்கூட் விமானத்தில் திருச்சி செல்லத் திட்டமிட்டிருந்தார்.\nசிங்கப்பூரிலிருந்து புறப்பட்ட விமானம் நடுவானில் பறந்துகொண்டிருந்தபோது, முன் இருக்கையில் இருந்த முருகேசன் ராஜேஷ் இருக்கையைச் சாய்க்க முயன்றார். அதை அமிர்தராஜ் தடுத்ததால் இருவருக்கும் வாக்குவாதம் ஏற்பட்டது. பின்னர் அமிர்தராஜ் முருகேசனின் முகத்தில் குத்தித் தாக்கினார்.\nஇதனால் விமானப் பணியாளர்கள் விமானிக்குத் தகவல் கொடுத்தனர். விமானி விமானத்தை சிங்கப்பூர் விமான நிலையத்தில் பத்திரமாகத் தரையிறக்கினார். விமான நிலைய அதிகாரிகள் அமிர்தராஜைக் கைது செய்தனர். கைது நடவடிக்கையின்போது அதிகாரிகள் மீதும் அவர் தாக்குதல் நடத்தியதாகக் கூறப்பட்டது.\nவிசாரணையில், சக பயணி மற்றும் பாதுகாப்புப் பணியிலிருந்த அதிகாரியைத் தாக்கியதற்காக அமிர்தராஜுக்கு 2 மாதங்கள் சிறை தண்டனை விதித்து சிங்கப்பூர் கோர்ட்டு உத்தரவிட்டது. தண்டனையை அடுத்து அவர் சிறையில் அடைக்கப்பட்டார்.\n\nTrichy youth jailed 2 months in Singapore for flight assault | Trichy news\n📍 சிங்கப்பூர் (திருச்சியைச் சேர்ந்தவர்) | 23 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Singapore",
-   "prompts": "A row of economy-class aeroplane seats inside a passenger cabin, with two passengers seated and one in the middle reclining, seen from behind at eye level; the cabin is bright with soft cabin light and small reading lamps, and a flight attendant in a uniform stands in the aisle near the seats in the background. The interior has blue and grey seat fabric, white overhead lockers and a window showing a clear deep-blue sky with a few clouds. Colours are rich but natural, with crisp detail and strong contrast between the bright window light and the soft cabin interior. The mood is tense but calm and respectful, with muted tones. Shot on a professional DSLR, 35 mm, eye level, with the seat row large and centred and a clean simple foreground of an armrest and seat back. No text, no logos, no faces visible. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of the back of an aeroplane seat with its folding tray table and seatbelt buckle, slightly tilted as though the seat was pushed back, with a tiny seat-back pocket and a plastic cup on the tray. The background is softly blurred, showing the neighbouring seats and an aisle with a crew member's uniform sleeve at the edge of the frame. Warm, natural daylight from the window falls across the seat fabric, with rich blue and grey tones and crisp texture detail. The mood is calm and sober, with muted colours. Shot on a professional DSLR, 35 mm, slightly high angle, with the seat back large and centred and a clean simple foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dailythanthi.com/news/world/singapore-flight-passenger-assault-trichy-man-jailed",
-   "published": "2026-12-23T13:07:55Z",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script has 101 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block); sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 2 validator problem(s)",
+   "reel_script": "ஸ்ரீரங்கம் அருகே உத்தமர் கோயிலில் மும்மூர்த்திகளும் தனித்தனி சந்நதிகளில் எழுந்தருளியுள்ளனர். இக்கோயில் ஸ்ரீரங்கத்திலிருந்து சுமார் 4 கிலோமீட்டர் தொலைவிலும், திருச்சி நகரிலிருந்து சுமார் 8 கிலோமீட்டர் தொலைவிலும் அமைந்துள்ளது. இங்கு மூலவர் புருஷோத்தமப் பெருமாள் ஆதிசேஷன் மீது கிடந்த திருக்கோலத்தில் அருள்பாலிக்கிறார். தாயார் பூர்ணவல்லித் தாயார் ஆவார். பிரம்மா, விஷ்ணு, சிவன் ஆகிய மும்மூர்த்திகளும் தத்தமது தேவியருடன் தனித்தனி சந்நதிகளில் எழுந்தருளியுள்ளதால் இத்தலம் மும்மூர்த்தித் தலம் என்று போற்றப்படுகிறது. பிரம்மாவுக்கும் சரஸ்வதிக்கும் தனித்தனி சந்நதிகள் உள்ளன. சிவபெருமான் பிட்சாடனராக அருள்பாலிக்கிறார். இத்தலம் சைவ, வைணவ வழிபாட்டுச் சிறப்புகளை ஒருங்கே கொண்டது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🛕 ஸ்ரீரங்கம் அருகே உத்தமர் கோயில்: புருஷோத்தமப் பெருமாள் மும்மூர்த்தித் தலம்\n📍 இடம்: திருச்சி முசிறி வழித்தடம், ஸ்ரீரங்கத்திலிருந்து சுமார் 4 கி.மீ.\n\n📰 முழு விவரம்:\nதிருச்சிராப்பள்ளி மாவட்டத்தில் ஸ்ரீரங்கத்திலிருந்து சுமார் 4 கி.மீ. தொலைவில் உத்தமர் கோயில் அமைந்துள்ளது. இங்கு மூலவர் புருஷோத்தமப் பெருமாள் ஆதிசேஷன் மீது கிடந்த திருக்கோலத்தில் அருள்பாலிக்கிறார். உற்சவரும் புருஷோத்தமப் பெருமாள் என்ற திருநாமத்துடன் அழைக்கப்படுகிறார். தாயார் பூர்ணவல்லித் தாயார்.\nபிரம்மா, விஷ்ணு, சிவன் ஆகிய மும்மூர்த்திகளும் தத்தமது தேவியருடன் தனித்தனி சந்நதிகளில் எழுந்தருளியிருப்பதால் இத்தலம் மும்மூர்த்தித் தலம் என்று போற்றப்படுகிறது. பிரம்மாவுக்கும் சரஸ்வதிக்கும் தனித்தனி சந்நதிகள் உள்ளன. சிவபெருமான் பிட்சாடனராக அருள்பாலிக்கிறார்.\n\n🛕 இத்தலம் சைவ, வைணவ வழிபாட்டுச் சிறப்புகளை ஒருங்கே கொண்டது.\nUthamar Temple Srirangam, Trichy | Trichy news\n📍 உத்தமர் கோயில், ஸ்ரீரங்கம், திருச்சி மாவட்டம் | 23 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Srirangam #கோயில் #TrichyNews",
+   "prompts": "A devotee in a plain cotton saree stands with folded hands before the tall gopuram of the Uthamar Temple near Srirangam, Trichy, as the main subject, centred in the frame. The temple is a South Indian stone temple with a tiered, painted gopuram rising above a whitewashed compound wall, with carved stone pillars and a lamp-lit mandapam at its base. The devotee is seen from behind and far enough to be unrecognisable, wearing a bright green or magenta saree, with a few other worshippers in white dhotis and vivid silk sarees on the steps. Morning light: bright, warm golden sun from the side, a clear deep-blue sky with a few white clouds, and the stone glowing warm orange. Colours are rich and vivid: the painted gopuram in red, yellow and green, marigold garlands, bright saris and green neem trees, with strong light and shadow and crisp detail. Calm and reverent mood. Shot with a professional DSLR, 35 mm lens, at eye level, the gopuram large and in the centre, a clean simple foreground of stone steps. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinakaran.com/spirtual_aanmeegam/the-temples-of-arangan-lord-ranganatha-the-supreme-being-in-reclining-posture/amp",
+   "published": "2026-12-23T17:19:07+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): 8 ('தொலைவிலும், திருச்சி நகரிலிருந்து சுமார் 8 கி.மீ.'); 8 ('திருச்சி முசிறி வழித்தடத்தில் அமைந்துள்ள இத்தலம் சைவ, வைணவ வ'); லால்குடி ('திருச்சி முசிறி வழித்தடத்தில் அமைந்துள்ள இத்தலம் சைவ, வைணவ வ'); 108 ('கொள்ளிடக் கரைக்கு அருகில் அமைந்துள்ள இத்தலம் 108 திவ்ய தேசங்'); 25 ('திருமங்கையாழ்வாரால் மங்களாசாசனம் செய்யப்பட்ட இத்தலம் காவிரிய'); 108 ('திருமழிசையாழ்வார், திருமங்கையாழ்வார் ஆகியோரால் போற்றப்பட்ட இ')",
+   "note": "carousel news - free-model draft anthropic/claude-haiku-5-5, 11 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261223/5a96a60d023fb605.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261223/dfc228d0d1f9a9a0.jpg#ai"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261223/4cd52a4ea1875880.jpg#ai"
    ]
   }
  ]
