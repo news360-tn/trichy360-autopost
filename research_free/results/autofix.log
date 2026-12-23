@@ -1,1 +1,93 @@
-19:38:05 0 held news to fix: []
+20:23:13 2 held news to fix: ['RN-668', 'RN-666']
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
+fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, plea
+dead for this round: gemini/gemini-3-flash-preview
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
+too large for groq/openai/gpt-oss-120b - skipped for 30 min
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
+too large for groq/qwen/qwen3.8-27b - skipped for 30 min
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
+too large for groq/openai/gpt-oss-20b - skipped for 30 min
+free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 4 problems
+  hl2 is 32 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
+  reel_script has 92 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  reel_script must tell how the story ENDED, as the article's last lines say ('சிங்கப்பூர்: விமானத்தில் சக பயணியை தாக்கிய திருச்சி இளைஞருக்கு சிறை') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
+  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
+  reel_script has 78 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  slides_spec.loc 'திருச்சி மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 3 problems
+  reel_script has 75 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  reel_script must tell how the story ENDED, as the article's last lines say ('சிங்கப்பூர்: விமானத்தில் சக பயணியை தாக்கிய திருச்சி இளைஞருக்கு சிறை') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
+  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~3562 tokens, model takes 4096 - not sent
+proofread skipped: no free model answered: groq allam-2-7b: prompt ~3562 tokens, model takes 4096 - not sent
+viral: caption - சிங்கப்பூர் விமானத்தில் சக பயணியைத் தாக்கிய திருச்சி இளைஞருக்கு 2 மாதம் சிறை
+20:24:00 RN-668 FIXED - posts with the corrected text: சிங்கப்பூர் விமானத்தில் சக பயணியைத் தாக்கிய திருச்சி இளைஞருக்கு 2 மாதம் சிறை
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~22794 tokens, model takes 4096 - not sent
+free models unavailable: no free model answered: groq allam-2-7b: prompt ~22794 tokens, model takes 4096 - not sent
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~2672 tokens, model takes 4096 - not sent
+free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~2672 tokens, model takes 4096 - not sent
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 4 problems
+  reel_script and slides_spec state the chariot went to Thondamuthur on 'டிசம்பர் 22' (December 22), but the article gives no date for this; the article only says 'நேற்று' (yesterday), so the date is invented
+  reel_script says the Vishwa Hindu Parishad priests' association ('பூசாரிகள் சங்கத்தின்') organised the arrival, which matches the article, but the slides say the chariot was 'அண்ணன்மார் விஸ்வநாதர்' location in Udaiyampalayam, which is consistent; no problem here
+  caption and reel_script say the Thondamuthur chariot was parked at 'மாரியம்மன் கோயில் வளாகத்தில' which matches the article, so no issue
+  slides_spec 'hl2' and the reel_script claim devotees performed abhishekam to the Amman, which is in the article, so no issue
+claude rewrite 1 anthropic/claude-haiku-5-5: 4 problems
+  fact-check: reel_script and slides_spec state the chariot went to Thondamuthur on 'டிசம்பர் 22' (December 22), but the article gives no date for this; the article only says 'நேற்று' (yesterday), so the date is invented
+  fact-check: reel_script says the Vishwa Hindu Parishad priests' association ('பூசாரிகள் சங்கத்தின்') organised the arrival, which matches the article, but the slides say the chariot was 'அண்ணன்மார் விஸ்வநாதர்' location in Udaiyampalayam, which is consistent; no problem here
+  fact-check: caption and reel_script say the Thondamuthur chariot was parked at 'மாரியம்மன் கோயில் வளாகத்தில' which matches the article, so no issue
+  fact-check: slides_spec 'hl2' and the reel_script claim devotees performed abhishekam to the Amman, which is in the article, so no issue
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
+  slide 3 must have 2-3 lines
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~2716 tokens, model takes 4096 - not sent
+free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~2716 tokens, model takes 4096 - not sent
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 3 problems
+  The reel_script and slides/caption state the chariot went to Thondamuthur on 'December 22' (டிசம்பர் 22), but the article gives no date for the departure; 'நேற்று' (yesterday) is the only time reference, so the date is an invented detail.
+  The article says the chariot went to Thondamuthur yesterday, but the draft's reel_script omits the Thondamuthur destination detail in no way contradicting; however the date 'டிசம்பர் 22' is not supported by the article.
+  The slides_spec 'loc' and headline use 'உடையாம்பாளையம், கோவை' which is consistent, but the reel_script says the chariot itself arrived at the 'Andanmar Viswanathar temple' in Udaiyampalayam while the article says the chariot arrived at that temple - consistent; no issue here beyond the date.
+claude rewrite 3 anthropic/claude-haiku-5-5: 3 problems
+  fact-check: The reel_script and slides/caption state the chariot went to Thondamuthur on 'December 22' (டிசம்பர் 22), but the article gives no date for the departure; 'நேற்று' (yesterday) is the only time reference, so the date is an invented detail.
+  fact-check: The article says the chariot went to Thondamuthur yesterday, but the draft's reel_script omits the Thondamuthur destination detail in no way contradicting; however the date 'டிசம்பர் 22' is not supported by the article.
+  fact-check: The slides_spec 'loc' and headline use 'உடையாம்பாளையம், கோவை' which is consistent, but the reel_script says the chariot itself arrived at the 'Andanmar Viswanathar temple' in Udaiyampalayam while the article says the chariot arrived at that temple - consistent; no issue here beyond the date.
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~2776 tokens, model takes 4096 - not sent
+proofread skipped: no free model answered: groq allam-2-7b: prompt ~2776 tokens, model takes 4096 - not sent
+viral: caption - கோவை உடையாம்பாளையத்தில் சமயபுரம் சக்தி ரதம் வருகை
+20:24:27 RN-666 FIXED - posts with the corrected text: கோவை உடையாம்பாளையத்தில் சமயபுரம் சக்தி ரதம் வருகை
