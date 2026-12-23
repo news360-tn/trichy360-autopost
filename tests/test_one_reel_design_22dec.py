@@ -42,9 +42,9 @@ def test_font_stretch_and_stroke_under_the_fill():
 
 
 def test_ticker_and_subtitle_geometry():
-    assert "#nwtk{position:absolute;left:0;right:0;top:1488px;height:72px" in ND.CSS
-    assert "#cap{position:absolute;left:64px;right:150px;top:1240px;height:230px" in ND.CSS
-    assert ND.CAP_TOP + ND.CAP_H <= 1470 and ND.TICKER_TOP - (ND.CAP_TOP + ND.CAP_H) >= 12
+    assert "#nwtk{position:absolute;left:0;right:0;top:1538px;height:72px" in ND.CSS
+    assert "#cap{position:absolute;left:64px;right:180px;top:1290px;height:230px" in ND.CSS
+    assert ND.CAP_TOP + ND.CAP_H <= 1520 and ND.TICKER_TOP + ND.TICKER_H <= 1650 and ND.TICKER_TOP - (ND.CAP_TOP + ND.CAP_H) >= 12
     assert "செய்திகள்" in ND.TICKER_JS
 
 

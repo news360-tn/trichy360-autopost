@@ -87,6 +87,12 @@ def hl1_finished(best):
         sp["hl1"] = finish_phrase(old, 40)
         print(f"hl1 shortened at a natural break: {old!r} -> {sp['hl1']!r}")
         errs = [e for e in (errs or []) if not str(e).startswith("hl1 is ")]
+    if isinstance(sp, dict) and len(str(sp.get("hl2") or "")) > 28:      # owner 23 Dec: same for hl2, its last (key) word stays
+        old = sp["hl2"]
+        sp["hl2"] = finish_phrase(old, 28)
+        print(f"hl2 shortened at a natural break: {old!r} -> {sp['hl2']!r}")
+        errs = [e for e in (errs or []) if not str(e).startswith("hl2 is ")]
+    errs = [e for e in (errs or []) if not str(e).startswith("hl2 ends in a bare list")]      # asked again, never a held story
     return d, model, errs, attempt
 
 
@@ -236,7 +242,7 @@ PROOF = """You are a senior Tamil news editor and proofreader for the Instagram 
 You get a JSON draft. Return the SAME JSON object (same keys, same structure, same facts, same numbers) with ONLY these fixes:
 1. Correct Tamil spelling, sandhi (புணர்ச்சி), grammar and place names in every Tamil text.
 2. reel_script: make it read like ONE continuous story by a professional Tamil TV news reader: smooth connecting words between sentences (மேலும், இதனால், இதையடுத்து, இந்நிலையில்), no abrupt jumps, no repeated facts, first sentence = the hook. Keep the key facts of the draft (60-66 words: the voice is 40-45 seconds, 45 s at most - keep EVERY key point, the place, the headline's numbers and the ending; drop only repetition and side details; a power-cut notice keeps every area and time) and give every detail the article has (who, exact place, when, how, numbers, action, what next). Keep EVERY number, date, time, amount and age exactly as the digits written in the draft (10.30 மணி, ரூ.5.70, 65 வயது, 26ஆம் தேதி) - never turn them into words and never change them. No English letters. English words that people say in Tamil must be written in Tamil script so a Tamil voice pronounces them (மொபைல், ஆன்லைன், பஸ்). Keep the last sentence exactly: மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.
-3. slides_spec texts and caption: natural modern Tamil, no half-English sentences except fixed words (Follow, Share, Save). Keep the character limits (hl1 40, hl2 28, title 18, lines 60). hl1 is ONE COMPLETE phrase that ends with its key word (what happened: கொள்ளை / கைது / மின்தடை / விழா) - to make it fit, choose fewer words; never stop it in the middle (owner 20 Nov).
+3. slides_spec texts and caption: natural modern Tamil, no half-English sentences except fixed words (Follow, Share, Save). Keep the character limits (hl1 40, hl2 28, title 18, lines 60). hl1 is ONE COMPLETE phrase that ends with its key word (what happened: கொள்ளை / கைது / மின்தடை / விழா) - to make it fit, choose fewer words; never stop it in the middle (owner 20 Nov). hl1 and hl2 must EACH be a complete, grammatical phrase (owner 23 Dec): to fit, drop whole optional words (place qualifiers, adjectives), never the action word that makes it make sense (விழுந்து, மோதி, அறுத்து ...); hl2 ends with its verb or key word (கொள்ளை, பறிப்பு, கைது, விசாரணை), e.g. 'காது அறுத்து நகை கொள்ளை', never 'நகை, பணம்' alone.
 4. "scenes" stays exactly as it is: the TWO English image prompts (do not add, split or translate them).
 Never add facts. Never remove the follow line or hashtags. Output ONLY the JSON object."""
 

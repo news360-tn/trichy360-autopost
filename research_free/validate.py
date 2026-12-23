@@ -439,6 +439,14 @@ def _brackets_ok(c):
     return re.sub(r"\s+", " ", re.sub(r"[()]", " ", c)).strip()
 
 
+# owner 23 Dec: 'காதை அறுத்து நகை, பணம்' - a list of things with no verb
+_LOOT = r"(?:தங்க\s*)?(?:நகைகள்|நகை|பணம்|செல்போன்|பொருட்கள்|வெள்ளி)"
+BARE_LOOT = re.compile(_LOOT + r"\s*(?:,|மற்றும்)\s*" + _LOOT + r"\s*[.!]?$")
+BARE_PREFIX = "hl2 ends in a bare list with no verb"
+# the words without which a headline makes no sense: never dropped to make it fit
+_ACTION = re.compile(r"^(?:விழுந்து|மோதி|அறுத்து|கவிழ்ந்து|மூழ்கி|தாக்கி|வெட்டி|குத்தி|உடைத்து|பறித்து|திருடி|ஏமாற்றி|கடத்தி|எரித்து|சிக்கி|பாய்ந்து|கடித்து)$")
+
+
 def finish_phrase(text, n=40):
     """owner 20 Nov: shorten a too-long opening headline WITHOUT leaving it half-said ('...வீட்டில் பெரும்').
     Keeps the place (first word) and the action at the end (the last 2 words, else the last word: கொள்ளை / கைது செய்யப்பட்டனர் /
@@ -452,7 +460,7 @@ def finish_phrase(text, n=40):
         if len(w) < k + 2:
             continue
         head, tail = w[:-k], w[-k:]
-        keep = set()
+        keep = {i for i, x in enumerate(head) if _ACTION.search(x)}
         for i, x in enumerate(head):
             if re.search(r"\d", x):
                 keep.update({i, i + 1, i + 2})      # the number and its 2 words ("90% இருதய அடைப்பு", "25 வீடுகள் சேதம்")
@@ -544,7 +552,7 @@ def autofix(d, published=None):
         if town and place_words(town) and not NO_PLACE.search(loc_) and not district_only(loc_) \
                 and ":" not in sp["hl1"] and not names_place(sp["hl1"] + " " + str(sp.get("hl2") or ""), loc_) and len(town) + 2 + len(sp["hl1"]) <= 40:
             sp["hl1"] = f"{town}: {sp['hl1']}"      # owner 2 Nov: the place is in the first headline on screen
-        sp["hl2"] = _safe_cut(sp.get("hl2", ""), 28)
+        sp["hl2"] = _safe_cut(sp.get("hl2", ""), 28) if _is_cut(d) else str(sp.get("hl2") or "").strip()      # owner 23 Dec: never cut here - the cut dropped the verb
         sl = sp.get("slides") or []
         sl = sl[:4]
         for x in sl:
@@ -1062,7 +1070,9 @@ def validate(d, article, today_digits=("2026",), published=None):
         p.append(f"hl1 is {len(sp.get('hl1', ''))} characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends "
                  "with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle")
     if len(sp.get("hl2", "")) > 28:
-        p.append("hl2 longer than 28 characters")
+        p.append(f"hl2 is {len(sp.get('hl2', ''))} characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end")
+    if BARE_LOOT.search(str(sp.get("hl2") or "").strip()):
+        p.append(f"{BARE_PREFIX} ('{sp.get('hl2')}') - say what happened to them: end with கொள்ளை / பறிப்பு / திருட்டு / பறிமுதல் / மீட்பு")
     for i, s in enumerate(sl, 1):
         if len(_tags(s.get("title", ""))) > 18:
             p.append(f"slide {i} title longer than 18 characters")

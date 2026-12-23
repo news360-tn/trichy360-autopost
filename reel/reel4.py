@@ -2,7 +2,8 @@
 Usage: python3 reel4.py spec.json out.mp4 [page]      (same spec as reel3.py; page = trichy, the only page)
 
 What changed from v3 (why):
-- Everything that matters sits inside Instagram's safe zone (y 150-1600, x 48-950): v3 put its logo strip at the very bottom and the caption box
+- Everything that matters sits inside Instagram's safe zone (y 150-1650, x 48-950; owner 23 Dec: the words stop at x 920 below
+  y 1000, where the like / share icons are): v3 put its logo strip at the very bottom and the caption box
   under the like/share buttons, where Instagram's own caption and buttons cover them.
 - No scrolling ticker and no bottom logo bar: they repeated the headline and competed with the captions.
 - A short headline stays on screen after the hook, so a viewer who joins late still knows what the story is (watch time is the first ranking signal).
@@ -120,10 +121,11 @@ def phrases(words, maxw=4):
     out, cur = [], []
     for w in words:
         cur.append(w)
-        if re.search(r"[,.!?।:]$", w[0]) or len(cur) >= maxw:
+        nxt = words[sum(map(len, out)) + len(cur):][:1]
+        if (re.search(r"[,.!?।:]$", w[0]) or len(cur) >= maxw) and not (nxt and newsdesign.bound(w[0], nxt[0][0])):
             out.append(cur); cur = []
     if cur:
-        if out and len(cur) <= 2 and len(out[-1]) + len(cur) <= maxw + 2:
+        if out and ((len(cur) <= 2 and len(out[-1]) + len(cur) <= maxw + 2) or newsdesign.bound(out[-1][-1][0], cur[0][0])):
             out[-1] += cur
         else:
             out.append(cur)
