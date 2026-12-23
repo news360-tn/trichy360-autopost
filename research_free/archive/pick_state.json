@@ -37,7 +37,8 @@
    "category": "பொது",
    "score": 2.7,
    "power_cut": false,
-   "listed_at": "2026-12-23T08:25:28.053399+05:30"
+   "listed_at": "2026-12-23T08:25:28.053399+05:30",
+   "picked_at": "2026-12-24T04:36:17.121251+05:30"
   },
   "Cb863d23": {
    "id": "Cb863d23",
@@ -49,7 +50,8 @@
    "category": "பொது",
    "score": 2.4,
    "power_cut": false,
-   "listed_at": "2026-12-23T08:25:28.053399+05:30"
+   "listed_at": "2026-12-23T08:25:28.053399+05:30",
+   "picked_at": "2026-12-24T04:36:17.121253+05:30"
   },
   "C6e4bf32": {
    "id": "C6e4bf32",
@@ -64,7 +66,8 @@
    "alts": [
     "https://www.dinakaran.com/news/arudra-darisanam-thiruvanaikaval-trichy"
    ],
-   "listed_at": "2026-12-23T12:33:46.602810+05:30"
+   "listed_at": "2026-12-23T12:33:46.602810+05:30",
+   "picked_at": "2026-12-24T04:36:17.121250+05:30"
   },
   "C79e9190": {
    "id": "C79e9190",
@@ -76,7 +79,8 @@
    "category": "குற்றம்",
    "score": 2.7,
    "power_cut": false,
-   "listed_at": "2026-12-23T19:50:31.616596+05:30"
+   "listed_at": "2026-12-23T19:50:31.616596+05:30",
+   "picked_at": "2026-12-24T04:36:17.121248+05:30"
   }
  },
  "rounds": {
@@ -816,8 +820,28 @@
    ],
    "sent": false,
    "deadline": "2026-12-24T05:33:55.787350+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 4 of 4 by insights",
+    "ids": [
+     "C79e9190",
+     "C6e4bf32",
+     "Ccbb5674",
+     "Cb863d23"
+    ],
+    "topics": {
+     "C79e9190": "other",
+     "C6e4bf32": "temple",
+     "Ccbb5674": "other",
+     "Cb863d23": "temple"
+    },
+    "at": "2026-12-24T04:36:17.121238+05:30"
+   },
+   "written": [
+    "C6e4bf32",
+    "C79e9190",
+    "Cb863d23",
+    "Ccbb5674"
+   ]
   }
  },
  "retry": {},
