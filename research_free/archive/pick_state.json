@@ -115,7 +115,8 @@
    "alts": [
     "https://www.dinamalar.com/news/tamil-nadu-news/5-temples-burgled-5-mosques-ransacked-in-one-night/4411831"
    ],
-   "listed_at": "2026-12-24T00:40:27.572353+05:30"
+   "listed_at": "2026-12-24T00:40:27.572353+05:30",
+   "picked_at": "2026-12-24T00:44:17.413949+05:30"
   },
   "C2d1049c": {
    "id": "C2d1049c",
@@ -127,7 +128,8 @@
    "category": "கல்வி",
    "score": 6.4,
    "power_cut": false,
-   "listed_at": "2026-12-24T00:40:27.572353+05:30"
+   "listed_at": "2026-12-24T00:40:27.572353+05:30",
+   "picked_at": "2026-12-24T00:44:17.413953+05:30"
   },
   "C5895c52": {
    "id": "C5895c52",
@@ -894,8 +896,22 @@
    ],
    "sent": false,
    "deadline": "2026-12-24T01:40:27.572353+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 2 of 8 by insights",
+    "ids": [
+     "C7dc2ccb",
+     "C2d1049c"
+    ],
+    "topics": {
+     "C7dc2ccb": "temple",
+     "C2d1049c": "education"
+    },
+    "at": "2026-12-24T00:44:17.413934+05:30"
+   },
+   "written": [
+    "C2d1049c",
+    "C7dc2ccb"
+   ]
   }
  },
  "retry": {},
