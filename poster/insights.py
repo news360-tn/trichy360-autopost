@@ -169,6 +169,7 @@ def read_row(i, page, tok, old, now, ig=None):
         return None
     cap = i.get("caption") or ""
     row = {"page": page, "t": i["timestamp"], "caption": cap[:400], "topic": learned.topic(cap)}
+    row.update(cap_len=len(cap), tags=cap.count("#"))      # owner 23 Dec: the stored text is cut at 400, so these are kept to compare caption shapes later
     if kind == "FEED":
         row["type"] = "FEED"
     row.update(metrics(i["id"], tok, MET if kind == "REELS" else MET_FEED, ig=ig))

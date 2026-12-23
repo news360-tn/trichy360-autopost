@@ -30,7 +30,7 @@ ROLES = [
     (r"(?<=\d)\s?எம்" + D + r"எம்\s?\.?,?", " மில்லிமீட்டர்"),      # 19 Nov: '300 எம்.எம். குழாய்' (the English mm)
     (r"மி" + D + r"மீ\s?\.?,?", "மில்லிமீட்டர்"),
     (r"செ" + D + r"மீ\s?\.?,?", "சென்டிமீட்டர்"),
-    (r"கி" + D + r"கி\s?\.?,?", "கிலோகிராம்"),
+    (r"கி" + D + r"கி(?:ராம்)?(?![\u0B80-\u0BFF])(?:\s?\.)?,?", "கிலோகிராம்"),
     (r"ச" + D + r"அடி", "சதுர அடி"),
     (r"(?<![A-Za-z])No\.\s?", "எண் "),
     (r"(?<![A-Za-z])NEET(?![A-Za-z])", "நீட்"),
@@ -52,13 +52,33 @@ _ABBR_MONTHS = {"ஜன": "ஜனவரி", "பிப்": "பிப்ரவ
                 "நவ": "நவம்பர்", "டிச": "டிசம்பர்"}
 
 
+# owner 23 Dec: the papers' old print forms and a word typed twice never reach the screen, the caption or the voice
+def old_print(text):
+    """'வேலுார்' -> 'வேலூர்', 'அவா்கள்' -> 'அவர்கள்' (both old forms are invalid letter sequences today, so this never changes a good word)"""
+    text = (text or "").replace("\u0bc1\u0bbe", "\u0bc2").replace("\u0bbe\u0bcd", "\u0bb0\u0bcd")
+    text = re.sub("([\u0bbf\u0bc0])\\1", r"\1", text)      # 'திிருப்பூர்': the same vowel sign typed twice
+    return text.replace("போலிஸ", "போலீஸ")
+
+
+# doubling that is normal Tamil and stays
+REDUP = {"விடிய", "மெல்ல", "மெதுவாக", "சிறிது", "கொஞ்சம்", "வேகமாக", "அங்கும்", "இங்கும்", "தனித்தனி", "ஒவ்வொன்றாக", "நாள்", "வீடு", "தெரு",
+         "கடகட", "பளபள", "மளமள", "சலசல", "திடீர்", "மீண்டும்", "நன்றாக", "யார்", "விட்டு", "மாறி", "டிஷூம்", "சிறு", "என்ன", "எங்கே", "வேறு",
+         "புதிய", "பெரிய", "சின்ன", "மாதம்", "வரிசை", "ஒவ்வொரு"}
+_TWICE = re.compile(r"(?<![\u0B80-\u0BFF])([\u0B80-\u0BFF]{4,}) \1(?![\u0B80-\u0BFF])")
+
+
+def undouble(text):
+    """'கைது செய்யப்பட்டார் செய்யப்பட்டார்.' -> 'கைது செய்யப்பட்டார்.' (a comma or full stop between the two words keeps both: a list)"""
+    return _TWICE.sub(lambda m: m.group(0) if m.group(1) in REDUP else m.group(1), text or "")
+
+
 def full_places(text):
     for pat, full in PLACES:
         text = re.sub(pat, full, text or "")
     # owner 14 Dec (Namakkal RN-1068: 'ஜன. 24-ஆம் தேதி' was cut after 'ஜன.' and read with the wrong month): a short month before a date is written in full
     text = re.sub(r"(?<![\u0B80-\u0BFF])(ஜன|பிப்|மார்|ஏப்|ஆக|செப்|அக்|நவ|டிச)\s?\.\s?(?=\d)", lambda m: _ABBR_MONTHS[m.group(1)] + " ", text or "")
     text = re.sub(r"\(\s*பொ\s*\)\.?", "பொறுப்பு", text)      # owner 14 Dec: 'டிஎஸ்பி (பொ)' = in charge
-    return ages(text)
+    return ages(undouble(old_print(text)))
 
 
 MONTH_WORDS = ("ஜனவரி", "பிப்ரவரி", "மார்ச்", "ஏப்ரல்", "மே", "ஜூன்", "ஜூலை", "ஆகஸ்ட்", "செப்டம்பர்", "அக்டோபர்", "நவம்பர்", "டிசம்பர்")
@@ -145,6 +165,7 @@ def parties(text, short=False):
     Person initials (மு.க. ஸ்டாலின்) are not touched. 'தி.மு.க.,வினர்' -> 'திமுகவினர்'."""
     if not text:
         return text
+    text = old_print(text)
     text = re.sub(r"(?<![" + _TA + r"])அஇஅதிமுக", "அதிமுக", text)
     for word, letters in [("அதிமுக", "அ இ அ தி மு க")] + [x for x in PARTIES if x[0] not in _LETTER_WORDS and x[0] != "அஇஅதிமுக"]:
         parts = letters.split()
@@ -247,7 +268,7 @@ def spoken(text):
 # Tamil spells D and T the same (டி) and B and P the same (பி): a word is shown in English ONLY when one of its readings is a known
 # abbreviation below - an unknown one stays in Tamil (a wrong English abbreviation is worse than the Tamil spelling).
 KNOWN_ABBR = {
-    "MLA", "MP", "DSP", "ADSP", "SP", "ASP", "SI", "SSI", "DIG", "IG", "DGP", "VAO", "RDO", "BDO", "DRO", "RTO", "IAS", "IPS", "CBI", "CBCID",
+    "MLA", "MP", "DSP", "ADSP", "SP", "ASP", "DIG", "IG", "DGP", "VAO", "RDO", "BDO", "DRO", "RTO", "IAS", "IPS", "CBI", "CBCID",
     "NIA", "TNPSC", "TNEB", "EB", "TNSTC", "LPG", "CNG", "GST", "CCTV", "ATM", "IT", "AC", "TV", "AI", "GH", "ICU", "MBBS", "MD",
     "PG", "UG", "SSLC", "ITI", "IIT", "NSS", "NCC", "LIC", "SBI", "UPI", "OTP", "KYC", "EMI", "SIM", "PDF", "USB", "PWD", "NH", "CEO",
     "DMK", "ADMK", "BJP", "PMK", "AIADMK", "TVK", "SIPCOT", "SIDCO", "TIDEL", "COVID", "HIV", "DNA", "CM", "PM", "RTI", "FIR", "ESI", "PF",
@@ -260,7 +281,7 @@ LETTER = {k: v[0] for k, v in _LETTER_OPTS.items()}      # a Tamil letter name (
 _LET = "|".join(sorted(map(re.escape, _LETTER_OPTS), key=len, reverse=True))
 DISPLAY_ROLES = [      # the voice says the role in Tamil (spoken() above); the screen shows the abbreviation - longest first
     ("கூடுதல் காவல் கண்காணிப்பாளர்", "ADSP"), ("காவல் துணை கண்காணிப்பாளர்", "DSP"), ("காவல் கண்காணிப்பாளர்", "SP"),
-    ("சிறப்பு உதவி ஆய்வாளர்", "SSI"), ("காவல் உதவி ஆய்வாளர்", "SI"), ("சட்டமன்ற உறுப்பினர்", "MLA"), ("நாடாளுமன்ற உறுப்பினர்", "MP"),
+    ("சிறப்பு உதவி ஆய்வாளர்", "எஸ்எஸ்ஐ"), ("காவல் உதவி ஆய்வாளர்", "எஸ்ஐ"), ("சட்டமன்ற உறுப்பினர்", "MLA"), ("நாடாளுமன்ற உறுப்பினர்", "MP"),
     ("கிராம நிர்வாக அலுவலர்", "VAO"), ("வருவாய் கோட்டாட்சியர்", "RDO"), ("வட்டார வளர்ச்சி அலுவலர்", "BDO"), ("மாவட்ட வருவாய் அலுவலர்", "DRO"),
 ]
 
@@ -322,6 +343,9 @@ def latin_abbr(text):
     """screen text (headline, fact cards, summary): Tamil-spelled English abbreviations -> English letters"""
     if not text:
         return text
+    # owner 23 Dec: no "SI" in English letters on screen (viewers saw "SI சாந்தகுமார்") - the Tamil form, as the papers write it
+    text = re.sub(r"(?<![A-Za-z])SSI(?![A-Za-z])", "எஸ்எஸ்ஐ", text)
+    text = re.sub(r"(?<![A-Za-z])SI(?![A-Za-z])", "எஸ்ஐ", text)
     for ta, en in DISPLAY_ROLES:
         text = re.sub(re.escape(ta) + r"(?=$|[\s,.!?:;])", en, text)
     toks = text.split(" ")
