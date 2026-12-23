@@ -226,6 +226,56 @@ window.fitAll=function(){
   while(over()&&parts.length>1){parts.shift();p.textContent=parts.join(', ');}let f=42;while(over()&&f>32){f-=2;p.style.fontSize=f+'px';}}
 };})();</script>"""
 
+# owner 23 Dec: no full-width red band on top - each piece of the header in its own box (red box: white / yellow words; white box:
+# red words; yellow box: black words, a red icon), the same on a power cut
+HEAD_BOX_CSS = """
+body::before{display:none}
+#hdr .l1{gap:12px}
+#hdr .nm{background:#D7191F;color:#fff;font-size:48px;line-height:1.1;padding:10px 20px 4px;border-radius:10px;text-shadow:none;-webkit-text-stroke:0}
+#hdr .nm b{color:#FFD233;font-weight:800}
+#hdr .tag{background:#fff;color:#D7191F;border:0;border-radius:10px;padding:10px 16px 4px;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+#hdr .sub{margin-top:10px;gap:10px;font-size:34px;text-shadow:none;-webkit-text-stroke:0}
+#hdr .sub .dt{background:#FFD233;color:#0A0A0A;padding:7px 14px 1px;border-radius:10px}
+#hdr .src{background:#fff;color:#D7191F;padding:7px 14px 1px;border-radius:10px}
+#hdr .sub .ic,#hdr .src .ic{color:#D7191F !important;fill:#D7191F !important}
+#hdr .nm,#hdr .sub .dt,#hdr .src{box-shadow:0 3px 10px rgba(0,0,0,.3)}
+#pin{top:316px;background:#FFD233;color:#0A0A0A;border:0;border-radius:10px;box-shadow:0 3px 10px rgba(0,0,0,.3)}#pin .ic{color:#D7191F}
+#ailbl{top:324px}
+"""
+# owner 23 Dec: a long page name (கோயம்புத்தூர் 360), a long news word, a long source - the header rows never reach the logo:
+# their letters get a little smaller, the source line ends with "…"
+HEAD_FIT_JS = """<script>(function(){const f0=window.fitAll;window.fitAll=function(){if(f0)f0();try{
+ const lg=document.getElementById('plogo'),lim=(lg?lg.getBoundingClientRect().left:904)-16;
+ const shrink=(row,els,min)=>{let n=0;while(row&&row.getBoundingClientRect().right>lim&&n++<40){let done=true;
+  els.forEach(e=>{if(!e)return;const fs=parseFloat(getComputedStyle(e).fontSize);if(fs>min){e.style.fontSize=(fs-2)+'px';done=false;}});if(done)break;}};
+ const l1=document.querySelector('#hdr .l1'),sub=document.querySelector('#hdr .sub');
+ shrink(l1,[document.querySelector('#hdr .tag')],26);      /* the news word first, then the page name */
+ shrink(l1,[document.querySelector('#hdr .nm'),document.querySelector('#hdr .tag')],34);
+ shrink(sub,[sub],28);
+ const src=document.querySelector('#hdr .src');if(src&&sub.getBoundingClientRect().right>lim){src.style.maxWidth=Math.max(160,lim-src.getBoundingClientRect().left)+'px';}
+}catch(e){}};})();</script>"""
+
+# owner 23 Dec: a power cut, cleaned - the big headline with a black edge (the dark red one ran into the yellow on a bright sky),
+# no red border on the area line, no red strip on the area panel, the panel on the header-to-logo lines (x 64-1016)
+CUT_CLEAN_CSS = """
+#hook .h1{-webkit-text-stroke:14px #0A0A0A}
+#hook .h3{border:0;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+#cutp{left:64px;right:64px;border-top:0;border-radius:18px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+"""
+# owner 23 Dec: the ticker sits just above Instagram's profile picture and name (from y 1712), the subtitles just above it; with a
+# sponsor ad (from y 1548) both stay where they were. The small fact cards and the place card are smaller, start on the
+# header's left line (x 64), as do the headline bars, their chip and the short headline bar and are as wide as their words (never past the logo's right edge, x 1016)
+TICKER_LOW_CSS = """
+#nwtk{top:1624px}#cap{top:1376px}
+#hook{left:64px}#lvbrk{left:64px}
+#mini{left:64px;right:auto;width:fit-content;max-width:952px;padding:12px 30px 8px 30px;box-sizing:border-box}
+#lvmap{left:64px !important;right:auto;width:fit-content;max-width:952px !important;height:168px !important;padding-right:34px}
+#lvmap svg{width:140px !important;height:140px !important}#lvmap .t i{display:block;width:fit-content;background:#FFD233;color:#0A0A0A !important;border-radius:999px;padding:5px 16px 0;font-size:28px !important}#lvmap .t b{font-size:42px !important}
+.card{left:64px;right:auto;width:fit-content;max-width:952px;min-width:0}
+.card .ico{width:100px;font-size:50px}.card .tx{padding:14px 26px 10px}.card .lb{font-size:28px;align-self:flex-start;background:#FFD233;color:#0A0A0A;border-radius:999px;padding:5px 16px 0;font-weight:800}.card .vl{font-size:44px}
+body:has(#adbox) #nwtk{top:%dpx}body:has(#adbox) #cap{top:%dpx}
+""" % (TICKER_TOP, CAP_TOP)
+
 # ------------------------------------------------------------------------------------------------ the words on screen
 # topic (research_free/learned.topic, topicmix) -> the Tamil word of the chip
 TOPIC_LABELS = {"power_cut": "மின்தடை", "accident": "விபத்து", "crime": "குற்றச் செய்தி", "civic": "மக்கள் குறை", "weather": "வானிலை எச்சரிக்கை", "jobs": "வேலைவாய்ப்பு",

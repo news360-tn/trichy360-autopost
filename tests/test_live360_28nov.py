@@ -99,7 +99,7 @@ class Live360(unittest.TestCase):
 
     def test_every_addition_inside_the_shared_safe_area(self):      # owner 28 Nov: one video for Instagram, Facebook and YouTube Shorts
         css = live360.CSS + live360.JS
-        for k in ("#lvmap{position:absolute;left:64px", "max-width:880px", "box($('cap')).top-12-mapTop", "map.scrollWidth>MW", "MW=950-L-(rd?0:42)",
+        for k in ("#lvmap{position:absolute;left:64px", "max-width:880px", "box($('cap')).top-12-mapTop", "map.scrollWidth>MW", "MW=rd?950-L:952",      # owner 23 Dec: the card may run to the logo line (x 1016); it sits above y 1000, clear of the icons
                   "L=rd?64+rd.offsetWidth+30:64"):      # the card stays left of x 950, beside the news reader when there is one
             self.assertIn(k, css, k)
 

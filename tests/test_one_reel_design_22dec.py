@@ -88,7 +88,7 @@ def test_one_design_for_every_news():
 
 def test_power_cut_notice():
     out = page(dict(CUT, _cut_groups=[("", ["அ1", "அ2", "அ3"])]))
-    assert "மின்தடை அறிவிப்பு" in out and 'id="lvbrk"' not in out and "nwtk.id" not in out and "cutp" in out
+    assert "மின்தடை அறிவிப்பு" in out and 'id="lvbrk"' not in out and "tk.id='nwtk'" in out and "cutp" in out
     assert "#shade" not in ND.CSS + ND.CUT_CSS and "radial-gradient" not in ND.CUT_CSS
     assert "#cutp{" in ND.CUT_CSS and "background:#FFD233" in ND.CUT_CSS
     assert not re.search(r"\bPCUT_CSS\b|\bHOOK_FX_JS\b", SRC)

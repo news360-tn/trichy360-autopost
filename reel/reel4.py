@@ -927,11 +927,18 @@ def build_html(spec, *a, **k):
         sents_ = a[1] if len(a) > 1 else (spec.get("sentences") or [])
         if is_cut_news(spec):
             html_ = html_.replace(END_CTA_OLD, END_CTA)      # owner 21 Dec: the end card of a power cut asks to share
-            css = newsdesign.CUT_CSS
+            css = newsdesign.CUT_CSS + newsdesign.HEAD_BOX_CSS + newsdesign.CUT_CLEAN_CSS      # owner 23 Dec: the header in boxes, a cleaner notice
             html_ = re.sub(r'(<div class="h2">)([^<]*)', lambda m: m.group(1) + newsdesign.cut_line(m.group(2)), html_, count=1)      # time on one line, the count below
             groups_ = spec.get("_cut_groups") or []
             if groups_:      # owner 22 Dec: every area on screen, paged
                 scripts += CUT_PANEL_JS.replace("__PAGES__", json.dumps(cut_pages(groups_), ensure_ascii=False))
+            pc_items = []      # owner 23 Dec: a power cut has the news ticker too - the cut, its time, each substation, the share line
+            for x in list(spec.get("hook") or [])[:2] + [f"{nm} துணை மின் நிலையம்: {len(aa)} பகுதிகள்" for nm, aa in groups_ if nm] + [END_CTA]:
+                x = re.sub(r"\s+", " ", str(x or "")).strip().rstrip(".")
+                if x and x not in pc_items:
+                    pc_items.append(x)
+            scripts += newsdesign.TICKER_JS.replace("__LIST__", json.dumps(pc_items, ensure_ascii=False)).replace("செய்திகள்", "மின்தடை", 1)
+            css += newsdesign.TICKER_LOW_CSS
         else:
             spec_ = dict(spec, sentences=sents_)
             breaking = live360.serious(spec_)
@@ -942,9 +949,11 @@ def build_html(spec, *a, **k):
             if items:
                 scripts += newsdesign.TICKER_JS.replace("__LIST__", json.dumps(items, ensure_ascii=False))
             scripts += newsdesign.ONE_IDEA_JS
+            css = newsdesign.HEAD_BOX_CSS + newsdesign.TICKER_LOW_CSS      # owner 23 Dec: the header in boxes, the ticker just above the name
     except Exception as e:
         print("news / power-cut layers skipped:", str(e)[:120])
-    scripts += newsdesign.FIT_JS
+    html_ = re.sub(r'(<div class="nm">[^<]*?)\s*(360)</div>', r'\1 <b>\2</b></div>', html_, count=1)      # owner 23 Dec: "360" in yellow
+    scripts += newsdesign.FIT_JS + newsdesign.HEAD_FIT_JS
     return html_.replace("</style>", css + "</style>", 1).replace("</body>", scripts + "</body>", 1)
 
 
