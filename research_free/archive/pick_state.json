@@ -116,7 +116,8 @@
    "alts": [
     "https://www.dinakaran.com/spirtual_aanmeegam/the-temples-of-arangan-lord-ranganatha-the-supreme-being-in-reclining-posture"
    ],
-   "listed_at": "2026-12-23T19:50:31.616596+05:30"
+   "listed_at": "2026-12-23T19:50:31.616596+05:30",
+   "picked_at": "2026-12-23T20:37:00.426088+05:30"
   },
   "Ca8e5554": {
    "id": "Ca8e5554",
@@ -128,7 +129,8 @@
    "category": "பொது",
    "score": 5.4,
    "power_cut": false,
-   "listed_at": "2026-12-23T19:50:31.616596+05:30"
+   "listed_at": "2026-12-23T19:50:31.616596+05:30",
+   "picked_at": "2026-12-23T20:37:00.426090+05:30"
   },
   "C79e9190": {
    "id": "C79e9190",
@@ -901,8 +903,22 @@
    ],
    "sent": false,
    "deadline": "2026-12-23T21:34:48.981720+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 2 of 7 by insights",
+    "ids": [
+     "C3578a08",
+     "Ca8e5554"
+    ],
+    "topics": {
+     "C3578a08": "temple",
+     "Ca8e5554": "temple"
+    },
+    "at": "2026-12-23T20:37:00.426074+05:30"
+   },
+   "written": [
+    "C3578a08",
+    "Ca8e5554"
+   ]
   }
  },
  "retry": {
