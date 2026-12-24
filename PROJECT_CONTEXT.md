@@ -88,6 +88,19 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-24 | `26acd16` | Reel header: the place and the kind of news are the big words, the page name a small one on the date line; the logo back to its earlier size |
+| 2026-12-24 | `627252e` | stories shared / Instagram pause |
+| 2026-12-24 | `66f4a23` | stories shared / Instagram pause |
+| 2026-12-24 | `f5ceb76` | stories shared / Instagram pause |
+| 2026-12-24 | `1ae4840` | stories shared / Instagram pause |
+| 2026-12-24 | `de0a354` | autofix: corrected held news |
+| 2026-12-24 | `12c6811` | stories shared / Instagram pause |
+| 2026-12-24 | `e9a8105` | pcpages: power cuts and news posted |
+| 2026-12-24 | `9ef5917` | powercut: notices written |
+| 2026-12-24 | `74907da` | stories shared / Instagram pause |
+| 2026-12-24 | `7d103a8` | stories shared / Instagram pause |
+| 2026-12-24 | `120acd9` | stories shared / Instagram pause |
+| 2026-12-24 | `0c173d0` | stories shared / Instagram pause |
 | 2026-12-24 | `7bcc18c` | Reels: a light sweep over the headline, chip and page name, the ticker drawn in, power-cut lightning and area names one by one; a condolence stays quiet |
 | 2026-12-24 | `93382a7` | stories shared / Instagram pause |
 | 2026-12-24 | `24fc5ee` | stories shared / Instagram pause |
@@ -105,17 +118,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-24 | `1a4299f` | stories shared / Instagram pause |
 | 2026-12-24 | `14a0c78` | stories shared / Instagram pause |
 | 2026-12-24 | `02aa2da` | powercut: notices written |
-| 2026-12-24 | `2a19b19` | pcpages: power cuts and news posted |
-| 2026-12-24 | `a30638e` | stories shared / Instagram pause |
-| 2026-12-24 | `3e71dc3` | News reels: two header looks take turns, the boxes and the improved red band (poster/config.json reel_looks); power cuts unchanged |
-| 2026-12-24 | `76cca02` | facebook RN-683 |
-| 2026-12-24 | `2a05897` | posted RN-683 |
-| 2026-12-24 | `484ed4a` | posted RN-682 |
-| 2026-12-24 | `e5cf281` | pick: written and posted |
-| 2026-12-24 | `22bea8b` | pick: picked news saved |
-| 2026-12-24 | `c2c3ea1` | stories shared / Instagram pause |
-| 2026-12-24 | `a4fbb48` | stories shared / Instagram pause |
-| 2026-12-24 | `0e31135` | pick: picked news saved |
-| 2026-12-24 | `082e7f2` | pick: list sent |
-| 2026-12-24 | `79e626f` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
