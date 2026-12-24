@@ -88,34 +88,34 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-24 | `10a6e34` | Madurai / Ranipet / Kallakurichi writer: no date or number the article does not state |
-| 2026-12-24 | `79b9438` | stories shared / Instagram pause |
-| 2026-12-24 | `a766766` | autofix: corrected held news |
-| 2026-12-24 | `8c2cfb9` | pcpages: power cuts and news posted |
-| 2026-12-24 | `6a2913e` | stories shared / Instagram pause |
-| 2026-12-24 | `c9ad4c9` | Madurai / Ranipet / Kallakurichi: the job starts every 30 minutes by day, a Madurai High Court order about another town is not Madurai news, a point the fact check calls right no longer holds a story |
-| 2026-12-24 | `a28cd79` | stories shared / Instagram pause |
-| 2026-12-24 | `243c90b` | stories shared / Instagram pause |
-| 2026-12-24 | `2216add` | stories shared / Instagram pause |
-| 2026-12-24 | `1ee5b55` | powercut: notices written |
-| 2026-12-24 | `fb83dac` | Texts: the same verb in two tenses side by side is said once; no gap in the caption where the paper's name was |
-| 2026-12-24 | `9062421` | stories shared / Instagram pause |
-| 2026-12-24 | `f329540` | stories shared / Instagram pause |
-| 2026-12-24 | `8e4848f` | facebook RN-681 |
-| 2026-12-24 | `13a6af5` | posted RN-681 |
-| 2026-12-24 | `5894893` | autofix: corrected held news |
-| 2026-12-24 | `9583dae` | stories shared / Instagram pause |
-| 2026-12-24 | `fb04bf0` | stories shared / Instagram pause |
-| 2026-12-24 | `674af9e` | facebook RN-679 |
-| 2026-12-24 | `b0626ba` | posted RN-679 |
-| 2026-12-24 | `f78812c` | stories shared / Instagram pause |
-| 2026-12-24 | `57ab8cd` | powercut: notices written |
-| 2026-12-24 | `bc2d403` | facebook RN-680 |
-| 2026-12-24 | `4e0597a` | posted RN-680 |
-| 2026-12-24 | `5c6d31f` | stories shared / Instagram pause |
-| 2026-12-24 | `a5d046d` | autofix: corrected held news |
-| 2026-12-24 | `703b315` | posted RN-680 |
-| 2026-12-24 | `1df1c63` | posted RN-679 |
-| 2026-12-24 | `85e6807` | posted RN-681 |
-| 2026-12-24 | `04f8287` | stories shared / Instagram pause |
+| 2026-12-24 | `3e71dc3` | News reels: two header looks take turns, the boxes and the improved red band (poster/config.json reel_looks); power cuts unchanged |
+| 2026-12-24 | `76cca02` | facebook RN-683 |
+| 2026-12-24 | `2a05897` | posted RN-683 |
+| 2026-12-24 | `484ed4a` | posted RN-682 |
+| 2026-12-24 | `e5cf281` | pick: written and posted |
+| 2026-12-24 | `22bea8b` | pick: picked news saved |
+| 2026-12-24 | `c2c3ea1` | stories shared / Instagram pause |
+| 2026-12-24 | `a4fbb48` | stories shared / Instagram pause |
+| 2026-12-24 | `0e31135` | pick: picked news saved |
+| 2026-12-24 | `082e7f2` | pick: list sent |
+| 2026-12-24 | `79e626f` | stories shared / Instagram pause |
+| 2026-12-24 | `14f92fe` | stories shared / Instagram pause |
+| 2026-12-24 | `6e0d985` | autofix: corrected held news |
+| 2026-12-24 | `88ee512` | stories shared / Instagram pause |
+| 2026-12-24 | `aecbf04` | powercut: notices written |
+| 2026-12-24 | `d0ce2f5` | stories shared / Instagram pause |
+| 2026-12-24 | `c30e326` | stories shared / Instagram pause |
+| 2026-12-24 | `e90dc5b` | stories shared / Instagram pause |
+| 2026-12-24 | `da5621b` | stories shared / Instagram pause |
+| 2026-12-24 | `67060e7` | stories shared / Instagram pause |
+| 2026-12-24 | `9debf34` | pcpages: power cuts and news posted |
+| 2026-12-24 | `4f84660` | stories shared / Instagram pause |
+| 2026-12-24 | `e2281b7` | powercut: notices written |
+| 2026-12-24 | `955243c` | stories shared / Instagram pause |
+| 2026-12-24 | `d644836` | stories shared / Instagram pause |
+| 2026-12-24 | `3785c05` | autofix: corrected held news |
+| 2026-12-24 | `2bcfa69` | stories shared / Instagram pause |
+| 2026-12-24 | `a2739b8` | stories shared / Instagram pause |
+| 2026-12-24 | `875721c` | powercut: notices written |
+| 2026-12-24 | `8b60553` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
