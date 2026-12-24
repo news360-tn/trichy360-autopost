@@ -194,6 +194,19 @@ def powercut_due(now, pc_runs):
     return not busy(pc_runs, now, back + PC_GRACE) or not busy(pc_runs, now, PC_MAX_GAP)
 
 
+PCPAGES_FROM, PCPAGES_TO, PCPAGES_EVERY, PCPAGES_NIGHT = 5 * 60 + 30, 22 * 60 + 5, 30, 120
+
+
+def pcpages_due(now, pcp_runs):
+    """owner 24 Dec: Madurai, Ranipet, Kallakurichi (pcpages.yml, only in trichy360) - GitHub started the half-hourly job only 4-5 times a day,
+    so a page got one news a day. True when no run is queued / running or started in the last 30 minutes (22:05-05:30 IST: 2 hours)"""
+    if pcp_runs is None:
+        return False
+    ist = now.astimezone(IST)
+    day = PCPAGES_FROM <= ist.hour * 60 + ist.minute < PCPAGES_TO
+    return not busy(pcp_runs, now, PCPAGES_EVERY if day else PCPAGES_NIGHT)
+
+
 AF_FROM, AF_TO, AF_EVERY = 5 * 60, 23 * 60, 40
 
 
@@ -278,6 +291,8 @@ def main():
         todo.append("lowcar.yml")
     if autofix_due(now, runs("autofix.yml")):      # owner 13 Dec: held news are fixed every 40 min, not when GitHub's timer fires
         todo.append("autofix.yml")
+    if pcpages_due(now, runs("pcpages.yml")):      # owner 24 Dec: the three pages no longer wait for GitHub's timer
+        todo.append("pcpages.yml")
     rep_runs = runs("posted_report.yml")      # owner 12 Dec: only news360 has it (None elsewhere)
     if rep_runs is not None:
         try:
@@ -313,6 +328,8 @@ def main():
             start(wf, "dry=0")
         elif wf == "autofix.yml":
             start(wf)
+        elif wf == "pcpages.yml":
+            start(wf, "dry=0")
 
 
 if __name__ == "__main__":

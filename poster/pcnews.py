@@ -157,6 +157,8 @@ def important(title, url=""):
 
 
 HIGH_COURT = re.compile(r"உயர்\s*நீதிமன்ற|ஐகோர்ட்|ஹைகோர்ட்")
+# owner 24 Dec (Madurai 360 posted a Thiruverumbur, Trichy case): 'மதுரை ஐகோர்ட்டு' / 'மதுரைக் கிளை' names the court, not the place of the news
+COURT_NAME = re.compile(r"மதுரை\S{0,3}\s*(?:கிளை|அமர்வு|பெஞ்ச்|உயர்\s*நீதிமன்ற|ஐகோர்ட்|ஹைகோர்ட்)\S*")
 # village names that are also everyday words ('வீட்டின் பூட்டை உடைத்து' = broke the lock): never proof that a story is this district's
 EVERYDAY_WORDS = {"பூட்டை", "கலவை", "பரவை", "தண்டலை", "எழுமலை", "நரசிங்கம்", "பகண்டை"}
 # towns next to the three districts that their papers' pages also carry
@@ -195,9 +197,11 @@ def relevant(dist, art):
     own, other = places_of(dist)
     road = re.compile(r"(?:%s)\S{0,4}\s+(?:தேசிய\s+)?(?:நெடுஞ்|புறவழிச்\s*)?சாலை" % "|".join(map(re.escape, sorted(other | own, key=len, reverse=True))))
     title, lead = road.sub(" சாலை", title), road.sub(" சாலை", text[:700])
+    court = HIGH_COURT.search(title + " " + lead[:300])
+    title, lead = COURT_NAME.sub(" ", title), COURT_NAME.sub(" ", lead)
     if _first(title, own) is not None:
         return True
-    if _first(title, other) is not None or HIGH_COURT.search(title + " " + lead[:300]):
+    if _first(title, other) is not None or court:
         return False
     a, b = _first(lead, own), _first(lead, other)
     if a is not None:
@@ -430,7 +434,7 @@ class page_rules:
         for n in ("SYSTEM", "PROOF", "CHECK"):
             setattr(run, n, adapt(getattr(run, n), self.p))
         run.EX = json.loads(adapt(json.dumps(run.EX, ensure_ascii=False), self.p))
-        run.CHECK += "\nDo not report facts the draft leaves out - report only wrong or invented claims and sentences with no clear meaning."
+        run.CHECK += "\nDo not report facts the draft leaves out - report only wrong or invented claims and sentences with no clear meaning. Never list a point that is correct."
         validate.LAST, validate.PAGE = last_sentence(self.p), f"{self.p['district_en']} 360"
         return self
 
@@ -467,7 +471,16 @@ ended. No English letters. No "follow" sentence, no greeting.
 
 SOFT = re.compile(r"words; need|^sentence 1|^hl[12] |^slide \d|hashtags|^caption (?:misses|needs)|must tell how|^place order|numbers without their meaning|"
                   r"newspaper shorthand|^scenes must|^reel_script leaves out")
+# owner 24 Dec (Ranipet posted nothing): the fact checker also listed things it found RIGHT ('... matches the article, so no error there.')
+# and each of them held the story; an entry that ends by saying it is no error is not a problem. A card line without a verb is normal.
+NO_ERROR = re.compile(r"(?:\bno (?:location |factual |real )?(?:error|problem|issue)s?(?: there| here)?|\bnot an? (?:error|wrong claim|problem|issue))[\s.)'\"]*$", re.I)
+CARD_STYLE = re.compile(r"^fact-check: slide \d+ line .{0,160}(?:incomplete|lack(?:s|ing) a verb|without a verb)", re.I)
 ARTICLE_CHARS = 2800
+
+
+def real_problems(probs):
+    """the fact checker's entries that really name a mistake"""
+    return [x for x in probs if not NO_ERROR.search(str(x)) and not (CARD_STYLE.search(str(x)) and not re.search(r"wrong|incorrect|invent|not in the article", str(x), re.I))]
 
 
 def blocking(errs):
@@ -530,7 +543,7 @@ def draft(p, art):
         every = validate.validate(d, short["text"] + " " + art["title"], published=art.get("published")) + run.day_problems(d, art)
         errs = blocking(every)
         if not errs:
-            errs = run.factcheck(d, short)
+            errs = real_problems(run.factcheck(d, short))
         log(f"writer attempt {attempt} {model}: {len(errs)} blocking problem(s) {errs[:4]}")
         if best is None or len(errs) <= len(best[2]):
             best = (d, model, errs, attempt)
