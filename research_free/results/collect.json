@@ -3,127 +3,254 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinakaran.com/news/perambalur_traffic_congestion/amp",
-  "candidate filter: collected=1",
-  "to write: 1 Trichy district candidates (max 1 stories)",
-  "round: top 1 of 1 candidates",
-  "candidates waiting: 1 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.dinakaran.com/news/perambalur_traffic_congestion",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
+  "manual link added (reserve): https://www.dinamalar.com/news/tamil-nadu-district-news-trichirappalli/arudra-darshan-at-thiruvanaikaval-temple-maha-abhishekam-to-nataraja-the-great/4412378",
+  "manual link added: https://tamil.samayam.com/tamil-nadu/tiruchirappalli/tiruchi-corporation-eyesore-transformed-into-selfie-point-beautification-detailed-report/articleshow/137023547.cms",
+  "manual link added: https://www.dinamalar.com/news/tamil-nadu-district-news-trichirappalli/missing-woman-s-skeleton-found/4412563",
+  "manual link added: https://www.dinamani.com/all-editions/edition-nagapattinam/thiruvarur/2026/Dec/23/include-7-districts-including-tiruchy-in-the-drought-affected-list-and-announce-it",
+  "candidate filter: collected=4",
+  "to write: 4 Trichy district candidates (max 3 stories)",
+  "round: top 3 of 4 candidates",
+  "candidates waiting: 4 Trichy; time left 79 min",
+  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-nagapattinam/t",
+  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-district-news-tric",
+  "try (N) manual=True: https://tamil.samayam.com/tamil-nadu/tiruchirappalli/tiruchi",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
   "posting job started at once",
-  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 75 min",
-  "filed: 1 Trichy district stories (target 1), reels only",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 6})",
+  "candidate loop ended: left 1, tried={'N': 3}, done={'N': 3}, time left 78 min",
+  "filed: 3 Trichy district stories (target 3), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":1,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":4,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
-  "ok gemini/gemini-3-flash-preview (10s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3-flash-preview (8s)",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
+  "dead for this round: gemini/gemini-3-flash-preview",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
+  "too large for groq/openai/gpt-oss-120b - skipped for 30 min",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
+  "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_",
+  "too large for groq/openai/gpt-oss-20b - skipped for 30 min",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3-flash-preview (8s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3-flash-preview (19s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~22885 tokens, model takes 4096 - not sent",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
   "ok gemini/gemini-3-flash-preview (12s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3-flash-preview (9s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "ok gemini/gemini-3-flash-preview (9s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3-flash-preview (15s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3-flash-preview (8s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3-flash-preview (9s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3-flash-preview (30s)",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~24071 tokens, model takes 4096 - not sent",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3-flash-preview (3s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3-flash-preview (10s)",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3-flash-preview (8s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash"
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "ok anthropic/claude-haiku-5-5",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~4495 tokens, model takes 4096 - not sent",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3355 tokens, model takes 4096 - not sent",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5"
  ],
  "stories": [
   {
-   "tamil_headline": "பெரம்பலூர் அருகே தேசிய நெடுஞ்சாலையில் பெரும் போக்குவரத்து நெரிசல்",
-   "english_headline": "Heavy traffic jam on Chennai-Trichy National Highway near Perambalur due to flyover construction",
-   "category": "Roads & Transport",
-   "location": "Alathur, Perambalur district",
+   "tamil_headline": "மணப்பாறை அருகே வனப்பகுதியில் மூதாட்டியின் எலும்புக்கூடு கண்டெடுப்பு",
+   "english_headline": "Skeleton of missing elderly woman found in forest near Manapparai, Trichy district",
+   "category": "Crime & Safety",
+   "location": "Kaayamalai forest area near Kavalkaranpatti, Manapparai, Trichy district",
    "importance": "High",
    "scope": "",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "போக்குவரத்து நெரிசல்",
-    "loc": "ஆலத்தூர், பெரம்பலூர் மாவட்டம்",
-    "hl1": "ஆலத்தூரில் பெரும் போக்குவரத்து நெரிசல்",
-    "hl2": "வாகனங்கள் ஊர்ந்து செல்கின்றன",
+    "cat": "வனப்பகுதியில் எலும்புக்கூடு",
+    "loc": "காயாமலை வனப்பகுதி, மணப்பாறை",
+    "hl1": "மணப்பாறை அருகே எலும்புக்கூடு மீட்பு",
+    "hl2": "இரண்டு காணாமல் போனவர்",
     "slides": [
      {
-      "title": "என்ன நடந்தது?",
+      "title": "எங்கே?",
       "lines": [
-       "சென்னை-திருச்சி தேசிய நெடுஞ்சாலையில் பெரும் நெரிசல்",
-       "ஆலத்தூரில் வாகனங்கள் ஊர்ந்து செல்கின்றன",
-       "பெரம்பலூர் அருகே ஏற்பட்ட நெரிசல்"
+       "மணப்பாறை அருகே காவல்காரன்பட்டி காயாமலை வனப்பகுதி",
+       "மலையாண்டி சாமி கோவில் அருகே முட்புதர்களுக்கு நடுவே",
+       "வனத்துறையினர் ரோந்து சென்றபோது கண்டுபிடிப்பு"
       ]
      },
      {
-      "title": "ஏன் நெரிசல்?",
+      "title": "யார்?",
       "lines": [
-       "இரூர் பகுதியில் உயர்மட்ட மேம்பாலம் கட்டும் பணி நடக்கிறது",
-       "பணி காரணமாக சாலையில் போக்குவரத்து குறைந்த வேகத்தில்",
-       "ஆலத்தூர் தாலுகாவில் உள்ள இரூர் பகுதி"
+       "<b>75 வயது</b> சின்னம்மாள் என தெரியவந்தது",
+       "புதுக்கோட்டை மாவட்டம், இலுப்பூர் அருகே",
+       "<b>இரண்டு மாதங்களுக்கு முன்</b> காணாமல் போனவர்"
       ]
      },
      {
-      "title": "பயணிகளுக்கு",
+      "title": "எப்படி?",
       "lines": [
-       "இந்தப் பாதையில் பயணிப்போர் கூடுதல் நேரம் ஒதுக்குங்கள்",
-       "வாகன ஓட்டிகள் கவனமாகச் செல்லுங்கள்",
-       "பாலப் பணி முடியும் வரை நெரிசல் தொடரலாம்"
+       "அருகில் சேலைகள் கிடந்தன",
+       "பையில் இருந்த காகிதத்தில் இருந்த மொபைல் எண் மூலம் விசாரணை",
+       "புத்தாநத்தம் போலீசார் வழக்குப் பதிந்து விசாரிக்கின்றனர்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "ஆலத்தூரில் சென்னை-திருச்சி தேசிய நெடுஞ்சாலையில் பெரும் போக்குவரத்து நெரிசல். வாகனங்கள் ஊர்ந்தபடியே செல்கின்றன. பெரம்பலூர் மாவட்டம் ஆலத்தூர் தாலுகா இரூர் பகுதியில் உயர்மட்ட மேம்பாலம் கட்டும் பணி நடைபெற்று வருகிறது. இந்தப் பணியின் காரணமாகவே சாலையில் நெரிசல் ஏற்பட்டுள்ளது. பெரம்பலூர் அருகே ஆலத்தூர் பகுதியில் இந்த நெரிசல் நிலவுகிறது. இந்தப் பாதையில் பயணிப்போர் கூடுதல் நேரம் ஒதுக்கிக்கொள்ளுங்கள். வாகன ஓட்டிகள் கவனமாகச் செல்லுங்கள். தினமும் அந்தச் சாலையில் பயணிப்பவர்களுக்கு இதை முன்கூட்டியே அனுப்புங்கள். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚗 ஆலத்தூரில் தேசிய நெடுஞ்சாலையில் பெரும் போக்குவரத்து நெரிசல்\n📍 இடம்: ஆலத்தூர், இரூர் பகுதி, பெரம்பலூர் மாவட்டம்\nℹ️ மக்கள் கவனத்திற்கு: இந்தப் பாதையில் பயணிப்போர் கூடுதல் நேரம் ஒதுக்கிக்கொள்ளுங்கள்.\n📢 தினமும் அந்தச் சாலையில் பயணிப்பவர்களுக்கு இதை முன்கூட்டியே அனுப்புங்கள்.\n\n📰 முழு விவரம்:\nபெரம்பலூர் மாவட்டம் ஆலத்தூர் தாலுகா இரூர் பகுதியில் உயர்மட்ட மேம்பாலம் கட்டும் பணி நடைபெற்று வருகிறது. இதன் காரணமாக பெரம்பலூர் அருகே ஆலத்தூரில் சென்னை-திருச்சி தேசிய நெடுஞ்சாலையில் பெரும் போக்குவரத்து நெரிசல் ஏற்பட்டுள்ளது. வாகனங்கள் ஊர்ந்தபடியே செல்கின்றன.\n\nPerambalur Alathur traffic jam on Chennai-Trichy highway | Trichy news\n📍 ஆலத்தூர், பெரம்பலூர் மாவட்டம் | 24 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Perambalur #போக்குவரத்து #TrichyNews",
-   "prompts": "A long queue of heavy lorries, red-and-yellow TNSTC buses, and white cars are stuck in a massive traffic jam on the Chennai-Trichy National Highway at Alathur. In the background, the skeletal concrete pillars of a new flyover rise from the center of the road with iron rods protruding. The highway is wide but narrowed by construction barricades. Drivers and passengers are seen only as silhouettes through windshields or from behind. The scene is captured in the bright morning sun with a clear deep-blue sky. Vivid colors of the painted buses and the grey asphalt create a high-contrast, busy atmosphere. Professional DSLR, 35mm, eye level, the line of traffic is large and centered. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA detail shot of the flyover construction site in the Irur area, showing massive grey concrete pillars and yellow cranes against the sky. In the foreground, orange and white plastic barricades redirect traffic into a single narrow lane. A large multi-axle lorry and a white car are seen crawling past the construction materials and stacks of iron rods. The ground is dusty with construction debris. Warm golden-hour light highlights the textures of the concrete and metal. The mood is calm but reflects the industrial scale of the work. Professional DSLR, 35mm, slightly low angle to emphasize the height of the pillars, clean foreground with road markings. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of the Chennai-Trichy National Highway from an elevated embankment, showing the vast scale of the traffic congestion stretching toward the horizon. The unfinished flyover spans across the road, with heavy machinery and construction workers in reflective vests visible from a distance. Hundreds of vehicles form a colorful, stagnant line between the green fields of Perambalur district. Bright daylight with strong shadows and crisp detail. The mood is one of a significant transport delay. Professional DSLR, 35mm, high angle, the highway and the construction zone filling the frame from a distance. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinakaran.com/news/perambalur_traffic_congestion/amp",
-   "published": "2026-12-24T20:03:31+05:30",
+   "reel_script": "மணப்பாறை அருகே வனப்பகுதியில் எலும்புக்கூடு கண்டெடுக்கப்பட்டது. டிசம்பர் 24ஆம் தேதி காலை காயாமலை வனப்பகுதியில் வனத்துறையினர் ரோந்து சென்றபோது இந்த எலும்புக்கூடு கண்டறியப்பட்டது. மலையாண்டி சாமி கோவில் அருகே முட்புதர்களுக்கு நடுவே எலும்புக்கூடும் சேலைகளும் கிடந்தன. அங்கிருந்த ஒரு சிறிய பையில் காகிதத்தில் மொபைல் எண்கள் எழுதப்பட்டிருந்தன. அந்த எண்ணில் தொடர்பு கொண்டு விசாரித்தபோது, இறந்தவர் 75 வயது சின்னம்மாள் என தெரியவந்தது. இவர் இரண்டு மாதங்களுக்கு முன் காணாமல் போனவர். புதுக்கோட்டை மாவட்டம், இலுப்பூர் அருகே உள்ள காட்டுப்பட்டியைச் சேர்ந்தவர். புத்தாநத்தம் போலீசார் வழக்குப் பதிந்து விசாரிக்கின்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 மணப்பாறை அருகே வனப்பகுதியில் மூதாட்டியின் எலும்புக்கூடு கண்டெடுப்பு\n📅 இவர் இரண்டு மாதங்களுக்கு முன் காணாமல் போனவர். புதுக்கோட்டை மாவட்டம், இலுப்பூர் அருகே உள்ள காட்டுப்பட்டியைச் சேர்ந்தவர்.\n👮 புத்தாநத்தம் போலீசார் வழக்குப் பதிந்து விசாரிக்கின்றனர்.\n\n📰 முழு விவரம்:\nமணப்பாறை அருகே காவல்காரன்பட்டியில் உள்ள காயாமலை வனப்பகுதியில் மூதாட்டியின் எலும்புக்கூடு கண்டெடுக்கப்பட்டது. டிசம்பர் 24ஆம் தேதி காலை வனத்துறையினர் ரோந்து சென்றபோது, மலையாண்டி சாமி கோவில் அருகே முட்புதர்களுக்கு நடுவே எலும்புக்கூடும் சேலைகளும் கிடப்பதைக் கண்டனர்.\n🎒 அங்கிருந்த ஒரு சிறிய பையில் காகிதத்தில் எழுதப்பட்டிருந்த மொபைல் எண்ணில் தொடர்பு கொண்டு விசாரித்தபோது, இறந்தவர் 75 வயது சின்னம்மாள் என தெரியவந்தது.\n\nManapparai forest skeleton of missing elderly woman found | Trichy news\n📍 மணப்பாறை, திருச்சி மாவட்டம் | 24 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Manapparai #TrichyNews #திருச்சி",
+   "prompts": "Two forest department staff in green uniform and police in khaki stand at the edge of a rocky hill forest in Kaayamalai near Manapparai, Trichy district, carefully examining the ground in the morning sun. Between dry thorny scrub bushes lie a few faded old cotton sarees, one of them deep red with a yellow border, next to a small cloth bag. The hill rises behind them, with grey boulders and a small shrine roof visible on the slope. The officers are seen from behind and far away, their backs to the camera, leaving the scene calm and respectful. Light is soft morning sunlight with a clear pale-blue sky and a few clouds, giving muted but still sharp, natural tones. Professional DSLR, 35 mm lens, eye level, the sarees and bushes large and in the centre, a clean dry-grass foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close detail of a crumpled old cotton saree in faded red and yellow lying among dry thorny bushes on the rocky forest floor of Kaayamalai hill near Manapparai, with a small cloth bag beside it and a few fallen dry leaves. A gloved hand in khaki from a police officer enters the frame at the far edge, out of focus, holding a small paper. Behind the bushes, grey boulders of the hill climb into the soft morning light under a clear blue sky. The mood is sombre and restrained, with muted natural colours and sharp detail. Professional DSLR, 35 mm, slightly high angle, the saree large and in the centre, a clean foreground of dry grass. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamalar.com/news/tamil-nadu-district-news-trichirappalli/missing-woman-s-skeleton-found/4412563",
+   "published": "2026-12-24T20:23:04+05:30",
    "verification": "DRAFT (anthropic/claude-haiku-5-5) - fact-check: no problems found",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 11 attempt(s), 0 validator problem(s)",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 0 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261224/ecbd9f44af3922e8.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261224/2dd1346fab2bf2c1.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261224/f2af89a8709f8861.jpg#ai"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261224/9b9411d36c9ff85b.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261224/f6d654d1917ac1cc.jpg#ai"
+   ]
+  },
+  {
+   "tamil_headline": "திருச்சி மாநகராட்சி: கரும்புள்ளி இடம் இப்போது செல்ஃபி பாயிண்ட்",
+   "english_headline": "Trichy corporation turns garbage blackspot into selfie point; public welcomes the cleanup",
+   "category": "Civic Issues",
+   "location": "Trichy city, Trichy district",
+   "importance": "Medium",
+   "scope": "local",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "நகர அழகுபடுத்தல்",
+    "loc": "திருச்சி மாநகரம்",
+    "hl1": "திருச்சியில் செல்ஃபி பாயிண்ட்",
+    "hl2": "மக்கள் வரவேற்பு",
+    "slides": [
+     {
+      "title": "என்ன மாற்றம்?",
+      "lines": [
+       "கண்களுக்கு உறுத்தலாக இருந்த இடம் இப்போது செல்ஃபி பாயிண்ட்",
+       "குப்பை கொட்டப்பட்ட கரும்புள்ளி நிரந்தரமாக அகற்றப்பட்டது",
+       "சுற்றுச்சூழல் மற்றும் பொது இடம் பாதுகாக்கப்பட்டது"
+      ]
+     },
+     {
+      "title": "எப்படி மாற்றினர்?",
+      "lines": [
+       "கழிவுகள் முழுமையாக அகற்றி தரைத்தளம் சமப்படுத்தப்பட்டது",
+       "சுவர்களில் வண்ண ஓவியங்கள், செடிகள், நவீன வடிவமைப்பு",
+       "மாலை, இரவிலும் பாதுகாப்பாக வர மின்விளக்கு வசதி"
+      ]
+     },
+     {
+      "title": "மக்கள் வரவேற்பு",
+      "lines": [
+       "குடும்பத்தினர், இளைஞர்கள் புகைப்படம் எடுக்கும் இடம்",
+       "அழகான இடத்தில் மீண்டும் குப்பை கொட்ட மக்கள் தயங்குகின்றனர்",
+       "தொடர் பராமரிப்பு, மக்கள் ஒத்துழைப்பு அவசியம்"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "திருச்சியில் கண்களுக்கு உறுத்தலாக இருந்த குப்பைக் கரும்புள்ளி இப்போது செல்ஃபி பாயிண்ட். திருச்சி மாநகராட்சி குப்பைகளை முழுமையாக அகற்றித் தரைத்தளத்தைச் சமப்படுத்தியது. சுவர்களில் வண்ண ஓவியங்கள், செடிகள், நவீன வடிவமைப்புகள் அமைக்கப்பட்டன. மாலை மற்றும் இரவிலும் பாதுகாப்பாக வர மின்விளக்கு வசதிகள் ஏற்படுத்தப்பட்டுள்ளன. குடும்பத்தினரும் இளைஞர்களும் இங்கு புகைப்படம் எடுக்கின்றனர். இதனால் நகரவாசிகள் வரவேற்பு தெரிவிக்கின்றனர். அழகான இடத்தில் மீண்டும் குப்பை கொட்ட மக்களே தயங்குகின்றனர். தொடர் கண்காணிப்பும் பராமரிப்பும் அவசியம் என்று மாநகராட்சி வலியுறுத்துகிறது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🏙️ திருச்சியில் கரும்புள்ளி இப்போது செல்ஃபி பாயிண்ட்!\n\n📰 முழு விவரம்:\nதிருச்சி மாநகராட்சி, மக்கள் அதிகம் கூடும் சாலை ஓரங்கள் மற்றும் பொது இடங்களில் குப்பை கொட்டப்பட்டு உருவாகும் கரும்புள்ளிகளை நிரந்தரமாக அகற்றி, அவற்றைப் பொதுமக்கள் பயன்படுத்தும் அழகிய இடங்களாக மாற்றும் திட்டத்தை மேற்கொண்டு வருகிறது.\nஅதன் ஒரு பகுதியாக, கண்களுக்கு உறுத்தலாகவும் சுகாதாரக் கேடாகவும் இருந்த இடம் தற்போது செல்ஃபி பாயிண்ட்டாக மாற்றப்பட்டுள்ளது.\nமுன்பு பராமரிப்பின்மையாலும் கழிவுகளாலும் பொதுமக்கள் தவிர்த்துச் சென்ற இடம், இப்போது தூய்மையாகவும் வண்ணமயமாகவும் உள்ளது. முன்பு துர்நாற்றமும் சுகாதாரக் குறைபாடுகளும் இருந்தன; தற்போது சுத்தமான நடைபாதையும் பாதுகாப்பான சூழலும் உள்ளன.\nமுதற்கட்டமாக, தேங்கியிருந்த கழிவுகள் முழுமையாக அகற்றப்பட்டு, தரைத்தளம் சமப்படுத்தித் தூய்மைப்படுத்தப்பட்டது.\nசுவர்கள் மற்றும் சுற்றுப்பகுதிகளில் கண்கவர் வண்ண ஓவியங்கள், செடிகள், நவீன வடிவமைப்புகள் அமைக்கப்பட்டன.\nமாலை மற்றும் இரவு நேரங்களிலும் பொதுமக்கள் பாதுகாப்பாக வந்து புகைப்படம் எடுக்கும் வகையில் போதிய மின்விளக்கு வசதிகள் ஏற்படுத்தப்பட்டுள்ளன.\nகுடும்பத்தினரும் இளைஞர்களும் புகைப்படம் எடுக்கும் இடமாகவும், மாலை நடைப்பயிற்சி செய்வோர் சற்று நேரம் ஓய்வெடுக்கும் பகுதியாகவும் இது மாறியுள்ளது.\nதிருச்சி, ஸ்ரீரங்கம், மலைக்கோட்டை போன்ற சுற்றுலாத் தலங்களுக்கு வருவோருக்கு நகரின் நேர்மறையான பிம்பத்தை உருவாக்க இது உதவுகிறது.\nஇடம் அழகாக மாற்றப்பட்டதால் மீண்டும் குப்பை கொட்டப் பொதுமக்களே தயங்குகின்றனர்.\nநீண்ட காலப் பலனுக்கு வழக்கமான கண்காணிப்பு, செடிகளுக்கு நீர் ஊற்றுதல், பழுதடையும் மின்விளக்குகளை உடனடியாகச் சரிசெய்தல், பொதுமக்களின் ஒத்துழைப்பு ஆகியவை தொடர வேண்டும்.\n\nTrichy garbage blackspot turned selfie point | Trichy news\n📍 திருச்சி மாநகரம், திருச்சி மாவட்டம் | 24 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Srirangam",
+   "prompts": "A clean, freshly painted roadside wall in Trichy city, where a former garbage heap has been turned into a colourful selfie point. In the centre, a young couple in bright sarees and a family with a small child stand near the wall, seen from behind and slightly far away, smiling toward the mural. Bright morning sun falls on the vivid murals in red, yellow, blue and green, with potted plants and a neat paved footpath in the foreground. A few two-wheelers and an autorickshaw are parked neatly at the kerb. The air is calm and cheerful, with a clear deep-blue sky and a few clouds. Shot as a professional DSLR photo at 35 mm, eye level, with the main subject large and centred and a clean simple foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail of a freshly painted wall section where garbage once piled up, now decorated with a vivid colourful mural of flowers and geometric patterns. Potted green plants sit at the base on a levelled, swept floor, and a small modern lamp post stands beside the wall, ready for evening use. The paint is bright and crisp, with strong light and shadow across the textured surface, and no lettering anywhere. Soft golden-hour light from the side creates rich, natural colours. Shot as a professional DSLR photo at 35 mm, eye level, with the wall and plants large and centred over a clean foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://tamil.samayam.com/tamil-nadu/tiruchirappalli/tiruchi-corporation-eyesore-transformed-into-selfie-point-beautification-detailed-report/articleshow/137023547.cms",
+   "published": "2026-12-24T22:53:01+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): 1 ('குறிப்பாக, மக்கள் அதிகம் கூடும் சாலை ஓரங்கள் மற்றும் பொது இட'); 2 ('மாற்றத்தின் முக்கிய அம்சங்கள் அம்சம் முந்தைய நிலை தற்போதைய ந'); 3 ('இரவு நேர விளக்கு வசதி: மாலை மற்றும் இரவு நேரங்களிலும் பொதுமக'); 4 ('குடும்பப் பொழுதுபோக்கு: மாலை நேரங்களில் நடைப்பயிற்சி மேற்கொள')",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261224/b7e59be0e037ae92.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261224/c4d86ecfb998b6d9.jpg#ai"
+   ]
+  },
+  {
+   "tamil_headline": "மன்னார்குடி: வறட்சி பட்டியலில் திருச்சி உள்பட 7 மாவட்டங்கள் சேர்க்க கோரிக்கை",
+   "english_headline": "Mannargudi: farmers' body demands adding Trichy and 6 other districts to drought-hit list",
+   "category": "Weather & Agriculture",
+   "location": "Mannargudi, Tiruvarur district",
+   "importance": "Medium",
+   "scope": "district",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "வறட்சி பாதிப்பு",
+    "loc": "மன்னார்குடி",
+    "hl1": "வறட்சி பட்டியலில் சேர்க்க கோரிக்கை",
+    "hl2": "7 மாவட்டங்கள் விடுபட்டதாக",
+    "slides": [
+     {
+      "title": "என்ன கோரிக்கை?",
+      "lines": [
+       "திருச்சி உள்பட 7 மாவட்டங்களை வறட்சி பட்டியலில் சேர்க்க",
+       "பி.ஆர். பாண்டியன் அறிக்கையில் கோரிக்கை வைத்துள்ளார்",
+       "முதல்வர் 24 மாவட்டங்களை வறட்சி பாதித்த மாவட்டங்களாக"
+      ]
+     },
+     {
+      "title": "விடுபட்ட",
+      "lines": [
+       "திருச்சி, ராமநாதபுரம், சிவகங்கை, விருதுநகர் விடுபட்டுள்ளன",
+       "தூத்துக்குடி, திருநெல்வேலி, தென்காசியும் விடுபட்டுள்ளன",
+       "மிளகாய் உள்ளிட்ட தோட்டக்கலைப் பயிர்களும் அழிந்துள்ளன"
+      ]
+     },
+     {
+      "title": "அரசுக்கான கோரிக்கை",
+      "lines": [
+       "ஆயிரம் கோடி ரூபாய் முதற்கட்ட நிதி ஒதுக்கப்பட்டுள்ளது",
+       "முதல்வர் நேரில் பார்வையிட வேண்டும் என கோரப்பட்டுள்ளது"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "மன்னார்குடியில் வறட்சி பட்டியலில் திருச்சி உள்பட 7 மாவட்டங்கள் விடுபட்டுள்ளதாக புகார். தமிழக முதல்வர் அறிவித்துள்ள வறட்சி பாதித்த 24 மாவட்டங்களில் திருச்சி இடம்பெறவில்லை. பி.ஆர். பாண்டியன் இதற்காக அறிக்கை வெளியிட்டுள்ளார். ராமநாதபுரம், சிவகங்கை, விருதுநகர், தூத்துக்குடி, திருநெல்வேலி, தென்காசி மாவட்டங்களும் விடுபட்டுள்ளன. இந்த மாவட்டங்களில் பெரும் அளவில் வறட்சி பாதிப்பு ஏற்பட்டுள்ளதாக அவர் கூறியுள்ளார். மிளகாய் உள்ளிட்ட தோட்டக்கலைப் பயிர்களும் அழிந்துள்ளன. முதல்வர் பட்டியலை மறுபரிசீலனை செய்து விடுபட்ட மாவட்டங்களைச் சேர்க்க வேண்டும் என அவர் கோரியுள்ளார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🌾 மன்னார்குடியில் வறட்சி பட்டியலில் திருச்சி சேர்க்க கோரிக்கை\n📌 பாதிக்கப்பட்ட பயிர்களின் பரப்பு, இழப்பீடு விவரங்கள் அறிக்கையில் இடம்பெறவில்லை என அவர் குறிப்பிட்டுள்ளார்.\n👮 மத்திய அரசுக் குழு பார்வையிட்டு பட்டியலை இறுதிப்படுத்தி நிதி வழங்க வேண்டும் என கோரப்பட்டுள்ளது.\n\n📰 முழு விவரம்:\nதமிழக முதல்வர் வறட்சி பாதித்த 24 மாவட்டங்களை அறிவித்துள்ளார். ஆயிரம் கோடி ரூபாய் முதற்கட்ட நிதியாக ஒதுக்கப்பட்டுள்ளது. வைகை பாசனப் பகுதியில் மதுரை மட்டும் சேர்க்கப்பட்டுள்ளது. திருச்சி, ராமநாதபுரம், சிவகங்கை, விருதுநகர், தூத்துக்குடி, திருநெல்வேலி, தென்காசி மாவட்டங்கள் விடுபட்டுள்ளதாக தமிழ்நாடு அனைத்து விவசாயிகள் சங்கங்களின் ஒருங்கிணைப்புக் குழுத் தலைவர் பி.ஆர். பாண்டியன் கூறியுள்ளார். இந்த மாவட்டங்களில் பெரும் அளவில் வறட்சி பாதிப்பு ஏற்பட்டுள்ளதாகவும், மிளகாய் உள்ளிட்ட தோட்டக்கலைப் பயிர்கள் அழிந்துள்ளதாகவும் அவர் தெரிவித்துள்ளார்.\n\nTrichy left out of drought-hit list | Trichy news\n📍 மன்னார்குடி, திருவாரூர் மாவட்டம் | 24 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #வறட்சி #திருச்சி",
+   "prompts": "A group of Tamil farmers in white veshti and checked shirts stand together on a dry, cracked paddy field outside Mannargudi in Tiruvarur district, holding a printed statement as they listen to their leader speak, seen from behind at a distance. The field is parched brown with deep cracks in the earth and withered, yellowing paddy stalks bent low, a dry irrigation channel running along one edge with a few rows of dead chilli plants in the foreground. Behind them are tall green coconut palms and a distant line of village houses with red-tiled roofs under a bright late-morning sun in a clear deep-blue sky with a few soft clouds. The colours are rich and natural: the golden-brown earth, the green palm fronds, the vivid saffron and maroon of the farmers' towels. The mood is serious but dignified, with crisp detail and strong light and shadow. Shot on a professional DSLR, 35 mm, eye level, the group in the centre of the frame and a clean simple foreground of cracked earth. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of cracked, dry farmland soil in the Mannargudi delta, with deep fissures splitting the dark earth into plates and a few shrivelled, withered chilli plants with drooping brown leaves and small dried fruit in the middle of the frame. A pair of worn farmer's hands rests in the soil at the edge of the frame, seen from behind and slightly blurred. Beyond the field, a dry irrigation channel with a thin trickle of water and a row of green paddy stubble. Bright warm midday sunlight casts sharp shadows across the cracks, with a clear deep-blue sky above. Natural, vivid earth tones with crisp texture detail, a sober and respectful mood. Shot on a professional DSLR, 35 mm, slightly high angle, the withered plants large and centred with a clean foreground of dry soil. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamani.com/all-editions/edition-nagapattinam/thiruvarur/2026/Dec/23/include-7-districts-including-tiruchy-in-the-drought-affected-list-and-announce-it",
+   "published": "2026-12-24T04:47:45+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script must tell how the story ENDED, as the article's last lines say ('‘வறட்சி பாதிப்பு பட்டியலில் திருச்சி உள்பட 7 மாவட்டங்களை இணைத்து அறிவிக்க வேண்டும்’') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown; numbers not found in the article: 6; hl1 (the first headline on screen) must name the place 'மன்னார்குடி', e.g. 'மன்னார்குடி: ...' or 'மன்னார்குடி-இல் ...' - viewers share news of their own area; caption misses facts of the article (put every one in 📰 முழு விவரம்): 23 ('23: தமிழக முதல்வா் அறிவித்துள்ள வறட்சியால் பயிா் பாதிப்பு பட'); 7 ('23: தமிழக முதல்வா் அறிவித்துள்ள வறட்சியால் பயிா் பாதிப்பு பட'); 7 ('‘வறட்சி பாதிப்பு பட்டியலில் திருச்சி உள்பட 7 மாவட்டங்களை இணை'); known issue meta_article: cards talks about the article instead of the news ('விவரங்கள் வெளியிடப்படவில்லை') - rewrite so it does not happen again",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 5 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1798139310/trichy360/r2kuo1vu2aeyw1jekhhq.jpg#ai",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1798139313/trichy360/ybcbgzxq2xoyoqza2xf4.jpg#ai"
    ]
   }
  ]
