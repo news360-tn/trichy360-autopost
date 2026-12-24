@@ -45,7 +45,8 @@
    "alts": [
     "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/24/two-arrested-for-selling-narcotic-pills-4"
    ],
-   "listed_at": "2026-12-24T08:25:51.176420+05:30"
+   "listed_at": "2026-12-24T08:25:51.176420+05:30",
+   "picked_at": "2026-12-24T08:29:37.810794+05:30"
   },
   "C9353083": {
    "id": "C9353083",
@@ -57,7 +58,8 @@
    "category": "குற்றம்",
    "score": 12.25,
    "power_cut": false,
-   "listed_at": "2026-12-24T08:25:51.176420+05:30"
+   "listed_at": "2026-12-24T08:25:51.176420+05:30",
+   "picked_at": "2026-12-24T08:29:37.810800+05:30"
   },
   "Cca9e276": {
    "id": "Cca9e276",
@@ -69,7 +71,8 @@
    "category": "குற்றம்",
    "score": 12.25,
    "power_cut": false,
-   "listed_at": "2026-12-24T08:25:51.176420+05:30"
+   "listed_at": "2026-12-24T08:25:51.176420+05:30",
+   "picked_at": "2026-12-24T08:29:37.810798+05:30"
   },
   "C7785eb1": {
    "id": "C7785eb1",
@@ -93,7 +96,8 @@
    "category": "ரயில்",
    "score": 6.9,
    "power_cut": false,
-   "listed_at": "2026-12-24T08:25:51.176420+05:30"
+   "listed_at": "2026-12-24T08:25:51.176420+05:30",
+   "picked_at": "2026-12-24T08:29:37.810797+05:30"
   },
   "C26e4bba": {
    "id": "C26e4bba",
@@ -117,7 +121,8 @@
    "category": "குற்றம்",
    "score": 6.25,
    "power_cut": false,
-   "listed_at": "2026-12-24T08:25:51.176420+05:30"
+   "listed_at": "2026-12-24T08:25:51.176420+05:30",
+   "picked_at": "2026-12-24T08:29:37.810801+05:30"
   }
  },
  "rounds": {
@@ -858,8 +863,31 @@
    ],
    "sent": false,
    "deadline": "2026-12-24T09:25:51.176420+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 3 of 6 by insights + 2 of a must topic",
+    "ids": [
+     "C67c2a03",
+     "C8d948cc",
+     "Cca9e276",
+     "C9353083",
+     "C26c920d"
+    ],
+    "topics": {
+     "C67c2a03": "crime",
+     "C8d948cc": "civic",
+     "Cca9e276": "crime",
+     "C9353083": "crime",
+     "C26c920d": "crime"
+    },
+    "at": "2026-12-24T08:29:37.810784+05:30"
+   },
+   "written": [
+    "C26c920d",
+    "C67c2a03",
+    "C8d948cc",
+    "C9353083",
+    "Cca9e276"
+   ]
   }
  },
  "retry": {},
