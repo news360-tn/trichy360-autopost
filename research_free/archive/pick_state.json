@@ -55,7 +55,8 @@
    "alts": [
     "https://www.dinakaran.com/district/tiruchirappalli/trichy-241226-2/amp"
    ],
-   "listed_at": "2026-12-24T12:33:38.001559+05:30"
+   "listed_at": "2026-12-24T12:33:38.001559+05:30",
+   "picked_at": "2026-12-24T12:36:39.440376+05:30"
   },
   "C4ec67f6": {
    "id": "C4ec67f6",
@@ -67,7 +68,8 @@
    "category": "குற்றம்",
    "score": 12.17,
    "power_cut": false,
-   "listed_at": "2026-12-24T12:33:38.001559+05:30"
+   "listed_at": "2026-12-24T12:33:38.001559+05:30",
+   "picked_at": "2026-12-24T12:36:39.440374+05:30"
   },
   "C632e5ed": {
    "id": "C632e5ed",
@@ -80,7 +82,8 @@
    "score": 11.17,
    "power_cut": false,
    "late_listed": true,
-   "listed_at": "2026-12-24T12:33:38.001559+05:30"
+   "listed_at": "2026-12-24T12:33:38.001559+05:30",
+   "picked_at": "2026-12-24T12:36:39.440379+05:30"
   },
   "C5de7e65": {
    "id": "C5de7e65",
@@ -96,7 +99,8 @@
    "alts": [
     "https://www.dinakaran.com/district/tiruchirappalli/trichy-241226-1"
    ],
-   "listed_at": "2026-12-24T12:33:38.001559+05:30"
+   "listed_at": "2026-12-24T12:33:38.001559+05:30",
+   "picked_at": "2026-12-24T12:36:39.440377+05:30"
   },
   "C7818cda": {
    "id": "C7818cda",
@@ -109,7 +113,8 @@
    "score": 11.17,
    "power_cut": false,
    "late_listed": true,
-   "listed_at": "2026-12-24T12:33:38.001559+05:30"
+   "listed_at": "2026-12-24T12:33:38.001559+05:30",
+   "picked_at": "2026-12-24T12:36:39.440380+05:30"
   },
   "Ce4f3e15": {
    "id": "Ce4f3e15",
@@ -861,8 +866,31 @@
    ],
    "sent": false,
    "deadline": "2026-12-24T13:33:38.001559+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 3 of 6 by insights + 2 of a must topic",
+    "ids": [
+     "C4ec67f6",
+     "C52f81c9",
+     "C5de7e65",
+     "C632e5ed",
+     "C7818cda"
+    ],
+    "topics": {
+     "C4ec67f6": "crime",
+     "C52f81c9": "crime",
+     "C5de7e65": "crime",
+     "C632e5ed": "crime",
+     "C7818cda": "crime"
+    },
+    "at": "2026-12-24T12:36:39.440290+05:30"
+   },
+   "written": [
+    "C4ec67f6",
+    "C52f81c9",
+    "C5de7e65",
+    "C632e5ed",
+    "C7818cda"
+   ]
   }
  },
  "retry": {},
