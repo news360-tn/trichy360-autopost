@@ -77,7 +77,8 @@ def test_breaking_only_for_breaking_and_calm_is_quiet():
     assert "#flash{display:none !important}" in ND.CALM_CSS
 
 
-def test_one_design_for_every_news():
+@mock.patch.object(reel4, "news_look", return_value="box")      # owner 24 Dec: the header look alone takes turns (tests/test_two_looks_24dec.py)
+def test_one_design_for_every_news(_look):
     base = page(NEWS)
     for story, style in (("RN-1", "FULL"), ("RN-2", "D"), ("RN-3", "E")):
         assert page(dict(NEWS, style=style, story=story)).replace(story, "RN-7") == base

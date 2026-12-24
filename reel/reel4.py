@@ -826,6 +826,14 @@ def _cfg_all():
         return {}
 
 
+def news_look(spec):
+    """owner 24 Dec: "box" or "band" (newsdesign.LOOKS) for this news, by its number; a power cut keeps its own notice layout"""
+    num = story_number(spec)
+    if num is None:
+        num = sum(map(ord, str((spec or {}).get("story") or "")))
+    return newsdesign.look_for(num, _cfg_all().get("reel_looks"))
+
+
 def is_cut_news(spec):
     """the page's own power-cut test (poster/freshness.py; Namakkal / Rasipuram research_free/powercut_compat.py)"""
     try:
@@ -949,7 +957,7 @@ def build_html(spec, *a, **k):
             if items:
                 scripts += newsdesign.TICKER_JS.replace("__LIST__", json.dumps(items, ensure_ascii=False))
             scripts += newsdesign.ONE_IDEA_JS
-            css = newsdesign.HEAD_BOX_CSS + newsdesign.TICKER_LOW_CSS      # owner 23 Dec: the header in boxes, the ticker just above the name
+            css = newsdesign.LOOKS[news_look(spec)] + newsdesign.TICKER_LOW_CSS      # owner 24 Dec: two looks in turn (news_look); owner 23 Dec: the header in boxes, the ticker just above the name
     except Exception as e:
         print("news / power-cut layers skipped:", str(e)[:120])
     html_ = re.sub(r'(<div class="nm">[^<]*?)\s*(360)</div>', r'\1 <b>\2</b></div>', html_, count=1)      # owner 23 Dec: "360" in yellow
@@ -1553,7 +1561,8 @@ def _main_rest(spec, sents, texts, starts, ends, total, end_t, work, out_mp4, na
         V3.add_music = _am
     page = work / "reel4.html"
     page_html = live360.add(clock360.add(build_html(spec, shots, sents, caps, hook_end, end_t, total, R.PAGE)), spec)
-    print("reel design: A")
+    look = "cut" if is_cut_news(spec) else news_look(spec)
+    print("reel design:", look)
     page.write_text(page_html)
     if os.environ.get("PROMO_JSON"):      # owner 20 Nov: the approved sponsor ad (poster/promo.py chose it; never stops the reel)
         try:

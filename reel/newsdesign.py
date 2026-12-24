@@ -242,6 +242,29 @@ body::before{display:none}
 #pin{top:316px;background:#FFD233;color:#0A0A0A;border:0;border-radius:10px;box-shadow:0 3px 10px rgba(0,0,0,.3)}#pin .ic{color:#D7191F}
 #ailbl{top:324px}
 """
+# owner 24 Dec: the second look of a news reel, compared with the boxes above on real views - the earlier red band, improved: slimmer
+# (the photo gets the room), "360" in yellow, a bigger logo, the place and the news chip sitting on the band's yellow edge
+HEAD_BAND_CSS = """
+body::before{top:140px;height:196px;background:linear-gradient(180deg,#E3222B 0%,#D7191F 45%,#B31218 100%);box-shadow:0 10px 24px rgba(0,0,0,.3)}
+#hdr{top:158px}
+#hdr .nm{font-size:62px;line-height:1.1;text-shadow:0 3px 0 rgba(0,0,0,.25)}#hdr .nm b{color:#FFD233;font-weight:800}
+#hdr .tag{border:0;border-radius:8px;padding:9px 16px 3px}
+#hdr .sub{margin-top:4px;gap:22px;font-size:38px;text-shadow:none}
+#plogo{top:158px;width:124px;height:124px}
+#pin{top:308px;background:#fff;border:0;border-left:14px solid #D7191F;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+#lvbrk.row{border:0;border-radius:6px;background:#D7191F;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.35)}#lvbrk.row i{background:#FFD233}
+#ailbl{top:314px;border:0;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+"""
+LOOKS = {"box": HEAD_BOX_CSS, "band": HEAD_BAND_CSS}
+
+
+def look_for(num, looks):
+    """the look of news number num: the looks of poster/config.json "reel_looks" take turns. One name in the list = every reel has it;
+    empty or unknown = the boxes. The turn slips by one every 4 news, so a look is never tied to the voice or headline-sound turns."""
+    on = [x for x in (looks if isinstance(looks, list) else []) if x in LOOKS] or ["box"]
+    return on[(num + num // 4) % len(on)]
+
+
 # owner 23 Dec: a long page name (கோயம்புத்தூர் 360), a long news word, a long source - the header rows never reach the logo:
 # their letters get a little smaller, the source line ends with "…"
 HEAD_FIT_JS = """<script>(function(){const f0=window.fitAll;window.fitAll=function(){if(f0)f0();try{
