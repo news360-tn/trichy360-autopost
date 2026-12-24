@@ -13,6 +13,8 @@ from pathlib import Path
 import inspect
 import unittest
 
+import pytest
+
 ROOT = Path(__file__).resolve().parent.parent
 for d in ("research_free", "poster", "reel"):
     sys.path.insert(0, str(ROOT / d))
@@ -23,6 +25,14 @@ import pcnews as N  # noqa: E402
 IST = P.IST
 RAW = json.loads((ROOT / "poster" / "pcpages.json").read_text(encoding="utf-8"))
 CFG = dict(RAW, news_daily_max=5, news_gap_min=120)      # owner 23 Dec: the slot / gap logic is checked at 5 a day; the live cap (10) is checked in the config test
+
+
+@pytest.fixture(autouse=True)
+def _own_state(monkeypatch, tmp_path):
+    """owner 23 Dec: under pytest too, every test has its own state folder (the live poster/pcpages_state was read AND written)"""
+    monkeypatch.setattr(P, "STATE_DIR", tmp_path / "state")
+    monkeypatch.setattr(N, "POSTED_DIR", tmp_path / "posted")
+    monkeypatch.setattr(P, "OUT", tmp_path / "out")
 
 
 def at(h, m=0, day=22):

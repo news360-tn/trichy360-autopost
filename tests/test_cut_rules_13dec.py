@@ -78,7 +78,8 @@ def test_validator_flags_a_list_cut_in_two_and_the_fix_moves_the_extra_sentence_
     assert S.voice_ok(ok, groups) and S.move_gaps_after(ok, groups) == ok
 
 
-def test_long_47_area_day_is_split_by_substation_never_inside_a_list():
+def test_long_47_area_day_is_split_by_substation_never_inside_a_list(monkeypatch):
+    monkeypatch.setattr(S, "script_word_limit", lambda: 222)      # owner 22 Dec: the live limit is 400 words (one notice = one reel); the split rule itself is checked at the old 230
     mk = lambda tag, n: [f"{tag}{i} மேல் பாளையம் நகர்" for i in range(n)]      # three-word areas: 47 of them do not fit one reel
     subs = [_sub("முதல்", mk("அ", 22)), _sub("இரண்டாம்", mk("ஆ", 22)), _sub("மூன்றாம்", mk("இ", 25))]      # owner 20 Dec: 230-word reels - 69 areas still split
     block = {"day": datetime.date(2026, 12, 14), "time": ("காலை 10 மணி முதல் மாலை 3 மணி வரை", "காலை 10 – மாலை 3"), "subs": subs}

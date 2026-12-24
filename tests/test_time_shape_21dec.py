@@ -51,6 +51,8 @@ def env(monkeypatch, tmp_path):
     monkeypatch.setattr(post, "owner_ticked", lambda r: False)
     monkeypatch.setattr(post, "pages_of", lambda r: [post.PAGE])
     monkeypatch.setattr(post, "ig_recent", lambda p: [])
+    # owner 23 Dec: the news ages are measured on the simulated day, not on the real clock (these tests failed from 23 Dec on)
+    monkeypatch.setattr(post, "age_hours", lambda r: (at(10) - post.filed_at(r)).total_seconds() / 3600)
     return monkeypatch
 
 

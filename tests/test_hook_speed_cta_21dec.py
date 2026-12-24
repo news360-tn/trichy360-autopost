@@ -69,7 +69,7 @@ def test_news_voice_is_read_faster_and_stays_clear():
     assert rate == "+15%" and CFG["reel_voice"]["pitch"] == "+4Hz"
     assert 8 <= int(rate.strip("%")) - 5 <= 12 + 2      # +8..+12 % over the old +5 % (a 1.095x faster voice)
     assert reel4.safe_rate("+15%") == "+15%" and reel4.safe_rate("+90%") == "+30%" and reel4.safe_rate("-60%") == "-20%" and reel4.safe_rate("fast") == "+8%"
-    assert CFG["reel_max_seconds"] == 45 and CFG["power_cut"]["max_seconds"] == 88      # the limits stay
+    assert CFG["reel_max_seconds"] == 45 and CFG["power_cut"]["max_seconds"] == 45      # owner 22 Dec: every reel 45 s at most, a power cut too
 
 
 def test_power_cut_script_is_short_enough_for_88_seconds():

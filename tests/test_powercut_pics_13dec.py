@@ -15,12 +15,14 @@ def test_pool_has_owner_pictures():
     assert len(P.pool()) >= 5
 
 
-def test_power_cut_gets_five_different_pictures():
+def test_power_cut_gets_five_different_pictures(monkeypatch):
+    monkeypatch.setattr(P, "enabled", lambda cfg_path=None: True)      # owner 22 Dec: own_pictures is off in config; the rules of the switch-on state are checked here
     pics = P.choose("RN-900")
     assert len(pics) == 5 and len(set(pics)) == 5
 
 
-def test_consecutive_stories_open_differently():
+def test_consecutive_stories_open_differently(monkeypatch):
+    monkeypatch.setattr(P, "enabled", lambda cfg_path=None: True)      # owner 22 Dec: own_pictures is off in config; the rules of the switch-on state are checked here
     firsts = [P.choose(f"RN-{n}")[0] for n in range(900, 905)]
     assert all(a != b for a, b in zip(firsts, firsts[1:]))
 
@@ -37,7 +39,13 @@ def _post(monkeypatch):
     return post, sent
 
 
+def test_switched_off_gives_no_owner_pictures(monkeypatch):
+    monkeypatch.setattr(P, "enabled", lambda cfg_path=None: False)
+    assert P.choose("RN-900") == []      # owner 22 Dec: each notice gets its own AI picture
+
+
 def test_power_cut_row_uses_owner_pictures(monkeypatch):
+    monkeypatch.setattr(P, "enabled", lambda cfg_path=None: True)      # owner 22 Dec: own_pictures is off in config; the rules of the switch-on state are checked here
     post, sent = _post(monkeypatch)
     assert post.owner_powercut_pictures(dict(CUT)) is True
     urls = sent[0][1]["images"]

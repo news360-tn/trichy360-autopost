@@ -289,6 +289,18 @@ def collect_pcpages(hist, now=None, pages=PC_PAGES):
             if st != "live":
                 print(page, "insights skipped:", st, why[:80])
                 continue
+            try:      # owner 23 Dec: followers of these pages too (the backend shows every page); the same daily file as Trichy
+                acc = pcpages._ig("GET", "me", tok, fields="followers_count,media_count")
+                fpath = os.path.join(HERE, "insights", "followers.json")
+                try:
+                    fol = json.load(open(fpath, encoding="utf-8"))
+                except Exception:
+                    fol = {}
+                if acc.get("followers_count") is not None and not os.environ.get("PYTEST_CURRENT_TEST"):
+                    fol.setdefault(now.astimezone(IST).date().isoformat(), {})[page] = {"followers": acc["followers_count"], "posts": acc.get("media_count")}
+                    json.dump(fol, open(fpath, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            except Exception as e:
+                print(page, "followers not read:", str(e)[:150])
             items = recent_media("me", tok, now=now, ig=pcpages._ig)
             reads = 0
             for i in items:

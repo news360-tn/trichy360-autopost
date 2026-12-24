@@ -110,6 +110,8 @@ def test_power_cut_caption_has_five_tags():
 
 def test_owner_pictures_used_even_with_ai_images(tmp_path, monkeypatch):
     import post
+    import powercut_pics
+    monkeypatch.setattr(powercut_pics, "enabled", lambda cfg_path=None: True)      # owner 22 Dec: off in config; checked here switched on
     pool = sorted((ROOT / "reel" / "assets" / "powercut").glob("*.jpg"))
     if not pool:
         return
