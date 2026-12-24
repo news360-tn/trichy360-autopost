@@ -88,34 +88,34 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-23 | `6b2429c` | Reels: header in separate boxes instead of the red band, ticker just above the profile name (power cuts get it too), cards and headline start on the header line, cleaner power-cut notice, long page names fit before the logo |
-| 2026-12-23 | `e7e0d52` | autofix: corrected held news |
-| 2026-12-23 | `b8ca7b9` | stories shared / Instagram pause |
-| 2026-12-23 | `851a913` | stories shared / Instagram pause |
-| 2026-12-23 | `e29ac98` | stories shared / Instagram pause |
-| 2026-12-23 | `61570d4` | stories shared / Instagram pause |
-| 2026-12-23 | `be47389` | stories shared / Instagram pause |
-| 2026-12-23 | `a21ac5e` | stories shared / Instagram pause |
-| 2026-12-23 | `7ab8df7` | stories shared / Instagram pause |
-| 2026-12-23 | `0ac2ce5` | stories shared / Instagram pause |
-| 2026-12-23 | `a0121c0` | stories shared / Instagram pause |
-| 2026-12-23 | `d5d4371` | autofix: corrected held news |
-| 2026-12-23 | `4625866` | stories shared / Instagram pause |
-| 2026-12-23 | `38e0a73` | powercut: notices written |
-| 2026-12-23 | `63a601a` | stories shared / Instagram pause |
-| 2026-12-23 | `c404eac` | stories shared / Instagram pause |
-| 2026-12-23 | `1742e1c` | stories shared / Instagram pause |
-| 2026-12-23 | `b63dfb5` | stories shared / Instagram pause |
-| 2026-12-23 | `b11362e` | stories shared / Instagram pause |
-| 2026-12-23 | `cf3e196` | stories shared / Instagram pause |
-| 2026-12-23 | `40611bf` | powercut: notices written |
-| 2026-12-23 | `8233d3e` | stories shared / Instagram pause |
-| 2026-12-23 | `7ed5e89` | stories shared / Instagram pause |
-| 2026-12-23 | `f4206df` | autofix: corrected held news |
-| 2026-12-23 | `8231ff3` | stories shared / Instagram pause |
-| 2026-12-23 | `650cb9d` | stories shared / Instagram pause |
-| 2026-12-23 | `950a391` | stories shared / Instagram pause |
-| 2026-12-23 | `33fb8f7` | stories shared / Instagram pause |
-| 2026-12-23 | `10e3d7b` | powercut: daily report |
-| 2026-12-23 | `9f45858` | powercut: notices written |
+| 2026-12-24 | `651afc1` | Tests follow the 22 Dec rules (45 s power cuts, own AI pictures, one notice one reel) and no longer depend on the date; followers of Madurai, Ranipet and Kallakurichi saved daily; tests never touch the live page state |
+| 2026-12-24 | `750ee9c` | stories shared / Instagram pause |
+| 2026-12-24 | `d38abc4` | pick: picked news saved |
+| 2026-12-24 | `904b8d0` | pick: list sent |
+| 2026-12-24 | `54a945b` | stories shared / Instagram pause |
+| 2026-12-24 | `447ec70` | stories shared / Instagram pause |
+| 2026-12-24 | `de77424` | powercut: notices written |
+| 2026-12-24 | `5953d56` | stories shared / Instagram pause |
+| 2026-12-24 | `e47894b` | stories shared / Instagram pause |
+| 2026-12-24 | `34e5600` | stories shared / Instagram pause |
+| 2026-12-24 | `5fc1e8b` | autofix: corrected held news |
+| 2026-12-24 | `f0b1ed7` | stories shared / Instagram pause |
+| 2026-12-24 | `0a31be9` | stories shared / Instagram pause |
+| 2026-12-24 | `b87b101` | stories shared / Instagram pause |
+| 2026-12-24 | `d97ab60` | powercut: notices written |
+| 2026-12-24 | `e763821` | stories shared / Instagram pause |
+| 2026-12-24 | `47e6ce3` | stories shared / Instagram pause |
+| 2026-12-24 | `d8f9b59` | stories shared / Instagram pause |
+| 2026-12-24 | `613fce2` | stories shared / Instagram pause |
+| 2026-12-24 | `f6b96b7` | stories shared / Instagram pause |
+| 2026-12-24 | `44a9065` | facebook RN-675 |
+| 2026-12-24 | `8257675` | posted RN-675 |
+| 2026-12-24 | `252112c` | stories shared / Instagram pause |
+| 2026-12-24 | `e3b309f` | powercut: notices written |
+| 2026-12-24 | `bdbcd37` | autofix: corrected held news |
+| 2026-12-24 | `19e343e` | stories shared / Instagram pause |
+| 2026-12-24 | `c4eeec8` | stories shared / Instagram pause |
+| 2026-12-24 | `6283e17` | facebook RN-676 |
+| 2026-12-24 | `ca13f4b` | posted RN-676 |
+| 2026-12-24 | `6544397` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
