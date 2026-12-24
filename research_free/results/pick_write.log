@@ -1,285 +1,59 @@
 held power cuts that never posted do not count as filed: ['RN-555', 'RN-565', 'RN-615']
-writing [N]: சிறுமிகளுக்கு பாலியல் கொடுமை: டீ மாஸ்டருக்கு ஆயுள் தண்டனை
-writing [N]: சாமிசிலை செயின் திருடியவர் கைது - Dinakaran
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-writing [N]: மாணவியிடம் செல்போன் பறிப்பு
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.6-flash
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.6-flash
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.5-flash
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.5-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, plea
-dead for this round: gemini/gemini-3-flash-preview
-fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, plea
-dead for this round: gemini/gemini-3-flash-preview
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
-too large for groq/openai/gpt-oss-120b - skipped for 30 min
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
-too large for groq/openai/gpt-oss-120b - skipped for 30 min
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
-too large for groq/qwen/qwen3.8-27b - skipped for 30 min
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
-too large for groq/qwen/qwen3.8-27b - skipped for 30 min
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
-too large for groq/openai/gpt-oss-20b - skipped for 30 min
-free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
-too large for groq/openai/gpt-oss-20b - skipped for 30 min
-free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 3 problems
-  POCSO news: a person is named (மணிகண்டன்) - name NOBODY (not the child, the family, the accused or a witness); say only the role: சிறுமி, மாணவி, உறவினர், இளைஞர், ஆசிரியர்
-  POCSO news: the place is told in detail (village / street / colony / school / hostel) - tell ONLY the town or city (or the police station's town), also in "location"
-  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~2763 tokens, model takes 4096 - not sent
-free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~2763 tokens, model takes 4096 - not sent
-ok gemini/gemini-3-flash-preview (9s)
-attempt 1 gemini/gemini-3-flash-preview: 1 problems
-  reel_script has 72 words; need 45-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-free models unavailable: no free model answered: every model is paused (gemini/gemini-3-flash-preview 21590s, gemini/gemini-3.6-flash 21589s, gem
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 4 problems
-  Draft says the theft was of the goddess idol's gold chain, but the article says the priest Subramanian is 62; reel_script says 'சுப்பிரமணியன் (62 வயது) புகார் அளித்தார்' which is consistent, but reel_script says 'கைது செய்யப்பட்டவரிடம்... விசாரணை' fine; however the slide 'சிலையில் இருந்து திருடப்பட்ட தங்கச் செயின் தொடர்பான' is an incomplete, ungrammatical sentence with no clear meaning
-  Reel_script first sentence says 'சாமி சிலையில் இருந்த தங்கத் தாலிச்செயின் திருடப்பட்டது' while the article says the chain was on the Amman (goddess) idol; this is a minor wording mismatch but 'சாமி சிலை' vs 'அம்மன் சிலை' is inconsistent with the source
-  Caption says 'டிசம்பர் 15ஆம் தேதி இரவு கோயிலைப் பூட்டிவிட்டு வீட்டிற்குச் சென்றார் பூசாரி சுப்பிரமணியன்' which mixes the priest's action into a sentence about the theft date, and the caption's 'நாள்' line says 'டிசம்பர் 15 இரவு முதல் டிசம்பர் 18 மாலை வரை' which is a period not stated as the theft period in the article
-  Reel_script says the chain was stolen from 'உறையூரில்' generally and omits that the temple is the Selva Mariamman temple in the first line, while the caption and slides name it; the omission is minor but the reel_script's first line is vague about location
-claude rewrite 1 anthropic/claude-haiku-5-5: 4 problems
-  fact-check: Draft says the theft was of the goddess idol's gold chain, but the article says the priest Subramanian is 62; reel_script says 'சுப்பிரமணியன் (62 வயது) புகார் அளித்தார்' which is consistent, but reel_script says 'கைது செய்யப்பட்டவரிடம்... விசாரணை' fine; however the slide 'சிலையில் இருந்து திருடப்பட்ட தங்கச் செயின் தொடர்பான' is an incomplete, ungrammatical sentence with no clear meaning
-  fact-check: Reel_script first sentence says 'சாமி சிலையில் இருந்த தங்கத் தாலிச்செயின் திருடப்பட்டது' while the article says the chain was on the Amman (goddess) idol; this is a minor wording mismatch but 'சாமி சிலை' vs 'அம்மன் சிலை' is inconsistent with the source
-  fact-check: Caption says 'டிசம்பர் 15ஆம் தேதி இரவு கோயிலைப் பூட்டிவிட்டு வீட்டிற்குச் சென்றார் பூசாரி சுப்பிரமணியன்' which mixes the priest's action into a sentence about the theft date, and the caption's 'நாள்' line says 'டிசம்பர் 15 இரவு முதல் டிசம்பர் 18 மாலை வரை' which is a period not stated as the theft period in the article
-  fact-check: Reel_script says the chain was stolen from 'உறையூரில்' generally and omits that the temple is the Selva Mariamman temple in the first line, while the caption and slides name it; the omission is minor but the reel_script's first line is vague about location
-ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 05 ('சிறுமிகளை பாலியல் வன்கொடுமை செய்த டீ மாஸ்டருக்கு ஆயுள் தண்டன'); 25 ('25 ஆயிரம் அபராதமும் விதித்து தீா்ப்பளித்தாா்.')
-ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
-  hl1 is 43 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  caption needs 5 hashtags (Instagram max), has 6
-ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
-  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
-  POCSO news: a person is named (மணிகண்டன்) - name NOBODY (not the child, the family, the accused or a witness); say only the role: சிறுமி, மாணவி, உறவினர், இளைஞர், ஆசிரியர்
-  reel_script has 73 words; need 49-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-proofread skipped: no free model answered: every model is paused (gemini/gemini-3-flash-preview 21575s, gemini/gemini-3.6-flash 21574s, gemini/gemini-3.5-flash 21575s, groq/openai/gpt-oss-120b 1775s, groq/qwen/qwen3.8-27b 1775s, groq/openai/gpt-oss-20b 1776s) - tried again in the next round
-viral: caption - திருச்சியில் சிறுமிகளுக்கு பாலியல் கொடுமை: ஆயுள் தண்டனை
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
-  hl2 is 29 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-  reel_script has 74 words; need 45-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail groq/allam-2-7b: groq allam-2-7b 400: {"error":{"message":"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' fo
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-free fact-check unavailable, using Claude: no free model answered: every model is paused (gemini/gemini-3-flash-preview 21572s, gemini/gemini-3
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 4 problems
-  The article gives the place as Trichy (Uraiyur) but the draft's reel_script, slides and caption say 'உறையூரில்' and 'உறையூர் போலீசார்' - these match the article, so no problem there; however the caption's 'நாள்' line says the theft was 'discovered' on 18 Dec, which is consistent with the article, so no issue.
-  The reel_script omits that the arrested man's name is Maruthaiya; this is an important fact (who was arrested) that is present in the article and included, so no omission, but the draft's reel_script says 'கைது செய்யப்பட்டார்' without an error.
-  The reel_script and caption say the pujari reported the theft (புகார் அளித்தார்); the article says the complaint was filed by the pujari on the basis of which police registered the case - consistent.
-  The article says the pujari is 'Subramanian (62)' and that the temple is 'Selva Mariamman temple' - the draft names 'செல்வ மாரியம்மன் கோயில்', which matches.
-claude rewrite 3 anthropic/claude-haiku-5-5: 4 problems
-  fact-check: The article gives the place as Trichy (Uraiyur) but the draft's reel_script, slides and caption say 'உறையூரில்' and 'உறையூர் போலீசார்' - these match the article, so no problem there; however the caption's 'நாள்' line says the theft was 'discovered' on 18 Dec, which is consistent with the article, so no issue.
-  fact-check: The reel_script omits that the arrested man's name is Maruthaiya; this is an important fact (who was arrested) that is present in the article and included, so no omission, but the draft's reel_script says 'கைது செய்யப்பட்டார்' without an error.
-  fact-check: The reel_script and caption say the pujari reported the theft (புகார் அளித்தார்); the article says the complaint was filed by the pujari on the basis of which police registered the case - consistent.
-  fact-check: The article says the pujari is 'Subramanian (62)' and that the temple is 'Selva Mariamman temple' - the draft names 'செல்வ மாரியம்மன் கோயில்', which matches.
+writing [N]: திருச்சி வாழை ஆராய்ச்சி நிறுவனத்தில் டிகிரி தகுதிக்கு வேலை வ
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~3025 tokens, model takes 4096 - not sent
-proofread skipped: no free model answered: groq allam-2-7b: prompt ~3025 tokens, model takes 4096 - not sent
-viral: voice send line, caption - உறையூர் கோயிலில் அம்மன் தாலிச்செயின் திருட்டு: ஒருவர் கைது
+fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+ok gemini/gemini-3.6-flash (36s)
+attempt 1 gemini/gemini-3.6-flash: 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1812 ('விண்ணப்பிக்கும் முறை: இந்த பணியிடங்களுக்கு விண்ணப்பிக்க விரு')
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-ok anthropic/claude-haiku-5-5
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
-  numbers not found in the article: 100
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok gemini/gemini-3.6-flash (31s)
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-proofread skipped: no free model answered: every model is paused (gemini/gemini-3-flash-preview 21566s, gemini/gemini-3.6-flash 21566s, gemini/gemini-3.5-flash 21566s, groq/openai/gpt-oss-120b 1766s, groq/qwen/qwen3.8-27b 1766s, groq/openai/gpt-oss-20b 1767s) - tried again in the next round
-viral: voice send line, caption - திருச்சியில் கல்லூரி மாணவியிடம் செல்போன் பறிப்பு: போலீசார் தேடி வருகின்றனர்
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+ok gemini/gemini-3.6-flash (46s)
+factcheck by gemini/gemini-3.6-flash: 0 problems
+attempt 2 gemini/gemini-3.6-flash: 0 problems
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok gemini/gemini-3.6-flash (31s)
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok anthropic/claude-haiku-5-5
-ok anthropic/claude-haiku-5-5
-ok anthropic/claude-haiku-5-5
+ok gemini/gemini-3.6-flash (45s)
+factcheck by gemini/gemini-3.6-flash: 0 problems
+proofread by gemini/gemini-3.6-flash: 0 problems
+viral: caption - திருச்சி வாழை ஆராய்ச்சி நிறுவனத்தில் வேலைவாய்ப்பு: மாதம் ரூ.30,000 சம்பளம்!
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-images made: 2 for 'Trichy court sentences tea master to lif'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261224-1237","first":"RN-682"}
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok gemini/gemini-3.6-flash (32s)
+imagegen: cloudflare black-forest-labs/flux-1-schnell 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like 
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+image match: False The image is AI-generated and does not show the actual ICAR National Research Centre for Banana (NRCB) campus in Trichy,
+image match: True The image illustrates young professionals walking with papers toward the ICAR National Research Centre for Banana buildi
+image match: False The photo is a generic image of hands holding a clipboard with documents, rather than an actual photo representing the I
+image match: False The image is a generic/AI-generated illustration of hands holding a document with pseudo-text, not an authentic photogra
+image match: False The photo shows a generic scene of four young adults sitting on a bench along a campus corridor, which does not depict t
+image match check unavailable: gemini-3.5-flash: 503 Server Error: Service Unavailable for url: https://generativelanguage.googleapis.com/v1beta/models
+images made: 3 for 'Job opportunity at ICAR National Researc'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261224-1644","first":"RN-687"}
 posting job started at once
-writing [N]: அம்மனின் நகையை திருடியவா் கைது
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~22612 tokens, model takes 4096 - not sent
-free models unavailable: no free model answered: groq allam-2-7b: prompt ~22612 tokens, model takes 4096 - not sent
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~2597 tokens, model takes 4096 - not sent
-free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~2597 tokens, model takes 4096 - not sent
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 2 problems
-  The reel_script and caption say the thief was 'மர்ம நபர்' (unknown person) and the reel says 'திருடிச் சென்றார்' but the article says a mystery person stole it; this is consistent, so not a problem. However, the reel_script says 'போலீசார் தொடர்ந்து விசாரணை நடத்துகின்றனர்' and slide 3 says 'திருட்டு நடந்த கோயில் பாதுகாப்பு குறித்து பக்தர்கள்' which is an invented detail: the article does not mention devotees or any discussion about temple security.
-  The slides_spec 'தற்போதைய நிலை' slide's second line about devotees and temple security is an invented detail not in the article.
-claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
-  fact-check: The reel_script and caption say the thief was 'மர்ம நபர்' (unknown person) and the reel says 'திருடிச் சென்றார்' but the article says a mystery person stole it; this is consistent, so not a problem. However, the reel_script says 'போலீசார் தொடர்ந்து விசாரணை நடத்துகின்றனர்' and slide 3 says 'திருட்டு நடந்த கோயில் பாதுகாப்பு குறித்து பக்தர்கள்' which is an invented detail: the article does not mention devotees or any discussion about temple security.
-  fact-check: The slides_spec 'தற்போதைய நிலை' slide's second line about devotees and temple security is an invented detail not in the article.
-images made: 2 for 'Thali chain stolen from Amman idol at Se'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261224-1237","first":"RN-683"}
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
-  slide 1 line 2 longer than 60 characters
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-images made: 2 for 'Phone snatched from college student in T'
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-free fact-check unavailable, using Claude: no free model answered: every model is paused (gemini/gemini-3-flash-preview 21522s, gemini/gemini-3
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261224-1238","first":"RN-684"}
-writing [N]: தூத்துக்குடி டு இலங்கை; ரூ.100 கோடி மதிப்பிலான கொக்கைன் பறிம
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~24252 tokens, model takes 4096 - not sent
-free models unavailable: no free model answered: groq allam-2-7b: prompt ~24252 tokens, model takes 4096 - not sent
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 3 problems
-  The article says the gold thali was stolen by an unidentified person and that the arrested man, ப. மருதையா, was arrested for the theft; the draft's reel_script states a definite arrest happened without the article's attribution, but more importantly the reel_script omits the arrested person's age (36), which is acceptable, yet the draft's slides_spec and reel_script say 'ஒருவர் மீது சந்தேகம்' (suspicion) and then 'நகையைத் திருடியதாகப் போலீசார் கைது செய்து விசாரிக்கின்றனர்' which is a garbled sentence: it says police arrested him for theft and are 'interrogating' while also claiming 'கைது செய்யப்பட்டவர் மீது விசாரணை தொடர்கிறது', mixing the arrest with the investigation status in an unclear way.
-  The reel_script's headline-level claim 'திருடியவர் கைது செய்யப்பட்டார்' (the thief was arrested) asserts guilt as fact, whereas the article only says he was arrested and is being questioned on suspicion of stealing the jewelry, a difference in meaning.
-  The caption's 'நகையைத் திருடியதாகப் புகாரில் கூறப்பட்ட' is fine, but the caption's date line 'டிசம்பர் 24, 2026' is the posting date and is not a problem; no other factual mismatch found in the caption.
-claude rewrite 3 anthropic/claude-haiku-5-5: 3 problems
-  fact-check: The article says the gold thali was stolen by an unidentified person and that the arrested man, ப. மருதையா, was arrested for the theft; the draft's reel_script states a definite arrest happened without the article's attribution, but more importantly the reel_script omits the arrested person's age (36), which is acceptable, yet the draft's slides_spec and reel_script say 'ஒருவர் மீது சந்தேகம்' (suspicion) and then 'நகையைத் திருடியதாகப் போலீசார் கைது செய்து விசாரிக்கின்றனர்' which is a garbled sentence: it says police arrested him for theft and are 'interrogating' while also claiming 'கைது செய்யப்பட்டவர் மீது விசாரணை தொடர்கிறது', mixing the arrest with the investigation status in an unclear way.
-  fact-check: The reel_script's headline-level claim 'திருடியவர் கைது செய்யப்பட்டார்' (the thief was arrested) asserts guilt as fact, whereas the article only says he was arrested and is being questioned on suspicion of stealing the jewelry, a difference in meaning.
-  fact-check: The caption's 'நகையைத் திருடியதாகப் புகாரில் கூறப்பட்ட' is fine, but the caption's date line 'டிசம்பர் 24, 2026' is the posting date and is not a problem; no other factual mismatch found in the caption.
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-proofread skipped: no free model answered: every model is paused (gemini/gemini-3-flash-preview 21519s, gemini/gemini-3.6-flash 21519s, gemini/gemini-3.5-flash 21519s, groq/openai/gpt-oss-120b 1719s, groq/qwen/qwen3.8-27b 1720s, groq/openai/gpt-oss-20b 1720s) - tried again in the next round
-viral: voice send line, caption - உறையூரில் அம்மன் தாலி திருட்டு: ஒருவர் கைது
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok anthropic/claude-haiku-5-5
-writing [N]: Water சென்னைக்கு செய்வதை போலவே திருச்சி, கரூர், புதுக்கோட்டை
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-free models unavailable: no free model answered: every model is paused (gemini/gemini-3-flash-preview 21511s, gemini/gemini-3.6-flash 21511s, gem
-ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 3 problems
-  hl1 is 46 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  hl2 is 29 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-  reel_script has 82 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
-  reel_script has 77 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
-  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  slides_spec.loc 'திருச்சி மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)
-ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
-  reel_script has 73 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
-  hl2 is 30 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-  reel_script has 78 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~3390 tokens, model takes 4096 - not sent
-proofread skipped: no free model answered: groq allam-2-7b: prompt ~3390 tokens, model takes 4096 - not sent
-viral: caption - தூத்துக்குடி இனிகோ நகரில் ரூ.100 கோடி கொக்கைன் பறிமுதல்
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~3857 tokens, model takes 4096 - not sent
-ok anthropic/claude-haiku-5-5
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
-  slides_spec.loc 'திருச்சி மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~3489 tokens, model takes 4096 - not sent
-proofread skipped: no free model answered: groq allam-2-7b: prompt ~3489 tokens, model takes 4096 - not sent
-viral: caption - திருச்சி, கரூர், புதுக்கோட்டையில் கல்குவாரி நீர் மூலம் குடிநீர் விநியோகம்
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-images made: 2 for 'Cocaine worth Rs 100 crore seized at Tut'
-ok anthropic/claude-haiku-5-5
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261224-1238","first":"RN-685"}
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-images made: 3 for 'Trichy, Karur, Pudukkottai to get drinki'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261224-1239","first":"RN-686"}
 earlier stories still waiting for images: []
 instagram check: 50 recent posts read from the page
 pick round: only the picked links are written (research_free/pick.py)
-manual link added (reserve): https://www.thanthitv.com/news/tamilnadu/following-the-model-used-for-chennai-the-tamil-nadu-government-is-now-extending-the-same-approach-to-trichy-karur-and-pudukkottai
-manual link added: https://www.vikatan.com/crime/from-thoothukudi-to-sri-lanka-cocaine-worth-rs-100-crore-seized-trichy-customs-officials-in-a-major-crackdown
-manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/24/person-who-stole-the-goddesss-jewellery-arrested
-manual link added: https://www.dinakaran.com/district/tiruchirappalli/trichy-241226-1/amp
-manual link added: https://www.dinakaran.com/district/tiruchirappalli/trichy-241226-2
-manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/24/sexual-abuse-of-minor-girls-life-imprisonment-for-tea-stall-worker
-candidate filter: collected=6
-to write: 6 Trichy district candidates (max 5 stories)
-round: top 5 of 6 candidates
-candidates waiting: 6 Trichy; time left 79 min
-try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
-try (N) manual=True: https://www.dinakaran.com/district/tiruchirappalli/trichy-24
-try (N) manual=True: https://www.dinakaran.com/district/tiruchirappalli/trichy-24
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})
+manual link added: https://tamil.indianexpress.com/education-jobs/trichy-icar-nrcb-recruitment-2026-for-young-professional-jobs-qualification-apply-online-12944486
+candidate filter: collected=1
+to write: 1 Trichy district candidates (max 1 stories)
+round: top 1 of 1 candidates
+candidates waiting: 1 Trichy; time left 79 min
+try (N) manual=True: https://tamil.indianexpress.com/education-jobs/trichy-icar-n
+auto images: 1 of 1 stories ({'pollinations': 6})
 posting job started at once
-try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 6})
-try (N) manual=True: https://www.vikatan.com/crime/from-thoothukudi-to-sri-lanka-
-NOT filed (N) அம்மனின் நகையை திருடியவா் கைது: duplicate after write
-try (N) manual=True: https://www.thanthitv.com/news/tamilnadu/following-the-model
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 8})
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 11})
-candidate loop ended: left 0, tried={'N': 6}, done={'N': 5}, time left 77 min
-filed: 5 Trichy district stories (target 5), reels only
+candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 72 min
+filed: 1 Trichy district stories (target 1), reels only
 queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":6,"updated":0} 
-stories: 5
+All News sheet: {"ok":true,"added":1,"updated":0} 
+stories: 1
