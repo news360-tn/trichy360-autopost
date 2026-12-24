@@ -1184,6 +1184,7 @@ def clean_caption(row):
             cap = re.sub(r"ஆதாரம்\s*[:\-\u2013\u2014]\s*", "", cap)
             continue
         cap = cap.replace(o, "")
+    cap = re.sub(r"(?<=\S) {2,}(?=\S)", " ", cap)      # owner 24 Dec: no gap where the paper's name was (RN-1456)
     lines = [l for l in cap.split("\n")]
     tags = [w for w in cap.split() if w.startswith("#")]
     if len(tags) > 30:

@@ -67,8 +67,13 @@ REDUP = {"விடிய", "மெல்ல", "மெதுவாக", "சி�
 _TWICE = re.compile(r"(?<![\u0B80-\u0BFF])([\u0B80-\u0BFF]{4,}) \1(?![\u0B80-\u0BFF])")
 
 
+# owner 24 Dec (Rasipuram RN-1456: 'பலகையும் வைக்கப்பட்டது வைக்கப்பட்டுள்ளது'): the same verb in two tenses side by side - the second one stays
+_TWO_TENSES = re.compile(r"(?<![\u0B80-\u0BFF])([\u0B80-\u0BFF]{3,})(து|ன|னர்|ார்) (\1ுள்ள\2)(?![\u0B80-\u0BFF])")
+
+
 def undouble(text):
     """'கைது செய்யப்பட்டார் செய்யப்பட்டார்.' -> 'கைது செய்யப்பட்டார்.' (a comma or full stop between the two words keeps both: a list)"""
+    text = _TWO_TENSES.sub(r"\3", text or "")
     return _TWICE.sub(lambda m: m.group(0) if m.group(1) in REDUP else m.group(1), text or "")
 
 
