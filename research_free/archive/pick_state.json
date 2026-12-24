@@ -70,7 +70,8 @@
    "alts": [
     "https://www.dinamalar.com/news/tamil-nadu-news/arudra-darshan-at-thiruvanaikaval-temple-maha-abhishekam-to-nataraja-the-great/4412378"
    ],
-   "listed_at": "2026-12-25T00:34:00.649788+05:30"
+   "listed_at": "2026-12-25T00:34:00.649788+05:30",
+   "picked_at": "2026-12-25T01:47:50.526542+05:30"
   }
  },
  "rounds": {
@@ -741,8 +742,19 @@
    ],
    "sent": false,
    "deadline": "2026-12-25T02:45:33.841303+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 3 of 1 by insights",
+    "ids": [
+     "C33bbeb8"
+    ],
+    "topics": {
+     "C33bbeb8": "temple"
+    },
+    "at": "2026-12-25T01:47:50.526531+05:30"
+   },
+   "written": [
+    "C33bbeb8"
+   ]
   }
  },
  "retry": {
