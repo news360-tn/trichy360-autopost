@@ -451,7 +451,7 @@ class page_rules:
 # quota was gone by morning, so not one news was ever written for the three pages. These pages use this SHORT prompt (the checks stay).
 WRITE = """You write Tamil local news for the Instagram page "{label}" ({en} district, {ta}). Use ONLY facts of the article. Natural, correct,
 modern Tamil (write ர், ூ normally). No newspaper / channel names, no links, no invented details. Every number exactly as the article's
-digits. Never name or identify a child or a victim of a sexual offence (no name, family, school, street or village).
+digits. Never write a date, number or age the article does not state. Never name or identify a child or a victim of a sexual offence (no name, family, school, street or village).
 Return ONLY one JSON object with these keys:
 "tamil_headline": Tamil, one complete sentence, 6-12 words, the town / village first, ends with what happened
 "english_headline": English, one line
