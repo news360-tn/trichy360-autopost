@@ -13,14 +13,6 @@
   "page": "trichy",
   "story": "RN-1",
   "error": "Instagram 17841473413980585/media: {'message': 'User access is restricted', 'type': 'OAuthException', 'code': 25, 'error_subcode': 2207050, 'is_transient': False, 'error_user_title': 'User is restricted', 'error_user_msg': 'The Instagram account is restricted.'}",
-  "next_try": "2026-12-12T17:29:01+00:00"
- },
- {
-  "at": "2026-12-12T17:19:01+00:00",
-  "platform": "Instagram",
-  "page": "trichy",
-  "story": "RN-1",
-  "error": "Instagram 17841473413980585/media: {'message': 'User access is restricted', 'type': 'OAuthException', 'code': 25, 'error_subcode': 2207050, 'is_transient': False, 'error_user_title': 'User is restricted', 'error_user_msg': 'The Instagram account is restricted.'}",
   "next_try": "2026-12-12T18:19:01+00:00"
  },
  {
@@ -2398,5 +2390,13 @@
   "story": "RN-670",
   "error": "upload refused (HTTP 400): {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
   "next_try": "2026-12-23T19:19:12+00:00"
+ },
+ {
+  "at": "2026-12-24T11:27:35+00:00",
+  "platform": "YouTube",
+  "page": "trichy",
+  "story": "",
+  "error": "YouTube login refused (401): {   \"error\": \"unauthorized_client\",   \"error_description\": \"Unauthorized\" }",
+  "next_try": "2026-12-24T11:37:35+00:00"
  }
 ]
