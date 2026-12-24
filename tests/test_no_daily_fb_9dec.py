@@ -1,5 +1,5 @@
 """owner 9 Dec ("Rasipalan and gold rate do not post facebook now stop that"): the daily rasipalan and gold rate no longer go to
-Facebook - no facebook.share call unless DAILY_FB=1 (no workflow sets it). Instagram, YouTube and the collab are not touched."""
+Facebook - no facebook.share call unless DAILY_FB=1 (owner 24 Dec: goldrate.yml, rasipalan.yml and post.yml set it - on Facebook again). Instagram, YouTube and the collab are not touched."""
 import re, sys, types, unittest
 from pathlib import Path
 from unittest import mock
@@ -49,9 +49,9 @@ class NoDailyFacebook(unittest.TestCase):
         fb = (ROOT / "poster" / "facebook.py").read_text(encoding="utf-8")
         self.assertIn('str(sid).startswith(("rasipalan", "goldrate")) and os.environ.get("DAILY_FB", "0") != "1"', fb)      # no retry either
 
-    def test_no_workflow_sets_it(self):
-        for wf in (ROOT / ".github" / "workflows").glob("*.yml"):
-            self.assertNotIn("DAILY_FB", wf.read_text(encoding="utf-8"), wf.name)
+    def test_only_the_daily_and_the_posting_workflow_set_it(self):      # owner 24 Dec: the rasipalan and the morning gold rate are on Facebook again
+        on = {wf.name for wf in (ROOT / ".github" / "workflows").glob("*.yml") if "DAILY_FB" in wf.read_text(encoding="utf-8")}
+        self.assertEqual(on, {"goldrate.yml", "rasipalan.yml", "post.yml"})
 
 
 if __name__ == "__main__":

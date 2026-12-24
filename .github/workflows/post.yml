@@ -63,8 +63,8 @@ env:
   YT_CLIENT_ID_TRICHY: ${{ secrets.YT_CLIENT_ID_TRICHY }}
   YT_CLIENT_SECRET_TRICHY: ${{ secrets.YT_CLIENT_SECRET_TRICHY }}
   YT_REFRESH_TOKEN_TRICHY: ${{ secrets.YT_REFRESH_TOKEN_TRICHY }}
-  DAILY_CAP: "17"      # owner 22 Dec: 17 normal news a day (was 21, owner 21 Dec; poster/config.json time_shape block caps add up to the same number), then up to DAILY_MAX only a power cut or a news our insights rate viral
-  DAILY_MAX: "25"      # owner 12 Dec: at most 25 news a day (after that only a power cut)
+  DAILY_CAP: "24"      # owner 24 Dec: 24 normal news a day on every district page (was 16-24 per page from 22 Dec; 21, owner 21 Dec; poster/config.json time_shape block caps add up to the same number), then up to DAILY_MAX only a power cut or a news our insights rate viral
+  DAILY_MAX: "25"      # owner 24 Dec: the same on every page. owner 12 Dec: at most 25 news a day (after that only a power cut)
   CITY_ONLY: "0"      # owner 31 Oct: the whole district (top 3 per round decides)
   POST_MAX_AGE_DAYS: "1"      # owner 13 Nov: today's and yesterday's news - the night's news waits for 08:00 and is never skipped
   DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '' }}
@@ -72,6 +72,7 @@ env:
   YT_NOW: ${{ github.event_name == 'workflow_dispatch' && inputs.youtube_now && '1' || '' }}
   PAUSED: ${{ vars.PAUSED }}
   DIRECT_UPLOAD: "auto"      # owner 21 Nov ("do not use Cloudinary"): reels and stories go to Instagram / Facebook as FILES once the page's Facebook token (FB_PAGE_ID_* / FB_TOKEN_*, with instagram_basic + instagram_content_publish) is set - until then the Cloudinary link as before. "0" switches it off.
+  DAILY_FB: "1"      # owner 24 Dec: the daily rasipalan and the morning gold rate go to Facebook again (a failed one is tried again here)
   FB_GAP_MIN: "90"      # owner 9 Dec: 90 minutes between Facebook news on this new page (60 kept Meta's 368 limit going)
   FB_URGENT_GAP_MIN: "60"      # owner 9 Dec: urgent news also keeps 60 minutes on Facebook (was 30)
   FB_TOP_PER_DAY: "8"      # owner 9 Dec: 8 Facebook news a day on this new page (was 20) - Meta limited it (368); urgent news still posts

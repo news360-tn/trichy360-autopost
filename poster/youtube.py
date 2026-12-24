@@ -40,10 +40,31 @@ def window(slot, now):
 
 
 def rank(cap):
+    import expired
     for score, rx in RANK:
+        if score == 3:      # owner 24 Dec: a power cut only when the HEADLINE says so
+            if expired.power_cut_strict(cap):
+                return score
+            continue
         if rx.search(cap or ""):
             return score
     return 0
+
+
+def important(cap):
+    """owner 24 Dec ("YouTube: important news only"), judged on the headline: a power cut, an alert (warning / heavy rain / flood / holiday /
+    traffic change: rank 2), or a topic this page's own insights show as must / urgent / best (research_free/learned.json)"""
+    import expired
+    head = expired.headline(cap)
+    if rank(head) >= 2:
+        return True
+    try:
+        import sys as _s, os as _o
+        _s.path.insert(0, _o.path.join(_o.path.dirname(__file__), "..", "research_free"))
+        import learned
+        return bool(learned.is_must(head) or learned.urgent_topic(head) or learned.topic(head) in (learned.load().get("best_topics") or []))
+    except Exception:
+        return False
 
 
 def views_weight(cap):

@@ -98,6 +98,9 @@ def room(st, now=None, c=None):
     done = news_today(st, now.date())
     if done >= int(cf["news_daily_max"]):
         return False, f"{done} news posted today (news_daily_max {cf['news_daily_max']})"
+    total, most = pcpages.total_today(st, now.date()), int(c.get("daily_max") or 10)
+    if total >= most:      # owner 24 Dec: 10 posts a day in all, power cuts and news together (a power cut still posts after them)
+        return False, f"{total} posts today with the power cuts (daily_max {most})"
     if not (cf["news_from_hour"] <= now.hour < cf["news_to_hour"]):
         return False, f"outside {cf['news_from_hour']:02d}:00-{cf['news_to_hour']:02d}:00 IST"
     if done >= allowed_by(now, c):
@@ -683,7 +686,7 @@ def run_news(key, p, c=None, dry=None, now=None, st=None):
             rec["errors"].append("instagram: " + str(e)[:200])
             log(f"{key}: news not posted to Instagram: {str(e)[:200]}")
         try:
-            if pcpages.creds(key) and pcpages.fb_room(st, c, now.date()) > 0:      # Facebook only inside the 10-a-day hard maximum (cuts + news)
+            if pcpages.facebook_on(key, c) and pcpages.fb_room(st, c, now.date()) > 0:      # Facebook only inside the 10-a-day hard maximum (cuts + news)
                 vid, link = pcpages.post_facebook(key, mp4, cap)
                 rec["fb"] = link or vid
         except Exception as e:

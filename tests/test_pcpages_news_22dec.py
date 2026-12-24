@@ -1,5 +1,5 @@
 """owner 22 Dec: Madurai / Ranipet / Kallakurichi also post IMPORTANT district news (poster/pcnews.py): at most news_daily_max (5) a day per page,
-spread over 06:00-22:00 IST with a gap, power cuts not counted; only important topics that are really about the district; never a duplicate of a
+spread over 06:00-22:00 IST with a gap, at most 10 posts a day with the power cuts (owner 24 Dec); only important topics that are really about the district; never a duplicate of a
 story already posted on any page; the posted reels are read by the nightly insights with page = the page key. No network, nothing is posted."""
 import datetime
 import importlib.util
@@ -121,11 +121,12 @@ def test_failed_posts_do_not_count():
     assert N.news_today(st, datetime.date(2026, 12, 22)) == 0
 
 
-def test_power_cuts_not_counted_in_news_cap_nor_gap():
+def test_power_cuts_count_in_the_days_ten_but_not_in_the_news_cap_nor_gap():      # owner 24 Dec: 10 posts a day in all
     cut = {"story": "MADURAI-PC-1", "day": "2026-12-22", "at": at(8, 50).isoformat(), "ig": "x", "fb": ""}
     st = {"posted": [cut] * 10, "news": []}
     assert N.news_today(st, datetime.date(2026, 12, 22)) == 0
-    assert N.room(st, at(9), CFG)[0] is True or N.room(st, at(9), CFG)[1] == ""
+    assert N.room({"posted": [cut] * 9, "news": []}, at(9), CFG) == (True, "")
+    assert not N.room(st, at(9), CFG)[0] and "daily_max" in N.room(st, at(9), CFG)[1]
     # and the cut counters still read only the cuts
     assert P.posted_today(st, datetime.date(2026, 12, 22)) == 10
     st["news"] = [rec(6, 5)]
@@ -274,6 +275,7 @@ def test_facebook_inside_ten_a_day_and_never_youtube(monkeypatch):
     monkeypatch.setattr(P, "creds", lambda key: ("pid", "tok"))
     monkeypatch.setattr(P, "post_facebook", lambda key, path, cap: fb.append(key) or ("v1", "https://fb/1"))
     today_cuts = [dict(rec(7), fb="https://fb/c", day="2026-12-22")] * 10      # 10 Facebook posts today already (cuts)
+    CFG = dict(globals()["CFG"], facebook=True, daily_max=99)      # owner 24 Dec: Facebook is off for these pages; its 10-a-day rule still works when it is on
     P.save_state("madurai", {"posted": today_cuts, "tries": {}})
     assert N.run_news("madurai", CFG["pages"]["madurai"], CFG, dry=False, now=at(10)) == 1
     assert fb == [] and len(posted) == 1      # Instagram yes, Facebook held by the 10-a-day maximum
@@ -374,3 +376,39 @@ def _wrap(fn):
 for _n, _f in list(globals().items()):
     if _n.startswith("test_") and callable(_f):
         setattr(PcNews, _n, _wrap(_f))
+
+
+# ---------------------------------------------------------------- owner 24 Dec: Instagram only, 10 posts a day in all, a power cut never missed
+def test_instagram_only_even_with_facebook_secrets(monkeypatch):
+    assert RAW["facebook"] is False and RAW["daily_max"] == 10
+    monkeypatch.setattr(P, "creds", lambda key: ("pid", "tok"))
+    assert not any(P.facebook_on(k, RAW) for k in RAW["pages"]) and P.facebook_on("madurai", dict(RAW, facebook=True))
+    posted, fb = [], []
+    fake_pipeline(monkeypatch, posted)
+    monkeypatch.setattr(P, "creds", lambda key: ("pid", "tok"))
+    monkeypatch.setattr(P, "post_facebook", lambda key, path, cap: fb.append(key) or ("v1", "https://fb/1"))
+    assert N.run_news("madurai", RAW["pages"]["madurai"], RAW, dry=False, now=at(10)) == 1
+    assert len(posted) == 1 and fb == []
+
+
+def test_ten_a_day_counts_power_cuts_and_news_together():
+    st = {"posted": [rec(7)] * 6, "news": [rec(8), rec(10), rec(12)]}
+    assert P.total_today(st, at(20).date()) == 9 and N.room(st, at(20), RAW)[0]
+    st["posted"].append(rec(13))
+    ok, why = N.room(st, at(20), RAW)
+    assert not ok and "daily_max 10" in why
+    assert P.total_today({"posted": [dict(rec(7), ig="", fb="")], "news": [rec(9, day=21)]}, at(20).date()) == 0      # failed / yesterday's: not counted
+
+
+def test_power_cut_posts_after_the_ten(monkeypatch):
+    now = P.now_ist()
+    row = dict(rec(7), at=now.replace(hour=0, minute=1).isoformat())
+    P.save_state("madurai", {"posted": [row] * 10, "news": [], "tries": {}})
+    monkeypatch.setattr(P, "gap_left", lambda *a, **k: 0)
+    monkeypatch.setattr(P, "notices", lambda *a, **k: [(now.date(), {}, [], {"url": "u"})])
+    monkeypatch.setattr(P, "stories", lambda *a, **k: [{"story_id": "MADURAI-PC-X", "headline_ta": "மின்தடை", "_subs": [], "_day": "d", "source": "s"}])
+    monkeypatch.setattr(P, "make_reel", lambda *a, **k: "r.mp4")
+    monkeypatch.setattr(P, "caption", lambda *a, **k: "c")
+    monkeypatch.setattr(P, "post_instagram", lambda *a: ("M", "https://ig/x"))
+    assert P.run_cuts("madurai", RAW, dry=False) == 1
+    assert P.load_state("madurai")["posted"][-1]["story"] == "MADURAI-PC-X"

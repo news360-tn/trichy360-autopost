@@ -129,17 +129,43 @@ def power_only():
     return bool(d.get("facebook"))
 
 
+IMPORTANT_NEWS = "only power cut, rasipalan, morning gold rate and important news on Facebook (owner 24 Dec)"
+
+
+def important_only():
+    """owner 24 Dec: config "important_news_only": {"facebook": true} - Facebook gets power cuts, the daily rasipalan, the morning gold rate
+    and IMPORTANT news (urgent / must topic at once, other news only with top Instagram views - share()), at most fb_daily_max a day; no
+    carousel and no afternoon gold update"""
+    if os.environ.get("FB_POWER_ONLY_OFF") == "1":      # the older tests check the normal rules (tests/conftest.py sets it)
+        return False
+    try:
+        d = json.loads((HERE / "config.json").read_text(encoding="utf-8")).get("important_news_only") or {}
+    except Exception:
+        return False
+    return bool(d.get("facebook"))
+
+
+def is_cut(rank, caption=""):
+    """a power cut news: the queue row says so (rank) or its headline does - never the body (owner 24 Dec)"""
+    import expired
+    return bool((rank or {}).get("power_cut") or expired.power_cut_strict(caption))
+
+
 def power_only_gate(sid, caption, rank=None, always=False):
-    """'' when this post may go to Facebook under the power-cut-only rule, else why not"""
-    if not power_only():
+    """'' when this post may go to Facebook under the power-cut-only rule (17 Dec) or the important-news rule (24 Dec), else why not"""
+    cuts_only = power_only()
+    if not cuts_only and not important_only():
         return ""
+    rule = POWER_ONLY if cuts_only else IMPORTANT_NEWS
     s = str(sid)
     if s.startswith("goldrate-pm"):
-        return POWER_ONLY + " - the gold rate goes once a day, in the morning"
+        return rule + " - the gold rate goes once a day, in the morning"
     if s.startswith(("rasipalan", "goldrate")):      # the daily rasipalan and the morning gold rate still go
         return ""
     if always:
-        return POWER_ONLY + " - no carousel"
+        return rule + " - no carousel"
+    if not cuts_only:      # the news itself is judged later: urgent / must topic at once, else by its Instagram views
+        return ""
     import expired
     if (rank or {}).get("power_cut") or expired.power_cut_strict(caption):
         return ""
@@ -164,6 +190,10 @@ def limited_gate(page, rank, always=False):
     day's number is not kept (no backlog for tomorrow); urgent news waits (the word 'limit' makes it wait)."""
     lim = limited()
     if not lim:
+        return ""
+    if always and lim.get("daily_posts"):      # owner 24 Dec: the daily rasipalan and the morning gold rate go on every page (carousels are refused before)
+        return ""
+    if is_cut(rank):      # owner 24 Dec: a power cut always goes, also after the day's number
         return ""
     if always:
         return IMPORTANT_ONLY + " (rasipalan / gold / carousel stay on Instagram)"
@@ -321,6 +351,11 @@ def top_news(rank):
 def news_posted_today(page, now=None):
     """owner 23 Nov: Facebook NEWS posts of TODAY (IST calendar day) - yesterday evening's posts and the daily rasipalan / gold rate
     do not use one of the day's 15"""
+    return posted_today(page, now, daily=False)
+
+
+def posted_today(page, now=None, daily=True):
+    """owner 24 Dec: every Facebook post of today (IST) - the rasipalan and the gold rate count in the day's 10; daily=False: the news only"""
     ist = dt.timezone(dt.timedelta(hours=5, minutes=30))
     today = (now or _now()).astimezone(ist).date()
     n = 0
@@ -328,7 +363,7 @@ def news_posted_today(page, now=None):
         try:
             d = json.loads(f.read_text(encoding="utf-8"))
             sid = str(d.get("story") or f.name)
-            if d.get("status") == "posted" and not sid.startswith(("rasipalan", "goldrate")) and \
+            if d.get("status") == "posted" and (daily or not sid.startswith(("rasipalan", "goldrate"))) and \
                     dt.datetime.fromisoformat(d.get("posted_at", "")).astimezone(ist).date() == today:
                 n += 1
         except Exception:
@@ -346,28 +381,30 @@ def _cfg_int(key, default):
 
 def daily_max():
     """owner 22 Dec: HARD maximum of Facebook news a day on one page (config "fb_daily_max", 10) - Facebook restricts new pages fast, so
-    Instagram may post 24 but Facebook never more than this, not even an urgent news or a power cut; 0 / FB_DAILY_MAX_OFF=1 = off"""
+    Instagram may post 24 but Facebook never more than this, not even an urgent news; 0 / FB_DAILY_MAX_OFF=1 = off.
+    owner 24 Dec: the 10 are all posts of the day (news + rasipalan + gold rate); only a power cut still posts after them"""
     if os.environ.get("FB_DAILY_MAX_OFF") == "1":      # the older tests check the earlier rules (tests/conftest.py sets it)
         return 0
     return _cfg_int("fb_daily_max", 10)
 
 
 def cut_reserve():
-    """owner 22 Dec: the last fb_cut_reserve (4) of the day's fb_daily_max slots are kept for power cuts - the 7th news of the day on is a power cut only"""
-    return min(_cfg_int("fb_cut_reserve", 4), max(0, daily_max() - 1))
+    """owner 22 Dec: the last fb_cut_reserve of the day's fb_daily_max slots are kept for power cuts. owner 24 Dec: 0 - a power cut posts
+    after the 10 too, so no slot has to be kept"""
+    return min(_cfg_int("fb_cut_reserve", 0), max(0, daily_max() - 1))
 
 
 def daily_max_gate(page, rank):
-    """'' or why not (owner 22 Dec): at the hard maximum nothing posts; in the last cut_reserve slots only a power cut. The word 'limit'
+    """'' or why not (owner 22 Dec): at the hard maximum only a power cut posts (owner 24 Dec: never missed). The word 'limit'
     makes the news wait (a normal news that waits past its freshness is dropped by too_old, as before)."""
     hmax = daily_max()
-    if not hmax:
+    if not hmax or is_cut(rank):
         return ""
-    n = news_posted_today(page)
+    n = posted_today(page)
     if n >= hmax:
-        return f"Facebook daily limit {hmax} reached on this page (config fb_daily_max) - nothing more today"
+        return f"Facebook daily limit {hmax} reached on this page (config fb_daily_max) - only a power cut today"
     res = cut_reserve()
-    if res and n >= hmax - res and not (rank or {}).get("power_cut"):
+    if res and n >= hmax - res:
         return f"Facebook daily limit: the last {res} of the {hmax} a day are kept for power cuts (config fb_cut_reserve)"
     return ""
 
@@ -393,10 +430,11 @@ def gate(page, rank, always=False):
     ok, why = top_news(rank)
     if not ok:
         return why
-    if day_full(page) and not (rank or {}).get("urgent"):      # owner 3 Dec: the day's limit stops normal news only; urgent news still posts - the rest goes to the owner's e-mail
+    fast = bool((rank or {}).get("urgent")) or is_cut(rank)
+    if day_full(page) and not fast:      # owner 3 Dec: the day's limit stops normal news only; urgent news still posts - the rest goes to the owner's e-mail
         return f"Facebook top-news limit {TOP_PER_DAY} a day reached"
     last = _last_posted(page)
-    if last and (_now() - last).total_seconds() < GAP_MIN * 60 and not (rank or {}).get("urgent"):
+    if last and (_now() - last).total_seconds() < GAP_MIN * 60 and not fast:
         return f"less than {GAP_MIN} min since the last Facebook post"
     if last and URGENT_GAP_MIN and (_now() - last).total_seconds() < URGENT_GAP_MIN * 60:      # owner 29 Nov: urgent news is spaced too
         return f"less than {URGENT_GAP_MIN} min since the last Facebook post (urgent news waits this long too)"
@@ -432,7 +470,7 @@ def wait_reason(why):
 def priority(rank):
     """owner 22 Nov ("Facebook priority based"): urgent news first, then this page's best topics, then the topic weight"""
     r = rank or {}
-    return (bool(r.get("owner")), bool(r.get("urgent")), bool(r.get("best")))      # owner 29 Nov: a news the owner added in the backend goes first; owner 3 Dec: topic weight no longer decides - ties go to the OLDEST waiting news
+    return (bool(r.get("power_cut")), bool(r.get("owner")), bool(r.get("urgent")), bool(r.get("best")))      # owner 29 Nov: a news the owner added in the backend goes first; owner 3 Dec: topic weight no longer decides - ties go to the OLDEST waiting news
 
 
 def views_due(page, limit=6):
@@ -798,6 +836,8 @@ def share(page, sid, kind, media, caption, page_tag, dry=False, tags=None, story
             return ""
         if not media:
             return ""
+        if not always and is_cut(rank, caption):      # owner 24 Dec: the headline says power cut - kept in the rank, so the catch-up knows it too
+            rank = dict(rank or {}, power_cut=True, urgent=True)
         why_p = power_only_gate(sid, caption, rank, always)      # owner 17 Dec: Facebook = power cut news only
         if why_p:
             if not dry:
@@ -826,8 +866,8 @@ def share(page, sid, kind, media, caption, page_tag, dry=False, tags=None, story
             cap, src, comment = with_link(cap, src), "", ""
         if views_cfg() and not dry and not always and kind == "reel" and ig_media and not (rank or {}).get("power_cut") \
                 and not (rank or {}).get("owner"):      # owner 12 Dec: Facebook only for news that did well on Instagram
-            import expired
-            if not expired.power_cut(caption):      # a power cut never waits for views - it goes at once (never missed)
+            now_ = important_only() and ((rank or {}).get("urgent") or (rank or {}).get("must"))      # owner 24 Dec: urgent / must topic at once
+            if not now_:      # a power cut never waits for views - it goes at once (never missed)
                 if limited() and filed_s and not same_day(filed_s):
                     _save(page, sid, kind, {"status": "skipped", "why": IMPORTANT_ONLY + " - only today's news", "media": media})
                     return ""

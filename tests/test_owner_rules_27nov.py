@@ -26,7 +26,7 @@ IST = timezone(timedelta(hours=5, minutes=30))
 class ThirtyNewsADay(unittest.TestCase):
     def test_settings(self):
         wf = (ROOT / ".github" / "workflows" / "post.yml").read_text(encoding="utf-8")
-        self.assertIn('DAILY_CAP: "17"', wf)      # owner 12 Dec: 20 + 5 must-go (was 30)
+        self.assertIn('DAILY_CAP: "24"', wf)      # owner 24 Dec: 24 (was 16-24 per page). owner 12 Dec: 20 + 5 must-go (was 30)
         self.assertLessEqual(int(__import__("re").search(r'FB_TOP_PER_DAY: "(\d+)"', wf).group(1)), 30)      # owner 29 Nov (safe first): 8 on the pages Meta limited
         cfg = json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))
         self.assertLessEqual(cfg["youtube_upload"]["per_day"], 30)      # owner 29 Nov (safe first): 8 on the channels YouTube caps at 10 a day

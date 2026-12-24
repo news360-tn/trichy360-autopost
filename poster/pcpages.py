@@ -765,6 +765,18 @@ def post_instagram(key, path, cap):
     return mid, link
 
 
+def facebook_on(key, c=None):
+    """owner 24 Dec: these pages post to Instagram ONLY (pcpages.json "facebook": false) - no Facebook post, also when the page's Facebook
+    secrets are set; YouTube is never used"""
+    return bool((c or cfg()).get("facebook")) and bool(creds(key))
+
+
+def total_today(st, today=None):
+    """owner 24 Dec: every post of this page today - power cuts and news together"""
+    today = today or now_ist().date()
+    return posted_today(st, today) + sum(1 for r in st.get("news") or [] if str(r.get("at") or "")[:10] == today.isoformat() and (r.get("ig") or r.get("fb")))
+
+
 def post_facebook(key, path, cap):
     import facebook
     import localmedia
@@ -795,9 +807,8 @@ def run_cuts(key, c=None, today=None, dry=None):
     dry = DRY if dry is None else dry
     p = c["pages"][key]
     st = load_state(key)
-    if posted_today(st) >= int(c.get("daily_max") or 10):
-        log(f"{key}: {c.get('daily_max')} power cuts posted today - the next ones tomorrow")
-        return 0
+    if total_today(st) >= int(c.get("daily_max") or 10):      # owner 24 Dec: a power cut is never missed - the day's 10 stop the news only (pcnews.room)
+        log(f"{key}: {total_today(st)} posts today (daily_max {c.get('daily_max')}) - only power cuts still post")
     done = 0
     for day, block, subs, art in notices(key, p, st, today):
         try:      # one notice that cannot be written never blocks the next ones
@@ -843,7 +854,7 @@ def run_cuts(key, c=None, today=None, dry=None):
                 rec["errors"].append("instagram: " + str(e)[:200])
                 log(f"{key}: Instagram not posted: {str(e)[:200]}")
             try:
-                if creds(key) and fb_room(st, c) > 0:      # Instagram only until the page's Facebook secrets are added; owner 22 Dec: 10 a day at most (cuts + news)
+                if facebook_on(key, c) and fb_room(st, c) > 0:      # Instagram only until the page's Facebook secrets are added; owner 22 Dec: 10 a day at most (cuts + news)
                     vid, link = post_facebook(key, mp4, cap)
                     rec["fb"] = link or vid
                     log(f"{key}: Facebook posted {rec['fb']}")

@@ -57,8 +57,8 @@ def env(monkeypatch, tmp_path):
 
 
 # ---------------------------------------------------------------- config
-SHAPE = [2, 4, 2, 2, 2, 3, 2]      # owner 22 Dec: block quotas of this page (21 Dec plan was 3/4/3/1/3/4/3)
-CAP = 17      # owner 22 Dec: DAILY_CAP of this page
+SHAPE = [3, 5, 4, 2, 4, 4, 2]      # owner 24 Dec: the same block quotas on every page (21 Dec plan was 3/4/3/1/3/4/3)
+CAP = 24      # owner 24 Dec: DAILY_CAP of this page
 PLAN = list(zip(("00:00", "06:00", "09:00", "12:00", "15:00", "18:00", "21:00"), ("06:00", "09:00", "12:00", "15:00", "18:00", "21:00", "24:00"), SHAPE))
 PLAN = [(a, b, c) for a, b, c in PLAN]
 
@@ -74,7 +74,7 @@ def test_config_has_the_owners_plan():
     assert CFG["prime_time"]["immediate"] == "power_cut"      # a power cut still posts at once
     assert not (CFG.get("evening_reserve") or {}).get("on")      # the block quotas replace the evening reserve
     assert int(post.SOFT_CAP) == CAP or "DAILY_CAP" in __import__("os").environ
-    assert 'DAILY_CAP: "17"' in (ROOT / ".github" / "workflows" / "post.yml").read_text(encoding="utf-8")
+    assert 'DAILY_CAP: "24"' in (ROOT / ".github" / "workflows" / "post.yml").read_text(encoding="utf-8")
 
 
 def test_the_night_and_noon_rules_are_gone():

@@ -33,7 +33,7 @@ jobs:
       BRIDGE_URL: ${{ secrets.BRIDGE_URL }}
       BRIDGE_KEY: ${{ secrets.BRIDGE_KEY }}
       CITY_ONLY: "0"
-      PICK_ROUND_TOP: "0=2,4=4,8=3,12=3,16=3,20=2"      # owner 22 Dec: 17 news a day (was 3+5+3+3+3+2 = 19, owner 12 Dec), volume restored per page
+      PICK_ROUND_TOP: "0=3,4=6,8=5,12=4,16=4,20=2"      # owner 24 Dec: 24 news a day on every district page. owner 22 Dec: 17 news a day (was 3+5+3+3+3+2 = 19, owner 12 Dec), volume restored per page
       PICK_EXTRA_MAX: "0"      # owner 12 Dec: no extra news beyond the round\'s count
       PICK_ALL: "0"      # owner 27 Nov: only the round's best news are written (was every news of the day until the cap) - free AI quota goes to the 30 that post
       PICK_EMAIL: "0"      # owner 2 Nov: "do not ask me to confirm" - no list e-mail, the top news are written at once

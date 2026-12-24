@@ -1,4 +1,5 @@
-"""owner 17 Dec: Facebook and YouTube get only power cut news, the daily rasipalan and the morning gold rate."""
+"""owner 17 Dec: Facebook and YouTube get only power cut news, the daily rasipalan and the morning gold rate (config "power_cut_only").
+owner 24 Dec: the switch is off - important news goes too (tests/test_posting_limits_24dec.py); the rule still works when it is on."""
 import sys
 from pathlib import Path
 
@@ -41,12 +42,13 @@ def test_facebook_off(monkeypatch):
     assert facebook.power_only_gate("RN-2", OTHER) == ""
 
 
-def test_config_on(monkeypatch):
+def test_config_off(monkeypatch):
     monkeypatch.delenv("YT_POWER_ONLY_OFF", raising=False)
     import json
     c = json.loads((Path(__file__).resolve().parent.parent / "poster" / "config.json").read_text(encoding="utf-8"))
-    assert c["power_cut_only"]["facebook"] is True and c["power_cut_only"]["youtube"] is True
-    assert ytupload.settings(c)["power_cut_only"] is True
+    assert c["power_cut_only"]["facebook"] is False and c["power_cut_only"]["youtube"] is False      # owner 24 Dec
+    assert ytupload.settings(c)["power_cut_only"] is False
+    assert ytupload.settings(dict(c, power_cut_only={"youtube": True}))["power_cut_only"] is True
 
 
 def test_youtube_choose():

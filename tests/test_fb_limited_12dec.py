@@ -46,7 +46,7 @@ class FbLimited12Dec(unittest.TestCase):
         name = ROOT.name
         if any(name.startswith(p) for p in ("erode", "karur", "tirupur", "trichy")):
             self.assertTrue(cfg.get("on"))
-            self.assertEqual(cfg.get("per_day"), 5)
+            self.assertEqual(cfg.get("per_day"), 10)      # owner 24 Dec: 10 a day like every page (was 5)
         elif name.startswith(("news360", "coimbatore", "salem")):
             self.assertFalse(cfg.get("on"))
 

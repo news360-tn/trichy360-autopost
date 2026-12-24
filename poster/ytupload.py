@@ -5,7 +5,8 @@ A page uploads only when its YouTube keys are in GitHub Secrets (one Google Clou
   YT_CLIENT_ID_<PAGE>, YT_CLIENT_SECRET_<PAGE>, YT_REFRESH_TOKEN_<PAGE>   (e.g. YT_REFRESH_TOKEN_NAMAKKAL)
 Without them nothing happens for that page (the twice-a-day YouTube e-mail stays as it is).
 Rules (config.json "youtube_upload"):
-  per_day 5      the most useful news reels of the day first (power cuts / alerts, camps / jobs / schemes, then the newest)
+  per_day 8      the important news reels of the day first (power cuts / alerts, then the page's best topics) - with the rasipalan and the
+                 gold rate 10 a day (yt_daily_max); a power cut still goes after them (owner 24 Dec)
   gap_min 90     never a burst: at least 90 minutes between two uploads on one channel
   hours 9-21     IST, only in the day
   privacy        "private" until Google approves the project's YouTube API audit (Google keeps uploads of an unaudited project
@@ -49,8 +50,9 @@ def keys(page):
 def settings(config):
     s = dict({"enabled": True, "per_day": 5, "gap_min": 90, "hours": [9, 21], "privacy": "private"}, **((config or {}).get("youtube_upload") or {}))
     s["per_day"] = min(int(s["per_day"]), 35)      # owner 25 Nov: up to 35 a day, the same as Instagram      # owner 23 Nov: uploads now have their own 100-a-day API allowance (was 6 x 1,600 units); 30 keeps the channel safe
-    s["yt_daily_max"] = 0 if os.environ.get("YT_DAILY_MAX_OFF") == "1" else max(0, int(((config or {}).get("yt_daily_max") or 0)))      # owner 22 Dec: HARD maximum of uploads a day on one channel (config yt_daily_max, 10), power cuts and daily videos included; per_day (5) already keeps the rest for power cuts
+    s["yt_daily_max"] = 0 if os.environ.get("YT_DAILY_MAX_OFF") == "1" else max(0, int(((config or {}).get("yt_daily_max") or 0)))      # owner 22 Dec: HARD maximum of uploads a day on one channel (config yt_daily_max, 10), daily videos included; owner 24 Dec: only a power cut still goes after it
     s["power_cut_only"] = bool(((config or {}).get("power_cut_only") or {}).get("youtube")) and os.environ.get("YT_POWER_ONLY_OFF") != "1"      # owner 17 Dec (tests/conftest.py sets the OFF switch for the older tests)
+    s["important_only"] = bool(((config or {}).get("important_news_only") or {}).get("youtube")) and os.environ.get("YT_POWER_ONLY_OFF") != "1"      # owner 24 Dec: important news only
     return s
 
 
@@ -90,9 +92,10 @@ def login_off(page, st_=None):
     return off if off and off.get("keys") == key_mark(page) else None
 
 
-def due(page, s, now, daily=False, gap=None):
+def due(page, s, now, daily=False, gap=None, cut=False):
     """'' when this channel may upload now, else why not. owner 25 Nov: the daily rasipalan / gold rate (daily=True) never count
-    for the day's news limit and still go when it is reached - but not after YouTube itself refused (quota / upload limit)"""
+    for the day's news limit and still go when it is reached - but not after YouTube itself refused (quota / upload limit).
+    owner 24 Dec: cut=True (only a power cut may go): the day's maximum and our own 24-hour cap do not hold it - YouTube's refusal does"""
     ist = now.astimezone(IST)
     off = login_off(page)
     if off:
@@ -104,7 +107,7 @@ def due(page, s, now, daily=False, gap=None):
     if lim and now < datetime.fromisoformat(lim):
         return f"this channel's YouTube upload limit was reached - tried again after {datetime.fromisoformat(lim).astimezone(IST):%H:%M} IST"
     cap = int(s.get("channel_cap_24h") or 0)      # owner 29 Nov (safe first): a new channel may upload about 10 videos in a rolling 24 hours (daily videos included) - never ask for more
-    if cap:
+    if cap and not cut:
         ats = _last_day(st_, now)
         if len(ats) >= cap:
             free = ats[len(ats) - cap] + timedelta(hours=24)
@@ -113,7 +116,7 @@ def due(page, s, now, daily=False, gap=None):
     day = ist.strftime("%Y-%m-%d")
     today = [u for u in ups if u.get("day") == day]
     ymax = int(s.get("yt_daily_max") or 0)
-    if ymax:      # owner 22 Dec: the hard maximum stops every upload (also a power cut / the daily video); no "day's limit" words - that would let the daily video go
+    if ymax and not cut:      # owner 22 Dec: the hard maximum stops every upload (also the daily video), owner 24 Dec: but not a power cut; no "day's limit" words - that would let the daily video go
         used = [u for u in today if u.get("title") != "limit"]
         if len(used) >= ymax:
             return f"{len(used)} uploads today - the hard maximum of {ymax} a day (config yt_daily_max)"
@@ -333,7 +336,9 @@ def choose(news, late, daily, s, daily_only=False, power_only=False):
         return (daily[:1] if s.get("daily_videos", True) else []) or youtube.pick(power, 1)
     if not s.get("daily_videos", True):
         daily = []
-    power = [x for x in news if expired.power_cut(x.get("caption"))] if s.get("power_cut_always") else []
+    if s.get("important_only"):      # owner 24 Dec: power cuts, rasipalan, morning gold rate and important news only
+        news, late = [x for x in news if youtube.important(x.get("caption"))], [x for x in late if youtube.important(x.get("caption"))]
+    power = [x for x in news if expired.power_cut_strict(x.get("caption"))] if s.get("power_cut_always") else []
     if power_only:
         return youtube.pick(power, 1)
     if daily_only:
@@ -361,8 +366,8 @@ def catchup(post, now=None):
             if "the day's limit" in why:      # owner 25 Nov: the news limit is reached - the rasipalan / gold rate may still go
                 why, daily_only = due(page, s, now, daily=True), True
             power_only = False
-            if why and s.get("power_cut_always") and due(page, s, now, daily=True, gap=POWER_GAP_MIN) == "":
-                waited, why, power_only = why, "", True      # owner 7 Dec: only a power cut reel may go now (after the 5 / before the gap)
+            if why and s.get("power_cut_always") and due(page, s, now, daily=True, gap=POWER_GAP_MIN, cut=True) == "":
+                waited, why, power_only = why, "", True      # owner 7 Dec: only a power cut reel may go now (after the day's number / before the gap)
             if why:
                 log(f"{page}: waits ({why})")
                 continue

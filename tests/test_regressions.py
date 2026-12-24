@@ -113,7 +113,7 @@ class TrichyPriority(unittest.TestCase):
         self.assertNotIn('age("collect") > 160 else', (wf / "post.yml").read_text())      # the watchdog never starts a round
         for f in ("research_free.yml", "write_stories.yml"):
             self.assertIn('DAILY_CAP: "1000"', (wf / f).read_text(), f)      # owner 31 Oct 4:48 PM: no daily limit of our own
-        self.assertIn('DAILY_CAP: "17"', (wf / "post.yml").read_text())      # owner 12 Dec      # owner 27 Nov: at most 30 news a day (urgent news after that)
+        self.assertIn('DAILY_CAP: "24"', (wf / "post.yml").read_text())      # owner 24 Dec      # owner 27 Nov: at most 30 news a day (urgent news after that)
         for wf in ("research_free.yml", "write_stories.yml"):
             self.assertIn('FRESH_DAYS: "1"', (ROOT / ".github" / "workflows" / wf).read_text())
 
@@ -2330,7 +2330,7 @@ class RoundsTopThree(unittest.TestCase):
         times = sorted(((int(h) * 60 + int(m) + 330) % 1440) / 60 for m, hs in re.findall(r'cron: "(\d+) ([\d,]+) \* \* \*"', wf)
                        for h in hs.split(","))
         self.assertEqual([0.25, 4.25, 8.25, 12.25, 16.25, 20.25], times)
-        self.assertIn('PICK_ROUND_TOP: "0=2,4=4,8=3,12=3,16=3,20=2"', wf)      # 19 news a day
+        self.assertIn('PICK_ROUND_TOP: "0=3,4=6,8=5,12=4,16=4,20=2"', wf)      # 24 news a day (owner 24 Dec)
         self.assertIn('PICK_EXTRA_MAX: "0"', wf)
         self.assertIn('PICK_ALL: "0"', wf)
         self.assertIn('PICK_EMAIL: "0"', wf)

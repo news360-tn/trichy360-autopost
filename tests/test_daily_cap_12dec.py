@@ -35,7 +35,7 @@ class DailyCap12Dec(unittest.TestCase):
 
     def test_workflow_and_config(self):
         wf = (ROOT / ".github" / "workflows" / "post.yml").read_text(encoding="utf-8")
-        self.assertIn('DAILY_CAP: "17"', wf)
+        self.assertIn('DAILY_CAP: "24"', wf)
         self.assertIn('DAILY_MAX: "25"', wf)
         cfg = json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))
         self.assertEqual(cfg["prime_time"]["high_signal_min"], 0.3)

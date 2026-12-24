@@ -396,7 +396,9 @@
       ]
     }
   },
-  "news_note": "owner 23 Dec: raised to at most 10 news a day per page (slots every ~96 min, 80 min gap). owner 22 Dec: the three pages also post IMPORTANT district news (poster/pcnews.py) - start small, raise news_daily_max slowly (a lot of posts at once on a new page looks like a bot and gets restricted). Power cuts are not counted. News go out between news_from_hour and news_to_hour (IST), at least news_gap_min minutes apart. Facebook (cuts + news together) is held to fb_daily_max a day; YouTube is never used for these pages.",
+  "facebook": false,
+  "limit_note": "owner 24 Dec: these pages post to Instagram only (facebook false; YouTube is never used), at most daily_max (10) posts a day in all - power cuts and news together. A power cut goes first and still posts when the 10 are used; only the news stop.",
+  "news_note": "owner 23 Dec: raised to at most 10 news a day per page (slots every ~96 min, 80 min gap). owner 22 Dec: the three pages also post IMPORTANT district news (poster/pcnews.py) - start small, raise news_daily_max slowly (a lot of posts at once on a new page looks like a bot and gets restricted). Power cuts count in the day's 10 (owner 24 Dec). News go out between news_from_hour and news_to_hour (IST), at least news_gap_min minutes apart. Facebook (cuts + news together) is held to fb_daily_max a day; YouTube is never used for these pages.",
   "news_on": true,
   "news_daily_max": 10,
   "news_gap_min": 80,

@@ -39,6 +39,7 @@ jobs:
       DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry || '' }}
       RASI_DATE: ${{ github.event_name == 'workflow_dispatch' && inputs.date || '' }}
       REPOST: ${{ github.event_name == 'workflow_dispatch' && inputs.repost || '0' }}
+      DAILY_FB: "1"      # owner 24 Dec: also on the Facebook page (off since 9 Dec)
       BRIDGE_URL: ${{ secrets.BRIDGE_URL }}
       BRIDGE_KEY: ${{ secrets.BRIDGE_KEY }}
       CLOUDINARY_CLOUD: ${{ secrets.CLOUDINARY_CLOUD }}
