@@ -2041,6 +2041,11 @@ def _phone_only(s):
     return not re.search(r"[\u0B80-\u0BFF]{3,}", _CONTACT_W.sub(" ", s))
 
 
+# owner 24 Dec: every reel ends the same way - only "Follow <page> Three Sixty for more local news." is spoken after the news; a share
+# request stays in the caption and on the end card, it is never read out (also in scripts written before this rule)
+SPOKEN_SHARE = re.compile(r"\s*(?:உங்கள்\s+ஊரா\s*[?,.]?\s*(?:ஷேர்\s+பண்ணுங்க(?:ள்)?)?|ஷேர்\s+பண்ணுங்க(?:ள்)?|உங்கள்\s+பகுதி\s+குடும்பத்தினர்,?\s+நண்பர்களுக்கு\s+இந்த\s+தகவலை\s+ஷேர்\s+செய்யுங்கள்)\s*[.!?]*\s*")
+
+
 def reel_spec(row, spec, images):
     txt = (row.get("reel_script") or "").strip()
     sentences = split_sentences(txt)
@@ -2051,6 +2056,7 @@ def reel_spec(row, spec, images):
         sentences = [s for s in sentences if not FILLER_ONLY.match(s)]
     if len(sentences) < 3:
         raise RuntimeError(f"{row['story_id']}: reel script needs at least 3 sentences")
+    sentences = [s for s in sentences if not SPOKEN_SHARE.fullmatch(s)]
     # every reel ends with the same follow line (spoken in English by the system)
     STD = FOLLOW_LINE
     if "பின்தொடரு" in sentences[-1] or "Follow" in sentences[-1]:

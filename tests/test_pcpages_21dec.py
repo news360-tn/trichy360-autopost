@@ -127,7 +127,7 @@ def test_title_caption_and_voice_follow_the_insights():
     assert r["caption"].startswith(f"⚡ {r['headline_ta']}")
     assert "ஷேர் பண்ணுங்க" in r["reel_script"] and r["reel_script"].rstrip().endswith("பின்தொடருங்கள்.")
     assert P.SHARE_CALL in P.caption(p, r) and P.TAG_CALL in P.caption(p, r)
-    assert "Share" in p["outro_en"]
+    assert p["outro_en"] == f"Follow {p['district_en']} Three Sixty for more local news."      # owner 24 Dec: the same closing line as every page
     for a in (a for s in mine for a in s["areas"]):
         assert a in r["reel_script"] and a in r["caption"]
 
