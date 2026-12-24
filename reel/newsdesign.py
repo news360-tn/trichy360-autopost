@@ -343,6 +343,40 @@ def cut_notice(spec, sents):
     return "#hook::before{content:%s}\n" % json.dumps(chip, ensure_ascii=False), CUT_NOTICE_JS.replace("__DATA__", json.dumps(c, ensure_ascii=False))
 
 
+# owner 24 Dec: motion - a light runs over the headline, the chip and the page name; the ticker is drawn from the left; a power cut
+# opens with two short lightning flickers and its area names come in one after the other. Not on a condolence. No light before
+# 1.05 s: the cover picture is taken at 0.9 s.
+MOTION_CSS = """
+.shn{position:absolute;overflow:hidden;pointer-events:none;z-index:40}
+.shn i{position:absolute;top:-20%;height:140%;width:170px;left:0;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.75) 50%,rgba(255,255,255,0));filter:blur(3px)}
+"""
+MOTION_JS = """<script>(function(){const old=window.renderAt;if(!old||typeof D==='undefined')return;const cl=x=>Math.max(0,Math.min(1,x)),eo=x=>1-Math.pow(1-cl(x),3);
+const mk=()=>{const d=document.createElement('div');d.className='shn';d.innerHTML='<i></i>';document.body.appendChild(d);return d};
+const L=[],q=s=>document.querySelector(s);
+/* a light runs over the box s from time a for dur seconds */
+function add(get,times,dur,vis){L.push({d:mk(),get,times,dur,vis});}
+const H=D.hook_end;
+add(()=>q('#hook .h1'),[1.05,2.5],0.6,t=>t<H-0.25);
+add(()=>q('#lvbrk'),[1.8,H+0.5,H+4.5,H+8.5,H+12.5,H+16.5,H+20.5],0.5,t=>t<D.end_t);
+const band=getComputedStyle(document.body,'::before').display!=='none';
+const hd=band?()=>({getBoundingClientRect:()=>({left:0,top:140,width:1080,height:196})}):()=>q('#hdr .l1');
+add(hd,[1.2,H+0.1,H+6,H+12,H+18,H+24,H+30],0.9,t=>t<D.end_t);
+add(()=>q('#cutp .pp:not([style*="none"]) .hd'),[H+0.6,H+5,H+10,H+15,H+20,H+25],0.7,t=>t>H&&t<D.end_t);
+add(()=>q('#end .e2'),[D.end_t+0.5],0.6,t=>t>D.end_t);
+const cut=!!q('#cutp');
+window.renderAt=function(t){old(t);try{
+ L.forEach(o=>{const a=o.times.find(x=>t>=x&&t<x+o.dur),e=o.get();if(a===undefined||!e||!o.vis(t)||(e.style&&e.style.opacity==='0')){o.d.style.display='none';return}
+  const r=e.getBoundingClientRect(),u=(t-a)/o.dur;o.d.style.cssText='display:block;left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px';
+  o.d.firstChild.style.transform='translateX('+(-190+(r.width+380)*u)+'px) skewX(-20deg)';});
+ const tk=document.getElementById('nwtk');if(tk&&t>=H)tk.style.clipPath='inset(0 '+(100-100*eo((t-H)/0.45)).toFixed(1)+'% 0 0)';      /* the ticker is drawn from the left */
+ document.querySelectorAll('.card').forEach(c=>{const i=c.querySelector('.ico .ic,.ico svg');if(i&&+c.style.opacity>0.02){i.style.transform='scale('+(1+0.10*Math.sin(t*5)).toFixed(3)+')';}});
+ if(cut){      /* two short lightning flickers over the photo, then the area names come in one after the other */
+  const st=document.getElementById('stage');let b=1;[0.12,0.34].forEach(x=>{const k=(t-x)/0.16;if(k>=0&&k<1)b=1+0.55*(1-k)});if(st)st.style.filter=b>1?'brightness('+b.toFixed(2)+')':'none';
+  const pp=[...document.querySelectorAll('#cutp .pp')],per=(D.end_t-H)/pp.length,k=Math.min(pp.length-1,Math.floor((t-H)/per));
+  if(t>=H&&pp[k]){const u=t-H-k*per;pp[k].querySelectorAll('.it').forEach((e,i)=>{const v=eo((u-0.2-i*0.07)/0.3);e.style.opacity=v;e.style.transform='translateX('+(-36*(1-v)).toFixed(1)+'px)';});}
+ }}catch(e){}};
+})();</script>"""
+
 # owner 23 Dec: the ticker sits just above Instagram's profile picture and name (from y 1712), the subtitles just above it; with a
 # sponsor ad (from y 1548) both stay where they were. The small fact cards and the place card are smaller, start on the
 # header's left line (x 64), as do the headline bars, their chip and the short headline bar and are as wide as their words (never past the logo's right edge, x 1016)
