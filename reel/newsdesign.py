@@ -245,12 +245,12 @@ body::before{display:none}
 """
 # owner 24 Dec: the second look of a news reel, compared with the boxes above on real views - the red band of 23 Dec, a little taller
 # (a thinner band looked like a line; the ring around the logo stays inside it); the place in a white box and the AI label sit
-# half on the band, half below its yellow edge
+# inside the band, above its yellow edge
 HEAD_BAND_CSS = """
 body::before{top:140px;height:232px}
-#hdr{top:190px}#plogo{top:184px}#mini{top:432px}
-#pin{top:344px;background:#fff;color:#0A0A0A;border:0;box-shadow:0 4px 12px rgba(0,0,0,.35)}
-#ailbl{top:352px;border:0;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+#hdr{top:176px}#plogo{top:176px}#mini{top:402px}
+#pin{top:286px;background:#fff;color:#0A0A0A;border:0;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+#ailbl{top:312px;border:0;box-shadow:0 4px 12px rgba(0,0,0,.35)}
 """
 LOOKS = {"box": HEAD_BOX_CSS, "band": HEAD_BAND_CSS}
 

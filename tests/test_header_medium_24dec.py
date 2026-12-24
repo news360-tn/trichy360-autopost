@@ -1,4 +1,4 @@
-"""owner 24 Dec: the reel header at its 23 Dec size - not a thin line, not a big brand; on the red band the place sits half on the yellow edge."""
+"""owner 24 Dec: the reel header at its 23 Dec size - not a thin line, not a big brand; on the red band the place sits inside, above the yellow edge."""
 import re
 import sys
 from pathlib import Path
@@ -29,7 +29,8 @@ def test_the_band_is_not_a_thin_line():
     assert px(ND.HEAD_BAND_CSS, "body::before", "height") >= px(ND.CSS, "body::before", "height") == 208
 
 
-def test_the_place_sits_half_on_the_bands_yellow_edge():
+def test_the_place_and_the_ai_label_sit_inside_the_band():
     c = ND.HEAD_BAND_CSS
-    edge = px(c, "body::before", "top") + px(c, "body::before", "height") + 4      # the middle of the 8 px yellow edge
-    assert abs(px(c, "#pin", "top") + 32 - edge) <= 2 and abs(px(c, "#ailbl", "top") + 24 - edge) <= 6
+    bottom = px(c, "body::before", "top") + px(c, "body::before", "height")      # where the yellow edge starts
+    assert px(c, "#pin", "top") + 64 <= bottom - 10 and px(c, "#ailbl", "top") + 42 <= bottom - 10
+    assert px(c, "#ailbl", "top") >= px(c, "#plogo", "top") + 112 + 16      # below the ring around the logo
