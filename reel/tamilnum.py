@@ -45,7 +45,8 @@ def words(n):
     lakh, n = divmod(n, 100_000)
     thou, n = divmod(n, 1000)
     if crore:
-        parts.append(_mult(_below_1000(crore)) + (" கோடியே" if (lakh or thou or n) else " கோடி"))
+        # owner 24 Dec (RN-1477, ரூ.4,155.41 கோடி): 1,000 crore and more stopped every voice, so the reel was never made
+        parts.append(_mult(words(crore)) + (" கோடியே" if (lakh or thou or n) else " கோடி"))
     if lakh:
         parts.append(_mult(_below_1000(lakh)) + (" லட்சத்து" if (thou or n) else " லட்சம்"))
     if thou:
