@@ -88,6 +88,11 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-24 | `c9ad4c9` | Madurai / Ranipet / Kallakurichi: the job starts every 30 minutes by day, a Madurai High Court order about another town is not Madurai news, a point the fact check calls right no longer holds a story |
+| 2026-12-24 | `a28cd79` | stories shared / Instagram pause |
+| 2026-12-24 | `243c90b` | stories shared / Instagram pause |
+| 2026-12-24 | `2216add` | stories shared / Instagram pause |
+| 2026-12-24 | `1ee5b55` | powercut: notices written |
 | 2026-12-24 | `fb83dac` | Texts: the same verb in two tenses side by side is said once; no gap in the caption where the paper's name was |
 | 2026-12-24 | `9062421` | stories shared / Instagram pause |
 | 2026-12-24 | `f329540` | stories shared / Instagram pause |
@@ -113,9 +118,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-24 | `6b71e48` | pick: written and posted |
 | 2026-12-24 | `c247543` | pick: picked news saved |
 | 2026-12-24 | `651afc1` | Tests follow the 22 Dec rules (45 s power cuts, own AI pictures, one notice one reel) and no longer depend on the date; followers of Madurai, Ranipet and Kallakurichi saved daily; tests never touch the live page state |
-| 2026-12-24 | `750ee9c` | stories shared / Instagram pause |
-| 2026-12-24 | `d38abc4` | pick: picked news saved |
-| 2026-12-24 | `904b8d0` | pick: list sent |
-| 2026-12-24 | `54a945b` | stories shared / Instagram pause |
-| 2026-12-24 | `447ec70` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
