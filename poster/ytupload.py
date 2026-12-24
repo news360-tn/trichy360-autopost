@@ -100,7 +100,7 @@ def due(page, s, now, daily=False, gap=None, cut=False):
     off = login_off(page)
     if off:
         return f"switched off - the channel's Google login was refused ({off.get('why', '')}); set new YouTube keys to turn it back on"
-    if not (s["hours"][0] <= ist.hour < s["hours"][1]) and not now_test():
+    if not cut and not (s["hours"][0] <= ist.hour < s["hours"][1]) and not now_test():      # owner 24 Dec: a power cut is never missed - it goes at night too
         return "outside the upload hours"
     st_ = _state(page)
     lim = st_.get("limit_until")
@@ -390,8 +390,11 @@ def catchup(post, now=None):
             late = [m for m in vids if youtube.when(m["timestamp"]).strftime("%Y-%m-%d") == yday
                     and not youtube.SKIP.search(m.get("caption") or "") and not LATE_SKIP.search(m.get("caption") or "")]
             daily = [m for m in todays if youtube.SKIP.search(m.get("caption") or "")]      # owner 25 Nov: rasipalan / gold rate on YouTube too, first
+            import expired
             news = [m for m in todays if not youtube.SKIP.search(m.get("caption") or "")]
-            import expired      # owner 5 Dec: news older than 24 h is never uploaded - marked expired
+            # owner 24 Dec: a power cut posted just before midnight still goes after midnight
+            news += [m for m in vids if m not in todays and expired.power_cut_strict(m.get("caption")) and (now - youtube.when(m["timestamp"])).total_seconds() <= 6 * 3600]
+            # owner 5 Dec: news older than 24 h is never uploaded - marked expired
             def _fresh(x):
                 if expired.power_cut(x.get("caption")):      # owner 5 Dec: power cut news is never dropped for age
                     return True

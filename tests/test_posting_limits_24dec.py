@@ -187,3 +187,35 @@ def test_instagram_24_a_day_on_every_district_page():
     assert sum(b["max"] for b in caps) == CFG["topic_mix"]["day_total"] == 24
     if ROOT.name.startswith("news360"):
         assert CFG["rasipuram_daily_max"] == 8
+
+
+def test_youtube_power_cut_goes_at_night_too(page, monkeypatch):
+    """owner 24 Dec: a power cut is never missed, also after 22:00 and just after midnight; other news waits for the morning"""
+    import types
+    import localmedia
+    s = _s()
+    s["power_cut_always"], s["verify_channel"] = True, False
+    monkeypatch.setattr(yt, "settings", lambda c: s)
+    monkeypatch.setattr(yt, "keys", lambda p: True)
+    monkeypatch.setattr(yt, "login_off", lambda p: None)
+    monkeypatch.setattr(yt, "_state", lambda p: {})
+    monkeypatch.setattr(yt, "_save", lambda p, st: None)
+    monkeypatch.setattr(yt, "access_token", lambda p: "t")
+    monkeypatch.setattr(yt, "extras", lambda *a: None)
+    monkeypatch.setattr(localmedia, "download", lambda *a: "x.mp4")
+    sent = []
+    monkeypatch.setattr(yt, "upload", lambda tok, path, title, *a: sent.append(title) or "v")
+
+    def run(cap, posted, now):
+        sent.clear()
+        reel = {"id": "1", "caption": cap, "media_type": "VIDEO", "timestamp": posted, "media_url": "u", "permalink": "p"}
+        post = types.SimpleNamespace(CONFIG={}, DRY=False, LABEL={"namakkal": "x"}, bridge_get=lambda *a, **k: {"token": "t"},
+                                     ig_account=lambda t: ("1", "u"), ig=lambda *a, **k: {"data": [reel]})
+        yt.catchup(post, dt.datetime.fromisoformat(now))
+        return len(sent)
+
+    cut, news = "நாளை மின்தடை ஏற்படும் பகுதிகள்\n\nவிவரம்", "நகராட்சி கூட்டம் நடந்தது\n\nவிவரம்"
+    assert run(cut, "2026-12-24T17:10:00+0000", "2026-12-24T17:15:00+00:00") == 1      # 22:45 IST
+    assert run(cut, "2026-12-24T18:20:00+0000", "2026-12-24T18:40:00+00:00") == 1      # posted 23:50, run 00:10
+    assert run(cut, "2026-12-24T10:00:00+0000", "2026-12-24T18:40:00+00:00") == 0      # yesterday afternoon
+    assert run(news, "2026-12-24T17:10:00+0000", "2026-12-24T17:15:00+00:00") == 0
