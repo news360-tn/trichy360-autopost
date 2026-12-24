@@ -46,7 +46,8 @@
     "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/24/two-arrested-for-selling-narcotic-pills-4"
    ],
    "listed_at": "2026-12-24T08:25:51.176420+05:30",
-   "picked_at": "2026-12-24T08:29:37.810794+05:30"
+   "picked_at": "2026-12-24T08:29:37.810794+05:30",
+   "posted": true
   },
   "C9353083": {
    "id": "C9353083",
@@ -59,7 +60,8 @@
    "score": 12.25,
    "power_cut": false,
    "listed_at": "2026-12-24T08:25:51.176420+05:30",
-   "picked_at": "2026-12-24T08:29:37.810800+05:30"
+   "picked_at": "2026-12-24T08:29:37.810800+05:30",
+   "posted": true
   },
   "Cca9e276": {
    "id": "Cca9e276",
@@ -72,7 +74,8 @@
    "score": 12.25,
    "power_cut": false,
    "listed_at": "2026-12-24T08:25:51.176420+05:30",
-   "picked_at": "2026-12-24T08:29:37.810798+05:30"
+   "picked_at": "2026-12-24T08:29:37.810798+05:30",
+   "posted": true
   },
   "C7785eb1": {
    "id": "C7785eb1",
@@ -84,7 +87,8 @@
    "category": "விபத்து",
    "score": 8.7,
    "power_cut": false,
-   "listed_at": "2026-12-24T08:25:51.176420+05:30"
+   "listed_at": "2026-12-24T08:25:51.176420+05:30",
+   "posted": true
   },
   "C8d948cc": {
    "id": "C8d948cc",
@@ -97,7 +101,8 @@
    "score": 6.9,
    "power_cut": false,
    "listed_at": "2026-12-24T08:25:51.176420+05:30",
-   "picked_at": "2026-12-24T08:29:37.810797+05:30"
+   "picked_at": "2026-12-24T08:29:37.810797+05:30",
+   "refused": "not filed: duplicate after write"
   },
   "C26e4bba": {
    "id": "C26e4bba",
@@ -122,7 +127,8 @@
    "score": 6.25,
    "power_cut": false,
    "listed_at": "2026-12-24T08:25:51.176420+05:30",
-   "picked_at": "2026-12-24T08:29:37.810801+05:30"
+   "picked_at": "2026-12-24T08:29:37.810801+05:30",
+   "posted": true
   }
  },
  "rounds": {
@@ -887,7 +893,10 @@
     "C8d948cc",
     "C9353083",
     "Cca9e276"
-   ]
+   ],
+   "refused": {
+    "C8d948cc": "not filed: duplicate after write"
+   }
   }
  },
  "retry": {},
