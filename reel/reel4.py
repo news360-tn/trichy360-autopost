@@ -930,12 +930,12 @@ def build_html(spec, *a, **k):
     html_ = _build_html_page(spec, *a, **k)
     if html_.count("</body>") != 1:
         return html_
-    css, scripts = "", ""
+    css, scripts, notice = "", "", ""
     try:
         sents_ = a[1] if len(a) > 1 else (spec.get("sentences") or [])
         if is_cut_news(spec):
             html_ = html_.replace(END_CTA_OLD, END_CTA)      # owner 21 Dec: the end card of a power cut asks to share
-            css = newsdesign.CUT_CSS + newsdesign.HEAD_BOX_CSS + newsdesign.CUT_CLEAN_CSS      # owner 23 Dec: the header in boxes, a cleaner notice
+            css = newsdesign.CUT_CSS + newsdesign.HEAD_BOX_CSS      # owner 23 Dec: the header in boxes, a cleaner notice
             html_ = re.sub(r'(<div class="h2">)([^<]*)', lambda m: m.group(1) + newsdesign.cut_line(m.group(2)), html_, count=1)      # time on one line, the count below
             groups_ = spec.get("_cut_groups") or []
             if groups_:      # owner 22 Dec: every area on screen, paged
@@ -946,7 +946,9 @@ def build_html(spec, *a, **k):
                 if x and x not in pc_items:
                     pc_items.append(x)
             scripts += newsdesign.TICKER_JS.replace("__LIST__", json.dumps(pc_items, ensure_ascii=False)).replace("செய்திகள்", "மின்தடை", 1)
-            css += newsdesign.TICKER_LOW_CSS
+            css += newsdesign.TICKER_LOW_CSS + newsdesign.CUT_CLEAN_CSS      # the notice's own places win over the news ones
+            more, notice = newsdesign.cut_notice(spec, sents_)      # owner 24 Dec: day, date and time on every page
+            css += more
         else:
             spec_ = dict(spec, sentences=sents_)
             breaking = live360.serious(spec_)
@@ -961,7 +963,7 @@ def build_html(spec, *a, **k):
     except Exception as e:
         print("news / power-cut layers skipped:", str(e)[:120])
     html_ = re.sub(r'(<div class="nm">[^<]*?)\s*(360)</div>', r'\1 <b>\2</b></div>', html_, count=1)      # owner 23 Dec: "360" in yellow
-    scripts += newsdesign.FIT_JS + newsdesign.HEAD_FIT_JS
+    scripts += newsdesign.FIT_JS + newsdesign.HEAD_FIT_JS + notice
     return html_.replace("</style>", css + "</style>", 1).replace("</body>", scripts + "</body>", 1)
 
 
@@ -1213,8 +1215,8 @@ box.innerHTML=P.map((p,i)=>'<div class="pp" data-i="'+i+'"><div class="hd"><div 
  +'<div class="ft">'+(i===P.length-1?'📲 உங்கள் பகுதி மக்களுக்கு ஷேர் செய்யுங்கள்':'👀 எல்லா பகுதிகளும் வரும் - முழுதாகப் பாருங்கள்')+'</div></div>').join('');
 document.body.appendChild(box);
 const pp=[...box.querySelectorAll('.pp')];
-function fit(){pp.forEach(p=>{p.style.display='block';let fs=46;p.style.setProperty('--cfs',fs+'px');
- while(fs>40&&(box.scrollHeight>720||[...p.querySelectorAll('.it')].some(e=>e.scrollWidth>e.clientWidth+1))){fs-=2;p.style.setProperty('--cfs',fs+'px');}
+function fit(){pp.forEach(p=>{p.style.display='block';let fs=54;p.style.setProperty('--cfs',fs+'px');
+ while(fs>40&&(box.scrollHeight>800||[...p.querySelectorAll('.it')].some(e=>e.scrollWidth>e.clientWidth+1))){fs-=2;p.style.setProperty('--cfs',fs+'px');}
  p.querySelectorAll('.it').forEach(e=>{if(e.scrollWidth>e.clientWidth+1)e.classList.add('w');});      // a name too long for half a row takes the whole row
  p.style.display='none';});}
 let fitted=false;

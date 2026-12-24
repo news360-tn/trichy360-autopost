@@ -228,19 +228,20 @@ window.fitAll=function(){
 
 # owner 23 Dec: no full-width red band on top - each piece of the header in its own box (red box: white / yellow words; white box:
 # red words; yellow box: black words, a red icon), the same on a power cut
+# owner 24 Dec: fewer boxes - the page name (bigger) and the news word are one box, the date and the source one white box
 HEAD_BOX_CSS = """
 body::before{display:none}
-#hdr .l1{gap:12px}
-#hdr .nm{background:#D7191F;color:#fff;font-size:48px;line-height:1.1;padding:10px 20px 4px;border-radius:10px;text-shadow:none;-webkit-text-stroke:0}
+#hdr .l1{gap:0;align-items:stretch;width:fit-content;border-radius:12px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+#hdr .nm{background:#D7191F;color:#fff;font-size:62px;line-height:1.1;padding:11px 22px 3px;text-shadow:none;-webkit-text-stroke:0}
 #hdr .nm b{color:#FFD233;font-weight:800}
-#hdr .tag{background:#fff;color:#D7191F;border:0;border-radius:10px;padding:10px 16px 4px;box-shadow:0 3px 10px rgba(0,0,0,.3)}
-#hdr .sub{margin-top:10px;gap:10px;font-size:34px;text-shadow:none;-webkit-text-stroke:0}
-#hdr .sub .dt{background:#FFD233;color:#0A0A0A;padding:7px 14px 1px;border-radius:10px}
-#hdr .src{background:#fff;color:#D7191F;padding:7px 14px 1px;border-radius:10px}
+#hdr .tag{display:flex;align-items:center;background:#fff;color:#D7191F;border:0;border-radius:0;font-size:34px;padding:8px 20px 0}
+#hdr .sub{margin-top:12px;gap:0;width:fit-content;font-size:34px;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.35);text-shadow:none;-webkit-text-stroke:0}
+#hdr .sub .dt,#hdr .src{color:#0A0A0A;padding:8px 16px 2px}
+#hdr .src{border-left:3px solid #D7191F}
 #hdr .sub .ic,#hdr .src .ic{color:#D7191F !important;fill:#D7191F !important}
-#hdr .nm,#hdr .sub .dt,#hdr .src{box-shadow:0 3px 10px rgba(0,0,0,.3)}
-#pin{top:316px;background:#FFD233;color:#0A0A0A;border:0;border-radius:10px;box-shadow:0 3px 10px rgba(0,0,0,.3)}#pin .ic{color:#D7191F}
-#ailbl{top:324px}
+#plogo{top:172px;width:124px;height:124px}
+#pin{top:328px;background:#FFD233;color:#0A0A0A;border:0;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,.35)}#pin .ic{color:#D7191F}
+#ailbl{top:336px}
 """
 # owner 24 Dec: the second look of a news reel, compared with the boxes above on real views - the earlier red band, improved: slimmer
 # (the photo gets the room), "360" in yellow, a bigger logo, the place and the news chip sitting on the band's yellow edge
@@ -278,13 +279,70 @@ HEAD_FIT_JS = """<script>(function(){const f0=window.fitAll;window.fitAll=functi
  const src=document.querySelector('#hdr .src');if(src&&sub.getBoundingClientRect().right>lim){src.style.maxWidth=Math.max(160,lim-src.getBoundingClientRect().left)+'px';}
 }catch(e){}};})();</script>"""
 
-# owner 23 Dec: a power cut, cleaned - the big headline with a black edge (the dark red one ran into the yellow on a bright sky),
-# no red border on the area line, no red strip on the area panel, the panel on the header-to-logo lines (x 64-1016)
+# owner 24 Dec: the power-cut notice as one card in the news look - a red headline, the time big with a clock, the lead areas; the
+# area pages keep the day, the date and the time on screen (they were gone after the headline, 4 s into the reel)
 CUT_CLEAN_CSS = """
-#hook .h1{-webkit-text-stroke:14px #0A0A0A}
-#hook .h3{border:0;box-shadow:0 3px 10px rgba(0,0,0,.3)}
-#cutp{left:64px;right:64px;border-top:0;border-radius:18px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+body{--h1max:300}
+#hook{left:64px;right:130px;top:500px}
+#hook::before{margin-bottom:0;background:#FFD233;color:#0A0A0A;border:0;border-radius:12px 12px 0 0;font-size:46px;padding:13px 28px 5px 24px}
+#hook .h1{background:#D7191F;color:#fff;-webkit-text-stroke:0;font-size:104px;line-height:1.24;padding:24px 30px 10px;border-radius:0 14px 0 0;text-shadow:0 3px 0 rgba(0,0,0,.3)}
+#hook .h2{margin:0;border:0;background:#fff;color:#0A0A0A;padding:20px 30px 10px;font-size:78px;line-height:1.25}
+#hook .h2:has(svg){white-space:nowrap;display:flex;align-items:center;gap:20px}
+#hook .h2 svg{flex:none;width:66px;height:66px;margin-top:-8px}
+#hook .h3w{margin:0}
+#hook .h3{display:block;border:0;border-radius:0 0 14px 14px;font-size:46px;padding:16px 30px 8px;box-shadow:none}
+#cutp{left:64px;right:130px;top:414px;background:#fff;padding:0;border-radius:18px}
+#cutp .hd{background:#D7191F;margin:0;padding:16px 24px 8px}
+#cutp .tt{background:none;padding:0;font-size:50px;white-space:nowrap}#cutp .tt b{color:#FFD233}
+#cutp .tm{background:#FFD233;color:#0A0A0A;font-size:54px;font-weight:800;line-height:1.25;padding:12px 24px 4px;display:flex;align-items:center;gap:16px;white-space:nowrap}
+#cutp .tm svg{flex:none;width:48px;height:48px;margin-top:-6px}
+#cutp .sb{display:block;background:none;color:#D7191F;font-size:40px;padding:16px 24px 0;margin:0}
+#cutp .ls{padding:12px 24px 4px;gap:12px;grid-auto-flow:dense}
+#cutp .it{background:#FFF1C2;padding:11px 16px 3px;border-radius:10px}
+#cutp .ft{font-size:33px;margin:8px 0 0;padding:0 24px 14px}
 """
+CUT_NOTICE_JS = """<script>(function(){const C=__DATA__,K='<svg viewBox="0 0 24 24" fill="none" stroke="#D7191F" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.6 2.2"/></svg>',E=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const h2=document.querySelector('#hook .h2'),hk=document.getElementById('hook');
+if(h2&&C.time)h2.innerHTML=K+'<span>'+E(C.time)+'</span>';
+let w=document.querySelector('#hook .h3w');if(!w&&C.count){w=document.createElement('div');w.className='h3w';w.innerHTML='<span class="h3"></span>';hk.appendChild(w);}
+if(w&&C.areas)w.firstChild.textContent=C.areas;
+document.querySelectorAll('#cutp .pp').forEach(p=>{const t=p.querySelector('.tt');if(C.day)t.innerHTML='⚡ '+E(C.day)+' <b>மின்தடை</b>';
+ if(C.panel_time){const d=document.createElement('div');d.className='tm';d.innerHTML=K+'<span>'+E(C.panel_time)+'</span>';p.querySelector('.hd').after(d);}});
+const f0=window.fitAll;window.fitAll=function(){if(f0)f0();const s=h2&&h2.querySelector('span');if(s){let f=78;h2.style.fontSize=f+'px';while(s.getBoundingClientRect().right>h2.getBoundingClientRect().right-24&&f>44){f-=2;h2.style.fontSize=f+'px';}}
+ document.querySelectorAll('#cutp .pp').forEach(p=>{const o=p.style.display;p.style.display='block';const t=p.querySelector('.tt'),g=p.querySelector('.pg');let f=50;while(t.getBoundingClientRect().right+24>g.getBoundingClientRect().left&&f>32){f-=2;t.style.fontSize=f+'px';}if(document.querySelectorAll('#cutp .pp').length<2)g.style.display='none';
+  const m=p.querySelector('.tm');if(m){let q=54;const e=m.firstChild.nextSibling;while(e.getBoundingClientRect().right>m.getBoundingClientRect().right-20&&q>34){q-=2;m.style.fontSize=q+'px';}}p.style.display=o;});};
+})();</script>"""
+_MONTHS = "ஜனவரி|பிப்ரவரி|மார்ச்|ஏப்ரல்|மே|ஜூன்|ஜூலை|ஆகஸ்ட்|செப்டம்பர்|அக்டோபர்|நவம்பர்|டிசம்பர்"
+
+
+def cut_facts(spec,sents):
+    """what the notice shows on every page - only what the checked text says; anything not certain is left out"""
+    hook = [str(x or "") for x in list(spec.get("hook") or [])] + ["", "", ""]
+    say = " ".join(str(s.get("say") or "") for s in sents)
+    ds = {(m, int(d)) for m, d in re.findall(rf"(?<![\u0B80-\u0BFF])({_MONTHS})\s*(\d{{1,2}})(?![\d.:]|\s*மணி)",say)}
+    date = "%s %d" % next(iter(ds)) if len(ds)==1 else ""
+    w = re.search(r"நாளை மறுநாள்|நாளை|இன்று",hook[0])
+    w = w.group(0) if w else ""
+    parts = [p.strip() for p in hook[1].split("•")]
+    time = parts[0] if re.search(r"\d",parts[0]) and "பகுதி" not in parts[0] else ""
+    m = re.fullmatch(r"(.+?)(?:\s*மணி)?\s*முதல்\s+(.+?மணி)(?:\s*வரை)?",time)      # "10 மணி முதல் 12.30 மணி வரை" -> "10 – 12.30 மணி"
+    if m:
+        time = f"{m.group(1)} – {m.group(2)}"
+    n = next((re.search(r"\d+",p).group(0) for p in parts if re.search(r"\d+\s*பகுதி",p)),"")
+    lead = re.sub(r"\s*\+\s*\d+\s*பகுதிகள்", "", hook[2]) if n else hook[2]      # the total is not known: the line stays as written
+    clocks = set(re.findall(r"(\d{1,2}(?:[.:]\d\d)?)\s*மணி",say))
+    return {"day":", ".join(x for x in (w,date) if x),"date":date,"time":time,"count":n,
+            "areas":(f"{lead} உள்ளிட்ட {n} பகுதிகள்" if lead and n else lead or (f"{n} பகுதிகள்" if n else "")),
+            "panel_time":time if len(clocks)<=2 else ""}
+
+
+def cut_notice(spec, sents):
+    """(css, script) of the notice card and the day / time lines of the area pages"""
+    c = cut_facts(spec, sents)
+    chip = "மின்தடை அறிவிப்பு" + (" • " + c["date"] if c["date"] else "")
+    return "#hook::before{content:%s}\n" % json.dumps(chip, ensure_ascii=False), CUT_NOTICE_JS.replace("__DATA__", json.dumps(c, ensure_ascii=False))
+
+
 # owner 23 Dec: the ticker sits just above Instagram's profile picture and name (from y 1712), the subtitles just above it; with a
 # sponsor ad (from y 1548) both stay where they were. The small fact cards and the place card are smaller, start on the
 # header's left line (x 64), as do the headline bars, their chip and the short headline bar and are as wide as their words (never past the logo's right edge, x 1016)

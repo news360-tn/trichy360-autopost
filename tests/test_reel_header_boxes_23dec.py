@@ -42,7 +42,7 @@ def test_power_cut_has_the_ticker_and_a_clean_notice():
     assert "tk.id='nwtk'" in out and '<div class="lb">மின்தடை</div>' in out
     assert "பெத்தாசமுத்திரம் துணை மின் நிலையம்: 3 பகுதிகள்" in out and reel4.END_CTA in out
     assert ND.HEAD_BOX_CSS in out and ND.CUT_CLEAN_CSS in out
-    assert "#hook .h1{-webkit-text-stroke:14px #0A0A0A}" in ND.CUT_CLEAN_CSS and "#cutp{left:64px;right:64px" in ND.CUT_CLEAN_CSS
+    assert "#hook .h1{background:#D7191F;color:#fff" in ND.CUT_CLEAN_CSS and "#cutp{left:64px;right:130px" in ND.CUT_CLEAN_CSS
 
 
 def test_long_header_shrinks_before_the_logo():
