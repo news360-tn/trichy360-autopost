@@ -88,34 +88,34 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-24 | `6858800` | News writing: 32 written a day (was 25), so refused drafts no longer empty the evening; posts stay at 24-25 |
-| 2026-12-24 | `c732ae0` | stories shared / Instagram pause |
-| 2026-12-24 | `e4a6735` | powercut: notices written |
-| 2026-12-24 | `039ed2f` | stories shared / Instagram pause |
-| 2026-12-24 | `91d1be6` | autofix: corrected held news |
-| 2026-12-24 | `8edd969` | stories shared / Instagram pause |
-| 2026-12-24 | `7b82499` | stories shared / Instagram pause |
-| 2026-12-24 | `d215844` | stories shared / Instagram pause |
-| 2026-12-24 | `d34f23b` | stories shared / Instagram pause |
-| 2026-12-24 | `458f889` | pcpages: power cuts and news posted |
-| 2026-12-24 | `2311624` | stories shared / Instagram pause |
-| 2026-12-24 | `2b6f639` | powercut: notices written |
-| 2026-12-24 | `52e4ad9` | stories shared / Instagram pause |
-| 2026-12-24 | `5f33284` | stories shared / Instagram pause |
-| 2026-12-24 | `5d904f6` | news carousel posted |
-| 2026-12-24 | `c9437de` | stories shared / Instagram pause |
-| 2026-12-24 | `204a015` | stories shared / Instagram pause |
-| 2026-12-24 | `654be33` | autofix: corrected held news |
-| 2026-12-24 | `d804916` | stories shared / Instagram pause |
-| 2026-12-24 | `6de95d6` | stories shared / Instagram pause |
-| 2026-12-24 | `6754fdd` | pcpages: power cuts and news posted |
-| 2026-12-24 | `32bfe0c` | powercut: notices written |
-| 2026-12-24 | `0562eb1` | stories shared / Instagram pause |
-| 2026-12-24 | `9160c3c` | YouTube: a power cut also uploads at night (after 22:00 and just after midnight) |
-| 2026-12-24 | `30d98b9` | stories shared / Instagram pause |
-| 2026-12-24 | `90879fa` | Posting limits: Instagram 24 a day, Facebook and YouTube 10 a day |
-| 2026-12-24 | `748677f` | stories shared / Instagram pause |
-| 2026-12-24 | `1af4045` | stories shared / Instagram pause |
-| 2026-12-24 | `1062eac` | stories shared / Instagram pause |
-| 2026-12-24 | `8d72b5d` | stories shared / Instagram pause |
+| 2026-12-24 | `08501d2` | Reel header: the place and the AI label back inside the red band |
+| 2026-12-24 | `9342f40` | stories shared / Instagram pause |
+| 2026-12-24 | `ccb28f6` | pcpages: power cuts and news posted |
+| 2026-12-24 | `3476228` | stories shared / Instagram pause |
+| 2026-12-24 | `7baacf2` | powercut: notices written |
+| 2026-12-24 | `57bc51c` | stories shared / Instagram pause |
+| 2026-12-24 | `4e0f595` | stories shared / Instagram pause |
+| 2026-12-24 | `589740c` | stories shared / Instagram pause |
+| 2026-12-24 | `94d6a30` | stories shared / Instagram pause |
+| 2026-12-24 | `fe433c3` | autofix: corrected held news |
+| 2026-12-24 | `be2f743` | stories shared / Instagram pause |
+| 2026-12-24 | `c03db7b` | stories shared / Instagram pause |
+| 2026-12-24 | `819ddc5` | pcpages: power cuts and news posted |
+| 2026-12-24 | `799477a` | powercut: daily report |
+| 2026-12-24 | `fff9b52` | powercut: notices written |
+| 2026-12-24 | `26da19a` | stories shared / Instagram pause |
+| 2026-12-24 | `4ac71c6` | stories shared / Instagram pause |
+| 2026-12-24 | `eef3972` | stories shared / Instagram pause |
+| 2026-12-24 | `7ee6fbf` | stories shared / Instagram pause |
+| 2026-12-24 | `3617dbf` | pick: written and posted |
+| 2026-12-24 | `222e486` | pick: picked news saved |
+| 2026-12-24 | `7601c51` | stories shared / Instagram pause |
+| 2026-12-24 | `d7eb425` | pick: picked news saved |
+| 2026-12-24 | `9129514` | pick: list sent |
+| 2026-12-24 | `5f3e55a` | stories shared / Instagram pause |
+| 2026-12-24 | `16a5f0d` | stories shared / Instagram pause |
+| 2026-12-24 | `843e236` | stories shared / Instagram pause |
+| 2026-12-24 | `123b89f` | powercut: notices written |
+| 2026-12-24 | `3ff58a1` | stories shared / Instagram pause |
+| 2026-12-24 | `819c8e0` | autofix: corrected held news |
 <!-- recent-changes:end -->
