@@ -69,7 +69,8 @@
    "category": "பொது",
    "score": 8.9,
    "power_cut": false,
-   "listed_at": "2026-12-24T16:33:43.440279+05:30"
+   "listed_at": "2026-12-24T16:33:43.440279+05:30",
+   "picked_at": "2026-12-24T16:36:36.640631+05:30"
   }
  },
  "rounds": {
@@ -805,8 +806,19 @@
    ],
    "sent": false,
    "deadline": "2026-12-24T17:33:43.440279+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 3 of 1 by insights",
+    "ids": [
+     "Cd80b640"
+    ],
+    "topics": {
+     "Cd80b640": "jobs"
+    },
+    "at": "2026-12-24T16:36:36.640615+05:30"
+   },
+   "written": [
+    "Cd80b640"
+   ]
   }
  },
  "retry": {},
