@@ -3,43 +3,97 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinamalar.com/news/tamil-nadu-district-news-trichirappalli/arudra-darshan-at-thiruvanaikaval-temple-maha-abhishekam-to-nataraja-the-great/4412378",
-  "candidate filter: collected=1",
-  "to write: 1 Trichy district candidates (max 1 stories)",
-  "round: top 1 of 1 candidates",
-  "candidates waiting: 1 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-district-news-tric",
-  "NOT filed (N) திருவானைக்காவல் கோவிலில் ஆருத்ரா தரிசனம்: நடராஜ பெ: duplicate after write",
-  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 0}, time left 75 min",
-  "filed: 0 Trichy district stories (target 1), reels only",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/24/161-liquor-bottles-being-smuggled-to-coimbatore-via-trichy-seized-one-person-arrested",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/24/human-bones-and-a-skull-discovered-in-a-forest-areapolice-investigation-underway",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/24/extended-holidays-crowds-on-buses-and-trains",
+  "manual link added: https://www.dinakaran.com/news/omni-bus-fare",
+  "candidate filter: collected=4",
+  "to write: 4 Trichy district candidates (max 4 stories)",
+  "round: top 4 of 4 candidates",
+  "candidates waiting: 4 Trichy; time left 79 min",
+  "try (N) manual=True: https://www.dinakaran.com/news/omni-bus-fare",
+  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
+  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})",
+  "posting job started at once",
+  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
+  "NOT filed (N) வனப்பகுதியில் மனித எலும்பு,\nமண்டை ஓடு கண்டெடுப்பு\n: duplicate after write",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 5})",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 7})",
+  "candidate loop ended: left 0, tried={'N': 4}, done={'N': 3}, time left 78 min",
+  "filed: 3 Trichy district stories (target 4), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":0,\"updated\":1}"
+  "All News sheet: {\"ok\":true,\"added\":4,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3.6-flash (50s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3.6-flash (43s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
-  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "ok gemini/gemini-3-flash-preview (41s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
+  "dead for this round: gemini/gemini-3-flash-preview",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
   "too large for groq/openai/gpt-oss-120b - skipped for 30 min",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
+  "too large for groq/openai/gpt-oss-120b - skipped for 30 min",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
   "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~24049 tokens, model takes 4096 - not sent",
   "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_",
   "too large for groq/openai/gpt-oss-20b - skipped for 30 min",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~23242 tokens, model takes 4096 - not sent",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~2811 tokens, model takes 4096 - not sent",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3300 tokens, model takes 4096 - not sent",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
@@ -52,5 +106,178 @@
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok anthropic/claude-haiku-5-5"
  ],
- "stories": []
+ "stories": [
+  {
+   "tamil_headline": "திருச்சி: தொடர் விடுமுறையால் பேருந்து, ரயில்களில் பயணிகள் கூட்டம்",
+   "english_headline": "Trichy: Long weekend brings crowds to buses and trains",
+   "category": "Roads & Transport",
+   "location": "Trichy city, Trichy district",
+   "importance": "High",
+   "scope": "district",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "பயணிகள் கூட்டம்",
+    "loc": "திருச்சி",
+    "hl1": "திருச்சியில் பயணிகள் கூட்டம் அதிகரிப்பு",
+    "hl2": "தொடர் விடுமுறையால் நெரிசல்",
+    "slides": [
+     {
+      "title": "எங்கே கூட்டம்?",
+      "lines": [
+       "பஞ்சப்பூர், மத்திய பேருந்து நிலையம், சத்திரம்",
+       "புறநகர், நகரப் பேருந்துகளிலும் கூட்டம்",
+       "பஞ்சப்பூரில் வியாழன் மாலை முதல் இரவு வரை கூட்டம்"
+      ]
+     },
+     {
+      "title": "எங்கே பயணம்?",
+      "lines": [
+       "சென்னை, சேலம், ஈரோடு, கோயம்புத்தூர், மதுரை",
+       "தஞ்சாவூர், வேளாங்கண்ணி வழித்தடங்களில் அதிக கூட்டம்",
+       "சத்திரத்திலிருந்து துறையூர், பெரம்பலூர் வழியில் கூடுதல்"
+      ]
+     },
+     {
+      "title": "ரயில், பாதுகாப்பு",
+      "lines": [
+       "தென்மாவட்ட, சென்னை ரயில்களிலும் கூட்டம் நிரம்பியது",
+       "ரயில்வே போலீசார் ரோந்து சுற்றி கூட்ட நெரிசலை",
+       "போக்குவரத்துக் கழகம் கூட்டத்துக்கு ஏற்ப பேருந்துகளை மாற்றி"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "திருச்சியில் தொடர் விடுமுறையால் பேருந்து, ரயில்களில் பயணிகள் கூட்டம் அதிகரித்தது. வியாழக்கிழமை மாலை முதலே பஞ்சப்பூர், மத்திய பேருந்து நிலையம், சத்திரம் பேருந்து நிலையங்களில் கூட்டம் காணப்பட்டது. அரசு, தனியார் ஊழியர்களும் மாணவர்களும் சொந்த ஊருக்குப் புறப்பட்டனர். சென்னை, சேலம், ஈரோடு, கோயம்புத்தூர், மதுரை வழித்தடங்களில் அதிக பயணிகள் இருந்தனர். கூடுதல் பேருந்துகளும் இயக்கப்பட்டன. தென்மாவட்ட, சென்னை ரயில்களிலும் கூட்டம் நிரம்பியது. ரயில்வே போலீசார் ரோந்து சுற்றி கூட்ட நெரிசலை ஒழுங்குபடுத்தினர். போக்குவரத்துக் கழக அதிகாரிகள் கூட்டத்துக்கு ஏற்ப பேருந்துகளை மாற்றி இயக்கினர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚌 திருச்சியில் தொடர் விடுமுறையால் பயணிகள் கூட்டம்\n📍 இடம்: பஞ்சப்பூர் ஒருங்கிணைந்த பேருந்து முனையம், மத்திய பேருந்து நிலையம், சத்திரம் பேருந்து நிலையம்\n👮 ரயில்வே பாதுகாப்புப் படை, ரயில்வே காவல் நிலைய போலீசார் ரோந்து சுற்றி பயணிகளின் பாதுகாப்பைக் கண்காணித்து கூட்ட நெரிசலை ஒழுங்குபடுத்தினர்.\n📢 உங்கள் பகுதி பெற்றோர் குழுவில் இந்த தகவலை அனுப்புங்கள்.\n\n📰 முழு விவரம்:\nகிறிஸ்துமஸ் மற்றும் தொடர் விடுமுறை காரணமாக திருச்சியிலிருந்து பிற மாவட்டங்களுக்குச் செல்லும் பேருந்துகள், ரயில்கள் அனைத்திலும் வியாழக்கிழமை மாலை முதலே பயணிகள் கூட்டம் அதிகரித்தது.\nவெள்ளிக்கிழமை, சனி, ஞாயிறு என 3 நாள்கள் தொடர் விடுமுறை. அரசு, தனியார் ஊழியர்களும் மாணவர்களும் வியாழக்கிழமை சொந்த ஊருக்குப் புறப்பட்டனர்.\n\n🚌 பஞ்சப்பூரிலிருந்து வழக்கமான மற்றும் கூடுதல் பேருந்துகள் இயக்கப்பட்டன. நகருக்குள் செல்ல கூடுதல் நகரப் பேருந்துகளும் இயக்கப்பட்டன.\n🚌 சத்திரத்திலிருந்து துறையூர், பெரம்பலூர், அரியலூர், ஜெயங்கொண்டம் வழித்தடங்களில் கூடுதல் பேருந்துகள் இயக்கப்பட்டன.\n🚌 சென்னை, கோவை, திருப்பூர், சேலம், மதுரை, திருநெல்வேலி, விழுப்புரம், கடலூர், வேலூர் பகுதிகளுக்கும் கூடுதல் பேருந்துகள் இயக்கப்பட்டன.\n🚆 தென்மாவட்டங்கள், சென்னை வழியாகச் செல்லும் அனைத்து ரயில்களிலும் பயணிகள் கூட்டம் நிரம்பியது.\nTrichy long weekend bus and train rush | Trichy news\n📍 திருச்சி மாவட்டம் | 25 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Trichy #Panjappur #TrichyNews",
+   "prompts": "Cover: A dense crowd of passengers with travel bags and luggage boards a long TNSTC bus at the busy Panjappur integrated bus terminal in Trichy city in the evening. Passengers are seen from behind and far away, some carrying suitcases and rolled bedding, while the bus conductor stands at the open door waving them in. The terminal is lined with rows of red-and-white TNSTC buses under high covered shelters and bright lights. The camera is a professional DSLR with a 35 mm lens at eye level, the main bus large and in the centre with a clean foreground of the boarding platform. Strong warm light from the terminal lamps against a deep blue evening sky gives vivid, rich colours: red bus bodies, bright sarees and shirts, green signage-free walls. The mood is busy, festive and energetic, with crisp detail and natural colours. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nDetail: Close-up of a pile of travel bags, suitcases and rolled bedding stacked on the platform floor at Trichy railway station, with a passenger in a bright saree lifting one bag. Behind the pile, a railway protection force police constable in khaki uniform is seen slightly blurred, watching the crowd. Dense overlapping luggage shows the scale of the holiday travel. Bright evening platform light with warm highlights and deep shadows, high dynamic range, crisp detail. Camera is a DSLR with a 35 mm lens at eye level, the bags large in the centre of the frame. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nWide: The busy Chathiram bus stand in Trichy at night, with a long line of TNSTC buses parked in rows under the covered bus shelter and a crowd of passengers with luggage moving between them. Two police personnel in khaki stand near the bus bays to manage the crowd, seen from a distance. The scene is shot from a slightly high angle with the bus bays leading into the frame. Bright sodium-warm street lights and a clear dark-blue night sky, vivid colours on the buses and clothes, crisp and clear, lively mood. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/24/extended-holidays-crowds-on-buses-and-trains",
+   "published": "2026-12-25T03:15:13+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script must tell how the story ENDED, as the article's last lines say ('தொடா் விடுமுறை: பேருந்துகள், ரயில்களில் மக்கள் கூட்டம்') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1798153624/trichy360/gosmenrwyq6yzim2wdds.jpg#ai",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1798153628/trichy360/njgttpezcrawlwdshpvv.jpg#ai",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1798153631/trichy360/vvzwwl4lrd3cphdkgorr.jpg#ai"
+   ]
+  },
+  {
+   "tamil_headline": "திருச்சிக்கு ஆம்னி பஸ் அதிகபட்ச கட்டணம் ரூ.1,840",
+   "english_headline": "Omni bus maximum fare to Trichy set at Rs 1,840 after overcharging complaints",
+   "category": "Roads & Transport",
+   "location": "Chennai to Trichy, Madurai, Coimbatore, Nagercoil routes, Trichy district",
+   "importance": "High",
+   "scope": "district",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "ஆம்னி பஸ் கட்டணம்",
+    "loc": "சென்னை - திருச்சி",
+    "hl1": "திருச்சிக்கு ஆம்னி பஸ் அதிகபட்ச கட்டணம்",
+    "hl2": "ரூ.1,840 வரை மட்டுமே",
+    "slides": [
+     {
+      "title": "அதிகபட்ச கட்டணம்",
+      "lines": [
+       "சென்னை - திருச்சி: ரூ.1,320 முதல் ரூ.1,840 வரை",
+       "சென்னை - மதுரை: ரூ.1,690 முதல் ரூ.2,550 வரை",
+       "சென்னை - கோவை: ரூ.1,720 முதல் ரூ.2,870 வரை"
+      ]
+     },
+     {
+      "title": "நாகர்கோவில்",
+      "lines": [
+       "சென்னை - நாகர்கோவில்: ரூ.2,210 முதல் ரூ.3,680 வரை",
+       "அனைத்து ஆம்னி பஸ் உரிமையாளர்கள் சங்கம் வெளியிட்ட பட்டியல்",
+       "சங்கத்தின் அதிகாரபூர்வ இணையதளத்தில் பார்க்கலாம்"
+      ]
+     },
+     {
+      "title": "யாருக்கு",
+      "lines": [
+       "வால்வோ, பிரீமியம் ஸ்லீப்பர் பஸ்களுக்கு அதிகபட்ச கட்டணம்",
+       "2023 அக்டோபர் 28 முதல் நடைமுறையில் உள்ள பட்டியல்",
+       "இதை மீறி அதிக கட்டணம் வசூலிப்பது தொடர்கிறது"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "சென்னையிலிருந்து திருச்சிக்கு ஆம்னி பஸ் கட்டணம் அதிகபட்சம் ரூ.1,840 என நிர்ணயிக்கப்பட்டுள்ளது. பொங்கல், விடுமுறை பயணத்துக்கு முன் இந்த விவரம் பயணிகளுக்கு உதவும். அனைத்து ஆம்னி பஸ் உரிமையாளர்கள் சங்கம் இந்த வரம்பை வெளியிட்டுள்ளது. மதுரைக்கு ரூ.2,550, கோவைக்கு ரூ.2,870, நாகர்கோவிலுக்கு ரூ.3,680 வரை. வால்வோ மற்றும் பிரீமியம் ஸ்லீப்பர் பஸ்களுக்கு இந்தக் கட்டணம் பொருந்தும். 2023 அக்டோபர் 28 முதல் இந்தப் பட்டியல் நடைமுறையில் உள்ளது. இதை மீறி அதிக கட்டணம் வசூலிக்கப்படுவதாகப் பயணிகள் புகார் கூறுகின்றனர். சங்கத்தின் இணையதளத்தில் விவரங்களைப் பார்க்கலாம். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚌 சென்னை - திருச்சி ஆம்னி பஸ் அதிகபட்ச கட்டணம் ரூ.1,840\n\n📰 முழு விவரம்:\nபள்ளி அரையாண்டு தேர்வு விடுமுறை, கிறிஸ்துமஸ், புத்தாண்டு விடுமுறையை முன்னிட்டு சென்னையிலிருந்து சொந்த ஊர்களுக்குச் செல்லும் பயணிகள் அதிகரித்துள்ளனர். இதைப் பயன்படுத்தி ஆம்னி பஸ்களில் அதிக கட்டணம் வசூலிக்கப்படுவதாகப் பயணிகள் அதிர்ச்சி அடைந்துள்ளனர்.\nஇந்நிலையில் அனைத்து ஆம்னி பஸ் உரிமையாளர்கள் சங்கம் அதிகபட்ச கட்டண வரம்பை வெளியிட்டுள்ளது. அந்த வரம்பை மீறி கட்டணம் வசூலிக்கக் கூடாது என உரிமையாளர்களுக்கும் அறிவுறுத்தப்பட்டுள்ளது.\n🚌 திருச்சி: ஏ.சி. அல்லாத இருக்கை பஸ்ஸில் ரூ.1,320 முதல், வால்வோ பிரீமியம் ஸ்லீப்பரில் அதிகபட்சம் ரூ.1,840 வரை\n🚌 மதுரை: ரூ.1,690 முதல் ரூ.2,550 வரை\n🚌 கோவை: ரூ.1,720 முதல் ரூ.2,870 வரை\n🚌 நாகர்கோவில்: ரூ.2,210 முதல் ரூ.3,680 வரை\nவால்வோ, பிரீமியம் ஸ்லீப்பர் பஸ்களுக்கான அதிகபட்ச கட்டணம்: திருச்சி ரூ.1,840, மதுரை ரூ.2,550, கோவை ரூ.2,870, நாகர்கோவில் ரூ.3,680.\nஇந்தப் பட்டியல் 2023 அக்டோபர் 28ஆம் தேதி முதல் நடைமுறையில் உள்ளது.\nசங்கத்தின் அதிகாரபூர்வ இணையதளத்தில் பட்டியலைப் பார்க்கலாம்.\n\nOmni bus max fare Chennai to Trichy Rs 1,840 | Trichy news\n📍 சென்னை - திருச்சி வழித்தடம் | 25 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #பேருந்து #திருச்சி",
+   "prompts": "A row of private Omni buses parked at a bus stand platform in the early morning, with a long Volvo premium sleeper coach in the centre, its body painted in bright white and blue stripes, its doors open. A few passengers with suitcases and cloth travel bags stand in a loose queue at the boarding point, seen from behind and far away, wearing a mix of bright cotton shirts, sarees and a light jacket. The bus stand is a busy Trichy-style terminal with a concrete canopy and tall pillars, and beyond it stands a tiled-roof building. Bright morning sun falls across the platform, with crisp shadows on the ground and a clear deep-blue sky with a few white clouds above. The colours are rich and natural: red suitcases, green trees, yellow and white buses. Calm and orderly mood. Shot on a professional DSLR, 35 mm lens, eye level, the main bus large and centred, clean simple foreground of the platform floor. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of a notice board fixed on the outside wall of a bus office, holding a printed fare list with rows of figures that are blurred and unreadable, with a small stack of folded paper tickets and a steel ticket punch placed on a wooden counter in front. A passenger's hand, seen from behind, rests on the counter with a cloth bag beside it. Warm golden-hour light from the side brings out the texture of the wall paint, the wood and the paper, with a soft background of parked buses and people blurred out of focus. Colours are vivid but natural: cream walls, brown wood, a green plant on the ledge. Shot on a professional DSLR, 35 mm lens, slightly high angle, the counter and board large and centred, clean simple foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinakaran.com/news/omni-bus-fare",
+   "published": "2026-12-25T02:37:03+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script has numbers without their meaning (,550, ,870); write what each number is: '15 வயது', '30 பாட்டில்கள்', 'அக்டோபர் 26ஆம் தேதி'",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 1 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1798153647/trichy360/hdvwky7x5vinixdzzfga.jpg#ai",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1798153651/trichy360/xhdlonwpmxtg1fwpjytl.jpg#ai"
+   ]
+  },
+  {
+   "tamil_headline": "திருச்சி அருகே கோவைக்கு கடத்திய 161 மது பாட்டில்கள் பறிமுதல்",
+   "english_headline": "161 liquor bottles seized near Trichy, smuggling to Coimbatore; one arrested",
+   "category": "Crime & Safety",
+   "location": "Trichy - Thanjavur National Highway, old Palpannai area, Trichy district",
+   "importance": "Medium",
+   "scope": "",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "மது கடத்தல்",
+    "loc": "திருச்சி - தஞ்சாவூர் சாலை",
+    "hl1": "திருச்சியில் 161 மது பாட்டில் பறிமுதல்",
+    "hl2": "ஒருவர் கைது",
+    "slides": [
+     {
+      "title": "என்ன நடந்தது?",
+      "lines": [
+       "காரைக்காலில் இருந்து கோவைக்கு கடத்த முயன்ற <b>161 மது பாட்டில்கள்</b> பறிமுதல்",
+       "மதுவிலக்கு அமலாக்கப் பிரிவு போலீசார் கண்டெய்னர்",
+       "புதன்கிழமை நடந்த சோதனையில் கண்டெய்னரில் பாட்டில்கள் சிக்கின"
+      ]
+     },
+     {
+      "title": "எங்கே?",
+      "lines": [
+       "திருச்சி - தஞ்சாவூர் தேசிய நெடுஞ்சாலையில் பழைய பால்பண்ணை",
+       "தஞ்சாவூரில் இருந்து திருச்சி நோக்கி வந்த லாரி",
+       "ஆய்வாளர் கருணாகரன் தலைமையிலான போலீசார் சோதனை"
+      ]
+     },
+     {
+      "title": "கைது",
+      "lines": [
+       "ஓட்டுநர் காரைக்கால் நெடுங்காடு பகுதியைச் சேர்ந்த <b>ப. பிச்சமுத்து</b> கைது",
+       "இருவர் தப்பியோட்டம்; தேடப்படும் நபர்கள்",
+       "பாட்டில்கள் ₹26 ஆயிரம் மதிப்பு; லாரி, கைப்பேசி பறிமுதல்"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "திருச்சி அருகே கோவைக்கு கடத்த முயன்ற 161 மது பாட்டில்கள் பறிமுதல் செய்யப்பட்டன. டிசம்பர் 25ஆம் தேதி புதன்கிழமை மதுவிலக்கு அமலாக்கப் பிரிவு போலீசார் வாகன சோதனை நடத்தினர். திருச்சி - தஞ்சாவூர் தேசிய நெடுஞ்சாலையில் பழைய பால்பண்ணை பாலத்தின் கீழ் கண்டெய்னர் லாரி தடுத்து நிறுத்தப்பட்டது. சோதனையில் லாரியில் 100-க்கும் மேற்பட்ட மது பாட்டில்கள் இருந்தன. ஓட்டுநர் ப. பிச்சமுத்து கைது செய்யப்பட்டார். இருவர் தப்பியோடியதாக போலீசார் தெரிவித்தனர். பாட்டில்களின் மதிப்பு ₹26 ஆயிரம். கடத்தலுக்குப் பயன்படுத்திய லாரி மற்றும் கைப்பேசி பறிமுதல் செய்யப்பட்டன. தப்பியோடியவர்களை போலீசார் தேடி வருகின்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 திருச்சி அருகே கோவைக்கு கடத்திய 161 மது பாட்டில்கள் பறிமுதல்: ஒருவர் கைது\n🔔 இந்த செய்தியின் அடுத்த தகவல் கிடைத்ததும் பதிவிடுவோம்.\n\n📰 முழு விவரம்:\nகாரைக்காலில் இருந்து திருச்சி வழியாக கோவைக்கு கடத்த முயன்ற 161 மது பாட்டில்களை மதுவிலக்கு அமலாக்கப் பிரிவு போலீசார் புதன்கிழமை பறிமுதல் செய்து ஒருவரைக் கைது செய்தனர்.\nதிருச்சி - தஞ்சாவூர் தேசிய நெடுஞ்சாலையில் பழைய பால்பண்ணை பாலத்தின் கீழ் ஆய்வாளர் கருணாகரன் தலைமையிலான போலீசார் வாகனச் சோதனை நடத்தினர். தஞ்சாவூரில் இருந்து திருச்சி நோக்கி வந்த கண்டெய்னர் லாரி தடுத்து நிறுத்தப்பட்டது.\nபோலீசாரைப் பார்த்ததும் லாரியில் இருந்த 3 பேரில் இருவர் தப்பியோடினர். ஓட்டுநர் காரைக்கால் நெடுங்காடு பகுதியைச் சேர்ந்த ப. பிச்சமுத்து பிடிபட்டார். அவர் முன்னுக்குப்பின் முரணாக பதில் அளித்ததால் சந்தேகமடைந்த போலீசார் கண்டெய்னரைத் திறந்து பார்த்தனர். அதில் 100-க்கும் மேற்பட்ட மது பாட்டில்கள் இருந்தன.\nதொடர் விசாரணையில் பிச்சமுத்து உள்ளிட்ட 3 பேரும் காரைக்காலில் இருந்து மது பாட்டில்களை வாங்கிக் கொண்டு கோவைக்குக் கடத்த முயன்றது தெரியவந்தது.\nகண்டெய்னர் லாரியில் இருந்த ₹26 ஆயிரம் மதிப்புள்ள 161 மது பாட்டில்கள், கண்டெய்னர் லாரி, கைப்பேசி ஆகியவை பறிமுதல் செய்யப்பட்டன.\nதப்பியோடிய காரைக்காலைச் சேர்ந்த சங்கர், அன்பு ஆகிய இருவரையும் போலீசார் தேடி வருகின்றனர்.\n\nTrichy liquor smuggling, 161 bottles seized | Trichy news\n📍 திருச்சி - தஞ்சாவூர் சாலை, திருச்சி மாவட்டம் | 25 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #TrichyCrime",
+   "prompts": "A khaki-uniformed liquor enforcement police team stands beside a stopped white container lorry under a concrete bridge on the Trichy-Thanjavur National Highway in Palpannai, Trichy. The lorry's rear container doors are swung open, and cardboard cases of liquor bottles are stacked on the road in front of it, sorted by the officers. An officer in a khaki shirt and trousers, seen from behind, is checking the bottles, while another officer stands near the lorry cab. Two-wheelers and a town bus pass in the background along the wide four-lane highway. The scene is in bright morning sun with a clear deep-blue sky and a few white clouds. Colours are vivid and natural: the khaki uniforms, the white lorry, the brown cardboard cases and the grey concrete bridge pillars, with strong light and shadow across the road. The mood is serious but calm. Shot on a professional DSLR, 35 mm, at eye level, with the container lorry large and central and a clean road foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up detail of stacked cardboard cases of liquor bottles inside the open rear of a white container lorry, with the bottles neatly arranged and a gloved hand of a police officer in khaki lifting one bottle to check it. Behind it, the open lorry doorway and a bit of khaki uniform are visible, softly blurred. The light is warm golden-hour sunlight from the side, creating rich shadows and crisp detail on the bottle glass, with a clear blue sky visible through a gap. Colours are vivid and natural: the amber and green tinted bottles, brown cardboard, the white interior of the container and the khaki uniform. The mood is calm and factual. Shot on a professional DSLR, 35 mm, slightly high angle, with the cases of bottles large and in the centre of the frame and a clean foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/24/161-liquor-bottles-being-smuggled-to-coimbatore-via-trichy-seized-one-person-arrested",
+   "published": "2026-12-25T03:11:54+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: slide 1 line 1 longer than 60 characters; slide 3 line 1 longer than 60 characters; reel_script has 72 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 3 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1798153674/trichy360/m0qd8zd6vcdvwqoaygkp.jpg#ai",
+    "https://res.cloudinary.com/ou9cqzro/image/upload/v1798153677/trichy360/eib9jd56wtwiqytog9ra.jpg#ai"
+   ]
+  }
+ ]
 }
