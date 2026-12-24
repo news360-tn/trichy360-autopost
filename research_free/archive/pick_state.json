@@ -67,7 +67,8 @@
    "category": "சாலை",
    "score": 6.9,
    "power_cut": false,
-   "listed_at": "2026-12-24T20:33:58.175022+05:30"
+   "listed_at": "2026-12-24T20:33:58.175022+05:30",
+   "picked_at": "2026-12-24T20:36:03.429919+05:30"
   }
  },
  "rounds": {
@@ -757,8 +758,19 @@
    ],
    "sent": false,
    "deadline": "2026-12-24T21:33:58.175022+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 2 of 1 by insights",
+    "ids": [
+     "C6a644e2"
+    ],
+    "topics": {
+     "C6a644e2": "civic"
+    },
+    "at": "2026-12-24T20:36:03.429907+05:30"
+   },
+   "written": [
+    "C6a644e2"
+   ]
   }
  },
  "retry": {
