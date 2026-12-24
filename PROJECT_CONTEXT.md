@@ -88,34 +88,34 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-24 | `26acd16` | Reel header: the place and the kind of news are the big words, the page name a small one on the date line; the logo back to its earlier size |
-| 2026-12-24 | `627252e` | stories shared / Instagram pause |
-| 2026-12-24 | `66f4a23` | stories shared / Instagram pause |
-| 2026-12-24 | `f5ceb76` | stories shared / Instagram pause |
-| 2026-12-24 | `1ae4840` | stories shared / Instagram pause |
-| 2026-12-24 | `de0a354` | autofix: corrected held news |
-| 2026-12-24 | `12c6811` | stories shared / Instagram pause |
-| 2026-12-24 | `e9a8105` | pcpages: power cuts and news posted |
-| 2026-12-24 | `9ef5917` | powercut: notices written |
-| 2026-12-24 | `74907da` | stories shared / Instagram pause |
-| 2026-12-24 | `7d103a8` | stories shared / Instagram pause |
-| 2026-12-24 | `120acd9` | stories shared / Instagram pause |
-| 2026-12-24 | `0c173d0` | stories shared / Instagram pause |
-| 2026-12-24 | `7bcc18c` | Reels: a light sweep over the headline, chip and page name, the ticker drawn in, power-cut lightning and area names one by one; a condolence stays quiet |
-| 2026-12-24 | `93382a7` | stories shared / Instagram pause |
-| 2026-12-24 | `24fc5ee` | stories shared / Instagram pause |
-| 2026-12-24 | `b46f943` | powercut: notices written |
-| 2026-12-24 | `70a726e` | stories shared / Instagram pause |
-| 2026-12-24 | `38e8481` | Reels: header with fewer, bigger boxes; power-cut notice as one card, with the day, date and time on every area page |
-| 2026-12-24 | `ba0e77e` | stories shared / Instagram pause |
-| 2026-12-24 | `3e51879` | pcpages: power cuts and news posted |
-| 2026-12-24 | `41e9b64` | autofix: corrected held news |
-| 2026-12-24 | `5a9684a` | stories shared / Instagram pause |
-| 2026-12-24 | `60e2afe` | stories shared / Instagram pause |
-| 2026-12-24 | `99082ed` | stories shared / Instagram pause |
-| 2026-12-24 | `b43dc0f` | facebook RN-682 |
-| 2026-12-24 | `21bdc13` | posted RN-682 |
-| 2026-12-24 | `1a4299f` | stories shared / Instagram pause |
-| 2026-12-24 | `14a0c78` | stories shared / Instagram pause |
-| 2026-12-24 | `02aa2da` | powercut: notices written |
+| 2026-12-24 | `b802191` | Reel header: the page name at its medium size again; a taller red band with the place half on its yellow edge; the boxes back to their 23 Dec size |
+| 2026-12-24 | `5591d34` | facebook RN-687 |
+| 2026-12-24 | `eb6b331` | posted RN-687 |
+| 2026-12-24 | `e0091e0` | stories shared / Instagram pause |
+| 2026-12-24 | `192db99` | pick: written and posted |
+| 2026-12-24 | `5d4e6f8` | pick: picked news saved |
+| 2026-12-24 | `eb905fe` | stories shared / Instagram pause |
+| 2026-12-24 | `b729252` | stories shared / Instagram pause |
+| 2026-12-24 | `4cb90b9` | pick: picked news saved |
+| 2026-12-24 | `40f34c1` | pick: list sent |
+| 2026-12-24 | `a72a03a` | pcpages: power cuts and news posted |
+| 2026-12-24 | `5dfc4aa` | stories shared / Instagram pause |
+| 2026-12-24 | `003ab9e` | powercut: notices written |
+| 2026-12-24 | `4fd38a6` | stories shared / Instagram pause |
+| 2026-12-24 | `c4b98e6` | stories shared / Instagram pause |
+| 2026-12-24 | `fb4af02` | stories shared / Instagram pause |
+| 2026-12-24 | `c0c261b` | powercut: notices written |
+| 2026-12-24 | `98c0d35` | stories shared / Instagram pause |
+| 2026-12-24 | `c23aa80` | pcpages: power cuts and news posted |
+| 2026-12-24 | `cbe5b28` | stories shared / Instagram pause |
+| 2026-12-24 | `4ff5f1e` | autofix: corrected held news |
+| 2026-12-24 | `892a5ca` | stories shared / Instagram pause |
+| 2026-12-24 | `23018f9` | stories shared / Instagram pause |
+| 2026-12-24 | `7c6433c` | stories shared / Instagram pause |
+| 2026-12-24 | `84eed76` | stories shared / Instagram pause |
+| 2026-12-24 | `532fbe0` | powercut: notices written |
+| 2026-12-24 | `2fe7157` | stories shared / Instagram pause |
+| 2026-12-24 | `daf4fc2` | stories shared / Instagram pause |
+| 2026-12-24 | `99c9af5` | stories shared / Instagram pause |
+| 2026-12-24 | `c30ff79` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
