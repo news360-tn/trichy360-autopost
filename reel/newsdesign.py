@@ -231,30 +231,33 @@ window.fitAll=function(){
 # owner 24 Dec: fewer boxes - the page name (bigger) and the news word are one box, the date and the source one white box
 HEAD_BOX_CSS = """
 body::before{display:none}
-#hdr .l1{gap:0;align-items:stretch;width:fit-content;border-radius:12px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.35)}
-#hdr .nm{background:#D7191F;color:#fff;font-size:62px;line-height:1.1;padding:11px 22px 3px;text-shadow:none;-webkit-text-stroke:0}
-#hdr .nm b{color:#FFD233;font-weight:800}
-#hdr .tag{display:flex;align-items:center;background:#fff;color:#D7191F;border:0;border-radius:0;font-size:34px;padding:8px 20px 0}
-#hdr .sub{margin-top:12px;gap:0;width:fit-content;font-size:34px;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.35);text-shadow:none;-webkit-text-stroke:0}
-#hdr .sub .dt,#hdr .src{color:#0A0A0A;padding:8px 16px 2px}
+#hdr{top:186px}#hdr .l1{display:none}
+#hdr .nm{font-size:1em;line-height:1.1;text-shadow:none;-webkit-text-stroke:0}#hdr .nm b{color:#FFD233;font-weight:800}
+#plogo{top:144px;width:112px;height:112px}
+#pin{top:260px;font-size:48px;border:0}#pin .ic{color:#D7191F}
+#pin .tag{flex:none;background:none;color:#D7191F;border:0;border-left:3px solid #D7191F;border-radius:0;margin-left:10px;padding:5px 0 0 20px;font-size:40px;font-weight:800;line-height:1.1;white-space:nowrap}
+#ailbl{top:272px}#mini{top:352px}
+#hdr .sub{gap:0;width:fit-content;font-size:34px;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.35);text-shadow:none;-webkit-text-stroke:0}
+#hdr .sub>*{color:#0A0A0A;padding:8px 16px 2px}#hdr .sub .nm{background:#D7191F;color:#fff}
 #hdr .src{border-left:3px solid #D7191F}
 #hdr .sub .ic,#hdr .src .ic{color:#D7191F !important;fill:#D7191F !important}
-#plogo{top:172px;width:124px;height:124px}
-#pin{top:328px;background:#FFD233;color:#0A0A0A;border:0;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,.35)}#pin .ic{color:#D7191F}
-#ailbl{top:336px}
+#pin{background:#FFD233;color:#0A0A0A;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
 """
 # owner 24 Dec: the second look of a news reel, compared with the boxes above on real views - the earlier red band, improved: slimmer
 # (the photo gets the room), "360" in yellow, a bigger logo, the place and the news chip sitting on the band's yellow edge
 HEAD_BAND_CSS = """
-body::before{top:140px;height:196px;background:linear-gradient(180deg,#E3222B 0%,#D7191F 45%,#B31218 100%);box-shadow:0 10px 24px rgba(0,0,0,.3)}
-#hdr{top:158px}
-#hdr .nm{font-size:62px;line-height:1.1;text-shadow:0 3px 0 rgba(0,0,0,.25)}#hdr .nm b{color:#FFD233;font-weight:800}
-#hdr .tag{border:0;border-radius:8px;padding:9px 16px 3px}
-#hdr .sub{margin-top:4px;gap:22px;font-size:38px;text-shadow:none}
-#plogo{top:158px;width:124px;height:124px}
-#pin{top:308px;background:#fff;border:0;border-left:14px solid #D7191F;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+body::before{top:140px;height:148px;background:linear-gradient(180deg,#E3222B 0%,#D7191F 45%,#B31218 100%);box-shadow:0 10px 24px rgba(0,0,0,.3)}
+#hdr{top:186px}#hdr .l1{display:none}
+#hdr .nm{font-size:1em;line-height:1.1;text-shadow:none;-webkit-text-stroke:0}#hdr .nm b{color:#FFD233;font-weight:800}
+#plogo{top:144px;width:112px;height:112px}
+#pin{top:260px;font-size:48px;border:0}#pin .ic{color:#D7191F}
+#pin .tag{flex:none;background:none;color:#D7191F;border:0;border-left:3px solid #D7191F;border-radius:0;margin-left:10px;padding:5px 0 0 20px;font-size:40px;font-weight:800;line-height:1.1;white-space:nowrap}
+#ailbl{top:272px}#mini{top:352px}
+#hdr{top:190px}
+#hdr .sub{gap:0;font-size:36px;text-shadow:none}#hdr .sub>*{padding:0 18px}#hdr .sub>*:first-child{padding-left:0}#hdr .sub>*+*{border-left:3px solid rgba(255,255,255,.55)}
+#pin{background:#fff;border-left:14px solid #D7191F;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
 #lvbrk.row{border:0;border-radius:6px;background:#D7191F;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.35)}#lvbrk.row i{background:#FFD233}
-#ailbl{top:314px;border:0;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+#ailbl{border:0;box-shadow:0 4px 12px rgba(0,0,0,.35)}
 """
 LOOKS = {"box": HEAD_BOX_CSS, "band": HEAD_BAND_CSS}
 
@@ -266,6 +269,15 @@ def look_for(num, looks):
     return on[(num + num // 4) % len(on)]
 
 
+# owner 24 Dec: the news is the big thing, not the brand - the page name is a small word on the date line; the place and the kind of
+# news stand together in the big box. A place too long for both keeps the place alone.
+HEAD_ORDER_JS = """<script>(function(){const s=document.querySelector('#hdr .sub'),nm=document.querySelector('#hdr .nm'),tg=document.querySelector('#hdr .tag'),p=document.getElementById('pin');
+if(s&&nm)s.insertBefore(nm,s.firstChild);const put=!!(p&&tg&&tg.textContent.trim());if(put)tg.remove();
+const f0=window.fitAll;window.fitAll=function(){if(tg&&put)tg.remove();if(f0)f0();try{if(!put)return;const sp=p.querySelector('span'),cut=()=>sp&&sp.scrollWidth>sp.clientWidth+1,was=cut();p.appendChild(tg);const a=document.getElementById('ailbl'),c=document.getElementById('lvbrk');let lim=(a?a.getBoundingClientRect().left:1032)-16;
+ if(!a&&c&&c.dataset.live){const k=c.className;c.className='row';lim=1016-c.offsetWidth-24;c.className=k;}      /* BREAKING NEWS keeps its place at the end of this row */
+ const over=()=>p.getBoundingClientRect().right>lim||p.scrollWidth>p.clientWidth+1||(cut()&&!was);
+ let f=40;while(over()&&f>32){f-=2;tg.style.fontSize=f+'px';}if(over())tg.remove();}catch(e){}};})();</script>"""
+
 # owner 23 Dec: a long page name (கோயம்புத்தூர் 360), a long news word, a long source - the header rows never reach the logo:
 # their letters get a little smaller, the source line ends with "…"
 HEAD_FIT_JS = """<script>(function(){const f0=window.fitAll;window.fitAll=function(){if(f0)f0();try{
@@ -276,6 +288,9 @@ HEAD_FIT_JS = """<script>(function(){const f0=window.fitAll;window.fitAll=functi
  shrink(l1,[document.querySelector('#hdr .tag')],26);      /* the news word first, then the page name */
  shrink(l1,[document.querySelector('#hdr .nm'),document.querySelector('#hdr .tag')],34);
  shrink(sub,[sub],28);
+ /* owner 24 Dec: still too long with the page name on this line: the year goes, then the word before the paper's name - the paper's own name is never cut for them */
+ for(const [q,re] of [['.dt',/\\s*20\\d\\d\\s*$/],['.src',/செய்தி:\\s*/]]){if(sub.getBoundingClientRect().right<=lim)break;const e=sub.querySelector(q);if(!e)continue;
+  const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);let x;while((x=w.nextNode()))x.textContent=x.textContent.replace(re,'');sub.style.fontSize='';shrink(sub,[sub],28);}
  const src=document.querySelector('#hdr .src');if(src&&sub.getBoundingClientRect().right>lim){src.style.maxWidth=Math.max(160,lim-src.getBoundingClientRect().left)+'px';}
 }catch(e){}};})();</script>"""
 
@@ -283,7 +298,7 @@ HEAD_FIT_JS = """<script>(function(){const f0=window.fitAll;window.fitAll=functi
 # area pages keep the day, the date and the time on screen (they were gone after the headline, 4 s into the reel)
 CUT_CLEAN_CSS = """
 body{--h1max:300}
-#hook{left:64px;right:130px;top:500px}
+#hook{left:64px;right:130px;top:470px}
 #hook::before{margin-bottom:0;background:#FFD233;color:#0A0A0A;border:0;border-radius:12px 12px 0 0;font-size:46px;padding:13px 28px 5px 24px}
 #hook .h1{background:#D7191F;color:#fff;-webkit-text-stroke:0;font-size:104px;line-height:1.24;padding:24px 30px 10px;border-radius:0 14px 0 0;text-shadow:0 3px 0 rgba(0,0,0,.3)}
 #hook .h2{margin:0;border:0;background:#fff;color:#0A0A0A;padding:20px 30px 10px;font-size:78px;line-height:1.25}
@@ -291,7 +306,7 @@ body{--h1max:300}
 #hook .h2 svg{flex:none;width:66px;height:66px;margin-top:-8px}
 #hook .h3w{margin:0}
 #hook .h3{display:block;border:0;border-radius:0 0 14px 14px;font-size:46px;padding:16px 30px 8px;box-shadow:none}
-#cutp{left:64px;right:130px;top:414px;background:#fff;padding:0;border-radius:18px}
+#cutp{left:64px;right:130px;top:356px;background:#fff;padding:0;border-radius:18px}
 #cutp .hd{background:#D7191F;margin:0;padding:16px 24px 8px}
 #cutp .tt{background:none;padding:0;font-size:50px;white-space:nowrap}#cutp .tt b{color:#FFD233}
 #cutp .tm{background:#FFD233;color:#0A0A0A;font-size:54px;font-weight:800;line-height:1.25;padding:12px 24px 4px;display:flex;align-items:center;gap:16px;white-space:nowrap}
@@ -343,7 +358,7 @@ def cut_notice(spec, sents):
     return "#hook::before{content:%s}\n" % json.dumps(chip, ensure_ascii=False), CUT_NOTICE_JS.replace("__DATA__", json.dumps(c, ensure_ascii=False))
 
 
-# owner 24 Dec: motion - a light runs over the headline, the chip and the page name; the ticker is drawn from the left; a power cut
+# owner 24 Dec: motion - a light runs over the headline, the chip and the place; the ticker is drawn from the left; a power cut
 # opens with two short lightning flickers and its area names come in one after the other. Not on a condolence. No light before
 # 1.05 s: the cover picture is taken at 0.9 s.
 MOTION_CSS = """
@@ -358,9 +373,7 @@ function add(get,times,dur,vis){L.push({d:mk(),get,times,dur,vis});}
 const H=D.hook_end;
 add(()=>q('#hook .h1'),[1.05,2.5],0.6,t=>t<H-0.25);
 add(()=>q('#lvbrk'),[1.8,H+0.5,H+4.5,H+8.5,H+12.5,H+16.5,H+20.5],0.5,t=>t<D.end_t);
-const band=getComputedStyle(document.body,'::before').display!=='none';
-const hd=band?()=>({getBoundingClientRect:()=>({left:0,top:140,width:1080,height:196})}):()=>q('#hdr .l1');
-add(hd,[1.2,H+0.1,H+6,H+12,H+18,H+24,H+30],0.9,t=>t<D.end_t);
+add(()=>q('#pin'),[1.2,H+0.1,H+6,H+12,H+18,H+24,H+30],0.9,t=>t<D.end_t);
 add(()=>q('#cutp .pp:not([style*="none"]) .hd'),[H+0.6,H+5,H+10,H+15,H+20,H+25],0.7,t=>t>H&&t<D.end_t);
 add(()=>q('#end .e2'),[D.end_t+0.5],0.6,t=>t>D.end_t);
 const cut=!!q('#cutp');

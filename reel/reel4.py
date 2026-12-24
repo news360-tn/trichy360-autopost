@@ -963,7 +963,7 @@ def build_html(spec, *a, **k):
     except Exception as e:
         print("news / power-cut layers skipped:", str(e)[:120])
     html_ = re.sub(r'(<div class="nm">[^<]*?)\s*(360)</div>', r'\1 <b>\2</b></div>', html_, count=1)      # owner 23 Dec: "360" in yellow
-    scripts += newsdesign.FIT_JS + newsdesign.HEAD_FIT_JS + notice
+    scripts += newsdesign.FIT_JS + newsdesign.HEAD_ORDER_JS + newsdesign.HEAD_FIT_JS + notice
     if not newsdesign.is_calm(spec):      # owner 24 Dec: the light sweep and the other small moves; a condolence stays quiet
         css += newsdesign.MOTION_CSS
         scripts += newsdesign.MOTION_JS
