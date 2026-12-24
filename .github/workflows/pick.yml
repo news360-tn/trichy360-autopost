@@ -116,7 +116,7 @@ jobs:
           WRITE_WORKERS: "3"
           BUDGET_MIN: "80"
           FRESH_DAYS: "1"
-          DAILY_CAP: "25"          # owner 12 Dec: 25 of TODAY\'s news a day (was 30)
+          DAILY_CAP: "32"          # owner 24 Dec: 32 written a day (was 25): held and refused drafts count too, so 25 written gave only about 20 posts and an empty evening; posts stay at 24-25 (post.yml)
         run: |
           save_state() {      # 5 Nov (RN-188): post runs read pick_state.json from main - save the picked ids BEFORE posting, or a picked
                               # news published yesterday is skipped as 'stale' until this job ends 2.5 hours later

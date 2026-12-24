@@ -99,7 +99,7 @@ class DailyMaximumAndRounds(unittest.TestCase):
         slots = [tuple(map(int, x.split("="))) for x in top.split(",")]
         self.assertEqual([h for h, _ in slots], [0, 4, 8, 12, 16, 20])      # owner 12 Dec: 6 rounds
         self.assertEqual(sum(n for _, n in slots), 24)      # owner 24 Dec: 24 a day on every district page
-        self.assertIn('DAILY_CAP: "25"', wf.read_text(encoding="utf-8"))
+        self.assertIn('DAILY_CAP: "32"', wf.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

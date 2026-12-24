@@ -24,7 +24,7 @@ class PickSameDay(unittest.TestCase):
         src = (ROOT / "research_free" / "pick.py").read_text(encoding="utf-8")
         self.assertIn("pick_ = power + rest\n", src)
         wf = (ROOT / ".github" / "workflows" / "pick.yml").read_text(encoding="utf-8")
-        self.assertIn('DAILY_CAP: "25"', wf)      # owner 12 Dec
+        self.assertIn('DAILY_CAP: "32"', wf)      # owner 24 Dec
         self.assertIn('cron: "45 2,6,10,14,18,22 * * *"', wf)      # owner 12 Dec: 6 rounds      # owner 27 Nov: every 2 hours (22:00 IST included)
 
 
