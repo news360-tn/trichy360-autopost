@@ -3,21 +3,27 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.vikatan.com/government-and-politics/thol-thirumavalavan-spokes-about-current-political-issues",
-  "manual link added: https://tamil.samayam.com/tamil-nadu/tiruchirappalli/tiruchirappalli-fort-railway-station-rob-girder-installation-completed-will-it-open-by-january-31-2027/articleshow/137044362.cms",
-  "candidate filter: collected=2",
-  "to write: 2 Trichy district candidates (max 2 stories)",
-  "round: top 2 of 2 candidates",
-  "candidates waiting: 2 Trichy; time left 79 min",
-  "try (N) manual=True: https://tamil.samayam.com/tamil-nadu/tiruchirappalli/tiruchi",
-  "try (N) manual=True: https://www.vikatan.com/government-and-politics/thol-thiruma",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/25/கல்லக்குடியில்-டிச-29-இல்-மின்தடை",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/25/motorcycle-and-mobile-phone-snatched-from-college-student-4-people-including-a-rowdy-arrested",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/25/boy-goes-missing-from-child-welfare-committee-office-police-investigating",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/25/இருசக்கர-வாகனம்-மீது-பேருந்து-மோதல்-பள்ளி-மாணவா்-உயிரிழப்பு",
+  "candidate filter: collected=4",
+  "to write: 4 Trichy district candidates (max 4 stories)",
+  "round: top 4 of 4 candidates",
+  "candidates waiting: 4 Trichy; time left 79 min",
+  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
+  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
+  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
   "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
   "posting job started at once",
+  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
+  "NOT filed (N) இருசக்கர வாகனம் மீது பேருந்து மோதல்: பள்ளி மாணவா் : duplicate after write",
   "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
-  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 78 min",
-  "filed: 2 Trichy district stories (target 2), reels only",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 6})",
+  "candidate loop ended: left 0, tried={'N': 4}, done={'N': 3}, time left 78 min",
+  "filed: 3 Trichy district stories (target 4), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":2,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":4,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
@@ -34,163 +40,238 @@
   "dead for this round: gemini/gemini-3.5-flash",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
-  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
-  "dead for this round: gemini/gemini-3-flash-preview",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
   "too large for groq/openai/gpt-oss-120b - skipped for 30 min",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~26442 tokens, model takes 4096 - not sent",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
-  "too large for groq/openai/gpt-oss-120b - skipped for 30 min",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~24821 tokens, model takes 4096 - not sent",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_genera",
+  "skip groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b: prompt ~22973 tokens, model takes 7000 - not sent",
+  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
+  "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~23128 tokens, model takes 4096 - not sent",
+  "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_",
+  "too large for groq/openai/gpt-oss-20b - skipped for 30 min",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok gemini/gemini-3-flash-preview (14s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~4491 tokens, model takes 4096 - not sent",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3343 tokens, model takes 4096 - not sent",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~2597 tokens, model takes 4096 - not sent",
   "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_genera",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_genera",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_genera",
+  "ok anthropic/claude-haiku-5-5",
   "ok anthropic/claude-haiku-5-5",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~2938 tokens, model takes 4096 - not sent",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3505 tokens, model takes 4096 - not sent",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "ok anthropic/claude-haiku-5-5"
  ],
  "stories": [
   {
-   "tamil_headline": "திருச்சியில் கொலை, கொள்ளை பெருகுவது அரசின் நன்மதிப்பை பாதிக்கும்: திருமாவளவன்",
-   "english_headline": "Thirumavalavan: rising murders and robberies will hurt the government's reputation",
+   "tamil_headline": "மணப்பாறை சிறுவன் குழந்தைகள் நலக்குழு அலுவலகத்திலிருந்து மாயம்",
+   "english_headline": "14-year-old boy from Manapparai missing from Trichy child welfare committee office; police probe",
    "category": "Crime & Safety",
-   "location": "Trichy, Trichy district",
+   "location": "Trichy city (Cantonment, Trichy district)",
    "importance": "Medium",
-   "scope": "district",
+   "scope": "local",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "அரசியல் கருத்து",
-    "loc": "திருச்சி",
-    "hl1": "குற்றச்செயல் பெருகுவது குறித்து திருமா",
-    "hl2": "அரசின் நன்மதிப்பு பாதிக்கும்",
+    "cat": "மாயம் விசாரணை",
+    "loc": "திருச்சி கண்டோன்மென்ட்",
+    "hl1": "திருச்சியில் குழந்தைகள் சிறுவன் மாயம்",
+    "hl2": "போலீஸ் வழக்குப் பதிவு",
     "slides": [
      {
-      "title": "யார் சொன்னது?",
+      "title": "என்ன நடந்தது?",
       "lines": [
-       "விடுதலை சிறுத்தைகள் கட்சித் தலைவர் தொல்.திருமாவளவன்",
-       "திருச்சியில் செய்தியாளர்களிடம் கூறினார்",
-       "திருவாரூர் பொதுக்கூட்டத்துக்குச் செல்லும் வழியில் பேசினார்"
+       "கோவையில் இருந்து திருச்சி குழந்தைகள் நலக்குழுவுக்கு",
+       "விசாரணையின்போதே சிறுவன் அங்கிருந்து மாயமானார்",
+       "எங்கு சென்றார் என்பது தெரியவில்லை"
       ]
      },
      {
-      "title": "அவர் கூறியது",
+      "title": "யார்?",
       "lines": [
-       "கொலை, கொள்ளை, குற்றச்செயல் பெருகுவது அரசின் நன்மதிப்பை",
-       "கோவை மாணவி கொலை வழக்கில் நடவடிக்கை குறித்து கேள்வி",
-       "காவல்துறை கூடுதல் கவனம் செலுத்த வேண்டும்"
+       "14 வயது சிறுவன், மணப்பாறை எம்ஜிஆர் நகரைச் சேர்ந்தவர்",
+       "தாய், தந்தை இல்லை என்று கூறப்படுகிறது",
+       "கோவை குழந்தைகள் நலக்குழு சிறுவனை அண்மையில் மீட்டது"
       ]
      },
      {
-      "title": "அவர் வைத்த",
+      "title": "போலீஸ் நடவடிக்கை",
       "lines": [
-       "சிங்கப்பெண் படையை வலுப்படுத்த வேண்டும்",
-       "பெண்களுக்கு உரிய பாதுகாப்பை உறுதி செய்ய வேண்டும்",
-       "தண்ணீர் பிரச்னைக்கு அனைத்துக் கட்சிக் கூட்டம் நடைபெறவுள்ளது"
+       "திருச்சி குழந்தைகள் நலக்குழு உறுப்பினர் சாந்தி புகார்",
+       "திருச்சி கண்டோன்மென்ட் காவல் நிலையத்தில் வழக்குப் பதிவு",
+       "போலீசார் விசாரணை நடத்தி வருகின்றனர்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "கொலை, கொள்ளை, குற்றச்செயல் பெருகுவது அரசின் நன்மதிப்பை பாதிக்கும் என்று தொல்.திருமாவளவன் கூறினார். திருச்சியில் செய்தியாளர்களிடம் அவர் இதைத் தெரிவித்தார். கோவை மாணவி கொலை வழக்கில் நடவடிக்கை குறித்த கேள்விக்கும் அவர் பதிலளித்தார். காவல்துறை கூடுதல் கவனம் செலுத்த வேண்டும் என்றும், சிங்கப்பெண் படையை வலுப்படுத்த வேண்டும் என்றும் அவர் வலியுறுத்தினார். பெண்களுக்கு உரிய பாதுகாப்பை உறுதி செய்ய வேண்டும் என்றும் கூறினார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🗣️ குற்றச்செயல் பெருகுவது அரசின் நன்மதிப்பை பாதிக்கும்: திருமாவளவன்\n\n📰 முழு விவரம்:\nவிடுதலை சிறுத்தைகள் கட்சித் தலைவரும் சிதம்பரம் நாடாளுமன்ற உறுப்பினருமான தொல்.திருமாவளவன், திருவாரூர் பொதுக்கூட்டத்துக்காக சென்னையிலிருந்து விமானம் மூலம் திருச்சி வந்தபோது செய்தியாளர்களிடம் பேசினார்.\n⚖️ கொலை, கொள்ளை, குற்றச்செயல் பெருகுவது அரசுக்கான நன்மதிப்பை பாதிக்கும் என்று அவர் கூறினார்.\n🔎 கோவை மாணவி கொலை வழக்கில் நீண்ட நாட்களாக நடவடிக்கை இல்லை என்ற எதிர்க்கட்சியின் கேள்விக்கு பதிலளித்தார். தமிழ்நாடு காவல்துறை கூடுதல் கவனம் செலுத்த வேண்டும் என்றார்.\n👩 சிங்கப்பெண் படையை வலுப்படுத்தவும், பெண்களுக்கு உரிய பாதுகாப்பை உறுதி செய்யவும் வேண்டும் என்றார்.\n💧 தண்ணீர் பிரச்னை குறித்து வரும் 28ஆம் தேதி முதலமைச்சர் தலைமையில் அனைத்துக் கட்சிக் கூட்டம் நடைபெறவுள்ளது.\n\nThirumavalavan says rising crime hurts government image | Trichy news\n📍 திருச்சி, திருச்சி மாவட்டம் | 25 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #திருச்சி #Thirumavalavan",
-   "prompts": "A press meet at Trichy airport arrival hall: several reporters with microphones and cameras crowd around a politician in a white shirt and veshti, seen from behind and slightly blurred, while party cadres in blue and red VCK flags stand nearby. Behind them is the glass front of the Trichy airport terminal with a few travellers and luggage trolleys, a white airport taxi and a line of cars on the arrival road. Bright morning sun falls across the concrete floor, with deep-blue sky visible through the glass. The composition is wide-to-medium, eye level, professional DSLR 35 mm, the cluster of microphones and the flag-holding cadres placed large in the centre. Vivid natural colours: red and blue flags, white shirts, green trees outside. The mood is serious and focused, with clear sharp detail and no readable text. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail of a bunch of microphones and a camera tripod with a press tag-less cluster of news reporters' mics pressed toward an unseen speaker, set against a blue-and-red VCK party flag hanging from a bamboo pole on the airport forecourt. Behind is a row of parked black-and-white Tamil Nadu taxis and two-wheelers on the Trichy airport road, with bright sunlight and a few clouds in the sky. Golden, warm light, high dynamic range, crisp detail, vivid colours. The main subject is large and centred, shot at eye level with a 35 mm lens, clean simple foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.vikatan.com/government-and-politics/thol-thirumavalavan-spokes-about-current-political-issues",
-   "published": "2026-12-25T15:25:09Z",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script has 52 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)",
+   "reel_script": "திருச்சியில் குழந்தைகள் நலக்குழு அலுவலகத்திலிருந்து 14 வயது சிறுவன் மாயமாகியுள்ளார். கோவையில் இருந்து திருச்சி குழந்தைகள் நலக்குழுவுக்கு வியாழக்கிழமை அனுப்பப்பட்ட சிறுவன் இவர். திருச்சி கண்டோன்மென்ட் பகுதியில் உள்ள மாநகராட்சி கலையரங்கத்தில் குழந்தைகள் நலக்குழுவினர் அவரிடம் விசாரணை நடத்தினர். அப்போது பொன்மலைபட்டியில் உள்ள குழந்தைகள் காப்பகத்தில் தங்கவைத்துப் படிக்க வைப்பதாகத் தெரிவித்தனர். விசாரணையின்போதே அந்தச் சிறுவன் அங்கிருந்து மாயமானார். எங்கு சென்றார் என்பது தெரியவில்லை. எங்கு தேடியும் கிடைக்கவில்லை. குழந்தைகள் நலக்குழு உறுப்பினர் சாந்தி அளித்த புகாரின் பேரில் திருச்சி கண்டோன்மென்ட் காவல் நிலையத்தில் போலீசார் வழக்குப் பதிவு செய்து விசாரணை நடத்தி வருகின்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 திருச்சியில் குழந்தைகள் நலக்குழு அலுவலகத்திலிருந்து சிறுவன் மாயம்: போலீசார் விசாரணை\n👮 திருச்சி குழந்தைகள் நலக்குழு உறுப்பினர் சாந்தி அளித்த புகாரின் பேரில் திருச்சி கண்டோன்மென்ட் காவல் நிலையத்தில் வழக்குப் பதிவு செய்து போலீசார் விசாரணை நடத்தி வருகின்றனர்.\n\n📰 முழு விவரம்:\nகோவையில் இருந்து திருச்சி குழந்தைகள் நலக்குழுவுக்கு வியாழக்கிழமை அனுப்பப்பட்ட 14 வயது சிறுவன், விசாரணையின்போது மாயமானார்.\nமணப்பாறை எம்ஜிஆர் நகரைச் சேர்ந்த இந்தச் சிறுவனுக்கு தாய், தந்தை இல்லை என்று கூறப்படுகிறது. கோவை குழந்தைகள் நலக்குழு அவரை அண்மையில் மீட்டிருந்தது.\nகண்டோன்மென்ட் பகுதியில் உள்ள மாநகராட்சி கலையரங்கத்தில் விசாரணை நடந்தபோது, பொன்மலைபட்டியில் உள்ள குழந்தைகள் காப்பகத்தில் தங்கவைக்கப்படுவார் என்று தெரிவிக்கப்பட்டது. அதற்குள் சிறுவன் மாயமானார். எங்கு சென்றார் என்பது தெரியவில்லை; எங்கு தேடியும் கிடைக்கவில்லை.\n\nTrichy child welfare boy missing, police probe | Trichy news\n📍 திருச்சி கண்டோன்மென்ட், திருச்சி மாவட்டம் | 26 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Cantonment #TrichyNews #திருச்சி",
+   "prompts": "A Trichy Municipal Corporation Kalaiyarangam building in the Cantonment area of Trichy city stands in bright morning sun under a clear deep-blue sky with a few white clouds. Its cream and terracotta walls and a wide entrance with a few steps look vivid and clean. Two Tamil Nadu police constables in khaki uniform stand near the entrance, seen from behind and far away, while a child welfare committee member in a bright cotton saree walks toward the doorway. A row of parked two-wheelers and a TNSTC town bus are visible on the road in front, with green roadside trees. The main building is large and centred, shot at eye level with a professional DSLR and 35 mm lens, warm natural colours, strong light and shadow, crisp detail, calm and serious mood suited to a missing-child inquiry. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of a wooden office desk inside a government hall, with a neatly stacked pile of case files, a blue ballpoint pen, and an open register lying on it. Soft daylight from a tall window falls across the papers, creating warm highlights and deep shadows. Behind the desk, a plain empty wooden chair is slightly pushed back, suggesting someone has just stepped away. The background is a blurred cream wall and a faint outline of another desk. Rich natural colours, sharp focus on the files, shot with a professional DSLR and 35 mm lens at eye level, calm and respectful mood, no readable text. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/25/boy-goes-missing-from-child-welfare-committee-office-police-investigating",
+   "published": "2026-12-26T03:15:40+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script has 74 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 11 attempt(s), 1 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261225/f5d6ce0c4fba0c5d.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261225/0404be85384c2049.jpg#ai"
+   ]
+  },
+  {
+   "tamil_headline": "சிந்தாமணியில் மாணவரிடம் பைக், கைப்பேசி பறிப்பு: 4 பேர் கைது",
+   "english_headline": "Four arrested for snatching bike and iPhone from college student in Chinthamani, Trichy",
+   "category": "Crime & Safety",
+   "location": "Chinthamani, Sathram area, Trichy city, Trichy district",
+   "importance": "Medium",
+   "scope": "local",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "கைது",
+    "loc": "சிந்தாமணி, திருச்சி",
+    "hl1": "சிந்தாமணியில் மாணவரிடம் பறிப்பு",
+    "hl2": "4 பேர் கைது",
+    "slides": [
+     {
+      "title": "என்ன நடந்தது?",
+      "lines": [
+       "கல்லூரி மாணவரிடம் பைக், ஐ-போன் பறிப்பு",
+       "சிந்தாமணி பூசாரி வீதி அருகே வியாழக்கிழமை அதிகாலை",
+       "5 பேர் மிரட்டி பொருட்களைப் பறித்துச் சென்றனர்"
+      ]
+     },
+     {
+      "title": "யார் கைது?",
+      "lines": [
+       "சரித்திர பதிவேடு குற்றவாளி உட்பட 4 பேர் கைது",
+       "தினேஷ்குமார், கோகுல்ராஜ், ராஜகுமாரன், யோகேஷ்",
+       "ஹரியை போலீசார் தேடி வருகின்றனர்"
+      ]
+     },
+     {
+      "title": "புகார்",
+      "lines": [
+       "கோட்டை காவல் நிலையத்தில் மாணவர் புகார் அளித்தார்",
+       "புகாரின் பேரில் வழக்குப் பதிவு செய்து விசாரணை",
+       "கைது செய்யப்பட்டவர்கள் பற்றி போலீசார் விசாரணை"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "சிந்தாமணியில் கல்லூரி மாணவரிடம் பைக், ஐ-போன் பறித்த 4 பேர் கைது செய்யப்பட்டனர். வியாழக்கிழமை அதிகாலை சிந்தாமணி பூசாரி வீதி அருகே மாணவரும் நண்பரும் இருசக்கர வாகனத்தில் சென்றபோது, 5 பேர் அவர்களை மிரட்டி பைக்கையும் விலை உயர்ந்த கைப்பேசியையும் பறித்துச் சென்றனர். மாணவர் நவீன்தரன் கோட்டை காவல் நிலையத்தில் புகார் அளித்தார். போலீசார் வழக்குப் பதிந்து விசாரித்தனர். இதில் சரித்திர பதிவேடு குற்றவாளி உட்பட 4 பேரை போலீசார் கைது செய்தனர். தலைமறைவாக உள்ள ஹரியை போலீசார் தேடி வருகின்றனர். மாணவர்களின் பெற்றோருக்கு இந்த தகவலை அனுப்புங்கள். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 சிந்தாமணியில் மாணவரிடம் பைக், ஐ-போன் பறிப்பு: 4 பேர் கைது\n👮 கோட்டை காவல் நிலையத்தில் மாணவர் அளித்த புகாரின் பேரில் போலீசார் வழக்குப் பதிந்து விசாரித்தனர்.\n📢 மாணவர்களின் பெற்றோருக்கு இந்த தகவலை அனுப்புங்கள்.\n🔔 இந்த செய்தியின் அடுத்த தகவல் கிடைத்ததும் பதிவிடுவோம்.\n\n📰 முழு விவரம்:\nசிந்தாமணி பூசாரி வீதி அருகே வியாழக்கிழமை அதிகாலை, சமயபுரம் தனியார் பொறியியல் கல்லூரியில் 4-ஆம் ஆண்டு படிக்கும் மாணவர் நவீன்தரனும் அவரது நண்பரும் இருசக்கர வாகனத்தில் சென்றனர். அப்போது 5 பேர் அவர்களை மிரட்டி பைக்கையும் ஐ-போன் கைப்பேசியையும் பறித்துச் சென்றனர்.\n\n🚔 சரித்திர பதிவேடு குற்றவாளி எம். தினேஷ்குமார், ஜி. கோகுல்ராஜ், து. ராஜகுமாரன், அ. யோகேஷ் ஆகிய 4 பேர் வியாழக்கிழமை கைது செய்யப்பட்டனர்.\n🔍 தலைமறைவாக உள்ள ஹரியை போலீசார் தேடி வருகின்றனர்.\nFour arrested for snatching bike and iPhone from student in Chinthamani, Trichy | Trichy news\n📍 சிந்தாமணி, திருச்சி | 26 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Chinthamani #TrichyNews #திருச்சி",
+   "prompts": "A Tamil Nadu police sub-inspector in khaki uniform stands beside a parked two-wheeler on a Poosari Street in Chinthamani, Trichy, with four young men in plain shirts seated on the roadside, seen from behind and far away, while a small grocery shop with a green-painted shutter stands at the edge of the lane. The scene is in bright morning sun with a clear deep-blue sky and a few clouds, the colours vivid: the yellow-and-red shop signage area, green roadside trees and the bright blue-and-white paint on the police jeep parked nearby. The camera is a professional DSLR with a 35 mm lens at eye level, the police officer and the two-wheeler large and in the centre, a clean simple foreground of the road, the subject clearly the arrest after the street robbery. Strong light and shadow, high dynamic range, crisp detail, no readable text or signboards. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of a seized black two-wheeler and a sleek smartphone placed on a police station table in Kottai police station, Trichy, with a pair of khaki-uniformed police hands resting beside them and a blurred grey metal cabinet in the background. The light is warm golden-hour daylight coming through a window, the colours rich and natural: the chrome of the bike mirror, the dark grey of the phone, the khaki of the uniform sleeve. The sky seen through the window is clear deep blue. The camera is a professional DSLR with a 35 mm lens, the seized phone and bike parts large and in the centre, a clean simple foreground. Strong light and shadow, high dynamic range, crisp detail, no readable text, letters, numbers or logos. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/25/motorcycle-and-mobile-phone-snatched-from-college-student-4-people-including-a-rowdy-arrested",
+   "published": "2026-12-26T03:16:24+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: known issue guilt_word_before_verdict: script calls a person guilty before any court verdict ('குற்றவாளி') - write கைது செய்யப்பட்டவர் / குற்றம் சாட்டப்பட்டவர் / மர்ம நபர்கள், and say who says it (போலீசார் தெரிவித்தனர்) - rewrite so it does not happen again",
    "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261225/d23e3a3635252b8f.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261225/e2c32f86f1f79d56.jpg#ai"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261225/0ee4bca0b055e6d2.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261225/4f1ee9dc0b0836da.jpg#ai"
    ]
   },
   {
-   "tamil_headline": "கோட்டை ரயில் நிலைய மேம்பாலம்: கர்டர் பொருத்தும் பணி நிறைவு, ஜனவரி 31, 2027 புதிய காலக்கெடு",
-   "english_headline": "Fort Railway Station ROB in Trichy: girder launching complete, new deadline 31 January 2027",
-   "category": "Roads & Transport",
-   "location": "Fort Railway Station, Salai Road - Main Guard Gate, Trichy city, Trichy district",
+   "tamil_headline": "கல்லக்குடி பகுதியில் டிசம்பர் 29 மின்தடை: காலை 10 மணி முதல் மாலை 4 மணி வரை",
+   "english_headline": "Power cut in Kallakudi and 40+ areas on 29 Dec, 10 AM to 4 PM, for emergency line work",
+   "category": "மின் தடை",
+   "location": "Kallakudi and surrounding villages, Trichy district",
    "importance": "High",
-   "scope": "local",
+   "scope": "",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "சாலை மேம்பாலம்",
-    "loc": "கோட்டை ரயில் நிலையம், திருச்சி",
-    "hl1": "திருச்சி கோட்டை ரயில் நிலைய மேம்பாலம்",
-    "hl2": "ஜனவரி 31, 2027 புதிய கெடு",
+    "cat": "மின் தடை",
+    "loc": "கல்லக்குடி, திருச்சி",
+    "hl1": "கல்லக்குடி பகுதியில் டிசம்பர் 29 மின்தடை",
+    "hl2": "காலை 10 மணி முதல் மாலை 4 மணி வரை",
     "slides": [
      {
-      "title": "என்ன நடந்தது?",
+      "title": "எப்போது?",
       "lines": [
-       "கர்டர்கள் பொருத்தும் பணி முழுமையாக நிறைவு",
-       "கான்கிரீட் தளம் அமைக்கும் ஆயத்தப் பணிகள் தீவிரம்",
-       "திட்ட மதிப்பீடு <b>ரூ.44 கோடி</b>"
+       "டிசம்பர் <b>29</b> (செவ்வாய்க்கிழமை)",
+       "காலை <b>10 மணி</b> முதல் மாலை <b>4 மணி</b> வரை",
+       "மின்வாரியம் வெளியிட்ட அறிவிப்பு"
       ]
      },
      {
-      "title": "எங்கே, யார்",
+      "title": "ஏன் மின்தடை?",
       "lines": [
-       "சாலை ரோடு – மெயின்கார்டு கேட், திருச்சி",
-       "தெற்கு ரயில்வே, திருச்சி மாநகராட்சி (50:50)",
-       "துரை வைகோ எம்.பி. தகவல்"
+       "கல்லக்குடி துணை மின்நிலையத்தில் அவசரகால பராமரிப்புப் பணி",
+       "கல்லக்குடி - பெரம்பலூர் மின்பாதையின் உயரழுத்த மின்கம்பிகள்",
+       "பணி நடப்பதால் மின்விநியோகம் தடை"
       ]
      },
      {
-      "title": "காலக்கெடு தாமதம்",
+      "title": "எந்தப் பகுதிகள்?",
       "lines": [
-       "முதலில் <b>அக்டோபர் 2026</b> என உறுதி",
-       "பின் <b>நவம்பர் 2026</b> என மாற்றம்",
-       "இறுதிக் கெடு <b>ஜனவரி 31, 2027</b>"
-      ]
-     },
-     {
-      "title": "மக்களுக்கு சிரமம்",
-      "lines": [
-       "சாலை மார்ச் 2026 முதல் போக்குவரத்துக்கு மூடப்பட்டுள்ளது",
-       "தினமும் கடும் போக்குவரத்து நெரிசல்",
-       "தாமதம் இன்றி பணியை முடிக்க வலியுறுத்தல்"
+       "கல்லக்குடி, வடுகர்பேட்டை, பளிங்காநத்தம், மேலரசூர்",
+       "சாத்தப்பாடி, ஆமரசூர், திண்ணியம், புள்ளம்பாடி உட்பட",
+       "மொத்தம் 40-க்கு மேற்பட்ட பகுதிகள்; முழுப் பட்டியல் கேப்ஷனில்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "கோட்டை ரயில் நிலைய மேம்பாலப் பணியில் கர்டர் பொருத்தும் பணி முழுமையாக நிறைவடைந்துள்ளது. சாலை ரோடு – மெயின்கார்டு கேட் பகுதியில் கட்டப்படும் இந்தப் பாலத்தின் கான்கிரீட் தளம் அமைக்கும் பணிகள் தீவிரமாக நடைபெறுகின்றன. தெற்கு ரயில்வேயும் திருச்சி மாநகராட்சியும் சம அளவில் நிதி அளித்து, ரூ.44 கோடி மதிப்பில் இந்தப் பாலத்தைக் கட்டி வருகின்றன. முதலில் அக்டோபர் 2026-இல் முடிவடையும் என உறுதியளிக்கப்பட்ட பணி, நவம்பர் 2026-க்குத் தள்ளிப்போனது. தற்போது ஜனவரி 31, 2027 இறுதிக் காலக்கெடுவாக அறிவிக்கப்பட்டுள்ளது. சாலை மார்ச் 2026 முதல் மூடப்பட்டுள்ளதால், தினமும் கடும் போக்குவரத்து நெரிசல் ஏற்படுகிறது. இனி தாமதம் இன்றி பணியை முடித்து பாலத்தைத் திறக்க வேண்டும் என மக்கள் எதிர்பார்க்கின்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚧 கோட்டை ரயில் நிலைய மேம்பாலம்: கர்டர் பொருத்தும் பணி நிறைவு, புதிய கெடு ஜனவரி 31, 2027\n📌 சாலை ரோடு – மெயின்கார்டு கேட் சாலை மார்ச் 2026 முதல் மூடப்பட்டுள்ளதால் தினமும் நெரிசல் தொடர்கிறது.\n📍 இடம்: சாலை ரோடு – மெயின்கார்டு கேட், திருச்சி\n💰 திட்ட மதிப்பீடு: ரூ.44 கோடி\n🗓️ முந்தைய காலக்கெடுக்கள்: அக்டோபர் 2026, பின்னர் நவம்பர் 2026\n🗓️ புதிய இறுதிக் காலக்கெடு: ஜனவரி 31, 2027\n\n📰 முழு விவரம்:\nகோட்டை ரயில் நிலையம் அருகே கட்டப்பட்டு வரும் ரயில்வே மேம்பாலப் பணியில் முக்கியமான இரும்புக் கர்டர்கள் பொருத்தும் பணி முழுமையாக நிறைவடைந்துள்ளது.\nடிசம்பர் 24, 2026 அன்று வெளியான தகவலின்படி, கான்கிரீட் தளம் அமைப்பதற்கான ஆயத்தப் பணிகள் தீவிரமாக நடைபெறுவதாகத் திருச்சி மக்களவை உறுப்பினர் துரை வைகோ தெரிவித்துள்ளார்.\n\n🏗️ செயல்படுத்துவோர்: தெற்கு ரயில்வே & திருச்சி மாநகராட்சி (50:50 பங்களிப்பு)\nசுமார் 9 மாதங்களுக்கும் மேலாக முக்கியச் சாலை மூடப்பட்டுள்ளதால், சாலை ரோடு, தில்லை நகர், மெயின்கார்டு கேட் பகுதி மக்கள், மாணவர்கள், வணிகர்கள் சிரமப்படுகின்றனர். எஞ்சிய கான்கிரீட் தளம், அணுகுசாலை மற்றும் பாதுகாப்புப் பணிகளைத் துரிதப்படுத்தி, ஜனவரி 31, 2027க்குள் பாலத்தைத் திறக்க வேண்டும் என்பது மக்களின் எதிர்பார்ப்பு.\nTrichy Fort Station ROB girder work completed, new deadline Jan 31 2027 | Trichy news\n📍 கோட்டை ரயில் நிலையம், திருச்சி | 26 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #FortStation #திருச்சி #TrichyNews",
-   "prompts": "A row of long steel girders has just been lifted and fixed across the pillars of the new railway overbridge near Fort Railway Station on Salai Road in Trichy, with a crane hook still hanging above one end. Below, the road is blocked by red-and-white barricades, and the bridge deck is being prepared for concrete. Several construction workers in helmets and orange safety vests stand on the scaffolding, seen from behind and far away. The grey-brown granite pillars and the iron framework are the clear focus, with the dome and old brick walls of the Fort station building visible at the side. Bright morning sun casts strong shadows across the steel, and the clear deep-blue sky has a few clouds. Colours are vivid but natural: yellow crane arm, orange vests, rust-coloured girders, green trees along the road. Shot with a professional DSLR, 35 mm lens, eye level, the bridge structure large and centred, with a clean empty road in the foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close view of the steel girder ends resting on the concrete pier of the Fort Railway Station ROB, showing bolted connection plates, bearing pads and a fresh wet concrete surface being levelled on the deck. A yellow hand-rail and orange safety netting frame the edge of the bridge, with a worker's gloved hand visible on a tool, seen from behind. Behind, the grey granite pillars and the pale railway wall of Fort station stand in bright morning sunlight with a deep-blue sky above. The steel is rust-brown and the concrete glows light grey, with crisp detail and strong light and shadow. Camera: professional DSLR, 35 mm, eye level, the girder joint large and in the centre, a clean foreground of the bridge deck. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://tamil.samayam.com/tamil-nadu/tiruchirappalli/tiruchirappalli-fort-railway-station-rob-girder-installation-completed-will-it-open-by-january-31-2027/articleshow/137044362.cms",
-   "published": "2026-12-25T21:03:20+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script has 85 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block); caption misses facts of the article (put every one in 📰 முழு விவரம்): 2 ('திட்டத்தின் முக்கிய விவரங்கள் விவரம் முக்கியத் தகவல்கள் திட்'); 3 ('புதிய உறுதிமொழி: தொடர் காலதாமதங்களைத் தொடர்ந்து, தற்போது ஜனவ'); 4 ('வணிகம் மற்றும் அன்றாடப் பயணம்: சாலை ரோடு, தில்லை நகர் மற்றும')",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 11 attempt(s), 2 validator problem(s)",
+   "reel_script": "கல்லக்குடி உட்பட 45 பகுதிகளில் டிசம்பர் 29 அன்று, காலை 10 முதல் மாலை 4 மணி வரை மின்தடை. பராமரிப்பு பணி காரணமாக இந்த மின்தடை. கல்லக்குடி, வடுகர்பேட்டை, பளிங்காநத்தம், மேலரசூர், மால்வாய், சரடமங்கலம், எம். கண்ணனூர், ஒரத்தூர், சாத்தப்பாடி, சிலுவைப்பட்டி, ஆமரசூர், தாப்பாய், வரகுப்பை, சிறுகளப்பூர், அழுந்தலைப்பூர், கருடமங்கலம், வந்தலைகூடலூர், சிறுவயலூர், காணக்கிளியநல்லூர், பெருவளப்பூர், வெங்கடாஜலபுரம், கோவண்டாக்குறிச்சி, புதூர்பாளையம், தங்கசாலை, திண்ணகுளம், வாண்ராப்பாளையம், கொள்ளுமேடு, முள்ளால், விநாயகபுரம், ஆலம்பாக்கம், விரகாலூர், ஆலம்பாடி மேட்டூர், நத்தம், மாங்குடி, டி. கல்விக்குடி, கே.வி. பேட்டை, ஆலங்குடிமகாஜனம், செம்பரை, திண்ணியம், செங்கரையூர், கோமாகுடி, அரியூர், கல்லகம், கீழரசூர், புள்ளம்பாடி. உங்கள் ஊரா, ஷேர் பண்ணுங்க. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "⚡ கல்லக்குடி பகுதியில் டிசம்பர் 29 மின்தடை: காலை 10 மணி முதல் மாலை 4 மணி வரை\n\n📰 முழு விவரம்:\nகல்லக்குடி துணை மின்நிலையத்திலிருந்து மின்னோட்டம் பெறும் கல்லக்குடி - பெரம்பலூர் மின்பாதையில் உள்ள உயரழுத்த மின்கம்பிகளை மாற்றியமைக்கும் அவசரகால பராமரிப்புப் பணிகள் நடைபெறுவதால் மின்தடை செய்யப்படுகிறது. திருச்சி மாவட்ட மின்வாரிய அலுவலகம் வெளியிட்ட செய்திக்குறிப்பின்படி, டிசம்பர் 29ஆம் தேதி (செவ்வாய்க்கிழமை) காலை 10 மணி முதல் மாலை 4 மணி வரை மின்விநியோகம் தடை செய்யப்படும்.\n🕘 நேரம்: காலை 10 மணி முதல் மாலை 4 மணி வரை\n🏘️ பகுதிகள்: கல்லக்குடி, வடுகர்பேட்டை, பளிங்காநத்தம், மேலரசூர், மால்வாய், சரடமங்கலம், எம். கண்ணனூர், ஒரத்தூர், சாத்தப்பாடி, சிலுவைப்பட்டி, ஆமரசூர், தாப்பாய், வரகுப்பை, சிறுகளப்பூர், அழுந்தலைப்பூர், கருடமங்கலம், வந்தலைகூடலூர், சிறுவயலூர், காணக்கிளியநல்லூர், பெருவளப்பூர், வெங்கடாஜலபுரம், கோவண்டாக்குறிச்சி, புதூர்பாளையம், தங்கசாலை, திண்ணகுளம், வாண்ராப்பாளையம், கொள்ளுமேடு, முள்ளால், விநாயகபுரம், ஆலம்பாக்கம், விரகாலூர், ஆலம்பாடி மேட்டூர், நத்தம், மாங்குடி, டி. கல்விக்குடி, கே.வி. பேட்டை, ஆலங்குடிமகாஜனம், செம்பரை, திண்ணியம், செங்கரையூர், கோமாகுடி, அரியூர், கல்லகம், கீழரசூர், புள்ளம்பாடி\n\nKallakudi power cut on 29 Dec 10 AM to 4 PM | Trichy news\n📍 கல்லக்குடி, திருச்சி மாவட்டம் | 26 டிசம்பர் 2026\n\n🔋 மொபைல் சார்ஜ், குடிநீர் போன்றவற்றை முன்கூட்டியே தயார் செய்துகொள்ளுங்கள்.\n📢 உங்கள் ஊரா? ஷேர் பண்ணுங்க!\n👥 அக்கம்பக்கத்தினரையும் Tag பண்ணுங்க.\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyPowerCut #Tiruchirappalli #திருச்சி",
+   "prompts": "A TNEB lineman in a safety helmet and orange-and-blue work uniform stands on a raised bucket of a utility truck, replacing a high-tension wire on a tall concrete pole in Kallakudi village, Trichy district. The pole stands at the edge of open green paddy fields, with a row of village houses with tiled roofs behind, and the substation fence visible at one side. A second worker on the ground, seen from behind, holds a long insulated rod, and a TNEB maintenance truck is parked on the dirt road with its amber warning light. The scene is bathed in bright, clear late-morning sunlight from the left with a deep blue sky and a few soft white clouds, giving strong light and shadow across the pole and wires. The colours are vivid but natural: the green fields, the red-brown tiles, the orange and blue uniforms. The camera is a professional DSLR with a 35 mm lens at eye level, the lineman and pole large and centred, with the wires stretching cleanly across the frame. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up of a TNEB substation transformer and high-tension insulators at the Kallakudi substation, showing the bundle of new aluminium conductor wires being connected to the metal crossarm. Rusted but sturdy steel lattice structure, grey concrete base and a thick black cable run across the frame, with a few green shrubs at the bottom edge. Bright midday sunlight casts crisp shadows on the metal and porcelain insulators, a clear blue sky above. Colours are rich and natural: the grey steel, white porcelain, copper-coloured wire. A gloved hand in an orange glove holds a tool at the bottom edge, seen from behind. Professional DSLR, 35 mm, eye level, the main equipment large and centred, clean simple foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/25/கல்லக்குடியில்-டிச-29-இல்-மின்தடை",
+   "published": "2026-12-26T03:14:45+05:30",
+   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: numbers not found in the article: 40",
+   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261225/7339fd56513e6954.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261225/fdf6bd51d5d2a926.jpg#ai"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261225/e6ea9f823d3f7fe4.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261225/621b478bb4079c8b.jpg#ai"
    ]
   }
  ]
