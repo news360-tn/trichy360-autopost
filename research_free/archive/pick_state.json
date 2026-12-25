@@ -54,7 +54,8 @@
    "category": "சாலை",
    "score": 9.9,
    "power_cut": false,
-   "listed_at": "2026-12-25T16:33:50.917146+05:30"
+   "listed_at": "2026-12-25T16:33:50.917146+05:30",
+   "picked_at": "2026-12-25T16:36:19.440571+05:30"
   },
   "C2eb53a2": {
    "id": "C2eb53a2",
@@ -79,7 +80,8 @@
    "score": 6.9,
    "power_cut": false,
    "late_listed": true,
-   "listed_at": "2026-12-25T16:33:50.917146+05:30"
+   "listed_at": "2026-12-25T16:33:50.917146+05:30",
+   "picked_at": "2026-12-25T16:36:19.440573+05:30"
   },
   "C2b3fe5b": {
    "id": "C2b3fe5b",
@@ -92,7 +94,8 @@
    "score": 2.7,
    "power_cut": false,
    "late_listed": true,
-   "listed_at": "2026-12-25T16:33:50.917146+05:30"
+   "listed_at": "2026-12-25T16:33:50.917146+05:30",
+   "picked_at": "2026-12-25T16:36:19.440568+05:30"
   }
  },
  "rounds": {
@@ -772,8 +775,25 @@
    ],
    "sent": false,
    "deadline": "2026-12-25T17:33:50.917146+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 4 of 3 by insights",
+    "ids": [
+     "C2b3fe5b",
+     "Ce36149f",
+     "C6d5efbb"
+    ],
+    "topics": {
+     "C2b3fe5b": "other",
+     "Ce36149f": "civic",
+     "C6d5efbb": "civic"
+    },
+    "at": "2026-12-25T16:36:19.440558+05:30"
+   },
+   "written": [
+    "C2b3fe5b",
+    "C6d5efbb",
+    "Ce36149f"
+   ]
   }
  },
  "retry": {
