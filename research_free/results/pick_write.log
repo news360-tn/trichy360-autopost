@@ -1,333 +1,141 @@
 held power cuts that never posted do not count as filed: ['RN-555', 'RN-565', 'RN-615', 'RN-619', 'RN-624']
-writing [N]: தன்​யாசி​யில் பிரகாசித்த மல்லாடி சகோதரர்கள் | இசை அரங்கம்
-writing [N]: 3-வது நாளாகத் தொடரும் போக்குவரத்து நெரிசல்! சென்னை – திருச்ச
-writing [N]: திருச்சி - மயிலாடுதுறை எக்ஸ்பிரஸ் ரயில் புறப்படும் நேரத்தில்
+writing [N]: ஸ்ரீரங்கம் மார்கழி பாவை நோன்பு 10ம் நாள்: “நாற்றத்துழாய்முடி
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok gemini/gemini-3.6-flash (39s)
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok gemini/gemini-3.6-flash (58s)
-attempt 1 gemini/gemini-3.6-flash: 4 problems
-  event place wrong (இடம் தவறு) in tamil_headline: 'வாகனங்கள்' is where the people in the news live / were going ('நேரங்களில் பயணிகள் வாகனங்களுடன் சேர்ந்த'); the article says it happened at நெரிசல் / மிகுந்த - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'வாகனங்கள்' only as 'X-ஐச் சேர்ந்த' in the story
-  hl2 is 33 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-  reel_script must tell how the story ENDED, as the article's last lines say ('சென்னை – திருச்சி தேசிய நெடுஞ்சாலையில் 5 கி.மீ.க்கு அணிவகுக்கும் வாகனங்கள் – முழு விவரம்!') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1 ('இந்நிலையில், கடந்த மூன்று நாட்களாக இந்தத் தேசிய நெடுஞ்சாலையி'); 2 ('போக்குவரத்து நெரிசலின் முக்கிய விவரங்கள் விவரம் முக்கியத் தக'); 4 ('தூரத்திற்கு வாகனங்கள் நெருக்கமாக அணிவகுத்து நிற்கும் போது, ஆ')
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-ok gemini/gemini-3.6-flash (26s)
-factcheck by gemini/gemini-3.6-flash: 0 problems
-attempt 1 gemini/gemini-3.6-flash: 0 problems
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-switching away from gemini/gemini-3.6-flash for 3 min
-ok gemini/gemini-3.6-flash (33s)
-proofread rejected (2 problems)
-  reel_script has 58 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-viral: caption - சென்னை மியூசிக் அகாடமி 100-வது இசைவிழாவில் மல்லாடி சகோதரர்கள் கச்சேரி: திருச்சி 
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-ok gemini/gemini-3.5-flash (55s)
-attempt 1 gemini/gemini-3.5-flash: 2 problems
-  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 01 ('வருகிற 2027-ம் ஆண்டு ஜனவரி 1-ம் தேதி முதல் இந்தப் புதிய நேர '); 16 ('வருகிற 2027-ம் ஆண்டு ஜனவரி 1-ம் தேதி முதல் இந்தப் புதிய நேர ')
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-ok gemini/gemini-3.5-flash (33s)
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-image match check unavailable: gemini-3.5-flash: 503 Server Error: Service Unavailable for url: https://generativelanguage.googleapis.com/v1beta/models
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-images made: 3 for 'Malladi Brothers perform at 100th Music '
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261225-1639","first":"RN-697"}
-posting job started at once
-ok gemini/gemini-3.6-flash (54s)
-attempt 2 gemini/gemini-3.6-flash: 7 problems
-  event place wrong (இடம் தவறு) in tamil_headline: 'வாகனங்கள்' is where the people in the news live / were going ('நேரங்களில் பயணிகள் வாகனங்களுடன் சேர்ந்த'); the article says it happened at நெரிசல் / மிகுந்த - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'வாகனங்கள்' only as 'X-ஐச் சேர்ந்த' in the story
-  event place wrong (இடம் தவறு) in voice sentence 1: 'வாகனங்கள்' is where the people in the news live / were going ('நேரங்களில் பயணிகள் வாகனங்களுடன் சேர்ந்த'); the article says it happened at நெரிசல் / மிகுந்த - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'வாகனங்கள்' only as 'X-ஐச் சேர்ந்த' in the story
-  hl2 is 31 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-  reel_script leaves out the headline's key number(s) 45 (date / time / count / amount) - say them; shorten by dropping repetition and side details instead
-  reel_script must tell how the story ENDED, as the article's last lines say ('சென்னை – திருச்சி தேசிய நெடுஞ்சாலையில் 5 கி.மீ.க்கு அணிவகுக்கும் வாகனங்கள் – முழு விவரம்!') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
-  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1 ('இந்நிலையில், கடந்த மூன்று நாட்களாக இந்தத் தேசிய நெடுஞ்சாலையி'); 2 ('போக்குவரத்து நெரிசலின் முக்கிய விவரங்கள் விவரம் முக்கியத் தக'); 4 ('தூரத்திற்கு வாகனங்கள் நெருக்கமாக அணிவகுத்து நிற்கும் போது, ஆ')
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, please che
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-switching away from gemini/gemini-3.5-flash for 3 min
-fail gemini/gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-ok gemini/gemini-3-flash-preview (14s)
-attempt 3 gemini/gemini-3-flash-preview: 5 problems
-  event place wrong (இடம் தவறு) in tamil_headline: 'வாகனங்கள்' is where the people in the news live / were going ('நேரங்களில் பயணிகள் வாகனங்களுடன் சேர்ந்த'); the article says it happened at நெரிசல் / மிகுந்த - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'வாகனங்கள்' only as 'X-ஐச் சேர்ந்த' in the story
-  hl1 is 43 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  hl2 is 30 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-  caption needs 5 hashtags (Instagram max), has 6
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1 ('இந்நிலையில், கடந்த மூன்று நாட்களாக இந்தத் தேசிய நெடுஞ்சாலையி'); 2 ('போக்குவரத்து நெரிசலின் முக்கிய விவரங்கள் விவரம் முக்கியத் தக'); 4 ('தூரத்திற்கு வாகனங்கள் நெருக்கமாக அணிவகுத்து நிற்கும் போது, ஆ')
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok gemini/gemini-3-flash-preview (10s)
-attempt 4 gemini/gemini-3-flash-preview: 4 problems
-  hl2 is 35 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-  reel_script has 78 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1 ('இந்நிலையில், கடந்த மூன்று நாட்களாக இந்தத் தேசிய நெடுஞ்சாலையி'); 2 ('போக்குவரத்து நெரிசலின் முக்கிய விவரங்கள் விவரம் முக்கியத் தக'); 4 ('தூரத்திற்கு வாகனங்கள் நெருக்கமாக அணிவகுத்து நிற்கும் போது, ஆ')
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-switching away from gemini/gemini-3.5-flash for 3 min
-ok gemini/gemini-3-flash-preview (9s)
-attempt 2 gemini/gemini-3-flash-preview: 3 problems
-  reel_script has 85 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  caption needs 5 hashtags (Instagram max), has 6
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 01 ('வருகிற 2027-ம் ஆண்டு ஜனவரி 1-ம் தேதி முதல் இந்தப் புதிய நேர '); 16 ('வருகிற 2027-ம் ஆண்டு ஜனவரி 1-ம் தேதி முதல் இந்தப் புதிய நேர ')
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok gemini/gemini-3-flash-preview (17s)
-attempt 5 gemini/gemini-3-flash-preview: 2 problems
-  event place wrong (இடம் தவறு) in tamil_headline: 'வாகனங்கள்' is where the people in the news live / were going ('நேரங்களில் பயணிகள் வாகனங்களுடன் சேர்ந்த'); the article says it happened at நெரிசல் / மிகுந்த - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'வாகனங்கள்' only as 'X-ஐச் சேர்ந்த' in the story
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1 ('இந்நிலையில், கடந்த மூன்று நாட்களாக இந்தத் தேசிய நெடுஞ்சாலையி'); 2 ('போக்குவரத்து நெரிசலின் முக்கிய விவரங்கள் விவரம் முக்கியத் தக'); 4 ('தூரத்திற்கு வாகனங்கள் நெருக்கமாக அணிவகுத்து நிற்கும் போது, ஆ')
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok gemini/gemini-3-flash-preview (12s)
-attempt 3 gemini/gemini-3-flash-preview: 2 problems
-  hl1 is 42 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 01 ('வருகிற 2027-ம் ஆண்டு ஜனவரி 1-ம் தேதி முதல் இந்தப் புதிய நேர '); 16 ('வருகிற 2027-ம் ஆண்டு ஜனவரி 1-ம் தேதி முதல் இந்தப் புதிய நேர ')
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok gemini/gemini-3-flash-preview (10s)
-attempt 4 gemini/gemini-3-flash-preview: 4 problems
-  hl1 is 43 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  reel_script has 83 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  caption needs 5 hashtags (Instagram max), has 6
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 01 ('வருகிற 2027-ம் ஆண்டு ஜனவரி 1-ம் தேதி முதல் இந்தப் புதிய நேர '); 16 ('வருகிற 2027-ம் ஆண்டு ஜனவரி 1-ம் தேதி முதல் இந்தப் புதிய நேர ')
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok gemini/gemini-3-flash-preview (13s)
-attempt 5 gemini/gemini-3-flash-preview: 1 problems
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 01 ('வருகிற 2027-ம் ஆண்டு ஜனவரி 1-ம் தேதி முதல் இந்தப் புதிய நேர '); 16 ('வருகிற 2027-ம் ஆண்டு ஜனவரி 1-ம் தேதி முதல் இந்தப் புதிய நேர ')
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok gemini/gemini-3-flash-preview (11s)
-attempt 6 gemini/gemini-3-flash-preview: 4 problems
-  hl1 is 42 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  caption needs 5 hashtags (Instagram max), has 6
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 01 ('வருகிற 2027-ம் ஆண்டு ஜனவரி 1-ம் தேதி முதல் இந்தப் புதிய நேர '); 16 ('வருகிற 2027-ம் ஆண்டு ஜனவரி 1-ம் தேதி முதல் இந்தப் புதிய நேர ')
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok gemini/gemini-3-flash-preview (14s)
-attempt 7 gemini/gemini-3-flash-preview: 3 problems
-  hl1 is 42 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  source/outlet name or link appears: indian express
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 01 ('வருகிற 2027-ம் ஆண்டு ஜனவரி 1-ம் தேதி முதல் இந்தப் புதிய நேர '); 16 ('வருகிற 2027-ம் ஆண்டு ஜனவரி 1-ம் தேதி முதல் இந்தப் புதிய நேர ')
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-ok gemini/gemini-3-flash-preview (12s)
-attempt 6 gemini/gemini-3-flash-preview: 4 problems
-  event place wrong (இடம் தவறு) in tamil_headline: 'வாகனங்கள்' is where the people in the news live / were going ('நேரங்களில் பயணிகள் வாகனங்களுடன் சேர்ந்த'); the article says it happened at நெரிசல் / மிகுந்த - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'வாகனங்கள்' only as 'X-ஐச் சேர்ந்த' in the story
-  hl2 is 33 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-  caption needs 5 hashtags (Instagram max), has 6
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1 ('இந்நிலையில், கடந்த மூன்று நாட்களாக இந்தத் தேசிய நெடுஞ்சாலையி'); 2 ('போக்குவரத்து நெரிசலின் முக்கிய விவரங்கள் விவரம் முக்கியத் தக'); 4 ('தூரத்திற்கு வாகனங்கள் நெருக்கமாக அணிவகுத்து நிற்கும் போது, ஆ')
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok gemini/gemini-3-flash-preview (10s)
-attempt 7 gemini/gemini-3-flash-preview: 6 problems
-  event place wrong (இடம் தவறு) in tamil_headline: 'வாகனங்கள்' is where the people in the news live / were going ('நேரங்களில் பயணிகள் வாகனங்களுடன் சேர்ந்த'); the article says it happened at நெரிசல் / மிகுந்த - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'வாகனங்கள்' only as 'X-ஐச் சேர்ந்த' in the story
-  event place wrong (இடம் தவறு) in voice sentence 1: 'வாகனங்கள்' is where the people in the news live / were going ('நேரங்களில் பயணிகள் வாகனங்களுடன் சேர்ந்த'); the article says it happened at நெரிசல் / மிகுந்த - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'வாகனங்கள்' only as 'X-ஐச் சேர்ந்த' in the story
-  hl2 is 33 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-  reel_script has 94 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  sentence 1 (one-line story) has 14 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1 ('இந்நிலையில், கடந்த மூன்று நாட்களாக இந்தத் தேசிய நெடுஞ்சாலையி'); 2 ('போக்குவரத்து நெரிசலின் முக்கிய விவரங்கள் விவரம் முக்கியத் தக'); 4 ('தூரத்திற்கு வாகனங்கள் நெருக்கமாக அணிவகுத்து நிற்கும் போது, ஆ')
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok gemini/gemini-3-flash-preview (14s)
-attempt 8 gemini/gemini-3-flash-preview: 4 problems
-  event place wrong (இடம் தவறு) in tamil_headline: 'வாகனங்கள்' is where the people in the news live / were going ('நேரங்களில் பயணிகள் வாகனங்களுடன் சேர்ந்த'); the article says it happened at நெரிசல் / மிகுந்த - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'வாகனங்கள்' only as 'X-ஐச் சேர்ந்த' in the story
-  event place wrong (இடம் தவறு) in voice sentence 1: 'வாகனங்கள்' is where the people in the news live / were going ('நேரங்களில் பயணிகள் வாகனங்களுடன் சேர்ந்த'); the article says it happened at நெரிசல் / மிகுந்த - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'வாகனங்கள்' only as 'X-ஐச் சேர்ந்த' in the story
-  hl2 is 33 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1 ('இந்நிலையில், கடந்த மூன்று நாட்களாக இந்தத் தேசிய நெடுஞ்சாலையி'); 2 ('போக்குவரத்து நெரிசலின் முக்கிய விவரங்கள் விவரம் முக்கியத் தக'); 4 ('தூரத்திற்கு வாகனங்கள் நெருக்கமாக அணிவகுத்து நிற்கும் போது, ஆ')
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-ok gemini/gemini-3-flash-preview (28s)
-attempt 8 gemini/gemini-3-flash-preview: 1 problems
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 16 ('வருகிற 2027-ம் ஆண்டு ஜனவரி 1-ம் தேதி முதல் இந்தப் புதிய நேர ')
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-ok gemini/gemini-3-flash-preview (10s)
-attempt 9 gemini/gemini-3-flash-preview: 4 problems
-  hl2 is 35 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  caption needs 5 hashtags (Instagram max), has 6
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1 ('இந்நிலையில், கடந்த மூன்று நாட்களாக இந்தத் தேசிய நெடுஞ்சாலையி'); 2 ('போக்குவரத்து நெரிசலின் முக்கிய விவரங்கள் விவரம் முக்கியத் தக'); 4 ('தூரத்திற்கு வாகனங்கள் நெருக்கமாக அணிவகுத்து நிற்கும் போது, ஆ')
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok gemini/gemini-3-flash-preview (9s)
-attempt 10 gemini/gemini-3-flash-preview: 3 problems
-  hl2 is 33 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-  reel_script must tell how the story ENDED, as the article's last lines say ('சென்னை – திருச்சி தேசிய நெடுஞ்சாலையில் 5 கி.மீ.க்கு அணிவகுக்கும் வாகனங்கள் – முழு விவரம்!') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1 ('இந்நிலையில், கடந்த மூன்று நாட்களாக இந்தத் தேசிய நெடுஞ்சாலையி'); 2 ('போக்குவரத்து நெரிசலின் முக்கிய விவரங்கள் விவரம் முக்கியத் தக'); 4 ('தூரத்திற்கு வாகனங்கள் நெருக்கமாக அணிவகுத்து நிற்கும் போது, ஆ')
-ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 6 problems
-  event place wrong (இடம் தவறு) in tamil_headline: 'வாகனங்கள்' is where the people in the news live / were going ('நேரங்களில் பயணிகள் வாகனங்களுடன் சேர்ந்த'); the article says it happened at நெரிசல் / மிகுந்த - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'வாகனங்கள்' only as 'X-ஐச் சேர்ந்த' in the story
-  event place wrong (இடம் தவறு) in voice sentence 1: 'வாகனங்கள்' is where the people in the news live / were going ('நேரங்களில் பயணிகள் வாகனங்களுடன் சேர்ந்த'); the article says it happened at நெரிசல் / மிகுந்த - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'வாகனங்கள்' only as 'X-ஐச் சேர்ந்த' in the story
-  hl1 is 43 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  hl2 is 29 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-  reel_script has 90 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1 ('இந்நிலையில், கடந்த மூன்று நாட்களாக இந்தத் தேசிய நெடுஞ்சாலையி'); 2 ('போக்குவரத்து நெரிசலின் முக்கிய விவரங்கள் விவரம் முக்கியத் தக'); 4 ('தூரத்திற்கு வாகனங்கள் நெருக்கமாக அணிவகுத்து நிற்கும் போது, ஆ')
-fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 4 problems
-  event place wrong (இடம் தவறு) in voice sentence 1: 'வாகனங்கள்' is where the people in the news live / were going ('நேரங்களில் பயணிகள் வாகனங்களுடன் சேர்ந்த'); the article says it happened at நெரிசல் / மிகுந்த - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'வாகனங்கள்' only as 'X-ஐச் சேர்ந்த' in the story
-  reel_script has 74 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  reel_script must tell how the story ENDED, as the article's last lines say ('சென்னை – திருச்சி தேசிய நெடுஞ்சாலையில் 5 கி.மீ.க்கு அணிவகுக்கும் வாகனங்கள் – முழு விவரம்!') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1 ('இந்நிலையில், கடந்த மூன்று நாட்களாக இந்தத் தேசிய நெடுஞ்சாலையி'); 2 ('போக்குவரத்து நெரிசலின் முக்கிய விவரங்கள் விவரம் முக்கியத் தக'); 4 ('தூரத்திற்கு வாகனங்கள் நெருக்கமாக அணிவகுத்து நிற்கும் போது, ஆ')
-ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 6 problems
-  hl2 is 29 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-  reel_script leaves out the headline's key number(s) 45 (date / time / count / amount) - say them; shorten by dropping repetition and side details instead
-  reel_script has 78 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  reel_script must tell how the story ENDED, as the article's last lines say ('சென்னை – திருச்சி தேசிய நெடுஞ்சாலையில் 5 கி.மீ.க்கு அணிவகுக்கும் வாகனங்கள் – முழு விவரம்!') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
-  hl1 (the first headline on screen) must name the place 'சென்னை – திருச்சி தேசிய நெடுஞ்சாலை', e.g. 'சென்னை – திருச்சி தேசிய நெடுஞ்சாலை: ...' or 'சென்னை – திருச்சி தேசிய நெடுஞ்சாலை-இல் ...' - viewers share news of their own area
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1 ('இந்நிலையில், கடந்த மூன்று நாட்களாக இந்தத் தேசிய நெடுஞ்சாலையி'); 2 ('போக்குவரத்து நெரிசலின் முக்கிய விவரங்கள் விவரம் முக்கியத் தக'); 4 ('தூரத்திற்கு வாகனங்கள் நெருக்கமாக அணிவகுத்து நிற்கும் போது, ஆ')
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok gemini/gemini-3-flash-preview (17s)
-attempt 9 gemini/gemini-3-flash-preview: 3 problems
-  hl1 is 42 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 01 ('வருகிற 2027-ம் ஆண்டு ஜனவரி 1-ம் தேதி முதல் இந்தப் புதிய நேர '); 16 ('வருகிற 2027-ம் ஆண்டு ஜனவரி 1-ம் தேதி முதல் இந்தப் புதிய நேர ')
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok gemini/gemini-3-flash-preview (9s)
-attempt 10 gemini/gemini-3-flash-preview: 4 problems
-  hl1 is 42 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  reel_script has 78 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  caption needs 5 hashtags (Instagram max), has 6
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 01 ('வருகிற 2027-ம் ஆண்டு ஜனவரி 1-ம் தேதி முதல் இந்தப் புதிய நேர '); 16 ('வருகிற 2027-ம் ஆண்டு ஜனவரி 1-ம் தேதி முதல் இந்தப் புதிய நேர ')
-ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 3 problems
-  reel_script has 84 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 01 ('வருகிற 2027-ம் ஆண்டு ஜனவரி 1-ம் தேதி முதல் இந்தப் புதிய நேர ')
-ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
-  reel_script has 74 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 01 ('வருகிற 2027-ம் ஆண்டு ஜனவரி 1-ம் தேதி முதல் இந்தப் புதிய நேர '); 16 ('வருகிற 2027-ம் ஆண்டு ஜனவரி 1-ம் தேதி முதல் இந்தப் புதிய நேர ')
-ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 3 problems
-  hl2 is 31 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-  reel_script has 74 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 01 ('வருகிற 2027-ம் ஆண்டு ஜனவரி 1-ம் தேதி முதல் இந்தப் புதிய நேர '); 16 ('வருகிற 2027-ம் ஆண்டு ஜனவரி 1-ம் தேதி முதல் இந்தப் புதிய நேர ')
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, plea
-dead for this round: gemini/gemini-3-flash-preview
-fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-ok gemini/gemini-3-flash-preview (10s)
-proofread rejected (5 problems)
-  event place wrong (இடம் தவறு) in tamil_headline: 'வாகனங்கள்' is where the people in the news live / were going ('நேரங்களில் பயணிகள் வாகனங்களுடன் சேர்ந்த'); the article says it happened at நெரிசல் / மிகுந்த - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'வாகனங்கள்' only as 'X-ஐச் சேர்ந்த' in the story
-  hl1 is 50 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  hl2 is 33 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1 ('இந்நிலையில், கடந்த மூன்று நாட்களாக இந்தத் தேசிய நெடுஞ்சாலையி'); 2 ('போக்குவரத்து நெரிசலின் முக்கிய விவரங்கள் விவரம் முக்கியத் தக'); 4 ('தூரத்திற்கு வாகனங்கள் நெருக்கமாக அணிவகுத்து நிற்கும் போது, ஆ')
-viral: caption - சென்னை - திருச்சி தேசிய நெடுஞ்சாலையில் 5 கி.மீ.க்கு கடும் போக்குவரத்து நெரிசல்: 
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-switching away from gemini/gemini-3.6-flash for 3 min
-ok gemini/gemini-3.6-flash (25s)
-image match: False The image is AI-generated, featuring impossible details such as a full-sized cargo container mounted on the roof of a sm
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-image match: False The image is AI-generated with fictitious vehicle details (such as gibberish text 'CATAGR' and non-standard license plat
+dead for this round: gemini/gemini-3.6-flash
 fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.5-flash
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {"error":{"message":"Failed to generate JSON. Please adjust your prompt. See 'failed_gener
-ok groq/qwen/qwen3.8-27b (3s)
-proofread rejected (2 problems)
-  reel_script has 51 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 16 ('வருகிற 2027-ம் ஆண்டு ஜனவரி 1-ம் தேதி முதல் இந்தப் புதிய நேர ')
-viral: caption - திருச்சி - மயிலாடுதுறை எக்ஸ்பிரஸ் ரயில் நேரம் மாற்றம்: ஜனவரி 1 முதல் அமல்
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, plea
+dead for this round: gemini/gemini-3-flash-preview
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
+too large for groq/openai/gpt-oss-120b - skipped for 30 min
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
+too large for groq/qwen/qwen3.8-27b - skipped for 30 min
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
+too large for groq/openai/gpt-oss-20b - skipped for 30 min
+free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
+writing [N]: 50 அடி கிணற்றில் விழுந்த கார் காயமின்றி தப்பினார் டிரைவர்
+writing [N]: அரசு பஸ் மோதி சிறுவன் உயிரிழப்பு
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7bgroq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+
+free models unavailable: no free model answered: every model is paused (gemini/gemini-3.6-flash 21598s, gemini/gemini-3.5-flash 21598s, gemini/ge
+free models unavailable: no free model answered: every model is paused (gemini/gemini-3.6-flash 21598s, gemini/gemini-3.5-flash 21598s, gemini/ge
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
+  hl2 is 29 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
+  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 49 ('திருச்சி மாவட்டம், வையம்பட்டி அருகே வி.பெரியப்பட்டியை சேர்ந்')
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 3 problems
+  hl1 is 45 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 12 ('மார்கழி பாவை நோன்பு 10ம் நாளான இன்று (25.12.2026), ஸ்ரீ ஆண்ட')
+ok anthropic/claude-haiku-5-5
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
-images made: 3 for '5 km traffic jam on Chennai-Trichy Natio'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261225-1647","first":"RN-698"}
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~2727 tokens, model takes 4096 - not sent
+free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~2727 tokens, model takes 4096 - not sent
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 3 problems
+  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  reel_script has 72 words; need 46-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 49 ('திருச்சி மாவட்டம், வையம்பட்டி அருகே வி.பெரியப்பட்டியை சேர்ந்')
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
+  hl2 is 29 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
+  reel_script has 77 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 4 problems
+  reel_script and slides_spec say the injured person was the younger sister ('தன் தங்கை', 'காயமடைந்த சிறுமி') as if she were the victim, but the article says the sister Sreevarshini, 9, was injured and taken to hospital - this matches; however, slides_spec line 'ஓட்டுநர் மீதான நடவடிக்கை குறித்து போலீசார் விளக்கம்' (police explanation on action against the driver) is not in the article
+  slides_spec line 'தன் தங்கை 9 வயது சிறுமி காயமடைந்து அரசு' is an ungrammatical, incomplete sentence with no clear meaning in Tamil
+  The article states the bus was going to Trichy Sathiram; the reel_script says 'சத்திரம் நோக்கி' which is acceptable, but the caption's date 'டிசம்பர் 24, 2026' adds a year not stated in the article
+  The reel_script omits the victim's name Sreevarshan (key fact of who died), which is not strictly required, but the reel_script mentions 'சிறுவனின் டூ-வீலர' while the article says the boy was riding the two-wheeler with his sister - the caption and reel_script both say the sister was 'தன்' sister, which is consistent
+claude rewrite 2 anthropic/claude-haiku-5-5: 4 problems
+  fact-check: reel_script and slides_spec say the injured person was the younger sister ('தன் தங்கை', 'காயமடைந்த சிறுமி') as if she were the victim, but the article says the sister Sreevarshini, 9, was injured and taken to hospital - this matches; however, slides_spec line 'ஓட்டுநர் மீதான நடவடிக்கை குறித்து போலீசார் விளக்கம்' (police explanation on action against the driver) is not in the article
+  fact-check: slides_spec line 'தன் தங்கை 9 வயது சிறுமி காயமடைந்து அரசு' is an ungrammatical, incomplete sentence with no clear meaning in Tamil
+  fact-check: The article states the bus was going to Trichy Sathiram; the reel_script says 'சத்திரம் நோக்கி' which is acceptable, but the caption's date 'டிசம்பர் 24, 2026' adds a year not stated in the article
+  fact-check: The reel_script omits the victim's name Sreevarshan (key fact of who died), which is not strictly required, but the reel_script mentions 'சிறுவனின் டூ-வீலர' while the article says the boy was riding the two-wheeler with his sister - the caption and reel_script both say the sister was 'தன்' sister, which is consistent
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
+  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+hl1 shortened at a natural break: 'வையம்பட்டி அருகே கிணற்றில் கார் விழுந்தது' -> 'வையம்பட்டி அருகே கார் விழுந்தது'
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~2816 tokens, model takes 4096 - not sent
+proofread skipped: no free model answered: groq allam-2-7b: prompt ~2816 tokens, model takes 4096 - not sent
+viral: caption - வையம்பட்டி அருகே கிணற்றில் விழுந்த கார்; டிரைவர் உயிர் தப்பினார்
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
+  hl1 is 45 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 12 ('மார்கழி பாவை நோன்பு 10ம் நாளான இன்று (25.12.2026), ஸ்ரீ ஆண்ட')
+hl1 shortened at a natural break: 'ஸ்ரீரங்கத்தில் மார்கழி பாவை நோன்பு 10ஆம் நாள்' -> 'ஸ்ரீரங்கத்தில் மார்கழி பாவை 10ஆம் நாள்'
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+proofread skipped: no free model answered: every model is paused (gemini/gemini-3.6-flash 21573s, gemini/gemini-3.5-flash 21574s, gemini/gemini-3-flash-preview 21574s, groq/openai/gpt-oss-120b 1774s, groq/qwen/qwen3.8-27b 1774s, groq/openai/gpt-oss-20b 1774s) - tried again in the next round
+viral: caption - ஸ்ரீரங்கத்தில் மார்கழி பாவை நோன்பு 10ஆம் நாள்: ஆண்டாள் 'நாற்றத்துழாய்முடி நாராயண
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail groq/allam-2-7b: groq allam-2-7b 400: {"error":{"message":"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' fo
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
+  reel_script has 72 words; need 45-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+proofread skipped: no free model answered: every model is paused (gemini/gemini-3.6-flash 21572s, gemini/gemini-3.5-flash 21572s, gemini/gemini-3-flash-preview 21572s, groq/openai/gpt-oss-120b 1773s, groq/qwen/qwen3.8-27b 1773s, groq/openai/gpt-oss-20b 1773s) - tried again in the next round
+viral: caption - திருச்சி கே.கே.நகர் அருகே அரசு பஸ் மோதி 14 வயது சிறுவன் உயிரிழப்பு
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok anthropic/claude-haiku-5-5
+ok anthropic/claude-haiku-5-5
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+image match check unavailable: gemini-3.5-flash: 503 Server Error: Service Unavailable for url: https://generativelanguage.googleapis.com/v1beta/models
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+images made: 2 for 'Car falls into 50-ft well near Vaiyampat'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261225-1951","first":"RN-700"}
 posting job started at once
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
-switching away from groq/qwen/qwen3.8-27b for 3 min
-ok groq/openai/gpt-oss-120b (3s)
 image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
 image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+images made: 2 for 'Srirangam Margazhi Pavai Nonbu day 10: A'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261225-1951","first":"RN-701"}
 image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-images made: 3 for 'Trichy - Mayiladuthurai Express departur'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261225-1648","first":"RN-699"}
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+images made: 2 for '14-year-old boy dies after government bu'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261225-1952","first":"RN-702"}
 earlier stories still waiting for images: []
 instagram check: 50 recent posts read from the page
 pick round: only the picked links are written (research_free/pick.py)
-manual link added: https://www.hindutamil.in/news/art/the-malladi-brothers-shine-in-raga-dhanyasi-concert-hall
-manual link added: https://tamil.samayam.com/tamil-nadu/news/chennai-trichy-nh-traffic-jam-3rd-day-5km-vehicle-queue-detailed-report/articleshow/137034741.cms
-manual link added: https://tamil.samayam.com/tamil-nadu/tiruchirappalli/trichy-mayiladuthurai-express-train-16834-timing-change-january-1st-2027/articleshow/137034490.cms
+manual link added: https://www.dinamalar.com/news/tamil-nadu-news/boy-dies-after-being-hit-by-bus/4413267
+manual link added: https://www.dinamalar.com/news/tamil-nadu-news/driver-escapes-unhurt-after-car-falls-into-50-feet-well/4413371
+manual link added: https://www.dailythanthi.com/devotional/margazhi-pavai-nonbu-at-srirangam-andal-in-the-guise-of-narayanan-adorned-with-tulst-garland
 candidate filter: collected=3
 to write: 3 Trichy district candidates (max 3 stories)
 round: top 3 of 3 candidates
 candidates waiting: 3 Trichy; time left 79 min
-try (N) manual=True: https://tamil.samayam.com/tamil-nadu/tiruchirappalli/trichy-
-try (N) manual=True: https://tamil.samayam.com/tamil-nadu/news/chennai-trichy-nh-
-try (N) manual=True: https://www.hindutamil.in/news/art/the-malladi-brothers-shin
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})
+try (N) manual=True: https://www.dailythanthi.com/devotional/margazhi-pavai-nonbu
+try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/driver-escape
+try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/boy-dies-afte
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})
 posting job started at once
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 8})
-posting job started at once
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 11})
-candidate loop ended: left 0, tried={'N': 3}, done={'N': 3}, time left 68 min
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 6})
+candidate loop ended: left 0, tried={'N': 3}, done={'N': 3}, time left 78 min
 filed: 3 Trichy district stories (target 3), reels only
 queue: 0 news waiting to be written
 All News sheet: {"ok":true,"added":3,"updated":0} 
