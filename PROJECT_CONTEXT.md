@@ -88,34 +88,34 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-24 | `348343e` | Voice: amounts of 1,000 crore and more no longer stop the reel; the backup voice gets its missing package |
-| 2026-12-24 | `ee7bc4c` | stories shared / Instagram pause |
-| 2026-12-24 | `6450049` | stories shared / Instagram pause |
-| 2026-12-24 | `90d7388` | autofix: corrected held news |
-| 2026-12-24 | `01f9ef1` | stories shared / Instagram pause |
-| 2026-12-24 | `abfa8fc` | stories shared / Instagram pause |
-| 2026-12-24 | `5d175e5` | stories shared / Instagram pause |
-| 2026-12-24 | `55ec276` | stories shared / Instagram pause |
-| 2026-12-24 | `0655b8a` | stories shared / Instagram pause |
-| 2026-12-24 | `ea6ac80` | pcpages: power cuts and news posted |
-| 2026-12-24 | `cfebbc6` | stories shared / Instagram pause |
-| 2026-12-24 | `6c00135` | stories shared / Instagram pause |
-| 2026-12-24 | `69eeeed` | powercut: notices written |
-| 2026-12-24 | `43d6772` | stories shared / Instagram pause |
-| 2026-12-24 | `53440d8` | autofix: corrected held news |
-| 2026-12-24 | `9d7be52` | stories shared / Instagram pause |
-| 2026-12-24 | `e1d0be6` | stories shared / Instagram pause |
-| 2026-12-24 | `06b9bfb` | stories shared / Instagram pause |
-| 2026-12-24 | `08501d2` | Reel header: the place and the AI label back inside the red band |
-| 2026-12-24 | `9342f40` | stories shared / Instagram pause |
-| 2026-12-24 | `ccb28f6` | pcpages: power cuts and news posted |
-| 2026-12-24 | `3476228` | stories shared / Instagram pause |
-| 2026-12-24 | `7baacf2` | powercut: notices written |
-| 2026-12-24 | `57bc51c` | stories shared / Instagram pause |
-| 2026-12-24 | `4e0f595` | stories shared / Instagram pause |
-| 2026-12-24 | `589740c` | stories shared / Instagram pause |
-| 2026-12-24 | `94d6a30` | stories shared / Instagram pause |
-| 2026-12-24 | `fe433c3` | autofix: corrected held news |
-| 2026-12-24 | `be2f743` | stories shared / Instagram pause |
-| 2026-12-24 | `c03db7b` | stories shared / Instagram pause |
+| 2026-12-25 | `99d841c` | stories shared / Instagram pause |
+| 2026-12-25 | `2e8a699` | stories shared / Instagram pause |
+| 2026-12-25 | `62360ed` | facebook RN-698 |
+| 2026-12-25 | `3b42471` | posted RN-698 |
+| 2026-12-25 | `4805a17` | stories shared / Instagram pause |
+| 2026-12-25 | `5d51b8f` | autofix: corrected held news |
+| 2026-12-25 | `f0b20b4` | powercut: notices written |
+| 2026-12-25 | `5a83105` | Power cut: no false alerts, no double filing, namesake villages never lead |
+| 2026-12-25 | `969f7ea` | stories shared / Instagram pause |
+| 2026-12-25 | `84f85dd` | stories shared / Instagram pause |
+| 2026-12-25 | `672a017` | pcpages: power cuts and news posted |
+| 2026-12-25 | `d2243bf` | stories shared / Instagram pause |
+| 2026-12-25 | `da230d1` | stories shared / Instagram pause |
+| 2026-12-25 | `b643554` | stories shared / Instagram pause |
+| 2026-12-25 | `678a8e1` | stories shared / Instagram pause |
+| 2026-12-25 | `0fef9c3` | powercut: notices written |
+| 2026-12-25 | `59e1d21` | stories shared / Instagram pause |
+| 2026-12-25 | `1162884` | stories shared / Instagram pause |
+| 2026-12-25 | `2f36d33` | pcpages: power cuts and news posted |
+| 2026-12-25 | `2868218` | stories shared / Instagram pause |
+| 2026-12-25 | `652c459` | stories shared / Instagram pause |
+| 2026-12-25 | `0fabe35` | autofix: corrected held news |
+| 2026-12-25 | `1282368` | stories shared / Instagram pause |
+| 2026-12-25 | `fe2437c` | stories shared / Instagram pause |
+| 2026-12-25 | `47d05e8` | powercut: notices written |
+| 2026-12-25 | `b87eca3` | stories shared / Instagram pause |
+| 2026-12-25 | `776bc68` | stories shared / Instagram pause |
+| 2026-12-25 | `4fc9031` | stories shared / Instagram pause |
+| 2026-12-25 | `f7648c2` | pcpages: power cuts and news posted |
+| 2026-12-25 | `43729b4` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
