@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-25T23:02:31+00:00",
+ "updated": "2026-12-25T23:06:59+00:00",
  "day": "2026-12-26",
- "ready": 0,
+ "ready": 1,
  "pages": {
   "trichy": {
    "label": "திருச்சி 360",
@@ -40,13 +40,17 @@
     "keys": true
    },
    "written_today": {
-    "written": 1,
+    "written": 3,
     "posted": 0,
-    "waiting": 0,
+    "waiting": 1,
     "not_posting": [
      {
       "id": "RN-703",
       "why": "held: voice script too short (52 words, needs 60+ for 40-45 s) - rewritten with every key fact"
+     },
+     {
+      "id": "RN-706",
+      "why": "known issue guilt_word_before_verdict: script calls a person guilty before any court verdict ('குற்றவாளி') - write கைது செய்யப்பட்டவர் / குற்றம் சாட்டப்பட்டவர் "
      }
     ]
    }
