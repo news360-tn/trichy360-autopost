@@ -188,6 +188,25 @@ def areas_of(d):
     return areas
 
 
+def foreign_town(name):
+    """owner 25 Dec (Trichy, the 24 Dec cut never filed): True when the name alone reads as a town of ANOTHER district. 'நெய்வேலி' in a
+    Trichy notice is a small village, but the headline 'நெய்வேலி பகுதியில் ...' was refused as Cuddalore news"""
+    try:
+        import allnews
+        t = f"{name} பகுதியில் மின்தடை"
+        return bool(allnews.other_district(t)) and not allnews.has_place(t)
+    except Exception:
+        return False
+
+
+def lead_areas(areas):
+    """the areas that may open the headline / voice / cover: without the namesakes of another district's town. A list that is mostly
+    another district's stays as it is (cuttown reads it with that district's towns)"""
+    areas = list(areas or [])
+    own = [a for a in areas if not foreign_town(a)]
+    return own if len(own) * 2 > len(areas) else areas
+
+
 def towns_named(d, areas=()):
     """owner 13 Dec (RN-1181: the cover read 'கூடுதல்: செட்டிபாளையம்' - a village - while the notice is for the Pollachi / Negamam /
     Udumalai side): the big TOWNS the headline / voice name (rank 2 in the page's place lists), in the order they come - the cover and
@@ -671,8 +690,9 @@ def town_leads(district, groups, areas=(), text=""):
     try:
         import cuttown
         flat = [a for g in groups for a in g.get("areas") or []] or list(areas or [])
+        lead_ = lead_areas(flat) if district == _district() else flat      # the power-cut-only pages (Madurai ...) call this for another district
         subs = [g["name"] for g in groups if g.get("name")]
-        res = cuttown.resolve(district, flat, subs, pick=_fame_pick, known=_is_known_town, district_ta=district, text=text)
+        res = cuttown.resolve(district, lead_, subs, pick=_fame_pick, known=_is_known_town, district_ta=district, text=text)
         if res.get("why") == "district only":
             return {}, {}
         n_ = len({x for x in (spoken_area(a) for a in flat) if x})      # the same count the voice says ('N பகுதிகளில்')
@@ -704,6 +724,8 @@ def apply(d, recent=None, now=None, source=""):
         now = now or datetime.datetime.now(IST)
         district = _district()
         areas = areas_of(d)
+        lead_as = lead_areas(areas)      # owner 25 Dec: a village with the name of another district's town never opens the story
+        namesakes = set(areas) - set(lead_as)
         day, word = cut_date(d, now.date())
         text = " ".join(str(d.get(k) or "") for k in ("tamil_headline", "reel_script"))
         tm = times(text) or times("\n".join(str(d.get("caption") or "").split("\n")[1:]))      # owner 14 Dec: the voice says no time - the caption's ⏰ line keeps it
@@ -719,7 +741,7 @@ def apply(d, recent=None, now=None, source=""):
         try:      # owner 22 Dec: no gazetteer town, but the story / headline itself names a big town of the page's place lists - that town leads
             if town_res.get("kind") == "district":
                 import cuttown as _CT
-                big_ = lead_town(d.get("tamil_headline")) or next(iter(towns_named(d, areas)), "")
+                big_ = next((t_ for t_ in [lead_town(d.get("tamil_headline"))] + towns_named(d, areas) if t_ and t_ not in namesakes), "")
                 if big_ and not (district and big_.startswith(district)):
                     town_res = {"kind": "area", "names": [big_], "literal": [True], "n": town_res.get("n", len(areas)), "towns": [], "why": "town named in the story"}
                     town_ld = _CT.leads(town_res, len({x for g in groups0 for x in (spoken_area(a) for a in g["areas"]) if x}))
@@ -733,24 +755,24 @@ def apply(d, recent=None, now=None, source=""):
             return ["late: " + late]
         extra = bool(earlier_posted(day, recent, source)) if recent else False
         done = []
-        town = "" if city or extra else lead_town(d.get("tamil_headline"))      # owner 13 Dec: 'கூடுதல்' keeps the district first (headline = cover)
+        town = "" if city or extra else next((t_ for t_ in [lead_town(d.get("tamil_headline"))] if t_ not in namesakes), "")      # owner 13 Dec: 'கூடுதல்' keeps the district first (headline = cover)
         keep = bool(d.get("_from_notice"))      # owner 13 Dec 22:00: a story built from the notice keeps its own headline and cover
-        tn_ = towns_named(d, areas)
-        main = d.get("_main") or town or (tn_[0] if tn_ and not city else "") or (areas[0] if areas else "")
+        tn_ = [t_ for t_ in towns_named(d, areas) if t_ not in namesakes]
+        main = d.get("_main") or town or (tn_[0] if tn_ and not city else "") or (lead_as[0] if lead_as else "")
         if keep and not d.get("_main") and areas:      # owner 18 Dec: the headline names the most popular area (as the caption's cover does), not just the first one listed
             try:
                 import validate as _V
                 import cut_template as _T
-                main = _V.fame_order(areas, counts=_T._area_counts())[0]
+                main = _V.fame_order(lead_as, counts=_T._area_counts())[0]
             except Exception:
                 pass
         if not main and areas:      # owner 21 Dec 09:00 (Coimbatore RN-1374 opened 'கோவை மாவட்டத்தில்' with no area): the best-known area of the list
             try:
                 import validate as _V
                 import cut_template as _T
-                main = _V.fame_order(list(areas), counts=_T._area_counts())[0]
+                main = _V.fame_order(list(lead_as), counts=_T._area_counts())[0]
             except Exception:
-                main = areas[0]
+                main = lead_as[0]
         head = headline(district, word, day, len(areas), city, tm_h, extra=extra, ongoing_end=ongoing, town=town, days=days, main=main)
         if keep and (not (main and main != district and not ongoing) or (": " in str(d.get("tamil_headline") or "") and "மணி" in str(d.get("tamil_headline") or ""))):      # the draft already has the owner 18 Dec form      # a notice story keeps its own headline unless a main area is known
             head = ""
@@ -819,7 +841,7 @@ def apply(d, recent=None, now=None, source=""):
             d["caption"] = no_count(d["caption"])
         if LEGACY_SHARE_CAPTION in str(d.get("caption") or ""):      # the older share line becomes the new two-line share call
             d["caption"] = str(d["caption"]).replace(LEGACY_SHARE_CAPTION, SHARE_CAPTION)
-        tn = towns_named(d, areas)
+        tn = [t_ for t_ in towns_named(d, areas) if t_ not in namesakes]
         cap = _caption(d.get("caption"), d["tamil_headline"] if head or new != old else "", (tn or areas or [""])[0])
         if cap != str(d.get("caption") or ""):
             d["caption"] = cap

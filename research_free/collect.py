@@ -1121,11 +1121,44 @@ def _published_before(row, now):
 DAILY_CAP = int(os.environ.get("DAILY_CAP", "1000"))      # owner: after 40 posts in a day only the main / important news is written and posted
 
 
+_START_IDS = [None]      # story ids in the Sheet when this run began (None = not a collect run)
+
+
+def _head_key(t):
+    return re.sub(r"[^\u0B80-\u0BFFa-z0-9]", "", str(t or "").lower())
+
+
+def filed_meanwhile(group):
+    """owner 25 Dec (Erode RN-1027 / RN-1031: the power-cut job and the pick job wrote one notice at the same time, 2 minutes apart): the
+    power cuts of this group that ANOTHER job filed since this run read the Sheet. Only the same article with the same headline counts -
+    another day or substation of the same notice is its own news. Any error = none (a power cut is never lost)."""
+    if _START_IDS[0] is None:
+        return []
+    try:
+        cuts = [x for x in group if _fr()._cutdate().is_cut(x.get("tamil_headline") or "") and not _repost(x.get("source"))]
+        if not cuts:
+            return []
+        rr = bridge("recent")
+        new = [r for r in rr.get("rows", []) if r.get("story_id") not in _START_IDS[0]] if rr.get("ok") else []
+        return [x for x in cuts if any(_same_src(r.get("source"), x.get("source"))
+                                       and _head_key(r.get("headline_ta")) == _head_key(x.get("tamil_headline")) for r in new)]
+    except Exception as e:
+        print("not checked again before filing:", str(e)[:120], flush=True)
+        return []
+
+
 def send_batch(group, log=None, images=True):
     """write these stories to the Sheet (stories without all images: "Auto images" = the posting job makes them, or the images-needed e-mail);
     returns True when the bridge accepted them. Retried, because a story that is not saved here is lost."""
     if not group or not BRIDGE_URL or DRY:
         return False
+    twice = filed_meanwhile(group)
+    if twice:
+        for x in twice:
+            print(f"power cut already filed by another job - not filed twice: {str(x.get('tamil_headline'))[:80]}", flush=True)
+        group = [x for x in group if not any(x is y for y in twice)]
+        if not group:
+            return True
     assign_carousel(group)
     if images:
         make_images(group, log)           # AI image API; stories whose images could not all be made are marked auto_images
@@ -1438,6 +1471,7 @@ def main():
             print("bridge 'recent' not available yet (Apps Script not updated):", rr)
         else:
             raise SystemExit(f"bridge 'recent' failed: {rr}")
+    _START_IDS[0] = {r.get("story_id") for r in recent}
     held_ = _held_cut_ids()      # owner 21 Dec (Coimbatore RN-1335 held for 'EB' in its voice, never posted, blocked the 21 Dec cut all of 20 Dec)
     if held_:
         drop_ = [r.get("story_id") for r in recent if r.get("story_id") in held_]

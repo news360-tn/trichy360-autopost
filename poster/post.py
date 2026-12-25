@@ -4725,6 +4725,48 @@ def plain_background(work, n, row=None):
     return [newsbg.make(row, work / "plain_bg.jpg")] * n
 
 
+def _area_key(t):
+    return re.sub(r"[^\u0B80-\u0BFFa-z0-9]", "", str(t or "").lower())
+
+
+def cut_missing_areas(row):
+    """owner 25 Dec: (posted, missing) - does the page's Instagram already show this power cut? posted = a post of the SAME cut day shares an
+    area with it; missing = the areas of this news that no post of that day names ([] = every area is out). Nothing to compare = (False, [])
+    or everything missing: the alert is then sent as before (a real miss is never hidden)."""
+    import difflib
+    import freshness
+    research = str(ROOT / "research_free")
+    if research not in sys.path:
+        sys.path.append(research)
+    import cutshare
+    cut_day = getattr(freshness, "cut_day", None)
+    if cut_day is None:
+        from powercut_compat import cut_day      # Namakkal: the power-cut helpers live in research_free
+    head = str(row.get("headline_ta") or "")
+    day = cut_day(head, row.get("published") or row.get("researched"))[0]
+    lines = cutshare.list_lines(row.get("caption"))
+    areas = list(dict.fromkeys(a for ln in lines for a in cutshare.split_areas(ln)))
+    if not day or not areas:
+        return False, []
+    missing = set()
+    for page in pages_of(row):
+        if page_done(row, page):
+            continue
+        text, names = "", []
+        for ts, cap in ig_recent(page):
+            first = str(cap or "").strip().split("\n")[0]
+            if not POWER_CUT.search(first) or freshness.cancel_differs(head, first) or cut_day(first, ts)[0] != day:
+                continue
+            text += " " + _area_key(cap)
+            names += [_area_key(a) for ln in cutshare.list_lines(cap) for a in cutshare.split_areas(ln)]
+        for a in areas:
+            k = _area_key(a)
+            if k and k not in text and not difflib.get_close_matches(k, names, 1, 0.85):
+                missing.add(a)
+    out = [a for a in areas if a in missing]
+    return len(out) < len(areas), out
+
+
 def powercut_alert(rows, now=None):
     """owner 5 Dec: a power cut is the 1st priority. A power-cut news filed 1 hour or more ago that is still NOT posted to
     Instagram (and within the last 24 hours) is e-mailed to the owner once, with the full posting details (caption, video link,
@@ -4750,6 +4792,14 @@ def powercut_alert(rows, now=None):
             mark = facebook.STATE / f"_powercut_alert_{sid}.json"
             if mark.exists():
                 continue
+            try:      # owner 25 Dec: 15 of 38 alerts were for a cut whose every area was already posted as another news - no e-mail for those
+                posted_, missing_ = cut_missing_areas(row)
+            except Exception as e:
+                posted_, missing_ = False, []
+                log("power cut alert: posted areas not compared:", sid, str(e)[:120])
+            if posted_ and not missing_:
+                log(f"power cut {sid}: every area is already on Instagram for that day - no alert")
+                continue
             try:
                 # owner 14 Dec (RN-1208 e-mailed as 'waiting its turn' while every run refused it as 'already on Instagram'): the real reason
                 ig_ = next((ts for p_ in pages_of(row) if not page_done(row, p_) for ts in [_ig_dup_for_check(row, p_)] if ts), "")
@@ -4757,6 +4807,8 @@ def powercut_alert(rows, now=None):
                        or "waiting its turn (not yet picked)")
             except Exception as e:
                 why = f"could not read the reason: {str(e)[:80]}"
+            if posted_:
+                why += " | areas NOT in any post of that day: " + ", ".join(missing_[:15])
             caption, video, image = "", "", ""
             for c in sorted(pk_dir.glob(f"{sid}_*.json")) + sorted(pk_dir.glob(f"{sid}.json")):
                 try:
