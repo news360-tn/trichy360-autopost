@@ -36,7 +36,8 @@
    "score": 13.35,
    "power_cut": true,
    "listed_at": "2026-12-26T04:33:47.038063+05:30",
-   "picked_at": "2026-12-26T04:35:44.751868+05:30"
+   "picked_at": "2026-12-26T04:35:44.751868+05:30",
+   "posted": true
   },
   "C507b681": {
    "id": "C507b681",
@@ -49,7 +50,8 @@
    "score": 12.270000000000001,
    "power_cut": false,
    "listed_at": "2026-12-26T04:33:47.038063+05:30",
-   "picked_at": "2026-12-26T04:35:44.751870+05:30"
+   "picked_at": "2026-12-26T04:35:44.751870+05:30",
+   "posted": true
   },
   "C4612ea1": {
    "id": "C4612ea1",
@@ -62,7 +64,8 @@
    "score": 9.4,
    "power_cut": false,
    "listed_at": "2026-12-26T04:33:47.038063+05:30",
-   "picked_at": "2026-12-26T04:35:44.751874+05:30"
+   "picked_at": "2026-12-26T04:35:44.751874+05:30",
+   "refused": "not filed: duplicate after write"
   },
   "Ce22c557": {
    "id": "Ce22c557",
@@ -75,7 +78,8 @@
    "score": 4.27,
    "power_cut": false,
    "listed_at": "2026-12-26T04:33:47.038063+05:30",
-   "picked_at": "2026-12-26T04:35:44.751872+05:30"
+   "picked_at": "2026-12-26T04:35:44.751872+05:30",
+   "posted": true
   }
  },
  "rounds": {
@@ -708,7 +712,10 @@
     "C507b681",
     "Cdf051d2",
     "Ce22c557"
-   ]
+   ],
+   "refused": {
+    "C4612ea1": "not filed: duplicate after write"
+   }
   }
  },
  "retry": {},
