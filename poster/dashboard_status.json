@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-25T19:02:46+00:00",
+ "updated": "2026-12-25T19:08:12+00:00",
  "day": "2026-12-26",
- "ready": 0,
+ "ready": 1,
  "pages": {
   "trichy": {
    "label": "திருச்சி 360",
@@ -32,10 +32,15 @@
     "keys": true
    },
    "written_today": {
-    "written": 0,
+    "written": 2,
     "posted": 0,
-    "waiting": 0,
-    "not_posting": []
+    "waiting": 1,
+    "not_posting": [
+     {
+      "id": "RN-703",
+      "why": "held: voice script too short (52 words, needs 60+ for 40-45 s) - rewritten with every key fact"
+     }
+    ]
    }
   }
  }
