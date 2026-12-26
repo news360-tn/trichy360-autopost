@@ -88,3 +88,10 @@ def test_the_writer_checks_are_soft_and_the_apply_link_is_the_articles_own():
 
 def test_old_comment_still_known_to_the_comment_bot():
     assert post.is_source_comment("📰 News Source: தினமலர் - x\nதிருத்தம் / ஆட்சேபனை இருந்தால் DM மூலம் தெரிவிக்கலாம்.")
+
+def test_no_condolence_on_the_release_of_an_accused():
+    # live 26 Dec, Coimbatore RN-1532: "murder case: he is out of jail" closed with ஆழ்ந்த இரங்கல்
+    m = lambda h: post.mourns({"headline_ta": h, "headline_en": "", "category": "Crime"})
+    assert not m("கோவையில் IT பெண் கொலை வழக்கு: சஞ்சய் சிறையிலிருந்து விடுதலை")
+    assert not m("சேலம் கொலை வழக்கில் கைதானவருக்கு ஜாமீன்")
+    assert m("பவானியில் பைக் மோதி வாலிபர் பலி")

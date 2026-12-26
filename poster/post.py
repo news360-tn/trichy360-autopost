@@ -2743,9 +2743,10 @@ def is_sensitive(k):
 
 
 def mourns(row):
-    """the end card says ஆழ்ந்த இரங்கல் only when someone DIED (never for injured / saved people, an attempt or a verdict)"""
+    """the end card says ஆழ்ந்த இரங்கல் only when someone DIED (never for injured / saved people, an attempt, a verdict, or an
+    accused person's release or bail)"""
     head = str(row.get("headline_ta") or "")
-    return (comment_kind(row)["kind"] == "death" and not _CONVICTED.search(head) and not re.search(r"தப்பி|தப்பின|முயற்சி|முயன்ற|மிரட்டல்", head)
+    return (comment_kind(row)["kind"] == "death" and not _CONVICTED.search(head) and not re.search(r"தப்பி|தப்பின|முயற்சி|முயன்ற|மிரட்டல்|விடுதலை|ஜாமீன்|பிணை(?:யில்|\s)|குற்றப்பத்திரிக?கை", head)
             and bool(_DEATH_TA.search(head)))
 
 
