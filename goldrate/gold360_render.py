@@ -273,7 +273,8 @@ STEPS = {"logo": (0.00, 0.20, "pop"), "brand": (0.00, 0.20, "fade"), "date": (0.
          "hero": (0.06, 0.22, "pop"), "count": (0.12, 0.48, "count"), "chip": (0.62, 0.20, "pop"), "vs": (0.66, 0.20, "fade"),
          "rows": (0.70, 0.20, "fade"), "row0": (0.72, 0.20, "fade"), "row1": (0.84, 0.20, "fade"), "row2": (0.96, 0.20, "fade"),
          "week": (1.05, 0.25, "pop"), "hl": (1.65, 0.20, "fade"), "tip": (1.72, 0.25, "pop"), "src": (1.85, 0.20, "fade")}
-FIRST = ("logo", "brand", "date", "kick", "title", "emb", "hero", "count")      # already on screen at frame 0 (today's price, no count-up)
+FIRST = ("logo", "brand", "date", "kick", "title", "emb", "hero", "count", "chip", "vs", "rows", "row0", "row1", "row2", "week")      # already on screen at frame 0 (today's price, no count-up); owner 26 Dec: the rate rows too - the lower half stood empty for a second
+EARLY = 0.85                                           # on the first screen the week, the GST line and the source come this much sooner
 BAR0, BAR_STEP, BAR_LEN = 1.10, 0.05, 0.25             # the week's bars grow one after another; today's lands last
 COVER = 3.4                                            # the gold screen is fully built here (the reel's cover)
 WIPE = 0.42                                            # the clockwise clock-hand wipe into the next screen (silver, follow card)
@@ -296,11 +297,13 @@ body.reel{{height:1920px}}
 .reel .rows{{margin-top:16px}}
 .reel .row{{height:78px}}
 .reel .low{{margin-right:104px}}
-.reel .week{{margin-top:18px;height:344px}}
+.reel .week{{margin-top:18px;height:372px}}      /* owner 26 Dec: bigger words below the rows (they were 20-22 px) */
+.reel .week h3{{font-size:30px}} .reel .bar b{{font-size:25px}} .reel .bar.today b{{font-size:30px}} .reel .bar span{{font-size:24px;line-height:1.5}}
+.reel .bar .trk .in{{top:36px}} .reel .bar .trk{{margin-bottom:4px}} .reel .hl{{font-size:25px}} .reel .row .chg{{font-size:24px}}
 .reel .tip{{margin-top:16px}}
-.reel .tip p{{font-size:25px}}
-.reel .tip p.s{{font-size:21px}}
-.reel .src{{margin-top:8px;opacity:.85}}
+.reel .tip p{{font-size:29px}}
+.reel .tip p.s{{font-size:24px}}
+.reel .src{{margin-top:8px;font-size:25px;opacity:.9}}
 .end{{background:radial-gradient(90% 55% at 50% 42%,{MAROON2} 0%,{MAROON} 75%);color:{WHITE};text-align:center}}
 .end .deco{{position:absolute;left:50%;top:305px;width:660px;margin-left:-330px;color:{GOLD};opacity:.16}}
 .end .lring{{position:absolute;left:50%;top:635px;width:{int(LOGO_R * 2 + 24)}px;height:{int(LOGO_R * 2 + 24)}px;margin-left:-{int(LOGO_R + 12)}px;
@@ -392,12 +395,14 @@ def reel_page(p, r):
         def a(k):
             if k.startswith("bar"):
                 i = int(k.lstrip("barv"))
-                t = BAR0 + i * BAR_STEP
+                t = BAR0 + i * BAR_STEP - (EARLY if s0 == 0 else 0)
                 st = (t + BAR_LEN - 0.1, 0.25, "fade") if k.startswith("barv") else (t, BAR_LEN, "grow")
             else:
                 st = steps.get(k)
                 if st and s0 == 0 and k in first:
                     st = (-1.0, st[1], st[2])      # the reel's first frame already shows it
+                elif st and s0 == 0:
+                    st = (round(st[0] - EARLY, 2), st[1], st[2])
             return f' data-a="{s0 + st[0]:.2f},{st[1]},{st[2]}"' if st else ""
         return a
 

@@ -92,7 +92,12 @@ CSS = f"""
 .fc .rhead{{margin-top:0}} .fc .rlines{{margin-top:18px}} .fc .rl{{min-height:100px}} .fc .luck{{margin-top:20px}} .fc .rem{{margin-top:16px}}
 .fc .kick{{font-size:38px;font-weight:800;color:{MAROON};opacity:.8;margin-bottom:6px}}
 .hk{{text-align:center;padding-top:44px}}
-.fc .ptitle{{font-size:66px}} .fc .ptable{{padding:4px 34px}} .fc .prow{{min-height:124px}} .fc .prow .v{{font-size:42px}}
+/* owner 26 Dec: bigger words on the cards - the panchangam's second time / until-time stands beside the first, not tiny below it */
+.fc .ptitle{{font-size:70px}} .fc .ptable{{padding:4px 34px}} .fc .prow{{min-height:126px}} .fc .prow .k{{width:372px;font-size:41px}}
+.fc .prow .v{{font-size:54px}} .fc .prow .v small{{display:inline;font-size:.74em;font-weight:800;margin-left:.5em}}
+.fc .prow.two .v{{font-size:48px}} .fc .prow.two .v small{{display:block;margin-left:0;font-size:.76em;line-height:1.25}} .fc .warn{{font-size:32px}}
+.fc .rl span{{font-size:55px}} .fc .rl em{{width:232px;font-size:35px}} .fc .luck div{{font-size:40px}} .fc .rem{{font-size:40px}}
+.fc .rname{{height:142px;display:flex;align-items:center}}      /* a long name is drawn smaller: the lines below stay where they are */
 .hk .t1{{font-size:98px;font-weight:900;color:{MAROON};line-height:1.2;white-space:nowrap}}
 .hk .t2{{margin-top:6px;font-size:42px;font-weight:800;color:{MAROON};opacity:.85}}
 .hk .t3{{display:inline-block;margin-top:26px;background:{MAROON};color:{GOLD};border-radius:40px;padding:10px 40px;font-size:46px;font-weight:900}}
@@ -328,8 +333,8 @@ def page(p, ctx, segs, dur, env, best):
     warn = f'<div class="w">சந்திராஷ்டமம்: {E(P.get("chandrashtamam") or "")} • கவனம்</div>' if P.get("chandrashtamam") else ""
     hook = (f'<div class="fc"><div class="hk"><div class="t1">கிளி ஜோசியம்</div><div class="t2">{E(P["date_ta"])} • {E(P["weekday_full"])}</div>'
             f'<div class="t3">இன்று அதிர்ஷ்டம்</div><div class="best">{cells}</div>{warn}</div></div>')
-    prow = "".join(f'<div class="prow {c}"><div class="k">{k}</div><div class="v"><div class="fit">{E(str(v))}</div>'
-                   f'{f"<small>{E(str(s))}</small>" if s else ""}</div></div>' for k, v, s, c in panch_rows(P))
+    prow = "".join(f'<div class="prow {c}{" two" if len(f"{v}{s}") > 32 else ""}"><div class="k">{k}</div><div class="v"><div class="fit">{E(str(v))}{f"<small>{E(str(s))}</small>" if s else ""}</div>'
+                   f'</div></div>' for k, v, s, c in panch_rows(P))
     panch = (f'<div class="fc"><div class="fcin"><div class="kick">{E(day)}</div><div class="ptitle fit">இன்றைய பஞ்சாங்கம்</div>'
              f'<div class="ptable">{prow}</div></div></div>')
     cards = hook + panch + "".join(fortune(p, P, i, r) for i, r in enumerate(rasis))      # owner 9 Dec: no follow end card
