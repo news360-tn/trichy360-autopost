@@ -76,6 +76,8 @@ def _cf(model, body, token, acct):
 
 
 _VISION = []
+# owner 26 Dec: the big flash models' free daily quota was used up (429) and most pictures went out unchecked; the lite models have a quota of their own
+LITE = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]
 
 
 def _vision_models(key):
@@ -89,7 +91,7 @@ def _vision_models(key):
         except Exception:
             found = []
         stable = [m for m in found if "preview" not in m]      # a stable, answering model first (3.6 / 3.5 answered on 28 Oct; 3.8 / 3.7 timed out)
-        _VISION.extend(dict.fromkeys(([env] if env else []) + stable[2:] + stable[:2] + llm.GEMINI_MODELS))
+        _VISION.extend(dict.fromkeys(([env] if env else []) + stable[2:] + stable[:2] + llm.GEMINI_MODELS + LITE))
     return list(_VISION)
 
 

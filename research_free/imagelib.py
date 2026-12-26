@@ -4,7 +4,7 @@ plan(...) says which pictures of ONE reel come from the library: {scene number (
 Every scene that is not in the answer is made new by the normal flow, exactly as before.
 A library picture is used only when all of this is true:
   1. the Tamil headline has every "must" word of the picture and none of its "never" words (catalog.json)
-  2. the vision model looked at the picture and gave it `min_match` (90) or more out of 100 for THIS news; the best ones win
+  2. two vision models looked at the picture and BOTH gave it `min_match` (90) or more out of 100 for THIS news; the best ones win
   3. the same page did not use the same picture in the last `rest_days` (3) days; another page may use it at any time
 No key, no answer, an error, a slow answer or a lower mark = no library picture. Nothing here ever raises or stops a reel.
 Power cuts never use it (owner 22 Dec: every notice gets its own pictures).
@@ -124,7 +124,7 @@ def candidates(cfg, headline_ta, where):
 
 
 def scores(thumbs, headline_ta, headline_en, until):
-    """the vision model's mark 0-100 for each picture, [] when there is no clear answer"""
+    """the LOWER mark (0-100) of two vision models for each picture - both must find it close; [] when two clear answers did not come"""
     import imagegen
     key = os.environ.get("GEMINI_API_KEY")
     if not key or not thumbs:
@@ -141,20 +141,25 @@ def scores(thumbs, headline_ta, headline_en, until):
         "accident, an arrest, a signboard of another office or place). When in doubt, the lower mark. "
         f'Answer only JSON: {{"scores": [{len(thumbs)} whole numbers, in picture order]}}'})
     body = {"contents": [{"parts": parts}], "generationConfig": {"responseMimeType": "application/json", "temperature": 0}}
-    for model in imagegen._vision_models(key)[:3]:
+    answers = {}      # model -> its marks
+    others = [m for m in imagegen._vision_models(key) if m not in imagegen.LITE]
+    for model in imagegen.LITE * 2 + others:      # lite first (quick, a free quota of their own), once more when busy
+        if model in answers:
+            continue
         left = until - time.time()
-        if left < 5:
+        if left < 5 or len(answers) == 2:
             break
         try:
             r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-                              headers={"x-goog-api-key": key, "Content-Type": "application/json"}, json=body, timeout=min(30, left))
-            r.raise_for_status()
+                              headers={"x-goog-api-key": key, "Content-Type": "application/json"}, json=body, timeout=min(20, left))
+            if r.status_code != 200:
+                raise RuntimeError(r.status_code)
             got = json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])["scores"]
             if len(got) == len(thumbs) and all(type(x) in (int, float) and 0 <= x <= 100 for x in got):
-                return got
+                answers[model] = got
         except Exception as e:
-            print(f"library check, {model}: {type(e).__name__}", flush=True)
-    return []
+            print(f"library check, {model}: {type(e).__name__} {str(e)[:40]}", flush=True)
+    return [min(two) for two in zip(*answers.values())] if len(answers) == 2 else []
 
 
 def plan(headline_ta, headline_en, post_to, scenes, taken=(), cover=False):

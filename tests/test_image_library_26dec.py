@@ -89,17 +89,35 @@ def test_same_page_rests_three_days_other_page_does_not(lib, monkeypatch):
 
 @pytest.mark.parametrize("answer", ['{"scores": [95]}', '{"scores": [true, true, true]}', '{"scores": ["95", 95, 95]}', '{"scores": [950, 1, 1]}', '{"match": true}', "no"])
 def test_an_unclear_answer_is_no_answer(lib, monkeypatch, answer):
-    r = mock.Mock(json=lambda: {"candidates": [{"content": {"parts": [{"text": answer}]}}]})
+    r = mock.Mock(status_code=200, json=lambda: {"candidates": [{"content": {"parts": [{"text": answer}]}}]})
     monkeypatch.setattr(imagegen, "_vision_models", lambda key: ["m"])
     monkeypatch.setattr(imagelib.requests, "post", lambda *a, **k: r)
     assert imagelib.plan(TA, EN, POST_TO, 3) == {}
 
 
-def test_a_clear_answer_is_read(lib, monkeypatch):
-    r = mock.Mock(json=lambda: {"candidates": [{"content": {"parts": [{"text": '{"scores": [91, 20, 95]}'}]}}]})
-    monkeypatch.setattr(imagegen, "_vision_models", lambda key: ["m"])
-    monkeypatch.setattr(imagelib.requests, "post", lambda *a, **k: r)
+def answers(monkeypatch, *texts):
+    left = [mock.Mock(status_code=429 if t is None else 200, json=lambda t=t: {"candidates": [{"content": {"parts": [{"text": t}]}}]}) for t in texts]
+    monkeypatch.setattr(imagegen, "_vision_models", lambda key: ["m1", "m2"])
+    monkeypatch.setattr(imagelib.requests, "post", lambda *a, **k: left.pop(0))
+    return left
+
+
+def test_both_models_must_find_it_close(lib, monkeypatch):
+    left = answers(monkeypatch, None, '{"scores": [91, 98, 95]}', '{"scores": [99, 40, 97]}', '{"scores": [0, 0, 0]}')      # the first is busy, then answers
     assert names(imagelib.plan(TA, EN, POST_TO, 3)) == {1: "shop_1.jpg", 2: "tomato_1.jpg"}
+    assert len(left) == 1      # two answers are enough
+
+
+def test_one_model_alone_is_not_enough(lib, monkeypatch):
+    answers(monkeypatch, None, '{"scores": [99, 99, 99]}', None, None, None)
+    assert imagelib.plan(TA, EN, POST_TO, 3) == {}
+
+
+def test_the_check_of_new_pictures_has_the_lite_models_too(monkeypatch):
+    import llm
+    monkeypatch.setattr(imagegen, "_VISION", [])
+    monkeypatch.setattr(llm, "gemini_models", lambda key: ["a", "b"])
+    assert imagegen._vision_models("k")[-2:] == imagegen.LITE
 
 
 def test_every_problem_means_no_library(lib, monkeypatch):
