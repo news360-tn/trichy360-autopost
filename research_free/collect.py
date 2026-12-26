@@ -67,7 +67,7 @@ CATEGORY GUIDE: power cut = TNEB lineman on a pole or a substation, shops and a 
  behind; school = students in Tamil Nadu school uniform from behind; temple = the gopuram and devotees; wild elephant = elephants at the forest edge.
 NEVER: readable text, letters, numbers, signboards, logos, brand or company names, product labels, watermarks, a recognisable face of any real person or politician, blood, injuries,
  dead bodies, weapons pointed at people, collages or split frames. People only from behind, far away or slightly blurred.
-Return ONLY JSON: {"facts": "...", "scenes": ["cover scene", "detail scene"]}"""
+Return ONLY JSON: {"facts": "...", "scenes": ["cover scene", "detail scene", "wide scene"]}"""
 
 # owner 29 Oct: the news scene comes FIRST (some image models read only the start of a long prompt), the photo style after it
 IMG_TEMPLATE = ("{scene} "
@@ -1056,6 +1056,8 @@ def make_images(group, log=None):
                         print(f"second try not made for '{sid}' (the first one is used): {str(e)[:120]}")
                 urls.append(ai_link(_upload_image(data)))
             st["images"] = urls
+            if len(urls) < len(prompts):      # 26 Dec: the bridge queues a news only when it has a picture for EVERY prompt - a missing 2nd / 3rd picture must not hold it
+                st["prompts"] = "\n---\n".join(prompts[:len(urls)])
             print(f"images made: {len(urls)} for '{sid}'")
         except Exception as e:
             print(f"image NOT made for '{sid}': {str(e)[:200]}")
