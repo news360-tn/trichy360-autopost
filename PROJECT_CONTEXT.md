@@ -89,6 +89,29 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-26 | `9b37e7a` | Picture library: the picking job has the key of the private copy too |
+| 2026-12-26 | `90adbf0` | powercut: notices written |
+| 2026-12-26 | `1995152` | stories shared / Instagram pause |
+| 2026-12-26 | `8bc619b` | stories shared / Instagram pause |
+| 2026-12-26 | `430268a` | stories shared / Instagram pause |
+| 2026-12-26 | `7a824d8` | pick: written and posted |
+| 2026-12-26 | `a14a28c` | pick: picked news saved |
+| 2026-12-26 | `f68e4a1` | pick: list sent |
+| 2026-12-26 | `89d5308` | stories shared / Instagram pause |
+| 2026-12-26 | `39bcd48` | stories shared / Instagram pause |
+| 2026-12-26 | `d48a649` | stories shared / Instagram pause |
+| 2026-12-26 | `92d2a01` | powercut: notices written |
+| 2026-12-26 | `6ea4841` | autofix: corrected held news |
+| 2026-12-26 | `a0a6201` | stories shared / Instagram pause |
+| 2026-12-26 | `288397f` | stories shared / Instagram pause |
+| 2026-12-26 | `14eab68` | stories shared / Instagram pause |
+| 2026-12-26 | `0a0043a` | stories shared / Instagram pause |
+| 2026-12-26 | `904974c` | pcpages: power cuts and news posted |
+| 2026-12-26 | `c755d04` | stories shared / Instagram pause |
+| 2026-12-26 | `2807502` | stories shared / Instagram pause |
+| 2026-12-26 | `f3cac84` | powercut: notices written |
+| 2026-12-26 | `e84cc33` | stories shared / Instagram pause |
+| 2026-12-26 | `723679e` | stories shared / Instagram pause |
 | 2026-12-26 | `e322a15` | Project notes and small-page caption test: library, first comment, caption and end card rules |
 | 2026-12-26 | `750a085` | First comment on every news, source and link above the hashtags, correction box on the end card, copy and child-name checks |
 | 2026-12-26 | `8563e11` | stories shared / Instagram pause |
@@ -96,27 +119,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-26 | `3e24de5` | stories shared / Instagram pause |
 | 2026-12-26 | `0da5d89` | stories shared / Instagram pause |
 | 2026-12-26 | `2db3aad` | stories shared / Instagram pause |
-| 2026-12-26 | `e9c6ee2` | Picture library: opening picture per kind of news, one-day rest, private copy with a read-only key |
-| 2026-12-26 | `51cb839` | powercut: notices written |
-| 2026-12-26 | `a4a4d03` | stories shared / Instagram pause |
-| 2026-12-26 | `4ab00e7` | stories shared / Instagram pause |
-| 2026-12-26 | `a8052f6` | stories shared / Instagram pause |
-| 2026-12-26 | `acb88a1` | stories shared / Instagram pause |
-| 2026-12-26 | `fc00560` | stories shared / Instagram pause |
-| 2026-12-26 | `fa1f925` | stories shared / Instagram pause |
-| 2026-12-26 | `aa82d8c` | stories shared / Instagram pause |
-| 2026-12-26 | `d2ee912` | pcpages: power cuts and news posted |
-| 2026-12-26 | `d9af684` | powercut: notices written |
-| 2026-12-26 | `feb93e2` | stories shared / Instagram pause |
-| 2026-12-26 | `a045a65` | autofix: corrected held news |
-| 2026-12-26 | `83ef704` | facebook RN-712 |
-| 2026-12-26 | `64a2799` | posted RN-712 |
-| 2026-12-26 | `8981a13` | stories shared / Instagram pause |
-| 2026-12-26 | `030cb50` | pick: written and posted |
-| 2026-12-26 | `0ae6aa4` | pick: picked news saved |
-| 2026-12-26 | `d1f996a` | stories shared / Instagram pause |
-| 2026-12-26 | `05b9c15` | stories shared / Instagram pause |
-| 2026-12-26 | `0c51f3f` | pick: picked news saved |
-| 2026-12-26 | `882a406` | pick: list sent |
-| 2026-12-26 | `39513f8` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
