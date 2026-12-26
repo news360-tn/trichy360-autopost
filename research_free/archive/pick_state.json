@@ -52,7 +52,8 @@
    "score": 6.7,
    "power_cut": false,
    "listed_at": "2026-12-26T22:09:38.872213+05:30",
-   "writer_retries": 3
+   "writer_retries": 3,
+   "picked_at": "2026-12-27T04:35:24.006817+05:30"
   },
   "Ca7effbb": {
    "id": "Ca7effbb",
@@ -82,7 +83,8 @@
     "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/26/%E0%AE%AE%E0%AE%BE%E0%AE%B0%E0%AE%BF%E0%AE%B8%E0%AF%8D-%E0%AE%B0%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D%E0%AE%B5%E0%AF%87-%E0%AE%AE%E0%AF%87%E0%AE%AE%E0%AF%8D%E0%AE%AA%E0%AE%BE%E0%AE%B2%E0%AE%AE%E0%AF%8D-%E0%AE%AA%E0%AE%BF%E0%AE%AA%E0%AF%8D-15-%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AF%81%E0%AE%B3%E0%AF%8D-%E0%AE%A4%E0%AE%BF%E0%AE%B1%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AF%81"
    ],
    "listed_at": "2026-12-27T00:33:54.499101+05:30",
-   "writer_retries": 2
+   "writer_retries": 2,
+   "picked_at": "2026-12-27T04:35:24.006815+05:30"
   },
   "Cb06b7bc": {
    "id": "Cb06b7bc",
@@ -95,7 +97,8 @@
    "score": 12.23,
    "power_cut": false,
    "listed_at": "2026-12-27T03:55:15.613777+05:30",
-   "writer_retries": 1
+   "writer_retries": 1,
+   "picked_at": "2026-12-27T04:35:24.006813+05:30"
   },
   "C03bf7f8": {
    "id": "C03bf7f8",
@@ -121,7 +124,8 @@
    "score": 5.7,
    "power_cut": false,
    "listed_at": "2026-12-27T03:55:15.613777+05:30",
-   "writer_retries": 1
+   "writer_retries": 1,
+   "picked_at": "2026-12-27T04:35:24.006818+05:30"
   },
   "C545bc95": {
    "id": "C545bc95",
@@ -145,7 +149,8 @@
    "category": "நீதிமன்றம்",
    "score": 4.4,
    "power_cut": false,
-   "listed_at": "2026-12-27T03:55:15.613777+05:30"
+   "listed_at": "2026-12-27T03:55:15.613777+05:30",
+   "picked_at": "2026-12-27T04:35:24.006820+05:30"
   },
   "C030bf7a": {
    "id": "C030bf7a",
@@ -160,7 +165,8 @@
    "alts": [
     "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/26/%E0%AE%AE%E0%AE%BF%E0%AE%A9%E0%AF%8D%E0%AE%B5%E0%AE%BE%E0%AE%B0%E0%AE%BF%E0%AE%AF-%E0%AE%92%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%A8%E0%AF%8D%E0%AE%A4%E0%AE%A4%E0%AF%8D-%E0%AE%A4%E0%AF%8A%E0%AE%B4%E0%AE%BF%E0%AE%B2%E0%AE%BE%E0%AE%B3%E0%AE%BE%E0%AF%8D%E0%AE%95%E0%AE%B3%E0%AF%88%E0%AE%A8%E0%AE%BF%E0%AE%B0%E0%AE%A8%E0%AF%8D%E0%AE%A4%E0%AE%B0%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%9F%E0%AF%81%E0%AE%A4%E0%AF%8D%E0%AE%A4-%E0%AE%B5%E0%AE%B2%E0%AE%BF%E0%AE%AF%E0%AF%81%E0%AE%B1%E0%AF%81%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%B2%E0%AF%8D"
    ],
-   "listed_at": "2026-12-27T03:55:15.613777+05:30"
+   "listed_at": "2026-12-27T03:55:15.613777+05:30",
+   "picked_at": "2026-12-27T04:35:24.006819+05:30"
   },
   "Cc8b76f7": {
    "id": "Cc8b76f7",
@@ -792,8 +798,34 @@
    ],
    "sent": false,
    "deadline": "2026-12-27T05:33:42.917476+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 6 of 10 by insights",
+    "ids": [
+     "Cb06b7bc",
+     "C52fe3c1",
+     "C9b52219",
+     "C87729db",
+     "C030bf7a",
+     "Cd86bb6f"
+    ],
+    "topics": {
+     "Cb06b7bc": "crime",
+     "C52fe3c1": "civic",
+     "C9b52219": "other",
+     "C87729db": "other",
+     "C030bf7a": "other",
+     "Cd86bb6f": "temple"
+    },
+    "at": "2026-12-27T04:35:24.006796+05:30"
+   },
+   "written": [
+    "C030bf7a",
+    "C52fe3c1",
+    "C87729db",
+    "C9b52219",
+    "Cb06b7bc",
+    "Cd86bb6f"
+   ]
   }
  },
  "retry": {
