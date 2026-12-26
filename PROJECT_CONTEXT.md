@@ -88,34 +88,34 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-26 | `fe0a0d3` | Picture library: two vision models must agree; switched on. New pictures: the check has free models left |
-| 2026-12-26 | `7a31533` | stories shared / Instagram pause |
-| 2026-12-26 | `7f314fc` | stories shared / Instagram pause |
-| 2026-12-26 | `5718af2` | powercut: notices written |
-| 2026-12-26 | `f9e5c5c` | stories shared / Instagram pause |
-| 2026-12-26 | `a54f32d` | pcpages: power cuts and news posted |
-| 2026-12-26 | `29cf9fc` | stories shared / Instagram pause |
-| 2026-12-26 | `9f8535d` | stories shared / Instagram pause |
-| 2026-12-26 | `e38b163` | stories shared / Instagram pause |
-| 2026-12-26 | `ca30888` | stories shared / Instagram pause |
-| 2026-12-26 | `62bec91` | autofix: corrected held news |
-| 2026-12-26 | `b21daf9` | stories shared / Instagram pause |
-| 2026-12-26 | `517beaf` | powercut: notices written |
-| 2026-12-26 | `8f3e829` | powercut: notices written |
-| 2026-12-26 | `0811e8d` | stories shared / Instagram pause |
-| 2026-12-26 | `e16cf69` | stories shared / Instagram pause |
-| 2026-12-26 | `8e36e72` | pcpages: power cuts and news posted |
-| 2026-12-26 | `ae54fe6` | stories shared / Instagram pause |
-| 2026-12-26 | `1ad597f` | stories shared / Instagram pause |
-| 2026-12-26 | `2238c5d` | stories shared / Instagram pause |
-| 2026-12-26 | `91f4219` | stories shared / Instagram pause |
-| 2026-12-26 | `cde6feb` | powercut: notices written |
-| 2026-12-26 | `d2e54a9` | stories shared / Instagram pause |
-| 2026-12-26 | `41f650b` | stories shared / Instagram pause |
-| 2026-12-26 | `ecf800c` | autofix: corrected held news |
-| 2026-12-26 | `62110ae` | stories shared / Instagram pause |
-| 2026-12-26 | `55cf0a8` | stories shared / Instagram pause |
-| 2026-12-26 | `d624ba1` | pcpages: power cuts and news posted |
-| 2026-12-26 | `3f3d79f` | stories shared / Instagram pause |
-| 2026-12-26 | `fae0280` | stories shared / Instagram pause |
+| 2026-12-26 | `e9c6ee2` | Picture library: opening picture per kind of news, one-day rest, private copy with a read-only key |
+| 2026-12-26 | `51cb839` | powercut: notices written |
+| 2026-12-26 | `a4a4d03` | stories shared / Instagram pause |
+| 2026-12-26 | `4ab00e7` | stories shared / Instagram pause |
+| 2026-12-26 | `a8052f6` | stories shared / Instagram pause |
+| 2026-12-26 | `acb88a1` | stories shared / Instagram pause |
+| 2026-12-26 | `fc00560` | stories shared / Instagram pause |
+| 2026-12-26 | `fa1f925` | stories shared / Instagram pause |
+| 2026-12-26 | `aa82d8c` | stories shared / Instagram pause |
+| 2026-12-26 | `d2ee912` | pcpages: power cuts and news posted |
+| 2026-12-26 | `d9af684` | powercut: notices written |
+| 2026-12-26 | `feb93e2` | stories shared / Instagram pause |
+| 2026-12-26 | `a045a65` | autofix: corrected held news |
+| 2026-12-26 | `83ef704` | facebook RN-712 |
+| 2026-12-26 | `64a2799` | posted RN-712 |
+| 2026-12-26 | `8981a13` | stories shared / Instagram pause |
+| 2026-12-26 | `030cb50` | pick: written and posted |
+| 2026-12-26 | `0ae6aa4` | pick: picked news saved |
+| 2026-12-26 | `d1f996a` | stories shared / Instagram pause |
+| 2026-12-26 | `05b9c15` | stories shared / Instagram pause |
+| 2026-12-26 | `0c51f3f` | pick: picked news saved |
+| 2026-12-26 | `882a406` | pick: list sent |
+| 2026-12-26 | `39513f8` | stories shared / Instagram pause |
+| 2026-12-26 | `af14e3b` | stories shared / Instagram pause |
+| 2026-12-26 | `9005b89` | stories shared / Instagram pause |
+| 2026-12-26 | `496a02e` | pcpages: power cuts and news posted |
+| 2026-12-26 | `f45b602` | powercut: notices written |
+| 2026-12-26 | `86b1d73` | stories shared / Instagram pause |
+| 2026-12-26 | `f5bb64e` | stories shared / Instagram pause |
+| 2026-12-26 | `15ed976` | autofix: corrected held news |
 <!-- recent-changes:end -->
