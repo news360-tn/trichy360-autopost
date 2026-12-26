@@ -587,7 +587,11 @@ def pictures(row, story, work):
             import collect
             import imagegen
             from PIL import Image
-            data = imagegen.generate((collect.STYLE + scenes[0])[:1800], seed=int(time.time()) % 10 ** 6, free_only=True)
+            import imagelib      # owner 26 Dec: this reel has one picture - a ready one of the library where it shows this news very closely, else a new one
+            page = row["story_id"].split("-")[0] + " 360"
+            name, data = imagelib.plan(row.get("headline_ta"), row.get("headline_en"), page, 1, cover=True).get(0) or ("", None)
+            if data is None:
+                data = imagegen.generate((collect.STYLE + scenes[0])[:1800], seed=int(time.time()) % 10 ** 6, free_only=True)
             work.mkdir(parents=True, exist_ok=True)
             raw = work / "ai1.png"
             raw.write_bytes(data)
@@ -597,6 +601,8 @@ def pictures(row, story, work):
                 im = im.resize((round(im.width * f), round(im.height * f)), Image.LANCZOS)
             dst = work / "img1.jpg"
             im.save(dst, "JPEG", quality=95)
+            if name:
+                imagelib.mark(name, page)
             row["images"] = json.dumps(["ai-picture#ai"])      # post.ai_pictures: the 'AI Illustration' label
             return [dst]
         except Exception as e:

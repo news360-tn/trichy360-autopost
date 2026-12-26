@@ -46,6 +46,7 @@ jobs:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       GH_REPO: ${{ github.repository }}
       AUTO_IMAGES: "1"      # a picture that could not be made now is made by the posting job
+      IMAGE_LIBRARY: "0"      # this job saves no records, so the 3-day rest of a library picture could not be kept
       BUDGET_MIN: "30"
     steps:
       - uses: actions/checkout@v5

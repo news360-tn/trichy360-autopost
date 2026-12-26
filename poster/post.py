@@ -4655,6 +4655,9 @@ def auto_images():
         sid = r["story_id"]
         try:
             urls = []
+            import imagelib      # owner 26 Dec: a ready picture of the library only where one shows this news very closely; the rest is made new, as before
+            ready = imagelib.plan(r.get("headline_ta"), r.get("headline_en"), r.get("post_to"), len(prompts),
+                                  taken=[int(k) - 1 for k in {**kept["urls"], **kept["files"]}])
             for k, pr in enumerate(prompts, 1):
                 if kept["urls"].get(str(k)):      # owner 14 Dec: uploaded in an earlier run (its setImages failed) - the same link again
                     urls.append(kept["urls"][str(k)])
@@ -4664,6 +4667,8 @@ def auto_images():
                 if old and old.is_file():      # owner 14 Dec: made in an earlier run, no host took it then - uploaded now, not made again
                     f.write_bytes(old.read_bytes())
                     log("picture", k, "of", sid, "made in an earlier run - uploaded again, not made again")
+                elif k - 1 in ready:
+                    f.write_bytes(ready[k - 1][1])
                 else:
                     data = None
                     last_err = None
@@ -4697,6 +4702,8 @@ def auto_images():
                     raise
                 kept["urls"][str(k)] = u
                 kept["files"].pop(str(k), None)
+                if k - 1 in ready:
+                    imagelib.mark(ready[k - 1][0], r.get("post_to"))
                 urls.append(u)
             bridge_must("setImages", {"row": r["row"], "story_id": sid, "images": urls})      # owner 14 Dec: not saved -> kept for the next run, never dropped
             autoimg_drop(sid)

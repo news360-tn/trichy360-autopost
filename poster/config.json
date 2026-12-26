@@ -121,6 +121,16 @@
     "share_line": "📤 திருச்சியில் இருக்கும் உங்கள் நண்பர்களுக்கு இந்த செய்தியை Share செய்யுங்கள்",
     "keywords_max_chars": 120
   },
+  "image_library": {
+    "note": "owner 26 Dec: ready-made pictures shared by all pages. One is used only when the vision check gives it min_match or more out of 100 for this news; the same page gets the same picture again only after rest_days. The cover is always new. Everything else is made new as before. on: false = the library is not used",
+    "on": false,
+    "url": "https://raw.githubusercontent.com/news360-tn/news360-autopost/library-pictures",
+    "pictures_url": "https://github.com/news360-tn/news360-autopost/releases/download",
+    "max_per_reel": 2,
+    "new_cover": true,
+    "rest_days": 3,
+    "min_match": 90
+  },
   "free_images": {
     "note": "owner 13 Nov (new pages): 2 pictures per reel - the news article's own photos first (vision-checked: this news, a real photo, not a file photo); one usable photo -> the second picture is a closer crop of it; none -> 2 AI pictures from the free services (FAL only when all fail)",
     "cloudflare_for_writing": false,

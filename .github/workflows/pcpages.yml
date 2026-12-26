@@ -101,6 +101,7 @@ jobs:
         run: |
           git config user.name "news360-bot"; git config user.email "news360-bot@users.noreply.github.com"
           [ -d poster/pcpages_state ] && git add -f poster/pcpages_state
+          if [ -f research_free/archive/library_used.json ]; then git add -f research_free/archive/library_used.json; fi
           for f in poster/prebuilt/_direct_madurai.json poster/prebuilt/_direct_ranipet.json poster/prebuilt/_direct_kallakurichi.json; do [ -f "$f" ] && git add -f "$f"; done
           git diff --cached --quiet || git commit -qm "pcpages: power cuts and news posted" || true
           bash tools/push_state.sh || true

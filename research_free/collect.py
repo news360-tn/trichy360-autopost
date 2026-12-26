@@ -1038,8 +1038,14 @@ def make_images(group, log=None):
                 log.append(f"earlier picture reused for '{sid}' (matching news)")
             continue
         try:
+            import imagelib      # owner 26 Dec: a ready picture of the library only where one shows this news very closely; the rest is made new, as before
+            ready = imagelib.plan(st.get("tamil_headline"), st.get("english_headline"), st.get("post_to"), len(prompts))
             urls = []
             for n_, pr0 in enumerate(prompts):
+                if n_ in ready:
+                    urls.append(ai_link(_upload_image(ready[n_][1])))
+                    imagelib.mark(ready[n_][0], st.get("post_to"))
+                    continue
                 pr = (STYLE + pr0)[:1800]
                 try:
                     data = imagegen.generate(pr, seed=random.randint(1, 10**6))      # free first (Cloudflare, Pollinations, NVIDIA); only then FAL

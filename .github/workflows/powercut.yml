@@ -99,7 +99,7 @@ jobs:
         run: |
           git config user.name "news360-bot"; git config user.email "bot@users.noreply.github.com"
           python research_free/powercut.py remember || true      # owner 11 Nov: the writer's refusals are kept for later checks
-          for f in research_free/archive/powercut_state.json research_free/results/powercut.log research_free/results/powercut_write.log research_free/results/autofix_powercut.log poster/fixed; do [ -e "$f" ] && git add -f "$f"; done; true      # owner 2 Nov (review): one missing file made the whole add fail - the state was never saved
+          for f in research_free/archive/powercut_state.json research_free/archive/library_used.json research_free/results/powercut.log research_free/results/powercut_write.log research_free/results/autofix_powercut.log poster/fixed; do [ -e "$f" ] && git add -f "$f"; done; true      # owner 2 Nov (review): one missing file made the whole add fail - the state was never saved
           git commit -qm "powercut: notices written" || true
           bash tools/push_state.sh || true
       - name: Daily power-cut report (one e-mail a day, the first run after 8:30 PM IST)
@@ -177,7 +177,7 @@ jobs:
             python -u research_free/powercut.py rewrite 2>&1 | tee -a research_free/results/powercut.log || true
             if [ -s research_free/results/powercut_urls.txt ]; then
               urls=$(tr '\n' ' ' < research_free/results/powercut_urls.txt)
-              PICK_ONLY=1 COLLECT_MODE=both WRITE_STORIES=1 AUTO_IMAGES=1 WRITE_WORKERS=2 BUDGET_MIN=12 FRESH_DAYS=2 DAILY_CAP=1000 \
+              IMAGE_LIBRARY=0 PICK_ONLY=1 COLLECT_MODE=both WRITE_STORIES=1 AUTO_IMAGES=1 WRITE_WORKERS=2 BUDGET_MIN=12 FRESH_DAYS=2 DAILY_CAP=1000 \
                 MANUAL_URL="$urls" MAX_STORIES="$(echo $urls | wc -w)" python -u research_free/collect.py >> research_free/results/powercut_write.log 2>&1 || true
               tail -8 research_free/results/powercut_write.log
             fi
