@@ -203,7 +203,7 @@ def test_dedupe_against_any_page_and_trichy(monkeypatch):
     a = make_art(1, "மதுரையில் லாரி மோதி இருவர் பலி")
     rows = [{"source": a["url"] + "?utm_source=x", "headline_ta": "x", "researched": None}]
     assert N.is_posted(a["url"], a["title"], rows)
-    rows = [{"source": "https://other/x", "headline_ta": "மதுரையில் லாரி மோதி இருவர் பலி", "researched": at(7).isoformat()}]
+    rows = [{"source": "https://other/x", "headline_ta": "மதுரையில் லாரி மோதி இருவர் பலி", "researched": datetime.datetime.now(IST).isoformat()}]      # today: a fixed date gets too old for the same-news check
     assert N.is_posted("https://www.dinamani.com/x", a["title"], rows)
     assert not N.is_posted("https://www.dinamani.com/y", a["title"], [{"source": "https://z", "headline_ta": "வேறு செய்தி கோவை", "researched": None}])
     # recent_rows reads the news of EVERY power-cut page and the Trichy records
