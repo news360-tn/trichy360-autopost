@@ -89,6 +89,12 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-26 | `46f2789` | Rasipalan and gold reels: bigger words, the panchangam times side by side, the gold rates on screen from the first frame |
+| 2026-12-26 | `1d153fb` | stories shared / Instagram pause |
+| 2026-12-26 | `23b5f82` | stories shared / Instagram pause |
+| 2026-12-26 | `2b72e6d` | powercut: notices written |
+| 2026-12-26 | `d037b39` | stories shared / Instagram pause |
+| 2026-12-26 | `cf5b146` | stories shared / Instagram pause |
 | 2026-12-26 | `37c2cb7` | First comment and end card: 'news video link' instead of 'Reel link' |
 | 2026-12-26 | `1282468` | stories shared / Instagram pause |
 | 2026-12-26 | `f029fb0` | Rasipalan: whole sentences only, one lucky list for cover, voice and caption, cards inside the mat, long names fit; Pudukottai notice page address |
@@ -113,10 +119,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-26 | `a0a6201` | stories shared / Instagram pause |
 | 2026-12-26 | `288397f` | stories shared / Instagram pause |
 | 2026-12-26 | `14eab68` | stories shared / Instagram pause |
-| 2026-12-26 | `0a0043a` | stories shared / Instagram pause |
-| 2026-12-26 | `904974c` | pcpages: power cuts and news posted |
-| 2026-12-26 | `c755d04` | stories shared / Instagram pause |
-| 2026-12-26 | `2807502` | stories shared / Instagram pause |
-| 2026-12-26 | `f3cac84` | powercut: notices written |
-| 2026-12-26 | `e84cc33` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
