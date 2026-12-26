@@ -95,7 +95,8 @@
    "category": "குற்றம்",
    "score": 6.7,
    "power_cut": false,
-   "listed_at": "2026-12-26T22:09:38.872213+05:30"
+   "listed_at": "2026-12-26T22:09:38.872213+05:30",
+   "picked_at": "2026-12-26T22:11:15.255177+05:30"
   },
   "C5bf26ab": {
    "id": "C5bf26ab",
@@ -107,7 +108,8 @@
    "category": "ஆன்மிகம்",
    "score": 4.4,
    "power_cut": false,
-   "listed_at": "2026-12-26T22:09:38.872213+05:30"
+   "listed_at": "2026-12-26T22:09:38.872213+05:30",
+   "picked_at": "2026-12-26T22:11:15.255181+05:30"
   }
  },
  "rounds": {
@@ -674,8 +676,22 @@
    ],
    "sent": false,
    "deadline": "2026-12-26T23:09:38.872213+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 2 of 2 by insights",
+    "ids": [
+     "C9b52219",
+     "C5bf26ab"
+    ],
+    "topics": {
+     "C9b52219": "other",
+     "C5bf26ab": "temple"
+    },
+    "at": "2026-12-26T22:11:15.255167+05:30"
+   },
+   "written": [
+    "C5bf26ab",
+    "C9b52219"
+   ]
   }
  },
  "retry": {
