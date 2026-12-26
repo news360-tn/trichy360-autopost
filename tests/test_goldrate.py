@@ -58,5 +58,20 @@ class Compare(unittest.TestCase):
         self.assertIn("மாற்றமில்லை", cap)
 
 
+class BigJump(unittest.TestCase):
+    """15 Dec: every page showed 22K 11,225 at 09:43 (real rate 11,725); a -4.7 % day must wait for a second read"""
+    HIST = [{"date": "2026-12-14", "g22": 11775, "g24": 12846}]
+
+    def test_15dec_value_is_held(self):
+        self.assertTrue(G.suspicious(self.HIST, date(2026, 12, 15), {"g22": 11225, "g24": 12246}))
+
+    def test_normal_moves_pass(self):
+        self.assertFalse(G.suspicious(self.HIST, date(2026, 12, 15), {"g22": 11725, "g24": 12791}))
+        self.assertFalse(G.suspicious([{"date": "2026-11-19", "g22": 11980}], date(2026, 11, 20), {"g22": 11750}))      # -1.9 %
+
+    def test_no_history_passes(self):
+        self.assertFalse(G.suspicious([], date(2026, 12, 15), {"g22": 11225}))
+
+
 if __name__ == "__main__":
     unittest.main()

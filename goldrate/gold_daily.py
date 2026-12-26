@@ -411,6 +411,18 @@ def previous(hist, day, key):
     return (rows[-1][key], date.fromisoformat(rows[-1]["date"])) if rows else (None, None)
 
 
+JUMP_PCT = float(os.environ.get("GOLD_JUMP_PCT", "3.5") or 3.5)      # biggest one-day move seen since Nov was 3.9 %
+JUMP_RECHECK_S = int(os.environ.get("GOLD_JUMP_RECHECK_S", "600") or 600)
+
+
+def suspicious(hist, day, gold):
+    """True when the 22K rate moved more than JUMP_PCT % from the last saved day: the rate pages can show a wrong value for a
+    few minutes (15 Dec: all pages showed 11,225 at 09:43, the real rate was 11,725), so such a rate is posted only when it is
+    still the same on a later read"""
+    prev, _ = previous(hist, day, "g22")
+    return bool(prev and gold and abs(gold["g22"] - prev) / prev * 100 > JUMP_PCT)
+
+
 def week(hist, day, key, today_val):
     """the last 7 days for the chart: a day with no saved rate (e.g. Sunday) keeps the day before's rate"""
     have = {h["date"]: h[key] for h in hist if h.get(key)}
@@ -657,11 +669,20 @@ def main():
             log(f"too early ({int(wait // 60)} min before the rate time) - ending; the watchdog starts the real run on time")
             return 0
         time.sleep(max(0, wait))
+    suspect = None      # (22K rate, time first seen) of a rate that jumped from yesterday
     while True:
         log("reading today's rate")
         got = sources.collect(day, log)
         gold, silver = got["gold"], got["silver"]
         t = datetime.now(IST)
+        if gold and suspicious(load_history(), day, gold) and not FORCE_DATE:
+            if suspect and suspect[0] == gold["g22"] and time.time() - suspect[1] >= JUMP_RECHECK_S:
+                log(f"22K ₹{gold['g22']} is a big move from yesterday but unchanged on a later read - accepted")
+            else:
+                if not suspect or suspect[0] != gold["g22"]:
+                    suspect = (gold["g22"], time.time())
+                log(f"22K ₹{gold['g22']} is a big move from yesterday - waiting for the same rate on a later read")
+                gold = None
         if gold and (silver or FORCE_DATE or t >= clock(SILVER_WAIT_UNTIL, day)):
             break
         if FORCE_DATE or t >= clock(GIVE_UP_AT, day):
