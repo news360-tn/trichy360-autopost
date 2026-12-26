@@ -28,7 +28,7 @@ def test_sensitive_news_gets_the_comment(head):
     m = post.source_comment(row(head))
     lines = m.split("\n")
     assert lines[0].startswith("📰 Source: ") and lines[1].startswith("📅 Date: ") and lines[2] == "" and lines[3] == "🔗 " + LINK
-    assert m.endswith("✉️ திருத்தம் / Update / நீக்கம் வேண்டுமா?\nReel link + உங்கள் கோரிக்கையை ஒரே DM-ல் அனுப்புங்கள்.")
+    assert m.endswith("✉️ திருத்தம் / Update / நீக்கம் வேண்டுமா?\nநியூஸ் வீடியோ லிங்க் + உங்கள் கோரிக்கையை ஒரே DM-ல் அனுப்புங்கள்.")
     assert post.is_source_comment(m)
 
 
@@ -56,7 +56,7 @@ def test_the_end_card(head, box, sorrow):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "reel"))
     import reel4
     spec = {"dm_box": post.is_sensitive(post.comment_kind(row(head))), "mourn": post.mourns(row(head)), "hook": [head]}
-    assert ("Reel link" in reel4.end_box(spec)) is box and ("இரங்கல்" in reel4.end_ask(spec)) is sorrow
+    assert ("நியூஸ் வீடியோ லிங்க்" in reel4.end_box(spec)) is box and ("இரங்கல்" in reel4.end_ask(spec)) is sorrow
 
 
 def test_caption_source_above_the_hashtags_and_the_apply_link_first():

@@ -110,7 +110,7 @@ def end_box(spec):
     never on the news pages, never on a power cut"""
     if not (spec or {}).get("dm_box"):
         return ""
-    return '<div class="dis"><b>திருத்தம் / Update / நீக்கம்?</b><span>Reel link + கோரிக்கையை DM செய்யுங்கள்</span></div>'
+    return '<div class="dis"><b>திருத்தம் / Update / நீக்கம்?</b><span>நியூஸ் வீடியோ லிங்க் + கோரிக்கையை<br>DM செய்யுங்கள்</span></div>'
 
 
 def card_for(fact):

@@ -2644,7 +2644,7 @@ def comment_kind(row):
 # source, date, link, one line for its kind of news - a blank line between the parts. Only sensitive news (SENSITIVE_KINDS and a sexual
 # offence) also says how to ask for a correction, an update or a removal (COMMENT_DM). Never "based on media reports", never a promise.
 SOURCE_COMMENT = "📰 Source: {paper}\n📅 Date: {date}\n\n🔗 {link}\n\n{purpose}"
-COMMENT_DM = "✉️ திருத்தம் / Update / நீக்கம் வேண்டுமா?\nReel link + உங்கள் கோரிக்கையை ஒரே DM-ல் அனுப்புங்கள்."
+COMMENT_DM = "✉️ திருத்தம் / Update / நீக்கம் வேண்டுமா?\nநியூஸ் வீடியோ லிங்க் + உங்கள் கோரிக்கையை ஒரே DM-ல் அனுப்புங்கள்."
 SENSITIVE_KINDS = {"death", "crime", "court", "safety", "politics"}
 NOT_GUILTY = "⚖️ நிரூபிக்கப்படும் வரை குற்றம் சாட்டப்பட்டவர்கள்\nகுற்றவாளிகள் அல்ல."      # crime, and a death with someone accused (not convicted)
 RESPECT = "🙏 அனைவரின் உணர்வுகளையும் மதிக்கிறோம்.\nஉள்ளூர் மக்களுக்குச் செய்தி சேர்ப்பதே எங்கள் நோக்கம்."
