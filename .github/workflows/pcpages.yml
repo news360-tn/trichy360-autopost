@@ -38,6 +38,7 @@ jobs:
       FB_PAGE_ID_KALLAKURICHI: ${{ secrets.FB_PAGE_ID_KALLAKURICHI }}
       FB_TOKEN_KALLAKURICHI: ${{ secrets.FB_TOKEN_KALLAKURICHI }}
       SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
+      LIBRARY_KEY: ${{ secrets.LIBRARY_KEY }}      # read-only key of the private picture library
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}      # owner 22 Dec: the news writer (research_free/llm.py), free models first
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}      # paid Claude only when every free model failed

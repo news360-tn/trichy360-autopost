@@ -55,6 +55,7 @@ env:
   FAL_KEY: ${{ secrets.FAL_KEY }}      # paid pictures ONLY when no free source made one
   TOGETHER_API_KEY: ${{ secrets.TOGETHER_API_KEY }}
   POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
+  LIBRARY_KEY: ${{ secrets.LIBRARY_KEY }}      # read-only key of the private picture library
   GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # picture check: does the AI image show the news?
   SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}      # owner 30 Oct: free writers (skipped until the key is set)
   FB_PAGE_ID_TRICHY: ${{ secrets.FB_PAGE_ID_TRICHY }}      # owner 2 Nov: the same posts also go to the Facebook page
@@ -216,6 +217,7 @@ jobs:
     env:
       TA_MODEL: ${{ github.workspace }}/reel/models/ta
       SLOT_MIN: ${{ matrix.slot }}
+      LIBRARY_KEY: ${{ secrets.LIBRARY_KEY }}      # read-only key of the private picture library
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       WEBSITE_INGEST_KEY: ${{ secrets.WEBSITE_INGEST_KEY }}      # owner 22 Nov: posted stories also go to the 7-district website (nothing happens until the secret is added)
       SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}      # owner 30 Oct: free writers (skipped until the key is set)

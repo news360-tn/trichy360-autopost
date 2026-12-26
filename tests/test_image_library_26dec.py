@@ -1,5 +1,5 @@
-"""owner 26 Dec: a ready picture of the shared library is used only when it shows this news very closely (90+ of 100), the same page rests it
-for 3 days, the cover is always new, and any problem with the library leaves the normal flow exactly as it was."""
+"""owner 26 Dec: a ready picture of the shared library is used only when it shows this news very closely (90+ of 100), the same page does
+not use it twice on one day (rest_days 1), the first picture is an opening picture of the kind of news or new, and any problem with the library leaves the normal flow exactly as it was."""
 import datetime
 import json
 import os
@@ -75,10 +75,10 @@ def test_words_of_another_news_never_reach_the_check(lib):
     assert imagelib.candidates(cfg, "மாநகராட்சி கூட்டம்", [PAGE]) == []
 
 
-def test_same_page_rests_three_days_other_page_does_not(lib, monkeypatch):
+def test_same_page_not_twice_on_one_day_other_page_may(lib, monkeypatch):
     marks(monkeypatch, {"tomato_1.jpg": 99})
     today = imagelib._today()
-    for days, free in ((0, False), (2, False), (3, True)):
+    for days, free in ((0, False), (1, True), (2, True)):
         (lib / "used.json").write_text(json.dumps({f"{PAGE}|tomato_1.jpg": (today - datetime.timedelta(days=days)).isoformat(),
                                                    f"{PAGE}|tomato_2.jpg": today.isoformat()}))
         assert bool(imagelib.plan(TA, EN, POST_TO, 3)) is free, days
@@ -207,9 +207,91 @@ def test_the_posting_job_mixes_library_and_new(lib, monkeypatch):
 
 def test_settings_and_saved_records():
     c = json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))["image_library"]
-    assert c["min_match"] >= 90 and c["rest_days"] == 3 and c["max_per_reel"] == 2 and c["new_cover"] is True and c["url"].startswith("https://")
+    assert c["min_match"] >= 90 and c["rest_days"] == 1 and c["max_per_reel"] == 2 and c["new_cover"] is True and c["url"].startswith("https://")
+    assert c["themes"] is True and c["theme_match"] >= 75 and c["repo"] == "news360-tn/news360-library"
     flows = ROOT / ".github" / "workflows"
     for name in ("post.yml", "powercut.yml"):      # research_free.yml and write_stories.yml save the whole archive folder
         assert "research_free/archive/library_used.json" in (flows / name).read_text(encoding="utf-8")
+    for f in flows.glob("*.yml"):      # every job that can take a library picture has the key of the private copy beside the vision key
+        t = f.read_text(encoding="utf-8")
+        if f.name in ("post.yml", "powercut.yml", "research_free.yml", "write_stories.yml", "pcpages.yml", "library_check.yml"):
+            assert t.count("LIBRARY_KEY: ${{ secrets.LIBRARY_KEY }}") == t.count("GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}") > 0, f.name
     assert 'IMAGE_LIBRARY: "0"' in (flows / "backend_news.yml").read_text(encoding="utf-8")
     assert os.path.basename(imagelib.USED_FILE) == "library_used.json"
+
+
+# ---- the opening picture of the kind of news (owner 26 Dec) and the private copy ----
+
+@pytest.mark.parametrize("headline, kind", [
+    ("ராசிபுரத்தில் நகை திருடிய 2 பேர் கைது", "theft"), ("இளைஞரைத் தாக்கிய 3 பேர் கைது", "arrest"), ("ஏலச்சீட்டு மோசடி: தம்பதி கைது", "fraud_arrest"),
+    ("ரூ.50 லட்சம் ஏலச்சீட்டு மோசடி", "fraud"), ("லஞ்சம் வாங்கிய விஏஓ கைது", "bribe"), ("கஞ்சா விற்ற இருவர் கைது", "drugs"),
+    ("லாரி மோதி இளைஞர் பலி", "accident"), ("மாரியம்மன் கோயில் தேரோட்டம் கோலாகலம்", "temple"), ("கோயில் உண்டியல் உடைத்து கொள்ளை", "theft"),
+    ("நெல் சாகுபடி: விவசாயிகள் மகிழ்ச்சி", "farming"), ("விவசாயிகள் ஆர்ப்பாட்டம்", "protest"), ("முட்டை விலை உயர்வு", "business"),
+    ("பள்ளி மாணவர் விபத்தில் பலி", "accident"), ("கொலை வழக்கில் ஆயுள் தண்டனை", "court"), ("மூதாட்டி கொலை: போலீசார் விசாரணை", "murder"), ("இன்றைய சிந்தனை", "")])
+def test_the_kind_of_news_comes_from_the_headline(headline, kind):
+    assert (imagelib.kinds(headline) or ("",))[0] == kind
+
+
+@pytest.fixture
+def themes(lib, monkeypatch):
+    cat = json.loads((lib / "catalog.json").read_text(encoding="utf-8"))
+    for i in (1, 2, 3):
+        cat["pictures"].append({"file": f"th_business_{i}.jpg", "group": "th_business", "theme": "business", "must": [], "never": "", "pages": "all"})
+        for d in ("pictures", "thumbs"):
+            (lib / d / f"th_business_{i}.jpg").write_bytes(jpg(d[0] + f"th_business_{i}.jpg"))
+    (lib / "catalog.json").write_text(json.dumps(cat), encoding="utf-8")
+    monkeypatch.setattr(imagelib, "settings", lambda: {**imagelib.DEFAULTS, "on": True, "themes": True})
+    return lib
+
+
+def test_the_first_picture_is_an_opening_picture_and_changes(themes, monkeypatch):
+    marks(monkeypatch, {"tomato_1.jpg": 95, "th_business_1.jpg": 80, "th_business_2.jpg": 74, "th_business_3.jpg": 90})
+    got = imagelib.plan(TA, EN, POST_TO, 3)
+    assert names(got) == {1: "tomato_1.jpg", 0: "th_business_1.jpg"}      # each one that suits gets its turn; 74 does not suit
+    imagelib.mark("th_business_1.jpg", POST_TO)
+    assert names(imagelib.plan(TA, EN, POST_TO, 3))[0] == "th_business_3.jpg"
+    imagelib.mark("th_business_3.jpg", POST_TO)
+    assert 0 not in imagelib.plan(TA, EN, POST_TO, 3)      # all used today: the first picture is made new
+    assert names(imagelib.plan(TA, EN, "Elsewhere 360", 3))[0] in ("th_business_1.jpg", "th_business_3.jpg")
+    assert 0 not in imagelib.plan(TA, EN, "Elsewhere 360", 3, taken=[0])      # made in an earlier run
+
+
+def test_opening_pictures_never_come_in_a_wrong_place(themes, monkeypatch):
+    marks(monkeypatch, {f"th_business_{i}.jpg": 99 for i in (1, 2, 3)})
+    assert set(imagelib.plan(TA, EN, POST_TO, 3)) == {0}
+    assert imagelib.plan("தக்காளி விலை: கடை உரிமையாளர் கொலை", EN, POST_TO, 3) == {}      # another kind of news: no picture of that kind here
+    assert imagelib.plan("மின்தடை: தக்காளி விலை சரிவு", EN, POST_TO, 3) == {}
+    monkeypatch.setattr(imagelib, "settings", lambda: {**imagelib.DEFAULTS, "on": True})      # themes off
+    assert imagelib.plan(TA, EN, POST_TO, 3) == {}
+
+
+def test_the_private_copy_is_read_first_then_the_public_one(themes, monkeypatch, tmp_path_factory):
+    import subprocess
+    repo = tmp_path_factory.mktemp("private")
+    for d in ("pictures", "thumbs"):
+        (repo / d).mkdir()
+        for f in (themes / d).glob("*.jpg"):
+            (repo / d / f.name).write_bytes(jpg("own" + d[0] + f.name))
+    (repo / "catalog.json").write_text((themes / "catalog.json").read_text(encoding="utf-8"), encoding="utf-8")
+    git = ["git", "-C", str(repo), "-c", "user.name=t", "-c", "user.email=t@example.com"]
+    for a in (["init", "-q"], ["add", "-A"], ["commit", "-qm", "x"]):
+        subprocess.run(git + a, check=True)
+    public = []
+
+    def get(url, timeout):
+        public.append(url)
+        f = themes / ("/".join(url.split("/")[-2:]) if "thumbs" in url else url.rsplit("/", 1)[1])
+        return mock.Mock(content=f.read_bytes() if f.is_file() else jpg("pub"), raise_for_status=lambda: None)
+    monkeypatch.delenv("IMAGE_LIBRARY_DIR")
+    monkeypatch.setenv("LIBRARY_KEY", "test")
+    monkeypatch.setattr(imagelib, "settings", lambda: {**imagelib.DEFAULTS, "on": True, "themes": True, "repo": "a/b", "url": "https://x/b", "pictures_url": "https://y/d"})
+    monkeypatch.setattr(imagelib.requests, "get", get)
+    monkeypatch.setattr(imagelib, "scores", lambda thumbs, *a: [99] * len(thumbs))
+    monkeypatch.setattr(imagelib, "_PRIVATE", [repo])
+    got = imagelib.plan(TA, EN, POST_TO, 3)
+    assert set(got) == {0, 1, 2} and all(b"ownp" in v[1] for v in got.values()) and public == []
+    monkeypatch.setattr(imagelib, "_ROWS", [])
+    monkeypatch.setattr(imagelib, "_PRIVATE", [None])      # not opened: the public copy
+    assert set(imagelib.plan(TA, EN, POST_TO, 3)) == {0, 1, 2} and public
+    monkeypatch.delenv("LIBRARY_KEY")
+    assert imagelib._private({"repo": "a/b"}) is None

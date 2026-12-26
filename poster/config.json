@@ -122,14 +122,17 @@
     "keywords_max_chars": 120
   },
   "image_library": {
-    "note": "owner 26 Dec: ready-made pictures shared by all pages. One is used only when two vision models both give it min_match or more out of 100 for this news; the same page gets the same picture again only after rest_days. The cover is always new. Everything else is made new as before. on: false = the library is not used",
+    "note": "owner 26 Dec: ready-made pictures shared by all pages. One is used only when two vision models both give it min_match or more out of 100 for this news; the same page gets the same picture again only after rest_days. The first picture is an opening picture of the kind of news (themes: true) that two models find suitable (theme_match), used once a day per page, else it is new. repo = the private copy (secret LIBRARY_KEY), read first; url / pictures_url = the public copy. Everything else is made new as before. on: false = the library is not used",
     "on": true,
     "url": "https://raw.githubusercontent.com/news360-tn/news360-autopost/library-pictures",
     "pictures_url": "https://github.com/news360-tn/news360-autopost/releases/download",
     "max_per_reel": 2,
     "new_cover": true,
-    "rest_days": 3,
-    "min_match": 90
+    "rest_days": 1,
+    "min_match": 90,
+    "themes": true,
+    "theme_match": 75,
+    "repo": "news360-tn/news360-library"
   },
   "free_images": {
     "note": "owner 13 Nov (new pages): 2 pictures per reel - the news article's own photos first (vision-checked: this news, a real photo, not a file photo); one usable photo -> the second picture is a closer crop of it; none -> 2 AI pictures from the free services (FAL only when all fail)",
