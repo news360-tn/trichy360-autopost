@@ -1,5 +1,5 @@
 {
- "last_end": "2026-12-27T03:55:15.613777+05:30",
+ "last_end": "2026-12-27T04:33:42.917476+05:30",
  "pool": {
   "C0d12c00": {
    "id": "C0d12c00",
@@ -52,8 +52,7 @@
    "score": 6.7,
    "power_cut": false,
    "listed_at": "2026-12-26T22:09:38.872213+05:30",
-   "writer_retries": 2,
-   "refused": "not filed: all free models failed: no free model answered: groq allam-2-7b: prompt ~24799 tokens, model takes 4096 "
+   "writer_retries": 3
   },
   "Ca7effbb": {
    "id": "Ca7effbb",
@@ -67,8 +66,7 @@
    "power_cut": false,
    "late_listed": true,
    "listed_at": "2026-12-27T00:33:54.499101+05:30",
-   "writer_retries": 1,
-   "refused": "not filed: all free models failed: no free model answered: every model is paused (gemini/gemini-3.6-flash 21598s, g"
+   "writer_retries": 2
   },
   "C52fe3c1": {
    "id": "C52fe3c1",
@@ -84,9 +82,7 @@
     "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/26/%E0%AE%AE%E0%AE%BE%E0%AE%B0%E0%AE%BF%E0%AE%B8%E0%AF%8D-%E0%AE%B0%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D%E0%AE%B5%E0%AF%87-%E0%AE%AE%E0%AF%87%E0%AE%AE%E0%AF%8D%E0%AE%AA%E0%AE%BE%E0%AE%B2%E0%AE%AE%E0%AF%8D-%E0%AE%AA%E0%AE%BF%E0%AE%AA%E0%AF%8D-15-%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AF%81%E0%AE%B3%E0%AF%8D-%E0%AE%A4%E0%AE%BF%E0%AE%B1%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AF%81"
    ],
    "listed_at": "2026-12-27T00:33:54.499101+05:30",
-   "writer_retries": 1,
-   "picked_at": "2026-12-27T03:58:22.836696+05:30",
-   "refused": "not filed: all free models failed: no usable answer from the models; claude: anthropic 400 Your credit balance is t"
+   "writer_retries": 2
   },
   "Cb06b7bc": {
    "id": "Cb06b7bc",
@@ -99,8 +95,7 @@
    "score": 12.23,
    "power_cut": false,
    "listed_at": "2026-12-27T03:55:15.613777+05:30",
-   "picked_at": "2026-12-27T03:58:22.836692+05:30",
-   "refused": "not filed: all free models failed: no free model answered: every model is paused (gemini/gemini-3-flash-preview 215"
+   "writer_retries": 1
   },
   "C03bf7f8": {
    "id": "C03bf7f8",
@@ -113,8 +108,7 @@
    "score": 11.9,
    "power_cut": false,
    "listed_at": "2026-12-27T03:55:15.613777+05:30",
-   "picked_at": "2026-12-27T03:58:22.836698+05:30",
-   "refused": "not filed: all free models failed: no usable answer from the models; claude: anthropic 400 Your credit balance is t"
+   "writer_retries": 1
   },
   "C87729db": {
    "id": "C87729db",
@@ -127,7 +121,7 @@
    "score": 5.7,
    "power_cut": false,
    "listed_at": "2026-12-27T03:55:15.613777+05:30",
-   "refused": "not filed: all free models failed: no free model answered: every model is paused (gemini/gemini-3.6-flash 21598s, g"
+   "writer_retries": 1
   },
   "C545bc95": {
    "id": "C545bc95",
@@ -182,32 +176,6 @@
   }
  },
  "rounds": {
-  "2026-12-24_20": {
-   "window": [
-    "2026-12-24T19:52:36.660076+05:30",
-    "2026-12-24T20:33:58.175022+05:30"
-   ],
-   "ids": [
-    "C6a644e2",
-    "C45d4747",
-    "C26e4bba"
-   ],
-   "sent": false,
-   "deadline": "2026-12-24T21:33:58.175022+05:30",
-   "decided": {
-    "how": "automatic: top 2 of 1 by insights",
-    "ids": [
-     "C6a644e2"
-    ],
-    "topics": {
-     "C6a644e2": "civic"
-    },
-    "at": "2026-12-24T20:36:03.429907+05:30"
-   },
-   "written": [
-    "C6a644e2"
-   ]
-  },
   "2026-12-25_00": {
    "window": [
     "2026-12-24T20:33:58.175022+05:30",
@@ -803,6 +771,29 @@
     "C52fe3c1": "not filed: all free models failed: no usable answer from the models; claude: anthropic 400 Your credit balance is t",
     "Cb06b7bc": "not filed: all free models failed: no free model answered: every model is paused (gemini/gemini-3-flash-preview 215"
    }
+  },
+  "2026-12-27_04": {
+   "window": [
+    "2026-12-27T03:55:15.613777+05:30",
+    "2026-12-27T04:33:42.917476+05:30"
+   ],
+   "ids": [
+    "Cb06b7bc",
+    "C03bf7f8",
+    "Ca7effbb",
+    "C52fe3c1",
+    "C52b0570",
+    "C9b52219",
+    "C87729db",
+    "C545bc95",
+    "Cd86bb6f",
+    "C030bf7a",
+    "Cc8b76f7"
+   ],
+   "sent": false,
+   "deadline": "2026-12-27T05:33:42.917476+05:30",
+   "decided": null,
+   "written": []
   }
  },
  "retry": {
@@ -822,119 +813,6 @@
   }
  },
  "seen": {
-  "Gc307dde48e": "2026-12-24T16:33 D",
-  "G904b7287bb": "2026-12-24T16:33 D",
-  "Gc560cdadad": "2026-12-24T16:33 D",
-  "G2fcc67eab2": "2026-12-24T16:33 D",
-  "G34b45c638b": "2026-12-24T16:33 D",
-  "G4547cab714": "2026-12-24T16:33 D",
-  "G6cd102d7f9": "2026-12-24T16:33 D",
-  "G7a28e6b0d9": "2026-12-24T16:33 D",
-  "Ge2bbcd5973": "2026-12-24T16:33 D",
-  "G74607c4ac7": "2026-12-24T16:33 D",
-  "Gcd59c15217": "2026-12-24T16:33 D",
-  "G09c610d6b8": "2026-12-24T16:33 D",
-  "G4673dce811": "2026-12-24T16:33 D",
-  "G39355ddac5": "2026-12-24T16:33 D",
-  "Gdb1015ff03": "2026-12-24T16:33 D",
-  "Gf0949c7b1a": "2026-12-24T16:33 D",
-  "Gbf5507357b": "2026-12-24T16:33 D",
-  "G7a1efba115": "2026-12-24T16:33 D",
-  "G83bc2a0c29": "2026-12-24T16:33 D",
-  "Gfaa3e624d1": "2026-12-24T16:33 D",
-  "G159112df93": "2026-12-24T16:33 D",
-  "G0e5c0e0421": "2026-12-24T16:33 D",
-  "Gc5122fe52b": "2026-12-24T16:33 D",
-  "Gb2727cb319": "2026-12-24T16:33 D",
-  "G354a6b13d9": "2026-12-24T16:33 D",
-  "G563a078788": "2026-12-24T16:33 D",
-  "G3f127e2b13": "2026-12-24T16:33 D",
-  "Gee65c82f46": "2026-12-24T16:33 D",
-  "G88fc3eaaf3": "2026-12-24T16:33 D",
-  "Gece80f8c47": "2026-12-24T16:33 D",
-  "Gcc7a6d5d54": "2026-12-24T16:33 D",
-  "G2920c8fd7b": "2026-12-24T16:33 D",
-  "Gf8e206e088": "2026-12-24T16:33 D",
-  "G38b2fac990": "2026-12-24T16:33 D",
-  "G38e8ccef8b": "2026-12-24T16:33 D",
-  "G59ff1265df": "2026-12-24T16:33 D",
-  "Gd504cd816e": "2026-12-24T16:33 D",
-  "Gf54ca3fcc1": "2026-12-24T16:33 D",
-  "Gf390cc03f2": "2026-12-24T16:33 D",
-  "Gfc61d4550d": "2026-12-24T16:33 D",
-  "G789f1f2273": "2026-12-24T16:33 D",
-  "G61c77580f4": "2026-12-24T16:33 D",
-  "Ge206dd30c3": "2026-12-24T16:33 D",
-  "Gb1a94d64b5": "2026-12-24T16:33 D",
-  "Gc23224280e": "2026-12-24T16:33 D",
-  "G396c8daa9b": "2026-12-24T16:33 D",
-  "Gcc4f18634e": "2026-12-24T16:33 D",
-  "Gff403c31cc": "2026-12-24T16:33 D",
-  "Gb82b9606b3": "2026-12-24T16:33 D",
-  "Gc8a269ab97": "2026-12-24T16:33 D",
-  "G0089174ce2": "2026-12-24T16:33 D",
-  "G35b24fe0c1": "2026-12-24T16:33 D",
-  "G661057a647": "2026-12-24T16:33 D",
-  "G66aae88b87": "2026-12-24T16:33 D",
-  "G211f49bdcd": "2026-12-24T16:33 D",
-  "Ga560f615b7": "2026-12-24T16:33 D",
-  "G5c42c4ef16": "2026-12-24T16:33 D",
-  "Gd068cc4eb4": "2026-12-24T16:33 D",
-  "G1b1bad2f0d": "2026-12-24T16:33 D",
-  "G033eee71ab": "2026-12-24T16:33 D",
-  "Gc521c579bb": "2026-12-24T16:33 D",
-  "G75e6b4697a": "2026-12-24T16:33 D",
-  "G5b6aab9eca": "2026-12-24T16:33 D",
-  "G2e98b65c1c": "2026-12-24T16:33 D",
-  "G5ea27c58c1": "2026-12-24T16:33 D",
-  "G03c481b0b3": "2026-12-24T16:33 D",
-  "G67ec735c65": "2026-12-24T16:33 D",
-  "G99524b9812": "2026-12-24T16:33 D",
-  "Gb2a1a40d5c": "2026-12-24T16:33 D",
-  "Geabc41794a": "2026-12-24T16:33 D",
-  "Ga2a96b57f9": "2026-12-24T16:33 D",
-  "C89757d5": "2026-12-24T16:33 published before this window",
-  "Cbd32094": "2026-12-24T16:33 published before this window",
-  "C67c2a03": "2026-12-24T16:33 already posted",
-  "C7785eb1": "2026-12-24T16:33 already posted",
-  "C9353083": "2026-12-24T16:33 already posted",
-  "C97f1ce3": "2026-12-24T16:33 already posted",
-  "Ccd28334": "2026-12-24T16:33 published before this window",
-  "Ce8e174b": "2026-12-24T16:33 not Trichy district",
-  "Cc83d935": "2026-12-24T16:33 politics (dropped)",
-  "C961ac78": "2026-12-24T16:33 not Trichy district",
-  "Cba334a1": "2026-12-24T16:33 not Trichy district",
-  "Cce09aa3": "2026-12-24T16:33 already posted",
-  "C020dc56": "2026-12-24T16:33 not Trichy district",
-  "C864282c": "2026-12-24T16:33 not Trichy district",
-  "C616a128": "2026-12-24T16:33 not Trichy district",
-  "Cb9e1aa2": "2026-12-24T16:33 politics (dropped)",
-  "C587b00f": "2026-12-24T16:33 politics (dropped)",
-  "C0a63591": "2026-12-24T16:33 not Trichy district",
-  "C5de1b9f": "2026-12-24T16:33 not Trichy district",
-  "C0890193": "2026-12-24T16:33 politics (dropped)",
-  "Cac636f2": "2026-12-24T16:33 not Trichy district",
-  "Cd917b29": "2026-12-24T16:33 not Trichy district",
-  "Cc55968b": "2026-12-24T16:33 not Trichy district",
-  "Cf78aa30": "2026-12-24T16:33 politics (dropped)",
-  "Cd3bdbb0": "2026-12-24T16:33 not Trichy district",
-  "C11230d9": "2026-12-24T16:33 not Trichy district",
-  "Cf998fb5": "2026-12-24T16:33 not Trichy district",
-  "C72a1086": "2026-12-24T16:33 politics (dropped)",
-  "C0c18174": "2026-12-24T16:33 not Trichy district",
-  "C41c6803": "2026-12-24T16:33 not Trichy district",
-  "C1bb16df": "2026-12-24T16:33 not Trichy district",
-  "Ce5f7821": "2026-12-24T16:33 not Trichy district",
-  "C58b66dd": "2026-12-24T16:33 not Trichy district",
-  "C5dc2679": "2026-12-24T16:33 not Trichy district",
-  "Cef13e40": "2026-12-24T16:33 politics (dropped)",
-  "Ce502557": "2026-12-24T16:33 politics (dropped)",
-  "Cd0c02c4": "2026-12-24T16:33 not Trichy district",
-  "C16956c3": "2026-12-24T16:33 politics (dropped)",
-  "C53a0bca": "2026-12-24T16:33 not Trichy district",
-  "C28b1311": "2026-12-24T16:33 not Trichy district",
-  "C06fac5a": "2026-12-24T16:33 not Trichy district",
-  "Cf051a13": "2026-12-24T16:33 politics (dropped)",
   "G722e8bdbe2": "2026-12-24T19:52 D",
   "G3fdb643edc": "2026-12-24T19:52 D",
   "Gc85611ad39": "2026-12-24T19:52 D",
@@ -2146,6 +2024,31 @@
   "C1d39309": "2026-12-27T03:55 not Trichy district",
   "Cbc0b7ef": "2026-12-27T03:55 not Trichy district",
   "C1448389": "2026-12-27T03:55 not Trichy district",
-  "C2865181": "2026-12-27T03:55 not Trichy district"
+  "C2865181": "2026-12-27T03:55 not Trichy district",
+  "G3fe2cdcd60": "2026-12-27T04:33 D",
+  "G1457d01391": "2026-12-27T04:33 D",
+  "G258280ec9b": "2026-12-27T04:33 D",
+  "G1e0f1f169d": "2026-12-27T04:33 D",
+  "G76cec70172": "2026-12-27T04:33 D",
+  "Gf04e89c53d": "2026-12-27T04:33 D",
+  "G8443dd4dbd": "2026-12-27T04:33 D",
+  "G98705b49e3": "2026-12-27T04:33 D",
+  "G2e9a6dcf84": "2026-12-27T04:33 D",
+  "G497b4380cc": "2026-12-27T04:33 D",
+  "G8f52e47de2": "2026-12-27T04:33 D",
+  "Gc20768734d": "2026-12-27T04:33 D",
+  "G8a928965fb": "2026-12-27T04:33 D",
+  "C89757d5": "2026-12-27T04:33 published before this window",
+  "Cbd32094": "2026-12-27T04:33 published before this window",
+  "C9353083": "2026-12-27T04:33 already posted",
+  "Ccd28334": "2026-12-27T04:33 published before this window",
+  "C1988665": "2026-12-27T04:33 already posted",
+  "C3f3031d": "2026-12-27T04:33 not Trichy district",
+  "C2ef4ce3": "2026-12-27T04:33 not Trichy district",
+  "Cab544e8": "2026-12-27T04:33 not Trichy district",
+  "C09f58bc": "2026-12-27T04:33 only a headline",
+  "C0ea78a5": "2026-12-27T04:33 not Trichy district",
+  "C8f0b52c": "2026-12-27T04:33 not Trichy district",
+  "C8ea9eb0": "2026-12-27T04:33 not Trichy district"
  }
 }
