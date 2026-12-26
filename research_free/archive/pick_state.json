@@ -96,7 +96,8 @@
    "score": 6.7,
    "power_cut": false,
    "listed_at": "2026-12-26T22:09:38.872213+05:30",
-   "picked_at": "2026-12-26T22:11:15.255177+05:30"
+   "picked_at": "2026-12-26T22:11:15.255177+05:30",
+   "refused": "not filed: all free models failed: no free model answered: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Reques"
   },
   "C5bf26ab": {
    "id": "C5bf26ab",
@@ -109,7 +110,8 @@
    "score": 4.4,
    "power_cut": false,
    "listed_at": "2026-12-26T22:09:38.872213+05:30",
-   "picked_at": "2026-12-26T22:11:15.255181+05:30"
+   "picked_at": "2026-12-26T22:11:15.255181+05:30",
+   "posted": true
   }
  },
  "rounds": {
@@ -691,7 +693,10 @@
    "written": [
     "C5bf26ab",
     "C9b52219"
-   ]
+   ],
+   "refused": {
+    "C9b52219": "not filed: all free models failed: no free model answered: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Reques"
+   }
   }
  },
  "retry": {
