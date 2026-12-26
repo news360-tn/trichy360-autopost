@@ -89,6 +89,9 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-26 | `546922d` | End card: no condolence line on the release or bail of an accused person |
+| 2026-12-26 | `2c59a61` | stories shared / Instagram pause |
+| 2026-12-26 | `05134ef` | stories shared / Instagram pause |
 | 2026-12-26 | `9b37e7a` | Picture library: the picking job has the key of the private copy too |
 | 2026-12-26 | `90adbf0` | powercut: notices written |
 | 2026-12-26 | `1995152` | stories shared / Instagram pause |
@@ -116,7 +119,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-26 | `750a085` | First comment on every news, source and link above the hashtags, correction box on the end card, copy and child-name checks |
 | 2026-12-26 | `8563e11` | stories shared / Instagram pause |
 | 2026-12-26 | `697fdb6` | autofix: corrected held news |
-| 2026-12-26 | `3e24de5` | stories shared / Instagram pause |
-| 2026-12-26 | `0da5d89` | stories shared / Instagram pause |
-| 2026-12-26 | `2db3aad` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
