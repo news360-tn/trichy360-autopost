@@ -1,0 +1,137 @@
+held power cuts that never posted do not count as filed: ['RN-565', 'RN-615', 'RN-619', 'RN-624']
+writing [N]: திருச்சி எடமலைப்பட்டி புதூர் – இராமச்சந்திரா நகர் புதிய 4-வழ
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+switching away from gemini/gemini-3.6-flash for 3 min
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+switching away from gemini/gemini-3.5-flash for 3 min
+ok gemini/gemini-3-flash-preview (12s)
+attempt 1 gemini/gemini-3-flash-preview: 3 problems
+  reel_script has 73 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): திருச்சிராப்பள்ளி ('திருச்சிராப்பள்ளி மாநகரின் தென்பகுதி போக்குவரத்துக் கட்டமைப்'); 1 ('மாநில நெடுஞ்சாலைத் துறையால் (State Highways) பழைய மதுரை நெடு'); 2 ('திட்டத்தின் முக்கிய விவரங்கள் & காலக்கெடு விவரம் முக்கியத் த'); 3 ('முன்கூட்டியே முடிந்த பணிகள்: கட்டுமானப் பணிகள் தடையின்றி நடை')
+  copied sentences: the caption repeats 22 words in a row of the article - tell the same facts in your own short sentences
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok gemini/gemini-3-flash-preview (18s)
+attempt 2 gemini/gemini-3-flash-preview: 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1 ('மாநில நெடுஞ்சாலைத் துறையால் (State Highways) பழைய மதுரை நெடு'); 2 ('திட்டத்தின் முக்கிய விவரங்கள் & காலக்கெடு விவரம் முக்கியத் த'); 3 ('முன்கூட்டியே முடிந்த பணிகள்: கட்டுமானப் பணிகள் தடையின்றி நடை')
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok gemini/gemini-3-flash-preview (10s)
+attempt 3 gemini/gemini-3-flash-preview: 4 problems
+  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  reel_script has 86 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption needs 5 hashtags (Instagram max), has 6
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): திருச்சிராப்பள்ளி ('திருச்சிராப்பள்ளி மாநகரின் தென்பகுதி போக்குவரத்துக் கட்டமைப்'); 1 ('மாநில நெடுஞ்சாலைத் துறையால் (State Highways) பழைய மதுரை நெடு'); 2 ('திட்டத்தின் முக்கிய விவரங்கள் & காலக்கெடு விவரம் முக்கியத் த'); 3 ('முன்கூட்டியே முடிந்த பணிகள்: கட்டுமானப் பணிகள் தடையின்றி நடை')
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok gemini/gemini-3-flash-preview (13s)
+attempt 4 gemini/gemini-3-flash-preview: 2 problems
+  reel_script has 55 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1 ('மாநில நெடுஞ்சாலைத் துறையால் (State Highways) பழைய மதுரை நெடு'); 2 ('திட்டத்தின் முக்கிய விவரங்கள் & காலக்கெடு விவரம் முக்கியத் த'); 3 ('முன்கூட்டியே முடிந்த பணிகள்: கட்டுமானப் பணிகள் தடையின்றி நடை')
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok gemini/gemini-3-flash-preview (18s)
+attempt 5 gemini/gemini-3-flash-preview: 4 problems
+  hl2 is 30 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
+  reel_script has 73 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption needs 5 hashtags (Instagram max), has 6
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): திருச்சிராப்பள்ளி ('திருச்சிராப்பள்ளி மாநகரின் தென்பகுதி போக்குவரத்துக் கட்டமைப்'); 1 ('மாநில நெடுஞ்சாலைத் துறையால் (State Highways) பழைய மதுரை நெடு'); 2 ('திட்டத்தின் முக்கிய விவரங்கள் & காலக்கெடு விவரம் முக்கியத் த'); 3 ('முன்கூட்டியே முடிந்த பணிகள்: கட்டுமானப் பணிகள் தடையின்றி நடை')
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok gemini/gemini-3-flash-preview (11s)
+attempt 6 gemini/gemini-3-flash-preview: 2 problems
+  reel_script has 78 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1 ('மாநில நெடுஞ்சாலைத் துறையால் (State Highways) பழைய மதுரை நெடு'); 2 ('திட்டத்தின் முக்கிய விவரங்கள் & காலக்கெடு விவரம் முக்கியத் த'); 3 ('முன்கூட்டியே முடிந்த பணிகள்: கட்டுமானப் பணிகள் தடையின்றி நடை')
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok gemini/gemini-3-flash-preview (10s)
+attempt 7 gemini/gemini-3-flash-preview: 2 problems
+  reel_script has 72 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): திருச்சிராப்பள்ளி ('திருச்சிராப்பள்ளி மாநகரின் தென்பகுதி போக்குவரத்துக் கட்டமைப்'); 1 ('மாநில நெடுஞ்சாலைத் துறையால் (State Highways) பழைய மதுரை நெடு'); 2 ('திட்டத்தின் முக்கிய விவரங்கள் & காலக்கெடு விவரம் முக்கியத் த'); 3 ('முன்கூட்டியே முடிந்த பணிகள்: கட்டுமானப் பணிகள் தடையின்றி நடை')
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+ok gemini/gemini-3-flash-preview (11s)
+attempt 8 gemini/gemini-3-flash-preview: 3 problems
+  reel_script has 73 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  hl1 (the first headline on screen) must name the place 'எடமலைப்பட்டி புதூர்', e.g. 'எடமலைப்பட்டி புதூர்: ...' or 'எடமலைப்பட்டி புதூர்-இல் ...' - viewers share news of their own area
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1 ('மாநில நெடுஞ்சாலைத் துறையால் (State Highways) பழைய மதுரை நெடு'); 2 ('திட்டத்தின் முக்கிய விவரங்கள் & காலக்கெடு விவரம் முக்கியத் த'); 3 ('முன்கூட்டியே முடிந்த பணிகள்: கட்டுமானப் பணிகள் தடையின்றி நடை')
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok gemini/gemini-3-flash-preview (23s)
+attempt 9 gemini/gemini-3-flash-preview: 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): திருச்சிராப்பள்ளி ('திருச்சிராப்பள்ளி மாநகரின் தென்பகுதி போக்குவரத்துக் கட்டமைப்'); 1 ('மாநில நெடுஞ்சாலைத் துறையால் (State Highways) பழைய மதுரை நெடு'); 2 ('திட்டத்தின் முக்கிய விவரங்கள் & காலக்கெடு விவரம் முக்கியத் த'); 3 ('முன்கூட்டியே முடிந்த பணிகள்: கட்டுமானப் பணிகள் தடையின்றி நடை')
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok gemini/gemini-3-flash-preview (13s)
+attempt 10 gemini/gemini-3-flash-preview: 2 problems
+  caption needs 5 hashtags (Instagram max), has 6
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1 ('மாநில நெடுஞ்சாலைத் துறையால் (State Highways) பழைய மதுரை நெடு'); 2 ('திட்டத்தின் முக்கிய விவரங்கள் & காலக்கெடு விவரம் முக்கியத் த'); 3 ('முன்கூட்டியே முடிந்த பணிகள்: கட்டுமானப் பணிகள் தடையின்றி நடை')
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
+  reel_script has 74 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): திருச்சிராப்பள்ளி ('திருச்சிராப்பள்ளி மாநகரின் தென்பகுதி போக்குவரத்துக் கட்டமைப்'); 1 ('மாநில நெடுஞ்சாலைத் துறையால் (State Highways) பழைய மதுரை நெடு'); 2 ('திட்டத்தின் முக்கிய விவரங்கள் & காலக்கெடு விவரம் முக்கியத் த'); 3 ('முன்கூட்டியே முடிந்த பணிகள்: கட்டுமானப் பணிகள் தடையின்றி நடை')
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
+  reel_script has 74 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1 ('மாநில நெடுஞ்சாலைத் துறையால் (State Highways) பழைய மதுரை நெடு'); 2 ('திட்டத்தின் முக்கிய விவரங்கள் & காலக்கெடு விவரம் முக்கியத் த'); 3 ('முன்கூட்டியே முடிந்த பணிகள்: கட்டுமானப் பணிகள் தடையின்றி நடை')
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): திருச்சிராப்பள்ளி ('திருச்சிராப்பள்ளி மாநகரின் தென்பகுதி போக்குவரத்துக் கட்டமைப்'); 1 ('மாநில நெடுஞ்சாலைத் துறையால் (State Highways) பழைய மதுரை நெடு'); 2 ('திட்டத்தின் முக்கிய விவரங்கள் & காலக்கெடு விவரம் முக்கியத் த'); 3 ('முன்கூட்டியே முடிந்த பணிகள்: கட்டுமானப் பணிகள் தடையின்றி நடை')
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok gemini/gemini-3-flash-preview (27s)
+proofread rejected (6 problems)
+  hl2 is 33 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
+  slide 2 line 1 longer than 60 characters
+  slide 3 title longer than 18 characters
+  reel_script must end with exactly: மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.
+  reel_script has 58 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): திருச்சிராப்பள்ளி ('திருச்சிராப்பள்ளி மாநகரின் தென்பகுதி போக்குவரத்துக் கட்டமைப்'); 1 ('மாநில நெடுஞ்சாலைத் துறையால் (State Highways) பழைய மதுரை நெடு'); 2 ('திட்டத்தின் முக்கிய விவரங்கள் & காலக்கெடு விவரம் முக்கியத் த'); 3 ('முன்கூட்டியே முடிந்த பணிகள்: கட்டுமானப் பணிகள் தடையின்றி நடை')
+viral: caption - எடமலைப்பட்டி புதூரில் ரூ.23.5 கோடியில் புதிய 4-வழி பாலம், ஜனவரி 2027-க்குள் திறப
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok gemini/gemini-3-flash-preview (7s)
+picture library: the private copy is used
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+library check: tn_council_tax_01.jpg 40
+opening check: th_road_1.jpg 85, th_road_2.jpg 30, th_road_3.jpg 35, th_road_4.jpg 95
+image match: False The image shows a suspension-like bridge with a concrete walkway/roadway under sunset, but lacks context matching the sp
+image match: False The image shows a generic bridge at sunset with pedestrians, but lacks specific identifiable context linking it to the K
+image match: False The image depicts a large, multi-span bridge structure under construction over a wide body of water, which does not matc
+image match: False The image depicts the Atal Setu (Third Mandovi Bridge) in Goa, India, not the Koraiyar bridge in Edamalaipatti Pudur, Ti
+images made: 3 for 'New 4-lane Koraiyar bridge at Edamalaipa'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261226-2044","first":"RN-713"}
+posting job started at once
+earlier stories still waiting for images: []
+instagram check: 50 recent posts read from the page
+pick round: only the picked links are written (research_free/pick.py)
+manual link added: https://tamil.samayam.com/tamil-nadu/tiruchirappalli/trichy-koraiyar-4-lane-bridge-will-the-235-crore-project-open-in-january-2027-full-details-on-the-panjappur-ibt-link/articleshow/137061137.cms
+candidate filter: collected=1
+to write: 1 Trichy district candidates (max 1 stories)
+round: top 1 of 1 candidates
+candidates waiting: 1 Trichy; time left 79 min
+try (N) manual=True: https://tamil.samayam.com/tamil-nadu/tiruchirappalli/trichy-
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})
+posting job started at once
+candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 71 min
+filed: 1 Trichy district stories (target 1), reels only
+queue: 0 news waiting to be written
+All News sheet: {"ok":true,"added":1,"updated":0} 
+stories: 1
