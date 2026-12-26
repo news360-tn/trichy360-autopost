@@ -91,7 +91,7 @@ def test_story_has_every_area_page_follow_line_and_caption():
     assert r["reel_script"].rstrip().endswith(p["follow"])
     assert r["headline_ta"] == "மேலூர், சமயநல்லூர் பகுதிகளில் நாளை (டிசம்பர் 21) மின்தடை: காலை 9 மணி முதல் மாலை 5 மணி வரை" and "திருச்சி" not in r["reel_script"]      # 21 Dec title; owner 22 Dec: the known towns lead, not the district alone
     cap = P.caption(p, r)
-    assert "#Madurai360" in cap and "தினமணி" in cap and "திருச்சி" not in cap
+    assert "#Madurai360" in cap and "தினமணி" not in cap and "ஆதாரம்" not in cap and "திருச்சி" not in cap      # owner 26 Dec: a power cut names no source
 
 
 def test_never_twice_and_never_an_old_cut(monkeypatch, tmp_path):
@@ -189,3 +189,25 @@ def test_instagram_only_page_runs_and_posts_without_facebook(monkeypatch, tmp_pa
     assert P.run_page("ranipet", on, TODAY, dry=False) == 1
     st = P.load_state("ranipet")
     assert len(st["posted"]) == 1 and st["posted"][0]["ig"] and not st["posted"][0]["fb"] and not st["posted"][0]["errors"]
+
+
+def test_small_page_news_has_the_link_above_the_hashtags_and_a_first_comment(monkeypatch):
+    import facebook
+    import igdirect
+    import pcnews
+    p = _cfg()["pages"]["madurai"]
+    link = "https://www.dinamani.com/a/b-1"
+    row = {"story_id": "MADURAI-N-1", "headline_ta": "மேலூரில் குட்கா விற்றவர் கைது", "headline_en": "", "category": "", "source": link, "source_name": "தினமணி",
+           "published": "2026-12-26T08:00:00+05:30", "caption": "மேலூரில் குட்கா விற்றவர் கைது\n\nவிவரம்.\n\n#Trichy360"}
+    cap = pcnews.news_caption(p, row)
+    assert "📰 Source: தினமணி (26 டிசம்பர் 2026)\n🔗 " + link + "\n\n#" in cap and "#Trichy360" not in cap
+    sent = []
+    monkeypatch.setattr(P, "creds", lambda key: True)
+    monkeypatch.setattr(igdirect, "ready", lambda key, **k: ("ig", "tok"))
+    monkeypatch.setattr(facebook, "_call", lambda m, path, tok, **k: sent.append((m, path, k["message"])) or {"id": "1"})
+    P.first_comment("madurai", "M9", row)
+    assert sent[0][:2] == ("POST", "M9/comments") and sent[0][2].startswith("📰 Source: தினமணி\n📅 Date: 26 டிசம்பர் 2026\n\n🔗 " + link) and "நீக்கம்" in sent[0][2]
+    P.first_comment("madurai", "M9", dict(row, headline_ta="மேலூரில் நாளை மின்தடை"))
+    monkeypatch.setattr(facebook, "_call", lambda *a, **k: 1 / 0)
+    P.first_comment("madurai", "M9", row)      # a refused comment never touches the posted reel
+    assert len(sent) == 1
