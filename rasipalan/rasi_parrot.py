@@ -42,7 +42,7 @@ SAFE_TOP = 250                                # owner 9 Dec: Instagram's top bar
 # below stays in the scene's own 1080 x 1920 measure.
 FIT, FIT_Y = 0.88, 50
 HOME = (30, 1162)                             # the parrot on its cage (top-left of the parrot box)
-SMALL_W, SMALL_H, SMALL_Y, SMALL_X0, SMALL_GAP = 52, 150, 1650, 318, 10
+SMALL_W, SMALL_H, SMALL_Y, SMALL_X0, SMALL_GAP = 52, 150, 1650, 321, 8      # owner 26 Dec: the 12 cards stand in the middle of the mat (the last one touched its border)
 BIG_C = (540, CARD_TOP + CARD_H // 2)
 PARROT_Y_AT_CARD = 1520
 HOP_S, PECK_S, BACK_S = 0.45, 0.35, 0.45      # hop to the card, pick it, hop back
@@ -92,7 +92,7 @@ CSS = f"""
 .fc .rhead{{margin-top:0}} .fc .rlines{{margin-top:18px}} .fc .rl{{min-height:100px}} .fc .luck{{margin-top:20px}} .fc .rem{{margin-top:16px}}
 .fc .kick{{font-size:38px;font-weight:800;color:{MAROON};opacity:.8;margin-bottom:6px}}
 .hk{{text-align:center;padding-top:44px}}
-.fc .ptitle{{font-size:66px}} .fc .ptable{{padding:4px 34px}} .fc .prow{{min-height:104px}} .fc .prow .v{{font-size:42px}}
+.fc .ptitle{{font-size:66px}} .fc .ptable{{padding:4px 34px}} .fc .prow{{min-height:124px}} .fc .prow .v{{font-size:42px}}
 .hk .t1{{font-size:98px;font-weight:900;color:{MAROON};line-height:1.2;white-space:nowrap}}
 .hk .t2{{margin-top:6px;font-size:42px;font-weight:800;color:{MAROON};opacity:.85}}
 .hk .t3{{display:inline-block;margin-top:26px;background:{MAROON};color:{GOLD};border-radius:40px;padding:10px 40px;font-size:46px;font-weight:900}}
@@ -110,7 +110,7 @@ CSS = f"""
 .en .f{{display:inline-block;margin-top:46px;background:{MAROON};color:{GOLD};border-radius:50px;padding:16px 50px;font-size:52px;font-weight:900;
  font-family:'Catamaran'}}
 .table{{position:absolute;left:0;right:0;top:1560px;bottom:0;background:linear-gradient(180deg,#9C6435 0%,#6E4220 100%)}}
-.mat{{position:absolute;left:292px;right:18px;top:1606px;height:270px;border-radius:18px;background:{MAROON2};
+.mat{{position:absolute;left:292px;right:18px;top:1606px;height:238px;border-radius:18px;background:{MAROON2};
  box-shadow:inset 0 0 0 8px {GOLD},inset 0 0 0 14px {MAROON2},inset 0 0 0 17px {GOLD},0 10px 20px rgba(0,0,0,.35)}}
 .sc{{position:absolute;top:{SMALL_Y}px;width:{SMALL_W}px;height:{SMALL_H}px;border-radius:8px;background:linear-gradient(180deg,#FFF8E1,#F3D98B);
  box-shadow:0 6px 10px rgba(0,0,0,.35),inset 0 0 0 3px {MAROON};text-align:center;transform-origin:50% 50%}}
@@ -148,8 +148,8 @@ def say(text, work, n, log=print):
 def lines(p, P, rasis):
     """what the parrot says: the hook (today's lucky rasis), each rasi's work + money line. owner 9 Dec: no follow line at the end
     (end is "" - kept in the return for the callers)"""
-    stars = [int(r.get("stars") or 3) for r in rasis]
-    best = sorted(range(12), key=lambda i: -stars[i])[:3] if len(set(stars)) > 1 else []
+    from rasi_writer import lucky
+    best = lucky(rasis, P.get("date"))
     hook = ("கிளி ஜோசியம்! இன்று " + ", ".join(rasis[i]["rasi"] for i in best) + " ராசிக்கு அதிர்ஷ்ட நாள்."
             if best else "கிளி ஜோசியம்! இன்று பன்னிரண்டு ராசிகளுக்கும் பலன் பார்க்கலாம்.")
     say_r = []
@@ -323,7 +323,7 @@ def page(p, ctx, segs, dur, env, best):
     P, rasis = ctx["p"], ctx["rasis"]
     day = f'{P["weekday_full"]} • {P["tamil_month"]} {P["tamil_day"]}'
     stars = [int(r.get("stars") or 3) for r in rasis]
-    cells = "".join(f'<div><div class="g">{GLYPH[i]}&#xFE0E;</div><div class="n">{E(rasis[i]["rasi"])}</div>'
+    cells = "".join(f'<div><div class="g">{GLYPH[i]}&#xFE0E;</div><div class="n fit">{E(rasis[i]["rasi"])}</div>'
                     f'<div class="s">{"★" * stars[i]}</div></div>' for i in best)
     warn = f'<div class="w">சந்திராஷ்டமம்: {E(P.get("chandrashtamam") or "")} • கவனம்</div>' if P.get("chandrashtamam") else ""
     hook = (f'<div class="fc"><div class="hk"><div class="t1">கிளி ஜோசியம்</div><div class="t2">{E(P["date_ta"])} • {E(P["weekday_full"])}</div>'
@@ -377,7 +377,7 @@ window.seek(0);""")
             f'<body class="reel rp" style="height:{H}px"><div class="scene gold prbg"><div class="metal"></div>'
             f'{band}<div class="table" style="top:{FIT_Y + 1560 * FIT:.0f}px"></div></div>'
             f'<div class="scene gold pr"><div class="metal"></div>{cards}'
-            f'<div class="table"></div><div class="mat"></div>{CAGE}{small}<div id="parrot">{PARROT}</div></div>'
+            f'<div class="mat"></div>{CAGE}{small}<div id="parrot">{PARROT}</div></div>'
             f'<script>{js}</script></body></html>')
     return G.themed(html, p, rasi=True, group=True)      # owner 9 Dec: the group's two colours
 

@@ -675,7 +675,7 @@ DINAMALAR_PAGES = {"coimbatore": "tamil-nadu-district-news-coimbatore", "salem":
                    "tiruppur": "tamil-nadu-district-news-tiruppur", "trichy": "tamil-nadu-district-news-trichirappalli",
                    "namakkal": "tamil-nadu-district-news-namakkal"}
 EXTRA_PAGES = {"coimbatore": ("nilgiris",), "salem": ("dharmapuri", "kallakurichi"), "erode": ("nilgiris",), "karur": ("dindigul",),
-               "tiruppur": ("dindigul",), "trichy": ("perambalur", "pudukkottai", "ariyalur"), "namakkal": ("dharmapuri",)}
+               "tiruppur": ("dindigul",), "trichy": ("perambalur", "pudukottai", "ariyalur"), "namakkal": ("dharmapuri",)}      # owner 26 Dec: Dinamalar spells it pudukottai (the double-k address is a 404)
 POWER_SLUG = re.compile(r"power|shut|current|electric|maint|tneb|tangedco|outage|substation|transformer|min-?t[ah]+[dt]ai|mintadai|eb-", re.I)
 
 

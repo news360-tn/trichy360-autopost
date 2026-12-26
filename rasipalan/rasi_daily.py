@@ -348,8 +348,8 @@ def already_posted(day, p, token=None):
     return ""
 
 
-def hook(rs):
-    best = [r["rasi"] for r in rs if r["stars"] == 5][:3] or [r["rasi"] for r in rs if r["stars"] == 4][:2]
+def hook(rs, day=""):
+    best = [rs[i]["rasi"] for i in writer.lucky(rs, day)]      # owner 26 Dec: the same rasis as the reel's cover and voice
     return "இன்று அதிர்ஷ்டம்: " + ", ".join(best) if best else "12 ராசிகளுக்கும் இன்றைய பலன்"
 
 
@@ -361,7 +361,7 @@ def caption(cfg, p, fest, notes, rs):
     L = [f"🔆 {date_line(p)}"]
     if fest:
         L.append(f"🪔 {render.greeting(fest)}!" if fest["theme"] not in render.SOLEMN else f"🕊️ {fest['name']}")
-    L.append(f"⭐ {hook(rs)}")
+    L.append(f"⭐ {hook(rs, p['date'])}")
     L.append(f"⚠️ சந்திராஷ்டமம்: {p['chandrashtamam']}")
     if notes:
         L.append("📿 இன்று: " + " · ".join(notes))
@@ -515,7 +515,7 @@ def main():
     # owner 10 Dec: no page name on the rasipalan - the carousel (used only when the reel cannot be made) shows the 360 logo + "360"
     logo360 = ROOT / "kit" / "logo_360_round.png"
     ctx = {"p": p, "fest": fest, "rasis": rs, "logo": f"file://{logo360 if logo360.exists() else ROOT / 'kit' / cfg['logo']}",
-           "brand": CAROUSEL_BRAND, "hook": hook(rs), "prows": render.panchang_rows(p, "தமிழ்நாடு")}
+           "brand": CAROUSEL_BRAND, "hook": hook(rs, p["date"]), "prows": render.panchang_rows(p, "தமிழ்நாடு")}
     jpgs = render.render(cfg["design"], ctx, OUT)
     cap = caption(cfg, p, fest, notes, rs)
     (OUT / "caption.txt").write_text(cap, encoding="utf-8")

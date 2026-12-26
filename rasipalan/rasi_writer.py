@@ -16,7 +16,10 @@ LABELS = {"work": "தொழில்", "money": "பணம்", "family": "க�
 REMEDY = {"மேஷம்": "முருகன் வழிபாடு", "விருச்சிகம்": "முருகன் வழிபாடு", "ரிஷபம்": "மகாலட்சுமி வழிபாடு", "துலாம்": "மகாலட்சுமி வழிபாடு",
           "மிதுனம்": "பெருமாள் வழிபாடு", "கன்னி": "பெருமாள் வழிபாடு", "கடகம்": "அம்மன் வழிபாடு", "சிம்மம்": "சூரிய நமஸ்காரம்",
           "தனுசு": "குரு பகவான் வழிபாடு", "மீனம்": "குரு பகவான் வழிபாடு", "மகரம்": "சனீஸ்வரர் வழிபாடு", "கும்பம்": "ஆஞ்சநேயர் வழிபாடு"}
-FEAR = ("கெட்ட", "மரண", "சாவு", "உயிரிழ", "விபத்து நேர", "ஆபத்து", "கண்டம்", "துரதிர்ஷ்ட", "சாபம்", "பில்லி", "சூனிய", "ஆபரேஷன்", "நோய் தீவிர")
+FEAR = ("கெட்ட", "மரண", "சாவு", "உயிரிழ", "விபத்து நேர", "ஆபத்து", "கண்டம்", "துரதிர்ஷ்ட", "சாபம்", "பில்லி", "சூனிய", "ஆபரேஷன்", "நோய் தீவிர",
+        "இழப்ப", "நஷ்ட")      # owner 26 Dec: 'நிதி இழப்பு வாய்ப்பு' (a chance of loss) went out on 23 and 25 Dec
+# owner 26 Dec: a line cut short to fit ('தொழில் முதலீடு தள்ளி', 'வியாபார வரவு நிலைமையில', 'உடல் நலம் சீராக') - its last word cannot end a sentence
+UNFINISHED = re.compile(r"(?:ாக|ுடன்|உடன்|யில|தள்ளி|தவிர்க்க)$")
 MAX_CHARS = 30      # code points; the renderer also shrinks a line that is still too wide
 
 SYSTEM = """You are a senior Tamil astrology editor writing a daily rasipalan for a Tamil Instagram page read by Tamil Nadu families.
@@ -30,6 +33,9 @@ RULES:
 - Use only what the sources say; where they disagree, follow the majority; never invent events. If no source mentions health, write a
   gentle neutral health line (e.g. "உடல்நலம் சீராக இருக்கும்").
 - Each line: ONE short, complete, natural Tamil sentence of 3-6 words, at most 28 Tamil characters, ending without a full stop.
+- Never cut a word or a sentence short to fit: choose shorter words. The last word must finish the sentence (a verb, or a noun that
+  completes it) - never "...சீராக", "...மகிழ்ச்சியுடன்", "...தள்ளி".
+- The label (தொழில் / பணம் / குடும்பம்) is already printed before the line: do not begin the line with that same word.
 - Write in your own words: never copy 4 or more consecutive words from any source.
 - Pure Tamil script (no English words), correct spelling and sandhi, formal written Tamil (not spoken forms).
 - Positive and caring tone; cautions are gentle ("கவனம் தேவை", "பொறுமை அவசியம்"). Never fear words (death, accident, danger, curse).
@@ -92,6 +98,8 @@ def check(data, sources, chandra):
                 errs.append(f"{r}.{f}: too long ({len(t)} chars, max {MAX_CHARS})")
             if any(x in t for x in FEAR):
                 errs.append(f"{r}.{f}: fear word")
+            if UNFINISHED.search(t):
+                errs.append(f"{r}.{f}: unfinished line ('{t}') - write a whole short sentence")
             c = copied(t, src)
             if c:
                 errs.append(f"{r}.{f}: copied from a source ('{c}') - rewrite in your own words")
@@ -104,6 +112,16 @@ def check(data, sources, chandra):
             except Exception:
                 item["stars"] = 2
     return errs
+
+
+def lucky(rs, day=""):
+    """today's lucky rasis (indexes, at most 3) - the ONE list for the reel's cover, its voice and the caption (owner 26 Dec: the cover
+    showed 3, the caption 2). Most stars first; equal stars take turns by the day, else மேஷம் ரிஷபம் மிதுனம் led on every quiet day"""
+    stars = [int(r.get("stars") or 3) for r in rs]
+    if len(set(stars)) < 2:
+        return []
+    turn = int(re.sub(r"\D", "", str(day or "")[-2:]) or 0) * 5 % len(rs)
+    return sorted(range(len(rs)), key=lambda i: (-stars[i], (i - turn) % len(rs)))[:3]
 
 
 def sandhi_key(t):

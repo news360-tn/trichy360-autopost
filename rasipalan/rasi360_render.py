@@ -66,7 +66,7 @@ CSS = f"""
 .rl{{display:flex;align-items:center;gap:22px;min-height:150px;border-top:2px solid rgba(58,7,11,.12)}}
 .rl:first-child{{border-top:0}}
 .rl em{{flex:none;width:210px;font-style:normal;text-align:center;background:{MAROON};color:{GOLD};border-radius:14px;padding:6px 0;
- font-size:33px;font-weight:900;line-height:1.5}}
+ font-size:30px;font-weight:900;line-height:1.65;white-space:nowrap}}
 .rl span{{flex:1;min-width:0;overflow:hidden;font-size:45px;font-weight:800;line-height:1.3;color:{MAROON};white-space:nowrap}}
 .luck{{display:flex;gap:18px;margin-top:40px}}
 .luck div{{flex:1;display:flex;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,{MAROON2},{MAROON});color:#fff;
