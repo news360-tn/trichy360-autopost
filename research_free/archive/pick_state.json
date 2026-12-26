@@ -52,7 +52,8 @@
    "score": 6.7,
    "power_cut": false,
    "listed_at": "2026-12-26T22:09:38.872213+05:30",
-   "writer_retries": 2
+   "writer_retries": 2,
+   "refused": "not filed: all free models failed: no free model answered: groq allam-2-7b: prompt ~24799 tokens, model takes 4096 "
   },
   "Ca7effbb": {
    "id": "Ca7effbb",
@@ -66,7 +67,8 @@
    "power_cut": false,
    "late_listed": true,
    "listed_at": "2026-12-27T00:33:54.499101+05:30",
-   "writer_retries": 1
+   "writer_retries": 1,
+   "refused": "not filed: all free models failed: no free model answered: every model is paused (gemini/gemini-3.6-flash 21598s, g"
   },
   "C52fe3c1": {
    "id": "C52fe3c1",
@@ -83,7 +85,8 @@
    ],
    "listed_at": "2026-12-27T00:33:54.499101+05:30",
    "writer_retries": 1,
-   "picked_at": "2026-12-27T03:58:22.836696+05:30"
+   "picked_at": "2026-12-27T03:58:22.836696+05:30",
+   "refused": "not filed: all free models failed: no usable answer from the models; claude: anthropic 400 Your credit balance is t"
   },
   "Cb06b7bc": {
    "id": "Cb06b7bc",
@@ -96,7 +99,8 @@
    "score": 12.23,
    "power_cut": false,
    "listed_at": "2026-12-27T03:55:15.613777+05:30",
-   "picked_at": "2026-12-27T03:58:22.836692+05:30"
+   "picked_at": "2026-12-27T03:58:22.836692+05:30",
+   "refused": "not filed: all free models failed: no free model answered: every model is paused (gemini/gemini-3-flash-preview 215"
   },
   "C03bf7f8": {
    "id": "C03bf7f8",
@@ -109,7 +113,8 @@
    "score": 11.9,
    "power_cut": false,
    "listed_at": "2026-12-27T03:55:15.613777+05:30",
-   "picked_at": "2026-12-27T03:58:22.836698+05:30"
+   "picked_at": "2026-12-27T03:58:22.836698+05:30",
+   "refused": "not filed: all free models failed: no usable answer from the models; claude: anthropic 400 Your credit balance is t"
   },
   "C87729db": {
    "id": "C87729db",
@@ -121,7 +126,8 @@
    "category": "பொது",
    "score": 5.7,
    "power_cut": false,
-   "listed_at": "2026-12-27T03:55:15.613777+05:30"
+   "listed_at": "2026-12-27T03:55:15.613777+05:30",
+   "refused": "not filed: all free models failed: no free model answered: every model is paused (gemini/gemini-3.6-flash 21598s, g"
   },
   "C545bc95": {
    "id": "C545bc95",
@@ -791,7 +797,12 @@
     "C03bf7f8",
     "C52fe3c1",
     "Cb06b7bc"
-   ]
+   ],
+   "refused": {
+    "C03bf7f8": "not filed: all free models failed: no usable answer from the models; claude: anthropic 400 Your credit balance is t",
+    "C52fe3c1": "not filed: all free models failed: no usable answer from the models; claude: anthropic 400 Your credit balance is t",
+    "Cb06b7bc": "not filed: all free models failed: no free model answered: every model is paused (gemini/gemini-3-flash-preview 215"
+   }
   }
  },
  "retry": {
