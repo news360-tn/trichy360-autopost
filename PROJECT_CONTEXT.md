@@ -88,34 +88,34 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-26 | `8ec2f21` | Picture library: ready pictures used in reels where one shows the news very closely (off until checked) |
-| 2026-12-26 | `0af744b` | stories shared / Instagram pause |
-| 2026-12-26 | `ea6b0fc` | stories shared / Instagram pause |
-| 2026-12-26 | `e341b12` | stories shared / Instagram pause |
-| 2026-12-26 | `159ae17` | autofix: corrected held news |
-| 2026-12-26 | `5af7506` | stories shared / Instagram pause |
-| 2026-12-26 | `e9534fe` | stories shared / Instagram pause |
-| 2026-12-26 | `a4cd90a` | powercut: notices written |
-| 2026-12-26 | `8ba7533` | stories shared / Instagram pause |
-| 2026-12-26 | `b8b5356` | goldrate posted |
-| 2026-12-26 | `55fa5c8` | stories shared / Instagram pause |
-| 2026-12-26 | `25c95f1` | stories shared / Instagram pause |
-| 2026-12-26 | `b8582a3` | stories shared / Instagram pause |
-| 2026-12-26 | `2a0008a` | stories shared / Instagram pause |
-| 2026-12-26 | `f28172b` | stories shared / Instagram pause |
-| 2026-12-26 | `8a0edbb` | pcpages: power cuts and news posted |
-| 2026-12-26 | `814746f` | powercut: notices written |
-| 2026-12-26 | `a1f1091` | stories shared / Instagram pause |
-| 2026-12-26 | `886fd24` | autofix: corrected held news |
-| 2026-12-26 | `8133fdb` | stories shared / Instagram pause |
-| 2026-12-26 | `0c65ea1` | stories shared / Instagram pause |
-| 2026-12-26 | `8633f3c` | stories shared / Instagram pause |
-| 2026-12-26 | `79140a5` | Docs: schedule, limits, pictures and status as the code runs now |
-| 2026-12-26 | `dc6dd50` | Tests: the same-news check uses today's date |
-| 2026-12-26 | `372c089` | Tests: a check of the names on new commits |
-| 2026-12-26 | `40454f1` | Pictures: the scene prompt asks for 3 pictures; a missing one no longer holds the news |
-| 2026-12-26 | `5f89baa` | Gold rate: a 22K move over 3.5% waits for a second read, as on Coimbatore |
-| 2026-12-26 | `8533baf` | stories shared / Instagram pause |
-| 2026-12-26 | `4f33799` | powercut: notices written |
-| 2026-12-26 | `e056b8b` | stories shared / Instagram pause |
+| 2026-12-26 | `fe0a0d3` | Picture library: two vision models must agree; switched on. New pictures: the check has free models left |
+| 2026-12-26 | `7a31533` | stories shared / Instagram pause |
+| 2026-12-26 | `7f314fc` | stories shared / Instagram pause |
+| 2026-12-26 | `5718af2` | powercut: notices written |
+| 2026-12-26 | `f9e5c5c` | stories shared / Instagram pause |
+| 2026-12-26 | `a54f32d` | pcpages: power cuts and news posted |
+| 2026-12-26 | `29cf9fc` | stories shared / Instagram pause |
+| 2026-12-26 | `9f8535d` | stories shared / Instagram pause |
+| 2026-12-26 | `e38b163` | stories shared / Instagram pause |
+| 2026-12-26 | `ca30888` | stories shared / Instagram pause |
+| 2026-12-26 | `62bec91` | autofix: corrected held news |
+| 2026-12-26 | `b21daf9` | stories shared / Instagram pause |
+| 2026-12-26 | `517beaf` | powercut: notices written |
+| 2026-12-26 | `8f3e829` | powercut: notices written |
+| 2026-12-26 | `0811e8d` | stories shared / Instagram pause |
+| 2026-12-26 | `e16cf69` | stories shared / Instagram pause |
+| 2026-12-26 | `8e36e72` | pcpages: power cuts and news posted |
+| 2026-12-26 | `ae54fe6` | stories shared / Instagram pause |
+| 2026-12-26 | `1ad597f` | stories shared / Instagram pause |
+| 2026-12-26 | `2238c5d` | stories shared / Instagram pause |
+| 2026-12-26 | `91f4219` | stories shared / Instagram pause |
+| 2026-12-26 | `cde6feb` | powercut: notices written |
+| 2026-12-26 | `d2e54a9` | stories shared / Instagram pause |
+| 2026-12-26 | `41f650b` | stories shared / Instagram pause |
+| 2026-12-26 | `ecf800c` | autofix: corrected held news |
+| 2026-12-26 | `62110ae` | stories shared / Instagram pause |
+| 2026-12-26 | `55cf0a8` | stories shared / Instagram pause |
+| 2026-12-26 | `d624ba1` | pcpages: power cuts and news posted |
+| 2026-12-26 | `3f3d79f` | stories shared / Instagram pause |
+| 2026-12-26 | `fae0280` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
