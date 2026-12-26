@@ -133,7 +133,9 @@ def details(m, page, uname):
         if len(kwd) <= 30 and kwd not in tags:
             tags.append(kwd)
     src = next((x for x in body if x.startswith("📰 Source")), "")
-    body = [x for x in body if x != src]
+    link = next((x for x in body if x.startswith("🔗")), "")      # owner 26 Dec: the link stands on its own line under the source
+    body = [x for x in body if x not in (src, link)]
+    src = "\n".join(x for x in (src, link) if x)
     date = when(m["timestamp"]).strftime("%d %b %Y")
     more = [f"#{name}News #{name}360"]
     try:      # owner 28 Nov: 40 hashtags on every Short - 25 for the video, 5 page, 5 district, 5 area (yt_hashtags.py; YouTube allows 60)

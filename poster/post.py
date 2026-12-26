@@ -1211,7 +1211,7 @@ def _drop_optional(cap, most=2150):
     for i in range(len(lines) - 1, 0, -1):
         if ig_len("\n".join(lines)) <= most:
             break
-        keep = lines[i].lstrip().startswith(("#", "\u2696", "\U0001F499", "📰")) or lines[i] == AI_LINE or "AI மூலம்" in lines[i]
+        keep = lines[i].lstrip().startswith(("#", "\u2696", "\U0001F499", "📰", "🔗", "📝")) or lines[i] == AI_LINE or "AI மூலம்" in lines[i]
         if CAP_OPTIONAL.search(lines[i]) and not keep:      # the AI line, legal lines, source and hashtags always stay
             lines.pop(i)
     return re.sub(r"\n{3,}", "\n\n", "\n".join(lines))
@@ -1483,6 +1483,29 @@ def search_line(row, body=""):
     return " | ".join(parts)
 
 
+def with_source(cap, row):
+    """owner 26 Dec: the source and its link stand just ABOVE the hashtags (was the last line), the official apply link of the article first;
+    a power cut names no source:
+        📝 Apply: <link>  /  📰 Source: <paper> (<date>)  /  🔗 <article link>"""
+    lines = cap.split("\n")
+    apply = [l.strip() for l in lines if l.strip().startswith("📝 Apply:")][:1]
+    lines = [l for l in lines if not l.strip().startswith("📝 Apply:")]
+    block = apply
+    if comment_kind(row)["kind"] != "power_cut":
+        _, src_full = source_credit(row)
+        src = str(row.get("source") or "").strip()
+        import sourcelink      # owner 11 Dec: every caption carries its Source line - an unknown paper by its site name
+        if not src_full and src.startswith("http"):
+            src_full = sourcelink.site_name(src)
+        if src_full:
+            block = apply + ([""] if apply else []) + [f"📰 Source: {src_full}"] + ([f"🔗 {sourcelink.shown(src)}"] if src.startswith("http") else [])
+    if not block:
+        return "\n".join(lines)
+    i = next((n for n, l in enumerate(lines) if l.strip().startswith("#")), len(lines))
+    head, tail = "\n".join(lines[:i]).rstrip(), "\n".join(lines[i:]).strip("\n")
+    return head + "\n\n" + "\n".join(block) + ("\n\n" + tail if tail else "")
+
+
 def final_caption(row):
     sys.path.insert(0, str(REEL))
     from digits import to_digits
@@ -1587,17 +1610,7 @@ def final_caption(row):
                 cap = cap.rstrip() + "\n\n" + cl
         except Exception as e:
             log("photo credit skipped:", str(e)[:100])
-    # owner 11 Nov: the source at the very END of the caption - "Source: <paper>: <article link>" (not as a comment)
-    _, src_full = source_credit(row)
-    src = str(row.get("source") or "").strip()
-    import sourcelink      # owner 11 Dec: every caption carries its Source line - an unknown paper by its site name
-    if not src_full and src.startswith("http"):
-        src_full = sourcelink.site_name(src)
-    if src_full:
-        line = f"📰 Source: {src_full}" + (f": {sourcelink.shown(src)}" if src.startswith("http") else "")
-        # owner 13 Dec: the link always stays - a too-long caption is cut in its news text instead (fit_caption keeps the tail)
-        cap = cap.rstrip() + "\n\n" + line
-    return fit_caption(_drop_optional(cap, CAPTION_LIMIT))      # owner 22 Dec: share / tag / follow lines go before any area
+    return fit_caption(_drop_optional(with_source(cap, row), CAPTION_LIMIT))      # owner 22 Dec: share / tag / follow lines go before any area
 
 
 CAPTION_LIMIT = 2190      # Instagram refuses a caption over 2,200 (counted in UTF-16 units: an emoji counts 2)
@@ -1615,7 +1628,7 @@ def fit_caption(cap, limit=CAPTION_LIMIT):
     lines = cap.split("\n")
     j = next((i for i, l in enumerate(lines) if l.strip().startswith("#")), len(lines))      # the hashtags and everything after stay
     while j > 0 and (not lines[j - 1].strip() or (re.search(r"[A-Za-z]{3,}", lines[j - 1]) and not re.search(r"[\u0B80-\u0BFF]", lines[j - 1]))
-                     or lines[j - 1].startswith(("\u2696\uFE0F", "\U0001F499")) or lines[j - 1] == AI_LINE):
+                     or lines[j - 1].startswith(("\u2696\uFE0F", "\U0001F499", "📰 Source:", "🔗", "📝 Apply:")) or lines[j - 1] == AI_LINE):
         j -= 1      # the English search line and the legal lines (owner 16 Dec, research_free/legal.py) just above the hashtags stay too
     body = "\n".join(lines[:j]).rstrip()
     tail = "\n".join(lines[j:]).strip("\n")
@@ -2088,6 +2101,7 @@ def reel_spec(row, spec, images):
     return {"v": 3, "story": row["story_id"], "date": spec["date"], "cat": (spec.get("cat") or "").strip(),
             "location": (spec.get("loc") or "திருச்சி")[:60], "voice": "male", "hook": hook,
             "mini": fix_relative_days((row.get("headline_ta") or "").strip(), written, cut=is_power_cut(row)), "source": source_credit(row)[0], "source_full": source_credit(row)[1],
+            "kind": comment_kind(row)["kind"], "dm_box": is_sensitive(comment_kind(row)), "mourn": mourns(row),      # owner 26 Dec: the end card (reel/reel4.py)
             "source_url": str(row.get("source") or "").strip(),      # owner 14 Dec: reel/source360.py names the paper of any source site
             "images": [str(p) for p in images], "sentences": sents, "outro": {"say": last},
             "scenes": [{"caption": x["caption"]} for x in sents] + [{"caption": last}]}
@@ -2626,37 +2640,40 @@ def comment_kind(row):
     return dict(out, kind=kind, needs_link=out["needs_link"] or kind == "safety")
 
 
-# owner 15 Dec: the first comment is back, SHORT - source + link, news date, one short line only for sensitive news, and the DM line
-# (was 6-8 lines: purpose paragraph, note, follow line)
-# owner 23 Dec: every line starts with its mark (aligned), and the DM line asks for an update / edit / removal request
-SOURCE_COMMENT = ("📰 News Source: {source}\n"
-                  "📅 News Date: {date}\n"
-                  "{purpose}\n"
-                  "✉️ செய்தியில் திருத்தம், மாற்றம் அல்லது நீக்கம் தேவைப்பட்டால் DM செய்யுங்கள்.")
-# owner 23 Dec: the first comment only for sensitive news - never for a power cut, a temple festival, an exam, a government update
+# owner 26 Dec: the first comment on EVERY news except a power cut (config "first_comment_all"; false = sensitive news only, as on 23 Dec):
+# source, date, link, one line for its kind of news - a blank line between the parts. Only sensitive news (SENSITIVE_KINDS and a sexual
+# offence) also says how to ask for a correction, an update or a removal (COMMENT_DM). Never "based on media reports", never a promise.
+SOURCE_COMMENT = "📰 Source: {paper}\n📅 Date: {date}\n\n🔗 {link}\n\n{purpose}"
+COMMENT_DM = "✉️ திருத்தம் / Update / நீக்கம் வேண்டுமா?\nReel link + உங்கள் கோரிக்கையை ஒரே DM-ல் அனுப்புங்கள்."
 SENSITIVE_KINDS = {"death", "crime", "court", "safety", "politics"}
-COMMENT_PURPOSE = {      # owner 19 Nov: a line per kind of news (comment_kind); owner 15 Dec: one short line, '' = none
-    "other": "",
-    "death": "பாதிக்கப்பட்ட குடும்பத்தினரின் உணர்வுகளை மதிக்கிறோம்.",
-    "crime": "நிரூபிக்கப்படும் வரை குற்றம் சாட்டப்பட்டவர்கள் குற்றவாளிகள் அல்ல.",
-    "court": "தீர்ப்பு மேல்முறையீட்டுக்கு உட்பட்டது.",
-    "safety": "தகவல் தெரிந்தால் அருகிலுள்ள காவல் நிலையத்தைத் தொடர்புகொள்ளுங்கள்.",
-    "power_cut": "பணிகளைப் பொறுத்து நேரம் மாறலாம்.",
-    "politics": "எந்தக் கட்சிக்கும் ஆதரவோ எதிர்ப்போ இல்லை.",
-    "jobs": "வேலை தருவதாகப் பணம் கேட்பவர்களிடம் எச்சரிக்கையாக இருங்கள்.",
-    "govt": "விவரங்களை அதிகாரப்பூர்வ அறிவிப்பில் உறுதி செய்யுங்கள்.",
-    "admin": "",
-    "education": "",
-    "health": "மருத்துவ ஆலோசனைக்கு மருத்துவரை அணுகுங்கள்.",
-    "weather_agri": "",
-    "business": "விலைகள் இடத்துக்கு இடம் மாறலாம்.",
-    "civic": "",
-    "roads": "",
-    "events": "",
-    "wildlife": "வனவிலங்கு நடமாட்டம் தெரிந்தால் வனத்துறைக்குத் தெரிவியுங்கள்.",
-    "fire": "தீ விபத்து என்றால் உடனே 101 அழையுங்கள்.",
+NOT_GUILTY = "⚖️ நிரூபிக்கப்படும் வரை குற்றம் சாட்டப்பட்டவர்கள்\nகுற்றவாளிகள் அல்ல."      # crime, and a death with someone accused (not convicted)
+RESPECT = "🙏 அனைவரின் உணர்வுகளையும் மதிக்கிறோம்.\nஉள்ளூர் மக்களுக்குச் செய்தி சேர்ப்பதே எங்கள் நோக்கம்."
+_INFO = "ℹ️ பொதுமக்களின் தகவலுக்காகப் பகிரப்படுகிறது."
+_OFFICIAL = "🏛️ பொதுமக்களின் தகவலுக்காகப் பகிரப்படுகிறது.\nவிவரங்களை அதிகாரப்பூர்வ அறிவிப்பில் உறுதி செய்யுங்கள்."
+_CIVIC = "📢 மக்கள் பிரச்சனையை உரியவர்களின் கவனத்துக்குக் கொண்டு செல்வதே நோக்கம்; யாருக்கும் எதிரானது அல்ல."
+COMMENT_PURPOSE = {      # the line per kind of news (comment_kind)
+    "other": _INFO,
+    "death": "🙏 பாதிக்கப்பட்ட குடும்பத்தினரின் உணர்வுகளை மதிக்கிறோம்.\nஉள்ளூர் மக்களுக்குச் செய்தி சேர்ப்பதே எங்கள் நோக்கம்.",
+    "crime": NOT_GUILTY + "\n\n" + RESPECT,
+    "court": "⚖️ தீர்ப்பு மேல்முறையீட்டுக்கு உட்பட்டது.\n\n" + RESPECT,
+    "safety": "🚨 தகவல் தெரிந்தால் அருகிலுள்ள காவல் நிலையத்தைத் தொடர்புகொள்ளுங்கள்.\n\n" + RESPECT,
+    "power_cut": "⚡ பணிகளைப் பொறுத்து நேரம் மாறலாம்.",
+    "politics": "🗳️ அனைவரின் கருத்துகளையும் மதிக்கிறோம்.\nஎந்தக் கட்சிக்கும் ஆதரவோ எதிர்ப்போ இல்லை.",
+    "jobs": "💼 வேலை தருவதாகப் பணம் கேட்பவர்களிடம் எச்சரிக்கையாக இருங்கள்.\nவிவரங்களை அதிகாரப்பூர்வ அறிவிப்பில் உறுதி செய்யுங்கள்.",
+    "govt": _OFFICIAL,
+    "admin": _INFO,
+    "education": _INFO,
+    "exam": "🎓 விண்ணப்பிக்கும் முன் தேதி, தகுதி விவரங்களை அதிகாரப்பூர்வ இணையதளத்தில் உறுதி செய்யுங்கள்.",
+    "health": "🩺 இது பொதுவான தகவல் மட்டுமே.\nசிகிச்சைக்கு மருத்துவரை அணுகுங்கள்.",
+    "weather_agri": "🌧️ நிலவரம் மாறலாம்.\nஅதிகாரப்பூர்வ அறிவிப்புகளைத் தொடர்ந்து கவனியுங்கள்.",
+    "business": "💰 விலைகள் இடத்துக்கு இடம், நேரத்துக்கு நேரம் மாறலாம்.",
+    "civic": _CIVIC,
+    "roads": _CIVIC,
+    "events": _INFO,
+    "wildlife": "🐘 வனவிலங்கு நடமாட்டம் தெரிந்தால் வனத்துறைக்குத் தெரிவியுங்கள்.",
+    "fire": "🔥 தீ விபத்து என்றால் உடனே 101 அழையுங்கள்.",
 }
-NOT_GUILTY = "நிரூபிக்கப்படும் வரை குற்றம் சாட்டப்பட்டவர்கள் குற்றவாளிகள் அல்ல."      # a death with someone accused (not convicted)
+_EXAM = re.compile(r"தேர்வு|நுழைவு|விண்ணப்ப|மாணவர்\s*சேர்க்கை|\b(?:exam|tnpsc|neet|trb|admission|apply)\b", re.I)
 COMMENT_MAX = 2000      # Instagram allows 2,200 characters in a comment
 
 
@@ -2722,41 +2739,60 @@ def same_news_this_run(a, b):
 
 def is_sensitive(k):
     """owner 23 Dec: a death / accident with people, crime, court, sexual-offence, missing-person or politics news (comment_kind)"""
-    if os.environ.get("FIRST_COMMENT_ALL_ON") == "1":      # the older tests check the comment text on any news (tests/conftest.py)
-        return True
-    return k.get("kind") in SENSITIVE_KINDS or bool(k.get("needs_link"))
+    return k.get("kind") != "power_cut" and (k.get("kind") in SENSITIVE_KINDS or bool(k.get("needs_link")))
+
+
+def mourns(row):
+    """the end card says ஆழ்ந்த இரங்கல் only when someone DIED (never for injured / saved people, an attempt or a verdict)"""
+    head = str(row.get("headline_ta") or "")
+    return (comment_kind(row)["kind"] == "death" and not _CONVICTED.search(head) and not re.search(r"தப்பி|தப்பின|முயற்சி|முயன்ற|மிரட்டல்", head)
+            and bool(_DEATH_TA.search(head)))
+
+
+def has_comment(k):
+    """owner 26 Dec: every news except a power cut"""
+    return k.get("kind") != "power_cut" and (bool(CONFIG.get("first_comment_all", True)) or is_sensitive(k))
+
+
+def purpose_line(row, k):
+    """the comment's line for this kind of news"""
+    kind = k["kind"]
+    if kind in ("education", "govt", "other", "admin") and _EXAM.search(f"{row.get('headline_ta') or ''} {row.get('headline_en') or ''}"):
+        kind = "exam" if kind == "education" or re.search(r"தேர்வு|exam", f"{row.get('headline_ta') or ''} {row.get('headline_en') or ''}", re.I) else "govt"
+    line = COMMENT_PURPOSE.get(kind, COMMENT_PURPOSE["other"])
+    if k["not_guilty"]:
+        line = NOT_GUILTY + "\n\n" + line
+    elif is_sensitive(k) and kind not in SENSITIVE_KINDS:      # a sexual-offence news under another kind
+        line = RESPECT
+    return line
 
 
 def source_comment(row):
-    """the first comment for this news: "<paper> - <article link>", the news date and the line for its kind of news ('' when the source
-    is unknown). A paper not in SOURCE_NAMES is shown by its link only; an unknown date leaves its line out; a death / accident or
-    sexual-offence news has no "Follow" line."""
+    """the first comment for this news: the paper, the news date, the article link, the line for its kind of news and - on sensitive news
+    only - how to ask for a correction / update / removal. '' = none: a power cut, or the source is not known. An unknown date or
+    link leaves its line out."""
     link = str(row.get("source") or "").strip()
     link = link if re.fullmatch(r"https?://\S+", link) else ""
-    names = source_names(row)
-    paper = (("மின்வாரிய அறிவிப்பு • " if is_shutdown(row) and "மின்வாரியம்" not in names else "") + ", ".join(names)) if names else ""
     import sourcelink      # owner 11 Dec: an unknown paper by its site name; a 'news in a few lines' page is marked
-    paper = paper or (sourcelink.site_name(link) if link else "")
-    src = " - ".join(x for x in (paper, sourcelink.shown(link)) if x)
-    if not src:
-        return ""
+    paper = ", ".join(source_names(row)) or (sourcelink.site_name(link) if link else "")
     k = comment_kind(row)
-    if not is_sensitive(k):
+    if not paper or not has_comment(k):
         return ""
-    purpose = " ".join(x for x in (COMMENT_PURPOSE.get(k["kind"], COMMENT_PURPOSE["other"]), NOT_GUILTY if k["not_guilty"] else "") if x)
-    purpose = f"ℹ️ {purpose}" if purpose else ""
-    day = news_day(row)
-    msg = "\n".join(l for l in SOURCE_COMMENT.format(source=src, date=day, purpose=purpose).split("\n")
-                    if l.strip() and not (l.startswith("📅") and not day) and not (l.startswith("🙏") and k["no_follow"]))
-    if len(msg) > COMMENT_MAX and paper:      # a very long link: the paper's name is kept, the link left out
-        msg = msg.replace(src, paper, 1)
+    parts = SOURCE_COMMENT.format(paper=paper, date=news_day(row), link=sourcelink.shown(link), purpose=purpose_line(row, k))
+    if is_sensitive(k):
+        parts += "\n\n" + COMMENT_DM
+    msg = re.sub(r"\n{3,}", "\n\n", "\n".join(l for l in parts.split("\n") if l.strip() not in ("📅 Date:", "🔗")))
+    if len(msg) > COMMENT_MAX:      # a very long link: the paper's name is kept, the link left out
+        msg = re.sub(r"\n🔗[^\n]*\n", "", msg)
     return msg if len(msg) <= COMMENT_MAX else ""
 
 
 def is_source_comment(text):
-    """True for the page's own automatic source comment (comments.py never treats it as a viewer's comment)"""
+    """True for the page's own automatic source comment, the older text too (comments.py never treats it as a viewer's comment)"""
     t = str(text or "").lstrip()
-    return t.startswith("📰 News Source:") and ("DM மூலம் தெரிவிக்கலாம்" in t or "DM செய்யுங்கள்" in t)
+    if t.startswith("📰 News Source:"):
+        return "DM மூலம் தெரிவிக்கலாம்" in t or "DM செய்யுங்கள்" in t
+    return t.startswith("📰 Source:") and any(x in t for x in ("📅 Date:", "🔗", "ஒரே DM-ல்"))
 
 
 def link_hold(row):
@@ -2844,7 +2880,7 @@ def first_comment(token, media_id, sid, row):
             return
         msg = source_comment(row)
         if not msg:
-            log("no first comment: not a sensitive news, or its source is not known", sid)
+            log("no first comment: a power cut, or its source is not known", sid)
             return
         remember_comment(media_id, msg)      # owner 25 Nov: the same source text goes on YouTube
         for attempt in (1, 2):

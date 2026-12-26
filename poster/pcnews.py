@@ -628,13 +628,11 @@ def news_caption(p, row):
             continue
         lines.append(ln)
     body = "\n".join(lines).rstrip()
-    src = row.get("source_name") or ""
     tags = list((p.get("hashtags") or [])[:3]) + [f"#{p['district_en']}News", "#செய்திகள்"]
     out = [body, "", pcpages.SHARE_CALL, f"{p['label']} - முக்கிய செய்திகளுக்கு Follow செய்யுங்கள் 🙏"]
-    if src:
-        out += ["", f"📰 ஆதாரம்: {src}"]
     out += ["", " ".join(dict.fromkeys(tags))]
-    return "\n".join(out)[:2200]
+    import post      # owner 26 Dec: source + article link above the hashtags, as on the other pages
+    return post.fit_caption(post.with_source("\n".join(out), dict(row, caption="")))
 
 
 # ---------------------------------------------------------------- the run
@@ -688,6 +686,7 @@ def run_news(key, p, c=None, dry=None, now=None, st=None):
             mid, link = pcpages.post_instagram(key, mp4, cap)
             rec["ig"] = link or mid
             log(f"{key}: news posted to Instagram {rec['ig']}")
+            pcpages.first_comment(key, mid, row)      # owner 26 Dec: source, date, link and the line for its kind of news
         except Exception as e:
             rec["errors"].append("instagram: " + str(e)[:200])
             log(f"{key}: news not posted to Instagram: {str(e)[:200]}")

@@ -111,6 +111,8 @@ body::before{content:"";position:absolute;left:0;right:0;top:164px;height:208px;
 #end .e2{white-space:nowrap;background:#D7191F;color:#fff;font-size:56px;font-weight:800;line-height:1.1;letter-spacing:1px;padding:18px 44px 10px;border-radius:999px}
 #end .e4{max-width:920px;background:#FFD233;color:#0A0A0A;font-size:48px;font-weight:800;line-height:1.3;border-radius:12px;padding:12px 30px 6px;text-wrap:balance}
 #end .e3{color:#D7191F;font-size:48px;font-weight:800}
+#end .dis{display:flex;flex-direction:column;gap:6px;align-items:center;max-width:800px;margin-top:14px;background:#fff;border:3px solid #D7191F;border-radius:14px;padding:16px 34px 10px;font-size:36px;font-weight:700;line-height:1.35;color:#0A0A0A;white-space:nowrap}
+#end .dis b{color:#D7191F;font-weight:800}
 #ckend .tk line{stroke:#D7191F !important}#ckend .pr{stroke:#D7191F !important;filter:none !important}#ckend .tr{stroke:rgba(215,25,31,.25) !important}
 
 /* the chip above the headline: BREAKING NEWS, or the kind of news */

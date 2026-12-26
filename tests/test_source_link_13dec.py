@@ -26,7 +26,7 @@ class SourceLink13Dec(unittest.TestCase):
     def test_instagram_link_never_dropped(self):
         src = (ROOT / "poster" / "post.py").read_text(encoding="utf-8")
         self.assertNotIn("the link is dropped before the caption is cut", src)
-        self.assertIn('line = f"📰 Source: {src_full}" + (f": {sourcelink.shown(src)}"', src)
+        self.assertIn('[f"📰 Source: {src_full}"] + ([f"🔗 {sourcelink.shown(src)}"]', src)
 
 
 if __name__ == "__main__":

@@ -157,8 +157,72 @@ def headline_problems(d, article):
 
 
 def hard(errs):
-    """the writer problems without the soft headline-specifics one"""
-    return [e for e in (errs or []) if not str(e).startswith(PREFIX)]
+    """the writer problems without the soft ones (headline specifics, copied sentences, a child's name)"""
+    return [e for e in (errs or []) if not str(e).startswith((PREFIX, COPY_PREFIX, CHILD_PREFIX))]
+
+
+COPY_PREFIX = "copied sentences:"      # owner 26 Dec: SOFT - facts are free, a paper's own sentences are not
+CHILD_PREFIX = "child's name:"      # owner 26 Dec: SOFT - pocso.py holds the clear cases, this asks once about 'சிறுவன் <name>' without an age
+COPY_RUN, COPY_SHARE = 12, 0.30      # 12 words in one run, or 30% of the caption in runs of 8 words
+_CHILD = re.compile(r"(?:சிறுவன்|சிறுமி|மாணவன்|மாணவி)\s+([\u0B80-\u0BFF]{4,})")
+
+
+def copy_problems(d, article):
+    """SOFT: the caption repeats the article's own sentences -> one more writer try"""
+    try:
+        if not isinstance(d, dict) or _is_cut(d):
+            return []
+        w = lambda t: re.findall(r"[\w\u0B80-\u0BFF]+", str(t or ""))
+        cap = w("\n".join(l for l in str(d.get("caption") or "").split("\n") if not l.strip().startswith(("#", "\U0001F4CD"))))
+        art = " " + " ".join(w(article)) + " "
+        hit, longest, i = set(), 0, 0
+        while i + 8 <= len(cap):
+            n = 8
+            if " " + " ".join(cap[i:i + n]) + " " not in art:
+                i += 1
+                continue
+            while i + n < len(cap) and " " + " ".join(cap[i:i + n + 1]) + " " in art:
+                n += 1
+            hit.update(range(i, i + n))
+            longest = max(longest, n)
+            i += n
+        if longest >= COPY_RUN or (cap and len(hit) / len(cap) >= COPY_SHARE):
+            return [f"{COPY_PREFIX} the caption repeats {longest} words in a row of the article - tell the same facts in your own short sentences"]
+    except Exception:
+        pass
+    return []
+
+
+def child_problems(d, article):
+    """SOFT: in a crime news a word that the article uses as a name stands right after 'சிறுவன் / சிறுமி / மாணவி'"""
+    try:
+        import pocso
+        text = pocso._text(d)
+        if not isinstance(d, dict) or not (pocso.JJ_CRIME.search(text) and pocso.JJ_CHILD.search(text)):
+            return []
+        for m in _CHILD.finditer(text):
+            n = m.group(1)
+            if re.search(re.escape(n) + r"\s*(?:\(|என்ற|என்பவ|,\s*\d)", str(article or "")):
+                return [f"{CHILD_PREFIX} '{n}' looks like the name of a child in a crime news - never name the child, say only சிறுவன் / சிறுமி / மாணவி"]
+    except Exception:
+        pass
+    return []
+
+
+OFFICIAL = re.compile(r"(?:https?://)?(?:[a-z0-9-]+\.)+(?:gov\.in|nic\.in|ac\.in|edu\.in|res\.in)(?:/[A-Za-z0-9_./?=&%-]*)?", re.I)
+APPLY = re.compile(r"விண்ணப்ப|பதிவு\s*செய்|ஆன்லைன்|ஹால்\s*டிக்கெட்|நுழைவுச்\s*சீட்டு|தேர்வு\s*முடிவு")
+
+
+def apply_link(d, article):
+    """owner 26 Dec: an exam / job / scheme news whose article gives the official site -> '📝 Apply: <link>' in the caption (post.with_source
+    puts it above the source). Only a government / college address that stands in the article itself."""
+    cap = str(d.get("caption") or "")
+    if "📝 Apply:" in cap or _is_cut(d) or not APPLY.search(cap + " " + str(d.get("tamil_headline") or "")):
+        return
+    m = OFFICIAL.search(str(article or ""))
+    if m:
+        u = m.group(0).rstrip("./")
+        d["caption"] = cap.rstrip() + "\n\n📝 Apply: " + (u if u.lower().startswith("http") else "https://" + u)
 
 
 def _words(s):

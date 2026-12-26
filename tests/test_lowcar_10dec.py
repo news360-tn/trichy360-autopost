@@ -163,7 +163,9 @@ class Job(unittest.TestCase):
         self.assertTrue(P.is_source_comment(com))      # comments.py knows it is the page's own comment
         self.assertIn("1. ", com)
         self.assertIn("https://www.dinamani.com/b/2", com)
-        self.assertTrue(com.endswith(P.SOURCE_COMMENT.rsplit("\n", 1)[1]))      # owner 15 Dec: short - the DM line last
+        self.assertNotIn("நீக்கம்", com)      # owner 26 Dec: the correction / removal lines only with a sensitive news
+        hot = LC.comment([row("அ", source="https://www.dinamalar.com/news/a/1"), row("குட்கா விற்றவர் கைது", source="https://www.dinamani.com/b/2")])
+        self.assertTrue(hot.endswith(P.COMMENT_DM) and P.NOT_GUILTY in hot)
 
     def test_slides_count_and_no_paper_name(self):
         it = {"hl": "தலைப்பு", "short": "சிறு", "cat": "கல்வி", "icon": "school", "img": "", "loc": "திருப்பூர்",

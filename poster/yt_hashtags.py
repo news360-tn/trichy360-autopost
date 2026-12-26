@@ -145,7 +145,7 @@ def build(cap, page, name, head="", cfg=None):
     kw_line = next((x for x in reversed(lines) if x.startswith("🔎")), "")      # the keyword line is the LAST 🔎 line (a news line can start with 🔎 too)
     kws = [w.strip() for w in kw_line.lstrip("🔎").split(",") if w.strip()]
     kws = [w for w in kws if len(w) <= 30 and len(w.split()) <= 4 and "." not in w]      # keyword phrases only, never a sentence
-    body = "\n".join(l for l in text if l and not l.startswith(("#", "🔎", "📰")))
+    body = "\n".join(l for l in text if l and not l.startswith(("#", "🔎", "📰", "🔗", "📝")))
     daily = RASI if re.search(r"ராசிபலன்", cap or "") else GOLD if re.search(r"தங்கம்.{0,25}விலை|Gold ?rate", cap or "", re.I) else None
 
     home = "#" + name      # the tag the first line of the description already has

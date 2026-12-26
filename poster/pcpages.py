@@ -626,12 +626,9 @@ TAG_CALL = "👥 அக்கம்பக்கத்தினரையும்
 
 
 def caption(p, row):
-    src = row.get("source_name") or ""
     lines = [row["caption"].replace("உள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏",
                                      f"{SHARE_CALL}\n{TAG_CALL}\n{p['label']} - மின்தடை அறிவிப்புகளுக்கு Follow செய்யுங்கள் 🙏")]
-    if src:
-        lines += ["", f"📰 ஆதாரம்: {src}"]
-    lines += ["", " ".join(p.get("hashtags") or [])]
+    lines += ["", " ".join(p.get("hashtags") or [])]      # owner 26 Dec: a power cut names no source
     return "\n".join(lines)[:2200]
 
 
@@ -763,6 +760,24 @@ def post_instagram(key, path, cap):
     except Exception:
         link = ""
     return mid, link
+
+
+def first_comment(key, mid, row):
+    """the page's own first comment under a news reel (post.source_comment). Never raises: the reel is posted already"""
+    try:
+        import facebook
+        import igdirect
+        import post
+        msg = post.source_comment(row) if post.CONFIG.get("first_comment") else ""
+        if not msg or not mid:
+            return
+        if not creds(key):
+            _ig("POST", f"{mid}/comments", ig_token(key), message=msg)
+        else:
+            facebook._call("POST", f"{mid}/comments", igdirect.ready(key)[1], message=msg)
+        log(f"{key}: first comment added")
+    except Exception as e:
+        log(f"{key}: first comment not added (the reel is fine): {str(e)[:200]}")
 
 
 def facebook_on(key, c=None):

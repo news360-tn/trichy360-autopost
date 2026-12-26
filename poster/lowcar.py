@@ -235,22 +235,25 @@ def with_sources(cap, rows):
 
 
 def comment(rows):
-    """ONE first comment for the carousel: every news's paper + article link and date, then the page's usual lines"""
-    if not any(P.is_sensitive(P.comment_kind(r)) for r in rows):      # owner 23 Dec: first comment only with a sensitive news
+    """ONE first comment for the carousel: every news's paper, date and article link (a power cut names none), then the kind lines once"""
+    import sourcelink
+    rows = [r for r in rows if P.has_comment(P.comment_kind(r)) and P.source_names(r)]
+    if not rows:
         return ""
-    srcs = []
-    for i, r in enumerate(rows, 1):
-        names = ", ".join(P.source_names(r))
-        link = str(r.get("source") or "").strip()
-        link = link if re.fullmatch(r"https?://\S+", link) else ""
-        day = P.news_day(r)
-        srcs.append(f"{i}. " + " - ".join(x for x in (names, link) if x) + (f" ({day})" if day else ""))
-    head = "📰 News Source:" + ("\n" if len(rows) > 1 else " ") + "\n".join(srcs)
-    rest = P.SOURCE_COMMENT.rsplit("\n", 1)[1]      # owner 15 Dec: short first comment - only the DM line after the sources
-    msg = head + "\n" + rest
-    if len(msg) > P.COMMENT_MAX:      # very long links: the papers' names are kept
-        msg = "📰 News Source:\n" + "\n".join(f"{i}. {', '.join(P.source_names(r))}" for i, r in enumerate(rows, 1)) + "\n" + rest
-    return msg[:P.COMMENT_MAX]
+    if len(rows) == 1:
+        return P.source_comment(rows[0])
+
+    def build(links):
+        out = ["📰 Source:"]
+        for i, r in enumerate(rows, 1):
+            link, day = str(r.get("source") or "").strip(), P.news_day(r)
+            out.append(f"{i}. {', '.join(P.source_names(r))}" + (f" ({day})" if day else "")
+                       + (f"\n🔗 {sourcelink.shown(link)}" if links and re.fullmatch(r"https?://\S+", link) else ""))
+        hot = any(P.is_sensitive(P.comment_kind(r)) for r in rows)
+        accused = any(P.comment_kind(r)["kind"] == "crime" or P.comment_kind(r)["not_guilty"] for r in rows)
+        return "\n\n".join(["\n".join(out)] + ([P.NOT_GUILTY] if accused else []) + ([P.RESPECT, P.COMMENT_DM] if hot else [P.COMMENT_PURPOSE["other"]]))
+    msg = build(True)
+    return (msg if len(msg) <= P.COMMENT_MAX else build(False))[:P.COMMENT_MAX]      # very long links: the papers' names are kept
 
 
 def slide_videos(jpgs, work, day, seed_extra=0):

@@ -98,9 +98,19 @@ def end_ask(spec):
     """owner 22 Dec phase 2: the end card's ask. A send to a friend counts most with Instagram, so news people pass on (power cut,
     accident, crime, weather, water, traffic) asks for a Send to the town's friends; the rest keeps Save + Share"""
     text = " ".join(str(x or "") for x in [(spec or {}).get("cat"), (spec or {}).get("mini"), *((spec or {}).get("hook") or [])])
+    if (spec or {}).get("mourn"):      # owner 26 Dec: nobody is asked to share a family's loss
+        return "🙏 ஆழ்ந்த இரங்கல்"
     if SEND_NEWS.search(text + " "):
         return newsdesign.glue("📤 உங்கள் ஊர் நண்பர்களுக்கு Send பண்ணுங்க")
     return "📌 Save • தேவைப்படுவோருக்கு Share"
+
+
+def end_box(spec):
+    """owner 26 Dec: how to ask for a correction / update / removal - a small box on the END card of sensitive news only (post.is_sensitive),
+    never on the news pages, never on a power cut"""
+    if not (spec or {}).get("dm_box"):
+        return ""
+    return '<div class="dis"><b>திருத்தம் / Update / நீக்கம்?</b><span>Reel link + கோரிக்கையை DM செய்யுங்கள்</span></div>'
 
 
 def card_for(fact):
@@ -516,12 +526,12 @@ def repeats(punch, first):
 
 
 def end_card_s():
-    """owner 13 Dec: how long the end card shows (poster/config.json "end_card_s", 1.2-2.0 s, default 1.8) - its animation (fade 0.3 s, ring 1 s)
+    """owner 13 Dec: how long the end card shows (poster/config.json "end_card_s", 1.2-2.0 s, default 2.0) - its animation (fade 0.3 s, ring 1 s)
     fits inside"""
     try:
-        v = float(json.loads((Path(__file__).resolve().parent.parent / "poster" / "config.json").read_text()).get("end_card_s") or 1.8)
+        v = float(json.loads((Path(__file__).resolve().parent.parent / "poster" / "config.json").read_text()).get("end_card_s") or 2.0)
     except Exception:
-        v = 1.8
+        v = 2.0
     return min(2.0, max(1.2, v))
 
 
@@ -714,7 +724,7 @@ def build_html(spec, shots, sents, caps, hook_end, end_t, total, page):
 {cards}
 {summary}
 <div id="cap">{cap_html}</div>
-<div id="end"><img src="{logo}"><div class="e1">{E(page['tagline'])}</div><div class="e2">FOLLOW @{page['handle']}</div><div class="e4">{E(end_ask(spec))}</div><div class="e3">{E(spec.get('location',''))}</div></div>
+<div id="end"><img src="{logo}"><div class="e1">{E(page['tagline'])}</div><div class="e2">FOLLOW @{page['handle']}</div><div class="e4">{E(end_ask(spec))}</div><div class="e3">{E(spec.get('location',''))}</div>{end_box(spec)}</div>
 <script>
 const D={data};
 const cl=x=>Math.max(0,Math.min(1,x)), ease=x=>1-Math.pow(1-x,3), back=x=>{{const c=1.70158,c3=c+1;return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2)}};

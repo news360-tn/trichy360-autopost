@@ -24,8 +24,9 @@ class Caption13Dec(unittest.TestCase):
                "source": "https://www.dinamalar.com/news/x/1"}
         cap = post.final_caption(row)
         self.assertNotIn("🔎", cap)
-        self.assertTrue(cap.rstrip().split("\n")[-1].startswith("📰 Source:"), cap[-200:])
-        tags = re.findall(r"#[^\s#]+", cap.split("📰 Source:")[0].split("📰 முழு விவரம்")[-1])
+        self.assertTrue(cap.rstrip().split("\n")[-1].startswith("#"), cap[-200:])
+        self.assertIn("\n🔗 https://www.dinamalar.com/news/x/1\n\n#", cap)
+        tags = re.findall(r"#[^\s#]+", cap.split("🔗")[1])
         self.assertIn(post.TAG.lower(), [t.lower() for t in tags])
         self.assertLessEqual(len(tags), 5)
 

@@ -25,7 +25,7 @@ class NewsMusic13Dec(unittest.TestCase):
         self.assertIs(CFG["reel_ai_tag"], True)      # owner 13 Dec 00:11: kept, smaller
         self.assertIs(CFG["reel_source_label"], True)      # owner 14 Dec: the paper name reaches the reel again (reel_source line)
         self.assertIs(CFG["reel_source"], True)
-        self.assertEqual(CFG["end_card_s"], 1.8)
+        self.assertEqual(CFG["end_card_s"], 2.0)
 
     def test_moods(self):
         self.assertEqual(M.mood_for("கோவையில் நாளை மின்தடை"), "alert")

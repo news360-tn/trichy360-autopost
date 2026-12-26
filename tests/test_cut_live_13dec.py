@@ -136,10 +136,10 @@ def test_date_chip_shows_cut_days(monkeypatch):
     assert post.chip_date({"headline_ta": "கார் விபத்தில் 2 பேர் காயம்"}) == "13 டிசம்பர் 2026"
 
 
-def test_power_cut_caption_keeps_source_line():
+def test_power_cut_caption_names_no_source():
     import post
     row = {"story_id": "RN-1181", "headline_ta": f"{D} மாவட்டத்தில் நாளை (டிசம்பர் 14) மின்தடை", "headline_en": "Power cut",
            "caption": story()["caption"], "source": "https://www.dinamalar.com/news/x/4402517", "published": "2026-12-13"}
     cap = post.final_caption(row)
-    assert "📰 Source:" in cap and "https://www.dinamalar.com/news/x/4402517" in cap
+    assert "📰 Source:" not in cap and "http" not in cap      # owner 26 Dec: never on a power cut
     assert len([t for t in cap.split() if t.startswith("#")]) == 5

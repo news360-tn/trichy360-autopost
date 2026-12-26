@@ -126,6 +126,9 @@ def write(art, today):
             print(f"attempt {attempt} {model}: {e}")
             continue
         errors = validate(d, art["text"] + " " + art["title"], published=art.get("published")) + day_problems(d, art)
+        if attempt <= 1:      # owner 26 Dec: asked once, never a held story
+            import viral
+            errors += viral.copy_problems(d, art["text"]) + viral.child_problems(d, art["text"])
         errors = _soft(errors, attempt <= 1)
         if not errors:
             errors = factcheck(d, art)
@@ -197,6 +200,7 @@ def write(art, today):
     try:      # owner 13 Dec: the viral pattern - targeted send line, caption key lines first, save / follow-up lines
         import viral
         viral.apply(d)
+        viral.apply_link(d, art.get("text"))
     except Exception as e:
         print("viral lines not added:", str(e)[:120])
     return d, model, errs, att

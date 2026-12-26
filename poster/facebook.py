@@ -557,6 +557,8 @@ def fb_caption(cap, page_tag, tags=None, short=False, tamil_tag=""):
         if l.strip().startswith("🔎"):      # owner 26 Nov: the keyword line stays LAST, after the hashtags
             kw_line = l.strip()
             continue
+        if l.strip().startswith(("🔗", "📝 Apply:")):      # owner 26 Dec: the link lines of the Instagram caption
+            continue
         l = re.sub(r"\s*:?\s*https?://\S+", "", l)      # owner 24 Nov: no outside link in the Facebook post text (Facebook shows such posts to far
         #                                                fewer people) - the article link is in the first comment; "📰 Source: <paper> (<date>)" stays
         t = re.findall(r"#[^\s#]+", l)
@@ -749,7 +751,7 @@ def source_comment(page_id, tok, obj, kind, caption, link, comment=""):
     news, the DM line; no Follow line on a death) - or just the link when that text is not known. If Facebook refuses the comment, the
     link is added to the post text instead (never lost). -> where it went"""
     try:
-        _call("POST", f"{obj}/comments", tok, message=comment or f"📰 News Source: {str(link).split('#', 1)[0]}")
+        _call("POST", f"{obj}/comments", tok, message=comment or f"📰 Source: {str(link).split('#', 1)[0]}")
         return "comment"
     except Exception as e:
         log("source comment not added - the link goes into the post text instead:", str(e)[:150])

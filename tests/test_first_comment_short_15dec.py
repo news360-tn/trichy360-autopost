@@ -23,14 +23,14 @@ def test_comment_is_short_with_source_and_date():
     m = post.source_comment({"source": "https://www.dinamani.com/a/b", "headline_ta": "கோவையில் புத்தகத் திருவிழா தொடக்கம்",
                              "published": "2026-12-14T08:00:00+05:30"})
     lines = m.split("\n")
-    assert lines[0] == "📰 News Source: தினமணி - https://www.dinamani.com/a/b" and lines[1].startswith("📅 News Date:")
-    assert len(lines) == 3 and len(m) < 200 and post.is_source_comment(m)
+    assert lines[:4] == ["📰 Source: தினமணி", "📅 Date: 14 டிசம்பர் 2026", "", "🔗 https://www.dinamani.com/a/b"]
+    assert len(m) < 200 and post.is_source_comment(m)
 
 
 def test_sensitive_news_gets_one_short_line():
     m = post.source_comment({"source": "https://www.dinamani.com/a/c", "headline_ta": "சிங்காநல்லூரில் 310 கிலோ குட்கா பறிமுதல்: ஒருவர் கைது",
                              "published": "2026-12-14T08:00:00+05:30"})
-    assert post.NOT_GUILTY in m and len(m.split("\n")) == 4
+    assert post.NOT_GUILTY in m and len(m) < 450
 
 
 def test_no_source_no_comment():

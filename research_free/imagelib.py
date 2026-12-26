@@ -223,14 +223,14 @@ def kinds(headline_ta):
 
 
 def openings(cfg, headline_ta, where):
-    """up to 4 opening pictures of this kind of news not used today on these pages, the longest unused first"""
+    """up to 8 opening pictures of this kind of news not used today on these pages, the longest unused first"""
     d, ks, fit = used(), kinds(headline_ta), []
     for r in rows(cfg):
         if r.get("theme") not in ks or any(f"{p}|{r['file']}" in d and _days_ago(d[f"{p}|{r['file']}"]) < cfg["rest_days"] for p in where):
             continue
         here = max((d.get(f"{p}|{r['file']}", "") for p in where), default="")
         fit.append((here, ks.index(r["theme"]), max((v for k, v in d.items() if k.endswith("|" + r["file"])), default=""), r["file"], r))
-    return [x[-1] for x in sorted(fit, key=lambda x: x[:4])][:4]
+    return [x[-1] for x in sorted(fit, key=lambda x: x[:4])][:8]
 
 
 THEME_ASK = ("The pictures are symbolic OPENING pictures for the kind of news (an arrest, a festival, farming ...), not the scene itself. Give each picture a "

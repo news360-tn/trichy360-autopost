@@ -15,9 +15,8 @@ sys.path.insert(0, str(ROOT / "poster"))
 import post      # noqa: E402
 
 LINK = "https://www.dinamalar.com/news/tamil-nadu-district-news/x/4001"
-DM = "✉️ செய்தியில் திருத்தம், மாற்றம் அல்லது நீக்கம் தேவைப்பட்டால் DM செய்யுங்கள்."      # owner 15 Dec: short comment - no Note, no Follow line
-OWNER_TEXT = ("📰 News Source: தினமலர் - " + LINK + "\n"
-              "📅 News Date: 18 நவம்பர் 2026\n" + DM)      # owner 15 Dec: ordinary news gets no extra line
+DM = post.COMMENT_DM      # owner 26 Dec: only on sensitive news
+OWNER_TEXT = ("📰 Source: தினமலர்\n📅 Date: 18 நவம்பர் 2026\n\n🔗 " + LINK + "\n\nℹ️ பொதுமக்களின் தகவலுக்காகப் பகிரப்படுகிறது.")      # owner 26 Dec
 
 
 def row(head="குமாரபாளையத்தில் புத்தகக் கண்காட்சி தொடக்கம்", cat="", en="Book fair begins in Kumarapalayam", **kw):
@@ -68,13 +67,16 @@ class SourceComment(unittest.TestCase):
             with self.subTest(head=head):
                 self.assertEqual(post.comment_kind(row(head, cat, ""))["kind"], kind)
                 msg = post.source_comment(row(head, cat, ""))
-                if post.COMMENT_PURPOSE[kind]:
-                    self.assertIn("\nℹ️ " + post.COMMENT_PURPOSE[kind], msg)      # owner 23 Dec: every line starts with its mark
-                self.assertTrue(msg.startswith("📰 News Source: "))      # a power cut: "மின்வாரிய அறிவிப்பு • தினமலர் - ..."
-                self.assertIn("தினமலர் - " + LINK + "\n📅 News Date: 18 நவம்பர் 2026\n", msg)
-                self.assertTrue(msg.endswith(DM))
-                self.assertNotIn("\n\n", msg)
-        self.assertEqual(set(post.COMMENT_PURPOSE), {k for _, _, k in REAL})      # no line without a test
+                if kind == "power_cut":      # owner 26 Dec: a power cut has no first comment
+                    self.assertEqual(msg, "")
+                    continue
+                self.assertTrue(msg.startswith("📰 Source: தினமலர்\n📅 Date: 18 நவம்பர் 2026\n\n🔗 " + LINK + "\n\n"))
+                self.assertIn(post.purpose_line(row(head, cat, ""), post.comment_kind(row(head, cat, ""))), msg)
+                hot = post.is_sensitive(post.comment_kind(row(head, cat, "")))
+                self.assertEqual(msg.endswith("\n\n" + DM), hot)      # the correction / removal lines on sensitive news only
+                self.assertEqual("நீக்கம்" in msg, hot)
+                self.assertNotIn("\n\n\n", msg)
+        self.assertEqual(set(post.COMMENT_PURPOSE) - {"exam"}, {k for _, _, k in REAL})      # no line without a test
 
     def test_english_headline_does_not_mislead(self):
         self.assertEqual(post.comment_kind(row("நாமக்கல்லில் இயற்கை மருத்துவ விழிப்புணர்வுப் பேரணி", "Health",
@@ -92,7 +94,7 @@ class SourceComment(unittest.TestCase):
 
     def test_death_with_someone_accused_adds_not_guilty(self):
         msg = post.source_comment(row("திருச்சியில் 2 பவுன் நகைக்காக மூதாட்டி கொலை: போதை சகோதரர்கள் உட்பட 3 பேர் கைது", "Crime & Safety", ""))
-        self.assertIn(post.COMMENT_PURPOSE["death"] + " " + post.NOT_GUILTY, msg)
+        self.assertIn(post.NOT_GUILTY + "\n\n" + post.COMMENT_PURPOSE["death"], msg)
         court = post.source_comment(row("கோவையில் 4 கிலோ நகை கொள்ளை: மூவருக்கு தலா 7 ஆண்டு சிறை", "Crime & Safety", ""))
         self.assertNotIn(post.NOT_GUILTY, court)      # convicted: "not guilty until proven" would be wrong
 
@@ -105,32 +107,35 @@ class SourceComment(unittest.TestCase):
             self.assertLessEqual(len(msg), 2200)
 
     def test_date_in_india_time(self):      # 18 Nov 20:00 UTC = 19 Nov 01:30 IST
-        self.assertIn("📅 News Date: 19 நவம்பர் 2026", post.source_comment(row(published="2026-11-18T20:00:00Z")))
+        self.assertIn("📅 Date: 19 நவம்பர் 2026", post.source_comment(row(published="2026-11-18T20:00:00Z")))
         self.assertEqual(post.news_day(row(published="2026-11-18T20:00:00+00:00")), "19 நவம்பர் 2026")
         self.assertEqual(post.source_credit(row(published="2026-11-18T20:00:00Z"))[1], "தினமலர் (19 நவம்பர் 2026)")      # caption / end card agree
 
     def test_unknown_date_line_left_out(self):
         msg = post.source_comment(row(published=""))
         self.assertNotIn("📅", msg)
-        self.assertEqual(msg, "📰 News Source: தினமலர் - " + LINK + "\n" + DM)
+        self.assertEqual(msg, OWNER_TEXT.replace("\n📅 Date: 18 நவம்பர் 2026", ""))
 
     def test_unknown_paper_link_only_and_no_source_no_comment(self):
         self.assertTrue(post.source_comment(row(source="https://local-blog.example/a/1")).startswith(
-            "📰 News Source: local-blog.example - https://local-blog.example/a/1\n📅"))      # owner 11 Dec: the site names an unknown paper
+            "📰 Source: local-blog.example\n📅 Date: 18 நவம்பர் 2026\n\n🔗 https://local-blog.example/a/1\n"))      # owner 11 Dec: the site names an unknown paper
         self.assertEqual(post.source_comment(row(source="")), "")
         self.assertEqual(post.source_comment(row(source="manual")), "")
 
-    def test_power_cut_names_the_board_notice(self):
-        with mock.patch.object(post, "is_shutdown", return_value=True):
-            self.assertTrue(post.source_comment(row()).startswith("📰 News Source: மின்வாரிய அறிவிப்பு • தினமலர் - "))
+    def test_sensitive_only_again_by_the_config(self):
+        with mock.patch.dict(post.CONFIG, {"first_comment_all": False}):
+            self.assertEqual(post.source_comment(row()), "")
+            self.assertTrue(post.source_comment(row("பாண்டமங்கலம் அருகே குட்கா விற்பனையாளர் கைது")).endswith(DM))
 
     def test_very_long_link_keeps_the_paper(self):
         msg = post.source_comment(row(source=LINK + "/" + "a" * 2100))
-        self.assertTrue(msg.startswith("📰 News Source: தினமலர்\n📅"))
+        self.assertTrue(msg.startswith("📰 Source: தினமலர்\n📅"))
+        self.assertNotIn("🔗", msg)
         self.assertLessEqual(len(msg), 2200)
 
     def test_marker_for_the_comment_bot(self):
         self.assertTrue(post.is_source_comment(post.source_comment(row())))
+        self.assertTrue(post.is_source_comment("📰 News Source: தினமலர் - https://x.in/1\n✉️ செய்தியில் நீக்கம் தேவைப்பட்டால் DM செய்யுங்கள்."))      # the older comments
         self.assertFalse(post.is_source_comment("இது உண்மையா? எந்த பேப்பர்?"))
 
 

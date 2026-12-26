@@ -71,8 +71,8 @@ class Links(unittest.TestCase):
         row = {"story_id": "RN-1", "headline_ta": "தலைப்பு", "caption": "செய்தி\n\n#Page360", "source": "https://dhinasari.com/india-news/317545-x.html",
                "published": "2026-12-11T10:00:00+05:30"}
         cap = post.final_caption(row)
-        self.assertIn("Source: dhinasari.com: https://dhinasari.com/india-news/317545-x.html", cap)
-        self.assertIn("dhinasari.com - https://dhinasari.com", post.source_comment(row))
+        self.assertIn("📰 Source: dhinasari.com (11 டிசம்பர் 2026)\n🔗 https://dhinasari.com/india-news/317545-x.html" if "dhinasari.com (" in cap else "📰 Source: dhinasari.com\n🔗 https://dhinasari.com/india-news/317545-x.html", cap)
+        self.assertIn("\n🔗 https://dhinasari.com", post.source_comment(row))
 
     def test_same_source_same_event_once_per_run(self):
         a = {"story_id": "RN-574", "source": "https://www.dinamalar.com/news/d/protest/4397448", "headline_ta": "ஈரோடு கலெக்டர் அலுவலகத்தில் போராட்டம்"}

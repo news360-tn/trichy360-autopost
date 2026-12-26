@@ -1345,9 +1345,9 @@ class NewsSourceShown11Nov(unittest.TestCase):
         self.assertEqual(post.source_credit(self.row(source="https://unknown-blog.example/x")), ("", ""))
 
     def test_caption_line_after_place(self):
-        self.assertTrue(post.final_caption(self.row()).endswith("📰 Source: தினமலர் (10 நவம்பர் 2026): https://www.dinamalar.com/news/tamil-nadu-district-news-namakkal/x/1"))
+        self.assertTrue(post.final_caption(self.row()).count("📰 Source: தினமலர் (10 நவம்பர் 2026)\n🔗 https://www.dinamalar.com/news/tamil-nadu-district-news-namakkal/x/1\n\n#") == 1)
         # owner 11 Dec: every caption carries its Source line - an unknown paper is named by its site
-        self.assertTrue(post.final_caption(self.row(source="https://unknown-blog.example/x")).endswith("📰 Source: unknown-blog.example: https://unknown-blog.example/x"))
+        self.assertTrue(post.final_caption(self.row(source="https://unknown-blog.example/x")).count("📰 Source: unknown-blog.example\n🔗 https://unknown-blog.example/x\n\n#") == 1)
 
     def test_reel_shows_it(self):
         src = (ROOT / "reel" / "reel4.py").read_text(encoding="utf-8")
@@ -1414,12 +1414,12 @@ class CommentRepliesNeedOwner11Nov(unittest.TestCase):
                "source": "https://www.dinamalar.com/news/x/1", "published": "2026-11-10T09:00:00+05:30", "importance": "Medium",
                "caption": "ராசிபுரம் அருகே 9 பேர் கைது\n\n📍 ராசிபுரம் | 10 நவம்பர் 2026\n\n#Rasipuram360", "category": "Crime"}
         cap = post.final_caption(row)
-        self.assertEqual(cap.split("\n")[-1], "📰 Source: தினமலர் (10 நவம்பர் 2026): https://www.dinamalar.com/news/x/1")
+        self.assertIn("\n📰 Source: தினமலர் (10 நவம்பர் 2026)\n🔗 https://www.dinamalar.com/news/x/1\n\n#", cap)
         self.assertEqual(cap.count("Source:"), 1)
         self.assertEqual(post.final_caption(dict(row, source="https://unknown.example/x")).count("Source:"), 1)      # owner 11 Dec: site name for an unknown paper
         # owner 19 Nov (was 11 Nov: no source comment): the caption keeps its source line above AND the page's own first comment gives
         # the source + news date automatically (post.SOURCE_COMMENT)
-        self.assertTrue(post.source_comment(row).startswith("📰 News Source: தினமலர் - https://www.dinamalar.com/news/x/1\n📅 News Date: 10 நவம்பர் 2026\n"))
+        self.assertTrue(post.source_comment(row).startswith("📰 Source: தினமலர்\n📅 Date: 10 நவம்பர் 2026\n\n🔗 https://www.dinamalar.com/news/x/1\n"))
 
 
 class PowercutRefusalRemembered11Nov(unittest.TestCase):

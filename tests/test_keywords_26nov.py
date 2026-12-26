@@ -22,11 +22,11 @@ class KeywordTest(unittest.TestCase):
         p.start()
         self.addCleanup(p.stop)
 
-    def test_keyword_line_comes_after_the_hashtags_and_before_the_source(self):
+    def test_keyword_line_comes_after_the_hashtags_and_the_source_stands_above_them(self):
         cap = post.final_caption(dict(ROW))
         i_tag, i_kw, i_src = cap.rfind("#"), cap.find("🔎"), cap.find("📰 Source")
         self.assertGreater(i_kw, i_tag)      # after the hashtags
-        self.assertGreater(i_src, i_kw)      # the source stays the very last line
+        self.assertLess(i_src, cap.find("\n#"))      # owner 26 Dec: source + link just above the hashtags
         self.assertLessEqual(cap.count("#"), 5)
         self.assertLessEqual(post.ig_len(cap), post.CAPTION_LIMIT)
         kw_line = next(l for l in cap.split("\n") if l.startswith("🔎"))
