@@ -97,7 +97,8 @@
    "power_cut": false,
    "listed_at": "2026-12-26T22:09:38.872213+05:30",
    "writer_retries": 1,
-   "picked_at": "2026-12-27T00:35:47.642990+05:30"
+   "picked_at": "2026-12-27T00:35:47.642990+05:30",
+   "refused": "not filed: all free models failed: no usable answer from the models; claude: anthropic 400 Your credit balance is t"
   },
   "Ca7effbb": {
    "id": "Ca7effbb",
@@ -111,7 +112,8 @@
    "power_cut": false,
    "late_listed": true,
    "listed_at": "2026-12-27T00:33:54.499101+05:30",
-   "picked_at": "2026-12-27T00:35:47.642988+05:30"
+   "picked_at": "2026-12-27T00:35:47.642988+05:30",
+   "refused": "not filed: all free models failed: no free model answered: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Reques"
   },
   "C52fe3c1": {
    "id": "C52fe3c1",
@@ -127,7 +129,8 @@
     "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/26/%E0%AE%AE%E0%AE%BE%E0%AE%B0%E0%AE%BF%E0%AE%B8%E0%AF%8D-%E0%AE%B0%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D%E0%AE%B5%E0%AF%87-%E0%AE%AE%E0%AF%87%E0%AE%AE%E0%AF%8D%E0%AE%AA%E0%AE%BE%E0%AE%B2%E0%AE%AE%E0%AF%8D-%E0%AE%AA%E0%AE%BF%E0%AE%AA%E0%AF%8D-15-%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AF%81%E0%AE%B3%E0%AF%8D-%E0%AE%A4%E0%AE%BF%E0%AE%B1%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AF%81"
    ],
    "listed_at": "2026-12-27T00:33:54.499101+05:30",
-   "picked_at": "2026-12-27T00:35:47.642985+05:30"
+   "picked_at": "2026-12-27T00:35:47.642985+05:30",
+   "refused": "not filed: all free models failed: no usable answer from the models; claude: anthropic 400 Your credit balance is t"
   }
  },
  "rounds": {
@@ -720,7 +723,12 @@
     "C52fe3c1",
     "C9b52219",
     "Ca7effbb"
-   ]
+   ],
+   "refused": {
+    "C9b52219": "not filed: all free models failed: no usable answer from the models; claude: anthropic 400 Your credit balance is t",
+    "Ca7effbb": "not filed: all free models failed: no free model answered: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Reques",
+    "C52fe3c1": "not filed: all free models failed: no usable answer from the models; claude: anthropic 400 Your credit balance is t"
+   }
   }
  },
  "retry": {
