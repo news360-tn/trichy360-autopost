@@ -40,6 +40,7 @@ jobs:
       PICK_WAIT_MIN: "60"
       PICK_REQUIRE_EMAIL: "0"
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      LIBRARY_KEY: ${{ secrets.LIBRARY_KEY }}      # read-only key of the private picture library
       SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}

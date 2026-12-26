@@ -214,7 +214,7 @@ def test_settings_and_saved_records():
         assert "research_free/archive/library_used.json" in (flows / name).read_text(encoding="utf-8")
     for f in flows.glob("*.yml"):      # every job that can take a library picture has the key of the private copy beside the vision key
         t = f.read_text(encoding="utf-8")
-        if f.name in ("post.yml", "powercut.yml", "research_free.yml", "write_stories.yml", "pcpages.yml", "library_check.yml"):
+        if f.name in ("post.yml", "powercut.yml", "research_free.yml", "write_stories.yml", "pick.yml", "pcpages.yml", "library_check.yml"):
             assert t.count("LIBRARY_KEY: ${{ secrets.LIBRARY_KEY }}") == t.count("GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}") > 0, f.name
     assert 'IMAGE_LIBRARY: "0"' in (flows / "backend_news.yml").read_text(encoding="utf-8")
     assert os.path.basename(imagelib.USED_FILE) == "library_used.json"
