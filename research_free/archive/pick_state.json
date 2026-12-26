@@ -82,7 +82,8 @@
     "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/26/%E0%AE%AE%E0%AE%BE%E0%AE%B0%E0%AE%BF%E0%AE%B8%E0%AF%8D-%E0%AE%B0%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D%E0%AE%B5%E0%AF%87-%E0%AE%AE%E0%AF%87%E0%AE%AE%E0%AF%8D%E0%AE%AA%E0%AE%BE%E0%AE%B2%E0%AE%AE%E0%AF%8D-%E0%AE%AA%E0%AE%BF%E0%AE%AA%E0%AF%8D-15-%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AF%81%E0%AE%B3%E0%AF%8D-%E0%AE%A4%E0%AE%BF%E0%AE%B1%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AF%81"
    ],
    "listed_at": "2026-12-27T00:33:54.499101+05:30",
-   "writer_retries": 1
+   "writer_retries": 1,
+   "picked_at": "2026-12-27T03:58:22.836696+05:30"
   },
   "Cb06b7bc": {
    "id": "Cb06b7bc",
@@ -94,7 +95,8 @@
    "category": "குற்றம்",
    "score": 12.23,
    "power_cut": false,
-   "listed_at": "2026-12-27T03:55:15.613777+05:30"
+   "listed_at": "2026-12-27T03:55:15.613777+05:30",
+   "picked_at": "2026-12-27T03:58:22.836692+05:30"
   },
   "C03bf7f8": {
    "id": "C03bf7f8",
@@ -106,7 +108,8 @@
    "category": "மழை / வானிலை",
    "score": 11.9,
    "power_cut": false,
-   "listed_at": "2026-12-27T03:55:15.613777+05:30"
+   "listed_at": "2026-12-27T03:55:15.613777+05:30",
+   "picked_at": "2026-12-27T03:58:22.836698+05:30"
   },
   "C87729db": {
    "id": "C87729db",
@@ -770,8 +773,25 @@
    ],
    "sent": false,
    "deadline": "2026-12-27T04:55:15.613777+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 3 of 10 by insights",
+    "ids": [
+     "Cb06b7bc",
+     "C52fe3c1",
+     "C03bf7f8"
+    ],
+    "topics": {
+     "Cb06b7bc": "crime",
+     "C52fe3c1": "civic",
+     "C03bf7f8": "weather"
+    },
+    "at": "2026-12-27T03:58:22.836680+05:30"
+   },
+   "written": [
+    "C03bf7f8",
+    "C52fe3c1",
+    "Cb06b7bc"
+   ]
   }
  },
  "retry": {
