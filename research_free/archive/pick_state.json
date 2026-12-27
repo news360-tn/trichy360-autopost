@@ -105,7 +105,8 @@
    "category": "பொது",
    "score": 5.7,
    "power_cut": false,
-   "listed_at": "2026-12-27T22:36:40.470896+05:30"
+   "listed_at": "2026-12-27T22:36:40.470896+05:30",
+   "picked_at": "2026-12-27T22:40:22.711433+05:30"
   },
   "Cba9efa9": {
    "id": "Cba9efa9",
@@ -118,7 +119,8 @@
    "score": 5.4,
    "power_cut": false,
    "late_listed": true,
-   "listed_at": "2026-12-27T22:36:40.470896+05:30"
+   "listed_at": "2026-12-27T22:36:40.470896+05:30",
+   "picked_at": "2026-12-27T22:40:22.711447+05:30"
   },
   "C14ef5f2": {
    "id": "C14ef5f2",
@@ -827,8 +829,22 @@
    ],
    "sent": false,
    "deadline": "2026-12-27T23:36:40.470896+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 2 of 4 by insights",
+    "ids": [
+     "Cc32ec77",
+     "Cba9efa9"
+    ],
+    "topics": {
+     "Cc32ec77": "other",
+     "Cba9efa9": "temple"
+    },
+    "at": "2026-12-27T22:40:22.711421+05:30"
+   },
+   "written": [
+    "Cba9efa9",
+    "Cc32ec77"
+   ]
   }
  },
  "retry": {},
