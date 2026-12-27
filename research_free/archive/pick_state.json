@@ -60,7 +60,8 @@
    "score": 12.23,
    "power_cut": false,
    "listed_at": "2026-12-27T03:55:15.613777+05:30",
-   "writer_retries": 5
+   "writer_retries": 5,
+   "picked_at": "2026-12-27T14:59:14.491682+05:30"
   },
   "C03bf7f8": {
    "id": "C03bf7f8",
@@ -131,7 +132,8 @@
     "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/26/%E0%AE%AE%E0%AE%BF%E0%AE%A9%E0%AF%8D%E0%AE%B5%E0%AE%BE%E0%AE%B0%E0%AE%BF%E0%AE%AF-%E0%AE%92%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%A8%E0%AF%8D%E0%AE%A4%E0%AE%A4%E0%AF%8D-%E0%AE%A4%E0%AF%8A%E0%AE%B4%E0%AE%BF%E0%AE%B2%E0%AE%BE%E0%AE%B3%E0%AE%BE%E0%AF%8D%E0%AE%95%E0%AE%B3%E0%AF%88%E0%AE%A8%E0%AE%BF%E0%AE%B0%E0%AE%A8%E0%AF%8D%E0%AE%A4%E0%AE%B0%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%9F%E0%AF%81%E0%AE%A4%E0%AF%8D%E0%AE%A4-%E0%AE%B5%E0%AE%B2%E0%AE%BF%E0%AE%AF%E0%AF%81%E0%AE%B1%E0%AF%81%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%B2%E0%AF%8D"
    ],
    "listed_at": "2026-12-27T03:55:15.613777+05:30",
-   "writer_retries": 4
+   "writer_retries": 4,
+   "picked_at": "2026-12-27T14:59:14.491690+05:30"
   },
   "Cc8b76f7": {
    "id": "Cc8b76f7",
@@ -156,7 +158,8 @@
    "score": 6.4,
    "power_cut": false,
    "listed_at": "2026-12-27T07:24:33.778982+05:30",
-   "writer_retries": 3
+   "writer_retries": 3,
+   "picked_at": "2026-12-27T14:59:14.491685+05:30"
   },
   "C2ea9cae": {
    "id": "C2ea9cae",
@@ -168,7 +171,8 @@
    "category": "பொது",
    "score": 6.74,
    "power_cut": false,
-   "listed_at": "2026-12-27T14:56:59.695308+05:30"
+   "listed_at": "2026-12-27T14:56:59.695308+05:30",
+   "picked_at": "2026-12-27T14:59:14.491688+05:30"
   }
  },
  "rounds": {
@@ -863,8 +867,28 @@
    ],
    "sent": false,
    "deadline": "2026-12-27T15:56:59.695308+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 4 of 7 by insights",
+    "ids": [
+     "Cb06b7bc",
+     "C5ff32a2",
+     "C2ea9cae",
+     "C030bf7a"
+    ],
+    "topics": {
+     "Cb06b7bc": "crime",
+     "C5ff32a2": "education",
+     "C2ea9cae": "jobs",
+     "C030bf7a": "other"
+    },
+    "at": "2026-12-27T14:59:14.491667+05:30"
+   },
+   "written": [
+    "C030bf7a",
+    "C2ea9cae",
+    "C5ff32a2",
+    "Cb06b7bc"
+   ]
   }
  },
  "retry": {
