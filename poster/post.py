@@ -882,7 +882,9 @@ def news_today(page, now=None):
     return sum(1 for f in POSTED_DIR.glob(f"*-{page}-*.json") if f.name[:15] >= start and not re.search(r"rasipalan|gold|-CAR-", f.name, re.I))      # owner 13 Dec: a news carousel is not a reel (the cap counts reels)
 
 
-DAY_MAX = newsposter.settings(CONFIG).get("hard_max", 38) if newsposter.on(CONFIG) else int(os.environ.get("DAILY_MAX", "25") or 25)      # owner 12 Dec: nothing after 25 news a day (only a power cut)
+DAY_MAX = int(os.environ.get("DAILY_MAX", "25") or 25)      # owner 12 Dec: nothing after 25 news a day (only a power cut)
+if newsposter.on(CONFIG):      # owner 27 Dec: the poster day (35 news, up to 38 with must-go news)
+    DAY_MAX = int(newsposter.settings(CONFIG).get("hard_max", 38))
 
 
 def high_signal(row, pt=None):

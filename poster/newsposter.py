@@ -7,7 +7,7 @@ Everything hangs on ONE switch, config.json "news_poster": {"on": true/false}. O
   content(headline, caption, ...)    the poster's text: only sentences of the caption, which is already fact-checked. A free AI may shorten them;
                                      every line it writes is checked against ONE sentence of the caption (checked()), else the sentence itself is used
   render(content, outdir)            the page pictures (JPG)"""
-import base64, copy, functools, html, json, os, re
+import base64, copy, functools, html, os, re
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -482,12 +482,12 @@ def page_html(c, points, k, total, space=300, handle="trichy360.official"):
         sub = f'<div class="sub">{brush("#ffffff", "#ffffff", n + 9, 800, 84)}<span>{_hot(c["sub"])}</span></div>'
     big = f'<div class="big"><b>{html.escape(c["big"]["value"])}</b><i>{html.escape(c["big"]["label"])}</i></div>' if k == 0 and c["big"] else ""
     space = space if k == 0 else 34      # how much of the scene stays free above the headline
-    more = f'<div class="more"><em>அடுத்த பக்கம்</em> – முழு விவரம் ➜</div>' if k + 1 < total else ""
+    more = '<div class="more"><em>அடுத்த பக்கம்</em> – முழு விவரம் ➜</div>' if k + 1 < total else ""
     top = (f'<div class="top"><div class="loc"><img class="logo" src="{_logo()}"><div class="chip" style="background:{d};color:#fff">{html.escape(c["place"])}</div></div>'
            f'<div class="chip" style="background:#fff;color:{h}">{html.escape(c["date"])}</div></div>')
     sc = f'{scene(kind, n)}<div class="fade" style="background:linear-gradient({t1}00,{t1})"></div>'
     if k:
-        sc = f'<div style="position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 12%,#ffffff55 0 7deg,#ffffff00 7deg 14deg)"></div>'
+        sc = '<div style="position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 12%,#ffffff55 0 7deg,#ffffff00 7deg 14deg)"></div>'
     return (f'<div class="p" data-k="{k}" style="--d:{d};--l:{l};--y:{y};--h:{h};--s:{s};background:linear-gradient({t1} 40%,{t2})">{sc}{top}<div style="height:{space}px;flex:none"></div>{hd}{sub}{big}'
             f'<div class="rows">{rows}</div>{more}<div class="ft">உள்ளூர் செய்திகளுக்கு <span>@{handle}</span> Follow செய்யுங்கள்</div></div>')
 
