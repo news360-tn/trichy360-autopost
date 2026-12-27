@@ -1,5 +1,5 @@
 {
- "last_end": "2026-12-27T14:56:59.695308+05:30",
+ "last_end": "2026-12-27T16:06:18.401357+05:30",
  "pool": {
   "C9b52219": {
    "id": "C9b52219",
@@ -60,9 +60,7 @@
    "score": 12.23,
    "power_cut": false,
    "listed_at": "2026-12-27T03:55:15.613777+05:30",
-   "writer_retries": 5,
-   "picked_at": "2026-12-27T14:59:14.491682+05:30",
-   "refused": "not filed: all free models failed: no free model answered: groq allam-2-7b: prompt ~23088 tokens, model takes 4096 "
+   "writer_retries": 6
   },
   "C03bf7f8": {
    "id": "C03bf7f8",
@@ -104,8 +102,7 @@
    "score": 4.4,
    "power_cut": false,
    "listed_at": "2026-12-27T03:55:15.613777+05:30",
-   "writer_retries": 2,
-   "refused": "not filed: all free models failed: no free model answered: groq allam-2-7b: prompt ~23772 tokens, model takes 4096 "
+   "writer_retries": 3
   },
   "Cd86bb6f": {
    "id": "Cd86bb6f",
@@ -150,57 +147,22 @@
    "score": 3.4,
    "power_cut": false,
    "listed_at": "2026-12-27T03:55:15.613777+05:30",
-   "refused": "not filed: all free models failed: no free model answered: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"c"
+   "writer_retries": 1
   },
-  "C5ff32a2": {
-   "id": "C5ff32a2",
-   "url": "https://www.dinamalar.com/news/tamil-nadu-district-news-namakkal/thottiyam-taluk-office-functioning-student-explained/4414568",
-   "title": "தொட்டியம் தாலுகா அலுவலக செயல்பாடு: மாணவருக்கு விளக்கம்",
-   "summary": "நாமக்கல்:நாமக்கல் வேளாண் கல்லுாரி மாணவர்கள், திருச்சி மாவட்டம், தொட்டியம் தாலுகா அலுவலகத்தை பார்வையிட்டனர். அப்போது, தாலுகா அலுவலகத்தின் முக்கிய பணிகள் மற்றும் செயல்பாடுகள் குறித்து மாணவர்களுக்கு விளக்கப்பட்டது.",
-   "source": "தினமலர்",
-   "published": "2026-12-27T06:15:00+05:30",
-   "category": "பொது",
-   "score": 6.4,
+  "C3dea54e": {
+   "id": "C3dea54e",
+   "url": "https://tamil.indianexpress.com/tamilnadu/3-km-elevated-road-planned-in-trichys-panjappur-when-will-construction-begin-dura-vaiko-shares-update-12953475",
+   "title": "திருச்சி பஞ்சப்பூரில் 3 கி.மீ உயர்மட்ட சாலை; கட்டுமான பணிகள் எப்போது தொடங்கும்? துரை வைகோ சொன்ன தகவல்",
+   "summary": "பஞ்சப்பூரில் சுமார் 3 கி.மீ. நீளத்திற்கான உயர்மட்டச் சாலை ஆகியவற்றை உள்ளடக்கிய திட்டத்தின் திட்ட அறிக்கை, 31.03.2027-க்குள் நிறைவடையும் என எதிர்பார்க்கப்படுவதாக துரை வைகோ தெரிவித்துள்ளார்.",
+   "source": "இந்தியன் எக்ஸ்பிரஸ் தமிழ்",
+   "published": "2026-12-27T15:28:45+05:30",
+   "category": "சாலை",
+   "score": 6.9,
    "power_cut": false,
-   "listed_at": "2026-12-27T07:24:33.778982+05:30",
-   "writer_retries": 3,
-   "picked_at": "2026-12-27T14:59:14.491685+05:30",
-   "posted": true
-  },
-  "C2ea9cae": {
-   "id": "C2ea9cae",
-   "url": "https://www.dinamalar.com/news/kalvimalar-news/assistant-director-of-medical-education-posts-tough-competition-across-5-zones/84801",
-   "title": "உதவி மருத்துவக்கல்வி இயக்குனர் பணியிடங்கள்: 5 மண்டலங்களுக்கு கடும்போட்டி",
-   "summary": "விருதுநகர்: மதுரை, திருச்சி, கோவை, சென்னை, தஞ்சாவூர் மண்டலங்களை தலைமையிடங்களாக கொண்டு அரசு மருத்துவக் கல்லுாரிகளை நிர்வகிக்கும் உதவி மருத்துவக் கல்வி இயக்குனர் பணியிடங்கள் உருவாக்கப்பட உள்ளன.",
-   "source": "தினமலர்",
-   "published": "2026-12-27 13:50:31",
-   "category": "பொது",
-   "score": 6.74,
-   "power_cut": false,
-   "listed_at": "2026-12-27T14:56:59.695308+05:30",
-   "picked_at": "2026-12-27T14:59:14.491688+05:30",
-   "posted": true
+   "listed_at": "2026-12-27T16:06:18.401357+05:30"
   }
  },
  "rounds": {
-  "2026-12-25_12": {
-   "window": [
-    "2026-12-25T08:16:36.184821+05:30",
-    "2026-12-25T12:33:43.355224+05:30"
-   ],
-   "ids": [
-    "C45d4747"
-   ],
-   "sent": false,
-   "deadline": "2026-12-25T13:33:43.355224+05:30",
-   "decided": {
-    "how": "automatic: top 4 of 0 by insights",
-    "ids": [],
-    "topics": {},
-    "at": "2026-12-25T12:36:28.810036+05:30"
-   },
-   "written": []
-  },
   "2026-12-25_16": {
    "window": [
     "2026-12-25T12:33:43.355224+05:30",
@@ -900,6 +862,22 @@
     "C030bf7a": "not filed: duplicate after write",
     "Cb06b7bc": "not filed: all free models failed: no free model answered: groq allam-2-7b: prompt ~23088 tokens, model takes 4096 "
    }
+  },
+  "2026-12-27_16": {
+   "window": [
+    "2026-12-27T14:56:59.695308+05:30",
+    "2026-12-27T16:06:18.401357+05:30"
+   ],
+   "ids": [
+    "C3dea54e",
+    "Cb06b7bc",
+    "C545bc95",
+    "Cc8b76f7"
+   ],
+   "sent": false,
+   "deadline": "2026-12-27T17:06:18.401357+05:30",
+   "decided": null,
+   "written": []
   }
  },
  "retry": {
@@ -2105,6 +2083,50 @@
   "Cb896ebd": "2026-12-27T14:56 politics (dropped)",
   "Cb8f0cb9": "2026-12-27T14:56 not Tamil",
   "Cb6ffa74": "2026-12-27T14:56 politics (dropped)",
-  "C0908e76": "2026-12-27T14:56 politics (dropped)"
+  "C0908e76": "2026-12-27T14:56 politics (dropped)",
+  "Ga122d6f56d": "2026-12-27T16:06 D",
+  "G6c2c1c1fc5": "2026-12-27T16:06 D",
+  "Gccdb88adb0": "2026-12-27T16:06 D",
+  "Ga39e1d6eba": "2026-12-27T16:06 D",
+  "G16ff554fc5": "2026-12-27T16:06 D",
+  "G64b8f5cd03": "2026-12-27T16:06 D",
+  "G88dd215d78": "2026-12-27T16:06 D",
+  "G21eb538c8a": "2026-12-27T16:06 D",
+  "Gfca0d4bb85": "2026-12-27T16:06 D",
+  "G314f6a48e5": "2026-12-27T16:06 D",
+  "G4313d286f2": "2026-12-27T16:06 D",
+  "G1f1044b6db": "2026-12-27T16:06 D",
+  "Gf4a6bfe006": "2026-12-27T16:06 D",
+  "Ga9162bd98e": "2026-12-27T16:06 D",
+  "Gec6a106677": "2026-12-27T16:06 D",
+  "G808f6ecb58": "2026-12-27T16:06 D",
+  "Gc332faf7df": "2026-12-27T16:06 D",
+  "G98a47b187c": "2026-12-27T16:06 D",
+  "G9a50b50b9e": "2026-12-27T16:06 D",
+  "Ge48170b6e2": "2026-12-27T16:06 D",
+  "G6764e7c80d": "2026-12-27T16:06 D",
+  "G66de20c5d6": "2026-12-27T16:06 D",
+  "Gec43d6df8f": "2026-12-27T16:06 D",
+  "Gd49c4dabc2": "2026-12-27T16:06 D",
+  "G6b69fa016e": "2026-12-27T16:06 D",
+  "C27441fe": "2026-12-27T16:06 not Trichy district",
+  "Cd6e1616": "2026-12-27T16:06 same event already posted",
+  "C303ed6d": "2026-12-27T16:06 politics (dropped)",
+  "Cf2d43fd": "2026-12-27T16:06 not Trichy district",
+  "Cc4288e8": "2026-12-27T16:06 not Trichy district",
+  "Cf7eb341": "2026-12-27T16:06 not Trichy district",
+  "Cb89a4de": "2026-12-27T16:06 not Trichy district",
+  "Cc1c9879": "2026-12-27T16:06 not Trichy district",
+  "Ca656d29": "2026-12-27T16:06 not Trichy district",
+  "Ce370324": "2026-12-27T16:06 not Trichy district",
+  "C3885f59": "2026-12-27T16:06 politics (dropped)",
+  "Cf0193ac": "2026-12-27T16:06 not Trichy district",
+  "C65b73c4": "2026-12-27T16:06 not Trichy district",
+  "Cc740513": "2026-12-27T16:06 not Trichy district",
+  "C7329550": "2026-12-27T16:06 not Trichy district",
+  "Cf4b8d6c": "2026-12-27T16:06 not Trichy district",
+  "C0ffac0d": "2026-12-27T16:06 not Trichy district",
+  "C0953ffe": "2026-12-27T16:06 politics (dropped)",
+  "Ceb7d8e9": "2026-12-27T16:06 not Trichy district"
  }
 }
