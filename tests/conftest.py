@@ -1,6 +1,10 @@
 """owner 12 Dec: config "facebook_limited" is on for the pages Meta limited (Erode, Karur, Tirupur, Trichy). The older Facebook tests
 check the normal rules, so every test runs with it OFF (FB_LIMITED_OFF=1); tests/test_fb_limited_12dec.py switches it on itself."""
+import os
+
 import pytest
+
+os.environ.setdefault("NEWS_POSTER", "0")      # owner 27 Dec: the older tests check the all-reels day (24 news); tests/test_news_poster_27dec.py switches it on
 
 
 @pytest.fixture(autouse=True)

@@ -1010,6 +1010,22 @@ def reuse_images(st, need):
     return list(best[:need]) if best else []
 
 
+def poster_story(st):
+    """owner 27 Dec: True when this news goes out as a poster (poster/post.py poster_format) - no AI picture is made for it. Never raises."""
+    if not poster_day():
+        return False
+    try:
+        sys.path.insert(0, str(HERE.parent / "poster"))
+        import post
+        spec = st.get("slides_spec", "")
+        return post.poster_format({"headline_ta": st.get("tamil_headline", ""), "headline_en": st.get("english_headline", ""), "importance": st.get("importance", ""),
+                                   "source": st.get("source", ""), "notes": st.get("note", ""), "category": st.get("category", ""), "reel_link": "",
+                                   "slides_spec": json.dumps(spec, ensure_ascii=False) if isinstance(spec, (dict, list)) else spec})
+    except Exception as e:
+        print("poster check skipped:", str(e)[:120])
+        return False
+
+
 def carousel_story(st, now=None):
     """owner 10 Dec ("first decide: carousel post or news reel - then make the pictures"): True when this new story is a low-interest
     news (poster/lowinterest.py, this page's types in config.json lowcar) that goes into today's 12:30 or 19:30 news carousel - it
@@ -1079,6 +1095,9 @@ def make_images(group, log=None):
             print(msg); log is not None and log.append(msg)
             break
         # owner 16 Dec: the source article's photos are never used (copyright) - every story gets AI pictures only
+        if poster_story(st):      # owner 27 Dec: a poster's scene is drawn by code - the posting job marks it "no picture"
+            st["auto_images"] = True
+            continue
         if carousel_story(st):      # owner 10 Dec: decided BEFORE any picture is made - ONE wide, clearly relevant carousel picture
             try:
                 pr = imagegen.wide_prompt(STYLE + prompts[0])
@@ -1197,7 +1216,20 @@ def _published_before(row, now):
     except Exception:
         return False
     return d < now.astimezone(IST).date()
-DAILY_CAP = int(os.environ.get("DAILY_CAP", "1000"))      # owner: after 40 posts in a day only the main / important news is written and posted
+DAILY_CAP = int(os.environ.get("DAILY_CAP", "1000"))      # raised by poster_day() below while the poster day is on      # owner: after 40 posts in a day only the main / important news is written and posted
+
+
+def poster_day():
+    """owner 27 Dec: config.json news_poster while it is on ({} = off)"""
+    try:
+        c = json.loads((HERE.parent / "poster" / "config.json").read_text(encoding="utf-8")).get("news_poster") or {}
+        return c if (os.environ.get("NEWS_POSTER") or str(int(c.get("on") is True))) == "1" else {}
+    except Exception:
+        return {}
+
+
+if DAILY_CAP < 1000 and poster_day():
+    DAILY_CAP = int(poster_day().get("write_max", 45))      # held / refused drafts count too, so more is written than posted
 
 
 _START_IDS = [None]      # story ids in the Sheet when this run began (None = not a collect run)

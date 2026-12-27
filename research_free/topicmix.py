@@ -20,6 +20,7 @@ weather 1,093 against politics 671, other 688, poultry / agri 728, sports / cult
     news allows; the round's COUNT is never changed (total posts a day stay as they are).
  Power cuts are outside the mix (never counted, never held back). Nothing here relaxes a legal / fact check."""
 import json
+import os
 import re
 from collections import Counter
 from pathlib import Path
@@ -50,7 +51,11 @@ def cfg():
         mt = p.stat().st_mtime_ns
         if _CACHE.get("mt") != mt:
             _CACHE["mt"] = mt
-            _CACHE["c"] = (json.loads(p.read_text(encoding="utf-8")).get("topic_mix")) or {}
+            full = json.loads(p.read_text(encoding="utf-8"))
+            _CACHE["c"] = dict(full.get("topic_mix") or {})
+            np_ = full.get("news_poster") or {}
+            if (os.environ.get("NEWS_POSTER") or str(int(np_.get("on") is True))) == "1" and _CACHE["c"]:      # owner 27 Dec: the poster day (35 news) - config.json news_poster
+                _CACHE["c"]["day_total"] = int(np_.get("day_max", 35))
         c = _CACHE["c"]
     except Exception:
         c = {}

@@ -25,6 +25,9 @@ REEL = ROOT / "reel"
 OUT = ROOT / "out"
 IST = timezone(timedelta(hours=5, minutes=30))
 CONFIG = json.loads((Path(__file__).resolve().parent / "config.json").read_text())
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import newsposter      # noqa: E402 - owner 27 Dec: half of the news as posters (one switch: config.json news_poster)
+CONFIG = newsposter.day_plan(CONFIG)      # 35 a day, evenly spaced, while the switch is on; unchanged when it is off
 
 BRIDGE_URL = os.environ.get("BRIDGE_URL", "")
 BRIDGE_KEY = os.environ.get("BRIDGE_KEY", "")
@@ -316,6 +319,42 @@ def backend_format(row):
     A picture post goes to Instagram and Facebook; it has no reel, so nothing goes to YouTube."""
     m = re.search(r"backend format (post|carousel)", str((row or {}).get("notes") or "").lower())
     return m.group(1) if m else ""
+
+
+def poster_format(row):
+    """owner 27 Dec ("half of the news as reels, half as posters", Trichy 360 only): True when this news goes out as a 1-4 page poster instead of a
+    reel - not a power cut / urgent / must-see news, not one the owner started or chose a format for, and not a crime / accident / civic / weather
+    news (config news_poster.reel_topics). In the Sheet it is recorded like a reel, so nothing is ever posted twice when the switch changes."""
+    if not newsposter.on(CONFIG) or MANUAL or PAGE != "trichy":
+        return False
+    try:
+        blocked = bool(is_priority_news(row) or is_must_topic(row) or is_manual(row) or backend_format(row) or is_ready_reel(row)
+                       or any(collab_page(row, p) for p in pages_of(row)))
+        if str(ROOT / "research_free") not in sys.path:
+            sys.path.insert(0, str(ROOT / "research_free"))
+        import learned
+        return not blocked and newsposter.wanted(str(row.get("headline_ta") or ""), learned.topic(str(row.get("headline_ta") or "")), CONFIG)
+    except Exception as e:
+        log("poster choice not made (a reel is made):", str(e)[:120])
+        return False
+
+
+def make_poster(row, spec, caption, work):
+    """the poster pictures of a news ([] = could not be made well: the usual reel is made). The text is the checked caption's own sentences,
+    shortened by a FREE AI model only (never the paid one) and checked again (newsposter.checked)."""
+    try:
+        ask = None
+        if not DRY:
+            import llm
+            ask = lambda s, u: llm.ask_json(s, u, light=True)      # noqa: E731
+        c = newsposter.content(str(row.get("headline_ta") or ""), caption, str(spec.get("loc") or ""), newsposter.date_of(caption, str(spec.get("date") or "")),
+                               str(row.get("story_id") or ""), str(spec.get("cat") or ""), "", ask)
+        jpgs = newsposter.render(c, work / "poster")
+        log(f"poster made: {len(jpgs)} page(s), {len(c['points'])} key points, text from {c['how']}, scene {c['scene']}")
+        return jpgs
+    except Exception as e:
+        log("poster not made - the usual reel is made:", str(e)[:250])
+        return []
 
 
 def page_done(row, page):
@@ -843,7 +882,7 @@ def news_today(page, now=None):
     return sum(1 for f in POSTED_DIR.glob(f"*-{page}-*.json") if f.name[:15] >= start and not re.search(r"rasipalan|gold|-CAR-", f.name, re.I))      # owner 13 Dec: a news carousel is not a reel (the cap counts reels)
 
 
-DAY_MAX = int(os.environ.get("DAILY_MAX", "25") or 25)      # owner 12 Dec: nothing after 25 news a day (only a power cut)
+DAY_MAX = newsposter.settings(CONFIG).get("hard_max", 38) if newsposter.on(CONFIG) else int(os.environ.get("DAILY_MAX", "25") or 25)      # owner 12 Dec: nothing after 25 news a day (only a power cut)
 
 
 def high_signal(row, pt=None):
@@ -3323,6 +3362,8 @@ def alert(title, msg):
 IG_LIMIT = int(os.environ.get("IG_DAILY_LIMIT", "50"))      # real Instagram limit per page per 24 h (feed posts AND stories count)
 TOTAL = {}
 SOFT_CAP = int(os.environ.get("DAILY_CAP", "24") or 24)      # owner 24 Dec: 24 on every district page. owner 14 Dec: the same 20 normal news a day as post.yml (DAILY_CAP) also where no workflow sets it (lowcar.yml: the carousel takes news 21-25 that cap_wait keeps back; the old default 44/25 never reached it)
+if newsposter.on(CONFIG):      # owner 27 Dec: the poster day - 35 news
+    SOFT_CAP = int(newsposter.settings(CONFIG).get("day_max", 35))
 USED = {}
 
 
@@ -3925,6 +3966,7 @@ def run_story_page(row, page):
     caption = final_caption(row)
     global PROMO_NOW
     PROMO_NOW = None
+    as_poster = poster_format(row) and LABEL[PAGE] not in (row.get("reel_link") or "")      # owner 27 Dec
     try:      # owner 20 Nov: an APPROVED promotion for this page today puts its ad on this reel (no hub / no promotion: nothing changes)
         import promo
         PROMO_NOW = promo.active_for(PAGE, priority=promo.safe_bool(is_priority_news, row))      # owner 28 Nov: a backend campaign may be for normal / priority news only
@@ -3941,10 +3983,14 @@ def run_story_page(row, page):
         return []
     if cached:
         log("prebuilt carousel + reel found - publishing without rebuilding")
-    images = [] if cached else fetch_images(row, work)
+    poster_jpgs = make_poster(row, spec, caption, work) if as_poster and not cached else []
+    as_poster = bool(poster_jpgs)
+    images = [] if cached or as_poster else fetch_images(row, work)
     need_carousel, need_reel = False, LABEL[PAGE] not in (row.get("reel_link") or "")      # Trichy 360: reel only, no carousel
     picture_post = backend_format(row)      # owner 28 Nov: "post" (one poster) or "carousel" (2+ slides) chosen in the backend - no reel
-    if picture_post:
+    if as_poster:
+        need_carousel, need_reel, picture_post = True, False, "poster"
+    elif picture_post:
         need_carousel, need_reel = not row.get(PAGE + "_link"), False
         if not cached and len(images) == 1:      # the slide maker wants a second picture for the detail slides: the same one
             try:
@@ -4002,7 +4048,7 @@ def run_story_page(row, page):
             else:
                 checks.append("Tamil text and fonts OK")
             if need_carousel:
-                jpgs = render_carousel(row, spec, work)
+                jpgs = poster_jpgs or render_carousel(row, spec, work)
                 if picture_post == "post":
                     jpgs = jpgs[:1]      # ONE poster: the cover slide (picture + headline); the full news is in the caption
                 checks.append(f"{len(jpgs)} slides rendered, no clipped text")
@@ -4064,7 +4110,7 @@ def run_story_page(row, page):
             if need_carousel and jpgs:
                 media["carousel"] = [upload(j, "image") for j in jpgs]
                 try:
-                    media["story"] = upload(story_image(jpgs[0], work / "story_cover.jpg"), "image")
+                    media["story"] = "" if as_poster else upload(story_image(jpgs[0], work / "story_cover.jpg"), "image")
                 except Exception as e:
                     log("story image not made (post itself is fine):", e)
             if need_reel and mp4:
@@ -4115,7 +4161,7 @@ def run_story_page(row, page):
                 bridge_post("posted", {"row": row["row"], "page": PAGE, "kind": "carousel", "dry_run": True, "permalink": "",
                                        "media_urls": urls, "caption": caption, "slides": len(urls), "collab": collab, "checks": note})
                 share_facebook(sid, "photos", urls, caption, dry=True, row=row)
-            elif not still_needed(sid, PAGE, "carousel"):
+            elif not still_needed(sid, PAGE, "reel" if as_poster else "carousel"):      # a poster has the reel's full duplicate check
                 log("carousel no longer needed (sheet changed) - not publishing", sid, PAGE)
             else:
                 token = bridge_get("token", page=PAGE)["token"]
@@ -4123,13 +4169,13 @@ def run_story_page(row, page):
                 c_published = True
                 log("carousel posted", sid, link)
                 USED[PAGE] = USED.get(PAGE, 0) + 1
-                bridge_post("posted", {"row": row["row"], "page": PAGE, "kind": "carousel", "permalink": link, "media_id": mid,
+                bridge_post("posted", {"row": row["row"], "page": PAGE, "kind": "reel" if as_poster else "carousel", "permalink": link, "media_id": mid,
                                        "media_urls": urls, "caption": caption, "slides": len(urls), "collab": collab_ok, "checks": note,
                                        "quiet": posted_quiet()})
                 first_comment(token, mid, sid, row)      # owner 19 Nov: the source comment, after the post is recorded (as for reels)
                 done.append(("carousel", link))
                 if picture_post:      # owner 28 Nov: counted and reported like every posted news
-                    record_posted(sid, row, link, "post" if len(urls) == 1 else "carousel", mid, caption)
+                    record_posted(sid, row, link, "poster" if as_poster else "post" if len(urls) == 1 else "carousel", mid, caption)
                 try:
                     if media.get("story"):
                         publish_story(token, media["story"], "image", row)
@@ -4634,12 +4680,16 @@ def auto_images():
     cap = int(os.environ.get("IMG_MAX_PER_RUN", "40"))
     made_total = 0
     full = {}
-    if (CONFIG.get("lowcar") or {}).get("on"):      # the carousel check needs the row's importance and notes (not in autoPending)
+    if (CONFIG.get("lowcar") or {}).get("on") or newsposter.on(CONFIG):      # the carousel check needs the row's importance and notes (not in autoPending)
         try:
             full = {x.get("story_id"): x for x in bridge_get("queue").get("rows", [])}
         except Exception as e:
             log("queue rows for the carousel check not read:", str(e)[:120])
     for r in pend:
+        if newsposter.on(CONFIG) and poster_format(dict(r, **{k: v for k, v in (full.get(r.get("story_id")) or {}).items() if v not in (None, "")})):
+            log("poster news - no AI picture is made:", r.get("story_id"))      # owner 27 Dec: its scene is drawn by code
+            bridge_post("setImages", {"row": r["row"], "story_id": r["story_id"], "images": ["NOIMAGE"]})
+            continue
         if owner_powercut_pictures(r):      # owner 13 Dec: a power cut gets the owner's own pictures, no AI picture is made
             continue
         prompts = [p.strip() for p in str(r.get("prompts", "")).split("\n---\n") if p.strip()][:int((CONFIG.get("free_images") or {}).get("pictures_per_reel", 1))]      # owner 30 Oct: 2 per reel
