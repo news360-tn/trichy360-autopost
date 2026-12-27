@@ -1,9 +1,10 @@
 held power cuts that never posted do not count as filed: ['RN-565', 'RN-615', 'RN-619', 'RN-624']
 writing [N]: ‘மனிதத்தை விதைத்தவா் கவிக்கோ அப்துல் ரகுமான்’
-writing [N]: பணி நீக்கத்தை தண்டனையாக கருதி ஓய்வூதியம் வழங்க மறுக்கக் கூடா
+writing [N]: மின்வாரிய ஒப்பந்தத் தொழிலாளா்களை
+நிரந்தரப்படுத்த வலியுறுத்தல
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
   "error": {
@@ -15,11 +16,6 @@ fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.6-flash
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.5-flash
 fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
   "error": {
     "code": 429,
@@ -32,26 +28,19 @@ fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
 dead for this round: gemini/gemini-3-flash-preview
 fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
 too large for groq/openai/gpt-oss-120b - skipped for 30 min
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
 too large for groq/qwen/qwen3.8-27b - skipped for 30 min
-writing [N]: தொட்டியம் தாலுகா அலுவலக செயல்பாடு: மாணவருக்கு விளக்கம்
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
 too large for groq/openai/gpt-oss-20b - skipped for 30 min
 free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~23014 tokens, model takes 4096 - not sent
-free models unavailable: no free model answered: groq allam-2-7b: prompt ~23014 tokens, model takes 4096 - not sent
 ::error title=Claude backup cannot write::anthropic 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. - the news is kept for the next round; no more Claude calls in this run
 claude rewrite failed: anthropic 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.
-claude rewrite failed: anthropic 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.
-writing [N]: மழை பொழிய கூட்டுப் பிராா்த்தனை தேவை: தருமபுரம் ஆதீனம்!
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
 writing [N]: மாரிஸ் ரயில்வே மேம்பாலம் பிப். 15 க்குள் திறப்பு
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-free models unavailable: no free model answered: every model is paused (gemini/gemini-3.6-flash 21598s, gemini/gemini-3.5-flash 21598s, gemini/ge
-Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 skip groq/allam-2-7b: groq allam-2-7b: prompt ~23105 tokens, model takes 4096 - not sent
 free models unavailable: no free model answered: groq allam-2-7b: prompt ~23105 tokens, model takes 4096 - not sent
@@ -59,75 +48,73 @@ Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this 
 writing [N]: போலீஸாருக்கு கொலை மிரட்டல்: 
 இளைஞா் கைது
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~22930 tokens, model takes 4096 - not sent
-free models unavailable: no free model answered: groq allam-2-7b: prompt ~22930 tokens, model takes 4096 - not sent
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free models unavailable: no free model answered: every model is paused (gemini/gemini-3.6-flash 21597s, gemini/gemini-3.5-flash 21597s, gemini/ge
 Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
-writing [N]: மின்வாரிய ஒப்பந்தத் தொழிலாளா்களை
-நிரந்தரப்படுத்த வலியுறுத்தல
+writing [N]: மழை பொழிய கூட்டுப் பிராா்த்தனை தேவை: தருமபுரம் ஆதீனம்!
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free models unavailable: no free model answered: every model is paused (gemini/gemini-3.6-flash 21597s, gemini/gemini-3.5-flash 21597s, gemini/ge
+Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
+writing [N]: தொட்டியம் தாலுகா அலுவலக செயல்பாடு: மாணவருக்கு விளக்கம்
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free models unavailable: no free model answered: every model is paused (gemini/gemini-3.6-flash 21597s, gemini/gemini-3.5-flash 21597s, gemini/ge
+Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
 writing [N]: பூலோக வைகுண்டத்தில் பக்திப் பெருவெள்ளம்! ஸ்ரீரங்கத்தில் நம்ப
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20bgroq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-
+writing [N]: கோயில் பூஜைகளில் அதிகாரிகள் தலையிடலாகாது: உயா் நீதிமன்ற நீதி
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 skip groq/allam-2-7b: groq allam-2-7b: prompt ~25605 tokens, model takes 4096 - not sent
 free models unavailable: no free model answered: groq allam-2-7b: prompt ~25605 tokens, model takes 4096 - not sent
-free models unavailable: no free model answered: every model is paused (gemini/gemini-3.6-flash 21597s, gemini/gemini-3.5-flash 21597s, gemini/ge
 Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
-Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
-writing [N]: கோயில் பூஜைகளில் அதிகாரிகள் தலையிடலாகாது: உயா் நீதிமன்ற நீதி
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-free models unavailable: no free model answered: every model is paused (gemini/gemini-3.6-flash 21597s, gemini/gemini-3.5-flash 21597s, gemini/ge
+free models unavailable: no free model answered: every model is paused (gemini/gemini-3.6-flash 21596s, gemini/gemini-3.5-flash 21596s, gemini/ge
 Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
-ok gemini/gemini-3-flash-preview (9s)
-attempt 1 gemini/gemini-3-flash-preview: 4 problems
-  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  hl2 is 33 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-  reel_script has 90 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  caption needs 5 hashtags (Instagram max), has 6
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-free models unavailable: no free model answered: every model is paused (gemini/gemini-3-flash-preview 21590s, gemini/gemini-3.6-flash 21590s, gem
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~23500 tokens, model takes 4096 - not sent
+free models unavailable: no free model answered: groq allam-2-7b: prompt ~23500 tokens, model takes 4096 - not sent
 Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
 earlier stories still waiting for images: []
 instagram check: 50 recent posts read from the page
 pick round: only the picked links are written (research_free/pick.py)
 manual link added (reserve): https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/26/officials-must-not-interfere-in-temple-rituals-high-court-judge-krishnan-ramasamy
-manual link added (reserve): https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/26/மின்வாரிய-ஒப்பந்தத்-தொழிலாளா்களைநிரந்தரப்படுத்த-வலியுறுத்தல்
 manual link added (reserve): https://tamil.abplive.com/spiritual/a-tidal-wave-of-devotion-at-the-vaikuntha-on-earth-devotees-flock-to-srirangam-for-a-glimpse-of-namperumal-tnn-282781
+manual link added (reserve): https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/26/collective-prayer-is-needed-for-rain-to-fall-dharmapuram-adheenam
 manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/26/போலீஸாருக்கு-கொலை-மிரட்டல்-இளைஞா்-கைது
 manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/26/மாரிஸ்-ரயில்வே-மேம்பாலம்-பிப்-15-க்குள்-திறப்பு
-manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/26/collective-prayer-is-needed-for-rain-to-fall-dharmapuram-adheenam
 manual link added: https://www.dinamalar.com/news/tamil-nadu-district-news-namakkal/thottiyam-taluk-office-functioning-student-explained/4414568
-manual link added: https://www.hindutamil.in/news/tamilnadu/high-court-order-about-punished-person-retirement-benefits
 manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/26/kaviko-abdul-rahman-who-sowed-the-seeds-of-humanity
-candidate filter: collected=9
-to write: 9 Trichy district candidates (max 6 stories)
-round: top 6 of 9 candidates
-candidates waiting: 9 Trichy; time left 79 min
+manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/26/மின்வாரிய-ஒப்பந்தத்-தொழிலாளா்களைநிரந்தரப்படுத்த-வலியுறுத்தல்
+candidate filter: collected=8
+to write: 8 Trichy district candidates (max 5 stories)
+round: top 5 of 8 candidates
+candidates waiting: 8 Trichy; time left 79 min
 try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
-try (N) manual=True: https://www.hindutamil.in/news/tamilnadu/high-court-order-ab
+try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
 try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-district-news-nama
-NOT filed (N) பணி நீக்கத்தை தண்டனையாக கருதி ஓய்வூதியம் வழங்க மறு: all free models failed: no usable answer from the models; claude: anthropic 400 Your credit balance is t
-try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
-NOT filed (N) தொட்டியம் தாலுகா அலுவலக செயல்பாடு: மாணவருக்கு விளக: all free models failed: no usable answer from the models; claude: anthropic 400 Your credit balance is t
-try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
-NOT filed (N) மழை பொழிய கூட்டுப் பிராா்த்தனை தேவை: தருமபுரம் ஆதீ: all free models failed: no free model answered: every model is paused (gemini/gemini-3.6-flash 21598s, g
+NOT filed (N) மின்வாரிய ஒப்பந்தத் தொழிலாளா்களை
+நிரந்தரப்படுத்த வ: all free models failed: no usable answer from the models; claude: anthropic 400 Your credit balance is t
 try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
 NOT filed (N) மாரிஸ் ரயில்வே மேம்பாலம் பிப். 15 க்குள் திறப்பு: all free models failed: no free model answered: groq allam-2-7b: prompt ~23105 tokens, model takes 4096 
-try (N) manual=True: https://tamil.abplive.com/spiritual/a-tidal-wave-of-devotion
+try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
 NOT filed (N) போலீஸாருக்கு கொலை மிரட்டல்: 
-இளைஞா் கைது: all free models failed: no free model answered: groq allam-2-7b: prompt ~22930 tokens, model takes 4096 
+இளைஞா் கைது: all free models failed: no free model answered: every model is paused (gemini/gemini-3.6-flash 21597s, g
+try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
+NOT filed (N) மழை பொழிய கூட்டுப் பிராா்த்தனை தேவை: தருமபுரம் ஆதீ: all free models failed: no free model answered: every model is paused (gemini/gemini-3.6-flash 21597s, g
+try (N) manual=True: https://tamil.abplive.com/spiritual/a-tidal-wave-of-devotion
+NOT filed (N) தொட்டியம் தாலுகா அலுவலக செயல்பாடு: மாணவருக்கு விளக: all free models failed: no free model answered: every model is paused (gemini/gemini-3.6-flash 21597s, g
 try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
 NOT filed (N) பூலோக வைகுண்டத்தில் பக்திப் பெருவெள்ளம்! ஸ்ரீரங்கத: all free models failed: no free model answered: groq allam-2-7b: prompt ~25605 tokens, model takes 4096 
-NOT filed (N) மின்வாரிய ஒப்பந்தத் தொழிலாளா்களை
-நிரந்தரப்படுத்த வ: all free models failed: no free model answered: every model is paused (gemini/gemini-3.6-flash 21597s, g
-try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
-NOT filed (N) கோயில் பூஜைகளில் அதிகாரிகள் தலையிடலாகாது: உயா் நீத: all free models failed: no free model answered: every model is paused (gemini/gemini-3.6-flash 21597s, g
-NOT filed (N) ‘மனிதத்தை விதைத்தவா் கவிக்கோ அப்துல் ரகுமான்’: all free models failed: no free model answered: every model is paused (gemini/gemini-3-flash-preview 215
-candidate loop ended: left 0, tried={'N': 9}, done={'N': 0}, time left 79 min
-filed: 0 Trichy district stories (target 6), reels only
+NOT filed (N) கோயில் பூஜைகளில் அதிகாரிகள் தலையிடலாகாது: உயா் நீத: all free models failed: no free model answered: every model is paused (gemini/gemini-3.6-flash 21596s, g
+NOT filed (N) ‘மனிதத்தை விதைத்தவா் கவிக்கோ அப்துல் ரகுமான்’: all free models failed: no free model answered: groq allam-2-7b: prompt ~23500 tokens, model takes 4096 
+candidate loop ended: left 0, tried={'N': 8}, done={'N': 0}, time left 79 min
+filed: 0 Trichy district stories (target 5), reels only
 queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":1,"updated":8} 
+All News sheet: {"ok":true,"added":0,"updated":8} 
 stories: 0
