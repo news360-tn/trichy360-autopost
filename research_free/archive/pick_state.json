@@ -87,7 +87,8 @@
    "category": "பொது",
    "score": 3.4,
    "power_cut": false,
-   "listed_at": "2026-12-27T22:36:40.470896+05:30"
+   "listed_at": "2026-12-27T22:36:40.470896+05:30",
+   "picked_at": "2026-12-28T00:37:11.326344+05:30"
   },
   "C51361df": {
    "id": "C51361df",
@@ -99,7 +100,8 @@
    "category": "பொது",
    "score": 2.4,
    "power_cut": false,
-   "listed_at": "2026-12-27T22:36:40.470896+05:30"
+   "listed_at": "2026-12-27T22:36:40.470896+05:30",
+   "picked_at": "2026-12-28T00:37:11.326341+05:30"
   }
  },
  "rounds": {
@@ -794,8 +796,22 @@
    ],
    "sent": false,
    "deadline": "2026-12-28T01:33:39.708293+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 5 of 2 by insights",
+    "ids": [
+     "C51361df",
+     "C14ef5f2"
+    ],
+    "topics": {
+     "C51361df": "temple",
+     "C14ef5f2": "temple"
+    },
+    "at": "2026-12-28T00:37:11.326329+05:30"
+   },
+   "written": [
+    "C14ef5f2",
+    "C51361df"
+   ]
   }
  },
  "retry": {},
