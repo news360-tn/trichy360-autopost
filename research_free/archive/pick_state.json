@@ -61,7 +61,8 @@
    "power_cut": false,
    "listed_at": "2026-12-27T03:55:15.613777+05:30",
    "writer_retries": 5,
-   "picked_at": "2026-12-27T14:59:14.491682+05:30"
+   "picked_at": "2026-12-27T14:59:14.491682+05:30",
+   "refused": "not filed: all free models failed: no free model answered: groq allam-2-7b: prompt ~23088 tokens, model takes 4096 "
   },
   "C03bf7f8": {
    "id": "C03bf7f8",
@@ -103,7 +104,8 @@
    "score": 4.4,
    "power_cut": false,
    "listed_at": "2026-12-27T03:55:15.613777+05:30",
-   "writer_retries": 2
+   "writer_retries": 2,
+   "refused": "not filed: all free models failed: no free model answered: groq allam-2-7b: prompt ~23772 tokens, model takes 4096 "
   },
   "Cd86bb6f": {
    "id": "Cd86bb6f",
@@ -116,7 +118,8 @@
    "score": 4.4,
    "power_cut": false,
    "listed_at": "2026-12-27T03:55:15.613777+05:30",
-   "writer_retries": 4
+   "writer_retries": 4,
+   "refused": "not filed: all free models failed: no free model answered: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Reques"
   },
   "C030bf7a": {
    "id": "C030bf7a",
@@ -133,7 +136,8 @@
    ],
    "listed_at": "2026-12-27T03:55:15.613777+05:30",
    "writer_retries": 4,
-   "picked_at": "2026-12-27T14:59:14.491690+05:30"
+   "picked_at": "2026-12-27T14:59:14.491690+05:30",
+   "refused": "not filed: duplicate after write"
   },
   "Cc8b76f7": {
    "id": "Cc8b76f7",
@@ -145,7 +149,8 @@
    "category": "பொது",
    "score": 3.4,
    "power_cut": false,
-   "listed_at": "2026-12-27T03:55:15.613777+05:30"
+   "listed_at": "2026-12-27T03:55:15.613777+05:30",
+   "refused": "not filed: all free models failed: no free model answered: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"c"
   },
   "C5ff32a2": {
    "id": "C5ff32a2",
@@ -159,7 +164,8 @@
    "power_cut": false,
    "listed_at": "2026-12-27T07:24:33.778982+05:30",
    "writer_retries": 3,
-   "picked_at": "2026-12-27T14:59:14.491685+05:30"
+   "picked_at": "2026-12-27T14:59:14.491685+05:30",
+   "posted": true
   },
   "C2ea9cae": {
    "id": "C2ea9cae",
@@ -172,7 +178,8 @@
    "score": 6.74,
    "power_cut": false,
    "listed_at": "2026-12-27T14:56:59.695308+05:30",
-   "picked_at": "2026-12-27T14:59:14.491688+05:30"
+   "picked_at": "2026-12-27T14:59:14.491688+05:30",
+   "posted": true
   }
  },
  "rounds": {
@@ -888,7 +895,11 @@
     "C2ea9cae",
     "C5ff32a2",
     "Cb06b7bc"
-   ]
+   ],
+   "refused": {
+    "C030bf7a": "not filed: duplicate after write",
+    "Cb06b7bc": "not filed: all free models failed: no free model answered: groq allam-2-7b: prompt ~23088 tokens, model takes 4096 "
+   }
   }
  },
  "retry": {
