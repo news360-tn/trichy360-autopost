@@ -630,6 +630,24 @@ GENERIC4 = {"நாமக்", "மாவட", "திரு", "ராசி", "
 AGE_IN = re.compile(r"\(\s*(?:வயது\s*)?(\d{1,2})(?:\s*வயது)?\s*\)|(?<=[\u0B80-\u0BFF],\s)(\d{1,2})(?=,)|(\d{1,2})\s*வயத?|வயது\s*(\d{1,2})")
 
 
+_DATE_MONTHS = ("ஜனவரி", "பிப்ரவரி", "மார்ச்", "ஏப்ரல்", "மே", "ஜூன்", "ஜூலை", "ஆகஸ்ட்", "செப்டம்பர்", "அக்டோபர்", "நவம்பர்", "டிசம்பர்")
+_NUM_DATE = re.compile(r"(?<![\d./-])(\d{1,2})([./-])(\d{1,2})\2((?:20)?\d{2})(?![\d/-])")
+
+
+def _dates_told(sent, cap):
+    """owner 27 Dec: '24-12-2026' of the article is told by 'டிசம்பர் 24' in the caption - its '12' was a 'missing fact' that no rewrite could
+    ever mend (most of the paid power-cut rewrites). A numeric date whose day AND month the caption names is taken out; any other stays"""
+    def one(m):
+        day, mon = int(m.group(1)), int(m.group(3))
+        if not (1 <= day <= 31 and 1 <= mon <= 12):
+            return m.group(0)
+        name = _DATE_MONTHS[mon - 1]
+        told = (re.search(rf"{name}\s*0?{day}(?!\d)|(?<!\d)0?{day}(?:-?ஆம்|-?ம்)?(?:\s*தேதி)?\s*{name}", cap)
+                or re.search(rf"(?<!\d)0?{day}[./-]0?{mon}(?!\d)", cap))
+        return " " if told else m.group(0)
+    return _NUM_DATE.sub(one, sent)
+
+
 def caption_missing_facts(cap, article, story):
     """owner 29 Oct: the caption must hold ALL the information of the news. Every number and place in the article sentences that are
     about THIS story (they share 2+ words with the headline / script - other headlines on the same web page are ignored) must be in the caption."""
@@ -648,7 +666,7 @@ def caption_missing_facts(cap, article, story):
         if len(ref & _stems4(sent)) < 3:
             continue
         agen = {g for m in AGE_IN.finditer(sent) for g in m.groups() if g}      # owner 12 Dec: ages are left out on purpose (a child's / elder's is kept by the writer)
-        for n in re.findall(r"\d[\d,]*", sent):
+        for n in re.findall(r"\d[\d,]*", _dates_told(sent, cap)):
             k = n.replace(",", "")
             if k in agen:
                 continue
