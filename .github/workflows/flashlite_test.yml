@@ -1,0 +1,20 @@
+name: flash-lite test (one time)
+# 27 Dec: runs once, when this file is pushed to the work branch; removed afterwards. Uses the Gemini key only; posts and saves nothing.
+on:
+  push:
+    branches: ["claude/funny-feynman-aouzdp"]
+    paths: [".github/workflows/flashlite_test.yml"]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.11"}
+      - run: pip install -q requests==2.32.5 googlenewsdecoder==0.2.2 pillow==11.3.0
+      - run: python -u tools/flashlite_test.py
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
