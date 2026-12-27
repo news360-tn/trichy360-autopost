@@ -10,9 +10,10 @@ import time
 
 import requests
 
-# owner 27 Dec: 5 pages in one collaboration, the other 5 in the second; Rasipuram 360 (a taluk page) shows neither the rasipalan nor the
-# gold rate. The pages that would post their own when they are left out come first (SURE of them always fit).
-GROUPS = {"namakkal": ["salem", "karur", "kallakurichi", "ranipet"], "coimbatore": ["erode", "tirupur", "trichy", "madurai"]}
+# owner 27 Dec: Rasipuram 360 (a taluk page) shows neither the rasipalan nor the gold rate; Madurai, Ranipet and Kallakurichi 360 start with them
+# later, when they have more followers: add kallakurichi, ranipet to namakkal and madurai to coimbatore, here and in rasipalan/rasi_daily.py (5 pages
+# each). The pages that would post their own when they are left out come first (SURE of them always fit).
+GROUPS = {"namakkal": ["salem", "karur"], "coimbatore": ["erode", "tirupur", "trichy"]}
 SURE = 3      # collaborators Meta documents for one post; the API itself takes 5 ("should not exceed 5", tried 27 Dec)
 OWNER = {c: o for o, cs in GROUPS.items() for c in cs}
 HANDLES = {"namakkal": "namakkal360.official", "rasipuram": "rasipuram360.official", "salem": "salem360.official",

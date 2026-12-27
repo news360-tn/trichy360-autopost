@@ -238,6 +238,8 @@ def accept_others(pg, day, pm=False):
     for c in ACCEPT_HERE.get(pg, []) if GOLD_COLLAB and not DRY else []:
         try:
             m = _collab()
+            if c not in m.OWNER:      # not in a group yet
+                continue
             hit = m.find((m.invites(c, "GET", _ig_token) or {}).get("data"), gold_mark(day, pm), m.HANDLES[m.OWNER[c]])
             if not hit:
                 log(f"{c}: no gold reel invite from {m.HANDLES[m.OWNER[c]]} now")

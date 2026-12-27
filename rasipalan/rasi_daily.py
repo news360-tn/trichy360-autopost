@@ -175,12 +175,12 @@ HANDLES = {"trichy": "trichy360.official", "namakkal": "namakkal360.official", "
            "karur": "karur360.official", "tirupur": "tiruppur360.official", "madurai": "madurai360.official",
            "ranipet": "ranipet360.official", "kallakurichi": "kallakurichi360.official"}      # does not answer (never a made-up Tamil name)
 
-# owner 9 Dec: ONE rasipalan reel per group on Instagram. The owner page posts it with its collaborators (owner 27 Dec: 5 pages in one
-# group, 5 in the other; Rasipuram 360 shows no rasipalan and no gold rate - the same groups as poster/collab.py)
+# owner 9 Dec: ONE rasipalan reel per group on Instagram. The owner page posts it with its collaborators (owner 27 Dec: no
+# rasipalan and no gold rate on Rasipuram 360, and not yet on Madurai / Ranipet / Kallakurichi 360 - the same groups as poster/collab.py)
 # and each collaborator page ACCEPTS the invite instead of posting its own, so the same reel shows on all pages and the views
 # add up on one reel. A collaborator page that sees no invite by COLLAB_WAIT_UNTIL (or cannot read its invites) posts its own as
 # before - a day is never missed. Facebook is unchanged (each page still shares its own reel there). RASI_COLLAB=0 switches it off.
-COLLAB_GROUPS = {"namakkal": ["salem", "karur", "kallakurichi", "ranipet"], "coimbatore": ["erode", "tirupur", "trichy", "madurai"]}
+COLLAB_GROUPS = {"namakkal": ["salem", "karur"], "coimbatore": ["erode", "tirupur", "trichy"]}
 COLLAB_OWNER = {c: o for o, cs in COLLAB_GROUPS.items() for c in cs}
 COLLAB_ON = os.environ.get("RASI_COLLAB", "1") == "1"
 COLLAB_WAIT_UNTIL = os.environ.get("COLLAB_WAIT_UNTIL", "08:30")
@@ -399,6 +399,8 @@ def accept_others(p):
     if DRY or not COLLAB_ON:
         return
     for pg in ACCEPT_HERE.get(PAGE, []):
+        if pg not in COLLAB_OWNER:      # not in a group yet
+            continue
         oh = HANDLES[COLLAB_OWNER[pg]]
         try:
             hit = _todays_invite(_invites(pg, "GET").get("data"), p, oh)

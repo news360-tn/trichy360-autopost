@@ -22,12 +22,12 @@ DAY = date(2026, 12, 10)
 
 # ---------------- poster/collab.py ----------------
 def test_groups_match_the_rasipalan():
-    assert collab.GROUPS == {"namakkal": ["salem", "karur", "kallakurichi", "ranipet"], "coimbatore": ["erode", "tirupur", "trichy", "madurai"]}
-    assert collab.OWNER["trichy"] == "coimbatore" and collab.OWNER["salem"] == "namakkal" and "rasipuram" not in collab.OWNER
-    assert collab.collaborators("coimbatore") == ["erode360.official", "tiruppur360.official", "trichy360.official", "madurai360.official"]
+    assert collab.GROUPS == {"namakkal": ["salem", "karur"], "coimbatore": ["erode", "tirupur", "trichy"]}
+    assert collab.OWNER["trichy"] == "coimbatore" and collab.OWNER["salem"] == "namakkal" and not {"rasipuram", "madurai", "ranipet", "kallakurichi"} & set(collab.OWNER)
+    assert collab.collaborators("coimbatore") == ["erode360.official", "tiruppur360.official", "trichy360.official"]
     assert collab.collaborators("salem") == []
     src = (ROOT / "rasipalan" / "rasi_daily.py").read_text(encoding="utf-8")
-    assert 'COLLAB_GROUPS = {"namakkal": ["salem", "karur", "kallakurichi", "ranipet"], "coimbatore": ["erode", "tirupur", "trichy", "madurai"]}' in src
+    assert 'COLLAB_GROUPS = {"namakkal": ["salem", "karur"], "coimbatore": ["erode", "tirupur", "trichy"]}' in src
 
 
 def test_find_todays_invite():
@@ -141,7 +141,7 @@ def test_collaborator_posts_its_own_when_no_invite(monkeypatch, tmp_path):
 
 def test_owner_invites_its_group(monkeypatch, tmp_path):
     got, up, pub, acc = _post(monkeypatch, tmp_path, "namakkal", None, invited=True)
-    assert pub == [["salem360.official", "karur360.official", "kallakurichi360.official", "ranipet360.official"]] and acc == ["namakkal"]
+    assert pub == [["salem360.official", "karur360.official"]] and acc == ["namakkal"]
 
 
 def test_join_gold_only_for_collaborators(monkeypatch):
@@ -202,7 +202,7 @@ def _fake_instagram(refuse_over=99, publish_fails_over=99, published=False):
 
 
 def test_four_collaborators_then_three_then_none():
-    four, quiet = collab.collaborators("namakkal"), lambda *a: None
+    four, quiet = ["a", "b", "c", "d"], lambda *a: None
     ig, made, out = _fake_instagram()
     assert collab.publish(ig, "1", "t", four, lambda c: None, quiet, media_type="REELS") == ("m", four) and made == [4]
     ig, made, out = _fake_instagram(refuse_over=3)
@@ -237,6 +237,9 @@ def test_trichy_accepts_gold_for_the_new_pages(monkeypatch):
         return {"data": [{"media_id": "g-" + page, "media_owner_username": "namakkal360.official", "caption": G.gold_mark(DAY)}]}
     monkeypatch.setattr(collab, "invites", invites)
     monkeypatch.setattr(collab, "accept", lambda page, mid, ig_token=None: acc.append((page, mid)))
+    G.accept_others("trichy", DAY)
+    assert acc == []      # not in a group: nothing is accepted for them
+    monkeypatch.setattr(collab, "OWNER", dict(collab.OWNER, madurai="coimbatore", ranipet="namakkal", kallakurichi="namakkal"))      # once the owner adds them
     G.accept_others("trichy", DAY)
     assert acc == [("ranipet", "g-ranipet"), ("kallakurichi", "g-kallakurichi")]
     G.accept_others("salem", DAY)

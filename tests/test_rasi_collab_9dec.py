@@ -21,16 +21,17 @@ class RasiCollab(unittest.TestCase):
         R._JOINED[0] = False
 
     def test_groups(self):
-        self.assertEqual(R.COLLAB_GROUPS, {"namakkal": ["salem", "karur", "kallakurichi", "ranipet"], "coimbatore": ["erode", "tirupur", "trichy", "madurai"]})
-        self.assertTrue(all(len(v) == 4 for v in R.COLLAB_GROUPS.values()))      # owner 27 Dec: 5 pages in each collaboration, no Rasipuram 360
+        self.assertEqual(R.COLLAB_GROUPS, {"namakkal": ["salem", "karur"], "coimbatore": ["erode", "tirupur", "trichy"]})
+        for page in ("rasipuram", "madurai", "ranipet", "kallakurichi"):      # owner 27 Dec: only news on these pages
+            self.assertNotIn(page, R.COLLAB_OWNER)
         self.assertEqual(R.COLLAB_OWNER["trichy"], "coimbatore")
         self.assertEqual(R.COLLAB_OWNER["salem"], "namakkal")
 
     def test_owner_invites_its_pages(self):
         with mock.patch.object(R, "PAGE", "coimbatore"):
-            self.assertEqual(R.collab_for({"collab": ""}), ["erode360.official", "tiruppur360.official", "trichy360.official", "madurai360.official"])
+            self.assertEqual(R.collab_for({"collab": ""}), ["erode360.official", "tiruppur360.official", "trichy360.official"])
         with mock.patch.object(R, "PAGE", "namakkal"):
-            self.assertEqual(R.collab_for({"collab": ""}), ["salem360.official", "karur360.official", "kallakurichi360.official", "ranipet360.official"])
+            self.assertEqual(R.collab_for({"collab": ""}), ["salem360.official", "karur360.official"])
         with mock.patch.object(R, "PAGE", "namakkal"), mock.patch.object(R, "COLLAB_ON", False):
             self.assertEqual(R.collab_for({"collab": ""}), "")
 
@@ -82,6 +83,9 @@ class RasiCollab(unittest.TestCase):
             return {"data": [{"media_id": page, "media_owner_username": who, "caption": MARK}]} if method == "GET" else {"success": True}
         with mock.patch.object(R, "PAGE", "trichy"), mock.patch.object(R, "DRY", False), mock.patch.object(R, "_invites", inv):
             R.accept_others(P)
+            self.assertEqual(calls, [])      # not in a group: nothing is asked for them
+            with mock.patch.dict(R.COLLAB_OWNER, {"madurai": "coimbatore", "ranipet": "namakkal", "kallakurichi": "namakkal"}):      # once the owner adds them
+                R.accept_others(P)
         self.assertEqual([c for c in calls if c[1] == "POST"], [("madurai", "POST", "madurai"), ("kallakurichi", "POST", "kallakurichi")])
         with mock.patch.object(R, "PAGE", "namakkal"), mock.patch.object(R, "_invites", side_effect=AssertionError("not this job's pages")):
             R.accept_others(P)
