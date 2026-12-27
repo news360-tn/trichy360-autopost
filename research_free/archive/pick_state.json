@@ -74,7 +74,8 @@
    "score": 12.23,
    "power_cut": false,
    "listed_at": "2026-12-27T03:55:15.613777+05:30",
-   "writer_retries": 4
+   "writer_retries": 4,
+   "picked_at": "2026-12-27T12:36:03.418760+05:30"
   },
   "C03bf7f8": {
    "id": "C03bf7f8",
@@ -100,7 +101,8 @@
    "score": 5.7,
    "power_cut": false,
    "listed_at": "2026-12-27T03:55:15.613777+05:30",
-   "writer_retries": 4
+   "writer_retries": 4,
+   "picked_at": "2026-12-27T12:36:03.418768+05:30"
   },
   "C545bc95": {
    "id": "C545bc95",
@@ -142,7 +144,8 @@
     "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/26/%E0%AE%AE%E0%AE%BF%E0%AE%A9%E0%AF%8D%E0%AE%B5%E0%AE%BE%E0%AE%B0%E0%AE%BF%E0%AE%AF-%E0%AE%92%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%A8%E0%AF%8D%E0%AE%A4%E0%AE%A4%E0%AF%8D-%E0%AE%A4%E0%AF%8A%E0%AE%B4%E0%AE%BF%E0%AE%B2%E0%AE%BE%E0%AE%B3%E0%AE%BE%E0%AF%8D%E0%AE%95%E0%AE%B3%E0%AF%88%E0%AE%A8%E0%AE%BF%E0%AE%B0%E0%AE%A8%E0%AF%8D%E0%AE%A4%E0%AE%B0%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%9F%E0%AF%81%E0%AE%A4%E0%AF%8D%E0%AE%A4-%E0%AE%B5%E0%AE%B2%E0%AE%BF%E0%AE%AF%E0%AF%81%E0%AE%B1%E0%AF%81%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%B2%E0%AF%8D"
    ],
    "listed_at": "2026-12-27T03:55:15.613777+05:30",
-   "writer_retries": 3
+   "writer_retries": 3,
+   "picked_at": "2026-12-27T12:36:03.418771+05:30"
   },
   "Cc8b76f7": {
    "id": "Cc8b76f7",
@@ -167,7 +170,8 @@
    "score": 6.4,
    "power_cut": false,
    "listed_at": "2026-12-27T07:24:33.778982+05:30",
-   "writer_retries": 2
+   "writer_retries": 2,
+   "picked_at": "2026-12-27T12:36:03.418765+05:30"
   }
  },
  "rounds": {
@@ -846,8 +850,28 @@
    ],
    "sent": false,
    "deadline": "2026-12-27T13:33:44.733265+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 4 of 8 by insights",
+    "ids": [
+     "Cb06b7bc",
+     "C5ff32a2",
+     "C87729db",
+     "C030bf7a"
+    ],
+    "topics": {
+     "Cb06b7bc": "crime",
+     "C5ff32a2": "education",
+     "C87729db": "other",
+     "C030bf7a": "other"
+    },
+    "at": "2026-12-27T12:36:03.418740+05:30"
+   },
+   "written": [
+    "C030bf7a",
+    "C5ff32a2",
+    "C87729db",
+    "Cb06b7bc"
+   ]
   }
  },
  "retry": {
