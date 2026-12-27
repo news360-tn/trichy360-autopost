@@ -560,6 +560,64 @@ def is_dup(art, d, recent):
     return False
 
 
+def _is_held(ids):
+    """True when one of these filed stories is held and on no page (its next draft may replace it, replace_held) - or when that cannot be read"""
+    try:
+        if set(ids) & _held_cut_ids():
+            return True
+        sys.path.insert(0, str(HERE.parent / "poster"))
+        import post
+        rows = [r for r in post.bridge_get("queue").get("rows", []) if r.get("story_id") in set(ids)]
+        return any((post.news_hold(r) or "").startswith("held:") and not any(post.page_done(r, pg) for pg in post.pages_of(r)) for r in rows)
+    except Exception as e:
+        print("held versions not read (the notice is written as before):", str(e)[:120], flush=True)
+        return True
+
+
+def cut_filed_before(art, recent):
+    """owner 27 Dec (136 of 373 power-cut tries were written by the paid AI and only THEN refused as a 'duplicate after write', the same link up
+    to 9 times): the filed stories that already name EVERY area of this notice for its cut day ('' = write it). Judged before any AI
+    call from the notice's own text and the code writer's reading of it. Stricter than is_dup: one known area more, another day, a change /
+    cancellation, a held version, the owner's re-post / split, or anything that cannot be read = written as before."""
+    try:
+        fr_, url = _fr(), art.get("url")
+        title, text = str(art.get("title") or ""), str(art.get("text") or "")
+        if not recent or not hasattr(fr_, "cut_areas_covered") or _repost(url) or _cutsplit().forced():
+            return ""
+        if not fr_._cutdate().is_cut(f"{title} {text[:400]}") or fr_.cut_change(f"{title} {text[:600]}"):
+            return ""
+        import cut_code
+        import cutshare
+        today = datetime.datetime.now(fr_.IST).date()
+        got, _ = cut_code.drafts(art, allnews, _cut_district(), today, None)
+        if not got:
+            return ""
+        whole = " ".join([title, text] + [f"{p.get('title') or ''} {p.get('text') or ''}" for p in art.get("_parts") or []])
+        every = allnews.places_in(whole)      # the notice's own areas: a town our headline adds by itself is not one
+        by_day = [(day, every & allnews.places_in(f"{d.get('tamil_headline')} {d.get('reel_script')} {d.get('caption')}")) for day, d in got]
+        if len(got) == 1:
+            by_day = [(got[0][0], every)]
+        elif every - set().union(*(x for _, x in by_day)):
+            return ""      # several days and an area whose day is not known
+        filed = [(r.get("story_id"), r.get("headline_ta") or "", _filed_script(r), r.get("researched")) for r in recent
+                 if fr_._cutdate().is_cut(r.get("headline_ta") or "")
+                 and (lambda od: od is None or abs((today - od).days) <= 2)(fr_.pub_date(r.get("researched")))]
+        ids = []
+        for day, areas in by_day:
+            head = f"{_cut_district()} மாவட்டத்தில் {cutshare.MONTHS[day.month - 1]} {day.day} மின்தடை"
+            script = "மின்தடை ஏற்படும் பகுதிகள், மின்வாரியம் அறிவிப்பு: " + ", ".join(sorted(areas))
+            if not areas or not areas <= allnews.places_in(script):
+                return ""
+            one = fr_.cut_areas_covered(filed, head, script, art.get("published"))
+            if not one:
+                return ""
+            ids += [x for x in one.split(", ") if x not in ids]
+        return "" if _is_held(ids) else ", ".join(ids)
+    except Exception as e:
+        print("power cut not compared before writing (written as before):", str(e)[:120], flush=True)
+        return ""
+
+
 def pick_weights():
     """(engine weight, keyword weight) - config pick_score {"engine_weight": 8, "keyword_weight": 0.5}; used by pick.reach_score"""
     try:
@@ -1687,6 +1745,10 @@ def main():
             multi = [{"art": dict(art, cut_day=day_, cut_days=[x for x, _ in drafts]), "res": (d_, "notice (copied, no AI text)", [], 1),
                       "scenes": None, "area": area} for day_, d_ in drafts]
             return {"art": art, "res": multi[0]["res"], "scenes": None, "area": area, "multi": multi}
+        ids_ = cut_filed_before(art, recent)      # owner 27 Dec: before any AI call, not after the paid writing
+        if ids_:
+            return {"skip": f"duplicate before write: every area is already filed for that day ({ids_})", "s": "dup",
+                    "log": f"NOT filed ({area}) {art['title'][:50]}: duplicate before write - every area is already filed for that day ({ids_})"}
         days = _cut_split_days(art)
         if len(days) > 1:      # owner 13 Dec 21:43: one story per cut day of a several-day power-cut notice (research_free/cutsplit.py)
             multi = []

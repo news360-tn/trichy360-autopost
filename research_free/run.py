@@ -4,6 +4,7 @@ import json, sys, datetime
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import draftfix
 import llm, sources
 from validate import autofix, validate
 
@@ -130,6 +131,8 @@ def write(art, today):
             import viral
             errors += viral.copy_problems(d, art["text"]) + viral.child_problems(d, art["text"])
         errors = _soft(errors, attempt <= 1)
+        if attempt > 1 or draftfix._is_cut(d):      # owner 27 Dec: what our own code puts right is not asked again (a news gets one free try first)
+            errors = draftfix.settle(d, errors, art)
         if not errors:
             errors = factcheck(d, art)
         print(f"attempt {attempt} {model}: {len(errors)} problems", *errors, sep="\n  ")
@@ -137,10 +140,9 @@ def write(art, today):
             best = (d, model, errors, attempt)
         if not errors:
             break
-    if best is not None and best[2] and not _soft(best[2], False):      # only the soft problem was left: fact-check that draft now
-        best = (best[0], best[1], factcheck(best[0], art), best[3])
-    elif best is not None:
-        best = (best[0], best[1], _soft(best[2], False), best[3])
+    if best is not None and best[2]:      # only the soft problem / what code repairs (owner 27 Dec) was left: fact-check that draft now
+        left = draftfix.settle(best[0], _soft(best[2], False), art)
+        best = (best[0], best[1], left or factcheck(best[0], art), best[3])
     claude_err = ""
     if (best is None or best[2]) and llm.claude_available():       # free models could not give a clean draft: let Claude rewrite it (max 2 tries)
         errs = best[2] if best else None
@@ -160,7 +162,7 @@ def write(art, today):
                 time.sleep(5)
                 continue
             errs = validate(d, art["text"] + " " + art["title"], published=art.get("published")) + day_problems(d, art)
-            errs = _soft(errs, False)
+            errs = draftfix.settle(d, _soft(errs, False), art)      # owner 27 Dec: a paid rewrite only for a problem code cannot repair
             if not errs:
                 errs = factcheck(d, art)
             print(f"claude rewrite {k + 1} {model}: {len(errs)} problems", *errs, sep="\n  ")
