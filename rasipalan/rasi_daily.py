@@ -1,6 +1,5 @@
 """Daily rasipalan carousel - collects at 7:31 AM IST, writes, checks, renders and posts at once (one post per page per day).
 
-  PAGE=rasipuram  python rasipalan/rasi_daily.py   -> இராசிபுரம் 360, temple design, நாமக்கல் 360 invited as collaborator
   PAGE=trichy python rasipalan/rasi_daily.py   -> திருச்சி 360, calendar design, no collaborator
   DRY_RUN=1 -> everything except publishing (slides kept in out/rasipalan for review)
 Environment: BRIDGE_URL, BRIDGE_KEY (page tokens), CLOUDINARY_CLOUD, CLOUDINARY_PRESET, model keys (see research_free/llm.py)."""
@@ -16,7 +15,7 @@ sys.path.insert(0, str(HERE))
 import rasi_panchang as P      # noqa: E402
 import rasi_festivals as festivals, rasi_sources as sources, rasi_writer as writer, rasi_render as render      # noqa: E402
 
-PAGE = os.environ.get("PAGE", "rasipuram")
+PAGE = os.environ.get("PAGE", "namakkal")
 REEL = os.environ.get("RASI_REEL", "1") != "0"      # owner 20 Nov: the rasipalan goes out as a REEL (the carousel only when the reel fails)
 DRY = os.environ.get("DRY_RUN", "") in ("1", "true", "yes")
 START_AT = os.environ.get("START_AT", "02:20")      # owner 14 Dec night: the கிளி ஜோசியம் is BUILT from 02:20 (Daily Thanthi publishes about 01:00,
@@ -173,22 +172,24 @@ def _upload_video_cloudinary(path):
 
 HANDLES = {"trichy": "trichy360.official", "namakkal": "namakkal360.official", "rasipuram": "rasipuram360.official",      # owner 28 Nov: the real
            "coimbatore": "coimbatore360.official", "erode": "erode360.official", "salem": "salem360.official",      # usernames when Instagram
-           "karur": "karur360.official", "tirupur": "tiruppur360.official"}      # does not answer (never a made-up Tamil name)
+           "karur": "karur360.official", "tirupur": "tiruppur360.official", "madurai": "madurai360.official",
+           "ranipet": "ranipet360.official", "kallakurichi": "kallakurichi360.official"}      # does not answer (never a made-up Tamil name)
 
-# owner 9 Dec: ONE rasipalan reel per group on Instagram. The owner page posts it with 3 collaborators (the most the API allows)
-# and each collaborator page ACCEPTS the invite instead of posting its own, so the same reel shows on all 4 pages and the views
+# owner 9 Dec: ONE rasipalan reel per group on Instagram. The owner page posts it with its collaborators (owner 27 Dec: 5 pages in one
+# group, 5 in the other; Rasipuram 360 shows no rasipalan and no gold rate - the same groups as poster/collab.py)
+# and each collaborator page ACCEPTS the invite instead of posting its own, so the same reel shows on all pages and the views
 # add up on one reel. A collaborator page that sees no invite by COLLAB_WAIT_UNTIL (or cannot read its invites) posts its own as
 # before - a day is never missed. Facebook is unchanged (each page still shares its own reel there). RASI_COLLAB=0 switches it off.
-COLLAB_GROUPS = {"namakkal": ["rasipuram", "salem", "karur"], "coimbatore": ["erode", "tirupur", "trichy"]}
+COLLAB_GROUPS = {"namakkal": ["salem", "karur", "kallakurichi", "ranipet"], "coimbatore": ["erode", "tirupur", "trichy", "madurai"]}
 COLLAB_OWNER = {c: o for o, cs in COLLAB_GROUPS.items() for c in cs}
 COLLAB_ON = os.environ.get("RASI_COLLAB", "1") == "1"
 COLLAB_WAIT_UNTIL = os.environ.get("COLLAB_WAIT_UNTIL", "08:30")
-ACCEPT_HERE = {"namakkal": ["rasipuram"], "rasipuram": ["namakkal"]}      # pages whose login this job has (same repository)
+ACCEPT_HERE = {"trichy": ["madurai", "ranipet", "kallakurichi"]}      # pages whose login this job has (same repository) and that post none of their own
 _JOINED = [False]      # the wait for an invite happens once per run
 
 
 def collab_for(cfg):
-    """the collaborators the post invites: the group's 3 pages for an owner page, else the page's own setting"""
+    """the collaborators the post invites: the group's pages for an owner page, else the page's own setting"""
     if COLLAB_ON and PAGE in COLLAB_GROUPS:
         return [HANDLES[c] for c in COLLAB_GROUPS[PAGE]]
     return cfg.get("collab") or ""
@@ -303,20 +304,19 @@ def publish_reel(token, url, cap, collab):
     import rasi_reel
     uid = ig("GET", "me", token, fields="user_id")["user_id"]
     prm = dict(media_type="REELS", video_url=url, caption=cap, share_to_feed="true", thumb_offset=str(rasi_reel.COVER_MS))
-    collab_ok = False
-    if collab:
-        try:
-            cid = ig("POST", f"{uid}/media", token, collaborators=json.dumps(collab if isinstance(collab, list) else [collab]), **prm)["id"]
-            collab_ok = True
-        except RuntimeError as e:
-            log("collaborator refused, posting without it:", str(e)[:200])
-            cid = ig("POST", f"{uid}/media", token, **prm)["id"]
-    else:
-        cid = ig("POST", f"{uid}/media", token, **prm)["id"]
-    wait_ready(cid, token, 15)
-    hold_until_publish()      # owner 14 Dec night: published at 5:00 AM
-    mid = ig("POST", f"{uid}/media_publish", token, creation_id=cid)["id"]
-    return mid, ig("GET", mid, token, fields="permalink").get("permalink", ""), collab_ok
+    mid, invited = send(uid, token, collab, 15, **prm)
+    return mid, ig("GET", mid, token, fields="permalink").get("permalink", ""), bool(invited)
+
+
+def send(uid, token, collab, minutes, **prm):
+    """(media id, usernames invited) - poster/collab.py publish(); a post that is ready before 5:00 AM waits (owner 14 Dec night)"""
+    sys.path.insert(0, str(ROOT / "poster"))
+    import collab as groups
+
+    def ready(cid):
+        wait_ready(cid, token, minutes)
+        hold_until_publish()
+    return groups.publish(ig, uid, token, collab if isinstance(collab, list) else [collab] if collab else [], ready, log, **prm)
 
 
 def clock(hhmm, day):
@@ -387,32 +387,28 @@ def publish(token, urls, cap, collab):
     for k in kids:
         wait_ready(k, token)
     prm = dict(media_type="CAROUSEL", children=",".join(kids), caption=cap)
-    collab_ok = False
-    if collab:
-        try:
-            cid = ig("POST", f"{uid}/media", token, collaborators=json.dumps(collab if isinstance(collab, list) else [collab]), **prm)["id"]
-            collab_ok = True
-        except RuntimeError as e:
-            log("collaborator refused, posting without it:", str(e)[:200])
-            cid = ig("POST", f"{uid}/media", token, **prm)["id"]
-    else:
-        cid = ig("POST", f"{uid}/media", token, **prm)["id"]
-    wait_ready(cid, token)
-    hold_until_publish()      # owner 14 Dec night: published at 5:00 AM
-    mid = ig("POST", f"{uid}/media_publish", token, creation_id=cid)["id"]
+    mid, invited = send(uid, token, collab, 6, **prm)
     link = ig("GET", mid, token, fields="permalink").get("permalink", "")
-    return mid, link, collab_ok
+    return mid, link, bool(invited)
 
 
-def accept_collab(mid):
-    """best effort: the collaborator pages whose login this job has accept at once (Namakkal 360 posts -> Rasipuram 360 accepts);
-    the other pages of the group accept in their own rasipalan job (join_collab)"""
+def accept_others(p):
+    """owner 27 Dec, best effort: Madurai / Ranipet / Kallakurichi 360 have no rasipalan job - Trichy's job accepts their owner page's invite
+    for them. Instagram allows that only with the page's Facebook login (FB_PAGE_ID_<PAGE> / FB_TOKEN_<PAGE>); without it the page
+    accepts in the app. Never raises and never waits."""
+    if DRY or not COLLAB_ON:
+        return
     for pg in ACCEPT_HERE.get(PAGE, []):
+        oh = HANDLES[COLLAB_OWNER[pg]]
         try:
-            _invites(pg, "POST", media_id=mid, accept="true")
-            log(f"{pg} accepted the collaboration")
+            hit = _todays_invite(_invites(pg, "GET").get("data"), p, oh)
+            if not hit:
+                log(f"{pg}: no rasipalan invite from {oh} now")
+                continue
+            _invites(pg, "POST", media_id=hit[0], accept="true")
+            log(f"{pg}: accepted {oh}'s rasipalan as collaborator")
         except Exception as e:
-            log(f"collaboration not accepted automatically for {pg} (accept it in the app):", str(e)[:250])
+            log(f"{pg}: the rasipalan invite is accepted in the app ({str(e)[:200]})")
 
 
 def ig_paused_page(pg):
@@ -449,6 +445,9 @@ def borrowed_rasis(day):
 
 
 def main():
+    if PAGE == "rasipuram":      # owner 27 Dec: only news on Rasipuram 360 (a taluk page; its readers see the rasipalan on Namakkal 360)
+        log("no rasipalan on Rasipuram 360 (owner 27 Dec) - nothing to do")
+        return 0
     cfg = PAGES[PAGE]
     if not DRY and ig_paused_page(PAGE):      # owner 21 Nov: a paused page is not tried (that makes the block / limit longer)
         log(f"Instagram posting is paused on {PAGE} (a block / limit) - no rasipalan try now; it is started again after the pause")
@@ -572,8 +571,7 @@ def main():
     STATE.parent.mkdir(parents=True, exist_ok=True)
     STATE.write_text(json.dumps({"date": day.isoformat(), "media_id": mid, "permalink": link, "posted_at": datetime.now(P.IST).isoformat(),
                                  "festival": fest, "sources": [g["name"] for g in got]}, ensure_ascii=False, indent=1), encoding="utf-8")
-    if collab_ok:
-        accept_collab(mid)
+    accept_others(p)
     try:      # owner 2 Nov: the same carousel + a story also go to the page's Facebook page (never touches the Instagram post)
         if reel:      # owner 20 Nov: the reel goes to Facebook as a reel
             fb_share(PAGE, f"rasipalan-{day.isoformat()}", "reel", [reel[0]], reel[1], cfg["tags"][-1], tags=cfg["tags"][:2], always=True)      # owner 11 Nov: the daily rasipalan always goes to Facebook

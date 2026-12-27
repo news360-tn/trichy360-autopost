@@ -22,12 +22,12 @@ DAY = date(2026, 12, 10)
 
 # ---------------- poster/collab.py ----------------
 def test_groups_match_the_rasipalan():
-    assert collab.GROUPS == {"namakkal": ["rasipuram", "salem", "karur"], "coimbatore": ["erode", "tirupur", "trichy"]}
-    assert collab.OWNER["trichy"] == "coimbatore" and collab.OWNER["rasipuram"] == "namakkal"
-    assert collab.collaborators("coimbatore") == ["erode360.official", "tiruppur360.official", "trichy360.official"]
+    assert collab.GROUPS == {"namakkal": ["salem", "karur", "kallakurichi", "ranipet"], "coimbatore": ["erode", "tirupur", "trichy", "madurai"]}
+    assert collab.OWNER["trichy"] == "coimbatore" and collab.OWNER["salem"] == "namakkal" and "rasipuram" not in collab.OWNER
+    assert collab.collaborators("coimbatore") == ["erode360.official", "tiruppur360.official", "trichy360.official", "madurai360.official"]
     assert collab.collaborators("salem") == []
     src = (ROOT / "rasipalan" / "rasi_daily.py").read_text(encoding="utf-8")
-    assert 'COLLAB_GROUPS = {"namakkal": ["rasipuram", "salem", "karur"], "coimbatore": ["erode", "tirupur", "trichy"]}' in src
+    assert 'COLLAB_GROUPS = {"namakkal": ["salem", "karur", "kallakurichi", "ranipet"], "coimbatore": ["erode", "tirupur", "trichy", "madurai"]}' in src
 
 
 def test_find_todays_invite():
@@ -123,7 +123,7 @@ def _post(monkeypatch, tmp_path, pg, joined, invited=False):
         return "m1", "own-link"
     monkeypatch.setattr(G, "publish_reel", fake_publish)
     monkeypatch.setattr(G, "join_gold", lambda *a, **k: joined)
-    monkeypatch.setattr(G, "accept_here", lambda pg, mid: acc.append((pg, mid)))
+    monkeypatch.setattr(G, "accept_others", lambda pg, day, pm=False: acc.append(pg))
     got = G.post_reel(pg, {}, {}, [], "cap", tmp_path, "tok", DAY)
     return got, up, pub, acc
 
@@ -139,9 +139,9 @@ def test_collaborator_posts_its_own_when_no_invite(monkeypatch, tmp_path):
     assert got == ("m1", "own-link") and pub == [[]] and up      # its own reel, no collaborators
 
 
-def test_owner_invites_and_accepts_rasipuram_here(monkeypatch, tmp_path):
+def test_owner_invites_its_group(monkeypatch, tmp_path):
     got, up, pub, acc = _post(monkeypatch, tmp_path, "namakkal", None, invited=True)
-    assert pub == [["rasipuram360.official", "salem360.official", "karur360.official"]] and acc == [("namakkal", "m1")]
+    assert pub == [["salem360.official", "karur360.official", "kallakurichi360.official", "ranipet360.official"]] and acc == ["namakkal"]
 
 
 def test_join_gold_only_for_collaborators(monkeypatch):
@@ -179,6 +179,68 @@ def test_publish_reel_sends_the_collaborators(monkeypatch):
     refuse[0] = True
     assert G.publish_reel("tok", "https://v", "cap", ["a"]) == ("m1", "p") and not G._INVITED[0]
     assert "collaborators" not in sent[-1]      # refused -> the reel still goes out
+
+
+def _fake_instagram(refuse_over=99, publish_fails_over=99, published=False):
+    """Instagram that refuses a post with more than refuse_over collaborators / does not publish one with more than publish_fails_over"""
+    made, out = [], []
+
+    def ig(method, path, token, **k):
+        if path.endswith("/media"):
+            n = len(json.loads(k.get("collaborators", "[]")))
+            if n > refuse_over:
+                raise RuntimeError("Instagram media: too many collaborators")
+            made.append(n)
+            return {"id": f"c{n}"}
+        if path.endswith("/media_publish"):
+            if int(k["creation_id"][1:]) > publish_fails_over:
+                raise RuntimeError("Instagram media_publish: error")
+            out.append(int(k["creation_id"][1:]))
+            return {"id": "m"}
+        return {"status_code": "PUBLISHED" if published else "FINISHED"}
+    return ig, made, out
+
+
+def test_four_collaborators_then_three_then_none():
+    four, quiet = collab.collaborators("namakkal"), lambda *a: None
+    ig, made, out = _fake_instagram()
+    assert collab.publish(ig, "1", "t", four, lambda c: None, quiet, media_type="REELS") == ("m", four) and made == [4]
+    ig, made, out = _fake_instagram(refuse_over=3)
+    assert collab.publish(ig, "1", "t", four, lambda c: None, quiet)[1] == four[:3] and out == [3]
+    ig, made, out = _fake_instagram(refuse_over=0)
+    assert collab.publish(ig, "1", "t", four, lambda c: None, quiet) == ("m", []) and out == [0]
+    ig, made, out = _fake_instagram(publish_fails_over=3)
+    assert collab.publish(ig, "1", "t", four, lambda c: None, quiet)[1] == four[:3] and out == [3]
+    ig, made, out = _fake_instagram(publish_fails_over=3, published=True)      # Instagram published it although it answered an error
+    with pytest.raises(RuntimeError):
+        collab.publish(ig, "1", "t", four, lambda c: None, quiet)
+    ig, made, out = _fake_instagram(publish_fails_over=0)      # 3 collaborators: a failed publish call is not repeated (as before)
+    with pytest.raises(RuntimeError):
+        collab.publish(ig, "1", "t", four[:3], lambda c: None, quiet)
+    assert made == [3]
+
+
+def test_no_gold_rate_on_rasipuram(monkeypatch):
+    monkeypatch.setenv("GOLD_PAGES", "rasipuram")
+    monkeypatch.setattr(G, "DRY", False)
+    monkeypatch.setattr(G, "bridge_get", lambda *a, **k: pytest.fail("Rasipuram 360 must not be opened"))
+    assert G.main() == 0
+
+
+def test_trichy_accepts_gold_for_the_new_pages(monkeypatch):
+    monkeypatch.setattr(G, "DRY", False)
+    acc = []
+
+    def invites(page, method, ig_token=None, **k):
+        if page == "madurai":
+            raise RuntimeError("no Facebook login")
+        return {"data": [{"media_id": "g-" + page, "media_owner_username": "namakkal360.official", "caption": G.gold_mark(DAY)}]}
+    monkeypatch.setattr(collab, "invites", invites)
+    monkeypatch.setattr(collab, "accept", lambda page, mid, ig_token=None: acc.append((page, mid)))
+    G.accept_others("trichy", DAY)
+    assert acc == [("ranipet", "g-ranipet"), ("kallakurichi", "g-kallakurichi")]
+    G.accept_others("salem", DAY)
+    assert len(acc) == 2
 
 
 # ---------------- the news collaboration ----------------

@@ -48,6 +48,13 @@ jobs:
       CLOUDINARY_PRESET: ${{ secrets.CLOUDINARY_PRESET }}
       FB_PAGE_ID_TRICHY: ${{ secrets.FB_PAGE_ID_TRICHY }}
       FB_TOKEN_TRICHY: ${{ secrets.FB_TOKEN_TRICHY }}
+      # owner 27 Dec: these pages are in the collaboration groups; with their Facebook login this job accepts the invite for them (empty = accepted in the app)
+      FB_PAGE_ID_MADURAI: ${{ secrets.FB_PAGE_ID_MADURAI }}
+      FB_TOKEN_MADURAI: ${{ secrets.FB_TOKEN_MADURAI }}
+      FB_PAGE_ID_RANIPET: ${{ secrets.FB_PAGE_ID_RANIPET }}
+      FB_TOKEN_RANIPET: ${{ secrets.FB_TOKEN_RANIPET }}
+      FB_PAGE_ID_KALLAKURICHI: ${{ secrets.FB_PAGE_ID_KALLAKURICHI }}
+      FB_TOKEN_KALLAKURICHI: ${{ secrets.FB_TOKEN_KALLAKURICHI }}
     steps:
       - uses: actions/checkout@v5
         with: {ref: main}

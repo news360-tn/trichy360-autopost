@@ -10,11 +10,15 @@ import time
 
 import requests
 
-GROUPS = {"namakkal": ["rasipuram", "salem", "karur"], "coimbatore": ["erode", "tirupur", "trichy"]}      # owner page: its 3 collaborators
+# owner 27 Dec: 5 pages in one collaboration, the other 5 in the second; Rasipuram 360 (a taluk page) shows neither the rasipalan nor the
+# gold rate. The pages that would post their own when they are left out come first (SURE of them always fit).
+GROUPS = {"namakkal": ["salem", "karur", "kallakurichi", "ranipet"], "coimbatore": ["erode", "tirupur", "trichy", "madurai"]}
+SURE = 3      # collaborators Meta documents for one post; the API itself takes 5 ("should not exceed 5", tried 27 Dec)
 OWNER = {c: o for o, cs in GROUPS.items() for c in cs}
 HANDLES = {"namakkal": "namakkal360.official", "rasipuram": "rasipuram360.official", "salem": "salem360.official",
            "karur": "karur360.official", "coimbatore": "coimbatore360.official", "erode": "erode360.official",
-           "tirupur": "tiruppur360.official", "trichy": "trichy360.official"}
+           "tirupur": "tiruppur360.official", "trichy": "trichy360.official", "madurai": "madurai360.official",
+           "ranipet": "ranipet360.official", "kallakurichi": "kallakurichi360.official"}
 IG = "https://graph.instagram.com"
 
 
@@ -113,9 +117,34 @@ def join(page, mark, wait_s, ig_token=None, log=print, sleep=time.sleep, clock=t
 
 
 def collaborators(page):
-    """the owner page's 3 collaborator usernames (as the API wants them), else []"""
+    """the owner page's collaborator usernames (as the API wants them), else []"""
     return [HANDLES[c] for c in GROUPS.get(page, [])]
 
 
 def as_param(users):
     return json.dumps(list(users))
+
+
+def publish(ig, uid, token, users, ready, log=print, **prm):
+    """(media id, usernames invited): the post with its collaborators. Refused with all of them -> the first SURE, refused again -> nobody:
+    the post always goes out. ready(container id) waits for the container. A failed publish call is repeated only when more than SURE
+    were invited and Instagram has not published that container - never the same post twice."""
+    tries = []
+    for some in (list(users or []), list(users or [])[:SURE], []):
+        if some not in tries:
+            tries.append(some)
+    for some in tries:
+        try:
+            cid = ig("POST", f"{uid}/media", token, **(dict(prm, collaborators=as_param(some)) if some else prm))["id"]
+        except RuntimeError as e:
+            if not some:
+                raise
+            log(f"{len(some)} collaborators refused, trying with fewer:", str(e)[:200])
+            continue
+        try:
+            ready(cid)
+            return ig("POST", f"{uid}/media_publish", token, creation_id=cid)["id"], some
+        except RuntimeError as e:
+            if len(some) <= SURE or ig("GET", cid, token, fields="status_code").get("status_code") == "PUBLISHED":
+                raise
+            log(f"not published with {len(some)} collaborators, once more with {SURE}:", str(e)[:200])
