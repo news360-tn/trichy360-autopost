@@ -60,7 +60,8 @@
    "score": 12.23,
    "power_cut": false,
    "listed_at": "2026-12-27T03:55:15.613777+05:30",
-   "writer_retries": 6
+   "writer_retries": 6,
+   "picked_at": "2026-12-27T16:08:31.887009+05:30"
   },
   "C03bf7f8": {
    "id": "C03bf7f8",
@@ -102,7 +103,8 @@
    "score": 4.4,
    "power_cut": false,
    "listed_at": "2026-12-27T03:55:15.613777+05:30",
-   "writer_retries": 3
+   "writer_retries": 3,
+   "picked_at": "2026-12-27T16:08:31.887013+05:30"
   },
   "Cd86bb6f": {
    "id": "Cd86bb6f",
@@ -147,7 +149,8 @@
    "score": 3.4,
    "power_cut": false,
    "listed_at": "2026-12-27T03:55:15.613777+05:30",
-   "writer_retries": 1
+   "writer_retries": 1,
+   "picked_at": "2026-12-27T16:08:31.887015+05:30"
   },
   "C3dea54e": {
    "id": "C3dea54e",
@@ -159,7 +162,8 @@
    "category": "சாலை",
    "score": 6.9,
    "power_cut": false,
-   "listed_at": "2026-12-27T16:06:18.401357+05:30"
+   "listed_at": "2026-12-27T16:06:18.401357+05:30",
+   "picked_at": "2026-12-27T16:08:31.887011+05:30"
   }
  },
  "rounds": {
@@ -876,8 +880,28 @@
    ],
    "sent": false,
    "deadline": "2026-12-27T17:06:18.401357+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 4 of 4 by insights",
+    "ids": [
+     "Cb06b7bc",
+     "C3dea54e",
+     "C545bc95",
+     "Cc8b76f7"
+    ],
+    "topics": {
+     "Cb06b7bc": "crime",
+     "C3dea54e": "civic",
+     "C545bc95": "temple",
+     "Cc8b76f7": "temple"
+    },
+    "at": "2026-12-27T16:08:31.886996+05:30"
+   },
+   "written": [
+    "C3dea54e",
+    "C545bc95",
+    "Cb06b7bc",
+    "Cc8b76f7"
+   ]
   }
  },
  "retry": {
