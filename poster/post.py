@@ -3983,9 +3983,14 @@ def run_story_page(row, page):
     if PREBUILD and igdirect.ready(PAGE):      # owner 21 Nov: a page that sends files makes its reel right before posting
         log("prebuild skipped:", sid, "- this page sends its reels to Instagram as files (no Cloudinary copy is made ahead)")
         return []
+    if as_poster and PREBUILD:
+        log("prebuild skipped:", sid, "- a poster is made in seconds, right before posting")
+        return []
+    poster_jpgs = make_poster(row, spec, caption, work) if as_poster else []
+    if poster_jpgs:
+        cached = None      # owner 28 Dec: a reel made ahead (before the poster day) never takes the place of the poster; it is kept for when no poster can be made
     if cached:
         log("prebuilt carousel + reel found - publishing without rebuilding")
-    poster_jpgs = make_poster(row, spec, caption, work) if as_poster and not cached else []
     as_poster = bool(poster_jpgs)
     images = [] if cached or as_poster else fetch_images(row, work)
     need_carousel, need_reel = False, LABEL[PAGE] not in (row.get("reel_link") or "")      # Trichy 360: reel only, no carousel

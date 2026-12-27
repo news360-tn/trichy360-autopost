@@ -108,6 +108,13 @@ def test_a_poster_is_recorded_like_a_reel_and_never_posted_twice():
     assert "llm.ask_json(s, u, light=True)" in src      # only the free models write poster text
 
 
+def test_a_reel_made_ahead_never_takes_the_posters_place():
+    """28 Dec: RN-721 had a reel in poster/prebuilt, so the news chosen as a poster would have gone out as that reel"""
+    src = (ROOT / "poster" / "post.py").read_text(encoding="utf-8")
+    assert "poster_jpgs = make_poster(row, spec, caption, work) if as_poster else []\n    if poster_jpgs:\n        cached = None" in src
+    assert src.index("if as_poster and PREBUILD:") < src.index("poster_jpgs = make_poster(")      # the prebuild run makes no poster (nor a reel for it)
+
+
 def test_real_posters_are_drawn(tmp_path):
     pw = pytest.importorskip("playwright.sync_api")
     try:
