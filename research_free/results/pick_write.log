@@ -1,0 +1,63 @@
+held power cuts that never posted do not count as filed: ['RN-615', 'RN-619', 'RN-624']
+writing [N]: வாகன ஓட்டிகள் தடுமாற்றம்
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
+ok gemini/gemini-3-flash-preview (27s)
+ok gemini/gemini-3.1-flash-lite (0s)
+factcheck by gemini/gemini-3.1-flash-lite: 2 problems
+  The reel_script and caption mention 'வெளியூர் பயணிகள்' (out-of-town travelers) which is an invented detail not present in the article.
+  The slides_spec mentions 'தவறான பாதையில் செல்லும் நிலை' (situation of going on the wrong path) which is an invented detail not present in the article.
+attempt 1 gemini/gemini-3-flash-preview: 2 problems
+  fact-check: The reel_script and caption mention 'வெளியூர் பயணிகள்' (out-of-town travelers) which is an invented detail not present in the article.
+  fact-check: The slides_spec mentions 'தவறான பாதையில் செல்லும் நிலை' (situation of going on the wrong path) which is an invented detail not present in the article.
+ok gemini/gemini-3.1-flash-lite (1s)
+ok gemini/gemini-3.1-flash-lite (0s)
+factcheck by gemini/gemini-3.1-flash-lite: 0 problems
+repair 1 gemini/gemini-3.1-flash-lite: 2 -> 0 problems
+ok gemini/gemini-3.1-flash-lite (5s)
+proofread rejected (2 problems)
+  hl2 is 30 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
+  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+viral: caption - ஒதியத்தூர் பிரிவு சாலையில் திசை காட்டும் பலகை இல்லை: வாகன ஓட்டிகள் அவதி
+ok gemini/gemini-3-flash-preview (7s)
+picture library: the private copy is used
+library check: nothing fits
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
+opening check: th_road_2.jpg 85, th_road_3.jpg 70, th_road_1.jpg 25
+image match: False The image clearly shows a signpost present on the right side of the road, whereas the news story is about a 'lack of sig
+image match: False The photo clearly shows a signboard present at the location, whereas the news story is about a lack of signboards causin
+image match: False The image shows a large multi-lane highway intersection with various vehicles and a scenic landscape, rather than a spec
+image match: True The image shows a large, complex multi-way road junction with buses and motorists resembling Tamil Nadu transport contex
+images made: 3 for 'Lack of signboards at Odiyathur junction'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261227-2039","first":"RN-720"}
+posting job started at once
+earlier stories still waiting for images: []
+instagram check: 50 recent posts read from the page
+pick round: only the picked links are written (research_free/pick.py)
+manual link added: https://pukaarpetti.dailythanthi.com/road/news-69677
+candidate filter: collected=1
+to write: 1 Trichy district candidates (max 1 stories)
+round: top 1 of 1 candidates
+candidates waiting: 1 Trichy; time left 79 min
+try (N) manual=True: https://pukaarpetti.dailythanthi.com/road/news-69677
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})
+posting job started at once
+candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 78 min
+filed: 1 Trichy district stories (target 1), reels only
+queue: 0 news waiting to be written
+All News sheet: {"ok":true,"added":1,"updated":0} 
+stories: 1
