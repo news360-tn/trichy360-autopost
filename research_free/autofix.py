@@ -255,10 +255,14 @@ def main(power_cut_only=False):
             continue      # the free writers are rate-limited for the other news too
         _claude_only_for_power_cut(row)
         tries[sid] = int(tries.get(sid, 0)) + 1
+        # owner 27 Dec: the free models repair it first; the paid backup only when none of them answers, and for what is still wrong in the last try
+        run.PAID[0] = "full" if tries[sid] >= max_tries(row) else "silent"
         try:
             fixed, why = rewrite(row, now)
         except Exception as e:
             fixed, why = None, f"failed: {str(e)[:150]}"
+        finally:
+            run.PAID[0] = "full"
         busy_now = bool(not fixed and re.search(r"all free models failed|no free model answered", why or "") and BUSY.search(why or ""))
         if not fixed and _template_due(row, now, tries[sid] - (1 if busy_now else 0), busy_now):
             try:

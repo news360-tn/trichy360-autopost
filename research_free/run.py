@@ -5,7 +5,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import draftfix
-import llm, sources
+import llm, mend, sources
 from validate import autofix, validate
 
 
@@ -74,7 +74,25 @@ def _obj(d):
     return d
 
 
-MAX_ATTEMPTS = 10      # owner: a wrong draft is rewritten up to 10 times (with the exact problems listed) before the story is dropped; the round time budget still applies
+def _shape(d):
+    """a draft whose fields came in another shape than asked (27 Dec: slides_spec as a list) stopped the whole news with an AttributeError:
+    what is clear is put right, anything else is a bad answer (ValueError: the next try)"""
+    d = _obj(d)
+    for k in ("tamil_headline", "english_headline", "location", "reel_script", "caption"):
+        if isinstance(d.get(k), list):
+            d[k] = ("\n" if k == "caption" else " ").join(map(str, d[k]))
+    s = d.get("slides_spec")
+    if isinstance(s, list) and len(s) == 1:
+        s = d["slides_spec"] = s[0]
+    if s is not None and (not isinstance(s, dict) or any(not isinstance(x, dict) for x in s.get("slides") or [])):
+        raise ValueError("the draft's slides_spec has a wrong shape")
+    return d
+
+
+MAX_ATTEMPTS = 3      # whole drafts by the free models; the problems of a draft are repaired by short prompts (mend.py) in between. Was 10 whole
+# drafts (owner 27 Dec): one difficult news used up half of the 20 free calls a day of Gemini's best models and every later news went to the paid one
+MENDS = 2             # short free repairs after each whole draft
+PAID = ["full"]       # "full" = Claude also repairs what the free models could not; "silent" = Claude only when no free model answers at all
 
 
 def hl1_finished(best):
@@ -109,67 +127,110 @@ def _soft(errs, keep):
         return errs
 
 
+def judge(d, art, first=False):
+    """every problem of a draft: our rules, the day words, then the fact check (only when nothing else is wrong). What our own code can put
+    right is put right here (draftfix) - except on a news's first draft, whose writer is asked once itself"""
+    errors = validate(d, art["text"] + " " + art["title"], published=art.get("published")) + day_problems(d, art)
+    if first:      # owner 26 Dec: asked once, never a held story
+        import viral
+        errors += viral.copy_problems(d, art["text"]) + viral.child_problems(d, art["text"])
+    errors = _soft(errors, first)
+    if not first or draftfix._is_cut(d):      # owner 27 Dec: what our own code puts right is not asked again
+        errors = draftfix.settle(d, errors, art)
+    return errors or factcheck(d, art)
+
+
+def _better(new, best):
+    return best is None or mend.weight(new[2]) <= mend.weight(best[2])
+
+
+def mended(best, art, ask, tries, name="repair"):
+    """owner 27 Dec: up to `tries` short repairs of the best draft (mend.py); a repair is kept only when it leaves fewer problems"""
+    for k in range(tries):
+        if not best[2]:
+            break
+        try:
+            d, model = mend.mend(best[0], best[2], art, ask)
+            d = _norm(autofix(_shape(d), published=art.get("published")))
+        except Exception as e:
+            print(f"{name} not done:", str(e)[:120])
+            if llm.claude_fatal(e) or "no free model answered" in str(e):
+                break
+            continue
+        errs = judge(d, art)
+        print(f"{name} {k + 1} {model}: {len(best[2])} -> {len(errs)} problems", *errs, sep="\n  ")
+        if _better((d, model, errs), best):
+            best = (d, model if model in best[1] else f"{best[1]} + {name} {model}", errs, best[3])
+    return best
+
+
 def write(art, today):
-    errors, best = None, None
+    """(draft, model, problems, attempts). Free models first: a whole draft, then short repairs of exactly what is wrong. Claude (paid) is the
+    backup: when no free model answers it writes the news, and what the free models could not put right it repairs (3 calls at most)."""
+    best, silent = None, False
     for attempt in range(1, MAX_ATTEMPTS + 1):
         try:
-            d, model = llm.ask_json(SYSTEM, prompt(art, today, errors))
+            d, model = llm.ask_json(SYSTEM, prompt(art, today, best[2] if best else None))
         except Exception as e:      # every free model is busy / out of quota: do not give up, Claude (if the key is set) writes it below
             print("free models unavailable:", str(e)[:120])
-            if not llm.claude_available():      # owner 12 Dec: said clearly - the news is kept and tried again in the next round
+            silent = True
+            if best is None and not llm.claude_available():      # owner 12 Dec: said clearly - the news is kept and tried again in the next round
                 print("Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round")
                 raise
             break
         try:
-            d = _norm(autofix(_obj(d), published=art.get("published")))
-        except ValueError as e:
-            errors = [str(e)]
-            print(f"attempt {attempt} {model}: {e}")
+            d = _norm(autofix(_shape(d), published=art.get("published")))
+        except Exception as e:
+            print(f"attempt {attempt} {model}: {type(e).__name__}: {e}")
             continue
-        errors = validate(d, art["text"] + " " + art["title"], published=art.get("published")) + day_problems(d, art)
-        if attempt <= 1:      # owner 26 Dec: asked once, never a held story
-            import viral
-            errors += viral.copy_problems(d, art["text"]) + viral.child_problems(d, art["text"])
-        errors = _soft(errors, attempt <= 1)
-        if attempt > 1 or draftfix._is_cut(d):      # owner 27 Dec: what our own code puts right is not asked again (a news gets one free try first)
-            errors = draftfix.settle(d, errors, art)
-        if not errors:
-            errors = factcheck(d, art)
+        errors = judge(d, art, first=attempt == 1)
         print(f"attempt {attempt} {model}: {len(errors)} problems", *errors, sep="\n  ")
-        if best is None or len(errors) <= len(best[2]):      # keep the draft with the fewest problems
-            best = (d, model, errors, attempt)
-        if not errors:
+        now = mended((d, model, errors, attempt), art, lambda s, u: llm.ask_json(s, u, light=True), MENDS)
+        if _better(now, best):
+            best = now
+        if not best[2]:
+            break
+        if not mend.serious(best[2]):      # only its form is left: another whole draft would not be better
             break
     if best is not None and best[2]:      # only the soft problem / what code repairs (owner 27 Dec) was left: fact-check that draft now
         left = draftfix.settle(best[0], _soft(best[2], False), art)
         best = (best[0], best[1], left or factcheck(best[0], art), best[3])
     claude_err = ""
-    if (best is None or best[2]) and llm.claude_available():       # free models could not give a clean draft: let Claude rewrite it (max 2 tries)
-        errs = best[2] if best else None
-        fails = 0
-        for k in range(4):      # owner 12 Dec: 3 drafts; ONE more try after a transient error / bad JSON (owner: Claude Haiku always writes it)
-            if k - fails >= 3:
+    by_code = bool(art.get("_code_cut")) and not EXTRA[0]      # a power-cut notice our own code can write word for word (cut_code.py)
+    if best is None or best[2]:
+        steps = ["full", "mend", "full"] if best is None else ["mend", "full", "mend"]
+        if by_code or (best is not None and PAID[0] == "silent"):
+            steps = []
+        elif best is not None and not mend.serious(best[2]):
+            steps = ["mend"]
+        fails, fresh = 0, False
+        while steps and llm.claude_available():
+            step = steps.pop(0)
+            if step == "mend":
+                if fresh and not silent:      # a new draft by Claude: its small mistakes are tried by the free models first
+                    best = mended(best, art, lambda s, u: llm.ask_json(s, u, light=True), 1)
+                best = mended(best, art, lambda s, u: llm.ask_claude(s, u, max_tokens=4000), 1, "claude repair") if best[2] else best
+            else:
+                try:
+                    d, model = llm.ask_claude(SYSTEM, prompt(art, today, best[2] if best else None), max_tokens=5000)
+                    d = _norm(autofix(_shape(d), published=art.get("published")))
+                except Exception as e:
+                    claude_err = str(e)
+                    print("claude rewrite failed:", str(e)[:150])
+                    fails += 1
+                    if fails >= 2 or llm.claude_fatal(e) or not llm.claude_available():
+                        break
+                    time.sleep(5)      # owner 12 Dec: ONE more try after a transient error / bad JSON
+                    steps.insert(0, "full")
+                    continue
+                errs = judge(d, art)
+                print(f"claude rewrite {model}: {len(errs)} problems", *errs, sep="\n  ")
+                if _better((d, model, errs), best):
+                    best, fresh = (d, model, errs, MAX_ATTEMPTS + 1), True
+            if best is not None and not mend.serious(best[2]):      # only its form is left (or nothing): no more paid calls
                 break
-            try:
-                d, model = llm.ask_claude(SYSTEM, prompt(art, today, errs), max_tokens=5000)
-                d = _norm(autofix(_obj(d), published=art.get("published")))
-            except Exception as e:
-                claude_err = str(e)
-                print("claude rewrite failed:", str(e)[:150])
-                fails += 1
-                if fails >= 2 or llm.claude_fatal(e) or not llm.claude_available():
-                    break
-                time.sleep(5)
-                continue
-            errs = validate(d, art["text"] + " " + art["title"], published=art.get("published")) + day_problems(d, art)
-            errs = draftfix.settle(d, _soft(errs, False), art)      # owner 27 Dec: a paid rewrite only for a problem code cannot repair
-            if not errs:
-                errs = factcheck(d, art)
-            print(f"claude rewrite {k + 1} {model}: {len(errs)} problems", *errs, sep="\n  ")
-            if best is None or len(errs) <= len(best[2]):
-                best = (d, model, errs, MAX_ATTEMPTS + k + 1)
-            if not errs:
-                break
+        if best is not None and by_code and mend.serious(best[2]):
+            raise RuntimeError("power cut: the free models' draft has wrong facts - the notice is written by code")
     if best is None:      # owner 12 Dec: the Claude error is in the reason (the news is offered again in the next round)
         raise RuntimeError("no usable answer from the models" + (f"; claude: {claude_err[:150]}" if claude_err else ""))
     best = hl1_finished(best)
@@ -227,7 +288,7 @@ def factcheck(d, art, claude=True):
         {k: (_cap_body(d.get(k)) if k == "caption" else d.get(k)) for k in ("tamil_headline", "reel_script", "slides_spec", "caption")}, ensure_ascii=False)
     try:
         try:
-            r, m = llm.ask_json(CHECK, user)          # free models first
+            r, m = llm.ask_json(CHECK, user, light="check")          # free models first
         except Exception as e:                          # owner: Claude ONLY when the free models are not available
             if not llm.claude_available():
                 raise
@@ -257,8 +318,8 @@ def proofread(best, art):
     """second free-model pass: Tamil grammar/spelling, smooth news-reader flow. Kept only if it still passes every check."""
     d, model, errors, att = best
     try:
-        fixed, m2 = llm.ask_json(PROOF, json.dumps(d, ensure_ascii=False))
-        fixed = _obj(fixed)
+        fixed, m2 = llm.ask_json(PROOF, json.dumps(d, ensure_ascii=False), light=True)
+        fixed = _shape(fixed)
         e2 = validate(fixed, art["text"] + " " + art["title"])
         e2 = _soft(e2, False)
         if not e2 and not errors:

@@ -84,7 +84,8 @@ class TomorrowIsLate12Dec(unittest.TestCase):
                                if hasattr(self.f.tomorrow_is_late, "__wrapped__") else "says நாளை but its day (11 Dec) is today"):
             self.assertTrue(run.day_problems(d, {"published": "2026-12-10"})[0].startswith("day word wrong"))
         src = (ROOT / "research_free" / "run.py").read_text(encoding="utf-8")
-        self.assertEqual(src.count("+ day_problems(d, art)"), 2)      # the free-model loop and the Claude loop
+        self.assertEqual(src.count("+ day_problems(d, art)"), 1)      # owner 27 Dec: one judge() for the free drafts, the repairs and the Claude drafts
+        self.assertGreaterEqual(src.count("= judge(d, art"), 3)
 
     def test_own_words_rule(self):
         self.assertIn("OWN WORDS", (ROOT / "research_free" / "rules.md").read_text(encoding="utf-8"))

@@ -96,7 +96,7 @@ def proofread(row, log=print, article=None):
     user = json.dumps(_texts(row), ensure_ascii=False)
     try:
         try:
-            r, m = llm.ask_json(PROOF, user)
+            r, m = llm.ask_json(PROOF, user, light=True)
         except Exception:
             if not llm.claude_available():
                 raise

@@ -133,7 +133,7 @@ def confirm(probs, title, text):
         import llm
         user = "ARTICLE:\n" + title + "\n" + text[:6000] + "\n\nPROBLEMS:\n" + "\n".join(f"{i+1}. {p}" for i, p in enumerate(probs))
         try:
-            r, m = llm.ask_json(CONFIRM, user)          # free models first; Claude only when they are not available
+            r, m = llm.ask_json(CONFIRM, user, light="check")          # free models first; Claude only when they are not available
         except Exception:
             if not llm.claude_available():
                 return probs
@@ -173,7 +173,7 @@ def fix(row, probs):
         user = "ARTICLE:\n" + title + "\n" + text[:6000] + "\n\nPROBLEMS:\n" + "\n".join(f"- {p}" for p in probs) + "\n\nDRAFT:\n" + json.dumps(d, ensure_ascii=False)
         for k in range(2):
             try:
-                r, m = llm.ask_json(FIX, user) if k == 0 else llm.ask_claude(FIX, user, max_tokens=5000)
+                r, m = llm.ask_json(FIX, user, light=True) if k == 0 else llm.ask_claude(FIX, user, max_tokens=5000)
             except Exception as e:
                 print(f"factgate fix {k + 1} unavailable:", str(e)[:120])
                 continue
