@@ -75,7 +75,8 @@
    "power_cut": false,
    "listed_at": "2026-12-27T03:55:15.613777+05:30",
    "writer_retries": 4,
-   "picked_at": "2026-12-27T12:36:03.418760+05:30"
+   "picked_at": "2026-12-27T12:36:03.418760+05:30",
+   "refused": "not filed: all free models failed: no free model answered: every model is paused (gemini/gemini-3.6-flash 21598s, g"
   },
   "C03bf7f8": {
    "id": "C03bf7f8",
@@ -88,7 +89,8 @@
    "score": 11.9,
    "power_cut": false,
    "listed_at": "2026-12-27T03:55:15.613777+05:30",
-   "writer_retries": 4
+   "writer_retries": 4,
+   "refused": "not filed: all free models failed: no free model answered: groq allam-2-7b: prompt ~23046 tokens, model takes 4096 "
   },
   "C87729db": {
    "id": "C87729db",
@@ -102,7 +104,8 @@
    "power_cut": false,
    "listed_at": "2026-12-27T03:55:15.613777+05:30",
    "writer_retries": 4,
-   "picked_at": "2026-12-27T12:36:03.418768+05:30"
+   "picked_at": "2026-12-27T12:36:03.418768+05:30",
+   "refused": "not filed: all free models failed: no usable answer from the models; claude: anthropic 400 Your credit balance is t"
   },
   "C545bc95": {
    "id": "C545bc95",
@@ -115,7 +118,8 @@
    "score": 4.4,
    "power_cut": false,
    "listed_at": "2026-12-27T03:55:15.613777+05:30",
-   "writer_retries": 1
+   "writer_retries": 1,
+   "refused": "not filed: all free models failed: no free model answered: every model is paused (gemini/gemini-3.6-flash 21598s, g"
   },
   "Cd86bb6f": {
    "id": "Cd86bb6f",
@@ -128,7 +132,8 @@
    "score": 4.4,
    "power_cut": false,
    "listed_at": "2026-12-27T03:55:15.613777+05:30",
-   "writer_retries": 3
+   "writer_retries": 3,
+   "refused": "not filed: all free models failed: no free model answered: groq allam-2-7b: prompt ~25266 tokens, model takes 4096 "
   },
   "C030bf7a": {
    "id": "C030bf7a",
@@ -145,7 +150,8 @@
    ],
    "listed_at": "2026-12-27T03:55:15.613777+05:30",
    "writer_retries": 3,
-   "picked_at": "2026-12-27T12:36:03.418771+05:30"
+   "picked_at": "2026-12-27T12:36:03.418771+05:30",
+   "refused": "not filed: all free models failed: no usable answer from the models; claude: anthropic 400 Your credit balance is t"
   },
   "Cc8b76f7": {
    "id": "Cc8b76f7",
@@ -171,7 +177,8 @@
    "power_cut": false,
    "listed_at": "2026-12-27T07:24:33.778982+05:30",
    "writer_retries": 2,
-   "picked_at": "2026-12-27T12:36:03.418765+05:30"
+   "picked_at": "2026-12-27T12:36:03.418765+05:30",
+   "refused": "not filed: all free models failed: no free model answered: groq allam-2-7b: prompt ~23014 tokens, model takes 4096 "
   }
  },
  "rounds": {
@@ -871,7 +878,13 @@
     "C5ff32a2",
     "C87729db",
     "Cb06b7bc"
-   ]
+   ],
+   "refused": {
+    "C030bf7a": "not filed: all free models failed: no usable answer from the models; claude: anthropic 400 Your credit balance is t",
+    "C87729db": "not filed: all free models failed: no usable answer from the models; claude: anthropic 400 Your credit balance is t",
+    "C5ff32a2": "not filed: all free models failed: no free model answered: groq allam-2-7b: prompt ~23014 tokens, model takes 4096 ",
+    "Cb06b7bc": "not filed: all free models failed: no free model answered: every model is paused (gemini/gemini-3.6-flash 21598s, g"
+   }
   }
  },
  "retry": {
