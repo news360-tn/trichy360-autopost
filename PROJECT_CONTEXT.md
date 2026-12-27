@@ -92,6 +92,16 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-27 | `3ad7e78` | Fact-check: the article's day words, home towns and day numbers no longer hold right news |
+| 2026-12-27 | `ef55658` | stories shared / Instagram pause |
+| 2026-12-27 | `e666e0e` | stories shared / Instagram pause |
+| 2026-12-27 | `349b997` | stories shared / Instagram pause |
+| 2026-12-27 | `5c935b9` | pcpages: power cuts and news posted |
+| 2026-12-27 | `d562a31` | stories shared / Instagram pause |
+| 2026-12-27 | `bf0976a` | powercut: notices written |
+| 2026-12-27 | `bddbe70` | stories shared / Instagram pause |
+| 2026-12-27 | `605797b` | stories shared / Instagram pause |
+| 2026-12-27 | `c450be6` | stories shared / Instagram pause |
 | 2026-12-27 | `4ce1906` | Rasipalan and gold rate: not on Madurai, Ranipet, Kallakurichi yet |
 | 2026-12-27 | `91abfad` | stories shared / Instagram pause |
 | 2026-12-27 | `85ae200` | autofix: corrected held news |
@@ -112,14 +122,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-27 | `13c037b` | autofix: corrected held news |
 | 2026-12-27 | `75c3320` | stories shared / Instagram pause |
 | 2026-12-27 | `551da67` | news carousel posted |
-| 2026-12-27 | `0acffd3` | stories shared / Instagram pause |
-| 2026-12-27 | `e5a5e6e` | stories shared / Instagram pause |
-| 2026-12-27 | `d2409d5` | stories shared / Instagram pause |
-| 2026-12-27 | `7f56227` | stories shared / Instagram pause |
-| 2026-12-27 | `155a5fb` | powercut: notices written |
-| 2026-12-27 | `24618f8` | stories shared / Instagram pause |
-| 2026-12-27 | `afd5cb7` | stories shared / Instagram pause |
-| 2026-12-27 | `20071f1` | stories shared / Instagram pause |
-| 2026-12-27 | `f93bb74` | pcpages: power cuts and news posted |
-| 2026-12-27 | `7680a95` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
