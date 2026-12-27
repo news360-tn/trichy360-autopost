@@ -92,6 +92,13 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-27 | `fca2a99` | News posters: a reel made ahead no longer takes the poster's place |
+| 2026-12-27 | `c69e642` | facebook RN-722 |
+| 2026-12-27 | `a5c4d50` | posted RN-722 |
+| 2026-12-27 | `5f21696` | stories shared / Instagram pause |
+| 2026-12-27 | `eb39eb8` | powercut: notices written |
+| 2026-12-27 | `5177c34` | stories shared / Instagram pause |
+| 2026-12-27 | `79d1179` | stories shared / Instagram pause |
 | 2026-12-27 | `049b579` | News posters: day limits written beside the usual ones |
 | 2026-12-27 | `6ead12e` | Trichy 360: half of the news as posters drawn by code, 35 news a day |
 | 2026-12-27 | `5f99100` | stories shared / Instagram pause |
@@ -115,11 +122,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-27 | `5c908c2` | pick: written and posted |
 | 2026-12-27 | `5187487` | pick: picked news saved |
 | 2026-12-27 | `ebc45ac` | stories shared / Instagram pause |
-| 2026-12-27 | `996df14` | autofix: corrected held news |
-| 2026-12-27 | `58bce05` | pick: picked news saved |
-| 2026-12-27 | `9831887` | pick: list sent |
-| 2026-12-27 | `2605f3a` | powercut: notices written |
-| 2026-12-27 | `b20a5f3` | stories shared / Instagram pause |
-| 2026-12-27 | `8914e65` | stories shared / Instagram pause |
-| 2026-12-27 | `a6d3e4e` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
