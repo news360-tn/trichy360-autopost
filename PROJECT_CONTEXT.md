@@ -92,34 +92,34 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-27 | `3ad7e78` | Fact-check: the article's day words, home towns and day numbers no longer hold right news |
-| 2026-12-27 | `ef55658` | stories shared / Instagram pause |
-| 2026-12-27 | `e666e0e` | stories shared / Instagram pause |
-| 2026-12-27 | `349b997` | stories shared / Instagram pause |
-| 2026-12-27 | `5c935b9` | pcpages: power cuts and news posted |
-| 2026-12-27 | `d562a31` | stories shared / Instagram pause |
-| 2026-12-27 | `bf0976a` | powercut: notices written |
-| 2026-12-27 | `bddbe70` | stories shared / Instagram pause |
-| 2026-12-27 | `605797b` | stories shared / Instagram pause |
-| 2026-12-27 | `c450be6` | stories shared / Instagram pause |
-| 2026-12-27 | `4ce1906` | Rasipalan and gold rate: not on Madurai, Ranipet, Kallakurichi yet |
-| 2026-12-27 | `91abfad` | stories shared / Instagram pause |
-| 2026-12-27 | `85ae200` | autofix: corrected held news |
-| 2026-12-27 | `672595a` | stories shared / Instagram pause |
-| 2026-12-27 | `2ac1d6d` | stories shared / Instagram pause |
-| 2026-12-27 | `aedfc5c` | stories shared / Instagram pause |
-| 2026-12-27 | `6690167` | powercut: notices written |
-| 2026-12-27 | `911d18f` | stories shared / Instagram pause |
-| 2026-12-27 | `b1570c6` | stories shared / Instagram pause |
-| 2026-12-27 | `7c2a8c7` | Free models write and repair the news, the paid one is only the backup |
-| 2026-12-27 | `242ea32` | Madurai, Ranipet, Kallakurichi: 3 pictures in a news reel |
-| 2026-12-27 | `da31165` | Rasipalan and gold rate: two collaborations of 5 pages, none on Rasipuram 360 |
-| 2026-12-27 | `eb85e66` | stories shared / Instagram pause |
-| 2026-12-27 | `655d46e` | stories shared / Instagram pause |
-| 2026-12-27 | `823317f` | stories shared / Instagram pause |
-| 2026-12-27 | `6db6f80` | powercut: notices written |
-| 2026-12-27 | `1cd26d6` | stories shared / Instagram pause |
-| 2026-12-27 | `13c037b` | autofix: corrected held news |
-| 2026-12-27 | `75c3320` | stories shared / Instagram pause |
-| 2026-12-27 | `551da67` | news carousel posted |
+| 2026-12-27 | `049b579` | News posters: day limits written beside the usual ones |
+| 2026-12-27 | `6ead12e` | Trichy 360: half of the news as posters drawn by code, 35 news a day |
+| 2026-12-27 | `5f99100` | stories shared / Instagram pause |
+| 2026-12-27 | `13a11f0` | stories shared / Instagram pause |
+| 2026-12-27 | `0962b85` | stories shared / Instagram pause |
+| 2026-12-27 | `acd5edb` | stories shared / Instagram pause |
+| 2026-12-27 | `09c6bcf` | stories shared / Instagram pause |
+| 2026-12-27 | `c1cbc83` | stories shared / Instagram pause |
+| 2026-12-27 | `0458f4a` | stories shared / Instagram pause |
+| 2026-12-27 | `ddc322c` | posted RN-722 |
+| 2026-12-27 | `036103a` | posted RN-721 |
+| 2026-12-27 | `eaecfe3` | facebook RN-718 |
+| 2026-12-27 | `350502d` | posted RN-718 |
+| 2026-12-27 | `3ac8d4e` | stories shared / Instagram pause |
+| 2026-12-27 | `db20823` | stories shared / Instagram pause |
+| 2026-12-27 | `5a7babc` | stories shared / Instagram pause |
+| 2026-12-27 | `6fe0098` | stories shared / Instagram pause |
+| 2026-12-27 | `249dc1b` | stories shared / Instagram pause |
+| 2026-12-27 | `7c327ca` | stories shared / Instagram pause |
+| 2026-12-27 | `a868820` | stories shared / Instagram pause |
+| 2026-12-27 | `5c908c2` | pick: written and posted |
+| 2026-12-27 | `5187487` | pick: picked news saved |
+| 2026-12-27 | `ebc45ac` | stories shared / Instagram pause |
+| 2026-12-27 | `996df14` | autofix: corrected held news |
+| 2026-12-27 | `58bce05` | pick: picked news saved |
+| 2026-12-27 | `9831887` | pick: list sent |
+| 2026-12-27 | `2605f3a` | powercut: notices written |
+| 2026-12-27 | `b20a5f3` | stories shared / Instagram pause |
+| 2026-12-27 | `8914e65` | stories shared / Instagram pause |
+| 2026-12-27 | `a6d3e4e` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
