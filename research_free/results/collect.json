@@ -3,91 +3,171 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://pukaarpetti.dailythanthi.com/road/news-69677",
-  "candidate filter: collected=1",
-  "to write: 1 Trichy district candidates (max 1 stories)",
-  "round: top 1 of 1 candidates",
-  "candidates waiting: 1 Trichy; time left 79 min",
-  "try (N) manual=True: https://pukaarpetti.dailythanthi.com/road/news-69677",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
+  "manual link added (reserve): https://www.dinamalar.com/news/tamil-nadu-news/veda-pari-festival-at-srirangam-temple/4415139",
+  "manual link added (reserve): https://www.thanthitv.com/news/tamilnadu/srirangam-perumal-vaikuntha-ekadashi-festival-grand-celebration-of-vedu-pari-utsavam",
+  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/shortage-of-staff-in-express-transport-corporation-hits-maintenance-work/4415085",
+  "manual link added: https://tamil.indianexpress.com/tamilnadu/trichy-srirangam-temple-margazhi-festival-update-in-tamil-12954232",
+  "candidate filter: collected=4",
+  "to write: 4 Trichy district candidates (max 2 stories)",
+  "round: top 2 of 4 candidates",
+  "candidates waiting: 4 Trichy; time left 79 min",
+  "try (N) manual=True: https://tamil.indianexpress.com/tamilnadu/trichy-srirangam-t",
+  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/shortage-of-s",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 5})",
   "posting job started at once",
-  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 78 min",
-  "filed: 1 Trichy district stories (target 1), reels only",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 10})",
+  "candidate loop ended: left 2, tried={'N': 2}, done={'N': 2}, time left 77 min",
+  "filed: 2 Trichy district stories (target 2), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":1,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":4,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
-  "ok gemini/gemini-3-flash-preview (27s)",
-  "ok gemini/gemini-3.1-flash-lite (0s)",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "ok gemini/gemini-3-flash-preview (10s)",
   "ok gemini/gemini-3.1-flash-lite (1s)",
+  "ok gemini/gemini-3.1-flash-lite (2s)",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
+  "ok gemini/gemini-3-flash-preview (18s)",
+  "ok gemini/gemini-3.1-flash-lite (1s)",
+  "ok gemini/gemini-3.1-flash-lite (2s)",
   "ok gemini/gemini-3.1-flash-lite (0s)",
+  "ok gemini/gemini-3.1-flash-lite (3s)",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
+  "dead for this round: gemini/gemini-3-flash-preview",
+  "ok gemini/gemini-3.1-flash-lite (2s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite",
+  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
+  "dead for this round: gemini/gemini-3-flash-preview",
   "ok gemini/gemini-3.1-flash-lite (5s)",
-  "ok gemini/gemini-3-flash-preview (7s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite"
+  "ok gemini/gemini-3.1-flash-lite (4s)",
+  "ok gemini/gemini-3.1-flash-lite (1s)",
+  "ok gemini/gemini-3.1-flash-lite (1s)",
+  "ok anthropic/claude-haiku-5-5 (paid call 1 of this run: in 4028, cached 0, cache write 0, out 459)",
+  "ok gemini/gemini-3.1-flash-lite (0s)",
+  "ok gemini/gemini-3.1-flash-lite (2s)",
+  "ok gemini/gemini-3.1-flash-lite (2s)"
  ],
  "stories": [
   {
-   "tamil_headline": "ஒதியத்தூர் பிரிவு சாலையில் திசை காட்டும் பலகை இல்லை: வாகன ஓட்டிகள் அவதி",
-   "english_headline": "Lack of signboards at Odiyathur junction near Gangavalli causes confusion for Trichy and Perambalur bound motorists",
-   "category": "Roads & Transport",
-   "location": "Odiyathur junction, Gangavalli, Trichy district border",
+   "tamil_headline": "ஸ்ரீரங்கம் கோவிலில் மார்கழி முழுவதும் முத்தங்கி சேவை: தமிழக அரசுக்கு பக்தர்கள் கோரிக்கை",
+   "english_headline": "Devotees urge TN govt to extend Muthangi Sevai at Srirangam temple for the entire month of Margazhi",
+   "category": "Temples & Events",
+   "location": "ஸ்ரீரங்கம்",
    "importance": "Medium",
    "scope": "local",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "கோரிக்கை",
-    "loc": "ஒதியத்தூர், கெங்கவல்லி",
-    "hl1": "ஒதியத்தூரில் திசை காட்டும் பலகை இல்லை",
-    "hl2": "வாகன ஓட்டிகள் தடுமாற்றம்",
+    "cat": "கோவில் செய்தி",
+    "loc": "ஸ்ரீரங்கம்",
+    "hl1": "ஸ்ரீரங்கம் முத்தங்கி சேவை நீட்டிப்பு",
+    "hl2": "மார்கழி முழுவதும் கோரிக்கை",
     "slides": [
      {
-      "title": "என்ன பிரச்சனை?",
+      "title": "முத்தங்கி சேவை",
       "lines": [
-       "ஆத்தூர் - திருச்சி சாலையில் ஒதியத்தூர் பிரிவு ரோடு",
-       "இங்கு ஊர் பெயர்கள் அடங்கிய அறிவிப்பு பலகை இல்லை",
-       "இதனால் வாகன ஓட்டிகள் வழி தெரியாமல் திணறுகின்றனர்"
+       "ஸ்ரீரங்கம் கோவிலில் முத்தங்கி சேவையை",
+       "நீட்டிக்க பக்தர்கள் கோரிக்கை"
       ]
      },
      {
-      "title": "எந்த ஊர்கள்?",
+      "title": "தற்போதைய நிலை",
       "lines": [
-       "திருச்சி, பெரம்பலூர், தம்மம்பட்டி செல்லும் வழி",
-       "பதாகைகள் இல்லாததால் மக்கள் குழப்பம்",
-       "வாகன ஓட்டிகள் தடுமாற்றம்"
+       "தற்போது 20 நாட்கள் அனுமதி",
+       "2006 வரை சுமார் ஏழு நாட்கள் மட்டுமே"
       ]
      },
      {
-      "title": "என்ன கோரிக்கை?",
+      "title": "ஏன் இந்த கோரிக்கை?",
       "lines": [
-       "நெடுஞ்சாலைத் துறை அதிகாரிகள் நடவடிக்கை எடுக்க வேண்டும்",
-       "புதிய அறிவிப்பு பலகைகளை வைக்க சமூக ஆர்வலர்கள் கோரிக்கை"
+       "பக்தர்கள் கூட்டம் அதிகரிப்பு",
+       "பலரால் தரிசனம் செய்ய முடியவில்லை",
+       "அரசு பரிசீலிக்க பொதுமக்கள் கோரிக்கை"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "கெங்கவல்லி அருகே ஒதியத்தூர் பிரிவு சாலையில் அறிவிப்பு பலகை இல்லாததால் வாகன ஓட்டிகள் அவதிப்படுகின்றனர். ஆத்தூரில் இருந்து கெங்கவல்லி வழியாக திருச்சி செல்லும் சாலையில் ஒதியத்தூர் பிரிவு ரோடு உள்ளது. இங்கு திருச்சி, பெரம்பலூர், தம்மம்பட்டி செல்லும் வழியைக் காட்டும் பதாகைகள் இல்லை. இதனால் வாகன ஓட்டிகள் வழி தெரியாமல் தடுமாறிச் செல்கின்றனர். எனவே நெடுஞ்சாலைத் துறை அதிகாரிகள் உடனடியாகப் புதிய அறிவிப்பு பலகைகளை வைக்கச் சமூக ஆர்வலர்கள் கோரிக்கை விடுத்துள்ளனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "📍 கெங்கவல்லி அருகே ஒதியத்தூர் பிரிவு சாலையில் அறிவிப்பு பலகை இல்லை: வாகன ஓட்டிகள் அவதி\n📍 இடம்: ஒதியத்தூர் பிரிவு சாலை, கெங்கவல்லி\n🗓️ நாள்: 27 டிசம்பர் 2026\n👮 நடவடிக்கை: நெடுஞ்சாலைத் துறை அதிகாரிகள் நடவடிக்கை எடுக்கக் கோரிக்கை\n\n📰 முழு விவரம்:\nஆத்தூரில் இருந்து கெங்கவல்லி வழியாக திருச்சி செல்லும் சாலையில் ஒதியத்தூர் பிரிவு ரோடு பகுதி அமைந்துள்ளது. இந்தப் பகுதியில் திருச்சி, பெரம்பலூர், தம்மம்பட்டி ஆகிய ஊர்களுக்குச் செல்லும் வழியைக் காட்டும் அறிவிப்பு பலகைகள் அல்லது பதாகைகள் எதுவும் இல்லை. இதனால் இந்தப் பாதையைப் பயன்படுத்தும் வாகன ஓட்டிகள் மற்றும் பொதுமக்கள் வழி தெரியாமல் பெரும் சிரமத்திற்கு உள்ளாகின்றனர். எனவே, நெடுஞ்சாலைத் துறை அதிகாரிகள் இந்தப் பகுதியில் உடனடியாகத் திசை காட்டும் பலகைகளை அமைக்க வேண்டும் என்று சமூக ஆர்வலர்கள் கோரிக்கை விடுத்துள்ளனர்.\n\nOdiyathur junction sign board missing | Trichy Attur road news\n📍 ஒதியத்தூர், கெங்கவல்லி | 27 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Gangavalli #RoadSafety #திருச்சி",
-   "prompts": "A two-wheeler rider in a helmet, seen from behind, has stopped his motorcycle at the center of the Odiyathur junction fork. He is looking toward the diverging roads where signboards are missing. The asphalt road splits into two directions toward Trichy and Perambalur. The surrounding area has green fields and a few coconut trees typical of the Gangavalli region. Bright morning sun casts long shadows across the grey tarmac. The colors are vivid, with the rider's blue shirt and the grey road contrasting against the green landscape. Professional DSLR, 35mm, eye level, rider centered. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of the empty roadside at the Odiyathur junction where a signboard is missing. The focus is on the bare ground and the fork in the road where the path splits toward Perambalur and Thammampatti. A white car is seen from behind in the distance, slowing down as it approaches the junction. The sky is a clear deep blue with a few white clouds. The mood is calm but highlights the infrastructure gap. High dynamic range, crisp detail on the road texture and the dry grass on the dusty road shoulder. Professional DSLR, 35mm, eye level. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle view of the Odiyathur junction from a slightly high vantage point. A red-and-yellow TNSTC bus is navigating the turn at the junction, while a few two-wheelers are scattered across the intersection. The three different road paths leading to Trichy, Perambalur, and Thammampatti are visible as a large 'Y' shape. The landscape is typical of the Trichy district border with low hills in the far distance and dusty road edges. Warm golden-hour light enhances the natural colors of the bus and the greenery. Professional DSLR, slightly high angle, the junction fork centered in the frame. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://pukaarpetti.dailythanthi.com/road/news-69677",
-   "published": "2026-12-27T20:18:39+05:30",
-   "verification": "DRAFT (gemini/gemini-3-flash-preview + repair gemini/gemini-3.1-flash-lite) - fact-check: no problems found",
-   "note": "free-model draft gemini/gemini-3-flash-preview + repair gemini/gemini-3.1-flash-lite, 1 attempt(s), 0 validator problem(s)",
+   "reel_script": "ஸ்ரீரங்கம் கோவிலில் முத்தங்கி சேவையை மார்கழி மாதம் முழுவதும் நீட்டிக்க பக்தர்கள் கோரிக்கை விடுத்துள்ளனர். வைகுண்ட ஏகாதசியை முன்னிட்டு தற்போது 20 நாட்கள் மட்டுமே பெருமாளுக்கு முத்தங்கி சாத்தப்படுகிறது. கடந்த 2006ஆம் ஆண்டு வரை சுமார் ஏழு நாட்கள் மட்டுமே இந்த சேவை நடைபெற்றது. தற்போது பக்தர்கள் கூட்டம் அதிகரித்துள்ளதால், பலரால் முத்தங்கி சேவையைத் தரிசிக்க முடிவதில்லை. இதனால் மார்கழி முழுவதும் இந்த சேவையை வழங்கத் தமிழக அரசுக்குப் பக்தர்கள் கோரிக்கை விடுத்துள்ளனர். இந்த கோரிக்கையை அரசு பரிசீலிக்க வேண்டும் என பொதுமக்கள் வலியுறுத்துகின்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🙏 ஸ்ரீரங்கம் கோவிலில் முத்தங்கி சேவையை நீட்டிக்க பக்தர்கள் கோரிக்கை\n🗓️ கடந்த 2006ஆம் ஆண்டு வரை சுமார் ஏழு நாட்கள் மட்டுமே இந்த சேவை நடைபெற்றது. பின்னர் பக்தர்களின் வருகை அதிகரித்ததால் 20 நாட்களாக உயர்த்தப்பட்டது.\nℹ️ எனவே, பக்தர்களின் வசதிக்காக மார்கழி மாதம் முழுவதும் முத்தங்கி சேவையை நீட்டிக்க வேண்டும் எனத் தமிழக அரசுக்கு பக்தர்கள் கோரிக்கை விடுத்துள்ளனர்.\n\n📰 முழு விவரம்:\nஸ்ரீரங்கம் ரெங்கநாதர் கோவிலில் வைகுண்ட ஏகாதசி விழாவை முன்னிட்டு பள்ளி கொண்ட பெருமாளுக்கு முத்தங்கி சேவை நடைபெற்று வருகிறது. தற்போது 20 நாட்கள் மட்டுமே முத்தங்கி சாத்தப்பட்டு பக்தர்கள் தரிசனத்திற்கு அனுமதிக்கப்படுகின்றனர்.\n\n🚶 தற்போது வெளியூர் மற்றும் உள்ளூர் பக்தர்கள் அதிகளவில் வருவதால், கூட்ட நெரிசலில் பலரால் முத்தங்கி சேவையை தரிசிக்க முடிவதில்லை.\nSrirangam temple Muthangi Sevai extension request | Trichy news\n📍 ஸ்ரீரங்கம், திருச்சி | 27 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Srirangam #ஸ்ரீரங்கம் #TrichyNews",
+   "prompts": "A wide-angle shot captures the towering, ornate gopuram of the Srirangam Ranganathaswamy temple against a clear, deep-blue sky, with a large crowd of devotees seen from behind as they walk towards the main entrance. The scene highlights the architectural grandeur of the temple complex in Trichy. The atmosphere is serene and spiritual, with warm, golden-hour sunlight casting soft shadows on the stone structures. The image features vivid, natural colours of the temple's intricate carvings and the traditional attire of the devotees. The camera is at eye level, focusing on the scale of the temple entrance, ensuring the gopuram is the central, large subject in the frame. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail shot focuses on the intricate, pearl-studded Muthangi armor adorning the deity Ranganathar, showcasing the fine craftsmanship and the reflective quality of the pearls. The shot is taken from a respectful distance within the sanctum, capturing the shimmering white and gold textures of the armor against the dark, cool interior of the temple. The lighting is soft and focused, highlighting the details of the pearls while maintaining a respectful, calm mood. The camera uses a 35mm lens to ensure crisp detail, with the Muthangi armor centered and filling the frame to emphasize the significance of the festival. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA medium shot shows a group of devotees standing in a queue outside the Srirangam temple, seen from behind, as they wait to enter the sanctum for the Muthangi Sevai. The background features the historic stone walls of the temple complex, with green trees visible in the distance. The lighting is bright and natural, reflecting a busy, active morning at the temple. The colours are rich and vivid, with the traditional sarees and shirts of the devotees contrasting against the grey stone architecture. The camera is at eye level, capturing the orderly queue as the main subject, providing a clear view of the temple's exterior environment. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://tamil.indianexpress.com/tamilnadu/trichy-srirangam-temple-margazhi-festival-update-in-tamil-12954232",
+   "published": "2026-12-27T20:32:26+05:30",
+   "verification": "DRAFT (gemini/gemini-3.1-flash-lite) - fact-check: no problems found",
+   "note": "free-model draft gemini/gemini-3.1-flash-lite, 1 attempt(s), 0 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261227/9304ae7ab4cbce12.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261227/90313bcbc68414b1.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261227/7926501f8a6f9f85.jpg#ai"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261227/e74739c35209c4e2.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261227/e14cb3184e870a2c.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261227/eea32cca92c9e3a7.jpg#ai"
+   ]
+  },
+  {
+   "tamil_headline": "திருச்சி உட்பட அரசு விரைவு பேருந்துகளில் பராமரிப்பு பணி பாதிப்பு: 170 தொழில்நுட்ப பணியாளர்கள் மட்டுமே பணி",
+   "english_headline": "Maintenance of SETC buses affected in Trichy and other regions due to severe shortage of technical staff",
+   "category": "Government & Services",
+   "location": "Trichy, Chennai, Tirunelveli, Madurai, Coimbatore, Tirupati, Bengaluru",
+   "importance": "Medium",
+   "scope": "district",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "போக்குவரத்து",
+    "loc": "திருச்சி",
+    "hl1": "திருச்சி: விரைவு பராமரிப்பு பாதிப்பு",
+    "hl2": "170 பணியாளர்கள் மட்டுமே",
+    "slides": [
+     {
+      "title": "பணியாளர்",
+      "lines": [
+       "அரசு விரைவு பேருந்துகளில் பராமரிப்பு பணி பாதிப்பு",
+       "842 தொழில்நுட்ப பணியாளர்கள் தேவை",
+       "தற்போது 170 பேர் மட்டுமே பணியில் உள்ளனர்"
+      ]
+     },
+     {
+      "title": "பாதிப்பு என்ன?",
+      "lines": [
+       "150 பேர் மட்டுமே பராமரிப்பு பணியில்",
+       "20 பேர் இதர பிரிவுகளில் பணி",
+       "அடுத்த ஆண்டில் 51 பேர் பணி ஓய்வு"
+      ]
+     },
+     {
+      "title": "கோரிக்கை",
+      "lines": [
+       "பயணிகள் பாதுகாப்பிற்கு பராமரிப்பு அவசியம்",
+       "நிர்வாகம் பணியாளர்களை நியமிக்க கோரிக்கை",
+       "சி.ஐ.டி.யு. பொதுச்செயலர் வலியுறுத்தல்"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "திருச்சி உட்பட அரசு விரைவு பேருந்துகளில் பராமரிப்பு பணிகள் பாதிக்கப்பட்டுள்ளன. அரசு விரைவு போக்குவரத்து கழகத்தில் 842 தொழில்நுட்ப பணியாளர்கள் தேவைப்படும் நிலையில், தற்போது 170 பேர் மட்டுமே பணியில் உள்ளனர். இவர்களில் 150 பேர் மட்டுமே பராமரிப்பு பணிகளை மேற்கொள்கின்றனர். அடுத்த ஆண்டில் 51 பேர் பணி ஓய்வு பெற உள்ளனர். பயணிகளின் பாதுகாப்பை உறுதி செய்ய, நிர்வாகம் உடனடியாக புதிய பணியாளர்களை நியமிக்க வேண்டும் என சி.ஐ.டி.யு. பொதுச்செயலர் ஆறுமுகநயினார் வலியுறுத்தியுள்ளார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "⚡ சென்னையில் அரசு விரைவு பேருந்து பராமரிப்பு பணி பாதிப்பு\n\n📰 முழு விவரம்:\nதமிழக அரசு விரைவு போக்குவரத்து கழகம் சார்பில் 1,080க்கும் மேற்பட்ட பேருந்துகள் இயக்கப்படுகின்றன. அரசு போக்குவரத்து கழகங்களில் நிர்ணயம் செய்யப்பட்ட 0.78 பணியாளர் விகிதப்படி 842 தொழில்நுட்ப பணியாளர்கள் தேவைப்படும் நிலையில், தற்போது 170 பேர் மட்டுமே பணியில் உள்ளனர். இவர்களில் 20 பேர் இதர பிரிவுகளில் பணிபுரிய, 150 பேர் மட்டுமே பராமரிப்பு பணியில் உள்ளனர். அடுத்த ஆண்டில் 51 பேர் பணி ஓய்வு பெற உள்ளதால், பயணிகளின் பாதுகாப்பைக் கருத்தில் கொண்டு நிர்வாகம் உடனடியாகப் பணியாளர்களை நியமிக்க வேண்டும் என சி.ஐ.டி.யு. பொதுச்செயலர் ஆறுமுகநயினார் கோரிக்கை விடுத்துள்ளார்.\n\n📍 சென்னை, திருச்சி, திருநெல்வேலி, மதுரை, கோவை, திருப்பதி, பெங்களூரூ\nSETC bus maintenance affected in Chennai due to staff shortage | Chennai news\n📍 சென்னை | 27 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Chennai #போக்குவரத்து #SETC #சென்னை",
+   "prompts": "A lone technician in a blue uniform works on the undercarriage of a large red-and-white SETC bus inside a busy Trichy bus depot. The scene is set within the industrial environment of the Trichy SETC depot, featuring concrete flooring and rows of parked buses. The technician is seen from behind, focused on the mechanical components. Several other buses are parked in the background, showing the scale of the fleet requiring maintenance. The lighting is bright morning sun, casting sharp shadows under the vehicles. The image uses vivid, natural colours with high dynamic range to emphasize the contrast between the red bus and the grey depot floor. Captured with a 35mm professional DSLR at eye level, the technician is the central subject, framed to highlight the lack of personnel. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up shot focuses on a set of heavy-duty mechanical tools and a grease-covered wrench lying on a concrete floor next to the tyre of a large bus. The setting is the Trichy SETC depot, with the blurred, vibrant red-and-white paint of a bus body visible in the background. The shot highlights the technical nature of the work and the intensity of the maintenance required for the fleet. The lighting is crisp, natural daylight, creating a professional and serious mood. The image is captured with a 35mm lens, ensuring sharp detail on the tools while keeping the background soft. The frame is clean and simple, focusing entirely on the objects that represent the maintenance crisis. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle shot of the Trichy SETC bus depot shows a vast line of parked deluxe and AC buses stretching across the yard. The setting is the Trichy depot, identifiable by its industrial architecture and the specific colour scheme of the Tamil Nadu government buses. A few staff members in uniforms are seen from a distance, walking between the rows of buses, emphasizing the sparse number of workers compared to the large fleet. The sky is a clear deep-blue with a few light clouds, providing a bright and vivid backdrop. The image is captured with a 35mm professional DSLR from a slightly high angle to show the extent of the depot, maintaining a calm and respectful tone. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamalar.com/news/tamil-nadu-news/shortage-of-staff-in-express-transport-corporation-hits-maintenance-work/4415085",
+   "published": "2026-12-27T20:40:05+05:30",
+   "verification": "DRAFT (gemini/gemini-3.1-flash-lite + claude repair anthropic/claude-haiku-5-5) - fact-check: no problems found",
+   "note": "free-model draft gemini/gemini-3.1-flash-lite + claude repair anthropic/claude-haiku-5-5, 2 attempt(s), 0 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261227/893fd5875dbcd6f0.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261227/0d0ec2865229fb69.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261227/eb2ebf8fbee4bd1c.jpg#ai"
    ]
   }
  ]

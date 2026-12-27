@@ -1,63 +1,138 @@
 held power cuts that never posted do not count as filed: ['RN-615', 'RN-619', 'RN-624']
-writing [N]: வாகன ஓட்டிகள் தடுமாற்றம்
+writing [N]: ஸ்ரீரங்கம் ரெங்கநாதர் கோவிலில் மார்கழி மாதம் முழுவதும் முத்த
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
+writing [N]: விரைவு போக்குவரத்து கழகத்தில் பணியாளர்கள் பற்றாக்குறை பராமரி
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.6-flash
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
 fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.5-flash
-ok gemini/gemini-3-flash-preview (27s)
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 2 problems
-  The reel_script and caption mention 'வெளியூர் பயணிகள்' (out-of-town travelers) which is an invented detail not present in the article.
-  The slides_spec mentions 'தவறான பாதையில் செல்லும் நிலை' (situation of going on the wrong path) which is an invented detail not present in the article.
-attempt 1 gemini/gemini-3-flash-preview: 2 problems
-  fact-check: The reel_script and caption mention 'வெளியூர் பயணிகள்' (out-of-town travelers) which is an invented detail not present in the article.
-  fact-check: The slides_spec mentions 'தவறான பாதையில் செல்லும் நிலை' (situation of going on the wrong path) which is an invented detail not present in the article.
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+ok gemini/gemini-3-flash-preview (10s)
+attempt 1 gemini/gemini-3-flash-preview: 5 problems
+  reel_script has 74 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  caption needs 5 hashtags (Instagram max), has 6
+  numbers not found in the article: 1080
+  hl1 (the first headline on screen) must name the place 'திருச்சி', e.g. 'திருச்சி: ...' or 'திருச்சி-இல் ...' - viewers share news of their own area
 ok gemini/gemini-3.1-flash-lite (1s)
+repair 1 gemini/gemini-3.1-flash-lite: 5 -> 2 problems
+  reel_script has 53 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  numbers not found in the article: 1080
+ok gemini/gemini-3.1-flash-lite (2s)
+repair 2 gemini/gemini-3.1-flash-lite: 5 -> 2 problems
+  reel_script has 59 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  numbers not found in the article: 1080
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
+ok gemini/gemini-3-flash-preview (18s)
+attempt 1 gemini/gemini-3-flash-preview: 4 problems
+  hl1 is 46 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  hl2 is 32 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
+  reel_script has 58 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  numbers not found in the article: 7
+ok gemini/gemini-3.1-flash-lite (1s)
+repair 1 gemini/gemini-3.1-flash-lite: 4 -> 1 problems
+  numbers not found in the article: 7
+ok gemini/gemini-3.1-flash-lite (2s)
 ok gemini/gemini-3.1-flash-lite (0s)
 factcheck by gemini/gemini-3.1-flash-lite: 0 problems
-repair 1 gemini/gemini-3.1-flash-lite: 2 -> 0 problems
-ok gemini/gemini-3.1-flash-lite (5s)
+repair 2 gemini/gemini-3.1-flash-lite: 1 -> 0 problems
+ok gemini/gemini-3.1-flash-lite (3s)
 proofread rejected (2 problems)
-  hl2 is 30 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-viral: caption - ஒதியத்தூர் பிரிவு சாலையில் திசை காட்டும் பலகை இல்லை: வாகன ஓட்டிகள் அவதி
-ok gemini/gemini-3-flash-preview (7s)
+  reel_script has 59 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  numbers not found in the article: 7
+viral: caption - ஸ்ரீரங்கம் கோவிலில் மார்கழி முழுவதும் முத்தங்கி சேவை: தமிழக அரசுக்கு பக்தர்கள் க
+fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, plea
+dead for this round: gemini/gemini-3-flash-preview
+ok gemini/gemini-3.1-flash-lite (2s)
 picture library: the private copy is used
-library check: nothing fits
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
-opening check: th_road_2.jpg 85, th_road_3.jpg 70, th_road_1.jpg 25
-image match: False The image clearly shows a signpost present on the right side of the road, whereas the news story is about a 'lack of sig
-image match: False The photo clearly shows a signboard present at the location, whereas the news story is about a lack of signboards causin
-image match: False The image shows a large multi-lane highway intersection with various vehicles and a scenic landscape, rather than a spec
-image match: True The image shows a large, complex multi-way road junction with buses and motorists resembling Tamil Nadu transport contex
-images made: 3 for 'Lack of signboards at Odiyathur junction'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261227-2039","first":"RN-720"}
+library check: tn_petition_grievance_01.jpg 25, tn_temple_01.jpg 85
+image match: False The image shows a large ornate temple tower and crowd, but it is not specifically the Srirangam temple associated with t
+image match: False The image shows a large ornate temple tower (Gopuram) with a crowd of devotees, but there are no specific visual cues in
+image match: True The image depicts the Muthangi Sevai (armor of pearls) of Ranganathaswamy at Srirangam temple, which is central to the n
+fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+image match: False The image shows a generic crowd at a temple, but there is no visual evidence of a protest, a specific event like 'Muthan
+image match: True The image depicts a crowd of Hindu devotees gathered at an ancient temple entrance, which is consistent with news about 
+fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, plea
+dead for this round: gemini/gemini-3-flash-preview
+images made: 3 for 'Devotees urge TN govt to extend Muthangi'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261227-2241","first":"RN-721"}
+ok gemini/gemini-3.1-flash-lite (5s)
 posting job started at once
+hl1 shortened at a natural break: 'திருச்சி: விரைவு பேருந்து பராமரிப்பு பாதிப்பு' -> 'திருச்சி: விரைவு பராமரிப்பு பாதிப்பு'
+attempt 2 gemini/gemini-3.1-flash-lite: 2 problems
+  reel_script has 59 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1,080 ('தமிழக அரசு விரைவு போக்குவரத்து கழகம் சார்பில், சென்னை, திருச'); 78 ('அரசு போக்குவரத்து கழகங்களில் நிர்ணயம் செய்யப்பட்ட, பணியாளர் ')
+ok gemini/gemini-3.1-flash-lite (4s)
+repair 1 gemini/gemini-3.1-flash-lite: 2 -> 1 problems
+  reel_script sentence 1 (heard in the first 3 seconds) must name the place 'திருச்சி' and the news itself, e.g. 'திருச்சி-இல் ... 3 பேர் கைது.' - viewers decide in 3 seconds whether the news is about their area
+ok gemini/gemini-3.1-flash-lite (1s)
+ok gemini/gemini-3.1-flash-lite (1s)
+factcheck by gemini/gemini-3.1-flash-lite: 2 problems
+  The reel_script implies the staff shortage is specific to Trichy, whereas the article states the shortage is in the State Express Transport Corporation (SETC) across all its operational locations including Chennai, Trichy, Tirunelveli, Madurai, Coimbatore, Tirupati, and Bengaluru.
+  The reel_script headline and opening sentence incorrectly localize the issue to Trichy, whereas the article discusses the issue as a statewide problem for the SETC.
+repair 2 gemini/gemini-3.1-flash-lite: 1 -> 2 problems
+  fact-check: The reel_script implies the staff shortage is specific to Trichy, whereas the article states the shortage is in the State Express Transport Corporation (SETC) across all its operational locations including Chennai, Trichy, Tirunelveli, Madurai, Coimbatore, Tirupati, and Bengaluru.
+  fact-check: The reel_script headline and opening sentence incorrectly localize the issue to Trichy, whereas the article discusses the issue as a statewide problem for the SETC.
+ok anthropic/claude-haiku-5-5 (paid call 1 of this run: in 4028, cached 0, cache write 0, out 459)
+ok gemini/gemini-3.1-flash-lite (0s)
+factcheck by gemini/gemini-3.1-flash-lite: 0 problems
+claude repair 1 anthropic/claude-haiku-5-5: 1 -> 0 problems
+ok gemini/gemini-3.1-flash-lite (2s)
+proofread rejected (4 problems)
+  hl1 is 45 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  slide 1 title longer than 18 characters
+  post_to must be 'Trichy 360'
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 78 ('அரசு போக்குவரத்து கழகங்களில் நிர்ணயம் செய்யப்பட்ட, பணியாளர் ')
+viral: caption - திருச்சி உட்பட அரசு விரைவு பேருந்துகளில் பராமரிப்பு பணி பாதிப்பு: 170 தொழில்நுட்
+ok gemini/gemini-3.1-flash-lite (2s)
+library check: nothing fits
+opening check: th_government_1.jpg 45, th_government_2.jpg 55, th_government_3.jpg 50, th_government_4.jpg 35
+image match: False The image is an AI-generated artistic composition showing a symmetrical bus maintenance garage scene with a single worke
+image match: False The image is AI-generated and surreal, showing a man seemingly holding up a hovering red bus, which does not depict a re
+image match: False The image shows a close-up of a rusty wrench and a nut on the ground near a bus tire, which is related to maintenance, b
+image match: True The image shows a SETC bus and mechanical tools on the ground, visually aligning with the theme of maintenance issues me
+image match: True The image shows a large depot filled with SETC buses, which aligns with the context of bus maintenance and operations, a
+images made: 3 for 'Maintenance of SETC buses affected in Tr'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261227-2242","first":"RN-722"}
 earlier stories still waiting for images: []
 instagram check: 50 recent posts read from the page
 pick round: only the picked links are written (research_free/pick.py)
-manual link added: https://pukaarpetti.dailythanthi.com/road/news-69677
-candidate filter: collected=1
-to write: 1 Trichy district candidates (max 1 stories)
-round: top 1 of 1 candidates
-candidates waiting: 1 Trichy; time left 79 min
-try (N) manual=True: https://pukaarpetti.dailythanthi.com/road/news-69677
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})
+manual link added (reserve): https://www.dinamalar.com/news/tamil-nadu-news/veda-pari-festival-at-srirangam-temple/4415139
+manual link added (reserve): https://www.thanthitv.com/news/tamilnadu/srirangam-perumal-vaikuntha-ekadashi-festival-grand-celebration-of-vedu-pari-utsavam
+manual link added: https://www.dinamalar.com/news/tamil-nadu-news/shortage-of-staff-in-express-transport-corporation-hits-maintenance-work/4415085
+manual link added: https://tamil.indianexpress.com/tamilnadu/trichy-srirangam-temple-margazhi-festival-update-in-tamil-12954232
+candidate filter: collected=4
+to write: 4 Trichy district candidates (max 2 stories)
+round: top 2 of 4 candidates
+candidates waiting: 4 Trichy; time left 79 min
+try (N) manual=True: https://tamil.indianexpress.com/tamilnadu/trichy-srirangam-t
+try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/shortage-of-s
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 5})
 posting job started at once
-candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 78 min
-filed: 1 Trichy district stories (target 1), reels only
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 10})
+candidate loop ended: left 2, tried={'N': 2}, done={'N': 2}, time left 77 min
+filed: 2 Trichy district stories (target 2), reels only
 queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":1,"updated":0} 
-stories: 1
+All News sheet: {"ok":true,"added":4,"updated":0} 
+stories: 2
