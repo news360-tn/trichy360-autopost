@@ -5139,6 +5139,12 @@ def _numbers_still_missing(row, problem):
     if not art:
         return problem
     left = [n.strip() for n in m.group(2).split(",") if n.strip() and not _number_in_article(n.strip(), art)]
+    try:      # owner 27 Dec: the day of a நேற்று / சனிக்கிழமை date is not a wrong number
+        import daynote
+        text = " ".join(str(row.get(k) or "") for k in ("headline_ta", "headline_en", "slides_spec", "reel_script")) + " " + str(row.get("caption") or "").split("#")[0]
+        left = [n for n in left if not daynote.date_number(n, text, art, row.get("published") or row.get("researched"))]
+    except Exception as e:
+        log("day numbers not checked:", str(e)[:100])
     return m.group(1) + ", ".join(left) if left else ""
 
 
@@ -5152,6 +5158,13 @@ def _relative_date_ok(row, problem):
     the article said நாளை): True when a fact-check note only says the article lacks a date / weekday that the article's own இன்று /
     நாளை / நாளை மறுநாள் gives, counted from its publish date"""
     p = str(problem or "")
+    try:      # owner 27 Dec: also நேற்று, நேற்று முன்தினம், a weekday and a day number without its month (research_free/daynote.py)
+        sys.path.insert(0, str(ROOT / "research_free"))
+        import daynote
+        if daynote.fine(p) or daynote.only_dates(p, _article_text(row), row.get("published") or row.get("researched")):
+            return True
+    except Exception as e:
+        log("day words not checked:", str(e)[:100])
     if not re.search(r"not (?:give|mention|state|specify|say|contain|found|in the article)|doesn't|does not|no (?:date|weekday|day)|absent|unsupported|not grounded", p, re.I):
         return False
     t = p.lower()
@@ -5226,7 +5239,8 @@ def news_hold(row):
         # owner 13 Dec: a voice script still SHORT of the 40-60 s rule (the validator asks for it only when the article has the material)
         # is held - autofix rewrites it with every key fact; older drafts (35-45 s wording) are left as they were
         short_ = re.search(r"reel_script has (\d+) words; need (\d+)-\d+ \(the key facts once each, in about 40-", probs_)
-        if short_ and int(short_.group(1)) < int(short_.group(2)) and not is_power_cut(row):      # owner 14 Dec: a small power cut's voice is short by design
+        # owner 27 Dec: 59 of 60 words held a news for good (9 in 5 days) - up to 2 words short posts; the writer is still asked for the full length
+        if short_ and int(short_.group(1)) < int(short_.group(2)) - 2 and not is_power_cut(row):      # owner 14 Dec: a small power cut's voice is short by design
             return f"held: voice script too short ({short_.group(1)} words, needs {short_.group(2)}+ for 40-45 s) - rewritten with every key fact"
         facts_ = [p.strip() for p in probs_.split("; ") if re.search(r"fact-check|numbers not found|not grounded|invented|made up|wrong|contradict", p, re.I)]      # owner 2 Nov: "caption misses facts" is a missing detail, not a wrong fact - it posts
         # owner 3 Nov: a "fact-check:" flag about cut-off text, line length or word count is formatting, not a wrong fact - it posts

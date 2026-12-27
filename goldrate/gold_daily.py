@@ -193,11 +193,12 @@ REEL_UNTIL = os.environ.get("GOLD_REEL_UNTIL", "15:15")      # a late catch-up n
 
 
 # owner 10 Dec ("gold news also same"): ONE gold reel per group on Instagram, like the rasipalan. The owner page (Namakkal 360 /
-# Coimbatore 360) posts it with its 3 collaborators (poster/collab.py GROUPS); a collaborator page accepts that invite instead of
+# Coimbatore 360) posts it with its collaborators (poster/collab.py GROUPS); a collaborator page accepts that invite instead of
 # posting, and posts its own as before when no invite comes within GOLD_COLLAB_WAIT_MIN minutes. GOLD_COLLAB=0: every page on its own.
 GOLD_COLLAB = os.environ.get("GOLD_COLLAB", "1") == "1"
 GOLD_COLLAB_WAIT_MIN = int(os.environ.get("GOLD_COLLAB_WAIT_MIN", "45") or 45)
-ACCEPT_HERE = {"namakkal": ["rasipuram"]}      # pages whose login this job has (Rasipuram 360 posts no gold of its own)
+ACCEPT_HERE = {"trichy": ["madurai", "ranipet", "kallakurichi"]}      # pages whose login this job has and that post no gold of their own
+NO_GOLD = ("rasipuram",)      # owner 27 Dec: only news on Rasipuram 360 (a taluk page; its readers see the rate on Namakkal 360)
 _INVITED = [False]      # the last publish_reel sent the collaborators (and Instagram took them)
 
 
@@ -217,7 +218,7 @@ def gold_mark(day, pm=False):
 
 
 def collab_users(pg):
-    """an owner page invites its group's 3 pages; every other page none"""
+    """an owner page invites its group's pages; every other page none"""
     return _collab().collaborators(pg) if GOLD_COLLAB else []
 
 
@@ -231,14 +232,22 @@ def join_gold(pg, day, pm=False, **kw):
     return c.join(pg, gold_mark(day, pm), GOLD_COLLAB_WAIT_MIN * 60, ig_token=_ig_token, log=log, **kw)
 
 
-def accept_here(pg, mid):
-    """best effort: the invited pages whose login this job has accept at once (never raises)"""
-    for c in ACCEPT_HERE.get(pg, []) if GOLD_COLLAB else []:
+def accept_others(pg, day, pm=False):
+    """owner 27 Dec, best effort: Madurai / Ranipet / Kallakurichi 360 have no gold job - Trichy's job accepts the owner page's invite for
+    them (only with the page's Facebook login; without it the page accepts in the app). Never raises and never waits."""
+    for c in ACCEPT_HERE.get(pg, []) if GOLD_COLLAB and not DRY else []:
         try:
-            _collab().accept(c, mid, ig_token=_ig_token)
-            log(f"{c} accepted the gold reel collaboration")
+            m = _collab()
+            if c not in m.OWNER:      # not in a group yet
+                continue
+            hit = m.find((m.invites(c, "GET", _ig_token) or {}).get("data"), gold_mark(day, pm), m.HANDLES[m.OWNER[c]])
+            if not hit:
+                log(f"{c}: no gold reel invite from {m.HANDLES[m.OWNER[c]]} now")
+                continue
+            m.accept(c, hit[0], ig_token=_ig_token)
+            log(f"{c}: accepted the gold reel as collaborator")
         except Exception as e:
-            log(f"gold reel collaboration not accepted automatically for {c} (accept it in the app):", str(e)[:250])
+            log(f"{c}: the gold reel invite is accepted in the app ({str(e)[:200]})")
 
 
 def reel_path(page):
@@ -289,17 +298,8 @@ def publish_reel(token, url, cap, collab=None):
     import gold_reel      # the cover: the gold screen fully built (not the first frame)
     prm = dict(media_type="REELS", video_url=url, caption=cap, share_to_feed="true", thumb_offset=str(gold_reel.COVER_MS))
     _INVITED[0] = False
-    if collab:
-        try:
-            cid = ig("POST", f"{uid}/media", token, collaborators=json.dumps(list(collab)), **prm)["id"]
-            _INVITED[0] = True
-        except RuntimeError as e:
-            log("collaborators refused, posting without them:", str(e)[:200])
-            cid = ig("POST", f"{uid}/media", token, **prm)["id"]
-    else:
-        cid = ig("POST", f"{uid}/media", token, **prm)["id"]
-    wait_ready(cid, token, 15)
-    mid = ig("POST", f"{uid}/media_publish", token, creation_id=cid)["id"]
+    mid, invited = _collab().publish(ig, uid, token, collab, lambda cid: wait_ready(cid, token, 15), log, **prm)
+    _INVITED[0] = bool(invited)
     return mid, ig("GET", mid, token, fields="permalink").get("permalink", "")
 
 
@@ -346,8 +346,7 @@ def post_reel(pg, p, r, jpgs, cap, out, token, day, pm=False):
         else:
             mid, link = publish_reel(token, url, reel_caption(cap), collab_users(pg))
             log(f"{pg}: {'AFTERNOON ' if pm else ''}REEL POSTED {link}" + (" (group pages invited as collaborators)" if _INVITED[0] else ""))
-            if _INVITED[0]:
-                accept_here(pg, mid)
+        accept_others(pg, day, pm)
         if not pm:
             reel_path(pg).write_text(json.dumps({"date": day.isoformat(), "media_id": mid, "permalink": link,
                                                  "posted_at": datetime.now(IST).isoformat()}, ensure_ascii=False), encoding="utf-8")
@@ -634,7 +633,7 @@ def ig_paused_page(pg):
 
 
 def main():
-    pages = [p for p in os.environ.get("GOLD_PAGES", "namakkal rasipuram").split() if p in PAGES]
+    pages = [p for p in os.environ.get("GOLD_PAGES", "namakkal").split() if p in PAGES and p not in NO_GOLD]
     held = [pg for pg in pages if ig_paused_page(pg)]
     if held and not DRY:      # owner 21 Nov: a paused page is not tried (that makes the block / limit longer)
         log(f"Instagram posting is paused on {', '.join(held)} (a block / limit) - no gold post there now; it is started again after the pause")

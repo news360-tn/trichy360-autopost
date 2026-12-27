@@ -1,16 +1,18 @@
 """Free-model chain (owner 30 Oct: only free models that really work, in this order - poster/config.json "writers"):
- - Google Gemini (AI Studio key; 3.6 / 3.5 flash first)      GEMINI_API_KEY
+ - Google Gemini (AI Studio key; 3.6 / 3.5 flash first)      GEMINI_API_KEY     (20 calls a day per model: kept for WRITING a news)
+ - Google Gemini Flash-Lite (same key, a far bigger quota)    GEMINI_API_KEY     (27 Dec: writes when flash is used up; first for repairs / checks)
  - Sarvam AI (Indian, built for Tamil)                        SARVAM_API_KEY     (skipped until the key is set)
  - Google Gemma 4 (same Gemini key, its own quota)            GEMINI_API_KEY
  - Groq (free tier; shorter prompt when ours is too large)    GROQ_API_KEY
 Removed 30 Oct (never answered usefully): GitHub Models, Mistral, OpenRouter, NVIDIA text. Claude (paid) is only the last backup (ask_claude).
 Every call goes through ask_json(); a model is tried in order, the next one is used when a limit/error is hit.
 """
-import json, os, re, time
+import json, os, re, threading, time
 import requests
 
 GEMINI_MODELS = ["gemini-3.6-flash", "gemini-3.5-flash"]      # only used when the model list cannot be read (2.5 retired 28 Oct)
-GROQ_MODELS = ["llama-3.3-70b-versatile"]
+LITE_MODELS = ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite"]
+GROQ_MODELS = ["openai/gpt-oss-120b"]
 OR_BLOCK = ["flint", "recursive", "lite", "tiny", "mini", "1b", "3b", "7b", "8b"]   # weak models write broken Tamil
 LOG = []
 GROQ_FIT = {}      # owner 14 Dec: groq model -> most tokens one request may carry (context window from the model list, or the
@@ -100,7 +102,7 @@ def gemini_models(key):
         r = requests.get("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", headers={"x-goog-api-key": key}, timeout=60)
         r.raise_for_status()
         names = [m["name"].split("/")[-1] for m in r.json().get("models", []) if "generateContent" in m.get("supportedGenerationMethods", [])]
-        fl = [n for n in names if "flash" in n and not any(x in n for x in ("image", "tts", "live", "audio", "preview-", "exp", "thinking", "embedding", "robotics", "computer"))]
+        fl = [n for n in names if "flash" in n and not any(x in n for x in ("image", "tts", "live", "audio", "preview-", "exp", "thinking", "embedding", "robotics", "computer", "omni"))]
         def ver(n):
             m = re.search(r"(\d+(?:\.\d+)?)", n)
             return float(m.group(1)) if m else 0
@@ -124,7 +126,8 @@ def groq_models(key):
         for m in data:      # owner 14 Dec: the context window decides which prompts a model can take
             if str(m.get("context_window") or "").isdigit():
                 GROQ_FIT[m["id"]] = min(GROQ_FIT.get(m["id"], int(m["context_window"])), int(m["context_window"]))
-        ids.sort(key=lambda i: min([k for k, p in enumerate(("llama-3.3", "llama-4", "gpt-oss-120b", "qwen", "kimi", "llama")) if p in i] or [99]))
+        ids = [i for i in ids if "allam" not in i and "safeguard" not in i] or ids      # owner 27 Dec: 4,096 tokens - none of our prompts fits, it only took gpt-oss-20b's place
+        ids.sort(key=lambda i: min([k for k, p in enumerate(("llama-3.3", "llama-4", "gpt-oss-120b", "qwen", "kimi", "gpt-oss", "llama")) if p in i] or [99]))
         _log("groq models: " + ", ".join(ids[:5]))
         return ids[:3] or GROQ_MODELS      # owner 12 Dec: one more Groq model before the paid backup
     except Exception as e:
@@ -209,19 +212,55 @@ def _sarvam(model, system, user, key):
 
 
 
+_LISTS = {}      # the model lists are read once per run (they were asked again for every single call)
+
+
+def _list(fn, key):
+    if (fn, key) not in _LISTS:
+        _LISTS[(fn, key)] = fn(key)
+    return _LISTS[(fn, key)]
+
+
+def is_lite(model):
+    return "lite" in model
+
+
+LITE_PER_MIN = 12      # calls a minute to one Flash-Lite model (its free limit is 15; several stories are written at the same time)
+LITE_PAUSE = 65        # its limit is per minute: it is left out for a minute, not for LIMIT_PAUSE (the next news went to the paid model meanwhile)
+_CALLS, _LOCK = {}, threading.Lock()
+
+
+def _slot(model):
+    """wait (a minute at most) until one more call to this model stays inside LITE_PER_MIN"""
+    with _LOCK:
+        now, t = time.time(), _CALLS.setdefault(model, [])
+        t[:] = [x for x in t if now - x < 60]
+        at = max(now, t[-LITE_PER_MIN] + 60) if len(t) >= LITE_PER_MIN else now
+        t.append(at)
+    if at > now:
+        time.sleep(at - now)
+
+
+def _light_order(c):
+    """for a short task (repair, check, proofread, picture brief): Flash-Lite, then Groq, and the 20-a-day flash models last"""
+    return 0 if is_lite(c[1]) else 1 if c[0] == "groq" else 2
+
+
 def chain():
     """the FREE writing models in the owner's order (poster/config.json writers.order); a provider without its key is skipped"""
     w = writers_cfg()
     out = []
-    for name in w.get("order", ["gemini", "sarvam", "gemma", "groq", "cloudflare"]):
+    for name in w.get("order", ["gemini", "lite", "groq"]):
         if name == "gemini" and os.environ.get("GEMINI_API_KEY"):
-            out += [("gemini", m, _gemini, os.environ["GEMINI_API_KEY"]) for m in gemini_models(os.environ["GEMINI_API_KEY"])]
+            out += [("gemini", m, _gemini, os.environ["GEMINI_API_KEY"]) for m in _list(gemini_models, os.environ["GEMINI_API_KEY"]) if not is_lite(m)]
+        elif name == "lite" and os.environ.get("GEMINI_API_KEY"):      # owner 27 Dec: tested on our own news - see config writers.note
+            out += [("gemini", m, _gemini, os.environ["GEMINI_API_KEY"]) for m in w.get("lite_models", LITE_MODELS)]
         elif name == "sarvam" and os.environ.get("SARVAM_API_KEY"):
             out += [("sarvam", m, _sarvam, os.environ["SARVAM_API_KEY"]) for m in w.get("sarvam_models", ["sarvam-105b"])]
         elif name == "gemma" and os.environ.get("GEMINI_API_KEY"):
             out += [("gemma", m, _gemma, os.environ["GEMINI_API_KEY"]) for m in w.get("gemma_models", ["gemma-4-26b-a4b-it", "gemma-4-31b-it"])]
         elif name == "groq" and os.environ.get("GROQ_API_KEY"):
-            out += [("groq", m, _groq, os.environ["GROQ_API_KEY"]) for m in groq_models(os.environ["GROQ_API_KEY"])]
+            out += [("groq", m, _groq, os.environ["GROQ_API_KEY"]) for m in _list(groq_models, os.environ["GROQ_API_KEY"])]
         elif name == "cloudflare" and os.environ.get("CLOUDFLARE_API_TOKEN") and os.environ.get("CLOUDFLARE_ACCOUNT_ID") and _cf_for_writing():
             out += [("cloudflare", m, _cloudflare, os.environ["CLOUDFLARE_API_TOKEN"]) for m in CF_MODELS]
     return out
@@ -254,8 +293,11 @@ def _all_paused(ch):
     return max(0.0, min(ends) - now)
 
 
-def ask_json(system, user, tries_per_model=1, _waited=False):
+def ask_json(system, user, tries_per_model=1, _waited=False, light=False):
     """returns (data, model_name). Starts with the model that worked last time; retries a busy (503/429) model once after a pause.
+    light=True: a short task - the models with a big free quota first, so the 20-a-day flash models are kept for writing news.
+    light="check": a fact check - the same without Groq (27 Dec test: gpt-oss-120b called 6 of 7 right drafts wrong, Flash-Lite 3.1 none, and
+    it found all 19 planted mistakes).
     Owner rule: when the free models have failed FREE_FAIL_LIMIT times in a row, this raises at once, so the caller uses Claude (paid) straight away."""
     if CLAUDE_FIRST and claude_available():      # owner decision 24 Oct: Claude (paid) for every writing/check call for one month, free models not used
         raise RuntimeError("Claude first (owner setting): using Claude")
@@ -263,7 +305,10 @@ def ask_json(system, user, tries_per_model=1, _waited=False):
         raise RuntimeError(f"free models not efficient ({FREE_FAILS[0]} failures in a row): using Claude")
     last = None
     ch = chain()
-    if PREFERRED[0]:
+    if light:
+        ch = [c for c in ch if light != "check" or c[0] != "groq"] or ch
+        ch.sort(key=_light_order)
+    elif PREFERRED[0]:
         ch.sort(key=lambda c: 0 if (c[0], c[1]) == PREFERRED[0] else 1)
     for provider, model, fn, key in ch:
         if DEAD.get((provider, model), 0) > time.time():
@@ -271,6 +316,8 @@ def ask_json(system, user, tries_per_model=1, _waited=False):
         for k in range(3):
             if DEADLINE[0] and time.time() > DEADLINE[0]:
                 raise RuntimeError(f"time budget used up; last error: {last}")
+            if is_lite(model):
+                _slot(model)
             t0 = time.time()
             try:
                 text = fn(model, system, user, key)
@@ -281,7 +328,8 @@ def ask_json(system, user, tries_per_model=1, _waited=False):
                     DEAD[(provider, model)] = time.time() + 1800
                     _log(f"slow ({int(took)}s) - skipped for 30 min: {provider}/{model}")
                 _log(f"ok {provider}/{model} ({int(took)}s)")
-                PREFERRED[0] = (provider, model)
+                if not light and provider != "groq":      # owner 27 Dec: Groq gets the short prompt (no examples) - never the first choice for the next news
+                    PREFERRED[0] = (provider, model)
                 return data, f"{provider}/{model}"
             except TooLong as e:      # owner 14 Dec: not sent - the next model (this one stays usable for shorter prompts)
                 last = e
@@ -320,8 +368,12 @@ def ask_json(system, user, tries_per_model=1, _waited=False):
                     _log(f"poor answer twice - skipped for {POOR_PAUSE // 60} min: {provider}/{model}")
                     break
                 if k >= 1 and (" 429" in msg or " 503" in msg):
-                    DEAD[(provider, model)] = time.time() + LIMIT_PAUSE     # still limited after a retry: switch to the next model for a short while
-                    _log(f"switching away from {provider}/{model} for {LIMIT_PAUSE // 60} min")
+                    pause = LITE_PAUSE if is_lite(model) else LIMIT_PAUSE
+                    DEAD[(provider, model)] = time.time() + pause     # still limited after a retry: switch to the next model for a short while
+                    _log(f"switching away from {provider}/{model} for {pause // 60} min")
+                    break
+                if light and " 503" in msg and any(_light_order(c) < 2 and c[1] != model and DEAD.get((c[0], c[1]), 0) <= time.time() for c in ch):
+                    DEAD[(provider, model)] = time.time() + 60      # busy: another quick model does the short task now
                     break
                 if k < 2 and (" 503" in msg or " 429" in msg) and provider != "openrouter":
                     time.sleep(15 + 15 * k)      # per-minute free limits reset quickly; wait instead of falling to a weaker model
@@ -332,9 +384,14 @@ def ask_json(system, user, tries_per_model=1, _waited=False):
         if gap is not None and not _waited and gap <= ALL_PAUSED_WAIT and not (DEADLINE[0] and time.time() + gap + 5 > DEADLINE[0]):
             _log(f"every free model is paused - waiting {int(gap) + 1} s")
             time.sleep(gap + 1)
-            return ask_json(system, user, tries_per_model, _waited=True)
+            return ask_json(system, user, tries_per_model, _waited=True, light=light)
         left = ", ".join(f"{p}/{m} {int(max(0, DEAD.get((p, m), 0) - time.time()))}s" for p, m, _f, _k in ch[:6])
         raise RuntimeError(f"no free model answered: every model is paused ({left}) - tried again in the next round")
+    soon = min([DEAD[(p, m)] - time.time() for p, m, _f, _k in ch if is_lite(m) and DEAD.get((p, m), 0) > time.time()], default=None)
+    if soon is not None and not _waited and soon <= LITE_PAUSE and not (DEADLINE[0] and time.time() + soon + 65 > DEADLINE[0]):
+        _log(f"no other free model took it - waiting {int(soon) + 1} s for Flash-Lite")      # owner 27 Dec: a minute's wait instead of a paid call
+        time.sleep(soon + 1)
+        return ask_json(system, user, tries_per_model, _waited=True, light=light)
     raise RuntimeError(f"no free model answered: {last}")
 
 
@@ -398,7 +455,9 @@ def ask_claude(system, user, max_tokens=4000):
         raise err
     j = r.json()
     text = "".join(b.get("text", "") for b in j.get("content", []) if b.get("type", "text") == "text")
-    _log(f"ok anthropic/{model}")
+    u = j.get("usage") or {}      # owner 27 Dec: what each paid call costs is in the log
+    _log(f"ok anthropic/{model} (paid call {CLAUDE_CALLS[0]} of this run: in {u.get('input_tokens')}, cached {u.get('cache_read_input_tokens')}, "
+         f"cache write {u.get('cache_creation_input_tokens')}, out {u.get('output_tokens')})")
     try:
         return _json_from(text), f"anthropic/{model}"
     except Exception as e:

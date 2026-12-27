@@ -69,8 +69,8 @@ def test_reel_posted_saves_state(tmp_path, monkeypatch):
     got = {}
     monkeypatch.setattr(G, "publish_reel", lambda tok, url, cap, collab=None: got.update(url=url, cap=cap, collab=collab) or ("m1", "link1"))
     G.post_reel("namakkal", {}, {}, [], "cap", tmp_path, "tok", DAY)
-    assert got == {"url": "https://v", "cap": "🎬 cap",      # owner 10 Dec: the group owner invites its 3 pages
-                   "collab": ["rasipuram360.official", "salem360.official", "karur360.official"]}
+    assert got == {"url": "https://v", "cap": "🎬 cap",      # owner 10 Dec: the group owner invites its pages (27 Dec: no Rasipuram, no new pages yet)
+                   "collab": ["salem360.official", "karur360.official"]}
     assert json.loads(G.reel_path("namakkal").read_text())["permalink"] == "link1"
 
 

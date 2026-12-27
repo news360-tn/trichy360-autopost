@@ -186,6 +186,7 @@ def test_instagram_only_page_runs_and_posts_without_facebook(monkeypatch, tmp_pa
     monkeypatch.setattr(P, "notices", lambda *a, **k: [(b["day"], b, mine, {"url": "https://www.dinamani.com/x", "source": "தினமணி"})])
     monkeypatch.setattr(P, "make_reel", lambda key, p_, row: tmp_path / "r.mp4")
     monkeypatch.setattr(P, "post_facebook", lambda *a: (_ for _ in ()).throw(AssertionError("Facebook must be skipped")))
+    monkeypatch.setattr(P, "run_news_step", lambda *a, **k: 0)      # the power cuts only: the news step would open today's real news sites
     assert P.run_page("ranipet", on, TODAY, dry=False) == 1
     st = P.load_state("ranipet")
     assert len(st["posted"]) == 1 and st["posted"][0]["ig"] and not st["posted"][0]["fb"] and not st["posted"][0]["errors"]

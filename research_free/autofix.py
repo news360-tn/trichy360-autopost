@@ -157,7 +157,7 @@ def rewrite(row, now, why_held=""):
     n = len(images_of(row))
     art = allnews.article_any(row["source"])
     art = art if isinstance(art, dict) else {"title": "", "text": str(art)}
-    art.setdefault("published", row.get("published", ""))
+    art["published"] = art.get("published") or row.get("published", "")      # owner 27 Dec: also when the page gave an empty day
     art["url"] = row["source"]
     shape = (f"this story already has exactly {n} images: slides_spec.slides must have exactly {n - 1} items and scenes exactly {n} items."
              if n > 1 else "this story already has its ONE image: scenes must have exactly 1 item.")
@@ -198,7 +198,7 @@ def template_fix(row, now):
     import cut_template
     art = allnews.article_any(row["source"])
     art = art if isinstance(art, dict) else {"title": "", "text": str(art)}
-    art.setdefault("published", row.get("published", ""))
+    art["published"] = art.get("published") or row.get("published", "")      # owner 27 Dec: also when the page gave an empty day
     fixed, why = cut_template.build(row, art, len(images_of(row)) or 1, now.date())
     if not fixed:      # owner 21 Dec: a power cut is never left unwritten - the lenient reading (several time windows / an unlisted place) is used too
         fixed, why2 = cut_template.build(row, art, len(images_of(row)) or 1, now.date(), lenient=True)
@@ -255,10 +255,14 @@ def main(power_cut_only=False):
             continue      # the free writers are rate-limited for the other news too
         _claude_only_for_power_cut(row)
         tries[sid] = int(tries.get(sid, 0)) + 1
+        # owner 27 Dec: the free models repair it first; the paid backup only when none of them answers, and for what is still wrong in the last try
+        run.PAID[0] = "full" if tries[sid] >= max_tries(row) else "silent"
         try:
             fixed, why = rewrite(row, now)
         except Exception as e:
             fixed, why = None, f"failed: {str(e)[:150]}"
+        finally:
+            run.PAID[0] = "full"
         busy_now = bool(not fixed and re.search(r"all free models failed|no free model answered", why or "") and BUSY.search(why or ""))
         if not fixed and _template_due(row, now, tries[sid] - (1 if busy_now else 0), busy_now):
             try:

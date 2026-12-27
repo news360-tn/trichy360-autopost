@@ -470,7 +470,8 @@ Return ONLY one JSON object with these keys:
 ended. No English letters. No "follow" sentence, no greeting.
 "details": Tamil, 60-120 words, every fact of the article in full sentences
 "hashtags": 2 Tamil hashtags about the topic
-"scene": English, 40-60 words, a realistic photo of the main scene in Tamil Nadu, no text, no logos, no faces, no blood"""
+"scenes": a list of exactly 3 English texts, 40-60 words each: three different realistic photos of THIS news in Tamil Nadu, no text, no logos,
+no faces, no blood. 1 = the main scene, 2 = a close detail of it (an object, a vehicle, hands at work), 3 = a wide view of the place"""
 
 SOFT = re.compile(r"words; need|^sentence 1|^hl[12] |^slide \d|hashtags|^caption (?:misses|needs)|must tell how|^place order|numbers without their meaning|"
                   r"newspaper shorthand|^scenes must|^reel_script leaves out")
@@ -515,11 +516,13 @@ def build_draft(p, d, today_text):
             "location": d.get("location"), "importance": d.get("importance") or "Medium", "post_to": validate.PAGE,
             "slides_spec": {"v": 3, "cat": d.get("cat") or "செய்தி", "loc": loc, "hl1": d.get("hl1") or "", "hl2": d.get("hl2") or "",
                             "slides": d.get("slides") or []},
-            "reel_script": f"{words} {validate.LAST}" if words else "", "caption": cap, "scenes": [str(d.get("scene") or "")]}
+            "reel_script": f"{words} {validate.LAST}" if words else "", "caption": cap,
+            "scenes": ([str(x).strip() for x in d["scenes"] if str(x or "").strip()][:PICTURES] if isinstance(d.get("scenes"), list) else [])
+            or [str(d.get("scene") or "")]}
 
 
 def ask_writer(system, user):
-    """free models first (Gemma, then Groq, then Gemini - Gemini's small free quota is left for the main page), the Claude key only when all fail"""
+    """free models first (write_story sets their order - Gemini's small free quota is left for the main page), the Claude key only when all fail"""
     import llm
     try:
         return llm.ask_json(system, user)
@@ -542,7 +545,8 @@ def draft(p, art):
         user = base if not errs else base + "\n\nYOUR PREVIOUS ANSWER HAD THESE PROBLEMS, fix all:\n- " + "\n- ".join(errs[:8])
         d, model = ask_writer(system, user)
         d = build_draft(p, run._obj(d), f"{now:%d-%m-%Y}")
-        d = run._norm(validate.autofix(d, published=art.get("published")))
+        scenes = d["scenes"]      # autofix keeps two
+        d = dict(run._norm(validate.autofix(d, published=art.get("published"))), scenes=scenes)
         every = validate.validate(d, short["text"] + " " + art["title"], published=art.get("published")) + run.day_problems(d, art)
         errs = blocking(every)
         if not errs:
@@ -561,7 +565,7 @@ def write_story(key, p, art, rows):
     a draft with a blocking problem is NOT posted"""
     import collect
     order = os.environ.get("WRITERS_ORDER")
-    os.environ["WRITERS_ORDER"] = "gemma,groq,gemini"
+    os.environ["WRITERS_ORDER"] = "lite,groq,gemma,gemini"      # owner 27 Dec: Gemini's flash-lite models answer most calls (Gemma is mostly busy)
     try:
         with page_rules(p):
             try:
@@ -578,35 +582,59 @@ def write_story(key, p, art, rows):
     return story, ""
 
 
-def pictures(row, story, work):
-    """[jpg] - the AI picture of the story (research_free/imagegen, FREE sources only), else the designed plain background"""
-    import post
-    scenes = [s.strip() for s in str(story.get("prompts") or "").split("\n---\n") if s.strip()][:1]
-    if scenes:
+PICTURES = 3      # owner 27 Dec: 3 pictures in a reel, as on the other pages (was 1)
+
+
+def new_picture(scene, headline, k):
+    """one new picture of a scene (FREE sources only); one that does not show the news is made once more, as on the other pages"""
+    import collect
+    import imagegen
+
+    def make(attempt):
+        return imagegen.generate((collect.STYLE + scene)[:1800], seed=(int(time.time()) + 7 * k + 13 * attempt) % 10 ** 6, free_only=True)
+    data = make(0)
+    if not imagegen.matches(data, headline):
         try:
-            import collect
-            import imagegen
+            data = make(1)
+        except Exception as e:
+            log(f"news: picture {k + 1} not made a second time, the first one is used:", str(e)[:120])
+    return data
+
+
+def pictures(row, story, work):
+    """[jpg ...] - up to 3 pictures of the story, the main scene first: a ready one of the library where it shows this news very closely, else a
+    new one (FREE sources only). A picture that cannot be made is left out; none at all -> the designed plain background"""
+    import post
+    scenes = [s.strip() for s in str(story.get("prompts") or "").split("\n---\n") if s.strip()][:PICTURES]
+    page, ready, out = row["story_id"].split("-")[0] + " 360", {}, []
+    if scenes:
+        import imagelib
+        ready = imagelib.plan(row.get("headline_ta"), row.get("headline_en"), page, len(scenes), cover=True)
+        work.mkdir(parents=True, exist_ok=True)
+    for k, scene in enumerate(scenes):
+        try:
             from PIL import Image
-            import imagelib      # owner 26 Dec: this reel has one picture - a ready one of the library where it shows this news very closely, else a new one
-            page = row["story_id"].split("-")[0] + " 360"
-            name, data = imagelib.plan(row.get("headline_ta"), row.get("headline_en"), page, 1, cover=True).get(0) or ("", None)
+            name, data = ready.get(k) or ("", None)
             if data is None:
-                data = imagegen.generate((collect.STYLE + scenes[0])[:1800], seed=int(time.time()) % 10 ** 6, free_only=True)
-            work.mkdir(parents=True, exist_ok=True)
-            raw = work / "ai1.png"
+                data = new_picture(scene, row.get("headline_en") or "", k)
+            raw = work / f"ai{k + 1}.png"
             raw.write_bytes(data)
             im = Image.open(raw).convert("RGB")
             if im.width < 2160:
                 f = 2160 / im.width
                 im = im.resize((round(im.width * f), round(im.height * f)), Image.LANCZOS)
-            dst = work / "img1.jpg"
+            dst = work / f"img{len(out) + 1}.jpg"
             im.save(dst, "JPEG", quality=95)
+            out.append(dst)
             if name:
                 imagelib.mark(name, page)
-            row["images"] = json.dumps(["ai-picture#ai"])      # post.ai_pictures: the 'AI Illustration' label
-            return [dst]
         except Exception as e:
-            log("news: picture not made, the designed background is used:", str(e)[:150])
+            log(f"news: picture {k + 1} not made:", str(e)[:150])
+    if out:
+        log(f"news: {len(out)} picture(s) in the reel, {sum(k in ready for k in range(len(scenes)))} of them from the library")
+        row["images"] = json.dumps(["ai-picture#ai"] * len(out))      # post.ai_pictures: the 'AI Illustration' label
+        return out
+    log("news: no picture, the designed background is used")
     row["images"] = json.dumps(["NOIMAGE"])
     return post.plain_background(work, 1, row)
 

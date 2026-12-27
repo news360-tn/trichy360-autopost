@@ -49,7 +49,7 @@ def options_for(post_text, comment):
     user = f"POST (our news, the only facts you may use):\n{post_text[:1800]}\n\nVIEWER COMMENT:\n{comment[:600]}"
     import llm
     try:
-        d, model = llm.ask_json(SYSTEM, user)
+        d, model = llm.ask_json(SYSTEM, user, light=True)
     except Exception:
         d, model = llm.ask_claude(SYSTEM, user, max_tokens=1500)
     opts = [str(o).strip()[:400] for o in (d.get("options") or []) if str(o).strip()][:7]

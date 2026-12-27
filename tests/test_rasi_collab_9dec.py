@@ -21,16 +21,17 @@ class RasiCollab(unittest.TestCase):
         R._JOINED[0] = False
 
     def test_groups(self):
-        self.assertEqual(R.COLLAB_GROUPS, {"namakkal": ["rasipuram", "salem", "karur"], "coimbatore": ["erode", "tirupur", "trichy"]})
-        self.assertTrue(all(len(v) <= 3 for v in R.COLLAB_GROUPS.values()))      # the API allows 3 collaborators
+        self.assertEqual(R.COLLAB_GROUPS, {"namakkal": ["salem", "karur"], "coimbatore": ["erode", "tirupur", "trichy"]})
+        for page in ("rasipuram", "madurai", "ranipet", "kallakurichi"):      # owner 27 Dec: only news on these pages
+            self.assertNotIn(page, R.COLLAB_OWNER)
         self.assertEqual(R.COLLAB_OWNER["trichy"], "coimbatore")
         self.assertEqual(R.COLLAB_OWNER["salem"], "namakkal")
 
-    def test_owner_invites_its_three_pages(self):
+    def test_owner_invites_its_pages(self):
         with mock.patch.object(R, "PAGE", "coimbatore"):
             self.assertEqual(R.collab_for({"collab": ""}), ["erode360.official", "tiruppur360.official", "trichy360.official"])
         with mock.patch.object(R, "PAGE", "namakkal"):
-            self.assertEqual(R.collab_for({"collab": ""}), ["rasipuram360.official", "salem360.official", "karur360.official"])
+            self.assertEqual(R.collab_for({"collab": ""}), ["salem360.official", "karur360.official"])
         with mock.patch.object(R, "PAGE", "namakkal"), mock.patch.object(R, "COLLAB_ON", False):
             self.assertEqual(R.collab_for({"collab": ""}), "")
 
@@ -72,9 +73,26 @@ class RasiCollab(unittest.TestCase):
                     mock.patch.object(R, "_invites", side_effect=AssertionError("must not be called")):
                 self.assertIsNone(R.join_collab(date(2026, 12, 10), P))
 
-    def test_accept_never_raises(self):
-        with mock.patch.object(R, "PAGE", "namakkal"), mock.patch.object(R, "_invites", side_effect=RuntimeError("x")):
-            R.accept_collab("1")
+    def test_trichy_accepts_for_the_three_new_pages(self):
+        calls = []
+        def inv(page, method, **kw):
+            calls.append((page, method, kw.get("media_id")))
+            if page == "ranipet":
+                raise RuntimeError("no Facebook login")      # never raises, the next page is still tried
+            who = R.HANDLES[R.COLLAB_OWNER[page]]
+            return {"data": [{"media_id": page, "media_owner_username": who, "caption": MARK}]} if method == "GET" else {"success": True}
+        with mock.patch.object(R, "PAGE", "trichy"), mock.patch.object(R, "DRY", False), mock.patch.object(R, "_invites", inv):
+            R.accept_others(P)
+            self.assertEqual(calls, [])      # not in a group: nothing is asked for them
+            with mock.patch.dict(R.COLLAB_OWNER, {"madurai": "coimbatore", "ranipet": "namakkal", "kallakurichi": "namakkal"}):      # once the owner adds them
+                R.accept_others(P)
+        self.assertEqual([c for c in calls if c[1] == "POST"], [("madurai", "POST", "madurai"), ("kallakurichi", "POST", "kallakurichi")])
+        with mock.patch.object(R, "PAGE", "namakkal"), mock.patch.object(R, "_invites", side_effect=AssertionError("not this job's pages")):
+            R.accept_others(P)
+
+    def test_no_rasipalan_on_rasipuram(self):
+        with mock.patch.object(R, "PAGE", "rasipuram"), mock.patch.object(R, "bridge_get", side_effect=AssertionError("must not start")):
+            self.assertEqual(R.main(), 0)
 
 
 if __name__ == "__main__":

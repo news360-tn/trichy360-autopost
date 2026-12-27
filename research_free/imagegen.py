@@ -91,7 +91,8 @@ def _vision_models(key):
         except Exception:
             found = []
         stable = [m for m in found if "preview" not in m]      # a stable, answering model first (3.6 / 3.5 answered on 28 Oct; 3.8 / 3.7 timed out)
-        _VISION.extend(dict.fromkeys(([env] if env else []) + stable[2:] + stable[:2] + llm.GEMINI_MODELS + LITE))
+        # owner 27 Dec: lite FIRST (by day they did nearly every check already): each picture check took one of the 20 free calls a day the writer needs
+        _VISION.extend(dict.fromkeys(([env] if env else []) + LITE + stable[2:] + stable[:2] + llm.GEMINI_MODELS))
     return list(_VISION)
 
 

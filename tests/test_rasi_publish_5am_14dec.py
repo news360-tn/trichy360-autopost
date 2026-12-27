@@ -43,4 +43,6 @@ def test_dry_run_never_waits():
 
 def test_every_publish_waits_for_5am():
     src = (ROOT / "rasipalan" / "rasi_daily.py").read_text(encoding="utf-8")
-    assert src.count("    hold_until_publish()      # owner 14 Dec night: published at 5:00 AM\n    mid = ig(\"POST\", f\"{uid}/media_publish\"") == 2
+    assert src.count("mid, invited = send(uid, token, collab, ") == 2 and "{uid}/media_publish" not in src      # the reel and the carousel (owner 27 Dec: one way out)
+    body = src.split("def send(", 1)[1].split("\ndef ", 1)[0]
+    assert body.index("wait_ready(cid, token, minutes)") < body.index("hold_until_publish()") < body.index("groups.publish(")

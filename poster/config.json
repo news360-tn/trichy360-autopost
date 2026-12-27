@@ -142,10 +142,15 @@
     "views_test_note": "owner 26 Nov (Trichy views test): 3 pictures per reel (was 2) - more visual change in a short reel; a missing third picture becomes a closer crop"
   },
   "writers": {
-    "note": "owner 30 Oct: free writing models in this order; a provider without its key is skipped; Claude (paid) only after all of them. Gemma 4 is ready but NOT in the order: 30 Oct test on a real story gave 503 (high demand) / 500 - add \"gemma\" here once writer-compare proves it. Cerebras removed 30 Oct: it now needs a card (only $5 trial credit, then paid). Sarvam taken out of the live order 30 Oct: writer-compare gave empty answers (finish_reason length) on 3 real stories - add \"sarvam\" back once writer-compare shows it writes",
+    "note": "owner 27 Dec: lite = Gemini Flash-Lite (same key, about 500 free calls a day; the flash models allow 20 a day): it writes when flash is used up and does the short repairs / checks first; Claude only repairs or writes what the free models could not. owner 30 Oct: free writing models in this order; a provider without its key is skipped; Claude (paid) only after all of them. Gemma 4 is ready but NOT in the order: 30 Oct test on a real story gave 503 (high demand) / 500 - add \"gemma\" here once writer-compare proves it. Cerebras removed 30 Oct: it now needs a card (only $5 trial credit, then paid). Sarvam taken out of the live order 30 Oct: writer-compare gave empty answers (finish_reason length) on 3 real stories - add \"sarvam\" back once writer-compare shows it writes",
     "order": [
       "gemini",
+      "lite",
       "groq"
+    ],
+    "lite_models": [
+      "gemini-3.1-flash-lite",
+      "gemini-3.5-flash-lite"
     ],
     "gemini_first": [
       "gemini-3.6-flash",

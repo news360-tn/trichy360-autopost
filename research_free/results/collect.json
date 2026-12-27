@@ -3,284 +3,171 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/26/போலீஸாருக்கு-கொலை-மிரட்டல்-இளைஞா்-கைது",
-  "manual link added: https://tamil.indianexpress.com/tamilnadu/3-km-elevated-road-planned-in-trichys-panjappur-when-will-construction-begin-dura-vaiko-shares-update-12953475",
-  "manual link added: https://www.hindutamil.in/news/tamilnadu/hrce-officials-interference-in-temple-worship-unacceptable-high-court-judge",
-  "manual link added: https://www.dailythanthi.com/devotional/tirupati-for-the-first-time-in-history-170-lakh-devotees-are-waiting-for-darshan-worship-of-the-deity",
+  "manual link added (reserve): https://www.dinamalar.com/news/tamil-nadu-news/veda-pari-festival-at-srirangam-temple/4415139",
+  "manual link added (reserve): https://www.thanthitv.com/news/tamilnadu/srirangam-perumal-vaikuntha-ekadashi-festival-grand-celebration-of-vedu-pari-utsavam",
+  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/shortage-of-staff-in-express-transport-corporation-hits-maintenance-work/4415085",
+  "manual link added: https://tamil.indianexpress.com/tamilnadu/trichy-srirangam-temple-margazhi-festival-update-in-tamil-12954232",
   "candidate filter: collected=4",
-  "to write: 4 Trichy district candidates (max 4 stories)",
-  "round: top 4 of 4 candidates",
+  "to write: 4 Trichy district candidates (max 2 stories)",
+  "round: top 2 of 4 candidates",
   "candidates waiting: 4 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.dailythanthi.com/devotional/tirupati-for-the-fir",
-  "try (N) manual=True: https://www.hindutamil.in/news/tamilnadu/hrce-officials-inte",
-  "try (N) manual=True: https://tamil.indianexpress.com/tamilnadu/3-km-elevated-road",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})",
-  "posting job started at once",
-  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
-  "carousel news (low-interest): wide picture for 'Interference by HR&CE officials in templ'",
+  "try (N) manual=True: https://tamil.indianexpress.com/tamilnadu/trichy-srirangam-t",
+  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/shortage-of-s",
   "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 5})",
+  "posting job started at once",
   "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 10})",
-  "NOT filed (N) போலீஸாருக்கு கொலை மிரட்டல்: \nஇளைஞா் கைது: not Trichy district news (the story's first lines name another place and no Trichy place)",
-  "candidate loop ended: left 0, tried={'N': 4}, done={'N': 3}, time left 76 min",
-  "filed: 3 Trichy district stories (target 4), reels only",
+  "candidate loop ended: left 2, tried={'N': 2}, done={'N': 2}, time left 77 min",
+  "filed: 2 Trichy district stories (target 2), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":1,\"updated\":3}"
+  "All News sheet: {\"ok\":true,\"added\":4,\"updated\":0}"
  ],
  "llm": [
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "ok gemini/gemini-3-flash-preview (10s)",
+  "ok gemini/gemini-3.1-flash-lite (1s)",
+  "ok gemini/gemini-3.1-flash-lite (2s)",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.5-flash",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.5-flash",
+  "ok gemini/gemini-3-flash-preview (18s)",
+  "ok gemini/gemini-3.1-flash-lite (1s)",
+  "ok gemini/gemini-3.1-flash-lite (2s)",
+  "ok gemini/gemini-3.1-flash-lite (0s)",
+  "ok gemini/gemini-3.1-flash-lite (3s)",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
-  "too large for groq/openai/gpt-oss-120b - skipped for 30 min",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
-  "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_",
-  "too large for groq/openai/gpt-oss-20b - skipped for 30 min",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~4102 tokens, model takes 4096 - not sent",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~4404 tokens, model takes 4096 - not sent",
-  "ok anthropic/claude-haiku-5-5",
-  "ok gemini/gemini-3.5-flash (40s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~24283 tokens, model takes 4096 - not sent",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "ok anthropic/claude-haiku-5-5",
+  "ok gemini/gemini-3.1-flash-lite (2s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite",
   "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3374 tokens, model takes 4096 - not sent",
-  "ok gemini/gemini-3-flash-preview (11s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~23995 tokens, model takes 4096 - not sent",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3385 tokens, model takes 4096 - not sent",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' fo",
-  "ok anthropic/claude-haiku-5-5"
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
+  "dead for this round: gemini/gemini-3-flash-preview",
+  "ok gemini/gemini-3.1-flash-lite (5s)",
+  "ok gemini/gemini-3.1-flash-lite (4s)",
+  "ok gemini/gemini-3.1-flash-lite (1s)",
+  "ok gemini/gemini-3.1-flash-lite (1s)",
+  "ok anthropic/claude-haiku-5-5 (paid call 1 of this run: in 4028, cached 0, cache write 0, out 459)",
+  "ok gemini/gemini-3.1-flash-lite (0s)",
+  "ok gemini/gemini-3.1-flash-lite (2s)",
+  "ok gemini/gemini-3.1-flash-lite (2s)"
  ],
  "stories": [
   {
-   "tamil_headline": "பஞ்சப்பூரில் 3 கி.மீ உயர்மட்ட சாலை: திட்ட அறிக்கை 31.03.2027-க்குள் நிறைவு",
-   "english_headline": "3 km elevated road at Panjappur: project report expected by 31.03.2027, says MP Durai Vaiko",
-   "category": "Roads & Transport",
-   "location": "Panjappur, Trichy district",
-   "importance": "Medium",
-   "scope": "district",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "சாலைத் திட்டம்",
-    "loc": "பஞ்சப்பூர், திருச்சி",
-    "hl1": "பஞ்சப்பூரில் 3 கி.மீ உயர்மட்ட சாலை",
-    "hl2": "DPR 31.03.2027-க்குள் நிறைவு",
-    "slides": [
-     {
-      "title": "என்ன திட்டம்?",
-      "lines": [
-       "திருச்சி சுற்றுவட்டச் சாலை (Trichy Ring Road) திட்டத்தின்",
-       "பஞ்சப்பூரில் சுமார் <b>3 கி.மீ</b> நீள உயர்மட்ட சாலை",
-       "துவாக்குடி – பஞ்சப்பூர், பஞ்சப்பூர் – ஜீயபுரம் நான்கு"
-      ]
-     },
-     {
-      "title": "எப்போது முடியும்?",
-      "lines": [
-       "திட்ட அறிக்கை <b>31.03.2027</b>-க்குள் நிறைவடையும் என எதிர்பார்ப்பு",
-       "ஒப்பந்தம் வழங்கும் முன் நிலம் கையகப்படுத்துதல் முடிக்க",
-       "மூன்று வட்டங்களில் இரண்டுக்கான நில எடுப்புப் பட்டியல்"
-      ]
-     },
-     {
-      "title": "யார் சொன்னது?",
-      "lines": [
-       "துரை வைகோ எம்.பி. (திருச்சி, மதிமுக) தகவல்",
-       "<b>24.12.2026</b> அன்று நாடாளுமன்றத்தில் கேள்வி எழுப்பினார்",
-       "அமைச்சர் நிதின் கட்கரி DPR தயாரிப்பு நடைபெறுவதாகப் பதில்"
-      ]
-     },
-     {
-      "title": "அடுத்த நடவடிக்கை",
-      "lines": [
-       "நில எடுப்புப் பணிகளை விரைவுபடுத்தக் கடிதம் அனுப்பப்பட்டது",
-       "சிறப்பு மாவட்ட வருவாய் அலுவலர் (நில எடுப்பு) மற்றும்",
-       "ஒப்புதல்கள் பெற்று கட்டுமானப் பணிகள் தொடங்க முயற்சி"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "பஞ்சப்பூரில் 3 கி.மீ உயர்மட்ட சாலைக்கான திட்ட அறிக்கை 31.03.2027-க்குள் நிறைவடையும் என எதிர்பார்ப்பு. இது திருச்சி சுற்றுவட்டச் சாலை திட்டத்தின் ஒரு பகுதி. துவாக்குடி – பஞ்சப்பூர், பஞ்சப்பூர் – ஜீயபுரம் நான்கு வழிச்சாலைகளும் இதில் சேர்ந்தவை. ஒப்பந்தம் வழங்கும் முன் நிலம் கையகப்படுத்துதல் பணிகளை முடிக்க வேண்டும். மூன்று வட்டங்களில் இரண்டுக்கான நில எடுப்புப் பட்டியல்கள் மாவட்ட வருவாய் அலுவலருக்கு அனுப்பப்பட்டுள்ளன. நில எடுப்புப் பணிகளை விரைவுபடுத்தக் கோரி கடிதம் எழுதியுள்ளதாக திருச்சி எம்.பி. துரை வைகோ தெரிவித்துள்ளார். 24.12.2026 அன்று நாடாளுமன்றத்தில் கேள்வி எழுப்பியதற்கு, டி பி ஆர் தயாரிப்பு நடைபெறுவதாக அமைச்சர் நிதின் கட்கரி பதிலளித்தார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🛣️ பஞ்சப்பூரில் 3 கி.மீ உயர்மட்ட சாலை: திட்ட அறிக்கை 31.03.2027-க்குள் நிறைவு\n📍 இடம்: பஞ்சப்பூர், திருச்சி மாவட்டம்\n🗓️ நாள்: 27 டிசம்பர் 2026\n\n📰 முழு விவரம்:\nதிருச்சி சுற்றுவட்டச் சாலை (Trichy Ring Road) திட்டத்தின் ஒரு பகுதியாக, பஞ்சப்பூரில் சுமார் 3 கி.மீ. நீளத்திற்கு உயர்மட்டச் சாலை அமைக்கப்பட உள்ளது. இது தொடர்பாக 24.12.2026 அன்று நாடாளுமன்றத்தில் துரை வைகோ கேள்வி எழுப்பினார். இதற்கு மத்திய சாலைப் போக்குவரத்து மற்றும் நெடுஞ்சாலைகள் துறை அமைச்சர் நிதின் கட்கரி, திருச்சி புறவழிச்சாலைத் திட்டத்திற்கான விரிவான திட்ட அறிக்கை (DPR) தயாரிக்கும் பணிகள் நடைபெற்று வருவதாகத் தெரிவித்தார்.\nஇந்திய தேசிய நெடுஞ்சாலை ஆணையத்தின் தகவலின்படி, துவாக்குடி – பஞ்சப்பூர் நான்கு வழிச்சாலை, பஞ்சப்பூர் – ஜீயபுரம் நான்கு வழிச்சாலை, பஞ்சப்பூர் உயர்மட்டச் சாலை ஆகியவற்றை உள்ளடக்கிய திட்ட அறிக்கை 31.03.2027-க்குள் நிறைவடையும் என எதிர்பார்க்கப்படுகிறது. ஒப்பந்தம் வழங்குவதற்கு முன் நிலம் கையகப்படுத்தும் பணிகளை முடிக்க வேண்டும்.\nமொத்தம் மூன்று வட்டங்களில் இரண்டு வட்டங்களுக்கான நில எடுப்புப் பட்டியல்கள் (LPS) அடுத்தகட்ட நடவடிக்கைகளுக்காக மாவட்ட வருவாய் அலுவலருக்கு அனுப்பப்பட்டுள்ளன.\nநில எடுப்புப் பணிகளை விரைவுபடுத்தக் கோரி, சிறப்பு மாவட்ட வருவாய் அலுவலர் (நில எடுப்பு) மற்றும் திருச்சிராப்பள்ளி, புதுக்கோட்டை மாவட்ட ஆட்சியர்களுக்குக் கடிதம் எழுதியுள்ளதாக துரை வைகோ தெரிவித்தார். தேவையான ஒப்புதல்கள் பெற்று கட்டுமானப் பணிகளைத் தொடங்க தொடர்ந்து முயற்சிப்பேன் என்றும் அவர் கூறினார்.\n\n🏛️ தகவல்: துரை வைகோ, நாடாளுமன்ற உறுப்பினர் (திருச்சி), மதிமுக\nTrichy Panjappur 3 km elevated road, DPR by March 2027 | Trichy news\n📍 பஞ்சப்பூர், திருச்சி மாவட்டம் | 27 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Panjappur #TrichyNews #திருச்சி",
-   "prompts": "A concrete elevated flyover of about 3 km rises over the flat open land at Panjappur on the outskirts of Trichy city, its pillars and the first deck section visible against a clear deep-blue sky with a few white clouds in warm golden-hour light. Two TNSTC town buses in red and yellow and a few two-wheelers move on the wide road beneath the partially built viewing structure, while a row of green palm and neem trees lines the edge of the highway. Far in the background, a small group of surveyors in khaki and light shirts stands near a yellow survey tripod and a white measuring tape stretched across dry earth, seen from behind and at a distance. The colours are rich and natural: warm sandy soil, vivid green foliage, red and yellow buses, bright grey concrete. Bright sun creates strong light and shadow across the pillars, high dynamic range and crisp detail. Shot from eye level with a professional DSLR, 35 mm lens, the elevated road large and centred in a clean simple foreground of cleared roadside ground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of a stack of survey land documents and a rolled-out land-acquisition map lying on a wooden government office table, with a red-and-yellow survey marker and a pen beside them. Behind the table, out of focus, a plain cream-painted wall and the edge of a metal almirah give a clean background. Warm natural window light falls across the paper, creating soft shadows and rich tones in the pages, the green and blue of the survey lines, and the sheen of the wood grain. No readable text or numbers are visible. The mood is calm and official. Shot with a professional DSLR, 35 mm lens, slightly high angle, the stacked papers large and centred in the frame. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of the Panjappur highway area at midday, showing the partially built elevated road stretching into the distance over a flat plain of cleared land, with a few trucks and cars on the lower carriageway and a small roadside tea shop with a green-tinted tin roof. In the foreground, a group of local farmers and corporation officials in light cotton clothes stand together at a distance, seen from behind, looking up at the concrete structure. Bright clear sky, a few clouds, and vivid green paddy fields on the far side of the road. Rich, saturated colours with natural daylight, strong shadows under the pillars, crisp detail. Shot from eye level with a professional DSLR, 35 mm lens, the elevated road running through the centre of the frame. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://tamil.indianexpress.com/tamilnadu/3-km-elevated-road-planned-in-trichys-panjappur-when-will-construction-begin-dura-vaiko-shares-update-12953475",
-   "published": "2026-12-27T15:28:45+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script has 79 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 13 attempt(s), 1 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261227/e0583e2b27fbb862.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261227/3e13aefe415eb85e.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261227/5fb92ea75514805e.jpg#ai"
-   ]
-  },
-  {
-   "tamil_headline": "திருச்சி கலையரங்கில் கோயில் வழிபாட்டில் அறநிலையத் துறை தலையீடு ஏற்புடையதல்ல",
-   "english_headline": "Interference by HR&CE officials in temple worship is not acceptable, says Madras High Court judge at Trichy",
+   "tamil_headline": "ஸ்ரீரங்கம் கோவிலில் மார்கழி முழுவதும் முத்தங்கி சேவை: தமிழக அரசுக்கு பக்தர்கள் கோரிக்கை",
+   "english_headline": "Devotees urge TN govt to extend Muthangi Sevai at Srirangam temple for the entire month of Margazhi",
    "category": "Temples & Events",
-   "location": "Trichy city, Trichy district",
-   "importance": "Medium",
-   "scope": "district",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "கோயில் மாநாடு",
-    "loc": "திருச்சி",
-    "hl1": "திருச்சியில் கோயில் மாநாடு நடந்தது",
-    "hl2": "அறநிலையத் தலையீடு கண்டனம்",
-    "slides": [
-     {
-      "title": "என்ன நடந்தது?",
-      "lines": [
-       "'திருக்கோயில்களை காப்போம்' ஆன்மிக மாநாடு, திருச்சி",
-       "தேசிய திருக்கோயில்கள் கூட்டமைப்பு சார்பில் நடந்தது",
-       "கூட்டமைப்பின் தேசியத் தலைவர் ராமசுவாமி தலைமை வகித்தார்"
-      ]
-     },
-     {
-      "title": "நீதிபதியின்",
-      "lines": [
-       "சென்னை உயர் நீதிமன்ற நீதிபதி கிருஷ்ணன் ராமசாமி பேசினார்",
-       "வழிபாட்டு முறைகளில் அறநிலையத் துறை அதிகாரிகள் தலையிடுவது",
-       "கோயில் நிலம், வருமானத்தை மட்டும் மேற்பார்வை செய்தால் போதும்"
-      ]
-     },
-     {
-      "title": "ஆதீனத்தின் கருத்து",
-      "lines": [
-       "தருமபுரம் ஆதீனம் பேசினார்",
-       "கோயில்கள் மன்னர்களால் கட்டப்பட்டு ஒப்படைக்கப்பட்டவை",
-       "கோயில்கள் மக்களுக்குப் பாதுகாப்பான இடமாக இருந்து கலை"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "திருச்சி கலையரங்கில் கோயில் வழிபாட்டில் அறநிலையத் துறை தலையீடு ஏற்புடையதல்ல என நீதிபதி கருத்து. சென்னை உயர் நீதிமன்ற நீதிபதி கிருஷ்ணன் ராமசாமி இதைத் தெரிவித்தார். தேசிய திருக்கோயில்கள் கூட்டமைப்பின் 'திருக்கோயில்களை காப்போம்' ஆன்மிக மாநாடு டிசம்பர் 26ஆம் தேதி நடைபெற்றது. கோயில் நிலம், வருமானத்தை மட்டும் அதிகாரிகள் மேற்பார்வை செய்தால் போதும் என்றார். பாரம்பரிய முறைகள் மாறாமல் பின்பற்றப்பட வேண்டும் என வலியுறுத்தினார். தருமபுரம் ஆதீனமும் கோயில்கள் மக்களுக்குப் பாதுகாப்பான இடமாக இருந்து கலை, கல்வியை வளர்த்தன என்றார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🛕 திருச்சியில் கோயில் வழிபாட்டில் அறநிலையத் துறை தலையீடு ஏற்புடையதல்ல: நீதிபதி கருத்து\n\n📰 முழு விவரம்:\nதேசிய திருக்கோயில்கள் கூட்டமைப்பு சார்பில் 'திருக்கோயில்களை காப்போம்' ஆன்மிக மாநாடு திருச்சி கலையரங்கில் டிசம்பர் 26 நடைபெற்றது. கூட்டமைப்பின் தேசியத் தலைவர் ராமசுவாமி தலைமை வகித்தார்.\nசிறப்பு விருந்தினராகப் பங்கேற்ற சென்னை உயர் நீதிமன்ற நீதிபதி கிருஷ்ணன் ராமசாமி, கோயில் வழிபாட்டு முறைகளில் இந்து சமய அறநிலையத் துறை அதிகாரிகள் தலையிடுவது ஏற்புடையதல்ல என்றார்.\nகோயில் சார்ந்த விஷயங்களில் பெரும்பான்மை மக்களின் நம்பிக்கையை நிறைவேற்றுவது முக்கியம் என்றும், கோயில்கள் மீதான நம்பிக்கை குறைந்தால் அது ஒரு மதத்துக்கே பாதிப்பை ஏற்படுத்தும் என்றும் அவர் கூறினார்.\nகோயில் நிலங்கள், வருமானத்தை அதிகாரிகள் சரியாக நிர்வகிக்க வேண்டும்; முறைகேடு நடந்தால் சீர்செய்ய மேற்பார்வை செய்தால் போதுமானது என்றார். பாரம்பரிய முறைகள் மாற்றத்துக்கு உட்பட்டவை அல்ல என்றும் வலியுறுத்தினார்.\nதருமபுரம் ஆதீனம் ஸ்ரீலஸ்ரீ கயிலை மாசிலாமணி தேசிக ஞானசம்பந்த பரமாச்சாரிய சுவாமிகள் பேசுகையில், கோயில்கள் மன்னர்களால் கட்டப்பட்டு ஒப்படைக்கப்பட்டவை; அதன் நிலங்கள் மூலம் கிடைக்கும் நிதி கோயில்களை நிர்வகிக்கப் பயன்படுகிறது என்றார். கோயில்கள் மக்களுக்குப் பாதுகாப்பான இடமாக அமைந்து, கலை, கல்வி வளர்க்கப்பட்டுள்ளன என்றும் கூறினார்.\n\nTrichy temple conference, HR&CE interference not acceptable | Trichy news\n📍 திருச்சி, திருச்சி மாவட்டம் | 27 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Trichy #TrichyNews #திருச்சி",
-   "prompts": "A distinguished Madras High Court judge in a dark suit and saffron-robed seers sit on a decorated stage at the Kalaiyarangam auditorium in Trichy as a spiritual conference 'Protect the Temples' is held. The stage is framed by a large maroon and gold backdrop, with brass oil lamps and a garland-decorated table in front of the speakers. A few microphones stand before the panel, and the seated figures are shown from the front in a calm, respectful manner, the judge in a dark suit, the seers in saffron and white robes. The hall is a government-style auditorium with tall cream walls and wooden stage flooring, and the light is warm and bright, from ceiling lamps and soft daylight through the side windows. The colours are rich and vivid: deep maroon, saffron, gold, brass. Shot as a professional DSLR photo, 35 mm, eye level, the central stage subject large and in the centre of the frame, with a clean foreground of the stage edge and flower arrangement. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.hindutamil.in/news/tamilnadu/hrce-officials-interference-in-temple-worship-unacceptable-high-court-judge",
-   "published": "2026-12-26T21:16:00Z",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script must tell how the story ENDED, as the article's last lines say ('கோயில்​கள் மக்​களுக்​குப் பாது​காப்​பான இட​மாக அமைந்து, அதன் வாயி​லாக கலை, கல்வி வளர்க்​கப்​பட்​டுள்​ளன” என்​றார்..சவுதி அரேபியாவில் ஏவுகணைத் தாக்குதல்: 2 பெண்க') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown; caption misses facts of the article (put every one in 📰 முழு விவரம்): 2 ('கோயில்​கள் மக்​களுக்​குப் பாது​காப்​பான இட​மாக அமைந்து, அதன்'); 24 ('கோயில்​கள் மக்​களுக்​குப் பாது​காப்​பான இட​மாக அமைந்து, அதன்')",
-   "note": "carousel news - free-model draft anthropic/claude-haiku-5-5, 12 attempt(s), 2 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261227/754ef859041bd990.jpg#ai"
-   ]
-  },
-  {
-   "tamil_headline": "திருப்பதி: வரலாற்றில் முதல் முறையாக 1.70 லட்சம் பக்தர்கள் காத்திருப்பு",
-   "english_headline": "Tirupati: for the first time in history, 1.70 lakh devotees wait for darshan",
-   "category": "Temples & Events",
-   "location": "Tirupati Ezhumalayan temple, Tirumala, Andhra Pradesh",
+   "location": "ஸ்ரீரங்கம்",
    "importance": "Medium",
    "scope": "local",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "ஆன்மிகம்",
-    "loc": "திருமலை, திருப்பதி",
-    "hl1": "திருப்பதியில் 1.70 லட்சம் பக்தர்கள்",
-    "hl2": "வரலாற்றில் முதல் முறை",
+    "cat": "கோவில் செய்தி",
+    "loc": "ஸ்ரீரங்கம்",
+    "hl1": "ஸ்ரீரங்கம் முத்தங்கி சேவை நீட்டிப்பு",
+    "hl2": "மார்கழி முழுவதும் கோரிக்கை",
     "slides": [
      {
-      "title": "என்ன நடக்கிறது?",
+      "title": "முத்தங்கி சேவை",
       "lines": [
-       "சொர்க்கவாசல் வழியாக தரிசனம் 20-ந்தேதி முதல் நடக்கிறது",
-       "வரலாற்றில் முதல் முறையாக 1.70 லட்சம் பக்தர்கள் காத்திருப்பு",
-       "பக்தர்கள் கூட்டம் நாளுக்கு நாள் அதிகரிக்கிறது"
+       "ஸ்ரீரங்கம் கோவிலில் முத்தங்கி சேவையை",
+       "நீட்டிக்க பக்தர்கள் கோரிக்கை"
       ]
      },
      {
-      "title": "காத்திருப்பு நிலை",
+      "title": "தற்போதைய நிலை",
       "lines": [
-       "இலவச தரிசனத்துக்கு சுமார் <b>48 மணி நேரம்</b> ஆனது",
-       "67-வது நுழைவு வாயில் வரை <b>4 கிலோமீட்டர்</b> வரிசை",
-       "வைகுண்டம் கியூ காம்ப்ளக்ஸ் 31 கம்பார்ட்மெண்டுகள் நிரம்பின"
+       "தற்போது 20 நாட்கள் அனுமதி",
+       "2006 வரை சுமார் ஏழு நாட்கள் மட்டுமே"
       ]
      },
      {
-      "title": "முக்கிய மாற்றங்கள்",
+      "title": "ஏன் இந்த கோரிக்கை?",
       "lines": [
-       "டிசம்பர் <b>27, 28, 29</b> தேதிகளில் வி.ஐ.பி. பிரேக் தரிசனம் ரத்து",
-       "6 நாட்களில் <b>5 லட்சத்து 5 ஆயிரம்</b> பக்தர்கள் தரிசனம்",
-       "கூடுதலாக <b>8 முதல் 10 லட்சம் லட்டுகள்</b> கையிருப்பு"
+       "பக்தர்கள் கூட்டம் அதிகரிப்பு",
+       "பலரால் தரிசனம் செய்ய முடியவில்லை",
+       "அரசு பரிசீலிக்க பொதுமக்கள் கோரிக்கை"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருப்பதியில் வரலாற்றில் முதல் முறையாக 1.70 லட்சம் பக்தர்கள் காத்திருக்கின்றனர். சொர்க்கவாசல் வழியாக தரிசனம் டிசம்பர் 20ஆம் தேதி முதல் நடந்து வருகிறது. இலவச தரிசனத்துக்கு சுமார் 48 மணி நேரம் ஆனது என கோவில் அதிகாரிகள் தெரிவித்தனர். 67-வது நுழைவு வாயில் வரை 4 கிலோமீட்டர் தூரம் பக்தர்கள் வரிசையில் நின்றனர். டிசம்பர் 27, 28, 29 ஆகிய 3 நாட்களுக்கு வி.ஐ.பி. பிரேக் தரிசனம் ரத்து செய்யப்பட்டுள்ளது. முதல் 6 நாட்களில் 5 லட்சத்து 5 ஆயிரம் பக்தர்கள் தரிசனம் செய்துள்ளனர். கூட்டத்தை கருத்தில் கொண்டு 8 முதல் 10 லட்சம் லட்டுகள் கூடுதலாக வைக்கப்பட்டுள்ளன என திருப்பதி தேவஸ்தானம் தெரிவித்துள்ளது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🛕 திருப்பதியில் வரலாற்றில் முதல் முறையாக 1.70 லட்சம் பக்தர்கள் காத்திருப்பு\n\n📰 முழு விவரம்:\nதிருமலை திருப்பதி ஏழுமலையான் கோவில் வரலாற்றில் முதல்முறையாக 1 லட்சத்து 70 ஆயிரம் பக்தர்கள் சாமி தரிசனத்துக்காக காத்திருக்கின்றனர். திருச்சி ஸ்ரீரங்கத்தைப் போல, சொர்க்கவாசல் வழியாக வைகுண்ட துவார தரிசனம் கடந்த 20ஆம் தேதி முதல் நடந்து வருகிறது. திருமலையில் உள்ள வைகுண்டம் கியூ காம்ப்ளக்ஸில் 31 கம்பார்ட்மெண்டுகளில் பக்தர்கள் நிரம்பினர். அத்துடன் நாராயணகிரி தோட்டத்தில் உள்ள 'ஜெர்மன்செட்' கொட்டகைகளிலும் பக்தர்கள் நிரம்பினர்.\n⏳ சொர்க்கவாசல் தரிசனத்தின் 7ஆம் நாளான டிசம்பர் 26, இலவச தரிசனத்துக்காக பக்தர்கள் சிலாதோரணம் பகுதியில் உள்ள 67-வது நுழைவு வாயில் வரை 4 கிலோமீட்டர் தூரம் காத்திருந்தனர். இலவச தரிசனத்துக்கு சுமார் 48 மணி நேரம் ஆனதாக கோவில் அதிகாரிகள் தெரிவித்தனர்.\n🚫 பக்தர்கள் கூட்டம் வழக்கத்துக்கு மாறாக அதிகமாக இருப்பதால், டிசம்பர் 27 (ஞாயிற்றுக்கிழமை), டிசம்பர் 28 (திங்கட்கிழமை), டிசம்பர் 29 (செவ்வாய்க்கிழமை) ஆகிய 3 நாட்களுக்கு நேரில் வரும் பிரமுகர்களுக்கான வி.ஐ.பி. பிரேக் தரிசனம் ரத்து செய்யப்பட்டுள்ளது.\n🍬 சொர்க்கவாசல் தரிசனம் தொடங்கிய முதல் 6 நாட்களில் எதிர்பார்த்ததை விட அதிகமாக 5 லட்சத்து 5 ஆயிரம் பக்தர்கள் சாமி தரிசனம் செய்துள்ளனர். கூட்டத்தை கருத்தில் கொண்டு 8 முதல் 10 லட்சம் லட்டுகள் கூடுதல் கையிருப்பாக வைக்கப்பட்டுள்ளதாக திருப்பதி தேவஸ்தானம் தெரிவித்துள்ளது.\n\nTirupati 1.70 lakh devotees wait for darshan | Tirupati news\n📍 திருமலை, திருப்பதி | 26 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Tirupati #TrichyNews #திருப்பதி",
-   "prompts": "A long line of thousands of pilgrims in colourful traditional clothes stands in the queue leading toward the golden gopuram of the Tirupati Ezhumalayan temple on the Tirumala hill, the Vaikunta Queue Complex with its many compartments visible beside them. Seen from behind and far away, the devotees fill the walkway, saree borders in red, orange and green, men in white dhotis and shirts. The Vaikunta Queue Complex is a multi-storey pilgrim hall with long covered rows and steel barricades. Bright morning sun with a clear deep-blue sky and a few white clouds, rich vivid colours and strong light and shadow. Professional DSLR, 35 mm, eye level, the golden gopuram large and centred with a clean simple foreground of the queue railings. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up of stacked yellow-gold laddu sweets in a heap at a temple counter, with a pile of extra laddu boxes beside them, showing the extra stock kept for the crowd. Behind the sweets, a temple staff member in a white shirt is seen from behind, blurred, sorting packets. Warm golden-hour light falls across the sweets, rich golden and orange tones, sharp detail on the textured laddus, clean background of a wooden counter. Professional DSLR, 35 mm, eye level, the laddu pile large and centred. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide view of the long queue of devotees winding through the Narayanagiri garden area at Tirumala, with the large German-shed tents filled with pilgrims and green trees on the hillside behind. Devotees seen from far away and from behind, women in bright sarees and men in shirts, many carrying bags. Bright morning sun, clear blue sky with a few clouds, vivid green foliage and colourful clothing. Professional DSLR, 35 mm, slightly high angle from a different side of the hill, the shed and queue lines in the centre with a clean simple foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dailythanthi.com/devotional/tirupati-for-the-first-time-in-history-170-lakh-devotees-are-waiting-for-darshan-worship-of-the-deity",
-   "published": "2026-12-26T19:53:19Z",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script has 81 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 11 attempt(s), 1 validator problem(s)",
+   "reel_script": "ஸ்ரீரங்கம் கோவிலில் முத்தங்கி சேவையை மார்கழி மாதம் முழுவதும் நீட்டிக்க பக்தர்கள் கோரிக்கை விடுத்துள்ளனர். வைகுண்ட ஏகாதசியை முன்னிட்டு தற்போது 20 நாட்கள் மட்டுமே பெருமாளுக்கு முத்தங்கி சாத்தப்படுகிறது. கடந்த 2006ஆம் ஆண்டு வரை சுமார் ஏழு நாட்கள் மட்டுமே இந்த சேவை நடைபெற்றது. தற்போது பக்தர்கள் கூட்டம் அதிகரித்துள்ளதால், பலரால் முத்தங்கி சேவையைத் தரிசிக்க முடிவதில்லை. இதனால் மார்கழி முழுவதும் இந்த சேவையை வழங்கத் தமிழக அரசுக்குப் பக்தர்கள் கோரிக்கை விடுத்துள்ளனர். இந்த கோரிக்கையை அரசு பரிசீலிக்க வேண்டும் என பொதுமக்கள் வலியுறுத்துகின்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🙏 ஸ்ரீரங்கம் கோவிலில் முத்தங்கி சேவையை நீட்டிக்க பக்தர்கள் கோரிக்கை\n🗓️ கடந்த 2006ஆம் ஆண்டு வரை சுமார் ஏழு நாட்கள் மட்டுமே இந்த சேவை நடைபெற்றது. பின்னர் பக்தர்களின் வருகை அதிகரித்ததால் 20 நாட்களாக உயர்த்தப்பட்டது.\nℹ️ எனவே, பக்தர்களின் வசதிக்காக மார்கழி மாதம் முழுவதும் முத்தங்கி சேவையை நீட்டிக்க வேண்டும் எனத் தமிழக அரசுக்கு பக்தர்கள் கோரிக்கை விடுத்துள்ளனர்.\n\n📰 முழு விவரம்:\nஸ்ரீரங்கம் ரெங்கநாதர் கோவிலில் வைகுண்ட ஏகாதசி விழாவை முன்னிட்டு பள்ளி கொண்ட பெருமாளுக்கு முத்தங்கி சேவை நடைபெற்று வருகிறது. தற்போது 20 நாட்கள் மட்டுமே முத்தங்கி சாத்தப்பட்டு பக்தர்கள் தரிசனத்திற்கு அனுமதிக்கப்படுகின்றனர்.\n\n🚶 தற்போது வெளியூர் மற்றும் உள்ளூர் பக்தர்கள் அதிகளவில் வருவதால், கூட்ட நெரிசலில் பலரால் முத்தங்கி சேவையை தரிசிக்க முடிவதில்லை.\nSrirangam temple Muthangi Sevai extension request | Trichy news\n📍 ஸ்ரீரங்கம், திருச்சி | 27 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Srirangam #ஸ்ரீரங்கம் #TrichyNews",
+   "prompts": "A wide-angle shot captures the towering, ornate gopuram of the Srirangam Ranganathaswamy temple against a clear, deep-blue sky, with a large crowd of devotees seen from behind as they walk towards the main entrance. The scene highlights the architectural grandeur of the temple complex in Trichy. The atmosphere is serene and spiritual, with warm, golden-hour sunlight casting soft shadows on the stone structures. The image features vivid, natural colours of the temple's intricate carvings and the traditional attire of the devotees. The camera is at eye level, focusing on the scale of the temple entrance, ensuring the gopuram is the central, large subject in the frame. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail shot focuses on the intricate, pearl-studded Muthangi armor adorning the deity Ranganathar, showcasing the fine craftsmanship and the reflective quality of the pearls. The shot is taken from a respectful distance within the sanctum, capturing the shimmering white and gold textures of the armor against the dark, cool interior of the temple. The lighting is soft and focused, highlighting the details of the pearls while maintaining a respectful, calm mood. The camera uses a 35mm lens to ensure crisp detail, with the Muthangi armor centered and filling the frame to emphasize the significance of the festival. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA medium shot shows a group of devotees standing in a queue outside the Srirangam temple, seen from behind, as they wait to enter the sanctum for the Muthangi Sevai. The background features the historic stone walls of the temple complex, with green trees visible in the distance. The lighting is bright and natural, reflecting a busy, active morning at the temple. The colours are rich and vivid, with the traditional sarees and shirts of the devotees contrasting against the grey stone architecture. The camera is at eye level, capturing the orderly queue as the main subject, providing a clear view of the temple's exterior environment. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://tamil.indianexpress.com/tamilnadu/trichy-srirangam-temple-margazhi-festival-update-in-tamil-12954232",
+   "published": "2026-12-27T20:32:26+05:30",
+   "verification": "DRAFT (gemini/gemini-3.1-flash-lite) - fact-check: no problems found",
+   "note": "free-model draft gemini/gemini-3.1-flash-lite, 1 attempt(s), 0 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261227/74e8eb8e96d49ec7.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261227/83b4863b658da9b4.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261227/cc11c83c32c7067c.jpg#ai"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261227/e74739c35209c4e2.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261227/e14cb3184e870a2c.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261227/eea32cca92c9e3a7.jpg#ai"
+   ]
+  },
+  {
+   "tamil_headline": "திருச்சி உட்பட அரசு விரைவு பேருந்துகளில் பராமரிப்பு பணி பாதிப்பு: 170 தொழில்நுட்ப பணியாளர்கள் மட்டுமே பணி",
+   "english_headline": "Maintenance of SETC buses affected in Trichy and other regions due to severe shortage of technical staff",
+   "category": "Government & Services",
+   "location": "Trichy, Chennai, Tirunelveli, Madurai, Coimbatore, Tirupati, Bengaluru",
+   "importance": "Medium",
+   "scope": "district",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "போக்குவரத்து",
+    "loc": "திருச்சி",
+    "hl1": "திருச்சி: விரைவு பராமரிப்பு பாதிப்பு",
+    "hl2": "170 பணியாளர்கள் மட்டுமே",
+    "slides": [
+     {
+      "title": "பணியாளர்",
+      "lines": [
+       "அரசு விரைவு பேருந்துகளில் பராமரிப்பு பணி பாதிப்பு",
+       "842 தொழில்நுட்ப பணியாளர்கள் தேவை",
+       "தற்போது 170 பேர் மட்டுமே பணியில் உள்ளனர்"
+      ]
+     },
+     {
+      "title": "பாதிப்பு என்ன?",
+      "lines": [
+       "150 பேர் மட்டுமே பராமரிப்பு பணியில்",
+       "20 பேர் இதர பிரிவுகளில் பணி",
+       "அடுத்த ஆண்டில் 51 பேர் பணி ஓய்வு"
+      ]
+     },
+     {
+      "title": "கோரிக்கை",
+      "lines": [
+       "பயணிகள் பாதுகாப்பிற்கு பராமரிப்பு அவசியம்",
+       "நிர்வாகம் பணியாளர்களை நியமிக்க கோரிக்கை",
+       "சி.ஐ.டி.யு. பொதுச்செயலர் வலியுறுத்தல்"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "திருச்சி உட்பட அரசு விரைவு பேருந்துகளில் பராமரிப்பு பணிகள் பாதிக்கப்பட்டுள்ளன. அரசு விரைவு போக்குவரத்து கழகத்தில் 842 தொழில்நுட்ப பணியாளர்கள் தேவைப்படும் நிலையில், தற்போது 170 பேர் மட்டுமே பணியில் உள்ளனர். இவர்களில் 150 பேர் மட்டுமே பராமரிப்பு பணிகளை மேற்கொள்கின்றனர். அடுத்த ஆண்டில் 51 பேர் பணி ஓய்வு பெற உள்ளனர். பயணிகளின் பாதுகாப்பை உறுதி செய்ய, நிர்வாகம் உடனடியாக புதிய பணியாளர்களை நியமிக்க வேண்டும் என சி.ஐ.டி.யு. பொதுச்செயலர் ஆறுமுகநயினார் வலியுறுத்தியுள்ளார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "⚡ சென்னையில் அரசு விரைவு பேருந்து பராமரிப்பு பணி பாதிப்பு\n\n📰 முழு விவரம்:\nதமிழக அரசு விரைவு போக்குவரத்து கழகம் சார்பில் 1,080க்கும் மேற்பட்ட பேருந்துகள் இயக்கப்படுகின்றன. அரசு போக்குவரத்து கழகங்களில் நிர்ணயம் செய்யப்பட்ட 0.78 பணியாளர் விகிதப்படி 842 தொழில்நுட்ப பணியாளர்கள் தேவைப்படும் நிலையில், தற்போது 170 பேர் மட்டுமே பணியில் உள்ளனர். இவர்களில் 20 பேர் இதர பிரிவுகளில் பணிபுரிய, 150 பேர் மட்டுமே பராமரிப்பு பணியில் உள்ளனர். அடுத்த ஆண்டில் 51 பேர் பணி ஓய்வு பெற உள்ளதால், பயணிகளின் பாதுகாப்பைக் கருத்தில் கொண்டு நிர்வாகம் உடனடியாகப் பணியாளர்களை நியமிக்க வேண்டும் என சி.ஐ.டி.யு. பொதுச்செயலர் ஆறுமுகநயினார் கோரிக்கை விடுத்துள்ளார்.\n\n📍 சென்னை, திருச்சி, திருநெல்வேலி, மதுரை, கோவை, திருப்பதி, பெங்களூரூ\nSETC bus maintenance affected in Chennai due to staff shortage | Chennai news\n📍 சென்னை | 27 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Chennai #போக்குவரத்து #SETC #சென்னை",
+   "prompts": "A lone technician in a blue uniform works on the undercarriage of a large red-and-white SETC bus inside a busy Trichy bus depot. The scene is set within the industrial environment of the Trichy SETC depot, featuring concrete flooring and rows of parked buses. The technician is seen from behind, focused on the mechanical components. Several other buses are parked in the background, showing the scale of the fleet requiring maintenance. The lighting is bright morning sun, casting sharp shadows under the vehicles. The image uses vivid, natural colours with high dynamic range to emphasize the contrast between the red bus and the grey depot floor. Captured with a 35mm professional DSLR at eye level, the technician is the central subject, framed to highlight the lack of personnel. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up shot focuses on a set of heavy-duty mechanical tools and a grease-covered wrench lying on a concrete floor next to the tyre of a large bus. The setting is the Trichy SETC depot, with the blurred, vibrant red-and-white paint of a bus body visible in the background. The shot highlights the technical nature of the work and the intensity of the maintenance required for the fleet. The lighting is crisp, natural daylight, creating a professional and serious mood. The image is captured with a 35mm lens, ensuring sharp detail on the tools while keeping the background soft. The frame is clean and simple, focusing entirely on the objects that represent the maintenance crisis. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle shot of the Trichy SETC bus depot shows a vast line of parked deluxe and AC buses stretching across the yard. The setting is the Trichy depot, identifiable by its industrial architecture and the specific colour scheme of the Tamil Nadu government buses. A few staff members in uniforms are seen from a distance, walking between the rows of buses, emphasizing the sparse number of workers compared to the large fleet. The sky is a clear deep-blue with a few light clouds, providing a bright and vivid backdrop. The image is captured with a 35mm professional DSLR from a slightly high angle to show the extent of the depot, maintaining a calm and respectful tone. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamalar.com/news/tamil-nadu-news/shortage-of-staff-in-express-transport-corporation-hits-maintenance-work/4415085",
+   "published": "2026-12-27T20:40:05+05:30",
+   "verification": "DRAFT (gemini/gemini-3.1-flash-lite + claude repair anthropic/claude-haiku-5-5) - fact-check: no problems found",
+   "note": "free-model draft gemini/gemini-3.1-flash-lite + claude repair anthropic/claude-haiku-5-5, 2 attempt(s), 0 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261227/893fd5875dbcd6f0.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261227/0d0ec2865229fb69.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261227/eb2ebf8fbee4bd1c.jpg#ai"
    ]
   }
  ]

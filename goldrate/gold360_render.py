@@ -177,7 +177,7 @@ THEMES = {      # name1: (dark, light-dark, text on dark, soft text on dark, ras
 THEMES["கோயம்புத்தூர்"] = THEMES["கோவை"]      # the rasipalan names the Coimbatore page in full
 _BASE = ("#3A070B", "#8E1218", "#F0DADB", "#E3C9CB")
 # owner 9 Dec ("two colours theme for rasipalan ... gold news also same"): the rasipalan and gold reels are ONE collab post per group
-# (1 page + 3 collaborators), so they carry the group's theme, two colours only: red + gold (Namakkal group), blue + gold (Coimbatore
+# (the owner page + its collaborators), so they carry the group's theme, two colours only: red + gold (Namakkal group), blue + gold (Coimbatore
 # group). The gold metal stays the background on both. The news top 5 still uses THEMES (one per page).
 RED_GOLD = _BASE + ("",)
 BLUE_GOLD = ("#071A3C", "#1A4594", "#D8E4F7", "#C2D3EF", "")
@@ -209,7 +209,7 @@ LOGO360 = "kit/logo_360_round.png"
 
 def logo360(size=96, p=None):
     """owner 9 Dec ("logo do not mention anything, only 360 degree logo"): the 360 logo (LOGO360) - no page logo, no page name,
-    no handle (the reel is one collab post for 4 pages). p is not used (kept for the callers). A missing file -> a drawn badge."""
+    no handle (the reel is one collab post for the whole group). p is not used (kept for the callers). A missing file -> a drawn badge."""
     f = Path(__file__).resolve().parent.parent / LOGO360
     if f.exists():
         return f'<img class="l360i" src="file://{f}" style="width:{size}px;height:{size}px">'

@@ -32,6 +32,8 @@ by hand        research_free.yml (one article link: manual_url) and write_storie
 | Priority | owner 27 Nov: by this page's Instagram views per topic (research_free/learned.json); urgent = an upcoming power cut (first) or a topic whose reels often pass 10,000 views (1 in 5) |
 | Never miss news | Everything eligible is queued and written; duplicates and other-district news are skipped; nothing eligible is dropped |
 | Daily cap | owner 24 Dec: 24 normal news a day per page (IST day; post.yml DAILY_CAP); up to 25 (DAILY_MAX) only a must topic or a news this page's insights rate viral; a power cut is outside the count and always goes. At most 3 / 5 / 4 / 2 / 4 / 4 / 2 normal news in the blocks 00-06, 06-09, 09-12, 12-15, 15-18, 18-21, 21-24 h and 1-2 in any hour (config time_shape, poster/timeshape.py). The evening reserve is off. A news the cap keeps back goes in the news carousel (lowcar: 5-7 news in one Instagram post, at most 2 a day). Rasipalan / gold rate / carousel not counted |
+| Madurai / Ranipet / Kallakurichi | `poster/pcpages.py` (power cuts) and `poster/pcnews.py` (news): 3 pictures per news reel (owner 27 Dec), library or free services only |
+| Rasipalan + gold rate | One reel per group on Instagram (owner 27 Dec): Namakkal 360 with Salem, Karur; Coimbatore 360 with Erode, Tirupur, Trichy (`poster/collab.py` GROUPS, `rasipalan/rasi_daily.py` COLLAB_GROUPS). At most 5 pages in one collaboration. Rasipuram 360: none of the two, only news. Madurai / Ranipet / Kallakurichi 360: only news and power cuts for now, added to the groups when they have more followers |
 | Facebook / YouTube | owner 24 Dec: at most 10 posts a day on each (config fb_daily_max / yt_daily_max): power cuts, the daily rasipalan, the morning gold rate and IMPORTANT news only - no carousel. Facebook: urgent / must-topic news at once, other news only in the page's top 30% of Instagram views after 2 hours. YouTube: alerts and the page's best topics, 06:00-22:00. A power cut still goes after the 10. Gold rate once a day, morning only. Switch: config.json `important_news_only`; the older `power_cut_only` rule (17 Dec) is off |
 | YouTube hashtags | owner 28 Nov: 40 hashtags on every YouTube Short (YouTube allows 60) - 25 for the video (from its own keyword line; sensitive news gets general tags only), 5 for the page, 5 for the district, 5 for the area of the news (poster/yt_hashtags.py). The first line stays `#<Page> #TamilNews #Shorts`; title, hidden Tags, Instagram and Facebook are not changed. Switch off: config.json `"youtube_hashtags": false` |
 | Add news (backend) | owner 28 Nov: a news typed in the News360 Backend ("Add news": content, extra details, follow-up of an earlier post, link, picture, note with extra instructions) is taken within 5-10 minutes (research_free/backend_news.py, backend_news.yml), written by the usual writer chain, and posted on Instagram, Facebook and YouTube through every usual check. Only the logins in the store setting DASH_POSTERS may add news. A follow-up is never held as a duplicate of the news it continues; the owner's own words are not fact-checked against a link |
@@ -44,7 +46,8 @@ by hand        research_free.yml (one article link: manual_url) and write_storie
 | Images | Up to 3 new AI pictures per reel (cover, detail, wide shot), made from the news itself, no text or logos. Free services first (Cloudflare, Pollinations, NVIDIA ...); paid FAL only when all of them fail. The source article's photos are never used (owner 16 Dec, copyright); a power cut gets the owner's own pictures |
 | Picture library | Owner 26 Dec: ready-made pictures shared by all pages (news360-autopost: full pictures in the Releases `library-1`, `library-2` ..., catalog.json and thumbs/ in the branch `library-pictures`). `research_free/imagelib.py` uses one only when the headline words fit AND two vision models both give 90+ of 100 for this news; at most 2 per reel, the FIRST picture is an opening picture of the kind of news (arrest, fraud, farming, temple ...; `themes`, two models give 75+) or new (Madurai, Ranipet and Kallakurichi have one picture per reel: a close library picture, else an opening picture, else new), power cuts never. The same page does not use a picture twice on one day, another page any time (`research_free/archive/library_used.json`). Nothing close enough = all pictures are made new. Settings: `image_library` in poster/config.json. Read first from the PRIVATE repo `news360-library` (secret `LIBRARY_KEY`, a read-only deploy key of that repo only), else from the public copy; the public copy stays until about a week after the private one works well live |
 | First comment, caption, end card | Owner 26 Dec: first comment on every news except a power cut: source, date, link, one line for its kind of news (`COMMENT_PURPOSE` in poster/post.py). How to ask for a correction / update / removal (comment and the small box on the END card) only on crime, death / accident, court, missing-person, sexual-offence and politics news. Caption: apply link (from the article), source and link just above the hashtags; a power cut names no source. `first_comment_all: false` = sensitive news only |
-| Writing | Free models first (Gemini, then Groq); paid Claude Haiku only when every free model failed and `ANTHROPIC_API_KEY` is set. `rewrite.yml` uses free models only |
+| Writing | Free models first: Gemini flash (20 calls a day per model), then Flash-Lite (about 500), then Groq. A draft with problems is repaired by short prompts (`research_free/mend.py`), not written again. Paid Claude Haiku is the backup (owner 27 Dec): it writes when no free model answers and repairs what they could not (3 calls a news at most); a power cut our code can write is never paid for; `autofix.py` uses it in the last try only. `rewrite.yml` uses free models only |
+| Checks that held right news | Owner 27 Dec: the writer turns நேற்று / சனிக்கிழமை / 24-ஆம் தேதி into a date counted from the article's published day; `research_free/daynote.py` tells the fact-checker those dates and drops a flag that is only about one of them (a wrong date is still a problem). `validate.py` `_home_words()`: only the word with the place ending is a home town (சிறுமி, வயது, ஆற்றில் are not). A voice script up to 2 words short posts. |
 | Reel language | Formal news Tamil, no slang; everyday Tamil Nadu words in voice, subtitles and cards (பஸ், டூவீலர், போலீசார், கலெக்டர் ...); dates always with the month |
 | Website | `poster/website.py` sends a posted story to the shared site only when the secret `WEBSITE_INGEST_KEY` is set (`post.yml` passes it); without it nothing is sent |
 | Separation | Own accounts and keys, so Namakkal's free API limits are never used; bridge e-mails tagged `TRICHY360` |
@@ -89,34 +92,34 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-26 | `46f2789` | Rasipalan and gold reels: bigger words, the panchangam times side by side, the gold rates on screen from the first frame |
-| 2026-12-26 | `1d153fb` | stories shared / Instagram pause |
-| 2026-12-26 | `23b5f82` | stories shared / Instagram pause |
-| 2026-12-26 | `2b72e6d` | powercut: notices written |
-| 2026-12-26 | `d037b39` | stories shared / Instagram pause |
-| 2026-12-26 | `cf5b146` | stories shared / Instagram pause |
-| 2026-12-26 | `37c2cb7` | First comment and end card: 'news video link' instead of 'Reel link' |
-| 2026-12-26 | `1282468` | stories shared / Instagram pause |
-| 2026-12-26 | `f029fb0` | Rasipalan: whole sentences only, one lucky list for cover, voice and caption, cards inside the mat, long names fit; Pudukottai notice page address |
-| 2026-12-26 | `d901318` | autofix: corrected held news |
-| 2026-12-26 | `8fff4f2` | stories shared / Instagram pause |
-| 2026-12-26 | `546922d` | End card: no condolence line on the release or bail of an accused person |
-| 2026-12-26 | `2c59a61` | stories shared / Instagram pause |
-| 2026-12-26 | `05134ef` | stories shared / Instagram pause |
-| 2026-12-26 | `9b37e7a` | Picture library: the picking job has the key of the private copy too |
-| 2026-12-26 | `90adbf0` | powercut: notices written |
-| 2026-12-26 | `1995152` | stories shared / Instagram pause |
-| 2026-12-26 | `8bc619b` | stories shared / Instagram pause |
-| 2026-12-26 | `430268a` | stories shared / Instagram pause |
-| 2026-12-26 | `7a824d8` | pick: written and posted |
-| 2026-12-26 | `a14a28c` | pick: picked news saved |
-| 2026-12-26 | `f68e4a1` | pick: list sent |
-| 2026-12-26 | `89d5308` | stories shared / Instagram pause |
-| 2026-12-26 | `39bcd48` | stories shared / Instagram pause |
-| 2026-12-26 | `d48a649` | stories shared / Instagram pause |
-| 2026-12-26 | `92d2a01` | powercut: notices written |
-| 2026-12-26 | `6ea4841` | autofix: corrected held news |
-| 2026-12-26 | `a0a6201` | stories shared / Instagram pause |
-| 2026-12-26 | `288397f` | stories shared / Instagram pause |
-| 2026-12-26 | `14eab68` | stories shared / Instagram pause |
+| 2026-12-27 | `3ad7e78` | Fact-check: the article's day words, home towns and day numbers no longer hold right news |
+| 2026-12-27 | `ef55658` | stories shared / Instagram pause |
+| 2026-12-27 | `e666e0e` | stories shared / Instagram pause |
+| 2026-12-27 | `349b997` | stories shared / Instagram pause |
+| 2026-12-27 | `5c935b9` | pcpages: power cuts and news posted |
+| 2026-12-27 | `d562a31` | stories shared / Instagram pause |
+| 2026-12-27 | `bf0976a` | powercut: notices written |
+| 2026-12-27 | `bddbe70` | stories shared / Instagram pause |
+| 2026-12-27 | `605797b` | stories shared / Instagram pause |
+| 2026-12-27 | `c450be6` | stories shared / Instagram pause |
+| 2026-12-27 | `4ce1906` | Rasipalan and gold rate: not on Madurai, Ranipet, Kallakurichi yet |
+| 2026-12-27 | `91abfad` | stories shared / Instagram pause |
+| 2026-12-27 | `85ae200` | autofix: corrected held news |
+| 2026-12-27 | `672595a` | stories shared / Instagram pause |
+| 2026-12-27 | `2ac1d6d` | stories shared / Instagram pause |
+| 2026-12-27 | `aedfc5c` | stories shared / Instagram pause |
+| 2026-12-27 | `6690167` | powercut: notices written |
+| 2026-12-27 | `911d18f` | stories shared / Instagram pause |
+| 2026-12-27 | `b1570c6` | stories shared / Instagram pause |
+| 2026-12-27 | `7c2a8c7` | Free models write and repair the news, the paid one is only the backup |
+| 2026-12-27 | `242ea32` | Madurai, Ranipet, Kallakurichi: 3 pictures in a news reel |
+| 2026-12-27 | `da31165` | Rasipalan and gold rate: two collaborations of 5 pages, none on Rasipuram 360 |
+| 2026-12-27 | `eb85e66` | stories shared / Instagram pause |
+| 2026-12-27 | `655d46e` | stories shared / Instagram pause |
+| 2026-12-27 | `823317f` | stories shared / Instagram pause |
+| 2026-12-27 | `6db6f80` | powercut: notices written |
+| 2026-12-27 | `1cd26d6` | stories shared / Instagram pause |
+| 2026-12-27 | `13c037b` | autofix: corrected held news |
+| 2026-12-27 | `75c3320` | stories shared / Instagram pause |
+| 2026-12-27 | `551da67` | news carousel posted |
 <!-- recent-changes:end -->

@@ -17,6 +17,14 @@ import pcpages as P  # noqa: E402
 
 TODAY = datetime.date(2026, 12, 21)
 CFG = json.loads((ROOT / "poster" / "pcpages.json").read_text(encoding="utf-8"))
+
+
+@pytest.fixture(autouse=True)
+def no_news_step(monkeypatch):
+    """the power cuts are tested here: run_page's news step would open today's real news sites (80 seconds and more)"""
+    monkeypatch.setattr(P, "run_news_step", lambda *a, **k: 0)
+
+
 MAD_URL = "https://www.dinamalar.com/news/tamil-nadu-district-news-madurai/tomorrow-dec-22-power-outage/4410000"
 MAD = {"url": MAD_URL, "title": "நாளை (டிச.22) மின்தடை:மதுரை", "published": "2026-12-21T19:00:00",
        "text": "நாளை (டிச.22) காலை 9:00 - மதியம் 2:00 மணி\n・ சித்தாலங்குடி, குத்தாலக்குடி\n・ கொட்டங்குளம், இடையபட்டி, ஆலங்குளம்\n"

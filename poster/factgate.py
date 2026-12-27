@@ -114,7 +114,8 @@ def check(row):
         except Exception as e:
             print("factgate: power-cut extras not applied:", str(e)[:100])
         text = cut_note(row, title, text, a.get("published", "") if isinstance(a, dict) else "") + text
-        probs = run.factcheck(d, {"title": title or row.get("headline_ta", ""), "text": text})
+        pub = (a.get("published") if isinstance(a, dict) else "") or row.get("published") or ""
+        probs = run.factcheck(d, {"title": title or row.get("headline_ta", ""), "text": text, "published": pub})
         probs = [p for p in probs if not any(w in p.lower() for w in SOFT)]
         return confirm(probs, title, text) if probs else []
     except Exception as e:
@@ -133,7 +134,7 @@ def confirm(probs, title, text):
         import llm
         user = "ARTICLE:\n" + title + "\n" + text[:6000] + "\n\nPROBLEMS:\n" + "\n".join(f"{i+1}. {p}" for i, p in enumerate(probs))
         try:
-            r, m = llm.ask_json(CONFIRM, user)          # free models first; Claude only when they are not available
+            r, m = llm.ask_json(CONFIRM, user, light="check")          # free models first; Claude only when they are not available
         except Exception:
             if not llm.claude_available():
                 return probs
@@ -173,7 +174,7 @@ def fix(row, probs):
         user = "ARTICLE:\n" + title + "\n" + text[:6000] + "\n\nPROBLEMS:\n" + "\n".join(f"- {p}" for p in probs) + "\n\nDRAFT:\n" + json.dumps(d, ensure_ascii=False)
         for k in range(2):
             try:
-                r, m = llm.ask_json(FIX, user) if k == 0 else llm.ask_claude(FIX, user, max_tokens=5000)
+                r, m = llm.ask_json(FIX, user, light=True) if k == 0 else llm.ask_claude(FIX, user, max_tokens=5000)
             except Exception as e:
                 print(f"factgate fix {k + 1} unavailable:", str(e)[:120])
                 continue
@@ -183,7 +184,7 @@ def fix(row, probs):
                 r = keep_cut_lead(row, r)
             chk = {"tamil_headline": r.get("tamil_headline") or d["tamil_headline"], "reel_script": r["reel_script"],
                    "slides_spec": r["slides_spec"], "caption": _body(r.get("caption") or d["caption"])}
-            left = [p for p in run.factcheck(_cut_for_check(chk) if note else chk, {"title": title, "text": text}) if not any(w in p.lower() for w in SOFT)]
+            left = [p for p in run.factcheck(_cut_for_check(chk) if note else chk, {"title": title, "text": text, "published": a.get("published") or row.get("published") or ""}) if not any(w in p.lower() for w in SOFT)]
             left = confirm(left, title, text) if left else []
             print(f"factgate fix by {m}: {len(left)} problems left")
             if not left:

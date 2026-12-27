@@ -910,6 +910,77 @@ _HOME_RE = re.compile(r"((?:[஀-௿]+[,\s]+){0,2}[஀-௿]+)\s+(?:சேர்�
 _GOING_RE = re.compile(r"([஀-௿]+)\s+(?:நோக்கி[஀-௿]*|புறப்பட[஀-௿]*|திரும்பி[஀-௿]*)")
 _EVENT_SENT = re.compile(r"மோத|விபத்து|உயிரிழ|பலி|கொலை|வெட்டி|தாக்கி|திருட|கொள்ளை|கவிழ்|தற்கொலை|சடலம|தீப்பிடி|தீ\s*விபத்து|நடந்த|ஏற்பட்ட|நிகழ்ந்த")
 _NEAR_EV = re.compile(r"((?:[஀-௿]+\s+)?[஀-௿]+)\s+(?:அருகே|அருகில்|பகுதியில்|சந்திப்பில்|சாலையில்)")
+# owner 27 Dec: the words before சேர்ந்த / வசித்து are not all places. 'சிறுமி விழுப்புரத்தைச் சேர்ந்த', 'ஆற்றில் மூழ்கி, கோவையைச் சேர்ந்த',
+# 'வயது மகளுடன் வசித்து', 'நண்பருடன் சேர்ந்த': சிறுமி, ஆற்றில், வயது, நண்பர் were taken for the home town, so right headlines were held as
+# "event place wrong" and no rewrite could cure them (18 news in 5 days). Only the word with the place ending counts.
+_NOT_HOME_END = re.compile(r"(?:உடன்|ுடன்|ோடு|ும்)$")
+_NOT_HOME = ("வகுப்ப", "கட்சி", "அணி", "சமூக", "சமுதாய", "குடும்ப", "பிரிவ", "அமைப்ப", "துறை", "இன", "மத", "கல்லூரி", "பள்ளி", "நிறுவன",
+             "சங்க", "குழு", "குழுவ", "கும்பல", "கூட்டணி", "படை", "வயத", "வீட்ட", "வீடு", "இயக்க", "மன்ற", "பேரவை", "ஜாதி", "சாதி", "வர்க", "ஆண்ட", "குடிசை",
+             "மாடி", "அறை", "விடுதி", "முகாம", "தனிமை", "நிலைய", "ரக", "வகை", "வடக்க", "தெற்க", "கிழக்க", "மேற்க", "எதிர", "அரச", "திமுகவ", "திமுக",
+             "அதிமுக", "அதிமுகவ", "பாஜக", "காங்கிரஸ", "தவெக", "பாமக", "விசிக", "வேலை", "ஊர", "நாட்ட", "ஆற்ற", "மருத்துவமனை", "அலுவலக", "அப்பகுதி", "இப்பகுதி", "அதே", "பல்வேற", "மாநிலங்கள", "நாடுகள", "போர்ட")
+_PLACE_LIKE = re.compile(r"[஀-௿]{2}(?:பாளையம்|பட்டி|பாடி|புரம்|ூர்|மங்கலம்|பேட்டை|கோட்டை|பாக்கம்|குறிச்சி|துறை|கரை|குப்பை|வலசு)$")
+_AREA_NOUN = ("பகுதி", "கிராம", "மாவட்ட", "மாநில", "ஊராட்சி", "பேரூராட்சி", "நகராட்சி", "மாநகர", "மாநகராட்சி", "தாலுகா", "தாலுகாவ", "வட்ட", "வட்டார", "ஒன்றிய",
+              "ஊர", "பஞ்சாயத்த", "மலைகிராம", "சுற்றுவட்டார")
+_STREET_NOUN = ("நகர", "தெரு", "தெருவ", "காலனி", "குடியிருப்ப", "வீதி", "சாலை", "ரோட்ட")      # 'காந்தி நகரைச் சேர்ந்த': காந்தி alone is no place
+_PLACE_END = re.compile(r"^(?:ம்|்|ு)?$|^(?:ய|வ|த)?(?:ில்|ல்|ை|ின்|ிலிருந்து|ிலும்|ுகு|ிற்கு|ும்)(?:[கசதப]்)?$|^(?:கு|ல்|ிலிருந்து)$")
+
+
+def _sq(t):
+    """கரும்புக்கடை = கரும்புகடை"""
+    return re.sub(r"([கசதப])்\1", r"\1", t)
+
+
+def _place_stems(w, ending=""):
+    """the spellings a place word can start with: 'விழுப்புரத்தைச்' -> விழுப்புர, 'ஏற்காட்டில்' -> ஏற்காட்ட / ஏற்காடு"""
+    w = re.sub(r"[கசதப]்$", "", w)
+    if ending == "acc" and w.endswith("ை"):
+        w = re.sub(r"(?:த்த|ய|வ)?ை$", "", w) if re.search(r"(?:த்த|ய|வ)ை$", w) else w[:-1]
+    elif ending == "loc":
+        w = re.sub(r"(?:த்த|ய|வ)?(?:ி)?ல்$", "", w)
+    out = {w[:-2] if w.endswith("ம்") and len(w) > 4 else w[:-1] if w.endswith("்") else w}
+    for a, b in (("ட்ட", "டு"), ("ற்ற", "று")):
+        if w.endswith(a):
+            out.add(w[:-len(a)] + b)
+        if w.endswith(b):
+            out.add(w[:-len(b)] + a)
+    return {_sq(x) for x in out if len(x) >= 3}
+
+
+def _is_place(w, stems):
+    w = _sq(w)
+    return any(w.startswith(s) and _PLACE_END.match(w[len(s):]) for s in map(_sq, stems))
+
+
+def _home_words(art, rank=None):
+    """[(spellings of the place, the article's words)] for every home town ('X-ஐச் சேர்ந்த', 'X-ல் வசித்து') and every place people were
+    going to ('X நோக்கி', 'X புறப்பட்டார்')"""
+    def known(w):
+        return bool(rank) and _lead_rank(w, {_old_print(k): v for k, v in rank.items()}) is not None
+    out = []
+    for m in _HOME_RE.finditer(art):
+        toks = [x for x in re.split(r"[,\s]+", m.group(1)) if x]
+        live = re.search(r"வசி\S*$", m.group(0)) is not None
+        while live and len(toks) > 1 and (not re.search(r"ல்$", toks[-1]) or _is_place(toks[-1], _NOT_HOME)):      # 'சேலத்தில் மகளுடன் / வாடகை வீட்டில் வசித்து'
+            toks.pop()
+        w = toks[-1]
+        area, street = _is_place(w, _AREA_NOUN), _is_place(w, _STREET_NOUN)
+        if _NOT_HOME_END.search(w) or not (area or street) and _is_place(w, _NOT_HOME) or not re.search(r"ல்$" if live else r"ை(?:[கசதப]்)?$", w):
+            continue
+        where = m.group(0).strip()[:60]
+        if area:      # 'சிங்காநல்லூர் பகுதியைச் சேர்ந்த': the place is the word before
+            back = [x for x in toks[:-1] if not _is_place(x, _AREA_NOUN + _STREET_NOUN)]
+            if back and not _NOT_HOME_END.search(back[-1]) and not _is_place(back[-1], _NOT_HOME):
+                out.append((_place_stems(back[-1]), where))
+        elif not street:
+            out.append((_place_stems(w, "loc" if live else "acc"), where))
+        out += [(_place_stems(x), where) for x in toks[:-1] if known(x) or _PLACE_LIKE.search(x)]      # 'சமயபுரம், அண்ணாநகரைச் சேர்ந்த'
+    for m in _GOING_RE.finditer(art):
+        w = m.group(1)
+        if known(w) or ("நோக்கி" in m.group(0) and not w.endswith("ை") and not _is_place(w, _NOT_HOME) and not _NOT_HOME_END.search(w)):
+            out.append((_place_stems(w), m.group(0).strip()[:60]))
+    return [(s, x) for s, x in out if s]
+
+
 _EV_SKIP4 = GENERIC4 | {"சம்ப", "இடத்", "சென்", "கொண்", "வந்த", "போது", "பழைய", "புதி"}
 
 
@@ -936,11 +1007,7 @@ def event_place_problems(d, article, rank=None):
                 event |= _ev_stems(w)
     if not event:
         return []
-    home = {}
-    for rx in (_HOME_RE, _GOING_RE):
-        for m in rx.finditer(art):
-            for st in _ev_stems(m.group(1)):
-                home.setdefault(st, m.group(0).strip()[:60])
+    home = _home_words(art, rank)
     district = {k[:4] for k, v in (rank or {}).items() if v == 3}
     sp = d.get("slides_spec") if isinstance(d.get("slides_spec"), dict) else {}
     cap = str(d.get("instagram_caption") or d.get("caption") or "")
@@ -952,11 +1019,12 @@ def event_place_problems(d, article, rank=None):
         txt = _HOME_RE.sub(" ", _old_print(txt))      # the draft may say 'சமயபுரத்தைச் சேர்ந்த ...' - that is right
         for w in re.findall(r"[஀-௿]{3,}", txt):
             st = _old_print(w)[:4]
-            if st in home and st not in event and st not in district and st not in _EV_SKIP4:
+            why = next((x for s, x in home if _is_place(w, s)), "") if st not in event and st not in district and st not in _EV_SKIP4 else ""
+            if why:
                 where = sorted(event)[:3]
                 ev_words = [x for x in re.findall(r"[஀-௿]{3,}", art) if x[:4] in event][:3]
                 out.append(f"event place wrong (இடம் தவறு) in {name}: '{w}' is where the people in the news live / were going "
-                           f"('{home[st]}'); the article says it happened at {' / '.join(dict.fromkeys(ev_words)) or ', '.join(where)} - write THAT "
+                           f"('{why}'); the article says it happened at {' / '.join(dict.fromkeys(ev_words)) or ', '.join(where)} - write THAT "
                            f"place in the headline, hl1, slides_spec.loc and 📍 இடம், and '{w}' only as 'X-ஐச் சேர்ந்த' in the story")
                 break
     return out
@@ -1166,6 +1234,12 @@ def validate(d, article, today_digits=("2026",), published=None):
     src = {_num(n) for n in _digits_in(article) | _scaled_digits(article) | article_number_extras(article) | set(today_digits) | _calendar_digits() | {"1", "2", "3", "4", "5"}}
     text = " ".join([d["tamil_headline"], d["english_headline"], _tags(json.dumps(sp, ensure_ascii=False)), cap.split("#")[0], rs])      # the spoken script too
     stray = sorted(n for n in _digits_in(text) if _num(n) not in src and _num(n) not in ("0", "360"))
+    if stray:      # owner 27 Dec: 'டிசம்பர் 21' of a நேற்று news read on a later day is not a wrong number
+        try:
+            import daynote
+            stray = [n for n in stray if not daynote.date_number(n, text, article, published)]
+        except Exception as e:
+            print("day numbers not checked:", str(e)[:100])
     if stray:
         p.append("numbers not found in the article: " + ", ".join(stray[:6]))
     p += grounding_problems(d, article)

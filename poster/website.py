@@ -55,7 +55,7 @@ def english(row):
         log("translator not available:", e)
         return {}
     user = f"Headline: {row.get('headline_ta', '')}\nEnglish headline idea: {row.get('headline_en', '')}\n\nStory:\n{row.get('reel_script', '')}"
-    for ask in (lambda: llm.ask_json(EN_SYSTEM, user), lambda: llm.ask_claude(EN_SYSTEM, user, max_tokens=2500)):
+    for ask in (lambda: llm.ask_json(EN_SYSTEM, user, light=True), lambda: llm.ask_claude(EN_SYSTEM, user, max_tokens=2500)):
         try:
             data, _ = ask()
             if isinstance(data, dict) and len(str(data.get("story_en", ""))) > 40:

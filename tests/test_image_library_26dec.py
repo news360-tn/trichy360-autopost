@@ -117,7 +117,7 @@ def test_the_check_of_new_pictures_has_the_lite_models_too(monkeypatch):
     import llm
     monkeypatch.setattr(imagegen, "_VISION", [])
     monkeypatch.setattr(llm, "gemini_models", lambda key: ["a", "b"])
-    assert imagegen._vision_models("k")[-2:] == imagegen.LITE
+    assert imagegen._vision_models("k")[:2] == imagegen.LITE      # owner 27 Dec: first - the 20-a-day flash models are kept for writing
 
 
 def test_every_problem_means_no_library(lib, monkeypatch):
