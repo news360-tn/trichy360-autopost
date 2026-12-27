@@ -115,6 +115,17 @@ def test_a_reel_made_ahead_never_takes_the_posters_place():
     assert src.index("if as_poster and PREBUILD:") < src.index("poster_jpgs = make_poster(")      # the prebuild run makes no poster (nor a reel for it)
 
 
+def test_facts_that_stand_only_above_the_full_text_come_too():
+    """28 Dec: RN-721's poster lost 'மார்கழி மாதம் முழுவதும்' and 'ஏழு நாட்கள்'; other news had the last date or the phone number only there"""
+    d = json.loads((ROOT / "tests" / "data" / "poster_RN-721.json").read_text(encoding="utf-8"))
+    pts = " ".join(np.content(d["headline_ta"], d["caption"])["points"])
+    assert "மார்கழி மாதம் முழுவதும்" in pts and "2006" in pts and "20 நாட்கள்" in pts
+    top = CAP.replace("\n\n📰", "\n⏳ விண்ணப்பிக்க கடைசி நாள்: டிசம்பர் 31, 2026\n📍 இடம்: எடமலைப்பட்டி புதூர்\n📅 நாள்: 26 டிசம்பர் 2026\n🌉 கோரையாற்றின் குறுக்கே புதிய 4-வழி பாலம்"
+                      "\n📢 இந்த விவரங்களை Save செய்து வைத்துக்கொள்ளுங்கள்.\n\n📰", 1)
+    assert np.story(top)[1] == np.story(CAP)[1] + ["விண்ணப்பிக்க கடைசி நாள்: டிசம்பர் 31, 2026"]      # no place, news date, repeat or call to save
+    assert np.story(CAP.replace("📰 முழு விவரம்:", "⏳ கடைசி நாள்: டிசம்பர் 31"))[1] == []      # no full text: still no poster
+
+
 def test_real_posters_are_drawn(tmp_path):
     pw = pytest.importorskip("playwright.sync_api")
     try:

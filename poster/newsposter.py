@@ -58,7 +58,7 @@ def wanted(headline, topic, config, blocked=False):
 
 
 # ---------------------------------------------------------------- the text
-_EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200d\u20e3]+")
+_EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2139\u2300-\u23FF\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200d\u20e3]+")
 _ABBR = {"ரூ", "கி.மீ", "கி", "மீ", "டி", "எஸ்", "பி", "கே", "ஆர்", "எம்", "என்", "ஜி", "வி", "சி", "ஏ", "எல்", "எஃப்", "எப்", "ஜே", "இ", "ஐ", "ஓ", "யு", "டாக்டர்", "பேரா", "திரு", "ஜன", "பிப்",
          "ஏப்", "ஆக", "செப்", "அக்", "நவ", "டிச", "எண்", "நெ", "பு", "Dr", "Rs", "No"}
 UNIT = r"(?:கோடியே|கோடி|லட்சம்|லட்சத்து|ஆயிரம்|ஆயிரத்து|கி\.?மீ\.?|மீட்டர்|ஏக்கர்|ஹெக்டேர்|பேருக்கு|பேர்|நாட்கள்|மாதங்கள்|ஆண்டுகள்|வயது|நிமிடங்கள்|நிமிடம்|மணி நேரம்|ஆம் தேதி|சதவீதம்|டன்|கிலோ|லிட்டர்|கன அடி|மணி|வழி|வது|ஆவது)"
@@ -101,7 +101,31 @@ def story(caption):
             continue
         if x:
             body.append(_EMOJI.sub("", x).strip(" •-"))
-    return head, sentences("\n".join(body))
+    src = sentences("\n".join(body))
+    return head, (src + _only_on_top(lines, head, src) if src else src)
+
+
+_CALL = re.compile(r"அனுப்பு|\bSave\b|Follow|Share|பதிவிடுவோம்|பின்தொடர|கமெண்ட்|Comment|வைத்துக்கொள்ளுங்கள்|கவனத்திற்கு|^இடம்\s*:")
+
+
+def _only_on_top(lines, head, src):
+    """owner 27 Dec (all key points): the short lines above '📰 முழு விவரம்' mostly repeat the full text, but some facts stand only there (a phone number, a last date,
+    the demand itself - RN-721 'மார்கழி மாதம் முழுவதும்'). Those sentences come too; calls to save / share, the place and the news date do not"""
+    top = []
+    for x in [x for x in lines if x][1:]:
+        if "முழு விவரம்" in x:
+            break
+        if re.search(r"[\u0b80-\u0bff]", x) and not x.startswith(("📍", "#")):
+            top.append(_EMOJI.sub("", x).strip(" •-–"))
+    day, out = set(_nums(date_of("\n".join(lines)))), []
+    for s in sentences("\n".join(top)):
+        known = head + " " + " ".join(src + out)
+        ws = [w for w in _words(s) if w not in _GLUE]
+        new = [w for w in ws if not any(x.startswith(_stem(w)) for x in _words(known))]
+        fresh = [n for n in _nums(s) if n not in _nums(known) and n not in day]
+        if not _CALL.search(s) and len(ws) >= 3 and (fresh or (len(new) >= 3 and len(new) >= .3 * len(ws))):
+            out.append(re.sub(r"^(?:எனவே|ஆகவே|மேலும்),?\s+", "", s))
+    return out
 
 
 def date_of(caption, fallback=""):
