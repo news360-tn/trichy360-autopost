@@ -157,7 +157,7 @@ def rewrite(row, now, why_held=""):
     n = len(images_of(row))
     art = allnews.article_any(row["source"])
     art = art if isinstance(art, dict) else {"title": "", "text": str(art)}
-    art.setdefault("published", row.get("published", ""))
+    art["published"] = art.get("published") or row.get("published", "")      # owner 27 Dec: also when the page gave an empty day
     art["url"] = row["source"]
     shape = (f"this story already has exactly {n} images: slides_spec.slides must have exactly {n - 1} items and scenes exactly {n} items."
              if n > 1 else "this story already has its ONE image: scenes must have exactly 1 item.")
@@ -198,7 +198,7 @@ def template_fix(row, now):
     import cut_template
     art = allnews.article_any(row["source"])
     art = art if isinstance(art, dict) else {"title": "", "text": str(art)}
-    art.setdefault("published", row.get("published", ""))
+    art["published"] = art.get("published") or row.get("published", "")      # owner 27 Dec: also when the page gave an empty day
     fixed, why = cut_template.build(row, art, len(images_of(row)) or 1, now.date())
     if not fixed:      # owner 21 Dec: a power cut is never left unwritten - the lenient reading (several time windows / an unlisted place) is used too
         fixed, why2 = cut_template.build(row, art, len(images_of(row)) or 1, now.date(), lenient=True)

@@ -284,7 +284,14 @@ def _cap_body(cap):
 def factcheck(d, art, claude=True):
     """independent second call: compares the draft with the article. Claude first when ANTHROPIC_API_KEY is set, else the free chain.
     Returns a list of problems."""
-    user = "ARTICLE:\n" + art["title"] + "\n" + art["text"][:6000] + "\n\nDRAFT:\n" + json.dumps(
+    words, pub = f"{art.get('title') or ''} {art.get('text') or ''}", art.get("published")
+    try:      # owner 27 Dec: our own rule turns நேற்று into its date - the checker is told which date that is
+        import daynote
+        dates = daynote.note(words, pub)
+    except Exception as e:
+        daynote, dates = None, ""
+        print("factcheck: day note skipped:", str(e)[:100])
+    user = dates + "ARTICLE:\n" + art["title"] + "\n" + art["text"][:6000] + "\n\nDRAFT:\n" + json.dumps(
         {k: (_cap_body(d.get(k)) if k == "caption" else d.get(k)) for k in ("tamil_headline", "reel_script", "slides_spec", "caption")}, ensure_ascii=False)
     try:
         try:
@@ -298,6 +305,11 @@ def factcheck(d, art, claude=True):
         probs = [str(x) for x in (r.get("problems") or [])]
         if r.get("ok") is False and not probs:
             probs = ["fact-checker rejected the draft"]
+        if daynote:
+            right = [x for x in probs if daynote.fine(x) or daynote.only_dates(x, words, pub)]
+            if right:
+                print(f"factcheck: {len(right)} flag(s) dropped - the date is the article's own day word, or the checker itself says it is right", *right, sep="\n  ")
+                probs = [x for x in probs if x not in right]
         print(f"factcheck by {m}: {len(probs)} problems", *probs, sep="\n  ")
         return ["fact-check: " + x for x in probs]
     except Exception as e:
@@ -320,7 +332,7 @@ def proofread(best, art):
     try:
         fixed, m2 = llm.ask_json(PROOF, json.dumps(d, ensure_ascii=False), light=True)
         fixed = _shape(fixed)
-        e2 = validate(fixed, art["text"] + " " + art["title"])
+        e2 = validate(fixed, art["text"] + " " + art["title"], published=art.get("published"))
         e2 = _soft(e2, False)
         if not e2 and not errors:
             e2 = factcheck(fixed, art)

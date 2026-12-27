@@ -94,7 +94,8 @@ class Papers(unittest.TestCase):
                 {"url": "https://www.dailythanthi.com/news/state/cinema-6", "title": "புதிய படம் வெளியீடு", "site": "dailythanthi.com"}]
         with mock.patch.object(allnews, "from_google", return_value=hits), mock.patch.object(allnews, "from_bing", return_value=[]), \
              mock.patch.object(allnews, "from_dinamalar_list", return_value=[]), mock.patch.object(allnews, "from_listing", return_value=[]), \
-             mock.patch.object(powercut, "news18_on", return_value=n18):
+             mock.patch.object(powercut, "news18_on", return_value=n18), \
+             mock.patch.object(__import__("cutsplit"), "neighbour_pages", return_value=[]):      # never the papers' real pages (2 minutes)
             return [x["url"] for x in powercut.links({})]
 
     def test_new_papers_and_news18_gate(self):
