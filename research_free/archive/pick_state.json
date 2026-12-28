@@ -39,7 +39,8 @@
    "category": "பொது",
    "score": 9.4,
    "power_cut": false,
-   "listed_at": "2026-12-28T15:52:46.885096+05:30"
+   "listed_at": "2026-12-28T15:52:46.885096+05:30",
+   "picked_at": "2026-12-28T15:55:45.703843+05:30"
   },
   "Cc13242c": {
    "id": "Cc13242c",
@@ -51,7 +52,8 @@
    "category": "பொது",
    "score": 5.7,
    "power_cut": false,
-   "listed_at": "2026-12-28T15:52:46.885096+05:30"
+   "listed_at": "2026-12-28T15:52:46.885096+05:30",
+   "picked_at": "2026-12-28T15:55:45.703854+05:30"
   },
   "Ccc74770": {
    "id": "Ccc74770",
@@ -63,7 +65,8 @@
    "category": "பொது",
    "score": 4.7,
    "power_cut": false,
-   "listed_at": "2026-12-28T15:52:46.885096+05:30"
+   "listed_at": "2026-12-28T15:52:46.885096+05:30",
+   "picked_at": "2026-12-28T15:55:45.703857+05:30"
   }
  },
  "rounds": {
@@ -721,8 +724,25 @@
    ],
    "sent": false,
    "deadline": "2026-12-28T16:52:46.885096+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 6 of 3 by insights",
+    "ids": [
+     "C52cb685",
+     "Cc13242c",
+     "Ccc74770"
+    ],
+    "topics": {
+     "C52cb685": "poultry_agri",
+     "Cc13242c": "other",
+     "Ccc74770": "other"
+    },
+    "at": "2026-12-28T15:55:45.703832+05:30"
+   },
+   "written": [
+    "C52cb685",
+    "Cc13242c",
+    "Ccc74770"
+   ]
   }
  },
  "retry": {
