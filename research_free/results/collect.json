@@ -3,230 +3,296 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://tamil.indianexpress.com/tamilnadu/tamilnadu-trichy-farmers-protest-against-tamilnadu-government-update-in-tamil-12956927",
-  "manual link added: https://www.vikatan.com/literature/grand-event-for-kaviko-abdul-rahman-in-trichy-marks-25-month-series-finale",
-  "manual link added: https://tamil.indianexpress.com/tamilnadu/tamilnadu-trichy-gandhi-market-shifting-issue-traders-association-president-interview-12956643",
-  "candidate filter: collected=3",
-  "to write: 3 Trichy district candidates (max 3 stories)",
-  "round: top 3 of 3 candidates",
-  "candidates waiting: 3 Trichy; time left 79 min",
-  "try (N) manual=True: https://tamil.indianexpress.com/tamilnadu/tamilnadu-trichy-g",
-  "try (N) manual=True: https://www.vikatan.com/literature/grand-event-for-kaviko-ab",
-  "try (N) manual=True: https://tamil.indianexpress.com/tamilnadu/tamilnadu-trichy-f",
+  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/manapparai-mla-tamil-nadu-district-secretaries-file-police-complaint/4416079",
+  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/trespassing-by-officers-police-politicians-in-temples-on-special-day-should-be-stopped-demand-to-the-department-of-charitable-endowments-devotees/4415912",
+  "manual link added: https://tamil.indianexpress.com/tamilnadu/trichy-drought-affected-district-demand-kader-mohideen-12958377",
+  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/farmers-protest-in-trichy-against-karnataka-cm-s-visit/4416050",
+  "candidate filter: collected=4",
+  "to write: 4 Trichy district candidates (max 4 stories)",
+  "round: top 4 of 4 candidates",
+  "candidates waiting: 4 Trichy; time left 79 min",
+  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/farmers-prote",
+  "try (N) manual=True: https://tamil.indianexpress.com/tamilnadu/trichy-drought-aff",
+  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/trespassing-b",
   "auto images: 0 of 1 stories ({})",
   "posting job started at once",
-  "auto images: 0 of 1 stories ({})",
-  "auto images: 0 of 1 stories ({})",
-  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 3}, time left 71 min",
-  "filed: 3 Trichy district stories (target 3), reels only",
+  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/manapparai-ml",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 5})",
+  "auto images: 0 of 1 stories ({'black-forest-labs/flux-1-schnell': 5})",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 11})",
+  "candidate loop ended: left 0, tried={'N': 4}, done={'N': 4}, time left 76 min",
+  "filed: 4 Trichy district stories (target 4), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":3,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":4,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3.6-flash (20s)",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "switching away from gemini/gemini-3.5-flash for 3 min",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
+  "ok gemini/gemini-3-flash-preview (12s)",
+  "ok gemini/gemini-3-flash-preview (10s)",
+  "ok gemini/gemini-3-flash-preview (12s)",
+  "ok gemini/gemini-3.1-flash-lite (1s)",
+  "ok gemini/gemini-3.1-flash-lite (2s)",
   "ok gemini/gemini-3.1-flash-lite (2s)",
   "ok gemini/gemini-3.1-flash-lite (1s)",
-  "ok gemini/gemini-3.6-flash (29s)",
+  "ok gemini/gemini-3.1-flash-lite (1s)",
   "ok gemini/gemini-3.1-flash-lite (1s)",
   "ok gemini/gemini-3.1-flash-lite (0s)",
   "ok gemini/gemini-3.1-flash-lite (2s)",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
-  "ok gemini/gemini-3.6-flash (36s)",
-  "ok gemini/gemini-3.1-flash-lite (2s)",
-  "ok gemini/gemini-3.1-flash-lite (2s)",
-  "ok anthropic/claude-haiku-5-5 (paid call 1 of this run: in 8061, cached 0, cache write 0, out 1086)",
-  "ok gemini/gemini-3.1-flash-lite (1s)",
-  "ok gemini/gemini-3.1-flash-lite (2s)",
-  "ok gemini/gemini-3.6-flash (25s)",
-  "ok gemini/gemini-3.6-flash (27s)",
-  "fail gemini/gemini-3.1-flash-lite: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "ok gemini/gemini-3.1-flash-lite (3s)",
+  "ok anthropic/claude-haiku-5-5 (paid call 2 of this run: in 8305, cached 0, cache write 0, out 1340)",
   "ok gemini/gemini-3.1-flash-lite (4s)",
-  "ok gemini/gemini-3.6-flash (18s)",
-  "ok gemini/gemini-3.6-flash (19s)",
   "ok gemini/gemini-3.1-flash-lite (2s)",
-  "ok gemini/gemini-3.1-flash-lite (2s)",
-  "ok anthropic/claude-haiku-5-5 (paid call 2 of this run: in 5034, cached 0, cache write 0, out 1093)",
-  "ok anthropic/claude-haiku-5-5 (paid call 3 of this run: in 2514, cached 0, cache write 22586, out 2536)",
-  "ok anthropic/claude-haiku-5-5 (paid call 4 of this run: in 4938, cached 0, cache write 0, out 1089)",
+  "ok anthropic/claude-haiku-5-5 (paid call 2 of this run: in 5736, cached 0, cache write 0, out 1735)",
+  "ok gemini/gemini-3-flash-preview (7s)",
+  "ok gemini/gemini-3-flash-preview (10s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite",
+  "ok gemini/gemini-3-flash-preview (13s)",
+  "ok gemini/gemini-3.1-flash-lite (27s)",
   "ok gemini/gemini-3.1-flash-lite (3s)",
-  "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "no connection to gemini/gemini-3.6-flash after 3 tries - skipped for 3 min",
-  "fail gemini/gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "fail gemini/gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "ok gemini/gemini-3.5-flash (30s)"
+  "ok gemini/gemini-3-flash-preview (9s)",
+  "ok gemini/gemini-3-flash-preview (9s)",
+  "ok gemini/gemini-3.1-flash-lite (0s)",
+  "ok gemini/gemini-3.1-flash-lite (13s)",
+  "ok gemini/gemini-3.1-flash-lite (2s)",
+  "ok anthropic/claude-haiku-5-5 (paid call 3 of this run: in 4600, cached 0, cache write 0, out 1441)",
+  "ok gemini/gemini-3.1-flash-lite (2s)",
+  "ok gemini/gemini-3-flash-preview (8s)"
  ],
  "stories": [
   {
-   "tamil_headline": "திருச்சியில் காந்தி மார்க்கெட் இடமாற்றத்திற்கு எதிர்ப்பு: 3,000 கடைகளின் வாழ்வாதாரம் பாதிக்கும் என வியாபாரிகள் சங்கம் கவலை",
-   "english_headline": "Trichy Gandhi Market relocation: Traders oppose move to Panchapur fearing loss of livelihood for 3,000 shops",
-   "category": "Civic Issues",
-   "location": "Gandhi Market, Trichy city, Trichy district",
-   "importance": "High",
-   "scope": "district",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "காந்தி மார்க்கெட்",
-    "loc": "காந்தி மார்க்கெட், திருச்சி",
-    "hl1": "திருச்சி இடமாற்றத்திற்கு எதிர்ப்பு",
-    "hl2": "3,000 கடைகள் பாதிக்கும்",
-    "slides": [
-     {
-      "title": "என்ன பிரச்சினை?",
-      "lines": [
-       "திருச்சி <b>காந்தி மார்க்கெட்டை</b> இடமாற்ற எதிர்ப்பு",
-       "பஞ்சப்பூர் மார்க்கெட் திட்டம் <b>80%</b> நிறைவு",
-       "<b>3,000 கடைகளின்</b> வாழ்வாதாரம் பாதிக்கும் அபாயம்"
-      ]
-     },
-     {
-      "title": "வியாபாரிகள்",
-      "lines": [
-       "1947-ல் <b>928 கடைகள்</b> மட்டுமே இருந்தன",
-       "தற்போது தரைக்கடைகள் உட்பட <b>3,000 கடைகள்</b> உள்ளன",
-       "தரைக்கடைகளுக்கு <b>10x10</b> திறந்த ஷெட் வழங்க கோரிக்கை"
-      ]
-     },
-     {
-      "title": "ஏன்",
-      "lines": [
-       "முன்பு கள்ளிகுடி மார்க்கெட்டிலும் வியாபாரிகள் செல்லவில்லை",
-       "சத்திரம் பஸ் ஸ்டாண்ட் போல வாழ்வாதாரம் பறிபோகும் அச்சம்",
-       "மார்க்கெட்டை மாற்ற மாட்டோம் என்ற வாக்குறுதியை"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "திருச்சி காந்தி மார்க்கெட்டை பஞ்சப்பூருக்கு இடமாற்ற 3,000 வியாபாரிகள் கடும் எதிர்ப்பு தெரிவித்துள்ளனர். பஞ்சப்பூரில் சுமார் 100 கோடி ரூபாய் செலவில் புதிய மார்க்கெட் கட்டப்பட்டு வருகிறது. தற்போது 80 சதவீதப் பணிகள் முடிந்துவிட்டன. காந்தி மார்க்கெட்டில் தரைக்கடைகள் உட்பட 3,000 கடைகள் இயங்கி வருகின்றன. இடமாற்றம் செய்யப்பட்டால் சிறு வியாபாரிகளின் வாழ்வாதாரம் கடுமையாகப் பாதிக்கும் என்று சங்கத்தலைவர் கமலக்கண்ணன் தெரிவித்துள்ளார். தரைக்கடை வியாபாரிகளுக்கு 10-க்கு 10 அளவில் திறந்த ஷெட்டுகள் வழங்க வேண்டும் என்றும் வலியுறுத்தியுள்ளனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🏢 திருச்சியில் காந்தி மார்க்கெட் இடமாற்றத்திற்கு எதிர்ப்பு - 3,000 வியாபாரிகளின் வாழ்வாதாரம் பாதிக்கும் என அச்சம்\n📍 இடம்: காந்தி மார்க்கெட், திருச்சி\n🗓️ நாள்: 28 டிசம்பர் 2026\n👮 நிலைமை: வியாபாரிகள் சங்கம் எதிர்ப்பு மற்றும் கோரிக்கை\n\n📰 முழு விவரம்:\nதிருச்சி காந்தி மார்க்கெட்டை பஞ்சப்பூருக்கு இடமாற்றம் செய்யும் திட்டத்திற்கு வியாபாரிகள் கடும் எதிர்ப்பு தெரிவித்துள்ளனர். பஞ்சப்பூரில் சுமார் ரூ.100 கோடி செலவில் புதிய மார்க்கெட் மற்றும் பேருந்து நிலையம் கட்டப்பட்டு, 70 முதல் 80 சதவீதப் பணிகள் முடிந்துள்ளன. 1947-ல் 928 கடைகளாக இருந்த காந்தி மார்க்கெட்டில் தற்போது தரைக்கடைகள் உட்பட சுமார் 3,000 கடைகள் உள்ளன. மார்க்கெட்டை இடமாற்றினால் தொழிலாளர்கள் மற்றும் கூலித் தொழிலாளர்களின் வாழ்வாதாரம் கடுமையாகப் பாதிக்கும் என்று வியாபாரிகள் முன்னேற்ற சங்கத் தலைவர் கமலக்கண்ணன் தெரிவித்துள்ளார். தரைக்கடை வியாபாரிகளுக்கு உழவர் சந்தை போல 10x10 அளவில் திறந்த ஷெட்டுகள் வழங்கி பாதுகாப்பளிக்க வேண்டும் என்று அவர்கள் கோரிக்கை விடுத்துள்ளனர்.\n\nTrichy Gandhi Market relocation issue Panchapur market updates | Trichy news\n📍 காந்தி மார்க்கெட், திருச்சி மாவட்டம் | 28 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #GandhiMarket #TrichyNews #திருச்சி",
-   "prompts": "Traders and workers move heavy gunny bags of vegetables and stack colorful produce crates inside the packed lanes of Gandhi Market in Trichy. The historic market complex features high tiled roofs and weathered archways in the background. Traders in casual shirts and dhotis, seen from behind, carry sacks of onions and vegetables while shoppers browse the bustling stalls. Goods autorickshaws and loaded two-wheelers are parked along the narrow passage. Sunlight filters through woven awnings creating strong contrast between light and shade. Vivid green, yellow, and red fresh vegetables fill the frame, capturing a lively, authentic market atmosphere. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up shot of stacks of wooden produce crates brimming with bright red tomatoes, green chillies, and large gunny sacks resting on the stone floor of a Gandhi Market stall. A traditional suspended metal weighing scale hangs in the center above the vegetable piles. In the blurred background, market sellers in dhotis operate their stalls under warm daylight. Crisp detail highlights the texture of the wooden crates, coarse jute sacks, and fresh agricultural produce with rich natural colors, emphasizing the commercial trade of the historic market. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide eye-level photograph of the exterior of the historic Gandhi Market in Trichy city. The broad market entrance arch and surrounding old multi-door shopfronts host busy morning trade. Dozens of two-wheelers, autorickshaws, and small goods trucks are parked near the street edge. Traders, shoppers, and pedestrians move around the market stalls, photographed from a distance and behind. Bright morning daylight illuminates the blue sky, green tree foliage, and vibrant red and yellow cloth awnings of the vegetable shops, presenting the full scale of the market community. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://tamil.indianexpress.com/tamilnadu/tamilnadu-trichy-gandhi-market-shifting-issue-traders-association-president-interview-12956643",
-   "published": "2026-12-28T15:00:05+05:30",
-   "verification": "DRAFT (gemini/gemini-3.6-flash) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): 1953 ('பல ஆண்டுகள் பழமையான பாரம்பரியம் கொண்ட காந்தி மார்க்கெட் 1953')",
-   "note": "free-model draft gemini/gemini-3.6-flash, 1 attempt(s), 1 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "auto_images": true
-  },
-  {
-   "tamil_headline": "திருச்சியை வறட்சி மாவட்டமாக அறிவிக்கக் கோரி ஆட்சியர் அலுவலகத்தில் 50-க்கும் மேற்பட்ட விவசாயிகள் தர்ணா",
-   "english_headline": "Over 50 farmers stage dharna at Trichy Collectorate wearing withered crops, demanding drought-hit status and relief",
-   "category": "Weather & Agriculture",
+   "tamil_headline": "திருச்சியில் விவசாயிகள் முற்றுகைப் போராட்டம்: கர்நாடக முதல்வர் வருகைக்கு எதிர்ப்பு",
+   "english_headline": "Farmers protest at Trichy Collectorate against Karnataka CM's visit to Pongal festival; demand drought relief",
+   "category": "Government & Services",
    "location": "Trichy Collectorate, Trichy district",
-   "importance": "High",
+   "importance": "Medium",
    "scope": "district",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "விவசாயிகள் தர்ணா",
-    "loc": "திருச்சி கலெக்டர் அலுவலகம்",
-    "hl1": "திருச்சியில் விவசாயிகள் தர்ணா போராட்டம்",
-    "hl2": "வறட்சி நிவாரணம் கோரி தர்ணா",
+    "cat": "விவசாயிகள் போராட்டம்",
+    "loc": "திருச்சி",
+    "hl1": "திருச்சியில் விவசாயிகள் முற்றுகை",
+    "hl2": "முதல்வர் வருகைக்கு எதிர்ப்பு",
     "slides": [
      {
       "title": "என்ன நடந்தது?",
       "lines": [
-       "திருச்சி கலெக்டர் அலுவலகத்தில் <b>50-க்கும் மேற்பட்ட</b>",
-       "கழுத்தில் காய்ந்த பயிர்களை அணிந்து கோஷம் எழுப்பினர்",
-       "போலீசார் தடுத்ததால் வாக்குவாதம் ஏற்பட்டது"
+       "திருச்சி மாவட்ட ஆட்சியர் அலுவலகத்தை",
+       "விவசாயிகள் முற்றுகையிட்டு போராட்டம்",
+       "நடத்தினர்"
       ]
      },
      {
-      "title": "போராட்டக் காரணம்",
+      "title": "எதிர்ப்பு ஏன்?",
       "lines": [
-       "தமிழக அரசு வறட்சி நிவாரண பட்டியலில் திருச்சியை புறக்கணித்தது",
-       "வடகிழக்கு பருவமழை பொய்த்ததால் பயிர்கள் காய்ந்து சேதம்",
-       "மேட்டூர் அணையில் இருந்து பாசனத்திற்கு தண்ணீர் கிடைக்கவில்லை"
+       "வெற்றி பொங்கல் விழாவிற்கு கர்நாடக முதல்வர்",
+       "வருவதை அனுமதிக்கக் கூடாது என எதிர்ப்பு",
+       "கருகிய பயிர்களை மாலையாக அணிந்தனர்"
       ]
      },
      {
       "title": "முக்கிய",
       "lines": [
-       "திருச்சியை வறட்சி மாவட்டமாக அரசாணையில் சேர்க்க வேண்டும்",
-       "பாதிக்கப்பட்ட விவசாயிகளுக்கு உரிய நிவாரணம் வழங்க வேண்டும்",
-       "விவசாய கூலி தொழிலாளர்களுக்கும் நிவாரணம் அளிக்க வேண்டும்"
+       "திருச்சியை வறட்சி மாவட்டமாக அறிவிக்க",
+       "ஏக்கருக்கு ரூ.30,000 நிவாரணம்",
+       "கூலித் தொழிலாளர்களுக்கு ரூ.10,000"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சி கலெக்டர் அலுவலகத்தில் விவசாயிகள் தர்ணா போராட்டம் நடத்தினர். 50-க்கும் மேற்பட்ட விவசாயிகள் கழுத்தில் காய்ந்த பயிர்களை அணிந்து மனு கொடுக்க வந்தனர். போலீசார் தடுத்து நிறுத்தியதால், கலெக்டர் அலுவலக வளாகத்தில் அமர்ந்து தர்ணாவில் ஈடுபட்டனர். பருவமழை பொய்த்ததாலும் மேட்டூர் நீர் கிடைக்காததாலும் திருச்சியில் பயிர்கள் காய்ந்து பாதிக்கப்பட்டுள்ளன. தமிழக அரசு பிற மாவட்டங்களுக்கு ரூபாய் 1000 நிவாரணம் வழங்கிய நிலையில், திருச்சி புறக்கணிக்கப்பட்டதாக விவசாயிகள் குற்றம் சாட்டினர். திருச்சியை வறட்சி மாவட்டமாக அறிவித்து நிவாரணம் வழங்க கோரிக்கை விடுத்தனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 திருச்சியில் காய்ந்த பயிர்களுடன் ஆட்சியர் அலுவலகத்தில் 50-க்கும் மேற்பட்ட விவசாயிகள் தர்ணா\n📍 இடம்: திருச்சி கலெக்டர் அலுவலகம்\n🗓️ நாள்: டிசம்பர் 28, 2026\n\n📰 முழு விவரம்:\nதிருச்சி மாவட்டத்தை வறட்சி மாவட்டமாக அறிவித்து நிவாரணம் வழங்கக் கோரி, திருச்சி கலெக்டர் அலுவலகத்தில் 50-க்கும் மேற்பட்ட விவசாயிகள் தர்ணா போராட்டத்தில் ஈடுபட்டனர். தமிழக அரசு பாதிக்கப்பட்ட பிற மாவட்டங்களுக்கு ரூபாய் 1000 நிவாரணம் வழங்க உத்தரவிட்ட நிலையில், திருச்சி மாவட்டம் புறக்கணிக்கப்பட்டது.\n\nகூட்டமைப்பு தலைவர் விவேகானந்தன் தலைமையில் திரண்ட விவசாயிகள், தங்களது கழுத்தில் காய்ந்த பயிர்களை அணிந்து மனு கொடுக்கச் சென்றனர். அப்போது போலீசார் தடுத்து நிறுத்தியதால் வாக்குவாதம் ஏற்பட்டு, கலெக்டர் அலுவலக வளாகத்தில் அமர்ந்து தர்ணாவில் ஈடுபட்டனர்.\nவடகிழக்கு பருவமழை பொய்த்ததாலும் மேட்டூர் அணை நீர் திறக்கப்படாததாலும் திருச்சியில் பயிர்கள் காய்ந்து சேதமடைந்துள்ளன. திருச்சியை வறட்சி பட்டியலின் அரசாணையில் சேர்த்து, விவசாயிகளுக்கும் கூலி தொழிலாளர்களுக்கும் உரிய நிவாரணம் வழங்க வேண்டும் என வலியுறுத்தினர்.\n👥 பங்கேற்பு: 50-க்கும் மேற்பட்ட விவசாயிகள்\n📢 கோரிக்கை: திருச்சியை வறட்சி மாவட்டமாக அறிவிக்க வலியுறுத்தல்\nFarmers protest at Trichy Collectorate demanding drought relief | Trichy news\n📍 திருச்சி கலெக்டர் அலுவலகம், திருச்சி மாவட்டம் | 28 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyCollectorate #FarmersProtest #திருச்சி",
-   "prompts": "A group of over fifty farmers sitting on the ground in a dharna protest outside the main entrance of the Trichy Collectorate building, wearing bundles of withered yellow-brown paddy stalks draped around their necks. The prominent multi-storey government collectorate office stands in the background under clear daylight. A line of Tamil Nadu police officers in khaki uniforms stand at a distance guarding the gate, facing away from the camera. The farmers in white and light-coloured dhotis are seen from behind and side angles. The scene has crisp sunlight, rich natural tones, strong shadows, and a serious civic atmosphere. Shot on a professional 35mm lens at eye level, centered for a clean 9:16 crop. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA detailed close-up shot focusing on the rough texture of dry, withered brown-yellow paddy stalks draped around a farmer's shoulders over a simple white shirt at the Trichy Collectorate premises. The farmer's hands hold a folded paper petition. In the soft-focus background, the khaki sleeves of a police officer and the warm stone walls of the collectorate building are visible. Bright daylight highlights the brittle, dried stalks with crisp texture and deep contrast, emphasizing the drought impact. Shot with a professional macro lens, eye level, maintaining a solemn and respectful mood. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle landscape shot of the Trichy Collectorate compound showing over fifty farmers gathered on the paved courtyard in front of the main government building. Groups of farmers wearing withered crop garlands are seen from behind near the portico entrance, while police personnel in khaki monitor the area from the sides. The architectural facade of the collectorate with green trees surrounding the compound creates a recognizable local context. Warm midday sun fills the frame, casting sharp shadows on the paved ground. Shot on a 24mm wide-angle lens from a slightly elevated perspective. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://tamil.indianexpress.com/tamilnadu/tamilnadu-trichy-farmers-protest-against-tamilnadu-government-update-in-tamil-12956927",
-   "published": "2026-12-28T15:41:52+05:30",
-   "verification": "DRAFT (gemini/gemini-3.6-flash + repair gemini/gemini-3.1-flash-lite) - fact-check: no problems found",
-   "note": "free-model draft gemini/gemini-3.6-flash + repair gemini/gemini-3.1-flash-lite, 1 attempt(s), 0 validator problem(s)",
+   "reel_script": "திருச்சியில் கர்நாடக முதல்வர் வருகைக்கு எதிர்ப்பு தெரிவித்து விவசாயிகள் ஆட்சியர் அலுவலகத்தை முற்றுகையிட்டனர். தமிழக அரசின் வெற்றி பொங்கல் விழாவிற்கு கர்நாடக முதல்வர் வருவதை அனுமதிக்கக் கூடாது என விவசாயிகள் சங்கக் கூட்டமைப்பினர் வலியுறுத்தினர். கருகிய பயிர்களை மாலையாக அணிந்து போராட்டத்தில் ஈடுபட்ட அவர்கள், திருச்சியை வறட்சி மாவட்டமாக அறிவிக்கக் கோரினர். ஏக்கருக்கு 30,000 ரூபாய் நிவாரணமும், விவசாயக் கூலித் தொழிலாளர்களுக்கு 10,000 ரூபாய் வழங்கவும் கோரிக்கை விடுத்தனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 திருச்சியில் விவசாயிகள் முற்றுகைப் போராட்டம்: கர்நாடக முதல்வர் வருகைக்கு எதிர்ப்பு\n📍 இடம்: மாவட்ட ஆட்சியர் அலுவலகம், திருச்சி\n🗓️ நாள்: டிசம்பர் 28, 2026\n\n📰 முழு விவரம்:\nதமிழக அரசின் வெற்றி பொங்கல் விழாவிற்கு கர்நாடக முதல்வர் வருவதைக் கண்டித்து திருச்சியில் விவசாயிகள் சங்கக் கூட்டமைப்பினர் போராட்டம் நடத்தினர். காவிரி நீரைத் திறக்காத கர்நாடக முதல்வர் தமிழகம் வருவதை அனுமதிக்கக் கூடாது என அவர்கள் வலியுறுத்தினர். கருகிய பயிர்களை மாலையாக அணிந்து கொண்டு திருச்சி மாவட்ட ஆட்சியர் அலுவலகத்தை விவசாயிகள் முற்றுகையிட்டனர்.\n\n🌾 கோரிக்கைகள்:\n1. திருச்சி மாவட்டத்தை வறட்சி மாவட்டமாக அறிவிக்க வேண்டும்.\n2. பாதிக்கப்பட்ட விவசாயிகளுக்கு ஏக்கருக்கு ரூ.30,000 நிவாரணம் வழங்க வேண்டும்.\n3. விவசாயக் கூலித் தொழிலாளர்களுக்கு ரேஷன் கார்டு அடிப்படையில் ரூ.10,000 வழங்க வேண்டும்.\nTrichy farmers protest against Karnataka CM visit | Trichy news\n📍 Trichy Collectorate, Trichy | 29 December 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #FarmersProtest #CauveryIssue #திருச்சி",
+   "prompts": "A group of farmers stands in a protest line in front of the main entrance of the Trichy District Collectorate. Each farmer is wearing a thick garland made of dried, brown, withered paddy stalks over their white shirts and green towels. They are seen from a side-profile and behind, some with raised arms. The large, multi-storey government building with its white and ochre walls serves as the backdrop. The scene is captured in the bright morning sun with sharp shadows and vivid colors of the farmers' traditional attire against the parched brown of the crop garlands. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA detailed close-up shot focuses on the garlands of withered, brittle, and sun-bleached brown crops draped over the shoulder of a protester. The camera captures the crisp detail of the dried grain heads and parched stalks, symbolizing the drought. In the soft-focus background, the khaki uniform of a Tamil Nadu police officer and the stone pillars of the Trichy Collectorate are visible. The lighting is warm and natural, emphasizing the texture of the dead plants and the gravity of the farmers' demands. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle shot of the Trichy District Collectorate campus showing the scale of the protest. The main government office building is centered in the frame, with its characteristic architectural portico. In the foreground, a large gathering of farmers in white dhotis and green shawls is clustered near the gate, facing the building. A few police personnel in khaki stand at a distance near the entrance. The sky is a deep, clear blue with a few scattered clouds. The mood is calm but firm, with high dynamic range bringing out the rich colors of the trees and the architectural details of the government site. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamalar.com/news/tamil-nadu-news/farmers-protest-in-trichy-against-karnataka-cm-s-visit/4416050",
+   "published": "2026-12-28T22:32:05+05:30",
+   "verification": "DRAFT (gemini/gemini-3-flash-preview + repair gemini/gemini-3.1-flash-lite) - fact-check: no problems found",
+   "note": "free-model draft gemini/gemini-3-flash-preview + repair gemini/gemini-3.1-flash-lite, 1 attempt(s), 0 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "auto_images": true
   },
   {
-   "tamil_headline": "திருச்சி பிராட்டியூரில் கவிக்கோ அப்துல் ரகுமான் விழா: 2 ஆய்வுத் தொகுப்புகள், இதழ் வெளியீடு",
-   "english_headline": "Kavikko Abdul Rahman event in Pirattiyur, Trichy: 2 research compendiums and journal released, awards presented",
-   "category": "Temples & Events",
-   "location": "Pirattiyur, Trichy district",
+   "tamil_headline": "திருச்சியை வறட்சி பாதித்த மாவட்டமாக அறிவிக்க வேண்டும்: மணப்பாறையில் காதர் மொகிதீன் வலியுறுத்தல்",
+   "english_headline": "Declare Trichy as drought-affected district: IUML leader KM Kader Mohideen's demand in Manapparai",
+   "category": "Government & Services",
+   "location": "Manapparai, Trichy district",
    "importance": "Medium",
-   "scope": "local",
+   "scope": "district",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "கவிக்கோ விழா",
-    "loc": "பிராட்டியூர், திருச்சி",
-    "hl1": "திருச்சியில் கவிக்கோ விழா",
-    "hl2": "2 ஆய்வு தொகுப்புகள் வெளியீடு",
+    "cat": "கோரிக்கை",
+    "loc": "புத்தாநத்தம், மணப்பாறை",
+    "hl1": "திருச்சியை வறட்சி அறிவிக்கக் கோரிக்கை",
+    "hl2": "மணப்பாறையில் காதர் மொகிதீன்",
     "slides": [
      {
-      "title": "எங்கு நடந்தது?",
+      "title": "வறட்சி நிவாரணம்",
       "lines": [
-       "திருச்சி பிராட்டியூர் அரங்கில் நடந்தது",
-       "கவிக்கோ அப்துல் ரகுமான் விழா",
-       "இளைஞர்களிடம் கவிதைகளைக் கொண்டு சேர்க்க முயற்சி"
+       "திருச்சியை வறட்சி பாதித்த மாவட்டமாக அறிவிக்க வேண்டும்",
+       "பாதிக்கப்பட்ட விவசாயிகளுக்கு உரிய நிவாரணம் வழங்கக் கோரிக்கை",
+       "மணப்பாறையில் <b>காதர் மொகிதீன்</b> செய்தியாளர்களிடம் பேட்டி"
       ]
      },
      {
-      "title": "வெளியீடு & விருது",
+      "title": "முக்கிய கருத்துகள்",
       "lines": [
-       "<b>2 ஆய்வு தொகுப்புகள்</b> வெளியிடப்பட்டன",
-       "கவி முற்றம் ஆய்வு இதழ் வெளியீடு",
-       "பிருந்தா சாரதி, இளம்பரிதிக்கு விருது"
+       "அதிமுகவில் இருந்து பிரிந்தவர்கள் மீண்டும் இணைய வேண்டும்",
+       "எடப்பாடி பழனிசாமியின் கருத்தை வரவேற்பதாகத் தகவல்",
+       "எதிர்க்கட்சிகள் குறைகளைச் சொல்வது அவர்களின் கடமை"
       ]
      },
      {
-      "title": "விழா விவரம்",
+      "title": "பிற தகவல்கள்",
       "lines": [
-       "சௌமா இராஜரத்தினம் தலைமையில் நடைபெற்றது",
-       "காவிரி கவித்தமிழ் முற்றத்தின் <b>25ஆவது நிகழ்வு</b>",
-       "போட்டிகளில் வென்றோருக்குப் பரிசுகள்"
+       "மணப்பாறை புத்தாநத்தம் பகுதியில் திருமண விழாவில் பங்கேற்பு",
+       "நடிகர் விமலை நேரில் சந்தித்து வாழ்த்தியதாகத் தகவல்",
+       "மேகதாது விவகாரத்தில் அரசு எடுக்கும் முடிவை வரவேற்போம்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சி பிராட்டியூரில் நடைபெற்ற கவிக்கோ அப்துல் ரகுமான் விழாவில் 2 ஆய்வுத் தொகுப்புகள் வெளியிடப்பட்டன. இளைஞர்களிடம் கவிக்கோவின் படைப்புகளைக் கொண்டு சேர்க்கும் நோக்கில் திருச்சி காவிரி கவித்தமிழ் முற்றம் இதனை நடத்தியது. எழுத்தாளர் சங்கக் கௌரவத் தலைவர் சௌமா இராஜரத்தினம் தலைமையில் நடைபெற்ற விழாவில் கவி முற்றம் இதழ் வெளியிடப்பட்டது. இயக்குநர் பிருந்தா சாரதி, பதிப்பாளர் இளம்பரிதி ஆகியோருக்கு கவிக்கோவின் ஞான நிழல் விருது வழங்கப்பட்டது. காவிரி கவித்தமிழ் முற்றம் அமைப்பின் 25ஆவது நிகழ்வாக இந்த விழா நிறைவடைந்தது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "✨ திருச்சியில் கவிக்கோ அப்துல் ரகுமான் விழா: 2 ஆய்வுத் தொகுப்புகள் வெளியீடு\n📍 இடம்: பிராட்டியூர், திருச்சி மாவட்டம்\n🗓️ நிகழ்வு: கவிக்கோ அப்துல் ரகுமான் விழா\n\n📰 முழு விவரம்:\nகவிக்கோ அப்துல் ரகுமானின் படைப்புகளை இளைஞர்கள் வாசித்து பயன்பெற வேண்டும் என்ற நோக்கில் 'கவிக்கோ - ஞானத்தால் நிறைந்த வானம்' விழா திருச்சி பிராட்டியூர் தமிழக ஆயரவையின் பொதுநிலையினர் பணிக்குழு அரங்கில் நடைபெற்றது. திருச்சி மாவட்ட எழுத்தாளர் சங்க கௌரவத் தலைவர் சௌமா இராஜரத்தினம் தலைமையில் நடைபெற்ற விழாவை, செயின்ட் ஜோசப் கல்லூரி அதிபர் பவுல்ராஜ் மைக்கேல் தொடங்கி வைத்தார். விழாவில் 83 ஆய்வுக் கட்டுரைகள் கொண்ட 2 ஆய்வுத் தொகுப்புகளும், கவி முற்றம் ஆய்வு இதழும் வெளியிடப்பட்டன. இயக்குநர் பிருந்தா சாரதி, பதிப்பாளர் ப.இளம்பரிதி ஆகியோருக்கு 'கவிக்கோவின் ஞான நிழல்' விருது வழங்கப்பட்டது. திருச்சிராப்பள்ளியில் காவிரி கவித்தமிழ் முற்றம் 24 வெவ்வேறு அமர்வுகளை நடத்தி, 25ஆவது நிகழ்வை நிறைவு செய்தது. கவிக்கோவை இளைஞர்களிடம் கொண்டு செல்லும் இந்த முயற்சி அவர் குறித்து பேசிப் பேசி பழக வேண்டும் என்ற உயரிய நோக்கத்தில் அமைந்தது.\n\n🎖️ விருது: 'கவிக்கோவின் ஞான நிழல்' விருது\n📚 வெளியீடு: 2 ஆய்வுத் தொகுப்புகள் & இதழ்\nKavikko Abdul Rahman event Pirattiyur Trichy | Trichy news\n📍 பிராட்டியூர், திருச்சி மாவட்டம் | 28 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Pirattiyur #TrichyNews #திருச்சி",
-   "prompts": "Dignitaries on stage release bound research compendium volumes by holding them up jointly toward the hall. The event takes place inside a spacious auditorium in Pirattiyur, Trichy, decorated with warm wooden wall paneling and potted green plants. A row of dignitaries, including men in traditional white veshti-shirts and women in elegant silk sarees, stand together on stage, holding up hardcover books with their backs partially facing the camera. On the podium stand silver microphones and floral arrangements. The indoor venue is bathed in bright, warm golden stage lighting. Rich, natural colors fill the frame—deep maroon and golden sarees, crisp white garments, and vibrant green foliage—creating a grand academic atmosphere. Shot on a professional DSLR, 35mm lens at eye level, keeping the group center-framed. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA detailed close-up shot shows two thick, newly released hardcover research compendiums and polished brass award trophies neatly placed on a draped table. Located on the side of the stage in the Pirattiyur auditorium in Trichy, the wooden surface is covered with a maroon velvet cloth. An organizer's hands in traditional attire gently align the glossy book covers next to framed award plaques and fresh flower petals. Soft spotlighting creates crisp highlights on the golden metallic trophies and smooth book edges. The colors are rich and vibrant, featuring deep reds, polished brass gold, and white floral accents in a dignified setting. Shot on a professional DSLR, 50mm close-up lens, eye level, focusing sharply on the books and awards with a gently blurred background. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle view from the rear of the auditorium captures the seated audience watching the ongoing literary event on the main stage. The scene is set inside the Tamil Nadu Bishops' Council Lay Apostolate Commission auditorium in Pirattiyur, Trichy, featuring rows of neatly arranged cushioned chairs. Audience members, including students and literature enthusiasts in colorful casual and traditional attire, are seated facing forward, seen entirely from behind. In the distance, the brightly lit stage shows dignitaries seated at a long draped table with microphones. Bright ambient ceiling lights illuminate the spacious hall, balanced with warm stage spots. The mood is orderly, grand, and respectful. Shot on a professional DSLR, wide-angle lens, slightly high perspective from the back aisle. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.vikatan.com/literature/grand-event-for-kaviko-abdul-rahman-in-trichy-marks-25-month-series-finale",
-   "published": "2026-12-28T09:01:33Z",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: caption talks about the article instead of the news (கட்டுரை) - if the article has no real news, return an empty reel_script; known issue meta_article: caption talks about the article instead of the news ('கட்டுரை') - rewrite so it does not happen again",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 2 attempt(s), 2 validator problem(s)",
+   "reel_script": "திருச்சி மாவட்டத்தை வறட்சி பாதித்த மாவட்டமாக அறிவிக்க வேண்டும் என மணப்பாறையில் காதர் மொகிதீன் வலியுறுத்தியுள்ளார். இந்திய யூனியன் முஸ்லிம் லீக் தேசிய தலைவர் காதர் மொகிதீன், டிசம்பர் 28ஆம் தேதி மணப்பாறை அருகே புத்தாநத்தத்தில் நடைபெற்ற திருமண விழாவில் பங்கேற்றார். பின்னர் செய்தியாளர்களிடம் பேசிய அவர், தமிழகத்தில் வறட்சியால் பாதிக்கப்பட்ட மாவட்டங்களுக்கு நிவாரணம் வழங்கப்படும் நிலையில், திருச்சியையும் அதில் சேர்க்க வேண்டும் எனக் கேட்டுக்கொண்டார். பாதிக்கப்பட்ட அனைத்து விவசாயிகளுக்கும் அரசு உரிய உதவி செய்யும் என நம்புவதாகவும் அவர் தெரிவித்தார். மேலும், அதிமுகவில் இருந்து பிரிந்து சென்றவர்கள் மீண்டும் இணைய வேண்டும் என்ற எடப்பாடி பழனிசாமியின் கருத்தை வரவேற்பதாகக் கூறினார். மேகதாது அணை விவகாரத்தில் தமிழக அரசு எடுக்கும் முடிவை ஆதரிப்போம் என்றும் அவர் தெரிவித்தார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🌾 திருச்சியை வறட்சி பாதித்த மாவட்டமாக அறிவிக்க மணப்பாறையில் கோரிக்கை\n📍 இடம்: புத்தாநத்தம், மணப்பாறை, திருச்சி மாவட்டம்\n🗓️ நாள்: டிசம்பர் 28, 2026\nℹ️ மக்கள் கவனத்திற்கு: வறட்சி நிவாரணம் தொடர்பாகத் திருச்சி மாவட்டத்தைச் சேர்க்கக் கோரிக்கை விடுக்கப்பட்டுள்ளது.\n\n📰 முழு விவரம்:\nதிருச்சி மாவட்டம் மணப்பாறை அருகே புத்தாநத்தத்தில் நடைபெற்ற திருமண விழாவில் இந்திய யூனியன் முஸ்லிம் லீக் தேசிய தலைவர் பேராசிரியர் கே. எம். காதர் மொகிதீன் பங்கேற்றார். பின்னர் செய்தியாளர்களிடம் பேசிய அவர், தமிழக அரசு வறட்சியால் பாதிக்கப்பட்ட மாவட்டங்களுக்கு நிவாரணம் அறிவித்துள்ள நிலையில், திருச்சி மாவட்டத்தையும் வறட்சி பாதித்த மாவட்டமாகச் சேர்த்து அறிவிக்க வேண்டும் எனத் தமிழக முதல்வருக்குக் கோரிக்கை விடுத்தார். பாதிக்கப்பட்ட அனைத்து விவசாயிகளுக்கும் அரசு உரிய உதவி செய்யும் என நம்புவதாகவும் அவர் தெரிவித்தார்.\n\nஅதிமுக பொதுக்குழுவில் எடப்பாடி பழனிசாமி விடுத்த அழைப்பு குறித்துப் பேசிய அவர், பிரிந்து சென்றவர்கள் மீண்டும் இணைய வேண்டும் என்ற கருத்து வரவேற்கத்தக்கது என்றார். மேலும், மேகதாது அணை விவகாரத்தில் அரசு எடுக்கும் எந்த முடிவையும் வரவேற்போம் என்றும் அவர் கூறினார்.\nKader Mohideen demand to declare Trichy as drought affected district | Trichy news\n📍 Manapparai, Trichy | 28 December 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Manapparai #விவசாயம் #TrichyNews #திருச்சி",
+   "prompts": "A senior political leader in a crisp white kurta and a white prayer cap stands at the entrance of a decorated marriage hall in Manapparai, addressing a group of reporters. The reporters, seen from behind, hold out several microphones with colorful foam covers towards him. The background shows the ornate pillars of the hall draped with fresh yellow and orange marigold garlands. The scene is set in the bright morning sun, creating sharp shadows on the tiled floor. The mood is serious and official, with vivid colors from the floral decorations and the clear blue sky visible in the corner of the frame. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA detailed close-up shot of the parched, cracked red soil in an agricultural field on the outskirts of Manapparai, symbolizing the drought demand. The earth is split into deep, jagged hexagonal patterns due to extreme dryness. A few withered, brown remnants of a groundnut crop are scattered across the thirsty ground. The lighting is harsh midday sun, emphasizing the texture and depth of the cracks in the soil. The colors are earthy reds and dusty greys, captured with a professional DSLR to show every grain of sand and the severity of the water shortage. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle shot of the dry agricultural landscape in the Manapparai region under a vast, clear sky. In the foreground, the barren fields stretch out, devoid of green crops, with a few thorny bushes scattered around. In the far distance, the characteristic rocky hills of the Trichy district rise against the horizon. A small group of farmers in simple dhotis and shirts are seen from a distance, walking across the dry land. The light is the warm glow of the late afternoon, casting long shadows across the fields. The composition is clean and expansive, highlighting the scale of the drought-affected area. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://tamil.indianexpress.com/tamilnadu/trichy-drought-affected-district-demand-kader-mohideen-12958377",
+   "published": "2026-12-28T23:51:43+05:30",
+   "verification": "DRAFT (gemini/gemini-3-flash-preview) - NOT CLEAN, held from posting - problems: reel_script has 90 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block); sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences; caption needs 5 hashtags (Instagram max), has 6",
+   "note": "free-model draft gemini/gemini-3-flash-preview, 1 attempt(s), 3 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261228/1eecadb395f650a4.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261228/ec3866828dae72c0.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261228/9f853e02cc9bfcb2.jpg#ai"
+   ]
+  },
+  {
+   "tamil_headline": "திருச்சி கோவில்களில் வி.ஐ.பி. தரிசன அத்துமீறல்: புத்தாண்டு நாளில் கட்டுப்பாடு விதிக்க பக்தர்கள் கோரிக்கை",
+   "english_headline": "Devotees in Trichy demand end to VIP darshan misuse by officials and politicians during New Year celebrations",
+   "category": "Temples & Events",
+   "location": "Trichy city, Trichy district",
+   "importance": "Medium",
+   "scope": "district",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "கோவில் செய்தி",
+    "loc": "திருச்சி",
+    "hl1": "கோவில்களில் வி.ஐ.பி. அத்துமீறல்",
+    "hl2": "புத்தாண்டு கட்டுப்பாடு",
+    "slides": [
+     {
+      "title": "புத்தாண்டு தரிசனம்",
+      "lines": [
+       "ஜனவரி 1 புத்தாண்டு அன்று கோவில்களில் அதிக கூட்டம்",
+       "வி.ஐ.பி. தரிசனத்தால் பக்தர்கள் பாதிப்பு",
+       "அத்துமீறலைத் தடுக்க பக்தர்கள் கோரிக்கை"
+      ]
+     },
+     {
+      "title": "யார் அத்துமீறல்?",
+      "lines": [
+       "அரசு அதிகாரிகள், போலீசார், அரசியல்வாதிகள்",
+       "குறுக்கு வழியில் தரிசனத்திற்கு அழைத்துச் செல்லுதல்",
+       "பொது வரிசையில் காத்திருப்போர் அவதி"
+      ]
+     },
+     {
+      "title": "பக்தர்கள் கோரிக்கை",
+      "lines": [
+       "வி.ஐ.பி. தரிசனத்திற்கு குறிப்பிட்ட நேரம் ஒதுக்கீடு",
+       "டி.ஜி.பி. அலுவலகம் உரிய உத்தரவு பிறப்பிக்க வேண்டும்",
+       "அறநிலையத்துறை அமைச்சர் நடவடிக்கை எடுக்க எதிர்பார்ப்பு"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "திருச்சி கோவில்களில் புத்தாண்டு நாளில் வி.ஐ.பி. தரிசன அத்துமீறல்களைத் தடுக்க வேண்டும் என பக்தர்கள் கோரிக்கை விடுத்துள்ளனர். ஜனவரி 1ஆம் தேதி ஆங்கில புத்தாண்டு அன்று கோவில்களில் கட்டுக்கடங்காத கூட்டம் திரளும். இந்த நேரத்தில் அரசு அதிகாரிகள், போலீசார் மற்றும் அரசியல்வாதிகள் குறுக்கு வழியில் தரிசனத்திற்குச் செல்வதாகப் புகார்கள் எழுந்துள்ளன. போலீசார் அழைத்து வரும் நபர்களுக்குச் சிறப்பு கவனிப்பு வழங்கக் கோவில் ஊழியர்களுக்கு நெருக்கடி தரப்படுவதாகக் கூறப்படுகிறது. இதனால் பல மணி நேரம் வரிசையில் காத்திருக்கும் சாதாரண பக்தர்கள் பெரும் சிரமத்திற்கு ஆளாகின்றனர். வி.ஐ.பி. தரிசனத்திற்கு என்று குறிப்பிட்ட நேரத்தை மட்டும் ஒதுக்க வேண்டும் எனப் பக்தர்கள் வலியுறுத்தியுள்ளனர். இது தொடர்பாக டி.ஜி.பி. அலுவலகம் மற்றும் அறநிலையத்துறை அமைச்சர் உரிய நடவடிக்கை எடுக்க வேண்டும் என எதிர்பார்க்கப்படுகிறது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 திருச்சி கோவில்களில் வி.ஐ.பி. தரிசன அத்துமீறல்: புத்தாண்டு நாளில் கட்டுப்பாடு விதிக்க பக்தர்கள் கோரிக்கை\n📍 இடம்: திருச்சி மாவட்ட கோவில்கள்\n🗓️ நாள்: ஜனவரி 1 (ஆங்கில புத்தாண்டு)\nℹ️ மக்கள் கவனத்திற்கு: வி.ஐ.பி. தரிசன முறைகேடுகளைத் தடுக்க அறநிலையத்துறை நடவடிக்கை எடுக்கப் பக்தர்கள் எதிர்பார்ப்பு.\n\n📰 முழு விவரம்:\nஆங்கில புத்தாண்டு போன்ற விசேஷ நாட்களில், திருச்சி உள்ளிட்ட மாவட்டங்களில் உள்ள கோவில்களில் அரசு அதிகாரிகள், போலீசார் மற்றும் அரசியல்வாதிகள் 'ஸ்பெஷல் கவனிப்பு' என்ற பெயரில் அத்துமீறுவதாகப் புகார்கள் எழுந்துள்ளன. இதனால் பொது வரிசையில் பல மணி நேரம் காத்திருக்கும் பக்தர்களுக்கு இடையூறு ஏற்படுகிறது. குறிப்பாக, போலீசார் அழைத்து வரும் நபர்களுக்குச் சிறப்பு கவனிப்பு மற்றும் பிரசாதம் வழங்க நெருக்கடி தரப்படுவதாகக் கோவில் ஊழியர்கள் தரப்பில் கூறப்படுகிறது. எனவே, வி.ஐ.பி. தரிசனத்திற்குத் தனி நேரத்தை ஒதுக்க வேண்டும் என்றும், டி.ஜி.பி. அலுவலகம் இது குறித்து உரிய உத்தரவு பிறப்பிக்க வேண்டும் என்றும் பக்தர்கள் கோரிக்கை விடுத்துள்ளனர்.\n\nTrichy temple VIP darshan complaints New Year | Trichy news\n📍 Trichy city, Trichy district | 29 December 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Srirangam #TempleNews #திருச்சி",
+   "prompts": "A massive, winding queue of devotees stands between steel barricades leading towards the temple entrance. The scene is set at the Srirangam Ranganathaswamy Temple in Trichy, with the towering, colourful Rajagopuram visible in the background against a clear deep-blue sky. Hundreds of devotees, including women in bright silk sarees and men in white dhotis or shirts, are seen from behind, waiting patiently in the long line. A few police officers in khaki uniforms stand at intervals along the barricades to manage the crowd. The morning sun is bright, casting long shadows and highlighting the intricate carvings of the temple architecture. The mood is vibrant and spiritual, with rich, natural colours and crisp details on the temple stones and the devotees' clothing. The camera is at eye level, making the long line of people the central subject. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up shot focuses on a side entrance gate made of ornate wood and brass, where a police officer in khaki is seen from behind directing a small group of people away from the main queue. The setting is the stone-carved corridor of a major Trichy temple, featuring heavy granite pillars and traditional oil lamps. In the background, the blurred forms of the main crowd in the general queue can be seen through the pillars. The lighting is soft and warm, filtering through the temple's open-air structure, creating a high dynamic range between the dark stone and the bright sunlight outside. The focus is sharp on the textures of the stone and the police uniform, illustrating the 'special entry' process mentioned in the news. The frame is simple, with the side gate positioned prominently to tell the story of VIP access. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle shot captures the entire temple courtyard filled with thousands of devotees during the New Year celebrations. The photograph is taken from a slightly high angle at the base of the Rockfort temple in Trichy, showing the massive rock face and the temple structures. Large groups of people are seen from a distance, moving through designated pathways marked by ropes and metal pipes. Several police personnel in khaki are stationed at various points, overseeing the movement. The sky is a brilliant blue with a few white clouds, and the golden-hour light of the morning makes the red and yellow colours of the temple flags and people's clothing pop. The mood is busy and festive but respectful. The camera uses a 35mm lens to capture the scale of the crowd and the grandeur of the Trichy landmark, keeping the main temple structure central in the frame. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamalar.com/news/tamil-nadu-news/trespassing-by-officers-police-politicians-in-temples-on-special-day-should-be-stopped-demand-to-the-department-of-charitable-endowments-devotees/4415912",
+   "published": "2026-12-28T20:34:04+05:30",
+   "verification": "DRAFT (gemini/gemini-3-flash-preview) - NOT CLEAN, held from posting - problems: reel_script has 90 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block); hl1 (the first headline on screen) must name the place 'திருச்சி', e.g. 'திருச்சி: ...' or 'திருச்சி-இல் ...' - viewers share news of their own area; caption misses facts of the article (put every one in 📰 முழு விவரம்): 24 ('குறிப்பாக, விடுமுறை நாட்களில் திருப்பதி, சபரிமலையில், 24 – 4'); 40 ('குறிப்பாக, விடுமுறை நாட்களில் திருப்பதி, சபரிமலையில், 24 – 4'); 10 ('ஆனால், கோவில் வருமானத்தில் 10 சதவீதம் மட்டுமே பக்தர்களுக்காக'); 10 ('அதே வேளையில், அரசு ஊழியர்கள், உள்ளூர் அரசியல்வாதிகள், போலீஸ்')",
+   "note": "free-model draft gemini/gemini-3-flash-preview, 1 attempt(s), 3 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "auto_images": true
+  },
+  {
+   "tamil_headline": "மணப்பாறை எம்.எல்.ஏ - தமிழர் தேசம் கட்சி நிர்வாகி மாறி போலீசில் புகார்: வையம்பட்டியில் பரபரப்பு",
+   "english_headline": "Manapparai MLA and Tamilar Desam Party secretary file mutual police complaints in Vaiyampatti over poster dispute",
+   "category": "Crime & Safety",
+   "location": "Vaiyampatti, Manapparai taluk, Trichy district",
+   "importance": "Medium",
+   "scope": "local",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "அரசியல் மோதல்",
+    "loc": "வையம்பட்டி, மணப்பாறை",
+    "hl1": "மணப்பாறை எம்.எல்.ஏ மீது போலீசில் புகார்",
+    "hl2": "வையம்பட்டியில் பரபரப்பு",
+    "slides": [
+     {
+      "title": "என்ன நடந்தது?",
+      "lines": [
+       "வையம்பட்டியில் போஸ்டர் கிழித்த விவகாரத்தில் மோதல்",
+       "எம்.எல்.ஏ <b>கதிரவன்</b>, நிர்வாகி <b>துரைராஜ்</b> மாறி புகார்",
+       "டிசம்பர் 27ஆம் தேதி இரவு போலீசில் புகார் அளிப்பு"
+      ]
+     },
+     {
+      "title": "யார் மீது புகார்?",
+      "lines": [
+       "குமரப்பட்டி சாலைக்கு <b>ரூ.40 லட்சம்</b> நிதி ஒதுக்கியதற்கு நன்றி",
+       "ஒட்டப்பட்ட போஸ்டர்கள் கிழிக்கப்பட்டதாகக் குற்றச்சாட்டு",
+       "தவெக பிரமுகர் மகன் போஸ்டரை கிழித்ததாகத் தகவல்"
+      ]
+     },
+     {
+      "title": "போலீஸ் விசாரணை",
+      "lines": [
+       "எம்.எல்.ஏ தன்னைத் தாக்கி கொலை மிரட்டல் விடுத்ததாகப் புகார்",
+       "தன் பெயருக்கு அவதூறு பரப்புவதாக எம்.எல்.ஏ புகார்",
+       "வையம்பட்டி போலீசார் விசாரணை நடத்தி வருகின்றனர்"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "வையம்பட்டியில் மணப்பாறை எம்.எல்.ஏ கதிரவன் மற்றும் தமிழர் தேசம் கட்சி நிர்வாகி துரைராஜ் மாறி போலீசில் புகார் அளித்துள்ளனர். குமரப்பட்டி சாலை அமைக்க 40 லட்சம் ரூபாய் நிதி ஒதுக்கப்பட்டதற்கு நன்றி தெரிவித்து ஒட்டப்பட்ட போஸ்டர்கள் கிழிக்கப்பட்ட விவகாரத்தில் இந்த மோதல் ஏற்பட்டுள்ளது. எம்.எல்.ஏ கதிரவன் மற்றும் அவரது ஆதரவாளர்கள் தன்னைத் தாக்கி கொலை மிரட்டல் விடுத்ததாக மாவட்ட செயலர் துரைராஜ் புகார் அளித்துள்ளார். அதேபோல், தன் பெயருக்கு அவதூறு விளைவிப்பதாக துரைராஜ் மீது எம்.எல்.ஏ கதிரவனும் டிசம்பர் 27ஆம் தேதி இரவு வையம்பட்டி போலீசில் புகார் கொடுத்துள்ளார். இந்தச் சம்பவம் குறித்து போலீசார் விசாரணை நடத்தி வருகின்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 வையம்பட்டியில் பரபரப்பு: மணப்பாறை எம்.எல்.ஏ மற்றும் தமிழர் தேசம் கட்சி நிர்வாகி மாறி புகார்\n📍 இடம்: வையம்பட்டி, மணப்பாறை\n🗓️ நாள்: டிசம்பர் 27 (புகார் அளிக்கப்பட்ட நாள்)\n👮 நடவடிக்கை: போலீசார் விசாரணை\n\n📰 முழு விவரம்:\nதிருச்சி மாவட்டம் வையம்பட்டி அருகே குமரப்பட்டி – மீனாட்சியூர் சாலை அமைக்க 40 லட்சம் ரூபாய் நிதி ஒதுக்கப்பட்டது. இதற்கு நன்றி தெரிவித்து தமிழர் தேசம் கட்சியினர் ஒட்டிய போஸ்டர்கள் கிழிக்கப்பட்ட விவகாரத்தில் மோதல் வெடித்துள்ளது.\nதவெக பிரமுகர் ஒருவரின் மகன் போஸ்டர்களை கிழித்ததாகவும், இதற்கு எம்.எல்.ஏ கதிரவன் தான் காரணம் என்றும் தமிழர் தேசம் கட்சியினர் குற்றம் சாட்டினர். இந்நிலையில், டிசம்பர் 27ஆம் தேதி இரவு வையம்பட்டி போலீசில் இரு தரப்பும் புகார் அளித்துள்ளனர்.\nஎம்.எல்.ஏ கதிரவன் மற்றும் அவரது ஆதரவாளர்கள் தன்னைத் தாக்கி கொலை மிரட்டல் விடுத்ததாக மாவட்ட செயலர் துரைராஜ் புகாரில் கூறியுள்ளார். தன் பெயருக்கு அவதூறு பரப்புவதாக துரைராஜ் மீது எம்.எல்.ஏ கதிரவனும் புகார் அளித்துள்ளார். இந்தச் சம்பவம் குறித்து போலீசார் விசாரணை நடத்தி வருகின்றனர்.\n\nManapparai MLA Kathiravan TVK and Tamilar Desam Party Durairaj mutual police complaint | Trichy news\n📍 Vaiyampatti, Trichy | 29 December 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Manapparai #Vaiyampatti #TrichyNews #திருச்சி",
+   "prompts": "A group of men in white shirts, representing party members, are seen from behind at the entrance of the Vaiyampatti police station, a typical two-storey government building with a portico. They are handing a white paper document to a Tamil Nadu police officer dressed in a crisp khaki uniform. The scene is set in the bright morning sun with a clear blue sky. The mood is serious and official, reflecting the filing of a legal complaint. The camera is at eye level, framing the police officer and the group in the center with the government building's architecture visible in the background. Vivid colors of the khaki uniform and the white shirts against the yellow-painted station walls. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail shot of a textured compound wall near the Vaiyampatti bus stop. The wall is covered with the jagged, white remnants of torn paper posters, showing layers of dried glue and ripped edges, but containing no readable text or recognizable faces. The background is slightly blurred, showing the dusty roadside of the Manapparai area. The lighting is sharp and clear, highlighting the physical evidence of the dispute. The mood is calm but tells a story of conflict. Professional DSLR shot with a shallow depth of field, focusing entirely on the torn paper fragments in the center of the frame. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of the Vaiyampatti bus stop area in Trichy district. A red-and-yellow TNSTC town bus is stopped at the bay, and a few commuters in colorful sarees and shirts are standing at a distance, seen from behind. A white police jeep is parked on the shoulder of the road near a cluster of small town shops. The scene captures the everyday bustle of the location where the alleged confrontation took place. The light is the warm glow of the late afternoon sun, creating long shadows on the road. The camera is positioned at a slightly high angle to show the road, the bus, and the police presence in one frame, with high dynamic range and crisp detail. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamalar.com/news/tamil-nadu-news/manapparai-mla-tamil-nadu-district-secretaries-file-police-complaint/4416079",
+   "published": "2026-12-28T22:58:03+05:30",
+   "verification": "DRAFT (gemini/gemini-3-flash-preview) - NOT CLEAN, held from posting - problems: reel_script has 77 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block); caption needs 5 hashtags (Instagram max), has 6",
+   "note": "free-model draft gemini/gemini-3-flash-preview, 1 attempt(s), 2 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261228/52478b6104014fdc.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261228/255163f0f01fc146.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261228/f1a25b67fe3d44c1.jpg#ai"
+   ]
   }
  ]
 }

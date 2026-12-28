@@ -1,0 +1,195 @@
+held power cuts that never posted do not count as filed: ['RN-615', 'RN-619', 'RN-624']
+writing [N]: திருச்சியை நிச்சயமாக வறட்சி பாதித்த மாவட்டமாக சேர்த்து அறிவி
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+writing [N]: விசேஷ நாளில் கோவில்களில் அதிகாரிகள், போலீஸ் அரசியல்வாதிகளின்
+writing [N]: கர்நாடகா முதல்வர் வருகைக்கு எதிர்ப்பு திருச்சியில் விவசாயிகள
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+switching away from gemini/gemini-3.5-flash for 3 min
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
+ok gemini/gemini-3-flash-preview (12s)
+attempt 1 gemini/gemini-3-flash-preview: 4 problems
+  hl1 is 47 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  reel_script has 90 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  caption needs 5 hashtags (Instagram max), has 6
+ok gemini/gemini-3-flash-preview (10s)
+attempt 1 gemini/gemini-3-flash-preview: 2 problems
+  hl2 is 36 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
+  reel_script has 89 words; need 56-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+ok gemini/gemini-3-flash-preview (12s)
+attempt 1 gemini/gemini-3-flash-preview: 4 problems
+  hl2 is 29 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
+  reel_script has 90 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  hl1 (the first headline on screen) must name the place 'திருச்சி', e.g. 'திருச்சி: ...' or 'திருச்சி-இல் ...' - viewers share news of their own area
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 24 ('குறிப்பாக, விடுமுறை நாட்களில் திருப்பதி, சபரிமலையில், 24 – 4'); 40 ('குறிப்பாக, விடுமுறை நாட்களில் திருப்பதி, சபரிமலையில், 24 – 4'); 10 ('ஆனால், கோவில் வருமானத்தில் 10 சதவீதம் மட்டுமே பக்தர்களுக்காக'); 10 ('அதே வேளையில், அரசு ஊழியர்கள், உள்ளூர் அரசியல்வாதிகள், போலீஸ்')
+ok gemini/gemini-3.1-flash-lite (1s)
+hl1 shortened at a natural break: 'திருச்சியை வறட்சி மாவட்டமாக அறிவிக்கக் கோரிக்கை' -> 'திருச்சியை வறட்சி அறிவிக்கக் கோரிக்கை'
+repair 1 gemini/gemini-3.1-flash-lite: 4 -> 2 problems
+  reel_script has 54 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  reel_script sentence 1 (heard in the first 3 seconds) must name the place 'புத்தாநத்தம்' and the news itself, e.g. 'புத்தாநத்தம்-இல் ... 3 பேர் கைது.' - viewers decide in 3 seconds whether the news is about their area
+ok gemini/gemini-3.1-flash-lite (2s)
+repair 1 gemini/gemini-3.1-flash-lite: 2 -> 1 problems
+  reel_script has 55 words; need 56-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+ok gemini/gemini-3.1-flash-lite (2s)
+hl1 shortened at a natural break: 'திருச்சி: கோவில்களில் வி.ஐ.பி. அத்துமீறல்' -> 'திருச்சி வி.ஐ.பி. அத்துமீறல்'
+hl2 shortened at a natural break: 'புத்தாண்டு நாளில் கட்டுப்பாடு' -> 'புத்தாண்டு கட்டுப்பாடு'
+ok gemini/gemini-3.1-flash-lite (1s)
+hl1 shortened at a natural break: 'திருச்சியை வறட்சி மாவட்டமாக அறிவிக்கக் கோரிக்கை' -> 'திருச்சியை வறட்சி அறிவிக்கக் கோரிக்கை'
+repair 2 gemini/gemini-3.1-flash-lite: 4 -> 2 problems
+  reel_script has 50 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  reel_script sentence 1 (heard in the first 3 seconds) must name the place 'புத்தாநத்தம்' and the news itself, e.g. 'புத்தாநத்தம்-இல் ... 3 பேர் கைது.' - viewers decide in 3 seconds whether the news is about their area
+hl1 shortened at a natural break: 'திருச்சியை வறட்சி மாவட்டமாக அறிவிக்கக் கோரிக்கை' -> 'திருச்சியை வறட்சி அறிவிக்கக் கோரிக்கை'
+ok gemini/gemini-3.1-flash-lite (1s)
+ok gemini/gemini-3.1-flash-lite (1s)
+factcheck by gemini/gemini-3.1-flash-lite: 2 problems
+  The reel_script mentions that devotees have urged the HR&CE Minister to allocate specific time for VIP darshan, but the article states that devotees expect the Minister to take action to end the pressure on temple staff, and the specific request for time allocation is a suggestion for the department to implement, not a direct demand made to the Minister by the devotees in the text.
+  The caption claims the date is January 1, which is not in the article; the article discusses New Year as a general event, not a specific date for a report.
+repair 1 gemini/gemini-3.1-flash-lite: 4 -> 2 problems
+  fact-check: The reel_script mentions that devotees have urged the HR&CE Minister to allocate specific time for VIP darshan, but the article states that devotees expect the Minister to take action to end the pressure on temple staff, and the specific request for time allocation is a suggestion for the department to implement, not a direct demand made to the Minister by the devotees in the text.
+  fact-check: The caption claims the date is January 1, which is not in the article; the article discusses New Year as a general event, not a specific date for a report.
+ok gemini/gemini-3.1-flash-lite (0s)
+factcheck by gemini/gemini-3.1-flash-lite: 0 problems
+repair 2 gemini/gemini-3.1-flash-lite: 2 -> 0 problems
+ok gemini/gemini-3.1-flash-lite (2s)
+hl1 shortened at a natural break: 'திருச்சி: கோவில்களில் வி.ஐ.பி. அத்துமீறல்' -> 'திருச்சி வி.ஐ.பி. அத்துமீறல்'
+repair 2 gemini/gemini-3.1-flash-lite: 4 -> 1 problems
+  reel_script has 59 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+hl2 shortened at a natural break: 'புத்தாண்டு நாளில் கட்டுப்பாடு' -> 'புத்தாண்டு கட்டுப்பாடு'
+ok anthropic/claude-haiku-5-5 (paid call 2 of this run: in 8305, cached 0, cache write 0, out 1340)
+claude repair 1 anthropic/claude-haiku-5-5: 3 -> 1 problems
+  reel_script has 45 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+ok gemini/gemini-3.1-flash-lite (4s)
+proofread rejected (2 problems)
+  reel_script has 53 words; need 56-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  post_to must be 'Trichy 360'
+viral: caption - திருச்சியில் விவசாயிகள் முற்றுகைப் போராட்டம்: கர்நாடக முதல்வர் வருகைக்கு எதிர்ப்
+ok gemini/gemini-3.1-flash-lite (2s)
+proofread rejected (4 problems)
+  hl1 is 47 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  reel_script has 91 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  caption needs 5 hashtags (Instagram max), has 6
+viral: caption - திருச்சியை வறட்சி பாதித்த மாவட்டமாக அறிவிக்க வேண்டும்: மணப்பாறையில் காதர் மொகிதீ
+ok anthropic/claude-haiku-5-5 (paid call 2 of this run: in 5736, cached 0, cache write 0, out 1735)
+claude repair 1 anthropic/claude-haiku-5-5: 3 -> 3 problems
+  reel_script has 59 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  reel_script must tell how the story ENDED, as the article's last lines say ('விசேஷ நாளில் கோவில்களில் அதிகாரிகள், போலீஸ் அரசியல்வாதிகளின் அத்துமீறல் தடுக்கப்பட வேண்டும்…') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
+  hl1 (the first headline on screen) must name the place 'திருச்சி', e.g. 'திருச்சி: ...' or 'திருச்சி-இல் ...' - viewers share news of their own area
+ok gemini/gemini-3-flash-preview (7s)
+bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261229-0038","first":"RN-735"}
+ok gemini/gemini-3-flash-preview (10s)
+posting job started at once
+picture library: the private copy is used
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
+writing [N]: மணப்பாறை எம்.எல்.ஏ.,– தமிழர் தேசம் மா.செ., மாறி மாறி போலீசில
+library check: lib_drought_dry_lake_1.jpg 85, tn_dry_crop_01.jpg 85
+ok gemini/gemini-3-flash-preview (13s)
+attempt 1 gemini/gemini-3-flash-preview: 2 problems
+  reel_script has 77 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption needs 5 hashtags (Instagram max), has 6
+ok gemini/gemini-3.1-flash-lite (27s)
+proofread rejected (5 problems)
+  hl2 is 30 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
+  reel_script has 88 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  post_to must be 'Trichy 360'
+  hl1 (the first headline on screen) must name the place 'திருச்சி', e.g. 'திருச்சி: ...' or 'திருச்சி-இல் ...' - viewers share news of their own area
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 24 ('குறிப்பாக, விடுமுறை நாட்களில் திருப்பதி, சபரிமலையில், 24 – 4'); 40 ('குறிப்பாக, விடுமுறை நாட்களில் திருப்பதி, சபரிமலையில், 24 – 4'); 10 ('ஆனால், கோவில் வருமானத்தில் 10 சதவீதம் மட்டுமே பக்தர்களுக்காக'); 10 ('அதே வேளையில், அரசு ஊழியர்கள், உள்ளூர் அரசியல்வாதிகள், போலீஸ்')
+viral: caption - திருச்சி கோவில்களில் வி.ஐ.பி. தரிசன அத்துமீறல்: புத்தாண்டு நாளில் கட்டுப்பாடு வி
+ok gemini/gemini-3.1-flash-lite (3s)
+ok gemini/gemini-3-flash-preview (9s)
+image match: False The image shows a man in a white tunic and cap speaking to reporters in front of decorated pillars, but there is no spec
+image match: False The image shows a man surrounded by microphones, but it depicts a generic press conference setting outdoors with marigol
+ok gemini/gemini-3-flash-preview (9s)
+ok gemini/gemini-3.1-flash-lite (0s)
+factcheck by gemini/gemini-3.1-flash-lite: 1 problems
+  The draft states the police complaint was filed on December 27, but the article says 'நேற்று முன்தினம்' (December 26) regarding the MLA's complaint.
+repair 1 gemini/gemini-3.1-flash-lite: 2 -> 1 problems
+  fact-check: The draft states the police complaint was filed on December 27, but the article says 'நேற்று முன்தினம்' (December 26) regarding the MLA's complaint.
+image match: True The photo depicts severely cracked dry earth, which visually represents drought conditions relevant to the context of a 
+image match: False The image shows a generic arid landscape with people walking, but there is no evidence linking it to the specific news s
+ok gemini/gemini-3.1-flash-lite (13s)
+ok gemini/gemini-3.1-flash-lite (2s)
+factcheck by gemini/gemini-3.1-flash-lite: 1 problems
+  The article states the MLA filed a complaint on December 26 (நேற்று முன்தினம் relative to Dec 28), but the draft incorrectly claims the complaint was filed on December 27.
+repair 2 gemini/gemini-3.1-flash-lite: 2 -> 1 problems
+  fact-check: The article states the MLA filed a complaint on December 26 (நேற்று முன்தினம் relative to Dec 28), but the draft incorrectly claims the complaint was filed on December 27.
+ok anthropic/claude-haiku-5-5 (paid call 3 of this run: in 4600, cached 0, cache write 0, out 1441)
+claude repair 1 anthropic/claude-haiku-5-5: 2 -> 1 problems
+  reel_script has 57 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+ok gemini/gemini-3.1-flash-lite (2s)
+proofread rejected (4 problems)
+  reel_script says a word twice ('மாறி மாறி') - say it once
+  reel_script has 79 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption needs 5 hashtags (Instagram max), has 6
+  known issue repeated_words: word said twice in a row ('மாறி') - rewrite so it does not happen again
+viral: caption - மணப்பாறை எம்.எல்.ஏ - தமிழர் தேசம் கட்சி நிர்வாகி மாறி போலீசில் புகார்: வையம்பட்ட
+ok gemini/gemini-3-flash-preview (8s)
+image match: False The image depicts a dry desert landscape with mountains in the background and a couple of people walking, but it does no
+images made: 3 for 'Declare Trichy as drought-affected distr'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261229-0039","first":"RN-736"}
+bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261229-0039","first":"RN-737"}
+library check: lib_police_petition_1.jpg 35
+opening check: th_politics_1.jpg 70, th_politics_2.jpg 50, th_politics_3.jpg 72, th_politics_4.jpg 65
+image match: False The image shows a police station and generic police officers and citizens, but it does not depict the specific news stor
+image match: False The image shows a uniformed official holding a document in front of a building labeled 'FAMILY SARITE' with a group of m
+image match: False The image shows a textured wall with peeling paper or posters outdoors, but it does not depict a specific news event or 
+image match: False The image shows a textured wall with peeling paper or posters on a roadside, but it does not depict any specific event, 
+image match: False The image shows a standard street scene with a bus and pedestrians in India, not a specific news event involving an MLA 
+image match: False The image shows a bus and people at a bus stop in a town, which does not depict a political poster dispute or police com
+images made: 3 for 'Manapparai MLA and Tamilar Desam Party s'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261229-0040","first":"RN-738"}
+earlier stories still waiting for images: []
+instagram check: 50 recent posts read from the page
+pick round: only the picked links are written (research_free/pick.py)
+manual link added: https://www.dinamalar.com/news/tamil-nadu-news/manapparai-mla-tamil-nadu-district-secretaries-file-police-complaint/4416079
+manual link added: https://www.dinamalar.com/news/tamil-nadu-news/trespassing-by-officers-police-politicians-in-temples-on-special-day-should-be-stopped-demand-to-the-department-of-charitable-endowments-devotees/4415912
+manual link added: https://tamil.indianexpress.com/tamilnadu/trichy-drought-affected-district-demand-kader-mohideen-12958377
+manual link added: https://www.dinamalar.com/news/tamil-nadu-news/farmers-protest-in-trichy-against-karnataka-cm-s-visit/4416050
+candidate filter: collected=4
+to write: 4 Trichy district candidates (max 4 stories)
+round: top 4 of 4 candidates
+candidates waiting: 4 Trichy; time left 79 min
+try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/farmers-prote
+try (N) manual=True: https://tamil.indianexpress.com/tamilnadu/trichy-drought-aff
+try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/trespassing-b
+auto images: 0 of 1 stories ({})
+posting job started at once
+try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/manapparai-ml
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 5})
+auto images: 0 of 1 stories ({'black-forest-labs/flux-1-schnell': 5})
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 11})
+candidate loop ended: left 0, tried={'N': 4}, done={'N': 4}, time left 76 min
+filed: 4 Trichy district stories (target 4), reels only
+queue: 0 news waiting to be written
+All News sheet: {"ok":true,"added":4,"updated":0} 
+stories: 4
