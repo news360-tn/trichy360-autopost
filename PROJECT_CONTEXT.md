@@ -94,6 +94,16 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-28 | `bef8470` | Keep Instagram's last posts of the day for power cuts, new free picture model, poster sticker and date line fixed |
+| 2026-12-28 | `5911d87` | stories shared / Instagram pause |
+| 2026-12-28 | `fa54507` | autofix: corrected held news |
+| 2026-12-28 | `b7844cc` | stories shared / Instagram pause |
+| 2026-12-28 | `3cb5dd4` | pcpages: power cuts and news posted |
+| 2026-12-28 | `989ae6c` | stories shared / Instagram pause |
+| 2026-12-28 | `f9d2985` | powercut: notices written |
+| 2026-12-28 | `ae4c555` | stories shared / Instagram pause |
+| 2026-12-28 | `6733103` | stories shared / Instagram pause |
+| 2026-12-28 | `63b2309` | stories shared / Instagram pause |
 | 2026-12-28 | `5c6a186` | 30 news a day: 15-20 reels, the rest posters whose look follows the news; Madurai, Ranipet, Kallakurichi 15 news a day |
 | 2026-12-28 | `a54ae04` | stories shared / Instagram pause |
 | 2026-12-28 | `13f0d69` | stories shared / Instagram pause |
@@ -114,14 +124,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-28 | `27afb8e` | pcpages: power cuts and news posted |
 | 2026-12-28 | `f91509f` | stories shared / Instagram pause |
 | 2026-12-28 | `058739c` | autofix: corrected held news |
-| 2026-12-28 | `a0ada20` | facebook RN-731 |
-| 2026-12-28 | `2ddd436` | posted RN-731 |
-| 2026-12-28 | `f92615e` | stories shared / Instagram pause |
-| 2026-12-28 | `eb014d6` | stories shared / Instagram pause |
-| 2026-12-28 | `9771e38` | powercut: notices written |
-| 2026-12-28 | `fcd382a` | stories shared / Instagram pause |
-| 2026-12-28 | `a7b83db` | stories shared / Instagram pause |
-| 2026-12-28 | `f75a14f` | stories shared / Instagram pause |
-| 2026-12-28 | `76c48dc` | facebook RN-730 |
-| 2026-12-28 | `be26772` | posted RN-730 |
 <!-- recent-changes:end -->
