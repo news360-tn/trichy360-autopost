@@ -92,34 +92,34 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-28 | `2f9413e` | Reel header: only the look without the red band on every news reel |
+| 2026-12-28 | `ef58a20` | stories shared / Instagram pause |
+| 2026-12-28 | `6f7ba0e` | stories shared / Instagram pause |
+| 2026-12-28 | `fffe39d` | powercut: notices written |
+| 2026-12-28 | `8fe1d35` | autofix: corrected held news |
+| 2026-12-28 | `af348d0` | stories shared / Instagram pause |
+| 2026-12-28 | `9aeb311` | stories shared / Instagram pause |
+| 2026-12-28 | `e59b0fb` | stories shared / Instagram pause |
+| 2026-12-28 | `ea68a6b` | stories shared / Instagram pause |
+| 2026-12-28 | `4723228` | stories shared / Instagram pause |
+| 2026-12-28 | `3211cb6` | powercut: notices written |
+| 2026-12-28 | `43b3d28` | stories shared / Instagram pause |
+| 2026-12-28 | `dcd6599` | stories shared / Instagram pause |
+| 2026-12-28 | `3b5f138` | stories shared / Instagram pause |
+| 2026-12-28 | `87c9852` | autofix: corrected held news |
+| 2026-12-28 | `c998e5d` | goldrate posted |
+| 2026-12-28 | `18f96a5` | stories shared / Instagram pause |
+| 2026-12-28 | `89abd44` | stories shared / Instagram pause |
+| 2026-12-28 | `9f5f1a4` | stories shared / Instagram pause |
+| 2026-12-28 | `aad13a7` | powercut: notices written |
+| 2026-12-28 | `13a4989` | stories shared / Instagram pause |
+| 2026-12-28 | `ecae5d1` | stories shared / Instagram pause |
+| 2026-12-28 | `cc14c44` | stories shared / Instagram pause |
+| 2026-12-28 | `96fdec3` | stories shared / Instagram pause |
+| 2026-12-28 | `3ba84bc` | pcpages: power cuts and news posted |
+| 2026-12-28 | `6737148` | stories shared / Instagram pause |
+| 2026-12-28 | `55720bc` | stories shared / Instagram pause |
+| 2026-12-28 | `f071be6` | autofix: corrected held news |
 | 2026-12-28 | `23d7208` | Trichy posters: names and places survive the shortening, no lone dash in the headline |
 | 2026-12-28 | `af1d2ec` | powercut: notices written |
-| 2026-12-28 | `9b42087` | autofix: corrected held news |
-| 2026-12-28 | `e4e2cd6` | stories shared / Instagram pause |
-| 2026-12-28 | `7b0d592` | stories shared / Instagram pause |
-| 2026-12-28 | `aa13bcd` | stories shared / Instagram pause |
-| 2026-12-28 | `22a0152` | stories shared / Instagram pause |
-| 2026-12-28 | `72ad9b2` | stories shared / Instagram pause |
-| 2026-12-28 | `19546c4` | powercut: notices written |
-| 2026-12-28 | `39d3a42` | stories shared / Instagram pause |
-| 2026-12-28 | `8f7495b` | powercut: notices written |
-| 2026-12-28 | `331cf3d` | stories shared / Instagram pause |
-| 2026-12-28 | `fdbd73e` | stories shared / Instagram pause |
-| 2026-12-28 | `467e36a` | stories shared / Instagram pause |
-| 2026-12-28 | `bca2e80` | powercut: notices written |
-| 2026-12-28 | `1f06dfc` | pick: written and posted |
-| 2026-12-28 | `cf76c7f` | pick: list sent |
-| 2026-12-28 | `d667909` | autofix: corrected held news |
-| 2026-12-28 | `1836943` | stories shared / Instagram pause |
-| 2026-12-28 | `6fc8079` | stories shared / Instagram pause |
-| 2026-12-28 | `6519394` | stories shared / Instagram pause |
-| 2026-12-28 | `6942855` | stories shared / Instagram pause |
-| 2026-12-28 | `dc0dd22` | pcpages: power cuts and news posted |
-| 2026-12-28 | `1929bf3` | stories shared / Instagram pause |
-| 2026-12-28 | `0424647` | stories shared / Instagram pause |
-| 2026-12-28 | `e608436` | stories shared / Instagram pause |
-| 2026-12-28 | `44f591f` | autofix: corrected held news |
-| 2026-12-28 | `60390b9` | facebook RN-729 |
-| 2026-12-28 | `42a0d7a` | posted RN-729 |
-| 2026-12-28 | `f370688` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
