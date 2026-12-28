@@ -92,34 +92,34 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-28 | `a6567c4` | Trichy posters: times keep their label, no clock time as the big number, awareness events are posters |
-| 2026-12-28 | `dc10817` | stories shared / Instagram pause |
-| 2026-12-28 | `b5805e0` | powercut: notices written |
-| 2026-12-28 | `e54679c` | stories shared / Instagram pause |
-| 2026-12-28 | `9f8a4dc` | pcpages: power cuts and news posted |
-| 2026-12-28 | `3e79bb5` | stories shared / Instagram pause |
-| 2026-12-28 | `4174202` | stories shared / Instagram pause |
-| 2026-12-28 | `ea7a187` | facebook RN-725 |
-| 2026-12-28 | `8a37eac` | posted RN-725 |
-| 2026-12-28 | `383e182` | stories shared / Instagram pause |
-| 2026-12-28 | `70b6640` | stories shared / Instagram pause |
-| 2026-12-28 | `58a4d98` | stories shared / Instagram pause |
-| 2026-12-28 | `ee87701` | powercut: notices written |
-| 2026-12-28 | `ef26e4c` | autofix: corrected held news |
-| 2026-12-28 | `ba1c905` | stories shared / Instagram pause |
-| 2026-12-28 | `ea03c39` | stories shared / Instagram pause |
-| 2026-12-28 | `18a90e5` | stories shared / Instagram pause |
-| 2026-12-28 | `144531e` | stories shared / Instagram pause |
-| 2026-12-28 | `7375881` | facebook RN-726 |
-| 2026-12-28 | `96db735` | posted RN-726 |
-| 2026-12-27 | `374d77e` | stories shared / Instagram pause |
-| 2026-12-27 | `2de3c5d` | powercut: notices written |
-| 2026-12-27 | `04faaf6` | stories shared / Instagram pause |
-| 2026-12-27 | `335e6e2` | stories shared / Instagram pause |
-| 2026-12-27 | `95c7e28` | facebook RN-728 |
-| 2026-12-27 | `2dd15b2` | posted RN-728 |
-| 2026-12-27 | `19c6eaf` | stories shared / Instagram pause |
-| 2026-12-27 | `c3fba4d` | autofix: corrected held news |
-| 2026-12-27 | `0b1cde7` | stories shared / Instagram pause |
-| 2026-12-27 | `6e62079` | rasipalan posted |
+| 2026-12-28 | `23d7208` | Trichy posters: names and places survive the shortening, no lone dash in the headline |
+| 2026-12-28 | `af1d2ec` | powercut: notices written |
+| 2026-12-28 | `9b42087` | autofix: corrected held news |
+| 2026-12-28 | `e4e2cd6` | stories shared / Instagram pause |
+| 2026-12-28 | `7b0d592` | stories shared / Instagram pause |
+| 2026-12-28 | `aa13bcd` | stories shared / Instagram pause |
+| 2026-12-28 | `22a0152` | stories shared / Instagram pause |
+| 2026-12-28 | `72ad9b2` | stories shared / Instagram pause |
+| 2026-12-28 | `19546c4` | powercut: notices written |
+| 2026-12-28 | `39d3a42` | stories shared / Instagram pause |
+| 2026-12-28 | `8f7495b` | powercut: notices written |
+| 2026-12-28 | `331cf3d` | stories shared / Instagram pause |
+| 2026-12-28 | `fdbd73e` | stories shared / Instagram pause |
+| 2026-12-28 | `467e36a` | stories shared / Instagram pause |
+| 2026-12-28 | `bca2e80` | powercut: notices written |
+| 2026-12-28 | `1f06dfc` | pick: written and posted |
+| 2026-12-28 | `cf76c7f` | pick: list sent |
+| 2026-12-28 | `d667909` | autofix: corrected held news |
+| 2026-12-28 | `1836943` | stories shared / Instagram pause |
+| 2026-12-28 | `6fc8079` | stories shared / Instagram pause |
+| 2026-12-28 | `6519394` | stories shared / Instagram pause |
+| 2026-12-28 | `6942855` | stories shared / Instagram pause |
+| 2026-12-28 | `dc0dd22` | pcpages: power cuts and news posted |
+| 2026-12-28 | `1929bf3` | stories shared / Instagram pause |
+| 2026-12-28 | `0424647` | stories shared / Instagram pause |
+| 2026-12-28 | `e608436` | stories shared / Instagram pause |
+| 2026-12-28 | `44f591f` | autofix: corrected held news |
+| 2026-12-28 | `60390b9` | facebook RN-729 |
+| 2026-12-28 | `42a0d7a` | posted RN-729 |
+| 2026-12-28 | `f370688` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
