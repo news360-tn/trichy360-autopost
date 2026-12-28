@@ -4025,3 +4025,66 @@ filed: 0 Trichy district stories (target 1), reels only
 queue: 0 news waiting to be written
 All News sheet: {"ok":true,"added":0,"updated":1} 
 stories: 0
+held power cuts that never posted do not count as filed: ['RN-615', 'RN-619', 'RN-624']
+writing [N]: வையம்பட்டியில் நாளை மின் நிறுத்தம்
+cut share: voice list is interrupted and could not be moved: மணப்பாறை பகுதியில் நாளை (டிசம்பர் 30) மின்தடை: வையம்பட்டி உள
+cut share: headline, English headline time, voice (owner form), caption, cover box/cat, cover town hl1/loc - மணப்பாறை பகுதியில் நாளை (டிசம்பர் 30) மின்தடை: வையம்பட்டி உள்ளிட்ட பகுதிகளில் காலை 10 மணி 
+cut share: headline, English headline time, voice (owner form), caption, cover box/cat, cover town hl1/loc - திருச்சி மாநகரப் பகுதிகளில் நாளை (டிசம்பர் 30) மின்தடை: மத்திய பேருந்து நிலையம் உள்ளிட்ட ப
+cut share: voice list is interrupted and could not be moved: மணப்பாறை பகுதியில் நாளை (டிசம்பர் 30) மின்தடை: வையம்பட்டி உள
+cut share: headline, English headline time, voice (owner form), caption, cover box/cat, cover town hl1/loc - மணப்பாறை பகுதியில் நாளை (டிசம்பர் 30) மின்தடை: வையம்பட்டி உள்ளிட்ட பகுதிகளில் காலை 10 மணி 
+cut share: headline, English headline time, voice (owner form), caption, cover box/cat, cover town hl1/loc - திருச்சி மாநகரப் பகுதிகளில் நாளை (டிசம்பர் 30) மின்தடை: மத்திய பேருந்து நிலையம் உள்ளிட்ட ப
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
+fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+ok gemini/gemini-3-flash-preview (20s)
+attempt 1 gemini/gemini-3-flash-preview: 5 problems
+  reel_script has English words (Kannuthu) - the voice cannot read them; write them in Tamil letters
+  reel_script must have no English letters (write English words and abbreviations in Tamil script)
+  numbers not found in the article: 60
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1 ('அறிவிப்பு 1: வையம்பட்டியில் நாளை மின் நிறுத்தம்'); மணப்பாறை ('மணப்பாறையை அடுத்த வையம்பட்டி பகுதியில் புதன்கிழமை (டிச.30) ம'); மணப்பாறை ('வையம்பட்டி, தொப்பாநாயக்கன்பட்டி, எ.இடையபட்டி, இ.கோவில்பட்டி,'); 2 ('அறிவிப்பு 2: அண்ணா நகரில் நாளை மின்தடை')
+  known issue english_in_voice: voice script has English words the voice skips (Kannuthu) - rewrite so it does not happen again
+ok gemini/gemini-3.1-flash-lite (4s)
+ok gemini/gemini-3.1-flash-lite (0s)
+factcheck by gemini/gemini-3.1-flash-lite: 0 problems
+repair 1 gemini/gemini-3.1-flash-lite: 5 -> 0 problems
+ok gemini/gemini-3.1-flash-lite (3s)
+proofread rejected (1 problems)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1 ('அறிவிப்பு 1: வையம்பட்டியில் நாளை மின் நிறுத்தம்'); மணப்பாறை ('மணப்பாறையை அடுத்த வையம்பட்டி பகுதியில் புதன்கிழமை (டிச.30) ம'); மணப்பாறை ('வையம்பட்டி, தொப்பாநாயக்கன்பட்டி, எ.இடையபட்டி, இ.கோவில்பட்டி,'); 2 ('அறிவிப்பு 2: அண்ணா நகரில் நாளை மின்தடை')
+cut share: headline, voice (owner form), caption, cover hl2, cover town hl1/loc - மணப்பாறை பகுதியில் நாளை (டிசம்பர் 30) மின்தடை: வையம்பட்டி உள்ளிட்ட பகுதிகளில் காலை 10 மணி 
+ok gemini/gemini-3-flash-preview (9s)
+ok gemini/gemini-3-flash-preview (8s)
+cut share: headline, caption - மணப்பாறை பகுதியில் நாளை (டிசம்பர் 30) மின்தடை: காலை 10 மணி முதல் மதியம் 3 மணி வரை
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
+image match: True The image depicts power utility workers performing maintenance on a transformer in Trichy, which aligns with the news st
+image match: False The image shows a close-up of electrical equipment and a gloved hand holding a wrench, but there is no specific visual e
+image match: False The image shows a close-up of a worker holding a wrench near electrical equipment, but it does not contain specific info
+image match: True The image shows workers inspecting power lines or equipment near a high utility pole in an urban area, fitting the conte
+images made: 3 for 'Power shutdown in Trichy city and Vaiyam'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261229-0437","first":"RN-740"}
+posting job started at once
+earlier stories still waiting for images: []
+instagram check: 50 recent posts read from the page
+pick round: only the picked links are written (research_free/pick.py)
+manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/28/வையம்பட்டியில்-நாளை-மின்-நிறுத்தம்-4||https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/28/அண்ணா-நகரில்-நாளை-மின்தடை
+candidate filter: collected=1
+to write: 1 Trichy district candidates (max 1 stories)
+round: top 1 of 1 candidates
+candidates waiting: 1 Trichy; time left 39 min
+try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})
+posting job started at once
+candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 37 min
+filed: 1 Trichy district stories (target 1), reels only
+queue: 0 news waiting to be written
+All News sheet: {"ok":true,"added":1,"updated":0} 
+stories: 1
