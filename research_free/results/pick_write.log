@@ -1,92 +1,182 @@
 held power cuts that never posted do not count as filed: ['RN-615', 'RN-619', 'RN-624']
-writing [N]: சுவாதி கொலையாளி சஞ்சையை அங்கேயே என்கவுண்டர் செய்திருக்க வேண்
-writing [N]: திருச்சி மணப்பாறை அருகே எம்சாண்ட் கிரசர் அமைக்க மக்கள் எதிர்
+writing [N]: தொழிலாளர்களுக்கு சிக்கல்; அடுத்த தலைமுறை வாழ்வாதாரம் பாதிப்ப
+writing [N]: திருச்சியை வறட்சி மாவட்டமாக அறிவிக்க வேண்டும்; ஆட்சியர் அலுவ
+writing [N]: கவிக்கோ அப்துல் ரகுமான்: `ஞானத்தால் நிறைந்த வானம்' - திருச்ச
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20bgroq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
-
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.6-flash
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.6-flash
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.5-flash
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.5-flash
-fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, plea
-dead for this round: gemini/gemini-3-flash-preview
-fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, plea
-dead for this round: gemini/gemini-3-flash-preview
-ok gemini/gemini-3.1-flash-lite (3s)
-attempt 1 gemini/gemini-3.1-flash-lite: 3 problems
-  sentence 1 (one-line story) has 16 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 7 ('கோவை சுவாதி கொலை வழக்கில் கைதான அவரது முன்னாள் காதலன் சஞ்சய்')
-  known issue guilt_word_before_verdict: cards calls a person guilty before any court verdict ('குற்றவாளி') - write கைது செய்யப்பட்டவர் / குற்றம் சாட்டப்பட்டவர் / மர்ம நபர்கள், and say who says it (போலீசார் தெரிவித்தனர்) - rewrite so it does not happen again
-ok gemini/gemini-3.1-flash-lite (4s)
-attempt 1 gemini/gemini-3.1-flash-lite: 1 problems
-  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-ok gemini/gemini-3.1-flash-lite (0s)
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
+ok gemini/gemini-3.6-flash (20s)
+attempt 1 gemini/gemini-3.6-flash: 9 problems
+  reel_script talks about the article instead of the news (கட்டுரை) - if the article has no real news, return an empty reel_script
+  caption talks about the article instead of the news (கட்டுரை) - if the article has no real news, return an empty reel_script
+  tamil_headline talks about the article instead of the news (கட்டுரை) - if the article has no real news, return an empty reel_script
+  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  hl2 is 30 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
+  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): திருச்சிராப்பள்ளி ('வித்தியாசமாக சிந்திக்கிற இந்த நிகழ்வில் இருந்து சொல்கிறேன்; '); 24 ('அவர் குறித்து பேசிப் பேசி பழக வேண்டும் என்கிற உயரிய நோக்கத்த'); திருச்சிராப்பள்ளி ('அவர் குறித்து பேசிப் பேசி பழக வேண்டும் என்கிற உயரிய நோக்கத்த')
+  known issue meta_article: headline talks about the article instead of the news ('கட்டுரை') - rewrite so it does not happen again
+  copied sentences: the caption repeats 14 words in a row of the article - tell the same facts in your own short sentences
 ok gemini/gemini-3.1-flash-lite (2s)
-repair 1 gemini/gemini-3.1-flash-lite: 3 -> 2 problems
-  reel_script has 52 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 7 ('கோவை சுவாதி கொலை வழக்கில் கைதான அவரது முன்னாள் காதலன் சஞ்சய்')
+hl2 shortened at a natural break: '83 ஆய்வுக் கட்டுரைகள் வெளியீடு' -> '83 ஆய்வுக் கட்டுரைகள்'
+repair 1 gemini/gemini-3.1-flash-lite: 9 -> 5 problems
+  reel_script talks about the article instead of the news (கட்டுரை) - if the article has no real news, return an empty reel_script
+  caption talks about the article instead of the news (கட்டுரை) - if the article has no real news, return an empty reel_script
+  tamil_headline talks about the article instead of the news (கட்டுரை) - if the article has no real news, return an empty reel_script
+  reel_script has 57 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  known issue meta_article: headline talks about the article instead of the news ('கட்டுரை') - rewrite so it does not happen again
+ok gemini/gemini-3.1-flash-lite (1s)
+repair 2 gemini/gemini-3.1-flash-lite: 5 -> 5 problems
+  reel_script talks about the article instead of the news (கட்டுரை) - if the article has no real news, return an empty reel_script
+  caption talks about the article instead of the news (கட்டுரை) - if the article has no real news, return an empty reel_script
+  tamil_headline talks about the article instead of the news (கட்டுரை) - if the article has no real news, return an empty reel_script
+  reel_script has 59 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  known issue meta_article: headline talks about the article instead of the news ('கட்டுரை') - rewrite so it does not happen again
+ok gemini/gemini-3.6-flash (29s)
+attempt 1 gemini/gemini-3.6-flash: 2 problems
+  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1000 ('இந்நிலையில் தமிழக அரசு பாதிக்கப்பட்ட பகுதிகளில் அமைச்சர்கள் ')
+ok gemini/gemini-3.1-flash-lite (1s)
 ok gemini/gemini-3.1-flash-lite (0s)
 factcheck by gemini/gemini-3.1-flash-lite: 0 problems
-repair 1 gemini/gemini-3.1-flash-lite: 1 -> 0 problems
-ok gemini/gemini-3.1-flash-lite (1s)
-repair 2 gemini/gemini-3.1-flash-lite: 2 -> 1 problems
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 7 ('கோவை சுவாதி கொலை வழக்கில் கைதான அவரது முன்னாள் காதலன் சஞ்சய்')
-ok gemini/gemini-3.1-flash-lite (2s)
-proofread rejected (1 problems)
-  hl2 is 30 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-viral: caption - மணப்பாறை அருகே எம்சாண்ட் கிரசர் அமைக்க எதிர்ப்பு: 12-வது நாளாக கிராம மக்கள் போரா
-ok anthropic/claude-haiku-5-5 (paid call 1 of this run: in 5839, cached 0, cache write 0, out 954)
-claude repair not done: the repair changed nothing
-ok gemini/gemini-3.1-flash-lite (2s)
+repair 1 gemini/gemini-3.1-flash-lite: 2 -> 0 problems
 ok gemini/gemini-3.1-flash-lite (2s)
 proofread rejected (3 problems)
-  reel_script has 57 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  sentence 1 (one-line story) has 14 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 7 ('கோவை சுவாதி கொலை வழக்கில் கைதான அவரது முன்னாள் காதலன் சஞ்சய்')
-viral: caption - திருச்சி கோட்டை மேம்பாலப் பணிகள் விரைந்து முடிக்கப்படும்: நயினார் நாகேந்திரன் ஆய
-bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261228-1237","first":"RN-730"}
-posting job started at once
+  hl2 is 48 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
+  reel_script has 58 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  post_to must be 'Trichy 360'
+viral: caption - திருச்சியை வறட்சி மாவட்டமாக அறிவிக்கக் கோரி ஆட்சியர் அலுவலகத்தில் 50-க்கும் மேற்
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+ok gemini/gemini-3.6-flash (36s)
+attempt 1 gemini/gemini-3.6-flash: 2 problems
+  hl1 is 52 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1953 ('பல ஆண்டுகள் பழமையான பாரம்பரியம் கொண்ட காந்தி மார்க்கெட் 1953')
 ok gemini/gemini-3.1-flash-lite (2s)
-bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261228-1237","first":"RN-731"}
+hl1 shortened at a natural break: 'காந்தி மார்க்கெட் இடமாற்றத்திற்கு எதிர்ப்பு' -> 'காந்தி இடமாற்றத்திற்கு எதிர்ப்பு'
+repair 1 gemini/gemini-3.1-flash-lite: 2 -> 2 problems
+  reel_script must have no English letters (write English words and abbreviations in Tamil script)
+  reel_script has 46 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+ok gemini/gemini-3.1-flash-lite (2s)
+repair 2 gemini/gemini-3.1-flash-lite: 2 -> 1 problems
+  reel_script has 47 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+hl1 shortened at a natural break: 'திருச்சி காந்தி மார்க்கெட் இடமாற்றத்திற்கு எதிர்ப்பு' -> 'திருச்சி இடமாற்றத்திற்கு எதிர்ப்பு'
+ok anthropic/claude-haiku-5-5 (paid call 1 of this run: in 8061, cached 0, cache write 0, out 1086)
+ok gemini/gemini-3.1-flash-lite (1s)
+factcheck by gemini/gemini-3.1-flash-lite: 3 problems
+  The reel_script states '3,000 வியாபாரிகள்' (3,000 traders) are protesting, but the article states there are 3,000 shops, not 3,000 traders protesting.
+  The reel_script mentions '80 சதவீதப் பணிகள்' (80% work), while the article says '70-80% பணிகள்', making the script's claim slightly inaccurate by omitting the range.
+  The slides_spec third slide ends with an incomplete sentence: 'மார்க்கெட்டை மாற்ற மாட்டோம் என்ற வாக்குறுதியை'.
+claude repair 1 anthropic/claude-haiku-5-5: 1 -> 3 problems
+  fact-check: The reel_script states '3,000 வியாபாரிகள்' (3,000 traders) are protesting, but the article states there are 3,000 shops, not 3,000 traders protesting.
+  fact-check: The reel_script mentions '80 சதவீதப் பணிகள்' (80% work), while the article says '70-80% பணிகள்', making the script's claim slightly inaccurate by omitting the range.
+  fact-check: The slides_spec third slide ends with an incomplete sentence: 'மார்க்கெட்டை மாற்ற மாட்டோம் என்ற வாக்குறுதியை'.
+ok gemini/gemini-3.1-flash-lite (2s)
+proofread rejected (8 problems)
+  hl1 is 43 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  hl2 is 30 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
+  slide 2 title longer than 18 characters
+  reel_script must have no English letters (write English words and abbreviations in Tamil script)
+  reel_script has 54 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  post_to must be 'Trichy 360'
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1953 ('பல ஆண்டுகள் பழமையான பாரம்பரியம் கொண்ட காந்தி மார்க்கெட் 1953'); 70 ('தி.மு.க ஆட்சிக் காலத்தில் கள்ளிக்குடி மார்க்கெட் சுமார் ரூ70')
+viral: caption - திருச்சியில் காந்தி மார்க்கெட் இடமாற்றத்திற்கு எதிர்ப்பு: 3,000 கடைகளின் வாழ்வாத
+ok gemini/gemini-3.6-flash (25s)
+attempt 2 gemini/gemini-3.6-flash: 3 problems
+  caption talks about the article instead of the news (கட்டுரை) - if the article has no real news, return an empty reel_script
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): திருச்சிராப்பள்ளி ('வித்தியாசமாக சிந்திக்கிற இந்த நிகழ்வில் இருந்து சொல்கிறேன்; '); 24 ('அவர் குறித்து பேசிப் பேசி பழக வேண்டும் என்கிற உயரிய நோக்கத்த'); திருச்சிராப்பள்ளி ('அவர் குறித்து பேசிப் பேசி பழக வேண்டும் என்கிற உயரிய நோக்கத்த')
+  known issue meta_article: caption talks about the article instead of the news ('கட்டுரை') - rewrite so it does not happen again
+ok gemini/gemini-3.6-flash (27s)
+bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261228-1557","first":"RN-732"}
+posting job started at once
+fail gemini/gemini-3.1-flash-lite: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+ok gemini/gemini-3.1-flash-lite (3s)
+repair 1 gemini/gemini-3.1-flash-lite: 3 -> 3 problems
+  reel_script talks about the article instead of the news (கட்டுரை) - if the article has no real news, return an empty reel_script
+  caption talks about the article instead of the news (கட்டுரை) - if the article has no real news, return an empty reel_script
+  known issue meta_article: script talks about the article instead of the news ('கட்டுரை') - rewrite so it does not happen again
+ok gemini/gemini-3.1-flash-lite (4s)
+repair 2 gemini/gemini-3.1-flash-lite: 3 -> 4 problems
+  reel_script talks about the article instead of the news (கட்டுரை) - if the article has no real news, return an empty reel_script
+  caption talks about the article instead of the news (கட்டுரை) - if the article has no real news, return an empty reel_script
+  reel_script has 52 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  known issue meta_article: script talks about the article instead of the news ('கட்டுரை') - rewrite so it does not happen again
+ok gemini/gemini-3.6-flash (18s)
+bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261228-1558","first":"RN-733"}
+ok gemini/gemini-3.6-flash (19s)
+attempt 3 gemini/gemini-3.6-flash: 4 problems
+  reel_script talks about the article instead of the news (கட்டுரை) - if the article has no real news, return an empty reel_script
+  caption talks about the article instead of the news (கட்டுரை) - if the article has no real news, return an empty reel_script
+  tamil_headline talks about the article instead of the news (கட்டுரை) - if the article has no real news, return an empty reel_script
+  known issue meta_article: headline talks about the article instead of the news ('கட்டுரை') - rewrite so it does not happen again
+ok gemini/gemini-3.1-flash-lite (2s)
+repair 1 gemini/gemini-3.1-flash-lite: 4 -> 5 problems
+  reel_script talks about the article instead of the news (கட்டுரை) - if the article has no real news, return an empty reel_script
+  caption talks about the article instead of the news (கட்டுரை) - if the article has no real news, return an empty reel_script
+  tamil_headline talks about the article instead of the news (கட்டுரை) - if the article has no real news, return an empty reel_script
+  reel_script has 59 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  known issue meta_article: headline talks about the article instead of the news ('கட்டுரை') - rewrite so it does not happen again
+ok gemini/gemini-3.1-flash-lite (2s)
+repair 2 gemini/gemini-3.1-flash-lite: 4 -> 5 problems
+  reel_script talks about the article instead of the news (கட்டுரை) - if the article has no real news, return an empty reel_script
+  caption talks about the article instead of the news (கட்டுரை) - if the article has no real news, return an empty reel_script
+  tamil_headline talks about the article instead of the news (கட்டுரை) - if the article has no real news, return an empty reel_script
+  reel_script has 59 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  known issue meta_article: headline talks about the article instead of the news ('கட்டுரை') - rewrite so it does not happen again
+ok anthropic/claude-haiku-5-5 (paid call 2 of this run: in 5034, cached 0, cache write 0, out 1093)
+claude repair 1 anthropic/claude-haiku-5-5: 3 -> 2 problems
+  caption talks about the article instead of the news (கட்டுரை) - if the article has no real news, return an empty reel_script
+  known issue meta_article: caption talks about the article instead of the news ('கட்டுரை') - rewrite so it does not happen again
+ok anthropic/claude-haiku-5-5 (paid call 3 of this run: in 2514, cached 0, cache write 22586, out 2536)
+claude rewrite anthropic/claude-haiku-5-5: 5 problems
+  reel_script talks about the article instead of the news (கட்டுரை) - if the article has no real news, return an empty reel_script
+  caption talks about the article instead of the news (கட்டுரை) - if the article has no real news, return an empty reel_script
+  reel_script has 79 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): திருச்சிராப்பள்ளி ('வித்தியாசமாக சிந்திக்கிற இந்த நிகழ்வில் இருந்து சொல்கிறேன்; '); திருச்சிராப்பள்ளி ('அவர் குறித்து பேசிப் பேசி பழக வேண்டும் என்கிற உயரிய நோக்கத்த')
+  known issue meta_article: script talks about the article instead of the news ('கட்டுரை') - rewrite so it does not happen again
+ok anthropic/claude-haiku-5-5 (paid call 4 of this run: in 4938, cached 0, cache write 0, out 1089)
+claude repair 1 anthropic/claude-haiku-5-5: 2 -> 2 problems
+  caption talks about the article instead of the news (கட்டுரை) - if the article has no real news, return an empty reel_script
+  known issue meta_article: caption talks about the article instead of the news ('கட்டுரை') - rewrite so it does not happen again
+ok gemini/gemini-3.1-flash-lite (3s)
+proofread rejected (3 problems)
+  caption talks about the article instead of the news (கட்டுரை) - if the article has no real news, return an empty reel_script
+  hl2 is 30 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
+  known issue meta_article: caption talks about the article instead of the news ('கட்டுரை') - rewrite so it does not happen again
+viral: caption - திருச்சி பிராட்டியூரில் கவிக்கோ அப்துல் ரகுமான் விழா: 2 ஆய்வுத் தொகுப்புகள், இதழ
+fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+no connection to gemini/gemini-3.6-flash after 3 tries - skipped for 3 min
+fail gemini/gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+fail gemini/gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+ok gemini/gemini-3.5-flash (30s)
+bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261228-1604","first":"RN-734"}
 earlier stories still waiting for images: []
 instagram check: 50 recent posts read from the page
 pick round: only the picked links are written (research_free/pick.py)
-manual link added: https://tamil.oneindia.com/news/trichirappalli/nainar-nagendran-demands-encounter-in-coimbatore-swathi-murder-case-856825.html
-manual link added: https://www.polimernews.com/districtnews/public-opposition-to-the-establishment-of-an-m-sand-crusher-near-manapparai-in-tiruchirappalli-12955818
-candidate filter: collected=2
-to write: 2 Trichy district candidates (max 2 stories)
-round: top 2 of 2 candidates
-candidates waiting: 2 Trichy; time left 79 min
-try (N) manual=True: https://www.polimernews.com/districtnews/public-opposition-t
-try (N) manual=True: https://tamil.oneindia.com/news/trichirappalli/nainar-nagend
+manual link added: https://tamil.indianexpress.com/tamilnadu/tamilnadu-trichy-farmers-protest-against-tamilnadu-government-update-in-tamil-12956927
+manual link added: https://www.vikatan.com/literature/grand-event-for-kaviko-abdul-rahman-in-trichy-marks-25-month-series-finale
+manual link added: https://tamil.indianexpress.com/tamilnadu/tamilnadu-trichy-gandhi-market-shifting-issue-traders-association-president-interview-12956643
+candidate filter: collected=3
+to write: 3 Trichy district candidates (max 3 stories)
+round: top 3 of 3 candidates
+candidates waiting: 3 Trichy; time left 79 min
+try (N) manual=True: https://tamil.indianexpress.com/tamilnadu/tamilnadu-trichy-g
+try (N) manual=True: https://www.vikatan.com/literature/grand-event-for-kaviko-ab
+try (N) manual=True: https://tamil.indianexpress.com/tamilnadu/tamilnadu-trichy-f
 auto images: 0 of 1 stories ({})
 posting job started at once
 auto images: 0 of 1 stories ({})
-candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 79 min
-filed: 2 Trichy district stories (target 2), reels only
+auto images: 0 of 1 stories ({})
+candidate loop ended: left 0, tried={'N': 3}, done={'N': 3}, time left 71 min
+filed: 3 Trichy district stories (target 3), reels only
 queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":2,"updated":0} 
-stories: 2
+All News sheet: {"ok":true,"added":3,"updated":0} 
+stories: 3
