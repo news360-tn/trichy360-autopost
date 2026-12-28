@@ -1,14 +1,18 @@
 picture library: the private copy is used
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
 library check, gemini-3.1-flash-lite: ReadTimeout HTTPSConnectionPool(host='generativelang
-opening check: th_protest_3.jpg 82, th_protest_4.jpg 70, th_protest_1.jpg 80, th_protest_2.jpg 35
-00:39:08 automatic images queued: RN-735 1
-00:39:12 SKIP RN-723 filed more than 24 h ago - not posted to any page or platform
-00:39:14 story catch-up off (test run or post_stories false)
-00:39:16   youtube upload: trichy: waits (outside the upload hours)
-00:39:16 2 stories in the queue, ready to post: 1
-00:39:16   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
-00:39:16    RN-723 review= 'Auto' images= 11 spec= 523 pages= ['trichy'] links= '' '' age_h= 24.0 ready= False set_started= True
-00:39:16    RN-735 review= 'Auto' images= 98 spec= 579 pages= ['trichy'] links= '' '' age_h= 0.0 ready= True set_started= True
-00:39:17 publishing quota trichy: 12/50
-00:39:19 instagram duplicate check trichy: 50 recent posts read
+opening check: th_temple_2.jpg 85, th_temple_3.jpg 80, th_temple_4.jpg 75, th_temple_1.jpg 82
+00:43:27 automatic images queued: RN-737 1
+00:43:30 SKIP RN-738 skipped: political news is dropped (topic_mix)
+00:43:30 story catch-up off (test run or post_stories false)
+00:43:32   youtube upload: trichy: waits (outside the upload hours)
+00:43:32 3 stories in the queue, ready to post: 2
+00:43:32   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
+00:43:32    RN-736 review= 'Auto' images= 292 spec= 788 pages= ['trichy'] links= '' '' age_h= 0.1 ready= True set_started= True
+00:43:32    RN-737 review= 'Auto' images= 98 spec= 698 pages= ['trichy'] links= '' '' age_h= 0.1 ready= True set_started= True
+00:43:32    RN-738 review= 'Auto' images= 292 spec= 781 pages= ['trichy'] links= '' '' age_h= 0.1 ready= False set_started= True
+00:43:34 publishing quota trichy: 13/50
+00:43:35 instagram duplicate check trichy: 50 recent posts read
+00:43:35    RN-736 waits for the 15-minute gap after the last post on ['trichy']
+00:43:35    RN-737 waits: time shape: 1 news already went out in the last hour (00:00-06:00 IST: at most 1 an hour) - it waits
+00:43:35 prebuilding ahead of the set start: ['RN-736']
