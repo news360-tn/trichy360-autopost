@@ -32,7 +32,7 @@ ROUND_TOP = os.environ.get("PICK_ROUND_TOP", "1=2,5=5,9=5,13=3,17=5,21=4")
 
 
 def _poster_day():
-    """owner 27 Dec: config.json news_poster while it is on ({} = off): its round_top (35 news a day) replaces the workflow's counts"""
+    """owner 27 Dec: config.json news_poster while it is on ({} = off): its round_top (30 news a day) replaces the workflow's counts"""
     try:
         c = json.loads((HERE.parent / "poster" / "config.json").read_text(encoding="utf-8")).get("news_poster") or {}
         return c if (os.environ.get("NEWS_POSTER") or str(int(c.get("on") is True))) == "1" else {}
@@ -265,6 +265,11 @@ def candidates(log_lines, since=None):
                     log_lines.append(f"{cfg.get('name', cfg['url'])} list failed: {str(e)[:100]}")
     except Exception as e:
         log_lines.append(f"Dinamani list failed: {str(e)[:120]}")
+    try:      # owner 28 Dec: the papers' own news sitemaps (every news of two days, with its headline)
+        import sitemaps
+        items += sitemaps.items(lambda title, url: allnews.has_place(title) and not allnews.other_district(title), log_lines)
+    except Exception as e:
+        log_lines.append(f"news sitemaps not read: {str(e)[:100]}")
     t_end = _ROUND.get("t_end") or now()
     floor = search_floor(since, t_end)      # owner 27 Nov: the last SEARCH_HOURS, not only the round's own window
 

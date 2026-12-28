@@ -1011,7 +1011,7 @@ def reuse_images(st, need):
 
 
 def poster_story(st):
-    """owner 27 Dec: True when this news goes out as a poster (poster/post.py poster_format) - no AI picture is made for it. Never raises."""
+    """owner 27 Dec: True when this news goes out as a poster (poster/post.py poster_format) - its one picture is made by the posting job. Never raises."""
     if not poster_day():
         return False
     try:
@@ -1095,7 +1095,7 @@ def make_images(group, log=None):
             print(msg); log is not None and log.append(msg)
             break
         # owner 16 Dec: the source article's photos are never used (copyright) - every story gets AI pictures only
-        if poster_story(st):      # owner 27 Dec: a poster's scene is drawn by code - the posting job marks it "no picture"
+        if poster_story(st):      # owner 28 Dec: a poster needs ONE picture - the posting job takes it from the library or a free service
             st["auto_images"] = True
             continue
         if carousel_story(st):      # owner 10 Dec: decided BEFORE any picture is made - ONE wide, clearly relevant carousel picture

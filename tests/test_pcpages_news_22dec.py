@@ -60,7 +60,7 @@ class MP:
 
 # ---------------------------------------------------------------- config
 def test_config_caps_and_sources_per_page():
-    assert RAW["news_daily_max"] == 10 and RAW["news_gap_min"] == 80 and RAW["fb_daily_max"] == 10      # owner 23 Dec: at most 10 news a day per page
+    assert RAW["news_daily_max"] == 15 and RAW["news_gap_min"] == 40 and RAW["fb_daily_max"] == 10      # owner 28 Dec: 15 news a day per page
     assert CFG["news_from_hour"] == 6 and CFG["news_to_hour"] == 22
     for key in ("madurai", "ranipet", "kallakurichi"):
         p = CFG["pages"][key]
@@ -123,6 +123,7 @@ def test_failed_posts_do_not_count():
 
 def test_power_cuts_count_in_the_days_ten_but_not_in_the_news_cap_nor_gap():      # owner 24 Dec: 10 posts a day in all
     cut = {"story": "MADURAI-PC-1", "day": "2026-12-22", "at": at(8, 50).isoformat(), "ig": "x", "fb": ""}
+    CFG = dict(globals()["CFG"], daily_max=10)      # the rule itself; the live number is 20 from 28 Dec (15 news + the power cuts)
     st = {"posted": [cut] * 10, "news": []}
     assert N.news_today(st, datetime.date(2026, 12, 22)) == 0
     assert N.room({"posted": [cut] * 9, "news": []}, at(9), CFG) == (True, "")
@@ -380,7 +381,7 @@ for _n, _f in list(globals().items()):
 
 # ---------------------------------------------------------------- owner 24 Dec: Instagram only, 10 posts a day in all, a power cut never missed
 def test_instagram_only_even_with_facebook_secrets(monkeypatch):
-    assert RAW["facebook"] is False and RAW["daily_max"] == 10
+    assert RAW["facebook"] is False and RAW["daily_max"] == 20 and RAW["news_daily_max"] == 15
     monkeypatch.setattr(P, "creds", lambda key: ("pid", "tok"))
     assert not any(P.facebook_on(k, RAW) for k in RAW["pages"]) and P.facebook_on("madurai", dict(RAW, facebook=True))
     posted, fb = [], []
@@ -392,6 +393,7 @@ def test_instagram_only_even_with_facebook_secrets(monkeypatch):
 
 
 def test_ten_a_day_counts_power_cuts_and_news_together():
+    RAW = dict(globals()["RAW"], daily_max=10)      # the rule itself; live 20 from 28 Dec
     st = {"posted": [rec(7)] * 6, "news": [rec(8), rec(10), rec(12)]}
     assert P.total_today(st, at(20).date()) == 9 and N.room(st, at(20), RAW)[0]
     st["posted"].append(rec(13))

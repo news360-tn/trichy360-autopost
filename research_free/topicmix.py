@@ -54,8 +54,8 @@ def cfg():
             full = json.loads(p.read_text(encoding="utf-8"))
             _CACHE["c"] = dict(full.get("topic_mix") or {})
             np_ = full.get("news_poster") or {}
-            if (os.environ.get("NEWS_POSTER") or str(int(np_.get("on") is True))) == "1" and _CACHE["c"]:      # owner 27 Dec: the poster day (35 news) - config.json news_poster
-                _CACHE["c"]["day_total"] = int(np_.get("day_max", 35))
+            if (os.environ.get("NEWS_POSTER") or str(int(np_.get("on") is True))) == "1" and _CACHE["c"]:      # owner 28 Dec: the poster day (30 news) - config.json news_poster
+                _CACHE["c"]["day_total"] = int(np_.get("day_max", 30))
         c = _CACHE["c"]
     except Exception:
         c = {}

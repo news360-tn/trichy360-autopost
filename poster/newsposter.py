@@ -1,20 +1,21 @@
-"""News posters for Trichy 360 (owner 27 Dec): a news that is not reel news becomes a 1-2 page portrait poster (1080x1440, 3:4) - brush / ribbon
-headline in white + yellow, icon rows with every key point, a scene drawn by code (no AI picture, no picture cost).
+"""News posters (owner 27-28 Dec): of the day's 30 news 15-20 are reels and the rest are 1-4 page portrait posters (1080x1440, 3:4) with every key point.
 
 Everything hangs on ONE switch, config.json "news_poster": {"on": true/false}. Off = posting is exactly as before.
-  wanted(row, cfg, topic, blocked)   which news is a poster
-  day_plan(config)                   the day's limits (35 a day, evenly spaced) while the switch is on
+  wanted(...)                        which news is a poster (the news this page's viewers watch most stay reels)
+  day_plan(config)                   the day's limits (30 a day, evenly spaced) while the switch is on
   content(headline, caption, ...)    the poster's text: only sentences of the caption, which is already fact-checked. A free AI may shorten them;
                                      every line it writes is checked against ONE sentence of the caption (checked()), else the sentence itself is used
-  render(content, outdir)            the page pictures (JPG)"""
+  render(content, outdir)            the page pictures (JPG); the look is in posterdesign.py"""
 import base64, copy, functools, html, os, re
 from pathlib import Path
+
+import posterdesign
 
 HERE = Path(__file__).resolve().parent
 ICONS = HERE / "assets" / "icons3d"      # Microsoft Fluent Emoji 3D (MIT, LICENSE beside them)
 FONT = HERE / "assets" / "fonts" / "AnekTamil.ttf"      # Google Fonts, OFL
 W, H = 1080, 1440
-DEFAULT_REEL_TOPICS = ("power_cut", "crime", "accident", "civic", "weather", "politics")      # 48% of the last 160 news (27 Dec); the other 52% are posters
+DEFAULT_REEL_TOPICS = ("power_cut", "crime", "accident", "civic", "weather", "politics")      # only used while the page has no learned score yet
 # a death, a missing child, a suicide or an attack is never shown on a colourful poster - it stays a reel
 SENSITIVE = re.compile(r"உயிரிழ|பலி(?!பீட)|மரண|மறைவு|தற்கொலை|கொலை|சடலம்|மாயம்|பலாத்கார|போக்சோ|பாலியல்|தாக்குதல்|காயம்|படுகாய|கைது|திருட்டு|கொள்ளை|விபத்து|மோசடி|பறிப்பு|போதை|கஞ்சா")
 
@@ -31,6 +32,11 @@ def on(config):
     return settings(config)["on"]
 
 
+def pages(config):
+    """the pages whose news may go out as posters (news_poster.pages, this repository's own district page); none when it is not set"""
+    return tuple(settings(config).get("pages") or ())
+
+
 def day_plan(config):
     """the config with the poster day's limits (news_poster.day_max news, a minimum gap, block quotas); the same object when the switch is off"""
     s = settings(config)
@@ -43,7 +49,7 @@ def day_plan(config):
             ts[k] = s[k]
     if s.get("spacing_min"):
         c.setdefault("posting", {})["spacing_min"] = max(float(s["spacing_min"]), float(c.get("posting", {}).get("spacing_min", 0)))
-    c.setdefault("topic_mix", {})["day_total"] = int(s.get("day_max", 35))
+    c.setdefault("topic_mix", {})["day_total"] = int(s.get("day_max", 30))
     if isinstance(c.get("lowcar"), dict):
         c["lowcar"]["on"] = False      # the low-interest news are posters now, not one evening carousel
     return c
@@ -59,12 +65,39 @@ def no_drug_slogan(headline):
     return h if re.search(r"கைது|பறிமுதல்|வழக்கு|கடத்த|சிறை|போலீசில்", h) else _SLOGAN.sub("", h)
 
 
-def wanted(headline, topic, config, blocked=False):
-    """is this news a poster? `blocked`: urgent / power cut / must-go / the owner's own choice - always the earlier way (reel)"""
+def sensitive(headline):
+    return bool(SENSITIVE.search(headline or ""))
+
+
+def cut_score(rows, score, topic, share=.57, last=150):
+    """the learned score from which a news is a reel, so that about `share` of this page's news are reels. rows = the page's own insights rows
+    (poster/insights/history.json: caption, t); score / topic = research_free/learned.py. Tested on 7 pages, 6-26 Dec (~3,000 reels): with 57-60% reels
+    the reels keep 79% of all views and 84% of the page's best news. None = not enough news measured yet."""
+    heads = [str(r.get("caption") or "").split("\n")[0] for r in sorted(rows, key=lambda r: str(r.get("t")))]
+    heads = [h for h in heads if h and not re.search(r"ராசி\s?பலன்|தங்கம்? (?:விலை|வெள்ளி)|தங்க விலை", h)][-last:]
+    if len(heads) < 60:
+        return None
+    rest = sorted(score(h) or 0 for h in heads if not sensitive(h) and topic(h) != "power_cut")
+    forced = 1 - len(rest) / len(heads)      # deaths, arrests, power cuts are always reels
+    want = min(1, max(0, (share - forced) / max(.01, 1 - forced)))
+    return rest[min(len(rest) - 1, int(len(rest) * (1 - want)))] if rest else None
+
+
+def wanted(headline, topic, config, blocked=False, score=None, cut=None, today=(0, 0)):
+    """is this news a poster? `blocked`: urgent / power cut / must-go / the owner's own choice - always a reel, like deaths, arrests and accidents.
+    The other news: the ones this page's viewers are likely to watch (learned score >= cut) are reels, the rest are posters.
+    today = (reels, posters) already posted today: never more than reel_max reels or poster_max posters of these news"""
     s = settings(config)
-    if not s["on"] or blocked or SENSITIVE.search(headline or ""):
+    if not s["on"] or blocked or sensitive(headline) or topic == "power_cut":
         return False
-    return topic not in (s.get("reel_topics") or DEFAULT_REEL_TOPICS)
+    reels, posters = today
+    if reels >= int(s.get("reel_max", 20)):
+        return True
+    if posters >= int(s.get("poster_max", 15)):
+        return False
+    if score is None or cut is None:
+        return topic not in (s.get("reel_topics") or DEFAULT_REEL_TOPICS)
+    return score < cut
 
 
 # ---------------------------------------------------------------- the text
@@ -152,6 +185,9 @@ def _only_on_top(lines, head, src):
     return out
 
 
+_EN = dict(zip("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(), "ஜனவரி பிப்ரவரி மார்ச் ஏப்ரல் மே ஜூன் ஜூலை ஆகஸ்ட் செப்டம்பர் அக்டோபர் நவம்பர் டிசம்பர்".split()))
+
+
 def date_of(caption, fallback=""):
     """'27 டிசம்பர் 2026' of the caption's 📍 line"""
     for x in (caption or "").split("\n"):
@@ -159,6 +195,9 @@ def date_of(caption, fallback=""):
             m = re.search(rf"\d{{1,2}}\s+{MONTH}\s+\d{{4}}", x)
             if m:
                 return m.group(0)
+            m = re.search(r"(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+(\d{4})", x)
+            if m:
+                return f"{m.group(1)} {_EN[m.group(2)]} {m.group(3)}"
     return fallback
 
 
@@ -231,7 +270,48 @@ def _short(s, limit=118):
     return parts if len(parts) > 1 and all(len(p) > 18 for p in parts) else [s]
 
 
-def content(headline, caption, place="", date="", sid="", cat="", topic="", ask=None):
+FACT = {"நாள்": "calendar", "தேதி": "calendar", "கடைசி நாள்": "calendar", "விண்ணப்பிக்க கடைசி நாள்": "calendar", "காலம்": "calendar", "நேரம்": "clock", "தரிசன நேரம்": "clock", "இடம்": "pin", "இடங்கள்": "pin",
+        "வழித்தடம்": "road", "நிதி": "cash", "திட்ட மதிப்பீடு": "cash", "மதிப்பீடு": "cash", "கட்டணம்": "cash", "சம்பளம்": "cash", "தொடர்புக்கு": "phone", "வயது": "people", "தகுதி": "cap"}
+MAIN_FACT = ("calendar", "clock", "cash", "phone")
+
+
+def facts_of(caption, date="", place=""):
+    """[(picture, label, value)] - at most 3 short facts the caption itself writes as 'label: value' above its full text. The news date alone is no fact of the news"""
+    out = []
+    for x in (caption or "").split("முழு விவரம்")[0].split("\n")[1:]:
+        m = re.fullmatch(r"([^:]{2,26}?)\s*:\s*(.{2,44}?)\.?", _EMOJI.sub("", x).strip(" •-–"))
+        if not m or m.group(1).strip() not in FACT:
+            continue
+        a, v = m.group(1).strip(), m.group(2).strip()
+        if FACT[a] == "calendar" and (re.fullmatch(rf"(?:\d{{1,2}}\s+{MONTH}|{MONTH}\s+\d{{1,2}}),?\s+\d{{4}}", v) or (date and set(_nums(v)) <= set(_nums(date)) and not re.search(r"முதல்|வரை|அமல்", v))):
+            continue
+        if FACT[a] == "pin" and (v == place or len(v) > 34):
+            continue
+        out.append((FACT[a], a, v))
+    out = out[:3]
+    return out if any(i in MAIN_FACT for i, _, _ in out) else []
+
+
+_BADGE = re.compile(r"(?<![\d.,/-])(ரூ\.?\s?|₹\s?)?(\d+(?:,\d+)*(?:\.\d+)?)\s?(கோடி|லட்ச|ஆயிர|ஏக்கர|கி\.?\s?மீ|சதவீத|டன்|அடி(?![\u0b80-\u0bff])|பேர(?=்|ு)|நாட்கள|இடங்கள|பணியிடங்கள|மாவட்டங்கள|மண்டலங்கள|%)?")
+_UNIT_NAME = {"கோடி": "கோடி", "லட்ச": "லட்சம்", "ஆயிர": "ஆயிரம்", "ஏக்கர": "ஏக்கர்", "சதவீத": "சதவீதம்", "டன்": "டன்", "அடி": "அடி", "பேர": "பேர்", "நாட்கள": "நாட்கள்", "இடங்கள": "இடங்கள்",
+              "பணியிடங்கள": "பணியிடங்கள்", "மாவட்டங்கள": "மாவட்டங்கள்", "மண்டலங்கள": "மண்டலங்கள்", "%": "%"}
+
+
+def badge_of(head, big=None):
+    """THE number of the news for the sticker: the AI's checked one, else a sum / a count the headline itself has (never a year, a date or a clock time)"""
+    if big:
+        return big["value"], big["label"]
+    for m in _BADGE.finditer(head or ""):
+        money, num, unit = m.group(1), m.group(2), m.group(3)
+        after = (head or "")[m.end():]
+        if not (money or unit) or re.match(r"[\u0b80-\u0bff]*த்து\s*\d|[.,:/]\d", after) or (money and not unit and re.match(r"\d", after)):
+            continue      # 'ரூ.5 ஆயிரத்து 500' is not 5 thousand: no sticker rather than a wrong number
+        name = "கி.மீ" if (unit or "").startswith("கி") else _UNIT_NAME.get(unit or "", "")
+        return (("ரூ." if money else "") + num + (" " + name if name else "")).replace(" %", "%"), ""
+    return None
+
+
+def content(headline, caption, place="", date="", sid="", cat="", topic="", ask=None, page="trichy", paper=""):
     head, src = story(caption)
     head = _head(head if 12 <= len(head) <= 120 else (headline or head))
     if len(src) < 2:
@@ -264,8 +344,7 @@ def content(headline, caption, place="", date="", sid="", cat="", topic="", ask=
         pts = [p for s in src for p in _short(s)]
     if big and re.match(r"மணி(?!\s?நேர)", re.sub(r"^[\d\s.:,–-]+", "", big["value"] + " " + big["label"])):
         big = None      # a clock time is no big number
-    if big and set(_nums(big["value"])) <= set(_nums(head)):
-        big = None      # the headline shows this number already
+    pts = [p for p in pts if not p.rstrip().endswith(":")] or pts      # "நிகழ்வின் முக்கிய அம்சங்கள்:" alone says nothing
     seen, out = set(), []
     for p in pts:
         ws = [w for w in _words(p) if w not in _GLUE]
@@ -275,8 +354,10 @@ def content(headline, caption, place="", date="", sid="", cat="", topic="", ask=
             out.append(p)
     out = [re.sub(rf"(?:நேற்று முன்தினம்|நேற்று|இன்று|நாளை)\s*\(({MONTH}\s\d{{1,2}})\)", r"\1", p) for p in out]      # the date alone: 'yesterday' is wrong a day later
     n = int(re.sub(r"\D", "", str(sid)) or 0)
-    return {"id": sid, "head": head, "points": out, "sub": sub, "big": big, "place": place or "திருச்சி", "date": date, "n": n, "how": how,
-            "scene": scene_of(head + " " + cat, topic)}
+    c = {"id": sid, "head": head, "points": out, "sub": sub, "big": big, "place": place, "date": date, "n": n, "how": how, "page": page, "paper": paper,
+         "scene": scene_of(head + " " + cat, topic), "facts": facts_of(caption, date, place), "badge": badge_of(head, big)}
+    c["layout"] = posterdesign.layout_of(head, out, c["scene"], c["badge"], c["facts"])
+    return c
 
 
 # ---------------------------------------------------------------- which picture, which colours
@@ -302,21 +383,6 @@ def scene_of(text, topic=""):
     return next((k for k, w in SCENES if re.search(w, text or "")), TOPIC_SCENE.get(topic, "city"))
 
 
-# banner dark, banner light, bright line, highlight in text, page top, page bottom, second colour (labels, footer)
-PAL = {
-    "maroon": ("#6d0710", "#b5121f", "#ffe600", "#b3121d", "#fbe3ad", "#f0c069", "#0f2a63"),
-    "navy": ("#071c4d", "#12439c", "#ffe600", "#b3121d", "#dcecff", "#8fbdf0", "#a30f1b"),
-    "green": ("#063d22", "#0d7a42", "#ffee32", "#0a6b38", "#ecf8cf", "#a9d877", "#8a4b08"),
-    "teal": ("#033f4d", "#04809a", "#fff04a", "#b3121d", "#d9f7fa", "#84d3df", "#0b2f6b"),
-    "purple": ("#32095e", "#7420b8", "#ffe600", "#8c1294", "#f3e3ff", "#cda2ef", "#b01657"),
-    "saffron": ("#7a2100", "#d4570a", "#fff04a", "#b32a00", "#fff0c4", "#ffc860", "#7d0f3f"),
-    "pink": ("#6b0a3f", "#c31768", "#ffee32", "#b30f55", "#ffe6ef", "#f7b0cb", "#1c2f7d"),
-    "night": ("#0a1027", "#27356f", "#ffd91a", "#b3121d", "#dfe5f7", "#a6b4dd", "#a30f1b"),
-}
-THEME = {"temple": ("saffron", "maroon", "purple"), "train": ("navy", "maroon", "teal"), "plane": ("navy", "purple"), "bus": ("maroon", "navy", "teal"), "water": ("teal", "navy"),
-         "weather": ("night", "teal", "navy"), "farm": ("green", "saffron"), "bridge": ("navy", "maroon", "night"), "road": ("maroon", "navy", "night"), "hospital": ("teal", "pink", "navy"),
-         "sports": ("purple", "green", "navy"), "jobs": ("navy", "green", "purple"), "school": ("purple", "navy", "pink"), "money": ("green", "maroon"), "event": ("pink", "purple", "night"),
-         "govt": ("maroon", "navy", "teal"), "city": ("navy", "maroon", "purple")}
 # sky top, sky bottom, ground, big picture, left, right, small ones
 SCENE = {
     "temple": ("#ff9a3d", "#ffe9b0", "hill", "temple", "lamp", "bell", ("lotus", "flower")), "train": ("#3f9bea", "#d8f0ff", "rail", "metro", "station", "clock", ("ticket",)),
@@ -334,7 +400,7 @@ ICON = [      # the picture beside a point: first match wins
     ("scales", "நீதிமன்ற|நீதிபதி|வழக்கு"), ("metro", "ரயில்"), ("bus", "பேருந்து|பஸ்"), ("plane", "விமான"), ("temple", "கோயில்|கோவில்|ஆதீன"), ("lamp", "பக்தர்|தரிசன|பூஜை|வழிபா|சேவை"),
     ("rice", "நெல்|நெற்|பயிர்|சாகுபடி"), ("tractor", "விவசாய|வேளாண்|உழவ"), ("drop", "தண்ணீர்|குடிநீர்|பாசன|காவிரி|வாய்க்கால்|நீர்"), ("rain", "மழை|புயல்"), ("wrench", "பராமரிப்பு|பழுது|தொழில்நுட்ப"),
     ("crane", "பாலம்|கட்டுமான|பணிகள்|அமைக்க|கார்டர்"), ("road", "சாலை|நெடுஞ்சாலை|கி\\.?மீ"), ("hospital", "மருத்துவ|சிகிச்சை"), ("cap", "மாணவ|கல்லூரி|பல்கலை|பட்டதாரி|பட்டமளி"), ("school", "பள்ளி|ஆசிரிய|பயிற்சி"),
-    ("trophy", "போட்டி|அணி|வெற்றி|கபடி|பரிசு"), ("music", "இசை|கச்சேரி|பாட"), ("mic", "பேச|கூறினா|என்றார்|தெரிவித்|வலியுறுத்|கருத்து"), ("memo", "கோரி|மனு|தீர்மான|வேண்டும்"),
+    ("trophy", "போட்டி|அணி|வெற்றி|கபடி|பரிசு"), ("music", "இசை(?!வு)|கச்சேரி|பாடல்|பாடகர|பாடின"), ("mic", "பேச|கூறினா|என்றார்|தெரிவித்|வலியுறுத்|கருத்து"), ("memo", "கோரி|மனு|தீர்மான|வேண்டும்"),
     ("doc", "அறிக்கை|திட்ட|டெண்டர்|ஒப்பந்த"), ("govt", "அரசு|துறை|மாநகராட்சி|ஆட்சியர்|அதிகாரி|அலுவலக"), ("people", "பேர்|மக்கள்|பயணிகள்|பொதுமக்கள்|பணியாளர்|தலைமை"), ("pin", "பகுதி|அருகே|இடத்தில்|நகர்"),
 ]
 
@@ -367,7 +433,8 @@ def _gopuram(x, base, h, c, o=1):
     return f'<g fill="{c}" opacity="{o}">{s}</g>'
 
 
-def scene(kind, n=0, h=600):
+def scene(kind, n=0, h=600, fort=False):
+    """the drawn picture for a news without a photo"""
     s1, s2, ground, main, left, right, small = SCENE[kind]
     dark = kind in ("weather", "event")
     g = 430      # the ground line
@@ -378,8 +445,9 @@ def scene(kind, n=0, h=600):
         o += f'<circle cx="{820 if n % 2 else 250}" cy="235" r="330" fill="url(#sun)"/>'
     for x, y, r in ((110, 190, 1), (520, 120, .8), (900, 210, 1.15)):
         o += f'<g fill="#fff" opacity="{.25 if dark else .8}" transform="translate({x},{y}) scale({r})"><ellipse rx="95" ry="23"/><circle cx="-34" cy="-14" r="28"/><circle cx="12" cy="-27" r="38"/><circle cx="52" cy="-9" r="24"/></g>'
-    # skyline: Rockfort hill, temple towers, houses
-    o += f'<g opacity="{.28 if dark else .5}"><path d="M560 {g} C600 {g - 120} 680 {g - 190} 760 {g - 185} C850 {g - 180} 900 {g - 90} 960 {g}Z" fill="{far}"/><path d="M700 {g - 180} h120 v-26 h-22 v-20 h-20 v-22 h-36 v22 h-20 v20 h-22z" fill="{far}"/></g>'
+    # skyline: temple towers, houses; the Rockfort hill only for Trichy
+    if fort:
+        o += f'<g opacity="{.28 if dark else .5}"><path d="M560 {g} C600 {g - 120} 680 {g - 190} 760 {g - 185} C850 {g - 180} 900 {g - 90} 960 {g}Z" fill="{far}"/><path d="M700 {g - 180} h120 v-26 h-22 v-20 h-20 v-22 h-36 v22 h-20 v20 h-22z" fill="{far}"/></g>'
     o += _gopuram(150, g + 4, 250, far, .3 if dark else .55) + _gopuram(1000, g + 4, 170, far, .25 if dark else .45)
     if ground == "city" or dark:
         for i, x in enumerate(range(-10, 1100, 74)):
@@ -415,18 +483,6 @@ def scene(kind, n=0, h=600):
     for i, s in enumerate(small):
         o += _img(s, (268, 706)[i % 2] + (-10 if s in ("sun",) else 0), g - (330 if s in ("sun", "sparkles", "party") else 48), 104)
     return f'<svg class="scene" width="{W}" height="{h}" viewBox="0 0 {W} {h}">{o}</svg>'
-
-
-def brush(c1, c2, seed, w, h):
-    """a dry-brush stroke; the ends are torn, the middle stays solid so the letters are readable"""
-    import random
-    r, o, rows = random.Random(seed), "", max(6, int(h / 24))
-    for k in range(rows):
-        y = h * (.05 + .9 * k / (rows - 1))
-        o += f'<path d="M{r.uniform(4, 62):.0f} {y + 7:.0f} Q{w / 2} {y - 9:.0f} {w - r.uniform(4, 62):.0f} {y - 7:.0f}" stroke-width="{h / rows * 1.8:.0f}"/>'
-    return (f'<svg class="br" preserveAspectRatio="none" viewBox="0 0 {w} {h}"><defs><linearGradient id="g{seed}" x2="1" y2="1"><stop offset="0" stop-color="{c1}"/><stop offset=".5" stop-color="{c2}"/><stop offset="1" stop-color="{c1}"/></linearGradient>'
-            f'<filter id="f{seed}" x="-10%" y="-30%" width="120%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".012 .15" numOctaves="3" seed="{seed}"/><feDisplacementMap in="SourceGraphic" scale="44" xChannelSelector="R" yChannelSelector="G"/></filter></defs>'
-            f'<g filter="url(#f{seed})" stroke="{c1 if c1 == c2 else f"url(#g{seed})"}" fill="none">{o}</g></svg>')
 
 
 def split_head(t, limit=25):
@@ -483,108 +539,76 @@ def splits(points, most=4):
     return out
 
 
-CSS = """@font-face{font-family:Anek;src:url(%s);font-weight:100 800;font-stretch:75%% 125%%}
-*{box-sizing:border-box;margin:0;padding:0}body{background:#222}
-.p{width:1080px;height:1440px;position:relative;overflow:hidden;font-family:Anek;font-weight:700;font-stretch:80%%;color:#15110d;display:flex;flex-direction:column}
-.scene{position:absolute;left:0;top:0}.fade{position:absolute;left:0;right:0;top:470px;height:135px}
-.top{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:24px 26px 0;gap:14px}
-.chip{border-radius:17px;padding:9px 22px 3px;font-size:33px;line-height:1.25;white-space:nowrap;box-shadow:0 4px 10px #0007;border:3px solid #fff}
-.loc{display:flex;align-items:center;gap:12px}.logo{height:58px;width:58px;clip-path:circle(48.4%% at 49.6%% 49.2%%)}
-.hd{position:relative;z-index:2;margin:0 24px;text-align:center;padding:36px 40px 26px;transform:rotate(-1.6deg)}
-.br{position:absolute;inset:0;width:100%%;height:100%%;z-index:-1;overflow:visible;filter:drop-shadow(0 8px 9px #0006)}
-.hd .l{white-space:nowrap;display:block;width:max-content;margin:0 auto;font-weight:800;line-height:1.16;transform:skewX(-8deg);color:#fff;text-shadow:0 4px 0 #0009,0 7px 12px #0009}
-.hd .l.y{color:var(--y)}.box{position:absolute;inset:8px 6px;z-index:-1;border-radius:32px;transform:skewX(-5deg);background:linear-gradient(170deg,var(--l),var(--d) 65%%);border:5px solid #fff;box-shadow:0 0 0 4px var(--y),0 12px 22px #0008}
-.strip{position:absolute;z-index:-1;left:-34px;right:-34px;top:3px;bottom:3px}.hd.tri .l{margin:5px auto 0;padding:9px 34px 0;position:relative;z-index:1}
-.hd.tri .l .bg{position:absolute;inset:0 -6px;z-index:-1}.hd.tri .l.y{color:#17110a;text-shadow:none}
-.sub{position:relative;z-index:3;align-self:center;margin-top:-10px;padding:20px 58px 10px;font-size:41px;white-space:nowrap;transform:rotate(-1.6deg)}
-.sub span{display:block;transform:skewX(-8deg)}
-.big{position:relative;z-index:2;align-self:center;display:flex;align-items:center;gap:26px;background:linear-gradient(170deg,var(--l),var(--d));border:5px solid #ffe08a;border-radius:28px;color:#fff;padding:16px 40px 4px;margin:14px 0 0;box-shadow:0 8px 18px #0006;white-space:nowrap}
-.big b{font-size:88px;line-height:1.05;font-weight:800;color:var(--y);text-shadow:0 4px 0 #0008}.big i{font-style:normal;font-size:46px;line-height:1.1}
-.rows{position:relative;z-index:2;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly;gap:12px;margin:16px 28px 14px}
-.row{display:flex;align-items:stretch;background:#fffefa;border-radius:24px;box-shadow:0 5px 13px #0003;border:3px solid #fff;overflow:hidden;flex:0 1 auto}
-.row.alt{background:#fff6bf}.ic{width:126px;flex:none;background:linear-gradient(160deg,var(--l),var(--d));display:flex;align-items:center;justify-content:center;border-radius:20px;margin:-1px}
-.ic img{width:94px;height:94px;filter:drop-shadow(0 4px 5px #0007)}.tx{flex:1;padding:16px 24px 8px 24px;margin:12px 0 12px 18px;border-left:6px solid var(--h);line-height:1.24;font-size:var(--fs,40px);display:flex;align-items:center;padding-block:4px 0}
-.hot{color:var(--h);font-weight:800;font-size:1.1em;white-space:nowrap}
-.more{position:relative;z-index:2;align-self:center;background:var(--s);color:#fff;border:4px solid #fff;border-radius:40px;padding:11px 40px 3px;font-size:36px;margin-bottom:12px;box-shadow:0 5px 12px #0005}.more em{font-style:normal;color:var(--y)}
-.ft{position:relative;z-index:2;flex:none;height:84px;background:linear-gradient(90deg,var(--d),var(--l),var(--d));border-top:7px solid #ffd21a;color:#fff;display:flex;align-items:center;justify-content:center;gap:20px;font-size:35px;padding-top:4px}
-.ft span{background:#ffe600;color:#17110a;border-radius:30px;padding:9px 26px 3px;font-size:34px;font-weight:800}"""
-
-FIT = """()=>{const bad=[];for(const p of document.querySelectorAll('.p')){
-for(const l of p.querySelectorAll('.hd .l')){const max=l.closest('.tri')?880:920;let f=parseFloat(getComputedStyle(l).fontSize);while(l.offsetWidth>max&&f>30){f-=1;l.style.fontSize=f+'px'}}
-for(const [q,max] of [['.sub span',860],['.loc .chip',560]])for(const s of p.querySelectorAll(q)){let f=parseFloat(getComputedStyle(s).fontSize);while(s.scrollWidth>max&&f>20){f-=1;s.style.fontSize=f+'px'}s.style.maxWidth='none'}
-const b=p.querySelector('.big');if(b){let k=1;while(b.offsetWidth>1000&&k>.4){k-=.04;b.querySelector('b').style.fontSize=88*k+'px';b.querySelector('i').style.fontSize=46*k+'px'}}
-const r=p.querySelector('.rows');const over=()=>{const hs=[...r.children].reduce((a,c)=>a+c.offsetHeight,0)+12*(r.children.length-1);return hs>r.clientHeight+1||[...r.querySelectorAll('.tx')].some(t=>t.scrollWidth>t.clientWidth+1||t.scrollHeight>t.parentElement.clientHeight+2)};
-for(const c of r.children)c.style.flexShrink=0;let f=54;p.style.setProperty('--fs',f+'px');while(over()&&f>24){f-=1;p.style.setProperty('--fs',f+'px')}
-const need=p.dataset.k=='0'?32:33;if(over()||f<need)bad.push('text too small: '+f);p.dataset.fs=f;
-const sc=p.querySelector('.scene');if(sc){const y=p.querySelector('.hd').offsetTop;const fr=p.querySelector('.fade');sc.style.top=(y+52-476)+'px';fr.style.top=(y+20)+'px'}
-for(const l of p.querySelectorAll('.hd .l'))if(l.offsetWidth>960)bad.push('headline too wide')}
-return bad}"""
-
-
-def _logo():
-    f = HERE.parent / "kit" / "logo_trichy.png"
+def _logo(page):
+    f = HERE.parent / "kit" / f"logo_{page}.png"
     return "data:image/png;base64," + base64.b64encode(f.read_bytes()).decode()
 
 
-def page_html(c, points, k, total, space=300, handle="trichy360.official"):
-    kind, n = c["scene"], c["n"]
-    d, l, y, h, t1, t2, s = PAL[THEME[kind][n % len(THEME[kind])]]
-    lines = split_head(c["head"], 25 if k == 0 else 44)
-    style = ("brush", "box", "tri")[n % 3] if k == 0 else "box"
-    has = [bool(re.search(r"\d", x)) for x in lines]
-    hot = has.index(True) if any(has) and not all(has) else (1 if len(lines) > 1 else 0)
-    size = {2: 100, 3: 84, 4: 72}.get(len(lines), 90) if k == 0 else {2: 60, 3: 52, 4: 48}.get(len(lines), 60)
-    if style == "tri":
-        hd = '<div class="hd tri">' + "".join(
-            f'<div class="l{" y" if i == hot else ""}" style="font-size:{size + (6 if i == hot else 0)}px"><i class="bg">{brush("#ffe21a", "#ffe21a", n + i + 3, 900, 110) if i == hot else brush(d, l, n + i + 3, 900, 110)}</i>{html.escape(x)}</div>' for i, x in enumerate(lines)) + "</div>"
-    else:
-        bg = brush(d, l, n + 2, 1030, 300) if style == "brush" else '<div class="box"></div>'
-        hd = f'<div class="hd">{bg}' + "".join(f'<div class="l{" y" if i == hot else ""}" style="font-size:{size + (10 if i == hot else 0)}px">{html.escape(x)}</div>' for i, x in enumerate(lines)) + "</div>"
-    used, rows = set(c.setdefault("_used", [])), ""
-    for i, p in enumerate(points):
-        ic = icon_of(p, used)
-        used.add(ic)
-        rows += f'<div class="row{" alt" if i % 2 else ""}"><div class="ic"><img src="{_uri(ic)}"></div><div class="tx"><div>{_hot(p)}</div></div></div>'
-    c["_used"] = list(used)
-    sub = ""
-    if k == 0 and c["sub"]:
-        sub = f'<div class="sub">{brush("#ffffff", "#ffffff", n + 9, 800, 84)}<span>{_hot(c["sub"])}</span></div>'
-    big = f'<div class="big"><b>{html.escape(c["big"]["value"])}</b><i>{html.escape(c["big"]["label"])}</i></div>' if k == 0 and c["big"] else ""
-    space = space if k == 0 else 34      # how much of the scene stays free above the headline
-    more = '<div class="more"><em>அடுத்த பக்கம்</em> – முழு விவரம் ➜</div>' if k + 1 < total else ""
-    top = (f'<div class="top"><div class="loc"><img class="logo" src="{_logo()}"><div class="chip" style="background:{d};color:#fff">{html.escape(c["place"])}</div></div>'
-           f'<div class="chip" style="background:#fff;color:{h}">{html.escape(c["date"])}</div></div>')
-    sc = f'{scene(kind, n)}<div class="fade" style="background:linear-gradient({t1}00,{t1})"></div>'
-    if k:
-        sc = '<div style="position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 12%,#ffffff55 0 7deg,#ffffff00 7deg 14deg)"></div>'
-    return (f'<div class="p" data-k="{k}" style="--d:{d};--l:{l};--y:{y};--h:{h};--s:{s};background:linear-gradient({t1} 40%,{t2})">{sc}{top}<div style="height:{space}px;flex:none"></div>{hd}{sub}{big}'
-            f'<div class="rows">{rows}</div>{more}<div class="ft">உள்ளூர் செய்திகளுக்கு <span>@{handle}</span> Follow செய்யுங்கள்</div></div>')
+def photo(path, w=1080):
+    """(data address, where the subject stands from top 0-100) of the news picture; the tall reel picture is cut around the part with the most detail"""
+    import io
+    from PIL import Image, ImageFilter
+    im = Image.open(path).convert("RGB")
+    if min(im.size) < 400:
+        raise ValueError("picture too small")
+    g = im.convert("L").resize((54, max(20, round(54 * im.height / im.width)))).filter(ImageFilter.FIND_EDGES)
+    rows = [sum(g.getpixel((x, y)) for x in range(3, 51)) for y in range(2, g.height - 2)]
+    win = max(6, round(len(rows) * .36))
+    mid = lambda y: 1 - .55 * abs((y + win / 2) / len(rows) - .44)      # the middle-upper part counts more: a reel's picture keeps its subject there
+    best = max(range(len(rows) - win + 1), key=lambda y: sum(rows[y:y + win]) * mid(y))
+    oy = round(100 * best / max(1, len(rows) - win))
+    im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS) if im.width > w else im
+    b = io.BytesIO()
+    im.save(b, "JPEG", quality=90)
+    return "data:image/jpeg;base64," + base64.b64encode(b.getvalue()).decode(), max(8, min(70, oy))
+
+
+TOOLS = {"icon": _uri, "icon_of": icon_of, "hot": _hot, "split_head": split_head, "logo": _logo}
 
 
 def render(c, outdir, scale=1):
-    """[jpg, ...] - 1 or 2 pages; raises when a text would not fit or would be too small to read (the caller then makes the usual reel)"""
+    """[jpg, ...] - 1 to 4 pages; raises when a text would not fit or would be too small to read (the caller then makes the usual reel)"""
     from PIL import Image
     from playwright.sync_api import sync_playwright
-    outdir = Path(outdir)
+    outdir = Path(outdir).resolve()
     outdir.mkdir(parents=True, exist_ok=True)
     f, out = outdir / "poster.html", []
     exe = os.environ.get("CHROME_PATH")
+    tools = dict(TOOLS, scene=lambda kind, n: scene(kind, n, fort=c["page"] == "trichy"))
     with sync_playwright() as pw:
         b = pw.chromium.launch(**({"executable_path": exe} if exe else {}))
         try:
             g = b.new_page(viewport={"width": W, "height": H}, device_scale_factor=scale)
             bad = ["no points"]
-            tries = [(sp, parts) for n in range(1, 5) for sp in (330, 270, 215) for parts in splits(c["points"]) if len(parts) == n]
-            for space, parts in tries:
-                body = "".join(page_html(dict(c, _used=[]), p, k, len(parts), space) for k, p in enumerate(parts))
-                f.write_text(f"<!doctype html><meta charset=utf-8><style>{CSS % FONT.as_uri()}</style>{body}", encoding="utf-8")
-                g.goto(f.as_uri())
+            letters = sum(map(len, c["points"]))
+            sizes = lambda n: ((690, 38, 1), (600, 37, 1), (520, 36, .94), (450, 36, .86), (400, 36, .8)) if n == 1 else ((690, 38, 1), (600, 36, 1), (500, 35, .92))      # picture height, smallest letters, headline size
+            tries = [(size, parts) for n in range(1, 5) if letters <= (0, 640, 1450, 2300, 9999)[n] for size in sizes(n) for parts in splits(c["points"]) if len(parts) == n]
+            css = f"<!doctype html><meta charset=utf-8><style>{posterdesign.CSS % FONT.as_uri()}</style>"
+
+            def load(size, parts, draft, band=()):
+                hero, need, big = size
+                d = dict(c, _used=[], _no=0, draft=draft, headsize=big, band=band)
+                body = "".join(posterdesign.page_html(d, p, k, len(parts), hero, need, tools) for k, p in enumerate(parts))
+                if draft and g.url.endswith("poster.html"):
+                    g.evaluate("h=>{document.body.innerHTML=h}", body)
+                else:
+                    f.write_text(css + body, encoding="utf-8")
+                    g.goto(f.as_uri())
                 g.evaluate("()=>document.fonts.ready.then(()=>1)")
-                bad = g.evaluate(FIT)
+                return g.evaluate(posterdesign.FIT)
+            for size, parts in tries:      # measured without the picture and the paint (fast), then drawn once in full
+                bad = load(size, parts, True)
+                if bad:
+                    continue
+                band = g.evaluate("()=>[...document.querySelectorAll('.p')].filter(p=>p.dataset.k!='0'&&+p.dataset.free>320).map(p=>+p.dataset.k)") if c.get("pic") else []
+                bad = load(size, parts, False, band) if band else ["-"]
+                if bad:
+                    bad = load(size, parts, False)
                 if not bad:
                     break
             if bad:
                 raise RuntimeError("poster: " + "; ".join(bad))
+            g.evaluate("()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>1)))")
             g.wait_for_timeout(300)
             for k, el in enumerate(g.query_selector_all(".p"), 1):
                 png = outdir / f"poster{k}.png"

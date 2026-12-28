@@ -1,0 +1,260 @@
+"""The look of a news poster (owner 28 Dec): the news picture on top, a brush-stroke headline, every key point below - in the pages' own red, yellow and white.
+The news decides the design, so two posters rarely look the same:
+  layout_of()   the KIND of poster: number (a sum or a count is the news), event (date / time / place), notice (change, stop, warning), steps (jobs, schemes, how to
+                apply), voice (a demand, a statement), list (many short facts), photo (all other news)
+  LAYOUTS       what a kind looks like: picture frame, headline style, how the points stand
+  SCHEMES       which of our colours leads; it turns with the news number
+newsposter.py has the text rules and the switch; only page_html() and CSS here draw."""
+import html
+import itertools
+import re
+
+# page key -> (name on the poster, Instagram name)
+PAGES = {
+    "namakkal": ("நாமக்கல்", "namakkal360.official"), "rasipuram": ("ராசிபுரம்", "rasipuram360.official"), "coimbatore": ("கோவை", "coimbatore360.official"),
+    "erode": ("ஈரோடு", "erode360.official"), "karur": ("கரூர்", "karur360.official"), "salem": ("சேலம்", "salem360.official"),
+    "tirupur": ("திருப்பூர்", "tiruppur360.official"), "trichy": ("திருச்சி", "trichy360.official"), "madurai": ("மதுரை", "madurai360.official"),
+    "ranipet": ("ராணிப்பேட்டை", "ranipet360.official"), "kallakurichi": ("கள்ளக்குறிச்சி", "kallakurichi360.official"),
+}
+R, RD, Y, YD, K, W_ = "#D7191F", "#8E0B12", "#FFD233", "#FFB700", "#17110A", "#FFFFFF"
+# bg top, bg bottom, headline stroke, its letters, bright stroke, its letters, icon tile (2 colours), number / highlight in the text, second row colour, footer (2 colours), footer letters
+SCHEMES = {
+    "red": ("#FFF9EA", "#FFE7A8", R, W_, Y, K, R, RD, "#C4121A", "#FFF3C4", RD, R, W_),
+    "yellow": ("#FFE05A", "#FFC21A", K, W_, R, W_, K, "#3A2A14", "#C4121A", "#FFF7DA", K, "#3A2A14", W_),
+    "white": ("#FFFFFF", "#F6EFE0", Y, K, R, W_, "#FFD84D", YD, "#C4121A", "#FFF6D6", R, RD, W_),
+    "dark": ("#5E070C", "#2A0305", Y, K, W_, "#B50F16", R, RD, "#C4121A", "#FFF3C4", Y, YD, K),
+}
+# kind: (picture frames, headline styles, how the points stand, colours) - each list turns with the news number
+LAYOUTS = {
+    "photo": (("paint", "slant"), ("strokes", "block"), ("card", "line"), ("red", "yellow", "white", "dark")),
+    "number": (("paint", "slant"), ("block", "strokes"), ("card",), ("dark", "red", "yellow")),
+    "event": (("arch", "paint"), ("strokes", "tape"), ("line", "card"), ("red", "dark", "white")),
+    "notice": (("slant",), ("tape",), ("card",), ("yellow", "dark")),
+    "steps": (("frame", "slant"), ("block", "tape"), ("num",), ("white", "red", "yellow")),
+    "voice": (("paint", "frame"), ("box",), ("card", "line"), ("red", "white", "yellow")),
+    "list": (("slant", "paint"), ("strokes", "block"), ("grid",), ("red", "yellow", "white")),
+}
+HELPFUL = ("steps", "event", "notice")      # people send these to others: a share line on the last page
+_NOTICE = re.compile(r"ரத்து|தடை|மாற்றம்|எச்சரிக்கை|நிறுத்த|பாதிப்பு|தட்டுப்பாடு|பற்றாக்குறை|மூடல்|மூடப்ப|அபாய|நெரிசல்|சேதம்|பீதி|உலா|ஆக்கிரமிப்பு|காய்ச்சல்|கருகி|சரிவு")
+_STEPS = re.compile(r"விண்ணப்ப|வேலைவாய்ப்பு|வேலை வாய்ப்பு|பணியிட|ஆட்சேர்ப்பு|உதவித்தொகை|மானிய|பயிற்சி|முகாம்|தகுதி|பதிவு|சேர்க்கை|கடன்|காப்பீ")
+_EVENT = re.compile(r"விழா|உற்சவ|தொடக்கம்|தொடங்கு|நிகழ்ச்சி|போட்டி|மாநாடு|கச்சேரி|கண்காட்சி|தேரோட்ட|கும்பாபிஷேக|பூஜை|தரிசன|சிறப்பு ரயில்|நேரம்|பந்தய|வழிபாடு|ஊர்வல|திறப்பு")
+_VOICE = re.compile(r"கோரிக்கை|வலியுறுத்த|மனு(?![\u0b80-\u0bff])|புகார்|கண்டன|தீர்மான|போராட்ட|ஆர்ப்பாட்ட|உத்தரவு|அறிவுறுத்த|அறிவிப்பு|பேச்சு|எதிர்ப்பு")
+
+
+def layout_of(head, points, scene="", badge="", facts=()):
+    h = head or ""
+    if _NOTICE.search(h) and scene not in ("temple",):
+        return "notice"
+    if _STEPS.search(h):
+        return "steps"
+    if _EVENT.search(h) or scene in ("temple", "sports", "event"):
+        return "event"
+    if _VOICE.search(h):
+        return "voice"
+    if badge:
+        return "number"
+    if len(points) >= 5 and max(map(len, points)) <= 74:
+        return "list"
+    return "photo"
+
+
+def pick(options, n, salt=0):
+    return options[(n + salt) % len(options)]
+
+
+# ---------------------------------------------------------------- the paint
+_ID = itertools.count(1)
+
+
+def stroke(c1, c2, seed, w, h, cls="br"):
+    """a dry-brush stroke with torn ends; the middle stays solid, so the letters on it are readable"""
+    import random
+    r, o, rows, i = random.Random(seed), "", max(6, int(h / 22)), next(_ID)
+    for k in range(rows):
+        y = h * (.04 + .92 * k / (rows - 1))
+        o += f'<path d="M{r.uniform(2, 58):.0f} {y + 8:.0f} Q{w / 2} {y - 10:.0f} {w - r.uniform(2, 58):.0f} {y - 8:.0f}" stroke-width="{h / rows * 1.85:.0f}"/>'
+    for _ in range(3):      # loose hairs of the brush
+        y = r.choice((r.uniform(-.06, .05), r.uniform(.95, 1.06))) * h
+        a = r.uniform(.05, .45) * w
+        o += f'<path d="M{a:.0f} {y + 6:.0f} L{a + r.uniform(.3, .5) * w:.0f} {y - 6:.0f}" stroke-width="{r.uniform(4, 9):.0f}"/>'
+    return (f'<svg class="{cls}" preserveAspectRatio="none" viewBox="0 0 {w} {h}"><defs><linearGradient id="g{i}" x2="1" y2="1"><stop offset="0" stop-color="{c1}"/><stop offset=".5" stop-color="{c2}"/><stop offset="1" stop-color="{c1}"/></linearGradient>'
+            f'<filter id="f{i}" x="-10%" y="-30%" width="120%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".011 .16" numOctaves="3" seed="{seed % 97 + 1}"/><feDisplacementMap in="SourceGraphic" scale="46" xChannelSelector="R" yChannelSelector="G"/></filter></defs>'
+            f'<g filter="url(#f{i})" stroke="url(#g{i})" fill="none">{o}</g></svg>')
+
+
+def _shade(c, k):
+    return "#" + "".join(f"{max(0, min(255, round(int(c[i:i + 2], 16) * k))):02x}" for i in (1, 3, 5))
+
+
+def _paint(c, seed, w, h, cls="br"):
+    return stroke({W_: "#F6F0E2", Y: "#FFC61C"}.get(c) or _shade(c, .82), c, seed, w, h, cls)
+
+
+def burst(value, label, n, dark=False):
+    """a sticker with THE number of the news"""
+    import math
+    pts = " ".join(f"{150 + math.cos(a * math.pi / 18) * (146 if a % 2 else 126):.1f},{150 + math.sin(a * math.pi / 18) * (146 if a % 2 else 126):.1f}" for a in range(36))
+    m = re.match(r"^((?:ரூ\.?|₹)?\s?[\d][\d,.\-–]*)\s*(.*)$", value)
+    num, unit = (m.group(1).strip(), m.group(2).strip()) if m else (value, "")
+    c, t = (Y, K) if dark or n % 2 else (R, W_)
+    return (f'<div class="burst" style="color:{t}"><svg viewBox="0 0 300 300"><polygon points="{pts}" fill="#fff"/><g transform="translate(150 150) scale(.93) translate(-150 -150)"><polygon points="{pts}" fill="{c}"/></g>'
+            f'<circle cx="150" cy="150" r="108" fill="none" stroke="{t}" stroke-width="3" stroke-dasharray="7 8" opacity=".55"/></svg><div><b>{html.escape(num)}</b>' + (f"<i>{html.escape(unit)}</i>" if unit else "") + (f"<u>{html.escape(label)}</u>" if label else "") + "</div></div>")
+
+
+CSS = """@font-face{font-family:Anek;src:url(%s);font-weight:100 800;font-stretch:75%% 125%%}
+*{box-sizing:border-box;margin:0;padding:0}body{background:#222}
+.p{width:1080px;height:1440px;position:relative;overflow:hidden;font-family:Anek;font-weight:700;font-stretch:80%%;color:#17110a;display:flex;flex-direction:column;background:linear-gradient(var(--b1),var(--b2))}
+.p::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,var(--dot) 3.4px,transparent 4.2px) 0 0/24px 24px;-webkit-mask-image:linear-gradient(200deg,transparent 58%%,#000);opacity:.5}
+.br{position:absolute;inset:0;width:100%%;height:100%%;z-index:-1;overflow:visible;filter:drop-shadow(0 7px 8px #0006)}
+/* picture */
+.ph{position:absolute;left:0;top:0;width:1080px;overflow:hidden}.ph img.pic{width:100%%;height:100%%;object-fit:cover;object-position:50%% var(--oy,38%%);display:block;filter:saturate(1.08) contrast(1.04)}
+.ph .scene{position:absolute;left:0;bottom:0}.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(#0009,#0000 26%%,#0000 62%%,#0006)}
+.edge{position:absolute;left:-60px;width:1200px;height:104px;z-index:1;transform:rotate(-1.6deg)}.edge .br{z-index:0;filter:none}
+.slant{clip-path:polygon(0 0,100%% 0,100%% calc(100%% - 120px),0 100%%)}.bar{position:absolute;left:-20px;width:1120px;height:120px;z-index:1}
+.bar i{position:absolute;inset:0;clip-path:polygon(0 calc(100%% - 16px),100%% 0,100%% 16px,0 100%%)}
+.blur img.pic{filter:blur(16px) brightness(.62) saturate(1.2);transform:scale(1.12)}
+.fr{position:absolute;z-index:1;left:50%%;background:#fff;padding:16px 16px 20px;box-shadow:0 14px 30px #0009;transform:translateX(-50%%) rotate(-2.6deg)}.fr .in{overflow:hidden;position:relative;width:100%%;height:100%%}
+.fr .in img.pic{width:100%%;height:100%%;object-fit:cover;object-position:50%% var(--oy,38%%);display:block}.fr.r{transform:translateX(-50%%) rotate(2.4deg)}
+.fr::before,.fr::after{content:"";position:absolute;top:-20px;width:150px;height:40px;background:#FFD233dd;box-shadow:0 2px 5px #0003}.fr::before{left:-46px;transform:rotate(-34deg)}.fr::after{right:-46px;transform:rotate(34deg)}
+.ar{position:absolute;z-index:1;left:50%%;transform:translateX(-50%%);padding:13px 13px 0;background:linear-gradient(#FFE27A,#FFB700);border-radius:420px 420px 0 0;box-shadow:0 0 0 7px #fff,0 14px 30px #0008}
+.ar .in{overflow:hidden;border-radius:408px 408px 0 0;width:100%%;height:100%%;position:relative}.ar .in img.pic{width:100%%;height:100%%;object-fit:cover;object-position:50%% var(--oy,38%%);display:block}
+.in .scene{position:absolute;left:50%%;bottom:0;transform:translateX(-50%%)}
+.rays{position:absolute;left:0;top:0;width:1080px;background:repeating-conic-gradient(from 0deg at 50%% 72%%,var(--ray) 0 6deg,#0000 6deg 12deg),linear-gradient(var(--h1),var(--h2))}
+/* header */
+.top{position:absolute;z-index:5;left:26px;right:26px;top:26px;display:flex;justify-content:space-between;align-items:flex-start}
+.nm{display:inline-block;background:#D7191F;color:#fff;font-weight:800;font-size:48px;line-height:1.1;padding:12px 22px 4px;border-radius:12px;box-shadow:0 4px 12px #0006;white-space:nowrap}.nm b{color:#FFD233}
+.meta{display:flex;gap:10px;margin-top:10px}.meta span{background:#fff;color:#17110a;font-size:31px;line-height:1.2;padding:8px 15px 1px;border-radius:10px;white-space:nowrap;box-shadow:0 3px 10px #0005}.meta .d{background:#FFD233}.meta .s{color:#C4121A}
+.lg{text-align:right}.lg img{height:104px;width:104px;border-radius:50%%;box-shadow:0 0 0 5px #FFD233,0 5px 14px #0007;display:inline-block}
+.ai{margin-top:14px;font:700 23px Anek;background:#fffd;color:#17110a;border-radius:8px;padding:6px 11px 0;box-shadow:0 2px 7px #0005;display:inline-block}
+.pl{position:relative;z-index:4;align-self:center;display:flex;align-items:center;gap:8px;background:#fff;color:#C4121A;font-size:35px;line-height:1.15;padding:9px 24px 2px 14px;border-radius:40px;box-shadow:0 4px 12px #0006;margin-bottom:-6px;white-space:nowrap}.pl img{height:40px;margin-top:-7px}
+/* headline: every stroke lies behind every letter (.br z-index -1 in .hd, the lines have no layer of their own) */
+.hd{position:relative;z-index:3;margin:0 20px;text-align:center;flex:none}
+.hd .l{white-space:nowrap;display:block;width:max-content;margin:0 auto;font-weight:800;line-height:1.14;position:relative}
+.hd.strokes{transform:rotate(-2deg)}.hd.strokes .l{padding:15px 48px 1px;margin-top:3px;color:var(--t1)}.hd.strokes .l>span{display:block;transform:skewX(-8deg)}.hd.strokes .l.y{color:var(--t2)}
+.hd.block{transform:rotate(-1.6deg);padding:40px 44px 26px}.hd.block .l{color:var(--t1)}.hd.block .l>span{display:block;transform:skewX(-8deg)}
+.hd.block .l.y{color:var(--t2);padding:12px 30px 0;margin-top:4px;margin-bottom:8px}
+.hd.tape{transform:rotate(-1.4deg)}.hd.tape .l{color:var(--t1);background:var(--c1);padding:15px 34px 1px;margin-top:9px;transform:skewX(-9deg);box-shadow:0 7px 14px #0005;border-bottom:7px solid #0002}.hd.tape .l>span{display:block;transform:skewX(4deg)}
+.hd.tape .l.y{color:var(--t2);background:var(--c2)}
+.hd.box{margin:0 34px;background:#fff;border:7px solid var(--c1);border-radius:30px;padding:48px 24px 14px;box-shadow:0 0 0 6px #fff,0 14px 26px #0006}.hd.box .l{color:#17110a}.hd.box .l.y{color:#C4121A}
+.q{position:absolute;left:50%%;top:-62px;transform:translateX(-50%%);height:104px;width:104px;border-radius:50%%;background:var(--c1);box-shadow:0 0 0 6px #fff,0 6px 14px #0005;display:flex;align-items:center;justify-content:center}.q img{height:70px}
+.hz{position:relative;z-index:2;flex:none;height:24px;margin:16px 0 0;background:repeating-linear-gradient(-45deg,#17110a 0 28px,#FFD233 28px 56px);box-shadow:0 4px 9px #0004}
+.burst{position:absolute;z-index:4;width:268px;height:268px;right:24px;top:228px;transform:rotate(9deg);text-align:center;filter:drop-shadow(0 9px 11px #0007)}.burst svg{position:absolute;inset:0;width:100%%;height:100%%}
+.burst div{position:absolute;inset:40px 26px 34px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.02;font-weight:800;padding-top:8px}.burst b{font-size:96px;white-space:nowrap}.burst i,.burst u{font-style:normal;text-decoration:none;white-space:nowrap}.burst i{font-size:54px}.burst u{font-size:28px;opacity:.95}
+.sub{position:relative;z-index:3;align-self:center;margin-top:8px;padding:17px 56px 5px;font-size:42px;line-height:1.15;white-space:nowrap;transform:rotate(-1.2deg);color:#17110a}.sub .hot{color:#C4121A}
+/* date, time, place */
+.facts{position:relative;z-index:2;flex:none;display:flex;justify-content:center;gap:14px;margin:18px 28px 0}.fc{flex:0 1 auto;min-width:0;background:#fff;border-radius:20px;border-top:9px solid var(--h);box-shadow:0 5px 13px #0003;display:flex;gap:12px;align-items:center;padding:10px 16px 2px 12px}
+.fc img{height:62px;margin-top:-8px}.fc div{min-width:0}.fc small{display:block;font-size:27px;line-height:1.1;color:#6b5a45}.fc b{display:block;font-size:37px;line-height:1.12;font-weight:800;color:#C4121A}
+/* the points */
+.rows{position:relative;z-index:2;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly;gap:12px;margin:18px 28px 14px}
+.row{display:flex;align-items:stretch;background:#fff;border-radius:22px;box-shadow:0 5px 13px #0003;flex:0 0 auto;position:relative}.row.alt{background:var(--alt)}
+.ic{width:118px;flex:none;background:linear-gradient(160deg,var(--i1),var(--i2));display:flex;align-items:center;justify-content:center;border-radius:22px 0 0 22px}.alt .ic{border-radius:22px 0 0 22px}.ic img{width:88px;height:88px;filter:drop-shadow(0 4px 5px #0007)}
+.tx{flex:1;min-width:0;padding:15px 22px 5px;line-height:1.23;font-size:var(--fs,40px);display:flex;align-items:center}.hot{color:var(--h);font-weight:800;font-size:1.1em;white-space:nowrap}
+.rows.num .row{margin-left:52px}.rows.num .tx{padding-left:74px;border-left:0}.no{position:absolute;left:-52px;top:50%%;width:104px;height:104px;margin-top:-52px;border-radius:50%%;background:var(--c1);box-shadow:0 0 0 6px #fff,0 6px 13px #0005;display:flex;align-items:center;justify-content:center;font-size:62px;font-weight:800;color:var(--nt);z-index:1;padding-top:12px}
+.rows.line{margin-left:36px}.rows.line::before{content:"";position:absolute;left:55px;top:26px;bottom:26px;width:8px;border-radius:8px;background:repeating-linear-gradient(var(--ln) 0 18px,#0000 18px 30px)}
+.rows.line .row{background:none;box-shadow:none;align-items:center;gap:20px}.rows.line .ic{width:118px;height:118px;border-radius:50%%;box-shadow:0 0 0 6px #fff,0 5px 12px #0005}.rows.line .ic img{width:76px;height:76px}
+.rows.line .tx{background:#fff;border-radius:20px;box-shadow:0 5px 13px #0003;min-height:92px;border-left:9px solid var(--h)}.rows.line .alt .tx{background:var(--alt)}
+.rows.grid{display:grid;grid-template-columns:1fr 1fr;align-content:space-evenly;gap:16px}.rows.grid .row{flex-direction:column;border-top:10px solid var(--h);padding:12px 6px 6px}.rows.grid .row.wide{grid-column:1/3;flex-direction:row;align-items:center}
+.rows.grid .ic{background:none;width:auto;height:74px;border-radius:0}.rows.grid .ic img{width:76px;height:76px;filter:drop-shadow(0 3px 4px #0004)}.rows.grid .tx{padding:8px 14px 2px;text-align:center;justify-content:center}.rows.grid .wide .ic{width:104px}.rows.grid .wide .tx{text-align:left;justify-content:flex-start}
+.more{position:relative;z-index:2;align-self:center;background:#fff;color:#17110a;border:4px solid var(--h);border-radius:40px;padding:10px 36px 2px;font-size:35px;line-height:1.2;margin-bottom:13px;box-shadow:0 5px 12px #0004;white-space:nowrap}.more em{font-style:normal;color:#C4121A;font-weight:800}
+.ft{position:relative;z-index:2;flex:none;height:82px;background:linear-gradient(90deg,var(--f1),var(--f2),var(--f1));color:var(--ft);display:flex;align-items:center;justify-content:center;gap:18px;font-size:34px;padding-top:7px;box-shadow:0 -4px 0 #FFD233}
+.ft span{background:#FFD233;color:#17110a;border-radius:30px;padding:9px 24px 1px;font-size:34px;font-weight:800;margin-top:-7px}.inv .ft{box-shadow:0 -4px 0 #D7191F}.inv .ft span{background:#D7191F;color:#fff}
+/* page 2, 3, 4 */
+.h2{position:relative;z-index:3;margin:26px 26px 0;display:flex;align-items:center;gap:20px;flex:none}.h2 img.g{height:92px;width:92px;border-radius:50%%;box-shadow:0 0 0 5px #FFD233}.h2 .pg{margin-left:auto;background:#fff;border:4px solid var(--h);color:#C4121A;border-radius:40px;font-size:35px;padding:9px 24px 0}
+.band{position:relative;z-index:1;flex:none;height:330px;margin:22px 26px -52px;border-radius:26px;overflow:hidden;box-shadow:0 0 0 6px #fff,0 8px 18px #0005}.band img.pic{width:100%%;height:100%%;object-fit:cover;object-position:50%% var(--oy,38%%)}
+.p.k .hd{margin-top:22px}.p.k .hd.block{padding:30px 30px 16px}.p.k .hd.box{padding:22px 20px 8px}"""
+
+# measures every page in the browser: letters get smaller until all fits; a page that would need too small letters is refused. The sticker never covers the headline
+FIT = """()=>{const bad=[];for(const p of document.querySelectorAll('.p')){const first=p.dataset.k=='0';
+for(const l of p.querySelectorAll('.hd .l')){const max=l.closest('.box')?900:l.closest('.block')?930:985;let f=parseFloat(getComputedStyle(l).fontSize);while(l.offsetWidth>max&&f>30){f-=1;l.style.fontSize=f+'px'}if(l.offsetWidth>1010)bad.push('headline too wide')}
+for(const [q,max] of [['.sub span',860],['.pl b',760],['.meta .s',330],['.nm',560]])for(const s of p.querySelectorAll(q)){let f=parseFloat(getComputedStyle(s).fontSize);while(s.offsetWidth>max&&f>20){f-=1;s.style.fontSize=f+'px'}}
+for(const b of p.querySelectorAll('.burst b,.burst i,.burst u')){let f=parseFloat(getComputedStyle(b).fontSize);while(b.offsetWidth>204&&f>18){f-=1;b.style.fontSize=f+'px'}}
+const bu=p.querySelector('.burst');if(bu){const box=e=>{const b=e.getBoundingClientRect(),o=p.getBoundingClientRect();return [b.left-o.left,b.top-o.top,b.right-o.left,b.bottom-o.top]};
+const ls=[...p.querySelectorAll('.hd .l,.pl')].map(box);let ok=false;for(const w of [268,236,206,180]){bu.style.width=bu.style.height='268px';bu.style.transform=`rotate(9deg) scale(${w/268})`;bu.style.transformOrigin='100% 0';
+for(let y=460;y>=206;y-=8){bu.style.top=y+'px';const b=box(bu);if(!ls.some(l=>b[0]<l[2]+4&&b[2]>l[0]-4&&b[1]<l[3]&&b[3]>l[1]+10)){ok=true;break}}if(ok)break}
+if(!ok)bu.style.display='none'}
+const fc=p.querySelector('.facts');if(fc){let k=37;while((fc.scrollWidth>fc.clientWidth+1||[...fc.querySelectorAll('b')].some(b=>b.offsetHeight>96))&&k>28){k-=1;fc.querySelectorAll('b').forEach(b=>b.style.fontSize=k+'px')}if(fc.scrollWidth>fc.clientWidth+1||[...fc.querySelectorAll('b')].some(b=>b.offsetHeight>110))bad.push('facts too long')}
+const r=p.querySelector('.rows'),grid=r.classList.contains('grid');
+const used=()=>{if(grid){let h=0,c=[...r.children],i=0;while(i<c.length){if(c[i].classList.contains('wide')||i+1>=c.length||c[i+1].classList.contains('wide')){h+=c[i].offsetHeight;i++}else{h+=Math.max(c[i].offsetHeight,c[i+1].offsetHeight);i+=2}h+=16}return h-16}return [...r.children].reduce((a,c)=>a+c.offsetHeight,0)+12*(r.children.length-1)};
+const over=()=>used()>r.clientHeight+1||[...r.querySelectorAll('.tx')].some(t=>t.scrollWidth>t.clientWidth+1);
+let f=first?52:54;p.style.setProperty('--fs',f+'px');while(over()&&f>24){f-=1;p.style.setProperty('--fs',f+'px')}
+const need=+p.dataset.need;if(over()||f<need)bad.push('text too small: '+f);p.dataset.fs=f;p.dataset.free=r.clientHeight-used();
+const hero=p.querySelector('.hero'),hd=p.querySelector('.hd');if(hero&&hd&&hd.offsetTop+hd.offsetHeight>1000)bad.push('headline too low')}
+return bad}"""
+
+
+def _facts(facts, icon):
+    return '<div class="facts">' + "".join(f'<div class="fc"><img src="{icon(i)}"><div><small>{html.escape(a)}</small><b>{html.escape(v)}</b></div></div>' for i, a, v in facts) + "</div>"
+
+
+def page_html(c, points, k, total, hero, need, t):
+    """one page. c = newsposter.content(); hero = height of the picture on page 1; t = helpers of newsposter (icon, icon_of, hot, split_head, scene, logo)"""
+    n, lay, draft = c["n"], c["layout"], c.get("draft")
+    paint, line_, scene_ = (_paint, stroke, t["scene"]) if not draft else ((lambda *a: ""), (lambda *a: ""), (lambda *a: ""))      # draft: only measured
+    frames, heads, stands, cols = LAYOUTS[lay]
+    turn = n // 2
+    fr, hs, st, sc = pick(frames, turn), pick(heads, turn, turn // 2), pick(stands, turn, turn // 3), pick(cols, n)
+    if st == "grid" and (total == 1 or len(points) < 4 or max(map(len, points)) > 80):
+        st = "card"
+    b1, b2, c1, t1, c2, t2, i1, i2, h, alt, f1, f2, ft = SCHEMES[sc]
+    label, handle = PAGES.get(c["page"], PAGES["trichy"])
+    var = (f"--b1:{b1};--b2:{b2};--c1:{c1};--t1:{t1};--c2:{c2};--t2:{t2};--i1:{i1};--i2:{i2};--h:{h};--alt:{alt};--f1:{f1};--f2:{f2};--ft:{ft};--dot:{'#FFD23355' if sc == 'dark' else '#D7191F33'};"
+           f"--ln:{'#FFD233' if sc == 'dark' else R};--nt:{t1};--h1:{RD if sc != 'yellow' else K};--h2:{R if sc != 'yellow' else '#4A3414'};--ray:#ffffff14")
+    lines = t["split_head"](c["head"], 25 if k == 0 else 42)
+    has = [bool(re.search(r"\d", x)) for x in lines]
+    hot = has.index(True) if any(has) and not all(has) else (1 if len(lines) > 1 else 0)
+    if k:
+        hs = "block" if hs in ("strokes", "block") else hs
+        size = {2: 62, 3: 54, 4: 48}.get(len(lines), 62)
+    else:
+        size = round({2: 112, 3: 96, 4: 80}.get(len(lines), 104) * c.get("headsize", 1))
+    out = ""
+    for i, x in enumerate(lines):
+        y = i == hot
+        bg = ""
+        if hs == "strokes":
+            bg = paint(c2 if y else c1, n + i * 7 + 3, 940, 118)
+        elif hs == "block" and y:
+            bg = paint(c2, n + i * 7 + 5, 940, 112)
+        out += f'<div class="l{" y" if y else ""}" style="font-size:{size + (6 if y and not k else 0)}px">{bg}<span>{html.escape(x)}</span></div>'
+    quote = f'<div class="q"><img src="{t["icon"]("mega")}"></div>' if hs == "box" and k == 0 else ""
+    hd = f'<div class="hd {hs}">{paint(c1, n + 2, 1040, 330) if hs == "block" else ""}{quote}{out}</div>'
+    used, rows = set(c.setdefault("_used", [])), ""
+    first_no = c.get("_no", 0)
+    short = [i for i, p in enumerate(points)]
+    for i, p in enumerate(points):
+        ic = t["icon_of"](p, used)
+        used.add(ic)
+        wide = " wide" if st == "grid" and i == len(short) - 1 and len(points) % 2 else ""
+        lead = f'<div class="no">{first_no + i + 1}</div>' if st == "num" else f'<div class="ic"><img src="{t["icon"](ic)}"></div>'
+        rows += f'<div class="row{" alt" if i % 2 else ""}{wide}">{lead}<div class="tx"><div>{t["hot"](p)}</div></div></div>'
+    c["_used"], c["_no"] = list(used), first_no + len(points)
+    more = '<div class="more"><em>அடுத்த பக்கம்</em> – முழு விவரம் ➜</div>' if k + 1 < total else ('<div class="more"><em>Share</em> பண்ணுங்க – தேவைப்படுவோருக்கு உதவும்</div>' if lay in HELPFUL else "")
+    foot = f'<div class="ft">உள்ளூர் செய்திகளுக்கு <span>@{handle}</span> Follow செய்யுங்கள்</div>'
+    hz = '<div class="hz"></div>' if lay == "notice" else ""
+    cls = f'p{" inv" if sc == "dark" else ""}{" k" if k else ""}'
+    name = f'<div class="nm">{html.escape(label)} <b>360</b></div>'
+    if k:
+        top = f'<div class="h2"><img class="g" src="{t["logo"](c["page"])}">{name}<div class="pg">{k + 1} / {total}</div></div>'
+        band = f'<div class="band" style="--oy:{c.get("oy", 38)}%"><img class="pic" src="{c["pic"]}"></div>' if k in c.get("band", ()) and c.get("pic") else ""
+        return f'<div class="{cls}" data-k="{k}" data-need="{need}" style="{var}">{top}{band}{hd}{hz}<div class="rows {st}">{rows}</div>{more}{foot}</div>'
+    oy = c.get("oy", 38)
+    pic = f'<img class="pic" src="{c["pic"]}">' if c.get("pic") and not draft else scene_(c["scene"], n)
+    if fr == "paint":
+        art = f'<div class="ph" style="height:{hero}px;--oy:{oy}%">{pic}</div><div class="edge" style="top:{hero - 66}px">{line_(c2, c2, n + 21, 1200, 70)}</div><div class="edge" style="top:{hero - 30}px">{line_(b1, b1, n + 22, 1200, 104)}</div>'
+    elif fr == "slant":
+        art = f'<div class="ph slant" style="height:{hero}px;--oy:{oy}%">{pic}</div><div class="bar" style="top:{hero - 122}px"><i style="background:{c2}"></i></div><div class="bar" style="top:{hero - 104}px"><i style="background:{c1}"></i></div>'
+    elif fr == "frame":
+        art = f'<div class="ph blur" style="height:{hero}px;--oy:{oy}%">{pic}</div><div class="fr{" r" if n % 2 else ""}" style="top:176px;width:760px;height:{hero - 176}px;--oy:{oy}%"><div class="in">{pic}</div></div>'
+    else:
+        art = f'<div class="rays" style="height:{hero}px"></div><div class="ar" style="top:122px;width:660px;height:{hero - 122}px;--oy:{oy}%"><div class="in">{pic}</div></div>'
+    meta = (f'<span class="d">{html.escape(c["date"])}</span>' if c.get("date") else "") + (f'<span class="s">செய்தி: {html.escape(c["paper"])}</span>' if c.get("paper") else "")
+    top = (f'<div class="top"><div>{name}<div class="meta">{meta}</div></div><div class="lg"><img src="{t["logo"](c["page"])}">' + ('<br><span class="ai">AI Illustration</span>' if c.get("ai") else "") + "</div></div>")
+    place = f'<div class="pl"><img src="{t["icon"]("pin")}"><b>{html.escape(c["place"])}</b></div>' if c.get("place") else ""
+    if hs == "box":
+        place = place.replace('class="pl"', 'class="pl" style="margin-bottom:62px"')
+    badge = burst(c["badge"][0], c["badge"][1], n, sc == "dark") if c.get("badge") and fr in ("paint", "slant") else ""
+    sub = f'<div class="sub">{paint(W_ if sc != "white" else Y, n + 9, 800, 84)}<span>{t["hot"](c["sub"])}</span></div>' if c.get("sub") else ""
+    facts = _facts(c["facts"], t["icon"]) if c.get("facts") else ""
+    lift = {"paint": 150, "slant": 170, "frame": 96, "arch": 118}[fr]
+    return (f'<div class="{cls}" data-k="0" data-need="{need}" style="{var}"><div class="hero">{art}</div>{top}{badge}<div style="height:{hero - lift}px;flex:none"></div>{place}{hd}{hz}{sub}{facts}'
+            f'<div class="rows {st}">{rows}</div>{more}{foot}</div>')

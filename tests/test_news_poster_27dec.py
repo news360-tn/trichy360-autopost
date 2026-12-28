@@ -1,4 +1,4 @@
-"""owner 27 Dec (Trichy 360 only): half of the news as reels, half as posters drawn by code; one switch in config.json (news_poster)"""
+"""owner 27-28 Dec: 30 news a day - 15-20 reels, the rest 1-4 page posters whose look follows the news; one switch in config.json (news_poster)"""
 import json, os, re, subprocess, sys
 from pathlib import Path
 
@@ -66,7 +66,7 @@ def test_every_picture_name_exists():
     for v in np.SCENE.values():
         names |= {x for x in v[3:6] if x} | set(v[6])
     assert not [n for n in names if not (np.ICONS / f"{n}.png").exists()]
-    assert set(np.SCENE) == set(np.THEME) and np.FONT.exists() and (np.ICONS / "LICENSE").exists()
+    assert np.FONT.exists() and (np.ICONS / "LICENSE").exists()
 
 
 def test_which_news_is_a_poster(monkeypatch):
@@ -80,12 +80,32 @@ def test_which_news_is_a_poster(monkeypatch):
     assert np.day_plan(CONFIG) is CONFIG
 
 
-def test_the_day_plan_is_35_and_stays_below_instagrams_50(monkeypatch):
+def test_the_day_plan_is_30_and_stays_below_instagrams_50(monkeypatch):
     on(monkeypatch)
     c, s = np.day_plan(CONFIG), CONFIG["news_poster"]
-    assert sum(b["max"] for b in c["time_shape"]["block_caps"]) == s["day_max"] == 35 < s["hard_max"] < 45
-    assert sum(int(x.split("=")[1]) for x in s["round_top"].split(",")) == 35
+    assert sum(b["max"] for b in c["time_shape"]["block_caps"]) == s["day_max"] == 30 < s["hard_max"] < 40
+    assert 30 <= sum(int(x.split("=")[1]) for x in s["round_top"].split(",")) <= 36 <= s["write_max"]      # a few drafts are refused or held
+    assert s["reel_max"] == 20 and s["poster_max"] == 15 and 15 <= round(30 * s["reel_share"]) <= 20
     assert c["posting"]["spacing_min"] >= 15 and c["lowcar"]["on"] is False and CONFIG["lowcar"]["on"] is True
+
+
+def test_the_news_people_watch_stay_reels(monkeypatch):
+    on(monkeypatch)
+    h = "பள்ளியில் ஆண்டு விழா"
+    assert np.wanted(h, "education", CONFIG, score=-.1, cut=0) and not np.wanted(h, "education", CONFIG, score=.1, cut=0)
+    assert not np.wanted("லாரி மோதி முதியவர் உயிரிழப்பு", "accident", CONFIG, score=-1, cut=0)      # a death never goes on a poster
+    assert not np.wanted("நாளை மின்தடை", "power_cut", CONFIG, score=-1, cut=0)
+    assert np.wanted(h, "education", CONFIG, score=.9, cut=0, today=(20, 5))      # 20 reels are out: the rest are posters
+    assert not np.wanted(h, "education", CONFIG, score=-.9, cut=0, today=(10, 15))      # 15 posters are out: the rest are reels
+
+
+def test_the_cut_gives_about_the_asked_share_of_reels():
+    rows = [{"caption": f"செய்தி {i}", "t": f"2026-12-{i // 10 + 1:02d}T{i % 10:02d}"} for i in range(200)]
+    score, topic = (lambda h: int(h.split()[1]) % 100 / 100), (lambda h: "other")
+    cut = np.cut_score(rows, score, topic, .57)
+    reels = sum(score(r["caption"]) >= cut for r in rows[-150:]) / 150
+    assert .5 <= reels <= .64
+    assert np.cut_score(rows[:40], score, topic) is None      # too few measured news: the topic list decides
 
 
 def _run(code, flag):
@@ -94,12 +114,60 @@ def _run(code, flag):
 
 def test_the_switch_reaches_every_program():
     code = """import sys; sys.path[:0]=['poster','research_free']
-import post, pick, topicmix
+import post, topicmix
+post._POSTER['cut'] = (None, None)      # without the live insights: the topic list decides
+try:
+    import pick
+    rounds = pick.ROUND_TOP
+except ImportError:
+    rounds = 'none'      # Namakkal has no picker
 r = lambda h, **k: dict(dict(headline_ta=h, headline_en='', importance='Medium', notes='', slides_spec='{}', reel_link='', source=''), **k)
-print(post.SOFT_CAP, post.DAY_MAX, pick.ROUND_TOP, topicmix.cfg()['day_total'], int(post.poster_format(r('ஸ்ரீரங்கம் கோவிலில் சிறப்பு தரிசனம்'))),
+print(post.SOFT_CAP, post.DAY_MAX, rounds, topicmix.cfg()['day_total'], int(post.poster_format(r('ஸ்ரீரங்கம் கோவிலில் சிறப்பு தரிசனம்'))),
       int(post.poster_format(r('திருச்சியில் நாளை மின்தடை'))), int(post.poster_format(r('ஸ்ரீரங்கம் கோவிலில் சிறப்பு தரிசனம்', notes='manual link'))), sep='|')"""
-    assert _run(code, "1") == "35|38|0=5,4=8,8=8,12=6,16=5,20=3|35|1|0|0"
-    assert _run(code, "0") == "24|25|0=3,4=6|24|0|0|0"
+    pick = (ROOT / "research_free" / "pick.py").exists()
+    assert _run(code, "1") == f"30|33|{CONFIG['news_poster']['round_top'] if pick else 'none'}|30|1|0|0"
+    assert _run(code, "0") == f"24|25|{'0=3,4=6' if pick else 'none'}|24|0|0|0"
+
+
+def test_todays_reels_and_posters_are_counted(tmp_path):
+    """rasi palan, gold rate, carousels, power cuts and yesterday's news do not count"""
+    import datetime as dt
+    import post
+    now = dt.datetime(2026, 12, 28, 6, 0, tzinfo=dt.timezone.utc)
+    page = CONFIG["news_poster"]["pages"][0]
+    for name, kind, head in (("20261228-010000-%s-RN-1", "reel", "செய்தி"), ("20261228-020000-%s-RN-2", "poster", "செய்தி"), ("20261228-030000-%s-RN-3", "reel", "நாளை மின்தடை"),
+                             ("20261227-120000-%s-RN-4", "reel", "செய்தி"), ("20261228-000000-%s-rasipalan-1", "reel", "ராசிபலன்")):
+        (tmp_path / (name % page + ".json")).write_text(json.dumps({"kind": kind, "headline": head}), encoding="utf-8")
+    old, post.POSTED_DIR = post.POSTED_DIR, tmp_path
+    try:
+        assert post.formats_today(page, now) == (1, 1)
+    finally:
+        post.POSTED_DIR = old
+
+
+def test_facebook_and_youtube_keep_only_reels():
+    src = (ROOT / "poster" / "post.py").read_text(encoding="utf-8")
+    assert 'fb = "" if as_poster else share_facebook(sid, "photos"' in src and "if not as_poster:      # owner 28 Dec: Facebook" in src
+    for f in ("ytupload.py", "youtube.py"):
+        assert 'm.get("media_type") == "VIDEO"' in (ROOT / "poster" / f).read_text(encoding="utf-8")
+
+
+def test_a_poster_picture_is_never_a_paid_one():
+    src = (ROOT / "poster" / "post.py").read_text(encoding="utf-8")
+    assert '**({"free_only": True} if as_poster else {})' in src and "prompts = prompts[:1]" in src
+    import inspect
+    import imagegen
+    assert "free_only" in inspect.signature(imagegen.generate).parameters
+
+
+def test_the_look_follows_the_news():
+    import posterdesign as pd
+    looks = {}
+    for h, cap in (("திருச்சியில் ரூ.23.5 கோடியில் புதிய பாலம்", CAP), ("ஸ்ரீரங்கம் கோவிலில் நாளை சிறப்பு தரிசனம்", CAP.replace("ரூ.23.5 கோடி", "பெரிய")),
+                   ("விவசாயிகள் கோரிக்கை: நீர் திறக்க வேண்டும்", CAP.replace("ரூ.23.5 கோடி", "பெரிய"))):
+        looks[np.content(h, cap)["layout"]] = h
+    assert len(looks) >= 2 and set(looks) <= set(pd.LAYOUTS)
+    assert set(pd.SCHEMES) == {"red", "yellow", "white", "dark"}      # only the page colours
 
 
 def test_a_poster_is_recorded_like_a_reel_and_never_posted_twice():
@@ -168,7 +236,8 @@ def test_real_posters_are_drawn(tmp_path):
     except Exception:
         pytest.skip("no browser here")
     from PIL import Image
-    for n in ("721", "713", "725", "729"):
+    Image.effect_noise((900, 1500), 60).convert("RGB").save(tmp_path / "p.jpg")
+    for n, pic in (("721", None), ("713", None), ("725", np.photo(tmp_path / "p.jpg")[0]), ("729", np.photo(tmp_path / "p.jpg")[0])):
         d = json.loads((ROOT / "tests" / "data" / f"poster_RN-{n}.json").read_text(encoding="utf-8"))
-        jpgs = np.render(np.content(d["headline_ta"], d["caption"], "திருச்சி", np.date_of(d["caption"]), "RN-" + n), tmp_path / n)
+        jpgs = np.render(dict(np.content(d["headline_ta"], d["caption"], "திருச்சி", np.date_of(d["caption"]), "RN-" + n, page=CONFIG["news_poster"]["pages"][0], paper="தினமலர்"), pic=pic, oy=.3, ai=True), tmp_path / n)
         assert 1 <= len(jpgs) <= 4 and all(Image.open(j).size == (1080, 1440) for j in jpgs)

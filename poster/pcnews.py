@@ -1,5 +1,5 @@
 """owner 22 Dec: the power-cut pages (Madurai, Ranipet, Kallakurichi) also post IMPORTANT district news - at most "news_daily_max" (5) a day
-per page, spread over the day (06:00-22:00 IST, at least "news_gap_min" apart), the power cuts of poster/pcpages.py go on as before and are
+per page (15 from owner 28 Dec), spread over the day (06:00-22:00 IST, at least "news_gap_min" apart), the power cuts of poster/pcpages.py go on as before and are
 NOT counted. owner: "start small, raise slowly - a lot of posts at once on a new page looks like a bot and gets restricted": raise
 news_daily_max in poster/pcpages.json step by step.
 
@@ -41,7 +41,7 @@ POSTED_DIR = HERE / "posted"
 log = pcpages.log
 
 DEFAULTS = {"news_on": True, "news_daily_max": 5, "news_gap_min": 120, "news_from_hour": 6, "news_to_hour": 22, "news_min_score": 6,
-            "news_open_max": 30, "news_write_tries": 3, "news_max_hours": 20, "fb_daily_max": 10}
+            "news_open_max": 30, "news_write_tries": 3, "news_max_hours": 20, "fb_daily_max": 10, "news_local": False}
 
 
 def conf(c=None):
@@ -159,6 +159,26 @@ def important(title, url=""):
     return "", "not an important topic"
 
 
+# owner 28 Dec (15 news a day): the district's plain local news too (drains, buses, water, farmers, a school's result ...) - only after every important
+# one, and never a talk, a book release, an old students' meeting or a bare two-word heading
+NOT_LOCAL = re.compile(r"சொற்பொழிவு|நூல் வெளியீ|பயிலரங்|மாணவர்(?:கள்)? சந்திப்பு|சதுர்த்தி|அஞ்சலி|நினைவு தினம்|அமைப்பு தினம்|உழவாரப்|குரல்|கருத்தரங்|எம்\.?எல்\.?ஏ|எம்\.?பி\.?,|பா\.ஜ|கம்யூ|உதயநிதி|வாக்காளர்")
+
+
+def plain_local(title, why):
+    """True for a local news that important() refused only because its topic is not on the list"""
+    t = str(title or "")
+    return why == "not an important topic" and len(re.findall(r"[\u0b80-\u0bff]+", t)) >= 3 and not NOT_LOCAL.search(t)
+
+
+def _party(art):
+    """party politics (research_free/topicmix.py, owner 21 Dec) - checked for the plain local news, whose topic is on no list"""
+    try:
+        import topicmix
+        return bool(topicmix.dropped(art["title"], str(art.get("text") or "")[:220]))
+    except Exception:
+        return False
+
+
 HIGH_COURT = re.compile(r"உயர்\s*நீதிமன்ற|ஐகோர்ட்|ஹைகோர்ட்")
 # owner 24 Dec (Madurai 360 posted a Thiruverumbur, Trichy case): 'மதுரை ஐகோர்ட்டு' / 'மதுரைக் கிளை' names the court, not the place of the news
 COURT_NAME = re.compile(r"மதுரை\S{0,3}\s*(?:கிளை|அமர்வு|பெஞ்ச்|உயர்\s*நீதிமன்ற|ஐகோர்ட்|ஹைகோர்ட்)\S*")
@@ -200,6 +220,8 @@ def relevant(dist, art):
     own, other = places_of(dist)
     road = re.compile(r"(?:%s)\S{0,4}\s+(?:தேசிய\s+)?(?:நெடுஞ்|புறவழிச்\s*)?சாலை" % "|".join(map(re.escape, sorted(other | own, key=len, reverse=True))))
     title, lead = road.sub(" சாலை", title), road.sub(" சாலை", text[:700])
+    if "திருமங்கலம்" in title and re.search(r"சென்னை|அம்பத்தூர்|அண்ணா\s?நகர்|முகப்பேர்|கோயம்பேடு", title + " " + lead[:300]) and "மதுரை" not in title:
+        return False      # owner 28 Dec: Chennai has a Thirumangalam too (a flyover of Chennai Corporation came up for Madurai 360)
     court = HIGH_COURT.search(title + " " + lead[:300])
     title, lead = COURT_NAME.sub(" ", title), COURT_NAME.sub(" ", lead)
     if _first(title, own) is not None:
@@ -325,6 +347,14 @@ def candidates(key, p, dist, st, now, cf):
     seen = st.get("news_seen") or {}
     # owner 23 Dec: the sources take turns - the 30 Dinamalar links alone used up every "open" of a run and the other papers were never read
     lists = [dinamalar_links(p)] + [listing_links(dict(p, news_listings=[x])) for x in p.get("news_listings") or []] + [search_links(p, dist, now)]
+    try:      # owner 28 Dec: the papers' own news sitemaps - every news of two days with its headline
+        import sitemaps
+        found = []
+        got_map = sitemaps.items(lambda title, url: dist.has_place(pcpages.modern_ta(title)), found)
+        lists.insert(1, [x for x in got_map if fresh_enough(x, now, float(cf["news_max_hours"]))])
+        log(f"{key}: " + "; ".join(found) + f", {len(lists[1])} fresh")
+    except Exception as e:
+        log(f"{key}: news sitemaps not read: {str(e)[:100]}")
     items = [x for row in itertools.zip_longest(*lists) for x in row if x]
     out, got, decoded = [], set(), 0
     for it in items:
@@ -366,7 +396,8 @@ def choose(key, p, st, now=None, c=None, items=None, read=None):
             break
         u = it["url"]
         if it.get("title"):      # a search result: judged by its headline before it is opened
-            if not important(it["title"], u)[0]:
+            ok, no = important(it["title"], u)
+            if not ok and not (cf["news_local"] and plain_local(it["title"], no)):
                 seen[u] = today
                 continue
         try:
@@ -385,6 +416,10 @@ def choose(key, p, st, now=None, c=None, items=None, read=None):
             why = "not published in the last %sh" % cf["news_max_hours"]
         else:
             kind, why = important(art["title"], u)
+            if not kind and cf["news_local"] and plain_local(art["title"], why):
+                kind, why = "local", ""
+            if kind == "local" and _party(art):
+                kind, why = "", "politics (dropped)"
             if kind and not relevant(dist, art):
                 kind, why = "", "not this district's news"
             if kind and is_posted(u, art["title"], rows):
@@ -394,12 +429,13 @@ def choose(key, p, st, now=None, c=None, items=None, read=None):
             log(f"{key}: news skipped - {why}: {art['title'][:60]}")
             continue
         s = score_of(art, kind, now)
-        if s < float(cf["news_min_score"]):
+        if s < float(cf["news_min_score"]) and not (cf["news_local"] and s >= 0):
             log(f"{key}: news skipped - score {s:g} under {cf['news_min_score']}: {art['title'][:60]}")
             continue
         seen[u] = today + "+"      # owner 23 Dec: good but perhaps not posted in this run - it stays a candidate (it was lost for good before)
         good.append((s, kind, art))
-    good.sort(key=lambda x: (-x[0], str(x[2].get("published") or "")), reverse=False)
+    # the important news first, by score; the plain local ones (and those under the score) only when no important one is left
+    good.sort(key=lambda x: (x[1] == "local" or x[0] < float(cf["news_min_score"]), -x[0], str(x[2].get("published") or "")))
     return good
 
 

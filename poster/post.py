@@ -26,8 +26,8 @@ OUT = ROOT / "out"
 IST = timezone(timedelta(hours=5, minutes=30))
 CONFIG = json.loads((Path(__file__).resolve().parent / "config.json").read_text())
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import newsposter      # noqa: E402 - owner 27 Dec: half of the news as posters (one switch: config.json news_poster)
-CONFIG = newsposter.day_plan(CONFIG)      # 35 a day, evenly spaced, while the switch is on; unchanged when it is off
+import newsposter      # noqa: E402 - owner 27 Dec: a part of the news as posters (one switch: config.json news_poster)
+CONFIG = newsposter.day_plan(CONFIG)      # the poster day (30 a day, evenly spaced) while the switch is on; unchanged when it is off
 
 BRIDGE_URL = os.environ.get("BRIDGE_URL", "")
 BRIDGE_KEY = os.environ.get("BRIDGE_KEY", "")
@@ -321,11 +321,51 @@ def backend_format(row):
     return m.group(1) if m else ""
 
 
+_POSTER = {}      # the page's learned cut score, read once per run
+
+
+def poster_cut():
+    """owner 28 Dec: (score of a headline, the score from which a news is a reel) from this page's own insights; (None, None) = not measured yet"""
+    if "cut" not in _POSTER:
+        try:
+            import learned
+            data = learned.load()
+            score = lambda h: learned.engine_score(h, data)[0]      # noqa: E731
+            hist = json.loads((ROOT / "poster" / "insights" / "history.json").read_text(encoding="utf-8"))
+            mine = newsposter.pages(CONFIG)
+            rows = [r for r in hist.values() if r.get("page") in mine]
+            ready = score("மின்தடை") is not None
+            _POSTER["cut"] = (score, newsposter.cut_score(rows, score, learned.topic, float(newsposter.settings(CONFIG).get("reel_share", .57)))) if ready else (None, None)
+        except Exception as e:
+            log("the page's learned score is not read (posters by topic):", str(e)[:120])
+            _POSTER["cut"] = (None, None)
+    return _POSTER["cut"]
+
+
+def formats_today(page, now=None):
+    """(reels, posters) of news posted on this page's Instagram today (IST), without the power cuts"""
+    now = now or datetime.now(timezone.utc)
+    start = now.astimezone(IST).replace(hour=0, minute=0, second=0, microsecond=0).astimezone(timezone.utc).strftime("%Y%m%d-%H%M%S")
+    reels = posters = 0
+    for f in POSTED_DIR.glob(f"*-{page}-*.json") if POSTED_DIR.exists() else []:
+        if f.name[:15] < start or re.search(r"rasipalan|gold|-CAR-", f.name, re.I):
+            continue
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+        except Exception:
+            d = {}
+        if POWER_CUT.search(str(d.get("headline") or "")):      # a power cut is outside the day's count
+            continue
+        poster = d.get("kind") == "poster"
+        posters, reels = posters + poster, reels + (not poster)
+    return reels, posters
+
+
 def poster_format(row):
-    """owner 27 Dec ("half of the news as reels, half as posters", Trichy 360 only): True when this news goes out as a 1-4 page poster instead of a
-    reel - not a power cut / urgent / must-see news, not one the owner started or chose a format for, and not a crime / accident / civic / weather
-    news (config news_poster.reel_topics). In the Sheet it is recorded like a reel, so nothing is ever posted twice when the switch changes."""
-    if not newsposter.on(CONFIG) or MANUAL or PAGE != "trichy":
+    """owner 28 Dec (30 news a day: 15-20 reels, the rest posters): True when this news goes out as a 1-4 page poster instead of a reel - not a power
+    cut / urgent / must-see news, not one the owner started or chose a format for, no death / arrest / accident; of the others the news this page's
+    viewers are likely to watch stay reels (newsposter.wanted). In the Sheet it is recorded like a reel, so nothing is ever posted twice."""
+    if not newsposter.on(CONFIG) or MANUAL or any(p not in newsposter.pages(CONFIG) for p in pages_of(row)):
         return False
     try:
         blocked = bool(is_priority_news(row) or is_must_topic(row) or is_manual(row) or backend_format(row) or is_ready_reel(row)
@@ -334,10 +374,38 @@ def poster_format(row):
             sys.path.insert(0, str(ROOT / "research_free"))
         import learned
         head = newsposter.no_drug_slogan(str(row.get("headline_ta") or ""))      # an awareness event is no drug crime (RN-727)
-        return not blocked and newsposter.wanted(head, learned.topic(head), CONFIG)
+        if blocked or newsposter.sensitive(head):
+            return False
+        score, cut = poster_cut()
+        return newsposter.wanted(head, learned.topic(head), CONFIG, score=score(head) if score else None, cut=cut, today=formats_today(pages_of(row)[0]))
     except Exception as e:
         log("poster choice not made (a reel is made):", str(e)[:120])
         return False
+
+
+def poster_picture(row, work):
+    """the poster's news picture: the first picture of the row (library / free AI / the owner's), as a file; None = the drawn scene is used"""
+    try:
+        if (json.loads(row.get("images") or "[]") or ["NOIMAGE"])[0] == "NOIMAGE":
+            return None, False
+        files = fetch_images(row, work)
+        return (files[0], ai_pictures(row, files[:1])) if files else (None, False)
+    except Exception as e:
+        log("poster picture not read, its scene is drawn:", str(e)[:120])
+        return None, False
+
+
+def poster_paper(row):
+    """'தினமலர்' of the row's source link, as on the reels ('' when the page shows no source on the video)"""
+    try:
+        if CONFIG.get("reel_source_label") is False or CONFIG.get("reel_source", True) is False:
+            return ""
+        if str(REEL) not in sys.path:
+            sys.path.append(str(REEL))
+        import source360
+        return source360.name_for(row.get("source"))
+    except Exception:
+        return ""
 
 
 def make_poster(row, spec, caption, work):
@@ -348,10 +416,16 @@ def make_poster(row, spec, caption, work):
         if not DRY:
             import llm
             ask = lambda s, u: llm.ask_json(s, u, light=True)      # noqa: E731
-        c = newsposter.content(str(row.get("headline_ta") or ""), caption, str(spec.get("loc") or ""), newsposter.date_of(caption, str(spec.get("date") or "")),
-                               str(row.get("story_id") or ""), str(spec.get("cat") or ""), "", ask)
+        import learned
+        head = str(row.get("headline_ta") or "")
+        c = newsposter.content(head, caption, str(spec.get("loc") or ""), newsposter.date_of(caption, str(spec.get("date") or "")) or chip_date(row),
+                               str(row.get("story_id") or ""), str(spec.get("cat") or ""), learned.topic(head), ask, page=PAGE, paper=poster_paper(row))
+        pic, ai = poster_picture(row, work)
+        if pic:
+            c["pic"], c["oy"] = newsposter.photo(pic)
+            c["ai"] = bool(ai and CONFIG.get("reel_ai_tag"))
         jpgs = newsposter.render(c, work / "poster")
-        log(f"poster made: {len(jpgs)} page(s), {len(c['points'])} key points, text from {c['how']}, scene {c['scene']}")
+        log(f"poster made: {len(jpgs)} page(s), {len(c['points'])} key points, text from {c['how']}, look {c['layout']}, {'news picture' if pic else 'drawn scene ' + c['scene']}")
         return jpgs
     except Exception as e:
         log("poster not made - the usual reel is made:", str(e)[:250])
@@ -884,8 +958,8 @@ def news_today(page, now=None):
 
 
 DAY_MAX = int(os.environ.get("DAILY_MAX", "25") or 25)      # owner 12 Dec: nothing after 25 news a day (only a power cut)
-if newsposter.on(CONFIG):      # owner 27 Dec: the poster day (35 news, up to 38 with must-go news)
-    DAY_MAX = int(newsposter.settings(CONFIG).get("hard_max", 38))
+if newsposter.on(CONFIG):      # owner 28 Dec: the poster day (30 news, a few more only with must-go news)
+    DAY_MAX = int(newsposter.settings(CONFIG).get("hard_max", 33))
 
 
 def high_signal(row, pt=None):
@@ -3365,8 +3439,8 @@ def alert(title, msg):
 IG_LIMIT = int(os.environ.get("IG_DAILY_LIMIT", "50"))      # real Instagram limit per page per 24 h (feed posts AND stories count)
 TOTAL = {}
 SOFT_CAP = int(os.environ.get("DAILY_CAP", "24") or 24)      # owner 24 Dec: 24 on every district page. owner 14 Dec: the same 20 normal news a day as post.yml (DAILY_CAP) also where no workflow sets it (lowcar.yml: the carousel takes news 21-25 that cap_wait keeps back; the old default 44/25 never reached it)
-if newsposter.on(CONFIG):      # owner 27 Dec: the poster day - 35 news
-    SOFT_CAP = int(newsposter.settings(CONFIG).get("day_max", 35))
+if newsposter.on(CONFIG):      # owner 28 Dec: the poster day - 30 news
+    SOFT_CAP = int(newsposter.settings(CONFIG).get("day_max", 30))
 USED = {}
 
 
@@ -4168,7 +4242,8 @@ def run_story_page(row, page):
                 log("DRY RUN carousel - not publishing", urls)
                 bridge_post("posted", {"row": row["row"], "page": PAGE, "kind": "carousel", "dry_run": True, "permalink": "",
                                        "media_urls": urls, "caption": caption, "slides": len(urls), "collab": collab, "checks": note})
-                share_facebook(sid, "photos", urls, caption, dry=True, row=row)
+                if not as_poster:      # owner 28 Dec: Facebook and YouTube stay as they are - posters are for Instagram only
+                    share_facebook(sid, "photos", urls, caption, dry=True, row=row)
             elif not still_needed(sid, PAGE, "reel" if as_poster else "carousel"):      # a poster has the reel's full duplicate check
                 log("carousel no longer needed (sheet changed) - not publishing", sid, PAGE)
             else:
@@ -4189,7 +4264,7 @@ def run_story_page(row, page):
                         publish_story(token, media["story"], "image", row)
                 except Exception as e:
                     log("story image not made (post itself is fine):", e)
-                fb = share_facebook(sid, "photos", urls, caption, row=row)
+                fb = "" if as_poster else share_facebook(sid, "photos", urls, caption, row=row)
                 if fb:
                     done.append(("facebook", fb))
         except Exception as e:
@@ -4693,14 +4768,16 @@ def auto_images():
             full = {x.get("story_id"): x for x in bridge_get("queue").get("rows", [])}
         except Exception as e:
             log("queue rows for the carousel check not read:", str(e)[:120])
+    poster_news = set()
     for r in pend:
         if newsposter.on(CONFIG) and poster_format(dict(r, **{k: v for k, v in (full.get(r.get("story_id")) or {}).items() if v not in (None, "")})):
-            log("poster news - no AI picture is made:", r.get("story_id"))      # owner 27 Dec: its scene is drawn by code
-            bridge_post("setImages", {"row": r["row"], "story_id": r["story_id"], "images": ["NOIMAGE"]})
-            continue
+            poster_news.add(r.get("story_id"))      # owner 28 Dec: a poster shows ONE picture (library or a free service, never a paid one); without one its scene is drawn
         if owner_powercut_pictures(r):      # owner 13 Dec: a power cut gets the owner's own pictures, no AI picture is made
             continue
         prompts = [p.strip() for p in str(r.get("prompts", "")).split("\n---\n") if p.strip()][:int((CONFIG.get("free_images") or {}).get("pictures_per_reel", 1))]      # owner 30 Oct: 2 per reel
+        as_poster = r.get("story_id") in poster_news
+        if as_poster:
+            prompts = prompts[:1]
         if not prompts:
             continue
         if time.time() > budget:
@@ -4713,7 +4790,7 @@ def auto_images():
         work.mkdir(parents=True, exist_ok=True)
         # owner 16 Dec: the source article's photos are never used (copyright) - every story gets AI pictures only
         kept = autoimg_state(r["story_id"])      # owner 14 Dec: made / uploaded in an earlier run - used again, never made twice
-        if wide_news(r, full) and not (kept["urls"] or kept["files"]):      # owner 10 Dec: a carousel news gets ONE wide carousel picture, not the reel's tall picture
+        if wide_news(r, full) and not as_poster and not (kept["urls"] or kept["files"]):      # owner 10 Dec: a carousel news gets ONE wide carousel picture, not the reel's tall picture
             try:
                 pr = imagegen.wide_prompt(prompts[0])
                 made_total += 1      # owner 14 Dec: every model call counts against the cap
@@ -4767,14 +4844,14 @@ def auto_images():
                 else:
                     data = None
                     last_err = None
-                    for attempt in range(3):      # owner 25 Oct: a picture that does not show the news is generated again (up to 3 times)
+                    for attempt in range(2 if as_poster else 3):      # owner 25 Oct: a picture that does not show the news is generated again (up to 3 times)
                         if made_total >= cap:
                             if data is not None:
                                 break      # the cap stops the re-tries; the picture already made is used
                             raise _ImageCap()
                         made_total += 1      # owner 14 Dec: every generate() call counts against the cap (was: pictures, up to 3 calls each)
                         try:
-                            cand = imagegen.generate(pr[:1800], seed=k + 7 + attempt * 13)      # free models first (order inside imagegen)
+                            cand = imagegen.generate(pr[:1800], seed=k + 7 + attempt * 13, **({"free_only": True} if as_poster else {}))      # free models first (order inside imagegen)
                         except Exception as e:
                             last_err = e
                             log("image attempt", attempt + 1, "failed:", str(e)[:140])
@@ -4812,7 +4889,7 @@ def auto_images():
             if kept["urls"] or kept["files"]:
                 log("pictures made for", sid, "but not saved:", str(e)[:160], "- sent again in the next run (not made again)")
                 continue
-            if age_hours(r) < giveup_h:      # image models down for a while (credits / rate limit): tried again in the next run
+            if age_hours(r) < giveup_h and not as_poster:      # image models down for a while (credits / rate limit): tried again in the next run
                 log("image models failed for", r["story_id"], str(e)[:160], f"- tried again in the next run (gives up after {giveup_h:g} h)")
                 continue
             log("image models failed for", r["story_id"], str(e)[:160], "- the reel is made without pictures")
