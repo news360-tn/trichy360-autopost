@@ -25,7 +25,8 @@
    "category": "ஆன்மிகம்",
    "score": 12.22,
    "power_cut": false,
-   "listed_at": "2026-12-29T00:33:27.751795+05:30"
+   "listed_at": "2026-12-29T00:33:27.751795+05:30",
+   "picked_at": "2026-12-29T00:37:08.399038+05:30"
   },
   "Ce3a4a1e": {
    "id": "Ce3a4a1e",
@@ -37,7 +38,8 @@
    "category": "பொது",
    "score": 11.22,
    "power_cut": false,
-   "listed_at": "2026-12-29T00:33:27.751795+05:30"
+   "listed_at": "2026-12-29T00:33:27.751795+05:30",
+   "picked_at": "2026-12-29T00:37:08.399033+05:30"
   },
   "C63a8cde": {
    "id": "C63a8cde",
@@ -49,7 +51,8 @@
    "category": "பொது",
    "score": 5.7,
    "power_cut": false,
-   "listed_at": "2026-12-29T00:33:27.751795+05:30"
+   "listed_at": "2026-12-29T00:33:27.751795+05:30",
+   "picked_at": "2026-12-29T00:37:08.399041+05:30"
   },
   "Cd9909ca": {
    "id": "Cd9909ca",
@@ -61,7 +64,8 @@
    "category": "பொது",
    "score": 2.4,
    "power_cut": false,
-   "listed_at": "2026-12-29T00:33:27.751795+05:30"
+   "listed_at": "2026-12-29T00:33:27.751795+05:30",
+   "picked_at": "2026-12-29T00:37:08.399045+05:30"
   }
  },
  "rounds": {
@@ -710,8 +714,28 @@
    ],
    "sent": false,
    "deadline": "2026-12-29T01:33:27.751795+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 5 of 4 by insights",
+    "ids": [
+     "Ce3a4a1e",
+     "C195eafe",
+     "C63a8cde",
+     "Cd9909ca"
+    ],
+    "topics": {
+     "Ce3a4a1e": "crime",
+     "C195eafe": "crime",
+     "C63a8cde": "other",
+     "Cd9909ca": "poultry_agri"
+    },
+    "at": "2026-12-29T00:37:08.398970+05:30"
+   },
+   "written": [
+    "C195eafe",
+    "C63a8cde",
+    "Cd9909ca",
+    "Ce3a4a1e"
+   ]
   }
  },
  "retry": {
