@@ -92,34 +92,34 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-27 | `28ee6e7` | Trichy posters: facts that stand only above the full text come on the poster too |
-| 2026-12-27 | `c3475e0` | facebook RN-721 |
-| 2026-12-27 | `0fb58fc` | posted RN-721 |
-| 2026-12-27 | `efc06f4` | stories shared / Instagram pause |
-| 2026-12-27 | `f72f96d` | stories shared / Instagram pause |
-| 2026-12-27 | `5ff9fab` | stories shared / Instagram pause |
-| 2026-12-27 | `7506e29` | stories shared / Instagram pause |
-| 2026-12-27 | `616b2d9` | stories shared / Instagram pause |
-| 2026-12-27 | `31e3faf` | stories shared / Instagram pause |
-| 2026-12-27 | `a1732c5` | pick: written and posted |
-| 2026-12-27 | `e9630b4` | pick: picked news saved |
-| 2026-12-27 | `b8c40ee` | pick: picked news saved |
-| 2026-12-27 | `117362c` | pick: list sent |
-| 2026-12-27 | `eb51656` | stories shared / Instagram pause |
-| 2026-12-27 | `260133a` | stories shared / Instagram pause |
-| 2026-12-27 | `fca2a99` | News posters: a reel made ahead no longer takes the poster's place |
-| 2026-12-27 | `c69e642` | facebook RN-722 |
-| 2026-12-27 | `a5c4d50` | posted RN-722 |
-| 2026-12-27 | `5f21696` | stories shared / Instagram pause |
-| 2026-12-27 | `eb39eb8` | powercut: notices written |
-| 2026-12-27 | `5177c34` | stories shared / Instagram pause |
-| 2026-12-27 | `79d1179` | stories shared / Instagram pause |
-| 2026-12-27 | `049b579` | News posters: day limits written beside the usual ones |
-| 2026-12-27 | `6ead12e` | Trichy 360: half of the news as posters drawn by code, 35 news a day |
-| 2026-12-27 | `5f99100` | stories shared / Instagram pause |
-| 2026-12-27 | `13a11f0` | stories shared / Instagram pause |
-| 2026-12-27 | `0962b85` | stories shared / Instagram pause |
-| 2026-12-27 | `acd5edb` | stories shared / Instagram pause |
-| 2026-12-27 | `09c6bcf` | stories shared / Instagram pause |
-| 2026-12-27 | `c1cbc83` | stories shared / Instagram pause |
+| 2026-12-28 | `a6567c4` | Trichy posters: times keep their label, no clock time as the big number, awareness events are posters |
+| 2026-12-28 | `dc10817` | stories shared / Instagram pause |
+| 2026-12-28 | `b5805e0` | powercut: notices written |
+| 2026-12-28 | `e54679c` | stories shared / Instagram pause |
+| 2026-12-28 | `9f8a4dc` | pcpages: power cuts and news posted |
+| 2026-12-28 | `3e79bb5` | stories shared / Instagram pause |
+| 2026-12-28 | `4174202` | stories shared / Instagram pause |
+| 2026-12-28 | `ea7a187` | facebook RN-725 |
+| 2026-12-28 | `8a37eac` | posted RN-725 |
+| 2026-12-28 | `383e182` | stories shared / Instagram pause |
+| 2026-12-28 | `70b6640` | stories shared / Instagram pause |
+| 2026-12-28 | `58a4d98` | stories shared / Instagram pause |
+| 2026-12-28 | `ee87701` | powercut: notices written |
+| 2026-12-28 | `ef26e4c` | autofix: corrected held news |
+| 2026-12-28 | `ba1c905` | stories shared / Instagram pause |
+| 2026-12-28 | `ea03c39` | stories shared / Instagram pause |
+| 2026-12-28 | `18a90e5` | stories shared / Instagram pause |
+| 2026-12-28 | `144531e` | stories shared / Instagram pause |
+| 2026-12-28 | `7375881` | facebook RN-726 |
+| 2026-12-28 | `96db735` | posted RN-726 |
+| 2026-12-27 | `374d77e` | stories shared / Instagram pause |
+| 2026-12-27 | `2de3c5d` | powercut: notices written |
+| 2026-12-27 | `04faaf6` | stories shared / Instagram pause |
+| 2026-12-27 | `335e6e2` | stories shared / Instagram pause |
+| 2026-12-27 | `95c7e28` | facebook RN-728 |
+| 2026-12-27 | `2dd15b2` | posted RN-728 |
+| 2026-12-27 | `19c6eaf` | stories shared / Instagram pause |
+| 2026-12-27 | `c3fba4d` | autofix: corrected held news |
+| 2026-12-27 | `0b1cde7` | stories shared / Instagram pause |
+| 2026-12-27 | `6e62079` | rasipalan posted |
 <!-- recent-changes:end -->
