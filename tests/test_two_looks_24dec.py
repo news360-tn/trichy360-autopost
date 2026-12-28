@@ -52,3 +52,12 @@ def test_power_cut_never_gets_the_band():
 def test_config_names_known_looks():
     looks = json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8")).get("reel_looks")
     assert looks and all(x in ND.LOOKS for x in looks)
+
+
+def test_every_news_reel_has_the_header_without_the_band():
+    """owner 28 Dec: the red band across the header is off on every page"""
+    cfg = json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))
+    assert cfg["reel_looks"] == ["box"]
+    for n in range(12):
+        out = page(dict(NEWS, story=f"RN-{n}"), cfg["reel_looks"])
+        assert ND.HEAD_BAND_CSS not in out and ND.HEAD_BOX_CSS in out
