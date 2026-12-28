@@ -3,99 +3,155 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://tamil.abplive.com/news/trichy/trichy-set-to-get-new-five-star-hotels-in-two-years-know-more-details-about-itc-taj-grt-project-infrastructure-news-282855",
-  "candidate filter: collected=1",
-  "to write: 1 Trichy district candidates (max 1 stories)",
-  "round: top 1 of 1 candidates",
-  "candidates waiting: 1 Trichy; time left 79 min",
-  "try (N) manual=True: https://tamil.abplive.com/news/trichy/trichy-set-to-get-new-",
+  "manual link added: https://tamil.oneindia.com/news/trichirappalli/nainar-nagendran-demands-encounter-in-coimbatore-swathi-murder-case-856825.html",
+  "manual link added: https://www.polimernews.com/districtnews/public-opposition-to-the-establishment-of-an-m-sand-crusher-near-manapparai-in-tiruchirappalli-12955818",
+  "candidate filter: collected=2",
+  "to write: 2 Trichy district candidates (max 2 stories)",
+  "round: top 2 of 2 candidates",
+  "candidates waiting: 2 Trichy; time left 79 min",
+  "try (N) manual=True: https://www.polimernews.com/districtnews/public-opposition-t",
+  "try (N) manual=True: https://tamil.oneindia.com/news/trichirappalli/nainar-nagend",
   "auto images: 0 of 1 stories ({})",
   "posting job started at once",
-  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 75 min",
-  "filed: 1 Trichy district stories (target 1), reels only",
+  "auto images: 0 of 1 stories ({})",
+  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 79 min",
+  "filed: 2 Trichy district stories (target 2), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":1,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":2,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b",
-  "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
-  "ok gemini/gemini-3.5-flash (28s)",
-  "ok gemini/gemini-3.1-flash-lite (5s)",
-  "ok gemini/gemini-3.1-flash-lite (2s)",
-  "ok gemini/gemini-3.1-flash-lite (1s)",
-  "ok gemini/gemini-3.1-flash-lite (39s)",
-  "ok gemini/gemini-3.1-flash-lite (12s)",
-  "fail gemini/gemini-3.1-flash-lite: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "ok gemini/gemini-3.1-flash-lite (0s)",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
-  "ok gemini/gemini-3-flash-preview (7s)",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
-  "ok gemini/gemini-3.1-flash-lite (5s)"
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
+  "dead for this round: gemini/gemini-3-flash-preview",
+  "ok gemini/gemini-3.1-flash-lite (3s)",
+  "ok gemini/gemini-3.1-flash-lite (4s)",
+  "ok gemini/gemini-3.1-flash-lite (0s)",
+  "ok gemini/gemini-3.1-flash-lite (2s)",
+  "ok gemini/gemini-3.1-flash-lite (0s)",
+  "ok gemini/gemini-3.1-flash-lite (1s)",
+  "ok gemini/gemini-3.1-flash-lite (2s)",
+  "ok anthropic/claude-haiku-5-5 (paid call 1 of this run: in 5839, cached 0, cache write 0, out 954)",
+  "ok gemini/gemini-3.1-flash-lite (2s)",
+  "ok gemini/gemini-3.1-flash-lite (2s)",
+  "ok gemini/gemini-3.1-flash-lite (2s)"
  ],
  "stories": [
   {
-   "tamil_headline": "திருச்சியில் தாஜ், ஐடிசி உள்ளிட்ட 4 புதிய 5 ஸ்டார் ஹோட்டல்கள்: டிவிஎஸ் டோல்கேட், விமான நிலையம் அருகே அமைகிறது",
-   "english_headline": "Trichy to get at least 4 new 5-star hotels by Taj, ITC, Marriott, and GRT by 2028 across major city hubs",
-   "category": "Business & Prices",
-   "location": "Trichy city, Trichy district",
-   "importance": "High",
-   "scope": "district",
+   "tamil_headline": "மணப்பாறை அருகே எம்சாண்ட் கிரசர் அமைக்க எதிர்ப்பு: 12-வது நாளாக கிராம மக்கள் போராட்டம்",
+   "english_headline": "Residents protest for 12th day against M-sand crusher unit in Rettamalaipatti near Manapparai",
+   "category": "Civic Issues",
+   "location": "Rettamalaipatti near A.Thoppupatti, Manapparai taluk, Trichy district",
+   "importance": "Medium",
+   "scope": "local",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "வளர்ச்சி",
-    "loc": "திருச்சி நகரம்",
-    "hl1": "திருச்சியில் 4 புதிய 5 ஸ்டார் ஹோட்டல்கள்",
-    "hl2": "2028-க்குள் திறக்க திட்டம்",
+    "cat": "மக்கள் போராட்டம்",
+    "loc": "மணப்பாறை",
+    "hl1": "மணப்பாறையில் எம்சாண்ட் கிரசர் எதிர்ப்பு",
+    "hl2": "12-வது நாளாக போராட்டம்",
     "slides": [
      {
-      "title": "எந்தெந்த",
+      "title": "என்ன நடக்கிறது?",
       "lines": [
-       "<b>டிவிஎஸ் டோல்கேட்</b>, திருவானைக்கோவில் கும்பகோணத்தான் சாலை",
-       "<b>திருச்சி விமான நிலையம்</b>, ரயில்வே சந்திப்பு அருகே",
-       "<b>2028-க்குள்</b> பணிகளை முடிக்க இலக்கு"
+       "மணப்பாறை அருகே ரெட்டமலைபட்டியில் கிரசர்",
+       "எம்சாண்ட் கிரசர் அமைக்க வழங்கப்பட்ட அனுமதி",
+       "அனுமதியை ரத்து செய்யக்கோரி போராட்டம்"
       ]
      },
      {
-      "title": "முக்கிய",
+      "title": "மக்கள் போராட்டம்",
       "lines": [
-       "தாஜ் (IHCL), <b>ஐடிசி</b> ஃபார்ச்சூன் ஹோட்டல்ஸ்",
-       "<b>மேரியட்</b> ஃபோர் பாயிண்ட்ஸ் பை ஷெரட்டன்",
-       "ஜிஆர்டி மற்றும் பிளாசம் குழுமம்"
+       "<b>5</b> கிராம மக்கள் இணைந்து போராட்டம்",
+       "டிசம்பர் 28 <b>12-வது</b> நாளாகத் தொடர்கிறது",
+       "ஒப்பாரி பாடல் பாடி நூதன முறையில் எதிர்ப்பு"
       ]
      },
      {
-      "title": "ரயில்வே சந்திப்பு",
+      "title": "அடுத்த கட்டம்",
       "lines": [
-       "ரயில்வே சந்திப்பு அருகே <b>126 அறைகள்</b> கொண்ட ஹோட்டல்",
-       "மேரியட் நிறுவனத்தின் ஃபோர் பாயிண்ட்ஸ் மூலம் கட்டுமானம்",
-       "சுற்றுலா மற்றும் தொழில்துறை வளர்ச்சி அதிகரிக்கும்"
-      ]
-     },
-     {
-      "title": "வேலைவாய்ப்பு",
-      "lines": [
-       "சுற்றுலாப் பயணிகள் தஞ்சாவூர், மதுரை செல்ல தேவையிருக்காது",
-       "உள்நாட்டு, வெளிநாட்டு பயணிகள் தங்குவதற்கு வசதி",
-       "உள்ளூர் மக்களுக்குப் <b>புதிய வேலைவாய்ப்புகள்</b> உருவாகும்"
+       "இன்றைக்குள் தீர்வு காண மக்கள் கோரிக்கை",
+       "தீர்வு கிடைக்காவிட்டால் டிசம்பர் 29 முற்றுகை",
+       "மணப்பாறை தாலுகா அலுவலகத்தை முற்றுகையிட முடிவு"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சியில் குறைந்தது 4 புதிய 5 ஸ்டார் ஹோட்டல்கள் அமைய உள்ளன. டிவிஎஸ் டோல்கேட், திருவானைக்கோவில், விமான நிலையம் மற்றும் ரயில்வே சந்திப்பு அருகே இவை கட்டப்படுகின்றன. மேலும் மேரியட் நிறுவனம் ரயில்வே சந்திப்பு அருகே 126 அறைகளுடன் ஹோட்டல் கட்டி வருகிறது. இதையடுத்து தாஜ், ஐடிசி, ஜிஆர்டி மற்றும் பிளாசம் குழுமங்கள் புதிய ஹோட்டல்களை அமைக்கின்றன. இந்நிலையில் இத்திட்டங்கள் 2028ஆம் ஆண்டிற்குள் நிறைவடையும் என எதிர்பார்க்கப்படுகிறது. இதனால் புதிய வேலைவாய்ப்புகளுடன் திருச்சி நகரின் வர்த்தகம் வேகம்பெறும். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🏢 திருச்சியில் 4 புதிய 5 ஸ்டார் ஹோட்டல்கள் - 2028-க்குள் திறக்கத் திட்டம்!\n📍 இடம்: டிவிஎஸ் டோல்கேட், திருவானைக்கோவில், ரயில்வே சந்திப்பு, விமான நிலையம், திருச்சி\n🗓️ இலக்கு: 2028-க்குள் நிறைவடையும்\nℹ️ மக்கள் கவனத்திற்கு: சுற்றுலா, வணிக மேம்பாடு மற்றும் புதிய வேலைவாய்ப்புகள் உருவாகும்.\n\n📰 முழு விவரம்:\nதிருச்சியில் உயர்தர நட்சத்திர ஹோட்டல்களின் தேவையை நிறைவு செய்ய குறைந்தது 4 புதிய 5 ஸ்டார் மற்றும் உயர்தர ஹோட்டல்கள் அமைய உள்ளன. மேரியட் இன்டர்நேஷனலின் ஃபோர் பாயிண்ட்ஸ் பை ஷெரட்டன் நிறுவனம் ரயில்வே சந்திப்பு அருகே 126 அறைகளுடன் ஹோட்டல் கட்டி வருகிறது. தாஜ் (IHCL) குழுமம் திருவானைக்கோவில் கும்பகோணத்தான் சாலையிலும், ஜிஆர்டி மற்றும் பிளாசம் குழுமங்கள் விமான நிலையம் அருகிலும் ஹோட்டல் அமைக்கத் திட்டமிட்டுள்ளன. டிவிஎஸ் டோல்கேட் பகுதியிலும் ஒரு ஹோட்டல் தொடங்கப்பட உள்ளது. ஸ்ரீரங்கம், தஞ்சாவூர் மற்றும் கும்பகோணம் ஆகிய கோயில் நகரங்களுக்கான நுழைவு வாயிலாக திருச்சி திகழ்வதால், இந்தத் திட்டங்கள் 2028ஆம் ஆண்டிற்குள் நிறைவடையும் என எதிர்பார்க்கப்படுகிறது. இதனால் நகரின் சுற்றுலா, வணிகம் மற்றும் உள்ளூர் வேலைவாய்ப்புகள் கணிசமாக உயரும்.\n\n5 star hotels in Trichy Taj ITC Marriott | Trichy news\n📍 Trichy city, Trichy district | 28 December 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyCity #TrichyNews #திருச்சி",
-   "prompts": "A large-scale construction site for a new luxury hotel is underway with tall yellow cranes and steel scaffolding dominating the skyline near the Trichy airport road. The scene captures the transformation of the urban landscape as workers in safety helmets and high-visibility vests operate heavy machinery to lay the foundation for the upcoming 5-star property. The site is surrounded by green trees and dusty earth, reflecting the rapid development of the city's hospitality sector. The bright morning sun casts sharp shadows across the site, highlighting the structural steel beams and the scale of the project. The image is captured with a professional DSLR at eye level, focusing on the massive construction framework in the center to emphasize the significant investment in Trichy's infrastructure, creating a sense of progress and economic growth for the region. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA detailed close-up shot focuses on a set of architectural blueprints spread out on a wooden table at a construction site, showing the floor plan of a luxury hotel with intricate design details. Beside the blueprints, a pair of construction worker gloves and a hard hat rest on a concrete block, symbolizing the professional planning behind the four new 5-star hotel projects in Trichy. The background is slightly blurred, showing the dusty, sunlit environment of the building site. The lighting is warm and natural, emphasizing the textures of the paper and the rugged materials of the construction site. The composition is clean and centered, providing a clear view of the planning phase that precedes the arrival of major hospitality brands like Taj and Marriott to the city. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle view of the bustling Trichy city landscape near the railway junction, where a new hotel project is being developed amidst the existing urban infrastructure. The scene captures the busy atmosphere of the area with a mix of modern construction activity and the traditional look of the city, including nearby transit points. In the distance, the silhouette of the city's skyline is visible under a clear, deep-blue sky with a few scattered clouds. The image is taken from a slightly high vantage point, showing the relationship between the new development and the surrounding city hubs. The colors are vivid and natural, with the golden hour light enhancing the contrast between the new construction site and the established buildings, illustrating the city's expansion. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://tamil.abplive.com/news/trichy/trichy-set-to-get-new-five-star-hotels-in-two-years-know-more-details-about-itc-taj-grt-project-infrastructure-news-282855",
-   "published": "2026-12-28T07:30:32+05:30",
-   "verification": "DRAFT (gemini/gemini-3.1-flash-lite + proofread gemini/gemini-3.1-flash-lite) - fact-check: no problems found",
-   "note": "free-model draft gemini/gemini-3.1-flash-lite + proofread gemini/gemini-3.1-flash-lite, 1 attempt(s), 0 validator problem(s)",
+   "reel_script": "மணப்பாறை அருகே எம்சாண்ட் கிரசர் அமைக்க கடும் எதிர்ப்பு. அ.தோப்புபட்டி அருகே உள்ள ரெட்டமலைபட்டியில் கிரசர் அமைக்க வழங்கப்பட்ட அனுமதியை ரத்து செய்யக்கோரி 5 கிராம மக்கள் 12-வது நாளாகப் போராடி வருகின்றனர். ஒப்பாரி பாடல் பாடி நூதன முறையில் மக்கள் தங்கள் எதிர்ப்பைப் பதிவு செய்தனர். இன்றைக்குள் தீர்வு கிடைக்காவிட்டால், டிசம்பர் 29ஆம் தேதி மணப்பாறை தாலுகா அலுவலகத்தை முற்றுகையிடப்போவதாக மக்கள் அறிவித்துள்ளனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 மணப்பாறை அருகே எம்சாண்ட் கிரசர் அமைக்க எதிர்ப்பு - 12-வது நாளாக கிராம மக்கள் போராட்டம்\n📍 இடம்: ரெட்டமலைபட்டி, மணப்பாறை தாலுகா, திருச்சி மாவட்டம்\n\n📰 முழு விவரம்:\nமணப்பாறை அருகே உள்ள அ.தோப்புபட்டி, ரெட்டமலைபட்டியில் எம்சாண்ட் கிரசர் அமைக்க வழங்கப்பட்ட அனுமதியை ரத்து செய்யக்கோரி 5 கிராமங்களைச் சேர்ந்த மக்கள் தொடர்ந்து போராடி வருகின்றனர். டிசம்பர் 28 12-வது நாளாகப் போராட்டம் நீடிக்கிறது. ஒப்பாரி பாடல் பாடி நூதன முறையில் மக்கள் தங்கள் எதிர்ப்பைப் பதிவு செய்து வருகின்றனர்.\n\nஇன்றைக்குள் உரிய தீர்வு கிடைக்காவிட்டால், டிசம்பர் 29 மணப்பாறை தாலுகா அலுவலகத்தை முற்றுகையிடப்போவதாகப் போராட்டக்காரர்கள் அறிவித்துள்ளனர்.\nProtest against M-sand crusher in Manapparai | Trichy news\n📍 Rettamalaipatti, Trichy | 28 December 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Manapparai #திருச்சி #போராட்டம்",
+   "prompts": "A large group of villagers from Rettamalaipatti, seen from behind, stand in a protest formation on a dusty rural road near the outskirts of Manapparai to oppose the M-sand crusher unit. The scene is set in the open landscape of Rettamalaipatti with dry fields and distant rocky hillocks characteristic of the Manapparai region. The villagers are dressed in traditional dhotis and sarees, standing in a semi-circle facing away from the camera. The atmosphere is serious and determined, captured during the warm golden hour with long shadows stretching across the ground. The colours are rich with earthy browns, vibrant greens of sparse vegetation, and the deep blue of the sky. The shot is taken with a 35mm lens at eye level, keeping the crowd as the central focus in a clean, wide frame. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up shot focuses on a pair of weathered hands holding a handwritten placard, though the text is intentionally blurred and illegible to comply with guidelines, representing the 12-day protest movement. The background shows the blurred, sun-drenched landscape of the Rettamalaipatti village area with a few thorny bushes and dry soil. The lighting is bright and crisp, highlighting the texture of the skin and the fabric of the villagers' clothing. The mood is solemn and respectful, reflecting the ongoing struggle of the five villages. The composition is a tight, professional DSLR shot, with the hands positioned centrally to convey the human element of the civic issue, using a shallow depth of field to isolate the subject. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle shot captures the entire protest site in Rettamalaipatti, showing the scale of the gathering from a slightly elevated position. The scene includes the rural road leading towards the proposed crusher site, with the Manapparai landscape visible in the background. The villagers are seen as small, collective figures in the distance, emphasizing the community effort. The sky is clear and deep blue, providing a high-contrast backdrop to the dusty, sunlit terrain. The colours are natural and vivid, capturing the authentic look of a Trichy district village protest. The image is framed to show the vastness of the area, using a professional DSLR to ensure sharp detail across the entire landscape, maintaining a calm and orderly perspective. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.polimernews.com/districtnews/public-opposition-to-the-establishment-of-an-m-sand-crusher-near-manapparai-in-tiruchirappalli-12955818",
+   "published": "2026-12-28T11:08:38+05:30",
+   "verification": "DRAFT (gemini/gemini-3.1-flash-lite) - fact-check: no problems found",
+   "note": "free-model draft gemini/gemini-3.1-flash-lite, 1 attempt(s), 0 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "auto_images": true
+  },
+  {
+   "tamil_headline": "திருச்சி கோட்டை மேம்பாலப் பணிகள் விரைந்து முடிக்கப்படும்: நயினார் நாகேந்திரன் ஆய்வு",
+   "english_headline": "BJP state president Nainar Nagendran inspects Trichy Kottai railway overbridge construction works",
+   "category": "Government & Services",
+   "location": "Kottai railway station, Trichy district",
+   "importance": "Medium",
+   "scope": "district",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "அரசியல்",
+    "loc": "திருச்சி",
+    "hl1": "திருச்சி கோட்டை மேம்பாலப் பணிகள்",
+    "hl2": "விரைந்து முடிக்கப்படும்",
+    "slides": [
+     {
+      "title": "மேம்பாலப் பணிகள்",
+      "lines": [
+       "திருச்சி கோட்டை ரயில் நிலைய மேம்பாலப் பணிகள் ஆய்வு",
+       "தமிழக பாஜக தலைவர் நயினார் நாகேந்திரன் நேரில் ஆய்வு",
+       "பணிகளை விரைந்து முடிக்க நடவடிக்கை"
+      ]
+     },
+     {
+      "title": "முக்கிய",
+      "lines": [
+       "மத்திய ரயில்வே அமைச்சரிடம் பேசி பணிகள் துரிதப்படுத்தப்படும்",
+       "சஞ்சீவி நகர், பொன்மலை ஜி-கார்னர் மேம்பாலப் பணிகள் விரைவு",
+       "பணிகளில் இனி காலதாமதம் இருக்காது"
+      ]
+     },
+     {
+      "title": "பிற கருத்துகள்",
+      "lines": [
+       "விவசாயிகள் உயிரிழப்பு விவகாரத்தில் அரசு பதில் அளிக்கவில்லை",
+       "கோவை சுவாதி கொலை வழக்கில் கைதானவரை என்கவுண்டர் செய்ய",
+       "மேகதாதுவில் அணை கட்ட பாஜக அனுமதிக்காது"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "திருச்சியில் மேம்பாலப் பணிகளை பாஜக தலைவர் நயினார் நாகேந்திரன் ஆய்வு செய்தார். கோட்டை ரயில் நிலைய மேம்பாலப் பணிகளை அவர் நேரில் பார்வையிட்டார். மத்திய அமைச்சரிடம் பேசி பணிகளைத் துரிதப்படுத்த நடவடிக்கை எடுக்கப்படும் என்றார். சஞ்சீவி நகர், பொன்மலை ஜி-கார்னர் மேம்பாலப் பணிகளும் விரைந்து முடிக்கப்படும். கோவை சுவாதி கொலை வழக்கில் கைதான சஞ்சய்யை என்கவுண்டர் செய்திருக்க வேண்டும் என அவர் கருத்து தெரிவித்துள்ளார். விவசாயிகள் உயிரிழப்பு மற்றும் மேகதாது விவகாரங்கள் குறித்தும் அவர் பேசினார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 திருச்சி கோட்டை மேம்பாலப் பணிகள் விரைந்து முடிக்கப்படும் - நயினார் நாகேந்திரன்\n\n📰 முழு விவரம்:\nதிருச்சி கோட்டை ரயில் நிலையப் புதிய மேம்பாலக் கட்டுமானப் பணிகளை தமிழக பாஜக மாநிலத் தலைவர் நயினார் நாகேந்திரன் நேரில் பார்வையிட்டு ஆய்வு செய்தார். பாஜக மாவட்டத் தலைவர் ஒண்டிமுத்து மற்றும் மண்டலத் தலைவர்களின் கோரிக்கையை ஏற்று இந்த ஆய்வு மேற்கொள்ளப்பட்டது.\n\nமுக்கிய அம்சங்கள்:\n• மத்திய ரயில்வே அமைச்சர் அஸ்வினி வைஷ்ணவிடம் பேசி, கோட்டை மேம்பாலப் பணிகளை விரைந்து முடிக்க ஏற்பாடு செய்யப்படும்.\n• சஞ்சீவி நகர் மற்றும் பொன்மலை ஜி-கார்னர் மேம்பாலப் பணிகளும் விரைந்து முடிக்கப்படும்.\n• தஞ்சாவூர் சண்முகம், ஒட்டிக்கூடாரம் கிருஷ்ணமூர்த்தி உள்ளிட்ட மூன்று விவசாயிகள் உயிரிழப்பு விவகாரத்தில் தமிழக அரசு பதில் அளிக்கவில்லை என அவர் குற்றம் சாட்டினார்.\n• கோவை சுவாதி கொலை வழக்கில் கைதான அவரது முன்னாள் காதலன் சஞ்சய்யை என்கவுண்டர் செய்திருக்க வேண்டும் என அவர் கருத்து தெரிவித்தார்.\n• மேகதாதுவில் அணை கட்ட பாஜக அனுமதிக்காது எனத் திட்டவட்டமாகக் கூறினார்.\nNainar Nagendran inspects Trichy Kottai bridge works | Trichy news\n📍 கோட்டை ரயில் நிலையம், திருச்சி | 28 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Kottai #BJP #திருச்சி",
+   "prompts": "A male political leader in a crisp white shirt and dhoti stands at the Kottai railway overbridge construction site, gesturing towards the ongoing structural work while accompanied by a group of party officials. The scene is set at the Kottai railway station area in Trichy, featuring the backdrop of the railway tracks and the rising concrete pillars of the new bridge. The party officials are seen from behind, observing the construction progress. The scene is captured in bright, natural daylight with vivid, rich colours of the construction materials and the surrounding green foliage. The image is a professional DSLR shot, eye-level, with the leader as the central focus, ensuring high dynamic range and crisp detail throughout the frame. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail shot focuses on the heavy-duty steel reinforcement bars and concrete pillars of the Kottai railway overbridge construction, highlighting the scale of the ongoing infrastructure project. The texture of the raw iron rods and the grey concrete contrasts with the clear, deep-blue sky visible in the upper portion of the frame. The lighting is strong, creating sharp shadows that emphasize the structural integrity of the work. The shot is taken from a low angle to make the construction elements appear grand and significant. The colours are natural and vivid, capturing the industrial essence of the site without any text or signage, maintaining a clean and professional aesthetic. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle shot captures the entire Kottai railway overbridge construction site from a distance, showing the extent of the work spanning across the railway tracks near the station. The scene includes the unfinished bridge structure, construction machinery, and the surrounding urban landscape of Trichy. A small group of officials is visible in the middle distance, walking along the site to inspect the progress. The scene is bathed in warm, clear daylight, highlighting the contrast between the dusty construction zone and the nearby trees. The composition is wide and expansive, providing a clear view of the site's layout and the ongoing development, captured with a professional DSLR camera at eye level. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://tamil.oneindia.com/news/trichirappalli/nainar-nagendran-demands-encounter-in-coimbatore-swathi-murder-case-856825.html",
+   "published": "2026-12-28T09:31:19+05:30",
+   "verification": "DRAFT (gemini/gemini-3.1-flash-lite) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): 7 ('கோவை சுவாதி கொலை வழக்கில் கைதான அவரது முன்னாள் காதலன் சஞ்சய்')",
+   "note": "free-model draft gemini/gemini-3.1-flash-lite, 1 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,

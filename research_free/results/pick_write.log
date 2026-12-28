@@ -1,0 +1,92 @@
+held power cuts that never posted do not count as filed: ['RN-615', 'RN-619', 'RN-624']
+writing [N]: சுவாதி கொலையாளி சஞ்சையை அங்கேயே என்கவுண்டர் செய்திருக்க வேண்
+writing [N]: திருச்சி மணப்பாறை அருகே எம்சாண்ட் கிரசர் அமைக்க மக்கள் எதிர்
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20bgroq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
+
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
+fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, plea
+dead for this round: gemini/gemini-3-flash-preview
+fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, plea
+dead for this round: gemini/gemini-3-flash-preview
+ok gemini/gemini-3.1-flash-lite (3s)
+attempt 1 gemini/gemini-3.1-flash-lite: 3 problems
+  sentence 1 (one-line story) has 16 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 7 ('கோவை சுவாதி கொலை வழக்கில் கைதான அவரது முன்னாள் காதலன் சஞ்சய்')
+  known issue guilt_word_before_verdict: cards calls a person guilty before any court verdict ('குற்றவாளி') - write கைது செய்யப்பட்டவர் / குற்றம் சாட்டப்பட்டவர் / மர்ம நபர்கள், and say who says it (போலீசார் தெரிவித்தனர்) - rewrite so it does not happen again
+ok gemini/gemini-3.1-flash-lite (4s)
+attempt 1 gemini/gemini-3.1-flash-lite: 1 problems
+  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+ok gemini/gemini-3.1-flash-lite (0s)
+ok gemini/gemini-3.1-flash-lite (2s)
+repair 1 gemini/gemini-3.1-flash-lite: 3 -> 2 problems
+  reel_script has 52 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 7 ('கோவை சுவாதி கொலை வழக்கில் கைதான அவரது முன்னாள் காதலன் சஞ்சய்')
+ok gemini/gemini-3.1-flash-lite (0s)
+factcheck by gemini/gemini-3.1-flash-lite: 0 problems
+repair 1 gemini/gemini-3.1-flash-lite: 1 -> 0 problems
+ok gemini/gemini-3.1-flash-lite (1s)
+repair 2 gemini/gemini-3.1-flash-lite: 2 -> 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 7 ('கோவை சுவாதி கொலை வழக்கில் கைதான அவரது முன்னாள் காதலன் சஞ்சய்')
+ok gemini/gemini-3.1-flash-lite (2s)
+proofread rejected (1 problems)
+  hl2 is 30 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
+viral: caption - மணப்பாறை அருகே எம்சாண்ட் கிரசர் அமைக்க எதிர்ப்பு: 12-வது நாளாக கிராம மக்கள் போரா
+ok anthropic/claude-haiku-5-5 (paid call 1 of this run: in 5839, cached 0, cache write 0, out 954)
+claude repair not done: the repair changed nothing
+ok gemini/gemini-3.1-flash-lite (2s)
+ok gemini/gemini-3.1-flash-lite (2s)
+proofread rejected (3 problems)
+  reel_script has 57 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  sentence 1 (one-line story) has 14 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 7 ('கோவை சுவாதி கொலை வழக்கில் கைதான அவரது முன்னாள் காதலன் சஞ்சய்')
+viral: caption - திருச்சி கோட்டை மேம்பாலப் பணிகள் விரைந்து முடிக்கப்படும்: நயினார் நாகேந்திரன் ஆய
+bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261228-1237","first":"RN-730"}
+posting job started at once
+ok gemini/gemini-3.1-flash-lite (2s)
+bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261228-1237","first":"RN-731"}
+earlier stories still waiting for images: []
+instagram check: 50 recent posts read from the page
+pick round: only the picked links are written (research_free/pick.py)
+manual link added: https://tamil.oneindia.com/news/trichirappalli/nainar-nagendran-demands-encounter-in-coimbatore-swathi-murder-case-856825.html
+manual link added: https://www.polimernews.com/districtnews/public-opposition-to-the-establishment-of-an-m-sand-crusher-near-manapparai-in-tiruchirappalli-12955818
+candidate filter: collected=2
+to write: 2 Trichy district candidates (max 2 stories)
+round: top 2 of 2 candidates
+candidates waiting: 2 Trichy; time left 79 min
+try (N) manual=True: https://www.polimernews.com/districtnews/public-opposition-t
+try (N) manual=True: https://tamil.oneindia.com/news/trichirappalli/nainar-nagend
+auto images: 0 of 1 stories ({})
+posting job started at once
+auto images: 0 of 1 stories ({})
+candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 79 min
+filed: 2 Trichy district stories (target 2), reels only
+queue: 0 news waiting to be written
+All News sheet: {"ok":true,"added":2,"updated":0} 
+stories: 2
