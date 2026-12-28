@@ -199,9 +199,27 @@ def checked(line, src):
 ASK = """You shorten a Tamil news into the text of ONE Instagram poster. Use ONLY the numbered sentences given. Never add, guess, merge two sentences, or change a number, name, date or place.
 Keep 'not', 'demanded', 'planned', 'said', 'expected' exactly as strong as in the sentence. Simple everyday Tamil, words copied from the sentence.
 Return JSON {"points":[{"from":1,"text":"..."}],"sub":"...","big":{"value":"...","label":"..."}}
-points: one for EVERY sentence that has a fact (a long sentence may give two), 35-75 letters each, complete in itself, no full stop.
+points: one for EVERY sentence that has a fact (a long sentence gives two or three), 35-90 letters each, complete in itself, no full stop. Keep EVERY name (person, company, office), place, number and date of the sentence: leave out only filler words.
 sub: one short line (at most 42 letters) with the second most important fact, copied from one sentence. big: the ONE number people will remember (for example value "ரூ.23.5 கோடி", label "புதிய பாலம்"),
 label at most 22 letters from the same sentence; leave big out when no number matters."""
+
+
+def _kept(short, s):
+    """the share of a sentence's words that its short lines keep: under 60% the names and places are gone (RN-729: which hotel, where)"""
+    ws = [w for w in _words(s) if w not in _GLUE]
+    have = _words(short)
+    return sum(1 for w in ws if any(x.startswith(_stem(w)) for x in have)) / max(1, len(ws))
+
+
+def _head(t):
+    """a dash between the two halves of a headline becomes ':' (it stood alone at a line's end, RN-729); a route 'திருச்சி - புதுக்கோட்டை' keeps it"""
+    m = re.fullmatch(r"(.+?)\s+[-–—]\s+(.+)", t)
+    if not m or ":" in t or re.search(r"\s[-–—]\s", m.group(2)) or re.search(r"ரயில்|ரெயில்|சாலை|இடையே|பேருந்து|பஸ்|விமான|வழி|மார்க்க", t):
+        return t
+    a, b = m.groups()
+    if re.search(r"[\d?!]$|மணி$", a) or re.match(_DAYPART, b):      # 'காலை 10 - பிற்பகல் 3 மணி', a question
+        return t
+    return f"{a}: {b}" if len(a.split()) >= 3 and len(b.split()) >= 2 else t
 
 
 def _short(s, limit=118):
@@ -215,7 +233,7 @@ def _short(s, limit=118):
 
 def content(headline, caption, place="", date="", sid="", cat="", topic="", ask=None):
     head, src = story(caption)
-    head = head if 12 <= len(head) <= 120 else (headline or head)
+    head = _head(head if 12 <= len(head) <= 120 else (headline or head))
     if len(src) < 2:
         raise ValueError("the caption has no full news text for a poster")
     pts, sub, big, how = [], "", None, "sentences"
@@ -230,7 +248,7 @@ def content(headline, caption, place="", date="", sid="", cat="", topic="", ask=
                     by.setdefault(k, []).append(t)
             for k, s in enumerate(src, 1):      # a sentence without a good short line stands in full: no key point is lost
                 t = by.get(k)
-                lost = t and [n for n in _nums(s) if n not in _nums(" ".join(t))]
+                lost = t and ([n for n in _nums(s) if n not in _nums(" ".join(t))] or _kept(" ".join(t), s) < .6)
                 pts += t if t and not lost else _short(s)
             how = f"AI {len(by)}/{len(src)}"
             t = str(got.get("sub") or "").strip().rstrip(".")

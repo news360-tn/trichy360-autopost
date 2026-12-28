@@ -145,6 +145,20 @@ def test_an_awareness_event_is_no_drug_crime(monkeypatch):
         assert not kind(h), h
 
 
+def test_names_and_places_survive_the_shortening():
+    """28 Dec: RN-729 said 'a new hotel with 126 rooms' without whose, and 'Taj, GRT and Blossom' without where"""
+    d = json.loads((ROOT / "tests" / "data" / "poster_RN-729.json").read_text(encoding="utf-8"))
+    ask = lambda s, u: {"points": [{"from": 2, "text": "ரயில்வே சந்திப்பு அருகே 126 அறைகளுடன் புதிய ஹோட்டல் கட்டி வருகிறது"}, {"from": 3, "text": "தாஜ், ஜிஆர்டி மற்றும் பிளாசம் குழுமங்கள் ஹோட்டல் அமைக்கத் திட்டமிட்டுள்ளன"},      # noqa: E731
+                                   {"from": 4, "text": "டிவிஎஸ் டோல்கேட் பகுதியிலும் ஒரு ஹோட்டல் தொடங்கப்பட உள்ளது"}]}
+    c = np.content(d["headline_ta"], d["caption"], ask=ask)
+    pts = " ".join(c["points"])
+    assert all(w in pts for w in ("மேரியட்", "126", "திருவானைக்கோவில்", "விமான நிலையம்", "பிளாசம்")) and "AI 3/" in c["how"]
+    assert "டிவிஎஸ் டோல்கேட் பகுதியிலும் ஒரு ஹோட்டல் தொடங்கப்பட உள்ளது" in c["points"]      # a good short line stays
+    assert c["head"] == "திருச்சியில் 4 புதிய 5 ஸ்டார் ஹோட்டல்கள்: 2028-க்குள் திறக்கத் திட்டம்!"
+    for h in ("இன்று முதல் திருச்சி - காரைக்கால் ரயில் இயங்கும்", "திருச்சி - புதுக்கோட்டை சாலையில் வழிப்பறி", "திருச்சியில் நாளை காலை 10 - பிற்பகல் 3 மணி வரை மின்தடை"):
+        assert np._head(h) == h
+
+
 def test_real_posters_are_drawn(tmp_path):
     pw = pytest.importorskip("playwright.sync_api")
     try:
@@ -154,7 +168,7 @@ def test_real_posters_are_drawn(tmp_path):
     except Exception:
         pytest.skip("no browser here")
     from PIL import Image
-    for n in ("721", "713", "725"):
+    for n in ("721", "713", "725", "729"):
         d = json.loads((ROOT / "tests" / "data" / f"poster_RN-{n}.json").read_text(encoding="utf-8"))
         jpgs = np.render(np.content(d["headline_ta"], d["caption"], "திருச்சி", np.date_of(d["caption"]), "RN-" + n), tmp_path / n)
         assert 1 <= len(jpgs) <= 4 and all(Image.open(j).size == (1080, 1440) for j in jpgs)
