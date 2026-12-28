@@ -1,260 +1,67 @@
 held power cuts that never posted do not count as filed: ['RN-615', 'RN-619', 'RN-624']
-writing [N]: சிலம்பம் உள்ளிட்ட பாரம்பரியக் கலைகளை அடுத்த தலைமுறையிடம் சோ
-writing [N]: பயிர்கள் பாதிப்பு குறித்த முழு விவரம் ஜன.10-க்கு பிறகே தெரிய
-writing [N]: ஸ்ரீரங்கம் கோயிலில் வேடுபறி உற்சவம் கோலாகலம்: தங்கக் குதிரை 
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
+writing [N]: Trichy Infra: களைகட்டும் திருச்சி..! படையெடுக்கும் 5 ஸ்டார் 
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
+fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.6-flash
-dead for this round: gemini/gemini-3.6-flash
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.6-flash
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.5-flash
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.5-flash
-fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, plea
-dead for this round: gemini/gemini-3-flash-preview
+ok gemini/gemini-3.5-flash (28s)
+ok gemini/gemini-3.1-flash-lite (5s)
+factcheck by gemini/gemini-3.1-flash-lite: 3 problems
+  The article states that at least four 5-star and high-end hotels are planned, but the draft lists five specific groups (Taj, ITC, GRT, Marriott, Blossom) and implies more than four hotels are being built, which contradicts the 'at least four' context.
+  The reel_script mentions 'திருவானைக்காவல்' (Thiruvanaikaval) but the article specifies 'திருவானைக்கோவில்' (Thiruvanaikovil).
+  The reel_script mentions 'தாஜ், ஐடிசி, ஜிஆர்டி குழுமங்களும் புதிய ஹோட்டல்களை அமைக்கின்றன' but the article states that ITC, Taj and GRT have finalized plans, and the article does not explicitly state that ITC is building a new hotel at the TVS Tollgate, only that one of the projects is starting there.
+attempt 1 gemini/gemini-3.5-flash: 3 problems
+  fact-check: The article states that at least four 5-star and high-end hotels are planned, but the draft lists five specific groups (Taj, ITC, GRT, Marriott, Blossom) and implies more than four hotels are being built, which contradicts the 'at least four' context.
+  fact-check: The reel_script mentions 'திருவானைக்காவல்' (Thiruvanaikaval) but the article specifies 'திருவானைக்கோவில்' (Thiruvanaikovil).
+  fact-check: The reel_script mentions 'தாஜ், ஐடிசி, ஜிஆர்டி குழுமங்களும் புதிய ஹோட்டல்களை அமைக்கின்றன' but the article states that ITC, Taj and GRT have finalized plans, and the article does not explicitly state that ITC is building a new hotel at the TVS Tollgate, only that one of the projects is starting there.
 ok gemini/gemini-3.1-flash-lite (2s)
-attempt 1 gemini/gemini-3.1-flash-lite: 2 problems
-  reel_script has 59 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  hl1 (the first headline on screen) must name the place 'தஞ்சாவூர்', e.g. 'தஞ்சாவூர்: ...' or 'தஞ்சாவூர்-இல் ...' - viewers share news of their own area
+repair 1 gemini/gemini-3.1-flash-lite: 3 -> 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): ஸ்ரீரங்கம் ('ஸ்ரீரங்கம், தஞ்சாவூர் மற்றும் கும்பகோணம் ஆகிய கோயில் நகரங்கள')
 ok gemini/gemini-3.1-flash-lite (1s)
-repair 1 gemini/gemini-3.1-flash-lite: 2 -> 3 problems
-  sentence 1 (one-line story) has 17 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  reel_script sentence 1 is a teaser ('முழு விவரம்'): state the news itself in the first 3 seconds - what happened, where, the number or result - never a question or 'shocking incident'
-  reel_script sentence 1 has 18 words (more than 16): the hook is heard in the first 3-5 seconds - state the main fact (who, what, where, when) in one short sentence and move the other details to sentence 2
-ok gemini/gemini-3.1-flash-lite (1s)
-repair 2 gemini/gemini-3.1-flash-lite: 3 -> 1 problems
-  reel_script has 52 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-ok anthropic/claude-haiku-5-5 (paid call 1 of this run: in 3979, cached 0, cache write 0, out 1017)
-claude repair 1 anthropic/claude-haiku-5-5: 3 -> 1 problems
-  reel_script sentence 1 is a teaser ('முழு விவரம்'): state the news itself in the first 3 seconds - what happened, where, the number or result - never a question or 'shocking incident'
-ok gemini/gemini-3.1-flash-lite (2s)
-proofread rejected (4 problems)
-  reel_script has 59 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  sentence 1 (one-line story) has 17 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  reel_script sentence 1 is a teaser ('முழு விவரம்'): state the news itself in the first 3 seconds - what happened, where, the number or result - never a question or 'shocking incident'
-  reel_script sentence 1 has 17 words (more than 16): the hook is heard in the first 3-5 seconds - state the main fact (who, what, where, when) in one short sentence and move the other details to sentence 2
-viral: caption - பயிர்கள் பாதிப்பு குறித்த முழு விவரம் ஜனவரி 10-க்கு பிறகே தெரிய வரும்: வேளாண்மை 
-ok gemini/gemini-3.1-flash-lite (2s)
-writing [N]: புகையிலைப் பொருள்கள் 
-விற்பனை: 3 போ் கைது
-ok gemini/gemini-3.1-flash-lite (2s)
-attempt 1 gemini/gemini-3.1-flash-lite: 1 problems
-  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-ok gemini/gemini-3.1-flash-lite (4s)
+ok gemini/gemini-3.1-flash-lite (39s)
+factcheck by gemini/gemini-3.1-flash-lite: 0 problems
+repair 2 gemini/gemini-3.1-flash-lite: 1 -> 0 problems
+ok gemini/gemini-3.1-flash-lite (12s)
+fail gemini/gemini-3.1-flash-lite: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
 ok gemini/gemini-3.1-flash-lite (0s)
 factcheck by gemini/gemini-3.1-flash-lite: 0 problems
-repair 1 gemini/gemini-3.1-flash-lite: 1 -> 0 problems
-ok gemini/gemini-3.1-flash-lite (1s)
-proofread rejected (1 problems)
-  post_to must be 'Trichy 360'
-viral: caption - திருச்சியில் தடைசெய்யப்பட்ட புகையிலைப் பொருள்கள் விற்பனை: பெண் உள்பட 3 பேர் கைது
-ok gemini/gemini-3.1-flash-lite (2s)
-picture library: the private copy is used
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
+proofread by gemini/gemini-3.1-flash-lite: 0 problems
+viral: caption - திருச்சியில் தாஜ், ஐடிசி உள்ளிட்ட 4 புதிய 5 ஸ்டார் ஹோட்டல்கள்: டிவிஎஸ் டோல்கேட்,
 fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
   "error": {
     "code": 503,
     "message": "This model is currently experiencing high d
-library check: lib_gutka_seized_2.jpg 95, lib_arrest_escort_1.jpg 85, lib_handcuffs_table_1.jpg 70, tn_gutka_01.jpg 92
-opening check: th_arrest_4.jpg 85, th_arrest_5.jpg 40, th_arrest_6.jpg 80, th_arrest_1.jpg 45, th_arrest_2.jpg 45, th_arrest_3.jpg 40, th_crime_1.jpg 85, th_crime_2.jpg 75
 fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.5-flash
-images made: 3 for 'Three people, including a woman, arreste'
-ok gemini/gemini-3.1-flash-lite (2s)
-attempt 1 gemini/gemini-3.1-flash-lite: 2 problems
-  hl2 is 29 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-  reel_script has 55 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-ok gemini/gemini-3.1-flash-lite (1s)
-hl2 shortened at a natural break: 'தங்கக் குதிரையில் நம்பெருமாள்' -> 'தங்கக் நம்பெருமாள்'
-repair 1 gemini/gemini-3.1-flash-lite: 2 -> 1 problems
-  reel_script has 58 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261228-0413","first":"RN-724"}
-posting job started at once
-writing [N]: திருச்சி அருகே ரேக்ளா பந்தயத்தில் மாட்டுவண்டி மோதி முதியவா் 
-fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-ok gemini/gemini-3.1-flash-lite (1s)
-hl2 shortened at a natural break: 'தங்கக் குதிரையில் நம்பெருமாள்' -> 'தங்கக் நம்பெருமாள்'
-repair 2 gemini/gemini-3.1-flash-lite: 1 -> 1 problems
-  reel_script has 59 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+ok gemini/gemini-3-flash-preview (7s)
 fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, plea
 dead for this round: gemini/gemini-3-flash-preview
-ok gemini/gemini-3.1-flash-lite (3s)
-attempt 1 gemini/gemini-3.1-flash-lite: 1 problems
-  reel_script has 58 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-ok gemini/gemini-3.1-flash-lite (3s)
-hl2 shortened at a natural break: 'தங்கக் குதிரையில் நம்பெருமாள்' -> 'தங்கக் நம்பெருமாள்'
-attempt 2 gemini/gemini-3.1-flash-lite: 2 problems
-  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 11 ('இரவு 11 மணிக்கு அங்​கிருந்து கிளம்​பிய நம்​பெரு​மாள் மூலஸ்தா')
-ok gemini/gemini-3.1-flash-lite (0s)
-repair 1 gemini/gemini-3.1-flash-lite: 1 -> 1 problems
-  reel_script has 56 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-ok gemini/gemini-3.1-flash-lite (3s)
-ok gemini/gemini-3.1-flash-lite (1s)
-hl2 shortened at a natural break: 'தங்கக் குதிரையில் நம்பெருமாள்' -> 'தங்கக் நம்பெருமாள்'
-repair 1 gemini/gemini-3.1-flash-lite: 2 -> 1 problems
-  reel_script has 46 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-ok gemini/gemini-3.1-flash-lite (0s)
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 1 problems
-  The date in the caption is listed as December 27, 2026, but the article states the event took place on Sunday, December 27, 2026, which is consistent, however, the article date is December 27, 2026, and the event was 'Sunday' (December 27). The caption incorrectly labels the date as December 27, 2026, while the article was published on that day and the event occurred on the same day.
-attempt 1 gemini/gemini-3.1-flash-lite: 1 problems
-  fact-check: The date in the caption is listed as December 27, 2026, but the article states the event took place on Sunday, December 27, 2026, which is consistent, however, the article date is December 27, 2026, and the event was 'Sunday' (December 27). The caption incorrectly labels the date as December 27, 2026, while the article was published on that day and the event occurred on the same day.
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 0 problems
-repair 2 gemini/gemini-3.1-flash-lite: 1 -> 0 problems
 ok gemini/gemini-3.1-flash-lite (5s)
-repair 2 gemini/gemini-3.1-flash-lite: 2 -> 1 problems
-  reel_script has 53 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-ok anthropic/claude-haiku-5-5 (paid call 2 of this run: in 4020, cached 0, cache write 0, out 1228)
-ok gemini/gemini-3.1-flash-lite (1s)
-ok gemini/gemini-3.1-flash-lite (5s)
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 2 problems
-  The caption states the Vedupari festival took place on December 26, but the article confirms it was yesterday, December 27.
-  The caption mentions 'திருமணி ஆஸ்தான மண்டபம்', but the article refers to it as 'திருமாமணி ஆஸ்தான மண்டபம்'.
-claude repair 1 anthropic/claude-haiku-5-5: 2 -> 2 problems
-  fact-check: The caption states the Vedupari festival took place on December 26, but the article confirms it was yesterday, December 27.
-  fact-check: The caption mentions 'திருமணி ஆஸ்தான மண்டபம்', but the article refers to it as 'திருமாமணி ஆஸ்தான மண்டபம்'.
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 1 problems
-  The date in the caption is listed as December 27, 2026, but the article states the event occurred on Sunday, December 27, 2026, which corresponds to the date mentioned in the article as 'ஞாயிற்றுக்கிழமை' (December 27). However, the article was published on December 28, 2026, making the event date December 27, 2026. The caption date is correct, but the article text refers to it as Sunday, which is December 27. The problem is that the caption explicitly mentions 2026, which is correct, but the article date logic provided in the prompt says Sunday is Dec 27. The caption is factually correct based on the article.
-repair 1 gemini/gemini-3.1-flash-lite: 1 -> 1 problems
-  fact-check: The date in the caption is listed as December 27, 2026, but the article states the event occurred on Sunday, December 27, 2026, which corresponds to the date mentioned in the article as 'ஞாயிற்றுக்கிழமை' (December 27). However, the article was published on December 28, 2026, making the event date December 27, 2026. The caption date is correct, but the article text refers to it as Sunday, which is December 27. The problem is that the caption explicitly mentions 2026, which is correct, but the article date logic provided in the prompt says Sunday is Dec 27. The caption is factually correct based on the article.
-ok gemini/gemini-3.1-flash-lite (2s)
-proofread rejected (4 problems)
-  reel_script has the day word 'நேற்று' with no date - write the day as an explicit date (e.g. 'டிசம்பர் 15'), counted from the article's PUBLISHED day
-  hl2 is 29 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-  reel_script has 57 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 11 ('இரவு 11 மணிக்கு அங்​கிருந்து கிளம்​பிய நம்​பெரு​மாள் மூலஸ்தா')
-viral: caption - ஸ்ரீரங்கம் கோயிலில் வேடுபறி உற்சவம் கோலாகலம்: தங்கக் குதிரை வாகனத்தில் எழுந்தருள
-ok gemini/gemini-3.1-flash-lite (2s)
-bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261228-0414","first":"RN-725"}
-writing [N]: இளைஞரிடம் வழிப்பறி முயற்சி: 
-ரௌடி உள்பட இருவா் கைது
-ok gemini/gemini-3.1-flash-lite (26s)
-factcheck by gemini/gemini-3.1-flash-lite: 0 problems
-proofread by gemini/gemini-3.1-flash-lite: 0 problems
-viral: voice send line, caption - திருவெறும்பூரில் ரேக்ளா பந்தயம்: மாட்டுவண்டி மோதி ஓய்வுபெற்ற பெல் ஊழியர் உயிரிழப
-ok gemini/gemini-3.1-flash-lite (21s)
-ok gemini/gemini-3.1-flash-lite (2s)
-ok gemini/gemini-3.1-flash-lite (1s)
-factcheck by gemini/gemini-3.1-flash-lite: 1 problems
-  The date in the caption 'டிசம்பர் 27, 2026' is incorrect. According to the article, the event took place on Sunday (ஞாயிற்றுக்கிழமை), which corresponds to December 27, 2026, but the article itself is dated December 27, 2026, and refers to the event as having happened on that day, making the date in the caption redundant or potentially confusing if interpreted as a past event; however, the primary issue is that the article date is December 27, and the event happened on the same day, so the caption's date format is acceptable, but the article text says 'டிச. 27' and the note says 'ஞாயிற்றுக்கிழமை' = December 27. The caption date is correct, but the article was published on the 27th, so the event date is December 27, 2026. Wait, the article says 'டிச. 27' and 'ஞாயிற்றுக்கிழமை'. My check confirms the date is correct.
-repair 2 gemini/gemini-3.1-flash-lite: 1 -> 1 problems
-  fact-check: The date in the caption 'டிசம்பர் 27, 2026' is incorrect. According to the article, the event took place on Sunday (ஞாயிற்றுக்கிழமை), which corresponds to December 27, 2026, but the article itself is dated December 27, 2026, and refers to the event as having happened on that day, making the date in the caption redundant or potentially confusing if interpreted as a past event; however, the primary issue is that the article date is December 27, and the event happened on the same day, so the caption's date format is acceptable, but the article text says 'டிச. 27' and the note says 'ஞாயிற்றுக்கிழமை' = December 27. The caption date is correct, but the article was published on the 27th, so the event date is December 27, 2026. Wait, the article says 'டிச. 27' and 'ஞாயிற்றுக்கிழமை'. My check confirms the date is correct.
-library check: tn_death_condolence_01.jpg 25
-ok gemini/gemini-3.1-flash-lite (22s)
-attempt 1 gemini/gemini-3.1-flash-lite: 2 problems
-  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  known issue guilt_word_before_verdict: headline calls a person guilty before any court verdict ('குற்றவாளி') - write கைது செய்யப்பட்டவர் / குற்றம் சாட்டப்பட்டவர் / மர்ம நபர்கள், and say who says it (போலீசார் தெரிவித்தனர்) - rewrite so it does not happen again
-ok gemini/gemini-3.1-flash-lite (7s)
-attempt 2 gemini/gemini-3.1-flash-lite: 1 problems
-  reel_script has 52 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-opening check: th_accident_2.jpg 25, th_accident_3.jpg 30, th_accident_4.jpg 30, th_accident_5.jpg 30, th_accident_6.jpg 30, th_accident_7.jpg 30, th_accident_8.jpg 30, th_accident_1.jpg 30
-ok gemini/gemini-3.1-flash-lite (2s)
-image match: True The image shows bullock carts racing on a road lined with a crowd of spectators, matching the event of a bullock cart ra
-ok gemini/gemini-3.1-flash-lite (1s)
-image match: False The image shows a close-up of a wooden wheel on a cart on a dirt road, but there is no depiction of a person, a race, or
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 0 problems
-repair 1 gemini/gemini-3.1-flash-lite: 1 -> 0 problems
-image match: False The photo shows a close-up of a wooden cart wheel on a dirt road, but it does not show any people, bullocks, or a race a
-ok gemini/gemini-3.1-flash-lite (2s)
-ok gemini/gemini-3.1-flash-lite (1s)
-factcheck by gemini/gemini-3.1-flash-lite: 0 problems
-proofread by gemini/gemini-3.1-flash-lite: 0 problems
-viral: caption - திருச்சியில் 520 வீரர்களின் உலக சாதனை சிலம்ப நிகழ்ச்சி: போதைப்பொருள் இல்லாத தமிழ
-image match: False The image shows a rural road with cattle and a cart in India, but there is no depiction of a specific fatal racing accid
-ok gemini/gemini-3.1-flash-lite (2s)
-image match: False The image shows a herd of cattle walking on a road with people standing by the side, not a bullock cart race or an accid
-images made: 3 for 'Retired BHEL employee dies after being h'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261228-0415","first":"RN-726"}
-library check: tn_award_trophy_01.jpg 20, tn_ganja_01.jpg 35
-image match: True The image shows a large group of people performing a traditional Silambam event on a lawn in front of a school building,
-image match: True The image shows Silambam sticks and participants in a group setting consistent with a large public Silambam event in Tam
-image match: False The image shows a large group of people gathered in what appears to be a school courtyard, but there are no visible Sila
-image match: False The image shows a large assembly of students or participants wearing matching orange and white attire at a school or ins
-images made: 3 for '520 participants perform world record Si'
-fail gemini/gemini-3.1-flash-lite: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261228-0416","first":"RN-727"}
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 0 problems
-repair 1 gemini/gemini-3.1-flash-lite: 2 -> 0 problems
-ok gemini/gemini-3.1-flash-lite (1s)
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 0 problems
-proofread by gemini/gemini-3.1-flash-lite: 0 problems
-viral: voice send line, caption - திருச்சி - புதுக்கோட்டை சாலையில் வழிப்பறி முயற்சி: இருவர் கைது
-ok gemini/gemini-3.1-flash-lite (2s)
-library check: lib_arrest_escort_1.jpg 85, lib_handcuffs_table_1.jpg 68
-opening check: th_arrest_5.jpg 85, th_arrest_6.jpg 40, th_arrest_1.jpg 85, th_arrest_2.jpg 80, th_arrest_3.jpg 85, th_crime_1.jpg 40, th_crime_2.jpg 75, th_crime_3.jpg 40
-image match: False The image shows handcuffs on a police car hood at night, which does not depict the specific news story of an attempted r
-image match: False The image shows handcuffs on a car hood at night on a highway with cars, but it does not depict any specific people, eve
-image match: False The image shows a person standing by a parked motorcycle on a lit highway at night with a police checkpoint in the dista
-image match: False The image shows a motorcycle parked on a highway at night with a police vehicle in the distance, but there is no explici
-images made: 3 for 'Attempted robbery on Trichy-Pudukkottai '
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261228-0417","first":"RN-728"}
+bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261228-0801","first":"RN-729"}
+posting job started at once
 earlier stories still waiting for images: []
 instagram check: 50 recent posts read from the page
 pick round: only the picked links are written (research_free/pick.py)
-manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/27/இளைஞரிடம்-வழிப்பறி-முயற்சி-ரௌடி-உள்பட-இருவா்-கைது
-manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/27/திருச்சி-அருகே-ரேக்ளா-பந்தயத்தில்-மாட்டுவண்டி-மோதி-முதியவா்-உயிரிழப்பு
-manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/27/புகையிலைப்-பொருள்கள்-விற்பனை-3-போ்-கைது-4
-manual link added: https://www.hindutamil.in/news/tamilnadu/full-details-on-crop-damage-only-after-jan-10-agriculture-minister
-manual link added: https://www.hindutamil.in/news/tamilnadu/grand-vedupari-utsavam-at-srirangam-temple
-manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/27/சிலம்பம்-உள்ளிட்ட-பாரம்பரியக்-கலைகளை-அடுத்த-தலைமுறையிடம்-சோ்க்க-வேண்டும்-மத்திய-மண்டல-ஐஜி
-candidate filter: collected=6
-to write: 6 Trichy district candidates (max 6 stories)
-round: top 6 of 6 candidates
-candidates waiting: 6 Trichy; time left 79 min
-try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
-try (N) manual=True: https://www.hindutamil.in/news/tamilnadu/grand-vedupari-utsa
-try (N) manual=True: https://www.hindutamil.in/news/tamilnadu/full-details-on-cro
-NOT filed (N) பயிர்கள் பாதிப்பு குறித்த முழு விவரம் ஜன.10-க்கு ப: not Trichy district news (the story's first lines name another place and no Trichy place)
-try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
-auto images: 1 of 1 stories ({})
-posting job started at once
-try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
+manual link added: https://tamil.abplive.com/news/trichy/trichy-set-to-get-new-five-star-hotels-in-two-years-know-more-details-about-itc-taj-grt-project-infrastructure-news-282855
+candidate filter: collected=1
+to write: 1 Trichy district candidates (max 1 stories)
+round: top 1 of 1 candidates
+candidates waiting: 1 Trichy; time left 79 min
+try (N) manual=True: https://tamil.abplive.com/news/trichy/trichy-set-to-get-new-
 auto images: 0 of 1 stories ({})
-try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 5})
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 9})
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 13})
-candidate loop ended: left 0, tried={'N': 6}, done={'N': 5}, time left 75 min
-filed: 5 Trichy district stories (target 6), reels only
+posting job started at once
+candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 75 min
+filed: 1 Trichy district stories (target 1), reels only
 queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":6,"updated":0} 
-stories: 5
+All News sheet: {"ok":true,"added":1,"updated":0} 
+stories: 1
