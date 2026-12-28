@@ -49,6 +49,16 @@ def day_plan(config):
     return c
 
 
+_SLOGAN = re.compile(r"போதை(?:ப்\s?பொருள்|ப்பொருட்கள்)?\s*(?:இல்லா(?:த|மல்)?|விழிப்புணர்வு|ஒழிப்பு|எதிர்ப்பு)\S*")
+
+
+def no_drug_slogan(headline):
+    """the headline without 'போதைப்பொருள் இல்லாத …' / '… விழிப்புணர்வு': a sports or school event with that motto is no crime news (RN-727 went out as a reel).
+    With an arrest, a seizure or a case in the headline nothing is taken out"""
+    h = headline or ""
+    return h if re.search(r"கைது|பறிமுதல்|வழக்கு|கடத்த|சிறை|போலீசில்", h) else _SLOGAN.sub("", h)
+
+
 def wanted(headline, topic, config, blocked=False):
     """is this news a poster? `blocked`: urgent / power cut / must-go / the owner's own choice - always the earlier way (reel)"""
     s = settings(config)
@@ -101,8 +111,22 @@ def story(caption):
             continue
         if x:
             body.append(_EMOJI.sub("", x).strip(" •-"))
-    src = sentences("\n".join(body))
+    src = _times_together(lines, sentences("\n".join(body)))
     return head, (src + _only_on_top(lines, head, src) if src else src)
+
+
+_DAYPART = r"(?:அதிகாலை|காலை|முற்பகல்|நண்பகல்|மதியம்|பிற்பகல்|மாலை|இரவு|நள்ளிரவு)"
+_ONLY_TIME = re.compile(rf"(?:(?:{_DAYPART}|\d{{1,2}}(?:[.:]\d\d)?|மணி(?:க்கு)?|முதல்|வரை|மற்றும்)[\s,–-]*)+\.?")
+
+
+def _times_together(lines, src):
+    """bare time lines ('காலை 6 – 9 மணி') say nothing alone: they become one point behind the caption's own label ('தரிசன நேரம்:', RN-725)"""
+    bare = [s for s in src if len(s) <= 60 and _nums(s) and re.search(_DAYPART + "|மணி", s) and _ONLY_TIME.fullmatch(s)]
+    if not bare:
+        return src
+    label = next((m.group(1) for x in lines for m in [re.fullmatch(r"([^:]{0,30}நேரம்)\s*:", _EMOJI.sub("", x).strip())] if m), "நேரம்")
+    at = src.index(bare[0])
+    return [s for s in src[:at] if s not in bare] + [label + ": " + "; ".join(s.rstrip(".") for s in bare)] + [s for s in src[at:] if s not in bare]
 
 
 _CALL = re.compile(r"அனுப்பு|\bSave\b|Follow|Share|பதிவிடுவோம்|பின்தொடர|கமெண்ட்|Comment|வைத்துக்கொள்ளுங்கள்|கவனத்திற்கு|^இடம்\s*:")
@@ -220,6 +244,8 @@ def content(headline, caption, place="", date="", sid="", cat="", topic="", ask=
             pts, sub, big, how = [], "", None, "sentences"
     if not pts:
         pts = [p for s in src for p in _short(s)]
+    if big and re.match(r"மணி(?!\s?நேர)", re.sub(r"^[\d\s.:,–-]+", "", big["value"] + " " + big["label"])):
+        big = None      # a clock time is no big number
     if big and set(_nums(big["value"])) <= set(_nums(head)):
         big = None      # the headline shows this number already
     seen, out = set(), []
@@ -229,6 +255,7 @@ def content(headline, caption, place="", date="", sid="", cat="", topic="", ask=
         if p not in seen and not again:      # the short "key points" at a caption's end repeat its sentences
             seen.add(p)
             out.append(p)
+    out = [re.sub(rf"(?:நேற்று முன்தினம்|நேற்று|இன்று|நாளை)\s*\(({MONTH}\s\d{{1,2}})\)", r"\1", p) for p in out]      # the date alone: 'yesterday' is wrong a day later
     n = int(re.sub(r"\D", "", str(sid)) or 0)
     return {"id": sid, "head": head, "points": out, "sub": sub, "big": big, "place": place or "திருச்சி", "date": date, "n": n, "how": how,
             "scene": scene_of(head + " " + cat, topic)}

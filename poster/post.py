@@ -333,7 +333,8 @@ def poster_format(row):
         if str(ROOT / "research_free") not in sys.path:
             sys.path.insert(0, str(ROOT / "research_free"))
         import learned
-        return not blocked and newsposter.wanted(str(row.get("headline_ta") or ""), learned.topic(str(row.get("headline_ta") or "")), CONFIG)
+        head = newsposter.no_drug_slogan(str(row.get("headline_ta") or ""))      # an awareness event is no drug crime (RN-727)
+        return not blocked and newsposter.wanted(head, learned.topic(head), CONFIG)
     except Exception as e:
         log("poster choice not made (a reel is made):", str(e)[:120])
         return False

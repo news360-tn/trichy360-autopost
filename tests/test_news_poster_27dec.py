@@ -126,6 +126,25 @@ def test_facts_that_stand_only_above_the_full_text_come_too():
     assert np.story(CAP.replace("📰 முழு விவரம்:", "⏳ கடைசி நாள்: டிசம்பர் 31"))[1] == []      # no full text: still no poster
 
 
+def test_bare_times_get_their_label_and_no_clock_time_is_the_big_number():
+    """28 Dec: RN-725 showed 'காலை 6 – 9 மணி' alone, 'நேற்று' two days later and '5 மணிக்கு புறப்பட்டார்' as the big number"""
+    d = json.loads((ROOT / "tests" / "data" / "poster_RN-725.json").read_text(encoding="utf-8"))
+    ask = lambda s, u: {"points": [], "sub": "", "big": {"value": "5", "label": "மணிக்கு புறப்பட்ட"}}      # noqa: E731
+    c = np.content(d["headline_ta"], d["caption"], ask=ask)
+    assert "தரிசன நேரம்: காலை 6 – 9 மணி; மதியம் 1 – மாலை 5.30 மணி; மாலை 6.30 – இரவு 8 மணி" in c["points"]
+    assert not any(p.startswith(("காலை 6", "மதியம் 1", "மாலை 6.30")) for p in c["points"]) and c["big"] is None
+    assert not any("நேற்று" in p for p in c["points"]) and any("டிசம்பர் 26" in p for p in c["points"])
+
+
+def test_an_awareness_event_is_no_drug_crime(monkeypatch):
+    on(monkeypatch)
+    import learned
+    kind = lambda h: np.wanted(np.no_drug_slogan(h), learned.topic(np.no_drug_slogan(h)), CONFIG)      # noqa: E731
+    assert kind("திருச்சியில் 520 வீரர்களின் உலக சாதனை சிலம்ப நிகழ்ச்சி: போதைப்பொருள் இல்லாத தமிழகத்தை வலியுறுத்தல்")      # RN-727
+    for h in ("திருச்சியில் போதைப்பொருள் விற்பனை: 3 பேர் கைது", "போதைப்பொருள் ஒழிப்பு சோதனை: 2 கிலோ கஞ்சா பறிமுதல்", "போதை மாத்திரை விற்ற இளைஞர் கைது"):
+        assert not kind(h), h
+
+
 def test_real_posters_are_drawn(tmp_path):
     pw = pytest.importorskip("playwright.sync_api")
     try:
@@ -135,7 +154,7 @@ def test_real_posters_are_drawn(tmp_path):
     except Exception:
         pytest.skip("no browser here")
     from PIL import Image
-    for n in ("721", "713"):
+    for n in ("721", "713", "725"):
         d = json.loads((ROOT / "tests" / "data" / f"poster_RN-{n}.json").read_text(encoding="utf-8"))
         jpgs = np.render(np.content(d["headline_ta"], d["caption"], "திருச்சி", np.date_of(d["caption"]), "RN-" + n), tmp_path / n)
         assert 1 <= len(jpgs) <= 4 and all(Image.open(j).size == (1080, 1440) for j in jpgs)
