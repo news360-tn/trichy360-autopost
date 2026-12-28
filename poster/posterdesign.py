@@ -94,7 +94,7 @@ def burst(value, label, n, dark=False):
     """a sticker with THE number of the news"""
     import math
     pts = " ".join(f"{150 + math.cos(a * math.pi / 18) * (146 if a % 2 else 126):.1f},{150 + math.sin(a * math.pi / 18) * (146 if a % 2 else 126):.1f}" for a in range(36))
-    m = re.match(r"^((?:ரூ\.?|₹)?\s?[\d][\d,.\-–]*)\s*(.*)$", value)
+    m = re.match(r"^((?:ரூ\.?|₹)?\s?\d[\d,.\-–]*(?:%|(?:ஆம்|ம்|ஆவது|வது)(?=\s|$))?)\s*(.*)$", value)      # '40ம் ஆண்டு': the ending stays with its number
     num, unit = (m.group(1).strip(), m.group(2).strip()) if m else (value, "")
     c, t = (Y, K) if dark or n % 2 else (R, W_)
     return (f'<div class="burst" style="color:{t}"><svg viewBox="0 0 300 300"><polygon points="{pts}" fill="#fff"/><g transform="translate(150 150) scale(.93) translate(-150 -150)"><polygon points="{pts}" fill="{c}"/></g>'
@@ -168,6 +168,9 @@ FIT = """()=>{const bad=[];for(const p of document.querySelectorAll('.p')){const
 for(const l of p.querySelectorAll('.hd .l')){const max=l.closest('.box')?900:l.closest('.block')?930:985;let f=parseFloat(getComputedStyle(l).fontSize);while(l.offsetWidth>max&&f>30){f-=1;l.style.fontSize=f+'px'}if(l.offsetWidth>1010)bad.push('headline too wide')}
 for(const [q,max] of [['.sub span',860],['.pl b',760],['.meta .s',330],['.nm',560]])for(const s of p.querySelectorAll(q)){let f=parseFloat(getComputedStyle(s).fontSize);while(s.offsetWidth>max&&f>20){f-=1;s.style.fontSize=f+'px'}}
 for(const b of p.querySelectorAll('.burst b,.burst i,.burst u')){let f=parseFloat(getComputedStyle(b).fontSize);while(b.offsetWidth>204&&f>18){f-=1;b.style.fontSize=f+'px'}}
+/* every line of the sticker stays inside its round dashed line, the last one too; a label that would make the number small is left out */
+for(const q of p.querySelectorAll('.burst>div')){const fs=e=>parseFloat(getComputedStyle(e).fontSize),top=q.children[0];for(let k=0;k<240;k++){let hit=0;for(const b of [...q.children]){const f=fs(b),a=q.offsetTop+b.offsetTop-134,e=a+b.offsetHeight,d=Math.max(Math.abs(a+f*.24),Math.abs(e-f*.24));if(b.offsetWidth<=2*Math.sqrt(Math.max(0,9216-d*d)))continue;
+if(f>22){b.style.fontSize=(f-1)+'px';hit=1}else if(b!==top&&fs(top)>64){top.style.fontSize=(fs(top)-1)+'px';hit=1}else if(b.tagName=='U'){b.remove();for(const x of q.children)x.style.fontSize='';hit=1;break}}if(!hit)break}}
 const bu=p.querySelector('.burst');if(bu){const box=e=>{const b=e.getBoundingClientRect(),o=p.getBoundingClientRect();return [b.left-o.left,b.top-o.top,b.right-o.left,b.bottom-o.top]};
 const ls=[...p.querySelectorAll('.hd .l,.pl')].map(box);let ok=false;for(const w of [268,236,206,180]){bu.style.width=bu.style.height='268px';bu.style.transform=`rotate(9deg) scale(${w/268})`;bu.style.transformOrigin='100% 0';
 for(let y=460;y>=206;y-=8){bu.style.top=y+'px';const b=box(bu);if(!ls.some(l=>b[0]<l[2]+4&&b[2]>l[0]-4&&b[1]<l[3]&&b[3]>l[1]+10)){ok=true;break}}if(ok)break}

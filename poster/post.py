@@ -1129,6 +1129,15 @@ def cut_gap_wait(row, pages, now=None, run_cuts=()):
     return ""
 
 
+def quota_keep(row):
+    """owner 28 Dec (30 news a day): Instagram takes only 50 posts of a page in 24 hours (IG_LIMIT). The last ones are kept for power cuts,
+    the rasipalan and the gold rate: a normal news waits when only config quota_keep (6) are left, an urgent news when 3 are left."""
+    if is_power_cut(row) or is_manual(row):
+        return 0
+    keep = int(CONFIG.get("quota_keep", 6))
+    return min(3, keep) if is_urgent(row) else keep
+
+
 def cap_wait(row, page, now=None):
     """owner 12 Dec: '' = may post; else why it waits. 20 normal news a day (DAILY_CAP), then up to DAILY_MAX (25) only must-go news, after
     that only a power cut (never missed). owner 13 Dec: before 17:00 a normal news also waits once 14 are out (evening_hold).
@@ -5131,7 +5140,8 @@ def main():
                             log("  ", r["story_id"], "skipped: already on Instagram", dups)
                             continue
                         ps = per_story if wants_story(r) else 1      # owner 14 Nov: no story share = 1 post for this news
-                        pg = [p for p in todo if p not in full and left.get(p, ps) >= ps
+                        need = ps + quota_keep(r)      # owner 28 Dec: the day's last posts are kept for power cuts
+                        pg = [p for p in todo if p not in full and left.get(p, need) >= need
                               and not cap_wait(r, p)]      # owner 12 Dec: 20 + 5 must-go news a day, max 25      # owner 27 Nov: 30 news a day (rasipalan / gold not counted), then only urgent news
                         if todo and not pg:
                             capw = next((w for w in (cap_wait(r, p) for p in todo) if w), "")      # owner 13 Dec: say the real reason (daily cap / evening reserve)

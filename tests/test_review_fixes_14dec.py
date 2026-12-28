@@ -218,7 +218,7 @@ class NoTop5(unittest.TestCase):
     def test_leftovers_gone(self):
         for f in ("poster/watchdog.py", "poster/facebook.py"):
             self.assertNotRegex((ROOT / f).read_text(encoding="utf-8"), r"top5=|top 5 stay|carousel / top 5", f)
-        self.assertNotIn("30 news a day", (ROOT / "PROJECT_CONTEXT.md").read_text(encoding="utf-8"))
+        self.assertNotIn("30 news a day", (ROOT / "PROJECT_CONTEXT.md").read_text(encoding="utf-8").split("<!-- recent-changes:start")[0])      # the automatic list of commit titles is not a rule
 
 
 class EventPlaceNotHometown(unittest.TestCase):

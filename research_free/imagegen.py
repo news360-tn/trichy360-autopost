@@ -8,8 +8,9 @@ GEN = "https://ai.api.nvidia.com/v1/genai/"
 # (model path, request body builder). FLUX only accepts sizes that are multiples of 64 inside 768..1344 -> 768x1344 is 9:16.
 MODELS = [      # owner 17 Nov: no 'seed' - NVIDIA answers 422 'Extra inputs are not permitted' since mid-Nov
          # Trichy 29 Oct: schnell first (dev timed out at 100 s); SDXL-lightning / SD3-medium answered 404 and were removed
-    ("black-forest-labs/flux.1-schnell", lambda p, s: {"prompt": p, **_wh(768, 1344), "steps": 4}),
-    ("black-forest-labs/flux.1-dev", lambda p, s: {"prompt": p, "mode": "base", "cfg_scale": 3.5, **_wh(768, 1344), "steps": 28}),
+    # owner 28 Dec: NVIDIA closed flux.1-schnell and flux.1-dev on 6 Dec 2026 (410 Gone); FLUX.2 klein is its free picture model now
+    # (steps 1-4, sizes 768-1344, docs.api.nvidia.com/nim/reference/black-forest-labs-flux_2-klein-4b-infer)
+    ("black-forest-labs/flux.2-klein-4b", lambda p, s: {"prompt": p, **_wh(768, 1344), "steps": 4}),
 ]
 DEAD = set()
 USED = {}
@@ -18,6 +19,8 @@ USED = {}
 def _one(model, body, key):
     r = requests.post(GEN + model, json=body, timeout=150,
                       headers={"Authorization": "Bearer " + key, "Accept": "application/json"})
+    if r.status_code == 422 and re.search("width|height", r.text) and (body.get("width"), body.get("height")) != (1024, 1024):      # a size it does not take: the square one, cut to shape after
+        return _one(model, dict(body, width=1024, height=1024), key)
     if r.status_code != 200:
         raise RuntimeError(f"{model} {r.status_code}: {r.text[:300]}")
     j = r.json()
@@ -249,7 +252,7 @@ def _extra_free(prompt, seed):
                 last = e
                 m = str(e)
                 print("imagegen:", m[:220], file=sys.stderr)
-                if any(c in m for c in (" 401", " 402", " 403", " 404")) or (" 429" in m and k == 1):
+                if any(c in m for c in (" 401", " 402", " 403", " 404", " 410")) or (" 429" in m and k == 1):
                     DEAD.add(name)      # no access / out of the free limit: the next service for the rest of this run
                     break
                 time.sleep(8 if " 429" in m else 2)
@@ -278,7 +281,7 @@ def _generate(prompt, seed=0, key=None, cheap=False, free_only=False):
                 last = e
                 m = str(e)
                 print("imagegen:", m[:220], file=sys.stderr)
-                if any(c in m for c in (" 401", " 403", " 404", " 400", " 422", "no image", "daily free allocation")) or "Timeout" in type(e).__name__:
+                if any(c in m for c in (" 401", " 403", " 404", " 410", " 400", " 422", "no image", "daily free allocation")) or "Timeout" in type(e).__name__:
                     DEAD.add(model)      # 29 Oct: the shared account's 10,000 free neurons were used up - no retry for every picture
     gkey = os.environ.get("GEMINI_API_KEY")
     if gkey and os.environ.get("GEMINI_IMAGE", "0") == "1":      # 29 Oct: free tier answered 429 (quota 0) for every image model
@@ -375,7 +378,7 @@ def generate_wide(prompt, seed=0, free_only=False):
                 last = e
                 m = str(e)
                 print("imagegen (wide):", m[:220], file=sys.stderr)
-                if any(c in m for c in (" 401", " 403", " 404", " 400", " 422", "no image", "daily free allocation")) or "Timeout" in type(e).__name__:
+                if any(c in m for c in (" 401", " 403", " 404", " 410", " 400", " 422", "no image", "daily free allocation")) or "Timeout" in type(e).__name__:
                     DEAD.add(model)
     pkey = os.environ.get("POLLINATIONS_API_KEY")
     if pkey and "pollinations" not in DEAD:
@@ -399,7 +402,7 @@ def generate_wide(prompt, seed=0, free_only=False):
             if model in DEAD:
                 continue
             try:
-                body = {"prompt": prompt, "width": w, "height": h, "steps": 4} if "schnell" in model else \
+                body = {"prompt": prompt, "width": w, "height": h, "steps": 4} if "dev" not in model else \
                        {"prompt": prompt, "mode": "base", "cfg_scale": 3.5, "width": w, "height": h, "steps": 28}
                 img = _one(model, body, nkey)
                 USED[model] = USED.get(model, 0) + 1
@@ -445,7 +448,7 @@ def generate_nvidia(prompt, seed=0, key=None):
                 if "Timeout" in type(e).__name__ or "timed out" in m:
                     m += " 504 timeout"
                 print("imagegen:", m[:220], file=sys.stderr)
-                if any(c in m for c in (" 401", " 403", " 404", " 422", " 504")):
+                if any(c in m for c in (" 401", " 403", " 404", " 410", " 422", " 504")):
                     DEAD.add(model)
                     break
                 if any(c in m for c in (" 402", " 429")):

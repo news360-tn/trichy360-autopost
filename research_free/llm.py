@@ -341,7 +341,7 @@ def ask_json(system, user, tries_per_model=1, _waited=False, light=False):
                 FREE_FAILS[0] += 1
                 _log(f"fail {provider}/{model}: {msg[:120]}")
                 low = msg.lower()
-                if any(c in msg for c in (" 401", " 403", " 404")):
+                if any(c in msg for c in (" 401", " 403", " 404", " 410")):      # 410 = the model was closed
                     DEAD[(provider, model)] = time.time() + 6 * 3600     # not allowed on this key/plan: never try it again this round
                     _log(f"not available on this plan: {provider}/{model}")
                     break

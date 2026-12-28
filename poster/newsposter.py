@@ -502,6 +502,7 @@ def split_head(t, limit=25):
             cost -= sum(9 for x in ls[:-1] if x.endswith((":", ";", ",")))
             cost += sum(30 for x in ls if re.match(rf"^({UNIT})\b", x) or re.search(r"(?:ரூ\.?|\d)$", x)) + sum(6 for x in ls if len(x) < 7)
             cost += sum(45 for x in ls if re.search(r"[:;] ", x))
+            cost += sum(60 for x, y in zip(ls, ls[1:]) if re.search(rf"(?:{MONTH})$", x) and re.match(r"\d", y))      # 'ஜனவரி 1-ல்' stays on one line
             if best is None or cost < best[0]:
                 best = (cost, ls)
             return
