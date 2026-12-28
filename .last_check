@@ -1,23 +1,16 @@
-picture library: the private copy is used
-imagegen: cloudflare black-forest-labs/flux-1-schnell 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like 
-imagegen: pollinations 402: {"success":false,"error":{"message":"This request needs $0.0020 available. One balance must cover it. Complete a Quest (https://enter.pollinations.ai/quests?ref=agent_low_balance_quests) or top up (ht
-imagegen: black-forest-labs/flux.2-klein-4b 422: {"detail":[{"type":"string_too_long","loc":["body","prompt"],"msg":"String should have at most 800 characters","input":"Dignitaries on stage release bound research compendium volume
-16:05:52 image attempt 1 failed: all image models failed: all image models failed: black-forest-labs/flux.2-klein-4b 422: {"detail":[{"type":"string_too_long","loc":["body",
-16:06:12 image attempt 2 failed: all image models failed: all image models failed: None
-16:06:52 image models failed for RN-734 all image models failed: all image models failed: None - the reel is made without pictures
-16:06:59 SKIP RN-720 not this district's news (its place is in another district: ஒதியத்தூர், கெங்கவல்லி)
-16:06:59 SKIP RN-723 held: fact-check problems - not grounded: location 'ஸ்ரீரங்கம்' is not in the article; not grounded: only 23% of the words come from the article (e.g. முக்கிய, நிகழ்வான, ஸ்ரீரங்கத்தில், நடைபெற்றது, இந்நிலையில்)
+16:09:56 SKIP RN-720 not this district's news (its place is in another district: ஒதியத்தூர், கெங்கவல்லி)
+16:09:56 SKIP RN-723 held: fact-check problems - not grounded: location 'ஸ்ரீரங்கம்' is not in the article; not grounded: only 23% of the words come from the article (e.g. முக்கிய, நிகழ்வான, ஸ்ரீரங்கத்தில், நடைபெற்றது, இந்நிலையில்)
 ::warning title=Held from posting RN-723::held: fact-check problems - not grounded: location 'ஸ்ரீரங்கம்' is not in the article; not grounded: only 23% of the words come from the article (e.g. முக்கிய, நிகழ்வான, ஸ்ரீரங்கத்தில், நடைபெற்றது, இந்நிலையில்)
-16:06:59 story catch-up off (test run or post_stories false)
-16:07:01   youtube upload: trichy: the reel's video could not be read - tried again in a later run
-16:07:01 4 stories in the queue, ready to post: 2
-16:07:01   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
-16:07:01    RN-720 review= 'Auto' images= 292 spec= 653 pages= ['trichy'] links= '' '' age_h= 19.5 ready= False set_started= True
-16:07:01    RN-723 review= 'Auto' images= 11 spec= 523 pages= ['trichy'] links= '' '' age_h= 15.5 ready= False set_started= True
-16:07:01    RN-733 review= 'Auto' images= 98 spec= 797 pages= ['trichy'] links= '' '' age_h= 0.2 ready= True set_started= True
-16:07:01    RN-734 review= 'Auto' images= 11 spec= 640 pages= ['trichy'] links= '' '' age_h= 0.1 ready= True set_started= True
-16:07:02 publishing quota trichy: 15/50
-16:07:04 instagram duplicate check trichy: 50 recent posts read
-16:07:04    RN-734 waits for the 15-minute gap after the last post on ['trichy']
-16:07:04    RN-733 waits for the 15-minute gap after the last post on ['trichy']
-16:07:04 prebuilding ahead of the set start: ['RN-733', 'RN-734']
+16:09:56 story catch-up off (test run or post_stories false)
+16:09:59   youtube upload: trichy: the reel's video could not be read - tried again in a later run
+16:09:59 4 stories in the queue, ready to post: 2
+16:09:59   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
+16:09:59    RN-720 review= 'Auto' images= 292 spec= 653 pages= ['trichy'] links= '' '' age_h= 19.5 ready= False set_started= True
+16:09:59    RN-723 review= 'Auto' images= 11 spec= 523 pages= ['trichy'] links= '' '' age_h= 15.5 ready= False set_started= True
+16:09:59    RN-733 review= 'Auto' images= 98 spec= 797 pages= ['trichy'] links= '' '' age_h= 0.2 ready= True set_started= True
+16:09:59    RN-734 review= 'Auto' images= 11 spec= 640 pages= ['trichy'] links= '' '' age_h= 0.1 ready= True set_started= True
+16:10:01 publishing quota trichy: 15/50
+16:10:03 instagram duplicate check trichy: 50 recent posts read
+16:10:03    RN-734 waits for the 15-minute gap after the last post on ['trichy']
+16:10:03    RN-733 waits for the 15-minute gap after the last post on ['trichy']
+16:10:03 prebuilding ahead of the set start: ['RN-733', 'RN-734']
