@@ -107,6 +107,11 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-29 | `a182a6c` | Posters: every news gets its own design - colours by subject, layout by kind of news and amount of text, never the look of the page's last posters; a name's initial stays with the name; a verb is not said twice |
+| 2026-12-29 | `166ab23` | stories shared / Instagram pause |
+| 2026-12-29 | `c6d6119` | facebook RN-751 |
+| 2026-12-29 | `ccb15d1` | posted RN-751 |
+| 2026-12-29 | `9625cc3` | stories shared / Instagram pause |
 | 2026-12-29 | `1447103` | A date without a year is read near the day the news was published: a notice of last January is never taken for next January |
 | 2026-12-29 | `dc27d67` | posted RN-751 |
 | 2026-12-29 | `9540d39` | statewide: news posted |
@@ -132,9 +137,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-29 | `2df6d93` | pick: picked news saved |
 | 2026-12-29 | `f947b5e` | pick: list sent |
 | 2026-12-29 | `8df2c14` | stories shared / Instagram pause |
-| 2026-12-29 | `7050848` | An adult listed before a boy of 17 is not taken for the child; a book review already in the Sheet is held |
-| 2026-12-29 | `580665a` | Madurai / Ranipet / Kallakurichi: no reel is made while the page's R2 room of the day is used up, and such a news loses no try |
-| 2026-12-29 | `387c4c4` | powercut: daily report |
-| 2026-12-29 | `34847a6` | powercut: notices written |
-| 2026-12-29 | `d8fdb9d` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
