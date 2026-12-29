@@ -304,7 +304,7 @@ def picture(row, story, work, kind=""):
         return newsposter.topic_picture(row["headline_ta"], row["story_id"], work) or newsposter.topic_picture(TOPIC.get(kind, ""), row["story_id"], work)
 
 
-def poster(c, row, story, art, work, ask=None, kind=""):
+def poster(c, row, story, art, work, ask=None, kind="", recent=()):
     """[jpg, ...] 1 to 3 pages; raises when the text cannot be shown well"""
     import newsposter
     import post
@@ -317,8 +317,10 @@ def poster(c, row, story, art, work, ask=None, kind=""):
     if pic:
         d["pic"], d["oy"] = newsposter.photo(pic)
         d["ai"] = True
+    d["recent"] = [r["design"] for r in reversed(recent) if r.get("design")][:4]      # not the same design again
     jpgs = newsposter.render(d, work / "poster")
-    log(f"statewide: poster of {len(jpgs)} page(s), {len(d['points'])} points, text from {d['how']}")
+    row["design"] = d.get("design") or ""
+    log(f"statewide: poster of {len(jpgs)} page(s), {len(d['points'])} points, text from {d['how']}, look {d.get('design')}")
     return jpgs
 
 
@@ -425,7 +427,7 @@ def run(c=None, dry=None, now=None):
         row = pcnews.news_row(key, page(c), story, art, it["kind"], it["useful"])
         row["story_id"] = row["story_id"].replace(key.upper() + "-NW", "TN")
         try:
-            jpgs = poster(c, row, story, art, OUT / row["story_id"], kind=it["kind"])
+            jpgs = poster(c, row, story, art, OUT / row["story_id"], kind=it["kind"], recent=(st.get("news") or [])[-8:])
         except Exception as e:
             log("statewide: poster not made:", str(e)[:200])
             st.setdefault("news_tries", {})[it["key"]] = int((st.get("news_tries") or {}).get(it["key"]) or 0) + 1
@@ -435,7 +437,7 @@ def run(c=None, dry=None, now=None):
             (OUT / row["story_id"] / "caption.txt").write_text(cap, encoding="utf-8")
             log(f"statewide: DRY - nothing posted: {jpgs}")
             return 1
-        rec = {"story": row["story_id"], "kind": it["kind"], "score": it["useful"], "headline": row["headline_ta"], "source": art["url"], "reel_script": row["reel_script"], "pages": len(jpgs),
+        rec = {"story": row["story_id"], "kind": it["kind"], "score": it["useful"], "headline": row["headline_ta"], "source": art["url"], "reel_script": row["reel_script"], "pages": len(jpgs), "design": row.get("design") or "",
                "at": pcpages.now_ist().isoformat(timespec="seconds"), "ig": "", "fb": "", "errors": []}
         try:
             mid, link = post_pictures(key, jpgs, cap)

@@ -168,7 +168,8 @@ def test_the_look_follows_the_news():
                    ("விவசாயிகள் கோரிக்கை: நீர் திறக்க வேண்டும்", CAP.replace("ரூ.23.5 கோடி", "பெரிய"))):
         looks[np.content(h, cap)["layout"]] = h
     assert len(looks) >= 2 and set(looks) <= set(pd.LAYOUTS)
-    assert set(pd.SCHEMES) == {"red", "yellow", "white", "dark", "navy"} and set(pd.ONE_PAGE) <= set(pd.SCHEMES)      # only the page colours + the navy of the owner's sample
+    # our own colours, the navy of the owner's sample, and since 29 Dec the colours of the subjects (test_poster_designs_29dec.py)
+    assert {"red", "yellow", "white", "dark", "navy"} <= set(pd.SCHEMES) and set(pd.ONE_PAGE) <= set(pd.SCHEMES)
 
 
 def test_a_poster_is_recorded_like_a_reel_and_never_posted_twice():

@@ -408,6 +408,24 @@ def poster_paper(row):
         return ""
 
 
+LAST_DESIGN = {}      # the design of the poster this run made (record_posted keeps it with the post)
+
+
+def recent_designs(keep=4):
+    """owner 29 Dec ("not the same design for every news"): the designs of this page's last posters, the newest first"""
+    out = []
+    for f in sorted(POSTED_DIR.glob("*.json"), reverse=True)[:120]:
+        try:
+            r = json.loads(f.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if r.get("design") and r.get("page") == PAGE:
+            out.append(r["design"])
+            if len(out) == keep:
+                break
+    return out
+
+
 def make_poster(row, spec, caption, work):
     """the poster pictures of a news ([] = could not be made well: the usual reel is made). The text is the checked caption's own sentences,
     shortened by a FREE AI model only (never the paid one) and checked again (newsposter.checked)."""
@@ -426,8 +444,10 @@ def make_poster(row, spec, caption, work):
         if pic:
             c["pic"], c["oy"] = newsposter.photo(pic)
             c["ai"] = bool(ai and CONFIG.get("reel_ai_tag"))
+        c["recent"] = recent_designs()
         jpgs = newsposter.render(c, work / "poster")
-        log(f"poster made: {len(jpgs)} page(s), {len(c['points'])} key points, text from {c['how']}, look {c['layout']}, {'news picture' if pic else 'drawn scene ' + c['scene']}")
+        LAST_DESIGN.update(story=str(row.get("story_id") or ""), design=c.get("design") or "")
+        log(f"poster made: {len(jpgs)} page(s), {len(c['points'])} key points, text from {c['how']}, look {c['layout']} ({c.get('design') or '-'}), {'news picture' if pic else 'drawn scene ' + c['scene']}")
         return jpgs
     except Exception as e:
         log("poster not made - the usual reel is made:", str(e)[:250])
@@ -2965,6 +2985,8 @@ def record_posted(sid, row, link, kind="reel", media_id="", caption=""):
                 f.unlink()
         rec = {"page": PAGE, "story": sid, "kind": kind, "headline": str((row or {}).get("headline_ta") or "")[:200], "link": link or "",
                "at": now.isoformat(timespec="seconds")}
+        if kind == "poster" and LAST_DESIGN.get("story") == str(sid):
+            rec["design"] = LAST_DESIGN["design"]
         rec["media_id"] = str(media_id or "")      # owner 25 Nov: YouTube finds the source comment of this post by it
         if kind == "reel" and LAST_REEL_META and LAST_REEL_META.get("story") == sid:      # never another story's numbers      # owner 26 Nov (views test): which voice / length this reel had
             rec["variant"] = dict(LAST_REEL_META, test=views_test_on())

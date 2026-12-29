@@ -71,6 +71,10 @@ _TWICE = re.compile(r"(?<![\u0B80-\u0BFF])([\u0B80-\u0BFF]{4,}) \1(?![\u0B80-\u0
 _TWO_TENSES = re.compile(r"(?<![\u0B80-\u0BFF])([\u0B80-\u0BFF]{3,})(து|ன|னர்|ார்) (\1ுள்ள\2)(?![\u0B80-\u0BFF])")
 
 
+# owner 29 Dec (Namakkal RN-1576 'அறிமுகம் செய்தார் செய்துள்ளார்'): the writer gave the same verb twice, the second form stays
+_VERB_TWICE = re.compile(r"(?<!\S)(\S{2,})(?:தார்|தனர்|தது)\s+(\1துள்ள(?:ார்|னர்|து))|(?<!\S)(\S{2,})ி(?:னார்|னர்|யது)\s+(\3ியுள்ள(?:ார்|னர்|து))")
+
+
 def undouble(text):
     """'கைது செய்யப்பட்டார் செய்யப்பட்டார்.' -> 'கைது செய்யப்பட்டார்.' (a comma or full stop between the two words keeps both: a list)"""
     text = _TWO_TENSES.sub(r"\3", text or "")
@@ -83,6 +87,7 @@ def full_places(text):
     # owner 14 Dec (Namakkal RN-1068: 'ஜன. 24-ஆம் தேதி' was cut after 'ஜன.' and read with the wrong month): a short month before a date is written in full
     text = re.sub(r"(?<![\u0B80-\u0BFF])(ஜன|பிப்|மார்|ஏப்|ஆக|செப்|அக்|நவ|டிச)\s?\.\s?(?=\d)", lambda m: _ABBR_MONTHS[m.group(1)] + " ", text or "")
     text = re.sub(r"\(\s*பொ\s*\)\.?", "பொறுப்பு", text)      # owner 14 Dec: 'டிஎஸ்பி (பொ)' = in charge
+    text = _VERB_TWICE.sub(lambda m: m.group(2) or m.group(4), text)
     return ages(undouble(old_print(text)))
 
 

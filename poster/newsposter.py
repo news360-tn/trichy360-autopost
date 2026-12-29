@@ -382,6 +382,7 @@ def content(headline, caption, place="", date="", sid="", cat="", topic="", ask=
 
 # ---------------------------------------------------------------- which picture, which colours
 SCENES = [      # first match wins: (scene, words)
+    ("jobs", r"காலிப்\s?பணி|பணியிட|வேலை\s?வாய்ப்பு|ஆட்சேர்ப்பு"), ("road", r"போக்குவரத்து (?:மாற்ற|தடை|நெரிசல்|பாதிப்பு)"), ("bridge", r"பாலம் (?:சீரமைப்பு|மூட|பணி|இடிந்)"), ("farm", "வறட்சி"),      # the news itself, not a word beside it
     ("temple", "கோயில்|கோவில்|ஸ்ரீரங்க|பக்தர்|ஆன்மிக|தரிசன|மார்கழி|ஏகாதசி|உற்சவ|கும்பாபிஷேக|தேரோட்ட|ஆண்டாள்|அம்மன்|திருவிழா|சுவாமி|பெருமாள்|தேவாலய|மசூதி|தர்கா|கிறிஸ்துமஸ்"),
     ("bridge", "மேம்பால|உயர்மட்ட"), ("train", "ரயில்"), ("plane", "விமான"), ("bus", "பேருந்து|பஸ்|பயணிகள்|கட்டண"),
     ("water", "குடிநீர்|தண்ணீர்|காவிரி|கொள்ளிட|அணை|வாய்க்கால்|ஏரி|குளம்|ஆழ்துளை|கழிவுநீர்|பாசன|நீர்"),
@@ -520,7 +521,7 @@ def split_head(t, limit=25):
             ls = lines + [" ".join(ws[i:])]
             cost = max(len(x) for x in ls) * 3 + sum(abs(len(x) - len(t) / want) for x in ls)
             cost -= sum(9 for x in ls[:-1] if x.endswith((":", ";", ",")))
-            cost += sum(30 for x in ls if re.match(rf"^({UNIT})\b", x) or re.search(r"(?:ரூ\.?|\d)$", x)) + sum(6 for x in ls if len(x) < 7)
+            cost += sum(30 for x in ls if re.match(rf"^(?:{UNIT})\b|^[-–]", x) or re.search(r"(?:ரூ\.?|\d)$", x)) + sum(6 for x in ls if len(x) < 7)
             cost += sum(45 for x in ls if re.search(r"[:;] ", x))
             cost += sum(60 for x, y in zip(ls, ls[1:]) if re.search(rf"(?:{MONTH})$", x) and re.match(r"\d", y))      # 'ஜனவரி 1-ல்' stays on one line
             if best is None or cost < best[0]:
@@ -668,13 +669,28 @@ def strip_oy(pic, hero, found, oy, cover=40):
 
 
 BLANK = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'/%3E"      # stands for an icon while a layout is only measured
-TOOLS = {"icon": _uri, "icon_of": icon_of, "hot": _hot, "split_head": split_head, "logo": _logo}
+def sign_of(kind, head):
+    """the picture sign of a news without a number: its subject's (rain cloud, tractor, train ...), else what the headline speaks of"""
+    return SCENE[kind][3] if kind in SCENE and kind != "city" else icon_of(head)
+
+
+TOOLS = {"icon": _uri, "icon_of": icon_of, "sign_of": sign_of, "hot": _hot, "split_head": split_head, "logo": _logo}
 
 
 SIMPLE = (420, 5)      # at most this many letters and points = a simple news: one page
 ONE_PAGE = ((470, 40, 1), (420, 38, 1))      # its two-column page when the big design has no room: (picture height, smallest letters, headline size)
 # the pages of every other news, airy first: 2 pages, 3 pages, then the same with a little smaller letters; a very long one gets 3 full pages
 PAGES_SIZES = ((((690, 42, 1), (600, 41, 1), (500, 40, .92)), (2, 3)), (((600, 37, 1), (500, 36, .92)), (2, 3)), (((450, 32, .86), (380, 30, .78)), (3,)))
+
+
+def _tall(pic):
+    """an upright photo can fill the whole page"""
+    if not pic:
+        return False
+    import io
+    from PIL import Image
+    im = Image.open(io.BytesIO(base64.b64decode(pic.split(",", 1)[1])))
+    return im.height >= 1.25 * im.width
 
 
 def render(c, outdir, scale=1):
@@ -695,17 +711,22 @@ def render(c, outdir, scale=1):
             sizes = lambda n: ((690, 38, 1), (600, 37, 1), (520, 36, .94), (450, 36, .86), (400, 36, .8)) if n == 1 else ((690, 38, 1), (600, 36, 1), (500, 35, .92))      # picture height, smallest letters, headline size
             # owner 29 Dec: a SIMPLE news on one page; more text = 2 or 3 pages with big letters, never a crowded page ("very crowded on single post") and never a detail left out
             simple = letters <= SIMPLE[0] and len(c["points"]) <= SIMPLE[1]
-            ways = [(size, parts, False) for size in sizes(1)[:3] for parts in splits(c["points"], 1)] + [(size, [c["points"]], True) for size in ONE_PAGE] if simple else []
-            ways += [(size, parts, False) for group, pages in PAGES_SIZES for n in pages for size in group for parts in splits(c["points"], 3) if len(parts) == n]
+            pages = [[(size, parts) for size in group for parts in splits(c["points"], 3) if len(parts) == n] for group, some in PAGES_SIZES for n in some]
+            # the designs that suit this news (posterdesign.designs); first every design on the airy pages, then the ways with smaller letters
+            looks = posterdesign.designs(c["layout"], c["scene"], c["n"], c["points"], tall=_tall(c.get("pic")), simple=simple, recent=c.get("recent") or (), photo=bool(c.get("pic")))
+            one = [(size, parts, look) for look in looks for size, parts in ([(size, [c["points"]]) for size in ONE_PAGE] if look[0] == "strip" else [(size, parts) for size in sizes(1)[:3] for parts in splits(c["points"], 1)])] if simple else []
+            many = [x for x in looks if x[0] != "strip"]
+            ways = one + [(size, parts, look) for step in pages for look in many[:3] for size, parts in step]
             found = faces(c["pic"]) if c.get("pic") else []
             css = f"<!doctype html><meta charset=utf-8><style>{posterdesign.CSS % FONT.as_uri()}</style>"
 
-            def load(size, parts, one, draft, band=()):
-                hero, need, big = size
+            def load(size, parts, look, draft, band=()):
+                (hero, need, big), one = size, look[0] == "strip"
                 kit = dict(tools, icon=lambda k: BLANK, logo=lambda p: BLANK) if draft else tools
-                d = dict(c, _used=[], _no=0, draft=draft, headsize=big, band=band)
+                d = dict(c, _used=[], _no=0, draft=draft, headsize=big, band=band, design=look)
                 if c.get("pic") and not draft:
-                    d["oy"] = strip_oy(c["pic"], hero, found, c.get("oy", 38), 40 if one else 170)
+                    high, hidden = (1440, 1440 - hero + 170) if look[0] == "full" else (max(250, hero - 190), 20) if look[0] == "under" else (hero, 40 if one else 170)
+                    d["oy"], d["oy_band"] = strip_oy(c["pic"], high, found, c.get("oy", 38), hidden), strip_oy(c["pic"], 330, found, c.get("oy", 38), 52)      # each strip shows its own part
                 body = posterdesign.one_page(d, parts[0], hero, need, kit) if one else "".join(posterdesign.page_html(d, p, k, len(parts), hero, need, kit) for k, p in enumerate(parts))
                 if draft and g.url.endswith("poster.html"):
                     g.evaluate("h=>{document.body.innerHTML=h}", body)
@@ -714,15 +735,16 @@ def render(c, outdir, scale=1):
                     g.goto(f.as_uri())
                 g.evaluate("()=>document.fonts.ready.then(()=>1)")
                 return g.evaluate(posterdesign.FIT)
-            for size, parts, one in ways:      # measured without the picture and the paint (fast), then drawn once in full
-                bad = load(size, parts, one, True)
+            for size, parts, look in ways:      # measured without the picture and the paint (fast), then drawn once in full
+                bad = load(size, parts, look, True)
                 if bad:
                     continue
-                band = g.evaluate("()=>[...document.querySelectorAll('.p')].filter(p=>p.dataset.k!='0'&&+p.dataset.free>320).map(p=>+p.dataset.k)") if c.get("pic") else []
-                bad = load(size, parts, one, False, band) if band else ["-"]
+                band = g.evaluate("()=>[...document.querySelectorAll('.p')].filter(p=>p.dataset.k!='0'&&+p.dataset.free>320).map(p=>+p.dataset.k)")
+                bad = load(size, parts, look, False, band) if band else ["-"]
                 if bad:
-                    bad = load(size, parts, one, False)
+                    bad = load(size, parts, look, False)
                 if not bad:
+                    c["design"] = " ".join(x for x in look if x)      # kept with the post: the page's next posters look different
                     break
             if bad:
                 raise RuntimeError("poster: " + "; ".join(bad))
