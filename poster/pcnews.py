@@ -170,6 +170,15 @@ def plain_local(title, why):
     return why == "not an important topic" and len(re.findall(r"[\u0b80-\u0bff]+", t)) >= 3 and not NOT_LOCAL.search(t)
 
 
+def _review(art):
+    """a review of a book, a film or a story (research_free/reviews.py)"""
+    try:
+        import reviews
+        return bool(reviews.why(art["title"], art.get("url"), art.get("text")))
+    except Exception:
+        return False
+
+
 def _party(art):
     """party politics (research_free/topicmix.py, owner 21 Dec) - checked for the plain local news, whose topic is on no list"""
     try:
@@ -418,6 +427,8 @@ def choose(key, p, st, now=None, c=None, items=None, read=None):
             kind, why = important(art["title"], u)
             if not kind and cf["news_local"] and plain_local(art["title"], why):
                 kind, why = "local", ""
+            if kind and _review(art):      # 29 Dec: a novel's review was written as a real event on a sister page
+                kind, why = "", "review of a book / film / story"
             if kind == "local" and _party(art):
                 kind, why = "", "politics (dropped)"
             if kind and not relevant(dist, art):
@@ -497,6 +508,8 @@ area - never the home street or door number, never குற்றவாளி b
 is named. In a sexual-offence / POCSO news name nobody, the accused included (no name, family, school, street or village).
 HOW TO APPLY: a job, training, scheme, admission or exam news tells the official website, last date, office, documents or qualification, official
 number and e-mail the article gives - the exact address and the numbers only in "details", in "reel" the portal by its Tamil name. Never guess one.
+SUICIDE or an attempt: say only that the person died (உயிரிழந்தார்) or is in hospital - never how (rope, fan, poison, train, fire), no place inside
+the house, no note, not in "details" either.
 Return ONLY one JSON object with these keys:
 "tamil_headline": Tamil, one complete sentence, 6-12 words, the town / village first, ends with what happened
 "english_headline": English, one line
@@ -626,6 +639,11 @@ def write_story(key, p, art, rows):
         viral.apply_link(story, art.get("text"))
     except Exception as e:
         log("apply lines not added:", str(e)[:100])
+    try:      # 29 Dec: the helpline when the article is a suicide news
+        import legal
+        legal.add_helpline(story, art.get("title"), art.get("text"), art.get("url"))
+    except Exception as e:
+        log("helpline not added:", str(e)[:100])
     return story, ""
 
 

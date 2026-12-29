@@ -266,6 +266,11 @@ def write(art, today):
         viral.apply_link(d, art.get("text"))
     except Exception as e:
         print("viral lines not added:", str(e)[:120])
+    try:      # 29 Dec: the helpline also when the story only says that the person died and the ARTICLE tells it was a suicide
+        import legal
+        legal.add_helpline(d, art.get("title"), art.get("text"), art.get("url"))
+    except Exception as e:
+        print("helpline not added:", str(e)[:120])
     return d, model, errs, att
 
 

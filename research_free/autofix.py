@@ -98,7 +98,7 @@ def max_tries(row):
 FIXABLE_HOLDS = ("held: fact-check problems", "held: voice script too short", "held: location is only the district", "held: location unknown",
                  "known issue english_in_voice", "known issue guilt_word_before_verdict",
                  # owner 29 Dec: a story that names a child or tells an accused person's street is written again without it, not lost
-                 "known issue accused_home_street", "held: Child named")
+                 "known issue accused_home_street", "held: Child named", "known issue suicide_method")
 HOLD_ADVICE = {
     "known issue english_in_voice": ("Every English word, abbreviation and acronym in reel_script (for example ESI, UKT, VOC, EB, TNEB) must be "
                                      "written in Tamil letters as it is spoken (இ.எஸ்.ஐ, இ.பி) or replaced by its Tamil meaning; no Latin letters in the voice script."),
@@ -106,6 +106,8 @@ HOLD_ADVICE = {
                                               "குற்றம் சாட்டப்பட்டவர் / மர்ம நபர்கள் and say who says it (போலீசார் தெரிவித்தனர்)."),
     "known issue accused_home_street": ("Never tell the home street (தெரு, வீதி, சந்து) or door number of an accused person: say only the town or area "
                                        "(<ஊர்>-ஐச் சேர்ந்த). The street where it happened may stay."),
+    "known issue suicide_method": ("Never tell how the person died or tried to die (no rope, fan, poison, train, fire or place inside the house, no note): say only that the person "
+                                   "died (உயிரிழந்தார்) or is in hospital, and what the police said."),
     "held: Child named": ("Never tell the name of anyone under 18 in this news (victim, accused, witness or relative): say only சிறுவன், சிறுமி, மாணவர், "
                           "மாணவி or குழந்தை, with the age when the article gives it."),
     "held: location is only the district": ("location and slides_spec.loc must name the town / village / area that the article names for this "

@@ -18,6 +18,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import allnews      # noqa
+import legal      # noqa: E402
+import reviews      # noqa: E402
 import topicmix      # noqa: E402: E402
 
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
@@ -442,6 +444,7 @@ def check_article(it, recent):
     if allnews.written_elsewhere(title, art.get("text") or "") and not own_page_local(it["url"], title):
         return None, "not Trichy district"
     low = collect.low_interest(title, it["url"])
+    low = low or reviews.why(title, it["url"], art.get("text"))      # 29 Dec: the article's own first line tells a book review (பக். 270; ரூ. 320)
     if low and ("feature" in low or "editorial" in low):
         return None, low      # recipes, tips, opinion: not news (ceremonies / awards stay - the owner decides)
     if is_posted(it["url"], title, recent):
@@ -452,7 +455,8 @@ def check_article(it, recent):
     n = {"title": title, "snippet": art["text"][:400], "published": pub, "mentions": 1}
     return {"id": pid(it["url"]), "url": it["url"], "title": title, "summary": summary(art["text"], title),
             "source": next((v for k, v in OUTLETS.items() if k in it["url"]), "செய்தி"), "published": pub, "category": category(title),
-            "score": collect.score(n), "power_cut": bool(collect._fr().is_power_cut(title))}, ""
+            "score": collect.score(n), "power_cut": bool(collect._fr().is_power_cut(title)),
+            "suicide": legal.suicide_article(title, art.get("text"), it["url"])}, ""      # 29 Dec: judged by the article too, not by the headline only
 
 
 def merge_same(items):
@@ -491,6 +495,8 @@ def auto_ok(it):
         return "politics - dropped"
     if AUTO_SKIP.search(t) and not (ATTEMPT_PROTEST.search(t) and not DEATH_WORDS.search(t)):      # owner 24 Nov: an attempt (nobody died) is news
         return "suicide / obituary - only when the owner ticks it"
+    if it.get("suicide") or legal.suicide_article(t, it.get("summary"), it.get("url")):      # 29 Dec: the second article of an event had a neutral headline and was picked
+        return "suicide - only when the owner ticks it (the article tells it)"
     if AUTO_LOW.search(t):
         return "ceremony / shopping feature - only when the owner ticks it"
     try:

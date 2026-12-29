@@ -5,6 +5,7 @@
                       presumption sentence itself.
   private_phone(t)    a private mobile number in a crime / accident / death / sexual-offence / suicide story (privacy)
   suicide_method(t)   a suicide story tells HOW (method) - Press Council of India / WHO suicide-reporting guidance
+  is_suicide(text) / suicide_article(title, text, url)   29 Dec: a suicide news also when the word தற்கொலை is not used
   accused_street(t)   owner 29 Dec: the home street of an ACCUSED person - only the town / area is told (the name of an adult accused may be)
   caption_lines(row, kind)  the legal lines the caption carries: presumption of innocence (crime), appeal note (court verdict),
                       the Tele-MANAS helpline (suicide; 14416, PIB release 10 Oct 2022)
@@ -30,7 +31,7 @@ MISSING = re.compile(r"காணவில்லை|மாயம்|காணா�
 APPLY_NEWS = re.compile(r"விண்ணப்ப|வேலை\s*வாய்ப்பு|ஆட்சேர்ப்பு|காலிப்\s*பணி|பணியிட|சேர்க்கை|பயிற்சி|மானியம்|உதவித்தொகை|திட்ட|முகாம்|தேர்வு")
 PHONE = re.compile(r"(?<!\d)(?:\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}(?!\d)")
 
-SUICIDE = re.compile(r"தற்கொலை|உயிரை\s*மாய்த்|\bsuicide\b", re.I)
+SUICIDE = re.compile(r"தற்கொ(?:லை|\S{0,2}\*)|உயிரை\s*மாய்த்|விபரீத\s*முடிவு|\bsuicide\b", re.I)      # some papers print தற்கொ**
 # HOW a person died by suicide - never told (a protest 'தீக்குளிக்க முயற்சி' is not a method line)
 METHOD = re.compile(r"தூக்கிட்டு|தூக்கில்\s*தொங்கி|தூக்குப்\s*போட்டு|தூக்கு\s*மாட்டி|தூக்கில்\s*தொங்கிய|விஷம்\s*(?:குடித்து|அருந்தி|குடித்த)|"
                     r"பூச்சிக்\s*கொல்லி|பூச்சிக்கொல்லி|எலி\s*(?:மருந்து|பேஸ்ட்)|களைக்கொல்லி|தீக்குளித்து|"
@@ -40,6 +41,61 @@ METHOD = re.compile(r"தூக்கிட்டு|தூக்கில்\s*
 PRESUMPTION_TA = "⚖️ குற்றம் சாட்டப்பட்டவர்கள், நீதிமன்றத்தில் குற்றம் நிரூபிக்கப்படும் வரை குற்றவாளிகள் அல்ல."
 COURT_TA = "⚖️ இந்தத் தீர்ப்பு மேல்முறையீட்டுக்கு உட்பட்டது."
 SUICIDE_HELP_TA = "💙 மன அழுத்தத்தில் இருந்தால் Tele-MANAS இலவச உதவி எண் 14416-ஐ அழையுங்கள் (24 மணி நேரமும்)."
+
+
+# ---- a suicide told without the word (29 Dec: 'மின்விசிறியில் தூக்கிட்டு தொங்கியதை' went out in a news that only said உயிரிழப்பு) ----
+_DRINK = r"(?:குடித்|குடிக்க|அருந்தி|அருந்திய|உட்கொண்ட|சாப்பிட்டு|சாப்பிட்ட|தின்று|தின்ற)"
+_POISON = (r"(?:விஷ(?:ம்|த்தை(?:க்|ப்|ச்)?|\s*மருந்(?:து|தை)(?:க்|ப்|ச்)?|\s*மாத்திரை\S*)|(?:பூச்சி\s*(?:க்)?\s*(?:கொல்லி|மருந்)|களைக்\s*கொல்லி|எலி\s*(?:மருந்|பேஸ்ட்|விஷ)|"
+           rf"குருணை\s*மருந்|சாணிப்?\s*பவுடர|ஆசிட்|அமில)[{_TA}]*)")
+OWN_ACT = re.compile(
+    rf"தூக்கிட்டு(?!\s*(?:கொலை|கொன்ற))|தூக்கில்\s*(?:தொங்கி|பிணமா|சடலமா)|தூக்குப்?\s*(?:போட்டு|மாட்டி)|(?:மின்\s*விசிறி|ஃபேன்|பேன்|உத்தரத்த|விட்டத்த)[{_TA}]*\s+(?:\S+\s+){{0,3}}?தொங்கி|"
+    + _POISON + r"\s+(?:\S+\s+){0,2}?" + _DRINK + r"|(?:ரயில்|ரெயில்)\s*முன்\s*(?:பாய்ந்|குதித்)|தண்டவாளத்தில்\s+(?:\S+\s+){0,2}?தலை\s*வைத்|தீக்குளித்|(?:ஊற்றி|தனக்குத்?\s*தானே|உடலில்|உடலுக்கு)[^.]{0,25}?தீ\s*வைத்துக்\s*கொண்ட(?!ி)|"
+    r"\b(?:hang(?:ed|ing|s)?|hung)\s+(?:him|her|them)sel(?:f|ves)\b|\bd(?:ied|ies|eath)\s+by\s+hanging\b|\b(?:drank|drinking|consum(?:ed|ing))\s+(?:poison|pesticide|weed\s*-?killer|herbicide)\b", re.I)
+_JUMP = re.compile(r"(?:கிணற்றில்|ஆற்றில்|ஏரியில்|அணையில்|மாடியில்\s*இருந்து|மாடியிலிருந்து|பாலத்தில்\s*இருந்து|பாலத்திலிருந்து)\s*(?:கீழே\s*)?குதித்து", re.I)
+DIED = re.compile(r"உயிரிழ|இறந்|இறப்பு|பலியா|பலி(?=\W|$)|சடலம|பிணம|சாவு|மரண|\bdie[ds]?\b|\bdead\b|\bdeath\b", re.I)
+_TRIED = re.compile(r"முயற்சி|முயன்ற|மருத்துவமனை|சிகிச்சை", re.I)
+# not the person's own act: a mistake, a murder, a rescue, a bath, an escape, an animal
+_NOT_OWN = re.compile(r"(?:என|என்று|எனக்)\s*(?:நினைத்து|கருதி)|தவறுதலா|தெரியாமல்|விளையாட்டாக|(?<!தற்)கொலை|கொன்ற|கொன்று|கொல்லப்பட்ட|(?:கொடுத்து|வைத்து)\s*கொ(?:லை|ன்)|கலந்து\s*(?:கொடு|வைத்)|"
+                      r"(?:காப்பாற்ற|மீட்க)\s*(?:முயன்|குதி|சென்ற|போன)|(?<!தீக்)குளிக்க|நீச்சல்|தப்பி|தப்ப\s*முய|நாய்|ஆடுகள்|மாடுகள்|பசு|மயில்|பறவை|மீன்கள்|குரங்கு|by\s*mistake|mistak|murder", re.I)
+# owner 24 Nov: a protest with a can of kerosene at an office is news, not a suicide
+_PROTEST = re.compile(r"தீக்குளி\S*\s+முய")
+_OFFICE = re.compile(r"கலெக்டர்|ஆட்சியர்|அலுவலக|ஆபீஸ்|ஆபீசில்|காவல்\s*நிலைய|போலீஸ்\s*ஸ்டேஷன்|போராட்ட|மனு")
+_NOT_ABOUT = re.compile(r"(?<!தற்)கொலை|கைது|வழக்கு|நாடகம்|தடுப்பு|விழிப்புணர்வு|ஆலோசனை|ஆர்ப்பாட்ட|போராட்ட|நிவாரண|நிதி|மிரட்டல்|ஜாமீன்|தண்டனை|தீர்ப்பு|கோரிக்கை|மனு")
+_SLUG = re.compile(r"suicid|hang(?:s|ed|ing)-(?:him|her)self|by-hanging|poison(?:ed|s)?-to-death|consum(?:es|ed|ing)-pois", re.I)
+
+
+def is_suicide(text):
+    """the text tells a suicide or an attempt: the word itself, or a clear method (hanging, drinking poison, a jump before a train) with a death or a
+    hospital. Farm news about pesticide, a mistake, a murder and a protest at an office are not one. In doubt: no."""
+    s = str(text or "")
+    if SUICIDE.search(s):
+        return True
+    if _NOT_OWN.search(s) or (_PROTEST.search(s) and _OFFICE.search(s) and not DIED.search(s)):
+        return False
+    return bool((OWN_ACT.search(s) and (DIED.search(s) or _TRIED.search(s))) or (_JUMP.search(s) and DIED.search(s)))
+
+
+def suicide_article(title, text="", url=""):
+    """an ARTICLE is about a suicide although its headline may not say so: the headline, the address or the opening lines tell it. A crime, a court case, a
+    help or a protest that only mentions one is not."""
+    t = str(title or "")
+    lead = str(text or "")[:900 if DIED.search(t) else 400]      # a neutral headline: only what the article opens with
+    if (_PROTEST.search(t) and not DIED.search(t)) or "நாடகம்" in t:      # an attempt where nobody died is news (owner 24 Nov); a staged one is a crime
+        return False
+    if is_suicide(t):
+        return True
+    if _NOT_ABOUT.search(t):
+        return False
+    if _SLUG.search(str(url or "")):
+        return True
+    return is_suicide(lead) and bool(DIED.search(t) or OWN_ACT.search(lead) or re.search(r"தற்கொ\S*\s+செய்து", lead))
+
+
+def add_helpline(d, title="", text="", url=""):
+    """the Tele-MANAS line in the caption of a news whose ARTICLE is a suicide - the story itself may only say உயிரிழந்தார் (as it should)"""
+    cap = str(d.get("caption") or "")
+    if cap and SUICIDE_HELP_TA not in cap and (is_suicide(f"{d.get('tamil_headline') or ''}\n{d.get('reel_script') or ''}\n{cap}") or suicide_article(title, text, url)):
+        d["caption"] = cap.rstrip() + "\n\n" + SUICIDE_HELP_TA
 
 
 def _all(t):
@@ -76,12 +132,12 @@ def private_phone(t):
 
 
 def suicide_method(t):
-    """known_issues check: a suicide news that tells the method"""
+    """known_issues check: a suicide news that tells the method - also when it only says உயிரிழப்பு and never the word தற்கொலை (29 Dec)"""
     s = _all(t)
-    if not SUICIDE.search(s):
+    if not is_suicide(s):
         return ""
-    m = METHOD.search(s)
-    return (f"suicide news tells the method ('{m.group(0)}') - say only that the person died (உயிரிழந்தார்), never how, "
+    m = METHOD.search(s) or OWN_ACT.search(s)
+    return (f"suicide news tells the method ('{m.group(0)}') - say only that the person died (உயிரிழந்தார்) or is in hospital, never how, "
             "with no details of the place or a note") if m else ""
 
 
@@ -160,6 +216,6 @@ def caption_lines(row, kind):
         out.append(COURT_TA)
     elif k == "crime" or (kind or {}).get("not_guilty"):
         out.append(PRESUMPTION_TA)
-    if SUICIDE.search(text):
+    if is_suicide(text) or SUICIDE_HELP_TA in text:      # the writer's step added it when the article is a suicide news (add_helpline)
         out.append(SUICIDE_HELP_TA)
     return out
