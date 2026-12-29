@@ -110,6 +110,10 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-29 | `acebbc8` | By-election, Prime Minister and court news that names our own town is local news again, not dropped as state-wide |
+| 2026-12-29 | `fdd9f99` | stories shared / Instagram pause |
+| 2026-12-29 | `87d2d02` | stories shared / Instagram pause |
+| 2026-12-29 | `7779b6e` | stories shared / Instagram pause |
 | 2026-12-29 | `267d46c` | Every post is compared with its source article: right dates for evening uploads, no claim, office, case or other district the article does not give, day words and doubled dates put right, send lines that fit the news |
 | 2026-12-29 | `9699ad3` | stories shared / Instagram pause |
 | 2026-12-29 | `ad2e4d6` | stories shared / Instagram pause |
@@ -136,8 +140,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-29 | `fcec3a7` | stories shared / Instagram pause |
 | 2026-12-29 | `b555786` | autofix: corrected held news |
 | 2026-12-29 | `5f7ffea` | powercut: notices written |
-| 2026-12-29 | `829e276` | stories shared / Instagram pause |
-| 2026-12-29 | `ebb9cd8` | Posters: reel pictures are used on news360.tn, a name's initial stays with the name, the headline is not said twice |
-| 2026-12-29 | `7d72823` | A January date read in December is next year's: job camps and power cuts of January are no longer refused as over |
-| 2026-12-29 | `d9b0f01` | powercut: notices written |
 <!-- recent-changes:end -->
