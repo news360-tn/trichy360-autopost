@@ -189,13 +189,19 @@ _NOT_PERSON = re.compile(r"^(?:வார்டு|பிரிவு|எண்|�
                          r"பள்ளி|பெண்|இளைஞ|வாலிப|தங்கை|தம்பி|அக்கா|அண்ணன்|சிறார்|இவர்|அவர்|ஆகிய|மற்றும்|போலீ|ஒருவ|நபர்)")
 
 
+def _listed_or_adult(name, text, end):
+    """'சுரேஷ், 17 வயது சிறுவன் ஆகிய இருவர்' is a list of two people; and a name that has an age of 18 or more elsewhere in the text is an adult"""
+    return bool(re.match(r"\s*சிறு(?:வன்|மி)\s+(?:ஆகிய|மற்றும்|உட்பட|உள்பட|என)", text[end:]) or
+                re.search(rf"(?<![{_TA}]){re.escape(re.sub('்$', '', name))}[{_TA}]*\s*[,(]\s*(?:வயது\s*)?(?:1[89]|[2-9]\d)(?!\d)", text))
+
+
 def child_names(text):
     """the people under 18 whom the text names: the age in brackets, 'N வயது சிறுமி <name>', '<name> என்ற சிறுவன்', 'சிறுமி <name>'. No age and no school
     word (a college student) = not a child."""
     out = []
     for m in _AGED.finditer(text):      # the age decides
         age = int(m.group(2) or m.group(3) or m.group(4))
-        if m.group(4) and re.match(r"\s*சிறு(?:வன்|மி)\s+(?:ஆகிய|மற்றும்|உட்பட|உள்பட|என)", text[m.end():]):
+        if m.group(4) and _listed_or_adult(m.group(1), text, m.end()):
             continue      # a list of people: 'சுரேஷ், 17 வயது சிறுவன் ஆகியோர்'
         if 0 < age < 18 and not _NOT_PERSON.match(m.group(1)):
             before, near = text[max(0, m.start() - 25):m.start()], text[max(0, m.start() - 60):m.end() + 60]
@@ -219,9 +225,11 @@ def child_names(text):
 
 def article_children(article):
     """the names the article gives with an age under 18: 'அருண் (15)', 'மகன் அருண், 15 வயது'"""
-    out = []
-    for m in _AGED.finditer(_plain(article)):
+    out, text = [], _plain(article)
+    for m in _AGED.finditer(text):
         n = given_name(m.group(1)) or m.group(1)
+        if m.group(4) and _listed_or_adult(n, text, m.end()):      # 29 Dec: an adult listed before 'a boy of 17' was taken for the boy
+            continue
         if 0 < int(m.group(2) or m.group(3) or m.group(4)) < 18 and len(n) >= 3 and not _NOT_PERSON.match(n):
             out.append(n)
     return list(dict.fromkeys(out))

@@ -5425,6 +5425,14 @@ def news_hold(row):
             return "held: " + "; ".join(pp_)[:200]
     except Exception as e:
         log("POCSO check not run:", str(e)[:120])
+    if not is_manual(row):      # 29 Dec: the review of a book / film / story that is already in the Sheet never goes out as news
+        try:
+            import reviews
+            why_ = reviews.why(row.get("headline_ta") or "", row.get("source") or "")
+            if why_:
+                return "held: " + why_
+        except Exception as e:
+            log("review check not run:", str(e)[:120])
     if not is_power_cut(row):      # owner 14 Dec: a 'will start / will be held' announcement whose day or hour is over is not posted
         import freshness
         if hasattr(freshness, "past_due"):

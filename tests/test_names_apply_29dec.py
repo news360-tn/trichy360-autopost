@@ -74,6 +74,13 @@ def test_a_child_in_sad_news_is_not_named(head, voice):
     assert p and p[0].startswith("Child named"), p
 
 
+def test_an_adult_listed_before_a_boy_is_not_the_boy():
+    article = "விசாரணையில், குமார் மகன் சுரேஷ், 20; மற்றும் 17 வயது சிறுவன் என தெரிந்தது. சுரேஷ், 17 வயது சிறுவன் ஆகிய இருவரையும் கைது செய்தனர்."
+    voice = "கஞ்சா கடத்திய சுரேஷ் மற்றும் 17 வயது சிறுவனை போலீசார் கைது செய்தனர்."
+    assert gate("நகரில் கஞ்சா கடத்திய 2 பேர் கைது", voice, article) == []
+    assert gate("நகரில் பைக் விபத்து: சிறுவன் பலி", "பைக்கில் சென்ற சுரேஷ் உயிரிழந்தார்.", "குமார் மகன் சுரேஷ், 17 வயது சிறுவன். இவர் உயிரிழந்தார்.")
+
+
 def test_the_article_knows_who_is_a_child():
     voice = "பைக்கில் சென்ற ஹர்ஷவர் உயிரிழந்தார்."
     assert gate("நகரில் லாரி மோதி ஒருவர் பலி", voice) == []

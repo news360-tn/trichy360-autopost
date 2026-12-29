@@ -121,3 +121,12 @@ def test_the_collector_asks_for_reviews():
         assert "feature" in collect.low_interest("மலை-நாவல்", "")
         src = (ROOT / "research_free" / "collect.py").read_text(encoding="utf-8")
         assert 'reviews.why(art["title"], art["url"], art["text"])' in src
+
+
+def test_a_review_already_in_the_sheet_is_not_posted():
+    import post
+    row = {"story_id": "RN-1", "headline_ta": "ஒரு தீவின் வரலாற்றுத் தடம்", "reel_script": "s", "caption": "c", "location": "நகர், மாவட்டம்",
+           "source": "https://www.example.com/nool-aragam/2026/Dec/29/some-island", "verification": "DRAFT"}
+    assert "review" in post.news_hold(dict(row))
+    assert "review" not in post.news_hold(dict(row, source="https://www.example.com/district/2026/Dec/29/some-island"))
+    assert "review" not in post.news_hold(dict(row, notes="manual link (started by hand)"))
