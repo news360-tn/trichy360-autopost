@@ -154,7 +154,7 @@ def test_facebook_and_youtube_keep_only_reels():
 
 def test_a_poster_picture_is_never_a_paid_one():
     src = (ROOT / "poster" / "post.py").read_text(encoding="utf-8")
-    assert '**({"free_only": True} if as_poster else {})' in src and "prompts = prompts[:1]" in src
+    assert '**({"free_only": True} if as_poster or data is not None else {})' in src and "prompts = prompts[:1]" in src
     import inspect
     import imagegen
     assert "free_only" in inspect.signature(imagegen.generate).parameters

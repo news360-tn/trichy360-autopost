@@ -78,7 +78,9 @@ def test_nalai_date_is_published_plus_one():
 
 def test_month_and_count_must_be_in_article():
     art = "சங்ககிரி அருகே டிசம்பர் 12ஆம் தேதி விபத்து நடந்தது."
-    assert V.article_fact_problems(_draft(reel_script="ஜனவரி 5ஆம் தேதி விபத்து நடந்தது."), art, "2026-12-12")
+    import datetime      # a month far from today and from the article (today's own month +-3 days is always allowed, so a fixed month fails once a year)
+    far = next(m for m in ((datetime.date.today().month + k) % 12 for k in (5, 4)) if m != 11)
+    assert V.article_fact_problems(_draft(reel_script=f"{V._MON_TA[far]} 5ஆம் தேதி விபத்து நடந்தது."), art, "2026-12-12")
     assert not V.article_fact_problems(_draft(reel_script="டிசம்பர் 12ஆம் தேதி விபத்து."), art, "2026-12-12")
     assert V.article_fact_problems(_draft(reel_script="மூன்று பேர் கைது செய்யப்பட்டனர்."), art, "2026-12-12")
 

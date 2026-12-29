@@ -106,9 +106,9 @@ def test_real_home_towns_are_still_found():
         assert flagged(head, art + end), head
 
 
-def test_voice_one_or_two_words_short_posts():
+def test_voice_up_to_ten_percent_short_posts():
     def hold(n, need):
         return post.news_hold({"verification": f"NOT CLEAN - problems: reel_script has {n} words; need {need}-105 (the key facts once each, in about 40-45 seconds",
                                "location": "சேலம், சேலம்", "caption": "x", "reel_script": "y", "headline_ta": "சேலத்தில் விபத்து"})
-    assert "too short" not in hold(59, 60) and "too short" not in hold(43, 45)
-    assert "too short" in hold(57, 60) and "too short" in hold(41, 45)
+    assert "too short" not in hold(54, 60) and "too short" not in hold(41, 45)
+    assert "too short" in hold(53, 60) and "too short" in hold(40, 45)

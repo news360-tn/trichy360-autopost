@@ -27,14 +27,16 @@ Return ONLY a JSON object with the fields you changed, each complete, with the s
 FORMAT = re.compile(r"hl[12] is \d|hl1 \(the first|hl2 ends in|sentence 1 \(|reel_script sentence 1 |slide \d+ |slides must have|caption (?:needs|misses|must)|"
                     r"reel_script (?:leaves out|must tell how|has numbers without)|importance must|known issue card_cut")
 WORDS = re.compile(r"reel_script has (\d+) words; need (\d+)-")
+SHORT_OK = 0.9      # the same share as poster/post.py news_hold
 
 
 def serious(errs):
-    """the problems that would hold the news or tell something wrong; a voice that is only too LONG is a problem of form"""
+    """the problems that would hold the news or tell something wrong; a voice that is only too LONG, or at most 10% short (owner 29 Dec - posting
+    lets it out, 4,072 reels: 54-59 words are watched like 60-66), is a problem of form"""
     out = []
     for e in errs or []:
         m = WORDS.match(str(e))
-        if FORMAT.match(str(e)) or (m and int(m.group(1)) >= int(m.group(2))):
+        if FORMAT.match(str(e)) or (m and int(m.group(1)) >= SHORT_OK * int(m.group(2))):
             continue
         out.append(e)
     return out

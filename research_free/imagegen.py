@@ -99,16 +99,26 @@ def _vision_models(key):
     return list(_VISION)
 
 
+PICTURE_CHECK = (
+    'This is an ILLUSTRATION made for the local news story "{headline}" (Tamil Nadu, India). It is not a photo of the real event, so never ask for proof of the '
+    'exact place, person, date or event. Two questions. (1) match: does the scene suit the story - the right kind of place, thing or people? A plain scene of '
+    'the subject is true (a police jeep for an arrest, a road for an accident, a court for a verdict). false only when it shows another subject, the opposite '
+    'of the story, clearly another country, or badly deformed people. (2) bad_text: true only when a LARGE board, banner or sign that a viewer reads at once '
+    'carries misspelt, garbled or meaningless words; small or blurred letters are false. '
+    'Answer only JSON: {{"match": true or false, "bad_text": true or false, "why": "short reason"}}')
+
+
 def matches(data, headline):
-    """a vision model checks that the picture shows the news headline. True when it matches or the check is not available."""
+    """a vision model checks the picture. True when it fits the news or the check is not available.
+    owner 29 Dec: asked "does this photo show the news story?" it refused 3 of 4 good pictures ("no specific evidence of this event") - each was made
+    twice for nothing - and passed shop boards with garbled letters. It is now told what the picture is, and looks at the boards."""
     key = os.environ.get("GEMINI_API_KEY")
     if not key or not headline:
         return True
     try:
         body = {"contents": [{"parts": [
                     {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(data).decode()}},
-                    {"text": f'Does this photo show the news story: "{headline}"? Check the place type, the event, and the people. '
-                             'Answer only JSON: {"match": true or false, "why": "short reason"}'}]}],
+                    {"text": PICTURE_CHECK.format(headline=headline)}]}],
                 "generationConfig": {"responseMimeType": "application/json", "temperature": 0}}
         j, last = None, None
         for model in _vision_models(key):      # 28 Oct: gemini-2.5-flash was retired (404) and every picture went out unchecked
@@ -125,6 +135,9 @@ def matches(data, headline):
         if j is None:
             raise RuntimeError(last or "no vision model")
         print("image match:", j.get("match"), str(j.get("why", ""))[:120], flush=True)
+        if j.get("bad_text") is True:
+            print("image match: refused - garbled letters on a board", flush=True)
+            return False
         return bool(j.get("match"))
     except Exception as e:
         print("image match check unavailable:", str(e)[:120], flush=True)

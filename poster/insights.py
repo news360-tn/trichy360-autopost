@@ -9,7 +9,8 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "..", "research_free"))
 import post, learned
 
-MET = ["reach", "views", "saved", "shares", "total_interactions", "ig_reels_avg_watch_time", "reels_skip_rate", "reposts"]      # owner 26 Nov: + skip rate (left in the first 3 s), reposts
+MET = ["reach", "views", "saved", "shares", "total_interactions", "ig_reels_avg_watch_time", "reels_skip_rate"]      # owner 26 Nov: + skip rate (left in the first 3 s); owner 29 Dec: without "reposts" - Instagram-login
+# tokens do not get it and one refused metric refuses the whole call: 0 of 840 reels had a skip rate since 26 Nov
 HIST = os.path.join(HERE, "insights", "history.json")
 ACCOUNT = os.path.join(HERE, "insights", "account.json")
 MET_FEED = ["reach", "views", "saved", "shares", "total_interactions"]      # carousels / photos have no watch time
@@ -21,12 +22,26 @@ URGENT_VIEWS, URGENT_SHARE = 10000, 0.2      # owner 27 Nov: 10,000+ views on at
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 
 
+_REFUSED, REFUSED_MAX = 0, 4      # after so many refusals in a row the skip rate is not asked again in this run (no extra calls)
+
+
+def _refused(e, asked, old):
+    """the first refusal of the skip rate is said in the log (it was hidden for a month)"""
+    global _REFUSED
+    if len(asked) > len(old):
+        if not _REFUSED:
+            print("skip rate not given for this reel:", str(e)[:220] if str(e).startswith("Instagram ") else type(e).__name__)      # a network error text can carry the token
+        _REFUSED += 1
+
+
 def metrics(mid, tok, MET=MET, ig=None):      # 19 Nov: carousels pass MET_FEED (no watch time)
     """owner 2 Nov: insights are read before EVERY collection round - all metrics in ONE call per reel (was 6), so the extra reads
     stay light for Instagram's API (posting uses the same allowance). One metric at a time only if the combined call is refused."""
     ig = ig or post.ig      # owner 22 Dec: the power-cut pages read through pcpages._ig (Instagram-login host); trichy keeps post.ig
-    NEW = ("reels_skip_rate", "reposts")      # owner 26 Nov: if Instagram refuses the new metrics, the old set is read in one call
-    for ms in ([MET, [m for m in MET if m not in NEW]] if any(m in NEW for m in MET) else [MET]):
+    global _REFUSED
+    NEW = ("reels_skip_rate",)      # owner 26 Nov: if Instagram refuses the new metric, the old set is read in one call
+    old = [m for m in MET if m not in NEW]
+    for ms in ([MET, old] if len(old) < len(MET) and _REFUSED < REFUSED_MAX else [old]):
         try:
             d = ig("GET", f"{mid}/insights", tok, metric=",".join(ms)).get("data") or []
             got = {m: None for m in MET}
@@ -36,10 +51,11 @@ def metrics(mid, tok, MET=MET, ig=None):      # 19 Nov: carousels pass MET_FEED 
                     v = x["total_value"].get("value")
                 got[x.get("name")] = v
             if any(v is not None for v in got.values()):
+                _REFUSED = 0 if got.get(NEW[0]) is not None else _REFUSED
                 return {m: got.get(m) for m in MET}
-        except Exception:
-            pass
-    MET = [m for m in MET if m not in NEW]
+        except Exception as e:
+            _refused(e, ms, old)
+    MET = old
     out = {}
     for m in MET:
         try:
@@ -188,7 +204,7 @@ def read_row(i, page, tok, old, now, ig=None):
             row[key] = old[key]
         elif lo <= age_h < hi and row.get("reach") is not None:
             row[key] = {"age_h": round(age_h, 1), "reach": row.get("reach"), "shares": row.get("shares"), "saved": row.get("saved"),
-                        "watch_ms": row.get("ig_reels_avg_watch_time")}
+                        "watch_ms": row.get("ig_reels_avg_watch_time"), "skip": row.get("reels_skip_rate")}
     return row
 
 

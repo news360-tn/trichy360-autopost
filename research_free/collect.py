@@ -1440,6 +1440,7 @@ def file_story(art, res, errors_log, recent, scenes=None):
     try:
         d, model, errors, att = res
         d["scenes"], d["tamil_headline"]
+        d["english_headline"] = d.get("english_headline") or ""      # owner 29 Dec: a draft without it stopped the whole run (KeyError), every news after it was lost
     except Exception as e:
         return None, f"bad draft: {e}"
     # owner 25 Oct: a draft is NOT rejected for length, word count or validator problems. It is rewritten by the models (free, then Claude),
@@ -1530,6 +1531,9 @@ def file_story(art, res, errors_log, recent, scenes=None):
         town_ = district_town(art)
         if town_:
             d["location"] = f"{town_}, {str(d['location']).strip()}"
+    gone = [k for k in ("category", "location", "importance", "slides_spec", "reel_script", "caption") if k not in d]
+    if gone:      # owner 29 Dec: this news only, tried again in the next round
+        return None, f"bad draft: no {', '.join(gone)}"
     ver = f"DRAFT ({model}) - fact-check: no problems found" if not errors else f"DRAFT ({model}) - NOT CLEAN, held from posting - problems: {'; '.join(errors)}"
     return {"tamil_headline": d["tamil_headline"], "english_headline": d["english_headline"], "category": d["category"], "location": d["location"],
             "importance": d["importance"], "scope": d.get("scope", ""), "post_to": PAGE_NAME, "slides_spec": d["slides_spec"], "reel_script": d["reel_script"],

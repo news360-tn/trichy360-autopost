@@ -78,9 +78,9 @@ def test_a_problem_is_repaired_by_the_free_models(flow):
     assert calls == "Ff" and res[2] == []
 
 
-def test_only_form_left_asks_claude_for_one_short_repair(flow):
+def test_only_form_left_is_never_paid_for(flow):      # owner 29 Dec: 7 of 56 such paid repairs were clean
     _, res, calls = flow([[WRONG], [FORM], [FORM], [FORM]])
-    assert calls == "Fffc" and res[2] == [FORM]      # no whole paid rewrite, the news still goes on
+    assert calls == "Fff" and res[2] == [FORM]      # no paid call, the news still goes on
 
 
 def test_facts_still_wrong_claude_repairs_then_writes(flow):
@@ -140,9 +140,9 @@ def test_repair_prompt_is_short_and_keeps_the_rest_of_the_draft():
 
 
 def test_serious_problems_are_told_from_form():
-    form = [FORM, "sentence 1 (8 words) must be 6-9", "slide 2 line 1 is 70 characters", "reel_script has 80 words; need 60-66"]
-    assert mend.serious(form) == [] and mend.weight(form) == (0, 4)
-    for e in (WRONG, "reel_script has 31 words; need 60-66", "fact-check: the cause is not in the article", "location is only the district"):
+    form = [FORM, "sentence 1 (8 words) must be 6-9", "slide 2 line 1 is 70 characters", "reel_script has 80 words; need 60-66", "reel_script has 54 words; need 60-66"]
+    assert mend.serious(form) == [] and mend.weight(form) == (0, 5)
+    for e in (WRONG, "reel_script has 31 words; need 60-66", "reel_script has 53 words; need 60-66", "fact-check: the cause is not in the article", "location is only the district"):
         assert mend.serious([e]) == [e]
 
 

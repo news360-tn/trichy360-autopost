@@ -111,12 +111,17 @@ def _has_hard(t):
     return not (PROTEST.search(t) or (PARTY_PEOPLE.search(t) and NAMED_PARTY.search(t)))
 
 
+GOSSIP = re.compile(r"உள்குத்து\s*உளவாளி")      # owner 29 Dec: a paper's political gossip column was picked as Trichy civic news (RN-748)
+
+
 def is_politics(title, lead=""):
     """True when the story's main subject is politics (see the module rule). `lead` = the article's first lines (optional): it is read only when
     the headline itself names nothing (no leader, nothing civic, no real topic) and only for a party / election word."""
     t = str(title or "")
     if not t.strip():
         return False
+    if GOSSIP.search(t):
+        return True
     if POWER_CUT.search(t) or _has_hard(t):
         return False
     if PARTY.search(t):

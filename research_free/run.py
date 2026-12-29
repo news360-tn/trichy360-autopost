@@ -201,8 +201,8 @@ def write(art, today):
         steps = ["full", "mend", "full"] if best is None else ["mend", "full", "mend"]
         if by_code or (best is not None and PAID[0] == "silent"):
             steps = []
-        elif best is not None and not mend.serious(best[2]):
-            steps = ["mend"]
+        elif best is not None and not mend.serious(best[2]):      # owner 29 Dec (127 paid repairs in 2 days, 10 of them clean): paid is only for a
+            steps = []      # news that would be lost - what is left of its form after the free repairs goes out as it is
         fails, fresh = 0, False
         while steps and llm.claude_available():
             step = steps.pop(0)

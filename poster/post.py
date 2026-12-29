@@ -4860,7 +4860,7 @@ def auto_images():
                             raise _ImageCap()
                         made_total += 1      # owner 14 Dec: every generate() call counts against the cap (was: pictures, up to 3 calls each)
                         try:
-                            cand = imagegen.generate(pr[:1800], seed=k + 7 + attempt * 13, **({"free_only": True} if as_poster else {}))      # free models first (order inside imagegen)
+                            cand = imagegen.generate(pr[:1800], seed=k + 7 + attempt * 13, **({"free_only": True} if as_poster or data is not None else {}))      # free models first (order inside imagegen)
                         except Exception as e:
                             last_err = e
                             log("image attempt", attempt + 1, "failed:", str(e)[:140])
@@ -5384,8 +5384,9 @@ def news_hold(row):
         # owner 13 Dec: a voice script still SHORT of the 40-60 s rule (the validator asks for it only when the article has the material)
         # is held - autofix rewrites it with every key fact; older drafts (35-45 s wording) are left as they were
         short_ = re.search(r"reel_script has (\d+) words; need (\d+)-\d+ \(the key facts once each, in about 40-", probs_)
-        # owner 27 Dec: 59 of 60 words held a news for good (9 in 5 days) - up to 2 words short posts; the writer is still asked for the full length
-        if short_ and int(short_.group(1)) < int(short_.group(2)) - 2 and not is_power_cut(row):      # owner 14 Dec: a small power cut's voice is short by design
+        # owner 27 Dec: 59 of 60 words held a news for good (9 in 5 days); owner 29 Dec: up to 10% short posts (54 of 60) - the writer is still asked
+        # for the full length by the free models, never by a paid call (research_free/mend.py SHORT_OK)
+        if short_ and int(short_.group(1)) < 0.9 * int(short_.group(2)) and not is_power_cut(row):      # owner 14 Dec: a small power cut's voice is short by design
             return f"held: voice script too short ({short_.group(1)} words, needs {short_.group(2)}+ for 40-45 s) - rewritten with every key fact"
         facts_ = [p.strip() for p in probs_.split("; ") if re.search(r"fact-check|numbers not found|not grounded|invented|made up|wrong|contradict", p, re.I)]      # owner 2 Nov: "caption misses facts" is a missing detail, not a wrong fact - it posts
         # owner 3 Nov: a "fact-check:" flag about cut-off text, line length or word count is formatting, not a wrong fact - it posts
