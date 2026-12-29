@@ -4073,6 +4073,20 @@ def run_story_page(row, page):
                 spec["date"] = chip_date(row)
         except Exception as e:
             log("Tamil proofread failed (posting goes on):", str(e)[:120])
+        try:      # owner 29 Dec: the second fact check and the proofread changed the text - it is compared with its article once more (sourcematch.py)
+            import sourcematch
+            wrong = [] if "backend owner text" in str(row.get("notes") or "").lower() else sourcematch.last(row, log)
+            if row.get("slides_spec"):
+                spec = json.loads(row["slides_spec"])
+                _digits_in_spec(spec)
+                spec["date"] = chip_date(row)
+            if wrong:
+                log("not as in the article:", str(wrong)[:300])
+                if not DRY and os.environ.get("FACTGATE_HOLD", "1") != "0":
+                    PAGE = page
+                    return fail(row, "reel", "Fact check: could not correct " + "; ".join(wrong)[:700])
+        except Exception as e:
+            log("source match check failed (posting goes on):", str(e)[:120])
         try:
             if DRY:
                 raise RuntimeError("test run: not saved (the real run fact-checks first)")

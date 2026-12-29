@@ -115,7 +115,7 @@ def check(row):
             print("factgate: power-cut extras not applied:", str(e)[:100])
         text = cut_note(row, title, text, a.get("published", "") if isinstance(a, dict) else "") + text
         pub = (a.get("published") if isinstance(a, dict) else "") or row.get("published") or ""
-        probs = run.factcheck(d, {"title": title or row.get("headline_ta", ""), "text": text, "published": pub})
+        probs = run.factcheck(d, {"title": title or row.get("headline_ta", ""), "text": text, "published": pub, "url": url})
         probs = [p for p in probs if not any(w in p.lower() for w in SOFT)]
         return confirm(probs, title, text) if probs else []
     except Exception as e:
@@ -156,7 +156,7 @@ def confirm(probs, title, text):
 
 FIX = """You are a senior Tamil news editor. You get an ARTICLE, a DRAFT (JSON) and a list of CONFIRMED factual problems in the draft.
 Return the SAME JSON object (same keys, same structure) with ONLY those problems corrected: remove each invented detail, or change it to exactly what the ARTICLE says.
-Never add a fact that is not in the ARTICLE. Keep everything else unchanged, keep the closing follow sentence of reel_script, keep the slide character limits.
+Never add a fact that is not in the ARTICLE. An office, a release, an arrest, a case or an order is told only as the ARTICLE tells it. Keep everything else unchanged, keep the closing follow sentence of reel_script, keep the slide character limits.
 Output ONLY the JSON object."""
 
 
@@ -171,7 +171,15 @@ def fix(row, probs):
              "slides_spec": json.loads(row["slides_spec"]) if row.get("slides_spec") else "", "caption": row.get("caption", "")}
         note = cut_note(row, title, text, a.get("published", ""))
         text = note + text
-        user = "ARTICLE:\n" + title + "\n" + text[:6000] + "\n\nPROBLEMS:\n" + "\n".join(f"- {p}" for p in probs) + "\n\nDRAFT:\n" + json.dumps(d, ensure_ascii=False)
+        try:      # owner 29 Dec: this rewrite put நேற்று back into 37 posts of one week
+            import daynote
+            days = "" if note else daynote.day_lines(dict(a, published=a.get("published") or row.get("published") or "", url=row["source"].strip()))
+        except Exception:
+            days = ""
+        if not note and not re.search(r"மின்\s*(?:தடை|நிறுத்த)", f"{title} {d['tamil_headline']}"):      # a power cut keeps its 'நாளை (டிசம்பர் 30)'
+            days = (days + "\n" if days else "") + ("DAYS IN THE DRAFT: never write நேற்று, இன்று or நாளை. A day is written as its date (as the DAY WORDS "
+                                                     "line gives it) or it is left out.")
+        user = (days + "\n\n" if days else "") + "ARTICLE:\n" + title + "\n" + text[:6000] + "\n\nPROBLEMS:\n" + "\n".join(f"- {p}" for p in probs) + "\n\nDRAFT:\n" + json.dumps(d, ensure_ascii=False)
         for k in range(2):
             try:
                 r, m = llm.ask_json(FIX, user, light=True) if k == 0 else llm.ask_claude(FIX, user, max_tokens=5000)
@@ -184,7 +192,7 @@ def fix(row, probs):
                 r = keep_cut_lead(row, r)
             chk = {"tamil_headline": r.get("tamil_headline") or d["tamil_headline"], "reel_script": r["reel_script"],
                    "slides_spec": r["slides_spec"], "caption": _body(r.get("caption") or d["caption"])}
-            left = [p for p in run.factcheck(_cut_for_check(chk) if note else chk, {"title": title, "text": text, "published": a.get("published") or row.get("published") or ""}) if not any(w in p.lower() for w in SOFT)]
+            left = [p for p in run.factcheck(_cut_for_check(chk) if note else chk, {"title": title, "text": text, "published": a.get("published") or row.get("published") or "", "url": row["source"].strip()}) if not any(w in p.lower() for w in SOFT)]
             left = confirm(left, title, text) if left else []
             print(f"factgate fix by {m}: {len(left)} problems left")
             if not left:

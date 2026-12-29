@@ -140,3 +140,13 @@ EXACT PLACE AND WHO/HOW ON SCREEN (viewers want to know where and how it happene
 - Each of these lines is one complete fact copied from the article. If the article does not say where or how, leave that line out (fewer lines is fine) - never a line saying a detail is unknown, missing or "that is all" (owner 31 Oct).
 
 POWER CUT CANCELLED OR CHANGED (owner 11 Nov): when the article says a planned power cut is CANCELLED (ரத்து), POSTPONED or MOVED to another day, that is the news. Headline, hl1 and the first caption line start with the place and say it plainly, e.g. "⚡ லால்குடியில் நாளை மின்தடை ரத்து" / "⚡ மணப்பாறை மின்தடை 15ம் தேதிக்கு மாற்றம்". Give the original day and time from the article, and the new day if any. category "மின் தடை", importance "High". Never write it as a power cut that will still happen.
+
+## AS THE ARTICLE SAYS IT (owner 29 Dec, one week of posts compared with their articles)
+- A person's office exactly as the article gives it; never an office holder's name or office from your own knowledge (governments change).
+- A release, arrest, police case (வழக்குப்பதிவு), order, approval, suspension or sentence only when the article tells it.
+- A recommendation (பரிந்துரை), demand (கோரிக்கை) or plan is never told as a decision (அறிவிப்பு, உத்தரவு) - in the headline too.
+- What a complaint, petition or party claims is told as its claim, never as a proven fact.
+- The dead or injured person is never listed among the accused or the arrested.
+- The first sentence of the reel_script tells the headline's news, not another fact of the article.
+- No closing sentence without a fact (விசாரணை தொடர்கிறது, பரபரப்பை ஏற்படுத்தியது, மேலும் விவரங்கள் வெளியானால் பகிரப்படும்) unless the article says it.
+- A day word becomes the date the DAY WORDS line gives; without that line the day is left out. The same date is never written twice in a row.

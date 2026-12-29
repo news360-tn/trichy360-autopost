@@ -129,11 +129,18 @@ def trichy_url(url):
     return url_district(url) in DISTRICT_SLUGS
 
 
+DINAMANI_ELSEWHERE = ("thiruvallur|tiruvallur|chennai|kancheepuram|kanchipuram|chengalpattu|vellore|tiruvannamalai|villupuram|viluppuram|cuddalore|"
+                      "thanjavur|tiruvarur|thiruvarur|nagapattinam|mayiladuthurai|pudukkottai|sivagangai|ramanathapuram|virudhunagar|tirunelveli|"
+                      "tenkasi|thoothukudi|tuticorin|kanyakumari|nagercoil|theni|dindigul|dharmapuri|krishnagiri|nilgiris|perambalur|ariyalur|"
+                      "tirupathur|tirupattur|puducherry")
+
+
 def url_district(url):
     """the district a newspaper filed the article under, read from its link ('' when the link does not say)"""
     u = (url or "").lower()
     for pat in (r"district-news-([a-z]+)", r"/edition-[a-z]+/([a-z]+)/", r"dinakaran\.com/district/([a-z]+)[-_/]", r"tamil\.oneindia\.com/news/([a-z]+)/",
-                r"/districts?/([a-z]+)[-_/]", r"/news/district/([a-z]+)"):
+                r"/districts?/([a-z]+)[-_/]", r"/news/district/([a-z]+)",
+                r"dinamani\.com/(" + DINAMANI_ELSEWHERE + r")/\d{4}/"):      # owner 29 Dec: a lorry at Tiruttani came to Salem 360 (RN-1118)
         m = re.search(pat, u)
         if m:
             return m.group(1)

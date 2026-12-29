@@ -10,6 +10,15 @@ CUT_FORMAT = re.compile(r"sentence 1 \(one-line story\)|reel_script sentence 1 |
 CUT_VOICE = re.compile(r"sentence 1 \(one-line story\)|reel_script sentence 1 ")
 
 
+def _day_of(art):
+    """the day the article's day words are counted from (daynote.base)"""
+    try:
+        import daynote
+        return daynote.base(art)
+    except Exception:
+        return art.get("published")
+
+
 def _kind(e):
     m = CUT_FORMAT.match(str(e))
     return m.group(0) if m else ""
@@ -55,7 +64,7 @@ def settle(d, errs, art):
             print("place opening fixed:", V.fix_lead_places(d))
             errs = [e for e in errs if not str(e).startswith(V.LEAD_PREFIX)]
         if _is_cut(d):
-            errs = cut_left(d, errs, f"{art.get('text') or ''} {art.get('title') or ''}", art.get("published"))
+            errs = cut_left(d, errs, f"{art.get('text') or ''} {art.get('title') or ''}", _day_of(art))
     except Exception as e:
         print("draft not repaired by code:", str(e)[:120])
     return errs

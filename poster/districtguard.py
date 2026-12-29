@@ -70,7 +70,18 @@ ROAD = re.compile(r"[஀-௿]+(?:\s*[-–]\s*[஀-௿]+)*(?:\s+(?:பிரி�
 NEAR = re.compile(r"([஀-௿.]+)\s+(?:அருகே|அருகில்|அடுத்த)\s+([஀-௿.]{3,})")
 DATELINE = re.compile(r"^\s*[஀-௿ .]{2,30}\s*:\s*")
 # where a person comes from ("ராணிப்பேட்டை மாவட்டம், அரக்கோணம் பழனிப்பேட்டையைச் சேர்ந்தவர்") is not where the news happened
-HOME = re.compile(r"(?:(?![஀-௿]*(?:ில்|அருகே|அருகில்)[\s,])[஀-௿.]+[,\s]+){0,4}[஀-௿]+(?:ைச்|ைத்|ை)\s*சேர்ந்த[஀-௿]*")
+HOME = re.compile(r"(?:(?![஀-௿]*(?:ில்|அருகே|அருகில்)[\s,])[஀-௿.]+[,\s]+){0,4}[஀-௿]+(?:ைச்|ைத்|ை)\s*(?:சேர்|ச\u0bcb்)ந்த[஀-௿]*"
+                  # owner 29 Dec: where somebody was driving to or came from is no event place either ('கோயம்புத்தூர் நோக்கி சென்ற லாரி', Coimbatore RN-1496)
+                  r"|[஀-௿]+\s+நோக்கி|[஀-௿]+(?:லிருந்து|ில்\s+இருந்து|வில்\s+இருந்து)")
+# 'மதுரை வாலிபர் கைது' of the Theni page: the city is where the man lives (Madurai 360 told the Theni seizure as Madurai's)
+PERSON_OF = re.compile(r"[஀-௿]+\s+(?:வாலிபர்|இளைஞர்|பெண்|ஆண்|தம்பதி|வியாபாரி|முதியவர்|மூதாட்டி|மாணவர்|மாணவி|தொழிலாளி|டிரைவர்|ஓட்டுநர்|விவசாயி|நபர்|ரவுடி|பக்தர்)[஀-௿]*")
+
+
+def bare_lead(text):
+    """the first sentences without road names, people's homes and where somebody was driving to"""
+    t = lead_of(text).replace("\u0bc7\u0bbe", "\u0bcb")      # one way to write ோ
+    t = re.sub(r"[஀-௿]+\s+ரோட்ட[஀-௿]*", " ", ROAD.sub(" ", t))
+    return HOME.sub(" ", t)
 
 
 def dateline_elsewhere(url_district, title, text, ours, A=None):
@@ -83,9 +94,12 @@ def dateline_elsewhere(url_district, title, text, ours, A=None):
     if not m or own_place(ROAD.sub(" ", str(title or "")), A):
         return ""
     place = m.group(0).strip(" :\n")
-    if len(place.split()) > 3 or own_place(place, A) or own_place(HOME.sub(" ", ROAD.sub(" ", lead_of(str(text)[m.end():]))), A):
+    if len(place.split()) > 3 or own_place(place, A) or own_place(bare_lead(str(text)[m.end():]), A):
         return ""
-    return place if (url_district and url_district not in ours) or other_place(place, A) or outside_state(place) else ""
+    if (url_district and url_district not in ours) or other_place(place, A) or outside_state(place):
+        return place
+    # a town we do not know, with only other districts' places around it ('உளுந்தூர்பேட்டை: ... சென்னை ...', Coimbatore RN-1496)
+    return place if other_place(bare_lead(str(text)[m.end():]), A) else ""
 
 
 def outside_state(t):
@@ -139,7 +153,7 @@ def article_problem(url, title, text, ours, A=None):
     if away:
         return f"not this district's news (it happened at {away}; the headline names no place of ours)"
     if d and d not in ours:
-        if not own_place(ROAD.sub(" ", title), A) and not own_place(HOME.sub(" ", ROAD.sub(" ", lead)), A):
+        if not own_place(ROAD.sub(" ", title), A) and not own_place(bare_lead(text), A):
             return f"not this district's news (the source is filed under {d})"
     elif d in ours:
         dl = (DATELINE.search(lead) or [""])[0]

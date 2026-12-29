@@ -253,7 +253,7 @@ def happened_elsewhere(dist, url, text, own, other):
         return False
     if _first(m.group(0), own | {w for w in EVERYDAY_WORDS if w in {pcpages.modern_ta(t) for t in dist.towns}}) is not None:
         return False
-    if _first(g.HOME.sub(" ", g.ROAD.sub(" ", g.lead_of(text[m.end():]))), own) is not None:
+    if _first(g.bare_lead(text[m.end():]), own) is not None:
         return False
     return bool(allnews.url_district(url)) or _first(m.group(0), other) is not None or g.outside_state(m.group(0))
 
@@ -268,6 +268,10 @@ def relevant(dist, art):
     title, lead = road.sub(" சாலை", title), road.sub(" சாலை", text[:700])
     if "திருமங்கலம்" in title and re.search(r"சென்னை|அம்பத்தூர்|அண்ணா\s?நகர்|முகப்பேர்|கோயம்பேடு", title + " " + lead[:300]) and "மதுரை" not in title:
         return False      # owner 28 Dec: Chennai has a Thirumangalam too (a flyover of Chennai Corporation came up for Madurai 360)
+    import districtguard as g
+    ours = dist.url_ours(str(art.get("url") or "").lower())
+    if not ours:      # owner 29 Dec: filed under another district - our city in the headline is only somebody's home ('மதுரை வாலிபர் கைது' of Theni)
+        title = g.PERSON_OF.sub(" ", g.HOME.sub(" ", title))
     court = HIGH_COURT.search(title + " " + lead[:300])
     title, lead = COURT_NAME.sub(" ", title), COURT_NAME.sub(" ", lead)
     if _first(title, own) is not None:
@@ -276,6 +280,9 @@ def relevant(dist, art):
         return False
     if happened_elsewhere(dist, str(art.get("url") or ""), text, own, other):
         return False
+    body = g.DATELINE.sub("", lead, count=1)
+    if ours and _first(body, own) is None and any(re.search(re.escape(w) + r"\S{0,3}\s*மாவட்டம்", body) for w in other):
+        return False      # our page's dateline over an event of another district ('மதுரை: ... ஈரோடு மாவட்டம் பெருந்துறை ...')
     a, b = _first(lead, own), _first(lead, other)
     if a is not None:
         return b is None or a < b
@@ -549,6 +556,11 @@ HOW TO APPLY: a job, training, scheme, admission or exam news tells the official
 number and e-mail the article gives - the exact address and the numbers only in "details", in "reel" the portal by its Tamil name. Never guess one.
 SUICIDE or an attempt: say only that the person died (உயிரிழந்தார்) or is in hospital - never how (rope, fan, poison, train, fire), no place inside
 the house, no note, not in "details" either.
+AS THE ARTICLE SAYS IT: a person's office exactly as the article gives it, never an office holder's name from your own knowledge (governments change).
+A release, arrest, police case, order, approval or sentence only when the article tells it. A recommendation, demand or plan is never told as a
+decision; what a complaint or petition claims is told as its claim (என புகாரில் கூறப்பட்டுள்ளது). The dead or injured person is never listed among
+the accused. The first sentence tells the headline's news. No closing sentence without a fact (விசாரணை தொடர்கிறது, பரபரப்பை ஏற்படுத்தியது,
+மேலும் விவரங்கள் வெளியானால்) unless the article says it. When the event was in another district, say that place, not the person's home town.
 Return ONLY one JSON object with these keys:
 "tamil_headline": Tamil, one complete sentence, 6-12 words, the town / village first, ends with what happened
 "english_headline": English, one line
@@ -634,14 +646,19 @@ def draft(p, art):
     system = WRITE.format(label=p["label"], en=p["district_en"], ta=p["district_ta"])
     short = dict(art, text=str(art.get("text") or "")[:ARTICLE_CHARS])
     base = (f"TODAY (IST): {now:%A %d %B %Y}\nPUBLISHED: {art.get('published')}\nHEADLINE: {art['title']}\nARTICLE:\n{short['text']}")
+    try:      # owner 29 Dec: the date of each day word is told, never left to the model's counting
+        import daynote
+        base += "".join("\n\n" + x for x in [daynote.day_lines(art)] if x)
+    except Exception:
+        pass
     errs, best = [], None
     for attempt in (1, 2):
         user = base if not errs else base + "\n\nYOUR PREVIOUS ANSWER HAD THESE PROBLEMS, fix all:\n- " + "\n- ".join(errs[:8])
         d, model = ask_writer(system, user)
         d = build_draft(p, run._obj(d), f"{now:%d-%m-%Y}")
         scenes = d["scenes"]      # autofix keeps two
-        d = dict(run._norm(validate.autofix(d, published=art.get("published"))), scenes=scenes)
-        every = validate.validate(d, short["text"] + " " + art["title"], published=art.get("published")) + run.day_problems(d, art)
+        d = dict(run._norm(validate.autofix(d, published=run._day_of(art))), scenes=scenes)
+        every = validate.validate(d, short["text"] + " " + art["title"], published=run._day_of(art)) + run.day_problems(d, art)
         errs = blocking(every)
         if not errs:
             errs = real_problems(run.factcheck(d, short))

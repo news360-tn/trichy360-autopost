@@ -8,6 +8,9 @@ right news was held and rewritten up to three times (Namakkal RN-1436, RN-1521, 
   only_dates()    True when a fact-check problem is about nothing but such a date (it is dropped)
   fine()          True when the checker lists something and says itself that it is right ("... so no issue there")
   date_number()   True when a number of the draft is only the day of such a date (validate.py, poster/post.py: "numbers not found")
+  base()          owner 29 Dec: the day the article's day words are counted from. Dinamalar puts TOMORROW's paper on its site in the evening:
+                  its நேற்று is then the day of the upload itself (28 Dec 19:02: "நேற்று ... குறைதீர் கூட்டம்", the Monday meeting of the 28th;
+                  24 Dec 23:38: "இன்று கிறிஸ்துமஸ்"). Counted from the upload day, 15 posts of one week told a date one day too early.
 
 A date the article does not give stays a problem. The same file is in all 7 page repositories."""
 import datetime
@@ -45,6 +48,68 @@ def _pub(published):
         return None
 
 
+_NO_DATE = r"(?!\s*[,(]*\s*(?:" + "|".join(MONTHS_TA) + r"|ஜன|பிப்|ஏப்|ஆக|செப்|அக்|நவ|டிச|\d{1,2}\s*[./-]))"
+_PAST_WORD = re.compile(_L + r"(?:நேற்று\s*முன்\s*தின\w*|நேற்றைய|நேற்றிரவு|நேற்று)" + _R + _NO_DATE)
+_NOW_WORD = re.compile(_L + r"(?:இன்று|இன்றிரவு|நாளை)" + _R + r"(?!\s*வரை\s*சே)" + _NO_DATE)
+_TODAY_IS = re.compile(_L + r"இன்று\s*[,(]*\s*(?:" + "|".join(MONTHS_TA) + r"|டிச|ஜன|பிப்|ஏப்|ஆக|செப்|அக்|நவ)[ ,.]*(\d{1,2})")
+NEXT_PAPER, MAYBE_NEXT = (18, 30), (17, 0)      # from this hour the page is tomorrow's paper; between the two it can be either
+
+
+def _clock(published):
+    """(hour, minute) in IST of a published value, None when it has no time"""
+    s = str(published or "")
+    try:
+        t = datetime.datetime.fromisoformat(s.strip().replace("Z", "+00:00"))
+        if t.tzinfo is not None:
+            t = t.astimezone(datetime.timezone(datetime.timedelta(hours=5, minutes=30)))
+        elif len(s.strip()) <= 10:
+            return None
+        return t.hour, t.minute
+    except ValueError:
+        m = re.search(r"(?<!\d)(\d{2}):(\d{2})", s)
+        return (int(m.group(1)), int(m.group(2))) if m else None
+
+
+def base(art):
+    """the day (as text) from which நேற்று / இன்று / நாளை of this article are counted; '' when it cannot be known (the day word is then left
+    out, never guessed); the article's own published value in every other case"""
+    pub = str((art or {}).get("published") or "")
+    try:
+        if "dinamalar.com" not in str(art.get("url") or art.get("source") or ""):
+            return pub
+        at, day = _clock(pub), _pub(pub)
+        if not at or not day or at < MAYBE_NEXT:
+            return pub
+        text = f"{art.get('title') or ''}\n{art.get('text') or ''}".replace("\u200b", "")
+        if re.search(r"மின்\s*(?:தடை|நிறுத்த|வினியோக|விநியோக)", text[:600]):
+            return pub      # a power cut's day is found by its own code (poster/freshness.py cut_day)
+        past, now = _PAST_WORD.search(text), _NOW_WORD.search(text)
+        if not past and not now:
+            return pub
+        said = _TODAY_IS.search(text)
+        if not past and said:      # 'இன்று (டிச.,28)' stands in the same article: its other இன்று is that day
+            return pub if int(said.group(1)) == day.day else (day + datetime.timedelta(days=1)).isoformat()
+        return (day + datetime.timedelta(days=1)).isoformat() if at >= NEXT_PAPER else ""
+    except Exception:
+        return pub
+
+
+def day_lines(art):
+    """for the writer: the date of each day word of this article ('' when it has none)"""
+    try:
+        b, text = base(art), f"{art.get('title') or ''}\n{art.get('text') or ''}"
+        words = [w for w, _k, rx in DAY_WORDS if re.search(_L + "(?:" + rx + ")" + _R + _NO_DATE, text)]
+        if not words:
+            return ""
+        if not b:
+            return "DAY WORDS: which day the article's நேற்று is cannot be known - leave the day out, never write நேற்று and never guess a date."
+        day = _pub(b)
+        out = [f"{w} = {MONTHS_TA[d.month - 1]} {d.day}" for w, k, _rx in DAY_WORDS if w in words for d in [day + datetime.timedelta(days=k)]] if day else []
+        return "DAY WORDS OF THIS ARTICLE (write these dates, no other): " + "; ".join(out) if out else ""
+    except Exception:
+        return ""
+
+
 def _day(y, m, n):
     try:
         return datetime.date(y + (m - 1) // 12, (m - 1) % 12 + 1, n)
@@ -58,11 +123,13 @@ def resolved(article, published):
     if not pub:
         return []
     t, out = str(article or ""), []
-    left = t
+    left, late = t, (_clock(published) or (0, 0)) >= MAYBE_NEXT
     for word, k, rx in DAY_WORDS:
         rx = re.compile(_L + "(?:" + rx + ")" + _R)
         if rx.search(left):
             out.append((word, pub + datetime.timedelta(days=k)))
+            if late:      # an evening upload can be tomorrow's paper: that date is right too (never called "invented")
+                out.append((word, pub + datetime.timedelta(days=k + 1)))
             left = rx.sub(" ", left)
     for i, (ta, _en) in enumerate(WEEKDAYS):
         m = re.search(_L + "(" + ta + r"[\u0B80-\u0BFF]*?கிழமை)", t)

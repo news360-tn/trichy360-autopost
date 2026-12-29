@@ -299,7 +299,7 @@ _MON_ALL = "ஜனவரி|பிப்ரவரி|மார்ச்|ஏப�
 _MON_TA = _MON_ALL.split("|")
 _DW = re.compile(r"(?<![஀-௿])(?<!பிறந்த\s)(?<!நினைவு\s)(?<!பிறந்தநாள்\s)(நேற்று\s+முன்தினம்|நாளை\s+மறுநாள்|நேற்றிரவு|இன்றிரவு|நேற்று|இன்று|நாளை)(?![஀-௿])")
 _DW_K = {"நேற்று முன்தினம்": -2, "நாளை மறுநாள்": 2, "நேற்றிரவு": -1, "இன்றிரவு": 0, "நேற்று": -1, "இன்று": 0, "நாளை": 1}
-_DATE_NEAR = re.compile(r"(?:" + _MON_ALL + r"|ஜன\.|பிப்\.|ஏப்\.|ஆக\.|செப்\.|அக்\.|நவ\.|டிச\.)\s*\d{1,2}|\d{1,2}\s*(?:ஆம்|ம்)?\s*தேதி|\d{1,2}[./-]\d{1,2}[./-]\d{2,4}")
+_DATE_NEAR = re.compile(r"(?:" + _MON_ALL + r"|ஜன\.|பிப்\.|ஏப்\.|ஆக\.|செப்\.|அக்\.|நவ\.|டிச\.)[\s,.]*\d{1,2}|\d{1,2}\s*(?:ஆம்|ம்)?\s*தேதி|\d{1,2}[./-]\d{1,2}[./-]\d{2,4}")
 
 
 def _pub(published):
@@ -1163,6 +1163,11 @@ def validate(d, article, today_digits=("2026",), published=None):
     p += repeat_problems(_screen_texts(d))      # owner 14 Dec: doubled words
     p += relative_day_problems(d, article, published)      # owner 14 Dec: day words as dates
     p += article_fact_problems(d, article, published)      # owner 14 Dec: month / count must be in the article
+    try:      # owner 29 Dec: claims the article does not make (sourcematch.py: one week of posts compared with their articles)
+        import sourcematch
+        p += sourcematch.problems(d, article)
+    except Exception as e:
+        print("source match check skipped:", str(e)[:100])
     try:
         p += _lead_not_in_article(d, article, _place_rank())
     except Exception as e:

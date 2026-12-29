@@ -9,6 +9,15 @@ import llm, mend, sources
 from validate import autofix, validate
 
 
+def _day_of(art):
+    """owner 29 Dec: the day the article's நேற்று / இன்று / நாளை are counted from (daynote.base: an evening upload is tomorrow's paper)"""
+    try:
+        import daynote
+        return daynote.base(art)
+    except Exception:
+        return art.get("published")
+
+
 def day_problems(d, art):
     """owner 12 Dec (Kovai Minnal comparison): a draft written today from yesterday's paper must not copy its நாளை when that day is today"""
     try:
@@ -17,7 +26,7 @@ def day_problems(d, art):
         sp = d.get("slides_spec") or {}
         shown = [d.get("tamil_headline") or "", d.get("reel_script") or "", str(sp.get("hl1", "")), str(sp.get("hl2", ""))] + \
             [" ".join(map(str, s_.get("lines", []))) for s_ in (sp.get("slides") or []) if isinstance(s_, dict)]
-        why = freshness.tomorrow_is_late(shown, art.get("published") or "")
+        why = freshness.tomorrow_is_late(shown, _day_of(art) or art.get("published") or "")
     except Exception:
         return []
     return [f"day word wrong: the draft {why} - write the day as it is TODAY (இன்று / நாளை from today) together with the date"] if why else []
@@ -33,6 +42,11 @@ EXTRA = [""]      # extra instruction for one run (e.g. rewrite.py: the exact nu
 def prompt(art, today, errors=None):
     shots = "\n\n".join(f"EXAMPLE ARTICLE:\n{e['article']}\nEXAMPLE OUTPUT:\n{json.dumps(e['output'], ensure_ascii=False)}" for e in EX)
     u = f"{shots}\n\nTODAY (IST): {today}\n\nNOW WRITE THE OUTPUT FOR THIS ARTICLE (facts only from this text):\nHEADLINE: {art['title']}\nPUBLISHED: {art['published']}\nARTICLE:\n{art['text'][:6000]}"
+    try:      # owner 29 Dec: the date of each day word is told, never left to the model's counting
+        import daynote
+        u += "".join("\n\n" + x for x in [daynote.day_lines(art)] if x)
+    except Exception:
+        pass
     if EXTRA[0]:
         u += "\n\n" + EXTRA[0]
     if art.get("instruction"):      # owner 13 Dec: one story per cut day of a several-day power-cut notice (research_free/cutsplit.py)
@@ -130,7 +144,7 @@ def _soft(errs, keep):
 def judge(d, art, first=False):
     """every problem of a draft: our rules, the day words, then the fact check (only when nothing else is wrong). What our own code can put
     right is put right here (draftfix) - except on a news's first draft, whose writer is asked once itself"""
-    errors = validate(d, art["text"] + " " + art["title"], published=art.get("published")) + day_problems(d, art)
+    errors = validate(d, art["text"] + " " + art["title"], published=_day_of(art)) + day_problems(d, art)
     if first:      # owner 26 Dec: asked once, never a held story
         import viral
         errors += viral.copy_problems(d, art["text"]) + viral.child_problems(d, art["text"]) + viral.apply_problems(d, art["text"])
@@ -151,7 +165,7 @@ def mended(best, art, ask, tries, name="repair"):
             break
         try:
             d, model = mend.mend(best[0], best[2], art, ask)
-            d = _norm(autofix(_shape(d), published=art.get("published")))
+            d = _norm(autofix(_shape(d), published=_day_of(art)))
         except Exception as e:
             print(f"{name} not done:", str(e)[:120])
             if llm.claude_fatal(e) or "no free model answered" in str(e):
@@ -179,7 +193,7 @@ def write(art, today):
                 raise
             break
         try:
-            d = _norm(autofix(_shape(d), published=art.get("published")))
+            d = _norm(autofix(_shape(d), published=_day_of(art)))
         except Exception as e:
             print(f"attempt {attempt} {model}: {type(e).__name__}: {e}")
             continue
@@ -213,7 +227,7 @@ def write(art, today):
             else:
                 try:
                     d, model = llm.ask_claude(SYSTEM, prompt(art, today, best[2] if best else None), max_tokens=5000)
-                    d = _norm(autofix(_shape(d), published=art.get("published")))
+                    d = _norm(autofix(_shape(d), published=_day_of(art)))
                 except Exception as e:
                     claude_err = str(e)
                     print("claude rewrite failed:", str(e)[:150])
@@ -276,7 +290,7 @@ def write(art, today):
 
 CHECK = """You are a strict fact-checker for a Tamil local-news page. You get an ARTICLE and a DRAFT (JSON with Tamil text).
 Check EVERY claim in the draft's tamil_headline, reel_script, slides_spec and caption against the ARTICLE.
-Report a problem for each of these: a place, person role, number, amount, date, time or cause that is NOT in the article or differs from it; an invented detail; a sentence that is ungrammatical or has no clear meaning in Tamil; two different facts mixed into one sentence; an important fact of the article (who did what, where, result such as an arrest) that is missing from the reel_script; the home street or door number of an ACCUSED person told in the draft (only the town or area may be told); the name of a person under 18 told in a crime, accident, death or missing news.
+Report a problem for each of these: a place, person role, number, amount, date, time or cause that is NOT in the article or differs from it; an invented detail; a sentence that is ungrammatical or has no clear meaning in Tamil; two different facts mixed into one sentence; an important fact of the article (who did what, where, result such as an arrest) that is missing from the reel_script; the home street or door number of an ACCUSED person told in the draft (only the town or area may be told); the name of a person under 18 told in a crime, accident, death or missing news; an office or title of a person that differs from the article (a முதல்வர் told as துணை முதல்வர்), or the name of an office holder the article does not give; a release, arrest, police case, order, approval or sentence the article does not tell; a recommendation, demand, plan or advice told as a decision or an order; a claim of a complaint, petition or party told as a proven fact; the dead or injured person listed among the accused or the arrested; a headline whose news is not what the first sentence of the reel_script tells.
 NOT problems: a person's age or a family member's name / age that the draft leaves out (owner 12 Dec: only the main person, by name or role; an age only for a child or an elderly person - a WRONG age is still a problem), an accused person's home street, the name of a person under 18 or any name in a sexual-offence news that the draft leaves out, the name of an adult accused told as the article gives it, the official website, phone number or e-mail of a job / training / scheme / admission / exam news told as the article gives it (owner 29 Dec), the caption footer (the 📍 place | posting-date line, the Follow line, hashtags), the fixed closing sentence of reel_script that tells viewers to follow the "திருச்சி த்ரீ சிக்ஸ்டி" page, and wording choices such as மூதாட்டி for an elderly woman. The posting date is today's date, not a claim from the article.
 Return ONLY JSON: {"ok": true or false, "problems": ["short English description of each problem"]}. ok is true ONLY when the problems list is empty."""
 
@@ -289,7 +303,7 @@ def _cap_body(cap):
 def factcheck(d, art, claude=True):
     """independent second call: compares the draft with the article. Claude first when ANTHROPIC_API_KEY is set, else the free chain.
     Returns a list of problems."""
-    words, pub = f"{art.get('title') or ''} {art.get('text') or ''}", art.get("published")
+    words, pub = f"{art.get('title') or ''} {art.get('text') or ''}", _day_of(art)
     try:      # owner 27 Dec: our own rule turns நேற்று into its date - the checker is told which date that is
         import daynote
         dates = daynote.note(words, pub)
@@ -337,7 +351,7 @@ def proofread(best, art):
     try:
         fixed, m2 = llm.ask_json(PROOF, json.dumps(d, ensure_ascii=False), light=True)
         fixed = _shape(fixed)
-        e2 = validate(fixed, art["text"] + " " + art["title"], published=art.get("published"))
+        e2 = validate(fixed, art["text"] + " " + art["title"], published=_day_of(art))
         e2 = hl1_finished((fixed, m2, _soft(e2, False), att))[2]      # a headline that stays whole is no reason to reject the proofread
         if not e2 and not errors:
             e2 = factcheck(fixed, art)

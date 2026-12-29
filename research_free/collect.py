@@ -1446,6 +1446,11 @@ def file_story(art, res, errors_log, recent, scenes=None):
         d["english_headline"] = d.get("english_headline") or ""      # owner 29 Dec: a draft without it stopped the whole run (KeyError), every news after it was lost
     except Exception as e:
         return None, f"bad draft: {e}"
+    try:      # owner 29 Dec: day words, doubled dates, sentences the article does not have (sourcematch.py) - the last look before a story is filed
+        import sourcematch
+        sourcematch.put_right(d, art)
+    except Exception as e:
+        print("source match repairs skipped:", str(e)[:100])
     # owner 25 Oct: a draft is NOT rejected for length, word count or validator problems. It is rewritten by the models (free, then Claude),
     # and whatever is left goes out with the problems written in its verification note for the owner to see.
     # owner 29 Oct (RN-12): a draft whose words mostly do NOT come from a Tamil article is made up -> never filed (fake news rule).
