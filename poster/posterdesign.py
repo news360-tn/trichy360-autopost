@@ -4,6 +4,7 @@ The news decides the design, so two posters rarely look the same:
                 apply), voice (a demand, a statement), list (many short facts), photo (all other news)
   LAYOUTS       what a kind looks like: picture frame, headline style, how the points stand
   SCHEMES       which of our colours leads; it turns with the news number
+  one_page()    owner 29 Dec: the one page of a simple news - picture strip, headline banner and the points in two columns
 newsposter.py has the text rules and the switch; only page_html() and CSS here draw."""
 import html
 import itertools
@@ -23,7 +24,9 @@ SCHEMES = {
     "yellow": ("#FFE05A", "#FFC21A", K, W_, R, W_, K, "#3A2A14", "#C4121A", "#FFF7DA", K, "#3A2A14", W_),
     "white": ("#FFFFFF", "#F6EFE0", Y, K, R, W_, "#FFD84D", YD, "#C4121A", "#FFF6D6", R, RD, W_),
     "dark": ("#5E070C", "#2A0305", Y, K, W_, "#B50F16", R, RD, "#C4121A", "#FFF3C4", Y, YD, K),
+    "navy": ("#0B2A66", "#061B45", R, W_, Y, K, R, RD, "#B50F16", "#FFF3C4", R, RD, W_),      # the owner's own sample of 29 Dec, only on the one-page poster
 }
+ONE_PAGE = ("navy", "red", "dark", "yellow")      # the colours of the one-page poster, in turn
 # kind: (picture frames, headline styles, how the points stand, colours) - each list turns with the news number
 LAYOUTS = {
     "photo": (("paint", "slant"), ("strokes", "block"), ("card", "line"), ("red", "yellow", "white", "dark")),
@@ -161,6 +164,17 @@ CSS = """@font-face{font-family:Anek;src:url(%s);font-weight:100 800;font-stretc
 /* page 2, 3, 4 */
 .h2{position:relative;z-index:3;margin:26px 26px 0;display:flex;align-items:center;gap:20px;flex:none}.h2 img.g{height:92px;width:92px;border-radius:50%%;box-shadow:0 0 0 5px #FFD233}.h2 .pg{margin-left:auto;background:#fff;border:4px solid var(--h);color:#C4121A;border-radius:40px;font-size:35px;padding:9px 24px 0}
 .band{position:relative;z-index:1;flex:none;height:330px;margin:22px 26px -52px;border-radius:26px;overflow:hidden;box-shadow:0 0 0 6px #fff,0 8px 18px #0005}.band img.pic{width:100%%;height:100%%;object-fit:cover;object-position:50%% var(--oy,38%%)}
+/* one page: picture strip, banner, points in two columns */
+.o .ph::after{background:linear-gradient(#0008,#0000 34%%,#0000 66%%,var(--b1))}
+.o .bar1{position:absolute;z-index:5;left:20px;right:20px;top:18px;display:flex;align-items:center;gap:14px}.o .bar1 .g{height:84px;width:84px;border-radius:50%%;box-shadow:0 0 0 4px #FFD233,0 4px 12px #0007;flex:none}
+.o .bar1 .pl{align-self:center;margin:0;background:#A80D15;color:#fff;border-radius:16px;font-size:37px;padding:12px 22px 4px 12px}.o .bar1 .d{margin-left:auto;background:#fff;color:#B50F16;font-size:33px;line-height:1.2;font-weight:800;border-radius:16px;padding:12px 18px 4px;white-space:nowrap;box-shadow:0 4px 12px #0005}
+.o .tag{position:absolute;z-index:5;right:20px;top:112px;display:flex;gap:8px}.o .tag span{font-size:23px;line-height:1.2;background:#fffd;color:#17110a;border-radius:8px;padding:6px 11px 1px;white-space:nowrap;box-shadow:0 2px 7px #0005}
+.o .hd{margin:0 10px;padding:20px 40px 8px}.o .hd .l{color:var(--t1);text-shadow:0 4px 8px #0006}.o .hd .l.y{color:var(--ty)}.o .hd .jag{position:absolute;inset:0;z-index:-1;background:linear-gradient(#0000 0 55%%,#0004),var(--c1);filter:drop-shadow(0 6px 8px #0006);clip-path:polygon(0 4%%,3%% 0,97%% 2%%,100%% 7%%,98%% 20%%,100%% 33%%,98.4%% 47%%,100%% 60%%,98%% 74%%,100%% 88%%,97%% 100%%,3%% 98%%,0 93%%,2%% 80%%,0 67%%,1.6%% 53%%,0 40%%,2%% 26%%)}
+.o .strip{position:relative;z-index:2;flex:none;margin:12px 18px 0;background:linear-gradient(#FFE24D,#FFC91C);color:#17110a;border:5px solid #fff;border-radius:18px;display:flex;align-items:center;gap:14px;padding:5px 18px 0 12px;font-size:36px;line-height:1.2}.o .strip img{height:58px;flex:none}.o .strip .hot{color:#B50F16}.o .strip div{padding-top:6px}
+.o .facts{margin:12px 18px 0;gap:10px}.o .fc{border-top-width:7px;padding:8px 12px 1px 10px;border-radius:16px}.o .fc img{height:50px}.o .fc small{font-size:24px}
+.rows.duo{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:max-content;align-content:space-evenly;gap:10px;margin:12px 18px 12px}.rows.duo .row{border-radius:16px}.rows.duo .row.wide{grid-column:1/3}
+.rows.duo .ic{width:82px;border-radius:16px 0 0 16px}.rows.duo .ic img{width:58px;height:58px}.rows.duo .tx{padding:11px 12px 3px 13px;line-height:1.2}.rows.duo .hot{white-space:normal;font-size:1.04em}
+.o .ft{height:74px}
 .p.k .hd{margin-top:22px}.p.k .hd.block{padding:30px 30px 16px}.p.k .hd.box{padding:22px 20px 8px}"""
 
 # measures every page in the browser: letters get smaller until all fits; a page that would need too small letters is refused. The sticker never covers the headline
@@ -176,13 +190,51 @@ const ls=[...p.querySelectorAll('.hd .l,.pl')].map(box);let ok=false;for(const w
 for(let y=460;y>=206;y-=8){bu.style.top=y+'px';const b=box(bu);if(!ls.some(l=>b[0]<l[2]+4&&b[2]>l[0]-4&&b[1]<l[3]&&b[3]>l[1]+10)){ok=true;break}}if(ok)break}
 if(!ok)bu.style.display='none'}
 const fc=p.querySelector('.facts');if(fc){let k=37;while((fc.scrollWidth>fc.clientWidth+1||[...fc.querySelectorAll('b')].some(b=>b.offsetHeight>96))&&k>28){k-=1;fc.querySelectorAll('b').forEach(b=>b.style.fontSize=k+'px')}if(fc.scrollWidth>fc.clientWidth+1||[...fc.querySelectorAll('b')].some(b=>b.offsetHeight>110))bad.push('facts too long')}
-const r=p.querySelector('.rows'),grid=r.classList.contains('grid');
-const used=()=>{if(grid){let h=0,c=[...r.children],i=0;while(i<c.length){if(c[i].classList.contains('wide')||i+1>=c.length||c[i+1].classList.contains('wide')){h+=c[i].offsetHeight;i++}else{h+=Math.max(c[i].offsetHeight,c[i+1].offsetHeight);i+=2}h+=16}return h-16}return [...r.children].reduce((a,c)=>a+c.offsetHeight,0)+12*(r.children.length-1)};
+const r=p.querySelector('.rows'),duo=r.classList.contains('duo'),grid=duo||r.classList.contains('grid'),gap=duo?10:16;
+const used=()=>{if(grid){let h=0,c=[...r.children],i=0;while(i<c.length){if(c[i].classList.contains('wide')||i+1>=c.length||c[i+1].classList.contains('wide')){h+=c[i].offsetHeight;i++}else{h+=Math.max(c[i].offsetHeight,c[i+1].offsetHeight);i+=2}h+=gap}return h-gap}return [...r.children].reduce((a,c)=>a+c.offsetHeight,0)+12*(r.children.length-1)};
 const over=()=>used()>r.clientHeight+1||[...r.querySelectorAll('.tx')].some(t=>t.scrollWidth>t.clientWidth+1);
-let f=first?52:54;p.style.setProperty('--fs',f+'px');while(over()&&f>24){f-=1;p.style.setProperty('--fs',f+'px')}
+/* two columns: at every letter size the boxes are measured half and full width, and the order-keeping mix that needs the least height is taken */
+const mix=()=>{if(!duo)return;const c=[...r.children],hs=w=>{c.forEach(x=>x.classList.toggle('wide',w));return c.map(x=>x.querySelector('.tx').scrollWidth>x.querySelector('.tx').clientWidth+1?9999:x.offsetHeight)},F=hs(true),A=hs(false),B=[[0,[]]];
+for(let i=1;i<=c.length;i++){let b=[B[i-1][0]+F[i-1]+gap,[...B[i-1][1],1]];if(i>1){const v=B[i-2][0]+Math.max(A[i-2],A[i-1])+gap;if(v<=b[0])b=[v,[...B[i-2][1],0,0]]}B.push(b)}
+B[c.length][1].forEach((w,i)=>c[i].classList.toggle('wide',!!w))};
+let f=duo?46:first?52:54;p.style.setProperty('--fs',f+'px');mix();while(over()&&f>24){f-=1;p.style.setProperty('--fs',f+'px');mix()}
+if([...r.querySelectorAll('.row')].some(x=>{const a=x.getBoundingClientRect(),z=r.getBoundingClientRect(),t=(x.querySelector('.tx')||x).firstElementChild.getBoundingClientRect();return t.top<a.top-1||t.bottom>a.bottom+1||a.top<z.top-14||a.bottom>z.bottom+14}))bad.push('text cut off');
 const need=+p.dataset.need;if(over()||f<need)bad.push('text too small: '+f);p.dataset.fs=f;p.dataset.free=r.clientHeight-used();
 const hero=p.querySelector('.hero'),hd=p.querySelector('.hd');if(hero&&hd&&hd.offsetTop+hd.offsetHeight>1000)bad.push('headline too low')}
 return bad}"""
+
+
+def _duo(c, points, t):
+    """the points in two columns, each with its picture; which ones take the full width is measured in the page (FIT)"""
+    used, rows = set(c.setdefault("_used", [])), ""
+    for i, p in enumerate(points):
+        ic = t["icon_of"](p, used)
+        used.add(ic)
+        rows += f'<div class="row{" alt" if i % 2 else ""}"><div class="ic"><img src="{t["icon"](ic)}"></div><div class="tx"><div>{t["hot"](p)}</div></div></div>'
+    c["_used"], c["_no"] = list(used), c.get("_no", 0) + len(points)
+    return f'<div class="rows duo">{rows}</div>'
+
+
+def one_page(c, points, hero, need, t):
+    """a simple news on ONE page (owner 29 Dec, after his own sample): picture strip, headline banner, the second fact, date / time / phone, every point in two columns"""
+    n, draft = c["n"], c.get("draft")
+    sc = pick(ONE_PAGE, n)
+    b1, b2, c1, t1, c2, t2, i1, i2, h, alt, f1, f2, ft = SCHEMES[sc]
+    label, handle = PAGES.get(c["page"], PAGES["trichy"])
+    var = (f"--b1:{b1};--b2:{b2};--c1:{c1};--t1:{t1};--ty:{'#C4121A' if sc == 'dark' else '#FFE100'};--i1:{i1};--i2:{i2};--h:{h};--alt:{alt};--f1:{f1};--f2:{f2};--ft:{ft};--dot:{'#FFFFFF14' if sc in ('dark', 'navy') else '#D7191F33'}")
+    lines = t["split_head"](c["head"], 27)
+    has = [bool(re.search(r"\d", x)) for x in lines]
+    hot = has.index(True) if any(has) and not all(has) else (1 if len(lines) > 1 else 0)
+    size = round({1: 92, 2: 88, 3: 74, 4: 60}.get(len(lines), 56) * c.get("headsize", 1))
+    hd = '<div class="hd"><div class="jag"></div>' + "".join(f'<div class="l{" y" if i == hot else ""}" style="font-size:{size + (6 if i == hot else 0)}px"><span>{html.escape(x)}</span></div>' for i, x in enumerate(lines)) + "</div>"
+    pic = f'<img class="pic" src="{c["pic"]}">' if c.get("pic") and not draft else ("" if draft else t["scene"](c["scene"], n))
+    top = (f'<div class="bar1"><img class="g" src="{t["logo"](c["page"])}"><div class="pl"><img src="{t["icon"]("pin")}"><b>{html.escape(c.get("place") or label)}</b></div>' + (f'<div class="d">{html.escape(c["date"])}</div>' if c.get("date") else "") + "</div>")
+    tags = (f'<span>செய்தி: {html.escape(c["paper"])}</span>' if c.get("paper") else "") + ("<span>AI Illustration</span>" if c.get("ai") else "")
+    sub = f'<div class="strip"><img src="{t["icon"]("mega")}"><div>{t["hot"](c["sub"])}</div></div>' if c.get("sub") else ""
+    facts = _facts(c["facts"], t["icon"]) if c.get("facts") else ""
+    return (f'<div class="p o{" inv" if sc == "dark" else ""}" data-k="0" data-need="{need}" style="{var}"><div class="hero"><div class="ph" style="height:{hero}px;--oy:{c.get("oy", 38)}%">{pic}</div></div>{top}'
+            + (f'<div class="tag">{tags}</div>' if tags else "") + f'<div style="height:{hero - 34}px;flex:none"></div>{hd}{sub}{facts}{_duo(c, points, t)}'
+            f'<div class="ft">உள்ளூர் செய்திகளுக்கு <span>@{handle}</span> Follow செய்யுங்கள்</div></div>')
 
 
 def _facts(facts, icon):

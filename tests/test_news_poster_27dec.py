@@ -1,4 +1,4 @@
-"""owner 27-28 Dec: 30 news a day - 15-20 reels, the rest 1-4 page posters whose look follows the news; one switch in config.json (news_poster)"""
+"""owner 27-28 Dec: 30 news a day - 15-20 reels, the rest posters of 1 page (simple news) to 3 pages (owner 29 Dec) whose look follows the news; one switch in config.json (news_poster)"""
 import json, os, re, subprocess, sys
 from pathlib import Path
 
@@ -168,7 +168,7 @@ def test_the_look_follows_the_news():
                    ("விவசாயிகள் கோரிக்கை: நீர் திறக்க வேண்டும்", CAP.replace("ரூ.23.5 கோடி", "பெரிய"))):
         looks[np.content(h, cap)["layout"]] = h
     assert len(looks) >= 2 and set(looks) <= set(pd.LAYOUTS)
-    assert set(pd.SCHEMES) == {"red", "yellow", "white", "dark"}      # only the page colours
+    assert set(pd.SCHEMES) == {"red", "yellow", "white", "dark", "navy"} and set(pd.ONE_PAGE) <= set(pd.SCHEMES)      # only the page colours + the navy of the owner's sample
 
 
 def test_a_poster_is_recorded_like_a_reel_and_never_posted_twice():
@@ -241,4 +241,4 @@ def test_real_posters_are_drawn(tmp_path):
     for n, pic in (("721", None), ("713", None), ("725", np.photo(tmp_path / "p.jpg")[0]), ("729", np.photo(tmp_path / "p.jpg")[0])):
         d = json.loads((ROOT / "tests" / "data" / f"poster_RN-{n}.json").read_text(encoding="utf-8"))
         jpgs = np.render(dict(np.content(d["headline_ta"], d["caption"], "திருச்சி", np.date_of(d["caption"]), "RN-" + n, page=CONFIG["news_poster"]["pages"][0], paper="தினமலர்"), pic=pic, oy=.3, ai=True), tmp_path / n)
-        assert 1 <= len(jpgs) <= 4 and all(Image.open(j).size == (1080, 1440) for j in jpgs)
+        assert 1 <= len(jpgs) <= 3 and all(Image.open(j).size == (1080, 1440) for j in jpgs)

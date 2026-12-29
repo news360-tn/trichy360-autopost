@@ -1,4 +1,4 @@
-"""News posters (owner 27-28 Dec): of the day's 30 news 15-20 are reels and the rest are 1-4 page portrait posters (1080x1440, 3:4) with every key point.
+"""News posters (owner 27-28 Dec): of the day's 30 news 15-20 are reels and the rest are portrait posters (1080x1440, 3:4) with every key point: 1 page for a simple news, else 2 or 3 airy ones (owner 29 Dec).
 
 Everything hangs on ONE switch, config.json "news_poster": {"on": true/false}. Off = posting is exactly as before.
   wanted(...)                        which news is a poster (the news this page's viewers watch most stay reels)
@@ -120,7 +120,7 @@ def sentences(text):
         cur = f"{cur} {part}".strip()
         last = cur.split()[-1]
         core = last.rstrip(".").split(".")[-1].strip("(\"'“‘")
-        if last.endswith(".") and (core in _ABBR or last.rstrip(".") in _ABBR):
+        if last.endswith(".") and (core in _ABBR or last.rstrip(".") in _ABBR) or re.fullmatch(r"\(?\d{1,2}[.)]", cur):      # "1." alone = the number of a list line
             continue
         out.append(cur)
         cur = ""
@@ -534,9 +534,11 @@ def splits(points, most=4):
             for j in range(i + 1, len(points) - k + 2):
                 go(j, k - 1, acc + [points[i:j]])
         go(0, n, [])
-        share = lambda c: [tot * (.8 if k == 0 else 1) / (n - .2) for k in range(n)]      # page 1 also carries the picture and the big headline
-        opts.sort(key=lambda c: sum((size(x) - y) ** 2 for x, y in zip(c, share(c))))
-        out += opts[:3]
+        ways = []
+        for first in (.8, .4):      # page 1 also carries the picture and the big headline: a little less text there, or much less
+            share = [tot * (first if k == 0 else 1) / (n - 1 + first) for k in range(n)]
+            ways += sorted(opts, key=lambda c: sum((size(x) - y) ** 2 for x, y in zip(c, share)))[:3]
+        out += [c for i, c in enumerate(ways) if c not in ways[:i]]
     return out
 
 
@@ -564,11 +566,52 @@ def photo(path, w=1080):
     return "data:image/jpeg;base64," + base64.b64encode(b.getvalue()).decode(), max(8, min(70, oy))
 
 
+def faces(pic, w=540):
+    """[(top, bottom, size), ...] of the faces in the picture, as parts of its height; [] = none, or no face finder on this computer (kit/face.onnx = YuNet, MIT licence)"""
+    try:
+        import io
+        import cv2
+        import numpy
+        from PIL import Image
+        im = Image.open(io.BytesIO(base64.b64decode(pic.split(",", 1)[1]))).convert("RGB")
+        im = im.resize((w, round(im.height * w / im.width)))
+        found = cv2.FaceDetectorYN.create(str(HERE.parent / "kit" / "face.onnx"), "", im.size, .6).detect(numpy.array(im)[:, :, ::-1].copy())[1]
+        return [(float(f[1]) / im.height, float(f[1] + f[3]) / im.height, float(f[2] * f[3])) for f in (found if found is not None else [])]
+    except Exception:
+        return []
+
+
+def strip_oy(pic, hero, found, oy, cover=40):
+    """where the picture stands in a strip of this height (0-100 from the top): the heads stay whole and free of the logo line and the banner; without a face `oy`.
+    cover = how much of the strip the headline hides at the bottom"""
+    from PIL import Image
+    import io
+    if not found:
+        return oy
+    im = Image.open(io.BytesIO(base64.b64decode(pic.split(",", 1)[1])))
+    h = im.height * W / im.width
+    if h <= hero:
+        return 50
+    boxes = [((a - .3 * (b - a)) * h, (b + .1 * (b - a)) * h, s) for a, b, s in found]      # with the hair and the chin
+    mid = lambda y: y + 60 + (hero - 60 - cover) / 2      # the middle of the part that is seen
+    seen = lambda y: sum(s * max(0, min(b, y + hero - cover) - max(a, y + 8)) / (b - a) for a, b, s in boxes)
+    big = max(boxes, key=lambda x: x[2])
+    y = max(range(0, int(h - hero) + 1, 6), key=lambda y: (round(seen(y) / sum(x[2] for x in boxes), 2), -abs(mid(y) - (big[0] + big[1]) / 2)))
+    return round(100 * y / (h - hero), 1)
+
+
+BLANK = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'/%3E"      # stands for an icon while a layout is only measured
 TOOLS = {"icon": _uri, "icon_of": icon_of, "hot": _hot, "split_head": split_head, "logo": _logo}
 
 
+SIMPLE = (420, 5)      # at most this many letters and points = a simple news: one page
+ONE_PAGE = ((470, 40, 1), (420, 38, 1))      # its two-column page when the big design has no room: (picture height, smallest letters, headline size)
+# the pages of every other news, airy first: 2 pages, 3 pages, then the same with a little smaller letters; a very long one gets 3 full pages
+PAGES_SIZES = ((((690, 42, 1), (600, 41, 1), (500, 40, .92)), (2, 3)), (((600, 37, 1), (500, 36, .92)), (2, 3)), (((450, 32, .86), (380, 30, .78)), (3,)))
+
+
 def render(c, outdir, scale=1):
-    """[jpg, ...] - 1 to 4 pages; raises when a text would not fit or would be too small to read (the caller then makes the usual reel)"""
+    """[jpg, ...] - 1 page for a simple news, else 2 or 3; raises when a text would not fit or would be too small to read (the caller then makes the usual reel)"""
     from PIL import Image
     from playwright.sync_api import sync_playwright
     outdir = Path(outdir).resolve()
@@ -583,13 +626,20 @@ def render(c, outdir, scale=1):
             bad = ["no points"]
             letters = sum(map(len, c["points"]))
             sizes = lambda n: ((690, 38, 1), (600, 37, 1), (520, 36, .94), (450, 36, .86), (400, 36, .8)) if n == 1 else ((690, 38, 1), (600, 36, 1), (500, 35, .92))      # picture height, smallest letters, headline size
-            tries = [(size, parts) for n in range(1, 5) if letters <= (0, 640, 1450, 2300, 9999)[n] for size in sizes(n) for parts in splits(c["points"]) if len(parts) == n]
+            # owner 29 Dec: a SIMPLE news on one page; more text = 2 or 3 pages with big letters, never a crowded page ("very crowded on single post") and never a detail left out
+            simple = letters <= SIMPLE[0] and len(c["points"]) <= SIMPLE[1]
+            ways = [(size, parts, False) for size in sizes(1)[:3] for parts in splits(c["points"], 1)] + [(size, [c["points"]], True) for size in ONE_PAGE] if simple else []
+            ways += [(size, parts, False) for group, pages in PAGES_SIZES for n in pages for size in group for parts in splits(c["points"], 3) if len(parts) == n]
+            found = faces(c["pic"]) if c.get("pic") else []
             css = f"<!doctype html><meta charset=utf-8><style>{posterdesign.CSS % FONT.as_uri()}</style>"
 
-            def load(size, parts, draft, band=()):
+            def load(size, parts, one, draft, band=()):
                 hero, need, big = size
+                kit = dict(tools, icon=lambda k: BLANK, logo=lambda p: BLANK) if draft else tools
                 d = dict(c, _used=[], _no=0, draft=draft, headsize=big, band=band)
-                body = "".join(posterdesign.page_html(d, p, k, len(parts), hero, need, tools) for k, p in enumerate(parts))
+                if c.get("pic") and not draft:
+                    d["oy"] = strip_oy(c["pic"], hero, found, c.get("oy", 38), 40 if one else 170)
+                body = posterdesign.one_page(d, parts[0], hero, need, kit) if one else "".join(posterdesign.page_html(d, p, k, len(parts), hero, need, kit) for k, p in enumerate(parts))
                 if draft and g.url.endswith("poster.html"):
                     g.evaluate("h=>{document.body.innerHTML=h}", body)
                 else:
@@ -597,14 +647,14 @@ def render(c, outdir, scale=1):
                     g.goto(f.as_uri())
                 g.evaluate("()=>document.fonts.ready.then(()=>1)")
                 return g.evaluate(posterdesign.FIT)
-            for size, parts in tries:      # measured without the picture and the paint (fast), then drawn once in full
-                bad = load(size, parts, True)
+            for size, parts, one in ways:      # measured without the picture and the paint (fast), then drawn once in full
+                bad = load(size, parts, one, True)
                 if bad:
                     continue
                 band = g.evaluate("()=>[...document.querySelectorAll('.p')].filter(p=>p.dataset.k!='0'&&+p.dataset.free>320).map(p=>+p.dataset.k)") if c.get("pic") else []
-                bad = load(size, parts, False, band) if band else ["-"]
+                bad = load(size, parts, one, False, band) if band else ["-"]
                 if bad:
-                    bad = load(size, parts, False)
+                    bad = load(size, parts, one, False)
                 if not bad:
                     break
             if bad:
