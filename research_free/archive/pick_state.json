@@ -41,7 +41,8 @@
    "score": 13.36,
    "power_cut": true,
    "listed_at": "2026-12-29T09:55:20.378905+05:30",
-   "picked_at": "2026-12-29T09:57:18.131327+05:30"
+   "picked_at": "2026-12-29T09:57:18.131327+05:30",
+   "refused": "duplicate before write: every area is already filed for that day (RN-740)"
   },
   "C3158179": {
    "id": "C3158179",
@@ -55,7 +56,8 @@
    "power_cut": false,
    "late_listed": true,
    "listed_at": "2026-12-29T09:55:20.378905+05:30",
-   "picked_at": "2026-12-29T09:57:18.131333+05:30"
+   "picked_at": "2026-12-29T09:57:18.131333+05:30",
+   "posted": true
   },
   "C2d9405e": {
    "id": "C2d9405e",
@@ -69,7 +71,8 @@
    "power_cut": false,
    "late_listed": true,
    "listed_at": "2026-12-29T09:55:20.378905+05:30",
-   "picked_at": "2026-12-29T09:57:18.131336+05:30"
+   "picked_at": "2026-12-29T09:57:18.131336+05:30",
+   "posted": true
   },
   "C1165e01": {
    "id": "C1165e01",
@@ -82,7 +85,8 @@
    "score": 2.7,
    "power_cut": false,
    "listed_at": "2026-12-29T09:55:20.378905+05:30",
-   "picked_at": "2026-12-29T09:57:18.131339+05:30"
+   "picked_at": "2026-12-29T09:57:18.131339+05:30",
+   "posted": true
   }
  },
  "rounds": {
@@ -709,7 +713,10 @@
     "C2d9405e",
     "C3158179",
     "C4bd4d95"
-   ]
+   ],
+   "refused": {
+    "C4bd4d95": "duplicate before write: every area is already filed for that day (RN-740)"
+   }
   }
  },
  "retry": {
