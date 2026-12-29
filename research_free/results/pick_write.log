@@ -1,10 +1,18 @@
 held power cuts that never posted do not count as filed: ['RN-615', 'RN-619', 'RN-624']
-writing [N]: வெறும் 3.30 மணி நேரத்தில் திருச்சி.. டிச 31ல் சென்னை எழும்பூ
-writing [N]: 2027 ஜனவரி 1 முதல் தாம்பரம் - திருச்சி உள்பட 38 புதிய ரயில் 
+writing [N]: ‘பரிவர்த்தனை’ பஞ்சாயத்து | உள்குத்து உளவாளி
+writing [N]: ஜல்லிக்கட்டு காளைகளுக்கு தீவிர பயிற்சி
+writing [N]: அபூர்வ ராகங்களில் வியக்கச் செய்த ஜெயந்தி குமரேஷ் | இசை அரங்க
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
   "error": {
     "code": 429,
@@ -20,104 +28,152 @@ fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.5-flash
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
   "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.5-flash
-ok gemini/gemini-3-flash-preview (15s)
+    "code": 503,
+    "message": "This model is currently experiencing high d
+ok gemini/gemini-3-flash-preview (10s)
 attempt 1 gemini/gemini-3-flash-preview: 5 problems
-  caption needs 5 hashtags (Instagram max), has 6
-  numbers not found in the article: 8
-  not grounded: location 'சந்திப்பு' is not in the article
-  hl1 (the first headline on screen) must name the place 'திருச்சி சந்திப்பு', e.g. 'திருச்சி சந்திப்பு: ...' or 'திருச்சி சந்திப்பு-இல் ...' - viewers share news of their own area
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 06 ('இந்த வந்தே பாரத் சென்னை எழும்பூரிலிருந்து காலை 06:00 மணிக்கு'); 22 ('இந்த வந்தே பாரத் சென்னை எழும்பூரிலிருந்து காலை 06:00 மணிக்கு'); 09 ('இந்த வந்தே பாரத் சென்னை எழும்பூரிலிருந்து காலை 06:00 மணிக்கு'); 55 ('இந்த வந்தே பாரத் சென்னை எழும்பூரிலிருந்து காலை 06:00 மணிக்கு'); 15 ('மதுரையிலிருந்து பிற்பகல் 15:30 மணிக்குப் புறப்படும் வந்தே பா'); 16 ('மதுரையிலிருந்து பிற்பகல் 15:30 மணிக்குப் புறப்படும் வந்தே பா')
+  month 'நவம்பர்' is not in the article (and is not the article's day +-3) - write only dates the article gives
+  hl1 is 45 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  reel_script has 75 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  reel_script must tell how the story ENDED, as the article's last lines say ('ஜல்லிக்கட்டு காளைகளுக்கு தீவிர பயிற்சி') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): மருங்காபுரி ('இதேபோல், திருவெறும்பூா், துவாக்குடி, மணப்பாறை, மருங்காபுரி, '); துவாக்குடி ('இதேபோல், திருவெறும்பூா், துவாக்குடி, மணப்பாறை, மருங்காபுரி, '); வையம்பட்டி ('இதேபோல், திருவெறும்பூா், துவாக்குடி, மணப்பாறை, மருங்காபுரி, '); 3 ('பெரிய சூரியூா் ஜல்லிக்கட்டு மட்டுமின்றி அலங்காநல்லூா், அவனிய'); 35 ('பெரிய சூரியூா் ஜல்லிக்கட்டு மட்டுமின்றி அலங்காநல்லூா், அவனிய')
 ok gemini/gemini-3.1-flash-lite (2s)
-repair 1 gemini/gemini-3.1-flash-lite: 5 -> 2 problems
-  reel_script must end with exactly: மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 4 ('அதேபோல் தாம்பரத்தில் இருந்து திண்டுக்கல்லுக்கு 4 மணி நேரம் ம')
+repair 1 gemini/gemini-3.1-flash-lite: 5 -> 3 problems
+  reel_script has 59 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  reel_script must tell how the story ENDED, as the article's last lines say ('ஜல்லிக்கட்டு காளைகளுக்கு தீவிர பயிற்சி') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 3 ('பெரிய சூரியூா் ஜல்லிக்கட்டு மட்டுமின்றி அலங்காநல்லூா், அவனிய')
 ok gemini/gemini-3.1-flash-lite (1s)
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 0 problems
-repair 2 gemini/gemini-3.1-flash-lite: 2 -> 0 problems
-ok gemini/gemini-3-flash-preview (21s)
-attempt 1 gemini/gemini-3-flash-preview: 3 problems
-  sentence 1 (one-line story) has 15 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  caption needs 5 hashtags (Instagram max), has 6
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 62 ('65 ரயில்களின் வேகம் அதிகரிப்படும் என்றும் , பல்வேறு ரயில்களி'); 16780 ('அதன்படி நியூ ஜல்பைகுரி - நாகா்கோவில், திருச்சிக்கு வாராந்திர'); 95 ('அதன்படி நியூ ஜல்பைகுரி - நாகா்கோவில், திருச்சிக்கு வாராந்திர'); 16362 ('அதன்படி நியூ ஜல்பைகுரி - நாகா்கோவில், திருச்சிக்கு வாராந்திர'); 75 ('அதன்படி நியூ ஜல்பைகுரி - நாகா்கோவில், திருச்சிக்கு வாராந்திர'); 16352 ('அதன்படி நியூ ஜல்பைகுரி - நாகா்கோவில், திருச்சிக்கு வாராந்திர')
+repair 2 gemini/gemini-3.1-flash-lite: 3 -> 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 3 ('பெரிய சூரியூா் ஜல்லிக்கட்டு மட்டுமின்றி அலங்காநல்லூா், அவனிய')
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+switching away from gemini/gemini-3.5-flash for 3 min
+ok anthropic/claude-haiku-5-5 (paid call 1 of this run: in 6390, cached 0, cache write 0, out 1477)
+claude repair 1 anthropic/claude-haiku-5-5: 1 -> 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 3 ('பெரிய சூரியூா் ஜல்லிக்கட்டு மட்டுமின்றி அலங்காநல்லூா், அவனிய')
 ok gemini/gemini-3.1-flash-lite (2s)
-proofread rejected (1 problems)
-  post_to must be 'Trichy 360'
-viral: caption - சென்னை - மதுரை சிறப்பு வந்தே பாரத்: தாம்பரம் - திருச்சி பயணம் 3 மணி நேரம் 28 நிம
+proofread rejected (3 problems)
+  reel_script has 52 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  reel_script must tell how the story ENDED, as the article's last lines say ('ஜல்லிக்கட்டு காளைகளுக்கு தீவிர பயிற்சி') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 3 ('பெரிய சூரியூா் ஜல்லிக்கட்டு மட்டுமின்றி அலங்காநல்லூா், அவனிய'); 35 ('பெரிய சூரியூா் ஜல்லிக்கட்டு மட்டுமின்றி அலங்காநல்லூா், அவனிய'); 5 ('காளைகளுக்கு தினமும் நடைபயிற்சி, ஓட்டப்பயிற்சி, நீச்சல் பயிற்'); 6 ('காளைகளுக்கு தினமும் நடைபயிற்சி, ஓட்டப்பயிற்சி, நீச்சல் பயிற்')
+viral: caption - திருச்சி ஜல்லிக்கட்டு காளைகளுக்கு பயிற்சி: 2027-க்கான புதிய விதிகள்
 fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, plea
 dead for this round: gemini/gemini-3-flash-preview
-fail gemini/gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing h
-fail gemini/gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing h
 ok gemini/gemini-3.1-flash-lite (2s)
-bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261229-0837","first":"RN-745"}
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_gener
+bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261229-0957","first":"RN-747"}
 posting job started at once
-ok groq/qwen/qwen3.8-27b (2s)
-repair 1 groq/qwen/qwen3.8-27b: 3 -> 3 problems
-  reel_script has 52 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  reel_script sentence 1 (heard in the first 3 seconds) must name the place 'திருச்சி' and the news itself, e.g. 'திருச்சி-இல் ... 3 பேர் கைது.' - viewers decide in 3 seconds whether the news is about their area
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 175 ('அதன்படி நியூ ஜல்பைகுரி - நாகா்கோவில், திருச்சிக்கு வாராந்திர'); 16352 ('அதன்படி நியூ ஜல்பைகுரி - நாகா்கோவில், திருச்சிக்கு வாராந்திர'); 90 ('அதன்படி நியூ ஜல்பைகுரி - நாகா்கோவில், திருச்சிக்கு வாராந்திர'); 16752 ('அதன்படி நியூ ஜல்பைகுரி - நாகா்கோவில், திருச்சிக்கு வாராந்திர'); 11005 ('அதன்படி நியூ ஜல்பைகுரி - நாகா்கோவில், திருச்சிக்கு வாராந்திர'); 50 ('அதன்படி நியூ ஜல்பைகுரி - நாகா்கோவில், திருச்சிக்கு வாராந்திர')
-ok groq/openai/gpt-oss-120b (3s)
-repair 2 groq/openai/gpt-oss-120b: 3 -> 2 problems
-  reel_script has 59 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 16352 ('அதன்படி நியூ ஜல்பைகுரி - நாகா்கோவில், திருச்சிக்கு வாராந்திர'); 90 ('அதன்படி நியூ ஜல்பைகுரி - நாகா்கோவில், திருச்சிக்கு வாராந்திர'); 16752 ('அதன்படி நியூ ஜல்பைகுரி - நாகா்கோவில், திருச்சிக்கு வாராந்திர'); 11005 ('அதன்படி நியூ ஜல்பைகுரி - நாகா்கோவில், திருச்சிக்கு வாராந்திர'); 50 ('அதன்படி நியூ ஜல்பைகுரி - நாகா்கோவில், திருச்சிக்கு வாராந்திர'); 16339 ('அதன்படி நியூ ஜல்பைகுரி - நாகா்கோவில், திருச்சிக்கு வாராந்திர')
-ok anthropic/claude-haiku-5-5 (paid call 1 of this run: in 5441, cached 0, cache write 0, out 1544)
-claude repair 1 anthropic/claude-haiku-5-5: 3 -> 2 problems
-  reel_script sentence 1 (heard in the first 3 seconds) must name the place 'திருச்சி' and the news itself, e.g. 'திருச்சி-இல் ... 3 பேர் கைது.' - viewers decide in 3 seconds whether the news is about their area
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 62 ('65 ரயில்களின் வேகம் அதிகரிப்படும் என்றும் , பல்வேறு ரயில்களி'); 16780 ('அதன்படி நியூ ஜல்பைகுரி - நாகா்கோவில், திருச்சிக்கு வாராந்திர'); 16352 ('அதன்படி நியூ ஜல்பைகுரி - நாகா்கோவில், திருச்சிக்கு வாராந்திர'); 16752 ('அதன்படி நியூ ஜல்பைகுரி - நாகா்கோவில், திருச்சிக்கு வாராந்திர'); 11005 ('அதன்படி நியூ ஜல்பைகுரி - நாகா்கோவில், திருச்சிக்கு வாராந்திர'); 50 ('அதன்படி நியூ ஜல்பைகுரி - நாகா்கோவில், திருச்சிக்கு வாராந்திர')
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
-ok groq/openai/gpt-oss-120b (4s)
-proofread rejected (3 problems)
-  missing key: reel_script
-  missing key: caption
-  missing key: scenes
-viral: caption - திருச்சியில் இருந்து புதிய ரயில்கள்: ஜனவரி 1 முதல் 38 புதிய ரயில் சேவைகள் தொடக்க
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
-switching away from groq/openai/gpt-oss-120b for 3 min
-ok groq/qwen/qwen3.8-27b (2s)
+writing [N]: Trichy Power Cut: திருச்சியில் நாளை (30-12-2026) மின் தடை ஏற
+cut share: headline, English headline time, voice (owner form), caption, cover cat/loc, cover town hl1 - வையம்பட்டி பகுதியில் நாளை (டிசம்பர் 30) மின்தடை: காலை 10 மணி முதல் பிற்பகல் 3 மணி வரை
+ok gemini/gemini-3.5-flash (29s)
+attempt 1 gemini/gemini-3.5-flash: 1 problems
+  slides_spec.loc 'புரம் மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)
+ok gemini/gemini-3.1-flash-lite (2s)
+ok gemini/gemini-3.1-flash-lite (1s)
+factcheck by gemini/gemini-3.1-flash-lite: 0 problems
+repair 1 gemini/gemini-3.1-flash-lite: 1 -> 0 problems
+ok gemini/gemini-3.1-flash-lite (2s)
+ok gemini/gemini-3.1-flash-lite (0s)
+factcheck by gemini/gemini-3.1-flash-lite: 0 problems
+proofread by gemini/gemini-3.1-flash-lite: 0 problems
+viral: caption - புரம் மாவட்டத்தில் அரசு ஒப்பந்தங்களை ஒதுக்குவதில் அரசியல் பஞ்சாயத்து: எம்எல்ஏ உத
+ok gemini/gemini-3.1-flash-lite (2s)
 picture library: the private copy is used
+library check: nothing fits
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
-library check, gemini-3.1-flash-lite: ReadTimeout HTTPSConnectionPool(host='generativelang
-library check: lib_special_train_moving_1.jpg 85, tn_council_tax_01.jpg 40, tn_special_train_01.jpg 92
-opening check: th_train_2.jpg 85, th_train_3.jpg 82, th_train_4.jpg 80, th_train_1.jpg 85
+opening check: th_government_2.jpg 70, th_government_3.jpg 65, th_government_4.jpg 85
 imagegen: cloudflare black-forest-labs/flux-1-schnell 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like 
 imagegen: pollinations 402: {"success":false,"error":{"message":"This request needs $0.0020 available. One balance must cover it. Complete a Quest (https://enter.pollinations.ai/quests?ref=agent_low_balance_quests) or top up (ht
-imagegen: black-forest-labs/flux.2-klein-4b 422: {"detail":[{"type":"string_too_long","loc":["body","prompt"],"msg":"String should have at most 800 characters","input":"A wide shot of the Trichy Junction station platform from a sl
-image match: False The image shows a train station platform with passengers, but there is no evidence of a specific news event or announcem
-second try not made for '38 new train services including Trichy-T' (the first one is used): all image models failed: all image models failed: None
-images made: 3 for '38 new train services including Trichy-T'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261229-0838","first":"RN-746"}
+imagegen: black-forest-labs/flux.2-klein-4b 422: {"detail":[{"type":"string_too_long","loc":["body","prompt"],"msg":"String should have at most 800 characters","input":"A close-up shot focuses on a stack of official government con
+image match: False The image shows a stack of papers and a pen on a wooden desk inside an office, with no political events, controversy, or
+second try not made for 'Political controversy over government co' (the first one is used): all image models failed: all image models failed: None
+image match: False The image shows a group of men walking and riding scooters toward a building, not a political controversy or news event 
+second try not made for 'Political controversy over government co' (the first one is used): all image models failed: all image models failed: None
+images made: 3 for 'Political controversy over government co'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261229-0958","first":"RN-748"}
+fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, plea
+dead for this round: gemini/gemini-3-flash-preview
+ok gemini/gemini-3.1-flash-lite (3s)
+attempt 1 gemini/gemini-3.1-flash-lite: 3 problems
+  reel_script has 52 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  reel_script must tell how the story ENDED, as the article's last lines say ('இவர், 2026-ம் ஆண்​டுக்​கான மியூசிக் அகாட​மி​யின்​ ‘சங்​கீத கலாநி​தி’ விருது பெற தேர்​வு செய்​யப்​பட்​டுள்​ளார்​..குட்கா முறைகேடு வழக்கில் இருந்து சி.விஜயபாஸ்கர்') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
+  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+ok gemini/gemini-3.1-flash-lite (1s)
+repair 1 gemini/gemini-3.1-flash-lite: 3 -> 2 problems
+  reel_script has 51 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  reel_script must tell how the story ENDED, as the article's last lines say ('இவர், 2026-ம் ஆண்​டுக்​கான மியூசிக் அகாட​மி​யின்​ ‘சங்​கீத கலாநி​தி’ விருது பெற தேர்​வு செய்​யப்​பட்​டுள்​ளார்​..குட்கா முறைகேடு வழக்கில் இருந்து சி.விஜயபாஸ்கர்') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
+ok gemini/gemini-3.1-flash-lite (1s)
+repair 2 gemini/gemini-3.1-flash-lite: 2 -> 2 problems
+  reel_script has 58 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  reel_script must tell how the story ENDED, as the article's last lines say ('இவர், 2026-ம் ஆண்​டுக்​கான மியூசிக் அகாட​மி​யின்​ ‘சங்​கீத கலாநி​தி’ விருது பெற தேர்​வு செய்​யப்​பட்​டுள்​ளார்​..குட்கா முறைகேடு வழக்கில் இருந்து சி.விஜயபாஸ்கர்') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
+ok gemini/gemini-3.1-flash-lite (6s)
+attempt 2 gemini/gemini-3.1-flash-lite: 3 problems
+  reel_script has 54 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  reel_script must tell how the story ENDED, as the article's last lines say ('இவர், 2026-ம் ஆண்​டுக்​கான மியூசிக் அகாட​மி​யின்​ ‘சங்​கீத கலாநி​தி’ விருது பெற தேர்​வு செய்​யப்​பட்​டுள்​ளார்​..குட்கா முறைகேடு வழக்கில் இருந்து சி.விஜயபாஸ்கர்') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
+  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+ok gemini/gemini-3.1-flash-lite (2s)
+repair 1 gemini/gemini-3.1-flash-lite: 3 -> 2 problems
+  reel_script has 52 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  reel_script must tell how the story ENDED, as the article's last lines say ('இவர், 2026-ம் ஆண்​டுக்​கான மியூசிக் அகாட​மி​யின்​ ‘சங்​கீத கலாநி​தி’ விருது பெற தேர்​வு செய்​யப்​பட்​டுள்​ளார்​..குட்கா முறைகேடு வழக்கில் இருந்து சி.விஜயபாஸ்கர்') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
+ok gemini/gemini-3.1-flash-lite (3s)
+repair 2 gemini/gemini-3.1-flash-lite: 2 -> 3 problems
+  reel_script has 56 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  reel_script must tell how the story ENDED, as the article's last lines say ('இவர், 2026-ம் ஆண்​டுக்​கான மியூசிக் அகாட​மி​யின்​ ‘சங்​கீத கலாநி​தி’ விருது பெற தேர்​வு செய்​யப்​பட்​டுள்​ளார்​..குட்கா முறைகேடு வழக்கில் இருந்து சி.விஜயபாஸ்கர்') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
+  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+ok gemini/gemini-3.1-flash-lite (4s)
+attempt 3 gemini/gemini-3.1-flash-lite: 3 problems
+  reel_script has 50 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  reel_script must tell how the story ENDED, as the article's last lines say ('இவர், 2026-ம் ஆண்​டுக்​கான மியூசிக் அகாட​மி​யின்​ ‘சங்​கீத கலாநி​தி’ விருது பெற தேர்​வு செய்​யப்​பட்​டுள்​ளார்​..குட்கா முறைகேடு வழக்கில் இருந்து சி.விஜயபாஸ்கர்') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
+  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+ok gemini/gemini-3.1-flash-lite (1s)
+repair 1 gemini/gemini-3.1-flash-lite: 3 -> 2 problems
+  reel_script has 51 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  reel_script must tell how the story ENDED, as the article's last lines say ('இவர், 2026-ம் ஆண்​டுக்​கான மியூசிக் அகாட​மி​யின்​ ‘சங்​கீத கலாநி​தி’ விருது பெற தேர்​வு செய்​யப்​பட்​டுள்​ளார்​..குட்கா முறைகேடு வழக்கில் இருந்து சி.விஜயபாஸ்கர்') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
+fail gemini/gemini-3.1-flash-lite: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+ok gemini/gemini-3.1-flash-lite (1s)
+repair not done: the repair changed nothing
+ok anthropic/claude-haiku-5-5 (paid call 2 of this run: in 4761, cached 0, cache write 0, out 1274)
+claude repair 1 anthropic/claude-haiku-5-5: 2 -> 2 problems
+  reel_script must tell how the story ENDED, as the article's last lines say ('இவர், 2026-ம் ஆண்​டுக்​கான மியூசிக் அகாட​மி​யின்​ ‘சங்​கீத கலாநி​தி’ விருது பெற தேர்​வு செய்​யப்​பட்​டுள்​ளார்​..குட்கா முறைகேடு வழக்கில் இருந்து சி.விஜயபாஸ்கர்') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
+  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+fail gemini/gemini-3.1-flash-lite: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+ok gemini/gemini-3.1-flash-lite (2s)
+proofread by gemini/gemini-3.1-flash-lite: 2 problems
+viral: caption - சென்னை மியூசிக் அகாடமி இசை விழாவில் ஜெயந்தி குமரேஷின் சரஸ்வதி வீணை கச்சேரி
+ok gemini/gemini-3.1-flash-lite (2s)
+bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261229-1001","first":"RN-749"}
 earlier stories still waiting for images: []
 instagram check: 50 recent posts read from the page
 pick round: only the picked links are written (research_free/pick.py)
-manual link added: https://tamil.oneindia.com/news/chennai/38-new-train-services-from-jan-1-2027-including-tambaram-trichy-65-trains-to-run-faster-857047.html
-manual link added: https://tamil.oneindia.com/news/chennai/special-vande-bharat-train-between-chennai-egmore-and-madurai-on-dec-31-857049.html
-candidate filter: collected=2
-to write: 2 Trichy district candidates (max 2 stories)
-round: top 2 of 2 candidates
-candidates waiting: 2 Trichy; time left 79 min
-try (N) manual=True: https://tamil.oneindia.com/news/chennai/special-vande-bharat
-try (N) manual=True: https://tamil.oneindia.com/news/chennai/38-new-train-service
+manual link added: https://tamil.abplive.com/news/trichy/trichy-power-cut-30-12-2026-know-timings-areas-affected-by-power-shutdown-282935
+manual link added: https://www.hindutamil.in/news/tamilnadu/political-gossips-371
+manual link added: https://www.hindutamil.in/news/art/jayanthi-kumaresh-stuns-with-rare-ragas
+manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/29/intensive-training-for-jallikattu-bulls
+candidate filter: collected=4
+to write: 4 Trichy district candidates (max 4 stories)
+round: top 4 of 4 candidates
+candidates waiting: 4 Trichy; time left 79 min
+try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
+try (N) manual=True: https://www.hindutamil.in/news/art/jayanthi-kumaresh-stuns-w
+try (N) manual=True: https://www.hindutamil.in/news/tamilnadu/political-gossips-3
 auto images: 0 of 1 stories ({})
 posting job started at once
-auto images: 1 of 1 stories ({'fal-ai/flux/schnell': 1})
-candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 77 min
-filed: 2 Trichy district stories (target 2), reels only
+try (N) manual=True: https://tamil.abplive.com/news/trichy/trichy-power-cut-30-12
+NOT filed (N) Trichy Power Cut: திருச்சியில் நாளை (30-12-2026) ம: duplicate before write - every area is already filed for that day (RN-740)
+auto images: 1 of 1 stories ({'fal-ai/flux/schnell': 2})
+auto images: 0 of 1 stories ({'fal-ai/flux/schnell': 2})
+candidate loop ended: left 0, tried={'N': 4}, done={'N': 3}, time left 75 min
+filed: 3 Trichy district stories (target 4), reels only
 queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":2,"updated":0} 
-stories: 2
+All News sheet: {"ok":true,"added":4,"updated":0} 
+stories: 3

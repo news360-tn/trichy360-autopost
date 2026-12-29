@@ -3,178 +3,253 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://tamil.oneindia.com/news/chennai/38-new-train-services-from-jan-1-2027-including-tambaram-trichy-65-trains-to-run-faster-857047.html",
-  "manual link added: https://tamil.oneindia.com/news/chennai/special-vande-bharat-train-between-chennai-egmore-and-madurai-on-dec-31-857049.html",
-  "candidate filter: collected=2",
-  "to write: 2 Trichy district candidates (max 2 stories)",
-  "round: top 2 of 2 candidates",
-  "candidates waiting: 2 Trichy; time left 79 min",
-  "try (N) manual=True: https://tamil.oneindia.com/news/chennai/special-vande-bharat",
-  "try (N) manual=True: https://tamil.oneindia.com/news/chennai/38-new-train-service",
+  "manual link added: https://tamil.abplive.com/news/trichy/trichy-power-cut-30-12-2026-know-timings-areas-affected-by-power-shutdown-282935",
+  "manual link added: https://www.hindutamil.in/news/tamilnadu/political-gossips-371",
+  "manual link added: https://www.hindutamil.in/news/art/jayanthi-kumaresh-stuns-with-rare-ragas",
+  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/29/intensive-training-for-jallikattu-bulls",
+  "candidate filter: collected=4",
+  "to write: 4 Trichy district candidates (max 4 stories)",
+  "round: top 4 of 4 candidates",
+  "candidates waiting: 4 Trichy; time left 79 min",
+  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
+  "try (N) manual=True: https://www.hindutamil.in/news/art/jayanthi-kumaresh-stuns-w",
+  "try (N) manual=True: https://www.hindutamil.in/news/tamilnadu/political-gossips-3",
   "auto images: 0 of 1 stories ({})",
   "posting job started at once",
-  "auto images: 1 of 1 stories ({'fal-ai/flux/schnell': 1})",
-  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 77 min",
-  "filed: 2 Trichy district stories (target 2), reels only",
+  "try (N) manual=True: https://tamil.abplive.com/news/trichy/trichy-power-cut-30-12",
+  "NOT filed (N) Trichy Power Cut: திருச்சியில் நாளை (30-12-2026) ம: duplicate before write - every area is already filed for that day (RN-740)",
+  "auto images: 1 of 1 stories ({'fal-ai/flux/schnell': 2})",
+  "auto images: 0 of 1 stories ({'fal-ai/flux/schnell': 2})",
+  "candidate loop ended: left 0, tried={'N': 4}, done={'N': 3}, time left 75 min",
+  "filed: 3 Trichy district stories (target 4), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":2,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":4,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.5-flash",
-  "ok gemini/gemini-3-flash-preview (15s)",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "ok gemini/gemini-3-flash-preview (10s)",
   "ok gemini/gemini-3.1-flash-lite (2s)",
   "ok gemini/gemini-3.1-flash-lite (1s)",
-  "ok gemini/gemini-3.1-flash-lite (0s)",
-  "ok gemini/gemini-3-flash-preview (21s)",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "switching away from gemini/gemini-3.5-flash for 3 min",
+  "ok anthropic/claude-haiku-5-5 (paid call 1 of this run: in 6390, cached 0, cache write 0, out 1477)",
   "ok gemini/gemini-3.1-flash-lite (2s)",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
-  "fail gemini/gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing h",
-  "fail gemini/gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing h",
   "ok gemini/gemini-3.1-flash-lite (2s)",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
-  "ok groq/qwen/qwen3.8-27b (2s)",
-  "ok groq/openai/gpt-oss-120b (3s)",
-  "ok anthropic/claude-haiku-5-5 (paid call 1 of this run: in 5441, cached 0, cache write 0, out 1544)",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "ok groq/openai/gpt-oss-120b (4s)",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "switching away from groq/openai/gpt-oss-120b for 3 min",
-  "ok groq/qwen/qwen3.8-27b (2s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite"
+  "ok gemini/gemini-3.5-flash (29s)",
+  "ok gemini/gemini-3.1-flash-lite (2s)",
+  "ok gemini/gemini-3.1-flash-lite (1s)",
+  "ok gemini/gemini-3.1-flash-lite (2s)",
+  "ok gemini/gemini-3.1-flash-lite (0s)",
+  "ok gemini/gemini-3.1-flash-lite (2s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite",
+  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
+  "dead for this round: gemini/gemini-3-flash-preview",
+  "ok gemini/gemini-3.1-flash-lite (3s)",
+  "ok gemini/gemini-3.1-flash-lite (1s)",
+  "ok gemini/gemini-3.1-flash-lite (1s)",
+  "ok gemini/gemini-3.1-flash-lite (6s)",
+  "ok gemini/gemini-3.1-flash-lite (2s)",
+  "ok gemini/gemini-3.1-flash-lite (3s)",
+  "ok gemini/gemini-3.1-flash-lite (4s)",
+  "ok gemini/gemini-3.1-flash-lite (1s)",
+  "fail gemini/gemini-3.1-flash-lite: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "ok gemini/gemini-3.1-flash-lite (1s)",
+  "ok anthropic/claude-haiku-5-5 (paid call 2 of this run: in 4761, cached 0, cache write 0, out 1274)",
+  "fail gemini/gemini-3.1-flash-lite: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "ok gemini/gemini-3.1-flash-lite (2s)",
+  "ok gemini/gemini-3.1-flash-lite (2s)"
  ],
  "stories": [
   {
-   "tamil_headline": "சென்னை - மதுரை சிறப்பு வந்தே பாரத்: தாம்பரம் - திருச்சி பயணம் 3 மணி நேரம் 28 நிமிடங்களில்!",
-   "english_headline": "Special Vande Bharat between Chennai and Madurai: Trichy to Tambaram in 3 hours 28 mins",
-   "category": "Roads & Transport",
-   "location": "திருச்சி",
+   "tamil_headline": "திருச்சி ஜல்லிக்கட்டு காளைகளுக்கு பயிற்சி: 2027-க்கான புதிய விதிகள்",
+   "english_headline": "Jallikattu bull training in Trichy; TN government announces new 2027 guidelines",
+   "category": "Temples & Events",
+   "location": "பெரிய சூரியூர், திருச்சி",
    "importance": "High",
    "scope": "district",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "சிறப்பு ரயில்",
-    "loc": "திருச்சி",
-    "hl1": "திருச்சி: சென்னை - மதுரை சிறப்பு ரயில்",
-    "hl2": "டிசம்பர் 31-ல் இயக்கம்",
+    "cat": "ஜல்லிக்கட்டு",
+    "loc": "பெரிய சூரியூர், திருச்சி",
+    "hl1": "திருச்சியில் ஜல்லிக்கட்டு பயிற்சி",
+    "hl2": "2027-க்கான புதிய விதிகள்",
     "slides": [
      {
-      "title": "புத்தாண்டு சிறப்பு",
+      "title": "தீவிர பயிற்சி",
       "lines": [
-       "2027 ஆங்கிலப் புத்தாண்டுக்காக",
-       "டிசம்பர் 31 அன்று சிறப்பு ரயில்",
-       "சென்னை எழும்பூர் - மதுரை இடையே இயக்கம்"
+       "பொங்கல் பண்டிகையை முன்னிட்டு காளைகளுக்குப் பயிற்சி",
+       "பெரிய சூரியூர், மணப்பாறை பகுதிகளில் உற்சாகம்",
+       "நடைபயிற்சி, நீச்சல் பயிற்சிகள் அளிக்கப்படுகின்றன"
       ]
      },
      {
-      "title": "ரயில் நேரம்",
+      "title": "பராமரிப்பு செலவு",
       "lines": [
-       "சென்னையிலிருந்து காலை 06:00-க்குப் புறப்படும்",
-       "காலை 09:50 மணிக்குத் திருச்சி வரும்",
-       "மதியம் 12:10 மணிக்கு மதுரையை அடையும்"
+       "ஒரு காளைக்கு மாதம் ரூ.6,000 வரை செலவு",
+       "தினமும் 3 வேளை சத்தான உணவுகள் கட்டாயம்",
+       "காளைகளின் விலை ரூ.10 லட்சம் வரை உயர்வு"
       ]
      },
      {
-      "title": "மறுமார்க்கம்",
+      "title": "புதிய விதிகள்",
       "lines": [
-       "மதுரையிலிருந்து 15:30-க்குப் புறப்படும்",
-       "மாலை 17:20 மணிக்குத் திருச்சி வரும்",
-       "இரவு 21:45 மணிக்குச் சென்னை சென்றடையும்"
+       "30 நாட்களுக்கு முன்பே ஆன்லைனில் விண்ணப்பம்",
+       "காளைகள் 120 செ.மீ உயரத்திற்கு மேல் இருக்க வேண்டும்",
+       "18 வயதுக்கு மேற்பட்ட வீரர்களுக்கு மட்டுமே அனுமதி"
       ]
      },
      {
-      "title": "முன்பதிவு விவரம்",
+      "title": "பாதுகாப்பு",
       "lines": [
-       "முன்பதிவு இன்று டிசம்பர் 29 மதியம் 2-க்குத் தொடக்கம்",
-       "தாம்பரம் - திருச்சி பயணம் 3 மணி 28 நிமிடங்கள்",
-       "ஐஆர்சிடிசி இணையதளத்தில் முன்பதிவு செய்யலாம்"
+       "8 அடி உயர இரட்டைத் தடுப்பு வேலிகள் கட்டாயம்",
+       "5 கி.மீ சுற்றளவில் உள்ள கிணறுகளை மூட வேண்டும்",
+       "சிசிடிவி கேமரா கண்காணிப்பு அவசியம்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சியில் இருந்து தாம்பரம் செல்ல 3 மணி நேரம் 28 நிமிடங்கள் மட்டுமே. வரும் புத்தாண்டுக்காக, டிசம்பர் 31ஆம் தேதி சென்னை எழும்பூர் - மதுரை இடையே சிறப்பு வந்தே பாரத் ரயில் இயக்கப்படுகிறது. இதற்கான முன்பதிவு இன்று டிசம்பர் 29 மதியம் 2 மணிக்குத் தொடங்குகிறது. சென்னையிலிருந்து காலை 6 மணிக்குக் கிளம்பும் ரயில், காலை 9:50 மணிக்குத் திருச்சி வரும். மறுமார்க்கமாக மதுரையிலிருந்து மாலை 15:30 மணிக்குக் கிளம்பி, மாலை 17:20 மணிக்குத் திருச்சி வரும். கார் மற்றும் விமானப் பயணத்தை விட இது விரைவாக இருக்கும். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚄 சென்னை - மதுரை சிறப்பு வந்தே பாரத்: தாம்பரம் - திருச்சி பயணம் 3 மணி நேரம் 28 நிமிடங்களில்!\n🕒 ரயில் 06063 (சென்னை - மதுரை):\n🕒 ரயில் 06064 (மதுரை - சென்னை):\n🗓️ முன்பதிவு: இன்று (டிசம்பர் 29) மதியம் 2 மணிக்கு ஐஆர்சிடிசி (IRCTC) இணையதளத்தில் தொடங்குகிறது.\n\n📰 முழு விவரம்:\n2027 ஆங்கிலப் புத்தாண்டை முன்னிட்டு, தெற்கு ரயில்வே சார்பில் டிசம்பர் 31ஆம் தேதி சென்னை எழும்பூர் மற்றும் மதுரை இடையே சிறப்பு வந்தே பாரத் ரயில்கள் இயக்கப்படுகின்றன. தாம்பரம் - திருச்சி இடையேயான பயண நேரம் 3 மணி நேரம் 28 நிமிடங்கள். தாம்பரத்தில் இருந்து திண்டுக்கல்லுக்கு 4 மணி நேரம் 31 நிமிடங்கள் ஆகும்.\n\nசென்னையிலிருந்து காலை 06:00 மணிக்குப் புறப்பட்டு, தாம்பரத்திற்கு 06:20-க்கு வந்து 06:22-க்கு புறப்படும். திருச்சிக்கு 09:50-க்கு வந்து 09:55-க்கு புறப்படும். திண்டுக்கல்லுக்கு 10:53-க்கு வந்து 10:55-க்கு புறப்பட்டு, மதியம் 12:10 மணிக்கு மதுரையை அடையும்.\nமதுரையிலிருந்து 15:30 மணிக்குப் புறப்பட்டு, திண்டுக்கல்லுக்கு 16:13-க்கு வந்து 16:15-க்கு புறப்படும். திருச்சிக்கு 17:20-க்கு வந்து 17:25-க்கு புறப்படும். தாம்பரத்திற்கு 20:58-க்கு வந்து 21:00-க்கு புறப்பட்டு, இரவு 21:45 மணிக்குச் சென்னை எழும்பூரை அடையும்.\n✅ தாம்பரம் - திருச்சி இடையேயான பயண நேரம் 3 மணி நேரம் 28 நிமிடங்கள் மட்டுமே.\nSpecial Vande Bharat Chennai to Madurai via Trichy for New Year | Trichy news\n📍 திருச்சி | 29 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #VandeBharat #NewYear2027 #TrichyNews #திருச்சி",
-   "prompts": "A sleek blue and white Vande Bharat train pulls into the Trichy Railway Station platform, its modern aerodynamic nose prominent as it arrives to pick up passengers. The scene is set at the historic Trichy junction, characterized by its busy railway tracks and high-roofed platform architecture. Passengers are seen from behind, standing in an orderly queue on the platform, waiting for the doors to open. The train is the central focus, capturing the high-speed essence of the new service. The lighting is bright morning sun, casting sharp, vivid shadows on the concrete platform. The colours are rich, with the train's signature blue and white livery standing out against the earthy tones of the station. The shot is taken with a 35mm lens at eye level, ensuring the train dominates the frame. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail shot focuses on the modern, automatic sliding doors of the Vande Bharat train coach as they begin to open at the Trichy station platform. The crisp, clean lines of the train's exterior paintwork are visible, showcasing the high-tech design of the special service. In the background, the blurred silhouette of the station's iron pillars and the platform edge provide context without distracting from the main subject. The lighting is bright and even, highlighting the metallic finish of the train. The mood is efficient and professional, reflecting the speed and convenience of the new rail connection. The frame is tightly composed, placing the door mechanism in the centre to emphasize the modern technology being introduced to the route. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle view of the Trichy Railway Station platform shows the Vande Bharat train stationary, with passengers boarding from behind. The scene captures the scale of the station, with the long, sweeping curve of the platform and the overhead catenary wires stretching into the distance. The architecture of the station roof is visible, providing a distinct sense of place. The lighting is warm golden-hour light, creating a vibrant and inviting atmosphere as the train prepares for its journey toward Tambaram. The colours are vivid, with the train's blue and white colours contrasting against the grey platform and the clear deep-blue sky visible through the station roof. The camera is positioned at a slightly high angle to capture the full length of the train and the bustling platform activity. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://tamil.oneindia.com/news/chennai/special-vande-bharat-train-between-chennai-egmore-and-madurai-on-dec-31-857049.html",
-   "published": "2026-12-29T07:36:35+05:30",
-   "verification": "DRAFT (gemini/gemini-3.1-flash-lite) - fact-check: no problems found",
-   "note": "free-model draft gemini/gemini-3.1-flash-lite, 1 attempt(s), 0 validator problem(s)",
+   "reel_script": "திருச்சி மாவட்டத்தில் பொங்கல் ஜல்லிக்கட்டு போட்டிகளுக்காகக் காளைகளுக்குத் தீவிர பயிற்சி அளிக்கப்பட்டு வருகிறது. பெரிய சூரியூர், திருவெறும்பூர், மணப்பாறை பகுதிகளில் உரிமையாளர்கள் நடைபயிற்சி, நீச்சல் பயிற்சிகளை வழங்கி வருகின்றனர். ஒரு காளையின் பராமரிப்பிற்கு மாதம் 6 ஆயிரம் ரூபாய் வரை செலவிடப்படுகிறது. இதற்கிடையே 2027ஆம் ஆண்டு போட்டிகளுக்காகத் தமிழக அரசு புதிய கட்டுப்பாடுகளை விதித்துள்ளது. விதிகளை மீறினால் தகுதி நீக்கம் செய்யப்படும் என அரசு எச்சரித்துள்ளதுடன், மீறினால் போலீஸார் வழக்குப்பதிந்து நடவடிக்கை எடுக்க வேண்டும் எனத் தெரிவித்துள்ளது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🐂 திருச்சியில் ஜல்லிக்கட்டு காளைகளுக்கு தீவிர பயிற்சி - 2027-க்கான புதிய விதிகள் அறிவிப்பு!\n📍 இடம்: பெரிய சூரியூர், திருவெறும்பூர், துவாக்குடி, மணப்பாறை, மருங்காபுரி, லால்குடி, வையம்பட்டி, திருச்சி மாவட்டம்.\n💰 செலவு: ஒரு காளைக்கு மாதம் ரூ.5,000 - ரூ.6,000 வரை பராமரிப்பு செலவு.\nℹ️ புதிய விதிகள்: 30 நாட்களுக்கு முன் ஆன்லைன் விண்ணப்பம், 8 அடி உயர தடுப்பு வேலிகள், 120 செ.மீ உயரமுள்ள காளைகள் மட்டுமே அனுமதி.\n🔖 இந்த விவரங்களை Save செய்து வைத்துக்கொள்ளுங்கள்.\n\n📰 முழு விவரம்:\nபொங்கல் பண்டிகையை முன்னிட்டு திருச்சி மாவட்டத்தின் பெரிய சூரியூர், திருவெறும்பூர், துவாக்குடி, மணப்பாறை, மருங்காபுரி, லால்குடி, வையம்பட்டி உள்ளிட்ட பகுதிகளில் ஜல்லிக்கட்டு காளைகளுக்கு உரிமையாளர்கள் தீவிர பயிற்சி அளித்து வருகின்றனர். பெரிய சூரியூர் ஜல்லிக்கட்டு பிரசித்தி பெற்றது. பெரிய சூரியூர் மட்டுமின்றி அலங்காநல்லூர், அவனியாபுரம், பாலமேடு போட்டிகளிலும் பங்கேற்க காளைகள் தயாராகின்றன. நடைபயிற்சி, ஓட்டப்பயிற்சி மற்றும் நீச்சல் பயிற்சி என காளைகள் வாடிவாசலுக்கு தயாராகி வருகின்றன. ஒரு காளையின் பராமரிப்பிற்காக மாதம் 5 ஆயிரம் முதல் 6 ஆயிரம் ரூபாய் வரை செலவிடப்படுகிறது. தமிழகத்தில் 30 முதல் 35 ஆயிரம் காளைகள் வாடிவாசலுக்கு பழக்கப்படுகின்றன. 2027-ம் ஆண்டு முதல் ஜல்லிக்கட்டு நடத்தத் தமிழக அரசு புதிய கட்டுப்பாடுகளை அறிவித்துள்ளது. விதிகளை மீறினால் தகுதி நீக்கம் செய்யப்படும், அனுமதியின்றிப் போட்டிகள் நடத்தினாலோ அல்லது விலங்குகள் வதை தடுப்புச் சட்டத்தை மீறினாலோ போலீஸார் வழக்குப்பதிந்து நடவடிக்கை எடுக்க வேண்டும் எனத் தெரிவிக்கப்பட்டுள்ளது.\n\nTrichy Jallikattu bull training 2027 guidelines | Trichy news\n📍 Periya Suriyur, Trichy | 29 December 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Manapparai #Jallikattu #திருச்சி",
+   "prompts": "A muscular Jallikattu bull is being led through a dusty rural path by its owner during a training session in Periya Sooriyur, Trichy. The scene captures the bull in motion, showcasing its strength and the bond with the trainer. The background features the open, sun-drenched agricultural fields typical of the Trichy countryside, with lush green vegetation and palm trees under a clear, bright sky. The bull is the central subject, captured in a dynamic, powerful stance. The lighting is warm and golden, highlighting the texture of the animal's coat and the dust kicked up by its hooves. The image is shot with a professional DSLR at eye level, ensuring the bull is large and prominent in the frame, with rich, natural, and vivid colours. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail shot focuses on the bull's head and neck, showing the traditional decorative rope and the well-maintained, strong physique of the animal. The focus is sharp on the bull's eyes and horns, which are polished and ready for the upcoming Jallikattu season. The background is softly blurred, showing the rural landscape of Periya Sooriyur. The lighting is bright and crisp, emphasizing the healthy, well-fed condition of the bull. The shot is taken from a low angle to give the animal a majestic and imposing presence. The colours are vibrant, with the deep brown of the bull contrasting against the soft, earthy tones of the village environment, captured with high dynamic range and professional clarity. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle shot shows a group of trainers leading several Jallikattu bulls across a vast, open field in Periya Sooriyur, Trichy, during their daily exercise routine. The trainers are seen from behind, walking alongside the bulls, demonstrating the rigorous training process mentioned in the article. The landscape is expansive, featuring the characteristic Trichy rural terrain with distant trees and a wide horizon under a vast, bright blue sky. The scene is captured during the golden hour, casting long, soft shadows that add depth and drama to the composition. The image is framed to show the scale of the training activity, with the bulls and trainers positioned centrally, maintaining a professional, respectful, and vivid aesthetic with crisp, high-detail resolution. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/29/intensive-training-for-jallikattu-bulls",
+   "published": "2026-12-29T09:05:00+05:30",
+   "verification": "DRAFT (gemini/gemini-3.1-flash-lite + claude repair anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): 3 ('பெரிய சூரியூா் ஜல்லிக்கட்டு மட்டுமின்றி அலங்காநல்லூா், அவனிய')",
+   "note": "free-model draft gemini/gemini-3.1-flash-lite + claude repair anthropic/claude-haiku-5-5, 1 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "auto_images": true
   },
   {
-   "tamil_headline": "திருச்சியில் இருந்து புதிய ரயில்கள்: ஜனவரி 1 முதல் 38 புதிய ரயில் சேவைகள் தொடக்கம்",
-   "english_headline": "38 new train services including Trichy-Tambaram to start from Jan 1; 65 trains to run faster",
+   "tamil_headline": "புரம் மாவட்டத்தில் அரசு ஒப்பந்தங்களை ஒதுக்குவதில் அரசியல் பஞ்சாயத்து: எம்எல்ஏ உத்தரவால் பரபரப்பு",
+   "english_headline": "Political controversy over government contract allocations in Puram district between Trichy and Chennai",
    "category": "Government & Services",
-   "location": "Trichy Junction, Trichy district",
-   "importance": "High",
+   "location": "புரம்",
+   "importance": "Medium",
    "scope": "district",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "ரயில்வே செய்தி",
-    "loc": "திருச்சி",
-    "hl1": "திருச்சியில் புதிய ரயில் சேவைகள்",
-    "hl2": "ஜனவரி 1 முதல் 38 ரயில்கள்",
+    "cat": "அரசியல் செய்தி",
+    "loc": "புரம்",
+    "hl1": "புரம் மாவட்டத்தில் ஒப்பந்தப் பிரச்சனை",
+    "hl2": "எம்எல்ஏ-வின் புதிய உத்தரவு",
     "slides": [
      {
-      "title": "புதிய ரயில்கள்",
+      "title": "ஒப்பந்த உத்தரவு",
       "lines": [
-       "ஜனவரி 1 முதல் <b>38</b> புதிய ரயில் சேவைகள் தொடக்கம்",
-       "திருச்சி - தாம்பரம் இடையே புதிய ரயில்",
-       "திருச்சிக்கு வாராந்திர <b>அம்ரித் பாரத்</b> ரயில்"
+       "புரம் தொகுதி கனி கட்சி எம்எல்ஏ உத்தரவு",
+       "அரசு ஒப்பந்தங்கள் தனது கட்சியினருக்கே தரப்பட வேண்டும்",
+       "கூட்டணிக் கட்சியினருக்கு பணிகளை ஒதுக்கத் தடை"
       ]
      },
      {
-      "title": "வேகம் அதிகரிப்பு",
+      "title": "பேச்சுவார்த்தை",
       "lines": [
-       "<b>65</b> ரயில்களின் வேகம் அதிகரிக்கப்பட்டு நேரம் குறைப்பு",
-       "ராமேசுவரம் - தாம்பரம் பயணம் <b>35 நிமிடம்</b> குறையும்",
-       "<b>175</b> புதிய ரயில் நிறுத்தங்கள் சோதனை முறையில் அறிமுகம்"
+       "பாதிக்கப்பட்ட சீற்ற கட்சியினர் விசில் கட்சியிடம்",
+       "பஞ்சாயத்து செய்யச் சென்ற விசில் கட்சி நிர்வாகி",
+       "கனி எம்எல்ஏ-வுடன் பேச்சுவார்த்தை"
       ]
      },
      {
-      "title": "முக்கிய மாற்றங்கள்",
+      "title": "புதிய திருப்பம்",
       "lines": [
-       "<b>70</b> ரயில்களின் எண்கள் மாற்றப்பட்டுள்ளன",
-       "<b>25</b> இணை ரயில்களில் நவீன எல்எச்பி பெட்டிகள் இணைப்பு",
-       "எழும்பூர் - காரைக்கால் ரயில் வேளாங்கண்ணி வரை நீட்டிப்பு"
+       "சூரிய கட்சியில் உள்ள சகோதரருக்கு ஒப்பந்தம்",
+       "விசில் கட்சி நிர்வாகி தனியாக டீல் முடித்தாராம்",
+       "கூட்டணி மற்றும் விசில் கட்சியினர் அதிருப்தி"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "தெற்கு ரயில்வே 38 புதிய ரயில் சேவைகளை ஜனவரி 1 முதல் அறிவித்துள்ளது. அதில் திருச்சி - தாம்பரம் மற்றும் திருச்சிக்கு வாராந்திர அம்ரித் பாரத் ரயில்கள் அடங்கும். 65 ரயில்களின் வேகம் அதிகரிக்கப்பட்டு பயண நேரம் குறைக்கப்பட்டுள்ளது. ராமேசுவரம் - திருப்பதி ரயில் 95 நிமிடங்களும், ராமேசுவரம் - தாம்பரம் ரயில் 35 நிமிடங்களும் குறைக்கப்பட்டுள்ளன. 175 ரயில்கள் சோதனை முறையில் புதிய நிறுத்தங்களில் நிறுத்தப்படும். 70 ரயில்களின் எண்கள் மாற்றப்பட்டுள்ளன. 25 இணை விரைவு ரயில்கள் எல்எச்பி பெட்டிகளுக்கு மாற்றப்படவுள்ளன. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚂 திருச்சி - தாம்பரம் இடையே புதிய ரயில்கள்: ஜனவரி 1 முதல் 38 புதிய சேவைகள் தொடக்கம்!\n📍 இடம்: திருச்சி மற்றும் தெற்கு ரயில்வே மண்டலம்\n🗓️ நாள்: 2027 ஜனவரி 1 முதல்\nℹ️ மக்கள் கவனத்திற்கு: ரயில் எண்கள் மற்றும் நேர மாற்றங்களை அதிகாரப்பூர்வ இணையதளத்தில் சரிபார்த்துக்கொள்ளுங்கள்.\n\n📰 முழு விவரம்:\nதெற்கு ரயில்வே மண்டலத்தில் 2027 ஜனவரி 1 முதல் புதிய கால அட்டவணை அமலுக்கு வருகிறது. இதன்படி திருச்சி - தாம்பரம், திருச்சிக்கு வாராந்திர அம்ரித் பாரத் உட்பட 38 புதிய ரயில் சேவைகள் தொடங்கப்பட உள்ளன. 65 ரயில்களின் வேகம் அதிகரிக்கப்பட்டு பயண நேரம் குறைக்கப்பட்டுள்ளது. குறிப்பாக ராமேசுவரம் - தாம்பரம் ரயிலின் பயண நேரம் 35 நிமிடங்கள் குறையும். ராமேசுவரம் - திருப்பதி ரயில் 95 நிமிடங்களும், நாகர்கோவில் - எல்டிடி ரயில் 90 நிமிடங்களும் குறைக்கப்பட்டுள்ளன. வேளாங்கண்ணி - எர்ணாகுளம் (16362) ரயிலின் நேரம் 75 நிமிடங்கள் குறைக்கப்பட்டுள்ளது. மேலும் 175 புதிய நிறுத்தங்கள் சோதனை முறையில் அனுமதிக்கப்பட்டுள்ளன. 70 ரயில்களின் எண்கள் மாற்றப்பட்டுள்ளன. சென்னை எழும்பூர் - காரைக்கால் ரயில் வேளாங்கண்ணி வரை நீட்டிக்கப்படுகிறது. 25 இணை விரைவு ரயில்களில் நவீன எல்எச்பி பெட்டிகள் இணைக்கப்பட உள்ளன.\n\nNew trains from Trichy and Tambaram from Jan 1 | Trichy news\n📍 Trichy Junction, Trichy | 29 December 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Railway #NewTrain #திருச்சி",
-   "prompts": "A vibrant Indian Railways train, painted in the standard livery, stands stationary on the tracks at Trichy Junction, symbolizing the start of 38 new services. The scene is set on the main platform of the busy Trichy railway station, with the characteristic station architecture visible in the background. In the distance, a few passengers and railway staff in uniform are seen from behind, waiting or walking along the platform edge. The train's coaches are clearly visible, representing the new Amrit Bharat and express services mentioned in the news. The lighting is bright morning sun, casting sharp shadows on the platform, with a clear deep-blue sky above. The colors are vivid, with the train's paintwork contrasting against the grey concrete and the greenery of nearby trees. The camera is a professional DSLR at 35mm, eye-level, framing the train large and central to emphasize the new services. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail shot of a railway track junction at Trichy Junction, focusing on the steel rails and sleepers, symbolizing the infrastructure upgrade and speed increase for 65 trains. The view is low to the ground, highlighting the crisp detail of the metal and the gravel ballast. In the blurred background, the platform edge and a few distant figures of railway workers in khaki uniforms can be seen, indicating active maintenance or readiness. The lighting is warm golden-hour light, enhancing the metallic sheen of the tracks. The mood is optimistic and energetic, reflecting the positive news of faster travel. The camera uses a shallow depth of field to keep the tracks sharp while softening the background, ensuring the focus remains on the railway infrastructure that enables the new services. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of the Trichy Junction station platform from a slightly elevated angle, showing the length of the platform and the tracks. A train is visible in the distance, either arriving or departing, representing the increased frequency of services. The platform is populated with a few passengers seen from behind, carrying bags, and railway staff in uniform directing traffic. The station building's facade is visible in the background, with its distinct architectural style. The sky is bright and clear, with a few clouds, indicating a pleasant day. The colors are natural and rich, with the mix of passenger clothing and the station's structure creating a lively scene. The camera is a professional DSLR at 35mm, capturing the scale of the station and the activity associated with the new train schedule. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://tamil.oneindia.com/news/chennai/38-new-train-services-from-jan-1-2027-including-tambaram-trichy-65-trains-to-run-faster-857047.html",
-   "published": "2026-12-29T07:08:30+05:30",
-   "verification": "DRAFT (gemini/gemini-3-flash-preview + claude repair anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script sentence 1 (heard in the first 3 seconds) must name the place 'திருச்சி' and the news itself, e.g. 'திருச்சி-இல் ... 3 பேர் கைது.' - viewers decide in 3 seconds whether the news is about their area; caption misses facts of the article (put every one in 📰 முழு விவரம்): 62 ('65 ரயில்களின் வேகம் அதிகரிப்படும் என்றும் , பல்வேறு ரயில்களி'); 16780 ('அதன்படி நியூ ஜல்பைகுரி - நாகா்கோவில், திருச்சிக்கு வாராந்திர'); 16352 ('அதன்படி நியூ ஜல்பைகுரி - நாகா்கோவில், திருச்சிக்கு வாராந்திர'); 16752 ('அதன்படி நியூ ஜல்பைகுரி - நாகா்கோவில், திருச்சிக்கு வாராந்திர'); 11005 ('அதன்படி நியூ ஜல்பைகுரி - நாகா்கோவில், திருச்சிக்கு வாராந்திர'); 50 ('அதன்படி நியூ ஜல்பைகுரி - நாகா்கோவில், திருச்சிக்கு வாராந்திர')",
-   "note": "free-model draft gemini/gemini-3-flash-preview + claude repair anthropic/claude-haiku-5-5, 1 attempt(s), 2 validator problem(s)",
+   "reel_script": "சென்னை-திருச்சி இடையேயான புரம் மாவட்டத்தில் அரசு ஒப்பந்தங்கள் ஒதுக்குவதில் அரசியல் பரபரப்பு நிலவுகிறது. கனி கட்சி எம்எல்ஏ தனது கட்சியினருக்கே அரசு ஒப்பந்தங்களை வழங்க அதிகாரிகளுக்கு உத்தரவிட்டுள்ளார். இதனால் ஆளும் கூட்டணி கட்சியினர் பணிகளைப் பெற முடியாமல் தவித்து வந்தனர். இந்நிலையில், பஞ்சாயத்து செய்யச் சென்ற விசில் கட்சி நிர்வாகி, சூரிய கட்சியில் உள்ள தனது சகோதரருக்கு ஒப்பந்தங்களைப் பெற்றுத் தந்து டீல் முடித்துள்ளார். இதனால் கூட்டணி கட்சியினரும் விசில் கட்சியினரும் கடும் அதிருப்தியில் உள்ளனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🏛️ புரம் மாவட்டத்தில் அரசு ஒப்பந்தங்கள் ஒதுக்குவதில் அரசியல் பஞ்சாயத்து!\n📍 இடம்: புரம், தமிழ்நாடு\n🗓️ நாள்: 29 டிசம்பர் 2026\n\n📰 முழு விவரம்:\nசென்னை - திருச்சி இடையே உள்ள புரம் மாவட்டத்தின் கனி கட்சி எம்எல்ஏ, தனது தொகுதி அரசு ஒப்பந்தங்கள் அனைத்தும் தனது கட்சியினருக்கே வழங்கப்பட வேண்டும் என அதிகாரிகளுக்கு உத்தரவிட்டுள்ளார். இதனால் ஆளும் கூட்டணி கட்சியினர் பணிகளைப் பெற முடியாமல் தவித்தனர். இதற்கிடையே, பஞ்சாயத்து செய்யச் சென்ற விசில் கட்சி நிர்வாகி, சூரிய கட்சியில் உள்ள தனது சகோதரருக்கு ஒப்பந்தங்களைப் பெற்றுத் தந்து டீல் முடித்துள்ளதாகக் கூறப்படுகிறது. இதனால் கூட்டணி கட்சியினரும் விசில் கட்சியினரும் கடும் அதிருப்தியில் உள்ளனர்.\n\nPuram district government tender political issue | Trichy news\n📍 Puram, Trichy region | 29 December 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Puram #TrichyNews #திருச்சி",
+   "prompts": "A government official sits at a large wooden desk in a government office in Puram, reviewing stacks of contract files and documents while a group of men in white shirts and dhotis stand at a distance from behind, observing the process. The office features high ceilings, traditional colonial-style architecture with large windows, and ceiling fans. The scene is captured in bright, natural daylight, highlighting the crisp textures of the paper files and the polished wooden furniture. The mood is serious and formal, with a focus on the bureaucratic nature of the event. The camera is at eye level, using a 35mm lens to keep the desk and files in the center of the frame, ensuring no faces are visible. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up shot focuses on a stack of official government contract documents and files resting on a mahogany table, with a fountain pen placed neatly on top. The background is slightly blurred, showing the interior of a government office with cream-colored walls and a glimpse of a wooden chair. The lighting is soft and directional, creating subtle shadows that emphasize the texture of the paper and the grain of the wood. The image is vivid and sharp, conveying a sense of administrative authority and secrecy. The camera is positioned at a slightly high angle to capture the documents clearly in the center, maintaining a professional and neutral tone. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle shot of the exterior of the government office building in Puram, showing the entrance with its stone pillars and arched doorways. Several men in formal attire are seen from behind, walking toward the entrance, while a few parked two-wheelers are visible in the foreground. The architecture reflects the typical government office style found in the Trichy region, with a clean, paved courtyard. The scene is set during the bright morning sun, casting long, clear shadows across the ground. The colors are natural and rich, with the white of the shirts contrasting against the stone walls. The camera is at eye level, framing the building centrally to establish the location of the political controversy. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.hindutamil.in/news/tamilnadu/political-gossips-371",
+   "published": "2026-12-29T02:19:08Z",
+   "verification": "DRAFT (gemini/gemini-3.5-flash + repair gemini/gemini-3.1-flash-lite + proofread gemini/gemini-3.1-flash-lite) - fact-check: no problems found",
+   "note": "free-model draft gemini/gemini-3.5-flash + repair gemini/gemini-3.1-flash-lite + proofread gemini/gemini-3.1-flash-lite, 1 attempt(s), 0 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261229/57fbbf4398ebf5ad.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261229/96df5eba0ae196eb.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261229/d2758463a7405a89.jpg#ai"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261229/4332a55025124086.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261229/eed3b09ec07b2b3f.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261229/d84f5a22e39b9a48.jpg#ai"
    ]
+  },
+  {
+   "tamil_headline": "சென்னை மியூசிக் அகாடமி இசை விழாவில் ஜெயந்தி குமரேஷின் சரஸ்வதி வீணை கச்சேரி",
+   "english_headline": "Jayanthi Kumaresh performs Saraswati Veena concert at Chennai Music Academy's 100th festival",
+   "category": "Temples & Events",
+   "location": "Chennai, Tamil Nadu",
+   "importance": "Low",
+   "scope": "local",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "இசை நிகழ்ச்சி",
+    "loc": "சென்னை",
+    "hl1": "சென்னை: மியூசிக் அகாடமியில் வீணை கச்சேரி",
+    "hl2": "ஜெயந்தி குமரேஷ் இசை விருந்து",
+    "slides": [
+     {
+      "title": "இசை விழா",
+      "lines": [
+       "சென்னை மியூசிக் அகாடமியின் 100-வது இசை விழா",
+       "ஜெயந்தி குமரேஷின் சரஸ்வதி வீணை கச்சேரி",
+       "திருச்சி எஸ்.கிருஷ்ணசாமி கடம் வாசித்தார்"
+      ]
+     },
+     {
+      "title": "சிறப்பம்சங்கள்",
+      "lines": [
+       "கமாஸ் ராக வர்ணத்துடன் கச்சேரி தொடக்கம்",
+       "பூர்வி கல்யாணி ராகத்தில் ராகம் தானம் பல்லவி",
+       "பாரதிதாசன் மற்றும் லால்குடி ஜெயராமன் பாடல்கள்"
+      ]
+     },
+     {
+      "title": "விருது",
+      "lines": [
+       "2026-ம் ஆண்டுக்கான சங்கீத கலாநிதி விருது",
+       "ஜெயந்தி குமரேஷ் விருது பெற தேர்வு",
+       "வீணை ஆராய்ச்சியில் முனைவர் பட்டம் பெற்றவர்"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "சென்னை மியூசிக் அகாடமியின் 100-வது இசை விழாவில், வீணை கலைஞர் ஜெயந்தி குமரேஷின் சரஸ்வதி வீணை கச்சேரி கோலாகலமாக நடைபெற்றது. இதில் கே.யு.ஜெயச்சந்திர ராவ் மிருதங்கத்திலும், திருச்சி எஸ்.கிருஷ்ணசாமி கடத்திலும் பக்கபலமாக இருந்தனர். கமாஸ் ராக வர்ணத்துடன் தொடங்கிய கச்சேரி, பூர்வி கல்யாணி ராகத்தில் ராகம் தானம் பல்லவியுடன் சிறப்பாக அமைந்தது. இதையடுத்து பாரதிதாசன் மற்றும் லால்குடி ஜி.ஜெயராமன் பாடல்களுடன் கச்சேரி நிறைவடைந்தது. இந்நிலையில், 2026-ம் ஆண்டுக்கான சங்கீத கலாநிதி விருது பெற ஜெயந்தி குமரேஷ் தேர்வு செய்யப்பட்டுள்ளார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "வீணை இசை மழையில் சென்னை மியூசிக் அகாடமி 🎶\n\n📰 முழு விவரம்:\nசென்னை மியூசிக் அகாடமியின் 100-வது இசை விழாவில், வீணை கலைஞர் ஜெயந்தி குமரேஷின் சரஸ்வதி வீணை கச்சேரி நடைபெற்றது. மிருதங்கத்தில் கே.யு.ஜெயச்சந்திர ராவும், கடத்தில் திருச்சி எஸ்.கிருஷ்ணசாமியும் பக்கபலமாக இருந்தனர். கமாஸ் ராக வர்ணத்துடன் தொடங்கிய கச்சேரியில், அமிர்தவர்ஷினி, நாடகுறிஞ்சி, நீதிமதி மற்றும் சிம்மவாஹினி ராக கீர்த்தனைகள் வாசிக்கப்பட்டன. ராகம் தானம் பல்லவிக்கு பூர்வி கல்யாணி ராகம் தேர்ந்தெடுக்கப்பட்டது. பாரதிதாசனின் தேஷ் ராகப் பாடல் மற்றும் லால்குடி ஜி.ஜெயராமனின் தில்லானாவுடன் கச்சேரி நிறைவு பெற்றது. 2026-ம் ஆண்டுக்கான மியூசிக் அகாடமியின் ‘சங்கீத கலாநிதி’ விருது பெற ஜெயந்தி குமரேஷ் தேர்வு செய்யப்பட்டுள்ளார்.\n\nJayanthi Kumaresh Veena concert at Chennai Music Academy | Trichy news\n📍 சென்னை | 29 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #ChennaiMusicAcademy #JayanthiKumaresh #திருச்சி",
+   "prompts": "A female artist sits cross-legged on a wooden stage, playing the Saraswati Veena with intense focus during a classical music concert. The setting is the grand, historic auditorium of the Chennai Music Academy, characterized by its traditional architectural style and warm, ambient lighting. The musician is dressed in a traditional silk saree, seen from a side profile to capture the intricate carvings of the Veena. Beside her, two male percussionists are seated, playing the mridangam and ghatam respectively. The scene is captured with a professional DSLR at eye level, ensuring the Veena and the artist are the central, sharp focus. The colours are rich and vivid, highlighting the golden hues of the instrument and the deep tones of the stage backdrop, creating a respectful and artistic mood. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail shot focuses on the hands of the artist plucking the strings of the Saraswati Veena, showing the intricate craftsmanship of the instrument's bridge and the polished wood grain. The background is softly blurred, showing the subtle texture of the stage curtain and the warm glow of the auditorium lights. The image captures the vibration of the strings and the precision of the musician's fingers, emphasizing the technical mastery of the performance. The lighting is soft and focused, highlighting the metallic sheen of the strings and the dark, polished wood of the Veena. The frame is tight and clean, providing a crisp, high-dynamic-range detail shot that tells the story of the musical craft. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle shot captures the entire stage of the Chennai Music Academy from the perspective of the audience, showing the artist and her two accompanists in their respective positions. The grand hall is visible with its rows of wooden chairs and traditional ceiling design, providing a sense of scale and the prestige of the 100th-year festival. The musicians are seen from behind or the side, maintaining a respectful distance. The lighting is warm and golden, reflecting off the polished wooden floor and the stage equipment. The composition is balanced and symmetrical, using a 35mm lens to capture the full breadth of the performance space, with natural, vivid colours that evoke the cultural significance of the event. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.hindutamil.in/news/art/jayanthi-kumaresh-stuns-with-rare-ragas",
+   "published": "2026-12-29T02:17:16Z",
+   "verification": "DRAFT (gemini/gemini-3.1-flash-lite + claude repair anthropic/claude-haiku-5-5 + proofread gemini/gemini-3.1-flash-lite) - NOT CLEAN, held from posting - problems: reel_script must tell how the story ENDED, as the article's last lines say ('இவர், 2026-ம் ஆண்​டுக்​கான மியூசிக் அகாட​மி​யின்​ ‘சங்​கீத கலாநி​தி’ விருது பெற தேர்​வு செய்​யப்​பட்​டுள்​ளார்​..குட்கா முறைகேடு வழக்கில் இருந்து சி.விஜயபாஸ்கர்') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown; sentence 1 (one-line story) has 15 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences",
+   "note": "free-model draft gemini/gemini-3.1-flash-lite + claude repair anthropic/claude-haiku-5-5 + proofread gemini/gemini-3.1-flash-lite, 3 attempt(s), 2 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "auto_images": true
   }
  ]
 }
