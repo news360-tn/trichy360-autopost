@@ -81,7 +81,8 @@
    "score": 2.7,
    "power_cut": false,
    "suicide": false,
-   "listed_at": "2026-12-30T05:25:55.561802+05:30"
+   "listed_at": "2026-12-30T05:25:55.561802+05:30",
+   "picked_at": "2026-12-30T05:28:14.386953+05:30"
   }
  },
  "rounds": {
@@ -659,8 +660,19 @@
    ],
    "sent": false,
    "deadline": "2026-12-30T06:25:55.561802+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 7 of 1 by insights",
+    "ids": [
+     "Cf1e5821"
+    ],
+    "topics": {
+     "Cf1e5821": "other"
+    },
+    "at": "2026-12-30T05:28:14.386943+05:30"
+   },
+   "written": [
+    "Cf1e5821"
+   ]
   }
  },
  "retry": {},
