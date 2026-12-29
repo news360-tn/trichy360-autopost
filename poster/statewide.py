@@ -55,9 +55,10 @@ KINDS = (      # first match wins
     ("govt", r"அரசாணை|(?:தமிழக|தமிழ்நாடு) அரசு|அரசு (?:அறிவிப்பு|உத்தரவு|திட்ட)|ரேஷன்|குடும்ப அட்டை|உரிமைத்\s?தொகை|ஓய்வூதிய|பொங்கல் (?:பரிசு|தொகுப்பு)|மானிய|உதவித்\s?தொகை|நிவாரண|பத்திரப்\s?பதிவு|பட்டா\b|"
              r"ஆதார்|கால அவகாசம்|கடைசி (?:நாள்|தேதி)|விண்ணப்பிக்க|விண்ணப்பங்கள்|இ-சேவை|மின் இணைப்பு|ஸ்மார்ட் மீட்டர்|பிஎம் கிசான்|பிரதமரின்|முதல்வரின்|வாக்காளர் பட்டியல்|காப்பீடு|வீட்டு வசதி|மின்\s?வாரிய|பொது விடுமுறை"),
 )
-# talk about a notice (a demand, a protest, praise, blame, a question) is no notice; stars, sport and star signs are not useful news
+# talk about a notice (a demand, a protest, praise, blame, a question) is no notice; stars, sport and star signs are not useful news;
+# rain "in the next 3 hours" is over before the poster is seen
 NOT_USEFUL = re.compile(r"கோரிக்கை|வலியுறுத்|கண்டன|எதிர்ப்பு|ஆர்ப்பாட்ட|போராட்ட|மறியல்|முற்றுகை|குற்றச்சாட்டு|புகார்|சர்ச்சை|விமர்ச|பேட்டி|வரவேற்பு|அதிருப்தி|ஏமாற்றம்|பாராட்டு|நன்றி தெரிவ|கேள்வி|பதிலடி|"
-                        r"ராசி\s?பலன்|ஜோதிட|சினிமா|நடிகர்|நடிகை|படத்தி|பிக்\s?பாஸ்|கிரிக்கெட்|ஐபிஎல்|வைரல்|வினாடி|மாதிரி வினா|சமையல் குறிப்பு|மலேசிய|இலங்கை|சிங்கப்பூர்|அமெரிக்க")
+                        r"அடுத்த (?:[1-6]|ஒரு|இரண்டு|இரு|மூன்று|சில) ?மணி|ராசி\s?பலன்|ஜோதிட|சினிமா|நடிகர்|நடிகை|படத்தி|பிக்\s?பாஸ்|கிரிக்கெட்|ஐபிஎல்|வைரல்|வினாடி|மாதிரி வினா|சமையல் குறிப்பு|மலேசிய|இலங்கை|சிங்கப்பூர்|அமெரிக்க")
 WHOLE_STATE = re.compile(r"தமிழக|தமிழ்நாடு|தமிழ்நாட்ட|மாநிலம்|மாநில அளவ|அனைத்து மாவட்ட|38 மாவட்ட|மாவட்டங்கள|இந்திய|நாடு முழு|மத்திய அரசு")
 DISTRICTS = ("அரியலூர்", "செங்கல்பட்டு", "கோவை", "கோயம்புத்தூர்", "கடலூர்", "தர்மபுரி", "தருமபுரி", "திண்டுக்கல்", "ஈரோடு", "கள்ளக்குறிச்சி", "காஞ்சிபுரம்", "காஞ்சீபுரம்", "கன்னியாகுமரி", "கரூர்",
              "கிருஷ்ணகிரி", "மதுரை", "மயிலாடுதுறை", "நாகப்பட்டினம்", "நாகை", "நாமக்கல்", "நீலகிரி", "ஊட்டி", "பெரம்பலூர்", "புதுக்கோட்டை", "ராமநாதபுரம்", "ராணிப்பேட்டை", "சேலம்", "சிவகங்கை", "தென்காசி",
@@ -220,14 +221,22 @@ def page(c):
     return {"label": c["label"], "district_ta": c["district_ta"], "district_en": c["district_en"], "hashtags": c["hashtags"]}
 
 
+WRITE = WRITE.replace("Return ONLY one JSON object with these keys:",
+                      "DATES: today's date and the PUBLISHED date are only for your orientation - never write one of them as the day of an announcement, a payment or an order "
+                      "unless the ARTICLE itself gives that day.\nReturn ONLY one JSON object with these keys:")
+# checks of the district reels that cannot be met here: the place is always the whole state (an article rarely writes the word தமிழ்நாடு), and a poster has
+# no voice (first spoken sentence, English letters such as TNPSC). Facts, numbers, names, dates, language and the fact check hold a news as on every page
+NOT_HERE = re.compile(r"^not grounded: location '(?:தமிழ்நாடு|தமிழகம்)' is not in the article|^reel_script sentence 1 |^reel_script must have no English letters")
+
+
 def write(c, art, rows):
-    """(story, '') or (None, why) - pcnews.write_story with the statewide writer prompt"""
-    old = pcnews.WRITE
-    pcnews.WRITE = WRITE
+    """(story, '') or (None, why) - pcnews.write_story with the statewide writer prompt, without the checks of NOT_HERE"""
+    old, check = pcnews.WRITE, pcnews.blocking
+    pcnews.WRITE, pcnews.blocking = WRITE, lambda errs: [e for e in check(errs) if not NOT_HERE.search(str(e))]
     try:
         return pcnews.write_story(c["key"], page(c), art, rows)
     finally:
-        pcnews.WRITE = old
+        pcnews.WRITE, pcnews.blocking = old, check
 
 
 def caption(c, row):
@@ -341,9 +350,9 @@ def run(c=None, dry=None, now=None):
     log(f"statewide: {len(got)} useful headlines: " + " | ".join(f"{x['kind']} {x['useful']} {x['title'][:50]}" for x in got[:8]))
     if not dry:
         pcpages.save_state(key, st)
-    rows, opened, written = rows_of(st), 0, 0
+    rows, opened, written, began = rows_of(st), 0, 0, time.time()
     for it in got:
-        if opened >= int(c["open_max"]) or written >= int(c["write_tries"]):
+        if opened >= int(c["open_max"]) or written >= int(c["run_tries"]) or time.time() - began > 60 * float(c["run_minutes"]):
             break
         opened += 1
 

@@ -77,6 +77,22 @@ def test_the_writer_is_asked_for_every_useful_fact_of_the_whole_state():
     assert pcnews.WRITE != S.WRITE      # the district pages keep their own prompt
 
 
+def test_checks_of_a_district_reel_do_not_hold_a_statewide_poster(monkeypatch):
+    voice = ["not grounded: location 'தமிழ்நாடு' is not in the article", "reel_script must have no English letters (write English words and abbreviations in Tamil script)",
+             "reel_script sentence 1 (heard in the first 3 seconds) must name the place 'தமிழ்நாடு' and the news itself"]
+    facts = ["not grounded: number '35600' is not in the article", "not grounded: location 'சேலம்' is not in the article", "fact-check: the last date differs from the article"]
+    got = []
+    monkeypatch.setattr(pcnews, "write_story", lambda key, p, art, rows: got.append((pcnews.WRITE, pcnews.blocking(voice + facts))) or (None, "x"))
+    before = pcnews.WRITE, pcnews.blocking
+    S.write(C, {}, [])
+    assert got == [(S.WRITE, facts)] and (pcnews.WRITE, pcnews.blocking) == before
+    assert "PUBLISHED date" in S.WRITE and set(voice) & set(pcnews.blocking(voice))      # the district pages keep these checks
+
+
+def test_rain_of_the_next_hours_is_not_taken():
+    assert S.kind_of("Rain Alert: அடுத்த 3 மணிநேரத்தில் மழைக்கு வாய்ப்பு")[0] == "" and S.kind_of("அடுத்த 24 மணி நேரத்தில் கனமழை பெய்யும்: வானிலை மையம்")[0] == "weather"
+
+
 class Calls:
     def __init__(self, monkeypatch, user="news360.tn"):
         self.got, self.user = [], user
