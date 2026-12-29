@@ -1,19 +1,17 @@
-picture library: the private copy is used
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
-opening check: th_farming_1.jpg 45, th_farming_2.jpg 40, th_farming_3.jpg 45, th_farming_4.jpg 45
-image match: True The illustration depicts farmers standing on cracked, drought-stricken land looking towards a temple, which suits the st
-00:39:38 automatic images queued: RN-753 1
-opening check: th_jobs_2.jpg 95, th_jobs_3.jpg 92, th_jobs_4.jpg 95, th_jobs_1.jpg 90
-00:39:50 automatic images queued: RN-754 1
-00:39:54 SKIP RN-749 not this district's news (the headline names another district / town)
-00:39:54 story catch-up off (test run or post_stories false)
-00:39:56   youtube upload: trichy: waits (outside the upload hours)
-00:39:56 3 stories in the queue, ready to post: 2
-00:39:56   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
-00:39:56    RN-749 review= 'Auto' images= 11 spec= 644 pages= ['trichy'] links= '' '' age_h= 14.6 ready= False set_started= True
-00:39:56    RN-753 review= 'Auto' images= 98 spec= 775 pages= ['trichy'] links= '' '' age_h= 0.0 ready= True set_started= True
-00:39:56    RN-754 review= 'Auto' images= 98 spec= 756 pages= ['trichy'] links= '' '' age_h= 0.0 ready= True set_started= True
-00:39:57 publishing quota trichy: 17/50
-00:39:59 instagram duplicate check trichy: 50 recent posts read
-00:39:59    RN-753 waits for the 15-minute gap after the last post on ['trichy']
-00:39:59 prebuilding ahead of the set start: ['RN-753']
+00:43:43 SKIP RN-749 not this district's news (the headline names another district / town)
+00:43:43 story catch-up off (test run or post_stories false)
+00:43:44   youtube upload: trichy: waits (outside the upload hours)
+00:43:44 5 stories in the queue, ready to post: 4
+00:43:44   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
+00:43:44    RN-749 review= 'Auto' images= 11 spec= 644 pages= ['trichy'] links= '' '' age_h= 14.7 ready= False set_started= True
+00:43:44    RN-753 review= 'Auto' images= 98 spec= 775 pages= ['trichy'] links= '' '' age_h= 0.1 ready= True set_started= True
+00:43:45    RN-755 review= 'Auto' images= 292 spec= 666 pages= ['trichy'] links= '' '' age_h= 0.1 ready= True set_started= True
+00:43:45    RN-756 review= 'Auto' images= 292 spec= 896 pages= ['trichy'] links= '' '' age_h= 0.0 ready= True set_started= True
+00:43:45    RN-757 review= 'Auto' images= 292 spec= 881 pages= ['trichy'] links= '' '' age_h= 0.0 ready= True set_started= True
+00:43:46 publishing quota trichy: 17/50
+00:43:47 instagram duplicate check trichy: 50 recent posts read
+00:43:47    RN-757 waits for the 15-minute gap after the last post on ['trichy']
+00:43:47    RN-755 waits for the 15-minute gap after the last post on ['trichy']
+00:43:47    RN-756 waits for the 15-minute gap after the last post on ['trichy']
+00:43:47    RN-753 waits: time shape: 1 news already went out in the last hour (00:00-06:00 IST: at most 1 an hour) - it waits
+00:43:47 prebuilding ahead of the set start: ['RN-755', 'RN-756', 'RN-757']
