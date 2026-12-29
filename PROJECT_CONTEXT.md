@@ -110,6 +110,11 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-30 | `7e98f1b` | A leader's name (எடப்பாடி பழனிசாமி) is not read as a town, so news about the leader is not refused as another district's |
+| 2026-12-29 | `6b27456` | stories shared / Instagram pause |
+| 2026-12-29 | `ece8c32` | facebook RN-757 |
+| 2026-12-29 | `f6390b1` | posted RN-757 |
+| 2026-12-29 | `54d7ec9` | stories shared / Instagram pause |
 | 2026-12-30 | `3b07a91` | A readers' question and answer column is not news, and news about something sent to or from another state stays with the place it happened |
 | 2026-12-29 | `8f44c32` | stories shared / Instagram pause |
 | 2026-12-29 | `adcc06a` | posted RN-755 |
@@ -135,9 +140,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-29 | `3260734` | stories shared / Instagram pause |
 | 2026-12-29 | `caae621` | stories shared / Instagram pause |
 | 2026-12-29 | `dc264a2` | stories shared / Instagram pause |
-| 2026-12-29 | `4f5a799` | stories shared / Instagram pause |
-| 2026-12-29 | `50ae372` | stories shared / Instagram pause |
-| 2026-12-29 | `6d66764` | stories shared / Instagram pause |
-| 2026-12-29 | `fbfca93` | stories shared / Instagram pause |
-| 2026-12-29 | `6b9dfd2` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
