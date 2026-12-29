@@ -162,6 +162,10 @@ def article_problem(url, title, text, ours, A=None):
     return ""
 
 
+_TO_FROM = re.compile(r"(?:க்கு|க்கான|க்குச்|க்குக்|க்குத்|க்குப்|லிருந்து|வின்|யின்|ரின்|தின்)$")
+_THEN_FROM = re.compile(r"\s*(?:இருந்து|வழியாக|எல்லை)")
+
+
 def wrong_district(row, ours):
     """'' or why this story is another district's news.
 
@@ -204,7 +208,10 @@ def wrong_district(row, ours):
         if d and d not in ours and own_place(head, A) and not own_place(ROAD.sub(" ", head), A):
             return f"not this district's news (our place in the headline is only a road name; the source is filed under {d})"
         for t in (head, lead_of(script, 1)):      # 'அரவக்குறிச்சி அருகே மூலனூரில்': our town only says where it is near, the event is in the other district
-            for m in NEAR.finditer(ROAD.sub(" ", t)):
+            t = ROAD.sub(" ", t)
+            for m in NEAR.finditer(t):
+                if _TO_FROM.search(m.group(2)) or _THEN_FROM.match(t[m.end(2):]):
+                    continue      # owner 30 Dec (Coimbatore RN-1647 'பொள்ளாச்சி அருகே கேரளாவுக்கு அதிக நீர் திறப்பு'): to / from there, it happened here
                 if other_place(m.group(2), A) and not own_place(m.group(2), A):
                     return f"not this district's news (the event is at {m.group(2)[:30]}, in another district)"
         if not own_place(head, A):

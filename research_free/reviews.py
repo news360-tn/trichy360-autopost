@@ -22,6 +22,13 @@ LIST = re.compile(r"20\d\d\D{0,45}பிரபலங்கள்|(?:VIP|வி�
                   r"(?:டாப்|top)\s*-?\s*\d+\s*(?:நடிக|படங்கள்|திரைப்பட|பாடல்|வீரர்|ஹீரோ)|பாக்ஸ்\s*ஆபிஸ்|ஓடிடி\s*(?:ரிலீஸ்|வெளியீடு)", re.I)
 LIST_REASON = "feature / list or photo story of film and sports stars - not this district's news"
 
+# owner 30 Dec (Trichy RN-754, Karur RN-836): Dinamalar's readers' question-and-answer column 'அந்துமணி பதில்கள்' was written as news, because a reader
+# from the district asked a question ('பா.முகில், திருச்சி:'). Known by its address, its title, or two or more 'name, town:' lines in the text
+COLUMN_URL = re.compile(r"/the-answers?-of-the-hour(?:/|$)|an(?:t|th|dh)umani|dinamalar\.com/news/(?:tamil-nadu-news|premium-news)/[^/]*-answers/\d", re.I)
+COLUMN = re.compile(r"அந்துமணி|வாசகர்(?:கள்)?\s*கேள்வி")
+_READER = re.compile(r"^[ \t]*[^\n:,]{2,40},[ \t]*[^\n:,\d]{2,30}:[ \t]*$", re.M)
+COLUMN_REASON = "feature / readers' question and answer column - not news"
+
 
 def _ours(title):
     try:
@@ -36,6 +43,8 @@ def why(title, url="", text=""):
     t, u, x = str(title or ""), unquote(str(url or "")), str(text or "")
     if URL.search(u):
         return REASON
+    if COLUMN_URL.search(u) or COLUMN.search(t) or len(_READER.findall(x)) >= 2:
+        return COLUMN_REASON
     if (LIST_URL.search(u) or LIST.search(t)) and not _ours(t):
         return LIST_REASON
     if EVENT.search(t):
