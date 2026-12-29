@@ -104,34 +104,34 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-29 | `7050848` | An adult listed before a boy of 17 is not taken for the child; a book review already in the Sheet is held |
+| 2026-12-29 | `580665a` | Madurai / Ranipet / Kallakurichi: no reel is made while the page's R2 room of the day is used up, and such a news loses no try |
+| 2026-12-29 | `387c4c4` | powercut: daily report |
+| 2026-12-29 | `34847a6` | powercut: notices written |
+| 2026-12-29 | `d8fdb9d` | stories shared / Instagram pause |
+| 2026-12-29 | `118444f` | facebook RN-752 |
+| 2026-12-29 | `8f561f4` | posted RN-752 |
+| 2026-12-29 | `8f09455` | stories shared / Instagram pause |
+| 2026-12-29 | `6c377b0` | pick: written and posted |
+| 2026-12-29 | `2c5354f` | pick: picked news saved |
+| 2026-12-29 | `870ab87` | stories shared / Instagram pause |
+| 2026-12-29 | `a630271` | stories shared / Instagram pause |
+| 2026-12-29 | `bc6f175` | autofix: corrected held news |
+| 2026-12-29 | `40f3625` | stories shared / Instagram pause |
+| 2026-12-29 | `ca6bac5` | pick: picked news saved |
+| 2026-12-29 | `bb94c54` | pick: list sent |
+| 2026-12-29 | `dbccb31` | stories shared / Instagram pause |
+| 2026-12-29 | `3473c1d` | pcpages: power cuts and news posted |
+| 2026-12-29 | `673807a` | stories shared / Instagram pause |
+| 2026-12-29 | `7ece57c` | stories shared / Instagram pause |
+| 2026-12-29 | `a8b5d3b` | powercut: notices written |
+| 2026-12-29 | `5acded6` | stories shared / Instagram pause |
+| 2026-12-29 | `341829c` | stories shared / Instagram pause |
+| 2026-12-29 | `77055c1` | stories shared / Instagram pause |
+| 2026-12-29 | `c885dfe` | stories shared / Instagram pause |
+| 2026-12-29 | `c0aef56` | autofix: corrected held news |
+| 2026-12-29 | `7449971` | stories shared / Instagram pause |
 | 2026-12-29 | `831d287` | Suicide news recognised without the word (method held, helpline added, article text checked before the pick); reviews of books, films and stories are never written |
 | 2026-12-29 | `923f257` | stories shared / Instagram pause |
 | 2026-12-29 | `9b48f90` | powercut: notices written |
-| 2026-12-29 | `c888768` | stories shared / Instagram pause |
-| 2026-12-29 | `8b98b3f` | stories shared / Instagram pause |
-| 2026-12-29 | `39f98c3` | pcpages: power cuts and news posted |
-| 2026-12-29 | `be8805e` | stories shared / Instagram pause |
-| 2026-12-29 | `89b35bf` | powercut: notices written |
-| 2026-12-29 | `94d82c2` | stories shared / Instagram pause |
-| 2026-12-29 | `c4b95fb` | Website: news posted as a poster is sent to the website too (only reels were sent since the posters began on 28 Dec) |
-| 2026-12-29 | `e0bf025` | Names, streets and how to apply: an accused person's home street is left out, nobody under 18 is named in sad news, an adult accused may be named, official portal / phone / e-mail of job and scheme news reach the caption |
-| 2026-12-29 | `97534c6` | Pictures: NVIDIA prompt cut to 800 characters, one timeout or a too-long prompt no longer switches the model off, plainer second try after its content filter |
-| 2026-12-29 | `df8e84e` | stories shared / Instagram pause |
-| 2026-12-29 | `42d53ba` | stories shared / Instagram pause |
-| 2026-12-29 | `f68af90` | powercut: notices written |
-| 2026-12-29 | `489ce81` | autofix: corrected held news |
-| 2026-12-29 | `4fd8142` | stories shared / Instagram pause |
-| 2026-12-29 | `64aaf89` | stories shared / Instagram pause |
-| 2026-12-29 | `85b194f` | stories shared / Instagram pause |
-| 2026-12-29 | `0c4b3f9` | stories shared / Instagram pause |
-| 2026-12-29 | `8886955` | stories shared / Instagram pause |
-| 2026-12-29 | `a45ef92` | stories shared / Instagram pause |
-| 2026-12-29 | `3a9f7d7` | powercut: notices written |
-| 2026-12-29 | `02e5454` | stories shared / Instagram pause |
-| 2026-12-29 | `37a5d4c` | stories shared / Instagram pause |
-| 2026-12-29 | `d4e6059` | pcpages: power cuts and news posted |
-| 2026-12-29 | `7edaded` | autofix: corrected held news |
-| 2026-12-29 | `f296e6a` | stories shared / Instagram pause |
-| 2026-12-29 | `b8d510c` | stories shared / Instagram pause |
-| 2026-12-29 | `be49945` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
