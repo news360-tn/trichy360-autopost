@@ -3,253 +3,93 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://tamil.abplive.com/news/trichy/trichy-power-cut-30-12-2026-know-timings-areas-affected-by-power-shutdown-282935",
-  "manual link added: https://www.hindutamil.in/news/tamilnadu/political-gossips-371",
-  "manual link added: https://www.hindutamil.in/news/art/jayanthi-kumaresh-stuns-with-rare-ragas",
-  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/29/intensive-training-for-jallikattu-bulls",
-  "candidate filter: collected=4",
-  "to write: 4 Trichy district candidates (max 4 stories)",
-  "round: top 4 of 4 candidates",
-  "candidates waiting: 4 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
-  "try (N) manual=True: https://www.hindutamil.in/news/art/jayanthi-kumaresh-stuns-w",
-  "try (N) manual=True: https://www.hindutamil.in/news/tamilnadu/political-gossips-3",
-  "auto images: 0 of 1 stories ({})",
+  "manual link added: https://tamil.samayam.com/tamil-nadu/news/trichy-dindigul-highway-red-road-markings-slender-loris-protection/articleshow/137131054.cms",
+  "candidate filter: collected=1",
+  "to write: 1 Trichy district candidates (max 1 stories)",
+  "round: top 1 of 1 candidates",
+  "candidates waiting: 1 Trichy; time left 79 min",
+  "try (N) manual=True: https://tamil.samayam.com/tamil-nadu/news/trichy-dindigul-hi",
+  "auto images: 1 of 1 stories ({'fal-ai/flux/schnell': 3})",
   "posting job started at once",
-  "try (N) manual=True: https://tamil.abplive.com/news/trichy/trichy-power-cut-30-12",
-  "NOT filed (N) Trichy Power Cut: திருச்சியில் நாளை (30-12-2026) ம: duplicate before write - every area is already filed for that day (RN-740)",
-  "auto images: 1 of 1 stories ({'fal-ai/flux/schnell': 2})",
-  "auto images: 0 of 1 stories ({'fal-ai/flux/schnell': 2})",
-  "candidate loop ended: left 0, tried={'N': 4}, done={'N': 3}, time left 75 min",
-  "filed: 3 Trichy district stories (target 4), reels only",
+  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 78 min",
+  "filed: 1 Trichy district stories (target 1), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":4,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":1,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.6-flash",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.6-flash",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.6-flash",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.5-flash",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "switching away from gemini/gemini-3.6-flash for 3 min",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
-  "ok gemini/gemini-3-flash-preview (10s)",
-  "ok gemini/gemini-3.1-flash-lite (2s)",
-  "ok gemini/gemini-3.1-flash-lite (1s)",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
   "switching away from gemini/gemini-3.5-flash for 3 min",
-  "ok anthropic/claude-haiku-5-5 (paid call 1 of this run: in 6390, cached 0, cache write 0, out 1477)",
-  "ok gemini/gemini-3.1-flash-lite (2s)",
-  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
-  "dead for this round: gemini/gemini-3-flash-preview",
-  "ok gemini/gemini-3.1-flash-lite (2s)",
-  "ok gemini/gemini-3.5-flash (29s)",
-  "ok gemini/gemini-3.1-flash-lite (2s)",
-  "ok gemini/gemini-3.1-flash-lite (1s)",
-  "ok gemini/gemini-3.1-flash-lite (2s)",
-  "ok gemini/gemini-3.1-flash-lite (0s)",
-  "ok gemini/gemini-3.1-flash-lite (2s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite",
-  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
-  "dead for this round: gemini/gemini-3-flash-preview",
-  "ok gemini/gemini-3.1-flash-lite (3s)",
-  "ok gemini/gemini-3.1-flash-lite (1s)",
-  "ok gemini/gemini-3.1-flash-lite (1s)",
-  "ok gemini/gemini-3.1-flash-lite (6s)",
-  "ok gemini/gemini-3.1-flash-lite (2s)",
-  "ok gemini/gemini-3.1-flash-lite (3s)",
+  "ok gemini/gemini-3-flash-preview (11s)",
   "ok gemini/gemini-3.1-flash-lite (4s)",
-  "ok gemini/gemini-3.1-flash-lite (1s)",
-  "fail gemini/gemini-3.1-flash-lite: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "ok gemini/gemini-3.1-flash-lite (1s)",
-  "ok anthropic/claude-haiku-5-5 (paid call 2 of this run: in 4761, cached 0, cache write 0, out 1274)",
-  "fail gemini/gemini-3.1-flash-lite: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
   "ok gemini/gemini-3.1-flash-lite (2s)",
-  "ok gemini/gemini-3.1-flash-lite (2s)"
+  "ok gemini/gemini-3.1-flash-lite (4s)",
+  "ok gemini/gemini-3-flash-preview (8s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite"
  ],
  "stories": [
   {
-   "tamil_headline": "திருச்சி ஜல்லிக்கட்டு காளைகளுக்கு பயிற்சி: 2027-க்கான புதிய விதிகள்",
-   "english_headline": "Jallikattu bull training in Trichy; TN government announces new 2027 guidelines",
-   "category": "Temples & Events",
-   "location": "பெரிய சூரியூர், திருச்சி",
-   "importance": "High",
-   "scope": "district",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "ஜல்லிக்கட்டு",
-    "loc": "பெரிய சூரியூர், திருச்சி",
-    "hl1": "திருச்சியில் ஜல்லிக்கட்டு பயிற்சி",
-    "hl2": "2027-க்கான புதிய விதிகள்",
-    "slides": [
-     {
-      "title": "தீவிர பயிற்சி",
-      "lines": [
-       "பொங்கல் பண்டிகையை முன்னிட்டு காளைகளுக்குப் பயிற்சி",
-       "பெரிய சூரியூர், மணப்பாறை பகுதிகளில் உற்சாகம்",
-       "நடைபயிற்சி, நீச்சல் பயிற்சிகள் அளிக்கப்படுகின்றன"
-      ]
-     },
-     {
-      "title": "பராமரிப்பு செலவு",
-      "lines": [
-       "ஒரு காளைக்கு மாதம் ரூ.6,000 வரை செலவு",
-       "தினமும் 3 வேளை சத்தான உணவுகள் கட்டாயம்",
-       "காளைகளின் விலை ரூ.10 லட்சம் வரை உயர்வு"
-      ]
-     },
-     {
-      "title": "புதிய விதிகள்",
-      "lines": [
-       "30 நாட்களுக்கு முன்பே ஆன்லைனில் விண்ணப்பம்",
-       "காளைகள் 120 செ.மீ உயரத்திற்கு மேல் இருக்க வேண்டும்",
-       "18 வயதுக்கு மேற்பட்ட வீரர்களுக்கு மட்டுமே அனுமதி"
-      ]
-     },
-     {
-      "title": "பாதுகாப்பு",
-      "lines": [
-       "8 அடி உயர இரட்டைத் தடுப்பு வேலிகள் கட்டாயம்",
-       "5 கி.மீ சுற்றளவில் உள்ள கிணறுகளை மூட வேண்டும்",
-       "சிசிடிவி கேமரா கண்காணிப்பு அவசியம்"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "திருச்சி மாவட்டத்தில் பொங்கல் ஜல்லிக்கட்டு போட்டிகளுக்காகக் காளைகளுக்குத் தீவிர பயிற்சி அளிக்கப்பட்டு வருகிறது. பெரிய சூரியூர், திருவெறும்பூர், மணப்பாறை பகுதிகளில் உரிமையாளர்கள் நடைபயிற்சி, நீச்சல் பயிற்சிகளை வழங்கி வருகின்றனர். ஒரு காளையின் பராமரிப்பிற்கு மாதம் 6 ஆயிரம் ரூபாய் வரை செலவிடப்படுகிறது. இதற்கிடையே 2027ஆம் ஆண்டு போட்டிகளுக்காகத் தமிழக அரசு புதிய கட்டுப்பாடுகளை விதித்துள்ளது. விதிகளை மீறினால் தகுதி நீக்கம் செய்யப்படும் என அரசு எச்சரித்துள்ளதுடன், மீறினால் போலீஸார் வழக்குப்பதிந்து நடவடிக்கை எடுக்க வேண்டும் எனத் தெரிவித்துள்ளது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🐂 திருச்சியில் ஜல்லிக்கட்டு காளைகளுக்கு தீவிர பயிற்சி - 2027-க்கான புதிய விதிகள் அறிவிப்பு!\n📍 இடம்: பெரிய சூரியூர், திருவெறும்பூர், துவாக்குடி, மணப்பாறை, மருங்காபுரி, லால்குடி, வையம்பட்டி, திருச்சி மாவட்டம்.\n💰 செலவு: ஒரு காளைக்கு மாதம் ரூ.5,000 - ரூ.6,000 வரை பராமரிப்பு செலவு.\nℹ️ புதிய விதிகள்: 30 நாட்களுக்கு முன் ஆன்லைன் விண்ணப்பம், 8 அடி உயர தடுப்பு வேலிகள், 120 செ.மீ உயரமுள்ள காளைகள் மட்டுமே அனுமதி.\n🔖 இந்த விவரங்களை Save செய்து வைத்துக்கொள்ளுங்கள்.\n\n📰 முழு விவரம்:\nபொங்கல் பண்டிகையை முன்னிட்டு திருச்சி மாவட்டத்தின் பெரிய சூரியூர், திருவெறும்பூர், துவாக்குடி, மணப்பாறை, மருங்காபுரி, லால்குடி, வையம்பட்டி உள்ளிட்ட பகுதிகளில் ஜல்லிக்கட்டு காளைகளுக்கு உரிமையாளர்கள் தீவிர பயிற்சி அளித்து வருகின்றனர். பெரிய சூரியூர் ஜல்லிக்கட்டு பிரசித்தி பெற்றது. பெரிய சூரியூர் மட்டுமின்றி அலங்காநல்லூர், அவனியாபுரம், பாலமேடு போட்டிகளிலும் பங்கேற்க காளைகள் தயாராகின்றன. நடைபயிற்சி, ஓட்டப்பயிற்சி மற்றும் நீச்சல் பயிற்சி என காளைகள் வாடிவாசலுக்கு தயாராகி வருகின்றன. ஒரு காளையின் பராமரிப்பிற்காக மாதம் 5 ஆயிரம் முதல் 6 ஆயிரம் ரூபாய் வரை செலவிடப்படுகிறது. தமிழகத்தில் 30 முதல் 35 ஆயிரம் காளைகள் வாடிவாசலுக்கு பழக்கப்படுகின்றன. 2027-ம் ஆண்டு முதல் ஜல்லிக்கட்டு நடத்தத் தமிழக அரசு புதிய கட்டுப்பாடுகளை அறிவித்துள்ளது. விதிகளை மீறினால் தகுதி நீக்கம் செய்யப்படும், அனுமதியின்றிப் போட்டிகள் நடத்தினாலோ அல்லது விலங்குகள் வதை தடுப்புச் சட்டத்தை மீறினாலோ போலீஸார் வழக்குப்பதிந்து நடவடிக்கை எடுக்க வேண்டும் எனத் தெரிவிக்கப்பட்டுள்ளது.\n\nTrichy Jallikattu bull training 2027 guidelines | Trichy news\n📍 Periya Suriyur, Trichy | 29 December 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Manapparai #Jallikattu #திருச்சி",
-   "prompts": "A muscular Jallikattu bull is being led through a dusty rural path by its owner during a training session in Periya Sooriyur, Trichy. The scene captures the bull in motion, showcasing its strength and the bond with the trainer. The background features the open, sun-drenched agricultural fields typical of the Trichy countryside, with lush green vegetation and palm trees under a clear, bright sky. The bull is the central subject, captured in a dynamic, powerful stance. The lighting is warm and golden, highlighting the texture of the animal's coat and the dust kicked up by its hooves. The image is shot with a professional DSLR at eye level, ensuring the bull is large and prominent in the frame, with rich, natural, and vivid colours. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail shot focuses on the bull's head and neck, showing the traditional decorative rope and the well-maintained, strong physique of the animal. The focus is sharp on the bull's eyes and horns, which are polished and ready for the upcoming Jallikattu season. The background is softly blurred, showing the rural landscape of Periya Sooriyur. The lighting is bright and crisp, emphasizing the healthy, well-fed condition of the bull. The shot is taken from a low angle to give the animal a majestic and imposing presence. The colours are vibrant, with the deep brown of the bull contrasting against the soft, earthy tones of the village environment, captured with high dynamic range and professional clarity. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle shot shows a group of trainers leading several Jallikattu bulls across a vast, open field in Periya Sooriyur, Trichy, during their daily exercise routine. The trainers are seen from behind, walking alongside the bulls, demonstrating the rigorous training process mentioned in the article. The landscape is expansive, featuring the characteristic Trichy rural terrain with distant trees and a wide horizon under a vast, bright blue sky. The scene is captured during the golden hour, casting long, soft shadows that add depth and drama to the composition. The image is framed to show the scale of the training activity, with the bulls and trainers positioned centrally, maintaining a professional, respectful, and vivid aesthetic with crisp, high-detail resolution. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/29/intensive-training-for-jallikattu-bulls",
-   "published": "2026-12-29T09:05:00+05:30",
-   "verification": "DRAFT (gemini/gemini-3.1-flash-lite + claude repair anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): 3 ('பெரிய சூரியூா் ஜல்லிக்கட்டு மட்டுமின்றி அலங்காநல்லூா், அவனிய')",
-   "note": "free-model draft gemini/gemini-3.1-flash-lite + claude repair anthropic/claude-haiku-5-5, 1 attempt(s), 1 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "auto_images": true
-  },
-  {
-   "tamil_headline": "புரம் மாவட்டத்தில் அரசு ஒப்பந்தங்களை ஒதுக்குவதில் அரசியல் பஞ்சாயத்து: எம்எல்ஏ உத்தரவால் பரபரப்பு",
-   "english_headline": "Political controversy over government contract allocations in Puram district between Trichy and Chennai",
-   "category": "Government & Services",
-   "location": "புரம்",
+   "tamil_headline": "திருச்சி - திண்டுக்கல் சாலையில் சிவப்பு நிற சாலை குறியீடுகள்: தேவாங்குகளைப் பாதுகாக்க NHAI புதிய முயற்சி",
+   "english_headline": "Red reflective road markings on Trichy-Dindigul highway to protect Slender Loris; NHAI starts 3.5 km project near Kadavur Sanctuary",
+   "category": "Roads & Transport",
+   "location": "திருச்சி - திண்டுக்கல் சாலை, திண்டுக்கல் மாவட்டம்",
    "importance": "Medium",
    "scope": "district",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "அரசியல் செய்தி",
-    "loc": "புரம்",
-    "hl1": "புரம் மாவட்டத்தில் ஒப்பந்தப் பிரச்சனை",
-    "hl2": "எம்எல்ஏ-வின் புதிய உத்தரவு",
+    "cat": "புதிய முயற்சி",
+    "loc": "திருச்சி - திண்டுக்கல் சாலை",
+    "hl1": "திருச்சி சாலையில் சிவப்பு குறியீடு",
+    "hl2": "தேவாங்குகளைப் முயற்சி",
     "slides": [
      {
-      "title": "ஒப்பந்த உத்தரவு",
+      "title": "என்ன நடக்கிறது?",
       "lines": [
-       "புரம் தொகுதி கனி கட்சி எம்எல்ஏ உத்தரவு",
-       "அரசு ஒப்பந்தங்கள் தனது கட்சியினருக்கே தரப்பட வேண்டும்",
-       "கூட்டணிக் கட்சியினருக்கு பணிகளை ஒதுக்கத் தடை"
+       "திருச்சி - திண்டுக்கல் சாலையில் சிவப்பு குறியீடு",
+       "தேவாங்குகளை விபத்தில் இருந்து பாதுகாக்க முயற்சி",
+       "தேசிய நெடுஞ்சாலை ஆணையம் பணிகளைத் தொடங்கியது"
       ]
      },
      {
-      "title": "பேச்சுவார்த்தை",
+      "title": "எங்கே, எவ்வளவு?",
       "lines": [
-       "பாதிக்கப்பட்ட சீற்ற கட்சியினர் விசில் கட்சியிடம்",
-       "பஞ்சாயத்து செய்யச் சென்ற விசில் கட்சி நிர்வாகி",
-       "கனி எம்எல்ஏ-வுடன் பேச்சுவார்த்தை"
+       "கடவூர் தேவாங்கு சரணாலயத்தை ஒட்டிய சாலை",
+       "சுமார் 3.5 கி.மீ தூரத்திற்கு குறியீடுகள்",
+       "இரவு நேர விபத்துகளைத் தவிர்க்க நடவடிக்கை"
       ]
      },
      {
-      "title": "புதிய திருப்பம்",
+      "title": "ஏன் இந்த முயற்சி?",
       "lines": [
-       "சூரிய கட்சியில் உள்ள சகோதரருக்கு ஒப்பந்தம்",
-       "விசில் கட்சி நிர்வாகி தனியாக டீல் முடித்தாராம்",
-       "கூட்டணி மற்றும் விசில் கட்சியினர் அதிருப்தி"
+       "11,806 ஹெக்டேர் பரப்பளவில் சரணாலயம்",
+       "அரிய வகை சாம்பல் நிற தேவாங்குகள் பாதுகாப்பு",
+       "தெர்மோபிளாஸ்டிக் குறியீடுகள் மூலம் வேகம் குறைப்பு"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "சென்னை-திருச்சி இடையேயான புரம் மாவட்டத்தில் அரசு ஒப்பந்தங்கள் ஒதுக்குவதில் அரசியல் பரபரப்பு நிலவுகிறது. கனி கட்சி எம்எல்ஏ தனது கட்சியினருக்கே அரசு ஒப்பந்தங்களை வழங்க அதிகாரிகளுக்கு உத்தரவிட்டுள்ளார். இதனால் ஆளும் கூட்டணி கட்சியினர் பணிகளைப் பெற முடியாமல் தவித்து வந்தனர். இந்நிலையில், பஞ்சாயத்து செய்யச் சென்ற விசில் கட்சி நிர்வாகி, சூரிய கட்சியில் உள்ள தனது சகோதரருக்கு ஒப்பந்தங்களைப் பெற்றுத் தந்து டீல் முடித்துள்ளார். இதனால் கூட்டணி கட்சியினரும் விசில் கட்சியினரும் கடும் அதிருப்தியில் உள்ளனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🏛️ புரம் மாவட்டத்தில் அரசு ஒப்பந்தங்கள் ஒதுக்குவதில் அரசியல் பஞ்சாயத்து!\n📍 இடம்: புரம், தமிழ்நாடு\n🗓️ நாள்: 29 டிசம்பர் 2026\n\n📰 முழு விவரம்:\nசென்னை - திருச்சி இடையே உள்ள புரம் மாவட்டத்தின் கனி கட்சி எம்எல்ஏ, தனது தொகுதி அரசு ஒப்பந்தங்கள் அனைத்தும் தனது கட்சியினருக்கே வழங்கப்பட வேண்டும் என அதிகாரிகளுக்கு உத்தரவிட்டுள்ளார். இதனால் ஆளும் கூட்டணி கட்சியினர் பணிகளைப் பெற முடியாமல் தவித்தனர். இதற்கிடையே, பஞ்சாயத்து செய்யச் சென்ற விசில் கட்சி நிர்வாகி, சூரிய கட்சியில் உள்ள தனது சகோதரருக்கு ஒப்பந்தங்களைப் பெற்றுத் தந்து டீல் முடித்துள்ளதாகக் கூறப்படுகிறது. இதனால் கூட்டணி கட்சியினரும் விசில் கட்சியினரும் கடும் அதிருப்தியில் உள்ளனர்.\n\nPuram district government tender political issue | Trichy news\n📍 Puram, Trichy region | 29 December 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Puram #TrichyNews #திருச்சி",
-   "prompts": "A government official sits at a large wooden desk in a government office in Puram, reviewing stacks of contract files and documents while a group of men in white shirts and dhotis stand at a distance from behind, observing the process. The office features high ceilings, traditional colonial-style architecture with large windows, and ceiling fans. The scene is captured in bright, natural daylight, highlighting the crisp textures of the paper files and the polished wooden furniture. The mood is serious and formal, with a focus on the bureaucratic nature of the event. The camera is at eye level, using a 35mm lens to keep the desk and files in the center of the frame, ensuring no faces are visible. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up shot focuses on a stack of official government contract documents and files resting on a mahogany table, with a fountain pen placed neatly on top. The background is slightly blurred, showing the interior of a government office with cream-colored walls and a glimpse of a wooden chair. The lighting is soft and directional, creating subtle shadows that emphasize the texture of the paper and the grain of the wood. The image is vivid and sharp, conveying a sense of administrative authority and secrecy. The camera is positioned at a slightly high angle to capture the documents clearly in the center, maintaining a professional and neutral tone. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle shot of the exterior of the government office building in Puram, showing the entrance with its stone pillars and arched doorways. Several men in formal attire are seen from behind, walking toward the entrance, while a few parked two-wheelers are visible in the foreground. The architecture reflects the typical government office style found in the Trichy region, with a clean, paved courtyard. The scene is set during the bright morning sun, casting long, clear shadows across the ground. The colors are natural and rich, with the white of the shirts contrasting against the stone walls. The camera is at eye level, framing the building centrally to establish the location of the political controversy. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.hindutamil.in/news/tamilnadu/political-gossips-371",
-   "published": "2026-12-29T02:19:08Z",
-   "verification": "DRAFT (gemini/gemini-3.5-flash + repair gemini/gemini-3.1-flash-lite + proofread gemini/gemini-3.1-flash-lite) - fact-check: no problems found",
-   "note": "free-model draft gemini/gemini-3.5-flash + repair gemini/gemini-3.1-flash-lite + proofread gemini/gemini-3.1-flash-lite, 1 attempt(s), 0 validator problem(s)",
+   "reel_script": "திருச்சி - திண்டுக்கல் தேசிய நெடுஞ்சாலையில் தேவாங்குகளைப் பாதுகாக்க 3.5 கிலோமீட்டர் தூரத்திற்குச் சிவப்பு நிற சாலை குறியீடுகள் அமைக்கப்படுகின்றன. கடவூர் சரணாலயத்தை ஒட்டியுள்ள பகுதிகளில் தேசிய நெடுஞ்சாலை ஆணையம் இந்தப் பணிகளை மேற்கொண்டு வருகிறது. இரவு நேரங்களில் சாலைகளைக் கடக்கும் அரிய வகை சாம்பல் நிற தேவாங்குகள் விபத்தில் சிக்காமல் இருக்க, பிரதிபலிப்பு தெர்மோபிளாஸ்டிக் குறியீடுகள் மூலம் வாகனங்களின் வேகம் கட்டுப்படுத்தப்படுகிறது. வனத்துறையின் கோரிக்கையை ஏற்று, வனவிலங்கு பாதுகாப்பிற்காக இந்தத் திட்டம் செயல்படுத்தப்பட்டு வனவிலங்கு ஆர்வலர்களிடையே வரவேற்பைப் பெற்றுள்ளது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 திருச்சி - திண்டுக்கல் சாலையில் சிவப்பு நிற குறியீடுகள்: தேவாங்குகளைப் பாதுகாக்க NHAI அதிரடி!\n📍 இடம்: திருச்சி - திண்டுக்கல் தேசிய நெடுஞ்சாலை, திண்டுக்கல் மாவட்டம்\n🗓️ நாள்: டிசம்பர் 29, 2026\n\n📰 முழு விவரம்:\nதிண்டுக்கல் மாவட்டத்தில் திருச்சி - திண்டுக்கல் தேசிய நெடுஞ்சாலையில் அரிய வகை தேவாங்குகளைப் பாதுகாக்கப் புதிய முயற்சி மேற்கொள்ளப்பட்டுள்ளது. 11,806 ஹெக்டேர் பரப்பளவு கொண்ட கடவூர் தேவாங்கு சரணாலயத்தை ஒட்டியுள்ள 3.5 கிலோமீட்டர் தூரத்திற்குச் சிவப்பு நிற பிரதிபலிப்பு தெர்மோபிளாஸ்டிக் குறியீடுகள் அமைக்கப்படுகின்றன. இதன் மூலம் வாகனங்களின் வேகம் குறைக்கப்பட்டு, இரவு நேரங்களில் சாலைகளைக் கடக்கும் சாம்பல் நிற தேவாங்குகள் விபத்தில் சிக்காமல் பாதுகாக்கப்படும்.\n\nRed reflective road markings for Slender Loris protection | Trichy news\n📍 Trichy - Dindigul Road, Dindigul | 29 December 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Dindigul #SlenderLoris #திருச்சி",
+   "prompts": "NHAI workers in high-visibility neon vests are applying bright red reflective thermoplastic paint to the surface of the Trichy-Dindigul highway. A specialized road-marking machine is being guided along the dark asphalt, leaving a thick, vibrant red strip that serves as a warning for wildlife crossing. The scene is set on a wide two-lane national highway with the green, hilly terrain of the Kadavur area in the background. A few orange traffic cones are placed to divert traffic. The sun is bright, casting sharp shadows on the fresh red paint. The mood is industrious and focused on conservation. Professional DSLR, 35mm, eye level, the red road marking process is large and centered in the frame with a clean foreground of grey asphalt. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA detailed close-up shot focuses on the newly applied red reflective thermoplastic markings on the dark grey asphalt road surface. The texture of the paint is thick and slightly raised, showing the reflective beads that will catch vehicle headlights at night to protect the Slender Loris. In the blurred background, the highway stretches toward the dense green forested hills of the Kadavur Sanctuary. The lighting is the warm golden-hour sun, making the vivid red color pop against the dark road. There are no signs or text visible on the road. The focus is sharp on the red marking, highlighting its unique color used for the first time in Tamil Nadu for wildlife safety. Professional DSLR, low angle, high dynamic range showing the contrast between the red paint and the black road. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle view shows the Trichy-Dindigul highway as it curves through the lush green landscape near the Kadavur Slender Loris Sanctuary. The long stretch of road features the distinct new red reflective markings along the edges, cutting a colorful path through the natural environment. In the distance, a white car and a yellow-and-red TNSTC bus are seen driving away from the camera, seen from behind. The sky is a clear deep blue with a few white clouds over the Dindigul hills. The surrounding area is filled with dense tropical trees and shrubs typical of the sanctuary habitat. The mood is peaceful and protective, emphasizing the harmony between infrastructure and nature. Professional DSLR, high angle from a roadside embankment, capturing the scale of the 3.5 km project. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://tamil.samayam.com/tamil-nadu/news/trichy-dindigul-highway-red-road-markings-slender-loris-protection/articleshow/137131054.cms",
+   "published": "2026-12-29T12:34:25+05:30",
+   "verification": "DRAFT (gemini/gemini-3.1-flash-lite) - NOT CLEAN, held from posting - problems: reel_script must tell how the story ENDED, as the article's last lines say ('திருச்சி - திண்டுக்கல் சாலையில் சிவப்பு நிற சாலை குறியீடுகள்: தேவாங்குகளைப் பாதுகாக்க NHAI புதிய முயற்சி') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown",
+   "note": "free-model draft gemini/gemini-3.1-flash-lite, 1 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261229/4332a55025124086.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261229/eed3b09ec07b2b3f.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261229/d84f5a22e39b9a48.jpg#ai"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261229/4a4353a3e73fcaf1.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261229/b8ad94cfd8931d7a.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261229/654ea589997a52ed.jpg#ai"
    ]
-  },
-  {
-   "tamil_headline": "சென்னை மியூசிக் அகாடமி இசை விழாவில் ஜெயந்தி குமரேஷின் சரஸ்வதி வீணை கச்சேரி",
-   "english_headline": "Jayanthi Kumaresh performs Saraswati Veena concert at Chennai Music Academy's 100th festival",
-   "category": "Temples & Events",
-   "location": "Chennai, Tamil Nadu",
-   "importance": "Low",
-   "scope": "local",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "இசை நிகழ்ச்சி",
-    "loc": "சென்னை",
-    "hl1": "சென்னை: மியூசிக் அகாடமியில் வீணை கச்சேரி",
-    "hl2": "ஜெயந்தி குமரேஷ் இசை விருந்து",
-    "slides": [
-     {
-      "title": "இசை விழா",
-      "lines": [
-       "சென்னை மியூசிக் அகாடமியின் 100-வது இசை விழா",
-       "ஜெயந்தி குமரேஷின் சரஸ்வதி வீணை கச்சேரி",
-       "திருச்சி எஸ்.கிருஷ்ணசாமி கடம் வாசித்தார்"
-      ]
-     },
-     {
-      "title": "சிறப்பம்சங்கள்",
-      "lines": [
-       "கமாஸ் ராக வர்ணத்துடன் கச்சேரி தொடக்கம்",
-       "பூர்வி கல்யாணி ராகத்தில் ராகம் தானம் பல்லவி",
-       "பாரதிதாசன் மற்றும் லால்குடி ஜெயராமன் பாடல்கள்"
-      ]
-     },
-     {
-      "title": "விருது",
-      "lines": [
-       "2026-ம் ஆண்டுக்கான சங்கீத கலாநிதி விருது",
-       "ஜெயந்தி குமரேஷ் விருது பெற தேர்வு",
-       "வீணை ஆராய்ச்சியில் முனைவர் பட்டம் பெற்றவர்"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "சென்னை மியூசிக் அகாடமியின் 100-வது இசை விழாவில், வீணை கலைஞர் ஜெயந்தி குமரேஷின் சரஸ்வதி வீணை கச்சேரி கோலாகலமாக நடைபெற்றது. இதில் கே.யு.ஜெயச்சந்திர ராவ் மிருதங்கத்திலும், திருச்சி எஸ்.கிருஷ்ணசாமி கடத்திலும் பக்கபலமாக இருந்தனர். கமாஸ் ராக வர்ணத்துடன் தொடங்கிய கச்சேரி, பூர்வி கல்யாணி ராகத்தில் ராகம் தானம் பல்லவியுடன் சிறப்பாக அமைந்தது. இதையடுத்து பாரதிதாசன் மற்றும் லால்குடி ஜி.ஜெயராமன் பாடல்களுடன் கச்சேரி நிறைவடைந்தது. இந்நிலையில், 2026-ம் ஆண்டுக்கான சங்கீத கலாநிதி விருது பெற ஜெயந்தி குமரேஷ் தேர்வு செய்யப்பட்டுள்ளார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "வீணை இசை மழையில் சென்னை மியூசிக் அகாடமி 🎶\n\n📰 முழு விவரம்:\nசென்னை மியூசிக் அகாடமியின் 100-வது இசை விழாவில், வீணை கலைஞர் ஜெயந்தி குமரேஷின் சரஸ்வதி வீணை கச்சேரி நடைபெற்றது. மிருதங்கத்தில் கே.யு.ஜெயச்சந்திர ராவும், கடத்தில் திருச்சி எஸ்.கிருஷ்ணசாமியும் பக்கபலமாக இருந்தனர். கமாஸ் ராக வர்ணத்துடன் தொடங்கிய கச்சேரியில், அமிர்தவர்ஷினி, நாடகுறிஞ்சி, நீதிமதி மற்றும் சிம்மவாஹினி ராக கீர்த்தனைகள் வாசிக்கப்பட்டன. ராகம் தானம் பல்லவிக்கு பூர்வி கல்யாணி ராகம் தேர்ந்தெடுக்கப்பட்டது. பாரதிதாசனின் தேஷ் ராகப் பாடல் மற்றும் லால்குடி ஜி.ஜெயராமனின் தில்லானாவுடன் கச்சேரி நிறைவு பெற்றது. 2026-ம் ஆண்டுக்கான மியூசிக் அகாடமியின் ‘சங்கீத கலாநிதி’ விருது பெற ஜெயந்தி குமரேஷ் தேர்வு செய்யப்பட்டுள்ளார்.\n\nJayanthi Kumaresh Veena concert at Chennai Music Academy | Trichy news\n📍 சென்னை | 29 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #ChennaiMusicAcademy #JayanthiKumaresh #திருச்சி",
-   "prompts": "A female artist sits cross-legged on a wooden stage, playing the Saraswati Veena with intense focus during a classical music concert. The setting is the grand, historic auditorium of the Chennai Music Academy, characterized by its traditional architectural style and warm, ambient lighting. The musician is dressed in a traditional silk saree, seen from a side profile to capture the intricate carvings of the Veena. Beside her, two male percussionists are seated, playing the mridangam and ghatam respectively. The scene is captured with a professional DSLR at eye level, ensuring the Veena and the artist are the central, sharp focus. The colours are rich and vivid, highlighting the golden hues of the instrument and the deep tones of the stage backdrop, creating a respectful and artistic mood. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail shot focuses on the hands of the artist plucking the strings of the Saraswati Veena, showing the intricate craftsmanship of the instrument's bridge and the polished wood grain. The background is softly blurred, showing the subtle texture of the stage curtain and the warm glow of the auditorium lights. The image captures the vibration of the strings and the precision of the musician's fingers, emphasizing the technical mastery of the performance. The lighting is soft and focused, highlighting the metallic sheen of the strings and the dark, polished wood of the Veena. The frame is tight and clean, providing a crisp, high-dynamic-range detail shot that tells the story of the musical craft. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle shot captures the entire stage of the Chennai Music Academy from the perspective of the audience, showing the artist and her two accompanists in their respective positions. The grand hall is visible with its rows of wooden chairs and traditional ceiling design, providing a sense of scale and the prestige of the 100th-year festival. The musicians are seen from behind or the side, maintaining a respectful distance. The lighting is warm and golden, reflecting off the polished wooden floor and the stage equipment. The composition is balanced and symmetrical, using a 35mm lens to capture the full breadth of the performance space, with natural, vivid colours that evoke the cultural significance of the event. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.hindutamil.in/news/art/jayanthi-kumaresh-stuns-with-rare-ragas",
-   "published": "2026-12-29T02:17:16Z",
-   "verification": "DRAFT (gemini/gemini-3.1-flash-lite + claude repair anthropic/claude-haiku-5-5 + proofread gemini/gemini-3.1-flash-lite) - NOT CLEAN, held from posting - problems: reel_script must tell how the story ENDED, as the article's last lines say ('இவர், 2026-ம் ஆண்​டுக்​கான மியூசிக் அகாட​மி​யின்​ ‘சங்​கீத கலாநி​தி’ விருது பெற தேர்​வு செய்​யப்​பட்​டுள்​ளார்​..குட்கா முறைகேடு வழக்கில் இருந்து சி.விஜயபாஸ்கர்') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown; sentence 1 (one-line story) has 15 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences",
-   "note": "free-model draft gemini/gemini-3.1-flash-lite + claude repair anthropic/claude-haiku-5-5 + proofread gemini/gemini-3.1-flash-lite, 3 attempt(s), 2 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "auto_images": true
   }
  ]
 }
