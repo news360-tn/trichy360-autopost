@@ -106,7 +106,7 @@ def stale_reason(headline_ta, headline_en, category, published, today=None):
     if not TRIGGER.search(text) and not price:
         return ""
     pub = pub_date(published)
-    ds = dates_in(f"{headline_ta} {headline_en}", today)
+    ds = dates_in(f"{headline_ta} {headline_en}", pub or today)      # near the day it was published: an old January story is never next year's
     ds = [d for d in ds if (d - today).days < 300]
     if not ds and SHUT.search(text):      # owner 11 Dec: '11ம் தேதி' / '11ல்' with no month is a date too
         ds = [d for d in _cutdate().day_only_dates(f"{headline_ta} {headline_en}", pub or today) if (d - today).days < 300]
@@ -246,7 +246,7 @@ def power_cut_over(headline_ta, headline_en, published, now=None, extra=""):
         return ""
     now = now or datetime.datetime.now(IST)
     today, pub = now.date(), pub_date(published)
-    ds = [d for d in dates_in(text, today) if abs((d - today).days) < 300]
+    ds = [d for d in dates_in(text, pub or today) if abs((d - today).days) < 300]
     ds = ds or _cutdate().day_only_dates(text, pub or today)      # owner 11 Dec: '11ம் தேதி' with no month
     day = max(ds) if ds else (word_day(text, pub) or pub)      # owner 14 Dec: நாளை மறுநாள் = +2
     if day != today:
@@ -322,7 +322,7 @@ def power_cut_ahead(headline, published, today=None):
     if not is_power_cut(headline):
         return False
     today = today or datetime.datetime.now(IST).date()
-    ds = [d for d in dates_in(headline or "", today) + _num_dates(headline) if abs((d - today).days) < 300]
+    ds = [d for d in dates_in(headline or "", pub_date(published) or today) + _num_dates(headline) if abs((d - today).days) < 300]
     ds = ds or _cutdate().day_only_dates(headline, pub_date(published) or today)      # owner 11 Dec: '11ம் தேதி' with no month
     if ds:
         return max(ds) >= today
@@ -842,7 +842,7 @@ def tomorrow_is_late(texts, published, now=None):
     now = now or datetime.datetime.now(IST)
     today = now.date()
     nums = globals().get("_num_dates")
-    ds = {d for d in dates_in(t, today) + (nums(t) if nums else []) if abs((d - today).days) < 300}      # also 19-11-2026
+    ds = {d for d in dates_in(t, pub_date(published) or today) + (nums(t) if nums else []) if abs((d - today).days) < 300}      # also 19-11-2026
     if after:
         if ds:
             day = max(ds)
@@ -949,7 +949,7 @@ def past_due(texts, published, now=None):
             if any(int(y) > today.year for y in re.findall(r"(?<!\d)(20\d\d)(?!\d)", sent)):
                 return ""      # a later year is named (2028ஆம் ஆண்டு மே 31): still ahead
             plain = re.sub(r"\d+[.,]\d+\s*(?=லட்ச|கோடி|ஏக்கர்|கிலோ|கி\.?மீ|சதவீ|%|டன்|அடி|மீட்டர்|ரூ)", " ", sent)      # 3.25 லட்சம் is not a date
-            ds = [d for d in dates_in(plain, today) + (nums(plain) if nums else []) if abs((d - today).days) < 300]
+            ds = [d for d in dates_in(plain, pub or today) + (nums(plain) if nums else []) if abs((d - today).days) < 300]
             day = max(ds) if ds else (word_day(sent, pub) or (pub if pub and TODAY.search(sent) else None))
             if not day:
                 continue

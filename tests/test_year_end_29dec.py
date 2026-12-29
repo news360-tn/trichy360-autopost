@@ -66,3 +66,13 @@ def test_the_writer_may_name_the_year_of_a_date_that_is_near():
     now = datetime.datetime.now(freshness.IST)
     ok = validate._calendar_digits()
     assert str((now + datetime.timedelta(days=60)).year) in ok and str(now.year) in ok and str(now.month) in ok
+
+
+@pytest.mark.parametrize("pub", ["2026-01-01T19:00:00+05:30", "01 Jan 2026, 19:00 IST"])
+def test_an_old_january_story_is_not_taken_for_next_january(pub):
+    """a search in December also finds last January's notices: their day is read near the day they were published"""
+    assert "has passed" in freshness.stale_reason("ஜனவரி 2 மின்தடை", "", "", pub, DEC29)
+    assert "has passed" in freshness.stale_reason("ஜன. 8ல் வேலைவாய்ப்பு முகாம்", "", "", pub, DEC29)
+    if hasattr(freshness, "power_cut_ahead"):
+        assert not freshness.power_cut_ahead("ஜனவரி 2 மின்தடை", pub, DEC29)
+        assert freshness.power_cut_ahead("ஜனவரி 2 மின்தடை", "2026-12-29T19:36:03+05:30", DEC29)
