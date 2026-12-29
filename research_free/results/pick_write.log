@@ -1,0 +1,257 @@
+held power cuts that never posted do not count as filed: ['RN-615', 'RN-619', 'RN-624']
+writing [N]: அனைத்து மாவட்டங்களும் வறட்சி என அறிவித்தும் விவசாயிகள் அதிரு
+writing [N]: மணப்பாறை, வையம்பட்டியில் 
+இடதுசாரிகள் ஆா்ப்பாட்டம்
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
+writing [N]: அந்துமணி பதில்கள் – 30.12.2026
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
+ok gemini/gemini-3.6-flash (18s)
+attempt 1 gemini/gemini-3.6-flash: 1 problems
+  hl2 is 30 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
+ok gemini/gemini-3.1-flash-lite (5s)
+hl2 stays whole (30 letters): 'கியூபா தாக்குதலுக்கு எதிர்ப்பு'
+ok gemini/gemini-3.6-flash (35s)
+attempt 1 gemini/gemini-3.6-flash: 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 6 ('மேலும், அறிவிக்கப்பட்ட 6 ஆயிரம் கோடியில் பெரும்பகுதி ஊரக வேல'); 35 ('எனவே, மாவட்டம்வாரியாக முழுக் கணக்கெடுப்பு நடத்தி, மகசூல் இழப'); 50 ('எனவே, மாவட்டம்வாரியாக முழுக் கணக்கெடுப்பு நடத்தி, மகசூல் இழப'); 50 ('குறிப்பாக ஏக்கருக்கு ரூ.50 ஆயிரம் என அனைத்து விவசாயிகளுக்கும'); 6 ('6 ஆயிரம் கோடியில், நிவாரணத்துக்கு என ஒதுக்கப்படுவது ஆயிரம் க')
+ok gemini/gemini-3.1-flash-lite (2s)
+repair 1 gemini/gemini-3.1-flash-lite: 1 -> 3 problems
+  reel_script must end with exactly: மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.
+  reel_script has 47 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 24 ('அனைத்து மாவட்டங்களும் வறட்சி பாதித்தவை என தமிழக அரசு அறிவித்'); 6 ('மேலும், அறிவிக்கப்பட்ட 6 ஆயிரம் கோடியில் பெரும்பகுதி ஊரக வேல'); 6 ('6 ஆயிரம் கோடியில் 3 ஆயிரம் கோடி வேலை உறுதித் திட்டத்துக்கு ச'); 3 ('6 ஆயிரம் கோடியில் 3 ஆயிரம் கோடி வேலை உறுதித் திட்டத்துக்கு ச'); 2 ('மீதமுள்ள 2 ஆயிரம் கோடி குடிநீா், கால்நடைகள், வன விலங்குகள் ப'); 35 ('எனவே, மாவட்டம்வாரியாக முழுக் கணக்கெடுப்பு நடத்தி, மகசூல் இழப')
+ok gemini/gemini-3.1-flash-lite (2s)
+repair 2 gemini/gemini-3.1-flash-lite: 1 -> 2 problems
+  numbers not found in the article: 5000
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 24 ('அனைத்து மாவட்டங்களும் வறட்சி பாதித்தவை என தமிழக அரசு அறிவித்'); 6 ('மேலும், அறிவிக்கப்பட்ட 6 ஆயிரம் கோடியில் பெரும்பகுதி ஊரக வேல'); 6 ('6 ஆயிரம் கோடியில் 3 ஆயிரம் கோடி வேலை உறுதித் திட்டத்துக்கு ச'); 3 ('6 ஆயிரம் கோடியில் 3 ஆயிரம் கோடி வேலை உறுதித் திட்டத்துக்கு ச'); 2 ('மீதமுள்ள 2 ஆயிரம் கோடி குடிநீா், கால்நடைகள், வன விலங்குகள் ப'); 35 ('எனவே, மாவட்டம்வாரியாக முழுக் கணக்கெடுப்பு நடத்தி, மகசூல் இழப')
+ok gemini/gemini-3.1-flash-lite (5s)
+proofread rejected (2 problems)
+  hl1 (the first headline on screen) must name the place 'திருச்சி', e.g. 'திருச்சி: ...' or 'திருச்சி-இல் ...' - viewers share news of their own area
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 6 ('மேலும், அறிவிக்கப்பட்ட 6 ஆயிரம் கோடியில் பெரும்பகுதி ஊரக வேல'); 35 ('எனவே, மாவட்டம்வாரியாக முழுக் கணக்கெடுப்பு நடத்தி, மகசூல் இழப'); 50 ('எனவே, மாவட்டம்வாரியாக முழுக் கணக்கெடுப்பு நடத்தி, மகசூல் இழப'); 50 ('குறிப்பாக ஏக்கருக்கு ரூ.50 ஆயிரம் என அனைத்து விவசாயிகளுக்கும'); 6 ('6 ஆயிரம் கோடியில், நிவாரணத்துக்கு என ஒதுக்கப்படுவது ஆயிரம் க')
+viral: caption - தமிழகத்தின் 38 மாவட்டங்களும் வறட்சி: ரூ.6,000 கோடி நிவாரணம் போதாது என விவசாயிகள்
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
+ok gemini/gemini-3.5-flash (29s)
+attempt 1 gemini/gemini-3.5-flash: 2 problems
+  reel_script sentence 1 (heard in the first 3 seconds) must name the place 'திருச்சி' and the news itself, e.g. 'திருச்சி-இல் ... 3 பேர் கைது.' - viewers decide in 3 seconds whether the news is about their area
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 40 (' ‘கடந்த 40 ஆண்டுகளில், 2026ம் ஆண்டில் தான், மத்திய ரிசர்வ் ')
+ok gemini/gemini-3.1-flash-lite (1s)
+ok gemini/gemini-3.1-flash-lite (0s)
+factcheck by gemini/gemini-3.1-flash-lite: 2 problems
+  The reel_script incorrectly states that the investment is in Trichy, whereas the article states it is for Tamil Nadu.
+  The reel_script mixes multiple unrelated news topics into one segment without clear transitions or context, making it confusing.
+repair 1 gemini/gemini-3.1-flash-lite: 2 -> 2 problems
+  fact-check: The reel_script incorrectly states that the investment is in Trichy, whereas the article states it is for Tamil Nadu.
+  fact-check: The reel_script mixes multiple unrelated news topics into one segment without clear transitions or context, making it confusing.
+ok gemini/gemini-3.1-flash-lite (5s)
+ok gemini/gemini-3-flash-preview (9s)
+ok gemini/gemini-3.1-flash-lite (1s)
+factcheck by gemini/gemini-3.1-flash-lite: 2 problems
+  The reel_script incorrectly states that the 97,000 crore investment is in Trichy, whereas the article states it is a statewide investment in Tamil Nadu.
+  The slides_spec headline 'திருச்சி: 40,000 பேருக்கு வேலை வாய்ப்பு' incorrectly attributes the statewide investment to Trichy.
+repair 2 gemini/gemini-3.1-flash-lite: 2 -> 2 problems
+  fact-check: The reel_script incorrectly states that the 97,000 crore investment is in Trichy, whereas the article states it is a statewide investment in Tamil Nadu.
+  fact-check: The slides_spec headline 'திருச்சி: 40,000 பேருக்கு வேலை வாய்ப்பு' incorrectly attributes the statewide investment to Trichy.
+ok gemini/gemini-3.1-flash-lite (2s)
+hl2 stays whole (35 letters): '₹97,000 கோடி முதலீட்டுக்கு ஒப்புதல்'
+proofread rejected (4 problems)
+  slide 1 line 1 longer than 60 characters
+  slide 3 line 2 longer than 60 characters
+  hl1 (the first headline on screen) must name the place 'திருச்சி', e.g. 'திருச்சி: ...' or 'திருச்சி-இல் ...' - viewers share news of their own area
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 40 (' ‘கடந்த 40 ஆண்டுகளில், 2026ம் ஆண்டில் தான், மத்திய ரிசர்வ் ')
+viral: caption - தமிழகத்தில் ₹97,000 கோடி முதலீட்டுக்கு அமைச்சரவை ஒப்புதல்: 40,000 பேருக்கு வேலைவ
+bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261230-0038","first":"RN-753"}
+posting job started at once
+writing [N]: ரயில் டிக்கெட் முறைகேடு: 
+நிகழாண்டில் 56 போ் கைது
+ok gemini/gemini-3-flash-preview (6s)
+bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261230-0039","first":"RN-754"}
+writing [N]: அத்தியாவசியப் பொருள்கள் கடத்தல்: 356 வழக்குகள் பதிவு; 373 பே
+fail gemini/gemini-3.1-flash-lite: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+ok gemini/gemini-3.1-flash-lite (1s)
+factcheck by gemini/gemini-3.1-flash-lite: 0 problems
+repair 1 gemini/gemini-3.1-flash-lite: 1 -> 0 problems
+hl2 stays whole (30 letters): 'கியூபா தாக்குதலுக்கு எதிர்ப்பு'
+ok gemini/gemini-3.1-flash-lite (2s)
+hl2 stays whole (30 letters): 'கியூபா தாக்குதலுக்கு எதிர்ப்பு'
+ok gemini/gemini-3.1-flash-lite (1s)
+factcheck by gemini/gemini-3.1-flash-lite: 0 problems
+proofread by gemini/gemini-3.1-flash-lite: 0 problems
+viral: caption - மணப்பாறை, வையம்பட்டியில் இடதுசாரிகள் ஆர்ப்பாட்டம்: கியூபாவைத் தாக்கிய அமெரிக்காவ
+ok gemini/gemini-3-flash-preview (7s)
+picture library: the private copy is used
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
+library check: lib_protest_crowd_1.jpg 75, tn_assault_01.jpg 0, tn_protest_01.jpg 0
+image match: True The illustration depicts a crowd of protesters holding red flags, fitting a political protest scene. There are no large 
+fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+image match: True The scene correctly depicts a political protest with flags and motorcycles in an Indian town setting, but the store sign
+image match: refused - garbled letters on a board
+fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+image match: True The scene shows a protest rally with red flags and motorbikes on a street, suiting the news context well, and the text o
+image match: True The illustration depicts a crowd of protesters holding red flags, which fits the news story about a political protest by
+images made: 3 for 'Left parties hold protest in Manapparai '
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261230-0040","first":"RN-755"}
+ok gemini/gemini-3-flash-preview (14s)
+attempt 1 gemini/gemini-3-flash-preview: 4 problems
+  hl1 is 45 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  hl2 is 29 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
+  reel_script has 79 words; need 59-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption needs 5 hashtags (Instagram max), has 6
+ok gemini/gemini-3.1-flash-lite (3s)
+hl2 stays whole (29 letters): 'ரூ.6 லட்சம் டிக்கெட் பறிமுதல்'
+ok gemini/gemini-3.1-flash-lite (2s)
+factcheck by gemini/gemini-3.1-flash-lite: 0 problems
+repair 1 gemini/gemini-3.1-flash-lite: 4 -> 0 problems
+hl2 stays whole (29 letters): 'ரூ.6 லட்சம் டிக்கெட் பறிமுதல்'
+ok gemini/gemini-3-flash-preview (13s)
+attempt 1 gemini/gemini-3-flash-preview: 6 problems
+  reel_script reads out phone / contact numbers (1800 599 5950) - keep every contact number in the caption only; in the voice say: 'தொடர்பு எண்கள், முழு விவரம் விவரப்பகுதியில் உள்ளன'
+  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  hl2 is 31 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
+  numbers not found in the article: 245
+  slides_spec.loc 'திருச்சி மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 307 ('திருச்சி குடிமைப்பொருள் வழங்கல் மற்றும் குற்றப் புலனாய்வுத் '); 319 ('திருச்சி குடிமைப்பொருள் வழங்கல் மற்றும் குற்றப் புலனாய்வுத் '); 11 ('அரிசி அல்லாத மற்ற 11 வழக்குகளில் 12 போ் கைது செய்யப்பட்டு, '); 220 ('அரிசி அல்லாத மற்ற 11 வழக்குகளில் 12 போ் கைது செய்யப்பட்டு, '); 270 ('அரிசி அல்லாத மற்ற 11 வழக்குகளில் 12 போ் கைது செய்யப்பட்டு, '); 4 ('அரிசி அல்லாத மற்ற 11 வழக்குகளில் 12 போ் கைது செய்யப்பட்டு, ')
+ok gemini/gemini-3.1-flash-lite (2s)
+hl2 stays whole (29 letters): 'ரூ.6 லட்சம் டிக்கெட் பறிமுதல்'
+ok gemini/gemini-3.1-flash-lite (0s)
+factcheck by gemini/gemini-3.1-flash-lite: 0 problems
+proofread by gemini/gemini-3.1-flash-lite: 0 problems
+viral: caption - திருச்சியில் ரயில் டிக்கெட் முறைகேடு: 56 பேர் கைது, ரூ.6 லட்சம் மதிப்பிலான டிக்க
+ok gemini/gemini-3-flash-preview (9s)
+ok gemini/gemini-3.1-flash-lite (15s)
+repair 1 gemini/gemini-3.1-flash-lite: 6 -> 3 problems
+  reel_script writes ages as newspaper shorthand (அரிசி, 14,); say it as a news reader: '12 வயது மகன் ராஜா', 'கவுசிக் (14 வயது)' -> '14 வயதான கவுசிக்'
+  numbers not found in the article: 245
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 22 ('அத்துடன் ரேஷன் கடைகளில் முறைகேட்டில் ஈடுபட்ட 4 விற்பனையாளா்க'); 2 ('2.05 லட்சம் அபராதத்தை நீதிமன்றத்தில் செலுத்தியுள்ளனா்..32.12'); 05 ('2.05 லட்சம் அபராதத்தை நீதிமன்றத்தில் செலுத்தியுள்ளனா்..32.12'); 51 ('2.05 லட்சம் அபராதத்தை நீதிமன்றத்தில் செலுத்தியுள்ளனா்..32.12'); 23 ('2.05 லட்சம் அபராதத்தை நீதிமன்றத்தில் செலுத்தியுள்ளனா்..32.12'); 21 ('21.98 லட்சமும், கைப்பற்றப்பட்ட ரேஷன் அரிசிக்கு அபராதமாக ரூ.')
+library check: lib_arrest_escort_1.jpg 35, lib_handcuffs_table_1.jpg 45
+ok gemini/gemini-3.1-flash-lite (2s)
+repair 2 gemini/gemini-3.1-flash-lite: 3 -> 3 problems
+  reel_script writes ages as newspaper shorthand (அரிசி, 14,); say it as a news reader: '12 வயது மகன் ராஜா', 'கவுசிக் (14 வயது)' -> '14 வயதான கவுசிக்'
+  numbers not found in the article: 245
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 21 ('21.98 லட்சமும், கைப்பற்றப்பட்ட ரேஷன் அரிசிக்கு அபராதமாக ரூ.'); 98 ('21.98 லட்சமும், கைப்பற்றப்பட்ட ரேஷன் அரிசிக்கு அபராதமாக ரூ.')
+ok gemini/gemini-3-flash-preview (12s)
+attempt 2 gemini/gemini-3-flash-preview: 5 problems
+  reel_script has 77 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  reel_script writes ages as newspaper shorthand (அரிசி, 14,); say it as a news reader: '12 வயது மகன் ராஜா', 'கவுசிக் (14 வயது)' -> '14 வயதான கவுசிக்'
+  numbers not found in the article: 245
+  slides_spec.loc 'திருச்சி மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 307 ('திருச்சி குடிமைப்பொருள் வழங்கல் மற்றும் குற்றப் புலனாய்வுத் '); 319 ('திருச்சி குடிமைப்பொருள் வழங்கல் மற்றும் குற்றப் புலனாய்வுத் '); 11 ('அரிசி அல்லாத மற்ற 11 வழக்குகளில் 12 போ் கைது செய்யப்பட்டு, '); 31 ('அரிசி அல்லாத மற்ற 11 வழக்குகளில் 12 போ் கைது செய்யப்பட்டு, '); 51 ('2.05 லட்சம் அபராதத்தை நீதிமன்றத்தில் செலுத்தியுள்ளனா்..32.12'); 23 ('2.05 லட்சம் அபராதத்தை நீதிமன்றத்தில் செலுத்தியுள்ளனா்..32.12')
+ok gemini/gemini-3.1-flash-lite (3s)
+repair 1 gemini/gemini-3.1-flash-lite: 5 -> 3 problems
+  reel_script writes ages as newspaper shorthand (அரிசி, 14,); say it as a news reader: '12 வயது மகன் ராஜா', 'கவுசிக் (14 வயது)' -> '14 வயதான கவுசிக்'
+  numbers not found in the article: 243
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 33 ('அரிசி அல்லாத மற்ற 11 வழக்குகளில் 12 போ் கைது செய்யப்பட்டு, '); 212 ('பாதுகாப்பற்ற முறையில் சிலிண்டா்கள் பதுக்கி வைத்திருந்ததாக ஒர')
+ok gemini/gemini-3.1-flash-lite (2s)
+repair 2 gemini/gemini-3.1-flash-lite: 3 -> 2 problems
+  reel_script writes ages as newspaper shorthand (அரிசி, 14,); say it as a news reader: '12 வயது மகன் ராஜா', 'கவுசிக் (14 வயது)' -> '14 வயதான கவுசிக்'
+  numbers not found in the article: 245
+ok gemini/gemini-3-flash-preview (10s)
+hl1 stays whole (41 letters): 'திருச்சியில் 133 டன் ரேஷன் அரிசி பறிமுதல்'
+attempt 3 gemini/gemini-3-flash-preview: 5 problems
+  reel_script reads out phone / contact numbers (1800 599 5950) - keep every contact number in the caption only; in the voice say: 'தொடர்பு எண்கள், முழு விவரம் விவரப்பகுதியில் உள்ளன'
+  reel_script has 77 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption needs 5 hashtags (Instagram max), has 6
+  slides_spec.loc 'திருச்சி மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 307 ('திருச்சி குடிமைப்பொருள் வழங்கல் மற்றும் குற்றப் புலனாய்வுத் '); 319 ('திருச்சி குடிமைப்பொருள் வழங்கல் மற்றும் குற்றப் புலனாய்வுத் '); 11 ('அரிசி அல்லாத மற்ற 11 வழக்குகளில் 12 போ் கைது செய்யப்பட்டு, '); 31 ('அரிசி அல்லாத மற்ற 11 வழக்குகளில் 12 போ் கைது செய்யப்பட்டு, '); 33 ('அரிசி அல்லாத மற்ற 11 வழக்குகளில் 12 போ் கைது செய்யப்பட்டு, '); 22 ('அத்துடன் ரேஷன் கடைகளில் முறைகேட்டில் ஈடுபட்ட 4 விற்பனையாளா்க')
+library check, gemini-3.6-flash: ReadTimeout HTTPSConnectionPool(host='generativelang
+ok gemini/gemini-3.1-flash-lite (11s)
+hl1 stays whole (41 letters): 'திருச்சியில் 133 டன் ரேஷன் அரிசி பறிமுதல்'
+repair 1 gemini/gemini-3.1-flash-lite: 5 -> 4 problems
+  reel_script leaves out the headline's key number(s) 133 (date / time / count / amount) - say them; shorten by dropping repetition and side details instead
+  reel_script has 56 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  slides_spec.loc 'திருச்சி மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 51 ('2.05 லட்சம் அபராதத்தை நீதிமன்றத்தில் செலுத்தியுள்ளனா்..32.12'); 23 ('2.05 லட்சம் அபராதத்தை நீதிமன்றத்தில் செலுத்தியுள்ளனா்..32.12'); 21 ('21.98 லட்சமும், கைப்பற்றப்பட்ட ரேஷன் அரிசிக்கு அபராதமாக ரூ.'); 98 ('21.98 லட்சமும், கைப்பற்றப்பட்ட ரேஷன் அரிசிக்கு அபராதமாக ரூ.'); 24 ('32.12 லட்சம் அபராதம் விதிக்கப்பட்டது..கட்டணமில்லா புகாா் எண்')
+ok gemini/gemini-3.1-flash-lite (2s)
+hl1 stays whole (41 letters): 'திருச்சியில் 133 டன் ரேஷன் அரிசி பறிமுதல்'
+repair 2 gemini/gemini-3.1-flash-lite: 4 -> 2 problems
+  reel_script writes ages as newspaper shorthand (அரிசி, 14,); say it as a news reader: '12 வயது மகன் ராஜா', 'கவுசிக் (14 வயது)' -> '14 வயதான கவுசிக்'
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 24 ('32.12 லட்சம் அபராதம் விதிக்கப்பட்டது..கட்டணமில்லா புகாா் எண்')
+hl1 stays whole (41 letters): 'திருச்சியில் 133 டன் ரேஷன் அரிசி பறிமுதல்'
+library check, gemini-3.5-flash: RuntimeError 503
+opening check: nothing fits
+ok anthropic/claude-haiku-5-5 (paid call 1 of this run: in 5164, cached 0, cache write 0, out 1830)
+hl1 stays whole (41 letters): 'திருச்சியில் 133 டன் ரேஷன் அரிசி பறிமுதல்'
+claude repair 1 anthropic/claude-haiku-5-5: 2 -> 2 problems
+  reel_script writes ages as newspaper shorthand (அரிசி, 14,); say it as a news reader: '12 வயது மகன் ராஜா', 'கவுசிக் (14 வயது)' -> '14 வயதான கவுசிக்'
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 24 ('32.12 லட்சம் அபராதம் விதிக்கப்பட்டது..கட்டணமில்லா புகாா் எண்')
+image match: True The scene depicts Indian police officers standing behind a large table covered with seized illegal tickets and laptops, 
+image match: True The illustration depicts illegal tickets seized in a railway fraud case, matching the news story, and the text on the ti
+ok anthropic/claude-haiku-5-5 (paid call 2 of this run: in 2480, cached 0, cache write 24410, out 3176)
+hl1 stays whole (41 letters): 'திருச்சியில் 356 வழக்குகள், 373 பேர் கைது'
+hl2 stays whole (39 letters): 'ரேஷன் அரிசி <b>133.575 டன்</b> பறிமுதல்'
+claude rewrite anthropic/claude-haiku-5-5: 5 problems
+  reel_script reads out phone / contact numbers (1800 599 5950) - keep every contact number in the caption only; in the voice say: 'தொடர்பு எண்கள், முழு விவரம் விவரப்பகுதியில் உள்ளன'
+  reel_script has 98 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  reel_script has numbers without their meaning (245); write what each number is: '15 வயது', '30 பாட்டில்கள்', 'அக்டோபர் 26ஆம் தேதி'
+  numbers not found in the article: 245
+  slides_spec.loc 'திருச்சி மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)
+image match: True The scene depicts a railway station which is relevant to the story, but the text on the building is garbled and nonsensi
+image match: refused - garbled letters on a board
+ok anthropic/claude-haiku-5-5 (paid call 3 of this run: in 5262, cached 0, cache write 0, out 1865)
+hl1 stays whole (41 letters): 'திருச்சியில் 133 டன் ரேஷன் அரிசி பறிமுதல்'
+claude repair 1 anthropic/claude-haiku-5-5: 2 -> 1 problems
+  reel_script writes ages as newspaper shorthand (அரிசி, 14,); say it as a news reader: '12 வயது மகன் ராஜா', 'கவுசிக் (14 வயது)' -> '14 வயதான கவுசிக்'
+hl1 stays whole (41 letters): 'திருச்சியில் 133 டன் ரேஷன் அரிசி பறிமுதல்'
+image match: True The illustration depicts Trichy railway station which correctly matches the location context of the news story, and the 
+images made: 3 for 'Railway ticket fraud in Trichy Division:'
+ok gemini/gemini-3.1-flash-lite (3s)
+hl1 stays whole (41 letters): 'திருச்சியில் 133 டன் ரேஷன் அரிசி பறிமுதல்'
+proofread rejected (4 problems)
+  reel_script reads out phone / contact numbers (1800 599 5950) - keep every contact number in the caption only; in the voice say: 'தொடர்பு எண்கள், முழு விவரம் விவரப்பகுதியில் உள்ளன'
+  slide 3 title longer than 18 characters
+  reel_script writes ages as newspaper shorthand (அரிசி, 14,); say it as a news reader: '12 வயது மகன் ராஜா', 'கவுசிக் (14 வயது)' -> '14 வயதான கவுசிக்'
+  post_to must be 'Trichy 360'
+viral: caption - திருச்சியில் ரேஷன் அரிசி, உரம் கடத்தல்: 373 பேர் கைது
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261230-0041","first":"RN-756"}
+ok gemini/gemini-3-flash-preview (8s)
+library check: lib_arrest_escort_1.jpg 35, lib_handcuffs_table_1.jpg 35
+opening check: th_arrest_1.jpg 85, th_arrest_3.jpg 85, th_arrest_2.jpg 85, th_arrest_6.jpg 50, th_crime_1.jpg 65, th_crime_2.jpg 80, th_crime_3.jpg 70, th_crime_4.jpg 85
+image match: True The scene depicts gas cylinders and sacks of grain, which fits the context of smuggled essential goods, but the text on 
+image match: refused - garbled letters on a board
+image match: True The scene depicts gas cylinders and sacks of grain/fertilizer which directly relates to smuggling of essential goods, an
+image match: True The scene depicts a large seizure of vehicles, which aligns with arrests for smuggling goods, and there are no large mis
+images made: 3 for '373 arrested for smuggling essential goo'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261230-0042","first":"RN-757"}
+earlier stories still waiting for images: []
+instagram check: 50 recent posts read from the page
+pick round: only the picked links are written (research_free/pick.py)
+manual link added (reserve): https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/29/சீமைக்-கருவேல-மரங்கள்-அகற்றும்-பணி-ஆய்வு
+manual link added (reserve): https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/28/லால்குடியில்-நின்று-சென்றகுருவாயூா்-ரயிலுக்கு-வரவேற்பு
+manual link added (reserve): https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/29/dry-port-needed-in-tiruchi-demand-placed-with-union-finance-minister
+manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/29/smuggling-of-essential-commodities-356-cases-registered-373-arrested
+manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/29/56-arrested-this-year-over-railway-ticket-irregularities
+manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/29/மணப்பாறை-வையம்பட்டியில்-இடதுசாரிகள்-ஆா்ப்பாட்டம்
+manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/29/farmers-discontent-despite-declaration-of-drought-in-all-districts
+manual link added: https://www.dinamalar.com/news/tamil-nadu-news/hourly-replies---30122026/4416950
+candidate filter: collected=8
+to write: 8 Trichy district candidates (max 5 stories)
+round: top 5 of 8 candidates
+candidates waiting: 8 Trichy; time left 79 min
+try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/hourly-replie
+try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
+try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
+auto images: 0 of 1 stories ({})
+posting job started at once
+try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
+auto images: 0 of 1 stories ({})
+try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 8})
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 11})
+candidate loop ended: left 3, tried={'N': 5}, done={'N': 5}, time left 75 min
+filed: 5 Trichy district stories (target 5), reels only
+queue: 0 news waiting to be written
+All News sheet: {"ok":true,"added":8,"updated":0} 
+stories: 5
