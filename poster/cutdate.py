@@ -94,7 +94,7 @@ def explicit_dates(text, ref):
     """dates with a month ('12 டிசம்பர்', 'டிச.12', '12.12.2026') near `ref`; a January date read in December is next year's"""
     F = _fr()
     out = []
-    for d in list(F.dates_in(str(text or ""), ref.year)) + num_dates(text):
+    for d in list(F.dates_in(str(text or ""), ref)) + num_dates(text):
         if (d - ref).days < -200:
             try:
                 d = d.replace(year=d.year + 1)

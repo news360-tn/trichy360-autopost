@@ -561,7 +561,7 @@ def power_cut_day_passed(row, nd=None):
         day, _ = freshness.cut_day(head, pub)
     else:      # Namakkal's freshness.py: the date in the headline, else the day after publishing for 'நாளை', else the publish day
         p_ = freshness.pub_date(pub)
-        ds = list(freshness.dates_in(head, (p_ or datetime.now(IST).date()).year))
+        ds = list(freshness.dates_in(head, p_ or datetime.now(IST).date()))
         for d_, m_, y_ in re.findall(r"(?<![\d.])(\d{1,2})[./-](\d{1,2})[./-](20\d\d|\d\d)(?![\d.])", head):
             try:
                 ds.append(datetime(int(y_) + (2000 if len(y_) == 2 else 0), int(m_), int(d_)).date())

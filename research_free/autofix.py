@@ -68,7 +68,7 @@ def power_cut_still_ahead(row, now):
         day, _ = freshness.cut_day(head, row.get("published"))
     else:
         pub = freshness.pub_date(row.get("published"))
-        ds = list(freshness.dates_in(head, now.year))
+        ds = list(freshness.dates_in(head, now.date()))
         for d_, m_, y_ in re.findall(r"(?<![\d.])(\d{1,2})[./-](\d{1,2})[./-](20\d\d|\d\d)(?![\d.])", head):      # '27.11.26'
             try:
                 ds.append(datetime.date(int(y_) + (2000 if len(y_) == 2 else 0), int(m_), int(d_)))

@@ -94,7 +94,7 @@ def announced_day(art):
     title, pub = str((art or {}).get("title") or ""), F.pub_date((art or {}).get("published"))
     ref = pub or datetime.datetime.now(IST).date()
     def dates(t):
-        return {x for x in list(F.dates_in(t, ref.year)) + list(F._num_dates(t)) if ref <= x <= ref + datetime.timedelta(days=20)}
+        return {x for x in list(F.dates_in(t, ref)) + list(F._num_dates(t)) if ref <= x <= ref + datetime.timedelta(days=20)}
     ds = dates(title)
     if not ds and pub:
         m = DAY.search(title)

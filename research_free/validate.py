@@ -64,7 +64,7 @@ def _calendar_digits():
     """today's / yesterday's / tomorrow's day, the month number and the year (IST): a story written today may name them"""
     import datetime as _dt
     now = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=5, minutes=30)))
-    out = {str(now.year), str(now.month)}
+    out = {str(now.month)} | {str((now + _dt.timedelta(days=k)).year) for k in (-60, 0, 60)}      # owner 29 Dec: in December the year of a January date too
     for k in (-2, -1, 0, 1, 2):
         out.add(str((now + _dt.timedelta(days=k)).day))
     return out

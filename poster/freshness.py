@@ -40,8 +40,17 @@ def _mon_en(t):
     return EN_M.get(t[:3].lower())
 
 
+def near_year(ref, month, day):
+    """owner 29 Dec: the date of a day and month written without a year, seen from `ref`: 'ஜன. 8' read on 29 December is next year's
+    (Tirupur: a job fair on 8 January and a power cut on 2 January were refused as "has passed"), 'டிச. 30' read on 2 January last year's"""
+    d = datetime.date(ref.year, month, day) if (month, day) != (2, 29) else datetime.date(ref.year, 2, 28)
+    y = ref.year + (1 if (d - ref).days < -200 else -1 if (d - ref).days > 300 else 0)
+    return datetime.date(y, month, day)
+
+
 def dates_in(text, year):
-    """explicit dates ('23 Oct', 'Oct 23', '23 அக்டோபர்', 'அக். 23') found in the text -> list of date objects"""
+    """explicit dates ('23 Oct', 'Oct 23', '23 அக்டோபர்', 'அக். 23') found in the text -> list of date objects. `year`: a year, or
+    the day the text is read on (then each date gets the year near that day, see near_year)"""
     out = []
     pats_en = [(r"\b(\d{1,2})(?:st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*", 1, 2),
                (r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})\b", 2, 1)]
@@ -65,7 +74,7 @@ def dates_in(text, year):
     res = []
     for d, mo in out:
         try:
-            res.append(datetime.date(year, mo, d))
+            res.append(near_year(year, mo, d) if isinstance(year, datetime.date) else datetime.date(year, mo, d))
         except (ValueError, TypeError):
             pass
     return res
@@ -97,7 +106,7 @@ def stale_reason(headline_ta, headline_en, category, published, today=None):
     if not TRIGGER.search(text) and not price:
         return ""
     pub = pub_date(published)
-    ds = dates_in(f"{headline_ta} {headline_en}", today.year)
+    ds = dates_in(f"{headline_ta} {headline_en}", today)
     ds = [d for d in ds if (d - today).days < 300]
     if not ds and SHUT.search(text):      # owner 11 Dec: '11ம் தேதி' / '11ல்' with no month is a date too
         ds = [d for d in _cutdate().day_only_dates(f"{headline_ta} {headline_en}", pub or today) if (d - today).days < 300]
@@ -237,7 +246,7 @@ def power_cut_over(headline_ta, headline_en, published, now=None, extra=""):
         return ""
     now = now or datetime.datetime.now(IST)
     today, pub = now.date(), pub_date(published)
-    ds = [d for d in dates_in(text, today.year) if abs((d - today).days) < 300]
+    ds = [d for d in dates_in(text, today) if abs((d - today).days) < 300]
     ds = ds or _cutdate().day_only_dates(text, pub or today)      # owner 11 Dec: '11ம் தேதி' with no month
     day = max(ds) if ds else (word_day(text, pub) or pub)      # owner 14 Dec: நாளை மறுநாள் = +2
     if day != today:
@@ -313,7 +322,7 @@ def power_cut_ahead(headline, published, today=None):
     if not is_power_cut(headline):
         return False
     today = today or datetime.datetime.now(IST).date()
-    ds = [d for d in dates_in(headline or "", today.year) + _num_dates(headline) if abs((d - today).days) < 300]
+    ds = [d for d in dates_in(headline or "", today) + _num_dates(headline) if abs((d - today).days) < 300]
     ds = ds or _cutdate().day_only_dates(headline, pub_date(published) or today)      # owner 11 Dec: '11ம் தேதி' with no month
     if ds:
         return max(ds) >= today
@@ -371,7 +380,7 @@ def cut_day(headline, published):
     for 'நாளை', else the day it was published"""
     pub = pub_date(published)
     ref = pub or datetime.datetime.now(IST).date()
-    ds = [d for d in dates_in(headline or "", ref.year) + _num_dates(headline) if abs((d - ref).days) < 300]
+    ds = [d for d in dates_in(headline or "", ref) + _num_dates(headline) if abs((d - ref).days) < 300]
     ds = ds or _cutdate().day_only_dates(headline, ref)      # owner 11 Dec: '11ம் தேதி' / '11ல்' with no month = the next 11th
     if ds:
         return max(ds), True
@@ -544,7 +553,7 @@ def old_event(text, today=None):
     today = today or datetime.datetime.now(IST).date()
     if any(w in t for w in RECENT_WORDS) or FOLLOW.search(t):
         return ""
-    if any(abs((d - today).days) <= 7 for d in dates_in(t, today.year)):
+    if any(abs((d - today).days) <= 7 for d in dates_in(t, today)):
         return ""
     tam = {**TA_ABB, **TA_FULL}
     mon = "|".join(sorted(tam, key=len, reverse=True))
@@ -613,11 +622,11 @@ def _names(t):
 
 
 def _numbers(t):
-    """distinctive numbers: 3+ digits or with a decimal point (2015, 2.25, 11.15) - not this year or last year, not round amounts"""
+    """distinctive numbers: 3+ digits or with a decimal point (2015, 2.25, 11.15) - not this, last or next year, not round amounts"""
     y = datetime.datetime.now(IST).year
     t = re.sub(r"(?<=\d),(?=\d)", "", t or "")
     return {n for n in re.findall(r"\d+(?:\.\d+)?", t)
-            if (len(n) >= 3 or "." in n) and n not in (str(y), str(y - 1)) and not ("." not in n and int(n) % 100 == 0)}      # 1,000 police / Rs 500 are not distinctive
+            if (len(n) >= 3 or "." in n) and n not in (str(y), str(y - 1), str(y + 1)) and not ("." not in n and int(n) % 100 == 0)}      # 1,000 police / Rs 500 are not distinctive
 
 
 def same_incident(a, b, df_n, shared=None, r=None):
@@ -833,7 +842,7 @@ def tomorrow_is_late(texts, published, now=None):
     now = now or datetime.datetime.now(IST)
     today = now.date()
     nums = globals().get("_num_dates")
-    ds = {d for d in dates_in(t, today.year) + (nums(t) if nums else []) if abs((d - today).days) < 300}      # also 19-11-2026
+    ds = {d for d in dates_in(t, today) + (nums(t) if nums else []) if abs((d - today).days) < 300}      # also 19-11-2026
     if after:
         if ds:
             day = max(ds)
@@ -940,7 +949,7 @@ def past_due(texts, published, now=None):
             if any(int(y) > today.year for y in re.findall(r"(?<!\d)(20\d\d)(?!\d)", sent)):
                 return ""      # a later year is named (2028ஆம் ஆண்டு மே 31): still ahead
             plain = re.sub(r"\d+[.,]\d+\s*(?=லட்ச|கோடி|ஏக்கர்|கிலோ|கி\.?மீ|சதவீ|%|டன்|அடி|மீட்டர்|ரூ)", " ", sent)      # 3.25 லட்சம் is not a date
-            ds = [d for d in dates_in(plain, today.year) + (nums(plain) if nums else []) if abs((d - today).days) < 300]
+            ds = [d for d in dates_in(plain, today) + (nums(plain) if nums else []) if abs((d - today).days) < 300]
             day = max(ds) if ds else (word_day(sent, pub) or (pub if pub and TODAY.search(sent) else None))
             if not day:
                 continue
