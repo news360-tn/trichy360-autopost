@@ -99,34 +99,34 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-29 | `7e48b3c` | Trichy and Karur pilot: news order and crime headlines; skip rate, picture check, fewer paid AI calls |
-| 2026-12-29 | `c0edaa3` | stories shared / Instagram pause |
-| 2026-12-29 | `2b3d03e` | stories shared / Instagram pause |
-| 2026-12-29 | `f4028fa` | autofix: corrected held news |
-| 2026-12-29 | `d9823d7` | stories shared / Instagram pause |
-| 2026-12-29 | `bfbb85c` | stories shared / Instagram pause |
-| 2026-12-29 | `ea1a426` | pcpages: power cuts and news posted |
-| 2026-12-29 | `da2ad9c` | stories shared / Instagram pause |
-| 2026-12-29 | `264aaa9` | powercut: notices written |
-| 2026-12-29 | `f9ff0e5` | stories shared / Instagram pause |
-| 2026-12-29 | `565b98d` | stories shared / Instagram pause |
-| 2026-12-29 | `266a109` | stories shared / Instagram pause |
-| 2026-12-29 | `0d5db4e` | stories shared / Instagram pause |
-| 2026-12-29 | `4122d66` | stories shared / Instagram pause |
-| 2026-12-29 | `bdd31c1` | autofix: corrected held news |
-| 2026-12-29 | `d331f55` | stories shared / Instagram pause |
-| 2026-12-29 | `d085ba6` | stories shared / Instagram pause |
-| 2026-12-29 | `7e31f83` | powercut: notices written |
-| 2026-12-29 | `b927db8` | stories shared / Instagram pause |
-| 2026-12-29 | `59803ae` | pcpages: power cuts and news posted |
-| 2026-12-29 | `1c30fec` | stories shared / Instagram pause |
-| 2026-12-29 | `4c87fa4` | stories shared / Instagram pause |
-| 2026-12-29 | `834f29d` | stories shared / Instagram pause |
-| 2026-12-29 | `511d930` | stories shared / Instagram pause |
-| 2026-12-29 | `c9f62d6` | stories shared / Instagram pause |
-| 2026-12-29 | `cb04542` | powercut: notices written |
-| 2026-12-29 | `e6fa506` | pcpages: power cuts and news posted |
-| 2026-12-29 | `f62bde0` | stories shared / Instagram pause |
-| 2026-12-29 | `3858431` | autofix: corrected held news |
-| 2026-12-29 | `222fe04` | stories shared / Instagram pause |
+| 2026-12-29 | `e0b7681` | One news score learned from all 7 pages, same-name towns of other districts, AI label on the video carousel |
+| 2026-12-29 | `2a04743` | stories shared / Instagram pause |
+| 2026-12-29 | `215f22e` | stories shared / Instagram pause |
+| 2026-12-29 | `da6ef11` | stories shared / Instagram pause |
+| 2026-12-29 | `45043ec` | pcpages: power cuts and news posted |
+| 2026-12-29 | `12da470` | stories shared / Instagram pause |
+| 2026-12-29 | `b4b9373` | powercut: notices written |
+| 2026-12-29 | `1afb90f` | autofix: corrected held news |
+| 2026-12-29 | `feacea8` | stories shared / Instagram pause |
+| 2026-12-29 | `9632302` | stories shared / Instagram pause |
+| 2026-12-29 | `0592976` | stories shared / Instagram pause |
+| 2026-12-29 | `d978c73` | stories shared / Instagram pause |
+| 2026-12-29 | `3bd71ba` | stories shared / Instagram pause |
+| 2026-12-29 | `16f5bba` | stories shared / Instagram pause |
+| 2026-12-29 | `778493b` | powercut: notices written |
+| 2026-12-29 | `31cda0e` | pcpages: power cuts and news posted |
+| 2026-12-29 | `7160da9` | stories shared / Instagram pause |
+| 2026-12-29 | `6aa6356` | stories shared / Instagram pause |
+| 2026-12-29 | `3de8a75` | stories shared / Instagram pause |
+| 2026-12-29 | `9f91875` | autofix: corrected held news |
+| 2026-12-29 | `403b4d2` | stories shared / Instagram pause |
+| 2026-12-29 | `aebe858` | stories shared / Instagram pause |
+| 2026-12-29 | `a383914` | pcpages: power cuts and news posted |
+| 2026-12-29 | `422be1c` | stories shared / Instagram pause |
+| 2026-12-29 | `f2295c0` | powercut: notices written |
+| 2026-12-29 | `436f003` | stories shared / Instagram pause |
+| 2026-12-29 | `f9dece5` | stories shared / Instagram pause |
+| 2026-12-29 | `23edfe5` | stories shared / Instagram pause |
+| 2026-12-29 | `a070e6a` | stories shared / Instagram pause |
+| 2026-12-29 | `8116c9e` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
