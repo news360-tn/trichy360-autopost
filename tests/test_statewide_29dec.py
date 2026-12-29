@@ -93,6 +93,60 @@ def test_rain_of_the_next_hours_is_not_taken():
     assert S.kind_of("Rain Alert: அடுத்த 3 மணிநேரத்தில் மழைக்கு வாய்ப்பு")[0] == "" and S.kind_of("அடுத்த 24 மணி நேரத்தில் கனமழை பெய்யும்: வானிலை மையம்")[0] == "weather"
 
 
+@pytest.fixture
+def library(monkeypatch, tmp_path):
+    """a small library of reel pictures: one for ration shops, one opening picture for jobs, one of another subject"""
+    import re
+    import imagelib as L
+    rows = [{"file": "ration_1.jpg", "group": "ration", "pages": "all", "must": [re.compile("ரேஷன்")], "never": None}, {"file": "th_jobs_1.jpg", "group": "th_jobs", "theme": "jobs", "must": [], "never": None},
+            {"file": "crop_1.jpg", "group": "crop", "pages": "all", "must": [re.compile("நெல்")], "never": None}]
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    monkeypatch.delenv("IMAGE_LIBRARY", raising=False)
+    monkeypatch.setattr(L, "_ROWS", rows)
+    monkeypatch.setattr(L, "USED_FILE", tmp_path / "used.json")
+    monkeypatch.setattr(L, "_picture", lambda cfg, folder, name, release="": name.encode())
+    monkeypatch.setattr(L, "scores", lambda thumbs, *a: [80 for _ in thumbs])
+    return L
+
+
+def test_the_poster_takes_a_picture_of_the_reels_first(library, monkeypatch, tmp_path):
+    monkeypatch.setattr(pcnews, "new_picture", lambda *a: b"new")
+    ration, jobs, other = ({"headline_ta": h, "headline_en": "x", "story_id": "TN-1"} for h in ("ரேஷன் கடைகளில் பொங்கல் பரிசு", "டிஎன்பிஎஸ்சி அறிவிப்பு: 500 இடங்கள்", "வாக்காளர் பட்டியல் வெளியீடு"))
+    story = {"prompts": "A clear photo of an office in Tamil Nadu"}
+    assert S.picture(ration, story, tmp_path / "a", "govt").read_bytes() == b"ration_1.jpg"
+    assert S.picture(jobs, story, tmp_path / "b", "job").read_bytes() == b"th_jobs_1.jpg"
+    assert S.picture(jobs, story, tmp_path / "c", "job").read_bytes() == b"new"      # the same picture rests some days on this page
+    assert S.picture(other, story, tmp_path / "d", "govt").read_bytes() == b"new"
+    assert set(library.used()) == {"statewide|ration_1.jpg", "statewide|th_jobs_1.jpg"}
+
+
+def test_a_reel_picture_that_does_not_suit_or_a_dead_library_never_stops_the_poster(library, monkeypatch, tmp_path):
+    monkeypatch.setattr(pcnews, "new_picture", lambda *a: b"new")
+    row, story = {"headline_ta": "ரேஷன் கடைகளில் பொங்கல் பரிசு", "headline_en": "x", "story_id": "TN-1"}, {"prompts": "A clear photo"}
+    monkeypatch.setattr(library, "scores", lambda thumbs, *a: [60 for _ in thumbs])
+    assert S.picture(row, story, tmp_path / "a", "govt").read_bytes() == b"new"
+
+    def dead(*a):
+        raise RuntimeError("library not readable")
+    monkeypatch.setattr(library, "rows", dead)
+    assert S.picture(row, story, tmp_path / "b", "govt").read_bytes() == b"new"
+
+
+def test_every_kind_has_a_topic_picture_and_the_caption_does_not_ask_for_a_town(monkeypatch, tmp_path):
+    import newsposter
+
+    def none(*a):
+        raise RuntimeError("no free picture service answered")
+    monkeypatch.setattr(pcnews, "new_picture", none)
+    monkeypatch.setattr(S, "reel_picture", lambda *a: ("", None))
+    assert set(S.TOPIC) == set(S.THEME) == {k for k, _ in S.KINDS}
+    for kind in S.TOPIC:
+        assert Path(S.picture({"headline_ta": "ஒரு புதிய தகவல்", "headline_en": "x", "story_id": "TN-1"}, {"prompts": "A photo"}, tmp_path, kind)).stat().st_size > 9999
+    assert newsposter.topic_picture("ஆவாஸ் திட்டத்தில் வீடு கட்ட நிதி உதவி", "TN-1", tmp_path).name == "welfare_04.jpg"
+    monkeypatch.setattr(pcnews, "news_caption", lambda p, r: "தலைப்பு\n\n" + pcpages.SHARE_CALL)
+    assert "உங்கள் ஊரா" not in S.caption(C, {}) and S.SHARE in S.caption(C, {})
+
+
 class Calls:
     def __init__(self, monkeypatch, user="news360.tn"):
         self.got, self.user = [], user

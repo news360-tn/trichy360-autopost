@@ -7,7 +7,8 @@ It reuses what the other pages have, nothing parallel:
   choosing   kind_of() by the headline, then one call to a FREE model that rates how useful each headline is for people all over the state (judge);
              a daily maximum per kind ("kind_max") so that one topic never fills the day
   writing    poster/pcnews.py write_story: short writer, validator, fact check, duplicate and freshness check
-  poster     poster/newsposter.py + posterdesign.py, one picture of the library or a new one (free sources only)
+  poster     poster/newsposter.py + posterdesign.py; the picture: one made for the reels (library, cut to the poster), else a new one (free sources only),
+             else the owner's topic picture
   posting    Instagram API with Instagram login (secret IG_TOKEN_NEWS360TN); it takes a picture only as a public link, so it goes to R2 first
 Settings: poster/statewide.json. Posted news: poster/pcpages_state/news360tn.json (never the same news twice).
 
@@ -36,6 +37,7 @@ import pcpages  # noqa: E402
 log = pcpages.log
 DRY = os.environ.get("STATEWIDE_DRY") == "1"
 OUT = ROOT / "out" / "statewide"
+PAGE_NAME = "Statewide 360"      # this page in the record of used pictures (research_free/archive/library_used.json)
 
 
 def cfg():
@@ -239,35 +241,70 @@ def write(c, art, rows):
         pcnews.WRITE, pcnews.blocking = old, check
 
 
+SHARE = "📤 பலருக்கும் பயன்படும் தகவல் - ஷேர் பண்ணுங்க"      # the district pages ask 'your town?'
+
+
 def caption(c, row):
-    return pcnews.news_caption(page(c), row)
+    return pcnews.news_caption(page(c), row).replace(pcpages.SHARE_CALL, SHARE)
 
 
 # ---------------------------------------------------------------- the poster
-def picture(row, story, work):
-    """(jpg or None): a ready picture of the library that shows this news very closely, else a new one from the free sources, else the owner's picture of the topic;
+THEME = {"job": "jobs", "school": "education", "weather": "rain", "travel": "train", "money": "business", "health": "health", "govt": "government"}      # opening pictures of the reels, by kind
+TOPIC = {"job": "வேலைவாய்ப்பு", "school": "பள்ளி", "weather": "மழை", "travel": "ரயில்", "money": "வணிக", "health": "சுகாதார", "govt": "நலத்திட்ட"}      # the word that finds the owner's topic picture of a kind
+POSTER_ASK = ("One picture stands above the text of an information poster; it is a symbol of the subject, not a proof photo, and its top or bottom is cut away. Give each picture a mark 0-100: "
+              "90-100: it shows the subject of this news (the scheme, exam, train, office, goods or weather it is about). 75-89: a reader finds it natural for this news and nothing in it is wrong. "
+              "Below 60: another subject, or something the news does not say or contradicts (an accident, an arrest, a fire, a party, another vehicle or crop, a signboard of another office or place). ")
+
+
+def reel_picture(row, kind=""):
+    """(file name, bytes) of a picture made for the reels (the library, 1080 x 1920) that suits this news, ('', None) = none. The poster cuts it to its own shape
+    (newsposter.photo). owner 29 Dec: the pictures of the reels are used on this page too. A reel needs 90 of 100 for a scene; a poster needs "picture_match"."""
+    import imagelib as L
+    c, k = cfg(), L.settings()
+    if not k["on"] or os.environ.get("IMAGE_LIBRARY") == "0" or not os.environ.get("GEMINI_API_KEY"):
+        return "", None
+    k = dict(k, rest_days=int(c["picture_rest_days"]))
+    head, where, d = row["headline_ta"], L.pages(PAGE_NAME), L.used()
+    some = L.candidates(k, head, where) + L.openings(k, head, where)
+    rested = lambda f: all(f"{p}|{f}" not in d or L._days_ago(d[f"{p}|{f}"]) >= k["rest_days"] for p in where)      # noqa: E731
+    some += [r for r in L.rows(k) if r.get("theme") == THEME.get(kind, "-") and rested(r["file"])]
+    some = list({r["file"]: r for r in some}.values())[:8]
+    best = L._look(k, some, head, row["headline_en"], time.time() + L.BUDGET, int(c["picture_match"]), POSTER_ASK) if some else []
+    if not best:
+        return "", None
+    r = best[0][1]
+    return r["file"], L._picture(k, "pictures", r["file"], r.get("release", ""))
+
+
+def picture(row, story, work, kind=""):
+    """(jpg or None): a picture of the reels that suits this news, else a new one from the free sources, else the owner's picture of the topic;
     None = the drawn scene of the poster"""
     import newsposter
     scene = next((s.strip() for s in str(story.get("prompts") or "").split("\n---\n") if s.strip()), "")
+    name, data = "", None
     try:
-        if not scene:
-            raise ValueError("the writer gave no scene")
-        import imagelib
-        name, data = (imagelib.plan(row["headline_ta"], row["headline_en"], "Statewide 360", 1, cover=True) or {}).get(0) or ("", None)
+        name, data = reel_picture(row, kind)
+        log("statewide: picture of the reels:", name or "none suits")
+    except Exception as e:
+        log("statewide: the pictures of the reels could not be read:", str(e)[:150])
+    try:
         if data is None:
+            if not scene:
+                raise ValueError("the writer gave no scene")
             data = pcnews.new_picture(scene, row["headline_en"], 0)
         work.mkdir(parents=True, exist_ok=True)
         f = work / "picture.png"
         f.write_bytes(data)
         if name:
-            imagelib.mark(name, "Statewide 360")
+            import imagelib
+            imagelib.mark(name, PAGE_NAME)
         return f
     except Exception as e:
         log("statewide: no new picture, the topic picture is used:", str(e)[:150])
-        return newsposter.topic_picture(row["headline_ta"], row["story_id"], work)
+        return newsposter.topic_picture(row["headline_ta"], row["story_id"], work) or newsposter.topic_picture(TOPIC.get(kind, ""), row["story_id"], work)
 
 
-def poster(c, row, story, art, work, ask=None):
+def poster(c, row, story, art, work, ask=None, kind=""):
     """[jpg, ...] 1 to 3 pages; raises when the text cannot be shown well"""
     import newsposter
     import post
@@ -276,7 +313,7 @@ def poster(c, row, story, art, work, ask=None):
         ask = lambda s, u: llm.ask_json(s, u, light=True)      # noqa: E731
     d = newsposter.content(row["headline_ta"], row["caption"], c["district_ta"], newsposter.date_of(row["caption"]) or post.chip_date(row), row["story_id"][-4:], row["category"], "", ask,
                            page=c["key"], paper=post.poster_paper(row))
-    pic = picture(row, story, work)
+    pic = picture(row, story, work, kind)
     if pic:
         d["pic"], d["oy"] = newsposter.photo(pic)
         d["ai"] = True
@@ -388,7 +425,7 @@ def run(c=None, dry=None, now=None):
         row = pcnews.news_row(key, page(c), story, art, it["kind"], it["useful"])
         row["story_id"] = row["story_id"].replace(key.upper() + "-NW", "TN")
         try:
-            jpgs = poster(c, row, story, art, OUT / row["story_id"])
+            jpgs = poster(c, row, story, art, OUT / row["story_id"], kind=it["kind"])
         except Exception as e:
             log("statewide: poster not made:", str(e)[:200])
             st.setdefault("news_tries", {})[it["key"]] = int((st.get("news_tries") or {}).get(it["key"]) or 0) + 1

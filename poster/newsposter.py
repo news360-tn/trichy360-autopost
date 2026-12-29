@@ -111,6 +111,9 @@ NOT = re.compile(r"இல்லை|வில்லை|அல்ல\b|அல்�
 SOFT = re.compile(r"கோரிக்கை|கோரி|வலியுறுத்|எதிர்பார்|திட்டமிட|உத்தேச|பரிசீல|வாய்ப்பு|குற்றச்சாட்|குற்றம்சாட்|புகார்|எனக் கூறப்படு|கூறப்படுகிற|தெரிகிறது|வேண்டும்|படும்|படலாம்|உள்ளது என|என்றார்|என்றும்|கூறினா|தெரிவித்")
 
 
+_INITIAL = re.compile(r"[\u0b85-\u0bb9][\u0bbe-\u0bcd\u0bd7]*|[A-Z]")
+
+
 def sentences(text):
     out, cur = [], ""
     for part in re.split(r"(?<=[.!?])\s+|\n+", text or ""):
@@ -120,7 +123,8 @@ def sentences(text):
         cur = f"{cur} {part}".strip()
         last = cur.split()[-1]
         core = last.rstrip(".").split(".")[-1].strip("(\"'“‘")
-        if last.endswith(".") and (core in _ABBR or last.rstrip(".") in _ABBR) or re.fullmatch(r"\(?\d{1,2}[.)]", cur):      # "1." alone = the number of a list line
+        # owner 29 Dec (Namakkal RN-1576 'ஆட்சியர் லி | மதுபாலன்'): one single letter with a dot is the initial of a name
+        if last.endswith(".") and (core in _ABBR or last.rstrip(".") in _ABBR or _INITIAL.fullmatch(core)) or re.fullmatch(r"\(?\d{1,2}[.)]", cur):      # "1." alone = the number of a list line
             continue
         out.append(cur)
         cur = ""
@@ -311,6 +315,9 @@ def badge_of(head, big=None):
     return None
 
 
+_LABELLED = re.compile(r"[^:\d]{2,26}:\s*(.+)")
+
+
 def content(headline, caption, place="", date="", sid="", cat="", topic="", ask=None, page="trichy", paper=""):
     head, src = story(caption)
     head = _head(head if 12 <= len(head) <= 120 else (headline or head))
@@ -345,17 +352,30 @@ def content(headline, caption, place="", date="", sid="", cat="", topic="", ask=
     if big and re.match(r"மணி(?!\s?நேர)", re.sub(r"^[\d\s.:,–-]+", "", big["value"] + " " + big["label"])):
         big = None      # a clock time is no big number
     pts = [p for p in pts if not p.rstrip().endswith(":")] or pts      # "நிகழ்வின் முக்கிய அம்சங்கள்:" alone says nothing
+    def says(q, p):
+        """q already has the numbers and (nearly) all words of p"""
+        ws = [w for w in _words(p) if w not in _GLUE]
+        return set(_nums(p)) <= set(_nums(q)) and sum(1 for w in ws if any(x.startswith(_stem(w)) for x in _words(q))) >= .9 * len(ws)
+    facts = facts_of(caption, date, place)
+    full = [p for p in pts if not _LABELLED.fullmatch(p)]
+
+    def told(p):
+        """a line 'label: value' whose value stands in the headline, in a full point or on a fact card of page 1"""
+        m = _LABELLED.fullmatch(p)
+        return bool(m) and any(says(q, m.group(1)) for q in [head] + full + [v for _, _, v in facts])
     seen, out = set(), []
     for p in pts:
-        ws = [w for w in _words(p) if w not in _GLUE]
-        again = any(set(_nums(p)) <= set(_nums(q)) and sum(1 for w in ws if any(x.startswith(_stem(w)) for x in _words(q))) >= .9 * len(ws) for q in out)
-        if p not in seen and not again:      # the short "key points" at a caption's end repeat its sentences
+        if p not in seen and not told(p) and not any(says(q, p) for q in out):      # the short "key points" at a caption's end repeat its sentences
             seen.add(p)
             out.append(p)
+    if sub and says(head, sub):      # owner 29 Dec: the strip under the headline said the headline again
+        sub = ""
+    if len(out) > 3 and says(head, out[0]):      # and so did the first point
+        out = out[1:]
     out = [re.sub(rf"(?:நேற்று முன்தினம்|நேற்று|இன்று|நாளை)\s*\(({MONTH}\s\d{{1,2}})\)", r"\1", p) for p in out]      # the date alone: 'yesterday' is wrong a day later
     n = int(re.sub(r"\D", "", str(sid)) or 0)
     c = {"id": sid, "head": head, "points": out, "sub": sub, "big": big, "place": place, "date": date, "n": n, "how": how, "page": page, "paper": paper,
-         "scene": scene_of(head + " " + cat, topic), "facts": facts_of(caption, date, place), "badge": badge_of(head, big)}
+         "scene": scene_of(head + " " + cat, topic), "facts": facts, "badge": badge_of(head, big)}
     c["layout"] = posterdesign.layout_of(head, out, c["scene"], c["badge"], c["facts"])
     return c
 
@@ -584,7 +604,7 @@ TOPIC_PICS = (
     ("தங்கம்|நகை", "business_01"), ("காய்கறி|தக்காளி|வெங்காய|சந்தை", "business_02"), ("வியாபாரி|வணிக|கடைகள்", "business_04"),
     ("பொங்கல்|தீபாவளி|திருவிழா|பண்டிகை", "festival_01 festival_02 festival_03"), ("புத்தாண்டு", "festival_04"),
     ("திமுக|அதிமுக|தவெக|பாஜக|கட்சி|தேர்தல்|பொதுக்கூட்ட", "politics_01 politics_03 politics_02"),
-    ("கட்டட|கட்டுமான|கட்டிட|வீட்டு வசதி", "welfare_04"), ("உதவித்\s?தொகை|நலத்திட்ட|உரிமைத்\s?தொகை|நிவாரண|ஓய்வூதிய", "welfare_03 welfare_02"),
+    ("கட்டட|கட்டுமான|கட்டிட|வீட்டு வசதி|வீடு கட்ட|ஆவாஸ்", "welfare_04"), ("உதவித்\s?தொகை|நலத்திட்ட|உரிமைத்\s?தொகை|நிவாரண|ஓய்வூதிய", "welfare_03 welfare_02"),
     ("முகாம்|கூட்டம்", "welfare_02 government_03"), ("அரசு|ஆட்சியர்|கலெக்டர்|அமைச்சர்|மாநகராட்சி|நகராட்சி|அரசாணை", "government_01 government_02 government_03"),
 )
 
