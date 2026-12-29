@@ -213,7 +213,7 @@ COURT_NAME = re.compile(r"மதுரை\S{0,3}\s*(?:கிளை|அமர்�
 # village names that are also everyday words ('வீட்டின் பூட்டை உடைத்து' = broke the lock): never proof that a story is this district's
 EVERYDAY_WORDS = {"பூட்டை", "கலவை", "பரவை", "தண்டலை", "எழுமலை", "நரசிங்கம்", "பகண்டை"}
 # towns next to the three districts that their papers' pages also carry
-NEARBY_OTHER = ["செஞ்சி", "திண்டிவனம்", "விக்கிரவாண்டி", "மரக்காணம்", "வளவனூர்", "விருத்தாசலம்", "பண்ருட்டி", "ஆம்பூர்", "வாணியம்பாடி", "குடியாத்தம்",
+NEARBY_OTHER = ["திருத்தணி", "ஊத்துக்கோட்டை", "கும்மிடிப்பூண்டி", "செஞ்சி", "திண்டிவனம்", "விக்கிரவாண்டி", "மரக்காணம்", "வளவனூர்", "விருத்தாசலம்", "பண்ருட்டி", "ஆம்பூர்", "வாணியம்பாடி", "குடியாத்தம்",
                 "காட்பாடி", "பேரணாம்பட்டு", "ஸ்ரீவைகுண்டம்", "கம்பம்", "பழனி", "அருப்புக்கோட்டை", "மானாமதுரை", "கேரள", "ஆந்திர", "கர்நாடக"]
 
 
@@ -240,6 +240,24 @@ def places_of(dist):
     return own, {w for w in other if w not in own and not any(w.startswith(o) or o.startswith(w) for o in own)}
 
 
+def happened_elsewhere(dist, url, text, own, other):
+    """owner 29 Dec (Ranipet 360 posted an attack at Tiruttani, of the paper's Tiruvallur page, because the injured man's home is Arakkonam; the reel
+    never said so): the report opens with a place that is not this district's ('திருத்தணி: ...') and its first lines name this district only as
+    somebody's home or not at all. The headline names no place of ours (asked before). A report of this district's own page is never judged here"""
+    import allnews
+    import districtguard as g
+    if dist.url_ours(url.lower()):
+        return False
+    m = g.DATELINE.search(text or "")
+    if not m or len(m.group(0).split()) > 3:
+        return False
+    if _first(m.group(0), own | {w for w in EVERYDAY_WORDS if w in {pcpages.modern_ta(t) for t in dist.towns}}) is not None:
+        return False
+    if _first(g.HOME.sub(" ", g.ROAD.sub(" ", g.lead_of(text[m.end():]))), own) is not None:
+        return False
+    return bool(allnews.url_district(url)) or _first(m.group(0), other) is not None or g.outside_state(m.group(0))
+
+
 def relevant(dist, art):
     """the story is really about this district (owner 23 Dec): the headline names a place of it; else the place named FIRST in the opening
     lines (the paper's dateline) is one of this district; else the paper's own page of this district carries it, no other place is named at
@@ -255,6 +273,8 @@ def relevant(dist, art):
     if _first(title, own) is not None:
         return True
     if _first(title, other) is not None or court:
+        return False
+    if happened_elsewhere(dist, str(art.get("url") or ""), text, own, other):
         return False
     a, b = _first(lead, own), _first(lead, other)
     if a is not None:

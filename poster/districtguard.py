@@ -69,6 +69,23 @@ COMPLAINT_URL = re.compile(r"pukaarpetti\.dailythanthi\.com|dailythanthi\.com/(?
 ROAD = re.compile(r"[஀-௿]+(?:\s*[-–]\s*[஀-௿]+)*(?:\s+(?:பிரிவு|பிரதான|மெயின்|சர்வீஸ்|புறவழி|இணைப்பு|ரிங்|பழைய|புதிய))?\s*(?:[஀-௿]*வழிச்சாலை|(?<![஀-௿])(?:நெடுஞ்சாலை|சாலை|ரோடு|பைபாஸ்))[஀-௿]*")
 NEAR = re.compile(r"([஀-௿.]+)\s+(?:அருகே|அருகில்|அடுத்த)\s+([஀-௿.]{3,})")
 DATELINE = re.compile(r"^\s*[஀-௿ .]{2,30}\s*:\s*")
+# where a person comes from ("ராணிப்பேட்டை மாவட்டம், அரக்கோணம் பழனிப்பேட்டையைச் சேர்ந்தவர்") is not where the news happened
+HOME = re.compile(r"(?:(?![஀-௿]*(?:ில்|அருகே|அருகில்)[\s,])[஀-௿.]+[,\s]+){0,4}[஀-௿]+(?:ைச்|ைத்|ை)\s*சேர்ந்த[஀-௿]*")
+
+
+def dateline_elsewhere(url_district, title, text, ours, A=None):
+    """'' or the place another district's event is reported from. Owner 29 Dec (Ranipet reel: 'திருத்தணி: ...' of the paper's Tiruvallur page, taken
+    because the injured man comes from Arakkonam): the headline names no place of ours, the report opens with the name of a place that is not
+    ours, and its first lines name ours only as somebody's home or not at all - then it is another district's event when the paper filed it
+    there, or when that place is known to be elsewhere"""
+    A = A or _allnews()
+    m = DATELINE.search(str(text or ""))
+    if not m or own_place(ROAD.sub(" ", str(title or "")), A):
+        return ""
+    place = m.group(0).strip(" :\n")
+    if len(place.split()) > 3 or own_place(place, A) or own_place(HOME.sub(" ", ROAD.sub(" ", lead_of(str(text)[m.end():]))), A):
+        return ""
+    return place if (url_district and url_district not in ours) or other_place(place, A) or outside_state(place) else ""
 
 
 def outside_state(t):
@@ -118,8 +135,11 @@ def article_problem(url, title, text, ours, A=None):
     named = other_district_named(lead, A)
     if named:
         return f"the article places the event in {named} district"
+    away = "" if d in ours else dateline_elsewhere(d, title, text, ours, A)
+    if away:
+        return f"not this district's news (it happened at {away}; the headline names no place of ours)"
     if d and d not in ours:
-        if not own_place(ROAD.sub(" ", title), A) and not own_place(ROAD.sub(" ", lead), A):
+        if not own_place(ROAD.sub(" ", title), A) and not own_place(HOME.sub(" ", ROAD.sub(" ", lead)), A):
             return f"not this district's news (the source is filed under {d})"
     elif d in ours:
         dl = (DATELINE.search(lead) or [""])[0]

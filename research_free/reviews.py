@@ -15,6 +15,20 @@ _PAGES = re.compile(r"பக்\s*\.\s*:?\s*\d{2,4}|பக்கங்கள்\
 _PRICE = re.compile(r"(?:விலை\s*[:\-–]?\s*)?(?:ரூ\s*\.?|₹)\s*\d{2,4}(?!\s*(?:லட்ச|கோடி|ஆயிர))")
 _BOOK = re.compile(r"நாவல(?:ில்|ாசிரிய|ாக|்(?!\s*(?:மர|பழ|கன்ற|விதை)))|நூலாசிரிய|இந்நூல்|இந்த\s*நூல்|கதாபாத்திர|கதைக்கள|சிறுகதை|கதாநாயக")
 REASON = "feature / review of a book, a film or a story - not news"
+# owner 29 Dec (Erode RN-1138, '2026-ல் திருமணம் செய்துகொண்ட பிரபலங்கள்!'): a photo story or a list of film / sports stars is no district news - unless its
+# headline names a place of the district
+LIST_URL = re.compile(r"/amp-?stories/|/photo-?stor(?:y|ies)/", re.I)
+LIST = re.compile(r"20\d\d\D{0,45}பிரபலங்கள்|(?:VIP|விஐபி|நட்சத்திர)\s*ஜோடி|(?:rewind|ரீவைண்ட்|flashback)\s*20\d\d|புகைப்பட(?:த்)?\s*தொகுப்பு|photo\s*gallery|"
+                  r"(?:டாப்|top)\s*-?\s*\d+\s*(?:நடிக|படங்கள்|திரைப்பட|பாடல்|வீரர்|ஹீரோ)|பாக்ஸ்\s*ஆபிஸ்|ஓடிடி\s*(?:ரிலீஸ்|வெளியீடு)", re.I)
+LIST_REASON = "feature / list or photo story of film and sports stars - not this district's news"
+
+
+def _ours(title):
+    try:
+        import allnews
+        return bool(allnews.has_place(title))
+    except Exception:
+        return False
 
 
 def why(title, url="", text=""):
@@ -22,6 +36,8 @@ def why(title, url="", text=""):
     t, u, x = str(title or ""), unquote(str(url or "")), str(text or "")
     if URL.search(u):
         return REASON
+    if (LIST_URL.search(u) or LIST.search(t)) and not _ours(t):
+        return LIST_REASON
     if EVENT.search(t):
         return ""
     if TITLE.search(t):
