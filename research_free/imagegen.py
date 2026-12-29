@@ -19,7 +19,7 @@ USED = {}
 def _one(model, body, key):
     r = requests.post(GEN + model, json=body, timeout=150,
                       headers={"Authorization": "Bearer " + key, "Accept": "application/json"})
-    if r.status_code == 422 and re.search("width|height", r.text) and (body.get("width"), body.get("height")) != (1024, 1024):      # a size it does not take: the square one, cut to shape after
+    if r.status_code == 422 and "string_too_long" not in r.text and re.search("width|height", r.text) and (body.get("width"), body.get("height")) != (1024, 1024):      # a size it does not take: the square one, cut to shape after
         return _one(model, dict(body, width=1024, height=1024), key)
     if r.status_code != 200:
         raise RuntimeError(f"{model} {r.status_code}: {r.text[:300]}")
@@ -410,19 +410,11 @@ def generate_wide(prompt, seed=0, free_only=False):
             print("imagegen (wide):", str(e)[:220], file=sys.stderr)
     nkey = os.environ.get("NVIDIA_API_KEY")
     if nkey:
-        w, h = WIDE_SIZES["nvidia"]
-        for model, _ in MODELS:
-            if model in DEAD:
-                continue
-            try:
-                body = {"prompt": prompt, "width": w, "height": h, "steps": 4} if "dev" not in model else \
-                       {"prompt": prompt, "mode": "base", "cfg_scale": 3.5, "width": w, "height": h, "steps": 28}
-                img = _one(model, body, nkey)
-                USED[model] = USED.get(model, 0) + 1
-                return to_wide_size(img)
-            except Exception as e:
-                last = e
-                print("imagegen (wide):", str(e)[:220], file=sys.stderr)
+        try:
+            return to_wide_size(_nvidia(prompt, seed, nkey, WIDE_SIZES["nvidia"]))
+        except Exception as e:
+            last = e
+            print("imagegen (wide):", str(e)[:220], file=sys.stderr)
     fkey = os.environ.get("FAL_KEY")
     if fkey and not free_only and os.environ.get("FAL_ENABLE", "1") == "1" and FAL_SCENE_MODEL not in DEAD:
         try:
@@ -442,34 +434,80 @@ def generate_wide(prompt, seed=0, free_only=False):
     raise RuntimeError(f"no wide picture made: {last or 'no image service configured'}")
 
 
-def generate_nvidia(prompt, seed=0, key=None):
-    key = key or os.environ.get("NVIDIA_API_KEY")
-    if not key:
-        raise RuntimeError("NVIDIA_API_KEY missing")
+# owner 29 Dec: this model takes at most 800 characters of prompt (422 string_too_long); the news prompts have up to 1,800
+NVIDIA_CHARS = 800
+SLOW = {}      # model -> timeouts one after the other in this run
+
+
+def short_prompt(prompt, limit=NVIDIA_CHARS, plain=False):
+    """the prompt within `limit` characters: the scene (it stands first) and the 'No text ...' line stay, the style words between them are cut
+    at a sentence end, else at a word end. plain=True (the second try after the content filter): only the first sentence of the scene."""
+    p = " ".join(str(prompt or "").split())
+    if len(p) <= limit and not plain:
+        return p
+    tail = CLEAN.strip()
+    head = re.sub(r"\s*No text\b[^.]*\.?", "", p.replace(tail, "")).strip()
+    room = max(0, min(limit, 300 if plain else limit) - len(tail) - 1)
+    if plain:
+        head = re.split(r"(?<=[.!?])\s+", head)[0]
+    if len(head) > room:
+        cut = head[:room + 1]
+        ends = [m.end() for m in re.finditer(r"[.!?](?=\s)", cut)]
+        head = cut[:ends[-1]] if ends and ends[-1] >= room * 0.5 else cut.rsplit(" ", 1)[0][:room].rstrip(" ,;:-(")
+    if head and head[-1] not in ".!?":
+        head += "." if len(head) < room else ""
+    return (head + " " + tail).strip()
+
+
+def _nvidia(prompt, seed, key, size=None):
+    """one picture from NVIDIA's models. A closed model or a refused key (401 / 403 / 404 / 410) is not asked again in this run, and neither is one
+    that timed out twice running. owner 29 Dec: a prompt that is too long, ONE timeout and the content filter say nothing about the next
+    picture - they put the model away for the whole run, and the reels after it went out without a picture (Madurai 4 of 10)."""
     last = None
     for model, build in MODELS:
         if model in DEAD:
             continue
+        limit, plain = NVIDIA_CHARS, False
         for k in range(2):
             try:
-                img = _one(model, build(prompt, seed + k), key)
+                body = build(short_prompt(prompt, limit, plain), seed + k)
+                if size:
+                    body.update(width=size[0], height=size[1])
+                img = _one(model, body, key)
                 USED[model] = USED.get(model, 0) + 1
+                SLOW.pop(model, None)
                 return img
             except Exception as e:
                 last = e
                 m = str(e)
-                if "Timeout" in type(e).__name__ or "timed out" in m:
-                    m += " 504 timeout"
-                print("imagegen:", m[:220], file=sys.stderr)
-                if any(c in m for c in (" 401", " 403", " 404", " 410", " 422", " 504")):
+                print("imagegen:", re.sub(r"'base64': '[^']*'?", "'base64': ...", m)[:220], file=sys.stderr)
+                if "Timeout" in type(e).__name__ or "timed out" in m or f"{model} 504" in m:
+                    SLOW[model] = SLOW.get(model, 0) + 1
+                    if SLOW[model] >= 2:
+                        DEAD.add(model)
+                        break
+                elif "CONTENT_FILTERED" in m:
+                    plain = True      # the same words are refused again: the second try says only what is in the picture
+                elif "string_too_long" in m:
+                    n = re.search(r"at most (\d+) char", m)
+                    limit = min(int(n.group(1)) if n else limit // 2, limit - 100)
+                elif any(c in m for c in (" 401", " 403", " 404", " 410", " 422")):
                     DEAD.add(model)
                     break
-                if any(c in m for c in (" 402", " 429")):
-                    time.sleep(8) if " 429" in m and k == 0 else None
-                    if k == 1 or " 402" in m:
-                        break
-                time.sleep(3)
-    raise RuntimeError(f"all image models failed: {last}")
+                elif " 402" in m:
+                    break
+                elif " 429" in m and k == 0:
+                    time.sleep(8)
+                if k == 0:
+                    time.sleep(3)
+    raise RuntimeError(f"all image models failed: {str(last)[:300] if last else 'not asked again in this run'}")
+
+
+def generate_nvidia(prompt, seed=0, key=None):
+    key = key or os.environ.get("NVIDIA_API_KEY")
+    if not key:
+        raise RuntimeError("NVIDIA_API_KEY missing")
+    return _nvidia(prompt, seed, key)
 
 
 if __name__ == "__main__":
