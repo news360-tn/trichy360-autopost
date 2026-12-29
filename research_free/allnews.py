@@ -185,7 +185,10 @@ def other_district(title):
 
 # these headlines are never Trichy-district news, even when Trichy is one name in a long list
 ALWAYS_OUTSIDE = ["மாவட்டங்களில்", "மாவட்டங்களுக்கு", "மாவட்டங்கள்", "தமிழகத்தில்", "தமிழ்நாட்டில்", "தமிழகம் முழுவதும்", "மாநிலம் முழுவதும்",
-                  "மத்தியப் பிரதேச", "மத்திய பிரதேச", "ராஜ்யசபா", "மாநிலங்களவை", "பிரதமர்", "இடைத்தேர்தல்", "தேர்தல் ஆணையம்", "உச்ச நீதிமன்றம்"]
+                  "மத்தியப் பிரதேச", "மத்திய பிரதேச"]
+# national and election politics: outside only when the headline names no place of ours - a by-election in our own constituency, the Prime
+# Minister's visit or a court order about our town is local news (owner 29 Dec: political news is posted too, none is missed)
+POLITICS_OUTSIDE = ["ராஜ்யசபா", "மாநிலங்களவை", "பிரதமர்", "இடைத்தேர்தல்", "தேர்தல் ஆணையம்", "உச்ச நீதிமன்றம்"]
 # weather forecasts / alerts are not local reporting
 WEATHER_FORECAST = ["மழை எச்சரிக்கை", "மஞ்சள் எச்சரிக்கை", "ஆரஞ்சு எச்சரிக்கை", "சிவப்பு எச்சரிக்கை", "வானிலை", "ரெட் அலர்ட்", "ஆரஞ்சு அலர்ட்", "மஞ்சள் அலர்ட்", "மழைக்கு வாய்ப்பு", "மழை பெய்ய வாய்ப்பு",
                     "கனமழை பெய்யும்", "கனமழைக்கு வாய்ப்பு", "காற்றழுத்த", "புயல் உருவாக", "வளிமண்டல", "பள்ளிகளுக்கு விடுமுறை"]
@@ -323,6 +326,8 @@ def outside_district(text, via=""):
     that names another place and none of ours. A headline that names no place at all is KEPT (many local reports omit it) - the article itself
     is checked for a Trichy place before anything is written (collect.py)."""
     text = text or ""
+    if any(w in text for w in POLITICS_OUTSIDE) and not has_place(text):
+        return True
     if any(w in text for w in ALWAYS_OUTSIDE):
         return True
     if any(w in text for w in WEATHER_FORECAST) and not has_place(text):      # owner 31 Oct: a rain alert FOR Trichy is news; a general forecast is not
@@ -352,7 +357,7 @@ def statewide(title, rain=False):
         return not has_place(t) or any(w in t for w in ALWAYS_OUTSIDE + ["NDRF", "தேசிய பேரிடர் மீட்பு", "மாவட்டங்க", "தமிழகம் முழுவதும்"])
     if re.search(r"\d+\s*இடங்களில்", t):      # RN-38: raids at 25 places across the state
         return True
-    return (any(w in t for w in STATE_NEWS + STATE_WIDE + ALWAYS_OUTSIDE) or any(_word_start(f, t) for w in OTHER_PLACES if w not in ("கோபி", "பவானி") for f in _forms(w))      # also people's names
+    return (any(w in t for w in STATE_NEWS + STATE_WIDE + ALWAYS_OUTSIDE + ([] if has_place(t) else POLITICS_OUTSIDE)) or any(_word_start(f, t) for w in OTHER_PLACES if w not in ("கோபி", "பவானி") for f in _forms(w))      # also people's names
             or any(re.search(r"\b" + w + r"\b", low) for w in OTHER_EN))
 
 
