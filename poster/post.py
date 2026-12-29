@@ -3952,6 +3952,19 @@ class _NoVoiceLookup(Exception):
     """owner 14 Dec: the v4 reel design always uses the voice model (no recorded voice is looked up)"""
 
 
+def to_website(row, link):
+    """owner 27 Oct: every posted story goes to the website at once - from a reel and (29 Dec) also from a poster or picture post, which has no reel
+    that would send it: since the posters began on 28 Dec their news never reached the site. A website problem never stops posting."""
+    try:
+        import website
+        k = comment_kind(row)      # owner 26 Nov: the website shows the same safe line as the source comment
+        row["_safe_kind"] = k["kind"] + ("+not_guilty" if k["not_guilty"] else "")
+        link = link if "/reel/" in str(link) else ""      # the site shows only a reel link: a poster keeps the reel link another page already has
+        website.send(row, link)
+    except Exception as e:
+        log("website step skipped:", str(e)[:150])
+
+
 def run_story_page(row, page):
     """Build the carousel and the reel, run every check, and only then publish (carousel first, then reel)."""
     global PAGE, LOGO, TAG
@@ -4275,6 +4288,8 @@ def run_story_page(row, page):
                         publish_story(token, media["story"], "image", row)
                 except Exception as e:
                     log("story image not made (post itself is fine):", e)
+                if picture_post:      # a news without a reel; with a reel, the reel sends it
+                    to_website(row, link)
                 fb = "" if as_poster else share_facebook(sid, "photos", urls, caption, row=row)
                 if fb:
                     done.append(("facebook", fb))
@@ -4320,13 +4335,7 @@ def run_story_page(row, page):
                 done.append(("reel", link))
                 first_comment(token, mid, sid, row)
                 publish_story(token, url, "video", row)
-                try:      # website OFF for now: website.send does nothing without WEBSITE_INGEST_KEY (a website problem never stops posting)
-                    import website
-                    k = comment_kind(row)      # owner 26 Nov: the website shows the same safe line as the source comment
-                    row["_safe_kind"] = k["kind"] + ("+not_guilty" if k["not_guilty"] else "")
-                    website.send(row, link)
-                except Exception as e:
-                    log("website step skipped:", str(e)[:150])
+                to_website(row, link)
                 fb = share_facebook(sid, "reel", [url], caption, row=row, ig_media=mid)      # owner 21 Nov: waits if the gap is not over
                 if fb:
                     done.append(("facebook", fb))
