@@ -3,92 +3,170 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://tamil.samayam.com/tamil-nadu/news/trichy-dindigul-highway-red-road-markings-slender-loris-protection/articleshow/137131054.cms",
-  "candidate filter: collected=1",
-  "to write: 1 Trichy district candidates (max 1 stories)",
-  "round: top 1 of 1 candidates",
-  "candidates waiting: 1 Trichy; time left 79 min",
-  "try (N) manual=True: https://tamil.samayam.com/tamil-nadu/news/trichy-dindigul-hi",
+  "manual link added: https://tamil.abplive.com/news/trichy/trichy-power-shutdown-on-december-30-2026-full-list-of-affected-areas-tnn-282984",
+  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/don-t-give-bribe-if-you-ask-for-it-by-saying-my-name-ramesh/4416728",
+  "candidate filter: collected=2",
+  "to write: 2 Trichy district candidates (max 2 stories)",
+  "round: top 2 of 2 candidates",
+  "candidates waiting: 2 Trichy; time left 79 min",
+  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/don-t-give-br",
+  "try (N) manual=True: https://tamil.abplive.com/news/trichy/trichy-power-shutdown-",
   "auto images: 1 of 1 stories ({'fal-ai/flux/schnell': 3})",
   "posting job started at once",
-  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 78 min",
-  "filed: 1 Trichy district stories (target 1), reels only",
+  "auto images: 1 of 1 stories ({'fal-ai/flux/schnell': 6})",
+  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 73 min",
+  "filed: 2 Trichy district stories (target 2), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":1,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":2,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
-  "switching away from gemini/gemini-3.6-flash for 3 min",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
-  "switching away from gemini/gemini-3.5-flash for 3 min",
-  "ok gemini/gemini-3-flash-preview (11s)",
+  "ok gemini/gemini-3.6-flash (46s)",
+  "ok gemini/gemini-3.1-flash-lite (8s)",
+  "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "ok gemini/gemini-3.1-flash-lite (6s)",
   "ok gemini/gemini-3.1-flash-lite (4s)",
+  "ok gemini/gemini-3.6-flash (47s)",
+  "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "ok gemini/gemini-3.6-flash (35s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite",
+  "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "no connection to gemini/gemini-3.6-flash after 3 tries - skipped for 3 min",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
+  "ok gemini/gemini-3-flash-preview (12s)",
   "ok gemini/gemini-3.1-flash-lite (2s)",
-  "ok gemini/gemini-3.1-flash-lite (4s)",
-  "ok gemini/gemini-3-flash-preview (8s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite"
+  "fail gemini/gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing h",
+  "fail gemini/gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing h",
+  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
+  "ok groq/qwen/qwen3.8-27b (4s)",
+  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "ok gemini/gemini-3-flash-preview (5s)",
+  "ok gemini/gemini-3-flash-preview (8s)"
  ],
  "stories": [
   {
-   "tamil_headline": "திருச்சி - திண்டுக்கல் சாலையில் சிவப்பு நிற சாலை குறியீடுகள்: தேவாங்குகளைப் பாதுகாக்க NHAI புதிய முயற்சி",
-   "english_headline": "Red reflective road markings on Trichy-Dindigul highway to protect Slender Loris; NHAI starts 3.5 km project near Kadavur Sanctuary",
-   "category": "Roads & Transport",
-   "location": "திருச்சி - திண்டுக்கல் சாலை, திண்டுக்கல் மாவட்டம்",
+   "tamil_headline": "திருச்சியில் என் பெயரை கூறி லஞ்சம் கேட்டால் தர வேண்டாம்: அமைச்சர் ரமேஷ் அறிக்கை",
+   "english_headline": "Do not pay bribes using my name in Trichy district, report to police: Minister Ramesh",
+   "category": "Government & Services",
+   "location": "Trichy district",
    "importance": "Medium",
    "scope": "district",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "புதிய முயற்சி",
-    "loc": "திருச்சி - திண்டுக்கல் சாலை",
-    "hl1": "திருச்சி சாலையில் சிவப்பு குறியீடு",
-    "hl2": "தேவாங்குகளைப் முயற்சி",
+    "cat": "அமைச்சர் அறிக்கை",
+    "loc": "திருச்சி",
+    "hl1": "திருச்சியில் லஞ்சம் கேட்டால் தரவேண்டாம்",
+    "hl2": "அமைச்சர் ரமேஷ் எச்சரிக்கை",
     "slides": [
      {
-      "title": "என்ன நடக்கிறது?",
+      "title": "அமைச்சர் அறிக்கை",
       "lines": [
-       "திருச்சி - திண்டுக்கல் சாலையில் சிவப்பு குறியீடு",
-       "தேவாங்குகளை விபத்தில் இருந்து பாதுகாக்க முயற்சி",
-       "தேசிய நெடுஞ்சாலை ஆணையம் பணிகளைத் தொடங்கியது"
+       "திருச்சியில் <b>லஞ்சம்</b> கேட்டால் கொடுக்க வேண்டாம்",
+       "இந்து சமய அறநிலையத் துறை அமைச்சர் <b>ரமேஷ்</b> அறிக்கை",
+       "தவெக சார்பில் அறிக்கை வெளியீடு"
       ]
      },
      {
-      "title": "எங்கே, எவ்வளவு?",
+      "title": "யார் கேட்டால்?",
       "lines": [
-       "கடவூர் தேவாங்கு சரணாலயத்தை ஒட்டிய சாலை",
-       "சுமார் 3.5 கி.மீ தூரத்திற்கு குறியீடுகள்",
-       "இரவு நேர விபத்துகளைத் தவிர்க்க நடவடிக்கை"
+       "ஒப்பந்ததாரர்கள், கட்சியினர், <b>இடைத்தரகர்கள்</b>",
+       "அமைச்சர் பெயரைப் பயன்படுத்தி பணம் கேட்டால்",
+       "பரிசுப் பொருட்கள் லஞ்சமாகக் கேட்டால் <b>தரவேண்டாம்</b>"
       ]
      },
      {
-      "title": "ஏன் இந்த முயற்சி?",
+      "title": "என்ன நடவடிக்கை?",
       "lines": [
-       "11,806 ஹெக்டேர் பரப்பளவில் சரணாலயம்",
-       "அரிய வகை சாம்பல் நிற தேவாங்குகள் பாதுகாப்பு",
-       "தெர்மோபிளாஸ்டிக் குறியீடுகள் மூலம் வேகம் குறைப்பு"
+       "லஞ்சம் கேட்பவர்கள் மீது <b>போலீசில் புகார்</b> அளிக்க வேண்டும்",
+       "உடனடியாக நடவடிக்கை எடுக்க பொதுமக்கள் அறிவுறுத்தல்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சி - திண்டுக்கல் தேசிய நெடுஞ்சாலையில் தேவாங்குகளைப் பாதுகாக்க 3.5 கிலோமீட்டர் தூரத்திற்குச் சிவப்பு நிற சாலை குறியீடுகள் அமைக்கப்படுகின்றன. கடவூர் சரணாலயத்தை ஒட்டியுள்ள பகுதிகளில் தேசிய நெடுஞ்சாலை ஆணையம் இந்தப் பணிகளை மேற்கொண்டு வருகிறது. இரவு நேரங்களில் சாலைகளைக் கடக்கும் அரிய வகை சாம்பல் நிற தேவாங்குகள் விபத்தில் சிக்காமல் இருக்க, பிரதிபலிப்பு தெர்மோபிளாஸ்டிக் குறியீடுகள் மூலம் வாகனங்களின் வேகம் கட்டுப்படுத்தப்படுகிறது. வனத்துறையின் கோரிக்கையை ஏற்று, வனவிலங்கு பாதுகாப்பிற்காக இந்தத் திட்டம் செயல்படுத்தப்பட்டு வனவிலங்கு ஆர்வலர்களிடையே வரவேற்பைப் பெற்றுள்ளது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 திருச்சி - திண்டுக்கல் சாலையில் சிவப்பு நிற குறியீடுகள்: தேவாங்குகளைப் பாதுகாக்க NHAI அதிரடி!\n📍 இடம்: திருச்சி - திண்டுக்கல் தேசிய நெடுஞ்சாலை, திண்டுக்கல் மாவட்டம்\n🗓️ நாள்: டிசம்பர் 29, 2026\n\n📰 முழு விவரம்:\nதிண்டுக்கல் மாவட்டத்தில் திருச்சி - திண்டுக்கல் தேசிய நெடுஞ்சாலையில் அரிய வகை தேவாங்குகளைப் பாதுகாக்கப் புதிய முயற்சி மேற்கொள்ளப்பட்டுள்ளது. 11,806 ஹெக்டேர் பரப்பளவு கொண்ட கடவூர் தேவாங்கு சரணாலயத்தை ஒட்டியுள்ள 3.5 கிலோமீட்டர் தூரத்திற்குச் சிவப்பு நிற பிரதிபலிப்பு தெர்மோபிளாஸ்டிக் குறியீடுகள் அமைக்கப்படுகின்றன. இதன் மூலம் வாகனங்களின் வேகம் குறைக்கப்பட்டு, இரவு நேரங்களில் சாலைகளைக் கடக்கும் சாம்பல் நிற தேவாங்குகள் விபத்தில் சிக்காமல் பாதுகாக்கப்படும்.\n\nRed reflective road markings for Slender Loris protection | Trichy news\n📍 Trichy - Dindigul Road, Dindigul | 29 December 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Dindigul #SlenderLoris #திருச்சி",
-   "prompts": "NHAI workers in high-visibility neon vests are applying bright red reflective thermoplastic paint to the surface of the Trichy-Dindigul highway. A specialized road-marking machine is being guided along the dark asphalt, leaving a thick, vibrant red strip that serves as a warning for wildlife crossing. The scene is set on a wide two-lane national highway with the green, hilly terrain of the Kadavur area in the background. A few orange traffic cones are placed to divert traffic. The sun is bright, casting sharp shadows on the fresh red paint. The mood is industrious and focused on conservation. Professional DSLR, 35mm, eye level, the red road marking process is large and centered in the frame with a clean foreground of grey asphalt. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA detailed close-up shot focuses on the newly applied red reflective thermoplastic markings on the dark grey asphalt road surface. The texture of the paint is thick and slightly raised, showing the reflective beads that will catch vehicle headlights at night to protect the Slender Loris. In the blurred background, the highway stretches toward the dense green forested hills of the Kadavur Sanctuary. The lighting is the warm golden-hour sun, making the vivid red color pop against the dark road. There are no signs or text visible on the road. The focus is sharp on the red marking, highlighting its unique color used for the first time in Tamil Nadu for wildlife safety. Professional DSLR, low angle, high dynamic range showing the contrast between the red paint and the black road. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle view shows the Trichy-Dindigul highway as it curves through the lush green landscape near the Kadavur Slender Loris Sanctuary. The long stretch of road features the distinct new red reflective markings along the edges, cutting a colorful path through the natural environment. In the distance, a white car and a yellow-and-red TNSTC bus are seen driving away from the camera, seen from behind. The sky is a clear deep blue with a few white clouds over the Dindigul hills. The surrounding area is filled with dense tropical trees and shrubs typical of the sanctuary habitat. The mood is peaceful and protective, emphasizing the harmony between infrastructure and nature. Professional DSLR, high angle from a roadside embankment, capturing the scale of the 3.5 km project. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://tamil.samayam.com/tamil-nadu/news/trichy-dindigul-highway-red-road-markings-slender-loris-protection/articleshow/137131054.cms",
-   "published": "2026-12-29T12:34:25+05:30",
-   "verification": "DRAFT (gemini/gemini-3.1-flash-lite) - NOT CLEAN, held from posting - problems: reel_script must tell how the story ENDED, as the article's last lines say ('திருச்சி - திண்டுக்கல் சாலையில் சிவப்பு நிற சாலை குறியீடுகள்: தேவாங்குகளைப் பாதுகாக்க NHAI புதிய முயற்சி') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown",
-   "note": "free-model draft gemini/gemini-3.1-flash-lite, 1 attempt(s), 1 validator problem(s)",
+   "reel_script": "திருச்சியில் லஞ்சம் கேட்டால் தர வேண்டாம் என அமைச்சர் ரமேஷ் எச்சரித்துள்ளார். தவெகவைச் சேர்ந்த இந்து சமய அறநிலையத் துறை அமைச்சர் ரமேஷ் அறிக்கை ஒன்றை வெளியிட்டுள்ளார். அதில், திருச்சி மாவட்டத்தில் ஒப்பந்ததாரர்கள், கட்சியினர் மற்றும் இடைத்தரகர்கள் யாரேனும் தனது பெயரைப் பயன்படுத்தி பணமோ, பரிசுப் பொருட்களோ லஞ்சமாகக் கேட்டால் தர வேண்டாம் என்று கூறியுள்ளார். அவ்வாறு லஞ்சம் கேட்பவர்கள் மீது பொதுமக்கள் உடனடியாக போலீசில் புகார் அளிக்க வேண்டும் என்று அவர் தெரிவித்துள்ளார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "📢 திருச்சியில் என் பெயரைப் பயன்படுத்தி லஞ்சம் கேட்டால் தர வேண்டாம் - அமைச்சர் ரமேஷ் எச்சரிக்கை!\n📍 இடம்: திருச்சி மாவட்டம்\n🗓️ நாள்: 29 டிசம்பர் 2026\n👮 நடவடிக்கை: லஞ்சம் கேட்பவர்கள் மீது போலீசில் புகார் அளிக்க அமைச்சர் அறிவுறுத்தல்\n\n📰 முழு விவரம்:\nதிருச்சி மாவட்டத்தில் எனது பெயரைப் பயன்படுத்தி பணமோ, பரிசுப் பொருட்களோ லஞ்சமாகக் கேட்டால் எக்காரணம் கொண்டும் கொடுக்க வேண்டாம் என்று இந்து சமய அறநிலையத் துறை அமைச்சர் ரமேஷ் தெரிவித்துள்ளார்.\nஒப்பந்ததாரர்கள், கட்சியினர் மற்றும் இடைத்தரகர்கள் யாரேனும் அமைச்சர் பெயரைப் பயன்படுத்தி லஞ்சம் கேட்டால் பொதுமக்கள் உடனடியாக போலீசில் புகார் அளிக்க வேண்டும் என்றும் அவர் தனது அறிக்கையில் கேட்டுக்கொண்டுள்ளார்.\n\nMinister Ramesh warning against bribery in Trichy district | Trichy news\n📍 திருச்சி மாவட்டம் | 29 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #அமைச்சர்ரமேஷ் #திருச்சி",
+   "prompts": "An official government conference setup in a Trichy administrative building where press statement papers sit neatly on a polished wooden table next to a desk microphone. In the background, government officials and reporters are gathered in a bright hall, seen from behind and far away to protect privacy. The hall features traditional government architecture with tall framed windows letting in clean morning daylight. The room conveys a formal and serious atmosphere with warm wood tones, crisp white paper on the desk, and subtle green plant accents in the corners. Shot on a professional 35mm camera at eye level, placing the central desk and microphone prominently in the foreground with high dynamic range and crisp detail. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA detailed close-up shot of an official white document paper lying beside a classic pen and a leather-bound folder on a dark mahogany desk inside a Trichy government office. Light from a nearby window illuminates the paper texture and polished table surface. In the soft-focus blurred background, the khaki uniform sleeve of a police officer standing nearby is visible. The scene has a clean, professional, and authoritative tone, emphasizing law enforcement and anti-corruption measures. Captured with a sharp macro lens, creating a deep depth of field focused entirely on the desk objects, completely free of any readable text, letters, or logos. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle photograph of the Trichy district administration building facade under a bright morning sky with soft golden sunlight. In the foreground driveway, an official white government sedan and a white police jeep with blue and red roof lights are parked neatly on the stone paving. A police officer in khaki uniform and two citizens are seen walking towards the main arched entrance from behind, far in the distance. Lush green trees surround the heritage building arches under a deep blue sky with light clouds. Vibrant natural colors, clean realistic shadows, and sharp architectural details frame this wide administrative view. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamalar.com/news/tamil-nadu-news/don-t-give-bribe-if-you-ask-for-it-by-saying-my-name-ramesh/4416728",
+   "published": "2026-12-29T19:36:04+05:30",
+   "verification": "DRAFT (gemini/gemini-3.6-flash + repair gemini/gemini-3.1-flash-lite) - fact-check: no problems found",
+   "note": "free-model draft gemini/gemini-3.6-flash + repair gemini/gemini-3.1-flash-lite, 1 attempt(s), 0 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261229/4a4353a3e73fcaf1.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261229/b8ad94cfd8931d7a.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261229/654ea589997a52ed.jpg#ai"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261229/2477c166933b12d3.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261229/e0bbaa1387c56e7e.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261229/de8d6d900e5eefbb.jpg#ai"
+   ]
+  },
+  {
+   "tamil_headline": "திருச்சி மாநகரப் பகுதிகளில் நாளை (டிசம்பர் 30) மின்தடை: அரசு மருத்துவமனை உள்ளிட்ட பகுதிகளில் காலை 10 மணி முதல் மதியம் 3 மணி வரை",
+   "english_headline": "Power shutdown in Trichy city areas including Central Bus Stand and Anna Nagar tomorrow (Dec 30) from 10 AM to 3 PM",
+   "category": "மின் தடை",
+   "location": "Trichy city, Trichy district",
+   "importance": "High",
+   "scope": "local",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "மின் தடை",
+    "loc": "திருச்சி மாநகரம்",
+    "hl1": "திருச்சி மாநகரப் பகுதிகளில் நாளை மின்தடை",
+    "hl2": "காலை 10 மணி முதல் மதியம் 3 மணி வரை",
+    "slides": [
+     {
+      "title": "எப்போது?",
+      "lines": [
+       "நாளை <b>30 டிசம்பர்</b> (புதன்கிழமை)",
+       "காலை <b>10 மணி</b> முதல் மதியம் <b>3 மணி</b> வரை",
+       "நீதிமன்ற துணை மின் நிலையப் பராமரிப்பு"
+      ]
+     },
+     {
+      "title": "எந்தப் பகுதிகள்?",
+      "lines": [
+       "மத்திய பேருந்து நிலையம், அண்ணா நகர்",
+       "புத்தூர், பீமா நகர், வண்ணாரப்பேட்டை",
+       "ஆட்சியர் அலுவலகச் சாலை, வார்னர்ஸ் சாலை"
+      ]
+     },
+     {
+      "title": "முக்கிய இடங்கள்",
+      "lines": [
+       "அரசு மருத்துவமனை, நீதிமன்ற வளாகம்",
+       "உழவர் சந்தை, தாலுகா அலுவலகச் சாலை",
+       "வயலூர் சாலை, பாரதிதாசன் சாலை"
+      ]
+     },
+     {
+      "title": "மக்கள் கவனத்திற்கு",
+      "lines": [
+       "மொபைல், மருத்துவக் கருவிகளை சார்ஜ் செய்யவும்",
+       "பணிகளை முன்கூட்டியே திட்டமிடுங்கள்",
+       "உங்கள் ஊரா? நண்பர்களுக்குப் பகிருங்கள்"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "திருச்சி மாநகரம் உட்பட 44 பகுதிகளில் நாளை காலை 10 முதல் மதியம் 3 மணி வரை மின்தடை. டிசம்பர் 30 அன்று, பராமரிப்பு பணி காரணமாக இந்த மின்தடை. புதுரெட்டித் தெரு, பொன்விழா நகர், கிருஷ்ணன் கோவில் தெரு, பக்காளி தெரு, மத்திய பேருந்து நிலையம், காந்தி தெரு, பாரதிதாசன் சாலை, ராயல் சாலை, அலெக்ஸாண்ட்ரியா சாலை, எஸ்பிஐ காலனி, பென்வெல்ஸ் சாலை, வார்னர்ஸ் சாலை, அண்ணா நகர், குத்பிஷா நகர், உழவர் சந்தை, ஜெனரல் பஜார், கீழச் சத்திரம் சாலை, பட்டாபிராமன் சாலை, கேஎம்சி மருத்துவமனை, புத்தூர், அருணா தியேட்டர், கணபதிபுரம், தாலுகா அலுவலகச் சாலை, வில்லியம்ஸ் சாலை, நீதிமன்ற வளாகம், அரசு மருத்துவமனை, பீமா நகர், சேடல் மாரியம்மன் கோயில் பகுதி, கூனி பஜார், லாசன்ஸ் சாலை, ரெனால்ட்ஸ் சாலை, வண்ணாரப்பேட்டை, பாரதிதாசன் காலனி, ஈ.வெ.ரா. சாலை, வயலூர் சாலை, பாரதி நகர், ஆட்சியர் அலுவலகச் சாலை, சின்ன மிளகுபாறை, மாரிஸ் அவென்யூ, குமுளி தோப்பு, ராஜா காலனி 1-வது மெயின் ரோடு, சக்தி காலனி, பர்மா காலனி, பழைய ஆட்சியர் அலுவலக வளாகம். உங்கள் ஊரா, ஷேர் பண்ணுங்க. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "⚡ திருச்சி மாநகரப் பகுதிகளில் நாளை (டிசம்பர் 30) மின்தடை: அரசு மருத்துவமனை உள்ளிட்ட பகுதிகளில் காலை 10 மணி முதல் மதியம் 3 மணி வரை\n\n📰 முழு விவரம்:\nதிருச்சி மாநகரின் பல்வேறு பகுதிகளில் நாளை (டிசம்பர் 30, புதன்கிழமை) பராமரிப்புப் பணிகள் காரணமாக மின் விநியோகம் நிறுத்தப்படுகிறது.\n🕘 நேரம்: காலை 10 மணி முதல் மதியம் 3 மணி வரை\n📍 பகுதிகள்: புதுரெட்டித் தெரு, பொன்விழா நகர், கிருஷ்ணன் கோவில் தெரு, பக்காளி தெரு, மத்திய பேருந்து நிலையம், காந்தி தெரு, பாரதிதாசன் சாலை, ராயல் சாலை, அலெக்ஸாண்ட்ரியா சாலை, எஸ்பிஐ காலனி, பென்வெல்ஸ் சாலை, வார்னர்ஸ் சாலை, அண்ணா நகர், குத்பிஷா நகர், உழவர் சந்தை, ஜெனரல் பஜார், கீழச் சத்திரம் சாலை, பட்டாபிராமன் சாலை, கேஎம்சி மருத்துவமனை, புத்தூர், அருணா தியேட்டர், கணபதிபுரம், தாலுகா அலுவலகச் சாலை, வில்லியம்ஸ் சாலை, நீதிமன்ற வளாகம், அரசு மருத்துவமனை, பீமா நகர், சேடல் மாரியம்மன் கோயில் பகுதி, கூனி பஜார், லாசன்ஸ் சாலை, ரெனால்ட்ஸ் சாலை, வண்ணாரப்பேட்டை, பாரதிதாசன் காலனி, ஈ.வெ.ரா. சாலை, வயலூர் சாலை, பாரதி நகர், ஆட்சியர் அலுவலகச் சாலை, சின்ன மிளகுபாறை, மாரிஸ் அவென்யூ, குமுளி தோப்பு, ராஜா காலனி 1-வது மெயின் ரோடு, சக்தி காலனி, பர்மா காலனி மற்றும் பழைய ஆட்சியர் அலுவலக வளாகம்.\nℹ️ மக்கள் கவனத்திற்கு: மொபைல் போன் மற்றும் மருத்துவ உபகரணங்களை முன்கூட்டியே சார்ஜ் செய்து வைத்துக்கொள்ளுங்கள்.\n\nTrichy city power cut tomorrow December 30 | Trichy news\n📍 திருச்சி மாநகரம் | 30 டிசம்பர் 2026\n\n🔋 மொபைல் சார்ஜ், குடிநீர் போன்றவற்றை முன்கூட்டியே தயார் செய்துகொள்ளுங்கள்.\n📢 உங்கள் ஊரா? ஷேர் பண்ணுங்க!\n👥 அக்கம்பக்கத்தினரையும் Tag பண்ணுங்க.\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyPowerCut #Tiruchirappalli #திருச்சி",
+   "prompts": "A TNEB lineman in a khaki uniform stands on a tall wooden ladder leaning against a grey cement electric pole near the Trichy Central Bus Stand. He is working on the overhead power lines with insulated tools while another worker assists from the ground. In the background, the busy bus stand is visible with several red-and-yellow TNSTC buses parked in their bays. The scene is set in the bright morning sun under a clear deep-blue sky. The colors are vivid, showing the contrast between the khaki uniform, the colorful buses, and the green neem trees. The camera is at eye level, making the lineman and the electrical equipment the central focus in a crisp, professional shot. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA detailed close-up shot of a large grey distribution transformer mounted on a structure between two electric poles near the Trichy Court complex. The focus is on the thick black cables, brown ceramic insulators, and the cooling fins of the transformer. The bright midday sun creates strong highlights and sharp shadows on the metallic surfaces. In the soft-focus background, the architectural lines of a government building are visible under a clear sky. The mood is calm and technical, emphasizing the infrastructure undergoing maintenance. The shot is captured with a 35mm lens, providing high dynamic range and sharp detail of the electrical components. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle view of Bharathidasan Road in Trichy, showing a long line of electric poles and overhead wires stretching toward the horizon. In the distance, the gate of a government office is visible, and TNEB maintenance vehicles are parked on the shoulder. A few yellow autorickshaws and two-wheelers move along the road, with people seen only from a distance or from behind. The scene is bathed in warm, bright afternoon light with a few white clouds in the sky. The colors of the painted compound walls and green roadside trees are rich and natural. The camera is positioned at a slightly high angle to capture the scale of the urban power grid and the layout of the city street. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://tamil.abplive.com/news/trichy/trichy-power-shutdown-on-december-30-2026-full-list-of-affected-areas-tnn-282984",
+   "published": "2026-12-29T19:14:23+05:30",
+   "verification": "DRAFT (gemini/gemini-3-flash-preview + proofread groq/qwen/qwen3.8-27b) - fact-check: no problems found",
+   "note": "free-model draft gemini/gemini-3-flash-preview + proofread groq/qwen/qwen3.8-27b, 1 attempt(s), 0 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261229/124f61e95bc60465.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261229/9d306df261650fa3.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261229/6d3a1020463833a7.jpg#ai"
    ]
   }
  ]

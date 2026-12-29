@@ -1,72 +1,109 @@
 held power cuts that never posted do not count as filed: ['RN-615', 'RN-619', 'RN-624']
-writing [N]: திருச்சி - திண்டுக்கல் சாலையில் சிவப்பு நிற சாலை குறியீடுகள்
+writing [N]: திருச்சியில் நாளை மின்தடை! மத்திய பேருந்து நிலையம், அண்ணா நக
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-switching away from gemini/gemini-3.6-flash for 3 min
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-switching away from gemini/gemini-3.5-flash for 3 min
-ok gemini/gemini-3-flash-preview (11s)
-attempt 1 gemini/gemini-3-flash-preview: 6 problems
-  hl1 is 48 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  hl2 is 31 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-  reel_script has 90 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  reel_script must tell how the story ENDED, as the article's last lines say ('திருச்சி - திண்டுக்கல் சாலையில் சிவப்பு நிற சாலை குறியீடுகள்: தேவாங்குகளைப் பாதுகாக்க NHAI புதிய முயற்சி') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
-  caption needs 5 hashtags (Instagram max), has 6
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 11,806 ('சிவப்பு நிற பிரதிபலிப்பு தெர்மோபிளாஸ்டிக் குறியீடுகள் மூலம் ')
-ok gemini/gemini-3.1-flash-lite (4s)
-hl2 shortened at a natural break: 'தேவாங்குகளைப் பாதுகாக்க முயற்சி' -> 'தேவாங்குகளைப் முயற்சி'
-repair 1 gemini/gemini-3.1-flash-lite: 6 -> 1 problems
-  reel_script must tell how the story ENDED, as the article's last lines say ('திருச்சி - திண்டுக்கல் சாலையில் சிவப்பு நிற சாலை குறியீடுகள்: தேவாங்குகளைப் பாதுகாக்க NHAI புதிய முயற்சி') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
-ok gemini/gemini-3.1-flash-lite (2s)
-repair 2 gemini/gemini-3.1-flash-lite: 1 -> 1 problems
-  reel_script must tell how the story ENDED, as the article's last lines say ('திருச்சி - திண்டுக்கல் சாலையில் சிவப்பு நிற சாலை குறியீடுகள்: தேவாங்குகளைப் பாதுகாக்க NHAI புதிய முயற்சி') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
+writing [N]: என் பெயரை கூறி லஞ்சம் கேட்டால் தர வேண்டாம்: அமைச்சர் ரமேஷ்
+ok gemini/gemini-3.6-flash (46s)
+attempt 1 gemini/gemini-3.6-flash: 2 problems
+  sentence 1 (one-line story) has 15 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  slides_spec.loc 'திருச்சி மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)
+ok gemini/gemini-3.1-flash-lite (8s)
+fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+ok gemini/gemini-3.1-flash-lite (6s)
+factcheck by gemini/gemini-3.1-flash-lite: 0 problems
+repair 1 gemini/gemini-3.1-flash-lite: 2 -> 0 problems
 ok gemini/gemini-3.1-flash-lite (4s)
 proofread rejected (2 problems)
-  hl2 is 31 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-  reel_script must tell how the story ENDED, as the article's last lines say ('திருச்சி - திண்டுக்கல் சாலையில் சிவப்பு நிற சாலை குறியீடுகள்: தேவாங்குகளைப் பாதுகாக்க NHAI புதிய முயற்சி') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
-viral: caption - திருச்சி - திண்டுக்கல் சாலையில் சிவப்பு நிற சாலை குறியீடுகள்: தேவாங்குகளைப் பாது
-ok gemini/gemini-3-flash-preview (8s)
+  sentence 1 (one-line story) has 14 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  post_to must be 'Trichy 360'
+viral: caption - திருச்சியில் என் பெயரை கூறி லஞ்சம் கேட்டால் தர வேண்டாம்: அமைச்சர் ரமேஷ் அறிக்கை
+ok gemini/gemini-3.6-flash (47s)
+fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+ok gemini/gemini-3.6-flash (35s)
 picture library: the private copy is used
-library check: nothing fits
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
-opening check: th_road_3.jpg 35, th_road_1.jpg 40, th_road_2.jpg 25, th_road_4.jpg 50
+library check: tn_bribe_01.jpg 75
+library check, gemini-3.1-flash-lite: RuntimeError 503
+library check, gemini-3.1-flash-lite: RuntimeError 503
+library check, gemini-3.6-flash: RuntimeError 503
+library check, gemini-3.5-flash: RuntimeError 503
+opening check: nothing fits
 imagegen: cloudflare black-forest-labs/flux-1-schnell 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like 
 imagegen: pollinations 402: {"success":false,"error":{"message":"This request needs $0.0020 available. One balance must cover it. Complete a Quest (https://enter.pollinations.ai/quests?ref=agent_low_balance_quests) or top up (ht
-imagegen: black-forest-labs/flux.2-klein-4b 422: {"detail":[{"type":"string_too_long","loc":["body","prompt"],"msg":"String should have at most 800 characters","input":"NHAI workers in high-visibility neon vests are applying brigh
-image match: True The illustration appropriately depicts road workers painting reflective road markings on a highway with hills in the bac
-image match: True The illustration depicts a road with special reflective markings, fitting the context of a highway safety project for wi
-image match: True The scene depicts a winding highway surrounded by green hills, which suits the story about a road project near a sanctua
-images made: 3 for 'Red reflective road markings on Trichy-D'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261229-1638","first":"RN-750"}
+imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ...
+imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ...
+fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+no connection to gemini/gemini-3.6-flash after 3 tries - skipped for 3 min
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
+image match: True The scene depicts a press conference or official meeting setup in a formal room, which aligns well with a news story abo
+imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ...
+ok gemini/gemini-3-flash-preview (12s)
+ok gemini/gemini-3.1-flash-lite (2s)
+factcheck by gemini/gemini-3.1-flash-lite: 0 problems
+attempt 1 gemini/gemini-3-flash-preview: 0 problems
+imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ...
+fail gemini/gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing h
+image match: True The scene shows an office desk with a pen and paperwork alongside an official in uniform, which suitably represents a go
+fail gemini/gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing h
+imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ...
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_gener
+imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ...
+ok groq/qwen/qwen3.8-27b (4s)
+image match: True The scene depicts the Trichy District Administration building, which is relevant to a story about a minister in Trichy d
+image match: refused - garbled letters on a board
+imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ...
+imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ...
+second try not made for 'Do not pay bribes using my name in Trich' (the first one is used): all image models failed: all image models failed: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artif
+images made: 3 for 'Do not pay bribes using my name in Trich'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261229-2041","first":"RN-751"}
 posting job started at once
+fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+ok gemini/gemini-3-flash-preview (5s)
+factcheck by gemini/gemini-3-flash-preview: 0 problems
+proofread by groq/qwen/qwen3.8-27b: 0 problems
+cut share: headline, voice (owner form), caption, cover hl2/cat, cover town hl1 - திருச்சி மாநகரப் பகுதிகளில் நாளை (டிசம்பர் 30) மின்தடை: அரசு மருத்துவமனை உள்ளிட்ட பகுதிகளி
+ok gemini/gemini-3-flash-preview (8s)
+imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ...
+imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ...
+image match: True The scene depicts utility workers repairing power lines, which is relevant to a power shutdown story. However, the text 
+image match: refused - garbled letters on a board
+imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ...
+imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ...
+second try not made for 'Power shutdown in Trichy city areas incl' (the first one is used): all image models failed: all image models failed: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artif
+imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ...
+imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ...
+image match: True The illustration depicts a power transformer on a utility pole, which directly matches a news story about a power shutdo
+imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ...
+imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ...
+image match: True The image shows a standard Indian street scene with utility poles and power lines, which suits a story about a power shu
+images made: 3 for 'Power shutdown in Trichy city areas incl'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261229-2043","first":"RN-752"}
 earlier stories still waiting for images: []
 instagram check: 50 recent posts read from the page
 pick round: only the picked links are written (research_free/pick.py)
-manual link added: https://tamil.samayam.com/tamil-nadu/news/trichy-dindigul-highway-red-road-markings-slender-loris-protection/articleshow/137131054.cms
-candidate filter: collected=1
-to write: 1 Trichy district candidates (max 1 stories)
-round: top 1 of 1 candidates
-candidates waiting: 1 Trichy; time left 79 min
-try (N) manual=True: https://tamil.samayam.com/tamil-nadu/news/trichy-dindigul-hi
+manual link added: https://tamil.abplive.com/news/trichy/trichy-power-shutdown-on-december-30-2026-full-list-of-affected-areas-tnn-282984
+manual link added: https://www.dinamalar.com/news/tamil-nadu-news/don-t-give-bribe-if-you-ask-for-it-by-saying-my-name-ramesh/4416728
+candidate filter: collected=2
+to write: 2 Trichy district candidates (max 2 stories)
+round: top 2 of 2 candidates
+candidates waiting: 2 Trichy; time left 79 min
+try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/don-t-give-br
+try (N) manual=True: https://tamil.abplive.com/news/trichy/trichy-power-shutdown-
 auto images: 1 of 1 stories ({'fal-ai/flux/schnell': 3})
 posting job started at once
-candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 78 min
-filed: 1 Trichy district stories (target 1), reels only
+auto images: 1 of 1 stories ({'fal-ai/flux/schnell': 6})
+candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 73 min
+filed: 2 Trichy district stories (target 2), reels only
 queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":1,"updated":0} 
-stories: 1
+All News sheet: {"ok":true,"added":2,"updated":0} 
+stories: 2
