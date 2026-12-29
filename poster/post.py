@@ -5269,7 +5269,9 @@ def _location_still_wrong(row, problem):
     """owner 2 Nov (RN-284 'பரமத்தி வேலூர்' vs the article's 'ப.வேலுார்'): a 'location not in the article' note saved before the check was
     fixed is judged again against the article with today's check. Article not readable -> the note stands (held)."""
     kind = next((k for k in ("not grounded: location", "not grounded: place word") if problem.startswith(k)), "")      # owner 27 Nov: place word too (RN-259)
-    if not kind:
+    lead = next((f for f in ("tamil_headline", "reel_script") if problem.startswith("event place wrong") and f" in {f}:" in problem
+                 and "the article never names it" in problem), "")      # owner 29 Dec (RN-1565): the opening place too
+    if not kind and not lead:
         return True
     src = str(row.get("source") or "").strip()
     if not src.startswith("http"):
@@ -5283,6 +5285,12 @@ def _location_still_wrong(row, problem):
         art = _ARTICLE_TEXT[src]
         if len(art) < 200:
             return True
+        if lead:
+            d_ = {"tamil_headline": row.get("headline_ta") or "", "reel_script": row.get("reel_script") or "", "category": row.get("category") or ""}
+            now = [p for p in validate._lead_not_in_article(d_, art, validate._place_rank()) if f" in {lead}:" in p]
+            if not now:
+                log("hold lifted:", row.get("story_id"), "-", problem[:80], "- the place IS in the article (checked again)")
+            return bool(now)
         sp = json.loads(row.get("slides_spec") or "{}")
         head = str(row.get("headline_ta") or "") if kind.endswith("word") else ""
         now = [p for p in validate.grounding_problems({"slides_spec": sp, "tamil_headline": head, "reel_script": "", "caption": ""}, art)

@@ -412,11 +412,23 @@ def article_fact_problems(d, article, published=None):
     return out[:4]
 
 
+_KOVAI = ("கோவை", "கோயம்புத்தூர்"[:4])      # the first 4 letters, as the place check below compares them ("கோயம்" has 5 and never matched)
+
+
 def _lead_not_in_article(d, article, rank):
     """owner 14 Dec (Salem RN-687 'சென்னையில்...', Erode RN-696): a known place that opens the headline / voice sentence 1 must be in the article"""
     if not rank or not article or _is_cut(d):
         return []
     art = _old_print(article)
+    try:      # owner 29 Dec (Namakkal RN-1565 held for good): the paper prints 'ப.வேலுார்', the writer gives the full name 'பரமத்தி வேலூர்' - the same place
+        import names
+        for pat, full in names.PLACES:
+            if re.search(pat, art) or re.search(pat, str(article)):
+                art += " " + full
+    except Exception:
+        pass
+    if "கோவை" in art or "கோயம்" in art:      # the city's two names
+        art += " கோவை கோயம்புத்தூர்"
     out = []
     own = _old_print(_district())[:4]
     for field, text in (("tamil_headline", d.get("tamil_headline")), ("reel_script", _first_sentence(d.get("reel_script")))):
@@ -425,7 +437,7 @@ def _lead_not_in_article(d, article, rank):
         if not r:
             continue
         st = _old_print(r[0])[:4]
-        if st == own or st in ("கோவை", "கோயம்") and own in ("கோவை", "கோயம்"):
+        if st == own or st in _KOVAI and own in _KOVAI:
             continue
         if st not in art and _old_print(w)[:4] not in art:
             out.append(f"event place wrong (இடம் தவறு) in {field}: '{w}' opens it but the article never names it - open with the place the event HAPPENED, from the article body")
