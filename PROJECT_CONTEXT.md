@@ -104,6 +104,15 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-29 | `831d287` | Suicide news recognised without the word (method held, helpline added, article text checked before the pick); reviews of books, films and stories are never written |
+| 2026-12-29 | `923f257` | stories shared / Instagram pause |
+| 2026-12-29 | `9b48f90` | powercut: notices written |
+| 2026-12-29 | `c888768` | stories shared / Instagram pause |
+| 2026-12-29 | `8b98b3f` | stories shared / Instagram pause |
+| 2026-12-29 | `39f98c3` | pcpages: power cuts and news posted |
+| 2026-12-29 | `be8805e` | stories shared / Instagram pause |
+| 2026-12-29 | `89b35bf` | powercut: notices written |
+| 2026-12-29 | `94d82c2` | stories shared / Instagram pause |
 | 2026-12-29 | `c4b95fb` | Website: news posted as a poster is sent to the website too (only reels were sent since the posters began on 28 Dec) |
 | 2026-12-29 | `e0bf025` | Names, streets and how to apply: an accused person's home street is left out, nobody under 18 is named in sad news, an adult accused may be named, official portal / phone / e-mail of job and scheme news reach the caption |
 | 2026-12-29 | `97534c6` | Pictures: NVIDIA prompt cut to 800 characters, one timeout or a too-long prompt no longer switches the model off, plainer second try after its content filter |
@@ -125,13 +134,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-29 | `f296e6a` | stories shared / Instagram pause |
 | 2026-12-29 | `b8d510c` | stories shared / Instagram pause |
 | 2026-12-29 | `be49945` | stories shared / Instagram pause |
-| 2026-12-29 | `97739f8` | stories shared / Instagram pause |
-| 2026-12-29 | `4512fdc` | pcpages: power cuts and news posted |
-| 2026-12-29 | `1d6b25a` | powercut: notices written |
-| 2026-12-29 | `4b3d70e` | stories shared / Instagram pause |
-| 2026-12-29 | `1741390` | stories shared / Instagram pause |
-| 2026-12-29 | `a271013` | stories shared / Instagram pause |
-| 2026-12-29 | `daf1f3d` | stories shared / Instagram pause |
-| 2026-12-29 | `577718f` | stories shared / Instagram pause |
-| 2026-12-29 | `d31ec38` | autofix: corrected held news |
 <!-- recent-changes:end -->
