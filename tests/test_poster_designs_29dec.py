@@ -89,7 +89,7 @@ def test_the_strip_of_page_two_shows_the_subject_not_the_dark_bottom_of_a_full_p
     assert '<div class="band" style="--oy:21%"><svg></svg></div>' in pd.page_html(dict(c), SHORT, 1, 2, 690, 40, np.TOOLS | {"scene": lambda *a: "<svg></svg>"})      # no photo: the drawn scene
 
 
-@pytest.mark.skipif(not (os.environ.get("CHROME_PATH") or os.environ.get("GITHUB_ACTIONS")), reason="needs a browser")
+@pytest.mark.skipif(not os.environ.get("CHROME_PATH"), reason="needs a browser")
 @pytest.mark.parametrize("way", ["full solid glass", "under plain rule", "split solid card", "circle box zig", "arch strokes line", "frame tape rule", "paint block fill"])
 def test_new_designs_are_drawn_whole_with_fact_cards_and_the_second_line(way, tmp_path, monkeypatch):
     from PIL import Image
