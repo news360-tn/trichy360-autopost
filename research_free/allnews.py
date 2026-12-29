@@ -912,6 +912,13 @@ def different_places(a, b):
 def written_elsewhere(headline, script):
     """a written story whose headline names no Trichy-district place and whose first two sentences name another district / the
     whole state is not Trichy news (the Namakkal RN-195 fix: Erode onion prices were written for the page)"""
+    try:      # owner 29 Dec: a town name two districts share (Narasingapuram, Puduchatram, Kolathur) - the first lines say whose it is
+        import samename
+        why = samename.elsewhere(headline or "", script or "")
+        if why:
+            return why
+    except Exception:
+        pass
     if has_place(headline or ""):
         return ""
     body = re.sub(r"மேலும் செய்திகளுக்கு.*$", "", script or "")

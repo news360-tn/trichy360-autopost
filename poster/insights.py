@@ -449,6 +449,11 @@ def main():
         except Exception:
             out["must_topics"] = {"topics": ["power_cut"]}
     json.dump(out, open(os.path.join(HERE, "..", "research_free", "learned.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    try:      # owner 29 Dec: the news score learned from all 7 pages (at most every 12 hours; any fault keeps the last file)
+        import sharedscore
+        sharedscore.update()
+    except Exception as e:
+        print("shared news score not updated:", str(e)[:150])
     print(json.dumps(out, ensure_ascii=False)[:1500])
 
 

@@ -4,6 +4,7 @@ import os
 
 import pytest
 
+os.environ.setdefault("SHARED_SCORE_OFF", "1")      # owner 29 Dec: the older tests check the page's own engine; tests/test_shared_score_29dec.py switches it on
 os.environ.setdefault("NEWS_SITEMAPS", "0")      # owner 28 Dec: no test reads the live news lists of the papers
 os.environ.setdefault("NEWS_POSTER", "0")      # owner 27 Dec: the older tests check the all-reels day (24 news); tests/test_news_poster_27dec.py switches it on
 

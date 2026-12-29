@@ -300,6 +300,19 @@ def engine_score(text, data=None):
     return round(_clamp(s, -1.5, 1.5), 3), "; ".join(parts) or "nothing learned for this headline"
 
 
+def news_score(text, data=None):
+    """owner 29 Dec: (score, why) of a news for 'reel or poster' and for the order of the ready news - learned from the reels of all 7
+    district pages together (sharedscore.py); without a usable shared file this page's own engine, as before. (None, why) = neither"""
+    try:
+        import sharedscore
+        s = sharedscore.score(text)
+        if s is not None:
+            return s, "all 7 pages"
+    except Exception:
+        pass
+    return engine_score(text, data)
+
+
 # ---------------------------------------------------------------- owner 13 Dec: MUST topics (never missed)
 # A topic whose news on this page got a median of at least MUST_RATIO x the page median views over the last MUST_DAYS days (MUST_MIN_N
 # posts or more; rasipalan / gold / top 5 left out) is a MUST topic: its news is written every round on top of the round's count, can

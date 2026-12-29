@@ -288,7 +288,14 @@ def publish_video_carousel(token, vurls, cap):
     kids = [P.ig("POST", f"{uid}/media", token, media_type="VIDEO", video_url=u, is_carousel_item="true")["id"] for u in vurls]
     for k in kids:
         P.wait_ready(k, token, 10)
-    cid = P.ig("POST", f"{uid}/media", token, media_type="CAROUSEL", children=",".join(kids), caption=cap)["id"]
+    form = P.with_ai_label(dict(media_type="CAROUSEL", children=",".join(kids), caption=cap))      # owner 29 Dec: Meta's AI label, as on every other post
+    try:
+        cid = P.ig("POST", f"{uid}/media", token, **form)["id"]
+    except RuntimeError as e:
+        if not form.pop("is_ai_generated", None) or P.ig_limit_kind(e) or not P.label_refused(e):
+            raise
+        log("Instagram refused the AI label - posted without it:", str(e)[:200])
+        cid = P.ig("POST", f"{uid}/media", token, **form)["id"]
     P.wait_ready(cid, token, 5)
     mid = P.ig("POST", f"{uid}/media_publish", token, creation_id=cid)["id"]
     try:        # the post is out: a failed link lookup must never make the picture carousel go out a second time

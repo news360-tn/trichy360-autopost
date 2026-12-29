@@ -330,7 +330,7 @@ def poster_cut():
         try:
             import learned
             data = learned.load()
-            score = lambda h: learned.engine_score(h, data)[0]      # noqa: E731
+            score = lambda h: learned.news_score(h, data)[0]      # noqa: E731      # owner 29 Dec: learned from all 7 pages (sharedscore.py)
             hist = json.loads((ROOT / "poster" / "insights" / "history.json").read_text(encoding="utf-8"))
             mine = newsposter.pages(CONFIG)
             rows = [r for r in hist.values() if r.get("page") in mine]
@@ -1241,7 +1241,7 @@ def row_score(row):
         if rf not in sys.path:
             sys.path.insert(0, rf)
         import learned
-        e = learned.engine_score(h)[0]
+        e = learned.news_score(h)[0]      # owner 29 Dec: all 7 pages together, else this page's own engine
         v = float(e) if e is not None else 0.0
     except Exception:
         pass

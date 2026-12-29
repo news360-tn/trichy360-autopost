@@ -108,6 +108,13 @@ def article_problem(url, title, text, ours, A=None):
             return "reader complaint (pukaarpetti) names no place of ours in its body"
     if STATE_SECTION.search(url):
         return "filed under another state's section (not this district's news)"
+    try:      # owner 29 Dec: a town name two districts share (Narasingapuram, Puduchatram, Kolathur) - the first lines say whose it is
+        import samename
+        shared = samename.elsewhere(title, text)
+        if shared:
+            return f"not this district's news: {shared}"
+    except Exception:
+        pass
     named = other_district_named(lead, A)
     if named:
         return f"the article places the event in {named} district"

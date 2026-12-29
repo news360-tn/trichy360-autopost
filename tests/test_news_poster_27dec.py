@@ -116,6 +116,7 @@ def test_the_switch_reaches_every_program():
     code = """import sys; sys.path[:0]=['poster','research_free']
 import post, topicmix
 post._POSTER['cut'] = (None, None)      # without the live insights: the topic list decides
+post.formats_today = lambda *a, **k: (0, 0)      # not today's real count: after 15 posters every news is a reel
 try:
     import pick
     rounds = pick.ROUND_TOP
