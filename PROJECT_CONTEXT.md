@@ -107,6 +107,7 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-29 | `ebb9cd8` | Posters: reel pictures are used on news360.tn, a name's initial stays with the name, the headline is not said twice |
 | 2026-12-29 | `7d72823` | A January date read in December is next year's: job camps and power cuts of January are no longer refused as over |
 | 2026-12-29 | `d9b0f01` | powercut: notices written |
 | 2026-12-29 | `5a50972` | stories shared / Instagram pause |
@@ -136,5 +137,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-29 | `2c5354f` | pick: picked news saved |
 | 2026-12-29 | `870ab87` | stories shared / Instagram pause |
 | 2026-12-29 | `a630271` | stories shared / Instagram pause |
-| 2026-12-29 | `bc6f175` | autofix: corrected held news |
 <!-- recent-changes:end -->
