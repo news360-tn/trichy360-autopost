@@ -566,6 +566,53 @@ def photo(path, w=1080):
     return "data:image/jpeg;base64," + base64.b64encode(b.getvalue()).decode(), max(8, min(70, oy))
 
 
+# the owner's own topic pictures (3:2, made with AI): the photo of a poster whose news got no picture; never for reels. First match wins; no fire, crime, accident here
+TOPIC_URL = "https://raw.githubusercontent.com/news360-tn/trichy360-autopost/main/poster/topic/"      # the files stand in the Trichy repository, for all pages
+TOPIC_PICS = (
+    ("நீதிமன்ற|ஐகோர்ட்|ஹைகோர்ட்|தீர்ப்பு", "court_01 court_02 court_03 court_04"),
+    ("ரேஷன்|குடும்ப அட்டை|அரிசி வழங்", "welfare_01"),
+    ("மின்\s?(?:வாரிய|இணைப்பு|கட்டண|கம்ப|மாற்றி)|மின்சார|ஸ்மார்ட் மீட்டர்|டிரான்ஸ்பார்மர்", "power_01 power_03 power_04"),
+    ("வேலை\s?வாய்ப்பு|பணியிட|காலிப்\s?பணி|ஆட்சேர்ப்பு|டிஎன்பிஎஸ்சி|குரூப்\s?-?\s?\d", "jobs_01 jobs_02 jobs_03 jobs_04"),
+    ("கோயில்|கோவில்|தரிசன|பக்தர்|கும்பாபிஷேக", "temple_01 temple_02 temple_04 temple_03"),
+    ("கிரிக்கெட்", "sports_01"), ("விளையாட்டு|போட்டி|சாம்பியன்|பதக்க|கோப்பை", "sports_03 sports_02 sports_04"),
+    ("ரயில்", "transport_03"), ("மேம்பால|பாலம்|பாலத்த|நெடுஞ்சாலை", "transport_02 transport_04"), ("குண்டும் குழி|சாலை சேத|பள்ளம்", "civic_01"), ("சாலை|போக்குவரத்து|வாகன", "transport_04 transport_02"),
+    ("குடிநீர்|தண்ணீர் தட்டுப்பாடு", "civic_02"), ("குப்பை|கழிவு", "civic_03 environment_02"), ("மரக்கன்று|மரம் நட|மரங்கள்", "environment_04 environment_01"),
+    ("வெயில்|வெப்ப", "weather_04"), ("மழை|புயல்|வானிலை|வெள்ள", "weather_01 weather_02 weather_03"),
+    ("கால்வாய்|வாய்க்கால்|பாசன", "agriculture_04"), ("விவசாய|நெல்|பயிர|சாகுபடி|வேளாண்|உழவ", "agriculture_01 agriculture_03 agriculture_02 agriculture_04"),
+    ("தடுப்பூசி", "health_03"), ("மாத்திரை|மருந்து", "health_04"), ("மருத்துவ|சுகாதார|நோய்|காய்ச்சல்", "health_01 health_02"),
+    ("தேர்வு", "jobs_01 education_01"), ("பள்ளி|கல்லூரி|மாணவ|கல்வி|பல்கலை", "education_01 education_02 education_04"),
+    ("தங்கம்|நகை", "business_01"), ("காய்கறி|தக்காளி|வெங்காய|சந்தை", "business_02"), ("வியாபாரி|வணிக|கடைகள்", "business_04"),
+    ("பொங்கல்|தீபாவளி|திருவிழா|பண்டிகை", "festival_01 festival_02 festival_03"), ("புத்தாண்டு", "festival_04"),
+    ("திமுக|அதிமுக|தவெக|பாஜக|கட்சி|தேர்தல்|பொதுக்கூட்ட", "politics_01 politics_03 politics_02"),
+    ("கட்டட|கட்டுமான|கட்டிட|வீட்டு வசதி", "welfare_04"), ("உதவித்\s?தொகை|நலத்திட்ட|உரிமைத்\s?தொகை|நிவாரண|ஓய்வூதிய", "welfare_03 welfare_02"),
+    ("முகாம்|கூட்டம்", "welfare_02 government_03"), ("அரசு|ஆட்சியர்|கலெக்டர்|அமைச்சர்|மாநகராட்சி|நகராட்சி|அரசாணை", "government_01 government_02 government_03"),
+)
+
+
+def topic_picture(text, sid, folder):
+    """the file of an owner's topic picture that suits this headline, by turns; None = no kind fits or the file cannot be read (the drawn scene is used)"""
+    names = next((v.split() for k, v in TOPIC_PICS if re.search(k, text or "")), None)
+    if not names:
+        return None
+    name = names[int(re.sub(r"\D", "", str(sid))[-6:] or 0) % len(names)] + ".jpg"
+    try:
+        here = HERE / "topic" / name
+        if here.exists():
+            return here
+        import requests
+        r = requests.get(TOPIC_URL + name, timeout=20)
+        r.raise_for_status()
+        if r.content[:3] != b"\xff\xd8\xff":
+            raise ValueError("not a picture")
+        Path(folder).mkdir(parents=True, exist_ok=True)
+        f = Path(folder) / ("topic_" + name)
+        f.write_bytes(r.content)
+        return f
+    except Exception as e:
+        print("topic picture not read:", str(e)[:120])
+        return None
+
+
 def faces(pic, w=540):
     """[(top, bottom, size), ...] of the faces in the picture, as parts of its height; [] = none, or no face finder on this computer (kit/face.onnx = YuNet, MIT licence)"""
     try:

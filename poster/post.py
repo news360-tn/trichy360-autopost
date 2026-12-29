@@ -421,6 +421,8 @@ def make_poster(row, spec, caption, work):
         c = newsposter.content(head, caption, str(spec.get("loc") or ""), newsposter.date_of(caption, str(spec.get("date") or "")) or chip_date(row),
                                str(row.get("story_id") or ""), str(spec.get("cat") or ""), learned.topic(head), ask, page=PAGE, paper=poster_paper(row))
         pic, ai = poster_picture(row, work)
+        if not pic:      # owner 29 Dec: his own topic pictures instead of the drawn scene
+            pic, ai = newsposter.topic_picture(head, row.get("story_id"), work), True
         if pic:
             c["pic"], c["oy"] = newsposter.photo(pic)
             c["ai"] = bool(ai and CONFIG.get("reel_ai_tag"))

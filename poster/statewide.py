@@ -236,11 +236,13 @@ def caption(c, row):
 
 # ---------------------------------------------------------------- the poster
 def picture(row, story, work):
-    """(jpg or None): a ready picture of the library that shows this news very closely, else a new one from the free sources; None = the drawn scene of the poster"""
+    """(jpg or None): a ready picture of the library that shows this news very closely, else a new one from the free sources, else the owner's picture of the topic;
+    None = the drawn scene of the poster"""
+    import newsposter
     scene = next((s.strip() for s in str(story.get("prompts") or "").split("\n---\n") if s.strip()), "")
-    if not scene:
-        return None
     try:
+        if not scene:
+            raise ValueError("the writer gave no scene")
         import imagelib
         name, data = (imagelib.plan(row["headline_ta"], row["headline_en"], "Statewide 360", 1, cover=True) or {}).get(0) or ("", None)
         if data is None:
@@ -252,8 +254,8 @@ def picture(row, story, work):
             imagelib.mark(name, "Statewide 360")
         return f
     except Exception as e:
-        log("statewide: no picture, the drawn scene is used:", str(e)[:150])
-        return None
+        log("statewide: no new picture, the topic picture is used:", str(e)[:150])
+        return newsposter.topic_picture(row["headline_ta"], row["story_id"], work)
 
 
 def poster(c, row, story, art, work, ask=None):
