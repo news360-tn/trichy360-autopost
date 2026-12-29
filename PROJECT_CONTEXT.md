@@ -107,6 +107,11 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-29 | `f83da59` | news360.tn: statewide useful news as posters, 15 a day, Instagram only (jobs, government notices, exams, rain, trains, prices, health); political news is posted again |
+| 2026-12-29 | `29a2003` | stories shared / Instagram pause |
+| 2026-12-29 | `4d480e6` | pcpages: power cuts and news posted |
+| 2026-12-29 | `68c7d10` | stories shared / Instagram pause |
+| 2026-12-29 | `64d761a` | Trichy: direct-upload wait record restored (deleted by mistake with the poster change) |
 | 2026-12-29 | `b02f615` | Posters: one page for a simple news, 2 or 3 airy pages for the rest, big letters, no detail left out or cut; list numbers stay with their line; heads in the photo are never cut; drawing 5 times faster |
 | 2026-12-29 | `cec6aca` | pick: written and posted |
 | 2026-12-29 | `2df6d93` | pick: picked news saved |
@@ -132,9 +137,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-29 | `3473c1d` | pcpages: power cuts and news posted |
 | 2026-12-29 | `673807a` | stories shared / Instagram pause |
 | 2026-12-29 | `7ece57c` | stories shared / Instagram pause |
-| 2026-12-29 | `a8b5d3b` | powercut: notices written |
-| 2026-12-29 | `5acded6` | stories shared / Instagram pause |
-| 2026-12-29 | `341829c` | stories shared / Instagram pause |
-| 2026-12-29 | `77055c1` | stories shared / Instagram pause |
-| 2026-12-29 | `c885dfe` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
