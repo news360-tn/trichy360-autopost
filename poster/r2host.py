@@ -62,6 +62,23 @@ def full_today(page=None):
     return _FULL.get((_page(page), f"{datetime.now(timezone.utc):%Y%m%d}"), "")
 
 
+def no_room(page=None):
+    """'' or why ONE more reel does not fit into this page's R2 room of today (the size of today's average file is needed). '' also when the bucket
+    cannot be read: put() decides then. The day is the UTC day: the room is free again at 05:30 IST."""
+    if not enabled():
+        return ""
+    if full_today(page):
+        return full_today(page)
+    try:
+        used, files = used_today(page)
+    except Exception:
+        return ""
+    cap, cap_files = _limits()
+    if files >= cap_files or (files and used + used / files > cap):
+        return f"R2 room of today is used up ({used // 1048576} of {cap // 1048576} MB, {files} files) - free again at 05:30 IST"
+    return ""
+
+
 def _page(page=None):
     """the page's ONE folder in the shared bucket: the repository name (salem360-autopost -> salem360), the same in every job,
     so the clean-up finds every file (rasipalan sets PAGE=salem, posting does not - owner 25 Nov)"""

@@ -740,6 +740,12 @@ def run_news(key, p, c=None, dry=None, now=None, st=None):
         log(f"{key}: no news now - {why}")
         return 0
     cf = conf(c)
+    if not dry and not pcpages.creds(key):      # 29 Dec: with the Instagram login a reel is posted only by its R2 link - without room every reel made is lost
+        import r2host
+        why = r2host.no_room(key)
+        if why:
+            log(f"{key}: no news now - {why}")
+            return 0
     got = choose(key, p, st, now, c)
     pcpages.save_state(key, st)      # the links opened are remembered even when nothing is posted
     rows = recent_rows()
@@ -793,6 +799,10 @@ def run_news(key, p, c=None, dry=None, now=None, st=None):
             st.setdefault("news", []).append(rec)
             pcpages.save_state(key, st)
             return 1
+        if any("R2 daily safety limit" in e or "R2 room" in e for e in rec["errors"]):      # not the news' fault: no try is counted, it waits for the next day's room
+            pcpages.save_state(key, st)
+            log(f"{key}: no R2 room for this reel today - the news waits")
+            return 0
         if any(pcpages.token_problem(e) for e in rec["errors"]):
             log(f"{key}: TOKEN PROBLEM - renew IG_TOKEN_{key.upper()}; the news stays for the next run")
             return 0
