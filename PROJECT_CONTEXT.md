@@ -107,6 +107,13 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-29 | `1447103` | A date without a year is read near the day the news was published: a notice of last January is never taken for next January |
+| 2026-12-29 | `dc27d67` | posted RN-751 |
+| 2026-12-29 | `9540d39` | statewide: news posted |
+| 2026-12-29 | `fcec3a7` | stories shared / Instagram pause |
+| 2026-12-29 | `b555786` | autofix: corrected held news |
+| 2026-12-29 | `5f7ffea` | powercut: notices written |
+| 2026-12-29 | `829e276` | stories shared / Instagram pause |
 | 2026-12-29 | `ebb9cd8` | Posters: reel pictures are used on news360.tn, a name's initial stays with the name, the headline is not said twice |
 | 2026-12-29 | `7d72823` | A January date read in December is next year's: job camps and power cuts of January are no longer refused as over |
 | 2026-12-29 | `d9b0f01` | powercut: notices written |
@@ -130,11 +137,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-29 | `387c4c4` | powercut: daily report |
 | 2026-12-29 | `34847a6` | powercut: notices written |
 | 2026-12-29 | `d8fdb9d` | stories shared / Instagram pause |
-| 2026-12-29 | `118444f` | facebook RN-752 |
-| 2026-12-29 | `8f561f4` | posted RN-752 |
-| 2026-12-29 | `8f09455` | stories shared / Instagram pause |
-| 2026-12-29 | `6c377b0` | pick: written and posted |
-| 2026-12-29 | `2c5354f` | pick: picked news saved |
-| 2026-12-29 | `870ab87` | stories shared / Instagram pause |
-| 2026-12-29 | `a630271` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
