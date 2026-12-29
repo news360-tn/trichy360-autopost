@@ -1,12 +1,14 @@
-02:32:34 SKIP RN-749 not this district's news (the headline names another district / town)
-02:32:34 story catch-up off (test run or post_stories false)
-02:32:34 Facebook catch-up trichy: RN-755 still waits (less than 90 min since the last Facebook post)
-02:32:35   youtube upload: trichy: waits (outside the upload hours)
-02:32:35 2 stories in the queue, ready to post: 1
-02:32:35   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
-02:32:35    RN-749 review= 'Auto' images= 11 spec= 644 pages= ['trichy'] links= '' '' age_h= 16.5 ready= False set_started= True
-02:32:35    RN-753 review= 'Auto' images= 98 spec= 775 pages= ['trichy'] links= '' '' age_h= 1.9 ready= True set_started= True
-02:32:36 publishing quota trichy: 19/50
-02:32:38 instagram duplicate check trichy: 50 recent posts read
-02:32:38    RN-753 waits: time shape: 4 news already went out 00:00-06:00 IST (at most 4 in that block - the crowded morning hours get fewer views); it waits for 06:00 and the evening
-02:32:38 nothing new to post now - the ready news is already on Instagram or waits for a limit
+02:47:36 SKIP RN-749 not this district's news (the headline names another district / town)
+02:47:37 story catch-up off (test run or post_stories false)
+02:47:39 Facebook catch-up trichy: RN-755 goes to Facebook now (waited since 2026-12-29T20:06 UTC)
+[facebook] video sent as a file (direct upload, no Cloudinary)
+[facebook] posted to Facebook (trichy RN-755 reel): https://www.facebook.com/reel/1725868352309033/
+02:48:09   youtube upload: trichy: waits (outside the upload hours)
+02:48:09 2 stories in the queue, ready to post: 1
+02:48:09   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
+02:48:09    RN-749 review= 'Auto' images= 11 spec= 644 pages= ['trichy'] links= '' '' age_h= 16.8 ready= False set_started= True
+02:48:09    RN-753 review= 'Auto' images= 98 spec= 775 pages= ['trichy'] links= '' '' age_h= 2.2 ready= True set_started= True
+02:48:11 publishing quota trichy: 19/50
+02:48:12 instagram duplicate check trichy: 50 recent posts read
+02:48:12    RN-753 waits: time shape: 4 news already went out 00:00-06:00 IST (at most 4 in that block - the crowded morning hours get fewer views); it waits for 06:00 and the evening
+02:48:12 nothing new to post now - the ready news is already on Instagram or waits for a limit
