@@ -107,6 +107,9 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-29 | `bbb32d7` | news360.tn: checks made for district reels no longer hold a statewide poster |
+| 2026-12-29 | `696edd5` | posted RN-738 |
+| 2026-12-29 | `8924dfc` | stories shared / Instagram pause |
 | 2026-12-29 | `5850fd5` | Posters without a news picture get a suiting topic picture instead of the drawn scene (60 pictures, posters only) |
 | 2026-12-29 | `f83da59` | news360.tn: statewide useful news as posters, 15 a day, Instagram only (jobs, government notices, exams, rain, trains, prices, health); political news is posted again |
 | 2026-12-29 | `29a2003` | stories shared / Instagram pause |
@@ -134,7 +137,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-29 | `40f3625` | stories shared / Instagram pause |
 | 2026-12-29 | `ca6bac5` | pick: picked news saved |
 | 2026-12-29 | `bb94c54` | pick: list sent |
-| 2026-12-29 | `dbccb31` | stories shared / Instagram pause |
-| 2026-12-29 | `3473c1d` | pcpages: power cuts and news posted |
-| 2026-12-29 | `673807a` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
