@@ -1,21 +1,14 @@
-picture library: the private copy is used
-imagegen: cloudflare black-forest-labs/flux-1-schnell 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like 
-imagegen: pollinations 402: {"success":false,"error":{"message":"This request needs $0.0020 available. One balance must cover it. Complete a Quest (https://enter.pollinations.ai/quests?ref=agent_low_balance_quests) or top up (ht
-imagegen: black-forest-labs/flux.2-klein-4b 422: {"detail":[{"type":"string_too_long","loc":["body","prompt"],"msg":"String should have at most 800 characters","input":"A female artist sits cross-legged on a wooden stage, playing 
-10:07:14 image attempt 1 failed: all image models failed: all image models failed: black-forest-labs/flux.2-klein-4b 422: {"detail":[{"type":"string_too_long","loc":["body",
-10:07:34 image attempt 2 failed: all image models failed: all image models failed: None
-10:08:14 image models failed for RN-749 all image models failed: all image models failed: None - the reel is made without pictures
-10:08:26 SKIP RN-738 skipped: political news is dropped (topic_mix)
-10:08:26 SKIP RN-749 not this district's news (the headline names another district / town)
-10:08:26 story catch-up off (test run or post_stories false)
-10:08:26 Facebook catch-up trichy: RN-741 still waits (less than 90 min since the last Facebook post)
-10:08:28   youtube upload: trichy: no new news reel to upload
-10:08:28 3 stories in the queue, ready to post: 1
-10:08:28   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
-10:08:28    RN-738 review= 'Auto' images= 292 spec= 781 pages= ['trichy'] links= '' '' age_h= 9.5 ready= False set_started= True
-10:08:28    RN-747 review= 'Auto' images= 11 spec= 861 pages= ['trichy'] links= '' '' age_h= 0.2 ready= True set_started= True
-10:08:28    RN-749 review= 'Auto' images= 11 spec= 644 pages= ['trichy'] links= '' '' age_h= 0.1 ready= False set_started= True
-10:08:29 publishing quota trichy: 17/50
-10:08:31 instagram duplicate check trichy: 50 recent posts read
-10:08:31    RN-747 waits for the 15-minute gap after the last post on ['trichy']
-10:08:31 prebuilding ahead of the set start: ['RN-747']
+10:12:35 SKIP RN-738 skipped: political news is dropped (topic_mix)
+10:12:35 SKIP RN-749 not this district's news (the headline names another district / town)
+10:12:35 story catch-up off (test run or post_stories false)
+10:12:35 Facebook catch-up trichy: RN-741 still waits (less than 90 min since the last Facebook post)
+10:12:37   youtube upload: trichy: no new news reel to upload
+10:12:37 3 stories in the queue, ready to post: 1
+10:12:37   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
+10:12:37    RN-738 review= 'Auto' images= 292 spec= 781 pages= ['trichy'] links= '' '' age_h= 9.5 ready= False set_started= True
+10:12:37    RN-747 review= 'Auto' images= 11 spec= 861 pages= ['trichy'] links= '' '' age_h= 0.3 ready= True set_started= True
+10:12:37    RN-749 review= 'Auto' images= 11 spec= 644 pages= ['trichy'] links= '' '' age_h= 0.2 ready= False set_started= True
+10:12:39 publishing quota trichy: 17/50
+10:12:40 instagram duplicate check trichy: 50 recent posts read
+10:12:40    RN-747 waits for the 15-minute gap after the last post on ['trichy']
+10:12:40 prebuilding ahead of the set start: ['RN-747']
