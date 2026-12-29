@@ -39,6 +39,10 @@ NOT_POLITICS = [
 ]
 
 
+DROP = dict(topicmix.DEFAULTS, drop=["politics"])      # the setting of 21-29 Dec; it still works when the owner sets it again
+
+
+@mock.patch.object(topicmix, "cfg", lambda: DROP)
 class Politics(unittest.TestCase):
     def test_political_headlines_are_dropped(self):
         for t in POLITICS:
@@ -72,7 +76,7 @@ class Politics(unittest.TestCase):
     def test_config_keys(self):
         c = json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))["topic_mix"]
         self.assertTrue(c["on"])
-        self.assertEqual(c["drop"], ["politics"])
+        self.assertEqual(c["drop"], [])      # owner 29 Dec: political news is posted again
         self.assertEqual(c["boost"], {"crime": 0.25, "accident": 0.10, "civic": 0.15, "weather": 0.07})
         self.assertGreaterEqual(c["weak_min"], 1)
         self.assertEqual(set(c["weak"]), {"other", "poultry_agri", "education", "temple", "jobs", "sports_culture"})
@@ -179,6 +183,7 @@ class Mix(unittest.TestCase):
 
 
 class Pipeline(unittest.TestCase):
+    @mock.patch.object(topicmix, "cfg", lambda: DROP)
     def test_pick_drops_political_articles_before_anything_is_written(self):
         pick = __import__("pick") if (ROOT / "research_free" / "pick.py").exists() else None
         if pick is None:
@@ -191,6 +196,7 @@ class Pipeline(unittest.TestCase):
         self.assertIn("politics", pick.auto_ok({"title": POLITICS[1], "url": ""}))
         self.assertNotIn("politics", pick.auto_ok({"title": NOT_POLITICS[0], "url": ""}))
 
+    @mock.patch.object(topicmix, "cfg", lambda: DROP)
     def test_post_holds_political_rows_and_keeps_boost_news_out_of_the_carousel(self):
         import post
         self.assertIn("political", post.politics_hold({"headline_ta": POLITICS[0], "caption": ""}))
@@ -200,6 +206,7 @@ class Pipeline(unittest.TestCase):
         self.assertTrue(post.is_boost_topic({"headline_ta": "குடிநீர் குழாய் உடைப்பு: மக்கள் அவதி"}))
         self.assertFalse(post.is_boost_topic({"headline_ta": "கோயிலில் திருவிழா தொடக்கம்"}))
 
+    @mock.patch.object(topicmix, "cfg", lambda: DROP)
     def test_news_queue_page_never_writes_politics(self):
         import collect
         if not hasattr(collect, "never_written"):

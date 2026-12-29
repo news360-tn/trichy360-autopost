@@ -1,0 +1,53 @@
+{
+ "note": "owner 29 Dec: the Instagram page news360.tn - statewide USEFUL news of Tamil Nadu only (government jobs and exams, government notices and schemes, school and college dates, rain alerts, special trains and buses, prices and bank rules, health notices). Posters only (1 to 3 pages by the news), Instagram only, 15 a day. Run by .github/workflows/statewide.yml from this repository; needs the GitHub secret IG_TOKEN_NEWS360TN. \"on\": false stops the page.",
+ "on": true,
+ "key": "news360tn",
+ "label": "News 360",
+ "district_ta": "தமிழ்நாடு",
+ "district_en": "TamilNadu",
+ "handle": "news360.tn",
+ "hashtags": [
+  "#News360",
+  "#TamilNadu",
+  "#தமிழ்நாடு"
+ ],
+ "news_on": true,
+ "news_daily_max": 15,
+ "daily_max": 15,
+ "news_gap_min": 40,
+ "news_from_hour": 6,
+ "news_to_hour": 22,
+ "max_hours": 36,
+ "open_max": 14,
+ "write_tries": 3,
+ "useful_min": 6,
+ "kind_max": {
+  "job": 5,
+  "govt": 5,
+  "school": 3,
+  "weather": 2,
+  "travel": 2,
+  "money": 2,
+  "health": 2
+ },
+ "searches": [
+  "தமிழக அரசு வேலைவாய்ப்பு அறிவிப்பு",
+  "TNPSC அறிவிப்பு",
+  "காலிப்பணியிடங்கள் விண்ணப்பிக்கலாம்",
+  "ஆசிரியர் தேர்வு வாரியம்",
+  "ரயில்வே வேலைவாய்ப்பு விண்ணப்பிக்க",
+  "வங்கி வேலைவாய்ப்பு விண்ணப்பிக்க",
+  "தமிழக அரசு அரசாணை வெளியீடு",
+  "தமிழக அரசு அறிவிப்பு",
+  "ரேஷன் கார்டு அறிவிப்பு",
+  "மகளிர் உரிமைத் தொகை",
+  "தமிழக அரசு திட்டம் விண்ணப்பிப்பது எப்படி",
+  "மின் வாரியம் அறிவிப்பு தமிழகம்",
+  "பொதுத்தேர்வு அட்டவணை",
+  "கல்வி உதவித்தொகை விண்ணப்பிக்க",
+  "பள்ளிகளுக்கு விடுமுறை தமிழகம்",
+  "சென்னை வானிலை ஆய்வு மையம்",
+  "சிறப்பு ரயில் தெற்கு ரயில்வே",
+  "சிறப்பு பேருந்துகள் போக்குவரத்துத் துறை"
+ ]
+}

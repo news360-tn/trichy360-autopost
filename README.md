@@ -7,4 +7,4 @@ Setup checklist used when the page was copied (12 Nov): districts and places, ne
 News is collected and written by `pick.yml` (6 rounds a day) and `powercut.yml` (every 30 minutes, 05:15-22:15 IST), and posted by `post.yml`
 (every 5 minutes): at most 24 normal news a day on Instagram and 10 posts a day each on Facebook and YouTube; power cuts always go.
 `research_free.yml` and `write_stories.yml` have no schedule here - they are started by hand.
-`pcpages.yml` in this repository also runs Madurai 360, Ranipet 360 and Kallakurichi 360 (Instagram only).
+`pcpages.yml` in this repository also runs Madurai 360, Ranipet 360 and Kallakurichi 360 (Instagram only); `statewide.yml` runs news360.tn (statewide useful news, posters only).

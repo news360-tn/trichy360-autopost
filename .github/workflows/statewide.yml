@@ -1,0 +1,90 @@
+name: statewide
+# owner 29 Dec: news360.tn - statewide useful news (jobs, government notices, exams, rain, trains, prices) as posters, Instagram only, 15 a day
+# (poster/statewide.py, settings poster/statewide.json). Free models only, no paid key. Nothing is installed or posted until the secret IG_TOKEN_NEWS360TN is set.
+on:
+  schedule:
+    - cron: "20,50 0-16 * * *"      # every 30 minutes 05:50-22:20 IST; poster/watchdog.py starts it too when GitHub drops a run
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: "1 = make the poster only, post nothing (the pictures are in the run's artifacts)"
+        default: "0"
+permissions:
+  contents: write
+concurrency:
+  group: statewide
+  cancel-in-progress: false
+jobs:
+  statewide:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      STATEWIDE_DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry || '0' }}
+      IG_TOKEN_NEWS360TN: ${{ secrets.IG_TOKEN_NEWS360TN }}
+      LIBRARY_KEY: ${{ secrets.LIBRARY_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+      TOGETHER_API_KEY: ${{ secrets.TOGETHER_API_KEY }}
+      POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_BUCKET: news360-media
+      R2_PUBLIC_URL: https://pub-ec316fa6a94f404c993596355ad19128.r2.dev
+    steps:
+      - uses: actions/checkout@v5
+        with: {ref: main}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: poster/requirements.txt
+      - name: Is the page ready?
+        id: gate
+        run: |
+          pip install -q requests==2.32.5
+          if [ "$STATEWIDE_DRY" = "1" ]; then echo "live=1" >> "$GITHUB_OUTPUT"; else python poster/statewide.py live | tail -1 >> "$GITHUB_OUTPUT"; fi
+      - name: Browser (cached)
+        if: steps.gate.outputs.live != '0'
+        uses: actions/cache@v5
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-chromium-${{ hashFiles('poster/requirements.txt') }}
+      - name: Install
+        if: steps.gate.outputs.live != '0'
+        timeout-minutes: 10
+        run: |
+          pip install -q --timeout 60 -r poster/requirements.txt googlenewsdecoder==0.2.2
+          python -m playwright install chromium
+          python -c "from playwright.sync_api import sync_playwright as s; p=s().start(); p.chromium.launch().close(); p.stop()" || sudo "$(command -v python)" -m playwright install-deps chromium
+      - name: Find, write, draw and post one news
+        if: steps.gate.outputs.live != '0'
+        run: python -u poster/statewide.py run
+      - name: Pictures of a test run
+        if: always() && env.STATEWIDE_DRY == '1'
+        uses: actions/upload-artifact@v4
+        with:
+          name: statewide-posters
+          path: |
+            out/statewide/**/*.jpg
+            out/statewide/**/caption.txt
+          retention-days: 3
+          if-no-files-found: ignore
+      - name: Old pictures off the picture store (Instagram has its own copy)
+        if: steps.gate.outputs.live != '0' && env.STATEWIDE_DRY != '1'
+        run: python -c "import sys; sys.path.insert(0, 'poster'); import r2host; print(r2host.clean(24, 'news360tn'))" || true
+      - name: Save what is posted (never the same news twice)
+        if: always() && steps.gate.outputs.live != '0' && env.STATEWIDE_DRY != '1'
+        run: |
+          git config user.name "news360-bot"; git config user.email "news360-bot@users.noreply.github.com"
+          [ -f poster/pcpages_state/news360tn.json ] && git add -f poster/pcpages_state/news360tn.json
+          if [ -f research_free/archive/library_used.json ]; then git add -f research_free/archive/library_used.json; fi
+          git diff --cached --quiet || git commit -qm "statewide: news posted" || true
+          bash tools/push_state.sh || true
+      - name: Fail if the state was not saved (GitHub then e-mails the owner)
+        if: always() && env.STATE_NOT_SAVED != ''
+        run: |
+          echo "::error::state not saved - another run kept saving at the same time. Files: $STATE_NOT_SAVED"; exit 1

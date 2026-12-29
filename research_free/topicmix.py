@@ -1,7 +1,8 @@
 """owner 21 Dec (insights of all 7 pages, ~6,400 posts - median views by topic: crime 2,153, power cut 2,114, accident 1,669, civic 1,273,
 weather 1,093 against politics 671, other 688, poultry / agri 728, sports / culture 733, education 791, temple 810, jobs 822):
 
- 1. POLITICS IS DROPPED. A political story (party news, a leader's statement, a party event, an election campaign, a politician's
+ 1. POLITICS (owner 29 Dec: POSTED AGAIN like any other news of the district - config topic_mix.drop is []; ["politics"] drops it as from 21 to 29 Dec.
+    A paper's political gossip column stays out always. Told neutrally: research_free/rules.md). With "politics" in drop a political story (party news, a leader's statement, a party event, an election campaign, a politician's
     controversy) is not collected, not written and not posted - decided on the HEADLINE (is_politics / dropped), at the earliest point,
     so no AI call is spent on it. Government schemes, Collector notices, civic and welfare news are NOT politics.
     The rule (first match wins):
@@ -29,7 +30,7 @@ HERE = Path(__file__).resolve().parent
 
 DEFAULTS = {
     "on": True,
-    "drop": ["politics"],
+    "drop": [],      # owner 29 Dec: "political news also now post, do not miss any news" (from 21 Dec it was ["politics"])
     "boost": {"crime": 0.25, "accident": 0.10, "civic": 0.15, "weather": 0.07},
     "ceiling_x": 1.3,
     "weak": ["other", "poultry_agri", "education", "temple", "jobs", "sports_culture"],
@@ -141,7 +142,9 @@ def is_politics(title, lead=""):
 
 
 def dropped(title, lead=""):
-    """True when this story must not be collected / written / posted (config topic_mix.on and 'politics' in topic_mix.drop)"""
+    """True when this story must not be collected / written / posted (config topic_mix.on and 'politics' in topic_mix.drop); a gossip column never is"""
+    if GOSSIP.search(str(title or "")):
+        return True
     try:
         c = cfg()
         return bool(c.get("on")) and "politics" in (c.get("drop") or []) and is_politics(title, lead)

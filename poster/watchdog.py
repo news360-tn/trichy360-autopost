@@ -207,6 +207,14 @@ def pcpages_due(now, pcp_runs):
     return not busy(pcp_runs, now, PCPAGES_EVERY if day else PCPAGES_NIGHT)
 
 
+def statewide_due(now, st_runs):
+    """owner 29 Dec: news360.tn (statewide.yml, only in trichy360) - 15 posters a day need a run every half hour from 05:55 to 22:00 IST"""
+    if st_runs is None:
+        return False
+    ist = now.astimezone(IST)
+    return 5 * 60 + 55 <= ist.hour * 60 + ist.minute < 22 * 60 and not busy(st_runs, now, 30)
+
+
 AF_FROM, AF_TO, AF_EVERY = 5 * 60, 23 * 60, 40
 
 
@@ -296,6 +304,8 @@ def main():
         todo.append("autofix.yml")
     if pcpages_due(now, runs("pcpages.yml")):      # owner 24 Dec: the three pages no longer wait for GitHub's timer
         todo.append("pcpages.yml")
+    if statewide_due(now, runs("statewide.yml")):      # owner 29 Dec: the statewide page news360.tn
+        todo.append("statewide.yml")
     rep_runs = runs("posted_report.yml")      # owner 12 Dec: only news360 has it (None elsewhere)
     if rep_runs is not None:
         try:
@@ -331,7 +341,7 @@ def main():
             start(wf, "dry=0")
         elif wf == "autofix.yml":
             start(wf)
-        elif wf == "pcpages.yml":
+        elif wf in ("pcpages.yml", "statewide.yml"):
             start(wf, "dry=0")
 
 

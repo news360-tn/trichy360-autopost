@@ -127,6 +127,23 @@ STATEMENT = re.compile(r"கண்டனம்|குற்றச்சாட்
 EVENT = re.compile(r"விழா|கருத்தரங்கு|பேரணி|போட்டி|பட்டிமன்றம்|கலை நிகழ்ச்சி|கூட்டம்|பாராட்டு|விருது|திறப்பு விழா|அடிக்கல்")
 
 
+def _no_politics():
+    """True while political news is dropped (config.json topic_mix.drop); owner 29 Dec: it is posted again"""
+    try:
+        import topicmix
+        return "politics" in (topicmix.cfg().get("drop") or [])
+    except Exception:
+        return True
+
+
+def _is_politics(title):
+    try:
+        import topicmix
+        return topicmix.is_politics(title) and not topicmix.GOSSIP.search(title)
+    except Exception:
+        return False
+
+
 def important(title, url=""):
     """(kind, why): kind '' = not important. Important = accident, crime / police, court, rain / weather alert (collect.top_kind) or an
     announcement that touches people (collector's order, school holiday, water / road / bus changes, jobs, schemes, camps, public health,
@@ -148,7 +165,7 @@ def important(title, url=""):
     if not hard:
         if TEMPLE_ROUTINE.search(t):
             return "", "temple routine"
-        if STATEMENT.search(t):
+        if STATEMENT.search(t) and _no_politics():
             return "", "politics statement"
         if EVENT.search(t):
             return "", "event / ceremony"
@@ -156,6 +173,8 @@ def important(title, url=""):
         return kind, ""
     if EXTRA_IMPORTANT.search(t) or LOCAL_IMPORTANT.search(t):
         return "civic", ""
+    if not _no_politics() and _is_politics(t):      # owner 29 Dec: political news of the district is posted too
+        return "politics", ""
     return "", "not an important topic"
 
 

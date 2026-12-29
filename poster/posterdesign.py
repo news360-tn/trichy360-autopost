@@ -16,7 +16,9 @@ PAGES = {
     "erode": ("ஈரோடு", "erode360.official"), "karur": ("கரூர்", "karur360.official"), "salem": ("சேலம்", "salem360.official"),
     "tirupur": ("திருப்பூர்", "tiruppur360.official"), "trichy": ("திருச்சி", "trichy360.official"), "madurai": ("மதுரை", "madurai360.official"),
     "ranipet": ("ராணிப்பேட்டை", "ranipet360.official"), "kallakurichi": ("கள்ளக்குறிச்சி", "kallakurichi360.official"),
+    "news360tn": ("நியூஸ்", "news360.tn"),      # owner 29 Dec: the statewide page (poster/statewide.py in the Trichy repository)
 }
+FOLLOW = {"news360tn": "தமிழ்நாடு செய்திகளுக்கு"}      # what the page gives; every other page: உள்ளூர் செய்திகளுக்கு
 R, RD, Y, YD, K, W_ = "#D7191F", "#8E0B12", "#FFD233", "#FFB700", "#17110A", "#FFFFFF"
 # bg top, bg bottom, headline stroke, its letters, bright stroke, its letters, icon tile (2 colours), number / highlight in the text, second row colour, footer (2 colours), footer letters
 SCHEMES = {
@@ -234,7 +236,7 @@ def one_page(c, points, hero, need, t):
     facts = _facts(c["facts"], t["icon"]) if c.get("facts") else ""
     return (f'<div class="p o{" inv" if sc == "dark" else ""}" data-k="0" data-need="{need}" style="{var}"><div class="hero"><div class="ph" style="height:{hero}px;--oy:{c.get("oy", 38)}%">{pic}</div></div>{top}'
             + (f'<div class="tag">{tags}</div>' if tags else "") + f'<div style="height:{hero - 34}px;flex:none"></div>{hd}{sub}{facts}{_duo(c, points, t)}'
-            f'<div class="ft">உள்ளூர் செய்திகளுக்கு <span>@{handle}</span> Follow செய்யுங்கள்</div></div>')
+            f'<div class="ft">{FOLLOW.get(c["page"], "உள்ளூர் செய்திகளுக்கு")} <span>@{handle}</span> Follow செய்யுங்கள்</div></div>')
 
 
 def _facts(facts, icon):
@@ -284,7 +286,7 @@ def page_html(c, points, k, total, hero, need, t):
         rows += f'<div class="row{" alt" if i % 2 else ""}{wide}">{lead}<div class="tx"><div>{t["hot"](p)}</div></div></div>'
     c["_used"], c["_no"] = list(used), first_no + len(points)
     more = '<div class="more"><em>அடுத்த பக்கம்</em> – முழு விவரம் ➜</div>' if k + 1 < total else ('<div class="more"><em>Share</em> பண்ணுங்க – தேவைப்படுவோருக்கு உதவும்</div>' if lay in HELPFUL else "")
-    foot = f'<div class="ft">உள்ளூர் செய்திகளுக்கு <span>@{handle}</span> Follow செய்யுங்கள்</div>'
+    foot = f'<div class="ft">{FOLLOW.get(c["page"], "உள்ளூர் செய்திகளுக்கு")} <span>@{handle}</span> Follow செய்யுங்கள்</div>'
     hz = '<div class="hz"></div>' if lay == "notice" else ""
     cls = f'p{" inv" if sc == "dark" else ""}{" k" if k else ""}'
     name = f'<div class="nm">{html.escape(label)} <b>360</b></div>'

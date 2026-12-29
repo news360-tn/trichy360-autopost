@@ -1,0 +1,427 @@
+"""owner 29 Dec: news360.tn - an Instagram page with STATEWIDE USEFUL news only: government jobs and exams, government notices and schemes,
+school and college dates, rain alerts, special trains and buses, prices and bank rules, health notices. Posters only (1 page for a simple news,
+else 2 or 3), 15 a day, Instagram only. No crime, no accident, no party politics, no news of one district only.
+
+It reuses what the other pages have, nothing parallel:
+  finding    the papers' news sitemaps (research_free/sitemaps.py) + Google / Bing searches (statewide.json "searches")
+  choosing   kind_of() by the headline, then one call to a FREE model that rates how useful each headline is for people all over the state (judge);
+             a daily maximum per kind ("kind_max") so that one topic never fills the day
+  writing    poster/pcnews.py write_story: short writer, validator, fact check, duplicate and freshness check
+  poster     poster/newsposter.py + posterdesign.py, one picture of the library or a new one (free sources only)
+  posting    Instagram API with Instagram login (secret IG_TOKEN_NEWS360TN); it takes a picture only as a public link, so it goes to R2 first
+Settings: poster/statewide.json. Posted news: poster/pcpages_state/news360tn.json (never the same news twice).
+
+  python poster/statewide.py live     # live=1 when the page is on and its secret is set
+  python poster/statewide.py find     # what it would take now (nothing written, nothing posted)
+  python poster/statewide.py run      # make + post one news (STATEWIDE_DRY=1: make the poster only)
+"""
+import datetime
+import hashlib
+import json
+import os
+import re
+import sys
+import time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+for _d in (HERE, ROOT / "research_free"):
+    if str(_d) not in sys.path:
+        sys.path.insert(0, str(_d))
+
+import pcnews  # noqa: E402
+import pcpages  # noqa: E402
+
+log = pcpages.log
+DRY = os.environ.get("STATEWIDE_DRY") == "1"
+OUT = ROOT / "out" / "statewide"
+
+
+def cfg():
+    return json.loads((HERE / "statewide.json").read_text(encoding="utf-8"))
+
+
+# ---------------------------------------------------------------- which news
+KINDS = (      # first match wins
+    ("job", r"வேலை\s?வாய்ப்பு|காலிப்\s?பணி|பணியிட|ஆட்சேர்ப்பு|டிஎன்பிஎஸ்சி|டி\.என்\.பி\.எஸ்\.சி|TNPSC|யுபிஎஸ்சி|UPSC|\bSSC\b|\bRRB\b|ஆர்ஆர்பி|IBPS|குரூப்\s?-?\s?[1-4]\b|"
+            r"சீருடைப் பணியாளர்|ஆசிரியர் தேர்வு வாரிய|ஆசிரியர் தகுதித்\s?தேர்வு|மருத்துவப் பணியாளர் தேர்வு|\bTET\b|அப்ரண்டிஸ்|அக்னிவீர்"),
+    ("school", r"பொதுத்\s?தேர்வு|அரையாண்டு|தேர்வு அட்டவணை|நீட்\b|நீட் தேர்வு|ஜேஇஇ|கல்வி உதவித்தொகை|மாணவர் சேர்க்கை|கலந்தாய்வு|பள்ளி\S* (?:\S+ )?விடுமுறை|கல்லூரி\S* (?:\S+ )?விடுமுறை|பள்ளிகள் திறப்பு|"
+               r"ஹால் டிக்கெட்|துணைத்\s?தேர்வு|தேர்வு முடிவு|பாடத்திட்ட"),
+    ("weather", r"வானிலை|மழைக்கு வாய்ப்பு|கனமழை|ரெட் அலர்ட்|ஆரஞ்சு (?:அலர்ட்|எச்சரிக்கை)|மஞ்சள் எச்சரிக்கை|புயல்|காற்றழுத்த|வெப்ப அலை|மழை எச்சரிக்கை"),
+    ("travel", r"சிறப்பு(?:ப்)? (?:\S+ )?(?:ரயில்|பேருந்து|பஸ்)|ரயில் (?:முன்பதிவு|சேவை|நேர)|டிக்கெட் முன்பதிவு|தட்கல்|சுங்கக்\s?கட்டண|பாஸ்டேக்|FASTag|ரயில்கள் (?:ரத்து|இயக்க)|வந்தே பாரத்|ஓட்டுநர் உரிம"),
+    ("money", r"சிலிண்டர்|பெட்ரோல்|டீசல்|வட்டி விகித|ரெப்போ|யுபிஐ|\bUPI\b|வங்கி\S* விடுமுறை|வருமான\s?வரி|ஜிஎஸ்டி|\bGST\b|பான் (?:கார்டு|அட்டை)|\bEPFO?\b|இபிஎஃப்|பிஎஃப்|ஏடிஎம்|மின்\s?கட்டண|சொத்து\s?வரி|பால் விலை"),
+    ("health", r"தடுப்பூசி|டெங்கு|காய்ச்சல் பரவ|மருத்துவ முகாம்|மருத்துவக் காப்பீட்டு|சுகாதாரத்\s?துறை|உணவுப் பாதுகாப்பு|நோய்த்\s?தொற்று"),
+    ("govt", r"அரசாணை|(?:தமிழக|தமிழ்நாடு) அரசு|அரசு (?:அறிவிப்பு|உத்தரவு|திட்ட)|ரேஷன்|குடும்ப அட்டை|உரிமைத்\s?தொகை|ஓய்வூதிய|பொங்கல் (?:பரிசு|தொகுப்பு)|மானிய|உதவித்\s?தொகை|நிவாரண|பத்திரப்\s?பதிவு|பட்டா\b|"
+             r"ஆதார்|கால அவகாசம்|கடைசி (?:நாள்|தேதி)|விண்ணப்பிக்க|விண்ணப்பங்கள்|இ-சேவை|மின் இணைப்பு|ஸ்மார்ட் மீட்டர்|பிஎம் கிசான்|பிரதமரின்|முதல்வரின்|வாக்காளர் பட்டியல்|காப்பீடு|வீட்டு வசதி|மின்\s?வாரிய|பொது விடுமுறை"),
+)
+# talk about a notice (a demand, a protest, praise, blame, a question) is no notice; stars, sport and star signs are not useful news
+NOT_USEFUL = re.compile(r"கோரிக்கை|வலியுறுத்|கண்டன|எதிர்ப்பு|ஆர்ப்பாட்ட|போராட்ட|மறியல்|முற்றுகை|குற்றச்சாட்டு|புகார்|சர்ச்சை|விமர்ச|பேட்டி|வரவேற்பு|அதிருப்தி|ஏமாற்றம்|பாராட்டு|நன்றி தெரிவ|கேள்வி|பதிலடி|"
+                        r"ராசி\s?பலன்|ஜோதிட|சினிமா|நடிகர்|நடிகை|படத்தி|பிக்\s?பாஸ்|கிரிக்கெட்|ஐபிஎல்|வைரல்|வினாடி|மாதிரி வினா|சமையல் குறிப்பு|மலேசிய|இலங்கை|சிங்கப்பூர்|அமெரிக்க")
+WHOLE_STATE = re.compile(r"தமிழக|தமிழ்நாடு|தமிழ்நாட்ட|மாநிலம்|மாநில அளவ|அனைத்து மாவட்ட|38 மாவட்ட|மாவட்டங்கள|இந்திய|நாடு முழு|மத்திய அரசு")
+DISTRICTS = ("அரியலூர்", "செங்கல்பட்டு", "கோவை", "கோயம்புத்தூர்", "கடலூர்", "தர்மபுரி", "தருமபுரி", "திண்டுக்கல்", "ஈரோடு", "கள்ளக்குறிச்சி", "காஞ்சிபுரம்", "காஞ்சீபுரம்", "கன்னியாகுமரி", "கரூர்",
+             "கிருஷ்ணகிரி", "மதுரை", "மயிலாடுதுறை", "நாகப்பட்டினம்", "நாகை", "நாமக்கல்", "நீலகிரி", "ஊட்டி", "பெரம்பலூர்", "புதுக்கோட்டை", "ராமநாதபுரம்", "ராணிப்பேட்டை", "சேலம்", "சிவகங்கை", "தென்காசி",
+             "தஞ்சாவூர்", "தஞ்சை", "தேனி", "தூத்துக்குடி", "திருச்சி", "திருநெல்வேலி", "திருப்பத்தூர்", "திருப்பூர்", "திருவள்ளூர்", "திருவண்ணாமலை", "திருவாரூர்", "வேலூர்", "விழுப்புரம்", "விருதுநகர்",
+             "புதுச்சேரி", "காரைக்கால்", "சென்னை")
+STATE_BODY = re.compile(r"சென்னை (?:வானிலை|உயர்\s?நீதிமன்ற|ஐ\.?ஐ\.?டி|மண்டல|பல்கலை)|ஐஐடி")
+
+
+def _place(d):
+    """the name at the start of a word with its endings: சேலம் -> சேலத்தில், கரூர் -> கரூரில்"""
+    w = re.escape(d[:-2]) + "(?:ம|த்த)" if d.endswith("ம்") else re.escape(d[:-1] if d.endswith("\u0bcd") else d)
+    return re.compile(r"(?<![\u0b80-\u0bff])" + w)
+
+
+_DIST = [(d, _place(d)) for d in DISTRICTS]
+
+
+def one_district(title):
+    """the district a headline is only about ('' = the whole state, several districts, or no place at all)"""
+    if WHOLE_STATE.search(title) or STATE_BODY.search(title):
+        return ""
+    got = [d for d, r in _DIST if r.search(title)]
+    return got[0] if len(got) == 1 else ""
+
+
+def kind_of(title):
+    """(kind, '') of a headline that can be statewide useful news, else ('', why)"""
+    t = re.sub(r"\s+", " ", str(title or "")).strip()
+    kind = next((k for k, w in KINDS if re.search(w, t)), "")
+    if not kind:
+        return "", "no useful topic"
+    if NOT_USEFUL.search(t):
+        return "", "talk about a notice, or show business / sport"
+    import freshness
+    import newsposter
+    import topicmix
+    if freshness.is_power_cut(t):
+        return "", "power cut (the district pages have it)"
+    if newsposter.sensitive(t) or (kind not in ("weather", "health") and topicmix.HARD.search(t)):
+        return "", "crime / accident / death"
+    if topicmix.is_politics(t):
+        return "", "party politics"
+    d = one_district(t)
+    if d and kind != "travel":
+        return "", f"only {d} district"
+    return kind, ""
+
+
+JUDGE = """You choose news for "News 360", an Instagram page with useful public information for people in ALL districts of Tamil Nadu. For every headline of the list
+decide: statewide = true only when the information itself matters to people in the whole state or in many districts (false: one town, one district, one company, one school, another state or country).
+useful = 0-10: 9-10 = people must act or will save the news (job vacancies with an application, a last date, a new government scheme or payment, exam date, school holiday, storm warning);
+6-8 = good to know (new rule, price change, special trains, rain forecast); 0-5 = opinion, a demand, praise, a politician's visit or statement, an event, old or unclear news, clickbait without a fact.
+same = the number of an EARLIER headline of the list that tells the same news, else 0.
+Return ONLY JSON: {"list": [{"n": 1, "statewide": true, "useful": 8, "same": 0}, ...]} with every headline once."""
+
+
+def judge(items, ask=None):
+    """{index: useful 0-10} by a FREE model; statewide false or a repeat = 0. {} = no model answered: nothing is posted unrated, the next run asks again"""
+    if not items:
+        return {}
+    try:
+        if ask is None:
+            import llm
+            ask = lambda s, u: llm.ask_json(s, u, light=True)      # noqa: E731
+        got = ask(JUDGE, "\n".join(f"{i}. {x['title'][:150]}" for i, x in enumerate(items, 1)))
+        got = got[0] if isinstance(got, tuple) else got
+        out = {}
+        for r in got.get("list") or []:
+            n = int(r.get("n") or 0) - 1
+            if 0 <= n < len(items):
+                out[n] = 0 if not r.get("statewide") or 0 < int(r.get("same") or 0) < n + 1 else max(0, min(10, int(r.get("useful") or 0)))
+        if len(out) >= len(items) / 2:
+            return out
+        log(f"statewide: the free model rated only {len(out)} of {len(items)} headlines - the next run asks again")
+    except Exception as e:
+        log("statewide: no free model rated the headlines, the next run asks again:", str(e)[:120])
+    return {}
+
+
+def found(c, now):
+    """every fresh headline of the papers' sitemaps and of the searches"""
+    import allnews
+    import sitemaps
+    notes, out = [], []
+    try:
+        out += sitemaps.items(lambda t, u: bool(kind_of(t)[0]), notes, limit=200)
+    except Exception as e:
+        log("statewide: news sitemaps not read:", str(e)[:100])
+    for q in c.get("searches") or []:
+        for fn in (allnews.from_google, allnews.from_bing):
+            try:
+                got = [x for x in fn(q) if allnews.tamil_outlet(x)]
+            except Exception:
+                continue
+            if got:
+                out += got
+                break
+    log("statewide:", "; ".join(notes), f"- {len(out)} headlines with the searches")
+    return [x for x in out if pcnews.fresh_enough(x, now, float(c["max_hours"]))]
+
+
+def today_kinds(st, now):
+    out = {}
+    for r in pcnews.news_rows(st):
+        if str(r.get("at") or "")[:10] == now.date().isoformat():
+            out[r.get("kind")] = out.get(r.get("kind"), 0) + 1
+    return out
+
+
+def rows_of(st):
+    return [{"story_id": r.get("story"), "headline_ta": r.get("headline"), "source": r.get("source"), "researched": r.get("at"), "reel_script": r.get("reel_script") or ""}
+            for r in st.get("news") or []]
+
+
+def choose(st, c, now, items=None, ask=None):
+    """[item with kind, useful] - best first; a headline already posted, seen as not useful, or of a kind whose day is full is left out"""
+    import collect
+    rows, seen, tries, full = rows_of(st), st.setdefault("news_seen", {}), st.get("news_tries") or {}, today_kinds(st, now)
+    good, titles = [], []
+    for it in items if items is not None else found(c, now):
+        t = re.sub(r"\s+", " ", str(it.get("title") or "")).strip()
+        u = str(it.get("url") or "").split("#")[0]
+        key = hashlib.sha1(t.encode()).hexdigest()[:16]
+        kind, _ = kind_of(t)
+        if not kind or not u or key in seen or int(tries.get(key) or 0) >= int(c["write_tries"]) or full.get(kind, 0) >= int(c["kind_max"].get(kind, 2)):
+            continue
+        if any(t == x or collect.same_news(t, x) for x in titles) or pcnews.is_posted(u, t, rows):
+            continue
+        titles.append(t)
+        good.append(dict(it, title=t, url=u, key=key, kind=kind))
+    good.sort(key=lambda x: str(x.get("published") or ""), reverse=True)
+    good = good[:60]
+    rate = judge(good, ask)
+    for i, x in enumerate(good):
+        x["useful"] = rate.get(i, 0)
+        if i in rate and x["useful"] < int(c["useful_min"]):
+            seen[x["key"]] = now.date().isoformat()
+    good = [x for x in good if x["useful"] >= int(c["useful_min"])]
+    good.sort(key=lambda x: (x["useful"] - 1.5 * full.get(x["kind"], 0), str(x.get("published") or "")), reverse=True)      # the day stays mixed
+    return good
+
+
+# ---------------------------------------------------------------- the text
+WRITE = pcnews.WRITE
+for _a, _b in (("You write Tamil local news for the Instagram page \"{label}\" ({en} district, {ta}).",
+                "You write useful public information in Tamil for the Instagram page \"{label}\" ({en}), read by people in every district of {ta}."),
+               ("the town / village first, ends with what happened", "names WHO can use it and WHAT is offered, decided or changed, with the key number or the last date"),
+               ("\"<town or village in English>, {en} district\"", "\"Tamil Nadu\""),
+               ("town / village in Tamil", "always தமிழ்நாடு"),
+               ("the place and what happened, a complete phrase", "what is offered or changed, a complete phrase"),
+               ("Tamil, 60-120 words, every fact of the article in full sentences",
+                "Tamil, 70-150 words in short full sentences, one fact in each, EVERY useful fact of the article: who can apply or benefits, number of posts, qualification, age limit, salary or amount, fee, "
+                "documents, first and last date, where and how to apply, official website and help number. No opinion, no praise, no politician's quote. Never leave out a date or a condition")):
+    if _a not in WRITE:
+        raise RuntimeError("statewide: the writer prompt of pcnews.py was changed - adapt WRITE here: " + _a[:60])
+    WRITE = WRITE.replace(_a, _b)
+
+
+def page(c):
+    return {"label": c["label"], "district_ta": c["district_ta"], "district_en": c["district_en"], "hashtags": c["hashtags"]}
+
+
+def write(c, art, rows):
+    """(story, '') or (None, why) - pcnews.write_story with the statewide writer prompt"""
+    old = pcnews.WRITE
+    pcnews.WRITE = WRITE
+    try:
+        return pcnews.write_story(c["key"], page(c), art, rows)
+    finally:
+        pcnews.WRITE = old
+
+
+def caption(c, row):
+    return pcnews.news_caption(page(c), row)
+
+
+# ---------------------------------------------------------------- the poster
+def picture(row, story, work):
+    """(jpg or None): a ready picture of the library that shows this news very closely, else a new one from the free sources; None = the drawn scene of the poster"""
+    scene = next((s.strip() for s in str(story.get("prompts") or "").split("\n---\n") if s.strip()), "")
+    if not scene:
+        return None
+    try:
+        import imagelib
+        name, data = (imagelib.plan(row["headline_ta"], row["headline_en"], "Statewide 360", 1, cover=True) or {}).get(0) or ("", None)
+        if data is None:
+            data = pcnews.new_picture(scene, row["headline_en"], 0)
+        work.mkdir(parents=True, exist_ok=True)
+        f = work / "picture.png"
+        f.write_bytes(data)
+        if name:
+            imagelib.mark(name, "Statewide 360")
+        return f
+    except Exception as e:
+        log("statewide: no picture, the drawn scene is used:", str(e)[:150])
+        return None
+
+
+def poster(c, row, story, art, work, ask=None):
+    """[jpg, ...] 1 to 3 pages; raises when the text cannot be shown well"""
+    import newsposter
+    import post
+    if ask is None and os.environ.get("GEMINI_API_KEY"):
+        import llm
+        ask = lambda s, u: llm.ask_json(s, u, light=True)      # noqa: E731
+    d = newsposter.content(row["headline_ta"], row["caption"], c["district_ta"], newsposter.date_of(row["caption"]) or post.chip_date(row), row["story_id"][-4:], row["category"], "", ask,
+                           page=c["key"], paper=post.poster_paper(row))
+    pic = picture(row, story, work)
+    if pic:
+        d["pic"], d["oy"] = newsposter.photo(pic)
+        d["ai"] = True
+    jpgs = newsposter.render(d, work / "poster")
+    log(f"statewide: poster of {len(jpgs)} page(s), {len(d['points'])} points, text from {d['how']}")
+    return jpgs
+
+
+# ---------------------------------------------------------------- posting
+def _ready(cid, tok, wait=300):
+    end = time.time() + wait
+    while time.time() < end:
+        s = pcpages._ig("GET", cid, tok, fields="status_code").get("status_code")
+        if s == "FINISHED":
+            return cid
+        if s in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"Instagram could not process the picture ({s})")
+        time.sleep(5)
+    raise RuntimeError("Instagram still processing the picture after 5 minutes")
+
+
+def post_pictures(key, jpgs, cap):
+    """(media id, link): one picture, or 2-3 pictures as a carousel, with the Instagram-login token"""
+    import r2host
+    tok = pcpages.ig_token(key)
+    pcpages.ig_token_days(key, tok)
+    me = pcpages._ig("GET", "me", tok, fields="user_id,username")
+    uid = me.get("user_id") or me.get("id")
+    if str(me.get("username")) != cfg()["handle"]:      # the token of another page saved by mistake must never post there
+        raise RuntimeError(f"access token of @{me.get('username')}, not of @{cfg()['handle']} - nothing posted")
+    urls = [r2host.put_file(j, "image", key) for j in jpgs]
+    if len(urls) == 1:
+        cid = _ready(pcpages._ig("POST", f"{uid}/media", tok, image_url=urls[0], caption=cap)["id"], tok)
+    else:
+        kids = [_ready(pcpages._ig("POST", f"{uid}/media", tok, image_url=u, is_carousel_item="true")["id"], tok) for u in urls]
+        cid = _ready(pcpages._ig("POST", f"{uid}/media", tok, media_type="CAROUSEL", children=",".join(kids), caption=cap)["id"], tok)
+    mid = pcpages._ig("POST", f"{uid}/media_publish", tok, creation_id=cid)["id"]
+    try:
+        link = pcpages._ig("GET", mid, tok, fields="permalink").get("permalink") or ""
+    except Exception:
+        link = ""
+    return mid, link
+
+
+# ---------------------------------------------------------------- the run
+def article(it):
+    """the article of a found headline ({} = not readable); a Google link is turned into the paper's own link first"""
+    import allnews
+    u = it["url"]
+    if "news.google.com" in u:
+        u = allnews.resolve(u)
+        if not u or "news.google.com" in u:
+            return {}
+    u = u.split("#")[0].split("?")[0].rstrip("/")
+    a = allnews.article_any(u) or {}
+    title = re.sub(r"\s+", " ", str(a.get("title") or it["title"])).strip()
+    return dict(a, url=u, title=pcpages.modern_ta(title), text=pcpages.modern_ta(a.get("text")), source=it.get("source") or a.get("source") or "",
+                published=a.get("published") or it.get("published") or "")
+
+
+def run(c=None, dry=None, now=None):
+    """0 or 1 news made and posted"""
+    c, dry, now = c or cfg(), DRY if dry is None else dry, now or pcpages.now_ist()
+    key = c["key"]
+    st = pcpages.load_state(key)
+    ok, why = pcnews.room(st, now, c)
+    if not ok and not dry:
+        log(f"statewide: nothing now - {why}")
+        return 0
+    got = choose(st, c, now)
+    log(f"statewide: {len(got)} useful headlines: " + " | ".join(f"{x['kind']} {x['useful']} {x['title'][:50]}" for x in got[:8]))
+    if not dry:
+        pcpages.save_state(key, st)
+    rows, opened, written = rows_of(st), 0, 0
+    for it in got:
+        if opened >= int(c["open_max"]) or written >= int(c["write_tries"]):
+            break
+        opened += 1
+
+        def skip(why, lasting=True):
+            log(f"statewide: skipped - {why}: {it['title'][:70]}")
+            if lasting:
+                st.setdefault("news_seen", {})[it["key"]] = now.date().isoformat()
+        try:
+            art = article(it)
+        except Exception as e:
+            skip("not opened " + str(e)[:80], False)
+            continue
+        if len(str(art.get("text") or "")) < 300:
+            skip("article too short or not readable")
+            continue
+        if not pcnews.fresh_enough(art, now, float(c["max_hours"])):
+            skip("old article")
+            continue
+        if pcnews.is_posted(art["url"], art["title"], rows):
+            skip("already posted")
+            continue
+        kind, why = kind_of(art["title"]) if re.search(r"[\u0b80-\u0bff]", art["title"]) else (it["kind"], "")
+        if not kind and why != "no useful topic":
+            skip(why)
+            continue
+        written += 1
+        story, why = write(c, art, rows)
+        if not story:
+            log(f"statewide: not written - {why[:160]}")
+            if not why.startswith("not written:"):      # no model answered = tried again later
+                st.setdefault("news_tries", {})[it["key"]] = int((st.get("news_tries") or {}).get(it["key"]) or 0) + 1
+            continue
+        row = pcnews.news_row(key, page(c), story, art, it["kind"], it["useful"])
+        row["story_id"] = row["story_id"].replace(key.upper() + "-NW", "TN")
+        try:
+            jpgs = poster(c, row, story, art, OUT / row["story_id"])
+        except Exception as e:
+            log("statewide: poster not made:", str(e)[:200])
+            st.setdefault("news_tries", {})[it["key"]] = int((st.get("news_tries") or {}).get(it["key"]) or 0) + 1
+            continue
+        cap = caption(c, row)
+        if dry:
+            (OUT / row["story_id"] / "caption.txt").write_text(cap, encoding="utf-8")
+            log(f"statewide: DRY - nothing posted: {jpgs}")
+            return 1
+        rec = {"story": row["story_id"], "kind": it["kind"], "score": it["useful"], "headline": row["headline_ta"], "source": art["url"], "reel_script": row["reel_script"], "pages": len(jpgs),
+               "at": pcpages.now_ist().isoformat(timespec="seconds"), "ig": "", "fb": "", "errors": []}
+        try:
+            mid, link = post_pictures(key, jpgs, cap)
+        except Exception as e:
+            log("statewide: not posted to Instagram:", str(e)[:250])
+            if not pcpages.token_problem(e):
+                st.setdefault("news_tries", {})[it["key"]] = int((st.get("news_tries") or {}).get(it["key"]) or 0) + 1
+            pcpages.save_state(key, st)
+            return 0
+        rec["ig"] = link or mid
+        st.setdefault("news", []).append(rec)
+        pcpages.save_state(key, st)
+        log(f"statewide: posted {rec['ig']}")
+        pcpages.first_comment(key, mid, row)
+        return 1
+    if not dry:
+        pcpages.save_state(key, st)
+    return 0
+
+
+def main(argv):
+    cmd = argv[1] if len(argv) > 1 else "run"
+    c = cfg()
+    if cmd == "live":
+        print(f"live={int(bool(c.get('on') and pcpages.ig_token(c['key'])))}")
+    elif cmd == "find":
+        for x in choose(pcpages.load_state(c["key"]), c, pcpages.now_ist()):
+            print(x["useful"], x["kind"], str(x.get("published"))[:16], x["title"][:110], x["url"][:90])
+    elif c.get("on"):
+        run(c)
+    else:
+        log("statewide: switched off in poster/statewide.json")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))
