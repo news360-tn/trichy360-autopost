@@ -1,14 +1,21 @@
-04:32:31 SKIP RN-749 not this district's news (the headline names another district / town)
-04:32:31 story catch-up off (test run or post_stories false)
-04:32:33 Facebook catch-up trichy: RN-756 goes to Facebook now (waited since 2026-12-29T20:37 UTC)
-[facebook] video sent as a file (direct upload, no Cloudinary)
-[facebook] posted to Facebook (trichy RN-756 reel): https://www.facebook.com/reel/1217076654172531/
-04:33:09   youtube upload: trichy: waits (outside the upload hours)
-04:33:09 2 stories in the queue, ready to post: 1
-04:33:09   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
-04:33:09    RN-749 review= 'Auto' images= 11 spec= 644 pages= ['trichy'] links= '' '' age_h= 18.5 ready= False set_started= True
-04:33:09    RN-753 review= 'Auto' images= 98 spec= 775 pages= ['trichy'] links= '' '' age_h= 3.9 ready= True set_started= True
-04:33:10 publishing quota trichy: 18/50
-04:33:12 instagram duplicate check trichy: 50 recent posts read
-04:33:12    RN-753 waits: time shape: 4 news already went out 00:00-06:00 IST (at most 4 in that block - the crowded morning hours get fewer views); it waits for 06:00 and the evening
-04:33:12 nothing new to post now - the ready news is already on Instagram or waits for a limit
+picture library: the private copy is used
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
+opening check: th_court_3.jpg 85, th_court_4.jpg 70, th_court_1.jpg 80, th_court_2.jpg 85
+04:38:37 automatic images queued: RN-758 1
+image match: True The illustration depicts a person meeting an official in an office setting with Indian flags, suitable for the news stor
+04:38:44 automatic images queued: RN-759 1
+04:38:48 SKIP RN-749 not this district's news (the headline names another district / town)
+04:38:48 story catch-up off (test run or post_stories false)
+04:38:50   youtube upload: trichy: waits (outside the upload hours)
+04:38:50 4 stories in the queue, ready to post: 3
+04:38:50   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
+04:38:50    RN-749 review= 'Auto' images= 11 spec= 644 pages= ['trichy'] links= '' '' age_h= 18.6 ready= False set_started= True
+04:38:50    RN-753 review= 'Auto' images= 98 spec= 775 pages= ['trichy'] links= '' '' age_h= 4.0 ready= True set_started= True
+04:38:50    RN-758 review= 'Auto' images= 98 spec= 591 pages= ['trichy'] links= '' '' age_h= 0.0 ready= True set_started= True
+04:38:50    RN-759 review= 'Auto' images= 98 spec= 733 pages= ['trichy'] links= '' '' age_h= 0.0 ready= True set_started= True
+04:38:52 publishing quota trichy: 18/50
+04:38:53 instagram duplicate check trichy: 50 recent posts read
+04:38:53    RN-753 waits: time shape: 4 news already went out 00:00-06:00 IST (at most 4 in that block - the crowded morning hours get fewer views); it waits for 06:00 and the evening
+04:38:53    RN-759 waits: time shape: 4 news already went out 00:00-06:00 IST (at most 4 in that block - the crowded morning hours get fewer views); it waits for 06:00 and the evening
+04:38:53    RN-758 waits: time shape: 4 news already went out 00:00-06:00 IST (at most 4 in that block - the crowded morning hours get fewer views); it waits for 06:00 and the evening
+04:38:53 nothing new to post now - the ready news is already on Instagram or waits for a limit
