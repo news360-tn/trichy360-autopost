@@ -51,7 +51,8 @@
    "score": 4.7,
    "power_cut": false,
    "suicide": false,
-   "listed_at": "2026-12-30T00:34:02.736237+05:30"
+   "listed_at": "2026-12-30T00:34:02.736237+05:30",
+   "picked_at": "2026-12-30T04:37:24.453180+05:30"
   },
   "C938fba8": {
    "id": "C938fba8",
@@ -65,7 +66,8 @@
    "power_cut": false,
    "suicide": false,
    "late_listed": true,
-   "listed_at": "2026-12-30T00:34:02.736237+05:30"
+   "listed_at": "2026-12-30T00:34:02.736237+05:30",
+   "picked_at": "2026-12-30T04:37:24.453186+05:30"
   },
   "C1be02d5": {
    "id": "C1be02d5",
@@ -81,7 +83,8 @@
    "alts": [
     "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/29/%E0%AE%9A%E0%AF%80%E0%AE%AE%E0%AF%88%E0%AE%95%E0%AF%8D-%E0%AE%95%E0%AE%B0%E0%AF%81%E0%AE%B5%E0%AF%87%E0%AE%B2-%E0%AE%AE%E0%AE%B0%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AE%B3%E0%AF%8D-%E0%AE%85%E0%AE%95%E0%AE%B1%E0%AF%8D%E0%AE%B1%E0%AF%81%E0%AE%AE%E0%AF%8D-%E0%AE%AA%E0%AE%A3%E0%AE%BF-%E0%AE%86%E0%AE%AF%E0%AF%8D%E0%AE%B5%E0%AF%81"
    ],
-   "listed_at": "2026-12-30T00:34:02.736237+05:30"
+   "listed_at": "2026-12-30T00:34:02.736237+05:30",
+   "picked_at": "2026-12-30T04:37:24.453183+05:30"
   },
   "Cab12a1d": {
    "id": "Cab12a1d",
@@ -107,7 +110,8 @@
    "score": 2.7,
    "power_cut": false,
    "suicide": false,
-   "listed_at": "2026-12-30T00:34:02.736237+05:30"
+   "listed_at": "2026-12-30T00:34:02.736237+05:30",
+   "picked_at": "2026-12-30T04:37:24.453190+05:30"
   },
   "C3619928": {
    "id": "C3619928",
@@ -120,7 +124,8 @@
    "score": 12.100000000000001,
    "power_cut": false,
    "suicide": false,
-   "listed_at": "2026-12-30T04:34:11.467684+05:30"
+   "listed_at": "2026-12-30T04:34:11.467684+05:30",
+   "picked_at": "2026-12-30T04:37:24.453177+05:30"
   },
   "C0830967": {
    "id": "C0830967",
@@ -134,7 +139,8 @@
    "power_cut": false,
    "suicide": false,
    "late_listed": true,
-   "listed_at": "2026-12-30T04:34:11.467684+05:30"
+   "listed_at": "2026-12-30T04:34:11.467684+05:30",
+   "picked_at": "2026-12-30T04:37:24.453188+05:30"
   },
   "C2fd7d4a": {
    "id": "C2fd7d4a",
@@ -147,7 +153,8 @@
    "score": 2.7,
    "power_cut": false,
    "suicide": false,
-   "listed_at": "2026-12-30T04:34:11.467684+05:30"
+   "listed_at": "2026-12-30T04:34:11.467684+05:30",
+   "picked_at": "2026-12-30T04:37:24.453185+05:30"
   }
  },
  "rounds": {
@@ -701,8 +708,37 @@
    ],
    "sent": false,
    "deadline": "2026-12-30T05:34:11.467684+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 7 of 8 by insights",
+    "ids": [
+     "C3619928",
+     "Cb52ff53",
+     "C1be02d5",
+     "C2fd7d4a",
+     "C938fba8",
+     "C0830967",
+     "Ce8501b3"
+    ],
+    "topics": {
+     "C3619928": "crime",
+     "Cb52ff53": "other",
+     "C1be02d5": "other",
+     "C2fd7d4a": "other",
+     "C938fba8": "politics",
+     "C0830967": "temple",
+     "Ce8501b3": "other"
+    },
+    "at": "2026-12-30T04:37:24.453162+05:30"
+   },
+   "written": [
+    "C0830967",
+    "C1be02d5",
+    "C2fd7d4a",
+    "C3619928",
+    "C938fba8",
+    "Cb52ff53",
+    "Ce8501b3"
+   ]
   }
  },
  "retry": {},
