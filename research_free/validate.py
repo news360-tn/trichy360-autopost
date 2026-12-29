@@ -447,6 +447,32 @@ BARE_PREFIX = "hl2 ends in a bare list with no verb"
 _ACTION = re.compile(r"^(?:விழுந்து|மோதி|அறுத்து|கவிழ்ந்து|மூழ்கி|தாக்கி|வெட்டி|குத்தி|உடைத்து|பறித்து|திருடி|ஏமாற்றி|கடத்தி|எரித்து|சிக்கி|பாய்ந்து|கடித்து)$")
 
 
+# owner 29 Dec (Ranipet reel: 'திருத்தணியில் ஆட்டோ ஓட்டுநர் மீது தாக்குதல்' was shortened to 'ஆட்டோ மீது தாக்குதல்' - the driver was attacked, not the
+# auto): a word before one of these is what the news is about
+_GOVERNS = re.compile(r"^(?:மீது|மேல்|மீதான|எதிராக|எதிரான|குறித்து|பற்றி|உடன்|சார்பில்|மூலம்|மற்றும்|பெயரில்|உட்பட|உள்பட)$")
+# the person the news is about: goes last, and together with the next word ("தொழிலதிபர் வீட்டில்")
+_PERSON = re.compile(r"^(?:ஓட்டுந|ஓட்டுன|டிரைவ|கண்டக்ட|நடத்துந|மனைவி|கணவ|மாணவ|உரிமையாள|பெண்|வாலிப|இளைஞ|மூதாட்டி|முதியவ|சிறுவ|சிறுமி|குழந்தை|விவசாயி|"
+                     r"தொழிலாள|தொழிலதிப|ஊழிய|ஆசிரிய|போலீஸ|காவல|அதிகாரி|டாக்ட|மருத்துவர்|நர்ஸ|செவிலிய|வியாபாரி|பக்த|பயணி|அமைச்ச|தலைவ|தந்தை|தாய்|மகன்|மகள்)")
+# only describe: a headline says the same without them
+_PLAIN = re.compile(r"^(?:பெரும்|மாபெரும்|பயங்கர|பரபரப்பு|அதிரடி|திடீர்)$")
+WHOLE = {"hl1": 64, "hl2": 44}      # letters the reel shows whole, as on the power-cut covers: it wraps the line and fits the letters (reel/newsdesign.py)
+
+
+def fit_headline(text, n, whole):
+    """owner 29 Dec: a too-long opening headline (hl1 / hl2) without a change of meaning: words that only describe are left out; when that is
+    not enough the whole line stays, on two or three lines (every other word may be who did it, to whom, or where). Only a line longer than
+    `whole` letters is still cut to `n` (finish_phrase, which keeps the person)"""
+    t = re.sub(r"\s+", " ", (text or "").strip())
+    if len(t) <= n:
+        return t
+    w = t.split(" ")
+    c = " ".join(x for i, x in enumerate(w) if i in (0, len(w) - 1) or not _PLAIN.search(x)
+                 and not (i == 1 and x == "மாவட்டம்" and re.search(r"(?:ில்|அருகே)$", w[2])))      # 'திருப்பூர் மாவட்டம் காங்கயத்தில்'
+    if len(c) <= n:
+        return c
+    return t if len(t) <= whole else finish_phrase(t, n)
+
+
 def finish_phrase(text, n=40):
     """owner 20 Nov: shorten a too-long opening headline WITHOUT leaving it half-said ('...வீட்டில் பெரும்').
     Keeps the place (first word) and the action at the end (the last 2 words, else the last word: கொள்ளை / கைது செய்யப்பட்டனர் /
@@ -456,7 +482,7 @@ def finish_phrase(text, n=40):
     if len(t) <= n:
         return t
     w = re.findall(r"\([^()]*\)|\S+", t)      # owner 14 Dec (Coimbatore RN-1208): a bracket group is one word - never "நாளை 15) மின்தடை"
-    for k in (2, 1):
+    for k, who in ((2, 9), (1, 9), (2, 1), (1, 1), (2, 0), (1, 0)):      # owner 29 Dec: no person is lost, else not the last one (who it happened to)
         if len(w) < k + 2:
             continue
         head, tail = w[:-k], w[-k:]
@@ -464,6 +490,10 @@ def finish_phrase(text, n=40):
         for i, x in enumerate(head):
             if re.search(r"\d", x):
                 keep.update({i, i + 1, i + 2})      # the number and its 2 words ("90% இருதய அடைப்பு", "25 வீடுகள் சேதம்")
+            if _GOVERNS.search(w[i + 1]):      # owner 29 Dec: whom / what it is about stays ("ஆட்டோ ஓட்டுநர் மீது" was cut to "ஆட்டோ மீது")
+                keep.update({i, i + 1})
+        for i in [i for i, x in enumerate(head) if _PERSON.search(x)][-who:] if who else []:
+            keep.update({i, i + 1} if who > 1 else {i})
         i = len(head) - 1
         while i >= 1 and len(" ".join(head + tail)) > n:
             if i not in keep:

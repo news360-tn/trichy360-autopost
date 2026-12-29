@@ -96,20 +96,20 @@ PAID = ["full"]       # "full" = Claude also repairs what the free models could 
 
 
 def hl1_finished(best):
-    """owner 20 Nov: the writer could not make hl1 short enough in any try - shorten it at a natural break (validate.finish_phrase),
-    never in the middle of a phrase, and drop that one problem"""
-    from validate import finish_phrase
+    """owner 20 Nov: the writer could not make hl1 short enough in any try - shorten it at a natural break, never in the middle of a phrase,
+    and drop that one problem. Owner 29 Dec: only words that change nothing are left out, else the line stays whole (validate.fit_headline)"""
+    from validate import WHOLE, fit_headline
     d, model, errs, attempt = best
     sp = d.get("slides_spec") if isinstance(d, dict) else None
     if isinstance(sp, dict) and len(str(sp.get("hl1") or "")) > 40:
         old = sp["hl1"]
-        sp["hl1"] = finish_phrase(old, 40)
-        print(f"hl1 shortened at a natural break: {old!r} -> {sp['hl1']!r}")
+        sp["hl1"] = fit_headline(old, 40, WHOLE["hl1"])
+        print(f"hl1 shortened at a natural break: {old!r} -> {sp['hl1']!r}" if sp["hl1"] != old else f"hl1 stays whole ({len(old)} letters): {old!r}")
         errs = [e for e in (errs or []) if not str(e).startswith("hl1 is ")]
     if isinstance(sp, dict) and len(str(sp.get("hl2") or "")) > 28:      # owner 23 Dec: same for hl2, its last (key) word stays
         old = sp["hl2"]
-        sp["hl2"] = finish_phrase(old, 28)
-        print(f"hl2 shortened at a natural break: {old!r} -> {sp['hl2']!r}")
+        sp["hl2"] = fit_headline(old, 28, WHOLE["hl2"])
+        print(f"hl2 shortened at a natural break: {old!r} -> {sp['hl2']!r}" if sp["hl2"] != old else f"hl2 stays whole ({len(old)} letters): {old!r}")
         errs = [e for e in (errs or []) if not str(e).startswith("hl2 is ")]
     errs = [e for e in (errs or []) if not str(e).startswith("hl2 ends in a bare list")]      # asked again, never a held story
     return d, model, errs, attempt
@@ -338,7 +338,7 @@ def proofread(best, art):
         fixed, m2 = llm.ask_json(PROOF, json.dumps(d, ensure_ascii=False), light=True)
         fixed = _shape(fixed)
         e2 = validate(fixed, art["text"] + " " + art["title"], published=art.get("published"))
-        e2 = _soft(e2, False)
+        e2 = hl1_finished((fixed, m2, _soft(e2, False), att))[2]      # a headline that stays whole is no reason to reject the proofread
         if not e2 and not errors:
             e2 = factcheck(fixed, art)
         if len(e2) <= len(errors) and set(fixed) >= set(d):
