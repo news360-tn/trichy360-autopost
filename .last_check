@@ -1,7 +1,17 @@
-08:32:31 SKIP RN-738 skipped: political news is dropped (topic_mix)
-08:32:31 story catch-up off (test run or post_stories false)
-08:32:32 Facebook catch-up trichy: RN-741 still waits (less than 90 min since the last Facebook post)
-08:32:32   youtube upload: trichy: waits (less than 90 min since the last upload)
-08:32:32 1 stories in the queue, ready to post: 0
-08:32:32   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
-08:32:32    RN-738 review= 'Auto' images= 292 spec= 781 pages= ['trichy'] links= '' '' age_h= 7.9 ready= False set_started= True
+picture library: the private copy is used
+imagegen: cloudflare black-forest-labs/flux-1-schnell 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like 
+imagegen: pollinations 402: {"success":false,"error":{"message":"This request needs $0.0020 available. One balance must cover it. Complete a Quest (https://enter.pollinations.ai/quests?ref=agent_low_balance_quests) or top up (ht
+imagegen: black-forest-labs/flux.2-klein-4b 422: {"detail":[{"type":"string_too_long","loc":["body","prompt"],"msg":"String should have at most 800 characters","input":"A sleek blue and white Vande Bharat train pulls into the Tric
+08:37:39 image attempt 1 failed: all image models failed: all image models failed: black-forest-labs/flux.2-klein-4b 422: {"detail":[{"type":"string_too_long","loc":["body",
+08:37:59 image attempt 2 failed: all image models failed: all image models failed: None
+08:38:39 image models failed for RN-745 all image models failed: all image models failed: None - the reel is made without pictures
+08:38:45 SKIP RN-738 skipped: political news is dropped (topic_mix)
+08:38:45 story catch-up off (test run or post_stories false)
+08:38:45 Facebook catch-up trichy: RN-741 still waits (less than 90 min since the last Facebook post)
+08:38:47   youtube upload: trichy: waits (less than 90 min since the last upload)
+08:38:47 2 stories in the queue, ready to post: 1
+08:38:47   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
+08:38:47    RN-738 review= 'Auto' images= 292 spec= 781 pages= ['trichy'] links= '' '' age_h= 8.0 ready= False set_started= True
+08:38:47    RN-745 review= 'Auto' images= 11 spec= 804 pages= ['trichy'] links= '' '' age_h= 0.0 ready= True set_started= True
+08:38:49 publishing quota trichy: 14/50
+08:38:50 instagram duplicate check trichy: 50 recent posts read
