@@ -177,7 +177,7 @@ def local_ok(url, title):
 
 def other_district(title):
     """headline names another district / town / the whole state and no Trichy-district place"""
-    t = re.sub(r"பழனி\s*ச?சாமி", " ", _no_city_roads(title))      # owner 23 Nov: Palaniswami is a person (EPS, K.C. Palaniswami), not the town Palani
+    t = re.sub(r"பழனி\s*(?:ச்)?சாமி", " ", _no_city_roads(title))      # owner 23 Nov: Palaniswami is a person (EPS, K.C. Palaniswami), not the town Palani
     low = t.lower()
     return not has_place(t) and (any(_word_start(f, t) for w in OTHER_PLACES for f in _forms(w)) or any(w in t for w in STATE_WIDE)
                                  or any(re.search(r"\b" + w + r"\b", low) for w in OTHER_EN))

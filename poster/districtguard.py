@@ -44,6 +44,14 @@ def own_place(t, A=None):
     return any(_whole(p, t) or p not in t for p in ps)      # a short form (ப.வேலூர்) is trusted
 
 
+# owner 30 Dec (Karur RN-863 'எடப்பாடி பழனிசாமி' was read as the town Edappadi): a leader's name is no place
+LEADERS = re.compile(r"எடப்பாடி\s*(?:கே\s*\.?\s*)?பழனி\s*(?:ச்)?சாமி[\u0B80-\u0BFF]*|எடப்பாடியார[\u0B80-\u0BFF]*|பழனி\s*(?:ச்)?சாமி[\u0B80-\u0BFF]*|திருச்சி\s*சிவா(?![\u0B80-\u0BFF])")
+
+
+def no_leaders(t):
+    return LEADERS.sub(" ", str(t or ""))
+
+
 def other_place(t, A=None):
     """the text names a town / district of ANOTHER district (state-wide words alone are not enough)"""
     A = A or _allnews()
@@ -51,6 +59,7 @@ def other_place(t, A=None):
     if not t:
         return False
     t = A._no_city_roads(t) if hasattr(A, "_no_city_roads") else t
+    t = no_leaders(t)
     t = re.sub(r"(?:சென்னை|மதுரை)\s*(?:உயர்\s*நீதிமன்ற|ஐகோர்ட்|ஐகோர்டு)[஀-௿]*|\b(?:chennai|madurai)\s+high\s*court", " ", t, flags=re.I)      # the court's seat is not the event place
     if any(f in t for w in getattr(A, "OTHER_PLACES", ()) for f in A._forms(w)):
         return True

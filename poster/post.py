@@ -559,9 +559,10 @@ def picked_wrong_district(row):
     try:
         sys.path.insert(0, str(ROOT / "research_free"))
         import allnews
-        if allnews.other_district(head):
+        import districtguard
+        if allnews.other_district(districtguard.no_leaders(head)):
             return "not this district's news (the headline names another district / town)"
-        import districtguard      # owner 11 Dec: a picked / manual-link news is checked by its link and its place too
+        # owner 11 Dec: a picked / manual-link news is checked by its link and its place too
         return districtguard.wrong_district(row, DISTRICTS)
     except Exception as e:
         # Picked / manual-link stories bypass some normal queue checks; a failed
