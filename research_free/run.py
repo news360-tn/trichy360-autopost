@@ -133,7 +133,7 @@ def judge(d, art, first=False):
     errors = validate(d, art["text"] + " " + art["title"], published=art.get("published")) + day_problems(d, art)
     if first:      # owner 26 Dec: asked once, never a held story
         import viral
-        errors += viral.copy_problems(d, art["text"]) + viral.child_problems(d, art["text"])
+        errors += viral.copy_problems(d, art["text"]) + viral.child_problems(d, art["text"]) + viral.apply_problems(d, art["text"])
     errors = _soft(errors, first)
     if not first or draftfix._is_cut(d):      # owner 27 Dec: what our own code puts right is not asked again
         errors = draftfix.settle(d, errors, art)
@@ -271,8 +271,8 @@ def write(art, today):
 
 CHECK = """You are a strict fact-checker for a Tamil local-news page. You get an ARTICLE and a DRAFT (JSON with Tamil text).
 Check EVERY claim in the draft's tamil_headline, reel_script, slides_spec and caption against the ARTICLE.
-Report a problem for each of these: a place, person role, number, amount, date, time or cause that is NOT in the article or differs from it; an invented detail; a sentence that is ungrammatical or has no clear meaning in Tamil; two different facts mixed into one sentence; an important fact of the article (who did what, where, result such as an arrest) that is missing from the reel_script.
-NOT problems: a person's age or a family member's name / age that the draft leaves out (owner 12 Dec: only the main person, by name or role; an age only for a child or an elderly person - a WRONG age is still a problem), the caption footer (the 📍 place | posting-date line, the Follow line, hashtags), the fixed closing sentence of reel_script that tells viewers to follow the "திருச்சி த்ரீ சிக்ஸ்டி" page, and wording choices such as மூதாட்டி for an elderly woman. The posting date is today's date, not a claim from the article.
+Report a problem for each of these: a place, person role, number, amount, date, time or cause that is NOT in the article or differs from it; an invented detail; a sentence that is ungrammatical or has no clear meaning in Tamil; two different facts mixed into one sentence; an important fact of the article (who did what, where, result such as an arrest) that is missing from the reel_script; the home street or door number of an ACCUSED person told in the draft (only the town or area may be told); the name of a person under 18 told in a crime, accident, death or missing news.
+NOT problems: a person's age or a family member's name / age that the draft leaves out (owner 12 Dec: only the main person, by name or role; an age only for a child or an elderly person - a WRONG age is still a problem), an accused person's home street, the name of a person under 18 or any name in a sexual-offence news that the draft leaves out, the name of an adult accused told as the article gives it, the official website, phone number or e-mail of a job / training / scheme / admission / exam news told as the article gives it (owner 29 Dec), the caption footer (the 📍 place | posting-date line, the Follow line, hashtags), the fixed closing sentence of reel_script that tells viewers to follow the "திருச்சி த்ரீ சிக்ஸ்டி" page, and wording choices such as மூதாட்டி for an elderly woman. The posting date is today's date, not a claim from the article.
 Return ONLY JSON: {"ok": true or false, "problems": ["short English description of each problem"]}. ok is true ONLY when the problems list is empty."""
 
 

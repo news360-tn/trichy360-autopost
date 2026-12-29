@@ -157,8 +157,8 @@ def headline_problems(d, article):
 
 
 def hard(errs):
-    """the writer problems without the soft ones (headline specifics, copied sentences, a child's name)"""
-    return [e for e in (errs or []) if not str(e).startswith((PREFIX, COPY_PREFIX, CHILD_PREFIX))]
+    """the writer problems without the soft ones (headline specifics, copied sentences, a child's name, how to apply)"""
+    return [e for e in (errs or []) if not str(e).startswith((PREFIX, COPY_PREFIX, CHILD_PREFIX, APPLY_PREFIX))]
 
 
 COPY_PREFIX = "copied sentences:"      # owner 26 Dec: SOFT - facts are free, a paper's own sentences are not
@@ -211,18 +211,124 @@ def child_problems(d, article):
 
 OFFICIAL = re.compile(r"(?:https?://)?(?:[a-z0-9-]+\.)+(?:gov\.in|nic\.in|ac\.in|edu\.in|res\.in)(?:/[A-Za-z0-9_./?=&%-]*)?", re.I)
 APPLY = re.compile(r"விண்ணப்ப|பதிவு\s*செய்|ஆன்லைன்|ஹால்\s*டிக்கெட்|நுழைவுச்\s*சீட்டு|தேர்வு\s*முடிவு")
+# owner 29 Dec: a job / training / scheme / admission / exam news tells how to apply - the portal, the last date, the office, the documents, the
+# official number and e-mail, whenever the article gives them. They are not personal details. Nothing is guessed: only what stands in the article.
+APPLY_NEWS = re.compile(r"விண்ணப்பி|விண்ணப்பங்கள்|வேலை\s*வாய்ப்பு|ஆட்சேர்ப்பு|காலிப்\s*பணி|பணியிடங்க|மாணவர்\s*சேர்க்கை|சேர்க்கை\s*(?:தொடக்கம்|தொடங்|நடை)|இலவச\s*(?:\S+\s+)?பயிற்சி|பயிற்சி\s*(?:வகுப்பு|முகாம்)|"
+                        r"மானியம்|உதவித்தொகை|கடனுதவி|ஹால்\s*டிக்கெட்|நுழைவுச்\s*சீட்டு|தேர்வு\s*முடிவு")
+_CRIME = re.compile(r"கைது|மோசடி|கொலை|உயிரிழ|விபத்து|பலி(?=\W|$)|லஞ்ச|போலி|பாலியல்|போக்சோ|தற்கொலை|பறிமுதல்|திருட்ட|மாயம்|வெட்டி|தாக்கு|குத்தி|தகராறு")
+_DEMAND = re.compile(r"கோரி|கோரிக்கை|ஆர்ப்பாட்ட|போராட்ட|மறியல்|எதிர்ப்பு|தர்ணா|முறைகேடு|மனுக்கள்")
+_CAN_APPLY = re.compile(r"விண்ணப்பிக்க(?:லாம்|\s*வேண்டும்|வும்)|விண்ணப்பங்கள்\s*வரவேற்|பதிவு\s*செய்ய(?:லாம்|\s*வேண்டும்|வும்)")
+_PORTAL_WORD = re.compile(r"இணையதள|இணைய\s*முகவரி|இணைய\s*வழி|ஆன்லைன்|விண்ணப்பி|\b(?:website|portal|apply|online)\b", re.I)
+_ANY_SITE = re.compile(r"(?<![@\w.-])(?:https?://)?(?:[a-z0-9-]+\.)+(?:in|org|com)(?![\w@])(?:/[A-Za-z0-9_./?=&%-]*)?", re.I)
+_NOT_PORTAL = re.compile(r"dinamalar|dinamani|thanthi|maalaimalar|dinakaran|hindu|news|vikatan|oneindia|polimer|samayam|abplive|google|goo\.gl|facebook|instagram|youtu|whatsapp|twitter|telegram|blogspot|wordpress|gmail|yahoo|namakkal360", re.I)
+_EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+")
+_CONTACT = re.compile(r"தொடர்பு|அழைக்க|அழைத்து|தொலைபேசி|கைபேசி|கைப்பேசி|அலைபேசி|செல்போன்|மொபைல்|உதவி\s*எண்|எண்களில்|எண்ணில்|விவரங்களுக்கு|\b(?:phone|contact|call|helpline)\b", re.I)
+_LAST_DAY = re.compile(r"தேதிக்குள்|\d\s*-?\s*(?:ஆம்|ம்)?\s*தேதி\s*வரை|கடைசி\s*(?:நாள்|தேதி)|இறுதி\s*(?:நாள்|தேதி)|வரை\s*விண்ணப்பி|க்குள்\s*(?:\S+\s+){0,3}?விண்ணப்பி")
+APPLY_PREFIX = "how to apply:"      # SOFT: asked once, never a held story
+
+
+def _bare(u):
+    return re.sub(r"^https?://", "", str(u), flags=re.I).rstrip("./")
+
+
+def portals(article):
+    """the official addresses the article itself gives: government / college sites, and any other site it names as the portal to apply on
+    (never a newspaper, a search or a social site)"""
+    a = _EMAIL.sub(" ", str(article or ""))      # the site part of an e-mail address is not a portal
+    out = [_bare(m.group(0)) for m in OFFICIAL.finditer(a)]
+    for m in _ANY_SITE.finditer(a):
+        if not _NOT_PORTAL.search(m.group(0)) and _PORTAL_WORD.search(a[max(0, m.start() - 60):m.end() + 60]):
+            out.append(_bare(m.group(0)))
+    return list(dict.fromkeys(out))
+
+
+def without_portals(text, article):
+    """the text without the official addresses of its article - what is left may not have a link (research_free/validate.py)"""
+    for u in sorted(portals(article), key=len, reverse=True):
+        for v in (u, re.sub(r"^www\.", "", u, flags=re.I)):
+            text = re.sub(r"(?:https?://)?(?:www\.)?" + re.escape(v) + r"/?", " ", text, flags=re.I)
+    return text
+
+
+def is_apply_news(d):
+    """a news people act on: a job, a training, a scheme, an admission, an exam - not a crime with those words in it"""
+    head = str(d.get("tamil_headline") or "")
+    if _is_cut(d) or _CRIME.search(head):
+        return False
+    return bool(_CAN_APPLY.search(str(d.get("reel_script") or "") + " " + head) or (APPLY_NEWS.search(head) and not _DEMAND.search(head)))
+
+
+def contacts(article):
+    """(phone numbers, e-mail addresses) that the article gives as the contact"""
+    a = str(article or "")
+    phones = []
+    try:
+        import validate
+        for n in validate.phone_numbers(a):
+            i = a.find(n)
+            if _CONTACT.search(a[max(0, i - 90):i + len(n) + 40]):
+                phones.append(n)
+    except Exception:
+        pass
+    return list(dict.fromkeys(phones))[:3], [e for e in dict.fromkeys(_EMAIL.findall(a))][:1]
+
+
+def _into_block(cap, new):
+    """the lines at the end of the '📰 முழு விவரம்' block (the website shows that block too), else before the place line / the hashtags"""
+    lines = cap.split("\n")
+    i = next((k for k, ln in enumerate(lines) if ln.strip().startswith("📰")), None)
+    stop = re.compile(r"^\s*(?:📍|📢|🔖|📝|⚖|#)|Follow")
+    if i is None:
+        at = next((k for k, ln in enumerate(lines) if k and stop.search(ln)), len(lines))
+    else:
+        at = next((k for k in range(i + 1, len(lines)) if stop.search(lines[k]) or not lines[k].strip() and k > i + 1), len(lines))
+    return "\n".join(lines[:at] + new + lines[at:])
 
 
 def apply_link(d, article):
     """owner 26 Dec: an exam / job / scheme news whose article gives the official site -> '📝 Apply: <link>' in the caption (post.with_source
-    puts it above the source). Only a government / college address that stands in the article itself."""
+    puts it above the source). owner 29 Dec: the portal, the official number and the e-mail also stand in the full-details block, which the website
+    shows. Only an address / number that stands in the article itself."""
     cap = str(d.get("caption") or "")
-    if "📝 Apply:" in cap or _is_cut(d) or not APPLY.search(cap + " " + str(d.get("tamil_headline") or "")):
+    if _is_cut(d) or not cap:
         return
-    m = OFFICIAL.search(str(article or ""))
-    if m:
-        u = m.group(0).rstrip("./")
-        d["caption"] = cap.rstrip() + "\n\n📝 Apply: " + (u if u.lower().startswith("http") else "https://" + u)
+    sites = portals(article)
+    if is_apply_news(d):
+        cap = d["caption"] = re.sub(r"(?m)^(\s*🌐[^\n]*?)https?://", r"\1", cap)      # the website leaves out a detail line with a link in it
+        phones, mails = contacts(article)
+        digits = re.sub(r"\D", "", cap)
+        phones = [n for n in phones if re.sub(r"\D", "", n)[-10:] not in digits]
+        new = [f"🌐 இணையதளம்: {', '.join(sites[:2])}"] if sites and not any(s.lower() in cap.lower() for s in sites) else []
+        new += [f"📞 தொடர்புக்கு: {', '.join(phones)}"] if phones else []
+        new += [f"✉️ மின்னஞ்சல்: {mails[0]}"] if mails and mails[0].lower() not in cap.lower() else []
+        if new:
+            cap = d["caption"] = _into_block(cap, new)
+    if "📝 Apply:" in cap or not APPLY.search(cap + " " + str(d.get("tamil_headline") or "")) or _CRIME.search(str(d.get("tamil_headline") or "")):
+        return
+    if sites:
+        d["caption"] = cap.rstrip() + "\n\n📝 Apply: https://" + sites[0]
+
+
+def apply_problems(d, article):
+    """SOFT: a job / training / scheme / admission / exam news that leaves out how to apply although the article tells it -> one more writer try"""
+    try:
+        if not isinstance(d, dict) or not is_apply_news(d):
+            return []
+        a, cap, voice = str(article or ""), str(d.get("caption") or ""), str(d.get("reel_script") or "")
+        miss = []
+        if _LAST_DAY.search(a) and not re.search(r"க்குள்|கடைசி|இறுதி|வரை", cap):
+            miss.append("the last date")
+        if re.search(r"சான்றிதழ்|ஆவணங்கள்|கல்வித்\s*தகுதி|வயது\s*வரம்பு", a) and not re.search(r"சான்றிதழ்|ஆவண|தகுதி|வயது|படித்த|தேர்ச்சி", cap):
+            miss.append("the documents / qualification")
+        if re.search(r"அலுவலக(?:த்தில்|த்தை|த்துக்கு|த்திற்கு)", a) and "அலுவலக" not in cap and "மைய" not in cap:
+            miss.append("the office to go to")
+        if portals(a) and not re.search(r"இணைய|ஆன்லைன்", voice):
+            miss.append("that people apply on the official website (in the voice by its Tamil name, no English letters)")
+        if miss:
+            return [f"{APPLY_PREFIX} the article tells how to apply but the story leaves out " + ", ".join(miss) + " - add it, only as the article says it"]
+    except Exception:
+        pass
+    return []
 
 
 def _words(s):
@@ -250,8 +356,9 @@ def _voice(script, line):
     return f"{s} {line}"
 
 
-def caption(cap, line="", save=False, follow=False):
-    """the caption with its key lines first; idempotent"""
+def caption(cap, line="", save=False, follow=False, keep_block=False):
+    """the caption with its key lines first; idempotent. keep_block (how-to-apply news, owner 29 Dec): the portal, number and date lines stay in the
+    full-details block, the part of the caption that the website shows"""
     lines = [ln.rstrip() for ln in str(cap or "").split("\n")]
     if not any(ln.strip() for ln in lines):
         return str(cap or "")
@@ -273,6 +380,8 @@ def caption(cap, line="", save=False, follow=False):
             mean.append(t); in_block = False; continue
         if t.startswith("📰"):
             block.append(t); in_block = True; continue
+        if keep_block and in_block and not t.startswith(("📍", "🔋", "📢", "🔖", "📝")) and "Follow" not in t:
+            block.append(t); continue
         if t.startswith(TIP_EMO):
             tips.append(t); in_block = False; continue
         if t.startswith(FACT_EMO) or (t.startswith("📍") and ":" in t[:12]):
@@ -310,7 +419,7 @@ def apply(d, day=None):
             done.append("voice send line")
         cap0 = str(d.get("caption") or "")
         text = cap0 + " " + str(d.get("reel_script") or "")
-        cap = caption(cap0, line, save=bool(SAVE_IF.search(cap0)), follow=bool(ONGOING.search(text)))
+        cap = caption(cap0, line, save=bool(SAVE_IF.search(cap0)), follow=bool(ONGOING.search(text)), keep_block=is_apply_news(d))
         if cap != cap0:
             d["caption"] = cap
             done.append("caption")

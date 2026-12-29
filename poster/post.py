@@ -1302,7 +1302,9 @@ def clean_caption(row):
     """caption fixes instead of rejects: outlet names and links removed, hashtags capped at 30, length capped at 2150 characters"""
     cap = row.get("caption") or ""
     orig = cap
-    cap = re.sub(r"https?://\S+", "", cap)
+    # owner 29 Dec: the official portal of a job / scheme / exam news stays (every link was cut: '📝 Apply:' went out empty, Namakkal RN-1528)
+    cap = "\n".join(l if l.strip().startswith(("📝 Apply:", "🌐")) else re.sub(r"https?://\S+", "", l) for l in cap.split("\n")
+                    if l.strip() != "📝 Apply:")
     cap = cap.replace("\ufffd", "")
     for o in OUTLETS:
         if o == "ஆதாரம்":      # owner 29 Nov (Coimbatore RN-806): the word also means EVIDENCE ("குற்றச்சாட்டுக்கு ஆதாரம் இல்லை") - only the source LABEL is removed

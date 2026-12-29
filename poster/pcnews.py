@@ -489,8 +489,14 @@ class page_rules:
 # owner 23 Dec: the Trichy writer prompt is ~23,000 tokens (rules + examples) - Groq's free models refused it (413) and Gemini's small free
 # quota was gone by morning, so not one news was ever written for the three pages. These pages use this SHORT prompt (the checks stay).
 WRITE = """You write Tamil local news for the Instagram page "{label}" ({en} district, {ta}). Use ONLY facts of the article. Natural, correct,
-modern Tamil (write ர், ூ normally). No newspaper / channel names, no links, no invented details. Every number exactly as the article's
-digits. Never write a date, number or age the article does not state. Never name or identify a child or a victim of a sexual offence (no name, family, school, street or village).
+modern Tamil (write ர், ூ normally). No newspaper / channel names, no links (except the official portal, below), no invented details. Every number exactly as the article's
+digits. Never write a date, number or age the article does not state.
+NAMES: an adult accused (18 or older) may be named as the article gives the name, with who says it (போலீசார் தெரிவித்தனர்) and only the town or
+area - never the home street or door number, never குற்றவாளி before a verdict. A person under 18 (or called சிறுவன், சிறுமி, மாணவன், மாணவி,
+குழந்தை, a school class) is never named in crime, accident, death, missing or other sensitive news; in good news (prize, sport, result) the child
+is named. In a sexual-offence / POCSO news name nobody, the accused included (no name, family, school, street or village).
+HOW TO APPLY: a job, training, scheme, admission or exam news tells the official website, last date, office, documents or qualification, official
+number and e-mail the article gives - the exact address and the numbers only in "details", in "reel" the portal by its Tamil name. Never guess one.
 Return ONLY one JSON object with these keys:
 "tamil_headline": Tamil, one complete sentence, 6-12 words, the town / village first, ends with what happened
 "english_headline": English, one line
@@ -615,6 +621,11 @@ def write_story(key, p, art, rows):
         os.environ.pop("WRITERS_ORDER", None) if order is None else os.environ.__setitem__("WRITERS_ORDER", order)
     if not story:
         return None, why or "not filed"
+    try:      # owner 29 Dec: how to apply - the official address and number the article gives
+        import viral
+        viral.apply_link(story, art.get("text"))
+    except Exception as e:
+        log("apply lines not added:", str(e)[:100])
     return story, ""
 
 

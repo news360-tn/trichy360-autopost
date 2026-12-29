@@ -8,6 +8,7 @@ the police station's town - never the village, street, colony, school, hostel or
 
   is_pocso(*texts)       is this such a news
   kind_of(text, ...)     POCSO / adult sexual-offence (BNS s.72) / child in a crime news (JJ Act s.74) - owner 16 Dec
+  minors_named(...)      owner 29 Dec: people under 18 named in any crime / accident / death / missing news (good news may name a child)
   problems(d, article)   what the written story still gives away ([] = safe); research_free/validate.py adds these to its own list, so
                          the writer models rewrite the story, and a story that still has them is held, not posted
 The writer's own rule is in research_free/rules.md (POCSO)."""
@@ -84,21 +85,193 @@ def article_names(article):
     return out
 
 
+# ---- names told without brackets (owner 29 Dec) ----
+# given names of people in Tamil Nadu; a longer name that ENDS with one of _NAME_END counts too ('செந்தில்குமார்', 'அஷ்விகாஸ்ரீ'). A word that is
+# on neither list is not taken for a name: a missed name is better than a right news held for a common word.
+GIVEN = frozenset("""
+அகிலன் அகில் அகிலா அசாருதீன் அசோக் அஜய் அஜித் அதிதியன் அனிதா அனீஷ் அனுராதா அன்சாரி அன்பரசன் அன்பழகன் அபர்ணா அபிநயா அபிநந்தன் அபிமன்யு அபிராமி அபிலாஷ் அபிஷேக் அப்துல் அப்பாஸ்
+அமீது அம்மாசி அம்பிகா அய்யனார் அய்யப்பன் அரவிந்த் அரவிந்தன் அருணா அருணிகா அருண் அருளப்பன் அர்ஜுன் அர்ஜுனன் அலமேலு அலெக்சாண்டர் அலெக்ஸ் அஷ்விகா அஸ்வின் ஆகாஷ் ஆசிப் ஆசிப்கான் ஆசைத்தம்பி ஆதித்யா ஆனந்தன் ஆனந்தி ஆனந்த்
+ஆரிப் ஆறுமுகம் ஆஷிக் இசக்கி இசபெல்லா இந்திராணி இப்ராஹிம் இம்ரான் இருளப்பன் இளங்கோ இளங்கோவன் இளவரசன் இளையபாரதி இளையராஜா இஸ்மாயில் உதயா உமேஷ் உஷா எழிலரசி ஏஞ்சல்மேரி ஐஸ்வர்யா கங்காதரன் கணேசன் கணேஷ்
+கண்ணகி கண்ணம்மாள் கதிரவன் கதிரேசன் கதிர்வேல் கந்தன் கபிக்ஷன் கபிலன் கமலா கமலக்கண்ணன் கருணாகரன் கருணாநிதி கருப்பன் கருப்பையா கருப்பாயி கலைச்செல்வி கலைவாணி கல்பனா கல்யாணி கவிதா கவின் கவியரசன் கவியரசு கவியாழினி கவுசல்யா கவுசிக் கவுதம் கவுதமன் கவுரி
+கனகராஜ் கஸ்தூரி காஜா காமாட்சி காயத்ரி கார்த்தி கார்த்திகா கார்த்திகேயன் கார்த்திக் காவியா காவ்யா காளியப்பன் காளியம்மாள் காளீஸ்வரன் கிருத்திகா கிருபாகரன் கிருஷ்ணா கிருஷ்ணன் கிருஷ்ணவேணி கிஷோர் கீதா கீர்த்தனா கீர்த்தி கீர்த்திகா குகன்
+குணசேகரன் குப்புசாமி குமரேசன் குமரவேல் குமார் குமாரசாமி குருசாமி குருநாதன் கேசவன் கோகிலா கோகுல் கோகுல்நாத் கோதண்டராமன் கோபால் கோபி கோபிகா கோபிநாத் கோவிந்தசாமி கோவிந்தன் கோவிந்தராஜ் கௌசல்யா கௌசிக் கௌதம் கௌரி சகுந்தலா சக்திவேல் சங்கரன் சங்கர் சங்கீதா
+சசிகலா சசிகுமார் சச்சின் சஞ்சய் சஞ்சீவ் சண்முகம் சதாசிவம் சதீஷ் சத்தியமூர்த்தி சத்யன் சத்யா சந்தானம் சந்தியா சந்திரசேகர் சந்திரன் சந்திரா சந்தோஷ் சபரி சபரீஷ் சபினா சரண்யா சரவணன் சரஸ்வதி சரோஜா சர்வேஸ்வரன் சலீம் சவிதா
+சவுந்தர் சவுந்தர்யா சவுமியா சாகுல் சாதிக் சாந்தி சாரதா சாருலதா சார்லஸ் சிட்டிபாபு சித்தார்த் சித்திக் சித்ரா சிவகுமார் சிவநேசன் சிவராஜ் சிவலிங்கம் சிவா சின்னசாமி சின்னத்தம்பி சின்னையன் சின்ராஜ் சீனிவாசன் சுகந்தி சுகன்யா சுகிதா சுசீலா
+சுதாகர் சுந்தரம் சுந்தர் சுபாஷ் சுப்பிரமணி சுப்பிரமணியன் சுப்பிரமணியம் சுப்ரமணியன் சுப்ரமணியம் சுமதி சுமித்ரா சுரேந்திரன் சுரேந்தர் சுரேஷ் சுலோச்சனா சுவாதி சுவேதா சூர்யா செந்தாமரை செந்தில் செல்லத்துரை செல்லம்மாள் செல்வராசு
+செல்வி சேட்டு சையது சோமசுந்தரம் சௌந்தர்யா சௌமியா ஜனனி ஜனார்த்தனன் ஜமுனா ஜாகிர் ஜாபர் ஜீவா ஜீவானந்தம் ஜெகதீசன் ஜெகதீஷ் ஜெகன் ஜெயச்சந்திரன் ஜெயபாலன் ஜெயபால் ஜெயராமன் ஜெயராம் ஜெயா
+ஜெயந்தி ஜெரின் ஜேம்ஸ் ஜோசப் ஜோதி ஜோதிகா ஜோதிமணி ஞானசேகரன் தக்ஷதா தங்கதுரை தங்கராசு தண்டபாணி தமிழரசன் தமிழரசி தரணீஷ் தரணிதரன் தர்ஷினி தர்ஷன் தனபால் தனுஷ்
+தாமஸ் தாமோதரன் தாரணி தாரணிகா தினகரன் தினேஷ் திருநாவுக்கரசு திருமுருகன் தில்கோஸ் திலகவதி திலீப் திவாகர் திவ்யா தீபக் தீபா தீபிகா தீனதயாளன் துர்கா துரைசாமி தேவேந்திரன் நடராஜன் நடராஜ் நதியா நந்தினி நரசிம்மன் நரேஷ்
+நரேந்திரன் நல்லசிவம் நல்லம்மாள் நவீன் நாகேந்திரன் நாச்சிமுத்து நாராயணன் நாராயணசாமி நித்தியா நித்யா நிதர்சன் நிதிஷ் நிர்மலா நிவேதா நிஷாந்த் நேகாஸ்ரீ பச்சமுத்து பச்சியப்பன் பரத் பரமசிவம் பரமசிவன் பரமேஸ்வரன்
+பரமேஸ்வரி பர்வேஸ் பழனிவேல் பழனியப்பன் பழனியம்மாள் பவித்ரன் பவித்ரா பாக்கியராஜ் பாப்பாத்தி பார்த்தசாரதி பார்த்திபன் பார்வதி பாலகிருஷ்ணன் பாலமுருகன் பாலசுப்பிரமணியன் பாலசுப்பிரமணியம் பாலசுப்ரமணியம் பாலாஜி பாஸ்கரன் பாஸ்கர் பிரகாஷ் பிரசன்னா பிரசாந்த்
+பிரசாத் பிரதாப் பிரதீப் பிரபாகரன் பிரபாகர் பிரபாவதி பிரபு பிரவின் பிரவீன் பிரவீண் பிரியங்கா பிரியதர்ஷினி பிரியா பிருத்திவிராஜ் பிரேமா பிரேம் பீட்டர் புவனேஸ்வரி புஷ்பா புஷ்பராஜ் பூங்கொடி பூபதி பூபாலன் பூமிநாதன் பூவரசன் பெரமாயி பெரியசாமி பெருமாள் பொன்னம்மா
+பொன்னுசாமி மகாலட்சுமி மகாலிங்கம் மகாஸ்ரீ மகேந்திரன் மகேஷ் மகேஸ்வரன் மகேஸ்வரி மஞ்சுளா மணிகண்டன் மணிமாறன் மணிமேகலை மணிவண்ணன் மதன் மதனகோபால் மதனரஞ்சித் மதியழகன் மனோகரன் மனோகர் மனோஜ் மருதமுத்து மல்லிகா மாதவன் மாதேஷ்
+மாதேஸ்வரன் மாரப்பன் மாரிமுத்து மாரியப்பன் மாரியம்மாள் மாரிச்சாமி மாலதி மாலிக் மீனாட்சி முகமது முகம்மது முகேஷ் முத்தையா முரளி முருகன் முருகேசன் முருகேஷ் முருகானந்தம் முருகையன் முனியப்பன் முனியம்மாள் முஸ்தபா மேகலா மேகநாதன் மைதீன்
+மோகன் மோகனா மோனிஷா யாசர் யாழினி யாஷிகா யுவராஜ் யுவராணி யோகேஷ் யோகேஸ்வரன் ரகுநாதன் ரகுபதி ரகுமான் ரங்கசாமி ரங்கநாதன் ரங்கம்மாள் ரஞ்சனி ரஞ்சித் ரபீக் ரமணி ரமேஷ் ரமேஸ் ரம்யா ரவிக்குமார் ரவிசந்திரன் ரவிச்சந்திரன் ரவீந்திரன்
+ராகவன் ராகவி ராகினி ராகுல் ராகேஷ் ராசாத்தி ராசப்பன் ராதாகிருஷ்ணன் ராதிகா ராமசாமி ராமச்சந்திரன் ராமசந்திரன் ராமமூர்த்தி ராமலிங்கம் ராமன் ராஜகோபால் ராஜசேகர் ராஜசேகரன் ராஜன் ராஜா ராஜு ராஜேந்திரன் ராஜேஷ் ராஜேஸ்வரி ராஜ்குமார்
+ரித்திகா ரியாஸ் ருக்மணி ரேணுகா ரேவதி ரோகிணி ரோகித் ரோஷன் லட்சுமணன் லட்சுமி லதா லலிதா லாரன்ஸ் லாவண்யா லோகநாதன் லோகேஷ் லோகேஸ்வரன் வசந்தா வசந்தி வசந்த் வடிவேல் வர்ஷிகா வர்ஷினி வளர்மதி வள்ளியம்மாள் வனிதா வாசுதேவன்
+வாசுகி விக்னேஷ் விக்னேஸ்வரன் விக்ரம் விசாலாட்சி விஜயகுமார் விஜயன் விஜயலட்சுமி விஜயா விஜய் வித்யா விமலா விமல் வினிதா வினோத் வினோதினி விவேக் விஷால் விஷ்ணு விஸ்வநாதன் வீராசாமி வெங்கடாசலம் வெங்கடேசன் வெங்கடேஷ் வெங்கடேஸ்வரன் வெள்ளையன் வேலாயுதம்
+வேலுசாமி வேலுச்சாமி ஷகிலா ஷர்மிளா ஷாலினி ஷாஜகான் ஷியாம் ஷீலா ஸ்டீபன் ஸ்ரீகாந்த் ஸ்ரீதரன் ஸ்ரீதர் ஸ்ரீநிதி ஸ்ரீனிவாசன் ஸ்ரீராம் ஸ்ரீவர்ஷன் ஸ்ருதி ஸ்வாதி ஸ்வேதா ஹரிகரன் ஹரிணி ஹரிதாஸ் ஹரிஷ் ஹரிஹரன் ஹர்ஷித் ஹர்ஷினி ஹேமலதா ஹேமா
+உமா கண்ணன் கோமதி சசி சரண் சின்னதுரை சினேகா சுதா சுந்தரி சுப்ரமணி சுஜய் செல்வம் சேகர் தங்கமணி தாட்சாயிணி பக்ருதீன் பழனியாண்டி பாண்டியன் பாலசுப்பிரமணி பானு மாணிக்கம் மூர்த்தி மைக்கேல் யஸ்வந்த் ராஜமாணிக்கம் வடிவேலு வினீத் வெண்பா ஸ்ரீதேவி இந்துமதி அருள்மணி
+""".split())
+_NAME_END = re.compile(r".{2,}(?:குமார்|குமாரி|குமரன்|ராஜ்|ராஜா|ராஜன்|ராஜு|சாமி|கண்டன்|கண்ணன்|செல்வன்|செல்வி|நாதன்|வேல்|முத்து|மூர்த்தி|தர்ஷினி|தர்ஷன்|வர்ஷன்|லட்சுமி|லக்ஷ்மி|லெட்சுமி|ஸ்ரீ|ஸ்வரன்|ஸ்வரி|பாண்டியன்|பாண்டி|"
+                       r"ராணி|ரஞ்சித்|நந்தன்|பிரகாஷ்|பிரசாத்|கிருஷ்ணன்|சேகரன்|சேகர்|சங்கர்|லிங்கம்|சுந்தரம்|பிரியா|சந்திரன்|முருகன்|யம்மாள்|த்தாள்|மேரி)$")
+_NO_NAME = re.compile(r"^(?:ஆசாமி|.*ஆசாமி|.*சாமியா.*|மகாராஜா|மகாராணி|.*கோவில்|.*கோயில்|குலசாமி|கருப்பசாமி|அய்யனார்சாமி|பழமுத்து|நல்முத்து|சிவபெருமாள்|.*தாள்|சாம்பிராணி|பிரயாக்ராஜ்|திருமூர்த்தி|வைத்தீஸ்வரன்|பத்மஸ்ரீ|குமரலிங்கம்)$")
+_CASES = [(re.compile(p + r"(?:[கசதப]்)?$"), r) for p, r in (
+    ("த்தை", "ம்"), ("(?:வை|யை)", ""), ("ை", "்"), ("த்துக்கு", "ம்"), ("(?:வுக்கு|விற்கு|யுக்கு|க்கு)", ""), ("ுக்கு", "்"), ("த்தின்", "ம்"), ("(?:வின்|யின்)", ""), ("ின்", "்"),
+    ("த்திடம்", "ம்"), ("(?:விடம்|யிடம்)", ""), ("ிடம்", "்"), ("(?:வுடன்|யுடன்)", ""), ("ுடன்", "்"), ("(?:வும்|யும்)", ""), ("ும்", "்"), ("(?:வால்|யால்)", ""), ("ால்", "்"))]
+
+
+def given_name(word):
+    """the given name in this word, without its case ending ('ராஜ்குமாரை' -> 'ராஜ்குமார்'); '' = not a name we know"""
+    for b in [word] + [rx.sub(r, word) for rx, r in _CASES if rx.search(word)]:
+        if (b in GIVEN or _NAME_END.match(b)) and not _NO_NAME.match(b):
+            return b
+    return ""
+
+
+
+def _plain(s):
+    """the text without the invisible joiners some sites put inside a Tamil word ('சு\u200cரேஷ்')"""
+    return re.sub("[\u200b-\u200d\ufeff]", "", str(s or ""))
+
+
+# the words that may stand between 'N வயது' / '... சேர்ந்த' and the name: what the person is, never the person
+_WHO = re.compile(r"^(?:வயது|வயதான|வயதுடைய|பெண்|ஆண்|இளம்|இளைஞ|வாலிப|முதியவ|மூதாட்டி|நபர்|நபரான|சிறுமி|சிறுவ|சிறார்|குழந்தை|மாணவ|பள்ளி|கல்லூரி|மகன்|மகள்|மகளான|மகனான|தாய்|தாயார்|தந்தை|கணவ|மனைவி|சகோதர|உறவின|நண்ப|"
+                  r"காதல|கள்ளக்காதல|தாத்தா|பாட்டி|மாமா|மாமனார்|சித்தப்பா|பெரியப்பா|வளர்ப்பு|தம்பதி|தொழிலாளி|தொழிலாளர்|தொழிலாளியான|கூலி|விவசாயி|விவசாய|ஓட்டுந|டிரைவ|நடத்துந|ஆட்டோ|லாரி|வேன்|கார்|பஸ்|டாக்சி|டீ|மாஸ்ட|பெயிண்ட|பெயின்ட|"
+                  r"எலக்ட்ரீ|மெக்கானிக்|தையல்|கட்டட|கட்டிட|மேஸ்திரி|கொத்தனா|தச்ச|பனியன்|நெசவ|விசைத்தறி|வியாபாரி|உரிமையாள|ஊழிய|பணியாள|காவலாளி|வாட்ச்மேன்|ஆசிரிய|தலைமை|பேராசிரிய|பயிற்சி|பூசாரி|ஓய்வு|ஓய்வுபெற்ற|முன்னாள்|"
+                  r"மாற்றுத்திறனாளி|தனியார்|நிறுவன|திருமணமான|ரவுடி|பிரபல)")
+_AGE_BEFORE = re.compile(r"(?<!\d)(\d{1,2})\s*வயது(?:டைய|ள்ள|ான)?\s+")
+_FROM_BEFORE = re.compile(r"சேர்ந்த\s+")
+_KIN_BEFORE = re.compile(rf"(?<![{_TA}])(?:தாய்|தாயார்|தந்தை|கணவர்|கணவன்|மனைவி|மகன்|மகள்|(?:கள்ளக்)?காதலன்|(?:கள்ளக்)?காதலி|சிறுமி|சிறுவன்|மாணவி|மாணவன்|குழந்தை)\s+")
+_PARENT_BEFORE = re.compile(rf"(?<![{_TA}])(?:தாய்|தாயார்|தந்தை|தந்தையார்)\s+")
+_PARENT_OF = re.compile(rf"([{_TA}]{{3,}})\s+என்பவர(?:து|ின்)\s+(?:\S+\s+){{0,2}}?(?:மகள்|மகன்|குழந்தை)")
+_ARRESTED = re.compile(rf"([{_TA}]{{3,}}ை)(?:[கசதப]்)?\s+(?:போலீசார்\s+)?கைது|([{_TA}]{{3,}})\s+(?:மீது\s+(?:\S+\s+){{0,4}}?வழக்கு|கைது(?!\s*செய்(?:தார்|தனர்|து)))")
+# an officer, a judge or a leader is told by name - the word that stands before the name says so
+_OFFICE = re.compile(r"(?:நீதிபதி|இன்ஸ்பெக்டர்|சப்-இன்ஸ்பெக்டர்|ஆய்வாளர்|எஸ்\.?\s?ஐ\.?|எஸ்\.?\s?பி\.?|டி\.?எஸ்\.?பி\.?|கண்காணிப்பாளர்|கமிஷனர்|ஆணையர்|கலெக்டர்|ஆட்சியர்|அமைச்சர்|முதல்வர்|தலைவர்|வழக்கறிஞர்|வக்கீல்|டாக்டர்|மருத்துவர்|போலீசார்|காவலர்|எம்\.?எல்\.?ஏ\.?|உறுப்பினர்|செயலாளர்)\s+(?:\S+\s+)?$")
+
+
+def _name_after(text, at, skip):
+    """the given name that stands at `at`, after at most `skip` words that say what the person is ('' = none)"""
+    for m in list(re.finditer(rf"\s*([{_TA}]+)([,.;:()]*)", text[at:at + 90].split("\n")[0]))[:skip + 1]:
+        n = given_name(m.group(1))
+        if n:
+            return "" if _OFFICE.search(text[max(0, at + m.start(1) - 30):at + m.start(1)]) else n
+        if not _WHO.match(m.group(1)) or re.search(r"[.;:]", m.group(2)):
+            return ""
+    return ""
+
+
+def bare_names(text):
+    """the people named without brackets: '60 வயது முத்துசாமி', '... சேர்ந்த சுரேஷ்', 'தாய் மாலதி', 'சுரேஷைக் கைது'"""
+    out = []
+    for rx, skip in ((_AGE_BEFORE, 3), (_FROM_BEFORE, 4), (_KIN_BEFORE, 0)):
+        for m in rx.finditer(text):
+            out.append(_name_after(text, m.end(), skip))
+    for m in _ARRESTED.finditer(text):
+        n = given_name(m.group(1) or m.group(2))
+        out.append("" if _OFFICE.search(text[max(0, m.start() - 30):m.start()]) else n)
+    return [n for n in dict.fromkeys(out) if n]
+
+
+# owner 29 Dec: the name of anyone under 18 never appears in crime, accident, death, missing, abuse and other sensitive news - victim, accused,
+# witness or relative. In good news (achievement, prize, sport, exam result, appreciation) a child IS named.
+_SAD_HARD = r"உயிரிழ|பலி(?=\W|$|யா|யி)|சடல|மரணம்|இறந்த|இறப்பு|மாயம்|காணவில்லை|காணாமல்|கைது|கொலை|கடத்த|தற்கொலை|பாலியல்|போக்சோ|வழக்குப்\s*பதி|மீது\s*வழக்கு|\b(?:dies|dead|killed|death|missing|arrest\w*|murder\w*|drown\w*|suicide|kidnap\w*)\b"
+SAD_HARD = re.compile(_SAD_HARD, re.I)
+SAD = re.compile(_SAD_HARD + r"|விபத்து|தூக்கி|மூழ்கி|தாக்கி|தாக்குதல்|வெட்டி|குத்தி|காயம|மோதி|மோதல்|தீயில்|தீக்காய|கடித்து|கடித்த|பாம்பு\s*கடி|விஷ[ம வ]|களைக்கொல்லி|மயக்கம்|மருத்துவமனையில்\s*அனுமதி|துன்புறுத்த|கொடுமை|மிரட்டி|மிரட்டல்|மீட்பு|\b(?:accident|injur\w*)\b", re.I)
+PRAISE = re.compile(r"சாதனை|பரிசு|விருது|பதக்க|வெற்றி|முதலிடம்|சிறப்பிடம்|பாராட்டு|சாம்பியன்|தேர்ச்சி|மதிப்பெண்|தங்கம்\s*வென்|கின்னஸ்|\b(?:wins?|won|medals?|awards?|prizes?|records?|champion\w*|felicitat\w*)\b", re.I)
+GOOD = re.compile(PRAISE.pattern + r"|போட்டி|சாகசம்|தேர்வு\s*செய்ய|தேசிய\s*அணி|அணிக்கு", re.I)
+_CHILD_WORD = rf"(?:சிறுமி|சிறுவன்|சிறுவர்|பெண்\s*குழந்தை|ஆண்\s*குழந்தை|குழந்தை|பள்ளி\s*மாணவி|பள்ளி\s*மாணவன்|பள்ளி\s*மாணவர்|மாணவி|மாணவன்)(?![{_TA}])"
+_ADULT_STUDENT = re.compile(r"கல்லூரி|பல்கலை|பொறியியல்|பாலிடெக்னிக்|நர்சிங்|பட்டப்படிப்பு|முதலாமாண்டு|\d\s*-?\s*ம்\s*ஆண்டு|(?<!\d)(?:1[89]|[2-9]\d)\s*வயது")
+_AGED = re.compile(rf"([{_TA}]{{3,}})(?:\s*[-–]\s*|\s*,\s*|\s*)(?:\(\s*(?:வயது\s*)?(\d{{1,2}})\s*(?:வயது\s*|மாத[{_TA}]*\s*)?\)|வயது\s*(\d{{1,2}})(?!\d)|(?<=[,–-])\s*(\d{{1,2}})\s*வயது)")
+_CALLED = re.compile(rf"([{_TA}]{{3,}})\s+(?:என்ற|என்கிற|எனும்|என்னும்)\s+(?:(\d{{1,2}})\s*வயது\s*(?:மதிக்கத்தக்க\s*)?)?(?:\S+\s+){{0,2}}?({_CHILD_WORD})")
+_CHILD_BEFORE = re.compile(rf"(?<![{_TA}]){_CHILD_WORD}[,]?\s+")
+_NOT_PERSON = re.compile(r"^(?:வார்டு|பிரிவு|எண்|வகுப்பு|பிளஸ்|தேதி|மணி|பேர்|கிலோ|மீட்டர்|பக்கம்|வயது|வயதுடைய|சுமார்|மொத்தம்|ஜனவரி|பிப்ரவரி|மார்ச்|ஏப்ரல்|மே|ஜூன்|ஜூலை|ஆகஸ்ட்|செப்டம்பர்|அக்டோபர்|நவம்பர்|டிசம்பர்|டிச|நவ|சிறுமி|சிறுவ|குழந்தை|மாணவ|மகன்|மகள்|"
+                         r"பள்ளி|பெண்|இளைஞ|வாலிப|தங்கை|தம்பி|அக்கா|அண்ணன்|சிறார்|இவர்|அவர்|ஆகிய|மற்றும்|போலீ|ஒருவ|நபர்)")
+
+
+def child_names(text):
+    """the people under 18 whom the text names: the age in brackets, 'N வயது சிறுமி <name>', '<name> என்ற சிறுவன்', 'சிறுமி <name>'. No age and no school
+    word (a college student) = not a child."""
+    out = []
+    for m in _AGED.finditer(text):      # the age decides
+        age = int(m.group(2) or m.group(3) or m.group(4))
+        if m.group(4) and re.match(r"\s*சிறு(?:வன்|மி)\s+(?:ஆகிய|மற்றும்|உட்பட|உள்பட|என)", text[m.end():]):
+            continue      # a list of people: 'சுரேஷ், 17 வயது சிறுவன் ஆகியோர்'
+        if 0 < age < 18 and not _NOT_PERSON.match(m.group(1)):
+            before, near = text[max(0, m.start() - 25):m.start()], text[max(0, m.start() - 60):m.end() + 60]
+            if given_name(m.group(1)) or (re.search(rf"(?:{_CHILD_WORD}|மகன்|மகள்|குழந்தைகள்)\s+$", before) if m.group(4) else
+                                          re.search(_CHILD_WORD + r"|மகன்|மகள்|வகுப்பு|பள்ளி", near)):
+                out.append(given_name(m.group(1)) or m.group(1))
+    for m in _CALLED.finditer(text):
+        if _NOT_PERSON.match(m.group(1)) or (m.group(2) and int(m.group(2)) >= 18) or _ADULT_STUDENT.search(text[max(0, m.start() - 50):m.end() + 10]):
+            continue
+        out.append(given_name(m.group(1)) or m.group(1))
+    for m in _AGE_BEFORE.finditer(text):
+        if 0 < int(m.group(1)) < 18:
+            out.append(_name_after(text, m.end(), 3))
+    for m in _CHILD_BEFORE.finditer(text):
+        if not _ADULT_STUDENT.search(text[max(0, m.start() - 50):m.end()]):
+            n = _name_after(text, m.end(), 0)
+            if n and not re.search(rf"{re.escape(n)}[{_TA}]*\s*(?:\(\s*|,\s*)(?:1[89]|[2-9]\d)(?!\d)", text):
+                out.append(n)
+    return [n for n in dict.fromkeys(out) if n]
+
+
+def article_children(article):
+    """the names the article gives with an age under 18: 'அருண் (15)', 'மகன் அருண், 15 வயது'"""
+    out = []
+    for m in _AGED.finditer(_plain(article)):
+        n = given_name(m.group(1)) or m.group(1)
+        if 0 < int(m.group(2) or m.group(3) or m.group(4)) < 18 and len(n) >= 3 and not _NOT_PERSON.match(n):
+            out.append(n)
+    return list(dict.fromkeys(out))
+
+
+def minors_named(headline, text, article=""):
+    """the under-18s named in a sensitive news. [] in good news (a prize, a result, a sport) and where nobody is hurt, missing, accused or dead"""
+    head, text = _plain(headline), _plain(text)
+    if PRAISE.search(head) and not SAD_HARD.search(head):
+        return []
+    if not SAD.search(head) and (GOOD.search(head) or not SAD.search(text)):
+        return []
+    told = [n for n in article_children(article) if re.search(rf"(?<![{_TA}]){re.escape(re.sub('்$', '', n))}", text)]
+    return list(dict.fromkeys(told + child_names(text)))
+
+
+# a talk, a camp, a new court or a job notice about child safety: nobody is hurt in it, so its school and its speakers may be told
+_EVENT = re.compile(r"விழிப்புணர்வு|முகாம்|கருத்தரங்க|பயிலரங்க|உறுதிமொழி|பேரணி|பயிற்சி|திறப்பு|திறந்து|பணியிட|காலிப்\s*பணி|வேலை|விண்ணப்ப|ஆலோசனைக்?\s*கூட்ட")
+_INCIDENT = re.compile(r"கைது|வழக்கு|தொல்லை|தொந்தரவு|வன்கொடுமை|பலாத்கார|கர்ப்ப|சிறை|தண்டனை|புகார்|கொலை|பாதிக்கப்பட்ட|சில்மிஷ|அத்துமீற|மாயம்|கடத்த|ஆயுள்")
+
+
 def problems(d, article=""):
-    """what a written POCSO story still gives away ([] when it is not such a news, or it is safe)"""
+    """what a written story still gives away ([] = safe): in any sensitive news the name of a person under 18; in a POCSO / sexual-offence news every
+    name and the exact place; in a crime news with a child in it the child's parents and the exact place (an adult accused may be named there)"""
     if not isinstance(d, dict):
         return []
-    text = _text(d)
-    kind = kind_of(text, d.get("category"), article)
-    if not kind:
-        return []
+    text = _plain(_text(d))
     p = []
-    named = [n for n in article_names(article) if re.search(rf"(?<![{_TA}]){re.escape(n)}", text)]
-    if named:
-        p.append(f"{kind}: a person is named (" + ", ".join(named[:4]) + ") - name NOBODY (not the child, the family, the accused or a "
-                 "witness); say only the role: சிறுமி, மாணவி, உறவினர், இளைஞர், ஆசிரியர்")
-    elif AGE_TAG.search(text) or NAMING.search(text):
-        p.append(f"{kind}: a person is named or given with an age in brackets - name NOBODY; say only the role (சிறுமி, மாணவி, உறவினர், இளைஞர்)")
+    head = str(d.get("tamil_headline") or "")
+    kids = minors_named(head, text, article)
+    if kids:
+        p.append("Child named: a person under 18 is named (" + ", ".join(kids[:4]) + ") in a crime / accident / death / missing news - never tell the name of a "
+                 "child in such a news (victim, accused, witness or relative); say only சிறுவன், சிறுமி, மாணவர், மாணவி, குழந்தை")
+    kind = kind_of(text, d.get("category"), article)
+    if not kind or (_EVENT.search(head) and not _INCIDENT.search(head)):
+        return p
+    if kind == "Child-in-crime news":      # owner 29 Dec: the name of an ADULT accused may be told; the child's family may not
+        kin = [n for n in (_name_after(text, m.end(), 0) for m in _PARENT_BEFORE.finditer(text)) if n]
+        if re.search(_CHILD_WORD + r"|சிறுமி|சிறுவ", head):      # the news is about the child: 'மாலதி என்பவரது மகள்' tells who it is
+            kin += [m.group(1) for m in _PARENT_OF.finditer(text)]
+        if kin:
+            p.append(f"{kind}: the child's family is named (" + ", ".join(dict.fromkeys(kin)) + ") - never name the child or its family; say only தாய், தந்தை, உறவினர்")
+    else:
+        named = [n for n in article_names(article) if re.search(rf"(?<![{_TA}]){re.escape(n)}", text)]
+        named = list(dict.fromkeys(named + bare_names(text)))
+        if named:
+            p.append(f"{kind}: a person is named (" + ", ".join(named[:4]) + ") - name NOBODY (not the child, the family, the accused or a "
+                     "witness); say only the role: சிறுமி, மாணவி, உறவினர், இளைஞர், ஆசிரியர்")
+        elif AGE_TAG.search(text) or NAMING.search(text):
+            p.append(f"{kind}: a person is named or given with an age in brackets - name NOBODY; say only the role (சிறுமி, மாணவி, உறவினர், இளைஞர்)")
     loc = str(d.get("location") or "")
     where = " ".join([loc] + [s for s in _strings(d.get("slides_spec")) if s == loc])
     if DETAIL.search(text) or DETAIL.search(where) or SCHOOL.search(text) or loc.count(",") >= 2:
