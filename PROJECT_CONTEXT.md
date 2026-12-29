@@ -107,6 +107,8 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-29 | `db3595c` | Poster design test: the drawing needs a browser, the test job has none |
+| 2026-12-29 | `01fb739` | stories shared / Instagram pause |
 | 2026-12-29 | `a182a6c` | Posters: every news gets its own design - colours by subject, layout by kind of news and amount of text, never the look of the page's last posters; a name's initial stays with the name; a verb is not said twice |
 | 2026-12-29 | `166ab23` | stories shared / Instagram pause |
 | 2026-12-29 | `c6d6119` | facebook RN-751 |
@@ -135,6 +137,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-29 | `b02f615` | Posters: one page for a simple news, 2 or 3 airy pages for the rest, big letters, no detail left out or cut; list numbers stay with their line; heads in the photo are never cut; drawing 5 times faster |
 | 2026-12-29 | `cec6aca` | pick: written and posted |
 | 2026-12-29 | `2df6d93` | pick: picked news saved |
-| 2026-12-29 | `f947b5e` | pick: list sent |
-| 2026-12-29 | `8df2c14` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
