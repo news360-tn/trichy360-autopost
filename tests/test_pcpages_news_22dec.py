@@ -231,7 +231,7 @@ def fake_pipeline(monkeypatch, posted):
     story = {"tamil_headline": "மதுரையில் லாரி மோதி இருவர் பலி", "english_headline": "Two killed", "category": "விபத்து", "location": "Madurai",
              "reel_script": "ஒன்று. இரண்டு. மூன்று.", "caption": "தலைப்பு\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n#Trichy360", "slides_spec": {"hl1": "x"}, "prompts": ""}
     monkeypatch.setattr(N, "write_story", lambda key, p, art, rows: (dict(story), ""))
-    monkeypatch.setattr(N, "pictures", lambda row, story, work: [work / "img1.jpg"])
+    monkeypatch.setattr(N, "pictures", lambda row, story, work, **k: [work / "img1.jpg"])
     monkeypatch.setattr(P, "make_reel", lambda key, p, row, images=None: Path("/tmp/x.mp4"))
 
     def ig(key, path, cap):

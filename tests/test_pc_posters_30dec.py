@@ -56,7 +56,7 @@ def _run(monkeypatch, tmp_path, jpgs):
     monkeypatch.setattr(N, "recent_rows", lambda *a: [])
     monkeypatch.setattr(N, "write_story", lambda *a: ({"tamil_headline": LOW}, ""))
     monkeypatch.setattr(N, "news_row", lambda *a: row(LOW))
-    monkeypatch.setattr(N, "pictures", lambda *a: ["p.jpg"])
+    monkeypatch.setattr(N, "pictures", lambda *a, **k: ["p.jpg"])
     monkeypatch.setattr(N, "make_poster", lambda key, p, r, *a: r.update(design="lead brush rule school-ink") or jpgs)
     monkeypatch.setattr(P, "make_reel", lambda *a, **k: made.append("reel") or "r.mp4")
     monkeypatch.setattr(P, "post_instagram", lambda key, mp4, cap: posted.append("reel") or ("1", "https://ig/r"))
@@ -113,7 +113,7 @@ def _no_picture(monkeypatch, tmp_path, head, jpgs):
     monkeypatch.setattr(N, "poster_format", lambda *a: (False, "a reel"))
     made, posted = [], []
 
-    def nothing(r, story, work):
+    def nothing(r, story, work, **k):
         r["images"] = json.dumps(["NOIMAGE"])
         return ["background.jpg"]
     monkeypatch.setattr(P, "OUT", tmp_path)

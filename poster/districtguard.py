@@ -231,6 +231,17 @@ def bare_page_place(loc):
     return not re.search(r"[\u0B80-\u0BFF]", str(loc or "")) and len(set(re.sub(r"district|region|city|town|tamil ?nadu|\b(?:and|state|across|various|all|parts|of|the)\b|[^a-z ]", " ", str(loc or "").lower()).split())) <= 1
 
 
+# owner 30 Dec (Coimbatore RN-1686: a film union leader's wage deal in Chennai with one question about "the Coimbatore case"; Erode RN-1138: the film weddings of the year): the
+# cinema pages of the papers name our towns in passing. Their news is ours only when it tells that something happens IN a place of ours (கோவையில், in Coimbatore)
+CINEMA_URL = re.compile(r"//cinema\.(?!vikatan\.com/arts/)|/(?:tamil-)?cinema/|/kollywood/|/entertainment/", re.I)
+_IN_PLACE = re.compile(r"(?<![\u0b80-\u0bff])[\u0b80-\u0bff]{2,}\u0bbf\u0bb2\u0bcd(?![\u0b80-\u0bff])|\b(?:in|at|near)\s+[A-Z][a-z]{3,}")
+
+
+def happens_here(text, A):
+    """one of the 'in <place>' words of the text is a place of ours"""
+    return any(own_place(m.group(0), A) for m in _IN_PLACE.finditer(str(text or "")))
+
+
 def article_problem(url, title, text, ours, A=None, script=False):
     """'' or why this ARTICLE (not the paper's section) is not our district's news. Used by the collectors and by wrong_district (script=True: the
     text is our own short script, which wrong_district reads together with the place lines)."""
@@ -244,6 +255,8 @@ def article_problem(url, title, text, ours, A=None, script=False):
             return "reader complaint (pukaarpetti) names no place of ours in its body"
     if STATE_SECTION.search(url):
         return "filed under another state's section (not this district's news)"
+    if not script and len(body) >= 200 and CINEMA_URL.search(url) and not happens_here(f"{title} {body}", A):
+        return "cinema news that does not happen in our district"
     if not script and len(body) >= 200 and not POWER.search(title) and no_place_of_ours(url, (title, body), ours, A):
         return "not this district's news (the article names no place of ours)"
     try:      # owner 29 Dec: a town name two districts share (Narasingapuram, Puduchatram, Kolathur) - the first lines say whose it is

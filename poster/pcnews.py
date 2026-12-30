@@ -731,9 +731,36 @@ def new_picture(scene, headline, k, poster=False):
     return data
 
 
-def pictures(row, story, work):
+# owner 30 Dec (Kallakurichi's sand smuggling reel went out without any picture: the picture service refused all three and the check of the library was
+# busy): the library's opening pictures of a kind of news that show no accused person, no victim and nothing a headline could contradict
+SPARE = {"crime": "crime_1 crime_3 crime_5 crime_7", "arrest": "arrest_6 arrest_4 arrest_3 crime_1 crime_5", "theft": "theft_1 theft_4 crime_3 crime_1", "murder": "murder_1 murder_3 murder_4",
+         "accident": "accident_3 accident_7 accident_2", "death": "death_1 death_3 death_2", "court": "court_1 court_3 court_2 court_4", "drugs": "drugs_4 drugs_1 crime_7",
+         "fraud": "fraud_2 crime_5", "fraud_arrest": "fraud_arrest_2 fraud_arrest_1", "bribe": "bribe_1 bribe_3", "missing": "missing_3 missing_1 crime_5", "fire": "fire_2 fire_3",
+         "farming": "farming_4 farming_2", "temple": "temple_3 temple_4", "education": "education_3", "jobs": "jobs_4 jobs_1", "government": "government_1 government_4", "health": "health_2 health_4",
+         "rain": "rain_2 rain_1", "road": "road_3", "politics": "politics_4 politics_1", "protest": "protest_4 protest_1", "train": "train_2 train_1"}
+
+
+def spare_pictures(headline_ta, page, n):
+    """[(file name, bytes)] - up to n opening pictures of the library for this kind of news, the longest unused first; free and without a check by a model (it was busy when
+    this is needed), so only those of SPARE. [] = the kind of news is not clear or the library cannot be read"""
+    import imagelib as L
+    out = []
+    try:
+        cfg = L.settings()
+        if n < 1 or not cfg["on"] or os.environ.get("IMAGE_LIBRARY") == "0" or L.POWER_CUT.search(headline_ta or ""):
+            return []
+        safe = {f"th_{x}.jpg" for k in L.kinds(headline_ta or "") for x in SPARE.get(k, "").split()}
+        for r in [r for r in L.openings(cfg, headline_ta, L.pages(page)) if r["file"] in safe][:n]:
+            out.append((r["file"], L._picture(cfg, "pictures", r["file"], r.get("release", ""))))
+    except Exception as e:
+        log("news: the library's opening pictures could not be read:", str(e)[:150])
+    return out
+
+
+def pictures(row, story, work, or_poster=False):
     """[jpg ...] - up to 3 pictures of the story, the main scene first: a ready one of the library where it shows this news very closely, else a
-    new one (FREE sources only). A picture that cannot be made is left out; none at all -> the designed plain background"""
+    new one (FREE sources only). In place of one that cannot be made: an opening picture of the library for this kind of news (spare_pictures); none at all -> the designed
+    plain background. or_poster: this news may become a poster when it has no picture"""
     import post
     scenes = [s.strip() for s in str(story.get("prompts") or "").split("\n---\n") if s.strip()][:PICTURES]
     page, ready, out = row["story_id"].split("-")[0] + " 360", {}, []
@@ -741,25 +768,33 @@ def pictures(row, story, work):
         import imagelib
         ready = imagelib.plan(row.get("headline_ta"), row.get("headline_en"), page, len(scenes), cover=True)
         work.mkdir(parents=True, exist_ok=True)
+
+    def add(k, name, data):
+        from PIL import Image
+        raw = work / f"ai{k + 1}.png"
+        raw.write_bytes(data)
+        im = Image.open(raw).convert("RGB")
+        if im.width < 2160:
+            f = 2160 / im.width
+            im = im.resize((round(im.width * f), round(im.height * f)), Image.LANCZOS)
+        dst = work / f"img{len(out) + 1}.jpg"
+        im.save(dst, "JPEG", quality=95)
+        out.append(dst)
+        if name:
+            imagelib.mark(name, page)
     for k, scene in enumerate(scenes):
         try:
-            from PIL import Image
             name, data = ready.get(k) or ("", None)
-            if data is None:
-                data = new_picture(scene, row.get("headline_en") or "", k)
-            raw = work / f"ai{k + 1}.png"
-            raw.write_bytes(data)
-            im = Image.open(raw).convert("RGB")
-            if im.width < 2160:
-                f = 2160 / im.width
-                im = im.resize((round(im.width * f), round(im.height * f)), Image.LANCZOS)
-            dst = work / f"img{len(out) + 1}.jpg"
-            im.save(dst, "JPEG", quality=95)
-            out.append(dst)
-            if name:
-                imagelib.mark(name, page)
+            add(k, name, data if data is not None else new_picture(scene, row.get("headline_en") or "", k))
         except Exception as e:
             log(f"news: picture {k + 1} not made:", str(e)[:150])
+    if len(out) < len(scenes) and (out or not or_poster):      # a news that may be a poster and has no picture at all becomes one, with the picture of its topic
+        for name, data in spare_pictures(row.get("headline_ta"), page, len(scenes) - len(out)):
+            try:
+                add(len(scenes) + len(out), name, data)
+                log("news: opening picture of the library:", name)
+            except Exception as e:
+                log("news: opening picture not used:", name, str(e)[:120])
     if out:
         log(f"news: {len(out)} picture(s) in the reel, {sum(k in ready for k in range(len(scenes)))} of them from the library")
         row["images"] = json.dumps(["ai-picture#ai"] * len(out))      # post.ai_pictures: the 'AI Illustration' label
@@ -951,7 +986,7 @@ def run_news(key, p, c=None, dry=None, now=None, st=None):
             work, mp4 = pcpages.OUT / row["story_id"], None
             jpgs = make_poster(key, p, row, story, work, st) if as_poster and (dry or pcpages.ig_token(key)) else []
             if not jpgs:
-                images = pictures(row, story, work)
+                images = pictures(row, story, work, or_poster=not as_poster and may_be_poster(row, c))
                 if row.get("images") == json.dumps(["NOIMAGE"]) and not as_poster and may_be_poster(row, c) and (dry or pcpages.ig_token(key)):
                     log(f"{key}: the reel has no picture - a poster with the topic picture is made")
                     jpgs = make_poster(key, p, row, story, work, st)
