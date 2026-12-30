@@ -112,6 +112,14 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-30 | `406706b` | Posters of Madurai, Ranipet and Kallakurichi show the place in Tamil; a court news has the court label |
+| 2026-12-30 | `6ccca88` | stories shared / Instagram pause |
+| 2026-12-30 | `22f4760` | stories shared / Instagram pause |
+| 2026-12-30 | `aebba7a` | pcpages: power cuts and news posted |
+| 2026-12-30 | `80439f6` | stories shared / Instagram pause |
+| 2026-12-30 | `5e67201` | powercut: notices written |
+| 2026-12-30 | `09b3b4c` | autofix: corrected held news |
+| 2026-12-30 | `c419716` | stories shared / Instagram pause |
 | 2026-12-30 | `b961241` | Posters look like news posters: brush-stroke headlines, colours and layout from the news; reel or poster decided by the kind of news and its score; posters also on Madurai, Ranipet and Kallakurichi; the under-18 guard reads a bare age; the writer reads the newest queue |
 | 2026-12-30 | `3a340bf` | stories shared / Instagram pause |
 | 2026-12-30 | `3bfeb41` | stories shared / Instagram pause |
@@ -134,12 +142,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-30 | `ac0fad4` | facebook RN-766 |
 | 2026-12-30 | `a704533` | posted RN-766 |
 | 2026-12-30 | `86889cf` | stories shared / Instagram pause |
-| 2026-12-30 | `0866286` | autofix: corrected held news |
-| 2026-12-30 | `ceff1a4` | stories shared / Instagram pause |
-| 2026-12-30 | `d963e62` | stories shared / Instagram pause |
-| 2026-12-30 | `6e9bff3` | stories shared / Instagram pause |
-| 2026-12-30 | `16f8339` | stories shared / Instagram pause |
-| 2026-12-30 | `fdabed8` | powercut: notices written |
-| 2026-12-30 | `697f89c` | statewide: news posted |
-| 2026-12-30 | `ee816ea` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
