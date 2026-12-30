@@ -110,7 +110,8 @@ PICTURE_CHECK = (
 
 # owner 30 Dec: a poster stands still and its picture is looked at longer than a reel's
 POSTER_CHECK = (' It is the ONE still picture of a news poster, so match is also false when: a person smiles, poses, dances or looks cheerful in news of trouble, '
-                'loss, shortage, protest or danger; or it is a portrait or a general view that shows nothing of what the headline is about.')
+                'illness, loss, shortage, protest or danger; or it is a portrait or a general view that shows nothing of what the headline is about; or the shrine or idol is '
+                'of another faith or region than the news (for a Tamil Hindu temple: a Buddha, a church, a mosque or a North Indian temple).')
 
 
 def matches(data, headline, poster=False):

@@ -460,8 +460,11 @@ SCENES = [      # first match wins: (subject, words)
 TOPIC_SCENE = {"temple": "temple", "poultry_agri": "farm", "education": "school", "jobs": "jobs", "weather": "weather", "sports_culture": "event", "civic": "city"}
 
 
+_SCENES = [(k, re.compile(posterdesign.forms(w))) for k, w in SCENES]
+
+
 def scene_of(text, topic=""):
-    return next((k for k, w in SCENES if re.search(w, text or "")), TOPIC_SCENE.get(topic, "city"))
+    return next((k for k, w in _SCENES if w.search(text or "")), TOPIC_SCENE.get(topic, "city"))
 
 
 def split_head(t, limit=25):
@@ -575,7 +578,7 @@ TOPIC_PICS = (
 
 def topic_picture(text, sid, folder):
     """the file of an owner's topic picture that suits this headline, by turns; None = no kind fits or the file cannot be read (the poster then stands without a photo)"""
-    names = next((v.split() for k, v in TOPIC_PICS if re.search(k, text or "")), None)
+    names = next((v.split() for k, v in TOPIC_PICS if re.search(posterdesign.forms(k), text or "")), None)
     if not names:
         return None
     name = names[int(re.sub(r"\D", "", str(sid))[-6:] or 0) % len(names)] + ".jpg"

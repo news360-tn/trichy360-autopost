@@ -116,6 +116,24 @@ class SmallThings(unittest.TestCase):
     def test_a_court_news_has_the_court_label(self):
         self.assertEqual(posterdesign.kicker_of("ரிஷிவந்தியம் எம்.எல்.ஏ.வுக்கு கையெழுத்திடுவதில் கோர்ட் தளர்வு"), "நீதிமன்றம்")
 
+    def test_a_word_with_a_case_ending_is_the_same_word(self):
+        for head, scene, label, pic in (("பெருமாநல்லூர் கோவிலில் மார்கழி கலை நிகழ்ச்சி: மாணவியருக்குப் பாராட்டு", "temple", "ஆன்மிகம்", "temple"),
+                                        ("டேனிஷ்பேட்டையில் மெமு ரயிலுக்கு பொதுமக்கள் வரவேற்பு", "train", "ரயில் சேவை", "transport"),
+                                        ("பல்லடம் அருகே தரைமட்ட பாலத்தில் விரிசல்", "bridge", "போக்குவரத்து", "transport")):
+            self.assertEqual((np.scene_of(head), posterdesign.kicker_of(head)), (scene, label), head)
+            self.assertIn(pic, next(v for k, v in np.TOPIC_PICS if re.search(posterdesign.forms(k), head)), head)
+
+    def test_a_town_is_no_temple_and_no_festival(self):
+        for head in ("திருக்கோவிலூர் அருகே சாலை சேதம்", "வெள்ளக்கோவிலில் புதிய நூலகம்", "கோவில்பட்டியில் புதிய நூலகம்", "பொங்கலூர் ஒன்றியத்தில் கலெக்டர் ஆய்வு"):
+            self.assertNotIn(np.scene_of(head), ("temple", "event"), head)
+            self.assertNotEqual(posterdesign.kicker_of(head), "ஆன்மிகம்", head)
+        self.assertEqual(np.scene_of("திருக்கோவிலூர் கோவிலில் சிறப்பு யாகம்"), "temple")
+
+    def test_the_picture_check_knows_the_faith_and_the_mood(self):
+        import imagegen
+        self.assertIn("Buddha", imagegen.POSTER_CHECK)
+        self.assertIn("illness", imagegen.POSTER_CHECK)
+
     def test_who_said_it_stands_last(self):
         h = "கள்ளக்குறிச்சி மாவட்டத்தில் ஆதிதிராவிட விவசாயிகளுக்கு எண்ணெய்பனை சாகுபடி செய்ய சிறப்பு மானியம்"
         body = ("கள்ளக்குறிச்சி மாவட்டத்தில் ஆதிதிராவிட விவசாயிகளுக்கு எண்ணெய்பனை சாகுபடி செய்ய சிறப்பு மானிய உதவி வழங்கப்படுகிறது. தோட்டக்கலை துணை இயக்குநர் இதனை தெரிவித்துள்ளார். "
