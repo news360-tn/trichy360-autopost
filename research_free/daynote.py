@@ -160,9 +160,18 @@ def note(article, published):
             "article does not give is still a problem.\n\n")
 
 
+# owner 30 Dec (Trichy RN-774): 'The article states that the TVK party is in power, which is a factual error as it contradicts current real-world facts' -
+# the checker compared the ARTICLE with what it once learnt. Only the draft is checked, and only against the article
+_WORLD = re.compile(r"real[- ]world|current political reality|political reality|(?:contradict|conflict|inconsistent)\w*[^.]{0,30}\b(?:current|present|actual|known)\b[^.]{0,20}\b(?:reality|facts?|situation|government)\b"
+                    r"(?!\s+(?:of|in|given|stated|from|told)\b[^.]{0,12}\barticle)", re.I)
+_ARTICLE_SAYS = re.compile(r"\barticle\s+(?:itself\s+)?(?:states|mentions|says|claims|describes|refers|implies)\b(?!\s+\d)", re.I)
+
+
 def fine(problem):
-    """'... this is consistent with the article, so no issue there.' is no problem (the checker's last words decide)"""
-    return bool(_FINE.search(re.sub(r"\s+", " ", str(problem or "")).strip()))
+    """'... this is consistent with the article, so no issue there.' is no problem (the checker's last words decide), nor is a flag that calls the
+    article itself wrong"""
+    p = re.sub(r"\s+", " ", str(problem or "")).strip()
+    return bool(_FINE.search(p) or (_WORLD.search(p) and _ARTICLE_SAYS.search(p)))
 
 
 def _dates_in(p):

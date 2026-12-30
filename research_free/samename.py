@@ -25,6 +25,25 @@ NEAR = {"namakkal": {"salem", "erode", "karur", "trichy", "perambalur", "dharmap
         "tirupur": {"coimbatore", "erode", "karur", "dindigul"}, "coimbatore": {"tirupur", "erode", "nilgiris"}}
 
 
+# owner 30 Dec: a town, village or hill of ours whose name another place has too, and the words of the news that say it is the other one:
+# Coonoor's Kota village கொல்லிமலை on Namakkal 360 (RN-1599), Kerala's சிவகிரி on Erode 360 (RN-1164), the Chennai seat கொளத்தூர் on Salem 360 (RN-1182)
+DOUBLE = {"கொல்லிமலை": r"கோத்தர்|குன்னூர்\s+கொல்லிமலை",
+          "சிவகிரி": r"வர்கலா|நாராயண\s*குரு|சிவகிரி\s+(?:மடம்|மடத்த|புனித)|வாசுதேவநல்லூர்|புளியங்குடி|தென்காசி",
+          "கொளத்தூர்": r"இடைத்\s*தேர்தல்|ஸ்டாலின்|கொளத்தூர்\s+(?:சட்டமன்ற\s*|சட்டப்பேரவை\s*)?(?:தொகுதி|எம்எல்ஏ|எம்\.எல்\.ஏ)|சென்னை\s+கொளத்தூர்|வில்லிவாக்கம்|பெரம்பூர்",
+          "ஆத்தூர்": r"அச்சிறுபாக்கம்|அச்சரப்பாக்கம்|அச்சரபாக்கம்|ஐ\.?\s*பெரியசாமி|ஆறுமுகநேரி|திருச்செந்தூர்"}
+OUTSIDE = ("கேரளா", "கேரளம்", "கேரள மாநிலம்", "கர்நாடகா", "கர்நாடகம்", "கர்நாடக மாநிலம்", "ஆந்திரா", "ஆந்திர மாநிலம்", "ஆந்திரப் பிரதேசம்", "தெலங்கானா", "இலங்கை")
+
+
+def without_doubles(texts):
+    """the texts of ONE news without a town name of ours that means the other place of that name (the texts together say which one it is)"""
+    texts = [str(t or "").replace("ுா", "ூ") for t in texts]
+    every = " . ".join(texts)
+    for town, other in DOUBLE.items():
+        if town[:-1] in every and re.search(other, every):
+            texts = [re.sub(r"(?<![\u0b80-\u0bff])" + _stem(town) + r"[\u0b80-\u0bff]*", " ", t) for t in texts]
+    return texts
+
+
 def _stem(w):
     return w[:-2] if w.endswith("ம்") else (w[:-1] if w.endswith("\u0bcd") or w.endswith("\u0bc1") else w)
 
@@ -100,6 +119,11 @@ def place_elsewhere(headline, body="", places=(), me=None):
         if not ours:
             return ""
         far = [(w, d) for d, names in DISTRICTS.items() if d != me and d not in NEAR.get(me, ()) for w in names]
+        for line in locs:      # owner 30 Dec: 'சிவகிரி, கேரளா'
+            if any(re.sub(r"\s+", " ", x).strip(" .()") in OUTSIDE for x in line.split(",")[1:]):
+                hit = next((p for p in ours if re.search(T + _stem(p), line)), None)
+                if hit:
+                    return f"another {hit} (the story's place is outside the state)"
         for line in locs:
             parts = [re.sub(r"^\W*(?:இடம்|location)\s*:\s*", "", x, flags=re.I).strip(" .()") for x in line.split(",")]
             for w, d in far:

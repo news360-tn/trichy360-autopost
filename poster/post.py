@@ -3349,6 +3349,11 @@ def tries_clear(sid):
         _tries_save({k: v for k, v in st.items() if not k.startswith(f"{sid}:")})
 
 
+# owner 30 Dec (Trichy RN-774, 27 times since 20 Dec on 6 pages): a news our own check refuses says nothing about Instagram - only this news waits,
+# the page goes on with the next one (its pause also read 'Instagram's 24-hour post limit is used')
+NEWS_ONLY = re.compile(r"^\s*(?:Fact check:|Reel check failed)|caption was too long", re.I)
+
+
 def report_failure(row, kind, e):
     """owner 27 Nov: a news that could not be posted is tried again 10 minutes later, 5 times, then once more 1 hour later; only after
     that last try it goes on Hold (the sheet puts a story on Hold at its 3rd error report)"""
@@ -3361,11 +3366,12 @@ def report_failure(row, kind, e):
         wait = RETRY_PLAN_MIN[n - 1]
         until_min = CUT_RETRY_MIN if wait > 10 and is_power_cut(row) and not power_cut_day_passed(row) else wait      # owner 21 Dec: a power cut whose day is not over waits 10 minutes, not 1 hour
         v.update(last=datetime.now(timezone.utc).isoformat(timespec="seconds"), error=str(e)[:300])
-        if wait > 10:      # owner 27 Nov: the 1-hour wait is for THIS news only (retry_waits) - the page goes on posting other news
+        own = bool(NEWS_ONLY.search(str(e)))
+        if wait > 10 or own:      # owner 27 Nov: the 1-hour wait is for THIS news only (retry_waits) - the page goes on posting other news
             v["until"] = (datetime.now(timezone.utc) + timedelta(minutes=until_min)).isoformat(timespec="seconds")
         st[key] = v
         _tries_save(st)
-        if wait <= 10:
+        if wait <= 10 and not own:
             ig_pause(PAGE, e, "retry", minutes=wait)
         log(f"NOT POSTED {sid} {kind} (try {n} of {len(RETRY_PLAN_MIN) + 1}) - tried again in {until_min} minutes:", str(e)[:200])
         import errnote      # owner 26 Nov: every posting error is noted at once

@@ -218,12 +218,17 @@ def no_place_of_ours(url, texts, ours, A=None):
     if not url.startswith("http") or (A.url_district(url) or "").lower() in ours:
         return False
     texts = [LIKE.sub(" ", no_leaders(PAGE_LINES.sub(" ", str(t or "")))) for t in texts]
+    try:      # owner 30 Dec: Coonoor's கொல்லிமலை, Kerala's சிவகிரி, the Chennai seat கொளத்தூர்
+        import samename
+        texts = samename.without_doubles(texts)
+    except Exception:
+        pass
     return not any(A.has_place(t) or any(f in t for w in page_towns()[0] for f in A._forms(w)) for t in texts)
 
 
 def bare_page_place(loc):
     """'Erode district', 'Trichy city, Trichy': the page's own name filled in when the news gave no place"""
-    return not re.search(r"[\u0B80-\u0BFF]", str(loc or "")) and len(set(re.sub(r"district|region|city|town|[^a-z ]", " ", str(loc or "").lower()).split())) <= 1
+    return not re.search(r"[\u0B80-\u0BFF]", str(loc or "")) and len(set(re.sub(r"district|region|city|town|tamil ?nadu|\b(?:and|state|across|various|all|parts|of|the)\b|[^a-z ]", " ", str(loc or "").lower()).split())) <= 1
 
 
 def article_problem(url, title, text, ours, A=None, script=False):
@@ -306,7 +311,7 @@ def wrong_district(row, ours):
         script = str(row.get("reel_script") or "")
         try:      # owner 30 Dec (Salem RN-1173): the town of ours in the headline is the one of a far district when the place line says so
             import samename
-            far = samename.place_elsewhere(str(row.get("headline_ta") or ""), script + "\n" + str(row.get("caption") or ""), (spec_loc, caption_loc))
+            far = samename.place_elsewhere(str(row.get("headline_ta") or ""), script + "\n" + str(row.get("caption") or ""), (spec_loc, caption_loc, loc))
         except Exception:
             far = ""
         if far:
