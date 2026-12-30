@@ -2,6 +2,7 @@
 
     send(row, reel_link)          called by the posting job right after a reel is posted
     python poster/website.py backfill [--from RN-1]   one-time: all posted stories from the Sheet, oldest first
+                                                 (--missing: only the ones the website does not have)
 
 The website files each story under its taluk / town / news type itself. A website problem never stops Instagram posting:
 send() only logs and returns False. Needs the GitHub secret WEBSITE_INGEST_KEY (the same key as the site's INGEST_KEY); without it send() does nothing at all
@@ -14,6 +15,7 @@ import requests
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "research_free"))
 URL = (os.environ.get("WEBSITE_URL") or "https://www.namakkal360.workers.dev").rstrip("/")      # owner 22 Nov: the shared 7-district site (trichy page)
+SITE_ID = "TRY-"      # the site's number of a story = this + the Sheet's number (KRR-RN-12); Namakkal has none
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
 
@@ -119,7 +121,39 @@ def send(row, reel_link=""):
         return False
 
 
-def backfill(start="RN-1"):
+def on_site(sid):
+    """is this story on the website already? Only a clear "not found" counts as missing (a failed question never sends a story again)"""
+    try:
+        return requests.get(f"{URL}/api/news/{SITE_ID}{sid}", timeout=20, headers={"user-agent": "news360-pipeline"}).status_code != 404
+    except Exception as e:
+        log("website could not be asked about", sid, str(e)[:100])
+        return True
+
+
+def refused_today(row):
+    """'' or why today's rules would not post this news (another district, a held story): then it is not put on the website later either.
+    An announcement whose day is over stays: the site files it under its own date"""
+    import post as P
+    why = P.picked_wrong_district(row) or P.news_hold(row) or ""
+    return "" if why.startswith("held: announcement of ") else why
+
+
+def only_missing(rows):
+    """owner 30 Dec: the posters of 28 and 29 Dec never reached the website (only a reel sent its news there). The rows the site does not have,
+    without the ones today's rules refuse; a poster's own link is no reel link"""
+    out = []
+    for r in rows:
+        if on_site(r.get("story_id")):
+            continue
+        why = refused_today(r)
+        if why:
+            log("not sent:", r.get("story_id"), why[:140])
+            continue
+        out.append({k: ("" if k.endswith("_link") and "/reel/" not in str(v) else v) for k, v in r.items()})
+    return out
+
+
+def backfill(start="RN-1", missing=False):
     """every posted story from the Sheet, oldest first, in small groups"""
     if not enabled():
         log("website off (WEBSITE_INGEST_KEY / WEBSITE_URL not set) - nothing to backfill")
@@ -129,6 +163,8 @@ def backfill(start="RN-1"):
     rows = P.bridge_get("posted_rows").get("rows", [])
     num = lambda r: int(re.sub(r"\D", "", r.get("story_id", "")) or 0)
     rows = sorted([r for r in rows if num(r) >= num({"story_id": start})], key=num)
+    if missing:
+        rows = only_missing(rows)
     log(len(rows), "posted stories to send, from", start)
     sent = 0
     for i in range(0, len(rows), 10):
@@ -145,7 +181,7 @@ def backfill(start="RN-1"):
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "backfill":
         frm = sys.argv[sys.argv.index("--from") + 1] if "--from" in sys.argv else "RN-1"
-        n = backfill(frm)
+        n = backfill(frm, "--missing" in sys.argv)
         print(f"backfill finished: {n} stories on the website")
     else:
         print(__doc__)

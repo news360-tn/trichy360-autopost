@@ -8,6 +8,10 @@ on:
       from:
         description: "Start from this story (e.g. RN-1)"
         default: "RN-1"
+      missing:
+        description: "Send only the stories the website does not have"
+        type: boolean
+        default: true
 permissions: { contents: read }
 jobs:
   backfill:
@@ -21,6 +25,7 @@ jobs:
       - name: Send posted stories to the website
         env:
           IN_FROM: ${{ inputs.from }}
+          IN_MISSING: ${{ inputs.missing && '--missing' || '' }}
           BRIDGE_URL: ${{ secrets.BRIDGE_URL }}
           BRIDGE_KEY: ${{ secrets.BRIDGE_KEY }}
           WEBSITE_INGEST_KEY: ${{ secrets.WEBSITE_INGEST_KEY }}
@@ -31,4 +36,4 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLAUDE_MAX_CALLS: "0"      # Trichy: Claude backup OFF (free models only; no ANTHROPIC_API_KEY passed)
-        run: python -u poster/website.py backfill --from "$IN_FROM"
+        run: python -u poster/website.py backfill --from "$IN_FROM" $IN_MISSING
