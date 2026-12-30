@@ -1,22 +1,35 @@
-05:27:43 SKIP RN-749 not this district's news (the headline names another district / town)
-05:27:43 SKIP RN-762 not this district's news (its place is in another district: அவிநாசி)
-05:27:43 story catch-up off (test run or post_stories false)
-05:27:43 Facebook catch-up trichy: RN-763 still waits (less than 60 min since the last Facebook post (urgent news waits this long too))
-05:27:45   youtube upload: trichy: waits (outside the upload hours)
-05:27:45 7 stories in the queue, ready to post: 5
-05:27:45   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
-05:27:45    RN-749 review= 'Auto' images= 11 spec= 644 pages= ['trichy'] links= '' '' age_h= 19.4 ready= False set_started= True
-05:27:45    RN-753 review= 'Auto' images= 98 spec= 775 pages= ['trichy'] links= '' '' age_h= 4.8 ready= True set_started= True
-05:27:45    RN-758 review= 'Auto' images= 98 spec= 591 pages= ['trichy'] links= '' '' age_h= 0.8 ready= True set_started= True
-05:27:45    RN-759 review= 'Auto' images= 98 spec= 733 pages= ['trichy'] links= '' '' age_h= 0.8 ready= True set_started= True
-05:27:45    RN-760 review= 'Auto' images= 98 spec= 740 pages= ['trichy'] links= '' '' age_h= 0.8 ready= True set_started= True
-05:27:45    RN-761 review= 'Auto' images= 98 spec= 622 pages= ['trichy'] links= '' '' age_h= 0.8 ready= True set_started= True
-05:27:45    RN-762 review= 'Auto' images= 292 spec= 624 pages= ['trichy'] links= '' '' age_h= 0.8 ready= False set_started= True
-05:27:47 publishing quota trichy: 16/50
-05:27:50 instagram duplicate check trichy: 50 recent posts read
-05:27:50    RN-753 waits: time shape: 5 news already went out 00:00-06:00 IST (at most 4 in that block - the crowded morning hours get fewer views); it waits for 06:00 and the evening
-05:27:50    RN-761 waits: time shape: 5 news already went out 00:00-06:00 IST (at most 4 in that block - the crowded morning hours get fewer views); it waits for 06:00 and the evening
-05:27:50    RN-759 waits: time shape: 5 news already went out 00:00-06:00 IST (at most 4 in that block - the crowded morning hours get fewer views); it waits for 06:00 and the evening
-05:27:50    RN-760 waits: time shape: 5 news already went out 00:00-06:00 IST (at most 4 in that block - the crowded morning hours get fewer views); it waits for 06:00 and the evening
-05:27:50    RN-758 waits: time shape: 5 news already went out 00:00-06:00 IST (at most 4 in that block - the crowded morning hours get fewer views); it waits for 06:00 and the evening
-05:27:50 nothing new to post now - the ready news is already on Instagram or waits for a limit
+picture library: the private copy is used
+imagegen: HTTPSConnectionPool(host='api.cloudflare.com', port=443): Read timed out. (read timeout=100)
+imagegen: pollinations 402: {"success":false,"error":{"message":"This request needs $0.0020 available. One balance must cover it. Complete a Quest (https://enter.pollinations.ai/quests?ref=agent_low_balance_quests) or top up (ht
+imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ..., 'finishReason': 'CONTENT_FILTERED'}]}
+imagegen: black-forest-labs/flux.2-klein-4b 502: {"type":"about:blank","title":"Bad Gateway","status":502,"detail":"Upstream request failed."}
+
+05:32:58 image attempt 1 failed: all image models failed: all image models failed: black-forest-labs/flux.2-klein-4b 502: {"type":"about:blank","title":"Bad Gateway","status
+imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ..., 'finishReason': 'CONTENT_FILTERED'}]}
+imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ...
+05:33:24 image attempt 2 failed: all image models failed: all image models failed: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': '
+05:34:04 image models failed for RN-764 all image models failed: all image models failed: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': '/9j/4AAQSkZJRgABAQAA - the reel is made without pictures
+05:34:10 SKIP RN-749 not this district's news (the headline names another district / town)
+05:34:11 SKIP RN-762 not this district's news (its place is in another district: அவிநாசி)
+05:34:11 story catch-up off (test run or post_stories false)
+05:34:11 Facebook catch-up trichy: RN-763 still waits (less than 60 min since the last Facebook post (urgent news waits this long too))
+05:34:12   youtube upload: trichy: waits (outside the upload hours)
+05:34:12 8 stories in the queue, ready to post: 6
+05:34:13   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
+05:34:13    RN-749 review= 'Auto' images= 11 spec= 644 pages= ['trichy'] links= '' '' age_h= 19.6 ready= False set_started= True
+05:34:13    RN-753 review= 'Auto' images= 98 spec= 775 pages= ['trichy'] links= '' '' age_h= 4.9 ready= True set_started= True
+05:34:13    RN-758 review= 'Auto' images= 98 spec= 591 pages= ['trichy'] links= '' '' age_h= 0.9 ready= True set_started= True
+05:34:13    RN-759 review= 'Auto' images= 98 spec= 733 pages= ['trichy'] links= '' '' age_h= 0.9 ready= True set_started= True
+05:34:13    RN-760 review= 'Auto' images= 98 spec= 740 pages= ['trichy'] links= '' '' age_h= 0.9 ready= True set_started= True
+05:34:13    RN-761 review= 'Auto' images= 98 spec= 622 pages= ['trichy'] links= '' '' age_h= 0.9 ready= True set_started= True
+05:34:13    RN-762 review= 'Auto' images= 292 spec= 624 pages= ['trichy'] links= '' '' age_h= 0.9 ready= False set_started= True
+05:34:13    RN-764 review= 'Auto' images= 11 spec= 805 pages= ['trichy'] links= '' '' age_h= 0.1 ready= True set_started= True
+05:34:14 publishing quota trichy: 16/50
+05:34:15 instagram duplicate check trichy: 50 recent posts read
+05:34:15    RN-753 waits: time shape: 5 news already went out 00:00-06:00 IST (at most 4 in that block - the crowded morning hours get fewer views); it waits for 06:00 and the evening
+05:34:15    RN-761 waits: time shape: 5 news already went out 00:00-06:00 IST (at most 4 in that block - the crowded morning hours get fewer views); it waits for 06:00 and the evening
+05:34:15    RN-759 waits: time shape: 5 news already went out 00:00-06:00 IST (at most 4 in that block - the crowded morning hours get fewer views); it waits for 06:00 and the evening
+05:34:15    RN-760 waits: time shape: 5 news already went out 00:00-06:00 IST (at most 4 in that block - the crowded morning hours get fewer views); it waits for 06:00 and the evening
+05:34:15    RN-758 waits: time shape: 5 news already went out 00:00-06:00 IST (at most 4 in that block - the crowded morning hours get fewer views); it waits for 06:00 and the evening
+05:34:15    RN-764 waits: time shape: 5 news already went out 00:00-06:00 IST (at most 4 in that block - the crowded morning hours get fewer views); it waits for 06:00 and the evening
+05:34:15 nothing new to post now - the ready news is already on Instagram or waits for a limit
