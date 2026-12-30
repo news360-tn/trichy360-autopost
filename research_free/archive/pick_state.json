@@ -96,7 +96,8 @@
    "power_cut": false,
    "suicide": false,
    "listed_at": "2026-12-30T20:34:12.026362+05:30",
-   "picked_at": "2026-12-30T20:38:09.502668+05:30"
+   "picked_at": "2026-12-30T20:38:09.502668+05:30",
+   "posted": true
   },
   "Cfaa6448": {
    "id": "Cfaa6448",
@@ -110,7 +111,8 @@
    "power_cut": false,
    "suicide": false,
    "listed_at": "2026-12-30T20:34:12.026362+05:30",
-   "picked_at": "2026-12-30T20:38:09.502670+05:30"
+   "picked_at": "2026-12-30T20:38:09.502670+05:30",
+   "refused": "not filed: duplicate after write"
   },
   "C140cc23": {
    "id": "C140cc23",
@@ -124,7 +126,8 @@
    "power_cut": false,
    "suicide": false,
    "listed_at": "2026-12-30T20:34:12.026362+05:30",
-   "picked_at": "2026-12-30T20:38:09.502672+05:30"
+   "picked_at": "2026-12-30T20:38:09.502672+05:30",
+   "posted": true
   }
  },
  "rounds": {
@@ -739,7 +742,10 @@
     "C140cc23",
     "C68f9308",
     "Cfaa6448"
-   ]
+   ],
+   "refused": {
+    "Cfaa6448": "not filed: duplicate after write"
+   }
   }
  },
  "retry": {},
