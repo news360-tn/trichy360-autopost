@@ -1,5 +1,5 @@
 {
- "note": "owner 29 Dec: the Instagram page news360.tn - statewide USEFUL news of Tamil Nadu only (government jobs and exams, government notices and schemes, school and college dates, rain alerts, special trains and buses, prices and bank rules, health notices). Posters only (1 to 3 pages by the news), Instagram only, 15 a day. Run by .github/workflows/statewide.yml from this repository; needs the GitHub secret IG_TOKEN_NEWS360TN. \"on\": false stops the page.",
+ "note": "owner 29 Dec: the Instagram page news360.tn - statewide USEFUL news of Tamil Nadu only (government jobs and exams, government notices and schemes, school and college dates, rain alerts, special trains and buses, prices and bank rules, health notices). Posters only (1 to 3 pages by the news), Instagram only, 15 a day. Run by .github/workflows/statewide.yml from this repository; needs the GitHub secret IG_TOKEN_NEWS360TN. \"on\": false stops the page. owner 30 Dec: \"reel\": true = the poster is posted as a reel, 5 seconds a page, with news music (poster/posterreel.py); false = as pictures.",
  "on": true,
  "key": "news360tn",
  "label": "News 360",
@@ -11,6 +11,7 @@
   "#TamilNadu",
   "#தமிழ்நாடு"
  ],
+ "reel": true,
  "news_on": true,
  "news_daily_max": 15,
  "daily_max": 15,

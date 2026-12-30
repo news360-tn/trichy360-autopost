@@ -1,5 +1,5 @@
 name: statewide
-# owner 29 Dec: news360.tn - statewide useful news (jobs, government notices, exams, rain, trains, prices) as posters, Instagram only, 15 a day
+# owner 29 Dec: news360.tn - statewide useful news (jobs, government notices, exams, rain, trains, prices) as poster reels (5 s a page, music), Instagram only, 15 a day
 # (poster/statewide.py, settings poster/statewide.json). Free models only, no paid key. Nothing is installed or posted until the secret IG_TOKEN_NEWS360TN is set.
 on:
   schedule:
@@ -57,7 +57,7 @@ jobs:
         if: steps.gate.outputs.live != '0'
         timeout-minutes: 10
         run: |
-          pip install -q --timeout 60 -r poster/requirements.txt googlenewsdecoder==0.2.2
+          pip install -q --timeout 60 -r poster/requirements.txt googlenewsdecoder==0.2.2 imageio-ffmpeg==0.6.0
           python -m playwright install chromium
           python -c "from playwright.sync_api import sync_playwright as s; p=s().start(); p.chromium.launch().close(); p.stop()" || sudo "$(command -v python)" -m playwright install-deps chromium
       - name: Find, write, draw and post one news
@@ -70,6 +70,7 @@ jobs:
           name: statewide-posters
           path: |
             out/statewide/**/*.jpg
+            out/statewide/**/*.mp4
             out/statewide/**/caption.txt
           retention-days: 3
           if-no-files-found: ignore

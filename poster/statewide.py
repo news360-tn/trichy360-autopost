@@ -1,6 +1,6 @@
 """owner 29 Dec: news360.tn - an Instagram page with STATEWIDE USEFUL news only: government jobs and exams, government notices and schemes,
 school and college dates, rain alerts, special trains and buses, prices and bank rules, health notices. Posters only (1 page for a simple news,
-else 2 or 3), 15 a day, Instagram only. No crime, no accident, no party politics, no news of one district only.
+else 2 or 3), sent out as a reel of 5 seconds a page with news music (posterreel.py; "reel": false = as pictures), 15 a day, Instagram only. No crime, no accident, no party politics, no news of one district only.
 
 It reuses what the other pages have, nothing parallel:
   finding    the papers' news sitemaps (research_free/sitemaps.py) + Google / Bing searches (statewide.json "searches")
@@ -9,7 +9,7 @@ It reuses what the other pages have, nothing parallel:
   writing    poster/pcnews.py write_story: short writer, validator, fact check, duplicate and freshness check
   poster     poster/newsposter.py + posterdesign.py; the picture: one made for the reels (library, cut to the poster), else a new one (free sources only),
              else the owner's topic picture
-  posting    Instagram API with Instagram login (secret IG_TOKEN_NEWS360TN); it takes a picture only as a public link, so it goes to R2 first
+  posting    Instagram API with Instagram login (secret IG_TOKEN_NEWS360TN); it takes a file only as a public link, so it goes to R2 first
 Settings: poster/statewide.json. Posted news: poster/pcpages_state/news360tn.json (never the same news twice).
 
   python poster/statewide.py live     # live=1 when the page is on and its secret is set
@@ -354,33 +354,50 @@ def _ready(cid, tok, wait=300):
         if s == "FINISHED":
             return cid
         if s in ("ERROR", "EXPIRED"):
-            raise RuntimeError(f"Instagram could not process the picture ({s})")
+            raise RuntimeError(f"Instagram could not process the post ({s})")
         time.sleep(5)
-    raise RuntimeError("Instagram still processing the picture after 5 minutes")
+    raise RuntimeError(f"Instagram still processing the post after {wait // 60} minutes")
+
+
+def _account(key, handle=""):
+    """(token, user id) of the account `handle` (default: this page)"""
+    tok = pcpages.ig_token(key)
+    pcpages.ig_token_days(key, tok)
+    me = pcpages._ig("GET", "me", tok, fields="user_id,username")
+    handle = handle or cfg()["handle"]
+    if str(me.get("username")) != handle:      # the token of another page saved by mistake must never post there
+        raise RuntimeError(f"access token of @{me.get('username')}, not of @{handle} - nothing posted")
+    return tok, me.get("user_id") or me.get("id")
+
+
+def _publish(uid, tok, cid):
+    """(media id, link)"""
+    mid = pcpages._ig("POST", f"{uid}/media_publish", tok, creation_id=cid)["id"]
+    try:
+        return mid, pcpages._ig("GET", mid, tok, fields="permalink").get("permalink") or ""
+    except Exception:
+        return mid, ""
+
+
+def post_reel(key, mp4, cap):
+    """(media id, link): the poster as a reel, in the Reels tab and in the feed; its cover is the first page"""
+    import r2host
+    tok, uid = _account(key)
+    cid = pcpages._ig("POST", f"{uid}/media", tok, media_type="REELS", video_url=r2host.put_file(mp4, "video", key), caption=cap, share_to_feed="true", thumb_offset="900")["id"]
+    return _publish(uid, tok, _ready(cid, tok, 600))
 
 
 def post_pictures(key, jpgs, cap, handle=""):
     """(media id, link): one picture, or 2-3 pictures as a carousel, with the Instagram-login token of the account `handle` (default: this page)"""
     import r2host
-    tok = pcpages.ig_token(key)
-    pcpages.ig_token_days(key, tok)
-    me = pcpages._ig("GET", "me", tok, fields="user_id,username")
-    uid = me.get("user_id") or me.get("id")
-    handle = handle or cfg()["handle"]
-    if str(me.get("username")) != handle:      # the token of another page saved by mistake must never post there
-        raise RuntimeError(f"access token of @{me.get('username')}, not of @{handle} - nothing posted")
+    tok, uid = _account(key, handle)
     urls = [r2host.put_file(j, "image", key) for j in jpgs]
     if len(urls) == 1:
         cid = _ready(pcpages._ig("POST", f"{uid}/media", tok, image_url=urls[0], caption=cap)["id"], tok)
     else:
         kids = [_ready(pcpages._ig("POST", f"{uid}/media", tok, image_url=u, is_carousel_item="true")["id"], tok) for u in urls]
         cid = _ready(pcpages._ig("POST", f"{uid}/media", tok, media_type="CAROUSEL", children=",".join(kids), caption=cap)["id"], tok)
-    mid = pcpages._ig("POST", f"{uid}/media_publish", tok, creation_id=cid)["id"]
-    try:
-        link = pcpages._ig("GET", mid, tok, fields="permalink").get("permalink") or ""
-    except Exception:
-        link = ""
-    return mid, link
+    return _publish(uid, tok, cid)
 
 
 # ---------------------------------------------------------------- the run
@@ -459,15 +476,22 @@ def run(c=None, dry=None, now=None):
             log("statewide: poster not made:", str(e)[:200])
             st.setdefault("news_tries", {})[it["key"]] = int((st.get("news_tries") or {}).get(it["key"]) or 0) + 1
             continue
-        cap = caption(c, row)
+        cap, mp4, track = caption(c, row), None, ""
+        if c.get("reel"):      # owner 30 Dec: the poster goes out as a reel, 5 seconds a page, with news music
+            try:
+                import posterreel
+                mp4, track = posterreel.make(jpgs, OUT / row["story_id"] / "reel.mp4", [r["track"] for r in st.get("news") or [] if r.get("track")], row["story_id"])
+                log(f"statewide: reel of {len(jpgs)} page(s), music {track}")
+            except Exception as e:
+                log("statewide: reel not made - the pictures are posted:", str(e)[:200])
         if dry:
             (OUT / row["story_id"] / "caption.txt").write_text(cap, encoding="utf-8")
-            log(f"statewide: DRY - nothing posted: {jpgs}")
+            log(f"statewide: DRY - nothing posted: {mp4 or jpgs}")
             return 1
-        rec = {"story": row["story_id"], "kind": it["kind"], "score": it["useful"], "headline": row["headline_ta"], "source": art["url"], "reel_script": row["reel_script"], "pages": len(jpgs), "design": row.get("design") or "",
+        rec = {"story": row["story_id"], "kind": it["kind"], "score": it["useful"], "headline": row["headline_ta"], "source": art["url"], "reel_script": row["reel_script"], "pages": len(jpgs), "track": track, "design": row.get("design") or "",
                "at": pcpages.now_ist().isoformat(timespec="seconds"), "ig": "", "fb": "", "errors": []}
         try:
-            mid, link = post_pictures(key, jpgs, cap)
+            mid, link = post_reel(key, mp4, cap) if mp4 else post_pictures(key, jpgs, cap)
         except Exception as e:
             log("statewide: not posted to Instagram:", str(e)[:250])
             if not pcpages.token_problem(e):
