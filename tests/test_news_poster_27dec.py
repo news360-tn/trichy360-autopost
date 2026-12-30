@@ -61,12 +61,9 @@ def test_every_point_is_on_a_page():
         assert [p for x in parts for p in x] == pts
 
 
-def test_every_picture_name_exists():
-    names = {k for k, _ in np.ICON} | {"mega", "check", "star"}
-    for v in np.SCENE.values():
-        names |= {x for x in v[3:6] if x} | set(v[6])
-    assert not [n for n in names if not (np.ICONS / f"{n}.png").exists()]
-    assert np.FONT.exists() and (np.ICONS / "LICENSE").exists()
+def test_the_font_and_every_subject_exist():
+    import posterdesign as pd
+    assert np.FONT.exists() and {k for k, _ in np.SCENES} | set(np.TOPIC_SCENE.values()) <= set(pd.SUBJECT)
 
 
 def test_which_news_is_a_poster(monkeypatch):
@@ -168,8 +165,6 @@ def test_the_look_follows_the_news():
                    ("விவசாயிகள் கோரிக்கை: நீர் திறக்க வேண்டும்", CAP.replace("ரூ.23.5 கோடி", "பெரிய"))):
         looks[np.content(h, cap)["layout"]] = h
     assert len(looks) >= 2 and set(looks) <= set(pd.LAYOUTS)
-    # our own colours, the navy of the owner's sample, and since 29 Dec the colours of the subjects (test_poster_designs_29dec.py)
-    assert {"red", "yellow", "white", "dark", "navy"} <= set(pd.SCHEMES) and set(pd.ONE_PAGE) <= set(pd.SCHEMES)
 
 
 def test_a_poster_is_recorded_like_a_reel_and_never_posted_twice():

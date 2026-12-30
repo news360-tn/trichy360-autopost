@@ -364,7 +364,8 @@ def formats_today(page, now=None):
 def poster_format(row):
     """owner 28 Dec (30 news a day: 15-20 reels, the rest posters): True when this news goes out as a 1-4 page poster instead of a reel - not a power
     cut / urgent / must-see news, not one the owner started or chose a format for, no death / arrest / accident; of the others the news this page's
-    viewers are likely to watch stay reels (newsposter.wanted). In the Sheet it is recorded like a reel, so nothing is ever posted twice."""
+    viewers are likely to watch stay reels (newsposter.decide). In the Sheet it is recorded like a reel, so nothing is ever posted twice."""
+    _POSTER["why"] = ""      # owner 30 Dec: the reason of the choice stands in the log of every post
     if not newsposter.on(CONFIG) or MANUAL or any(p not in newsposter.pages(CONFIG) for p in pages_of(row)):
         return False
     try:
@@ -374,24 +375,25 @@ def poster_format(row):
             sys.path.insert(0, str(ROOT / "research_free"))
         import learned
         head = newsposter.no_drug_slogan(str(row.get("headline_ta") or ""))      # an awareness event is no drug crime (RN-727)
-        if blocked or newsposter.sensitive(head):
-            return False
-        score, cut = poster_cut()
-        return newsposter.wanted(head, learned.topic(head), CONFIG, score=score(head) if score else None, cut=cut, today=formats_today(pages_of(row)[0]))
+        always = blocked or newsposter.sensitive(head)
+        score, cut = (None, None) if always else poster_cut()
+        poster, _POSTER["why"] = newsposter.decide(head, learned.topic(head), CONFIG, blocked=always, score=score(head) if score else None, cut=cut,
+                                                   today=(0, 0) if always else formats_today(pages_of(row)[0]))
+        return poster
     except Exception as e:
         log("poster choice not made (a reel is made):", str(e)[:120])
         return False
 
 
 def poster_picture(row, work):
-    """the poster's news picture: the first picture of the row (library / free AI / the owner's), as a file; None = the drawn scene is used"""
+    """the poster's news picture: the first picture of the row (library / free AI / the owner's), as a file; None = a picture of the topic, else a design without a photo"""
     try:
         if (json.loads(row.get("images") or "[]") or ["NOIMAGE"])[0] == "NOIMAGE":
             return None, False
         files = fetch_images(row, work)
         return (files[0], ai_pictures(row, files[:1])) if files else (None, False)
     except Exception as e:
-        log("poster picture not read, its scene is drawn:", str(e)[:120])
+        log("poster picture not read:", str(e)[:120])
         return None, False
 
 
@@ -439,7 +441,12 @@ def make_poster(row, spec, caption, work):
         c = newsposter.content(head, caption, str(spec.get("loc") or ""), newsposter.date_of(caption, str(spec.get("date") or "")) or chip_date(row),
                                str(row.get("story_id") or ""), str(spec.get("cat") or ""), learned.topic(head), ask, page=PAGE, paper=poster_paper(row))
         pic, ai = poster_picture(row, work)
-        if not pic:      # owner 29 Dec: his own topic pictures instead of the drawn scene
+        if pic and not DRY:      # owner 30 Dec: also a picture made when the news was collected must show this news; a wrong one is worse than none
+            import imagegen
+            if not imagegen.matches(Path(pic).read_bytes(), str(row.get("headline_en") or ""), poster=True):
+                log("poster: the picture does not show this news - not used")
+                pic = None
+        if not pic:      # owner 29 Dec: his own topic pictures when the news has none
             pic, ai = newsposter.topic_picture(head, row.get("story_id"), work), True
         if pic:
             c["pic"], c["oy"] = newsposter.photo(pic)
@@ -447,7 +454,7 @@ def make_poster(row, spec, caption, work):
         c["recent"] = recent_designs()
         jpgs = newsposter.render(c, work / "poster")
         LAST_DESIGN.update(story=str(row.get("story_id") or ""), design=c.get("design") or "")
-        log(f"poster made: {len(jpgs)} page(s), {len(c['points'])} key points, text from {c['how']}, look {c['layout']} ({c.get('design') or '-'}), {'news picture' if pic else 'drawn scene ' + c['scene']}")
+        log(f"poster made: {len(jpgs)} page(s), {len(c['points'])} key points, text from {c['how']}, look {c['layout']} ({c.get('design') or '-'}), {'with a picture' if pic else 'no photo'}")
         return jpgs
     except Exception as e:
         log("poster not made - the usual reel is made:", str(e)[:250])
@@ -4119,6 +4126,8 @@ def run_story_page(row, page):
     global PROMO_NOW
     PROMO_NOW = None
     as_poster = poster_format(row) and LABEL[PAGE] not in (row.get("reel_link") or "")      # owner 27 Dec
+    if _POSTER.get("why"):
+        log(f"format: {'poster' if as_poster else 'reel'} - {_POSTER['why']}")
     try:      # owner 20 Nov: an APPROVED promotion for this page today puts its ad on this reel (no hub / no promotion: nothing changes)
         import promo
         PROMO_NOW = promo.active_for(PAGE, priority=promo.safe_bool(is_priority_news, row))      # owner 28 Nov: a backend campaign may be for normal / priority news only
@@ -4842,7 +4851,7 @@ def auto_images():
     poster_news = set()
     for r in pend:
         if newsposter.on(CONFIG) and poster_format(dict(r, **{k: v for k, v in (full.get(r.get("story_id")) or {}).items() if v not in (None, "")})):
-            poster_news.add(r.get("story_id"))      # owner 28 Dec: a poster shows ONE picture (library or a free service, never a paid one); without one its scene is drawn
+            poster_news.add(r.get("story_id"))      # owner 28 Dec: a poster shows ONE picture (library or a free service, never a paid one); without one a picture of its topic or a design without a photo is used
         if owner_powercut_pictures(r):      # owner 13 Dec: a power cut gets the owner's own pictures, no AI picture is made
             continue
         prompts = [p.strip() for p in str(r.get("prompts", "")).split("\n---\n") if p.strip()][:int((CONFIG.get("free_images") or {}).get("pictures_per_reel", 1))]      # owner 30 Oct: 2 per reel
@@ -4929,8 +4938,10 @@ def auto_images():
                             time.sleep(20 * (attempt + 1))
                             continue
                         data = cand
-                        if imagegen.matches(cand, r.get("headline_en") or ""):
+                        if imagegen.matches(cand, r.get("headline_en") or "", poster=as_poster):
                             break
+                        if as_poster:      # owner 30 Dec: a poster stands still, a wrong picture is seen at once (a smiling woman on a water shortage): better none
+                            data, last_err = None, "no picture shows this news"
                         log("picture does not match the news, generating again:", sid, k)
                     if data is None:
                         if urls:      # owner 30 Oct: the cover (and any picture already made) is kept - only the extra picture is missing

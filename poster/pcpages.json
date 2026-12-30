@@ -399,6 +399,13 @@
   "facebook": false,
   "limit_note": "owner 24 Dec: these pages post to Instagram only (facebook false; YouTube is never used), at most daily_max (10) posts a day in all - power cuts and news together. A power cut goes first and still posts when the 10 are used; only the news stop.",
   "news_note": "owner 28 Dec: 15 news a day per page (one slot every 64 minutes from 06:00 to 22:00, at least 40 minutes apart; the job runs every ~35 minutes); daily_max 20 = news and power cuts together; news_local = plain local news too, after every important one. Earlier: owner 23 Dec: raised to at most 10 news a day per page (slots every ~96 min, 80 min gap). owner 22 Dec: the three pages also post IMPORTANT district news (poster/pcnews.py) - start small, raise news_daily_max slowly (a lot of posts at once on a new page looks like a bot and gets restricted). Power cuts count in the day's 10 (owner 24 Dec). News go out between news_from_hour and news_to_hour (IST), at least news_gap_min minutes apart. Facebook (cuts + news together) is held to fb_daily_max a day; YouTube is never used for these pages.",
+  "news_poster": {
+    "note": "owner 30 Dec: Madurai, Ranipet and Kallakurichi post posters too, with the rule and the look of the other pages (poster/newsposter.py decide): crime, accident, death and urgent news are always reels, of the rest the news people watch most. Of 15 news a day at most 10 reels and 7 posters.",
+    "on": true,
+    "reel_max": 10,
+    "poster_max": 7,
+    "reel_share": 0.57
+  },
   "news_on": true,
   "news_daily_max": 15,
   "news_local": true,

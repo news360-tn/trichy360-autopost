@@ -31,7 +31,7 @@ def run(monkeypatch, tmp_path, ready, prompts="a scene", fail=(), match=lambda n
             raise RuntimeError("all image models failed")
         return jpeg("blue")
     monkeypatch.setattr(imagegen, "generate", generate)
-    monkeypatch.setattr(imagegen, "matches", lambda data, headline: match(len(made)))
+    monkeypatch.setattr(imagegen, "matches", lambda data, headline, **k: match(len(made)))
     row = {"story_id": "KALLAKURICHI-NW-202612261200-0001", "headline_ta": "x", "headline_en": "y"}
     out = pcnews.pictures(row, {"prompts": prompts}, tmp_path / "w")
     n = len(prompts.split("\n---\n"))

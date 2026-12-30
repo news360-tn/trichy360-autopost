@@ -23,7 +23,7 @@ def draw(points, tmp_path, monkeypatch=None):
         pytest.skip("no browser here")
     page = sorted(pd.PAGES)[0]
     page = next((k for k in pd.PAGES if (ROOT / "kit" / f"logo_{k}.png").exists()), page)
-    c = dict(page=page, n=3, head="அரசுப் பள்ளிகளில் முன்னாள் மாணவர் தினம்", place="", date="29 டிசம்பர் 2026", points=points, scene=sorted(np.SCENE)[0], layout=sorted(pd.LAYOUTS)[0], sub="", facts=[], paper="", cat="")
+    c = dict(page=page, n=3, head="அரசுப் பள்ளிகளில் முன்னாள் மாணவர் தினம்", place="", date="29 டிசம்பர் 2026", points=points, scene="school", layout=sorted(pd.LAYOUTS)[0], sub="", facts=[], paper="", cat="")
     jpgs = np.render(c, tmp_path)
     import html, re
     text = html.unescape(re.sub(r"<[^>]+>", "", (tmp_path / "poster.html").read_text(encoding="utf-8").split("</style>", 1)[1]))
@@ -50,7 +50,7 @@ def test_too_much_text_goes_to_two_or_three_pages_and_none_is_lost(tmp_path):
 
 def test_a_cut_line_is_never_accepted():
     assert "text cut off" in pd.FIT and "grid-auto-rows:max-content" in pd.CSS
-    assert "overflow:hidden" not in pd.CSS.split(".rows.duo .row{", 1)[1].split("}", 1)[0]
+    assert not [x for x in pd.CSS.split("}") if "overflow:hidden" in x and any(w in x.split("{")[0] for w in (".row", ".tx", ".hd", ".fc", ".fg"))]      # only pictures and the page itself cut
 
 
 def test_a_list_number_stays_with_its_line():

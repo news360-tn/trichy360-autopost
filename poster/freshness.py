@@ -59,9 +59,16 @@ def dates_in(text, year):
             out.append((int(m.group(di)), _mon_en(m.group(mi))))
     tamil_mon = "|".join(sorted(list(TA_FULL) + list(TA_ABB), key=len, reverse=True))
     tam = {**TA_ABB, **TA_FULL}
-    for m in re.finditer(r"(\d{1,2})\s*-?\s*(%s)\.?(?![஀-௿])" % tamil_mon, text):
+    def word(m, mon, dot):
+        """owner 30 Dec: 'ஆக' beside a number is mostly the word 'as' ('முட்டை விலை ரூ.6-ஆக' was read as 6 August, the news was thrown away): a month only with its dot, never after a price"""
+        return mon == "ஆக" and (not dot or bool(re.search(r"(?:ரூ\.?|₹|\d[.,]?)\s*$", text[:m.start()])))
+    for m in re.finditer(r"(\d{1,2})\s*-?\s*(%s)(\.?)(?![஀-௿])" % tamil_mon, text):
+        if word(m, m.group(2), m.group(3)):
+            continue
         out.append((int(m.group(1)), tam[m.group(2)]))
     for m in re.finditer(r"(%s)\.?\s*-?\s*(\d{1,2})(?!\d)" % tamil_mon, text):
+        if m.group(1) == "ஆக" and not m.group(0).startswith("ஆக."):
+            continue
         out.append((int(m.group(2)), tam[m.group(1)]))
         cur = int(m.group(2))      # owner 13 Dec (RN-1181): 'டிசம்பர் 14, 15' / 'டிச.14 மற்றும் 15' - the next days of a cut of several days
         rest = text[m.end():]

@@ -110,7 +110,7 @@ def library(monkeypatch, tmp_path):
 
 
 def test_the_poster_takes_a_picture_of_the_reels_first(library, monkeypatch, tmp_path):
-    monkeypatch.setattr(pcnews, "new_picture", lambda *a: b"new")
+    monkeypatch.setattr(pcnews, "new_picture", lambda *a, **k: b"new")
     ration, jobs, other = ({"headline_ta": h, "headline_en": "x", "story_id": "TN-1"} for h in ("ரேஷன் கடைகளில் பொங்கல் பரிசு", "டிஎன்பிஎஸ்சி அறிவிப்பு: 500 இடங்கள்", "வாக்காளர் பட்டியல் வெளியீடு"))
     story = {"prompts": "A clear photo of an office in Tamil Nadu"}
     assert S.picture(ration, story, tmp_path / "a", "govt").read_bytes() == b"ration_1.jpg"
@@ -121,7 +121,7 @@ def test_the_poster_takes_a_picture_of_the_reels_first(library, monkeypatch, tmp
 
 
 def test_a_reel_picture_that_does_not_suit_or_a_dead_library_never_stops_the_poster(library, monkeypatch, tmp_path):
-    monkeypatch.setattr(pcnews, "new_picture", lambda *a: b"new")
+    monkeypatch.setattr(pcnews, "new_picture", lambda *a, **k: b"new")
     row, story = {"headline_ta": "ரேஷன் கடைகளில் பொங்கல் பரிசு", "headline_en": "x", "story_id": "TN-1"}, {"prompts": "A clear photo"}
     monkeypatch.setattr(library, "scores", lambda thumbs, *a: [60 for _ in thumbs])
     assert S.picture(row, story, tmp_path / "a", "govt").read_bytes() == b"new"
@@ -135,7 +135,7 @@ def test_a_reel_picture_that_does_not_suit_or_a_dead_library_never_stops_the_pos
 def test_every_kind_has_a_topic_picture_and_the_caption_does_not_ask_for_a_town(monkeypatch, tmp_path):
     import newsposter
 
-    def none(*a):
+    def none(*a, **k):
         raise RuntimeError("no free picture service answered")
     monkeypatch.setattr(pcnews, "new_picture", none)
     monkeypatch.setattr(S, "reel_picture", lambda *a: ("", None))

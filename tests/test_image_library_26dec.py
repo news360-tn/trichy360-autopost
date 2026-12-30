@@ -166,7 +166,7 @@ def make(monkeypatch, plan):
     monkeypatch.setattr(collect, "pictures_per_reel", lambda: 3, raising=False)
     monkeypatch.setattr(collect, "_upload_image", lambda b: "https://cdn.example/" + b.decode("latin1").strip("\xff\xd8\xd9") + ".jpg")
     monkeypatch.setattr(imagegen, "generate", lambda pr, **k: made.append(pr[-1]) or ("new" + pr[-1]).encode())
-    monkeypatch.setattr(imagegen, "matches", lambda *a: True)
+    monkeypatch.setattr(imagegen, "matches", lambda *a, **k: True)
     monkeypatch.setattr(imagelib, "plan", plan)
     collect.IMG_DOWN[0] = False
     collect.IMG_SPENT[0] = 0.0
@@ -197,7 +197,7 @@ def test_the_posting_job_mixes_library_and_new(lib, monkeypatch):
     monkeypatch.setattr(post, "wide_news", lambda r, full: False)
     monkeypatch.setattr(post, "upload", lambda f, kind: "https://cdn.example/" + Path(f).read_bytes().decode() + ".jpg")
     monkeypatch.setattr(imagegen, "generate", lambda pr, **k: made.append(pr) or ("new" + pr).encode())
-    monkeypatch.setattr(imagegen, "matches", lambda *a: True)
+    monkeypatch.setattr(imagegen, "matches", lambda *a, **k: True)
     monkeypatch.setattr(imagelib, "plan", lambda *a, **k: {2: ("market_1.jpg", b"ready")})
     monkeypatch.setitem(post.CONFIG, "free_images", {"pictures_per_reel": 3})
     post.auto_images()

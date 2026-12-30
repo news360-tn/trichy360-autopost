@@ -12,6 +12,8 @@ It reuses the Trichy pipeline, nothing parallel:
              re-labelled for the page
   picture    research_free/imagegen.py (free sources only), else the designed plain background
   reel       poster/pcpages.make_reel -> poster/post.py render_reel -> reel/reel4.py (whatever design reel4 has is used automatically)
+  poster     owner 30 Dec: a part of the news is a poster of 1-3 pages, not a reel - the same rule (newsposter.decide) and look (posterdesign.py) as on the other pages; switch
+             and limits: "news_poster" in pcpages.json. A poster that cannot be made well becomes the usual reel
   posting    poster/pcpages.post_instagram (+ Facebook inside the 10-a-day hard maximum, never YouTube)
 The posted news is kept in poster/pcpages_state/<page>.json under "news" (a list apart from the power cuts, so the cuts' own counts and
 gaps are untouched). Instagram insights of these reels are read nightly by poster/insights.py collect_pcpages (page = the page key).
@@ -706,18 +708,23 @@ def write_story(key, p, art, rows):
 PICTURES = 3      # owner 27 Dec: 3 pictures in a reel, as on the other pages (was 1)
 
 
-def new_picture(scene, headline, k):
-    """one new picture of a scene (FREE sources only); one that does not show the news is made once more, as on the other pages"""
+def new_picture(scene, headline, k, poster=False):
+    """one new picture of a scene (FREE sources only); one that does not show the news is made once more, as on the other pages.
+    owner 30 Dec: a poster takes no picture that does not show its news (ValueError)"""
     import collect
     import imagegen
 
     def make(attempt):
         return imagegen.generate((collect.STYLE + scene)[:1800], seed=(int(time.time()) + 7 * k + 13 * attempt) % 10 ** 6, free_only=True)
     data = make(0)
-    if not imagegen.matches(data, headline):
+    if not imagegen.matches(data, headline, poster=poster):
         try:
             data = make(1)
+            if poster and not imagegen.matches(data, headline, poster=True):
+                raise ValueError("two pictures did not show the news")
         except Exception as e:
+            if poster:
+                raise
             log(f"news: picture {k + 1} not made a second time, the first one is used:", str(e)[:120])
     return data
 
@@ -766,6 +773,103 @@ def news_row(key, p, story, art, kind, score):
             "category": story.get("category") or "", "location": story.get("location") or "", "reel_script": story["reel_script"],
             "caption": story["caption"], "slides_spec": story["slides_spec"], "source": art["url"], "source_name": art.get("source") or "",
             "published": art.get("published") or "", "researched": pcpages.now_ist().isoformat(timespec="seconds"), "_kind": kind, "_score": score}
+
+
+# ---------------------------------------------------------------- reel or poster (owner 30 Dec: posters on these three pages too, the same rule and look as the other pages)
+_CUT = {}
+
+
+def poster_cut(key, c):
+    """(score of a headline, the score from which a news is a reel): the shared score of the district pages against this page's own measured news (25 or more; Madurai's
+    news score lower than Ranipet's), else the news of the three pages together. (None, None) = not measured: newsposter goes by the topic"""
+    if key not in _CUT:
+        score = cut = None
+        try:
+            import learned
+            import newsposter
+            data = learned.load()
+            hist = json.loads((HERE / "insights" / "history.json").read_text(encoding="utf-8"))
+            news = [r for r in hist.values() if r.get("page") in c["pages"] and r.get("pc_kind") != "power_cut"]
+            share = float((c.get("news_poster") or {}).get("reel_share", .57))
+            if learned.news_score("மின்தடை", data)[0] is not None:
+                score = lambda h: learned.news_score(h, data)[0]      # noqa: E731
+                cut = newsposter.cut_score([r for r in news if r.get("page") == key], score, learned.topic, share, least=25)
+                if cut is None:
+                    cut = newsposter.cut_score(news, score, learned.topic, share)
+        except Exception as e:
+            log("the learned score is not read (posters by topic):", str(e)[:120])
+        _CUT[key] = (score, cut)
+    return _CUT[key]
+
+
+def poster_format(key, c, row, st, now):
+    """(is this news a poster?, why) - newsposter.decide with the switch and the day's limits of pcpages.json "news_poster" """
+    try:
+        import learned
+        import newsposter
+        head = newsposter.no_drug_slogan(row["headline_ta"])
+        today = [r for r in news_rows(st) if str(r.get("at") or "")[:10] == now.date().isoformat()]
+        posters = sum(1 for r in today if r.get("format") == "poster")
+        score, cut = poster_cut(key, c)
+        return newsposter.decide(head, learned.topic(head), {"news_poster": c.get("news_poster") or {}}, blocked=learned.urgent_topic(head), score=score(head) if score else None, cut=cut,
+                                 today=(len(today) - posters, posters))
+    except Exception as e:
+        return False, "the choice could not be made: " + str(e)[:120]
+
+
+def poster_picture(row, story, work):
+    """one picture for a poster: a ready one of the library that shows this news, else a new one (free sources), else the owner's picture of the topic; None = no photo"""
+    import imagelib
+    import newsposter
+    scene = next((s.strip() for s in str(story.get("prompts") or "").split("\n---\n") if s.strip()), "")
+    page = row["story_id"].split("-")[0] + " 360"
+    try:
+        name, data = (imagelib.plan(row["headline_ta"], row.get("headline_en"), page, 1, cover=True) or {}).get(0) or ("", None)
+        if data is None:
+            if not scene:
+                raise ValueError("the writer gave no scene")
+            data = new_picture(scene, row.get("headline_en") or "", 0, poster=True)
+        work.mkdir(parents=True, exist_ok=True)
+        f = work / "poster_picture.png"
+        f.write_bytes(data)
+        if name:
+            imagelib.mark(name, page)
+        return f
+    except Exception as e:
+        log("news poster: no new picture, the topic picture is used:", str(e)[:150])
+        return newsposter.topic_picture(row["headline_ta"], row["story_id"], work)
+
+
+def make_poster(key, p, row, story, work, st):
+    """[jpg, ...] 1 to 3 pages; [] = it cannot be made well (the usual reel is made)"""
+    try:
+        import learned
+        import newsposter
+        import post
+        ask = None
+        if os.environ.get("GEMINI_API_KEY"):
+            import llm
+            ask = lambda s, u: llm.ask_json(s, u, light=True)      # noqa: E731
+        d = newsposter.content(row["headline_ta"], row["caption"], str(row.get("location") or "").split(",")[0].strip() or p["district_ta"], newsposter.date_of(row["caption"]) or post.chip_date(row),
+                               row["story_id"][-4:], row["category"], learned.topic(row["headline_ta"]), ask, page=key, paper=post.poster_paper(row))
+        pic = poster_picture(row, story, work)
+        if pic:
+            d["pic"], d["oy"] = newsposter.photo(pic)
+            d["ai"] = True
+        d["recent"] = [r["design"] for r in reversed(news_rows(st)) if r.get("design")][:4]      # not the same design again
+        jpgs = newsposter.render(d, work / "poster")
+        row["design"] = d.get("design") or ""
+        log(f"{key}: poster of {len(jpgs)} page(s), {len(d['points'])} points, text from {d['how']}, look {row['design']}, {'with a picture' if pic else 'no photo'}")
+        return jpgs
+    except Exception as e:
+        log(f"{key}: poster not made - the usual reel is made: {str(e)[:200]}")
+        return []
+
+
+def post_poster(key, jpgs, cap):
+    import posterdesign
+    import statewide
+    return statewide.post_pictures(key, jpgs, cap, posterdesign.PAGES[key][1])
 
 
 def news_caption(p, row):
@@ -820,25 +924,28 @@ def run_news(key, p, c=None, dry=None, now=None, st=None):
             pcpages.save_state(key, st)
             continue
         row = news_row(key, p, story, art, kind, s)
+        as_poster, why = poster_format(key, c, row, st, now)
+        log(f"{key}: format {'poster' if as_poster else 'reel'} - {why}")
         try:
-            import post
-            work = pcpages.OUT / row["story_id"]
-            images = pictures(row, story, work)
-            mp4 = pcpages.make_reel(key, p, row, images=images)
+            work, mp4 = pcpages.OUT / row["story_id"], None
+            jpgs = make_poster(key, p, row, story, work, st) if as_poster and (dry or pcpages.ig_token(key)) else []
+            if not jpgs:
+                images = pictures(row, story, work)
+                mp4 = pcpages.make_reel(key, p, row, images=images)
         except Exception as e:
             log(f"{key}: news reel not made: {str(e)[:200]}")
             st.setdefault("news_tries", {})[u] = int((st.get("news_tries") or {}).get(u) or 0) + 1
             pcpages.save_state(key, st)
             continue
         if dry:
-            log(f"{key}: DRY - news reel made, nothing posted: {mp4}")
+            log(f"{key}: DRY - news {'poster' if jpgs else 'reel'} made, nothing posted: {jpgs or mp4}")
             return 1
         cap = news_caption(p, row)
         rec = {"story": row["story_id"], "kind": kind, "score": s, "headline": row["headline_ta"], "source": u, "reel_script": row["reel_script"],
                "at": now.isoformat(timespec="seconds"),
-               "ig": "", "fb": "", "errors": []}
+               "ig": "", "fb": "", "errors": [], **({"format": "poster", "pages": len(jpgs), "design": row.get("design") or ""} if jpgs else {})}
         try:
-            mid, link = pcpages.post_instagram(key, mp4, cap)
+            mid, link = post_poster(key, jpgs, cap) if jpgs else pcpages.post_instagram(key, mp4, cap)
             rec["ig"] = link or mid
             log(f"{key}: news posted to Instagram {rec['ig']}")
             pcpages.first_comment(key, mid, row)      # owner 26 Dec: source, date, link and the line for its kind of news
@@ -846,7 +953,7 @@ def run_news(key, p, c=None, dry=None, now=None, st=None):
             rec["errors"].append("instagram: " + str(e)[:200])
             log(f"{key}: news not posted to Instagram: {str(e)[:200]}")
         try:
-            if pcpages.facebook_on(key, c) and pcpages.fb_room(st, c, now.date()) > 0:      # Facebook only inside the 10-a-day hard maximum (cuts + news)
+            if mp4 and pcpages.facebook_on(key, c) and pcpages.fb_room(st, c, now.date()) > 0:      # Facebook only inside the 10-a-day hard maximum (cuts + news)
                 vid, link = pcpages.post_facebook(key, mp4, cap)
                 rec["fb"] = link or vid
         except Exception as e:

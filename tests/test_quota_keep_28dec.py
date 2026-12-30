@@ -37,27 +37,24 @@ def test_a_date_stays_on_one_line():
         assert " ".join(ls) == h and not any(re.search(rf"{newsposter.MONTH}$", x) for x in ls[:-1]), ls
 
 
-def test_the_sticker_stays_inside_its_round_line():
+def test_the_numbers_stay_inside_their_boxes():
+    """2 or 3 numbers side by side, or THE number alone: never cut, never wider than the box, still big"""
     pw = pytest.importorskip("playwright.sync_api")
     exe = os.environ.get("CHROME_PATH") or next(iter(glob.glob(os.path.expanduser("~/.cache/ms-playwright/chromium_headless_shell-*/*/chrome-headless-shell"))), None)
-    cases = [("40ம் ஆண்டு", "மண்டல பூஜை"), ("170 பணியிடங்கள்", "இன்றே கடைசி நாள்"), ("ரூ.23.5 கோடி", "புதிய பாலம்"), ("90%", "")]
+    cases = [[("ரூ.23.5 கோடி", "புதிய பாலம்")], [("ரூ.2,545", "சன்ன ரகம்"), ("ரூ.2,500", "பொது ரகம்")], [("1,25,000 கன அடி", "மேட்டூர் அணை"), ("12.3 அடி", "சோலையாறு அணை"), ("7.25 அடி", "ஆழியாறு அணை")]]
     with pw.sync_playwright() as p:
         try:
             b = p.chromium.launch(**({"executable_path": exe} if exe else {}))
         except Exception:
             pytest.skip("no browser here")
         pg = b.new_page()
-        for value, label in cases:
-            pg.set_content(f"<style>{newsposter_css()}</style><div class='p' data-k='1' data-need='1'>{posterdesign.burst(value, label, 0)}<div class='rows'></div></div>")
-            pg.evaluate(posterdesign.FIT)
-            out = pg.evaluate("""()=>{const q=document.querySelector('.burst>div');return [...q.children].map(b=>{const a=q.offsetTop+b.offsetTop-134,e=a+b.offsetHeight;return [b.textContent,b.offsetWidth/2,Math.max(Math.abs(a),Math.abs(e)),parseFloat(getComputedStyle(b).fontSize)]})}""")
-            assert out[0][3] >= 50 and all(w <= 97 for _, w, _, _ in out), out
-            assert out[0][0] in ("40ம்", "170", "ரூ.23.5", "90%"), out
+        for figs in cases:
+            c = {"head": "செய்தி", "figures": figs if len(figs) > 1 else [], "badge": figs[0]}
+            pg.set_content(f"<style>{posterdesign.CSS % 'data:,'}</style><div class='p paper' data-k='1' data-need='1' style='{posterdesign._style('farm-paper')}'>{posterdesign._figures(c)}<div class='rows'></div></div>")
+            assert pg.evaluate(posterdesign.FIT) == []
+            out = pg.evaluate("()=>[...document.querySelectorAll('.fg')].map(f=>[f.querySelector('b').textContent,f.scrollWidth<=f.clientWidth+1,parseFloat(getComputedStyle(f.querySelector('b')).fontSize)])")
+            assert [x[0] for x in out] == [v for v, _ in figs] and all(ok and size >= 34 for _, ok, size in out), out
         b.close()
-
-
-def newsposter_css():
-    return posterdesign.CSS % "data:," if "%s" in posterdesign.CSS else posterdesign.CSS
 
 
 def test_a_closed_picture_model_is_left_and_the_new_one_is_asked(monkeypatch):

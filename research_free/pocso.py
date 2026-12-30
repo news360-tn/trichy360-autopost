@@ -189,6 +189,21 @@ _NOT_PERSON = re.compile(r"^(?:வார்டு|பிரிவு|எண்|�
                          r"பள்ளி|பெண்|இளைஞ|வாலிப|தங்கை|தம்பி|அக்கா|அண்ணன்|சிறார்|இவர்|அவர்|ஆகிய|மற்றும்|போலீ|ஒருவ|நபர்)")
 
 
+# owner 30 Dec: Dinamalar writes the age bare: 'தேவேந்திரன் மகள் நஷ்மிதா, 20; கடந்த ...' - never a list of numbers ('12, 14') or an amount ('12.5', '5 லட்சம்')
+_AGED_BARE = re.compile(rf"([{_TA}]{{3,}})\s*,\s*(\d{{1,2}})(?=\s*[;,.)]|\s+(?:ஆகிய|என்ற|என்ப|என்கிற|இவர|எனத் தெரிய))(?!\s*[,.]\s*\d)")
+_CHILD_OF = re.compile(r"(?:மகன்|மகள்|பேரன்|பேத்தி|தம்பி|தங்கை|மாணவன்|மாணவி|மாணவர்|சிறுவன்|சிறுமி)\s+$")
+
+
+def _bare_ages(text):
+    """the names with a bare age under 18: 'சேகர் மகன் அருண், 16;'"""
+    out = []
+    for m in _AGED_BARE.finditer(text):
+        known = given_name(m.group(1))
+        if 0 < int(m.group(2)) < 18 and not _NOT_PERSON.match(m.group(1)) and (known or _CHILD_OF.search(text[max(0, m.start() - 25):m.start()])):
+            out.append(known or m.group(1))
+    return out
+
+
 def _listed_or_adult(name, text, end):
     """'சுரேஷ், 17 வயது சிறுவன் ஆகிய இருவர்' is a list of two people; and a name that has an age of 18 or more elsewhere in the text is an adult"""
     return bool(re.match(r"\s*சிறு(?:வன்|மி)\s+(?:ஆகிய|மற்றும்|உட்பட|உள்பட|என)", text[end:]) or
@@ -208,6 +223,7 @@ def child_names(text):
             if given_name(m.group(1)) or (re.search(rf"(?:{_CHILD_WORD}|மகன்|மகள்|குழந்தைகள்)\s+$", before) if m.group(4) else
                                           re.search(_CHILD_WORD + r"|மகன்|மகள்|வகுப்பு|பள்ளி", near)):
                 out.append(given_name(m.group(1)) or m.group(1))
+    out += _bare_ages(text)
     for m in _CALLED.finditer(text):
         if _NOT_PERSON.match(m.group(1)) or (m.group(2) and int(m.group(2)) >= 18) or _ADULT_STUDENT.search(text[max(0, m.start() - 50):m.end() + 10]):
             continue
@@ -232,7 +248,7 @@ def article_children(article):
             continue
         if 0 < int(m.group(2) or m.group(3) or m.group(4)) < 18 and len(n) >= 3 and not _NOT_PERSON.match(n):
             out.append(n)
-    return list(dict.fromkeys(out))
+    return list(dict.fromkeys(out + _bare_ages(text)))
 
 
 def minors_named(headline, text, article=""):

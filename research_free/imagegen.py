@@ -108,7 +108,12 @@ PICTURE_CHECK = (
     'Answer only JSON: {{"match": true or false, "bad_text": true or false, "why": "short reason"}}')
 
 
-def matches(data, headline):
+# owner 30 Dec: a poster stands still and its picture is looked at longer than a reel's
+POSTER_CHECK = (' It is the ONE still picture of a news poster, so match is also false when: a person smiles, poses, dances or looks cheerful in news of trouble, '
+                'loss, shortage, protest or danger; or it is a portrait or a general view that shows nothing of what the headline is about.')
+
+
+def matches(data, headline, poster=False):
     """a vision model checks the picture. True when it fits the news or the check is not available.
     owner 29 Dec: asked "does this photo show the news story?" it refused 3 of 4 good pictures ("no specific evidence of this event") - each was made
     twice for nothing - and passed shop boards with garbled letters. It is now told what the picture is, and looks at the boards."""
@@ -118,7 +123,7 @@ def matches(data, headline):
     try:
         body = {"contents": [{"parts": [
                     {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(data).decode()}},
-                    {"text": PICTURE_CHECK.format(headline=headline)}]}],
+                    {"text": PICTURE_CHECK.format(headline=headline) + (POSTER_CHECK if poster else "")}]}],
                 "generationConfig": {"responseMimeType": "application/json", "temperature": 0}}
         j, last = None, None
         for model in _vision_models(key):      # 28 Oct: gemini-2.5-flash was retired (404) and every picture went out unchecked

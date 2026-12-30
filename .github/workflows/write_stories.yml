@@ -31,11 +31,12 @@ jobs:
                 [ "${n:-0}" = "0" ] && break
                 echo "collection still saving - waiting ($i)"; sleep 30
               done
-              git pull -q origin main || true
             else
               go=no; echo "collection is running - the writer skips this round"
             fi
           fi
+          # owner 30 Dec: always the newest queue - the collector may have saved it after the checkout and be finished by now (Namakkal 08:38: 21 news waited for hours)
+          for i in 1 2 3; do git pull -q origin main && break; sleep 5; done
           if [ "${{ github.event_name }}" = "schedule" ] && [ ! -f research_free/ENABLED ]; then go=no; fi
           if [ ! -s research_free/archive/queue.json ] || [ "$(tr -d '[:space:]' < research_free/archive/queue.json)" = "[]" ]; then go=no; echo "queue empty"; fi
           echo "go=$go" >> $GITHUB_OUTPUT

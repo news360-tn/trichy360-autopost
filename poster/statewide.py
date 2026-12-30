@@ -278,7 +278,7 @@ def reel_picture(row, kind=""):
 
 def picture(row, story, work, kind=""):
     """(jpg or None): a picture of the reels that suits this news, else a new one from the free sources, else the owner's picture of the topic;
-    None = the drawn scene of the poster"""
+    None = the poster is made without a photo"""
     import newsposter
     scene = next((s.strip() for s in str(story.get("prompts") or "").split("\n---\n") if s.strip()), "")
     name, data = "", None
@@ -291,7 +291,7 @@ def picture(row, story, work, kind=""):
         if data is None:
             if not scene:
                 raise ValueError("the writer gave no scene")
-            data = pcnews.new_picture(scene, row["headline_en"], 0)
+            data = pcnews.new_picture(scene, row["headline_en"], 0, poster=True)
         work.mkdir(parents=True, exist_ok=True)
         f = work / "picture.png"
         f.write_bytes(data)
@@ -337,15 +337,16 @@ def _ready(cid, tok, wait=300):
     raise RuntimeError("Instagram still processing the picture after 5 minutes")
 
 
-def post_pictures(key, jpgs, cap):
-    """(media id, link): one picture, or 2-3 pictures as a carousel, with the Instagram-login token"""
+def post_pictures(key, jpgs, cap, handle=""):
+    """(media id, link): one picture, or 2-3 pictures as a carousel, with the Instagram-login token of the account `handle` (default: this page)"""
     import r2host
     tok = pcpages.ig_token(key)
     pcpages.ig_token_days(key, tok)
     me = pcpages._ig("GET", "me", tok, fields="user_id,username")
     uid = me.get("user_id") or me.get("id")
-    if str(me.get("username")) != cfg()["handle"]:      # the token of another page saved by mistake must never post there
-        raise RuntimeError(f"access token of @{me.get('username')}, not of @{cfg()['handle']} - nothing posted")
+    handle = handle or cfg()["handle"]
+    if str(me.get("username")) != handle:      # the token of another page saved by mistake must never post there
+        raise RuntimeError(f"access token of @{me.get('username')}, not of @{handle} - nothing posted")
     urls = [r2host.put_file(j, "image", key) for j in jpgs]
     if len(urls) == 1:
         cid = _ready(pcpages._ig("POST", f"{uid}/media", tok, image_url=urls[0], caption=cap)["id"], tok)
