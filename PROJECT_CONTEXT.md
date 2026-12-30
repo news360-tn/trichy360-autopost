@@ -112,34 +112,34 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-30 | `7e98f1b` | A leader's name (எடப்பாடி பழனிசாமி) is not read as a town, so news about the leader is not refused as another district's |
-| 2026-12-29 | `6b27456` | stories shared / Instagram pause |
-| 2026-12-29 | `ece8c32` | facebook RN-757 |
-| 2026-12-29 | `f6390b1` | posted RN-757 |
-| 2026-12-29 | `54d7ec9` | stories shared / Instagram pause |
-| 2026-12-30 | `3b07a91` | A readers' question and answer column is not news, and news about something sent to or from another state stays with the place it happened |
-| 2026-12-29 | `8f44c32` | stories shared / Instagram pause |
-| 2026-12-29 | `adcc06a` | posted RN-755 |
-| 2026-12-29 | `8dd55fc` | posted RN-757 |
-| 2026-12-29 | `7c0ed84` | posted RN-756 |
-| 2026-12-29 | `789e710` | stories shared / Instagram pause |
-| 2026-12-29 | `9ce786a` | posted RN-754 |
-| 2026-12-29 | `dc3a82d` | pick: written and posted |
-| 2026-12-29 | `ef033ff` | pick: picked news saved |
-| 2026-12-29 | `cc700b0` | stories shared / Instagram pause |
-| 2026-12-29 | `94dcfee` | pick: picked news saved |
-| 2026-12-29 | `832f453` | pick: list sent |
-| 2026-12-29 | `db67b95` | stories shared / Instagram pause |
-| 2026-12-29 | `c930869` | stories shared / Instagram pause |
-| 2026-12-30 | `2c5c78f` | A place the paper prints in short (ப.வேலூர், கோவை) is the same place as its full name, and a story held for it is judged again |
-| 2026-12-29 | `2285e05` | stories shared / Instagram pause |
-| 2026-12-29 | `fac9121` | stories shared / Instagram pause |
-| 2026-12-29 | `d707382` | stories shared / Instagram pause |
-| 2026-12-29 | `c32cb51` | stories shared / Instagram pause |
-| 2026-12-29 | `924c696` | stories shared / Instagram pause |
-| 2026-12-29 | `ca7a758` | stories shared / Instagram pause |
-| 2026-12-29 | `de77de6` | stories shared / Instagram pause |
-| 2026-12-29 | `3260734` | stories shared / Instagram pause |
-| 2026-12-29 | `caae621` | stories shared / Instagram pause |
-| 2026-12-29 | `dc264a2` | stories shared / Instagram pause |
+| 2026-12-30 | `76c122e` | The same step of a running case from a second paper is not posted twice; towns of far districts are known on every page; child-protection news leaves out the neighbourhood |
+| 2026-12-30 | `ca6506c` | stories shared / Instagram pause |
+| 2026-12-30 | `6fbcd71` | pcpages: power cuts and news posted |
+| 2026-12-30 | `520edd8` | stories shared / Instagram pause |
+| 2026-12-30 | `31ebe4b` | statewide: news posted |
+| 2026-12-30 | `031048b` | stories shared / Instagram pause |
+| 2026-12-30 | `6362fd7` | stories shared / Instagram pause |
+| 2026-12-30 | `80c6f7e` | posted RN-758 |
+| 2026-12-30 | `dfbc603` | stories shared / Instagram pause |
+| 2026-12-30 | `8ff6ec0` | pcpages: power cuts and news posted |
+| 2026-12-30 | `0b4ba7e` | stories shared / Instagram pause |
+| 2026-12-30 | `0c98070` | stories shared / Instagram pause |
+| 2026-12-30 | `ed808af` | stories shared / Instagram pause |
+| 2026-12-30 | `f2e4a90` | autofix: corrected held news |
+| 2026-12-30 | `c0c67e0` | posted RN-760 |
+| 2026-12-30 | `277500c` | stories shared / Instagram pause |
+| 2026-12-30 | `a5beb31` | stories shared / Instagram pause |
+| 2026-12-30 | `de11a2f` | stories shared / Instagram pause |
+| 2026-12-30 | `0e43202` | stories shared / Instagram pause |
+| 2026-12-30 | `0e6d4d5` | powercut: notices written |
+| 2026-12-30 | `17dcd9d` | stories shared / Instagram pause |
+| 2026-12-30 | `95c5c0b` | posted RN-759 |
+| 2026-12-30 | `ba47a17` | stories shared / Instagram pause |
+| 2026-12-30 | `462371c` | stories shared / Instagram pause |
+| 2026-12-30 | `2835e1f` | statewide: news posted |
+| 2026-12-30 | `3fbd033` | stories shared / Instagram pause |
+| 2026-12-30 | `1c4d0e3` | autofix: corrected held news |
+| 2026-12-30 | `d9f6c7d` | stories shared / Instagram pause |
+| 2026-12-30 | `cae14f3` | posted RN-761 |
+| 2026-12-30 | `5741c30` | pcpages: power cuts and news posted |
 <!-- recent-changes:end -->
