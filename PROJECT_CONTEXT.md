@@ -112,34 +112,34 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-30 | `76c122e` | The same step of a running case from a second paper is not posted twice; towns of far districts are known on every page; child-protection news leaves out the neighbourhood |
-| 2026-12-30 | `ca6506c` | stories shared / Instagram pause |
-| 2026-12-30 | `6fbcd71` | pcpages: power cuts and news posted |
-| 2026-12-30 | `520edd8` | stories shared / Instagram pause |
-| 2026-12-30 | `31ebe4b` | statewide: news posted |
-| 2026-12-30 | `031048b` | stories shared / Instagram pause |
-| 2026-12-30 | `6362fd7` | stories shared / Instagram pause |
-| 2026-12-30 | `80c6f7e` | posted RN-758 |
-| 2026-12-30 | `dfbc603` | stories shared / Instagram pause |
-| 2026-12-30 | `8ff6ec0` | pcpages: power cuts and news posted |
-| 2026-12-30 | `0b4ba7e` | stories shared / Instagram pause |
-| 2026-12-30 | `0c98070` | stories shared / Instagram pause |
-| 2026-12-30 | `ed808af` | stories shared / Instagram pause |
-| 2026-12-30 | `f2e4a90` | autofix: corrected held news |
-| 2026-12-30 | `c0c67e0` | posted RN-760 |
-| 2026-12-30 | `277500c` | stories shared / Instagram pause |
-| 2026-12-30 | `a5beb31` | stories shared / Instagram pause |
-| 2026-12-30 | `de11a2f` | stories shared / Instagram pause |
-| 2026-12-30 | `0e43202` | stories shared / Instagram pause |
-| 2026-12-30 | `0e6d4d5` | powercut: notices written |
-| 2026-12-30 | `17dcd9d` | stories shared / Instagram pause |
-| 2026-12-30 | `95c5c0b` | posted RN-759 |
-| 2026-12-30 | `ba47a17` | stories shared / Instagram pause |
-| 2026-12-30 | `462371c` | stories shared / Instagram pause |
-| 2026-12-30 | `2835e1f` | statewide: news posted |
-| 2026-12-30 | `3fbd033` | stories shared / Instagram pause |
-| 2026-12-30 | `1c4d0e3` | autofix: corrected held news |
-| 2026-12-30 | `d9f6c7d` | stories shared / Instagram pause |
-| 2026-12-30 | `cae14f3` | posted RN-761 |
-| 2026-12-30 | `5741c30` | pcpages: power cuts and news posted |
+| 2026-12-30 | `b961241` | Posters look like news posters: brush-stroke headlines, colours and layout from the news; reel or poster decided by the kind of news and its score; posters also on Madurai, Ranipet and Kallakurichi; the under-18 guard reads a bare age; the writer reads the newest queue |
+| 2026-12-30 | `3a340bf` | stories shared / Instagram pause |
+| 2026-12-30 | `3bfeb41` | stories shared / Instagram pause |
+| 2026-12-30 | `8546a60` | stories shared / Instagram pause |
+| 2026-12-30 | `80b1072` | stories shared / Instagram pause |
+| 2026-12-30 | `579cc7d` | statewide: news posted |
+| 2026-12-30 | `2d47512` | stories shared / Instagram pause |
+| 2026-12-30 | `c874e9c` | powercut: notices written |
+| 2026-12-30 | `87d3a87` | stories shared / Instagram pause |
+| 2026-12-30 | `d2f0343` | goldrate posted |
+| 2026-12-30 | `f982c6a` | stories shared / Instagram pause |
+| 2026-12-30 | `04680b6` | stories shared / Instagram pause |
+| 2026-12-30 | `2b1ea8b` | autofix: corrected held news |
+| 2026-12-30 | `116c713` | stories shared / Instagram pause |
+| 2026-12-30 | `7fc81d7` | stories shared / Instagram pause |
+| 2026-12-30 | `66867f1` | pcpages: power cuts and news posted |
+| 2026-12-30 | `a8ab583` | stories shared / Instagram pause |
+| 2026-12-30 | `e01f67e` | powercut: notices written |
+| 2026-12-30 | `fad4f2f` | stories shared / Instagram pause |
+| 2026-12-30 | `ac0fad4` | facebook RN-766 |
+| 2026-12-30 | `a704533` | posted RN-766 |
+| 2026-12-30 | `86889cf` | stories shared / Instagram pause |
+| 2026-12-30 | `0866286` | autofix: corrected held news |
+| 2026-12-30 | `ceff1a4` | stories shared / Instagram pause |
+| 2026-12-30 | `d963e62` | stories shared / Instagram pause |
+| 2026-12-30 | `6e9bff3` | stories shared / Instagram pause |
+| 2026-12-30 | `16f8339` | stories shared / Instagram pause |
+| 2026-12-30 | `fdabed8` | powercut: notices written |
+| 2026-12-30 | `697f89c` | statewide: news posted |
+| 2026-12-30 | `ee816ea` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
