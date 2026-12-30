@@ -52,6 +52,34 @@ def no_leaders(t):
     return LEADERS.sub(" ", str(t or ""))
 
 
+# owner 30 Dec (Salem RN-1149, a theft in a bus at ராஜபாளையம்): towns of far districts that no page's own list had. Only names no village of our
+# districts shares; a town a page has as its own (ஆற்காடு on Ranipet 360) stays its own.
+FAR_TOWNS = ("ராஜபாளையம்", "அருப்புக்கோட்டை", "ஸ்ரீவில்லிபுத்தூர்", "ஸ்ரீவைகுண்டம்", "சங்கரன்கோவில்", "கடையநல்லூர்", "அம்பாசமுத்திரம்", "குளச்சல்", "மார்த்தாண்டம்",
+             "பரமக்குடி", "ராமேசுவரம்", "ராமேஸ்வரம்", "தேவகோட்டை", "உசிலம்பட்டி", "மன்னார்குடி", "பட்டுக்கோட்டை", "அறந்தாங்கி", "வேதாரண்யம்", "சீர்காழி", "செய்யாறு",
+             "குடியாத்தம்", "காட்பாடி", "ஆற்காடு", "அரக்கோணம்", "ஜோலார்பேட்டை", "ஸ்ரீபெரும்புதூர்", "பொன்னேரி", "ஆவடி", "உளுந்தூர்பேட்டை", "திருக்கோவிலூர்",
+             "ஒட்டன்சத்திரம்", "காரிமங்கலம்", "பாலக்கோடு", "பென்னாகரம்", "ஜெயங்கொண்டம்", "கோத்தகிரி")
+
+
+def far_town(t, A):
+    """the text names a FAR_TOWNS town (whole word start) that is not one of the page's own places"""
+    t = str(t or "").replace("ா்", "ர்")
+    return any(f in t and _whole(f, t) for w in FAR_TOWNS if not A.has_place(w) for f in A._forms(w))
+
+
+# owner 30 Dec (Erode RN-1143 'கள்ளக்குறிச்சிக்கு அனுப்பப்பட்ட 93 ஆயிரம் பழைய சேலைகள்' of the paper's own Erode page): where goods or people were sent to is not
+# the event place
+SENT_TO = re.compile(r"([஀-௿]+க்கு[க்ச்த்ப்]*)\s+(?:அனுப்ப|அனுப்பி|கொண்டு|கடத்த|கடத்தி|ஏற்றுமதி)[஀-௿]*")
+
+
+def event_head(head, url, ours, A=None):
+    """the headline; on our own page of the paper without the place something was sent to"""
+    A = A or _allnews()
+    head = str(head or "")
+    if (A.url_district(str(url or "")) or "").lower() not in ours:
+        return head
+    return SENT_TO.sub(lambda m: m.group(0) if A.has_place(m.group(1)) else " ", head)
+
+
 def other_place(t, A=None):
     """the text names a town / district of ANOTHER district (state-wide words alone are not enough)"""
     A = A or _allnews()
@@ -61,7 +89,7 @@ def other_place(t, A=None):
     t = A._no_city_roads(t) if hasattr(A, "_no_city_roads") else t
     t = no_leaders(t)
     t = re.sub(r"(?:சென்னை|மதுரை)\s*(?:உயர்\s*நீதிமன்ற|ஐகோர்ட்|ஐகோர்டு)[஀-௿]*|\b(?:chennai|madurai)\s+high\s*court", " ", t, flags=re.I)      # the court's seat is not the event place
-    if any(f in t for w in getattr(A, "OTHER_PLACES", ()) for f in A._forms(w)):
+    if any(f in t for w in getattr(A, "OTHER_PLACES", ()) for f in A._forms(w)) or far_town(t, A):
         return True
     low = t.lower()
     return any(re.search(r"(?<![a-z])" + re.escape(w.lower()) + r"(?![a-z])", low)
@@ -184,7 +212,7 @@ def wrong_district(row, ours):
     try:
         A = _allnews()
         src = str(row.get("source") or "").strip()
-        head, loc = str(row.get("headline_ta") or ""), str(row.get("location") or "")
+        head, loc = event_head(row.get("headline_ta") or "", src, ours, A), str(row.get("location") or "")
         cap0 = next((l for l in str(row.get("caption") or "").split("\n") if l.strip()), "")
         d = (A.url_district(src) or "").lower() if src.startswith("http") else ""
 

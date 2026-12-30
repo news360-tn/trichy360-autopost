@@ -565,6 +565,10 @@ def is_dup(art, d, recent):
             df = _fr().event_df(olds + [s])
             if any(_fr().same_event(o, s, df) for o in olds):
                 return True
+        head_ = (d or {}).get("tamil_headline", art["title"])      # owner 30 Dec: the same step of a running case, told by another paper
+        if any(_fr().same_step(r.get("headline_ta") or "", _filed_script(r), head_) for r in recent
+               if (lambda od: od is None or abs((today - od).days) <= 2)(_fr().pub_date(r.get("researched")))):
+            return True
         # owner 11 Dec: two power cuts are the same news ONLY by cut day + the same areas (headline + script), never by similar words
         if _fr()._cutdate().is_cut(s[:300]) and hasattr(_fr(), "same_cut_areas"):
             head = (d or {}).get("tamil_headline", art["title"])
@@ -1451,6 +1455,11 @@ def file_story(art, res, errors_log, recent, scenes=None):
         sourcematch.put_right(d, art)
     except Exception as e:
         print("source match repairs skipped:", str(e)[:100])
+    try:      # owner 30 Dec: a sexual-offence news tells the town, never the neighbourhood
+        import pocso
+        pocso.hide_areas(d)
+    except Exception as e:
+        print("neighbourhood check skipped:", str(e)[:100])
     # owner 25 Oct: a draft is NOT rejected for length, word count or validator problems. It is rewritten by the models (free, then Claude),
     # and whatever is left goes out with the problems written in its verification note for the owner to see.
     # owner 29 Oct (RN-12): a draft whose words mostly do NOT come from a Tamil article is made up -> never filed (fake news rule).

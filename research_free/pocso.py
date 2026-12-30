@@ -286,3 +286,57 @@ def problems(d, article=""):
         p.append(f"{kind}: the place is told in detail (village / street / colony / school / hostel) - tell ONLY the town or city "
                  "(or the police station's town), also in \"location\"")
     return p
+
+
+_AREAS = None
+
+
+def _small_areas():
+    """the neighbourhoods and villages of towns.json that belong to a town (never a town itself)"""
+    global _AREAS
+    if _AREAS is None:
+        import json
+        from pathlib import Path
+        near, towns = set(), set()
+        try:
+            for dist in json.loads((Path(__file__).resolve().parent / "towns.json").read_text(encoding="utf-8"))["districts"].values():
+                for t in dist["towns"]:
+                    towns |= {t["ta"], *t.get("alias", [])}
+                    near |= set(t.get("near", []))
+        except Exception as e:
+            print("towns.json not read for the child-protection rule:", str(e)[:100])
+        _AREAS = near - towns
+    return _AREAS
+
+
+_AREA_OF = re.compile(rf"(?<![{_TA}])([{_TA}.]{{3,}})\s+பகுதி(?:யில்\s+உள்ள|யில்|யைச்\s+சேர்ந்த)\s+")
+
+
+def hide_areas(d):
+    """owner 30 Dec (Coimbatore RN-1652 'குறிச்சி பகுதியில் உள்ள உறவினர் வீட்டில்'): in a sexual-offence news the neighbourhood goes out of the script, the
+    caption and the cards; the town and the police station's town stay. Changes the draft in place, True when something went."""
+    if not isinstance(d, dict) or kind_of(_text(d), d.get("category")) not in ("POCSO news", "Sexual-offence news"):
+        return False
+    whole, areas, gone = _text(d), _small_areas(), []
+
+    def cut(m):
+        a = m.group(1)
+        if a not in areas or re.search(re.escape(re.sub("்$", "", a)) + rf"[{_TA}]*\s+(?:அனைத்து\s+மகளிர்\s+)?(?:காவல்|போலீ)", whole):
+            return m.group(0)
+        gone.append(a)
+        return ""
+
+    def walk(x):
+        if isinstance(x, str):
+            return _AREA_OF.sub(cut, x)
+        if isinstance(x, list):
+            return [walk(v) for v in x]
+        if isinstance(x, dict):
+            return {k: walk(v) for k, v in x.items()}
+        return x
+    for k in ("reel_script", "caption", "slides_spec"):
+        if d.get(k):
+            d[k] = walk(d[k])
+    if gone:
+        print("child protection: neighbourhood left out:", ", ".join(dict.fromkeys(gone)))
+    return bool(gone)

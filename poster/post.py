@@ -560,7 +560,7 @@ def picked_wrong_district(row):
         sys.path.insert(0, str(ROOT / "research_free"))
         import allnews
         import districtguard
-        if allnews.other_district(districtguard.no_leaders(head)):
+        if allnews.other_district(districtguard.no_leaders(districtguard.event_head(head, row.get("source"), DISTRICTS))):
             return "not this district's news (the headline names another district / town)"
         # owner 11 Dec: a picked / manual-link news is checked by its link and its place too
         return districtguard.wrong_district(row, DISTRICTS)
@@ -2866,6 +2866,8 @@ def same_news_this_run(a, b):
             return False
         if ha and hb and freshness.similar(ha, hb, 0.62):
             return True
+        if ha and hb and (freshness.same_step(ha, script_of(a), hb) or freshness.same_step(hb, script_of(b), ha)):      # owner 30 Dec
+            return True
         ea, eb = (a.get("headline_en") or "").strip().lower(), (b.get("headline_en") or "").strip().lower()
         if ea and eb and freshness.similar(ea, eb, 0.65):
             return True
@@ -3734,6 +3736,14 @@ def minutes_since_last_post(page):
         return 1e9
 
 
+def _within_days(ts, days):
+    """the post of time `ts` is at most `days` days old (unknown = yes)"""
+    try:
+        return (datetime.now(timezone.utc) - datetime.fromisoformat(str(ts).replace("+0000", "+00:00").replace("Z", "+00:00"))).total_seconds() <= days * 86400
+    except Exception:
+        return True
+
+
 def ig_duplicate(row, page, recent=None):
     """the story id/time of a recent Instagram post of this page that is the same news, else '' (recent: [(time, caption)] instead of
     the page's feed - local_duplicate)"""
@@ -3757,6 +3767,8 @@ def ig_duplicate(row, page, recent=None):
         if ta and freshness.similar(head[:len(ta) + 8], ta, 0.62, ts):
             return ts
         if en and freshness.similar(cap.strip()[:len(en) + 8].lower(), en, 0.65, ts):
+            return ts
+        if ta and freshness.same_step(head, cap, ta) and _within_days(ts, 2):      # owner 30 Dec: the same step of a running case from another paper
             return ts
         if ta and freshness.same_power_cut(head, ts, ta, row.get("published") or row.get("researched")):      # owner 30 Oct: same cut day + same place
             return ts

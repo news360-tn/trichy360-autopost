@@ -963,3 +963,55 @@ def past_due(texts, published, now=None):
                 return ""      # today and not over yet (or no hour given)
             over = over or f"announcement of an event today at {max(ends)[0]:02d}:{max(ends)[1]:02d}, already over"
     return over
+
+
+# ---- owner 30 Dec (Coimbatore RN-1645 / RN-1646: 'the police custody ended a day early' of one murder case, posted twice in 90 minutes): a case
+# that is in the news every day makes its own names common words, so same_event() (rare words) lets the next paper's copy through. Here the newer
+# HEADLINE decides: both headlines are about one case and the earlier story already tells nearly every word of the newer one.
+_STEP_COMMON = ("மாவட்", "கோவை", "கோயம்", "ஈரோட", "கரூர", "சேலம", "சேலத", "திருப்", "திருச", "நாமக", "தமிழக", "தமிழ்", "இன்று", "நாளை", "நேற்ற", "அருகே", "பகுதி",
+                "டிசம்", "ஜனவர")
+
+_PARTY = re.compile(r"அதிமுக|திமுக|பாஜக|தவெக|விசிக|பாமக|தேமுதிக|மதிமுக|தமாகா|காங்கிரஸ்|கம்யூ")
+_REACTION = re.compile(r"கோரிக்கை|வலியுறுத்த|கண்டன|விளக்க|கேள்வி|எச்சரிக்கை|விமர்சன|பேட்டி|பதிலடி|நிறைவு|விடுவிப்பு|ரத்து|நீட்டிப்பு")
+
+
+def _step_words(t):
+    return {w[:5] for w in re.findall(r"[஀-௿]{4,}", str(t or "").replace("ா்", "ர்")) if not w.startswith(_STEP_COMMON)}
+
+
+def same_step(old_head, old_text, new_head):
+    """True when `new_head` tells nothing the earlier story (its headline + script / caption) has not told. A new arrest, verdict, rescue or
+    toll, other numbers, another town, a power cut and a daily figure are never the same news. Any error = not the same (no news is lost)."""
+    try:
+        if cancel_differs(old_head, new_head) or _cut_pair(old_head, new_head) or different_numbers(old_head, new_head) \
+                or is_cut_text(new_head) or (_DAILY.search(old_head) and _DAILY.search(new_head)) \
+                or globals().get("toll_update", lambda r: False)({"headline_ta": new_head}):
+            return False
+        a, b = _step_words(old_head), _step_words(new_head)
+        if len(a & b) < 3 or len(b) < 4:
+            return False
+        import sys as _s
+        from pathlib import Path as _P
+        p = str(_P(__file__).resolve().parent.parent / "research_free")
+        if p not in _s.path:
+            _s.path.append(p)
+        import allnews
+        if allnews.different_places(old_head, new_head):
+            return False
+        old = re.sub(r"மேலும் செய்திகளுக்கு.*$|#\S+", " ", f"{old_head} {old_text or ''}", flags=re.S).replace("ா்", "ர்")
+        if _incidents(new_head) - _incidents(old) or any(w.lower() not in old.lower() for w in FOLLOW.findall(new_head)):
+            return False
+        told = sum(w in old for w in b) / len(b)
+        if _incidents(old_head) & _incidents(new_head):
+            return told >= 0.8
+        # no crime / accident / court case (a protest, a speech, a camp): only when every word is told and most of them already in the headline
+        pa, pb = set(_PARTY.findall(old_head.replace(".", ""))), set(_PARTY.findall(new_head.replace(".", "")))
+        if (pa and pb and not (pa & pb)) or any(w not in old_head for w in _REACTION.findall(new_head)):
+            return False
+        return told == 1 and len(b) >= 5 and len(a & b) / len(b) >= 0.6
+    except Exception:
+        return False
+
+
+def is_cut_text(t):
+    return bool(_POW.search(str(t or "")))
