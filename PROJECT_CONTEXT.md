@@ -112,6 +112,10 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-30 | `c94bdb0` | Poster section, colours and topic picture also from words with a case ending (கோவிலில், ரயிலுக்கு); a poster picture of another faith or a wrong mood is refused |
+| 2026-12-30 | `4cb1d02` | stories shared / Instagram pause |
+| 2026-12-30 | `2dfd854` | stories shared / Instagram pause |
+| 2026-12-30 | `1470214` | stories shared / Instagram pause |
 | 2026-12-30 | `406706b` | Posters of Madurai, Ranipet and Kallakurichi show the place in Tamil; a court news has the court label |
 | 2026-12-30 | `6ccca88` | stories shared / Instagram pause |
 | 2026-12-30 | `22f4760` | stories shared / Instagram pause |
@@ -138,8 +142,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-30 | `66867f1` | pcpages: power cuts and news posted |
 | 2026-12-30 | `a8ab583` | stories shared / Instagram pause |
 | 2026-12-30 | `e01f67e` | powercut: notices written |
-| 2026-12-30 | `fad4f2f` | stories shared / Instagram pause |
-| 2026-12-30 | `ac0fad4` | facebook RN-766 |
-| 2026-12-30 | `a704533` | posted RN-766 |
-| 2026-12-30 | `86889cf` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
