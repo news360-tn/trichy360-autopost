@@ -111,7 +111,8 @@
    "power_cut": false,
    "suicide": false,
    "listed_at": "2026-12-30T23:32:04.831080+05:30",
-   "picked_at": "2026-12-30T23:35:25.210469+05:30"
+   "picked_at": "2026-12-30T23:35:25.210469+05:30",
+   "refused": "not filed: duplicate after write"
   },
   "Cb98b6be": {
    "id": "Cb98b6be",
@@ -125,7 +126,8 @@
    "power_cut": false,
    "suicide": false,
    "listed_at": "2026-12-30T23:32:04.831080+05:30",
-   "picked_at": "2026-12-30T23:35:25.210467+05:30"
+   "picked_at": "2026-12-30T23:35:25.210467+05:30",
+   "posted": true
   }
  },
  "rounds": {
@@ -747,7 +749,10 @@
    "written": [
     "C2427090",
     "Cb98b6be"
-   ]
+   ],
+   "refused": {
+    "C2427090": "not filed: duplicate after write"
+   }
   }
  },
  "retry": {},
