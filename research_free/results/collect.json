@@ -3,155 +3,170 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://tamil.indianexpress.com/tamilnadu/corporation-officials-skip-council-meeting-councillors-stage-sit-in-protest-in-trichy-12964226",
-  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/29/%E0%AE%B5%E0%AE%B0%E0%AF%81%E0%AE%B5%E0%AE%BE%E0%AE%AF%E0%AF%8D%E0%AE%A4%E0%AF%8D-%E0%AE%A4%E0%AF%81%E0%AE%B1%E0%AF%88-%E0%AE%8A%E0%AE%B4%E0%AE%BF%E0%AE%AF%E0%AE%BE%E0%AF%8D%E0%AE%95%E0%AE%B3%E0%AF%8D-%E0%AE%AA%E0%AF%8B%E0%AE%B0%E0%AE%BE%E0%AE%9F%E0%AF%8D%E0%AE%9F%E0%AE%AE%E0%AF%8D",
-  "candidate filter: collected=2",
-  "to write: 2 Trichy district candidates (max 2 stories)",
-  "round: top 2 of 2 candidates",
-  "candidates waiting: 2 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
-  "try (N) manual=True: https://tamil.indianexpress.com/tamilnadu/corporation-offici",
-  "auto images: 1 of 1 stories ({'fal-ai/flux/schnell': 2})",
+  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/fire-breaks-out-at-musiri-sir-registrar-s-office/4417451",
+  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/officials-block-commissioner-s-car-for-boycotting-municipal-corporation-meeting/4417642",
+  "manual link added: https://www.dinamalar.com/news/tamil-nadu-district-news-trichirappalli/nirmalwar-moksham-at-srirangam/4417430",
+  "candidate filter: collected=3",
+  "to write: 3 Trichy district candidates (max 3 stories)",
+  "round: top 3 of 3 candidates",
+  "candidates waiting: 3 Trichy; time left 79 min",
+  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-district-news-tric",
+  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/officials-blo",
+  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/fire-breaks-o",
+  "auto images: 0 of 1 stories ({})",
   "posting job started at once",
-  "auto images: 0 of 1 stories ({'fal-ai/flux/schnell': 2})",
-  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 76 min",
-  "filed: 2 Trichy district stories (target 2), reels only",
+  "NOT filed (N) மாநகராட்சி கூட்டத்தை புறக்கணித்த அதிகாரிகள் கமிஷனர: duplicate after write",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})",
+  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 2}, time left 77 min",
+  "filed: 2 Trichy district stories (target 3), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":2,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":3,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3.6-flash (34s)",
-  "ok gemini/gemini-3.1-flash-lite (2s)",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "ok gemini/gemini-3.6-flash (22s)",
   "ok gemini/gemini-3.1-flash-lite (1s)",
-  "fail gemini/gemini-3.6-flash: Expecting ',' delimiter: line 1 column 1181 (char 1180)",
-  "ok gemini/gemini-3.6-flash (46s)",
-  "ok gemini/gemini-3.6-flash (55s)",
+  "ok gemini/gemini-3.1-flash-lite (1s)",
+  "ok gemini/gemini-3.1-flash-lite (0s)",
+  "ok gemini/gemini-3.6-flash (28s)",
+  "ok gemini/gemini-3.1-flash-lite (2s)",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
+  "ok gemini/gemini-3.1-flash-lite (2s)",
+  "ok gemini/gemini-3-flash-preview (8s)",
+  "ok gemini/gemini-3.5-flash (36s)",
+  "ok gemini/gemini-3.1-flash-lite (2s)",
   "ok gemini/gemini-3.1-flash-lite (0s)",
   "ok gemini/gemini-3.1-flash-lite (2s)",
-  "ok gemini/gemini-3.1-flash-lite (1s)",
-  "ok gemini/gemini-3.1-flash-lite (3s)",
+  "ok gemini/gemini-3-flash-preview (7s)",
+  "fail gemini/gemini-3.1-flash-lite: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "ok gemini/gemini-3.1-flash-lite (0s)",
   "ok gemini/gemini-3.1-flash-lite (2s)",
-  "ok gemini/gemini-3.6-flash (30s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite",
-  "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "ok gemini/gemini-3.6-flash (26s)"
+  "ok gemini/gemini-3.1-flash-lite (0s)",
+  "ok gemini/gemini-3-flash-preview (6s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite"
  ],
  "stories": [
   {
-   "tamil_headline": "திருச்சி மாவட்டத்தில் வருவாய்த்துறை ஊழியர்கள் போராட்டம்: 10,000 சான்றிதழ்கள் தேங்கி பொதுமக்கள் அவதி",
-   "english_headline": "Revenue department staff strike in Trichy district: 10,000 certificates pending as employees take casual leave",
-   "category": "Government & Services",
-   "location": "Trichy district",
-   "importance": "High",
+   "tamil_headline": "ஸ்ரீரங்கத்தில் நம்மாழ்வார் மோட்சத்துடன் வைகுண்ட ஏகாதசி பெருவிழா நிறைவு",
+   "english_headline": "Vaikunta Ekadasi festival concludes with Nammalvar Moksham at Srirangam Ranganathar Temple in Trichy",
+   "category": "Temples & Events",
+   "location": "Srirangam, Trichy district",
+   "importance": "Medium",
    "scope": "district",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "அரசு பணிகள்",
-    "loc": "திருச்சி",
-    "hl1": "திருச்சியில் வருவாய்த்துறை போராட்டம்",
-    "hl2": "10,000 சான்றிதழ்கள் தேக்கம்",
+    "cat": "கோவில் விழா",
+    "loc": "ஸ்ரீரங்கம், திருச்சி",
+    "hl1": "ஸ்ரீரங்கத்தில் வைகுண்ட ஏகாதசி",
+    "hl2": "நம்மாழ்வார் மோட்சத்துடன் நிறைவு",
     "slides": [
      {
-      "title": "போராட்டம் ஏன்?",
+      "title": "விழா நிறைவு",
       "lines": [
-       "<b>டிசம்பர் 29</b>-ல் வருவாய்த்துறை ஊழியர்கள் போராட்டம்",
-       "பதவி உயர்வு பட்டியல் வெளியிட கோரிக்கை",
-       "முதுநிலை ஆய்வாளருக்கு நிலை-12 ஊதியம் கோரிக்கை"
+       "திருச்சி ஸ்ரீரங்கம் ரெங்கநாதர் கோவில்",
+       "வைகுண்ட ஏகாதசி பெருவிழா",
+       "நம்மாழ்வார் மோட்சத்துடன் நிறைவு பெற்றது"
       ]
      },
      {
-      "title": "யார் பங்கேற்பு?",
+      "title": "சரணாகதி",
       "lines": [
-       "குரூப்-2 சங்கம் சார்பில் <b>200</b>-க்கும் மேற்பட்டோர்",
-       "வருவாய்த்துறை அலுவலர் சங்கம் சார்பில் <b>250</b> பேர்",
-       "பதவி உயர்வு பெற்ற <b>70</b> வருவாய் ஆய்வாளர்கள்"
+       "நம்பெருமாள் திருவடிகளில்",
+       "நம்மாழ்வார் சரணாகதி அடையும் நிகழ்வு",
+       "பக்தர்கள் பங்கேற்புடன் விழா நிறைவு"
       ]
      },
      {
-      "title": "மக்கள் பாதிப்பு",
+      "title": "முக்கிய நிகழ்வு",
       "lines": [
-       "ஒரு நாளில் <b>10,000</b> சான்றிதழ்கள் வழங்கப்படாமல் தேக்கம்",
-       "அத்தியாவசிய விசாரணை பணிகள் பாதிப்பு",
-       "அலுவலகங்களுக்கு வந்த பொதுமக்கள் அவதி"
+       "வைகுண்ட ஏகாதசி பெருவிழா",
+       "நம்மாழ்வார் மோட்சத்துடன் இனிதே நிறைவு",
+       "கோவிலில் திரண்ட பக்தர்கள்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சி மாவட்டத்தில் வருவாய்த்துறை ஊழியர்கள் போராட்டத்தால் 10,000 சான்றிதழ்கள் வழங்கப்படாமல் பொதுமக்கள் அவதியடைந்தனர். டிசம்பர் 29ஆம் தேதி பதவி உயர்வு பட்டியலை வெளியிட வலியுறுத்தி பல்வேறு சங்கத்தினர் தற்செயல் விடுப்புப் போராட்டம் நடத்தினர். இதில் குரூப்-2 சங்கம் சார்பில் 200 பேரும், வருவாய்த்துறை அலுவலர் சங்கம் சார்பில் 250 பேரும் பங்கேற்றனர். கிராம நிர்வாக அலுவலரிலிருந்து பதவி உயர்வு பெற்ற 70 வருவாய் ஆய்வாளர்களும் விடுப்பு எடுத்தனர். இதனால் சான்றிதழ் வழங்கும் பணிகள் ஸ்தம்பித்து, பொதுமக்கள் பணிகள் முடியாமல் திரும்பினர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "⚠️ திருச்சியில் வருவாய்த்துறை ஊழியர்கள் தற்செயல் விடுப்பு போராட்டம்: 10,000 சான்றிதழ்கள் தேக்கம்\n📌 கோரிக்கைகள்:\n🔖 இந்த விவரங்களை Save செய்து வைத்துக்கொள்ளுங்கள்.\n\n📰 முழு விவரம்:\nதிருச்சி மாவட்டத்தில் பல்வேறு கோரிக்கைகளை வலியுறுத்தி வருவாய்த்துறை ஊழியர்கள் டிசம்பர் 29 செவ்வாய்க்கிழமை தற்செயல் விடுப்பு போராட்டத்தில் ஈடுபட்டனர்.\n\n- 2026-27 ஆம் ஆண்டுக்கான மாவட்ட வருவாய் அலுவலர், துணை ஆட்சியர் பதவி உயர்வு பட்டியல்களை உடனடியாக வெளியிட வேண்டும்.\n- முதுநிலை வருவாய் ஆய்வாளர்களுக்கு நிலை-12 ஊதியம் வழங்க வேண்டும்.\n- துணை வட்டாட்சியர் பதவி உயர்வுக்கான பயிற்சிக் காலத்தை 5 ஆண்டிலிருந்து 4 ஆண்டுகளாகக் குறைக்க வேண்டும்.\n- 5 ஆண்டு பணி முடித்த நேரடி நியமன அலுவலர்களுக்கு ஸ்பெஷல் டிடி அந்தஸ்து மற்றும் டிஎல்சி பணியிடங்களுக்கு பொதுவான கால அவகாசம் வழங்க வேண்டும்.\n- விஏஓ-விலிருந்து முதுநிலை வருவாய் ஆய்வாளராகப் பதவி உயர்வு பெற்றவர்களுக்கு முதுநிலை நிர்ணயம் செய்ய வேண்டும்.\n👥 பங்கேற்ற சங்கங்கள்:\n- குரூப்-2 நேரடி நியமன அலுவலர்கள் சங்கம்: மாவட்டச் செயலர் அ. ரவி தலைமையில் 10 அம்சக் கோரிக்கைகளை வலியுறுத்தி வட்டாட்சியர், துணை வட்டாட்சியர், வருவாய் ஆய்வாளர்கள் என 200-க்கும் மேற்பட்டோர் 1 நாள் தற்செயல் விடுப்பு எடுத்தனர்.\n- தமிழ்நாடு வருவாய்த்துறை அலுவலர்கள் சங்கம்: மாவட்டத் தலைவர் பிரேம்குமார் தலைமையில் 17 அம்சக் கோரிக்கைகளை வலியுறுத்தி அலுவலக உதவியாளர்கள் முதல் வட்டாட்சியர்கள் வரை 250-க்கும் மேற்பட்டோர் 2 நாள் தற்செயல் விடுப்பு எடுத்து காத்திருப்புப் போராட்டத்தைத் தொடங்கினர்.\n- தமிழ்நாடு வருவாய்த்துறை பதவி உயர்வு அலுவலர்கள் சங்கம்: மாவட்டத் தலைவர் செல்வம் தலைமையில் 70-க்கும் மேற்பட்ட வருவாய் ஆய்வாளர்கள் 1 நாள் தற்செயல் விடுப்பு போராட்டம் நடத்தினர்.\n📉 பாதிப்பு:\nஇதனால் விசாரணை பணிகள் மற்றும் சான்றிதழ் வழங்கும் பணிகள் பாதிக்கப்பட்டதில், ஒரே நாளில் சுமார் 10,000 சான்றிதழ்கள் வழங்கப்படாமல் தேங்கின.\nRevenue department employees strike in Trichy | Trichy news\n📍 திருச்சி மாவட்டம் | 30 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #போராட்டம் #திருச்சி",
-   "prompts": "A group of local citizens wait anxiously outside the empty service counters of the Trichy Taluk office, while wooden desks and chairs behind the service windows remain completely vacant due to the revenue department staff casual leave strike. The spacious interior hall of the Trichy government office features high ceilings, traditional plaster walls, and wooden service counters. About eight local citizens, including men in formal shirts and women in colorful sarees, are seen from behind sitting on metal waiting benches or standing in line near the empty counters. Stacks of pending application paper files and folders rest untouched on the wooden desks behind empty office chairs. Bright morning daylight streams in through broad open windows under a clear sky. Vivid, natural colours of bright sarees contrast with rich wooden desk tones and off-white walls. Professional DSLR, 35 mm lens, eye-level medium shot with the empty desk counter centered clearly in the frame. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA detailed close-up shot focuses on neat stacks of pending official application paper files sitting untouched on a wooden service desk inside the empty Trichy government revenue office. The interior setting features a traditional polished wooden counter desk with soft light filtering from nearby side windows. No people are in focus, with only a blurred outline of an empty swivel office chair in the background behind the desk. Thick paper folders tied with traditional red cotton ribbon, printed application forms, a wooden stamp holder, and an unlit desktop computer monitor sit idle on the table surface. Bright morning indoor lighting highlights fine textures on the paper and wood. Deep natural tones of brown timber, pale paper files, and vibrant red file bindings create a calm, still atmosphere. Professional DSLR, 50 mm lens, shallow depth of field close-up shot with the stacked paper files crisp and centered in the frame. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide exterior view shows the classic architecture of the Trichy Taluk office building, where frustrated local citizens gather around the wide courtyard and entrance veranda while office operations remain halted. The scene takes place at the government building campus in Trichy, featuring a yellow-painted concrete structure with stone steps and large arched entrances. Around fifteen local citizens in everyday Tamil Nadu attire are scattered across the shady paved courtyard, standing in small groups or walking towards the quiet main door, viewed from a distance. A row of parked two-wheelers, including motorcycles and scooters, sits neatly under the shade of a large green neem tree near the boundary wall. Warm golden morning sunlight illuminates the scene under a clear deep-blue sky. Vivid green foliage, bright yellow wall paint, and warm sunlit textures give a clear, crisp feel. Professional DSLR, 24 mm wide-angle lens, slightly high angle centered on the entrance facade. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/29/%E0%AE%B5%E0%AE%B0%E0%AF%81%E0%AE%B5%E0%AE%BE%E0%AE%AF%E0%AF%8D%E0%AE%A4%E0%AF%8D-%E0%AE%A4%E0%AF%81%E0%AE%B1%E0%AF%88-%E0%AE%8A%E0%AE%B4%E0%AE%BF%E0%AE%AF%E0%AE%BE%E0%AF%8D%E0%AE%95%E0%AE%B3%E0%AF%8D-%E0%AE%AA%E0%AF%8B%E0%AE%B0%E0%AE%BE%E0%AE%9F%E0%AF%8D%E0%AE%9F%E0%AE%AE%E0%AF%8D",
-   "published": "2026-12-30T00:04:00+05:30",
-   "verification": "DRAFT (gemini/gemini-3.6-flash) - fact-check: no problems found",
-   "note": "free-model draft gemini/gemini-3.6-flash, 2 attempt(s), 0 validator problem(s)",
+   "reel_script": "ஸ்ரீரங்கம் ரெங்கநாதர் கோவிலில் வைகுண்ட ஏகாதசி பெருவிழா கோலாகலமாக நிறைவு பெற்றுள்ளது. திருச்சி ஸ்ரீரங்கம் ரெங்கநாதர் கோவிலில் நடைபெற்ற இந்த விழாவின் முக்கிய நிகழ்வான நம்மாழ்வார் மோட்சம், டிசம்பர் 30ஆம் தேதி நடைபெற்றது. இதில் நம்பெருமாள் திருவடிகளில் நம்மாழ்வார் சரணாகதி அடையும் நிகழ்வு மிகச் சிறப்பாக நடைபெற்றது. இதன் மூலம் வைகுண்ட ஏகாதசி பெருவிழா இனிதே நிறைவடைந்தது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🛕 ஸ்ரீரங்கத்தில் நம்மாழ்வார் மோட்சத்துடன் வைகுண்ட ஏகாதசி விழா நிறைவு\n📍 இடம்: ஸ்ரீரங்கம் ரெங்கநாதர் கோவில், திருச்சி\n🗓️ நாள்: டிசம்பர் 30\n\n📰 முழு விவரம்:\nதிருச்சி ஸ்ரீரங்கம் ரெங்கநாதர் கோவிலில் நடைபெற்ற வைகுண்ட ஏகாதசி பெருவிழா, நம்மாழ்வார் மோட்சத்துடன் டிசம்பர் 30ஆம் தேதி நிறைவு பெற்றது. நம்பெருமாள் திருவடிகளில் நம்மாழ்வார் சரணாகதி அடையும் நிகழ்வுடன் வைகுண்ட ஏகாதசி பெருவிழா இனிதே நிறைவு பெற்றது.\n\nSrirangam Ranganathar temple Vaikunta Ekadasi festival Nammalvar Moksham | Trichy news\n📍 ஸ்ரீரங்கம், திருச்சி | 30 டிசம்பர்\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Srirangam #ஸ்ரீரங்கம் #TrichyNews",
+   "prompts": "A temple priest in a traditional white dhoti and sacred thread performs the final ritual before the processional deity Namperumal, who is heavily adorned with thick multi-colored flower garlands of roses and marigolds. The idol of Nammalvar is placed reverently at the deity's feet, signifying the Moksham ceremony. The scene takes place inside a grand stone-pillared mandapam of the Srirangam Ranganathar Temple. Devotees are seen from behind, standing with folded hands. The lighting is warm from traditional oil lamps, creating a golden glow on the bronze idols and the carved pillars. Vivid colors of green tulsi and red flowers dominate. Professional DSLR, 35mm, eye level, the deity and saint idols LARGE and in the CENTRE. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA detailed close-up of the deity's feet (Thiruvadi) almost completely covered in a thick heap of fresh green tulsi leaves and fragrant white jasmine flowers during the Moksham ritual. The intricate golden carvings of the pedestal are visible beneath the floral offerings. The light is soft and focused, highlighting the textures of the leaves and the metallic sheen of the idol. The mood is serene and spiritual, capturing the core moment of surrender described in the news. Professional DSLR, 35mm, close-up, high dynamic range, crisp detail on the petals and leaves. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle shot of the magnificent Srirangam Rajagopuram, the tallest temple tower with its colorful tiers, rising into a clear deep-blue sky with a few white clouds. In the foreground, a large crowd of devotees, men in white dhotis and women in bright silk sarees, are seen from behind as they walk through the temple's stone-paved outer courtyard after the festival conclusion. The morning sun casts long, sharp shadows across the ground. The white-washed temple walls and the vibrant gopuram create a rich, colorful scene. Professional DSLR, 35mm, slightly high angle to capture the scale of the tower and the crowd. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamalar.com/news/tamil-nadu-district-news-trichirappalli/nirmalwar-moksham-at-srirangam/4417430",
+   "published": "2026-12-30T19:09:03+05:30",
+   "verification": "DRAFT (gemini/gemini-3.6-flash + repair gemini/gemini-3.1-flash-lite + proofread gemini/gemini-3.1-flash-lite) - fact-check: no problems found",
+   "note": "free-model draft gemini/gemini-3.6-flash + repair gemini/gemini-3.1-flash-lite + proofread gemini/gemini-3.1-flash-lite, 1 attempt(s), 0 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
-   "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261230/770384606cd23185.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261230/bd7fef546faf53d0.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261230/fc931a0cf6155f40.jpg#ai"
-   ]
+   "auto_images": true
   },
   {
-   "tamil_headline": "திருச்சி மாநகராட்சி கூட்டத்திற்கு அதிகாரிகள் வராததால் தர்ணா: காரை மறித்து கவுன்சிலர்கள் போராட்டம்",
-   "english_headline": "Officials boycott Trichy Corporation council meeting; protesting councillors block commissioner's car and lock gates",
-   "category": "Civic Issues",
-   "location": "திருச்சி",
+   "tamil_headline": "முசிறி சார்-பதிவாளர் அலுவலகத்தில் அதிகாலையில் தீ விபத்து: கணினிகள், ஆவணங்கள் எரிந்து நாசம்",
+   "english_headline": "Early morning fire breaks out at Musiri Sub-Registrar office in Trichy district; computers and documents destroyed",
+   "category": "Government & Services",
+   "location": "Musiri town, Trichy district",
    "importance": "High",
    "scope": "local",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "மாநகராட்சி போராட்டம்",
-    "loc": "திருச்சி மாநகராட்சி",
-    "hl1": "திருச்சியில் மாநகராட்சி கூட்டத்தில் தர்ணா",
-    "hl2": "அதிகாரிகள் வராததால் பரபரப்பு",
+    "cat": "தீ விபத்து",
+    "loc": "முசிறி, திருச்சி",
+    "hl1": "முசிறி சார்-பதிவாளர் அலுவலகத்தில் தீ",
+    "hl2": "கணினிகள், ஆவணங்கள் நாசம்",
     "slides": [
      {
-      "title": "என்ன நடந்தது?",
+      "title": "எங்கு நடந்தது?",
       "lines": [
-       "திருச்சி மாநகராட்சி கூட்டம் டிசம்பர் 30 நடந்தது",
-       "காலை 10:45 மணி வரை அதிகாரிகள் வரவில்லை",
-       "ஆத்திரமடைந்த கவுன்சிலர்கள் தரையில் அமர்ந்து தர்ணா"
+       "திருச்சி மாவட்டம் முசிறியில் சம்பவம்",
+       "சார்-பதிவாளர் அலுவலக கணினி அறையில் தீ",
+       "டிசம்பர் 30 அதிகாலை வேளையில் விபத்து"
       ]
      },
      {
-      "title": "கார் முற்றுகை",
+      "title": "தீ அணைப்பு",
       "lines": [
-       "நுழைவாயிலில் கவுன்சிலர்கள் மாதிரி கூட்டம் நடத்தினர்",
-       "ஆணையர் பொன்மணி காரை மறித்து வாக்குவாதம்",
-       "மாநகராட்சி அலுவலகக் கதவைப் பூட்டி முழக்கமிட்டனர்"
+       "கரும்புகை கண்டு பொதுமக்கள் தகவல்",
+       "முசிறி தீயணைப்பு வீரர்கள் தீயை அணைத்தனர்",
+       "மற்ற பகுதிகளுக்கு பரவாமல் தடுப்பு"
       ]
      },
      {
-      "title": "காரணம் என்ன?",
+      "title": "சேத விவரம்",
       "lines": [
-       "அதிமுக பேனர் விவகாரத்தில் ஊழியர்கள் எதிர்ப்பு",
-       "8 மாதங்களாக அடிப்படைப் பணிகள் முடக்கம் எனப் புகார்",
-       "கூட்டம் ஒத்திவைக்கப்பட்டுள்ளதாக மேயர் தகவல்"
+       "கணினிகள், பத்திரப்பதிவு ஆவணங்கள் சேதம்",
+       "மேஜை, நாற்காலிகள் எரிந்து நாசமாகின",
+       "முசிறி போலீசார் தீவிர விசாரணை"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சியில் மாநகராட்சி கூட்டத்தை அதிகாரிகள் புறக்கணித்ததால், கவுன்சிலர்கள் கதவைப் பூட்டி தர்ணா போராட்டம் நடத்தினர். டிசம்பர் 30ஆம் தேதி காலை 10:45 மணி வரை அதிகாரிகள் வரவில்லை. கூட்டத்தைப் புறக்கணித்து வெளியேறிய கவுன்சிலர்கள், அலுவலக நுழைவாயிலில் மாதிரி கூட்டம் நடத்தினர். ஆணையர் பொன்மணியின் காரை மறித்து வாக்குவாதம் செய்து, கதவைப் பூட்டி முழக்கமிட்டனர். கடந்த 8 மாதங்களாக அடிப்படைப் பணிகள் முடங்கியுள்ளதாக கவுன்சிலர்கள் குற்றம் சாட்டினர். அதிகாரிகள் வராததால் கூட்டம் ஒத்திவைக்கப்பட்டுள்ளதாக மேயர் அன்பழகன் தெரிவித்தார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 திருச்சியில் மாநகராட்சி கூட்டத்தை புறக்கணித்த அதிகாரிகள்: கதவை பூட்டி கவுன்சிலர்கள் தர்ணா!\n📍 இடம்: திருச்சி மாநகராட்சி அலுவலகம், திருச்சி\n🗓️ நாள்: டிசம்பர் 30, 2026\n🕘 நேரம்: காலை 10:00 மணி\n👮 நிலைமை: மாநகராட்சி கூட்டம் ஒத்திவைப்பு, கவுன்சிலர்கள் போராட்டம்\n\n📰 முழு விவரம்:\nதிருச்சி மாநகராட்சி கூட்டம் டிசம்பர் 30 காலை 10 மணிக்கு திட்டமிடப்பட்டிருந்தது. திமுக, அதிமுக, காங்கிரஸ், விசிக உறுப்பினர்கள் வந்திருந்த நிலையில், காலை 10:45 மணி வரை ஆணையர் பொன்மணி உள்ளிட்ட அதிகாரிகள் வரவில்லை. கடந்த 6 மாதங்களாக வளர்ச்சிப் பணிகள் முடங்கியுள்ள நிலையில், கூட்டத்தின்போதே அலுவலர்கள் போராட்டம் அறிவிப்பது ஏன் என கவுன்சிலர்கள் கேள்வி எழுப்பினர். மேயர் அன்பழகன் சமாதானம் செய்ய முயன்றும் வாக்குவாதம் ஏற்பட்டது. பின்னர் நுழைவாயிலில் மாதிரி கூட்டம் நடத்திய கவுன்சிலர்கள், ஆணையர் காரை மறித்து கதவைப் பூட்டி போராட்டத்தில் ஈடுபட்டனர். அதிகாரிகள் வராததால் கூட்டம் ஒத்திவைக்கப்பட்டது.\n\nTrichy Corporation council meeting boycotted by officials councillors protest | Trichy news\n📍 திருச்சி மாநகராட்சி, திருச்சி மாவட்டம் | 30 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyCorporation #TrichyNews #திருச்சி",
-   "prompts": "A group of municipal councillors sits directly on the concrete driveway to block a white official sedan attempting to drive out of the complex. The scene takes place at the main compound entrance of the Trichy Corporation office building in Trichy city. Around fifteen councillors, men in traditional white dhotis and women in colourful sarees, are seen from behind, sitting closely together facing the front bumper of the car. The official white sedan is stopped short, surrounded by the seated crowd in front of tall iron gates. The time is bright morning under clear skies with harsh sunlight. Vivid colours of red and yellow sarees contrast with white attire against the grey driveway, capturing a high dynamic range and tense atmosphere. Shot at eye level with a 35mm lens, keeping the car and seated group large in the center. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA crisp detail shot of a heavy metal chain and brass padlock tightly securing the tall main iron gate of the municipal office shut. The location is the outer gate of the Trichy Corporation building in Trichy. Out-of-focus councillors in traditional attire stand behind the tall vertical bars of the iron fence in the background, raising hands in motion. The central focus is strictly on the iron gate bars, thick chain links, and brass padlock; no words, text, or logos appear anywhere on the gate or background. Warm late-morning sunlight reflects sharply off the metallic chain and padlock. Rich contrast with deep iron grey, golden brass tones, and crisp foreground textures creates a serious, focused mood. Captured with a 50mm close-up lens, placing the lock center frame. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle view shows numerous councillors seated in a semi-circle on the paved courtyard in front of the grand administrative building façade during a protest session. Located at the Trichy Corporation office परिसर in Trichy, featuring classic government architectural columns and tall arched doorways framed by green neem trees. More than twenty councillors, seen from a high angle from behind, sit on the ground near the grand entrance steps while parked official cars stand idle to the side. Bright mid-morning daylight casts sharp, distinct shadows across the wide paved courtyard under a deep blue sky. Rich, natural colors bring out the white shirts, vibrant sarees, and lush green foliage in high clarity. Taken with a 24mm wide lens from a slightly elevated perspective, centering the building facade and gathered crowd. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://tamil.indianexpress.com/tamilnadu/corporation-officials-skip-council-meeting-councillors-stage-sit-in-protest-in-trichy-12964226",
-   "published": "2026-12-30T15:42:57+05:30",
-   "verification": "DRAFT (gemini/gemini-3.1-flash-lite) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): 8 ('கடந்த 8 மாதங்களாக அடிப்படைப் பணிகள் எதுவும் நடைபெறாமல் சாலைக')",
-   "note": "free-model draft gemini/gemini-3.1-flash-lite, 1 attempt(s), 1 validator problem(s)",
+   "reel_script": "முசிறி சார்-பதிவாளர் அலுவலகத்தில் அதிகாலையில் தீ விபத்து ஏற்பட்டுள்ளது. திருச்சி மாவட்டம் முசிறியில் உள்ள சார்-பதிவாளர் அலுவலக கணினி அறையில் டிசம்பர் 30ஆம் தேதி அதிகாலை தீப்பற்றியது. இந்நிலையில் அலுவலகத்திலிருந்து கரும்புகை வெளியேறுவதை கண்ட பொதுமக்கள் முசிறி தீயணைப்பு நிலையத்திற்கு தகவல் தெரிவித்தனர். இதையடுத்து விரைந்து வந்த தீயணைப்பு வீரர்கள் தீயை அணைத்து மற்ற பகுதிகளுக்கு பரவாமல் தடுத்தனர். இந்த விபத்தில் கணினிகள், பத்திரப்பதிவு ஆவணங்கள், மேஜை மற்றும் நாற்காலிகள் எரிந்து நாசமாகின. இதுகுறித்து முசிறி போலீசார் தீவிர விசாரணை நடத்தி வருகின்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🔥 முசிறி சார்-பதிவாளர் அலுவலகத்தில் தீ விபத்து: கணினிகள், ஆவணங்கள் எரிந்து நாசம்!\n📍 இடம்: சார்-பதிவாளர் அலுவலகம், முசிறி, திருச்சி மாவட்டம்\n🗓️ நாள்: டிசம்பர் 30\n👮 நடவடிக்கை: முசிறி போலீசார் விசாரணை\n🔖 இந்த விவரங்களை Save செய்து வைத்துக்கொள்ளுங்கள்.\n\n📰 முழு விவரம்:\nதிருச்சி மாவட்டம் முசிறியில் உள்ள சார்-பதிவாளர் அலுவலகத்தில் டிசம்பர் 30 அதிகாலை தீ விபத்து ஏற்பட்டது. அலுவலகத்தின் கணினி அறையில் பற்றிய தீ, அதிகாலை நேரம் என்பதால் யாருக்கும் தெரியவில்லை.\n\nஅலுவலகத்திலிருந்து கரும்புகை வருவதை கவனித்த பொதுமக்கள், முசிறி தீயணைப்பு நிலையத்திற்கு தகவல் கொடுத்தனர். விரைந்து வந்த வீரர்கள் தீயை அணைத்து, மற்ற இடங்களுக்கு பரவாமல் தடுத்தனர்.\nஇந்த விபத்தில் கணினிகள், பத்திரப்பதிவு ஆவணங்கள் மற்றும் அலுவலக மேஜை, நாற்காலிகள் எரிந்து சேதமடைந்தன. இந்த சம்பவம் குறித்து முசிறி போலீசார் விசாரணை மேற்கொண்டு வருகின்றனர்.\nMusiri Sub Registrar office fire accident | Trichy news\n📍 முசிறி, திருச்சி மாவட்டம் | 30 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Musiri #தீவிபத்து #TrichyNews",
+   "prompts": "Firefighters in their dark uniforms stand outside the charred windows of the Musiri Sub-Registrar office, a two-storey government building with cream-colored walls now stained with black soot. Wisps of grey smoke still drift from the open windows of the computer room. Two police officers in khaki stand at a distance, observing the cooling operations. The early morning light is soft and cool, casting long shadows across the compound. The mood is somber and quiet, with high dynamic range capturing the contrast between the bright walls and the dark, burnt interior. Professional DSLR, 35mm, eye level, the damaged building facade is large and centered. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail of the destruction inside the office shows several melted black computer monitors and charred CPU towers resting on a heavily burnt wooden table. Scattered across the table and the ash-covered floor are bundles of half-burnt registration documents with blackened, curled edges. The textures of the melted plastic and the grey ash are crisp and detailed. Soft morning light enters from a nearby window, highlighting the debris. The mood is respectful and calm, focusing on the loss of records. Professional DSLR, 35mm, slightly high angle, the burnt equipment is the central focus. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of the Musiri Sub-Registrar office building from the main road, showing a red fire engine parked near the entrance gate. The functional architecture of the Tamil Nadu government office is visible, with its compound wall and small garden area. A small group of local residents and police officers in khaki are gathered at a respectful distance, seen only from behind. The sky is a clear, deep morning blue with a few light clouds. The scene is vivid and natural, capturing the aftermath of the emergency in the town. Professional DSLR, 35mm, wide angle, showing the entire building and the fire engine in the foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamalar.com/news/tamil-nadu-news/fire-breaks-out-at-musiri-sir-registrar-s-office/4417451",
+   "published": "2026-12-30T18:11:03+05:30",
+   "verification": "DRAFT (gemini/gemini-3.6-flash + repair gemini/gemini-3.1-flash-lite + proofread gemini/gemini-3.1-flash-lite) - fact-check: no problems found",
+   "note": "free-model draft gemini/gemini-3.6-flash + repair gemini/gemini-3.1-flash-lite + proofread gemini/gemini-3.1-flash-lite, 1 attempt(s), 0 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
-   "auto_images": true
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261230/016212257693c97b.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261230/a3646b13e6d23b96.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261230/6e47dc311f9e563f.jpg#ai"
+   ]
   }
  ]
 }

@@ -1,95 +1,111 @@
-held power cuts that never posted do not count as filed: ['RN-624']
-writing [N]: மாநகராட்சி கூட்டத்தை புறக்கணித்த அதிகாரிகள்; கவுன்சிலர்கள் த
-writing [N]: வருவாய்த் துறை ஊழியா்கள் போராட்டம்
+writing [N]: ஸ்ரீரங்கத்தில் நர்மாழ்வார் மோட்சம்
+writing [N]: மாநகராட்சி கூட்டத்தை புறக்கணித்த அதிகாரிகள் கமிஷனர் கார் முற
+writing [N]: முசிறி சார் – பதிவாளர் அலுவலகத்தில் தீ விபத்து
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
-ok gemini/gemini-3.6-flash (34s)
-attempt 1 gemini/gemini-3.6-flash: 3 problems
-  numbers not found in the article: 520
-  slides_spec.loc 'திருச்சி மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 27 ('வருவாய்த் துறை ஊழியா்களின் தற்செயல் விடுப்புப் போராட்டத்தால்'); 12 ('முதுநிலை வருவாய் ஆய்வாளா்களுக்கு நிலை - 12 ஊதியம் வழங்க வேண்'); 5 ('துணை வட்டாட்சியா் பதவி உயா்வுக்கான பயிற்சிக் காலத்தை 5 ஆண்டி'); 4 ('துணை வட்டாட்சியா் பதவி உயா்வுக்கான பயிற்சிக் காலத்தை 5 ஆண்டி'); 5 ('5 ஆண்டு பணி முடித்த நேரடி நியமன அலுவலா்களுக்கு ஸ்பெஷல் டிடி '); 10 ('5 ஆண்டு பணி முடித்த நேரடி நியமன அலுவலா்களுக்கு ஸ்பெஷல் டிடி ')
-ok gemini/gemini-3.1-flash-lite (2s)
-repair 1 gemini/gemini-3.1-flash-lite: 3 -> 3 problems
-  reel_script has 48 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  numbers not found in the article: 450
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 2 ('5 ஆண்டு பணி முடித்த நேரடி நியமன அலுவலா்களுக்கு ஸ்பெஷல் டிடி '); 200 ('ரவி தலைமையில் வட்டாட்சியா், துணை வட்டாட்சியா், வருவாய் ஆய்வா'); 2 ('ரவி தலைமையில் வட்டாட்சியா், துணை வட்டாட்சியா், வருவாய் ஆய்வா'); 250 ('ரவி தலைமையில் வட்டாட்சியா், துணை வட்டாட்சியா், வருவாய் ஆய்வா'); 70 ('ரவி தலைமையில் வட்டாட்சியா், துணை வட்டாட்சியா், வருவாய் ஆய்வா')
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+ok gemini/gemini-3.6-flash (22s)
+attempt 1 gemini/gemini-3.6-flash: 1 problems
+  slides must have 3 or 4 items
 ok gemini/gemini-3.1-flash-lite (1s)
-repair 2 gemini/gemini-3.1-flash-lite: 3 -> 3 problems
-  reel_script has 57 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  numbers not found in the article: 520
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 10 ('5 ஆண்டு பணி முடித்த நேரடி நியமன அலுவலா்களுக்கு ஸ்பெஷல் டிடி '); 17 ('ரவி தலைமையில் வட்டாட்சியா், துணை வட்டாட்சியா், வருவாய் ஆய்வா')
-fail gemini/gemini-3.6-flash: Expecting ',' delimiter: line 1 column 1181 (char 1180)
-ok gemini/gemini-3.6-flash (46s)
-attempt 1 gemini/gemini-3.6-flash: 3 problems
-  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 8 ('கடந்த 8 மாதங்களாக அடிப்படைப் பணிகள் எதுவும் நடைபெறாமல் சாலைக')
-  copied sentences: the caption repeats 12 words in a row of the article - tell the same facts in your own short sentences
-ok gemini/gemini-3.6-flash (55s)
+repair 1 gemini/gemini-3.1-flash-lite: 1 -> 1 problems
+  reel_script has 43 words; need 45-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+ok gemini/gemini-3.1-flash-lite (1s)
 ok gemini/gemini-3.1-flash-lite (0s)
-factcheck: 2 flag(s) dropped - the date is the article's own day word, or the checker itself says it is right
-  The reel_script incorrectly states that the strike was held to demand the release of the promotion list on December 29; the article states the strike happened on December 29 to demand the release of the list, not that the list was to be released on that date.
-  The slide_spec incorrectly states that the strike happened on December 29 as a demand; the article states the strike happened on December 29 to demand the release of the list, not that the list was to be released on that date.
-factcheck by gemini/gemini-3.1-flash-lite: 0 problems
-attempt 2 gemini/gemini-3.6-flash: 0 problems
-ok gemini/gemini-3.1-flash-lite (2s)
-hl1 stays whole (41 letters): 'திருச்சியில் மாநகராட்சி கூட்டத்தில் தர்ணா'
-repair 1 gemini/gemini-3.1-flash-lite: 3 -> 1 problems
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 6 ('கடந்த 6 மாதங்களாக வளர்ச்சிப் பணிகள் முடங்கியுள்ள நிலையில், க')
-ok gemini/gemini-3.1-flash-lite (1s)
-hl1 stays whole (41 letters): 'திருச்சியில் மாநகராட்சி கூட்டத்தில் தர்ணா'
+factcheck by gemini/gemini-3.1-flash-lite: 1 problems
+  The article does not mention the presence of devotees (பக்தர்கள்) at the event, but the slides_spec and reel_script include this detail.
 repair 2 gemini/gemini-3.1-flash-lite: 1 -> 1 problems
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 8 ('கடந்த 8 மாதங்களாக அடிப்படைப் பணிகள் எதுவும் நடைபெறாமல் சாலைக')
-hl1 stays whole (41 letters): 'திருச்சியில் மாநகராட்சி கூட்டத்தில் தர்ணா'
-hl1 stays whole (41 letters): 'திருச்சியில் மாநகராட்சி கூட்டத்தில் தர்ணா'
-ok gemini/gemini-3.1-flash-lite (3s)
-proofread rejected (2 problems)
+  fact-check: The article does not mention the presence of devotees (பக்தர்கள்) at the event, but the slides_spec and reel_script include this detail.
+ok gemini/gemini-3.6-flash (28s)
+attempt 1 gemini/gemini-3.6-flash: 2 problems
   sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  post_to must be 'Trichy 360'
-viral: caption - திருச்சி மாவட்டத்தில் வருவாய்த்துறை ஊழியர்கள் போராட்டம்: 10,000 சான்றிதழ்கள் தேங
+  copied sentences: the caption repeats 15 words in a row of the article - tell the same facts in your own short sentences
 ok gemini/gemini-3.1-flash-lite (2s)
-hl1 stays whole (41 letters): 'திருச்சியில் மாநகராட்சி கூட்டத்தில் தர்ணா'
-proofread rejected (3 problems)
-  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+hl2 stays whole (31 letters): 'நம்மாழ்வார் மோட்சத்துடன் நிறைவு'
+proofread by gemini/gemini-3.1-flash-lite: 0 problems
+viral: caption - ஸ்ரீரங்கத்தில் நம்மாழ்வார் மோட்சத்துடன் வைகுண்ட ஏகாதசி பெருவிழா நிறைவு
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
+ok gemini/gemini-3.1-flash-lite (2s)
+ok gemini/gemini-3-flash-preview (8s)
+bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261230-2038","first":"RN-775"}
+posting job started at once
+ok gemini/gemini-3.5-flash (36s)
+attempt 1 gemini/gemini-3.5-flash: 4 problems
+  hl2 is 31 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
+  reel_script has 56 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  numbers not found in the article: 6
+  copied sentences: the caption repeats 15 words in a row of the article - tell the same facts in your own short sentences
+ok gemini/gemini-3.1-flash-lite (2s)
+ok gemini/gemini-3.1-flash-lite (0s)
+factcheck by gemini/gemini-3.1-flash-lite: 0 problems
+repair 1 gemini/gemini-3.1-flash-lite: 4 -> 0 problems
+ok gemini/gemini-3.1-flash-lite (2s)
+hl2 stays whole (31 letters): 'அதிகாரிகள் கூட்டம் புறக்கணிப்பு'
+proofread rejected (2 problems)
+  reel_script has 57 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
   post_to must be 'Trichy 360'
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 6 ('கடந்த 6 மாதங்களாக வளர்ச்சிப் பணிகள் முடங்கியுள்ள நிலையில், க')
-viral: caption - திருச்சி மாநகராட்சி கூட்டத்திற்கு அதிகாரிகள் வராததால் தர்ணா: காரை மறித்து கவுன்ச
-ok gemini/gemini-3.6-flash (30s)
+viral: caption - திருச்சி மாநகராட்சி கூட்டத்தைப் புறக்கணித்த அதிகாரிகள்: கமிஷனர் பொன்மணியின் காரை
+ok gemini/gemini-3-flash-preview (7s)
+fail gemini/gemini-3.1-flash-lite: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+ok gemini/gemini-3.1-flash-lite (0s)
+factcheck by gemini/gemini-3.1-flash-lite: 0 problems
+repair 1 gemini/gemini-3.1-flash-lite: 2 -> 0 problems
+ok gemini/gemini-3.1-flash-lite (2s)
+ok gemini/gemini-3.1-flash-lite (0s)
+factcheck by gemini/gemini-3.1-flash-lite: 0 problems
+proofread by gemini/gemini-3.1-flash-lite: 0 problems
+viral: caption - முசிறி சார்-பதிவாளர் அலுவலகத்தில் அதிகாலையில் தீ விபத்து: கணினிகள், ஆவணங்கள் எரி
+ok gemini/gemini-3-flash-preview (6s)
 picture library: the private copy is used
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
-library check: lib_protest_crowd_1.jpg 35, tn_protest_01.jpg 45
-opening check: th_protest_1.jpg 78, th_protest_2.jpg 45, th_protest_4.jpg 75, th_protest_3.jpg 82
-imagegen: cloudflare black-forest-labs/flux-1-schnell 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like 
-imagegen: pollinations 402: {"success":false,"error":{"message":"This request needs $0.0020 available. One balance must cover it. Complete a Quest (https://enter.pollinations.ai/quests?ref=agent_low_balance_quests) or top up (ht
-imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ...
-imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ...
-image match: True The scene depicts a large stack of documents tied with red string on an office desk, which directly illustrates a story 
-fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ...
-imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ...
-image match: True The illustration shows a government office courtyard with employees and citizens, fitting the theme of a revenue departm
-images made: 3 for 'Revenue department staff strike in Trich'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261230-1639","first":"RN-773"}
-posting job started at once
-ok gemini/gemini-3.6-flash (26s)
-bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261230-1639","first":"RN-774"}
+library check: lib_fire_engine_1.jpg 75
+opening check: th_fire_1.jpg 85, th_fire_2.jpg 70, th_fire_3.jpg 85, th_fire_4.jpg 80
+image match: True The illustration depicts a burnt office with destroyed computers and documents, perfectly matching the news story about 
+image match: True The scene depicts a fire truck at a government office, which fits the context of the news story. However, the text on th
+image match: refused - garbled letters on a board
+image match: True The scene depicts a fire truck in front of a government office, which matches the news story. However, the large buildin
+image match: refused - garbled letters on a board
+images made: 3 for 'Early morning fire breaks out at Musiri '
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261230-2041","first":"RN-776"}
 earlier stories still waiting for images: []
 instagram check: 50 recent posts read from the page
 pick round: only the picked links are written (research_free/pick.py)
-manual link added: https://tamil.indianexpress.com/tamilnadu/corporation-officials-skip-council-meeting-councillors-stage-sit-in-protest-in-trichy-12964226
-manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/29/%E0%AE%B5%E0%AE%B0%E0%AF%81%E0%AE%B5%E0%AE%BE%E0%AE%AF%E0%AF%8D%E0%AE%A4%E0%AF%8D-%E0%AE%A4%E0%AF%81%E0%AE%B1%E0%AF%88-%E0%AE%8A%E0%AE%B4%E0%AE%BF%E0%AE%AF%E0%AE%BE%E0%AF%8D%E0%AE%95%E0%AE%B3%E0%AF%8D-%E0%AE%AA%E0%AF%8B%E0%AE%B0%E0%AE%BE%E0%AE%9F%E0%AF%8D%E0%AE%9F%E0%AE%AE%E0%AF%8D
-candidate filter: collected=2
-to write: 2 Trichy district candidates (max 2 stories)
-round: top 2 of 2 candidates
-candidates waiting: 2 Trichy; time left 79 min
-try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
-try (N) manual=True: https://tamil.indianexpress.com/tamilnadu/corporation-offici
-auto images: 1 of 1 stories ({'fal-ai/flux/schnell': 2})
+manual link added: https://www.dinamalar.com/news/tamil-nadu-news/fire-breaks-out-at-musiri-sir-registrar-s-office/4417451
+manual link added: https://www.dinamalar.com/news/tamil-nadu-news/officials-block-commissioner-s-car-for-boycotting-municipal-corporation-meeting/4417642
+manual link added: https://www.dinamalar.com/news/tamil-nadu-district-news-trichirappalli/nirmalwar-moksham-at-srirangam/4417430
+candidate filter: collected=3
+to write: 3 Trichy district candidates (max 3 stories)
+round: top 3 of 3 candidates
+candidates waiting: 3 Trichy; time left 79 min
+try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-district-news-tric
+try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/officials-blo
+try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/fire-breaks-o
+auto images: 0 of 1 stories ({})
 posting job started at once
-auto images: 0 of 1 stories ({'fal-ai/flux/schnell': 2})
-candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 76 min
-filed: 2 Trichy district stories (target 2), reels only
+NOT filed (N) மாநகராட்சி கூட்டத்தை புறக்கணித்த அதிகாரிகள் கமிஷனர: duplicate after write
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})
+candidate loop ended: left 0, tried={'N': 3}, done={'N': 2}, time left 77 min
+filed: 2 Trichy district stories (target 3), reels only
 queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":2,"updated":0} 
+All News sheet: {"ok":true,"added":3,"updated":0} 
 stories: 2
