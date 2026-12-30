@@ -68,7 +68,8 @@
    "score": 11.120000000000001,
    "power_cut": false,
    "suicide": false,
-   "listed_at": "2026-12-30T12:33:45.233195+05:30"
+   "listed_at": "2026-12-30T12:33:45.233195+05:30",
+   "picked_at": "2026-12-30T12:37:05.758833+05:30"
   },
   "Cc6fa75b": {
    "id": "Cc6fa75b",
@@ -81,7 +82,8 @@
    "score": 6.0,
    "power_cut": false,
    "suicide": false,
-   "listed_at": "2026-12-30T12:33:45.233195+05:30"
+   "listed_at": "2026-12-30T12:33:45.233195+05:30",
+   "picked_at": "2026-12-30T12:37:05.758837+05:30"
   },
   "C35364a7": {
    "id": "C35364a7",
@@ -94,7 +96,8 @@
    "score": 2.7,
    "power_cut": false,
    "suicide": false,
-   "listed_at": "2026-12-30T12:33:45.233195+05:30"
+   "listed_at": "2026-12-30T12:33:45.233195+05:30",
+   "picked_at": "2026-12-30T12:37:05.758839+05:30"
   },
   "Ce4d8b78": {
    "id": "Ce4d8b78",
@@ -685,8 +688,25 @@
    ],
    "sent": false,
    "deadline": "2026-12-30T13:33:45.233195+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 6 of 3 by insights",
+    "ids": [
+     "Ca0d39b5",
+     "Cc6fa75b",
+     "C35364a7"
+    ],
+    "topics": {
+     "Ca0d39b5": "accident",
+     "Cc6fa75b": "politics",
+     "C35364a7": "other"
+    },
+    "at": "2026-12-30T12:37:05.758820+05:30"
+   },
+   "written": [
+    "C35364a7",
+    "Ca0d39b5",
+    "Cc6fa75b"
+   ]
   }
  },
  "retry": {},
