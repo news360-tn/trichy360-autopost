@@ -86,7 +86,8 @@
     "https://www.dinakaran.com/district/trichy-311226-2/amp"
    ],
    "listed_at": "2026-12-31T04:33:52.572738+05:30",
-   "picked_at": "2026-12-31T04:37:07.092034+05:30"
+   "picked_at": "2026-12-31T04:37:07.092034+05:30",
+   "posted": true
   },
   "C9e384f1": {
    "id": "C9e384f1",
@@ -103,7 +104,8 @@
     "https://www.dinakaran.com/district/tiruchirappalli/trichy-311226-3/amp"
    ],
    "listed_at": "2026-12-31T04:33:52.572738+05:30",
-   "picked_at": "2026-12-31T04:37:07.092040+05:30"
+   "picked_at": "2026-12-31T04:37:07.092040+05:30",
+   "posted": true
   },
   "C427f52c": {
    "id": "C427f52c",
@@ -117,7 +119,8 @@
    "power_cut": false,
    "suicide": false,
    "listed_at": "2026-12-31T04:33:52.572738+05:30",
-   "picked_at": "2026-12-31T04:37:07.092037+05:30"
+   "picked_at": "2026-12-31T04:37:07.092037+05:30",
+   "posted": true
   },
   "C3c39d77": {
    "id": "C3c39d77",
@@ -131,7 +134,8 @@
    "power_cut": false,
    "suicide": false,
    "listed_at": "2026-12-31T04:33:52.572738+05:30",
-   "picked_at": "2026-12-31T04:37:07.092043+05:30"
+   "picked_at": "2026-12-31T04:37:07.092043+05:30",
+   "refused": "not filed: not Trichy district news (the story's first lines name another place and no Trichy place)"
   },
   "Cf365771": {
    "id": "Cf365771",
@@ -145,7 +149,8 @@
    "power_cut": false,
    "suicide": false,
    "listed_at": "2026-12-31T04:33:52.572738+05:30",
-   "picked_at": "2026-12-31T04:37:07.092038+05:30"
+   "picked_at": "2026-12-31T04:37:07.092038+05:30",
+   "posted": true
   },
   "C7a3451d": {
    "id": "C7a3451d",
@@ -159,7 +164,8 @@
    "power_cut": false,
    "suicide": false,
    "listed_at": "2026-12-31T04:33:52.572738+05:30",
-   "picked_at": "2026-12-31T04:37:07.092045+05:30"
+   "picked_at": "2026-12-31T04:37:07.092045+05:30",
+   "posted": true
   },
   "C9265c6c": {
    "id": "C9265c6c",
@@ -176,7 +182,8 @@
     "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/30/%E0%AE%9A%E0%AE%AE%E0%AE%AF%E0%AE%AA%E0%AF%81%E0%AE%B0%E0%AE%AE%E0%AF%8D-%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D-%E0%AE%89%E0%AE%A3%E0%AF%8D%E0%AE%9F%E0%AE%BF%E0%AE%AF%E0%AE%B2%E0%AF%8D-%E0%AE%A4%E0%AE%BF%E0%AE%B1%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AF%81-2"
    ],
    "listed_at": "2026-12-31T04:33:52.572738+05:30",
-   "picked_at": "2026-12-31T04:37:07.092047+05:30"
+   "picked_at": "2026-12-31T04:37:07.092047+05:30",
+   "posted": true
   },
   "C18dffa4": {
    "id": "C18dffa4",
@@ -190,7 +197,8 @@
    "power_cut": false,
    "suicide": false,
    "listed_at": "2026-12-31T04:33:52.572738+05:30",
-   "picked_at": "2026-12-31T04:37:07.092042+05:30"
+   "picked_at": "2026-12-31T04:37:07.092042+05:30",
+   "posted": true
   }
  },
  "rounds": {
@@ -847,7 +855,10 @@
     "C9e384f1",
     "Cf365771",
     "Cf4032f7"
-   ]
+   ],
+   "refused": {
+    "C3c39d77": "not filed: not Trichy district news (the story's first lines name another place and no Trichy place)"
+   }
   }
  },
  "retry": {},
