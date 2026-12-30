@@ -122,6 +122,11 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-30 | `1a89780` | Cinema news only when it happens in our district; a reel of Madurai, Ranipet or Kallakurichi without a new picture takes the ready ones of the library |
+| 2026-12-30 | `f9834f8` | stories shared / Instagram pause |
+| 2026-12-30 | `0248b1b` | powercut: notices written |
+| 2026-12-30 | `14dc8c7` | stories shared / Instagram pause |
+| 2026-12-30 | `bd179d3` | stories shared / Instagram pause |
 | 2026-12-30 | `a26768e` | Website: the backfill sends only posted news the site does not have, without news of another district |
 | 2026-12-30 | `132f1c3` | stories shared / Instagram pause |
 | 2026-12-30 | `73db98e` | autofix: corrected held news |
@@ -147,9 +152,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-30 | `10ff42b` | news360.tn: a notice that holds for every district stays, also when a district reporter sent it |
 | 2026-12-30 | `b9ae0d3` | stories shared / Instagram pause |
 | 2026-12-30 | `e77022e` | pcpages: power cuts and news posted |
-| 2026-12-30 | `e4158e2` | stories shared / Instagram pause |
-| 2026-12-30 | `38ff69d` | stories shared / Instagram pause |
-| 2026-12-30 | `7c173a8` | posting error noted RN-774 |
-| 2026-12-30 | `f90a3f2` | stories shared / Instagram pause |
-| 2026-12-30 | `94fb9f4` | pick: written and posted |
 <!-- recent-changes:end -->
