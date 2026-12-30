@@ -114,6 +114,26 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-30 | `61225a2` | One news of two papers goes out once: an automatically picked news is compared with the news already on the page; a misprinted total is refused |
+| 2026-12-30 | `a65d7e4` | stories shared / Instagram pause |
+| 2026-12-30 | `57d1eec` | powercut: notices written |
+| 2026-12-30 | `3e7e5ba` | autofix: corrected held news |
+| 2026-12-30 | `ac5c69f` | stories shared / Instagram pause |
+| 2026-12-30 | `1dabf30` | stories shared / Instagram pause |
+| 2026-12-30 | `4e38819` | stories shared / Instagram pause |
+| 2026-12-30 | `2fc140e` | stories shared / Instagram pause |
+| 2026-12-30 | `6d83d03` | pcpages: power cuts and news posted |
+| 2026-12-30 | `355aaf1` | stories shared / Instagram pause |
+| 2026-12-30 | `41627d8` | stories shared / Instagram pause |
+| 2026-12-30 | `d8865f0` | powercut: notices written |
+| 2026-12-30 | `1c0e9fe` | stories shared / Instagram pause |
+| 2026-12-30 | `019b91a` | stories shared / Instagram pause |
+| 2026-12-30 | `20501c5` | stories shared / Instagram pause |
+| 2026-12-30 | `272c506` | statewide: news posted |
+| 2026-12-30 | `3b26d2e` | autofix: corrected held news |
+| 2026-12-30 | `dd18e4f` | stories shared / Instagram pause |
+| 2026-12-30 | `00861de` | stories shared / Instagram pause |
+| 2026-12-30 | `b2c5d9e` | powercut: notices written |
 | 2026-12-30 | `c94bdb0` | Poster section, colours and topic picture also from words with a case ending (கோவிலில், ரயிலுக்கு); a poster picture of another faith or a wrong mood is refused |
 | 2026-12-30 | `4cb1d02` | stories shared / Instagram pause |
 | 2026-12-30 | `2dfd854` | stories shared / Instagram pause |
@@ -124,24 +144,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-30 | `aebba7a` | pcpages: power cuts and news posted |
 | 2026-12-30 | `80439f6` | stories shared / Instagram pause |
 | 2026-12-30 | `5e67201` | powercut: notices written |
-| 2026-12-30 | `09b3b4c` | autofix: corrected held news |
-| 2026-12-30 | `c419716` | stories shared / Instagram pause |
-| 2026-12-30 | `b961241` | Posters look like news posters: brush-stroke headlines, colours and layout from the news; reel or poster decided by the kind of news and its score; posters also on Madurai, Ranipet and Kallakurichi; the under-18 guard reads a bare age; the writer reads the newest queue |
-| 2026-12-30 | `3a340bf` | stories shared / Instagram pause |
-| 2026-12-30 | `3bfeb41` | stories shared / Instagram pause |
-| 2026-12-30 | `8546a60` | stories shared / Instagram pause |
-| 2026-12-30 | `80b1072` | stories shared / Instagram pause |
-| 2026-12-30 | `579cc7d` | statewide: news posted |
-| 2026-12-30 | `2d47512` | stories shared / Instagram pause |
-| 2026-12-30 | `c874e9c` | powercut: notices written |
-| 2026-12-30 | `87d3a87` | stories shared / Instagram pause |
-| 2026-12-30 | `d2f0343` | goldrate posted |
-| 2026-12-30 | `f982c6a` | stories shared / Instagram pause |
-| 2026-12-30 | `04680b6` | stories shared / Instagram pause |
-| 2026-12-30 | `2b1ea8b` | autofix: corrected held news |
-| 2026-12-30 | `116c713` | stories shared / Instagram pause |
-| 2026-12-30 | `7fc81d7` | stories shared / Instagram pause |
-| 2026-12-30 | `66867f1` | pcpages: power cuts and news posted |
-| 2026-12-30 | `a8ab583` | stories shared / Instagram pause |
-| 2026-12-30 | `e01f67e` | powercut: notices written |
 <!-- recent-changes:end -->
