@@ -603,6 +603,43 @@ def power_cut_day_passed(row, nd=None):
     return ""
 
 
+def picked_copy(row):
+    """owner 30 Dec (Tirupur: the Avinashi bus news twice in 3 hours): every pick round is automatic, so owner_picked() is true for every news and
+    the duplicate checks below never ran. An automatically picked news that is another paper's copy of a news already on this page is a duplicate
+    (freshness.same_copy). A news the owner ticked by hand, an owner reel and a power cut (own rules) are never stopped here."""
+    try:
+        if owner_ticked(row) or is_ready_reel(row) or is_power_cut(row):
+            return ""
+        import freshness
+        global _EVENT_DF
+        mine, script = filed_at(row), script_of(row)
+        if not script:
+            return ""
+        out = set()
+        for f in POSTED_DIR.glob("*.json"):
+            m = re.search(r"-([a-z]+)-(RN-\d+)\.json$", f.name)
+            if m:
+                out.add((m.group(1), m.group(2)))
+        for o in ALL_ROWS:
+            sid = o.get("story_id")
+            same_pages = set(pages_of(o)) & set(pages_of(row))
+            if not sid or sid == row.get("story_id") or not same_pages:
+                continue
+            if not (str(o.get("post_status") or "").lower().startswith(("posted", "partly")) or any((p, sid) in out or o.get(p + "_link") for p in same_pages)):
+                continue
+            theirs = filed_at(o)
+            hours = (mine - theirs).total_seconds() / 3600 if mine and theirs else None
+            if hours is None or abs(hours) > freshness.COPY_HOURS:
+                continue
+            if _EVENT_DF is None:
+                _EVENT_DF = freshness.event_df([script_of(x) for x in ALL_ROWS])
+            if freshness.same_copy(dict(o, reel_script=script_of(o)), dict(row, reel_script=script), _EVENT_DF, hours):
+                return f"duplicate of {sid} (same news, other paper)"
+    except Exception as e:
+        log("copy check of a picked news skipped:", str(e)[:120])
+    return ""
+
+
 def _skip_reason_base(row):
     """'' = fine to post. Otherwise why this story must not go out: its announced date has passed (power cut, job fair, 'today' news ...),
     or the same news was already posted under another story id."""
@@ -620,7 +657,7 @@ def _skip_reason_base(row):
     if link_hold(row):      # owner 21 Nov: every news only with its source link (an owner pick too - add the link to post it)
         return link_hold(row)
     if owner_picked(row):      # owner 17 Dec (Namakkal RN-1268: a 16 Dec cut posted on 17 Dec): a fast-lane power cut whose day is over is never posted
-        return power_cut_day_passed(row) or picked_wrong_district(row)      # owner 23 Nov: the district check is never skipped
+        return power_cut_day_passed(row) or picked_wrong_district(row) or picked_copy(row)      # owner 23 Nov: the district check is never skipped; 30 Dec: nor the copy check
     f = filed_at(row)
     same_day = bool(f and f.date() == datetime.now(IST).date())      # filed today: it goes out today, whatever the clock says
     nd = freshness.news_date(row.get("published"), row.get("source"), f)

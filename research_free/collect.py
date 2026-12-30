@@ -569,6 +569,11 @@ def is_dup(art, d, recent):
         if any(_fr().same_step(r.get("headline_ta") or "", _filed_script(r), head_) for r in recent
                if (lambda od: od is None or abs((today - od).days) <= 2)(_fr().pub_date(r.get("researched")))):
             return True
+        # owner 30 Dec (Tirupur RN-1200 / RN-1205): another paper's copy with a near-same headline; the event test alone missed it by one word
+        if olds and any(_fr().same_copy(dict(r, reel_script=_filed_script(r)), {"headline_ta": head_, "headline_en": (d or {}).get("english_headline") or "",
+                                                                                 "reel_script": s}, df) for r in recent
+                        if (lambda od: od is not None and abs((today - od).days) <= 1)(_fr().pub_date(r.get("researched")))):
+            return True
         # owner 11 Dec: two power cuts are the same news ONLY by cut day + the same areas (headline + script), never by similar words
         if _fr()._cutdate().is_cut(s[:300]) and hasattr(_fr(), "same_cut_areas"):
             head = (d or {}).get("tamil_headline", art["title"])

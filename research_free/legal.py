@@ -219,3 +219,28 @@ def caption_lines(row, kind):
     if is_suicide(text) or SUICIDE_HELP_TA in text:      # the writer's step added it when the article is a suicide news (add_helpline)
         out.append(SUICIDE_HELP_TA)
     return out
+
+
+# ---- owner 30 Dec (news360.tn, Group-4 news): the paper misprinted 15,00,394 as 11,00,394 and the poster's headline repeated it, though the men, women
+# and third gender it gives add up to 15,00,394
+_MEN = re.compile(r"(\d[\d,]*)\s*(?:பேர்\s*)?ஆண்")
+_WOMEN = re.compile(r"(\d[\d,]*)\s*(?:பேர்\s*)?பெண்")
+_THIRD = re.compile(r"(\d[\d,]*)\s*(?:பேர்\s*)?(?:மூன்றாம்\s*பாலின|திருநங்கை)")
+
+
+def total_misprint(x):
+    """known_issues check: a total that differs in one or two digits from the sum of the men and women given beside it ('' = fine)"""
+    n = lambda s: int(re.sub(r"\D", "", s) or 0)
+    for t in (x["script"], x["caption"]):
+        t = str(t or "").replace("ா்", "ர்")
+        m, w, o = (r.findall(t) for r in (_MEN, _WOMEN, _THIRD))
+        if len(m) != 1 or len(w) != 1 or len(o) > 1 or min(n(m[0]), n(w[0])) < 100:
+            continue
+        total = n(m[0]) + n(w[0]) + (n(o[0]) if o else 0)
+        nums = {n(v) for v in re.findall(r"\d[\d,]*", " ".join([x["headline"], t]))}
+        for v in nums - {total}:
+            a, b = str(v), str(total)
+            if total not in nums and len(a) == len(b) and len(b) >= 4 and sum(p != q for p, q in zip(a, b)) <= 2:
+                return (f"the total {v} does not add up: men + women given in the text make {total} (a misprint of the paper) - write the round figure of the "
+                        "article's headline or leave the exact total out")
+    return ""

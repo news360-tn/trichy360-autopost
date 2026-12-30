@@ -188,7 +188,7 @@ class EndToEndOwnerPick(unittest.TestCase):
                 "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Oct/31/x"]
         rnd = {"ids": [pick.pid(u) for u in urls], "written": [pick.pid(u) for u in urls],
                "decided": {"how": "owner ticked 3", "ids": [pick.pid(u) for u in urls]}}
-        post._PICKED = set(rnd["written"])
+        post._PICKED = post._TICKED = set(rnd["written"])      # 30 Dec: ticked by hand (an automatic pick is checked for copies)
         posted_before = {"story_id": "RN-1", "headline_ta": "திருச்சி மாநகராட்சி குடிநீர் கட்டணம் உயர்வு இல்லை", "headline_en": "",
                          "post_status": "Posted", "trichy_link": "https://instagram.com/p/x", "researched": "01 Nov 2026, 08:00",
                          "source": "https://other.example/a"}
@@ -205,9 +205,10 @@ class EndToEndOwnerPick(unittest.TestCase):
                 self.assertEqual(post.skip_reason(r), "", r["story_id"])
         finally:
             post.ALL_ROWS = old_all
-            post._PICKED = None
+            post._PICKED = post._TICKED = None
         # verify: 1 posted, 2 waiting -> reported, the workflow retries and then fails loudly
         rows[0]["post_status"] = "Posted"
+        post._TICKED = set(rnd["written"])
         post.ALL_ROWS, post._PICKED = rows + [posted_before], set(rnd["written"])      # verify uses the same posting rule as post.py
         try:
             st = pick.picked_status(rnd, rows)
@@ -215,7 +216,7 @@ class EndToEndOwnerPick(unittest.TestCase):
             self.assertTrue(all(v.startswith(("queued", "waiting")) for k, v in st.items() if v != "posted"), st)      # owner 19 Nov: posting windows
             self.assertEqual(pick.picked_status(rnd, rows[:1])[pick.pid(urls[2])], "not written")
         finally:
-            post.ALL_ROWS, post._PICKED = old_all, None
+            post.ALL_ROWS, post._PICKED, post._TICKED = old_all, None, None
 
     def test_held_news_is_skipped_not_waiting(self):      # 2 Nov run 41436128396: RN-141/142/143/146 held -> every round red
         rnd = {"written": ["a1", "a2"], "decided": {"ids": ["a1", "a2"]}}

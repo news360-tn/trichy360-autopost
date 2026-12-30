@@ -1022,3 +1022,68 @@ def same_step(old_head, old_text, new_head):
 
 def is_cut_text(t):
     return bool(_POW.search(str(t or "")))
+
+
+# ---- owner 30 Dec (Tirupur RN-1200 / RN-1205 the Avinashi bus, RN-1195 / RN-1204 the Udumalai old students; Coimbatore RN-1558 / RN-1600): one
+# event of two papers was posted twice. Every pick round is automatic, so EVERY news counted as "picked" and passed by the duplicate check. A
+# picked news is now checked too, by a stricter rule: the headlines AND the scripts must agree (14 stops in 4,000 stories of December).
+_COPY_SAME = (("ா்", "ர்"), ("பேருந்து", "பஸ்"), ("பாடல்", "பாட்டு"), ("ஆட்சியர்", "கலெக்டர்"), ("கோயில்", "கோவில்"), ("ரெயில்", "ரயில்"),
+              ("இளைஞர்", "வாலிபர்"), ("ஓட்டுநர்", "டிரைவர்"), ("தேநீர்", "டீ"))
+COPY_HOURS = 36
+
+
+def _copy_words(t):
+    t = str(t or "")
+    for a, b in _COPY_SAME:
+        t = t.replace(a, b)
+    return {w[:4] for w in re.findall(r"[஀-௿]{3,}", t) if not w.startswith(_STEP_COMMON)}
+
+
+def same_copy(old, new, df_n, hours=None):
+    """True when the row `new` is another paper's copy of the row `old` (headline_ta, headline_en, reel_script), filed at most COPY_HOURS apart.
+    Needs the same event in the scripts AND shared headline words, or near-same headlines with some shared rare script words. Other numbers, other
+    towns, a new arrest / verdict / toll, a reaction, a power cut and a daily figure are never a copy. Any error = no copy (no news is lost)."""
+    try:
+        if hours is not None and abs(hours) > COPY_HOURS:
+            return False
+        ho, hn = str(old.get("headline_ta") or ""), str(new.get("headline_ta") or "")
+        so, sn = str(old.get("reel_script") or ""), str(new.get("reel_script") or "")
+        if not (ho and hn and so and sn) or is_cut_text(hn) or is_cut_text(ho) or different_numbers(ho, hn) \
+                or (_DAILY.search(ho) and _DAILY.search(hn)) or follow_up(old, new):
+            return False
+        a, b = _copy_words(ho), _copy_words(hn)
+        k = len(a & b)
+        q = k / max(1, min(len(a), len(b)))
+        if k < 3:
+            return False
+        import sys as _s
+        from pathlib import Path as _P
+        p = str(_P(__file__).resolve().parent.parent / "research_free")
+        if p not in _s.path:
+            _s.path.append(p)
+        import allnews
+        if allnews.different_places(ho, hn):
+            return False
+        told = _norm_copy(f"{ho} {so}")
+        if any(w.lower() not in told.lower() for w in FOLLOW.findall(_norm_copy(hn))) or any(w not in told for w in _REACTION.findall(hn)):
+            return False      # the newer headline brings a new step
+        pa, pb = set(_PARTY.findall(ho.replace(".", ""))), set(_PARTY.findall(hn.replace(".", "")))
+        if pa and pb and not (pa & pb):
+            return False
+        df, n = df_n
+        rare = lambda t: {x for x in _event_stems(t) if df[x] <= max(2, n * 0.05)}
+        x, y = rare(so), rare(sn)
+        shared = len(x & y)
+        r = shared / max(1, min(len(x), len(y)))
+        head = similar(ho, hn, 0.62) or similar(str(old.get("headline_en") or "").lower(), str(new.get("headline_en") or "").lower(), 0.65)
+        if head and k >= 5 and q >= 0.6 and shared >= 3:
+            return True
+        return bool(same_event(so, sn, df_n)) and ((head and k >= 4) or (k >= 4 and q >= 0.5 and r >= 0.42) or r >= 0.5)
+    except Exception:
+        return False
+
+
+def _norm_copy(t):
+    for a, b in _COPY_SAME:
+        t = t.replace(a, b)
+    return t
