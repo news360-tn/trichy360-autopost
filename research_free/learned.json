@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-30T20:34+05:30",
- "posts_measured": 712,
+ "updated": "2026-12-30T23:32+05:30",
+ "posts_measured": 713,
  "topic_weight": {
-  "accident": 0.82,
+  "accident": 0.8,
   "crime": 0.79,
   "power_cut": 1.5,
   "civic": -0.35,
@@ -31,7 +31,7 @@
   "power_cut"
  ],
  "topic_n": {
-  "accident": 60,
+  "accident": 61,
   "crime": 167,
   "power_cut": 46,
   "civic": 92,
@@ -664,7 +664,7 @@
     4
    ],
    "4": [
-    0.636,
+    0.637,
     15
    ],
    "5": [
@@ -752,25 +752,26 @@
  },
  "must_topics": {
   "topics": [
+   "accident",
    "crime",
    "power_cut",
    "weather"
   ],
   "ratio": {
-   "crime": 2.05,
-   "accident": 1.4,
+   "crime": 2.06,
+   "accident": 1.5,
    "politics": 0.64,
    "temple": 0.54,
    "education": 0.89,
    "civic": 0.75,
    "poultry_agri": 0.57,
    "power_cut": 2.1,
-   "weather": 1.46,
+   "weather": 1.47,
    "sports_culture": 0.45
   },
   "n": {
-   "crime": 100,
-   "accident": 29,
+   "crime": 97,
+   "accident": 30,
    "politics": 37,
    "temple": 53,
    "other": 50,
@@ -782,7 +783,7 @@
    "sports_culture": 11,
    "jobs": 5
   },
-  "page_median": 815.0,
+  "page_median": 814.0,
   "days": 30,
   "min_ratio": 1.5,
   "min_n": 8
