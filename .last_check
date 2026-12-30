@@ -1,20 +1,19 @@
-picture library: the private copy is used
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
-opening check: th_protest_1.jpg 75, th_protest_2.jpg 70, th_protest_4.jpg 70, th_protest_3.jpg 76
-16:40:02 automatic images queued: RN-774 1
-16:40:07 SKIP RN-762 not this district's news (its place is in another district: அவிநாசி)
-16:40:07 SKIP RN-767 not this district's news (its place is in another district: மதுராந்தகம், செங்கல்பட்டு மாவட்டம்)
-16:40:07 SKIP RN-772 not this district's news (its place is in another district: தஞ்சாவூர்)
-16:40:07 SKIP RN-773 held: location is only the district - the town from the article is missing
+16:42:46 SKIP RN-762 not this district's news (its place is in another district: அவிநாசி)
+16:42:46 SKIP RN-767 not this district's news (its place is in another district: மதுராந்தகம், செங்கல்பட்டு மாவட்டம்)
+16:42:46 SKIP RN-772 not this district's news (its place is in another district: தஞ்சாவூர்)
+16:42:46 SKIP RN-773 held: location is only the district - the town from the article is missing
 ::warning title=Held from posting RN-773::held: location is only the district - the town from the article is missing
-16:40:07 story catch-up off (test run or post_stories false)
-16:40:09   youtube upload: trichy: no new news reel to upload
-16:40:09 5 stories in the queue, ready to post: 1
-16:40:10   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
-16:40:10    RN-762 review= 'Auto' images= 292 spec= 624 pages= ['trichy'] links= '' '' age_h= 12.0 ready= False set_started= True
-16:40:10    RN-767 review= 'Auto' images= 292 spec= 646 pages= ['trichy'] links= '' '' age_h= 4.0 ready= False set_started= True
-16:40:10    RN-772 review= 'Auto' images= 11 spec= 725 pages= ['trichy'] links= '' '' age_h= 1.2 ready= False set_started= True
-16:40:10    RN-773 review= 'Auto' images= 292 spec= 714 pages= ['trichy'] links= '' '' age_h= 0.0 ready= False set_started= True
-16:40:10    RN-774 review= 'Auto' images= 98 spec= 723 pages= ['trichy'] links= '' '' age_h= 0.0 ready= True set_started= True
-16:40:13 publishing quota trichy: 21/50
-16:40:15 instagram duplicate check trichy: 50 recent posts read
+16:42:46 story catch-up off (test run or post_stories false)
+16:42:49   youtube upload: trichy: no new news reel to upload
+16:42:49 5 stories in the queue, ready to post: 1
+16:42:49   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
+16:42:49    RN-762 review= 'Auto' images= 292 spec= 624 pages= ['trichy'] links= '' '' age_h= 12.0 ready= False set_started= True
+16:42:49    RN-767 review= 'Auto' images= 292 spec= 646 pages= ['trichy'] links= '' '' age_h= 4.1 ready= False set_started= True
+16:42:49    RN-772 review= 'Auto' images= 11 spec= 725 pages= ['trichy'] links= '' '' age_h= 1.2 ready= False set_started= True
+16:42:49    RN-773 review= 'Auto' images= 292 spec= 714 pages= ['trichy'] links= '' '' age_h= 0.1 ready= False set_started= True
+16:42:49    RN-774 review= 'Auto' images= 98 spec= 723 pages= ['trichy'] links= '' '' age_h= 0.1 ready= True set_started= True
+16:42:49 Instagram had a temporary error - posting again after 5 minutes on trichy - paused until 2026-12-30T11:22 UTC
+16:42:49 Instagram 24-hour limit reached for ['trichy'] - their stories wait (nothing is dropped)
+16:42:51 instagram duplicate check trichy: 50 recent posts read
+16:42:51    RN-774 waits: Instagram's 24-hour post limit is (almost) used on ['trichy']
+16:42:51 nothing new to post now - the ready news is already on Instagram or waits for a limit
