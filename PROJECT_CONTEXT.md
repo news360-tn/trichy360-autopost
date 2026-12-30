@@ -119,6 +119,16 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-30 | `ee1443a` | A town name that exists twice is read by its article; a news our own check refuses never stops the page; the fact check uses only the article |
+| 2026-12-30 | `2599033` | stories shared / Instagram pause |
+| 2026-12-30 | `2b45cb8` | autofix: corrected held news |
+| 2026-12-30 | `0103a97` | posted RN-774 |
+| 2026-12-30 | `5fa7234` | stories shared / Instagram pause |
+| 2026-12-30 | `dbad72d` | stories shared / Instagram pause |
+| 2026-12-30 | `6116f85` | stories shared / Instagram pause |
+| 2026-12-30 | `39916c4` | posting error noted RN-774 |
+| 2026-12-30 | `970de17` | stories shared / Instagram pause |
+| 2026-12-30 | `c6704e5` | powercut: notices written |
 | 2026-12-30 | `10ff42b` | news360.tn: a notice that holds for every district stays, also when a district reporter sent it |
 | 2026-12-30 | `b9ae0d3` | stories shared / Instagram pause |
 | 2026-12-30 | `e77022e` | pcpages: power cuts and news posted |
@@ -139,14 +149,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-30 | `0e90469` | statewide: news posted |
 | 2026-12-30 | `98fd2d5` | pcpages: power cuts and news posted |
 | 2026-12-30 | `8785a5c` | stories shared / Instagram pause |
-| 2026-12-30 | `b0971d1` | stories shared / Instagram pause |
-| 2026-12-30 | `5413d57` | A page tells only its own district's news: no story without a place of ours, towns of the sister districts are known, a leader's name is no town, the article is read once more before posting; an MP's seat the article does not give is left out |
-| 2026-12-30 | `4f07be5` | stories shared / Instagram pause |
-| 2026-12-30 | `4411fa4` | stories shared / Instagram pause |
-| 2026-12-30 | `54eed21` | posted RN-771 |
-| 2026-12-30 | `93aad76` | powercut: notices written |
-| 2026-12-30 | `1a57fe8` | stories shared / Instagram pause |
-| 2026-12-30 | `4a7d0ad` | stories shared / Instagram pause |
-| 2026-12-30 | `6a7f35d` | stories shared / Instagram pause |
-| 2026-12-30 | `147b92d` | pcpages: power cuts and news posted |
 <!-- recent-changes:end -->
