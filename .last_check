@@ -1,20 +1,13 @@
-picture library: the private copy is used
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
-opening check: th_politics_1.jpg 85, th_politics_2.jpg 40, th_politics_3.jpg 80, th_politics_4.jpg 75
-12:40:47 automatic images queued: RN-768 1
-opening check: th_politics_2.jpg 85, th_politics_3.jpg 80, th_politics_4.jpg 80
-12:41:02 automatic images queued: RN-769 1
-12:41:08 SKIP RN-762 not this district's news (its place is in another district: அவிநாசி)
-12:41:08 SKIP RN-767 not this district's news (its place is in another district: மதுராந்தகம், செங்கல்பட்டு மாவட்டம்)
-12:41:08 story catch-up off (test run or post_stories false)
-12:41:09   youtube upload: trichy: no new news reel to upload
-12:41:09 4 stories in the queue, ready to post: 2
-12:41:09   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
-12:41:09    RN-762 review= 'Auto' images= 292 spec= 624 pages= ['trichy'] links= '' '' age_h= 8.0 ready= False set_started= True
-12:41:09    RN-767 review= 'Auto' images= 292 spec= 646 pages= ['trichy'] links= '' '' age_h= 0.1 ready= False set_started= True
-12:41:09    RN-768 review= 'Auto' images= 98 spec= 741 pages= ['trichy'] links= '' '' age_h= 0.0 ready= True set_started= True
-12:41:09    RN-769 review= 'Auto' images= 98 spec= 826 pages= ['trichy'] links= '' '' age_h= 0.0 ready= True set_started= True
-12:41:10 publishing quota trichy: 17/50
-12:41:12 instagram duplicate check trichy: 50 recent posts read
-12:41:12    RN-768 waits for the 15-minute gap after the last post on ['trichy']
-12:41:12 prebuilding ahead of the set start: ['RN-768']
+12:45:50 SKIP RN-762 not this district's news (its place is in another district: அவிநாசி)
+12:45:50 SKIP RN-767 not this district's news (its place is in another district: மதுராந்தகம், செங்கல்பட்டு மாவட்டம்)
+12:45:50 story catch-up off (test run or post_stories false)
+12:45:52   youtube upload: trichy: no new news reel to upload
+12:45:52 3 stories in the queue, ready to post: 1
+12:45:52   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
+12:45:52    RN-762 review= 'Auto' images= 292 spec= 624 pages= ['trichy'] links= '' '' age_h= 8.1 ready= False set_started= True
+12:45:52    RN-767 review= 'Auto' images= 292 spec= 646 pages= ['trichy'] links= '' '' age_h= 0.1 ready= False set_started= True
+12:45:52    RN-768 review= 'Auto' images= 98 spec= 741 pages= ['trichy'] links= '' '' age_h= 0.1 ready= True set_started= True
+12:45:53 publishing quota trichy: 18/50
+12:45:54 instagram duplicate check trichy: 50 recent posts read
+12:45:54    RN-768 waits for the 15-minute gap after the last post on ['trichy']
+12:45:54 prebuilding ahead of the set start: ['RN-768']
