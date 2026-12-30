@@ -1,162 +1,142 @@
-held power cuts that never posted do not count as filed: ['RN-619', 'RN-624']
-writing [N]: திருச்சி, திருப்பராய்த்துறை ஸ்ரீராமகிருஷ்ண குடிலை தமிழ்நாடு 
-writing [N]: திருச்சி கிழக்கு இடைத் தேர்தல் எப்போது? திமுக - அதிமுக வேட்ப
-writing [N]: மதுராந்தகம் அருகே அடுத்தடுத்து பேருந்துகள் மோதி விபத்து: 5-க
+held power cuts that never posted do not count as filed: ['RN-624']
+writing [N]: ஸ்ரீரங்கத்தில் வைகுண்ட ஏகாதசி பெருவிழா நிறைவு
+writing [N]: பாஜக கூட்டணியில் போட்டியா? மாணிக்கம் தாகூருக்கு திமுக எம்பி 
+writing [N]: திருச்சி 40 கிமீ.. தஞ்சை ஏர்போர்ட் கைவிடப்படுகிறதா.. மத்திய 
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.6-flash
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.6-flash
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.5-flash
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.5-flash
-fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, plea
-dead for this round: gemini/gemini-3-flash-preview
-ok gemini/gemini-3.1-flash-lite (3s)
-attempt 1 gemini/gemini-3.1-flash-lite: 1 problems
-  copied sentences: the caption repeats 12 words in a row of the article - tell the same facts in your own short sentences
-ok gemini/gemini-3.1-flash-lite (2s)
-repair 1 gemini/gemini-3.1-flash-lite: 1 -> 1 problems
-  reel_script has 59 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-ok gemini/gemini-3.1-flash-lite (0s)
-fail gemini/gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, pleas
-dead for this round: gemini/gemini-3.1-flash-lite
-ok gemini/gemini-3.5-flash-lite (0s)
-factcheck by gemini/gemini-3.5-flash-lite: 0 problems
-repair 2 gemini/gemini-3.1-flash-lite: 1 -> 0 problems
-ok gemini/gemini-3-flash-preview (9s)
-attempt 1 gemini/gemini-3-flash-preview: 3 problems
-  hl2 is 38 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-  reel_script has 79 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 25 ('இதற்கிடையே திமுகவும் அதிமுகவும் சேர்ந்து ஆட்சி அமைக்க முயன்ற')
-ok gemini/gemini-3.5-flash-lite (6s)
-ok gemini/gemini-3.5-flash-lite (0s)
-factcheck by gemini/gemini-3.5-flash-lite: 0 problems
-proofread by gemini/gemini-3.5-flash-lite: 0 problems
-viral: caption - மதுராந்தகம் அருகே அடுத்தடுத்து பேருந்துகள் மோதி விபத்து: 5 மாணவர்கள் காயம்
-fail gemini/gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing h
-ok gemini/gemini-3.5-flash-lite (7s)
-repair 1 gemini/gemini-3.5-flash-lite: 3 -> 1 problems
-  reel_script has 51 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-fail gemini/gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing h
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {"error":{"message":"Failed to generate JSON. Please adjust your prompt. See 'failed_gener
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
-too large for groq/qwen/qwen3.8-27b - skipped for 30 min
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
-no other free model took it - waiting 53 s for Flash-Lite
-fail gemini/gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing h
-switching away from gemini/gemini-3.5-flash-lite for 1 min
-ok groq/openai/gpt-oss-120b (2s)
-picture library: the private copy is used
-library check: nothing fits
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
-opening check: th_accident_3.jpg 85, th_accident_4.jpg 40, th_accident_6.jpg 45, th_accident_7.jpg 70, th_accident_8.jpg 50, th_accident_1.jpg 45, th_accident_2.jpg 65, th_accident_5.jpg 55
-ok gemini/gemini-3.6-flash (44s)
-attempt 1 gemini/gemini-3.6-flash: 1 problems
-  hl1 is 43 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-imagegen: cloudflare black-forest-labs/flux-1-schnell 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like 
-ok groq/openai/gpt-oss-120b (1s)
-repair not done: the repair changed nothing
-imagegen: pollinations 402: {"success":false,"error":{"message":"This request needs $0.0020 available. One balance must cover it. Complete a Quest (https://enter.pollinations.ai/quests?ref=agent_low_balance_quests) or top up (ht
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
-imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ...
-imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ...
-ok groq/openai/gpt-oss-120b (3s)
-repair not done: the repair changed nothing
-hl1 stays whole (43 letters): 'திருப்பராய்த்துறை குடிலை அரசு ஏற்க வேண்டும்'
-every free model is paused - waiting 32 s
-image match: True The scene depicts a bus accident involving a tree, which directly suits the story of a road accident. There are no large
-imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ...
-imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ...
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
-image match: True The scene shows a heavy traffic jam on a highway with police officers and various vehicles, which suits an accident/traf
-images made: 3 for 'Accident involving multiple buses near M'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261230-1238","first":"RN-767"}
-posting job started at once
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
-switching away from groq/openai/gpt-oss-120b for 3 min
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
-repair not done: no free model answered: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your pr
-hl2 stays whole (38 letters): 'வேட்பாளர் போட்டியில் முக்கிய புள்ளிகள்'
-hl2 stays whole (38 letters): 'வேட்பாளர் போட்டியில் முக்கிய புள்ளிகள்'
-ok gemini/gemini-3.5-flash-lite (0s)
-factcheck by gemini/gemini-3.5-flash-lite: 0 problems
-hl1 stays whole (43 letters): 'திருப்பராய்த்துறை குடிலை அரசு ஏற்க வேண்டும்'
-fail gemini/gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing h
-ok gemini/gemini-3.5-flash-lite (2s)
-hl1 stays whole (43 letters): 'திருப்பராய்த்துறை குடிலை அரசு ஏற்க வேண்டும்'
-every free model is paused - waiting 59 s
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
-no other free model took it - waiting 58 s for Flash-Lite
-ok gemini/gemini-3.5-flash-lite (0s)
-factcheck by gemini/gemini-3.5-flash-lite: 0 problems
-proofread by gemini/gemini-3.5-flash-lite: 0 problems
-viral: caption - திருப்பராய்த்துறை ஸ்ரீராமகிருஷ்ண குடிலை அரசு கையகப்படுத்த வேண்டும்: மார்க்சிஸ்ட்
-fail gemini/gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing h
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
-proofread skipped: no free model answered: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.","type":"invalid_request_error","code":"json_validate_failed","failed_generation":""}}
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20bgroq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
 
-viral: caption - திருச்சி கிழக்கு இடைத்தேர்தல்: வேட்பாளர் போட்டியில் தவெக, திமுக நிர்வாகிகள் - மு
-ok gemini/gemini-3.5-flash-lite (2s)
-ok groq/openai/gpt-oss-20b (3s)
-bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261230-1240","first":"RN-768"}
-bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261230-1240","first":"RN-769"}
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+switching away from gemini/gemini-3.6-flash for 3 min
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+switching away from gemini/gemini-3.6-flash for 3 min
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+switching away from gemini/gemini-3.5-flash for 3 min
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+switching away from gemini/gemini-3.6-flash for 3 min
+ok gemini/gemini-3-flash-preview (9s)
+attempt 1 gemini/gemini-3-flash-preview: 4 problems
+  hl2 is 36 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
+  reel_script has 81 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption needs 5 hashtags (Instagram max), has 6
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 29 ('மட்டுமே என்பதால், தஞ்சை விமானப்படைத் தளத்தில் பயணிகள் முனையம'); 07 ('மட்டுமே என்பதால், தஞ்சை விமானப்படைத் தளத்தில் பயணிகள் முனையம'); 14 ('மட்டுமே என்பதால், தஞ்சை விமானப்படைத் தளத்தில் பயணிகள் முனையம'); 110 ('மட்டுமே என்பதால், தஞ்சை விமானப்படைத் தளத்தில் பயணிகள் முனையம')
+ok gemini/gemini-3-flash-preview (10s)
+attempt 1 gemini/gemini-3-flash-preview: 5 problems
+  slide 2 line 1 longer than 60 characters
+  reel_script has 112 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  caption needs 5 hashtags (Instagram max), has 6
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 29 ('திருச்சி: தமிழ்நாட்டில் வெறும் இரண்டு பிஸ்கட்களுக்காக காங்கி'); 2 ('இத்தகைய தேர்தல் முடிவுகளை வெறும் கட்சி உறுப்பினர்களின் எண்ணி'); 445 ('விஜய் டேபிளுக்கு போகும் ரிப்போர்ட்மாணிக்கம் தாகூர் அவர்கள் ப'); 19 ('விஜய் டேபிளுக்கு போகும் ரிப்போர்ட்மாணிக்கம் தாகூர் அவர்கள் ப'); 403 ('எஞ்சிய காங்கிரஸ் மற்றும் அதன் கூட்டணி கட்சியின் வாக்குகள் எங'); 139 ('எஞ்சிய காங்கிரஸ் மற்றும் அதன் கூட்டணி கட்சியின் வாக்குகள் எங')
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+switching away from gemini/gemini-3.5-flash for 3 min
+ok gemini/gemini-3.1-flash-lite (3s)
+repair 1 gemini/gemini-3.1-flash-lite: 5 -> 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 29 ('திருச்சி: தமிழ்நாட்டில் வெறும் இரண்டு பிஸ்கட்களுக்காக காங்கி'); 22 ('இந்நிலையில் திமுகவுக்கு மக்களவையில் 22 எம்.பி.க்கள் மட்டுமே '); 134 ('எஞ்சிய காங்கிரஸ் மற்றும் அதன் கூட்டணி கட்சியின் வாக்குகள் எங'); 130 ('எஞ்சிய காங்கிரஸ் மற்றும் அதன் கூட்டணி கட்சியின் வாக்குகள் எங'); 171 ('எஞ்சிய காங்கிரஸ் மற்றும் அதன் கூட்டணி கட்சியின் வாக்குகள் எங'); 132 ('ஹரிஷ் பாலயோகி (தெலுங்கு தேசம் / NDA): 132 | ஹிபி ஈடன் (காங்க')
+ok gemini/gemini-3.1-flash-lite (2s)
+repair 2 gemini/gemini-3.1-flash-lite: 1 -> 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 29 ('திருச்சி: தமிழ்நாட்டில் வெறும் இரண்டு பிஸ்கட்களுக்காக காங்கி'); 19 ('விஜய் டேபிளுக்கு போகும் ரிப்போர்ட்மாணிக்கம் தாகூர் அவர்கள் ப'); 403 ('எஞ்சிய காங்கிரஸ் மற்றும் அதன் கூட்டணி கட்சியின் வாக்குகள் எங'); 55,000 ('இன்று ரூ.55,000 கோடி சொத்துக்கு அதிபதிஎனவே, இங்கே கேட்கப்பட ')
+ok gemini/gemini-3.1-flash-lite (2s)
+hl2 stays whole (38 letters): 'மாணிக்கம் தாகூருக்கு அருண் நேரு பதிலடி'
+proofread rejected (4 problems)
+  reel_script has 74 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  sentence 1 (one-line story) has 16 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  hl1 (the first headline on screen) must name the place 'திருச்சி', e.g. 'திருச்சி: ...' or 'திருச்சி-இல் ...' - viewers share news of their own area
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 29 ('திருச்சி: தமிழ்நாட்டில் வெறும் இரண்டு பிஸ்கட்களுக்காக காங்கி'); 19 ('விஜய் டேபிளுக்கு போகும் ரிப்போர்ட்மாணிக்கம் தாகூர் அவர்கள் ப'); 403 ('எஞ்சிய காங்கிரஸ் மற்றும் அதன் கூட்டணி கட்சியின் வாக்குகள் எங'); 55,000 ('இன்று ரூ.55,000 கோடி சொத்துக்கு அதிபதிஎனவே, இங்கே கேட்கப்பட ')
+viral: caption - பாஜக வாக்குகள் கிடைத்ததா? மாணிக்கம் தாகூருக்கு அருண் நேரு பதிலடி
+ok gemini/gemini-3-flash-preview (10s)
+attempt 1 gemini/gemini-3-flash-preview: 4 problems
+  hl2 is 31 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
+  reel_script has 80 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  reel_script must tell how the story ENDED, as the article's last lines say ('தொடர்ந்து நம்பெருமாளுக்கு திருவாய்மொழித் திருநாள் சாற்றுமுறை நிகழ்ச்சிகளும் சிறப்பாக நடைபெற்றன.நம்மாழ்வார் மோட்சம் வைபவத்துடன் சம்பிரதாயப்படி இன்று சாற்றப்பட்ட ') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
+  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+ok gemini/gemini-3.1-flash-lite (1s)
+repair 1 gemini/gemini-3.1-flash-lite: 4 -> 2 problems
+  reel_script has 54 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  reel_script must tell how the story ENDED, as the article's last lines say ('தொடர்ந்து நம்பெருமாளுக்கு திருவாய்மொழித் திருநாள் சாற்றுமுறை நிகழ்ச்சிகளும் சிறப்பாக நடைபெற்றன.நம்மாழ்வார் மோட்சம் வைபவத்துடன் சம்பிரதாயப்படி இன்று சாற்றப்பட்ட ') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
+ok gemini/gemini-3.1-flash-lite (1s)
+repair 2 gemini/gemini-3.1-flash-lite: 2 -> 3 problems
+  reel_script has 56 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  reel_script must tell how the story ENDED, as the article's last lines say ('தொடர்ந்து நம்பெருமாளுக்கு திருவாய்மொழித் திருநாள் சாற்றுமுறை நிகழ்ச்சிகளும் சிறப்பாக நடைபெற்றன.நம்மாழ்வார் மோட்சம் வைபவத்துடன் சம்பிரதாயப்படி இன்று சாற்றப்பட்ட ') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
+  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+ok gemini/gemini-3-flash-preview (8s)
+ok gemini/gemini-3.1-flash-lite (2s)
+hl2 stays whole (35 letters): '2028 ஜனவரியில் சொர்க்கவாசல் திறப்பு'
+proofread by gemini/gemini-3.1-flash-lite: 2 problems
+viral: caption - ஸ்ரீரங்கத்தில் வைகுண்ட ஏகாதசி விழா நிறைவு: இனி 2028 ஜனவரியில் தான் சொர்க்கவாசல் 
+ok gemini/gemini-3-flash-preview (10s)
+ok gemini/gemini-3-flash-preview (8s)
+bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261230-1527","first":"RN-770"}
+posting job started at once
+bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261230-1527","first":"RN-771"}
+fail gemini/gemini-3.1-flash-lite: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+ok gemini/gemini-3.1-flash-lite (2s)
+repair 1 gemini/gemini-3.1-flash-lite: 4 -> 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 29 ('மட்டுமே என்பதால், தஞ்சை விமானப்படைத் தளத்தில் பயணிகள் முனையம'); 07 ('மட்டுமே என்பதால், தஞ்சை விமானப்படைத் தளத்தில் பயணிகள் முனையம')
+ok gemini/gemini-3.1-flash-lite (5s)
+ok gemini/gemini-3.1-flash-lite (2s)
+factcheck by gemini/gemini-3.1-flash-lite: 0 problems
+repair 2 gemini/gemini-3.1-flash-lite: 1 -> 0 problems
+ok gemini/gemini-3.1-flash-lite (5s)
+hl2 stays whole (39 letters): 'திருச்சி அருகாமையால் ஒன்றிய அரசு முடிவு'
+proofread rejected (1 problems)
+  reel_script has 53 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+viral: caption - தஞ்சை விமான நிலையப் பயணிகள் முனையத் திட்டம் ஒத்திவைப்பு: திருச்சிக்கு அருகில் உள
+ok gemini/gemini-3-flash-preview (7s)
+bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261230-1528","first":"RN-772"}
 earlier stories still waiting for images: []
 instagram check: 50 recent posts read from the page
 pick round: only the picked links are written (research_free/pick.py)
-manual link added: https://www.dinakaran.com/news/madhurantakam-bus-collision-accident-5-students-injured/amp
-manual link added: https://tamil.oneindia.com/news/chennai/tiruchirappalli-east-by-election-2027-who-will-be-the-dmk-and-aiadmk-candidates-tvk-leaders-vie-fo-857379.html
-manual link added: https://www.dinamani.com/tamilnadu/2026/Dec/30/the-tamil-nadu-government-should-take-over-the-sri-ramakrishna-kudil-in-thirupparaithurai-trichy-pe-shanmugam-urges
+manual link added: https://tamil.oneindia.com/news/thanjavur/thanjavur-airport-plan-in-doubt-trb-rajaa-questions-centre-as-trichy-airport-is-just-40-km-away-857463.html
+manual link added: https://tamil.oneindia.com/news/trichirappalli/contesting-as-part-of-the-bjp-alliance-dmk-mp-arun-nehru-hits-back-at-manickam-tagore-857413.html
+manual link added: https://www.hindutamil.in/news/spirituals/vaikuntha-ekadashi-festival-concludes-at-srirangam
 candidate filter: collected=3
 to write: 3 Trichy district candidates (max 3 stories)
 round: top 3 of 3 candidates
 candidates waiting: 3 Trichy; time left 79 min
-try (N) manual=True: https://www.dinamani.com/tamilnadu/2026/Dec/30/the-tamil-nad
-try (N) manual=True: https://tamil.oneindia.com/news/chennai/tiruchirappalli-east
-try (N) manual=True: https://www.dinakaran.com/news/madhurantakam-bus-collision-a
-auto images: 1 of 1 stories ({'fal-ai/flux/schnell': 2})
+try (N) manual=True: https://www.hindutamil.in/news/spirituals/vaikuntha-ekadashi
+try (N) manual=True: https://tamil.oneindia.com/news/trichirappalli/contesting-as
+try (N) manual=True: https://tamil.oneindia.com/news/thanjavur/thanjavur-airport-
+auto images: 0 of 1 stories ({})
 posting job started at once
-auto images: 0 of 1 stories ({'fal-ai/flux/schnell': 2})
-auto images: 0 of 1 stories ({'fal-ai/flux/schnell': 2})
+auto images: 0 of 1 stories ({})
+auto images: 0 of 1 stories ({})
 candidate loop ended: left 0, tried={'N': 3}, done={'N': 3}, time left 77 min
 filed: 3 Trichy district stories (target 3), reels only
 queue: 0 news waiting to be written

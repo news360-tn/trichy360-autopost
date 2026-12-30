@@ -3,20 +3,20 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinakaran.com/news/madhurantakam-bus-collision-accident-5-students-injured/amp",
-  "manual link added: https://tamil.oneindia.com/news/chennai/tiruchirappalli-east-by-election-2027-who-will-be-the-dmk-and-aiadmk-candidates-tvk-leaders-vie-fo-857379.html",
-  "manual link added: https://www.dinamani.com/tamilnadu/2026/Dec/30/the-tamil-nadu-government-should-take-over-the-sri-ramakrishna-kudil-in-thirupparaithurai-trichy-pe-shanmugam-urges",
+  "manual link added: https://tamil.oneindia.com/news/thanjavur/thanjavur-airport-plan-in-doubt-trb-rajaa-questions-centre-as-trichy-airport-is-just-40-km-away-857463.html",
+  "manual link added: https://tamil.oneindia.com/news/trichirappalli/contesting-as-part-of-the-bjp-alliance-dmk-mp-arun-nehru-hits-back-at-manickam-tagore-857413.html",
+  "manual link added: https://www.hindutamil.in/news/spirituals/vaikuntha-ekadashi-festival-concludes-at-srirangam",
   "candidate filter: collected=3",
   "to write: 3 Trichy district candidates (max 3 stories)",
   "round: top 3 of 3 candidates",
   "candidates waiting: 3 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.dinamani.com/tamilnadu/2026/Dec/30/the-tamil-nad",
-  "try (N) manual=True: https://tamil.oneindia.com/news/chennai/tiruchirappalli-east",
-  "try (N) manual=True: https://www.dinakaran.com/news/madhurantakam-bus-collision-a",
-  "auto images: 1 of 1 stories ({'fal-ai/flux/schnell': 2})",
+  "try (N) manual=True: https://www.hindutamil.in/news/spirituals/vaikuntha-ekadashi",
+  "try (N) manual=True: https://tamil.oneindia.com/news/trichirappalli/contesting-as",
+  "try (N) manual=True: https://tamil.oneindia.com/news/thanjavur/thanjavur-airport-",
+  "auto images: 0 of 1 stories ({})",
   "posting job started at once",
-  "auto images: 0 of 1 stories ({'fal-ai/flux/schnell': 2})",
-  "auto images: 0 of 1 stories ({'fal-ai/flux/schnell': 2})",
+  "auto images: 0 of 1 stories ({})",
+  "auto images: 0 of 1 stories ({})",
   "candidate loop ended: left 0, tried={'N': 3}, done={'N': 3}, time left 77 min",
   "filed: 3 Trichy district stories (target 3), reels only",
   "queue: 0 news waiting to be written",
@@ -29,220 +29,206 @@
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.6-flash",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.6-flash",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "switching away from gemini/gemini-3.6-flash for 3 min",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "switching away from gemini/gemini-3.6-flash for 3 min",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.5-flash",
+  "switching away from gemini/gemini-3.5-flash for 3 min",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "switching away from gemini/gemini-3.6-flash for 3 min",
+  "ok gemini/gemini-3-flash-preview (9s)",
+  "ok gemini/gemini-3-flash-preview (10s)",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.5-flash",
-  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
-  "dead for this round: gemini/gemini-3-flash-preview",
+  "switching away from gemini/gemini-3.5-flash for 3 min",
   "ok gemini/gemini-3.1-flash-lite (3s)",
   "ok gemini/gemini-3.1-flash-lite (2s)",
-  "ok gemini/gemini-3.1-flash-lite (0s)",
-  "fail gemini/gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, pleas",
-  "dead for this round: gemini/gemini-3.1-flash-lite",
-  "ok gemini/gemini-3.5-flash-lite (0s)",
-  "ok gemini/gemini-3-flash-preview (9s)",
-  "ok gemini/gemini-3.5-flash-lite (6s)",
-  "ok gemini/gemini-3.5-flash-lite (0s)",
-  "fail gemini/gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing h",
-  "ok gemini/gemini-3.5-flash-lite (7s)",
-  "fail gemini/gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing h",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to generate JSON. Please adjust your prompt. See 'failed_gener",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
-  "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_genera",
-  "no other free model took it - waiting 53 s for Flash-Lite",
-  "fail gemini/gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing h",
-  "switching away from gemini/gemini-3.5-flash-lite for 1 min",
-  "ok groq/openai/gpt-oss-120b (2s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite",
-  "ok gemini/gemini-3.6-flash (44s)",
-  "ok groq/openai/gpt-oss-120b (1s)",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "ok groq/openai/gpt-oss-120b (3s)",
-  "every free model is paused - waiting 32 s",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `o",
-  "switching away from groq/openai/gpt-oss-120b for 3 min",
-  "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_genera",
-  "ok gemini/gemini-3.5-flash-lite (0s)",
-  "fail gemini/gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing h",
-  "ok gemini/gemini-3.5-flash-lite (2s)",
-  "every free model is paused - waiting 59 s",
-  "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_genera",
-  "no other free model took it - waiting 58 s for Flash-Lite",
-  "ok gemini/gemini-3.5-flash-lite (0s)",
-  "fail gemini/gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing h",
-  "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_genera",
-  "ok gemini/gemini-3.5-flash-lite (2s)",
-  "ok groq/openai/gpt-oss-20b (3s)"
+  "ok gemini/gemini-3.1-flash-lite (2s)",
+  "ok gemini/gemini-3-flash-preview (10s)",
+  "ok gemini/gemini-3.1-flash-lite (1s)",
+  "ok gemini/gemini-3.1-flash-lite (1s)",
+  "ok gemini/gemini-3-flash-preview (8s)",
+  "ok gemini/gemini-3.1-flash-lite (2s)",
+  "ok gemini/gemini-3-flash-preview (10s)",
+  "ok gemini/gemini-3-flash-preview (8s)",
+  "fail gemini/gemini-3.1-flash-lite: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "ok gemini/gemini-3.1-flash-lite (2s)",
+  "ok gemini/gemini-3.1-flash-lite (5s)",
+  "ok gemini/gemini-3.1-flash-lite (2s)",
+  "ok gemini/gemini-3.1-flash-lite (5s)",
+  "ok gemini/gemini-3-flash-preview (7s)"
  ],
  "stories": [
   {
-   "tamil_headline": "மதுராந்தகம் அருகே அடுத்தடுத்து பேருந்துகள் மோதி விபத்து: 5 மாணவர்கள் காயம்",
-   "english_headline": "Accident involving multiple buses near Madurantakam: 5 college students injured",
-   "category": "Crime & Safety",
-   "location": "Madurantakam, Chengalpattu district",
-   "importance": "High",
-   "scope": "local",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "சாலை விபத்து",
-    "loc": "மதுராந்தகம்",
-    "hl1": "மதுராந்தகம் அருகே பேருந்து விபத்து",
-    "hl2": "5 மாணவர்கள் காயம்",
-    "slides": [
-     {
-      "title": "என்ன நடந்தது?",
-      "lines": [
-       "மதுராந்தகம் அருகே தேசிய நெடுஞ்சாலையில் விபத்து",
-       "2 ஆம்னி பேருந்துகள், கல்லூரிப் பேருந்து மோதல்",
-       "அடுத்தடுத்து மோதியதில் விபத்து ஏற்பட்டது"
-      ]
-     },
-     {
-      "title": "விபத்து விவரம்",
-      "lines": [
-       "கல்லூரிப் பேருந்தை முந்த முயன்றபோது விபத்து",
-       "கட்டுப்பாட்டை இழந்து மரத்தில் மோதிய பேருந்து",
-       "5 கிலோமீட்டர் தூரம் போக்குவரத்து நெரிசல்"
-      ]
-     },
-     {
-      "title": "பாதிப்பு",
-      "lines": [
-       "கல்லூரி மாணவர்கள், ஓட்டுநர் உட்பட 5 பேர் காயம்",
-       "மதுராந்தகம் போலீசார் விசாரணை",
-       "காயமடைந்தவர்கள் மருத்துவமனையில் அனுமதி"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "மதுராந்தகம் அருகே தேசிய நெடுஞ்சாலையில் பேருந்துகள் மோதி விபத்து நிகழ்ந்தது. திருச்சியில் இருந்து சென்னை சென்ற கல்லூரி பேருந்தை தனியார் பேருந்து முந்த முயன்றபோது இந்த விபத்து ஏற்பட்டது. முன்னால் சென்ற பேருந்து திடீரென பிரேக் பிடித்ததால் பின்னால் வந்த ஆம்னி பேருந்து மோதியது. மேலும் கட்டுப்பாட்டை இழந்த மற்றொரு பேருந்து சாலையோரம் இருந்த மரத்தில் மோதியது. இதனால் விபத்தில் மாணவர்கள் மற்றும் ஓட்டுநர் என 5 பேர் காயமடைந்தனர். இதையடுத்து 5 கிலோமீட்டர் தூரம் போக்குவரத்து நெரிசல் ஏற்பட்டதுடன் போலீசார் விசாரணை நடத்தி வருகின்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 மதுராந்தகம் அருகே பேருந்துகள் மோதி விபத்து: 5 பேர் காயம்\n📍 இடம்: மதுராந்தகம், செங்கல்பட்டு மாவட்டம்\n👮 நடவடிக்கை: போலீசார் விசாரணை\n📢 அந்த வழியாகச் செல்லும் உங்கள் நண்பர்கள் கவனமாகச் செல்ல இந்த தகவலை அனுப்புங்கள்.\n\n📰 முழு விவரம்:\nசெங்கல்பட்டு மாவட்டம் மதுராந்தகம் அருகே தேசிய நெடுஞ்சாலையில் 2 ஆம்னி பேருந்துகள் மற்றும் கல்லூரிப் பேருந்து மோதி விபத்து ஏற்பட்டது. திருச்சியில் இருந்து சென்னை நோக்கிச் சென்ற கல்லூரிப் பேருந்தை தனியார் பேருந்து முந்த முயன்றபோது, முன்னால் சென்ற பேருந்து திடீரென பிரேக் போட்டதால் விபத்து நிகழ்ந்தது. இதில் கட்டுப்பாட்டை இழந்த மற்றொரு பேருந்து சாலையோரம் இருந்த மரத்தில் மோதியது.\n\nஇந்த விபத்தில் கல்லூரி மாணவர்கள் மற்றும் ஓட்டுநர் உட்பட 5 பேர் காயமடைந்தனர். மதுராந்தகம் போலீசார் காயமடைந்தவர்களை மீட்டு மருத்துவமனைக்கு அனுப்பி வைத்தனர். விபத்தினால் திருச்சி - சென்னை தேசிய நெடுஞ்சாலையில் சுமார் 5 கிலோமீட்டர் தூரத்திற்குப் போக்குவரத்து நெரிசல் ஏற்பட்டது. போலீசார் விபத்து குறித்து விசாரணை நடத்தி வருகின்றனர்.\nAccident involving multiple buses near Madurantakam | Trichy news\n📍 மதுராந்தகம், செங்கல்பட்டு மாவட்டம் | 30 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Madurantakam #விபத்து #TrichyNews",
-   "prompts": "A tangled collision of three buses on the National Highway near Madurantakam, one bus crushed against a roadside tree, smoke and broken metal visible. The scene is on the open highway flanked by low scrub and a lone tree, the typical Trichy‑Chennai road stretch. Police officers in khaki stand a short distance away, an ambulance is parked nearby, and injured college students in school uniforms lie on the pavement, seen from behind. The three buses – two state‑run (white‑blue) and one college bus (red‑white) – are interlocked, the rear of the college bus is smashed, and the front of a private bus leans on the tree. Bright midday sun casts sharp shadows, clear sky, vivid colours of uniforms and vehicle liveries. Shot with a DSLR, 35 mm lens, eye‑level, the wreckage dominates the centre, framed with a clean road foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close‑up of the damaged roadside tree with the front of a private bus jammed against it, metal crumpled and glass shattered, the tree’s bark split. The highway edge shows the asphalt and a faint line of traffic cones. A police officer in khaki leans on the tree, hand on the bus bumper, while a paramedic in a blue uniform checks the injured. The bus is a white‑blue state‑run vehicle, its front end twisted. The light is bright, casting high contrast on the broken wood and metal, with natural greens of nearby foliage. Captured with a DSLR, 35 mm, slightly low angle, the tree and bus fill the frame, foreground showing cracked asphalt. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide view of the National Highway near Madurantakam showing a five‑kilometre traffic jam caused by the bus crash. The road stretches between green fields and distant hills, with a line of stalled cars, two‑wheelers, and a police jeep directing traffic. In the centre, the wrecked buses are visible, with police officers in khaki and an ambulance at the side. Small groups of onlookers stand behind the police barrier, their backs to the camera. The sky is clear, golden‑hour light giving warm tones to the scene, while the road surface reflects the light. Shot with a DSLR, 35 mm, eye‑level, the composition captures the congested highway as a broad landscape, with the accident zone centred and the surrounding traffic filling the sides. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinakaran.com/news/madhurantakam-bus-collision-accident-5-students-injured/amp",
-   "published": "2026-12-30T10:31:51+05:30",
-   "verification": "DRAFT (gemini/gemini-3.1-flash-lite + proofread gemini/gemini-3.5-flash-lite) - fact-check: no problems found",
-   "note": "free-model draft gemini/gemini-3.1-flash-lite + proofread gemini/gemini-3.5-flash-lite, 1 attempt(s), 0 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261230/9c0b48afd083d602.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261230/a06a880e3d23f851.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261230/3eae575fb9f63ce8.jpg#ai"
-   ]
-  },
-  {
-   "tamil_headline": "திருப்பராய்த்துறை ஸ்ரீராமகிருஷ்ண குடிலை அரசு கையகப்படுத்த வேண்டும்: மார்க்சிஸ்ட் கம்யூனிஸ்ட் கட்சி வலியுறுத்தல்",
-   "english_headline": "CPM demands TN government to take over Sri Ramakrishna Kudil in Thirupparaithurai, Trichy",
+   "tamil_headline": "பாஜக வாக்குகள் கிடைத்ததா? மாணிக்கம் தாகூருக்கு அருண் நேரு பதிலடி",
+   "english_headline": "DMK MP Arun Nehru counters Manickam Tagore's allegations",
    "category": "Government & Services",
-   "location": "Thirupparaithurai, Trichy district",
+   "location": "திருச்சி",
    "importance": "Medium",
-   "scope": "local",
+   "scope": "district",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "அரசு கோரிக்கை",
-    "loc": "திருப்பராய்த்துறை, திருச்சி",
-    "hl1": "திருப்பராய்த்துறை குடிலை அரசு ஏற்க வேண்டும்",
-    "hl2": "மார்க்சிஸ்ட் கட்சி கோரிக்கை",
+    "cat": "அரசியல்",
+    "loc": "திருச்சி",
+    "hl1": "திருச்சி எம்பி அருண் நேரு வெற்றி",
+    "hl2": "மாணிக்கம் தாகூருக்கு பதிலடி",
     "slides": [
      {
-      "title": "என்ன கோரிக்கை?",
+      "title": "தேர்தல் வெற்றி",
       "lines": [
-       "திருச்சி <b>திருப்பராய்த்துறை</b> ஸ்ரீராமகிருஷ்ண குடில்",
-       "தமிழ்நாடு அரசு <b>கையகப்படுத்த</b> வேண்டும்",
-       "மார்க்சிஸ்ட் கட்சி மாநில செயலாளர் பெ. சண்முகம் வலியுறுத்தல்"
+       "தேசிய புலிகள் பாதுகாப்பு ஆணையத் தேர்தலில்",
+       "அருண் நேரு 148 வாக்குகள் பெற்று வெற்றி",
+       "டிசம்பர் 29-ல் தேர்தல் நடைபெற்றது"
       ]
      },
      {
-      "title": "குடிலின் விவரம்",
+      "title": "காங்கிரஸ் கேள்வி",
       "lines": [
-       "<b>77 ஆண்டுகள்</b> பழமையான நிறுவனம்",
-       "<b>184 ஏழை, அனாதை</b> குழந்தைகள் பயில்கின்றனர்",
-       "<b>100 ஏக்கருக்கு மேல்</b> சொத்துக்கள் உள்ளன"
+       "பாஜக வாக்குகள் அருண் நேருவுக்கு கிடைத்ததா",
+       "என மாணிக்கம் தாகூர் கேள்வி எழுப்பினார்",
+       "திமுக-வுக்கு 22 எம்பிக்கள் மட்டுமே உள்ளனர்"
       ]
      },
      {
-      "title": "என்ன காரணம்?",
+      "title": "அருண் நேரு பதில்",
       "lines": [
-       "ஆர்.எஸ்.எஸ். அமைப்பினர் அபகரிக்க முயல்வதாக புகார்",
-       "மாணவர்கள் எதிர்காலம் பாதுகாக்க அரசு தலையிட கோரிக்கை",
-       "முதலமைச்சருக்கு கடிதம் அனுப்பப்பட்டுள்ளது"
+       "இது ரகசிய வாக்கெடுப்பு முறை",
+       "பாஜக வேட்பாளர் 147, காங்கிரஸ் 109 வாக்குகள்",
+       "காங்கிரஸ் கூட்டணி வாக்குகள் எங்கே சென்றன?"
+      ]
+     },
+     {
+      "title": "கடும் விமர்சனம்",
+      "lines": [
+       "2 பிஸ்கட்களுக்காக காங்கிரஸை அடகு வைத்து",
+       "மாணிக்கம் தாகூரை கடுமையாக விமர்சித்தார்",
+       "NTCA பொறுப்புகளைச் சிறப்பாக நிறைவேற்றுவேன்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சி திருப்பராய்த்துறை ஸ்ரீராமகிருஷ்ண குடிலை அரசு கையகப்படுத்த மார்க்சிஸ்ட் கம்யூனிஸ்ட் கட்சி வலியுறுத்தியுள்ளது. இது தொடர்பாக மாநில செயலாளர் பெ. சண்முகம் முதலமைச்சருக்கு கடிதம் எழுதியுள்ளார். 77 ஆண்டுகள் பழமையான இந்த குடிலில் 184 ஏழை குழந்தைகள் பயின்று வருகின்றனர். இக்குடிலுக்கு 100 ஏக்கருக்கு மேல் சொத்துக்கள் உள்ள நிலையில், இதனை ஆர்.எஸ்.எஸ். அமைப்பினர் அபகரிக்க முயல்வதாக அதில் குற்றம் சாட்டப்பட்டுள்ளது. மாணவர்களின் எதிர்காலத்தைப் பாதுகாக்க அரசே இதனை நடத்த வேண்டும் எனக் கோரப்பட்டுள்ளது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🏫 திருச்சி திருப்பராய்த்துறை ஸ்ரீராமகிருஷ்ண குடிலை அரசு கையகப்படுத்த சிபிஎம் வலியுறுத்தல்\n📍 இடம்: திருப்பராய்த்துறை, திருச்சி மாவட்டம்\n\n📰 முழு விவரம்:\nதிருச்சி மாவட்டம் திருப்பராய்த்துறையில் இயங்கி வரும் ஸ்ரீராமகிருஷ்ண குடிலை தமிழ்நாடு அரசு கையகப்படுத்த வேண்டும் என மார்க்சிஸ்ட் கம்யூனிஸ்ட் கட்சியின் மாநில செயலாளர் பெ. சண்முகம் முதலமைச்சருக்கு கடிதம் எழுதியுள்ளார். 77 ஆண்டுகள் பழமையான இந்த குடிலில் 184 ஏழை மற்றும் அனாதை குழந்தைகள் தங்கி கல்வி பயின்று வருகின்றனர். இக்குடிலுக்கு 100 ஏக்கருக்கு மேல் சொத்துக்களும் கட்டடங்களும் உள்ளன. இதனை ஆர்.எஸ்.எஸ். அமைப்பைச் சேர்ந்த சிலர் அபகரிக்க முயற்சிப்பதாக அக்கட்சி குற்றம் சாட்டியுள்ளது. எனவே, மாணவர்களின் எதிர்காலத்தையும் ஸ்தாபனத்தின் நோக்கத்தையும் பாதுகாக்க அரசு உடனடியாக குடிலை ஏற்று நடத்த வேண்டும் என வலியுறுத்தப்பட்டுள்ளது.\n\n🏛️ நிறுவனம்: ஸ்ரீராமகிருஷ்ண குடில் (184 மாணவர்கள்)\n📄 கோரிக்கை: அரசு கையகப்படுத்தி நடத்திட வலியுறுத்தல்\nThirupparaithurai Ramakrishna Kudil TN govt takeover demand | Trichy news\n📍 திருப்பராய்த்துறை, திருச்சி மாவட்டம் | 30 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Thirupparaithurai #TrichyNews #திருச்சி",
-   "prompts": "A group of Communist Party of India (Marxist) members in white shirts and dhoties hold red flags and stand outside the traditional stone entrance gates of the Sri Ramakrishna Kudil in Thirupparaithurai, Trichy, presenting a petition to officials. The scene is set at the historic 77-year-old educational institution with its tiled-roof single-storey buildings, surrounded by green trees and sprawling grounds holding over 100 acres of property. Several children in simple school uniforms are seen from behind near the hostel building. The bright morning sun casts strong light and natural shadows, highlighting the vibrant red of the flags against the earthy tones of the rustic buildings and lush greenery. Vivid, rich, and natural colours with high dynamic range and crisp detail. Captured with a professional DSLR, 35 mm lens, eye-level shot with the main protesters and the institution entrance large and in the centre, creating a clean simple foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail shot of an official petition paper and handwritten letters regarding the takeover of the Sri Ramakrishna Kudil, resting on a rustic wooden table alongside a pen and a small red pamphlet. In the softly blurred background, the traditional brick wall and tiled veranda of the Thirupparaithurai ashram buildings are visible under warm golden-hour light. The composition focuses sharply on the white paper and documents, bringing out crisp textures and legible-looking abstract text lines. Rich and natural colours with a warm, respectful, and serious mood reflecting the administrative issue. Captured with a professional DSLR, 35 mm macro lens, slightly high angle, keeping the documents large and centrally placed in a clean frame. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of the expansive Sri Ramakrishna Kudil campus in Thirupparaithurai, Trichy, showing the sprawling 100-acre property with its traditional rural educational buildings, large trees, and open playgrounds. A group of staff members and local supporters are gathered near the main hostel block, seen from a distance with their backs turned to the camera. In the background, the rural landscape of Thirupparaithurai stretches under a clear deep-blue sky with a few soft white clouds. Vivid and natural daylight illuminates the green foliage and terracotta-tiled roofs, creating a balanced, high dynamic range view. Captured with a professional DSLR, 35 mm lens, eye-level wide framing with the main buildings and campus landscape prominent in the centre. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamani.com/tamilnadu/2026/Dec/30/the-tamil-nadu-government-should-take-over-the-sri-ramakrishna-kudil-in-thirupparaithurai-trichy-pe-shanmugam-urges",
-   "published": "2026-12-30T12:26:10+05:30",
-   "verification": "DRAFT (gemini/gemini-3.6-flash + proofread gemini/gemini-3.5-flash-lite) - fact-check: no problems found",
-   "note": "free-model draft gemini/gemini-3.6-flash + proofread gemini/gemini-3.5-flash-lite, 1 attempt(s), 0 validator problem(s)",
+   "reel_script": "திருச்சி எம்பி அருண் நேரு தேர்தல் வெற்றிக்கு பதிலடி. தேசிய புலிகள் பாதுகாப்பு ஆணைய தேர்தலில் 148 வாக்குகள் பெற்று அருண் நேரு வெற்றி பெற்றார். திமுகவுக்கு 22 எம்பிக்கள் மட்டுமே உள்ளதால் பாஜக வாக்குகள் கிடைத்திருக்கலாம் என மாணிக்கம் தாகூர் சந்தேகம் எழுப்பினார். இது ரகசிய வாக்கெடுப்பு எனக்கூறிய அருண் நேரு, காங்கிரஸ் கூட்டணி வாக்குகள் சிதறியதை சுட்டிக்காட்டினார். மேலும் இரண்டு பிஸ்கட்களுக்காக காங்கிரஸை அடகு வைத்துவிட்டதாக மாணிக்கம் தாகூரை கடுமையாக விமர்சித்தார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "⚡ பாஜக வாக்குகள் கிடைத்ததா? மாணிக்கம் தாகூருக்கு திருச்சி எம்பி அருண் நேரு பதிலடி\n📍 இடம்: திருச்சி\n🗓️ நாள்: டிசம்பர் 30\n\n📰 முழு விவரம்:\nதேசிய புலிகள் பாதுகாப்பு ஆணைய தேர்தலில் (மொத்த வாக்குகள் 445) திருச்சி திமுக எம்பி அருண் நேரு 148 வாக்குகள் பெற்று வெற்றி பெற்றார். திமுகவுக்கு 22 எம்பிக்கள் மட்டுமே உள்ள நிலையில், பாஜக வாக்குகள் கிடைத்திருக்கலாம் என மாணிக்கம் தாகூர் சந்தேகம் எழுப்பினார். அருண் நேரு (148), ராஜீவ் பிரதாப் ரூடி (147), ஹரிஷ் சந்திர மீனா (109) வாக்குகள் பெற்றனர். தேசிய சணல் வாரியத்தில் சயானி கோஷ் (139), சௌமித்ரா கான் (134), சௌகதா ராய் (130) வாக்குகள் பெற்றனர். MPEDA தேர்தலில் உமேஷ்பாய் பட்டேல் (171), ஜி.எம். ஹரிஷ் பாலயோகி (132), ஹிபி ஈடன் (130) வாக்குகள் பெற்றனர். ரகசிய வாக்கெடுப்பில் காங்கிரஸ் கூட்டணி வாக்குகள் சிதறியதைச் சுட்டிக்காட்டிய அருண் நேரு, வெறும் இரண்டு பிஸ்கட்களுக்காக காங்கிரஸை அடகு வைத்துவிட்டதாக மாணிக்கம் தாகூரைச் சாடினார்.\n\n🗳️ தேர்தல்: NTCA உறுப்பினர் தேர்தல்\nArun Nehru vs Manickam Tagore NTCA election row | Trichy news\n📍 திருச்சி\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy #ArunNehru #DMK #Congress #TamilNadu",
+   "prompts": "A male politician representing DMK MP Arun Nehru, dressed in a crisp white half-sleeve shirt and a white veshti, stands in the courtyard of a grand government administrative building in Trichy. He holds a set of official-looking parliamentary documents representing the NTCA election results. In the background, the stone architecture of the building with its heavy pillars is visible under the bright morning sun. A few assistants in formal shirts stand at a respectful distance behind him. The atmosphere is professional and serious. The lighting is vivid and natural, with high contrast between the bright white clothes and the grey stone of the building. The camera is at eye level, capturing the MP as the central figure, framed against the historic government structure. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA detailed close-up shot of a polished wooden ballot box placed on a green baize-covered table inside a government hall in Trichy. Next to the box lies a stack of official white papers with a circular seal, representing the secret ballot process described in the article. A small, bronze-colored tiger figurine sits beside the documents, symbolizing the National Tiger Conservation Authority. The lighting is warm and focused, highlighting the texture of the wood and the crisp edges of the paper. There are no readable words on the documents. The background is a soft-focus view of a wooden-paneled wall, creating a dignified and official mood. The shot is crisp with high dynamic range, focusing entirely on the tools of the election. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle shot of the Trichy District Collectorate building, a prominent two-story structure with classic government architecture and wide verandas. In the foreground, several white SUVs with yellow number plates are parked neatly in a row on the paved driveway. A few people in formal shirts and police personnel in khaki are seen walking near the entrance from a distance, seen from behind. The sky is a clear, deep blue with a few wispy clouds, and the bright afternoon sun casts long, sharp shadows across the courtyard. The scene captures the administrative weight of the political response. The colors are natural and rich, with the green of the manicured lawn and trees contrasting against the white building and vehicles. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://tamil.oneindia.com/news/trichirappalli/contesting-as-part-of-the-bjp-alliance-dmk-mp-arun-nehru-hits-back-at-manickam-tagore-857413.html",
+   "published": "2026-12-30T12:42:55+05:30",
+   "verification": "DRAFT (gemini/gemini-3.1-flash-lite) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): 29 ('திருச்சி: தமிழ்நாட்டில் வெறும் இரண்டு பிஸ்கட்களுக்காக காங்கி'); 19 ('விஜய் டேபிளுக்கு போகும் ரிப்போர்ட்மாணிக்கம் தாகூர் அவர்கள் ப'); 403 ('எஞ்சிய காங்கிரஸ் மற்றும் அதன் கூட்டணி கட்சியின் வாக்குகள் எங'); 55,000 ('இன்று ரூ.55,000 கோடி சொத்துக்கு அதிபதிஎனவே, இங்கே கேட்கப்பட ')",
+   "note": "free-model draft gemini/gemini-3.1-flash-lite, 1 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "auto_images": true
   },
   {
-   "tamil_headline": "திருச்சி கிழக்கு இடைத்தேர்தல்: வேட்பாளர் போட்டியில் தவெக, திமுக நிர்வாகிகள் - முழு விவரம்",
-   "english_headline": "Trichy East by-election: TVK, DMK and AIADMK prepare as candidates line up for the vacant seat",
-   "category": "Government & Services",
-   "location": "Trichy East constituency, Trichy district",
-   "importance": "Medium",
+   "tamil_headline": "ஸ்ரீரங்கத்தில் வைகுண்ட ஏகாதசி விழா நிறைவு: இனி 2028 ஜனவரியில் தான் சொர்க்கவாசல் திறப்பு",
+   "english_headline": "Srirangam Vaikunta Ekadasi festival concludes with Nammalvar Moksham; Sorgavasal to open next in January 2028",
+   "category": "Temples & Events",
+   "location": "Srirangam Ranganathar Temple, Trichy district",
+   "importance": "High",
    "scope": "district",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "தேர்தல்",
-    "loc": "திருச்சி கிழக்கு",
-    "hl1": "திருச்சி கிழக்கு இடைத்தேர்தல் எப்போது?",
-    "hl2": "வேட்பாளர் போட்டியில் முக்கிய புள்ளிகள்",
+    "cat": "ஆன்மீகம்",
+    "loc": "ஸ்ரீரங்கம்",
+    "hl1": "ஸ்ரீரங்கத்தில் வைகுண்ட ஏகாதசி நிறைவு",
+    "hl2": "2028 ஜனவரியில் சொர்க்கவாசல் திறப்பு",
     "slides": [
      {
-      "title": "ஏன் தேர்தல்?",
+      "title": "விழா நிறைவு",
       "lines": [
-       "தமிழக முதல்வர் <b>விஜய்</b> திருச்சி கிழக்கு எம்எல்ஏ பதவியை",
-       "தமிழகத்தில் தற்போது <b>6</b> தொகுதிகள் காலியாக உள்ளன",
-       "திருச்சி கிழக்கு தேர்தல் தொடர்பான வழக்கு நீதிமன்றத்தில்"
+       "ஸ்ரீரங்கம் ரங்கநாதர் கோயிலில் வைகுண்ட ஏகாதசி",
+       "டிசம்பர் 30 நம்மாழ்வார் மோட்சத்துடன் நிறைவு",
+       "21 நாட்கள் நடைபெற்ற பெருவிழா முடிந்தது"
       ]
      },
      {
-      "title": "தவெக வேட்பாளர்கள்?",
+      "title": "என்ன நடந்தது?",
       "lines": [
-       "தவெக சார்பில் கு.பா.கிருஷ்ணன், வெள்ளமண்டி நடராஜன் பெயர்கள்",
-       "நிர்வாகிகள் சிரஞ்சீவி, சீனிவாசன் ஆகியோரும் வாய்ப்பு",
-       "வெளியூர் நிர்வாகிகளும் போட்டியிட ஆர்வம் காட்டி வருகின்றனர்"
+       "ஆயிரங்கால் மண்டபத்தில் நம்பெருமாள் முன்னிலையில்",
+       "நம்மாழ்வாரை அர்ச்சகர்கள் கையில் ஏந்தி வந்தனர்",
+       "பெருமாள் திருவடியில் நம்மாழ்வார் சமர்ப்பிப்பு"
       ]
      },
      {
-      "title": "திமுக, அதிமுக நிலை",
+      "title": "முக்கிய தகவல்",
       "lines": [
-       "திமுக சார்பில் <b>அன்பில் மகேஷ்</b> களம் இறக்கப்படலாம் எனத் தகவல்",
-       "இனிகோ இருதயராஜ் மீது புகார் உள்ளதால் வாய்ப்பு குறையலாம்",
-       "அதிமுக சார்பில் உள்ளூர் நிர்வாகிக்கு வாய்ப்பு வழங்கப்படலாம்"
+       "ஆயிரக்கணக்கான பக்தர்கள் தரிசனம்",
+       "இன்றுடன் பரமபத வாசல் மூடப்பட்டது",
+       "2028 ஜனவரியில் மீண்டும் திறக்கப்படும்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சி கிழக்கு சட்டமன்றத் தொகுதியில் விரைவில் இடைத்தேர்தல் நடைபெற வாய்ப்புள்ளதாகத் தகவல்கள் வெளியாகியுள்ளன. தமிழக முதல்வர் விஜய் தனது திருச்சி கிழக்கு எம்எல்ஏ பதவியை ராஜினாமா செய்ததை அடுத்து இந்தத் தொகுதி காலியானது. தற்போது இந்தத் தேர்தல் தொடர்பான வழக்கு நீதிமன்றத்தில் நிலுவையில் உள்ளதால் அதிகாரபூர்வ தேதி இன்னும் அறிவிக்கப்படவில்லை. இருப்பினும் தவெக சார்பில் கு.பா.கிருஷ்ணன், வெள்ளமண்டி நடராஜன் உள்ளிட்டோர் போட்டியிட ஆர்வம் காட்டி வருகின்றனர். திமுக தரப்பில் அன்பில் மகேஷ் களம் இறக்கப்படலாம் எனத் தெரிகிறது. அதிமுக சார்பில் உள்ளூர் நிர்வாகி ஒருவருக்கு வாய்ப்பு வழங்கப்படலாம் என எதிர்பார்க்கப்படுகிறது. நீதிமன்றத் தீர்ப்பு வந்தவுடன் தேர்தல் தேதி குறித்த அறிவிப்பு வெளியாகும். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🗳️ திருச்சி கிழக்கு இடைத்தேர்தல்: வேட்பாளர் போட்டியில் குதிக்கும் முக்கிய புள்ளிகள்!\n\n📰 முழு விவரம்:\nதமிழகத்தில் திருச்சி கிழக்கு உட்பட 6 சட்டமன்றத் தொகுதிகள் தற்போது காலியாக உள்ளன. முதல்வர் விஜய் தனது திருச்சி கிழக்கு எம்எல்ஏ பதவியை ராஜினாமா செய்ததை அடுத்து, அங்கு இடைத்தேர்தல் நடத்தப்பட வேண்டும். இது தொடர்பான வழக்கு சென்னை உயர் நீதிமன்றத்தில் நிலுவையில் உள்ளதால் இன்னும் தேர்தல் தேதி அறிவிக்கப்படவில்லை.\n\n🚩 தவெக தரப்பில்: முன்னாள் அமைச்சர் கு.பா.கிருஷ்ணன், அவரது மகன் சிரஞ்சீவி, வெள்ளமண்டி நடராஜன் மற்றும் சீனிவாசன் ஆகியோர் போட்டியிட வாய்ப்பு கேட்டு வருவதாகத் தகவல்கள் தெரிவிக்கின்றன.\n☀️ திமுக தரப்பில்: கடந்த தேர்தலில் போட்டியிட்ட இனிகோ இருதயராஜ் மீது புகார் எழுந்துள்ளதால், முன்னாள் அமைச்சர் அன்பில் மகேஷை களம் இறக்க திமுக தலைமை திட்டமிட்டு வருவதாகக் கூறப்படுகிறது.\n🏁 அதிமுக தரப்பில்: தொகுதியில் உழைத்த உள்ளூர் நிர்வாகி ஒருவருக்கு எடப்பாடி பழனிசாமி வாய்ப்பு வழங்குவார் என எதிர்பார்க்கப்படுகிறது.\nTrichy East by-election candidate list updates | Trichy news\n📍 திருச்சி கிழக்கு, திருச்சி | 30 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyEast #Election #திருச்சி",
-   "prompts": "A group of party workers from TVK, DMK and AIADMK gather in a modest office to discuss candidate selection for the vacant Trichy East seat. The setting is a small, nondescript building located within the Trichy East constituency, its walls plain and unadorned, reflecting the ordinary civic architecture of the area. From behind, several party members in khaki shirts and simple shirts sit around a wooden table, papers spread out, heads bent over a stack of nomination forms. The scene captures the collective focus and quiet deliberation of the political process. The light is natural, a soft morning glow filtering through a nearby window, casting gentle shadows on the floor. The mood is calm and respectful, the atmosphere tense yet hopeful. The camera is a professional DSLR, 35 mm lens, eye‑level, framing the group in the centre with a clean foreground, presented both as a square and a tall 9:16 crop. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nThe office interior is shown from a wide angle, revealing the modest layout: a long table with piles of nomination papers, a whiteboard listing candidate names, and a small flag of each party fluttering on a pole. The building’s interior is plain, with beige walls and a single window. From behind, party workers in khaki and simple shirts move about, discussing quietly. The scene emphasizes the paperwork and the administrative side of the election process, with the focus on the documents and the organized chaos of candidate selection. Natural daylight pours in, highlighting the crisp lines of the papers and the muted colours of the office. The camera remains a DSLR, 35 mm, eye‑level, capturing the scene in a balanced composition. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nFrom a different angle outside the office, the building stands amid the streets of Trichy East, its façade plain and functional. A few party workers exit the door, walking along the pavement, their backs to the camera. The surrounding area shows typical Trichy street life: a few parked two‑wheelers, a passing autorickshaw, and the distant outline of a local shop. The scene captures the broader civic context of the election, with the building’s modest architecture reflecting the local environment. Natural light bathes the scene, casting soft shadows on the pavement. The mood remains calm and respectful, with the camera positioned at eye level, 35 mm, framing the building and the moving figures in the centre, presented in both square and 9:16 crop. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://tamil.oneindia.com/news/chennai/tiruchirappalli-east-by-election-2027-who-will-be-the-dmk-and-aiadmk-candidates-tvk-leaders-vie-fo-857379.html",
-   "published": "2026-12-30T11:16:10+05:30",
-   "verification": "DRAFT (gemini/gemini-3-flash-preview) - NOT CLEAN, held from posting - problems: reel_script has 79 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block); caption misses facts of the article (put every one in 📰 முழு விவரம்): 25 ('இதற்கிடையே திமுகவும் அதிமுகவும் சேர்ந்து ஆட்சி அமைக்க முயன்ற')",
-   "note": "free-model draft gemini/gemini-3-flash-preview, 1 attempt(s), 2 validator problem(s)",
+   "reel_script": "ஸ்ரீரங்கத்தில் வைகுண்ட ஏகாதசி பெருவிழா, நம்மாழ்வார் மோட்சத்துடன் டிசம்பர் 30ஆம் தேதி நிறைவு பெற்றது. கடந்த டிசம்பர் 9ஆம் தேதி தொடங்கிய 21 நாள் விழா, டிசம்பர் 30ஆம் தேதி ஆயிரங்கால் மண்டபத்தில் நம்மாழ்வார் மோட்ச வைபவத்துடன் முடிந்தது. இதில் அர்ச்சகர்கள் நம்மாழ்வாரை கையில் ஏந்தி வந்து நம்பெருமாள் திருவடியில் சமர்ப்பித்தனர். இந்நிலையில், இனி 2028 ஜனவரியில் தான் சொர்க்கவாசல் திறக்கப்படும். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🙏 ஸ்ரீரங்கத்தில் வைகுண்ட ஏகாதசி விழா நிறைவு - இனி 2028 ஜனவரியில் தான் சொர்க்கவாசல் திறப்பு\n📍 இடம்: ஸ்ரீரங்கம் ரங்கநாதர் கோயில், திருச்சி\n🗓️ நாள்: டிசம்பர் 30\n\n📰 முழு விவரம்:\nஸ்ரீரங்கம் ரங்கநாதர் கோயிலில் 21 நாட்கள் நடைபெற்ற வைகுண்ட ஏகாதசி பெருவிழா இன்று (டிசம்பர் 30) நம்மாழ்வார் மோட்சத்துடன் நிறைவு பெற்றது. கடந்த டிசம்பர் 9-ம் தேதி திருநெடுந்தாண்டகத்துடன் தொடங்கிய இந்த விழா, பகல் பத்து மற்றும் ராப்பத்து என சிறப்பாக நடைபெற்றது.\n\n✨ நிகழ்வு: ஆயிரங்கால் மண்டபத்தில் நம்பெருமாள் முன்னிலையில் நம்மாழ்வார் மோட்சம் அடைந்த ஐதீக நிகழ்வு நடைபெற்றது. நம்மாழ்வாரை அர்ச்சகர்கள் கையில் ஏந்தி வந்து பெருமாளின் திருவடியில் சமர்ப்பித்தனர். ஆயிரக்கணக்கான பக்தர்கள் பக்தி பரவசத்துடன் இந்த நிகழ்வை தரிசனம் செய்தனர்.\n🚪 சொர்க்கவாசல்: இன்றுடன் விழா முடிவடைந்ததால் பரமபத வாசல் எனப்படும் சொர்க்கவாசல் மூடப்பட்டது. இனி 2028-ம் ஆண்டு ஜனவரி மாதம் நடைபெறும் வைகுண்ட ஏகாதசி பெருவிழாவின் போதுதான் சொர்க்கவாசல் மீண்டும் திறக்கப்படும்.\nSrirangam Vaikunta Ekadasi festival 2026 ends | Trichy news\n📍 Srirangam, Trichy | 30 December 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Srirangam #VaikuntaEkadasi #திருச்சி",
+   "prompts": "A group of temple priests in traditional white dhotis and sacred threads are seen from behind, carrying the idol of Nammalvar on a small palanquin towards the deity Namperumal. The ceremony is taking place inside the majestic Thousand Pillar Mandapam of the Srirangam Ranganathar Temple, characterized by its massive, intricately carved granite pillars. The deity Namperumal is beautifully adorned in bright silk vestments and heavy gold ornaments. The floor is strewn with flower petals and green Tulsi leaves. The atmosphere is filled with a sense of divine conclusion as the 21-day festival ends. The lighting is a mix of warm oil lamps and natural daylight filtering through the stone hall, creating deep shadows and rich, vivid colors of red, gold, and grey stone. Professional DSLR, 35mm, eye level, main ritual in the center. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA detailed close-up shot focuses on the base of the deity's pedestal inside the Srirangam temple, where a large mound of fresh, vibrant green Tulsi leaves has been placed, completely covering the feet of the idol to signify Nammalvar Moksham. The texture of the basil leaves is crisp and sharp, contrasting against the dark, polished granite of the temple floor. In the soft-focus background, the ornate carvings of a temple pillar are visible. The lighting is soft and golden, highlighting the dewdrops on the leaves and the intricate patterns of the stone. The mood is calm and spiritual, capturing the specific ritualistic element that marks the end of the Vaikunta Ekadasi festival. Professional DSLR, macro-style 35mm, high dynamic range, centered on the Tulsi heap. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle shot captures the vast interior of the Thousand Pillar Mandapam at the Srirangam Ranganathar Temple during the final day of the festival. Thousands of devotees, seen from a distance and from behind, are gathered in the massive hall, their colorful sarees and dhotis creating a sea of vibrant reds, yellows, and greens against the grey stone architecture. The perspective shows the long rows of carved pillars leading toward the central area where the priests are performing the final rites. The grand scale of the Srirangam temple is evident in the high ceilings and stone craftsmanship. Bright morning sun enters from the sides, illuminating the dust motes in the air and the crowded assembly. The mood is one of grand celebration and devotion. Professional DSLR, 35mm, slightly high angle to show the scale of the crowd and the mandapam. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.hindutamil.in/news/spirituals/vaikuntha-ekadashi-festival-concludes-at-srirangam",
+   "published": "2026-12-30T09:26:31Z",
+   "verification": "DRAFT (gemini/gemini-3-flash-preview + repair gemini/gemini-3.1-flash-lite + proofread gemini/gemini-3.1-flash-lite) - NOT CLEAN, held from posting - problems: reel_script has 51 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block); reel_script must tell how the story ENDED, as the article's last lines say ('தொடர்ந்து நம்பெருமாளுக்கு திருவாய்மொழித் திருநாள் சாற்றுமுறை நிகழ்ச்சிகளும் சிறப்பாக நடைபெற்றன.நம்மாழ்வார் மோட்சம் வைபவத்துடன் சம்பிரதாயப்படி இன்று சாற்றப்பட்ட ') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown",
+   "note": "free-model draft gemini/gemini-3-flash-preview + repair gemini/gemini-3.1-flash-lite + proofread gemini/gemini-3.1-flash-lite, 1 attempt(s), 2 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "auto_images": true
+  },
+  {
+   "tamil_headline": "தஞ்சை விமான நிலையப் பயணிகள் முனையத் திட்டம் ஒத்திவைப்பு: திருச்சிக்கு அருகில் உள்ளதால் ஒன்றிய அரசு முடிவு",
+   "english_headline": "Thanjavur airport passenger terminal project postponed by Union Govt due to 40km proximity to Trichy",
+   "category": "Government & Services",
+   "location": "தஞ்சாவூர்",
+   "importance": "Medium",
+   "scope": "district",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "விமான நிலையம்",
+    "loc": "தஞ்சாவூர்",
+    "hl1": "தஞ்சை விமான நிலையத் திட்டம் ஒத்திவைப்பு",
+    "hl2": "திருச்சி அருகாமையால் முடிவு",
+    "slides": [
+     {
+      "title": "என்ன நடந்தது?",
+      "lines": [
+       "தஞ்சை விமான நிலையப் <b>பயணிகள் முனையத் திட்டம்</b> ஒத்திவைப்பு",
+       "ஒன்றிய அரசு நாடாளுமன்றத்தில் தகவல்",
+       "திருச்சி - தஞ்சை இடையே <b>40 கி.மீ.</b> தூரம் மட்டுமே உள்ளது"
+      ]
+     },
+     {
+      "title": "முந்தைய நிலை",
+      "lines": [
+       "உடான் திட்டத்தில் சென்னை, பெங்களூரு வழித்தடங்கள் ஒதுக்கீடு",
+       "முனைய வரைபடங்கள் தயாராக இருந்ததாகத் தகவல்",
+       "தற்போது பணிகள் தற்காலிகமாக நிறுத்தம்"
+      ]
+     },
+     {
+      "title": "கோரிக்கை",
+      "lines": [
+       "டெல்டா மக்கள் திருச்சி செல்ல வேண்டிய சூழல் உள்ளது",
+       "திட்டத்தை விரைவுபடுத்த <b>டிஆர்பி ராஜா</b> வலியுறுத்தல்",
+       "தமிழக அரசு அழுத்தம் தர வேண்டும் என அறிக்கை"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "தஞ்சாவூர் விமான நிலையப் பயணிகள் முனையத் திட்டம் தற்காலிகமாக ஒத்திவைக்கப்பட்டுள்ளது. தஞ்சைக்கும் திருச்சிக்கும் இடையே வான்வழித் தொலைவு 40 கி.மீ. மட்டுமே உள்ளதால் இந்த முடிவு எடுக்கப்பட்டுள்ளதாக ஒன்றிய அரசு தெரிவித்துள்ளது. திருவாரூரிலிருந்து 110 கி.மீ. தொலைவில் திருச்சி உள்ளதால், டெல்டா மக்கள் பெரும் சிரமத்திற்கு ஆளாகின்றனர். ஏற்கனவே உடான் திட்டத்தில் சென்னை, பெங்களூரு வழித்தடங்கள் ஒதுக்கப்பட்ட நிலையில், திட்டத்தை விரைவுபடுத்த தமிழக அரசு அழுத்தம் தர வேண்டும் என டிஆர்பி ராஜா வலியுறுத்தியுள்ளார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "✈️ தஞ்சை விமான நிலையப் பயணிகள் முனையத் திட்டம் ஒத்திவைப்பு\n📌 திருச்சிக்கு அருகில் உள்ளதால் தஞ்சை விமான நிலையத் திட்டத்தைத் தற்காலிகமாக ஒத்திவைப்பதாக ஒன்றிய அரசு தெரிவித்துள்ளது.\n📍 இடம்: தஞ்சாவூர்\n🗓️ தேதி: 30 டிசம்பர் 2026\nℹ️ மக்கள் கவனத்திற்கு: தஞ்சை விமான நிலையப் பணிகள் தற்காலிகமாக நிறுத்தப்பட்டுள்ளதாக ஒன்றிய அரசு அறிவித்துள்ளது.\n\n📰 முழு விவரம்:\nதஞ்சாவூர் விமானப்படைத் தளத்தில் பயணிகள் முனையம் உள்ளிட்ட வசதிகளை அமைக்கும் திட்டம் தற்காலிகமாக ஒத்திவைக்கப்பட்டுள்ளது. தஞ்சைக்கும் திருச்சிக்கும் இடையே வான்வழித் தொலைவு 40 கி.மீ. மட்டுமே என்பதால், தஞ்சை விமானப்படைத் தளத்தில் பயணிகள் முனையத் திட்டத்தைத் தற்காலிகமாக ஒத்திவைத்துள்ளதாக, நாடாளுமன்றத்தில் எழுப்பப்பட்ட கேள்விக்கு ஒன்றிய அரசு டிசம்பர் 28, 2026-ல் பதிலளித்துள்ளது. முன்னதாக, 29.07.2024 அன்று உடான் திட்டத்தின் கீழ் சென்னை மற்றும் பெங்களூருவுக்கு விமானங்களை இயக்க வழித்தடங்கள் ஒதுக்கப்பட்டிருந்தன. திருச்சி விமான நிலையத்திற்குச் செல்ல திருவாரூரிலிருந்து 110 கி.மீ. மற்றும் நாகப்பட்டினத்திலிருந்து 150 கி.மீ. பயணிக்க வேண்டியுள்ளது. ஜூன் 14 அன்று வெளியான செய்தியின்படி, பயணிகளின் தேவை குறித்த ஆய்வு முடிந்து வரைபடங்கள் தயாராக இருந்தன. இந்நிலையில், இத்திட்டத்தை விரைவுபடுத்தத் தமிழக அரசு அழுத்தம் தர வேண்டும் என்று திமுக முன்னாள் அமைச்சர் டிஆர்பி ராஜா வலியுறுத்தியுள்ளார்.\n\nThanjavur airport project postponed proximity to Trichy | Trichy news\n📍 Thanjavur | 30 December 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Thanjavur #Airport #திருச்சி",
+   "prompts": "A view of the high perimeter wall and barbed wire fencing of the Thanjavur Air Force Station, where the new passenger terminal was planned. The scene is set along a quiet road with green neem trees and dry grass on the verges. In the distance, the vast open land of the airbase stretches toward the horizon under a bright morning sun. A single white government car is parked far away on the shoulder of the road. The mood is quiet and still, reflecting the project's postponement. The light is crisp, casting long shadows from the fence posts across the dusty ground. Professional DSLR, 35mm, eye level, with the long line of the fence leading the eye into the center of the frame. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail of a set of architectural blueprints and site maps spread out on a heavy wooden desk inside a government office. The maps show technical drawings of runways and terminal buildings with colored markings in blue and red. A pair of spectacles and a metal scale ruler lie across the documents. The background is softly blurred, showing the interior of a formal office with a wooden cabinet. The lighting is warm and natural from a nearby window, highlighting the texture of the paper. The colors are rich and saturated, with the white paper contrasting against the dark wood of the table. Professional DSLR, 35mm, high angle looking down at the documents. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of the modern glass-and-steel facade of the Trichy International Airport terminal, the facility cited as being too close to the proposed Thanjavur site. In the foreground, the paved airport approach road is visible with a few yellow-and-black autorickshaws and a white taxi driving toward the entrance. The sky is a deep, clear blue with a few wispy clouds. The scene captures the busy, functional nature of the existing airport that serves the region. The colors are vivid, with the blue glass of the building reflecting the sky and the bright green of the landscaped palms in front. Professional DSLR, 35mm, wide angle, eye level, capturing the scale of the terminal building. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://tamil.oneindia.com/news/thanjavur/thanjavur-airport-plan-in-doubt-trb-rajaa-questions-centre-as-trichy-airport-is-just-40-km-away-857463.html",
+   "published": "2026-12-30T15:09:40+05:30",
+   "verification": "DRAFT (gemini/gemini-3.1-flash-lite) - fact-check: no problems found",
+   "note": "free-model draft gemini/gemini-3.1-flash-lite, 1 attempt(s), 0 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
