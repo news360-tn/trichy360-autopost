@@ -120,6 +120,18 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-30 | `a26768e` | Website: the backfill sends only posted news the site does not have, without news of another district |
+| 2026-12-30 | `132f1c3` | stories shared / Instagram pause |
+| 2026-12-30 | `73db98e` | autofix: corrected held news |
+| 2026-12-30 | `f3fff70` | stories shared / Instagram pause |
+| 2026-12-30 | `bb734b0` | facebook RN-773 |
+| 2026-12-30 | `3273b97` | posted RN-773 |
+| 2026-12-30 | `b21efa0` | stories shared / Instagram pause |
+| 2026-12-30 | `b6765bd` | pcpages: power cuts and news posted |
+| 2026-12-30 | `af9c583` | stories shared / Instagram pause |
+| 2026-12-30 | `cb98d3f` | powercut: notices written |
+| 2026-12-30 | `d00a2bf` | statewide: news posted |
+| 2026-12-30 | `cdf8485` | posted RN-773 |
 | 2026-12-30 | `ee1443a` | A town name that exists twice is read by its article; a news our own check refuses never stops the page; the fact check uses only the article |
 | 2026-12-30 | `2599033` | stories shared / Instagram pause |
 | 2026-12-30 | `2b45cb8` | autofix: corrected held news |
@@ -138,16 +150,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-30 | `7c173a8` | posting error noted RN-774 |
 | 2026-12-30 | `f90a3f2` | stories shared / Instagram pause |
 | 2026-12-30 | `94fb9f4` | pick: written and posted |
-| 2026-12-30 | `800359f` | pick: picked news saved |
-| 2026-12-30 | `868d647` | stories shared / Instagram pause |
-| 2026-12-30 | `cc0a3da` | pick: picked news saved |
-| 2026-12-30 | `89f295a` | pick: list sent |
-| 2026-12-30 | `78867ba` | stories shared / Instagram pause |
-| 2026-12-30 | `b83e357` | stories shared / Instagram pause |
-| 2026-12-30 | `a27b5c1` | powercut: notices written |
-| 2026-12-30 | `83cf435` | autofix: corrected held news |
-| 2026-12-30 | `4f5130a` | stories shared / Instagram pause |
-| 2026-12-30 | `0e90469` | statewide: news posted |
-| 2026-12-30 | `98fd2d5` | pcpages: power cuts and news posted |
-| 2026-12-30 | `8785a5c` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
