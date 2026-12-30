@@ -150,8 +150,8 @@ class PostingGate(unittest.TestCase):
         post.ALL_ROWS = []
 
     def row(self, **k):
-        r = {"story_id": "RN-T1", "headline_ta": "சிங்காநல்லூரில் தடை செய்யப்பட்ட புகையிலை விற்ற 2 பேர் கைது", "headline_en": "Two held for selling banned tobacco in Chathiram",
-             "category": "குற்றம்", "location": "தில்லை நகர், திருச்சி", "caption": "சிங்காநல்லூரில் புகையிலை விற்ற இருவர் கைது",
+        r = {"story_id": "RN-T1", "headline_ta": "லால்குடியில் தடை செய்யப்பட்ட புகையிலை விற்ற 2 பேர் கைது", "headline_en": "Two held for selling banned tobacco in Chathiram",
+             "category": "குற்றம்", "location": "தில்லை நகர், திருச்சி", "caption": "லால்குடியில் புகையிலை விற்ற இருவர் கைது",
              "published": f"{TODAY}", "source": "https://www.dinamalar.com/news/tamil-nadu-district-news-trichirappalli/x/1",
              "researched": f"{TODAY:%d %b %Y}, 06:25", "post_status": "", "notes": "", "batch": "", "review": "Auto"}
         r.update(k)

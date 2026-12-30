@@ -2,7 +2,8 @@
 the 11 pages) was compared with the articles they came from. This file holds what was found, as code, the same file on all 7 repos.
 
   * repair(d, article, title, published): faults that code can put right without a doubt - the same date said twice, a day word (நேற்று) left
-    in the text, மதுரி for மதுரை, a verb said twice, 'வழக்குப்பதிவு செய்து' and filler sentences the article does not have, a headline
+    in the text, மதுரி for மதுரை, a verb said twice, 'வழக்குப்பதிவு செய்து' and filler sentences the article does not have, a town before MP / MLA that the
+    article does not join with a seat, a headline
     that ends with a full stop or says the same death twice.
   * problems(d, article, title): claims the article does not make - a released / arrested / murdered / suspended that is nowhere in it, another
     office for a person (முதல்வர் -> துணை முதல்வர்), an office holder's name the article does not give, a recommendation told as a decision,
@@ -192,6 +193,28 @@ def headline(t):
     return t
 
 
+# owner 30 Dec (Trichy RN-770 'திருச்சி எம்பி அருண் நேரு'; the article has 'திமுக எம்பி அருண் நேரு', his seat is Perambalur): the writer puts the page's
+# town before MP / MLA to have the place in the first words. A seat the article does not give is left out.
+_SEAT = r"(?:எம்\.?\s?பி(?![\u0B80-\u0BFF]*ி?ஏ)|எம்\.?\s?எல்\.?\s?ஏ)"
+_PARTY = r"(?:(?:முன்னாள்|தி\.?மு\.?க\.?|அ\.?தி\.?மு\.?க\.?|த\.?வெ\.?க\.?|பா\.?ஜ\.?(?:க\.?)?|ம\.?தி\.?மு\.?க\.?|தே\.?மு\.?தி\.?க\.?|பா\.?ம\.?க\.?|வி\.?சி\.?க\.?|காங்கிரஸ்|காங்\.?)\s+){0,2}"
+_SEAT_WORD = r"(?:தொகுதி|மக்களவை|லோக்சபா|நாடாளுமன்ற|பாராளுமன்ற|சட்டமன்ற|சட்டசபை|" + _SEAT + ")"
+
+
+def no_made_up_seat(t, art):
+    """'X எம்பி அருண் நேரு' without the X when the article never joins X with a seat; at the start of a short line X stays as the place ('X: எம்பி ...')"""
+    t = str(t or "")
+    if not re.search(_SEAT, t):
+        return t
+    import samename
+    for names in samename.DISTRICTS.values():
+        for n in names:
+            rx = re.compile(rf"{B}{re.escape(n)}\s+(?={_PARTY}{_SEAT}\.?\s+(?!அலுவலக|பதவி|தேர்தல|இடைத்தேர்தல|வேட்பாளர|நிதி|சீட்|தொகுதி)[{TA}])")
+            if rx.search(t) and not re.search(rf"{samename._stem(n)}[{TA}]*[\s,]+(?:\S+\s+){{0,3}}{_SEAT_WORD}", art):
+                short = len(t) <= 110 and "\n" not in t and not re.search(r"[.!?]\s*$", t)
+                t = rx.sub(lambda m: f"{n}: " if short and m.start() == 0 else "", t)
+    return t
+
+
 MISSPELT = ((re.compile(rf"{B}மதுரி(?=யில்|யின்|யை|யி|க்|ச்|த்|ப்|{E})"), "மதுரை", "மதுரி"),)
 
 
@@ -209,6 +232,7 @@ def repair(d, article="", title="", published=None):
     if len(str(article or "")) >= 200:
         if not _CASE_IN_ART.search(art):
             steps.append(no_made_up_case)
+        steps.append(lambda t: no_made_up_seat(t, art))
     for fn in steps:
         _fields(d, fn)
     if len(str(article or "")) >= 200:
@@ -428,4 +452,22 @@ def last(row, log=print, article=None):
         if d["slides_spec"]:
             row["slides_spec"] = json.dumps(d["slides_spec"], ensure_ascii=False)
         log("last check: text put right (day word / doubled date / filler)")
-    return problems(d, a.get("text") or "", a.get("title") or "")
+    return problems(d, a.get("text") or "", a.get("title") or "") + elsewhere(row, d, a, log)
+
+
+def elsewhere(row, d, a, log=print):
+    """[why] when the ARTICLE itself is not our district's news. Owner 30 Dec: the writer put a place of ours into a news that had none ('எடப்பாடியில் ...' for
+    a statement of Edappadi Palaniswami in Chennai, Salem RN-1111), so the check of our own text let it through. A power cut has its own checks."""
+    try:
+        if len(str(a.get("text") or "")) < 200 or V._is_cut(d):
+            return []
+        import os
+        import sys
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "poster"))
+        import allnews
+        import districtguard
+        why = districtguard.article_problem(row.get("source"), a.get("title"), a.get("text"), tuple(getattr(allnews, "DISTRICT_SLUGS", ("namakkal",))))
+        return [why] if why else []
+    except Exception as e:
+        log("district of the article not checked:", str(e)[:100])
+        return []

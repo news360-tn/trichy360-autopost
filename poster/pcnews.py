@@ -238,7 +238,9 @@ def places_of(dist):
     """(this district's place names, names of places elsewhere)"""
     import allnews
     own = {pcpages.modern_ta(w) for w in dist.towns + list(dist.SECTION_NAMES)} - EVERYDAY_WORDS
+    import districtguard as g      # owner 30 Dec: one list of the towns of every page's district and of the far towns, the same in all repos
     other = set(dist.others) | set(NEARBY_OTHER) | set(getattr(allnews, "SOUTH_AND_OTHER_TOWNS", [])) | set(getattr(allnews, "NEIGHBOUR_TOWNS", []))
+    other |= set(g.FAR_TOWNS) | set(g.page_towns(dist.key)[1])
     return own, {w for w in other if w not in own and not any(w.startswith(o) or o.startswith(w) for o in own)}
 
 

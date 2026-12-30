@@ -86,6 +86,24 @@ def one_district(title):
     return got[0] if len(got) == 1 else ""
 
 
+DATELINE = re.compile(r"^\s*([\u0b80-\u0bff .]{2,30}?)\s*(?:,[^:\n]{0,20})?:")
+
+
+def district_notice(title, text):
+    """the district an ARTICLE is only about, '' = the whole state. Owner 30 Dec: 'தனித்தேர்வர்கள் விண்ணப்பிக்கலாம்' was a notice of the Theni office ('தேனி: ...',
+    centres of that district) - the headline alone named no place. Chennai writes for the whole state"""
+    lead = str(text or "")[:900]
+    if WHOLE_STATE.search(str(title or "") + " " + lead) or STATE_BODY.search(lead):
+        return ""
+    got = [d for d, r in _DIST if r.search(lead)]
+    if len({"கோவை" if d == "கோயம்புத்தூர்" else d for d in got}) != 1 or got[0] == "சென்னை":
+        return ""
+    m = DATELINE.search(lead)
+    if (m and _place(got[0]).search(m.group(1))) or re.search(_place(got[0]).pattern + r"[\u0b80-\u0bff]*\s*மாவட்ட", lead):
+        return got[0]
+    return ""
+
+
 def kind_of(title):
     """(kind, '') of a headline that can be statewide useful news, else ('', why)"""
     t = re.sub(r"\s+", " ", str(title or "")).strip()
@@ -417,6 +435,10 @@ def run(c=None, dry=None, now=None):
         kind, why = kind_of(art["title"]) if re.search(r"[\u0b80-\u0bff]", art["title"]) else (it["kind"], "")
         if not kind and why != "no useful topic":
             skip(why)
+            continue
+        near = "" if kind == "travel" or it["kind"] == "travel" else district_notice(art["title"], art["text"])
+        if near:      # owner 30 Dec: a district's own news belongs to that district's page only
+            skip(f"a notice of {near} district only")
             continue
         written += 1
         story, why = write(c, art, rows)

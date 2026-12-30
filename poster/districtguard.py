@@ -48,8 +48,17 @@ def own_place(t, A=None):
 LEADERS = re.compile(r"எடப்பாடி\s*(?:கே\s*\.?\s*)?பழனி\s*(?:ச்)?சாமி[\u0B80-\u0BFF]*|எடப்பாடியார[\u0B80-\u0BFF]*|பழனி\s*(?:ச்)?சாமி[\u0B80-\u0BFF]*|திருச்சி\s*சிவா(?![\u0B80-\u0BFF])")
 
 
+# owner 30 Dec (Salem 360 told what he said in Chennai, Madurai and Coimbatore as Salem news): in a text about the party the bare 'எடப்பாடி' is the man too,
+# the town only with an ending or a word of a place ('எடப்பாடியில்', 'எடப்பாடி அருகே', 'எடப்பாடி நகராட்சி')
+PARTY = re.compile(r"அ\.?தி\.?மு\.?க|பொது\s?ச்?\s?செயலாளர்|பொதுச்\s?செயலர்|வேலுமணி|எதிர்க்கட்சி\s?த்?\s?தலைவர்|இ\.?பி\.?எஸ்")
+BARE_LEADER = re.compile(r"(?<![\u0B80-\u0BFF])எடப்பாடி(?:யின்|யிடம்|யுடன்|யை|க்கு|யும்|யே)?(?![\u0B80-\u0BFF])(?!\s*(?:அருகே|அருகில்|அடுத்த|பகுதி|தொகுதி|நகர|நகராட்சி|பஸ்|பேருந்து|அரசு|காவல்|போலீ|ஒன்றிய|வட்ட|தாலுகா|சாலை|"
+                         r"சந்தை|உழவர்|ரோடு|[,:\-–]))")
+
+
 def no_leaders(t):
-    return LEADERS.sub(" ", str(t or ""))
+    t = str(t or "")
+    out = LEADERS.sub(" ", t)
+    return BARE_LEADER.sub(" ", out) if out != t or PARTY.search(t) else out
 
 
 # owner 30 Dec (Salem RN-1149, a theft in a bus at ராஜபாளையம்): towns of far districts that no page's own list had. Only names no village of our
@@ -58,12 +67,43 @@ FAR_TOWNS = ("ராஜபாளையம்", "அருப்புக்க�
              "பரமக்குடி", "ராமேசுவரம்", "ராமேஸ்வரம்", "தேவகோட்டை", "உசிலம்பட்டி", "மன்னார்குடி", "பட்டுக்கோட்டை", "அறந்தாங்கி", "வேதாரண்யம்", "சீர்காழி", "செய்யாறு",
              "குடியாத்தம்", "காட்பாடி", "ஆற்காடு", "அரக்கோணம்", "ஜோலார்பேட்டை", "ஸ்ரீபெரும்புதூர்", "பொன்னேரி", "ஆவடி", "உளுந்தூர்பேட்டை", "திருக்கோவிலூர்",
              "ஒட்டன்சத்திரம்", "காரிமங்கலம்", "பாலக்கோடு", "பென்னாகரம்", "ஜெயங்கொண்டம்", "கோத்தகிரி")
+# owner 30 Dec ("that district's news only on its own page"; Karur RN-843 told the auction of கபிலர்மலை, Namakkal district, from the paper's Karur page):
+# towns of each page's district that the other pages did not know. Only names one district alone has (no நல்லூர், முத்தூர், வீரபாண்டி, கொளத்தூர்).
+PAGE_TOWNS = {
+    "namakkal": ("கபிலர்மலை", "கபிலக்குறிச்சி", "ப.வேலூர்", "பரமத்தி வேலூர்", "பரமத்திவேலூர்", "பாண்டமங்கலம்", "ஜேடர்பாளையம்", "வேலகவுண்டம்பட்டி", "சீராப்பள்ளி", "பேளுக்குறிச்சி",
+                 "முள்ளுக்குறிச்சி", "மெட்டாலா", "சிங்களாந்தபுரம்", "பிள்ளாநல்லூர்", "முத்துக்காளிப்பட்டி", "எலச்சிபாளையம்", "மல்லசமுத்திரம்", "வெண்ணந்தூர்", "நாமகிரிப்பேட்டை"),
+    "salem": ("அயோத்தியாப்பட்டணம்", "அஸ்தம்பட்டி", "கன்னங்குறிச்சி", "காடையாம்பட்டி", "கொங்கணாபுரம்", "கொண்டலாம்பட்டி", "சீலநாயக்கன்பட்டி", "தாதகாப்பட்டி", "தீவட்டிப்பட்டி", "நங்கவள்ளி",
+              "பெத்தநாயக்கன்பாளையம்", "மகுடஞ்சாவடி", "வீரகனூர்", "ஜலகண்டாபுரம்", "கிச்சிப்பாளையம்", "அன்னதானப்பட்டி"),
+    "erode": ("அறச்சலூர்", "ஆப்பக்கூடல்", "ஊஞ்சலூர்", "கவுந்தப்பாடி", "காஞ்சிக்கோவில்", "கொடிவேரி", "சித்தோடு", "நம்பியூர்", "புஞ்சைபுளியம்பட்டி", "கருங்கல்பாளையம்", "வீரப்பன்சத்திரம்"),
+    "karur": ("சின்னதாராபுரம்", "தாந்தோன்றிமலை", "பசுபதிபாளையம்", "உப்பிடமங்கலம்", "மண்மங்கலம்", "மாயனூர்", "தோகைமலை"),
+    "trichy": ("உப்பிலியபுரம்", "அந்தநல்லூர்", "அரியமங்கலம்", "அல்லித்துறை", "இனாம்குளத்தூர்", "திருவானைக்காவல்", "சோமரசம்பேட்டை", "புள்ளம்பாடி", "தாத்தையங்கார்பேட்டை", "பெட்டவாய்த்தலை", "துவரங்குறிச்சி"),
+    "tirupur": ("அனுப்பர்பாளையம்", "உடுமலைப்பேட்டை", "குடிமங்கலம்", "குண்டடம்", "திருமூர்த்திமலை", "நெருப்பெரிச்சல்", "பெருமாநல்லூர்", "பொங்கலூர்", "மூலனூர்", "வெள்ளகோவில்", "வெள்ளக்கோவில்"),
+    "coimbatore": ("தொண்டாமுத்தூர்", "துடியலூர்", "சிங்காநல்லூர்", "குனியமுத்தூர்", "போத்தனூர்", "பீளமேடு", "சரவணம்பட்டி", "பெரியநாயக்கன்பாளையம்", "மருதமலை", "ஆலாந்துறை", "சோமனூர்", "நெகமம்",
+                   "ஆழியாறு", "டாப்சிலிப்", "ஒண்டிப்புதூர்", "உக்கடம்", "கருமத்தம்பட்டி", "சிறுமுகை"),
+    "madurai": ("திருப்பரங்குன்றம்", "அலங்காநல்லூர்", "சோழவந்தான்", "அவனியாபுரம்", "பாலமேடு", "செக்கானூரணி", "டி.கல்லுப்பட்டி"),
+    "ranipet": ("ராணிப்பேட்டை", "சோளிங்கர்", "வாலாஜாபேட்டை", "காவேரிப்பாக்கம்", "பனப்பாக்கம்", "தக்கோலம்"),
+    "kallakurichi": ("சின்னசேலம்", "தியாகதுருகம்", "ரிஷிவந்தியம்", "கச்சிராயபாளையம்", "திருநாவலூர்", "மணலூர்பேட்டை"),
+    "": ("திருவெண்ணெய்நல்லூர்", "அரகண்டநல்லூர்"),      # Viluppuram district, next to Kallakurichi
+}
+TRAIN = re.compile(r"ரயில்|ரெயில்")      # 'சம்பல்பூர் - போத்தனூர் சிறப்பு ரயில்' stops in our district too: the end of a train's way is no event place
+
+
+def page_towns(me=None):
+    """(the towns of PAGE_TOWNS of this page's own district, those of all the others)"""
+    if me is None:
+        try:
+            import samename
+            me = samename.own()
+        except Exception:
+            me = ""
+    mine = PAGE_TOWNS.get(me, ()) if me else ()
+    return mine, tuple(w for ws in PAGE_TOWNS.values() for w in ws if w not in mine)
 
 
 def far_town(t, A):
     """the text names a FAR_TOWNS town (whole word start) that is not one of the page's own places"""
-    t = str(t or "").replace("ா்", "ர்")
-    return any(f in t and _whole(f, t) for w in FAR_TOWNS if not A.has_place(w) for f in A._forms(w))
+    t = str(t or "").replace("ா்", "ர்").replace("ுா", "ூ")
+    return any(f in t and _whole(f, t) for w in FAR_TOWNS + (() if TRAIN.search(t) else page_towns()[1]) if not A.has_place(w) for f in A._forms(w))
 
 
 # owner 30 Dec (Erode RN-1143 'கள்ளக்குறிச்சிக்கு அனுப்பப்பட்ட 93 ஆயிரம் பழைய சேலைகள்' of the paper's own Erode page): where goods or people were sent to is not
@@ -164,8 +204,31 @@ def other_district_named(lead, A=None):
     return ""
 
 
-def article_problem(url, title, text, ours, A=None):
-    """'' or why this ARTICLE (not the paper's section) is not our district's news. Used by the collectors and by wrong_district."""
+# owner 30 Dec (Trichy RN-719, the crowd at Tirupati "as at Srirangam in Trichy"): a place something is compared with is not the event place
+LIKE = re.compile(r"(?:[\u0B80-\u0BFF.]+\s+)?[\u0B80-\u0BFF.]+ை(?:ப்)?\s*போ(?:ல்|ல|ன்ற|ன்று)[\u0B80-\u0BFF]*")
+PAGE_LINES = re.compile(r"#\S+|https?://\S+|மேலும் செய்திகளுக்கு[^\n]*|[^\n]*(?:360|த்ரீ சிக்ஸ்டி)[^\n]*")
+POWER = re.compile(r"மின்\s*தடை|மின்தடை|மின்\s*நிறுத்த|power\s*(?:cut|shut)", re.I)
+
+
+def no_place_of_ours(url, texts, ours, A=None):
+    """True when the texts of a news name no place of our district and the paper does not file it on our page either ('stars who married in 2026' on
+    Erode 360). The page's own name, hashtags and places of a comparison do not count"""
+    A = A or _allnews()
+    url = str(url or "")
+    if not url.startswith("http") or (A.url_district(url) or "").lower() in ours:
+        return False
+    texts = [LIKE.sub(" ", no_leaders(PAGE_LINES.sub(" ", str(t or "")))) for t in texts]
+    return not any(A.has_place(t) or any(f in t for w in page_towns()[0] for f in A._forms(w)) for t in texts)
+
+
+def bare_page_place(loc):
+    """'Erode district', 'Trichy city, Trichy': the page's own name filled in when the news gave no place"""
+    return not re.search(r"[\u0B80-\u0BFF]", str(loc or "")) and len(set(re.sub(r"district|region|city|town|[^a-z ]", " ", str(loc or "").lower()).split())) <= 1
+
+
+def article_problem(url, title, text, ours, A=None, script=False):
+    """'' or why this ARTICLE (not the paper's section) is not our district's news. Used by the collectors and by wrong_district (script=True: the
+    text is our own short script, which wrong_district reads together with the place lines)."""
     A = A or _allnews()
     url, title = str(url or ""), str(title or "")
     lead = lead_of(text)
@@ -176,6 +239,8 @@ def article_problem(url, title, text, ours, A=None):
             return "reader complaint (pukaarpetti) names no place of ours in its body"
     if STATE_SECTION.search(url):
         return "filed under another state's section (not this district's news)"
+    if not script and len(body) >= 200 and not POWER.search(title) and no_place_of_ours(url, (title, body), ours, A):
+        return "not this district's news (the article names no place of ours)"
     try:      # owner 29 Dec: a town name two districts share (Narasingapuram, Puduchatram, Kolathur) - the first lines say whose it is
         import samename
         shared = samename.elsewhere(title, text)
@@ -196,6 +261,8 @@ def article_problem(url, title, text, ours, A=None):
         dl = (DATELINE.search(lead) or [""])[0]
         if dl and outside_state(dl) and not own_place(dl, A):
             return f"not this district's news (dateline outside the state: {dl.strip(' :')})"
+        if (far_town(title, A) or far_town(dl, A)) and not own_place(ROAD.sub(" ", title), A) and not own_place(bare_lead(DATELINE.sub("", str(text or ""), count=1)), A):
+            return f"not this district's news (on our page of the paper, but it happened at {(dl or title).strip(' :')[:40]})"
     return ""
 
 
@@ -244,9 +311,12 @@ def wrong_district(row, ours):
             far = ""
         if far:
             return f"not this district's news: {far}"
-        ap = article_problem(src, head, script, ours, A) if (src.startswith("http") and (script or STATE_SECTION.search(src))) else ""
+        ap = article_problem(src, head, script, ours, A, script=True) if (src.startswith("http") and (script or STATE_SECTION.search(src))) else ""
         if ap:
             return ap
+        if script and not POWER.search(head + " " + str(row.get("headline_en") or "")) and no_place_of_ours(
+                src, (row.get("headline_ta"), spec_loc, caption_loc, "" if bare_page_place(loc) else loc, script), ours, A):
+            return "not this district's news (the news names no place of ours)"
         if d and d not in ours and not own_place(ROAD.sub(" ", head), A) and not own_place(ROAD.sub(" ", loc), A):
             return f"not this district's news (the source is filed under {d})"
         if d and d not in ours and own_place(head, A) and not own_place(ROAD.sub(" ", head), A):

@@ -173,7 +173,8 @@ def test_an_unreadable_article_is_no_fault():
     assert S.problems(draft("கொலை வழக்கில் 2 பேர் கைது", "2 பேர் கைது செய்யப்பட்டனர்."), "", "") == []
 
 
-def test_the_text_that_is_posted_is_checked_again():
+def test_the_text_that_is_posted_is_checked_again(monkeypatch):
+    monkeypatch.setattr(S, "elsewhere", lambda *a: [])      # the district of the article has its own test (test_own_district_only_30dec.py)
     row = {"headline_ta": "அய்யர்மலையில் விழா", "reel_script": "அய்யர்மலையில் விழா நேற்று நடைபெற்றது.", "caption": "விழா நேற்று நடைபெற்றது.",
            "slides_spec": json.dumps({"hl1": "அய்யர்மலையில் விழா"}, ensure_ascii=False), "source": "https://x/y", "published": "2026-12-25T07:11:00+05:30"}
     a = {"url": "https://x/y", "title": "ஆருத்ரா தரிசன விழா", "text": "அய்யர்மலையில் விழா நேற்று நடைபெற்றது." + FILL, "published": "2026-12-25T07:11:00+05:30"}

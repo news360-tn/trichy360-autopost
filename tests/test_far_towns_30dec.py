@@ -39,10 +39,12 @@ class FarTowns(unittest.TestCase):
         self.assertTrue(refused(h))      # no page of ours filed it: still refused
         self.assertTrue(refused("கள்ளக்குறிச்சியில் 93 ஆயிரம் பழைய சேலைகள் பறிமுதல்", OURS[0]))
 
-    def test_a_leaders_news_of_his_own_town_stays(self):      # Salem RN-1111: Edappadi is a town of Salem, his news is posted there
+    def test_a_leaders_news_belongs_to_his_town_only_when_it_happens_there(self):      # owner 30 Dec: what he says in Chennai (Salem RN-1111) is no Salem news
         if A.has_place("எடப்பாடி"):
             row = {"headline_ta": "வறட்சியால் விவசாயிகள் உயிரிழப்பு: இழப்பீடு வழங்க எடப்பாடி பழனிசாமி கோரிக்கை", "reel_script": "", "location": "", "caption": "",
                    "source": "https://www.dinakaran.com/district/chennai-1", "slides_spec": "{}"}
+            self.assertNotEqual(post.picked_wrong_district(row), "")
+            row["headline_ta"] = "எடப்பாடியில் எடப்பாடி பழனிசாமி பிரசாரம்: திரளான மக்கள் வரவேற்பு"
             self.assertEqual(post.picked_wrong_district(row), "")
 
     def test_a_plain_story_of_ours_is_never_held(self):
