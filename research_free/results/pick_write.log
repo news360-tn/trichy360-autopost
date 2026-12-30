@@ -1,279 +1,57 @@
 held power cuts that never posted do not count as filed: ['RN-615', 'RN-619', 'RN-624']
-writing [N]: மத்திய நிதி மந்திரி நிர்மலா சீதாராமனுடன் திருச்சி எம்.பி. து
-writing [N]: அறநிலையத் துறை கட்டுப்பாட்டில் உள்ள கோயில்களில் நிதி முறைகேட
-writing [N]: ஸ்ரீரங்கம் வைகுந்த ஏகாதசி விழாவில் நம்பெருமாள் தீா்த்தவாரி க
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
+writing [N]: மேக்கேதாட்டு அணை ஆய்வு அனுமதியை திரும்பப்பெற வேண்டும்: மத்தி
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
+fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.6-flash
+ok gemini/gemini-3.5-flash (38s)
+attempt 1 gemini/gemini-3.5-flash: 1 problems
+  hl1 (the first headline on screen) must name the place 'திருச்சி', e.g. 'திருச்சி: ...' or 'திருச்சி-இல் ...' - viewers share news of their own area
+ok gemini/gemini-3.1-flash-lite (0s)
+hl1 stays whole (43 letters): 'திருச்சி: மேக்கேதாட்டு ஆய்வு ரத்து கோரிக்கை'
+ok gemini/gemini-3.1-flash-lite (0s)
+factcheck by gemini/gemini-3.1-flash-lite: 1 problems
+  The article states the Chief Minister is Joseph Vijay, which is an invented detail not present in the article.
+repair 1 gemini/gemini-3.1-flash-lite: 1 -> 1 problems
+  fact-check: The article states the Chief Minister is Joseph Vijay, which is an invented detail not present in the article.
+ok gemini/gemini-3.1-flash-lite (1s)
+hl1 stays whole (41 letters): 'திருச்சி: மேக்கேதாட்டு ஆய்வு அனுமதி ரத்து'
+ok gemini/gemini-3.1-flash-lite (0s)
+factcheck by gemini/gemini-3.1-flash-lite: 1 problems
+  The article states the Chief Minister is Joseph Vijay, which is an invented detail not present in the provided article.
+repair 2 gemini/gemini-3.1-flash-lite: 1 -> 1 problems
+  fact-check: The article states the Chief Minister is Joseph Vijay, which is an invented detail not present in the provided article.
+ok gemini/gemini-3.1-flash-lite (2s)
+proofread rejected (2 problems)
+  post_to must be 'Trichy 360'
+  hl1 (the first headline on screen) must name the place 'திருச்சி', e.g. 'திருச்சி: ...' or 'திருச்சி-இல் ...' - viewers share news of their own area
+viral: caption - மேக்கேதாட்டு ஆய்வு அனுமதியை திரும்பப் பெற வேண்டும்: டெல்லியில் மத்திய அமைச்சரிடம
+ok gemini/gemini-3.5-flash (24s)
 fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.5-flash
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-ok gemini/gemini-3-flash-preview (10s)
-attempt 1 gemini/gemini-3-flash-preview: 5 problems
-  hl2 is 35 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-  reel_script has 104 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  sentence 1 (one-line story) has 14 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  caption needs 5 hashtags (Instagram max), has 6
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 38 ('இந்த விசா​ரணை மற்​றும் நட​வடிக்​கைகள் அனைத்​தையும் கூட்​டுக்')
-ok gemini/gemini-3.1-flash-lite (2s)
-repair 1 gemini/gemini-3.1-flash-lite: 5 -> 1 problems
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 38 ('இந்த விசா​ரணை மற்​றும் நட​வடிக்​கைகள் அனைத்​தையும் கூட்​டுக்')
-ok gemini/gemini-3.1-flash-lite (2s)
-repair 2 gemini/gemini-3.1-flash-lite: 1 -> 2 problems
-  reel_script has 74 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 38 ('இந்த விசா​ரணை மற்​றும் நட​வடிக்​கைகள் அனைத்​தையும் கூட்​டுக்')
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-switching away from gemini/gemini-3.6-flash for 3 min
-ok gemini/gemini-3.1-flash-lite (2s)
-hl2 stays whole (34 letters): 'தனி அமைப்புக்கு நீதிமன்றம் உத்தரவு'
-proofread rejected (2 problems)
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 38 ('இந்த விசா​ரணை மற்​றும் நட​வடிக்​கைகள் அனைத்​தையும் கூட்​டுக்')
-  known issue guilt_word_before_verdict: cards calls a person guilty before any court verdict ('குற்றவாளிகளை') - write கைது செய்யப்பட்டவர் / குற்றம் சாட்டப்பட்டவர் / மர்ம நபர்கள், and say who says it (போலீசார் தெரிவித்தனர்) - rewrite so it does not happen again
-viral: caption - சமயபுரம் கோயிலில் ரூ.1.46 கோடி முறைகேடு: தனி கண்காணிப்பு அமைப்பு அமைக்க நீதிமன்ற
 ok gemini/gemini-3-flash-preview (9s)
-attempt 1 gemini/gemini-3-flash-preview: 6 problems
-  not as in the article: reel_script calls 'விஜய்' முதல்வர், the article gives this person another office - write it exactly as the article does
-  not as in the article: caption calls 'விஜய்' முதல்வர், the article gives this person another office - write it exactly as the article does
-  not as in the article: slide 2 line 3 calls 'விஜய்' முதல்வர், the article gives this person another office - write it exactly as the article does
-  reel_script has 75 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  sentence 1 (one-line story) has 14 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  caption needs 5 hashtags (Instagram max), has 6
-ok gemini/gemini-3.1-flash-lite (1s)
-repair 1 gemini/gemini-3.1-flash-lite: 6 -> 1 problems
-  reel_script has 51 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-ok gemini/gemini-3.1-flash-lite (0s)
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 0 problems
-repair 2 gemini/gemini-3.1-flash-lite: 1 -> 0 problems
-ok gemini/gemini-3-flash-preview (11s)
-ok gemini/gemini-3.1-flash-lite (2s)
-proofread rejected (1 problems)
-  post_to must be 'Trichy 360'
-viral: caption - திருச்சியில் உலர் துறைமுகம் அமைய ஆதரவு: மத்திய மந்திரி நிர்மலா சீதாராமனை சந்தித்
-bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261230-0438","first":"RN-758"}
+bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261230-0530","first":"RN-764"}
 posting job started at once
-writing [N]: கழுகார் பதில்கள்..!
-fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, plea
-dead for this round: gemini/gemini-3-flash-preview
-ok gemini/gemini-3.1-flash-lite (2s)
-attempt 1 gemini/gemini-3.1-flash-lite: 5 problems
-  reel_script never says the place 'சென்னை' - say WHERE it happened (shorter must not mean incomplete)
-  reel_script has 51 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  source/outlet name or link appears: விகடன், vikatan
-  hl1 (the first headline on screen) must name the place 'சென்னை', e.g. 'சென்னை: ...' or 'சென்னை-இல் ...' - viewers share news of their own area
-  copied sentences: the caption repeats 13 words in a row of the article - tell the same facts in your own short sentences
-ok gemini/gemini-3.1-flash-lite (1s)
-repair 1 gemini/gemini-3.1-flash-lite: 5 -> 3 problems
-  slide 2 line 1 is cut off mid-phrase ('்லையென்றால் பணத்தைக்') - write a complete short phrase
-  reel_script has 49 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  known issue card_cut_mid_phrase: card cut off mid-phrase ('ி இல்லையென்றால் பணத்தைக்') - rewrite so it does not happen again
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-switching away from gemini/gemini-3.6-flash for 3 min
-ok gemini/gemini-3.1-flash-lite (1s)
-repair 2 gemini/gemini-3.1-flash-lite: 3 -> 1 problems
-  reel_script has 52 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-ok gemini/gemini-3.1-flash-lite (2s)
-attempt 1 gemini/gemini-3.1-flash-lite: 2 problems
-  reel_script has 54 words; need 55-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-ok gemini/gemini-3.1-flash-lite (2s)
-hl2 stays whole (36 letters): 'அதிமுக, திமுக, தவெக குறித்து கருத்து'
-attempt 2 gemini/gemini-3.1-flash-lite: 3 problems
-  reel_script has 53 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  source/outlet name or link appears: விகடன்
-  hl1 (the first headline on screen) must name the place 'தமிழ்நாடு', e.g. 'தமிழ்நாடு: ...' or 'தமிழ்நாடு-இல் ...' - viewers share news of their own area
-ok gemini/gemini-3-flash-preview (19s)
-bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261230-0438","first":"RN-759"}
-writing [N]: சீமைக் கருவேல மரங்கள் அகற்றும் பணி ஆய்வு
-ok gemini/gemini-3.1-flash-lite (1s)
-ok gemini/gemini-3.1-flash-lite (1s)
-hl1 stays whole (41 letters): 'தமிழ்நாடு: அரசியல் கேள்விகளுக்கு பதில்கள்'
-hl2 stays whole (29 letters): 'அதிமுக, திமுக, தவெக விமர்சனம்'
-repair 1 gemini/gemini-3.1-flash-lite: 3 -> 2 problems
-  reel_script has 52 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  reel_script sentence 1 (heard in the first 3 seconds) must name the place 'தமிழ்நாடு' and the news itself, e.g. 'தமிழ்நாடு-இல் ... 3 பேர் கைது.' - viewers decide in 3 seconds whether the news is about their area
-ok gemini/gemini-3.1-flash-lite (3s)
-attempt 1 gemini/gemini-3.1-flash-lite: 4 problems
-  hl2 is 34 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-  reel_script has 58 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  sentence 1 (one-line story) has 14 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  slides_spec.loc 'திருச்சி மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 1 problems
-  The caption states the date as December 30, 2026, but the article identifies the event day (Tuesday) as December 29, 2026, based on the provided instructions.
-repair 1 gemini/gemini-3.1-flash-lite: 2 -> 1 problems
-  fact-check: The caption states the date as December 30, 2026, but the article identifies the event day (Tuesday) as December 29, 2026, based on the provided instructions.
-ok gemini/gemini-3.1-flash-lite (1s)
-hl1 stays whole (41 letters): 'தமிழ்நாடு: அரசியல் கேள்விகளுக்கு பதில்கள்'
-hl2 stays whole (29 letters): 'அதிமுக, திமுக, தவெக விமர்சனம்'
-repair 2 gemini/gemini-3.1-flash-lite: 2 -> 1 problems
-  reel_script has 55 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-hl1 stays whole (41 letters): 'தமிழ்நாடு: அரசியல் கேள்விகளுக்கு பதில்கள்'
-hl2 stays whole (29 letters): 'அதிமுக, திமுக, தவெக விமர்சனம்'
-hl1 stays whole (41 letters): 'தமிழ்நாடு: அரசியல் கேள்விகளுக்கு பதில்கள்'
-hl2 stays whole (29 letters): 'அதிமுக, திமுக, தவெக விமர்சனம்'
-ok gemini/gemini-3.1-flash-lite (1s)
-repair 1 gemini/gemini-3.1-flash-lite: 4 -> 1 problems
-  reel_script has 53 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-ok gemini/gemini-3.1-flash-lite (1s)
-ok gemini/gemini-3.1-flash-lite (2s)
-hl2 stays whole (29 letters): 'அதிமுக, திமுக, தவெக விமர்சனம்'
-proofread rejected (3 problems)
-  reel_script has 57 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  not grounded: only 48% of the words come from the article (e.g. குறித்து, வாசகர்கள், அளித்துள்ளார், இதில், அதிமுக); use the article's own words and facts
-  hl1 (the first headline on screen) must name the place 'தமிழ்நாடு', e.g. 'தமிழ்நாடு: ...' or 'தமிழ்நாடு-இல் ...' - viewers share news of their own area
-viral: caption - தமிழ்நாடு: அரசியல் கேள்விகளுக்கு கழுகார் பதில்கள்
-ok gemini/gemini-3.1-flash-lite (0s)
-repair 2 gemini/gemini-3.1-flash-lite: 1 -> 1 problems
-  reel_script has 54 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 0 problems
-repair 2 gemini/gemini-3.1-flash-lite: 2 -> 0 problems
-ok gemini/gemini-3.1-flash-lite (2s)
-writing [N]: திருச்சியில் உலா் துறைமுகம் தேவை மத்திய நிதியமைச்சரிடம் கோரி
-ok gemini/gemini-3.1-flash-lite (2s)
-hl1 stays whole (42 letters): 'திருச்சியில் சீமைக் கருவேல மரங்கள் அகற்றம்'
-proofread rejected (3 problems)
-  reel_script has 55 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  reel_script must tell how the story ENDED, as the article's last lines say ('சீமைக் கருவேல மரங்கள் அகற்றும் பணி ஆய்வு') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
-  sentence 1 (one-line story) has 15 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-viral: caption - திருச்சி மாவட்டத்தில் சீமைக் கருவேல மரங்கள் அகற்றும் பணி: ஓய்வு பெற்ற நீதிபதி செ
-ok gemini/gemini-3.1-flash-lite (2s)
-proofread rejected (1 problems)
-  reel_script has 54 words; need 55-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-viral: caption - ஸ்ரீரங்கம் வைகுந்த ஏகாதசி: சந்திரபுஷ்கரணியில் நம்பெருமாள் தீர்த்தவாரி கண்டருளல்
-ok gemini/gemini-3.1-flash-lite (2s)
-attempt 1 gemini/gemini-3.1-flash-lite: 3 problems
-  reel_script has 59 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  sentence 1 (one-line story) has 14 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  copied sentences: the caption repeats 13 words in a row of the article - tell the same facts in your own short sentences
-ok gemini/gemini-3.1-flash-lite (2s)
-bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261230-0439","first":"RN-760"}
-writing [N]: கோவை சிறையிலிருந்து கொலை ஸ்கெட்ச்... திருச்சி to விக்கிரவாண்
-ok gemini/gemini-3.1-flash-lite (2s)
-ok gemini/gemini-3.1-flash-lite (1s)
-repair 1 gemini/gemini-3.1-flash-lite: 3 -> 1 problems
-  reel_script has 51 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261230-0440","first":"RN-761"}
-ok gemini/gemini-3.1-flash-lite (3s)
-attempt 1 gemini/gemini-3.1-flash-lite: 2 problems
-  reel_script has 54 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 30 ('கோவை சிறையில் அடைக்கப்பட்டிருக்கும் இவர்மீது ஏழு கொலை வழக்கு')
-writing [N]: குல தெய்வ வழிபாடு முக்கியம் திருச்சி கல்யாணராமன் பேச்சு
-ok gemini/gemini-3.1-flash-lite (1s)
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 0 problems
-repair 1 gemini/gemini-3.1-flash-lite: 2 -> 0 problems
-ok gemini/gemini-3.1-flash-lite (2s)
-attempt 1 gemini/gemini-3.1-flash-lite: 1 problems
-  copied sentences: the caption repeats 31 words in a row of the article - tell the same facts in your own short sentences
-ok gemini/gemini-3.1-flash-lite (1s)
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 0 problems
-repair 1 gemini/gemini-3.1-flash-lite: 1 -> 0 problems
-ok gemini/gemini-3.1-flash-lite (2s)
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 0 problems
-proofread by gemini/gemini-3.1-flash-lite: 0 problems
-viral: caption - குலதெய்வ வழிபாடு அவசியம்: அவிநாசியில் திருச்சி கல்யாணராமன் சொற்பொழிவு
-ok gemini/gemini-3.1-flash-lite (2s)
-picture library: the private copy is used
-fail gemini/gemini-3.1-flash-lite: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
-ok gemini/gemini-3.1-flash-lite (0s)
-repair 2 gemini/gemini-3.1-flash-lite: 1 -> 1 problems
-  reel_script has 56 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-ok gemini/gemini-3.1-flash-lite (1s)
-proofread rejected (2 problems)
-  reel_script has 53 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  post_to must be 'Trichy 360'
-viral: caption - திருச்சியில் உலர் துறைமுகம்: மத்திய நிதியமைச்சரிடம் துரை வைகோ எம்பி மீண்டும் வலி
-ok gemini/gemini-3.1-flash-lite (2s)
-fail gemini/gemini-3.1-flash-lite: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-ok gemini/gemini-3.1-flash-lite (2s)
-proofread rejected (1 problems)
-  post_to must be 'Trichy 360'
-viral: caption - திருச்சி இளைஞர் கடத்தல்: கோவை சிறையிலிருந்து ரௌடி போட்ட ஸ்கெட்ச் - விக்கிரவாண்டி
-ok gemini/gemini-3.1-flash-lite (2s)
-library check, gemini-3.1-flash-lite: ReadTimeout HTTPSConnectionPool(host='generativelang
-library check: lib_temple_village_deity_1.jpg 82, lib_village_deity_horse_1.jpg 35, tn_temple_02.jpg 12
-image match: True The illustration depicts a speaker giving a discourse on a stage in front of an audience in a traditional Indian temple 
-image match: True The image shows traditional Indian religious items like a brass oil lamp (deepam) and ancient palm-leaf manuscripts (ola
-image match: True The illustration depicts a large gathering in a traditional Indian hall suitable for a religious discourse, and there ar
-images made: 3 for 'Importance of Kula Deivam worship: Trich'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261230-0441","first":"RN-762"}
-library check: tn_goondas_jail_02.jpg 85
-library check, gemini-3.6-flash: RuntimeError 503
-library check, gemini-3.5-flash: RuntimeError 503
-opening check: nothing fits
-image match: True The illustration depicts Indian traffic police officers stopping a car at a tollgate-like setting, which fits the news c
-image match: True The scene depicts a car at a tollgate, which fits the context of a rescue at a tollgate. The text on the large yellow si
-image match: refused - garbled letters on a board
-image match: True The scene depicts a police vehicle on a highway with a tollgate-like barrier, which directly suits the news story about 
-image match: True The scene depicts a tollgate highway in India with police officers, which is the correct setting for the rescue mentione
-images made: 3 for 'Trichy youth kidnapped by rowdy's gang o'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261230-0442","first":"RN-763"}
 earlier stories still waiting for images: []
 instagram check: 50 recent posts read from the page
 pick round: only the picked links are written (research_free/pick.py)
-manual link added (reserve): https://www.dinamalar.com/news/tamil-nadu-district-news-tiruppur/kula-deity-worship-is-important-trichy-kalyanaraman-speech/4417024
-manual link added: https://www.vikatan.com/crime/rowdy-dhanasekarans-daughter-love-issue
-manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/29/dry-port-needed-in-tiruchi-demand-placed-with-union-finance-minister
-manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/29/சீமைக்-கருவேல-மரங்கள்-அகற்றும்-பணி-ஆய்வு
-manual link added: https://www.vikatan.com/government-and-politics/kazhugar-questions-and-answers-january-03-2027
-manual link added: https://www.dailythanthi.com/news/tamilnadu/trichy-mp-durai-vaiko-meets-union-finance-minister-nirmala-sitharaman
-manual link added: https://www.hindutamil.in/news/tamilnadu/court-orders-special-body-to-probe-financial-irregularities-in-hrce-temples
-manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/29/namperumal-graces-theerthavari-at-srirangam-vaikunta-ekadasi-festival
-candidate filter: collected=8
-to write: 8 Trichy district candidates (max 7 stories)
-round: top 7 of 8 candidates
-candidates waiting: 8 Trichy; time left 79 min
-try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
-try (N) manual=True: https://www.hindutamil.in/news/tamilnadu/court-orders-specia
-try (N) manual=True: https://www.dailythanthi.com/news/tamilnadu/trichy-mp-durai-
+manual link added: https://www.dinamani.com/tamilnadu/2026/Dec/29/withdraw-permission-for-the-mekedatu-dam-feasibility-study-durai-vaiko-mp-urges-union-minister
+candidate filter: collected=1
+to write: 1 Trichy district candidates (max 1 stories)
+round: top 1 of 1 candidates
+candidates waiting: 1 Trichy; time left 79 min
+try (N) manual=True: https://www.dinamani.com/tamilnadu/2026/Dec/29/withdraw-perm
 auto images: 0 of 1 stories ({})
 posting job started at once
-try (N) manual=True: https://www.vikatan.com/government-and-politics/kazhugar-que
-auto images: 0 of 1 stories ({})
-try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
-NOT filed (N) கழுகார் பதில்கள்..!: not Trichy district news (the story's first lines name another place and no Trichy place)
-try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
-auto images: 0 of 1 stories ({})
-try (N) manual=True: https://www.vikatan.com/crime/rowdy-dhanasekarans-daughter-l
-auto images: 0 of 1 stories ({})
-try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-district-news-tiru
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})
-NOT filed (N) திருச்சியில் உலா் துறைமுகம் தேவை மத்திய நிதியமைச்ச: duplicate after write
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 7})
-candidate loop ended: left 0, tried={'N': 8}, done={'N': 6}, time left 75 min
-filed: 6 Trichy district stories (target 7), reels only
+candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 77 min
+filed: 1 Trichy district stories (target 1), reels only
 queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":6,"updated":2} 
-stories: 6
+All News sheet: {"ok":true,"added":1,"updated":0} 
+stories: 1
