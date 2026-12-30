@@ -115,34 +115,34 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-30 | `61225a2` | One news of two papers goes out once: an automatically picked news is compared with the news already on the page; a misprinted total is refused |
-| 2026-12-30 | `a65d7e4` | stories shared / Instagram pause |
-| 2026-12-30 | `57d1eec` | powercut: notices written |
-| 2026-12-30 | `3e7e5ba` | autofix: corrected held news |
-| 2026-12-30 | `ac5c69f` | stories shared / Instagram pause |
-| 2026-12-30 | `1dabf30` | stories shared / Instagram pause |
-| 2026-12-30 | `4e38819` | stories shared / Instagram pause |
-| 2026-12-30 | `2fc140e` | stories shared / Instagram pause |
-| 2026-12-30 | `6d83d03` | pcpages: power cuts and news posted |
-| 2026-12-30 | `355aaf1` | stories shared / Instagram pause |
-| 2026-12-30 | `41627d8` | stories shared / Instagram pause |
-| 2026-12-30 | `d8865f0` | powercut: notices written |
-| 2026-12-30 | `1c0e9fe` | stories shared / Instagram pause |
-| 2026-12-30 | `019b91a` | stories shared / Instagram pause |
-| 2026-12-30 | `20501c5` | stories shared / Instagram pause |
-| 2026-12-30 | `272c506` | statewide: news posted |
-| 2026-12-30 | `3b26d2e` | autofix: corrected held news |
-| 2026-12-30 | `dd18e4f` | stories shared / Instagram pause |
-| 2026-12-30 | `00861de` | stories shared / Instagram pause |
-| 2026-12-30 | `b2c5d9e` | powercut: notices written |
-| 2026-12-30 | `c94bdb0` | Poster section, colours and topic picture also from words with a case ending (கோவிலில், ரயிலுக்கு); a poster picture of another faith or a wrong mood is refused |
-| 2026-12-30 | `4cb1d02` | stories shared / Instagram pause |
-| 2026-12-30 | `2dfd854` | stories shared / Instagram pause |
-| 2026-12-30 | `1470214` | stories shared / Instagram pause |
-| 2026-12-30 | `406706b` | Posters of Madurai, Ranipet and Kallakurichi show the place in Tamil; a court news has the court label |
-| 2026-12-30 | `6ccca88` | stories shared / Instagram pause |
-| 2026-12-30 | `22f4760` | stories shared / Instagram pause |
-| 2026-12-30 | `aebba7a` | pcpages: power cuts and news posted |
-| 2026-12-30 | `80439f6` | stories shared / Instagram pause |
-| 2026-12-30 | `5e67201` | powercut: notices written |
+| 2026-12-30 | `a3354a9` | A town of ours that is another district's by the story's place line (Athur, Chengalpattu) is refused before posting; a reel of the new pages without a picture becomes a poster |
+| 2026-12-30 | `0238d5a` | statewide: news posted |
+| 2026-12-30 | `7a5c44d` | stories shared / Instagram pause |
+| 2026-12-30 | `c99c90a` | stories shared / Instagram pause |
+| 2026-12-30 | `d440089` | pcpages: power cuts and news posted |
+| 2026-12-30 | `3273d0f` | stories shared / Instagram pause |
+| 2026-12-30 | `23b42f8` | stories shared / Instagram pause |
+| 2026-12-30 | `a985e5e` | powercut: notices written |
+| 2026-12-30 | `8ceef92` | autofix: corrected held news |
+| 2026-12-30 | `c15c58b` | stories shared / Instagram pause |
+| 2026-12-30 | `ac1c6bc` | stories shared / Instagram pause |
+| 2026-12-30 | `c38dec8` | stories shared / Instagram pause |
+| 2026-12-30 | `916c196` | stories shared / Instagram pause |
+| 2026-12-30 | `17411d1` | stories shared / Instagram pause |
+| 2026-12-30 | `4b98cd3` | powercut: notices written |
+| 2026-12-30 | `ffcbb25` | pcpages: power cuts and news posted |
+| 2026-12-30 | `e01aa11` | stories shared / Instagram pause |
+| 2026-12-30 | `bae89d1` | stories shared / Instagram pause |
+| 2026-12-30 | `6d36b78` | stories shared / Instagram pause |
+| 2026-12-30 | `3166f1a` | autofix: corrected held news |
+| 2026-12-30 | `4a8e623` | stories shared / Instagram pause |
+| 2026-12-30 | `632212e` | statewide: news posted |
+| 2026-12-30 | `0b4399c` | stories shared / Instagram pause |
+| 2026-12-30 | `4034d0a` | stories shared / Instagram pause |
+| 2026-12-30 | `11a3dc5` | powercut: notices written |
+| 2026-12-30 | `ff235c8` | pcpages: power cuts and news posted |
+| 2026-12-30 | `eeae049` | stories shared / Instagram pause |
+| 2026-12-30 | `b481d05` | stories shared / Instagram pause |
+| 2026-12-30 | `7dd7db7` | stories shared / Instagram pause |
+| 2026-12-30 | `2d4b619` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
