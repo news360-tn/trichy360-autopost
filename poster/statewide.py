@@ -89,11 +89,15 @@ def one_district(title):
 DATELINE = re.compile(r"^\s*([\u0b80-\u0bff .]{2,30}?)\s*(?:,[^:\n]{0,20})?:")
 
 
+# words that show a notice holds for every district although a district's reporter sent it
+EVERY_DISTRICT = re.compile(r"மாவட்ட(?:ம்|ங்கள்)?\s*வாரியாக|தேர்வுகள் இயக்கக|\b(?:dge|tnpsc|trb|mrb|tnusrb)\.tn\.(?:gov|nic)\.in|\btnpsc\.gov\.in", re.I)
+
+
 def district_notice(title, text):
-    """the district an ARTICLE is only about, '' = the whole state. Owner 30 Dec: 'தனித்தேர்வர்கள் விண்ணப்பிக்கலாம்' was a notice of the Theni office ('தேனி: ...',
-    centres of that district) - the headline alone named no place. Chennai writes for the whole state"""
+    """the district an ARTICLE is only about, '' = the whole state (owner 30 Dec: a notice of one district's office does not belong on this page).
+    Chennai writes for the whole state, and so does a reporter in Theni who tells the last date of the state's own exam ('மாவட்டம் வாரியாக' centres, dge.tn.gov.in)"""
     lead = str(text or "")[:900]
-    if WHOLE_STATE.search(str(title or "") + " " + lead) or STATE_BODY.search(lead):
+    if WHOLE_STATE.search(str(title or "") + " " + lead) or STATE_BODY.search(lead) or EVERY_DISTRICT.search(str(text or "")):
         return ""
     got = [d for d, r in _DIST if r.search(lead)]
     if len({"கோவை" if d == "கோயம்புத்தூர்" else d for d in got}) != 1 or got[0] == "சென்னை":
