@@ -85,7 +85,8 @@
    "alts": [
     "https://www.dinakaran.com/district/trichy-311226-2/amp"
    ],
-   "listed_at": "2026-12-31T04:33:52.572738+05:30"
+   "listed_at": "2026-12-31T04:33:52.572738+05:30",
+   "picked_at": "2026-12-31T04:37:07.092034+05:30"
   },
   "C9e384f1": {
    "id": "C9e384f1",
@@ -101,7 +102,8 @@
    "alts": [
     "https://www.dinakaran.com/district/tiruchirappalli/trichy-311226-3/amp"
    ],
-   "listed_at": "2026-12-31T04:33:52.572738+05:30"
+   "listed_at": "2026-12-31T04:33:52.572738+05:30",
+   "picked_at": "2026-12-31T04:37:07.092040+05:30"
   },
   "C427f52c": {
    "id": "C427f52c",
@@ -114,7 +116,8 @@
    "score": 12.09,
    "power_cut": false,
    "suicide": false,
-   "listed_at": "2026-12-31T04:33:52.572738+05:30"
+   "listed_at": "2026-12-31T04:33:52.572738+05:30",
+   "picked_at": "2026-12-31T04:37:07.092037+05:30"
   },
   "C3c39d77": {
    "id": "C3c39d77",
@@ -127,7 +130,8 @@
    "score": 8.7,
    "power_cut": false,
    "suicide": false,
-   "listed_at": "2026-12-31T04:33:52.572738+05:30"
+   "listed_at": "2026-12-31T04:33:52.572738+05:30",
+   "picked_at": "2026-12-31T04:37:07.092043+05:30"
   },
   "Cf365771": {
    "id": "Cf365771",
@@ -140,7 +144,8 @@
    "score": 7.3,
    "power_cut": false,
    "suicide": false,
-   "listed_at": "2026-12-31T04:33:52.572738+05:30"
+   "listed_at": "2026-12-31T04:33:52.572738+05:30",
+   "picked_at": "2026-12-31T04:37:07.092038+05:30"
   },
   "C7a3451d": {
    "id": "C7a3451d",
@@ -153,7 +158,8 @@
    "score": 6.7,
    "power_cut": false,
    "suicide": false,
-   "listed_at": "2026-12-31T04:33:52.572738+05:30"
+   "listed_at": "2026-12-31T04:33:52.572738+05:30",
+   "picked_at": "2026-12-31T04:37:07.092045+05:30"
   },
   "C9265c6c": {
    "id": "C9265c6c",
@@ -169,7 +175,8 @@
    "alts": [
     "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/30/%E0%AE%9A%E0%AE%AE%E0%AE%AF%E0%AE%AA%E0%AF%81%E0%AE%B0%E0%AE%AE%E0%AF%8D-%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D-%E0%AE%89%E0%AE%A3%E0%AF%8D%E0%AE%9F%E0%AE%BF%E0%AE%AF%E0%AE%B2%E0%AF%8D-%E0%AE%A4%E0%AE%BF%E0%AE%B1%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AF%81-2"
    ],
-   "listed_at": "2026-12-31T04:33:52.572738+05:30"
+   "listed_at": "2026-12-31T04:33:52.572738+05:30",
+   "picked_at": "2026-12-31T04:37:07.092047+05:30"
   },
   "C18dffa4": {
    "id": "C18dffa4",
@@ -182,7 +189,8 @@
    "score": 4.09,
    "power_cut": false,
    "suicide": false,
-   "listed_at": "2026-12-31T04:33:52.572738+05:30"
+   "listed_at": "2026-12-31T04:33:52.572738+05:30",
+   "picked_at": "2026-12-31T04:37:07.092042+05:30"
   }
  },
  "rounds": {
@@ -806,8 +814,40 @@
    ],
    "sent": false,
    "deadline": "2026-12-31T05:33:52.572738+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 7 of 8 by insights + 1 power cut",
+    "ids": [
+     "Cf4032f7",
+     "C427f52c",
+     "Cf365771",
+     "C9e384f1",
+     "C18dffa4",
+     "C3c39d77",
+     "C7a3451d",
+     "C9265c6c"
+    ],
+    "topics": {
+     "Cf4032f7": "other",
+     "C427f52c": "crime",
+     "Cf365771": "civic",
+     "C9e384f1": "crime",
+     "C18dffa4": "crime",
+     "C3c39d77": "other",
+     "C7a3451d": "other",
+     "C9265c6c": "temple"
+    },
+    "at": "2026-12-31T04:37:07.092013+05:30"
+   },
+   "written": [
+    "C18dffa4",
+    "C3c39d77",
+    "C427f52c",
+    "C7a3451d",
+    "C9265c6c",
+    "C9e384f1",
+    "Cf365771",
+    "Cf4032f7"
+   ]
   }
  },
  "retry": {},
