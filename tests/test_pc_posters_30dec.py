@@ -107,3 +107,40 @@ def test_the_place_is_in_tamil():
     p = {"district_ta": "மதுரை"}
     assert N.place_ta(p, "தலைப்பு\n\n📍 திருப்பரங்குன்றம் | 30-12-2026\n") == "திருப்பரங்குன்றம்"
     assert N.place_ta(p, "📍 Madurai | 30-12-2026") == "மதுரை" == N.place_ta(p, "")
+
+
+def _no_picture(monkeypatch, tmp_path, head, jpgs):
+    monkeypatch.setattr(N, "poster_format", lambda *a: (False, "a reel"))
+    made, posted = [], []
+
+    def nothing(r, story, work):
+        r["images"] = json.dumps(["NOIMAGE"])
+        return ["background.jpg"]
+    monkeypatch.setattr(P, "OUT", tmp_path)
+    monkeypatch.setattr(P, "ig_token", lambda key: "t")
+    monkeypatch.setattr(P, "creds", lambda key: ("1", "t"))
+    monkeypatch.setattr(P, "save_state", lambda *a: None)
+    monkeypatch.setattr(P, "first_comment", lambda *a: None)
+    monkeypatch.setattr(N, "choose", lambda *a, **k: [(9.0, "local", {"url": "https://www.dinamalar.com/n/1", "title": head, "text": "x"})])
+    monkeypatch.setattr(N, "recent_rows", lambda *a: [])
+    monkeypatch.setattr(N, "write_story", lambda *a: ({"tamil_headline": head}, ""))
+    monkeypatch.setattr(N, "news_row", lambda *a: row(head))
+    monkeypatch.setattr(N, "pictures", nothing)
+    monkeypatch.setattr(N, "make_poster", lambda key, p, r, *a: made.append("poster") or jpgs)
+    monkeypatch.setattr(P, "make_reel", lambda *a, **k: made.append("reel") or "r.mp4")
+    monkeypatch.setattr(P, "post_instagram", lambda key, mp4, cap: posted.append("reel") or ("1", "https://ig/r"))
+    monkeypatch.setattr(N, "post_poster", lambda key, js, cap: posted.append("poster") or ("2", "https://ig/p"))
+    assert N.run_news("madurai", RAW["pages"]["madurai"], RAW, dry=False, now=NOW, st={}) == 1
+    return made, posted
+
+
+def test_a_reel_without_a_picture_becomes_a_poster(monkeypatch, tmp_path):
+    assert _no_picture(monkeypatch, tmp_path, "மதுரையில் புத்தாண்டு கொண்டாட்டங்களுக்கு கட்டுப்பாடுகள்", ["1.jpg"]) == (["poster"], ["poster"])
+
+
+def test_no_poster_either_then_the_reel(monkeypatch, tmp_path):
+    assert _no_picture(monkeypatch, tmp_path, "மதுரையில் புத்தாண்டு கொண்டாட்டங்களுக்கு கட்டுப்பாடுகள்", []) == (["poster", "reel"], ["reel"])
+
+
+def test_a_crime_without_a_picture_stays_a_reel(monkeypatch, tmp_path):
+    assert _no_picture(monkeypatch, tmp_path, CRIME, ["1.jpg"]) == (["reel"], ["reel"])

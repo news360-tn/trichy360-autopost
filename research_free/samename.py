@@ -71,6 +71,50 @@ def elsewhere(headline, body="", me=None):
                         continue
                     if hit and not re.match(r"(?:(?!\.\s).){0,60}சேர்ந்த", after):      # 'கடலூர் மாவட்டம் ... சேர்ந்தவர்': where a person comes from
                         return f"another district's {hit} (the article says {w})"
+        return place_elsewhere(headline, body, me=me)
+    except Exception:
+        return ""
+
+
+# owner 30 Dec (Salem RN-1173, the paddy store at 'ஆத்தூர், செங்கல்பட்டு'; before it eight 'கொளத்தூர், சென்னை' stories): the other district need not
+# stand right before the town
+_OWN_LINES = re.compile(r"#\S+|மேலும் செய்திகளுக்கு[^\n]*|[^\n]*(?:360|த்ரீ சிக்ஸ்டி)[^\n]*")
+
+
+def place_elsewhere(headline, body="", places=(), me=None):
+    """'' = ours (or not certain); else the reason. Our own district is named nowhere, the headline names one town of ours, and a district that
+    does not touch ours is named as its place: the story's place line puts them together ('ஆத்தூர், செங்கல்பட்டு'), or the first sentences say
+    'செங்கல்பட்டு மாவட்டத்தில்' and name no second town of ours. 'places' = the story's place lines (slides_spec.loc, the caption's place)."""
+    try:
+        import allnews
+        me = me or own()
+        if not me or not headline:
+            return ""
+        locs = [str(p) for p in places if p]
+        text = _OWN_LINES.sub(" ", " . ".join([str(headline), str(body or ""), *locs]))
+        if any(re.search(r"(?<![\u0b80-\u0bff])" + _stem(w), text) for w in DISTRICTS[me]):
+            return ""
+        T = r"(?<![\u0b80-\u0bff])"
+        ours = [p for p in allnews.places_in(headline) if len(p) >= 4 and p not in DISTRICTS[me] and re.search(T + _stem(p), headline)
+                and not re.search(T + _stem(p) + r"[\u0b80-\u0bff]*\s+(?:அணை|பழனி)", headline)]      # Mettur dam's water, a leader's name
+        if not ours:
+            return ""
+        far = [(w, d) for d, names in DISTRICTS.items() if d != me and d not in NEAR.get(me, ()) for w in names]
+        for line in locs:
+            parts = [re.sub(r"^\W*(?:இடம்|location)\s*:\s*", "", x, flags=re.I).strip(" .()") for x in line.split(",")]
+            for w, d in far:
+                if any(re.fullmatch(w + r"(?:\s+மாவட்ட\S*)?", x) for x in parts[1:]):
+                    hit = next((p for p in ours if any(x.startswith(_stem(p)) for x in parts)), None)
+                    if hit:
+                        return f"another district's {hit} (the story's place says {w})"
+        every = [p for p in allnews.places_in(text) if len(p) >= 4]
+        if any(p not in q and q not in p for p in every for q in every):
+            return ""
+        first = first_lines(str(body or ""))
+        for w, d in far:
+            for m in re.finditer(T + w + r"\s+மாவட்ட(?:ம்|த்தில்|த்தின்)(?![\u0b80-\u0bff])", first):
+                if not re.match(r"(?:(?!\.\s).){0,60}சேர்ந்த", first[m.end():]):
+                    return f"another district's {ours[0]} (the article says {w} district)"
         return ""
     except Exception:
         return ""

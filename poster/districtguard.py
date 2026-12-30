@@ -237,6 +237,13 @@ def wrong_district(row, ours):
                 return f"not this district's news (its place is in another district: {t.strip()[:50]})"
 
         script = str(row.get("reel_script") or "")
+        try:      # owner 30 Dec (Salem RN-1173): the town of ours in the headline is the one of a far district when the place line says so
+            import samename
+            far = samename.place_elsewhere(str(row.get("headline_ta") or ""), script + "\n" + str(row.get("caption") or ""), (spec_loc, caption_loc))
+        except Exception:
+            far = ""
+        if far:
+            return f"not this district's news: {far}"
         ap = article_problem(src, head, script, ours, A) if (src.startswith("http") and (script or STATE_SECTION.search(src))) else ""
         if ap:
             return ap

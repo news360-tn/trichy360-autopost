@@ -817,6 +817,18 @@ def poster_format(key, c, row, st, now):
         return False, "the choice could not be made: " + str(e)[:120]
 
 
+def may_be_poster(row, c):
+    """owner 30 Dec (Madurai's New Year rules went out as a reel of coloured lights: the picture service refused all three pictures): a news without a
+    picture is a poster, which has the owner's topic pictures. Crime, accidents, deaths and urgent news stay reels, as in newsposter.decide"""
+    try:
+        import learned
+        import newsposter
+        h = row["headline_ta"]
+        return bool(newsposter.settings({"news_poster": c.get("news_poster") or {}})["on"]) and not newsposter.sensitive(h) and not learned.urgent_topic(h)
+    except Exception:
+        return False
+
+
 def poster_picture(row, story, work):
     """one picture for a poster: a ready one of the library that shows this news, else a new one (free sources), else the owner's picture of the topic; None = no photo"""
     import imagelib
@@ -938,7 +950,11 @@ def run_news(key, p, c=None, dry=None, now=None, st=None):
             jpgs = make_poster(key, p, row, story, work, st) if as_poster and (dry or pcpages.ig_token(key)) else []
             if not jpgs:
                 images = pictures(row, story, work)
-                mp4 = pcpages.make_reel(key, p, row, images=images)
+                if row.get("images") == json.dumps(["NOIMAGE"]) and not as_poster and may_be_poster(row, c) and (dry or pcpages.ig_token(key)):
+                    log(f"{key}: the reel has no picture - a poster with the topic picture is made")
+                    jpgs = make_poster(key, p, row, story, work, st)
+                if not jpgs:
+                    mp4 = pcpages.make_reel(key, p, row, images=images)
         except Exception as e:
             log(f"{key}: news reel not made: {str(e)[:200]}")
             st.setdefault("news_tries", {})[u] = int((st.get("news_tries") or {}).get(u) or 0) + 1
