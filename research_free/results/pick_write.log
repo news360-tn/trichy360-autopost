@@ -1,16 +1,9 @@
-writing [N]: ஸ்ரீரங்கத்தில் நர்மாழ்வார் மோட்சம்
-writing [N]: மாநகராட்சி கூட்டத்தை புறக்கணித்த அதிகாரிகள் கமிஷனர் கார் முற
-writing [N]: முசிறி சார் – பதிவாளர் அலுவலகத்தில் தீ விபத்து
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
+writing [N]: மாநகராட்சி கூட்டத்தில் களேபரம்; பூனைக்குட்டி வெளியே வந்துள்ள
+writing [N]: திருச்சி மக்களுக்கு குட் நியூஸ்.. ரயிலில் 10 நாள் ஆன்மிகப் ப
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
   "error": {
     "code": 429,
@@ -20,92 +13,64 @@ fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, please che
-ok gemini/gemini-3.6-flash (22s)
-attempt 1 gemini/gemini-3.6-flash: 1 problems
-  slides must have 3 or 4 items
-ok gemini/gemini-3.1-flash-lite (1s)
-repair 1 gemini/gemini-3.1-flash-lite: 1 -> 1 problems
-  reel_script has 43 words; need 45-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-ok gemini/gemini-3.1-flash-lite (1s)
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 1 problems
-  The article does not mention the presence of devotees (பக்தர்கள்) at the event, but the slides_spec and reel_script include this detail.
-repair 2 gemini/gemini-3.1-flash-lite: 1 -> 1 problems
-  fact-check: The article does not mention the presence of devotees (பக்தர்கள்) at the event, but the slides_spec and reel_script include this detail.
-ok gemini/gemini-3.6-flash (28s)
-attempt 1 gemini/gemini-3.6-flash: 2 problems
-  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  copied sentences: the caption repeats 15 words in a row of the article - tell the same facts in your own short sentences
-ok gemini/gemini-3.1-flash-lite (2s)
-hl2 stays whole (31 letters): 'நம்மாழ்வார் மோட்சத்துடன் நிறைவு'
-proofread by gemini/gemini-3.1-flash-lite: 0 problems
-viral: caption - ஸ்ரீரங்கத்தில் நம்மாழ்வார் மோட்சத்துடன் வைகுண்ட ஏகாதசி பெருவிழா நிறைவு
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.5-flash
+ok gemini/gemini-3-flash-preview (13s)
+attempt 1 gemini/gemini-3-flash-preview: 3 problems
+  hl1 is 42 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  reel_script has 54 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 8287931964 ('ஸ்லீப்பர் வகுப்பு ரயில் பயணம், சைவ உணவு வசதி, பகிர்வு அடிப்ப'); 8287932121 ('ஸ்லீப்பர் வகுப்பு ரயில் பயணம், சைவ உணவு வசதி, பகிர்வு அடிப்ப')
 ok gemini/gemini-3.1-flash-lite (2s)
-ok gemini/gemini-3-flash-preview (8s)
-bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261230-2038","first":"RN-775"}
-posting job started at once
-ok gemini/gemini-3.5-flash (36s)
-attempt 1 gemini/gemini-3.5-flash: 4 problems
-  hl2 is 31 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-  reel_script has 56 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  numbers not found in the article: 6
-  copied sentences: the caption repeats 15 words in a row of the article - tell the same facts in your own short sentences
-ok gemini/gemini-3.1-flash-lite (2s)
-ok gemini/gemini-3.1-flash-lite (0s)
+ok gemini/gemini-3.1-flash-lite (3s)
 factcheck by gemini/gemini-3.1-flash-lite: 0 problems
-repair 1 gemini/gemini-3.1-flash-lite: 4 -> 0 problems
+repair 1 gemini/gemini-3.1-flash-lite: 3 -> 0 problems
 ok gemini/gemini-3.1-flash-lite (2s)
-hl2 stays whole (31 letters): 'அதிகாரிகள் கூட்டம் புறக்கணிப்பு'
-proofread rejected (2 problems)
-  reel_script has 57 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  post_to must be 'Trichy 360'
-viral: caption - திருச்சி மாநகராட்சி கூட்டத்தைப் புறக்கணித்த அதிகாரிகள்: கமிஷனர் பொன்மணியின் காரை
+proofread rejected (1 problems)
+  reel_script has 59 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+viral: caption - திருச்சியில் இருந்து காசிக்கு ஆன்மிகச் சுற்றுலா ரயில்: 10 நாள் பயணத்திற்கு ரூ.21
 ok gemini/gemini-3-flash-preview (7s)
-fail gemini/gemini-3.1-flash-lite: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 0 problems
-repair 1 gemini/gemini-3.1-flash-lite: 2 -> 0 problems
+bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261230-2336","first":"RN-777"}
+posting job started at once
+fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+switching away from gemini/gemini-3.6-flash for 3 min
+ok gemini/gemini-3-flash-preview (11s)
+attempt 1 gemini/gemini-3-flash-preview: 3 problems
+  hl2 is 30 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
+  reel_script has 85 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
 ok gemini/gemini-3.1-flash-lite (2s)
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 0 problems
-proofread by gemini/gemini-3.1-flash-lite: 0 problems
-viral: caption - முசிறி சார்-பதிவாளர் அலுவலகத்தில் அதிகாலையில் தீ விபத்து: கணினிகள், ஆவணங்கள் எரி
+repair 1 gemini/gemini-3.1-flash-lite: 3 -> 1 problems
+  reel_script has 55 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+ok gemini/gemini-3.1-flash-lite (4s)
+repair 2 gemini/gemini-3.1-flash-lite: 1 -> 2 problems
+  reel_script must end with exactly: மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.
+  reel_script has 59 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+fail gemini/gemini-3.1-flash-lite: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+ok gemini/gemini-3.1-flash-lite (4s)
+proofread rejected (2 problems)
+  reel_script has the day word 'இன்று' with no date - write the day as an explicit date (e.g. 'டிசம்பர் 15'), counted from the article's PUBLISHED day
+  reel_script has 57 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+viral: caption - திருச்சி மாநகராட்சி கூட்டத்தில் களேபரம்: திமுக - அதிமுக கூட்டணி என காங்கிரஸ் கவு
 ok gemini/gemini-3-flash-preview (6s)
-picture library: the private copy is used
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
-library check: lib_fire_engine_1.jpg 75
-opening check: th_fire_1.jpg 85, th_fire_2.jpg 70, th_fire_3.jpg 85, th_fire_4.jpg 80
-image match: True The illustration depicts a burnt office with destroyed computers and documents, perfectly matching the news story about 
-image match: True The scene depicts a fire truck at a government office, which fits the context of the news story. However, the text on th
-image match: refused - garbled letters on a board
-image match: True The scene depicts a fire truck in front of a government office, which matches the news story. However, the large buildin
-image match: refused - garbled letters on a board
-images made: 3 for 'Early morning fire breaks out at Musiri '
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261230-2041","first":"RN-776"}
 earlier stories still waiting for images: []
 instagram check: 50 recent posts read from the page
 pick round: only the picked links are written (research_free/pick.py)
-manual link added: https://www.dinamalar.com/news/tamil-nadu-news/fire-breaks-out-at-musiri-sir-registrar-s-office/4417451
-manual link added: https://www.dinamalar.com/news/tamil-nadu-news/officials-block-commissioner-s-car-for-boycotting-municipal-corporation-meeting/4417642
-manual link added: https://www.dinamalar.com/news/tamil-nadu-district-news-trichirappalli/nirmalwar-moksham-at-srirangam/4417430
-candidate filter: collected=3
-to write: 3 Trichy district candidates (max 3 stories)
-round: top 3 of 3 candidates
-candidates waiting: 3 Trichy; time left 79 min
-try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-district-news-tric
-try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/officials-blo
-try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/fire-breaks-o
+manual link added: https://tamil.abplive.com/news/tamil-nadu/irctc-bharat-gaurav-kasi-theertha-yathirai-madurai-varanasi-ayodhya-spiritual-journey-283076
+manual link added: https://tamil.indianexpress.com/tamilnadu/trichy-corporation-meeting-dmk-admk-congress-rex-criticism-12965473
+candidate filter: collected=2
+to write: 2 Trichy district candidates (max 2 stories)
+round: top 2 of 2 candidates
+candidates waiting: 2 Trichy; time left 79 min
+try (N) manual=True: https://tamil.indianexpress.com/tamilnadu/trichy-corporation
+try (N) manual=True: https://tamil.abplive.com/news/tamil-nadu/irctc-bharat-gaura
 auto images: 0 of 1 stories ({})
 posting job started at once
-NOT filed (N) மாநகராட்சி கூட்டத்தை புறக்கணித்த அதிகாரிகள் கமிஷனர: duplicate after write
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})
-candidate loop ended: left 0, tried={'N': 3}, done={'N': 2}, time left 77 min
-filed: 2 Trichy district stories (target 3), reels only
+NOT filed (N) மாநகராட்சி கூட்டத்தில் களேபரம்; பூனைக்குட்டி வெளிய: duplicate after write
+candidate loop ended: left 0, tried={'N': 2}, done={'N': 1}, time left 76 min
+filed: 1 Trichy district stories (target 2), reels only
 queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":3,"updated":0} 
-stories: 2
+All News sheet: {"ok":true,"added":2,"updated":0} 
+stories: 1

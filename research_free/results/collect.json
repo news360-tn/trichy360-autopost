@@ -3,170 +3,100 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/fire-breaks-out-at-musiri-sir-registrar-s-office/4417451",
-  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/officials-block-commissioner-s-car-for-boycotting-municipal-corporation-meeting/4417642",
-  "manual link added: https://www.dinamalar.com/news/tamil-nadu-district-news-trichirappalli/nirmalwar-moksham-at-srirangam/4417430",
-  "candidate filter: collected=3",
-  "to write: 3 Trichy district candidates (max 3 stories)",
-  "round: top 3 of 3 candidates",
-  "candidates waiting: 3 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-district-news-tric",
-  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/officials-blo",
-  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/fire-breaks-o",
+  "manual link added: https://tamil.abplive.com/news/tamil-nadu/irctc-bharat-gaurav-kasi-theertha-yathirai-madurai-varanasi-ayodhya-spiritual-journey-283076",
+  "manual link added: https://tamil.indianexpress.com/tamilnadu/trichy-corporation-meeting-dmk-admk-congress-rex-criticism-12965473",
+  "candidate filter: collected=2",
+  "to write: 2 Trichy district candidates (max 2 stories)",
+  "round: top 2 of 2 candidates",
+  "candidates waiting: 2 Trichy; time left 79 min",
+  "try (N) manual=True: https://tamil.indianexpress.com/tamilnadu/trichy-corporation",
+  "try (N) manual=True: https://tamil.abplive.com/news/tamil-nadu/irctc-bharat-gaura",
   "auto images: 0 of 1 stories ({})",
   "posting job started at once",
-  "NOT filed (N) மாநகராட்சி கூட்டத்தை புறக்கணித்த அதிகாரிகள் கமிஷனர: duplicate after write",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})",
-  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 2}, time left 77 min",
-  "filed: 2 Trichy district stories (target 3), reels only",
+  "NOT filed (N) மாநகராட்சி கூட்டத்தில் களேபரம்; பூனைக்குட்டி வெளிய: duplicate after write",
+  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 1}, time left 76 min",
+  "filed: 1 Trichy district stories (target 2), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":3,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":2,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "ok gemini/gemini-3.6-flash (22s)",
-  "ok gemini/gemini-3.1-flash-lite (1s)",
-  "ok gemini/gemini-3.1-flash-lite (1s)",
-  "ok gemini/gemini-3.1-flash-lite (0s)",
-  "ok gemini/gemini-3.6-flash (28s)",
-  "ok gemini/gemini-3.1-flash-lite (2s)",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
+  "ok gemini/gemini-3-flash-preview (13s)",
   "ok gemini/gemini-3.1-flash-lite (2s)",
-  "ok gemini/gemini-3-flash-preview (8s)",
-  "ok gemini/gemini-3.5-flash (36s)",
-  "ok gemini/gemini-3.1-flash-lite (2s)",
-  "ok gemini/gemini-3.1-flash-lite (0s)",
+  "ok gemini/gemini-3.1-flash-lite (3s)",
   "ok gemini/gemini-3.1-flash-lite (2s)",
   "ok gemini/gemini-3-flash-preview (7s)",
-  "fail gemini/gemini-3.1-flash-lite: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "ok gemini/gemini-3.1-flash-lite (0s)",
+  "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "switching away from gemini/gemini-3.6-flash for 3 min",
+  "ok gemini/gemini-3-flash-preview (11s)",
   "ok gemini/gemini-3.1-flash-lite (2s)",
-  "ok gemini/gemini-3.1-flash-lite (0s)",
-  "ok gemini/gemini-3-flash-preview (6s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite"
+  "ok gemini/gemini-3.1-flash-lite (4s)",
+  "fail gemini/gemini-3.1-flash-lite: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "ok gemini/gemini-3.1-flash-lite (4s)",
+  "ok gemini/gemini-3-flash-preview (6s)"
  ],
  "stories": [
   {
-   "tamil_headline": "ஸ்ரீரங்கத்தில் நம்மாழ்வார் மோட்சத்துடன் வைகுண்ட ஏகாதசி பெருவிழா நிறைவு",
-   "english_headline": "Vaikunta Ekadasi festival concludes with Nammalvar Moksham at Srirangam Ranganathar Temple in Trichy",
+   "tamil_headline": "திருச்சியில் இருந்து காசிக்கு ஆன்மிகச் சுற்றுலா ரயில்: 10 நாள் பயணத்திற்கு ரூ.21,230 கட்டணம்",
+   "english_headline": "IRCTC Bharat Gaurav special train from Trichy for 10-day Kashi spiritual tour; starts March 3, 2027",
    "category": "Temples & Events",
-   "location": "Srirangam, Trichy district",
+   "location": "திருச்சி",
    "importance": "Medium",
    "scope": "district",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "கோவில் விழா",
-    "loc": "ஸ்ரீரங்கம், திருச்சி",
-    "hl1": "ஸ்ரீரங்கத்தில் வைகுண்ட ஏகாதசி",
-    "hl2": "நம்மாழ்வார் மோட்சத்துடன் நிறைவு",
+    "cat": "ஆன்மிகச் சுற்றுலா",
+    "loc": "திருச்சி",
+    "hl1": "திருச்சியில் காசிக்கு ஆன்மிக ரயில்",
+    "hl2": "10 நாள் பயணம்: ரூ.21,230",
     "slides": [
      {
-      "title": "விழா நிறைவு",
+      "title": "எப்போது?",
       "lines": [
-       "திருச்சி ஸ்ரீரங்கம் ரெங்கநாதர் கோவில்",
-       "வைகுண்ட ஏகாதசி பெருவிழா",
-       "நம்மாழ்வார் மோட்சத்துடன் நிறைவு பெற்றது"
+       "2027 மார்ச் 3-ல் மதுரையில் தொடங்கி திருச்சி வழியாகப் பயணம்",
+       "9 இரவுகள் / 10 பகல்கள் கொண்ட புனிதப் பயணம்",
+       "மார்ச் 12-ஆம் தேதி மதுரையில் நிறைவடைகிறது"
       ]
      },
      {
-      "title": "சரணாகதி",
+      "title": "எங்கு?",
       "lines": [
-       "நம்பெருமாள் திருவடிகளில்",
-       "நம்மாழ்வார் சரணாகதி அடையும் நிகழ்வு",
-       "பக்தர்கள் பங்கேற்புடன் விழா நிறைவு"
+       "பூரி, கயா, காசி, அயோத்தி, பிரயாக்ராஜ் தரிசனம்",
+       "ஜெகன்னாதர், விஷ்ணுபாதர், காசி விஸ்வநாதர் கோயில்கள்",
+       "திரிவேணி சங்கமத்தில் புனித நீராடல்"
       ]
      },
      {
-      "title": "முக்கிய நிகழ்வு",
+      "title": "வசதிகள்?",
       "lines": [
-       "வைகுண்ட ஏகாதசி பெருவிழா",
-       "நம்மாழ்வார் மோட்சத்துடன் இனிதே நிறைவு",
-       "கோவிலில் திரண்ட பக்தர்கள்"
+       "ஸ்லீப்பர் வகுப்பு பயணம், சைவ உணவு, தங்கும் வசதி",
+       "கட்டணம் நபர் ஒருவருக்கு ரூ.21,230",
+       "பாதுகாப்பு மற்றும் பயணக் காப்பீடு உண்டு"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "ஸ்ரீரங்கம் ரெங்கநாதர் கோவிலில் வைகுண்ட ஏகாதசி பெருவிழா கோலாகலமாக நிறைவு பெற்றுள்ளது. திருச்சி ஸ்ரீரங்கம் ரெங்கநாதர் கோவிலில் நடைபெற்ற இந்த விழாவின் முக்கிய நிகழ்வான நம்மாழ்வார் மோட்சம், டிசம்பர் 30ஆம் தேதி நடைபெற்றது. இதில் நம்பெருமாள் திருவடிகளில் நம்மாழ்வார் சரணாகதி அடையும் நிகழ்வு மிகச் சிறப்பாக நடைபெற்றது. இதன் மூலம் வைகுண்ட ஏகாதசி பெருவிழா இனிதே நிறைவடைந்தது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🛕 ஸ்ரீரங்கத்தில் நம்மாழ்வார் மோட்சத்துடன் வைகுண்ட ஏகாதசி விழா நிறைவு\n📍 இடம்: ஸ்ரீரங்கம் ரெங்கநாதர் கோவில், திருச்சி\n🗓️ நாள்: டிசம்பர் 30\n\n📰 முழு விவரம்:\nதிருச்சி ஸ்ரீரங்கம் ரெங்கநாதர் கோவிலில் நடைபெற்ற வைகுண்ட ஏகாதசி பெருவிழா, நம்மாழ்வார் மோட்சத்துடன் டிசம்பர் 30ஆம் தேதி நிறைவு பெற்றது. நம்பெருமாள் திருவடிகளில் நம்மாழ்வார் சரணாகதி அடையும் நிகழ்வுடன் வைகுண்ட ஏகாதசி பெருவிழா இனிதே நிறைவு பெற்றது.\n\nSrirangam Ranganathar temple Vaikunta Ekadasi festival Nammalvar Moksham | Trichy news\n📍 ஸ்ரீரங்கம், திருச்சி | 30 டிசம்பர்\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Srirangam #ஸ்ரீரங்கம் #TrichyNews",
-   "prompts": "A temple priest in a traditional white dhoti and sacred thread performs the final ritual before the processional deity Namperumal, who is heavily adorned with thick multi-colored flower garlands of roses and marigolds. The idol of Nammalvar is placed reverently at the deity's feet, signifying the Moksham ceremony. The scene takes place inside a grand stone-pillared mandapam of the Srirangam Ranganathar Temple. Devotees are seen from behind, standing with folded hands. The lighting is warm from traditional oil lamps, creating a golden glow on the bronze idols and the carved pillars. Vivid colors of green tulsi and red flowers dominate. Professional DSLR, 35mm, eye level, the deity and saint idols LARGE and in the CENTRE. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA detailed close-up of the deity's feet (Thiruvadi) almost completely covered in a thick heap of fresh green tulsi leaves and fragrant white jasmine flowers during the Moksham ritual. The intricate golden carvings of the pedestal are visible beneath the floral offerings. The light is soft and focused, highlighting the textures of the leaves and the metallic sheen of the idol. The mood is serene and spiritual, capturing the core moment of surrender described in the news. Professional DSLR, 35mm, close-up, high dynamic range, crisp detail on the petals and leaves. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle shot of the magnificent Srirangam Rajagopuram, the tallest temple tower with its colorful tiers, rising into a clear deep-blue sky with a few white clouds. In the foreground, a large crowd of devotees, men in white dhotis and women in bright silk sarees, are seen from behind as they walk through the temple's stone-paved outer courtyard after the festival conclusion. The morning sun casts long, sharp shadows across the ground. The white-washed temple walls and the vibrant gopuram create a rich, colorful scene. Professional DSLR, 35mm, slightly high angle to capture the scale of the tower and the crowd. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamalar.com/news/tamil-nadu-district-news-trichirappalli/nirmalwar-moksham-at-srirangam/4417430",
-   "published": "2026-12-30T19:09:03+05:30",
-   "verification": "DRAFT (gemini/gemini-3.6-flash + repair gemini/gemini-3.1-flash-lite + proofread gemini/gemini-3.1-flash-lite) - fact-check: no problems found",
-   "note": "free-model draft gemini/gemini-3.6-flash + repair gemini/gemini-3.1-flash-lite + proofread gemini/gemini-3.1-flash-lite, 1 attempt(s), 0 validator problem(s)",
+   "reel_script": "திருச்சியில் இருந்து காசிக்கு 10 நாள் ஆன்மிகச் சுற்றுலா ரயில் இயக்கப்படுகிறது. ஐ.ஆர்.சி.டி.சி சார்பில் பாரத் கௌரவ் ரயில் மார்ச் 3ஆம் தேதி திருச்சி வழியாகச் செல்கிறது. பூரி, கயா, காசி, அயோத்தி மற்றும் பிரயாக்ராஜ் ஆகிய முக்கிய ஆன்மிகத் தலங்களுக்கு இந்தப் பயணம் அமையும். நபர் ஒருவருக்கு 21,230 ரூபாய் கட்டணம் நிர்ணயிக்கப்பட்டுள்ளது. இதில் ஸ்லீப்பர் வகுப்பு பயணம், சைவ உணவு, தங்கும் வசதி மற்றும் பாதுகாப்பு உள்ளிட்ட வசதிகள் அடங்கும். முன்பதிவு விவரங்கள் விவரப்பகுதியில் உள்ளன. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚂 திருச்சியில் இருந்து காசிக்கு ஆன்மிகச் சுற்றுலா ரயில்: 10 நாள் பயணத்திற்கு ரூ.21,230 கட்டணம்\n🗓️ காலம்: 9 இரவுகள் / 10 பகல்கள் (மார்ச் 3 முதல் மார்ச் 12 வரை)\n💰 கட்டணம்: நபர் ஒருவருக்கு ரூ.21,230 (LTC அங்கீகரிக்கப்பட்டது)\n📞 தொடர்புக்கு: 8287932070 (திருச்சி), 93634 88232 / 8287931964 / 8287932121 (சென்னை), 8287932122 (மதுரை).\nℹ️ மக்கள் கவனத்திற்கு: மதுரை, திண்டுக்கல், திருச்சி, விழுப்புரம், செங்கல்பட்டு, தாம்பரம், சென்னை எழும்பூர், கூடூர் மற்றும் விஜயவாடா நிலையங்களில் பயணிகள் ரயிலில் ஏறலாம்.\n🔖 இந்த விவரங்களை Save செய்து வைத்துக்கொள்ளுங்கள்.\n\n📰 முழு விவரம்:\nஐ.ஆர்.சி.டி.சி தெற்கு மண்டலம் சார்பில் 'காசி தீர்த்த யாத்திரை' சிறப்பு பாரத் கௌரவ் சுற்றுலா ரயில் அறிவிக்கப்பட்டுள்ளது. 2027 மார்ச் 3-ஆம் தேதி மதுரையில் தொடங்கும் இந்தப் பயணம் திருச்சி வழியாகச் செல்கிறது.\n\n🕉️ தரிசன இடங்கள்: பூரி ஜெகன்னாதர் கோயில், கோனார்க் சூரியக் கோயில், கயா விஷ்ணுபாத கோயில், காசி விஸ்வநாதர் கோயில், அயோத்தி ராமஜென்ம பூமி, பிரயாக்ராஜ் திரிவேணி சங்கமம்.\n🚆 வசதிகள்: ஸ்லீப்பர் வகுப்பு ரயில் பயணம், சைவ உணவு வசதி, பகிர்வு அடிப்படையிலான தங்கும் வசதி மற்றும் உள்ளூர் போக்குவரத்து, IRCTC சுற்றுலா மேலாளர்கள், ரயிலில் தனியார் பாதுகாப்பு, பயணக் காப்பீடு மற்றும் வரிகள்.\n🌐 இணையதளம்: www.irctctourism.com\nIRCTC Bharat Gaurav Kashi tour train from Trichy | Trichy news\n📍 திருச்சி | 30 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #ஆன்மிகம் #TrichyNews #திருச்சி",
+   "prompts": "A long Bharat Gaurav special tourist train stands at a platform in Trichy railway station. The train coaches are decorated with vibrant orange and yellow patterns reflecting a spiritual theme. A few passengers, including women in colourful sarees and men in dhotis, are seen from behind as they walk along the platform carrying their luggage toward the sleeper coaches. The scene is bathed in bright morning sunlight under a clear blue sky. The mood is one of joyful anticipation for a pilgrimage. Professional DSLR, 35mm, eye level, the train is the central subject filling the frame. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail of the side of a Bharat Gaurav sleeper coach at the Trichy station. The focus is on the colourful decorative wrap of the train featuring traditional Indian art motifs in rich reds and golds, without any readable text. A passenger's hand is visible from the side, holding a small travel bag near the train's entrance handle. The sunlight creates a sharp glint on the metal surface of the train. The background shows the blurred grey stone of the platform. Crisp detail, high dynamic range, vivid natural colours. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle shot of the Trichy railway station platform with the Bharat Gaurav special train stretching into the distance. Groups of devotees and families are gathered in small clusters on the platform, seen from a distance or from behind, preparing to board. The station's industrial roof structure and pillars frame the long line of the train. The sky at the end of the platform is a deep blue with a few light clouds. The atmosphere is busy and vibrant, with the bright colours of the passengers' clothing contrasting against the station architecture. High angle shot from the end of the platform. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://tamil.abplive.com/news/tamil-nadu/irctc-bharat-gaurav-kasi-theertha-yathirai-madurai-varanasi-ayodhya-spiritual-journey-283076",
+   "published": "2026-12-30T21:14:23+05:30",
+   "verification": "DRAFT (gemini/gemini-3-flash-preview + repair gemini/gemini-3.1-flash-lite) - fact-check: no problems found",
+   "note": "free-model draft gemini/gemini-3-flash-preview + repair gemini/gemini-3.1-flash-lite, 1 attempt(s), 0 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "auto_images": true
-  },
-  {
-   "tamil_headline": "முசிறி சார்-பதிவாளர் அலுவலகத்தில் அதிகாலையில் தீ விபத்து: கணினிகள், ஆவணங்கள் எரிந்து நாசம்",
-   "english_headline": "Early morning fire breaks out at Musiri Sub-Registrar office in Trichy district; computers and documents destroyed",
-   "category": "Government & Services",
-   "location": "Musiri town, Trichy district",
-   "importance": "High",
-   "scope": "local",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "தீ விபத்து",
-    "loc": "முசிறி, திருச்சி",
-    "hl1": "முசிறி சார்-பதிவாளர் அலுவலகத்தில் தீ",
-    "hl2": "கணினிகள், ஆவணங்கள் நாசம்",
-    "slides": [
-     {
-      "title": "எங்கு நடந்தது?",
-      "lines": [
-       "திருச்சி மாவட்டம் முசிறியில் சம்பவம்",
-       "சார்-பதிவாளர் அலுவலக கணினி அறையில் தீ",
-       "டிசம்பர் 30 அதிகாலை வேளையில் விபத்து"
-      ]
-     },
-     {
-      "title": "தீ அணைப்பு",
-      "lines": [
-       "கரும்புகை கண்டு பொதுமக்கள் தகவல்",
-       "முசிறி தீயணைப்பு வீரர்கள் தீயை அணைத்தனர்",
-       "மற்ற பகுதிகளுக்கு பரவாமல் தடுப்பு"
-      ]
-     },
-     {
-      "title": "சேத விவரம்",
-      "lines": [
-       "கணினிகள், பத்திரப்பதிவு ஆவணங்கள் சேதம்",
-       "மேஜை, நாற்காலிகள் எரிந்து நாசமாகின",
-       "முசிறி போலீசார் தீவிர விசாரணை"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "முசிறி சார்-பதிவாளர் அலுவலகத்தில் அதிகாலையில் தீ விபத்து ஏற்பட்டுள்ளது. திருச்சி மாவட்டம் முசிறியில் உள்ள சார்-பதிவாளர் அலுவலக கணினி அறையில் டிசம்பர் 30ஆம் தேதி அதிகாலை தீப்பற்றியது. இந்நிலையில் அலுவலகத்திலிருந்து கரும்புகை வெளியேறுவதை கண்ட பொதுமக்கள் முசிறி தீயணைப்பு நிலையத்திற்கு தகவல் தெரிவித்தனர். இதையடுத்து விரைந்து வந்த தீயணைப்பு வீரர்கள் தீயை அணைத்து மற்ற பகுதிகளுக்கு பரவாமல் தடுத்தனர். இந்த விபத்தில் கணினிகள், பத்திரப்பதிவு ஆவணங்கள், மேஜை மற்றும் நாற்காலிகள் எரிந்து நாசமாகின. இதுகுறித்து முசிறி போலீசார் தீவிர விசாரணை நடத்தி வருகின்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🔥 முசிறி சார்-பதிவாளர் அலுவலகத்தில் தீ விபத்து: கணினிகள், ஆவணங்கள் எரிந்து நாசம்!\n📍 இடம்: சார்-பதிவாளர் அலுவலகம், முசிறி, திருச்சி மாவட்டம்\n🗓️ நாள்: டிசம்பர் 30\n👮 நடவடிக்கை: முசிறி போலீசார் விசாரணை\n🔖 இந்த விவரங்களை Save செய்து வைத்துக்கொள்ளுங்கள்.\n\n📰 முழு விவரம்:\nதிருச்சி மாவட்டம் முசிறியில் உள்ள சார்-பதிவாளர் அலுவலகத்தில் டிசம்பர் 30 அதிகாலை தீ விபத்து ஏற்பட்டது. அலுவலகத்தின் கணினி அறையில் பற்றிய தீ, அதிகாலை நேரம் என்பதால் யாருக்கும் தெரியவில்லை.\n\nஅலுவலகத்திலிருந்து கரும்புகை வருவதை கவனித்த பொதுமக்கள், முசிறி தீயணைப்பு நிலையத்திற்கு தகவல் கொடுத்தனர். விரைந்து வந்த வீரர்கள் தீயை அணைத்து, மற்ற இடங்களுக்கு பரவாமல் தடுத்தனர்.\nஇந்த விபத்தில் கணினிகள், பத்திரப்பதிவு ஆவணங்கள் மற்றும் அலுவலக மேஜை, நாற்காலிகள் எரிந்து சேதமடைந்தன. இந்த சம்பவம் குறித்து முசிறி போலீசார் விசாரணை மேற்கொண்டு வருகின்றனர்.\nMusiri Sub Registrar office fire accident | Trichy news\n📍 முசிறி, திருச்சி மாவட்டம் | 30 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Musiri #தீவிபத்து #TrichyNews",
-   "prompts": "Firefighters in their dark uniforms stand outside the charred windows of the Musiri Sub-Registrar office, a two-storey government building with cream-colored walls now stained with black soot. Wisps of grey smoke still drift from the open windows of the computer room. Two police officers in khaki stand at a distance, observing the cooling operations. The early morning light is soft and cool, casting long shadows across the compound. The mood is somber and quiet, with high dynamic range capturing the contrast between the bright walls and the dark, burnt interior. Professional DSLR, 35mm, eye level, the damaged building facade is large and centered. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail of the destruction inside the office shows several melted black computer monitors and charred CPU towers resting on a heavily burnt wooden table. Scattered across the table and the ash-covered floor are bundles of half-burnt registration documents with blackened, curled edges. The textures of the melted plastic and the grey ash are crisp and detailed. Soft morning light enters from a nearby window, highlighting the debris. The mood is respectful and calm, focusing on the loss of records. Professional DSLR, 35mm, slightly high angle, the burnt equipment is the central focus. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of the Musiri Sub-Registrar office building from the main road, showing a red fire engine parked near the entrance gate. The functional architecture of the Tamil Nadu government office is visible, with its compound wall and small garden area. A small group of local residents and police officers in khaki are gathered at a respectful distance, seen only from behind. The sky is a clear, deep morning blue with a few light clouds. The scene is vivid and natural, capturing the aftermath of the emergency in the town. Professional DSLR, 35mm, wide angle, showing the entire building and the fire engine in the foreground. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamalar.com/news/tamil-nadu-news/fire-breaks-out-at-musiri-sir-registrar-s-office/4417451",
-   "published": "2026-12-30T18:11:03+05:30",
-   "verification": "DRAFT (gemini/gemini-3.6-flash + repair gemini/gemini-3.1-flash-lite + proofread gemini/gemini-3.1-flash-lite) - fact-check: no problems found",
-   "note": "free-model draft gemini/gemini-3.6-flash + repair gemini/gemini-3.1-flash-lite + proofread gemini/gemini-3.1-flash-lite, 1 attempt(s), 0 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261230/016212257693c97b.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261230/a3646b13e6d23b96.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261230/6e47dc311f9e563f.jpg#ai"
-   ]
   }
  ]
 }
