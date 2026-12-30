@@ -118,6 +118,28 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-30 | `5413d57` | A page tells only its own district's news: no story without a place of ours, towns of the sister districts are known, a leader's name is no town, the article is read once more before posting; an MP's seat the article does not give is left out |
+| 2026-12-30 | `4f07be5` | stories shared / Instagram pause |
+| 2026-12-30 | `4411fa4` | stories shared / Instagram pause |
+| 2026-12-30 | `54eed21` | posted RN-771 |
+| 2026-12-30 | `93aad76` | powercut: notices written |
+| 2026-12-30 | `1a57fe8` | stories shared / Instagram pause |
+| 2026-12-30 | `4a7d0ad` | stories shared / Instagram pause |
+| 2026-12-30 | `6a7f35d` | stories shared / Instagram pause |
+| 2026-12-30 | `147b92d` | pcpages: power cuts and news posted |
+| 2026-12-30 | `b2eeffd` | stories shared / Instagram pause |
+| 2026-12-30 | `16f0890` | autofix: corrected held news |
+| 2026-12-30 | `e382f53` | stories shared / Instagram pause |
+| 2026-12-30 | `9e28e19` | posted RN-770 |
+| 2026-12-30 | `25ca0f2` | stories shared / Instagram pause |
+| 2026-12-30 | `96358eb` | pick: written and posted |
+| 2026-12-30 | `9f8613c` | pick: picked news saved |
+| 2026-12-30 | `af3b46b` | pick: picked news saved |
+| 2026-12-30 | `a8f1f4a` | pick: list sent |
+| 2026-12-30 | `cd4827c` | stories shared / Instagram pause |
+| 2026-12-30 | `f40ef70` | powercut: notices written |
+| 2026-12-30 | `15f91a1` | stories shared / Instagram pause |
+| 2026-12-30 | `c4be9de` | stories shared / Instagram pause |
 | 2026-12-30 | `a3354a9` | A town of ours that is another district's by the story's place line (Athur, Chengalpattu) is refused before posting; a reel of the new pages without a picture becomes a poster |
 | 2026-12-30 | `0238d5a` | statewide: news posted |
 | 2026-12-30 | `7a5c44d` | stories shared / Instagram pause |
@@ -126,26 +148,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-30 | `3273d0f` | stories shared / Instagram pause |
 | 2026-12-30 | `23b42f8` | stories shared / Instagram pause |
 | 2026-12-30 | `a985e5e` | powercut: notices written |
-| 2026-12-30 | `8ceef92` | autofix: corrected held news |
-| 2026-12-30 | `c15c58b` | stories shared / Instagram pause |
-| 2026-12-30 | `ac1c6bc` | stories shared / Instagram pause |
-| 2026-12-30 | `c38dec8` | stories shared / Instagram pause |
-| 2026-12-30 | `916c196` | stories shared / Instagram pause |
-| 2026-12-30 | `17411d1` | stories shared / Instagram pause |
-| 2026-12-30 | `4b98cd3` | powercut: notices written |
-| 2026-12-30 | `ffcbb25` | pcpages: power cuts and news posted |
-| 2026-12-30 | `e01aa11` | stories shared / Instagram pause |
-| 2026-12-30 | `bae89d1` | stories shared / Instagram pause |
-| 2026-12-30 | `6d36b78` | stories shared / Instagram pause |
-| 2026-12-30 | `3166f1a` | autofix: corrected held news |
-| 2026-12-30 | `4a8e623` | stories shared / Instagram pause |
-| 2026-12-30 | `632212e` | statewide: news posted |
-| 2026-12-30 | `0b4399c` | stories shared / Instagram pause |
-| 2026-12-30 | `4034d0a` | stories shared / Instagram pause |
-| 2026-12-30 | `11a3dc5` | powercut: notices written |
-| 2026-12-30 | `ff235c8` | pcpages: power cuts and news posted |
-| 2026-12-30 | `eeae049` | stories shared / Instagram pause |
-| 2026-12-30 | `b481d05` | stories shared / Instagram pause |
-| 2026-12-30 | `7dd7db7` | stories shared / Instagram pause |
-| 2026-12-30 | `2d4b619` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
