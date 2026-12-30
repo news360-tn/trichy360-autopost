@@ -1,19 +1,34 @@
 picture library: the private copy is used
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
-opening check: th_train_3.jpg 88, th_train_4.jpg 85, th_train_2.jpg 80, th_train_1.jpg 86
-04:38:32 automatic images queued: RN-778 1
-04:38:36 SKIP RN-762 stale: published 29 Dec, older than yesterday
-04:38:37 SKIP RN-767 not this district's news (its place is in another district: மதுராந்தகம், செங்கல்பட்டு மாவட்டம்)
-04:38:37 SKIP RN-772 not this district's news (its place is in another district: தஞ்சாவூர்)
-04:38:37 story catch-up off (test run or post_stories false)
-04:38:38   youtube upload: trichy: waits (outside the upload hours)
-04:38:38 5 stories in the queue, ready to post: 2
-04:38:38   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
-04:38:38    RN-762 review= 'Auto' images= 292 spec= 624 pages= ['trichy'] links= '' '' age_h= 24.0 ready= False set_started= True
-04:38:38    RN-767 review= 'Auto' images= 292 spec= 646 pages= ['trichy'] links= '' '' age_h= 16.0 ready= False set_started= True
-04:38:38    RN-772 review= 'Auto' images= 11 spec= 725 pages= ['trichy'] links= '' '' age_h= 13.2 ready= False set_started= True
-04:38:38    RN-775 review= 'Auto' images= 98 spec= 568 pages= ['trichy'] links= '' '' age_h= 8.0 ready= True set_started= True
-04:38:38    RN-778 review= 'Auto' images= 98 spec= 806 pages= ['trichy'] links= '' '' age_h= 0.0 ready= True set_started= True
-04:38:39 publishing quota trichy: 17/50
-04:38:41 instagram duplicate check trichy: 50 recent posts read
-04:38:41    RN-775 skipped: already on Instagram ['trichy']
+opening check: th_temple_1.jpg 85, th_temple_2.jpg 70, th_temple_3.jpg 80, th_temple_4.jpg 65
+04:43:49 automatic images queued: RN-782 1
+04:43:54 SKIP RN-762 filed more than 24 h ago - not posted to any page or platform
+04:43:56 SKIP RN-767 not this district's news (its place is in another district: மதுராந்தகம், செங்கல்பட்டு மாவட்டம்)
+04:43:56 SKIP RN-772 not this district's news (its place is in another district: தஞ்சாவூர்)
+04:43:56 SKIP RN-779 held: location is only the district - the town from the article is missing
+::warning title=Held from posting RN-779::held: location is only the district - the town from the article is missing
+04:43:56 SKIP RN-782 held: fact-check problems - numbers not found in the article: 13535871, 447083
+::warning title=Held from posting RN-782::held: fact-check problems - numbers not found in the article: 13535871, 447083
+04:43:56 story catch-up off (test run or post_stories false)
+04:43:58   youtube upload: trichy: waits (outside the upload hours)
+04:43:58 11 stories in the queue, ready to post: 6
+04:43:58   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
+04:43:58    RN-762 review= 'Auto' images= 292 spec= 624 pages= ['trichy'] links= '' '' age_h= 24.0 ready= False set_started= True
+04:43:58    RN-767 review= 'Auto' images= 292 spec= 646 pages= ['trichy'] links= '' '' age_h= 16.1 ready= False set_started= True
+04:43:58    RN-772 review= 'Auto' images= 11 spec= 725 pages= ['trichy'] links= '' '' age_h= 13.3 ready= False set_started= True
+04:43:58    RN-775 review= 'Auto' images= 98 spec= 568 pages= ['trichy'] links= '' '' age_h= 8.1 ready= True set_started= True
+04:43:58    RN-779 review= 'Auto' images= 292 spec= 605 pages= ['trichy'] links= '' '' age_h= 0.1 ready= False set_started= True
+04:43:58    RN-780 review= 'Auto' images= 292 spec= 705 pages= ['trichy'] links= '' '' age_h= 0.1 ready= True set_started= True
+04:43:58    RN-781 review= 'Auto' images= 292 spec= 576 pages= ['trichy'] links= '' '' age_h= 0.0 ready= True set_started= True
+04:43:58    RN-782 review= 'Auto' images= 98 spec= 657 pages= ['trichy'] links= '' '' age_h= 0.0 ready= False set_started= True
+04:43:58    RN-783 review= 'Auto' images= 292 spec= 611 pages= ['trichy'] links= '' '' age_h= 0.0 ready= True set_started= True
+04:43:58    RN-784 review= 'Auto' images= 292 spec= 668 pages= ['trichy'] links= '' '' age_h= 0.0 ready= True set_started= True
+04:43:58    RN-785 review= 'Auto' images= 292 spec= 792 pages= ['trichy'] links= '' '' age_h= 0.0 ready= True set_started= True
+04:44:00 publishing quota trichy: 18/50
+04:44:01 instagram duplicate check trichy: 50 recent posts read
+04:44:01    RN-784 another power cut of trichy goes out in this run - it waits 30 minutes (time shape)
+04:44:01    RN-783 waits for the 15-minute gap after the last post on ['trichy']
+04:44:01    RN-781 waits for the 15-minute gap after the last post on ['trichy']
+04:44:01    RN-775 skipped: already on Instagram ['trichy']
+04:44:01    RN-780 waits for the 15-minute gap after the last post on ['trichy']
+04:44:01 prebuilding ahead of the set start: ['RN-780', 'RN-781', 'RN-783', 'RN-784']
