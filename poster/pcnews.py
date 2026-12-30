@@ -840,6 +840,13 @@ def poster_picture(row, story, work):
         return newsposter.topic_picture(row["headline_ta"], row["story_id"], work)
 
 
+def place_ta(p, caption):
+    """the town in Tamil from the caption's 📍 line ('📍 திருக்கோவிலூர் | 30-12-2026'), else the district (owner 30 Dec: 'Madurai' stood in English on the first poster)"""
+    m = re.search(r"📍\s*([^|\n]+)", caption or "")
+    town = m.group(1).split(",")[0].strip() if m else ""
+    return town if re.search(r"[\u0b80-\u0bff]", town) and len(town) <= 28 else p["district_ta"]
+
+
 def make_poster(key, p, row, story, work, st):
     """[jpg, ...] 1 to 3 pages; [] = it cannot be made well (the usual reel is made)"""
     try:
@@ -850,7 +857,7 @@ def make_poster(key, p, row, story, work, st):
         if os.environ.get("GEMINI_API_KEY"):
             import llm
             ask = lambda s, u: llm.ask_json(s, u, light=True)      # noqa: E731
-        d = newsposter.content(row["headline_ta"], row["caption"], str(row.get("location") or "").split(",")[0].strip() or p["district_ta"], newsposter.date_of(row["caption"]) or post.chip_date(row),
+        d = newsposter.content(row["headline_ta"], row["caption"], place_ta(p, row["caption"]), newsposter.date_of(row["caption"]) or post.chip_date(row),
                                row["story_id"][-4:], row["category"], learned.topic(row["headline_ta"]), ask, page=key, paper=post.poster_paper(row))
         pic = poster_picture(row, story, work)
         if pic:

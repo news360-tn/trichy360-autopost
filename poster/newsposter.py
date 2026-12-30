@@ -553,7 +553,7 @@ def photo(path, w=1080):
 # the owner's own topic pictures (3:2, made with AI): the photo of a poster whose news got no picture; never for reels. First match wins; no fire, crime, accident here
 TOPIC_URL = "https://raw.githubusercontent.com/news360-tn/trichy360-autopost/main/poster/topic/"      # the files stand in the Trichy repository, for all pages
 TOPIC_PICS = (
-    ("நீதிமன்ற|ஐகோர்ட்|ஹைகோர்ட்|தீர்ப்பு", "court_01 court_02 court_03 court_04"),
+    (r"நீதிமன்ற|(?<![\u0b80-\u0bff])கோர்ட்|ஐகோர்ட்|ஹைகோர்ட்|தீர்ப்பு", "court_01 court_02 court_03 court_04"),
     ("ரேஷன்|குடும்ப அட்டை|அரிசி வழங்", "welfare_01"),
     (r"மின்\s?(?:வாரிய|இணைப்பு|கட்டண|கம்ப|மாற்றி)|மின்சார|ஸ்மார்ட் மீட்டர்|டிரான்ஸ்பார்மர்", "power_01 power_03 power_04"),
     (r"வேலை\s?வாய்ப்பு|பணியிட|காலிப்\s?பணி|ஆட்சேர்ப்பு|டிஎன்பிஎஸ்சி|குரூப்\s?-?\s?\d", "jobs_01 jobs_02 jobs_03 jobs_04"),

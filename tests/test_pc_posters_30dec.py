@@ -101,3 +101,9 @@ def test_a_picture_that_shows_another_news_is_not_used(monkeypatch, tmp_path):
     monkeypatch.setattr(newsposter, "topic_picture", lambda *a: "topic.jpg")
     monkeypatch.setattr(N, "new_picture", lambda scene, head, k, poster=False: (_ for _ in ()).throw(ValueError("two pictures did not show the news")) if poster else b"x")
     assert N.poster_picture(row(LOW), {"prompts": "a library"}, tmp_path) == "topic.jpg" and N.poster_picture(row(LOW), {}, tmp_path) == "topic.jpg"
+
+
+def test_the_place_is_in_tamil():
+    p = {"district_ta": "மதுரை"}
+    assert N.place_ta(p, "தலைப்பு\n\n📍 திருப்பரங்குன்றம் | 30-12-2026\n") == "திருப்பரங்குன்றம்"
+    assert N.place_ta(p, "📍 Madurai | 30-12-2026") == "மதுரை" == N.place_ta(p, "")

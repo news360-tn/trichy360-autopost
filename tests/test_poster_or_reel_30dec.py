@@ -101,38 +101,6 @@ class SmallThings(unittest.TestCase):
         h = "திருப்பரங்குன்றம் பகுதியில் மழையின்றி நெற்பயிர்கள் கருகி விவசாயிகள் கவலை"
         self.assertEqual(np.scene_of(h), "farm")
         self.assertNotEqual(posterdesign.kicker_of(h), "வானிலை")
-        pics = next(v for k, v in np.TOPIC_PICS if re.search(k, h))
-        self.assertIn("agriculture", pics)
-        self.assertEqual(np.scene_of("சேலத்தில் கனமழை எச்சரிக்கை"), "weather")
-
-    def test_the_first_point_does_not_say_the_headline_again(self):
-        h = "திருப்பரங்குன்றம் மானாவாரி பகுதியில் மழையின்றி நெற்பயிர்கள் கருகி விவசாயிகள் கடும் கவலை"
-        body = ("திருப்பரங்குன்றம் மானாவாரி பகுதியில் மழையின்றி நெற்பயிர்கள் கருகி விவசாயிகள் கவலை அடைந்துள்ளனர். கிணறுகளில் நீர்மட்டம் வற்றியதால் பயிர்கள் காய்ந்துள்ளன. "
-                "ஆடி மாதம் நாற்று பாவி பயிரிட்ட விவசாயிகள் மழை பெய்யும் என்ற நம்பிக்கையில் இருந்தனர். அரசு உரிய இழப்பீடு வழங்க வேண்டும் என விவசாயிகள் கோரிக்கை விடுத்தனர்.")
-        c = np.content(h, h + "\n\n📰 முழு விவரம்:\n" + body + "\n\n📍", "மதுரை", "30 டிசம்பர் 2026", "1", "", "", None, page="madurai", paper="")
-        self.assertFalse(c["points"][0].startswith("திருப்பரங்குன்றம் மானாவாரி"), c["points"])
-        self.assertTrue(any("இழப்பீடு" in p for p in c["points"]))
-
-    def test_who_said_it_stands_last(self):
-        h = "கள்ளக்குறிச்சி மாவட்டத்தில் ஆதிதிராவிட விவசாயிகளுக்கு எண்ணெய்பனை சாகுபடி செய்ய சிறப்பு மானியம்"
-        body = ("கள்ளக்குறிச்சி மாவட்டத்தில் ஆதிதிராவிட விவசாயிகளுக்கு எண்ணெய்பனை சாகுபடி செய்ய சிறப்பு மானிய உதவி வழங்கப்படுகிறது. தோட்டக்கலை துணை இயக்குநர் இதனை தெரிவித்துள்ளார். "
-                "நடப்பாண்டில் 40 எக்டர் இலக்கில் 8 எக்டர் ஆதிதிராவிட விவசாயிகளுக்கு ஒதுக்கப்பட்டுள்ளது. ஒரு எக்டருக்கு 29 ஆயிரம் ரூபாய் நடவு மானியம் வழங்கப்படுகிறது. "
-                "ஆர்வமுள்ள விவசாயிகள் தோட்டக்கலை அலுவலரை அணுகி பயன்பெறலாம்.")
-        c = np.content(h, h + "\n\n📰 முழு விவரம்:\n" + body + "\n\n📍", "கள்ளக்குறிச்சி", "30 டிசம்பர் 2026", "1", "", "", None, page="kallakurichi", paper="")
-        self.assertIn("40 எக்டர்", c["points"][0])
-        self.assertIn("இதனை தெரிவித்துள்ளார்", c["points"][-1])
-
-
-class SmallThings(unittest.TestCase):
-    def test_a_coloured_number_never_cuts_a_word(self):
-        self.assertIn('<b class="hot">3.8 கிலோமீட்டர்</b> நீள', np._hot("3.8 கிலோமீட்டர் நீள சாலை"))
-        self.assertIn('<b class="hot">50 பேருக்கும்</b>', np._hot("முகாமில் 50 பேருக்கும் சான்று"))
-        self.assertIn('<b class="hot">ரூ.24.34 கோடி</b>', np._hot("மதிப்பு ரூ.24.34 கோடி ஆகும்"))
-
-    def test_no_rain_is_no_rain_news(self):
-        h = "திருப்பரங்குன்றம் பகுதியில் மழையின்றி நெற்பயிர்கள் கருகி விவசாயிகள் கவலை"
-        self.assertEqual(np.scene_of(h), "farm")
-        self.assertNotEqual(posterdesign.kicker_of(h), "வானிலை")
         self.assertEqual(next(v for k, v in np.TOPIC_PICS if re.search(k, h)), "weather_04")      # the sun on a dry street, no canal full of water
         self.assertIn("agriculture", next(v for k, v in np.TOPIC_PICS if re.search(k, "நெல் சாகுபடி பணி தீவிரம்")))
         self.assertEqual(np.scene_of("சேலத்தில் கனமழை எச்சரிக்கை"), "weather")
@@ -144,6 +112,9 @@ class SmallThings(unittest.TestCase):
         c = np.content(h, h + "\n\n📰 முழு விவரம்:\n" + body + "\n\n📍", "மதுரை", "30 டிசம்பர் 2026", "1", "", "", None, page="madurai", paper="")
         self.assertFalse(c["points"][0].startswith("திருப்பரங்குன்றம் மானாவாரி"), c["points"])
         self.assertTrue(any("இழப்பீடு" in p for p in c["points"]))
+
+    def test_a_court_news_has_the_court_label(self):
+        self.assertEqual(posterdesign.kicker_of("ரிஷிவந்தியம் எம்.எல்.ஏ.வுக்கு கையெழுத்திடுவதில் கோர்ட் தளர்வு"), "நீதிமன்றம்")
 
     def test_who_said_it_stands_last(self):
         h = "கள்ளக்குறிச்சி மாவட்டத்தில் ஆதிதிராவிட விவசாயிகளுக்கு எண்ணெய்பனை சாகுபடி செய்ய சிறப்பு மானியம்"
