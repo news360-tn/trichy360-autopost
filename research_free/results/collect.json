@@ -3,90 +3,180 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinamani.com/tamilnadu/2026/Dec/29/withdraw-permission-for-the-mekedatu-dam-feasibility-study-durai-vaiko-mp-urges-union-minister",
-  "candidate filter: collected=1",
-  "to write: 1 Trichy district candidates (max 1 stories)",
-  "round: top 1 of 1 candidates",
-  "candidates waiting: 1 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.dinamani.com/tamilnadu/2026/Dec/29/withdraw-perm",
-  "auto images: 0 of 1 stories ({})",
+  "manual link added: https://www.dinakaran.com/district/trichy_301226_1",
+  "manual link added: https://tamil.samayam.com/religion/hinduism/wednesday-ashtami-spiritual-remedies-with-the-guidance-of-pandit-srirangathu-govinda-bhattar/articleshow/137156357.cms",
+  "candidate filter: collected=2",
+  "to write: 2 Trichy district candidates (max 2 stories)",
+  "round: top 2 of 2 candidates",
+  "candidates waiting: 2 Trichy; time left 79 min",
+  "try (N) manual=True: https://tamil.samayam.com/religion/hinduism/wednesday-ashtam",
+  "try (N) manual=True: https://www.dinakaran.com/district/trichy_301226_1",
+  "auto images: 1 of 1 stories ({'fal-ai/flux/schnell': 2})",
   "posting job started at once",
-  "candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 77 min",
-  "filed: 1 Trichy district stories (target 1), reels only",
+  "auto images: 1 of 1 stories ({'fal-ai/flux/schnell': 5})",
+  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 74 min",
+  "filed: 2 Trichy district stories (target 2), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":1,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":2,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b",
-  "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b",
+  "ok gemini/gemini-3.6-flash (35s)",
+  "ok gemini/gemini-3.1-flash-lite (0s)",
+  "ok gemini/gemini-3.6-flash (37s)",
+  "ok gemini/gemini-3.1-flash-lite (2s)",
+  "ok gemini/gemini-3.1-flash-lite (2s)",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
-  "ok gemini/gemini-3.5-flash (38s)",
-  "ok gemini/gemini-3.1-flash-lite (0s)",
-  "ok gemini/gemini-3.1-flash-lite (0s)",
-  "ok gemini/gemini-3.1-flash-lite (1s)",
-  "ok gemini/gemini-3.1-flash-lite (0s)",
-  "ok gemini/gemini-3.1-flash-lite (2s)",
-  "ok gemini/gemini-3.5-flash (24s)",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
-  "ok gemini/gemini-3-flash-preview (9s)"
+  "fail gemini/gemini-3.1-flash-lite: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "ok gemini/gemini-3.1-flash-lite (29s)",
+  "ok gemini/gemini-3.1-flash-lite (0s)",
+  "ok gemini/gemini-3.1-flash-lite (2s)",
+  "ok gemini/gemini-3.1-flash-lite (0s)",
+  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
+  "dead for this round: gemini/gemini-3-flash-preview",
+  "ok gemini/gemini-3.1-flash-lite (1s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite",
+  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "no connection to gemini/gemini-3-flash-preview after 3 tries - skipped for 3 min",
+  "ok gemini/gemini-3.1-flash-lite (3s)",
+  "ok gemini/gemini-3.1-flash-lite (1s)",
+  "ok gemini/gemini-3.1-flash-lite (1s)",
+  "ok gemini/gemini-3.1-flash-lite (2s)",
+  "ok gemini/gemini-3.1-flash-lite (2s)",
+  "ok gemini/gemini-3.1-flash-lite (2s)"
  ],
  "stories": [
   {
-   "tamil_headline": "மேக்கேதாட்டு ஆய்வு அனுமதியை திரும்பப் பெற வேண்டும்: டெல்லியில் மத்திய அமைச்சரிடம் திருச்சி எம்.பி. துரை வைகோ கோரிக்கை",
-   "english_headline": "Trichy MP Durai Vaiko meets Union Minister Bhupender Yadav in Delhi, demands withdrawal of Mekedatu survey permit",
+   "tamil_headline": "கல்லக்குடி பேரூராட்சியில் தூய்மைப் பணியாளர்களுக்கு சிறப்பு மருத்துவ முகாம்: அரசு மருத்துவக் குழு பரிசோதனை",
+   "english_headline": "Special medical camp and child protection awareness meeting conducted for sanitation workers in Kallakudi Town Panchayat, Trichy",
    "category": "Government & Services",
-   "location": "Trichy city, Trichy district",
-   "importance": "High",
-   "scope": "district",
+   "location": "Kallakudi town panchayat, Lalgudi taluk, Trichy district",
+   "importance": "Medium",
+   "scope": "local",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "மத்திய அரசு",
-    "loc": "திருச்சி",
-    "hl1": "மேக்கேதாட்டு ஆய்வு அனுமதி ரத்து கோரிக்கை",
-    "hl2": "டெல்லியில் துரை வைகோ மனு",
+    "cat": "மருத்துவ முகாம்",
+    "loc": "கல்லக்குடி, திருச்சி",
+    "hl1": "கல்லக்குடியில் தூய்மைப் பணியாளர் முகாம்",
+    "hl2": "சிறப்பு மருத்துவப் பரிசோதனை",
     "slides": [
      {
-      "title": "மேக்கேதாட்டு மனு",
+      "title": "மருத்துவ முகாம்",
       "lines": [
-       "மத்திய அமைச்சர் <b>பூபேந்தர் யாதவை</b> சந்தித்தார் துரை",
-       "மேக்கேதாட்டு ஆய்வு அனுமதியை திரும்பப் பெறக் கோரிக்கை",
-       "டெல்டா விவசாயம், வாழ்வாதாரம் பாதிக்கப்படும் என மனு"
+       "திருச்சி மாவட்டம் கல்லக்குடி பேரூராட்சியில் நிகழ்ச்சி",
+       "தூய்மைப் பணியாளர்களுக்கு சிறப்பு மருத்துவ முகாம்",
+       "குழந்தைகள் பாதுகாப்பு வார விழா கூட்டமும் நடைபெற்றது"
       ]
      },
      {
-      "title": "காவிரி நீர் உரிமை",
+      "title": "யார் தலைமையில்?",
       "lines": [
-       "காவிரி நடுவர் மன்ற, உச்சநீதிமன்றத் தீர்ப்புப்படி உரிமை தேவை",
-       "கர்நாடகாவின் திட்டத்தை மத்திய அரசு நிராகரிக்க வலியுறுத்தல்",
-       "<b>23 டிசம்பரில்</b> நாடாளுமன்றத்தில் ஒத்திவைப்புத் தீர்மானம்"
+       "பேரூராட்சித் தலைவர் பால்துரை தலைமை தாங்கினார்",
+       "செயல் அலுவலர் அண்ணாதுரை முன்னிலை வகித்தார்",
+       "துணைத் தலைவர் ரவிச்சந்திரன் உடன் இருந்தார்"
       ]
      },
      {
-      "title": "திருச்சி உலர்",
+      "title": "பரிசோதனை",
       "lines": [
-       "மத்திய நிதியமைச்சர் <b>நிர்மலா சீதாராமனுக்கும்</b> நேரில் நன்றி",
-       "திருச்சியில் உலர் துறைமுகம் அமைக்க ஆதரவு தந்தமைக்கு நன்றி",
-       "மத்திய தமிழ்நாடு தொழில் வளர்ச்சி பெற உதவும் எனத் தகவல்"
+       "புள்ளம்பாடி அரசு ஆரம்ப சுகாதார நிலையக் குழு பங்கேற்பு",
+       "டாக்டர் வந்தனா தலைமையில் மருத்துவப் பரிசோதனை",
+       "சமூகப் பணியாளர் பிரியங்கா விளக்கவுரை அளித்தார்"
+      ]
+     },
+     {
+      "title": "பங்கேற்றோர்",
+      "lines": [
+       "சுகாதார ஆய்வாளர் கார்த்திக் கருத்துரையாற்றினார்",
+       "துப்புரவு ஆய்வாளர் அருண்பாண்டியன் பங்கேற்றார்",
+       "பேரூராட்சி கவுன்சிலர்கள், அலுவலர்கள் கலந்து கொண்டனர்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "புதுடெல்லியில் மத்திய அமைச்சர் பூபேந்தர் யாதவை திருச்சி எம்.பி. துரை வைகோ நேரில் சந்தித்தார். மேக்கேதாட்டு அணைக்கு தேசிய வனவிலங்கு வாரியம் வழங்கிய ஆய்வு அனுமதியைத் திரும்பப் பெற வலியுறுத்தினார். மேக்கேதாட்டு திட்டத்தால் தமிழக காவிரி நீர்வரத்து மற்றும் டெல்டா விவசாயம் பாதிக்கப்படும் என்று கூறினார். காவிரி தீர்ப்புப்படி தமிழகத்தின் நீர்ப்பங்கீட்டு உரிமையைப் பாதுகாக்க வேண்டும் எனத் தெரிவித்தார். மேலும் நிதியமைச்சர் நிர்மலா சீதாராமனைச் சந்தித்து திருச்சியில் உலர் துறைமுகம் அமைய ஆதரவு அளித்தமைக்கு நன்றி கூறினார். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🏛️ மேக்கேதாட்டு ஆய்வு அனுமதியை திரும்பப் பெறக் கோரி டெல்லியில் திருச்சி எம்.பி. துரை வைகோ மனு\n📍 இடம்: புதுடெல்லி / திருச்சி\n🗓️ நாள்: 29 டிசம்பர் 2026\n\n📰 முழு விவரம்:\nமேக்கேதாட்டு அணைத் திட்டத்திற்கு தேசிய வனவிலங்கு வாரியம் வழங்கியுள்ள ஆய்வு அனுமதியைத் திரும்பப் பெற வேண்டும் என மத்திய சுற்றுச்சூழல் அமைச்சர் பூபேந்தர் யாதவிடம் திருச்சி எம்.பி. துரை வைகோ வலியுறுத்தியுள்ளார். புதுடெல்லியில் 29 டிசம்பர் 2026 அன்று மத்திய அமைச்சரைச் சந்தித்து கோரிக்கை மனு அளித்தார்.\n\nமேக்கேதாட்டு அணையால் தமிழக காவிரி நீர்வரத்து, டெல்டா விவசாயம் மற்றும் லட்சக்கணக்கான மக்களின் வாழ்வாதாரம் பாதிக்கப்படும் எனச் சுட்டிக்காட்டினார். உச்சநீதிமன்றத் தீர்ப்புப்படி தமிழகத்தின் நீர்ப்பங்கீட்டு உரிமையைப் பாதுகாக்க வேண்டும் என்றும் கேட்டுக் கொண்டார். இப் பிரச்சனை தொடர்பாக 23 டிசம்பர் 2026 அன்று நாடாளுமன்றத்தில் ஒத்திவைப்புத் தீர்மானம் அளித்ததாகவும் குறிப்பிட்டார்.\nஇதேபோல மத்திய நிதியமைச்சர் நிர்மலா சீதாராமனைச் சந்தித்து, திருச்சியில் உலர் துறைமுகம் / பல்வகை சரக்குப் போக்குவரத்து மையம் அமைக்க அளித்த ஆதரவிற்காக நன்றி தெரிவித்தார்.\n👤 பங்கேற்பு: திருச்சி எம்.பி. துரை வைகோ, மத்திய அமைச்சர்கள்\nTrichy MP Durai Vaiko demands withdrawal of Mekedatu survey permit in Delhi | Trichy news\n📍 திருச்சி மாவட்டம் | 30 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Mekedatu #TrichyMP #TrichyNews",
-   "prompts": "A Trichy Member of Parliament in a crisp white shirt stands in a formal government office, handing a folded white petition letter to a Union Minister. The scene takes place inside a stately residence office in New Delhi, featuring polished wooden furniture and a large desk. The MP is seen from a side-profile angle, extending the document toward the Minister who is seated behind the desk. The Minister is dressed in a light-colored kurta. The atmosphere is professional and serious, reflecting the gravity of the Mekedatu dam issue. The lighting is bright and clear, highlighting the texture of the paper and the grain of the wooden table. The shot is a medium eye-level frame, focusing on the exchange of the document in the center of the frame with vivid, natural colors. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA sharp close-up shot focuses on the hands of the Trichy MP holding a thick white paper petition over a dark, polished wooden desk. The document is the central focus, representing the formal demand to withdraw the Mekedatu survey permit. In the blurred background, the sleeve of a Union Minister's light-colored garment and a corner of a leather-bound folder are visible. The desk surface is clean, showing the high-quality grain of the wood. The lighting is soft but direct, creating a high-contrast look that emphasizes the importance of the written request. The colors are rich, with the deep brown of the wood contrasting against the bright white of the paper. This detail shot captures the essence of the political negotiation with crisp detail and a respectful tone. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle view of the formal meeting room inside a government bungalow in New Delhi, showing the Trichy MP and the Union Minister engaged in discussion. The two figures are positioned across a large, ornate wooden desk in the center of the room. The interior is decorated with traditional Indian office decor, including a tall green indoor plant in a ceramic pot and wooden bookshelves in the background. Bright daylight streams through a large window, mixing with warm indoor lamps to create a professional environment. A few aides are visible in the far background, blurred and standing respectfully. The composition is balanced, using a 35mm lens to provide a sense of space and context for this high-level government interaction, with high dynamic range and clear, sharp details. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamani.com/tamilnadu/2026/Dec/29/withdraw-permission-for-the-mekedatu-dam-feasibility-study-durai-vaiko-mp-urges-union-minister",
-   "published": "2026-12-30T04:44:00+05:30",
-   "verification": "DRAFT (gemini/gemini-3.5-flash) - NOT CLEAN, held from posting - problems: hl1 (the first headline on screen) must name the place 'திருச்சி', e.g. 'திருச்சி: ...' or 'திருச்சி-இல் ...' - viewers share news of their own area",
-   "note": "free-model draft gemini/gemini-3.5-flash, 1 attempt(s), 1 validator problem(s)",
+   "reel_script": "திருச்சி மாவட்டம் கல்லக்குடி பேரூராட்சியில் தூய்மைப் பணியாளர்களுக்கான சிறப்பு மருத்துவ முகாம் நடைபெற்றது. பேரூராட்சித் தலைவர் பால்துரை தலைமையில் நடைபெற்ற இந்த நிகழ்வில், செயல் அலுவலர் அண்ணாதுரை மற்றும் துணைத் தலைவர் ரவிச்சந்திரன் முன்னிலை வகித்தனர். மேலும், புள்ளம்பாடி அரசு ஆரம்ப சுகாதார நிலைய டாக்டர் வந்தனா தலைமையிலான குழுவினர் மருத்துவப் பரிசோதனைகளை மேற்கொண்டனர். இதனுடன் குழந்தைகள் பாதுகாப்பு வார விழா கூட்டமும் நடைபெற்றது. இதில் சமூகப் பணியாளர் பிரியங்கா மற்றும் சுகாதார ஆய்வாளர் கார்த்திக் ஆகியோர் விழிப்புணர்வு விளக்கவுரை அளித்தனர். பேரூராட்சி அலுவலர்கள் மற்றும் கவுன்சிலர்கள் திரளாகக் கலந்துகொண்டனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🩺 கல்லக்குடி பேரூராட்சியில் தூய்மைப் பணியாளர்களுக்கு சிறப்பு மருத்துவ முகாம்\n📍 இடம்: கல்லக்குடி பேரூராட்சி, திருச்சி மாவட்டம்\n🗓️ நாள்: 30 டிசம்பர் 2026\nℹ️ மக்கள் கவனத்திற்கு: தூய்மைப் பணியாளர்களுக்குத் தொடர் மருத்துவப் பரிசோதனைகளும் குழந்தைகள் பாதுகாப்பு ஆலோசனைகளும் வழங்கப்பட்டன.\n📢 முதியவர்கள் உள்ள உங்கள் குடும்பத்தினருக்கு இந்த தகவலை அனுப்புங்கள்.\n\n📰 முழு விவரம்:\nதிருச்சி மாவட்டம் கல்லக்குடி பேரூராட்சியில் பணிபுரியும் தூய்மைப் பணியாளர்களுக்கான சிறப்பு மருத்துவ முகாம் மற்றும் குழந்தைகள் பாதுகாப்பு வார விழா கூட்டம் நடைபெற்றது. பேரூராட்சித் தலைவர் பால்துரை தலைமையில் நடைபெற்ற இந்த நிகழ்வில் செயல் அலுவலர் அண்ணாதுரை, துணைத் தலைவர் ரவிச்சந்திரன் ஆகியோர் முன்னிலை வகித்தனர். புள்ளம்பாடி அரசு ஆரம்ப சுகாதார நிலைய நடமாடும் மருத்துவப் பிரிவு டாக்டர் வந்தனா மற்றும் மருத்துவக் குழுவினர் தூய்மைப் பணியாளர்களுக்கு உடல் பரிசோதனைகளை மேற்கொண்டனர். மேலும் குழந்தைகள் பாதுகாப்பு அலகு சமூகப் பணியாளர் பிரியங்கா மற்றும் சுகாதார ஆய்வாளர் கார்த்திக் ஆகியோர் விழிப்புணர்வு விளக்கவுரை ஆற்றினர்.\n\n👨‍⚕️ மருத்துவக் குழு: புள்ளம்பாடி அரசு ஆரம்ப சுகாதார நிலையம்\nKallakudi sanitation workers medical camp Pullambadi | Trichy news\n📍 கல்லக்குடி, திருச்சி மாவட்டம் | 30 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Lalgudi #TrichyNews #திருச்சி",
+   "prompts": "A group of sanitation workers in their uniforms sit on chairs in a row at the Kallakudi Town Panchayat office hall, listening to a presentation during the special medical camp. The scene is set inside the government office building with simple, functional architecture. The sanitation workers are seen from behind, wearing their work clothes. Medical equipment and files are placed on a table nearby. The scene is captured in bright, natural daylight streaming through windows, creating a clean and professional atmosphere. The colours are vivid, highlighting the green trees outside and the painted walls of the office. The image is a professional DSLR shot, 35mm, eye-level, with the group of workers as the central focus. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail shot of a medical examination kit and a stack of health awareness pamphlets resting on a wooden table at the Kallakudi Town Panchayat office. The focus is sharp on the medical tools and the paper documents, with the blurred background showing the legs of the sanitation workers and the office floor. The lighting is warm and bright, emphasizing the clinical nature of the medical camp. The colours are natural and rich, with the metallic sheen of the tools and the white paper of the documents. The shot is taken with a 35mm lens, eye-level, capturing the essence of the health services provided to the workers. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle shot of the Kallakudi Town Panchayat office premises, showing the exterior of the government building with a gathering of sanitation workers and officials standing in the courtyard. The scene captures the scale of the event, with the workers and staff seen from behind or at a distance. The architecture of the Panchayat office is clearly visible, with its typical government building facade and surrounding greenery. The lighting is bright, clear daylight under a deep blue sky. The colours are vibrant, with the natural greens of the trees and the earthy tones of the building. The shot is taken with a 35mm lens, eye-level, providing a comprehensive view of the awareness meeting location. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinakaran.com/district/trichy_301226_1",
+   "published": "2026-12-30T05:33:45+05:30",
+   "verification": "DRAFT (gemini/gemini-3.6-flash + repair gemini/gemini-3.1-flash-lite + proofread gemini/gemini-3.1-flash-lite) - fact-check: no problems found",
+   "note": "free-model draft gemini/gemini-3.6-flash + repair gemini/gemini-3.1-flash-lite + proofread gemini/gemini-3.1-flash-lite, 1 attempt(s), 0 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
-   "auto_images": true
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261230/443fe614437c9c43.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261230/c82e5bcea97063c6.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261230/9bb6c2778f8663c8.jpg#ai"
+   ]
+  },
+  {
+   "tamil_headline": "புதன்கிழமை அஷ்டமி பரிகாரங்கள்: தடைகள் நீங்கி மனஅமைதி பெற டாக்டர் ஸ்ரீரங்கத்து கோவிந்த பட்டர் விளக்கம்",
+   "english_headline": "Remedies for Wednesday Ashtami: Dr. Srirangathu Govinda Battar explains how to overcome obstacles",
+   "category": "Temples & Events",
+   "location": "unknown",
+   "importance": "Medium",
+   "scope": "district",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "ஆன்மீகம்",
+    "loc": "திருச்சி",
+    "hl1": "திருச்சி: புதன்கிழமை அஷ்டமி பரிகாரங்கள்",
+    "hl2": "தடைகள் நீங்க எளிய வழி",
+    "slides": [
+     {
+      "title": "டிசம்பர் 30 அஷ்டமி",
+      "lines": [
+       "இன்று டிசம்பர் 30 புதன்கிழமை",
+       "புதன்கிழமையில் வரும் தேய்பிறை அஷ்டமி",
+       "தடைகள் நீங்க ஆன்மீகப் பரிகாரங்கள்"
+      ]
+     },
+     {
+      "title": "பைரவர் வழிபாடு",
+      "lines": [
+       "மாலை வேளையில் காலபைரவருக்கு வழிபாடு",
+       "நல்லெண்ணெய் தீபம், மிளகு சாதம், வடை மாலை",
+       "கடன், எதிரி தொல்லைகள் நீங்க உதவும்"
+      ]
+     },
+     {
+      "title": "முக்கிய குறிப்பு",
+      "lines": [
+       "பூரட்டாதி, உத்திரட்டாதி நட்சத்திரக்காரர்கள் கவனம்",
+       "முக்கிய முடிவுகளை டிசம்பர் 30 தவிர்க்கவும்",
+       "பெருமாள் கோவிலில் துளசி மாலை சாற்றி வழிபடவும்"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "புதன்கிழமை அஷ்டமி நாளில் தடைகள் நீங்கி மனஅமைதி பெறலாம். டிசம்பர் 30ஆம் தேதி புதன்கிழமை அஷ்டமி திதி பகல் 12.36 மணிக்கு மேல் தொடங்குகிறது. மாலை வேளையில் காலபைரவருக்கு நல்லெண்ணெய் தீபம் ஏற்றி, மிளகு சாதம் அல்லது வடை மாலை சாற்றி வழிபடுவது கடன் மற்றும் எதிரி தொல்லைகளைக் குறைக்க உதவும். பெருமாள் கோவிலுக்குச் சென்று துளசி மாலை சாற்றி, பச்சை பயறு தானம் செய்வதும் சிறப்பு. பூரட்டாதி, உத்திரட்டாதி நட்சத்திரக்காரர்கள் டிசம்பர் 30ஆம் தேதி முக்கிய முடிவுகளைத் தவிர்க்கவும். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🙏 புதன்கிழமை அஷ்டமி: தடைகள் நீங்கி மனஅமைதி பெற பரிகாரங்கள்\n📞 தொடர்புக்கு: 9087426655\n🔖 இந்த விவரங்களை Save செய்து வைத்துக்கொள்ளுங்கள்.\n\n📰 முழு விவரம்:\nடிசம்பர் 30 புதன்கிழமை, தேய்பிறை அஷ்டமி திதி இணைந்து வருகிறது. இந்த நாளில் காலபைரவரை வழிபடுவது கடன், எதிரிகள், தடைகள் மற்றும் மனக்குழப்பங்களைக் குறைக்க உதவும் என ஆன்மீகப் பேச்சாளர் டாக்டர் ஸ்ரீரங்கத்து கோவிந்த பட்டர் தெரிவித்துள்ளார். பகல் 12.36 மணிக்கு மேல் அஷ்டமி தொடங்குகிறது.\n\nவழிபாட்டு முறைகள்:\n• காலபைரவருக்கு நல்லெண்ணெய் தீபம் ஏற்றி, மிளகு கலந்த சாதம் அல்லது வடை மாலை சாற்றி வழிபடவும்.\n• பெருமாள் கோவிலுக்குச் சென்று துளசி மாலை சாற்றி, பச்சை பயறு தானம் செய்யவும்.\n• பூரட்டாதி, உத்திரட்டாதி நட்சத்திரக்காரர்களுக்கு டிசம்பர் 30 சந்திராஷ்டமம் என்பதால் முக்கிய முடிவுகளைத் தவிர்க்கவும்.\n• விரதம் இருக்க முடியாதவர்கள் பைரவர் காயத்திரி அல்லது பைரவ அஷ்டகம் ஓதலாம்.\nRemedies for Wednesday Ashtami by Dr. Srirangathu Govinda Battar | Trichy news\n📍 திருச்சி | 30 டிசம்பர் 2026\nமேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.\n\n#Trichy360 #Trichy #ஆன்மீகம் #அஷ்டமி #திருச்சி",
+   "prompts": "A devotee offers a traditional oil lamp to the deity inside a temple during the auspicious Wednesday Ashtami. The scene is set within the stone-pillared mandapam of a historic Trichy temple, characterized by intricate granite carvings and a serene, spiritual atmosphere. A lone devotee, seen from behind and dressed in traditional attire, carefully places a glowing lamp near the sanctum. The foreground features a brass plate holding offerings of green gram and a small pouch of black pepper, essential for the ritual. The lighting is warm and golden, emanating from the flickering flames of multiple lamps, casting soft shadows against the ancient stone walls. The mood is deeply calm, respectful, and meditative. The camera uses a 35mm lens at eye level, focusing sharply on the lamp and the offerings in the center, capturing the rich, natural textures of the temple stone and the vibrant glow of the fire. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail shot captures the specific ritual offerings for the Ashtami prayers, focusing on a small pile of green gram and a red cloth bundle containing black pepper placed on a polished stone pedestal. These items are arranged neatly in front of a small, unlit clay oil lamp, highlighting the specific spiritual remedies mentioned for overcoming obstacles. The background is softly blurred, showing the faint, warm outline of a temple pillar and the dark, cool tones of the inner sanctum. The lighting is focused and high-contrast, emphasizing the texture of the grains and the fabric of the bundle. The image is captured with a professional DSLR, creating a crisp, vivid, and highly detailed composition that centers the ritual objects, conveying a sense of tradition and quiet devotion within the sacred space of the temple. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle view of the temple's inner courtyard during the evening, where several devotees are seen from behind, moving toward the sanctum to perform their Ashtami prayers. The architecture reflects the classic style of Trichy temples, with tall, weathered stone pillars and a dimly lit corridor leading to the main shrine. The atmosphere is filled with the soft, flickering light of numerous oil lamps placed along the stone floor, creating a path of illumination. The scene is quiet and orderly, with people maintaining a respectful distance from one another. The colour palette is rich with deep greys of the stone, the warm orange of the flames, and the subtle colours of the devotees' clothing. The camera is positioned at eye level to provide a natural, immersive perspective, capturing the scale of the temple space while keeping the focus on the collective act of worship. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://tamil.samayam.com/religion/hinduism/wednesday-ashtami-spiritual-remedies-with-the-guidance-of-pandit-srirangathu-govinda-bhattar/articleshow/137156357.cms",
+   "published": "2026-12-30T08:14:19+05:30",
+   "verification": "DRAFT (gemini/gemini-3.1-flash-lite) - NOT CLEAN, held from posting - problems: caption must contain the exact follow line; reel_script sentence 1 (heard in the first 3 seconds) must name the place 'திருச்சி' and the news itself, e.g. 'திருச்சி-இல் ... 3 பேர் கைது.' - viewers decide in 3 seconds whether the news is about their area",
+   "note": "free-model draft gemini/gemini-3.1-flash-lite, 2 attempt(s), 2 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261230/29963a523d2afabb.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261230/186465eb1fd07d69.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20261230/29d2d3475ccf2e27.jpg#ai"
+   ]
   }
  ]
 }

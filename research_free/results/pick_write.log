@@ -1,57 +1,133 @@
 held power cuts that never posted do not count as filed: ['RN-615', 'RN-619', 'RN-624']
-writing [N]: மேக்கேதாட்டு அணை ஆய்வு அனுமதியை திரும்பப்பெற வேண்டும்: மத்தி
+writing [N]: கல்லக்குடி பேரூராட்சியில் தூய்மை பணியாளர்களுக்கு மருத்துவ பர
+writing [N]: புதன்கிழமையில் வரும் அஷ்டமியில் செய்ய வேண்டிய பரிகாரங்கள் பற
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
-fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
+ok gemini/gemini-3.6-flash (35s)
+ok gemini/gemini-3.1-flash-lite (0s)
+factcheck by gemini/gemini-3.1-flash-lite: 2 problems
+  The article does not state that the astrologer is based in or speaking from Srirangam; 'ஸ்ரீரங்கத்து' is part of his name/title, not his location.
+  The draft claims the astrologer is 'based in Srirangam' in the reel_script and slides_spec, which is an invented detail not supported by the article.
+attempt 1 gemini/gemini-3.6-flash: 2 problems
+  fact-check: The article does not state that the astrologer is based in or speaking from Srirangam; 'ஸ்ரீரங்கத்து' is part of his name/title, not his location.
+  fact-check: The draft claims the astrologer is 'based in Srirangam' in the reel_script and slides_spec, which is an invented detail not supported by the article.
+ok gemini/gemini-3.6-flash (37s)
+attempt 1 gemini/gemini-3.6-flash: 1 problems
+  hl1 is 42 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+ok gemini/gemini-3.1-flash-lite (2s)
+repair 1 gemini/gemini-3.1-flash-lite: 2 -> 3 problems
+  reel_script never says the place 'தமிழ்நாடு' - say WHERE it happened (shorter must not mean incomplete)
+  not grounded: location 'தமிழ்நாடு' is not in the article
+  reel_script sentence 1 (heard in the first 3 seconds) must name the place 'தமிழ்நாடு' and the news itself, e.g. 'தமிழ்நாடு-இல் ... 3 பேர் கைது.' - viewers decide in 3 seconds whether the news is about their area
+ok gemini/gemini-3.1-flash-lite (2s)
+repair 2 gemini/gemini-3.1-flash-lite: 2 -> 3 problems
+  reel_script never says the place 'தமிழ்நாடு' - say WHERE it happened (shorter must not mean incomplete)
+  not grounded: location 'தமிழ்நாடு' is not in the article
+  reel_script sentence 1 (heard in the first 3 seconds) must name the place 'தமிழ்நாடு' and the news itself, e.g. 'தமிழ்நாடு-இல் ... 3 பேர் கைது.' - viewers decide in 3 seconds whether the news is about their area
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.6-flash
-ok gemini/gemini-3.5-flash (38s)
-attempt 1 gemini/gemini-3.5-flash: 1 problems
-  hl1 (the first headline on screen) must name the place 'திருச்சி', e.g. 'திருச்சி: ...' or 'திருச்சி-இல் ...' - viewers share news of their own area
-ok gemini/gemini-3.1-flash-lite (0s)
-hl1 stays whole (43 letters): 'திருச்சி: மேக்கேதாட்டு ஆய்வு ரத்து கோரிக்கை'
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 1 problems
-  The article states the Chief Minister is Joseph Vijay, which is an invented detail not present in the article.
-repair 1 gemini/gemini-3.1-flash-lite: 1 -> 1 problems
-  fact-check: The article states the Chief Minister is Joseph Vijay, which is an invented detail not present in the article.
-ok gemini/gemini-3.1-flash-lite (1s)
-hl1 stays whole (41 letters): 'திருச்சி: மேக்கேதாட்டு ஆய்வு அனுமதி ரத்து'
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 1 problems
-  The article states the Chief Minister is Joseph Vijay, which is an invented detail not present in the provided article.
-repair 2 gemini/gemini-3.1-flash-lite: 1 -> 1 problems
-  fact-check: The article states the Chief Minister is Joseph Vijay, which is an invented detail not present in the provided article.
-ok gemini/gemini-3.1-flash-lite (2s)
-proofread rejected (2 problems)
-  post_to must be 'Trichy 360'
-  hl1 (the first headline on screen) must name the place 'திருச்சி', e.g. 'திருச்சி: ...' or 'திருச்சி-இல் ...' - viewers share news of their own area
-viral: caption - மேக்கேதாட்டு ஆய்வு அனுமதியை திரும்பப் பெற வேண்டும்: டெல்லியில் மத்திய அமைச்சரிடம
-ok gemini/gemini-3.5-flash (24s)
 fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.5-flash
-ok gemini/gemini-3-flash-preview (9s)
-bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261230-0530","first":"RN-764"}
+fail gemini/gemini-3.1-flash-lite: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+ok gemini/gemini-3.1-flash-lite (29s)
+ok gemini/gemini-3.1-flash-lite (0s)
+factcheck by gemini/gemini-3.1-flash-lite: 0 problems
+repair 1 gemini/gemini-3.1-flash-lite: 1 -> 0 problems
+ok gemini/gemini-3.1-flash-lite (2s)
+ok gemini/gemini-3.1-flash-lite (0s)
+factcheck by gemini/gemini-3.1-flash-lite: 0 problems
+proofread by gemini/gemini-3.1-flash-lite: 0 problems
+viral: caption - கல்லக்குடி பேரூராட்சியில் தூய்மைப் பணியாளர்களுக்கு சிறப்பு மருத்துவ முகாம்: அரசு
+fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, plea
+dead for this round: gemini/gemini-3-flash-preview
+ok gemini/gemini-3.1-flash-lite (1s)
+picture library: the private copy is used
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
+library check: lib_hospital_building_1.jpg 65, lib_medical_camp_2.jpg 85, lib_sanitation_workers_1.jpg 75, tn_blood_eye_camp_01.jpg 45, tn_welfare_02.jpg 60
+opening check: th_health_2.jpg 82, th_health_3.jpg 92, th_health_4.jpg 45, th_health_1.jpg 68
+imagegen: cloudflare black-forest-labs/flux-1-schnell 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like 
+imagegen: pollinations 402: {"success":false,"error":{"message":"This request needs $0.0020 available. One balance must cover it. Complete a Quest (https://enter.pollinations.ai/quests?ref=agent_low_balance_quests) or top up (ht
+imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ...
+fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ...
+image match: True The scene features medical/health items on a desk, which suits a medical camp story. However, the text on the medical ca
+image match: refused - garbled letters on a board
+imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ...
+imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ..., 'finishReason': 'CONTENT_FILTERED'}]}
+second try not made for 'Special medical camp and child protectio' (the first one is used): all image models failed: all image models failed: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artif
+imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ...
+imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ...
+image match: True The scene depicts a town panchayat office which is suitable for the story, but the prominent signs and banners on the bu
+image match: refused - garbled letters on a board
+imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ...
+imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ...
+second try not made for 'Special medical camp and child protectio' (the first one is used): all image models failed: all image models failed: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artif
+images made: 3 for 'Special medical camp and child protectio'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261230-0840","first":"RN-765"}
 posting job started at once
+fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+no connection to gemini/gemini-3-flash-preview after 3 tries - skipped for 3 min
+ok gemini/gemini-3.1-flash-lite (3s)
+attempt 2 gemini/gemini-3.1-flash-lite: 3 problems
+  reel_script must end with exactly: மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.
+  reel_script has 54 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  reel_script sentence 1 (heard in the first 3 seconds) must name the place 'திருச்சி' and the news itself, e.g. 'திருச்சி-இல் ... 3 பேர் கைது.' - viewers decide in 3 seconds whether the news is about their area
+ok gemini/gemini-3.1-flash-lite (1s)
+repair 1 gemini/gemini-3.1-flash-lite: 3 -> 2 problems
+  reel_script has 53 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption must contain the exact follow line
+ok gemini/gemini-3.1-flash-lite (1s)
+repair 2 gemini/gemini-3.1-flash-lite: 2 -> 2 problems
+  caption must contain the exact follow line
+  reel_script sentence 1 (heard in the first 3 seconds) must name the place 'திருச்சி' and the news itself, e.g. 'திருச்சி-இல் ... 3 பேர் கைது.' - viewers decide in 3 seconds whether the news is about their area
+ok gemini/gemini-3.1-flash-lite (2s)
+proofread rejected (3 problems)
+  sentence 1 (one-line story) has 14 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  caption must contain the exact follow line
+  reel_script sentence 1 (heard in the first 3 seconds) must name the place 'திருச்சி' and the news itself, e.g. 'திருச்சி-இல் ... 3 பேர் கைது.' - viewers decide in 3 seconds whether the news is about their area
+viral: caption - புதன்கிழமை அஷ்டமி பரிகாரங்கள்: தடைகள் நீங்கி மனஅமைதி பெற டாக்டர் ஸ்ரீரங்கத்து கோ
+ok gemini/gemini-3.1-flash-lite (2s)
+ok gemini/gemini-3.1-flash-lite (2s)
+library check: tn_hospital_01.jpg 25, tn_seed_shop_01.jpg 15
+imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ..., 'finishReason': 'CONTENT_FILTERED'}]}
+imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ...
+image match: True The illustration appropriately depicts a traditional Indian temple setting with ritual items suitable for a spiritual re
+imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ...
+imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ...
+image match: True The scene shows a lit oil lamp and grains on a stone base, which is appropriate for a traditional Indian ritual or remed
+imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ..., 'finishReason': 'CONTENT_FILTERED'}]}
+imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ...
+image match: True The illustration appropriately depicts a traditional Indian temple corridor with lit diyas and worshippers, fitting the 
+images made: 3 for 'Remedies for Wednesday Ashtami: Dr. Srir'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261230-0842","first":"RN-766"}
 earlier stories still waiting for images: []
 instagram check: 50 recent posts read from the page
 pick round: only the picked links are written (research_free/pick.py)
-manual link added: https://www.dinamani.com/tamilnadu/2026/Dec/29/withdraw-permission-for-the-mekedatu-dam-feasibility-study-durai-vaiko-mp-urges-union-minister
-candidate filter: collected=1
-to write: 1 Trichy district candidates (max 1 stories)
-round: top 1 of 1 candidates
-candidates waiting: 1 Trichy; time left 79 min
-try (N) manual=True: https://www.dinamani.com/tamilnadu/2026/Dec/29/withdraw-perm
-auto images: 0 of 1 stories ({})
+manual link added: https://www.dinakaran.com/district/trichy_301226_1
+manual link added: https://tamil.samayam.com/religion/hinduism/wednesday-ashtami-spiritual-remedies-with-the-guidance-of-pandit-srirangathu-govinda-bhattar/articleshow/137156357.cms
+candidate filter: collected=2
+to write: 2 Trichy district candidates (max 2 stories)
+round: top 2 of 2 candidates
+candidates waiting: 2 Trichy; time left 79 min
+try (N) manual=True: https://tamil.samayam.com/religion/hinduism/wednesday-ashtam
+try (N) manual=True: https://www.dinakaran.com/district/trichy_301226_1
+auto images: 1 of 1 stories ({'fal-ai/flux/schnell': 2})
 posting job started at once
-candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 77 min
-filed: 1 Trichy district stories (target 1), reels only
+auto images: 1 of 1 stories ({'fal-ai/flux/schnell': 5})
+candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 74 min
+filed: 2 Trichy district stories (target 2), reels only
 queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":1,"updated":0} 
-stories: 1
+All News sheet: {"ok":true,"added":2,"updated":0} 
+stories: 2
