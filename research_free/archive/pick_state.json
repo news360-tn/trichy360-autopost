@@ -81,7 +81,8 @@
    "score": 7.3,
    "power_cut": false,
    "suicide": false,
-   "listed_at": "2026-12-30T08:33:34.662513+05:30"
+   "listed_at": "2026-12-30T08:33:34.662513+05:30",
+   "picked_at": "2026-12-30T08:37:01.987481+05:30"
   },
   "Cf8cfae6": {
    "id": "Cf8cfae6",
@@ -94,7 +95,8 @@
    "score": 2.7,
    "power_cut": false,
    "suicide": false,
-   "listed_at": "2026-12-30T08:33:34.662513+05:30"
+   "listed_at": "2026-12-30T08:33:34.662513+05:30",
+   "picked_at": "2026-12-30T08:37:01.987484+05:30"
   },
   "Cb2fcd70": {
    "id": "Cb2fcd70",
@@ -683,8 +685,22 @@
    ],
    "sent": false,
    "deadline": "2026-12-30T09:33:34.662513+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 8 of 2 by insights",
+    "ids": [
+     "C82a644d",
+     "Cf8cfae6"
+    ],
+    "topics": {
+     "C82a644d": "civic",
+     "Cf8cfae6": "other"
+    },
+    "at": "2026-12-30T08:37:01.987472+05:30"
+   },
+   "written": [
+    "C82a644d",
+    "Cf8cfae6"
+   ]
   }
  },
  "retry": {},
