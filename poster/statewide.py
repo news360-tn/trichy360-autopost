@@ -1,6 +1,6 @@
 """owner 29 Dec: news360.tn - an Instagram page with STATEWIDE USEFUL news only: government jobs and exams, government notices and schemes,
-school and college dates, rain alerts, special trains and buses, prices and bank rules, health notices. Posters only (1 page for a simple news,
-else 2 or 3), 15 a day, Instagram only. No crime, no accident, no party politics, no news of one district only.
+school and college dates, rain alerts, special trains and buses, prices and bank rules, health notices. Poster pages (1 page for a simple news,
+else 2 or 3), 15 a day, Instagram only. Owner 31 Dec: the pages go out as a REEL, each page 5 seconds, background music only, no voice. No crime, no accident, no party politics, no news of one district only.
 
 It reuses what the other pages have, nothing parallel:
   finding    the papers' news sitemaps (research_free/sitemaps.py) + Google / Bing searches (statewide.json "searches")
@@ -9,6 +9,8 @@ It reuses what the other pages have, nothing parallel:
   writing    poster/pcnews.py write_story: short writer, validator, fact check, duplicate and freshness check
   poster     poster/newsposter.py + posterdesign.py; the picture: one made for the reels (library, cut to the poster), else a new one (free sources only),
              else the owner's topic picture
+  reel       poster/slidereel.py: the poster pages as a video ("as_reel", "slide_seconds" in statewide.json); when the video cannot be made or
+             Instagram does not take it, the pages go out as pictures, so no news is lost
   posting    Instagram API with Instagram login (secret IG_TOKEN_NEWS360TN); it takes a picture only as a public link, so it goes to R2 first
 Settings: poster/statewide.json. Posted news: poster/pcpages_state/news360tn.json (never the same news twice).
 
@@ -23,6 +25,7 @@ import os
 import re
 import sys
 import time
+import zlib
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -354,33 +357,76 @@ def _ready(cid, tok, wait=300):
         if s == "FINISHED":
             return cid
         if s in ("ERROR", "EXPIRED"):
-            raise RuntimeError(f"Instagram could not process the picture ({s})")
+            raise RuntimeError(f"Instagram could not process the post ({s})")
         time.sleep(5)
-    raise RuntimeError("Instagram still processing the picture after 5 minutes")
+    raise RuntimeError(f"Instagram still processing the post after {wait // 60} minutes")
 
 
-def post_pictures(key, jpgs, cap, handle=""):
-    """(media id, link): one picture, or 2-3 pictures as a carousel, with the Instagram-login token of the account `handle` (default: this page)"""
-    import r2host
+def _account(key, handle=""):
+    """(token, account id) of the account `handle` (default: this page)"""
     tok = pcpages.ig_token(key)
     pcpages.ig_token_days(key, tok)
     me = pcpages._ig("GET", "me", tok, fields="user_id,username")
-    uid = me.get("user_id") or me.get("id")
     handle = handle or cfg()["handle"]
     if str(me.get("username")) != handle:      # the token of another page saved by mistake must never post there
         raise RuntimeError(f"access token of @{me.get('username')}, not of @{handle} - nothing posted")
+    return tok, me.get("user_id") or me.get("id")
+
+
+def _pictures(key, uid, tok, jpgs, cap):
+    """the waiting post: one picture, or 2-3 pictures as a carousel"""
+    import r2host
     urls = [r2host.put_file(j, "image", key) for j in jpgs]
     if len(urls) == 1:
-        cid = _ready(pcpages._ig("POST", f"{uid}/media", tok, image_url=urls[0], caption=cap)["id"], tok)
-    else:
-        kids = [_ready(pcpages._ig("POST", f"{uid}/media", tok, image_url=u, is_carousel_item="true")["id"], tok) for u in urls]
-        cid = _ready(pcpages._ig("POST", f"{uid}/media", tok, media_type="CAROUSEL", children=",".join(kids), caption=cap)["id"], tok)
+        return _ready(pcpages._ig("POST", f"{uid}/media", tok, image_url=urls[0], caption=cap)["id"], tok)
+    kids = [_ready(pcpages._ig("POST", f"{uid}/media", tok, image_url=u, is_carousel_item="true")["id"], tok) for u in urls]
+    return _ready(pcpages._ig("POST", f"{uid}/media", tok, media_type="CAROUSEL", children=",".join(kids), caption=cap)["id"], tok)
+
+
+def _publish(uid, tok, cid):
+    """(media id, link)"""
     mid = pcpages._ig("POST", f"{uid}/media_publish", tok, creation_id=cid)["id"]
     try:
         link = pcpages._ig("GET", mid, tok, fields="permalink").get("permalink") or ""
     except Exception:
         link = ""
     return mid, link
+
+
+def post_pictures(key, jpgs, cap, handle=""):
+    """(media id, link): one picture, or 2-3 pictures as a carousel, with the Instagram-login token of the account `handle` (default: this page)"""
+    tok, uid = _account(key, handle)
+    return _publish(uid, tok, _pictures(key, uid, tok, jpgs, cap))
+
+
+def slides(c, jpgs, work, kind="", recent=()):
+    """(mp4, music track) of the poster pages, ('', '') = switched off or not made (the pages then go out as pictures)"""
+    if not c.get("as_reel"):
+        return "", ""
+    try:
+        import slidereel
+        mp4, track = slidereel.make(jpgs, work / "reel.mp4", float(c.get("slide_seconds") or 5), kind, zlib.crc32(work.name.encode()), [r["track"] for r in reversed(recent) if r.get("track")])
+        log(f"statewide: reel of {len(jpgs)} page(s), {len(jpgs) * float(c.get('slide_seconds') or 5):g} s, music {track}")
+        return mp4, track
+    except Exception as e:
+        print("::warning::statewide: reel not made, the pages go out as pictures:", str(e)[:250], flush=True)
+        return "", ""
+
+
+def post_reel(key, mp4, jpgs, cap):
+    """(media id, link, "reel" or "pictures"): the video; the pages as pictures when Instagram does not take the video. Only a video that is NOT
+    published yet is replaced by pictures, so a news never goes out twice"""
+    import r2host
+    tok, uid = _account(key)
+    try:
+        url = r2host.put_file(mp4, "video", key)
+        cid, how = _ready(pcpages._ig("POST", f"{uid}/media", tok, media_type="REELS", video_url=url, caption=cap, share_to_feed="true", thumb_offset="1000")["id"], tok, 420), "reel"
+    except Exception as e:
+        if pcpages.token_problem(e):
+            raise
+        print("::warning::statewide: Instagram did not take the reel, the pages go out as pictures:", str(e)[:250], flush=True)
+        cid, how = _pictures(key, uid, tok, jpgs, cap), "pictures"
+    return (*_publish(uid, tok, cid), how)
 
 
 # ---------------------------------------------------------------- the run
@@ -460,14 +506,19 @@ def run(c=None, dry=None, now=None):
             st.setdefault("news_tries", {})[it["key"]] = int((st.get("news_tries") or {}).get(it["key"]) or 0) + 1
             continue
         cap = caption(c, row)
+        mp4, track = slides(c, jpgs, OUT / row["story_id"], it["kind"], (st.get("news") or [])[-40:])
         if dry:
             (OUT / row["story_id"] / "caption.txt").write_text(cap, encoding="utf-8")
-            log(f"statewide: DRY - nothing posted: {jpgs}")
+            log(f"statewide: DRY - nothing posted: {mp4 or jpgs}")
             return 1
         rec = {"story": row["story_id"], "kind": it["kind"], "score": it["useful"], "headline": row["headline_ta"], "source": art["url"], "reel_script": row["reel_script"], "pages": len(jpgs), "design": row.get("design") or "",
                "at": pcpages.now_ist().isoformat(timespec="seconds"), "ig": "", "fb": "", "errors": []}
         try:
-            mid, link = post_pictures(key, jpgs, cap)
+            if mp4:
+                mid, link, rec["format"] = post_reel(key, mp4, jpgs, cap)
+                rec["track"] = track
+            else:
+                (mid, link), rec["format"] = post_pictures(key, jpgs, cap), "pictures"
         except Exception as e:
             log("statewide: not posted to Instagram:", str(e)[:250])
             if not pcpages.token_problem(e):

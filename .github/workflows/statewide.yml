@@ -1,5 +1,5 @@
 name: statewide
-# owner 29 Dec: news360.tn - statewide useful news (jobs, government notices, exams, rain, trains, prices) as posters, Instagram only, 15 a day
+# owner 29 Dec: news360.tn - statewide useful news (jobs, government notices, exams, rain, trains, prices) as poster pages in a reel (5 seconds a page, music only), Instagram only, 15 a day
 # (poster/statewide.py, settings poster/statewide.json). Free models only, no paid key. Nothing is installed or posted until the secret IG_TOKEN_NEWS360TN is set.
 on:
   schedule:
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       dry:
-        description: "1 = make the poster only, post nothing (the pictures are in the run's artifacts)"
+        description: "1 = make the poster and its reel only, post nothing (they are in the run's artifacts)"
         default: "0"
 permissions:
   contents: write
@@ -57,6 +57,14 @@ jobs:
         if: steps.gate.outputs.live != '0'
         timeout-minutes: 10
         run: |
+          ffmpeg_github() {
+            U=https://github.com/BtbN/FFmpeg-Builds/releases/download/latest
+            line=$(curl -sfL --max-time 30 $U/checksums.sha256 | grep -E '  ffmpeg-n[0-9.]+-latest-linux64-gpl-[0-9.]+\.tar\.xz$' | sort -k2 -V | tail -1) &&
+            [ -n "$line" ] && f=${line##* } && cd /tmp &&
+            curl -sfL --max-time 180 --retry 2 -o "$f" "$U/$f" && echo "$line" | sha256sum -c --quiet - &&
+            tar xf "$f" && sudo cp /tmp/ffmpeg-*/bin/ffmpeg /tmp/ffmpeg-*/bin/ffprobe /usr/local/bin/ && cd - >/dev/null
+          }
+          { command -v ffmpeg >/dev/null || ffmpeg_github || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }; }
           pip install -q --timeout 60 -r poster/requirements.txt googlenewsdecoder==0.2.2
           python -m playwright install chromium
           python -c "from playwright.sync_api import sync_playwright as s; p=s().start(); p.chromium.launch().close(); p.stop()" || sudo "$(command -v python)" -m playwright install-deps chromium
@@ -70,6 +78,7 @@ jobs:
           name: statewide-posters
           path: |
             out/statewide/**/*.jpg
+            out/statewide/**/reel.mp4
             out/statewide/**/caption.txt
           retention-days: 3
           if-no-files-found: ignore
