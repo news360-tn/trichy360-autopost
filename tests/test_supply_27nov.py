@@ -305,6 +305,10 @@ class Round(unittest.TestCase):
         self.assertTrue(any(f"every AI writer failed last time - offered again (try 1 of {pick.WRITER_RETRIES})" in l for l in self.logs))      # owner 12 Dec: 4 tries (was 2)
 
     def test_writer_failure_retries_are_bounded(self):
+        import learned      # 31 Dec: the topics learned from the page's own views change every day; this test is about a usual news
+        usual = mock.patch.object(learned, "is_must", return_value=False)
+        usual.start()
+        self.addCleanup(usual.stop)
         a = self.pool_with(BUSY, writer_retries=pick.WRITER_RETRIES)
         self.assertEqual(self.run_collect(NOW, []), [])
         self.assertEqual(self.state()["pool"][a["id"]]["refused"], BUSY)
@@ -315,6 +319,9 @@ class Round(unittest.TestCase):
                 released += 1
                 it["refused"] = BUSY      # the writer failed again
         self.assertEqual(released, pick.WRITER_RETRIES)
+        with mock.patch.object(learned, "is_must", return_value=True):      # a must-topic news is tried longer, but not for ever
+            self.assertFalse(pick.writer_retry({"refused": BUSY, "writer_retries": pick.WRITER_RETRIES_MUST}))
+            self.assertTrue(pick.writer_retry({"refused": BUSY, "writer_retries": pick.WRITER_RETRIES}))
 
     def test_a_real_no_from_the_writer_stays_a_no(self):
         for why in ("not filed: duplicate after write", "not filed: not Trichy district news (the story's first lines name another place and no Trichy place)",
