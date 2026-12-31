@@ -1,21 +1,6 @@
-picture library: the private copy is used
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
-opening check: th_farming_2.jpg 85, th_farming_3.jpg 80, th_farming_4.jpg 85, th_farming_1.jpg 80
-12:47:23 automatic images queued: RN-791 1
-12:47:27 SKIP RN-772 not this district's news (its place is in another district: தஞ்சாவூர்)
-12:47:28 SKIP RN-782 held: fact-check problems - numbers not found in the article: 13535871, 447083
+19:27:32 SKIP RN-772 not this district's news (its place is in another district: தஞ்சாவூர்)
+19:27:33 SKIP RN-782 held: fact-check problems - numbers not found in the article: 13535871, 447083
 ::warning title=Held from posting RN-782::held: fact-check problems - numbers not found in the article: 13535871, 447083
-12:47:28 story catch-up off (test run or post_stories false)
-12:47:28 Facebook catch-up trichy: RN-788 still waits (less than 90 min since the last Facebook post)
-12:47:29   youtube upload: trichy: waits (less than 90 min since the last upload)
-12:47:29 4 stories in the queue, ready to post: 2
-12:47:30   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
-12:47:30    RN-772 review= 'Auto' images= 11 spec= 725 pages= ['trichy'] links= '' '' age_h= 21.3 ready= False set_started= True
-12:47:30    RN-775 review= 'Auto' images= 98 spec= 568 pages= ['trichy'] links= '' '' age_h= 16.2 ready= True set_started= True
-12:47:30    RN-782 review= 'Auto' images= 98 spec= 657 pages= ['trichy'] links= '' '' age_h= 8.1 ready= False set_started= True
-12:47:30    RN-791 review= 'Auto' images= 98 spec= 708 pages= ['trichy'] links= '' '' age_h= 0.2 ready= True set_started= True
-12:47:31 publishing quota trichy: 19/50
-12:47:32 instagram duplicate check trichy: 50 recent posts read
-12:47:32    RN-775 skipped: already on Instagram ['trichy']
-12:47:32    RN-791 waits for the 15-minute gap after the last post on ['trichy']
-12:47:32 prebuilding ahead of the set start: ['RN-791']
+19:27:33 story catch-up off (test run or post_stories false)
+19:27:33 Facebook catch-up trichy: RN-788 not posted (only important news on Facebook on this page for now: 5 a day already posted today) - Instagram only
+::error title=POSTING STOPPED ON ALL PAGES::Instagram account error on trichy (code 190/0: Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.) - posting is stopped on EVERY page. Look at the account in the Instagram app first.
