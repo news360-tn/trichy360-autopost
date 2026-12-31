@@ -1,22 +1,20 @@
-06:02:42 SKIP RN-767 not this district's news (its place is in another district: மதுராந்தகம், செங்கல்பட்டு மாவட்டம்)
-06:02:42 SKIP RN-772 not this district's news (its place is in another district: தஞ்சாவூர்)
-06:02:42 SKIP RN-782 held: fact-check problems - numbers not found in the article: 13535871, 447083
+06:07:43 SKIP RN-767 not this district's news (its place is in another district: மதுராந்தகம், செங்கல்பட்டு மாவட்டம்)
+06:07:43 SKIP RN-772 not this district's news (its place is in another district: தஞ்சாவூர்)
+06:07:43 SKIP RN-782 held: fact-check problems - numbers not found in the article: 13535871, 447083
 ::warning title=Held from posting RN-782::held: fact-check problems - numbers not found in the article: 13535871, 447083
-06:02:42 story catch-up off (test run or post_stories false)
-06:02:42 Facebook catch-up trichy: RN-784 still waits (less than 60 min since the last Facebook post (urgent news waits this long too))
-06:02:45   youtube upload: trichy: waits (less than 90 min since the last upload)
-06:02:45 7 stories in the queue, ready to post: 4
-06:02:45   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
-06:02:45    RN-767 review= 'Auto' images= 292 spec= 646 pages= ['trichy'] links= '' '' age_h= 17.4 ready= False set_started= True
-06:02:45    RN-772 review= 'Auto' images= 11 spec= 725 pages= ['trichy'] links= '' '' age_h= 14.6 ready= False set_started= True
-06:02:45    RN-775 review= 'Auto' images= 98 spec= 568 pages= ['trichy'] links= '' '' age_h= 9.4 ready= True set_started= True
-06:02:45    RN-780 review= 'Auto' images= 292 spec= 705 pages= ['trichy'] links= '' '' age_h= 1.4 ready= True set_started= True
-06:02:45    RN-781 review= 'Auto' images= 292 spec= 576 pages= ['trichy'] links= '' '' age_h= 1.4 ready= True set_started= True
-06:02:45    RN-782 review= 'Auto' images= 98 spec= 657 pages= ['trichy'] links= '' '' age_h= 1.4 ready= False set_started= True
-06:02:45    RN-786 review= 'Auto' images= 98 spec= 714 pages= ['trichy'] links= '' '' age_h= 0.4 ready= True set_started= True
-06:02:47 publishing quota trichy: 21/50
-06:02:49 instagram duplicate check trichy: 50 recent posts read
-06:02:49    RN-775 skipped: already on Instagram ['trichy']
-06:02:49    RN-780 waits for the 15-minute gap after the last post on ['trichy']
-06:02:49    RN-786 waits for the 15-minute gap after the last post on ['trichy']
-06:02:49 prebuilding ahead of the set start: ['RN-786']
+06:07:43 story catch-up off (test run or post_stories false)
+06:07:44 Facebook catch-up trichy: RN-784 still waits (less than 60 min since the last Facebook post (urgent news waits this long too))
+06:07:45   youtube upload: trichy: waits (less than 90 min since the last upload)
+06:07:45 6 stories in the queue, ready to post: 3
+06:07:45   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
+06:07:45    RN-767 review= 'Auto' images= 292 spec= 646 pages= ['trichy'] links= '' '' age_h= 17.5 ready= False set_started= True
+06:07:45    RN-772 review= 'Auto' images= 11 spec= 725 pages= ['trichy'] links= '' '' age_h= 14.7 ready= False set_started= True
+06:07:45    RN-775 review= 'Auto' images= 98 spec= 568 pages= ['trichy'] links= '' '' age_h= 9.5 ready= True set_started= True
+06:07:45    RN-780 review= 'Auto' images= 292 spec= 705 pages= ['trichy'] links= '' '' age_h= 1.5 ready= True set_started= True
+06:07:45    RN-782 review= 'Auto' images= 98 spec= 657 pages= ['trichy'] links= '' '' age_h= 1.4 ready= False set_started= True
+06:07:45    RN-786 review= 'Auto' images= 98 spec= 714 pages= ['trichy'] links= '' '' age_h= 0.5 ready= True set_started= True
+06:07:47 publishing quota trichy: 21/50
+06:07:48 instagram duplicate check trichy: 50 recent posts read
+06:07:48    RN-775 skipped: already on Instagram ['trichy']
+06:07:48    RN-780 waits for the 15-minute gap after the last post on ['trichy']
+06:07:48    RN-786 waits: time shape: 3 news already went out in the last hour (06:00-09:00 IST: at most 3 an hour) - it waits
