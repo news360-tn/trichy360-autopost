@@ -123,6 +123,13 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-31 | `e55c380` | A thief's home town does not make a theft our news; the day in a dateline is read |
+| 2026-12-31 | `56716fb` | stories shared / Instagram pause |
+| 2026-12-31 | `545d4a3` | stories shared / Instagram pause |
+| 2026-12-31 | `08d210f` | stories shared / Instagram pause |
+| 2026-12-31 | `25f6fc3` | statewide: news posted |
+| 2026-12-31 | `c3cf63f` | powercut: notices written |
+| 2026-12-31 | `a9679c4` | stories shared / Instagram pause |
 | 2026-12-31 | `e8a4cdf` | Test of the writer's tries no longer depends on the topics learned that day |
 | 2026-12-31 | `778b71f` | news360.tn: the poster pages go out as a reel, 5 seconds a page, music only |
 | 2026-12-31 | `60f3d03` | stories shared / Instagram pause |
@@ -146,11 +153,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-31 | `4afe6a2` | posted RN-789 |
 | 2026-12-31 | `021b8c8` | autofix: corrected held news |
 | 2026-12-31 | `8ff6d26` | stories shared / Instagram pause |
-| 2026-12-31 | `6bc993e` | stories shared / Instagram pause |
-| 2026-12-31 | `8da9db9` | stories shared / Instagram pause |
-| 2026-12-31 | `b1d0e30` | pcpages: power cuts and news posted |
-| 2026-12-31 | `8010902` | stories shared / Instagram pause |
-| 2026-12-31 | `d04c531` | powercut: notices written |
-| 2026-12-31 | `1f718fd` | stories shared / Instagram pause |
-| 2026-12-31 | `efb8f77` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
