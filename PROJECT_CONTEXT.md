@@ -124,6 +124,15 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-31 | `7788863` | A LINK comment gets the full news link as a private message; the reel's voice, end card, caption and first comment say so |
+| 2026-12-31 | `246fa85` | stories shared / Instagram pause |
+| 2026-12-31 | `f4fe79a` | stories shared / Instagram pause |
+| 2026-12-31 | `9fc2897` | statewide: news posted |
+| 2026-12-31 | `d24ec27` | stories shared / Instagram pause |
+| 2026-12-31 | `e331ad9` | powercut: notices written |
+| 2026-12-31 | `e828fd5` | stories shared / Instagram pause |
+| 2026-12-31 | `360e5f8` | stories shared / Instagram pause |
+| 2026-12-31 | `a77ed4a` | stories shared / Instagram pause |
 | 2026-12-31 | `136a708` | Check whether a page may answer a LINK comment with a message (nothing is sent) |
 | 2026-12-31 | `56f7301` | A second paper's report is stopped, a day word keeps its own date, a scheme's age stays, a leader is no town |
 | 2026-12-31 | `edc399b` | stories shared / Instagram pause |
@@ -145,13 +154,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-31 | `8743ba1` | autofix: corrected held news |
 | 2026-12-31 | `4ef26ac` | stories shared / Instagram pause |
 | 2026-12-31 | `e55c380` | A thief's home town does not make a theft our news; the day in a dateline is read |
-| 2026-12-31 | `56716fb` | stories shared / Instagram pause |
-| 2026-12-31 | `545d4a3` | stories shared / Instagram pause |
-| 2026-12-31 | `08d210f` | stories shared / Instagram pause |
-| 2026-12-31 | `25f6fc3` | statewide: news posted |
-| 2026-12-31 | `c3cf63f` | powercut: notices written |
-| 2026-12-31 | `a9679c4` | stories shared / Instagram pause |
-| 2026-12-31 | `e8a4cdf` | Test of the writer's tries no longer depends on the topics learned that day |
-| 2026-12-31 | `778b71f` | news360.tn: the poster pages go out as a reel, 5 seconds a page, music only |
-| 2026-12-31 | `60f3d03` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
