@@ -42,14 +42,6 @@
  {
   "at": "2026-12-12T17:19:18+00:00",
   "platform": "Facebook",
-  "page": "trichy",
-  "story": "RN-4",
-  "error": "Facebook down",
-  "next_try": "2026-12-12T17:19:18+00:00"
- },
- {
-  "at": "2026-12-12T17:19:18+00:00",
-  "platform": "Facebook",
   "page": "t",
   "story": "RN-1",
   "error": "page limited by Facebook (paused): Facebook video_reels: 400 368/1390008 We limit how often you can post",
@@ -2398,5 +2390,13 @@
   "story": "RN-774",
   "error": "Fact check: could not correct fact-check: The article states that the Tamilaga Vettri Kazhagam (TVK) party is in power, which is a significant factual error as the article does not mention this and it contradicts the current political reality of the state.",
   "next_try": "2026-12-30T11:34:40+00:00"
+ },
+ {
+  "at": "2026-12-31T13:57:36+00:00",
+  "platform": "YouTube",
+  "page": "trichy",
+  "story": "",
+  "error": "Instagram me: {'message': 'Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.', 'type': 'OAuthException', 'code': 190, 'error_subcode': 0, 'fbtrace_id': 'AYdbj1pzOkDKwS4Ma6_3_TH'}",
+  "next_try": "2026-12-31T14:07:36+00:00"
  }
 ]
