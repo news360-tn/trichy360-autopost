@@ -762,6 +762,19 @@ def post_instagram(key, path, cap):
     return mid, link
 
 
+def link_record(rec, mid, row):
+    """owner 31 Dec: the post's media id and, when it offers its article by private message, "lk" + the official site (poster/linkdm.py). Never raises"""
+    try:
+        import post
+        rec["media_id"] = str(mid or "")
+        if post.link_ask(row):
+            rec["lk"] = 1
+            if post.official_site(row):
+                rec["apply"] = post.official_site(row)
+    except Exception as e:
+        log("link record skipped:", str(e)[:120])
+
+
 def first_comment(key, mid, row):
     """the page's own first comment under a news reel (post.source_comment). Never raises: the reel is posted already"""
     try:

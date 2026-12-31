@@ -557,7 +557,7 @@ def fb_caption(cap, page_tag, tags=None, short=False, tamil_tag=""):
         if l.strip().startswith("🔎"):      # owner 26 Nov: the keyword line stays LAST, after the hashtags
             kw_line = l.strip()
             continue
-        if l.strip().startswith(("🔗", "📝 Apply:")):      # owner 26 Dec: the link lines of the Instagram caption
+        if l.strip().startswith(("🔗", "📩", "📝 Apply:")):      # owner 26 Dec: the link lines of the Instagram caption
             continue
         l = re.sub(r"\s*:?\s*https?://\S+", "", l)      # owner 24 Nov: no outside link in the Facebook post text (Facebook shows such posts to far
         #                                                fewer people) - the article link is in the first comment; "📰 Source: <paper> (<date>)" stays

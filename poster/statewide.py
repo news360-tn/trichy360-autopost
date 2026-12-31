@@ -526,6 +526,7 @@ def run(c=None, dry=None, now=None):
             pcpages.save_state(key, st)
             return 0
         rec["ig"] = link or mid
+        pcpages.link_record(rec, mid, row)      # owner 31 Dec
         st.setdefault("news", []).append(rec)
         pcpages.save_state(key, st)
         log(f"statewide: posted {rec['ig']}")

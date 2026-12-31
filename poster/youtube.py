@@ -132,6 +132,7 @@ def details(m, page, uname):
     for kwd in [w.strip() for w in kw_line.lstrip("🔎").split(",") if w.strip()][:6]:
         if len(kwd) <= 30 and kwd not in tags:
             tags.append(kwd)
+    body = [x for x in body if not x.startswith("📩")]      # owner 31 Dec: LINK -> private message is Instagram only; YouTube keeps the link itself
     src = next((x for x in body if x.startswith("📰 Source")), "")
     link = next((x for x in body if x.startswith("🔗")), "")      # owner 26 Dec: the link stands on its own line under the source
     body = [x for x in body if x not in (src, link)]

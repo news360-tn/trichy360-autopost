@@ -1035,6 +1035,7 @@ def run_news(key, p, c=None, dry=None, now=None, st=None):
         try:
             mid, link = post_poster(key, jpgs, cap) if jpgs else pcpages.post_instagram(key, mp4, cap)
             rec["ig"] = link or mid
+            pcpages.link_record(rec, mid, row)      # owner 31 Dec: what a viewer who comments LINK gets (poster/linkdm.py)
             log(f"{key}: news posted to Instagram {rec['ig']}")
             pcpages.first_comment(key, mid, row)      # owner 26 Dec: source, date, link and the line for its kind of news
         except Exception as e:

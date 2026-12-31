@@ -141,6 +141,21 @@ jobs:
           git config user.name "news360-bot"; git config user.email "news360-bot@users.noreply.github.com"
           git add -f poster/fb_posted && git commit -qm "facebook retry" || true
           bash tools/push_state.sh || true
+      - name: LINK comments - one private message with the news link (owner 31 Dec; counts only in this public log; never stops this run)
+        if: always() && env.BRIDGE_URL != '' && env.DRY_RUN == ''
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          IG_TOKEN_MADURAI: ${{ secrets.IG_TOKEN_MADURAI }}
+          IG_TOKEN_RANIPET: ${{ secrets.IG_TOKEN_RANIPET }}
+          IG_TOKEN_KALLAKURICHI: ${{ secrets.IG_TOKEN_KALLAKURICHI }}
+          IG_TOKEN_NEWS360TN: ${{ secrets.IG_TOKEN_NEWS360TN }}
+        run: |
+          pip install -q requests==2.32.5 pillow==11.3.0
+          timeout 240 python poster/linkdm.py trichy madurai ranipet kallakurichi news360tn || true
+          [ -d poster/linkdm_state ] || exit 0
+          git config user.name "news360-bot"; git config user.email "news360-bot@users.noreply.github.com"
+          git add -f poster/linkdm_state && { git diff --cached --quiet || git commit -qm "link messages"; } && bash tools/push_state.sh || true
       - name: Watchdog - restart an overdue collection or writer (GitHub sometimes skips scheduled runs)
         if: always() && github.event_name == 'schedule' && env.BRIDGE_URL != ''
         timeout-minutes: 2

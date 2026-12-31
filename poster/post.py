@@ -1693,6 +1693,10 @@ def with_source(cap, row):
             src_full = sourcelink.site_name(src)
         if src_full:
             block = apply + ([""] if apply else []) + [f"📰 Source: {src_full}"] + ([f"🔗 {sourcelink.shown(src)}"] if src.startswith("http") else [])
+        if CONFIG.get("link_ask"):      # owner 31 Dec: no public article link; LINK -> private message
+            block = [l for l in block if not l.startswith("🔗")]
+            if link_ask(row) and LINK_LINE not in cap:
+                block = [LINK_LINE, ""] + block
     if not block:
         return "\n".join(lines)
     i = next((n for n, l in enumerate(lines) if l.strip().startswith("#")), len(lines))
@@ -1822,7 +1826,7 @@ def fit_caption(cap, limit=CAPTION_LIMIT):
     lines = cap.split("\n")
     j = next((i for i, l in enumerate(lines) if l.strip().startswith("#")), len(lines))      # the hashtags and everything after stay
     while j > 0 and (not lines[j - 1].strip() or (re.search(r"[A-Za-z]{3,}", lines[j - 1]) and not re.search(r"[\u0B80-\u0BFF]", lines[j - 1]))
-                     or lines[j - 1].startswith(("\u2696\uFE0F", "\U0001F499", "📰 Source:", "🔗", "📝 Apply:")) or lines[j - 1] == AI_LINE):
+                     or lines[j - 1].startswith(("\u2696\uFE0F", "\U0001F499", "📰 Source:", "🔗", "📩", "📝 Apply:")) or lines[j - 1] == AI_LINE):
         j -= 1      # the English search line and the legal lines (owner 16 Dec, research_free/legal.py) just above the hashtags stay too
     body = "\n".join(lines[:j]).rstrip()
     tail = "\n".join(lines[j:]).strip("\n")
@@ -2350,7 +2354,7 @@ def reel_spec(row, spec, images):
             "mini": fix_relative_days((row.get("headline_ta") or "").strip(), written, cut=is_power_cut(row)), "source": source_credit(row)[0], "source_full": source_credit(row)[1],
             "kind": comment_kind(row)["kind"], "dm_box": is_sensitive(comment_kind(row)), "mourn": mourns(row),      # owner 26 Dec: the end card (reel/reel4.py)
             "source_url": str(row.get("source") or "").strip(),      # owner 14 Dec: reel/source360.py names the paper of any source site
-            "images": [str(p) for p in images], "sentences": sents, "outro": {"say": last},
+            "images": [str(p) for p in images], "sentences": sents, "outro": {"say": last}, "link_say": LINK_SAY if link_ask(row) else "",      # owner 31 Dec
             "scenes": [{"caption": x["caption"]} for x in sents] + [{"caption": last}]}
 
 
@@ -2986,6 +2990,39 @@ def same_news_this_run(a, b):
     return False
 
 
+# owner 31 Dec (viewers write every day "why did you name him"): the public article link is gone from the caption and the first comment; who wants the full
+# report comments LINK and gets it as a private message (poster/linkdm.py, config "link_ask"). The caption, the first comment, the reel's voice (before the
+# follow line) and its end card say so.
+LINK_LINE = "📩 இந்த நியூஸோட Full Details வேணுமா? LINK என்று Comment பண்ணுங்க, DM-ல் அனுப்புறோம்."
+LINK_SAY = "முழு விவரம் வேணுமா? லிங்க் என்று கமெண்ட் பண்ணுங்க, டைரக்ட் மெசேஜில் அனுப்புறோம்."
+LINK_EXTRA_S = 6.5      # the spoken line's own seconds: the news keeps its 45 s
+_SUICIDE = re.compile(r"தற்கொலை|உயிரை\s*மாய்|விபரீத\s*முடிவு|தூக்கிட்|தூக்கில்|விஷம்\s*(?:குடி|அருந்)|தீக்குளி")
+_CHILD = re.compile(r"சிறுமி|சிறுவன்|சிறுவர்|குழந்தை|பள்ளி\s*மாணவ|\bminor\b", re.I)
+
+
+def link_ask(row):
+    """this news offers its article by private message: every news with a source link - never a power cut (everything is in the post), a sexual offence,
+    a suicide, or a sad / crime news about a child (the paper's report can carry what we never show)"""
+    if not CONFIG.get("link_ask") or not re.fullmatch(r"https?://\S+", str((row or {}).get("source") or "").strip()):
+        return False
+    k = comment_kind(row)
+    text = f"{row.get('headline_ta') or ''} {row.get('headline_en') or ''}"
+    return not (k["kind"] == "power_cut" or _SEXUAL.search(text) or _SUICIDE.search(text) or (_CHILD.search(text) and is_sensitive(k)))
+
+
+_SITE = re.compile(r"(?<![\w@.-])(?:https?://)?((?:[a-z0-9-]+\.)+(?:gov|nic|ac|edu|res)\.in(?:/[^\s,)]*)?|(?:[a-z0-9-]+\.)*(?:indianrailways|ibps|sbi)\.(?:gov\.)?(?:in|co\.in))", re.I)
+
+
+def official_site(row):
+    """the official website a job, exam or scheme news names ('' = none): it goes into the private message too"""
+    text = str(row.get("caption") or "") + "\n" + str(row.get("reel_script") or "")
+    m = re.search(r"📝 Apply:\s*(https?://\S+)", text)
+    if m:
+        return m.group(1)
+    m = _SITE.search(text)
+    return "https://" + m.group(1).rstrip(".") if m else ""
+
+
 def is_sensitive(k):
     """owner 23 Dec: a death / accident with people, crime, court, sexual-offence, missing-person or politics news (comment_kind)"""
     return k.get("kind") != "power_cut" and (k.get("kind") in SENSITIVE_KINDS or bool(k.get("needs_link")))
@@ -3017,10 +3054,13 @@ def purpose_line(row, k):
     return line
 
 
-def source_comment(row):
+def source_comment(row, link_shown=None):
     """the first comment for this news: the paper, the news date, the article link, the line for its kind of news and - on sensitive news
     only - how to ask for a correction / update / removal. '' = none: a power cut, or the source is not known. An unknown date or
-    link leaves its line out."""
+    link leaves its line out. owner 31 Dec (config link_ask): the LINK line instead of the article link; link_shown=True = with the link (YouTube, Facebook:
+    no private message is sent there)"""
+    if link_shown is None:
+        link_shown = not CONFIG.get("link_ask")
     link = str(row.get("source") or "").strip()
     link = link if re.fullmatch(r"https?://\S+", link) else ""
     import sourcelink      # owner 11 Dec: an unknown paper by its site name; a 'news in a few lines' page is marked
@@ -3031,6 +3071,8 @@ def source_comment(row):
     parts = SOURCE_COMMENT.format(paper=paper, date=news_day(row), link=sourcelink.shown(link), purpose=purpose_line(row, k))
     if is_sensitive(k):
         parts += "\n\n" + COMMENT_DM
+    if not link_shown:
+        parts = re.sub(r"(?m)^🔗[^\n]*$", LINK_LINE if link_ask(row) else "", parts, count=1)
     msg = re.sub(r"\n{3,}", "\n\n", "\n".join(l for l in parts.split("\n") if l.strip() not in ("📅 Date:", "🔗")))
     if len(msg) > COMMENT_MAX:      # a very long link: the paper's name is kept, the link left out
         msg = re.sub(r"\n🔗[^\n]*\n", "", msg)
@@ -3042,7 +3084,7 @@ def is_source_comment(text):
     t = str(text or "").lstrip()
     if t.startswith("📰 News Source:"):
         return "DM மூலம் தெரிவிக்கலாம்" in t or "DM செய்யுங்கள்" in t
-    return t.startswith("📰 Source:") and any(x in t for x in ("📅 Date:", "🔗", "ஒரே DM-ல்"))
+    return t.startswith("📰 Source:") and any(x in t for x in ("📅 Date:", "🔗", "📩", "ஒரே DM-ல்"))
 
 
 def link_hold(row):
@@ -3088,6 +3130,10 @@ def record_posted(sid, row, link, kind="reel", media_id="", caption=""):
         if kind == "poster" and LAST_DESIGN.get("story") == str(sid):
             rec["design"] = LAST_DESIGN["design"]
         rec["media_id"] = str(media_id or "")      # owner 25 Nov: YouTube finds the source comment of this post by it
+        if row and link_ask(row):      # owner 31 Dec: what a viewer who comments LINK gets (poster/linkdm.py)
+            rec["source"] = str(row.get("source")).strip()
+            if official_site(row):
+                rec["apply"] = official_site(row)
         if kind == "reel" and LAST_REEL_META and LAST_REEL_META.get("story") == sid:      # never another story's numbers      # owner 26 Nov (views test): which voice / length this reel had
             rec["variant"] = dict(LAST_REEL_META, test=views_test_on())
         if combined_mode():      # owner 25 Nov: one e-mail with the Instagram, Facebook and YouTube links (poster/combined_email.py)
@@ -3134,7 +3180,7 @@ def first_comment(token, media_id, sid, row):
         if not msg:
             log("no first comment: a power cut, or its source is not known", sid)
             return
-        remember_comment(media_id, msg)      # owner 25 Nov: the same source text goes on YouTube
+        remember_comment(media_id, source_comment(row, link_shown=True))      # owner 25 Nov: the same source text goes on YouTube (31 Dec: with its link)
         for attempt in (1, 2):
             try:
                 ig("POST", f"{media_id}/comments", token, message=msg)
@@ -4348,14 +4394,15 @@ def run_story_page(row, page):
                 for shrink in range(4):      # owner 28 Oct: too long -> the script is shortened automatically, the story is never held for length
                     mp4 = render_reel(row, spec, images, work, voice_file)
                     pc_ = is_power_cut(row) or bool(CUT_WORDS.search(" ".join(str(row.get(k) or "") for k in ("headline_ta", "headline_en", "category"))))
-                    probs = verify.check_reel(mp4, [x["say"] for x in rs["sentences"]] + [rs["outro"]["say"]], REEL_MAX_S)      # owner 22 Dec: every reel, a power cut too, 45 s at most
+                    max_ = REEL_MAX_S + (LINK_EXTRA_S if rs.get("link_say") else 0)      # owner 31 Dec: the LINK line has its own seconds
+                    probs = verify.check_reel(mp4, [x["say"] for x in rs["sentences"]] + [rs["outro"]["say"]], max_)      # owner 22 Dec: every reel, a power cut too, 45 s at most
                     dur = verify.reel_duration(mp4)
-                    if pc_ or not (probs and dur > REEL_MAX_S and not voice_file and all(f"outside 10-{REEL_MAX_S:.0f}" in p for p in probs)):
+                    if pc_ or not (probs and dur > REEL_MAX_S and not voice_file and all(f"outside 10-{max_:.0f}" in p for p in probs)):
                         break      # a power cut never loses a sentence: reel/reel4.py reads its lead areas, the screen panel and the caption keep every area
-                    shorter, dropped = shorten_script_detail(row.get("reel_script") or "", (REEL_MAX_S - 4.0) / dur)
+                    shorter, dropped = shorten_script_detail(row.get("reel_script") or "", (max_ - 4.0) / dur)
                     if shorter == row.get("reel_script"):
                         break
-                    log(f"reel {dur:.1f}s is longer than {REEL_MAX_S:.0f} s: script shortened from {len(row.get('reel_script') or '')} to {len(shorter)} characters")
+                    log(f"reel {dur:.1f}s is longer than {max_:.0f} s: script shortened from {len(row.get('reel_script') or '')} to {len(shorter)} characters")
                     for x in dropped:
                         log("   sentence moved to the caption only:", x[:120])
                     caption = add_to_caption(caption, dropped)      # owner 2 Nov: every fact stays available (the caption has the full news)
@@ -4364,7 +4411,7 @@ def run_story_page(row, page):
                     checks.append(f"reel script shortened automatically (was {dur:.0f} s)")
                 if probs:
                     return fail(row, "reel", "Reel check failed: " + "; ".join(probs))
-                checks.append(f"reel 1080x1920, 10-{REEL_MAX_S:.0f} s, voice present and fully pronounceable")
+                checks.append(f"reel 1080x1920, 10-{max_:.0f} s, voice present and fully pronounceable")
                 cov = mp4.with_name(mp4.stem + "_cover.jpg")
                 reel_cover = cov if cov.exists() else None
                 if not reel_cover:
@@ -4813,7 +4860,7 @@ def share_facebook(sid, kind, media, caption, dry=False, row=None, ig_media=""):
     try:
         import facebook
         src = str((row or {}).get("source") or "").strip()
-        com = source_comment(row) if row and CONFIG.get("first_comment", False) else ""      # owner 20 Nov: the Instagram first comment
+        com = source_comment(row, link_shown=True) if row and CONFIG.get("first_comment", False) else ""      # owner 20 Nov: the Instagram first comment
         return facebook.share(PAGE, sid, kind, media, caption, TAG, dry=dry, rank=fb_rank(row) if row else None,
                               source_link=src if src.startswith("http") else "", comment=com, ig_media=ig_media,
                               filed=filed_at(row) if row else None)

@@ -105,6 +105,14 @@ def end_ask(spec):
     return "📌 Save • தேவைப்படுவோருக்கு Share"
 
 
+def link_box(spec):
+    """owner 31 Dec: the end card's LINK line - full details by private message (poster/linkdm.py); '' = this news does not offer it"""
+    if not (spec or {}).get("link_say"):
+        return ""
+    sad = "<i>🙏 ஆழ்ந்த இரங்கல்</i>" if spec.get("mourn") else ""
+    return f'{sad}<div class="lk"><span>📩 இந்த நியூஸோட<br>Full Details வேணுமா?</span><b><u>LINK</u> என்று<br>Comment பண்ணுங்க</b></div>'
+
+
 def end_box(spec):
     """owner 26 Dec: how to ask for a correction / update / removal - a small box on the END card of sensitive news only (post.is_sensitive),
     never on the news pages, never on a power cut"""
@@ -724,7 +732,7 @@ def build_html(spec, shots, sents, caps, hook_end, end_t, total, page):
 {cards}
 {summary}
 <div id="cap">{cap_html}</div>
-<div id="end"><img src="{logo}"><div class="e1">{E(page['tagline'])}</div><div class="e2">FOLLOW @{page['handle']}</div><div class="e4">{E(end_ask(spec))}</div><div class="e3">{E(spec.get('location',''))}</div>{end_box(spec)}</div>
+<div id="end"{' class="lnk"' if spec.get("link_say") else ''}><img src="{logo}">{link_box(spec)}<div class="e1">{E(page['tagline'])}</div><div class="e2">FOLLOW @{page['handle']}</div>{'' if spec.get("link_say") else f'<div class="e4">{E(end_ask(spec))}</div>'}<div class="e3">{E(spec.get('location',''))}</div>{end_box(spec)}</div>
 <script>
 const D={data};
 const cl=x=>Math.max(0,Math.min(1,x)), ease=x=>1-Math.pow(1-x,3), back=x=>{{const c=1.70158,c3=c+1;return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2)}};
@@ -1060,6 +1068,7 @@ def cut_box(spec, sents):
     return ", ".join(f"{n} துணை மின் நிலையம்" for n in names)
 
 
+LINK_S = 6.5      # owner 31 Dec: the spoken LINK line on the end card (poster/post.py LINK_SAY)
 HARD_MAX_S = 45.0      # owner 22 Dec: EVERY reel (news and power cut) is 45 s at most - config "reel_hard_max_seconds" may only lower it
 HOOK_GAP = 0.3      # owner 22 Dec (audio audit: the 0.55 s pause after the one-line story pushed fact 2 to 5.4 s, past the 5 s hook) - a short beat
 
@@ -1076,7 +1085,7 @@ def max_seconds(spec=None):
     if spec:
         if is_cut_news(spec):      # the page's own power-cut test (poster/freshness.py)
             limit = float((cfg.get("power_cut") or {}).get("max_seconds") or limit)
-    return min(limit, hard)
+    return min(limit, hard) + (LINK_S if (spec or {}).get("link_say") else 0)      # owner 31 Dec: the LINK line has its own seconds
 
 
 # ---- owner 22 Dec: power cut = every area on screen in a paged panel (never a ticker the Instagram caption covers), the voice reads
@@ -1430,6 +1439,8 @@ def main(spec_path, out_mp4, page_key="trichy"):
         t += d + (V3.PAUSE if i == len(texts) - 2 else (HOOK_GAP if i == 0 else gap))      # a beat after the one-line story, then the full news
     total = round(ends[-1] + 0.35, 3)      # owner 13 Dec: the reel ends 0.35 s after the follow line
     end_t = round(max(ends[-2] + 0.12, total - end_card_s()), 3)      # the end card at most end_card_s (1.8 s); the follow line may start before it
+    if spec.get("link_say"):      # owner 31 Dec: the end card shows the LINK line while it is spoken
+        end_t = round(ends[-2] + 0.12, 3)
     return _main_rest(spec, sents, texts, starts, ends, total, end_t, work, out_mp4, names, page_key)
 
 
@@ -1488,6 +1499,22 @@ def cut_voice(spec, vs):
 
 
 def speak(work, spec, texts):
+    """the voice lines; owner 31 Dec: on a news that offers its article by private message ("link_say") the LINK line is spoken before the follow line and
+    both are one wav - the end card is on screen while they are heard"""
+    say = str((spec or {}).get("link_say") or "").strip()
+    if not say:
+        return _speak(work, spec, texts)
+    n = len(texts)
+    _speak(work, spec, texts[:-1] + [say, texts[-1]])
+    a, b, tmp = work / f"line{n - 1}.wav", work / f"line{n}.wav", work / "link_follow.wav"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(a), "-i", str(b), "-filter_complex",
+                    "[0:a]aresample=22050,aformat=channel_layouts=mono,apad=pad_dur=0.25[x];[1:a]aresample=22050,aformat=channel_layouts=mono[y];[x][y]concat=n=2:v=0:a=1[o]",
+                    "-map", "[o]", "-ar", "22050", "-ac", "1", str(tmp)], check=True)
+    tmp.replace(a)
+    b.unlink()
+
+
+def _speak(work, spec, texts):
     """the voice lines line0.wav ... (Google Chirp inside the free allowance, else edge-tts, else the local voice) + the English outro"""
     if True:
         vs, _ = pick_voice(spec)      # always Valluvar (free)

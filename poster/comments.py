@@ -16,6 +16,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "research_free"))
 import post      # noqa: E402
+import linkdm
 
 DAYS = int(os.environ.get("COMMENT_DAYS", "60") or 60)      # owner 11 Nov: the old comments never answered are offered too, not only new ones
 MAX_PER_RUN = int(os.environ.get("COMMENT_MAX", "20") or 20)      # one Google Form holds up to 20 comments
@@ -85,6 +86,8 @@ def run(page):
             read += 1
             if str(cm.get("id")) in seen or not (cm.get("text") or "").strip() or (cm.get("username") or "") == own:
                 continue
+            if linkdm.asks(cm.get("text")):
+                continue      # owner 31 Dec: LINK is answered by poster/linkdm.py with a private message
             if post.is_source_comment(cm.get("text")):
                 continue      # owner 19 Nov: the page's own automatic source comment - never a viewer's comment, never e-mailed
             if any((x.get("username") or "") == own for x in ((cm.get("replies") or {}).get("data") or [])):

@@ -1,24 +1,51 @@
-name: link messages (check)
-# owner 31 Dec: LINK comment -> one private message with the news link (poster/linkdm.py). This job only asks Instagram what the page's token may do;
-# nothing is sent and no comment or message is printed.
+name: link messages (by hand)
+# owner 31 Dec: LINK comment -> one private message with the news link (poster/linkdm.py). This job checks / counts / answers by hand;
+# the regular answers are sent by the 5-minute check. No comment, name or message is printed (the logs are public).
 on:
   workflow_dispatch:
     inputs:
       pages: {description: "pages, space separated", required: true}
+      mode:
+        description: "check = permissions only; count = how many LINK comments wait; answer = send the messages"
+        type: choice
+        options: [check, count, answer]
+        default: check
 permissions:
-  contents: read
+  contents: write
+concurrency:
+  group: linkdm
+  cancel-in-progress: false
 env:
   BRIDGE_URL: ${{ secrets.BRIDGE_URL }}
   BRIDGE_KEY: ${{ secrets.BRIDGE_KEY }}
+  IG_TOKEN_MADURAI: ${{ secrets.IG_TOKEN_MADURAI }}
+  IG_TOKEN_RANIPET: ${{ secrets.IG_TOKEN_RANIPET }}
+  IG_TOKEN_KALLAKURICHI: ${{ secrets.IG_TOKEN_KALLAKURICHI }}
+  IG_TOKEN_NEWS360TN: ${{ secrets.IG_TOKEN_NEWS360TN }}
 jobs:
-  check:
+  run:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
+        with: {ref: main}
       - uses: actions/setup-python@v6
         with: {python-version: "3.11"}
       - run: pip install -q requests==2.32.5 pillow==11.3.0
       - env:
           IN_PAGES: ${{ inputs.pages }}
-        run: read -ra pages <<< "$IN_PAGES"; python poster/linkdm.py --check "${pages[@]}"
+          IN_MODE: ${{ inputs.mode }}
+        run: |
+          read -ra pages <<< "$IN_PAGES"
+          case "$IN_MODE" in check|count) python poster/linkdm.py "--$IN_MODE" "${pages[@]}";; answer) python poster/linkdm.py "${pages[@]}";; esac
+      - name: Save which comments are answered
+        if: always() && inputs.mode == 'answer'
+        run: |
+          [ -d poster/linkdm_state ] || exit 0
+          git config user.name "news360-bot"; git config user.email "news360-bot@users.noreply.github.com"
+          git add -f poster/linkdm_state && git commit -qm "link messages" || true
+          bash tools/push_state.sh || true
+      - name: Fail if the state was not saved
+        if: always() && env.STATE_NOT_SAVED != ''
+        run: |
+          echo "::error::state not saved - another run kept saving at the same time. Files: $STATE_NOT_SAVED"; exit 1

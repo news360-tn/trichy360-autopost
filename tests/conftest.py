@@ -53,3 +53,5 @@ def _media_host_state(monkeypatch, tmp_path, request):
         monkeypatch.setattr(mod, "AUTOIMG_DIR", tmp_path / "_autoimg", raising=False)
         if "test_double_and_date_31dec" not in request.module.__name__:      # owner 31 Dec: a test's story number may be the one of a real saved text
             monkeypatch.setattr(mod, "checked_text", lambda row, page: row, raising=False)
+        if "test_link_dm_31dec" not in request.module.__name__ and hasattr(mod, "CONFIG"):      # owner 31 Dec: the older tests check the public link line
+            monkeypatch.setitem(mod.CONFIG, "link_ask", False)

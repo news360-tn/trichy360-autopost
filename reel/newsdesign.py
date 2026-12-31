@@ -113,6 +113,13 @@ body::before{content:"";position:absolute;left:0;right:0;top:164px;height:208px;
 #end .e3{color:#D7191F;font-size:48px;font-weight:800}
 #end .dis{display:flex;flex-direction:column;gap:6px;align-items:center;max-width:800px;margin-top:14px;background:#fff;border:3px solid #D7191F;border-radius:14px;padding:16px 34px 10px;font-size:36px;font-weight:700;line-height:1.35;color:#0A0A0A;white-space:nowrap}
 #end .dis b{color:#D7191F;font-weight:800}
+/* owner 31 Dec: comment LINK -> the full report by private message */
+#end.lnk{gap:24px}#end.lnk img{width:170px;height:170px}#end.lnk .e1{font-size:52px}#end.lnk .e2{font-size:48px;padding:14px 38px 8px}#end.lnk .e3{font-size:42px}
+#end i{font-style:normal;font-size:46px;font-weight:800;color:#0A0A0A}
+#end .lk{display:flex;flex-direction:column;width:800px;border-radius:18px;overflow:hidden;border:5px solid #0A0A0A;font-weight:800;line-height:1.3}
+#end .lk span{background:#fff;color:#0A0A0A;font-size:58px;padding:22px 20px 12px}
+#end .lk b{background:#FFD233;color:#0A0A0A;font-size:70px;font-weight:800;padding:22px 20px 12px}
+#end .lk u{text-decoration:none;background:#D7191F;color:#fff;border-radius:10px;padding:6px 22px 0;margin-right:6px}
 #ckend .tk line{stroke:#D7191F !important}#ckend .pr{stroke:#D7191F !important;filter:none !important}#ckend .tr{stroke:rgba(215,25,31,.25) !important}
 
 /* the chip above the headline: BREAKING NEWS, or the kind of news */
