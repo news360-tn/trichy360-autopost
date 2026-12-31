@@ -67,7 +67,7 @@ jobs:
           pip install -q opencv-contrib-python-headless==4.10.0.84 pillow-avif-plugin==1.4.6 || echo 'photo tools not installed'
       - name: Find new power-cut notices
         run: |
-          mkdir -p research_free/results
+          mkdir -p research_free/results; touch research_free/results/powercut_urls.txt      # posting stopped = nothing is looked for: an empty list, not a red run
           set -o pipefail
           python -u research_free/powercut.py find 2>&1 | tee research_free/results/powercut.log
           echo "N=$(grep -c . research_free/results/powercut_urls.txt || true)" >> "$GITHUB_ENV"
