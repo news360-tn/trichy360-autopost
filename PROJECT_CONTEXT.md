@@ -122,34 +122,34 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-30 | `1a89780` | Cinema news only when it happens in our district; a reel of Madurai, Ranipet or Kallakurichi without a new picture takes the ready ones of the library |
-| 2026-12-30 | `f9834f8` | stories shared / Instagram pause |
-| 2026-12-30 | `0248b1b` | powercut: notices written |
-| 2026-12-30 | `14dc8c7` | stories shared / Instagram pause |
-| 2026-12-30 | `bd179d3` | stories shared / Instagram pause |
-| 2026-12-30 | `a26768e` | Website: the backfill sends only posted news the site does not have, without news of another district |
-| 2026-12-30 | `132f1c3` | stories shared / Instagram pause |
-| 2026-12-30 | `73db98e` | autofix: corrected held news |
-| 2026-12-30 | `f3fff70` | stories shared / Instagram pause |
-| 2026-12-30 | `bb734b0` | facebook RN-773 |
-| 2026-12-30 | `3273b97` | posted RN-773 |
-| 2026-12-30 | `b21efa0` | stories shared / Instagram pause |
-| 2026-12-30 | `b6765bd` | pcpages: power cuts and news posted |
-| 2026-12-30 | `af9c583` | stories shared / Instagram pause |
-| 2026-12-30 | `cb98d3f` | powercut: notices written |
-| 2026-12-30 | `d00a2bf` | statewide: news posted |
-| 2026-12-30 | `cdf8485` | posted RN-773 |
-| 2026-12-30 | `ee1443a` | A town name that exists twice is read by its article; a news our own check refuses never stops the page; the fact check uses only the article |
-| 2026-12-30 | `2599033` | stories shared / Instagram pause |
-| 2026-12-30 | `2b45cb8` | autofix: corrected held news |
-| 2026-12-30 | `0103a97` | posted RN-774 |
-| 2026-12-30 | `5fa7234` | stories shared / Instagram pause |
-| 2026-12-30 | `dbad72d` | stories shared / Instagram pause |
-| 2026-12-30 | `6116f85` | stories shared / Instagram pause |
-| 2026-12-30 | `39916c4` | posting error noted RN-774 |
-| 2026-12-30 | `970de17` | stories shared / Instagram pause |
-| 2026-12-30 | `c6704e5` | powercut: notices written |
-| 2026-12-30 | `10ff42b` | news360.tn: a notice that holds for every district stays, also when a district reporter sent it |
-| 2026-12-30 | `b9ae0d3` | stories shared / Instagram pause |
-| 2026-12-30 | `e77022e` | pcpages: power cuts and news posted |
+| 2026-12-31 | `778b71f` | news360.tn: the poster pages go out as a reel, 5 seconds a page, music only |
+| 2026-12-31 | `60f3d03` | stories shared / Instagram pause |
+| 2026-12-31 | `1ef5079` | stories shared / Instagram pause |
+| 2026-12-31 | `72339ee` | pcpages: power cuts and news posted |
+| 2026-12-31 | `294c67b` | stories shared / Instagram pause |
+| 2026-12-31 | `23e83b4` | autofix: corrected held news |
+| 2026-12-31 | `44d9038` | stories shared / Instagram pause |
+| 2026-12-31 | `e6886c2` | stories shared / Instagram pause |
+| 2026-12-31 | `8ade754` | powercut: notices written |
+| 2026-12-31 | `ddcc5f9` | stories shared / Instagram pause |
+| 2026-12-31 | `0c0a0bc` | stories shared / Instagram pause |
+| 2026-12-31 | `d58b67b` | stories shared / Instagram pause |
+| 2026-12-31 | `b5b3a02` | stories shared / Instagram pause |
+| 2026-12-31 | `49e1e69` | statewide: news posted |
+| 2026-12-31 | `516ce9a` | stories shared / Instagram pause |
+| 2026-12-31 | `c137299` | stories shared / Instagram pause |
+| 2026-12-31 | `4b78b77` | powercut: notices written |
+| 2026-12-31 | `a5fbb3d` | goldrate posted |
+| 2026-12-31 | `b7f966a` | stories shared / Instagram pause |
+| 2026-12-31 | `4afe6a2` | posted RN-789 |
+| 2026-12-31 | `021b8c8` | autofix: corrected held news |
+| 2026-12-31 | `8ff6d26` | stories shared / Instagram pause |
+| 2026-12-31 | `6bc993e` | stories shared / Instagram pause |
+| 2026-12-31 | `8da9db9` | stories shared / Instagram pause |
+| 2026-12-31 | `b1d0e30` | pcpages: power cuts and news posted |
+| 2026-12-31 | `8010902` | stories shared / Instagram pause |
+| 2026-12-31 | `d04c531` | powercut: notices written |
+| 2026-12-31 | `1f718fd` | stories shared / Instagram pause |
+| 2026-12-31 | `efb8f77` | stories shared / Instagram pause |
+| 2026-12-31 | `435555d` | powercut: notices written |
 <!-- recent-changes:end -->
