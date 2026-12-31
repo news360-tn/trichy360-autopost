@@ -74,7 +74,8 @@
    "alts": [
     "https://www.dinakaran.com/district/tiruchirappalli/trichy-311226-1"
    ],
-   "listed_at": "2026-12-31T08:33:55.144844+05:30"
+   "listed_at": "2026-12-31T08:33:55.144844+05:30",
+   "picked_at": "2026-12-31T08:36:02.183059+05:30"
   },
   "C8b23115": {
    "id": "C8b23115",
@@ -87,7 +88,8 @@
    "score": 6.3,
    "power_cut": false,
    "suicide": false,
-   "listed_at": "2026-12-31T08:33:55.144844+05:30"
+   "listed_at": "2026-12-31T08:33:55.144844+05:30",
+   "picked_at": "2026-12-31T08:36:02.183062+05:30"
   },
   "Ccea4b7c": {
    "id": "Ccea4b7c",
@@ -100,7 +102,8 @@
    "score": 3.0,
    "power_cut": false,
    "suicide": false,
-   "listed_at": "2026-12-31T08:33:55.144844+05:30"
+   "listed_at": "2026-12-31T08:33:55.144844+05:30",
+   "picked_at": "2026-12-31T08:36:02.183065+05:30"
   }
  },
  "rounds": {
@@ -755,8 +758,25 @@
    ],
    "sent": false,
    "deadline": "2026-12-31T09:33:55.144844+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 8 of 3 by insights",
+    "ids": [
+     "Cb93cd98",
+     "C8b23115",
+     "Ccea4b7c"
+    ],
+    "topics": {
+     "Cb93cd98": "crime",
+     "C8b23115": "civic",
+     "Ccea4b7c": "politics"
+    },
+    "at": "2026-12-31T08:36:02.183038+05:30"
+   },
+   "written": [
+    "C8b23115",
+    "Cb93cd98",
+    "Ccea4b7c"
+   ]
   }
  },
  "retry": {},
