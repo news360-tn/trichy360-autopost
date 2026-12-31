@@ -1,11 +1,5 @@
-writing [N]: கா்நாடக முதல்வருக்கு எதிராக கருப்புக் கொடி காட்ட முடிவு
-writing [N]: சமயபுரம் கோயில் உண்டியல் திறப்பு
-writing [N]: திருச்சி - ஜோத்பூர் ஹம்சபர் எக்ஸ்பிரஸ் ரெயிலில் கூடுதல் பெட்
+writing [N]: திருச்சி அரைவட்டச் சாலைக்கான திட்ட அறிக்கை தயாரிக்கும் பணி த
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
   "error": {
@@ -17,333 +11,53 @@ fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.5-flash
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-ok gemini/gemini-3-flash-preview (9s)
-attempt 1 gemini/gemini-3-flash-preview: 5 problems
-  hl1 is 43 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  hl2 is 34 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-  reel_script has 73 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  caption needs 5 hashtags (Instagram max), has 6
-  not grounded: location 'ஜங்ஷன்' is not in the article
-ok gemini/gemini-3.1-flash-lite (1s)
-repair 1 gemini/gemini-3.1-flash-lite: 5 -> 1 problems
-  reel_script has 55 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-ok gemini/gemini-3.1-flash-lite (1s)
-repair 2 gemini/gemini-3.1-flash-lite: 1 -> 1 problems
-  reel_script has 56 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-ok gemini/gemini-3.1-flash-lite (2s)
-proofread by gemini/gemini-3.1-flash-lite: 1 problems
-viral: caption - திருச்சியில் இருந்து இயக்கப்படும் 2 ஹம்சபர் ரயில்களில் கூடுதல் பெட்டிகள் இணைப்பு
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.6-flash
-ok gemini/gemini-3-flash-preview (8s)
-bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261231-0437","first":"RN-778"}
 ok gemini/gemini-3-flash-preview (10s)
 attempt 1 gemini/gemini-3-flash-preview: 4 problems
-  reel_script has 74 words; need 45-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  numbers not found in the article: 13535871, 447083
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1,35,35, ('1,35,35, 871 ரொக்கம், 914 கிராம் தங்கம், 2 கிலோ 752 கிராம் வ'); 871 ('1,35,35, 871 ரொக்கம், 914 கிராம் தங்கம், 2 கிலோ 752 கிராம் வ')
-  copied sentences: the caption repeats 12 words in a row of the article - tell the same facts in your own short sentences
-posting job started at once
-writing [N]: புத்தாண்டு: திருச்சி மாவட்டத்தில் 1,900 போலீஸாா் பாதுகாப்பு
-ok gemini/gemini-3.1-flash-lite (1s)
-repair 1 gemini/gemini-3.1-flash-lite: 4 -> 3 problems
-  sentence 1 (one-line story) has 14 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  numbers not found in the article: 13535871, 447083
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1,35,35, ('1,35,35, 871 ரொக்கம், 914 கிராம் தங்கம், 2 கிலோ 752 கிராம் வ'); 871 ('1,35,35, 871 ரொக்கம், 914 கிராம் தங்கம், 2 கிலோ 752 கிராம் வ')
+  month 'மார்ச்' is not in the article (and is not the article's day +-3) - write only dates the article gives
+  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  reel_script has 77 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 20 ('நமது நிருபா்.திருச்சி மாவட்ட மக்களின் 20 ஆண்டுகளுக்கு மேலான '); 07 ('மாநகரப் போக்குவரத்து நெரிசலுக்குத் தீா்வு காண கடந்த 2006-07ஆ'); 20 ('மாநகரப் போக்குவரத்து நெரிசலுக்குத் தீா்வு காண கடந்த 2006-07ஆ'); ஜீயபுரம் ('நீள இந்தப் புதிய வழித்தடத்துடன், திருச்சி- தஞ்சாவூா் தேசிய ந'); துவாக்குடி ('இச் சாலையில் ஏற்கெனவே பழைய வடிவமைப்பில் இருந்த ஆபத்தான வளைவு'); ஜீயபுரம் ('இத்திட்டத்திற்கான நிலம் கையகப் பணிகள் பெரும்பகுதி நிறைவடைந்த')
 ok gemini/gemini-3.1-flash-lite (2s)
-repair 2 gemini/gemini-3.1-flash-lite: 3 -> 4 problems
-  reel_script leaves out the headline's key number(s) 914 (date / time / count / amount) - say them; shorten by dropping repetition and side details instead
-  reel_script has 37 words; need 45-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  numbers not found in the article: 13535871, 447083
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1,35,35, ('1,35,35, 871 ரொக்கம், 914 கிராம் தங்கம், 2 கிலோ 752 கிராம் வ'); 871 ('1,35,35, 871 ரொக்கம், 914 கிராம் தங்கம், 2 கிலோ 752 கிராம் வ')
-ok gemini/gemini-3-flash-preview (9s)
-attempt 1 gemini/gemini-3-flash-preview: 4 problems
-  reel_script has 88 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  reel_script must tell how the story ENDED, as the article's last lines say ('புத்தாண்டு: திருச்சி மாவட்டத்தில் 1,900 போலீஸாா் பாதுகாப்பு') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
-  slides_spec.loc 'திருச்சி மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 800 ('31 இரவு 9 மணி முதல் திருச்சி மாநகா் மற்றும் மாவட்டப் பகுதிகள'); 1,100 ('31 இரவு 9 மணி முதல் திருச்சி மாநகா் மற்றும் மாவட்டப் பகுதிகள'); 14 ('31 இரவு 9 மணி முதல் திருச்சி மாநகா் மற்றும் மாவட்டப் பகுதிகள'); 24 ('31 இரவு 9 மணி முதல் திருச்சி மாநகா் மற்றும் மாவட்டப் பகுதிகள'); 3 ('31 இரவு 9 மணி முதல் திருச்சி மாநகா் மற்றும் மாவட்டப் பகுதிகள'); 2 ('31 இரவு 9 மணி முதல் திருச்சி மாநகா் மற்றும் மாவட்டப் பகுதிகள')
+hl1 stays whole (41 letters): 'திருச்சியில் ரூ.5,000 கோடி சாலைத் திட்டம்'
+repair 1 gemini/gemini-3.1-flash-lite: 4 -> 2 problems
+  month 'மார்ச்' is not in the article (and is not the article's day +-3) - write only dates the article gives
+  reel_script has 55 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
 ok gemini/gemini-3.1-flash-lite (2s)
-repair 1 gemini/gemini-3.1-flash-lite: 4 -> 1 problems
-  reel_script has numbers without their meaning (800); write what each number is: '15 வயது', '30 பாட்டில்கள்', 'அக்டோபர் 26ஆம் தேதி'
-ok gemini/gemini-3.1-flash-lite (0s)
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 0 problems
-repair 2 gemini/gemini-3.1-flash-lite: 1 -> 0 problems
-ok gemini/gemini-3.1-flash-lite (2s)
-proofread rejected (1 problems)
-  post_to must be 'Trichy 360'
-viral: caption - திருச்சியில் புத்தாண்டு பாதுகாப்பு: 1,900 போலீஸார் குவிப்பு; நள்ளிரவு 1 மணி வரை 
-ok gemini/gemini-3-flash-preview (13s)
-attempt 2 gemini/gemini-3-flash-preview: 2 problems
-  numbers not found in the article: 13535871, 447083, 7
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1,35,35, ('1,35,35, 871 ரொக்கம், 914 கிராம் தங்கம், 2 கிலோ 752 கிராம் வ'); 871 ('1,35,35, 871 ரொக்கம், 914 கிராம் தங்கம், 2 கிலோ 752 கிராம் வ')
-ok gemini/gemini-3.1-flash-lite (1s)
-repair 1 gemini/gemini-3.1-flash-lite: 2 -> 2 problems
-  numbers not found in the article: 13535871, 447083, 7
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1,35,35, ('1,35,35, 871 ரொக்கம், 914 கிராம் தங்கம், 2 கிலோ 752 கிராம் வ'); 871 ('1,35,35, 871 ரொக்கம், 914 கிராம் தங்கம், 2 கிலோ 752 கிராம் வ')
-ok gemini/gemini-3.1-flash-lite (1s)
-repair 2 gemini/gemini-3.1-flash-lite: 2 -> 2 problems
-  numbers not found in the article: 13535871, 447083, 7
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1,35,35, ('1,35,35, 871 ரொக்கம், 914 கிராம் தங்கம், 2 கிலோ 752 கிராம் வ'); 871 ('1,35,35, 871 ரொக்கம், 914 கிராம் தங்கம், 2 கிலோ 752 கிராம் வ')
-ok gemini/gemini-3-flash-preview (8s)
-picture library: the private copy is used
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
-library check: tn_new_year_01.jpg 85
-fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-image match: True The scene depicts police officers on duty near a prominent South Indian temple, matching the news story about Trichy pol
-image match: refused - garbled letters on a board
-image match: True The illustration appropriately depicts police officers in uniform with a police vehicle near a prominent temple tower, w
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.6-flash
-image match: True The scene shows a police vehicle and security setup which fits the news about police deployment for New Year celebration
-image match: refused - garbled letters on a board
-image match: True The scene features a police vehicle and road cones appropriate for a security story, but the sign board prominently disp
-image match: refused - garbled letters on a board
-image match: True The scene depicts a street with police-style vehicles and security presence, fitting the news story about New Year secur
-ok gemini/gemini-3-flash-preview (17s)
-attempt 1 gemini/gemini-3-flash-preview: 1 problems
-  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-ok gemini/gemini-3.1-flash-lite (0s)
-repair 1 gemini/gemini-3.1-flash-lite: 1 -> 1 problems
-  reel_script has 44 words; need 45-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-images made: 3 for 'New Year security in Trichy: 1,900 polic'
-ok gemini/gemini-3.1-flash-lite (0s)
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 3 problems
-  The claim 'காவிரி நீர் விவகாரத்தில் அதிருப்தி' (dissatisfaction over Cauvery water issue) in the slides is not mentioned in the article.
-  The claim 'விவசாயிகள் நலன் காக்க வலியுறுத்தல்' (insisting to protect farmers' welfare) in the slides is not mentioned in the article.
-  The claim 'காவிரி நீர் விவகாரத்தில் நிலவும் அதிருப்தி காரணமாக இந்த எதிர்ப்பு தெரிவிக்கப்பட உள்ளது' (protest due to dissatisfaction over Cauvery water issue) in the caption is not mentioned in the article.
-repair 2 gemini/gemini-3.1-flash-lite: 1 -> 3 problems
-  fact-check: The claim 'காவிரி நீர் விவகாரத்தில் அதிருப்தி' (dissatisfaction over Cauvery water issue) in the slides is not mentioned in the article.
-  fact-check: The claim 'விவசாயிகள் நலன் காக்க வலியுறுத்தல்' (insisting to protect farmers' welfare) in the slides is not mentioned in the article.
-  fact-check: The claim 'காவிரி நீர் விவகாரத்தில் நிலவும் அதிருப்தி காரணமாக இந்த எதிர்ப்பு தெரிவிக்கப்பட உள்ளது' (protest due to dissatisfaction over Cauvery water issue) in the caption is not mentioned in the article.
-ok gemini/gemini-3.1-flash-lite (1s)
-hl2 stays whole (42 letters): 'விவசாயிகள் சங்கம் கருப்புக் கொடி போராட்டம்'
-proofread by gemini/gemini-3.1-flash-lite: 1 problems
-viral: caption - மதுரையில் கர்நாடக முதல்வருக்கு எதிராக கருப்புக் கொடி போராட்டம்: விவசாயிகள் சங்கம
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261231-0438","first":"RN-779"}
-writing [N]: வழிப்பறி:  மூவருக்கு 3 ஆண்டுகள் சிறை
+hl1 stays whole (41 letters): 'திருச்சியில் ரூ.5,000 கோடி சாலைத் திட்டம்'
+repair 2 gemini/gemini-3.1-flash-lite: 2 -> 1 problems
+  month 'மார்ச்' is not in the article (and is not the article's day +-3) - write only dates the article gives
 fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, plea
 dead for this round: gemini/gemini-3-flash-preview
 ok gemini/gemini-3.1-flash-lite (2s)
-attempt 1 gemini/gemini-3.1-flash-lite: 3 problems
-  reel_script has 72 words; need 46-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  hl1 (the first headline on screen) must name the place 'கே.கே. நகர்', e.g. 'கே.கே. நகர்: ...' or 'கே.கே. நகர்-இல் ...' - viewers share news of their own area
-  copied sentences: the caption repeats 15 words in a row of the article - tell the same facts in your own short sentences
-ok gemini/gemini-3-flash-preview (7s)
-writing [N]: திருச்சியில் ஜன., 8ல் அஞ்சல் குறைதீர் முகாம்
-ok gemini/gemini-3.1-flash-lite (2s)
-attempt 1 gemini/gemini-3.1-flash-lite: 2 problems
-  reel_script has 50 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  copied sentences: the caption repeats 18 words in a row of the article - tell the same facts in your own short sentences
+attempt 2 gemini/gemini-3.1-flash-lite: 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 20 ('நமது நிருபா்.திருச்சி மாவட்ட மக்களின் 20 ஆண்டுகளுக்கு மேலான '); 07 ('மாநகரப் போக்குவரத்து நெரிசலுக்குத் தீா்வு காண கடந்த 2006-07ஆ'); 20 ('மாநகரப் போக்குவரத்து நெரிசலுக்குத் தீா்வு காண கடந்த 2006-07ஆ'); ஜீயபுரம் ('நீள இந்தப் புதிய வழித்தடத்துடன், திருச்சி- தஞ்சாவூா் தேசிய ந'); துவாக்குடி ('இச் சாலையில் ஏற்கெனவே பழைய வடிவமைப்பில் இருந்த ஆபத்தான வளைவு'); ஜீயபுரம் ('இத்திட்டத்திற்கான நிலம் கையகப் பணிகள் பெரும்பகுதி நிறைவடைந்த')
 ok gemini/gemini-3.1-flash-lite (1s)
-repair 1 gemini/gemini-3.1-flash-lite: 2 -> 1 problems
-  reel_script has 54 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-ok gemini/gemini-3.1-flash-lite (0s)
-repair 2 gemini/gemini-3.1-flash-lite: 1 -> 1 problems
-  reel_script has 56 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-ok gemini/gemini-3.1-flash-lite (2s)
-proofread rejected (3 problems)
-  slide 3 line 3 longer than 60 characters
-  reel_script has 58 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  post_to must be 'Trichy 360'
-viral: caption - திருச்சி தலைமை தபால் நிலையத்தில் ஜனவரி 8-ல் அஞ்சல் குறைதீர் முகாம்: மனு அனுப்பும
-ok gemini/gemini-3.1-flash-lite (2s)
-fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-ok gemini/gemini-3.1-flash-lite (18s)
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 0 problems
-repair 1 gemini/gemini-3.1-flash-lite: 3 -> 0 problems
-fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, plea
-dead for this round: gemini/gemini-3-flash-preview
-library check: lib_grievance_day_petitions_1.jpg 95, tn_cattle_milk_01.jpg 0, tn_council_tax_02.jpg 95, tn_petition_grievance_02.jpg 95, tn_welfare_02.jpg 0
-library check, gemini-3.1-flash-lite: ReadTimeout HTTPSConnectionPool(host='generativelang
 ok gemini/gemini-3.1-flash-lite (1s)
-opening check: th_government_3.jpg 88, th_government_2.jpg 85, th_government_1.jpg 45, th_government_4.jpg 10
-ok gemini/gemini-3.1-flash-lite (3s)
-attempt 3 gemini/gemini-3.1-flash-lite: 2 problems
-  numbers not found in the article: 13535871, 447083
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1,35,35, ('1,35,35, 871 ரொக்கம், 914 கிராம் தங்கம், 2 கிலோ 752 கிராம் வ'); 871 ('1,35,35, 871 ரொக்கம், 914 கிராம் தங்கம், 2 கிலோ 752 கிராம் வ')
-ok gemini/gemini-3.1-flash-lite (1s)
-repair 1 gemini/gemini-3.1-flash-lite: 2 -> 3 problems
-  reel_script has 44 words; need 45-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  numbers not found in the article: 13535871, 447083
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1,35,35, ('1,35,35, 871 ரொக்கம், 914 கிராம் தங்கம், 2 கிலோ 752 கிராம் வ'); 871 ('1,35,35, 871 ரொக்கம், 914 கிராம் தங்கம், 2 கிலோ 752 கிராம் வ'); 4, ('4, 47,083, உஜ்ஜயினி ஓம்காளியம்மன் கோயிலில் ரூ.'); 47,083, ('4, 47,083, உஜ்ஜயினி ஓம்காளியம்மன் கோயிலில் ரூ.')
-images made: 3 for 'Postal grievance redressal camp at Trich'
-ok gemini/gemini-3.1-flash-lite (1s)
-repair 2 gemini/gemini-3.1-flash-lite: 2 -> 3 problems
-  reel_script has 43 words; need 45-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  numbers not found in the article: 13535871, 447083
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1,35,35, ('1,35,35, 871 ரொக்கம், 914 கிராம் தங்கம், 2 கிலோ 752 கிராம் வ'); 871 ('1,35,35, 871 ரொக்கம், 914 கிராம் தங்கம், 2 கிலோ 752 கிராம் வ')
-ok gemini/gemini-3.1-flash-lite (6s)
-factcheck by gemini/gemini-3.1-flash-lite: 0 problems
-proofread by gemini/gemini-3.1-flash-lite: 0 problems
-viral: caption - திருச்சி கே.கே. நகரில் வழிப்பறி: 3 பேருக்கு 3 ஆண்டுகள் சிறை தண்டனை விதித்து நீதி
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261231-0439","first":"RN-780"}
-writing [N]: துவாக்குடியில் வீடுபுகுந்து 22 பவுன் நகைகள் திருட்டு
-ok gemini/gemini-3.1-flash-lite (2s)
-ok anthropic/claude-haiku-5-5 (paid call 1 of this run: in 3353, cached 0, cache write 0, out 1867)
-claude repair 1 anthropic/claude-haiku-5-5: 2 -> 1 problems
-  numbers not found in the article: 13535871, 447083
-ok gemini/gemini-3.1-flash-lite (2s)
-attempt 1 gemini/gemini-3.1-flash-lite: 1 problems
-  slide 2 line 2 longer than 60 characters
-ok gemini/gemini-3.1-flash-lite (0s)
-ok gemini/gemini-3.1-flash-lite (0s)
 factcheck by gemini/gemini-3.1-flash-lite: 0 problems
 repair 1 gemini/gemini-3.1-flash-lite: 1 -> 0 problems
-ok anthropic/claude-haiku-5-5 (paid call 2 of this run: in 1216, cached 0, cache write 24410, out 2336)
-claude rewrite anthropic/claude-haiku-5-5: 3 problems
-  reel_script has 90 words; need 45-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  numbers not found in the article: 13535871, 447083
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1,35,35, ('1,35,35, 871 ரொக்கம், 914 கிராம் தங்கம், 2 கிலோ 752 கிராம் வ'); 871 ('1,35,35, 871 ரொக்கம், 914 கிராம் தங்கம், 2 கிலோ 752 கிராம் வ'); 4, ('4, 47,083, உஜ்ஜயினி ஓம்காளியம்மன் கோயிலில் ரூ.'); 47,083, ('4, 47,083, உஜ்ஜயினி ஓம்காளியம்மன் கோயிலில் ரூ.')
-ok anthropic/claude-haiku-5-5 (paid call 3 of this run: in 3246, cached 0, cache write 0, out 1876)
-claude repair 1 anthropic/claude-haiku-5-5: 1 -> 1 problems
-  numbers not found in the article: 13535871, 447083
 ok gemini/gemini-3.1-flash-lite (2s)
-proofread rejected (2 problems)
-  numbers not found in the article: 13535871, 447083
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1,35,35, ('1,35,35, 871 ரொக்கம், 914 கிராம் தங்கம், 2 கிலோ 752 கிராம் வ'); 871 ('1,35,35, 871 ரொக்கம், 914 கிராம் தங்கம், 2 கிலோ 752 கிராம் வ'); 4, ('4, 47,083, உஜ்ஜயினி ஓம்காளியம்மன் கோயிலில் ரூ.'); 47,083, ('4, 47,083, உஜ்ஜயினி ஓம்காளியம்மன் கோயிலில் ரூ.')
-viral: caption - சமயபுரம் மாரியம்மன் கோயில் உண்டியல் காணிக்கை: ரூ. 1.35 கோடி ரொக்கம் வசூல்
-ok gemini/gemini-3.1-flash-lite (37s)
-library check: lib_court_building_1.jpg 60, lib_gavel_files_1.jpg 60, lib_prison_gate_1.jpg 60, tn_court_01.jpg 60, tn_goondas_jail_02.jpg 60
+proofread rejected (1 problems)
+  slide 1 title longer than 18 characters
+viral: caption - திருச்சி அரைவட்டச் சாலை திட்டம்: ரூ.5,000 கோடியில் 45.8 கி.மீ. நீளத்திற்கு 4 வழி
 ok gemini/gemini-3.1-flash-lite (1s)
-opening check: th_court_1.jpg 85, th_court_4.jpg 80, th_court_2.jpg 85, th_court_3.jpg 78
-image match: True The courtroom gavel and legal documents match a court sentencing story, but the text 'Case Papetise' on the paper is gar
-image match: refused - garbled letters on a board
-image match: True The scene shows a judge's gavel and case files which directly suits a court verdict story. However, the text on the case
-image match: refused - garbled letters on a board
-fail gemini/gemini-3.1-flash-lite: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-ok gemini/gemini-3.1-flash-lite (1s)
-hl2 stays whole (33 letters): 'வீடுபுகுந்து மர்ம நபர்கள் கைவரிசை'
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 0 problems
-proofread by gemini/gemini-3.1-flash-lite: 0 problems
-viral: voice send line, caption - துவாக்குடியில் தொழிலதிபர் வீட்டில் 22 பவுன் நகைகள் திருட்டு: மர்ம நபர்களுக்கு போ
-ok gemini/gemini-3.1-flash-lite (2s)
-image match: True The scene is a court building which fits the story, but the text on the sign is garbled and meaningless.
-image match: refused - garbled letters on a board
-image match: True The scene shows a district court building with a police vehicle and security guards, which directly suits a court verdic
-images made: 3 for 'Trichy KK Nagar robbery: Court sentences'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261231-0441","first":"RN-781"}
-writing [N]: ஸ்ரீ ரங்கம் பகுதியில் 2ம் தேதி மின்நிறுத்தம் - Dinakaran
-writing [N] cut day 2026-12-31: ஸ்ரீ ரங்கம் பகுதியில் 2ம் தேதி மின்நிறுத்தம் - Dinakaran
-bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261231-0441","first":"RN-782"}
-ok gemini/gemini-3.1-flash-lite (3s)
-hl1 stays whole (49 letters): 'திருச்சி மாவட்டத்தில் இன்று (டிசம்பர் 31) மின்தடை'
-cut share: headline, English headline time, voice (owner form), voice list kept in one piece, caption, cover box/hl2, cover town hl1/loc - ஸ்ரீரங்கம் பகுதியில் இன்று (டிசம்பர் 31) மின்தடை: காலை 10 மணி முதல் மதியம் 3 மணி வரை
-attempt 1 gemini/gemini-3.1-flash-lite: 2 problems
-  reel_script leaves out the headline's key number(s) 31 (date / time / count / amount) - say them; shorten by dropping repetition and side details instead
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 2 ('பராமரிப்பு பணி காரணமாக ஸ்ரீ ரங்கம் பகுதியில் வரும் 2ம்தேதி ம'); 2 ('ஸ்ரீ ரங்கம் கோட்டத்திற்கு உட்பட்ட ஸ்ரீ ரங்கம் துணை மின் நிலை')
-ok gemini/gemini-3.1-flash-lite (2s)
-hl1 stays whole (49 letters): 'திருச்சி மாவட்டத்தில் இன்று (டிசம்பர் 31) மின்தடை'
-cut share: headline, voice (owner form), voice list kept in one piece, caption, cover box, cover town hl1/loc - ஸ்ரீரங்கம் பகுதியில் இன்று (டிசம்பர் 31) மின்தடை
-repair 1 gemini/gemini-3.1-flash-lite: 2 -> 1 problems
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 10 ('ஸ்ரீ ரங்கம் கோட்டத்திற்கு உட்பட்ட ஸ்ரீ ரங்கம் துணை மின் நிலை'); 3 ('ஸ்ரீ ரங்கம் கோட்டத்திற்கு உட்பட்ட ஸ்ரீ ரங்கம் துணை மின் நிலை')
-ok gemini/gemini-3.1-flash-lite (2s)
-hl1 stays whole (49 letters): 'திருச்சி மாவட்டத்தில் இன்று (டிசம்பர் 31) மின்தடை'
-cut share: headline, voice (owner form), voice list kept in one piece, caption, cover box, cover town hl1/loc - ஸ்ரீரங்கம் பகுதியில் இன்று (டிசம்பர் 31) மின்தடை: மேல உள்ளிட்ட பகுதிகளில்
-repair 2 gemini/gemini-3.1-flash-lite: 1 -> 2 problems
-  reel_script leaves out the headline's key number(s) 31 (date / time / count / amount) - say them; shorten by dropping repetition and side details instead
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 2 ('பராமரிப்பு பணி காரணமாக ஸ்ரீ ரங்கம் பகுதியில் வரும் 2ம்தேதி ம'); 2 ('ஸ்ரீ ரங்கம் கோட்டத்திற்கு உட்பட்ட ஸ்ரீ ரங்கம் துணை மின் நிலை'); 10 ('ஸ்ரீ ரங்கம் கோட்டத்திற்கு உட்பட்ட ஸ்ரீ ரங்கம் துணை மின் நிலை'); 3 ('ஸ்ரீ ரங்கம் கோட்டத்திற்கு உட்பட்ட ஸ்ரீ ரங்கம் துணை மின் நிலை'); 2 ('ஸ்ரீ ரங்கம் பகுதியில் 2ம் தேதி மின்நிறுத்தம் - Dinakaran')
-hl1 stays whole (49 letters): 'திருச்சி மாவட்டத்தில் இன்று (டிசம்பர் 31) மின்தடை'
-hl1 stays whole (49 letters): 'திருச்சி மாவட்டத்தில் இன்று (டிசம்பர் 31) மின்தடை'
-library check: lib_house_burglary_1.jpg 95, tn_house_theft_02.jpg 95
-ok gemini/gemini-3.1-flash-lite (2s)
-hl2 stays whole (31 letters): 'ஸ்ரீரங்கம் பகுதிகளில் அறிவிப்பு'
-proofread rejected (3 problems)
-  post_to must be 'Trichy 360'
-  reel_script sentence 1 (heard in the first 3 seconds) must name the place 'ஸ்ரீரங்கம்' and the news itself, e.g. 'ஸ்ரீரங்கம்-இல் ... 3 பேர் கைது.' - viewers decide in 3 seconds whether the news is about their area
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 2 ('பராமரிப்பு பணி காரணமாக ஸ்ரீ ரங்கம் பகுதியில் வரும் 2ம்தேதி ம'); 2 ('ஸ்ரீ ரங்கம் கோட்டத்திற்கு உட்பட்ட ஸ்ரீ ரங்கம் துணை மின் நிலை')
-cut share: headline, voice (owner form), voice list kept in one piece, caption, cover box, cover town hl1/loc - ஸ்ரீரங்கம் பகுதியில் இன்று (டிசம்பர் 31) மின்தடை
-writing [N] cut day 2027-01-02: ஸ்ரீ ரங்கம் பகுதியில் 2ம் தேதி மின்நிறுத்தம் - Dinakaran
-opening check: th_theft_2.jpg 85, th_theft_3.jpg 45, th_theft_4.jpg 40, th_theft_1.jpg 88
-images made: 3 for '22 sovereigns of gold stolen from busine'
-ok gemini/gemini-3.1-flash-lite (8s)
-attempt 1 gemini/gemini-3.1-flash-lite: 1 problems
-  reel_script leaves out the headline's key number(s) 10, 3 (date / time / count / amount) - say them; shorten by dropping repetition and side details instead
-ok gemini/gemini-3.1-flash-lite (2s)
-cut share: headline, voice (owner form), voice list kept in one piece, caption, cover box/hl2, cover town hl1/loc - ஸ்ரீரங்கம் பகுதியில் (ஜனவரி 2) நாளை மறுநாள் மின்தடை: மேல உள்ளிட்ட பகுதிகளில் காலை 10 மணி ம
-repair 1 gemini/gemini-3.1-flash-lite: 1 -> 1 problems
-  reel_script leaves out the headline's key number(s) 2 (date / time / count / amount) - say them; shorten by dropping repetition and side details instead
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261231-0442","first":"RN-783"}
-ok gemini/gemini-3.1-flash-lite (1s)
-cut share: headline, voice (owner form), voice list kept in one piece, caption, cover box/hl2, cover town hl1/loc - ஸ்ரீரங்கம் பகுதியில் (ஜனவரி 2) நாளை மறுநாள் மின்தடை: மேல உள்ளிட்ட பகுதிகளில் காலை 10 மணி ம
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 2 problems
-  The headline claims the power cut is in 'Trichy district', whereas the article specifies it is only in the 'Srirangam area' served by the Srirangam substation.
-  The reel_script headline claims the power cut is in 'Trichy district', whereas the article specifies it is only in the 'Srirangam area'.
-repair 2 gemini/gemini-3.1-flash-lite: 1 -> 2 problems
-  fact-check: The headline claims the power cut is in 'Trichy district', whereas the article specifies it is only in the 'Srirangam area' served by the Srirangam substation.
-  fact-check: The reel_script headline claims the power cut is in 'Trichy district', whereas the article specifies it is only in the 'Srirangam area'.
-ok gemini/gemini-3.1-flash-lite (2s)
-proofread by gemini/gemini-3.1-flash-lite: 1 problems
-cut share: headline, voice (owner form), caption, cover hl2, cover town hl1/loc - ஸ்ரீரங்கம் பகுதியில் (ஜனவரி 2) நாளை மறுநாள் மின்தடை: காலை 10 மணி முதல் மதியம் 3 மணி வரை
-cut share: voice (owner form), voice list kept in one piece - ஸ்ரீரங்கம் பகுதியில் இன்று (டிசம்பர் 31) மின்தடை
-ok gemini/gemini-3.1-flash-lite (2s)
-ok gemini/gemini-3.1-flash-lite (2s)
-image match: True The illustration depicts a worker on a ladder maintaining power lines, which directly matches the story about a power cu
-image match: True The image shows an electrical junction box with wires on a utility pole, which is directly relevant to a story about pow
-image match: True The illustration depicts a temple street in Tamil Nadu with a TNEB (Tamil Nadu Electricity Board) utility van, fitting t
-images made: 3 for 'Power cut in Trichy district today (31 D'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261231-0442","first":"RN-784"}
-ok gemini/gemini-3.1-flash-lite (2s)
-image match: True The illustration depicts linemen working on power lines in front of a prominent South Indian temple tower, which fits th
-image match: True The image shows utility poles and tangled electrical wires, which directly relates to a power cut/electricity news story
-image match: True The illustration depicts a typical street in Srirangam, Trichy with a view of the temple tower, fitting the location con
-images made: 3 for 'Power cut in Srirangam, Trichy on Jan 2 '
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261231-0443","first":"RN-785"}
+bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261231-0536","first":"RN-786"}
+posting job started at once
 earlier stories still waiting for images: []
 instagram check: 50 recent posts read from the page
 pick round: only the picked links are written (research_free/pick.py)
-manual link added: https://www.dinakaran.com/district/trichy-311226-2
-manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/30/22-sovereigns-of-gold-jewellery-stolen-after-break-in-at-a-house-in-thuvakudi
-manual link added: https://www.dinamalar.com/news/tamil-nadu-district-news-karur/postal-grievance-redressal-camp-in-trichy-on-8th-january/4418003
-manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/30/robbery-3-years-in-prison-for-three-individuals
-manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/30/new-year-1900-police-personnel-deployed-for-security-in-trichy-district
-manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/30/decision-taken-to-show-black-flags-to-the-chief-minister-of-karnataka
-manual link added: https://www.dailythanthi.com/news/tamilnadu/additional-coach-to-be-attached-to-the-tiruchirappallijodhpur-humsafar-express-southern-railway-announcement
-manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/30/சமயபுரம்-கோயில்-உண்டியல்-திறப்பு-2
-candidate filter: collected=8
-to write: 8 Trichy district candidates (max 8 stories)
-round: top 8 of 8 candidates
-candidates waiting: 8 Trichy; time left 79 min
-try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
-try (N) manual=True: https://www.dailythanthi.com/news/tamilnadu/additional-coach
+manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/30/work-on-preparing-the-project-report-for-the-trichy-semi-ring-road-is-in-full-swing-it-is-expected-to-be-finalized-by-march-2027
+candidate filter: collected=1
+to write: 1 Trichy district candidates (max 1 stories)
+round: top 1 of 1 candidates
+candidates waiting: 1 Trichy; time left 79 min
 try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
 auto images: 0 of 1 stories ({})
 posting job started at once
-try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 5})
-try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
-NOT filed (N) கா்நாடக முதல்வருக்கு எதிராக கருப்புக் கொடி காட்ட ம: not Trichy district news (the story's first lines name another place and no Trichy place)
-try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-district-news-karu
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 5})
-try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 9})
-try (N) manual=True: https://www.dinakaran.com/district/trichy-311226-2
-auto images: 0 of 1 stories ({'black-forest-labs/flux-1-schnell': 9})
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 9})
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 12})
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 15})
-candidate loop ended: left 0, tried={'N': 8}, done={'N': 8}, time left 74 min
-filed: 8 Trichy district stories (target 8), reels only
+candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 79 min
+filed: 1 Trichy district stories (target 1), reels only
 queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":8,"updated":0} 
-stories: 8
+All News sheet: {"ok":true,"added":1,"updated":0} 
+stories: 1
