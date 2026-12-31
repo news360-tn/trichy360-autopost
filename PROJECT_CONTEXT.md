@@ -136,6 +136,27 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-31 | `69a069c` | Power cuts: a stopped page gives an empty list, not a failed run |
+| 2026-12-31 | `879c95b` | autofix: corrected held news |
+| 2026-12-31 | `039762c` | powercut: notices written |
+| 2026-12-31 | `55ecdbc` | stories shared / Instagram pause |
+| 2026-12-31 | `38c05d8` | posting stopped: Instagram account error |
+| 2026-12-31 | `70c37dc` | Posting starts again: 15 news a day, the power cuts on top |
+| 2026-12-31 | `5df3d1c` | 15 news a day with the power cuts on top, 45 minutes between posts (20 for urgent news); who comments LINK gets paper, date, link and our video by message; new end card; 4 PM mail with the news that was not posted and finished videos to download; the News360 Backend is removed |
+| 2026-12-31 | `244c441` | Safe posting: at most 15 a day one hour apart, spread over the day; best news first, 3 crime news at most; sensitive news on Instagram only; suspended pages off; nothing goes out until the owner starts |
+| 2026-12-31 | `8405a75` | link messages |
+| 2026-12-31 | `79c53f7` | stories shared / Instagram pause |
+| 2026-12-31 | `94ef4f2` | pcpages: power cuts and news posted |
+| 2026-12-31 | `42dfc78` | facebook RN-790 |
+| 2026-12-31 | `fb30d54` | posted RN-790 |
+| 2026-12-31 | `1506958` | pick: written and posted |
+| 2026-12-31 | `d678a51` | pick: picked news saved |
+| 2026-12-31 | `6cfeab4` | stories shared / Instagram pause |
+| 2026-12-31 | `10d921c` | autofix: corrected held news |
+| 2026-12-31 | `f74fc8d` | link messages |
+| 2026-12-31 | `c4d751e` | stories shared / Instagram pause |
+| 2026-12-31 | `022a6ef` | pick: picked news saved |
+| 2026-12-31 | `097e5d3` | pick: list sent |
 | 2026-12-31 | `7788863` | A LINK comment gets the full news link as a private message; the reel's voice, end card, caption and first comment say so |
 | 2026-12-31 | `246fa85` | stories shared / Instagram pause |
 | 2026-12-31 | `f4fe79a` | stories shared / Instagram pause |
@@ -145,25 +166,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-31 | `e828fd5` | stories shared / Instagram pause |
 | 2026-12-31 | `360e5f8` | stories shared / Instagram pause |
 | 2026-12-31 | `a77ed4a` | stories shared / Instagram pause |
-| 2026-12-31 | `136a708` | Check whether a page may answer a LINK comment with a message (nothing is sent) |
-| 2026-12-31 | `56f7301` | A second paper's report is stopped, a day word keeps its own date, a scheme's age stays, a leader is no town |
-| 2026-12-31 | `edc399b` | stories shared / Instagram pause |
-| 2026-12-31 | `edcdfaf` | statewide: news posted |
-| 2026-12-31 | `886dad5` | stories shared / Instagram pause |
-| 2026-12-31 | `f0684e4` | autofix: corrected held news |
-| 2026-12-31 | `63a01c7` | stories shared / Instagram pause |
-| 2026-12-31 | `cad360e` | powercut: notices written |
-| 2026-12-31 | `119aa47` | stories shared / Instagram pause |
-| 2026-12-31 | `07410f4` | stories shared / Instagram pause |
-| 2026-12-31 | `8f85991` | pcpages: power cuts and news posted |
-| 2026-12-31 | `2904b74` | stories shared / Instagram pause |
-| 2026-12-31 | `ccbd191` | stories shared / Instagram pause |
-| 2026-12-31 | `4fac142` | stories shared / Instagram pause |
-| 2026-12-31 | `3f15668` | powercut: notices written |
-| 2026-12-31 | `a2aefb0` | stories shared / Instagram pause |
-| 2026-12-31 | `40b6336` | stories shared / Instagram pause |
-| 2026-12-31 | `8b936e5` | stories shared / Instagram pause |
-| 2026-12-31 | `8743ba1` | autofix: corrected held news |
-| 2026-12-31 | `4ef26ac` | stories shared / Instagram pause |
-| 2026-12-31 | `e55c380` | A thief's home town does not make a theft our news; the day in a dateline is read |
 <!-- recent-changes:end -->
