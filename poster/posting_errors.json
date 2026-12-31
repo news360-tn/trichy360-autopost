@@ -1,14 +1,6 @@
 [
  {
   "at": "2026-12-12T17:19:18+00:00",
-  "platform": "Facebook",
-  "page": "t",
-  "story": "RN-1",
-  "error": "page limited by Facebook (paused): Facebook video_reels: 400 368/1390008 We limit how often you can post",
-  "next_try": "2026-12-12T17:19:18+00:00"
- },
- {
-  "at": "2026-12-12T17:19:18+00:00",
   "platform": "YouTube",
   "page": "x",
   "story": "M3",
@@ -2398,5 +2390,13 @@
   "story": "",
   "error": "posting is stopped on every page - trichy on 2026-12-31T13:57 UTC: code 190/0: Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for secu. Only the owner starts it again (workflow 'start posting again')",
   "next_try": "2026-12-31T15:07:32+00:00"
+ },
+ {
+  "at": "2026-12-31T23:18:45+00:00",
+  "platform": "Instagram",
+  "page": "trichy",
+  "story": "RN-796",
+  "error": "upload refused (HTTP 400): {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
+  "next_try": "2026-12-31T23:33:45+00:00"
  }
 ]
