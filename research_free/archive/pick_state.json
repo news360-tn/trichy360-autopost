@@ -66,7 +66,8 @@
    "score": 12.22,
    "power_cut": false,
    "suicide": false,
-   "listed_at": "2027-01-01T02:32:55.508585+05:30"
+   "listed_at": "2027-01-01T02:32:55.508585+05:30",
+   "picked_at": "2027-01-01T04:36:50.450218+05:30"
   },
   "C66db9cb": {
    "id": "C66db9cb",
@@ -82,7 +83,8 @@
    "alts": [
     "https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/31/%E0%AE%85%E0%AE%B0%E0%AE%9A%E0%AF%81%E0%AE%AA%E0%AF%8D-%E0%AE%AA%E0%AF%87%E0%AE%B0%E0%AF%81%E0%AE%A8%E0%AF%8D%E0%AE%A4%E0%AE%BF%E0%AE%B2%E0%AF%8D-%E0%AE%AA%E0%AE%AF%E0%AE%A3%E0%AE%AE%E0%AF%8D-%E0%AE%9A%E0%AF%86%E0%AE%AF%E0%AF%8D%E0%AE%A4%E0%AE%9C%E0%AE%B5%E0%AF%81%E0%AE%B3%E0%AE%BF%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%9F%E0%AF%88-%E0%AE%8A%E0%AE%B4%E0%AE%BF%E0%AE%AF%E0%AE%BE%E0%AF%8D-%E0%AE%89%E0%AE%AF%E0%AE%BF%E0%AE%B0%E0%AE%BF%E0%AE%B4%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AF%81"
    ],
-   "listed_at": "2027-01-01T02:32:55.508585+05:30"
+   "listed_at": "2027-01-01T02:32:55.508585+05:30",
+   "picked_at": "2027-01-01T04:36:50.450215+05:30"
   },
   "C15f147e": {
    "id": "C15f147e",
@@ -95,7 +97,8 @@
    "score": 11.08,
    "power_cut": false,
    "suicide": false,
-   "listed_at": "2027-01-01T02:32:55.508585+05:30"
+   "listed_at": "2027-01-01T02:32:55.508585+05:30",
+   "picked_at": "2027-01-01T04:36:50.450221+05:30"
   },
   "C49fe678": {
    "id": "C49fe678",
@@ -108,7 +111,8 @@
    "score": 8.7,
    "power_cut": false,
    "suicide": false,
-   "listed_at": "2027-01-01T02:32:55.508585+05:30"
+   "listed_at": "2027-01-01T02:32:55.508585+05:30",
+   "picked_at": "2027-01-01T04:36:50.450223+05:30"
   },
   "C67cec00": {
    "id": "C67cec00",
@@ -782,8 +786,29 @@
    ],
    "sent": false,
    "deadline": "2027-01-01T05:33:52.113714+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 4 of 7 by insights",
+    "ids": [
+     "C66db9cb",
+     "C6a53532",
+     "C15f147e",
+     "C49fe678"
+    ],
+    "topics": {
+     "C66db9cb": "accident",
+     "C6a53532": "crime",
+     "C15f147e": "accident",
+     "C49fe678": "other"
+    },
+    "at": "2027-01-01T04:36:50.450119+05:30",
+    "crime": 1
+   },
+   "written": [
+    "C15f147e",
+    "C49fe678",
+    "C66db9cb",
+    "C6a53532"
+   ]
   }
  },
  "retry": {},
