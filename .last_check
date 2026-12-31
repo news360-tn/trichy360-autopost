@@ -1,21 +1,16 @@
-picture library: the private copy is used
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
-image match: True The illustration depicts river interlinking work with an excavator digging a canal, which directly matches the context o
-00:40:03 automatic images queued: RN-793 1
-00:40:08 SKIP RN-772 not this district's news (its place is in another district: தஞ்சாவூர்)
-00:40:08 SKIP RN-782 held: fact-check problems - numbers not found in the article: 13535871, 447083
+00:47:10 SKIP RN-772 not this district's news (its place is in another district: தஞ்சாவூர்)
+00:47:11 SKIP RN-782 held: fact-check problems - numbers not found in the article: 13535871, 447083
 ::warning title=Held from posting RN-782::held: fact-check problems - numbers not found in the article: 13535871, 447083
-00:40:08 story catch-up off (test run or post_stories false)
-00:40:09   youtube upload: trichy: waits (outside the upload hours)
-00:40:09 5 stories in the queue, ready to post: 3
-00:40:09   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
-00:40:09    RN-772 review= 'Auto' images= 11 spec= 725 pages= ['trichy'] links= '' '' age_h= 33.2 ready= False set_started= True
-00:40:09    RN-782 review= 'Auto' images= 98 spec= 657 pages= ['trichy'] links= '' '' age_h= 20.0 ready= False set_started= True
-00:40:09    RN-792 review= 'Auto' images= 292 spec= 667 pages= ['trichy'] links= '' '' age_h= 0.0 ready= True set_started= True
-00:40:09    RN-793 review= 'Auto' images= 98 spec= 770 pages= ['trichy'] links= '' '' age_h= 0.0 ready= True set_started= True
-00:40:09    RN-794 review= 'Auto' images= 292 spec= 899 pages= ['trichy'] links= '' '' age_h= 0.0 ready= True set_started= True
-00:40:10 publishing quota trichy: 13/50
-00:40:11 instagram duplicate check trichy: 50 recent posts read
-00:40:11    RN-794 waits for the 15-minute gap after the last post on ['trichy']
-00:40:12    RN-793 waits for the 15-minute gap after the last post on ['trichy']
-00:40:12 prebuilding ahead of the set start: ['RN-793', 'RN-794']
+00:47:11 story catch-up off (test run or post_stories false)
+00:47:13   youtube upload: trichy: waits (outside the upload hours)
+00:47:13 4 stories in the queue, ready to post: 2
+00:47:13   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
+00:47:13    RN-772 review= 'Auto' images= 11 spec= 725 pages= ['trichy'] links= '' '' age_h= 33.3 ready= False set_started= True
+00:47:13    RN-782 review= 'Auto' images= 98 spec= 657 pages= ['trichy'] links= '' '' age_h= 20.1 ready= False set_started= True
+00:47:13    RN-793 review= 'Auto' images= 98 spec= 770 pages= ['trichy'] links= '' '' age_h= 0.1 ready= True set_started= True
+00:47:13    RN-794 review= 'Auto' images= 292 spec= 899 pages= ['trichy'] links= '' '' age_h= 0.1 ready= True set_started= True
+00:47:15 publishing quota trichy: 14/50
+00:47:16 instagram duplicate check trichy: 50 recent posts read
+00:47:16    RN-794 waits for the 15-minute gap after the last post on ['trichy']
+00:47:16    RN-793 waits for the 15-minute gap after the last post on ['trichy']
+00:47:17 prebuilding ahead of the set start: ['RN-793']
