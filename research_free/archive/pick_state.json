@@ -72,7 +72,8 @@
    "suicide": false,
    "late_listed": true,
    "listed_at": "2026-12-31T12:33:42.043078+05:30",
-   "picked_at": "2026-12-31T12:36:23.882967+05:30"
+   "picked_at": "2026-12-31T12:36:23.882967+05:30",
+   "refused": "not filed: duplicate after write"
   },
   "Cede4916": {
    "id": "Cede4916",
@@ -86,7 +87,8 @@
    "power_cut": false,
    "suicide": false,
    "listed_at": "2026-12-31T12:33:42.043078+05:30",
-   "picked_at": "2026-12-31T12:36:23.882971+05:30"
+   "picked_at": "2026-12-31T12:36:23.882971+05:30",
+   "posted": true
   },
   "C4548c44": {
    "id": "C4548c44",
@@ -100,7 +102,8 @@
    "power_cut": false,
    "suicide": false,
    "listed_at": "2026-12-31T12:33:42.043078+05:30",
-   "picked_at": "2026-12-31T12:36:23.882974+05:30"
+   "picked_at": "2026-12-31T12:36:23.882974+05:30",
+   "posted": true
   },
   "Cec31f8f": {
    "id": "Cec31f8f",
@@ -114,7 +117,8 @@
    "power_cut": false,
    "suicide": false,
    "listed_at": "2026-12-31T12:33:42.043078+05:30",
-   "picked_at": "2026-12-31T12:36:23.882977+05:30"
+   "picked_at": "2026-12-31T12:36:23.882977+05:30",
+   "refused": "not filed: not Trichy district news (the story's first lines name another place and no Trichy place)"
   }
  },
  "rounds": {
@@ -813,7 +817,11 @@
     "C4548c44",
     "Cec31f8f",
     "Cede4916"
-   ]
+   ],
+   "refused": {
+    "Cec31f8f": "not filed: not Trichy district news (the story's first lines name another place and no Trichy place)",
+    "C21866d6": "not filed: duplicate after write"
+   }
   }
  },
  "retry": {},
