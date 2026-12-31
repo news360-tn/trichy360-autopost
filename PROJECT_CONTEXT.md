@@ -124,6 +124,25 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-31 | `56f7301` | A second paper's report is stopped, a day word keeps its own date, a scheme's age stays, a leader is no town |
+| 2026-12-31 | `edc399b` | stories shared / Instagram pause |
+| 2026-12-31 | `edcdfaf` | statewide: news posted |
+| 2026-12-31 | `886dad5` | stories shared / Instagram pause |
+| 2026-12-31 | `f0684e4` | autofix: corrected held news |
+| 2026-12-31 | `63a01c7` | stories shared / Instagram pause |
+| 2026-12-31 | `cad360e` | powercut: notices written |
+| 2026-12-31 | `119aa47` | stories shared / Instagram pause |
+| 2026-12-31 | `07410f4` | stories shared / Instagram pause |
+| 2026-12-31 | `8f85991` | pcpages: power cuts and news posted |
+| 2026-12-31 | `2904b74` | stories shared / Instagram pause |
+| 2026-12-31 | `ccbd191` | stories shared / Instagram pause |
+| 2026-12-31 | `4fac142` | stories shared / Instagram pause |
+| 2026-12-31 | `3f15668` | powercut: notices written |
+| 2026-12-31 | `a2aefb0` | stories shared / Instagram pause |
+| 2026-12-31 | `40b6336` | stories shared / Instagram pause |
+| 2026-12-31 | `8b936e5` | stories shared / Instagram pause |
+| 2026-12-31 | `8743ba1` | autofix: corrected held news |
+| 2026-12-31 | `4ef26ac` | stories shared / Instagram pause |
 | 2026-12-31 | `e55c380` | A thief's home town does not make a theft our news; the day in a dateline is read |
 | 2026-12-31 | `56716fb` | stories shared / Instagram pause |
 | 2026-12-31 | `545d4a3` | stories shared / Instagram pause |
@@ -135,23 +154,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-31 | `778b71f` | news360.tn: the poster pages go out as a reel, 5 seconds a page, music only |
 | 2026-12-31 | `60f3d03` | stories shared / Instagram pause |
 | 2026-12-31 | `1ef5079` | stories shared / Instagram pause |
-| 2026-12-31 | `72339ee` | pcpages: power cuts and news posted |
-| 2026-12-31 | `294c67b` | stories shared / Instagram pause |
-| 2026-12-31 | `23e83b4` | autofix: corrected held news |
-| 2026-12-31 | `44d9038` | stories shared / Instagram pause |
-| 2026-12-31 | `e6886c2` | stories shared / Instagram pause |
-| 2026-12-31 | `8ade754` | powercut: notices written |
-| 2026-12-31 | `ddcc5f9` | stories shared / Instagram pause |
-| 2026-12-31 | `0c0a0bc` | stories shared / Instagram pause |
-| 2026-12-31 | `d58b67b` | stories shared / Instagram pause |
-| 2026-12-31 | `b5b3a02` | stories shared / Instagram pause |
-| 2026-12-31 | `49e1e69` | statewide: news posted |
-| 2026-12-31 | `516ce9a` | stories shared / Instagram pause |
-| 2026-12-31 | `c137299` | stories shared / Instagram pause |
-| 2026-12-31 | `4b78b77` | powercut: notices written |
-| 2026-12-31 | `a5fbb3d` | goldrate posted |
-| 2026-12-31 | `b7f966a` | stories shared / Instagram pause |
-| 2026-12-31 | `4afe6a2` | posted RN-789 |
-| 2026-12-31 | `021b8c8` | autofix: corrected held news |
-| 2026-12-31 | `8ff6d26` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
