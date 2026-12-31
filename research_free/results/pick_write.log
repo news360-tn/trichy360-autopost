@@ -1,6 +1,22 @@
-writing [N]: திருச்சி அரைவட்டச் சாலைக்கான திட்ட அறிக்கை தயாரிக்கும் பணி த
+writing [N]: திருச்சி - புதுக்கோட்டை பொதுச்சாலை: 1.19 ஏக்கர் பாதுகாப்புத்
+writing [N]: வீடு புகுந்து எஸ்எஸ்ஐ மனைவியை திட்டிய வாலிபர் கைது
+writing [N]: திருச்சியில் ஆதார் மாநில அலுவலகம் வேண்டும்: மத்திய அமைச்சரிட
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
   "error": {
     "code": 429,
@@ -11,53 +27,134 @@ fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.5-flash
-ok gemini/gemini-3-flash-preview (10s)
-attempt 1 gemini/gemini-3-flash-preview: 4 problems
-  month 'மார்ச்' is not in the article (and is not the article's day +-3) - write only dates the article gives
-  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  reel_script has 77 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 20 ('நமது நிருபா்.திருச்சி மாவட்ட மக்களின் 20 ஆண்டுகளுக்கு மேலான '); 07 ('மாநகரப் போக்குவரத்து நெரிசலுக்குத் தீா்வு காண கடந்த 2006-07ஆ'); 20 ('மாநகரப் போக்குவரத்து நெரிசலுக்குத் தீா்வு காண கடந்த 2006-07ஆ'); ஜீயபுரம் ('நீள இந்தப் புதிய வழித்தடத்துடன், திருச்சி- தஞ்சாவூா் தேசிய ந'); துவாக்குடி ('இச் சாலையில் ஏற்கெனவே பழைய வடிவமைப்பில் இருந்த ஆபத்தான வளைவு'); ஜீயபுரம் ('இத்திட்டத்திற்கான நிலம் கையகப் பணிகள் பெரும்பகுதி நிறைவடைந்த')
-ok gemini/gemini-3.1-flash-lite (2s)
-hl1 stays whole (41 letters): 'திருச்சியில் ரூ.5,000 கோடி சாலைத் திட்டம்'
-repair 1 gemini/gemini-3.1-flash-lite: 4 -> 2 problems
-  month 'மார்ச்' is not in the article (and is not the article's day +-3) - write only dates the article gives
-  reel_script has 55 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-ok gemini/gemini-3.1-flash-lite (2s)
-hl1 stays whole (41 letters): 'திருச்சியில் ரூ.5,000 கோடி சாலைத் திட்டம்'
-repair 2 gemini/gemini-3.1-flash-lite: 2 -> 1 problems
-  month 'மார்ச்' is not in the article (and is not the article's day +-3) - write only dates the article gives
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
 fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, plea
 dead for this round: gemini/gemini-3-flash-preview
+fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, pleafail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, plea
+dead for this round: gemini/gemini-3-flash-preview
+
+dead for this round: gemini/gemini-3-flash-preview
 ok gemini/gemini-3.1-flash-lite (2s)
-attempt 2 gemini/gemini-3.1-flash-lite: 1 problems
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 20 ('நமது நிருபா்.திருச்சி மாவட்ட மக்களின் 20 ஆண்டுகளுக்கு மேலான '); 07 ('மாநகரப் போக்குவரத்து நெரிசலுக்குத் தீா்வு காண கடந்த 2006-07ஆ'); 20 ('மாநகரப் போக்குவரத்து நெரிசலுக்குத் தீா்வு காண கடந்த 2006-07ஆ'); ஜீயபுரம் ('நீள இந்தப் புதிய வழித்தடத்துடன், திருச்சி- தஞ்சாவூா் தேசிய ந'); துவாக்குடி ('இச் சாலையில் ஏற்கெனவே பழைய வடிவமைப்பில் இருந்த ஆபத்தான வளைவு'); ஜீயபுரம் ('இத்திட்டத்திற்கான நிலம் கையகப் பணிகள் பெரும்பகுதி நிறைவடைந்த')
+attempt 1 gemini/gemini-3.1-flash-lite: 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 20 ('இவ்வாறு அவர் தெரிவித்துள்ளார்..கிராமப்புறங்களில் 20 லட்சம் வ')
+ok gemini/gemini-3.1-flash-lite (3s)
+attempt 1 gemini/gemini-3.1-flash-lite: 3 problems
+  reel_script has 56 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): திருச்சிராப்பள்ளி ('திருச்சி மாவட்டம் கீழக்குறிச்சி மற்றும் அதன் சுற்றுவட்டார கி'); 18 ('இதற்குத் தீர்வாக, விமான நிலையச் சுற்றுச்சுவரை ஒட்டி புதுக்கோ'); திருவெறும்பூர் ('இதற்குத் தீர்வாக, விமான நிலையச் சுற்றுச்சுவரை ஒட்டி புதுக்கோ'); திருவெறும்பூர் ('அதனைத் தொடர்ந்து கடந்த செப்டம்பர் 1 ஆம் தேதி திருச்சி விமான '); 29 ('இருப்பினும், இந்தப் பணியை முழுமையாக முடிக்க திருவெறும்பூர் வ'); திருவெறும்பூர் ('இருப்பினும், இந்தப் பணியை முழுமையாக முடிக்க திருவெறும்பூர் வ')
+  copied sentences: the caption repeats 34 words in a row of the article - tell the same facts in your own short sentences
 ok gemini/gemini-3.1-flash-lite (1s)
-ok gemini/gemini-3.1-flash-lite (1s)
+ok gemini/gemini-3.1-flash-lite (2s)
+repair 1 gemini/gemini-3.1-flash-lite: 3 -> 2 problems
+  reel_script has 58 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): திருச்சிராப்பள்ளி ('திருச்சி மாவட்டம் கீழக்குறிச்சி மற்றும் அதன் சுற்றுவட்டார கி'); 217 ('அதனைத் தொடர்ந்து கடந்த செப்டம்பர் 1 ஆம் தேதி திருச்சி விமான '); 215 ('இருப்பினும், இந்தப் பணியை முழுமையாக முடிக்க திருவெறும்பூர் வ'); 2 ('இருப்பினும், இந்தப் பணியை முழுமையாக முடிக்க திருவெறும்பூர் வ'); 02 ('இருப்பினும், இந்தப் பணியை முழுமையாக முடிக்க திருவெறும்பூர் வ'); 216 ('இருப்பினும், இந்தப் பணியை முழுமையாக முடிக்க திருவெறும்பூர் வ')
+ok gemini/gemini-3.1-flash-lite (2s)
 factcheck by gemini/gemini-3.1-flash-lite: 0 problems
 repair 1 gemini/gemini-3.1-flash-lite: 1 -> 0 problems
-ok gemini/gemini-3.1-flash-lite (2s)
-proofread rejected (1 problems)
-  slide 1 title longer than 18 characters
-viral: caption - திருச்சி அரைவட்டச் சாலை திட்டம்: ரூ.5,000 கோடியில் 45.8 கி.மீ. நீளத்திற்கு 4 வழி
+fail gemini/gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, pleas
+dead for this round: gemini/gemini-3.1-flash-lite
+ok gemini/gemini-3.1-flash-lite (7s)
+attempt 1 gemini/gemini-3.1-flash-lite: 2 problems
+  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  hl1 (the first headline on screen) must name the place 'மார்சிங்பேட்டை', e.g. 'மார்சிங்பேட்டை: ...' or 'மார்சிங்பேட்டை-இல் ...' - viewers share news of their own area
 ok gemini/gemini-3.1-flash-lite (1s)
-bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261231-0536","first":"RN-786"}
+ok gemini/gemini-3.5-flash-lite (1s)
+proofread rejected (1 problems)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 20 ('இவ்வாறு அவர் தெரிவித்துள்ளார்..கிராமப்புறங்களில் 20 லட்சம் வ')
+viral: caption - திருச்சியில் ஆதார் மாநில அலுவலகம் அமைக்க மத்திய அமைச்சரிடம் துரை வைகோ கோரிக்கை
+ok gemini/gemini-3.5-flash-lite (1s)
+ok gemini/gemini-3.5-flash-lite (0s)
+factcheck by gemini/gemini-3.5-flash-lite: 0 problems
+repair 1 gemini/gemini-3.5-flash-lite: 2 -> 0 problems
+ok gemini/gemini-3.5-flash-lite (1s)
+ok gemini/gemini-3.5-flash-lite (0s)
+factcheck by gemini/gemini-3.5-flash-lite: 0 problems
+proofread by gemini/gemini-3.5-flash-lite: 0 problems
+viral: caption - திருச்சி மார்சிங்பேட்டை: எஸ்எஸ்ஐ வீட்டிற்குள் புகுந்து மனைவியை திட்டிய வாலிபர் க
+fail gemini/gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing h
+ok gemini/gemini-3.5-flash-lite (8s)
+factcheck by gemini/gemini-3.5-flash-lite: 0 problems
+repair 2 gemini/gemini-3.1-flash-lite: 2 -> 0 problems
+fail gemini/gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing h
+ok gemini/gemini-3.5-flash-lite (12s)
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_gener
+bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261231-0836","first":"RN-787"}
 posting job started at once
+ok groq/qwen/qwen3.8-27b (3s)
+every free model is paused - waiting 52 s
+ok gemini/gemini-3.5-flash-lite (2s)
+picture library: the private copy is used
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
+library check: lib_arrest_escort_1.jpg 35, lib_handcuffs_table_1.jpg 30
+library check, gemini-3.1-flash-lite: RuntimeError 429
+library check, gemini-3.6-flash: RuntimeError 429
+library check, gemini-3.5-flash: RuntimeError 429
+opening check: nothing fits
+image match: True The scene depicts police officers and a police vehicle outside residential quarters, matching the context of the news st
+image match: True The image shows a door, which is a neutral setting that could plausibly represent a house entrance relevant to the story
+image match: True The illustration shows a police quarters courtyard and a policeman, which fits the news story about an incident at polic
+images made: 3 for 'Trichy: Man arrested for entering SSI's '
+ok gemini/gemini-3.5-flash-lite (0s)
+factcheck by gemini/gemini-3.5-flash-lite: 0 problems
+proofread by groq/qwen/qwen3.8-27b: 0 problems
+viral: caption - திருச்சி - புதுக்கோட்டை சாலை: 1.19 ஏக்கர் பாதுகாப்புத்துறை நிலத்தை வழங்க துரை வை
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261231-0837","first":"RN-788"}
+fail gemini/gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing h
+ok gemini/gemini-3.5-flash-lite (2s)
+fail gemini/gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing h
+ok gemini/gemini-3.5-flash-lite (2s)
+bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261231-0838","first":"RN-789"}
 earlier stories still waiting for images: []
 instagram check: 50 recent posts read from the page
 pick round: only the picked links are written (research_free/pick.py)
-manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/30/work-on-preparing-the-project-report-for-the-trichy-semi-ring-road-is-in-full-swing-it-is-expected-to-be-finalized-by-march-2027
-candidate filter: collected=1
-to write: 1 Trichy district candidates (max 1 stories)
-round: top 1 of 1 candidates
-candidates waiting: 1 Trichy; time left 79 min
-try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
+manual link added: https://www.dinakaran.com/district/tiruchirappalli/trichy-311226-1/amp
+manual link added: https://tamil.samayam.com/tamil-nadu/tiruchirappalli/mp-durai-vaiko-appeals-to-defence-minister-for-trichy-road-connectivity/articleshow/137185426.cms
+manual link added: https://www.hindutamil.in/news/tamilnadu/durai-vaiko-request-to-union-minister-for-aadhaar-state-office-needed-in-trichy
+candidate filter: collected=3
+to write: 3 Trichy district candidates (max 3 stories)
+round: top 3 of 3 candidates
+candidates waiting: 3 Trichy; time left 79 min
+try (N) manual=True: https://www.hindutamil.in/news/tamilnadu/durai-vaiko-request
+try (N) manual=True: https://tamil.samayam.com/tamil-nadu/tiruchirappalli/mp-dura
+try (N) manual=True: https://www.dinakaran.com/district/tiruchirappalli/trichy-31
 auto images: 0 of 1 stories ({})
 posting job started at once
-candidate loop ended: left 0, tried={'N': 1}, done={'N': 1}, time left 79 min
-filed: 1 Trichy district stories (target 1), reels only
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})
+auto images: 0 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})
+candidate loop ended: left 0, tried={'N': 3}, done={'N': 3}, time left 77 min
+filed: 3 Trichy district stories (target 3), reels only
 queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":1,"updated":0} 
-stories: 1
+All News sheet: {"ok":true,"added":3,"updated":0} 
+stories: 3
