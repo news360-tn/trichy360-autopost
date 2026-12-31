@@ -124,6 +124,7 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-31 | `136a708` | Check whether a page may answer a LINK comment with a message (nothing is sent) |
 | 2026-12-31 | `56f7301` | A second paper's report is stopped, a day word keeps its own date, a scheme's age stays, a leader is no town |
 | 2026-12-31 | `edc399b` | stories shared / Instagram pause |
 | 2026-12-31 | `edcdfaf` | statewide: news posted |
@@ -153,5 +154,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2026-12-31 | `e8a4cdf` | Test of the writer's tries no longer depends on the topics learned that day |
 | 2026-12-31 | `778b71f` | news360.tn: the poster pages go out as a reel, 5 seconds a page, music only |
 | 2026-12-31 | `60f3d03` | stories shared / Instagram pause |
-| 2026-12-31 | `1ef5079` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
