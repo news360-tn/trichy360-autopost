@@ -36,12 +36,12 @@ class RetryPlan24Nov(unittest.TestCase):
         self.assertFalse(post.is_limit_error(ERR))
         self.assertFalse(post.ig_pause_file(post.PAGE).exists())
 
-    def test_10_min_5_times_then_1_hour_once_then_hold(self):      # owner 27 Nov
+    def test_15_min_5_times_then_1_hour_once_then_hold(self):      # owner 27 Nov
         row = {"row": 9, "story_id": "RN-1"}
         for _ in range(5):
             post.ig_pause_file(post.PAGE).unlink(missing_ok=True)
             post.report_failure(row, "reel", ERR)
-            self.assertAlmostEqual(self.wait_min(), 10, delta=0.2)      # the page waits 10 minutes
+            self.assertAlmostEqual(self.wait_min(), 15, delta=0.2)      # owner 31 Dec: the page waits 15 minutes
             self.assertFalse(post.retry_waits("RN-1"))
             self.assertEqual(self.sent, [])      # no Hold yet
         post.ig_pause_file(post.PAGE).unlink(missing_ok=True)

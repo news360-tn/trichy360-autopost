@@ -39,7 +39,7 @@ class CommonPostingDay(unittest.TestCase):
         for a, b in p["best"]:      # every best block lies inside the posting hours
             self.assertTrue(any(w[0] <= a < b <= w[1] for w in pt["windows"]), (a, b))
         self.assertEqual((p["gap_min"], p["best_gap_min"], p["min_gap_min"], p["lead_min"], p["max_wait_hours"]), (26, 15, 5, 120, 12))
-        self.assertEqual(CFG["posting"]["spacing_min"], 45)      # owner 31 Dec
+        self.assertEqual(CFG["posting"]["spacing_min"], 15)      # owner 31 Dec, night
         best = sum(pacing._m(b) - pacing._m(a) for a, b in p["best"])
         normal = pacing.minutes_left(at("00:00"), pt["windows"]) - best
         self.assertGreaterEqual(best // p["best_gap_min"] + normal // p["gap_min"], 30)      # 30 news a day still fit

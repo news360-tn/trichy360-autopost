@@ -5,8 +5,8 @@ A page uploads only when its YouTube keys are in GitHub Secrets (one Google Clou
   YT_CLIENT_ID_<PAGE>, YT_CLIENT_SECRET_<PAGE>, YT_REFRESH_TOKEN_<PAGE>   (e.g. YT_REFRESH_TOKEN_NAMAKKAL)
 Without them nothing happens for that page (the twice-a-day YouTube e-mail stays as it is).
 Rules (config.json "youtube_upload"):
-  per_day 8      the important news reels of the day first (power cuts / alerts, then the page's best topics) - with the rasipalan and the
-                 gold rate 10 a day (yt_daily_max); a power cut still goes after them (owner 24 Dec)
+  per_day        the important news reels of the day first (power cuts / alerts, then the page's best topics); a power cut still goes
+                 after this number, but never more than yt_daily_max (10) uploads a day in all (owner 31 Dec)
   gap_min 90     never a burst: at least 90 minutes between two uploads on one channel
   hours 9-21     IST, only in the day
   privacy        "private" until Google approves the project's YouTube API audit (Google keeps uploads of an unaudited project
@@ -31,7 +31,7 @@ UPLOAD_URL = "https://www.googleapis.com/upload/youtube/v3/videos"
 
 
 LIMIT_WAIT_H = 6      # owner 29 Nov (safe first): the wait after an upload-limit refusal when none of our uploads is in the last 24 hours (was 2 for every refusal - each refused try uses the API allowance); otherwise limit_until() below
-RETRY_WAIT_MIN = 10      # owner 25 Nov: a failed upload waits 10 minutes before the next try
+RETRY_WAIT_MIN = 15      # owner 31 Dec: 15 minutes, as on Instagram. owner 25 Nov: a failed upload waits 10 minutes before the next try
 LAST_WAIT_MIN = 60       # owner 27 Nov: after 5 failed retries, one last try 1 hour later
 POWER_GAP_MIN = 15      # owner 7 Dec: power cut news must go to YouTube - it waits at most 15 min after the last upload
 FAIL_TRIES = 7           # owner 27 Nov: first try + 5 retries + 1 last retry; then this reel is given up (the next reel goes on)
@@ -50,7 +50,7 @@ def keys(page):
 def settings(config):
     s = dict({"enabled": True, "per_day": 5, "gap_min": 90, "hours": [9, 21], "privacy": "private"}, **((config or {}).get("youtube_upload") or {}))
     s["per_day"] = min(int(s["per_day"]), 35)      # owner 25 Nov: up to 35 a day, the same as Instagram      # owner 23 Nov: uploads now have their own 100-a-day API allowance (was 6 x 1,600 units); 30 keeps the channel safe
-    s["yt_daily_max"] = 0 if os.environ.get("YT_DAILY_MAX_OFF") == "1" else max(0, int(((config or {}).get("yt_daily_max") or 0)))      # owner 22 Dec: HARD maximum of uploads a day on one channel (config yt_daily_max, 10), daily videos included; owner 24 Dec: only a power cut still goes after it
+    s["yt_daily_max"] = 0 if os.environ.get("YT_DAILY_MAX_OFF") == "1" else max(0, int(((config or {}).get("yt_daily_max") or 0)))      # owner 22 Dec: HARD maximum of uploads a day on one channel (config yt_daily_max, 10), daily videos included; owner 31 Dec: a power cut too
     s["power_cut_only"] = bool(((config or {}).get("power_cut_only") or {}).get("youtube")) and os.environ.get("YT_POWER_ONLY_OFF") != "1"      # owner 17 Dec (tests/conftest.py sets the OFF switch for the older tests)
     s["important_only"] = bool(((config or {}).get("important_news_only") or {}).get("youtube")) and os.environ.get("YT_POWER_ONLY_OFF") != "1"      # owner 24 Dec: important news only
     return s
@@ -95,7 +95,8 @@ def login_off(page, st_=None):
 def due(page, s, now, daily=False, gap=None, cut=False):
     """'' when this channel may upload now, else why not. owner 25 Nov: the daily rasipalan / gold rate (daily=True) never count
     for the day's news limit and still go when it is reached - but not after YouTube itself refused (quota / upload limit).
-    owner 24 Dec: cut=True (only a power cut may go): the day's maximum and our own 24-hour cap do not hold it - YouTube's refusal does"""
+    owner 24 Dec: cut=True (only a power cut may go): the day's news number and our own 24-hour cap do not hold it - YouTube's refusal
+    does, and (owner 31 Dec) the hard maximum yt_daily_max too"""
     ist = now.astimezone(IST)
     off = login_off(page)
     if off:
@@ -116,7 +117,7 @@ def due(page, s, now, daily=False, gap=None, cut=False):
     day = ist.strftime("%Y-%m-%d")
     today = [u for u in ups if u.get("day") == day]
     ymax = int(s.get("yt_daily_max") or 0)
-    if ymax and not cut:      # owner 22 Dec: the hard maximum stops every upload (also the daily video), owner 24 Dec: but not a power cut; no "day's limit" words - that would let the daily video go
+    if ymax:      # owner 22 Dec: the hard maximum stops every upload (also the daily video), owner 31 Dec: a power cut too; no "day's limit" words - that would let the daily video go
         used = [u for u in today if u.get("title") != "limit"]
         if len(used) >= ymax:
             return f"{len(used)} uploads today - the hard maximum of {ymax} a day (config yt_daily_max)"

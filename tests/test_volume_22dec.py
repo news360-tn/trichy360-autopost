@@ -49,27 +49,29 @@ class FacebookYoutubeMax22Dec(unittest.TestCase):
         os.environ.pop("YT_DAILY_MAX_OFF", None)
 
     def test_config(self):
-        self.assertEqual(8, CFG["fb_daily_max"])      # owner 31 Dec
-        self.assertEqual(0, CFG["fb_cut_reserve"])      # owner 24 Dec: a power cut posts after the 10 too
-        self.assertEqual(5, CFG["yt_daily_max"])      # owner 31 Dec
-        self.assertEqual(8, self.fb.daily_max())
-        self.assertEqual(5, self.yt.settings(CFG)["yt_daily_max"])
+        self.assertEqual(10, CFG["fb_daily_max"])      # owner 31 Dec evening: 10 with the power cuts
+        self.assertEqual(3, CFG["fb_cut_reserve"])      # owner 31 Dec: the last 3 of the 10 are kept for power cuts
+        self.assertEqual(10, CFG["yt_daily_max"])      # owner 31 Dec evening
+        self.assertEqual(10, self.fb.daily_max())
+        self.assertEqual(10, self.yt.settings(CFG)["yt_daily_max"])
         self.assertLessEqual(CFG["youtube_upload"]["per_day"], 8)      # owner 24 Dec: 8 news + the 2 daily videos
 
     def gate(self, posted, power_cut):
         with self.mock.patch.object(self.fb, "posted_today", return_value=posted):
             return self.fb.daily_max_gate("x", {"power_cut": power_cut, "urgent": power_cut})
 
-    def test_facebook_normal_news_stop_after_ten(self):
-        self.assertEqual("", self.gate(7, False))
-        self.assertIn("limit", self.gate(8, False))
+    def test_facebook_normal_news_stop_before_the_places_for_power_cuts(self):
+        self.assertEqual("", self.gate(6, False))
+        self.assertIn("limit", self.gate(7, False))
 
-    def test_facebook_power_cut_posts_after_the_ten(self):
-        for n in (0, 6, 9, 10, 14):
+    def test_facebook_power_cut_posts_up_to_the_ten(self):
+        for n in (0, 6, 7, 9):
             self.assertEqual("", self.gate(n, True), n)
+        for n in (10, 14):      # owner 31 Dec evening: never above 10
+            self.assertIn("limit 10", self.gate(n, True), n)
 
     def test_facebook_gate_applies_it(self):
-        with self.mock.patch.object(self.fb, "posted_today", return_value=10), self.mock.patch.object(self.fb, "paused", return_value=""), \
+        with self.mock.patch.object(self.fb, "posted_today", return_value=9), self.mock.patch.object(self.fb, "paused", return_value=""), \
                 self.mock.patch.object(self.fb, "limited", return_value={}):
             self.assertEqual("", self.fb.gate("no-such-page", {"power_cut": True, "urgent": True}))
             self.assertTrue(self.fb.wait_reason(self.fb.gate("x", {"urgent": True})))
@@ -79,11 +81,11 @@ class FacebookYoutubeMax22Dec(unittest.TestCase):
         day = now.astimezone(self.yt.IST).strftime("%Y-%m-%d")
         s = self.yt.settings(CFG)
         ups = lambda n: {"uploads": [{"day": day, "at": "2026-12-22T00:00:00+00:00", "daily": i % 5 == 4} for i in range(n)]}
-        with self.mock.patch.object(self.yt, "_state", return_value=ups(5)), self.mock.patch.object(self.yt, "login_off", return_value=None):
+        with self.mock.patch.object(self.yt, "_state", return_value=ups(10)), self.mock.patch.object(self.yt, "login_off", return_value=None):
             for daily in (False, True):
                 self.assertIn("hard maximum", self.yt.due("x", dict(s, channel_cap_24h=0), now, daily=daily, gap=0))
-        with self.mock.patch.object(self.yt, "_state", return_value=ups(4)), self.mock.patch.object(self.yt, "login_off", return_value=None):
-            self.assertEqual("", self.yt.due("x", dict(s, channel_cap_24h=0), now, daily=True, gap=0))      # the 5th
+        with self.mock.patch.object(self.yt, "_state", return_value=ups(9)), self.mock.patch.object(self.yt, "login_off", return_value=None):
+            self.assertEqual("", self.yt.due("x", dict(s, channel_cap_24h=0), now, daily=True, gap=0))      # the 10th
 
 
 if __name__ == "__main__":

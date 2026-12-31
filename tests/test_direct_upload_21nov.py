@@ -151,7 +151,9 @@ class StoryCatchUp(Tmp):
         return made
 
     def test_a_failing_story_is_tried_twice_then_given_up(self):
-        self.assertEqual(len(self.run_catchup(FATAL, runs=6)), 2)
+        self.assertEqual(len(self.run_catchup(FATAL, runs=6)), 1)      # owner 31 Dec: nothing more for 15 minutes after the error
+        with mock.patch.object(post, "RETRY_MIN", 0):
+            self.assertEqual(len(self.run_catchup(FATAL, runs=6)), 1)
         shared = json.loads((self.d / "shared.json").read_text(encoding="utf-8"))
         self.assertIn("failed", shared["1"])
 

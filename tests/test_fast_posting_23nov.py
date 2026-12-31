@@ -1,4 +1,4 @@
-"""owner 23 Nov: a ready reel posts about 5 minutes after the last one; a temporary Instagram error waits 10 minutes (no manual e-mail)."""
+"""owner 23 Nov: a ready reel posts about 5 minutes after the last one; a temporary Instagram error waits 15 minutes (no manual e-mail)."""
 import sys
 import tempfile
 import unittest
@@ -20,7 +20,7 @@ class FastPosting(unittest.TestCase):
             self.assertIn("temporary", post.ig_paused("x"))
             until = datetime.fromisoformat(__import__("json").loads((d / "_ig_paused_x.json").read_text())["until"])
             left = (until - datetime.now(timezone.utc)).total_seconds() / 60
-            self.assertTrue(4 <= left <= 10.1, left)      # owner 23 Nov: 5 minutes (config ig_retry_wait_min)
+            self.assertTrue(4 <= left <= 15.1, left)      # owner 31 Dec: 15 minutes (config ig_retry_wait_min)
             post.ig_pause("x", RuntimeError("blocked"), "block")      # a block is longer and replaces it
             self.assertEqual(post.ig_pause_kind("x"), "block")
             post.ig_pause("x", RuntimeError("500 again"), "retry")      # never shortens the block
@@ -34,7 +34,7 @@ class FastPosting(unittest.TestCase):
         wf = (ROOT / ".github" / "workflows" / "post.yml").read_text(encoding="utf-8")
         self.assertIn('then sleep 120; else sleep 420; fi', wf)
         import json
-        self.assertEqual(json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))["posting"]["spacing_min"], 45)      # owner 31 Dec: 45 minutes, was one hour after every post
+        self.assertEqual(json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))["posting"]["spacing_min"], 15)      # owner 31 Dec, night: 15 minutes after every post
 
 
 if __name__ == "__main__":

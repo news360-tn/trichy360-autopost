@@ -964,7 +964,7 @@ class SpacedPostingMatrix(unittest.TestCase):
 
     def test_no_gap_every_ready_news_at_once(self):      # owner 19 Nov: spacing_min 0 - no gap, no stagger (kept working when set)
         from unittest import mock
-        self.assertEqual(json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))["posting"]["spacing_min"], 45)      # owner 31 Dec
+        self.assertEqual(json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))["posting"]["spacing_min"], 15)      # owner 31 Dec, night
         with mock.patch.dict(post.CONFIG, {"posting": {"spacing_min": 0}}):
             self.no_gap()
 
@@ -1161,7 +1161,7 @@ class FacebookEverything2Nov(unittest.TestCase):
         self._fake(fail=True)
         self.assertEqual(self.fb.share("trichy", "RN-4", "reel", ["v"], self.CAP, "#Trichy360"), "")
         self.fb.retry_failed()
-        self.assertEqual(len(self.calls), 1)      # owner 25 Nov: not again within 10 minutes of the error
+        self.assertEqual(len(self.calls), 1)      # owner 25 Nov: not again within 15 minutes of the error
         with mock.patch.object(self.fb, "RETRY_WAIT_MIN", 0):
             for _ in range(8):
                 self.fb.retry_failed()

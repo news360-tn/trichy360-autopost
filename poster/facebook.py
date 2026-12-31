@@ -29,7 +29,7 @@ VER = os.environ.get("FB_GRAPH_VER", "v26.0")      # the version the owner's Gra
 GRAPH = "https://graph.facebook.com"
 MAX_TRIES = 7            # owner 27 Nov: first try + 5 retries 10 minutes apart + 1 last retry 1 hour later (was 3)
 RETRY_HOURS = 24
-RETRY_WAIT_MIN = 10      # owner 25 Nov: a failed Facebook post waits 10 minutes before it is tried again
+RETRY_WAIT_MIN = 15      # owner 31 Dec: 15 minutes, as on Instagram. owner 25 Nov: a failed Facebook post waits 10 minutes before it is tried again
 LAST_WAIT_MIN = 60       # owner 27 Nov: after 5 failed retries, one last try 1 hour later
 
 
@@ -207,7 +207,7 @@ def limited_gate(page, rank, always=False):
         return ""
     if always and lim.get("daily_posts"):      # owner 24 Dec: the daily rasipalan and the morning gold rate go on every page (carousels are refused before)
         return ""
-    if is_cut(rank):      # owner 24 Dec: a power cut always goes, also after the day's number
+    if is_cut(rank):      # owner 24 Dec: a power cut goes also after this number (31 Dec: up to fb_daily_max, daily_max_gate)
         return ""
     if always:
         return IMPORTANT_ONLY + " (rasipalan / gold / carousel stay on Instagram)"
@@ -396,28 +396,30 @@ def _cfg_int(key, default):
 def daily_max():
     """owner 22 Dec: HARD maximum of Facebook news a day on one page (config "fb_daily_max", 10) - Facebook restricts new pages fast, so
     Instagram may post 24 but Facebook never more than this, not even an urgent news; 0 / FB_DAILY_MAX_OFF=1 = off.
-    owner 24 Dec: the 10 are all posts of the day (news + rasipalan + gold rate); only a power cut still posts after them"""
+    owner 24 Dec: the 10 are all posts of the day (news + rasipalan + gold rate).
+    owner 31 Dec evening: the 10 are the limit for a power cut too - the last fb_cut_reserve places of the day are kept for power cuts"""
     if os.environ.get("FB_DAILY_MAX_OFF") == "1":      # the older tests check the earlier rules (tests/conftest.py sets it)
         return 0
     return _cfg_int("fb_daily_max", 10)
 
 
 def cut_reserve():
-    """owner 22 Dec: the last fb_cut_reserve of the day's fb_daily_max slots are kept for power cuts. owner 24 Dec: 0 - a power cut posts
-    after the 10 too, so no slot has to be kept"""
+    """owner 22 Dec: the last fb_cut_reserve of the day's fb_daily_max places are kept for power cuts (31 Dec: 3 - no page had more than 3
+    power cuts on one day in December)"""
     return min(_cfg_int("fb_cut_reserve", 0), max(0, daily_max() - 1))
 
 
 def daily_max_gate(page, rank):
-    """'' or why not (owner 22 Dec): at the hard maximum only a power cut posts (owner 24 Dec: never missed). The word 'limit'
-    makes the news wait (a normal news that waits past its freshness is dropped by too_old, as before)."""
+    """'' or why not. owner 31 Dec evening: never more than fb_daily_max posts a day on Facebook, a power cut included; the other news
+    stop fb_cut_reserve places earlier, so a power cut always finds a place. The word 'limit' makes the news wait (a news that waits
+    past its freshness is dropped by too_old, as before)."""
     hmax = daily_max()
-    if not hmax or is_cut(rank):
+    if not hmax:
         return ""
     n = posted_today(page)
     if n >= hmax:
-        return f"Facebook daily limit {hmax} reached on this page (config fb_daily_max) - only a power cut today"
-    res = cut_reserve()
+        return f"Facebook daily limit {hmax} reached on this page (config fb_daily_max)"
+    res = 0 if is_cut(rank) else cut_reserve()
     if res and n >= hmax - res:
         return f"Facebook daily limit: the last {res} of the {hmax} a day are kept for power cuts (config fb_cut_reserve)"
     return ""
@@ -436,8 +438,8 @@ def gate(page, rank, always=False):
     why = limited_gate(page, rank, always)      # owner 12 Dec: Meta-limited page - important news only, few a day
     if why:
         return why
-    if always:      # the daily rasipalan
-        return ""
+    if always:      # the daily rasipalan (owner 31 Dec: not above the day's maximum either)
+        return daily_max_gate(page, {"power_cut": True})      # no place is kept back from it, only the hard maximum counts
     why = daily_max_gate(page, rank)      # owner 22 Dec: hard daily maximum + the slots kept for power cuts
     if why:
         return why

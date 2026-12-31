@@ -104,11 +104,11 @@ if __name__ == "__main__":
 
 
 class RetryWait(unittest.TestCase):
-    """owner 25 Nov: after an upload error YouTube waits 10 minutes before the next try"""
-    def test_ten_minutes_after_an_error(self):
+    """owner 25 Nov: after an upload error YouTube waits 15 minutes before the next try"""
+    def test_15_minutes_after_an_error(self):
         now = datetime.now(timezone.utc)
         s = ytupload.settings({"youtube_upload": {"per_day": 20, "gap_min": 5, "hours": [0, 24]}})
         with mock.patch.object(ytupload, "_state", return_value={"uploads": [], "failed_at": (now - timedelta(minutes=6)).isoformat()}):
             self.assertIn("error", ytupload.due("x", s, now))
-        with mock.patch.object(ytupload, "_state", return_value={"uploads": [], "failed_at": (now - timedelta(minutes=11)).isoformat()}):
+        with mock.patch.object(ytupload, "_state", return_value={"uploads": [], "failed_at": (now - timedelta(minutes=16)).isoformat()}):
             self.assertEqual(ytupload.due("x", s, now), "")

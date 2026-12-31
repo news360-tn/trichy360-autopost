@@ -1357,8 +1357,8 @@ def gap_exempt(row):
 
 
 def gap_min(row, spacing):
-    """owner 31 Dec, evening ("one hour is not fixed; a news must be out before the others have it"): the gap this news keeps after the page's last post -
-    posting.spacing_min (45), and only posting.urgent_gap_min (20) for a power cut, an urgent topic, an accident, a warning or a news about today"""
+    """owner 31 Dec, night ("news must be out first"): the gap this news keeps after the page's last post - posting.spacing_min (15), for a power cut too;
+    posting.urgent_gap_min (15) can be made shorter for a power cut, an urgent topic, an accident, a warning or a news about today"""
     p = CONFIG.get("posting") or {}
     u = float(p.get("urgent_gap_min") or 0)
     return min(spacing, u) if p.get("gap_for_all") and u > 0 and (goes_first(row) or prime_urgent(row)) else spacing
@@ -2707,7 +2707,7 @@ def create_with_collab(uid, token, params, collab):
             LAST_CONTAINER.update(r)
             return r["id"]
         except RuntimeError as e:
-            if ig_limit_kind(e):      # owner 21 Nov: a limit is never tried again at once without the collaborator / location
+            if ig_limit_kind(e) or is_transient(e):      # owner 21 Nov: a limit is never tried again at once without the collaborator / location; owner 31 Dec: a temporary error neither (it waits 15 minutes)
                 raise IgLimit(str(e)) from None
             raise
 
@@ -2754,6 +2754,8 @@ def publish_carousel(token, urls, caption, collab, alt=""):
             try:
                 return ig("POST", f"{uid}/media", token, image_url=u, is_carousel_item="true", alt_text=f"{alt} - slide {i}")["id"]
             except Exception as e:
+                if ig_limit_kind(e) or is_transient(e):      # owner 31 Dec: never a second try at once
+                    raise
                 log("alt text refused, posting without it:", e)
         return ig("POST", f"{uid}/media", token, image_url=u, is_carousel_item="true")["id"]
     kids = [kid(u, i) for i, u in enumerate(urls, 1)]
@@ -2825,8 +2827,8 @@ def publish_reel(token, video_url, caption, collab, cover_url=""):
         try:
             cid, collab_ok, why = _ig_direct(d, dict(prm, thumb_offset=str(COVER_AT_MS)), path, collab)
         except Exception as e:
-            if ig_limit_kind(e):
-                raise      # owner 21 Nov: a limit waits - never a second try by the link at once
+            if ig_limit_kind(e) or is_transient(e):
+                raise      # owner 21 Nov: a limit waits - never a second try by the link at once; owner 31 Dec: a temporary error too (15 minutes)
             import errnote
             if errnote.strict():      # owner 26 Nov: no second try at once - the next try (after 10 min) goes by the link
                 igdirect.off(PAGE, e)
@@ -2850,7 +2852,7 @@ def publish_reel(token, video_url, caption, collab, cover_url=""):
             try:
                 cid, collab_ok, why = _ig_direct(d, dict(prm, thumb_offset=str(COVER_AT_MS)), path, collab)
             except Exception as e2:      # owner 14 Dec: a second ProcessingFailedError used to end the reel here - the GitHub link was never tried
-                if ig_limit_kind(e2) or not githost.enabled():
+                if ig_limit_kind(e2) or is_transient(e2) or not githost.enabled():
                     raise
                 log("direct upload refused again - the GitHub link is tried:", str(e2)[:160])
             if cid:      # the file is on Instagram: publish it; from here on NO fallback (a reel is never posted twice)
@@ -3328,7 +3330,7 @@ def comment_for(media_id):
 
 def first_comment(token, media_id, sid, row):
     """owner 19 Nov: the source comment above, posted by the page right after the news post is recorded - automatically, no approval.
-    owner 21 Nov: every news reel has it - only news with its source link is posted (link_hold); a refused comment is tried once more.
+    owner 21 Nov: every news reel has it - only news with its source link is posted (link_hold); a refused comment is not sent again.
     Never raises: a comment problem never touches the post."""
     try:
         if not CONFIG.get("first_comment", False) or not media_id or not row:
@@ -3338,17 +3340,8 @@ def first_comment(token, media_id, sid, row):
             log("no first comment: a power cut, or its source is not known", sid)
             return
         remember_comment(media_id, source_comment(row, link_shown=True))      # owner 25 Nov: the same source text goes on YouTube (31 Dec: with its link)
-        for attempt in (1, 2):
-            try:
-                ig("POST", f"{media_id}/comments", token, message=msg)
-                log("source comment added", sid, media_id)
-                return
-            except Exception as e:
-                import errnote
-                if attempt == 2 or not is_transient(e) or ig_limit_kind(e) or errnote.strict():      # owner 26 Nov: no quick repeat
-                    raise
-                log("source comment refused once - trying again:", str(e)[:150])
-                time.sleep(8)
+        ig("POST", f"{media_id}/comments", token, message=msg)      # owner 31 Dec: one try - after an error nothing is sent again at once (the caption names the paper too)
+        log("source comment added", sid, media_id)
     except Exception as e:
         k = ig_limit_kind(e)
         if k in ("block", "rate"):      # owner 21 Nov: too many requests - the page slows down
@@ -3483,6 +3476,8 @@ def story_catchup(max_new=6):
                 if hit:
                     stories.remove(hit)      # one story belongs to one post
                     continue
+                if str((shared.get(f"f:{m.get('id')}") or {}).get("at", "")) > (now - timedelta(minutes=RETRY_MIN)).isoformat():      # owner 31 Dec: 15 minutes after an error
+                    continue
                 if used + 1 > total - reserve:
                     log(f"story catch-up {pg}: {used}/{total} posts in 24 h - the rest waits for room")
                     break
@@ -3562,8 +3557,9 @@ def story_image(jpg, dst):
 # ---------------------------------------------------------------- main flows
 # owner 24 Nov: "any issue - retry 5 min after, max 3 times; still an issue - wait 15 min, retry 2 times" (then Hold + e-mail).
 # The posting gap itself (5 minutes) is not changed. Instagram's own limits (daily 50, blocked, too many requests) keep their waits.
-CUT_RETRY_MIN = 10      # owner 21 Dec: a power cut that did not post is tried again every 10 minutes while its cut day is not over (the page keeps posting other news)
-RETRY_PLAN_MIN = (10, 10, 10, 10, 10, 60)      # owner 27 Nov: after ANY error 5 tries 10 minutes apart (never at once), then one last try 1 hour later, then Hold
+RETRY_MIN = 15      # owner 31 Dec: after ANY error nothing is tried again at once - the page waits 15 minutes (was 10)
+CUT_RETRY_MIN = RETRY_MIN      # owner 21 Dec: a power cut that did not post is tried again every 15 minutes while its cut day is not over (the page keeps posting other news)
+RETRY_PLAN_MIN = (RETRY_MIN,) * 5 + (60,)      # owner 27 Nov: after ANY error 5 tries 15 minutes apart (never at once), then one last try 1 hour later, then Hold
 
 
 def _tries_file():
@@ -3586,7 +3582,7 @@ def _tries_save(st):
 
 
 def retry_waits(sid, now=None):
-    """owner 27 Nov: a news in its 1-hour wait (after 5 failed tries 10 minutes apart) is not tried again before the hour is over"""
+    """owner 27 Nov: a news in its 1-hour wait (after 5 failed tries 15 minutes apart) is not tried again before the hour is over"""
     now = now or datetime.now(timezone.utc)
     for f in CACHE.glob("_tries_*.json") if CACHE.exists() else []:
         try:
@@ -3611,7 +3607,7 @@ NEWS_ONLY = re.compile(r"^\s*(?:Fact check:|Reel check failed)|caption was too l
 
 
 def report_failure(row, kind, e):
-    """owner 27 Nov: a news that could not be posted is tried again 10 minutes later, 5 times, then once more 1 hour later; only after
+    """owner 27 Nov: a news that could not be posted is tried again 15 minutes later, 5 times, then once more 1 hour later; only after
     that last try it goes on Hold (the sheet puts a story on Hold at its 3rd error report)"""
     sid = row.get("story_id")
     key = f"{sid}:{kind}"
@@ -3620,14 +3616,14 @@ def report_failure(row, kind, e):
     v["n"] = n = int(v.get("n", 0)) + 1
     if n <= len(RETRY_PLAN_MIN):
         wait = RETRY_PLAN_MIN[n - 1]
-        until_min = CUT_RETRY_MIN if wait > 10 and is_power_cut(row) and not power_cut_day_passed(row) else wait      # owner 21 Dec: a power cut whose day is not over waits 10 minutes, not 1 hour
+        until_min = CUT_RETRY_MIN if wait > RETRY_MIN and is_power_cut(row) and not power_cut_day_passed(row) else wait      # owner 21 Dec: a power cut whose day is not over waits 15 minutes, not 1 hour
         v.update(last=datetime.now(timezone.utc).isoformat(timespec="seconds"), error=str(e)[:300])
         own = bool(NEWS_ONLY.search(str(e)))
-        if wait > 10 or own:      # owner 27 Nov: the 1-hour wait is for THIS news only (retry_waits) - the page goes on posting other news
+        if wait > RETRY_MIN or own:      # owner 27 Nov: the 1-hour wait is for THIS news only (retry_waits) - the page goes on posting other news
             v["until"] = (datetime.now(timezone.utc) + timedelta(minutes=until_min)).isoformat(timespec="seconds")
         st[key] = v
         _tries_save(st)
-        if wait <= 10 and not own:
+        if wait <= RETRY_MIN and not own:
             ig_pause(PAGE, e, "retry", minutes=wait)
         log(f"NOT POSTED {sid} {kind} (try {n} of {len(RETRY_PLAN_MIN) + 1}) - tried again in {until_min} minutes:", str(e)[:200])
         import errnote      # owner 26 Nov: every posting error is noted at once
@@ -3764,7 +3760,7 @@ def gap_not_over(row, page, fresh=False):
 def minutes_since_posted_record(page):
     """minutes since the newest poster/posted record of this page in this checkout (1e9 when none) - a second source beside the feed"""
     try:
-        every = bool((CONFIG.get("posting") or {}).get("gap_for_all"))      # 31 Dec: one hour after EVERY post, a carousel or a gold rate too
+        every = bool((CONFIG.get("posting") or {}).get("gap_for_all"))      # 31 Dec: the gap is kept after EVERY post, a carousel or a gold rate too
         newest = max((f.name[:15] for f in POSTED_DIR.glob(f"*-{page}-*.json") if every or not re.search(r"rasipalan|gold|-CAR-", f.name, re.I)),
                      default="")
         if not newest:
@@ -3805,7 +3801,7 @@ def ig_pause_file(page):
 
 PAUSE_WHY = {"restricted": "Instagram restricted this account (check the Instagram app: Settings - Account status)", "block": "Instagram blocked publishing", "create": "Instagram's limit on new posts (too many made in 24 h)",
              "rate": "Instagram asked to slow down (too many requests)",
-             "retry": "Instagram had a temporary error - posting again after 5 minutes"}
+             "retry": "Instagram had a temporary error - posting again after 15 minutes"}
 
 
 def ig_pause_kind(page):
@@ -3838,7 +3834,7 @@ def ig_pause(page, e, kind="block", minutes=None):
     try:
         import blockwait      # owner 27 Nov: a temporary block waits the time Instagram states, else 2 hours - no tries in between
         if kind == "retry":      # owner 23 Nov: a temporary error - wait, then post again (owner 27 Nov: 10 minutes x 5, then 1 hour, RETRY_PLAN_MIN)
-            hours = float(minutes if minutes is not None else CONFIG.get("ig_retry_wait_min", 10)) / 60
+            hours = float(minutes if minutes is not None else CONFIG.get("ig_retry_wait_min", RETRY_MIN)) / 60
         elif kind == "rate":
             hours = blockwait.wait_hours(e, float(CONFIG.get("ig_rate_pause_min", 120)) / 60)
         elif kind == "restricted":      # owner 24 Nov: checked again every 2 hours (a restriction can lift in hours)
@@ -4734,7 +4730,7 @@ def run_story_page(row, page):
                 log("LIMIT: Instagram post limit hit while posting reel", sid, "- waits, not a failure")
             elif is_transient(e):
                 log("TEMPORARY Instagram problem while posting reel", sid, str(e)[:200])
-                report_failure(row, "reel", e)      # owner 23 Nov: a temporary error waits 10 minutes, then the news posts
+                report_failure(row, "reel", e)      # owner 31 Dec: a temporary error waits 15 minutes, then the news posts
             else:
                 log("ERROR reel", sid, e)
                 alert(f"ERROR reel {sid}", e)

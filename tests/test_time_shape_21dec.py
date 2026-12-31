@@ -70,7 +70,7 @@ def test_config_has_the_owners_plan():
     assert c, "config.json time_shape is off"
     assert [(b["from"], b["to"], b["max"]) for b in c["block_caps"]] == PLAN
     assert sum(b["max"] for b in c["block_caps"]) == sum(SHAPE)
-    assert c["cut_gap_min"] == 30
+    assert c["cut_gap_min"] == 15      # owner 31 Dec, night: 15 minutes after every post
     assert CFG["prime_time"]["windows"] == [["00:00", "24:00"]]      # no night rule (was 05:45-24:00)
     assert CFG["prime_time"]["immediate"] == "power_cut"      # a power cut still posts at once
     assert not (CFG.get("evening_reserve") or {}).get("on")      # the block quotas replace the evening reserve
@@ -305,6 +305,6 @@ def test_simulated_day_follows_the_owners_plan(env, tmp_path):
     cap = max(int(b.get("per_hour", 0) or 0) for b in timeshape.cfg(CFG)["block_caps"])
     assert all(sum(1 for u in pa if timedelta(0) <= t - u < timedelta(minutes=60)) <= cap for t in pa)      # no burst
     assert len(qa) == len(_supply()) + 4 - sum(SHAPE) - 4      # the 10 news over the day's 21 wait for tomorrow (none lost); the 4 power cuts are all posted
-    # power cuts: all four posted, at once when the gap is free, never within 30 minutes of each other, outside the count
-    assert len(ca) == 4 and ca[0] == at(10, 0) and ca[1] - ca[0] >= timedelta(minutes=30) and ca[2] - ca[1] >= timedelta(minutes=30)
+    # power cuts: all four posted, at once when the gap is free, never within 15 minutes of each other (30 until 31 Dec), outside the count
+    assert len(ca) == 4 and ca[0] == at(10, 0) and ca[1] - ca[0] >= timedelta(minutes=15) and ca[2] - ca[1] >= timedelta(minutes=15)
     assert ca[3] == at(19, 0)

@@ -1,5 +1,5 @@
 """owner 27 Nov: 30 news a day per page on Instagram / Facebook / YouTube (rasipalan and gold rate not counted), best by views first;
-after an error 5 tries 10 minutes apart then one try 1 hour later; a temporary block waits the time the platform states, else 2 hours;
+after an error 5 tries 15 minutes apart then one try 1 hour later; a temporary block waits the time the platform states, else 2 hours;
 news collected every 2 hours."""
 import json
 import re
@@ -59,11 +59,11 @@ class ThirtyNewsADay(unittest.TestCase):
 
 class RetryPlan(unittest.TestCase):
     def test_instagram_plan(self):
-        self.assertEqual(post.RETRY_PLAN_MIN, (10, 10, 10, 10, 10, 60))
+        self.assertEqual(post.RETRY_PLAN_MIN, (15, 15, 15, 15, 15, 60))
 
     def test_facebook_plan(self):
         self.assertEqual(facebook.MAX_TRIES, 7)
-        self.assertEqual([facebook.retry_wait_min(n) for n in range(1, 7)], [10, 10, 10, 10, 10, 60])
+        self.assertEqual([facebook.retry_wait_min(n) for n in range(1, 7)], [15, 15, 15, 15, 15, 60])
 
     def test_facebook_post_never_sent_again_at_once(self):
         calls = []
@@ -73,7 +73,7 @@ class RetryPlan(unittest.TestCase):
         with mock.patch.object(facebook.requests, "request", side_effect=boom), mock.patch.object(facebook.time, "sleep"):
             with self.assertRaises(RuntimeError):
                 facebook._call("POST", "1/video_reels", "t", x=1)
-            self.assertEqual(calls, ["POST"])      # one try only - the next one 10 minutes later
+            self.assertEqual(calls, ["POST"])      # one try only - the next one 15 minutes later
             calls.clear()
             with self.assertRaises(RuntimeError):
                 facebook._call("GET", "1", "t")
@@ -87,8 +87,8 @@ class RetryPlan(unittest.TestCase):
             st = ytupload._state("pg")
             st.update(failed_at=now.isoformat(), fail_n=5, fail_ig="m1")
             ytupload._save("pg", st)
-            self.assertIn("10 min", ytupload.due("pg", s, now + timedelta(minutes=5)))
-            self.assertEqual(ytupload.due("pg", s, now + timedelta(minutes=11)), "")
+            self.assertIn("15 min", ytupload.due("pg", s, now + timedelta(minutes=5)))
+            self.assertEqual(ytupload.due("pg", s, now + timedelta(minutes=16)), "")
             st.update(fail_n=6)
             ytupload._save("pg", st)
             self.assertIn("60 min", ytupload.due("pg", s, now + timedelta(minutes=30)))

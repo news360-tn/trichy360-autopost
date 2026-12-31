@@ -901,9 +901,15 @@ def cmd_decide():
         plan = dayplan.plan()
         if plan:
             n_, c_ = dayplan.today(st.get("rounds"), at.astimezone(IST).strftime("%Y-%m-%d"))
-            top = min(top, dayplan.places(plan, at.astimezone(IST).hour, n_))
+            try:      # owner 31 Dec, night: posted today + ready and waiting, so a news that is written is out at once
+                used_ = dayplan.taken(bridge_get("queue").get("rows", []), "trichy", at.astimezone(IST))
+            except Exception as e:
+                log("day plan: the queue was not readable:", str(e)[:120])
+                used_ = None
+            used_ = n_ if used_ is None else used_
+            top = min(top, dayplan.places(plan, at.astimezone(IST).hour, used_))
             rest, held_ = dayplan.hold_crime(rest, dayplan.crime_left(plan, c_))
-            log(f"day plan: {n_} news written today ({c_} crime) - this round writes {top}; {len(held_)} crime news over the day's limit wait")
+            log(f"day plan: {n_} news written today ({c_} crime), {used_} of the day's places used - this round writes {top}; {len(held_)} crime news over the day's limit wait")
         try:      # owner 21 Dec (topic mix, research_free/topicmix.py): this round's places go to crime / accident / civic / weather first, the weak topics keep a minimum
             import learned as _lt
             rest, _why = topicmix.arrange(rest, top, topicmix.day_topics_from_rounds(st.get("rounds"), at.astimezone(IST).strftime("%Y-%m-%d")),

@@ -3,7 +3,7 @@ Your credit balance is too low)'): a power cut never depends on an AI writer.
   * the AI writers fail / give no story -> the notice's story is written by CODE (research_free/cut_code.py) in the same run, with every area,
     the day and the time, and it files like any story;
   * a merged notice ('url1||url2') is opened by the writer's own path (it was 'could not open ... 404' and never written);
-  * a power cut that did not post is tried again every 10 minutes while its cut day is not over - never on Hold, never dropped."""
+  * a power cut that did not post is tried again every 15 minutes while its cut day is not over - never on Hold, never dropped."""
 import datetime
 import json
 import sys
@@ -160,8 +160,8 @@ def test_failed_power_cut_post_is_tried_again_every_10_minutes_never_held(monkey
     v = store["RN-PC1:reel"]
     until = datetime.datetime.fromisoformat(v["until"])
     minutes = (until - datetime.datetime.now(datetime.timezone.utc)).total_seconds() / 60
-    assert 0 < minutes <= post.CUT_RETRY_MIN + 0.5      # owner 21 Dec: 10 minutes (was 1 hour)
-    assert post.CUT_RETRY_MIN == 10
+    assert 0 < minutes <= post.CUT_RETRY_MIN + 0.5      # owner 31 Dec: 15 minutes (was 1 hour, then 10 minutes)
+    assert post.CUT_RETRY_MIN == 15
 
 
 def test_other_news_keeps_its_one_hour_wait_and_hold(monkeypatch):

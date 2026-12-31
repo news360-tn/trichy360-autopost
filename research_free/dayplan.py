@@ -1,15 +1,18 @@
 """31 Dec (15 posts a day, at most 3 of them crime - the same file on all 7 pages): HOW MANY news a collection round writes.
 
-  places      the day's written news follow config news_poster.round_top ("0=2,4=4,8=4,12=3,16=3,20=2" = 18 a day). A round may write what is
-              still open up to its own time (+20 % and one more, because some drafts are refused) - before, the first rounds could use up the
-              day's maximum and the afternoon and evening got nothing new.
+  places      the day's news follow config news_poster.round_top ("0=2,4=4,8=3,12=2,16=2,20=2" = 15 a day). A round may write what is still
+              open up to its own time and one more (a draft may be refused); the news posted today and the news still waiting are counted
+              (taken). So the best news of a round is out 15 minutes apart, nothing waits for hours behind older news and the evening has its
+              places. Simulated with 15 minutes between posts: written to posted 15 minutes in the middle; without counting the waiting news
+              the 15 places were full at 10 in the morning and the evening's news waited for the next day.
   crime       at most crime_max (3) crime news a day are posted, so only one more than that is written (at most 2 a round). Before, EVERY crime
               news was written on top of the round's count: a simulated Coimbatore day wrote 13 crime news of 18 and could post 5 in all.
   must        a must topic (most views on the page) still goes first, but inside the round's count and in at most half of its places.
 Switched on with news_poster.on + posting.gap_for_all in poster/config.json."""
+import datetime
 import json
-import math
 import os
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -34,11 +37,32 @@ def is_crime(title):
         return False
 
 
+def taken(rows, page, now=None):
+    """places of today that are used: the news posted today on `page` and the ready news of the last 24 hours still waiting for its turn (`rows` = the
+    bridge's queue); power cuts are left out, and a news that is held or already posted does not wait. None = not known (then: written today)"""
+    try:
+        sys.path.insert(0, str(HERE.parent / "poster"))
+        import post
+        now = now or datetime.datetime.now(post.IST)
+        n = post.news_today(page, now) - post.cuts_today(page, now)
+        for r in rows:
+            at = post.filed_at(r)
+            if not at or not 0 <= (now - at).total_seconds() <= 24 * 3600 or r.get(page + "_link") or page not in post.pages_of(r):
+                continue
+            if post.is_power_cut(r) or list(post.POSTED_DIR.glob(f"*-{page}-{r.get('story_id')}.json")) or post.skip_reason(r):
+                continue
+            n += 1
+        return n
+    except Exception as e:
+        print("day plan: the waiting news not counted:", str(e)[:120])
+        return None
+
+
 def places(p, hour, written):
-    """how many news may still be written up to this hour of the day (IST); `written` = written today, power cuts left out"""
+    """how many news may still be written up to this hour of the day (IST); `written` = the places used today (taken), power cuts left out"""
     slots = [(int(h), int(n)) for h, n in (x.split("=") for x in str(p["round_top"]).split(",") if x.strip())]
     open_ = sum(n for h, n in slots if h <= hour)
-    return max(0, math.ceil(open_ * 1.2) + 1 - int(written)) if open_ else 0
+    return max(0, open_ + 1 - int(written)) if open_ else 0
 
 
 def crime_left(p, written):

@@ -110,15 +110,15 @@ def test_only_the_owner_starts_again():
     assert "workflow_dispatch" in y and "schedule" not in y and "started.json" in y
 
 
-# ---------------------------------------------------------------- 15 a day, 45 minutes, 3 crime, power cut above
+# ---------------------------------------------------------------- 15 a day, 15 minutes, 3 crime, power cut above
 
 def test_the_numbers():
     np = CFG["news_poster"]
-    assert np["on"] is True and np["day_max"] == np["hard_max"] == np["ramp"]["max"] == 15 and np["crime_max"] == 3 and np["spacing_min"] == CFG["posting"]["spacing_min"] == 45 and CFG["posting"]["urgent_gap_min"] == 20
+    assert np["on"] is True and np["day_max"] == np["hard_max"] == np["ramp"]["max"] == 15 and np["crime_max"] == 3 and np["spacing_min"] == CFG["posting"]["spacing_min"] == CFG["posting"]["urgent_gap_min"] == CFG["time_shape"]["cut_gap_min"] == 15
     assert CFG["posting"]["gap_for_all"] is True
     assert (np["reel_max"] + np["poster_max"]) >= 15
     y = CFG["youtube_upload"]
-    assert y["per_day"] == 4 and CFG["yt_daily_max"] == 5 and CFG["fb_daily_max"] == 8
+    assert y["per_day"] == 4 and CFG["yt_daily_max"] == 10 and CFG["fb_daily_max"] == 10 and CFG["fb_cut_reserve"] == 3
     assert CFG["daily_posts"] == {"rasipalan": False, "gold": False} or not any(v for k, v in CFG["daily_posts"].items() if k in ("rasipalan", "gold"))
     assert CFG["ai_label_must"] is True and sorted(CFG["calm_only"]) == ["facebook", "youtube"]
 
@@ -132,7 +132,7 @@ def test_a_post_before_the_gap_is_over_is_not_published(monkeypatch):
     cut = {"story_id": "RN-1", "headline_ta": "நாளை மின்தடை", "category": "power cut"}
     news = {"story_id": "RN-2", "headline_ta": "பழைய பேருந்து நிலையத்தில் புதிய நூலகம்", "category": "general"}
     monkeypatch.setattr(post, "IG_FEED_FAILED", type(post.IG_FEED_FAILED)())
-    for mins, cut_held, news_held in ((19, True, True), (21, False, True), (44, False, True), (46, False, False)):      # 45 minutes, a power cut 20
+    for mins, cut_held, news_held in ((5, True, True), (14, True, True), (16, False, False)):      # 15 minutes, a power cut too
         monkeypatch.setattr(post, "minutes_since_last_post", lambda page, m=mins: m)
         monkeypatch.setattr(post, "minutes_since_posted_record", lambda page, m=mins: m)
         assert [post.gap_not_over(r, "karur", fresh=True) for r in (cut, news)] == [cut_held, news_held]
@@ -385,7 +385,10 @@ def test_rasipuram_news_goes_on_namakkal_while_rasipuram_is_off():
 
 
 # ---------------------------------------------------------------- the day plan: 15 places over the whole day, the best news first
-def _plan_day(monkeypatch, tmp_path):
+def _plan_day(monkeypatch, tmp_path, plan=(["06:00", 3], ["09:00", 6], ["12:00", 8], ["15:00", 10], ["18:00", 12], ["21:00", 14], ["24:00", 15])):
+    """the day plan is off since the night of 31 Dec (no day_plan in the config: the hours of news_poster.block_caps count); it stays usable"""
+    if plan:
+        monkeypatch.setitem(post.CONFIG["time_shape"], "day_plan", [list(x) for x in plan])
     monkeypatch.setattr(post, "POSTED_DIR", tmp_path)
     monkeypatch.setattr(post, "SOFT_CAP", 15)
     for f in ("is_power_cut", "is_manual", "is_priority_news", "must_go", "prime_urgent"):
@@ -447,14 +450,14 @@ def test_the_best_waiting_news_goes_first(monkeypatch):
 
 
 # ---------------------------------------------------------------- the collection rounds share the day (research_free/dayplan.py)
-PLAN = {"round_top": "0=2,4=4,8=4,12=3,16=3,20=2", "crime_max": 3}
+PLAN = {"round_top": "0=2,4=4,8=3,12=2,16=2,20=2", "crime_max": 3}
 
 
 def test_a_round_never_writes_the_places_of_the_evening():
     import dayplan as D
-    assert [D.places(PLAN, h, 0) for h in (0, 5, 8, 12, 16, 20)] == [4, 9, 13, 17, 21, 23]
-    assert D.places(PLAN, 5, 9) == 0 and D.places(PLAN, 16, 13) == 8      # what the morning did not write is still open
-    assert D.places(PLAN, 20, 21) == 2
+    assert [D.places(PLAN, h, 0) for h in (0, 5, 8, 12, 16, 20)] == [3, 7, 10, 12, 14, 16]
+    assert D.places(PLAN, 5, 9) == 0 and D.places(PLAN, 16, 8) == 6      # what the morning did not write is still open
+    assert D.places(PLAN, 20, 14) == 2 and D.places(PLAN, 20, 16) == 0
 
 
 def test_crime_news_over_the_limit_is_not_written():
@@ -486,17 +489,20 @@ def test_the_day_plan_is_on_and_used(monkeypatch):
     import dayplan as D
     monkeypatch.setenv("NEWS_POSTER", "1")
     p = D.plan()
-    assert p["crime_max"] == 3 and sum(int(x.split("=")[1]) for x in p["round_top"].split(",")) >= p["day_max"]
+    assert p["crime_max"] == 3 and sum(int(x.split("=")[1]) for x in p["round_top"].split(",")) == p["day_max"] and p["round_top"] == PLAN["round_top"]
     f = ROOT / "research_free" / "pick.py"
     src = (f if f.exists() else ROOT / "research_free" / "collect.py").read_text(encoding="utf-8")
     assert "dayplan.places(" in src and "dayplan.crime_left(" in src
 
 
-def test_the_gap_is_45_minutes_and_20_for_urgent_news(monkeypatch):
+def test_an_urgent_news_can_have_a_shorter_gap(monkeypatch):
     """owner 31 Dec, evening: 'one hour is not fixed - a news must be out before the others have it'"""
     calm, urgent = {"story_id": "RN-1", "headline_ta": "பூங்கா திறப்பு"}, {"story_id": "RN-2", "headline_ta": "லாரி மோதி விபத்து"}
     monkeypatch.setattr(post, "goes_first", lambda r: False)
     monkeypatch.setattr(post, "prime_urgent", lambda r: r is urgent)
+    assert (post.gap_min(calm, 15), post.gap_min(urgent, 15)) == (15, 15)      # owner 31 Dec, night: the same for all
+    monkeypatch.setitem(post.CONFIG["posting"], "spacing_min", 45)
+    monkeypatch.setitem(post.CONFIG["posting"], "urgent_gap_min", 20)
     assert (post.gap_min(calm, 45), post.gap_min(urgent, 45), post.gap_min(urgent, 10)) == (45, 20, 10)
     monkeypatch.setattr(post, "DRY", False)
     monkeypatch.setattr(post, "MANUAL", False)
@@ -506,3 +512,95 @@ def test_the_gap_is_45_minutes_and_20_for_urgent_news(monkeypatch):
     for minutes, held in ((15, (True, True)), (30, (True, False)), (50, (False, False))):      # the feed counts a post made by hand too
         monkeypatch.setattr(post, "minutes_since_last_post", lambda p, m=minutes: m)
         assert (post.gap_not_over(calm, post.PAGE, fresh=True), post.gap_not_over(urgent, post.PAGE, fresh=True)) == held, minutes
+
+
+# ---------------------------------------------------------------- owner 31 Dec, night: 15 minutes after every post, only the important news of the day
+def test_nothing_is_written_that_can_not_go_out_today(monkeypatch, tmp_path):
+    """places of the day used = posted today + ready and waiting; a power cut, a held news, a posted one and an old one do not count"""
+    import dayplan as D
+    now = dt.datetime(2027, 1, 5, 8, 20, tzinfo=post.IST)
+    monkeypatch.setattr(post, "POSTED_DIR", tmp_path)
+    monkeypatch.setattr(post, "is_power_cut", lambda r: r["story_id"] == "RN-cut")
+    monkeypatch.setattr(post, "skip_reason", lambda r: "held" if r["story_id"] == "RN-held" else "")
+    page = post.PAGE
+    for h in (1, 5):
+        t = now.replace(hour=h).astimezone(dt.timezone.utc)
+        (tmp_path / f"{t:%Y%m%d-%H%M%S}-{page}-RN-{h}.json").write_text(json.dumps({"headline": "பூங்கா திறப்பு"}), encoding="utf-8")
+    row = lambda i, filed="5 Jan 2027, 04:40", **k: dict({"story_id": f"RN-{i}", "researched": filed, "headline_ta": "பூங்கா திறப்பு", "post_status": "Queued"}, **k)      # noqa: E731
+    rows = [row(11), row(12, "4 Jan 2027, 20:40"), row("cut"), row("held"), row(5), row(13, "4 Jan 2027, 04:40"), row(14, **{page + "_link": "https://www.instagram.com/p/x/"})]
+    assert D.taken(rows, page, now) == 4      # two posted, two waiting
+    assert D.places(PLAN, 8, 4) == 6 and D.places(PLAN, 8, 10) == 0
+    monkeypatch.setattr(post, "news_today", lambda *a: 1 / 0)
+    assert D.taken(rows, page, now) is None      # not known: the round counts what was written today
+
+
+def test_the_round_asks_for_the_waiting_news():
+    f = ROOT / "research_free" / "pick.py"
+    src = (f if f.exists() else ROOT / "research_free" / "collect.py").read_text(encoding="utf-8")
+    assert f'"{post.PAGE}"' in src[src.index("dayplan.taken("):][:120] and src.index("dayplan.taken(") < src.index("dayplan.places(")
+
+
+def test_the_hours_of_30_december(monkeypatch, tmp_path):
+    """an ordinary news waits only when its part of the day is full; an urgent one and a power cut never wait for that"""
+    page, out, wait = _plan_day(monkeypatch, tmp_path, None)
+    caps = CFG["news_poster"]["block_caps"]
+    assert [b["max"] for b in caps] == [4, 6, 5, 3, 5, 5, 2] and not any(b.get("per_hour") for b in caps) and "day_plan" not in CFG["time_shape"]
+    monkeypatch.setitem(post.CONFIG["time_shape"], "block_caps", caps)
+    out(3)
+    assert wait(5) == ""
+    out(4)
+    assert wait(5) and wait(7) == "" and wait(5, prime_urgent=True) == "" and wait(5, is_power_cut=True) == ""
+
+
+# ---------------------------------------------------------------- owner 31 Dec, night: after an error nothing is tried again at once, only 15 minutes later
+TEMP = "Instagram 1/media: {'message': 'An unexpected error has occurred. Please retry your request later.', 'is_transient': True, 'code': 2}"
+
+
+def test_after_an_error_the_next_try_is_15_minutes_later(monkeypatch, tmp_path):
+    import facebook
+    import ytupload
+    assert post.RETRY_PLAN_MIN == (15, 15, 15, 15, 15, 60) and post.CUT_RETRY_MIN == 15 and CFG["ig_retry_wait_min"] == 15
+    assert facebook.RETRY_WAIT_MIN == ytupload.RETRY_WAIT_MIN == 15
+    monkeypatch.setattr(post, "CACHE", tmp_path)
+    monkeypatch.setattr(post, "LIMIT", {})
+    post.report_failure({"story_id": "RN-9", "row": 3, "headline_ta": "பூங்கா திறப்பு"}, "reel", TEMP)
+    until = dt.datetime.fromisoformat(json.loads(post.ig_pause_file(post.PAGE).read_text(encoding="utf-8"))["until"])
+    assert 14 < (until - dt.datetime.now(dt.timezone.utc)).total_seconds() / 60 <= 15 and post.ig_pause_kind(post.PAGE) == "retry"      # the whole page waits
+
+
+def test_a_temporary_error_is_not_answered_with_another_request(monkeypatch):
+    """before: the same post was sent again at once without the location / the alt text / by its link"""
+    calls = []
+
+    def ig(method, path, token, **k):
+        calls.append(path)
+        raise RuntimeError(TEMP)
+    monkeypatch.setattr(post, "ig", ig)
+    monkeypatch.setattr(post, "LOC_ID", "123")
+    monkeypatch.setattr(post, "ig_account", lambda t: ("1", "x"))
+    with pytest.raises(Exception):
+        post.create_with_collab("1", "t", {"media_type": "REELS", "caption": "x"}, False)
+    assert len(calls) == 1
+    calls.clear()
+    with pytest.raises(Exception):
+        post.publish_carousel("t", ["https://x.in/1.jpg", "https://x.in/2.jpg"], "x", False, alt="x")
+    assert len(calls) == 1
+    calls.clear()
+    monkeypatch.setitem(post.CONFIG, "first_comment", True)
+    monkeypatch.setattr(post, "source_comment", lambda *a, **k: "x")
+    monkeypatch.setattr(post, "remember_comment", lambda *a, **k: None)
+    post.first_comment("t", "77", "RN-9", {"story_id": "RN-9"})
+    assert len(calls) == 1
+
+
+def test_a_wrong_location_still_goes_without_it(monkeypatch):
+    calls = []
+
+    def ig(method, path, token, **k):
+        calls.append("location_id" in k)
+        if "location_id" in k:
+            raise RuntimeError("Instagram 1/media: {'message': 'Invalid parameter location_id', 'code': 100}")
+        return {"id": "9"}
+    monkeypatch.setattr(post, "ig", ig)
+    monkeypatch.setattr(post, "LOC_ID", "123")
+    assert post.create_with_collab("1", "t", {"media_type": "REELS", "caption": "x"}, False)[0] == "9" and calls == [True, False]

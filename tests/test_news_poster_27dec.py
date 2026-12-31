@@ -77,13 +77,13 @@ def test_which_news_is_a_poster(monkeypatch):
     assert np.day_plan(CONFIG) is CONFIG
 
 
-def test_the_day_plan_is_15_with_45_minutes_between(monkeypatch):
+def test_15_news_a_day_with_15_minutes_between(monkeypatch):
     on(monkeypatch)
     c, s = np.day_plan(CONFIG), CONFIG["news_poster"]
-    assert sum(b["max"] for b in c["time_shape"]["block_caps"]) == s["day_max"] == s["hard_max"] == 15      # owner 31 Dec
+    assert [b["max"] for b in c["time_shape"]["block_caps"]] == [4, 6, 5, 3, 5, 5, 2] and s["day_max"] == s["hard_max"] == 15      # owner 31 Dec
     assert 15 <= sum(int(x.split("=")[1]) for x in s["round_top"].split(",")) <= 20 <= s["write_max"]      # a few drafts are refused or held
     assert s["reel_max"] == 10 and s["poster_max"] == 7 and 7 <= round(15 * s["reel_share"]) <= 10
-    assert c["posting"]["spacing_min"] == 45 and c["lowcar"]["on"] is False and CONFIG["lowcar"]["on"] is True
+    assert c["posting"]["spacing_min"] == 15 and c["lowcar"]["on"] is False and CONFIG["lowcar"]["on"] is True
 
 
 def test_the_news_people_watch_stay_reels(monkeypatch):

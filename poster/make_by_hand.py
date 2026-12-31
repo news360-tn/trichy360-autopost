@@ -90,7 +90,7 @@ def main(argv):
     print("made:", out)
     for p in sorted(out.glob("*")):
         print("  ", p.name)
-    print("Post it with the AI label ON, at least 45 minutes after the page's last post.")
+    print("Post it with the AI label ON, at least 15 minutes after the page's last post.")
     return 0
 
 

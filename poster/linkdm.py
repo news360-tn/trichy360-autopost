@@ -306,7 +306,7 @@ def run(page, count=False):
                 continue
             if count:
                 continue
-            if stop or n["sent"] >= MAX_RUN:
+            if stop or n["sent"] + n["failed"] >= MAX_RUN:      # owner 31 Dec: also after an error nothing more is sent at once
                 left = True
                 continue
             try:
@@ -319,11 +319,12 @@ def run(page, count=False):
                     stop = left = True
                     continue
                 n["failed"] += 1      # this one comment cannot be answered (answered already, the viewer takes no messages): never tried again
+                sent_now(st)
             st["done"][mark(c["id"])] = f"{now:%Y-%m-%d}"
         if not left:
             st["seen"][mid] = k
     st["seen"] = {k: v for k, v in st["seen"].items() if k in {str(m["id"]) for m in media}}
-    if not stop and not n["sent"]:      # comments first; a direct message when no comment waits
+    if not stop and not n["sent"] and not n["failed"]:      # comments first; a direct message when no comment waits
         try:
             n["dm"] = answer_messages(uid, name, tok, media, st, count, page)
         except Exception as e:

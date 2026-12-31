@@ -63,11 +63,11 @@ def page(monkeypatch, tmp_path):
 def test_config():
     assert CFG["power_cut_only"]["facebook"] is False and CFG["power_cut_only"]["youtube"] is False
     assert CFG["important_news_only"]["facebook"] is True and CFG["important_news_only"]["youtube"] is True
-    assert CFG["fb_daily_max"] == 8 and CFG["fb_cut_reserve"] == 0 and CFG["yt_daily_max"] == 5
+    assert CFG["fb_daily_max"] == 10 and CFG["fb_cut_reserve"] == 3 and CFG["yt_daily_max"] == 10
     lim = CFG.get("facebook_limited") or {}
     assert not lim.get("on") or (lim["per_day"] == 5 and lim["daily_posts"] is True)
     y = CFG["youtube_upload"]
-    assert y["per_day"] == 4 and y["power_cut_always"] and y["daily_videos"]      # owner 31 Dec: 4 news, 5 uploads a day at most
+    assert y["per_day"] == 4 and y["power_cut_always"] and y["daily_videos"]      # owner 31 Dec: 4 news, with the power cuts 10 uploads a day at most
     assert (y["hours"][1] - y["hours"][0]) * 60 // y["gap_min"] >= 5      # the uploads fit in the upload hours
     wf = ROOT / ".github" / "workflows"
     for name in ("post.yml", "goldrate.yml", "rasipalan.yml"):
@@ -88,13 +88,14 @@ def test_facebook_which_posts_go(page):
         assert d["status"] == "waiting" and d["views_pending"], sid      # other news: only with top Instagram views
 
 
-def test_facebook_eight_a_day_with_the_daily_posts_and_a_power_cut_after_them(page):
-    page.posted(6)
+def test_facebook_ten_a_day_and_the_last_three_for_power_cuts(page):      # owner 31 Dec evening: never above 10, a power cut too
+    page.posted(5)
     page.posted(1, "rasipalan-")
-    assert fb.posted_today("trichy") == 7 and fb.news_posted_today("trichy") == 6
-    assert fb.gate("trichy", {"urgent": True}) == ""      # the 8th (owner 31 Dec: 8 a day, was 10)
+    assert fb.posted_today("trichy") == 6 and fb.news_posted_today("trichy") == 5
+    assert fb.gate("trichy", {"urgent": True}) == ""      # the 7th
     page.posted(1, "goldrate-")
-    assert "limit 8" in fb.gate("trichy", {"urgent": True}) and fb.wait_reason(fb.gate("trichy", {"urgent": True}))
+    why = fb.gate("trichy", {"urgent": True})
+    assert "kept for power cuts" in why and fb.wait_reason(why)
     assert fb.gate("trichy", {"power_cut": True}) == ""
     page.share("RN-1", CUT, {"urgent": False})      # the queue row did not say it, the headline does
     assert page.out == ["RN-1"]
@@ -105,6 +106,15 @@ def test_facebook_eight_a_day_with_the_daily_posts_and_a_power_cut_after_them(pa
     assert fb.next_waiting("trichy")["story"] == "RN-2"      # a waiting power cut goes before everything
 
 
+def test_facebook_the_eleventh_is_never_posted(page):
+    page.posted(9)
+    assert fb.gate("trichy", {"power_cut": True}) == "" and fb.gate("trichy", {"urgent": True, "owner": True})
+    page.posted(1, "RN-7")
+    assert fb.posted_today("trichy") == 10
+    d = page.share("RN-50", CUT, {"power_cut": True, "urgent": True})
+    assert page.out == [] and d["status"] == "waiting" and "limit 10" in d["why"]
+
+
 def test_facebook_meta_pause_also_holds_a_power_cut(page, monkeypatch):
     monkeypatch.setattr(fb, "paused", lambda p: "Facebook limited this page - paused until later")
     assert "paused" in fb.gate("trichy", {"power_cut": True, "urgent": True})
@@ -113,9 +123,11 @@ def test_facebook_meta_pause_also_holds_a_power_cut(page, monkeypatch):
 def test_facebook_page_meta_limited_before(page, monkeypatch):
     monkeypatch.setattr(fb, "limited", lambda: {"on": True, "per_day": 10, "daily_posts": True})
     assert fb.gate("trichy", None, always=True) == ""
-    page.posted(10)
+    page.posted(9)
     assert fb.gate("trichy", {"power_cut": True}) == ""
     assert fb.gate("trichy", {"best": True})
+    page.posted(1, "RN-7")
+    assert "limit 10" in fb.gate("trichy", {"power_cut": True})      # owner 31 Dec: a power cut too
     monkeypatch.setattr(fb, "limited", lambda: {"on": True, "per_day": 5})
     assert fb.gate("trichy", None, always=True)
 
@@ -132,13 +144,18 @@ def _ups(monkeypatch, n, minutes=100, **extra):
     monkeypatch.setattr(yt, "login_off", lambda p, st_=None: None)
 
 
-def test_youtube_five_a_day_and_a_power_cut_after_them(page, monkeypatch):      # owner 31 Dec: 5 (was 10)
-    s = _s(channel_cap_24h=0, per_day=8, gap_min=90)
-    _ups(monkeypatch, 4)
+def test_youtube_ten_a_day_with_the_power_cuts(page, monkeypatch):      # owner 31 Dec evening: never above 10, a power cut too
+    s = _s(channel_cap_24h=0, per_day=4, gap_min=90)
+    _ups(monkeypatch, 5)      # 2 daily videos + 3 news
     assert yt.due("trichy", s, NOW) == ""
-    _ups(monkeypatch, 5)
-    assert "hard maximum of 5" in yt.due("trichy", s, NOW) and "hard maximum" in yt.due("trichy", s, NOW, daily=True)
-    assert yt.due("trichy", s, NOW, daily=True, gap=yt.POWER_GAP_MIN, cut=True) == ""
+    _ups(monkeypatch, 6)
+    assert "the day's limit" in yt.due("trichy", s, NOW)      # 4 news: only a power cut now
+    for n in (6, 9):
+        _ups(monkeypatch, n)
+        assert yt.due("trichy", s, NOW, daily=True, gap=yt.POWER_GAP_MIN, cut=True) == "", n
+    _ups(monkeypatch, 10)
+    for k in ({}, {"daily": True}, {"daily": True, "gap": yt.POWER_GAP_MIN, "cut": True}):
+        assert "hard maximum of 10" in yt.due("trichy", s, NOW, **k), k
 
 
 def test_youtube_channel_cap_holds_normal_videos_only_and_youtubes_refusal_holds_all(page, monkeypatch):
@@ -183,7 +200,7 @@ def test_instagram_15_a_day_on_every_district_page():
     yml = (ROOT / ".github" / "workflows" / "post.yml").read_text(encoding="utf-8")
     assert 'DAILY_CAP: "15"' in yml and 'DAILY_MAX: "15"' in yml
     caps = CFG["news_poster"]["block_caps"]
-    assert [(b["max"], b["per_hour"]) for b in caps] == [(15, 1)] and CFG["topic_mix"]["day_total"] == 15      # owner 31 Dec
+    assert [b["max"] for b in caps] == [4, 6, 5, 3, 5, 5, 2] and CFG["topic_mix"]["day_total"] == 15      # owner 31 Dec
     if ROOT.name.startswith("news360"):
         assert CFG["rasipuram_daily_max"] == 8
 
