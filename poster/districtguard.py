@@ -146,12 +146,29 @@ COMPLAINT_URL = re.compile(r"pukaarpetti\.dailythanthi\.com|dailythanthi\.com/(?
 ROAD = re.compile(r"[஀-௿]+(?:\s*[-–]\s*[஀-௿]+)*(?:\s+(?:பிரிவு|பிரதான|மெயின்|சர்வீஸ்|புறவழி|இணைப்பு|ரிங்|பழைய|புதிய))?\s*(?:[஀-௿]*வழிச்சாலை|(?<![஀-௿])(?:நெடுஞ்சாலை|சாலை|ரோடு|பைபாஸ்))[஀-௿]*")
 NEAR = re.compile(r"([஀-௿.]+)\s+(?:அருகே|அருகில்|அடுத்த)\s+([஀-௿.]{3,})")
 DATELINE = re.compile(r"^\s*[஀-௿ .]{2,30}\s*:\s*")
+# owner 31 Dec (Madurai 360 told a theft at Sembatti, Dindigul): Dinakaran writes the day into the dateline ('நிலக்கோட்டை, டிச. 31: ...'), so it was not seen as one
+DATED = re.compile(r"^\s*([஀-௿ .]{2,30}?)\s*,\s*(?:ஜன|பிப்|மார்ச்|ஏப்|மே|ஜூன்|ஜூலை|ஆக|செப்|அக்|நவ|டிச)[஀-௿]*\s*\.?\s*\d{1,2}\s*[:;–-]\s*")
 # where a person comes from ("ராணிப்பேட்டை மாவட்டம், அரக்கோணம் பழனிப்பேட்டையைச் சேர்ந்தவர்") is not where the news happened
 HOME = re.compile(r"(?:(?![஀-௿]*(?:ில்|அருகே|அருகில்)[\s,])[஀-௿.]+[,\s]+){0,4}[஀-௿]+(?:ைச்|ைத்|ை)\s*(?:சேர்|ச\u0bcb்)ந்த[஀-௿]*"
                   # owner 29 Dec: where somebody was driving to or came from is no event place either ('கோயம்புத்தூர் நோக்கி சென்ற லாரி', Coimbatore RN-1496)
                   r"|[஀-௿]+\s+நோக்கி|[஀-௿]+(?:லிருந்து|ில்\s+இருந்து|வில்\s+இருந்து)")
 # 'மதுரை வாலிபர் கைது' of the Theni page: the city is where the man lives (Madurai 360 told the Theni seizure as Madurai's)
 PERSON_OF = re.compile(r"[஀-௿]+\s+(?:வாலிபர்|இளைஞர்|பெண்|ஆண்|தம்பதி|வியாபாரி|முதியவர்|மூதாட்டி|மாணவர்|மாணவி|தொழிலாளி|டிரைவர்|ஓட்டுநர்|விவசாயி|நபர்|ரவுடி|பக்தர்)[஀-௿]*")
+
+
+def undated(text):
+    """'நிலக்கோட்டை, டிச. 31: ...' -> 'நிலக்கோட்டை: ...'"""
+    return DATED.sub(r"\1: ", str(text or ""), count=1)
+
+
+# owner 31 Dec (Salem RN of 30 Dec, a chain snatched at Rajapalayam: 'ராஜபாளையத்தில் பஸ்சில் நகை பறித்த சேலம் பெண் கைது'): the home of a thief does not make it our news
+CULPRIT = re.compile(r"கைது|பறிமுதல்|சிக்கி|பிடிபட்ட|திருட்டு|திருடி|பறித்த|பறிப்பு|கொள்ளை|மோசடி|கடத்த|கடத்தி|சிறையில்")
+
+
+def event_title(title):
+    """the headline without road names and, in the news of an arrest or a theft, without the place somebody comes from"""
+    t = ROAD.sub(" ", str(title or ""))
+    return PERSON_OF.sub(" ", HOME.sub(" ", t)) if CULPRIT.search(t) else t
 
 
 def bare_lead(text):
@@ -166,9 +183,9 @@ def dateline_elsewhere(url_district, title, text, ours, A=None):
     because the injured man comes from Arakkonam): the headline names no place of ours, the report opens with the name of a place that is not
     ours, and its first lines name ours only as somebody's home or not at all - then it is another district's event when the paper filed it
     there, or when that place is known to be elsewhere"""
-    A = A or _allnews()
-    m = DATELINE.search(str(text or ""))
-    if not m or own_place(ROAD.sub(" ", str(title or "")), A):
+    A, text = A or _allnews(), undated(text)
+    m = DATELINE.search(text)
+    if not m or own_place(event_title(title), A):
         return ""
     place = m.group(0).strip(" :\n")
     if len(place.split()) > 3 or own_place(place, A) or own_place(bare_lead(str(text)[m.end():]), A):
@@ -185,7 +202,7 @@ def outside_state(t):
 
 def lead_of(text, n=3):
     """the first sentences of an article / script without the hand-off lines of TV sites"""
-    body = re.sub(r"மேலும் செய்திகளுக்கு.*$", "", str(text or ""), flags=re.S).strip()
+    body = undated(re.sub(r"மேலும் செய்திகளுக்கு.*$", "", str(text or ""), flags=re.S).strip())
     return " ".join(re.split(r"(?<=[.!?])\s+|\n+", body)[:n])
 
 
@@ -246,7 +263,7 @@ def article_problem(url, title, text, ours, A=None, script=False):
     """'' or why this ARTICLE (not the paper's section) is not our district's news. Used by the collectors and by wrong_district (script=True: the
     text is our own short script, which wrong_district reads together with the place lines)."""
     A = A or _allnews()
-    url, title = str(url or ""), str(title or "")
+    url, title, text = str(url or ""), str(title or ""), undated(text)
     lead = lead_of(text)
     d = (A.url_district(url) or "").lower() if url.startswith("http") else ""
     body = str(text or "")[:1500]
@@ -273,13 +290,13 @@ def article_problem(url, title, text, ours, A=None, script=False):
     if away:
         return f"not this district's news (it happened at {away}; the headline names no place of ours)"
     if d and d not in ours:
-        if not own_place(ROAD.sub(" ", title), A) and not own_place(bare_lead(text), A):
+        if not own_place(event_title(title), A) and not own_place(bare_lead(text), A):
             return f"not this district's news (the source is filed under {d})"
     elif d in ours:
         dl = (DATELINE.search(lead) or [""])[0]
         if dl and outside_state(dl) and not own_place(dl, A):
             return f"not this district's news (dateline outside the state: {dl.strip(' :')})"
-        if (far_town(title, A) or far_town(dl, A)) and not own_place(ROAD.sub(" ", title), A) and not own_place(bare_lead(DATELINE.sub("", str(text or ""), count=1)), A):
+        if (far_town(title, A) or far_town(dl, A)) and not own_place(event_title(title), A) and not own_place(bare_lead(DATELINE.sub("", str(text or ""), count=1)), A):
             return f"not this district's news (on our page of the paper, but it happened at {(dl or title).strip(' :')[:40]})"
     return ""
 

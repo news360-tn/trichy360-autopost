@@ -266,14 +266,20 @@ def relevant(dist, art):
     """the story is really about this district (owner 23 Dec): the headline names a place of it; else the place named FIRST in the opening
     lines (the paper's dateline) is one of this district; else the paper's own page of this district carries it, no other place is named at
     the start and the text names a place of this district. A High Court bench story is not district news for the bench's city."""
-    title, text = pcpages.modern_ta(art.get("title")), pcpages.modern_ta(art.get("text"))
+    import districtguard as g
+    title, text = pcpages.modern_ta(art.get("title")), g.undated(pcpages.modern_ta(art.get("text")))
     own, other = places_of(dist)
     road = re.compile(r"(?:%s)\S{0,4}\s+(?:தேசிய\s+)?(?:நெடுஞ்|புறவழிச்\s*)?சாலை" % "|".join(map(re.escape, sorted(other | own, key=len, reverse=True))))
     title, lead = road.sub(" சாலை", title), road.sub(" சாலை", text[:700])
     if "திருமங்கலம்" in title and re.search(r"சென்னை|அம்பத்தூர்|அண்ணா\s?நகர்|முகப்பேர்|கோயம்பேடு", title + " " + lead[:300]) and "மதுரை" not in title:
         return False      # owner 28 Dec: Chennai has a Thirumangalam too (a flyover of Chennai Corporation came up for Madurai 360)
-    import districtguard as g
     ours = dist.url_ours(str(art.get("url") or "").lower())
+    # owner 31 Dec: our own page of the paper carries it because a thief comes from here ('மதுரையை சேர்ந்த ராணுவ வீரர் கைது'), but the report opens in
+    # another district ('திண்டுக்கல் மாவட்டம் செம்பட்டி அருகே ...') and its first lines name no place of ours: that district's news
+    start = g.DATELINE.sub("", g.bare_lead(text), count=1)
+    if (_first(g.HOME.sub(" ", title), own) is None and _first(start, own) is None
+            and any(re.search(re.escape(w) + r"\S{0,3}\s*மாவட்ட(?:ம்|த்தில்)(?![஀-௿])", re.split(r"(?<=[.!?])\s+", start)[0]) for w in other)):
+        return False
     if not ours:      # owner 29 Dec: filed under another district - our city in the headline is only somebody's home ('மதுரை வாலிபர் கைது' of Theni)
         title = g.PERSON_OF.sub(" ", g.HOME.sub(" ", title))
     court = HIGH_COURT.search(title + " " + lead[:300])
