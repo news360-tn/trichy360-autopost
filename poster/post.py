@@ -2017,6 +2017,35 @@ _REL_K = dict(_REL_DAYS)
 _REL_RE = re.compile(r"(?<![\u0B80-\u0BFF])(?<!பிறந்த\s)(?<!நினைவு\s)(?:" + "|".join(w.replace(" ", r"\s+") for w, _ in _REL_DAYS) + r")(?![\u0B80-\u0BFF])")      # longest first
 
 
+# owner 31 Dec (Tirupur RN-1246: 'இன்று (டிசம்பர் 31)' of a report published on 30 Dec went out as 'டிசம்பர் 30ஆம் தேதி (டிசம்பர் 31)'): a day word
+# that has its own date beside it is that date, whatever day the report was published
+_DAY_PAIR = re.compile(r"(?P<w>" + _REL_RE.pattern + r")[\s,]*(?P<b><b>\s*)?(?P<o>\()?(?:(?P<m>" + "|".join(TAMIL_MONTHS) + r")\s+(?P<d>\d{1,2})(?!\d)"
+                       r"(?P<v>\s*-?\s*(?:ஆம்|ம்|ந்)\s*தேதி)?|(?P<d2>\d{1,2})(?P<v2>\s*-?\s*(?:ஆம்|ம்|ந்)\s*தேதி))(?P<c>\))?")
+
+
+def _pair_day(m, near):
+    """(the date beside the day word, how many days the word counts) - None when that date belongs to something else ('இன்று ஜனவரி 20 வரை நீட்டிப்பு')"""
+    k = _REL_K[re.sub(r"\s+", " ", m.group("w"))]
+    if m.group("m"):
+        d = _cut_date(m.group("m"), m.group("d"), near)
+    else:
+        d = next((x for i in range(16) for x in (near + timedelta(days=k + i), near + timedelta(days=k - i)) if x.day == int(m.group("d2"))), None)
+    if not d or (not (m.group("o") and m.group("c")) and abs((d - near).days - k) > 2):
+        return None
+    return d, k
+
+
+def _paired_base(row, near):
+    """the day the writer counted from, by its own pairs: 'இன்று (டிசம்பர் 31)' and 'நாளை, ஜனவரி 1' = 31 December; None without a pair or when two disagree"""
+    got = set()
+    for key in ("headline_ta", "reel_script", "caption", "slides_spec"):
+        for m in _DAY_PAIR.finditer(str(row.get(key) or "")):
+            p = _pair_day(m, near)
+            if p:
+                got.add(p[0] - timedelta(days=p[1]))
+    return got.pop() if len(got) == 1 else None
+
+
 def day_base(row, cut=False):
     """owner 14 Dec (audit): the day the story's இன்று / நேற்று / நாளை are counted from - the article's PUBLISHED day (a power cut: the filing day,
     its own format), never later than the filing day"""
@@ -2028,7 +2057,9 @@ def day_base(row, cut=False):
         pub = freshness.pub_date(row.get("published"))
     except Exception:
         pub = None
-    return min(pub, filed) if pub else filed
+    base = min(pub, filed) if pub else filed
+    own = _paired_base(row, filed)      # owner 31 Dec: published last night, written today with 'இன்று (டிசம்பர் 31)': its other day words count from today too
+    return own if own and own <= filed and (own - base).days == 1 else base
 
 
 def fix_row_days(row):
@@ -2116,8 +2147,30 @@ def fix_relative_days(text, written, today=None, cut=False):
     owner 11 Dec (power cut day words): for a POWER CUT (cut=True) the word is counted again from the posting day - a 'நாளை' cut posted
     on its own day (after midnight too) says இன்று, never நாளை."""
     today = today or datetime.now(IST).date()
-    if not text or not written or today <= written:
+    if not text or not written:
         return text
+    pairs = []
+    if not cut:      # owner 31 Dec: the date beside the word is the right one; the word stays only while it is true on the posting day
+        def pair(m):
+            p = _pair_day(m, written)
+            if not p:
+                return m.group(0)
+            if (p[0] - today).days == p[1]:
+                pairs.append(m.group(0))
+            else:
+                whole = m.group("o") and m.group("c")
+                date = (f"{m.group('m')} {m.group('d')}{m.group('v') or ''}" if m.group("m") else m.group("d2") + m.group("v2"))
+                date += "ஆம் தேதி" if whole and not (m.group("v") or m.group("v2")) and not re.match(r"\s*(?:முதல்|வரை|அன்று)", m.string[m.end():]) else ""
+                date += " இரவு" if m.group("w") in ("நேற்றிரவு", "இன்றிரவு") else ""
+                pairs.append((m.group("b") or "") + ("" if whole else m.group("o") or "") + date + ("" if whole else m.group("c") or ""))
+            return f"\x02{len(pairs) - 1}\x02"
+        text = _DAY_PAIR.sub(pair, text)
+    def put_back(t):
+        for i, phrase in enumerate(pairs):
+            t = t.replace(f"\x02{i}\x02", phrase)
+        return t
+    if today <= written:
+        return put_back(text)
     kept = []
     if cut:      # owner 14 Dec: the owner's power-cut headline / voice opening is rebuilt in its own form for the posting day
         text = _CUT_OPENING.sub(lambda m: _cut_opening(m, written, today, kept), text)
@@ -2133,7 +2186,7 @@ def fix_relative_days(text, written, today=None, cut=False):
     text = _REL_RE.sub(day_word, text)
     for i, phrase in enumerate(kept):
         text = text.replace(f"\x00{i}\x00", phrase)
-    return text
+    return put_back(text)
 
 
 _CUT_M = "|".join(TAMIL_MONTHS)
@@ -3794,10 +3847,23 @@ def _within_days(ts, days):
         return True
 
 
+def checked_text(row, page):
+    """the row with the text an earlier run already compared with its article (CACHE): what the post will really say. Owner 31 Dec (Trichy RN-784 = RN-785, one
+    Srirangam power cut): the filed headline had the wrong cut day, the fact check put it right, and the double check still compared the filed one"""
+    for p in dict.fromkeys([page] + list(pages_of(row) or [])):
+        try:
+            saved = json.loads((CACHE / f"{row['story_id']}_{p}_text.json").read_text(encoding="utf-8"))
+            return dict(row, **{k: saved[k] for k in ("headline_ta", "reel_script", "caption") if saved.get(k)})
+        except Exception:
+            continue
+    return row
+
+
 def ig_duplicate(row, page, recent=None):
     """the story id/time of a recent Instagram post of this page that is the same news, else '' (recent: [(time, caption)] instead of
     the page's feed - local_duplicate)"""
     import freshness
+    row = checked_text(row, page)      # owner 31 Dec
     if freshness.owner_follow_up(row):      # owner 28 Nov: a follow-up the owner added in the backend
         return ""
     ta, en = (row.get("headline_ta") or "").strip(), (row.get("headline_en") or "").strip().lower()
@@ -4157,6 +4223,11 @@ def run_story_page(row, page):
             tc.write_text(json.dumps({k: row.get(k) for k in ("headline_ta", "reel_script", "caption", "slides_spec")}, ensure_ascii=False), encoding="utf-8")
         except Exception as e:
             log("checked text not saved:", e)
+        if not (DRY or PREBUILD or row.get(page + "_link") or row.get("reel_link")):      # owner 31 Dec: the corrected text may be a news that is already out
+            dup = ig_duplicate(row, page)
+            if dup:
+                log("SKIP instagram duplicate (corrected text):", sid, page, "already posted", dup)
+                return []
     PAGE = page
     LOGO = KIT / f"logo_{PAGE}.png"
     TAG = "#Trichy360"

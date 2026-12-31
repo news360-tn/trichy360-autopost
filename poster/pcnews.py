@@ -301,6 +301,25 @@ def relevant(dist, art):
     return dist.url_ours(str(art.get("url") or "").lower()) and _first(text[:1500], own) is not None
 
 
+def told_elsewhere(key, p, story):
+    """'' or the other district's place our own headline names, when neither the headline nor the first two sentences name a place of this district.
+    Owner 31 Dec (Madurai 360 posted 'திருநெல்வேலி அரசு நிகழ்ச்சியில் பெண் போலீசார் உணவு ...': the paper files the answer of the southern police
+    chief on its Madurai page and the article names his office; for the viewer it is Tirunelveli's news). Any error = '' (no news is lost)"""
+    import districtguard as g
+    try:
+        own, other = places_of(pcpages.District(key, p))
+    except Exception as e:
+        log(f"{key}: our own headline was not checked for another district: {type(e).__name__} {str(e)[:100]}")
+        return ""
+    head = pcpages.modern_ta(story.get("headline_ta"))
+    text = pcpages.modern_ta(re.sub(r"^\s*மேலும் செய்திகளுக்கு.*$", "", str(story.get("reel_script") or ""), flags=re.M))
+    first = " ".join(re.split(r"(?<=[.!?])\s+", text)[:2])
+    if _first(head, own) is not None or _first(first, own) is not None:
+        return ""
+    head = COURT_NAME.sub(" ", g.HOME.sub(" ", head))
+    return next((w for w in sorted(other, key=len, reverse=True) if _first(head, {w}) is not None), "")
+
+
 def fresh_enough(art, now, hours):
     try:
         t = datetime.datetime.fromisoformat(str(art.get("published")))
@@ -979,6 +998,9 @@ def run_news(key, p, c=None, dry=None, now=None, st=None):
         u = art["url"]
         log(f"{key}: news candidate ({kind}, score {s:g}): {art['title'][:70]}")
         story, why = write_story(key, p, art, rows)
+        far = told_elsewhere(key, p, story) if story else ""
+        if far:
+            story, why = None, f"held: our own headline is about {far}, not this district"
         if not story:
             log(f"{key}: news not filed - {why[:160]}")
             if not why.startswith("not written:"):      # owner 23 Dec: no model answered = tried again later, never counted against the story

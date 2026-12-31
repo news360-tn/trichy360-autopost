@@ -74,7 +74,7 @@ class FeedUnreadable(unittest.TestCase):
         tmp = Path(tempfile.mkdtemp())
         (tmp / f"20261214-050000-{PAGE}-RN-1.json").write_text(json.dumps(
             {"story": "RN-1", "headline": "பள்ளி ஆண்டு விழா", "at": d.datetime.now(d.timezone.utc).isoformat()}, ensure_ascii=False), encoding="utf-8")
-        with mock.patch.object(post, "POSTED_DIR", tmp), mock.patch.object(post, "ig_recent", lambda p: []):
+        with mock.patch.object(post, "POSTED_DIR", tmp), mock.patch.object(post, "CACHE", tmp), mock.patch.object(post, "ig_recent", lambda p: []):
             self.assertTrue(post.local_duplicate(self.ROW, PAGE))
             self.assertEqual(post.local_duplicate(dict(self.ROW, story_id="RN-1"), PAGE), "")
 
@@ -105,7 +105,7 @@ class DayWordsOnce(unittest.TestCase):
     def test_opening_and_ordinary_news(self):
         self.assertEqual(post.fix_relative_days("மாவட்டத்தில் நாளை மறுநாள் மின்தடை", d.date(2026, 12, 11), d.date(2026, 12, 12), cut=True),
                          "மாவட்டத்தில் நாளை மின்தடை")
-        self.assertEqual(self.fix(12, cut=False).split(" (")[0], "டிசம்பர் 13ஆம் தேதி")
+        self.assertEqual(self.fix(12, cut=False), "டிசம்பர் 13ஆம் தேதி மின்தடை. டிசம்பர் 13ஆம் தேதி காலை 9 மணி முதல் மின்தடை.")      # owner 31 Dec: the date once
         self.assertEqual(post.fix_relative_days("நேற்று முன்தினம் இரவு; இன்று காலை", d.date(2026, 12, 11), d.date(2026, 12, 12)),
                          "டிசம்பர் 9ஆம் தேதி இரவு; டிசம்பர் 11ஆம் தேதி காலை")
 

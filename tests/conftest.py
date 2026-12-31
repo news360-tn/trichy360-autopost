@@ -23,7 +23,7 @@ def _facebook_limited_off(monkeypatch):
 
 
 @pytest.fixture(autouse=True)
-def _media_host_state(monkeypatch, tmp_path):
+def _media_host_state(monkeypatch, tmp_path, request):
     """owner 14 Dec: the 'Cloudinary skipped today' / 'R2 full today' memory and the made-pictures / alert files never touch the
     real poster/prebuilt or the repo root during a test, and every test starts with a fresh memory"""
     import sys
@@ -51,3 +51,5 @@ def _media_host_state(monkeypatch, tmp_path):
     if mod is not None:
         monkeypatch.setattr(mod, "ALERT_FILE", tmp_path / ".post_alert", raising=False)
         monkeypatch.setattr(mod, "AUTOIMG_DIR", tmp_path / "_autoimg", raising=False)
+        if "test_double_and_date_31dec" not in request.module.__name__:      # owner 31 Dec: a test's story number may be the one of a real saved text
+            monkeypatch.setattr(mod, "checked_text", lambda row, page: row, raising=False)

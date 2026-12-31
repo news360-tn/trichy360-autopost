@@ -55,8 +55,13 @@ BARE_LEADER = re.compile(r"(?<![\u0B80-\u0BFF])எடப்பாடி(?:யி
                          r"சந்தை|உழவர்|ரோடு|[,:\-–]))")
 
 
+# owner 31 Dec (Salem RN-1209 'பெருந்துறை வேட்பாளர் யார்? எடப்பாடி ஆலோசனை', Erode's news): a town does not hold talks, speak or accuse
+LEADER_DOES = re.compile(r"(?<![\u0B80-\u0BFF])எடப்பாடி(?=\s+(?:தீவிர\s+|அவசர\s+|முக்கிய\s+)?(?:ஆலோசனை|பேச்சு|பேட்டி|அறிக்கை|கண்டனம்|கேள்வி|குற்றச்சாட்டு|விமர்சனம்|வலியுறுத்தல்|பிரசாரம்|பிரச்சாரம்|தாக்கு|சவால்|வாக்குறுதி|"
+                         r"உறுதி|ஆவேசம்|காட்டம்|பதிலடி|தலைமையில்)(?![\u0B80-\u0BFF]))")
+
+
 def no_leaders(t):
-    t = str(t or "")
+    t = LEADER_DOES.sub(" ", str(t or ""))
     out = LEADERS.sub(" ", t)
     return BARE_LEADER.sub(" ", out) if out != t or PARTY.search(t) else out
 

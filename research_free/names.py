@@ -141,7 +141,9 @@ def ages(text):
 
 
 # a sentence that gives an age limit or range - it is a rule people must know, never a person's age
-LIMIT = re.compile(r"வரம்பு|(?<![\u0B80-\u0BFF])வரை(?![\u0B80-\u0BFF])|நிரம்ப|மேற்பட்ட|மேல்பட்ட|உட்பட்ட|கீழ்|குறைவான|அதிகமான|தகுதி|விண்ணப்ப|பூர்த்தி|முதல்\s*\d|வயதுக்கு|வயதினர|வயதில்|வயதை")
+LIMIT = re.compile(r"வரம்பு|(?<![\u0B80-\u0BFF])வரை(?![\u0B80-\u0BFF])|நிரம்ப|மேற்பட்ட|மேல்பட்ட|உட்பட்ட|கீழ்|குறைவான|அதிகமான|தகுதி|விண்ணப்ப|பூர்த்தி|முதல்\s*\d|வயதுக்கு|வயதினர|வயதில்|வயதை"
+                   # owner 31 Dec (Coimbatore RN-1715, the help for Tamil scholars: '58 வயது நிறைவடைந்திருக்க வேண்டும்' lost its 58)
+                   r"|\d\s?வயது(?:</b>)?\s+(?:நிறைவ|நிறைந்த|கடந்த(?:வர|ோர|ிரு)|ஆன(?:வர|ோர)|ஆகியிரு|அடைந்த|எட்டிய)")
 
 
 # English letters as a Tamil news reader says them (the voice model drops Latin letters completely: "TNPSC" was silent)

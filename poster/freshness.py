@@ -611,7 +611,8 @@ INCIDENT = {"escape": r"தப்பி", "arrest": r"கைது", "verdict": 
             "fire": r"தீப்பிடி|தீப்பற்|தீ விபத்து", "transfer": r"இடமாற்ற", "seizure": r"பறிமுதல்", "fraud": r"மோசடி", "theft": r"திருட|கொள்ளை",
             "murder": r"கொலை", "fight": r"அடிதடி|கைகலப்பு|தாக்கிக்கொண்|மோதிக்கொண்",
             "collapse": r"இடிந்து|இடிந்த|சரிந்து விழு"}      # owner 31 Oct: Namakkal RN-115 = RN-86 (collector bungalow wall, two outlets)      # owner 31 Oct: RN-13 = RN-24 (bus drivers' fight) posted twice
-_NAME = (re.compile(r"([஀-௿]{3,})\s*\(\d{1,3}\)"), re.compile(r"([஀-௿]{3,})\s+(?:என்பவ|என்ற\s)"),
+_NAME = (re.compile(r"([஀-௿]{3,})\s*\(\d{1,3}\)"), re.compile(r"([஀-௿]{3,}),?\s+(?:என்பவ|என்ற\s)"),
+         re.compile(r"என்பவர(?:ின்|து)\s+(?:மகன்|மகள்|மனைவி)\s+([஀-௿]{3,})"),      # owner 31 Dec: 'சக்தி என்பவரின் மகன் தமிழரசன், என்பவர்'
          re.compile(r"\d{1,3}\s*வயது(?:டைய|ான|ுடைய)?\s+([஀-௿]{3,})"))
 
 
@@ -1039,6 +1040,21 @@ def _copy_words(t):
     return {w[:4] for w in re.findall(r"[஀-௿]{3,}", t) if not w.startswith(_STEP_COMMON)}
 
 
+# owner 31 Dec (Namakkal RN-1606 / 1626, Karur RN-888 / 893, Tirupur RN-1240 / 1235): two papers' reports of one event that begin with the same place,
+# share half of their headline words and either their rare words or the same amount. Measured on 7,150 stories: 5 more doubles found, no wrong one.
+# People are not counted as an amount ('2 பேர் கைது' is in every second headline).
+_COPY_AMOUNT = re.compile(r"(\d[\d,.]*)\s*(கோடி|லட்ச|ஆயிர|பவுன்|சவரன்|கிலோ|டன்|ஏக்கர்|மாணவ|மாத்திரை|பயனாளி)")
+
+
+def _copy_amounts(t):
+    return {(m.group(1).replace(",", "").rstrip("."), m.group(2)) for m in _COPY_AMOUNT.finditer(str(t or ""))}
+
+
+def _copy_first(t):
+    w = re.findall(r"[஀-௿]{3,}", _norm_copy(str(t or "")))
+    return w[0][:4] if w else ""
+
+
 def same_copy(old, new, df_n, hours=None):
     """True when the row `new` is another paper's copy of the row `old` (headline_ta, headline_en, reel_script), filed at most COPY_HOURS apart.
     Needs the same event in the scripts AND shared headline words, or near-same headlines with some shared rare script words. Other numbers, other
@@ -1078,7 +1094,12 @@ def same_copy(old, new, df_n, hours=None):
         head = similar(ho, hn, 0.62) or similar(str(old.get("headline_en") or "").lower(), str(new.get("headline_en") or "").lower(), 0.65)
         if head and k >= 5 and q >= 0.6 and shared >= 3:
             return True
-        return bool(same_event(so, sn, df_n)) and ((head and k >= 4) or (k >= 4 and q >= 0.5 and r >= 0.42) or r >= 0.5)
+        event = bool(same_event(so, sn, df_n))
+        if event and ((head and k >= 4) or (k >= 4 and q >= 0.5 and r >= 0.42) or r >= 0.5):
+            return True
+        if k >= 4 and q >= 0.5 and _copy_first(ho) == _copy_first(hn):      # owner 31 Dec
+            return (event and r >= 0.33) or (r >= 0.2 and bool(_copy_amounts(ho) & _copy_amounts(hn)))
+        return False
     except Exception:
         return False
 
