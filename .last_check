@@ -1,5 +1,11 @@
-20:37:24 POSTING IS STOPPED: trichy on 2026-12-31T13:57 UTC: code 190/0: Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for secu
-20:37:24 story catch-up off (test run or post_stories false)
-[facebook] trichy is off or everything is stopped - nothing on Facebook
-20:37:24   youtube upload: trichy: waits (7 uploads in the last 24 hours - this channel's YouTube allowance (5); the next one fits after 05:26 IST)
-20:37:24 0 stories in the queue, ready to post: 0
+20:42:02 SKIP RN-772 not this district's news (its place is in another district: தஞ்சாவூர்)
+20:42:02 SKIP RN-775 filed more than 24 h ago - not posted to any page or platform
+20:42:05 SKIP RN-782 held: fact-check problems - numbers not found in the article: 13535871, 447083
+::warning title=Held from posting RN-782::held: fact-check problems - numbers not found in the article: 13535871, 447083
+20:42:05 story catch-up off (test run or post_stories false)
+20:42:05 4 stories in the queue, ready to post: 1
+20:42:05   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
+20:42:05    RN-772 review= 'Auto' images= 11 spec= 725 pages= ['trichy'] links= '' '' age_h= 29.2 ready= False set_started= True
+20:42:05    RN-775 review= 'Auto' images= 98 spec= 568 pages= ['trichy'] links= '' '' age_h= 24.1 ready= False set_started= True
+20:42:05    RN-782 review= 'Auto' images= 98 spec= 657 pages= ['trichy'] links= '' '' age_h= 16.0 ready= False set_started= True
+20:42:05    RN-791 review= 'Auto' images= 98 spec= 708 pages= ['trichy'] links= '' '' age_h= 8.1 ready= True set_started= True
