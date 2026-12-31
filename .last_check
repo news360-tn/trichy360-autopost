@@ -1,17 +1,24 @@
 picture library: the private copy is used
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
-opening check: th_rain_3.jpg 15, th_rain_4.jpg 15, th_rain_1.jpg 15, th_rain_2.jpg 15
-image match: True The illustration depicts a young girl playing chess in a tournament setting, which suits a story about a chess champions
-04:38:40 automatic images queued: RN-795 1
-04:38:46 SKIP RN-772 not this district's news (its place is in another district: தஞ்சாவூர்)
-04:38:47 SKIP RN-782 held: fact-check problems - numbers not found in the article: 13535871, 447083
-::warning title=Held from posting RN-782::held: fact-check problems - numbers not found in the article: 13535871, 447083
-04:38:47 SKIP RN-795 held: location is only the district - the town from the article is missing
+image match: True The scene depicts local residents gathered around a newly installed borewell structure in a dry riverbed, which correctl
+04:42:49 automatic images queued: RN-797 1
+opening check: th_education_3.jpg 85, th_education_4.jpg 30, th_education_1.jpg 88, th_education_2.jpg 30
+04:42:58 automatic images queued: RN-798 1
+04:43:02 SKIP RN-772 not this district's news (its place is in another district: தஞ்சாவூர்)
+04:43:02 SKIP RN-782 filed more than 24 h ago - not posted to any page or platform
+04:43:03 SKIP RN-795 held: location is only the district - the town from the article is missing
 ::warning title=Held from posting RN-795::held: location is only the district - the town from the article is missing
-04:38:47 story catch-up off (test run or post_stories false)
-04:38:49   youtube upload: trichy: waits (outside the upload hours)
-04:38:49 3 stories in the queue, ready to post: 0
-04:38:49   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
-04:38:49    RN-772 review= 'Auto' images= 11 spec= 725 pages= ['trichy'] links= '' '' age_h= 37.2 ready= False set_started= True
-04:38:49    RN-782 review= 'Auto' images= 98 spec= 657 pages= ['trichy'] links= '' '' age_h= 24.0 ready= False set_started= True
-04:38:49    RN-795 review= 'Auto' images= 98 spec= 774 pages= ['trichy'] links= '' '' age_h= 0.0 ready= False set_started= True
+04:43:03 SKIP RN-797 duplicate of RN-661
+04:43:03 story catch-up off (test run or post_stories false)
+04:43:05   youtube upload: trichy: waits (outside the upload hours)
+04:43:05 6 stories in the queue, ready to post: 2
+04:43:05   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
+04:43:05    RN-772 review= 'Auto' images= 11 spec= 725 pages= ['trichy'] links= '' '' age_h= 37.3 ready= False set_started= True
+04:43:05    RN-782 review= 'Auto' images= 98 spec= 657 pages= ['trichy'] links= '' '' age_h= 24.0 ready= False set_started= True
+04:43:05    RN-795 review= 'Auto' images= 98 spec= 774 pages= ['trichy'] links= '' '' age_h= 0.1 ready= False set_started= True
+04:43:05    RN-796 review= 'Auto' images= 292 spec= 753 pages= ['trichy'] links= '' '' age_h= 0.1 ready= True set_started= True
+04:43:05    RN-797 review= 'Auto' images= 98 spec= 615 pages= ['trichy'] links= '' '' age_h= 0.0 ready= False set_started= True
+04:43:05    RN-798 review= 'Auto' images= 98 spec= 768 pages= ['trichy'] links= '' '' age_h= 0.0 ready= True set_started= True
+04:43:06 publishing quota trichy: 15/50
+04:43:08 instagram duplicate check trichy: 50 recent posts read
+04:43:08    RN-798 waits for the 15-minute gap after the last post on ['trichy']
