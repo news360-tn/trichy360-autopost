@@ -873,6 +873,9 @@ def ids():
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
+    import collect
+    if cmd in ("find", "rewrite") and collect.posting_stopped():      # owner 31 Dec
+        sys.exit(0)
     if cmd == "find":
         sys.exit(cmd_find())
     if cmd == "remember":

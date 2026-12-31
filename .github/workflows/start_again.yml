@@ -1,0 +1,29 @@
+name: start posting again
+# owner 31 Dec: after an Instagram account error every page stops (poster/guard.py). Start this by hand, in the repository that stopped, when the account is fine again.
+on:
+  workflow_dispatch:
+    inputs:
+      looked:
+        description: "I opened the Instagram app and the account has no warning (type yes)"
+        required: true
+permissions:
+  contents: write
+jobs:
+  start:
+    if: inputs.looked == 'yes'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with: {ref: main}
+      - run: |
+          [ -f poster/prebuilt/_stop_all.json ] || [ -f poster/HOLD ] || { echo "this repository has no stop"; exit 0; }
+          cat poster/prebuilt/_stop_all.json poster/HOLD 2>/dev/null || true
+          git config user.name "news360-bot"; git config user.email "news360-bot@users.noreply.github.com"
+          echo "{\"day\": \"$(TZ=Asia/Kolkata date +%F)\"}" > poster/started.json; git add poster/started.json      # the first days: fewer news (news_poster.ramp)
+          git rm -qf --ignore-unmatch poster/prebuilt/_stop_all.json poster/HOLD && git commit -qm "posting started again by the owner"
+          bash tools/push_state.sh
+      - name: Fail if the state was not saved
+        if: always() && env.STATE_NOT_SAVED != ''
+        run: |
+          echo "::error::state not saved - start this again"; exit 1

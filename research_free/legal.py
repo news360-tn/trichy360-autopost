@@ -22,7 +22,7 @@ GUILT = re.compile(rf"(?<![{_TA}])(?:பழங்குற்றவாளி|க
 _NOT_GUILTY = re.compile(rf"(?:பழங்குற்றவாளி|குற்றவாளி)[{_TA}]*\s*(?:அல்ல|இல்லை)|குற்றவாளியாகக்?\s*கருத")
 # a court convicted / sentenced someone: then 'குற்றவாளி' is the court's word
 CONVICTED = re.compile(r"\d+\s*(?:ஆண்டு|ஆண்டுகள்|மாதம்|மாத)\s*(?:கடுங்காவல்\s*)?(?:சிறை|தண்டனை)|ஆயுள்\s*(?:சிறை|தண்டனை)|மரண\s*தண்டனை|"
-                       r"தண்டனை\s*விதி|அபராதம்\s*விதி|குற்றவாளி\s*(?:என|என்று)\s*(?:நீதிமன்ற|நீதிபதி|தீர்ப்ப)|"
+                       r"தண்டனை\s*விதி|(?:நீதிமன்ற|நீதிபதி|கோர்ட்)(?:[^.\n]|\.(?=\d)){0,120}அபராதம்\s*விதி|அபராதம்\s*விதி[^.\n]{0,60}(?:நீதிமன்ற|நீதிபதி|கோர்ட்)|குற்றவாளி\s*(?:என|என்று)\s*(?:நீதிமன்ற|நீதிபதி|தீர்ப்ப)|"
                        r"\b(?:convicted|sentenced|life\s+imprisonment)\b", re.I)
 
 # a story where a private number exposes people: crime, accident, death, sexual offence, suicide (a missing-person appeal is not)

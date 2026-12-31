@@ -37,9 +37,9 @@ def test_label_on_the_carousel_never_on_its_slides(monkeypatch):
     assert len(kids) == 2 and not any("is_ai_generated" in k for k in kids)
 
 
-def test_refused_label_never_stops_the_post(monkeypatch):
+def test_refused_label_stops_the_post(monkeypatch):      # owner 31 Dec
     got, cars, _ = run(monkeypatch, lambda p: "(#100) Invalid parameter is_ai_generated" if "is_ai_generated" in p else "")
-    assert got[1] and len(cars) == 2 and "is_ai_generated" not in cars[1]
+    assert isinstance(got, RuntimeError) and len(cars) == 1 and cars[0]["is_ai_generated"] == "true"
 
 
 @pytest.mark.parametrize("why", ["Media upload has failed", "server error 500"])

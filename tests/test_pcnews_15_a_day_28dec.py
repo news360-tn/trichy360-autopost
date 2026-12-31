@@ -12,8 +12,10 @@ NOW = datetime.datetime(2026, 12, 28, 21, 0, tzinfo=N.IST)
 
 
 def test_fifteen_slots_fit_into_the_day():
-    assert RAW["news_daily_max"] == 15 and RAW["daily_max"] >= 18 and RAW["facebook"] is False
-    assert N.allowed_by(NOW.replace(hour=6), RAW) == 1 and N.allowed_by(NOW.replace(hour=13, minute=59), RAW) == 8 and N.allowed_by(NOW, RAW) == 15
+    assert RAW["news_daily_max"] == 5 and RAW["daily_max"] == 5 and RAW["news_gap_min"] == 60 and RAW["facebook"] is False      # owner 31 Dec: 5 a day after the suspensions (was 15)
+    assert N.allowed_by(NOW.replace(hour=6), RAW) == 1 and N.allowed_by(NOW.replace(hour=13, minute=59), RAW) == 3 and N.allowed_by(NOW, RAW) == 5
+    many = dict(RAW, news_daily_max=15)
+    assert N.allowed_by(NOW.replace(hour=13, minute=59), many) == 8 and N.allowed_by(NOW, many) == 15
     assert RAW["news_gap_min"] * 15 <= (RAW["news_to_hour"] - RAW["news_from_hour"]) * 60
 
 

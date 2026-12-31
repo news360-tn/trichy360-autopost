@@ -1,5 +1,7 @@
-"""owner 31 Dec: a viewer who comments LINK under a news gets ONE private message with the link of the paper's own report (Instagram private reply:
-one message per comment, at most 7 days after it). The voice and the end card of the reel say so (reel/reel4.py).
+"""owner 31 Dec: a viewer who comments LINK under a news, or sends LINK as a direct message, gets ONE private message with the link of the paper's own
+report (a comment: Instagram private reply, one message per comment, at most 7 days after it; a direct message: an answer within 24 hours).
+Never at once and never many together: a page sends ONE message in a run and the next one 10 to 15 minutes later (GAP_MIN), the oldest request first.
+A direct message is answered only when it asks for the link; every other message (a correction, a removal) waits for the owner.
 
 The repository and its logs are PUBLIC: a comment, a name or a message is never printed or saved here - only counts and keyed hashes of comment ids.
 Usage: python poster/linkdm.py [--check | --count] <page> [<page> ...]
@@ -10,9 +12,9 @@ import hashlib
 import hmac
 import json
 import os
+import random
 import re
 import sys
-import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -22,7 +24,10 @@ import requests  # noqa: E402
 import post      # noqa: E402
 
 STATE = HERE / "linkdm_state"
-MAX_RUN = 60           # messages of one page in one run (Meta allows 750 an hour)
+MAX_RUN = 1            # messages of one page in one run (owner 31 Dec: 60 at once look like a machine)
+GAP_MIN = (10, 15)     # minutes until the page's next message
+DM_HOURS = 23          # a direct message is answered inside Meta's 24 hours
+ASK_WHICH = "வணக்கம் 🙏 எந்த நியூஸ் என்று தெரியவில்லை. அந்த வீடியோவை இங்கே share பண்ணுங்க, அல்லது அதன் link அனுப்புங்க; நியூஸ் link அனுப்புறோம். (இது தானியங்கி பதில்)"
 DAYS = 6               # Meta answers a comment up to 7 days old
 KEEP = 21              # a post's link and a comment's mark are kept so many days
 WORD = re.compile(r"(?<![a-z])l[iy]nk+s?(?![a-z])|லி[ங்ன்]+க்?(?:கு|க்)?(?![஀-௿])|இணைப்பு", re.I)
@@ -79,6 +84,18 @@ def load(page):
     return st
 
 
+def wait_min(st, now=None):
+    """minutes until this page may send its next message (0 = now)"""
+    try:
+        return max(0.0, (datetime.fromisoformat(st["next"]) - (now or datetime.now(timezone.utc))).total_seconds() / 60)
+    except (KeyError, ValueError, TypeError):
+        return 0.0
+
+
+def sent_now(st):
+    st["next"] = (datetime.now(timezone.utc) + timedelta(minutes=random.uniform(*GAP_MIN))).isoformat(timespec="seconds")
+
+
 def save(page, st):
     old = f"{datetime.now(timezone.utc) - timedelta(days=KEEP):%Y-%m-%d}"
     st["done"] = {k: v for k, v in st["done"].items() if v >= old}
@@ -119,14 +136,17 @@ def words(link, apply=""):
     t = f"வணக்கம் 🙏 நீங்கள் கேட்ட நியூஸோட Full Details:\n{link}"
     if apply:
         t += f"\n\nஅதிகாரப்பூர்வ இணையதளம்: {apply}"
-    return t + "\n\nதிருத்தம் இருந்தால் இங்கேயே சொல்லுங்கள்."
+    return t + "\n\nதிருத்தம் இருந்தால் இங்கேயே சொல்லுங்கள்.\n(இது தானியங்கி பதில்)"      # Meta: an automatic answer says that it is one
 
 
-def send(uid, tok, comment_id, text):
+def send(uid, tok, comment_id, text, person=""):
+    """the answer to a comment, or to the `person` who wrote a direct message"""
+    post.guard.check("")
     r = requests.post(post.ig_url(f"{uid}/messages"), headers={"Authorization": f"Bearer {tok}"}, timeout=60,
-                      json={"recipient": {"comment_id": str(comment_id)}, "message": {"text": text}})
+                      json={"recipient": {"id": str(person)} if person else {"comment_id": str(comment_id)}, "message": {"text": text}})
     data = r.json() if r.content else {}
     if r.status_code >= 400 or "error" in data:
+        post.guard.saw("a page (messages)", data.get("error", data))
         raise RuntimeError(f"Instagram messages: {data.get('error', data)}")
 
 
@@ -143,14 +163,68 @@ def comments_of(mid, tok):
     return out
 
 
+_CODE = re.compile(r"instagram\.com/(?:[A-Za-z0-9_.]+/)?(?:reel|reels|p|tv)/([A-Za-z0-9_-]{6,})")
+
+
+def dm_answer(messages, name, by_code, st, now):
+    """(message id, person, text) for a conversation whose newest message asks for the link, else None. `messages` newest first; `by_code`: post code -> media id.
+    The news is found by the post the person shared or whose link they wrote (in their last messages); unknown = asked once which news it is"""
+    new = messages[0] if messages else {}
+    who = new.get("from") or {}
+    if not who.get("id") or who.get("username") == name or mark(new.get("id")) in st["done"]:
+        return None
+    mine = [m for m in messages if (m.get("from") or {}).get("id") == who["id"]]
+    fresh = [m for m in mine if now - datetime.strptime(m["created_time"], "%Y-%m-%dT%H:%M:%S%z") < timedelta(hours=DM_HOURS)]
+    if new not in fresh or not any(asks(m.get("message")) for m in fresh):
+        return None
+    for m in fresh:
+        text = " ".join([str(m.get("message") or "")] + [str(x.get("link") or "") for x in ((m.get("shares") or {}).get("data") or [])])
+        for code in _CODE.findall(text):
+            info = st["links"].get(by_code.get(code) or "")
+            if info:
+                return new["id"], who["id"], words(info["u"], info.get("a", ""))
+        for mid, info in st["links"].items():
+            if re.search(rf"(?<!\d){re.escape(mid)}(?!\d)", text):
+                return new["id"], who["id"], words(info["u"], info.get("a", ""))
+    asked = any((m.get("from") or {}).get("username") == name and str(m.get("message") or "").startswith(ASK_WHICH[:25]) for m in messages)
+    return None if asked else (new["id"], who["id"], ASK_WHICH)
+
+
+def answer_messages(uid, name, tok, media, st, count=False):
+    """0 or 1 direct message answered (the oldest request first)"""
+    got = post.ig("GET", f"{uid}/conversations", tok, platform="instagram", limit=25,
+                  fields="id,updated_time,messages.limit(8){id,created_time,from,message,shares}").get("data") or []
+    by_code = {c: str(m["id"]) for m in media for c in _CODE.findall(str(m.get("permalink") or ""))}
+    now, todo = datetime.now(timezone.utc), []
+    for c in got:
+        ms = sorted((c.get("messages") or {}).get("data") or [], key=lambda m: str(m.get("created_time")), reverse=True)
+        a = dm_answer(ms, name, by_code, st, now)
+        if a:
+            todo.append((str(ms[0].get("created_time")), a))
+    if todo and not count:
+        _, (mid, person, text) = min(todo)
+        st["done"][mark(mid)] = f"{now:%Y-%m-%d}"      # also when it fails: the same message is never tried twice
+        send(uid, tok, "", text, person)
+        sent_now(st)
+    return len(todo)
+
+
 def run(page, count=False):
+    if post.guard.is_off(page):      # owner 31 Dec: suspended by Instagram - not even a look
+        print(f"{page} link messages: the page is off", flush=True)
+        return dict(off=1)
+    st = load(page)
+    w = 0 if count else wait_min(st)
+    if w:      # no Instagram call at all while the page waits
+        print(f"{page} link messages: the next one in {w:.0f} min", flush=True)
+        return dict(wait=w)
     tok = token(page)
     uid, name = post.ig_account(tok)
-    st = load(page)
     remember_links(page, st)
-    media = post.ig("GET", f"{uid}/media", tok, fields="id,comments_count,timestamp", limit=100).get("data") or []
+    media = post.ig("GET", f"{uid}/media", tok, fields="id,comments_count,timestamp,permalink", limit=100).get("data") or []
+    media.sort(key=lambda m: str(m.get("timestamp") or ""))      # the oldest news first: its comments wait longest
     now = datetime.now(timezone.utc)
-    n = dict(posts=len(media), comments=0, asked=0, sent=0, no_link=0, failed=0)
+    n = dict(posts=len(media), comments=0, asked=0, sent=0, no_link=0, failed=0, dm=0)
     errors, stop = [], False
     for m in media:
         mid, k = str(m["id"]), int(m.get("comments_count") or 0)
@@ -181,7 +255,7 @@ def run(page, count=False):
             try:
                 send(uid, tok, c["id"], words(info["u"], info.get("a", "")))
                 n["sent"] += 1
-                time.sleep(1)
+                sent_now(st)
             except Exception as e:
                 errors.append(why(e))
                 if STOP.search(errors[-1]):
@@ -192,6 +266,11 @@ def run(page, count=False):
         if not left:
             st["seen"][mid] = k
     st["seen"] = {k: v for k, v in st["seen"].items() if k in {str(m["id"]) for m in media}}
+    if not stop and not n["sent"]:      # comments first; a direct message when no comment waits
+        try:
+            n["dm"] = answer_messages(uid, name, tok, media, st, count)
+        except Exception as e:
+            errors.append("messages " + why(e))
     if not count:
         save(page, st)
     print(f"{page} link messages: " + ", ".join(f"{k} {v}" for k, v in n.items()) + ("; " + " | ".join(dict.fromkeys(errors)) if errors else ""), flush=True)

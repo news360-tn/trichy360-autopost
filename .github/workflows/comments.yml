@@ -14,7 +14,7 @@ on:
         description: "1 = send ONE sample e-mail (a made-up comment on the latest post) - nothing is posted"
         default: "0"
 permissions:
-  contents: read
+  contents: write      # 31 Dec: an account error seen here is saved and stops every page (poster/guard.py)
 concurrency:
   group: comments
   cancel-in-progress: false

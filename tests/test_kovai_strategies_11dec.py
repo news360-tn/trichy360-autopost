@@ -38,7 +38,7 @@ class Engine(unittest.TestCase):
     def test_the_pick_or_collector_uses_it(self):
         pick = ROOT / "research_free" / "pick.py"
         src = pick.read_text(encoding="utf-8") if pick.exists() else (ROOT / "research_free" / "collect.py").read_text(encoding="utf-8")
-        self.assertIn("learned.engine_score(", src)
+        self.assertIn("learned.pick_score(", src)      # owner 31 Dec: the score of all 7 pages, else this engine
 
 
 class OneCutOneReel(unittest.TestCase):

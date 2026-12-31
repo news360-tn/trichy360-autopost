@@ -56,7 +56,7 @@ def test_the_end_card(head, box, sorrow):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "reel"))
     import reel4
     spec = {"dm_box": post.is_sensitive(post.comment_kind(row(head))), "mourn": post.mourns(row(head)), "hook": [head]}
-    assert ("நியூஸ் வீடியோ லிங்க்" in reel4.end_box(spec)) is box and ("இரங்கல்" in reel4.end_ask(spec)) is sorrow
+    assert ("திருத்தம் / நீக்கம்" in reel4.end_box(spec)) is box and ("இரங்கல்" in reel4.end_ask(spec)) is sorrow
 
 
 def test_caption_source_above_the_hashtags_and_the_apply_link_first():

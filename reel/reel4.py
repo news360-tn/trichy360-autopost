@@ -110,7 +110,10 @@ def link_box(spec):
     if not (spec or {}).get("link_say"):
         return ""
     sad = "<i>🙏 ஆழ்ந்த இரங்கல்</i>" if spec.get("mourn") else ""
-    return f'{sad}<div class="lk"><span>📩 இந்த நியூஸோட<br>Full Details வேணுமா?</span><b><u>LINK</u> என்று<br>Comment பண்ணுங்க</b></div>'
+    paper = html.escape(str(spec.get("link_paper") or "").strip())      # owner 31 Dec: the card names the paper the news is based on
+    base = f'<div class="bs">📰 <b>{paper}</b> இணையதளச் செய்தியின்<br>அடிப்படையில் உருவாக்கப்பட்டது</div>' if paper else ""
+    return (f'{sad}{base}<div class="lk"><span>முழு விவரம் வேணுமா?</span><b><u>LINK</u> என்று<br>DM பண்ணுங்க</b>'
+            f'<em>📩 News link அனுப்புறோம்</em></div>')
 
 
 def end_box(spec):
@@ -118,7 +121,7 @@ def end_box(spec):
     never on the news pages, never on a power cut"""
     if not (spec or {}).get("dm_box"):
         return ""
-    return '<div class="dis"><b>திருத்தம் / Update / நீக்கம்?</b><span>நியூஸ் வீடியோ லிங்க் + கோரிக்கையை<br>DM செய்யுங்கள்</span></div>'
+    return '<div class="dis"><b>திருத்தம் / நீக்கம் வேணுமா?</b><span>இந்த வீடியோ link + உங்கள் கோரிக்கையை<br>DM பண்ணுங்க</span></div>'
 
 
 def card_for(fact):

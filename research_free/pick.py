@@ -561,7 +561,7 @@ def reach_score(it, at):
     base = float(it.get("score", 0)) + 3 * w - min(3.0, 0.5 * int(age // 4))
     base += 3 * learned.mix_adj(t)      # owner 21 Dec (topic mix): crime / accident / civic / weather up, the weak topics down - the order inside a round only (not the extra-news test)
     try:      # owner 11 Dec (Kovai Minnal's engine): + what THIS page's viewers watched (topic, area, headline words), x3 like the topic weight
-        e, why = learned.engine_score(it.get("title", ""))
+        e, why = learned.pick_score(it.get("title", ""))
     except Exception as ex:
         e, why = None, f"engine error {str(ex)[:40]}"
     if e is not None:      # owner 22 Dec (backtest on all 7 pages: 8 x engine + 0.5 x keyword ranks real views better): the learned score
@@ -760,6 +760,8 @@ def cmd_collect():
     for it in new:
         pool[it["id"]] = dict(it, listed_at=t_end.isoformat())
     items = new + left
+    import daylist
+    daylist.add(new)      # owner 31 Dec: the 5 PM mail lists what was found and not posted
     log(f"list: {len(new)} new + {len(left)} earlier news not posted yet")
     late = [x for x in new if x.get("late_listed")]
     for i, it in enumerate(items, 1):
@@ -841,6 +843,11 @@ def write_urls(urls, reserve=()):
     print("PICK_URLS=" + " ".join(urls))
 
 
+def _is_crime(pool, i):
+    import dayplan
+    return i in pool and dayplan.is_crime(pool[i].get("title"))
+
+
 def _topics_of(pool, ids):
     """owner 21 Dec (topic mix): {id: topic} of the news a round chose - the next rounds of the day count them (topicmix.day_topics_from_rounds)"""
     try:
@@ -890,6 +897,13 @@ def cmd_decide():
             items = [x for x in items if x not in old_]
         power = [x for x in items if x.get("power_cut")]      # a power cut is always written, on top of the round's count
         rest = [x for x in items if not x.get("power_cut")]
+        import dayplan      # owner 31 Dec: 15 posts a day, at most 3 crime news - the rounds share the day
+        plan = dayplan.plan()
+        if plan:
+            n_, c_ = dayplan.today(st.get("rounds"), at.astimezone(IST).strftime("%Y-%m-%d"))
+            top = min(top, dayplan.places(plan, at.astimezone(IST).hour, n_))
+            rest, held_ = dayplan.hold_crime(rest, dayplan.crime_left(plan, c_))
+            log(f"day plan: {n_} news written today ({c_} crime) - this round writes {top}; {len(held_)} crime news over the day's limit wait")
         try:      # owner 21 Dec (topic mix, research_free/topicmix.py): this round's places go to crime / accident / civic / weather first, the weak topics keep a minimum
             import learned as _lt
             rest, _why = topicmix.arrange(rest, top, topicmix.day_topics_from_rounds(st.get("rounds"), at.astimezone(IST).strftime("%Y-%m-%d")),
@@ -905,7 +919,11 @@ def cmd_decide():
         except Exception as e:
             log("must topics not read:", str(e)[:120])
             must = []
-        if PICK_ALL:      # owner 22 Nov: every news of today is written (15-35 a day); the writer stops at DAILY_CAP
+        if plan:
+            extra, picked_ = [], dayplan.with_must(rest, top, must)
+            must = [x for x in picked_ if x in must]
+            pick_ = power + picked_
+        elif PICK_ALL:      # owner 22 Nov: every news of today is written (15-35 a day); the writer stops at DAILY_CAP
             extra = []
             pick_ = power + rest
         else:
@@ -934,7 +952,8 @@ def cmd_decide():
             except Exception as e:
                 log("could not mark the automatic pick on the page:", str(e)[:120])
     log(f"decided: {how} -> {len(chosen)} news to write and post")
-    rnd["decided"] = {"how": how, "ids": chosen, "topics": _topics_of(pool, chosen), "at": now().isoformat()}
+    rnd["decided"] = {"how": how, "ids": chosen, "topics": _topics_of(pool, chosen), "at": now().isoformat(),
+                      "crime": sum(1 for i in chosen if _is_crime(pool, i))}
     rnd["written"] = sorted(set(rnd.get("written", [])) | set(chosen))
     for i in chosen:
         if i in pool:
@@ -1143,6 +1162,9 @@ def mark_posted(rows):
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
+    import collect as _collect
+    if cmd in ("collect", "decide", "late") and _collect.posting_stopped():      # owner 31 Dec
+        sys.exit(0)
     if cmd == "collect":
         cmd_collect()
     elif cmd == "decide":

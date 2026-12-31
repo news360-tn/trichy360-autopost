@@ -63,6 +63,8 @@ def fb_share(*a, **k):
 
 
 def bridge_get(action, **params):
+    if action == "token":
+        _guard().check(params.get("page"))
     r = requests.get(os.environ["BRIDGE_URL"], params={"action": action, "key": os.environ["BRIDGE_KEY"], **params}, timeout=120)
     r.raise_for_status()
     d = r.json()
@@ -83,6 +85,16 @@ def _ai_label_on():
     return AI_LABEL[0]
 
 
+def _label_must():
+    """config "ai_label_must" (owner 31 Dec)"""
+    if os.environ.get("DAILY_POSTS_ON") == "1":      # the older tests
+        return False
+    try:
+        return bool(json.loads((Path(__file__).resolve().parent.parent / "poster" / "config.json").read_text(encoding="utf-8")).get("ai_label_must", True))
+    except Exception:
+        return True
+
+
 def ig(method, path, token, **params):
     """the post's container gets is_ai_generated (never a carousel picture or a story); refused -> the same post once more without it"""
     if (method == "POST" and path.endswith("/media") and params.get("media_type") != "STORIES" and not params.get("is_carousel_item")
@@ -93,6 +105,8 @@ def ig(method, path, token, **params):
             low = str(e).lower()
             if not ("is_ai_generated" in low or "invalid parameter" in low or "(#100)" in low or "'code': 100" in low):
                 raise      # only a refused parameter is tried again without the label - every other error as before
+            if _label_must():      # owner 31 Dec: never posted without its AI label
+                raise
             d = _ig_raw(method, path, token, **params)
             AI_LABEL[0] = False
             print("Instagram refused the AI label - posted without it:", str(e)[:200], flush=True)
@@ -100,7 +114,18 @@ def ig(method, path, token, **params):
     return _ig_raw(method, path, token, **params)
 
 
+def _guard():
+    """31 Dec: poster/guard.py - the pages that are off, the stop of every page"""
+    import sys
+    p = str(Path(__file__).resolve().parent.parent / "poster")
+    if p not in sys.path:
+        sys.path.insert(0, p)
+    import guard
+    return guard
+
+
 def _ig_raw(method, path, token, **params):
+    _guard().check("")
     params["access_token"] = token
     for attempt in range(6):
         r = requests.request(method, f"{IG}/{path}", params=params if method == "GET" else None, data=params if method == "POST" else None, timeout=120)
@@ -113,6 +138,7 @@ def _ig_raw(method, path, token, **params):
             continue
         break
     if r.status_code >= 400 or "error" in d:
+        _guard().saw("a page (daily posts)", d.get("error", d))
         raise RuntimeError(f"Instagram {path}: {d.get('error', d)}")
     return d
 
@@ -413,6 +439,17 @@ def accept_others(p):
             log(f"{pg}: the rasipalan invite is accepted in the app ({str(e)[:200]})")
 
 
+def daily_post_on(what):
+    """owner 31 Dec: config "daily_posts" {"rasipalan": false, "gold": false} - both are off until the owner wants them again"""
+    import json as _json
+    if os.environ.get("DAILY_POSTS_ON") == "1":      # the older tests
+        return True
+    try:
+        return bool((_json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8")).get("daily_posts") or {}).get(what, True))
+    except Exception:
+        return False
+
+
 def ig_paused_page(pg):
     """owner 21 Nov: the posting job paused this page after an Instagram block / limit (poster/prebuilt/_ig_paused_<page>.json)"""
     import json as _json
@@ -449,6 +486,9 @@ def borrowed_rasis(day):
 def main():
     if PAGE == "rasipuram":      # owner 27 Dec: only news on Rasipuram 360 (a taluk page; its readers see the rasipalan on Namakkal 360)
         log("no rasipalan on Rasipuram 360 (owner 27 Dec) - nothing to do")
+        return 0
+    if not DRY and not daily_post_on("rasipalan"):
+        log("the rasipalan is off (poster/config.json daily_posts, owner 31 Dec) - nothing to do")
         return 0
     cfg = PAGES[PAGE]
     if not DRY and ig_paused_page(PAGE):      # owner 21 Nov: a paused page is not tried (that makes the block / limit longer)

@@ -43,11 +43,11 @@ FB_TAGS = 3              # Facebook: town + topic + page tag (many hashtags do n
 # Facebook now gets only the TOP news (urgent, or a topic the page's insights rank best), few a day, spaced; a 368 pauses the page 24 h.
 TOP_PER_DAY = int(os.environ.get("FB_TOP_PER_DAY", "20") or 20)      # owner 21 Nov: every news on Facebook too - up to 25 a day      # owner 20 Nov: 15-20 news a day per Facebook page (Facebook allows 30 API reels)
 TOP_ONLY = os.environ.get("FB_TOP_ONLY", "0") == "1"      # owner 20 Nov: every news goes (1 = only the top news, as from 11 Nov)
-GAP_MIN = int(os.environ.get("FB_GAP_MIN", "30") or 30)      # owner 21 Nov: 30 min (a news that comes sooner WAITS, it is not dropped)      # owner 20 Nov: 18 a day fit in the day with 45 min between posts
-URGENT_GAP_MIN = int(os.environ.get("FB_URGENT_GAP_MIN", "0") or 0)      # owner 29 Nov (safe first): urgent news passed the gap, so several went out minutes apart right after a block - on the pages Meta limited they now keep this many minutes too (0 = as before)
+GAP_MIN = int(os.environ.get("FB_GAP_MIN", "60") or 60)      # owner 21 Nov: 30 min (a news that comes sooner WAITS, it is not dropped)      # owner 20 Nov: 18 a day fit in the day with 45 min between posts
+URGENT_GAP_MIN = int(os.environ.get("FB_URGENT_GAP_MIN", "60") or 0)      # owner 29 Nov (safe first): urgent news passed the gap, so several went out minutes apart right after a block - on the pages Meta limited they now keep this many minutes too (0 = as before)
 MIN_WEIGHT = float(os.environ.get("FB_MIN_WEIGHT", "0.4") or 0.4)
 RECHECK_MIN = int(os.environ.get("FB_RECHECK_MIN", "15") or 15)      # owner 1 Dec: no fixed wait - when Meta gives no time, look again in 15 minutes and post as soon as Facebook allows
-BLOCK_PAUSE_H = float(os.environ.get("FB_BLOCK_PAUSE_H", "6") or 6)      # owner 9 Dec: a Facebook limit (368) with no stated time pauses the page 6 hours - the 15-minute re-check tried again every 15-20 minutes and kept Erode, Karur, Tirupur and Trichy limited all day
+BLOCK_PAUSE_H = float(os.environ.get("FB_BLOCK_PAUSE_H", "24") or 24)      # owner 31 Dec: 24 hours. owner 9 Dec: a Facebook limit (368) with no stated time pauses the page 6 hours - the 15-minute re-check tried again every 15-20 minutes and kept Erode, Karur, Tirupur and Trichy limited all day
 PAUSE_HOURS = 24      # owner 28 Nov: a Facebook block with no stated time waits 24 hours again - with 2 hours (27 Nov) five pages tried every 2 hours, were refused each time (368) and stayed blocked
 # owner 20 Nov (more Facebook views): the article link goes in the FIRST COMMENT, not the post text (Facebook shows posts with an outside
 # link to fewer people); if the comment is refused (no pages_manage_engagement yet) the link goes into the text as before.
@@ -60,6 +60,10 @@ def log(*a):
 
 
 def creds(page):
+    import guard      # owner 31 Dec: a page Instagram suspended posts nothing on Facebook either; an account error stops Facebook too
+    if guard.is_off(page) or guard.stopped():
+        log(page, "is off or everything is stopped - nothing on Facebook")
+        return None
     k = re.sub(r"[^A-Z0-9]", "_", page.upper())
     pid, tok = os.environ.get("FB_PAGE_ID_" + k, "").strip(), os.environ.get("FB_TOKEN_" + k, "").strip()
     return (pid, tok) if pid and tok else None
@@ -153,6 +157,10 @@ def is_cut(rank, caption=""):
 
 def power_only_gate(sid, caption, rank=None, always=False):
     """'' when this post may go to Facebook under the power-cut-only rule (17 Dec) or the important-news rule (24 Dec), else why not"""
+    import calmnews
+    why = "" if str(sid).startswith(("rasipalan", "goldrate")) else calmnews.keep_off("facebook", caption)      # owner 31 Dec: no sensitive news on Facebook
+    if why:
+        return why + " - not on Facebook"
     cuts_only = power_only()
     if not cuts_only and not important_only():
         return ""
@@ -184,6 +192,12 @@ def same_day(ts, now=None):
     return t.astimezone(ist).date() == (now or _now()).astimezone(ist).date()
 
 
+def calm_general():
+    """owner 31 Dec: with "calm_only" on, any general useful news may go to a limited page too (the sensitive ones are refused before), inside the day's number"""
+    import calmnews
+    return calmnews.on("facebook")
+
+
 def limited_gate(page, rank, always=False):
     """'' or why not (owner 12 Dec): on a limited page only important news (power cut / urgent, the page's best topics, the owner's own
     news) goes to Facebook, at most per_day a day; rasipalan / gold / carousel (always=True) not at all. A normal news past the
@@ -198,7 +212,7 @@ def limited_gate(page, rank, always=False):
     if always:
         return IMPORTANT_ONLY + " (rasipalan / gold / carousel stay on Instagram)"
     r = rank or {}
-    if not (r.get("urgent") or r.get("best") or r.get("owner") or r.get("views_ok") or r.get("power_cut") or r.get("must")):
+    if not (r.get("urgent") or r.get("best") or r.get("owner") or r.get("views_ok") or r.get("power_cut") or r.get("must") or calm_general()):
         return IMPORTANT_ONLY + f" (power cut / urgent / best topic) - {r.get('topic') or 'other topic'}"
     n = int(lim.get("per_day") or 5)
     if news_posted_today(page) >= n:
@@ -621,6 +635,9 @@ def _call(method, path, token, **data):
             time.sleep(5 * (i + 1))
             continue
         if r.status_code != 200:
+            import guard      # owner 31 Dec: an account warning on Facebook stops everything too (a normal posting limit, 368, pauses this page only)
+            if not _blocked(" " + _err(r)):
+                guard.saw("a Facebook page", _err(r))
             raise RuntimeError("Facebook " + path.split("/")[-1] + ": " + _err(r))
         return r.json()
 
@@ -657,6 +674,14 @@ def _link(token, obj_id, fallback):
     return fallback
 
 
+def ai_label_must():
+    """owner 31 Dec (config "ai_label_must"): nothing is posted without its AI label"""
+    try:
+        return bool(json.loads((Path(__file__).resolve().parent / "config.json").read_text(encoding="utf-8")).get("ai_label_must", True))
+    except Exception:
+        return True
+
+
 def publish_reel(page_id, token, video_url, caption):
     """Page video_reels flow: start -> hosted upload -> finish (published); returns (video_id, link)"""
     st = _call("POST", f"{page_id}/video_reels", token, upload_phase="start")
@@ -673,7 +698,7 @@ def publish_reel(page_id, token, video_url, caption):
         _call("POST", f"{page_id}/video_reels", token, **(dict(fin, is_ai_generated="true") if label else fin))
     except Exception as e:
         low = str(e).lower()
-        if not label or not ("is_ai_generated" in low or "invalid parameter" in low or "(#100)" in low or "'code': 100" in low):
+        if not label or ai_label_must() or not ("is_ai_generated" in low or "invalid parameter" in low or "(#100)" in low or "'code': 100" in low):
             raise
         _call("POST", f"{page_id}/video_reels", token, **fin)      # the label never stops a reel
         log("Facebook refused the AI label - reel published without it:", str(e)[:200])
@@ -706,7 +731,7 @@ def publish_photos(page_id, token, image_urls, caption):
     if not ids:
         raise RuntimeError("Facebook photos: no pictures")
     data = {f"attached_media[{i}]": json.dumps({"media_fbid": p}) for i, p in enumerate(ids)}
-    pid = _call("POST", f"{page_id}/feed", token, message=caption[:5000], **data)["id"]
+    pid = _call("POST", f"{page_id}/feed", token, message=caption[:5000], is_ai_generated="true", **data)["id"]      # owner 31 Dec: the AI label on picture posts too
     return pid, _link(token, pid, f"https://www.facebook.com/{pid}"), ids[0]
 
 

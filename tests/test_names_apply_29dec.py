@@ -53,12 +53,13 @@ def test_every_other_street_is_told(head, voice):
     assert "accused_home_street" not in ids(head, voice)
 
 
-def test_an_adult_accused_may_be_named():
-    voice = "நகரில் நகை திருடியதாக காந்திநகரைச் சேர்ந்த ராஜா என்பவரை போலீசார் கைது செய்தனர்."
-    assert gate("நகரில் நகை திருட்டு: இளைஞர் கைது", voice) == [] and ids("நகரில் நகை திருட்டு: இளைஞர் கைது", voice) == []
-    # also when a boy is caught with the adult: the boy has no name, the adult may have one
-    assert gate("நகரில் பைக் திருட்டு: சிறுவன் உள்பட 2 பேர் கைது", "பைக் திருடியதாக சுரேஷ் (25) மற்றும் 17 வயது சிறுவன் ஆகியோரை போலீசார் கைது செய்தனர்.") == []
-    assert "guilt_word_before_verdict" in ids("நகரில் நகை திருட்டு: திருடன் ராஜா கைது", voice)
+def test_an_adult_accused_is_told_in_general():
+    """31 Dec: crime news names no private person (until then the name and the town were allowed)."""
+    head = "நகரில் நகை திருட்டு: இளைஞர் கைது"
+    assert ids(head, "நகரில் நகை திருடியதாக காந்திநகரைச் சேர்ந்த ராஜா என்பவரை போலீசார் கைது செய்தனர்.") == ["person_named_in_crime"]
+    assert ids(head, "நகரில் நகை திருடியதாக வாலிபர் ஒருவரை போலீசார் கைது செய்தனர்.") == []
+    assert gate("நகரில் பைக் திருட்டு: சிறுவன் உள்பட 2 பேர் கைது", "பைக் திருடியதாக வாலிபர் ஒருவர் மற்றும் 17 வயது சிறுவன் ஆகியோரை போலீசார் கைது செய்தனர்.") == []
+    assert "guilt_word_before_verdict" in ids("நகரில் நகை திருட்டு: திருடன் ராஜா கைது", "நகை திருட்டில் ஒருவர் கைது செய்யப்பட்டார்.")
 
 
 # ---- under 18
@@ -193,10 +194,10 @@ def test_the_office_number_of_a_scheme_news_is_not_private():
 
 
 def test_the_rules_the_checker_and_the_checks_agree():
-    for x in ("an ADULT ACCUSED (18 or older) may be named", "NEVER the home street", "UNDER 18: in crime, accident, death, missing", "In GOOD news", "HOW TO APPLY (owner 29 Dec)", "NEVER invent, guess"):
+    for x in ("CRIME NEWS IS TOLD IN GENERAL", "(never the area, village, colony or street)", "UNDER 18: in crime, accident, death, missing", "In GOOD news", "HOW TO APPLY (owner 29 Dec)", "NEVER invent, guess"):
         assert x in RULES, x
     for old in ("minors or accused persons", "a minor or an accused person", "Minors and sexual-offence victims are never named"):
         assert old not in RULES, old
-    for x in ("home street or door number of an ACCUSED person told in the draft", "the name of an adult accused told as the article gives it", "the official website, phone number or e-mail"):
+    for x in ("home street or door number of an ACCUSED person told in the draft", "the name of a private person (accused, victim, complainant, relative, witness) told in a crime or suicide news", "the official website, phone number or e-mail"):
         assert x in run.CHECK, x
     assert legal.accused_street({"headline": "", "script": "", "caption": "", "cards": []}) == ""

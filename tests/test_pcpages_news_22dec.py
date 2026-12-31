@@ -60,7 +60,7 @@ class MP:
 
 # ---------------------------------------------------------------- config
 def test_config_caps_and_sources_per_page():
-    assert RAW["news_daily_max"] == 15 and RAW["news_gap_min"] == 40 and RAW["fb_daily_max"] == 10      # owner 28 Dec: 15 news a day per page
+    assert RAW["news_daily_max"] == 5 and RAW["news_gap_min"] == 60 and RAW["fb_daily_max"] == 10      # owner 31 Dec: 5 a day after the suspensions (28 Dec: 15)
     assert CFG["news_from_hour"] == 6 and CFG["news_to_hour"] == 22
     for key in ("madurai", "ranipet", "kallakurichi"):
         p = CFG["pages"][key]
@@ -126,13 +126,15 @@ def test_power_cuts_count_in_the_days_ten_but_not_in_the_news_cap_nor_gap():    
     CFG = dict(globals()["CFG"], daily_max=10)      # the rule itself; the live number is 20 from 28 Dec (15 news + the power cuts)
     st = {"posted": [cut] * 10, "news": []}
     assert N.news_today(st, datetime.date(2026, 12, 22)) == 0
-    assert N.room({"posted": [cut] * 9, "news": []}, at(9), CFG) == (True, "")
+    assert N.room({"posted": [cut] * 9, "news": []}, at(9), dict(CFG, news_gap_min=40)) == (True, "")
+    assert not N.room({"posted": [cut] * 9, "news": []}, at(9), CFG)[0]      # owner 31 Dec: with a gap of an hour or more the power cut 10 minutes ago counts too
     assert not N.room(st, at(9), CFG)[0] and "daily_max" in N.room(st, at(9), CFG)[1]
     # and the cut counters still read only the cuts
     assert P.posted_today(st, datetime.date(2026, 12, 22)) == 10
     st["news"] = [rec(6, 5)]
     assert P.posted_today(st, datetime.date(2026, 12, 22)) == 10      # a news is not a cut
-    assert P.gap_left(st, at(8, 55), CFG) > 0 and P.gap_left({"posted": [], "news": [rec(8, 50)]}, at(8, 55), CFG) == 0
+    assert P.gap_left(st, at(8, 55), CFG) > 0 and P.gap_left({"posted": [], "news": [rec(8, 50)]}, at(8, 55), dict(CFG, cut_gap_min=30)) == 0
+    assert P.gap_left({"posted": [], "news": [rec(8, 50)]}, at(8, 55), CFG) == 55      # owner 31 Dec: one hour after every post, a power cut too
 
 
 # ---------------------------------------------------------------- important topics
@@ -381,7 +383,7 @@ for _n, _f in list(globals().items()):
 
 # ---------------------------------------------------------------- owner 24 Dec: Instagram only, 10 posts a day in all, a power cut never missed
 def test_instagram_only_even_with_facebook_secrets(monkeypatch):
-    assert RAW["facebook"] is False and RAW["daily_max"] == 20 and RAW["news_daily_max"] == 15
+    assert RAW["facebook"] is False and RAW["daily_max"] == 5 and RAW["news_daily_max"] == 5      # owner 31 Dec
     monkeypatch.setattr(P, "creds", lambda key: ("pid", "tok"))
     assert not any(P.facebook_on(k, RAW) for k in RAW["pages"]) and P.facebook_on("madurai", dict(RAW, facebook=True))
     posted, fb = [], []

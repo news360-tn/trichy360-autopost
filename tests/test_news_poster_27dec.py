@@ -77,13 +77,13 @@ def test_which_news_is_a_poster(monkeypatch):
     assert np.day_plan(CONFIG) is CONFIG
 
 
-def test_the_day_plan_is_30_and_stays_below_instagrams_50(monkeypatch):
+def test_the_day_plan_is_15_with_an_hour_between(monkeypatch):
     on(monkeypatch)
     c, s = np.day_plan(CONFIG), CONFIG["news_poster"]
-    assert sum(b["max"] for b in c["time_shape"]["block_caps"]) == s["day_max"] == 30 < s["hard_max"] < 40
-    assert 30 <= sum(int(x.split("=")[1]) for x in s["round_top"].split(",")) <= 36 <= s["write_max"]      # a few drafts are refused or held
-    assert s["reel_max"] == 20 and s["poster_max"] == 15 and 15 <= round(30 * s["reel_share"]) <= 20
-    assert c["posting"]["spacing_min"] >= 15 and c["lowcar"]["on"] is False and CONFIG["lowcar"]["on"] is True
+    assert sum(b["max"] for b in c["time_shape"]["block_caps"]) == s["day_max"] == s["hard_max"] == 15      # owner 31 Dec
+    assert 15 <= sum(int(x.split("=")[1]) for x in s["round_top"].split(",")) <= 20 <= s["write_max"]      # a few drafts are refused or held
+    assert s["reel_max"] == 10 and s["poster_max"] == 7 and 7 <= round(15 * s["reel_share"]) <= 10
+    assert c["posting"]["spacing_min"] == 60 and c["lowcar"]["on"] is False and CONFIG["lowcar"]["on"] is True
 
 
 def test_the_news_people_watch_stay_reels(monkeypatch):
@@ -92,8 +92,8 @@ def test_the_news_people_watch_stay_reels(monkeypatch):
     assert np.wanted(h, "education", CONFIG, score=-.1, cut=0) and not np.wanted(h, "education", CONFIG, score=.1, cut=0)
     assert not np.wanted("லாரி மோதி முதியவர் உயிரிழப்பு", "accident", CONFIG, score=-1, cut=0)      # a death never goes on a poster
     assert not np.wanted("நாளை மின்தடை", "power_cut", CONFIG, score=-1, cut=0)
-    assert np.wanted(h, "education", CONFIG, score=.9, cut=0, today=(20, 5))      # 20 reels are out: the rest are posters
-    assert not np.wanted(h, "education", CONFIG, score=-.9, cut=0, today=(10, 15))      # 15 posters are out: the rest are reels
+    assert np.wanted(h, "education", CONFIG, score=.9, cut=0, today=(10, 2))      # 10 reels are out: the rest are posters
+    assert not np.wanted(h, "education", CONFIG, score=-.9, cut=0, today=(5, 7))      # 7 posters are out: the rest are reels
 
 
 def test_the_cut_gives_about_the_asked_share_of_reels():
@@ -123,8 +123,8 @@ r = lambda h, **k: dict(dict(headline_ta=h, headline_en='', importance='Medium',
 print(post.SOFT_CAP, post.DAY_MAX, rounds, topicmix.cfg()['day_total'], int(post.poster_format(r('ஸ்ரீரங்கம் கோவிலில் சிறப்பு தரிசனம்'))),
       int(post.poster_format(r('திருச்சியில் நாளை மின்தடை'))), int(post.poster_format(r('ஸ்ரீரங்கம் கோவிலில் சிறப்பு தரிசனம்', notes='manual link'))), sep='|')"""
     pick = (ROOT / "research_free" / "pick.py").exists()
-    assert _run(code, "1") == f"30|33|{CONFIG['news_poster']['round_top'] if pick else 'none'}|30|1|0|0"
-    assert _run(code, "0") == f"24|25|{'0=3,4=6' if pick else 'none'}|24|0|0|0"
+    assert _run(code, "1") == f"15|15|{CONFIG['news_poster']['round_top'] if pick else 'none'}|15|1|0|0"
+    assert _run(code, "0") == f"24|25|{'0=3,4=6' if pick else 'none'}|15|0|0|0"
 
 
 def test_todays_reels_and_posters_are_counted(tmp_path):

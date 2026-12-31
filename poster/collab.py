@@ -40,6 +40,8 @@ def _ig(method, path, token, **params):
 def invites(page, method, ig_token=None, **params):
     """GET (list) or POST (accept) <page's ig-user>/collaboration_invites. ig_token(page) -> the page's Instagram token, for the
     second try. Raises RuntimeError with both reasons when neither login works."""
+    import guard      # owner 31 Dec
+    guard.check(page)
     errs = []
     k = page.upper()
     pid, tok = os.environ.get("FB_PAGE_ID_" + k, "").strip(), os.environ.get("FB_TOKEN_" + k, "").strip()

@@ -267,6 +267,12 @@ _EVENT = re.compile(r"விழிப்புணர்வு|முகாம்
 _INCIDENT = re.compile(r"கைது|வழக்கு|தொல்லை|தொந்தரவு|வன்கொடுமை|பலாத்கார|கர்ப்ப|சிறை|தண்டனை|புகார்|கொலை|பாதிக்கப்பட்ட|சில்மிஷ|அத்துமீற|மாயம்|கடத்த|ஆயுள்")
 
 
+# owner 31 Dec: the accused's tie to the child (a parent who complained, 'பெற்றோர் புகார்', is none)
+RELATION = re.compile(rf"(?<![{_TA}])(?:சித்தப்பா|பெரியப்பா|தாய்\s*மாம[{_TA}]*|மாமா|தாத்தா|வளர்ப்பு\s*(?:தந்தை|தாய்|மகள்)[{_TA}]*|உறவினர்(?!கள்\s*(?:புகார்|போராட்ட|மறியல்))[{_TA}]*|"
+                      rf"(?:தலைமை\s*)?ஆசிரிய(?:ர்|ை|ருக்கு|ரை|ரின்|ர்கள்)|பக்கத்து\s*வீட்ட?[{_TA}]*|அண்டை\s*வீட்ட?[{_TA}]*|டியூஷன்[{_TA}]*|(?:பெற்ற\s*)?மகளை|மகளிடம்|பேத்தி[{_TA}]*|"
+                      rf"தந்தை(?:யே|க்கு|யை)?\s*(?:கைது|மீது|சிறை|\d+\s*ஆண்டு|ஆயுள்))")
+
+
 def problems(d, article=""):
     """what a written story still gives away ([] = safe): in any sensitive news the name of a person under 18; in a POCSO / sexual-offence news every
     name and the exact place; in a crime news with a child in it the child's parents and the exact place (an adult accused may be named there)"""
@@ -293,9 +299,14 @@ def problems(d, article=""):
         named = list(dict.fromkeys(named + bare_names(text)))
         if named:
             p.append(f"{kind}: a person is named (" + ", ".join(named[:4]) + ") - name NOBODY (not the child, the family, the accused or a "
-                     "witness); say only the role: சிறுமி, மாணவி, உறவினர், இளைஞர், ஆசிரியர்")
+                     "witness); say only the role: சிறுமி, சிறுவன், and for the accused ஒருவர் / இளைஞர் ஒருவர்")
         elif AGE_TAG.search(text) or NAMING.search(text):
-            p.append(f"{kind}: a person is named or given with an age in brackets - name NOBODY; say only the role (சிறுமி, மாணவி, உறவினர், இளைஞர்)")
+            p.append(f"{kind}: a person is named or given with an age in brackets - name NOBODY; say only the role (சிறுமி, சிறுவன், ஒருவர்)")
+    if kind != "Child-in-crime news":
+        m = RELATION.search(text)
+        if m:      # owner 31 Dec
+            p.append(f"{kind}: what the accused is to the child is told ({m.group(0).strip()}) - it shows who the child is (POCSO Act s.23): say only 'ஒருவர்'; no father, uncle, "
+                     "neighbour, teacher or relative, no school, not how or where it happened")
     loc = str(d.get("location") or "")
     where = " ".join([loc] + [s for s in _strings(d.get("slides_spec")) if s == loc])
     if DETAIL.search(text) or DETAIL.search(where) or SCHOOL.search(text) or loc.count(",") >= 2:

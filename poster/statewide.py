@@ -224,6 +224,8 @@ def choose(st, c, now, items=None, ask=None):
         if i in rate and x["useful"] < int(c["useful_min"]):
             seen[x["key"]] = now.date().isoformat()
     good = [x for x in good if x["useful"] >= int(c["useful_min"])]
+    if items is None:      # owner 31 Dec: the 5 PM mail lists what was found and not posted
+        pcnews.day_list("news360tn", good, now)
     good.sort(key=lambda x: (x["useful"] - 1.5 * full.get(x["kind"], 0), str(x.get("published") or "")), reverse=True)      # the day stays mixed
     return good
 
@@ -525,7 +527,7 @@ def run(c=None, dry=None, now=None):
                 st.setdefault("news_tries", {})[it["key"]] = int((st.get("news_tries") or {}).get(it["key"]) or 0) + 1
             pcpages.save_state(key, st)
             return 0
-        rec["ig"] = link or mid
+        rec["ig"], rec["at"] = link or mid, pcpages.now_ist().isoformat(timespec="seconds")
         pcpages.link_record(rec, mid, row)      # owner 31 Dec
         st.setdefault("news", []).append(rec)
         pcpages.save_state(key, st)

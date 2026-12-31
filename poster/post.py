@@ -70,7 +70,12 @@ def log(*a):
 
 
 # ---------------------------------------------------------------- bridge (Apps Script)
+import guard      # owner 31 Dec: pages Instagram suspended are never tried; one account error stops every page (poster/guard.py)
+
+
 def bridge_get(action, **params):
+    if action == "token":      # every Instagram call starts with the page's token
+        guard.check(params.get("page"))
     # 4 Nov: Apps Script sometimes answers after more than 120 s and the whole post job failed before posting.
     # A read is safe to repeat, so slow / failed answers are retried before giving up.
     for k in range(3):
@@ -1021,7 +1026,8 @@ def news_today(page, now=None):
     start = now.astimezone(IST).replace(hour=0, minute=0, second=0, microsecond=0).astimezone(timezone.utc).strftime("%Y%m%d-%H%M%S")
     if not POSTED_DIR.exists():
         return 0
-    return sum(1 for f in POSTED_DIR.glob(f"*-{page}-*.json") if f.name[:15] >= start and not re.search(r"rasipalan|gold|-CAR-", f.name, re.I))      # owner 13 Dec: a news carousel is not a reel (the cap counts reels)
+    other = r"rasipalan|gold" if (CONFIG.get("posting") or {}).get("gap_for_all") else r"rasipalan|gold|-CAR-"      # owner 31 Dec: at most 15 POSTS a day - a carousel is one of them
+    return sum(1 for f in POSTED_DIR.glob(f"*-{page}-*.json") if f.name[:15] >= start and not re.search(other, f.name, re.I))      # owner 13 Dec: a news carousel is not a reel (the cap counts reels)
 
 
 DAY_MAX = int(os.environ.get("DAILY_MAX", "25") or 25)      # owner 12 Dec: nothing after 25 news a day (only a power cut)
@@ -1146,6 +1152,13 @@ def block_wait(row, page, now=None):
     if not timeshape.cfg(CONFIG).get("block_caps"):
         return ""
     now = (now or datetime.now(timezone.utc)).astimezone(IST)
+    plan = bool((CONFIG.get("posting") or {}).get("gap_for_all") and timeshape.cfg(CONFIG).get("day_plan"))      # owner 31 Dec: 15 a day
+    if plan and (is_power_cut(row) or is_manual(row)):
+        return ""
+    if plan:
+        soon = bool(is_priority_news(row) or must_go(row) or backend_format(row) or "இன்று" in str(row.get("headline_ta") or "")
+                    or prime_urgent(row))
+        return timeshape.plan_hold(CONFIG, now, news_today(page, now) - cuts_today(page, now), SOFT_CAP, soon)
     if (is_power_cut(row) or is_priority_news(row) or must_go(row) or is_manual(row) or owner_ticked(row) or backend_format(row)
             or "இன்று" in str(row.get("headline_ta") or "")):
         return ""
@@ -1211,6 +1224,9 @@ def cap_wait(row, page, now=None):
     owner 21 Dec: a block that already has its news (05:45-09:00) also holds a normal news (block_wait)."""
     n = news_today(page)
     nn = n - cuts_today(page, now)      # owner 21 Dec: a power cut is outside the count of normal news (the day's 21)
+    cw = crime_wait(row, page, now)
+    if cw:
+        return cw
     ev = evening_hold(row, page, nn, now)
     if ev:
         return ev
@@ -1284,8 +1300,11 @@ def pick_all(rows):
     po = CONFIG.get("post_order") or {}
     over = float(po.get("overdue_h", 3))
     by_score = po.get("by_score", True) is not False
+    few = bool((CONFIG.get("posting") or {}).get("gap_for_all"))
     def key(r):
         a = age_hours(r) or 0.0
+        if few and by_score:      # owner 31 Dec: 15 places for ~18-20 written news - the best ones get them; an hour of waiting counts a little, what is left at 24 h is dropped
+            return (0 if is_power_cut(r) else 1, 0 if is_must_topic(r) else 1, 0, -(_plan_score(r) + float(po.get("age_weight", .02)) * a), str(r.get("story_id") or ""))
         late = a >= over or not by_score      # owner 14 Dec rule kept for a news that waited: the oldest first
         return (0 if is_power_cut(r) else 1, 0 if is_must_topic(r) else 1,      # owner 13 Dec: MUST topics right after power cuts
                 0 if late else 1, -a if late else -row_score(r), str(r.get("story_id") or ""))
@@ -1316,11 +1335,57 @@ def row_score(row):
     return v
 
 
+def _plan_score(row):
+    """owner 31 Dec: the score that also chose the news for writing (learned.pick_score: all 7 pages together + useful news)"""
+    k = "plan|" + str(row.get("headline_ta") or "")
+    if k not in _SCORE_CACHE:
+        row_score(row)      # puts research_free on the path
+        try:
+            import learned
+            _SCORE_CACHE[k] = float(learned.pick_score(str(row.get("headline_ta") or ""))[0] or 0.0)
+        except Exception:
+            _SCORE_CACHE[k] = row_score(row)
+    return _SCORE_CACHE[k]
+
+
 def gap_exempt(row):
     """owner 14 Dec (Coimbatore RN-1203, an ordinary footpath news the writer marked High, posted 12 minutes after RN-1200 while two
     older news waited for the 26-minute gap): only a power cut / shutdown, a topic this page's insights mark urgent (learned.json
-    urgent_topics) or a news started by hand skips the gap between two reels - the writer's 'High' label alone does not"""
+    urgent_topics) or a news started by hand skips the gap between two reels - the writer's 'High' label alone does not.
+    owner 31 Dec (config posting.gap_for_all): "after a post wait 1 hour, no post at once" - nothing skips the gap any more"""
+    return not (CONFIG.get("posting") or {}).get("gap_for_all") and goes_first(row)
+
+
+def goes_first(row):
+    """the news that is tried first when the gap is over: a power cut, an urgent topic, a news the owner started"""
     return bool(is_priority_news(row) or is_manual(row))
+
+
+def is_crime_news(headline):
+    try:
+        if str(ROOT / "research_free") not in sys.path:
+            sys.path.insert(0, str(ROOT / "research_free"))
+        import noname
+        return noname.is_crime(str(headline or ""))
+    except Exception:
+        return False
+
+
+def crime_wait(row, page, now=None):
+    """owner 31 Dec: at most news_poster.crime_max (3) crime news a day on a page - '' = may post"""
+    most = newsposter.settings(CONFIG).get("crime_max") if newsposter.on(CONFIG) else None
+    if most is None or is_power_cut(row) or is_manual(row) or not is_crime_news(row.get("headline_ta")):
+        return ""
+    day, n = (now or datetime.now(timezone.utc)).astimezone(IST).date(), 0
+    import timeshape
+    for f in POSTED_DIR.glob(f"*-{page}-*.json") if POSTED_DIR.exists() else ():
+        t = timeshape.stamp_of(f.name)
+        if t and t.date() == day:
+            try:
+                n += is_crime_news(json.loads(f.read_text(encoding="utf-8")).get("headline"))
+            except Exception:
+                pass
+    return f"{page} already has {n} crime news today (at most {most})" if n >= int(most) else ""
 
 
 def pick(rows):
@@ -1659,6 +1724,12 @@ def search_line(row, body=""):
         return ""
     parts = []
     en = re.sub(r"\s+", " ", str(row.get("headline_en") or "")).strip()
+    try:      # owner 31 Dec: an English headline of a crime news can carry a name - only the search words stay
+        sys.path.insert(0, str(ROOT / "research_free"))
+        import noname
+        en = "" if noname.is_crime(str(row.get("headline_ta") or "")) else en
+    except ImportError:
+        pass
     if en:
         parts.append(en if len(en) <= 90 else en[:90].rsplit(" ", 1)[0].rstrip(" ,;:-"))      # never cut a word in the middle
     dist = re.sub(r"\s*news$", "", suffix, flags=re.I).strip()
@@ -2310,6 +2381,13 @@ def _phone_only(s):
 SPOKEN_SHARE = re.compile(r"\s*(?:உங்கள்\s+ஊரா\s*[?,.]?\s*(?:ஷேர்\s+பண்ணுங்க(?:ள்)?)?|ஷேர்\s+பண்ணுங்க(?:ள்)?|உங்கள்\s+பகுதி\s+குடும்பத்தினர்,?\s+நண்பர்களுக்கு\s+இந்த\s+தகவலை\s+ஷேர்\s+செய்யுங்கள்)\s*[.!?]*\s*")
 
 
+def paper_name(row):
+    """the paper this news is based on, for the end card and the first comment"""
+    import sourcelink
+    link = str(row.get("source") or "").strip()
+    return ", ".join(source_names(row)) or (sourcelink.site_name(link) if link.startswith("http") else "")
+
+
 def reel_spec(row, spec, images):
     txt = (row.get("reel_script") or "").strip()
     sentences = split_sentences(txt)
@@ -2352,9 +2430,10 @@ def reel_spec(row, spec, images):
     return {"v": 3, "story": row["story_id"], "date": spec["date"], "cat": (spec.get("cat") or "").strip(),
             "location": (spec.get("loc") or "திருச்சி")[:60], "voice": "male", "hook": hook,
             "mini": fix_relative_days((row.get("headline_ta") or "").strip(), written, cut=is_power_cut(row)), "source": source_credit(row)[0], "source_full": source_credit(row)[1],
-            "kind": comment_kind(row)["kind"], "dm_box": is_sensitive(comment_kind(row)), "mourn": mourns(row),      # owner 26 Dec: the end card (reel/reel4.py)
+            "kind": comment_kind(row)["kind"], "dm_box": end_card(row), "mourn": mourns(row),      # owner 26 Dec: the end card (reel/reel4.py)
             "source_url": str(row.get("source") or "").strip(),      # owner 14 Dec: reel/source360.py names the paper of any source site
-            "images": [str(p) for p in images], "sentences": sents, "outro": {"say": last}, "link_say": LINK_SAY if link_ask(row) else "",      # owner 31 Dec
+            "images": [str(p) for p in images], "sentences": sents, "outro": {"say": last}, "link_say": LINK_SAY if end_card(row) and link_ask(row) else "",      # owner 31 Dec
+            "link_paper": paper_name(row),
             "scenes": [{"caption": x["caption"]} for x in sents] + [{"caption": last}]}
 
 
@@ -2493,6 +2572,7 @@ def ig_url(path):
 
 
 def ig(method, path, token, **params):
+    guard.check("")      # owner 31 Dec: after an account error not one more call, also not in this run
     params["access_token"] = token
     r = requests.request(method, ig_url(path), params=params if method == "GET" else None,
                          data=params if method == "POST" else None, timeout=120)
@@ -2502,6 +2582,7 @@ def ig(method, path, token, **params):
         r.raise_for_status()
         raise
     if r.status_code >= 400 or "error" in data:
+        guard.saw(PAGE, data.get("error", data))
         raise RuntimeError(f"Instagram {path}: {data.get('error', data)}")
     return data
 
@@ -2608,8 +2689,8 @@ def create_with_collab(uid, token, params, collab):
             try:
                 r = ig("POST", f"{uid}/media", token, **extra, **p)
             except RuntimeError as e:
-                if not p.get("is_ai_generated") or ig_limit_kind(e) or not label_refused(e):
-                    raise
+                if CONFIG.get("ai_label_must", True) or not p.get("is_ai_generated") or ig_limit_kind(e) or not label_refused(e):
+                    raise      # owner 31 Dec: a post never goes out without Instagram's AI label
                 p.pop("is_ai_generated", None)      # owner 8 Dec: the label never stops a post - the same post once more without it
                 r = ig("POST", f"{uid}/media", token, **extra, **p)
                 AI_LABEL_REFUSED[0] = True      # it worked without the label: no label for the rest of this run
@@ -2812,8 +2893,8 @@ def publish_reel(token, video_url, caption, collab, cover_url=""):
 # No source -> no comment (never guessed).
 _TA = "஀-௿"
 # someone died (Tamil headline only - English headlines add words such as "murders" to political statements)
-_DEATH_TA = re.compile(rf"உயிரிழ|உயிர்\s*இழ|உயிர்ப்?\s*பலி|பலியா|பலி(?![{_TA}])|மரண|இறந்த|இறப்பு|காலமான|மறைவால்|மறைவுக்கு|மறைந்தார்|சடல|"
-                       r"தற்கொலை|சாவு|மூளைச்சாவு|கொலை(?!\s*(?:மிரட்ட|முயற்சி|வெறி))|உடல்\s*(?:மிதந்த|மீட்பு|கண்டெடுப்பு|கண்டுபிடிப்பு)")
+_DEATH_TA = re.compile(rf"உயிரிழ(?!ப்பு?(?:களை|களைத்|கள்|ை|ைத்)?\s*(?:தடு|குறை))|உயிர்\s*இழ|உயிர்ப்?\s*பலி|(?<!திருப்)பலியா|(?<!திருப்)பலி(?![{_TA}])|மரண|இறந்த|இறப்பு|காலமான|மறைவால்|மறைவுக்கு|மறைந்தார்|சடல|"
+                       r"தற்கொலை|சாவு|மூளைச்சாவு|கொலை(?!\s*(?:மிரட்ட|முயற்சி|வெறி))|உடல்\s*(?:(?:கிணற்றில்|ஆற்றில்|குளத்தில்|ஏரியில்|கால்வாயில்|காவிரியில்|அணையில்|புதரில்|வீட்டில்)\s*)?(?:மிதந்த|மீட்பு|கண்டெடுப்பு|கண்டுபிடிப்பு)")
 # an accident - counted only when people are in it (a shop fire with only goods burnt is not); "frequent accidents" on a road is a civic story
 _ACCIDENT_TA = re.compile(r"(?<!அடிக்கடி )விபத்தில்|விபத்துக்குள்ளா|(?<!அடிக்கடி )விபத்து\s*(?:[:;,!|\-–—]|$)|(?<!பிரதமர் )(?<!நரேந்திர )மோதி(?!ர)|"
                           r"மோதல்|கவிழ்ந்|(?:கடைக்குள்|வீட்டுக்குள்|பள்ளத்தில்|கால்வாயில்|குளத்தில்)\s*பாய்ந்த|தவறி\s*விழு|மின்சாரம்\s*தாக்கி|"
@@ -2830,7 +2911,7 @@ _ACCUSED_TA = re.compile(r"கைது|பிடிபட்டனர்|பி
 _ACCUSED_EN = re.compile(r"\b(?:arrest(?:ed|s)?|booked\s+(?:for|under|on)|held\s+(?:for|with)|accused|pocso|jailed|nabbed|detained|absconding)\b",
                          re.I)
 _CONVICTED = re.compile(r"\d+\s*(?:ஆண்டு|ஆண்டுகள்|மாதம்|மாத)\s*(?:கடுங்காவல்\s*)?(?:சிறை|தண்டனை)|ஆயுள்\s*(?:சிறை|தண்டனை)|மரண\s*தண்டனை|"
-                        r"தண்டனை\s*விதி|அபராதம்\s*விதி|\b(?:convicted|sentenced|life\s+imprisonment)\b", re.I)
+                        r"தண்டனை\s*விதி|(?:நீதிமன்ற|நீதிபதி|கோர்ட்)(?:[^.\n]|\.(?=\d)){0,120}அபராதம்\s*விதி|அபராதம்\s*விதி[^.\n]{0,60}(?:நீதிமன்ற|நீதிபதி|கோர்ட்)|\b(?:convicted|sentenced|life\s+imprisonment)\b", re.I)
 _SEXUAL = re.compile(r"பாலியல்|போக்சோ|பலாத்கார|\b(?:pocso|sexual(?:ly)?|rape[ds]?|molest(?:ed|ation)?)\b", re.I)
 _POLITICS_TA = re.compile(r"திமுக|அதிமுக|தவெக|பாஜக|காங்கிரஸ்|பாமக|நாதக|விசிக|மதிமுக|தேமுதிக|அமமுக|கம்யூனிஸ்ட்|கட்சி|தேர்தல்|வேட்பாளர்|"
                           r"வாக்குப்பதிவு")
@@ -2993,21 +3074,56 @@ def same_news_this_run(a, b):
 # owner 31 Dec (viewers write every day "why did you name him"): the public article link is gone from the caption and the first comment; who wants the full
 # report comments LINK and gets it as a private message (poster/linkdm.py, config "link_ask"). The caption, the first comment, the reel's voice (before the
 # follow line) and its end card say so.
-LINK_LINE = "📩 இந்த நியூஸோட Full Details வேணுமா? LINK என்று Comment பண்ணுங்க, DM-ல் அனுப்புறோம்."
-LINK_SAY = "முழு விவரம் வேணுமா? லிங்க் என்று கமெண்ட் பண்ணுங்க, டைரக்ட் மெசேஜில் அனுப்புறோம்."
+# the owner's words of 31 Dec: the first comment names the paper the news is based on, says how to get the full report and how to ask for a correction
+BASED_ON = "📰 {paper} இணையதளத்தில்{day} வெளியான செய்தியின் அடிப்படையில் இந்த நியூஸ் உருவாக்கப்பட்டது."
+# owner 31 Dec: "DM பண்ணுங்கள், நியூஸோட லிங்க் அனுப்புகிறோம்". Never "comment to get it": Meta's spam rules forbid asking for a comment / like in return for
+# something (engagement bait). Who writes LINK as a comment is still answered.
+LINK_LINE = "📩 முழு விவரம் வேணுமா? LINK என்று DM பண்ணுங்க, News link அனுப்புறோம்."
+FIX_LINE = "✉️ திருத்தம் / நீக்கம் வேணுமா? இந்த post link + உங்கள் கோரிக்கையை DM பண்ணுங்க. சரிபார்த்து திருத்துவோம் அல்லது நீக்குவோம்."
+FAIR_LINE = "⚖️ நிரூபிக்கப்படும் வரை குற்றம் சாட்டப்பட்டவர்கள் குற்றவாளிகள் அல்ல."
+LINK_SAY = "முழு விவரம் வேணுமா? லிங்க் என்று டி.எம். பண்ணுங்க, நியூஸ் லிங்க் அனுப்புறோம்."
 LINK_EXTRA_S = 6.5      # the spoken line's own seconds: the news keeps its 45 s
 _SUICIDE = re.compile(r"தற்கொலை|உயிரை\s*மாய்|விபரீத\s*முடிவு|தூக்கிட்|தூக்கில்|விஷம்\s*(?:குடி|அருந்)|தீக்குளி")
 _CHILD = re.compile(r"சிறுமி|சிறுவன்|சிறுவர்|குழந்தை|பள்ளி\s*மாணவ|\bminor\b", re.I)
 
 
 def link_ask(row):
-    """this news offers its article by private message: every news with a source link - never a power cut (everything is in the post), a sexual offence,
-    a suicide, or a sad / crime news about a child (the paper's report can carry what we never show)"""
+    """this news offers its article by private message: every news with a source link (owner 31 Dec: "all news, also POCSO and crime"). Never a power cut
+    (everything is in the post), a suicide, or a crime against a child whose own report shows who the child is (child_shown)"""
     if not CONFIG.get("link_ask") or not re.fullmatch(r"https?://\S+", str((row or {}).get("source") or "").strip()):
         return False
     k = comment_kind(row)
     text = f"{row.get('headline_ta') or ''} {row.get('headline_en') or ''}"
-    return not (k["kind"] == "power_cut" or _SEXUAL.search(text) or _SUICIDE.search(text) or (_CHILD.search(text) and is_sensitive(k)))
+    if k["kind"] == "power_cut" or _SUICIDE.search(text):
+        return False
+    return not ((_SEXUAL.search(text) or (_CHILD.search(text) and is_crime_news(row.get("headline_ta")))) and child_shown(row))
+
+
+# in a report of a crime against a child: words that point to the child (POCSO Act s.23, JJ Act s.74) - its relation to the accused, its school, its home
+_POINTS = re.compile(r"சித்தப்பா|பெரியப்பா|மாமா|தாத்தா|வளர்ப்பு|உறவின|ஆசிரிய|பள்ளி|டியூஷன்|வகுப்பு|பக்கத்து\s*வீட்டு|அண்டை|தந்தை(?:யே|\s*கைது)|சகோதர|அண்ணன்|விடுதி|காப்பக|"
+                     r"கிராம|தெரு|காலனி|\b(?:father|uncle|teacher|school|neighbou?r|relative|village|hostel)\b", re.I)
+
+
+def child_shown(row):
+    """True when the paper's own report points to the child - then its link is not sent either. A report that cannot be read counts as one that does."""
+    src = str(row.get("source") or "").strip()
+    try:
+        sys.path.insert(0, str(ROOT / "research_free"))
+        import allnews
+        if src not in _ARTICLE_TEXT:
+            _ARTICLE_TEXT[src] = ""
+            _ARTICLE_TEXT[src] = allnews.article_any(src).get("text") or ""
+        return len(_ARTICLE_TEXT[src]) < 200 or bool(_POINTS.search(_ARTICLE_TEXT[src]))
+    except Exception as e:
+        log("the report of a child's case was not readable - no link for it:", str(e)[:80])
+        return True
+
+
+def end_card(row):
+    """owner 31 Dec: the end card with the paper's name, LINK and the correction line (and the spoken LINK line) only on a sensitive news, also a slightly
+    sensitive one: a theft in a temple yes, a temple festival, an exam, a job no"""
+    k = comment_kind(row)
+    return k["kind"] != "power_cut" and (is_sensitive(k) or is_crime_news(row.get("headline_ta")))
 
 
 _SITE = re.compile(r"(?<![\w@.-])(?:https?://)?((?:[a-z0-9-]+\.)+(?:gov|nic|ac|edu|res)\.in(?:/[^\s,)]*)?|(?:[a-z0-9-]+\.)*(?:indianrailways|ibps|sbi)\.(?:gov\.)?(?:in|co\.in))", re.I)
@@ -3068,6 +3184,18 @@ def source_comment(row, link_shown=None):
     k = comment_kind(row)
     if not paper or not has_comment(k):
         return ""
+    if CONFIG.get("link_ask"):      # owner 31 Dec: based on which paper's report, the full report by message, how to ask for a correction
+        day = news_day(row)
+        lines = [BASED_ON.format(paper=paper, day=f" ({day})" if day else "")]
+        if link_shown and link and not (_SEXUAL.search(str(row.get("headline_ta") or "")) and not link_ask(row)):
+            lines.append("🔗 " + sourcelink.shown(link))
+        elif link_ask(row):
+            lines.append(LINK_LINE)
+        lines.append(FIX_LINE)
+        if k["not_guilty"] or k["kind"] == "crime":
+            lines.append(FAIR_LINE)
+        msg = "\n\n".join(lines)
+        return msg if len(msg) <= COMMENT_MAX else "\n\n".join(l for l in lines if not l.startswith("🔗"))
     parts = SOURCE_COMMENT.format(paper=paper, date=news_day(row), link=sourcelink.shown(link), purpose=purpose_line(row, k))
     if is_sensitive(k):
         parts += "\n\n" + COMMENT_DM
@@ -3084,6 +3212,8 @@ def is_source_comment(text):
     t = str(text or "").lstrip()
     if t.startswith("📰 News Source:"):
         return "DM மூலம் தெரிவிக்கலாம்" in t or "DM செய்யுங்கள்" in t
+    if t.startswith("📰") and "செய்தியின் அடிப்படையில் இந்த நியூஸ்" in t:      # owner 31 Dec
+        return True
     return t.startswith("📰 Source:") and any(x in t for x in ("📅 Date:", "🔗", "📩", "ஒரே DM-ல்"))
 
 
@@ -3130,6 +3260,9 @@ def record_posted(sid, row, link, kind="reel", media_id="", caption=""):
         if kind == "poster" and LAST_DESIGN.get("story") == str(sid):
             rec["design"] = LAST_DESIGN["design"]
         rec["media_id"] = str(media_id or "")      # owner 25 Nov: YouTube finds the source comment of this post by it
+        if row and str(row.get("source") or "").startswith("http"):
+            import hashlib
+            rec["src"] = hashlib.sha1(_norm_src(row.get("source")).encode()).hexdigest()[:12]
         if row and link_ask(row):      # owner 31 Dec: what a viewer who comments LINK gets (poster/linkdm.py)
             rec["source"] = str(row.get("source")).strip()
             if official_site(row):
@@ -3587,12 +3720,19 @@ def gap_not_over(row, page, fresh=False):
         if not fresh:
             IG_RECENT.pop(page, None)      # the page's feed is read fresh, not from the check made before the build
         since = min(minutes_since_last_post(page), minutes_since_posted_record(page))
+        if page in IG_FEED_FAILED and (CONFIG.get("posting") or {}).get("gap_for_all"):      # 31 Dec: a feed that is not readable tells nothing about the last post
+            raise RuntimeError("the page's feed was not readable")
     except Exception as e:
-        log("posting gap not checked again (posting goes on):", str(e)[:120])
-        return False
+        safe = bool((CONFIG.get("posting") or {}).get("gap_for_all"))      # owner 31 Dec: the hour is not known to be over - the next run looks again
+        log("posting gap not checked again" + (" - not published now:" if safe else " (posting goes on):"), str(e)[:120])
+        return safe
     if since < spacing:
         log(f"   {row.get('story_id')} gap not over right before publishing: last post on {page} {since:.0f} min ago, "
             f"gap {spacing:.0f} min - not published now, the next run posts it")
+        return True
+    why = cap_wait(row, page) if (CONFIG.get("posting") or {}).get("gap_for_all") else ""      # owner 31 Dec: the day's 15 too
+    if why:
+        log("  ", row.get("story_id"), "not published now:", why)
         return True
     return False
 
@@ -3600,7 +3740,8 @@ def gap_not_over(row, page, fresh=False):
 def minutes_since_posted_record(page):
     """minutes since the newest poster/posted record of this page in this checkout (1e9 when none) - a second source beside the feed"""
     try:
-        newest = max((f.name[:15] for f in POSTED_DIR.glob(f"*-{page}-*.json") if not re.search(r"rasipalan|gold|-CAR-", f.name, re.I)),
+        every = bool((CONFIG.get("posting") or {}).get("gap_for_all"))      # 31 Dec: one hour after EVERY post, a carousel or a gold rate too
+        newest = max((f.name[:15] for f in POSTED_DIR.glob(f"*-{page}-*.json") if every or not re.search(r"rasipalan|gold|-CAR-", f.name, re.I)),
                      default="")
         if not newest:
             return 1e9
@@ -4180,9 +4321,9 @@ def run_story_page(row, page):
     try:      # owner 30 Oct: repairable known issues (card cut mid-phrase, a sentence said twice, a sentence about 'the article') are fixed, not lost
         import known_issues
         rep = known_issues.repair(row)
-        if any(rep.get(k) != row.get(k) for k in ("reel_script", "caption", "slides_spec")):
+        if any(rep.get(k) != row.get(k) for k in ("headline_ta", "reel_script", "caption", "slides_spec")):
             log("known issues repaired before posting")
-        row.update({k: rep[k] for k in ("reel_script", "caption", "slides_spec") if rep.get(k)})
+        row.update({k: rep[k] for k in ("headline_ta", "reel_script", "caption", "slides_spec") if rep.get(k)})      # owner 31 Dec: the headline too (a name in it)
     except Exception as e:
         log("known-issue repair skipped:", e)
     spec = json.loads(row["slides_spec"])
@@ -4869,9 +5010,24 @@ def share_facebook(sid, kind, media, caption, dry=False, row=None, ig_media=""):
         return ""
 
 
+def slow_start():
+    """31 Dec: the first days after a stop have fewer news - on EVERY page, also when the owner started again in another repository (guard.started_day)"""
+    global DAY_MAX, SOFT_CAP
+    day = guard.started_day()
+    if day and newsposter.on(CONFIG):
+        os.environ["NEWS_RAMP_DAY"] = day
+        s = newsposter.settings(CONFIG)
+        DAY_MAX, SOFT_CAP = min(DAY_MAX, int(s.get("hard_max", DAY_MAX))), min(SOFT_CAP, int(s.get("day_max", SOFT_CAP)))
+
+
 def live_allowed():
     if DRY:
         return True
+    why = guard.stopped() or ("" if any(not guard.is_off(p) for p in PAGES) else "every page of this repository is off (poster/pages_off.json)")
+    if why:      # owner 31 Dec: nothing is posted, read or built until the owner starts it again
+        log("POSTING IS STOPPED:", why)
+        return False
+    slow_start()
     if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and not (ROOT / "LIVE").exists():
         log("Not live yet (no LIVE file in the repository) - scheduled posting is switched off.")
         return False
@@ -5361,7 +5517,7 @@ def main():
                     cut_run = set()      # owner 21 Dec: pages that already get a power cut in this run
                     chosen = []      # owner 11 Dec: the news this run posts (parallel jobs) - one source link + one event goes out once
                     # owner 28 Nov: before a best block the weaker news goes first, so the best news is there when the block opens
-                    for r in (pacing.order(pick_all(rows), None, CONFIG, gap_exempt, age_hours) if n else []):      # owner 14 Dec: gap_exempt (was is_urgent too)
+                    for r in (pacing.order(pick_all(rows), None, CONFIG, goes_first, age_hours) if n else []):      # owner 14 Dec: gap_exempt (was is_urgent too)
                         twin = next((c for c in chosen if same_news_this_run(c, r)), None)
                         if twin:
                             log("  ", r["story_id"], "skipped: the same news goes out in this run as", twin.get("story_id"))

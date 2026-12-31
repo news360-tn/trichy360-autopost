@@ -90,6 +90,7 @@ jobs:
         run: |
           git config user.name "news360-bot"; git config user.email "news360-bot@users.noreply.github.com"
           [ -f poster/pcpages_state/news360tn.json ] && git add -f poster/pcpages_state/news360tn.json
+          [ -f poster/pcpages_state/news360tn_day.json ] && git add -f poster/pcpages_state/news360tn_day.json
           if [ -f research_free/archive/library_used.json ]; then git add -f research_free/archive/library_used.json; fi
           git diff --cached --quiet || git commit -qm "statewide: news posted" || true
           bash tools/push_state.sh || true

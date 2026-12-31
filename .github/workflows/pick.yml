@@ -92,7 +92,7 @@ jobs:
         if: always() && (github.event_name != 'workflow_dispatch' || inputs.resume != '1')
         run: |
           git config user.name "news360-bot"; git config user.email "bot@users.noreply.github.com"
-          git add -f research_free/archive/pick_state.json research_free/results/pick.log poster/insights research_free/learned.json 2>/dev/null || true
+          git add -f research_free/archive/day_list.json research_free/archive/pick_state.json research_free/results/pick.log poster/insights research_free/learned.json 2>/dev/null || true
           git commit -qm "pick: list sent" || true
           bash tools/push_state.sh || true
       - name: Wait for the owner's pick (max 1 hour), else the top 8
@@ -101,7 +101,7 @@ jobs:
           set -o pipefail
           save_state() {      # 5 Nov (RN-188): post runs read pick_state.json from main - save the picked ids BEFORE posting, or a picked
                               # news published yesterday is skipped as 'stale' until this job ends 2.5 hours later
-            git add -f research_free/archive/pick_state.json 2>/dev/null || true
+            git add -f research_free/archive/day_list.json research_free/archive/pick_state.json 2>/dev/null || true
             git commit -qm "pick: picked news saved" || true
             bash tools/push_state.sh || true
           }
@@ -121,7 +121,7 @@ jobs:
         run: |
           save_state() {      # 5 Nov (RN-188): post runs read pick_state.json from main - save the picked ids BEFORE posting, or a picked
                               # news published yesterday is skipped as 'stale' until this job ends 2.5 hours later
-            git add -f research_free/archive/pick_state.json 2>/dev/null || true
+            git add -f research_free/archive/day_list.json research_free/archive/pick_state.json 2>/dev/null || true
             git commit -qm "pick: picked news saved" || true
             bash tools/push_state.sh || true
           }

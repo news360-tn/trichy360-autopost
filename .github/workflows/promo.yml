@@ -6,7 +6,7 @@ on:
     - cron: "10,40 0-16 * * *"      # every 30 minutes, 05:40-22:10 IST
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write      # 31 Dec: an account error seen here is saved and stops every page (poster/guard.py)
 concurrency: {group: promo-samples, cancel-in-progress: false}
 env:
   PROMO_URL: ${{ secrets.PROMO_URL || 'https://script.google.com/macros/s/AKfycbxwMsz3A3kYGIRzrqJ7SS2Yfu-d0kR2zv4DBp8iWS3N3Ax3QEJ6KQxN69XtCTi2qvVF/exec' }}

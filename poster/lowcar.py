@@ -292,7 +292,7 @@ def publish_video_carousel(token, vurls, cap):
     try:
         cid = P.ig("POST", f"{uid}/media", token, **form)["id"]
     except RuntimeError as e:
-        if not form.pop("is_ai_generated", None) or P.ig_limit_kind(e) or not P.label_refused(e):
+        if P.CONFIG.get("ai_label_must", True) or not form.pop("is_ai_generated", None) or P.ig_limit_kind(e) or not P.label_refused(e):
             raise
         log("Instagram refused the AI label - posted without it:", str(e)[:200])
         cid = P.ig("POST", f"{uid}/media", token, **form)["id"]
@@ -434,6 +434,8 @@ def main():
     if not now_rows:
         log(f"only {len(cand)} news for the {slot:%H:%M} carousel (at least {int(CFG.get('min', 5))}) - no carousel now")
         return 0
+    if not DRY and (P.CONFIG.get("posting") or {}).get("gap_for_all") and P.gap_not_over({"story_id": f"carousel {slot:%H:%M}"}, PAGE):
+        return 0      # 31 Dec: one hour after every post and the day's 15, for the carousel too
     info = page_info()
     try:
         post_one(now_rows, info, now, slot, 1, st)

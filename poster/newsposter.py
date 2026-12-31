@@ -6,7 +6,7 @@ Everything hangs on ONE switch, config.json "news_poster": {"on": true/false}. O
   content(headline, caption, ...)    the poster's text: only sentences of the caption, which is already fact-checked. A free AI may shorten them;
                                      every line it writes is checked against ONE sentence of the caption (checked()), else the sentence itself is used
   render(content, outdir)            the page pictures (JPG); the look is in posterdesign.py"""
-import base64, copy, html, os, re
+import base64, copy, datetime, html, json, os, re
 from pathlib import Path
 
 import posterdesign
@@ -27,7 +27,30 @@ def settings(config):
     c = (config or {}).get("news_poster") or {}
     v = os.environ.get("NEWS_POSTER", "")
     on = v == "1" if v in ("0", "1") else c.get("on") is True
-    return dict(c, on=on)
+    return dict(c, on=on, **ramp(c))
+
+
+def ramp(c, today=None):
+    """31 Dec: the first days after a stop - fewer news a day ({} = a normal day). The first day: news_poster.ramp.from or poster/started.json
+    (written by the workflow "start posting again")"""
+    r = c.get("ramp") or {}
+    if not r.get("max"):
+        return {}
+    ist = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
+    today = today or datetime.datetime.now(ist).date()
+    days = [str(r.get("from") or ""), os.environ.get("NEWS_RAMP_DAY", "")]      # the second: guard.started_day, also of another repository
+    try:
+        days.append(str(json.loads((HERE / "started.json").read_text(encoding="utf-8")).get("day") or ""))
+    except Exception:
+        pass
+    for d in days:
+        try:
+            n = (today - datetime.date.fromisoformat(d)).days
+        except ValueError:
+            continue
+        if 0 <= n < int(r.get("days", 4)):
+            return {k: min(int(c[k]), int(r["max"])) for k in ("day_max", "hard_max") if c.get(k)}
+    return {}
 
 
 def on(config):
@@ -156,13 +179,25 @@ def sentences(text):
     return out + ([cur] if cur else [])
 
 
+# 31 Dec: "📩 முழு விவரம் வேணுமா? LINK ..." is not the heading of the full text, and the source, LINK, correction, court and helpline lines are no points of the news
+_SERVICE = ("📩", "✉", "⚖", "💙", "🔗", "📰 Source", "📰 இணையதள")
+
+
+def _full_head(x):
+    return "முழு விவரம்" in x and "வேணுமா" not in x
+
+
+def _news_lines(caption):
+    return [x.strip() for x in (caption or "").split("\n") if not x.strip().startswith(_SERVICE)]
+
+
 def story(caption):
     """(headline line, [the sentences of the '📰 முழு விவரம்' part]) of a finished caption"""
-    lines = [x.strip() for x in (caption or "").split("\n")]
+    lines = _news_lines(caption)
     head = _EMOJI.sub("", next((x for x in lines if x), "")).strip(" :-–")
     body, inside = [], False
     for x in lines[1:]:
-        if "முழு விவரம்" in x:
+        if _full_head(x):
             inside = True
             continue
         if not inside:
@@ -199,7 +234,7 @@ def _only_on_top(lines, head, src):
     the demand itself - RN-721 'மார்கழி மாதம் முழுவதும்'). Those sentences come too; calls to save / share, the place and the news date do not"""
     top = []
     for x in [x for x in lines if x][1:]:
-        if "முழு விவரம்" in x:
+        if _full_head(x):
             break
         if re.search(r"[\u0b80-\u0bff]", x) and not x.startswith(("📍", "#")):
             top.append(_EMOJI.sub("", x).strip(" •-–"))
@@ -495,6 +530,7 @@ def split_head(t, limit=25):
 
 
 def _hot(t, cls="hot"):
+    t = re.sub(r"(?<=\d)[ -](?=\d{3,}(?!\d*[%.,]))", "\u00a0", t) if re.search(r"(?<!\d)(?:1800|0\d{2,4}|[6-9]\d{4})[ -]\d{3}", t) else t      # 31 Dec: a phone number is never broken over two lines
     out, last = "", 0
     for m in HOT.finditer(t):
         if m.start() < last:

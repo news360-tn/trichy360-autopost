@@ -21,6 +21,7 @@ import timeshape  # noqa: E402
 IST = timezone(timedelta(hours=5, minutes=30))
 DAY = datetime(2026, 12, 22, tzinfo=IST).date()
 CFG = json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))
+CFG["posting"] = dict(CFG["posting"], gap_for_all=False)      # owner 31 Dec: here the block quotas of 21 Dec; the plan of 15 a day is checked in test_safe_posting_31dec.py
 
 
 def at(h, m=0, d=0):
@@ -74,7 +75,7 @@ def test_config_has_the_owners_plan():
     assert CFG["prime_time"]["immediate"] == "power_cut"      # a power cut still posts at once
     assert not (CFG.get("evening_reserve") or {}).get("on")      # the block quotas replace the evening reserve
     assert int(post.SOFT_CAP) == CAP or "DAILY_CAP" in __import__("os").environ
-    assert 'DAILY_CAP: "24"' in (ROOT / ".github" / "workflows" / "post.yml").read_text(encoding="utf-8")
+    assert 'DAILY_CAP: "15"' in (ROOT / ".github" / "workflows" / "post.yml").read_text(encoding="utf-8")
 
 
 def test_the_night_and_noon_rules_are_gone():
@@ -222,7 +223,7 @@ def test_pcpages_gap():
     assert pcpages.gap_left(st, datetime(2026, 12, 22, 10, 31, tzinfo=IST), c) == 0
     assert pcpages.gap_left({"posted": []}, datetime(2026, 12, 22, 10, 31, tzinfo=IST), c) == 0
     assert pcpages.gap_left(st, datetime(2026, 12, 22, 10, 10, tzinfo=IST), {"cut_gap_min": 0}) == 0
-    assert pcpages.cfg().get("cut_gap_min") == 30
+    assert pcpages.cfg().get("cut_gap_min") == 60
 
 
 # ---------------------------------------------------------------- 4. a simulated day

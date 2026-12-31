@@ -329,6 +329,10 @@ def choose(news, late, daily, s, daily_only=False, power_only=False):
     news always goes, even after the 5 (power_only / daily_only); rasipalan / gold rate only when "daily_videos" is on"""
     import youtube
     import expired
+    import calmnews
+    if calmnews.on("youtube"):      # owner 31 Dec: no sensitive news on YouTube; power cuts and general useful news only
+        news, late = [[x for x in some if not calmnews.keep_off("youtube", x.get("caption"))] for some in (news, late)]
+        s = dict(s, important_only=False)
     if s.get("power_cut_only"):      # owner 17 Dec: YouTube = power cut news + the daily rasipalan / morning gold rate; no other news
         power = [x for x in list(news) + list(late) if expired.power_cut_strict(x.get("caption"))]
         if power_only:      # only a power cut may go now (after the day's number / before the gap)

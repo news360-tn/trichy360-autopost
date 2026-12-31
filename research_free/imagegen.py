@@ -179,6 +179,11 @@ def to_story_size(data):
 
 GEMINI_IMAGE_MODELS = [m for m in os.environ.get("GEMINI_IMAGE_MODELS", "gemini-3.1-flash-lite-image,gemini-3.1-flash-image,gemini-2.5-flash-image").split(",") if m]
 CLEAN = " Realistic news photograph. No text, no letters, no signboards with writing, no logos, no watermark."
+CLEAN_ART = " A painted illustration, not a photo. No text, no letters, no signboards with writing, no logos, no watermark."      # 31 Dec: sensitive news (collect.ART_TEMPLATE)
+
+
+def clean_of(prompt):
+    return CLEAN_ART if "clearly a drawing" in str(prompt or "") else CLEAN
 
 
 def _gemini_image(prompt, key):
@@ -285,7 +290,7 @@ def _generate(prompt, seed=0, key=None, cheap=False, free_only=False):
     only when every free source fails: FAL flux/schnell (~Rs 0.26) -> FAL flux/dev; if FAL fails too, the reel uses the plain branded
     background (owner 29 Oct). Cloudinary only stores the picture."""
     if "No text" not in prompt:
-        prompt = prompt.rstrip(". ") + "." + CLEAN
+        prompt = prompt.rstrip(". ") + "." + clean_of(prompt)
     tok, acct = os.environ.get("CLOUDFLARE_API_TOKEN"), os.environ.get("CLOUDFLARE_ACCOUNT_ID")
     last = None
     if tok and acct:
@@ -371,6 +376,7 @@ def wide_prompt(prompt):
     the same news scene, a wide 5:2 banner with the whole subject in the middle band (the top and bottom edges are cut off)."""
     p = str(prompt or "")
     p = re.sub(r"tall vertical 9:16 composition", "wide horizontal panoramic 5:2 banner composition", p)
+    p = p.replace("fills the whole tall 9:16 picture", "fills the whole wide panoramic 5:2 picture")
     p = re.sub(r"Keep the lower third visually simple[^.]*\.", "The whole subject inside the middle band of the frame, nothing important "
                "near the top or bottom edge; clear, uncluttered and instantly readable at a small size.", p)
     if "panoramic" not in p:
@@ -382,7 +388,7 @@ def generate_wide(prompt, seed=0, free_only=False):
     """ONE wide news picture for the carousel (free first: Cloudflare -> Pollinations -> NVIDIA; paid FAL only when every free one
     fails and free_only is False). Returns 1600x640 JPEG bytes or raises."""
     if "No text" not in prompt:
-        prompt = prompt.rstrip(". ") + "." + CLEAN
+        prompt = prompt.rstrip(". ") + "." + clean_of(prompt)
     last = None
     tok, acct = os.environ.get("CLOUDFLARE_API_TOKEN"), os.environ.get("CLOUDFLARE_ACCOUNT_ID")
     if tok and acct:
@@ -451,11 +457,11 @@ def short_prompt(prompt, limit=NVIDIA_CHARS, plain=False):
     p = " ".join(str(prompt or "").split())
     if len(p) <= limit and not plain:
         return p
-    tail = CLEAN.strip()
+    tail = clean_of(p).strip()
     head = re.sub(r"\s*No text\b[^.]*\.?", "", p.replace(tail, "")).strip()
     room = max(0, min(limit, 300 if plain else limit) - len(tail) - 1)
     if plain:
-        head = re.split(r"(?<=[.!?])\s+", head)[0]
+        head = " ".join(re.split(r"(?<=[.!?])\s+", head)[:2 if "clearly a drawing" in head else 1])      # a drawn picture: its style sentence + the scene's first
     if len(head) > room:
         cut = head[:room + 1]
         ends = [m.end() for m in re.finditer(r"[.!?](?=\s)", cut)]

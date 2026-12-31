@@ -108,6 +108,16 @@ def page_names():
     return ("namakkal", "rasipuram") if name.startswith("news360") else (name.split("360")[0],)
 
 
+def daily_on(what):
+    """owner 31 Dec: config "daily_posts" - the rasipalan and the gold rate are off until the owner wants them again"""
+    if os.environ.get("DAILY_POSTS_ON") == "1":      # the older tests
+        return True
+    try:
+        return bool((json.loads((d_path(__file__).resolve().parent / "config.json").read_text(encoding="utf-8")).get("daily_posts") or {}).get(what, True))
+    except Exception:
+        return False
+
+
 def all_paused(now):
     """owner 21 Nov: True when every page of this repo has its Instagram posting paused (a block / limit) - no rasipalan / gold restart"""
     pages = page_names()
@@ -264,6 +274,10 @@ def decide(now, rasi, gold, rasi_runs, gold_runs, round_wf, round_runs, pm=None,
     ist = now.astimezone(IST)
     hm = ist.hour * 60 + ist.minute
     todo = []
+    if not daily_on("rasipalan"):      # owner 31 Dec: both are off (config daily_posts)
+        rasi = None
+    if not daily_on("gold"):
+        gold = pm = None
     if paused:      # owner 21 Nov: Instagram paused this page - no rasipalan / gold try now (it would make the limit longer)
         rasi = gold = pm = None
     if rasi is False and 2 * 60 + 20 <= hm < 8 * 60 + 40 and not busy(rasi_runs, now, 40):      # owner 19 Nov: before 9 AM only; owner 14 Dec night: built from 02:20, posted at 5:00

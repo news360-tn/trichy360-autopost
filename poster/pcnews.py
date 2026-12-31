@@ -84,7 +84,8 @@ def allowed_by(now, c):
 def gap_left(st, now, c):
     """minutes still to wait before another news of this page (news_gap_min after its last posted news); 0 = free"""
     gap = float(conf(c)["news_gap_min"])
-    last = max((t for t in map(_at, news_rows(st)) if t), default=None)
+    rows = news_rows(st) + ([r for r in st.get("posted") or [] if r.get("ig") or r.get("fb")] if gap >= 60 else [])      # owner 31 Dec: one hour after every post
+    last = max((t for t in map(_at, rows) if t), default=None)
     if last is None or gap <= 0:
         return 0.0
     return max(0.0, gap - (now - last).total_seconds() / 60)
@@ -461,6 +462,12 @@ def candidates(key, p, dist, st, now, cf):
     return out
 
 
+def day_list(key, items, now=None):
+    """owner 31 Dec: the news found for a page today, for the 5 PM mail (news360 poster/evening.py)"""
+    import daylist
+    return daylist.add(items, pcpages.STATE_DIR / f"{key}_day.json", now)
+
+
 def choose(key, p, st, now=None, c=None, items=None, read=None):
     """[(score, kind, art)] of this page's important, fresh, district-relevant, not yet posted news, best first. Every opened link is
     remembered in st['news_seen'] with the verdict, so a link is opened once"""
@@ -469,7 +476,10 @@ def choose(key, p, st, now=None, c=None, items=None, read=None):
     cf = conf(c)
     now = now or pcpages.now_ist()
     dist = pcpages.District(key, p)
+    live = items is None
     items = items if items is not None else candidates(key, p, dist, st, now, cf)
+    if live:      # owner 31 Dec: the 5 PM mail lists what was found and not posted
+        day_list(key, [x for x in items if x.get("title") and dist.has_place(pcpages.modern_ta(x["title"]))], now)
     read = read or allnews.article_any
     rows = recent_rows()
     seen = st.setdefault("news_seen", {})
@@ -522,6 +532,8 @@ def choose(key, p, st, now=None, c=None, items=None, read=None):
         good.append((s, kind, art))
     # the important news first, by score; the plain local ones (and those under the score) only when no important one is left
     good.sort(key=lambda x: (x[1] == "local" or x[0] < float(cf["news_min_score"]), -x[0], str(x[2].get("published") or "")))
+    if live:
+        day_list(key, [x[2] for x in good], now)
     return good
 
 
@@ -974,6 +986,7 @@ def run_news(key, p, c=None, dry=None, now=None, st=None):
     """0 or 1: one important news of this page made and posted when the cap / hours / gap allow it"""
     c = c or pcpages.cfg()
     dry = pcpages.DRY if dry is None else dry
+    clock = (lambda: now) if now else pcpages.now_ist      # a test gives its own time
     now = now or pcpages.now_ist()
     st = st if st is not None else pcpages.load_state(key)
     ok, why = room(st, now, c)
@@ -994,6 +1007,10 @@ def run_news(key, p, c=None, dry=None, now=None, st=None):
     for s, kind, art in got:
         if tries >= int(cf["news_write_tries"]):
             break
+        import post
+        if post.is_crime_news(art["title"]) and sum(1 for r in news_rows(st) if str(r.get("at") or "")[:10] == now.date().isoformat() and post.is_crime_news(r.get("headline"))) >= 2:
+            log(f"{key}: left out - 2 crime news today already: {art['title'][:60]}")      # owner 31 Dec
+            continue
         tries += 1
         u = art["url"]
         log(f"{key}: news candidate ({kind}, score {s:g}): {art['title'][:70]}")
@@ -1034,7 +1051,7 @@ def run_news(key, p, c=None, dry=None, now=None, st=None):
                "ig": "", "fb": "", "errors": [], **({"format": "poster", "pages": len(jpgs), "design": row.get("design") or ""} if jpgs else {})}
         try:
             mid, link = post_poster(key, jpgs, cap) if jpgs else pcpages.post_instagram(key, mp4, cap)
-            rec["ig"] = link or mid
+            rec["ig"], rec["at"] = link or mid, clock().isoformat(timespec="seconds")      # 31 Dec: the hour counts from here
             pcpages.link_record(rec, mid, row)      # owner 31 Dec: what a viewer who comments LINK gets (poster/linkdm.py)
             log(f"{key}: news posted to Instagram {rec['ig']}")
             pcpages.first_comment(key, mid, row)      # owner 26 Dec: source, date, link and the line for its kind of news

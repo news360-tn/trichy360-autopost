@@ -1,5 +1,6 @@
 """owner 31 Dec: no public article link; who comments LINK gets it as one private message (poster/linkdm.py). The caption, the first comment, the reel's voice
 (before the follow line) and its end card say so."""
+import shutil
 import json
 import re
 import sys
@@ -32,8 +33,8 @@ def test_config_is_on():
 
 
 @pytest.mark.parametrize("head,ok", [("வீட்டில் நகை திருடிய 2 பேர் கைது", True), ("டிஎன்பிஎஸ்சி குரூப் 4 தேர்வு: விண்ணப்பிக்க ஜனவரி 20 கடைசி நாள்", True),
-                                     ("லாரி மோதி தொழிலாளி உயிரிழப்பு", True), ("போக்சோ வழக்கில் ஒருவர் கைது", False), ("கடன் தொல்லையால் ஒருவர் தற்கொலை", False),
-                                     ("12 வயது சிறுமி கொலை: ஒருவர் கைது", False), ("நாளை மின்தடை: பகுதிகள் விவரம்", False)])
+                                     ("லாரி மோதி தொழிலாளி உயிரிழப்பு", True), ("கடன் தொல்லையால் ஒருவர் தற்கொலை", False),
+                                     ("நாளை மின்தடை: பகுதிகள் விவரம்", False)])
 def test_who_offers_the_link(head, ok):
     assert post.link_ask(row(head)) is ok
 
@@ -48,12 +49,42 @@ def test_no_source_no_offer_and_the_switch():
 def test_caption_and_comment_carry_the_line_not_the_link():
     cap, com = post.with_source("தலைப்பு\n#Namakkal", row()), post.source_comment(row())
     for t in (cap, com):
-        assert LINK not in t and post.LINK_LINE in t and "📰 Source: " in t
-    assert cap.index("📩") < cap.index("📰") < cap.index("#")
-    assert post.is_source_comment(com)
+        assert LINK not in t and post.LINK_LINE in t
+    assert "📰 Source: " in cap and cap.index("📩") < cap.index("📰") < cap.index("#")
+    paper = com.split("\n")[0]
+    assert paper.startswith("📰 தினமலர்") and "செய்தியின் அடிப்படையில் இந்த நியூஸ்" in paper and "30" in paper      # which paper, which day
+    assert post.FIX_LINE in com and post.FAIR_LINE not in com and post.is_source_comment(com)
     assert "🔗 " + LINK in post.source_comment(row(), link_shown=True)      # YouTube and Facebook send no private message
+    crime = post.source_comment(row("நகைக்கடையில் திருட்டு: ஒருவர் கைது"))
+    assert post.FAIR_LINE in crime and post.LINK_LINE in crime
+    assert post.source_comment(row("நாளை மின்தடை: பகுதிகள் விவரம்")) == ""
+
+
+def test_a_child_s_case_offers_the_link_only_when_the_report_does_not_show_the_child(monkeypatch):
     bad = row("போக்சோ வழக்கில் ஒருவர் கைது")
-    assert LINK not in post.source_comment(bad) and "📩" not in post.source_comment(bad)
+    text = {"t": "காவல்துறையினர் ஒருவரை கைது செய்து விசாரித்து வருகின்றனர். " * 6}
+    import allnews
+    monkeypatch.setattr(allnews, "article_any", lambda u: {"text": text["t"]})
+    post._ARTICLE_TEXT.clear()
+    assert post.link_ask(bad) and post.LINK_LINE in post.source_comment(bad)
+    for shown in ("பள்ளி ஆசிரியர் ஒருவர்", "சிறுமியின் சித்தப்பா", "அந்த கிராமத்தை சேர்ந்த"):
+        text["t"] = text["t"] + shown
+        post._ARTICLE_TEXT.clear()
+        assert not post.link_ask(bad), shown
+        for t in (post.source_comment(bad), post.source_comment(bad, link_shown=True), post.with_source("தலைப்பு\n#x", bad)):
+            assert LINK not in t and "📩" not in t
+        text["t"] = "காவல்துறையினர் ஒருவரை கைது செய்து விசாரித்து வருகின்றனர். " * 6
+    text["t"] = ""      # a report that cannot be read counts as one that shows the child
+    post._ARTICLE_TEXT.clear()
+    assert not post.link_ask(bad)
+
+
+@pytest.mark.parametrize("head,card", [("கோவிலில் உண்டியல் திருட்டு", True), ("மதுபானக்கடை பூட்டை உடைத்து திருட முயற்சி", True), ("லாரி மோதி தொழிலாளி உயிரிழப்பு", True),
+                                       ("கோவில் கும்பாபிஷேகம்: திரளான பக்தர்கள் பங்கேற்பு", False), ("டிஎன்பிஎஸ்சி குரூப் 4 தேர்வு: விண்ணப்பிக்கலாம்", False),
+                                       ("கிறிஸ்துமஸ் விழா: தேவாலயங்களில் சிறப்புத் திருப்பலி", False), ("இலவச மருத்துவ முகாம்", False), ("நாளை மின்தடை: பகுதிகள் விவரம்", False),
+                                       ("கிணற்றில் முதியவர் உடல் மீட்பு", True), ("மாயமான வாலிபர் உடல் கிணற்றில் மீட்பு", True)])
+def test_the_end_card_is_for_sensitive_news_only(head, card):
+    assert post.end_card(row(head)) is card
 
 
 def test_official_site():
@@ -70,9 +101,10 @@ def test_reel_says_it_before_the_follow_line_on_the_end_card():
     assert reel4.max_seconds({"link_say": "x"}) == reel4.max_seconds({}) + reel4.LINK_S
     assert reel4.LINK_S == post.LINK_EXTRA_S
     assert "end_t = round(ends[-2] + 0.12, 3)" in src
-    assert '"link_say": LINK_SAY if link_ask(row) else ""' in (ROOT / "poster" / "post.py").read_text(encoding="utf-8")
+    assert '"link_say": LINK_SAY if end_card(row) and link_ask(row) else ""' in (ROOT / "poster" / "post.py").read_text(encoding="utf-8")
 
 
+@pytest.mark.skipif(not (shutil.which("ffmpeg") and shutil.which("ffprobe")), reason="no ffmpeg on this machine")
 def test_speak_joins_the_link_line_and_the_follow_line(monkeypatch, tmp_path):
     import subprocess
     import reel4
@@ -97,21 +129,23 @@ def test_asks(t, ok):
 
 class Insta:
     def __init__(self, comments, count=None, fail=None):
-        self.comments, self.count, self.fail, self.sent, self.reads = comments, count or len(comments), fail, [], 0
+        self.comments, self.count, self.fail, self.sent, self.reads, self.chats = comments, count or len(comments), fail, [], 0, []
 
     def ig(self, method, path, token, **kw):
         assert method == "GET"
         if path == "me":
             return {"user_id": "9", "username": "own.page"}
         if path.endswith("/media"):
-            return {"data": [{"id": "77", "comments_count": self.count, "timestamp": "x"}]}
+            return {"data": [{"id": "77", "comments_count": self.count, "timestamp": "x", "permalink": "https://www.instagram.com/reel/AbCdEf12345/"}]}
+        if path.endswith("/conversations"):
+            return {"data": self.chats}
         self.reads += 1
         return {"data": self.comments}
 
-    def send(self, uid, tok, cid, text):
+    def send(self, uid, tok, cid, text, person=""):
         if self.fail:
             raise RuntimeError(self.fail)
-        self.sent.append((cid, text))
+        self.sent.append((cid or person, text))
 
 
 def comment(i, text, user="viewer", days=0):
@@ -124,7 +158,6 @@ def page(monkeypatch, tmp_path):
         monkeypatch.setattr(linkdm, "STATE", tmp_path / "state")
         monkeypatch.setattr(linkdm, "HERE", tmp_path)
         monkeypatch.setattr(linkdm, "token", lambda p: "T")
-        monkeypatch.setattr(linkdm.time, "sleep", lambda s: None)
         monkeypatch.setattr(linkdm.post, "ig", fake.ig)
         monkeypatch.setattr(linkdm, "send", fake.send)
         return fake
@@ -133,10 +166,19 @@ def page(monkeypatch, tmp_path):
     return start
 
 
+def later(p="p"):
+    """the page's 10-15 minutes are over"""
+    f = linkdm.STATE / f"{p}.json"
+    st = json.loads(f.read_text(encoding="utf-8"))
+    st.pop("next", None)
+    f.write_text(json.dumps(st), encoding="utf-8")
+
+
 def test_one_message_for_one_comment(page, capsys):
     f = page(Insta([comment(1, "LINK"), comment(2, "நல்ல செய்தி"), comment(3, "LINK", user="own.page"), comment(4, "link", days=8)]))
     linkdm.run("p")
     assert [c for c, _ in f.sent] == ["1"] and LINK in f.sent[0][1] and "https://tnpsc.gov.in" in f.sent[0][1]
+    later()
     linkdm.run("p")      # no new comment: nothing is read, nothing is sent again
     assert f.reads == 1 and len(f.sent) == 1
     f.count = 5
@@ -144,6 +186,24 @@ def test_one_message_for_one_comment(page, capsys):
     assert f.reads == 2 and len(f.sent) == 1
     out = capsys.readouterr().out + (linkdm.STATE / "p.json").read_text()
     assert "viewer" not in out and "செய்தி" not in out      # the repo and its logs are public
+
+
+def test_one_message_then_10_to_15_minutes(page, monkeypatch):
+    f = page(Insta([comment(1, "LINK"), comment(2, "link"), comment(3, "லிங்க்")]))
+    linkdm.run("p")
+    assert [c for c, _ in f.sent] == ["1"]
+    w = linkdm.wait_min(linkdm.load("p"))
+    assert 9.5 < w <= 15
+    monkeypatch.setattr(linkdm, "token", lambda p: pytest.fail("Instagram was called while the page waits"))
+    assert set(linkdm.run("p")) == {"wait"} and len(f.sent) == 1
+    monkeypatch.setattr(linkdm, "token", lambda p: "T")
+    for n in (2, 3):
+        later()
+        linkdm.run("p")
+        assert [c for c, _ in f.sent] == [str(i) for i in range(1, n + 1)]
+    later()
+    linkdm.run("p")
+    assert len(f.sent) == 3
 
 
 def test_count_sends_and_saves_nothing(page):
@@ -157,6 +217,7 @@ def test_a_limit_waits_a_refused_comment_does_not_come_back(page):
     f.fail = None
     linkdm.run("p")
     assert len(f.sent) == 1
+    later()
     g = page(Insta([comment(5, "LINK")], count=9, fail="Instagram messages: {'message': 'The comment is invalid', 'code': 100}"))
     linkdm.run("p")
     g.fail, g.count = None, 10
@@ -169,9 +230,53 @@ def test_an_old_post_takes_the_link_of_our_own_first_comment(page, tmp_path):
     f = page(Insta([comment(1, "LINK"), comment(2, "📰 Source: தினமலர்\n🔗 https://a.b/c", user="own.page")]))
     linkdm.run("p")
     assert "https://a.b/c" in f.sent[0][1]
+    later()
     g = page(Insta([comment(8, "LINK")], count=20))      # no link known: nothing is promised or sent
     linkdm.run("p")
     assert not g.sent
+
+
+def chat(text, user="55", name="viewer", hours=1, share="", more=()):
+    at = (datetime.now(timezone.utc) - timedelta(hours=hours)).strftime("%Y-%m-%dT%H:%M:%S+0000")
+    m = {"id": "m" + user, "created_time": at, "from": {"id": user, "username": name}, "message": text}
+    if share:
+        m["shares"] = {"data": [{"link": share}]}
+    return {"id": "c" + user, "messages": {"data": [m, *more]}}
+
+
+def test_a_direct_message_is_answered_with_the_link_of_the_shared_reel(page):
+    f = page(Insta([]))
+    f.chats = [chat("LINK", share="https://www.instagram.com/reel/AbCdEf12345/?igsh=x")]
+    linkdm.run("p")
+    assert len(f.sent) == 1 and f.sent[0][0] == "55" and LINK in f.sent[0][1]
+    later()
+    linkdm.run("p")
+    assert len(f.sent) == 1      # one answer for one message
+
+
+def test_a_direct_message_without_a_news_is_asked_once_and_others_are_left_to_the_owner(page):
+    f = page(Insta([]))
+    f.chats = [chat("link venum"), chat("விளம்பரம் செய்ய எவ்வளவு?", user="56"), chat("LINK", user="57", hours=30), chat("LINK", user="9", name="own.page")]
+    linkdm.run("p")
+    assert f.sent == [("55", linkdm.ASK_WHICH)]
+    ours = {"id": "m0", "created_time": (datetime.now(timezone.utc) - timedelta(minutes=30)).strftime("%Y-%m-%dT%H:%M:%S+0000"), "from": {"id": "9", "username": "own.page"},
+            "message": linkdm.ASK_WHICH}
+    c = chat("link", hours=0, more=[ours])
+    c["messages"]["data"][0]["id"] = "m-new"
+    f.chats = [c]
+    later()
+    linkdm.run("p")
+    assert len(f.sent) == 1      # not asked a second time
+
+
+def test_a_comment_goes_before_a_direct_message(page):
+    f = page(Insta([comment(1, "LINK")]))
+    f.chats = [chat("LINK", share="https://www.instagram.com/reel/AbCdEf12345/")]
+    linkdm.run("p")
+    assert [c for c, _ in f.sent] == ["1"]
+    later()
+    linkdm.run("p")
+    assert [c for c, _ in f.sent] == ["1", "55"]
 
 
 def test_the_five_minute_check_runs_it():

@@ -77,7 +77,7 @@ class Politics(unittest.TestCase):
         c = json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))["topic_mix"]
         self.assertTrue(c["on"])
         self.assertEqual(c["drop"], [])      # owner 29 Dec: political news is posted again
-        self.assertEqual(c["boost"], {"crime": 0.25, "accident": 0.10, "civic": 0.15, "weather": 0.07})
+        self.assertEqual(c["boost"], {"crime": 0.10, "accident": 0.10, "civic": 0.15, "weather": 0.07})
         self.assertGreaterEqual(c["weak_min"], 1)
         self.assertEqual(set(c["weak"]), {"other", "poultry_agri", "education", "temple", "jobs", "sports_culture"})
 
@@ -123,7 +123,7 @@ class Mix(unittest.TestCase):
         new = run_day(items)
         n = sum(new.values())
         sh = {t: new[t] / n for t in ("crime", "accident", "civic", "weather")}
-        self.assertGreaterEqual(sh["crime"], 0.25 - 0.06)
+        self.assertTrue(0.10 - 0.05 <= sh["crime"] <= 0.25)      # owner 31 Dec: crime news 2 a day at most (news_poster.crime_max)
         self.assertGreaterEqual(sh["accident"], 0.10 - 0.05)
         self.assertGreaterEqual(sh["civic"], 0.15 - 0.05)
         self.assertGreaterEqual(sh["weather"], 0.07 - 0.04)

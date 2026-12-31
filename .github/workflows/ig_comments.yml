@@ -5,7 +5,7 @@ on:
       pages: {description: "pages, space separated", required: true}
       pubkey: {description: "base64 RSA public key - the report is encrypted with it (repo is public)", required: true}
 permissions:
-  contents: read
+  contents: write      # 31 Dec: an account error seen here is saved and stops every page (poster/guard.py)
 env:
   BRIDGE_URL: ${{ secrets.BRIDGE_URL }}
   BRIDGE_KEY: ${{ secrets.BRIDGE_KEY }}

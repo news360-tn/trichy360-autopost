@@ -41,7 +41,7 @@ def test_the_same_rule_as_on_the_other_pages():
     assert kind(LOW) and not kind(HIGH) and not kind(CRIME)
     assert not kind(LOW, c=dict(RAW, news_poster={"on": False})) and not kind(LOW, c={k: v for k, v in RAW.items() if k != "news_poster"})
     out = lambda n, **more: {"news": [dict({"ig": "x", "at": NOW.isoformat()}, **more)] * n}      # noqa: E731
-    assert not kind(LOW, out(7, format="poster")) and kind(HIGH, out(10)) and kind(LOW, out(5, format="poster"))
+    assert not kind(LOW, out(7, format="poster")) and kind(HIGH, out(10)) and kind(LOW, out(2, format="poster"))      # owner 31 Dec: 5 a day, at most 3 posters (was 7)
     assert not kind(CRIME, out(10))      # a crime is never a poster, also after ten reels
 
 

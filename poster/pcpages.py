@@ -58,10 +58,15 @@ def creds(key):
 
 
 IG_HOST = "https://graph.instagram.com"
+PAGE_NOW = ["a new page"]      # the page being worked on (for the stop message of poster/guard.py)
 
 
 def ig_token(key):
     """owner 20 Dec ("today Instagram only"): the page's Instagram-login token (GitHub secret IG_TOKEN_<PAGE>) - no Facebook page needed"""
+    import guard
+    PAGE_NOW[0] = key
+    if guard.is_off(key) or guard.stopped():
+        return ""
     return os.environ.get("IG_TOKEN_" + re.sub(r"[^A-Z0-9]", "_", key.upper()), "").strip()
 
 
@@ -71,6 +76,11 @@ def page_state(key, c=None):
     p = (c.get("pages") or {}).get(key)
     if not p:
         return "off", "not a page of poster/pcpages.json"
+    import guard
+    if guard.is_off(key):      # owner 31 Dec: suspended by Instagram - nothing is tried, not even the token refresh
+        return "off", guard.off_pages()[key]
+    if guard.stopped():
+        return "off", "posting is stopped on every page - " + guard.stopped()
     if not c.get("on") or not p.get("on"):
         return "off", "switched off in poster/pcpages.json (the owner switches it on after adding the secrets)"
     if not creds(key) and not ig_token(key):
@@ -436,7 +446,7 @@ def gap_left(st, now=None, c=None):
     gap = float((c or cfg()).get("cut_gap_min") or 0)
     now = now or now_ist()
     last = None
-    for r in st.get("posted") or []:
+    for r in (st.get("posted") or []) + ((st.get("news") or []) if gap >= 60 else []):      # owner 31 Dec: one hour after EVERY post, a news too
         if not (r.get("ig") or r.get("fb")):
             continue
         try:
@@ -659,10 +669,19 @@ def _host(key):
     return up
 
 
+def ai_label(method, path, data):
+    """owner 31 Dec: every post carries Instagram's "AI info" label (these pages never sent it until today). Refused = the post is not made; never without it"""
+    if method == "POST" and path.endswith("/media") and not data.get("is_carousel_item") and data.get("media_type") != "STORIES":
+        return dict(data, is_ai_generated="true")
+    return data
+
+
 def _ig(method, path, tok, **data):
+    import guard
+    guard.check(PAGE_NOW[0])
     import requests
     ver = os.environ.get("IG_API_VERSION", "v23.0")
-    data = dict(data, access_token=tok)
+    data = ai_label(method, path, dict(data, access_token=tok))
     r = requests.request(method, f"{IG_HOST}/{ver}/{path}", params=data if method == "GET" else None,
                          data=data if method == "POST" else None, timeout=120)
     try:
@@ -670,6 +689,7 @@ def _ig(method, path, tok, **data):
     except ValueError:
         j = {"error": r.text[:200]}
     if r.status_code >= 400 or "error" in j:
+        guard.saw(PAGE_NOW[0], j.get("error", j))
         raise RuntimeError(f"Instagram {path.split('/')[-1]}: {str(j.get('error', j))[:250]}")
     return j
 
@@ -736,13 +756,13 @@ def post_instagram(key, path, cap):
     ig_id, tok = d
     prm = dict(media_type="REELS", caption=cap, share_to_feed="true", thumb_offset="900")
     try:
-        c = facebook._call("POST", f"{ig_id}/media", tok, upload_type="resumable", **prm)
+        c = facebook._call("POST", f"{ig_id}/media", tok, upload_type="resumable", **ai_label("POST", "/media", prm))
         cid = c["id"]
         uri = str(c.get("uri") or "")
         localmedia.send(uri if uri.startswith("https://rupload.facebook.com/") else igdirect.upload_url(cid), tok, str(path))
     except Exception as e:
         log(f"{key}: Instagram file upload not used ({str(e)[:150]}) - the R2 link is sent")
-        c = facebook._call("POST", f"{ig_id}/media", tok, video_url=_host(key)(path), **prm)
+        c = facebook._call("POST", f"{ig_id}/media", tok, video_url=_host(key)(path), **ai_label("POST", "/media", prm))
         cid = c["id"]
     end = time.time() + 600
     while time.time() < end:
@@ -876,7 +896,7 @@ def run_cuts(key, c=None, today=None, dry=None):
                    "at": now_ist().isoformat(timespec="seconds"), "ig": "", "fb": "", "errors": []}
             try:
                 mid, link = post_instagram(key, mp4, cap)
-                rec["ig"] = link or mid
+                rec["ig"], rec["at"] = link or mid, now_ist().isoformat(timespec="seconds")      # 31 Dec: the hour counts from here
                 log(f"{key}: Instagram posted {rec['ig']}")
             except Exception as e:
                 rec["errors"].append("instagram: " + str(e)[:200])

@@ -115,6 +115,28 @@ def block_hold(config, now, times):
     return ""
 
 
+def plan_hold(config, now, n, day_max, urgent=False):
+    """owner 31 Dec (15 news a day, one hour apart): the day's news is spread, so an evening news still finds a place. time_shape.day_plan =
+    [["06:00", 3], ["09:00", 6], ...]: until that hour at most so many normal news of the day; a place not used in the morning stays free for
+    later. `n` = the page's normal news today, `day_max` = the day's maximum (15; the first days after a stop 10: the plan shrinks with it).
+    `urgent` (an accident, a warning, a news about today): may go `ahead` (2) in front of the plan. '' = may post now, else why it waits."""
+    c = cfg(config)
+    plan = c.get("day_plan") or []
+    if not plan or not day_max:
+        return ""
+    top = max(int(x[1]) for x in plan)
+    small = lambda k: min(int(day_max), max(1, round(int(k) * min(1.0, float(day_max) / top))))      # noqa: E731
+    evening = next((small(k) for until, k in plan if _m(until) == _m(c.get("evening_from", "18:00"))), int(day_max))
+    for until, most in plan:
+        if _clock(now) < _m(until):
+            most = small(most)
+            last = evening if _clock(now) < _m(c.get("evening_from", "18:00")) else int(day_max)      # the evening's places are not taken by the day, whatever is urgent (a power cut never asks here)
+            if n >= min(last, most + (int(c.get("ahead", 2)) if urgent else 0)):
+                return f"day plan: {n} news today, {most} until {until} IST - it waits, so the evening keeps its places"
+            return ""
+    return ""
+
+
 def release_hours(config):
     return float(cfg(config).get("release_hours", 10))
 

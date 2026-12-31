@@ -40,7 +40,7 @@ class AiLabel8Dec(unittest.TestCase):
         self.assertEqual(cid, "c1")
         self.assertEqual(sent[0]["is_ai_generated"], "true")
 
-    def test_refused_label_never_stops_the_post(self):
+    def test_refused_label_stops_the_post(self):
         sent = []
         def ig(m, path, tok, **p):
             sent.append(dict(p))
@@ -48,10 +48,9 @@ class AiLabel8Dec(unittest.TestCase):
                 raise RuntimeError("400 (#100) Invalid parameter is_ai_generated")
             return {"id": "c2"}
         post.ig = ig
-        cid, _, _ = post.create_with_collab("u", "t", {"media_type": "REELS", "video_url": "v"}, False)
-        self.assertEqual(cid, "c2")
-        self.assertNotIn("is_ai_generated", sent[-1])
-        self.assertFalse(post.ai_label_on())      # not tried again in this run
+        with self.assertRaises(RuntimeError):      # owner 31 Dec: never on Instagram without its AI label (stops_the_post_31dec)
+            post.create_with_collab("u", "t", {"media_type": "REELS", "video_url": "v"}, False)
+        self.assertEqual(len(sent), 1)
 
 
 if __name__ == "__main__":
@@ -67,7 +66,7 @@ class AiLabelOtherErrors8Dec(AiLabel8Dec):
             post.create_with_collab("u", "t", {"media_type": "REELS", "video_url": "v"}, False)
         self.assertTrue(post.ai_label_on())      # the label was not the problem - kept for the next post
 
-    def test_plain_invalid_parameter_retried_without_label(self):
+    def test_plain_invalid_parameter_is_not_retried_without_label(self):
         sent = []
         def ig(m, path, tok, **p):
             sent.append(dict(p))
@@ -75,7 +74,9 @@ class AiLabelOtherErrors8Dec(AiLabel8Dec):
                 raise RuntimeError("400 (#100) Invalid parameter")
             return {"id": "c3"}
         post.ig = ig
-        self.assertEqual(post.create_with_collab("u", "t", {"media_type": "CAROUSEL", "children": "a,b"}, False)[0], "c3")
+        with self.assertRaises(RuntimeError):      # owner 31 Dec: held, not posted without the label
+            post.create_with_collab("u", "t", {"media_type": "CAROUSEL", "children": "a,b"}, False)
+        self.assertEqual(len(sent), 1)
 
 
 class AiLabelDailyPosts8Dec(unittest.TestCase):

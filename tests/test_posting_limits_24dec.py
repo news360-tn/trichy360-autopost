@@ -63,12 +63,12 @@ def page(monkeypatch, tmp_path):
 def test_config():
     assert CFG["power_cut_only"]["facebook"] is False and CFG["power_cut_only"]["youtube"] is False
     assert CFG["important_news_only"]["facebook"] is True and CFG["important_news_only"]["youtube"] is True
-    assert CFG["fb_daily_max"] == 10 and CFG["fb_cut_reserve"] == 0 and CFG["yt_daily_max"] == 10
+    assert CFG["fb_daily_max"] == 8 and CFG["fb_cut_reserve"] == 0 and CFG["yt_daily_max"] == 5
     lim = CFG.get("facebook_limited") or {}
-    assert not lim.get("on") or (lim["per_day"] == 10 and lim["daily_posts"] is True)
+    assert not lim.get("on") or (lim["per_day"] == 5 and lim["daily_posts"] is True)
     y = CFG["youtube_upload"]
-    assert y["per_day"] == 8 and y["power_cut_always"] and y["daily_videos"]      # 8 news + rasipalan + gold rate = 10
-    assert (y["hours"][1] - y["hours"][0]) * 60 // y["gap_min"] >= 10      # 10 uploads fit in the upload hours
+    assert y["per_day"] == 4 and y["power_cut_always"] and y["daily_videos"]      # owner 31 Dec: 4 news, 5 uploads a day at most
+    assert (y["hours"][1] - y["hours"][0]) * 60 // y["gap_min"] >= 5      # the uploads fit in the upload hours
     wf = ROOT / ".github" / "workflows"
     for name in ("post.yml", "goldrate.yml", "rasipalan.yml"):
         assert 'DAILY_FB: "1"' in (wf / name).read_text(encoding="utf-8"), name
@@ -88,13 +88,13 @@ def test_facebook_which_posts_go(page):
         assert d["status"] == "waiting" and d["views_pending"], sid      # other news: only with top Instagram views
 
 
-def test_facebook_ten_a_day_with_the_daily_posts_and_a_power_cut_after_them(page):
-    page.posted(8)
+def test_facebook_eight_a_day_with_the_daily_posts_and_a_power_cut_after_them(page):
+    page.posted(6)
     page.posted(1, "rasipalan-")
-    assert fb.posted_today("trichy") == 9 and fb.news_posted_today("trichy") == 8
-    assert fb.gate("trichy", {"urgent": True}) == ""      # the 10th
+    assert fb.posted_today("trichy") == 7 and fb.news_posted_today("trichy") == 6
+    assert fb.gate("trichy", {"urgent": True}) == ""      # the 8th (owner 31 Dec: 8 a day, was 10)
     page.posted(1, "goldrate-")
-    assert "limit 10" in fb.gate("trichy", {"urgent": True}) and fb.wait_reason(fb.gate("trichy", {"urgent": True}))
+    assert "limit 8" in fb.gate("trichy", {"urgent": True}) and fb.wait_reason(fb.gate("trichy", {"urgent": True}))
     assert fb.gate("trichy", {"power_cut": True}) == ""
     page.share("RN-1", CUT, {"urgent": False})      # the queue row did not say it, the headline does
     assert page.out == ["RN-1"]
@@ -132,12 +132,12 @@ def _ups(monkeypatch, n, minutes=100, **extra):
     monkeypatch.setattr(yt, "login_off", lambda p, st_=None: None)
 
 
-def test_youtube_ten_a_day_and_a_power_cut_after_them(page, monkeypatch):
-    s = _s(channel_cap_24h=0)
-    _ups(monkeypatch, 9)
+def test_youtube_five_a_day_and_a_power_cut_after_them(page, monkeypatch):      # owner 31 Dec: 5 (was 10)
+    s = _s(channel_cap_24h=0, per_day=8, gap_min=90)
+    _ups(monkeypatch, 4)
     assert yt.due("trichy", s, NOW) == ""
-    _ups(monkeypatch, 10)
-    assert "hard maximum of 10" in yt.due("trichy", s, NOW) and "hard maximum" in yt.due("trichy", s, NOW, daily=True)
+    _ups(monkeypatch, 5)
+    assert "hard maximum of 5" in yt.due("trichy", s, NOW) and "hard maximum" in yt.due("trichy", s, NOW, daily=True)
     assert yt.due("trichy", s, NOW, daily=True, gap=yt.POWER_GAP_MIN, cut=True) == ""
 
 
@@ -179,12 +179,11 @@ def test_youtube_important_follows_the_pages_own_topics(monkeypatch):
 
 
 # ---------------------------------------------------------------- Instagram
-def test_instagram_24_a_day_on_every_district_page():
+def test_instagram_15_a_day_on_every_district_page():
     yml = (ROOT / ".github" / "workflows" / "post.yml").read_text(encoding="utf-8")
-    assert 'DAILY_CAP: "24"' in yml and 'DAILY_MAX: "25"' in yml
-    caps = CFG["time_shape"]["block_caps"]
-    assert [b["max"] for b in caps] == [3, 5, 4, 2, 4, 4, 2] and [b["per_hour"] for b in caps] == [1, 2, 2, 1, 2, 2, 1]
-    assert sum(b["max"] for b in caps) == CFG["topic_mix"]["day_total"] == 24
+    assert 'DAILY_CAP: "15"' in yml and 'DAILY_MAX: "15"' in yml
+    caps = CFG["news_poster"]["block_caps"]
+    assert [(b["max"], b["per_hour"]) for b in caps] == [(15, 1)] and CFG["topic_mix"]["day_total"] == 15      # owner 31 Dec
     if ROOT.name.startswith("news360"):
         assert CFG["rasipuram_daily_max"] == 8
 

@@ -39,7 +39,7 @@ class PostingHours(unittest.TestCase):
         self.assertEqual(cfg["prime_time"]["windows"], [["06:00", "12:00"], ["14:00", "22:00"]])      # owner 10 Dec: 12:00-14:00 is the weakest block - urgent news only
         self.assertEqual(cfg["prime_time"]["quiet_ist"], [])
         self.assertEqual(cfg["prime_time"]["immediate"], "priority")
-        self.assertEqual(cfg["posting"]["spacing_min"], 5)
+        self.assertEqual(cfg["posting"]["spacing_min"], 60)      # owner 31 Dec
 
     def test_any_time_from_6_to_22(self):
         for h, m in ((6, 0), (7, 30), (11, 59), (14, 0), (15, 59), (16, 0), (21, 30), (21, 59)):

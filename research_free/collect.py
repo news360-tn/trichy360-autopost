@@ -65,6 +65,8 @@ CATEGORY GUIDE: power cut = TNEB lineman on a pole or a substation, shops and a 
  corporation workers fixing it); rain or flood = water on that road, vehicles wading; protest = a crowd with flags or placards seen from behind;
  government meeting or scheme = officials at a table in a government hall, people queuing; jobs = job seekers queuing at a hall or campus from
  behind; school = students in Tamil Nadu school uniform from behind; temple = the gopuram and devotees; wild elephant = elephants at the forest edge.
+CRIME, ACCIDENT, DEATH (31 Dec): never the event happening (no attack, theft, crash, chase or arrest being acted), never the victim or the accused - only the
+ place or an object AFTER it.
 NEVER: readable text, letters, numbers, signboards, logos, brand or company names, product labels, watermarks, a recognisable face of any real person or politician, blood, injuries,
  dead bodies, weapons pointed at people, collages or split frames. People only from behind, far away or slightly blurred.
 Return ONLY JSON: {"facts": "...", "scenes": ["cover scene", "detail scene", "wide scene"]}"""
@@ -77,6 +79,37 @@ IMG_TEMPLATE = ("{scene} "
                 "no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple "
                 "(road, wall, ground, sky).")      # owner 11 Dec: Kovai Minnal's realistic news-photo style - the 6 Dec stock look (palm trees,
 #  TNSTC buses, warm saturated colours, a named board) looked dull and the same in every reel; same scene, same free service, compared side by side
+
+# 31 Dec (India's IT rules of Feb 2026, the Press Council's norms, Meta's AI rule): a made picture must never look like a photo of a real crime, accident or
+# death. Sensitive news gets a picture that is clearly DRAWN and shows the place or a thing after the event, never the event itself.
+ART_TEMPLATE = ("Hand-painted editorial illustration with visible brush strokes, clearly a drawing. {scene} "
+                "Painted news illustration set in Tamil Nadu, India: strong simple shapes, bold rich colours, dramatic but respectful light. The painting "
+                "fills the whole tall 9:16 picture from edge to edge (no border, no paper margin, no panels), the main subject large in the centre. Only the place or an object after the event - no attack, no theft, "
+                "no crash happening, no victim, no accused person, no blood. No text, no letters, no numbers, no signboards, no logos, no watermarks, "
+                "no brand names, no recognisable faces. Keep the lower third visually simple.")
+_CAMERA = re.compile(r"[^.!?]*\b(?:DSLR|camera|lens|\d+\s*mm|depth of field|photo\w*)\b[^.!?]*[.!?]?", re.I)
+
+
+def drawn(headline):
+    """True when this news gets a drawn picture (config picture.sensitive_drawn): a crime, an accident, a death"""
+    try:
+        if not (json.loads((HERE.parent / "poster" / "config.json").read_text(encoding="utf-8")).get("picture") or {}).get("sensitive_drawn"):
+            return False
+        sys.path.insert(0, str(HERE.parent / "poster"))
+        import calmnews
+        return bool(calmnews.sensitive(str(headline or "")))
+    except Exception as e:
+        print("sensitive news not checked - a drawn picture:", str(e)[:80], flush=True)
+        return True
+
+
+def scene_prompt(scene, headline=""):
+    """the full picture prompt of a scene: the photo style, for sensitive news the drawn style"""
+    scene = str(scene or "").strip()
+    if not drawn(headline):
+        return IMG_TEMPLATE.format(scene=scene)
+    art = " ".join(_CAMERA.sub(" ", scene).split())
+    return ART_TEMPLATE.format(scene=art if len(art) > 40 else scene)
 
 
 _STOP = {"the", "a", "an", "of", "in", "on", "at", "to", "for", "and", "with", "near", "by", "from", "as", "is", "are", "was", "were", "after",
@@ -1546,7 +1579,7 @@ def file_story(art, res, errors_log, recent, scenes=None):
     if not scenes:
         scenes = [s for s in (d["scenes"] if isinstance(d["scenes"], list) else [d["scenes"]]) if isinstance(s, str) and s.strip()]
         scenes = scenes or [f"The main scene of this news: {d.get('english_headline', '')}, {d.get('location', '')}."]
-    prompts = "\n---\n".join(IMG_TEMPLATE.format(scene=x.strip()) for x in scenes[:pictures_per_reel()])      # owner 30 Oct: 2 pictures per reel
+    prompts = "\n---\n".join(scene_prompt(x, d.get("tamil_headline", "")) for x in scenes[:pictures_per_reel()])      # owner 30 Oct: 2 pictures per reel
     # owner 3 Nov: the writer still gives "<district> district" alone sometimes (RN-160 / RN-163 held). The town comes from the
     # article itself: the first town / village of the district the article names is put in front. No town in the article -> left as it is.
     if re.fullmatch(r"[^,]*\b(district|மாவட்டம்)\.?", str(d.get("location") or "").strip(), re.I):
@@ -1592,6 +1625,21 @@ def instagram_recent(log=None):
     if log is not None:
         log.append(f"instagram check: {len(rows)} recent posts read from the page")
     return rows
+
+
+def posting_stopped():
+    """owner 31 Dec: nothing is collected or written while posting is stopped on every page, or while this repository's pages are all off (poster/guard.py)"""
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "poster"))
+        import guard
+        import post
+        why = guard.stopped() or ("" if any(not guard.is_off(p) for p in post.PAGES) else "every page of this repository is off")
+    except Exception as e:
+        print("stop check not done:", str(e)[:120], flush=True)
+        return False
+    if why:
+        print("nothing is collected or written -", why, flush=True)
+    return bool(why)
 
 
 def main():
@@ -1993,6 +2041,8 @@ def main():
     news = [n for n in news if not str(n["status"]).startswith(NOT_ELIGIBLE)]
     rows = [{"source": ", ".join(n["outlets"])[:80], "area": "Trichy district", "url": n["url"], "title": n["title"],
              "published": n["published"][:16].replace("T", " "), "mentions": n["mentions"], "score": n["score"], "status": n["status"], "story": n["story"]} for n in news]
+    import daylist
+    daylist.add(rows)      # owner 31 Dec: the 5 PM mail lists what was found and not posted
     try:
         import csv
         ARCHIVE.mkdir(exist_ok=True)
@@ -2039,4 +2089,6 @@ def main():
 
 
 if __name__ == "__main__":
+    if posting_stopped():
+        sys.exit(0)
     main()

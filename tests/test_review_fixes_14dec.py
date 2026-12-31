@@ -32,8 +32,8 @@ class DailyCapDefault(unittest.TestCase):
         self.assertRegex(src, r'\nSOFT_CAP = int\(os\.environ\.get\("DAILY_CAP", "24"\) or 24\)')
         self.assertRegex(src, r'\nDAY_MAX = int\(os\.environ\.get\("DAILY_MAX", "25"\) or 25\)')
         wf = (ROOT / ".github" / "workflows" / "post.yml").read_text(encoding="utf-8")
-        self.assertIn('DAILY_CAP: "24"', wf)
-        self.assertIn('DAILY_MAX: "25"', wf)
+        self.assertIn('DAILY_CAP: "15"', wf)
+        self.assertIn('DAILY_MAX: "15"', wf)
         lc = (ROOT / ".github" / "workflows" / "lowcar.yml").read_text(encoding="utf-8")
         m = re.search(r'DAILY_CAP: "(\d+)"', lc)
         self.assertTrue(m is None or m.group(1) == "21")      # lowcar uses post.py's numbers

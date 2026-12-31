@@ -29,7 +29,7 @@ def texts(story):
             sp = {}
     cards = [re.sub(r"<[^>]+>", "", str(ln)) for sl in (sp.get("slides") or []) for ln in (sl.get("lines") or [])]
     return {"headline": str(story.get("tamil_headline") or story.get("headline_ta") or ""), "script": str(story.get("reel_script") or ""),
-            "caption": str(story.get("caption") or ""), "cards": cards}
+            "caption": str(story.get("caption") or ""), "cards": cards, "hook": [str(sp.get(k) or "") for k in ("hl1", "hl2") if isinstance(sp, dict)]}
 
 
 def _meta(t):
@@ -102,6 +102,7 @@ except ImportError:
     from pathlib import Path as _Path
     _sys.path.insert(0, str(_Path(__file__).resolve().parent))
     import legal as _legal
+import noname as _noname
 ISSUES += [
     ("guilt_word_before_verdict", "legal audit 16 Dec (14 posts called an arrested person guilty)", _legal.guilt,
      {"headline_ta": "நகரில் கொலை: குற்றவாளி கைது", "reel_script": "நகரில் நடந்த கொலை வழக்கில் குற்றவாளியை போலீசார் கைது செய்தனர்."},
@@ -119,6 +120,9 @@ ISSUES += [
     ("accused_home_street", "owner 29 Dec (44 of 5,363 stories told the street an accused person lives in)", _legal.accused_street,
      {"headline_ta": "நகரில் பேட்டரி திருட்டு: இளைஞர் கைது", "reel_script": "நகரில் பேட்டரி திருடிய வழக்கில், காந்தி தெருவைச் சேர்ந்த ராஜா என்பவரை போலீசார் கைது செய்தனர்."},
      {"headline_ta": "நகரில் பேட்டரி திருட்டு: இளைஞர் கைது", "reel_script": "நகரில் நேரு வீதியில் நின்ற காரில் பேட்டரி திருடியதாக, காந்திநகர் பகுதியைச் சேர்ந்த ராஜா என்பவரை போலீசார் கைது செய்தனர்."}),
+    ("person_named_in_crime", "owner 31 Dec (viewers write every day; 45 of 141 crime news of 4 days named a person)", _noname.named,
+     {"headline_ta": "நகரில் பைக் திருட்டு: ஒருவர் கைது", "reel_script": "நகரில் பைக் திருடியதாக ராஜேந்திரன் என்பவரை போலீசார் கைது செய்தனர். அவரிடம் விசாரணை நடக்கிறது.", "caption": "நகரில் பைக் திருட்டு."},
+     {"headline_ta": "நகரில் பைக் திருட்டு: ஒருவர் கைது", "reel_script": "நகரில் பைக் திருடியதாக ஒருவரை போலீசார் கைது செய்தனர். அவரிடம் விசாரணை நடக்கிறது.", "caption": "நகரில் பைக் திருட்டு."}),
     ("total_misprint", "news360.tn Group-4 news (30 Dec: the paper printed 11,00,394 for 15,00,394)", _legal.total_misprint,
      {"headline_ta": "குரூப்-4 தேர்வு எழுத 11,00,394 பேருக்கு அனுமதி",
       "reel_script": "குரூப்-4 தேர்வை எழுத 11,00,394 பேருக்கு அனுமதி வழங்கப்பட்டுள்ளது. இதில் 5,44,613 ஆண்கள், 9,55,650 பெண்கள் மற்றும் 131 மூன்றாம் பாலினத்தவர் அடங்குவர்."},
@@ -212,5 +216,5 @@ def repair(story):
                 new.append(ln)
             sl["lines"] = new or sl.get("lines")
         out["slides_spec"] = json.dumps(sp, ensure_ascii=False) if as_text else sp
-    return out
+    return _noname.repair(out)      # owner 31 Dec: one person named in a crime news is told in general
 
