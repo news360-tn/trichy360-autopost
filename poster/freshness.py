@@ -477,8 +477,8 @@ def toll_update(new):
 
 
 def owner_follow_up(row):
-    """owner 28 Nov: a news the owner added in the News360 Backend as a FOLLOW-UP of an earlier post (research_free/backend_news.py
-    writes 'backend follow-up' in the Sheet row's notes) is never held as a duplicate of the news it continues"""
+    """owner 28 Nov: a news the owner added in the News360 Backend as a FOLLOW-UP of an earlier post
+    ('backend follow-up' in the Sheet row's notes) is never held as a duplicate of the news it continues"""
     return "backend follow-up" in str((row or {}).get("notes") or "").lower()
 
 

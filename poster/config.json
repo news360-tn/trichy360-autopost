@@ -25,7 +25,7 @@
   "locations": {},
   "carousel": false,
   "link_ask": true,
-  "link_ask_note": "owner 31 Dec: no public article link; every news with a source asks for the comment LINK (caption, first comment, reel voice before the follow line, end card) and poster/linkdm.py sends the link as one private message. false = the public link as before",
+  "link_ask_note": "owner 31 Dec: no public article link; every news with a source asks for a LINK comment (caption, first comment; the end card of a sensitive news shows it, the voice never says it; a direct message works too) and poster/linkdm.py sends the link as one private message. false = the public link as before",
   "first_comment": true,
   "first_comment_all": true,
   "keywords": false,
@@ -243,8 +243,9 @@
   "stories_urgent_only_note": "owner 21 Nov (Instagram-safe): the story share only for power cuts / urgent news again, as Kovai and Chennai Minnal do - a story for every news took pages to 48/50 of Instagram's daily posts (blocks come near the limit) and doubled the Cloudinary downloads. false = every news gets its story",
   "posting": {
     "gap_for_all": true,
-    "gap_for_all_note": "owner 31 Dec, after the suspensions: one hour after EVERY post of a page, also a power cut or an urgent news; at most 15 posts a day (news_poster.day_max), only a power cut may go above",
-    "spacing_min": 60,
+    "gap_for_all_note": "owner 31 Dec, after the suspensions: a gap after EVERY post of a page, also one made by hand; at most 15 posts a day (news_poster.day_max), only a power cut may go above. Evening: 45 minutes (December: a post 45 minutes or more after the last one had better views than one after 30-45 minutes on 6 of 7 pages), and urgent_gap_min (20) for a power cut, an accident, a warning, a topic this page's insights mark urgent or a news about today, so that it is out before the other pages have it",
+    "spacing_min": 45,
+    "urgent_gap_min": 20,
     "note": "owner 21 Nov: 5 minutes between news posts on a page (19 Nov's 0 = every ready news at once: Trichy posted 5 reels in 3 minutes and Instagram blocked it). Urgent news still goes first."
   },
   "facebook_limited": {
@@ -442,7 +443,7 @@
     "hard_max": 15,
     "crime_max": 3,
     "write_max": 21,
-    "spacing_min": 60,
+    "spacing_min": 45,
     "round_top": "0=2,4=4,8=4,12=3,16=3,20=2",
     "block_caps": [
       {
@@ -455,14 +456,14 @@
     "ramp": {
       "from": "",
       "days": 4,
-      "max": 10,
-      "note": "owner 31 Dec: after a stop the page starts slowly - at most max news a day in the first days. from = the first day (YYYY-MM-DD); empty = no slow start. The day is also taken from poster/started.json"
+      "max": 15,
+      "note": "owner 31 Dec: after a stop the page may start slowly - at most max news a day in the first days (owner, evening: 15 from the first day). from = the first day (YYYY-MM-DD); empty = no slow start. The day is also taken from poster/started.json"
     }
   },
   "time_shape": {
     "on": true,
     "day_plan": [["06:00", 3], ["09:00", 6], ["12:00", 8], ["15:00", 10], ["18:00", 12], ["21:00", 14], ["24:00", 15]],
-    "day_plan_note": "owner 31 Dec: 15 news a day - until each hour at most so many, a free place stays for later; ahead = an urgent news may go 2 in front; used instead of block_caps while posting.gap_for_all is on",
+    "day_plan_note": "owner 31 Dec: 15 news a day (the best of about 18 written) - until each hour at most so many, a free place stays for later; ahead = an urgent news may go 2 in front; used instead of block_caps while posting.gap_for_all is on",
     "ahead": 2,
     "note": "owner 24 Dec: 24 normal news a day on every district page - block caps 3/5/4/2/4/4/2 (per_hour 1/2/2/1/2/2/1), the same on all. 22 Dec: volume restored per page from post-count analysis: block caps 2/4/2/2/2/3/2 = 17 a day. owner 21 Dec (owner's own plan, replaces the earlier numbers): posts go out 24 hours a day, normal news per IST block - 00-06h 3, 06-09h 4, 09-12h 3, 12-15h 1, 15-18h 3, 18-21h 4, 21-24h 3 (21 a day). block_caps = the quota of each block (max) and per_hour = no burst (rolling 60 minutes); a news over its block's quota waits for the next block with room. A power cut (outside the count, at once), time-sensitive news (accident, warning, notice, today / tomorrow), must-go / priority / hand-started news and a news about TODAY are never held. cut_gap_min: two power-cut reels of one page never within 30 minutes (held at most 3 h, never dropped). The old night rule (nothing 00:00-05:45), the 12:00-14:00 pause and the evening reserve are off. poster/timeshape.py. Earlier insight (IST median views): 00-06h 1,640 / 06-09h 1,094 / 09-12h 941 / 12-15h 977 / 15-18h 936 / 18-21h 1,042 / 21-24h 1,142.",
     "release_hours": 16,

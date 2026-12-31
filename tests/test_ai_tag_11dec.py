@@ -33,8 +33,6 @@ class Marking(unittest.TestCase):
         self.assertIn("def ai_link(", src)
         self.assertEqual(src.count("ai_link(_upload_image(data))"), 2)      # the AI pictures (reel + wide carousel picture)
         self.assertNotIn("ai_link(_upload_image(b)", src)                   # the article's real photos are never marked
-        back = (ROOT / "research_free" / "backend_news.py").read_text(encoding="utf-8")
-        self.assertNotIn("ai_link", back)                                    # the owner's own picture is never marked
 
     def test_auto_images_marks_ai_not_real(self):
         src = (ROOT / "poster" / "post.py").read_text(encoding="utf-8")

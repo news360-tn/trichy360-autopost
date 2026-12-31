@@ -60,7 +60,7 @@ def test_a_kind_never_fills_the_day_and_nothing_goes_out_twice():
 
 
 def test_the_whole_day_is_used_and_never_more():
-    assert C["news_daily_max"] == 5 == C["daily_max"] and C["news_gap_min"] == 60 and sum(C["kind_max"].values()) >= 5      # owner 31 Dec: 5 a day after the suspensions (was 15)
+    assert C["news_daily_max"] == 15 == C["daily_max"] and C["news_gap_min"] == 45 and sum(C["kind_max"].values()) >= 15      # owner 31 Dec, evening: 15 on every page
     row = lambda i, t: {"ig": "x", "at": t.isoformat()}
     st, t, n = {"news": []}, NOW.replace(hour=0), 0
     while t.day == NOW.day:      # a run every 30 minutes
@@ -68,7 +68,7 @@ def test_the_whole_day_is_used_and_never_more():
             st["news"].append(row(n, t))
             n += 1
         t += d.timedelta(minutes=30)
-    assert n == 5 and not pcnews.room(st, NOW.replace(hour=21, minute=59), C)[0]
+    assert n == 15 and not pcnews.room(st, NOW.replace(hour=21, minute=59), C)[0]
 
 
 def test_the_writer_is_asked_for_every_useful_fact_of_the_whole_state():

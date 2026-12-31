@@ -24,7 +24,7 @@ except ImportError:
 _TA = "஀-௿"
 CRIME = re.compile(r"கைது|(?<!தற்)கொலை|கொன்ற|திருட்டு|திருடி|திருட\s*முய|பூட்டை\s*உடை|முறைகேடு|ஊழல்(?!\s*(?:ஒழிப்பு|தடுப்பு))|கள்ளச்ச|கொள்ளை|வழிப்பறி|பறித்த|பறிப்பு|மோசடி|(?<![஀-௿])கடத்த(?!ூர)|பதுக்கி|பறிமுதல்|கஞ்சா|போதைப்?\s*(?:பொருள்|மாத்திரை)|குட்கா|லாட்டரி\s*வி|தாக்கி|தாக்குதல்|தாக்கப்பட்ட|"
                    r"கத்தி(?:யால்|க்குத்து)|(?<![஀-௿])(?:குத்தி|வெட்டி|வெட்டு(?!க்கிளி))|மிரட்ட|கொலை\s*முயற்சி|குண்டர்|குண்டாஸ்|ரவுடி|தலைமறைவ|வழக்குப்?\s*(?:பதிவு|ப்பதிவு)|மீது\s*வழக்கு|போலீசில்\s*புகார்|சிறை(?:யில்|\s*தண்டனை)|(?:ஆண்டு|மாதம்|மாத)(?:கள்)?\s*சிறை|ஆயுள்\s*தண்டனை|தீ\s*வைத்த|"
-                   r"தற்கொலை|உயிரை\s*மாய்|விபரீத\s*முடிவு|கள்ளக்காத|தகராறு|அடிதடி|கைகலப்பு|வரதட்சணை|பாலியல்|போக்சோ|போக்ஸோ|தொந்தரவு|சில்மிஷ|ஏமாற்றி|சூதாட்ட|சூதாடி|மது\s*விற்")
+                   r"தற்கொலை|உயிரை\s*மாய்|விபரீத\s*முடிவு|கள்ளக்காத|தகராறு|அடிதடி|கைகலப்பு|வரதட்சணை|பாலியல்|போக்சோ|போக்ஸோ|தொந்தரவு|சில்மிஷ|ஏமாற்றி|சூதாட்ட|சூதாடி|மது\s*விற்|விபச்சார|விபசார|பாலியல்\s*தொழில்")
 # these words, but no crime: an animal, lightning or current that struck, trees that were cut, a protest or a memorial
 NO_CRIME = re.compile(r"(?:யானை|[஀-௿]*[ெஎ]ருமை|சிறுத்தை|புலி|கரடி|நாய்|மாடு|காளை|குரங்கு|தேனீ|குளவி|பாம்பு|முதலை|மின்னல்|மின்சாரம்|இடி|புயல்|கனமழை|வெயில்|நோய்|வைரஸ்)[஀-௿]*\s+(?:கூட்டம்\s+)?தாக்கி|(?:பூச்சி|புழு|நோய்|வைரஸ்|சைபர்)[஀-௿]*\s*தாக்குதல்|மரங்கள்?\s*வெட்ட|(?:கேக்|ரிப்பன்|மரம்|குழி|ஏரி)\s*வெட்டி|அலகு\s*குத்தி|"
                       r"ஆர்ப்பாட்ட|போராட்ட|மறியல்|உருவ\s*பொம்மை|நினைவு\s*தின|நினைவேந்தல்|விழிப்புணர்வு|ஆலோசனைக்\s*கூட்ட|பாராட்டு")
@@ -176,6 +176,37 @@ def _general(text, name, always_one):
     return None if bad or re.search(rf"(?<![{_TA}]){re.escape(_stem(name))}", new) else new
 
 
+def general(story, name):
+    """a copy of the story without this one person's name; ValueError = a form not known here"""
+    out = dict(story)
+
+    def fix(s, one=False):
+        new = _general(str(s), name, one)
+        if new is None:
+            raise ValueError("a form not known here")
+        return new
+    for k in ("headline_ta", "tamil_headline"):
+        if isinstance(out.get(k), str):
+            out[k] = fix(out[k], True)
+    if isinstance(out.get("reel_script"), str):
+        out["reel_script"] = fix(out["reel_script"])
+    if isinstance(out.get("caption"), str):
+        first, nl, rest = out["caption"].partition("\n")
+        out["caption"] = fix(first) + nl + fix(rest)
+    sp = out.get("slides_spec")
+    as_text = isinstance(sp, str)
+    sp = json.loads(sp if as_text else json.dumps(sp, ensure_ascii=False)) if sp else None
+    if isinstance(sp, dict):
+        for d in [sp, *(sp.get("slides") or [])]:
+            for k, v in list(d.items()):
+                if isinstance(v, str):
+                    d[k] = fix(v, True)
+                elif k == "lines" and isinstance(v, list):
+                    d[k] = [fix(x, True) if isinstance(x, str) else x for x in v]
+        out["slides_spec"] = json.dumps(sp, ensure_ascii=False) if as_text else sp
+    return out
+
+
 def repair(story):
     """a copy of the story told in general when code can do it (one private person, forms known here), else the story itself"""
     try:
@@ -184,32 +215,7 @@ def repair(story):
         who = people(_text(t)) if is_crime(t["headline"]) else []
         if len(who) != 1:
             return story
-        out = dict(story)
-
-        def fix(s, one=False):
-            new = _general(str(s), who[0], one)
-            if new is None:
-                raise ValueError("a form not known here")
-            return new
-        for k in ("headline_ta", "tamil_headline"):
-            if isinstance(out.get(k), str):
-                out[k] = fix(out[k], True)
-        if isinstance(out.get("reel_script"), str):
-            out["reel_script"] = fix(out["reel_script"])
-        if isinstance(out.get("caption"), str):
-            first, nl, rest = out["caption"].partition("\n")
-            out["caption"] = fix(first) + nl + fix(rest)
-        sp = out.get("slides_spec")
-        as_text = isinstance(sp, str)
-        sp = json.loads(sp if as_text else json.dumps(sp, ensure_ascii=False)) if sp else None
-        if isinstance(sp, dict):
-            for d in [sp, *(sp.get("slides") or [])]:
-                for k, v in list(d.items()):
-                    if isinstance(v, str):
-                        d[k] = fix(v, True)
-                    elif k == "lines" and isinstance(v, list):
-                        d[k] = [fix(x, True) if isinstance(x, str) else x for x in v]
-            out["slides_spec"] = json.dumps(sp, ensure_ascii=False) if as_text else sp
+        out = general(story, who[0])
         return story if named(known_issues.texts(out)) else out
     except Exception:
         return story

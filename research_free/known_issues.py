@@ -103,6 +103,8 @@ except ImportError:
     _sys.path.insert(0, str(_Path(__file__).resolve().parent))
     import legal as _legal
 import noname as _noname
+import norms as _norms
+import pocso as _pocso      # noqa: E402
 ISSUES += [
     ("guilt_word_before_verdict", "legal audit 16 Dec (14 posts called an arrested person guilty)", _legal.guilt,
      {"headline_ta": "நகரில் கொலை: குற்றவாளி கைது", "reel_script": "நகரில் நடந்த கொலை வழக்கில் குற்றவாளியை போலீசார் கைது செய்தனர்."},
@@ -123,6 +125,15 @@ ISSUES += [
     ("person_named_in_crime", "owner 31 Dec (viewers write every day; 45 of 141 crime news of 4 days named a person)", _noname.named,
      {"headline_ta": "நகரில் பைக் திருட்டு: ஒருவர் கைது", "reel_script": "நகரில் பைக் திருடியதாக ராஜேந்திரன் என்பவரை போலீசார் கைது செய்தனர். அவரிடம் விசாரணை நடக்கிறது.", "caption": "நகரில் பைக் திருட்டு."},
      {"headline_ta": "நகரில் பைக் திருட்டு: ஒருவர் கைது", "reel_script": "நகரில் பைக் திருடியதாக ஒருவரை போலீசார் கைது செய்தனர். அவரிடம் விசாரணை நடக்கிறது.", "caption": "நகரில் பைக் திருட்டு."}),
+    ("confession_told", "owner 31 Dec, Press Council norms 2026, 39 c (5 posts of 28-30 Dec told what an arrested man said to the police)", _norms.confession,
+     {"headline_ta": "கோவை பெண் கொலை வழக்கு: கைதானவர் பரபரப்பு வாக்குமூலம்", "reel_script": "கைதானவர் போலீசாரிடம் வாக்குமூலம் அளித்துள்ளார்.", "caption": "x"},
+     {"headline_ta": "கோவை பெண் கொலை வழக்கு: ஒருவர் கைது", "reel_script": "போலீசார் விசாரித்து வருகின்றனர். மாஜிஸ்திரேட் சாட்சிகளிடம் வாக்குமூலம் பெற்றார்.", "caption": "x"}),
+    ("cruel_detail", "owner 31 Dec, Press Council norms 2026, 45 (20 of 7,612 posts told how a body was cut or left)", _norms.gore,
+     {"headline_ta": "மேட்டுப்பாளையத்தில் தொழிலாளி கொலை", "reel_script": "அவரது கழுத்து அறுக்கப்பட்டு இருந்தது. போலீசார் விசாரிக்கின்றனர்.", "caption": "x"},
+     {"headline_ta": "மேட்டுப்பாளையத்தில் தொழிலாளி கொலை", "reel_script": "அவர் கொலை செய்யப்பட்டார். போலீசார் விசாரிக்கின்றனர்.", "caption": "x"}),
+    ("mental_person_named", "owner 31 Dec, Press Council norms 2026, 39 a (2 posts of November and December named a person called mentally ill)", _norms.mental_named,
+     {"headline_ta": "குட்டையில் உடல் மீட்பு", "reel_script": "மனநலம் பாதிக்கப்பட்ட மயில்சாமி என்பவர் குட்டையில் தவறி விழுந்தார்.", "caption": "x"},
+     {"headline_ta": "குட்டையில் உடல் மீட்பு", "reel_script": "மனநலம் பாதிக்கப்பட்ட ஒருவர் குட்டையில் தவறி விழுந்தார்.", "caption": "x"}),
     ("total_misprint", "news360.tn Group-4 news (30 Dec: the paper printed 11,00,394 for 15,00,394)", _legal.total_misprint,
      {"headline_ta": "குரூப்-4 தேர்வு எழுத 11,00,394 பேருக்கு அனுமதி",
       "reel_script": "குரூப்-4 தேர்வை எழுத 11,00,394 பேருக்கு அனுமதி வழங்கப்பட்டுள்ளது. இதில் 5,44,613 ஆண்கள், 9,55,650 பெண்கள் மற்றும் 131 மூன்றாம் பாலினத்தவர் அடங்குவர்."},
@@ -216,5 +227,5 @@ def repair(story):
                 new.append(ln)
             sl["lines"] = new or sl.get("lines")
         out["slides_spec"] = json.dumps(sp, ensure_ascii=False) if as_text else sp
-    return _noname.repair(out)      # owner 31 Dec: one person named in a crime news is told in general
+    return _noname.repair(_norms.repair(_pocso.town_only(out)))      # owner 31 Dec: the Press Council's norms (research_free/norms.py), then: one person named in a crime news is told in general
 

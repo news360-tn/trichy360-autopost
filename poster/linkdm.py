@@ -92,6 +92,19 @@ def wait_min(st, now=None):
         return 0.0
 
 
+def not_its_turn(page, st, now=None):
+    """owner 31 Dec ("too many calls"): while nobody asks, the page's comments are read once in 15 minutes, not in every 5-minute run; after an answer every run looks again for half an hour"""
+    now = now or datetime.now(timezone.utc)
+    try:
+        if now - datetime.fromisoformat(st["next"]) < timedelta(minutes=30):
+            return False
+    except (KeyError, ValueError, TypeError):
+        pass
+    if (now + timedelta(hours=5, minutes=30)).hour < 5:      # at night the runs themselves come every 15 minutes
+        return False
+    return now.minute // 5 % 3 != sum(page.encode()) % 3
+
+
 def sent_now(st):
     st["next"] = (datetime.now(timezone.utc) + timedelta(minutes=random.uniform(*GAP_MIN))).isoformat(timespec="seconds")
 
@@ -104,6 +117,12 @@ def save(page, st):
     (STATE / f"{page}.json").write_text(json.dumps(st, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
 
 
+def known(r, video=""):
+    """what is kept of a post: u the paper's link, a an official site, p the paper, n the date of the news, l the line for its kind, v our video"""
+    got = {"u": r["source"], "a": r.get("apply"), "p": r.get("paper"), "n": r.get("day"), "l": r.get("line"), "v": video}
+    return {"d": str(r.get("at") or "")[:10], **{k: v for k, v in got.items() if v}}
+
+
 def remember_links(page, st):
     """the article links of the page's own posts (poster/posted keeps them 3 days only)"""
     for f in (HERE / "posted").glob(f"*-{page}-*.json"):
@@ -112,12 +131,11 @@ def remember_links(page, st):
         except Exception:
             continue
         if r.get("media_id") and r.get("source"):
-            st["links"][str(r["media_id"])] = {"u": r["source"], "d": str(r.get("at") or "")[:10], **({"a": r["apply"]} if r.get("apply") else {})}
-
+            st["links"][str(r["media_id"])] = known(r, r.get("link"))
     try:      # Madurai, Ranipet, Kallakurichi, news360.tn keep their posts in one file
         for r in json.loads((HERE / "pcpages_state" / f"{page}.json").read_text(encoding="utf-8")).get("news") or []:
             if r.get("media_id") and r.get("lk") and r.get("source"):
-                st["links"][str(r["media_id"])] = {"u": r["source"], "d": str(r.get("at") or "")[:10], **({"a": r["apply"]} if r.get("apply") else {})}
+                st["links"][str(r["media_id"])] = known(r, r.get("ig"))
     except Exception:
         pass
 
@@ -132,11 +150,44 @@ def own_link(comments, name):
     return ""
 
 
-def words(link, apply=""):
-    t = f"வணக்கம் 🙏 நீங்கள் கேட்ட நியூஸோட Full Details:\n{link}"
-    if apply:
-        t += f"\n\nஅதிகாரப்பூர்வ இணையதளம்: {apply}"
-    return t + "\n\nதிருத்தம் இருந்தால் இங்கேயே சொல்லுங்கள்.\n(இது தானியங்கி பதில்)"      # Meta: an automatic answer says that it is one
+def by_ref(comments, name):
+    """a post the owner made by hand (poster/make_by_hand.py): the number in the page's own first comment, looked up in the day's news list"""
+    ref = next((m.group(1) for c in comments if c.get("username") == name for m in [re.search(r"Ref: ?([0-9a-f]{8})\b", c.get("text") or "")] if m), "")
+    try:
+        found = json.loads((HERE.parent / "research_free" / "archive" / "day_list.json").read_text(encoding="utf-8")) if ref else {}
+        v = next((v for k, v in found.items() if k.startswith(ref)), None)
+    except Exception:
+        v = None
+    if not v:
+        return {}
+    r = {"source": v["u"], "at": f"{datetime.now(timezone.utc):%Y-%m-%d}"}
+    try:
+        r.update(post.link_info({"headline_ta": v.get("t"), "source": v["u"], "published": v.get("p")}))
+    except Exception as e:
+        print("a hand-made post's paper and line were not found:", str(e)[:80], flush=True)
+    return known(r)
+
+
+PAGE_TA = {"namakkal": "நாமக்கல் 360", "rasipuram": "ராசிபுரம் 360", "salem": "சேலம் 360", "karur": "கரூர் 360", "erode": "ஈரோடு 360", "trichy": "திருச்சி 360",
+           "tirupur": "திருப்பூர் 360", "coimbatore": "கோயம்புத்தூர் 360", "madurai": "மதுரை 360", "ranipet": "ராணிப்பேட்டை 360", "kallakurichi": "கள்ளக்குறிச்சி 360", "news360tn": "News 360"}
+MAX_BYTES = 1000       # Instagram takes no longer message; a Tamil letter is 3 bytes
+
+
+def words(info, page=""):
+    """the answer in the owner's form (31 Dec, night): the paper, the date, the paper's link, our video, one line for this kind of news, the page.
+    A message that would be too long loses the line first, then the official site, the date and the video; never the paper's link"""
+    link = requests.utils.requote_uri(info["u"])      # Instagram: a link in a message must be a valid address - Tamil letters are written as %E0...
+    link = link if len(link) < MAX_BYTES - 60 else info["u"]
+    part = {"p": f"📰 News Source: {info['p']}" if info.get("p") else "", "n": f"📅 Date: {info['n']}" if info.get("n") else "", "u": f"🔗 {link}",
+            "a": f"🌐 அதிகாரப்பூர்வ இணையதளம்: {info['a']}" if info.get("a") else "", "v": f"🎬 News Video: {info['v']}" if info.get("v") else "", "l": info.get("l") or "",
+            "s": f"- {PAGE_TA[page]} (தானியங்கி பதில்)" if page in PAGE_TA else "(தானியங்கி பதில்)"}      # Meta: an automatic answer says that it is one
+    for drop in ("", "l", "a", "n", "v", "p"):
+        part.pop(drop, None)
+        blocks = ["\n".join(x for x in (part.get("p"), part.get("n")) if x)] + [part.get(k) for k in ("u", "a", "v", "l", "s")]
+        text = "\n\n".join(b for b in blocks if b)
+        if len(text.encode()) <= MAX_BYTES:
+            break
+    return text
 
 
 def send(uid, tok, comment_id, text, person=""):
@@ -166,7 +217,7 @@ def comments_of(mid, tok):
 _CODE = re.compile(r"instagram\.com/(?:[A-Za-z0-9_.]+/)?(?:reel|reels|p|tv)/([A-Za-z0-9_-]{6,})")
 
 
-def dm_answer(messages, name, by_code, st, now):
+def dm_answer(messages, name, by_code, st, now, page=""):
     """(message id, person, text) for a conversation whose newest message asks for the link, else None. `messages` newest first; `by_code`: post code -> media id.
     The news is found by the post the person shared or whose link they wrote (in their last messages); unknown = asked once which news it is"""
     new = messages[0] if messages else {}
@@ -182,15 +233,15 @@ def dm_answer(messages, name, by_code, st, now):
         for code in _CODE.findall(text):
             info = st["links"].get(by_code.get(code) or "")
             if info:
-                return new["id"], who["id"], words(info["u"], info.get("a", ""))
+                return new["id"], who["id"], words(dict(info, v=info.get("v") or f"https://www.instagram.com/reel/{code}/"), page)
         for mid, info in st["links"].items():
             if re.search(rf"(?<!\d){re.escape(mid)}(?!\d)", text):
-                return new["id"], who["id"], words(info["u"], info.get("a", ""))
+                return new["id"], who["id"], words(info, page)
     asked = any((m.get("from") or {}).get("username") == name and str(m.get("message") or "").startswith(ASK_WHICH[:25]) for m in messages)
     return None if asked else (new["id"], who["id"], ASK_WHICH)
 
 
-def answer_messages(uid, name, tok, media, st, count=False):
+def answer_messages(uid, name, tok, media, st, count=False, page=""):
     """0 or 1 direct message answered (the oldest request first)"""
     got = post.ig("GET", f"{uid}/conversations", tok, platform="instagram", limit=25,
                   fields="id,updated_time,messages.limit(8){id,created_time,from,message,shares}").get("data") or []
@@ -198,7 +249,7 @@ def answer_messages(uid, name, tok, media, st, count=False):
     now, todo = datetime.now(timezone.utc), []
     for c in got:
         ms = sorted((c.get("messages") or {}).get("data") or [], key=lambda m: str(m.get("created_time")), reverse=True)
-        a = dm_answer(ms, name, by_code, st, now)
+        a = dm_answer(ms, name, by_code, st, now, page)
         if a:
             todo.append((str(ms[0].get("created_time")), a))
     if todo and not count:
@@ -218,11 +269,15 @@ def run(page, count=False):
     if w:      # no Instagram call at all while the page waits
         print(f"{page} link messages: the next one in {w:.0f} min", flush=True)
         return dict(wait=w)
+    if not count and not_its_turn(page, st):
+        print(f"{page} link messages: looked at every 15 minutes", flush=True)
+        return dict(wait=5)
     tok = token(page)
     uid, name = post.ig_account(tok)
     remember_links(page, st)
     media = post.ig("GET", f"{uid}/media", tok, fields="id,comments_count,timestamp,permalink", limit=100).get("data") or []
     media.sort(key=lambda m: str(m.get("timestamp") or ""))      # the oldest news first: its comments wait longest
+    video = {str(m["id"]): m.get("permalink") or "" for m in media}
     now = datetime.now(timezone.utc)
     n = dict(posts=len(media), comments=0, asked=0, sent=0, no_link=0, failed=0, dm=0)
     errors, stop = [], False
@@ -237,6 +292,8 @@ def run(page, count=False):
             continue
         n["comments"] += len(cs)
         left = False
+        if mid not in st["links"] and by_ref(cs, name):      # remembered at once: the day's list is kept 3 days only
+            st["links"][mid] = by_ref(cs, name)
         for c in cs:
             if c.get("username") == name or not asks(c.get("text")) or mark(c["id"]) in st["done"]:
                 continue
@@ -253,7 +310,7 @@ def run(page, count=False):
                 left = True
                 continue
             try:
-                send(uid, tok, c["id"], words(info["u"], info.get("a", "")))
+                send(uid, tok, c["id"], words(dict(info, v=video.get(mid) or info.get("v")), page))
                 n["sent"] += 1
                 sent_now(st)
             except Exception as e:
@@ -268,7 +325,7 @@ def run(page, count=False):
     st["seen"] = {k: v for k, v in st["seen"].items() if k in {str(m["id"]) for m in media}}
     if not stop and not n["sent"]:      # comments first; a direct message when no comment waits
         try:
-            n["dm"] = answer_messages(uid, name, tok, media, st, count)
+            n["dm"] = answer_messages(uid, name, tok, media, st, count, page)
         except Exception as e:
             errors.append("messages " + why(e))
     if not count:

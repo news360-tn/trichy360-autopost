@@ -223,7 +223,7 @@ def test_pcpages_gap():
     assert pcpages.gap_left(st, datetime(2026, 12, 22, 10, 31, tzinfo=IST), c) == 0
     assert pcpages.gap_left({"posted": []}, datetime(2026, 12, 22, 10, 31, tzinfo=IST), c) == 0
     assert pcpages.gap_left(st, datetime(2026, 12, 22, 10, 10, tzinfo=IST), {"cut_gap_min": 0}) == 0
-    assert pcpages.cfg().get("cut_gap_min") == 60
+    assert pcpages.cfg().get("cut_gap_min") == 20
 
 
 # ---------------------------------------------------------------- 4. a simulated day

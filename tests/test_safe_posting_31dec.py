@@ -110,11 +110,11 @@ def test_only_the_owner_starts_again():
     assert "workflow_dispatch" in y and "schedule" not in y and "started.json" in y
 
 
-# ---------------------------------------------------------------- 15 a day, one hour, 3 crime, power cut above
+# ---------------------------------------------------------------- 15 a day, 45 minutes, 3 crime, power cut above
 
 def test_the_numbers():
     np = CFG["news_poster"]
-    assert np["on"] is True and np["day_max"] == np["hard_max"] == 15 and np["crime_max"] == 3 and np["spacing_min"] >= 60
+    assert np["on"] is True and np["day_max"] == np["hard_max"] == np["ramp"]["max"] == 15 and np["crime_max"] == 3 and np["spacing_min"] == CFG["posting"]["spacing_min"] == 45 and CFG["posting"]["urgent_gap_min"] == 20
     assert CFG["posting"]["gap_for_all"] is True
     assert (np["reel_max"] + np["poster_max"]) >= 15
     y = CFG["youtube_upload"]
@@ -123,18 +123,19 @@ def test_the_numbers():
     assert CFG["ai_label_must"] is True and sorted(CFG["calm_only"]) == ["facebook", "youtube"]
 
 
-def test_less_than_an_hour_is_not_published(monkeypatch):
+def test_a_post_before_the_gap_is_over_is_not_published(monkeypatch):
     monkeypatch.setattr(post, "DRY", False)
     monkeypatch.setattr(post, "MANUAL", False)
     monkeypatch.setattr(post, "CONFIG", newsposter.day_plan(dict(CFG, news_poster=dict(CFG["news_poster"], on=True))) if os.environ.get("NEWS_POSTER") == "1" else
-                        dict(CFG, posting=dict(CFG["posting"], spacing_min=60)))
+                        CFG)
     monkeypatch.setattr(post, "cap_wait", lambda row, page: "")
     cut = {"story_id": "RN-1", "headline_ta": "நாளை மின்தடை", "category": "power cut"}
-    news = {"story_id": "RN-2", "headline_ta": "இலவச பயிற்சி முகாம் தொடக்கம்", "category": "general"}
-    for mins, held in ((59, True), (61, False)):
+    news = {"story_id": "RN-2", "headline_ta": "பழைய பேருந்து நிலையத்தில் புதிய நூலகம்", "category": "general"}
+    monkeypatch.setattr(post, "IG_FEED_FAILED", type(post.IG_FEED_FAILED)())
+    for mins, cut_held, news_held in ((19, True, True), (21, False, True), (44, False, True), (46, False, False)):      # 45 minutes, a power cut 20
         monkeypatch.setattr(post, "minutes_since_last_post", lambda page, m=mins: m)
         monkeypatch.setattr(post, "minutes_since_posted_record", lambda page, m=mins: m)
-        assert [post.gap_not_over(r, "karur", fresh=True) for r in (cut, news)] == [held, held]
+        assert [post.gap_not_over(r, "karur", fresh=True) for r in (cut, news)] == [cut_held, news_held]
 
 
 def test_an_unknown_gap_waits(monkeypatch):
@@ -179,7 +180,7 @@ def test_every_page_starts_slowly(monkeypatch, tmp_path):
     monkeypatch.setattr(post, "DAY_MAX", 15)
     monkeypatch.setattr(post, "SOFT_CAP", 15)
     post.slow_start()
-    assert (post.DAY_MAX, post.SOFT_CAP) == (10, 10)
+    assert (post.DAY_MAX, post.SOFT_CAP) == (15, 15)      # owner 31 Dec, evening: 15 from the first day
     monkeypatch.setattr(guard, "_far", lambda repo, path: {})
     assert guard.started_day() == ""
 
@@ -303,13 +304,14 @@ def test_sensitive_news_gets_a_drawn_picture():
 
 # ---------------------------------------------------------------- texts
 
-def test_link_is_asked_by_message_only():
-    for t in (post.LINK_LINE, post.LINK_SAY):
-        assert not re.search(r"comment|கமெண்ட்", t, re.I) and re.search(r"DM|டி\.எம்", t)
+def test_link_is_asked_as_a_comment_and_a_message_works_too():
+    """owner 31 Dec, evening: 'say comment LINK'; the message stays a second way, so nothing is given ONLY for a public comment (Meta's spam rule)"""
+    assert "LINK என்று comment பண்ணுங்க" in post.LINK_LINE and "DM" in post.LINK_LINE and "source link" in post.LINK_LINE
+    assert not re.search(r"comment|கமெண்ட்", post.FIX_LINE, re.I) and "DM" in post.FIX_LINE      # a correction is asked in private
     r4 = (ROOT / "reel" / "reel4.py").read_text(encoding="utf-8")
-    assert "LINK</u> என்று<br>DM" in r4 and "LINK</u> என்று Comment" not in r4
+    assert "LINK</u> என்று<br>Comment" in r4 and "LINK</u> என்று<br>DM" not in r4
     import linkdm
-    assert "தானியங்கி" in linkdm.words("https://example.com/a") and "தானியங்கி" in linkdm.ASK_WHICH
+    assert "தானியங்கி" in linkdm.words({"u": "https://example.com/a"}) and "தானியங்கி" in linkdm.ASK_WHICH
 
 
 def test_the_writer_knows_the_headline_and_police_rules():
@@ -332,7 +334,7 @@ def test_an_office_fine_is_no_verdict():
     assert legal.CONVICTED.search("இளைஞருக்கு 10 ஆண்டு சிறை")
 
 
-# ---------------------------------------------------------------- the list for the 5 PM mail
+# ---------------------------------------------------------------- the list for the 4 PM mail
 
 def test_the_day_list(tmp_path):
     import daylist
@@ -343,15 +345,37 @@ def test_the_day_list(tmp_path):
 
 
 @pytest.mark.skipif(not (ROOT / "poster" / "evening.py").exists(), reason="the mails are sent from the Namakkal repository")
-def test_the_five_o_clock_mail():
+def test_the_four_o_clock_mail():
     import watchdog
-    now = dt.datetime(2027, 1, 5, 17, 30, tzinfo=IST)
+    now = dt.datetime(2027, 1, 5, 16, 1, tzinfo=IST)
     assert watchdog.evening_due(now, [], {}) is True
     assert watchdog.evening_due(now, [], {"namakkal": "2027-01-05"}) is False
-    assert watchdog.evening_due(now.replace(hour=16), [], {}) is False and watchdog.evening_due(now, None, {}) is False
+    assert watchdog.evening_due(now.replace(hour=15), [], {}) is False and watchdog.evening_due(now, None, {}) is False
     import evening
     assert len({p for _, p in evening.PAGES}) == len(evening.PAGES) >= 11
-    assert "cron" in (ROOT / ".github" / "workflows" / "evening.yml").read_text(encoding="utf-8")
+    assert '"30 10 * * *"' in (ROOT / ".github" / "workflows" / "evening.yml").read_text(encoding="utf-8")      # 16:00 IST
+    since, until = evening.window(now)
+    assert (until - since, until.hour) == (dt.timedelta(days=1), 16)
+
+
+@pytest.mark.skipif(not (ROOT / "poster" / "evening.py").exists(), reason="the mails are sent from the Namakkal repository")
+def test_the_mail_lists_the_most_promising_news_first(monkeypatch):
+    """owner 31 Dec, evening: 'in the order of priority, the category beside each news, with its link and the prompt'"""
+    import evening
+    import learned
+    now = dt.datetime(2027, 1, 5, 16, 1, tzinfo=IST)
+    heads = {"பூங்காவில் மரக்கன்று நடும் விழா": .1, "கடன் தொல்லையால் ஒருவர் தற்கொலை": 3.0, "வீட்டின் பூட்டை உடைத்து 20 பவுன் நகை திருட்டு": .9, "இலவச தையல் இயந்திரம் பெற விண்ணப்பிக்கலாம்": 1.4}
+    found = {str(i): {"t": t, "u": f"https://a.in/{i}", "s": "Dinamani", "at": "2027-01-05T10:00:00+05:30"} for i, t in enumerate(heads)}
+    monkeypatch.setattr(evening, "_json", lambda repo, path, empty: found)
+    monkeypatch.setattr(evening, "filed_rows", lambda *a: [])
+    monkeypatch.setattr(evening.pr, "posted_records", lambda *a: ([], []))
+    monkeypatch.setattr(learned, "pick_score", lambda t: (heads[t], ""))
+    d = evening.day_of("salem360-autopost", "salem", *evening.window(now))
+    assert [v["no"] for v in d["left"]] == [1, 2, 3, 4] and d["left"][0]["t"].startswith("இலவச") and "திருட்டு" in d["left"][1]["t"] and "தற்கொலை" in d["left"][3]["t"]
+    subject, text, body = evening.email("salem", d, evening.window(now)[1])
+    doc = evening.document("salem", "salem360-autopost", d, evening.window(now)[1])
+    assert "4 PM" in subject and "2. 🔥 [குற்றம்] வீட்டின் பூட்டை" in text and "https://a.in/2" in body and "🔥 4" not in text
+    assert "```text" in doc and "2. [குற்றம்] வீட்டின் பூட்டை" in doc and "https://a.in/2" in doc
 
 
 @pytest.mark.skipif(not hasattr(post, "collab_with"), reason="Namakkal's own rule")
@@ -466,3 +490,19 @@ def test_the_day_plan_is_on_and_used(monkeypatch):
     f = ROOT / "research_free" / "pick.py"
     src = (f if f.exists() else ROOT / "research_free" / "collect.py").read_text(encoding="utf-8")
     assert "dayplan.places(" in src and "dayplan.crime_left(" in src
+
+
+def test_the_gap_is_45_minutes_and_20_for_urgent_news(monkeypatch):
+    """owner 31 Dec, evening: 'one hour is not fixed - a news must be out before the others have it'"""
+    calm, urgent = {"story_id": "RN-1", "headline_ta": "பூங்கா திறப்பு"}, {"story_id": "RN-2", "headline_ta": "லாரி மோதி விபத்து"}
+    monkeypatch.setattr(post, "goes_first", lambda r: False)
+    monkeypatch.setattr(post, "prime_urgent", lambda r: r is urgent)
+    assert (post.gap_min(calm, 45), post.gap_min(urgent, 45), post.gap_min(urgent, 10)) == (45, 20, 10)
+    monkeypatch.setattr(post, "DRY", False)
+    monkeypatch.setattr(post, "MANUAL", False)
+    monkeypatch.setattr(post, "cap_wait", lambda *a: "")
+    monkeypatch.setattr(post, "minutes_since_posted_record", lambda p: 1e9)
+    monkeypatch.setattr(post, "IG_FEED_FAILED", type(post.IG_FEED_FAILED)())      # an older test may have left a page there
+    for minutes, held in ((15, (True, True)), (30, (True, False)), (50, (False, False))):      # the feed counts a post made by hand too
+        monkeypatch.setattr(post, "minutes_since_last_post", lambda p, m=minutes: m)
+        assert (post.gap_not_over(calm, post.PAGE, fresh=True), post.gap_not_over(urgent, post.PAGE, fresh=True)) == held, minutes

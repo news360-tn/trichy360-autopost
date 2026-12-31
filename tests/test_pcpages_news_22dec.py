@@ -60,7 +60,7 @@ class MP:
 
 # ---------------------------------------------------------------- config
 def test_config_caps_and_sources_per_page():
-    assert RAW["news_daily_max"] == 5 and RAW["news_gap_min"] == 60 and RAW["fb_daily_max"] == 10      # owner 31 Dec: 5 a day after the suspensions (28 Dec: 15)
+    assert RAW["news_daily_max"] == 15 and RAW["news_gap_min"] == 45 and RAW["fb_daily_max"] == 10      # owner 31 Dec, evening: 15 on every page
     assert CFG["news_from_hour"] == 6 and CFG["news_to_hour"] == 22
     for key in ("madurai", "ranipet", "kallakurichi"):
         p = CFG["pages"][key]
@@ -123,18 +123,19 @@ def test_failed_posts_do_not_count():
 
 def test_power_cuts_count_in_the_days_ten_but_not_in_the_news_cap_nor_gap():      # owner 24 Dec: 10 posts a day in all
     cut = {"story": "MADURAI-PC-1", "day": "2026-12-22", "at": at(8, 50).isoformat(), "ig": "x", "fb": ""}
-    CFG = dict(globals()["CFG"], daily_max=10)      # the rule itself; the live number is 20 from 28 Dec (15 news + the power cuts)
+    assert N.room({"posted": [cut] * 20, "news": []}, at(10), dict(CFG, news_gap_min=45)) == (True, "")      # owner 31 Dec: 15 news a day, the power cuts on top of them
+    CFG_ = dict(globals()["CFG"], daily_max=10, cuts_extra=False)      # the older rule itself
     st = {"posted": [cut] * 10, "news": []}
     assert N.news_today(st, datetime.date(2026, 12, 22)) == 0
-    assert N.room({"posted": [cut] * 9, "news": []}, at(9), dict(CFG, news_gap_min=40)) == (True, "")
-    assert not N.room({"posted": [cut] * 9, "news": []}, at(9), CFG)[0]      # owner 31 Dec: with a gap of an hour or more the power cut 10 minutes ago counts too
-    assert not N.room(st, at(9), CFG)[0] and "daily_max" in N.room(st, at(9), CFG)[1]
+    assert N.room({"posted": [cut] * 9, "news": []}, at(9), dict(CFG_, news_gap_min=40, gap_for_all=False)) == (True, "")
+    assert not N.room({"posted": [cut] * 9, "news": []}, at(9), CFG_)[0]      # owner 31 Dec: with a gap of an hour or more the power cut 10 minutes ago counts too
+    assert not N.room(st, at(9), CFG_)[0] and "daily_max" in N.room(st, at(9), CFG_)[1]
     # and the cut counters still read only the cuts
     assert P.posted_today(st, datetime.date(2026, 12, 22)) == 10
     st["news"] = [rec(6, 5)]
     assert P.posted_today(st, datetime.date(2026, 12, 22)) == 10      # a news is not a cut
-    assert P.gap_left(st, at(8, 55), CFG) > 0 and P.gap_left({"posted": [], "news": [rec(8, 50)]}, at(8, 55), dict(CFG, cut_gap_min=30)) == 0
-    assert P.gap_left({"posted": [], "news": [rec(8, 50)]}, at(8, 55), CFG) == 55      # owner 31 Dec: one hour after every post, a power cut too
+    assert P.gap_left(st, at(8, 55), CFG_) > 0 and P.gap_left({"posted": [], "news": [rec(8, 50)]}, at(8, 55), dict(CFG_, cut_gap_min=30, gap_for_all=False)) == 0
+    assert P.gap_left({"posted": [], "news": [rec(8, 50)]}, at(8, 55), CFG_) == 15      # owner 31 Dec: 20 minutes after every post for a power cut
 
 
 # ---------------------------------------------------------------- important topics
@@ -383,7 +384,7 @@ for _n, _f in list(globals().items()):
 
 # ---------------------------------------------------------------- owner 24 Dec: Instagram only, 10 posts a day in all, a power cut never missed
 def test_instagram_only_even_with_facebook_secrets(monkeypatch):
-    assert RAW["facebook"] is False and RAW["daily_max"] == 5 and RAW["news_daily_max"] == 5      # owner 31 Dec
+    assert RAW["facebook"] is False and RAW["daily_max"] == 15 and RAW["news_daily_max"] == 15      # owner 31 Dec
     monkeypatch.setattr(P, "creds", lambda key: ("pid", "tok"))
     assert not any(P.facebook_on(k, RAW) for k in RAW["pages"]) and P.facebook_on("madurai", dict(RAW, facebook=True))
     posted, fb = [], []
@@ -395,7 +396,7 @@ def test_instagram_only_even_with_facebook_secrets(monkeypatch):
 
 
 def test_ten_a_day_counts_power_cuts_and_news_together():
-    RAW = dict(globals()["RAW"], daily_max=10)      # the rule itself; live 20 from 28 Dec
+    RAW = dict(globals()["RAW"], daily_max=10, cuts_extra=False)      # the older rule itself; owner 31 Dec: 15 news, the power cuts on top
     st = {"posted": [rec(7)] * 6, "news": [rec(8), rec(10), rec(12)]}
     assert P.total_today(st, at(20).date()) == 9 and N.room(st, at(20), RAW)[0]
     st["posted"].append(rec(13))

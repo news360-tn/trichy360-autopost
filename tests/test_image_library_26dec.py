@@ -216,7 +216,6 @@ def test_settings_and_saved_records():
         t = f.read_text(encoding="utf-8")
         if f.name in ("post.yml", "powercut.yml", "research_free.yml", "write_stories.yml", "pick.yml", "pcpages.yml", "statewide.yml", "library_check.yml"):
             assert t.count("LIBRARY_KEY: ${{ secrets.LIBRARY_KEY }}") == t.count("GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}") > 0, f.name
-    assert 'IMAGE_LIBRARY: "0"' in (flows / "backend_news.yml").read_text(encoding="utf-8")
     assert os.path.basename(imagelib.USED_FILE) == "library_used.json"
 
 

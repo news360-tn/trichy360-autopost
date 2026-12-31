@@ -2042,7 +2042,7 @@ def main():
     rows = [{"source": ", ".join(n["outlets"])[:80], "area": "Trichy district", "url": n["url"], "title": n["title"],
              "published": n["published"][:16].replace("T", " "), "mentions": n["mentions"], "score": n["score"], "status": n["status"], "story": n["story"]} for n in news]
     import daylist
-    daylist.add(rows)      # owner 31 Dec: the 5 PM mail lists what was found and not posted
+    daylist.add(rows)      # owner 31 Dec: the 4 PM mail lists what was found and not posted
     try:
         import csv
         ARCHIVE.mkdir(exist_ok=True)

@@ -870,7 +870,7 @@ class ReviewFixes2Nov(unittest.TestCase):
     def test_spaced_posting_and_quota_count_the_story(self):
         src = (ROOT / "poster" / "post.py").read_text(encoding="utf-8")
         self.assertIn('per_story = 2 if CONFIG.get("post_stories", True) else 1', src)
-        self.assertIn('minutes_since_last_post(p) < spacing', src)
+        self.assertIn('minutes_since_last_post(p) < gap_min(r, spacing)', src)
         self.assertNotIn('"slot": k * 6, "prebuild": ""} for k, i in enumerate(ids)', src)      # no 12-story runs sleeping for an hour
         post.IG_RECENT["testpage"] = [("2026-11-02T09:00:00+0000", "x")]
         self.assertGreater(post.minutes_since_last_post("testpage"), 0)
@@ -964,7 +964,7 @@ class SpacedPostingMatrix(unittest.TestCase):
 
     def test_no_gap_every_ready_news_at_once(self):      # owner 19 Nov: spacing_min 0 - no gap, no stagger (kept working when set)
         from unittest import mock
-        self.assertEqual(json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))["posting"]["spacing_min"], 60)      # owner 31 Dec
+        self.assertEqual(json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))["posting"]["spacing_min"], 45)      # owner 31 Dec
         with mock.patch.dict(post.CONFIG, {"posting": {"spacing_min": 0}}):
             self.no_gap()
 

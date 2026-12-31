@@ -84,7 +84,7 @@ def allowed_by(now, c):
 def gap_left(st, now, c):
     """minutes still to wait before another news of this page (news_gap_min after its last posted news); 0 = free"""
     gap = float(conf(c)["news_gap_min"])
-    rows = news_rows(st) + ([r for r in st.get("posted") or [] if r.get("ig") or r.get("fb")] if gap >= 60 else [])      # owner 31 Dec: one hour after every post
+    rows = news_rows(st) + ([r for r in st.get("posted") or [] if r.get("ig") or r.get("fb")] if gap >= 60 or c.get("gap_for_all") else [])      # owner 31 Dec: the gap counts from every post
     last = max((t for t in map(_at, rows) if t), default=None)
     if last is None or gap <= 0:
         return 0.0
@@ -102,7 +102,7 @@ def room(st, now=None, c=None):
     if done >= int(cf["news_daily_max"]):
         return False, f"{done} news posted today (news_daily_max {cf['news_daily_max']})"
     total, most = pcpages.total_today(st, now.date()), int(c.get("daily_max") or 10)
-    if total >= most:      # owner 24 Dec: 10 posts a day in all, power cuts and news together (a power cut still posts after them)
+    if total >= most and not c.get("cuts_extra"):      # owner 24 Dec: 10 posts a day in all, power cuts and news together; owner 31 Dec (cuts_extra): 15 news, the power cuts on top
         return False, f"{total} posts today with the power cuts (daily_max {most})"
     if not (cf["news_from_hour"] <= now.hour < cf["news_to_hour"]):
         return False, f"outside {cf['news_from_hour']:02d}:00-{cf['news_to_hour']:02d}:00 IST"
@@ -463,7 +463,7 @@ def candidates(key, p, dist, st, now, cf):
 
 
 def day_list(key, items, now=None):
-    """owner 31 Dec: the news found for a page today, for the 5 PM mail (news360 poster/evening.py)"""
+    """owner 31 Dec: the news found for a page today, for the 4 PM mail (news360 poster/evening.py)"""
     import daylist
     return daylist.add(items, pcpages.STATE_DIR / f"{key}_day.json", now)
 
@@ -478,7 +478,7 @@ def choose(key, p, st, now=None, c=None, items=None, read=None):
     dist = pcpages.District(key, p)
     live = items is None
     items = items if items is not None else candidates(key, p, dist, st, now, cf)
-    if live:      # owner 31 Dec: the 5 PM mail lists what was found and not posted
+    if live:      # owner 31 Dec: the 4 PM mail lists what was found and not posted
         day_list(key, [x for x in items if x.get("title") and dist.has_place(pcpages.modern_ta(x["title"]))], now)
     read = read or allnews.article_any
     rows = recent_rows()

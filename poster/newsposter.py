@@ -179,7 +179,7 @@ def sentences(text):
     return out + ([cur] if cur else [])
 
 
-# 31 Dec: "📩 முழு விவரம் வேணுமா? LINK ..." is not the heading of the full text, and the source, LINK, correction, court and helpline lines are no points of the news
+# 31 Dec: "📩 ... source link வேணுமா? LINK ... முழு விவரம் ..." is not the heading of the full text, and the source, LINK, correction, court and helpline lines are no points of the news
 _SERVICE = ("📩", "✉", "⚖", "💙", "🔗", "📰 Source", "📰 இணையதள")
 
 

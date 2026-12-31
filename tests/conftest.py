@@ -65,3 +65,15 @@ def _media_host_state(monkeypatch, tmp_path, request):
             monkeypatch.setitem(mod.CONFIG, "link_ask", False)
         if "test_safe_posting_31dec" not in request.module.__name__ and hasattr(mod, "CONFIG"):      # owner 31 Dec: the older tests check the page's own pace and cap
             monkeypatch.setitem(mod.CONFIG["posting"], "gap_for_all", False)
+
+
+@pytest.fixture(autouse=True)
+def _day_list_file(monkeypatch, tmp_path):
+    """owner 31 Dec: the news of the tests never land in the real list of the day (research_free/archive/day_list.json) - the 4 PM mail reads it"""
+    import sys
+    from pathlib import Path
+    p = str(Path(__file__).resolve().parent.parent / "research_free")
+    if p not in sys.path:
+        sys.path.append(p)
+    import daylist
+    monkeypatch.setattr(daylist, "FILE", tmp_path / "day_list.json")

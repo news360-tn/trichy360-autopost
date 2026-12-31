@@ -34,7 +34,7 @@ class FastPosting(unittest.TestCase):
         wf = (ROOT / ".github" / "workflows" / "post.yml").read_text(encoding="utf-8")
         self.assertIn('then sleep 120; else sleep 420; fi', wf)
         import json
-        self.assertEqual(json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))["posting"]["spacing_min"], 60)      # owner 31 Dec: one hour after every post
+        self.assertEqual(json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))["posting"]["spacing_min"], 45)      # owner 31 Dec: 45 minutes, was one hour after every post
 
 
 if __name__ == "__main__":

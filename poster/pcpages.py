@@ -446,7 +446,7 @@ def gap_left(st, now=None, c=None):
     gap = float((c or cfg()).get("cut_gap_min") or 0)
     now = now or now_ist()
     last = None
-    for r in (st.get("posted") or []) + ((st.get("news") or []) if gap >= 60 else []):      # owner 31 Dec: one hour after EVERY post, a news too
+    for r in (st.get("posted") or []) + ((st.get("news") or []) if gap >= 60 or (c or cfg()).get("gap_for_all") else []):      # owner 31 Dec: the gap counts from EVERY post, a news too
         if not (r.get("ig") or r.get("fb")):
             continue
         try:
@@ -787,10 +787,9 @@ def link_record(rec, mid, row):
     try:
         import post
         rec["media_id"] = str(mid or "")
-        if post.link_ask(row):
+        if post.link_known(row):
             rec["lk"] = 1
-            if post.official_site(row):
-                rec["apply"] = post.official_site(row)
+            rec.update({k: v for k, v in post.link_info(row).items() if v})
     except Exception as e:
         log("link record skipped:", str(e)[:120])
 
@@ -871,7 +870,7 @@ def run_cuts(key, c=None, today=None, dry=None):
             wait = gap_left(st, None, c)
             if wait > 0 and not dry:      # owner 21 Dec: 30 minutes between two power-cut reels of one district
                 if wait <= 12:      # a few minutes short (the last post ended after the run started): wait here, then post
-                    log(f"{key}: waiting {wait:.0f} min for the 30-minute gap between two power cuts")
+                    log(f"{key}: waiting {wait:.0f} min for the gap before a power cut")
                     time.sleep(wait * 60)
                 else:
                     log(f"{key}: {sid} waits - the last power cut was posted less than {c.get('cut_gap_min')} minutes ago (the next run posts it)")

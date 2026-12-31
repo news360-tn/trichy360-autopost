@@ -116,7 +116,7 @@ def block_hold(config, now, times):
 
 
 def plan_hold(config, now, n, day_max, urgent=False):
-    """owner 31 Dec (15 news a day, one hour apart): the day's news is spread, so an evening news still finds a place. time_shape.day_plan =
+    """owner 31 Dec (15 news a day): the day's news is spread, so an evening news still finds a place. time_shape.day_plan =
     [["06:00", 3], ["09:00", 6], ...]: until that hour at most so many normal news of the day; a place not used in the morning stays free for
     later. `n` = the page's normal news today, `day_max` = the day's maximum (15; the first days after a stop 10: the plan shrinks with it).
     `urgent` (an accident, a warning, a news about today): may go `ahead` (2) in front of the plan. '' = may post now, else why it waits."""

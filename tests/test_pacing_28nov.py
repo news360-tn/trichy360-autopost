@@ -39,7 +39,7 @@ class CommonPostingDay(unittest.TestCase):
         for a, b in p["best"]:      # every best block lies inside the posting hours
             self.assertTrue(any(w[0] <= a < b <= w[1] for w in pt["windows"]), (a, b))
         self.assertEqual((p["gap_min"], p["best_gap_min"], p["min_gap_min"], p["lead_min"], p["max_wait_hours"]), (26, 15, 5, 120, 12))
-        self.assertEqual(CFG["posting"]["spacing_min"], 60)      # owner 31 Dec
+        self.assertEqual(CFG["posting"]["spacing_min"], 45)      # owner 31 Dec
         best = sum(pacing._m(b) - pacing._m(a) for a, b in p["best"])
         normal = pacing.minutes_left(at("00:00"), pt["windows"]) - best
         self.assertGreaterEqual(best // p["best_gap_min"] + normal // p["gap_min"], 30)      # 30 news a day still fit
@@ -107,8 +107,8 @@ class CommonPostingDay(unittest.TestCase):
     def test_wired_into_the_posting_check(self):
         for k in ("import pacing", "spacing = pacing.gap(None, n, CONFIG)",
                   "pacing.order(pick_all(rows), None, CONFIG, goes_first, age_hours)",      # owner 14 Dec: the writer's 'High' alone is not urgent
-                  "return pacing.why_outside(now, pt.get(\"windows\", []))", "minutes_since_last_post(p) < spacing",
-                  "waits for the {spacing:.0f}-minute gap after the last post on"):
+                  "return pacing.why_outside(now, pt.get(\"windows\", []))", "minutes_since_last_post(p) < gap_min(r, spacing)",
+                  "waits for the {gap_min(r, spacing):.0f}-minute gap after the last post on"):
             self.assertIn(k, SRC, k)
         wf = (ROOT / ".github" / "workflows" / "post.yml").read_text(encoding="utf-8")
         if "waiting=" in wf:      # where the job comes back sooner for news that waits for the gap, it reads this line
@@ -138,23 +138,7 @@ class StartedByHand(unittest.TestCase):      # owner 28 Nov: "manually trigger n
         self.assertEqual(pacing.order(["old", "hand", "new"], at("07:00"), LOGIC, lambda r: r == "hand"), ["hand", "old", "new"])      # always in front
 
 
-class EveryWrittenNewsIsCounted(unittest.TestCase):
-    def test_written_posted_waiting_and_why_not(self):
-        now = datetime(2026, 11, 28, 15, 0, tzinfo=timezone.utc)
-        rows = [{"story_id": f"RN-{i}", "k": k} for i, k in enumerate(("posted", "posted", "waiting", "held", "old"), 1)]
-        filed = lambda r: None if r["k"] == "none" else (now - timedelta(days=2 if r["k"] == "old" else 0, hours=3))      # noqa: E731
-        with mock.patch.object(post, "filed_at", filed), mock.patch.object(post, "pages_of", lambda r: ["pg"]), \
-                mock.patch.object(post, "page_done", lambda r, p: r["k"] == "posted"), mock.patch.object(post, "ready", lambda r: r["k"] == "waiting"), \
-                mock.patch.object(post, "skip_reason", lambda r: "held: fact-check problems - x"):
-            c = post.day_count(rows, "pg", now)
-        self.assertEqual((c["written"], c["posted"], c["waiting"]), (4, 2, 1))      # the 2-day-old one is not today's
-        self.assertEqual(c["not_posting"], [{"id": "RN-4", "why": "held: fact-check problems - x"}])
-        self.assertEqual(c["written"], c["posted"] + c["waiting"] + len(c["not_posting"]))
-        self.assertIsNone(post.day_count(None, "pg", now))
-        self.assertIn('"written_today": day_count(rows, pg, now)', SRC)
-        self.assertIn("dashboard_status(n, rows)", SRC)
-        self.assertIn('>= day_iso', SRC)      # the Facebook count of the day (it stayed 0: a date compared in another form)
-
+class TheYouTubePick(unittest.TestCase):
     def test_youtube_takes_yesterdays_news_reel_too(self):
         yt = (ROOT / "poster" / "ytupload.py").read_text(encoding="utf-8")
         self.assertIn("youtube.pick(news, 1) or youtube.pick(late, 1)", yt)      # today's news first, then what was left from yesterday

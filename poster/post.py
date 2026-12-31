@@ -320,7 +320,7 @@ def collab_page(row, page):
 
 def backend_format(row):
     """owner 28 Nov: the format the owner chose for a news added in the News360 Backend - "post" (ONE poster: the cover slide) or
-    "carousel" (2 or more slides in one post); '' = the normal reel. research_free/backend_news.py writes it in the row's notes.
+    "carousel" (2 or more slides in one post); '' = the normal reel. It is written in the row's notes.
     A picture post goes to Instagram and Facebook; it has no reel, so nothing goes to YouTube."""
     m = re.search(r"backend format (post|carousel)", str((row or {}).get("notes") or "").lower())
     return m.group(1) if m else ""
@@ -1233,8 +1233,8 @@ def cap_wait(row, page, now=None):
     bw = block_wait(row, page, now)
     if bw:
         return bw
-    if n >= DAY_MAX and not is_power_cut(row):
-        return f"{page} already has {n} news today (at most {DAY_MAX}; after that only a power cut)"
+    if nn >= DAY_MAX and not is_power_cut(row):      # owner 31 Dec: 15 news without the power cuts
+        return f"{page} already has {nn} news today (at most {DAY_MAX}; after that only a power cut)"
     if nn >= SOFT_CAP and not must_go(row):
         return f"{page} already has {nn} news today (after {SOFT_CAP} only a power cut or a news our insights rate viral, at most {DAY_MAX})"
     return ""
@@ -1352,8 +1352,16 @@ def gap_exempt(row):
     """owner 14 Dec (Coimbatore RN-1203, an ordinary footpath news the writer marked High, posted 12 minutes after RN-1200 while two
     older news waited for the 26-minute gap): only a power cut / shutdown, a topic this page's insights mark urgent (learned.json
     urgent_topics) or a news started by hand skips the gap between two reels - the writer's 'High' label alone does not.
-    owner 31 Dec (config posting.gap_for_all): "after a post wait 1 hour, no post at once" - nothing skips the gap any more"""
+    owner 31 Dec (config posting.gap_for_all): "after a post wait, no post at once" - nothing skips the gap any more (gap_min: how long it is)"""
     return not (CONFIG.get("posting") or {}).get("gap_for_all") and goes_first(row)
+
+
+def gap_min(row, spacing):
+    """owner 31 Dec, evening ("one hour is not fixed; a news must be out before the others have it"): the gap this news keeps after the page's last post -
+    posting.spacing_min (45), and only posting.urgent_gap_min (20) for a power cut, an urgent topic, an accident, a warning or a news about today"""
+    p = CONFIG.get("posting") or {}
+    u = float(p.get("urgent_gap_min") or 0)
+    return min(spacing, u) if p.get("gap_for_all") and u > 0 and (goes_first(row) or prime_urgent(row)) else spacing
 
 
 def goes_first(row):
@@ -2432,7 +2440,7 @@ def reel_spec(row, spec, images):
             "mini": fix_relative_days((row.get("headline_ta") or "").strip(), written, cut=is_power_cut(row)), "source": source_credit(row)[0], "source_full": source_credit(row)[1],
             "kind": comment_kind(row)["kind"], "dm_box": end_card(row), "mourn": mourns(row),      # owner 26 Dec: the end card (reel/reel4.py)
             "source_url": str(row.get("source") or "").strip(),      # owner 14 Dec: reel/source360.py names the paper of any source site
-            "images": [str(p) for p in images], "sentences": sents, "outro": {"say": last}, "link_say": LINK_SAY if end_card(row) and link_ask(row) else "",      # owner 31 Dec
+            "images": [str(p) for p in images], "sentences": sents, "outro": {"say": last}, "link_card": end_card(row) and link_ask(row),      # owner 31 Dec: shown, never spoken
             "link_paper": paper_name(row),
             "scenes": [{"caption": x["caption"]} for x in sents] + [{"caption": last}]}
 
@@ -3072,55 +3080,52 @@ def same_news_this_run(a, b):
 
 
 # owner 31 Dec (viewers write every day "why did you name him"): the public article link is gone from the caption and the first comment; who wants the full
-# report comments LINK and gets it as a private message (poster/linkdm.py, config "link_ask"). The caption, the first comment, the reel's voice (before the
-# follow line) and its end card say so.
+# report comments LINK and gets it as a private message (poster/linkdm.py, config "link_ask"). The caption, the first comment and
+# the reel's end card say so; the voice says only the follow line (owner 31 Dec, evening).
 # the owner's words of 31 Dec: the first comment names the paper the news is based on, says how to get the full report and how to ask for a correction
 BASED_ON = "📰 {paper} இணையதளத்தில்{day} வெளியான செய்தியின் அடிப்படையில் இந்த நியூஸ் உருவாக்கப்பட்டது."
-# owner 31 Dec: "DM பண்ணுங்கள், நியூஸோட லிங்க் அனுப்புகிறோம்". Never "comment to get it": Meta's spam rules forbid asking for a comment / like in return for
-# something (engagement bait). Who writes LINK as a comment is still answered.
-LINK_LINE = "📩 முழு விவரம் வேணுமா? LINK என்று DM பண்ணுங்க, News link அனுப்புறோம்."
+# owner 31 Dec, evening: LINK is asked as a comment, and what is offered is the paper's own report ("we do not have the full details, the source link has them").
+# A message with LINK gets the same answer and the line says so: Meta's spam rule forbids content that can be had ONLY for a like, share or other public engagement.
+LINK_LINE = "📩 இந்த செய்தியின் source link வேணுமா? LINK என்று comment பண்ணுங்க (DM-லயும் கேட்கலாம்). முழு விவரம் அந்த link-ல் இருக்கும்."
 FIX_LINE = "✉️ திருத்தம் / நீக்கம் வேணுமா? இந்த post link + உங்கள் கோரிக்கையை DM பண்ணுங்க. சரிபார்த்து திருத்துவோம் அல்லது நீக்குவோம்."
 FAIR_LINE = "⚖️ நிரூபிக்கப்படும் வரை குற்றம் சாட்டப்பட்டவர்கள் குற்றவாளிகள் அல்ல."
-LINK_SAY = "முழு விவரம் வேணுமா? லிங்க் என்று டி.எம். பண்ணுங்க, நியூஸ் லிங்க் அனுப்புறோம்."
-LINK_EXTRA_S = 6.5      # the spoken line's own seconds: the news keeps its 45 s
 _SUICIDE = re.compile(r"தற்கொலை|உயிரை\s*மாய்|விபரீத\s*முடிவு|தூக்கிட்|தூக்கில்|விஷம்\s*(?:குடி|அருந்)|தீக்குளி")
-_CHILD = re.compile(r"சிறுமி|சிறுவன்|சிறுவர்|குழந்தை|பள்ளி\s*மாணவ|\bminor\b", re.I)
 
 
 def link_ask(row):
     """this news offers its article by private message: every news with a source link (owner 31 Dec: "all news, also POCSO and crime"). Never a power cut
-    (everything is in the post), a suicide, or a crime against a child whose own report shows who the child is (child_shown)"""
-    if not CONFIG.get("link_ask") or not re.fullmatch(r"https?://\S+", str((row or {}).get("source") or "").strip()):
+    (everything is in the post) or a suicide. Who asks for the link of one of those gets it too (link_known)"""
+    if not link_known(row):
         return False
     k = comment_kind(row)
     text = f"{row.get('headline_ta') or ''} {row.get('headline_en') or ''}"
-    if k["kind"] == "power_cut" or _SUICIDE.search(text):
-        return False
-    return not ((_SEXUAL.search(text) or (_CHILD.search(text) and is_crime_news(row.get("headline_ta")))) and child_shown(row))
+    return k["kind"] != "power_cut" and not _SUICIDE.search(text)
 
 
-# in a report of a crime against a child: words that point to the child (POCSO Act s.23, JJ Act s.74) - its relation to the accused, its school, its home
-_POINTS = re.compile(r"சித்தப்பா|பெரியப்பா|மாமா|தாத்தா|வளர்ப்பு|உறவின|ஆசிரிய|பள்ளி|டியூஷன்|வகுப்பு|பக்கத்து\s*வீட்டு|அண்டை|தந்தை(?:யே|\s*கைது)|சகோதர|அண்ணன்|விடுதி|காப்பக|"
-                     r"கிராம|தெரு|காலனி|\b(?:father|uncle|teacher|school|neighbou?r|relative|village|hostel)\b", re.I)
+def link_known(row):
+    """owner 31 Dec, night: 'whoever asks for the link gets it, whatever the news is' - every post with a source link"""
+    return bool(CONFIG.get("link_ask") and re.fullmatch(r"https?://\S+", str((row or {}).get("source") or "").strip()))
 
 
 def child_shown(row):
-    """True when the paper's own report points to the child - then its link is not sent either. A report that cannot be read counts as one that does."""
+    """True when the paper's report of a sexual offence prints the child's own name (POCSO Act s.23, BNS s.72): only then the
+    link does not stand in our own public comment (YouTube, Facebook). Who asks for it by LINK gets it (owner 31 Dec, night)"""
     src = str(row.get("source") or "").strip()
     try:
         sys.path.insert(0, str(ROOT / "research_free"))
         import allnews
+        import pocso
         if src not in _ARTICLE_TEXT:
             _ARTICLE_TEXT[src] = ""
             _ARTICLE_TEXT[src] = allnews.article_any(src).get("text") or ""
-        return len(_ARTICLE_TEXT[src]) < 200 or bool(_POINTS.search(_ARTICLE_TEXT[src]))
+        return bool(pocso.child_names(_ARTICLE_TEXT[src]))
     except Exception as e:
-        log("the report of a child's case was not readable - no link for it:", str(e)[:80])
-        return True
+        log("the report of a child's case was not readable:", str(e)[:80])
+        return False
 
 
 def end_card(row):
-    """owner 31 Dec: the end card with the paper's name, LINK and the correction line (and the spoken LINK line) only on a sensitive news, also a slightly
+    """owner 31 Dec: the end card with the paper's name, LINK and the correction line only on a sensitive news, also a slightly
     sensitive one: a theft in a temple yes, a temple festival, an exam, a job no"""
     k = comment_kind(row)
     return k["kind"] != "power_cut" and (is_sensitive(k) or is_crime_news(row.get("headline_ta")))
@@ -3170,6 +3175,27 @@ def purpose_line(row, k):
     return line
 
 
+def fair_line(row, k):
+    """the legal line of this news ('' = none): after a verdict the appeal line, else 'not guilty until proven' """
+    sys.path.insert(0, str(ROOT / "research_free"))
+    import legal
+    if legal.COURT_TA in legal.caption_lines(row, k):      # owner 31 Dec: after a verdict 'not guilty until proven' is wrong - the same line as in the caption
+        return legal.COURT_TA
+    return FAIR_LINE if k["not_guilty"] or k["kind"] == "crime" else ""
+
+
+def link_info(row):
+    """owner 31 Dec, night ("not the bare link: paper, date, link, our video and one line for this kind of news"): what the LINK answer tells
+    (poster/linkdm.py words). {} = no source link"""
+    if not link_known(row):
+        return {}
+    import sourcelink
+    src, k = str(row["source"]).strip(), comment_kind(row)
+    line = fair_line(row, k) or purpose_line(row, k)
+    return {"source": src, "apply": official_site(row), "paper": ", ".join(source_names(row)) or sourcelink.site_name(src) or "",
+            "day": news_day(row), "line": line.strip().split("\n")[0]}
+
+
 def source_comment(row, link_shown=None):
     """the first comment for this news: the paper, the news date, the article link, the line for its kind of news and - on sensitive news
     only - how to ask for a correction / update / removal. '' = none: a power cut, or the source is not known. An unknown date or
@@ -3187,13 +3213,13 @@ def source_comment(row, link_shown=None):
     if CONFIG.get("link_ask"):      # owner 31 Dec: based on which paper's report, the full report by message, how to ask for a correction
         day = news_day(row)
         lines = [BASED_ON.format(paper=paper, day=f" ({day})" if day else "")]
-        if link_shown and link and not (_SEXUAL.search(str(row.get("headline_ta") or "")) and not link_ask(row)):
+        if link_shown and link and not (_SEXUAL.search(str(row.get("headline_ta") or "")) and child_shown(row)):
             lines.append("🔗 " + sourcelink.shown(link))
-        elif link_ask(row):
+        elif link_ask(row) and not link_shown:
             lines.append(LINK_LINE)
         lines.append(FIX_LINE)
-        if k["not_guilty"] or k["kind"] == "crime":
-            lines.append(FAIR_LINE)
+        if fair_line(row, k):
+            lines.append(fair_line(row, k))
         msg = "\n\n".join(lines)
         return msg if len(msg) <= COMMENT_MAX else "\n\n".join(l for l in lines if not l.startswith("🔗"))
     parts = SOURCE_COMMENT.format(paper=paper, date=news_day(row), link=sourcelink.shown(link), purpose=purpose_line(row, k))
@@ -3263,10 +3289,8 @@ def record_posted(sid, row, link, kind="reel", media_id="", caption=""):
         if row and str(row.get("source") or "").startswith("http"):
             import hashlib
             rec["src"] = hashlib.sha1(_norm_src(row.get("source")).encode()).hexdigest()[:12]
-        if row and link_ask(row):      # owner 31 Dec: what a viewer who comments LINK gets (poster/linkdm.py)
-            rec["source"] = str(row.get("source")).strip()
-            if official_site(row):
-                rec["apply"] = official_site(row)
+        if row and link_known(row):      # owner 31 Dec: what a viewer who comments LINK gets (poster/linkdm.py)
+            rec.update({a: b for a, b in link_info(row).items() if b})
         if kind == "reel" and LAST_REEL_META and LAST_REEL_META.get("story") == sid:      # never another story's numbers      # owner 26 Nov (views test): which voice / length this reel had
             rec["variant"] = dict(LAST_REEL_META, test=views_test_on())
         if combined_mode():      # owner 25 Nov: one e-mail with the Instagram, Facebook and YouTube links (poster/combined_email.py)
@@ -3714,7 +3738,7 @@ def gap_not_over(row, page, fresh=False):
     if DRY or MANUAL or gap_exempt(row):
         return False
     try:
-        spacing = pacing.gap(None, max(1, READY_N[0]), CONFIG)
+        spacing = gap_min(row, pacing.gap(None, max(1, READY_N[0]), CONFIG))
         if spacing <= 0:
             return False
         if not fresh:
@@ -4431,7 +4455,7 @@ def run_story_page(row, page):
         log(f"format: {'poster' if as_poster else 'reel'} - {_POSTER['why']}")
     try:      # owner 20 Nov: an APPROVED promotion for this page today puts its ad on this reel (no hub / no promotion: nothing changes)
         import promo
-        PROMO_NOW = promo.active_for(PAGE, priority=promo.safe_bool(is_priority_news, row))      # owner 28 Nov: a backend campaign may be for normal / priority news only
+        PROMO_NOW = promo.active_for(PAGE, priority=promo.safe_bool(is_priority_news, row))
         if PROMO_NOW:
             caption = fit_caption(promo.with_line(caption, PROMO_NOW))      # the caption says it is an ad; its own cache key too
             log(f"promotion {PROMO_NOW.get('id')} ({PROMO_NOW.get('brand')}): its ad goes on this reel")
@@ -4535,7 +4559,7 @@ def run_story_page(row, page):
                 for shrink in range(4):      # owner 28 Oct: too long -> the script is shortened automatically, the story is never held for length
                     mp4 = render_reel(row, spec, images, work, voice_file)
                     pc_ = is_power_cut(row) or bool(CUT_WORDS.search(" ".join(str(row.get(k) or "") for k in ("headline_ta", "headline_en", "category"))))
-                    max_ = REEL_MAX_S + (LINK_EXTRA_S if rs.get("link_say") else 0)      # owner 31 Dec: the LINK line has its own seconds
+                    max_ = REEL_MAX_S
                     probs = verify.check_reel(mp4, [x["say"] for x in rs["sentences"]] + [rs["outro"]["say"]], max_)      # owner 22 Dec: every reel, a power cut too, 45 s at most
                     dur = verify.reel_duration(mp4)
                     if pc_ or not (probs and dur > REEL_MAX_S and not voice_file and all(f"outside 10-{max_:.0f}" in p for p in probs)):
@@ -4738,100 +4762,6 @@ def fb_rank(row):
     except Exception as e:
         log("Facebook rank not read (treated as top news):", str(e)[:120])
         return None
-
-
-def day_count(rows, pg, now=None):
-    """owner 28 Nov ("creating all the video must post"): today's written news of this page - how many are posted, how many still
-    wait, and each one that will not post with its reason - so written and posted can be compared every evening. None when the
-    queue is not known."""
-    if rows is None:
-        return None
-    try:
-        today = (now or datetime.now(timezone.utc)).astimezone(IST).date()
-        out = {"written": 0, "posted": 0, "waiting": 0, "not_posting": []}
-        for r in rows:
-            f = filed_at(r)
-            if not r.get("story_id") or pg not in pages_of(r) or f is None or f.astimezone(IST).date() != today:
-                continue
-            out["written"] += 1
-            if page_done(r, pg):
-                out["posted"] += 1
-            elif ready(r):
-                out["waiting"] += 1
-            else:
-                why = ("on hold" if str(r.get("review") or "").lower() == "hold" else "") or skip_reason(r) or "not ready (pictures / text missing, or its next try is later)"
-                out["not_posting"].append({"id": r["story_id"], "why": str(why)[:160]})
-        return out
-    except Exception as e:
-        return {"error": str(e)[:120]}
-
-
-def dashboard_status(ready_n=None, rows=None):
-    """owner 22 Nov: one small file per repo for the owner's private dashboard - what is posted today on Instagram / Facebook /
-    YouTube, what waits and why, the manual to-do (manual-post and Facebook-share e-mails), gold rate and rasipalan. Never raises."""
-    if not os.environ.get("GITHUB_ACTIONS"):
-        return      # 22 Nov: only the posting job writes it (a local test run must not overwrite the real file)
-    try:
-        import facebook
-        now = datetime.now(timezone.utc)
-        day = now.astimezone(IST).strftime("%Y-%m-%d")
-        day_utc = (now.astimezone(IST).replace(hour=0, minute=0, second=0, microsecond=0)).astimezone(timezone.utc).strftime("%Y%m%d-%H%M%S")
-        day_iso = (now.astimezone(IST).replace(hour=0, minute=0, second=0, microsecond=0)).astimezone(timezone.utc).isoformat(timespec="seconds")
-        out = {"updated": now.isoformat(timespec="seconds"), "day": day, "ready": ready_n, "pages": {}}
-        man = manual_state()
-        for pg in LABEL:
-            posted = []
-            for f in sorted(POSTED_DIR.glob(f"*-{pg}-*.json")) if POSTED_DIR.exists() else []:
-                if f.name[:15] >= day_utc:
-                    try:
-                        r = json.loads(f.read_text(encoding="utf-8"))
-                        posted.append({"id": r.get("story"), "head": r.get("headline", "")[:120], "link": r.get("link", ""), "at": r.get("at", ""),
-                                       "kind": r.get("kind", "reel")})
-                    except Exception:
-                        pass
-            fb = {"posted": 0, "waiting": 0, "share": [], "paused": ""}
-            if facebook.creds(pg):
-                fb["paused"] = facebook.paused(pg)
-                for f in facebook.STATE.glob(f"{pg}-*.json") if facebook.STATE.exists() else []:
-                    try:
-                        d = json.loads(f.read_text(encoding="utf-8"))
-                    except Exception:
-                        continue
-                    if str(d.get("updated", "")) < (now - timedelta(hours=24)).isoformat():
-                        continue
-                    stt = d.get("status")
-                    if stt == "posted" and str(d.get("posted_at", "")) >= day_iso:      # 28 Nov: was compared with a date in another form - the count stayed 0
-                        fb["posted"] += 1
-                    elif stt == "waiting":
-                        fb["waiting"] += 1
-                    elif stt == "manual":
-                        fb["share"].append({"id": d.get("story"), "head": str(d.get("caption") or "").split("\n")[0][:120],
-                                            "link": d.get("ig_link", ""), "emailed": d.get("emailed", "")})
-            else:
-                fb["paused"] = "no Facebook token"
-            todo = [{"id": k.split(":", 1)[1], "why": v.get("why", ""), "sent": v.get("sent", ""), "video": v.get("video", True)}
-                    for k, v in man.items() if k.startswith(pg + ":") and v.get("sent") and v.get("day") == day]
-            daily = {}
-            for key, path in (("gold", ROOT / "goldrate" / "state" / f"posted_{pg}.json"), ("rasipalan", ROOT / "rasipalan" / "state" / f"{pg}.json")):
-                try:
-                    d = json.loads(path.read_text(encoding="utf-8"))
-                    daily[key] = {"posted": d.get("date") == day, "link": d.get("permalink", "") if d.get("date") == day else ""}
-                except Exception:
-                    daily[key] = None
-            yt = {"uploads": [], "keys": False}
-            try:
-                import ytupload
-                yt["keys"] = bool(ytupload.keys(pg))
-                yt["uploads"] = [u for u in ytupload._state(pg).get("uploads", []) if u.get("day") == day]
-            except Exception:
-                pass
-            out["pages"][pg] = {"label": LABEL[pg], "instagram": {"posted": posted, "paused": ig_paused(pg),
-                                                                  "quota": f"{USED.get(pg)}/{TOTAL.get(pg)}" if pg in TOTAL else ""},
-                                "facebook": fb, "manual_post": todo, "daily": daily, "youtube": yt,
-                                "written_today": day_count(rows, pg, now)}      # owner 28 Nov: written = posted + waiting + not posting (with the reason)
-        (ROOT / "poster" / "dashboard_status.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
-    except Exception as e:
-        log("dashboard status not written:", str(e)[:200])
 
 
 def facebook_share_email(now=None):
@@ -5488,7 +5418,6 @@ def main():
         held = [r.get("story_id") for r in rows if carousel_hold(r) and ready(r)]
         if held:      # owner 10 Dec: low-interest news waits for its carousel (09:00 or 18:00) (poster/lowcar.py)
             log("waiting for the news carousel (low-interest news):", held)
-        dashboard_status(n, rows)      # owner 22 Nov: the owner's private dashboard reads poster/dashboard_status.json
         if rows:
             log("  keys:", sorted(rows[0].keys()))
         for r in rows:
@@ -5548,10 +5477,10 @@ def main():
                             waiting.append(r["story_id"]); log("  ", r["story_id"], cutw)
                             continue
                         # owner 19 Nov: spacing_min 0 = no gap - every ready news of the window posts at once
-                        busy = [] if spacing <= 0 else [p for p in pg if p in slots or minutes_since_last_post(p) < spacing]
+                        busy = [] if spacing <= 0 else [p for p in pg if p in slots or minutes_since_last_post(p) < gap_min(r, spacing)]
                         if busy and not gap_exempt(r):      # owner 28 Nov: a news started by hand posts at once; owner 14 Dec: 'High' alone waits
                             waiting.append(r["story_id"])
-                            log("  ", r["story_id"], f"waits for the {spacing:.0f}-minute gap after the last post on {busy}")
+                            log("  ", r["story_id"], f"waits for the {gap_min(r, spacing):.0f}-minute gap after the last post on {busy}")
                             continue
                         k = 0 if spacing <= 0 else max([slots.get(p, -1) for p in pg]) + 1      # urgent news of one run: 6 minutes apart
                         ids.append((r["story_id"], k * 6))

@@ -44,7 +44,7 @@ class FacebookSlow(unittest.TestCase):
         self.assertGreater(facebook.priority(owner), facebook.priority({"urgent": True, "best": True, "weight": 1.5}))
         self.assertGreater(facebook.priority({"urgent": True}), facebook.priority({"best": True, "weight": 1.5}))      # the old order below it
 
-    def test_backend_news_is_ranked_as_the_owners(self):
+    def test_the_owners_own_news_is_ranked_first(self):
         src = (ROOT / "poster" / "post.py").read_text(encoding="utf-8")
         self.assertIn('rank["owner"] = True', src)
 

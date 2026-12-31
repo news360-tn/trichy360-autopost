@@ -80,13 +80,17 @@ def main(argv):
         for i, j in enumerate(newsposter.render(c, Path(tmp) / "poster"), 1):
             (out / f"page{i}.jpg").write_bytes(Path(j).read_bytes())
     (out / "caption.txt").write_text(cap, encoding="utf-8")
-    (out / "first_comment.txt").write_text(post.source_comment(row), encoding="utf-8")
+    import daylist
+    com = post.source_comment(row)
+    if com and post.link_known(row):      # owner 31 Dec, evening: who comments LINK under a post made by hand gets its link too (poster/linkdm.py finds it by this number)
+        com += f"\n\nRef: {daylist.key_of(row['source'])[:8]}"
+    (out / "first_comment.txt").write_text(com, encoding="utf-8")
     for p in out.glob("topic_*"):      # the picture is already on page 1
         p.unlink()
     print("made:", out)
     for p in sorted(out.glob("*")):
         print("  ", p.name)
-    print("Post it with the AI label ON, at least 1 hour after the page's last post.")
+    print("Post it with the AI label ON, at least 45 minutes after the page's last post.")
     return 0
 
 

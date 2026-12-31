@@ -216,6 +216,12 @@ def caption_lines(row, kind):
         out.append(COURT_TA)
     elif k == "crime" or (kind or {}).get("not_guilty"):
         out.append(PRESUMPTION_TA)
+    try:
+        import norms      # owner 31 Dec: Press Council norms 2026, 39 e - the three facts every news of an abandoned baby carries
+        if norms.abandoned(text):
+            out.append(norms.ABANDONED_TA)
+    except Exception:
+        pass
     if is_suicide(text) or SUICIDE_HELP_TA in text:      # the writer's step added it when the article is a suicide news (add_helpline)
         out.append(SUICIDE_HELP_TA)
     return out

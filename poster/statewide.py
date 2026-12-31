@@ -224,7 +224,7 @@ def choose(st, c, now, items=None, ask=None):
         if i in rate and x["useful"] < int(c["useful_min"]):
             seen[x["key"]] = now.date().isoformat()
     good = [x for x in good if x["useful"] >= int(c["useful_min"])]
-    if items is None:      # owner 31 Dec: the 5 PM mail lists what was found and not posted
+    if items is None:      # owner 31 Dec: the 4 PM mail lists what was found and not posted
         pcnews.day_list("news360tn", good, now)
     good.sort(key=lambda x: (x["useful"] - 1.5 * full.get(x["kind"], 0), str(x.get("published") or "")), reverse=True)      # the day stays mixed
     return good

@@ -1,6 +1,5 @@
 """owner 31 Dec: no public article link; who comments LINK gets it as one private message (poster/linkdm.py). The caption, the first comment, the reel's voice
 (before the follow line) and its end card say so."""
-import shutil
 import json
 import re
 import sys
@@ -60,23 +59,40 @@ def test_caption_and_comment_carry_the_line_not_the_link():
     assert post.source_comment(row("நாளை மின்தடை: பகுதிகள் விவரம்")) == ""
 
 
-def test_a_child_s_case_offers_the_link_only_when_the_report_does_not_show_the_child(monkeypatch):
+def test_every_news_gives_its_link_to_who_asks(monkeypatch):
+    """owner 31 Dec, night: 'whoever asks for the link gets it, whatever the news is'; only our own public comment never leads to a child's name"""
     bad = row("போக்சோ வழக்கில் ஒருவர் கைது")
-    text = {"t": "காவல்துறையினர் ஒருவரை கைது செய்து விசாரித்து வருகின்றனர். " * 6}
     import allnews
-    monkeypatch.setattr(allnews, "article_any", lambda u: {"text": text["t"]})
+    monkeypatch.setattr(allnews, "article_any", lambda u: {"text": "மாலதி (14) என்ற சிறுமிக்கு பாலியல் தொல்லை கொடுத்தவர் கைது செய்யப்பட்டார். " * 4})
     post._ARTICLE_TEXT.clear()
-    assert post.link_ask(bad) and post.LINK_LINE in post.source_comment(bad)
-    for shown in ("பள்ளி ஆசிரியர் ஒருவர்", "சிறுமியின் சித்தப்பா", "அந்த கிராமத்தை சேர்ந்த"):
-        text["t"] = text["t"] + shown
-        post._ARTICLE_TEXT.clear()
-        assert not post.link_ask(bad), shown
-        for t in (post.source_comment(bad), post.source_comment(bad, link_shown=True), post.with_source("தலைப்பு\n#x", bad)):
-            assert LINK not in t and "📩" not in t
-        text["t"] = "காவல்துறையினர் ஒருவரை கைது செய்து விசாரித்து வருகின்றனர். " * 6
-    text["t"] = ""      # a report that cannot be read counts as one that shows the child
-    post._ARTICLE_TEXT.clear()
-    assert not post.link_ask(bad)
+    assert post.child_shown(bad) and post.link_ask(bad) and post.LINK_LINE in post.source_comment(bad)
+    public = post.source_comment(bad, link_shown=True)      # YouTube, Facebook
+    assert LINK not in public and "📩" not in public
+    for head in ("நாளை மின்தடை: பகுதிகள் விவரம்", "கடன் தொல்லையால் ஒருவர் தற்கொலை"):      # these do not offer it, but who asks gets it
+        assert not post.link_ask(row(head)) and post.link_known(row(head)) and post.link_info(row(head))["source"] == LINK
+    assert not post.link_known(row(source="")) and post.link_info(row(source="")) == {}
+
+
+def test_the_message_has_the_owner_s_form():
+    """owner 31 Dec, night: not the bare link - paper, date, link, our video, one line for this kind of news, the page"""
+    crime = post.link_info(row("நகைக்கடையில் திருட்டு: ஒருவர் கைது"))
+    assert "தினமலர்" in crime["paper"] and crime["day"].endswith("2026") and crime["line"] == post.FAIR_LINE
+    t = linkdm.words(linkdm.known(dict(crime, at="2026-12-31"), "https://www.instagram.com/reel/AbC/"), "trichy")
+    assert t.split("\n\n") == [f"📰 News Source: {crime['paper']}\n📅 Date: {crime['day']}", f"🔗 {LINK}", "🎬 News Video: https://www.instagram.com/reel/AbC/",
+                               post.FAIR_LINE, "- திருச்சி 360 (தானியங்கி பதில்)"]
+    kinds = [post.link_info(row(h))["line"] for h in ("டிஎன்பிஎஸ்சி குரூப் 4 தேர்வு: விண்ணப்பிக்கலாம்", "லாரி மோதி தொழிலாளி உயிரிழப்பு", "நகைக்கடையில் திருட்டு: ஒருவர் கைது")]
+    assert len(set(kinds)) == 3 and all(k and "\n" not in k for k in kinds)
+    court = post.link_info(row("கொலை வழக்கில் வாலிபருக்கு ஆயுள் தண்டனை"))["line"]
+    assert court and court != post.FAIR_LINE      # after a verdict 'not guilty until proven' is wrong
+    assert set(linkdm.PAGE_TA) >= set(post.LABEL)
+
+
+def test_a_message_is_never_longer_than_instagram_takes():
+    tamil = linkdm.words({"u": "https://www.dinamani.com/2026/செய்தி", "l": post.FAIR_LINE}, "salem")
+    assert "https://www.dinamani.com/2026/%E0%AE%9A" in tamil and post.FAIR_LINE in tamil      # a valid address, not cut at the first Tamil letter
+    info = {"u": "https://www.dinamani.com/" + "செய்தி-" * 38, "p": "தினமணி", "n": "31 டிசம்பர் 2026", "l": post.FAIR_LINE, "a": "https://tnpsc.gov.in", "v": "https://www.instagram.com/reel/AbC/"}
+    t = linkdm.words(info, "salem")
+    assert len(t.encode()) <= linkdm.MAX_BYTES and info["u"] in t and info["l"] not in t
 
 
 @pytest.mark.parametrize("head,card", [("கோவிலில் உண்டியல் திருட்டு", True), ("மதுபானக்கடை பூட்டை உடைத்து திருட முயற்சி", True), ("லாரி மோதி தொழிலாளி உயிரிழப்பு", True),
@@ -93,32 +109,18 @@ def test_official_site():
     assert post.official_site(row()) == ""
 
 
-def test_reel_says_it_before_the_follow_line_on_the_end_card():
+def test_the_end_card_shows_it_and_the_voice_never_says_it():
+    """owner 31 Dec, evening: 'do not say it, showing it is enough; the voice says only the follow message'"""
     import reel4
     src = (ROOT / "reel" / "reel4.py").read_text(encoding="utf-8")
-    assert "LINK" in reel4.link_box({"link_say": post.LINK_SAY}) and reel4.link_box({}) == ""
-    assert "இரங்கல்" in reel4.link_box({"link_say": "x", "mourn": True})
-    assert reel4.max_seconds({"link_say": "x"}) == reel4.max_seconds({}) + reel4.LINK_S
-    assert reel4.LINK_S == post.LINK_EXTRA_S
-    assert "end_t = round(ends[-2] + 0.12, 3)" in src
-    assert '"link_say": LINK_SAY if end_card(row) and link_ask(row) else ""' in (ROOT / "poster" / "post.py").read_text(encoding="utf-8")
-
-
-@pytest.mark.skipif(not (shutil.which("ffmpeg") and shutil.which("ffprobe")), reason="no ffmpeg on this machine")
-def test_speak_joins_the_link_line_and_the_follow_line(monkeypatch, tmp_path):
-    import subprocess
-    import reel4
-    said = []
-
-    def fake(work, spec, texts):
-        said.extend(texts)
-        for i in range(len(texts)):
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "sine=f=300:d=1", "-ar", "22050", "-ac", "1", str(work / f"line{i}.wav")], check=True)
-    monkeypatch.setattr(reel4, "_speak", fake)
-    reel4.speak(tmp_path, {"link_say": "L"}, ["a", "b", "follow"])
-    assert said == ["a", "b", "L", "follow"]
-    assert sorted(f.name for f in tmp_path.glob("line*.wav")) == ["line0.wav", "line1.wav", "line2.wav"]
-    assert 2.1 < reel4.V3.wav_dur(tmp_path / "line2.wav") < 2.4
+    assert "LINK" in reel4.link_box({"link_card": True}) and reel4.link_box({}) == ""
+    assert "இரங்கல்" in reel4.link_box({"link_card": True, "mourn": True})
+    assert reel4.max_seconds({"link_card": True}) == reel4.max_seconds({}) - reel4.LINK_HOLD_S      # the card's time never makes a reel longer than its limit
+    assert reel4.end_ask({"dm_box": True, "cat": "குற்றம்"}) == "" and reel4.end_ask({"dm_box": True, "mourn": True}) and reel4.end_ask({"cat": "குற்றம்"})      # a crime against a child: no Send line
+    assert "total = round(max(total, end_t + LINK_CARD_S), 3)" in src and reel4.LINK_CARD_S >= 4
+    code = (ROOT / "poster" / "post.py").read_text(encoding="utf-8")
+    assert '"link_card": end_card(row) and link_ask(row)' in code
+    assert "link_say" not in src + code and "LINK_SAY" not in src + code
 
 
 @pytest.mark.parametrize("t,ok", [("LINK", True), ("link please 🙏", True), ("லிங்க்", True), ("லிங்க் அனுப்புங்க", True), ("Lynk", True), ("Blinking", False),
@@ -158,6 +160,7 @@ def page(monkeypatch, tmp_path):
         monkeypatch.setattr(linkdm, "STATE", tmp_path / "state")
         monkeypatch.setattr(linkdm, "HERE", tmp_path)
         monkeypatch.setattr(linkdm, "token", lambda p: "T")
+        monkeypatch.setattr(linkdm, "not_its_turn", lambda *a: False)
         monkeypatch.setattr(linkdm.post, "ig", fake.ig)
         monkeypatch.setattr(linkdm, "send", fake.send)
         return fake
@@ -283,3 +286,25 @@ def test_the_five_minute_check_runs_it():
     y = (ROOT / ".github" / "workflows" / "post.yml").read_text(encoding="utf-8")
     assert re.search(r"python poster/linkdm\.py [a-z0-9 ]+ \|\| true", y) and "git add -f poster/linkdm_state" in y
     assert "poster/linkdm_state/*.json merge=jsonmerge" in (ROOT / ".gitattributes").read_text(encoding="utf-8")
+
+
+def test_a_post_made_by_hand_answers_too(monkeypatch, tmp_path):
+    """owner 31 Dec, evening: he posts the news of the 4 PM mail himself; the number in his first comment tells which news a LINK comment means"""
+    import daylist
+    key = daylist.key_of(LINK)
+    (tmp_path / "research_free" / "archive").mkdir(parents=True)
+    (tmp_path / "research_free" / "archive" / "day_list.json").write_text(json.dumps({key: {"u": LINK, "t": "வீட்டில் நகை திருட்டு", "p": "2026-12-31T08:00"}}), encoding="utf-8")
+    monkeypatch.setattr(linkdm, "HERE", tmp_path / "poster")
+    own = [{"username": "page360", "text": f"📰 தினமலர் ...\n\nRef: {key[:8]}"}, {"username": "viewer", "text": "LINK"}]
+    got = linkdm.by_ref(own, "page360")
+    assert got["u"] == LINK and "தினமலர்" in got["p"] and got["l"] and got["n"]
+    assert linkdm.by_ref(own[1:], "page360") == {} and linkdm.by_ref([dict(own[0], username="viewer")], "page360") == {}      # only the page's own comment counts
+
+
+def test_while_nobody_asks_the_comments_are_read_once_in_15_minutes():
+    from datetime import datetime, timedelta, timezone
+    t0 = datetime(2026, 12, 31, 6, 0, tzinfo=timezone.utc)
+    day = [t0 + timedelta(minutes=5 * i) for i in range(12 * 12)]
+    for p in ("karur", "salem", "namakkal", "trichy", "erode", "coimbatore"):
+        assert sum(not linkdm.not_its_turn(p, {}, t) for t in day) == len(day) / 3
+        assert not any(linkdm.not_its_turn(p, {"next": (t - timedelta(minutes=5)).isoformat()}, t) for t in day)      # somebody asked just now

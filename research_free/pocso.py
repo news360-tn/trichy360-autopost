@@ -366,4 +366,147 @@ def hide_areas(d):
             d[k] = walk(d[k])
     if gone:
         print("child protection: neighbourhood left out:", ", ".join(dict.fromkeys(gone)))
+    new = town_only(d)      # owner 31 Dec: the areas said in any other way, also in the headline
+    if new != d:
+        d.update(new)
+        return True
     return bool(gone)
+
+
+# ---- the town only (owner 31 Dec: a sexual offence is told with the district or big town, never the area) ----
+_NEAR = None
+_VILLAGE = r"(?:ூர்|பட்டி|பாளையம்|நகர்|நகரம்|புரம்|சத்திரம்|பேட்டை|குடி|மங்கலம்|குளம்|காடு|மேடு|குறிச்சி|பள்ளி|வலசு|கோட்டை|பாடி|சமுத்திரம்|நல்லூர்)"
+_FACILITY = re.compile(r"ஸ்டாண்ட்|நிலையம்|ரோடு|கல்லூரி|பல்கலை|பூங்கா|ஜங்ஷன்|சிப்காட்|தொழிற்பேட்டை|^(?:குகை|கணபதி|சிந்தாமணி)$")      # not a neighbourhood's own name, or a common word / a person's name too
+_STATION = r"(?=(?:அனைத்து\s+)?(?:மகளிர்\s+)?(?:காவல்|போலீ))"
+
+
+def _near_towns():
+    """area -> (its town, the districts where the same name is a town); and the names of all towns"""
+    global _NEAR
+    if _NEAR is None:
+        import json
+        from pathlib import Path
+        areas, towns, city = {}, {}, {}
+        try:
+            for key, dist in json.loads((Path(__file__).resolve().parent / "towns.json").read_text(encoding="utf-8"))["districts"].items():
+                city[key] = dist["towns"][0]["ta"]
+                for t in dist["towns"]:
+                    for n in [t["ta"], *t.get("alias", [])]:
+                        towns.setdefault(n, []).append(key)
+                    for n in t.get("near", []):
+                        areas.setdefault(n, []).append(t["ta"])
+        except Exception as e:
+            print("towns.json not read for the child-protection rule:", str(e)[:100])
+        _NEAR = areas, towns, city
+    return _NEAR
+
+
+def _stem(name):
+    """a regex for the name with any Tamil case ending: சூரமங்கலம் -> சூரமங்கலம் / சூரமங்கலத்தில்"""
+    n = re.escape(name)
+    if name.endswith("ம்"):
+        return re.escape(name[:-2]) + rf"(?:ம்|த்[{_TA}]+)"
+    if name.endswith("டு"):
+        return re.escape(name[:-1]) + rf"(?:ு|்ட[{_TA}]+)"
+    if name.endswith("்"):
+        return re.escape(name[:-1]) + rf"(?:்|[ா-ௌ][{_TA}]*)"
+    return n + rf"[{_TA}]*"
+
+
+def town_in(town):
+    """சேலம் -> சேலத்தில், ஈரோடு -> ஈரோட்டில், கோவை -> கோவையில், நாமக்கல் -> நாமக்கல்லில், கரூர் -> கரூரில்"""
+    if town.endswith("ம்"):
+        return town[:-2] + "த்தில்"
+    if town.endswith("டு"):
+        return town[:-1] + "்டில்"
+    if town.endswith("ல்"):
+        return town + "லில்"
+    if town.endswith("்"):
+        return town[:-1] + "ில்"
+    return town + "யில்"
+
+
+def _told_areas(text):
+    """[(area, its town)] of the small areas a text tells; a name that is a town elsewhere counts only when its city is told and not the other one"""
+    areas, towns, city = _near_towns()
+    out = []
+    for n, of in areas.items():
+        if _FACILITY.search(n) or n.split()[0][:3] not in text or not re.search(rf"(?<![{_TA}.]){_stem(n)}", text):
+            continue
+        told = [t for t in of if not t.startswith(n) and re.search(rf"(?<![{_TA}]){_stem(t)}", text)]
+        if not told:      # the same village name exists in several districts: only next to its own town
+            continue
+        if n in towns and (any(city[k] in text and city[k] not in told for k in towns[n])):
+            continue
+        out.append((n, told[0]))
+    return sorted(out, key=lambda x: -len(x[0]))
+
+
+def _sexual_story(d):
+    """the story itself is about a sexual offence (not a speech or a yearly count that names one)"""
+    head = " ".join(str(d.get(k) or "") for k in ("tamil_headline", "headline_ta"))
+    if _EVENT.search(head) and not _INCIDENT.search(head):
+        return False
+    first = head + " " + str(d.get("reel_script") or "")[:220]
+    return bool(LAW.search(first) or (SEXUAL.search(first) and (CHILD.search(first) or ADULT_SEXUAL.search(first))))
+
+
+def _town_text(s, areas):
+    """one text with every small area told as its town"""
+    cities = {t for _, t in areas} | set(_near_towns()[2].values())
+    any_city = "|".join(sorted(map(re.escape, cities), key=len, reverse=True))
+    known = _near_towns()[1]
+
+    def village(m):      # "சேலம் கருப்பூரில்": an area that is on no list, told right after its city
+        return m.group(0) if m.group(2) + m.group(3) in known or m.group(2) + "்" in known else town_in(m.group(1)) + m.group(4)
+    s = re.sub(rf"(?<![{_TA}])({any_city})\s+(?!மாவட்ட|மாநகர|அருகே)([{_TA}.]{{2,}}?)()ில்((?=\s))", lambda m: (
+        village(m) if re.search(_VILLAGE + "$", m.group(2) + "்") or re.search(_VILLAGE + "$", re.sub("த்த$", "ம்", m.group(2))) else m.group(0)), s)
+    s = re.sub(rf"(?<![{_TA}])({any_city})\s+[{_TA}.]*{_VILLAGE}(?=\s*:)", lambda m: m.group(1), s)
+    for a, town in areas:
+        w, t = rf"(?<![{_TA}.#]){_stem(a)}", re.escape(town)
+        s = re.sub(rf"#{re.escape(a)}(?![{_TA}])\s*", "", s)
+        s = re.sub(rf"{w}\s+{_STATION}", "", s)
+        s = re.sub(rf"(?<![{_TA}])({t}|{_stem(town)})[\s,]+{w}\s+(?:பகுதியில்\s+உள்ள|பகுதியில்|பகுதியைச்\s+சேர்ந்த)", town_in(town), s)
+        s = re.sub(rf"(^|[\n\"]\s*|[.!?]\s+){w}\s+பகுதியில்(?:\s+உள்ள)?(?=\s)", lambda m: m.group(1) + town_in(town), s)
+        s = re.sub(rf"{w}\s+(?:பகுதி(?:யில்\s+உள்ள|யில்|யைச்\s+சேர்ந்த)|(?:என்ற\s+)?இடத்தில்(?:\s+உள்ள)?)\s+", "", s)
+        s = re.sub(rf"(?<![{_TA}])(?:{t}\s+)?{w}(?=\s+(?:அருகே|அருகில்))", town, s)
+        s = re.sub(rf"(?<![{_TA}])(?:{t}\s+)?(?<![{_TA}.#]){_stem(a)}(?:ச்)?\s+சேர்ந்த\s+", "", s)
+        s = re.sub(rf"(?<![{_TA}])(?:{t}|{_stem(town)})[\s,]+{w}(?<=ில்)", town_in(town), s)
+        s = re.sub(rf"{w}(?<=ில்)", town_in(town), s)
+        s = re.sub(rf"(?<![{_TA}])({t})[\s,]+(?<![{_TA}.#]){re.escape(a)}(?![{_TA}])", r"\1", s)
+        s = re.sub(rf"(?<![{_TA}.#]){re.escape(a)}(?![{_TA}])", town, s)
+    for c in cities:      # the town once, not twice in a row
+        s = re.sub(rf"(?<![{_TA}]){re.escape(c)}\s*,\s*(?={re.escape(c)}(?![{_TA}]))", "", s)
+        s = re.sub(rf"(?<![{_TA}]){re.escape(c)}\s+(?:மா)?நகரம்\s+(?={re.escape(town_in(c))})", "", s)
+        s = re.sub(rf"{re.escape(town_in(c))}(\s+{re.escape(town_in(c))})+", town_in(c), s)
+        s = re.sub(rf"(?<![{_TA}]){re.escape(c)}\s+{re.escape(town_in(c))}", town_in(c), s)
+    return s
+
+
+def town_only(story):
+    """a copy of a sexual-offence story that tells only the town: the areas of the city, the area of the women's police station and an unlisted
+    area said right after the city go out of the headline, the voice, the caption and the cards; any other story comes back as it is"""
+    try:
+        if not _sexual_story(story):
+            return story
+        spec = story.get("slides_spec")
+        whole = " ".join(str(story.get(k) or "") for k in ("tamil_headline", "headline_ta", "reel_script", "caption")) + " " + (
+            " ".join(_strings(spec)) if isinstance(spec, (dict, list)) else str(spec or ""))
+        areas = _told_areas(whole)
+
+        def walk(x):
+            if isinstance(x, str):
+                return _town_text(x, areas)
+            if isinstance(x, list):
+                return [walk(v) for v in x]
+            if isinstance(x, dict):
+                return {k: walk(v) for k, v in x.items()}
+            return x
+        out = dict(story)
+        for k in ("tamil_headline", "headline_ta", "reel_script", "caption", "slides_spec"):
+            if out.get(k):
+                out[k] = walk(out[k])
+        return out
+    except Exception as e:
+        print("town-only repair skipped:", str(e)[:100])
+        return story

@@ -1,4 +1,4 @@
-"""owner 31 Dec: every news of the district found in a round is remembered here (headline, link, paper), also the ones that are not written. The 5 PM e-mail
+"""owner 31 Dec: every news of the district found in a round is remembered here (headline, link, paper), also the ones that are not written. The 4 PM e-mail
 (news360 poster/evening.py) lists the ones that were not posted, so that the owner can make them by hand. Kept 3 days; never raises.
 Same file on all 7 pages."""
 import datetime

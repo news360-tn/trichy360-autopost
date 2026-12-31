@@ -99,7 +99,8 @@ FIXABLE_HOLDS = ("held: fact-check problems", "held: voice script too short", "h
                  "known issue english_in_voice", "known issue guilt_word_before_verdict",
                  # owner 29 Dec: a story that names a child or tells an accused person's street is written again without it, not lost
                  "known issue accused_home_street", "held: Child named", "known issue suicide_method",
-                 "known issue person_named_in_crime")      # owner 31 Dec
+                 "known issue person_named_in_crime",      # owner 31 Dec
+                 "known issue confession_told", "known issue cruel_detail", "known issue mental_person_named")      # owner 31 Dec: research_free/norms.py
 HOLD_ADVICE = {
     "known issue english_in_voice": ("Every English word, abbreviation and acronym in reel_script (for example ESI, UKT, VOC, EB, TNEB) must be "
                                      "written in Tamil letters as it is spoken (இ.எஸ்.ஐ, இ.பி) or replaced by its Tamil meaning; no Latin letters in the voice script."),
@@ -114,6 +115,11 @@ HOLD_ADVICE = {
                                           "kind of work (டிரைவர் ஒருவர்), and for the victim the role (கடை உரிமையாளர், மூதாட்டி, பாதிக்கப்பட்டவர்), so that the two are never mixed up; what they are said "
                                           "to have done as the police say it (... செய்ததாக). Keep everything else: what happened, the place of the crime, when, how much, the arrest, the case. Officers, "
                                           "politicians, police and court may be named."),
+    "known issue confession_told": ("Leave out everything the arrested person is said to have told the police (வாக்குமூலம், ஒப்புக்கொண்டார், how, why, what the person thought or watched), also "
+                                    "in the headline. Tell only the event, the arrest, the court's step and that the police are investigating."),
+    "known issue cruel_detail": ("Leave out how a body was cut, strangled, burnt or found, also in the headline: write only கொலை செய்யப்பட்டார், தாக்கப்பட்டார், உயிரிழந்தார் or சடலம் மீட்பு, with the "
+                                 "place, the time and what the police did."),
+    "known issue mental_person_named": ("The article calls a person mentally ill: never name this person or a relative anywhere; say ஒருவர் and the town only."),
     "held: Child named": ("Never tell the name of anyone under 18 in this news (victim, accused, witness or relative): say only சிறுவன், சிறுமி, மாணவர், "
                           "மாணவி or குழந்தை, with the age when the article gives it."),
     "held: location is only the district": ("location and slides_spec.loc must name the town / village / area that the article names for this "

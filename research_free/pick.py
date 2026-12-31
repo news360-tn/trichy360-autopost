@@ -761,7 +761,7 @@ def cmd_collect():
         pool[it["id"]] = dict(it, listed_at=t_end.isoformat())
     items = new + left
     import daylist
-    daylist.add(new)      # owner 31 Dec: the 5 PM mail lists what was found and not posted
+    daylist.add(new)      # owner 31 Dec: the 4 PM mail lists what was found and not posted
     log(f"list: {len(new)} new + {len(left)} earlier news not posted yet")
     late = [x for x in new if x.get("late_listed")]
     for i, it in enumerate(items, 1):
