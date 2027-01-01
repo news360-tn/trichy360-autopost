@@ -1,18 +1,16 @@
-17:27:40 SKIP RN-772 not this district's news (its place is in another district: தஞ்சாவூர்)
-17:27:40 SKIP RN-797 duplicate of RN-661
-17:27:40 SKIP RN-802 not this district's news (the news names no place of ours)
-17:27:40 story catch-up off (test run or post_stories false)
-17:27:42   youtube upload: trichy: no new news reel to upload
-17:27:42 5 stories in the queue, ready to post: 2
-17:27:42   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
-17:27:42    RN-772 review= 'Auto' images= 11 spec= 725 pages= ['trichy'] links= '' '' age_h= 50.0 ready= False set_started= True
-17:27:42    RN-797 review= 'Auto' images= 98 spec= 615 pages= ['trichy'] links= '' '' age_h= 12.8 ready= False set_started= True
-17:27:42    RN-802 review= 'Auto' images= 292 spec= 715 pages= ['trichy'] links= '' '' age_h= 4.8 ready= False set_started= True
-17:27:42    RN-803 review= 'Auto' images= 292 spec= 838 pages= ['trichy'] links= '' '' age_h= 0.8 ready= True set_started= True
-17:27:42    RN-804 review= 'Auto' images= 292 spec= 695 pages= ['trichy'] links= '' '' age_h= 0.8 ready= True set_started= True
-17:27:42 Instagram had a temporary error - posting again after 15 minutes on trichy - paused until 2027-01-01T11:58 UTC
-17:27:42 Instagram 24-hour limit reached for ['trichy'] - their stories wait (nothing is dropped)
-17:27:43 instagram duplicate check trichy: 50 recent posts read
-17:27:43    RN-804 waits: Instagram's 24-hour post limit is (almost) used on ['trichy']
-17:27:43    RN-803 waits: Instagram's 24-hour post limit is (almost) used on ['trichy']
-17:27:43 nothing new to post now - the ready news is already on Instagram or waits for a limit
+17:32:32 SKIP RN-772 not this district's news (its place is in another district: தஞ்சாவூர்)
+17:32:32 SKIP RN-797 duplicate of RN-661
+17:32:33 SKIP RN-802 not this district's news (the news names no place of ours)
+17:32:33 story catch-up off (test run or post_stories false)
+17:32:35   youtube upload: trichy: no new news reel to upload
+17:32:35 5 stories in the queue, ready to post: 2
+17:32:35   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
+17:32:35    RN-772 review= 'Auto' images= 11 spec= 725 pages= ['trichy'] links= '' '' age_h= 50.1 ready= False set_started= True
+17:32:35    RN-797 review= 'Auto' images= 98 spec= 615 pages= ['trichy'] links= '' '' age_h= 12.9 ready= False set_started= True
+17:32:35    RN-802 review= 'Auto' images= 292 spec= 715 pages= ['trichy'] links= '' '' age_h= 4.9 ready= False set_started= True
+17:32:35    RN-803 review= 'Auto' images= 292 spec= 838 pages= ['trichy'] links= '' '' age_h= 0.9 ready= True set_started= True
+17:32:35    RN-804 review= 'Auto' images= 292 spec= 695 pages= ['trichy'] links= '' '' age_h= 0.9 ready= True set_started= True
+17:32:37 publishing quota trichy: 10/50
+17:32:39 instagram duplicate check trichy: 50 recent posts read
+17:32:39    RN-803 waits for the 15-minute gap after the last post on ['trichy']
+17:32:39 prebuilding ahead of the set start: ['RN-803']
