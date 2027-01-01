@@ -55,7 +55,8 @@
    "score": 9.7,
    "power_cut": false,
    "suicide": false,
-   "listed_at": "2027-01-01T12:33:38.553170+05:30"
+   "listed_at": "2027-01-01T12:33:38.553170+05:30",
+   "picked_at": "2027-01-01T12:35:53.858507+05:30"
   },
   "C36d0ce1": {
    "id": "C36d0ce1",
@@ -68,7 +69,8 @@
    "score": 6.3,
    "power_cut": false,
    "suicide": false,
-   "listed_at": "2027-01-01T12:33:38.553170+05:30"
+   "listed_at": "2027-01-01T12:33:38.553170+05:30",
+   "picked_at": "2027-01-01T12:35:53.858504+05:30"
   }
  },
  "rounds": {
@@ -743,8 +745,23 @@
    ],
    "sent": false,
    "deadline": "2027-01-01T13:33:38.553170+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 2 of 2 by insights",
+    "ids": [
+     "C36d0ce1",
+     "Cf4a247c"
+    ],
+    "topics": {
+     "C36d0ce1": "civic",
+     "Cf4a247c": "other"
+    },
+    "at": "2027-01-01T12:35:53.858431+05:30",
+    "crime": 0
+   },
+   "written": [
+    "C36d0ce1",
+    "Cf4a247c"
+   ]
   }
  },
  "retry": {
