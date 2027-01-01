@@ -1,12 +1,22 @@
-00:32:31 SKIP RN-772 not this district's news (its place is in another district: தஞ்சாவூர்)
-00:32:31 SKIP RN-797 stale: published 31 Dec, older than yesterday
-00:32:31 SKIP RN-802 not this district's news (the news names no place of ours)
-00:32:32 SKIP RN-806 not this district's news (its place is in another district: சென்னை)
-00:32:32 story catch-up off (test run or post_stories false)
-00:32:34   youtube upload: trichy: waits (outside the upload hours)
-00:32:34 4 stories in the queue, ready to post: 0
-00:32:34   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
-00:32:34    RN-772 review= 'Auto' images= 11 spec= 725 pages= ['trichy'] links= '' '' age_h= 57.1 ready= False set_started= True
-00:32:34    RN-797 review= 'Auto' images= 98 spec= 615 pages= ['trichy'] links= '' '' age_h= 19.9 ready= False set_started= True
-00:32:34    RN-802 review= 'Auto' images= 292 spec= 715 pages= ['trichy'] links= '' '' age_h= 11.9 ready= False set_started= True
-00:32:34    RN-806 review= 'Auto' images= 292 spec= 523 pages= ['trichy'] links= '' '' age_h= 3.9 ready= False set_started= True
+picture library: the private copy is used
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
+opening check: th_court_4.jpg 85, th_court_2.jpg 70, th_court_3.jpg 80, th_court_1.jpg 80
+00:39:13 automatic images queued: RN-810 1
+00:39:16 SKIP RN-772 not this district's news (its place is in another district: தஞ்சாவூர்)
+00:39:16 SKIP RN-797 stale: published 31 Dec, older than yesterday
+00:39:16 SKIP RN-802 not this district's news (the news names no place of ours)
+00:39:16 SKIP RN-806 not this district's news (its place is in another district: சென்னை)
+00:39:16 story catch-up off (test run or post_stories false)
+00:39:18   youtube upload: trichy: waits (outside the upload hours)
+00:39:18 6 stories in the queue, ready to post: 2
+00:39:18   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
+00:39:18    RN-772 review= 'Auto' images= 11 spec= 725 pages= ['trichy'] links= '' '' age_h= 57.2 ready= False set_started= True
+00:39:18    RN-797 review= 'Auto' images= 98 spec= 615 pages= ['trichy'] links= '' '' age_h= 20.0 ready= False set_started= True
+00:39:18    RN-802 review= 'Auto' images= 292 spec= 715 pages= ['trichy'] links= '' '' age_h= 12.0 ready= False set_started= True
+00:39:18    RN-806 review= 'Auto' images= 292 spec= 523 pages= ['trichy'] links= '' '' age_h= 4.0 ready= False set_started= True
+00:39:18    RN-809 review= 'Auto' images= 292 spec= 699 pages= ['trichy'] links= '' '' age_h= 0.0 ready= True set_started= True
+00:39:18    RN-810 review= 'Auto' images= 98 spec= 723 pages= ['trichy'] links= '' '' age_h= 0.0 ready= True set_started= True
+00:39:19 publishing quota trichy: 14/50
+00:39:20 instagram duplicate check trichy: 50 recent posts read
+00:39:20    RN-810 waits for the 15-minute gap after the last post on ['trichy']
+00:39:20 prebuilding ahead of the set start: ['RN-810']
