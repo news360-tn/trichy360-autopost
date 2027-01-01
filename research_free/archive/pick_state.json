@@ -82,7 +82,8 @@
    "power_cut": false,
    "suicide": false,
    "listed_at": "2027-01-01T16:33:57.157414+05:30",
-   "picked_at": "2027-01-01T20:37:20.996166+05:30"
+   "picked_at": "2027-01-01T20:37:20.996166+05:30",
+   "refused": "not filed: duplicate after write"
   },
   "Cd4fa982": {
    "id": "Cd4fa982",
@@ -151,7 +152,8 @@
     "https://www.dinamalar.com/news/tamil-nadu-news/4419450/police-chase-away-youths-on-new-year-s-eve"
    ],
    "listed_at": "2027-01-01T20:33:47.152874+05:30",
-   "picked_at": "2027-01-01T20:37:20.996173+05:30"
+   "picked_at": "2027-01-01T20:37:20.996173+05:30",
+   "posted": true
   },
   "C3280ad4": {
    "id": "C3280ad4",
@@ -164,7 +166,8 @@
    "score": 4.7,
    "power_cut": false,
    "suicide": false,
-   "listed_at": "2027-01-01T20:33:47.152874+05:30"
+   "listed_at": "2027-01-01T20:33:47.152874+05:30",
+   "posted": true
   }
  },
  "rounds": {
@@ -860,7 +863,10 @@
    "written": [
     "C30397aa",
     "C3a283f6"
-   ]
+   ],
+   "refused": {
+    "C30397aa": "not filed: duplicate after write"
+   }
   }
  },
  "retry": {
