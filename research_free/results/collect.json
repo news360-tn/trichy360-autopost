@@ -4,162 +4,156 @@
   "instagram check: 46 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
   "manual link added (reserve): https://www.dailythanthi.com/devotional/margazhi-pavai-nonbu-day-17-at-the-andal-shrine-in-srirangam",
-  "manual link added (reserve): https://www.maalaimalar.com/news/tamilnadu/malaysian-flight-returns-to-trichy-after-bird-strike-mid-air",
   "manual link added (reserve): https://www.thanthitv.com/%E0%AE%9A%E0%AE%AE%E0%AF%80%E0%AE%AA%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%BF%E0%AE%AF-%E0%AE%9A%E0%AF%86%E0%AE%AF%E0%AF%8D%E0%AE%A4%E0%AE%BF%E0%AE%95%E0%AE%B3%E0%AF%8D/live-trichy-east-temple-crowd-2",
-  "manual link added: https://www.thanthitv.com/news/tamilnadu/trichy-sri-ranganatha-swamy-temple-devotees-flock-to-the-bhooloka-vaikuntam-on-the-first-day-of-2027",
-  "manual link added: https://www.maalaimalar.com/news/tamilnadu/rs-50-lakh-swindled-from-2-people-including-an-engineer-in-an-online-scam-in-trichy",
+  "manual link added (reserve): https://www.maalaimalar.com/news/tamilnadu/malaysian-flight-returns-to-trichy-after-bird-strike-mid-air",
+  "manual link added: https://www.dinamalar.com/news/tamil-nadu-district-news-trichirappalli/plane-makes-emergency-landing-after-bird-hit/4419503",
+  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/high-court-orders-release-of-mother-of-three-children-in-camp/4419578",
   "candidate filter: collected=5",
   "to write: 5 Trichy district candidates (max 2 stories)",
   "round: top 2 of 5 candidates",
   "candidates waiting: 5 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.maalaimalar.com/news/tamilnadu/rs-50-lakh-swindl",
-  "try (N) manual=True: https://www.thanthitv.com/news/tamilnadu/trichy-sri-ranganat",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
-  "posting job started at once",
+  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/high-court-or",
+  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-district-news-tric",
   "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
-  "candidate loop ended: left 3, tried={'N': 2}, done={'N': 2}, time left 76 min",
+  "posting job started at once",
+  "auto images: 0 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
+  "candidate loop ended: left 3, tried={'N': 2}, done={'N': 2}, time left 77 min",
   "filed: 2 Trichy district stories (target 2), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":3,\"updated\":2}"
+  "All News sheet: {\"ok\":true,\"added\":2,\"updated\":3}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3.6-flash (30s)",
+  "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "ok gemini/gemini-3.6-flash (28s)",
   "ok gemini/gemini-3.1-flash-lite (1s)",
   "ok gemini/gemini-3.1-flash-lite (0s)",
-  "fail gemini/gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing h",
-  "ok gemini/gemini-3.5-flash-lite (1s)",
-  "ok gemini/gemini-3.6-flash (37s)",
-  "ok gemini/gemini-3.5-flash-lite (4s)",
-  "fail gemini/gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing h",
-  "ok groq/openai/gpt-oss-120b (2s)",
-  "ok gemini/gemini-3.6-flash (35s)",
-  "ok gemini/gemini-3.6-flash (30s)",
+  "ok gemini/gemini-3.6-flash (31s)",
+  "ok gemini/gemini-3.1-flash-lite (1s)",
+  "ok gemini/gemini-3.1-flash-lite (1s)",
+  "ok gemini/gemini-3.1-flash-lite (0s)",
+  "ok gemini/gemini-3.1-flash-lite (1s)",
+  "ok gemini/gemini-3.1-flash-lite (1s)",
+  "ok gemini/gemini-3.1-flash-lite (2s)",
+  "ok gemini/gemini-3.6-flash (12s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
-  "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7",
-  "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
-  "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_genera",
-  "ok gemini/gemini-3.6-flash (19s)",
-  "ok gemini/gemini-3.6-flash (22s)"
+  "ok gemini/gemini-3.6-flash (23s)"
  ],
  "stories": [
   {
-   "tamil_headline": "ஸ்ரீரங்கம் ரங்கநாதர் கோவிலில் ஆங்கில புத்தாண்டு தரிசனம்: 4 மணி நேரம் காத்திருந்து பக்தர்கள் சாமி தரிசனம்",
-   "english_headline": "Devotees throng Srirangam Ranganathaswamy Temple on New Year's Day; wait for 4 hours for darshan in Trichy",
-   "category": "Temples & Events",
-   "location": "Srirangam, Trichy district",
-   "importance": "Medium",
-   "scope": "local",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "கோவில் தரிசனம்",
-    "loc": "ஸ்ரீரங்கம்",
-    "hl1": "ஸ்ரீரங்கத்தில் பக்தர்கள் கூட்டம்",
-    "hl2": "4 மணி நேரம் காத்திருந்து தரிசனம்",
-    "slides": [
-     {
-      "title": "ஆங்கில புத்தாண்டு",
-      "lines": [
-       "வருடத்தின் முதல் நாளான <b>ஜனவரி 1</b>",
-       "ஸ்ரீரங்கம் <b>ரங்கநாதசுவாமி</b> கோவில்",
-       "பூலோக வைகுண்டத்தில் குவிந்த பக்தர்கள்"
-      ]
-     },
-     {
-      "title": "4 மணி நேர",
-      "lines": [
-       "சாமி தரிசனம் செய்ய <b>4 மணி நேரம்</b> காத்திருப்பு",
-       "நீண்ட வரிசையில் காத்திருந்த பக்தர்கள்",
-       "சிறப்பு வழிபாடுகள் நடைபெறுகின்றன"
-      ]
-     },
-     {
-      "title": "பக்தர்கள் வருகை",
-      "lines": [
-       "திருச்சி மற்றும் பல்வேறு மாவட்டங்களில் இருந்து வருகை",
-       "ஸ்ரீரங்கத்தில் தொடர்ந்து அதிகரிக்கும் பக்தர்கள் கூட்டம்"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "ஸ்ரீரங்கம் ரங்கநாதசுவாமி கோவிலில் ஆங்கில புத்தாண்டை முன்னிட்டு பக்தர்கள் 4 மணி நேரம் காத்திருந்து சாமி தரிசனம் செய்தனர். வருடத்தின் முதல் நாளான ஜனவரி 1ஆம் தேதி பூலோக வைகுண்டத்தில் ஏராளமான பக்தர்கள் குவிந்தனர். சாமி தரிசனம் செய்யக் காலை முதலே பக்தர்கள் நீண்ட வரிசையில் காத்திருந்தனர். சுமார் 4 மணி நேரம் காத்திருந்து ரங்கநாதரை தரிசித்தனர். திருச்சி மற்றும் பல்வேறு மாவட்டங்களில் இருந்தும் திரளான பக்தர்கள் வந்திருந்தனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🙏 ஸ்ரீரங்கம் கோவிலில் புத்தாண்டு தரிசனம்: 4 மணி நேரம் காத்திருந்து பக்தர்கள் சாமி தரிசனம்\n📍 இடம்: ஸ்ரீரங்கம் ரங்கநாதசுவாமி கோவில், திருச்சி\n🗓️ நாள்: 1 ஜனவரி 2027 (ஆங்கில புத்தாண்டு)\n\n📰 முழு விவரம்:\nவருடத்தின் முதல் நாளான ஜனவரி 1ஆம் தேதி ஸ்ரீரங்கம் ஸ்ரீ ரங்கநாதசுவாமி கோவிலில் ஏராளமான பக்தர்கள் குவிந்தனர். பூலோக வைகுண்டம் என்று போற்றப்படும் ஸ்ரீரங்கம் கோவிலில் சுவாமி தரிசனம் செய்யக் காலை முதலே நீண்ட வரிசையில் பக்தர்கள் காத்திருந்தனர். சுமார் 4 மணி நேரம் வரிசையில் காத்திருந்து பக்தர்கள் சாமி தரிசனம் செய்தனர். திருச்சி மற்றும் பல்வேறு பகுதிகளில் இருந்து திரளான பக்தர்கள் வந்திருந்தனர்.\n\n⏳ தரிசன நேரம்: சுமார் 4 மணி நேரம் காத்திருப்பு\nSrirangam temple New Year darshan 2027 | Trichy news\n📍 ஸ்ரீரங்கம், திருச்சி மாவட்டம் | 01 ஜனவரி 2027\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Srirangam #SriRanganathaswamy #திருச்சி",
-   "prompts": "Devotees in traditional South Indian attire queue up along the stone-pillared hall of the Srirangam Ranganathaswamy Temple for New Year's Day darshan. The scene takes place within the historic granite courtyard of the Srirangam temple complex in Trichy, framed by massive carved stone pillars. Dozens of men in white dhotis and women in colourful silk sarees wait patiently between steel queue barricades, photographed from behind and at a distance. Worshippers hold brass plates arranged with yellow marigold garlands, coconuts, and lotus blooms. Warm early morning sunshine filters through the open stone colonnade, casting soft shadows across the smooth stone pavement under a clear sky. Rich natural colours of orange flowers, magenta sarees, and warm gray granite create a vibrant, auspicious mood. Professional DSLR photo, 35 mm lens, eye level, capturing the long queue centrally. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA detailed close-up shot of traditional temple offerings arranged on polished brass plates placed near metal queue railings inside the Srirangam temple. The foreground features fresh yellow marigold garlands, fragrant jasmine strands, whole coconuts, and glowing brass oil lamps. In the soft-focus background, the base of an ancient carved granite pillar and queue barricades are visible. The hands of devotees wearing traditional silk borders appear briefly in frame without showing any faces. Bright mid-morning natural sunlight reflects brightly off the metallic brass and colorful petals. Rich tones of gold, deep red, and natural stone give the image a serene and respectful atmosphere. Professional DSLR photo, 35 mm lens, close-up framing with sharp detail on the flower garlands and shiny brass plates centered. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle shot of the towering gopuram of the Srirangam Ranganathaswamy Temple with hundreds of devotees gathered in the open courtyard on New Year's Day. The massive multi-tiered temple tower stands tall against a clear deep-blue morning sky. A dense throng of worshippers in colourful traditional clothing walks through designated queue lanes between wooden barricades, seen from behind and far away. The broad paved stone entryway of the temple complex in Srirangam is filled with light, while distant palm tops frame the background. The morning sunlight shines bright, highlighting the warm ochre tones of the temple architecture and the vivid attire of the crowd. The mood is grand, peaceful, and celebratory. Professional DSLR photo, 35 mm lens, slightly high angle framing the central gopuram and the crowd below. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.thanthitv.com/news/tamilnadu/trichy-sri-ranganatha-swamy-temple-devotees-flock-to-the-bhooloka-vaikuntam-on-the-first-day-of-2027",
-   "published": "",
-   "verification": "DRAFT (gemini/gemini-3.6-flash) - NOT CLEAN, held from posting - problems: sentence 1 (one-line story) has 14 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences",
-   "note": "free-model draft gemini/gemini-3.6-flash, 1 attempt(s), 1 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20270101/df094f64b4e8f9e0.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20270101/09cf681623c64753.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20270101/26caca8dc3476509.jpg#ai"
-   ]
-  },
-  {
-   "tamil_headline": "திருச்சியில் என்ஜினீயர் உட்பட 2 பேரிடம் ரூ.50 லட்சம் ஆன்லைன் மோசடி: சைபர் கிரைம் போலீசார் விசாரணை",
-   "english_headline": "Online fraud of Rs 50 lakh from two persons including marine engineer in Trichy: Cyber Crime police register cases",
-   "category": "Crime & Safety",
-   "location": "திருச்சி",
+   "tamil_headline": "திருச்சி: 146 பயணிகளுடன் மலேசிய விமானத்தில் பறவை மோதல் - திருச்சியில் அவசர தரையிறக்கம்",
+   "english_headline": "Bird strike forces Malaysia-bound AirAsia flight with 146 passengers to make emergency landing in Trichy",
+   "category": "Roads & Transport",
+   "location": "Trichy airport, Trichy district",
    "importance": "High",
    "scope": "district",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "ஆன்லைன் மோசடி",
-    "loc": "திருச்சி",
-    "hl1": "திருச்சியில் ரூ.50 லட்சம் மோசடி",
-    "hl2": "2 பேரிடம் ஆன்லைன் திருட்டு",
+    "cat": "விமான செய்தி",
+    "loc": "திருச்சி விமான நிலையம்",
+    "hl1": "திருச்சியில் விமானம் அவசர தரையிறக்கம்",
+    "hl2": "பறவை மோதியதால் அவசர தரையிறக்கம்",
     "slides": [
      {
-      "title": "என்ஜினீயரிடம்",
+      "title": "என்ன நடந்தது?",
       "lines": [
-       "டெலிகிராம் குழுவில் சேர்க்கப்பட்ட <b>மரைன் என்ஜினீயர்</b>",
-       "வர்த்தக செயலி மூலம் <b>ரூ.48.40 லட்சம்</b> முதலீடு",
-       "பணத்தை திரும்ப பெற முடியாமல் ஏமாற்றம்"
+       "திருச்சியில் இருந்து மலேஷியா சென்ற <b>ஏர் ஏசியா</b> விமானம்",
+       "டிசம்பர் 31 நள்ளிரவு <b>12:15 மணிக்கு</b> புறப்பட்டது",
+       "<b>146 பயணிகள்</b> பயணம் செய்தனர்"
       ]
      },
      {
-      "title": "செல்போன் ஹேக்",
+      "title": "பறவை மோதல்",
       "lines": [
-       "தென்னூர்வாசி முகநூல் இணைப்பைத் தொட்டதால் போன் ஹேக்",
-       "வங்கிக் கணக்கிலிருந்து <b>ரூ.5.41 லட்சம்</b> திருட்டு",
-       "6 பரிவர்த்தனைகள் மூலம் பணம் பறிப்பு"
+       "விமானம் மேலே எழும்பிய போது <b>பறவை மோதியது</b>",
+       "தொழில்நுட்ப கோளாறு ஏற்பட்டதை விமானி அறிந்தார்",
+       "திருச்சியை சுற்றி <b>1 மணி நேரம்</b> பறந்தது"
       ]
      },
      {
-      "title": "போலீசார் விசாரணை",
+      "title": "அவசர தரையிறக்கம்",
       "lines": [
-       "பாதிக்கப்பட்ட இருவரும் சைபர் கிரைமில் புகார்",
-       "மாநகர சைபர் கிரைம் போலீசார் வழக்குப்பதிவு",
-       "தேவையற்ற ஆன்லைன் லிங்குகளைத் தொட வேண்டாம்"
+       "இரவு <b>1:20 மணிக்கு</b> திருச்சியில் அவசரமாக தரையிறங்கியது",
+       "கோளாறு சரிசெய்யப்பட்டு மீண்டும் புறப்படும் என அறிவிப்பு"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சியில் என்ஜினீயர் உட்பட 2 பேரிடம் ரூ.50 லட்சம் ஆன்லைன் மோசடி நடந்துள்ளது. இதில், ஓய்வுபெற்ற மரைன் என்ஜினீயர் டெலிகிராம் குழு மூலம் ரூ.48.40 லட்சம் முதலீடு செய்து ஏமாந்துள்ளார். இந்நிலையில், தென்னூரைச் சேர்ந்த மற்றொருவர் முகநூல் இணைப்பைத் தொட்டதால் செல்போன் ஹேக் செய்யப்பட்டு, அவரது கணக்கிலிருந்து ரூ.5.41 லட்சம் திருடப்பட்டுள்ளது. இதையடுத்து, திருச்சி மாநகர சைபர் கிரைம் போலீசார் வழக்குப்பதிவு செய்து விசாரணை நடத்தி வருகின்றனர். தேவையற்ற ஆன்லைன் இணைப்புகளைத் தொட வேண்டாம் என போலீசார் எச்சரித்துள்ளனர். இந்த மோசடி பற்றி உங்கள் குடும்பத்தினர் அனைவருக்கும் எச்சரிக்கையாக அனுப்புங்கள். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "⚡ திருச்சியில் என்ஜினீயர் உட்பட 2 பேரிடம் ரூ.50 லட்சம் ஆன்லைன் மோசடி - சைபர் கிரைம் போலீசார் விசாரணை\n📍 இடம்: திருச்சி\n🗓️ நாள்: 1 ஜனவரி 2027\n👮 நடவடிக்கை: திருச்சி மாநகர சைபர் கிரைம் போலீசார் வழக்குப்பதிவு\nℹ️ மக்கள் கவனத்திற்கு: தெரியாத டெலிகிராம் குழுக்கள் மற்றும் முகநூல் இணைப்புகளைத் தொட வேண்டாம்.\n📢 இந்த மோசடி பற்றி உங்கள் குடும்பத்தினர் அனைவருக்கும் எச்சரிக்கையாக அனுப்புங்கள்.\n\n📰 முழு விவரம்:\nகடந்த நவம்பர் 24-ஆம் தேதி திருச்சியைச் சேர்ந்த ஓய்வுபெற்ற மரைன் என்ஜினீயர் வளன் அரசு செல்போன் எண் டெலிகிராம் வர்த்தக குழுவில் சேர்க்கப்பட்டது. அக்குழுவின் தலைவர் பரிந்துரைத்த போலி வர்த்தக செயலி மூலம் ஐபிஓ பங்குகளை வாங்கி ரூ.48.40 லட்சம் முதலீடு செய்தார். பின்னர் முதலீடு செய்த பணத்தை எடுக்க முயன்றபோது ஏமாற்றப்பட்டது தெரியவந்தது.\n\nமற்றொரு சம்பவத்தில், திருச்சி தென்னூர் பகுதியைச் சேர்ந்த இப்ராம்சா முகநூலில் வந்த இணைப்பைத் தொட்டதால் அவரது செல்போன் ஹேக் செய்யப்பட்டது. செல்போனை இயக்கியபோது ரூ.15,209 வரவு வைக்கப்பட்டிருந்தது. மகனின் திருமணத்திற்காக தனியார் வங்கிக் கணக்கில் சேமித்து வைத்திருந்த பணத்தில் இருந்து, அவரது அனுமதியின்றி 6 பரிவர்த்தனைகள் மூலம் ரூ.5.41 லட்சம் திருடப்பட்டது.\nபாதிக்கப்பட்ட இருவரும் அளித்த புகார்களின் பேரில் திருச்சி மாநகர சைபர் கிரைம் போலீசார் வழக்குப்பதிவு செய்து விசாரணை நடத்தி வருகின்றனர்.\nTrichy cyber crime online trading fraud news | Trichy news\n📍 திருச்சி மாவட்டம் | 1 ஜனவரி 2027\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Tennur #TrichyNews #திருச்சி",
-   "prompts": "Hand-painted editorial illustration with visible brush strokes, clearly a drawing. Cyber crime police officers in khaki uniforms sit at a wooden desk inside an office, reviewing written complaint documents and a smartphone related to an online financial fraud investigation. Inside the Trichy City Cyber Crime Police Station featuring neat painted office walls and standard government wooden furniture. Two police officers wearing khaki uniforms are seen from behind and side profile, silently reviewing case files and a mobile screen without any visible faces. Official white case files, paper documents, a modern dark smartphone resting flat on the polished wooden desk, and stationery pens are neatly arranged. Bright morning daylight filters through an office window, blending with soft indoor ceiling lights. Calm, respectful, and serious atmosphere with deep khaki tones, warm brown wooden furniture, crisp white documents, high dynamic range, and sharp details. Painted news illustration set in Tamil Nadu, India: strong simple shapes, bold rich colours, dramatic but respectful light. The painting fills the whole tall 9:16 picture from edge to edge (no border, no paper margin, no panels), the main subject large in the centre. Only the place or an object after the event - no attack, no theft, no crash happening, no victim, no accused person, no blood. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no recognisable faces. Keep the lower third visually simple.\n---\nHand-painted editorial illustration with visible brush strokes, clearly a drawing. A close-up view of a smartphone displaying abstract financial chart graphics lying beside official complaint files and an investigation register on a desk. On a polished wooden table inside the Trichy City Cyber Crime Police station in Trichy. The khaki sleeve and hand of an investigating police officer rest gently near the corner of the table, viewed from above with no faces visible. A sleek black smartphone with glowing abstract red and green graph visuals, paper complaint documents, official case folders, and a ballpoint pen lie on the desk, with all text unreadable. Soft morning daylight combined with focused indoor illumination highlights the textures. Saturated and crisp detail showing dark glass reflections against light beige paper and rich teak wood grain. Painted news illustration set in Tamil Nadu, India: strong simple shapes, bold rich colours, dramatic but respectful light. The painting fills the whole tall 9:16 picture from edge to edge (no border, no paper margin, no panels), the main subject large in the centre. Only the place or an object after the event - no attack, no theft, no crash happening, no victim, no accused person, no blood. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no recognisable faces. Keep the lower third visually simple.\n---\nHand-painted editorial illustration with visible brush strokes, clearly a drawing. A wide view of the exterior entrance of the official Trichy City Police administration building where cyber crime complaints are registered. The exterior courtyard of the police building in Trichy featuring classic stone arches, neat paved paths, potted green plants, and traditional Tamil Nadu public office architecture. A few police personnel in khaki uniform stand near the pillared building entrance engaged in conversation, seen from a distance from behind. A white police department jeep with a blue and red light bar on top is parked along the side of the paved courtyard. Clear bright morning sunshine under a deep-blue sky with soft white clouds overhead. Natural vivid colours featuring bright khaki uniforms, white vehicle paint, green foliage, and warm sunlight casting soft shadows. Painted news illustration set in Tamil Nadu, India: strong simple shapes, bold rich colours, dramatic but respectful light. The painting fills the whole tall 9:16 picture from edge to edge (no border, no paper margin, no panels), the main subject large in the centre. Only the place or an object after the event - no attack, no theft, no crash happening, no victim, no accused person, no blood. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no recognisable faces. Keep the lower third visually simple.",
-   "source": "https://www.maalaimalar.com/news/tamilnadu/rs-50-lakh-swindled-from-2-people-including-an-engineer-in-an-online-scam-in-trichy",
-   "published": "2027-01-01T08:13:33Z",
-   "verification": "DRAFT (gemini/gemini-3.6-flash + repair gemini/gemini-3.5-flash-lite + proofread gemini/gemini-3.6-flash) - NOT CLEAN, held from posting - problems: slide 2 line 1 is cut off mid-phrase (' தொட்டதால் போன் ஹேக்') - write a complete short phrase; known issue card_cut_mid_phrase: card cut off mid-phrase ('பைத் தொட்டதால் போன் ஹேக்') - rewrite so it does not happen again",
-   "note": "free-model draft gemini/gemini-3.6-flash + repair gemini/gemini-3.5-flash-lite + proofread gemini/gemini-3.6-flash, 1 attempt(s), 2 validator problem(s)",
+   "reel_script": "திருச்சியில் 146 பயணிகளுடன் மலேஷியா புறப்பட்ட ஏர் ஏசியா விமானம் பறவை மோதியதால் அவசரமாக தரையிறக்கப்பட்டது. டிசம்பர் 31ஆம் தேதி நள்ளிரவு 12:15 மணிக்கு திருச்சி விமான நிலையத்திலிருந்து கோலாலம்பூருக்கு புறப்பட்டது. ஓடுபாதையை விட்டு மேலே எழும்பிய போது பறவை மோதியது. இதனால் கோளாறு ஏற்பட்டதை உணர்ந்த விமானி, 1 மணி நேரம் விமானத்தை சுற்ற வைத்தார். இரவு 1:20 மணிக்கு திருச்சி விமான நிலையத்தில் அவசரமாக தரையிறக்கப்பட்டது. கோளாறு சரிசெய்யப்பட்டு விமானம் மீண்டும் மலேஷியா புறப்படும் என தெரிவிக்கப்பட்டுள்ளது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 திருச்சியில் 146 பயணிகளுடன் மலேஷியா புறப்பட்ட விமானத்தில் பறவை மோதல்: அவசர தரையிறக்கம்\n📍 இடம்: திருச்சி விமான நிலையம்\n🗓️ நாள்: டிசம்பர் 31 / ஜனவரி 1\n\n📰 முழு விவரம்:\nதிருச்சியில் இருந்து மலேஷியா தலைநகர் கோலாலம்பூருக்கு 146 பயணிகளுடன் ஏர் ஏசியா விமானம் புறப்பட்டது. டிசம்பர் 31 நள்ளிரவு 12:15 மணிக்கு விமானம் ஓடுபாதையை விட்டு எழும்பிய போது பறவை மோதியது. இதில் தொழில்நுட்ப கோளாறு ஏற்பட்டதை விமானி அறிந்தார். இதையடுத்து விமானத்தை திருச்சி வான்வெளியில் 1 மணி நேரம் சுற்ற வைத்து, நள்ளிரவு 1:20 மணிக்கு மீண்டும் திருச்சி விமான நிலையத்தில் அவசரமாக தரையிறக்கினார். கோளாறு சரிசெய்யப்பட்டு விமானம் மீண்டும் மலேஷியா புறப்படும் என அறிவிக்கப்பட்டுள்ளது.\n\n✈️ விமானம்: ஏர் ஏசியா (திருச்சி - கோலாலம்பூர்)\n👥 பயணிகள்: 146 பேர்\nTrichy Malaysia flight bird strike emergency landing | Trichy news\n📍 Trichy airport, Trichy | 02 January 2027\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyAirport #TrichyNews #திருச்சி",
+   "prompts": "Hand-painted editorial illustration with visible brush strokes, clearly a drawing. A commercial passenger airplane sits stationary on the tarmac at Trichy airport after making an emergency landing following a bird strike. The scene takes place on the vast concrete apron of Trichy airport, with the modern terminal architecture visible in the background against the dark night sky. Two airport ground crew members wearing reflective high-visibility yellow vests stand far away near the landing gear, seen from behind as they inspect the stationary aircraft. An airport ground tow tractor and service cart are parked nearby on the asphalt. The time is late night, with powerful stadium-style airfield floodlights casting bright beam patterns and sharp shadows across the tarmac. The vibrant contrast of bright yellow vests, silver fuselage, and deep blue night sky creates a crisp, clear, and serious operational atmosphere. Painted news illustration set in Tamil Nadu, India: strong simple shapes, bold rich colours, dramatic but respectful light. The painting fills the whole tall 9:16 picture from edge to edge (no border, no paper margin, no panels), the main subject large in the centre. Only the place or an object after the event - no attack, no theft, no crash happening, no victim, no accused person, no blood. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no recognisable faces. Keep the lower third visually simple.\n---\nHand-painted editorial illustration with visible brush strokes, clearly a drawing. A detailed close-up shot of the front engine intake turbine of the parked commercial passenger aircraft resting on the Trichy airport tarmac after the emergency landing. The setting is the concrete ground of the airfield illuminated by direct overhead floodlights. In the background, a ground technician wearing a high-visibility jacket is seen far away in slight blur. The primary focus is the polished silver jet engine cowling and turbine blades, showing intricate mechanical detail without any visible logos or readable text. The time is late night under intense artificial airfield lighting that highlights the metallic reflections. The color palette features rich steel blues, bright whites, and deep dark shadows, conveying a calm technical inspection mood. Painted news illustration set in Tamil Nadu, India: strong simple shapes, bold rich colours, dramatic but respectful light. The painting fills the whole tall 9:16 picture from edge to edge (no border, no paper margin, no panels), the main subject large in the centre. Only the place or an object after the event - no attack, no theft, no crash happening, no victim, no accused person, no blood. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no recognisable faces. Keep the lower third visually simple.\n---\nHand-painted editorial illustration with visible brush strokes, clearly a drawing. A wide panoramic view of the Trichy airport airfield showing the landed passenger jetliner resting safely on the apron under bright lights. The curved glass and concrete facade of the Trichy airport terminal building spans the background, softly glowing under external lights. A few airport personnel and security staff in khaki and reflective safety attire are positioned far away near an airport yellow utility van, seen from behind. Glowing taxiway runway lights line the tarmac surface around the plane. The scene is set at midnight, under a clear dark sky lit by tall airfield lighting towers. The mood is calm and secure, captured in rich natural tones of glowing warm floodlights against cool dark shadows. Painted news illustration set in Tamil Nadu, India: strong simple shapes, bold rich colours, dramatic but respectful light. The painting fills the whole tall 9:16 picture from edge to edge (no border, no paper margin, no panels), the main subject large in the centre. Only the place or an object after the event - no attack, no theft, no crash happening, no victim, no accused person, no blood. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no recognisable faces. Keep the lower third visually simple.",
+   "source": "https://www.dinamalar.com/news/tamil-nadu-district-news-trichirappalli/plane-makes-emergency-landing-after-bird-hit/4419503",
+   "published": "2027-01-01T20:56:03+05:30",
+   "verification": "DRAFT (gemini/gemini-3.6-flash) - NOT CLEAN, held from posting - problems: sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences",
+   "note": "free-model draft gemini/gemini-3.6-flash, 1 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20270101/c5e316dbe437ee3b.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20270101/5e189a412ced319a.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20270101/b4b1b4b4e3d399b4.jpg#ai"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20270101/1a0834545690ccd7.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20270101/45983dec11b4d5ca.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20270101/c8246ba9a7a15fc3.jpg#ai"
    ]
+  },
+  {
+   "tamil_headline": "திருச்சி அகதிகள் முகாமில் உள்ள 3 குழந்தைகளின் தாயை விடுவிக்க சென்னை ஐகோர்ட் உத்தரவு",
+   "english_headline": "Madras High Court orders conditional release of Sri Lankan mother of three from Trichy refugee camp",
+   "category": "Government & Services",
+   "location": "Trichy refugee camp, Trichy district",
+   "importance": "High",
+   "scope": "district",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "ஐகோர்ட் உத்தரவு",
+    "loc": "திருச்சி",
+    "hl1": "திருச்சி முகாமில் உள்ள தாய் விடுவிப்பு",
+    "hl2": "சென்னை ஐகோர்ட் உத்தரவு",
+    "slides": [
+     {
+      "title": "வழக்கு விவரம்",
+      "lines": [
+       "திருச்சி அகதிகள் முகாமில் அடைக்கப்பட்ட இலங்கைப் பெண்",
+       "நாகப்பட்டினத்தில் 2026 அக்டோபரில் கைது",
+       "போலியாக ஆவணங்கள் பெற்றதாக வழக்குப்பதிவு"
+      ]
+     },
+     {
+      "title": "ஐகோர்ட்டில் மனு",
+      "lines": [
+       "தாயில்லாமல் 13, 11, 6 வயதுடைய 3 பெண் குழந்தைகள் பாதிப்பு",
+       "முகாமில் இருந்து விடுவிக்கக் கோரி கணவர் மனு",
+       "சென்னை உயர் நீதிமன்றம் விசாரணை நடத்தி உத்தரவு"
+      ]
+     },
+     {
+      "title": "நீதிமன்ற உத்தரவு",
+      "lines": [
+       "நிபந்தனைகளுடன் முகாமில் இருந்து விடுவிக்க உத்தரவு",
+       "24 மணி நேரத்திற்குள் தக்கலை காவல் நிலையத்தில் ஆஜர்",
+       "வழக்கு முடியும் வரை தினமும் காலை 10:30 மணிக்கு கையெழுத்து"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "திருச்சி முகாமில் உள்ள தாயை விடுவிக்க ஐகோர்ட் உத்தரவு. இலங்கையைச் சேர்ந்த அவருக்கு 13, 11 மற்றும் 6 வயதுகளில் மூன்று பெண் குழந்தைகள் உள்ளனர். 2026 அக்டோபரில் நாகப்பட்டினம் போலீசார் அவரை கைது செய்து திருச்சி முகாமில் அடைத்தனர். தாயில்லாமல் குழந்தைகள் தவிப்பதாகக் கூறி சென்னை ஐகோர்ட்டில் மனு தாக்கல் செய்யப்பட்டது. மனுவை விசாரித்த நீதிமன்றம் அவரை நிபந்தனைகளுடன் விடுவிக்க உத்தரவிட்டது. அவர் விடுவிக்கப்பட்ட 24 மணி நேரத்திற்குள் தக்கலை காவல் நிலையத்தில் ஆஜராகி வழக்கு முடியும் வரை தினமும் காலை 10:30 மணிக்கு கையெழுத்திட வேண்டும். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "⚖️ திருச்சி அகதிகள் முகாமில் உள்ள 3 குழந்தைகளின் தாயை விடுவிக்க சென்னை ஐகோர்ட் உத்தரவு\n📍 இடம்: திருச்சி அகதிகள் முகாம், திருச்சி மாவட்டம்\n👮 நிபந்தனை: விடுவிக்கப்பட்ட 24 மணி நேரத்திற்குள் கன்னியாகுமரி மாவட்டம் தக்கலை காவல் நிலையத்தில் ஆஜராக வேண்டும். வழக்கு முடிவடையும் வரை தினமும் காலை 10:30 மணிக்கு தக்கலை காவல் நிலையத்தில் கையெழுத்திட வேண்டும்.\n🔖 இந்த விவரங்களை Save செய்து வைத்துக்கொள்ளுங்கள்.\n\n📰 முழு விவரம்:\nதிருச்சி அகதிகள் முகாமில் அடைக்கப்பட்டுள்ள இலங்கை பெண் ஒருவரை நிபந்தனைகளுடன் விடுவிக்க சென்னை உயர் நீதிமன்றம் உத்தரவிட்டுள்ளது.\nகடந்த 2026 அக்டோபரில் நாகப்பட்டினத்தில் இருந்து இலங்கை செல்ல முயன்றபோது, போலி ஆவணங்கள் பெற்றதாக நாகப்பட்டினம் போலீசார் வழக்குப்பதிவு செய்து அவரை திருச்சி முகாமில் அடைத்தனர்.\nதாயில்லாமல் 13 வயது, 11 வயது மற்றும் 6 வயதுடைய 3 பெண் குழந்தைகளும் பாதிக்கப்பட்டுள்ளதால் அவரை விடுவிக்கக் கோரி சென்னை ஐகோர்ட்டில் மனு தாக்கல் செய்யப்பட்டது.\nவழக்கை விசாரித்த நீதிமன்றம் அவரை நிபந்தனைகளுடன் விடுவிக்க உத்தரவிட்டது.\n\nTrichy refugee camp Sri Lankan woman release order | Trichy news\n📍 Trichy refugee camp, Trichy | 02 ஜனவரி 2027\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyRefugeeCamp #ChennaiHighCourt #திருச்சி",
+   "prompts": "Hand-painted editorial illustration with visible brush strokes, clearly a drawing. A Sri Lankan mother wearing a colourful printed saree is seen strictly from behind as she walks towards the open tall iron entrance gate of the Trichy refugee camp. Near the security post in the background, camp officials and Tamil Nadu police personnel in khaki uniforms stand at a respectful distance. The location features high yellow-painted boundary walls and lush green neem trees lining the quiet paved driveway. Bright, clear morning daylight casts long, crisp shadows across the ground, highlighting vivid natural colours of the trees and painted walls. The mood is calm, respectful, and dignified. Painted news illustration set in Tamil Nadu, India: strong simple shapes, bold rich colours, dramatic but respectful light. The painting fills the whole tall 9:16 picture from edge to edge (no border, no paper margin, no panels), the main subject large in the centre. Only the place or an object after the event - no attack, no theft, no crash happening, no victim, no accused person, no blood. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no recognisable faces. Keep the lower third visually simple.\n---\nHand-painted editorial illustration with visible brush strokes, clearly a drawing. A close-up detail shot of the heavy iron security gate of the Trichy refugee camp, swung half-open against a sturdy concrete wall pillar. Inside the security booth, an official desk is visible with a plain leather register resting on it, free of any readable text or logos. Strong warm daylight strikes the textured rust-resistant metal of the gate and the weathered yellow paint of the compound wall, while green leaves overhang from above. The rich dynamic range brings out crisp details of the key, lock, and gate frame structure. Painted news illustration set in Tamil Nadu, India: strong simple shapes, bold rich colours, dramatic but respectful light. The painting fills the whole tall 9:16 picture from edge to edge (no border, no paper margin, no panels), the main subject large in the centre. Only the place or an object after the event - no attack, no theft, no crash happening, no victim, no accused person, no blood. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no recognisable faces. Keep the lower third visually simple.\n---\nHand-painted editorial illustration with visible brush strokes, clearly a drawing. A wide-angle exterior view of the Trichy refugee camp compound along the quiet roadside in Trichy. The high perimeter wall stretches across the frame under a clear deep-blue sky, shaded by tall coconut palms and broad neem trees. A white police jeep and a few two-wheelers are parked near the main entrance gate where security personnel in khaki uniforms stand far in the background. The morning sun illuminates the yellow-and-white painted walls and red gravel roadside with natural brightness and sharp contrast. Painted news illustration set in Tamil Nadu, India: strong simple shapes, bold rich colours, dramatic but respectful light. The painting fills the whole tall 9:16 picture from edge to edge (no border, no paper margin, no panels), the main subject large in the centre. Only the place or an object after the event - no attack, no theft, no crash happening, no victim, no accused person, no blood. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no recognisable faces. Keep the lower third visually simple.",
+   "source": "https://www.dinamalar.com/news/tamil-nadu-news/high-court-orders-release-of-mother-of-three-children-in-camp/4419578",
+   "published": "2027-01-01T21:50:04+05:30",
+   "verification": "DRAFT (gemini/gemini-3.1-flash-lite) - NOT CLEAN, held from posting - problems: reel_script has numbers without their meaning (13); write what each number is: '15 வயது', '30 பாட்டில்கள்', 'அக்டோபர் 26ஆம் தேதி'",
+   "note": "free-model draft gemini/gemini-3.1-flash-lite, 1 attempt(s), 1 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "auto_images": true
   }
  ]
 }
