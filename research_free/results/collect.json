@@ -1,173 +1,191 @@
 {
  "log": [
   "earlier stories still waiting for images: []",
-  "instagram check: 49 recent posts read from the page",
+  "instagram check: 46 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
   "manual link added (reserve): https://www.maalaimalar.com/news/tamilnadu/malaysian-flight-returns-to-trichy-after-bird-strike-mid-air",
   "manual link added (reserve): https://www.maalaimalar.com/news/tamilnadu/rs-50-lakh-swindled-from-2-people-including-an-engineer-in-an-online-scam-in-trichy",
-  "manual link added (reserve): https://www.dinamani.com/employment/2027/Jan/01/latest-recruitment-and-young-professional-i-at-nrcb",
-  "manual link added: https://www.thanthitv.com/news/tamilnadu/caught-in-the-dead-of-night-a-group-making-reels-on-the-very-first-day-of-the-year",
-  "manual link added: https://tamil.abplive.com/crime/mysterious-gang-targets-colleges-in-samayapuram-rs-3-lakh-looted-from-a-nursing-college-tnn-283181",
+  "manual link added (reserve): https://www.thanthitv.com/news/breaking/tn-govt-not-just-chennai-also-in-coimbatore-trichy-and-madurai-breaking-news-on-new-years-day",
+  "manual link added: https://www.dinamani.com/employment/2027/Jan/01/latest-recruitment-and-young-professional-i-at-nrcb",
+  "manual link added: https://www.dinamalar.com/news/tamil-nadu-news/police-chase-away-youths-on-new-year-s-eve/4419450",
   "candidate filter: collected=5",
   "to write: 5 Trichy district candidates (max 2 stories)",
   "round: top 2 of 5 candidates",
   "candidates waiting: 5 Trichy; time left 79 min",
-  "try (N) manual=True: https://tamil.abplive.com/crime/mysterious-gang-targets-coll",
-  "try (N) manual=True: https://www.thanthitv.com/news/tamilnadu/caught-in-the-dead-",
+  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/police-chase-",
+  "try (N) manual=True: https://www.dinamani.com/employment/2027/Jan/01/latest-recru",
   "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})",
   "posting job started at once",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 5})",
-  "candidate loop ended: left 3, tried={'N': 2}, done={'N': 2}, time left 77 min",
+  "NOT filed (N) வாழை ஆராய்ச்சி மையத்தில் வேலை: யாரெல்லாம் விண்ணப்ப: duplicate after write",
+  "try (N) manual=True: https://www.thanthitv.com/news/breaking/tn-govt-not-just-che",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 7})",
+  "candidate loop ended: left 2, tried={'N': 3}, done={'N': 2}, time left 75 min",
   "filed: 2 Trichy district stories (target 2), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":5,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":2,\"updated\":3}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
   "switching away from gemini/gemini-3.6-flash for 3 min",
-  "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "fail gemini/gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "ok gemini/gemini-3.5-flash (15s)",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "switching away from gemini/gemini-3.5-flash for 3 min",
+  "ok gemini/gemini-3-flash-preview (8s)",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "switching away from gemini/gemini-3.6-flash for 3 min",
+  "ok gemini/gemini-3.1-flash-lite (2s)",
+  "ok gemini/gemini-3.1-flash-lite (1s)",
+  "ok gemini/gemini-3-flash-preview (11s)",
   "ok gemini/gemini-3.1-flash-lite (1s)",
   "ok gemini/gemini-3.1-flash-lite (0s)",
-  "ok gemini/gemini-3.1-flash-lite (2s)",
-  "ok gemini/gemini-3.1-flash-lite (0s)",
-  "ok gemini/gemini-3.6-flash (21s)",
   "ok gemini/gemini-3.1-flash-lite (1s)",
-  "ok gemini/gemini-3.1-flash-lite (0s)",
+  "ok gemini/gemini-3-flash-preview (17s)",
   "ok gemini/gemini-3.1-flash-lite (2s)",
-  "ok gemini/gemini-3.5-flash (15s)",
-  "ok gemini/gemini-3.5-flash (6s)",
-  "ok gemini/gemini-3.5-flash (12s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite"
+  "ok gemini/gemini-3-flash-preview (7s)",
+  "ok gemini/gemini-3.1-flash-lite (1s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite",
+  "ok gemini/gemini-3-flash-preview (9s)",
+  "ok gemini/gemini-3.1-flash-lite (1s)",
+  "ok gemini/gemini-3.1-flash-lite (1s)",
+  "ok anthropic/claude-haiku-5-5 (paid call 1 of this run: in 4352, cached 0, cache write 0, out 2220)",
+  "ok anthropic/claude-haiku-5-5 (paid call 2 of this run: in 1962, cached 0, cache write 25878, out 2437)",
+  "ok anthropic/claude-haiku-5-5 (paid call 3 of this run: in 4352, cached 0, cache write 0, out 2220)",
+  "ok gemini/gemini-3.1-flash-lite (2s)",
+  "ok gemini/gemini-3-flash-preview (8s)",
+  "ok gemini/gemini-3-flash-preview (8s)",
+  "ok gemini/gemini-3-flash-preview (10s)",
+  "ok gemini/gemini-3.1-flash-lite (1s)",
+  "ok gemini/gemini-3.1-flash-lite (1s)",
+  "ok gemini/gemini-3-flash-preview (20s)",
+  "ok gemini/gemini-3.1-flash-lite (1s)",
+  "ok gemini/gemini-3.1-flash-lite (1s)",
+  "ok gemini/gemini-3-flash-preview (9s)",
+  "ok gemini/gemini-3.1-flash-lite (0s)",
+  "ok gemini/gemini-3.1-flash-lite (1s)",
+  "ok anthropic/claude-haiku-5-5 (paid call 4 of this run: in 2460, cached 0, cache write 0, out 1102)",
+  "ok anthropic/claude-haiku-5-5 (paid call 5 of this run: in 979, cached 25878, cache write 0, out 1415)",
+  "ok anthropic/claude-haiku-5-5 (paid call 6 of this run: in 2460, cached 0, cache write 0, out 1116)",
+  "ok gemini/gemini-3.1-flash-lite (1s)",
+  "ok gemini/gemini-3-flash-preview (8s)"
  ],
  "stories": [
   {
-   "tamil_headline": "திருச்சியில் புத்தாண்டு நள்ளிரவில் ஆபத்தான பைக் சாகசம்: இன்ஸ்டாகிராமில் வீடியோ வைரல்",
-   "english_headline": "Youths engage in dangerous bike stunts in Trichy during New Year midnight; video goes viral on Instagram",
-   "category": "Roads & Transport",
-   "location": "Trichy city, Trichy district",
-   "importance": "High",
-   "scope": "local",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "பைக் சாகசம்",
-    "loc": "திருச்சி",
-    "hl1": "திருச்சியில் நள்ளிரவில் பைக் சாகசம்",
-    "hl2": "இன்ஸ்டாவில் வீடியோ வைரல்",
-    "slides": [
-     {
-      "title": "புத்தாண்டு சாகசம்",
-      "lines": [
-       "<b>2027 புத்தாண்டு</b> நள்ளிரவு கொண்டாட்டம்",
-       "திருச்சியில் இருசக்கர வாகனங்களில் வீலிங்",
-       "அதிக சத்தம் எழுப்பியபடி ஆபத்தான சாகசம்"
-      ]
-     },
-     {
-      "title": "வீடியோ வைரல்",
-      "lines": [
-       "பைக் சாகசத்தை வீடியோவாக பதிவு செய்தனர்",
-       "தங்களது <b>இன்ஸ்டாகிராம்</b> பக்கத்தில் வெளியீடு",
-       "சமூக வலைதளங்களில் காட்சிகள் வைரல்"
-      ]
-     },
-     {
-      "title": "தொடரும் சாகசம்",
-      "lines": [
-       "கிறிஸ்துமஸ் தினத்தன்றும் வீலிங் செய்ததாக தகவல்",
-       "திருச்சி <b>பைபாஸ் சாலையில்</b> சாகச வீடியோ",
-       "பொதுமக்கள் இடையே அச்சம் அதிகரிப்பு"
-      ]
-     },
-     {
-      "title": "மக்கள் கோரிக்கை",
-      "lines": [
-       "ஆபத்தான முறையில் பைக் சாகசத்தில் ஈடுபடுவோர்",
-       "அவர்கள் மீது <b>திருச்சி போலீசார்</b> நடவடிக்கை எடுக்க வேண்டும்",
-       "பொதுமக்கள் கோரிக்கை விடுத்துள்ளனர்"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "திருச்சியில் நள்ளிரவில் இளைஞர்கள் ஆபத்தான பைக் சாகசம். 2027 புத்தாண்டு கொண்டாட்டத்தின்போது சில இளைஞர்கள் இருசக்கர வாகனங்களில் வீலிங் செய்தனர். அதிக சத்தம் எழுப்பியபடி சாகசம் செய்து, அதனை இன்ஸ்டாகிராமில் பதிவிட்டுள்ளனர். கடந்த கிறிஸ்துமஸ் தினத்தன்றும் பைபாஸ் சாலையில் இவர்கள் வீலிங் செய்ததாகக் கூறப்படுகிறது. பைக் சாகசத்தில் ஈடுபடுவோர் மீது திருச்சி போலீசார் நடவடிக்கை எடுக்க பொதுமக்கள் கோரிக்கை விடுத்துள்ளனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 திருச்சியில் புத்தாண்டு நள்ளிரவில் ஆபத்தான பைக் சாகசம் - இன்ஸ்டாவில் வீடியோ வைரல்!\n📍 இடம்: திருச்சி\n🗓️ நாள்: 01 ஜனவரி 2027\n\n📰 முழு விவரம்:\n2027 புத்தாண்டு நள்ளிரவில் திருச்சியில் இளைஞர்கள் சிலர் இருசக்கர வாகனங்களில் வீலிங் செய்து ஆபத்தான முறையில் சாகசத்தில் ஈடுபட்டுள்ளனர். அதிக சத்தம் எழுப்பி வாகனங்களை ஓட்டியதுடன், அந்த வீடியோவை இன்ஸ்டாகிராமில் பதிவிட்டுள்ளனர். இந்த காட்சிகள் சமூக வலைதளங்களில் பரவி வருகின்றன.\n\nமுன்னதாக கிறிஸ்துமஸ் தினத்தன்றும் பைபாஸ் சாலையில் இதேபோல் சாகசம் செய்ததாகத் தெரிகிறது. பொதுமக்களுக்கு இடையூறு ஏற்படுத்தும் இத்தகைய செயல்களில் ஈடுபடுவோர் மீது திருச்சி காவல்துறை உரிய நடவடிக்கை எடுக்க வேண்டும் என பொதுமக்கள் வலியுறுத்தியுள்ளனர்.\n📢 கோரிக்கை: சாகசத்தில் ஈடுபடும் நபர்கள் மீது போலீசார் நடவடிக்கை எடுக்க வேண்டும்\nTrichy New Year midnight dangerous bike stunt reel video viral | Trichy news\n📍 திருச்சி | 01 ஜனவரி 2027\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #RoadSafety #திருச்சி",
-   "prompts": "Tamil Nadu police officers in khaki uniform conduct late-night vigilance and vehicular checks near a police barricade along a broad bypass road in Trichy. In the foreground, a parked police jeep with glowing emergency lights sits on the asphalt roadside. Distant two-wheelers move under the bright overhead lights along the multi-lane highway. The setting is late night under a clear dark sky. Vivid yellow light from sodium lamps contrasts sharply with dark asphalt and shadows, giving crisp details and dynamic range. The mood is calm, watchful, and authoritative. Shot on professional DSLR at eye level, capturing the police vehicle and barricade prominently in the center of the frame. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up shot focusing on a modern sports two-wheeler parked on the edge of the asphalt Trichy bypass road at night. The rear tire, metal exhaust, and sleek body of the motorcycle are highlighted by the warm glow of an overhead streetlamp. In the background, softly blurred, stands a yellow-and-red police barricade on the quiet roadside. The night sky above is dark and clear. Rich contrast between warm streetlight rays and cool dark surroundings creates a vivid, clear, and sharp scene. Professional DSLR close-up using a 35mm lens, centered on the stationary two-wheeler with a clean foreground and background. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle perspective of the long, spacious Trichy bypass highway stretch lit by a series of tall streetlights extending into the night. Two police officers in khaki uniform are seen from behind, standing beside a parked patrol vehicle on the paved shoulder as they observe the open road. The distant silhouette of Trichy city architecture frames the background under a deep dark night sky. Crisp lighting creates clear lines across the multi-lane road. The tone is peaceful, quiet, and watchful with natural deep night colors. Captured on professional DSLR from a slightly elevated wide angle centered on the expansive roadway. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.thanthitv.com/news/tamilnadu/caught-in-the-dead-of-night-a-group-making-reels-on-the-very-first-day-of-the-year",
-   "published": "",
-   "verification": "DRAFT (gemini/gemini-3.5-flash + repair gemini/gemini-3.1-flash-lite) - fact-check: no problems found",
-   "note": "free-model draft gemini/gemini-3.5-flash + repair gemini/gemini-3.1-flash-lite, 1 attempt(s), 0 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20270101/00620f32f53beec2.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20270101/0f5d26b526e5833f.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20270101/513c4baeb14b7dc4.jpg#ai"
-   ]
-  },
-  {
-   "tamil_headline": "சமயபுரம் அருகே 2 கல்லூரிகளில் மர்ம நபர்கள் கைவரிசை: ரூ.3 லட்சம் பணம் கொள்ளை",
-   "english_headline": "Burglary in two private colleges near Samayapuram: Rs 3 lakh stolen from nursing college, documents searched in engineering college",
+   "tamil_headline": "திருச்சியில் புத்தாண்டு கொண்டாட்டத்தில் ரகளை: பைக் ரேசில் ஈடுபட்ட வாலிபர்களை தடியடி நடத்தி விரட்டிய போலீசார்",
+   "english_headline": "Trichy New Year celebrations: Police use lathis to disperse youths involved in bike racing and clashes near Chathiram Bus Stand",
    "category": "Crime & Safety",
-   "location": "Samayapuram, Trichy district",
+   "location": "Chathiram Bus Stand, Trichy city",
    "importance": "Medium",
    "scope": "local",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "கொள்ளை",
-    "loc": "சமயபுரம்",
-    "hl1": "சமயபுரத்தில் 2 கல்லூரிகளில் கொள்ளை",
-    "hl2": "ரூ.3 லட்சம் ரொக்கம் திருட்டு",
+    "cat": "புத்தாண்டு ரகளை",
+    "loc": "சத்திரம், திருச்சி",
+    "hl1": "திருச்சியில் புத்தாண்டு ரகளை",
+    "hl2": "வாலிபர்கள் மீது தடியடி",
     "slides": [
      {
-      "title": "நர்சிங் கல்லூரி",
+      "title": "என்ன நடந்தது?",
       "lines": [
-       "சமயபுரம் அருகே தனியார் நர்சிங் கல்லூரி",
-       "நுழைவுவாயில் கேட்டை உடைத்து மர்ம நபர்கள் புகுந்தனர்",
-       "மேஜை டிராயரில் இருந்த ரூ.3 லட்சம் கொள்ளை"
+       "நேற்று டிசம்பர் 31 இரவு புத்தாண்டு கொண்டாட்டம்",
+       "சத்திரம் பேருந்து நிலையம் அருகே வாலிபர்கள் ரகளை",
+       "பைக் ரேசில் ஈடுபட்ட போது இரு தரப்பு மோதல்"
       ]
      },
      {
-      "title": "பொறியியல் கல்லூரி",
+      "title": "போலீஸ் நடவடிக்கை",
       "lines": [
-       "இருங்களூர் தனியார் பொறியியல் கல்லூரியிலும் அத்துமீறல்",
-       "முதல்வர் அறைக்குள் புகுந்து ஆவணங்களைத் தேடினர்",
-       "ஆவணங்கள் கிடைக்காததால் மர்ம நபர்கள் தப்பி ஓட்டம்"
+       "பாதுகாப்பு பணியில் இருந்த போலீசார் தடியடி",
+       "மோதலில் ஈடுபட்ட வாலிபர்களை விரட்டியடித்தனர்",
+       "மாநகர் முழுவதும் 500 போலீசார் பாதுகாப்பு"
       ]
      },
      {
-      "title": "போலீஸ் விசாரணை",
+      "title": "விசாரணை",
       "lines": [
-       "சமயபுரம் போலீசார் வழக்குப்பதிவு செய்து விசாரணை",
-       "கைரேகை நிபுணர்கள், மோப்ப நாய் மூலம் ஆய்வு",
-       "சிசிடிவி கேமரா பதிவுகள் மூலம் தீவிர தேடுதல்"
+       "அதிவேகமாக பைக் ஓட்டியவர்கள் மீது வழக்கு",
+       "கோட்டை போலீசார் விசாரணை நடத்தி வருகின்றனர்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "சமயபுரம் அருகே தனியார் நர்சிங் கல்லூரியில் ரூ.3 லட்சம் கொள்ளையடிக்கப்பட்டுள்ளது. நுழைவுவாயில் கேட்டை உடைத்து உள்ளே புகுந்த மர்ம நபர்கள், மேஜை டிராயரில் இருந்த பணத்தை எடுத்துச் சென்றனர். மேலும், இருங்களூர் தனியார் பொறியியல் கல்லூரியிலும் புகுந்த மர்ம நபர்கள், முதல்வர் அறையில் ஆவணங்களைத் தேடிவிட்டு தப்பிச் சென்றனர். இதையடுத்து, சமயபுரம் போலீசார் வழக்குப்பதிவு செய்து விசாரணை மேற்கொண்டு வருகின்றனர். இந்நிலையில், கைரேகை நிபுணர்கள் மற்றும் மோப்ப நாய் மூலம் தடயங்கள் சேகரிக்கப்பட்டு, சிசிடிவி பதிவுகளைக் கொண்டு மர்ம நபர்களைப் போலீசார் தீவிரமாகத் தேடி வருகின்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 சமயபுரம் அருகே 2 கல்லூரிகளில் மர்ம நபர்கள் கைவரிசை: ரூ.3 லட்சம் பணம் கொள்ளை\n📍 இடம்: சமயபுரம் மற்றும் இருங்களூர், திருச்சி மாவட்டம்\n👮 நடவடிக்கை: சமயபுரம் போலீசார் வழக்குப்பதிவு செய்து விசாரணை\n🔖 இந்த விவரங்களை Save செய்து வைத்துக்கொள்ளுங்கள்.\n🔔 இந்த செய்தியின் அடுத்த தகவல் கிடைத்ததும் பதிவிடுவோம்.\n\n📰 முழு விவரம்:\nதிருச்சி மாவட்டம் சமயபுரம் அருகே உள்ள தனியார் நர்சிங் கல்லூரியில், இரவு நேரத்தில் நுழைவுவாயில் கேட்டை உடைத்து உள்ளே புகுந்த மர்ம நபர்கள், அலுவலக மேஜை டிராயரை உடைத்து அதில் இருந்த ரூ.3 லட்சம் ரொக்கப் பணத்தைக் கொள்ளையடித்துத் தப்பிச் சென்றுள்ளனர்.\n\nஇதேபோன்று இருங்களூரில் உள்ள தனியார் பொறியியல் கல்லூரியிலும் புகுந்த மர்ம நபர்கள், முதல்வர் அறைக்குள் சென்று சில ஆவணங்களைத் தேடியுள்ளனர். ஆவணங்கள் கிடைக்காததால் அங்கிருந்தும் தப்பியுள்ளனர்.\nஇச்சம்பவங்கள் குறித்து கல்லூரி நிர்வாகத்தினர் அளித்த புகாரின் பேரில், சமயபுரம் போலீசார் வழக்குப்பதிவு செய்து விசாரணை நடத்தி வருகின்றனர். கைரேகை நிபுணர்கள் மற்றும் மோப்ப நாய் மூலம் தடயங்கள் சேகரிக்கப்பட்டுள்ளன. கண்காணிப்பு கேமரா பதிவுகளை ஆய்வு செய்து மர்ம நபர்களைப் போலீசார் தேடி வருகின்றனர்.\nSamayapuram college burglary Rs 3 lakh stolen | Trichy news\n📍 சமயபுரம், திருச்சி\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Samayapuram #TrichyNews #திருச்சி",
-   "prompts": "Hand-painted editorial illustration with visible brush strokes, clearly a drawing. Tamil Nadu police officers in khaki uniform examine a broken wooden office desk drawer inside a private college administrative room following a burglary. The room is located inside a private college building near Samayapuram, Trichy, featuring tiled flooring and simple office cabinets. Two police personnel viewed from behind stand near the desk, taking notes and inspecting the damaged wooden drawer. On the tabletop lie scattered office folders and open drawer compartments. Bright morning light streams in through an adjacent window under clear skies outside. The scene features crisp details, rich khaki tones, natural dark wood textures, and a calm, serious tone appropriate for an investigation. Painted news illustration set in Tamil Nadu, India: strong simple shapes, bold rich colours, dramatic but respectful light. The painting fills the whole tall 9:16 picture from edge to edge (no border, no paper margin, no panels), the main subject large in the centre. Only the place or an object after the event - no attack, no theft, no crash happening, no victim, no accused person, no blood. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no recognisable faces. Keep the lower third visually simple.\n---\nHand-painted editorial illustration with visible brush strokes, clearly a drawing. A detailed close-up shot focuses on a forced wooden desk drawer latch and handle inside the college office, dusted with fine grey fingerprint powder. The scene takes place in the administrative office of the college near Samayapuram, Trichy. Gloved hands of a forensic expert are partially visible at the edge holding a soft dusting brush over the surface, with face completely out of frame. The broken metallic lock plate, splintered wood edge, and a small black forensic tool kit sit on the wooden desk surface. Bright daylight fills the frame with sharp clarity. Colors feature deep brown wood, silver metal accents, and grey dusting powder. Painted news illustration set in Tamil Nadu, India: strong simple shapes, bold rich colours, dramatic but respectful light. The painting fills the whole tall 9:16 picture from edge to edge (no border, no paper margin, no panels), the main subject large in the centre. Only the place or an object after the event - no attack, no theft, no crash happening, no victim, no accused person, no blood. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no recognisable faces. Keep the lower third visually simple.\n---\nHand-painted editorial illustration with visible brush strokes, clearly a drawing. A wide-angle view shows the front gate and two-storey main block of the private college campus near Samayapuram along the Trichy highway, with a police jeep parked in the foreground driveway. The location features modern college architecture, green trees, and an open paved courtyard. Two police personnel in khaki uniform stand near the main entrance in the medium distance, viewed from behind as they monitor the area. A white police vehicle with red-and-blue lights rests near the iron gate. The scene is illuminated by warm morning sunlight under a deep-blue clear sky with high dynamic range and vivid colors. Painted news illustration set in Tamil Nadu, India: strong simple shapes, bold rich colours, dramatic but respectful light. The painting fills the whole tall 9:16 picture from edge to edge (no border, no paper margin, no panels), the main subject large in the centre. Only the place or an object after the event - no attack, no theft, no crash happening, no victim, no accused person, no blood. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no recognisable faces. Keep the lower third visually simple.",
-   "source": "https://tamil.abplive.com/crime/mysterious-gang-targets-colleges-in-samayapuram-rs-3-lakh-looted-from-a-nursing-college-tnn-283181",
-   "published": "2027-01-01T14:00:01+05:30",
-   "verification": "DRAFT (gemini/gemini-3.6-flash + proofread gemini/gemini-3.1-flash-lite) - NOT CLEAN, held from posting - problems: reel_script leaves out the headline's key number(s) 2 (date / time / count / amount) - say them; shorten by dropping repetition and side details instead",
-   "note": "free-model draft gemini/gemini-3.6-flash + proofread gemini/gemini-3.1-flash-lite, 1 attempt(s), 1 validator problem(s)",
+   "reel_script": "திருச்சி சத்திரம் பேருந்து நிலையம் அருகே புத்தாண்டு கொண்டாட்டத்தில் ரகளை. நேற்று டிசம்பர் 31ஆம் தேதி இரவு மாநகர் முழுவதும் கொண்டாட்டங்கள் நடைபெற்றன. அப்போது சத்திரம் பேருந்து நிலையம் அண்ணா சிலை பகுதியில் வாலிபர்கள் பைக் ரேசில் ஈடுபட்டனர். இதில் இரு தரப்பினரிடையே மோதல் ஏற்பட்டது. பாதுகாப்பு பணியில் இருந்த போலீசார் தடியடி நடத்தி வாலிபர்களை விரட்டினர். மாநகர் முழுவதும் 500க்கும் மேற்பட்ட போலீசார் பாதுகாப்பு பணியில் ஈடுபட்டனர். அதிவேகமாக பைக் ஓட்டிய வாலிபர்கள் மீது கோட்டை போலீசார் வழக்குப்பதிவு செய்து விசாரித்து வருகின்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 திருச்சியில் புத்தாண்டு கொண்டாட்டத்தில் ரகளை: வாலிபர்களை தடியடி நடத்தி விரட்டிய போலீசார்\n👮 நடவடிக்கை: பாதுகாப்பு பணியில் இருந்த போலீசார் தடியடி நடத்தி ரகளையில் ஈடுபட்ட வாலிபர்களை விரட்டியடித்தனர்.\n\n📰 முழு விவரம்:\nதிருச்சி மாநகரில் டிசம்பர் 31 இரவு புத்தாண்டு கொண்டாட்டத்தின் போது சத்திரம் பேருந்து நிலையம் அண்ணா சிலை பகுதியில் பரபரப்பு ஏற்பட்டது. அங்கு பைக் ரேசில் ஈடுபட்ட வாலிபர்களுக்கு இடையே மோதல் உருவானது.\n\n🏍️ அதிவேகமாக பைக் ஓட்டிய வாலிபர்கள் மீது கோட்டை போலீசார் வழக்குப்பதிவு செய்து விசாரணை நடத்தி வருகின்றனர்.\n🛡️ பாதுகாப்பு: புத்தாண்டு முன்னிட்டு திருச்சி மாநகர் முழுவதும் 500-க்கும் மேற்பட்ட போலீசார் பாதுகாப்பு பணியில் ஈடுபடுத்தப்பட்டனர்.\n📍 சத்திரம் பேருந்து நிலையம், திருச்சி | 01 ஜனவரி 2027\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Chathiram #NewYear2027 #திருச்சி",
+   "prompts": "Police personnel in khaki uniforms stand guard at the Chathiram Bus Stand junction during the night. Several two-wheelers are parked along the curb, left behind or seized after the dispersal. The scene is set against the backdrop of the urban bus stand area with streetlights casting long shadows on the road. The police are seen from behind, looking out over the intersection where the racing occurred. The lighting is a mix of yellow street lamps and the rhythmic blue and red flashes from a nearby police patrol jeep, creating a high-contrast, vivid night scene with crisp details on the asphalt. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail shot of several seized two-wheelers, including colorful sports bikes, parked in a neat row near a police barricade at Chathiram Bus Stand. A wooden police lathi (baton) is propped up against the wheel of the foremost bike, symbolizing the enforcement action. The focus is sharp on the textures of the bike tires and the polished wood of the lathi. The background is softly blurred, showing the distant lights of the Trichy city night. The mood is calm and professional, with rich, saturated colors from the bike paint and the khaki of a nearby officer's trousers seen from the knees down. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle shot of the Anna Statue area near Chathiram Bus Stand under the deep blue night sky. The road is mostly cleared of the racing crowds, with a few TNSTC buses visible inside the bus stand in the background. In the foreground, a group of police officers in khaki are gathered near their white patrol vehicle, maintaining order. The architecture of the Chathiram area is visible under the bright artificial lighting. The composition is eye-level, showing the scale of the security presence across the wide junction. The atmosphere is quiet and respectful following the incident, captured with professional DSLR clarity and high dynamic range. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamalar.com/news/tamil-nadu-news/police-chase-away-youths-on-new-year-s-eve/4419450",
+   "published": "2027-01-01T20:26:03+05:30",
+   "verification": "DRAFT (gemini/gemini-3-flash-preview + repair gemini/gemini-3.1-flash-lite) - fact-check: no problems found",
+   "note": "free-model draft gemini/gemini-3-flash-preview + repair gemini/gemini-3.1-flash-lite, 1 attempt(s), 0 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20270101/71b8e118ee0e62f1.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20270101/852ffbab522bb93e.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20270101/1d4ca94f903fd002.jpg#ai"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20270101/0bdbb8be139d3a61.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20270101/a44f659a96c4cdca.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20270101/fd2880873c5f49b8.jpg#ai"
+   ]
+  },
+  {
+   "tamil_headline": "திருச்சியில் புத்தாண்டு அன்று தமிழக அரசின் முக்கிய அறிவிப்பு: சென்னை, கோவை, மதுரையிலும் அமல்",
+   "english_headline": "TN Government makes major New Year announcement for Trichy, Chennai, Coimbatore, and Madurai",
+   "category": "Government & Services",
+   "location": "Trichy city, Trichy district",
+   "importance": "High",
+   "scope": "district",
+   "post_to": "Trichy 360",
+   "slides_spec": {
+    "v": 3,
+    "cat": "அரசு அறிவிப்பு",
+    "loc": "சென்னை",
+    "hl1": "சென்னை கோவை திருச்சி மதுரையில் அறிவிப்பு",
+    "hl2": "தமிழக அரசின் முக்கிய செய்தி",
+    "slides": [
+     {
+      "title": "முக்கிய அறிவிப்பு",
+      "lines": [
+       "சென்னை, கோவை, திருச்சி, மதுரையில்",
+       "தமிழக அரசு முக்கிய அறிவிப்பு",
+       "புத்தாண்டு அன்று வெளியானது"
+      ]
+     },
+     {
+      "title": "நகரங்கள்",
+      "lines": [
+       "சென்னை, கோவை, திருச்சி, மதுரை",
+       "ஆகிய நான்கு நகரங்களில்",
+       "அரசு அறிவிப்பு அமல்"
+      ]
+     },
+     {
+      "title": "புத்தாண்டு",
+      "lines": [
+       "புத்தாண்டு தினத்தை முன்னிட்டு",
+       "இந்த முக்கிய அறிவிப்பு",
+       "தமிழக அரசு வெளியிட்டுள்ளது"
+      ]
+     }
+    ],
+    "carousel": false
+   },
+   "reel_script": "சென்னை, கோவை, திருச்சி, மதுரையில் புத்தாண்டு அன்று தமிழக அரசு முக்கிய அறிவிப்பு வெளியிட்டுள்ளது. புத்தாண்டு தினத்தை முன்னிட்டு இந்த முக்கிய அறிவிப்பை தமிழக அரசு வெளியிட்டுள்ளது. சென்னை, கோவை, திருச்சி மற்றும் மதுரை ஆகிய நான்கு முக்கிய நகரங்களில் இந்த அறிவிப்பு அமலுக்கு வருகிறது. இந்த அறிவிப்பு தொடர்பான கூடுதல் தகவல்கள் மற்றும் விவரங்கள் தற்போது வெளியாகியுள்ளன. புத்தாண்டு அன்று வெளியான இந்த அறிவிப்பு மக்கள் மத்தியில் பெரும் எதிர்பார்ப்பை ஏற்படுத்தியுள்ளது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "⚡ சென்னை, கோவை, திருச்சி, மதுரையில் புத்தாண்டு அன்று தமிழக அரசு முக்கிய அறிவிப்பு\n📍 இடம்: சென்னை, கோவை, திருச்சி, மதுரை\n\n📰 முழு விவரம்:\nசென்னை, கோவை, திருச்சி மற்றும் மதுரையில் புத்தாண்டு அன்று தமிழக அரசு முக்கிய அறிவிப்பை வெளியிட்டுள்ளது. இந்த நான்கு நகரங்களிலும் இந்த அறிவிப்பு அமலுக்கு வருகிறது.\n\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#tngovt #ministerarunraj #tvk #thanthitv",
+   "prompts": "A group of Tamil Nadu government officials in formal white shirts and veshtis are seated around a large, polished U-shaped wooden table inside the Trichy District Collectorate conference hall. They are reviewing official documents and maps laid out before them, representing the New Year announcement for the city. The room features high ceilings and large windows letting in bright morning sun. The mood is professional and significant, with vivid tones of the dark wood table and crisp white clothing. Professional DSLR, 35mm, eye level, with the officials centered in the frame. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of the iconic Rockfort (Ucchi Pillayar Temple) on its massive rock overlooking Trichy city, representing the urban area receiving the government updates. The temple gopuram and the stone steps are clearly visible against a clear deep-blue sky with a few white clouds. In the foreground, the busy streets of the city are visible from a distance, showing the life of the people affected by the announcement. The light is bright and clear, with high dynamic range and crisp detail on the rock textures and colorful city buildings. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA medium shot from behind of government officials and corporation workers standing in the courtyard of the Trichy District Collectorate building. The grand two-story government building with its distinct architecture serves as the backdrop. The officials are looking toward the building as if discussing the new plans. The scene is bathed in warm golden-hour light, creating long shadows and rich, natural colors. The focus is sharp on the building's facade and the group, with a clean foreground of the paved courtyard. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.thanthitv.com/news/breaking/tn-govt-not-just-chennai-also-in-coimbatore-trichy-and-madurai-breaking-news-on-new-years-day",
+   "published": "",
+   "verification": "DRAFT (gemini/gemini-3.1-flash-lite) - NOT CLEAN, held from posting - problems: not grounded: only 46% of the words come from the article (e.g. புத்தாண்டு, தமிழக, அரசு, புத்தாண்டு, தினத்தை); use the article's own words and facts",
+   "note": "free-model draft gemini/gemini-3.1-flash-lite, 3 attempt(s), 1 validator problem(s)",
+   "post_time": "right after your reply, same day",
+   "_area": "N",
+   "_score": 999,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20270101/a9e3345680f97416.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20270101/73ebb36fa157841b.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20270101/430a5ce8ec46cb72.jpg#ai"
    ]
   }
  ]
