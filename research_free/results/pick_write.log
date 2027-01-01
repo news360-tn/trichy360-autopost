@@ -1,214 +1,99 @@
-writing [N]: வாழை ஆராய்ச்சி மையத்தில் வேலை: யாரெல்லாம் விண்ணப்பிக்கலாம்?
+writing [N]: திருச்சியில் என்ஜினீயர் உள்பட 2 பேரிடம் ரூ.50 லட்சம் ஆன்லைன்
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
+writing [N]: வருடத்தின் முதல் நாளில் பூலோக வைகுண்டத்தில் குவிந்த பக்தர்கள
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
-writing [N]: புத்தாண்டு கொண்டாட்டத்தில் ரகளை வாலிபர்களை விரட்டியடித்த போல
-fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-switching away from gemini/gemini-3.6-flash for 3 min
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-switching away from gemini/gemini-3.5-flash for 3 min
-ok gemini/gemini-3-flash-preview (8s)
-attempt 1 gemini/gemini-3-flash-preview: 4 problems
-  reel_script has 58 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  numbers not found in the article: 30000
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1993 ('இந்திய வேளாண் ஆராய்ச்சி கவுன்சில் (ஐசிஏஆர்), தமிழ்நாட்டின் த'); திருச்சிராப்பள்ளி ('இந்திய வேளாண் ஆராய்ச்சி கவுன்சில் (ஐசிஏஆர்), தமிழ்நாட்டின் த'); 4 ('இந்த மையம் பயிர் மேம்பாடு, பயிர் உற்பத்தி, அறுவடைக்குப் பிந்'); 25 ('இந்த மையம் பயிர் மேம்பாடு, பயிர் உற்பத்தி, அறுவடைக்குப் பிந்'); 1 ('இந்த மையம் பயிர் மேம்பாடு, பயிர் உற்பத்தி, அறுவடைக்குப் பிந்')
-  how to apply: the article tells how to apply but the story leaves out that people apply on the official website (in the voice by its Tamil name, no English letters) - add it, only as the article says it
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-switching away from gemini/gemini-3.6-flash for 3 min
-ok gemini/gemini-3.1-flash-lite (2s)
-repair 1 gemini/gemini-3.1-flash-lite: 4 -> 4 problems
-  reel_script leaves out the headline's key number(s) 000, 30, 30000 (date / time / count / amount) - say them; shorten by dropping repetition and side details instead
-  reel_script has 56 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  numbers not found in the article: 30000
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 4 ('இந்த மையம் பயிர் மேம்பாடு, பயிர் உற்பத்தி, அறுவடைக்குப் பிந்')
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
+ok gemini/gemini-3.6-flash (30s)
+attempt 1 gemini/gemini-3.6-flash: 2 problems
+  hl2 is 32 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
+  sentence 1 (one-line story) has 14 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
 ok gemini/gemini-3.1-flash-lite (1s)
-repair 2 gemini/gemini-3.1-flash-lite: 4 -> 2 problems
-  numbers not found in the article: 30000
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 4 ('இந்த மையம் பயிர் மேம்பாடு, பயிர் உற்பத்தி, அறுவடைக்குப் பிந்')
-ok gemini/gemini-3-flash-preview (11s)
-attempt 1 gemini/gemini-3-flash-preview: 2 problems
-  not as in the article: slide 3 line 3 tells a proof (உறுதி), the article does not - tell only what the article says
-  caption needs 5 hashtags (Instagram max), has 6
-ok gemini/gemini-3.1-flash-lite (1s)
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 0 problems
-repair 1 gemini/gemini-3.1-flash-lite: 2 -> 0 problems
-ok gemini/gemini-3.1-flash-lite (1s)
-proofread rejected (1 problems)
-  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-viral: caption - திருச்சியில் புத்தாண்டு கொண்டாட்டத்தில் ரகளை: பைக் ரேசில் ஈடுபட்ட வாலிபர்களை தடி
-ok gemini/gemini-3-flash-preview (17s)
-attempt 2 gemini/gemini-3-flash-preview: 2 problems
-  numbers not found in the article: 30000
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1993 ('இந்திய வேளாண் ஆராய்ச்சி கவுன்சில் (ஐசிஏஆர்), தமிழ்நாட்டின் த'); திருச்சிராப்பள்ளி ('இந்திய வேளாண் ஆராய்ச்சி கவுன்சில் (ஐசிஏஆர்), தமிழ்நாட்டின் த')
-ok gemini/gemini-3.1-flash-lite (2s)
-repair 1 gemini/gemini-3.1-flash-lite: 2 -> 2 problems
-  reel_script leaves out the headline's key number(s) 000, 30, 30000 (date / time / count / amount) - say them; shorten by dropping repetition and side details instead
-  numbers not found in the article: 30000
-ok gemini/gemini-3-flash-preview (7s)
-ok gemini/gemini-3.1-flash-lite (1s)
-repair 2 gemini/gemini-3.1-flash-lite: 2 -> 2 problems
-  reel_script has 50 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  numbers not found in the article: 30000
-picture library: the private copy is used
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
-library check: tn_bike_accident_01.jpg 35, tn_new_year_01.jpg 10
-image match: True The scene depicts police officers on a street at night, which suits the story about police interventions during New Year
-ok gemini/gemini-3-flash-preview (9s)
-attempt 3 gemini/gemini-3-flash-preview: 2 problems
-  numbers not found in the article: 30000
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1993 ('இந்திய வேளாண் ஆராய்ச்சி கவுன்சில் (ஐசிஏஆர்), தமிழ்நாட்டின் த'); திருச்சிராப்பள்ளி ('இந்திய வேளாண் ஆராய்ச்சி கவுன்சில் (ஐசிஏஆர்), தமிழ்நாட்டின் த'); 25 ('இந்த மையம் பயிர் மேம்பாடு, பயிர் உற்பத்தி, அறுவடைக்குப் பிந்')
-ok gemini/gemini-3.1-flash-lite (1s)
-hl1 stays whole (48 letters): 'திருச்சிராப்பள்ளி: வாழை ஆராய்ச்சி மையத்தில் வேலை'
-repair 1 gemini/gemini-3.1-flash-lite: 2 -> 1 problems
-  numbers not found in the article: 30000
-image match: True The illustration depicts a police officer with lathis next to sport bikes, directly matching the news story context abou
-ok gemini/gemini-3.1-flash-lite (1s)
-hl1 stays whole (48 letters): 'திருச்சிராப்பள்ளி: வாழை ஆராய்ச்சி மையத்தில் வேலை'
-repair 2 gemini/gemini-3.1-flash-lite: 1 -> 1 problems
-  numbers not found in the article: 30000
-hl1 stays whole (48 letters): 'திருச்சிராப்பள்ளி: வாழை ஆராய்ச்சி மையத்தில் வேலை'
-image match: True The scene depicts Indian police officers in uniform stationed at a busy roundabout, which fits the context of a news sto
-images made: 3 for 'Trichy New Year celebrations: Police use'
-ok anthropic/claude-haiku-5-5 (paid call 1 of this run: in 4352, cached 0, cache write 0, out 2220)
-claude repair not done: the repair changed nothing
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20270101-2039","first":"RN-805"}
-posting job started at once
-ok anthropic/claude-haiku-5-5 (paid call 2 of this run: in 1962, cached 0, cache write 25878, out 2437)
-hl1 stays whole (42 letters): 'திருச்சியில் வாழை ஆராய்ச்சி மையத்தில் வேலை'
-claude rewrite anthropic/claude-haiku-5-5: 6 problems
-  reel_script has English words (Agriculture, Horticulture, Microbiology, Professional) - the voice cannot read them; write them in Tamil letters
-  reel_script must have no English letters (write English words and abbreviations in Tamil script)
-  reel_script has 74 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  numbers not found in the article: 30000
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1993 ('இந்திய வேளாண் ஆராய்ச்சி கவுன்சில் (ஐசிஏஆர்), தமிழ்நாட்டின் த')
-  known issue english_in_voice: voice script has English words the voice skips (Agriculture, Horticulture, Microbiology, Professional) - rewrite so it does not happen again
-ok anthropic/claude-haiku-5-5 (paid call 3 of this run: in 4352, cached 0, cache write 0, out 2220)
-claude repair not done: the repair changed nothing
-hl1 stays whole (48 letters): 'திருச்சிராப்பள்ளி: வாழை ஆராய்ச்சி மையத்தில் வேலை'
-ok gemini/gemini-3.1-flash-lite (2s)
-hl1 stays whole (48 letters): 'திருச்சிராப்பள்ளி: வாழை ஆராய்ச்சி மையத்தில் வேலை'
-proofread rejected (3 problems)
-  slide 3 title longer than 18 characters
-  numbers not found in the article: 30000
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1993 ('இந்திய வேளாண் ஆராய்ச்சி கவுன்சில் (ஐசிஏஆர்), தமிழ்நாட்டின் த'); 25 ('இந்த மையம் பயிர் மேம்பாடு, பயிர் உற்பத்தி, அறுவடைக்குப் பிந்')
-viral: voice send line, caption - திருச்சி வாழை ஆராய்ச்சி மையத்தில் வேலை: மாதம் ரூ.30,000 சம்பளம், ஜனவரி 4 கடைசி ந
-ok gemini/gemini-3-flash-preview (8s)
-ok gemini/gemini-3-flash-preview (8s)
-viral: caption - திருச்சி வாழை ஆராய்ச்சி மையத்தில் வேலை: மாதம் ரூ.30,000 சம்பளம், ஜனவரி 4 கடைசி ந
-writing [N]: சென்னை மட்டுமல்ல.. கோவை, திருச்சி, மதுரையிலும்.. Newyear அன்
-ok gemini/gemini-3-flash-preview (10s)
-attempt 1 gemini/gemini-3-flash-preview: 5 problems
-  reel_script has the day word 'இன்று' with no date - write the day as an explicit date (e.g. 'டிசம்பர் 15'), counted from the article's PUBLISHED day
-  slide 2 line 2 has the day word 'இன்று' with no date - write the day as an explicit date (e.g. 'டிசம்பர் 15'), counted from the article's PUBLISHED day
-  reel_script leaves out the headline's key number(s) 4 (date / time / count / amount) - say them; shorten by dropping repetition and side details instead
-  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  not grounded: only 26% of the words come from the article (e.g. உள்ளிட்ட, நகரங்களுக்குப், புத்தாண்டு, தினமான, இன்று); use the article's own words and facts
-ok gemini/gemini-3.1-flash-lite (1s)
-hl1 stays whole (43 letters): 'சென்னை, கோவை, திருச்சி, மதுரையில் அறிவிப்பு'
-repair 1 gemini/gemini-3.1-flash-lite: 5 -> 3 problems
-  reel_script has 27 words; need 45-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  caption needs 5 hashtags (Instagram max), has 7
-  not grounded: only 39% of the words come from the article (e.g. புத்தாண்டு, தமிழக, அரசு, இந்த, நகரங்களுக்கு); use the article's own words and facts
-ok gemini/gemini-3.1-flash-lite (1s)
-hl1 stays whole (43 letters): 'சென்னை, கோவை, திருச்சி, மதுரையில் அறிவிப்பு'
-repair 2 gemini/gemini-3.1-flash-lite: 3 -> 2 problems
-  reel_script has 42 words; need 45-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  not grounded: only 34% of the words come from the article (e.g. புத்தாண்டு, தமிழக, அரசு, இந்த, நான்கு); use the article's own words and facts
-ok gemini/gemini-3-flash-preview (20s)
-attempt 2 gemini/gemini-3-flash-preview: 3 problems
-  reel_script has the day word 'இன்று' with no date - write the day as an explicit date (e.g. 'டிசம்பர் 15'), counted from the article's PUBLISHED day
-  slide 1 line 2 has the day word 'இன்று' with no date - write the day as an explicit date (e.g. 'டிசம்பர் 15'), counted from the article's PUBLISHED day
-  not grounded: only 28% of the words come from the article (e.g. உட்பட, நகரங்களுக்கு, ஒன்றை, தமிழக, அரசு); use the article's own words and facts
-ok gemini/gemini-3.1-flash-lite (1s)
-repair 1 gemini/gemini-3.1-flash-lite: 3 -> 3 problems
-  reel_script has the day word 'இன்று' with no date - write the day as an explicit date (e.g. 'டிசம்பர் 15'), counted from the article's PUBLISHED day
-  slide 1 line 2 has the day word 'இன்று' with no date - write the day as an explicit date (e.g. 'டிசம்பர் 15'), counted from the article's PUBLISHED day
-  not grounded: only 44% of the words come from the article (e.g. புத்தாண்டு, தமிழக, அரசு, புத்தாண்டு, தினமான); use the article's own words and facts
-ok gemini/gemini-3.1-flash-lite (1s)
-repair 2 gemini/gemini-3.1-flash-lite: 3 -> 3 problems
-  slide 1 line 2 has the day word 'இன்று' with no date - write the day as an explicit date (e.g. 'டிசம்பர் 15'), counted from the article's PUBLISHED day
-  reel_script has 34 words; need 45-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  not grounded: only 47% of the words come from the article (e.g. புத்தாண்டு, தமிழக, அரசு, புத்தாண்டு, தினத்தில்); use the article's own words and facts
-ok gemini/gemini-3-flash-preview (9s)
-attempt 3 gemini/gemini-3-flash-preview: 3 problems
+repair 1 gemini/gemini-3.1-flash-lite: 2 -> 3 problems
   reel_script has the day word 'இன்று' with no date - write the day as an explicit date (e.g. 'டிசம்பர் 15'), counted from the article's PUBLISHED day
   caption has the day word 'இன்று' with no date - write the day as an explicit date (e.g. 'டிசம்பர் 15'), counted from the article's PUBLISHED day
-  not grounded: only 31% of the words come from the article (e.g. புத்தாண்டு, தினமான, இன்று, தமிழக, அரசு); use the article's own words and facts
+  slide 1 line 1 has the day word 'இன்று' with no date - write the day as an explicit date (e.g. 'டிசம்பர் 15'), counted from the article's PUBLISHED day
 ok gemini/gemini-3.1-flash-lite (0s)
-repair 1 gemini/gemini-3.1-flash-lite: 3 -> 2 problems
-  reel_script has 24 words; need 45-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  not grounded: only 43% of the words come from the article (e.g. புத்தாண்டு, தமிழக, அரசு, இந்த, புத்தாண்டு); use the article's own words and facts
-ok gemini/gemini-3.1-flash-lite (1s)
-repair 2 gemini/gemini-3.1-flash-lite: 2 -> 1 problems
-  not grounded: only 46% of the words come from the article (e.g. புத்தாண்டு, தமிழக, அரசு, புத்தாண்டு, தினத்தை); use the article's own words and facts
-ok anthropic/claude-haiku-5-5 (paid call 4 of this run: in 2460, cached 0, cache write 0, out 1102)
-claude repair 1 anthropic/claude-haiku-5-5: 1 -> 5 problems
-  reel_script has English words (New, Year) - the voice cannot read them; write them in Tamil letters
-  reel_script must have no English letters (write English words and abbreviations in Tamil script)
-  reel_script has 33 words; need 45-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  known issue english_in_voice: voice script has English words the voice skips (New, Year) - rewrite so it does not happen again
-ok anthropic/claude-haiku-5-5 (paid call 5 of this run: in 979, cached 25878, cache write 0, out 1415)
-hl2 stays whole (29 letters): 'சென்னை, கோவை, திருச்சி, மதுரை'
-claude rewrite anthropic/claude-haiku-5-5: 4 problems
-  reel_script has 31 words; need 45-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  not grounded: location 'தமிழ்நாடு' is not in the article
-  not grounded: only 31% of the words come from the article (e.g. புத்தாண்டு, நாளில், தமிழ்நாடு, அரசின், அமைச்சர்); use the article's own words and facts
-  hl1 (the first headline on screen) must name the place 'தமிழ்நாடு', e.g. 'தமிழ்நாடு: ...' or 'தமிழ்நாடு-இல் ...' - viewers share news of their own area
-ok anthropic/claude-haiku-5-5 (paid call 6 of this run: in 2460, cached 0, cache write 0, out 1116)
-claude repair 1 anthropic/claude-haiku-5-5: 1 -> 2 problems
-  reel_script has 33 words; need 45-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-ok gemini/gemini-3.1-flash-lite (1s)
+hl2 stays whole (32 letters): '4 மணி நேரம் காத்திருந்து தரிசனம்'
+repair 2 gemini/gemini-3.1-flash-lite: 2 -> 2 problems
+  reel_script has the day word 'இன்று' with no date - write the day as an explicit date (e.g. 'டிசம்பர் 15'), counted from the article's PUBLISHED day
+  reel_script has 42 words; need 45-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+hl2 stays whole (32 letters): '4 மணி நேரம் காத்திருந்து தரிசனம்'
+hl2 stays whole (32 letters): '4 மணி நேரம் காத்திருந்து தரிசனம்'
+fail gemini/gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing h
+ok gemini/gemini-3.5-flash-lite (1s)
+hl2 stays whole (32 letters): '4 மணி நேரம் காத்திருந்து தரிசனம்'
 proofread rejected (2 problems)
+  slide 1 title longer than 18 characters
   sentence 1 (one-line story) has 14 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  not grounded: only 45% of the words come from the article (e.g. மற்றும், புத்தாண்டு, தினத்தை, முன்னிட்டு, தமிழக); use the article's own words and facts
-viral: caption - திருச்சியில் புத்தாண்டு அன்று தமிழக அரசின் முக்கிய அறிவிப்பு: சென்னை, கோவை, மதுர
-ok gemini/gemini-3-flash-preview (8s)
-library check: tn_new_year_01.jpg 65
-image match: True The illustration depicts a government or official meeting around a large table, which suits the story of a major governm
-image match: True The image clearly shows the Rockfort Temple in Trichy, which directly suits the news story mentioning Trichy. There are 
-image match: True The scene depicts government officials or representatives in front of a grand building, which fits the context of a gove
-image match: refused - garbled letters on a board
-image match: True The illustration depicts a group of men gathered in front of a government-style building, which appropriately suits a ne
-images made: 3 for 'TN Government makes major New Year annou'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20270101-2041","first":"RN-806"}
+viral: caption - ஸ்ரீரங்கம் ரங்கநாதர் கோவிலில் ஆங்கில புத்தாண்டு தரிசனம்: 4 மணி நேரம் காத்திருந்த
+ok gemini/gemini-3.6-flash (37s)
+attempt 1 gemini/gemini-3.6-flash: 4 problems
+  slide 2 line 1 is cut off mid-phrase (' தொட்டதால் போன் ஹேக்') - write a complete short phrase
+  numbers not found in the article: 53
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 24 ('கடந்த நவம்பர் 24-ந் தேதி தனது செல்போன் எண் ஒரு டிரேடிங் டெலி'); 15,209 ('பின்னர், அவர் மீண்டும் செல்போனை இயக்கிய போது, யாரோ ஒருவர் அவ'); 50 ('திருச்சியில் என்ஜினீயர் உள்பட 2 பேரிடம் ரூ.50 லட்சம் ஆன்லைன்')
+  known issue card_cut_mid_phrase: card cut off mid-phrase ('கைத் தொட்டதால் போன் ஹேக்') - rewrite so it does not happen again
+ok gemini/gemini-3.5-flash-lite (4s)
+repair 1 gemini/gemini-3.5-flash-lite: 4 -> 2 problems
+  slide 2 line 1 is cut off mid-phrase (' தொட்டதால் போன் ஹேக்') - write a complete short phrase
+  known issue card_cut_mid_phrase: card cut off mid-phrase ('பைத் தொட்டதால் போன் ஹேக்') - rewrite so it does not happen again
+fail gemini/gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing h
+ok groq/openai/gpt-oss-120b (2s)
+ok gemini/gemini-3.6-flash (35s)
+picture library: the private copy is used
+ok gemini/gemini-3.6-flash (30s)
+factcheck by gemini/gemini-3.6-flash: 2 problems
+  The reel_script invents a detail that police issued a warning against clicking unwanted online links, which is not mentioned in the article
+  The caption names private persons (victims/complainants Valan Arasu and Ibramsa) in a crime news
+repair 2 groq/openai/gpt-oss-120b: 2 -> 2 problems
+  fact-check: The reel_script invents a detail that police issued a warning against clicking unwanted online links, which is not mentioned in the article
+  fact-check: The caption names private persons (victims/complainants Valan Arasu and Ibramsa) in a crime news
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_gener
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m7
+too large for groq/qwen/qwen3.8-27b - skipped for 30 min
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
+library check: lib_temple_perumal_1.jpg 92, lib_temple_shiva_1.jpg 85, tn_new_year_01.jpg 30, tn_temple_02.jpg 75
+image match: True The illustration depicts devotees lined up in a temple corridor, which directly suits the news story about people waitin
+image match: True The illustration depicts devotees gathered at a grand Hindu temple, matching the news story about people thronging the t
+images made: 3 for 'Devotees throng Srirangam Ranganathaswam'
+ok gemini/gemini-3.6-flash (19s)
+proofread by gemini/gemini-3.6-flash: 2 problems
+viral: voice send line, caption - திருச்சியில் என்ஜினீயர் உட்பட 2 பேரிடம் ரூ.50 லட்சம் ஆன்லைன் மோசடி: சைபர் கிரைம்
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20270101-2056","first":"RN-807"}
+posting job started at once
+ok gemini/gemini-3.6-flash (22s)
+library check: lib_online_fraud_1.jpg 85, mhs_police_inquiry_1.jpg 75, tn_money_fraud_01.jpg 35
+library check, gemini-3.5-flash-lite: ReadTimeout HTTPSConnectionPool(host='generativelang
+opening check: th_fraud_1.jpg 88, th_fraud_2.jpg 35, th_fraud_3.jpg 92, th_fraud_4.jpg 45
+image match: True The illustration shows financial documents and a smartphone with a trading chart alongside a sleeve, fitting a story abo
+image match: True The illustration depicts a police station with officers and a police vehicle, fitting the news story about cyber crime p
+images made: 3 for 'Online fraud of Rs 50 lakh from two pers'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20270101-2057","first":"RN-808"}
 earlier stories still waiting for images: []
 instagram check: 46 recent posts read from the page
 pick round: only the picked links are written (research_free/pick.py)
+manual link added (reserve): https://www.dailythanthi.com/devotional/margazhi-pavai-nonbu-day-17-at-the-andal-shrine-in-srirangam
 manual link added (reserve): https://www.maalaimalar.com/news/tamilnadu/malaysian-flight-returns-to-trichy-after-bird-strike-mid-air
-manual link added (reserve): https://www.maalaimalar.com/news/tamilnadu/rs-50-lakh-swindled-from-2-people-including-an-engineer-in-an-online-scam-in-trichy
-manual link added (reserve): https://www.thanthitv.com/news/breaking/tn-govt-not-just-chennai-also-in-coimbatore-trichy-and-madurai-breaking-news-on-new-years-day
-manual link added: https://www.dinamani.com/employment/2027/Jan/01/latest-recruitment-and-young-professional-i-at-nrcb
-manual link added: https://www.dinamalar.com/news/tamil-nadu-news/police-chase-away-youths-on-new-year-s-eve/4419450
+manual link added (reserve): https://www.thanthitv.com/%E0%AE%9A%E0%AE%AE%E0%AF%80%E0%AE%AA%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%BF%E0%AE%AF-%E0%AE%9A%E0%AF%86%E0%AE%AF%E0%AF%8D%E0%AE%A4%E0%AE%BF%E0%AE%95%E0%AE%B3%E0%AF%8D/live-trichy-east-temple-crowd-2
+manual link added: https://www.thanthitv.com/news/tamilnadu/trichy-sri-ranganatha-swamy-temple-devotees-flock-to-the-bhooloka-vaikuntam-on-the-first-day-of-2027
+manual link added: https://www.maalaimalar.com/news/tamilnadu/rs-50-lakh-swindled-from-2-people-including-an-engineer-in-an-online-scam-in-trichy
 candidate filter: collected=5
 to write: 5 Trichy district candidates (max 2 stories)
 round: top 2 of 5 candidates
 candidates waiting: 5 Trichy; time left 79 min
-try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-news/police-chase-
-try (N) manual=True: https://www.dinamani.com/employment/2027/Jan/01/latest-recru
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})
+try (N) manual=True: https://www.maalaimalar.com/news/tamilnadu/rs-50-lakh-swindl
+try (N) manual=True: https://www.thanthitv.com/news/tamilnadu/trichy-sri-ranganat
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})
 posting job started at once
-NOT filed (N) வாழை ஆராய்ச்சி மையத்தில் வேலை: யாரெல்லாம் விண்ணப்ப: duplicate after write
-try (N) manual=True: https://www.thanthitv.com/news/breaking/tn-govt-not-just-che
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 7})
-candidate loop ended: left 2, tried={'N': 3}, done={'N': 2}, time left 75 min
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})
+candidate loop ended: left 3, tried={'N': 2}, done={'N': 2}, time left 76 min
 filed: 2 Trichy district stories (target 2), reels only
 queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":2,"updated":3} 
+All News sheet: {"ok":true,"added":3,"updated":2} 
 stories: 2
