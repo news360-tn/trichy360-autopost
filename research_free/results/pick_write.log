@@ -1,28 +1,11 @@
-writing [N]: சாலை மையத் தடுப்பில் இருசக்கர வாகனம் மோதி இளைஞா் உயிரிழப்பு
-writing [N]: கோயில்களில் உண்டியல்களை 
-திருடியவா் கைது
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
+writing [N]: பொங்கல் பரிசுத் தொகுப்பு கரும்புக்கு ரூ. 50 விலை வழங்க விவசா
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
   "error": {
     "code": 503,
     "message": "This model is currently experiencing high d
-writing [N]: சில்லி பாயின்ட்...
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-switching away from gemini/gemini-3.6-flash for 3 min
+writing [N]: கால்நடைகளை கடிக்கும் மர்ம விலங்கு மலைக்கிராம மக்கள் ஆர்ப்பாட
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
   "error": {
     "code": 503,
@@ -32,216 +15,78 @@ fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, please che
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-switching away from gemini/gemini-3.6-flash for 3 min
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-switching away from gemini/gemini-3.5-flash for 3 min
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-switching away from gemini/gemini-3.5-flash for 3 min
-ok gemini/gemini-3-flash-preview (13s)
-attempt 1 gemini/gemini-3-flash-preview: 1 problems
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 3 ('பைனலில் சீனாவின் ஸூ ஜினருடன் மோதிய போதனா 3வது போட்டியில் வெற'); 1,082 ('நமீபியாவின் லூரென் ஸ்டீன்கேம்ப் (1,082), ரோகித் ஷர்மா (954),'); 954 ('நமீபியாவின் லூரென் ஸ்டீன்கேம்ப் (1,082), ரோகித் ஷர்மா (954),'); 892 ('நமீபியாவின் லூரென் ஸ்டீன்கேம்ப் (1,082), ரோகித் ஷர்மா (954),'); 888 ('நமீபியாவின் லூரென் ஸ்டீன்கேம்ப் (1,082), ரோகித் ஷர்மா (954),'); 2 ('இந்த பெருமையைப் பெறும் 2வது நியூசிலாந்து வீரர் வில்லியம்சன்.')
+dead for this round: gemini/gemini-3.5-flash
+ok gemini/gemini-3-flash-preview (10s)
+attempt 1 gemini/gemini-3-flash-preview: 3 problems
+  reel_script has 91 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  hl1 (the first headline on screen) must name the place 'திருச்சி', e.g. 'திருச்சி: ...' or 'திருச்சி-இல் ...' - viewers share news of their own area
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 35 ('ஆனால், நிகழாண்டில் இதுவரையில் பொங்கலுக்கான கரும்பு கொள்முதல்'); 30 ('எனவே, 2027 பொங்கலுக்கு அரசு கொள்முதல் செய்யும் கரும்பு ஒன்று')
 ok gemini/gemini-3.1-flash-lite (2s)
-repair 1 gemini/gemini-3.1-flash-lite: 1 -> 2 problems
-  reel_script has 74 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 2 ('இந்த பெருமையைப் பெறும் 2வது நியூசிலாந்து வீரர் வில்லியம்சன்.')
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-switching away from gemini/gemini-3.5-flash for 3 min
-ok gemini/gemini-3.1-flash-lite (2s)
-repair 2 gemini/gemini-3.1-flash-lite: 1 -> 3 problems
-  reel_script has 83 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  reel_script has numbers without their meaning ((892, (888); write what each number is: '15 வயது', '30 பாட்டில்கள்', 'அக்டோபர் 26ஆம் தேதி'
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 3 ('பைனலில் சீனாவின் ஸூ ஜினருடன் மோதிய போதனா 3வது போட்டியில் வெற'); 3 ('எனினும், விதிமுறைப்படி 3வது நகர்த்தலை செய்யும் முன்பாக அது க'); 2 ('இந்த பெருமையைப் பெறும் 2வது நியூசிலாந்து வீரர் வில்லியம்சன்.')
-ok gemini/gemini-3.1-flash-lite (2s)
-proofread rejected (2 problems)
-  post_to must be 'Trichy 360'
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 3 ('பைனலில் சீனாவின் ஸூ ஜினருடன் மோதிய போதனா 3வது போட்டியில் வெற'); 1,082 ('நமீபியாவின் லூரென் ஸ்டீன்கேம்ப் (1,082), ரோகித் ஷர்மா (954),'); 954 ('நமீபியாவின் லூரென் ஸ்டீன்கேம்ப் (1,082), ரோகித் ஷர்மா (954),'); 892 ('நமீபியாவின் லூரென் ஸ்டீன்கேம்ப் (1,082), ரோகித் ஷர்மா (954),'); 888 ('நமீபியாவின் லூரென் ஸ்டீன்கேம்ப் (1,082), ரோகித் ஷர்மா (954),'); 2 ('இந்த பெருமையைப் பெறும் 2வது நியூசிலாந்து வீரர் வில்லியம்சன்.')
-viral: caption - திருச்சி சிறுமி போதனா உலக செஸ் போட்டியில் வெள்ளிப் பதக்கம் வென்று சாதனை
-ok gemini/gemini-3-flash-preview (6s)
-bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20270101-0437","first":"RN-795"}
-posting job started at once
-writing [N]: அரசுப் பேருந்தில் பயணம் செய்த
-ஜவுளிக்கடை ஊழியா் உயிரிழப்பு
-fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-ok gemini/gemini-3-flash-preview (33s)
-attempt 1 gemini/gemini-3-flash-preview: 1 problems
-  hl1 is 46 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+hl1 stays whole (41 letters): 'திருச்சி: பொங்கல் கரும்புக்கு ரூ. 50 விலை'
+repair 1 gemini/gemini-3.1-flash-lite: 3 -> 2 problems
+  reel_script has 59 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 35 ('ஆனால், நிகழாண்டில் இதுவரையில் பொங்கலுக்கான கரும்பு கொள்முதல்')
 ok gemini/gemini-3.1-flash-lite (1s)
-hl1 stays whole (41 letters): 'திருச்சியில் பேருந்தில் ஊழியர் உயிரிழப்பு'
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 0 problems
-repair 1 gemini/gemini-3.1-flash-lite: 1 -> 0 problems
-hl1 stays whole (41 letters): 'திருச்சியில் பேருந்தில் ஊழியர் உயிரிழப்பு'
+hl1 stays whole (41 letters): 'திருச்சி: பொங்கல் கரும்புக்கு ரூ. 50 விலை'
+repair 2 gemini/gemini-3.1-flash-lite: 2 -> 2 problems
+  reel_script has 59 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 35 ('ஆனால், நிகழாண்டில் இதுவரையில் பொங்கலுக்கான கரும்பு கொள்முதல்')
+hl1 stays whole (41 letters): 'திருச்சி: பொங்கல் கரும்புக்கு ரூ. 50 விலை'
+hl1 stays whole (41 letters): 'திருச்சி: பொங்கல் கரும்புக்கு ரூ. 50 விலை'
 ok gemini/gemini-3.1-flash-lite (2s)
-hl1 stays whole (41 letters): 'திருச்சியில் பேருந்தில் ஊழியர் உயிரிழப்பு'
-proofread rejected (1 problems)
-  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-viral: caption - திருச்சி பஞ்சப்பூர் பேருந்து நிலையத்தில் பரபரப்பு: அரசுப் பேருந்து இருக்கையிலேயே
+hl1 stays whole (41 letters): 'திருச்சி: பொங்கல் கரும்புக்கு ரூ. 50 விலை'
+proofread by gemini/gemini-3.1-flash-lite: 2 problems
+viral: caption - திருச்சியில் பொங்கல் கரும்புக்கு ரூ. 50 விலை வழங்க விவசாயிகள் கோரிக்கை: ஒரு அட்ட
 ok gemini/gemini-3-flash-preview (6s)
-fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20270101-0837","first":"RN-799"}
+posting job started at once
+fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+switching away from gemini/gemini-3.6-flash for 3 min
+ok gemini/gemini-3-flash-preview (14s)
+attempt 1 gemini/gemini-3-flash-preview: 1 problems
+  reel_script has 80 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+ok gemini/gemini-3.1-flash-lite (0s)
+repair 1 gemini/gemini-3.1-flash-lite: 1 -> 1 problems
+  reel_script has 58 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+ok gemini/gemini-3.1-flash-lite (0s)
+repair 2 gemini/gemini-3.1-flash-lite: 1 -> 1 problems
+  reel_script has the day word 'நேற்று' with no date - write the day as an explicit date (e.g. 'டிசம்பர் 15'), counted from the article's PUBLISHED day
+ok gemini/gemini-3.1-flash-lite (1s)
+proofread rejected (2 problems)
+  slide 2 line 1 longer than 60 characters
+  slide 3 line 2 longer than 60 characters
+viral: caption - துறையூர் அருகே ஆடுகளைக் கொல்லும் மர்ம விலங்கு: இறந்த ஆடுகளுடன் கிராம மக்கள் ஆர்ப
+ok gemini/gemini-3-flash-preview (6s)
 picture library: the private copy is used
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
-library check: tn_death_condolence_01.jpg 35
-image match: True The illustration depicts a bus and police personnel which fits the news context of a bus incident, and the visible text 
-image match: True The illustration depicts a bus and an ambulance, fitting the context of a public transportation bus incident, and the te
-ok gemini/gemini-3-flash-preview (11s)
-attempt 1 gemini/gemini-3-flash-preview: 1 problems
-  reel_script has 75 words; need 46-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-ok gemini/gemini-3.1-flash-lite (1s)
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 0 problems
-repair 1 gemini/gemini-3.1-flash-lite: 1 -> 0 problems
-image match: True The illustration depicts a bus stand with a government bus and security or officials, which suits the story of an incide
-ok gemini/gemini-3.1-flash-lite (2s)
-images made: 3 for 'Textile shop worker found dead in govern'
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 0 problems
-proofread by gemini/gemini-3.1-flash-lite: 0 problems
-viral: voice send line, caption - திருச்சி-புதுக்கோட்டை சாலையில் விபத்து: மையத் தடுப்பில் பைக் மோதி இளைஞர் உயிரிழப
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20270101-0439","first":"RN-796"}
-ok gemini/gemini-3-flash-preview (7s)
-writing [N]: புத்தகங்களுடன் புத்தாண்டு கொண்டாட்டம்
-fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-ok gemini/gemini-3-flash-preview (14s)
-attempt 1 gemini/gemini-3-flash-preview: 3 problems
-  not as in the article: caption tells that someone was sent to prison (சிறை), the article does not - tell only what the article says
-  reel_script has 73 words; need 55-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  known issue person_named_in_crime: a private person is named in a crime news (பாலமுருகன்) - name nobody but officers and politicians: say 'ஒருவர்', '2 பேர்' or what the person does ('ஆம்புலன்ஸ் டிரைவர் ஒருவர்') from the town or district, for the victim 'பாதிக்கப்பட்டவர்'; no age, no family, no exact area of the person - rewrite so it does not happen again
-ok gemini/gemini-3.1-flash-lite (2s)
-repair 1 gemini/gemini-3.1-flash-lite: 3 -> 2 problems
-  reel_script leaves out the headline's key number(s) 4 (date / time / count / amount) - say them; shorten by dropping repetition and side details instead
-  reel_script has 48 words; need 55-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-ok gemini/gemini-3.1-flash-lite (1s)
-repair 2 gemini/gemini-3.1-flash-lite: 2 -> 1 problems
-  known issue person_named_in_crime: a private person is named in a crime news (அருள், முருகன்) - name nobody but officers and politicians: say 'ஒருவர்', '2 பேர்' or what the person does ('ஆம்புலன்ஸ் டிரைவர் ஒருவர்') from the town or district, for the victim 'பாதிக்கப்பட்டவர்'; no age, no family, no exact area of the person - rewrite so it does not happen again
-ok gemini/gemini-3-flash-preview (10s)
-attempt 2 gemini/gemini-3-flash-preview: 2 problems
-  not as in the article: reel_script tells that someone was sent to prison (சிறை), the article does not - tell only what the article says
-  reel_script has 80 words; need 55-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-ok gemini/gemini-3.1-flash-lite (1s)
-repair 1 gemini/gemini-3.1-flash-lite: 2 -> 1 problems
-  known issue person_named_in_crime: a private person is named in a crime news (முருகன்) - name nobody but officers and politicians: say 'ஒருவர்', '2 பேர்' or what the person does ('ஆம்புலன்ஸ் டிரைவர் ஒருவர்') from the town or district, for the victim 'பாதிக்கப்பட்டவர்'; no age, no family, no exact area of the person - rewrite so it does not happen again
-fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-ok gemini/gemini-3.1-flash-lite (1s)
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 0 problems
-repair 2 gemini/gemini-3.1-flash-lite: 1 -> 0 problems
-ok gemini/gemini-3.1-flash-lite (1s)
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 2 problems
-  The reel_script and slides_spec mention the name of the accused (Arul), which is a violation of the rule regarding naming private persons in crime news.
-  The slides_spec states 'ரோந்து சென்ற போலீசார் பிடிபட்டனர்' (Police on patrol were caught), which is grammatically incorrect and conveys the wrong meaning; it should state that the suspect was caught by the police.
-proofread rejected (2 problems)
-  fact-check: The reel_script and slides_spec mention the name of the accused (Arul), which is a violation of the rule regarding naming private persons in crime news.
-  fact-check: The slides_spec states 'ரோந்து சென்ற போலீசார் பிடிபட்டனர்' (Police on patrol were caught), which is grammatically incorrect and conveys the wrong meaning; it should state that the suspect was caught by the police.
-viral: caption - உப்பிலியபுரம் அருகே கோயில்களில் உண்டியல் திருட்டு: வாலிபர் கைது
-ok gemini/gemini-3-flash-preview (7s)
-writing [N]: காவிரி, கொள்ளிடத்தில் ஆழ்துளை கிணறுகள் அமைக்க எதிர்ப்பு
-ok gemini/gemini-3-flash-preview (9s)
-attempt 1 gemini/gemini-3-flash-preview: 3 problems
-  hl1 is 51 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  hl2 is 29 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-  reel_script has 74 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-ok gemini/gemini-3.1-flash-lite (1s)
-hl1 stays whole (43 letters): 'ஸ்ரீரங்கத்தில் புதிய கிணறுகளுக்கு எதிர்ப்பு'
-hl2 stays whole (29 letters): 'தடுப்பணை கட்ட மக்கள் கோரிக்கை'
-repair 1 gemini/gemini-3.1-flash-lite: 3 -> 1 problems
-  reel_script has 54 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-ok gemini/gemini-3.1-flash-lite (0s)
-hl1 stays whole (43 letters): 'ஸ்ரீரங்கத்தில் புதிய கிணறுகளுக்கு எதிர்ப்பு'
-hl2 stays whole (29 letters): 'தடுப்பணை கட்ட மக்கள் கோரிக்கை'
-repair 2 gemini/gemini-3.1-flash-lite: 1 -> 1 problems
-  reel_script has 56 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-hl1 stays whole (43 letters): 'ஸ்ரீரங்கத்தில் புதிய கிணறுகளுக்கு எதிர்ப்பு'
-hl2 stays whole (29 letters): 'தடுப்பணை கட்ட மக்கள் கோரிக்கை'
-hl1 stays whole (43 letters): 'ஸ்ரீரங்கத்தில் புதிய கிணறுகளுக்கு எதிர்ப்பு'
-hl2 stays whole (29 letters): 'தடுப்பணை கட்ட மக்கள் கோரிக்கை'
-ok gemini/gemini-3.1-flash-lite (1s)
-hl1 stays whole (43 letters): 'ஸ்ரீரங்கத்தில் புதிய கிணறுகளுக்கு எதிர்ப்பு'
-hl2 stays whole (29 letters): 'தடுப்பணை கட்ட மக்கள் கோரிக்கை'
-proofread by gemini/gemini-3.1-flash-lite: 1 problems
-viral: caption - ஸ்ரீரங்கம் மேலூர் பகுதியில் புதிய ஆழ்துளை கிணறுகள் அமைக்க எதிர்ப்பு: தடுப்பணை கட
-ok gemini/gemini-3-flash-preview (8s)
-bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20270101-0441","first":"RN-797"}
-fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-ok gemini/gemini-3-flash-preview (18s)
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 2 problems
-  The reel_script states the book exhibition took place on January 1st, whereas the article states it took place on Thursday (December 31st).
-  The reel_script incorrectly states that students donated the books they bought to the library, whereas the article says 'many people' (not specifically the students) donated the books they bought.
-attempt 1 gemini/gemini-3-flash-preview: 2 problems
-  fact-check: The reel_script states the book exhibition took place on January 1st, whereas the article states it took place on Thursday (December 31st).
-  fact-check: The reel_script incorrectly states that students donated the books they bought to the library, whereas the article says 'many people' (not specifically the students) donated the books they bought.
-ok gemini/gemini-3.1-flash-lite (1s)
-ok gemini/gemini-3.1-flash-lite (1s)
-factcheck by gemini/gemini-3.1-flash-lite: 3 problems
-  The reel_script mentions 'ஆஸ்திரேலியாவிலிருந்து வந்திருந்த மாணவிகள்' (students who came from Australia), but the article specifies they came from 'ஆஸ்திரேலியா தலைநகா் சிட்னி' (Sydney, the capital of Australia).
-  The slides_spec mentions 'ஆஸ்திரேலிய மாணவிகள் சாலிகா, ரசீனா பங்கேற்பு', which includes the names of private individuals (students) in a news report, violating the privacy policy for non-public figures.
-  The caption includes the names of private individuals ('மாணவி பிரதிக்க்ஷா', 'மாணவிகள் சாலிகா மற்றும் ரசீனா'), which violates the privacy policy for non-public figures.
-repair 1 gemini/gemini-3.1-flash-lite: 2 -> 3 problems
-  fact-check: The reel_script mentions 'ஆஸ்திரேலியாவிலிருந்து வந்திருந்த மாணவிகள்' (students who came from Australia), but the article specifies they came from 'ஆஸ்திரேலியா தலைநகா் சிட்னி' (Sydney, the capital of Australia).
-  fact-check: The slides_spec mentions 'ஆஸ்திரேலிய மாணவிகள் சாலிகா, ரசீனா பங்கேற்பு', which includes the names of private individuals (students) in a news report, violating the privacy policy for non-public figures.
-  fact-check: The caption includes the names of private individuals ('மாணவி பிரதிக்க்ஷா', 'மாணவிகள் சாலிகா மற்றும் ரசீனா'), which violates the privacy policy for non-public figures.
-ok gemini/gemini-3.1-flash-lite (1s)
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 0 problems
-repair 2 gemini/gemini-3.1-flash-lite: 2 -> 0 problems
-ok gemini/gemini-3.1-flash-lite (2s)
-proofread rejected (1 problems)
-  post_to must be 'Trichy 360'
-viral: caption - திருச்சி சுந்தர்ராஜ் நகரில் புத்தகங்களுடன் புத்தாண்டு: மாணவர்கள் உண்டியல் சேமிப்
-ok gemini/gemini-3-flash-preview (7s)
-bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20270101-0442","first":"RN-798"}
+library check: lib_protest_crowd_1.jpg 35, tn_cattle_milk_01.jpg 10, tn_protest_01.jpg 45
+image match: True The scene depicts villagers with dead goats, which matches the story. However, the text on the bus 'UPPILLYPPURAMS' is a
+image match: refused - garbled letters on a board
+image match: True The illustration depicts villagers protesting with dead goats in front of a bus, fitting the local news story well, and 
+image match: True The illustration depicts dead goats on a road in front of people, fitting the news story about livestock deaths and prot
+image match: True The scene depicts a bus stand or foothill area in Tamil Nadu matching the rural foothills context, and text on signs is 
+images made: 3 for 'Villagers protest with dead goats in Upp'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20270101-0838","first":"RN-800"}
 earlier stories still waiting for images: []
 instagram check: 50 recent posts read from the page
 pick round: only the picked links are written (research_free/pick.py)
-manual link added (reserve): https://www.dinamalar.com/news/tamil-nadu-district-news-trichirappalli/mysterious-animal-bites-cattle-villagers-stage-protest/4418435
-manual link added (reserve): https://www.dinamalar.com/news/tamil-nadu-district-news-trichirappalli/cauvery-opposition-to-the-construction-of-borewells-in-the-basin/4418436
-manual link added (reserve): https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/31/celebrating-the-new-year-with-books
-manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/31/அரசுப்-பேருந்தில்-பயணம்-செய்தஜவுளிக்கடை-ஊழியா்-உயிரிழப்பு
-manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/31/கோயில்களில்-உண்டியல்களை-திருடியவா்-கைது
-manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2026/Dec/31/youth-dies-after-two-wheeler-crashes-into-road-median
-manual link added: https://www.dinakaran.com/news/silly_point-65/amp
-candidate filter: collected=7
-to write: 7 Trichy district candidates (max 4 stories)
-round: top 4 of 7 candidates
-candidates waiting: 7 Trichy; time left 79 min
-try (N) manual=True: https://www.dinakaran.com/news/silly_point-65/amp
+manual link added: https://www.dinamalar.com/news/tamil-nadu-district-news-trichirappalli/mysterious-animal-bites-cattle-villagers-stage-protest/4418435
+manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2027/Jan/01/farmers-demand-a-price-of-rs-50-for-sugarcane-supplied-for-the-pongal-gift-hamper
+candidate filter: collected=2
+to write: 2 Trichy district candidates (max 2 stories)
+round: top 2 of 2 candidates
+candidates waiting: 2 Trichy; time left 79 min
 try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
-try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
+try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-district-news-tric
 auto images: 0 of 1 stories ({})
 posting job started at once
-try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})
-NOT filed (N) சாலை மையத் தடுப்பில் இருசக்கர வாகனம் மோதி இளைஞா் உ: duplicate after write
-try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
-NOT filed (N) கோயில்களில் உண்டியல்களை 
-திருடியவா் கைது: duplicate after write
-try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-district-news-tric
-auto images: 0 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})
-auto images: 0 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})
-candidate loop ended: left 1, tried={'N': 6}, done={'N': 4}, time left 74 min
-filed: 4 Trichy district stories (target 4), reels only
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})
+candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 77 min
+filed: 2 Trichy district stories (target 2), reels only
 queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":5,"updated":2} 
-stories: 4
+All News sheet: {"ok":true,"added":1,"updated":1} 
+stories: 2
