@@ -125,7 +125,8 @@
    "alts": [
     "https://www.dinamalar.com/news/tamil-nadu-news/plane-makes-emergency-landing-after-bird-hit/4419503"
    ],
-   "listed_at": "2027-01-02T00:33:35.405162+05:30"
+   "listed_at": "2027-01-02T00:33:35.405162+05:30",
+   "picked_at": "2027-01-02T00:36:06.756650+05:30"
   },
   "Cae7abb3": {
    "id": "Cae7abb3",
@@ -138,7 +139,8 @@
    "score": 3.3,
    "power_cut": false,
    "suicide": false,
-   "listed_at": "2027-01-02T00:33:35.405162+05:30"
+   "listed_at": "2027-01-02T00:33:35.405162+05:30",
+   "picked_at": "2027-01-02T00:36:06.756653+05:30"
   }
  },
  "rounds": {
@@ -794,8 +796,23 @@
    ],
    "sent": false,
    "deadline": "2027-01-02T01:33:35.405162+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 2 of 6 by insights",
+    "ids": [
+     "Ca582f69",
+     "Cae7abb3"
+    ],
+    "topics": {
+     "Ca582f69": "accident",
+     "Cae7abb3": "civic"
+    },
+    "at": "2027-01-02T00:36:06.756589+05:30",
+    "crime": 0
+   },
+   "written": [
+    "Ca582f69",
+    "Cae7abb3"
+   ]
   }
  },
  "retry": {
