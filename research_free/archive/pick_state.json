@@ -79,7 +79,8 @@
    "score": 12.190000000000001,
    "power_cut": false,
    "suicide": false,
-   "listed_at": "2027-01-02T04:34:09.619536+05:30"
+   "listed_at": "2027-01-02T04:34:09.619536+05:30",
+   "picked_at": "2027-01-02T04:37:31.223082+05:30"
   },
   "Ce1cf5e9": {
    "id": "Ce1cf5e9",
@@ -92,7 +93,8 @@
    "score": 12.190000000000001,
    "power_cut": false,
    "suicide": false,
-   "listed_at": "2027-01-02T04:34:09.619536+05:30"
+   "listed_at": "2027-01-02T04:34:09.619536+05:30",
+   "picked_at": "2027-01-02T04:37:31.223079+05:30"
   },
   "C2bd4584": {
    "id": "C2bd4584",
@@ -105,7 +107,8 @@
    "score": 11.05,
    "power_cut": false,
    "suicide": false,
-   "listed_at": "2027-01-02T04:34:09.619536+05:30"
+   "listed_at": "2027-01-02T04:34:09.619536+05:30",
+   "picked_at": "2027-01-02T04:37:31.223084+05:30"
   },
   "C6723734": {
    "id": "C6723734",
@@ -183,7 +186,8 @@
    "score": 2.7,
    "power_cut": false,
    "suicide": false,
-   "listed_at": "2027-01-02T04:34:09.619536+05:30"
+   "listed_at": "2027-01-02T04:34:09.619536+05:30",
+   "picked_at": "2027-01-02T04:37:31.223087+05:30"
   }
  },
  "rounds": {
@@ -853,8 +857,29 @@
    ],
    "sent": false,
    "deadline": "2027-01-02T05:34:09.619536+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 4 of 13 by insights",
+    "ids": [
+     "Ce1cf5e9",
+     "Cd3a616e",
+     "C2bd4584",
+     "C5a69631"
+    ],
+    "topics": {
+     "Ce1cf5e9": "crime",
+     "Cd3a616e": "crime",
+     "C2bd4584": "accident",
+     "C5a69631": "other"
+    },
+    "at": "2027-01-02T04:37:31.222976+05:30",
+    "crime": 2
+   },
+   "written": [
+    "C2bd4584",
+    "C5a69631",
+    "Cd3a616e",
+    "Ce1cf5e9"
+   ]
   }
  },
  "retry": {
