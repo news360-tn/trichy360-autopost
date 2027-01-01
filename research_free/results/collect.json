@@ -1,153 +1,173 @@
 {
  "log": [
   "earlier stories still waiting for images: []",
-  "instagram check: 50 recent posts read from the page",
+  "instagram check: 49 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://tamil.samayam.com/tamil-nadu/news/trichy-tambaram-intercity-superfast-express-train-timings-change-2027-jan-1/articleshow/137217947.cms",
-  "manual link added: https://www.hindutamil.in/news/india/elephants-trumpet-in-tirumala",
-  "candidate filter: collected=2",
-  "to write: 2 Trichy district candidates (max 2 stories)",
-  "round: top 2 of 2 candidates",
-  "candidates waiting: 2 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.hindutamil.in/news/india/elephants-trumpet-in-ti",
-  "try (N) manual=True: https://tamil.samayam.com/tamil-nadu/news/trichy-tambaram-in",
-  "auto images: 0 of 1 stories ({})",
-  "posting job started at once",
+  "manual link added (reserve): https://www.maalaimalar.com/news/tamilnadu/malaysian-flight-returns-to-trichy-after-bird-strike-mid-air",
+  "manual link added (reserve): https://www.maalaimalar.com/news/tamilnadu/rs-50-lakh-swindled-from-2-people-including-an-engineer-in-an-online-scam-in-trichy",
+  "manual link added (reserve): https://www.dinamani.com/employment/2027/Jan/01/latest-recruitment-and-young-professional-i-at-nrcb",
+  "manual link added: https://www.thanthitv.com/news/tamilnadu/caught-in-the-dead-of-night-a-group-making-reels-on-the-very-first-day-of-the-year",
+  "manual link added: https://tamil.abplive.com/crime/mysterious-gang-targets-colleges-in-samayapuram-rs-3-lakh-looted-from-a-nursing-college-tnn-283181",
+  "candidate filter: collected=5",
+  "to write: 5 Trichy district candidates (max 2 stories)",
+  "round: top 2 of 5 candidates",
+  "candidates waiting: 5 Trichy; time left 79 min",
+  "try (N) manual=True: https://tamil.abplive.com/crime/mysterious-gang-targets-coll",
+  "try (N) manual=True: https://www.thanthitv.com/news/tamilnadu/caught-in-the-dead-",
   "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})",
-  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 78 min",
+  "posting job started at once",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 5})",
+  "candidate loop ended: left 3, tried={'N': 2}, done={'N': 2}, time left 77 min",
   "filed: 2 Trichy district stories (target 2), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":2,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":5,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3.6-flash (22s)",
-  "ok gemini/gemini-3.1-flash-lite (0s)",
-  "ok gemini/gemini-3.6-flash (24s)",
-  "ok gemini/gemini-3.1-flash-lite (2s)",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "switching away from gemini/gemini-3.6-flash for 3 min",
+  "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "fail gemini/gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "ok gemini/gemini-3.5-flash (15s)",
   "ok gemini/gemini-3.1-flash-lite (1s)",
+  "ok gemini/gemini-3.1-flash-lite (0s)",
+  "ok gemini/gemini-3.1-flash-lite (2s)",
+  "ok gemini/gemini-3.1-flash-lite (0s)",
+  "ok gemini/gemini-3.6-flash (21s)",
   "ok gemini/gemini-3.1-flash-lite (1s)",
   "ok gemini/gemini-3.1-flash-lite (0s)",
   "ok gemini/gemini-3.1-flash-lite (2s)",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.6-flash",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.5-flash",
-  "ok gemini/gemini-3-flash-preview (7s)",
-  "ok gemini/gemini-3.6-flash (15s)",
+  "ok gemini/gemini-3.5-flash (15s)",
+  "ok gemini/gemini-3.5-flash (6s)",
+  "ok gemini/gemini-3.5-flash (12s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite"
  ],
  "stories": [
   {
-   "tamil_headline": "திருச்சி – தாம்பரம் இன்டர்சிட்டி ரயில் அதிவிரைவு சேவையாக மாற்றம்: ஜனவரி 1 முதல் புதிய நேர அட்டவணை அமல்",
-   "english_headline": "Trichy-Tambaram Intercity Express upgraded to Superfast service from Jan 1 with new timings and reduced travel time",
+   "tamil_headline": "திருச்சியில் புத்தாண்டு நள்ளிரவில் ஆபத்தான பைக் சாகசம்: இன்ஸ்டாகிராமில் வீடியோ வைரல்",
+   "english_headline": "Youths engage in dangerous bike stunts in Trichy during New Year midnight; video goes viral on Instagram",
    "category": "Roads & Transport",
-   "location": "Trichy Junction, Trichy district",
+   "location": "Trichy city, Trichy district",
    "importance": "High",
-   "scope": "district",
+   "scope": "local",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "ரயில் சேவை",
+    "cat": "பைக் சாகசம்",
     "loc": "திருச்சி",
-    "hl1": "திருச்சி தாம்பரம் இன்டர்சிட்டி மாற்றம்",
-    "hl2": "ஜனவரி 1 முதல் புதிய நேரம்",
+    "hl1": "திருச்சியில் நள்ளிரவில் பைக் சாகசம்",
+    "hl2": "இன்ஸ்டாவில் வீடியோ வைரல்",
     "slides": [
      {
-      "title": "அதிவிரைவு ரயில்",
+      "title": "புத்தாண்டு சாகசம்",
       "lines": [
-       "<b>இன்று ஜனவரி 1</b> முதல் சூப்பர் ஃபாஸ்ட் சேவையாக மாற்றம்",
-       "இரு மார்க்கத்திலும் <b>10 நிமிடங்கள்</b> பயண நேரம் குறைப்பு"
+       "<b>2027 புத்தாண்டு</b> நள்ளிரவு கொண்டாட்டம்",
+       "திருச்சியில் இருசக்கர வாகனங்களில் வீலிங்",
+       "அதிக சத்தம் எழுப்பியபடி ஆபத்தான சாகசம்"
       ]
      },
      {
-      "title": "புதிய நேர அட்டவணை",
+      "title": "வீடியோ வைரல்",
       "lines": [
-       "திருச்சியில் இருந்து காலை <b>5:40 மணிக்கு</b> புறப்பாடு",
-       "மதியம் <b>12:25 மணிக்கு</b> தாம்பரம் சென்றடையும்",
-       "தாம்பரத்தில் இருந்து மாலை <b>3:45 மணிக்கு</b> புறப்படும்"
+       "பைக் சாகசத்தை வீடியோவாக பதிவு செய்தனர்",
+       "தங்களது <b>இன்ஸ்டாகிராம்</b> பக்கத்தில் வெளியீடு",
+       "சமூக வலைதளங்களில் காட்சிகள் வைரல்"
       ]
      },
      {
-      "title": "கட்டண விவரம்",
+      "title": "தொடரும் சாகசம்",
       "lines": [
-       "2S இரண்டாம் வகுப்பு: <b>₹145 – ₹160</b>",
-       "CC ஏசி சேர் கார்: <b>₹520 – ₹540</b> (தட்கல் ₹690)",
-       "பொதுப் பெட்டி GN கட்டணம்: <b>₹125 – ₹130</b>"
+       "கிறிஸ்துமஸ் தினத்தன்றும் வீலிங் செய்ததாக தகவல்",
+       "திருச்சி <b>பைபாஸ் சாலையில்</b> சாகச வீடியோ",
+       "பொதுமக்கள் இடையே அச்சம் அதிகரிப்பு"
+      ]
+     },
+     {
+      "title": "மக்கள் கோரிக்கை",
+      "lines": [
+       "ஆபத்தான முறையில் பைக் சாகசத்தில் ஈடுபடுவோர்",
+       "அவர்கள் மீது <b>திருச்சி போலீசார்</b> நடவடிக்கை எடுக்க வேண்டும்",
+       "பொதுமக்கள் கோரிக்கை விடுத்துள்ளனர்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சி தாம்பரம் இன்டர்சிட்டி ரயில் அதிவிரைவு சேவையாக மாறியது. ஜனவரி 1ஆம் தேதி முதல் இந்த ரயில் புதிய நேர அட்டவணையில் இயக்கப்படுகிறது. பயண நேரம் 10 நிமிடங்கள் குறைக்கப்பட்டுள்ளது. திருச்சியில் காலை 5:40 மணிக்கு புறப்பட்டு மதியம் 12:25 மணிக்கு தாம்பரம் சென்றடையும். தாம்பரத்தில் மாலை 3:45 மணிக்கு புறப்பட்டு இரவு 10:30 மணிக்கு திருச்சி வந்தடையும். மொத்த பயண நேரம் 5 மணி 30 நிமிடங்கள் முதல் 6 மணி நேரம் வரை ஆகும். பயணிகள் புதிய நேரத்தை கவனத்தில் கொள்ளவும். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚆 திருச்சி – தாம்பரம் இன்டர்சிட்டி ரயில் ஜனவரி 1 முதல் சூப்பர் பாஸ்ட் சேவையாக மாற்றம்: புதிய நேர அட்டவணை\n💰 கட்டண விவரம்:\n\n📰 முழு விவரம்:\nதிருச்சிராப்பள்ளி – தாம்பரம் இடையே இயக்கப்படும் இன்டர்சிட்டி எக்ஸ்பிரஸ் ரயில் (வண்டி எண்: 22636 / 22635) இன்று (ஜனவரி 1) முதல் சூப்பர் பாஸ்ட் (அதிவிரைவு) ரயிலாக தரம் உயர்த்தப்பட்டு இயக்கப்படுகிறது. இதன் மூலம் இரு மார்க்கத்திலும் பயண நேரம் 10 நிமிடங்கள் குறைக்கப்பட்டுள்ளது. தாம்பரம் புறப்படும் நேரம் மாற்றம்: முன்னதாக தாம்பரத்தில் இருந்து மாலை 3:30 மணிக்குப் புறப்படும் வகையில் அட்டவணை இருந்தது. ஆனால், திருநெல்வேலி செல்லும் வந்தே பாரத் எக்ஸ்பிரஸ் புறப்பட்டுச் சென்ற பிறகே இந்த ரயில் புறப்படும் சூழல் நிலவியது. இதைக் கருத்தில் கொண்டு, தற்போது அதிகாரப்பூர்வமாகவே தாம்பரத்தில் இருந்து புறப்படும் நேரம் மாலை 3:45 மணியாக மாற்றியமைக்கப்பட்டுள்ளது. மொத்தப் பயண நேரம் திருச்சிராப்பள்ளியில் இருந்து தாம்பரம் (சென்னை) வரை சுமார் 5 மணி 30 நிமிடங்கள் முதல் 6 மணி நேரம் வரை ஆகும். வண்டி எண் 22636 திருச்சியில் காலை 05:40 மணிக்கு புறப்பட்டு திருவெறும்பூர் 05:58, தஞ்சாவூர் 06:28, பாபநாசம் 06:48, கும்பகோணம் 07:00, மயிலாடுதுறை 07:50, சீர்காழி 08:11, சிதம்பரம் 08:28, திருப்பாதிரிப்புலியூர் 09:02, பண்ருட்டி 09:21, விழுப்புரம் 10:05, திண்டிவனம் 10:38, மேல்மருவத்தூர் 11:05, செங்கல்பட்டு 11:30 வழியாக மதியம் 12:25 மணிக்கு தாம்பரம் சென்றடையும். வண்டி எண் 22635 தாம்பரத்தில் மாலை 03:45 மணிக்கு புறப்பட்டு செங்கல்பட்டு 04:15, மேல்மருவத்தூர் 04:40, திண்டிவனம் 05:05, விழுப்புரம் 05:50, பண்ருட்டி 06:12, திருப்பாதிரிப்புலியூர் 06:32, சிதம்பரம் 07:05, சீர்காழி 07:21, மயிலாடுதுறை 07:48, கும்பகோணம் 08:20, பாபநாசம் 08:30, தஞ்சாவூர் 09:20, திருவெறும்பூர் 09:50 வழியாக இரவு 10:30 மணிக்கு திருச்சி வந்தடையும்.\n\n• 2S (இரண்டாம் வகுப்பு): ₹145 – ₹160\n• CC (ஏசி சேர் கார்): ₹520 – ₹540 (தட்கல் ₹690)\n• GN (பொதுப் பெட்டி): ₹125 – ₹130\n📍 திருச்சி மாவட்டம் | 01 ஜனவரி 2027\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyJunction #TrichyNews #SouthernRailway",
-   "prompts": "A long blue-and-grey Intercity Express train pulls away from a platform at Trichy Junction railway station. The station's distinctive platform shelters and overhead pedestrian bridges are visible in the background. A few passengers, seen from behind, stand on the platform watching the train depart. The morning sun casts long, sharp shadows across the multiple sets of iron tracks. The colours are vivid, with the bright blue of the train coaches contrasting against the grey stone of the platform and the green trees beyond the station wall. The mood is efficient and punctual, captured with a professional DSLR at eye level, keeping the train engine as the central subject. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA detailed close-up shot of the modern LHB coaches of the Intercity Express resting on the tracks at Trichy Junction. The focus is on the clean, metallic side of a blue coach and its heavy black wheels on the steel rails. The grey gravel ballast between the tracks is sharp and textured in the foreground. The bright morning light reflects off the polished surface of the train. There are no readable numbers or letters on the side of the train. The shot is low-angle, making the train appear massive and powerful, emphasizing the upgrade to a superfast service. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle view of Trichy Junction railway station during the early morning departure of the Intercity Express. The train is positioned at a central platform, surrounded by the vast network of tracks and overhead electric gantries that characterize the junction. In the distance, the silhouettes of other stationary TNSTC buses can be seen near the station entrance. The sky is a deep, clear blue with the first hint of golden dawn light hitting the tops of the platform roofs. The scene is calm and orderly, showing the scale of the transport hub. The camera is placed at a high angle from a footbridge, capturing the entire length of the train as it prepares to head towards Tambaram. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://tamil.samayam.com/tamil-nadu/news/trichy-tambaram-intercity-superfast-express-train-timings-change-2027-jan-1/articleshow/137217947.cms",
-   "published": "2027-01-01T12:28:04+05:30",
-   "verification": "DRAFT (gemini/gemini-3.1-flash-lite) - fact-check: no problems found",
-   "note": "free-model draft gemini/gemini-3.1-flash-lite, 1 attempt(s), 0 validator problem(s)",
+   "reel_script": "திருச்சியில் நள்ளிரவில் இளைஞர்கள் ஆபத்தான பைக் சாகசம். 2027 புத்தாண்டு கொண்டாட்டத்தின்போது சில இளைஞர்கள் இருசக்கர வாகனங்களில் வீலிங் செய்தனர். அதிக சத்தம் எழுப்பியபடி சாகசம் செய்து, அதனை இன்ஸ்டாகிராமில் பதிவிட்டுள்ளனர். கடந்த கிறிஸ்துமஸ் தினத்தன்றும் பைபாஸ் சாலையில் இவர்கள் வீலிங் செய்ததாகக் கூறப்படுகிறது. பைக் சாகசத்தில் ஈடுபடுவோர் மீது திருச்சி போலீசார் நடவடிக்கை எடுக்க பொதுமக்கள் கோரிக்கை விடுத்துள்ளனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 திருச்சியில் புத்தாண்டு நள்ளிரவில் ஆபத்தான பைக் சாகசம் - இன்ஸ்டாவில் வீடியோ வைரல்!\n📍 இடம்: திருச்சி\n🗓️ நாள்: 01 ஜனவரி 2027\n\n📰 முழு விவரம்:\n2027 புத்தாண்டு நள்ளிரவில் திருச்சியில் இளைஞர்கள் சிலர் இருசக்கர வாகனங்களில் வீலிங் செய்து ஆபத்தான முறையில் சாகசத்தில் ஈடுபட்டுள்ளனர். அதிக சத்தம் எழுப்பி வாகனங்களை ஓட்டியதுடன், அந்த வீடியோவை இன்ஸ்டாகிராமில் பதிவிட்டுள்ளனர். இந்த காட்சிகள் சமூக வலைதளங்களில் பரவி வருகின்றன.\n\nமுன்னதாக கிறிஸ்துமஸ் தினத்தன்றும் பைபாஸ் சாலையில் இதேபோல் சாகசம் செய்ததாகத் தெரிகிறது. பொதுமக்களுக்கு இடையூறு ஏற்படுத்தும் இத்தகைய செயல்களில் ஈடுபடுவோர் மீது திருச்சி காவல்துறை உரிய நடவடிக்கை எடுக்க வேண்டும் என பொதுமக்கள் வலியுறுத்தியுள்ளனர்.\n📢 கோரிக்கை: சாகசத்தில் ஈடுபடும் நபர்கள் மீது போலீசார் நடவடிக்கை எடுக்க வேண்டும்\nTrichy New Year midnight dangerous bike stunt reel video viral | Trichy news\n📍 திருச்சி | 01 ஜனவரி 2027\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #RoadSafety #திருச்சி",
+   "prompts": "Tamil Nadu police officers in khaki uniform conduct late-night vigilance and vehicular checks near a police barricade along a broad bypass road in Trichy. In the foreground, a parked police jeep with glowing emergency lights sits on the asphalt roadside. Distant two-wheelers move under the bright overhead lights along the multi-lane highway. The setting is late night under a clear dark sky. Vivid yellow light from sodium lamps contrasts sharply with dark asphalt and shadows, giving crisp details and dynamic range. The mood is calm, watchful, and authoritative. Shot on professional DSLR at eye level, capturing the police vehicle and barricade prominently in the center of the frame. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up shot focusing on a modern sports two-wheeler parked on the edge of the asphalt Trichy bypass road at night. The rear tire, metal exhaust, and sleek body of the motorcycle are highlighted by the warm glow of an overhead streetlamp. In the background, softly blurred, stands a yellow-and-red police barricade on the quiet roadside. The night sky above is dark and clear. Rich contrast between warm streetlight rays and cool dark surroundings creates a vivid, clear, and sharp scene. Professional DSLR close-up using a 35mm lens, centered on the stationary two-wheeler with a clean foreground and background. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle perspective of the long, spacious Trichy bypass highway stretch lit by a series of tall streetlights extending into the night. Two police officers in khaki uniform are seen from behind, standing beside a parked patrol vehicle on the paved shoulder as they observe the open road. The distant silhouette of Trichy city architecture frames the background under a deep dark night sky. Crisp lighting creates clear lines across the multi-lane road. The tone is peaceful, quiet, and watchful with natural deep night colors. Captured on professional DSLR from a slightly elevated wide angle centered on the expansive roadway. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.thanthitv.com/news/tamilnadu/caught-in-the-dead-of-night-a-group-making-reels-on-the-very-first-day-of-the-year",
+   "published": "",
+   "verification": "DRAFT (gemini/gemini-3.5-flash + repair gemini/gemini-3.1-flash-lite) - fact-check: no problems found",
+   "note": "free-model draft gemini/gemini-3.5-flash + repair gemini/gemini-3.1-flash-lite, 1 attempt(s), 0 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
-   "auto_images": true
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20270101/00620f32f53beec2.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20270101/0f5d26b526e5833f.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20270101/513c4baeb14b7dc4.jpg#ai"
+   ]
   },
   {
-   "tamil_headline": "திருமலையில் பொம்மை யானைகளைப் பார்த்து மிரண்டு பிளிறிய பெண் யானைகள்: பக்தர்கள் பீதி",
-   "english_headline": "Temple elephants trumpet in fear after spotting life-sized dummy elephant statues at Tirumala gopuram",
-   "category": "Temples & Events",
-   "location": "Tirumala, Tirupati",
+   "tamil_headline": "சமயபுரம் அருகே 2 கல்லூரிகளில் மர்ம நபர்கள் கைவரிசை: ரூ.3 லட்சம் பணம் கொள்ளை",
+   "english_headline": "Burglary in two private colleges near Samayapuram: Rs 3 lakh stolen from nursing college, documents searched in engineering college",
+   "category": "Crime & Safety",
+   "location": "Samayapuram, Trichy district",
    "importance": "Medium",
    "scope": "local",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "திருமலை",
-    "loc": "திருமலை, திருப்பதி",
-    "hl1": "திருமலையில் யானைகள் பிளிறல்",
-    "hl2": "பொம்மை யானையைக் கண்டு பீதி",
+    "cat": "கொள்ளை",
+    "loc": "சமயபுரம்",
+    "hl1": "சமயபுரத்தில் 2 கல்லூரிகளில் கொள்ளை",
+    "hl2": "ரூ.3 லட்சம் ரொக்கம் திருட்டு",
     "slides": [
      {
-      "title": "என்ன நடந்தது?",
+      "title": "நர்சிங் கல்லூரி",
       "lines": [
-       "திருமலை ஏழுமலையான் கோயில் முன் <b>2 யானைகள்</b> பிளிறின",
-       "அங்கிருந்த பக்தர்கள் கடும் <b>பீதி</b> அடைந்தனர்",
-       "சம்பவத்தின் வீடியோ சமூக வலைதளங்களில் வைரல்"
+       "சமயபுரம் அருகே தனியார் நர்சிங் கல்லூரி",
+       "நுழைவுவாயில் கேட்டை உடைத்து மர்ம நபர்கள் புகுந்தனர்",
+       "மேஜை டிராயரில் இருந்த ரூ.3 லட்சம் கொள்ளை"
       ]
      },
      {
-      "title": "பொம்மை யானைகள்",
+      "title": "பொறியியல் கல்லூரி",
       "lines": [
-       "வைகுண்ட ஏகாதசியையொட்டி மலர் மேடை அமைப்பு",
-       "உண்மை போல் <b>2 ஆண் பொம்மை யானைகள்</b> வைப்பு",
-       "கடந்த <b>10 நாட்களாக</b> பக்தர்கள் செல்ஃபி எடுத்து வந்தனர்"
+       "இருங்களூர் தனியார் பொறியியல் கல்லூரியிலும் அத்துமீறல்",
+       "முதல்வர் அறைக்குள் புகுந்து ஆவணங்களைத் தேடினர்",
+       "ஆவணங்கள் கிடைக்காததால் மர்ம நபர்கள் தப்பி ஓட்டம்"
       ]
      },
      {
-      "title": "மிரண்ட பெண்",
+      "title": "போலீஸ் விசாரணை",
       "lines": [
-       "ராகவேந்திர மட பீடாதிபதி தரிசனத்திற்கு வருகை",
-       "அப்போது <b>2 பெண் கோயில் யானைகள்</b> அழைத்து வரப்பட்டன",
-       "பொம்மை யானைகளைப் பார்த்து பயந்து <b>பிளிறின</b>"
+       "சமயபுரம் போலீசார் வழக்குப்பதிவு செய்து விசாரணை",
+       "கைரேகை நிபுணர்கள், மோப்ப நாய் மூலம் ஆய்வு",
+       "சிசிடிவி கேமரா பதிவுகள் மூலம் தீவிர தேடுதல்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருமலை ஏழுமலையான் கோயில் முன் 2 கோயில் யானைகள் பயங்கரமாக பிளிறியதால் பக்தர்கள் பீதியடைந்தனர். வைகுண்ட ஏகாதசியையொட்டி கோயில் முகப்புக் கோபுரம் முன் 2 ஆண் பொம்மை யானைகள் வைக்கப்பட்டிருந்தன. ஸ்ரீ ராகவேந்திர மடத்தின் பீடாதிபதி தரிசனத்திற்கு வந்தபோது, 2 பெண் கோயில் யானைகள் அங்கு வரவழைக்கப்பட்டன. அப்போது பொம்மை யானைகளைப் பார்த்து பெண் யானைகள் பயந்து பிளிறின. பாகன்கள் அங்குசத்தால் சமிக்ஞை செய்தும் யானைகள் அங்கே நின்று பிளிறின. பின்னர் அவை கோயில் முன் கொண்டு செல்லப்பட்டன. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🐘 திருமலையில் பொம்மை யானைகளைப் பார்த்து மிரண்டு பிளிறிய பெண் யானைகள் - பக்தர்கள் பீதி!\n📍 இடம்: திருமலை, திருப்பதி\n🗓️ நிகழ்வு: வைகுண்ட ஏகாதசி அலங்காரம்\n\n📰 முழு விவரம்:\nதிருமலையில் வைகுண்ட ஏகாதசியையொட்டி ஏழுமலையான் கோயில் முகப்புக் கோபுரம் முன் ஸ்ரீரங்கம் ரங்கநாதர் சிலைகள் மற்றும் மலர் அலங்கார மேடை அமைக்கப்பட்டிருந்தது. அங்கு பார்ப்பதற்கு உண்மை போலவே இருந்த 2 ஆண் பொம்மை யானைச் சிலைகளும் வைக்கப்பட்டிருந்தன. கடந்த 10 நாட்களாக பக்தர்கள் இதன் முன் செல்ஃபி எடுத்து வந்தனர்.\nஇந்நிலையில், ஸ்ரீ ராகவேந்திர மட பீடாதிபதி தரிசனத்திற்கு வந்தபோது 2 பெண் கோயில் யானைகள் அங்கு வரவழைக்கப்பட்டன. அப்போது அங்கு வைக்கப்பட்டிருந்த பொம்மை யானைகளைக் கண்டு பெண் யானைகள் பயந்து பயங்கரமாக பிளிறின. பாகன்கள் அங்குசத்தால் சமிக்ஞை செய்தும் யானைகள் அதே இடத்தில் நின்று பிளிறியதால் பக்தர்கள் பீதியடைந்தனர். பின்னர் யானைகள் கோயில் முன் கொண்டு நிறுத்தப்பட்டன.\n\nTirumala temple elephant trumpeting video | Tirupati news\n📍 Tirumala, Tirupati | 1 ஜனவரி 2027\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Tirumala #Tirupati #TempleNews #திருச்சி",
-   "prompts": "Two decorated temple elephants stand in front of two life-sized male dummy elephant statues placed near the entrance of a towering stone temple gopuram decorated with bright flower garlands. Mahouts dressed in traditional dhotis stand beside the real elephants, holding wooden goads to guide them forward. Devotees in colourful traditional attire watch the scene from a safe distance in the temple courtyard. Bright morning sunlight illuminates the scene, casting strong shadows on the paved courtyard floor. The deep blue sky accentuates the warm tones of the stone gopuram and vibrant yellow and orange flower decorations. High dynamic range, crisp details, professional DSLR photo at eye level, positioning the real elephants and dummy statues large in the centre frame. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up photograph focusing on the detailed surface of a life-sized dummy elephant statue adorned with marigold garlands in front of an carved stone temple pillar. Next to the statue, a mahout's hand holding a traditional wooden goad (ankus) is partially visible in the side frame. Bright daylight highlights the rich textures of the decorative flower petals, sculpted details of the dummy statue, and weathered granite architecture. The colors are vivid and crisp with strong natural contrast. Captured using a 35 mm lens at eye level, keeping the detailed floral ornamentation and dummy statue clearly focused and prominent in the foreground without any visible text. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle photograph of the expansive temple courtyard showing the full monumental gopuram tower rising under a clear sky with soft white clouds. In the midground, temple elephants accompanied by mahouts stand near the grand entrance decorated with fresh flower arches and dummy elephant statues. Groups of devotees in traditional sarees and dhotis are seen from behind walking across the stone-paved courtyard or standing to observe the event. Warm golden-hour light washes over the entire complex, bringing out the rich colours of the devotees' clothing and the grand architecture. Professional DSLR shot from a slightly high angle, framing the gopuram, courtyard, and elephants in a clean composition. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.hindutamil.in/news/india/elephants-trumpet-in-tirumala",
-   "published": "2027-01-01T05:46:30Z",
-   "verification": "DRAFT (gemini/gemini-3.6-flash) - fact-check: no problems found",
-   "note": "free-model draft gemini/gemini-3.6-flash, 1 attempt(s), 0 validator problem(s)",
+   "reel_script": "சமயபுரம் அருகே தனியார் நர்சிங் கல்லூரியில் ரூ.3 லட்சம் கொள்ளையடிக்கப்பட்டுள்ளது. நுழைவுவாயில் கேட்டை உடைத்து உள்ளே புகுந்த மர்ம நபர்கள், மேஜை டிராயரில் இருந்த பணத்தை எடுத்துச் சென்றனர். மேலும், இருங்களூர் தனியார் பொறியியல் கல்லூரியிலும் புகுந்த மர்ம நபர்கள், முதல்வர் அறையில் ஆவணங்களைத் தேடிவிட்டு தப்பிச் சென்றனர். இதையடுத்து, சமயபுரம் போலீசார் வழக்குப்பதிவு செய்து விசாரணை மேற்கொண்டு வருகின்றனர். இந்நிலையில், கைரேகை நிபுணர்கள் மற்றும் மோப்ப நாய் மூலம் தடயங்கள் சேகரிக்கப்பட்டு, சிசிடிவி பதிவுகளைக் கொண்டு மர்ம நபர்களைப் போலீசார் தீவிரமாகத் தேடி வருகின்றனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 சமயபுரம் அருகே 2 கல்லூரிகளில் மர்ம நபர்கள் கைவரிசை: ரூ.3 லட்சம் பணம் கொள்ளை\n📍 இடம்: சமயபுரம் மற்றும் இருங்களூர், திருச்சி மாவட்டம்\n👮 நடவடிக்கை: சமயபுரம் போலீசார் வழக்குப்பதிவு செய்து விசாரணை\n🔖 இந்த விவரங்களை Save செய்து வைத்துக்கொள்ளுங்கள்.\n🔔 இந்த செய்தியின் அடுத்த தகவல் கிடைத்ததும் பதிவிடுவோம்.\n\n📰 முழு விவரம்:\nதிருச்சி மாவட்டம் சமயபுரம் அருகே உள்ள தனியார் நர்சிங் கல்லூரியில், இரவு நேரத்தில் நுழைவுவாயில் கேட்டை உடைத்து உள்ளே புகுந்த மர்ம நபர்கள், அலுவலக மேஜை டிராயரை உடைத்து அதில் இருந்த ரூ.3 லட்சம் ரொக்கப் பணத்தைக் கொள்ளையடித்துத் தப்பிச் சென்றுள்ளனர்.\n\nஇதேபோன்று இருங்களூரில் உள்ள தனியார் பொறியியல் கல்லூரியிலும் புகுந்த மர்ம நபர்கள், முதல்வர் அறைக்குள் சென்று சில ஆவணங்களைத் தேடியுள்ளனர். ஆவணங்கள் கிடைக்காததால் அங்கிருந்தும் தப்பியுள்ளனர்.\nஇச்சம்பவங்கள் குறித்து கல்லூரி நிர்வாகத்தினர் அளித்த புகாரின் பேரில், சமயபுரம் போலீசார் வழக்குப்பதிவு செய்து விசாரணை நடத்தி வருகின்றனர். கைரேகை நிபுணர்கள் மற்றும் மோப்ப நாய் மூலம் தடயங்கள் சேகரிக்கப்பட்டுள்ளன. கண்காணிப்பு கேமரா பதிவுகளை ஆய்வு செய்து மர்ம நபர்களைப் போலீசார் தேடி வருகின்றனர்.\nSamayapuram college burglary Rs 3 lakh stolen | Trichy news\n📍 சமயபுரம், திருச்சி\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Samayapuram #TrichyNews #திருச்சி",
+   "prompts": "Hand-painted editorial illustration with visible brush strokes, clearly a drawing. Tamil Nadu police officers in khaki uniform examine a broken wooden office desk drawer inside a private college administrative room following a burglary. The room is located inside a private college building near Samayapuram, Trichy, featuring tiled flooring and simple office cabinets. Two police personnel viewed from behind stand near the desk, taking notes and inspecting the damaged wooden drawer. On the tabletop lie scattered office folders and open drawer compartments. Bright morning light streams in through an adjacent window under clear skies outside. The scene features crisp details, rich khaki tones, natural dark wood textures, and a calm, serious tone appropriate for an investigation. Painted news illustration set in Tamil Nadu, India: strong simple shapes, bold rich colours, dramatic but respectful light. The painting fills the whole tall 9:16 picture from edge to edge (no border, no paper margin, no panels), the main subject large in the centre. Only the place or an object after the event - no attack, no theft, no crash happening, no victim, no accused person, no blood. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no recognisable faces. Keep the lower third visually simple.\n---\nHand-painted editorial illustration with visible brush strokes, clearly a drawing. A detailed close-up shot focuses on a forced wooden desk drawer latch and handle inside the college office, dusted with fine grey fingerprint powder. The scene takes place in the administrative office of the college near Samayapuram, Trichy. Gloved hands of a forensic expert are partially visible at the edge holding a soft dusting brush over the surface, with face completely out of frame. The broken metallic lock plate, splintered wood edge, and a small black forensic tool kit sit on the wooden desk surface. Bright daylight fills the frame with sharp clarity. Colors feature deep brown wood, silver metal accents, and grey dusting powder. Painted news illustration set in Tamil Nadu, India: strong simple shapes, bold rich colours, dramatic but respectful light. The painting fills the whole tall 9:16 picture from edge to edge (no border, no paper margin, no panels), the main subject large in the centre. Only the place or an object after the event - no attack, no theft, no crash happening, no victim, no accused person, no blood. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no recognisable faces. Keep the lower third visually simple.\n---\nHand-painted editorial illustration with visible brush strokes, clearly a drawing. A wide-angle view shows the front gate and two-storey main block of the private college campus near Samayapuram along the Trichy highway, with a police jeep parked in the foreground driveway. The location features modern college architecture, green trees, and an open paved courtyard. Two police personnel in khaki uniform stand near the main entrance in the medium distance, viewed from behind as they monitor the area. A white police vehicle with red-and-blue lights rests near the iron gate. The scene is illuminated by warm morning sunlight under a deep-blue clear sky with high dynamic range and vivid colors. Painted news illustration set in Tamil Nadu, India: strong simple shapes, bold rich colours, dramatic but respectful light. The painting fills the whole tall 9:16 picture from edge to edge (no border, no paper margin, no panels), the main subject large in the centre. Only the place or an object after the event - no attack, no theft, no crash happening, no victim, no accused person, no blood. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no recognisable faces. Keep the lower third visually simple.",
+   "source": "https://tamil.abplive.com/crime/mysterious-gang-targets-colleges-in-samayapuram-rs-3-lakh-looted-from-a-nursing-college-tnn-283181",
+   "published": "2027-01-01T14:00:01+05:30",
+   "verification": "DRAFT (gemini/gemini-3.6-flash + proofread gemini/gemini-3.1-flash-lite) - NOT CLEAN, held from posting - problems: reel_script leaves out the headline's key number(s) 2 (date / time / count / amount) - say them; shorten by dropping repetition and side details instead",
+   "note": "free-model draft gemini/gemini-3.6-flash + proofread gemini/gemini-3.1-flash-lite, 1 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20270101/902a6f7c77320644.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20270101/578e1735b5ee6a88.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20270101/63deace9cacc7f96.jpg#ai"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20270101/71b8e118ee0e62f1.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20270101/852ffbab522bb93e.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20270101/1d4ca94f903fd002.jpg#ai"
    ]
   }
  ]

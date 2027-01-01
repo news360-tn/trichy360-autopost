@@ -1,72 +1,88 @@
-writing [N]: திருமலையில் யானைகள் பிளிறல் - பக்தர்கள் பீதி
+writing [N]: நள்ளிரவில்.. வருடத்தின் முதல் நாளே சிக்கிய ரீல்ஸ் கும்பல்
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
-writing [N]: திருச்சி – தாம்பரம் இடையே இனி அதிவிரைவு ரயில் சேவை: இன்று மு
-ok gemini/gemini-3.6-flash (22s)
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+writing [N]: சமயபுரத்தில் கல்லூரிகளைக் குறிவைத்து மர்ம கும்பல் அட்டூழியம்
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+switching away from gemini/gemini-3.6-flash for 3 min
+fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+fail gemini/gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+ok gemini/gemini-3.5-flash (15s)
+attempt 1 gemini/gemini-3.5-flash: 2 problems
+  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  copied sentences: the caption repeats 19 words in a row of the article - tell the same facts in your own short sentences
+ok gemini/gemini-3.1-flash-lite (1s)
 ok gemini/gemini-3.1-flash-lite (0s)
 factcheck by gemini/gemini-3.1-flash-lite: 0 problems
-attempt 1 gemini/gemini-3.6-flash: 0 problems
-ok gemini/gemini-3.6-flash (24s)
-attempt 1 gemini/gemini-3.6-flash: 2 problems
-  sentence 1 (one-line story) has 15 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 05 ('புதிய கால அட்டவணை வண்டி எண்: 22636 (திருச்சிராப்பள்ளி ➔ தாம்'); 58 ('புதிய கால அட்டவணை வண்டி எண்: 22636 (திருச்சிராப்பள்ளி ➔ தாம்'); 06 ('புதிய கால அட்டவணை வண்டி எண்: 22636 (திருச்சிராப்பள்ளி ➔ தாம்'); 28 ('புதிய கால அட்டவணை வண்டி எண்: 22636 (திருச்சிராப்பள்ளி ➔ தாம்'); 48 ('புதிய கால அட்டவணை வண்டி எண்: 22636 (திருச்சிராப்பள்ளி ➔ தாம்'); 07 ('புதிய கால அட்டவணை வண்டி எண்: 22636 (திருச்சிராப்பள்ளி ➔ தாம்')
+repair 1 gemini/gemini-3.1-flash-lite: 2 -> 0 problems
 ok gemini/gemini-3.1-flash-lite (2s)
-proofread rejected (2 problems)
-  reel_script has 57 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): ஸ்ரீரங்கம் ('திருப்பதி: திருமலையில் ஏழுமலையான் கோயில் முன் யானைகளைக் கொண்')
-viral: caption - திருமலையில் பொம்மை யானைகளைப் பார்த்து மிரண்டு பிளிறிய பெண் யானைகள்: பக்தர்கள் பீ
-ok gemini/gemini-3.1-flash-lite (1s)
-repair 1 gemini/gemini-3.1-flash-lite: 2 -> 2 problems
-  reel_script has 54 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 3 ('தாம்பரம் புறப்படும் நேரம் மாற்றம்: முன்னதாக தாம்பரத்தில் இரு'); 3 ('இதைக் கருத்தில் கொண்டு, தற்போது அதிகாரப்பூர்வமாகவே தாம்பரத்த'); 5 ('மொத்தப் பயண நேரம் திருச்சிராப்பள்ளியில் இருந்து தாம்பரம் (செ'); 6 ('மொத்தப் பயண நேரம் திருச்சிராப்பள்ளியில் இருந்து தாம்பரம் (செ')
-ok gemini/gemini-3.1-flash-lite (1s)
 ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 0 problems
-repair 2 gemini/gemini-3.1-flash-lite: 2 -> 0 problems
-ok gemini/gemini-3.1-flash-lite (2s)
+factcheck by gemini/gemini-3.1-flash-lite: 2 problems
+  The draft states that the public demand for police action is a request, but the reel_script and caption incorrectly frame it as a demand for 'strict action' (கடும் நடவடிக்கை) which is not mentioned in the article.
+  The slides_spec mentions 'பொதுமக்கள் இடையே அச்சம் அதிகரிப்பு' (fear among the public increased), which is an invented detail not present in the article.
 proofread rejected (2 problems)
-  sentence 1 (one-line story) has 14 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  post_to must be 'Trichy 360'
-viral: caption - திருச்சி – தாம்பரம் இன்டர்சிட்டி ரயில் அதிவிரைவு சேவையாக மாற்றம்: ஜனவரி 1 முதல் 
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.6-flash
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.5-flash
-ok gemini/gemini-3-flash-preview (7s)
-ok gemini/gemini-3.6-flash (15s)
-bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20270101-1236","first":"RN-801"}
-posting job started at once
+  fact-check: The draft states that the public demand for police action is a request, but the reel_script and caption incorrectly frame it as a demand for 'strict action' (கடும் நடவடிக்கை) which is not mentioned in the article.
+  fact-check: The slides_spec mentions 'பொதுமக்கள் இடையே அச்சம் அதிகரிப்பு' (fear among the public increased), which is an invented detail not present in the article.
+viral: caption - திருச்சியில் புத்தாண்டு நள்ளிரவில் ஆபத்தான பைக் சாகசம்: இன்ஸ்டாகிராமில் வீடியோ வ
+ok gemini/gemini-3.6-flash (21s)
+attempt 1 gemini/gemini-3.6-flash: 1 problems
+  reel_script leaves out the headline's key number(s) 2 (date / time / count / amount) - say them; shorten by dropping repetition and side details instead
+ok gemini/gemini-3.1-flash-lite (1s)
+repair 1 gemini/gemini-3.1-flash-lite: 1 -> 1 problems
+  reel_script has 53 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+ok gemini/gemini-3.1-flash-lite (0s)
+repair 2 gemini/gemini-3.1-flash-lite: 1 -> 1 problems
+  reel_script has 48 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+ok gemini/gemini-3.1-flash-lite (2s)
+proofread by gemini/gemini-3.1-flash-lite: 1 problems
+viral: caption - சமயபுரம் அருகே 2 கல்லூரிகளில் மர்ம நபர்கள் கைவரிசை: ரூ.3 லட்சம் பணம் கொள்ளை
+ok gemini/gemini-3.5-flash (15s)
+ok gemini/gemini-3.5-flash (6s)
+ok gemini/gemini-3.5-flash (12s)
 picture library: the private copy is used
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
-library check: tn_elephant_01.jpg 0, tn_temple_02.jpg 0
-opening check: th_wildlife_1.jpg 35, th_wildlife_2.jpg 20, th_wildlife_3.jpg 25, th_wildlife_4.jpg 65
-image match: True The illustration depicts decorated temple elephants and statues in front of a temple gopuram, perfectly matching the new
-image match: True The illustration depicts a dummy elephant statue adorned with marigold garlands, which directly suits the story about li
-image match: True The illustration matches the story theme of temple elephants and statues at a gopuram, and any visible text is illegible
-images made: 3 for 'Temple elephants trumpet in fear after s'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20270101-1237","first":"RN-802"}
-earlier stories still waiting for images: []
-instagram check: 50 recent posts read from the page
-pick round: only the picked links are written (research_free/pick.py)
-manual link added: https://tamil.samayam.com/tamil-nadu/news/trichy-tambaram-intercity-superfast-express-train-timings-change-2027-jan-1/articleshow/137217947.cms
-manual link added: https://www.hindutamil.in/news/india/elephants-trumpet-in-tirumala
-candidate filter: collected=2
-to write: 2 Trichy district candidates (max 2 stories)
-round: top 2 of 2 candidates
-candidates waiting: 2 Trichy; time left 79 min
-try (N) manual=True: https://www.hindutamil.in/news/india/elephants-trumpet-in-ti
-try (N) manual=True: https://tamil.samayam.com/tamil-nadu/news/trichy-tambaram-in
-auto images: 0 of 1 stories ({})
+library check: tn_bike_accident_01.jpg 40, tn_new_year_01.jpg 35
+image match: True The scene depicts police officers on a highway at night, which suits the news story about midnight bike stunts and polic
+image match: True The illustration depicts a motorcycle parked on a road at night, which suits the story about bike stunts; there are no l
+image match: True The illustration depicts a police officer on a road at night, which generally fits the theme of a news story about illeg
+images made: 3 for 'Youths engage in dangerous bike stunts i'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20270101-1639","first":"RN-803"}
 posting job started at once
+library check: tn_house_theft_03.jpg 65
+opening check: th_theft_1.jpg 85, th_theft_2.jpg 78, th_theft_4.jpg 30
+image match: True The illustration depicts a forensic investigation (dusting for fingerprints), which is relevant to a news story about a 
+image match: True The illustration depicts police personnel and vehicles in front of institutional gates, which suits a news story about a
+images made: 3 for 'Burglary in two private colleges near Sa'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20270101-1639","first":"RN-804"}
+earlier stories still waiting for images: []
+instagram check: 49 recent posts read from the page
+pick round: only the picked links are written (research_free/pick.py)
+manual link added (reserve): https://www.maalaimalar.com/news/tamilnadu/malaysian-flight-returns-to-trichy-after-bird-strike-mid-air
+manual link added (reserve): https://www.maalaimalar.com/news/tamilnadu/rs-50-lakh-swindled-from-2-people-including-an-engineer-in-an-online-scam-in-trichy
+manual link added (reserve): https://www.dinamani.com/employment/2027/Jan/01/latest-recruitment-and-young-professional-i-at-nrcb
+manual link added: https://www.thanthitv.com/news/tamilnadu/caught-in-the-dead-of-night-a-group-making-reels-on-the-very-first-day-of-the-year
+manual link added: https://tamil.abplive.com/crime/mysterious-gang-targets-colleges-in-samayapuram-rs-3-lakh-looted-from-a-nursing-college-tnn-283181
+candidate filter: collected=5
+to write: 5 Trichy district candidates (max 2 stories)
+round: top 2 of 5 candidates
+candidates waiting: 5 Trichy; time left 79 min
+try (N) manual=True: https://tamil.abplive.com/crime/mysterious-gang-targets-coll
+try (N) manual=True: https://www.thanthitv.com/news/tamilnadu/caught-in-the-dead-
 auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})
-candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 78 min
+posting job started at once
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 5})
+candidate loop ended: left 3, tried={'N': 2}, done={'N': 2}, time left 77 min
 filed: 2 Trichy district stories (target 2), reels only
 queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":2,"updated":0} 
+All News sheet: {"ok":true,"added":5,"updated":0} 
 stories: 2
