@@ -27,7 +27,8 @@
    "score": 1.7,
    "power_cut": false,
    "suicide": false,
-   "listed_at": "2027-01-01T00:33:52.665395+05:30"
+   "listed_at": "2027-01-01T00:33:52.665395+05:30",
+   "picked_at": "2027-01-01T08:36:29.117883+05:30"
   },
   "Ce2258d6": {
    "id": "Ce2258d6",
@@ -83,7 +84,8 @@
    "score": 6.4,
    "power_cut": false,
    "suicide": false,
-   "listed_at": "2027-01-01T08:33:43.187982+05:30"
+   "listed_at": "2027-01-01T08:33:43.187982+05:30",
+   "picked_at": "2027-01-01T08:36:29.117885+05:30"
   }
  },
  "rounds": {
@@ -765,8 +767,23 @@
    ],
    "sent": false,
    "deadline": "2027-01-01T09:33:43.187982+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 3 of 2 by insights",
+    "ids": [
+     "C527de29",
+     "C3161d27"
+    ],
+    "topics": {
+     "C527de29": "other",
+     "C3161d27": "poultry_agri"
+    },
+    "at": "2027-01-01T08:36:29.117822+05:30",
+    "crime": 0
+   },
+   "written": [
+    "C3161d27",
+    "C527de29"
+   ]
   }
  },
  "retry": {
