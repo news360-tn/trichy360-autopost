@@ -3,161 +3,151 @@
   "earlier stories still waiting for images: []",
   "instagram check: 50 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.dinamalar.com/news/tamil-nadu-district-news-trichirappalli/mysterious-animal-bites-cattle-villagers-stage-protest/4418435",
-  "manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2027/Jan/01/farmers-demand-a-price-of-rs-50-for-sugarcane-supplied-for-the-pongal-gift-hamper",
+  "manual link added: https://tamil.samayam.com/tamil-nadu/news/trichy-tambaram-intercity-superfast-express-train-timings-change-2027-jan-1/articleshow/137217947.cms",
+  "manual link added: https://www.hindutamil.in/news/india/elephants-trumpet-in-tirumala",
   "candidate filter: collected=2",
   "to write: 2 Trichy district candidates (max 2 stories)",
   "round: top 2 of 2 candidates",
   "candidates waiting: 2 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/",
-  "try (N) manual=True: https://www.dinamalar.com/news/tamil-nadu-district-news-tric",
+  "try (N) manual=True: https://www.hindutamil.in/news/india/elephants-trumpet-in-ti",
+  "try (N) manual=True: https://tamil.samayam.com/tamil-nadu/news/trichy-tambaram-in",
   "auto images: 0 of 1 stories ({})",
   "posting job started at once",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
-  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 77 min",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})",
+  "candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 78 min",
   "filed: 2 Trichy district stories (target 2), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":1,\"updated\":1}"
+  "All News sheet: {\"ok\":true,\"added\":2,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
-  "switching away from gemini/gemini-3.6-flash for 3 min",
+  "ok gemini/gemini-3.6-flash (22s)",
+  "ok gemini/gemini-3.1-flash-lite (0s)",
+  "ok gemini/gemini-3.6-flash (24s)",
+  "ok gemini/gemini-3.1-flash-lite (2s)",
+  "ok gemini/gemini-3.1-flash-lite (1s)",
+  "ok gemini/gemini-3.1-flash-lite (1s)",
+  "ok gemini/gemini-3.1-flash-lite (0s)",
+  "ok gemini/gemini-3.1-flash-lite (2s)",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
-  "ok gemini/gemini-3-flash-preview (10s)",
-  "ok gemini/gemini-3.1-flash-lite (2s)",
-  "ok gemini/gemini-3.1-flash-lite (1s)",
-  "ok gemini/gemini-3.1-flash-lite (2s)",
-  "ok gemini/gemini-3-flash-preview (6s)",
-  "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
-  "switching away from gemini/gemini-3.6-flash for 3 min",
-  "ok gemini/gemini-3-flash-preview (14s)",
-  "ok gemini/gemini-3.1-flash-lite (0s)",
-  "ok gemini/gemini-3.1-flash-lite (0s)",
-  "ok gemini/gemini-3.1-flash-lite (1s)",
-  "ok gemini/gemini-3-flash-preview (6s)",
+  "ok gemini/gemini-3-flash-preview (7s)",
+  "ok gemini/gemini-3.6-flash (15s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite"
  ],
  "stories": [
   {
-   "tamil_headline": "திருச்சியில் பொங்கல் கரும்புக்கு ரூ. 50 விலை வழங்க விவசாயிகள் கோரிக்கை: ஒரு அட்டைக்கு 2 கரும்புகள் வழங்க வலியுறுத்தல்",
-   "english_headline": "Trichy farmers demand ₹50 per sugarcane for Pongal gift hampers due to 50% rise in cultivation costs",
-   "category": "Weather & Agriculture",
-   "location": "திருச்சி",
-   "importance": "Medium",
+   "tamil_headline": "திருச்சி – தாம்பரம் இன்டர்சிட்டி ரயில் அதிவிரைவு சேவையாக மாற்றம்: ஜனவரி 1 முதல் புதிய நேர அட்டவணை அமல்",
+   "english_headline": "Trichy-Tambaram Intercity Express upgraded to Superfast service from Jan 1 with new timings and reduced travel time",
+   "category": "Roads & Transport",
+   "location": "Trichy Junction, Trichy district",
+   "importance": "High",
    "scope": "district",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "விவசாயம்",
+    "cat": "ரயில் சேவை",
     "loc": "திருச்சி",
-    "hl1": "திருச்சி: பொங்கல் கரும்புக்கு ரூ. 50 விலை",
-    "hl2": "விவசாயிகள் கோரிக்கை",
+    "hl1": "திருச்சி தாம்பரம் இன்டர்சிட்டி மாற்றம்",
+    "hl2": "ஜனவரி 1 முதல் புதிய நேரம்",
     "slides": [
      {
-      "title": "விலை உயர்வு",
+      "title": "அதிவிரைவு ரயில்",
       "lines": [
-       "பொங்கல் தொகுப்பு செங்கரும்புக்கு ரூ. 50 கோரிக்கை",
-       "கடந்த 2026-ல் கொள்முதல் விலை ரூ. 38 ஆக இருந்தது",
-       "அரசாணை இன்னும் வெளியிடப்படவில்லை"
+       "<b>இன்று ஜனவரி 1</b> முதல் சூப்பர் ஃபாஸ்ட் சேவையாக மாற்றம்",
+       "இரு மார்க்கத்திலும் <b>10 நிமிடங்கள்</b> பயண நேரம் குறைப்பு"
       ]
      },
      {
-      "title": "ஏன் இந்த உயர்வு?",
+      "title": "புதிய நேர அட்டவணை",
       "lines": [
-       "சாகுபடி, கூலிச் செலவுகள் 50% அதிகரிப்பு",
-       "வறட்சியால் லாரிகளில் தண்ணீர் வாங்கி சாகுபடி",
-       "உற்பத்தி செலவு 30% வரை உயர்ந்துள்ளது"
+       "திருச்சியில் இருந்து காலை <b>5:40 மணிக்கு</b> புறப்பாடு",
+       "மதியம் <b>12:25 மணிக்கு</b> தாம்பரம் சென்றடையும்",
+       "தாம்பரத்தில் இருந்து மாலை <b>3:45 மணிக்கு</b> புறப்படும்"
       ]
      },
      {
-      "title": "விவசாயிகள்",
+      "title": "கட்டண விவரம்",
       "lines": [
-       "ஒரு ரேஷன் அட்டைக்கு 2 கரும்புகள் வழங்க வேண்டும்",
-       "திருச்சி விவசாயிகள் அரசுக்கு வலியுறுத்தல்",
-       "நஷ்டத்திலிருந்து தப்ப உரிய விலை தேவை"
-      ]
-     },
-     {
-      "title": "திருச்சி நிலவரம்",
-      "lines": [
-       "மாவட்டத்தில் 8.40 லட்சம் அட்டைகளுக்கு கரும்பு தேவை",
-       "உற்பத்தி 3 மடங்கு அதிகமாக உள்ளது",
-       "அனைவரிடமும் கொள்முதல் செய்யத் துறை நடவடிக்கை"
+       "2S இரண்டாம் வகுப்பு: <b>₹145 – ₹160</b>",
+       "CC ஏசி சேர் கார்: <b>₹520 – ₹540</b> (தட்கல் ₹690)",
+       "பொதுப் பெட்டி GN கட்டணம்: <b>₹125 – ₹130</b>"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சியில் பொங்கல் பரிசுத் தொகுப்பிற்கான செங்கரும்புக்கு ரூ. 50 விலை வழங்க வேண்டும் என விவசாயிகள் கோரிக்கை விடுத்துள்ளனர். சாகுபடி மற்றும் கூலிச் செலவு 50 சதவீதம் அதிகரித்துள்ளதால், ஒரு கரும்புக்கு ரூ. 50 விலை நிர்ணயம் செய்ய வேண்டும் என அவர்கள் வலியுறுத்துகின்றனர். மேலும், ஒரு ரேஷன் அட்டைக்கு 2 கரும்புகள் வழங்கவும் கோரிக்கை எழுந்துள்ளது. மாவட்டத்தில் 8.40 லட்சம் குடும்ப அட்டைகளுக்கு கரும்பு தேவைப்படும் நிலையில், உற்பத்தி 3 மடங்கு அதிகமாக உள்ளதாக வேளாண் துறையினர் தெரிவித்துள்ளனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🌾 பொங்கல் கரும்புக்கு ரூ. 50 விலை வழங்க விவசாயிகள் கோரிக்கை\n📍 இடம்: திருச்சி மாவட்டம் (திருச்சி-கல்லணை சாலை, திருவளர்ச்சோலை)\n🗓️ நாள்: ஜனவரி 1, 2027\n💰 கோரிக்கை: ஒரு கரும்புக்கு ரூ. 50 மற்றும் ஒரு அட்டைக்கு 2 கரும்புகள்\nℹ️ மக்கள் கவனத்திற்கு: திருச்சி மாவட்டத்தில் 8.40 லட்சம் குடும்ப அட்டைகளுக்கு கரும்பு தேவைப்படும் நிலையில், உற்பத்தி 3 மடங்கு அதிகமாக உள்ளது. அனைத்து விவசாயிகளிடமும் கொள்முதல் செய்ய நடவடிக்கை எடுக்கப்படும் என வேளாண் துறை தெரிவித்துள்ளது.\n\n📰 முழு விவரம்:\nதமிழக அரசின் பொங்கல் பரிசுத் தொகுப்பில் வழங்கப்படும் ஒரு செங்கரும்புக்கு ரூ. 50 விலை நிர்ணயம் செய்ய வேண்டும் என திருச்சி மாவட்ட விவசாயிகள் கோரிக்கை விடுத்துள்ளனர். கடந்த 2026-ல் ஒரு கரும்பின் கொள்முதல் விலை ரூ. 38 ஆக இருந்தது. ஆனால், நிகழாண்டில் இதுவரையில் பொங்கலுக்கான கரும்பு கொள்முதல் விலை குறித்த அதிகாரப்பூர்வ அரசாணை இன்னும் வெளியிடப்படவில்லை. சாகுபடி செலவு மற்றும் கூலி உயர்வு 50 சதவீதம் அதிகரித்துள்ளது. மேலும், உற்பத்தி செலவு 30 சதவீதம் உயர்ந்துள்ளது. வறட்சி காரணமாக லாரிகளில் தண்ணீர் வாங்கி சாகுபடி செய்துள்ளதால் நஷ்டத்தைத் தவிர்க்க இந்த விலை உயர்வு அவசியம் என விவசாயிகள் கூறுகின்றனர். ஒரு ரேஷன் அட்டைக்கு 2 கரும்புகள் வழங்கவும் கோரிக்கை விடுக்கப்பட்டுள்ளது.\n\nTrichy farmers demand 50 rupees for Pongal sugarcane | Trichy news\n📍 Trichy district | 01 January 2027\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #விவசாயம் #Pongal2027 #திருச்சி",
-   "prompts": "A group of three farmers in traditional dhotis and shirts stand amidst a lush field of tall, purple-tinted sugarcane stalks near the Trichy-Kallanai Road. The farmers are seen from behind, looking over the crop which towers over them. The vibrant green leaves of the sugarcane contrast against the deep blue sky. The scene is bathed in bright morning sunlight, highlighting the texture of the sugarcane skin. The mood is calm but serious, reflecting the farmers' demand. Professional DSLR, 35mm, eye level, with the tall sugarcane stalks filling the center of the frame. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA detailed close-up shot of several thick, freshly cut sugarcane stalks bundled together, leaning against a rustic diesel irrigation pump in a field in Thiruvallarsolai. The purple and green hues of the sugarcane are vivid and crisp, showing the moisture on the outer skin. In the soft-focus background, the dry earth of the field and a black irrigation pipe are visible. The lighting is warm golden-hour light, creating strong highlights and shadows on the ribbed texture of the stalks. Professional DSLR, macro-style 35mm, focusing sharply on the sugarcane bundle in the center. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle view of the vast sugarcane plantations stretching along the banks near the Kallanai road area in Trichy. In the distance, two farmers are walking through the narrow paths between the tall crops. The bright sun casts long shadows across the green expanse. The sky is a clear, deep blue with a few wispy clouds. The colors are rich and natural, with the bright green of the sugarcane leaves and the earthy brown of the soil. Professional DSLR, slightly high angle to capture the scale of the cultivation, with the plantation filling the entire frame. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamani.com/all-editions/edition-trichy/trichy/2027/Jan/01/farmers-demand-a-price-of-rs-50-for-sugarcane-supplied-for-the-pongal-gift-hamper",
-   "published": "2027-01-01T05:31:00+05:30",
-   "verification": "DRAFT (gemini/gemini-3.1-flash-lite + proofread gemini/gemini-3.1-flash-lite) - NOT CLEAN, held from posting - problems: post_to must be 'Trichy 360'; caption misses facts of the article (put every one in 📰 முழு விவரம்): 35 ('ஆனால், நிகழாண்டில் இதுவரையில் பொங்கலுக்கான கரும்பு கொள்முதல்')",
-   "note": "free-model draft gemini/gemini-3.1-flash-lite + proofread gemini/gemini-3.1-flash-lite, 1 attempt(s), 2 validator problem(s)",
+   "reel_script": "திருச்சி தாம்பரம் இன்டர்சிட்டி ரயில் அதிவிரைவு சேவையாக மாறியது. ஜனவரி 1ஆம் தேதி முதல் இந்த ரயில் புதிய நேர அட்டவணையில் இயக்கப்படுகிறது. பயண நேரம் 10 நிமிடங்கள் குறைக்கப்பட்டுள்ளது. திருச்சியில் காலை 5:40 மணிக்கு புறப்பட்டு மதியம் 12:25 மணிக்கு தாம்பரம் சென்றடையும். தாம்பரத்தில் மாலை 3:45 மணிக்கு புறப்பட்டு இரவு 10:30 மணிக்கு திருச்சி வந்தடையும். மொத்த பயண நேரம் 5 மணி 30 நிமிடங்கள் முதல் 6 மணி நேரம் வரை ஆகும். பயணிகள் புதிய நேரத்தை கவனத்தில் கொள்ளவும். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚆 திருச்சி – தாம்பரம் இன்டர்சிட்டி ரயில் ஜனவரி 1 முதல் சூப்பர் பாஸ்ட் சேவையாக மாற்றம்: புதிய நேர அட்டவணை\n💰 கட்டண விவரம்:\n\n📰 முழு விவரம்:\nதிருச்சிராப்பள்ளி – தாம்பரம் இடையே இயக்கப்படும் இன்டர்சிட்டி எக்ஸ்பிரஸ் ரயில் (வண்டி எண்: 22636 / 22635) இன்று (ஜனவரி 1) முதல் சூப்பர் பாஸ்ட் (அதிவிரைவு) ரயிலாக தரம் உயர்த்தப்பட்டு இயக்கப்படுகிறது. இதன் மூலம் இரு மார்க்கத்திலும் பயண நேரம் 10 நிமிடங்கள் குறைக்கப்பட்டுள்ளது. தாம்பரம் புறப்படும் நேரம் மாற்றம்: முன்னதாக தாம்பரத்தில் இருந்து மாலை 3:30 மணிக்குப் புறப்படும் வகையில் அட்டவணை இருந்தது. ஆனால், திருநெல்வேலி செல்லும் வந்தே பாரத் எக்ஸ்பிரஸ் புறப்பட்டுச் சென்ற பிறகே இந்த ரயில் புறப்படும் சூழல் நிலவியது. இதைக் கருத்தில் கொண்டு, தற்போது அதிகாரப்பூர்வமாகவே தாம்பரத்தில் இருந்து புறப்படும் நேரம் மாலை 3:45 மணியாக மாற்றியமைக்கப்பட்டுள்ளது. மொத்தப் பயண நேரம் திருச்சிராப்பள்ளியில் இருந்து தாம்பரம் (சென்னை) வரை சுமார் 5 மணி 30 நிமிடங்கள் முதல் 6 மணி நேரம் வரை ஆகும். வண்டி எண் 22636 திருச்சியில் காலை 05:40 மணிக்கு புறப்பட்டு திருவெறும்பூர் 05:58, தஞ்சாவூர் 06:28, பாபநாசம் 06:48, கும்பகோணம் 07:00, மயிலாடுதுறை 07:50, சீர்காழி 08:11, சிதம்பரம் 08:28, திருப்பாதிரிப்புலியூர் 09:02, பண்ருட்டி 09:21, விழுப்புரம் 10:05, திண்டிவனம் 10:38, மேல்மருவத்தூர் 11:05, செங்கல்பட்டு 11:30 வழியாக மதியம் 12:25 மணிக்கு தாம்பரம் சென்றடையும். வண்டி எண் 22635 தாம்பரத்தில் மாலை 03:45 மணிக்கு புறப்பட்டு செங்கல்பட்டு 04:15, மேல்மருவத்தூர் 04:40, திண்டிவனம் 05:05, விழுப்புரம் 05:50, பண்ருட்டி 06:12, திருப்பாதிரிப்புலியூர் 06:32, சிதம்பரம் 07:05, சீர்காழி 07:21, மயிலாடுதுறை 07:48, கும்பகோணம் 08:20, பாபநாசம் 08:30, தஞ்சாவூர் 09:20, திருவெறும்பூர் 09:50 வழியாக இரவு 10:30 மணிக்கு திருச்சி வந்தடையும்.\n\n• 2S (இரண்டாம் வகுப்பு): ₹145 – ₹160\n• CC (ஏசி சேர் கார்): ₹520 – ₹540 (தட்கல் ₹690)\n• GN (பொதுப் பெட்டி): ₹125 – ₹130\n📍 திருச்சி மாவட்டம் | 01 ஜனவரி 2027\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyJunction #TrichyNews #SouthernRailway",
+   "prompts": "A long blue-and-grey Intercity Express train pulls away from a platform at Trichy Junction railway station. The station's distinctive platform shelters and overhead pedestrian bridges are visible in the background. A few passengers, seen from behind, stand on the platform watching the train depart. The morning sun casts long, sharp shadows across the multiple sets of iron tracks. The colours are vivid, with the bright blue of the train coaches contrasting against the grey stone of the platform and the green trees beyond the station wall. The mood is efficient and punctual, captured with a professional DSLR at eye level, keeping the train engine as the central subject. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA detailed close-up shot of the modern LHB coaches of the Intercity Express resting on the tracks at Trichy Junction. The focus is on the clean, metallic side of a blue coach and its heavy black wheels on the steel rails. The grey gravel ballast between the tracks is sharp and textured in the foreground. The bright morning light reflects off the polished surface of the train. There are no readable numbers or letters on the side of the train. The shot is low-angle, making the train appear massive and powerful, emphasizing the upgrade to a superfast service. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle view of Trichy Junction railway station during the early morning departure of the Intercity Express. The train is positioned at a central platform, surrounded by the vast network of tracks and overhead electric gantries that characterize the junction. In the distance, the silhouettes of other stationary TNSTC buses can be seen near the station entrance. The sky is a deep, clear blue with the first hint of golden dawn light hitting the tops of the platform roofs. The scene is calm and orderly, showing the scale of the transport hub. The camera is placed at a high angle from a footbridge, capturing the entire length of the train as it prepares to head towards Tambaram. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://tamil.samayam.com/tamil-nadu/news/trichy-tambaram-intercity-superfast-express-train-timings-change-2027-jan-1/articleshow/137217947.cms",
+   "published": "2027-01-01T12:28:04+05:30",
+   "verification": "DRAFT (gemini/gemini-3.1-flash-lite) - fact-check: no problems found",
+   "note": "free-model draft gemini/gemini-3.1-flash-lite, 1 attempt(s), 0 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "auto_images": true
   },
   {
-   "tamil_headline": "துறையூர் அருகே ஆடுகளைக் கொல்லும் மர்ம விலங்கு: இறந்த ஆடுகளுடன் கிராம மக்கள் ஆர்ப்பாட்டம்",
-   "english_headline": "Villagers protest with dead goats in Uppiliyapuram near Thuraiyur after mysterious animal attacks livestock in Pachamalai foothills",
-   "category": "Weather & Agriculture",
-   "location": "Uppiliyapuram, Thuraiyur taluk, Trichy district",
+   "tamil_headline": "திருமலையில் பொம்மை யானைகளைப் பார்த்து மிரண்டு பிளிறிய பெண் யானைகள்: பக்தர்கள் பீதி",
+   "english_headline": "Temple elephants trumpet in fear after spotting life-sized dummy elephant statues at Tirumala gopuram",
+   "category": "Temples & Events",
+   "location": "Tirumala, Tirupati",
    "importance": "Medium",
    "scope": "local",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "விவசாயிகள் போராட்டம்",
-    "loc": "உப்பிலியபுரம், துறையூர்",
-    "hl1": "துறையூர் அருகே ஆடுகள் பலி",
-    "hl2": "மர்ம விலங்கு அட்டகாசம்",
+    "cat": "திருமலை",
+    "loc": "திருமலை, திருப்பதி",
+    "hl1": "திருமலையில் யானைகள் பிளிறல்",
+    "hl2": "பொம்மை யானையைக் கண்டு பீதி",
     "slides": [
-     {
-      "title": "எங்கு?",
-      "lines": [
-       "துறையூர் அருகே <b>உப்பிலியபுரம்</b>, சோபனபுரம் பகுதிகளில்",
-       "பச்சமலை அடிவாரக் கிராமங்களில் கால்நடைகளுக்குப் பாதிப்பு"
-      ]
-     },
      {
       "title": "என்ன நடந்தது?",
       "lines": [
-       "இரவு நேரத்தில் பட்டியில் உள்ள <b>ஆடுகளை</b>",
-       "சில நாட்களில் <b>5-க்கும் மேற்பட்ட</b> ஆடுகள் உயிரிழப்பு"
+       "திருமலை ஏழுமலையான் கோயில் முன் <b>2 யானைகள்</b> பிளிறின",
+       "அங்கிருந்த பக்தர்கள் கடும் <b>பீதி</b> அடைந்தனர்",
+       "சம்பவத்தின் வீடியோ சமூக வலைதளங்களில் வைரல்"
       ]
      },
      {
-      "title": "கோரிக்கை",
+      "title": "பொம்மை யானைகள்",
       "lines": [
-       "வனத்துறை நடவடிக்கை எடுக்கக் கோரி <b>இறந்த ஆடுகளுடன்</b>",
-       "மர்ம விலங்கைக் கண்டறிந்து வாழ்வாதாரத்தைப் பாதுகாக்க"
+       "வைகுண்ட ஏகாதசியையொட்டி மலர் மேடை அமைப்பு",
+       "உண்மை போல் <b>2 ஆண் பொம்மை யானைகள்</b> வைப்பு",
+       "கடந்த <b>10 நாட்களாக</b> பக்தர்கள் செல்ஃபி எடுத்து வந்தனர்"
+      ]
+     },
+     {
+      "title": "மிரண்ட பெண்",
+      "lines": [
+       "ராகவேந்திர மட பீடாதிபதி தரிசனத்திற்கு வருகை",
+       "அப்போது <b>2 பெண் கோயில் யானைகள்</b> அழைத்து வரப்பட்டன",
+       "பொம்மை யானைகளைப் பார்த்து பயந்து <b>பிளிறின</b>"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "துறையூர் அருகே உப்பிலியபுரம் பகுதியில் மர்ம விலங்கு கடித்ததில் ஆடுகள் உயிரிழப்பு. பச்சமலை அடிவாரத்தில் உள்ள சோபனபுரம் கிராமத்தில் சில நாட்களாக மர்ம விலங்கு கால்நடைகளைத் தாக்கி வருகிறது. 5-க்கும் மேற்பட்ட ஆடுகள் உயிரிழந்த நிலையில், வனத்துறையினர் நடவடிக்கை எடுக்கவில்லை என மக்கள் குற்றம் சாட்டுகின்றனர். இதனால் ஆத்திரமடைந்த விவசாயிகள், உயிரிழந்த ஆடுகளுடன் உப்பிலியபுரம் பேருந்து நிலையத்தில் ஆர்ப்பாட்டத்தில் ஈடுபட்டனர். மர்ம விலங்கைக் கண்டறிந்து கால்நடைகளைப் பாதுகாக்க அவர்கள் கோரிக்கை விடுத்துள்ளனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🐐 துறையூர் அருகே ஆடுகளைக் கொல்லும் மர்ம விலங்கு: இறந்த ஆடுகளுடன் மக்கள் ஆர்ப்பாட்டம்\n📍 இடம்: உப்பிலியபுரம், துறையூர் தாலுகா\n👮 நடவடிக்கை: வனத்துறையினர் நடவடிக்கை எடுக்கக் கோரிக்கை\n\n📰 முழு விவரம்:\nதிருச்சி மாவட்டம் துறையூர் அருகே உப்பிலியபுரம் மற்றும் சோபனபுரம் பகுதிகளில் மர்ம விலங்கு ஒன்று கால்நடைகளைத் தாக்கி வருகிறது. பச்சமலை அடிவாரத்தில் உள்ள இந்த கிராமங்களில், இரவு நேரத்தில் பட்டியில் அடைத்து வைக்கப்படும் ஆடுகளை மர்ம விலங்கு கடித்துக் குதறி வருகிறது. சில நாட்களில் 5-க்கும் மேற்பட்ட ஆடுகள் இவ்வாறு உயிரிழந்துள்ளதாகக் கிராம மக்கள் வேதனை தெரிவிக்கின்றனர். இது குறித்து வனத்துறை மற்றும் ஊராட்சி நிர்வாகத்திடம் புகார் அளித்தும் நடவடிக்கை எடுக்கப்படவில்லை எனப் புகார் எழுந்துள்ளது. இதனால் ஆத்திரமடைந்த விவசாயிகள், உயிரிழந்த ஆடுகளுடன் உப்பிலியபுரம் பேருந்து நிலையத்தில் ஆர்ப்பாட்டத்தில் ஈடுபட்டனர். மர்ம விலங்கைக் கண்டறிந்து கால்நடைகளைப் பாதுகாக்க வனத்துறை நடவடிக்கை எடுக்க வேண்டும் என அவர்கள் வலியுறுத்தியுள்ளனர்.\n\nMysterious animal attacks goats in Thuraiyur | Trichy news\n📍 Uppiliyapuram, Trichy\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Thuraiyur #விவசாயம் #TrichyNews",
-   "prompts": "Hand-painted editorial illustration with visible brush strokes, clearly a drawing. A group of farmers in traditional dhotis and shirts stand in a semi-circle during a protest at the Uppiliyapuram bus stand. In the center of the gathering, several dead goats are laid out on the ground to show the loss caused by a mysterious predator. The background features the simple concrete structure of a rural bus stand with a green and yellow TNSTC bus parked nearby. The scene is captured in the bright morning sun with long shadows. The mood is somber and serious, reflecting the villagers' concern for their livelihood. Painted news illustration set in Tamil Nadu, India: strong simple shapes, bold rich colours, dramatic but respectful light. The painting fills the whole tall 9:16 picture from edge to edge (no border, no paper margin, no panels), the main subject large in the centre. Only the place or an object after the event - no attack, no theft, no crash happening, no victim, no accused person, no blood. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no recognisable faces. Keep the lower third visually simple.\n---\nHand-painted editorial illustration with visible brush strokes, clearly a drawing. A close-up shot of three dead goats laid side-by-side on the grey asphalt of the Uppiliyapuram bus stand area. The focus is sharp on the texture of the goats' fur and the still forms of the animals, illustrating the direct impact of the attacks. In the blurred background, the legs of villagers in white dhotis and the wheels of a parked town bus are visible. The lighting is crisp, natural daylight, highlighting the tragedy of the loss without showing gore. The colors are natural and vivid, with the earthy tones of the livestock contrasting against the dark road. Painted news illustration set in Tamil Nadu, India: strong simple shapes, bold rich colours, dramatic but respectful light. The painting fills the whole tall 9:16 picture from edge to edge (no border, no paper margin, no panels), the main subject large in the centre. Only the place or an object after the event - no attack, no theft, no crash happening, no victim, no accused person, no blood. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no recognisable faces. Keep the lower third visually simple.\n---\nHand-painted editorial illustration with visible brush strokes, clearly a drawing. A wide-angle shot of the Uppiliyapuram bus stand area with the lush green Pachamalai foothills visible in the far distance under a clear blue sky. A crowd of villagers is gathered in the open space, seen from behind, facing toward the center of the bus stand where the protest is happening. A few two-wheelers and a brightly painted TNSTC bus are visible on the periphery. The architecture of the small-town shops and the bus shelter is typical of rural Trichy district. The lighting is warm and bright, casting a high-contrast look over the scene. The composition places the gathering in the center, showing the relationship between the village, the hills where the predator came from, and the public protest site. Painted news illustration set in Tamil Nadu, India: strong simple shapes, bold rich colours, dramatic but respectful light. The painting fills the whole tall 9:16 picture from edge to edge (no border, no paper margin, no panels), the main subject large in the centre. Only the place or an object after the event - no attack, no theft, no crash happening, no victim, no accused person, no blood. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no recognisable faces. Keep the lower third visually simple.",
-   "source": "https://www.dinamalar.com/news/tamil-nadu-district-news-trichirappalli/mysterious-animal-bites-cattle-villagers-stage-protest/4418435",
-   "published": "2026-12-31T17:56:03+05:30",
-   "verification": "DRAFT (gemini/gemini-3-flash-preview + repair gemini/gemini-3.1-flash-lite) - NOT CLEAN, held from posting - problems: reel_script has 58 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)",
-   "note": "free-model draft gemini/gemini-3-flash-preview + repair gemini/gemini-3.1-flash-lite, 1 attempt(s), 1 validator problem(s)",
+   "reel_script": "திருமலை ஏழுமலையான் கோயில் முன் 2 கோயில் யானைகள் பயங்கரமாக பிளிறியதால் பக்தர்கள் பீதியடைந்தனர். வைகுண்ட ஏகாதசியையொட்டி கோயில் முகப்புக் கோபுரம் முன் 2 ஆண் பொம்மை யானைகள் வைக்கப்பட்டிருந்தன. ஸ்ரீ ராகவேந்திர மடத்தின் பீடாதிபதி தரிசனத்திற்கு வந்தபோது, 2 பெண் கோயில் யானைகள் அங்கு வரவழைக்கப்பட்டன. அப்போது பொம்மை யானைகளைப் பார்த்து பெண் யானைகள் பயந்து பிளிறின. பாகன்கள் அங்குசத்தால் சமிக்ஞை செய்தும் யானைகள் அங்கே நின்று பிளிறின. பின்னர் அவை கோயில் முன் கொண்டு செல்லப்பட்டன. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🐘 திருமலையில் பொம்மை யானைகளைப் பார்த்து மிரண்டு பிளிறிய பெண் யானைகள் - பக்தர்கள் பீதி!\n📍 இடம்: திருமலை, திருப்பதி\n🗓️ நிகழ்வு: வைகுண்ட ஏகாதசி அலங்காரம்\n\n📰 முழு விவரம்:\nதிருமலையில் வைகுண்ட ஏகாதசியையொட்டி ஏழுமலையான் கோயில் முகப்புக் கோபுரம் முன் ஸ்ரீரங்கம் ரங்கநாதர் சிலைகள் மற்றும் மலர் அலங்கார மேடை அமைக்கப்பட்டிருந்தது. அங்கு பார்ப்பதற்கு உண்மை போலவே இருந்த 2 ஆண் பொம்மை யானைச் சிலைகளும் வைக்கப்பட்டிருந்தன. கடந்த 10 நாட்களாக பக்தர்கள் இதன் முன் செல்ஃபி எடுத்து வந்தனர்.\nஇந்நிலையில், ஸ்ரீ ராகவேந்திர மட பீடாதிபதி தரிசனத்திற்கு வந்தபோது 2 பெண் கோயில் யானைகள் அங்கு வரவழைக்கப்பட்டன. அப்போது அங்கு வைக்கப்பட்டிருந்த பொம்மை யானைகளைக் கண்டு பெண் யானைகள் பயந்து பயங்கரமாக பிளிறின. பாகன்கள் அங்குசத்தால் சமிக்ஞை செய்தும் யானைகள் அதே இடத்தில் நின்று பிளிறியதால் பக்தர்கள் பீதியடைந்தனர். பின்னர் யானைகள் கோயில் முன் கொண்டு நிறுத்தப்பட்டன.\n\nTirumala temple elephant trumpeting video | Tirupati news\n📍 Tirumala, Tirupati | 1 ஜனவரி 2027\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Tirumala #Tirupati #TempleNews #திருச்சி",
+   "prompts": "Two decorated temple elephants stand in front of two life-sized male dummy elephant statues placed near the entrance of a towering stone temple gopuram decorated with bright flower garlands. Mahouts dressed in traditional dhotis stand beside the real elephants, holding wooden goads to guide them forward. Devotees in colourful traditional attire watch the scene from a safe distance in the temple courtyard. Bright morning sunlight illuminates the scene, casting strong shadows on the paved courtyard floor. The deep blue sky accentuates the warm tones of the stone gopuram and vibrant yellow and orange flower decorations. High dynamic range, crisp details, professional DSLR photo at eye level, positioning the real elephants and dummy statues large in the centre frame. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up photograph focusing on the detailed surface of a life-sized dummy elephant statue adorned with marigold garlands in front of an carved stone temple pillar. Next to the statue, a mahout's hand holding a traditional wooden goad (ankus) is partially visible in the side frame. Bright daylight highlights the rich textures of the decorative flower petals, sculpted details of the dummy statue, and weathered granite architecture. The colors are vivid and crisp with strong natural contrast. Captured using a 35 mm lens at eye level, keeping the detailed floral ornamentation and dummy statue clearly focused and prominent in the foreground without any visible text. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle photograph of the expansive temple courtyard showing the full monumental gopuram tower rising under a clear sky with soft white clouds. In the midground, temple elephants accompanied by mahouts stand near the grand entrance decorated with fresh flower arches and dummy elephant statues. Groups of devotees in traditional sarees and dhotis are seen from behind walking across the stone-paved courtyard or standing to observe the event. Warm golden-hour light washes over the entire complex, bringing out the rich colours of the devotees' clothing and the grand architecture. Professional DSLR shot from a slightly high angle, framing the gopuram, courtyard, and elephants in a clean composition. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.hindutamil.in/news/india/elephants-trumpet-in-tirumala",
+   "published": "2027-01-01T05:46:30Z",
+   "verification": "DRAFT (gemini/gemini-3.6-flash) - fact-check: no problems found",
+   "note": "free-model draft gemini/gemini-3.6-flash, 1 attempt(s), 0 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20270101/4b302d0cb6705021.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20270101/31228f22010ca3bc.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20270101/298977a766c9ee23.jpg#ai"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20270101/902a6f7c77320644.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20270101/578e1735b5ee6a88.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20270101/63deace9cacc7f96.jpg#ai"
    ]
   }
  ]

@@ -1,0 +1,72 @@
+writing [N]: திருமலையில் யானைகள் பிளிறல் - பக்தர்கள் பீதி
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
+writing [N]: திருச்சி – தாம்பரம் இடையே இனி அதிவிரைவு ரயில் சேவை: இன்று மு
+ok gemini/gemini-3.6-flash (22s)
+ok gemini/gemini-3.1-flash-lite (0s)
+factcheck by gemini/gemini-3.1-flash-lite: 0 problems
+attempt 1 gemini/gemini-3.6-flash: 0 problems
+ok gemini/gemini-3.6-flash (24s)
+attempt 1 gemini/gemini-3.6-flash: 2 problems
+  sentence 1 (one-line story) has 15 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 05 ('புதிய கால அட்டவணை வண்டி எண்: 22636 (திருச்சிராப்பள்ளி ➔ தாம்'); 58 ('புதிய கால அட்டவணை வண்டி எண்: 22636 (திருச்சிராப்பள்ளி ➔ தாம்'); 06 ('புதிய கால அட்டவணை வண்டி எண்: 22636 (திருச்சிராப்பள்ளி ➔ தாம்'); 28 ('புதிய கால அட்டவணை வண்டி எண்: 22636 (திருச்சிராப்பள்ளி ➔ தாம்'); 48 ('புதிய கால அட்டவணை வண்டி எண்: 22636 (திருச்சிராப்பள்ளி ➔ தாம்'); 07 ('புதிய கால அட்டவணை வண்டி எண்: 22636 (திருச்சிராப்பள்ளி ➔ தாம்')
+ok gemini/gemini-3.1-flash-lite (2s)
+proofread rejected (2 problems)
+  reel_script has 57 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): ஸ்ரீரங்கம் ('திருப்பதி: திருமலையில் ஏழுமலையான் கோயில் முன் யானைகளைக் கொண்')
+viral: caption - திருமலையில் பொம்மை யானைகளைப் பார்த்து மிரண்டு பிளிறிய பெண் யானைகள்: பக்தர்கள் பீ
+ok gemini/gemini-3.1-flash-lite (1s)
+repair 1 gemini/gemini-3.1-flash-lite: 2 -> 2 problems
+  reel_script has 54 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 3 ('தாம்பரம் புறப்படும் நேரம் மாற்றம்: முன்னதாக தாம்பரத்தில் இரு'); 3 ('இதைக் கருத்தில் கொண்டு, தற்போது அதிகாரப்பூர்வமாகவே தாம்பரத்த'); 5 ('மொத்தப் பயண நேரம் திருச்சிராப்பள்ளியில் இருந்து தாம்பரம் (செ'); 6 ('மொத்தப் பயண நேரம் திருச்சிராப்பள்ளியில் இருந்து தாம்பரம் (செ')
+ok gemini/gemini-3.1-flash-lite (1s)
+ok gemini/gemini-3.1-flash-lite (0s)
+factcheck by gemini/gemini-3.1-flash-lite: 0 problems
+repair 2 gemini/gemini-3.1-flash-lite: 2 -> 0 problems
+ok gemini/gemini-3.1-flash-lite (2s)
+proofread rejected (2 problems)
+  sentence 1 (one-line story) has 14 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  post_to must be 'Trichy 360'
+viral: caption - திருச்சி – தாம்பரம் இன்டர்சிட்டி ரயில் அதிவிரைவு சேவையாக மாற்றம்: ஜனவரி 1 முதல் 
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
+ok gemini/gemini-3-flash-preview (7s)
+ok gemini/gemini-3.6-flash (15s)
+bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20270101-1236","first":"RN-801"}
+posting job started at once
+picture library: the private copy is used
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
+library check: tn_elephant_01.jpg 0, tn_temple_02.jpg 0
+opening check: th_wildlife_1.jpg 35, th_wildlife_2.jpg 20, th_wildlife_3.jpg 25, th_wildlife_4.jpg 65
+image match: True The illustration depicts decorated temple elephants and statues in front of a temple gopuram, perfectly matching the new
+image match: True The illustration depicts a dummy elephant statue adorned with marigold garlands, which directly suits the story about li
+image match: True The illustration matches the story theme of temple elephants and statues at a gopuram, and any visible text is illegible
+images made: 3 for 'Temple elephants trumpet in fear after s'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20270101-1237","first":"RN-802"}
+earlier stories still waiting for images: []
+instagram check: 50 recent posts read from the page
+pick round: only the picked links are written (research_free/pick.py)
+manual link added: https://tamil.samayam.com/tamil-nadu/news/trichy-tambaram-intercity-superfast-express-train-timings-change-2027-jan-1/articleshow/137217947.cms
+manual link added: https://www.hindutamil.in/news/india/elephants-trumpet-in-tirumala
+candidate filter: collected=2
+to write: 2 Trichy district candidates (max 2 stories)
+round: top 2 of 2 candidates
+candidates waiting: 2 Trichy; time left 79 min
+try (N) manual=True: https://www.hindutamil.in/news/india/elephants-trumpet-in-ti
+try (N) manual=True: https://tamil.samayam.com/tamil-nadu/news/trichy-tambaram-in
+auto images: 0 of 1 stories ({})
+posting job started at once
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})
+candidate loop ended: left 0, tried={'N': 2}, done={'N': 2}, time left 78 min
+filed: 2 Trichy district stories (target 2), reels only
+queue: 0 news waiting to be written
+All News sheet: {"ok":true,"added":2,"updated":0} 
+stories: 2
