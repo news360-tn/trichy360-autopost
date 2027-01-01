@@ -1,13 +1,5 @@
 [
  {
-  "at": "2026-12-12T17:19:18+00:00",
-  "platform": "YouTube",
-  "page": "x",
-  "story": "M3",
-  "error": "YouTube upload not started (403): quotaExceeded",
-  "next_try": "2026-12-12T17:29:18+00:00"
- },
- {
   "at": "2026-12-12T17:27:21+00:00",
   "platform": "Instagram",
   "page": "trichy",
@@ -2398,5 +2390,13 @@
   "story": "RN-796",
   "error": "upload refused (HTTP 400): {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
   "next_try": "2026-12-31T23:33:45+00:00"
+ },
+ {
+  "at": "2027-01-01T11:43:40+00:00",
+  "platform": "Instagram",
+  "page": "trichy",
+  "story": "RN-804",
+  "error": "upload refused (HTTP 400): {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
+  "next_try": "2027-01-01T11:58:40+00:00"
  }
 ]
