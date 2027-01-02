@@ -56,7 +56,7 @@ def test_every_other_street_is_told(head, voice):
 def test_an_adult_accused_is_told_in_general():
     """31 Dec: crime news names no private person (until then the name and the town were allowed)."""
     head = "நகரில் நகை திருட்டு: இளைஞர் கைது"
-    assert ids(head, "நகரில் நகை திருடியதாக காந்திநகரைச் சேர்ந்த ராஜா என்பவரை போலீசார் கைது செய்தனர்.") == ["person_named_in_crime"]
+    assert ids(head, "நகரில் நகை திருடியதாக காந்திநகரைச் சேர்ந்த ராஜா என்பவரை போலீசார் கைது செய்தனர்.") == ["accused_person_area", "person_named_in_crime"]      # 2 Jan: the area neither
     assert ids(head, "நகரில் நகை திருடியதாக வாலிபர் ஒருவரை போலீசார் கைது செய்தனர்.") == []
     assert gate("நகரில் பைக் திருட்டு: சிறுவன் உள்பட 2 பேர் கைது", "பைக் திருடியதாக வாலிபர் ஒருவர் மற்றும் 17 வயது சிறுவன் ஆகியோரை போலீசார் கைது செய்தனர்.") == []
     assert "guilt_word_before_verdict" in ids("நகரில் நகை திருட்டு: திருடன் ராஜா கைது", "நகை திருட்டில் ஒருவர் கைது செய்யப்பட்டார்.")

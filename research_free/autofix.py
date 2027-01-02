@@ -100,13 +100,14 @@ FIXABLE_HOLDS = ("held: fact-check problems", "held: voice script too short", "h
                  # owner 29 Dec: a story that names a child or tells an accused person's street is written again without it, not lost
                  "known issue accused_home_street", "held: Child named", "known issue suicide_method",
                  "known issue person_named_in_crime",      # owner 31 Dec
+                 "known issue accused_person_area", "known issue driver_named",      # owner 2 Jan: research_free/accused.py
                  "known issue confession_told", "known issue cruel_detail", "known issue mental_person_named")      # owner 31 Dec: research_free/norms.py
 HOLD_ADVICE = {
     "known issue english_in_voice": ("Every English word, abbreviation and acronym in reel_script (for example ESI, UKT, VOC, EB, TNEB) must be "
                                      "written in Tamil letters as it is spoken (இ.எஸ்.ஐ, இ.பி) or replaced by its Tamil meaning; no Latin letters in the voice script."),
     "known issue guilt_word_before_verdict": ("Never call a person guilty, a robber or a murderer before a court verdict: write கைது செய்யப்பட்டவர் / "
                                               "குற்றம் சாட்டப்பட்டவர் / மர்ம நபர்கள் and say who says it (போலீசார் தெரிவித்தனர்)."),
-    "known issue accused_home_street": ("Never tell the home street (தெரு, வீதி, சந்து) or door number of an accused person: say only the town or area "
+    "known issue accused_home_street": ("Never tell the home street (தெரு, வீதி, சந்து) or door number of an accused person: say only the town "
                                        "(<ஊர்>-ஐச் சேர்ந்த). The street where it happened may stay."),
     "known issue suicide_method": ("Never tell how the person died or tried to die (no rope, fan, poison, train, fire or place inside the house, no note): say only that the person "
                                    "died (உயிரிழந்தார்) or is in hospital, and what the police said."),
@@ -115,6 +116,10 @@ HOLD_ADVICE = {
                                           "kind of work (டிரைவர் ஒருவர்), and for the victim the role (கடை உரிமையாளர், மூதாட்டி, பாதிக்கப்பட்டவர்), so that the two are never mixed up; what they are said "
                                           "to have done as the police say it (... செய்ததாக). Keep everything else: what happened, the place of the crime, when, how much, the arrest, the case. Officers, "
                                           "politicians, police and court may be named."),
+    "known issue accused_person_area": ("Tell the person who is said to have done it only in general: <town>-ஐச் சேர்ந்த ஒருவர், வாலிபர், 2 பேர் - never the area, village, colony or street the person is from (also not "
+                                        "அதே பகுதியைச் சேர்ந்த) and never the age, anywhere: headline, reel_script, slides_spec, caption. Keep the event whole: the place of the crime with its street, when, how much, "
+                                        "how the police found them, and what the article says about the person it happened to (without a name)."),
+    "known issue driver_named": ("Never name the driver or the conductor in an accident news: write only தனியார் பஸ், லாரி டிரைவர், பஸ் டிரைவர் மீது வழக்கு. Keep everything else."),
     "known issue confession_told": ("Leave out everything the arrested person is said to have told the police (வாக்குமூலம், ஒப்புக்கொண்டார், how, why, what the person thought or watched), also "
                                     "in the headline. Tell only the event, the arrest, the court's step and that the police are investigating."),
     "known issue cruel_detail": ("Leave out how a body was cut, strangled, burnt or found, also in the headline: write only கொலை செய்யப்பட்டார், தாக்கப்பட்டார், உயிரிழந்தார் or சடலம் மீட்பு, with the "

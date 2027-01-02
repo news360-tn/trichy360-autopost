@@ -6,7 +6,7 @@
   private_phone(t)    a private mobile number in a crime / accident / death / sexual-offence / suicide story (privacy)
   suicide_method(t)   a suicide story tells HOW (method) - Press Council of India / WHO suicide-reporting guidance
   is_suicide(text) / suicide_article(title, text, url)   29 Dec: a suicide news also when the word தற்கொலை is not used
-  accused_street(t)   owner 29 Dec: the home street of an ACCUSED person - only the town / area is told (the name of an adult accused may be)
+  accused_street(t)   owner 29 Dec: the home street of an ACCUSED person - only the town is told (2 Jan: accused.py) (the name of an adult accused may be)
   caption_lines(row, kind)  the legal lines the caption carries: presumption of innocence (crime), appeal note (court verdict),
                       the Tele-MANAS helpline (suicide; 14416, PIB release 10 Oct 2022)
 
@@ -202,7 +202,7 @@ def accused_street(t):
         v = "\n".join(t.get(k) or []) if k == "cards" else str(t.get(k) or "")
         m = _accused_home_street(re.sub(r"</?b>", "", v))
         if m:
-            return (f"{k} tells the home street of an accused person ('{m[:60]}') - tell only the town or area the person is from (<ஊர் / பகுதி>யைச் சேர்ந்த), "
+            return (f"{k} tells the home street of an accused person ('{m[:60]}') - tell only the town the person is from (<ஊர்>-ஐச் சேர்ந்த), "
                     "never the street or door number; the street where it happened may stay")
     return ""
 

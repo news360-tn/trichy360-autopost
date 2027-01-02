@@ -702,6 +702,11 @@ def caption_missing_facts(cap, article, story):
         places = [w for w in getattr(allnews, "TRICHY_WORDS", None) or getattr(allnews, "NAMAKKAL_WORDS", []) if not w.isascii()]
     except Exception:
         places = []
+    try:
+        import noname
+        crime = noname.is_crime(story.split("\n")[0][:200])
+    except Exception:
+        crime = False
     miss = []
     for sent in re.split(r"(?<=[.!?])\s+|\n+", article[:4000]):
         sent = re.sub(r"^[\u0B80-\u0BFF.\s]+,\s*[\u0B80-\u0BFF]+\.?\s*\d{1,2}\s*:", "", sent.strip())      # dateline 'சேந்தமங்கலம், அக்.29:'
@@ -715,9 +720,10 @@ def caption_missing_facts(cap, article, story):
             if k in ("0", "00") or (len(k) == 4 and k.startswith("20")) or k in capd:
                 continue
             miss.append(f"{n} ('{sent.strip()[:60]}')")
+        told = re.sub(r"\S+\s+(?:பகுதி|கிராம|ஊர)\S*\s+சேர்ந்த|\S+\s+சேர்ந்த", " ", sent) if crime else sent      # owner 2 Jan: where somebody in a crime news is from is no missing fact
         for w in places:
             stem = w[:-1] if w.endswith("ம்") else w
-            if stem in sent and stem not in cap:
+            if stem in told and stem not in cap:
                 miss.append(f"{w} ('{sent.strip()[:60]}')")
     return list(dict.fromkeys(miss))
 
@@ -1314,7 +1320,11 @@ def validate(d, article, today_digits=("2026",), published=None):
     try:      # owner 29 Oct: every known issue is checked here AND right before posting (research_free/known_issues.py)
         import known_issues
         seen = " ".join(p)
-        for iid, why in known_issues.problems(d):
+        found = known_issues.problems(d)
+        if any(i in known_issues.BY_CODE for i, _ in found):      # owner 2 Jan: what the code puts right before posting needs no second writing
+            left = [i for i, _ in known_issues.problems(known_issues.repair(d))]
+            found = [x for x in found if x[0] not in known_issues.BY_CODE or x[0] in left]
+        for iid, why in found:
             if why not in seen:
                 p.append(f"known issue {iid}: {why} - rewrite so it does not happen again")
     except ImportError:

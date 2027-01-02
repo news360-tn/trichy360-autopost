@@ -4387,6 +4387,26 @@ def to_website(row, link):
         log("website step skipped:", str(e)[:150])
 
 
+def told_in_general(row, spec):
+    """owner 2 Jan 2027: the checked text of an earlier run, and the text after the fact check and the proofread, goes through the code repairs once more (an
+    accused person's area or age, a name); a text that changed gets a new voice and new cards, because the key of the made files is made from the text"""
+    try:
+        import known_issues
+        new = known_issues.repair(known_issues.repair(row))      # a sentence put right by one rule can show the next one
+        new = {k: new[k] for k in ("headline_ta", "reel_script", "caption", "slides_spec") if new.get(k) and new[k] != row.get(k)}
+        if "slides_spec" in new and json.loads(new["slides_spec"]) == json.loads(row["slides_spec"]):
+            del new["slides_spec"]      # only written in another way
+        if new:
+            log("told in general before posting:", ", ".join(new))
+            row.update(new)
+            day, spec = spec.get("date"), json.loads(row["slides_spec"])
+            _digits_in_spec(spec)
+            spec["date"] = day
+    except Exception as e:
+        log("last text repair skipped:", str(e)[:120])
+    return spec
+
+
 def run_story_page(row, page):
     """Build the carousel and the reel, run every check, and only then publish (carousel first, then reel)."""
     global PAGE, LOGO, TAG
@@ -4433,6 +4453,7 @@ def run_story_page(row, page):
         spec["date"] = chip_date(row)
         text_done = True
         log("checked text of an earlier run reused")
+        spec = told_in_general(row, spec)
     except Exception:
         pass
     if not DRY and not text_done:
@@ -4485,6 +4506,7 @@ def run_story_page(row, page):
                     return fail(row, "reel", "Fact check: could not correct " + "; ".join(wrong)[:700])
         except Exception as e:
             log("source match check failed (posting goes on):", str(e)[:120])
+        spec = told_in_general(row, spec)
         try:
             if DRY:
                 raise RuntimeError("test run: not saved (the real run fact-checks first)")

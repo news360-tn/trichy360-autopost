@@ -102,6 +102,7 @@ except ImportError:
     from pathlib import Path as _Path
     _sys.path.insert(0, str(_Path(__file__).resolve().parent))
     import legal as _legal
+import accused as _accused
 import noname as _noname
 import norms as _norms
 import pocso as _pocso      # noqa: E402
@@ -122,6 +123,13 @@ ISSUES += [
     ("accused_home_street", "owner 29 Dec (44 of 5,363 stories told the street an accused person lives in)", _legal.accused_street,
      {"headline_ta": "நகரில் பேட்டரி திருட்டு: இளைஞர் கைது", "reel_script": "நகரில் பேட்டரி திருடிய வழக்கில், காந்தி தெருவைச் சேர்ந்த ராஜா என்பவரை போலீசார் கைது செய்தனர்."},
      {"headline_ta": "நகரில் பேட்டரி திருட்டு: இளைஞர் கைது", "reel_script": "நகரில் நேரு வீதியில் நின்ற காரில் பேட்டரி திருடியதாக, காந்திநகர் பகுதியைச் சேர்ந்த ராஜா என்பவரை போலீசார் கைது செய்தனர்."}),
+    ("accused_person_area", "owner 2 Jan 2027 (8 posts of 1 January told the village, street quarter or age of an accused person)", _accused.told,
+     {"headline_ta": "நகரில் கத்தியுடன் சுற்றிய வாலிபர் கைது", "reel_script": "கத்தியுடன் சுற்றிய கோகுல் நகர் பகுதியைச் சேர்ந்த 35 வயது வாலிபரை போலீசார் கைது செய்தனர்.", "caption": "x"},
+     {"headline_ta": "நகரில் மூதாட்டியிடம் நகை பறிப்பு: ஒருவர் கைது", "reel_script": "காந்தி நகர் 2வது தெருவில், நேரு நகர் பகுதியைச் சேர்ந்த 70 வயது மூதாட்டியிடம் 3 பவுன் நகை பறிக்கப்பட்டது. "
+      "சேலத்தைச் சேர்ந்த ஒருவரை போலீசார் கைது செய்தனர்.", "caption": "x"}),
+    ("driver_named", "owner 2 Jan 2027 (35 of 430 accident news named the driver or the conductor)", _accused.driver,
+     {"headline_ta": "நாமக்கல் அருகே தனியார் பஸ் மோதி முதியவர் பலி", "reel_script": "நாமக்கல் அருகே தனியார் பஸ் மோதியது. பஸ் டிரைவர் முருகேசன் என்பவர் மீது போலீசார் வழக்குப் பதிவு செய்தனர்.", "caption": "x"},
+     {"headline_ta": "நாமக்கல் அருகே தனியார் பஸ் மோதி முதியவர் பலி", "reel_script": "நாமக்கல் அருகே தனியார் பஸ் மோதியது. பஸ் டிரைவர் மீது போலீசார் வழக்குப் பதிவு செய்தனர்.", "caption": "x"}),
     ("person_named_in_crime", "owner 31 Dec (viewers write every day; 45 of 141 crime news of 4 days named a person)", _noname.named,
      {"headline_ta": "நகரில் பைக் திருட்டு: ஒருவர் கைது", "reel_script": "நகரில் பைக் திருடியதாக ராஜேந்திரன் என்பவரை போலீசார் கைது செய்தனர். அவரிடம் விசாரணை நடக்கிறது.", "caption": "நகரில் பைக் திருட்டு."},
      {"headline_ta": "நகரில் பைக் திருட்டு: ஒருவர் கைது", "reel_script": "நகரில் பைக் திருடியதாக ஒருவரை போலீசார் கைது செய்தனர். அவரிடம் விசாரணை நடக்கிறது.", "caption": "நகரில் பைக் திருட்டு."}),
@@ -170,6 +178,10 @@ def latin_lookalikes(s):
 # owner 17 Dec (Karur RN-610, the 17 Dec power cut never posted: 'பாலம்பாள்புரம் (Balambalpuram)'): English in brackets after the
 # Tamil name is only a spelling help - removed from the voice script, so the news is not held for english_in_voice
 PAREN_EN = re.compile(r"\s*[(\[]\s*[A-Za-z][A-Za-z0-9 .,'&/-]*[)\]]")
+
+
+# repair() puts these right in most news: a draft is written again only when it could not
+BY_CODE = ("accused_person_area", "driver_named")
 
 
 def repair(story):
@@ -227,5 +239,5 @@ def repair(story):
                 new.append(ln)
             sl["lines"] = new or sl.get("lines")
         out["slides_spec"] = json.dumps(sp, ensure_ascii=False) if as_text else sp
-    return _noname.repair(_norms.repair(_pocso.town_only(out)))      # owner 31 Dec: the Press Council's norms (research_free/norms.py), then: one person named in a crime news is told in general
+    return _accused.repair_driver(_accused.repair(_noname.repair(_norms.repair(_pocso.town_only(out)))))      # owner 31 Dec: the Press Council's norms (research_free/norms.py), then: one person named in a crime news is told in general; 2 Jan: the accused person's area and age, a driver's name (research_free/accused.py)
 
