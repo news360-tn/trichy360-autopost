@@ -357,6 +357,8 @@ def problems(d, article=""):
         if m:      # owner 31 Dec
             p.append(f"{kind}: what the accused is to the child is told ({m.group(0).strip()}) - it shows who the child is (POCSO Act s.23): say only 'ஒருவர்'; no father, uncle, "
                      "neighbour, teacher or relative, no school, not how or where it happened")
+        if CLASS.search(text):      # owner 2 Jan 2027
+            p.append(f"{kind}: the class of the child is told - town, age and class together show who it is (POCSO Act s.23): say only சிறுமி / சிறுவன் / மாணவி")
     loc = str(d.get("location") or "")
     where = " ".join([loc] + [s for s in _strings(d.get("slides_spec")) if s == loc])
     if DETAIL.search(text) or DETAIL.search(where) or SCHOOL.search(text) or loc.count(",") >= 2:
@@ -560,6 +562,26 @@ def _town_text(s, areas):
     return s
 
 
+# owner 2 Jan 2027: in a sexual-offence news about a child the class is not told (town + age + class shows who it is); every other news about a person
+# under 18 may tell the age, the class and the town, never the name
+_NTH = (r"(?:\d{1,2}\s*-?\s*(?:ஆம்|ம்|வது|ஆவது)?|(?:முதலாம்|இரண்டாம்|மூன்றாம்|நான்காம்|ஐந்தாம்|ஆறாம்|ஏழாம்|எட்டாம்|ஒன்பதாம்|பத்தாம்|பதினொன்றாம்|பதினோராம்|பன்னிரெண்டாம்|பன்னிரண்டாம்))"
+        r"\s*வகுப்பு|(?:பிளஸ்|ப்ளஸ்)[\s-]*(?:1|2|ஒன்|டூ|ஒன்று|இரண்டு)(?!\d)")
+_STUDIES = r"(?:படிக்கும்|படித்து\s*வரும்|படித்து\s*வந்த|படித்த|பயிலும்|பயின்று\s*வரும்|பயின்று\s*வந்த)"
+CLASS = re.compile(rf"(?<![\d{_TA}])(?:{_NTH})\s+(?:{_STUDIES}|படிக்கிறார்|படித்து\s*வருகிறார்|பயில்கிறார்|பயின்று\s*வருகிறார்|(?:பள்ளி\s*)?மாணவ)|"
+                   r"\b(?:class\s*(?:\d{1,2}|[IVX]+)|\d{1,2}(?:st|nd|rd|th)[\s-]*(?:class|std|standard|grade)|plus[\s-]*(?:one|two|[12]))\s+(?:school\s*)?(?:girl|boy|student)", re.I)
+
+
+def no_class(s):
+    """the class of the child, and the college of an accused person under 18, go out of one text; the rest of the sentence stays"""
+    now = r"(?=படிக்கிறார்|படித்து\s*வருகிறார்|பயில்கிறார்|பயின்று\s*வருகிறார்)"
+    s = re.sub(rf"(பள்ளியில்\s+)(?:{_NTH})\s+{now}", r"\1", s)
+    s = re.sub(rf"(?<![\d{_TA}])(?:{_NTH})\s+{now}", "பள்ளியில் ", s)
+    s = re.sub(rf"(?<![\d{_TA}])(?:{_NTH})\s+{_STUDIES}\s+", "", s)
+    s = re.sub(rf"(?<![\d{_TA}])(?:{_NTH})\s+(?=(?:பள்ளி\s*)?மாணவ)", "", s)
+    s = re.sub(r"((?<!\d)1[0-7]\s*வயது\s+)(?:(?:அரசு|தனியார்|கலை|பொறியியல்)\s+)*(?:கல்லூரி|பாலிடெக்னிக்|ஐடிஐ|ஐ\.டி\.ஐ\.?)\s+(?:\S*(?:ஆண்டு|மாண்டு)\s+)?(?=மாணவ)", r"\1", s)
+    return re.sub(r"\b(?:class\s*(?:\d{1,2}|[IVX]+)|\d{1,2}(?:st|nd|rd|th)[\s-]*(?:class|std|standard|grade)|plus[\s-]*(?:one|two|[12]))\s+(?=(?:school\s*)?(?:girl|boy|student))", "", s, flags=re.I)
+
+
 def town_only(story):
     """a copy of a sexual-offence story that tells only the town: the areas of the city, the area of the women's police station and an unlisted
     area said right after the city go out of the headline, the voice, the caption and the cards; any other story comes back as it is"""
@@ -573,7 +595,7 @@ def town_only(story):
 
         def walk(x):
             if isinstance(x, str):
-                return _english(_town_text(x, areas))
+                return no_class(_english(_town_text(x, areas)))
             if isinstance(x, list):
                 return [walk(v) for v in x]
             if isinstance(x, dict):
