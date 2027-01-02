@@ -1,6 +1,6 @@
 # News score: kallakurichi
 
-Updated 2027-01-02T15:03 (UTC). Learned from 55 posts of this page. Usual views of a news here: 699.
+Updated 2027-01-02T17:05 (UTC). Learned from 55 posts of this page. Usual views of a news here: 699.
 The score comes only from the views of this page's own posts (research_free/typescore.py). The 15 highest scores of a day are posted; no kind of news has a fixed number of places.
 A news needs 30 points to be posted by itself; in the last round of the day the next best ones fill the places that are still free, the others go to the 4 PM mail.
 Hot now = the posts of the last 3 days beside the usual views at the same age: points added or taken at once, they fade by themselves.
@@ -8,8 +8,8 @@ Political news is scored too, but never posted by itself (Instagram may block it
 
 | Rank | News type | Score | Times the usual views | Hot now | A week ago | Typical views | Posts here | Decided by this page's own posts |
 |---:|---|---:|---:|---|---:|---:|---:|---:|
-| 1 | மின்தடை | 100 | 1.5 |  |  | 1,077 | 1 | fixed |
-| 2 | பிற கைது, வழக்கு | 60 | 1.5 |  |  | 1,042 | 4 | 79 % |
+| 1 | மின்தடை | 100 | 1.5 |  |  | 1,078 | 1 | fixed |
+| 2 | பிற கைது, வழக்கு | 60 | 1.5 |  |  | 1,042 | 4 | 78 % |
 | 3 | கலெக்டர், குறைதீர் கூட்டம் | 58 | 1.4 |  |  | 973 | 3 | 73 % |
 | 4 | லாரி, வேன் விபத்து | 54 | 1.2 |  |  | 821 | 5 | 83 % |
 

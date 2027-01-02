@@ -1,6 +1,6 @@
 # News score: madurai
 
-Updated 2027-01-02T15:03 (UTC). Learned from 51 posts of this page. Usual views of a news here: 180.
+Updated 2027-01-02T17:05 (UTC). Learned from 51 posts of this page. Usual views of a news here: 180.
 The score comes only from the views of this page's own posts (research_free/typescore.py). The 15 highest scores of a day are posted; no kind of news has a fixed number of places.
 A news needs 30 points to be posted by itself; in the last round of the day the next best ones fill the places that are still free, the others go to the 4 PM mail.
 Hot now = the posts of the last 3 days beside the usual views at the same age: points added or taken at once, they fade by themselves.
@@ -12,7 +12,7 @@ Political news is scored too, but never posted by itself (Instagram may block it
 | 2 | கஞ்சா, போதைப்பொருள் | 64 | 1.8 |  |  | 321 | 5 | 82 % |
 | 3 | மழை, வானிலை | 63 | 1.7 |  |  | 305 | 3 | 71 % |
 | 4 | கோவில், வழிபாடு | 58 | 1.4 |  |  | 245 | 3 | 67 % |
-| 5 | போராட்டம், மறியல் | 43 | 0.8 |  |  | 137 | 5 | 79 % |
+| 5 | போராட்டம், மறியல் | 43 | 0.8 |  |  | 138 | 5 | 79 % |
 
 Start values: fewer than 3 posts of the type on this page, so it takes the score of its group here until the page has its own posts.
 
@@ -58,7 +58,7 @@ Start values: fewer than 3 posts of the type on this page, so it takes the score
 | லஞ்சம் | 57 | மோசடி | 0 | 41 % |
 | கார், ஆட்டோ விபத்து | 57 | சாலை விபத்து | 0 | 0 % |
 | பிற மோசடி | 57 | மோசடி | 2 | 41 % |
-| ஜல்லிக்கட்டு | 57 | கூட்டம், நிகழ்ச்சி | 1 | 22 % |
+| ஜல்லிக்கட்டு | 57 | கூட்டம், நிகழ்ச்சி | 1 | 21 % |
 | வேலை மோசடி | 57 | மோசடி | 0 | 41 % |
 | சபரிமலை, பழனி பக்தர் | 57 | கோவில் | 0 | 43 % |
 | கடை, நிறுவனத் திருட்டு | 57 | திருட்டு | 0 | 22 % |
@@ -77,15 +77,15 @@ Start values: fewer than 3 posts of the type on this page, so it takes the score
 | சாலை விபத்து, காயம் | 55 | சாலை விபத்து | 0 | 0 % |
 | பாம்பு | 55 | விலங்கு | 0 | 22 % |
 | வாக்காளர் பட்டியல் | 55 | அரசு அலுவலகம் | 0 | 0 % |
-| சாதனை, விருது, பாராட்டு | 54 | கூட்டம், நிகழ்ச்சி | 0 | 22 % |
-| விழிப்புணர்வு, உறுதிமொழி | 54 | கூட்டம், நிகழ்ச்சி | 0 | 22 % |
-| விழா, நிகழ்ச்சி, சினிமா | 54 | கூட்டம், நிகழ்ச்சி | 0 | 22 % |
+| சாதனை, விருது, பாராட்டு | 54 | கூட்டம், நிகழ்ச்சி | 0 | 21 % |
+| விழிப்புணர்வு, உறுதிமொழி | 54 | கூட்டம், நிகழ்ச்சி | 0 | 21 % |
+| விழா, நிகழ்ச்சி, சினிமா | 54 | கூட்டம், நிகழ்ச்சி | 0 | 21 % |
 | குண்டர் சட்டம், ரவுடி | 54 | பிற குற்றம் | 0 | 40 % |
 | வேலைவாய்ப்பு முகாம் | 54 | வேலை, பயிற்சி | 0 | 0 % |
 | சிறுத்தை, புலி, கரடி | 54 | விலங்கு | 1 | 22 % |
-| கூட்டம், மாநாடு | 54 | கூட்டம், நிகழ்ச்சி | 0 | 22 % |
+| கூட்டம், மாநாடு | 54 | கூட்டம், நிகழ்ச்சி | 0 | 21 % |
 | உறுப்பு தானம் | 54 | மனிதநேயம் | 0 | 23 % |
-| விளையாட்டு | 54 | கூட்டம், நிகழ்ச்சி | 0 | 22 % |
+| விளையாட்டு | 54 | கூட்டம், நிகழ்ச்சி | 0 | 21 % |
 | இலவசப் பயிற்சி | 54 | வேலை, பயிற்சி | 0 | 0 % |
 | பிற கைது, வழக்கு | 53 | பிற குற்றம் | 2 | 40 % |
 | பஸ் சேவை | 53 | போக்குவரத்து | 0 | 36 % |
@@ -124,7 +124,7 @@ Start values: fewer than 3 posts of the type on this page, so it takes the score
 | வருமான வரி, அதிகாரிகள் சோதனை | 51 | பிற குற்றம் | 0 | 40 % |
 | உதவித்தொகை, மானியம், கடன் | 51 | நலத்திட்டம் | 1 | 22 % |
 | பள்ளி, கல்லூரி | 51 | கல்வி | 0 | 0 % |
-| அரசியல் | 50 | அரசியல் | 1 | 23 % |
+| அரசியல் | 50 | அரசியல் | 1 | 22 % |
 | ரயில் சேவை | 50 | போக்குவரத்து | 2 | 36 % |
 | விவசாயம், பயிர் | 49 | விவசாயம் | 1 | 20 % |
 | காவல்துறை செய்தி | 49 | பிற குற்றம் | 1 | 40 % |
