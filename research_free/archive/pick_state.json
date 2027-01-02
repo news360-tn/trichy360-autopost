@@ -148,7 +148,8 @@
    "power_cut": false,
    "suicide": false,
    "late_listed": true,
-   "listed_at": "2027-01-02T05:39:00.165115+05:30"
+   "listed_at": "2027-01-02T05:39:00.165115+05:30",
+   "picked_at": "2027-01-02T05:40:59.624247+05:30"
   }
  },
  "rounds": {
@@ -831,8 +832,20 @@
    ],
    "sent": false,
    "deadline": "2027-01-02T06:39:00.165115+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 1 of 8 by insights",
+    "ids": [
+     "C7b924c6"
+    ],
+    "topics": {
+     "C7b924c6": "other"
+    },
+    "at": "2027-01-02T05:40:59.624164+05:30",
+    "crime": 0
+   },
+   "written": [
+    "C7b924c6"
+   ]
   }
  },
  "retry": {
