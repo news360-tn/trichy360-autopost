@@ -143,6 +143,7 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2027-01-02 | `271c539` | News score: the type is decided by what happened, few posts do not take the top, useful news has a fair chance; politics rule corrected |
 | 2027-01-02 | `707e9f4` | Project notes: the fixes of the review of 2 January |
 | 2027-01-02 | `8da7301` | Child check: the older, stricter messages come first; tests follow the new rules |
 | 2027-01-02 | `a440a30` | Fixes after the review of 2 January: no sensitive news without a judged answer, the home of an accused person only by town, pick offers only what will be posted |
@@ -172,5 +173,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2027-01-02 | `f02cd4f` | pick: picked news saved |
 | 2027-01-02 | `676b755` | pick: list sent |
 | 2027-01-02 | `75caadf` | First screen of a news: small place first, the whole matter in 5-6 words, how many people, the matter of a meeting, no hype; cover request shows the matter and its vehicle |
-| 2027-01-02 | `b37114b` | Rule gate: a news that breaks a rule of Meta, the law or the press is not posted; last check on the final words, held news in the 4 PM mail |
 <!-- recent-changes:end -->
