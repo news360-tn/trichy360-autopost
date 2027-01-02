@@ -1,91 +1,38 @@
-04:34:09 round 2027-01-02_04: news published 02 Jan 00:33 -> 02 Jan 04:34 (ஒன்இந்தியா, தினமலர், தினமணி, தினகரன், தினத்தந்தி, மாலைமலர், இந்து தமிழ், பாலிமர், விகடன், ஏபிபி நாடு, நியூஸ்18 தமிழ், இந்தியன் எக்ஸ்பிரஸ் தமிழ், புதிய தலைமுறை, தந்தி டிவி, சமயம் தமிழ் - Trichy)
-04:34:09    + news published since 01 Jan 04:34 that no earlier round found (listed / indexed late) - never one already listed or posted
-04:34:09 insights 2027-01-02T04:34+05:30 (731 reels): topic weights {'accident': 0.75, 'crime': 0.89, 'power_cut': 1.5, 'civic': -0.4, 'education': -0.39, 'politics': -0.34, 'sports_culture': -0.5, 'weather': -0.5, 'temple': -0.41, 'poultry_agri': -0.5, 'jobs': 0.26}; best openings ['🚨 குழுமணியில் விவசாயி வெட்டிக் கொலை: ஒரே குடும்பத்தைச் சேர்ந்த 5 பேர் சரண்', '🚨 திருச்சி அருகே போதாவூரில் விவசாயி வெட்டிக் கொலை']
-04:36:02 தினத்தந்தி திருச்சி: 0 links (link pattern changed?)
-04:36:02 news sitemap நியூஸ்18 தமிழ் not read: 403 Client Error: Forbidden for url: https://tamil.news18.com/commonfeeds/v1/tam
-04:36:02 news sitemap சமயம் தமிழ் not read: 404 Client Error: Not Found for url: https://tamil.samayam.com/staticsitemap/tam
-04:36:02 news sitemaps: 1696 news of 9 papers, 9 of this district
-04:36:02 open search 'திருச்சி' (from_google): 24 links from our outlets
-04:36:02 town searches (மணப்பாறை, ஸ்ரீரங்கம், லால்குடி (+Google), முசிறி (+Google), துறையூர், திருவெறும்பூர், மண்ணச்சநல்லூர்): 3 links from our outlets
-04:36:02 search links: 40 Google links decoded, 0 not decoded, 112 known from an earlier round, 3 left for the next round, 13 of another district by their headline (not opened)
-04:36:02 122 links on the two papers' Trichy pages
-04:37:23 skipped: not Trichy district=32, published before this window=28, already posted=24, same event already posted=11, checked in an earlier round=6, state-wide / other district=4, only a headline=2, not this district's news: not this district's news (it happened at சென்னை; the headline names no place of ours)=1, could not open (404 Client Error: Not Found for url: https://www.d)=1
-04:37:23    drop [already posted] கல்லக்குடி பேரூராட்சியில் தூய்மை பணியாளர்களுக்கு மருத்துவ பர | dinakaran.com/district/trichy_301226_1
-04:37:23    drop [already posted] திருச்சியில் என்ஜினீயர் உள்பட 2 பேரிடம் ரூ.50 லட்சம் ஆன்லைன் | maalaimalar.com/news/tamilna...n-engineer-in-an-online-scam-in-trichy
-04:37:23    drop [already posted] திருச்சி - மலேசியா விமானத்தில் பறவை மோதல்: மீண்டும் திருச்சி | dinamani.com/all-editions/ed...ght-aircraft-returns-to-land-in-trichy
-04:37:23    drop [same event already posted] திருச்சியில் பொறியாளரிடம் இணையவழியில் ரூ.48 லட்சம் மோசடி | dinamani.com/all-editions/ed...-trichy-defrauded-of-rs-48-lakh-online
-04:37:23    drop [same event already posted] பறவை மோதியதால் விமானம் அவசர தரையிறக்கம் | dinamalar.com/news/tamil-nad...ergency-landing-after-bird-hit/4419503
-04:37:23    drop [not Trichy district] Tamil News Paper | Tamil News Today | Latest Tamil News | தம | dinamani.com
-04:37:23    drop [not Trichy district] பெரியகலையமுத்தூரில் ஜன.17-இல் ஜல்லிக்கட்டு: ஆலோசனைக் கூட்டம் | dinamani.com/all-editions/ed...amuthur-on-jan-17-consultative-meeting
-04:37:23    drop [not Trichy district] மாரியூா் சிவன் கோயிலில் தீா்த்தவாரி உத்ஸவம் | dinamani.com/all-editions/ed...i-utsavam-at-the-mariyoor-shiva-temple
-04:37:23    drop [not Trichy district] நம்மாழ்வாரின் நினைவேந்தல் நிகழ்ச்சி | dinamani.com/all-editions/ed...27/Jan/01/memorial-event-for-nammalvar
-04:37:23    drop [not Trichy district] பருத்தி இறக்குமதி வரி விலக்கு ஜூன் வரை நீட்டிப்பு: மத்திய அர | dinamani.com/all-editions/ed...une-osma-thanks-the-central-government
-04:37:23    drop [not Trichy district] ஆங்கிலப் புத்தாண்டு: கோயில்கள், தேவாலயங்களில் சிறப்பு வழிபாட | dinamani.com/all-editions/ed...pecial-prayers-at-temples-and-churches
-04:37:23    drop [not Trichy district] கரூா் வள்ளுவா் அறிவியல் கல்லூரியில் கலைப்பிரிவு போட்டிகள் | dinamani.com/all-editions/ed...ions-at-valluvar-science-college-karur
-04:37:23    drop [not Trichy district] பொங்கலுக்கு கரும்பு கொள்முதல் புதுகை ஆட்சியா் நேரில் ஆய்வு | dinamani.com/all-editions/ed...on-of-sugarcane-procurement-for-pongal
-04:37:23    drop [not Trichy district] ஆவுடையாா்கோவிலில் சைக்கிள் பந்தயம் | dinamani.com/all-editions/ed.../Jan/01/cycling-race-in-avudaiyarkovil
-04:37:23    drop [not Trichy district] சமூக ஊடகங்களுக்கு முழுமையான தடை விதிக்கும் திட்டம் இல்லை: ஒன | dinakaran.com/news/noplan-impose-complete-ban-socialmedia/amp
-04:37:23    drop [not Trichy district] அதிகார வழிபாடு, தொழில்நுட்ப ஆதிக்கத்தில் மூழ்கி உள்ள உலகத்து | dinakaran.com/news/pope-newyear-message/amp
-04:37:23    drop [not Trichy district] 2026-எதிர்ப்புகள் நிறைந்த ஆண்டு 2027-ல் போராட்டங்கள் தொடரும் | dinakaran.com/news/yearfull-opposition-struggles-continue/amp
-04:37:23    drop [not Trichy district] இளைஞா் தூக்கிட்டு தற்கொலை | dinamani.com/all-editions/ed.../01/youth-commits-suicide-by-hanging-4
-04:37:23    drop [not Trichy district] விதி மீறினால் கூடுதல் கட்டணம்-ஒழுங்காக ஓட்டினால் தள்ளுபடி; ம | dinakaran.com/news/thirdpart...e-insurance-traffic-violation-link/amp
-04:37:23    drop [not Trichy district] புதிய ஜிடிபி புள்ளிவிவரங்கள் வெளியீடு மோடி ஆட்சியில் பொருளாத | dinakaran.com/news/under-modi-rule-economic-growth-low/amp
-04:37:23    drop [not Trichy district] ஆங்கில புத்தாண்டை முன்னிட்டு வண்டலூர் பூங்காவுக்கு 13 ஆயிரம் | dinakaran.com/news/13000people-visit-vandalur-park/amp
-04:37:23    drop [not Trichy district] ஆங்கில புத்தாண்டையொட்டி உதயநிதி ஸ்டாலின், நயினார் நாகேந்திரன | dinakaran.com/news/udhayanidhi-nainar-extend-wishes-newyear/amp
-04:37:23    drop [not Trichy district] பீகாரில் நிலநடுக்கம் | dinakaran.com/news/earthquake-bihar/amp
-04:37:23    drop [not Trichy district] குடும்பத் தகராறு: தந்தையை வெட்டிய மகன் மீது வழக்கு | dinamani.com/all-editions/ed...e-filed-against-son-for-hacking-father
-04:37:23    drop [not Trichy district] இனி வாழ்நாள் முழுக்க சிகரெட் வாங்க முடியாது! பிரிட்டன் போட்ட | tamil.oneindia.com/news/lond...1-2008-to-eradicate-cancer-858113.html
-04:37:23    drop [not Trichy district] Thiruppavai Song 18: பெருமாள் கோயிலுக்குச் சென்றால் சுவாமியை | tamil.oneindia.com/spiritual...l-meaning-for-andal-paadal-858047.html
-04:37:23    drop [not Trichy district] புத்தாண்டு தினத்தில் கார் மோதி இரண்டு மாணவர்கள் பலி | dinamalar.com/news/tamil-nad...in-car-crash-on-new-year-s-day/4419602
-04:37:23    drop [not Trichy district] சபரிமலைக்கு சென்றுவிட்டு திரும்பியபோது கோர விபத்து! 2 குழந்த | tamil.oneindia.com/news/hyde...ala-including-two-children-858111.html
-04:37:23    drop [not Trichy district] படாளம் ‘பார்க்கிங்’கில் அடிப்படை வசதிகளின்றி ஓட்டுநர்கள் பரி | dinamalar.com/news/tamil-nad...hicles-on-the-side-of-the-road/4419582
-04:37:23    drop [not Trichy district] ரிஷபம் ராசியினருக்கான ஆங்கிலப் புத்தாண்டு பலன்கள் 2027 | hindutamil.in/news/astrology...ns-for-the-year-2027-for-rishabam-rasi
-04:37:23    drop [not Trichy district] குறைந்த விலைக்கு பட்டாசு கேட்டு கத்தியால் குத்திய 5 பேர் கைத | dinamalar.com/news/tamil-nad...-low-priced-fireworks-arrested/4419547
-04:37:23    drop [not Trichy district] மிதுனம் ராசியினருக்கான ஆங்கிலப் புத்தாண்டு பலன்கள் 2027 | hindutamil.in/news/astrology...ns-for-the-year-2027-for-mithunam-rasi
-04:37:23    drop [not this district's news: not this district's] தனுஷ் அரசியலுக்கு வருவதை வரவேற்கிறேன்; துரை வைகோ | dinamalar.com/news/tamil-nad...ntry-into-politics-durai-vaiko/4419127
-04:37:23    drop [not Trichy district] பிருத்விராஜ் - மஞ்சு வாரியரின் ஒடியன் படத்தின் முதல் பார்வை  | dinamani.com/cinema/cinema-n...rst-look-of-odiyan-the-age-of-illusion
-04:37:23 list: 9 new + 4 earlier news not posted yet
-04:37:23    1. [குற்றம்] குண்டா் தடுப்புச் சட்டத்தில் இளைஞா் கைது (தினமணி)
-04:37:23    2. [குற்றம்] கஞ்சா, போதை மாத்திரைகள் விற்ற 3 போ் கைது (தினமணி)
-04:37:23    3. [விபத்து] மலேசியா சென்ற விமானத்தில் பறவை மோதியது (தினகரன்)
-04:37:23    4. [பொது] மன்னாா்புரம் ரவுண்டானாவில் பாா்யைாளா்களைக் கவரும் பகுதி (தினமணி)
-04:37:23    5. [பொது] ‘வாசிப்பு பழக்கத்தால் மாணவா்களின் கவனச் சிதறலைத் தடுக்க முடியும்’ (தினமணி)
-04:37:23    6. [ஆன்மிகம்] ஆங்கில புத்தாண்டு பிறப்பு: கோயில்கள், தேவாலயங்களில் சிறப்பு வழிபாடு (தினமணி)
-04:37:23    7. [பொது] மண்ணச்சநல்லூா் பகவதி அம்மனுக்கு தனலெட்சுமி அலங்காரம் (தினமணி)
-04:37:23    8. [பொது] சென்னை, கோவை, திருச்சி, மதுரை 4 மண்டலங்களில் மருத்துவக் கல்வி இயக்குநர (இந்து தமிழ்)
-04:37:23    9. [பொது] அரசு மருத்துவமனையில் புத்தாண்டு தினத்தில் 7 குழந்தைகள் பிறப்பு (தினமணி)
-04:37:23   10. [விபத்து] நடுவானில் பறவை மோதியதால் மீண்டும் திருச்சி திரும்பிய மலேசிய விமானம் -  (மாலைமலர்) (earlier)
-04:37:23   11. [பொது] ஸ்ரீரங்கம் ஆண்டாள் சன்னதியில் மார்கழி பாவை நோன்பு 17ம் நாள் சேவை (தினத்தந்தி) (earlier)
-04:37:23   12. [பொது] திருச்சிக்கு ரூ.437 கோடி கடன் இலக்கு- விவசாயிகள், சிறு,குறு, நடுத்தர ந (ஏபிபி நாடு) (earlier)
-04:37:23   13. [பொது] வழிவிடு முருகனை தரிசிக்க நீண்ட வரிசையில் காத்திருக்கும் பக்தர்கள் (தந்தி டிவி) (earlier)
-04:37:23 automatic pick (owner 2 Nov): no e-mail - the top 4 are written at once
-ROUND=2027-01-02_04
-04:37:31 day plan: 2 news written today (0 crime), 2 of the day's places used - this round writes 4; 0 crime news over the day's limit wait
-04:37:31    topic mix: crime: crime below its share | கஞ்சா, போதை மாத்திரைகள் விற்ற 3 போ் கைது
-04:37:31    topic mix: crime: crime below its share | குண்டா் தடுப்புச் சட்டத்தில் இளைஞா் கைது
-04:37:31    topic mix: accident: accident below its share | மலேசியா சென்ற விமானத்தில் பறவை மோதியது
-04:37:31    topic mix: other: best of the rest | அரசு மருத்துவமனையில் புத்தாண்டு தினத்தில் 7 குழந்தைகள் பிறப்
-04:37:31 round 2027-01-02_04 (at least 4, up to 0 more of well-watched topics): 13 news to choose from (4 from earlier rounds), ranked by this page's insights
-04:37:31   PICK   1.  13.3 [crime +0.89 page; engine +0.79 x8 (all 7 pages)] கஞ்சா, போதை மாத்திரைகள் விற்ற 3 போ் கைது
-04:37:31   PICK   2.   8.2 [crime +0.89 page; engine +0.16 x8 (all 7 pages)] குண்டா் தடுப்புச் சட்டத்தில் இளைஞா் கைது
-04:37:31   PICK   3.   7.0 [accident +0.75 page; engine +0.07 x8 (all 7 pages)] மலேசியா சென்ற விமானத்தில் பறவை மோதியது
-04:37:31          4.   4.7 [accident +0.75 page; engine -0.03 x8 (all 7 pages)] (earlier) நடுவானில் பறவை மோதியதால் மீண்டும் திருச்சி திரும்பிய மலேசிய 
-04:37:31   PICK   5.   2.0 [other +0.00 pattern; engine +0.19 x8 (all 7 pages)] அரசு மருத்துவமனையில் புத்தாண்டு தினத்தில் 7 குழந்தைகள் பிறப்
-04:37:31          6.   0.2 [other +0.00 pattern; engine -0.34 x8 (all 7 pages)] மன்னாா்புரம் ரவுண்டானாவில் பாா்யைாளா்களைக் கவரும் பகுதி
-04:37:31          7.  -1.5 [education +0.00 page; engine -0.36 x8 (all 7 pages)] ‘வாசிப்பு பழக்கத்தால் மாணவா்களின் கவனச் சிதறலைத் தடுக்க முடி
-04:37:31          8.  -2.3 [other +0.00 pattern; engine -0.40 x8 (all 7 pages)] மண்ணச்சநல்லூா் பகவதி அம்மனுக்கு தனலெட்சுமி அலங்காரம்
-04:37:31          9.  -2.6 [temple +0.00 page; engine -0.37 x8 (all 7 pages)] ஆங்கில புத்தாண்டு பிறப்பு: கோயில்கள், தேவாலயங்களில் சிறப்பு 
-04:37:31         10.  -4.1 [other +0.00 pattern; engine -0.56 x8 (all 7 pages)] சென்னை, கோவை, திருச்சி, மதுரை 4 மண்டலங்களில் மருத்துவக் கல்வ
-04:37:31         11.  -4.2 [other +0.00 pattern; engine -0.39 x8 (all 7 pages)] (earlier) ஸ்ரீரங்கம் ஆண்டாள் சன்னதியில் மார்கழி பாவை நோன்பு 17ம் நாள் 
-04:37:31         12.  -4.4 [other +0.00 pattern; engine -0.35 x8 (all 7 pages)] (earlier) வழிவிடு முருகனை தரிசிக்க நீண்ட வரிசையில் காத்திருக்கும் பக்த
-04:37:31         13.  -7.0 [poultry_agri +0.00 page; engine -0.61 x8 (all 7 pages)] (earlier) திருச்சிக்கு ரூ.437 கோடி கடன் இலக்கு- விவசாயிகள், சிறு,குறு,
-04:37:31 decided: automatic: top 4 of 13 by insights -> 4 news to write and post
-PICK_URLS=https://www.dinamani.com/all-editions/edition-trichy/trichy/2027/Jan/01/3-people-arrested-for-selling-ganja-and-narcotic-pills https://www.dinamani.com/all-editions/edition-trichy/trichy/2027/Jan/01/youth-arrested-under-the-goondas-act-6 https://www.dinakaran.com/news/bird-struck-airplane-malaysia/amp https://www.dinamani.com/all-editions/edition-trichy/trichy/2027/Jan/01/7-babies-born-at-government-hospital-on-new-years-day
-04:41:56 2 picked news refused by the writer - not offered again
-04:41:56 4 listed news now in the Sheet
-04:42:06 instagram duplicate check trichy: 50 recent posts read
-04:42:07 verify 2027-01-02_04: 0 of 4 picked news posted, 1 skipped on purpose, 3 waiting for their posting start
-04:42:07    WAITING C5a69631: waiting RN-811: ready, in the posting queue (posting pace) - 0.1 h since the round, posts in turn - அரசு மருத்துவமனையில் புத்தாண்டு தினத்தில் 7 குழந்தைகள் பிறப்
-04:42:07    WAITING Cd3a616e: waiting RN-814: ready, in the posting queue (posting pace) - 0.1 h since the round, posts in turn - குண்டா் தடுப்புச் சட்டத்தில் இளைஞா் கைது
-04:42:07    WAITING Ce1cf5e9: waiting RN-813: ready, in the posting queue (posting pace) - 0.1 h since the round, posts in turn - கஞ்சா, போதை மாத்திரைகள் விற்ற 3 போ் கைது
-04:42:07    SKIPPED C2bd4584: skipped: the writer refused it - not filed: duplicate after write - மலேசியா சென்ற விமானத்தில் பறவை மோதியது
+05:39:00 round 2027-01-02_05: news published 02 Jan 04:34 -> 02 Jan 05:39 (ஒன்இந்தியா, தினமலர், தினமணி, தினகரன், தினத்தந்தி, மாலைமலர், இந்து தமிழ், பாலிமர், விகடன், ஏபிபி நாடு, நியூஸ்18 தமிழ், இந்தியன் எக்ஸ்பிரஸ் தமிழ், புதிய தலைமுறை, தந்தி டிவி, சமயம் தமிழ் - Trichy)
+05:39:00    + news published since 01 Jan 05:39 that no earlier round found (listed / indexed late) - never one already listed or posted
+05:39:00 insights 2027-01-02T05:38+05:30 (733 reels): topic weights {'accident': 0.75, 'crime': 0.91, 'power_cut': 1.5, 'civic': -0.4, 'education': -0.39, 'politics': -0.34, 'sports_culture': -0.5, 'weather': -0.5, 'temple': -0.41, 'poultry_agri': -0.5, 'jobs': 0.26}; best openings ['🚨 குழுமணியில் விவசாயி வெட்டிக் கொலை: ஒரே குடும்பத்தைச் சேர்ந்த 5 பேர் சரண்', '🚨 திருச்சி அருகே போதாவூரில் விவசாயி வெட்டிக் கொலை']
+05:39:46 தினத்தந்தி திருச்சி: 0 links (link pattern changed?)
+05:39:46 news sitemap நியூஸ்18 தமிழ் not read: 403 Client Error: Forbidden for url: https://tamil.news18.com/commonfeeds/v1/tam
+05:39:46 news sitemap சமயம் தமிழ் not read: 404 Client Error: Not Found for url: https://tamil.samayam.com/staticsitemap/tam
+05:39:46 news sitemaps: 1703 news of 9 papers, 8 of this district
+05:39:46 open search 'திருச்சி' (from_google): 25 links from our outlets
+05:39:46 town searches (மணப்பாறை, ஸ்ரீரங்கம், லால்குடி (+Google), முசிறி (+Google), துறையூர், திருவெறும்பூர், மண்ணச்சநல்லூர்): 2 links from our outlets
+05:39:46 search links: 13 Google links decoded, 0 not decoded, 151 known from an earlier round, 0 left for the next round, 6 of another district by their headline (not opened)
+05:39:46 106 links on the two papers' Trichy pages
+05:40:53 skipped: published before this window=33, already posted=24, not Trichy district=17, checked in an earlier round=11, same event already posted=6, state-wide / other district=4, only a headline=2, could not open (404 Client Error: Not Found for url: https://www.d)=1
+05:40:53    drop [already posted] பறவை மோதியதால் விமானம் அவசர தரையிறக்கம் | dinamalar.com/news/tamil-nad...ergency-landing-after-bird-hit/4419503
+05:40:53    drop [already posted] முகாமில் உள்ள மூன்று குழந்தைகளின் தாயை விடுவிக்க ஐகோர்ட் உத் | dinamalar.com/news/tamil-nad...ther-of-three-children-in-camp/4419578
+05:40:53    drop [not Trichy district] கோயில்கள், தேவாலயங்களில் புத்தாண்டு சிறப்பு வழிபாடு | dinamani.com/all-editions/ed...w-year-prayers-at-temples-and-churches
+05:40:53    drop [not Trichy district] அ.தி.மு.க.,வில் இணைகிறாரா நடிகர் தனுஷ்? | dinamalar.com/news/tamil-nadu-news/actor-dhanush-to-join-admk/4419712
+05:40:53    drop [not Trichy district] ஆங்கிலப் புத்தாண்டு பிறப்பு: கோயில்கள், தேவாலயங்களில் சிறப்ப | dinamani.com/all-editions/ed...pecial-prayers-in-temples-and-churches
+05:40:53    drop [not Trichy district] பணியை துவங்கியது தொகுதி மறுவரையறை ஆணையம்: இணை உறுப்பினர்களைப | dinakaran.com/news/india_news/delimitation-commission-begins-work/amp
+05:40:53    drop [not Trichy district] புதுகையில் புத்தகங்களோடு புத்தாண்டு கொண்டாட்டம் | dinamani.com/all-editions/ed...-celebration-with-books-in-pudukkottai
+05:40:53    drop [not Trichy district] சிதிலமடைந்த கிராம சாலையால் மக்கள் அவதி | dinamani.com/all-editions/ed...suffer-due-to-dilapidated-village-road
+05:40:53    drop [not Trichy district] போடியில் எஸ்.டி.பி.ஐ.யினா் மனித சங்கிலி போராட்டம் | dinamani.com/all-editions/ed...-human-chain-protest-in-bodinayakkanur
+05:40:53    drop [not Trichy district] அரசு மருத்துவமனைகளில் புத்தாண்டில் பிறந்த 36 குழந்தைகள் | dinamani.com/all-editions/ed...-government-hospitals-on-new-years-day
+05:40:53    drop [not Trichy district] துலாம் - இன்றைய ராசி பலன் (02.01.2027) | dinamani.com/astrology/daily...ons/2027/Jan/01/daily-predictions-4508
+05:40:53    drop [not Trichy district] உ.பி.யில் பெண்கள், ஏழைக் குடும்பங்களுக்கு ரூ.40,000: பாஜகவுக | dinamani.com/india/2027/Jan/...makes-announcement-in-challenge-to-bjp
+05:40:53    drop [not Trichy district] வெங்கட் பிரபுவின் அடுத்த பட தலைப்பு ‘தாய் மண்ணே வணக்கம்’ | hindutamil.in/news/cinema/ta...t-film-the-title-thai-manney-vannakham
+05:40:53    drop [not Trichy district] திருவிடைமருதூரில் ரூ.5.41 கோடி மதிப்பில் 2 புதிய பாலம் | dinakaran.com/district/thanjavur/thanjavur-010127-2/amp
+05:40:53    drop [not Trichy district] நெல் வயலுக்கு நீர் இறைக்கும் முறை வேளாண் கல்லூரி மாணவர்கள் ச | dinakaran.com/district/pudukkottai-010127-3/amp
+05:40:54 list: 1 new + 7 earlier news not posted yet
+05:40:54    1. [பொது] 4 மண்டல மருத்துவக் கல்வி இயக்குநரகங்கள் உருவாக்கம்: அமைச்சர் அருண்ராஜ் (தினகரன்) (published 02 Jan 03:11, found only now)
+05:40:54    2. [பொது] ‘வாசிப்பு பழக்கத்தால் மாணவா்களின் கவனச் சிதறலைத் தடுக்க முடியும்’ (தினமணி) (earlier)
+05:40:54    3. [ஆன்மிகம்] ஆங்கில புத்தாண்டு பிறப்பு: கோயில்கள், தேவாலயங்களில் சிறப்பு வழிபாடு (தினமணி) (earlier)
+05:40:54    4. [பொது] மண்ணச்சநல்லூா் பகவதி அம்மனுக்கு தனலெட்சுமி அலங்காரம் (தினமணி) (earlier)
+05:40:54    5. [பொது] ஸ்ரீரங்கம் ஆண்டாள் சன்னதியில் மார்கழி பாவை நோன்பு 17ம் நாள் சேவை (தினத்தந்தி) (earlier)
+05:40:54    6. [பொது] சென்னை, கோவை, திருச்சி, மதுரை 4 மண்டலங்களில் மருத்துவக் கல்வி இயக்குநர (இந்து தமிழ்) (earlier)
+05:40:54    7. [பொது] திருச்சிக்கு ரூ.437 கோடி கடன் இலக்கு- விவசாயிகள், சிறு,குறு, நடுத்தர ந (ஏபிபி நாடு) (earlier)
+05:40:54    8. [பொது] வழிவிடு முருகனை தரிசிக்க நீண்ட வரிசையில் காத்திருக்கும் பக்தர்கள் (தந்தி டிவி) (earlier)
+05:40:54 automatic pick (owner 2 Nov): no e-mail - the top 4 are written at once
+ROUND=2027-01-02_05
