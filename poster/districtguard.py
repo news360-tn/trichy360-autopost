@@ -125,6 +125,10 @@ def event_head(head, url, ours, A=None):
     return SENT_TO.sub(lambda m: m.group(0) if A.has_place(m.group(1)) else " ", head)
 
 
+# owner 2 Jan 2027 (Karur RN-910): 'நத்தம்' is a town of Dindigul, but many villages of every district END in it (ஈசநத்தம், அலங்காநத்தம், குரால்நத்தம், புத்தாநத்தம், கீரநத்தம்)
+_NATHAM = re.compile(r"(?<=[஀-௿])நத்த[஀-௿]*")
+
+
 def other_place(t, A=None):
     """the text names a town / district of ANOTHER district (state-wide words alone are not enough)"""
     A = A or _allnews()
@@ -134,6 +138,7 @@ def other_place(t, A=None):
     t = A._no_city_roads(t) if hasattr(A, "_no_city_roads") else t
     t = no_leaders(t)
     t = re.sub(r"(?:சென்னை|மதுரை)\s*(?:உயர்\s*நீதிமன்ற|ஐகோர்ட்|ஐகோர்டு)[஀-௿]*|\b(?:chennai|madurai)\s+high\s*court", " ", t, flags=re.I)      # the court's seat is not the event place
+    t = _NATHAM.sub(" ", t)
     if any(f in t for w in getattr(A, "OTHER_PLACES", ()) for f in A._forms(w)) or far_town(t, A):
         return True
     low = t.lower()

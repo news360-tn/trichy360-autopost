@@ -368,3 +368,11 @@ def test_the_mail_still_names_the_news(monkeypatch):
     d = evening.with_rules({"posted": [], "waiting": [], "left": [], "ready": []}, "erode360", "erode", until - datetime.timedelta(days=1), until)
     assert d["held"][0]["u"] == url and d["held"][0]["t"] == "நகரில் மாணவி மாயம்"      # the mail is private
 
+
+def test_a_village_that_ends_in_the_name_of_another_town():
+    """Karur RN-910: 'நத்தம்' (Dindigul) was found inside 'ஈசநத்தம்', a village of Karur"""
+    import districtguard as g
+    for w in ("ஈசநத்தத்தில்", "அலங்காநத்தம்", "குரால்நத்தம்", "கீரநத்தத்தில்"):
+        assert not g.other_place(w), w
+    assert g.other_place("நத்தத்தில் விபத்து") or "நத்தம்" not in g._allnews().OTHER_PLACES
+    assert g.other_place("திண்டுக்கல் மாவட்டம் நத்தம் அருகே")
