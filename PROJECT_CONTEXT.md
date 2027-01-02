@@ -142,6 +142,7 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2027-01-02 | `bb1aea2` | First screen: an opening line that ends in a bare accident, or has 4 very short words, is asked for the whole matter |
 | 2027-01-02 | `e156568` | News score: the gas price is no fire, a cake that is cut is no stabbing |
 | 2027-01-02 | `46b30f7` | stories shared / Instagram pause |
 | 2027-01-02 | `17cbeeb` | posting error noted RN-819 |
@@ -171,5 +172,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2027-01-02 | `a56984b` | stories shared / Instagram pause |
 | 2027-01-02 | `6718c7a` | autofix: corrected held news |
 | 2027-01-02 | `5f13e1b` | powercut: notices written |
-| 2027-01-02 | `a3184d1` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
