@@ -1,6 +1,26 @@
-writing [N]: 4 மண்டல மருத்துவக் கல்வி இயக்குநரகங்கள் உருவாக்கம்: அமைச்சர்
+writing [N]: ‘வாசிப்பு பழக்கத்தால் மாணவா்களின் கவனச் சிதறலைத் தடுக்க முடி
+writing [N]: ஆங்கில புத்தாண்டு பிறப்பு: கோயில்கள், தேவாலயங்களில் சிறப்பு 
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
+writing [N]: மண்ணச்சநல்லூா் பகவதி அம்மனுக்கு தனலெட்சுமி அலங்காரம்
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
+ok gemini/gemini-3.6-flash (31s)
+ok gemini/gemini-3.1-flash-lite (0s)
+factcheck by gemini/gemini-3.1-flash-lite: 0 problems
+attempt 1 gemini/gemini-3.6-flash: 0 problems
+ok gemini/gemini-3.6-flash (34s)
+attempt 1 gemini/gemini-3.6-flash: 4 problems
+  slide 3 line 2 longer than 60 characters
+  sentence 1 (one-line story) has 14 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  slides_spec.loc 'திருச்சி மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): கருமண்டபம் ('திருவானைக்காவல் சம்புகேசுவரா் உடனுறை அகிலாண்டேசுவரி கோயில், '); 25 ('இவற்றில் ஏராளமான கிறிஸ்தவா்கள் கலந்து கொண்டனா்..மணப்பாறை: பு'); 10, ('ரூ.10, ரூ.20, ரூ.50, ரூ.100, ரூ.200, ரூ.500 மற்றும் தங்கம் வ'); 20, ('ரூ.10, ரூ.20, ரூ.50, ரூ.100, ரூ.200, ரூ.500 மற்றும் தங்கம் வ'); 50, ('ரூ.10, ரூ.20, ரூ.50, ரூ.100, ரூ.200, ரூ.500 மற்றும் தங்கம் வ'); 100, ('ரூ.10, ரூ.20, ரூ.50, ரூ.100, ரூ.200, ரூ.500 மற்றும் தங்கம் வ')
+ok gemini/gemini-3.1-flash-lite (2s)
+ok gemini/gemini-3.1-flash-lite (0s)
+factcheck by gemini/gemini-3.1-flash-lite: 0 problems
+proofread by gemini/gemini-3.1-flash-lite: 0 problems
+viral: caption - மணப்பாறையில் 42-வது இலக்கியச் சந்திப்பு: மாணவர்களின் கவனச்சிதறலைத் தடுக்க வாசிப்
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
   "error": {
     "code": 429,
@@ -11,44 +31,140 @@ fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.5-flash
-ok gemini/gemini-3-flash-preview (9s)
-attempt 1 gemini/gemini-3-flash-preview: 4 problems
-  reel_script has 82 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  caption needs 5 hashtags (Instagram max), has 6
-  numbers not found in the article: 8
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 36 ('மருத்துவக் கல்வி மற்றும் ஆராய்ச்சி இயக்குநரகத்தின் கீழ் தற்ப'); 5,200 ('மருத்துவக் கல்வி மற்றும் ஆராய்ச்சி இயக்குநரகத்தின் கீழ் தற்ப'); 3,000 ('இடங்கள், 3,000க்கும் மேற்பட்ட முதுநிலை மற்றும் உயர் சிறப்பு '); 50 ('இடங்கள், 3,000க்கும் மேற்பட்ட முதுநிலை மற்றும் உயர் சிறப்பு ')
-ok gemini/gemini-3.1-flash-lite (1s)
-repair 1 gemini/gemini-3.1-flash-lite: 4 -> 3 problems
-  reel_script has 53 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  numbers not found in the article: 3000
-  hl1 (the first headline on screen) must name the place 'சென்னை', e.g. 'சென்னை: ...' or 'சென்னை-இல் ...' - viewers share news of their own area
-ok gemini/gemini-3.1-flash-lite (1s)
-repair 2 gemini/gemini-3.1-flash-lite: 4 -> 1 problems
-  reel_script sentence 1 (heard in the first 3 seconds) must name the place 'சென்னை' and the news itself, e.g. 'சென்னை-இல் ... 3 பேர் கைது.' - viewers decide in 3 seconds whether the news is about their area
-ok gemini/gemini-3.1-flash-lite (1s)
+ok gemini/gemini-3.1-flash-lite (2s)
+repair 1 gemini/gemini-3.1-flash-lite: 4 -> 1 problems
+  reel_script has 49 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+ok gemini/gemini-3.1-flash-lite (0s)
+ok gemini/gemini-3.1-flash-lite (0s)
+factcheck by gemini/gemini-3.1-flash-lite: 0 problems
+repair 2 gemini/gemini-3.1-flash-lite: 1 -> 0 problems
+ok gemini/gemini-3.1-flash-lite (2s)
 proofread rejected (2 problems)
-  reel_script has 59 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  hl1 (the first headline on screen) must name the place 'சென்னை', e.g. 'சென்னை: ...' or 'சென்னை-இல் ...' - viewers share news of their own area
-viral: caption - தமிழகத்தில் 4 மண்டல மருத்துவக் கல்வி இயக்குநரகங்கள் உருவாக்கம்: அரசு அரசாணை
-ok gemini/gemini-3-flash-preview (7s)
-bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20270102-0541","first":"RN-815"}
+  reel_script has numbers without their meaning (20, 50, 100, 200); write what each number is: '15 வயது', '30 பாட்டில்கள்', 'அக்டோபர் 26ஆம் தேதி'
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 25 ('இவற்றில் ஏராளமான கிறிஸ்தவா்கள் கலந்து கொண்டனா்..மணப்பாறை: பு')
+viral: caption - திருச்சியில் ஆங்கில புத்தாண்டு சிறப்பு வழிபாடு: மண்ணச்சநல்லூரில் ரூபாய் நோட்டுகள
+fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, plea
+dead for this round: gemini/gemini-3-flash-preview
+ok gemini/gemini-3.1-flash-lite (2s)
+ok gemini/gemini-3-flash-preview (10s)
+bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20270102-0837","first":"RN-816"}
+ok gemini/gemini-3.1-flash-lite (2s)
 posting job started at once
+picture library: the private copy is used
+library check: nothing fits
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
+opening check: th_education_4.jpg 65, th_education_1.jpg 70, th_education_2.jpg 85, th_education_3.jpg 80
+fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+image match: True The scene features a stack of books and a speaker at a podium, fitting a literary meeting story; however, the book spine
+image match: refused - garbled letters on a board
+image match: True The scene shows a stack of books and a speaker at a podium, which suits a literary meeting story; however, the book cove
+image match: refused - garbled letters on a board
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
+ok gemini/gemini-3.1-flash-lite (2s)
+attempt 1 gemini/gemini-3.1-flash-lite: 1 problems
+  copied sentences: the caption repeats 12 words in a row of the article - tell the same facts in your own short sentences
+ok gemini/gemini-3.1-flash-lite (1s)
+ok gemini/gemini-3.1-flash-lite (0s)
+factcheck by gemini/gemini-3.1-flash-lite: 0 problems
+repair 1 gemini/gemini-3.1-flash-lite: 1 -> 0 problems
+image match: True The scene depicts an indoor literary meeting/seminar hall with an audience and books on tables, fitting the story of a b
+images made: 3 for '42nd Manavai Ilakkiya Vattam meeting hel'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20270102-0838","first":"RN-817"}
+fail gemini/gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing h
+ok gemini/gemini-3.5-flash-lite (2s)
+ok gemini/gemini-3.5-flash-lite (0s)
+factcheck by gemini/gemini-3.5-flash-lite: 0 problems
+proofread by gemini/gemini-3.5-flash-lite: 0 problems
+viral: caption - மண்ணச்சநல்லூர் பகவதி அம்மன் கோயிலில் தனலட்சுமி அலங்காரம்: புத்தாண்டு தினத்தில் த
+ok gemini/gemini-3.5-flash-lite (5s)
+writing [N]: வழிவிடு முருகனை தரிசிக்க நீண்ட வரிசையில் காத்திருக்கும் பக்த
+ok gemini/gemini-3.5-flash-lite (4s)
+attempt 1 gemini/gemini-3.5-flash-lite: 3 problems
+  slides must have 3 or 4 items
+  hl1 is 42 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  reel_script has 30 words; need 45-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+ok gemini/gemini-3.5-flash-lite (3s)
+repair 1 gemini/gemini-3.5-flash-lite: 3 -> 1 problems
+  reel_script has 41 words; need 45-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+ok gemini/gemini-3.5-flash-lite (2s)
+repair not done: the repair changed nothing
+ok gemini/gemini-3.5-flash-lite (1s)
+proofread rejected (2 problems)
+  reel_script has 41 words; need 45-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  hl1 (the first headline on screen) must name the place 'திருச்சி', e.g. 'திருச்சி: ...' or 'திருச்சி-இல் ...' - viewers share news of their own area
+viral: caption - திருச்சி வழிவிடு முருகன் கோவிலில் பக்தர்கள் கூட்டம்: நீண்ட வரிசையில் காத்திருந்த
+ok gemini/gemini-3.5-flash-lite (2s)
+writing [N]: சென்னை, கோவை, திருச்சி, மதுரை 4 மண்டலங்களில் மருத்துவக் கல்வ
+fail gemini/gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing h
+ok gemini/gemini-3.5-flash-lite (3s)
+attempt 1 gemini/gemini-3.5-flash-lite: 2 problems
+  reel_script has 88 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 36 ('சென்னை: சென்னை, கோவை, திருச்சி, மதுரை 4 மண்​டலங்​களில் மருத்'); 5,200 ('சென்னை: சென்னை, கோவை, திருச்சி, மதுரை 4 மண்​டலங்​களில் மருத்'); 3,000 ('சென்னை: சென்னை, கோவை, திருச்சி, மதுரை 4 மண்​டலங்​களில் மருத்'); 50 ('சென்னை: சென்னை, கோவை, திருச்சி, மதுரை 4 மண்​டலங்​களில் மருத்'); 40 ('இவ்வாறு அமைச்சர் அருண்ராஜ் தெரிவித்துள்ளார்..40 ஆண்டுகளுக்கு')
+ok gemini/gemini-3.5-flash-lite (1s)
+repair 1 gemini/gemini-3.5-flash-lite: 2 -> 3 problems
+  reel_script has 57 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  sentence 1 (one-line story) has 14 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 40 ('இவ்வாறு அமைச்சர் அருண்ராஜ் தெரிவித்துள்ளார்..40 ஆண்டுகளுக்கு')
+ok gemini/gemini-3.5-flash-lite (2s)
+repair 2 gemini/gemini-3.5-flash-lite: 2 -> 2 problems
+  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 40 ('இவ்வாறு அமைச்சர் அருண்ராஜ் தெரிவித்துள்ளார்..40 ஆண்டுகளுக்கு')
+ok gemini/gemini-3.5-flash-lite (2s)
+hl1 stays whole (41 letters): 'திருச்சி உள்பட 4 மண்டலங்களில் இயக்குநரகம்'
+proofread by gemini/gemini-3.5-flash-lite: 2 problems
+viral: caption - சென்னை, கோவை, திருச்சி, மதுரை 4 மண்டலங்களில் மருத்துவக் கல்வி இயக்குநரகம்: 44 பு
+ok gemini/gemini-3.5-flash-lite (2s)
+library check: tn_jobs_01.jpg 35
+library check, gemini-3.1-flash-lite: RuntimeError 503
+opening check: th_jobs_3.jpg 85, th_jobs_4.jpg 80, th_jobs_1.jpg 85, th_jobs_2.jpg 80
+image match: True The scene depicts an official document on a conference table, which suits a news story about government administrative s
+image match: refused - garbled letters on a board
+image match: True The scene represents an administrative setup relevant to the news story, but the prominent text on the document contains
+image match: refused - garbled letters on a board
+image match: True The scene depicts a large government-style building with columns, which suits a medical education directorate office. Ho
+image match: refused - garbled letters on a board
+image match: True The illustration depicts a grand government building which is appropriate for a news story about a government directorat
+images made: 3 for 'Directorate of Medical Education to be s'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20270102-0840","first":"RN-818"}
 earlier stories still waiting for images: []
 instagram check: 46 recent posts read from the page
 pick round: only the picked links are written (research_free/pick.py)
-manual link added (reserve): https://www.dinamani.com/all-editions/edition-trichy/trichy/2027/Jan/01/arrival-of-the-english-new-year-special-prayers-held-in-temples-and-churches
-manual link added (reserve): https://www.dinamani.com/all-editions/edition-trichy/trichy/2027/Jan/01/dhanalakshmi-alankaram-adornment-for-goddess-bhagavathi-amman-in-mannachanallur
-manual link added (reserve): https://www.dinamani.com/all-editions/edition-trichy/trichy/2027/Jan/01/reading-habits-can-help-prevent-distraction-among-students
-manual link added: https://www.dinakaran.com/news/medicaleducation-directorates-establishment-ministerarunraj-information/amp
-candidate filter: collected=4
-to write: 4 Trichy district candidates (max 1 stories)
-round: top 1 of 4 candidates
-candidates waiting: 4 Trichy; time left 79 min
-try (N) manual=True: https://www.dinakaran.com/news/medicaleducation-directorates
+manual link added (reserve): https://www.dailythanthi.com/devotional/margazhi-pavai-nonbu-day-17-at-the-andal-shrine-in-srirangam
+manual link added (reserve): https://www.hindutamil.in/news/tamilnadu/admin-approval-granted-to-set-up-dme-offices-in-4-zones-chennai-coimbatore-trichy-madurai
+manual link added (reserve): https://www.thanthitv.com/%E0%AE%9A%E0%AE%AE%E0%AF%80%E0%AE%AA%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%BF%E0%AE%AF-%E0%AE%9A%E0%AF%86%E0%AE%AF%E0%AF%8D%E0%AE%A4%E0%AE%BF%E0%AE%95%E0%AE%B3%E0%AF%8D/live-trichy-east-temple-crowd-2
+manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2027/Jan/01/reading-habits-can-help-prevent-distraction-among-students
+manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2027/Jan/01/dhanalakshmi-alankaram-adornment-for-goddess-bhagavathi-amman-in-mannachanallur
+manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2027/Jan/01/arrival-of-the-english-new-year-special-prayers-held-in-temples-and-churches
+candidate filter: collected=6
+to write: 6 Trichy district candidates (max 3 stories)
+round: top 3 of 6 candidates
+candidates waiting: 6 Trichy; time left 79 min
+try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
+try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
+try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
 auto images: 0 of 1 stories ({})
 posting job started at once
-candidate loop ended: left 3, tried={'N': 1}, done={'N': 1}, time left 79 min
-filed: 1 Trichy district stories (target 1), reels only
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})
+NOT filed (N) மண்ணச்சநல்லூா் பகவதி அம்மனுக்கு தனலெட்சுமி அலங்கார: duplicate after write
+try (N) manual=True: https://www.thanthitv.com/%E0%AE%9A%E0%AE%AE%E0%AF%80%E0%AE%
+NOT filed (N) வழிவிடு முருகனை தரிசிக்க நீண்ட வரிசையில் காத்திருக: duplicate after write
+try (N) manual=True: https://www.hindutamil.in/news/tamilnadu/admin-approval-gran
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 7})
+candidate loop ended: left 1, tried={'N': 5}, done={'N': 3}, time left 76 min
+filed: 3 Trichy district stories (target 3), reels only
 queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":3,"updated":1} 
-stories: 1
+All News sheet: {"ok":true,"added":1,"updated":5} 
+stories: 3
