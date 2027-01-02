@@ -71,7 +71,7 @@ CATEGORY GUIDE: power cut = TNEB lineman on a pole or a substation, shops and a 
  behind; school = students in Tamil Nadu school uniform from behind; temple = the gopuram and devotees; wild elephant = elephants at the forest edge.
 CRIME, ACCIDENT, DEATH (31 Dec): never the event happening (no attack, theft, crash, chase or arrest being acted), never the victim or the accused - only the
  place or an object AFTER it.
-NEVER: readable text, letters, numbers, signboards, logos, brand or company names, product labels, watermarks, a recognisable face of any real person or politician, blood, injuries,
+NEVER: readable text, letters, numbers, signboards, logos, brand or company names, product labels, watermarks, a recognisable face of any real person or politician, a politician or film star by name, a certificate, an official order or letter, an identity card, close-up currency notes, the national emblem, a map of India, blood, injuries,
  dead bodies, weapons pointed at people, collages or split frames. People only from behind, far away or slightly blurred.
 Return ONLY JSON: {"facts": "...", "scenes": ["cover scene", "detail scene", "wide scene"]}"""
 
@@ -107,9 +107,21 @@ def drawn(headline):
         return True
 
 
+def _rule_scene(scene):
+    """owner 2 Jan 2027 (IT Rules 3(3), Meta's list for India): no made picture of a real leader, of an official paper or of money (poster/rulegate.py)"""
+    try:
+        if str(HERE.parent / "poster") not in sys.path:
+            sys.path.append(str(HERE.parent / "poster"))
+        import rulegate
+        return rulegate.safe_scene(scene)
+    except Exception as e:
+        print("picture rule not checked:", str(e)[:80], flush=True)
+        return scene
+
+
 def scene_prompt(scene, headline=""):
     """the full picture prompt of a scene: the photo style, for sensitive news the drawn style"""
-    scene = str(scene or "").strip()
+    scene = _rule_scene(str(scene or "").strip())
     if not drawn(headline):
         return IMG_TEMPLATE.format(scene=scene)
     art = " ".join(_CAMERA.sub(" ", scene).split())

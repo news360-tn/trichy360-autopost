@@ -38,9 +38,25 @@ def _ours(title):
         return False
 
 
+def _rule(title):
+    """owner 2 Jan 2027: a subject Instagram hides in India or a law forbids (religion against religion, terrorism, an exit poll, a judge accused ...): not written at all"""
+    try:
+        import sys
+        from pathlib import Path
+        p = str(Path(__file__).resolve().parent.parent / "poster")
+        if p not in sys.path:
+            sys.path.append(p)
+        import rulegate
+        return rulegate.title(title)
+    except Exception:
+        return ""
+
+
 def why(title, url="", text=""):
     """'' = news; else why it is not written"""
     t, u, x = str(title or ""), unquote(str(url or "")), str(text or "")
+    if _rule(t):
+        return _rule(t)
     if URL.search(u):
         return REASON
     if COLUMN_URL.search(u) or COLUMN.search(t) or len(_READER.findall(x)) >= 2:

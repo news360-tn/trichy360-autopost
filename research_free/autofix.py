@@ -101,7 +101,9 @@ FIXABLE_HOLDS = ("held: fact-check problems", "held: voice script too short", "h
                  "known issue accused_home_street", "held: Child named", "known issue suicide_method",
                  "known issue person_named_in_crime",      # owner 31 Dec
                  "known issue accused_person_area", "known issue driver_named",      # owner 2 Jan: research_free/accused.py
-                 "known issue confession_told", "known issue cruel_detail", "known issue mental_person_named")      # owner 31 Dec: research_free/norms.py
+                 "known issue confession_told", "known issue cruel_detail", "known issue mental_person_named",
+                 "known issue rule_sexual_detail", "known issue rule_private_number", "known issue rule_health_private", "known issue rule_how_to",      # owner 2 Jan 2027: poster/rulegate.py
+                 "known issue rule_cure", "known issue rule_bait")      # owner 31 Dec: research_free/norms.py
 HOLD_ADVICE = {
     "known issue english_in_voice": ("Every English word, abbreviation and acronym in reel_script (for example ESI, UKT, VOC, EB, TNEB) must be "
                                      "written in Tamil letters as it is spoken (இ.எஸ்.ஐ, இ.பி) or replaced by its Tamil meaning; no Latin letters in the voice script."),

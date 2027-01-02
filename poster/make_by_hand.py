@@ -43,7 +43,19 @@ def problems(row, article=""):
     d = {"tamil_headline": row["headline_ta"], "caption": row["caption"], "reel_script": body, "category": row["category"], "location": row["location"], "slides_spec": {}}
     out += pocso.problems(d, article)
     out += [f"{i}: {w}" if isinstance(w, str) else str(i) for i, w in known_issues.problems(dict(row, reel_script=body))]
+    import rulegate      # owner 2 Jan 2027: the same last check as the automatic posts
+    same = rulegate.copied(dict(row, reel_script=body), article)
+    if same:
+        out.append(f"the paper's own sentence, write it in your own words: {same[:120]}")
+    got = rulegate.of(post_politics(row))
+    if got:
+        out.append("politics: " + got["ta"])
     return list(dict.fromkeys(out))
+
+
+def post_politics(row):
+    import post
+    return post.politics_hold(row)
 
 
 def main(argv):

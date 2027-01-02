@@ -6,7 +6,7 @@ one. The SAME list is checked
   - right before posting (poster/post.py skip_reason -> a story written before the fix is not posted).
 tests/test_regressions.py runs every entry against its own examples, so an entry that stops catching its issue fails the tests.
 To add an issue: add an entry with its bad and good example; nothing else needs changing."""
-import json, re
+import json, re, sys
 
 DANGLING = re.compile(r"(க்|ச்|த்|ப்)$")
 FOREIGN = re.compile(r"[ঀ-૿ఀ-෿　-鿿가-힯Ѐ-ӿ؀-ۿ]")
@@ -151,6 +151,16 @@ ISSUES += [
 
 
 
+def _gate():
+    """owner 2 Jan 2027: the rules of Meta, Instagram and the law that had no check (poster/rulegate.py)"""
+    from pathlib import Path
+    p = str(Path(__file__).resolve().parent.parent / "poster")
+    if p not in sys.path:
+        sys.path.append(p)
+    import rulegate
+    return rulegate
+
+
 def problems(story):
     """[(issue id, what is wrong)] for every known issue found in this draft or Sheet row"""
     t = texts(story)
@@ -159,7 +169,7 @@ def problems(story):
         why = check(t)
         if why:
             out.append((iid, why))
-    return out
+    return out + _gate().issue(story)
 
 
 def _sentences(t):
@@ -248,5 +258,5 @@ def repair(story):
                 new.append(ln)
             sl["lines"] = new or sl.get("lines")
         out["slides_spec"] = json.dumps(sp, ensure_ascii=False) if as_text else sp
-    return _no_party(_accused.repair_driver(_accused.repair(_noname.repair(_norms.repair(_pocso.town_only(out))))))      # owner 31 Dec: the Press Council's norms (research_free/norms.py), then: one person named in a crime news is told in general; 2 Jan: the accused person's area and age, a driver's name (research_free/accused.py)
+    return _gate().take_out(_no_party(_accused.repair_driver(_accused.repair(_noname.repair(_norms.repair(_pocso.town_only(out)))))))      # owner 31 Dec: the Press Council's norms (research_free/norms.py), then: one person named in a crime news is told in general; 2 Jan: the accused person's area and age, a driver's name (research_free/accused.py)
 

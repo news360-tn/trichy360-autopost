@@ -914,6 +914,7 @@ def ready(row):
             if why.startswith("stale") and expire_stale(row, why):      # owner 14 Dec: old stale news is expired once, then quiet
                 return False
             log("SKIP", row.get("story_id"), why)
+            rule_note(row, why)
             if why.startswith("held") and age_hours(row) <= 24:      # owner 2 Nov: a run that posts nothing must not look like a plain success
                 print(f"::warning title=Held from posting {row.get('story_id')}::{why[:300]}", flush=True)
         return False
@@ -4394,6 +4395,8 @@ def run_ready_reel(row, page):
         url = bare_link(json.loads(row["images"])[0])
         # owner reels are posted as they are (owner decision, 24 Oct): no technical checks
         caption = (row.get("caption") or "").strip()     # the .md caption exactly as the owner wrote it
+        if rule_stop(row, caption, page):
+            return []
         if DRY:
             log("DRY RUN ready reel - not publishing", sid, url)
             bridge_post("posted", {"row": row["row"], "page": PAGE, "kind": "reel", "dry_run": True, "permalink": "", "media_urls": [url],
@@ -4586,7 +4589,13 @@ def run_story_page(row, page):
     COLLAB = collab_page(row, PAGE)
     collab = bool(COLLAB)      # always False for Trichy 360 (no collaborator page)
     log(f"posting on {LABEL[PAGE]} with the {PAGE} logo" + (f", {LABEL[COLLAB]} invited as collaborator" if COLLAB else ""))
+    if rule_mend(row):
+        spec = json.loads(row["slides_spec"])
+        _digits_in_spec(spec)
+        spec["date"] = chip_date(row)
     caption = final_caption(row)
+    if rule_stop(row, caption, page):
+        return []
     global PROMO_NOW
     PROMO_NOW = None
     as_poster = poster_format(row) and LABEL[PAGE] not in (row.get("reel_link") or "")      # owner 27 Dec
@@ -5841,6 +5850,64 @@ def _fact_flag(p):
     return bool(_FACT_FLAG.search(p))
 
 
+def rule_note(row, why):
+    """owner 2 Jan 2027: a news a rule of Meta, the law or the press holds is told in the 4 PM mail with the rule's name (poster/rulegate.py)"""
+    try:
+        import rulegate
+        got = rulegate.of(why)
+        if got and not DRY:
+            rulegate.note(row, (pages_of(row) or [PAGE])[0], got)
+    except Exception as e:
+        log("held news not noted for the mail:", str(e)[:120])
+
+
+def rule_mend(row):
+    """owner 2 Jan 2027: the second fact check, the proofread and the source check changed the words after the rule checks: what may be taken out is taken out
+    (names, cruel words, a vehicle number, a sentence that stands word for word in the paper). True = the words changed"""
+    try:
+        import rulegate
+        new = rulegate.mend(row, "" if DRY or is_power_cut(row) else _article_text(row))
+        keys = [k for k in ("headline_ta", "reel_script", "caption", "slides_spec") if new.get(k) and new.get(k) != row.get(k)]
+        row.update({k: new[k] for k in keys})
+        if keys:
+            log("rule gate: put right before posting:", ", ".join(keys))
+        return bool(keys)
+    except Exception as e:
+        log("rule gate: nothing put right:", str(e)[:120])
+        return False
+
+
+def rule_stop(row, caption, page):
+    """owner 2 Jan 2027 (Instagram hid posts in India by local law): the last check, on the words that really go out - every reel, poster, picture post, ready reel and
+    hand-given link. True = it breaks a rule of Meta, the law or the press and is not posted at all; the 4 PM mail names the rule"""
+    import rulegate
+    sid = str(row.get("story_id") or "")
+    got = rulegate.held_before(sid)
+    if got:
+        log("NOT POSTED -", sid, "held before by the rule gate:", got.get("rule"))
+        return True
+    got = rulegate.check(row, caption, last=True, config=CONFIG) or (rulegate.of(politics_hold(row)) if not is_ready_reel(row) else None)
+    if not got and not DRY and not is_power_cut(row):
+        if rulegate.copied(row, "" if is_ready_reel(row) else _article_text(row), caption):
+            got = rulegate.held("copyright", "sentences of the paper")
+        else:
+            asked = CACHE / f"{sid}_{page}_text.json"      # the model is asked once for the same words
+            try:
+                saved = json.loads(asked.read_text(encoding="utf-8"))
+            except Exception:
+                saved = {}
+            if not saved.get("rule_ok"):
+                got = rulegate.second_look(row, caption)
+                if not got and saved:
+                    asked.write_text(json.dumps(dict(saved, rule_ok=1), ensure_ascii=False), encoding="utf-8")
+    if not got:
+        return False
+    log("NOT POSTED -", sid, "rule gate:", got["rule"], "-", got["why"][:200])
+    if not DRY:
+        rulegate.note(row, page, got, last=True)
+    return True
+
+
 def news_hold(row):
     """owner 2 Nov (RN-272): a story with any fact-check problem, or whose location is unknown or only a district, is held"""
     v_ = str(row.get("verification") or "")
@@ -5905,7 +5972,12 @@ def news_hold(row):
 
 def skip_reason(row):
     """owner 2 Nov (RN-272): the usual checks first, then the news hold"""
-    why = _skip_reason_base(row)
+    try:      # owner 2 Jan 2027: a news the last rule check held is not built again
+        import rulegate
+        before = rulegate.held_before(row.get("story_id"))
+    except Exception:
+        before = None
+    why = f"rule {before['rule']}: held on its final words" if before else _skip_reason_base(row)
     return why or news_hold(row) or change_hold(row)
 
 
