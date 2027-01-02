@@ -1,6 +1,6 @@
 # News score: ranipet
 
-Updated 2027-01-02T11:03 (UTC). Learned from 30 posts of this page. Usual views of a news here: 561.
+Updated 2027-01-02T15:03 (UTC). Learned from 30 posts of this page. Usual views of a news here: 561.
 The score comes only from the views of this page's own posts (research_free/typescore.py). The 15 highest scores of a day are posted; no kind of news has a fixed number of places.
 A news needs 30 points to be posted by itself; in the last round of the day the next best ones fill the places that are still free, the others go to the 4 PM mail.
 Hot now = the posts of the last 3 days beside the usual views at the same age: points added or taken at once, they fade by themselves.
@@ -9,7 +9,7 @@ Political news is scored too, but never posted by itself (Instagram may block it
 | Rank | News type | Score | Times the usual views | Hot now | A week ago | Typical views | Posts here | Decided by this page's own posts |
 |---:|---|---:|---:|---|---:|---:|---:|---:|
 | 1 | மின்தடை | 100 | 2.0 |  |  | 1,135 | 0 | fixed |
-| 2 | லாரி, வேன் விபத்து | 78 | 3.1 |  |  | 1,740 | 3 | 75 % |
+| 2 | லாரி, வேன் விபத்து | 78 | 3.1 |  |  | 1,738 | 3 | 75 % |
 | 3 | பிற செய்தி | 56 | 1.3 |  |  | 717 | 3 | 65 % |
 
 Start values: fewer than 3 posts of the type on this page, so it takes the score of its group here until the page has its own posts.
@@ -19,12 +19,12 @@ Start values: fewer than 3 posts of the type on this page, so it takes the score
 | தாக்குதல், தகராறு | 80 | கொலை, தாக்குதல் | 2 | 44 % |
 | குடும்பக் கொலை | 79 | கொலை, தாக்குதல் | 0 | 44 % |
 | கொலை முயற்சி, வெட்டு | 78 | கொலை, தாக்குதல் | 1 | 44 % |
-| பஸ் விபத்து | 78 | சாலை விபத்து | 0 | 57 % |
-| பைக் விபத்து | 77 | சாலை விபத்து | 0 | 57 % |
-| கார், ஆட்டோ விபத்து | 76 | சாலை விபத்து | 2 | 57 % |
+| பஸ் விபத்து | 78 | சாலை விபத்து | 0 | 56 % |
+| பைக் விபத்து | 76 | சாலை விபத்து | 0 | 56 % |
+| கார், ஆட்டோ விபத்து | 76 | சாலை விபத்து | 2 | 56 % |
 | கொலை | 76 | கொலை, தாக்குதல் | 0 | 44 % |
-| சாலை விபத்தில் உயிரிழப்பு | 76 | சாலை விபத்து | 1 | 57 % |
-| சாலை விபத்து, காயம் | 73 | சாலை விபத்து | 0 | 57 % |
+| சாலை விபத்தில் உயிரிழப்பு | 76 | சாலை விபத்து | 1 | 56 % |
+| சாலை விபத்து, காயம் | 73 | சாலை விபத்து | 0 | 56 % |
 | நீரில் மூழ்கி | 71 | விபத்து மரணம் | 0 | 0 % |
 | சடலம் மீட்பு, மர்மச் சாவு | 69 | உயிரிழப்பு | 0 | 20 % |
 | மின்சாரம், மின்னல் தாக்கி | 69 | விபத்து மரணம் | 0 | 0 % |
@@ -88,6 +88,7 @@ Start values: fewer than 3 posts of the type on this page, so it takes the score
 | கால்நடை, கோழி, பால் | 60 | விவசாயம் | 0 | 0 % |
 | மர்ம நபர்கள், பரபரப்பு | 60 | பிற குற்றம் | 0 | 34 % |
 | சபரிமலை, பழனி பக்தர் | 60 | கோவில் | 0 | 0 % |
+| நியமனம், இடமாற்றம் | 60 | அரசு அலுவலகம் | 0 | 20 % |
 | லஞ்சம் | 59 | மோசடி | 0 | 34 % |
 | பஸ் சேவை | 59 | போக்குவரத்து | 1 | 42 % |
 | நோய், காய்ச்சல் | 59 | மருத்துவம் | 0 | 0 % |
@@ -100,13 +101,12 @@ Start values: fewer than 3 posts of the type on this page, so it takes the score
 | பள்ளி, கல்லூரி | 59 | கல்வி | 0 | 0 % |
 | கோவில், வழிபாடு | 59 | கோவில் | 0 | 0 % |
 | கோவில் திருவிழா | 59 | கோவில் | 0 | 0 % |
-| நியமனம், இடமாற்றம் | 59 | அரசு அலுவலகம் | 0 | 20 % |
 | சாதனை, விருது, பாராட்டு | 58 | கூட்டம், நிகழ்ச்சி | 0 | 0 % |
 | விழா, நிகழ்ச்சி, சினிமா | 58 | கூட்டம், நிகழ்ச்சி | 0 | 0 % |
 | உறுப்பு தானம் | 58 | மனிதநேயம் | 1 | 20 % |
 | வருமான வரி, அதிகாரிகள் சோதனை | 58 | பிற குற்றம் | 0 | 34 % |
 | போக்குவரத்து மாற்றம், அபராதம் | 58 | போக்குவரத்து | 0 | 42 % |
-| ஆலோசனை, குறிப்பு (செய்தி அல்ல) | 57 | பிற | 0 | 41 % |
+| ஆலோசனை, குறிப்பு (செய்தி அல்ல) | 57 | பிற | 0 | 40 % |
 | விமானம் | 57 | போக்குவரத்து | 0 | 42 % |
 | விழிப்புணர்வு, உறுதிமொழி | 57 | கூட்டம், நிகழ்ச்சி | 0 | 0 % |
 | தங்கம், வெள்ளி விலை | 57 | விலை, சந்தை | 1 | 20 % |
