@@ -143,6 +143,21 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2027-01-02 | `707e9f4` | Project notes: the fixes of the review of 2 January |
+| 2027-01-02 | `8da7301` | Child check: the older, stricter messages come first; tests follow the new rules |
+| 2027-01-02 | `a440a30` | Fixes after the review of 2 January: no sensitive news without a judged answer, the home of an accused person only by town, pick offers only what will be posted |
+| 2027-01-02 | `b5d8f12` | powercut: notices written |
+| 2027-01-02 | `38cef30` | stories shared / Instagram pause |
+| 2027-01-02 | `3166d95` | autofix: corrected held news |
+| 2027-01-02 | `7d4d4ff` | powercut: notices written |
+| 2027-01-02 | `f602903` | link messages |
+| 2027-01-02 | `d8e8d30` | facebook RN-820 |
+| 2027-01-02 | `e6160d3` | posted RN-820 |
+| 2027-01-02 | `3b52168` | powercut: notices written |
+| 2027-01-02 | `256a316` | autofix: corrected held news |
+| 2027-01-02 | `0de420c` | link messages |
+| 2027-01-02 | `6f8bc9f` | facebook RN-819 |
+| 2027-01-02 | `430133d` | posted RN-819 |
 | 2027-01-02 | `1143f42` | News score: a termite is no elephant, an accident of a liquor shop's worker is an accident |
 | 2027-01-02 | `ee16303` | powercut: notices written |
 | 2027-01-02 | `2a5d4ab` | News score: word rules corrected after the first live round (drug tablets, fire-walking festival, a collector's name); hanging is found in both spellings |
@@ -158,19 +173,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2027-01-02 | `676b755` | pick: list sent |
 | 2027-01-02 | `75caadf` | First screen of a news: small place first, the whole matter in 5-6 words, how many people, the matter of a meeting, no hype; cover request shows the matter and its vehicle |
 | 2027-01-02 | `b37114b` | Rule gate: a news that breaks a rule of Meta, the law or the press is not posted; last check on the final words, held news in the 4 PM mail |
-| 2027-01-02 | `f7bd5ca` | autofix: corrected held news |
-| 2027-01-02 | `1e028ad` | Test follows the rule: no political news |
-| 2027-01-02 | `319bb7b` | News score: errors of the web are cleaned before they are printed |
-| 2027-01-02 | `56b0367` | link messages |
-| 2027-01-02 | `0e010e2` | News score by type: every page learns its own table from its own views, the best news first; one event once; no political news; suicide news only with the police in the report |
-| 2027-01-02 | `5044b30` | powercut: notices written |
-| 2027-01-02 | `53d57c5` | Errors are cleaned before they are printed or saved; LINK answers only a new request, waits 15 minutes after any error, one failing request holds up nobody; news waiting for pictures count in the day's plan |
-| 2027-01-02 | `cc68376` | powercut: notices written |
-| 2027-01-02 | `b7ce67c` | autofix: corrected held news |
-| 2027-01-02 | `86e53c2` | Crime news: the accused person only by town, never the area, street or age; accident news without the driver's name |
-| 2027-01-02 | `66eb59e` | powercut: notices written |
-| 2027-01-02 | `cff92d9` | powercut: notices written |
-| 2027-01-02 | `2b8a149` | link messages |
-| 2027-01-02 | `19a09a9` | Faults of 1 January fixed; LINK and SOURCE: one look in 15 minutes, one person every 5 minutes; closing line fits the news |
-| 2027-01-02 | `4a51f5b` | autofix: corrected held news |
 <!-- recent-changes:end -->
