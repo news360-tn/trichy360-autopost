@@ -1,5 +1,6 @@
 """29 Dec: (1) a suicide news that never used the word தற்கொலை told the method and carried no helpline ('மின்விசிறியில் தூக்கிட்டு தொங்கியதை' in the caption of a
 news that said only உயிரிழப்பு); the picker saw only the headline. (2) the review of a novel was written as a real event. All names here are invented."""
+import re
 import sys
 from pathlib import Path
 
@@ -58,6 +59,9 @@ def test_a_held_story_is_written_again():
 NEUTRAL = ("அரசுக் கல்லூரி விடுதி சம்பவம்: போலீசார் விசாரணை", "நகரில் உள்ள கல்லூரி விடுதியில் மாணவி ஒருவர் மின்விசிறியில் தூக்கிட்டு தொங்கி கொண்டிருந்தார். அவர் உயிரிழந்துவிட்டதாக டாக்டர்கள் தெரிவித்தனர்.")
 
 
+UNTOLD = (NEUTRAL[0].split(":")[0], re.sub(r"[^.]*(?:போலீ|காவல்)[^.]*\.?", "", NEUTRAL[1]))      # the same report without the police
+
+
 def test_an_article_with_a_neutral_headline_is_a_suicide_news():
     assert legal.suicide_article(*NEUTRAL)
     assert legal.suicide_article("கல்லூரி மாணவி தற்கொ**: கடிதம் சிக்கியது")      # some papers print the word this way
@@ -68,13 +72,15 @@ def test_an_article_with_a_neutral_headline_is_a_suicide_news():
 
 
 def test_the_picker_or_the_collector_leaves_it_out():
+    """2 Jan 2027: only when the report tells nothing of the police"""
+    assert legal.suicide_article(*UNTOLD) and legal.police_told(" ".join(NEUTRAL)) and not legal.police_told(" ".join(UNTOLD))
     if (ROOT / "research_free" / "pick.py").exists():
         import pick
-        assert pick.auto_ok({"title": NEUTRAL[0], "summary": NEUTRAL[1], "url": ""}).startswith("suicide")
-        assert pick.auto_ok({"title": NEUTRAL[0], "suicide": True}).startswith("suicide")
+        assert pick.auto_ok({"title": UNTOLD[0], "summary": UNTOLD[1], "url": ""}).startswith("suicide") and not pick.auto_ok({"title": NEUTRAL[0], "summary": NEUTRAL[1], "url": ""})
+        assert pick.auto_ok({"title": UNTOLD[0], "suicide": True}).startswith("suicide")
         assert not pick.auto_ok({"title": "நகரில் லாரி மோதி 2 பேர் பலி", "summary": "லாரி மோதியதில் 2 பேர் உயிரிழந்தனர்.", "url": ""})
     else:
-        assert collect.never_written(*NEUTRAL).startswith("suicide")
+        assert collect.never_written(*UNTOLD).startswith("suicide") and not collect.never_written(*NEUTRAL)
         assert collect.never_written("மதுபோதையில் விஷம் குடித்த தொழிலாளி உயிரிழப்பு", "தொழிலாளி உயிரிழந்தார்.").startswith("suicide")
 
 

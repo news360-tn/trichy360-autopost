@@ -39,7 +39,7 @@ NOT_POLITICS = [
 ]
 
 
-DROP = dict(topicmix.DEFAULTS, drop=["politics"])      # the setting of 21-29 Dec; it still works when the owner sets it again
+DROP = dict(topicmix.DEFAULTS, drop=["politics"])      # the setting of 21-29 Dec, and again since 2 Jan 2027
 
 
 @mock.patch.object(topicmix, "cfg", lambda: DROP)
@@ -76,7 +76,7 @@ class Politics(unittest.TestCase):
     def test_config_keys(self):
         c = json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))["topic_mix"]
         self.assertTrue(c["on"])
-        self.assertEqual(c["drop"], [])      # owner 29 Dec: political news is posted again
+        self.assertEqual(c["drop"], ["politics"])      # owner 29 Dec: posted again; 2 Jan 2027: dropped again (Instagram blocked six in India)
         self.assertEqual(c["boost"], {"crime": 0.10, "accident": 0.10, "civic": 0.15, "weather": 0.07})
         self.assertGreaterEqual(c["weak_min"], 1)
         self.assertEqual(set(c["weak"]), {"other", "poultry_agri", "education", "temple", "jobs", "sports_culture"})
@@ -192,7 +192,7 @@ class Pipeline(unittest.TestCase):
         with mock.patch.object(pick.allnews, "article_any", lambda u: dict(art)):
             item, why = pick.check_article({"url": "https://x.test/a"}, [])
         self.assertIsNone(item)
-        self.assertIn("politics", why)
+        self.assertTrue(why)      # 2 Jan 2027: politics is looked at last, so that only a real district news is shown in the 4 PM mail (test_politics_out_2jan.py)
         self.assertIn("politics", pick.auto_ok({"title": POLITICS[1], "url": ""}))
         self.assertNotIn("politics", pick.auto_ok({"title": NOT_POLITICS[0], "url": ""}))
 
@@ -201,7 +201,7 @@ class Pipeline(unittest.TestCase):
         import post
         self.assertIn("political", post.politics_hold({"headline_ta": POLITICS[0], "caption": ""}))
         self.assertEqual(post.politics_hold({"headline_ta": NOT_POLITICS[0]}), "")
-        self.assertEqual(post.politics_hold({"headline_ta": POLITICS[0], "notes": "manual link (started by hand)"}), "")      # the owner's own link posts
+        self.assertIn("political", post.politics_hold({"headline_ta": POLITICS[0], "notes": "manual link (started by hand)"}))      # 2 Jan 2027: a manual link is no way round
         self.assertTrue(post.is_boost_topic({"headline_ta": "சாலை விபத்தில் 2 பேர் பலி"}))
         self.assertTrue(post.is_boost_topic({"headline_ta": "குடிநீர் குழாய் உடைப்பு: மக்கள் அவதி"}))
         self.assertFalse(post.is_boost_topic({"headline_ta": "கோயிலில் திருவிழா தொடக்கம்"}))

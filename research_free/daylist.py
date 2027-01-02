@@ -48,6 +48,8 @@ def add(items, file=None, now=None):
             if url.startswith("http") and len(title) > 8:
                 d.setdefault(key_of(url), {"t": title[:220], "u": url, "s": str(it.get("source") or "")[:60], "p": str(it.get("published") or "")[:16],
                                            "at": now.isoformat(timespec="seconds")})
+                if it.get("event"):      # owner 2 Jan 2027: what the article says of the event (samenews.py), so that one event is posted once
+                    d[key_of(url)]["e"] = it["event"]
         day = lambda n: f"{now - datetime.timedelta(days=n):%Y-%m-%d}"      # noqa: E731
         gone = {k: v for k, v in d.items() if str(v.get("at") or "")[:10] < day(KEEP_DAYS)}      # a whole day at once: the older file changes once a day
         if gone:

@@ -4,7 +4,7 @@ Twice a day (6:00 AM and 4:00 PM IST) the news of Dinamalar and Dinamani's Trich
 published time, in back-to-back windows (yesterday 4 PM -> 6 AM, then 6 AM -> 4 PM; a late or failed round continues from the last end).
 The list goes to the owner by e-mail with a check-box page (Apps Script bridge). The owner ticks news and presses Submit:
 EVERY ticked news is written and posted (no other check). No submit within 1 hour: the top 8 by importance are written and posted
-(owner 2 Nov: 12 -> 8; never a suicide, an obituary or a ceremony - only the owner's tick posts those).
+(owner 2 Nov: 12 -> 8; never an obituary or a ceremony - only the owner's tick posts those; a suicide only when the article tells of the police, 2 Jan 2027).
 A submit after the automatic pick ADDS the extra ticked news. Already posted news is never listed again; news listed but not posted
 comes back in the next round's list while it is less than 24 hours old.
 
@@ -403,6 +403,11 @@ def own_page_local(url, title):
         return False      # the rule before 27 Nov
 
 
+def _marks(title, text):
+    import samenews
+    return samenews.marks(title, text)
+
+
 def check_article(it, recent):
     """-> (item dict, '') when it is real Trichy district news, else (None, reason)"""
     import collect
@@ -416,8 +421,7 @@ def check_article(it, recent):
     it["_published"] = art.get("published") or ""
     if not title:
         return None, "no title"
-    if topicmix.dropped(title, (art.get("text") or "")[:220]):      # owner 21 Dec: political news is dropped - nothing is written for it (research_free/topicmix.py)
-        return None, "politics (dropped)"
+    politics = topicmix.dropped(title, (art.get("text") or "")[:220])      # owner 21 Dec: political news is dropped - nothing is written for it (research_free/topicmix.py)
     if len(collect.body_words(art)) < collect.HEADLINE_ONLY_MIN:
         return None, "only a headline"
     if not collect.tamil_source(art):
@@ -452,11 +456,16 @@ def check_article(it, recent):
     if collect.same_event_filed(dict(art, title=title), recent, days=2) and not collect._fr().toll_update({"title": title}):      # owner 24 Nov: a death-toll update is new news
         return None, "same event already posted"
     pub = art.get("published") or ""
+    if politics:      # owner 2 Jan 2027: a district news that Instagram may block in India - the 4 PM mail shows it with a warning
+        it["_barred"] = {"url": it["url"], "title": title, "published": pub, "why": "politics", "source": next((v for k, v in OUTLETS.items() if k in it["url"]), "செய்தி")}
+        return None, "politics (dropped)"
     n = {"title": title, "snippet": art["text"][:400], "published": pub, "mentions": 1}
     return {"id": pid(it["url"]), "url": it["url"], "title": title, "summary": summary(art["text"], title),
             "source": next((v for k, v in OUTLETS.items() if k in it["url"]), "செய்தி"), "published": pub, "category": category(title),
             "score": collect.score(n), "power_cut": bool(collect._fr().is_power_cut(title)),
-            "suicide": legal.suicide_article(title, art.get("text"), it["url"])}, ""      # 29 Dec: judged by the article too, not by the headline only
+            "suicide": legal.suicide_article(title, art.get("text"), it["url"]),      # 29 Dec: judged by the article too, not by the headline only
+            "event": _marks(title, art.get("text")),      # owner 2 Jan 2027: one event once (samenews.py)
+            "police": legal.police_told(f"{title}. {art.get('text') or ''}")}, ""      # owner 2 Jan 2027: what a suicide news needs to be taken
 
 
 def merge_same(items):
@@ -476,6 +485,7 @@ def merge_same(items):
 
 # owner 2 Nov (morning round: a suicide, a 108-year-old's obituary, a temple ceremony were in the automatic 12): the automatic pick takes
 # only news people watch. The owner can still tick any of these - a ticked news is always posted.
+OBITUARY = re.compile(r"காலமான|மறைவு|இரங்கல்|அஞ்சலி|நினைவு நாள்")
 AUTO_SKIP = re.compile(r"தற்கொலை|தூக்கிட்டு|தூக்கில் தொங்கி|தூக்குப்போட்டு|தீக்குளி|விஷம் குடித்து|பூச்சிக்கொல்லி மருந்தை குடித்து|"
                        r"காலமான|மறைவு|இரங்கல்|அஞ்சலி|நினைவு நாள்|suicide", re.I)
 # 2 Nov morning list: 'ஆராதனை திருவிழா', 'பொன் விழா, கருத்தரங்கம்', 'டிரெஸ் பர்ச்சேசில் ... வாங்கலாம்!', 'ஷாப்பிங் திருவிழா', 'மாடித்தோட்டம்'
@@ -493,10 +503,13 @@ def auto_ok(it):
     t = it.get("title") or ""
     if topicmix.dropped(t):      # owner 21 Dec
         return "politics - dropped"
-    if AUTO_SKIP.search(t) and not (ATTEMPT_PROTEST.search(t) and not DEATH_WORDS.search(t)):      # owner 24 Nov: an attempt (nobody died) is news
-        return "suicide / obituary - only when the owner ticks it"
-    if it.get("suicide") or legal.suicide_article(t, it.get("summary"), it.get("url")):      # 29 Dec: the second article of an event had a neutral headline and was picked
-        return "suicide - only when the owner ticks it (the article tells it)"
+    if OBITUARY.search(t):
+        return "obituary - only when the owner ticks it"
+    attempt = ATTEMPT_PROTEST.search(t) and not DEATH_WORDS.search(t)      # owner 24 Nov: an attempt (nobody died) is news
+    if (AUTO_SKIP.search(t) and not attempt) or it.get("suicide") or legal.suicide_article(t, it.get("summary"), it.get("url")):
+        # owner 2 Jan 2027: a suicide news is taken when the article itself says that the police have a case, were informed or inquire (before: never)
+        if not (it["police"] if "police" in it else legal.police_told(f"{t}. {it.get('summary') or ''}")):
+            return "suicide - the article tells nothing of the police"
     if AUTO_LOW.search(t):
         return "ceremony / shopping feature - only when the owner ticks it"
     try:
@@ -552,12 +565,68 @@ def window_top(t_start, t_end):
         return round_top(t_end)
 
 
+def news_rate(it):
+    """owner 2 Jan 2027: the news score (research_free/typescore.py) {"kind", "name", "type", "head", "score", "order"}, None while it is off or not ready"""
+    try:
+        import typescore
+        return typescore.rate(it.get("title"), it.get("summary") or "")
+    except Exception:
+        return None
+
+
+def below_bar(it):
+    """True when this news has fewer points than the page's bar: it is not written, the 4 PM mail shows it"""
+    import typescore
+    r = news_rate(it)
+    return bool(r and not it.get("power_cut") and r["score"] < typescore.bar())
+
+
+def last_round(at):
+    """the last round of the day (20:15): nothing better comes any more"""
+    try:
+        return at.astimezone(IST).hour >= max(int(x.split("=")[0]) for x in ROUND_TOP.split(",") if x.strip())
+    except Exception:
+        return False
+
+
+def one_event_once(items, st, at):
+    """owner 2 Jan 2027 (Salem posted two events twice on 1 and 2 January): (the news without a second report of an event, [(news, why)] left out): against what was posted or
+    picked in the last two days and against the better news of this round"""
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "poster"))
+        import post
+        import samenews
+        told = samenews.posted(post.POSTED_DIR, post.PAGE, at)
+        now_ids, pool = {x["id"] for x in items}, st.get("pool", {})
+        for r in (st.get("rounds") or {}).values():
+            d = (r or {}).get("decided") or {}
+            for i in d.get("ids") or []:
+                if i in pool and i not in now_ids and not pool[i].get("refused"):
+                    told.append((pool[i]["title"][:40], {"t": pool[i]["title"], "e": pool[i].get("event") or {}}, when(d.get("at"))))
+        return samenews.once(items, told, at)
+    except Exception as e:
+        log("same-event check not applied:", str(e)[:120])
+        return items, []
+
+
+def note_reasons(items, rest_why="places"):
+    """why each news of the round was not taken, for the 4 PM mail (items = [(news, why)]); never raises"""
+    try:
+        import typescore
+        typescore.note([{"url": x.get("url"), "title": x.get("title"), "summary": x.get("summary"), "why": why} for x, why in items])
+    except Exception as e:
+        log("reasons not saved:", str(e)[:120])
+
+
 def reach_score(it, at):
     """the round's order: the news' own score + this page's insight weight for its topic (x3) - a little for every 4 hours of age"""
     import learned
     w, t, how = learned.reach_weight(it.get("title", ""))
     pt = when(it.get("published")) or when(it.get("listed_at"))
     age = max(0.0, (at - pt).total_seconds() / 3600) if pt else 0.0
+    r = news_rate(it)
+    if r:      # owner 2 Jan 2027: the score of its news type on this page + its headline (typescore.py), a little less for every 4 hours of age
+        return r["order"] - min(7.5, 1.25 * int(age // 4)), r["kind"], w, f"type {r['type']} headline {r['head']:+d} = {r['score']}"
     base = float(it.get("score", 0)) + 3 * w - min(3.0, 0.5 * int(age // 4))
     base += 3 * learned.mix_adj(t)      # owner 21 Dec (topic mix): crime / accident / civic / weather up, the weak topics down - the order inside a round only (not the extra-news test)
     try:      # owner 11 Dec (Kovai Minnal's engine): + what THIS page's viewers watched (topic, area, headline words), x3 like the topic weight
@@ -661,7 +730,7 @@ def cmd_collect():
         power_done = set(json.loads((HERE / "archive" / "powercut_state.json").read_text(encoding="utf-8")).get("done", {}))
     except Exception:
         power_done = set()
-    new, reasons, drops, stamp = [], {}, [], _stamp(t_end)
+    new, reasons, drops, stamp, barred = [], {}, [], _stamp(t_end), []
     listed = {re.sub(r"\s+", " ", str(v.get("title") or "")).strip() for v in pool.values()} - {""}
 
     def note(it, why):
@@ -694,6 +763,8 @@ def cmd_collect():
             retry.pop(it["url"], None)
         if not item:
             reasons[why] = reasons.get(why, 0) + 1
+            if it.get("_barred"):
+                barred.append(it["_barred"])
             note(it, why)
             continue
         if re.sub(r"\s+", " ", str(item.get("title") or "")).strip() in listed and not item.get("power_cut"):
@@ -764,8 +835,10 @@ def cmd_collect():
     for it in new:
         pool[it["id"]] = dict(it, listed_at=t_end.isoformat())
     items = new + left
-    import daylist
-    daylist.add(new)      # owner 31 Dec: the 4 PM mail lists what was found and not posted
+    import daylist, sitemaps
+    barred += [dict(x, why="politics") for x in sitemaps.DROPPED if topicmix.dropped(x.get("title"))]
+    daylist.add(new + barred)      # owner 31 Dec: the 4 PM mail lists what was found and not posted
+    note_reasons([(x, x.get("why") or "") for x in new + barred])      # owner 2 Jan 2027: with its type, its score and why it was not posted
     log(f"list: {len(new)} new + {len(left)} earlier news not posted yet")
     late = [x for x in new if x.get("late_listed")]
     for i, it in enumerate(items, 1):
@@ -891,9 +964,20 @@ def cmd_decide():
                                                             and when(pool[i]["listed_at"]) < at - datetime.timedelta(minutes=30)))
                                 for i in rnd["ids"] if i in pool], at)
         left_out = [(x["title"], auto_ok(x)) for x in items if auto_ok(x)]
+        reasons_ = [(x, auto_ok(x)) for x in items if auto_ok(x)]
         items = [x for x in items if not auto_ok(x)]
         for t_, why_ in left_out:
             log(f"   not picked automatically ({why_}): {t_[:70]}")
+        import typescore
+        scored = typescore.on()      # owner 2 Jan 2027: the score per news type decides alone: no crime limit, no topic shares, no must topics
+        low_ = []
+        if scored:
+            low_ = [x for x in items if below_bar(x)]
+            for x in low_:
+                log(f"   below the bar {typescore.bar()} ({sc[x['id']][3]}): {x['title'][:70]}")
+            if not last_round(at):      # owner 2 Jan 2027: 15 news a day - the places that are free in the last round go to the next best ones
+                reasons_ += [(x, "bar") for x in low_]
+                items = [x for x in items if x not in low_]
         if SAME_DAY:      # owner 22 Nov: only today's news (a list made before midnight is not written after it)
             old_ = [x for x in items if not x.get("power_cut") and not same_day(when(x.get("published")), at)]
             for x in old_:
@@ -901,6 +985,11 @@ def cmd_decide():
             items = [x for x in items if x not in old_]
         power = [x for x in items if x.get("power_cut")]      # a power cut is always written, on top of the round's count
         rest = [x for x in items if not x.get("power_cut")]
+        rest, twice_ = one_event_once(rest, st, at)
+        for x, why_ in twice_:
+            log(f"   not picked ({why_[:90]}): {x['title'][:60]}")
+        reasons_ += [(x, "twice") for x, _ in twice_]
+        items = power + rest
         import dayplan      # owner 31 Dec: 15 posts a day, at most 3 crime news - the rounds share the day
         plan = dayplan.plan()
         if plan:
@@ -913,21 +1002,26 @@ def cmd_decide():
                 log("day plan: the queue was not readable:", str(e)[:120])
                 used_ = None
             used_ = n_ if used_ is None else used_
-            top = min(top, dayplan.places(plan, at.astimezone(IST).hour, used_))
+            room_ = dayplan.places(plan, at.astimezone(IST).hour, used_)
+            top = room_ if scored else min(top, room_)      # owner 2 Jan 2027: what an earlier round could not fill with good news is filled by a later one
             rest, held_ = dayplan.hold_crime(rest, dayplan.crime_left(plan, c_))
-            log(f"day plan: {n_} news written today ({c_} crime), {used_} of the day's places used - this round writes {top}; {len(held_)} crime news over the day's limit wait")
+            log(f"day plan: {n_} news written today ({c_} crime), {used_} of the day's places used - this round writes {top}" + (f"; {len(held_)} crime news over the day's limit wait" if held_ else ""))
         try:      # owner 21 Dec (topic mix, research_free/topicmix.py): this round's places go to crime / accident / civic / weather first, the weak topics keep a minimum
             import learned as _lt
+            if scored:
+                raise StopIteration
             rest, _why = topicmix.arrange(rest, top, topicmix.day_topics_from_rounds(st.get("rounds"), at.astimezone(IST).strftime("%Y-%m-%d")),
                                           lambda x: _lt.topic(x.get("title") or ""), lambda x: when(x.get("published")), day_slots_left(at))
             for x_, w_ in zip(rest[:top], _why):
                 log(f"   topic mix: {w_} | {x_['title'][:60]}")
+        except StopIteration:
+            pass
         except Exception as e:
             log("topic mix not applied:", str(e)[:120])
         extra = [x for x in rest[top:] if sc[x["id"]][2] >= EXTRA_WEIGHT][:EXTRA_MAX]      # more news people watch, beyond the count
         try:      # owner 13 Dec: every news of a MUST topic (most views on this page) is written this round, on top of the count - no leftovers
             import learned
-            must = [x for x in rest[top:] if x not in extra and learned.is_must(x.get("title") or "")]
+            must = [] if scored else [x for x in rest[top:] if x not in extra and learned.is_must(x.get("title") or "")]
         except Exception as e:
             log("must topics not read:", str(e)[:120])
             must = []
@@ -941,7 +1035,7 @@ def cmd_decide():
         else:
             pick_ = power + rest[:top] + extra + must
         pick_ids = {x["id"] for x in pick_}
-        reserve_ids = [x["id"] for x in rest if x["id"] not in pick_ids][:RESERVE_N]      # owner 21 Dec: stands in for a picked news the writer refuses
+        reserve_ids = [x["id"] for x in rest if x["id"] not in pick_ids and (x not in low_ or last_round(at))][:RESERVE_N]      # owner 21 Dec: stands in for a picked news the writer refuses
         log(f"round {rid} (at least {top}, up to {EXTRA_MAX} more of well-watched topics): {len(items)} news to choose from ({sum(1 for x in items if x.get('leftover'))} from earlier rounds), "
             f"ranked by this page's insights")
         for i, x in enumerate(items, 1):
@@ -949,7 +1043,8 @@ def cmd_decide():
             log(f"  {'EXTRA' if x in extra else ('MUST ' if x in must else ('PICK ' if x in pick_ else '     '))} {i:2}. {s_:5.1f} [{t_} {w_:+.2f} {how_}]{' (earlier)' if x.get('leftover') else ''} {x['title'][:60]}")
         chosen = [x["id"] for x in pick_]
         assert len(pick_ids) == len(chosen)
-        how = (f"automatic: top {top} of {len(items)} by insights" + (f" + {len(extra)} more well-watched" if extra else "")
+        note_reasons(reasons_ + [(x, "bar" if x in low_ else "places") for x in rest if x["id"] not in pick_ids] + [(x, "") for x in pick_])
+        how = (f"automatic: top {top} of {len(items)} by {'score' if scored else 'insights'}" + (f" + {len(extra)} more well-watched" if extra else "")
                + (f" + {len(must)} of a must topic" if must else "") + (f" + {len(power)} power cut" if power else ""))
     if chosen is None:
         items = rank([pool[i] for i in rnd["ids"] if i in pool])
@@ -1154,6 +1249,7 @@ def mark_refused(st):
         for k in pid_forms(url):
             if k in pool and not pool[k].get("refused"):
                 pool[k]["refused"] = why
+                note_reasons([(pool[k], "writer: " + str(why))])
                 n += 1
             if rnd is not None and k in (rnd.get("written") or []) + list((rnd.get("decided") or {}).get("ids") or []):
                 rnd.setdefault("refused", {})[k] = why

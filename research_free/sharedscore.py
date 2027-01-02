@@ -67,7 +67,7 @@ def reels(hist, page, now, days=DAYS):
     return out
 
 
-def fit(rows, topic, sweeps=80):
+def fit(rows, topic, sweeps=80, lam=None):
     """rows [(headline, target)] -> {"mu", "words", "topics"}: ridge regression, one effect after another until nothing moves"""
     feats = [["w" + w for w in words(h)] + ["t" + topic(h)] for h, _ in rows]
     count = {}
@@ -86,7 +86,7 @@ def fit(rows, topic, sweeps=80):
         moved = 0.0
         for x, idx in where.items():
             old = eff[x]
-            new = (sum(left[i] for i in idx) + len(idx) * old) / (len(idx) + LAM)
+            new = (sum(left[i] for i in idx) + len(idx) * old) / (len(idx) + (lam or LAM))
             d = new - old
             if d:
                 eff[x] = new

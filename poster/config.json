@@ -382,7 +382,9 @@
   "fb_yt_note": "owner 31 Dec evening: see fb_daily_max_note_31dec - the older text here is history. owner 24 Dec: the 10 a day count every post (news + rasipalan + gold rate); only a power cut still posted after them, so no slot was kept (fb_cut_reserve 0). YouTube: 8 news 90 minutes apart + the 2 daily videos; channel_cap_24h holds normal videos only. owner 22 Dec: volume restored per page applies to INSTAGRAM only. Facebook and YouTube post at most fb_daily_max / yt_daily_max (10) a day per page, counted per IST day from the posted records (Facebook: poster/fb_posted, YouTube: poster/yt_uploaded), never more even for a power cut; the last fb_cut_reserve (4) Facebook slots are kept for power cuts (normal news stops after 6), the YouTube per_day (5) of normal news leaves the rest for power cuts and the daily videos. Power cuts go first, then the best-scored news (the existing priority order).",
   "topic_mix": {
     "on": true,
-    "drop": [],
+    "drop": [
+      "politics"
+    ],
     "day_total": 15,
     "boost": {
       "crime": 0.1,
@@ -441,7 +443,6 @@
     ],
     "day_max": 15,
     "hard_max": 15,
-    "crime_max": 3,
     "write_max": 21,
     "spacing_min": 15,
     "round_top": "0=2,4=4,8=3,12=2,16=2,20=2",
@@ -521,6 +522,10 @@
     },
     "cut_gap_min": 15,
     "cut_hold_hours": 3
+  },
+  "type_score": {
+    "on": true,
+    "note": "owner 2 Jan 2027: every kind of news has its own score, learned from this page's own views and counted new at every insights run (research_free/typescore.py; the table to read: poster/insights/type_score_<page>.md). The best score is chosen, written and posted first, 15 a day; a power cut is always 100 and first; a news below the page's bar goes to the 4 PM mail. No limit for crime news and no topic shares while this is on. false = the earlier choice (pick_score, topic_mix)."
   },
   "pick_score": {
     "engine_weight": 8,

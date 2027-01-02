@@ -707,6 +707,9 @@ def _skip_reason_base(row):
                     continue
                 if freshness.same_event(script_of(o), row["reel_script"], _EVENT_DF) and not freshness.follow_up(o, row):
                     return f"duplicate of {o.get('story_id')} (same event, other outlet)"
+    why = "" if is_manual(row) or is_power_cut(row) else told_before(row)      # owner 2 Jan 2027: one event is posted once, also when another paper tells it in other words
+    if why:
+        return "duplicate: " + why
     why = "" if same_day else freshness.stale_reason(row.get("headline_ta") or "", row.get("headline_en") or "", row.get("category") or "", row.get("published") or "")
     if why:
         return "stale: " + why
@@ -1079,15 +1082,17 @@ def is_boost_topic(row):
 
 
 def politics_hold(row):
-    """owner 21 Dec: political news is dropped (research_free/topicmix.py) - '' = fine, else why it is not posted. A news the owner started
-    or ticked by hand (is_manual / owner_ticked) still posts."""
+    """owner 21 Dec: political news is dropped (research_free/topicmix.py) - '' = fine, else why it is not posted. owner 2 Jan 2027 (Instagram blocked six such posts
+    in India): a news started or ticked by hand too, and no party's or leader's name in any headline"""
     try:
-        if is_manual(row) or owner_ticked(row):
-            return ""
         if str(ROOT / "research_free") not in sys.path:
             sys.path.insert(0, str(ROOT / "research_free"))
         import topicmix
-        return "skipped: political news is dropped (topic_mix)" if topicmix.dropped(str(row.get("headline_ta") or "")) else ""
+        head = topicmix.no_party({"headline_ta": str(row.get("headline_ta") or "")})["headline_ta"]      # as it will be posted (known_issues.repair)
+        if topicmix.dropped(head):
+            return f"skipped: political news is dropped (topic_mix{': ' + topicmix.barred(head) if topicmix.barred(head) else ''})"
+        why = topicmix.barred(head, ours=True) if topicmix.on() and "politics" in topicmix.cfg()["drop"] else ""
+        return f"skipped: the headline has {why} (topic_mix)" if why else ""
     except Exception:
         return ""
 
@@ -1302,10 +1307,11 @@ def pick_all(rows):
     over = float(po.get("overdue_h", 3))
     by_score = po.get("by_score", True) is not False
     few = bool((CONFIG.get("posting") or {}).get("gap_for_all"))
+    scored = type_score_on()      # owner 2 Jan 2027: the score of its news type decides alone (typescore.py), no topic goes before a better score
     def key(r):
         a = age_hours(r) or 0.0
         if few and by_score:      # owner 31 Dec: 15 places for ~18-20 written news - the best ones get them; an hour of waiting counts a little, what is left at 24 h is dropped
-            return (0 if is_power_cut(r) else 1, 0 if is_must_topic(r) else 1, 0, -(_plan_score(r) + float(po.get("age_weight", .02)) * a), str(r.get("story_id") or ""))
+            return (0 if is_power_cut(r) else 1, 0 if scored or is_must_topic(r) else 1, 0, -(_plan_score(r) + float(po.get("age_weight", .02)) * a), str(r.get("story_id") or ""))
         late = a >= over or not by_score      # owner 14 Dec rule kept for a news that waited: the oldest first
         return (0 if is_power_cut(r) else 1, 0 if is_must_topic(r) else 1,      # owner 13 Dec: MUST topics right after power cuts
                 0 if late else 1, -a if late else -row_score(r), str(r.get("story_id") or ""))
@@ -1336,8 +1342,19 @@ def row_score(row):
     return v
 
 
+def type_score_on():
+    """owner 2 Jan 2027: this page has a usable score per news type (research_free/typescore.py)"""
+    try:
+        if str(ROOT / "research_free") not in sys.path:
+            sys.path.insert(0, str(ROOT / "research_free"))
+        import typescore
+        return typescore.on()
+    except Exception:
+        return False
+
+
 def _plan_score(row):
-    """owner 31 Dec: the score that also chose the news for writing (learned.pick_score: all 7 pages together + useful news)"""
+    """owner 31 Dec: the score that also chose the news for writing (learned.pick_score; 2 Jan 2027: the score of its news type)"""
     k = "plan|" + str(row.get("headline_ta") or "")
     if k not in _SCORE_CACHE:
         row_score(row)      # puts research_free on the path
@@ -1366,8 +1383,9 @@ def gap_min(row, spacing):
 
 
 def goes_first(row):
-    """the news that is tried first when the gap is over: a power cut, an urgent topic, a news the owner started"""
-    return bool(is_priority_news(row) or is_manual(row))
+    """the news that is tried first when the gap is over: a power cut, an urgent topic, a news the owner started; with the score per news type (2 Jan 2027) only a
+    power cut and the owner's news, the others in the order of their score"""
+    return bool((is_power_cut(row) if type_score_on() else is_priority_news(row)) or is_manual(row))
 
 
 def is_crime_news(headline):
@@ -1381,7 +1399,7 @@ def is_crime_news(headline):
 
 
 def crime_wait(row, page, now=None):
-    """owner 31 Dec: at most news_poster.crime_max (3) crime news a day on a page - '' = may post"""
+    """'' = may post. owner 2 Jan 2027: no limit for crime news; only with news_poster.crime_max in the config at most so many a day on a page"""
     most = newsposter.settings(CONFIG).get("crime_max") if newsposter.on(CONFIG) else None
     if most is None or is_power_cut(row) or is_manual(row) or not is_crime_news(row.get("headline_ta")):
         return ""
@@ -3029,6 +3047,22 @@ def _norm_src(u):
     return re.sub(r"/amp$", "", u.replace("://l-www.", "://www.").replace("/amp/story/", "/"))
 
 
+def told_before(row, rows=None):
+    """owner 2 Jan 2027 (Salem RN-1218 / RN-1221 and RN-1232 / RN-1233 were one event each, told by two papers): '' or which news of the last two days tells the same
+    event (research_free/samenews.py). rows = [(id, row)] to compare with instead of what was posted on this page"""
+    try:
+        if str(ROOT / "research_free") not in sys.path:
+            sys.path.insert(0, str(ROOT / "research_free"))
+        import samenews
+        now = datetime.now(IST)
+        ev = lambda r: samenews.event(r.get("headline_ta"), r.get("reel_script"), r.get("source"))      # noqa: E731
+        others = [(i, ev(r), now) for i, r in rows] if rows else [x for x in samenews.posted(POSTED_DIR, PAGE, now) if x[0] != row.get("story_id")]
+        return samenews.told(ev(row), others, now)
+    except Exception as e:
+        log("same-event check skipped:", str(e)[:120])
+        return ""
+
+
 def same_source_event(a, b):
     """owner 11 Dec (Erode RN-574 / RN-575 went out 37 s apart from parallel jobs): the same source link AND the same event (a summary
     page carries several news - those stay apart)"""
@@ -3055,6 +3089,8 @@ def same_news_this_run(a, b):
     import freshness
     if not a or not b or a.get("story_id") == b.get("story_id"):
         return False
+    if not is_power_cut(a) and not is_power_cut(b) and told_before(b, [(a.get("story_id"), a)]):      # owner 2 Jan 2027: one event once
+        return True
     ha, hb = (a.get("headline_ta") or "").strip(), (b.get("headline_ta") or "").strip()
     try:
         if hasattr(freshness, "cancel_differs") and freshness.cancel_differs(ha or script_of(a) or "", hb or script_of(b) or ""):

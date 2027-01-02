@@ -329,7 +329,15 @@ def useful(text):
 
 
 def pick_score(text):
-    """31 Dec: (score, why) for WHICH news is written - the score of all 7 pages (config pick_score.shared), else this page's own engine"""
+    """(score, why) for WHICH news is written and posted first. 2 Jan 2027: the score of its news type on this page + its headline (typescore.py, as a logarithm:
+    25 points = 1); while that is off or not ready the score of all 7 pages (config pick_score.shared), else this page's own engine"""
+    try:
+        import typescore
+        r = typescore.rate(text)
+        if r:
+            return (r["order"] - 50) / typescore.PER_LOG, f"{r['kind']} {r['type']}, headline {r['head']:+d}"
+    except Exception:
+        pass
     try:
         c = json.loads((HERE.parent / "poster" / "config.json").read_text(encoding="utf-8")).get("pick_score") or {}
     except Exception:

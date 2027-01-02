@@ -283,6 +283,9 @@ def write(art, today):
     try:      # 29 Dec: the helpline also when the story only says that the person died and the ARTICLE tells it was a suicide
         import legal
         legal.add_helpline(d, art.get("title"), art.get("text"), art.get("url"))
+        legal.neutral_suicide(d)      # owner 2 Jan 2027
+        import topicmix
+        topicmix.no_party(d)      # owner 2 Jan 2027: a crime or an accident is told without the party's name
     except Exception as e:
         print("helpline not added:", str(e)[:120])
     return d, model, errs, att

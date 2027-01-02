@@ -773,6 +773,30 @@ def same_news(a, b, filed=None, days=3):
 
 
 _EVENT_DF = {}
+_TAKEN, _TAKEN_LOCK = [], __import__("threading").Lock()      # the events this run is writing or has written
+
+
+def event_told(n, title, recent):
+    """owner 2 Jan 2027 (Salem RN-1218 / RN-1221 and RN-1232 / RN-1233): '' or which news already tells this event, told by another paper in other words: what was posted
+    in the last two days, what is filed, and what another writer of this run has in hand"""
+    try:
+        import post
+        import samenews
+        now_ = datetime.datetime.now(IST)
+        news = {"t": title, "e": n.get("event") or {}}
+        filed = []
+        for r in recent:
+            d = _fr().pub_date(r.get("researched"))
+            if d and (now_.date() - d).days <= 2 and r.get("headline_ta"):
+                filed.append((r.get("story_id") or "a filed news", samenews.event(r["headline_ta"], "", r.get("source")), datetime.datetime(d.year, d.month, d.day, 12, tzinfo=IST)))
+        with _TAKEN_LOCK:
+            why = samenews.told(news, samenews.posted(post.POSTED_DIR, post.PAGE, now_) + filed + _TAKEN, now_)
+            if not why:
+                _TAKEN.append((str(title)[:40], news, now_))
+        return why
+    except Exception as e:
+        print("same-event check skipped:", str(e)[:120], flush=True)
+        return ""
 
 
 def _filed_script(r):
@@ -1848,7 +1872,8 @@ def main():
         low = "" if n.get("manual") else low_interest(art["title"], art["url"])
         if low:      # owner 31 Oct: the article's own headline (a listing title can differ) - checked before any model call
             return {"skip": "not written: " + low, "s": "notext", "log": f"skip ({area}) low interest ({low}): {art['title'][:50]}"}
-        if not (n.get("manual") and not PICK_ONLY) and topicmix.dropped(art["title"], art["text"][:220]):      # owner 21 Dec: political news is dropped, the picked links too (only a link the owner gave by hand is written)
+        if topicmix.dropped(art["title"], art["text"][:220]):
+            n["title"] = n["title"] or art["title"]      # owner 21 Dec: political news is dropped, the picked links too (only a link the owner gave by hand is written)
             return {"skip": "not written: politics (dropped)", "s": "notext", "log": f"skip ({area}) politics dropped: {art['title'][:50]}"}
         rv = "" if n.get("manual") and not PICK_ONLY else reviews.why(art["title"], art["url"], art["text"])
         if rv:      # 29 Dec: a review of a book / film / story is dropped, the picked links too (only a link the owner gave by hand is written)
@@ -1857,7 +1882,9 @@ def main():
                                        or same_news(r.get("headline_ta", ""), art["title"], r.get("researched"))
                                        or _fr().same_power_cut(r.get("headline_ta"), r.get("researched"), art["title"], art["published"]) for r in recent):      # already posted / written
             return {"skip": "already filed", "s": "dup", "log": f"skip ({area}) similar to a filed story: {art['title'][:50]}"}
-        dup = "" if n.get("manual") or lay else same_event_filed(art, recent)
+        import samenews
+        n["event"] = samenews.marks(art["title"], art["text"])      # owner 2 Jan 2027: one event once - kept beside the news in the day's list
+        dup = "" if n.get("manual") or lay else same_event_filed(art, recent) or event_told(n, art["title"], recent)
         if dup:      # 29 Oct (Namakkal RN-193 = RN-168): the same event from another outlet under another headline is not written again
             return {"skip": "already filed", "s": "dup", "log": f"skip ({area}) same event as {dup}: {art['title'][:50]}"}
         area = allnews.area_of_story(art["title"], art["text"])      # always AREA ("N"): the one Trichy 360 page
@@ -2044,9 +2071,11 @@ def main():
     NOT_ELIGIBLE = ("old", "not Trichy", "already filed", "checked earlier", "duplicate of a story filed")
     news = [n for n in news if not str(n["status"]).startswith(NOT_ELIGIBLE)]
     rows = [{"source": ", ".join(n["outlets"])[:80], "area": "Trichy district", "url": n["url"], "title": n["title"],
-             "published": n["published"][:16].replace("T", " "), "mentions": n["mentions"], "score": n["score"], "status": n["status"], "story": n["story"]} for n in news]
+             "published": n["published"][:16].replace("T", " "), "mentions": n["mentions"], "score": n["score"], "status": n["status"], "story": n["story"], "event": n.get("event")} for n in news]
     import daylist
     daylist.add(rows)      # owner 31 Dec: the 4 PM mail lists what was found and not posted
+    import typescore
+    typescore.note([dict(r, why="politics") for r in rows if "politics" in str(r["status"])])      # owner 2 Jan 2027: a link given by hand too
     try:
         import csv
         ARCHIVE.mkdir(exist_ok=True)

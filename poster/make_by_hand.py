@@ -36,8 +36,10 @@ def problems(row, article=""):
         out.append("source: the link of the paper's report is missing")
     if len(body) < 120:
         out.append("caption: the whole news is missing (only a headline is not enough)")
-    if legal.suicide_article(row["headline_ta"], body, row["source"]):
-        out.append("a suicide news is never posted")
+    if (legal.suicide_article(row["headline_ta"], body, row["source"]) or legal.suicide_article("", article)) and not legal.police_told(f"{body}\n{article}"):
+        out.append("a suicide news is posted only when the report tells of the police (a case, an information or an inquiry)")
+    if "தற்கொலை" in row["headline_ta"] and legal.neutral_suicide({"headline_ta": row["headline_ta"]})["headline_ta"] != row["headline_ta"]:
+        out.append("headline: write உயிரிழப்பு, not தற்கொலை, and never how it happened")
     d = {"tamil_headline": row["headline_ta"], "caption": row["caption"], "reel_script": body, "category": row["category"], "location": row["location"], "slides_spec": {}}
     out += pocso.problems(d, article)
     out += [f"{i}: {w}" if isinstance(w, str) else str(i) for i, w in known_issues.problems(dict(row, reel_script=body))]

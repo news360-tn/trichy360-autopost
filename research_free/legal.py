@@ -6,6 +6,8 @@
   private_phone(t)    a private mobile number in a crime / accident / death / sexual-offence / suicide story (privacy)
   suicide_method(t)   a suicide story tells HOW (method) - Press Council of India / WHO suicide-reporting guidance
   is_suicide(text) / suicide_article(title, text, url)   29 Dec: a suicide news also when the word தற்கொலை is not used
+  police_told(text) / neutral_suicide(d)   owner 2 Jan 2027: a suicide news is written only when the article tells of the police (a case, an information, an inquiry),
+                      its headline says உயிரிழப்பு
   accused_street(t)   owner 29 Dec: the home street of an ACCUSED person - only the town is told (2 Jan: accused.py) (the name of an adult accused may be)
   caption_lines(row, kind)  the legal lines the caption carries: presumption of innocence (crime), appeal note (court verdict),
                       the Tele-MANAS helpline (suicide; 14416, PIB release 10 Oct 2022)
@@ -89,6 +91,29 @@ def suicide_article(title, text="", url=""):
     if _SLUG.search(str(url or "")):
         return True
     return is_suicide(lead) and bool(DIED.search(t) or OWN_ACT.search(lead) or re.search(r"தற்கொ\S*\s+செய்து", lead))
+
+
+_POLICE = r"(?:போலீஸ|போலீச|காவல்\s*(?:நிலைய|துறை|ஆய்வாளர்|உதவி)|காவலர்|இன்ஸ்பெக்டர்|எஸ்\.?\s?ஐ\.?(?![\u0B80-\u0BFF])|டி\.?எஸ்\.?பி)"
+_CASE_WORD = r"(?:வழக்கு|விசாரணை|விசாரி|தகவல்|புகார்|உடலை|சடலத்தை|சடலம்|பிரேத|கைப்பற்றி|மீட்டு)"
+_POLICE_TOLD = re.compile(f"{_POLICE}[^.!?\n]{{0,160}}{_CASE_WORD}|{_CASE_WORD}[^.!?\n]{{0,160}}{_POLICE}")
+
+
+def police_told(text):
+    """owner 2 Jan 2027: the article itself says that the police registered a case, were informed or are inquiring - only then a suicide news is written"""
+    return bool(_POLICE_TOLD.search(re.sub(r"\s+", " ", str(text or "").replace("\u0bbe\u0bcd", "ர்")).replace("எஸ். ", "எஸ்.")))
+
+
+def neutral_suicide(d):
+    """the headline of a suicide news is neutral: 'இளம்பெண் தற்கொலை' -> 'இளம்பெண் உயிரிழப்பு'. An attempt, a case for driving somebody to it and a campaign keep the word"""
+    for k in ("tamil_headline", "headline_ta"):
+        h = str(d.get(k) or "")
+        if "தற்கொலை" not in h or re.search(r"முயற்சி|முயன்ற|தூண்டி|தடுப்பு|விழிப்புணர்வு|மிரட்டல்|கைது|வழக்கில்", h):
+            continue
+        for a, b in ((r"தற்கொலை\s*செய்து\s*கொண்டார்", "உயிரிழந்தார்"), (r"தற்கொலை\s*செய்து\s*கொண்ட", "உயிரிழந்த"), (r"தற்கொலை\s*செய்த", "உயிரிழந்த"), (r"தற்கொலையால்", "உயிரிழப்பால்"),
+                     (r"தற்கொலை", "உயிரிழப்பு")):
+            h = re.sub(a, b, h)
+        d[k] = h
+    return d
 
 
 def add_helpline(d, title="", text="", url=""):

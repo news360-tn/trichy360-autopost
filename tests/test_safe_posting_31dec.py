@@ -110,11 +110,11 @@ def test_only_the_owner_starts_again():
     assert "workflow_dispatch" in y and "schedule" not in y and "started.json" in y
 
 
-# ---------------------------------------------------------------- 15 a day, 15 minutes, 3 crime, power cut above
+# ---------------------------------------------------------------- 15 a day, 15 minutes, power cut above
 
 def test_the_numbers():
     np = CFG["news_poster"]
-    assert np["on"] is True and np["day_max"] == np["hard_max"] == np["ramp"]["max"] == 15 and np["crime_max"] == 3 and np["spacing_min"] == CFG["posting"]["spacing_min"] == CFG["posting"]["urgent_gap_min"] == CFG["time_shape"]["cut_gap_min"] == 15
+    assert np["on"] is True and np["day_max"] == np["hard_max"] == np["ramp"]["max"] == 15 and "crime_max" not in np and np["spacing_min"] == CFG["posting"]["spacing_min"] == CFG["posting"]["urgent_gap_min"] == CFG["time_shape"]["cut_gap_min"] == 15
     assert CFG["posting"]["gap_for_all"] is True
     assert (np["reel_max"] + np["poster_max"]) >= 15
     y = CFG["youtube_upload"]
@@ -195,6 +195,7 @@ def test_the_other_repositories_are_asked_again(monkeypatch):
 
 
 def test_three_crime_news_a_day(monkeypatch, tmp_path):
+    """no limit since 2 Jan 2027 (the news score decides); it is there again with news_poster.crime_max in the config"""
     monkeypatch.setenv("NEWS_POSTER", "1")
     monkeypatch.setattr(post, "POSTED_DIR", tmp_path)
     now = dt.datetime(2027, 1, 5, 12, 0, tzinfo=IST)
@@ -211,6 +212,8 @@ def test_three_crime_news_a_day(monkeypatch, tmp_path):
     posted(1)
     assert post.crime_wait(crime, "karur", now) == ""
     posted(2)
+    assert post.crime_wait(crime, "karur", now) == ""      # as the config is now
+    monkeypatch.setitem(post.CONFIG["news_poster"], "crime_max", 3)
     assert "3 crime news" in post.crime_wait(crime, "karur", now)
     assert post.crime_wait({"story_id": "RN-8", "headline_ta": "இலவச மருத்துவ முகாம்"}, "karur", now) == ""
     assert post.crime_wait(crime, "karur", now + dt.timedelta(days=1)) == ""
@@ -489,7 +492,7 @@ def test_the_day_plan_is_on_and_used(monkeypatch):
     import dayplan as D
     monkeypatch.setenv("NEWS_POSTER", "1")
     p = D.plan()
-    assert p["crime_max"] == 3 and sum(int(x.split("=")[1]) for x in p["round_top"].split(",")) == p["day_max"] and p["round_top"] == PLAN["round_top"]
+    assert "crime_max" not in p and sum(int(x.split("=")[1]) for x in p["round_top"].split(",")) == p["day_max"] and p["round_top"] == PLAN["round_top"]
     f = ROOT / "research_free" / "pick.py"
     src = (f if f.exists() else ROOT / "research_free" / "collect.py").read_text(encoding="utf-8")
     assert "dayplan.places(" in src and "dayplan.crime_left(" in src

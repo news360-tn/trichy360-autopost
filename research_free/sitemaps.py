@@ -43,6 +43,9 @@ def _fetch(url):
     return allnews._get(url, timeout=15).content.decode("utf-8", "replace")
 
 
+DROPPED = []      # owner 2 Jan 2027: the political news of our places left out in this run - the 4 PM mail shows it with a warning
+
+
 def _politics(title):
     """party news is not written (topicmix, owner 21 Dec) - not opened either"""
     try:
@@ -71,7 +74,9 @@ def items(wanted, log=None, fetch=None, limit=60):
     out = []
     for x in found:
         try:
-            if wanted(x["title"], x["url"]) and not _politics(x["title"]):
+            if wanted(x["title"], x["url"]) and _politics(x["title"]):
+                DROPPED.append(x)
+            elif wanted(x["title"], x["url"]):
                 out.append(dict(x))
         except Exception:
             continue

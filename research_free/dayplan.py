@@ -1,13 +1,13 @@
-"""31 Dec (15 posts a day, at most 3 of them crime - the same file on all 7 pages): HOW MANY news a collection round writes.
+"""31 Dec (15 posts a day - the same file on all 7 pages): HOW MANY news a collection round writes.
 
   places      the day's news follow config news_poster.round_top ("0=2,4=4,8=3,12=2,16=2,20=2" = 15 a day). A round may write what is still
               open up to its own time and one more (a draft may be refused); the news posted today and the news still waiting are counted
               (taken). So the best news of a round is out 15 minutes apart, nothing waits for hours behind older news and the evening has its
               places. Simulated with 15 minutes between posts: written to posted 15 minutes in the middle; without counting the waiting news
               the 15 places were full at 10 in the morning and the evening's news waited for the next day.
-  crime       at most crime_max (3) crime news a day are posted, so only one more than that is written (at most 2 a round). Before, EVERY crime
-              news was written on top of the round's count: a simulated Coimbatore day wrote 13 crime news of 18 and could post 5 in all.
-  must        a must topic (most views on the page) still goes first, but inside the round's count and in at most half of its places.
+  crime       owner 2 Jan 2027: no limit any more, the news score decides (typescore.py). Only with news_poster.crime_max in the config at most so many
+              crime news a day are posted and one more than that is written (at most 2 a round).
+  must        only while the news score is off: a must topic (most views on the page) goes first, inside the round's count and in at most half of its places.
 Switched on with news_poster.on + posting.gap_for_all in poster/config.json."""
 import datetime
 import json

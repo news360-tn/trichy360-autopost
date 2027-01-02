@@ -184,6 +184,15 @@ PAREN_EN = re.compile(r"\s*[(\[]\s*[A-Za-z][A-Za-z0-9 .,'&/-]*[)\]]")
 BY_CODE = ("accused_person_area", "driver_named")
 
 
+def _no_party(story):
+    """owner 2 Jan 2027: a crime or an accident is told without the party's name (topicmix.no_party)"""
+    try:
+        import topicmix
+        return topicmix.no_party(story)
+    except Exception:
+        return story
+
+
 def repair(story):
     """owner 29 Oct: an issue that CAN be fixed is fixed, not a reason to lose the news. Returns a copy with: sentences about 'the article'
     removed, a word or sentence said twice said once, card lines cut mid-phrase trimmed to whole words. What cannot be fixed (letters of
@@ -239,5 +248,5 @@ def repair(story):
                 new.append(ln)
             sl["lines"] = new or sl.get("lines")
         out["slides_spec"] = json.dumps(sp, ensure_ascii=False) if as_text else sp
-    return _accused.repair_driver(_accused.repair(_noname.repair(_norms.repair(_pocso.town_only(out)))))      # owner 31 Dec: the Press Council's norms (research_free/norms.py), then: one person named in a crime news is told in general; 2 Jan: the accused person's area and age, a driver's name (research_free/accused.py)
+    return _no_party(_accused.repair_driver(_accused.repair(_noname.repair(_norms.repair(_pocso.town_only(out))))))      # owner 31 Dec: the Press Council's norms (research_free/norms.py), then: one person named in a crime news is told in general; 2 Jan: the accused person's area and age, a driver's name (research_free/accused.py)
 

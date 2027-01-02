@@ -452,6 +452,8 @@ def main():
     try:      # owner 29 Dec: the news score learned from all 7 pages (at most every 12 hours; any fault keeps the last file)
         import sharedscore
         sharedscore.update()
+        import typescore      # owner 2 Jan 2027: the score of every news type on this page, counted new at every run
+        typescore.update()
     except Exception as e:
         print("shared news score not updated:", str(e)[:150])
     print(json.dumps(out, ensure_ascii=False)[:1500])
