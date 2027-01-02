@@ -155,6 +155,8 @@ def test_held_news_is_noted_and_not_built_again(tmp_path, monkeypatch):
     post.rule_note(row("x", story_id="RN-T4"), "duplicate of RN-1")
     now = json.loads(f.read_text(encoding="utf-8"))
     assert now["RN-T3"]["rule"] == "cruel" and not now["RN-T3"]["last"] and "RN-T4" not in now
+    post.rule_note(row("x", story_id="RN-T5", researched="17 Dec 2026, 09:00"), "known issue cruel_detail: x")      # Erode RN-830, a row of the queue since 17 Dec
+    assert "RN-T5" not in json.loads(f.read_text(encoding="utf-8"))
 
 
 def test_the_model_question_holds_only_what_two_answers_agree_on():

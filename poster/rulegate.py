@@ -404,7 +404,10 @@ def second_look(row, caption="", ask=None):
                     llm.DEADLINE[0] = before
         text = texts(row, caption)[1]
         flat = re.sub(r"\s+", " ", text)
-        for b in ((ask(ASK, "POST:\n" + text[:5000]) or {}).get("breaks") or [])[:3]:
+        began = time.time()
+        doubts = ((ask(ASK, "POST:\n" + text[:5000]) or {}).get("breaks") or [])[:3]
+        print(f"rule gate: the model read the post in {time.time() - began:.0f} s, doubts: {len(doubts)}", flush=True)
+        for b in doubts:
             rule, quote = str(b.get("rule") or ""), re.sub(r"\s+", " ", _plain(b.get("quote") or "")).strip(" .\"'")
             if rule not in _ASKED or len(quote) < 8 or quote not in flat:
                 continue
