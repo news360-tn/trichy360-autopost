@@ -48,6 +48,8 @@ def test_hl1_holds_the_whole_matter():
     art = "ஓமலூர் அருகே பஸ் மோதி 9 பேர் காயம் அடைந்தனர்."
     assert "only the subject" in said(news("ஓமலூர் அருகே பஸ் மோதி 9 பேர் காயம்", "ஓமலூர் அருகே விபத்து"), art)
     assert said(news("ஓமலூர் அருகே பஸ் மோதி 9 பேர் காயம்", "ஓமலூர் அருகே பஸ் மோதி 9 பேர் காயம்"), art) == ""
+    long = "காடையாம்பட்டி அருகே சொகுசு கார் விபத்து"      # first round after the push: long enough, but who was hurt stood only in hl2
+    assert "only the subject" in said(news("காடையாம்பட்டி அருகே கார் விபத்து: 4 பேர் காயம்", long, "4 பேர் காயம்"), art)
 
 
 def test_how_many_people_only_when_the_article_gives_it():
@@ -155,6 +157,9 @@ def test_the_vehicle_of_the_news_is_in_the_cover_request():
     d = news("ஓமலூர் அருகே லாரி மோதி மின்கம்பம் சாய்ந்தது", "ஓமலூர் அருகே லாரி மோதி சாய்ந்த மின்கம்பம்")
     assert "the lorry" in hooktext.picture("A broken electric pole lies on a village road.", d)
     assert hooktext.picture("A lorry stands beside a broken electric pole.", d) == ""
+    town = news("ஓமலூரில் புதிய குடிநீர் திட்டம் தொடக்கம்", "ஓமலூரில் புதிய குடிநீர் திட்டம் தொடக்கம்")
+    assert "never a meeting" in hooktext.picture("Officials stand around a table in the town.", town)
+    assert hooktext.picture("Police officers stand behind a wooden table with seized bottles.", town) == ""
 
 
 def test_the_writer_is_told():

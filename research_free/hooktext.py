@@ -28,7 +28,7 @@ MEETING = re.compile(r"(?:குறைதீர்|குறைதீர்க�
                      r"ஆலோசனை|ஆய்வு|ஆய்வுக்|நிர்வாகிகள்|செயற்குழு|பொதுக்குழு|பேரவை|சங்க|கிராம\s*சபை|கிராமசபை)\s*(?:நாள்\s*)?கூட்டம்\s*(?:நடைபெற்றது|நடந்தது|நடத்தப்பட்டது)?\s*(?:$|[:,-])")
 AHEAD = re.compile(r"நாளை|நாளைய|நடைபெற\s*(?:உள்ள|இருக்)|நடைபெறும்|நடக்கும்|நடக்கிறது|நடைபெறுகிறது|அறிவிப்பு")
 HALL = re.compile(r"\b(?:meeting|conference|council|assembly|seminar)\s+(?:hall|room|table|chamber)\b|\bauditorium\b|\bpodium\b|\bdais\b|"
-                  r"\b(?:on|decorated|large|main)\s+(?:a\s+|the\s+)?stage\b|\blong\s+(?:wooden\s+)?table\b|\bseated\s+(?:around|at)\b|\bsitting\s+around\b", re.I)
+                  r"\b(?:on|decorated|large|main)\s+(?:a\s+|the\s+)?stage\b|\blong\s+(?:wooden\s+)?table\b|\b(?:around|at)\s+(?:a|the)\s+(?:\w+\s+)?table\b|\bseated\s+(?:around|at)\b|\bsitting\s+around\b", re.I)
 VEHICLES = ((r"லாரி|டிப்பர்", r"lorry|truck|tipper", "the lorry"), (r"பஸ்|பேருந்து", r"\bbus(?:es)?\b", "the bus"),
             (r"(?<![஀-௿])கார்(?![஀-௿])|காரில்|கார்கள்|காரை|கார்\s", r"\bcars?\b|\bSUV\b|sedan|hatchback", "the car"), (r"ஆட்டோ", r"auto[- ]?rickshaw|\bauto\b", "the autorickshaw"),
             (r"பைக்|மொபட்|மொபெட்|ஸ்கூட்டர்|இருசக்கர|டூவீலர்", r"bike|motorcycle|two[- ]wheeler|scooter|moped", "the motorcycle"), (r"(?<![஀-௿])வேன்", r"\bvan\b", "the van"),
@@ -175,11 +175,12 @@ def matter_problem(d, article):
 
 
 def whole_problem(d):
-    """hl1 of 2-3 words (or 4 very short ones) is only the subject"""
+    """hl1 of 2-4 short words is only the subject"""
     hl1 = _lines(d)[1]
     w = hl1.split()
-    if hl1 and ((len(w) <= 3 and len(hl1) <= 30) or (len(w) == 4 and len(hl1) <= 27)):
-        return (f"hl1 '{hl1}' is only the subject ({len(w)} words); tell the whole matter in 5-6 short words, at most 40 characters: the place of "
+    bare = bool(re.search(r"விபத்து\s*$", hl1)) and not re.search(r"\d", hl1)      # 'X அருகே கார் விபத்து': who was hurt is the news
+    if hl1 and ((len(w) <= 4 and len(hl1) <= 30) or bare):
+        return (f"hl1 '{hl1}' is only the subject; tell the whole matter in 5-6 short words, at most 40 characters: the place of "
                 "the event + who or what + what exactly happened, only as the article says it (not 'X அருகே பஸ் விபத்து' but 'X அருகே பஸ் மோதி 9 பேர் காயம்')")
     return ""
 
