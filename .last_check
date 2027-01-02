@@ -1,8 +1,21 @@
-16:37:31 SKIP RN-806 not this district's news (its place is in another district: சென்னை)
-16:37:31 SKIP RN-815 not this district's news (its place is in another district: சென்னை)
-16:37:31 story catch-up off (test run or post_stories false)
-16:37:32   youtube upload: trichy: waits (5 uploads in the last 24 hours - this channel's YouTube allowance (5); the next one fits after 18:02 IST)
-16:37:32 2 stories in the queue, ready to post: 0
-16:37:32   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
-16:37:32    RN-806 review= 'Auto' images= 292 spec= 523 pages= ['trichy'] links= '' '' age_h= 19.9 ready= False set_started= True
-16:37:32    RN-815 review= 'Auto' images= 98 spec= 665 pages= ['trichy'] links= '' '' age_h= 10.9 ready= False set_started= True
+picture library: the private copy is used
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
+opening check: th_road_3.jpg 35, th_road_1.jpg 35, th_road_2.jpg 35, th_road_4.jpg 45
+image match: True The illustration depicts a highway with red safety lines, matching the news story about protective alert lines on a high
+16:38:44 automatic images queued: RN-822 1
+image match: True The illustration depicts an airplane at an airport terminal, which directly fits the news story about airport operations
+16:38:49 automatic images queued: RN-823 1
+16:38:53 SKIP RN-806 not this district's news (its place is in another district: சென்னை)
+16:38:53 SKIP RN-815 not this district's news (its place is in another district: சென்னை)
+16:38:53 story catch-up off (test run or post_stories false)
+16:38:54   youtube upload: trichy: waits (5 uploads in the last 24 hours - this channel's YouTube allowance (5); the next one fits after 18:02 IST)
+16:38:54 4 stories in the queue, ready to post: 2
+16:38:54   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
+16:38:54    RN-806 review= 'Auto' images= 292 spec= 523 pages= ['trichy'] links= '' '' age_h= 20.0 ready= False set_started= True
+16:38:54    RN-815 review= 'Auto' images= 98 spec= 665 pages= ['trichy'] links= '' '' age_h= 11.0 ready= False set_started= True
+16:38:54    RN-822 review= 'Auto' images= 98 spec= 770 pages= ['trichy'] links= '' '' age_h= 0.0 ready= True set_started= True
+16:38:54    RN-823 review= 'Auto' images= 98 spec= 914 pages= ['trichy'] links= '' '' age_h= 0.0 ready= True set_started= True
+16:38:56 publishing quota trichy: 17/50
+16:38:57 instagram duplicate check trichy: 50 recent posts read
+16:38:57    RN-822 waits for the 15-minute gap after the last post on ['trichy']
+16:38:57 prebuilding ahead of the set start: ['RN-822']
