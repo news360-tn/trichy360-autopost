@@ -1,6 +1,6 @@
 # News score: ranipet
 
-Updated 2027-01-02T17:05 (UTC). Learned from 30 posts of this page. Usual views of a news here: 561.
+Updated 2027-01-02T19:03 (UTC). Learned from 30 posts of this page. Usual views of a news here: 561.
 The score comes only from the views of this page's own posts (research_free/typescore.py). The 15 highest scores of a day are posted; no kind of news has a fixed number of places.
 A news needs 30 points to be posted by itself; in the last round of the day the next best ones fill the places that are still free, the others go to the 4 PM mail.
 Hot now = the posts of the last 3 days beside the usual views at the same age: points added or taken at once, they fade by themselves.
@@ -9,7 +9,7 @@ Political news is scored too, but never posted by itself (Instagram may block it
 | Rank | News type | Score | Times the usual views | Hot now | A week ago | Typical views | Posts here | Decided by this page's own posts |
 |---:|---|---:|---:|---|---:|---:|---:|---:|
 | 1 | மின்தடை | 100 | 2.0 |  |  | 1,135 | 0 | fixed |
-| 2 | லாரி, வேன் விபத்து | 78 | 3.1 |  |  | 1,737 | 3 | 75 % |
+| 2 | லாரி, வேன் விபத்து | 78 | 3.1 |  |  | 1,736 | 3 | 75 % |
 | 3 | பிற செய்தி | 56 | 1.3 |  |  | 717 | 3 | 64 % |
 
 Start values: fewer than 3 posts of the type on this page, so it takes the score of its group here until the page has its own posts.
