@@ -145,6 +145,15 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2027-01-02 | `b1ae1a5` | LINK line asks only for a comment |
+| 2027-01-02 | `b2ea2ff` | powercut: notices written |
+| 2027-01-02 | `f167f18` | stories shared / Instagram pause |
+| 2027-01-02 | `7e5b6f9` | autofix: corrected held news |
+| 2027-01-02 | `8b1ae9d` | stories shared / Instagram pause |
+| 2027-01-02 | `698c181` | powercut: notices written |
+| 2027-01-02 | `afc69a4` | link messages |
+| 2027-01-02 | `dbbb154` | posted RN-822 |
+| 2027-01-02 | `e67714f` | autofix: corrected held news |
 | 2027-01-02 | `c63ce70` | Crime told as an allegation until a court decides; the first sentence ends with the event; how-to columns are no news; every news in the 4 PM mail has its reason |
 | 2027-01-02 | `a6c6f0a` | powercut: notices written |
 | 2027-01-02 | `9e6f96d` | link messages |
@@ -166,13 +175,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2027-01-02 | `a6732d5` | pick: written and posted |
 | 2027-01-02 | `26e7030` | pick: picked news saved |
 | 2027-01-02 | `ede246b` | pick: picked news saved |
-| 2027-01-02 | `250b416` | pick: list sent |
-| 2027-01-02 | `a703f92` | A village whose name ends in the name of another town is no other district (Karur RN-910) |
-| 2027-01-02 | `34c7495` | powercut: notices written |
-| 2027-01-02 | `397efef` | autofix: corrected held news |
-| 2027-01-02 | `271c539` | News score: the type is decided by what happened, few posts do not take the top, useful news has a fair chance; politics rule corrected |
-| 2027-01-02 | `707e9f4` | Project notes: the fixes of the review of 2 January |
-| 2027-01-02 | `8da7301` | Child check: the older, stricter messages come first; tests follow the new rules |
-| 2027-01-02 | `a440a30` | Fixes after the review of 2 January: no sensitive news without a judged answer, the home of an accused person only by town, pick offers only what will be posted |
-| 2027-01-02 | `b5d8f12` | powercut: notices written |
 <!-- recent-changes:end -->
