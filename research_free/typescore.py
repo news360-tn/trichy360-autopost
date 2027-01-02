@@ -571,6 +571,9 @@ def wider(main, hist, now, get):
 
 def _fetch(repo):
     import requests
+    from sys import path as _path      # noqa: E402
+    _path.append(str(ROOT / "poster"))
+    import safeerr      # noqa: E402,F401 - errors without the token (public logs)
     r = requests.get(RAW.format(repo), timeout=40)
     r.raise_for_status()
     return r.json()
