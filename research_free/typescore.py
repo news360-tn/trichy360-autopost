@@ -121,7 +121,7 @@ KINDS = [
  ("bike_accident", "accident_road", "பைக் விபத்து", (_BIKE, _CRASH + "|" + _DEAD + r"|காயம்|படுகாய|விழுந்த"), None),
  ("car_accident", "accident_road", "கார், ஆட்டோ விபத்து", (_CAR, _CRASH + "|" + _DEAD + r"|காயம்|படுகாய"), None),
  ("road_death", "accident_road", "சாலை விபத்தில் உயிரிழப்பு", (r"விபத்த|மோதி|மோதிய|மோதல்|வாகனம்", _DEAD), r"தீ\s?விபத்த|பட்டாசு|எரிந்து"),
- ("fire", "accident_other", "தீ விபத்து", (r"தீ\s?விபத்த|தீப்பிடி|தீப்பற்றி|தீயில்|எரிந்து|~தீ\s|கருகி|சிலிண்டர்|தீக்கிரை|பற்றி\s?எரி",), r"தீ\s?தடுப்பு|தீ\s?பாதுகாப்பு|ஒத்திகை"),
+ ("fire", "accident_other", "தீ விபத்து", (r"தீ\s?விபத்த|தீப்பிடி|தீப்பற்றி|தீயில்|எரிந்து|~தீ\s|கருகி|சிலிண்டர்|தீக்கிரை|பற்றி\s?எரி",), r"தீ\s?தடுப்பு|தீ\s?பாதுகாப்பு|ஒத்திகை|சிலிண்டர்[^,.!?;:]{0,12}விலை|விலை[^,.!?;:]{0,12}சிலிண்டர்"),
  ("explosion", "accident_other", "வெடிவிபத்து, பட்டாசு", (r"வெடித்து|வெடி\s?விபத்த|வெடிவிபத்த|பட்டாசு\s?(?:ஆலை|குடோன்|விபத்த|வெடி)|நாட்டு\s?வெடி",), None),
  ("collapse", "accident_other", "கட்டடம், சுவர் இடிவு", (r"இடிந்து|இடிந்த|சரிந்து|மண்\s?சரிவு|நிலச்சரிவு|மரம்\s?(?:விழுந்|முறிந்)|சாய்ந்து",), None),
  ("road_accident", "accident_road", "சாலை விபத்து, காயம்", (r"விபத்த",), r"இல்லா|தடுக்க|தவிர்க்க|விழிப்புணர்வு|அபாயம்|கோரிக்கை|காப்பீடு|தடுப்பு|நிவாரண"),
@@ -237,8 +237,8 @@ def name(k, more=()):
 
 
 def words(t):
-    """6-letter stems of the Tamil words, once each (as sharedscore.words)"""
-    return sorted({w[:6] for w in re.findall(r"[\u0b80-\u0bff]{3,}", norm(t))})
+    """6-letter stems of the Tamil words, once each (as sharedscore.words); a cake or a ribbon that is cut is no stabbing"""
+    return sorted({w[:6] for w in re.findall(r"[\u0b80-\u0bff]{3,}", re.sub(r"(கேக்|ரிப்பன்)\s?வெட்[\u0b80-\u0bff]*", r"\1", norm(t)))})
 
 
 # ---------------------------------------------------------------- learning

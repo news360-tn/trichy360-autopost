@@ -54,6 +54,7 @@ def rank_of(d, k):
     ("ஏரியில் மூழ்கி 2 பேர் பலி", "drowning"), ("லாரி மோதி தொழிலாளி உயிரிழப்பு", "truck_accident"), ("மனைவியைக் கொன்ற கணவர் கைது", "family_murder"),
     ("முன்விரோதத்தில் இளைஞர் கொலை", "murder"), ("கிணற்றில் ஆண் சடலம் மீட்பு", "drowning"), ("நாளை மின்தடை செய்யப்படும் பகுதிகள்", "power_cut"),
     ("கனமழை: பள்ளிகளுக்கு நாளை விடுமுறை", "school_holiday"), ("தனியார் வேலைவாய்ப்பு முகாம் நாளை நடக்கிறது", "job_fair"),
+    ("2027 ஜனவரி மாதத்திற்கான காஸ் சிலிண்டர் விலையில் மாற்றம் செய்யப்படவில்லை", "market_price"), ("காஸ் சிலிண்டர் வெடித்து வீடு சேதம்", "fire"),
     ("டூவீலரில் இருந்து விழுந்த வாலிபர் பலி", "bike_accident"), ("தந்தையை வெட்டிய மகன் மீது வழக்கு", "attempt_murder"), ("அதிகாலையில் கேக் வெட்டி புத்தாண்டு கொண்டாட்டம்", "festival_trade")])
 def test_a_headline_gets_a_fine_type(head, kind):
     assert ts.kind(head) == kind
@@ -506,3 +507,7 @@ def test_the_insights_run_saves_the_table():
     src = (ROOT / "poster" / "insights.py").read_text(encoding="utf-8")
     assert "typescore.update()" in src and os.environ.get("SHARED_SCORE_OFF") == "1"      # the tests never download or write the real file
     assert ts.update(NOW) is False
+
+
+def test_a_cake_that_is_cut_is_no_stabbing():
+    assert "வெட்டி" not in ts.words("அதிகாலையில் கேக் வெட்டிய எஸ்.பி.,") and "வெட்டி" in ts.words("தந்தையை வெட்டிய மகன் மீது வழக்கு")
