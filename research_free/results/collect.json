@@ -3,175 +3,101 @@
   "earlier stories still waiting for images: []",
   "instagram check: 46 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
-  "manual link added: https://www.maalaimalar.com/news/tamilnadu/vande-bharat-special-train-passing-through-tambaram-trichy-and-dindigul",
-  "manual link added: https://tamil.abplive.com/news/trichy/nabard-projects-rs-437-crore-credit-potential-for-trichy-district-over-agriculture-and-allied-activities-283170",
-  "manual link added: https://www.dailythanthi.com/devotional/margazhi-pavai-nonbu-day-17-at-the-andal-shrine-in-srirangam",
+  "manual link added (reserve): https://www.dinamalar.com/news/kalvimalar-news/college-women-train-at-livestock-research-center/84972",
+  "manual link added (reserve): https://www.hindutamil.in/news/tamilnadu/red-warning-lines-in-areas-frequented-by-slender-lorises-along-the-trichy-dindigul-national-highway",
+  "manual link added: https://www.polimernews.com/districtnews/ceiling-plaster-falls-off-at-musiri-bus-stand-12979425",
   "candidate filter: collected=3",
-  "to write: 3 Trichy district candidates (max 3 stories)",
-  "round: top 3 of 3 candidates",
+  "to write: 3 Trichy district candidates (max 1 stories)",
+  "round: top 1 of 3 candidates",
   "candidates waiting: 3 Trichy; time left 79 min",
-  "try (N) manual=True: https://www.dailythanthi.com/devotional/margazhi-pavai-nonbu",
-  "try (N) manual=True: https://tamil.abplive.com/news/trichy/nabard-projects-rs-437",
-  "try (N) manual=True: https://www.maalaimalar.com/news/tamilnadu/vande-bharat-spec",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
+  "try (N) manual=True: https://www.polimernews.com/districtnews/ceiling-plaster-fal",
+  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})",
   "posting job started at once",
-  "NOT filed (N) ஸ்ரீரங்கம் ஆண்டாள் சன்னதியில் மார்கழி பாவை நோன்பு : stale: announced date 01 Jan has passed",
-  "auto images: 0 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})",
-  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 2}, time left 78 min",
-  "filed: 2 Trichy district stories (target 3), reels only",
+  "candidate loop ended: left 2, tried={'N': 1}, done={'N': 1}, time left 75 min",
+  "filed: 1 Trichy district stories (target 1), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":2,\"updated\":1}"
+  "All News sheet: {\"ok\":true,\"added\":3,\"updated\":0}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.6-flash",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.6-flash",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.6-flash",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.5-flash",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.5-flash",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
-  "ok gemini/gemini-3-flash-preview (9s)",
-  "ok gemini/gemini-3-flash-preview (9s)",
-  "ok gemini/gemini-3.1-flash-lite (1s)",
-  "ok gemini/gemini-3.1-flash-lite (1s)",
-  "ok gemini/gemini-3.1-flash-lite (0s)",
-  "ok gemini/gemini-3.1-flash-lite (1s)",
-  "ok gemini/gemini-3.1-flash-lite (0s)",
-  "ok gemini/gemini-3.1-flash-lite (2s)",
-  "ok gemini/gemini-3.1-flash-lite (1s)",
-  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
-  "dead for this round: gemini/gemini-3-flash-preview",
-  "ok gemini/gemini-3.1-flash-lite (1s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "no connection to gemini/gemini-3.6-flash after 3 tries - skipped for 3 min",
+  "fail gemini/gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
   "switching away from gemini/gemini-3.5-flash for 3 min",
+  "ok gemini/gemini-3-flash-preview (10s)",
+  "ok gemini/gemini-3.1-flash-lite (1s)",
+  "ok gemini/gemini-3.1-flash-lite (0s)",
+  "ok gemini/gemini-3.1-flash-lite (1s)",
+  "ok gemini/gemini-3.1-flash-lite (0s)",
   "ok gemini/gemini-3-flash-preview (5s)",
-  "ok gemini/gemini-3.1-flash-lite (2s)",
-  "ok gemini/gemini-3.1-flash-lite (1s)",
-  "ok gemini/gemini-3.1-flash-lite (1s)",
-  "ok gemini/gemini-3.1-flash-lite (2s)",
-  "ok gemini/gemini-3.1-flash-lite (2s)"
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite"
  ],
  "stories": [
   {
-   "tamil_headline": "திருச்சியில் நின்று செல்லும் வந்தே பாரத் சிறப்பு ரயில்: நாளை (ஜனவரி 3) சென்னை - மதுரை இடையே இயக்கம்",
-   "english_headline": "Vande Bharat special train between Chennai Egmore and Madurai via Trichy tomorrow (Jan 3) for New Year rush",
-   "category": "Roads & Transport",
-   "location": "Trichy Junction, Trichy district",
-   "importance": "High",
-   "scope": "district",
+   "tamil_headline": "முசிறி பேருந்து நிலையத்தில் மேற்கூரை சிமெண்ட் பூச்சு பெயர்ந்து விழுந்தது",
+   "english_headline": "Ceiling plaster collapses at Musiri bus stand in Trichy district",
+   "category": "Civic Issues",
+   "location": "Musiri, Trichy",
+   "importance": "Medium",
+   "scope": "local",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "சிறப்பு ரயில்",
-    "loc": "திருச்சி",
-    "hl1": "திருச்சியில் வந்தே பாரத் சிறப்பு ரயில்",
-    "hl2": "நாளை (ஜனவரி 3) இயக்கம்",
+    "cat": "கட்டிட விபத்து",
+    "loc": "முசிறி",
+    "hl1": "முசிறி பேருந்து நிலையத்தில் மேற்கூரை சரிவு",
+    "hl2": "சிமெண்ட் பூச்சு இடிந்து விழுந்தது",
     "slides": [
      {
-      "title": "எப்போது?",
+      "title": "என்ன நடந்தது?",
       "lines": [
-       "சென்னை - மதுரை <b>வந்தே பாரத்</b> சிறப்பு ரயில்",
-       "நாளை <b>ஜனவரி 3</b>-ம் தேதி இயக்கப்படுகிறது",
-       "கிறிஸ்துமஸ், புத்தாண்டு கூட்ட நெரிசலை குறைக்க ஏற்பாடு"
+       "முசிறி பேருந்து நிலையத்தில் மேற்கூரை சிமெண்ட் பூச்சு",
+       "திடீரென பெயர்ந்து விழுந்து விபத்து"
       ]
      },
      {
-      "title": "ரயில் நேரம்",
+      "title": "கட்டிட விவரம்",
       "lines": [
-       "எழும்பூரில் காலை <b>5:30</b>-க்கு புறப்பட்டு",
-       "மதுரையில் மாலை <b>4:00</b>-க்கு புறப்பட்டு"
+       "20 ஆண்டுகளுக்கு முன் கட்டப்பட்ட கட்டிடம்",
+       "சமீபத்தில் பல லட்சம் செலவில் சீரமைப்பு"
       ]
      },
      {
-      "title": "முக்கிய விவரம்",
+      "title": "பாதிப்பு இல்லை",
       "lines": [
-       "தாம்பரம், <b>திருச்சி</b>, திண்டுக்கல் நிலையங்களில் நின்று செல்லும்",
-       "இந்த சிறப்பு ரயிலில் <b>8 பெட்டிகள்</b> இணைக்கப்பட்டிருக்கும்"
+       "அதிகாலை நேரத்தில் விழுந்ததால் பயணிகள் தப்பினர்",
+       "யாருக்கும் காயம் ஏற்படவில்லை"
+      ]
+     },
+     {
+      "title": "கோரிக்கை",
+      "lines": [
+       "நகராட்சி நிர்வாகம் நடவடிக்கை எடுக்க வலியுறுத்தல்",
+       "பொதுமக்கள் புகார்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "சென்னை - மதுரை இடையே வந்தே பாரத் சிறப்பு ரயில் ஜனவரி 3-ல் இயக்கப்படுகிறது. கிறிஸ்துமஸ் மற்றும் புத்தாண்டு கூட்ட நெரிசலைக் குறைக்க இந்த ஏற்பாடு செய்யப்பட்டுள்ளது. ஜனவரி 3ஆம் தேதி அதிகாலை 5:30 மணிக்கு எழும்பூரில் இருந்து புறப்படும் ரயில், பகல் 11:50 மணிக்கு மதுரை சென்றடையும். மறுமார்க்கத்தில் மதுரையில் இருந்து மாலை 4 மணிக்கு புறப்பட்டு இரவு 10:30 மணிக்கு எழும்பூர் வந்தடையும். தாம்பரம், திருச்சி, திண்டுக்கல் வழியாக 8 பெட்டிகளுடன் இந்த ரயில் இயக்கப்படும். தினமும் அந்தச் சாலையில் பயணிப்பவர்களுக்கு இதை முன்கூட்டியே அனுப்புங்கள். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚆 திருச்சியில் நின்று செல்லும் வந்தே பாரத் சிறப்பு ரயில்: நாளை (ஜனவரி 3) இயக்கம்\n🗓️ நாள்: ஜனவரி 3 (நாளை)\n📍 வழித்தடம்: தாம்பரம், திருச்சி, திண்டுக்கல் வழியாகச் செல்லும்.\n🕘 நேரம் (எழும்பூர் - மதுரை):\n🕘 நேரம் (மதுரை - எழும்பூர்):\n📢 தினமும் அந்தச் சாலையில் பயணிப்பவர்களுக்கு இதை முன்கூட்டியே அனுப்புங்கள்.\n\n📰 முழு விவரம்:\nகிறிஸ்துமஸ் மற்றும் புத்தாண்டு விடுமுறை முடிந்து ஊர் திரும்புபவர்களின் வசதிக்காகச் சென்னை எழும்பூர் - மதுரை இடையே வந்தே பாரத் சிறப்பு ரயில் இயக்கப்படுகிறது. கூட்ட நெரிசலைக் குறைக்க 8 பெட்டிகளுடன் இந்த ரயில் இயக்கப்பட உள்ளது. இந்த ரயில் தாம்பரம், திருச்சி, திண்டுக்கல் ஆகிய நிலையங்களில் நின்று செல்லும்.\n\nபுறப்பாடு: காலை 5:30 மணி\nவருகை: பகல் 11:50 மணி\nபுறப்பாடு: மாலை 4:00 மணி\nவருகை: இரவு 10:30 மணி\nபயணிகள் கூட்ட நெரிசலைத் தவிர்க்க இந்தச் சிறப்பு ரயிலைப் பயன்படுத்திக் கொள்ளலாம்.\nChennai to Madurai Vande Bharat special train via Trichy | Trichy news\n📍 திருச்சி ரயில் நிலையம் | ஜனவரி 2, 2027\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #வந்தேபாரத் #TrichyNews #திருச்சி",
-   "prompts": "A Vande Bharat special train with its signature white and blue aerodynamic nose stands stationary at the Trichy Junction platform, ready for departure. The train features 8 coaches, with the sleek, modern design contrasting against the historic railway station architecture. The scene is captured in the early morning light, with the platform mostly empty to emphasize the train's presence. The colours are vivid, highlighting the metallic blue and white paint of the train against the warm, earthy tones of the station pillars. The image is a professional DSLR shot, eye-level, focusing on the front engine of the train positioned centrally in the frame. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up detail shot focuses on the modern, automatic sliding doors and the sleek window panel of one of the 8 coaches of the Vande Bharat train. The reflection of the station's overhead metal roof and the morning sky is visible on the polished glass, emphasizing the train's high-speed, modern aesthetic. The background shows a blurred view of the railway platform tracks. The lighting is crisp and bright, showcasing the clean, high-tech finish of the train's exterior. The shot is taken at eye level, with the coach side filling the frame to highlight the train's specialized design for the New Year rush. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle shot captures the entire Vande Bharat train as it rests at the Trichy Junction platform, showing the scale of the 8-coach rake. The platform is seen from a distance, with the iconic railway station building in the background, providing a sense of place within Trichy. A few passengers are seen from behind, walking towards the coaches, maintaining a respectful and orderly atmosphere. The morning sun casts long, soft shadows across the tracks, creating a calm and efficient mood. The image uses a 35mm lens to capture the full length of the train, ensuring the station environment and the train are both clearly visible. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.maalaimalar.com/news/tamilnadu/vande-bharat-special-train-passing-through-tambaram-trichy-and-dindigul",
-   "published": "2027-01-02T06:35:40Z",
-   "verification": "DRAFT (gemini/gemini-3-flash-preview + repair gemini/gemini-3.1-flash-lite) - NOT CLEAN, held from posting - problems: reel_script sentence 1 (heard in the first 3 seconds) must name the place 'திருச்சி' and the news itself, e.g. 'திருச்சி-இல் ... 3 பேர் கைது.' - viewers decide in 3 seconds whether the news is about their area",
-   "note": "free-model draft gemini/gemini-3-flash-preview + repair gemini/gemini-3.1-flash-lite, 1 attempt(s), 1 validator problem(s)",
+   "reel_script": "முசிறி பேருந்து நிலையத்தில் மேற்கூரை சிமெண்ட் பூச்சு பெயர்ந்து விழுந்தது. 20 ஆண்டுகளுக்கு முன் கட்டப்பட்ட இந்த பேருந்து நிலையத்தில், பல லட்சம் ரூபாய் செலவில் சமீபத்தில் சீரமைப்புப் பணிகள் நடந்தன. அதிகாலை நேரத்தில் மேற்கூரை இடிந்து விழுந்ததால் பயணிகள் யாருக்கும் காயம் ஏற்படவில்லை. இதுபோன்ற சம்பவங்கள் அடிக்கடி நடப்பதாகப் பொதுமக்கள் புகார் தெரிவித்துள்ளனர். நகராட்சி நிர்வாகம் உடனடியாக நடவடிக்கை எடுக்க வேண்டும் என்று மக்கள் கோரிக்கை விடுத்துள்ளனர். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 முசிறி பேருந்து நிலையத்தில் மேற்கூரை சிமெண்ட் பூச்சு பெயர்ந்து விழுந்தது\n📍 இடம்: முசிறி பேருந்து நிலையம், திருச்சி\n🗓️ நாள்: ஜனவரி 2, 2027\n🕘 நேரம்: அதிகாலை\n⚠️ நிலைமை: பயணிகள் காயமின்றி உயிர் தப்பினர்\n\n📰 முழு விவரம்:\nதிருச்சி மாவட்டம் முசிறியில் உள்ள பேருந்து நிலையத்தில் ஜனவரி 2 அதிகாலை நேரத்தில் மேற்கூரையின் சிமெண்ட் பூச்சு திடீரென இடிந்து விழுந்தது. 20 ஆண்டுகளுக்கு முன்பு கட்டப்பட்ட இந்த பேருந்து நிலையத்தில், சமீபத்தில் பல லட்சம் ரூபாய் செலவில் சீரமைப்புப் பணிகள் மேற்கொள்ளப்பட்டன. சீரமைப்புப் பணிகள் முடிந்த சில காலத்திலேயே பூச்சு பெயர்ந்து விழுந்தது மக்களிடையே அதிர்ச்சியை ஏற்படுத்தியுள்ளது. அதிகாலை நேரத்தில் பயணிகள் நடமாட்டம் இல்லாததால் யாருக்கும் காயம் ஏற்படவில்லை. நகராட்சி நிர்வாகம் உரிய நடவடிக்கை எடுக்க வேண்டும் என மக்கள் கோரிக்கை விடுத்துள்ளனர்.\n\nMusiri bus stand ceiling plaster collapse | Trichy news\n📍 Musiri, Trichy | 02 January 2027\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #Musiri #CivicIssues #TrichyNews",
+   "prompts": "A large green-and-yellow TNSTC town bus is parked at the Musiri bus stand, positioned prominently in the foreground. Above the bus, a significant patch of the concrete ceiling shows where the cement plaster has peeled away, exposing the rough grey underside of the structure. The bus stand features weathered pillars and a functional architectural style typical of a 20-year-old government building. A few passengers in casual shirts and dhotis are seen from behind, standing at a safe distance from the affected area. The morning sun casts long shadows across the platform, highlighting the texture of the damaged ceiling. The mood is one of concern but calm, with vivid natural lighting and crisp details on the bus and the building's texture. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA detailed close-up shot focuses on the floor of the Musiri bus stand where large, jagged chunks of grey cement plaster and debris lie scattered across the dusty stone tiles. In the background, the blurred legs of a few commuters walking past are visible from a distance. The focus is sharp on the texture of the fallen debris, showing the thickness of the plaster that came off. The lighting is bright and clear, coming from the open side of the bus stand, creating high contrast between the debris and the floor. The colors are muted greys of the cement against the earthy tones of the bus stand floor, captured with a professional DSLR for a realistic and informative look at the civic issue. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle shot of the Musiri bus stand building shows the entire section where the ceiling collapse occurred. The structure is a two-storey concrete block with several bus bays. A few TNSTC buses are parked in their respective slots. From this distance, the dark patch on the ceiling where the plaster fell is clearly visible against the lighter painted surface of the rest of the roof. A few corporation workers in high-visibility vests are seen from behind, inspecting the area. The sky is a clear deep blue with the bright morning sun illuminating the entire scene. The composition is balanced, with the bus stand building filling the frame, showing the scale of the facility and the specific location of the maintenance failure. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.polimernews.com/districtnews/ceiling-plaster-falls-off-at-musiri-bus-stand-12979425",
+   "published": "2027-01-02T14:40:06+05:30",
+   "verification": "DRAFT (gemini/gemini-3-flash-preview + repair gemini/gemini-3.1-flash-lite) - fact-check: no problems found",
+   "note": "free-model draft gemini/gemini-3-flash-preview + repair gemini/gemini-3.1-flash-lite, 1 attempt(s), 0 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20270102/60f0a7be1c242b7b.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20270102/c6e9e621a90d1a1b.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20270102/c7ee5c82570d50ea.jpg#ai"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20270102/ffc79f5cdf9dc8c0.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20270102/0aff6aace34ff1fa.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/trichy360/20270102/de236925eb0fef99.jpg#ai"
    ]
-  },
-  {
-   "tamil_headline": "திருச்சி: விவசாயம், சிறு தொழில்களுக்கு ரூ.437 கோடி கடன் இலக்கு - 28% உயர்வு",
-   "english_headline": "Trichy district priority sector loan target increased to Rs 437 crore for 2027-28",
-   "category": "Government & Services",
-   "location": "Trichy district",
-   "importance": "High",
-   "scope": "district",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "கடன் இலக்கு",
-    "loc": "திருச்சி",
-    "hl1": "திருச்சிக்கு ரூ.437 கோடி கடன் இலக்கு",
-    "hl2": "விவசாயம், சிறு தொழில்களுக்கு",
-    "slides": [
-     {
-      "title": "கடன் இலக்கு உயர்வு",
-      "lines": [
-       "திருச்சி மாவட்ட கடன் வழங்கும் திறன் 28% உயர்வு",
-       "2027-28 நிதியாண்டில் ரூ.437.46 கோடி இலக்கு",
-       "நபார்டு வங்கி மூலம் கடன் வழங்கப்படுகிறது"
-      ]
-     },
-     {
-      "title": "துறை வாரியான",
-      "lines": [
-       "வேளாண்மைக்கு ரூ.269.66 கோடி",
-       "சிறு, குறு நிறுவனங்களுக்கு ரூ.123.14 கோடி",
-       "இதர துறைகளுக்கு ரூ.44.66 கோடி"
-      ]
-     },
-     {
-      "title": "நடப்பு ஆண்டு சாதனை",
-      "lines": [
-       "நடப்பு ஆண்டில் 63.62% கடன் இலக்கு எட்டப்பட்டுள்ளது",
-       "சிறு, குறு நிறுவனங்கள் 70.56% சாதனை",
-       "விவசாயத் துறை 63.18% சாதனை பதிவு"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "திருச்சி மாவட்டத்தில் விவசாயம் மற்றும் சிறு தொழில்களுக்கான கடன் இலக்கு 28 சதவீதம் உயர்த்தப்பட்டுள்ளது. இதன்படி 2027-28 நிதியாண்டில் ரூ.437.46 கோடி கடன் வழங்க இலக்கு நிர்ணயிக்கப்பட்டுள்ளது. இதில் வேளாண்மைக்கு ரூ.269.66 கோடியும், சிறு, குறு நிறுவனங்களுக்கு ரூ.123.14 கோடியும், இதர துறைகளுக்கு ரூ.44.66 கோடியும் ஒதுக்கீடு செய்யப்பட்டுள்ளது. இந்நிலையில் நடப்பு நிதியாண்டின் முதல் பாதியில் 63.62 சதவீத இலக்கை மாவட்டம் எட்டியுள்ளது. மாவட்ட ஆட்சியர் பிரதீக் தயால் இந்த தரவுகளை வெளியிட்டார். இதனால் விவசாயிகளுக்கு குறைந்த வட்டியில் கூடுதல் நிதி ஆதாரம் கிடைப்பதோடு, வேளாண் பணிகள் மாவட்டத்தில் செழிக்கும். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "📈 திருச்சி மாவட்டத்தில் விவசாயம், சிறு தொழில்களுக்கு ரூ.437 கோடி கடன் இலக்கு\n\n📰 முழு விவரம்:\nதிருச்சி மாவட்டத்தில் முன்னுரிமைத் துறை கடன் வழங்கும் திறன் 2026-27 நிதியாண்டில் ரூ.341.21 கோடியாக இருந்த நிலையில், 2027-28 நிதியாண்டில் 28% உயர்ந்து ரூ.437.46 கோடியாக இருக்கும் என கணிக்கப்பட்டுள்ளது. நடப்பு நிதியாண்டின் முதல் பாதியில், மாவட்டம் தனது கடன் இலக்கில் 63.62% எட்டியுள்ளது. இதில் குறு, சிறு மற்றும் நடுத்தர தொழில் நிறுவனங்கள் (MSME) துறை 70.56% சாதனையைப் பதிவு செய்துள்ளது. வேளாண்மை மற்றும் அது சார்ந்த நடவடிக்கைகளுக்கு ரூ.269.66 கோடி, MSME துறைக்கு ரூ.123.14 கோடி மற்றும் இதர துறைகளுக்கு ரூ.44.66 கோடி ஒதுக்கீடு செய்யப்பட்டுள்ளது. வேளாண்மைத் துறை 63.18%, வேளாண் உள்கட்டமைப்பு 68.42%, விவசாயக் கடன் 62.45% மற்றும் துணைச் செயல்பாடுகள் 83.18% அளவீடுகளை பதிவு செய்துள்ளன. மற்ற முன்னுரிமைத் துறைகள் 32.95% கடன் விநியோகத்தை பதிவு செய்துள்ளன. மாவட்ட ஆட்சியர் பிரதீக் தயால் தரவுகளை வெளியிட்டார்.\n\nTrichy priority sector loan target 2027-28 | Trichy news\n📍 திருச்சி | 02 ஜனவரி 2027\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #கடன் #விவசாயம் #திருச்சி",
-   "prompts": "A farmer stands in a lush green paddy field in rural Trichy, holding a modern irrigation tool, representing the agricultural sector that will benefit from the increased loan allocation. The scene is set in the fertile outskirts of Trichy with the distant silhouette of the Rockfort temple visible against a clear sky. The farmer is seen from behind, wearing a traditional white dhoti and shirt. The image features vibrant green crops, rich soil, and golden sunlight casting long, soft shadows. The mood is optimistic and industrious. The photograph is taken with a 35mm lens at eye level, focusing on the farmer and the field as the central subject, capturing the essence of agricultural growth. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up shot of a small-scale manufacturing workshop in Trichy, showing a worker's hands operating a metal lathe machine, symbolizing the MSME sector's growth. The background is a clean, industrial workspace with organized tools and machinery. The lighting is bright and crisp, highlighting the metallic textures and the precision of the work. The colours are natural, with deep greys of the steel and warm tones from the workshop lighting. The frame is tight, focusing on the mechanical detail to represent the industrial development supported by the new loan targets. The shot is professional, high-dynamic-range, and clean. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle view of a bustling rural bank branch in Trichy, where local farmers and small business owners are seen from behind, interacting with the bank premises. The building features traditional South Indian architecture with a clean, white-washed exterior and a tiled roof. The scene is captured during the golden hour, with warm light illuminating the entrance and the surrounding trees. The atmosphere is calm and productive, reflecting the financial support reaching the community. The camera is positioned at eye level, capturing the scale of the building and the activity in the foreground, ensuring the subject is large and centered in the frame. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://tamil.abplive.com/news/trichy/nabard-projects-rs-437-crore-credit-potential-for-trichy-district-over-agriculture-and-allied-activities-283170",
-   "published": "2027-01-01T12:42:52+05:30",
-   "verification": "DRAFT (gemini/gemini-3.1-flash-lite + proofread gemini/gemini-3.1-flash-lite) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): 10 ('44.66 கோடி (10.21%) இதர துறைகளுக்கு ஒதுக்கீடு செய்யப்பட திட்'); 60 ('2026-27 நிதியாண்டின் இரண்டாவது காலாண்டின் முடிவில், ஒட்டுமொத'); 9 ('ரூ.95 கோடி நிதி ஒதுக்கி அரசு அதிரடி - 9 மாடி மருத்துவமனை அதன')",
-   "note": "free-model draft gemini/gemini-3.1-flash-lite + proofread gemini/gemini-3.1-flash-lite, 1 attempt(s), 1 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "auto_images": true
   }
  ]
 }

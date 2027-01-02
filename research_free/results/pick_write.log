@@ -1,133 +1,72 @@
-writing [N]: பயணிகளுக்கு குட் நியூஸ்: தாம்பரம், திருச்சி, திண்டுக்கல் வழி
-writing [N]: திருச்சிக்கு ரூ.437 கோடி கடன் இலக்கு- விவசாயிகள், சிறு,குறு,
-writing [N]: ஸ்ரீரங்கம் ஆண்டாள் சன்னதியில் மார்கழி பாவை நோன்பு 17ம் நாள் 
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
+writing [N]: முசிறி பேருந்து நிலையத்தில் பெயர்ந்து விழுந்த மேற்கூரை சிமெண
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.6-flash
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.6-flash
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.6-flash
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.5-flash
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.5-flash
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
   "error": {
     "code": 503,
     "message": "This model is currently experiencing high d
-ok gemini/gemini-3-flash-preview (9s)
-attempt 1 gemini/gemini-3-flash-preview: 3 problems
-  reel_script has 77 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 16 ('.17-ம் நாள் சேவைஅவ்வகையில், இந்த ஆண்டு பரமபத நாதர் சன்னதியில')
-ok gemini/gemini-3-flash-preview (9s)
-attempt 1 gemini/gemini-3-flash-preview: 3 problems
-  reel_script has 90 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  sentence 1 (one-line story) has 14 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  caption needs 5 hashtags (Instagram max), has 6
-ok gemini/gemini-3.1-flash-lite (1s)
-repair 1 gemini/gemini-3.1-flash-lite: 3 -> 1 problems
-  reel_script has 58 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-ok gemini/gemini-3.1-flash-lite (1s)
-repair 1 gemini/gemini-3.1-flash-lite: 3 -> 1 problems
-  reel_script sentence 1 (heard in the first 3 seconds) must name the place 'திருச்சி' and the news itself, e.g. 'திருச்சி-இல் ... 3 பேர் கைது.' - viewers decide in 3 seconds whether the news is about their area
-ok gemini/gemini-3.1-flash-lite (0s)
-ok gemini/gemini-3.1-flash-lite (1s)
-repair 2 gemini/gemini-3.1-flash-lite: 1 -> 1 problems
-  reel_script must end with exactly: மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 1 problems
-  The article states the train reaches Madurai at 11.50 PM (பிற்பகல் 11.50), but the draft incorrectly lists it as 11.50 AM (பகல் 11:50).
-repair 2 gemini/gemini-3.1-flash-lite: 1 -> 1 problems
-  fact-check: The article states the train reaches Madurai at 11.50 PM (பிற்பகல் 11.50), but the draft incorrectly lists it as 11.50 AM (பகல் 11:50).
-ok gemini/gemini-3.1-flash-lite (2s)
-hl2 stays whole (30 letters): 'ஆண்டாள் எழுப்புதல் திருக்கோலம்'
-proofread rejected (2 problems)
-  reel_script has the day word 'இன்று' with no date - write the day as an explicit date (e.g. 'டிசம்பர் 15'), counted from the article's PUBLISHED day
-  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-viral: caption - ஸ்ரீரங்கம் ரங்கநாதர் கோவில்: ஆண்டாள் சன்னதியில் ஜனவரி 1 17-ம் நாள் பாவை நோன்பு ச
-ok gemini/gemini-3.1-flash-lite (1s)
-proofread rejected (2 problems)
-  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  reel_script sentence 1 (heard in the first 3 seconds) must name the place 'திருச்சி' and the news itself, e.g. 'திருச்சி-இல் ... 3 பேர் கைது.' - viewers decide in 3 seconds whether the news is about their area
-viral: voice send line, caption - திருச்சியில் நின்று செல்லும் வந்தே பாரத் சிறப்பு ரயில்: நாளை (ஜனவரி 3) சென்னை - 
-fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, plea
-dead for this round: gemini/gemini-3-flash-preview
-ok gemini/gemini-3.1-flash-lite (1s)
-picture library: the private copy is used
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
+fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+no connection to gemini/gemini-3.6-flash after 3 tries - skipped for 3 min
+fail gemini/gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
 fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
   "error": {
     "code": 503,
     "message": "This model is currently experiencing high d
 switching away from gemini/gemini-3.5-flash for 3 min
+ok gemini/gemini-3-flash-preview (10s)
+attempt 1 gemini/gemini-3-flash-preview: 6 problems
+  hl2 is 33 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
+  reel_script has 75 words; need 45-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  reel_script must tell how the story ENDED, as the article's last lines say ('முசிறி பேருந்து நிலையத்தில் பெயர்ந்து விழுந்த மேற்கூரை சிமெண்ட் பூச்சு..') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
+  caption needs 5 hashtags (Instagram max), has 6
+  first screen: hl1 'முசிறி பேருந்து நிலையத்தில் விபத்து' is only the subject; tell the whole matter in 5-6 short words, at most 40 characters: the place of the event + who or what + what exactly happened, only as the article says it (not 'X அருகே பஸ் விபத்து' but 'X அருகே பஸ் மோதி 9 பேர் காயம்')
+  first screen: 'பரபரப்ப' is not in the article - take it out of the headline, hl1, hl2 and sentence 1 and tell the fact itself
+ok gemini/gemini-3.1-flash-lite (1s)
+hl1 stays whole (42 letters): 'முசிறி பேருந்து நிலையத்தில் மேற்கூரை சரிவு'
+hl2 stays whole (33 letters): 'சிமெண்ட் பூச்சு இடிந்து விழுந்தது'
+ok gemini/gemini-3.1-flash-lite (0s)
+factcheck by gemini/gemini-3.1-flash-lite: 0 problems
+repair 1 gemini/gemini-3.1-flash-lite: 6 -> 0 problems
+hl1 stays whole (42 letters): 'முசிறி பேருந்து நிலையத்தில் மேற்கூரை சரிவு'
+hl2 stays whole (33 letters): 'சிமெண்ட் பூச்சு இடிந்து விழுந்தது'
+ok gemini/gemini-3.1-flash-lite (1s)
+hl1 stays whole (42 letters): 'முசிறி பேருந்து நிலையத்தில் மேற்கூரை சரிவு'
+hl2 stays whole (33 letters): 'சிமெண்ட் பூச்சு இடிந்து விழுந்தது'
+ok gemini/gemini-3.1-flash-lite (0s)
+factcheck by gemini/gemini-3.1-flash-lite: 1 problems
+  The reel_script and caption claim the incident resulted in a 'viyabathu' (accident) and that passengers 'escaped' or were 'unharmed', but the article only states that no untoward incidents occurred (asambavitha sambavangal), not that an accident occurred or that passengers were present to be saved.
+proofread rejected (1 problems)
+  fact-check: The reel_script and caption claim the incident resulted in a 'viyabathu' (accident) and that passengers 'escaped' or were 'unharmed', but the article only states that no untoward incidents occurred (asambavitha sambavangal), not that an accident occurred or that passengers were present to be saved.
+viral: caption - முசிறி பேருந்து நிலையத்தில் மேற்கூரை சிமெண்ட் பூச்சு பெயர்ந்து விழுந்தது
 ok gemini/gemini-3-flash-preview (5s)
-library check: lib_train_platform_1.jpg 75, mhs_special_train_moving_2.jpg 75, tn_council_tax_03.jpg 0, tn_special_train_03.jpg 75
-ok gemini/gemini-3.1-flash-lite (2s)
-attempt 1 gemini/gemini-3.1-flash-lite: 3 problems
-  reel_script has 54 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  slides_spec.loc 'திருச்சி மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 341 ('341.21 கோடியாக மதிப்பிடப்பட்டுள்ள திருச்சி மாவட்டத்தின் ஒட்ட'); 27 ('2026-27 நிதியாண்டின் இரண்டாவது காலாண்டின் முடிவில், ஒட்டுமொத'); 60 ('2026-27 நிதியாண்டின் இரண்டாவது காலாண்டின் முடிவில், ஒட்டுமொத'); 95 ('ரூ.95 கோடி நிதி ஒதுக்கி அரசு அதிரடி - 9 மாடி மருத்துவமனை அதன'); 9 ('ரூ.95 கோடி நிதி ஒதுக்கி அரசு அதிரடி - 9 மாடி மருத்துவமனை அதன'); 83 ('ரூ.95 கோடி நிதி ஒதுக்கி அரசு அதிரடி - 9 மாடி மருத்துவமனை அதன')
-ok gemini/gemini-3.1-flash-lite (1s)
-repair 1 gemini/gemini-3.1-flash-lite: 3 -> 1 problems
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 70 ('இதில் குறு, சிறு மற்றும் நடுத்தர தொழில் நிறுவனங்கள் (MSME) த'); 56 ('இதில் குறு, சிறு மற்றும் நடுத்தர தொழில் நிறுவனங்கள் (MSME) த'); 95 ('ரூ.95 கோடி நிதி ஒதுக்கி அரசு அதிரடி - 9 மாடி மருத்துவமனை அதன'); 9 ('ரூ.95 கோடி நிதி ஒதுக்கி அரசு அதிரடி - 9 மாடி மருத்துவமனை அதன'); 45 ('அதனைத் தொடர்ந்து வேளாண் உள்கட்டமைப்பு 68.42% மற்றும் விவசாயக'); 32 ('அதே சமயம், மற்ற முன்னுரிமைத் துறைகள் ஒப்பீட்டளவில் குறைந்த அ')
-opening check: th_train_1.jpg 88, th_train_3.jpg 85, th_train_2.jpg 30, th_train_4.jpg 80
-ok gemini/gemini-3.1-flash-lite (1s)
-repair 2 gemini/gemini-3.1-flash-lite: 1 -> 1 problems
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 10 ('44.66 கோடி (10.21%) இதர துறைகளுக்கு ஒதுக்கீடு செய்யப்பட திட்'); 60 ('2026-27 நிதியாண்டின் இரண்டாவது காலாண்டின் முடிவில், ஒட்டுமொத'); 9 ('ரூ.95 கோடி நிதி ஒதுக்கி அரசு அதிரடி - 9 மாடி மருத்துவமனை அதன')
-ok gemini/gemini-3.1-flash-lite (2s)
-proofread by gemini/gemini-3.1-flash-lite: 1 problems
-viral: caption - திருச்சி: விவசாயம், சிறு தொழில்களுக்கு ரூ.437 கோடி கடன் இலக்கு - 28% உயர்வு
-image match: True The illustration depicts a train parked at a station platform, which fits the news story about a special train service. 
-image match: True The scene depicts people walking on a railway platform next to a train, which is a suitable illustration for a news stor
-images made: 3 for 'Vande Bharat special train between Chenn'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20270102-1237","first":"RN-819"}
+picture library: the private copy is used
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
+library check: lib_bus_stand_waiting_1.jpg 35, mhs_bus_stand_1.jpg 45
+image match: True The scene depicts a bus stand with a collapsed ceiling, matching the story's subject. However, the text on the bus ('TNS
+image match: refused - garbled letters on a board
+image match: True The scene depicts a bus stand with a damaged ceiling, fitting the story, but the bus sign displays garbled text ('TOWRI 
+image match: refused - garbled letters on a board
+image match: True The image shows fallen ceiling plaster/debris on a walkway with people in the background, matching the news story subjec
+image match: True The illustration depicts a damaged bus terminal with a collapsed ceiling, matching the news story about a ceiling collap
+images made: 3 for 'Ceiling plaster collapses at Musiri bus '
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20270102-1512","first":"RN-821"}
 posting job started at once
-ok gemini/gemini-3.1-flash-lite (2s)
-bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20270102-1237","first":"RN-820"}
 earlier stories still waiting for images: []
 instagram check: 46 recent posts read from the page
 pick round: only the picked links are written (research_free/pick.py)
-manual link added: https://www.maalaimalar.com/news/tamilnadu/vande-bharat-special-train-passing-through-tambaram-trichy-and-dindigul
-manual link added: https://tamil.abplive.com/news/trichy/nabard-projects-rs-437-crore-credit-potential-for-trichy-district-over-agriculture-and-allied-activities-283170
-manual link added: https://www.dailythanthi.com/devotional/margazhi-pavai-nonbu-day-17-at-the-andal-shrine-in-srirangam
+manual link added (reserve): https://www.dinamalar.com/news/kalvimalar-news/college-women-train-at-livestock-research-center/84972
+manual link added (reserve): https://www.hindutamil.in/news/tamilnadu/red-warning-lines-in-areas-frequented-by-slender-lorises-along-the-trichy-dindigul-national-highway
+manual link added: https://www.polimernews.com/districtnews/ceiling-plaster-falls-off-at-musiri-bus-stand-12979425
 candidate filter: collected=3
-to write: 3 Trichy district candidates (max 3 stories)
-round: top 3 of 3 candidates
+to write: 3 Trichy district candidates (max 1 stories)
+round: top 1 of 3 candidates
 candidates waiting: 3 Trichy; time left 79 min
-try (N) manual=True: https://www.dailythanthi.com/devotional/margazhi-pavai-nonbu
-try (N) manual=True: https://tamil.abplive.com/news/trichy/nabard-projects-rs-437
-try (N) manual=True: https://www.maalaimalar.com/news/tamilnadu/vande-bharat-spec
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})
+try (N) manual=True: https://www.polimernews.com/districtnews/ceiling-plaster-fal
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})
 posting job started at once
-NOT filed (N) ஸ்ரீரங்கம் ஆண்டாள் சன்னதியில் மார்கழி பாவை நோன்பு : stale: announced date 01 Jan has passed
-auto images: 0 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})
-candidate loop ended: left 0, tried={'N': 3}, done={'N': 2}, time left 78 min
-filed: 2 Trichy district stories (target 3), reels only
+candidate loop ended: left 2, tried={'N': 1}, done={'N': 1}, time left 75 min
+filed: 1 Trichy district stories (target 1), reels only
 queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":2,"updated":1} 
-stories: 2
+All News sheet: {"ok":true,"added":3,"updated":0} 
+stories: 1
