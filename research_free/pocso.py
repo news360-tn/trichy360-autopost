@@ -275,6 +275,50 @@ RELATION = re.compile(rf"(?<![{_TA}])(?:சித்தப்பா|பெரி
                       rf"தந்தை(?:யே|க்கு|யை)?\s*(?:கைது|மீது|சிறை|\d+\s*ஆண்டு|ஆயுள்))")
 
 
+# owner 2 Jan 2027 (Erode RN-1217: a missing girl of 17 with her father's name and their hamlet passed every word check; only a model saw it): a child who is missing, was
+# hurt or taken in a crime, or is accused can be known by more than the own name: a parent's name, the hamlet, the school
+KID = re.compile(rf"சிறுமி|சிறுவ(?:ன்|ர்|னை|னின்|னுக்கு|னிட)|சிறார்|மைனர்|பள்ளி\s*(?:\S+\s+)?மாணவ|(?:பிளஸ்|ப்ளஸ்|பிளஸ்-|\+)\s*-?\s*(?:[12]|ஒன்|டூ|டு)\s*(?:\S+\s+){{0,2}}?மாணவ|வகுப்பு\s*(?:\S+\s+){{0,2}}?மாணவ|"
+                 rf"(?<![\d.])(?:[1-9]|1[0-7])\s*வயது(?:டைய|ள்ள|ான)?\s*(?:\S+\s+)?(?:சிறு|மாணவ|மகள|மகன|பெண்|குழந்தை|பேத்தி|பேரன|வாலிப|இளம்)|\b(?:minor|schoolgirl|schoolboy|(?:[1-9]|1[0-7])[- ]year[- ]old)\b", re.I)
+_KID_INCIDENT = re.compile(r"மாயம்|மாயமா|காணவில்லை|காணாமல்|கடத்த|கைது|கொலை|தற்கொலை|தாக்க|தாக்கி|வழக்கு|அடித்து|மிரட்ட|குழந்தை(?:த்)?\s*திருமண|சிறுமிக்கு\s*திருமண|வெட்டி|குத்தி|துன்புறுத்த|சித்ரவதை|சித்திரவதை|ராகிங்|பாலியல்|போக்சோ|அத்துமீற|சில்மிஷ|"
+                           r"\b(?:missing|kidnap\w*|arrest\w*|murder\w*|assault\w*)\b", re.I)
+_KID_NOT = re.compile(r"சிறுத்தை|யானை|நாய்|பாம்பு|விலங்கு|மரண\s*தண்டனை|எம்\.?எல்\.?ஏ")
+_KIN_WORD = r"(?:மகள்|மகளை|மகளான|மகன்|மகனை|மகனான|பேத்தி|பேரன்|சிறுமி|சிறுவ|மாணவி|மாணவன்)"
+_KIN_NAME = (re.compile(rf"சேர்ந்தவர்\s+([{_TA}.]{{3,}}(?:\s+[{_TA}.]{{3,}})?)\s*(?:\(\s*\d+\s*\)|,\s*\d+)?\s*[.,;:–-]\s*(?:கூலி\S*\s+(?:\S+\s+)?)?(?:இவரது|இவருடைய|இவரின்|இவருக்கு|அவரது)[^.\n]{{0,60}}?{_KIN_WORD}"),
+             re.compile(rf"([{_TA}]{{3,}})\s+என்பவர(?:து|ின்)\s+[^.\n]{{0,40}}?{_KIN_WORD}"), re.compile(rf"(?<![{_TA}])([{_TA}]{{3,}})(?:\s*\(\s*\d+\s*\))?(?:,\s*)?\s+(?:மகள்|மகன்)(?![{_TA}])"))
+_HOME_OF = re.compile(rf"((?:[{_TA}.]+[, ]+){{0,4}}?[{_TA}.]+)(?<=ை)(?:ச்)?\s+சேர்ந்த(?:வர்)?(?P<w>[^.\n]{{0,70}}(?:[.]\s*(?:இவரது|இவருடைய|இவரின்)[^.\n]{{0,60}})?)")
+
+
+def child_known(head, text):
+    """'' or what lets people know a child that is missing, harmed or accused: a parent's name, the hamlet or area of the home, the school"""
+    head, text = _plain(head), _plain(text)
+    if not _KID_INCIDENT.search(head) or _KID_NOT.search(head) or PRAISE.search(head) or (_EVENT.search(head) and not _INCIDENT.search(head)):
+        return ""
+    first = next((x for x in [head + " " + text[len(head):][:350]] if KID.search(x)), "")
+    if not first or (not KID.search(head) and _ADULT_STUDENT.search(head)):
+        return ""
+    towns = _near_towns()[1]
+    for i, rx in enumerate(_KIN_NAME):
+        for m in rx.finditer(text):
+            n = given_name(m.group(1).split()[-1]) or given_name(m.group(1).split()[0]) or ("" if i == 2 or _WHO.match(m.group(1)) else m.group(1))
+            if n and n not in towns and not _OFFICE.search(text[max(0, m.start(1) - 30):m.start(1)]):
+                return "a parent's or relative's name"
+    for m in _PARENT_BEFORE.finditer(text):
+        n = _name_after(text, m.end(), 0)
+        if n and n not in towns:
+            return "a parent's or relative's name"
+    try:
+        import accused
+        for m in _HOME_OF.finditer(text):
+            if not re.search(KID.pattern + rf"|{_KIN_WORD}|தம்பதி|சகோதரி|சகோதர", m.group("w"), re.I) or re.match(r"(?:வர்கள்|\s*(?:\S+\s+){0,3}?(?:வாலிபர்|இளைஞர்|முதியவர்|போலீ))", m.group("w")):
+                continue
+            fine, _ = accused._town_of(m.group(1), text)
+            if not fine:
+                return "the hamlet or area of the home"
+    except Exception as e:
+        print("child protection: home not checked:", str(e)[:100], flush=True)
+    return "the school" if SCHOOL.search(text) else ""
+
+
 def problems(d, article=""):
     """what a written story still gives away ([] = safe): in any sensitive news the name of a person under 18; in a POCSO / sexual-offence news every
     name and the exact place; in a crime news with a child in it the child's parents and the exact place (an adult accused may be named there)"""
@@ -287,6 +331,10 @@ def problems(d, article=""):
     if kids:
         p.append("Child named: a person under 18 is named (" + ", ".join(kids[:4]) + ") in a crime / accident / death / missing news - never tell the name of a "
                  "child in such a news (victim, accused, witness or relative); say only சிறுவன், சிறுமி, மாணவர், மாணவி, குழந்தை")
+    why = child_known(head, text)
+    if why:
+        p.append(f"Child can be known: {why} is told in a news about a missing, harmed or accused child - tell only the town and the age or the role (சிறுமி, சிறுவன், மாணவர்); "
+                 "no name of a parent or a relative, no village, street or colony of the home, no school")
     kind = kind_of(text, d.get("category"), article)
     if not kind or (_EVENT.search(head) and not _INCIDENT.search(head)):
         return p

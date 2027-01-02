@@ -48,8 +48,46 @@ def confession(t):
             "event, the arrest and what the police are doing") if m else ""
 
 
+# 2 Jan 2027 (Salem RN-1239): the state of a body that was found is told in no news, also when it is no crime; rotten eggs or flowers are another thing
+_BODY = re.compile(r"சடல|பிண[மத]|உயிரிழ|இறந்த")
+_FOOD = re.compile(r"முட்டை|காய்கறி|பழ[ங\s]|பூக்க|பூவ|உணவ|மீன்|இறைச்சி|அரிசி|வெங்காய|தக்காளி|பயிர்|செடி|வாழை|கோழி|ஆடு|மாடு|பசு|யானை|நாய்\s")
+_ROT = r"(?:(?:முழுவதும்|முற்றிலும்|மிகவும்|பாதி|சற்று)\s+)?அழுகிய"
+DECAY = re.compile(rf"{_ROT}\s+(?:நிலை|உடல்|சடல|பிண|ஆண்|பெண்|முதிய|மூதா)|(?:உடல்|சடலம்)\s+(?:\S+\s+)?அழுகி|(?:உடலில்|சடலத்தில்)\s+புழு|புழுக்கள்\s+(?:அரித்த|மொய்த்த)|முகம்\s+(?:அரிக்கப்பட்ட|சிதைந்த|சிதைக்கப்பட்ட)|"
+                   r"(?:நாய்கள்|எலிகள்)\s+(?:கடித்து\s*)?குதறிய\s+நிலையில்")
+
+
+def _rotten(s, body=False):
+    """a text without the state of the body; body = the news is about a body that was found"""
+    if not (DECAY.search(s) and (body or _BODY.search(s))):
+        return s
+    new = []
+    for line in s.split("\n"):
+        out = []
+        for x in re.split(r"(?<=[^.\s][^.\s][^.\s][.!?])\s+", line):
+            if DECAY.search(x) and not _FOOD.search(x):
+                x = re.sub(rf",?\s*முகம்\s+(?:அரிக்கப்பட்டு|சிதைந்து|சிதைக்கப்பட்டு)", "", x)
+                x = re.sub(rf"{_ROT}\s+(?=(?:ஆண்|பெண்|முதிய|மூதா|உடல|சடல|பிண)\S*)", "", x)
+                x = re.sub(rf"(?:உடல்\s+)?{_ROT}\s+நிலையில்\s*,?\s*(?:(?:இருந்த|கிடந்த|காணப்பட்ட|மிதந்த)\s+)?(?=(?:\S+\s+){{0,4}}?(?:சடல|உடல|பிண))", "", x)
+                if re.search(r"நாய்கள\S*\s+(?:கடித்து|இழுத்து)", x):
+                    continue
+                x = re.sub(rf"{_ROT}\s+நிலையில்\s*,?\s*(?=(?:\S+\s+){{0,3}}?அடையாளம்\s+தெரியாத)", "", x)
+                if re.search(rf"(?:உடல்|சடலம்)\s+(?:\S+\s+)?{_ROT}\s+நிலையில்\s+(?:இருந்தது|கிடந்தது|காணப்பட்டது|உள்ளது|இருந்துள்ளது)", x):
+                    if not re.search(r"(?:போலீ|மீட்|தகவல்|விசாரணை|மருத்துவமனை)", x):
+                        continue      # the sentence tells nothing else
+                    x = re.sub(rf"{_ROT}\s+நிலையில்\s+", "", x)
+                x = re.sub(rf"(?:உடல்\s+)?{_ROT}\s+நிலையில்", "உயிரிழந்த நிலையில்", x)
+                if DECAY.search(x):
+                    continue
+            out.append(x)
+        new.append(" ".join(out))
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(new))
+
+
 def gore(t):
     """known_issues check: the state of a body or the way of killing in detail"""
+    m = next((m for x in re.split(r"[.\n]", _all(t)) for m in [DECAY.search(x)] if m and not _FOOD.search(x)), None)
+    if m and _BODY.search(_all(t)):
+        return f"the state of a body is told ('{m.group(0)}') - write only that a body was found (சடலம் மீட்பு), where and when, and what the police did"
     if not CRIME.search((t.get("headline") or "") + " " + (t.get("script") or "")[:200]):
         return ""
     m = GORE.search(_all(t))
@@ -175,8 +213,10 @@ def repair(story):
         head = str(out.get("headline_ta") or out.get("tamil_headline") or "")
         crime = CRIME.search(head) and not _VERDICT.search(head)
 
+        body = bool(_BODY.search(head + " " + str(out.get("reel_script") or "") + " " + str(out.get("caption") or "")))
+
         def fix(s):
-            return judge_out(kind_words(s))
+            return judge_out(kind_words(_rotten(s, body)))
         for k in ("headline_ta", "tamil_headline", "reel_script", "caption"):
             if isinstance(out.get(k), str):
                 out[k] = fix(out[k])
@@ -194,7 +234,7 @@ def repair(story):
                         d[k] = fix(v)
                     elif k == "lines" and isinstance(v, list):
                         v = [fix(x) if isinstance(x, str) else x for x in v]
-                        keep = [x for x in v if not (crime and isinstance(x, str) and _confesses(x))]
+                        keep = [x for x in v if not (isinstance(x, str) and (crime and _confesses(x) or not x.strip()))]
                         d[k] = keep or v
             out["slides_spec"] = json.dumps(sp, ensure_ascii=False) if as_text else sp
     except Exception:

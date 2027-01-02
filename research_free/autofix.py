@@ -98,9 +98,9 @@ def max_tries(row):
 FIXABLE_HOLDS = ("held: fact-check problems", "held: voice script too short", "held: location is only the district", "held: location unknown",
                  "known issue english_in_voice", "known issue guilt_word_before_verdict",
                  # owner 29 Dec: a story that names a child or tells an accused person's street is written again without it, not lost
-                 "known issue accused_home_street", "held: Child named", "known issue suicide_method",
+                 "known issue accused_home_street", "held: Child named", "held: Child can be known", "known issue suicide_method",
                  "known issue person_named_in_crime",      # owner 31 Dec
-                 "known issue accused_person_area", "known issue driver_named",      # owner 2 Jan: research_free/accused.py
+                 "known issue accused_person_area", "known issue driver_named", "known issue accused_own_house", "known issue text_fault",      # owner 2 Jan: research_free/accused.py
                  "known issue confession_told", "known issue cruel_detail", "known issue mental_person_named",
                  "known issue rule_sexual_detail", "known issue rule_private_number", "known issue rule_health_private", "known issue rule_how_to",      # owner 2 Jan 2027: poster/rulegate.py
                  "known issue rule_cure", "known issue rule_bait")      # owner 31 Dec: research_free/norms.py
@@ -121,6 +121,10 @@ HOLD_ADVICE = {
     "known issue accused_person_area": ("Tell the person who is said to have done it only in general: <town>-ஐச் சேர்ந்த ஒருவர், வாலிபர், 2 பேர் - never the area, village, colony or street the person is from (also not "
                                         "அதே பகுதியைச் சேர்ந்த) and never the age, anywhere: headline, reel_script, slides_spec, caption. Keep the event whole: the place of the crime with its street, when, how much, "
                                         "how the police found them, and what the article says about the person it happened to (without a name)."),
+    "known issue accused_own_house": ("The crime happened in the accused person's own house, so the village, colony, street or landmark of the crime is that person's home: tell only the town or the taluk "
+                                      "('<town> அருகே ஒரு வீட்டில்') in the headline, reel_script, slides_spec (also loc), caption (also 📍 இடம்) and location. Keep everything else of the event."),
+    "known issue text_fault": ("Every caption field line (நேரம்:, நாள்:, இடம்:) has its value on the same line or is left out; no sentence says again what another sentence has said; the line that asks to "
+                               "send the news fits the news (no road in a train news)."),
     "known issue driver_named": ("Never name the driver or the conductor in an accident news: write only தனியார் பஸ், லாரி டிரைவர், பஸ் டிரைவர் மீது வழக்கு. Keep everything else."),
     "known issue confession_told": ("Leave out everything the arrested person is said to have told the police (வாக்குமூலம், ஒப்புக்கொண்டார், how, why, what the person thought or watched), also "
                                     "in the headline. Tell only the event, the arrest, the court's step and that the police are investigating."),
@@ -129,6 +133,8 @@ HOLD_ADVICE = {
     "known issue mental_person_named": ("The article calls a person mentally ill: never name this person or a relative anywhere; say ஒருவர் and the town only."),
     "held: Child named": ("Never tell the name of anyone under 18 in this news (victim, accused, witness or relative): say only சிறுவன், சிறுமி, மாணவர், "
                           "மாணவி or குழந்தை, with the age when the article gives it."),
+    "held: Child can be known": ("A missing, harmed or accused child must not be known from this news: no name of a parent or a relative, no village, hamlet, colony or street of the home, no school, no "
+                                 "parent's work; say only சிறுவன், சிறுமி, மாணவர், மாணவி with the town or the taluk, what happened and what the police or the hospital did."),
     "held: location is only the district": ("location and slides_spec.loc must name the town / village / area that the article names for this "
                                             "event, not only the district; if the article names none, take the nearest place it does name."),
     "held: location unknown": "location must be the real place of the event from the article (town / village, then the district).",

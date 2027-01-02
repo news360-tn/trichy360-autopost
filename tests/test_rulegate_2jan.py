@@ -172,7 +172,8 @@ def test_the_model_question_holds_only_what_two_answers_agree_on():
 
     def down(s, u):
         raise RuntimeError("no model")
-    assert G.second_look(r, ask=down) is None
+    assert G.second_look(row("நகரில் மலர் கண்காட்சி", "நகரில் மலர் கண்காட்சி தொடங்கியது. மக்கள் ஆர்வமாகப் பார்த்தனர்."), ask=down) is None      # ordinary news: the word checks decide
+    assert G.second_look(r, ask=down)["wait"] is True      # owner 2 Jan 2027: a news with police and a case in it waits for a model (tests/test_fix_review_2jan.py)
     import llm
     before, seen = llm.DEADLINE[0], []
     with pytest.MonkeyPatch.context() as mp:

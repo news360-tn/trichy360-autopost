@@ -50,7 +50,9 @@ TOPICS = (      # (topic, words, what it is never about) - the first match wins;
     ("accident", re.compile(rf"(?:{_ROAD}).*(?:விபத்|(?<![\u0B80-\u0BFF])மோத|கவிழ்ந்)|(?:விபத்|(?<![\u0B80-\u0BFF])மோத|கவிழ்ந்).*(?:{_ROAD})|சாலை விபத்"),
      (re.compile(r"தீ\s*விபத்|தீப்பிடி|தீப்பற்றி|ரேக்ளா|பந்தய|போட்டி|பட்டாசு|வெடி|கட்டட|கட்டிட|இருதரப்ப|கோஷ்டி|கும்பல்|ரயில்|விமான|வழக்கு|தீர்ப்பு|இழப்பீடு|நிவாரண|யானை"),)),
     ("wildlife", re.compile(r"காட்டு யானை|ஊருக்குள் புகுந்த|(?:சிறுத்தை|புலி|கரடி|யானை|யானைகள்)" + r"(?:\s+\S+){0,2}?\s+(?:நடமாட்ட|உலா|பீதி|அச்ச|தாக்க)"), (re.compile(r"வழக்கு|கணக்கெடுப்பு|முகாம்"),)),
-    ("traffic", re.compile(r"போக்குவரத்து மாற்ற|மாற்றுப்பாதை|மாற்றுப் பாதை|சாலை மூடல்|ரயில்(?:கள்)? ரத்து|சிறப்பு (?:ரயில்|பஸ்|பேருந்து)|பேருந்து சேவை|பஸ் சேவை"), _CALM),
+    ("train", re.compile(r"(?:ரயில்|ரெயில்|வந்தே பாரத்|எக்ஸ்பிரஸ்)\S*(?:\s+\S+){0,6}?\s+(?:ரத்து|இயக்க|நின்று|நிற்கும்|நிறுத்தம்|நேர மாற்ற|நேரம் மாற்ற|நீட்டிப்பு|சேவை|தாமத|முன்பதிவு|மாற்று வழி|வழித்தட)|சிறப்பு (?:ரயில்|ரெயில்)"),      # 2 Jan: a train has no road
+     _CALM + (re.compile(r"விபத்|(?<![\u0B80-\u0BFF])மோதி|தண்டவாள|கோரிக்கை|வலியுறுத்த|பலி(?=\W|$)|உயிரிழ"),)),
+    ("traffic", re.compile(r"போக்குவரத்து மாற்ற|மாற்றுப்பாதை|மாற்றுப் பாதை|சாலை மூடல்|சிறப்பு (?:பஸ்|பேருந்து)|பேருந்து சேவை|பஸ் சேவை"), _CALM + (re.compile(r"ரயில்|ரெயில்"),)),
     ("weather", re.compile(r"கனமழை|வானிலை|புயல்|பனிமூட்ட|வெள்ளப்பெருக்|வெள்ள (?:அபாய|எச்சரிக்கை)|மழை(?:க்கு)?(?:\s+\S+)?\s+(?:எச்சரிக்கை|வாய்ப்பு|பெய்|நீடி|தொடர|கொட்டி|வெளுத்து)"),
      _CALM + (re.compile(r"அருள்\s*மழை|சொற்பொழிவு|விழா|யாக|வேண்டி|பூஜை|வழிபாடு|நிதி|நிவாரண|பாசன|சாகுபடி|பயிர்"),)),
     ("health", re.compile(r"மருத்துவ முகாம்|டெங்கு|காய்ச்சல்|தடுப்பூசி|சொட்டு மருந்து|இலவச (?:\S+\s+)?(?:சிகிச்சை|பரிசோதனை)|கண் (?:பரிசோதனை|சிகிச்சை)|(?:புற்றுநோய்|ரத்த|இருதய)\S* பரிசோதனை"), _CALM + (re.compile(r"நடைபெற்றது|நடந்தது"),)),
@@ -78,6 +80,9 @@ SEND = {      # owner 13 Dec: who to send it to - several wordings per topic, tu
     "traffic": ["அந்த வழியாகப் பயணம் செய்யும் உங்கள் நண்பர்களுக்கு இந்த தகவலை அனுப்புங்கள்.",
                 "தினமும் அந்தச் சாலையில் பயணிப்பவர்களுக்கு இதை முன்கூட்டியே அனுப்புங்கள்.",
                 "அந்த வழியில் வேலைக்குச் செல்லும் உங்கள் உறவினர்களுக்கு இந்த தகவலை அனுப்புங்கள்."],
+    "train": ["ரயிலில் வெளியூர் செல்லும் உங்கள் நண்பர்களுக்கு இந்த தகவலை அனுப்புங்கள்.",
+              "இந்த ரயில் தேவைப்படும் உங்கள் உறவினர்களுக்கு இதை முன்கூட்டியே அனுப்புங்கள்.",
+              "ரயில் பயணம் திட்டமிட்டுள்ள உங்கள் குடும்பத்தினருக்கு இந்த தகவலை அனுப்புங்கள்."],
     "weather": ["வெளியூர் செல்லும் உங்கள் குடும்பத்தினருக்கு இந்த தகவலை அனுப்புங்கள்.",
                 "பயணம் திட்டமிட்டுள்ள உங்கள் நண்பர்களுக்கு இதை முன்கூட்டியே அனுப்புங்கள்.",
                 "விவசாயிகள், வெளியூர் பயணிகளுக்கு இந்த தகவலை அனுப்புங்கள்."],
@@ -384,12 +389,15 @@ def caption(cap, line="", save=False, follow=False, keep_block=False):
     tags = [ln for ln in rest if ln.strip().startswith("#")]
     rest = [ln for ln in rest if not ln.strip().startswith("#")]
     mean, facts, tips, block, tail = [], [], [], [], []
-    in_block = False
+    in_block, under = False, None
     for ln in rest:
         t = ln.strip()
         if not t:
-            in_block = False
+            in_block, under = False, None
             continue
+        if under is not None and not t.startswith(FACT_EMO + TIP_EMO + ("📍", "📌", "📰", "📢", "🔔", "🔖", "🔋", "📝")) and "Follow" not in t:
+            under.append(t); continue      # 2 Jan (Trichy RN-819, Karur RN-849): the lines under 'நேரம்:' stay under it
+        under = None
         if t in (SAVE, FOLLOW_UP) or t.lstrip("📢 ").strip() in ALL_SEND or OLD_SHARE.match(t):
             continue      # written again below (the writer's general share prompt gives way to the targeted line)
         if t.startswith("📌"):
@@ -399,9 +407,9 @@ def caption(cap, line="", save=False, follow=False, keep_block=False):
         if keep_block and in_block and not t.startswith(("📍", "🔋", "📢", "🔖", "📝")) and "Follow" not in t:
             block.append(t); continue
         if t.startswith(TIP_EMO):
-            tips.append(t); in_block = False; continue
+            tips.append(t); in_block = False; under = tips if t.endswith(":") else None; continue
         if t.startswith(FACT_EMO) or (t.startswith("📍") and ":" in t[:12]):
-            facts.append(t); in_block = False; continue
+            facts.append(t); in_block = False; under = facts if t.endswith(":") else None; continue
         if in_block and not t.startswith(("📍", "🔋")) and "Follow" not in t:
             block.append(t); continue
         tail.append(t)

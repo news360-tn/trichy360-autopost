@@ -6,7 +6,8 @@ text, and a hand-made post, a ready reel or the news carousel has its own way ou
   held = rulegate.check(row, caption, last=True)      None = post; else {"rule", "ta", "why"} = do not post
   rulegate.mend(row)                                  takes out what may be taken out (a vehicle number, a sentence with a forbidden detail) before the check
   rulegate.picture(prompt)                            None, or why this picture must not be made (a real leader, a government paper, money, a map)
-  rulegate.second_look(row, caption)                  one question to a free model for what no word list can see; held only when a second answer agrees
+  rulegate.second_look(row, caption)                  one question to a free model for what no word list can see; held only when a second answer agrees; a sensitive
+                                                      news that no model has read waits (waits(), tried_again()), ordinary news and power cuts go on
 
 Sources, read on 2 Jan 2027: https://transparency.meta.com/reports/content-restrictions/country/IN/ (the five kinds Instagram hides in India), https://transparency.meta.com/policies/community-standards/
 (violence, suicide, child safety, sexual exploitation, hateful conduct, privacy, misinformation, spam, restricted goods, dangerous organisations), https://help.instagram.com/313829416281232 (what is not
@@ -14,6 +15,7 @@ recommended), https://www.mib.gov.in/sites/default/files/2026-05/it-rules-2021-2
 streets by noname.py, children by pocso.py, suicide and guilt by legal.py, cruelty and confessions by norms.py: this file calls them and adds what was missing.
 A held news is written to poster/rule_held.json (story number, page, rule - never a name) for the 4 PM mail; held on its final words it is not tried again."""
 import datetime
+import hashlib
 import json
 import re
 import sys
@@ -25,6 +27,7 @@ FREE = HERE.parent / "research_free"
 if str(FREE) not in sys.path:
     sys.path.insert(0, str(FREE))
 HELD = HERE / "rule_held.json"
+WAIT = HERE / "rule_wait.json"      # a sensitive news whose last question no model answered: tried again later (only the story number, the time and the number of tries)
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 T = "\u0B80-\u0BFF"
 
@@ -50,10 +53,11 @@ RULES = {
     "politics": ("அரசியல் செய்தி", "Instagram recommendation rules; Meta's India list 2"),
     "ai_label": ("AI குறியீடு (label) இல்லை", "IT Rules 3(3), 4(1A); Meta: AI info label"),
     "text": ("எழுத்துப் பிழை அல்லது முழுமையற்ற வரி", "page's own rule"),
+    "unread": ("AI சரிபார்ப்பு கிடைக்கவில்லை; சென்சிட்டிவ் செய்தி என்பதால் போடவில்லை", "page's own rule"),
 }
 # what the older checks are called here (research_free/known_issues.py)
 KNOWN = {"guilt_word_before_verdict": "guilt", "confession_told": "guilt", "private_phone_in_crime": "private_number", "suicide_method": "suicide",
-         "accused_home_street": "named", "accused_person_area": "named", "driver_named": "named", "person_named_in_crime": "named",
+         "accused_home_street": "named", "accused_person_area": "named", "accused_own_house": "named", "driver_named": "named", "person_named_in_crime": "named",
          "cruel_detail": "cruel", "mental_person_named": "named"}
 
 _W = rf"(?<![{T}])"      # a Tamil word begins here
@@ -389,34 +393,114 @@ and must be answered with false. Answer true only when the quoted words themselv
 _ASKED = ("enmity", "sovereignty", "sexual_detail", "child", "guilt", "cruel", "suicide", "gambling", "contempt", "cure", "how_to", "private_number")
 
 
-def second_look(row, caption="", ask=None):
-    """None or the rule. Held only when the first answer quotes words that really stand in the post and a second question says the same. No answer = the word checks decide."""
-    try:
-        if ask is None:
-            import llm
+# a news that is never posted on the word checks alone: a crime, a death, a missing person, a child, a sexual offence, a fight between groups
+SENSITIVE = re.compile(r"கைது|கொலை|திருட|திருடிய|கொள்ளை|வழிப்பறி|பறிப்பு|மோசடி|கஞ்சா|போதை|பலி(?!ஜ)|உயிரிழ|சடல|மரணம்|இறந்த|தற்கொலை|விஷம்|மாயம்|மாயமா|காணவில்லை|காணாமல்|கடத்த|பாலியல்|போக்சோ|அத்துமீற|சில்மிஷ|தாக்க|தாக்கி|"
+                       r"வெட்டி|குத்தி|மிரட்ட|வழக்கு|சிறை|தண்டனை|குற்ற|விபத்து|மோதல்|கலவர|சிறுமி|சிறுவ|சிறார்|துப்பாக்கி|வெடிகுண்டு|மத(?:\s|க்|த்|ப்)|சாதி|ஜாதி")
 
-            def ask(s, u):
-                before = llm.DEADLINE[0]
-                llm.DEADLINE[0] = min(before or 1e12, time.time() + 90)      # a busy model never keeps a news waiting
-                try:
-                    return llm.ask_json(s, u, light="check")[0]
-                finally:
-                    llm.DEADLINE[0] = before
+
+def sensitive(row, caption=""):
+    """the headline or the first lines tell a crime, a death, a missing person or a child: such a news waits until a model has read its last words"""
+    head, text = texts(row, caption)
+    if re.search(r"மின்\s*தடை|மின்வெட்டு", head):
+        return False
+    return bool(SENSITIVE.search(head) or SENSITIVE.search(_plain(row.get("reel_script"))[:160]))
+
+
+def _free(s, u):
+    import llm
+    before = llm.DEADLINE[0]
+    llm.DEADLINE[0] = min(before or 1e12, time.time() + 90)      # a busy model never keeps a news waiting
+    try:
+        return llm.ask_json(s, u, light="check")[0]
+    finally:
+        llm.DEADLINE[0] = before
+
+
+def _paid(s, u):
+    """the backup when no free model answers, for a sensitive news only"""
+    import llm
+    if not llm.claude_available():
+        raise RuntimeError("no paid backup")
+    return llm.ask_claude(s, u, max_tokens=700)[0]
+
+
+def second_look(row, caption="", ask=None, backup=None):
+    """None, the rule, or {"rule": "unread", "wait": True}. Held only when the first answer quotes words that really stand in the post and a second question says the same.
+    No answer: an ordinary news goes out on the word checks; a sensitive one is asked of the paid backup once and else waits (waits(), tried_again())"""
+    grave = sensitive(row, caption)
+    backup = backup or (_paid if ask is None else None)
+    ask = ask or _free
+
+    def answer(s, u):
+        try:
+            got = ask(s, u)
+            if isinstance(got, dict) and "breaks" in got:
+                return got
+            why = "an answer without 'breaks'"
+        except Exception as e:
+            why = str(e)[:120]
+        if grave and backup:
+            got = backup(s, u)
+            if isinstance(got, dict) and "breaks" in got:
+                return got
+        raise RuntimeError(why)
+    try:
         text = texts(row, caption)[1]
         flat = re.sub(r"\s+", " ", text)
         began = time.time()
-        doubts = ((ask(ASK, "POST:\n" + text[:5000]) or {}).get("breaks") or [])[:3]
+        got = answer(ASK, "POST:\n" + text[:5000])["breaks"]
+        doubts = [b for b in got if isinstance(b, dict)][:3] if isinstance(got, list) else []
         print(f"rule gate: the model read the post in {time.time() - began:.0f} s, doubts: {len(doubts)}", flush=True)
         for b in doubts:
             rule, quote = str(b.get("rule") or ""), re.sub(r"\s+", " ", _plain(b.get("quote") or "")).strip(" .\"'")
             if rule not in _ASKED or len(quote) < 8 or quote not in flat:
                 continue
             line = next(x for x in ASK.split("\n") if x.startswith(rule + " = "))
-            if (ask(AGAIN.format(rule=line), f"QUOTED WORDS: {quote}\n\nWHOLE POST:\n{text[:4000]}") or {}).get("breaks") is True:
+            if answer(AGAIN.format(rule=line), f"QUOTED WORDS: {quote}\n\nWHOLE POST:\n{text[:4000]}").get("breaks") is True:
                 return held(rule, "model: " + str(b.get("reason") or "")[:140])
     except Exception as e:
-        print("rule gate: the model question was not answered (the word checks decide):", str(e)[:120], flush=True)
+        print("rule gate: the model question was not answered", "(a sensitive news: it waits):" if grave else "(the word checks decide):", str(e)[:120], flush=True)
+        return dict(held("unread", "no model answered"), wait=True) if grave else None
     return None
+
+
+WAIT_MIN, WAIT_TRIES, WAIT_HOURS = 20, 8, 6      # a waiting news is tried again every 20 minutes, 8 times or 6 hours at most; then the 4 PM mail tells it
+
+
+def _waiting(path=None):
+    try:
+        got = json.loads(Path(path or WAIT).read_text(encoding="utf-8"))
+        return got if isinstance(got, dict) else {}
+    except Exception:
+        return {}
+
+
+def waits(sid, now=None, path=None):
+    """'' or why this news is not tried now: its last question was not answered a moment ago (the news behind it go first)"""
+    x = _waiting(path).get(str(sid or "")) or {}
+    try:
+        mins = ((now or datetime.datetime.now(IST)) - datetime.datetime.fromisoformat(x["last"])).total_seconds() / 60
+    except Exception:
+        return ""
+    return f"waits: no model has read this sensitive news yet (try {x.get('n')} of {WAIT_TRIES}), again in {max(1, int(WAIT_MIN - mins))} min" if 0 <= mins < WAIT_MIN else ""
+
+
+def tried_again(sid, now=None, path=None):
+    """one more try without an answer is written down. True = it goes on waiting; False = the bound is reached"""
+    now = (now or datetime.datetime.now(IST)).astimezone(IST)
+    rows = {k: x for k, x in _waiting(path).items() if str(x.get("last") or "") >= f"{now - datetime.timedelta(days=2):%Y-%m-%d}"}
+    x = rows.get(str(sid)) or {"first": now.isoformat(timespec="seconds"), "n": 0}
+    x = dict(x, n=int(x.get("n") or 0) + 1, last=now.isoformat(timespec="seconds"))
+    rows[str(sid)] = x
+    try:
+        Path(path or WAIT).write_text(json.dumps(rows, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    except Exception as e:
+        print("rule gate: the waiting news was not written down:", str(e)[:120], flush=True)
+    try:
+        hours = (now - datetime.datetime.fromisoformat(x["first"])).total_seconds() / 3600
+    except Exception:
+        hours = 0
+    return x["n"] < WAIT_TRIES and hours < WAIT_HOURS
 
 
 # ---------------------------------------------------------------- the list for the 4 PM mail
@@ -449,15 +533,46 @@ def of(why):
     return held("politics") if w.startswith("skipped: ") and "topic_mix" in w else None
 
 
+PRIVATE = ("child", "sexual_detail", "health_private", "suicide", "named", "private_number", "unread")
+_PERSONAL = re.compile(r"\bchild\b|pocso|\bminor\b|\bsexual|rule (?:child|sexual_detail|health_private|suicide)|suicide", re.I)
+
+
+def personal(why):
+    """a hold about a child, a sexual offence or a suicide: the logs and files of the repository are public, so its headline and its words are not printed there"""
+    return bool(_PERSONAL.search(str(why or "")))
+
+
+
+
+def mark(url):
+    """a short mark of a link, the same as poster/evening.py code()"""
+    u = str(url or "").strip().split("?")[0].split("#")[0].rstrip("/")
+    u = re.sub(r"/amp$", "", u.replace("://l-www.", "://www.").replace("/amp/story/", "/"))
+    return hashlib.sha1(u.encode()).hexdigest()[:12] if u else ""
+
+
+def _address(rule, row):
+    """what the public list tells of the report"""
+    url = str(row.get("source") or "")
+    return {"mark": mark(url)} if rule in PRIVATE or _SAD_SUBJECT.search(str(row.get("headline_ta") or "")) else {"source": url}
+
+
+_SAD_SUBJECT = re.compile(r"சிறுமி|சிறுவ|சிறார்|மாணவி|மாணவன்|பாலியல்|போக்சோ|அத்துமீற|சில்மிஷ|(?<!\d)(?:[1-9]|1[0-7])\s*வயது")
+
+
 def note(row, page, got, last=False, now=None, path=None):
-    """one entry for the 4 PM mail; 14 days are kept. The file is public: the rule only, never the words that broke it"""
+    """one entry for the 4 PM mail; 14 days are kept. The file is public: the rule only, never the words that broke it - and for a child, a sexual offence, an illness or a
+    suicide no link either (the link's short mark: the mail finds the news in the day's list of everything the papers wrote)"""
     now = (now or datetime.datetime.now(IST)).astimezone(IST)
     sid = str(row.get("story_id") or "")
     rows = {k: x for k, x in held_list(path).items() if str(x.get("day") or "") >= f"{now - datetime.timedelta(days=14):%Y-%m-%d}"}
+    for x in rows.values():      # an entry of before 2 Jan 2027, 14:00 still has the link
+        if x.get("source") and x.get("rule") in PRIVATE:
+            x["mark"] = mark(x.pop("source"))
     old = rows.get(sid)
     if not sid or old and old.get("rule") == got["rule"] and bool(old.get("last")) >= last:
         return False
-    rows[sid] = {"page": page, "day": f"{now:%Y-%m-%d}", "at": f"{now:%H:%M}", "rule": got["rule"], "source": str(row.get("source") or ""), "last": bool(last)}
+    rows[sid] = {"page": page, "day": f"{now:%Y-%m-%d}", "at": f"{now:%H:%M}", "rule": got["rule"], **_address(got["rule"], row), "last": bool(last)}
     try:
         Path(path or HELD).write_text(json.dumps(rows, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     except Exception as e:

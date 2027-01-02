@@ -590,8 +590,8 @@ def last_round(at):
 
 
 def one_event_once(items, st, at):
-    """owner 2 Jan 2027 (Salem posted two events twice on 1 and 2 January): (the news without a second report of an event, [(news, why)] left out): against what was posted or
-    picked in the last two days and against the better news of this round"""
+    """owner 2 Jan 2027 (Salem posted two events twice on 1 and 2 January): (the news without a second report of an event, [(news, why)] left out): against what was posted,
+    written or picked in the last two days and against the better news of this round"""
     try:
         sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "poster"))
         import post
@@ -603,6 +603,12 @@ def one_event_once(items, st, at):
             for i in d.get("ids") or []:
                 if i in pool and i not in now_ids and not pool[i].get("refused"):
                     told.append((pool[i]["title"][:40], {"t": pool[i]["title"], "e": pool[i].get("event") or {}}, when(d.get("at"))))
+        try:      # owner 2 Jan 2027 (Salem RN-1240 = RN-1235): also what is written and still waits in the queue
+            import willpost
+            told += [(i, samenews.event(x.get("headline_ta"), x.get("reel_script"), x.get("source")), post.filed_at(x) or at) for i, x in willpost.waiting(post, recent_rows(), at.date())
+                     if not willpost.CUT.search(str(x.get("headline_ta")))]
+        except Exception as e:
+            log("the queue was not compared:", str(e)[:120])
         return samenews.once(items, told, at)
     except Exception as e:
         log("same-event check not applied:", str(e)[:120])
@@ -1191,6 +1197,15 @@ def _article_gone(url):
         return False
 
 
+def _personal(why):
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "poster"))
+        import rulegate
+        return rulegate.personal(why)
+    except Exception:
+        return "held" in str(why)
+
+
 def cmd_verify():
     """exit 0 = every news picked in the latest round is on Instagram; exit 3 = some are not (the workflow retries, then fails loudly)"""
     st = load_state()
@@ -1227,6 +1242,9 @@ def cmd_verify():
     for k, v in waiting.items():
         log(f"   WAITING {k}: {v[:120]} - {title.get(k, '')[:60]}")
     for k, v in skipped.items():
+        if _personal(v):      # owner 2 Jan 2027: the log is public - no headline and no words of a held news about a child or a sexual offence
+            log(f"   SKIPPED {k}: {v.split(':')[0][:60]}: held by a rule that protects a person")
+            continue
         log(f"   SKIPPED {k}: {v[:160]} - {title.get(k, '')[:60]}")      # held / stale / duplicate: post.py never posts it
     for k, v in bad.items():
         log(f"   NOT POSTED {k}: {v} - {title.get(k, '')[:60]}")

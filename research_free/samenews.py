@@ -1,7 +1,7 @@
 """2 Jan 2027 (owner: one event is posted once; Salem posted the bus accident near Attur twice, RN-1218 and RN-1221, and the New Year bike accident twice, RN-1232 and
 RN-1233, told with another town by the second paper). IS IT THE SAME EVENT, told by two papers? The same file in all 7 repositories.
 
-  marks(title, text)   what a report says of the event: {"k": kind of event, "v": vehicles, "p": places of the district, "d": somebody died, "n": how many, "q": amounts (20 பவுன், 5 கிலோ),
+  marks(title, text)   what a report says of the event: {"k": kind of event, "v": vehicles, "p": places of the district, "d": somebody died, "n": how many, "q": amounts (20 பவுன், 5 கிலோ), "r": who did it to whom in a family,
                        "f": short hashes of name + age ("மணி (28)"), never the names themselves}. Made from the paper's own article when it is read, saved beside the
                        news in research_free/archive/day_list.json ("e"), because our own text has no names and the made files are deleted after the post
   same(a, b)           '' or why two reports tell one event: two people with the same name and age (or one of them and the same kind of event); the same place and the
@@ -23,6 +23,11 @@ _AGED = re.compile(r"([\u0b80-\u0bff.]{2,})(?:\s*\(\s*(?:வயது\s*)?(\d{1,
 _AMOUNT = re.compile(r"(\d+(?:[.,]\d+)?)\s*(பவுன்|சவரன்|கிலோ|டன்|லட்ச|கோடி|ஆயிர|கிராம்|மூட்டை|லிட்டர்|பாட்டில்)")
 _COMMON = re.compile(r"^(?:மோதி|மோதல|லாரி|கார்|ஆட்டோ|பைக்|டூவீல|டிராக்|டிப்பர|தாய்|மகன்|மகள்|பெண்|அரசு|நேற்|இன்று|அடுத்த|அருகே|உயிரிழ|படுகா|விபத்|பரிதா|மோதிய|மோதல்|பலியா|வாலிப|இளைஞ|தொழிலா|பெண்க|போலீச|போலீஸ|விசார|கைது|சம்பவ|சோகம|அதிர்ச|பரபரப|சென்ற|நடந்த|இருந்த|பேருந்|மோட்டா|சைக்கி|"
                      r"இருசக|வாகனம|சாலையி|மாவட்|நேருக்|பயங்கர|கோர|ஒருவர|இருவர|மூவர|காயம்|கவலைக|மருத்து|அனுமதி|மீட்பு|தீவிர|திடீர)")
+# who did it to whom inside a family ('தந்தையை வெட்டிய மகன்'): two reports of one place with the same pair are one event (2 Jan: Salem RN-1235 / RN-1240 had no amount in common)
+_KIN = (("father", r"தந்தை|அப்பா"), ("mother", r"தாய|தாயை|தாயார|அம்மா"), ("wife", r"மனைவி"), ("husband", r"கணவ"), ("son", r"மகன|மகனை"), ("daughter", r"மகள"), ("brother", r"தம்பி|அண்ணன|சகோதரன|சகோதரர"),
+        ("sister", r"அக்கா|தங்கை|சகோதரி"), ("motherinlaw", r"மாமியார"), ("fatherinlaw", r"மாமனார"), ("soninlaw", r"மருமகன"), ("daughterinlaw", r"மருமகள"), ("grandmother", r"பாட்டி"), ("grandfather", r"தாத்தா"))
+_DID = r"(?:வெட்டி|தாக்கி|குத்தி|கொன்ற|கொலை\s*செய்|அடித்|எரித்|கொளுத்தி|கடித்|மிரட்டி|கழுத்த)"
+_PAIR = re.compile(rf"(?<![\u0b80-\u0bff])({'|'.join(p for _, p in _KIN)})[\u0b80-\u0bff]*(?:யை|ளை|னை|ரை|வை|தை|க்கு|யின்)[கசதப]?்?\s+(?:[^\s.,:;]+\s+){{0,5}}?{_DID}[\u0b80-\u0bff]*\s+(?:[^\s.,:;]+\s+){{0,2}}?({'|'.join(p for _, p in _KIN)})")
 LEAD, TEXT = 900, 3000      # the first lines tell where and what; the names come later
 
 
@@ -52,6 +57,15 @@ def _dead(t):
     return int(m.group(1)) if m.group(1).isdigit() else _COUNT[m.group(1)]
 
 
+def _pair(t):
+    """'father<son' when the text says who in a family did it to whom, else '' """
+    m = _PAIR.search(t)
+    if not m:
+        return ""
+    who = [next((k for k, p in _KIN if re.match(p, w)), "") for w in m.groups()]
+    return f"{who[0]}<{who[1]}" if all(who) and who[0] != who[1] else ""
+
+
 def marks(title, text=""):
     """what this report says of its event; {} when it cannot be read. Never raises"""
     try:
@@ -60,7 +74,7 @@ def marks(title, text=""):
         lead = f"{title}. {text[:LEAD]}"
         people = {hashlib.sha1(f"{n.split('.')[-1][:5]}|{a}".encode()).hexdigest()[:8] for n, a in ((m.group(1), m.group(2) or m.group(3)) for m in _AGED.finditer(text)) if len(n.split(".")[-1]) >= 2}
         out = {"k": _kind(title, lead), "v": [k for k, p in VEHICLES if re.search(p, lead)], "p": sorted(allnews.places_in(lead))[:8], "n": _dead(title) or _dead(lead), "d": int(bool(re.search(_DEAD, lead))),
-               "q": sorted({a.replace(",", "") + " " + b for a, b in _AMOUNT.findall(lead)})[:6], "f": sorted(people)[:12]}
+               "r": _pair(title) or _pair(lead), "q": sorted({a.replace(",", "") + " " + b for a, b in _AMOUNT.findall(lead)})[:6], "f": sorted(people)[:12]}
         return {k: v for k, v in out.items() if v}
     except Exception as e:
         print("the marks of a news were not made:", str(e)[:100], flush=True)
@@ -81,6 +95,8 @@ def same(a, b):
     dead = (x.get("n"), y.get("n"))
     if kind == "accident" and places and len(cars) >= 2 and not strangers and x.get("d") == y.get("d") and (None in dead or dead[0] == dead[1]):
         return "the same place and vehicles"
+    if places and x.get("r") and x.get("r") == y.get("r") and not strangers and (None in dead or dead[0] == dead[1]):
+        return "the same place and family"
     if places and set(x.get("q") or ()) & set(y.get("q") or ()) and not strangers:
         return "the same place and amount"
     rare = {w for w in _stems(a.get("t")) & _stems(b.get("t")) if not _COMMON.search(w) and not _place(w)}

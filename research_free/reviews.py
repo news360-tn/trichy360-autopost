@@ -28,6 +28,34 @@ COLUMN_URL = re.compile(r"/the-answers?-of-the-hour(?:/|$)|an(?:t|th|dh)umani|di
 COLUMN = re.compile(r"அந்துமணி|வாசகர்(?:கள்)?\s*கேள்வி")
 _READER = re.compile(r"^[ \t]*[^\n:,]{2,40},[ \t]*[^\n:,\d]{2,30}:[ \t]*$", re.M)
 COLUMN_REASON = "feature / readers' question and answer column - not news"
+SERIAL = re.compile(r"\|\s*[^|]{3,60}\s[-–—]\s*\d{1,3}\s*$|(?:தொடர்|பாகம்|அத்தியாயம்)\s*[-–—:]?\s*\d{1,3}\s*$")
+SERIAL_REASON = "feature / part of a serial column - not news"
+
+# owner 2 Jan 2027 (Coimbatore RN-1752, 'damp walls and black fungus: an engineer's advice'; before it RN-86 seven signs of a stroke, RN-91 a recipe, RN-389 tips for old age, RN-967 wall
+# plaster, RN-1750 a white tongue): an article that only gives advice has no event, no day and no office behind it - it is no news. What an office, a camp, a
+# scheme, a job or a warning tells the people is a service and stays
+ADVICE = re.compile(r"(?:தயாரிப்பது|செய்வது|சமைப்பது|தயாரிக்கும்\s*முறை|செய்முறை)\s*(?:எப்படி|விளக்கம்|[?!.]|$)|ரெசிபி|சமையல்\s*குறிப்பு|கவனிக்க\s*வேண்டிய\s*(?:\d+\s*)?(?:அறிகுறி|விஷய)|(?:\d+|முக்கிய)\s*அறிகுறிகள்|அலட்சியப்படுத்தா|அலட்சியம்\s*வேண்டாம்|"
+                    r"காரணங்கள்\s*(?:மற்றும்|,|&)\s*(?:தீர்வு|சிகிச்சை|தடுக்கும்)|(?:வீட்டு|பாட்டி|கை)\s*வைத்தியம்|முகப்பொலிவு|உடல்\s*எடை(?:யை)?\s*(?:குறை|கூட)|இளமை\s*திரும்ப|(?:சாப்பிட்டால்|குடித்தால்|சாப்பிடுவதால்|குடிப்பதால்)\S*\s*(?:என்ன|கிடைக்கும்|நன்மை|ஏற்படும்)|"
+                    r"(?:தொல்லையா|பிரச்[னச]ை?னை?யா|கவலையா|அவதியா|சிரமமா|வேண்டுமா|படலமா|வலியா)\s*\?.{0,80}(?:தீர்வு|இதோ|டிப்ஸ்|வழிகள்|ஆலோசனை|காரணங்கள்|இப்படி|இதை\s*செய்)|(?<![஀-௿])டிப்ஸ்(?![஀-௿])|எளிய\s*(?:வழிகள்|குறிப்புகள்|வழிமுறைகள்)|"
+                    r"(?:தவிர்க்க|பராமரிக்க|பாதுகாக்க|சேமிக்க|குறைக்க)\s*(?:எளிய\s*|சில\s*|\d+\s*)(?:வழிகள்|யோசனைகள்|ஆலோசனைகள்)|ஓய்வுக்கால\s*ஆலோசனை|கட்டுவோர்\s*கவனத்திற்கு")
+SERVICE = re.compile(r"அரசு|துறை|கலெக்டர்|ஆட்சியர்|போலீ|காவல்|நகராட்சி|மாநகராட்சி|ஊராட்சி|பேரூராட்சி|அமைச்சர்|அதிகாரி|விண்ணப்ப|மானிய|திட்டம்|திட்டத்த|முகாம்|வேலைவாய்ப்பு|வேலை\s*வாய்ப்பு|தேர்வு|பதிவு|சேர்க்கை|உதவித்தொகை|மின்\s*(?:தடை|வாரிய|கட்டண)|"
+                     r"பஸ்|பேருந்து|ரயில்|எச்சரிக்கை|ஆதார்|ரேஷன்|பட்டா|வாக்காளர்|காப்பீடு|கண்காட்சி|நாளை|இன்று|தேதி|பயிர்|விவசாயி|விவசாய|கைது|மோசடி|புகார்|உயிரிழ|பலி|விபத்து|டாஸ்மாக்|கோ[யவ]ில்|விழா")
+ADVICE_REASON = "feature / advice or how-to article - not news"
+# the text of an article that only gives advice: most sentences say what one can, must or should do, and no sentence tells of a day, an office or something that happened
+_GENERAL = re.compile(r"(?:லாம்|வேண்டும்|கூடாது|அவசியம்|நல்லது|சிறந்தது|ஏற்படும்|இருக்கும்|முடியும்|உதவும்|தரும்|குறையும்|அதிகரிக்கும்|செய்யவும்|தவிர்க்கவும்|ஏற்படுகிறது|உள்ளது|ஆகும்)(?:\s+என\S*\s*.{0,90})?\s*[.!?]*$")
+_HAPPENED = re.compile(r"நேற்று|இன்று|நாளை|தேதி|கிழமை|கலெக்டர்|ஆட்சியர்|அமைச்சர்|போலீ|அதிகாரி|நகராட்சி|அலுவலர்|அலுவலக|நடந்தது|நடைபெற|நடந்த|கைது|தெரிவித்த(?:ார்|னர்|ுள்ள)|வழங்கின|அறிவித்த|அறிவிப்ப|முகாம்|விண்ணப்ப|கூட்டம்|உயிரிழ|கோரிக்கை|புகார்|"
+                       r"ஜனவரி|பிப்ரவரி|மார்ச்|ஏப்ரல்|ஜூன்|ஜூலை|ஆகஸ்ட்|செப்டம்பர்|அக்டோபர்|நவம்பர்|டிசம்பர்|அரசு|துறை|மானிய|திட்டத்த|பல்கலை|ஆணைய|ஒப்புதல்|நியமன|ஊழியர்|வலியுறுத்த|திறப்ப|கோடி")
+
+
+def advice(title, text=""):
+    """the article only gives advice (health, house, kitchen, money); a service notice never counts"""
+    t, x = str(title or ""), str(text or "")
+    if SERVICE.search(t):
+        return False
+    if ADVICE.search(t):
+        return True
+    s = [y for y in re.split(r"(?<=[^.\s][^.\s][.!?])\s+|\n", x[:3500]) if len(y.strip()) > 25]
+    return len(s) >= 6 and sum(bool(_GENERAL.search(y.strip())) for y in s) >= 0.5 * len(s) and sum(bool(_HAPPENED.search(y)) for y in s) <= 0.1 * len(s)
 
 
 def _ours(title):
@@ -61,6 +89,10 @@ def why(title, url="", text=""):
         return REASON
     if COLUMN_URL.search(u) or COLUMN.search(t) or len(_READER.findall(x)) >= 2:
         return COLUMN_REASON
+    if SERIAL.search(t) and not _ours(t.split("|")[0]):
+        return SERIAL_REASON
+    if advice(t, x):
+        return ADVICE_REASON
     if (LIST_URL.search(u) or LIST.search(t)) and not _ours(t):
         return LIST_REASON
     if EVENT.search(t):

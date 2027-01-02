@@ -103,9 +103,11 @@ except ImportError:
     _sys.path.insert(0, str(_Path(__file__).resolve().parent))
     import legal as _legal
 import accused as _accused
+import crimehome as _crimehome
 import noname as _noname
 import norms as _norms
 import pocso as _pocso      # noqa: E402
+import tidy as _tidy
 ISSUES += [
     ("guilt_word_before_verdict", "legal audit 16 Dec (14 posts called an arrested person guilty)", _legal.guilt,
      {"headline_ta": "நகரில் கொலை: குற்றவாளி கைது", "reel_script": "நகரில் நடந்த கொலை வழக்கில் குற்றவாளியை போலீசார் கைது செய்தனர்."},
@@ -127,6 +129,12 @@ ISSUES += [
      {"headline_ta": "நகரில் கத்தியுடன் சுற்றிய வாலிபர் கைது", "reel_script": "கத்தியுடன் சுற்றிய கோகுல் நகர் பகுதியைச் சேர்ந்த 35 வயது வாலிபரை போலீசார் கைது செய்தனர்.", "caption": "x"},
      {"headline_ta": "நகரில் மூதாட்டியிடம் நகை பறிப்பு: ஒருவர் கைது", "reel_script": "காந்தி நகர் 2வது தெருவில், நேரு நகர் பகுதியைச் சேர்ந்த 70 வயது மூதாட்டியிடம் 3 பவுன் நகை பறிக்கப்பட்டது. "
       "சேலத்தைச் சேர்ந்த ஒருவரை போலீசார் கைது செய்தனர்.", "caption": "x"}),
+    ("accused_own_house", "owner 2 Jan 2027 (Erode RN-1216, Salem RN-1235 told the village and the colony of the house where the accused person lives)", _crimehome.told,
+     {"headline_ta": "நாமக்கல் அருகே வீட்டில் கஞ்சா செடி வளர்த்த வாலிபர் கைது", "reel_script": "நாமக்கல் அருகே பெரியபட்டி காமராஜர் நகரில் ஒரு வீட்டில் கஞ்சா செடி வளர்த்ததாக வாலிபரை போலீசார் கைது செய்தனர்.", "caption": "📍 இடம்: பெரியபட்டி, நாமக்கல்"},
+     {"headline_ta": "நாமக்கல் அருகே வீட்டில் கஞ்சா செடி வளர்த்த வாலிபர் கைது", "reel_script": "நாமக்கல் அருகே ஒரு வீட்டில் கஞ்சா செடி வளர்த்ததாக வாலிபரை போலீசார் கைது செய்தனர்.", "caption": "📍 இடம்: நாமக்கல்"}),
+    ("text_fault", "owner 2 Jan 2027 (an empty 'நேரம்:' line, the same sentence twice, 'send it to those on that road' in a train news)", _tidy.told,
+     {"headline_ta": "நகரில் அனுமதியின்றி மது விற்பனை: 5 பேர் கைது", "reel_script": "நகரில் அனுமதியின்றி மது விற்ற 5 பேர் கைது செய்யப்பட்டனர். போலீசாருக்குத் தகவல் கிடைத்தது. 5 பேர் கைது செய்யப்பட்டனர். 53 பாட்டில்கள் பறிமுதல் செய்யப்பட்டன.", "caption": "x"},
+     {"headline_ta": "நகரில் அனுமதியின்றி மது விற்பனை: 5 பேர் கைது", "reel_script": "நகரில் அனுமதியின்றி மது விற்ற 5 பேர் கைது செய்யப்பட்டனர். போலீசாருக்குத் தகவல் கிடைத்தது. 53 பாட்டில்கள் பறிமுதல் செய்யப்பட்டன.", "caption": "x"}),
     ("driver_named", "owner 2 Jan 2027 (35 of 430 accident news named the driver or the conductor)", _accused.driver,
      {"headline_ta": "நாமக்கல் அருகே தனியார் பஸ் மோதி முதியவர் பலி", "reel_script": "நாமக்கல் அருகே தனியார் பஸ் மோதியது. பஸ் டிரைவர் முருகேசன் என்பவர் மீது போலீசார் வழக்குப் பதிவு செய்தனர்.", "caption": "x"},
      {"headline_ta": "நாமக்கல் அருகே தனியார் பஸ் மோதி முதியவர் பலி", "reel_script": "நாமக்கல் அருகே தனியார் பஸ் மோதியது. பஸ் டிரைவர் மீது போலீசார் வழக்குப் பதிவு செய்தனர்.", "caption": "x"}),
@@ -191,7 +199,7 @@ PAREN_EN = re.compile(r"\s*[(\[]\s*[A-Za-z][A-Za-z0-9 .,'&/-]*[)\]]")
 
 
 # repair() puts these right in most news: a draft is written again only when it could not
-BY_CODE = ("accused_person_area", "driver_named")
+BY_CODE = ("accused_person_area", "driver_named", "accused_own_house", "text_fault")
 
 
 def _no_party(story):
@@ -258,5 +266,5 @@ def repair(story):
                 new.append(ln)
             sl["lines"] = new or sl.get("lines")
         out["slides_spec"] = json.dumps(sp, ensure_ascii=False) if as_text else sp
-    return _gate().take_out(_no_party(_accused.repair_driver(_accused.repair(_noname.repair(_norms.repair(_pocso.town_only(out)))))))      # owner 31 Dec: the Press Council's norms (research_free/norms.py), then: one person named in a crime news is told in general; 2 Jan: the accused person's area and age, a driver's name (research_free/accused.py)
+    return _gate().take_out(_tidy.repair(_crimehome.repair(_no_party(_accused.repair_driver(_accused.repair(_noname.repair(_norms.repair(_pocso.town_only(out)))))))))      # owner 31 Dec: the Press Council's norms (research_free/norms.py), then: one person named in a crime news is told in general; 2 Jan: the accused person's area and age, a driver's name (research_free/accused.py), the small place when the crime was in that person's own house (crimehome.py), empty field lines and sentences said twice (tidy.py)
 

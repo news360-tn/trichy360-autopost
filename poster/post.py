@@ -4954,7 +4954,9 @@ def facebook_share_email(now=None):
             for f, d in due[:15]:
                 try:
                     link = ig("GET", d["ig_media"], token, fields="permalink").get("permalink", "")
-                except Exception:
+                except Exception as e:
+                    if ig_gone(facebook, pg, d, e):
+                        continue
                     link = ""
                 link = link or d.get("ig_link", "")      # owner 24 Nov: a record that only knows the reel's Instagram link
                 if not link:
@@ -4987,6 +4989,20 @@ def facebook_share_email(now=None):
 VIEWS_TRIES = 3      # owner 14 Dec: Facebook views reads of one news before it is skipped
 
 
+IG_GONE = re.compile(r"does not exist|nonexisting|error_subcode['\"]: 33\b", re.I)
+
+
+def ig_gone(facebook, pg, d, e):
+    """owner 2 Jan 2027 (Namakkal RN-1610): the Instagram post was deleted by hand and its video was asked for again in every check, one failed call every 5 minutes. A post
+    that Instagram no longer has is noted once and never asked for again"""
+    if not IG_GONE.search(str(e)):
+        return False
+    d.update(status="skipped", why="the Instagram post is gone (deleted) - not asked for again")
+    facebook._save(pg, d["story"], d.get("kind", "reel"), d)
+    log(f"Facebook {pg}: {d.get('story')} - its Instagram post is gone, not asked for again")
+    return True
+
+
 def fb_judge_views(facebook, pg, d):
     """owner 12 Dec: 2 h after the Instagram post its views decide - only the page's top news go to Facebook. True = it may go on
     (judged and in the top share); False = not now (views not read: tried again in the next check) or skipped for good."""
@@ -4997,7 +5013,10 @@ def fb_judge_views(facebook, pg, d):
         if v is None and isinstance(data[0].get("total_value"), dict):
             v = data[0]["total_value"].get("value")
         views = int(v or 0)
-    except Exception as e:      # owner 14 Dec: an unreadable views count is a try - after VIEWS_TRIES the news is skipped (it blocked the queue 24 h)
+    except Exception as e:
+        if ig_gone(facebook, pg, d, e):
+            return False
+        # owner 14 Dec: an unreadable views count is a try - after VIEWS_TRIES the news is skipped (it blocked the queue 24 h)
         d["views_tries"] = int(d.get("views_tries", 0)) + 1
         if d["views_tries"] >= VIEWS_TRIES:
             d.update(status="skipped", why=f"Instagram views could not be read {VIEWS_TRIES} times ({str(e)[:120]})")
@@ -5059,7 +5078,13 @@ def facebook_catchup():
                 log(f"Facebook catch-up {pg}: {d.get('story')} still waits ({why})")
                 continue
             token = bridge_get("token", page=pg)["token"]
-            url = (ig("GET", d["ig_media"], token, fields="media_url") or {}).get("media_url")
+            try:
+                url = (ig("GET", d["ig_media"], token, fields="media_url") or {}).get("media_url")
+            except Exception as e:
+                if ig_gone(facebook, pg, d, e):
+                    continue
+                url = ""
+                log(f"Facebook catch-up {pg}: {d.get('story')} not read:", str(e)[:160])      # a try like any other: after MAX_TRIES it is given up
             path = localmedia.download(url, "facebook.mp4") if url else None
             if not path:
                 d["tries"] = int(d.get("tries", 0)) + 1
@@ -5898,12 +5923,17 @@ def rule_stop(row, caption, page):
                 saved = {}
             if not saved.get("rule_ok"):
                 got = rulegate.second_look(row, caption)
+                if got and got.get("wait"):      # owner 2 Jan 2027: no model answered and the news is sensitive - it waits, the others go on
+                    if rulegate.tried_again(sid):
+                        log("NOT POSTED NOW -", sid, "rule gate: a sensitive news that no model has read yet - tried again in a later run")
+                        return True
+                    got = {k: v for k, v in got.items() if k != "wait"}
                 if not got and saved:
                     asked.write_text(json.dumps(dict(saved, rule_ok=1), ensure_ascii=False), encoding="utf-8")
     if not got:
         log("rule gate:", sid, "passed")
         return False
-    log("NOT POSTED -", sid, "rule gate:", got["rule"], "-", got["why"][:200])
+    log("NOT POSTED -", sid, "rule gate:", got["rule"], "-", "(the words stay out of the public log)" if got["rule"] in rulegate.PRIVATE else got["why"][:200])
     if not DRY:
         rulegate.note(row, page, got, last=True)
     return True
@@ -5945,6 +5975,7 @@ def news_hold(row):
                               "slides_spec": row.get("slides_spec") or "", "category": row.get("category") or "",
                               "location": row.get("location") or ""})
         if pp_:
+            pp_ = [re.sub(r"\s*\([^()]*[\u0B80-\u0BFF][^()]*\)", "", x) for x in pp_]      # owner 2 Jan 2027: the log is public - never the name of a child in it
             return "held: " + "; ".join(pp_)[:200]
     except Exception as e:
         log("POCSO check not run:", str(e)[:120])
@@ -5976,9 +6007,10 @@ def skip_reason(row):
     try:      # owner 2 Jan 2027: a news the last rule check held is not built again
         import rulegate
         before = rulegate.held_before(row.get("story_id"))
+        later = "" if before else rulegate.waits(row.get("story_id"))
     except Exception:
-        before = None
-    why = f"rule {before['rule']}: held on its final words" if before else _skip_reason_base(row)
+        before, later = None, ""
+    why = f"rule {before['rule']}: held on its final words" if before else later or _skip_reason_base(row)
     return why or news_hold(row) or change_hold(row)
 
 
