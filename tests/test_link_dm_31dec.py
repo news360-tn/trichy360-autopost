@@ -132,13 +132,15 @@ def test_asks(t, ok):
 class Insta:
     def __init__(self, comments, count=None, fail=None):
         self.comments, self.count, self.fail, self.sent, self.reads, self.chats = comments, count or len(comments), fail, [], 0, []
+        self.made, self.caption = f"{datetime.now(timezone.utc):%Y-%m-%dT%H:%M:%S}+0000", ""
 
     def ig(self, method, path, token, **kw):
         assert method == "GET"
         if path == "me":
             return {"user_id": "9", "username": "own.page"}
         if path.endswith("/media"):
-            return {"data": [{"id": "77", "comments_count": self.count, "timestamp": "x", "permalink": "https://www.instagram.com/reel/AbCdEf12345/"}]}
+            return {"data": [{"id": "77", "comments_count": self.count, "timestamp": self.made, "caption": self.caption,
+                              "permalink": "https://www.instagram.com/reel/AbCdEf12345/"}]}
         if path.endswith("/conversations"):
             return {"data": self.chats}
         self.reads += 1
@@ -150,8 +152,8 @@ class Insta:
         self.sent.append((cid or person, text))
 
 
-def comment(i, text, user="viewer", days=0):
-    return {"id": str(i), "text": text, "username": user, "timestamp": (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%S+0000")}
+def comment(i, text, user="viewer", days=0, minutes=0):
+    return {"id": str(i), "text": text, "username": user, "timestamp": (datetime.now(timezone.utc) - timedelta(days=days, minutes=minutes)).strftime("%Y-%m-%dT%H:%M:%S+0000")}
 
 
 @pytest.fixture
@@ -161,6 +163,7 @@ def page(monkeypatch, tmp_path):
         monkeypatch.setattr(linkdm, "HERE", tmp_path)
         monkeypatch.setattr(linkdm, "token", lambda p: "T")
         monkeypatch.setattr(linkdm, "not_its_turn", lambda *a: False)
+        monkeypatch.setattr(linkdm, "day_file", lambda p: tmp_path / "day_list.json")
         monkeypatch.setattr(linkdm.post, "ig", fake.ig)
         monkeypatch.setattr(linkdm, "send", fake.send)
         return fake
@@ -170,7 +173,7 @@ def page(monkeypatch, tmp_path):
 
 
 def later(p="p"):
-    """the page's 10-15 minutes are over"""
+    """the page's waiting time is over"""
     f = linkdm.STATE / f"{p}.json"
     st = json.loads(f.read_text(encoding="utf-8"))
     st.pop("next", None)
@@ -191,19 +194,20 @@ def test_one_message_for_one_comment(page, capsys):
     assert "viewer" not in out and "செய்தி" not in out      # the repo and its logs are public
 
 
-def test_one_message_then_10_to_15_minutes(page, monkeypatch):
+def test_one_message_then_the_next_after_5_minutes(page, monkeypatch):
+    """owner 2 Jan 2027: one person is answered at a time, the next one 5 minutes later (31 Dec: 10 to 15)"""
     f = page(Insta([comment(1, "LINK"), comment(2, "link"), comment(3, "லிங்க்")]))
     linkdm.run("p")
     assert [c for c, _ in f.sent] == ["1"]
     w = linkdm.wait_min(linkdm.load("p"))
-    assert 9.5 < w <= 15
+    assert 3 < w < 5 and linkdm.load("p")["waiting"] == 2      # the runs come every 5 minutes, sometimes a little early
     monkeypatch.setattr(linkdm, "token", lambda p: pytest.fail("Instagram was called while the page waits"))
     assert set(linkdm.run("p")) == {"wait"} and len(f.sent) == 1
     monkeypatch.setattr(linkdm, "token", lambda p: "T")
     for n in (2, 3):
         later()
         linkdm.run("p")
-        assert [c for c, _ in f.sent] == [str(i) for i in range(1, n + 1)]
+        assert [c for c, _ in f.sent] == [str(i) for i in range(1, n + 1)] and linkdm.load("p")["waiting"] == 3 - n
     later()
     linkdm.run("p")
     assert len(f.sent) == 3
@@ -219,11 +223,15 @@ def test_a_limit_waits_a_refused_comment_does_not_come_back(page):
     linkdm.run("p")
     f.fail = None
     linkdm.run("p")
+    assert not f.sent      # owner 2 Jan 2027: nothing for 15 minutes after a failed message
+    later()
+    linkdm.run("p")
     assert len(f.sent) == 1
     later()
     g = page(Insta([comment(5, "LINK")], count=9, fail="Instagram messages: {'message': 'The comment is invalid', 'code': 100}"))
     linkdm.run("p")
     g.fail, g.count = None, 10
+    later()
     linkdm.run("p")
     assert not g.sent
 
@@ -272,14 +280,57 @@ def test_a_direct_message_without_a_news_is_asked_once_and_others_are_left_to_th
     assert len(f.sent) == 1      # not asked a second time
 
 
-def test_a_comment_goes_before_a_direct_message(page):
-    f = page(Insta([comment(1, "LINK")]))
-    f.chats = [chat("LINK", share="https://www.instagram.com/reel/AbCdEf12345/")]
+def test_comments_and_direct_messages_are_one_list_the_oldest_first(page, capsys):
+    """owner 2 Jan 2027: a look reads both"""
+    f = page(Insta([comment(1, "LINK", minutes=90), comment(2, "link", minutes=10)]))
+    f.chats = [chat("LINK", share="https://www.instagram.com/reel/AbCdEf12345/")]      # an hour ago
+    for n, want in enumerate((["1"], ["1", "55"], ["1", "55", "2"]), 1):
+        linkdm.run("p")
+        assert [c for c, _ in f.sent] == want
+        assert linkdm.load("p")["waiting"] == 3 - n
+        later()
+    text = (linkdm.STATE / "p.json").read_text(encoding="utf-8") + capsys.readouterr().out
+    assert "viewer" not in text and '"55"' not in text and "waiting 2" in text      # only the number is kept, never who waits
     linkdm.run("p")
-    assert [c for c, _ in f.sent] == ["1"]
-    later()
+    assert len(f.sent) == 3
+
+
+def test_three_waiting_people_get_their_answer_in_three_runs(page, monkeypatch):
+    """the real clock of the runs: every 5 minutes, one look in 15 minutes only while nobody waits"""
+    real = linkdm.not_its_turn
+    f = page(Insta([comment(i, "LINK", minutes=60 - i) for i in (1, 2, 3)]))
+    monkeypatch.setattr(linkdm, "not_its_turn", real)
+    start = datetime(2027, 1, 2, 6, 0, tzinfo=timezone.utc)
+    start += timedelta(minutes=5 * next(i for i in range(3) if not real("p", {}, start + timedelta(minutes=5 * i))))
+
+    class Clock(datetime):
+        at = start
+
+        @classmethod
+        def now(cls, tz=None):
+            return cls.at
+    for c in f.comments:
+        c["timestamp"] = (start - timedelta(minutes=60 - int(c["id"]))).strftime("%Y-%m-%dT%H:%M:%S+0000")
+    monkeypatch.setattr(linkdm, "datetime", Clock)
+    sent, looks = [], []
+    for i in range(10):
+        Clock.at = start + timedelta(minutes=5 * i, seconds=-20 * (i % 2))      # the timer is sometimes a little early
+        looks.append("wait" not in linkdm.run("p"))
+        sent.append(len(f.sent))
+    assert sent[:4] == [1, 2, 3, 3]
+    assert looks[:3] == [True] * 3 and 2 <= sum(looks[3:]) <= 3      # then one look in 15 minutes again
+
+
+@pytest.mark.parametrize("code,waiting", [(613, 2), (100, 1)])      # a limit keeps the request; a comment that cannot be answered is given up
+def test_after_a_failed_message_15_minutes(page, code, waiting):
+    f = page(Insta([comment(1, "LINK", minutes=9), comment(2, "LINK")], fail=f"Instagram messages: {{'message': 'No', 'code': {code}}}"))
     linkdm.run("p")
-    assert [c for c, _ in f.sent] == ["1", "55"]
+    st = linkdm.load("p")
+    assert not f.sent and 14 < linkdm.wait_min(st) <= 15 and st["waiting"] == waiting
+
+
+def test_what_stops_the_messages():
+    assert linkdm.STOP.search("code 190: x") and linkdm.STOP.search("code 10: x") and not linkdm.STOP.search("code 10/2534022: outside of allowed window")
 
 
 def test_the_five_minute_check_runs_it():
@@ -301,10 +352,120 @@ def test_a_post_made_by_hand_answers_too(monkeypatch, tmp_path):
     assert linkdm.by_ref(own[1:], "page360") == {} and linkdm.by_ref([dict(own[0], username="viewer")], "page360") == {}      # only the page's own comment counts
 
 
-def test_while_nobody_asks_the_comments_are_read_once_in_15_minutes():
+def test_while_nobody_waits_a_page_is_looked_at_once_in_15_minutes():
     from datetime import datetime, timedelta, timezone
     t0 = datetime(2026, 12, 31, 6, 0, tzinfo=timezone.utc)
     day = [t0 + timedelta(minutes=5 * i) for i in range(12 * 12)]
     for p in ("karur", "salem", "namakkal", "trichy", "erode", "coimbatore"):
         assert sum(not linkdm.not_its_turn(p, {}, t) for t in day) == len(day) / 3
-        assert not any(linkdm.not_its_turn(p, {"next": (t - timedelta(minutes=5)).isoformat()}, t) for t in day)      # somebody asked just now
+        for st in ({"next": None}, {"waiting": 0}):      # owner 2 Jan 2027: also right after an answer, when nobody else waits
+            assert sum(not linkdm.not_its_turn(p, dict(st, next=(t - timedelta(minutes=5)).isoformat()), t) for t in day) == len(day) / 3
+        assert not any(linkdm.not_its_turn(p, {"waiting": 1}, t) for t in day)
+
+
+# ---- owner 2 Jan 2027: SOURCE counts like LINK, and the posts the owner makes by hand give their link too
+@pytest.mark.parametrize("t,ok", [("source", True), ("SOURCE", True), ("Sources please", True), ("soruce", True), ("sorce", True), ("souce", True), ("சோர்ஸ்", True), ("சோர்ஸு", True),
+                                  ("சோர்ஸை அனுப்புங்க", True), ("சோர்ஸ் வேணும்", True), ("resource", False), ("outsourcing", False), ("ரிசோர்ஸ்", False), ("சோர்வு", False), ("of course", False)])
+def test_source_is_the_same_as_link(t, ok):
+    assert linkdm.asks(t) is ok
+
+
+def test_only_link_is_offered():
+    assert "SOURCE" not in post.LINK_LINE.upper().replace("SOURCE LINK", "") and "LINK" in post.LINK_LINE
+
+
+def news(t, u, **kw):
+    import daylist
+    return {daylist.key_of(u): dict({"t": t, "u": u, "s": "தினமலர்", "p": "2027-01-01T08:00", "at": f"{datetime.now(timezone.utc):%Y-%m-%dT%H:%M:%S}+00:00"}, **kw)}
+
+
+GOATS = news("வெறிநாய் கடித்து 4 ஆடுகள் பலி", "https://www.dinamalar.com/n/goats/1")
+OTHERS = {**news("கல்லூரியில் 4ம் நாளாக சமையலர்கள் தர்ணா", "https://www.dinamalar.com/n/cooks/2"), **news("பாலத்தில் மின்விளக்கு பொருத்தும் பணி மும்முரம்", "https://www.dinamalar.com/n/lights/3")}
+GOAT_POST = "🐐 கிராமத்தில் வெறிநாய் கடித்து 4 ஆடுகள் பலி\n\nஒரு பெண் வளர்த்து வந்த ஆடுகளை வெறிநாய் கடித்துள்ளது. 4 ஆடுகள் பலி, ஒரு ஆடு காயம்."
+
+
+@pytest.fixture
+def hand(page, tmp_path):
+    """a post made by hand: no record of ours"""
+    def start(listed, caption, comments=(), chats=()):
+        for x in (tmp_path / "posted").glob("*.json"):
+            x.unlink()
+        (tmp_path / "day_list.json").write_text(json.dumps(listed), encoding="utf-8")
+        f = page(Insta([comment(1, "source"), *comments]))
+        f.caption, f.chats = caption, list(chats)
+        return f
+    return start
+
+
+def test_a_hand_made_post_with_its_number(hand):
+    import daylist
+    u = "https://www.dinamalar.com/n/cooks/2"
+    f = hand({**GOATS, **OTHERS}, GOAT_POST, [comment(2, f"📰 தினமலர்\n\nRef: {daylist.key_of(u)[:8]}", user="own.page")])
+    linkdm.run("p")
+    assert u in f.sent[0][1]      # the number is surer than the caption
+
+
+def test_a_hand_made_post_without_a_number_is_found_by_its_caption(hand, capsys):
+    f = hand({**GOATS, **OTHERS}, GOAT_POST)
+    linkdm.run("p")
+    assert "https://www.dinamalar.com/n/goats/1" in f.sent[0][1] and "தினமலர்" in f.sent[0][1]
+    st = linkdm.load("p")
+    assert st["links"]["77"]["u"].endswith("/goats/1")      # remembered; the caption is not
+    assert "கிராமத்தில்" not in json.dumps(st, ensure_ascii=False) + capsys.readouterr().out
+
+
+@pytest.mark.parametrize("second", ["வெறிநாய் கடித்து 6 ஆடுகள் பலி: விவசாயி வேதனை", "வெறிநாய் கடித்து 6 ஆடுகள் பலி"])
+def test_two_similar_news_send_nothing(hand, capsys, second):
+    f = hand({**GOATS, **OTHERS, **news(second, "https://www.dinamalar.com/n/goats/9")}, GOAT_POST)
+    linkdm.run("p")
+    assert not f.sent and "no_link 1" in capsys.readouterr().out
+    assert linkdm.load("p")["waiting"] == 0
+
+
+def test_two_papers_with_the_same_news_are_no_doubt(hand):
+    f = hand({**GOATS, **OTHERS, **news("கிராமத்தில் வெறிநாய் கடித்து 4 ஆடுகள் பலி", "https://www.hindutamil.in/n/goats/9")}, GOAT_POST)
+    linkdm.run("p")
+    assert "/goats/" in f.sent[0][1]
+
+
+@pytest.mark.parametrize("caption", ["🎉 ஷாப்பிங் திருவிழாவில் புத்தாண்டு கொண்டாட்டம்! மேடையில ஆட்டம் பாட்டம்", "", "🐐 வெறிநாய் கடித்து 7 ஆடுகள் பலி\n\nஆடுகளை வெறிநாய் கடித்துள்ளது.",
+                                     "⚡ நாளை மின்தடை: வெறிநாய் கடித்து 4 ஆடுகள் பலி"])
+def test_a_post_that_is_not_clearly_in_the_list_sends_nothing(hand, capsys, caption):
+    f = hand({**GOATS, **OTHERS}, caption)
+    linkdm.run("p")
+    assert not f.sent and "no_link 1" in capsys.readouterr().out
+
+
+def test_a_direct_message_that_shares_a_hand_made_post(hand, capsys):
+    share = "https://www.instagram.com/reel/AbCdEf12345/"
+    f = hand({**GOATS, **OTHERS}, GOAT_POST, chats=[chat("SOURCE", share=share)])
+    f.comments.clear()
+    linkdm.run("p")
+    assert f.sent[0][0] == "55" and "/goats/1" in f.sent[0][1]
+    later()
+    g = hand(OTHERS, GOAT_POST, chats=[chat("LINK", user="58", share=share)])
+    g.comments.clear()
+    (linkdm.STATE / "p.json").unlink()
+    linkdm.run("p")
+    linkdm.run("p")
+    assert not g.sent and capsys.readouterr().out.count("no_link 1") == 1      # not known: nothing is sent, counted once
+
+
+def test_comments_under_hand_made_posts_are_read_again_once(hand):
+    f = hand({**GOATS, **OTHERS}, GOAT_POST)
+    linkdm.STATE.mkdir()
+    (linkdm.STATE / "p.json").write_text(json.dumps({"seen": {"77": 1}, "done": {}, "links": {}}))      # LINK was asked before this rule and got nothing
+    linkdm.run("p")
+    assert len(f.sent) == 1 and linkdm.load("p")["hand"] == 1
+
+
+def test_the_list_is_kept_10_days(tmp_path):
+    import daylist
+    f, day = tmp_path / "day_list.json", datetime(2027, 1, 1, 9, 0, tzinfo=timezone.utc)
+    it = {"url": "https://www.dinamalar.com/n/goats/1", "title": "வெறிநாய் கடித்து 4 ஆடுகள் பலி", "source": "தினமலர்"}
+    daylist.add([it], f, day)
+    for n, listed, kept in ((3, 1, 1), (4, 0, 1), (9, 0, 1), (11, 0, 1)):
+        assert daylist.add([{"url": f"https://www.dinamalar.com/n/x/{n}", "title": "வேறு ஒரு செய்தி இது"}] if n == 11 else [], f, day + timedelta(days=n)) >= listed
+        assert (daylist.key_of(it["url"]) in daylist.kept(f)) is bool(kept)
+    daylist.add([], f, day + timedelta(days=15))      # the next day something leaves the list the old ones go
+    assert daylist.key_of(it["url"]) not in daylist.kept(f)

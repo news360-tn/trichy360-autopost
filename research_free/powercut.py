@@ -323,6 +323,10 @@ def check(it, today, now):
         return None, "other district"      # owner 13 Nov: filed under another district's page (Trichy took Coimbatore's Peelamedu cut - its text named a Trichy word)
     if not (allnews.has_place(title) or allnews.has_place(text[:800]) or any(d in it["url"] for d in DISTRICT_URL)):
         return None, "not this district"
+    sys.path.insert(0, str(HERE.parent / "poster"))
+    import districtguard
+    if districtguard.cut_elsewhere(it["url"], title, text, allnews.DISTRICT_SLUGS, allnews):      # owner 2 Jan 2027: Tirupur's வீரபாண்டி on Salem 360 (RN-1220)
+        return None, "other district"
     if allnews.other_district(title):
         return None, "other district"
     pub = art.get("published") or it.get("published") or ""

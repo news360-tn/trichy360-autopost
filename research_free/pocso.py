@@ -12,7 +12,9 @@ the police station's town - never the village, street, colony, school, hostel or
   problems(d, article)   what the written story still gives away ([] = safe); research_free/validate.py adds these to its own list, so
                          the writer models rewrite the story, and a story that still has them is held, not posted
 The writer's own rule is in research_free/rules.md (POCSO)."""
+import json
 import re
+from pathlib import Path
 
 _TA = "஀-௿"
 SEXUAL = re.compile(r"பாலியல்|பலாத்கார|கற்பழி|வன்கொடுமை|வன்புணர்|\b(?:sexual(?:ly)?|rape[ds]?|molest\w*|abus\w+)\b", re.I)
@@ -442,13 +444,38 @@ def _told_areas(text):
     return sorted(out, key=lambda x: -len(x[0]))
 
 
+# owner 2 Jan 2027 (Erode RN-1205 'ஈரோடு பழைய பாளையத்தில் பெண் குளிப்பதை மொபைலில் படம் எடுத்த டிரைவர் கைது'): filming or watching a woman secretly is a sexual offence too (BNS s.77)
+VOYEUR = re.compile(r"(?:குளிப்ப|குளிக்க|குளித்த|உடை\s*மாற்ற)\S*[^.!?\n]{0,60}(?:படம்|வீடியோ|எட்டிப்\s*பார்)|ஆபாச(?:மாக|ப்)?\s*(?:படம்|வீடியோ|புகைப்பட)|நிர்வாண|அந்தரங்க\s*(?:படம்|வீடியோ|புகைப்பட)|ரகசிய\s*கேமரா")
+_WOMAN = re.compile(r"பெண்|மாணவி|சிறுமி|இளம்பெண்|மனைவி|நர்ஸ்|ஆசிரியை")
+
+
 def _sexual_story(d):
     """the story itself is about a sexual offence (not a speech or a yearly count that names one)"""
     head = " ".join(str(d.get(k) or "") for k in ("tamil_headline", "headline_ta"))
     if _EVENT.search(head) and not _INCIDENT.search(head):
         return False
     first = head + " " + str(d.get("reel_script") or "")[:220]
-    return bool(LAW.search(first) or (SEXUAL.search(first) and (CHILD.search(first) or ADULT_SEXUAL.search(first))))
+    return bool(LAW.search(first) or (VOYEUR.search(first) and _WOMAN.search(first)) or (SEXUAL.search(first) and (CHILD.search(first) or ADULT_SEXUAL.search(first))))
+
+
+_PART = r"(?:பழைய|புதிய|பெரிய|சின்ன|மேல்|கீழ்|வடக்கு|தெற்கு|கிழக்கு|மேற்கு)"
+
+
+_CITY_EN = r"(?:Erode|Salem|Karur|Namakkal|Trichy|Tiruchirappalli|Coimbatore|Kovai|Tiruppur|Tirupur|Madurai|Rasipuram)"
+_AREA_EN = r"(?:[A-Z][a-z]+ ?){0,2}(?:[a-z]|[A-Z])[a-z]*?(?:alayam|atti|agar|uram|attai|udi|angalam|ulam|urichi|alli|alasu|attiram)\b"
+
+
+def _english(s):
+    """the English lines of the caption: 'Erode Palaiya Palayam', 'Palaiya Palayam, Erode', '#PalaiyaPalayam' tell only the city; a town keeps its name"""
+    try:
+        towns = json.loads((Path(__file__).resolve().parent / "towns.json").read_text(encoding="utf-8"))["districts"].values()
+        towns = {re.sub(r"[^a-z]", "", str(x.get("en") or "").lower()) for d in towns for x in d.get("towns") or []} - {""}
+    except Exception:
+        return s
+    is_town = lambda a: re.sub(r"[^a-z]", "", a.lower()) in towns or bool(re.fullmatch(_CITY_EN, a.strip()))      # noqa: E731
+    s = re.sub(rf"\b({_CITY_EN}) ({_AREA_EN})", lambda m: m.group(0) if is_town(m.group(2)) else m.group(1), s)
+    s = re.sub(rf"\b({_AREA_EN}), ({_CITY_EN})\b", lambda m: m.group(0) if is_town(m.group(1)) else m.group(2), s)
+    return re.sub(rf"#({_AREA_EN})\s*", lambda m: m.group(0) if is_town(m.group(1)) else "", s)
 
 
 def _town_text(s, areas):
@@ -459,6 +486,8 @@ def _town_text(s, areas):
 
     def village(m):      # "சேலம் கருப்பூரில்": an area that is on no list, told right after its city
         return m.group(0) if m.group(2) + m.group(3) in known or m.group(2) + "்" in known else town_in(m.group(1)) + m.group(4)
+    s = re.sub(rf"(?<![{_TA}])({any_city})\s+{_PART}\s+(?=[{_TA}]*{_VILLAGE[:-1]}|த்தில்))", r"\1 ", s)      # owner 2 Jan 2027 (RN-1205): 'ஈரோடு பழைய பாளையத்தில்' - the area has two words
+    s = re.sub(rf"(?<![{_TA}])((?:{_PART}\s+)?[{_TA}.]*{_VILLAGE})(?:\s+பகுதி)?\s*,\s*({any_city})(?![{_TA}])", lambda m: m.group(0) if m.group(1) in known else m.group(2), s)
     s = re.sub(rf"(?<![{_TA}])({any_city})\s+(?!மாவட்ட|மாநகர|அருகே)([{_TA}.]{{2,}}?)()ில்((?=\s))", lambda m: (
         village(m) if re.search(_VILLAGE + "$", m.group(2) + "்") or re.search(_VILLAGE + "$", re.sub("த்த$", "ம்", m.group(2))) else m.group(0)), s)
     s = re.sub(rf"(?<![{_TA}])({any_city})\s+[{_TA}.]*{_VILLAGE}(?=\s*:)", lambda m: m.group(1), s)
@@ -496,7 +525,7 @@ def town_only(story):
 
         def walk(x):
             if isinstance(x, str):
-                return _town_text(x, areas)
+                return _english(_town_text(x, areas))
             if isinstance(x, list):
                 return [walk(v) for v in x]
             if isinstance(x, dict):

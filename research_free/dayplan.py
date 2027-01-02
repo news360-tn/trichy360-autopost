@@ -58,6 +58,13 @@ def taken(rows, page, now=None):
         return None
 
 
+def no_pictures_yet(rows, today):
+    """how many of today's news still wait for their pictures (`rows` = the bridge's autoPending, `today` = the headlines written today): they will be
+    posted today but are not in the bridge's queue yet. A power cut is left out, as in taken()"""
+    import post
+    return sum(1 for r in rows if str(r.get("headline_ta") or "") in today and not post.is_power_cut(r))
+
+
 def places(p, hour, written):
     """how many news may still be written up to this hour of the day (IST); `written` = the places used today (taken), power cuts left out"""
     slots = [(int(h), int(n)) for h, n in (x.split("=") for x in str(p["round_top"]).split(",") if x.strip())]

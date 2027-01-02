@@ -23,6 +23,38 @@ MONTHS = ["ஜனவரி", "பிப்ரவரி", "மார்ச்", "
 DAY_DATE = re.compile(r"(இன்று|நாளை)\s*\(\s*(" + "|".join(MONTHS) + r")\s*(\d{1,2})\s*\)")
 
 
+def main_towns(head, text):
+    """owner 2 Jan 2027 (Karur RN-908, posted five hours late): [(town, its English name, areas)] - a power-cut headline names the well-known town the
+    areas belong to (research_free/towns.json, owner 22 Dec) although the notice names only the area ('தென்னிலை' near அரவக்குறிச்சி)"""
+    import cuttown
+    told = lambda name, t: re.search(r"(?<![\u0B80-\u0BFF])" + re.escape(name[:-2] if name.endswith("ம்") else name.rstrip("்ு")), t)      # noqa: E731
+    head, text = str(head or "").split(": ")[0], str(text or "").replace("ா்", "ர்")
+    out = []
+    for dist in cuttown.data()["districts"].values():
+        for t in dist.get("towns") or []:
+            if len(t["ta"]) < 5 or not told(t["ta"], head) or told(t["ta"], text):
+                continue
+            near = [n for n in t.get("near") or [] if len(n) > 4 and told(n, text)]
+            if near:
+                out.append((t["ta"], str(t.get("en") or ""), near[:6]))
+    return out
+
+
+def town_known(probs, row, title, text):
+    """the checker's flags without those that only say that the notice does not name the main town of its areas"""
+    try:
+        head = str(row.get("headline_ta") or "")
+        towns = main_towns(head, f"{title} {text}") if re.search(r"மின்\s*தடை", head) else []
+        fine = [p for p in probs if any(t in p or (en and en.lower()[:7] in p.lower()) for t, en, _ in towns)
+                and re.search(r"location|area|place|mention|identif|specif", p, re.I) and not re.search(r"\d|\btime|\bdate|hours?\b", p, re.I)]
+        if fine:
+            print(f"factgate: {len(fine)} flag(s) dropped - the headline names the main town of the areas (towns.json)", *fine, sep="\n  ")
+        return [p for p in probs if p not in fine]
+    except Exception as e:
+        print("factgate: main towns not read:", str(e)[:100])
+        return probs
+
+
 def cut_note(row, title, text, published="", today=None):
     """owner 23 Dec (power cut posted as '<district> மாவட்டம் பல பகுதிகளில் நாளைய மின்தடை' on the cut day): the notice was written a day
     earlier, so its 'நாளை' and 'many areas' made the checker rewrite our town-led 'இன்று' headline. A power-cut headline the code built
@@ -45,10 +77,12 @@ def cut_note(row, title, text, published="", today=None):
         printed = rf"(?<!\d)0?{day.day}[./-]0?{day.month}(?!\d)|{MONTHS[day.month - 1]}\s*{day.day}(?!\d)|(?<!\d){day.day}\s*(?:ஆம்|ம்)\s*தேதி"
         if noticed != day and not re.search(printed, f"{title} {text}"):
             return ""      # the article does not give this day: the checker judges the date itself
+        towns = "".join(f"{', '.join(near)} belongs to {t} ({en}), its main town (checked in our list of towns): naming {t} in the headline, script, slides "
+                        "and caption is correct although the article does not name it. " for t, en, near in main_towns(head, f"{title} {text}"))
         return (f"NOTE (verified, not part of the article): today is {today:%d %B %Y}. The power cut in this article is on {day:%d %B %Y}. "
                 f"The article was written earlier, so its word for 'tomorrow' is out of date: '{m.group(1)}' in the draft is correct. "
                 "A headline or opening sentence that names one main town or area of the article's area list is correct: never ask for the "
-                "district name or 'many areas' in its place.\n\n")
+                "district name or 'many areas' in its place. " + towns + "\n\n")
     except Exception as e:
         print("factgate: power-cut note skipped:", str(e)[:100])
         return ""
@@ -117,6 +151,7 @@ def check(row):
         pub = (a.get("published") if isinstance(a, dict) else "") or row.get("published") or ""
         probs = run.factcheck(d, {"title": title or row.get("headline_ta", ""), "text": text, "published": pub, "url": url})
         probs = [p for p in probs if not any(w in p.lower() for w in SOFT)]
+        probs = town_known(probs, row, title, a.get("text", "") if isinstance(a, dict) else text)
         return confirm(probs, title, text) if probs else []
     except Exception as e:
         print("factgate unavailable - not blocking:", str(e)[:150])
@@ -193,6 +228,7 @@ def fix(row, probs):
             chk = {"tamil_headline": r.get("tamil_headline") or d["tamil_headline"], "reel_script": r["reel_script"],
                    "slides_spec": r["slides_spec"], "caption": _body(r.get("caption") or d["caption"])}
             left = [p for p in run.factcheck(_cut_for_check(chk) if note else chk, {"title": title, "text": text, "published": a.get("published") or row.get("published") or "", "url": row["source"].strip()}) if not any(w in p.lower() for w in SOFT)]
+            left = town_known(left, row, title, a.get("text", ""))
             left = confirm(left, title, text) if left else []
             print(f"factgate fix by {m}: {len(left)} problems left")
             if not left:

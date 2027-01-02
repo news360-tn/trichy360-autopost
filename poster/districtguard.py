@@ -232,6 +232,37 @@ PAGE_LINES = re.compile(r"#\S+|https?://\S+|மேலும் செய்த�
 POWER = re.compile(r"மின்\s*தடை|மின்தடை|மின்\s*நிறுத்த|power\s*(?:cut|shut)", re.I)
 
 
+# owner 2 Jan 2027 (Salem RN-1220, a Tirupur notice: 'நாளைய மின்தடை: வீரபாண்டி, சி.ஜி.புதூர்'): villages and areas that several districts have. Alone they
+# do not prove that a power cut is ours
+SHARED = frozenset("வீரபாண்டி நல்லூர் முத்தூர் கொளத்தூர் அம்மாபேட்டை சிப்காட் சுப்பிரமணியபுரம் ஆண்டிபாளையம் புதூர் காட்டூர் கருப்பூர் தேவூர் நாராயணபுரம் ராமநாதபுரம்".split()) | {"ஐந்து ரோடு"}
+CITY = {"tiruppur": "திருப்பூர்", "tirupur": "திருப்பூர்", "coimbatore": "கோவை|கோயம்புத்தூர்|கோயமுத்தூர்", "kovai": "கோவை|கோயம்புத்தூர்|கோயமுத்தூர்", "erode": "ஈரோடு", "salem": "சேலம்",
+        "namakkal": "நாமக்கல்", "karur": "கரூர்", "trichy": "திருச்சி", "tiruchy": "திருச்சி", "tiruchi": "திருச்சி", "tiruchirappalli": "திருச்சி", "trichirappalli": "திருச்சி",
+        "dindigul": "திண்டுக்கல்", "madurai": "மதுரை", "dharmapuri": "தருமபுரி|தர்மபுரி", "krishnagiri": "கிருஷ்ணகிரி", "perambalur": "பெரம்பலூர்", "ariyalur": "அரியலூர்",
+        "thanjavur": "தஞ்சாவூர்|தஞ்சை", "pudukkottai": "புதுக்கோட்டை", "nilgiris": "நீலகிரி|ஊட்டி|உதகை", "theni": "தேனி", "kallakurichi": "கள்ளக்குறிச்சி", "vellore": "வேலூர்",
+        "ranipet": "ராணிப்பேட்டை", "villupuram": "விழுப்புரம்", "cuddalore": "கடலூர்", "sivaganga": "சிவகங்கை", "virudhunagar": "விருதுநகர்"}
+
+
+def _city_told(slug, t):
+    """the text names the city / district of this slug, in any case form"""
+    return any(re.search(r"(?<![\u0B80-\u0BFF])" + re.escape(c[:-2] if c.endswith("ம்") else c.rstrip("்ு")), t) for c in CITY.get(slug, "").split("|") if c)
+
+
+def cut_elsewhere(url, head, text, ours, A=None):
+    """'' or why this power cut is another district's: the paper files it under another district and names that city, never ours, and the only place
+    of ours in it is a name that several districts have. A notice with one sure place of ours (உடுமலை in a Coimbatore list) stays ours"""
+    A = A or _allnews()
+    d = (A.url_district(str(url or "")) or "").lower()
+    if not d or d in ours or d not in CITY:
+        return ""
+    head, text = (str(x or "").replace("ா்", "ர்") for x in (head, text))
+    top = head + "\n" + text[:600]
+    if not _city_told(d, top) or any(_city_told(o, top) for o in ours):
+        return ""
+    if [p for p in A.places_in(head + "\n" + text[:3000]) if p not in SHARED]:
+        return ""
+    return f"not this district's news (a power cut filed under {d}; no sure place of ours in it)"
+
+
 def no_place_of_ours(url, texts, ours, A=None):
     """True when the texts of a news name no place of our district and the paper does not file it on our page either ('stars who married in 2026' on
     Erode 360). The page's own name, hashtags and places of a comparison do not count"""
@@ -310,6 +341,18 @@ _TO_FROM = re.compile(r"(?:க்கு|க்கான|க்குச்|க�
 _THEN_FROM = re.compile(r"\s*(?:இருந்து|வழியாக|எல்லை)")
 
 
+# owner 2 Jan 2027 (Coimbatore RN-1750 'காலையில் நாக்கில் வெள்ளைப் படலமா? ...', the column "tidbits" of a district page): a health, beauty or kitchen tip is no news of the
+# district, whatever page the paper files it on
+TIP_URL = re.compile(r"/(?:tidbits|tit-bits|health-tips?|beauty-tips?|home-remed\w*|recipe)[-/]", re.I)
+TIP = re.compile(r"டிட்\s*பிட்ஸ்|வீட்டு\s*வைத்தியம்|பாட்டி\s*வைத்தியம்|மருத்துவ\s*குறிப்பு|அழகு\s*குறிப்பு|சமையல்\s*குறிப்பு|அலட்சியப்\s*படுத்தாதீர்|காரணங்கள்\s*மற்றும்\s*தீர்வு|"
+                 r"(?:சாப்பிட்டால்|குடித்தால்|சாப்பிடுவதால்|குடிப்பதால்)[^:]{0,40}(?:நன்மை|என்ன\s*ஆகும்|ஆபத்து)")
+
+
+def health_tip(url, title, A=None):
+    """a tip without a place of ours in its headline"""
+    return bool((TIP_URL.search(str(url or "")) or TIP.search(str(title or ""))) and not own_place(title, A))
+
+
 def wrong_district(row, ours):
     """'' or why this story is another district's news.
 
@@ -344,6 +387,12 @@ def wrong_district(row, ours):
                 return f"not this district's news (its place is in another district: {t.strip()[:50]})"
 
         script = str(row.get("reel_script") or "")
+        if health_tip(src, row.get("headline_ta"), A):
+            return "not this district's news (a health or household tip)"
+        if POWER.search(str(row.get("headline_ta") or "") + " " + str(row.get("headline_en") or "")):      # owner 2 Jan 2027 (Salem RN-1220)
+            cut = cut_elsewhere(src, row.get("headline_ta"), script, ours, A)
+            if cut:
+                return cut
         try:      # owner 30 Dec (Salem RN-1173): the town of ours in the headline is the one of a far district when the place line says so
             import samename
             far = samename.place_elsewhere(str(row.get("headline_ta") or ""), script + "\n" + str(row.get("caption") or ""), (spec_loc, caption_loc, loc))

@@ -147,7 +147,7 @@ def url_district(url):
     return ""
 
 
-NON_NEWS = ("weekly-supplements", "/cinema", "/entertainment", "/lifestyle", "/recipe", "/food/", "/health/", "/technology", "/tech/",
+NON_NEWS = ("weekly-supplements", "/tidbits", "/tit-bits", "/health-tip", "/beauty-tip", "/cinema", "/entertainment", "/lifestyle", "/recipe", "/food/", "/health/", "/technology", "/tech/",
             "/astrology", "/photogallery", "/videos/", "/video/", "/sports/", "/world/", "/national/", "/trending/", "/web-stories")
 
 

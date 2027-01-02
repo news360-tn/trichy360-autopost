@@ -2978,7 +2978,7 @@ def comment_kind(row):
     low = cat.lower()
     kind = next((k for keys, k in _CATEGORY_KIND if any(w in low for w in keys)), "other")
     if kind == "safety" and _ANIMAL.search(ta) and not _PERSON.search(ta):
-        kind = "other"      # a cow rescued from a well: the owner's own line, not the police line
+        kind = "other"      # a cow rescued from a well: the owner's own line
     return dict(out, kind=kind, needs_link=out["needs_link"] or kind == "safety")
 
 
@@ -2993,12 +2993,16 @@ RESPECT = "🙏 அனைவரின் உணர்வுகளையும்
 _INFO = "ℹ️ பொதுமக்களின் தகவலுக்காகப் பகிரப்படுகிறது."
 _OFFICIAL = "🏛️ பொதுமக்களின் தகவலுக்காகப் பகிரப்படுகிறது.\nவிவரங்களை அதிகாரப்பூர்வ அறிவிப்பில் உறுதி செய்யுங்கள்."
 _CIVIC = "📢 மக்கள் பிரச்சனையை உரியவர்களின் கவனத்துக்குக் கொண்டு செல்வதே நோக்கம்; யாருக்கும் எதிரானது அல்ல."
-COMMENT_PURPOSE = {      # the line per kind of news (comment_kind)
+# owner 2 Jan 2027: never again "contact the police station if you know something" - what the page is for, with its district (our_aim)
+OUR_AIM = "📢 {of} செய்திகளை மக்களுக்குத் தெரிவித்து, விழிப்புணர்வு ஏற்படுத்துவதே எங்கள் நோக்கம்."
+AIM_DISTRICT = {"namakkal": "நாமக்கல்", "rasipuram": "நாமக்கல்", "karur": "கரூர்", "salem": "சேலம்", "erode": "ஈரோடு", "trichy": "திருச்சி", "tirupur": "திருப்பூர்", "coimbatore": "கோவை",
+                "madurai": "மதுரை", "ranipet": "ராணிப்பேட்டை", "kallakurichi": "கள்ளக்குறிச்சி"}
+COMMENT_PURPOSE = {      # the line per kind of news (comment_kind, line_kind)
     "other": _INFO,
     "death": "🙏 பாதிக்கப்பட்ட குடும்பத்தினரின் உணர்வுகளை மதிக்கிறோம்.\nஉள்ளூர் மக்களுக்குச் செய்தி சேர்ப்பதே எங்கள் நோக்கம்.",
     "crime": NOT_GUILTY + "\n\n" + RESPECT,
     "court": "⚖️ தீர்ப்பு மேல்முறையீட்டுக்கு உட்பட்டது.\n\n" + RESPECT,
-    "safety": "🚨 தகவல் தெரிந்தால் அருகிலுள்ள காவல் நிலையத்தைத் தொடர்புகொள்ளுங்கள்.\n\n" + RESPECT,
+    "safety": OUR_AIM + "\n\n" + RESPECT,
     "power_cut": "⚡ பணிகளைப் பொறுத்து நேரம் மாறலாம்.",
     "politics": "🗳️ அனைவரின் கருத்துகளையும் மதிக்கிறோம்.\nஎந்தக் கட்சிக்கும் ஆதரவோ எதிர்ப்போ இல்லை.",
     "jobs": "💼 வேலை தருவதாகப் பணம் கேட்பவர்களிடம் எச்சரிக்கையாக இருங்கள்.\nவிவரங்களை அதிகாரப்பூர்வ அறிவிப்பில் உறுதி செய்யுங்கள்.",
@@ -3164,15 +3168,71 @@ def has_comment(k):
     return k.get("kind") != "power_cut" and (bool(CONFIG.get("first_comment_all", True)) or is_sensitive(k))
 
 
+def our_aim(page=""):
+    """what the page is for, with the name of its district (news360.tn: the whole state)"""
+    district = "" if page == "news360tn" else AIM_DISTRICT.get(page) or AIM_DISTRICT[PAGES[0]]
+    return OUR_AIM.format(of=f"{district} மாவட்டச்" if district else "தமிழ்நாட்டுச்")
+
+
+# owner 2 Jan 2027: the category alone gave "we bring the people's problem to the authorities" to a new train timetable, "respect for the family" to a bird that hit
+# a plane and "not guilty until proven" to a prison fence. The headline must fit the line too; when unsure the neutral line
+_COMPLAINT = re.compile(r"கோரிக்கை|கோரி(?![஀-௿])|புகார்|மனு(?![஀-௿])|அவதி|தட்டுப்பாடு|பற்றாக்குறை|சேத|சேறு|சகதி|குண்டும்|பள்ள(?:ம்|ங்)|குழி|அபாய|முற்றுகை|மறியல்|போராட்ட|ஆர்ப்பாட்ட|வலியுறுத்த|எதிர்ப்பு|தேங்கி|குப்பை|கழிவு|"
+                        r"துர்நாற்ற|ஆக்கிரமிப்பு|முடங்க|கிடப்பில்|பயன்பாடின்றி|சிரம|அச்ச|பீதி|பாதிப்பு|பாதிக்க|அதிருப்தி|மோச|உடைந்த|உடைப்பு|அரைகுறை|அலட்சிய|கண்டுகொள்ளாத|படாமல்|படாத|தாமத|எப்போது|ஏமாற்ற|வேதனை|கண்டன|பழுத")
+_WEATHER = re.compile(r"மழை|வெயில்|வெப்ப|புயல்|வானிலை|அணை|நீர்\s*மட்ட|நீர்\s*வரத்து|நீர்\s*இருப்பு|(?:நீர்|தண்ணீர்)\s*திறப்பு|வெள்ள(?!ி|ரி|ைப்)|வறட்சி|கன\s*அடி|பனி(?:ப்|மூட்ட|யால்|\s)|மின்னல்|பாசன|நிரம்பி|உபரி\s*நீர்|காற்றழுத்த|சூறாவளி|ஏரி|குளம்")
+_PRICE = re.compile(r"விலை\S*\s*(?:கணிசமாக\s*)?(?:உயர்|சரி|குறை|வீழ்|அதிகரி|நிர்ணய)|(?:கிலோ|குவிண்டால்|டன்)\s*ரூ")
+_POLICE_OFFICE = re.compile(r"இடமாற்ற|இட\s*மாற்ற|பணியிட\s*மாற்ற|பதவி\s*உயர்வு|நியமன|பொறுப்பேற்|ஒத்திகை|விழிப்புணர்வு|பாராட்டு|(?:மாயமான|காணாமல்\s*போன)[^.]*(?:மீட்பு|மீட்கப்பட்ட|கண்டுபிடிப்பு|ஒப்படைப்பு)")
+_APPLY = re.compile(r"விண்ணப்ப|சேர்க்கை|நுழைவுத்|அறிவிப்பு|கடைசி\s*(?:நாள்|தேதி)|ஹால்\s*டிக்கெட்|அட்டவணை|டிஎன்பிஎஸ்சி|குரூப்|நீட்(?![஀-௿])|\b(?:tnpsc|trb|neet|admission|apply)\b", re.I)
+_PRISON = re.compile(r"சிறை(?:யில்|க்கு)[^.]{0,60}(?:வேலி|சுவர்|மதில்|கட்டட|கேமரா|நூலக|ஆய்வு|வசதி)")
+_BEAST = r"(?:ஆடு|ஆட்டு|மாடு|மாட்டு|பசு|கோழி|நாய்|கால்நடை|யானை|புலி|சிறுத்தை|மான்|மயில்|குரங்கு|மீன்|எருமை|கன்று|குதிரை|காட்டெருமை|கரடி)[஀-௿]*"
+_BEAST_DIED = re.compile(rf"(?:இறந்த|உயிரிழந்த|செத்த|பலியான)\s+(?:\d+\s+)?{_BEAST}|{_BEAST}\s+(?:\d+\s+|திடீர்\s+|மர்ம[஀-௿]*\s+|பரிதாப[஀-௿]*\s+|அடுத்தடுத்து\s+)*(?:பலி|உயிரிழ|இறப்பு|இறந்த|சாவு|மரண)")
+_HURT = re.compile(r"காய(?:ம|ங்)|பலி|உயிரிழ|சிகிச்சை|மருத்துவமனை")
+_NOT_HURT = re.compile(r"(?:காய|உயிர்ச்?\s*சேத|உயிரிழப்ப|பாதிப்ப)[஀-௿]*\s+(?:[஀-௿]+\s+){0,3}?(?:இல்லை|ஏற்படவில்லை|இன்றி|தவிர்க்கப்பட்ட)")
+
+
+def _questioned(head):
+    """the police question a person the headline points at (RN-1733): as good as accused"""
+    sys.path.insert(0, str(ROOT / "research_free"))
+    import noname
+    return bool(noname.QUESTIONED.search(head) and not noname.NO_CASE.search(head))
+
+
+def line_kind(row, k):
+    """the kind of news whose line fits this headline (comment_kind decides everything else)"""
+    sys.path.insert(0, str(ROOT / "research_free"))
+    import noname
+    kind, head = k["kind"], str(row.get("headline_ta") or "")
+    if kind == "crime" and _PRISON.search(head) and not _ACCUSED_TA.search(re.sub(r"சிறை(?:யில்|க்கு)", "", head)):
+        return "other"      # a fence for the prison: nobody is accused
+    if kind == "death":
+        if _DEATH_TA.search(head):      # a human death keeps its line
+            return "other" if _BEAST_DIED.search(head) and not _PERSON.search(head) and "ஒருவ" not in head else kind
+        return kind if _HURT.search(_NOT_HURT.sub(" ", head + "\n" + str(row.get("reel_script") or ""))) else "other"
+    if kind == "wildlife" and _DEATH_TA.search(head) and not _BEAST_DIED.search(head):
+        return "death"      # an animal killed a person
+    if kind in ("civic", "roads") and not _COMPLAINT.search(head):
+        return "safety" if noname.is_crime(head) else "other"
+    if kind == "safety" and _POLICE_OFFICE.search(head) and not noname.is_crime(head):
+        return "other"
+    if kind == "weather_agri" and not _WEATHER.search(head):
+        return "business" if _PRICE.search(head) else "civic" if _COMPLAINT.search(head) else "other"
+    return kind
+
+
 def purpose_line(row, k):
     """the comment's line for this kind of news"""
-    kind = k["kind"]
-    if kind in ("education", "govt", "other", "admin") and _EXAM.search(f"{row.get('headline_ta') or ''} {row.get('headline_en') or ''}"):
-        kind = "exam" if kind == "education" or re.search(r"தேர்வு|exam", f"{row.get('headline_ta') or ''} {row.get('headline_en') or ''}", re.I) else "govt"
+    kind = line_kind(row, k)
+    if kind in ("education", "govt", "other", "admin") and k["kind"] == kind and _EXAM.search(f"{row.get('headline_ta') or ''} {row.get('headline_en') or ''}"):
+        both = f"{row.get('headline_ta') or ''} {row.get('headline_en') or ''}"
+        if kind != "education" and not re.search(r"தேர்வு|exam", both, re.I):
+            kind = "govt"
+        elif _APPLY.search(both) and not re.search(r"சர்ச்சை|முறைகேடு|முடிவுகள்|தேர்ச்சி", both):      # owner 2 Jan 2027: 'before you apply' not on an order to the teachers who sit the exam
+            kind = "exam"
     line = COMMENT_PURPOSE.get(kind, COMMENT_PURPOSE["other"])
+    if kind == "safety":
+        line = our_aim() + line[len(OUR_AIM):]
     if k["not_guilty"]:
         line = NOT_GUILTY + "\n\n" + line
-    elif is_sensitive(k) and kind not in SENSITIVE_KINDS:      # a sexual-offence news under another kind
+    elif is_sensitive(k) and k["kind"] not in SENSITIVE_KINDS:      # a sexual-offence news under another kind
         line = RESPECT
     return line
 
@@ -3183,7 +3243,9 @@ def fair_line(row, k):
     import legal
     if legal.COURT_TA in legal.caption_lines(row, k):      # owner 31 Dec: after a verdict 'not guilty until proven' is wrong - the same line as in the caption
         return legal.COURT_TA
-    return FAIR_LINE if k["not_guilty"] or k["kind"] == "crime" else ""
+    if k["not_guilty"] or k["kind"] == "crime":
+        return FAIR_LINE if k["not_guilty"] or line_kind(row, k) == "crime" else ""
+    return FAIR_LINE if _questioned(str(row.get("headline_ta") or "")) else ""
 
 
 def link_info(row):

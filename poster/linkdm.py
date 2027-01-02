@@ -1,9 +1,13 @@
-"""owner 31 Dec: a viewer who comments LINK under a news, or sends LINK as a direct message, gets ONE private message with the link of the paper's own
+"""owner 31 Dec: a viewer who comments LINK (or SOURCE, 2 Jan 2027) under a news, or sends it as a direct message, gets ONE private message with the link of the paper's own
 report (a comment: Instagram private reply, one message per comment, at most 7 days after it; a direct message: an answer within 24 hours).
-Never at once and never many together: a page sends ONE message in a run and the next one 10 to 15 minutes later (GAP_MIN), the oldest request first.
+Comments and direct messages are looked at together once in 15 minutes and make one list. A page sends ONE message in a run, the oldest request first; while
+somebody still waits, the next 5-minute run answers the next one (owner 2 Jan 2027, GAP_MIN). After a failed send nothing is sent for 15 minutes (ERROR_MIN).
+A post the owner made by hand answers too: its news is found by the number in our own first comment (Ref), else by its caption (research_free/daylist.py);
+when that is not clear nothing is sent and it counts as no_link.
 A direct message is answered only when it asks for the link; every other message (a correction, a removal) waits for the owner.
 
-The repository and its logs are PUBLIC: a comment, a name or a message is never printed or saved here - only counts and keyed hashes of comment ids.
+The repository and its logs are PUBLIC: a comment, a name or a message is never printed or saved here - only counts (also how many still wait: the list itself
+is read again at the next look) and keyed hashes of comment ids.
 Usage: python poster/linkdm.py [--check | --count] <page> [<page> ...]
   --check   only asks Instagram whether the page's token may read comments and messages
   --count   counts the LINK comments that would be answered; nothing is sent or saved
@@ -12,7 +16,6 @@ import hashlib
 import hmac
 import json
 import os
-import random
 import re
 import sys
 from datetime import datetime, timedelta, timezone
@@ -23,15 +26,22 @@ sys.path.insert(0, str(HERE))
 import requests  # noqa: E402
 import post      # noqa: E402
 
+sys.path.append(str(HERE.parent / "research_free"))
+import daylist   # noqa: E402
+
 STATE = HERE / "linkdm_state"
 MAX_RUN = 1            # messages of one page in one run (owner 31 Dec: 60 at once look like a machine)
-GAP_MIN = (10, 15)     # minutes until the page's next message
+GAP_MIN = 4            # minutes until the page's next message (owner 2 Jan 2027: 5 minutes - the runs come every 5 minutes, sometimes a little early)
+ERROR_MIN = 15         # minutes after a message that could not be sent
 DM_HOURS = 23          # a direct message is answered inside Meta's 24 hours
 ASK_WHICH = "வணக்கம் 🙏 எந்த நியூஸ் என்று தெரியவில்லை. அந்த வீடியோவை இங்கே share பண்ணுங்க, அல்லது அதன் link அனுப்புங்க; நியூஸ் link அனுப்புறோம். (இது தானியங்கி பதில்)"
 DAYS = 6               # Meta answers a comment up to 7 days old
 KEEP = 21              # a post's link and a comment's mark are kept so many days
-WORD = re.compile(r"(?<![a-z])l[iy]nk+s?(?![a-z])|லி[ங்ன்]+க்?(?:கு|க்)?(?![஀-௿])|இணைப்பு", re.I)
-STOP = re.compile(r"code (?:4|10|17|32|102|190|200|368|429|613)\b")      # the token, the permission or a limit: the page waits for its next run
+WORD = re.compile(r"(?<![a-z])l[iy]nk+s?(?![a-z])|லி[ங்ன்]+க்?(?:கு|க்)?(?![஀-௿])|இணைப்பு"
+                  r"|(?<![a-z])(?:so?u?rces?|soruces?|sourses?|sorses?|soures?|sourcs?|scources?|suorces?|souces?|soces?)(?![a-z])|(?<![஀-௿])[சஸ]ோர்[சஸ][஀-௿]*", re.I)      # owner 2 Jan 2027: SOURCE counts like LINK
+OLD_LINE = re.compile(r"^🚨 தகவல் தெரிந்தால்|^📢 .*எங்கள் நோக்கம்\.$")      # saved with the posts before 2 Jan 2027: nothing in the answer sends people to the police any more
+STOP = re.compile(r"code (?:4|10|17|32|102|190|200|368|429|613)\b(?!/(?:2534022|2018278))")      # the token, the permission or a limit: the request is kept and tried
+# again after ERROR_MIN. Not "sent outside of allowed window" (10/2534022): that one request can never be answered and must not hold up the others
 
 
 def why(e):
@@ -93,20 +103,17 @@ def wait_min(st, now=None):
 
 
 def not_its_turn(page, st, now=None):
-    """owner 31 Dec ("too many calls"): while nobody asks, the page's comments are read once in 15 minutes, not in every 5-minute run; after an answer every run looks again for half an hour"""
+    """owner 31 Dec ("too many calls"), 2 Jan 2027: a page is looked at once in 15 minutes, not in every 5-minute run; only while somebody still waits for an answer every run looks"""
     now = now or datetime.now(timezone.utc)
-    try:
-        if now - datetime.fromisoformat(st["next"]) < timedelta(minutes=30):
-            return False
-    except (KeyError, ValueError, TypeError):
-        pass
+    if st.get("waiting"):
+        return False
     if (now + timedelta(hours=5, minutes=30)).hour < 5:      # at night the runs themselves come every 15 minutes
         return False
     return now.minute // 5 % 3 != sum(page.encode()) % 3
 
 
-def sent_now(st):
-    st["next"] = (datetime.now(timezone.utc) + timedelta(minutes=random.uniform(*GAP_MIN))).isoformat(timespec="seconds")
+def pause(st, minutes):
+    st["next"] = (datetime.now(timezone.utc) + timedelta(minutes=minutes)).isoformat(timespec="seconds")
 
 
 def save(page, st):
@@ -150,22 +157,46 @@ def own_link(comments, name):
     return ""
 
 
-def by_ref(comments, name):
-    """a post the owner made by hand (poster/make_by_hand.py): the number in the page's own first comment, looked up in the day's news list"""
-    ref = next((m.group(1) for c in comments if c.get("username") == name for m in [re.search(r"Ref: ?([0-9a-f]{8})\b", c.get("text") or "")] if m), "")
-    try:
-        found = json.loads((HERE.parent / "research_free" / "archive" / "day_list.json").read_text(encoding="utf-8")) if ref else {}
-        v = next((v for k, v in found.items() if k.startswith(ref)), None)
-    except Exception:
-        v = None
-    if not v:
-        return {}
+def day_file(page):
+    """the page's list of found news (research_free/daylist.py)"""
+    own = HERE / "pcpages_state" / f"{page}_day.json"      # Madurai, Ranipet, Kallakurichi, news360.tn
+    return own if page in ("madurai", "ranipet", "kallakurichi", "news360tn") else HERE.parent / "research_free" / "archive" / "day_list.json"
+
+
+def found_news(v, head, at=""):
+    """what is kept of a post whose news was found in the day's list"""
     r = {"source": v["u"], "at": f"{datetime.now(timezone.utc):%Y-%m-%d}"}
     try:
-        r.update(post.link_info({"headline_ta": v.get("t"), "source": v["u"], "published": v.get("p")}))
+        r.update(post.link_info({"headline_ta": head, "source": v["u"], "published": v.get("p")}))
+        if "news.google." in v["u"] and v.get("s"):
+            r["paper"] = v["s"].split(",")[0]
     except Exception as e:
         print("a hand-made post's paper and line were not found:", str(e)[:80], flush=True)
     return known(r)
+
+
+def by_ref(comments, name, page=""):
+    """a post the owner made by hand (poster/make_by_hand.py): the number in the page's own first comment, looked up in the list of the found news"""
+    ref = next((m.group(1) for c in comments if c.get("username") == name for m in [re.search(r"Ref: ?([0-9a-f]{8})\b", c.get("text") or "")] if m), "")
+    v = next((v for k, v in daylist.kept(day_file(page)).items() if k.startswith(ref)), None) if ref else None
+    return found_news(v, v.get("t")) if v else {}
+
+
+def news_of(m, comments, name, st, page):
+    """what the LINK answer under this post tells, {} = not known. The surest way first: our own record, the number (Ref) or the link in our own first comment,
+    then the caption. A news that was found is remembered: the list of the found news is kept 10 days only"""
+    mid = str(m["id"])
+    if mid in st["links"]:
+        return st["links"][mid]
+    got = by_ref(comments, name, page)
+    if not got and own_link(comments, name):
+        return {"u": own_link(comments, name)}
+    if not got and m.get("timestamp"):
+        v = daylist.find(m.get("caption"), m["timestamp"], day_file(page))
+        got = found_news(v, next((x for x in str(m.get("caption")).split("\n") if x.strip()), v["t"])) if v else {}
+    if got:
+        st["links"][mid] = got
+    return got
 
 
 PAGE_TA = {"namakkal": "நாமக்கல் 360", "rasipuram": "ராசிபுரம் 360", "salem": "சேலம் 360", "karur": "கரூர் 360", "erode": "ஈரோடு 360", "trichy": "திருச்சி 360",
@@ -179,7 +210,8 @@ def words(info, page=""):
     link = requests.utils.requote_uri(info["u"])      # Instagram: a link in a message must be a valid address - Tamil letters are written as %E0...
     link = link if len(link) < MAX_BYTES - 60 else info["u"]
     part = {"p": f"📰 News Source: {info['p']}" if info.get("p") else "", "n": f"📅 Date: {info['n']}" if info.get("n") else "", "u": f"🔗 {link}",
-            "a": f"🌐 அதிகாரப்பூர்வ இணையதளம்: {info['a']}" if info.get("a") else "", "v": f"🎬 News Video: {info['v']}" if info.get("v") else "", "l": info.get("l") or "",
+            "a": f"🌐 அதிகாரப்பூர்வ இணையதளம்: {info['a']}" if info.get("a") else "", "v": f"🎬 News Video: {info['v']}" if info.get("v") else "",
+            "l": post.our_aim(page) if OLD_LINE.search(info.get("l") or "") else info.get("l") or "",
             "s": f"- {PAGE_TA[page]} (தானியங்கி பதில்)" if page in PAGE_TA else "(தானியங்கி பதில்)"}      # Meta: an automatic answer says that it is one
     for drop in ("", "l", "a", "n", "v", "p"):
         part.pop(drop, None)
@@ -217,9 +249,10 @@ def comments_of(mid, tok):
 _CODE = re.compile(r"instagram\.com/(?:[A-Za-z0-9_.]+/)?(?:reel|reels|p|tv)/([A-Za-z0-9_-]{6,})")
 
 
-def dm_answer(messages, name, by_code, st, now, page=""):
+def dm_answer(messages, name, by_code, st, now, page="", find=None):
     """(message id, person, text) for a conversation whose newest message asks for the link, else None. `messages` newest first; `by_code`: post code -> media id.
-    The news is found by the post the person shared or whose link they wrote (in their last messages); unknown = asked once which news it is"""
+    The news is found by the post the person shared or whose link they wrote (in their last messages); unknown = asked once which news it is.
+    `find` looks up the news of a post of ours that has no record (made by hand); the text is "" when it is not known: nothing is sent"""
     new = messages[0] if messages else {}
     who = new.get("from") or {}
     if not who.get("id") or who.get("username") == name or mark(new.get("id")) in st["done"]:
@@ -231,7 +264,10 @@ def dm_answer(messages, name, by_code, st, now, page=""):
     for m in fresh:
         text = " ".join([str(m.get("message") or "")] + [str(x.get("link") or "") for x in ((m.get("shares") or {}).get("data") or [])])
         for code in _CODE.findall(text):
-            info = st["links"].get(by_code.get(code) or "")
+            mid = by_code.get(code) or ""
+            info = st["links"].get(mid) or (find(mid) if find and mid else None)
+            if find and mid and not info:
+                return new["id"], who["id"], ""
             if info:
                 return new["id"], who["id"], words(dict(info, v=info.get("v") or f"https://www.instagram.com/reel/{code}/"), page)
         for mid, info in st["links"].items():
@@ -241,23 +277,23 @@ def dm_answer(messages, name, by_code, st, now, page=""):
     return None if asked else (new["id"], who["id"], ASK_WHICH)
 
 
-def answer_messages(uid, name, tok, media, st, count=False, page=""):
-    """0 or 1 direct message answered (the oldest request first)"""
+def when(t):
+    return datetime.strptime(t, "%Y-%m-%dT%H:%M:%S%z")
+
+
+def waiting_messages(uid, name, tok, media, st, page=""):
+    """the direct messages that wait for the link: [dict(at, id, person, text)]"""
     got = post.ig("GET", f"{uid}/conversations", tok, platform="instagram", limit=25,
                   fields="id,updated_time,messages.limit(8){id,created_time,from,message,shares}").get("data") or []
     by_code = {c: str(m["id"]) for m in media for c in _CODE.findall(str(m.get("permalink") or ""))}
-    now, todo = datetime.now(timezone.utc), []
+    mine, now, out = {str(m["id"]): m for m in media}, datetime.now(timezone.utc), []
+    find = lambda mid: news_of(mine[mid], comments_of(mid, tok) if int(mine[mid].get("comments_count") or 0) else [], name, st, page)      # noqa: E731
     for c in got:
         ms = sorted((c.get("messages") or {}).get("data") or [], key=lambda m: str(m.get("created_time")), reverse=True)
-        a = dm_answer(ms, name, by_code, st, now, page)
+        a = dm_answer(ms, name, by_code, st, now, page, find)
         if a:
-            todo.append((str(ms[0].get("created_time")), a))
-    if todo and not count:
-        _, (mid, person, text) = min(todo)
-        st["done"][mark(mid)] = f"{now:%Y-%m-%d}"      # also when it fails: the same message is never tried twice
-        send(uid, tok, "", text, person)
-        sent_now(st)
-    return len(todo)
+            out.append(dict(at=when(ms[0]["created_time"]), id=a[0], person=a[1], text=a[2]))
+    return out
 
 
 def run(page, count=False):
@@ -275,60 +311,69 @@ def run(page, count=False):
     tok = token(page)
     uid, name = post.ig_account(tok)
     remember_links(page, st)
-    media = post.ig("GET", f"{uid}/media", tok, fields="id,comments_count,timestamp,permalink", limit=100).get("data") or []
-    media.sort(key=lambda m: str(m.get("timestamp") or ""))      # the oldest news first: its comments wait longest
+    media = post.ig("GET", f"{uid}/media", tok, fields="id,comments_count,timestamp,permalink,caption", limit=100).get("data") or []
     video = {str(m["id"]): m.get("permalink") or "" for m in media}
     now = datetime.now(timezone.utc)
-    n = dict(posts=len(media), comments=0, asked=0, sent=0, no_link=0, failed=0, dm=0)
-    errors, stop = [], False
+    n = dict(posts=len(media), comments=0, asked=0, sent=0, no_link=0, failed=0, dm=0, waiting=0)
+    if not st.get("hand"):      # once (2 Jan 2027): who asked under a post made by hand since 31 Dec got nothing - those comments are read again
+        st["hand"] = 1
+        for m in media:
+            if str(m["id"]) not in st["links"] and str(m.get("timestamp") or "") >= "2026-12-31T12":
+                st["seen"].pop(str(m["id"]), None)
+    errors, todo, read = [], [], {}      # todo: who waits for an answer, comments and direct messages in one list (owner 2 Jan 2027)
     for m in media:
         mid, k = str(m["id"]), int(m.get("comments_count") or 0)
-        if stop or k <= int(st["seen"].get(mid) or 0):
+        if k <= int(st["seen"].get(mid) or 0):
             continue
         try:
             cs = comments_of(mid, tok)
         except Exception as e:
             errors.append(why(e))
             continue
+        read[mid] = k
         n["comments"] += len(cs)
-        left = False
-        if mid not in st["links"] and by_ref(cs, name):      # remembered at once: the day's list is kept 3 days only
-            st["links"][mid] = by_ref(cs, name)
+        info = news_of(m, cs, name, st, page)      # looked up also when nobody asks yet: the list of the found news is kept 10 days only
         for c in cs:
             if c.get("username") == name or not asks(c.get("text")) or mark(c["id"]) in st["done"]:
                 continue
-            if now - datetime.strptime(c["timestamp"], "%Y-%m-%dT%H:%M:%S%z") > timedelta(days=DAYS):
+            if now - when(c["timestamp"]) > timedelta(days=DAYS):
                 continue
             n["asked"] += 1
-            info = st["links"].get(mid) or {"u": own_link(cs, name)}
-            if not info["u"]:
+            if not info.get("u"):
                 n["no_link"] += 1
                 continue
-            if count:
-                continue
-            if stop or n["sent"] + n["failed"] >= MAX_RUN:      # owner 31 Dec: also after an error nothing more is sent at once
-                left = True
-                continue
-            try:
-                send(uid, tok, c["id"], words(dict(info, v=video.get(mid) or info.get("v")), page))
-                n["sent"] += 1
-                sent_now(st)
-            except Exception as e:
-                errors.append(why(e))
-                if STOP.search(errors[-1]):
-                    stop = left = True
-                    continue
-                n["failed"] += 1      # this one comment cannot be answered (answered already, the viewer takes no messages): never tried again
-                sent_now(st)
-            st["done"][mark(c["id"])] = f"{now:%Y-%m-%d}"
-        if not left:
+            todo.append(dict(at=when(c["timestamp"]), id=c["id"], post=mid, text=words(dict(info, v=video.get(mid) or info.get("v")), page)))
+    try:
+        dms = waiting_messages(uid, name, tok, media, st, page)
+        n["dm"] = len(dms)
+        for a in dms:
+            if a["text"]:
+                todo.append(a)
+            else:      # a post of ours whose news is not known
+                n["no_link"] += 1
+                st["done"][mark(a["id"])] = f"{now:%Y-%m-%d}"
+    except Exception as e:
+        errors.append("messages " + why(e))
+    todo.sort(key=lambda a: a["at"])
+    for a in [] if count else todo[:MAX_RUN]:
+        gone = True
+        try:
+            send(uid, tok, "" if a.get("person") else a["id"], a["text"], a.get("person", ""))
+            n["sent"] += 1
+            pause(st, GAP_MIN)
+        except Exception as e:
+            errors.append(why(e))
+            n["failed"] += 1
+            pause(st, ERROR_MIN)
+            gone = not STOP.search(errors[-1])      # else this one request cannot be answered (answered already, the viewer takes no messages): never tried again
+        if gone:
+            st["done"][mark(a["id"])] = f"{now:%Y-%m-%d}"
+            todo.remove(a)
+    st["waiting"] = n["waiting"] = len(todo)
+    for mid, k in read.items():
+        if not any(a.get("post") == mid for a in todo):
             st["seen"][mid] = k
     st["seen"] = {k: v for k, v in st["seen"].items() if k in {str(m["id"]) for m in media}}
-    if not stop and not n["sent"] and not n["failed"]:      # comments first; a direct message when no comment waits
-        try:
-            n["dm"] = answer_messages(uid, name, tok, media, st, count, page)
-        except Exception as e:
-            errors.append("messages " + why(e))
     if not count:
         save(page, st)
     print(f"{page} link messages: " + ", ".join(f"{k} {v}" for k, v in n.items()) + ("; " + " | ".join(dict.fromkeys(errors)) if errors else ""), flush=True)
