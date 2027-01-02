@@ -37,14 +37,6 @@
   "page": "trichy",
   "story": "RN-1",
   "error": "Instagram 17841473413980585/media: {'message': 'User access is restricted', 'type': 'OAuthException', 'code': 25, 'error_subcode': 2207050, 'is_transient': False, 'error_user_title': 'User is restricted', 'error_user_msg': 'The Instagram account is restricted.'}",
-  "next_try": "2026-12-12T17:37:21+00:00"
- },
- {
-  "at": "2026-12-12T17:27:21+00:00",
-  "platform": "Instagram",
-  "page": "trichy",
-  "story": "RN-1",
-  "error": "Instagram 17841473413980585/media: {'message': 'User access is restricted', 'type': 'OAuthException', 'code': 25, 'error_subcode': 2207050, 'is_transient': False, 'error_user_title': 'User is restricted', 'error_user_msg': 'The Instagram account is restricted.'}",
   "next_try": "2026-12-12T18:27:21+00:00"
  },
  {
@@ -2398,5 +2390,13 @@
   "story": "RN-804",
   "error": "upload refused (HTTP 400): {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
   "next_try": "2027-01-01T11:58:40+00:00"
+ },
+ {
+  "at": "2027-01-02T07:09:43+00:00",
+  "platform": "Instagram",
+  "page": "trichy",
+  "story": "RN-819",
+  "error": "Fact check: could not correct fact-check: The article states the train reaches Madurai at 11:50 AM (பிற்பகல் 11.50 is a typo in the article, but the draft repeats the error as 'பகல் 11:50' which is logically inconsistent with 11:50 AM).; fact-check: The slides_spec and caption incorrectly list the arrival time at Madurai as 11:50 AM while the article says it reaches at 11:50 (p.m. is implied by th",
+  "next_try": "2027-01-02T07:24:43+00:00"
  }
 ]
