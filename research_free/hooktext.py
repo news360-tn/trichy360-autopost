@@ -6,6 +6,8 @@ its own kind: how many people swipe away at once; about 51% on average).
   3. a meeting, a stage or a table as the first picture                      5.6 MORE                      (75)
   4. the first line on screen holds the whole matter in 5-6 words            2.3 fewer                     (327)
   5. crime / accident: how many people, at once in the headline              2.8 fewer                     (77)
+  6. sentence 1 that ends with an empty word ('... ஏற்பட்டுள்ளது', '... நடைபெற்றது') instead of the event: 5.7 points MORE swipe away, and a
+     fifth to a third less watch time (3,827 reels of 5 weeks; in both halves of the time)
 
 problems() is a SOFT check of the words: run.judge asks it once, on the first draft, and only the free models repair it. It never holds a news,
 never costs a paid call, and stands below every check of facts, places, names and law: a repair that brings a real mistake is not taken
@@ -22,6 +24,7 @@ QUESTION = re.compile(r"(?:எந்தெந்த|எந்த|என்ன|�
 ACCIDENT = re.compile(r"விபத்|(?<![஀-௿])மோதி|மோதிய|மோதல்|கவிழ்|படுகாயம|காயம|உயிரிழ|பலி(?=\W|$)|தீப்பிடி|தீ\s*விபத்")
 SEXUAL = re.compile(r"பாலியல்|போக்சோ|போக்ஸோ|பலாத்கார|வன்கொடுமை|சில்மிஷ|ஆபாச|நிர்வாண")
 COUNT = re.compile(rf"(?<![\d.,])(\d{{1,3}})\s*(?:[{_TA}]+\s+)?பேர்[{_TA}]*\s+(?:[{_TA}]+\s+){{0,3}}?(கைது|காயம|படுகாயம|உயிரிழ|பலி|மீட்பு|மீட்க)")
+EMPTY_END = re.compile(r"(?:ஏற்பட்டுள்ளது|ஏற்பட்டது|நடைபெற்றது|நடைபெற்றுள்ளது|நடந்தது|நடந்துள்ளது|நிகழ்ந்தது|நிகழ்ந்துள்ளது|அரங்கேறியுள்ளது|வெளியாகியுள்ளது|தெரிவிக்கப்பட்டுள்ளது)$")
 WORDS = {"2": "இருவர|இரண்டு|2", "3": "மூவர|மூன்று|3", "4": "நால்வர|நான்கு|4", "5": "ஐவர|ஐந்து|5"}
 # a meeting of people who decide - never 'பக்தர்கள் கூட்டம்' (a crowd)
 MEETING = re.compile(r"(?:குறைதீர்|குறைதீர்க்கும்|நகராட்சி|மாநகராட்சி|பேரூராட்சி|ஊராட்சி|ஒன்றிய|ஒன்றியக்குழு|மன்ற|மாமன்ற|நகர்மன்ற|கவுன்சில்|கவுன்சிலர்கள்|சாதாரண|அவசர|"
@@ -195,6 +198,16 @@ def hype_problem(d, article):
     return ""
 
 
+def ending_problem(d):
+    """the first spoken sentence ends with what happened, not with 'it took place'"""
+    one = re.split(r"(?<=[.!?])\s+", str((d or {}).get("reel_script") or "").strip())[0].strip(" .!?")
+    m = EMPTY_END.search(one)
+    if m:
+        return (f"sentence 1 of reel_script ends with the empty word '{m.group(0)}'; end it with the event itself, only as the article says it "
+                "(not 'X அருகே விபத்து ஏற்பட்டுள்ளது' but 'X அருகே பஸ் மோதி 9 பேர் காயமடைந்தனர்')")
+    return ""
+
+
 def picture(scene, d):
     """what the request of the cover picture should show instead; '' when it is right. Words only: the look of the pictures stays as it is"""
     try:
@@ -222,7 +235,7 @@ def problems(d, article, rank=None):
         private = _private(d, article)
         found = []
         for f in (() if private else (lambda: place_problem(d, article, rank), lambda: count_problem(d, article), lambda: whole_problem(d))) + (
-                lambda: matter_problem(d, article), lambda: hype_problem(d, article)):
+                lambda: matter_problem(d, article), lambda: hype_problem(d, article), lambda: ending_problem(d)):
             try:
                 found.append(f())
             except Exception as e:

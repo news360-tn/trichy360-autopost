@@ -58,7 +58,8 @@ def test_one_person_is_put_right_by_code():
 def test_two_people_or_a_relative_are_written_again():
     for script in ("முருகேசன் என்பவரை ராஜேந்திரன் என்பவர் தாக்கினார்.", "அவரது மகன் விக்னேஷ் கைது செய்யப்பட்டார்."):
         s = story("நகரில் தகராறு: ஒருவர் கைது", script)
-        assert known_issues.repair(s)["reel_script"] == script and named(s)
+        out = known_issues.repair(s)["reel_script"]      # the names stay for the writer; the deed is told as an allegation since 2 Jan 2027
+        assert out.split(".")[0].split()[:2] == script.split(".")[0].split()[:2] and named(s)
     assert "known issue person_named_in_crime" in autofix.FIXABLE_HOLDS
     assert "in general" in autofix.advice_of("known issue person_named_in_crime: a private person ...")
 

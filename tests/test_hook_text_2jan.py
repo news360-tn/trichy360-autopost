@@ -166,3 +166,10 @@ def test_the_writer_is_told():
     rules = (ROOT / "research_free" / "rules.md").read_text(encoding="utf-8")
     assert rules.count("- FIRST SCREEN (owner 2 Jan") == 1 and "hl1 is 3-6 words" not in rules
     assert "officials at a table in a government hall" not in collect.BRIEF_SYSTEM and "stands LARGE in" in collect.BRIEF_SYSTEM
+
+
+def test_the_first_sentence_ends_with_the_event():
+    bad = news("ஓமலூர் அருகே பஸ் மோதி 9 பேர் காயம்", "ஓமலூர் அருகே பஸ் மோதி 9 பேர் காயம்", script="ஓமலூர் அருகே சாலை விபத்து ஏற்பட்டுள்ளது. 9 பேர் காயமடைந்தனர்.")
+    good = news("ஓமலூர் அருகே பஸ் மோதி 9 பேர் காயம்", "ஓமலூர் அருகே பஸ் மோதி 9 பேர் காயம்", script="ஓமலூர் அருகே பஸ் மோதி 9 பேர் காயமடைந்தனர். விபத்து நேற்று ஏற்பட்டது.")
+    assert "sentence 1" in said(bad, "x") and "sentence 1" not in said(good, "x")
+    assert hooktext.soft_only([p for p in hooktext.problems(bad, "x", RANK) if "sentence 1" in p])      # soft: never a held news
