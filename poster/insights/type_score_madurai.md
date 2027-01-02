@@ -1,6 +1,6 @@
 # News score: madurai
 
-Updated 2027-01-02T08:56 (UTC). Learned from 51 posts of this page. Usual views of a news here: 178.
+Updated 2027-01-02T09:35 (UTC). Learned from 51 posts of this page. Usual views of a news here: 178.
 A news needs 30 points to be posted by itself; in the last round of the day the next best ones fill the places that are still free, the others go to the 4 PM mail. News people can use (schemes, subsidies, jobs, road, water, health) may have up to 8 points less.
 The score changes by itself with the views of this page (research_free/typescore.py). Political news is scored too, but never posted by itself (Instagram may block it in India).
 

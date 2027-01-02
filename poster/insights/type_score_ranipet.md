@@ -1,6 +1,6 @@
 # News score: ranipet
 
-Updated 2027-01-02T08:56 (UTC). Learned from 30 posts of this page. Usual views of a news here: 566.
+Updated 2027-01-02T09:35 (UTC). Learned from 30 posts of this page. Usual views of a news here: 566.
 A news needs 30 points to be posted by itself; in the last round of the day the next best ones fill the places that are still free, the others go to the 4 PM mail. News people can use (schemes, subsidies, jobs, road, water, health) may have up to 8 points less.
 The score changes by itself with the views of this page (research_free/typescore.py). Political news is scored too, but never posted by itself (Instagram may block it in India).
 
@@ -92,7 +92,7 @@ Start values: fewer than 3 posts of the type on this page, so it takes the score
 | வேலை மோசடி | 59 | மோசடி | 0 | 34 % |
 | மருத்துவ முகாம் | 59 | மருத்துவம் | 0 | 0 % |
 | சிறை, கைதி | 59 | பிற குற்றம் | 1 | 34 % |
-| மீட்பு, காப்பாற்றல் | 59 | மனிதநேயம் | 0 | 21 % |
+| மீட்பு, காப்பாற்றல் | 59 | மனிதநேயம் | 0 | 20 % |
 | சபரிமலை, பழனி பக்தர் | 59 | கோவில் | 0 | 0 % |
 | உதவித்தொகை, மானியம், கடன் | 59 | நலத்திட்டம் | 0 | 0 % |
 | பள்ளி, கல்லூரி | 59 | கல்வி | 0 | 0 % |
@@ -101,7 +101,7 @@ Start values: fewer than 3 posts of the type on this page, so it takes the score
 | நியமனம், இடமாற்றம் | 59 | அரசு அலுவலகம் | 0 | 20 % |
 | சாதனை, விருது, பாராட்டு | 58 | கூட்டம், நிகழ்ச்சி | 0 | 0 % |
 | விழா, நிகழ்ச்சி, சினிமா | 58 | கூட்டம், நிகழ்ச்சி | 0 | 0 % |
-| உறுப்பு தானம் | 58 | மனிதநேயம் | 1 | 21 % |
+| உறுப்பு தானம் | 58 | மனிதநேயம் | 1 | 20 % |
 | போக்குவரத்து மாற்றம், அபராதம் | 58 | போக்குவரத்து | 0 | 43 % |
 | ஆலோசனை, குறிப்பு (செய்தி அல்ல) | 57 | பிற | 0 | 41 % |
 | விமானம் | 57 | போக்குவரத்து | 0 | 43 % |
@@ -115,15 +115,15 @@ Start values: fewer than 3 posts of the type on this page, so it takes the score
 | வாக்காளர் பட்டியல் | 57 | அரசு அலுவலகம் | 0 | 20 % |
 | விவசாயம், பயிர் | 56 | விவசாயம் | 0 | 0 % |
 | பண்டிகை விற்பனை, தொழில் | 56 | விலை, சந்தை | 0 | 20 % |
-| வரலாறு, தொல்லியல் | 56 | மனிதநேயம் | 0 | 21 % |
+| வரலாறு, தொல்லியல் | 56 | மனிதநேயம் | 0 | 20 % |
 | காவல்துறை செய்தி | 56 | பிற குற்றம் | 1 | 34 % |
-| சுற்றுலா, பூங்கா | 56 | மனிதநேயம் | 0 | 21 % |
+| சுற்றுலா, பூங்கா | 56 | மனிதநேயம் | 0 | 20 % |
 | ரயில் சேவை | 56 | போக்குவரத்து | 2 | 43 % |
 | கலெக்டர், குறைதீர் கூட்டம் | 55 | அரசு அலுவலகம் | 1 | 20 % |
 | நீதிமன்றம், வழக்கறிஞர் | 55 | அரசு அலுவலகம் | 0 | 20 % |
 | முதல்வர், அமைச்சர் | 55 | அரசு அலுவலகம் | 0 | 20 % |
-| பறவை, மரம், வனம் | 55 | மனிதநேயம் | 0 | 21 % |
+| பறவை, மரம், வனம் | 55 | மனிதநேயம் | 0 | 20 % |
 | தண்டனை, தீர்ப்பு | 55 | பிற குற்றம் | 0 | 34 % |
 | ஆதார், சான்றிதழ், சிறப்பு முகாம் | 55 | அரசு அலுவலகம் | 0 | 20 % |
-| திருமணம், குடும்பம் | 55 | மனிதநேயம் | 0 | 21 % |
+| திருமணம், குடும்பம் | 55 | மனிதநேயம் | 0 | 20 % |
 | போராட்டம், மறியல் | 54 | போராட்டம் | 2 | 36 % |
