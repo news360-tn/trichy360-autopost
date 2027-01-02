@@ -143,6 +143,9 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2027-01-02 | `a703f92` | A village whose name ends in the name of another town is no other district (Karur RN-910) |
+| 2027-01-02 | `34c7495` | powercut: notices written |
+| 2027-01-02 | `397efef` | autofix: corrected held news |
 | 2027-01-02 | `271c539` | News score: the type is decided by what happened, few posts do not take the top, useful news has a fair chance; politics rule corrected |
 | 2027-01-02 | `707e9f4` | Project notes: the fixes of the review of 2 January |
 | 2027-01-02 | `8da7301` | Child check: the older, stricter messages come first; tests follow the new rules |
@@ -170,7 +173,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2027-01-02 | `bbea3a9` | pick: written and posted |
 | 2027-01-02 | `ccfb57c` | pick: picked news saved |
 | 2027-01-02 | `ab537f1` | stories shared / Instagram pause |
-| 2027-01-02 | `f02cd4f` | pick: picked news saved |
-| 2027-01-02 | `676b755` | pick: list sent |
-| 2027-01-02 | `75caadf` | First screen of a news: small place first, the whole matter in 5-6 words, how many people, the matter of a meeting, no hype; cover request shows the matter and its vehicle |
 <!-- recent-changes:end -->
