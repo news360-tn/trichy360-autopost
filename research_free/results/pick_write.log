@@ -1,72 +1,101 @@
-writing [N]: முசிறி பேருந்து நிலையத்தில் பெயர்ந்து விழுந்த மேற்கூரை சிமெண
+writing [N]: சென்னைக்கு சவால் விடுமா திருச்சி விமான நிலையம்...! 3-வது ஆண்
+writing [N]: திருச்சி - திண்டுக்கல் தேசிய நெடுஞ்சாலையில் தேவாங்குகள் நடமா
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
   "error": {
     "code": 503,
     "message": "This model is currently experiencing high d
-fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-no connection to gemini/gemini-3.6-flash after 3 tries - skipped for 3 min
-fail gemini/gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+switching away from gemini/gemini-3.6-flash for 3 min
 fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
   "error": {
     "code": 503,
     "message": "This model is currently experiencing high d
-switching away from gemini/gemini-3.5-flash for 3 min
-ok gemini/gemini-3-flash-preview (10s)
-attempt 1 gemini/gemini-3-flash-preview: 6 problems
-  hl2 is 33 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-  reel_script has 75 words; need 45-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  reel_script must tell how the story ENDED, as the article's last lines say ('முசிறி பேருந்து நிலையத்தில் பெயர்ந்து விழுந்த மேற்கூரை சிமெண்ட் பூச்சு..') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
-  caption needs 5 hashtags (Instagram max), has 6
-  first screen: hl1 'முசிறி பேருந்து நிலையத்தில் விபத்து' is only the subject; tell the whole matter in 5-6 short words, at most 40 characters: the place of the event + who or what + what exactly happened, only as the article says it (not 'X அருகே பஸ் விபத்து' but 'X அருகே பஸ் மோதி 9 பேர் காயம்')
-  first screen: 'பரபரப்ப' is not in the article - take it out of the headline, hl1, hl2 and sentence 1 and tell the fact itself
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+switching away from gemini/gemini-3.6-flash for 3 min
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+ok gemini/gemini-3.5-flash (51s)
+attempt 1 gemini/gemini-3.5-flash: 2 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 16 ('இந்த நிலையில், சர்வதேச விமானப் போக்குவரத்தை மேலும் விரிவுபடு')
+  copied sentences: the caption repeats 12 words in a row of the article - tell the same facts in your own short sentences
 ok gemini/gemini-3.1-flash-lite (1s)
-hl1 stays whole (42 letters): 'முசிறி பேருந்து நிலையத்தில் மேற்கூரை சரிவு'
-hl2 stays whole (33 letters): 'சிமெண்ட் பூச்சு இடிந்து விழுந்தது'
+repair 1 gemini/gemini-3.1-flash-lite: 2 -> 2 problems
+  reel_script has 53 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 16 ('இந்த நிலையில், சர்வதேச விமானப் போக்குவரத்தை மேலும் விரிவுபடு')
+ok gemini/gemini-3.1-flash-lite (1s)
+repair 2 gemini/gemini-3.1-flash-lite: 2 -> 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 16 ('இந்த நிலையில், சர்வதேச விமானப் போக்குவரத்தை மேலும் விரிவுபடு')
+ok gemini/gemini-3.5-flash (50s)
+attempt 1 gemini/gemini-3.5-flash: 2 problems
+  month 'அக்டோபர்' is not in the article (and is not the article's day +-3) - write only dates the article gives
+  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+ok gemini/gemini-3.1-flash-lite (2s)
+proofread by gemini/gemini-3.1-flash-lite: 1 problems
+viral: caption - திருச்சி விமான நிலைய புதிய முனையம் 3-வது ஆண்டில் அடியெடுத்து வைத்தது: ஜனவரி 8 மு
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+ok gemini/gemini-3.1-flash-lite (1s)
+ok gemini/gemini-3.1-flash-lite (0s)
+factcheck by gemini/gemini-3.1-flash-lite: 3 problems
+  The draft includes a headline about a smoking ban (Anbumani Ramadoss) which is completely unrelated to the article's content and is not mentioned in the article.
+  The reel_script includes a recommendation/advice for drivers to be cautious ('வாகன ஓட்டிகள் இந்த பகுதியில் எச்சரிக்கையுடன் செல்ல வேண்டும்') which is not in the article.
+  The slides_spec includes a recommendation/advice ('தேவாங்கு நடமாடும் பகுதியில் மெதுவாகச் செல்ல அறிவுறுத்தல்') which is not in the article.
+repair 1 gemini/gemini-3.1-flash-lite: 2 -> 3 problems
+  fact-check: The draft includes a headline about a smoking ban (Anbumani Ramadoss) which is completely unrelated to the article's content and is not mentioned in the article.
+  fact-check: The reel_script includes a recommendation/advice for drivers to be cautious ('வாகன ஓட்டிகள் இந்த பகுதியில் எச்சரிக்கையுடன் செல்ல வேண்டும்') which is not in the article.
+  fact-check: The slides_spec includes a recommendation/advice ('தேவாங்கு நடமாடும் பகுதியில் மெதுவாகச் செல்ல அறிவுறுத்தல்') which is not in the article.
+ok gemini/gemini-3.1-flash-lite (1s)
 ok gemini/gemini-3.1-flash-lite (0s)
 factcheck by gemini/gemini-3.1-flash-lite: 0 problems
-repair 1 gemini/gemini-3.1-flash-lite: 6 -> 0 problems
-hl1 stays whole (42 letters): 'முசிறி பேருந்து நிலையத்தில் மேற்கூரை சரிவு'
-hl2 stays whole (33 letters): 'சிமெண்ட் பூச்சு இடிந்து விழுந்தது'
-ok gemini/gemini-3.1-flash-lite (1s)
-hl1 stays whole (42 letters): 'முசிறி பேருந்து நிலையத்தில் மேற்கூரை சரிவு'
-hl2 stays whole (33 letters): 'சிமெண்ட் பூச்சு இடிந்து விழுந்தது'
+repair 2 gemini/gemini-3.1-flash-lite: 2 -> 0 problems
+ok gemini/gemini-3.1-flash-lite (2s)
 ok gemini/gemini-3.1-flash-lite (0s)
 factcheck by gemini/gemini-3.1-flash-lite: 1 problems
-  The reel_script and caption claim the incident resulted in a 'viyabathu' (accident) and that passengers 'escaped' or were 'unharmed', but the article only states that no untoward incidents occurred (asambavitha sambavangal), not that an accident occurred or that passengers were present to be saved.
+  The slides_spec contains a claim 'தேவாங்கு நடமாடும் பகுதியில் மெதுவாகச் செல்ல அறிவுறுத்தல்' (Instruction to slow down in the slender loris movement area) which is not mentioned in the article as an official instruction or order.
 proofread rejected (1 problems)
-  fact-check: The reel_script and caption claim the incident resulted in a 'viyabathu' (accident) and that passengers 'escaped' or were 'unharmed', but the article only states that no untoward incidents occurred (asambavitha sambavangal), not that an accident occurred or that passengers were present to be saved.
-viral: caption - முசிறி பேருந்து நிலையத்தில் மேற்கூரை சிமெண்ட் பூச்சு பெயர்ந்து விழுந்தது
-ok gemini/gemini-3-flash-preview (5s)
-picture library: the private copy is used
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
-library check: lib_bus_stand_waiting_1.jpg 35, mhs_bus_stand_1.jpg 45
-image match: True The scene depicts a bus stand with a collapsed ceiling, matching the story's subject. However, the text on the bus ('TNS
-image match: refused - garbled letters on a board
-image match: True The scene depicts a bus stand with a damaged ceiling, fitting the story, but the bus sign displays garbled text ('TOWRI 
-image match: refused - garbled letters on a board
-image match: True The image shows fallen ceiling plaster/debris on a walkway with people in the background, matching the news story subjec
-image match: True The illustration depicts a damaged bus terminal with a collapsed ceiling, matching the news story about a ceiling collap
-images made: 3 for 'Ceiling plaster collapses at Musiri bus '
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20270102-1512","first":"RN-821"}
+  fact-check: The slides_spec contains a claim 'தேவாங்கு நடமாடும் பகுதியில் மெதுவாகச் செல்ல அறிவுறுத்தல்' (Instruction to slow down in the slender loris movement area) which is not mentioned in the article as an official instruction or order.
+viral: caption - திருச்சி - திண்டுக்கல் தேசிய நெடுஞ்சாலையில் ரூ.2.09 கோடியில் தேவாங்கு பாதுகாப்பு
+ok gemini/gemini-3.5-flash (39s)
+bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20270102-1638","first":"RN-822"}
 posting job started at once
+ok gemini/gemini-3.5-flash (41s)
+bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20270102-1638","first":"RN-823"}
 earlier stories still waiting for images: []
 instagram check: 46 recent posts read from the page
 pick round: only the picked links are written (research_free/pick.py)
 manual link added (reserve): https://www.dinamalar.com/news/kalvimalar-news/college-women-train-at-livestock-research-center/84972
-manual link added (reserve): https://www.hindutamil.in/news/tamilnadu/red-warning-lines-in-areas-frequented-by-slender-lorises-along-the-trichy-dindigul-national-highway
-manual link added: https://www.polimernews.com/districtnews/ceiling-plaster-falls-off-at-musiri-bus-stand-12979425
-candidate filter: collected=3
-to write: 3 Trichy district candidates (max 1 stories)
-round: top 1 of 3 candidates
-candidates waiting: 3 Trichy; time left 79 min
-try (N) manual=True: https://www.polimernews.com/districtnews/ceiling-plaster-fal
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})
+manual link added (reserve): https://www.maalaimalar.com/news/tamilnadu/trichy-airport-expands-in-3rd-year-new-services-and-facilities-attract-travelers
+manual link added: https://www.hindutamil.in/news/tamilnadu/red-warning-lines-in-areas-frequented-by-slender-lorises-along-the-trichy-dindigul-national-highway
+manual link added: https://tamil.abplive.com/news/tamil-nadu/trichy-international-airport-new-terminal-2-years-flight-services-283252
+candidate filter: collected=4
+to write: 4 Trichy district candidates (max 2 stories)
+round: top 2 of 4 candidates
+candidates waiting: 4 Trichy; time left 79 min
+try (N) manual=True: https://tamil.abplive.com/news/tamil-nadu/trichy-internation
+try (N) manual=True: https://www.hindutamil.in/news/tamilnadu/red-warning-lines-i
+auto images: 0 of 1 stories ({})
 posting job started at once
-candidate loop ended: left 2, tried={'N': 1}, done={'N': 1}, time left 75 min
-filed: 1 Trichy district stories (target 1), reels only
+auto images: 0 of 1 stories ({})
+candidate loop ended: left 2, tried={'N': 2}, done={'N': 2}, time left 77 min
+filed: 2 Trichy district stories (target 2), reels only
 queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":3,"updated":0} 
-stories: 1
+All News sheet: {"ok":true,"added":2,"updated":2} 
+stories: 2
