@@ -489,6 +489,7 @@ OBITUARY = re.compile(r"காலமான|மறைவு|இரங்கல்
 AUTO_SKIP = re.compile(r"தற்கொலை|தூக்கிட்டு|தூக்கில் தொங்கி|தூக்குப்போட்டு|தீக்குளி|விஷம் குடித்து|பூச்சிக்கொல்லி மருந்தை குடித்து|"
                        r"காலமான|மறைவு|இரங்கல்|அஞ்சலி|நினைவு நாள்|suicide", re.I)
 # 2 Nov morning list: 'ஆராதனை திருவிழா', 'பொன் விழா, கருத்தரங்கம்', 'டிரெஸ் பர்ச்சேசில் ... வாங்கலாம்!', 'ஷாப்பிங் திருவிழா', 'மாடித்தோட்டம்'
+AUTO_SHOP = re.compile(r"ஷாப்பிங்|பர்ச்சேஸ்|வாங்கலாம்|மாடித்தோட்ட")
 AUTO_LOW = re.compile(r"ஆராதனை|குருபூஜை|பொன் விழா|வெள்ளி விழா|வைர விழா|கருத்தரங்க|ஷாப்பிங்|பர்ச்சேஸ்|வாங்கலாம்|மாடித்தோட்ட")
 
 
@@ -510,7 +511,7 @@ def auto_ok(it):
         # owner 2 Jan 2027: a suicide news is taken when the article itself says that the police have a case, were informed or inquire (before: never)
         if not (it["police"] if "police" in it else legal.police_told(f"{t}. {it.get('summary') or ''}")):
             return "suicide - the article tells nothing of the police"
-    if AUTO_LOW.search(t):
+    if AUTO_LOW.search(t) and (AUTO_SHOP.search(t) or news_rate(it) is None):      # owner 2 Jan 2027: a ceremony has its score from the views; a shop's offer is no news
         return "ceremony / shopping feature - only when the owner ticks it"
     try:
         import collect

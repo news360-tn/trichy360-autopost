@@ -386,37 +386,14 @@
       "politics"
     ],
     "day_total": 15,
-    "boost": {
-      "crime": 0.1,
-      "accident": 0.1,
-      "civic": 0.15,
-      "weather": 0.07
-    },
+    "boost": {},
     "ceiling_x": 1.3,
-    "weak": [
-      "other",
-      "poultry_agri",
-      "education",
-      "temple",
-      "jobs",
-      "sports_culture"
-    ],
-    "weak_min": 2,
+    "weak": [],
+    "weak_min": 0,
     "weak_age_gap_h": 8,
-    "weight_adj": {
-      "crime": 0.3,
-      "accident": 0.3,
-      "civic": 0.3,
-      "weather": 0.3,
-      "other": -0.3,
-      "poultry_agri": -0.6,
-      "education": -0.6,
-      "temple": -0.6,
-      "jobs": 0.0,
-      "sports_culture": -0.6
-    },
+    "weight_adj": {},
     "weight_adj_note": "owner 29 Dec (pilot on Trichy and Karur, 7 days from 29 Dec, compared with the other 5 pages): civic and weather +0.3 (was +0.9) and jobs 0 (was -0.6) - on 4,811 reels the big boost put civic news with low views above better news, and jobs news did as well as normal news. Back to the old numbers: civic 0.9, weather 0.9, jobs -0.6.",
-    "note": "22 Dec: volume restored per page from post-count analysis (day_total 17). owner 21 Dec (insights of all 7 pages, ~6,400 posts; median views: crime 2,153, power cut 2,114, accident 1,669, civic 1,273, weather 1,093, jobs 822, temple 810, education 791, sports 733, agri 728, other 688, politics 671): (1) politics is DROPPED - a headline judged political (research_free/topicmix.py is_politics: party / election / a leader's statement; a real crime, accident, weather or civic / scheme story is judged by its real topic) is not collected, not written, not posted (a news the owner starts or ticks by hand still posts); (2) boost = the day's share to aim for (crime 25 %, accident 10 %, civic 15 %, weather 7 %) - a round's places go to a boost topic that is below its share first (freshest, never a boost news more than weak_age_gap_h hours older than the best weak news), a boost topic stops at ceiling_x x its share while other news waits; (3) weak topics keep weak_min a day; weight_adj is added to the insight weight (order inside a round and in the write queue). Power cuts are outside the mix. on false = the earlier selection. The round's count and the day's total are not changed."
+    "note": "owner 2 Jan 2027: no share, no fixed places and no points for any kind of news any more - only the score learned from the views decides (research_free/typescore.py); drop stays (political posts are blocked in India). Before: 22 Dec: volume restored per page from post-count analysis (day_total 17). owner 21 Dec (insights of all 7 pages, ~6,400 posts; median views: crime 2,153, power cut 2,114, accident 1,669, civic 1,273, weather 1,093, jobs 822, temple 810, education 791, sports 733, agri 728, other 688, politics 671): (1) politics is DROPPED - a headline judged political (research_free/topicmix.py is_politics: party / election / a leader's statement; a real crime, accident, weather or civic / scheme story is judged by its real topic) is not collected, not written, not posted (a news the owner starts or ticks by hand still posts); (2) boost = the day's share to aim for (crime 25 %, accident 10 %, civic 15 %, weather 7 %) - a round's places go to a boost topic that is below its share first (freshest, never a boost news more than weak_age_gap_h hours older than the best weak news), a boost topic stops at ceiling_x x its share while other news waits; (3) weak topics keep weak_min a day; weight_adj is added to the insight weight (order inside a round and in the write queue). Power cuts are outside the mix. on false = the earlier selection. The round's count and the day's total are not changed."
   },
   "evening_reserve": {
     "on": false,
@@ -525,15 +502,14 @@
   },
   "type_score": {
     "on": true,
-    "note": "owner 2 Jan 2027: every kind of news has its own score, learned from this page's own views and counted new at every insights run (research_free/typescore.py; the table to read: poster/insights/type_score_<page>.md). The best score is chosen, written and posted first, 15 a day; a power cut is always 100 and first; a news below the page's bar goes to the 4 PM mail. No limit for crime news and no topic shares while this is on. false = the earlier choice (pick_score, topic_mix)."
+    "note": "owner 2 Jan 2027: every kind of news has its own score, learned from this page's own views and counted new at every insights run (research_free/typescore.py; the table to read: poster/insights/type_score_<page>.md). The best score is chosen, written and posted first, 15 a day; a power cut is always 100 and first; a news below the page's bar goes to the 4 PM mail. Only the views give points: no bonus, no share and no fixed places for a kind of news. What goes far now counts at once: the posts of the last 3 days, read before every round (poster/freshviews.py). false = the earlier choice (pick_score)."
   },
   "pick_score": {
     "engine_weight": 8,
     "keyword_weight": 0.5,
     "note": "owner 22 Dec: the pick orders news by this page's LEARNED score (research_free/learned.engine_score: topic, place, headline words its viewers watched - re-learned every collection round from reels 2+ days old, recent reels weigh more) x engine_weight + the fixed keyword score x keyword_weight. Backtest on our 7 pages (learn on older reels, rank newer ones by real views): 8 x engine + 0.5 x keyword beat the old keyword-first sum. {\"engine_weight\": 1, \"keyword_weight\": 1} = the old order.",
     "shared": true,
-    "shared_note": "31 Dec: the pick uses the score learned from the posts of all 7 pages (sharedscore.py), this page's own engine only when that file is missing. Test on 89 page-days: 15 posts chosen with the own engine keep 75 % of the views of 22 posts, with the shared score 81 %. false = the own engine as before",
-    "useful_weight": 0.6
+    "shared_note": "31 Dec: the pick uses the score learned from the posts of all 7 pages (sharedscore.py), this page's own engine only when that file is missing. Test on 89 page-days: 15 posts chosen with the own engine keep 75 % of the views of 22 posts, with the shared score 81 %. false = the own engine as before"
   },
   "post_order": {
     "by_score": true,

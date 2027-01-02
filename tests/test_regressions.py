@@ -1053,7 +1053,7 @@ class InsightsBeforeEveryRound(unittest.TestCase):
         y = (ROOT / ".github" / "workflows" / "pick.yml").read_text(encoding="utf-8")
         i, j = y.index("Read the latest Instagram insights"), y.index("- name: Collect and e-mail the list")
         self.assertLess(i, j)
-        self.assertIn("python -u poster/insights.py 2>&1 | tail -4 || true", y)      # never stops the round
+        self.assertIn("python -u poster/insights.py fresh 2>&1 | tail -6 || true", y)      # never stops the round
         self.assertIn("research_free/learned.json", y[j:])
 
     def test_one_call_per_reel(self):

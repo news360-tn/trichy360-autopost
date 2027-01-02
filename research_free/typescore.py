@@ -12,22 +12,30 @@ in all 7 repositories, but every page learns from its own posts and has its own 
                       points with its third strong post and 16 with the sixth; one viral post alone about 5. A FEW LUCKY POSTS DO NOT TAKE THE TOP: a type is pulled to
                       the page's middle, half-way with 3 posts of proof, a fifth of the way with 12 (K_FEW). Views of a young post are brought to its seventh day
                       (76 % are there after a day, 88 % after two); a poster reaches 0.59 of a reel
+  now                 heat(): what goes far NOW counts at once (owner 2 Jan 2027: "when a kind of news goes viral, the next such news is posted straight away"). The
+                      page's own posts of the last 3 days, from 4 hours after posting, beside what other posts have at the same age: one fresh post with 3 times the
+                      usual views lifts a middling type (50) by about 18 points, with 5 times by 27, a second one a little more. Half of its weight is gone after a day, all after three;
+                      a weak next post of the type takes the lift away at once, and two weak ones in a row pull the type down. A news no type fits hands its
+                      lift to the next news with the same words. Without fresh numbers for 12 hours there is no lift
   new types           grow(): news no type fits is kept with its words; a word that keeps coming back becomes a type of its own, and a big type is split where its
                       posts are watched clearly differently. By rule, no AI, with limits; marked NEW in the table
-  useful news         schemes, subsidies, jobs, road, water, health (USE): up to 8 points under the bar they still pass it, behind all better news
-  no type, no news    a headline no type fits is not worth more than the page's middle; advice and recipes stay under every bar
+  only views          nothing else gives or takes points: no bonus for useful news, no share and no fixed number of places for a kind of news (owner 2 Jan 2027).
+                      What may not be posted (politics, the law, Meta's rules, advice and recipes, which are no news) is held by its own checks, it has nothing to do with the score
   headline part       at most 15 points up or down: the words of the headline (and of the article's first lines) that went far or not on this page (same fading start)
   power cut           always 100 and always first
-  bar                 a news below it is not posted, it goes to the 4 PM mail: the 18th best news on a rather quiet day of the last 14 (index pages and English
-                      articles, which are never posted, do not count). Only in the last round of the
-                      day the next best ones fill the places of the 15 that are still free
+  bar                 a news below it is not posted, it goes to the 4 PM mail: the 15th best news of a middling day of the last 14 (index pages, English articles and what its own
+                      check refused, which are never posted, do not count; the long score alone). Only in the last round of the day the next best ones fill the places of the 15 that
+                      are still free. Tried on the lists of 9 December to 2 January (6 pages): 96 % of the 15 news taken are the 15 best of their day, 99 % of their views; with the bar
+                      of the morning of 2 January 92 % and 98 %. What is missing came after the places were gone
 
 Backtest (each day of 28 Nov - 31 Dec: learned from the older posts only, 3,848 news of the 6 pages): rank match with the real views 0.463 before the types and the
-pull for few posts were corrected, 0.468 now; views of a day's best third 1.008 times as before (90 % range 0.99 to 1.03), of the better half 1.006 (0.99 to 1.02).
-Types with 3 to 5 posts told 75 or more: 112 news before, told 81 and real 75; now 26 news, told 80 and real 75.
+pull for few posts were corrected, 0.468 after. The part "now" (4,516 news of 7 pages, 230 days of a page, each judged by what was known 90 minutes before it was posted, from
+the numbers saved every 4 hours): the next news of a type whose last post had 3 times the usual views had 1.4 times the usual views in the middle, after 5 times 1.6 times; of all news
+0.99. The long score already knew most of that: with the lift the best third of a day has -0.6 % views (90 % range -2.5 to +1.2), the better half +0.4 %, the rank match falls
+by 0.015. So it gains nothing that can be measured and costs next to nothing; it is there because the owner wants a page to follow at once what its viewers watch now.
 With more weight for the other pages the match was 0.49 (earlier count), but then the tables of all pages were nearly the same; the owner wants every page's own viewers to decide. Skip rate, watch time and shares per reach did not rank better, so they are left out.
 
-poster/insights.py calls update() at every insights run: the page's own part is counted new every time, the start values from the other pages' public repositories at
+poster/insights.py (every night) and poster/freshviews.py (before every collection round) call update(): the page's own part is counted new every time, the start values from the other pages' public repositories at
 most every 12 hours. Saved for every page: poster/insights/type_score_<page>.json, and type_score_<page>.md as a table to read. Off: config type_score.on false (the
 earlier score is used then, also while the file is missing or older than 10 days)."""
 import datetime
@@ -56,14 +64,15 @@ K_FEW, GROUP_FEW, START_FEW = 3.0, 2.0, 6.0      # a type with few posts is pull
 # own, and for at most START_FEW while it has only the group's score (the average of many posts, here or on the other pages)
 FADE_N, WORD_LAM = 30, 30      # from so many posts of this page on the other pages count nothing any more for a type or a word; how carefully this page's words are learned
 PER_LOG, HEAD_MAX = 25, 15      # points for 2.7 times the views; the most the headline itself can add or take
-MIN_AGE_H, GROWN = 20, ((20, .76), (45, .88), (168, 1.0))      # share of the seventh day's views a post has after so many hours (r24 / r48 of 4,100 posts)
+MIN_AGE_H = 20      # from this age on a post counts for the long score
+GROWN = ((0, .05), (1, .18), (2, .29), (3, .385), (4, .425), (6, .50), (8, .555), (10, .60), (12, .64), (16, .705), (20, .745), (24, .785), (32, .83), (45, .87), (72, .925),
+         (100, .96), (168, 1.0))      # share of the seventh day's views a post has after so many hours (the numbers saved every 4 hours, 2,700 to 6,000 posts per step)
+HOT_DAYS, HOT_AGE_H, HOT_HALF_D, HOT_K, HOT_UP, HOT_DOWN, HOT_CAP, HOT_X, HOT_STALE_H = 3, 4, 1.0, .5, 1.0, .6, 2.0, 3.0, 12      # the part "now" (heat): posts of so many days, from this age
+# on; a post's weight halves in a day; one fresh post carries two thirds of the way to its own views, 1.0 = all of the way up, .6 down; a post counts at most 7.4 times; "hot" is said from 3 times on
 POSTER = .59      # a poster reaches this part of what a reel of the same news reaches
 WORD_DAYS, OWN_WORD_DAYS, REFRESH_H, STALE_D, MIN_POSTS, MIN_OWN = 35, 90, 12, 10, 800, 20
-BAR_NTH, BAR_DAYS, BAR_LOW, BAR_HIGH = 18, 14, 30, 55
-USE = {"patta_house", "ration", "scholarship_aid", "free_scheme", "gov_job", "job_fair", "training", "service_camp", "water_supply", "road_bridge", "encroachment",
-       "bus_service", "disease", "medical_camp"}      # news people can use: schemes, subsidies, jobs, road, water, health
-FAIR, FAIR_WORDS = 8, 5      # such a news up to 8 points under the bar still passes it, behind all better ones (a headline of at least 5 words: 'road needed' alone is no news)
-OTHER_MAX, ADVICE_MAX = 50, BAR_LOW - 1      # a headline no type fits says nothing of itself: not above the page's middle; advice and recipes are no news of the district
+BAR_NTH, BAR_DAYS, BAR_LOW, BAR_HIGH = 15, 14, 30, 70
+NO_NEWS, NO_NEWS_MAX = "advice", BAR_LOW - 1      # advice and recipes are no news of the district: a hold like reviews.advice, not a part of the score
 GROW_DAYS, NEW_MIN, NEW_POSTS, NEW_DAYS, NEW_MAX = 120, 8, 4, 5, 10      # a type found by the page itself: so many news and posts of it, on so many days, so many types
 SPLIT_MIN, SPLIT_DIFF, SPLIT_T, SPLIT_MAX = 10, .4, 3.0, 10
 FILLER = re.compile(r"^(?:மாவட்|அருகே|நாளை|இன்று|நேற்று|பேர்|பெரும்|முதல்|வரை|புதிய|கோரி|குறித்|இல்லை|வேண்டு|செய்த|மேலும்|சேர்ந்|என்று|ரூபாய|லட்சம்|கோடி|மற்றும்|ஆண்டு|தேதி|ஒரே|நடந்த|நடைபெ|நடந்து|அதிர்ச|பரபரப|"
@@ -333,8 +342,9 @@ def grown(age_h):
     return 1.0
 
 
-def posts(hist, page, now):
-    """the page's measured news, oldest first: [{t, head, kind, v (views on the seventh day, as a reel), y (log of v / the usual views around it)}]"""
+def posts(hist, page, now, young=None):
+    """the page's measured news, oldest first: [{t, head, kind, v (views on the seventh day, as a reel), y (log of v / the usual views around it)}]. young = the usual views: then only the
+    posts of the last HOT_DAYS days, also those read a few hours after posting, and y is beside these usual views"""
     out = []
     for r in (hist or {}).values():
         try:
@@ -343,14 +353,14 @@ def posts(hist, page, now):
                 continue
             t = _when(r["t"])
             age = ((_when(r["read"]) if r.get("read") else now) - t).total_seconds() / 3600
-            if t > now or age < MIN_AGE_H:
+            if t > now or age < (HOT_AGE_H if young else MIN_AGE_H) or (young and (now - t).total_seconds() > HOT_DAYS * 86400):
                 continue
             out.append({"t": t, "head": head, "kind": kind(head), "v": v / grown(age) / (POSTER if r.get("type") == "FEED" else 1.0)})
         except Exception:
             continue
     out.sort(key=lambda p: p["t"])
     for i, p in enumerate(out):
-        near = [q["v"] for q in out[max(0, i - 30):i + 31]]
+        near = [young] if young else [q["v"] for q in out[max(0, i - 30):i + 31]]
         p["y"] = max(-2.0, min(3.5, math.log(p["v"] / statistics.median(near))))
     return out
 
@@ -431,6 +441,45 @@ def effects(rows, others, now, more=()):
     for m in more or ():      # a type found by the page itself leans on the type it came from
         out[m["id"]] = of(m["id"], out[m["of"]][0], GROUP.get(m["of"], "other"))
     return out
+
+
+# ---------------------------------------------------------------- what goes far now
+def _pull(rows, now, long):
+    """how much the posts of the last days move a score (as a logarithm) whose long value is `long`, and the times of the usual views they have together"""
+    w = [.5 ** ((now - p["t"]).total_seconds() / 86400 / HOT_HALF_D) for p in rows]
+    s, m = sum(w), sum(a * min(p["y"], HOT_CAP) for a, p in zip(w, rows)) / (sum(w) or 1)
+    far = (m - long) * s / (s + HOT_K)
+    return (HOT_UP * far if far > 0 else HOT_DOWN * far if len(rows) >= 2 else 0.0), math.exp(sum(a * p["y"] for a, p in zip(w, rows)) / (s or 1))
+
+
+def heat(rows, long, now, more=()):
+    """(types, words) of the last HOT_DAYS days. rows = posts(..., young=usual); long = {type: its long value as a logarithm}.
+      types {type: {"lift" (points), "x" (times the usual views), "n" (posts)}}: every type of these days that is moved by at least a point
+      words [{"w": [stems], "lift", "x", "n", "head"}]: a viral news that fits no type stands for itself - the next news with two of its words gets the lift, until such news stays weak"""
+    by, out, like = {}, {}, []
+    for p in rows:
+        p["kind"] = kind(p["head"], more)
+        by.setdefault(p["kind"], []).append(p)
+    for k, rs in by.items():
+        if k in ("power_cut", "other", NO_NEWS) or k not in long:
+            continue
+        up, x = _pull(rs, now, long[k])
+        if abs(PER_LOG * up) >= 1:
+            out[k] = {"lift": round(PER_LOG * up), "x": round(x, 1), "n": len(rs)}
+    rs = [dict(p, w=_own(p["head"])) for p in by.get("other", [])]
+    for p in sorted(rs, key=lambda p: -p["y"]):
+        if p["y"] < math.log(HOT_X) or len(p["w"]) < 2 or any(len(p["w"] & set(q["w"])) >= 2 for q in like):
+            continue
+        same = [q for q in rs if len(q["w"] & p["w"]) >= 2]
+        up, x = _pull(same, now, long.get("other", 0.0))
+        if PER_LOG * up >= 1:
+            like.append({"w": sorted(p["w"]), "lift": round(PER_LOG * up), "x": round(x, 1), "n": len(same), "head": p["head"][:80]})
+    return out, like
+
+
+def _own(head):
+    """the words that say what a news is about: no place, no filler"""
+    return {w for w in words(head) if not FILLER.search(w) and not _place(_forms([norm(head)], w))}
 
 
 # ---------------------------------------------------------------- new types by themselves
@@ -540,9 +589,9 @@ def _off():
 
 
 def _bar(days, today):
-    """the score of the BAR_NTH best news on a rather quiet day of the last two weeks (three days of ten had fewer good news), so that a page still reaches about 15 posts"""
+    """the score of the 15th best news on a middling day of the last two weeks: what stands above it at any hour is likely to be among the 15 best of the whole day"""
     tops = sorted((t[BAR_NTH - 1] if len(t) >= BAR_NTH else BAR_LOW) for t in [v for d, v in sorted(days.items()) if d < today][-BAR_DAYS:])
-    return int(max(BAR_LOW, min(BAR_HIGH, tops[int(.3 * len(tops))]))) if len(tops) >= 3 else BAR_LOW
+    return int(max(BAR_LOW, min(BAR_HIGH, tops[len(tops) // 2]))) if len(tops) >= 3 else BAR_LOW
 
 
 def build(page, hist, others, now, last=None, found=None):
@@ -567,10 +616,14 @@ def build(page, hist, others, now, last=None, found=None):
         p["kind"] = kind(p["head"], more)
     found_ = effects(mine, far, now, more)
     eff = {k: v[0] for k, v in found_.items()}
+    hot, like = heat(posts(hist, page, now, statistics.median([p["v"] for p in mine[-60:]])), eff, now, more)
     usual = statistics.median([p["v"] for p in mine if (now - p["t"]).days < 30] or [p["v"] for p in mine])
     kinds = {k: {"score": points(e), "views": round(usual * math.exp(e)), "n": n, "own": round(100 * part)} for k, (e, n, part) in found_.items()}
+    for k, v in hot.items():
+        kinds[k].update(long=kinds[k]["score"], score=int(max(1, min(99, kinds[k]["score"] + v["lift"]))), now=v)
     kinds["power_cut"]["score"] = 100
-    for i, k in enumerate(sorted((k for k, v in kinds.items() if v["n"] >= MIN_TYPE or k == "power_cut"), key=lambda k: (k != "power_cut", -eff[k], k)), 1):
+    first = lambda k: (k != "power_cut", -eff[k] - hot.get(k, {}).get("lift", 0) / PER_LOG, k)      # noqa: E731
+    for i, k in enumerate(sorted((k for k, v in kinds.items() if v["n"] >= MIN_TYPE or k == "power_cut" or is_hot(v)), key=first), 1):
         kinds[k]["rank"] = i      # a type without a rank has only a start value: its group on this page
     today, log_ = day.isoformat(), dict(old.get("log") or {})
     log_[today] = {k: v["score"] for k, v in kinds.items()}
@@ -580,7 +633,7 @@ def build(page, hist, others, now, last=None, found=None):
             if not FILLER.search(w):
                 unsorted.setdefault(w, set()).add(norm(h))
     top = [(n, w) for n, w in sorted(((len(v), w) for w, v in unsorted.items() if len(v) >= 2), reverse=True) if not _place(_forms(sorted(unsorted[w]), w))][:12]
-    d = {"updated": now.isoformat(timespec="minutes"), "page": page, "usual": round(usual), "posts": len(mine), "kinds": kinds, "more": more, "loose": loose,
+    d = {"updated": now.isoformat(timespec="minutes"), "page": page, "usual": round(usual), "posts": len(mine), "kinds": kinds, "like": like, "more": more, "loose": loose,
          "unsorted": {_forms(sorted(unsorted[w]), w): n for n, w in top}, "words": own_words(mine, now, others.get("words")), "log": dict(sorted(log_.items())[-BAR_DAYS:])}
     days = dict(old.get("days") or {})
     for dd, v in found_days(found, d).items():
@@ -591,6 +644,12 @@ def build(page, hist, others, now, last=None, found=None):
     return d
 
 
+def is_hot(v):
+    """a type (its entry in "kinds") that goes far just now"""
+    n = (v or {}).get("now") or {}
+    return n.get("lift", 0) > 0 and n.get("x", 0) >= HOT_X
+
+
 def found_days(found, data):
     """{day: the 25 best scores of the news found that day} from research_free/archive/day_list.json: one event counts once (several papers tell it), power cuts
     and what is never posted left out"""
@@ -598,9 +657,9 @@ def found_days(found, data):
     out, seen = {}, {}
     for v in (found or {}).values():
         try:
-            day, w, r, e = str(v["at"])[:10], set(words(v.get("t"))), rate(v.get("t"), "", data), {"t": v["t"], "e": v.get("e") or {}}
-            if r["kind"] == "power_cut" or blocked(v.get("t")) or not TAMIL.search(str(v.get("t"))):      # an index page, an English article: never posted
-                continue
+            day, w, r, e = str(v["at"])[:10], set(words(v.get("t"))), rate(v.get("t"), "", data, False), {"t": v["t"], "e": v.get("e") or {}}
+            if r["kind"] == "power_cut" or blocked(v.get("t")) or not TAMIL.search(str(v.get("t"))) or v.get("w") not in (None, "", "bar", "places"):      # an index page,
+                continue      # an English article, a news its own check refused: never posted
             if any((len(w & x) >= 3 and len(w & x) >= .5 * min(len(w), len(x))) or samenews.same(y, e) for x, y in seen.setdefault(day, [])):
                 continue
             seen[day].append((w, e))
@@ -658,6 +717,13 @@ GROUP_TA = {"crime_theft": "திருட்டு", "crime_violence": "கொ
             "protest": "போராட்டம்", "agri": "விவசாயம்", "politics": "அரசியல்", "temple": "கோவில்", "government": "அரசு அலுவலகம்"}
 
 
+def _hot_text(v):
+    n = v.get("now")
+    if not n:
+        return ""
+    return f"{'🔥 ' if is_hot(v) else ''}{n['lift']:+d} ({n['n']} post{'s' * (n['n'] > 1)} with {n['x']:g} times the usual views)"
+
+
 def table(d):
     """one page's scores as a table to read by hand, best first"""
     past = [v for k, v in sorted((d.get("log") or {}).items()) if k < str(d["updated"])[:10]]
@@ -665,17 +731,22 @@ def table(d):
     more = {m["id"]: m for m in d.get("more") or ()}
     title = lambda k: name(k, d.get("more")) + (f" (NEW, found {more[k]['since']})" if k in more else "")      # noqa: E731
     out = [f"# News score: {d['page']}", "", f"Updated {d['updated'][:16]} (UTC). Learned from {d['posts']:,} posts of this page. Usual views of a news here: {d['usual']:,}.",
-           f"A news needs {d['bar']} points to be posted by itself; in the last round of the day the next best ones fill the places that are still free, the others go to the 4 PM mail. "
-           f"News people can use (schemes, subsidies, jobs, road, water, health) may have up to {FAIR} points less.",
-           "The score changes by itself with the views of this page (research_free/typescore.py). Political news is scored too, but never posted by itself (Instagram may block it in India).", "",
-           "| Rank | News type | Score | A week ago | Typical views | Posts here | Decided by this page's own posts |", "|---:|---|---:|---:|---:|---:|---:|"]
+           "The score comes only from the views of this page's own posts (research_free/typescore.py). The 15 highest scores of a day are posted; no kind of news has a fixed number of places.",
+           f"A news needs {d['bar']} points to be posted by itself; in the last round of the day the next best ones fill the places that are still free, the others go to the 4 PM mail.",
+           f"Hot now = the posts of the last {HOT_DAYS} days beside the usual views at the same age: points added or taken at once, they fade by themselves.",
+           "Political news is scored too, but never posted by itself (Instagram may block it in India).", "",
+           "| Rank | News type | Score | Times the usual views | Hot now | A week ago | Typical views | Posts here | Decided by this page's own posts |",
+           "|---:|---|---:|---:|---|---:|---:|---:|---:|"]
     for k, v in sorted(((k, v) for k, v in d["kinds"].items() if v.get("rank")), key=lambda x: x[1]["rank"]):
-        out.append(f"| {v['rank']} | {title(k)} | {v['score']} | {week.get(k, '')} | {v['views']:,} | {v['n']} | {'fixed' if k == 'power_cut' else str(v['own']) + ' %'} |")
+        out.append(f"| {v['rank']} | {title(k)} | {v['score']} | {v['views'] / max(1, d['usual']):.1f} | {_hot_text(v)} | {week.get(k, '')} | {v['views']:,} | {v['n']} | {'fixed' if k == 'power_cut' else str(v['own']) + ' %'} |")
     rest = sorted((-v["score"], k) for k, v in d["kinds"].items() if not v.get("rank"))
     if rest:
         out += ["", f"Start values: fewer than {MIN_TYPE} posts of the type on this page, so it takes the score of its group here until the page has its own posts.", "",
                 "| News type | Start value | Group | Posts here | Decided by this page's own posts |", "|---|---:|---|---:|---:|"]
         out += [f"| {title(k)} | {-s} | {GROUP_TA.get(group_of(k, d.get('more')), '')} | {d['kinds'][k]['n']} | {d['kinds'][k]['own']} % |" for s, k in rest]
+    if d.get("like"):
+        out += ["", "Hot now and of no type yet (the next news with two of these words gets the points):", ""]
+        out += [f"- {x['lift']:+d} points: {', '.join(x['w'])} ({x['n']} post{'s' * (x['n'] > 1)} with {x['x']:g} times the usual views)" for x in d["like"]]
     if d.get("unsorted"):
         out += ["", "News that fits no type yet, its commonest words (a word that keeps coming becomes a type of its own): " + ", ".join(f"{w} {n}" for w, n in d["unsorted"].items())]
     return "\n".join(out) + "\n"
@@ -756,28 +827,41 @@ def on():
     return bool(load())
 
 
-def rate(head, text="", data=None):
-    """{"kind", "name", "type" (1-100), "head" (points of the headline), "score" (1-100), "order" (the exact value to sort by)} of a news; None while there is no
-    usable score. text = the first lines of the article, when known"""
+def rate(head, text="", data=None, now=True):
+    """{"kind", "name", "type" (1-100), "head" (points of the headline), "now" (points for what goes far just now, they are part of "type"), "score" (1-100), "order" (the exact value to
+    sort by)} of a news; None while there is no usable score. text = the first lines of the article, when known; now=False: the long score alone. Only views give or take points"""
     d = load() if data is None else data
     if not d or not str(head or "").strip():
         return None
     k = kind(head, d.get("more") or ())
     if k == "power_cut":
-        return {"kind": k, "name": name(k), "type": 100, "head": 0, "score": 100, "order": 1000.0}
+        return {"kind": k, "name": name(k), "type": 100, "head": 0, "now": 0, "score": 100, "order": 1000.0}
     w = d.get("words") or {}
     own = sum(w.get(x, 0.0) for x in words(str(head).strip().split("\n")[0]))
     body = str(text or "").strip()[:220]
     extra = .6 * own + .3 * sum(w.get(x, 0.0) for x in words(body)) if body else own
     h = max(-HEAD_MAX, min(HEAD_MAX, PER_LOG * extra))
-    t = (d["kinds"].get(k) or d["kinds"].get("other") or {}).get("score", 50)
-    if k in ("other", "advice"):
-        t = min(t, OTHER_MAX if k == "other" else ADVICE_MAX)
-        h = min(h, 0) if k == "advice" else h
-    score, low = int(max(1, min(99, round(t + h)))), int(d.get("bar") or BAR_LOW)
-    if k in USE and low - FAIR <= score < low and len(str(head).split()) >= FAIR_WORDS:
-        score = low      # a fair chance: its place in the order stays behind the better ones
-    return {"kind": k, "name": name(k, d.get("more")), "type": t, "head": round(h), "score": score, "order": round(t + h, 2)}
+    v = d["kinds"].get(k) or d["kinds"].get("other") or {}
+    t, lift, hot = v.get("long", v.get("score", 50)), 0, False
+    if now and _fresh(d):
+        t, lift, hot = v.get("score", 50), v.get("score", 50) - t, is_hot(v)
+        if k == "other":
+            mine = set(words(head))
+            best = max((x for x in d.get("like") or () if len(mine & set(x["w"])) >= 2), key=lambda x: x["lift"], default=None)
+            if best:
+                t, lift, hot = min(99, t + best["lift"]), best["lift"], True
+    if k == NO_NEWS:
+        t, h = min(t, NO_NEWS_MAX), min(h, 0)
+    score = int(max(1, min(99, round(t + h))))
+    return {"kind": k, "name": name(k, d.get("more")) + (" (இப்போ வைரல்)" if hot else ""), "type": t, "head": round(h), "now": lift, "score": score, "order": round(t + h, 2)}
+
+
+def _fresh(d):
+    """the numbers behind the part "now" are of today (without new numbers it fades to nothing by itself)"""
+    try:
+        return (_now() - _when(d["updated"])).total_seconds() < HOT_STALE_H * 3600
+    except Exception:
+        return True
 
 
 def bar(data=None):

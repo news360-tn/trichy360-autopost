@@ -39,6 +39,7 @@ NOT_POLITICS = [
 ]
 
 
+SHARES = dict(topicmix.DEFAULTS, boost=dict(topicmix.DEFAULTS["boost"], crime=.10), day_total=15)      # the shares of 21 December to 2 January 2027; the config has none any more
 DROP = dict(topicmix.DEFAULTS, drop=["politics"])      # the setting of 21-29 Dec, and again since 2 Jan 2027
 
 
@@ -77,9 +78,7 @@ class Politics(unittest.TestCase):
         c = json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))["topic_mix"]
         self.assertTrue(c["on"])
         self.assertEqual(c["drop"], ["politics"])      # owner 29 Dec: posted again; 2 Jan 2027: dropped again (Instagram blocked six in India)
-        self.assertEqual(c["boost"], {"crime": 0.10, "accident": 0.10, "civic": 0.15, "weather": 0.07})
-        self.assertGreaterEqual(c["weak_min"], 1)
-        self.assertEqual(set(c["weak"]), {"other", "poultry_agri", "education", "temple", "jobs", "sports_culture"})
+        self.assertEqual((c["boost"], c["weak"], c["weak_min"], c["weight_adj"]), ({}, [], 0, {}))      # owner 2 Jan 2027: no share and no points for a kind of news
 
 
 def pool(counts, day=datetime.datetime(2026, 12, 20, 6), spread_h=18):
@@ -111,6 +110,7 @@ def run_day(items, use_mix=True, adj=True):
     return chosen
 
 
+@mock.patch.object(topicmix, "cfg", lambda: SHARES)
 class Mix(unittest.TestCase):
     def test_places_never_change(self):
         items = pool({"crime": 12, "accident": 6, "civic": 9, "weather": 4, "other": 25, "temple": 6})
@@ -214,6 +214,7 @@ class Pipeline(unittest.TestCase):
         self.assertIn("politics", collect.never_written(POLITICS[0], ""))
         self.assertEqual(collect.never_written(NOT_POLITICS[0], ""), "")
 
+    @mock.patch.object(topicmix, "cfg", lambda: SHARES)
     def test_weights_lift_civic_and_weather_and_lower_the_weak(self):
         for t_head, tp in (("குடிநீர் குழாய் உடைப்பு", "civic"), ("கனமழை எச்சரிக்கை", "weather")):
             self.assertEqual(learned.topic(t_head), tp)

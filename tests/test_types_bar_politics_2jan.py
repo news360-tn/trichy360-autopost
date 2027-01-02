@@ -114,18 +114,17 @@ def table(bar=50, **scores):
     return {"kinds": {k: {"score": v, "n": 20, "rank": i} for i, (k, v) in enumerate(dict({"other": 62, "advice": 62}, **scores).items(), 1)}, "words": {}, "bar": bar}
 
 
-def test_news_people_can_use_passes_a_little_under_the_bar():
+def test_no_kind_of_news_gets_points_that_are_not_from_the_views():
+    """owner 2 Jan 2027: no allowance for useful news, no limit for a news of no type - only the score of the views"""
     d = table(scholarship_aid=43, temple=43, free_scheme=35)
-    r = ts.rate("புதிய மின்சார ஆட்டோ வாங்க 50 % மானியம்", "", d)
-    assert r["score"] == ts.bar(d) == 50 and r["order"] == 43      # it passes, its place in the order stays behind the better ones
-    assert ts.rate("கோவிலில் சிறப்பு வழிபாடு இன்று நடந்தது", "", d)["score"] == 43
-    assert ts.rate("இலவச தையல் இயந்திரம் பெற பெண்கள் விண்ணப்பிக்கலாம்", "", d)["score"] < 50      # far under the bar: the page does not watch it
-    assert ts.rate("மானியம் வேண்டும்", "", d)["score"] == 43      # two words are no news
+    for head, score in (("புதிய மின்சார ஆட்டோ வாங்க 50 % மானியம்", 43), ("கோவிலில் சிறப்பு வழிபாடு இன்று நடந்தது", 43),
+                        ("இலவச தையல் இயந்திரம் பெற பெண்கள் விண்ணப்பிக்கலாம்", 35), ("மழலையர் மகிழ்ச்சி", 62)):
+        r = ts.rate(head, "", d)
+        assert (r["score"], r["order"]) == (score, score), head
 
 
-def test_no_type_is_no_merit_and_advice_is_no_news():
+def test_advice_is_no_news():
     d = table()
-    assert ts.rate("மழலையர் மகிழ்ச்சி", "", d)["score"] == ts.OTHER_MAX
     assert ts.rate("அடித்தளத்தில் ஈரத்தடுப்பு அவசியம்", "", d)["score"] < ts.BAR_LOW
 
 

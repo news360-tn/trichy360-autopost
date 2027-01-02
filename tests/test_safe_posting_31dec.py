@@ -282,14 +282,8 @@ def test_the_picker_uses_the_score_of_all_pages(monkeypatch):
     monkeypatch.setattr(learned, "engine_score", lambda t, data=None: (9.0, "own"))
     assert CFG["pick_score"]["shared"] is True
     assert learned.pick_score("கோவில் விழா") == (0.5, "all 7 pages")
-    s, why = learned.pick_score("100% மானியத்தில் ஆழ்துளை கிணறு: ஜனவரி 10 கடைசி")
-    assert s == pytest.approx(0.5 + CFG["pick_score"]["useful_weight"]) and "useful" in why
-
-
-def test_useful_news():
-    assert learned.useful("5 ஆடுகள் இலவசம்: ரூ.20 ஆயிரம் மதிப்பு") == 1.0
-    assert learned.useful("ஆசிரியர் பணியிடம்: 200 பேர் தேர்வு") == .7
-    assert learned.useful("பட்டாசு கடை அமைக்க இடம்") == 0 and learned.useful("அமைச்சர் பேச்சு") == 0
+    assert learned.pick_score("100% மானியத்தில் ஆழ்துளை கிணறு: ஜனவரி 10 கடைசி") == (0.5, "all 7 pages")      # owner 2 Jan 2027: no bonus for useful news
+    assert "useful_weight" not in CFG["pick_score"] and not hasattr(learned, "useful")
 
 
 # ---------------------------------------------------------------- pictures

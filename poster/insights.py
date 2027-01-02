@@ -202,6 +202,8 @@ def read_row(i, page, tok, old, now, ig=None):
     for key, lo, hi in SAME_AGE:
         if old and old.get(key):
             row[key] = old[key]
+            if row[key].get("skip") is None and age_h < hi + 12 and row.get("reels_skip_rate") is not None:      # freshviews.py keeps the views of this age; the watch time comes with the daily run
+                row[key] = dict(row[key], watch_ms=row.get("ig_reels_avg_watch_time"), skip=row["reels_skip_rate"])
         elif lo <= age_h < hi and row.get("reach") is not None:
             row[key] = {"age_h": round(age_h, 1), "reach": row.get("reach"), "shares": row.get("shares"), "saved": row.get("saved"),
                         "watch_ms": row.get("ig_reels_avg_watch_time"), "skip": row.get("reels_skip_rate")}
@@ -460,4 +462,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if "fresh" in sys.argv[1:]:      # owner 2 Jan 2027: before every collection round only the views of the last 3 days, in one or two list requests (freshviews.py)
+        import freshviews
+        freshviews.main(("trichy",), sys.modules[__name__])
+    else:
+        main()

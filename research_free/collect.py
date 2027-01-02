@@ -267,6 +267,15 @@ NEVER_LOW = re.compile(r"மின்\s*தடை|மின்தடை|மி�
                        r"திருட|காணவில்லை|யானை|சிறுத்தை|வெள்ள|கனமழை|எச்சரிக்கை|குடிநீர்|வேலைவாய்ப்பு|ஆட்சேர்ப்பு")
 
 
+def _views_decide():
+    """the score of this page's own views is in use (typescore.py)"""
+    try:
+        import typescore
+        return typescore.on()
+    except Exception:
+        return False
+
+
 def low_interest(title, url=""):
     """'' = worth writing; else why Trichy viewers would not watch it (config "selection": {"skip_low_interest": false} = off)"""
     t, u = title or "", url or ""
@@ -279,7 +288,7 @@ def low_interest(title, url=""):
         return "editorial / opinion, not news"
     if (LOW_FEATURE.search(t) or LOW_FEATURE_URL.search(u)) and not allnews.has_place(t):
         return "feature / tips / recipe, not a Trichy event"
-    if LOW_CEREMONY.search(t):
+    if LOW_CEREMONY.search(t) and not _views_decide():      # owner 2 Jan 2027: a real event, so the score of its type decides; a recipe, an opinion or advice is no news
         return "ceremony / award / awareness event (low views)"
     return ""
 

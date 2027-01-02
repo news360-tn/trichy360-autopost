@@ -110,9 +110,9 @@ def test_the_third_strong_post_moves_a_type_clearly():
 
 
 def test_young_posts_and_posters_are_made_comparable():
-    assert ts.grown(20) == .76 and ts.grown(45) == .88 and ts.grown(400) == 1 and .76 < ts.grown(30) < .88
+    assert ts.grown(20) == .745 and ts.grown(45) == .87 and ts.grown(400) == 1 and .785 < ts.grown(30) < .83
     t = NOW - dt.timedelta(hours=45)
-    young = {"page": "karur", "caption": THEFT, "views": 8800, "t": t.isoformat(), "read": NOW.isoformat(), "type": "REELS"}
+    young = {"page": "karur", "caption": THEFT, "views": 8700, "t": t.isoformat(), "read": NOW.isoformat(), "type": "REELS"}
     poster = row(10, THEFT, 5900, kind="FEED")
     assert [round(p["v"]) for p in ts.posts(hist([young, poster]), "karur", NOW)] == [10000, 10000]
     fresh = dict(young, t=(NOW - dt.timedelta(hours=5)).isoformat())
@@ -271,7 +271,7 @@ def test_the_headline_moves_the_score_only_a_little():
 
 def test_the_bar_follows_the_last_two_weeks():
     today = "2027-01-02"
-    good = {f"2026-12-{d}": [80] * 10 + [60] * 10 for d in range(20, 32)}
+    good = {f"2026-12-{d}": [80] * 15 + [60] * 10 for d in range(20, 32)}
     assert ts._bar({}, today) == ts.BAR_LOW and ts._bar(good, today) == ts.BAR_HIGH
     assert ts._bar({k: [45] * 20 for k in good}, today) == 45
     assert ts._bar({k: v[:9] for k, v in good.items()}, today) == ts.BAR_LOW      # too few news: nearly everything may go

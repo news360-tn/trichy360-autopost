@@ -313,21 +313,6 @@ def news_score(text, data=None):
     return engine_score(text, data)
 
 
-# 31 Dec, 4,650 general news of our 7 pages: these useful kinds go far most often (three times the page's median: free / subsidy with an amount 32 %, warnings 21 %,
-# jobs 20 %, all general news 10 %) and break no rule. On 89 past page-days this bonus kept the views of the day (81 %) with more such news in the 15.
-_AMOUNT = r"(?:₹|ரூ|\d+\s*(?:%|சதவீத|லட்ச|ஆடு|பேர|பணியிட))"
-USEFUL = [(re.compile(p), w) for p, w in (
-    (r"(?=.*(?:இலவச|மானிய|உதவித்தொகை|நிதியுதவி|கடனுதவி))(?=.*" + _AMOUNT + ")", 1.0),
-    (r"விண்ணப்பி|வேலைவாய்ப்பு|பணியிட|ஆட்சேர்ப்பு|காலிப்பணி|வேலை\s*(?:முகாம்|வாய்ப்பு)", .7),
-    (r"ரேஷன்|குடும்ப\s*அட்டை|வீட்டுமனை|பட்டா(?!சு)", .6),
-    (r"கனமழை|வெள்ள(?!ி)|புயல்|ரெட்\s*அலர்ட்|ஆரஞ்சு|எச்சரிக்கை|உஷார்", .5),
-    (r"உயிருடன்|பத்திரமாக\s*மீட்|காப்பாற்ற", .4))]
-
-
-def useful(text):
-    return max([w for p, w in USEFUL if p.search(str(text or ""))] or [0.0])
-
-
 def pick_score(text):
     """(score, why) for WHICH news is written and posted first. 2 Jan 2027: the score of its news type on this page + its headline (typescore.py, as a logarithm:
     25 points = 1); while that is off or not ready the score of all 7 pages (config pick_score.shared), else this page's own engine"""
@@ -343,8 +328,7 @@ def pick_score(text):
     except Exception:
         c = {}
     s, why = news_score(text) if c.get("shared") is True else engine_score(text)
-    b = float(c.get("useful_weight", 0)) * useful(text)
-    return (s, why) if s is None or not b else (s + b, f"{why}, useful {b:+.2f}")
+    return s, why      # owner 2 Jan 2027: only what the views say, no bonus for a kind of news
 
 
 # ---------------------------------------------------------------- owner 13 Dec: MUST topics (never missed)

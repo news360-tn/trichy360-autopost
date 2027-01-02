@@ -80,7 +80,7 @@ jobs:
         if: github.event_name != 'workflow_dispatch' || inputs.resume != '1'
         timeout-minutes: 8
         run: |      # owner 2 Nov: before EVERY round (was once a day at 02:10); not readable -> the last weights are used
-          python -u poster/insights.py 2>&1 | tail -4 || true
+          python -u poster/insights.py fresh 2>&1 | tail -6 || true      # owner 2 Jan 2027: 2-3 Instagram calls instead of one for every post; the full read is once a day (insights.yml)
       - name: Collect and e-mail the list
         if: github.event_name != 'workflow_dispatch' || inputs.resume != '1'
         run: |

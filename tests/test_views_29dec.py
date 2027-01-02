@@ -92,8 +92,6 @@ def test_the_gossip_column_is_politics():
     assert not topicmix.is_politics("உளவாளி என கூறி பணம் பறித்தவர் கைது")
 
 
-def test_pilot_order_and_headline_rule():      # Trichy and Karur only, 7 days from 29 Dec
-    w = json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))["topic_mix"]["weight_adj"]
-    assert (w["civic"], w["weather"], w["jobs"], w["crime"], w["accident"]) == (0.3, 0.3, 0.0, 0.3, 0.3)
+def test_headline_rule():      # the order points of the pilot (Trichy and Karur, 7 days from 29 Dec) are gone: owner 2 Jan 2027, only the views decide
     rules = (ROOT / "research_free" / "rules.md").read_text(encoding="utf-8")
     assert "CRIME, ACCIDENT AND DEATH NEWS: SMALL PLACE, THEN WHO" in rules and "EVENT PLACE FIRST" in rules
