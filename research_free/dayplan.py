@@ -58,11 +58,16 @@ def taken(rows, page, now=None):
         return None
 
 
-def no_pictures_yet(rows, today):
-    """how many of today's news still wait for their pictures (`rows` = the bridge's autoPending, `today` = the headlines written today): they will be
-    posted today but are not in the bridge's queue yet. A power cut is left out, as in taken()"""
+def no_pictures_yet(rows, today=(), now=None):
+    """how many of today's news still wait for their pictures (`rows` = the bridge's autoPending; today's = its headline is one of `today`, or with `now` it was
+    filed on this day): they will be posted today but are not in the bridge's queue yet. A power cut is left out, as in taken()"""
+    sys.path.insert(0, str(HERE.parent / "poster"))
     import post
-    return sum(1 for r in rows if str(r.get("headline_ta") or "") in today and not post.is_power_cut(r))
+
+    def filed(r):
+        at = post.filed_at(r) if now else None
+        return bool(at and at.date() == now.date())
+    return sum(1 for r in rows if (str(r.get("headline_ta") or "") in today or filed(r)) and not post.is_power_cut(r))
 
 
 def places(p, hour, written):

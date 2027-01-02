@@ -20,6 +20,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import requests
+import safeerr      # noqa: E402,F401 - errors without the token (public logs)
 
 ROOT = Path(__file__).resolve().parent.parent
 for d in ("research_free", "reel", "goldrate", "poster"):

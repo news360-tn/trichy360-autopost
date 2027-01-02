@@ -16,6 +16,7 @@ import os, sys, time
 from datetime import datetime, timedelta, timezone
 
 import requests
+import safeerr      # noqa: E402,F401 - errors without the token (public logs)
 
 FOLDER = "trichy360"
 KEEP_H = float(os.environ.get("CLOUDINARY_KEEP_HOURS", "48") or 48)      # owner 12 Nov: keep the last 48 h only

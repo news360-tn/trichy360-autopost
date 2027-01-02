@@ -19,6 +19,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import requests
+import safeerr      # noqa: E402,F401 - errors without the token (public logs)
 
 _LOCAL = {}                                                   # link or file:// name -> local file in this job
 _HOSTED = {}                                                  # file:// name -> the Cloudinary link made for it (fallback only)

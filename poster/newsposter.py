@@ -623,6 +623,7 @@ def topic_picture(text, sid, folder):
         if here.exists():
             return here
         import requests
+        import safeerr      # noqa: E402,F401 - errors without the token (public logs)
         r = requests.get(TOPIC_URL + name, timeout=20)
         r.raise_for_status()
         if r.content[:3] != b"\xff\xd8\xff":

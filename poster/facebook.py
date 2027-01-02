@@ -20,6 +20,7 @@ import time
 from pathlib import Path
 
 import requests
+import safeerr      # noqa: E402,F401 - errors without the token (public logs)
 
 import localmedia      # owner 21 Nov: reels / stories sent as FILES (no Cloudinary)
 
@@ -640,7 +641,7 @@ def _call(method, path, token, **data):
             import guard      # owner 31 Dec: an account warning on Facebook stops everything too (a normal posting limit, 368, pauses this page only)
             if not _blocked(" " + _err(r)):
                 guard.saw("a Facebook page", _err(r))
-            raise RuntimeError("Facebook " + path.split("/")[-1] + ": " + _err(r))
+            raise RuntimeError(safeerr.clean("Facebook " + path.split("/")[-1] + ": " + _err(r)))
         return r.json()
 
 
@@ -657,13 +658,13 @@ def _hosted_upload(token, vid, video_url, upload_url=""):
             log("direct upload not used - Facebook fetches the link as before:", str(e)[:150])
     r = requests.post(up, headers={"Authorization": "OAuth " + token, "file_url": localmedia.hosted(video_url, "video")}, timeout=180)
     if r.status_code != 200:
-        raise RuntimeError("Facebook upload: " + _err(r))
+        raise RuntimeError(safeerr.clean("Facebook upload: " + _err(r)))
     try:
         ok = (r.json() or {}).get("success", True)
     except Exception:
         ok = True
     if not ok:
-        raise RuntimeError("Facebook upload refused: " + r.text[:200])
+        raise RuntimeError(safeerr.clean("Facebook upload refused: " + r.text[:200]))
 
 
 def _link(token, obj_id, fallback):

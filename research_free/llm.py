@@ -9,6 +9,10 @@ Every call goes through ask_json(); a model is tried in order, the next one is u
 """
 import json, os, re, threading, time
 import requests
+from pathlib import Path as _Here      # noqa: E402
+from sys import path as _path      # noqa: E402
+_path.append(str(_Here(__file__).resolve().parent.parent / "poster"))
+import safeerr      # noqa: E402,F401 - errors without the token (public logs)
 
 GEMINI_MODELS = ["gemini-3.6-flash", "gemini-3.5-flash"]      # only used when the model list cannot be read (2.5 retired 28 Oct)
 LITE_MODELS = ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite"]

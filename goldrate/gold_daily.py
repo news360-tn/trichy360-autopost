@@ -13,6 +13,10 @@ from datetime import datetime, timedelta, timezone, date
 from pathlib import Path
 
 import requests
+from pathlib import Path as _Here      # noqa: E402
+from sys import path as _path      # noqa: E402
+_path.append(str(_Here(__file__).resolve().parent.parent / "poster"))
+import safeerr      # noqa: E402,F401 - errors without the token (public logs)
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -158,7 +162,7 @@ def _ig_raw(method, path, token, **params):
         break
     if r.status_code >= 400 or "error" in d:
         _guard().saw("a page (daily posts)", d.get("error", d))
-        raise RuntimeError(f"Instagram {path}: {d.get('error', d)}")
+        raise RuntimeError(safeerr.clean(f"Instagram {path}: {d.get('error', d)}"))
     return d
 
 

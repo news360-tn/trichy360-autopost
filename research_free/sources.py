@@ -1,6 +1,10 @@
 """Fetch Trichy district news candidates. Free sources only; polite 1.5 s gaps. Used inside GitHub Actions."""
 import re, time, html, json
 import requests
+from pathlib import Path as _Here      # noqa: E402
+from sys import path as _path      # noqa: E402
+_path.append(str(_Here(__file__).resolve().parent.parent / "poster"))
+import safeerr      # noqa: E402,F401 - errors without the token (public logs)
 UA = {"User-Agent": "Mozilla/5.0 (compatible; Trichy360-research/1.0)"}
 DISTRICT = "tamil-nadu-district-news-trichirappalli"      # Dinamalar's Trichy district page
 LIST_URL = "https://www.dinamalar.com/news/" + DISTRICT

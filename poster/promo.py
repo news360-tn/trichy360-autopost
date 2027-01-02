@@ -20,6 +20,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import requests
+import safeerr      # noqa: E402,F401 - errors without the token (public logs)
 
 IST = timezone(timedelta(hours=5, minutes=30))
 HERE = Path(__file__).resolve().parent

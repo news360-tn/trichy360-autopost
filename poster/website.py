@@ -11,6 +11,7 @@ import datetime, json, os, re, sys, time
 from pathlib import Path
 
 import requests
+import safeerr      # noqa: E402,F401 - errors without the token (public logs)
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "research_free"))

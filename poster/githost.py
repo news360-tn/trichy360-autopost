@@ -13,6 +13,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import requests
+import safeerr      # noqa: E402,F401 - errors without the token (public logs)
 
 KEEP_DAYS = 1      # owner 25 Nov: old media kept 24 hours only (cloudclean.yml)
 API = "https://api.github.com/repos/{repo}/contents/{path}"

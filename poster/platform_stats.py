@@ -11,6 +11,7 @@ import json
 import os
 
 import requests
+import safeerr      # noqa: E402,F401 - errors without the token (public logs)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "insights")

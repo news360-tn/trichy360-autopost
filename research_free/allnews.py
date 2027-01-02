@@ -6,6 +6,10 @@ import datetime, difflib, email.utils, html, json, os, re, time, urllib.parse
 import xml.etree.ElementTree as ET
 from pathlib import Path
 import requests
+from pathlib import Path as _Here      # noqa: E402
+from sys import path as _path      # noqa: E402
+_path.append(str(_Here(__file__).resolve().parent.parent / "poster"))
+import safeerr      # noqa: E402,F401 - errors without the token (public logs)
 import sources as dinamalar
 
 HERE = Path(__file__).resolve().parent

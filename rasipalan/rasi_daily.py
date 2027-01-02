@@ -8,6 +8,10 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 import requests
+from pathlib import Path as _Here      # noqa: E402
+from sys import path as _path      # noqa: E402
+_path.append(str(_Here(__file__).resolve().parent.parent / "poster"))
+import safeerr      # noqa: E402,F401 - errors without the token (public logs)
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -139,7 +143,7 @@ def _ig_raw(method, path, token, **params):
         break
     if r.status_code >= 400 or "error" in d:
         _guard().saw("a page (daily posts)", d.get("error", d))
-        raise RuntimeError(f"Instagram {path}: {d.get('error', d)}")
+        raise RuntimeError(safeerr.clean(f"Instagram {path}: {d.get('error', d)}"))
     return d
 
 
@@ -238,7 +242,7 @@ def _invites(page, method, **params):
             r = requests.request(method, f"{g}/{igid}/collaboration_invites", params=q if method == "GET" else None,
                                  data=q if method == "POST" else None, timeout=60).json()
             if "error" in r:
-                raise RuntimeError(str(r["error"].get("message", r["error"]))[:200])
+                raise RuntimeError(safeerr.clean(str(r["error"].get("message", r["error"]))[:200]))
             return r
         except Exception as e:
             errs.append("facebook login: " + str(e)[:200])

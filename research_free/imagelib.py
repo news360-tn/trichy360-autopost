@@ -27,6 +27,10 @@ import time
 from pathlib import Path
 
 import requests
+from pathlib import Path as _Here      # noqa: E402
+from sys import path as _path      # noqa: E402
+_path.append(str(_Here(__file__).resolve().parent.parent / "poster"))
+import safeerr      # noqa: E402,F401 - errors without the token (public logs)
 
 ROOT = Path(__file__).resolve().parent.parent
 USED_FILE = ROOT / "research_free" / "archive" / "library_used.json"

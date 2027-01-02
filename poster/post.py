@@ -14,6 +14,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import requests
+import safeerr      # noqa: E402,F401 - errors without the token (public logs)
 import localmedia      # owner 21 Nov: reels / stories sent as FILES (no Cloudinary) wherever Meta allows it
 import igdirect       # owner 21 Nov: the Instagram file upload (Instagram API with Facebook login)
 import pacing         # owner 28 Nov: the common posting day - the pause in the weakest hours, the best hours, every written news posted
@@ -2591,7 +2592,7 @@ def ig(method, path, token, **params):
         raise
     if r.status_code >= 400 or "error" in data:
         guard.saw(PAGE, data.get("error", data))
-        raise RuntimeError(f"Instagram {path}: {data.get('error', data)}")
+        raise RuntimeError(safeerr.clean(f"Instagram {path}: {data.get('error', data)}"))
     return data
 
 
@@ -3189,6 +3190,10 @@ _HURT = re.compile(r"காய(?:ம|ங்)|பலி|உயிரிழ|சி
 _NOT_HURT = re.compile(r"(?:காய|உயிர்ச்?\s*சேத|உயிரிழப்ப|பாதிப்ப)[஀-௿]*\s+(?:[஀-௿]+\s+){0,3}?(?:இல்லை|ஏற்படவில்லை|இன்றி|தவிர்க்கப்பட்ட)")
 
 
+# '... மிரட்டியதாக கட்சி நிர்வாகி மீது பெண் புகார்': a complaint or a case against a person (not against an office, a road or a wild animal)
+_BLAMED = re.compile(r"(?:மிரட்டி|தாக்கி|ஏமாற்றி|மோசடி\s*செய்|திருடி|பறித்|கடத்தி|அவதூறு|தொல்லை\s*(?:கொடு|அளி)|அத்துமீறி|கொலை\s*செய்)\S*தாக\s+(?:\S+\s+){1,5}மீது\s+(?:\S+\s+){0,2}(?:புகார்|வழக்கு|குற்றச்சாட்டு)")
+
+
 def _questioned(head):
     """the police question a person the headline points at (RN-1733): as good as accused"""
     sys.path.insert(0, str(ROOT / "research_free"))
@@ -3243,9 +3248,27 @@ def fair_line(row, k):
     import legal
     if legal.COURT_TA in legal.caption_lines(row, k):      # owner 31 Dec: after a verdict 'not guilty until proven' is wrong - the same line as in the caption
         return legal.COURT_TA
+    if _BLAMED.search(str(row.get("headline_ta") or "")):      # owner 2 Jan (Salem RN-1231): somebody is accused, also when the news counts as politics
+        return FAIR_LINE
     if k["not_guilty"] or k["kind"] == "crime":
         return FAIR_LINE if k["not_guilty"] or line_kind(row, k) == "crime" else ""
     return FAIR_LINE if _questioned(str(row.get("headline_ta") or "")) else ""
+
+
+_OLD_SAFETY = "🚨 தகவல் தெரிந்தால்"      # the line of a police news until 2 January 2027
+
+
+def line_again(head, line):
+    """owner 2 Jan 2027: the closing line saved with a post before the lines had to fit the headline, chosen again: its kind of news is read from the saved line, the
+    rest is decided as for a new post ('நிலவரம் மாறலாம்' under an exhibition becomes the neutral line, 'not guilty until proven' under a theft stays)"""
+    if not head or not line:
+        return line
+    kind = "safety" if line.startswith(_OLD_SAFETY) else "crime" if line == FAIR_LINE.strip().split("\n")[0] else \
+        next((k for k, v in COMMENT_PURPOSE.items() if k != "exam" and v.strip().split("\n")[0] == line), "")
+    if not kind and line != COMMENT_PURPOSE["exam"].split("\n")[0]:
+        return line
+    row, k = {"headline_ta": head}, {"kind": kind or "education", "not_guilty": False, "no_follow": False, "needs_link": False}
+    return (fair_line(row, k) or purpose_line(row, k)).strip().split("\n")[0]
 
 
 def link_info(row):

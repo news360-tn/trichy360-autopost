@@ -163,6 +163,10 @@ def update(now=None, get=None, force=False):
                     hists[page] = get(repo)
                 else:
                     import requests
+                    from pathlib import Path as _Here      # noqa: E402
+                    from sys import path as _path      # noqa: E402
+                    _path.append(str(_Here(__file__).resolve().parent.parent / "poster"))
+                    import safeerr      # noqa: E402,F401 - errors without the token (public logs)
                     r = requests.get(RAW.format(repo), timeout=40)
                     r.raise_for_status()
                     hists[page] = r.json()

@@ -9,6 +9,7 @@ import os
 import time
 
 import requests
+import safeerr      # noqa: E402,F401 - errors without the token (public logs)
 
 # owner 27 Dec: Rasipuram 360 (a taluk page) shows neither the rasipalan nor the gold rate; Madurai, Ranipet and Kallakurichi 360 start with them
 # later, when they have more followers: add kallakurichi, ranipet to namakkal and madurai to coimbatore, here and in rasipalan/rasi_daily.py (5 pages
@@ -33,7 +34,7 @@ def _ig(method, path, token, **params):
                          data=params if method == "POST" else None, timeout=60)
     d = r.json()
     if r.status_code >= 400 or "error" in d:
-        raise RuntimeError(f"Instagram {path.split('/')[-1]}: {str(d.get('error', d))[:200]}")
+        raise RuntimeError(safeerr.clean(f"Instagram {path.split('/')[-1]}: {str(d.get('error', d))[:200]}"))
     return d
 
 
@@ -55,7 +56,7 @@ def invites(page, method, ig_token=None, **params):
             r = requests.request(method, f"{_graph()}/{igid}/collaboration_invites", params=q if method == "GET" else None,
                                  data=q if method == "POST" else None, timeout=60).json()
             if "error" in r:
-                raise RuntimeError(str(r["error"].get("message", r["error"]) if isinstance(r["error"], dict) else r["error"])[:200])
+                raise RuntimeError(safeerr.clean(str(r["error"].get("message", r["error"]) if isinstance(r["error"], dict) else r["error"])[:200]))
             return r
         except Exception as e:
             errs.append("facebook login: " + str(e)[:200])

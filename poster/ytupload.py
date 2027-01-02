@@ -22,6 +22,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import requests
+import safeerr      # noqa: E402,F401 - errors without the token (public logs)
 
 HERE = Path(__file__).resolve().parent
 STATE = HERE / "yt_uploaded"
@@ -293,7 +294,7 @@ def access_token(page):
     cid, sec, ref = keys(page)
     r = requests.post(TOKEN_URL, data={"client_id": cid, "client_secret": sec, "refresh_token": ref, "grant_type": "refresh_token"}, timeout=60)
     if r.status_code != 200:
-        raise RuntimeError(f"YouTube login refused ({r.status_code}): {r.text[:200]}")
+        raise RuntimeError(safeerr.clean(f"YouTube login refused ({r.status_code}): {r.text[:200]}"))
     return r.json()["access_token"]
 
 
@@ -314,7 +315,7 @@ def upload(token, path, title, description, tags, privacy):
                                "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(size)},
                       data=json.dumps(meta, ensure_ascii=False).encode("utf-8"), timeout=60)
     if r.status_code != 200 or not r.headers.get("Location"):
-        raise RuntimeError(f"YouTube upload not started ({r.status_code}): {r.text[:300]}")
+        raise RuntimeError(safeerr.clean(f"YouTube upload not started ({r.status_code}): {r.text[:300]}"))
     with open(path, "rb") as f:
         u = requests.put(r.headers["Location"], headers={"Authorization": "Bearer " + token, "Content-Type": "video/mp4"}, data=f, timeout=600)
     if u.status_code not in (200, 201):

@@ -61,6 +61,7 @@ def account_error(e):
 def _far(repo, path):
     """a small state file of a repository: its content, {} when it has none. Raises when GitHub does not answer"""
     import requests
+    import safeerr      # noqa: E402,F401 - errors without the token (public logs)
     r = requests.get(RAW.format(repo, path, int(time.time() // 60)), timeout=15)
     if r.status_code == 404:
         return {}

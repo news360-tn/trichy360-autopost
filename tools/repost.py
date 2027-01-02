@@ -4,6 +4,10 @@ text are deleted, so the posting job checks the text again (with the fixed proof
 import json, os, sys
 from pathlib import Path
 import requests
+from pathlib import Path as _Here      # noqa: E402
+from sys import path as _path      # noqa: E402
+_path.append(str(_Here(__file__).resolve().parent.parent / "poster"))
+import safeerr      # noqa: E402,F401 - errors without the token (public logs)
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "poster" / "prebuilt"

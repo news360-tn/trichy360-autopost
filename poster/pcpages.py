@@ -680,6 +680,7 @@ def _ig(method, path, tok, **data):
     import guard
     guard.check(PAGE_NOW[0])
     import requests
+    import safeerr      # noqa: E402,F401 - errors without the token (public logs)
     ver = os.environ.get("IG_API_VERSION", "v23.0")
     data = ai_label(method, path, dict(data, access_token=tok))
     r = requests.request(method, f"{IG_HOST}/{ver}/{path}", params=data if method == "GET" else None,
@@ -698,6 +699,7 @@ def ig_token_days(key, tok):
     """the Instagram-login token lives 60 days: refreshed once a run (Meta extends it); the days left are logged, a warning under 10"""
     try:
         import requests
+        import safeerr      # noqa: E402,F401 - errors without the token (public logs)
         r = requests.get(f"{IG_HOST}/refresh_access_token", params={"grant_type": "ig_refresh_token", "access_token": tok}, timeout=60)
         days = int((r.json() or {}).get("expires_in") or 0) // 86400 if r.status_code == 200 else None
         if r.status_code != 200:

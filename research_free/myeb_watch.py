@@ -118,6 +118,10 @@ def fetch(slug, get=None):
     try:
         if get is None:
             import requests
+            from pathlib import Path as _Here      # noqa: E402
+            from sys import path as _path      # noqa: E402
+            _path.append(str(_Here(__file__).resolve().parent.parent / "poster"))
+            import safeerr      # noqa: E402,F401 - errors without the token (public logs)
             get = lambda u: requests.get(u, timeout=20, headers={"User-Agent": "Mozilla/5.0"})
         r = get(URL.format(slug))
         return r.text if getattr(r, "status_code", 200) == 200 else ""

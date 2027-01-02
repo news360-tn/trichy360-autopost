@@ -594,6 +594,10 @@ def bridge_get(action, **kw):
 
 def bridge_post(action, payload):
     import requests
+    from pathlib import Path as _Here      # noqa: E402
+    from sys import path as _path      # noqa: E402
+    _path.append(str(_Here(__file__).resolve().parent.parent / "poster"))
+    import safeerr      # noqa: E402,F401 - errors without the token (public logs)
     r = requests.post(os.environ["BRIDGE_URL"], params={"key": os.environ["BRIDGE_KEY"]},
                       data=json.dumps({"action": action, **payload}, ensure_ascii=False).encode("utf-8"),
                       headers={"Content-Type": "application/json"}, timeout=120)
@@ -903,6 +907,8 @@ def cmd_decide():
             n_, c_ = dayplan.today(st.get("rounds"), at.astimezone(IST).strftime("%Y-%m-%d"))
             try:      # owner 31 Dec, night: posted today + ready and waiting, so a news that is written is out at once
                 used_ = dayplan.taken(bridge_get("queue").get("rows", []), "trichy", at.astimezone(IST))
+                if used_ is not None:      # owner 2 Jan 2027: a news that still waits for its pictures is not in the queue, but it has its place today (Namakkal wrote 3 too many)
+                    used_ += dayplan.no_pictures_yet(bridge_get("autoPending").get("rows", []), now=at.astimezone(IST))
             except Exception as e:
                 log("day plan: the queue was not readable:", str(e)[:120])
                 used_ = None
@@ -1080,6 +1086,10 @@ def _article_gone(url):
         return False
     try:
         import requests
+        from pathlib import Path as _Here      # noqa: E402
+        from sys import path as _path      # noqa: E402
+        _path.append(str(_Here(__file__).resolve().parent.parent / "poster"))
+        import safeerr      # noqa: E402,F401 - errors without the token (public logs)
         r = requests.get(url, timeout=30, allow_redirects=True, headers={"User-Agent": "Mozilla/5.0"})
         return r.status_code in (404, 410)
     except Exception:
