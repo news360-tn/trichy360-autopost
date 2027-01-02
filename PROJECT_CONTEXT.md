@@ -137,34 +137,34 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-31 | `6be963a` | Posts 15 minutes apart, a try again after 15 minutes, 15 news a day; Facebook and YouTube at most 10 a day with the power cuts |
-| 2026-12-31 | `f8ebf0c` | autofix: corrected held news |
-| 2026-12-31 | `061d78c` | powercut: notices written |
-| 2026-12-31 | `fe3590e` | autofix: corrected held news |
-| 2026-12-31 | `10d0e95` | powercut: notices written |
-| 2026-12-31 | `10719bc` | link messages |
-| 2026-12-31 | `66942fb` | link messages |
-| 2026-12-31 | `35ce1ac` | autofix: corrected held news |
-| 2026-12-31 | `b044ce9` | powercut: daily report |
-| 2026-12-31 | `dd96047` | powercut: notices written |
-| 2026-12-31 | `3e8cec8` | posted RN-791 |
-| 2026-12-31 | `1dcfc9f` | link messages |
-| 2026-12-31 | `ffccbdf` | stories shared / Instagram pause |
-| 2026-12-31 | `e5493ae` | stories shared / Instagram pause |
-| 2026-12-31 | `4e4cc3c` | posting started again by the owner |
-| 2026-12-31 | `4579993` | pick: written and posted |
-| 2026-12-31 | `4ea9b21` | pick: list sent |
-| 2026-12-31 | `72e74db` | stories shared / Instagram pause |
-| 2026-12-31 | `1c858f6` | autofix: corrected held news |
-| 2026-12-31 | `b71ac14` | stories shared / Instagram pause |
-| 2026-12-31 | `e11d24c` | stories shared / Instagram pause |
-| 2026-12-31 | `97b26d7` | stories shared / Instagram pause |
-| 2026-12-31 | `86908b0` | stories shared / Instagram pause |
-| 2026-12-31 | `69a069c` | Power cuts: a stopped page gives an empty list, not a failed run |
-| 2026-12-31 | `879c95b` | autofix: corrected held news |
-| 2026-12-31 | `039762c` | powercut: notices written |
-| 2026-12-31 | `55ecdbc` | stories shared / Instagram pause |
-| 2026-12-31 | `38c05d8` | posting stopped: Instagram account error |
-| 2026-12-31 | `70c37dc` | Posting starts again: 15 news a day, the power cuts on top |
-| 2026-12-31 | `5df3d1c` | 15 news a day with the power cuts on top, 45 minutes between posts (20 for urgent news); who comments LINK gets paper, date, link and our video by message; new end card; 4 PM mail with the news that was not posted and finished videos to download; the News360 Backend is removed |
+| 2027-01-02 | `19a09a9` | Faults of 1 January fixed; LINK and SOURCE: one look in 15 minutes, one person every 5 minutes; closing line fits the news |
+| 2027-01-02 | `4a51f5b` | autofix: corrected held news |
+| 2027-01-02 | `8ce0e70` | powercut: notices written |
+| 2027-01-02 | `a56984b` | stories shared / Instagram pause |
+| 2027-01-02 | `6718c7a` | autofix: corrected held news |
+| 2027-01-02 | `5f13e1b` | powercut: notices written |
+| 2027-01-02 | `a3184d1` | stories shared / Instagram pause |
+| 2027-01-02 | `94e1cb4` | powercut: notices written |
+| 2027-01-02 | `0061508` | autofix: corrected held news |
+| 2027-01-02 | `ba181e7` | link messages |
+| 2027-01-02 | `ddbe5da` | posted RN-816 |
+| 2027-01-02 | `8aeeda6` | powercut: notices written |
+| 2027-01-02 | `6736422` | link messages |
+| 2027-01-02 | `c11a17d` | facebook RN-818 |
+| 2027-01-02 | `67caaa5` | posted RN-818 |
+| 2027-01-02 | `9bcad70` | autofix: corrected held news |
+| 2027-01-02 | `5670c41` | stories shared / Instagram pause |
+| 2027-01-02 | `b666af8` | link messages |
+| 2027-01-02 | `3bf2216` | posted RN-818 |
+| 2027-01-02 | `cfaba9f` | powercut: notices written |
+| 2027-01-02 | `8afe98f` | autofix: corrected held news |
+| 2027-01-02 | `d50c3d4` | facebook RN-817 |
+| 2027-01-02 | `6cad60a` | posted RN-817 |
+| 2027-01-02 | `1916a0d` | pick: written and posted |
+| 2027-01-02 | `4d3ee8d` | pick: picked news saved |
+| 2027-01-02 | `e605d5c` | pick: picked news saved |
+| 2027-01-02 | `48d41b1` | pick: list sent |
+| 2027-01-02 | `118bc39` | powercut: notices written |
+| 2027-01-02 | `5f57e11` | stories shared / Instagram pause |
+| 2027-01-02 | `99395de` | autofix: corrected held news |
 <!-- recent-changes:end -->
