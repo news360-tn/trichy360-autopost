@@ -95,7 +95,8 @@
    "score": 6.4,
    "power_cut": false,
    "suicide": false,
-   "listed_at": "2027-01-02T04:34:09.619536+05:30"
+   "listed_at": "2027-01-02T04:34:09.619536+05:30",
+   "picked_at": "2027-01-02T08:36:56.346078+05:30"
   },
   "Ca084ffd": {
    "id": "Ca084ffd",
@@ -108,7 +109,8 @@
    "score": 4.4,
    "power_cut": false,
    "suicide": false,
-   "listed_at": "2027-01-02T04:34:09.619536+05:30"
+   "listed_at": "2027-01-02T04:34:09.619536+05:30",
+   "picked_at": "2027-01-02T08:36:56.346087+05:30"
   },
   "Cdef9734": {
    "id": "Cdef9734",
@@ -121,7 +123,8 @@
    "score": 3.7,
    "power_cut": false,
    "suicide": false,
-   "listed_at": "2027-01-02T04:34:09.619536+05:30"
+   "listed_at": "2027-01-02T04:34:09.619536+05:30",
+   "picked_at": "2027-01-02T08:36:56.346084+05:30"
   },
   "Ca593dfb": {
    "id": "Ca593dfb",
@@ -813,8 +816,26 @@
    ],
    "sent": false,
    "deadline": "2027-01-02T09:33:46.385083+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 3 of 7 by insights",
+    "ids": [
+     "Ce8611c7",
+     "Cdef9734",
+     "Ca084ffd"
+    ],
+    "topics": {
+     "Ce8611c7": "education",
+     "Cdef9734": "other",
+     "Ca084ffd": "temple"
+    },
+    "at": "2027-01-02T08:36:56.345916+05:30",
+    "crime": 0
+   },
+   "written": [
+    "Ca084ffd",
+    "Cdef9734",
+    "Ce8611c7"
+   ]
   }
  },
  "retry": {},
