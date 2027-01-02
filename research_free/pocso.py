@@ -331,13 +331,13 @@ def problems(d, article=""):
     if kids:
         p.append("Child named: a person under 18 is named (" + ", ".join(kids[:4]) + ") in a crime / accident / death / missing news - never tell the name of a "
                  "child in such a news (victim, accused, witness or relative); say only சிறுவன், சிறுமி, மாணவர், மாணவி, குழந்தை")
-    why = child_known(head, text)
-    if why:
-        p.append(f"Child can be known: {why} is told in a news about a missing, harmed or accused child - tell only the town and the age or the role (சிறுமி, சிறுவன், மாணவர்); "
-                 "no name of a parent or a relative, no village, street or colony of the home, no school")
+    known = child_known(head, text)
     kind = kind_of(text, d.get("category"), article)
+    if known:
+        known = (f"{kind}: the child" if kind and kind != "Child-in-crime news" else "Child") + f" can be known: {known} is told in a news about a missing, harmed or accused child - " \
+                "tell only the town and the age or the role (சிறுமி, சிறுவன், மாணவர்); no name of a parent or a relative, no village, street or colony of the home, no school"
     if not kind or (_EVENT.search(head) and not _INCIDENT.search(head)):
-        return p
+        return p + ([known] if known else [])
     if kind == "Child-in-crime news":      # owner 29 Dec: the name of an ADULT accused may be told; the child's family may not
         kin = [n for n in (_name_after(text, m.end(), 0) for m in _PARENT_BEFORE.finditer(text)) if n]
         if re.search(_CHILD_WORD + r"|சிறுமி|சிறுவ", head):      # the news is about the child: 'மாலதி என்பவரது மகள்' tells who it is
@@ -362,7 +362,7 @@ def problems(d, article=""):
     if DETAIL.search(text) or DETAIL.search(where) or SCHOOL.search(text) or loc.count(",") >= 2:
         p.append(f"{kind}: the place is told in detail (village / street / colony / school / hostel) - tell ONLY the town or city "
                  "(or the police station's town), also in \"location\"")
-    return p
+    return p + ([known] if known else [])
 
 
 _AREAS = None
