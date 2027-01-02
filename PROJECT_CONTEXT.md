@@ -140,6 +140,7 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2027-01-02 | `1e028ad` | Test follows the rule: no political news |
 | 2027-01-02 | `319bb7b` | News score: errors of the web are cleaned before they are printed |
 | 2027-01-02 | `56b0367` | link messages |
 | 2027-01-02 | `0e010e2` | News score by type: every page learns its own table from its own views, the best news first; one event once; no political news; suicide news only with the police in the report |
@@ -169,5 +170,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2027-01-02 | `9bcad70` | autofix: corrected held news |
 | 2027-01-02 | `5670c41` | stories shared / Instagram pause |
 | 2027-01-02 | `b666af8` | link messages |
-| 2027-01-02 | `3bf2216` | posted RN-818 |
 <!-- recent-changes:end -->
