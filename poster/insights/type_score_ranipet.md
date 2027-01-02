@@ -1,6 +1,6 @@
 # News score: ranipet
 
-Updated 2027-01-02T09:57 (UTC). Learned from 30 posts of this page. Usual views of a news here: 561.
+Updated 2027-01-02T11:03 (UTC). Learned from 30 posts of this page. Usual views of a news here: 561.
 The score comes only from the views of this page's own posts (research_free/typescore.py). The 15 highest scores of a day are posted; no kind of news has a fixed number of places.
 A news needs 30 points to be posted by itself; in the last round of the day the next best ones fill the places that are still free, the others go to the 4 PM mail.
 Hot now = the posts of the last 3 days beside the usual views at the same age: points added or taken at once, they fade by themselves.
@@ -89,7 +89,7 @@ Start values: fewer than 3 posts of the type on this page, so it takes the score
 | மர்ம நபர்கள், பரபரப்பு | 60 | பிற குற்றம் | 0 | 34 % |
 | சபரிமலை, பழனி பக்தர் | 60 | கோவில் | 0 | 0 % |
 | லஞ்சம் | 59 | மோசடி | 0 | 34 % |
-| பஸ் சேவை | 59 | போக்குவரத்து | 1 | 43 % |
+| பஸ் சேவை | 59 | போக்குவரத்து | 1 | 42 % |
 | நோய், காய்ச்சல் | 59 | மருத்துவம் | 0 | 0 % |
 | பிற மோசடி | 59 | மோசடி | 2 | 34 % |
 | வேலை மோசடி | 59 | மோசடி | 0 | 34 % |
@@ -105,9 +105,9 @@ Start values: fewer than 3 posts of the type on this page, so it takes the score
 | விழா, நிகழ்ச்சி, சினிமா | 58 | கூட்டம், நிகழ்ச்சி | 0 | 0 % |
 | உறுப்பு தானம் | 58 | மனிதநேயம் | 1 | 20 % |
 | வருமான வரி, அதிகாரிகள் சோதனை | 58 | பிற குற்றம் | 0 | 34 % |
-| போக்குவரத்து மாற்றம், அபராதம் | 58 | போக்குவரத்து | 0 | 43 % |
+| போக்குவரத்து மாற்றம், அபராதம் | 58 | போக்குவரத்து | 0 | 42 % |
 | ஆலோசனை, குறிப்பு (செய்தி அல்ல) | 57 | பிற | 0 | 41 % |
-| விமானம் | 57 | போக்குவரத்து | 0 | 43 % |
+| விமானம் | 57 | போக்குவரத்து | 0 | 42 % |
 | விழிப்புணர்வு, உறுதிமொழி | 57 | கூட்டம், நிகழ்ச்சி | 0 | 0 % |
 | தங்கம், வெள்ளி விலை | 57 | விலை, சந்தை | 1 | 20 % |
 | வரலாறு, தொல்லியல் | 57 | மனிதநேயம் | 0 | 20 % |
@@ -122,7 +122,7 @@ Start values: fewer than 3 posts of the type on this page, so it takes the score
 | காவல்துறை செய்தி | 56 | பிற குற்றம் | 1 | 34 % |
 | தண்டனை, தீர்ப்பு | 56 | பிற குற்றம் | 0 | 34 % |
 | சுற்றுலா, பூங்கா | 56 | மனிதநேயம் | 0 | 20 % |
-| ரயில் சேவை | 56 | போக்குவரத்து | 2 | 43 % |
+| ரயில் சேவை | 56 | போக்குவரத்து | 2 | 42 % |
 | திருமணம், குடும்பம் | 56 | மனிதநேயம் | 0 | 20 % |
 | நீதிமன்றம், வழக்கறிஞர் | 55 | அரசு அலுவலகம் | 0 | 20 % |
 | முதல்வர், அமைச்சர் | 55 | அரசு அலுவலகம் | 0 | 20 % |

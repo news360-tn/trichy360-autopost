@@ -1,6 +1,6 @@
 # News score: madurai
 
-Updated 2027-01-02T09:57 (UTC). Learned from 51 posts of this page. Usual views of a news here: 180.
+Updated 2027-01-02T11:03 (UTC). Learned from 51 posts of this page. Usual views of a news here: 180.
 The score comes only from the views of this page's own posts (research_free/typescore.py). The 15 highest scores of a day are posted; no kind of news has a fixed number of places.
 A news needs 30 points to be posted by itself; in the last round of the day the next best ones fill the places that are still free, the others go to the 4 PM mail.
 Hot now = the posts of the last 3 days beside the usual views at the same age: points added or taken at once, they fade by themselves.
@@ -124,8 +124,8 @@ Start values: fewer than 3 posts of the type on this page, so it takes the score
 | வருமான வரி, அதிகாரிகள் சோதனை | 51 | பிற குற்றம் | 0 | 41 % |
 | உதவித்தொகை, மானியம், கடன் | 51 | நலத்திட்டம் | 1 | 22 % |
 | பள்ளி, கல்லூரி | 51 | கல்வி | 0 | 0 % |
+| அரசியல் | 50 | அரசியல் | 1 | 23 % |
 | ரயில் சேவை | 50 | போக்குவரத்து | 2 | 36 % |
 | விவசாயம், பயிர் | 49 | விவசாயம் | 1 | 20 % |
 | காவல்துறை செய்தி | 49 | பிற குற்றம் | 1 | 41 % |
 | தண்டனை, தீர்ப்பு | 49 | பிற குற்றம் | 0 | 41 % |
-| அரசியல் | 48 | அரசியல் | 1 | 23 % |

@@ -1,6 +1,6 @@
 # News score: kallakurichi
 
-Updated 2027-01-02T09:57 (UTC). Learned from 55 posts of this page. Usual views of a news here: 699.
+Updated 2027-01-02T11:03 (UTC). Learned from 55 posts of this page. Usual views of a news here: 699.
 The score comes only from the views of this page's own posts (research_free/typescore.py). The 15 highest scores of a day are posted; no kind of news has a fixed number of places.
 A news needs 30 points to be posted by itself; in the last round of the day the next best ones fill the places that are still free, the others go to the 4 PM mail.
 Hot now = the posts of the last 3 days beside the usual views at the same age: points added or taken at once, they fade by themselves.
@@ -9,7 +9,7 @@ Political news is scored too, but never posted by itself (Instagram may block it
 | Rank | News type | Score | Times the usual views | Hot now | A week ago | Typical views | Posts here | Decided by this page's own posts |
 |---:|---|---:|---:|---|---:|---:|---:|---:|
 | 1 | மின்தடை | 100 | 1.5 |  |  | 1,076 | 1 | fixed |
-| 2 | பிற கைது, வழக்கு | 67 | 1.5 | 🔥 +7 (1 post with 5.6 times the usual views) |  | 1,042 | 4 | 79 % |
+| 2 | பிற கைது, வழக்கு | 60 | 1.5 |  |  | 1,042 | 4 | 79 % |
 | 3 | கலெக்டர், குறைதீர் கூட்டம் | 58 | 1.4 |  |  | 973 | 3 | 73 % |
 | 4 | லாரி, வேன் விபத்து | 54 | 1.2 |  |  | 820 | 5 | 83 % |
 
@@ -76,20 +76,20 @@ Start values: fewer than 3 posts of the type on this page, so it takes the score
 | ஜல்லிக்கட்டு | 60 | கூட்டம், நிகழ்ச்சி | 0 | 0 % |
 | வருமான வரி, அதிகாரிகள் சோதனை | 60 | பிற குற்றம் | 0 | 59 % |
 | சாலை, பாலம் | 60 | ஊர்ப் பிரச்சினை | 1 | 48 % |
-| பள்ளி விடுமுறை | 60 | வானிலை | 0 | 35 % |
+| பள்ளி விடுமுறை | 60 | வானிலை | 0 | 34 % |
 | குடிநீர் | 60 | ஊர்ப் பிரச்சினை | 1 | 48 % |
 | தேனீ, குளவி | 59 | விலங்கு | 0 | 0 % |
 | மக்கள் கோரிக்கை, அவதி | 59 | ஊர்ப் பிரச்சினை | 0 | 48 % |
 | யானை | 59 | விலங்கு | 0 | 0 % |
 | தேர்வு, முடிவு, சேர்க்கை | 59 | கல்வி | 0 | 0 % |
 | காவல்துறை செய்தி | 59 | பிற குற்றம் | 0 | 59 % |
-| மழை, வானிலை | 59 | வானிலை | 1 | 35 % |
+| மழை, வானிலை | 59 | வானிலை | 1 | 34 % |
 | சபரிமலை, பழனி பக்தர் | 59 | கோவில் | 0 | 0 % |
 | தண்டனை, தீர்ப்பு | 59 | பிற குற்றம் | 1 | 59 % |
 | வாக்காளர் பட்டியல் | 59 | அரசு அலுவலகம் | 0 | 53 % |
 | கொலை முயற்சி, வெட்டு | 58 | கொலை, தாக்குதல் | 0 | 43 % |
 | பஸ் விபத்து | 58 | சாலை விபத்து | 0 | 63 % |
-| அணை, ஆறு நீர்மட்டம் | 58 | வானிலை | 1 | 35 % |
+| அணை, ஆறு நீர்மட்டம் | 58 | வானிலை | 1 | 34 % |
 | நோய், காய்ச்சல் | 58 | மருத்துவம் | 0 | 0 % |
 | குப்பை, சாக்கடை | 58 | ஊர்ப் பிரச்சினை | 1 | 48 % |
 | மாநகராட்சி, நகராட்சி | 58 | ஊர்ப் பிரச்சினை | 0 | 48 % |
@@ -102,7 +102,7 @@ Start values: fewer than 3 posts of the type on this page, so it takes the score
 | விழிப்புணர்வு, உறுதிமொழி | 57 | கூட்டம், நிகழ்ச்சி | 0 | 0 % |
 | நீதிமன்றம், வழக்கறிஞர் | 57 | அரசு அலுவலகம் | 0 | 53 % |
 | விழா, நிகழ்ச்சி, சினிமா | 57 | கூட்டம், நிகழ்ச்சி | 0 | 0 % |
-| அரசு வேலை | 57 | வேலை, பயிற்சி | 0 | 23 % |
+| அரசு வேலை | 57 | வேலை, பயிற்சி | 0 | 22 % |
 | முதல்வர், அமைச்சர் | 57 | அரசு அலுவலகம் | 1 | 53 % |
 | கொலை | 57 | கொலை, தாக்குதல் | 1 | 43 % |
 | அரசியல் | 57 | அரசியல் | 0 | 0 % |
@@ -112,8 +112,8 @@ Start values: fewer than 3 posts of the type on this page, so it takes the score
 | விளையாட்டு | 56 | கூட்டம், நிகழ்ச்சி | 0 | 0 % |
 | பஸ் சேவை | 55 | போக்குவரத்து | 1 | 22 % |
 | கார், ஆட்டோ விபத்து | 55 | சாலை விபத்து | 1 | 63 % |
-| வேலைவாய்ப்பு முகாம் | 55 | வேலை, பயிற்சி | 0 | 23 % |
-| இலவசப் பயிற்சி | 55 | வேலை, பயிற்சி | 1 | 23 % |
+| வேலைவாய்ப்பு முகாம் | 55 | வேலை, பயிற்சி | 0 | 22 % |
+| இலவசப் பயிற்சி | 55 | வேலை, பயிற்சி | 1 | 22 % |
 | ஆலோசனை, குறிப்பு (செய்தி அல்ல) | 54 | பிற | 0 | 36 % |
 | கால்நடை, கோழி, பால் | 54 | விவசாயம் | 1 | 31 % |
 | பிற செய்தி | 54 | பிற | 2 | 36 % |
