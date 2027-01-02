@@ -143,6 +143,14 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2027-01-02 | `e6b7e19` | News score: only the views decide, what goes far now counts at once |
+| 2027-01-02 | `e95135b` | powercut: notices written |
+| 2027-01-02 | `78308ae` | facebook RN-821 |
+| 2027-01-02 | `5845269` | posted RN-821 |
+| 2027-01-02 | `a6732d5` | pick: written and posted |
+| 2027-01-02 | `26e7030` | pick: picked news saved |
+| 2027-01-02 | `ede246b` | pick: picked news saved |
+| 2027-01-02 | `250b416` | pick: list sent |
 | 2027-01-02 | `a703f92` | A village whose name ends in the name of another town is no other district (Karur RN-910) |
 | 2027-01-02 | `34c7495` | powercut: notices written |
 | 2027-01-02 | `397efef` | autofix: corrected held news |
@@ -165,12 +173,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2027-01-02 | `1143f42` | News score: a termite is no elephant, an accident of a liquor shop's worker is an accident |
 | 2027-01-02 | `ee16303` | powercut: notices written |
 | 2027-01-02 | `2a5d4ab` | News score: word rules corrected after the first live round (drug tablets, fire-walking festival, a collector's name); hanging is found in both spellings |
-| 2027-01-02 | `9ec113e` | Rule gate: an old row of the queue is not told in the 4 PM mail; the log says that a news passed |
-| 2027-01-02 | `bb1aea2` | First screen: an opening line that ends in a bare accident, or has 4 very short words, is asked for the whole matter |
-| 2027-01-02 | `e156568` | News score: the gas price is no fire, a cake that is cut is no stabbing |
-| 2027-01-02 | `46b30f7` | stories shared / Instagram pause |
-| 2027-01-02 | `17cbeeb` | posting error noted RN-819 |
-| 2027-01-02 | `bbea3a9` | pick: written and posted |
-| 2027-01-02 | `ccfb57c` | pick: picked news saved |
-| 2027-01-02 | `ab537f1` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
