@@ -63,7 +63,8 @@
     ]
    },
    "police": false,
-   "listed_at": "2027-01-02T15:05:43.558715+05:30"
+   "listed_at": "2027-01-02T15:05:43.558715+05:30",
+   "picked_at": "2027-01-02T16:35:43.734657+05:30"
   },
   "Cf1201fb": {
    "id": "Cf1201fb",
@@ -116,7 +117,8 @@
     ]
    },
    "police": false,
-   "listed_at": "2027-01-02T16:33:17.748371+05:30"
+   "listed_at": "2027-01-02T16:33:17.748371+05:30",
+   "picked_at": "2027-01-02T16:35:43.734659+05:30"
   }
  },
  "rounds": {
@@ -790,8 +792,23 @@
    ],
    "sent": false,
    "deadline": "2027-01-02T17:33:17.748371+05:30",
-   "decided": null,
-   "written": []
+   "decided": {
+    "how": "automatic: top 2 of 4 by score",
+    "ids": [
+     "Cb1ed8a6",
+     "C9cd710b"
+    ],
+    "topics": {
+     "Cb1ed8a6": "weather",
+     "C9cd710b": "other"
+    },
+    "at": "2027-01-02T16:35:43.734556+05:30",
+    "crime": 0
+   },
+   "written": [
+    "C9cd710b",
+    "Cb1ed8a6"
+   ]
   }
  },
  "retry": {},
