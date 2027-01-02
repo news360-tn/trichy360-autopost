@@ -158,7 +158,7 @@ LOW_TITLES = [
 
 def test_low_value_topics_blocked():
     for title in LOW_TITLES:
-        assert N.important(title)[0] == ("politics" if "திமுக" in title else ""), title      # owner 29 Dec: political news is posted again
+        assert N.important(title)[0] == "", title      # owner 2 Jan 2027: no political news
 
 
 # ---------------------------------------------------------------- district relevance
