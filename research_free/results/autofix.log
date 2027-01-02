@@ -1,1 +1,30 @@
-12:33:07 0 held news to fix: []
+13:18:15 1 held news to fix: ['RN-820']
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
+ok gemini/gemini-3-flash-preview (11s)
+attempt 1 gemini/gemini-3-flash-preview: 2 problems
+  sentence 1 (one-line story) has 15 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 70 ('இதில் குறு, சிறு மற்றும் நடுத்தர தொழில் நிறுவனங்கள் (MSME) த'); 56 ('இதில் குறு, சிறு மற்றும் நடுத்தர தொழில் நிறுவனங்கள் (MSME) த'); 10 ('44.66 கோடி (10.21%) இதர துறைகளுக்கு ஒதுக்கீடு செய்யப்பட திட்'); 27 ('2026-27 நிதியாண்டின் இரண்டாவது காலாண்டின் முடிவில், ஒட்டுமொத'); 60 ('2026-27 நிதியாண்டின் இரண்டாவது காலாண்டின் முடிவில், ஒட்டுமொத'); 95 ('ரூ.95 கோடி நிதி ஒதுக்கி அரசு அதிரடி - 9 மாடி மருத்துவமனை அதன')
+ok gemini/gemini-3.1-flash-lite (1s)
+repair 1 gemini/gemini-3.1-flash-lite: 2 -> 2 problems
+  reel_script has 58 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 95 ('ரூ.95 கோடி நிதி ஒதுக்கி அரசு அதிரடி - 9 மாடி மருத்துவமனை அதன'); 9 ('ரூ.95 கோடி நிதி ஒதுக்கி அரசு அதிரடி - 9 மாடி மருத்துவமனை அதன'); 83 ('ரூ.95 கோடி நிதி ஒதுக்கி அரசு அதிரடி - 9 மாடி மருத்துவமனை அதன'); 18 ('ரூ.95 கோடி நிதி ஒதுக்கி அரசு அதிரடி - 9 மாடி மருத்துவமனை அதன')
+ok gemini/gemini-3.1-flash-lite (1s)
+repair 2 gemini/gemini-3.1-flash-lite: 2 -> 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 27 ('2026-27 நிதியாண்டின் இரண்டாவது காலாண்டின் முடிவில், ஒட்டுமொத'); 60 ('2026-27 நிதியாண்டின் இரண்டாவது காலாண்டின் முடிவில், ஒட்டுமொத')
+ok gemini/gemini-3.1-flash-lite (1s)
+proofread rejected (2 problems)
+  reel_script has 54 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 27 ('2026-27 நிதியாண்டின் இரண்டாவது காலாண்டின் முடிவில், ஒட்டுமொத'); 60 ('2026-27 நிதியாண்டின் இரண்டாவது காலாண்டின் முடிவில், ஒட்டுமொத'); 9 ('ரூ.95 கோடி நிதி ஒதுக்கி அரசு அதிரடி - 9 மாடி மருத்துவமனை அதன')
+viral: caption - திருச்சியில் ரூ.437 கோடி கடன் இலக்கு: நபார்டு வங்கி தகவல்
+13:18:33 RN-820 FIXED - posts with the corrected text: திருச்சியில் ரூ.437 கோடி கடன் இலக்கு: நபார்டு வங்கி தகவல்
