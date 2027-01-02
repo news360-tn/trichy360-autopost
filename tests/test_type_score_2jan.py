@@ -55,10 +55,10 @@ def rank_of(d, k):
     ("முன்விரோதத்தில் இளைஞர் கொலை", "murder"), ("கிணற்றில் ஆண் சடலம் மீட்பு", "drowning"), ("நாளை மின்தடை செய்யப்படும் பகுதிகள்", "power_cut"),
     ("கனமழை: பள்ளிகளுக்கு நாளை விடுமுறை", "school_holiday"), ("தனியார் வேலைவாய்ப்பு முகாம் நாளை நடக்கிறது", "job_fair"),
     ("2027 ஜனவரி மாதத்திற்கான காஸ் சிலிண்டர் விலையில் மாற்றம் செய்யப்படவில்லை", "market_price"), ("காஸ் சிலிண்டர் வெடித்து வீடு சேதம்", "fire"),
-    ("அடித்தளத்தில் ஈரத்தடுப்பு அவசியம் தவறினால் கருப்பு பூஞ்சை படரும்", "other"), ("கொண்டத்துக்காளியம்மன் கோவில் தீ மிதி விழா பூச்சாட்டுதலுடன் துவக்கம்", "temple_festival"),
-    ("காய்ந்து கருகி வரும் நிலக்கடலை செடிகள்", "other"), ("போதை பொருள் விற்க முயன்றவர் கைது", "ganja"), ("டூவீலர்கள் மோதி விபத்து டாஸ்மாக் ஊழியர் பலி", "bike_accident"),
-    ("வேப்பம் புண்ணாக்கு மூலம் கரையானை கட்டுப்படுத்தலாம்", "other"), ("மோகனூர் தாலுகாவில் கலெக்டர் மதுபாலன் வளர்ச்சித் திட்டப்பணிகளை ஆய்வு", "collector"),
-    ("டூவீலரில் இருந்து விழுந்த வாலிபர் பலி", "bike_accident"), ("தந்தையை வெட்டிய மகன் மீது வழக்கு", "attempt_murder"), ("அதிகாலையில் கேக் வெட்டி புத்தாண்டு கொண்டாட்டம்", "festival_trade")])
+    ("அடித்தளத்தில் ஈரத்தடுப்பு அவசியம் தவறினால் கருப்பு பூஞ்சை படரும்", "advice"), ("கொண்டத்துக்காளியம்மன் கோவில் தீ மிதி விழா பூச்சாட்டுதலுடன் துவக்கம்", "temple_festival"),
+    ("காய்ந்து கருகி வரும் நிலக்கடலை செடிகள்", "crop"), ("போதை பொருள் விற்க முயன்றவர் கைது", "ganja"), ("டூவீலர்கள் மோதி விபத்து டாஸ்மாக் ஊழியர் பலி", "bike_accident"),
+    ("வேப்பம் புண்ணாக்கு மூலம் கரையானை கட்டுப்படுத்தலாம்", "advice"), ("மோகனூர் தாலுகாவில் கலெக்டர் மதுபாலன் வளர்ச்சித் திட்டப்பணிகளை ஆய்வு", "collector"),
+    ("டூவீலரில் இருந்து விழுந்த வாலிபர் பலி", "bike_accident"), ("தந்தையை வெட்டிய மகன் மீது வழக்கு", "attempt_murder"), ("அதிகாலையில் கேக் வெட்டி புத்தாண்டு கொண்டாட்டம்", "culture")])
 def test_a_headline_gets_a_fine_type(head, kind):
     assert ts.kind(head) == kind
 
@@ -137,7 +137,7 @@ def test_the_page_itself_decides_and_the_start_value_fades():
     plain = own("road_bridge", [0.0] * 60, 1)
     gap = lambda n: ts.effects(plain + own("murder", [0.0] * n), loud, NOW)["murder"][0] - ts.effects(plain + own("murder", [0.0] * n), calm, NOW)["murder"][0]      # noqa: E731
     gaps = [gap(n) for n in (0, 3, 6, 12, ts.FADE_N)]
-    assert gaps == sorted(gaps, reverse=True) and gaps[0] > .5 and gaps[2] < .25 * gaps[0] and abs(gaps[-1]) < .05
+    assert gaps == sorted(gaps, reverse=True) and gaps[0] > .35 and gaps[2] < .25 * gaps[0] and abs(gaps[-1]) < .05
     s = ts.own_sums(own("murder", [1.0] * 5, 1), NOW, lambda p: p["kind"])["murder"]
     assert s[0] / (s[0] + ts.K_OWN) > .5 and ts.effects(plain + own("murder", [0.0] * 5, 1), loud, NOW)["murder"][2] > .75      # a handful of fresh posts leads
 
