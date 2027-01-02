@@ -139,6 +139,9 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2027-01-02 | `53d57c5` | Errors are cleaned before they are printed or saved; LINK answers only a new request, waits 15 minutes after any error, one failing request holds up nobody; news waiting for pictures count in the day's plan |
+| 2027-01-02 | `cc68376` | powercut: notices written |
+| 2027-01-02 | `b7ce67c` | autofix: corrected held news |
 | 2027-01-02 | `86e53c2` | Crime news: the accused person only by town, never the area, street or age; accident news without the driver's name |
 | 2027-01-02 | `66eb59e` | powercut: notices written |
 | 2027-01-02 | `cff92d9` | powercut: notices written |
@@ -166,7 +169,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2027-01-02 | `8afe98f` | autofix: corrected held news |
 | 2027-01-02 | `d50c3d4` | facebook RN-817 |
 | 2027-01-02 | `6cad60a` | posted RN-817 |
-| 2027-01-02 | `1916a0d` | pick: written and posted |
-| 2027-01-02 | `4d3ee8d` | pick: picked news saved |
-| 2027-01-02 | `e605d5c` | pick: picked news saved |
 <!-- recent-changes:end -->
