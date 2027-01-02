@@ -1,6 +1,15 @@
-22:37:37 SKIP RN-815 not this district's news (its place is in another district: சென்னை)
-22:37:37 story catch-up off (test run or post_stories false)
-22:37:39   youtube upload: trichy: waits (outside the upload hours)
-22:37:39 1 stories in the queue, ready to post: 0
-22:37:39   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
-22:37:39    RN-815 review= 'Auto' images= 98 spec= 665 pages= ['trichy'] links= '' '' age_h= 16.9 ready= False set_started= True
+picture library: the private copy is used
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
+image match: True The illustration depicts a bus stand with a pile of rubble on the floor, directly matching the news story about a roof c
+22:40:24 automatic images queued: RN-825 1
+22:40:29 SKIP RN-815 not this district's news (its place is in another district: சென்னை)
+22:40:29 story catch-up off (test run or post_stories false)
+22:40:31   youtube upload: trichy: waits (outside the upload hours)
+22:40:31 2 stories in the queue, ready to post: 1
+22:40:31   keys: ['batch', 'caption', 'category', 'doc', 'email_sent', 'gmail_id', 'headline_en', 'headline_ta', 'images', 'importance', 'location', 'notes', 'notion', 'other_sources', 'post_status', 'post_to', 'posted_at', 'prompts', 'published', 'reel', 'reel_link', 'reel_script', 'researched', 'review', 'review_page', 'row', 'slides_spec', 'source', 'spare_link', 'story_id', 'trichy_link', 'verification']
+22:40:31    RN-815 review= 'Auto' images= 98 spec= 665 pages= ['trichy'] links= '' '' age_h= 17.0 ready= False set_started= True
+22:40:31    RN-825 review= 'Auto' images= 98 spec= 704 pages= ['trichy'] links= '' '' age_h= 0.0 ready= True set_started= True
+22:40:32 publishing quota trichy: 15/50
+22:40:34 instagram duplicate check trichy: 50 recent posts read
+22:40:34    RN-825 waits: trichy already has 15 news today (at most 15; after that only a power cut)
+22:40:34 nothing new to post now - the ready news is already on Instagram or waits for a limit
