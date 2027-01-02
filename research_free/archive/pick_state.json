@@ -67,7 +67,8 @@
    "score": 1.7,
    "power_cut": false,
    "suicide": false,
-   "listed_at": "2027-01-01T16:33:57.157414+05:30"
+   "listed_at": "2027-01-01T16:33:57.157414+05:30",
+   "refused": "not filed: duplicate after write"
   },
   "C2bd4584": {
    "id": "C2bd4584",
@@ -96,7 +97,8 @@
    "power_cut": false,
    "suicide": false,
    "listed_at": "2027-01-02T04:34:09.619536+05:30",
-   "picked_at": "2027-01-02T08:36:56.346078+05:30"
+   "picked_at": "2027-01-02T08:36:56.346078+05:30",
+   "posted": true
   },
   "Ca084ffd": {
    "id": "Ca084ffd",
@@ -110,7 +112,8 @@
    "power_cut": false,
    "suicide": false,
    "listed_at": "2027-01-02T04:34:09.619536+05:30",
-   "picked_at": "2027-01-02T08:36:56.346087+05:30"
+   "picked_at": "2027-01-02T08:36:56.346087+05:30",
+   "posted": true
   },
   "Cdef9734": {
    "id": "Cdef9734",
@@ -124,7 +127,8 @@
    "power_cut": false,
    "suicide": false,
    "listed_at": "2027-01-02T04:34:09.619536+05:30",
-   "picked_at": "2027-01-02T08:36:56.346084+05:30"
+   "picked_at": "2027-01-02T08:36:56.346084+05:30",
+   "refused": "not filed: duplicate after write"
   },
   "Ca593dfb": {
    "id": "Ca593dfb",
@@ -137,7 +141,8 @@
    "score": 2.7,
    "power_cut": false,
    "suicide": false,
-   "listed_at": "2027-01-02T04:34:09.619536+05:30"
+   "listed_at": "2027-01-02T04:34:09.619536+05:30",
+   "posted": true
   }
  },
  "rounds": {
@@ -835,7 +840,10 @@
     "Ca084ffd",
     "Cdef9734",
     "Ce8611c7"
-   ]
+   ],
+   "refused": {
+    "Cdef9734": "not filed: duplicate after write"
+   }
   }
  },
  "retry": {},
