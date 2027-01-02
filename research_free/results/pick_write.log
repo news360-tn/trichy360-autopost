@@ -1,5 +1,5 @@
-writing [N]: சென்னைக்கு சவால் விடுமா திருச்சி விமான நிலையம்...! 3-வது ஆண்
-writing [N]: திருச்சி - திண்டுக்கல் தேசிய நெடுஞ்சாலையில் தேவாங்குகள் நடமா
+writing [N]: திருச்சி அரிஸ்டோ ரவுண்டானா மேம்பாலம் 2-ஆம் கட்டம்: இன்னும் இ
+writing [N]: 3-ம் ஆண்டில் ‘மெகா’ சிறகு விரிக்கும் திருச்சி விமான நிலையம் 
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
@@ -21,81 +21,85 @@ fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
   "error": {
     "code": 503,
     "message": "This model is currently experiencing high d
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-switching away from gemini/gemini-3.6-flash for 3 min
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-ok gemini/gemini-3.5-flash (51s)
-attempt 1 gemini/gemini-3.5-flash: 2 problems
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 16 ('இந்த நிலையில், சர்வதேச விமானப் போக்குவரத்தை மேலும் விரிவுபடு')
-  copied sentences: the caption repeats 12 words in a row of the article - tell the same facts in your own short sentences
-ok gemini/gemini-3.1-flash-lite (1s)
-repair 1 gemini/gemini-3.1-flash-lite: 2 -> 2 problems
-  reel_script has 53 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 16 ('இந்த நிலையில், சர்வதேச விமானப் போக்குவரத்தை மேலும் விரிவுபடு')
-ok gemini/gemini-3.1-flash-lite (1s)
-repair 2 gemini/gemini-3.1-flash-lite: 2 -> 1 problems
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 16 ('இந்த நிலையில், சர்வதேச விமானப் போக்குவரத்தை மேலும் விரிவுபடு')
-ok gemini/gemini-3.5-flash (50s)
-attempt 1 gemini/gemini-3.5-flash: 2 problems
-  month 'அக்டோபர்' is not in the article (and is not the article's day +-3) - write only dates the article gives
-  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+ok gemini/gemini-3.6-flash (48s)
+attempt 1 gemini/gemini-3.6-flash: 2 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1 ('தற்போது இத்திட்டத்தின் 2-ஆம் கட்டக் (Phase II) கட்டுமானப் பண'); திருச்சிராப்பள்ளி ('அரிஸ்டோ மேம்பாலம் 2-ஆம் கட்டம் – முக்கிய விவரங்கள் விவரம் மு')
+  first screen: hl1 'திருச்சியில் அரிஸ்டோ பாலப் பணி' is only the subject; tell the whole matter in 5-6 short words, at most 40 characters: the place of the event + who or what + what exactly happened, only as the article says it (not 'X அருகே பஸ் விபத்து' but 'X அருகே பஸ் மோதி 9 பேர் காயம்')
 ok gemini/gemini-3.1-flash-lite (2s)
-proofread by gemini/gemini-3.1-flash-lite: 1 problems
-viral: caption - திருச்சி விமான நிலைய புதிய முனையம் 3-வது ஆண்டில் அடியெடுத்து வைத்தது: ஜனவரி 8 மு
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
+repair 1 gemini/gemini-3.1-flash-lite: 2 -> 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1 ('தற்போது இத்திட்டத்தின் 2-ஆம் கட்டக் (Phase II) கட்டுமானப் பண')
 ok gemini/gemini-3.1-flash-lite (1s)
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 3 problems
-  The draft includes a headline about a smoking ban (Anbumani Ramadoss) which is completely unrelated to the article's content and is not mentioned in the article.
-  The reel_script includes a recommendation/advice for drivers to be cautious ('வாகன ஓட்டிகள் இந்த பகுதியில் எச்சரிக்கையுடன் செல்ல வேண்டும்') which is not in the article.
-  The slides_spec includes a recommendation/advice ('தேவாங்கு நடமாடும் பகுதியில் மெதுவாகச் செல்ல அறிவுறுத்தல்') which is not in the article.
-repair 1 gemini/gemini-3.1-flash-lite: 2 -> 3 problems
-  fact-check: The draft includes a headline about a smoking ban (Anbumani Ramadoss) which is completely unrelated to the article's content and is not mentioned in the article.
-  fact-check: The reel_script includes a recommendation/advice for drivers to be cautious ('வாகன ஓட்டிகள் இந்த பகுதியில் எச்சரிக்கையுடன் செல்ல வேண்டும்') which is not in the article.
-  fact-check: The slides_spec includes a recommendation/advice ('தேவாங்கு நடமாடும் பகுதியில் மெதுவாகச் செல்ல அறிவுறுத்தல்') which is not in the article.
+repair 2 gemini/gemini-3.1-flash-lite: 1 -> 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1 ('தற்போது இத்திட்டத்தின் 2-ஆம் கட்டக் (Phase II) கட்டுமானப் பண')
+ok gemini/gemini-3.1-flash-lite (2s)
+hl2 stays whole (33 letters): '2 மாதங்களில் பயன்பாட்டிற்கு வரும்'
+proofread rejected (2 problems)
+  reel_script has 57 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1 ('தற்போது இத்திட்டத்தின் 2-ஆம் கட்டக் (Phase II) கட்டுமானப் பண')
+viral: caption - திருச்சி அரிஸ்டோ மேம்பாலம் 2-ஆம் கட்டப் பணிகள்: இன்னும் 2 மாதங்களில் பயன்பாட்டிற
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
+ok gemini/gemini-3.5-flash (36s)
+attempt 1 gemini/gemini-3.5-flash: 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 20 ('இதுமட்டுமின்றி, வரும் கோடைகால அட்டவணையில் திருச்சியில் இருந்')
+ok gemini/gemini-3.1-flash-lite (1s)
+repair 1 gemini/gemini-3.1-flash-lite: 1 -> 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 20 ('இதுமட்டுமின்றி, வரும் கோடைகால அட்டவணையில் திருச்சியில் இருந்')
+ok gemini/gemini-3.1-flash-lite (1s)
+repair 2 gemini/gemini-3.1-flash-lite: 1 -> 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 20 ('இதுமட்டுமின்றி, வரும் கோடைகால அட்டவணையில் திருச்சியில் இருந்')
+ok gemini/gemini-3-flash-preview (7s)
+ok gemini/gemini-3.1-flash-lite (2s)
+proofread rejected (4 problems)
+  reel_script has the day word 'இன்று' with no date - write the day as an explicit date (e.g. 'டிசம்பர் 15'), counted from the article's PUBLISHED day
+  reel_script has 72 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 20 ('இதுமட்டுமின்றி, வரும் கோடைகால அட்டவணையில் திருச்சியில் இருந்')
+viral: caption - திருச்சி விமான நிலைய புதிய முனையம் 3வது ஆண்டில் அடியெடுத்து வைத்தது: ஜனவரி 8-ல் 
+bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20270102-2102","first":"RN-824"}
+posting job started at once
+ok gemini/gemini-3-flash-preview (8s)
+writing [N]: கால்நடை ஆராய்ச்சி மையத்தில் கல்லூரி மாணவிகள் பயிற்சி
+ok gemini/gemini-3-flash-preview (13s)
+attempt 1 gemini/gemini-3-flash-preview: 2 problems
+  numbers not found in the article: 10
+  hl1 (the first headline on screen) must name the place 'கடலூர் செம்மண்டலம்', e.g. 'கடலூர் செம்மண்டலம்: ...' or 'கடலூர் செம்மண்டலம்-இல் ...' - viewers share news of their own area
+ok gemini/gemini-3.1-flash-lite (1s)
+repair 1 gemini/gemini-3.1-flash-lite: 2 -> 1 problems
+  reel_script has 40 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
 ok gemini/gemini-3.1-flash-lite (1s)
 ok gemini/gemini-3.1-flash-lite (0s)
 factcheck by gemini/gemini-3.1-flash-lite: 0 problems
-repair 2 gemini/gemini-3.1-flash-lite: 2 -> 0 problems
-ok gemini/gemini-3.1-flash-lite (2s)
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 1 problems
-  The slides_spec contains a claim 'தேவாங்கு நடமாடும் பகுதியில் மெதுவாகச் செல்ல அறிவுறுத்தல்' (Instruction to slow down in the slender loris movement area) which is not mentioned in the article as an official instruction or order.
-proofread rejected (1 problems)
-  fact-check: The slides_spec contains a claim 'தேவாங்கு நடமாடும் பகுதியில் மெதுவாகச் செல்ல அறிவுறுத்தல்' (Instruction to slow down in the slender loris movement area) which is not mentioned in the article as an official instruction or order.
-viral: caption - திருச்சி - திண்டுக்கல் தேசிய நெடுஞ்சாலையில் ரூ.2.09 கோடியில் தேவாங்கு பாதுகாப்பு
-ok gemini/gemini-3.5-flash (39s)
-bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20270102-1638","first":"RN-822"}
-posting job started at once
-ok gemini/gemini-3.5-flash (41s)
-bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20270102-1638","first":"RN-823"}
+repair 2 gemini/gemini-3.1-flash-lite: 1 -> 0 problems
+ok gemini/gemini-3.1-flash-lite (1s)
+proofread rejected (3 problems)
+  sentence 1 (one-line story) has 17 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  post_to must be 'Trichy 360'
+  reel_script sentence 1 has 17 words (more than 16): the hook is heard in the first 3-5 seconds - state the main fact (who, what, where, when) in one short sentence and move the other details to sentence 2
+viral: caption - திருச்சி தோட்டக்கலை கல்லூரி மாணவிகளுக்குக் கடலூரில் கால்நடை பராமரிப்பு நேரடி பயி
+ok gemini/gemini-3-flash-preview (7s)
 earlier stories still waiting for images: []
 instagram check: 46 recent posts read from the page
 pick round: only the picked links are written (research_free/pick.py)
 manual link added (reserve): https://www.dinamalar.com/news/kalvimalar-news/college-women-train-at-livestock-research-center/84972
-manual link added (reserve): https://www.maalaimalar.com/news/tamilnadu/trichy-airport-expands-in-3rd-year-new-services-and-facilities-attract-travelers
-manual link added: https://www.hindutamil.in/news/tamilnadu/red-warning-lines-in-areas-frequented-by-slender-lorises-along-the-trichy-dindigul-national-highway
-manual link added: https://tamil.abplive.com/news/tamil-nadu/trichy-international-airport-new-terminal-2-years-flight-services-283252
-candidate filter: collected=4
-to write: 4 Trichy district candidates (max 2 stories)
-round: top 2 of 4 candidates
-candidates waiting: 4 Trichy; time left 79 min
-try (N) manual=True: https://tamil.abplive.com/news/tamil-nadu/trichy-internation
-try (N) manual=True: https://www.hindutamil.in/news/tamilnadu/red-warning-lines-i
+manual link added: https://tamil.samayam.com/tamil-nadu/tiruchirappalli/trichy-aristo-grade-separator-phase-2-construction-update-kallukuzhi-approach-road-traffic-island/articleshow/137249928.cms
+manual link added: https://www.maalaimalar.com/news/tamilnadu/trichy-airport-expands-in-3rd-year-new-services-and-facilities-attract-travelers
+candidate filter: collected=3
+to write: 3 Trichy district candidates (max 2 stories)
+round: top 2 of 3 candidates
+candidates waiting: 3 Trichy; time left 79 min
+try (N) manual=True: https://www.maalaimalar.com/news/tamilnadu/trichy-airport-ex
+try (N) manual=True: https://tamil.samayam.com/tamil-nadu/tiruchirappalli/trichy-
 auto images: 0 of 1 stories ({})
 posting job started at once
-auto images: 0 of 1 stories ({})
-candidate loop ended: left 2, tried={'N': 2}, done={'N': 2}, time left 77 min
-filed: 2 Trichy district stories (target 2), reels only
+NOT filed (N) 3-ம் ஆண்டில் ‘மெகா’ சிறகு விரிக்கும் திருச்சி விமா: duplicate after write
+try (N) manual=True: https://www.dinamalar.com/news/kalvimalar-news/college-women
+NOT filed (N) கால்நடை ஆராய்ச்சி மையத்தில் கல்லூரி மாணவிகள் பயிற்: not postable: not this district's news (its place is in another district: கடலூர் செம்மண்டலம்)
+candidate loop ended: left 0, tried={'N': 3}, done={'N': 1}, time left 77 min
+filed: 1 Trichy district stories (target 2), reels only
 queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":2,"updated":2} 
-stories: 2
+All News sheet: {"ok":true,"added":1,"updated":2} 
+stories: 1

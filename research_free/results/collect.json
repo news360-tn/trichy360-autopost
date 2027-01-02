@@ -4,22 +4,23 @@
   "instagram check: 46 recent posts read from the page",
   "pick round: only the picked links are written (research_free/pick.py)",
   "manual link added (reserve): https://www.dinamalar.com/news/kalvimalar-news/college-women-train-at-livestock-research-center/84972",
-  "manual link added (reserve): https://www.maalaimalar.com/news/tamilnadu/trichy-airport-expands-in-3rd-year-new-services-and-facilities-attract-travelers",
-  "manual link added: https://www.hindutamil.in/news/tamilnadu/red-warning-lines-in-areas-frequented-by-slender-lorises-along-the-trichy-dindigul-national-highway",
-  "manual link added: https://tamil.abplive.com/news/tamil-nadu/trichy-international-airport-new-terminal-2-years-flight-services-283252",
-  "candidate filter: collected=4",
-  "to write: 4 Trichy district candidates (max 2 stories)",
-  "round: top 2 of 4 candidates",
-  "candidates waiting: 4 Trichy; time left 79 min",
-  "try (N) manual=True: https://tamil.abplive.com/news/tamil-nadu/trichy-internation",
-  "try (N) manual=True: https://www.hindutamil.in/news/tamilnadu/red-warning-lines-i",
+  "manual link added: https://tamil.samayam.com/tamil-nadu/tiruchirappalli/trichy-aristo-grade-separator-phase-2-construction-update-kallukuzhi-approach-road-traffic-island/articleshow/137249928.cms",
+  "manual link added: https://www.maalaimalar.com/news/tamilnadu/trichy-airport-expands-in-3rd-year-new-services-and-facilities-attract-travelers",
+  "candidate filter: collected=3",
+  "to write: 3 Trichy district candidates (max 2 stories)",
+  "round: top 2 of 3 candidates",
+  "candidates waiting: 3 Trichy; time left 79 min",
+  "try (N) manual=True: https://www.maalaimalar.com/news/tamilnadu/trichy-airport-ex",
+  "try (N) manual=True: https://tamil.samayam.com/tamil-nadu/tiruchirappalli/trichy-",
   "auto images: 0 of 1 stories ({})",
   "posting job started at once",
-  "auto images: 0 of 1 stories ({})",
-  "candidate loop ended: left 2, tried={'N': 2}, done={'N': 2}, time left 77 min",
-  "filed: 2 Trichy district stories (target 2), reels only",
+  "NOT filed (N) 3-ம் ஆண்டில் ‘மெகா’ சிறகு விரிக்கும் திருச்சி விமா: duplicate after write",
+  "try (N) manual=True: https://www.dinamalar.com/news/kalvimalar-news/college-women",
+  "NOT filed (N) கால்நடை ஆராய்ச்சி மையத்தில் கல்லூரி மாணவிகள் பயிற்: not postable: not this district's news (its place is in another district: கடலூர் செம்மண்டலம்)",
+  "candidate loop ended: left 0, tried={'N': 3}, done={'N': 1}, time left 77 min",
+  "filed: 1 Trichy district stories (target 2), reels only",
   "queue: 0 news waiting to be written",
-  "All News sheet: {\"ok\":true,\"added\":2,\"updated\":2}"
+  "All News sheet: {\"ok\":true,\"added\":1,\"updated\":2}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite",
@@ -31,136 +32,75 @@
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
   "switching away from gemini/gemini-3.6-flash for 3 min",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
-  "switching away from gemini/gemini-3.6-flash for 3 min",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
-  "ok gemini/gemini-3.5-flash (51s)",
-  "ok gemini/gemini-3.1-flash-lite (1s)",
-  "ok gemini/gemini-3.1-flash-lite (1s)",
-  "ok gemini/gemini-3.5-flash (50s)",
+  "ok gemini/gemini-3.6-flash (48s)",
   "ok gemini/gemini-3.1-flash-lite (2s)",
-  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
   "ok gemini/gemini-3.1-flash-lite (1s)",
-  "ok gemini/gemini-3.1-flash-lite (0s)",
-  "ok gemini/gemini-3.1-flash-lite (1s)",
-  "ok gemini/gemini-3.1-flash-lite (0s)",
   "ok gemini/gemini-3.1-flash-lite (2s)",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
+  "ok gemini/gemini-3.5-flash (36s)",
+  "ok gemini/gemini-3.1-flash-lite (1s)",
+  "ok gemini/gemini-3.1-flash-lite (1s)",
+  "ok gemini/gemini-3-flash-preview (7s)",
+  "ok gemini/gemini-3.1-flash-lite (2s)",
+  "ok gemini/gemini-3-flash-preview (8s)",
+  "ok gemini/gemini-3-flash-preview (13s)",
+  "ok gemini/gemini-3.1-flash-lite (1s)",
+  "ok gemini/gemini-3.1-flash-lite (1s)",
   "ok gemini/gemini-3.1-flash-lite (0s)",
-  "ok gemini/gemini-3.5-flash (39s)",
-  "ok gemini/gemini-3.5-flash (41s)"
+  "ok gemini/gemini-3.1-flash-lite (1s)",
+  "ok gemini/gemini-3-flash-preview (7s)"
  ],
  "stories": [
   {
-   "tamil_headline": "திருச்சி - திண்டுக்கல் தேசிய நெடுஞ்சாலையில் ரூ.2.09 கோடியில் தேவாங்கு பாதுகாப்பு சிவப்பு எச்சரிக்கை கோடுகள்",
-   "english_headline": "Red reflective alert lines set up on Trichy-Dindigul NH at Rs 2.09 crore to protect slender lorises from accidents",
+   "tamil_headline": "திருச்சி அரிஸ்டோ மேம்பாலம் 2-ஆம் கட்டப் பணிகள்: இன்னும் 2 மாதங்களில் பயன்பாட்டிற்கு வரும்!",
+   "english_headline": "Trichy Aristo overbridge Phase II works reach final stage: Kallukuzhi approach road and traffic island to open in two months",
    "category": "Roads & Transport",
-   "location": "Trichy - Dindigul National Highway, Trichy district",
-   "importance": "Medium",
+   "location": "Kallukuzhi, Trichy district",
+   "importance": "High",
    "scope": "district",
    "post_to": "Trichy 360",
    "slides_spec": {
     "v": 3,
-    "cat": "தேசிய நெடுஞ்சாலை",
-    "loc": "திருச்சி - திண்டுக்கல் சாலை",
-    "hl1": "திருச்சி சாலையில் சிவப்பு எச்சரிக்கை",
-    "hl2": "தேவாங்கு பாதுகாப்பு பணிகள்",
+    "cat": "மேம்பாலப் பணி",
+    "loc": "திருச்சி ஜங்ஷன்",
+    "hl1": "திருச்சி அரிஸ்டோ மேம்பாலப் பணிகள் நிறைவு",
+    "hl2": "2 மாதங்களில் நிறைவடையும்",
     "slides": [
      {
-      "title": "ரூ.2.09 கோடி",
+      "title": "2-ஆம் கட்டப் பணி",
       "lines": [
-       "திருச்சி - திண்டுக்கல் தேசிய நெடுஞ்சாலையில் பணி",
-       "<b>3.5 கி.மீ.</b> தொலைவுக்கு சிவப்பு வண்ணக் கோடுகள்",
-       "அரியவகை சாம்பல் நிற தேவாங்குகளைப் பாதுகாக்க நடவடிக்கை"
+       "திருச்சி <b>அரிஸ்டோ மேம்பாலம்</b> 2-ஆம் கட்டப் பணி இறுதிக்கட்டம்",
+       "இன்னும் <b>2 மாதங்களில்</b> முழுமையாக நிறைவடையும்",
+       "ரயில்வே ஜங்ஷன் - கல்லுக்குழி பகுதியில் பணி நடக்கிறது"
       ]
      },
      {
-      "title": "தேவாங்கு சரணாலயம்",
+      "title": "முக்கிய அம்சங்கள்",
       "lines": [
-       "கடவூரில் <b>11,860 ஹெக்டேர்</b> பரப்பில் சரணாலயம்",
-       "<b>2022-ல்</b> தமிழக அரசால் அமைக்கப்பட்டது",
-       "இந்தியாவின் முதல் பிரத்யேக தேவாங்கு சரணாலயம்"
+       "கல்லுக்குழி பகுதிக்கு <b>அணுகுசாலை</b> அமைக்கும் பணி",
+       "ரயில்வே ஜங்ஷன் பக்கத்தில் புதிய <b>போக்குவரத்துத் தீவு</b>",
+       "போக்குவரத்து நெரிசல், விபத்து அபாயம் குறையும்"
       ]
      },
      {
-      "title": "வாகன ஓட்டிகளுக்கு",
+      "title": "பயன்கள்",
       "lines": [
-       "இரவிலும் ஒளியைப் பிரதிபலிக்கும் தெர்மோபிளாஸ்டிக் குறியீடு",
-       "வாகனம் கடக்கும்போது ஏற்படும் அதிர்வால் வேகம் குறையும்",
-       "தேவாங்கு நடமாடும் பகுதியில் மெதுவாகச் செல்ல அறிவுறுத்தல்"
+       "ரயில்வே ஜங்ஷன், மத்தியப் பேருந்து நிலையப் பயணம் எளிதாகும்",
+       "பயண நேரம் கணிசமாகக் குறையும்",
+       "2027 <b>மார்ச் மாதத்திற்குள்</b> பயன்பாட்டிற்கு வரும்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "திருச்சி - திண்டுக்கல் நெடுஞ்சாலையில் தேவாங்குகளைப் பாதுகாக்க ரூ.2.09 கோடியில் பணிகள் நடைபெறுகின்றன. கடவூர் சரணாலயத்தை ஒட்டிய 3.5 கி.மீ. தொலைவுக்கு சிவப்பு நிற பிரதிபலிப்புக் கோடுகள் அமைக்கப்படுகின்றன. 2022-ல் 11,860 ஹெக்டேர் பரப்பில் இந்தியாவின் முதல் தேவாங்கு சரணாலயம் உருவாக்கப்பட்டது. இரவில் உணவு தேடும் தேவாங்குகள் சாலையைக் கடக்கும்போது விபத்தில் சிக்குவதைத் தடுக்க நடவடிக்கை எடுக்கப்பட்டுள்ளது. இந்த தெர்மோபிளாஸ்டிக் குறியீடுகள் ஒளியைப் பிரதிபலிப்பதுடன், அதிர்வை ஏற்படுத்தி வாகன வேகத்தைக் குறைக்கும். வாகன ஓட்டிகள் இந்த பகுதியில் எச்சரிக்கையுடன் செல்ல வேண்டும். மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚨 திருச்சி - திண்டுக்கல் தேசிய நெடுஞ்சாலையில் ரூ.2.09 கோடியில் தேவாங்கு பாதுகாப்பு பணிகள்\n📍 இடம்: கரூர் - திண்டுக்கல் எல்லை, கடவூர் தேவாங்கு சரணாலயம் ஒட்டிய பகுதி, திருச்சி - திண்டுக்கல் தேசிய நெடுஞ்சாலை\n💰 திட்ட மதிப்பு: ரூ.2.09 கோடி\n💡 சிறப்பு அம்சம்: இரவில் ஒளியைப் பிரதிபலிக்கும் இந்த அடையாளக் குறியீடுகள் மீது வாகனங்கள் செல்லும்போது ஏற்படும் அதிர்வால் வாகனங்களின் வேகம் குறையும்.\n\n📰 முழு விவரம்:\nதிருச்சி - திண்டுக்கல் தேசிய நெடுஞ்சாலையில் அரியவகை சாம்பல் நிற தேவாங்குகளை விபத்துகளில் இருந்து பாதுகாப்பதற்காக 3.5 கி.மீ. தொலைவுக்கு சிவப்பு நிற பிரதிபலிப்பு தெர்மோபிளாஸ்டிக் சாலை அடையாளக் குறியீடுகள் அமைக்கும் பணி நடைபெற்று வருகிறது.\n\n🛣️ தூரம்: 3.5 கி.மீ.\n🐾 பின்னணி: 2022-ல் கடவூரில் 11,860 ஹெக்டேர் பரப்பளவில் இந்தியாவின் முதல் தேவாங்கு சரணாலயம் அமைக்கப்பட்டது.\nTrichy Dindigul highway slender loris protection red alert road lines | Trichy news\n📍 திருச்சி - திண்டுக்கல் நெடுஞ்சாலை | 2 ஜனவரி 2027\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyNews #Kadavur #TrichyDindigulNH",
-   "prompts": "A freshly laid series of bright red reflective thermoplastic alert lines stands LARGE across the smooth black asphalt of the Trichy-Dindigul National Highway. In the background, lush green trees lining the Kadavur sanctuary border frame the wide tarmac. A red-and-yellow town bus and a white car travel along the lane in the far distance under a bright morning sun. Two highway workers wearing orange safety jackets stand far along the shoulder of the road, seen from behind. The clear deep-blue sky has a few light clouds. Crisp detail highlights the thick, raised texture of the red alert strips contrasting sharply against the dark road, conveying an active road safety project with vivid, natural colours. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA detail close-up photograph focused on the newly applied textured red reflective thermoplastic warning lines laid across the dark asphalt surface of the Trichy-Dindigul highway. The raised red paint strips catch the bright morning sunlight, showing the subtle reflective micro-texture designed to vibrate and slow passing vehicles. In the softly blurred background, the dark road stretches forward toward dense green forest trees. No people or legible text are visible, placing full visual focus on the vibrant red safety markings against the dark grey tarmac under natural daylight. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of the Trichy-Dindigul National Highway cutting through a dense green forest stretch near the wildlife sanctuary zone. The wide asphalt road shows the sequence of bright red reflective warning lines installed across the driving lanes. A white car and a distant two-wheeler travel slowly along the marked road section. Tall foliage and green tree canopies line both sides of the highway under bright clear midday daylight. Strong light and soft shadows from surrounding trees cast sharp tones across the road, creating a clean visual context of environmental protection. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.hindutamil.in/news/tamilnadu/red-warning-lines-in-areas-frequented-by-slender-lorises-along-the-trichy-dindigul-national-highway",
-   "published": "2027-01-02T07:40:54Z",
-   "verification": "DRAFT (gemini/gemini-3.5-flash + repair gemini/gemini-3.1-flash-lite) - fact-check: no problems found",
-   "note": "free-model draft gemini/gemini-3.5-flash + repair gemini/gemini-3.1-flash-lite, 1 attempt(s), 0 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 999,
-   "auto_images": true
-  },
-  {
-   "tamil_headline": "திருச்சி விமான நிலைய புதிய முனையம் 3-வது ஆண்டில் அடியெடுத்து வைத்தது: ஜனவரி 8 முதல் பினாங்குக்கு புதிய சேவை",
-   "english_headline": "Trichy International Airport's new terminal enters 3rd year of operation; new flight service to Penang starting Jan 8",
-   "category": "Roads & Transport",
-   "location": "Trichy city, Trichy district",
-   "importance": "Medium",
-   "scope": "district",
-   "post_to": "Trichy 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "விமான நிலையம்",
-    "loc": "திருச்சி",
-    "hl1": "திருச்சி விமான நிலைய புதிய முனையம்",
-    "hl2": "வெற்றிகரமாக 3-வது ஆண்டில்",
-    "slides": [
-     {
-      "title": "புதிய முனையம்",
-      "lines": [
-       "ரூ.1,500 கோடி மதிப்பீட்டில் கட்டப்பட்ட புதிய முனையம்",
-       "2024 ஜனவரி 2-இல் திறக்கப்பட்டு பயன்பாட்டுக்கு வந்தது",
-       "தற்போது வெற்றிகரமாக 3-வது ஆண்டில் நுழைந்துள்ளது"
-      ]
-     },
-     {
-      "title": "முக்கிய வசதிகள்",
-      "lines": [
-       "ஒரே நேரத்தில் 10 விமானங்களை கையாளும் வசதி",
-       "சூரிய மின்சாரத்தைப் பயன்படுத்தும் பசுமைக் கட்டிடம்",
-       "வேகமான செக்-இன் மற்றும் உடைமைகள் பெற வசதி"
-      ]
-     },
-     {
-      "title": "சரக்கு ஏற்றுமதி",
-      "lines": [
-       "மலேசியா, சிங்கப்பூர், இலங்கைக்கு காய்கறிகள் ஏற்றுமதி",
-       "டெல்டா விவசாயிகளின் விளைபொருட்களுக்கு நல்ல வாய்ப்பு",
-       "பால் பொருட்கள், பூக்கள், பழங்கள் அனுப்பப்படுகின்றன"
-      ]
-     },
-     {
-      "title": "புதிய சேவைகள்",
-      "lines": [
-       "டிசம்பர் 16 முதல் மலேசிய சுபாங் நகருக்கு விமானம்",
-       "ஜனவரி 8 முதல் பினாங்கு நகருக்கு புதிய சேவை",
-       "கோடைகாலத்தில் கோலாலம்பூருக்கு இண்டிகோ சேவை திட்டமிடல்"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "திருச்சி சர்வதேச விமான நிலைய புதிய முனையம் வெற்றிகரமாக 3-வது ஆண்டில் அடியெடுத்து வைத்துள்ளது. ரூ.1,500 கோடி செலவில் உருவான இந்த முனையம் 2024 ஜனவரி 2-ஆம் தேதி திறக்கப்பட்டது. ஒரே நேரத்தில் 10 விமானங்களைக் கையாளும் வசதி கொண்ட இங்கு, விவசாய விளைபொருட்கள் வெளிநாடுகளுக்கு ஏற்றுமதி செய்யப்படுகின்றன. இந்நிலையில், மலேசியாவின் பினாங்கு நகருக்கு ஜனவரி 8-ஆம் தேதி புதிய விமானச் சேவை தொடங்கப்படவுள்ளது. சர்வதேச விமானப் போக்குவரத்தை மேலும் விரிவுபடுத்தும் வகையில் இந்த புதிய சேவைகள் அறிமுகப்படுத்தப்படுகின்றன. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "✈️ திருச்சி விமான நிலைய புதிய முனையம் 3-வது ஆண்டில் அடியெடுத்து வைத்தது!\n📍 இடம்: திருச்சி சர்வதேச விமான நிலையம்\n🗓️ திறக்கப்பட்ட நாள்: 2024 ஜனவரி 2\n\n📰 முழு விவரம்:\nதிருச்சியில் ரூ.1,500 கோடி செலவில் அமைக்கப்பட்ட ஒருங்கிணைந்த முனையம் தனது இரண்டாம் ஆண்டை நிறைவு செய்துள்ளது. 2024 ஜனவரி 2 அன்று பிரதமர் மோடியால் திறந்து வைக்கப்பட்ட இந்த முனையம், ஒரே நேரத்தில் 10 விமானங்களை கையாளும் திறன் கொண்டது. பசுமை கட்டிடமாக வடிவமைக்கப்பட்ட இதில், நவீன செக்-இன் வசதிகள் உள்ளன. டெல்டா மாவட்ட விவசாயிகளின் விளைபொருட்கள் இங்கிருந்து வெளிநாடுகளுக்கு அனுப்பப்படுகின்றன. சர்வதேச விமான போக்குவரத்தை மேலும் விரிவுபடுத்தும் நோக்கில், மலேசியாவின் பினாங்கு நகருக்கு ஜனவரி 8 முதல் புதிய சேவை தொடங்கப்பட உள்ளது. ஏற்கனவே சுபாங் நகருக்கு சேவை தொடங்கப்பட்டுள்ள நிலையில், கோடைகாலத்தில் கோலாலம்பூருக்கு புதிய சேவை திட்டமிடப்பட்டுள்ளது.\n\n✈️ புதிய சேவை: ஜனவரி 8 முதல் பினாங்கு நகருக்கு விமானம்\nTrichy international airport new terminal enters 3rd year | Trichy news\n📍 திருச்சி | 2 ஜனவரி 2027\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyAirport #TrichyNews #திருச்சி",
-   "prompts": "A large commercial passenger airplane stands parked on the concrete tarmac apron in front of the modern glass-and-steel integrated terminal building at Trichy International Airport. The sweeping modern architectural roof and soaring glass facade of the airport terminal rise prominently in the background. Far in the background, ground service personnel wearing reflective neon waistcoats move near tarmac support carts. The bright morning sun illuminates the metallic white body of the aircraft and casts clean shadows on the tarmac. Deep blue sky, crisp architectural lines, natural vivid colours, and rich structural detail. Professional DSLR, 35mm lens, eye-level angle with the passenger airliner positioned large and central in the frame. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up view of metal baggage trolleys loaded with colourful travel suitcases and wrapped agricultural cargo boxes resting near the glass wall of the terminal at Trichy International Airport. In the background, airport cargo workers in high-visibility vests are seen from behind wheeling another cart along the smooth concourse. Warm morning daylight streams through the high architectural overhangs, creating sharp reflections on polished surfaces. Vibrant blue, silver, and red tones fill the frame with a clean, industrious mood. Professional DSLR, 35mm lens, medium close-up shot focused on the luggage trolley foreground with the sleek airport exterior softly blurred behind. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle panoramic view of the elevated drop-off driveway and main entrance exterior of the modern integrated terminal at Trichy International Airport. Travellers carrying rolling luggage are seen from behind walking toward the grand automatic glass entrance doors. White sedan taxis and personal vehicles are parked along the multi-lane covered drop-off ramp in orderly rows. Sunlight highlights the massive solar-panelled roof structure and clear glass curtain wall of the terminal under a deep blue Trichy sky. Professional DSLR, wide 35mm perspective from a slightly elevated vantage point capturing the full width of the impressive contemporary airport front. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://tamil.abplive.com/news/tamil-nadu/trichy-international-airport-new-terminal-2-years-flight-services-283252",
-   "published": "2027-01-02T16:24:22+05:30",
-   "verification": "DRAFT (gemini/gemini-3.1-flash-lite + proofread gemini/gemini-3.1-flash-lite) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): 16 ('இந்த நிலையில், சர்வதேச விமானப் போக்குவரத்தை மேலும் விரிவுபடு')",
-   "note": "free-model draft gemini/gemini-3.1-flash-lite + proofread gemini/gemini-3.1-flash-lite, 1 attempt(s), 1 validator problem(s)",
+   "reel_script": "திருச்சி அரிஸ்டோ மேம்பாலம் 2-ஆம் கட்டப் பணிகள் இன்னும் 2 மாதங்களில் நிறைவடையும். திருச்சி ரயில்வே ஜங்ஷன் மற்றும் கல்லுக்குழி பகுதியில் கட்டுமானப் பணிகள் தீவிரமாக நடக்கின்றன. தற்போது கல்லுக்குழி பகுதியை இணைக்கும் அணுகுசாலை அமைக்கும் பணி வேகமாக நடைபெறுகிறது. ரயில்வே ஜங்ஷனில் வாகனங்களை ஒழுங்குபடுத்தப் புதிய போக்குவரத்துத் தீவு அமைக்கப்பட்டுள்ளது. இதனால் ரயில்வே ஜங்ஷன் மற்றும் மத்தியப் பேருந்து நிலையப் பயண நேரம் கணிசமாகக் குறையும். இந்தப் பாலம் வரும் மார்ச் மாதத்திற்குள் பயன்பாட்டிற்கு வரும் என எதிர்பார்க்கப்படுகிறது. மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🌉 திருச்சியில் அரிஸ்டோ மேம்பாலம் 2-ஆம் கட்டப் பணிகள்: இன்னும் 2 மாதங்களில் பயன்பாட்டிற்கு வரும்!\n📍 இடம்: திருச்சி ரயில்வே ஜங்ஷன் – கல்லுக்குழி பகுதி\n🗓️ நிறைவு காலம்: இன்னும் 2 மாதங்களில் (2027 மார்ச் வாக்கில்)\n\n📰 முழு விவரம்:\nதிருச்சிராப்பள்ளி ரயில்வே ஜங்ஷன் – கல்லுக்குழி பகுதியில் அரிஸ்டோ மேம்பாலம் 2-ஆம் கட்டம் (Aristo Grade Separator Phase II) கட்டுமானப் பணிகள் தீவிரமாக நடைபெற்று இறுதிக்கட்டத்தை எட்டியுள்ளன. தற்போது இத்திட்டத்தின் 2-ஆம் கட்டக் (Phase II) கட்டுமானப் பணிகள் தீவிரமாக நடைபெற்று இறுதிக்கட்டத்தை எட்டியுள்ளன. மேம்பாலத்தின் முக்கிய இணைப்புப் பணிகள் வேகமாக முடிவடைந்து வருவதால், இன்னும் இரு மாதங்களுக்குள் இந்தப் பணிகள் முழுமையாக நிறைவடையும்.\n\nமேம்பாலத்திலிருந்து கல்லுக்குழி பகுதியை இணைக்கும் அணுகுசாலைப் பணி முழுவீச்சில் நடைபெறுகிறது. மேலும் ரயில்வே ஜங்ஷன் பகுதியில் வாகனங்களை ஒழுங்குபடுத்தப் புதிய போக்குவரத்துத் தீவு அமைக்கப்பட்டுள்ளது.\nஇன்னும் இரண்டு மாதங்களில் (2027 மார்ச் வாக்கில்) பணிகள் நிறைவடைந்து பாலம் திறக்கப்படும். இதன் மூலம் ரயில்வே ஜங்ஷன், கல்லுக்குழி மற்றும் மத்தியப் பேருந்து நிலையம் நோக்கிச் செல்வோர் பயண நேரம் கணிசமாகக் குறையும்.\n🏗️ பணி: அரிஸ்டோ மேம்பாலம் 2-ஆம் கட்டம் (அணுகுசாலை & போக்குவரத்துத் தீவு)\nTrichy Aristo overbridge Phase 2 construction near railway junction to complete in 2 months | Trichy news\n📍 திருச்சி ஜங்ஷன், திருச்சி மாவட்டம் | 2 ஜனவரி 2027\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Trichy360 #Trichy #TrichyJunction #TrichyNews #திருச்சி",
+   "prompts": "A large concrete approach road of the Aristo overbridge curves prominently into the center of the frame, leading towards the Kallukuzhi area. The massive grey structure of the Grade Separator stands large, showing its nearly finished surface with fresh black asphalt being laid. In the background, the bustling area near the Trichy Railway Junction is visible with its characteristic urban layout. A few construction workers in orange reflective vests and helmets are seen from a distance, working near the edge of the ramp. The scene is captured in the bright morning sun under a clear deep-blue sky. The colors are vivid, contrasting the dark asphalt against the bright grey concrete and the green trees lining the distant streets. The camera is at eye level, making the bridge structure the dominant subject. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA detailed close-up shot focuses on the newly constructed circular traffic island at the base of the Aristo overbridge near the Railway Junction. The island is defined by crisp, new white-and-black painted stone curbing, with its center filled with leveled red soil ready for landscaping. The surrounding road surface shows the smooth, dark texture of fresh bitumen. In the blurred background, the pillars of the overbridge rise upwards. The lighting is strong and clear, highlighting the textures of the stone and the road. The mood is one of progress and order. The frame is simple and clean, focusing entirely on this new piece of traffic infrastructure that marks the final stage of the project. A professional DSLR captures the scene with high dynamic range and sharp detail. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle shot from a high vantage point captures the entire Aristo Grade Separator Phase II complex as it integrates into the Trichy city landscape. The long concrete spans of the overbridge stretch across the frame, with the new Kallukuzhi approach road clearly branching off towards residential blocks. Below the bridge, the busy traffic of Trichy is visible, including red-and-yellow TNSTC buses and yellow autorickshaws moving through the junction. In the far distance, the silhouette of the Rockfort temple can be seen against the horizon. The scene is bathed in warm golden-hour light, casting long shadows and giving the city a vibrant, busy atmosphere. The composition shows the scale of the engineering project within the context of the city's existing architecture and transport network, using a 35mm lens for a natural perspective. Photorealistic on-the-spot press photograph from Trichy city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://tamil.samayam.com/tamil-nadu/tiruchirappalli/trichy-aristo-grade-separator-phase-2-construction-update-kallukuzhi-approach-road-traffic-island/articleshow/137249928.cms",
+   "published": "2027-01-02T18:46:54+05:30",
+   "verification": "DRAFT (gemini/gemini-3.1-flash-lite) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): 1 ('தற்போது இத்திட்டத்தின் 2-ஆம் கட்டக் (Phase II) கட்டுமானப் பண')",
+   "note": "free-model draft gemini/gemini-3.1-flash-lite, 1 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
    "_score": 999,
