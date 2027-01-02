@@ -3129,8 +3129,8 @@ def same_news_this_run(a, b):
 # the owner's words of 31 Dec: the first comment names the paper the news is based on, says how to get the full report and how to ask for a correction
 BASED_ON = "📰 {paper} இணையதளத்தில்{day} வெளியான செய்தியின் அடிப்படையில் இந்த நியூஸ் உருவாக்கப்பட்டது."
 # owner 31 Dec, evening: LINK is asked as a comment, and what is offered is the paper's own report ("we do not have the full details, the source link has them").
-# A message with LINK gets the same answer and the line says so: Meta's spam rule forbids content that can be had ONLY for a like, share or other public engagement.
-LINK_LINE = "📩 இந்த செய்தியின் source link வேணுமா? LINK என்று comment பண்ணுங்க (DM-லயும் கேட்கலாம்). முழு விவரம் அந்த link-ல் இருக்கும்."
+# A message with LINK gets the same answer; the line no longer says so (owner 2 Jan 2027: the line asks only for the comment).
+LINK_LINE = "📩 இந்த செய்தியின் source link வேணுமா? LINK என்று comment பண்ணுங்க. முழு விவரம் அந்த link-ல் இருக்கும்."
 FIX_LINE = "✉️ திருத்தம் / நீக்கம் வேணுமா? இந்த post link + உங்கள் கோரிக்கையை DM பண்ணுங்க. சரிபார்த்து திருத்துவோம் அல்லது நீக்குவோம்."
 FAIR_LINE = "⚖️ நிரூபிக்கப்படும் வரை குற்றம் சாட்டப்பட்டவர்கள் குற்றவாளிகள் அல்ல."
 _SUICIDE = re.compile(r"தற்கொலை|உயிரை\s*மாய்|விபரீத\s*முடிவு|தூக்கிட்|தூக்கில்|விஷம்\s*(?:குடி|அருந்)|தீக்குளி")

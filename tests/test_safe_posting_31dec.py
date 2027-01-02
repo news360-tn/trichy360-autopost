@@ -301,9 +301,9 @@ def test_sensitive_news_gets_a_drawn_picture():
 
 # ---------------------------------------------------------------- texts
 
-def test_link_is_asked_as_a_comment_and_a_message_works_too():
-    """owner 31 Dec, evening: 'say comment LINK'; the message stays a second way, so nothing is given ONLY for a public comment (Meta's spam rule)"""
-    assert "LINK என்று comment பண்ணுங்க" in post.LINK_LINE and "DM" in post.LINK_LINE and "source link" in post.LINK_LINE
+def test_link_is_asked_only_as_a_comment():
+    """owner 31 Dec, evening: 'say comment LINK'; 2 Jan 2027: the line names only the comment (a message with LINK is still answered)"""
+    assert "LINK என்று comment பண்ணுங்க" in post.LINK_LINE and "DM" not in post.LINK_LINE and "source link" in post.LINK_LINE
     assert not re.search(r"comment|கமெண்ட்", post.FIX_LINE, re.I) and "DM" in post.FIX_LINE      # a correction is asked in private
     r4 = (ROOT / "reel" / "reel4.py").read_text(encoding="utf-8")
     assert "LINK</u> என்று<br>Comment" in r4 and "LINK</u> என்று<br>DM" not in r4
