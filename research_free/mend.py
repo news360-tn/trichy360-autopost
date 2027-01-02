@@ -27,6 +27,7 @@ Return ONLY a JSON object with the fields you changed, each complete, with the s
 FORMAT = re.compile(r"hl[12] is \d|hl1 \(the first|hl2 ends in|sentence 1 \(|reel_script sentence 1 |slide \d+ |slides must have|caption (?:needs|misses|must)|"
                     r"reel_script (?:leaves out|must tell how|has numbers without)|importance must|known issue card_cut")
 WORDS = re.compile(r"reel_script has (\d+) words; need (\d+)-")
+SCREEN = "first screen:"      # owner 2 Jan: hooktext.py - asked once, never a reason for a whole new draft or a paid call
 SHORT_OK = 0.9      # the same share as poster/post.py news_hold
 
 
@@ -36,15 +37,15 @@ def serious(errs):
     out = []
     for e in errs or []:
         m = WORDS.match(str(e))
-        if FORMAT.match(str(e)) or (m and int(m.group(1)) >= SHORT_OK * int(m.group(2))):
+        if str(e).startswith(SCREEN) or FORMAT.match(str(e)) or (m and int(m.group(1)) >= SHORT_OK * int(m.group(2))):
             continue
         out.append(e)
     return out
 
 
 def weight(errs):
-    """drafts are compared by their serious problems first, then by all"""
-    return len(serious(errs)), len(errs or [])
+    """drafts are compared by their serious problems first, then by all - the words of the first screen (hooktext.py) never count against a draft"""
+    return len(serious(errs)), sum(1 for e in errs or [] if not str(e).startswith(SCREEN))
 
 
 def request(d, errs, art):

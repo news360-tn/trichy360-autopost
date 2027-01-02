@@ -5,7 +5,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import draftfix
-import llm, mend, sources
+import hooktext, llm, mend, sources
 from validate import autofix, validate
 
 
@@ -148,6 +148,7 @@ def judge(d, art, first=False):
     if first:      # owner 26 Dec: asked once, never a held story
         import viral
         errors += viral.copy_problems(d, art["text"]) + viral.child_problems(d, art["text"]) + viral.apply_problems(d, art["text"])
+        errors += hooktext.problems(d, art["text"])      # owner 2 Jan: the first screen (place, whole matter, how many, no hype)
     errors = _soft(errors, first)
     if not first or draftfix._is_cut(d):      # owner 27 Dec: what our own code puts right is not asked again
         errors = draftfix.settle(d, errors, art)
@@ -161,6 +162,8 @@ def _better(new, best):
 def mended(best, art, ask, tries, name="repair"):
     """owner 27 Dec: up to `tries` short repairs of the best draft (mend.py); a repair is kept only when it leaves fewer problems"""
     for k in range(tries):
+        if k and hooktext.soft_only(best[2]):      # the first screen was asked once: the draft as it is goes on to the fact check
+            best = (best[0], best[1], judge(best[0], art), best[3])
         if not best[2]:
             break
         try:

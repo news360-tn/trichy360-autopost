@@ -9,7 +9,7 @@ _path.append(str(_Here(__file__).resolve().parent.parent / "poster"))
 import safeerr      # noqa: E402,F401 - errors without the token (public logs)
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import legal, llm, run, allnews, reviews, topicmix
+import hooktext, legal, llm, run, allnews, reviews, topicmix
 
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 BRIDGE_URL, BRIDGE_KEY = os.environ.get("BRIDGE_URL", ""), os.environ.get("BRIDGE_KEY", "")
@@ -44,7 +44,8 @@ STEP 1 - "facts": read the article and list ONLY what a camera could see, copied
  what happened (the event itself), the exact place and its type, the people by role and their number, vehicles (exact type and colour if given),
  objects (seized goods, damaged things, tools), animals, buildings, weather, time of day. Write "unknown" for anything the article does not say. Never invent.
 
-STEP 2 - "scenes": exactly THREE photographs of THIS news (owner 3 Dec: 3 pictures per reel): scene 1 = the COVER - the main event itself;
+STEP 2 - "scenes": exactly THREE photographs of THIS news (owner 3 Dec: 3 pictures per reel): scene 1 = the COVER - the main event itself
+ (owner 2 Jan: a vehicle that is part of the news stands LARGE in it; after a crash only as it stands there);
  scene 2 = a DETAIL close-up of the one object or sign that tells the story (seized goods, the damaged vehicle, the transformer, the garbage
  heap, water on the road, the documents) or, if there is no such object, a WIDE shot of the place with the event in it; scene 3 = a WIDE shot of the place with the event in it, from a
  different angle than the cover (if scene 2 is already wide: a medium shot of the people or officials of the news). Each scene 100-150 words of plain English, written in THIS order:
@@ -67,7 +68,8 @@ CATEGORY GUIDE: power cut = TNEB lineman on a pole or a substation, shops and a 
  accident = the damaged vehicles of the article on that road, police and onlookers at a distance, no injured people; civic = the problem itself
  (garbage heap on the roadside, pothole filled with rain water, overflowing drain, broken street light, people waiting with water pots,
  corporation workers fixing it); rain or flood = water on that road, vehicles wading; protest = a crowd with flags or placards seen from behind;
- government meeting or scheme = officials at a table in a government hall, people queuing; jobs = job seekers queuing at a hall or campus from
+ government meeting or scheme = the MATTER it is about, in its own place (the dark street, the broken road, the water tank, the crop, the
+ thing people receive), never a hall, a stage or a table; jobs = job seekers queuing at a hall or campus from
  behind; school = students in Tamil Nadu school uniform from behind; temple = the gopuram and devotees; wild elephant = elephants at the forest edge.
 CRIME, ACCIDENT, DEATH (31 Dec): never the event happening (no attack, theft, crash, chase or arrest being acted), never the victim or the accused - only the
  place or an object AFTER it.
@@ -160,11 +162,13 @@ def image_scenes(art, d):
     """ONE detailed image prompt (the main scene of this news) built from the article itself (not a generic scene); returns a 1-item list.
     owner 29 Oct: a scene that is too short or does not name the main things of the headline is sent back once."""
     user = f"HEADLINE: {d.get('english_headline', '')}\nPLACE: {d.get('location', '')}\nCATEGORY: {d.get('category', '')}\nARTICLE:\n{(art.get('text') or '')[:3000]}"
-    best = []
+    best, asked = [], False
     for attempt in range(2):
         try:
             data, _ = llm.ask_json(BRIEF_SYSTEM, user)
         except Exception:
+            if asked:      # the first answer is good enough: never a paid call for the wording
+                return best
             if not llm.claude_available():
                 if best:
                     break
@@ -172,7 +176,13 @@ def image_scenes(art, d):
             data, _ = llm.ask_claude(BRIEF_SYSTEM, user, max_tokens=1500)
         sc = [s.strip() for s in (data.get("scenes") or []) if isinstance(s, str) and len(s.strip()) > 40][:pictures_per_reel()]
         if sc and scene_ok(sc[0], d.get("english_headline", "")):
-            return sc
+            why = hooktext.picture(sc[0], d)      # owner 2 Jan: the matter and its vehicle, no hall / stage / table - asked once, free
+            if not why or attempt:
+                return sc
+            print("picture request asked again:", why[:90], flush=True)
+            best, asked = sc, True
+            user += "\n\n" + why + " Write all scenes again in the same form."
+            continue
         best = best or sc
         user += ("\n\nYOUR SCENE WAS TOO GENERIC OR TOO SHORT. Start with the main event of THIS headline, name its place type, people, "
                  "vehicles or objects, and write 100-150 words.")

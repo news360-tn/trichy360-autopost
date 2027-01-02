@@ -173,7 +173,7 @@ def headline_problems(d, article):
 
 def hard(errs):
     """the writer problems without the soft ones (headline specifics, copied sentences, a child's name, how to apply)"""
-    return [e for e in (errs or []) if not str(e).startswith((PREFIX, COPY_PREFIX, CHILD_PREFIX, APPLY_PREFIX))]
+    return [e for e in (errs or []) if not str(e).startswith((PREFIX, COPY_PREFIX, CHILD_PREFIX, APPLY_PREFIX, SCREEN_PREFIX))]
 
 
 COPY_PREFIX = "copied sentences:"      # owner 26 Dec: SOFT - facts are free, a paper's own sentences are not
@@ -240,6 +240,7 @@ _EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+")
 _CONTACT = re.compile(r"தொடர்பு|அழைக்க|அழைத்து|தொலைபேசி|கைபேசி|கைப்பேசி|அலைபேசி|செல்போன்|மொபைல்|உதவி\s*எண்|எண்களில்|எண்ணில்|விவரங்களுக்கு|\b(?:phone|contact|call|helpline)\b", re.I)
 _LAST_DAY = re.compile(r"தேதிக்குள்|\d\s*-?\s*(?:ஆம்|ம்)?\s*தேதி\s*வரை|கடைசி\s*(?:நாள்|தேதி)|இறுதி\s*(?:நாள்|தேதி)|வரை\s*விண்ணப்பி|க்குள்\s*(?:\S+\s+){0,3}?விண்ணப்பி")
 APPLY_PREFIX = "how to apply:"      # SOFT: asked once, never a held story
+SCREEN_PREFIX = "first screen:"      # SOFT (owner 2 Jan): the words of the first screen, hooktext.py
 
 
 def _bare(u):
