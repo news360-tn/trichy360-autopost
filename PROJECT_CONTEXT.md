@@ -145,6 +145,20 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2027-01-02 | `c63ce70` | Crime told as an allegation until a court decides; the first sentence ends with the event; how-to columns are no news; every news in the 4 PM mail has its reason |
+| 2027-01-02 | `a6c6f0a` | powercut: notices written |
+| 2027-01-02 | `9e6f96d` | link messages |
+| 2027-01-02 | `4e99cee` | posted RN-823 |
+| 2027-01-02 | `c7fc1b5` | pick: written and posted |
+| 2027-01-02 | `898771c` | pick: picked news saved |
+| 2027-01-02 | `28dd5b7` | pick: picked news saved |
+| 2027-01-02 | `f23ccf2` | pick: list sent |
+| 2027-01-02 | `0b43674` | powercut: notices written |
+| 2027-01-02 | `f9d040d` | powercut: notices written |
+| 2027-01-02 | `53a1162` | autofix: corrected held news |
+| 2027-01-02 | `a16ef8e` | powercut: notices written |
+| 2027-01-02 | `0a6594f` | autofix: corrected held news |
+| 2027-01-02 | `678583e` | link messages |
 | 2027-01-02 | `e6b7e19` | News score: only the views decide, what goes far now counts at once |
 | 2027-01-02 | `e95135b` | powercut: notices written |
 | 2027-01-02 | `78308ae` | facebook RN-821 |
@@ -161,18 +175,4 @@ python3 tools/repost.py RN-158               # (Actions: repost) post a reel aga
 | 2027-01-02 | `8da7301` | Child check: the older, stricter messages come first; tests follow the new rules |
 | 2027-01-02 | `a440a30` | Fixes after the review of 2 January: no sensitive news without a judged answer, the home of an accused person only by town, pick offers only what will be posted |
 | 2027-01-02 | `b5d8f12` | powercut: notices written |
-| 2027-01-02 | `38cef30` | stories shared / Instagram pause |
-| 2027-01-02 | `3166d95` | autofix: corrected held news |
-| 2027-01-02 | `7d4d4ff` | powercut: notices written |
-| 2027-01-02 | `f602903` | link messages |
-| 2027-01-02 | `d8e8d30` | facebook RN-820 |
-| 2027-01-02 | `e6160d3` | posted RN-820 |
-| 2027-01-02 | `3b52168` | powercut: notices written |
-| 2027-01-02 | `256a316` | autofix: corrected held news |
-| 2027-01-02 | `0de420c` | link messages |
-| 2027-01-02 | `6f8bc9f` | facebook RN-819 |
-| 2027-01-02 | `430133d` | posted RN-819 |
-| 2027-01-02 | `1143f42` | News score: a termite is no elephant, an accident of a liquor shop's worker is an accident |
-| 2027-01-02 | `ee16303` | powercut: notices written |
-| 2027-01-02 | `2a5d4ab` | News score: word rules corrected after the first live round (drug tablets, fire-walking festival, a collector's name); hanging is found in both spellings |
 <!-- recent-changes:end -->
