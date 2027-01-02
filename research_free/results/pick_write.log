@@ -1,282 +1,54 @@
-writing [N]: குண்டா் தடுப்புச் சட்டத்தில் இளைஞா் கைதுwriting [N]: அரசு மருத்துவமனையில் புத்தாண்டு தினத்தில் 7 குழந்தைகள் பிறப்
-
-writing [N]: மலேசியா சென்ற விமானத்தில் பறவை மோதியது
+writing [N]: 4 மண்டல மருத்துவக் கல்வி இயக்குநரகங்கள் உருவாக்கம்: அமைச்சர்
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.6-flash
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-switching away from gemini/gemini-3.5-flash for 3 min
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.6-flash
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-ok gemini/gemini-3-flash-preview (15s)
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 1 problems
-  The slide '152 பயணிகள் உயிர் தப்பினர்' (152 passengers survived) is an invented detail; the article does not mention any life-threatening situation or survival.
-attempt 1 gemini/gemini-3-flash-preview: 1 problems
-  fact-check: The slide '152 பயணிகள் உயிர் தப்பினர்' (152 passengers survived) is an invented detail; the article does not mention any life-threatening situation or survival.
-ok gemini/gemini-3-flash-preview (12s)
-attempt 1 gemini/gemini-3-flash-preview: 1 problems
-  hl2 is 30 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-ok gemini/gemini-3.1-flash-lite (0s)
-hl2 stays whole (36 letters): '152 பயணிகள் மாற்று விமானத்தில் பயணம்'
-ok gemini/gemini-3.1-flash-lite (0s)
-hl2 stays whole (30 letters): 'அரசு மருத்துவமனையில் மகிழ்ச்சி'
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 0 problems
-repair 1 gemini/gemini-3.1-flash-lite: 1 -> 0 problems
-hl2 stays whole (36 letters): '152 பயணிகள் மாற்று விமானத்தில் பயணம்'
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 2 problems
-  The caption states 'ஜனவரி 1ஆம் தேதி வியாழக்கிழமை' (January 1st, Thursday), but the article and the provided note confirm January 1st is a Friday.
-  The reel_script mentions 'ஜனவரி 1ஆம் தேதி' (January 1st) and then mentions 'வியாழக்கிழமை நள்ளிரவு 12 மணி முதல்' (Thursday midnight), which creates a contradiction regarding the timeline of the births.
-repair 1 gemini/gemini-3.1-flash-lite: 1 -> 2 problems
-  fact-check: The caption states 'ஜனவரி 1ஆம் தேதி வியாழக்கிழமை' (January 1st, Thursday), but the article and the provided note confirm January 1st is a Friday.
-  fact-check: The reel_script mentions 'ஜனவரி 1ஆம் தேதி' (January 1st) and then mentions 'வியாழக்கிழமை நள்ளிரவு 12 மணி முதல்' (Thursday midnight), which creates a contradiction regarding the timeline of the births.
-ok gemini/gemini-3.1-flash-lite (0s)
-hl2 stays whole (30 letters): 'அரசு மருத்துவமனையில் மகிழ்ச்சி'
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 2 problems
-  The caption incorrectly states that January 1, 2027, was a Thursday (it was a Friday), and the reel_script and caption incorrectly associate the time frame 'Thursday midnight to Friday night' with the date January 1st, whereas the article implies this period spans across the transition from Thursday (Dec 31) to Friday (Jan 1).
-  The caption claims the births occurred on January 1, 2027, while the article specifies the period started from Thursday midnight (Dec 31) through Friday (Jan 1).
-repair 2 gemini/gemini-3.1-flash-lite: 1 -> 2 problems
-  fact-check: The caption incorrectly states that January 1, 2027, was a Thursday (it was a Friday), and the reel_script and caption incorrectly associate the time frame 'Thursday midnight to Friday night' with the date January 1st, whereas the article implies this period spans across the transition from Thursday (Dec 31) to Friday (Jan 1).
-  fact-check: The caption claims the births occurred on January 1, 2027, while the article specifies the period started from Thursday midnight (Dec 31) through Friday (Jan 1).
-hl2 stays whole (30 letters): 'அரசு மருத்துவமனையில் மகிழ்ச்சி'
-ok gemini/gemini-3.1-flash-lite (2s)
-hl2 stays whole (36 letters): '152 பயணிகள் மாற்று விமானத்தில் பயணம்'
+dead for this round: gemini/gemini-3.5-flash
+ok gemini/gemini-3-flash-preview (9s)
+attempt 1 gemini/gemini-3-flash-preview: 4 problems
+  reel_script has 82 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption needs 5 hashtags (Instagram max), has 6
+  numbers not found in the article: 8
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 36 ('மருத்துவக் கல்வி மற்றும் ஆராய்ச்சி இயக்குநரகத்தின் கீழ் தற்ப'); 5,200 ('மருத்துவக் கல்வி மற்றும் ஆராய்ச்சி இயக்குநரகத்தின் கீழ் தற்ப'); 3,000 ('இடங்கள், 3,000க்கும் மேற்பட்ட முதுநிலை மற்றும் உயர் சிறப்பு '); 50 ('இடங்கள், 3,000க்கும் மேற்பட்ட முதுநிலை மற்றும் உயர் சிறப்பு ')
+ok gemini/gemini-3.1-flash-lite (1s)
+repair 1 gemini/gemini-3.1-flash-lite: 4 -> 3 problems
+  reel_script has 53 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  numbers not found in the article: 3000
+  hl1 (the first headline on screen) must name the place 'சென்னை', e.g. 'சென்னை: ...' or 'சென்னை-இல் ...' - viewers share news of their own area
+ok gemini/gemini-3.1-flash-lite (1s)
+repair 2 gemini/gemini-3.1-flash-lite: 4 -> 1 problems
+  reel_script sentence 1 (heard in the first 3 seconds) must name the place 'சென்னை' and the news itself, e.g. 'சென்னை-இல் ... 3 பேர் கைது.' - viewers decide in 3 seconds whether the news is about their area
+ok gemini/gemini-3.1-flash-lite (1s)
 proofread rejected (2 problems)
-  reel_script has 58 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  post_to must be 'Trichy 360'
-viral: caption - திருச்சியில் இருந்து மலேசியா சென்ற விமானத்தில் பறவை மோதல்: 152 பயணிகள் அவதி
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 2 problems
-  The caption incorrectly states that January 1st is a Thursday (it is a Friday according to the article and the provided date mapping).
-  The reel_script mentions 'ஜனவரி 1ஆம் தேதி' and then mentions 'வியாழக்கிழமை' as the start time, which creates confusion as the article defines Friday as January 1st.
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.6-flash
-ok anthropic/claude-haiku-5-5 (paid call 1 of this run: in 3388, cached 0, cache write 0, out 1214)
-hl2 stays whole (30 letters): 'அரசு மருத்துவமனையில் மகிழ்ச்சி'
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 0 problems
-claude repair 1 anthropic/claude-haiku-5-5: 2 -> 0 problems
-hl2 stays whole (30 letters): 'அரசு மருத்துவமனையில் மகிழ்ச்சி'
-ok gemini/gemini-3.1-flash-lite (1s)
-hl2 stays whole (30 letters): 'அரசு மருத்துவமனையில் மகிழ்ச்சி'
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 1 problems
-  The slides_spec mentions 'பெற்றோர்கள் மற்றும் உறவினர்கள் மகிழ்ச்சி' (Parents and relatives are happy), which is an invented detail not mentioned in the article.
-proofread rejected (1 problems)
-  fact-check: The slides_spec mentions 'பெற்றோர்கள் மற்றும் உறவினர்கள் மகிழ்ச்சி' (Parents and relatives are happy), which is an invented detail not mentioned in the article.
-viral: caption - திருச்சி அரசு மருத்துவமனையில் புத்தாண்டு தினத்தில் 7 குழந்தைகள் பிறப்பு: 5 ஆண், 
-ok gemini/gemini-3-flash-preview (8s)
-attempt 1 gemini/gemini-3-flash-preview: 3 problems
-  hl2 is 31 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  known issue person_named_in_crime: a private person is named in a crime news (உமேஷ்) - name nobody but officers and politicians: say 'ஒருவர்', '2 பேர்' or what the person does ('ஆம்புலன்ஸ் டிரைவர் ஒருவர்') from the town or district, for the victim 'பாதிக்கப்பட்டவர்'; no age, no family, no exact area of the person - rewrite so it does not happen again
-ok gemini/gemini-3-flash-preview (10s)
-picture library: the private copy is used
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
-ok gemini/gemini-3-flash-preview (25s)
-library check: lib_hospital_building_1.jpg 75, lib_hospital_patient_1.jpg 70, tn_hospital_01.jpg 80, tn_new_year_01.jpg 20
-opening check: th_health_1.jpg 78, th_health_3.jpg 80, th_health_4.jpg 45, th_health_2.jpg 80
-image match: True The scene depicts a newborn baby in a hospital setting with medical staff and family in the background, matching the new
-image match: True The scene depicts a hospital building matching the news story about a government hospital, but the large signs on the bu
-image match: refused - garbled letters on a board
-image match: True The scene depicts a large modern maternity hospital with people walking outside, which suits the story about births at a
-images made: 3 for '7 babies born on New Year's Day at Trich'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20270102-0439","first":"RN-811"}
+  reel_script has 59 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  hl1 (the first headline on screen) must name the place 'சென்னை', e.g. 'சென்னை: ...' or 'சென்னை-இல் ...' - viewers share news of their own area
+viral: caption - தமிழகத்தில் 4 மண்டல மருத்துவக் கல்வி இயக்குநரகங்கள் உருவாக்கம்: அரசு அரசாணை
+ok gemini/gemini-3-flash-preview (7s)
+bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20270102-0541","first":"RN-815"}
 posting job started at once
-writing [N]: கஞ்சா, போதை மாத்திரைகள் விற்ற 3 போ் கைது
-ok gemini/gemini-3.1-flash-lite (1s)
-repair 1 gemini/gemini-3.1-flash-lite: 3 -> 1 problems
-  reel_script has 40 words; need 54-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-ok gemini/gemini-3.1-flash-lite (0s)
-repair 2 gemini/gemini-3.1-flash-lite: 1 -> 2 problems
-  reel_script has 74 words; need 54-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  known issue person_named_in_crime: a private person is named in a crime news (சின்னசாமி, புஷ்பராஜ், கார்த்திக், உமேஷ்) - name nobody but officers and politicians: say 'ஒருவர்', '2 பேர்' or what the person does ('ஆம்புலன்ஸ் டிரைவர் ஒருவர்') from the town or district, for the victim 'பாதிக்கப்பட்டவர்'; no age, no family, no exact area of the person - rewrite so it does not happen again
-writing [N]: நடுவானில் பறவை மோதியதால் மீண்டும் திருச்சி திரும்பிய மலேசிய 
-fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, plea
-dead for this round: gemini/gemini-3-flash-preview
-ok gemini/gemini-3.1-flash-lite (2s)
-attempt 1 gemini/gemini-3.1-flash-lite: 1 problems
-  hl2 is 33 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-ok gemini/gemini-3.1-flash-lite (1s)
-hl2 stays whole (33 letters): 'பறவை மோதியதால் அவசரத் தரையிறக்கம்'
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 0 problems
-repair 1 gemini/gemini-3.1-flash-lite: 1 -> 0 problems
-hl2 stays whole (33 letters): 'பறவை மோதியதால் அவசரத் தரையிறக்கம்'
-ok gemini/gemini-3.1-flash-lite (2s)
-hl2 stays whole (33 letters): 'பறவை மோதியதால் அவசரத் தரையிறக்கம்'
-proofread rejected (1 problems)
-  post_to must be 'Trichy 360'
-viral: caption - திருச்சி: பறவை மோதியதால் நடுவானில் திரும்பிய மலேசிய விமானம் - 152 பயணிகள் தவிப்ப
-ok gemini/gemini-3.1-flash-lite (2s)
-ok gemini/gemini-3.1-flash-lite (2s)
-writing [N]: மன்னாா்புரம் ரவுண்டானாவில்
-பாா்யைாளா்களைக் கவரும் பகுதி
-ok gemini/gemini-3.1-flash-lite (2s)
-attempt 1 gemini/gemini-3.1-flash-lite: 1 problems
-  reel_script must end with exactly: மேலும் செய்திகளுக்கு திருச்சி த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.
-ok gemini/gemini-3.1-flash-lite (0s)
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 0 problems
-repair 1 gemini/gemini-3.1-flash-lite: 1 -> 0 problems
-ok gemini/gemini-3-flash-preview (21s)
-attempt 1 gemini/gemini-3-flash-preview: 1 problems
-  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-ok gemini/gemini-3.1-flash-lite (2s)
-proofread rejected (1 problems)
-  post_to must be 'Trichy 360'
-viral: caption - திருச்சி மன்னார்புரம் ரவுண்டானாவில் பழைய டயர்களால் உருவாக்கப்பட்ட கலைப்படைப்புகள
-ok gemini/gemini-3.1-flash-lite (1s)
-repair 1 gemini/gemini-3.1-flash-lite: 1 -> 1 problems
-  reel_script has 49 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-ok gemini/gemini-3.1-flash-lite (1s)
-library check: nothing fits
-ok gemini/gemini-3.1-flash-lite (1s)
-repair 2 gemini/gemini-3.1-flash-lite: 1 -> 1 problems
-  reel_script has 45 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-ok gemini/gemini-3.1-flash-lite (2s)
-proofread by gemini/gemini-3.1-flash-lite: 1 problems
-viral: caption - திருச்சி மன்னாற்புரம் அருகே 1.250 கிலோ கஞ்சா பறிமுதல்: 3 பேர் கைது
-image match: True The scene depicts a roundabout decorated with recycled tyre art installations, which precisely matches the story topic. 
-ok gemini/gemini-3.1-flash-lite (2s)
-ok gemini/gemini-3.1-flash-lite (2s)
-image match: True The scene shows a recycled tire art installation shaped like a minion near a roundabout, which fits the story about tire
-image match: True The image depicts a roundabout with tyre art installations, which directly matches the news story. The text on the sign 
-ok gemini/gemini-3-flash-preview (12s)
-hl2 stays whole (31 letters): 'கொலை முயற்சி வழக்கில் நடவடிக்கை'
-attempt 2 gemini/gemini-3-flash-preview: 3 problems
-  reel_script has 78 words; need 54-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  known issue person_named_in_crime: a private person is named in a crime news (உமேஷ்) - name nobody but officers and politicians: say 'ஒருவர்', '2 பேர்' or what the person does ('ஆம்புலன்ஸ் டிரைவர் ஒருவர்') from the town or district, for the victim 'பாதிக்கப்பட்டவர்'; no age, no family, no exact area of the person - rewrite so it does not happen again
-images made: 3 for 'Trichy Mannarpuram roundabout gets a mak'
-ok gemini/gemini-3.1-flash-lite (1s)
-hl2 stays whole (31 letters): 'கொலை முயற்சி வழக்கில் நடவடிக்கை'
-repair 1 gemini/gemini-3.1-flash-lite: 3 -> 3 problems
-  reel_script has 48 words; need 54-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  known issue guilt_word_before_verdict: script calls a person guilty before any court verdict ('குற்றவாளியிடம்') - write கைது செய்யப்பட்டவர் / குற்றம் சாட்டப்பட்டவர் / மர்ம நபர்கள், and say who says it (போலீசார் தெரிவித்தனர்) - rewrite so it does not happen again
-  known issue person_named_in_crime: a private person is named in a crime news (சின்னசாமி, புஷ்பராஜ், கார்த்திக்) - name nobody but officers and politicians: say 'ஒருவர்', '2 பேர்' or what the person does ('ஆம்புலன்ஸ் டிரைவர் ஒருவர்') from the town or district, for the victim 'பாதிக்கப்பட்டவர்'; no age, no family, no exact area of the person - rewrite so it does not happen again
-ok gemini/gemini-3.1-flash-lite (1s)
-hl2 stays whole (31 letters): 'கொலை முயற்சி வழக்கில் நடவடிக்கை'
-repair 2 gemini/gemini-3.1-flash-lite: 3 -> 1 problems
-  reel_script has 48 words; need 54-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20270102-0440","first":"RN-812"}
-ok gemini/gemini-3.1-flash-lite (5s)
-attempt 3 gemini/gemini-3.1-flash-lite: 4 problems
-  reel_script has 50 words; need 54-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  known issue guilt_word_before_verdict: script calls a person guilty before any court verdict ('குற்றவாளியிடம்') - write கைது செய்யப்பட்டவர் / குற்றம் சாட்டப்பட்டவர் / மர்ம நபர்கள், and say who says it (போலீசார் தெரிவித்தனர்) - rewrite so it does not happen again
-  known issue person_named_in_crime: a private person is named in a crime news (புஷ்பராஜ், கார்த்திக், சின்னசாமி, உமேஷ்) - name nobody but officers and politicians: say 'ஒருவர்', '2 பேர்' or what the person does ('ஆம்புலன்ஸ் டிரைவர் ஒருவர்') from the town or district, for the victim 'பாதிக்கப்பட்டவர்'; no age, no family, no exact area of the person - rewrite so it does not happen again
-library check: lib_ganja_seized_2.jpg 85, lib_handcuffs_table_1.jpg 45, tn_ganja_01.jpg 95
-ok gemini/gemini-3.1-flash-lite (1s)
-repair 1 gemini/gemini-3.1-flash-lite: 4 -> 2 problems
-  reel_script has 44 words; need 54-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  known issue person_named_in_crime: a private person is named in a crime news (புஷ்பராஜ், கார்த்திக், சின்னசாமி, உமேஷ்) - name nobody but officers and politicians: say 'ஒருவர்', '2 பேர்' or what the person does ('ஆம்புலன்ஸ் டிரைவர் ஒருவர்') from the town or district, for the victim 'பாதிக்கப்பட்டவர்'; no age, no family, no exact area of the person - rewrite so it does not happen again
-ok gemini/gemini-3.1-flash-lite (1s)
-repair 2 gemini/gemini-3.1-flash-lite: 2 -> 3 problems
-  count 'இரண்டு பேர்' is not in the article
-  reel_script has 53 words; need 54-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  known issue person_named_in_crime: a private person is named in a crime news (உமேஷ்) - name nobody but officers and politicians: say 'ஒருவர்', '2 பேர்' or what the person does ('ஆம்புலன்ஸ் டிரைவர் ஒருவர்') from the town or district, for the victim 'பாதிக்கப்பட்டவர்'; no age, no family, no exact area of the person - rewrite so it does not happen again
-hl2 stays whole (31 letters): 'கொலை முயற்சி வழக்கில் நடவடிக்கை'
-ok anthropic/claude-haiku-5-5 (paid call 2 of this run: in 3511, cached 0, cache write 0, out 465)
-hl2 stays whole (31 letters): 'கொலை முயற்சி வழக்கில் நடவடிக்கை'
-claude repair 1 anthropic/claude-haiku-5-5: 1 -> 2 problems
-  known issue guilt_word_before_verdict: script calls a person guilty before any court verdict ('குற்றவாளியிடம்') - write கைது செய்யப்பட்டவர் / குற்றம் சாட்டப்பட்டவர் / மர்ம நபர்கள், and say who says it (போலீசார் தெரிவித்தனர்) - rewrite so it does not happen again
-  known issue person_named_in_crime: a private person is named in a crime news (சின்னசாமி, புஷ்பராஜ், கார்த்திக்) - name nobody but officers and politicians: say 'ஒருவர்', '2 பேர்' or what the person does ('ஆம்புலன்ஸ் டிரைவர் ஒருவர்') from the town or district, for the victim 'பாதிக்கப்பட்டவர்'; no age, no family, no exact area of the person - rewrite so it does not happen again
-opening check: th_drugs_3.jpg 85, th_drugs_4.jpg 90, th_drugs_1.jpg 75, th_drugs_2.jpg 40
-ok anthropic/claude-haiku-5-5 (paid call 3 of this run: in 1382, cached 0, cache write 25878, out 2294)
-hl1 stays whole (41 letters): 'புலிவலம் அருகே கொலை முயற்சி வழக்கில் கைது'
-hl2 stays whole (34 letters): 'குண்டர் தடுப்புச் சட்டம் பாய்ந்தது'
-claude rewrite anthropic/claude-haiku-5-5: 2 problems
-  sentence 1 (one-line story) has 14 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  known issue person_named_in_crime: a private person is named in a crime news (புஷ்பராஜ், கார்த்திக், சின்னசாமி, உமேஷ்) - name nobody but officers and politicians: say 'ஒருவர்', '2 பேர்' or what the person does ('ஆம்புலன்ஸ் டிரைவர் ஒருவர்') from the town or district, for the victim 'பாதிக்கப்பட்டவர்'; no age, no family, no exact area of the person - rewrite so it does not happen again
-ok anthropic/claude-haiku-5-5 (paid call 4 of this run: in 3511, cached 0, cache write 0, out 463)
-hl2 stays whole (31 letters): 'கொலை முயற்சி வழக்கில் நடவடிக்கை'
-claude repair 1 anthropic/claude-haiku-5-5: 1 -> 2 problems
-  known issue guilt_word_before_verdict: script calls a person guilty before any court verdict ('குற்றவாளியிடம்') - write கைது செய்யப்பட்டவர் / குற்றம் சாட்டப்பட்டவர் / மர்ம நபர்கள், and say who says it (போலீசார் தெரிவித்தனர்) - rewrite so it does not happen again
-  known issue person_named_in_crime: a private person is named in a crime news (சின்னசாமி, புஷ்பராஜ், கார்த்திக்) - name nobody but officers and politicians: say 'ஒருவர்', '2 பேர்' or what the person does ('ஆம்புலன்ஸ் டிரைவர் ஒருவர்') from the town or district, for the victim 'பாதிக்கப்பட்டவர்'; no age, no family, no exact area of the person - rewrite so it does not happen again
-hl2 stays whole (31 letters): 'கொலை முயற்சி வழக்கில் நடவடிக்கை'
-ok gemini/gemini-3.1-flash-lite (2s)
-image match: True The illustration depicts police personnel and a police vehicle on a road, which fits the general context of a police new
-hl2 stays whole (31 letters): 'கொலை முயற்சி வழக்கில் நடவடிக்கை'
-proofread by gemini/gemini-3.1-flash-lite: 1 problems
-viral: caption - திருச்சி புலிவலம் அருகே கொலை முயற்சி வழக்கில் கைதான இளைஞர் மீது குண்டர் தடுப்புச
-images made: 3 for 'Three arrested for selling ganja and nar'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20270102-0441","first":"RN-813"}
-ok gemini/gemini-3.1-flash-lite (2s)
-library check: tn_leopard_tiger_01.jpg 20, tn_murder_01.jpg 85
-image match: True The illustration depicts police personnel walking through a gated compound, which suits a news story about a legal/polic
-image match: True The scene shows a detention order under the Goondas Act on a desk, which suits the story's subject, but the text on the 
-image match: refused - garbled letters on a board
-image match: True The scene shows an office desk with official-looking stamped documents, fitting the subject of an order issued under an 
-image match: refused - garbled letters on a board
-image match: True The illustration depicts a police jeep on a tropical road in a rural setting, which is consistent with the context of a 
-images made: 3 for 'Youth arrested for attempted murder in P'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20270102-0441","first":"RN-814"}
 earlier stories still waiting for images: []
 instagram check: 46 recent posts read from the page
 pick round: only the picked links are written (research_free/pick.py)
+manual link added (reserve): https://www.dinamani.com/all-editions/edition-trichy/trichy/2027/Jan/01/arrival-of-the-english-new-year-special-prayers-held-in-temples-and-churches
+manual link added (reserve): https://www.dinamani.com/all-editions/edition-trichy/trichy/2027/Jan/01/dhanalakshmi-alankaram-adornment-for-goddess-bhagavathi-amman-in-mannachanallur
 manual link added (reserve): https://www.dinamani.com/all-editions/edition-trichy/trichy/2027/Jan/01/reading-habits-can-help-prevent-distraction-among-students
-manual link added (reserve): https://www.dinamani.com/all-editions/edition-trichy/trichy/2027/Jan/01/an-area-at-the-mannarpuram-roundaboutthat-attracts-onlookers
-manual link added (reserve): https://www.maalaimalar.com/news/tamilnadu/malaysian-flight-returns-to-trichy-after-bird-strike-mid-air
-manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2027/Jan/01/3-people-arrested-for-selling-ganja-and-narcotic-pills
-manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2027/Jan/01/youth-arrested-under-the-goondas-act-6
-manual link added: https://www.dinakaran.com/news/bird-struck-airplane-malaysia/amp
-manual link added: https://www.dinamani.com/all-editions/edition-trichy/trichy/2027/Jan/01/7-babies-born-at-government-hospital-on-new-years-day
-candidate filter: collected=7
-to write: 7 Trichy district candidates (max 4 stories)
-round: top 4 of 7 candidates
-candidates waiting: 7 Trichy; time left 79 min
-try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
-try (N) manual=True: https://www.dinakaran.com/news/bird-struck-airplane-malaysia
-try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})
+manual link added: https://www.dinakaran.com/news/medicaleducation-directorates-establishment-ministerarunraj-information/amp
+candidate filter: collected=4
+to write: 4 Trichy district candidates (max 1 stories)
+round: top 1 of 4 candidates
+candidates waiting: 4 Trichy; time left 79 min
+try (N) manual=True: https://www.dinakaran.com/news/medicaleducation-directorates
+auto images: 0 of 1 stories ({})
 posting job started at once
-try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
-NOT filed (N) மலேசியா சென்ற விமானத்தில் பறவை மோதியது: duplicate after write
-try (N) manual=True: https://www.maalaimalar.com/news/tamilnadu/malaysian-flight-
-NOT filed (N) நடுவானில் பறவை மோதியதால் மீண்டும் திருச்சி திரும்ப: duplicate after write
-try (N) manual=True: https://www.dinamani.com/all-editions/edition-trichy/trichy/
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 6})
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 7})
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 11})
-candidate loop ended: left 1, tried={'N': 6}, done={'N': 4}, time left 75 min
-filed: 4 Trichy district stories (target 4), reels only
+candidate loop ended: left 3, tried={'N': 1}, done={'N': 1}, time left 79 min
+filed: 1 Trichy district stories (target 1), reels only
 queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":6,"updated":1} 
-stories: 4
+All News sheet: {"ok":true,"added":3,"updated":1} 
+stories: 1
